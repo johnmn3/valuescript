@@ -123,12 +123,16 @@
       (when (some? img) (bytes/ints img)))))
 
 (defn encode
-  "{:key :rec nil :blocks {key byte-vector}} of collection v: its root key and the blocks of its changed paths (the kernel's
+  "{:key :rec nil :blocks {key byte-vector} :local (fn [key] byte-vector-or-nil)} of collection v: its root key and the blocks of its changed paths (the kernel's
    walk, not entering a block the store holds already: one the slab adopted from it, one the handle's tally counts
    (held?: written or read under the value it replaces), or a slot still named by content)"
   [v _rec0 held?]
-  (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))]
-    {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:blocks w))}))
+  (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))
+        local (walk/images-of (:offs w))]
+    {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:blocks w))
+     ;; :local — a key → the image of a block of v's own tree, the cut ones and every block beneath them included
+     ;; (walk/images-of): the writer's tally holds the whole value it wrote, not only the blocks a reader adopted
+     :local (fn [k] (when-let [img (local k)] (bytes/ints img)))}))
 
 (defn tree
   "eve.net.atom's :tree for a network atom run over platform"

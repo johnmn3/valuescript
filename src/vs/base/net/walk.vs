@@ -283,7 +283,8 @@
       :else
       (let [key (bytes/hex-at image b IMG)
             inner (u32 (read! (+ off pos INNER-OFF) 4) 0)]
-        (clojure.core/swap! st (fn [s] (assoc s :keys (conj (:keys s) key))))
+        (clojure.core/swap! st (fn [s] (assoc s :keys (conj (:keys s) key)
+                                              :offs (if (< inner base) (:offs s) (assoc (:offs s) key inner)))))
         (cond
           ;; a child named by content and never faulted in: the store holds it (it came from there)
           (< inner base) nil
@@ -359,7 +360,7 @@
      (if (known? k)
        (do (refuse-sorted-beneath! (root-off v) k)
            (when (some? (vs.core/rt-block-lookup k)) (check-canonical! (root-off v) k))
-           {:root k :blocks {} :kinds {} :keys #{k} :set-root? false})
+           {:root k :blocks {} :kinds {} :keys #{k} :offs {k (root-off v)} :set-root? false})
        (walk-all v known?)))))
 
 (defn walk-all
@@ -367,11 +368,35 @@
   ([v] (walk-all v adopted?))
   ([v known?]
    (let [off (root-off v)
-         st (atom {:blocks {} :kinds {} :keys #{}})
+         st (atom {:blocks {} :kinds {} :keys #{} :offs {}})
          root (walk-block! st known? off)
          s (deref st)]
-     {:root root :blocks (:blocks s) :kinds (:kinds s) :keys (:keys s)
+     {:root root :blocks (:blocks s) :kinds (:kinds s) :keys (:keys s) :offs (assoc (:offs s) root off)
       :set-root? (= :set-root (get (:kinds s) root))})))
+
+(defn images-of
+  "a key → the wire image (a binary) of a block of the local tree a walk reached, or nil: offs ({key offset}, a walk's
+   :offs) names the blocks the walk reached — the ones it cut at included — and each block imaged here names its own
+   children, so every block beneath a cut resolves as its parent is imaged (eve.net.atom's tally walks parents first).
+   A value block's image is its canonical bytes. A writer that cut its walk at blocks the store holds (a reader in the
+   slab adopted them) still knows the whole tree it holds this way: MEASURED before (2026-12-07, probe ntd9 over pair
+   a3acd7b36129c1e8), its tally stopped at the first block no reader had adopted, and its next swap imaged an unchanged
+   block again and named it on the graft's branch (blobs 6, branch 6, retired 5 for a 5-block path)"
+  [offs]
+  (let [offs (atom (or offs {}))]
+    (fn [k]
+      (when-let [off (get (deref offs) k)]
+        (let [img (vs.core/rt-block-image-bin off)]
+          (if (and (some? img) (pos? (bytes/len img)))
+            (do (doseq [sp (slot-positions img)]
+                  (let [b (nth sp 1)]
+                    (when-not (or (bytes/zero-at? img b IMG) (tier2-at? img b))
+                      (let [inner (u32 (read! (+ off (nth sp 0) INNER-OFF) 4) 0)]
+                        (when (>= inner base)
+                          (clojure.core/swap! offs (fn [m] (if (contains? m (bytes/hex-at img b IMG)) m
+                                                             (assoc m (bytes/hex-at img b IMG) inner)))))))))
+                img)
+            (value-canon off)))))))
 
 (defn delta
   "between the old tree's keys (nil for none) and a new walk: {:branch [key…] (the new walk's blobs, the root first)
