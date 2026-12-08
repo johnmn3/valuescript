@@ -1,3 +1,4 @@
+;; gaps: L15-R3-MF2 · constraints: L15 round-3 must-fix 2
 ;; work: L15 host-interop · round-3 must-fix 2, the producer of the vs.fetch REPL trip (THE LINK, boot.vs $lk_nameeq /
 ;; $lk_core_serves); the L15 plan §6 round-3 record.
 ;; Clojure citation: a namespace's own def of a core name — `(ns vs.fetch (:refer-clojure :exclude [get])) (defn get …)` — is

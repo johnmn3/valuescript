@@ -1,3 +1,4 @@
+;; gaps: EM4-C6 · constraints: EM4/C6
 ;; intern_table_test.vs — EM4 held half, C6 (2026-10-20 ET): the intern table (program_runtime.vs $tab_intern) is one
 ;; block per text — keywords, chars, vars — across its grows. The table is open addressing in linear memory now (it was
 ;; a persistent kernel HAMT whose every insert kept the superseded path: 13–24 KB a new keyword, probes/kw_create.vs);

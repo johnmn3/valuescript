@@ -1,3 +1,4 @@
+;; gaps: RAM-05 · constraints: C14 C17
 (ns own-dir-require-test
   "RAM-05, C14 + C17 — a program's own directory is a source root.
 

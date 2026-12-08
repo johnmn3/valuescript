@@ -1,3 +1,4 @@
+;; gaps: COLL-ARRAYSEQ · constraints: core.vs prog-h-seq-plain, the producer its header names
 (ns array-seq-live-test
   "A Java array's seq is a view of the array: a store made after `(seq a)` is read through the seq (clojure.lang.ArraySeq
    reads the array at each first). JVM Clojure 1.12.0 answers every row here (0 failures there, 2026-11-24).

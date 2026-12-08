@@ -1,3 +1,4 @@
+;; gaps: EM4-C8 · constraints: EM4/C8
 (ns em4.pointer-value-test
   "EM4 C8 (PROPOSAL.md §3) — the 4D pointer-value's contract (vs/docs/contention-domains.md §2): a pointer-value is
    data (domain, atom, version, path) that designates and never grants; it takes effect only through a deref at its

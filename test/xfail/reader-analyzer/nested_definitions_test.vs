@@ -1,3 +1,4 @@
+;; gaps: RAM-09 · constraints: C23
 (ns nested-definitions-test
   "RAM-09, C23 — a `defmulti` in value position (inside a `do` that is an
    expression, inside a fn body) compiles, and the form answers Clojure's value.

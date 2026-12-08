@@ -1,3 +1,4 @@
+;; gaps: L15-C7 · constraints: L15/C7
 ;; work: L15 host-interop · constraint: C7, compiled path
 ;; Clojure citation: (.count c) is IPersistentCollection.count(), (.nth v i) Indexed.nth(), (.get m k) ILookup.valAt() -
 ;; they answer count/nth/get. RED today: `RUN-TRIP form 0 count` (an uncatchable trip) -- the file is WALLED.

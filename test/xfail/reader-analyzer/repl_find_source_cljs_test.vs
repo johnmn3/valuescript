@@ -1,3 +1,4 @@
+;; gaps: RAM-05 · constraints: C16
 (ns ^:vs/repl repl-find-source-cljs-test
   "RAM-05, C16, the REPL leg — a required namespace is found under any
    of the four extensions `.vs`, `.clj`, `.cljc`, `.cljs`, in that order.

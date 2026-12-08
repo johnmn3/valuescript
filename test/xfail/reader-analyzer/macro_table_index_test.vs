@@ -1,3 +1,4 @@
+;; gaps: RAM-01 · constraints: C1
 (ns macro-table-index-test
   "C1, read BY INDEX: `vs.macros/builtin-macro-name?` and
    `vs.analyzer/lookup-macro` answer every name of `vs.macros/builtin-macro-names`, and a non-member nil / false.

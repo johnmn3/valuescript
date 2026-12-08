@@ -1,3 +1,4 @@
+;; gaps: L12-CALLMETHOD · constraints: L00 done bar (artifact freshness)
 (ns vs.jit-backend-call-method-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]))
 

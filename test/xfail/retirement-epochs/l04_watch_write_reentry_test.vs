@@ -1,3 +1,4 @@
+;; gaps: L04-R6 · constraints: L04 round 6
 ;; vs-test-timeout: 300
 (ns l04-watch-write-reentry-test
   "L04 round 6 -- the run-trap twin of l04_watch_write_keeps_held_versions_test.vs. A version the program held across

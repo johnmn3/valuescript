@@ -1,3 +1,4 @@
+;; gaps: RE-14 · constraints: L04/C18
 ;; vs-test-timeout: 300
 (ns l04-c18-unit-scan-cost-test
   "L04 C18 (RE-14, perf) -- FAILS TODAY: no unit scan exists. First red:

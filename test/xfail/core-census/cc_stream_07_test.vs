@@ -1,3 +1,4 @@
+;; gaps: CC-STREAM-07 · constraints: L09 round 5 M1 (mesh-only)
 ;; CC-STREAM-07 — cross-thread rendezvous over SAB (worker A writes, worker B reads).
 ;;
 ;; MESH-ONLY (L09 round 5, M1; master plan rule 5: no permanently red file in the default suite). Every assertion is a worker-to-worker handoff.

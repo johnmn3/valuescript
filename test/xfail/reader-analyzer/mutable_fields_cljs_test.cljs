@@ -1,3 +1,4 @@
+;; gaps: RAM-03 · constraints: C8
 (ns mutable-fields-cljs-test
     "RAM-03, C8, the CLJS leg — a `^:mutable` field, and a set!-evidenced
    field, persist across method calls and `(.-f inst)` answers the value.

@@ -1,3 +1,4 @@
+;; gaps: NF2 · constraints: L12/C7 L12/C10
 (ns vs.jit-backend-closure-width-dsl-test
   "NF2 probe (plan: L12 C7/C10) — the DSL backend frames a 5-capture value-position closure without a gap.
 

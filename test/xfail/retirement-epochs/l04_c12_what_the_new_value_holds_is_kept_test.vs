@@ -1,3 +1,4 @@
+;; gaps: RE-1 · constraints: L04/C12
 ;; vs-test-timeout: 300
 (ns l04-c12-what-the-new-value-holds-is-kept-test
   "L04 C12 -- FAILS TODAY (R4: the counters row does not exist; R9 passes

@@ -119,9 +119,11 @@ blocks are within 2,000 of the reading taken before the atom existed. The progra
 
 **The known-gap report.** `scripts/known-gaps` prints `.unresolved-callees` by class, `.core-roster-unserved` by
 verdict, `test/xfail/` by area and `.host-unserved` by host, each entry with its reason, and `--counts` prints the
-totals. MEASURED 2026-12-08: `unresolved-callees=45 (GAP 1 HOST 42 INTRINSIC 2) · core-roster-unserved=59 (no-member 23
-resolves 36) · test/xfail=130 files in 20 areas, 30 gap ids · host-unserved=98 (CARRIER 18 FAMILY 63 VERB 17) over 6
-hosts`. Before it: MEASURED 2026-12-04:
+totals. Every `test/xfail/` file names its gap on a `;; gaps:` line in its first 15 lines: the id its own header or its
+area's README already cited (the 94 that had none were labeled 2026-12-08). MEASURED 2026-12-08, after that labeling:
+`unresolved-callees=45 (GAP 1 HOST 42 INTRINSIC 2) · core-roster-unserved=59 (no-member 23 resolves 36) ·
+test/xfail=130 files in 20 areas, 99 gap ids · host-unserved=98 (CARRIER 18 FAMILY 63 VERB 17) over 6 hosts`; before
+it the same day, `… 30 gap ids …`. Before that: MEASURED 2026-12-04:
 `unresolved-callees=48 (GAP 1 HOST 45 INTRINSIC 2) · core-roster-unserved=59 (no-member 23 resolves 36) ·
 test-xfail=130 files in 20 areas, 30 gap ids` (after SIMD-LINK-1, below).
 

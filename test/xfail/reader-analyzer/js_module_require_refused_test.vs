@@ -1,3 +1,4 @@
+;; gaps: RAM-06 RAM-07 · constraints: C20
 (ns ^:vs/repl js-module-require-refused-test
   "RAM-06, C20 — a `:require` spec that names a JavaScript module (a
    string head, `^:js`, or `:npm/version`) is refused, naming the module and the ruling:

@@ -1,3 +1,4 @@
+;; gaps: ALLOC-01 ALLOC-02 · constraints: L03/C1 L03/C2 L03/C5
 ;; vs-test-timeout: 300
 (ns alloc-thread-id-test
   "ALLOC-01/ALLOC-02 — C1, C2, C5. Constraints: L03.

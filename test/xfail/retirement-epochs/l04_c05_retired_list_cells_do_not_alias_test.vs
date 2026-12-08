@@ -1,3 +1,4 @@
+;; gaps: RE-2 · constraints: L04/C5
 ;; vs-test-timeout: 180
 (ns l04-c05-retired-list-cells-do-not-alias-test
   "L04 C5 -- FAILS TODAY (R10: RT_RETIRED_BASE/N_OFF collide with SS_REG_SLOT 492

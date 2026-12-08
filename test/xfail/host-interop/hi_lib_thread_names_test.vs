@@ -1,3 +1,4 @@
+;; gaps: L15-R3-MF2 L06-C14 · constraints: L06/C14
 ;; work: post-L15r3 (the L15 round-3 audit's must-fix 2) -> REWRITTEN by L06 C14: THE
 ;; LINK's rule (boot.vs $lk_nameeq / $lk_core_serves) as it lands on vs.thread's names.
 ;; THE RULE THIS FILE'S FIRST VERSION PINNED: in a PROGRAM link a `vs.` def of a name the template serves binds its QUALIFIED
