@@ -656,6 +656,10 @@
                   d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (.slice p i (inc i)))) (range (.-length p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
                   _ (mp/delete! (str tree "/" d "/encode.out"))
+                  ;; the census compiles the port's emitter (wat-port.vs) only when <d>/wat-port.wasm is absent, so it
+                  ;; goes with each leg as ke.wasm does. MEASURED before (2026-12-08): boot's of 12-07 emitted no
+                  ;; inline test (main's transpile.vs), the fresh encoder did — KERNEL-ENCODE-PARITY 377/488, refused
+                  _ (mp/delete! (str tree "/" d "/wat-port.wasm"))
                   crc (run-log! ["bash" "toolchain/kernel-census" port "k1" ".work/vs-build-k/ke.wasm" d]
                                 {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_CENSUS_JOBS" (str jobs)}} cl)
                   ctext (file/read-file cl)]
