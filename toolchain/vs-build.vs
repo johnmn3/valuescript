@@ -627,6 +627,46 @@
   [t]
   (apply str (keep (fn [l] (when (or (mp/starts-with? l "K ") (mp/starts-with? l "R ")) (str l "\n"))) (text-lines (or t "")))))
 
+(defn- census-encode!
+  "THE CENSUS'S ENCODE: the defn texts `texts` (each one form, in index order) by the encoder module `enc` against the
+   context <d>/context, <chunk> defns a process (KERNEL_CENSUS_CHUNK, default 1), `jobs` processes side by side; the
+   K/R lines into <d>/encode.out -> [0 the KERNEL-CENSUS line] (its `label`: the port, or the kernel)"
+  [tree aot label mode enc d jobs texts]
+  (let [at (fn [p] (str tree "/" p))
+        run (fn [module args opts] (host/proc-spawn (into [aot "--host" "--dir" (str tree "::/") (at module)] args) (merge {:cwd tree :in :null} opts)))
+        out (mp/buf) err! (fn [s] (mp/buf-add! out (str s "\n")))
+        n (count texts)
+        chunk (let [c (System/getenv "KERNEL_CENSUS_CHUNK")] (if (and c (not= c "")) (parse-long c) 1))
+        starts (vec (range 0 n chunk))
+        ;; the defn texts, <chunk> a file, each a vector of them
+        _ (doseq [s starts]
+            (file/write-file (at (str d "/chunk" s ".vs")) (str "[" (apply str (interpose "\n" (subvec texts s (min n (+ s chunk))))) "]")))
+        k1 (if (= mode "k1") ["k1"] [])
+        one (fn [s] (run enc (into [(str d "/context") (str d "/chunk" s ".vs") (str s)] k1)
+                         {:out :file :out-file (at (str d "/run" s ".out")) :err :file :err-file (at (str d "/run" s ".err"))}))
+        reap (fn [[s id]]
+               (let [r (host/proc-wait id)
+                     o (try (file/read-file (at (str d "/run" s ".out"))) (catch Exception e ""))
+                     e (try (file/read-file (at (str d "/run" s ".err"))) (catch Exception e ""))]
+                 (mp/delete! (at (str d "/run" s ".out"))) (mp/delete! (at (str d "/run" s ".err")))
+                 (if (= 0 (:exit r))
+                   (kr-lines o)
+                   (let [f (str "kernel-census: defns " s ".. rc " (:exit r) ": " (tail-bytes e 300))]
+                     (err! f) (str f "\n")))))
+        ;; THE CHUNKS SIDE BY SIDE: `jobs` at a time, each its own process over its own input; reaped in chunk
+        ;; order, by id (the corpus harvest is this process's child too: never wait on whichever ends first)
+        done (loop [todo starts live [] done []]
+               (cond
+                 (and (seq todo) (< (count live) jobs)) (recur (rest todo) (conj live [(first todo) (one (first todo))]) done)
+                 (seq live) (recur todo (subvec live 1) (conj done (reap (first live))))
+                 :else done))
+        enc-out (apply str done)
+        cnt (fn [pfx] (count (filter (fn [l] (mp/starts-with? l pfx)) (text-lines enc-out))))
+        line (str "KERNEL-CENSUS: " label " " mode " · defns " n " · written " (cnt "K ") " · refused " (cnt "R ")
+                  " · failed " (cnt "kernel-census: "))]
+    (file/write-file (at (str d "/encode.out")) enc-out)
+    [0 (str (mp/buf-str out) line "\n")]))
+
 (defn kernel-census!
   [tree aot port mode enc d jobs]
   (let [at (fn [p] (str tree "/" p))
@@ -660,39 +700,9 @@
           [1 (str "kernel-census: plan rc " prc ": " (tail-bytes (try (file/read-file (at (str d "/plan.err"))) (catch Exception e "")) 400))]
           (let [_ (when-not fresh (file/write-file (at (str d "/plan.src")) psha))
                 spans (mapv (fn [l] (let [w (split-words l)] [(parse-long (nth w 0)) (parse-long (nth w 1))]))
-                            (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns"))))))
-                n (count spans)
-                chunk (let [c (System/getenv "KERNEL_CENSUS_CHUNK")] (if (and c (not= c "")) (parse-long c) 1))
-                starts (vec (range 0 n chunk))
-                ;; the defn texts, <chunk> a file, each a vector of the defns' source bytes (byte spans, as `plan --defns` gives them)
-                _ (doseq [s starts]
-                    (file/write-file (at (str d "/chunk" s ".vs"))
-                                     (str "[" (apply str (interpose "\n" (map (fn [[a b]] (subs src a b)) (subvec spans s (min n (+ s chunk)))))) "]")))
-                k1 (if (= mode "k1") ["k1"] [])
-                one (fn [s] (run enc (into [(str d "/context") (str d "/chunk" s ".vs") (str s)] k1)
-                                 {:out :file :out-file (at (str d "/run" s ".out")) :err :file :err-file (at (str d "/run" s ".err"))}))
-                reap (fn [[s id]]
-                       (let [r (host/proc-wait id)
-                             o (try (file/read-file (at (str d "/run" s ".out"))) (catch Exception e ""))
-                             e (try (file/read-file (at (str d "/run" s ".err"))) (catch Exception e ""))]
-                         (mp/delete! (at (str d "/run" s ".out"))) (mp/delete! (at (str d "/run" s ".err")))
-                         (if (= 0 (:exit r))
-                           (kr-lines o)
-                           (let [f (str "kernel-census: defns " s ".. rc " (:exit r) ": " (tail-bytes e 300))]
-                             (err! f) (str f "\n")))))
-                ;; THE CHUNKS SIDE BY SIDE: `jobs` at a time, each its own process over its own input; reaped in chunk
-                ;; order, by id (the corpus harvest is this process's child too: never wait on whichever ends first)
-                texts (loop [todo starts live [] done []]
-                        (cond
-                          (and (seq todo) (< (count live) jobs)) (recur (rest todo) (conj live [(first todo) (one (first todo))]) done)
-                          (seq live) (recur todo (subvec live 1) (conj done (reap (first live))))
-                          :else done))
-                enc-out (apply str texts)
-                cnt (fn [pfx] (count (filter (fn [l] (mp/starts-with? l pfx)) (text-lines enc-out))))
-                line (str "KERNEL-CENSUS: " port " " mode " · defns " n " · written " (cnt "K ") " · refused " (cnt "R ")
-                          " · failed " (cnt "kernel-census: "))]
-            (file/write-file (at (str d "/encode.out")) enc-out)
-            [0 (str (mp/buf-str out) line "\n")]))))))
+                            (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns"))))))]
+            ;; the defn texts are the port's source bytes (byte spans, as `plan --defns` gives them)
+            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (subs src a b)) spans))))))))
 
 ;; the K lines' hex bodies (the parity reads them)
 (defn- hexval [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) (<= 65 c 70) (- c 55) :else (throw (ex-info "kernel-records: a body is no hex" {}))))
@@ -893,6 +903,74 @@
                         (say! (str "kernel " p ": parity NOT RUN — no wat2wasm on this box's PATH (wabt 1.0.39, toolchain/pins.tsv): its census bodies are unchecked against wabt")))
                       (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
                       (recur (rest ps) (if wabt unchecked (conj unchecked p))))))))))))))
+
+;; ── THE KERNEL LEG, WAT-FREE — kernel.wasm from vs.kernel.wasm.kernel's module-form on the native launcher ─────────────
+;; scripts/kernel-rebuild writes the kernel's WAT under wasmtime and wabt assembles it; neither is on every box. This leg
+;; takes the road the kernel PORTS take to the template (THE FOLD: census → kernel-assemble): vs-to-wat.vs `census`
+;; writes the module's context and its defns, each read back equal to the form it was printed from (or refused) → the
+;; census encodes every defn (kernel-encode.vs, k1, `jobs` processes) → kernel-assemble.vs writes the module from the
+;; bodies and the context (K1's ks_lowered with it) → toolchain/validate.vs reads it valid. Where wasmtime and wabt are
+;; on the PATH, kernel-rebuild's kernel is built too and the two must be the same bytes (KERNEL-PARITY).
+
+(defn- kernel-wasm-leg
+  "-> [rc text]; the kernel module at <tree>/.work/vs-build-kw/kernel.wasm"
+  [tree w aot jobs]
+  (let [d ".work/vs-build-kw" at (fn [p] (str tree "/" p))
+        out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
+        fail (fn [s] (say! s) [1 (mp/buf-str out)])
+        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree} (at (str d "/compile-" wasm ".log"))))
+                              nil
+                              (str src " did not compile (" (at (str d "/compile-" wasm ".log")) ")")))
+        run (fn [args] (host/proc-run (into [aot "--host" "--dir" (str tree "::/")] args) {:cwd tree :in :null :out :capture :err :capture}))]
+    (delete-tree! (at (str d "/run"))) (mkdirs! (at d))
+    (let [t0 (System/currentTimeMillis)
+          e1 (tool "src/vs/kernel/wasm/vs-to-wat.vs" "vs-to-wat.wasm")]
+      (if e1
+        (fail (str "kernel leg: " e1))
+        (let [_ (say! (str "kernel leg: driver compiled (" (quot (- (System/currentTimeMillis) t0) 1000) " s)"))
+              ci (run [(at (str d "/vs-to-wat.wasm")) (str d "/context") "census" (str d "/defns.txt")])
+              cl (or (first (filter (fn [l] (mp/starts-with? l "CENSUS-INPUT:")) (text-lines (str (:out ci))))) "")]
+          (say! (str (:out ci) (:err ci)))
+          (if (not= 0 (:exit ci))
+            (fail (str "kernel leg: census input refused (rc " (:exit ci) ") " cl))
+            (let [texts (vec (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns.txt"))))))
+                  ;; the encoder: the kernel ports' own (<w>/ke.wasm) when this build compiled it, else compiled here
+                  _ (if (> (mp/file-size (str w "/ke.wasm")) 0)
+                      (file/write-file (at (str d "/ke.wasm")) (file/read-file (str w "/ke.wasm")))
+                      (tool "toolchain/kernel-encode.vs" "ke.wasm"))
+                  ;; the census's key (as kernel-leg's): its inputs' bytes — the context, the defns, the encoder
+                  ckey (str (sha-file (at (str d "/context"))) " " (sha-file (at (str d "/defns.txt"))) " " (sha-file (at (str d "/ke.wasm"))) " k1")
+                  kept (and (> (mp/file-size (at (str d "/encode.out"))) 0)
+                            (= ckey (try (file/read-file (at (str d "/encode.key"))) (catch Exception _ ""))))
+                  _ (when (not kept) (mp/delete! (at (str d "/encode.out"))) (mp/delete! (at (str d "/encode.key"))))
+                  [crc ct] (if kept
+                             [0 (str "kernel-census: kept (encode.key unchanged)\n" (file/read-file (at (str d "/census.log"))))]
+                             (census-encode! tree aot "vs.kernel.wasm.kernel" "k1" (str d "/ke.wasm") d jobs texts))
+                  ok (and (= crc 0) (contains-text? ct "refused 0 · failed 0"))
+                  _ (when (and ok (not kept))
+                      (file/write-file (at (str d "/census.log")) (str (last-line ct) "\n"))
+                      (file/write-file (at (str d "/encode.key")) ckey))]
+              (say! (trimmed ct))
+              (if (not ok)
+                (fail (str "kernel leg: census " (last-line ct)))
+                (let [e2 (tool "toolchain/kernel-assemble.vs" "kernel-assemble.wasm")
+                      a (when (nil? e2) (run [(at (str d "/kernel-assemble.wasm")) "k1" (str d "/encode.out") (str d "/kernel.wasm") (str d "/context")]))]
+                  (cond
+                    e2 (fail (str "kernel leg: " e2))
+                    (not= 0 (:exit a)) (fail (str "kernel leg: kernel-assemble rc " (:exit a) ": " (tail-bytes (str (:out a) (:err a)) 400)))
+                    :else
+                    (let [_ (say! (trimmed (str (:out a))))
+                          e3 (tool "toolchain/validate.vs" "validate.wasm")
+                          v (when (nil? e3) (run [(at (str d "/validate.wasm")) (str d "/kernel.wasm")]))
+                          kb (file/read-file (at (str d "/kernel.wasm")))]
+                      (cond
+                        e3 (fail (str "kernel leg: " e3))
+                        (not= 0 (:exit v)) (fail (str "kernel leg: the kernel is not valid: " (trimmed (str (:out v) (:err v)))))
+                        (not (contains-text? kb "ks_lowered")) (fail "kernel leg: the assembled kernel carries no ks_lowered export — not K1, refused")
+                        :else
+                        (do (say! (str "KERNEL-LEG: kernel.wasm " (subs (sha-file (at (str d "/kernel.wasm"))) 0 16) " " (mp/file-size (at (str d "/kernel.wasm")))
+                                       " B · defns " (count texts) " · valid · K1 (ks_lowered) · " (quot (- (System/currentTimeMillis) t0) 1000) " s"))
+                            [0 (mp/buf-str out)])))))))))))))
 
 ;; ── THE BY-FORM BUILDER LINK — vs.main.seslink/link-stream!, the one link (the front's dev image runs it too) ──────────
 ;; What toolchain/byform-link added around the link, kept here: the procedure check (was scripts/check-procedure-current)
@@ -1159,20 +1237,36 @@
       (when (nil? link) (System/exit 0))
       (let [k (str tree "/src/vs/kernel/wasm")]
         (when kernel
-          (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
-          (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
-                                         {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
-                          (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
-            (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
-          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
-            (file/write-file (str w "/kernel.exports") (or (:out x) ""))
-            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1)))
-          (file/write-file (str k "/kernel.wasm") (file/read-file (str w "/kernel.wasm")))
-          (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
-            (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
-          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
-            (file/write-file (str w "/runtime.exports") (or (:out x) ""))
-            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1)))
+          ;; the WAT-free leg runs on every box; kernel-rebuild's (wasmtime + wabt) beside it where those are on the PATH
+          (let [[krc kt] (kernel-wasm-leg tree w (first host-cmd) jobs)
+                kw (str tree "/.work/vs-build-kw/kernel.wasm")
+                wabt (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))]
+            (file/write-file (str w "/kernel-leg.log") kt)
+            (print kt) (flush)
+            (when (not= krc 0) (say "kernel leg FAILED (" w "/kernel-leg.log): " (last-line kt)) (System/exit 1))
+            (if (not wabt)
+              (do (say "kernel leg: KERNEL-PARITY NOT RUN — no wasmtime and wat2wasm on this box's PATH (toolchain/pins.tsv): kernel-rebuild's kernel is not built beside it")
+                  (when land (say "REFUSED --land: the kernel's parity with kernel-rebuild + wabt NOT RUN") (System/exit 1)))
+              (do
+                (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
+                (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
+                                               {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
+                                (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
+                  (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
+                (if (= (sha-file kw) (sha-file (str w "/kernel.wasm")))
+                  (say "KERNEL-PARITY: the WAT-free kernel and kernel-rebuild + wabt's are the same bytes")
+                  (do (say "KERNEL-PARITY: DIFFERS — " kw " " (mp/file-size kw) " B · " w "/kernel.wasm " (mp/file-size (str w "/kernel.wasm")) " B") (System/exit 1)))))
+            (file/write-file (str k "/kernel.wasm") (file/read-file kw)))
+          (if (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+            (do
+              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
+                (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
+              (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
+                (file/write-file (str w "/runtime.exports") (or (:out x) ""))
+                (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1))))
+            ;; no WAT-free runtime leg yet: the installed runtime.wasm is kept, and must already be K1
+            (do (say "runtime leg NOT RUN (no wasmtime and wat2wasm): the installed runtime.wasm kept")
+                (when (not (contains-text? (file/read-file (str k "/runtime.wasm")) "ks_lowered")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1))))
           (say "kernel K1 " (subs (sha-file (str k "/kernel.wasm")) 0 16) " " (mp/file-size (str k "/kernel.wasm")) " B · runtime K1 "
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]

@@ -65,6 +65,30 @@
                 (tp/vs-to-wat k/module-form))]
       (spit out wat)
       (println "wrote" out "(" (count wat) "bytes )"))
+    (= mode "census")
+    ;; <output> census <defns-out>: THE KERNEL'S CENSUS INPUT, for the WAT-free kernel leg (toolchain/vs-build.vs) —
+    ;; <output> the module's CONTEXT (every item as it is, every defn cut to its signature: head, name, opts, params;
+    ;; what toolchain/kernel-encode reads for a defn's index space and toolchain/kernel-assemble for the module's
+    ;; items, wat-port.vs `plan --context`'s shape), <defns-out> each defn in full, one a line. Unlike the skeleton no
+    ;; global's value is zeroed: so every printed item and defn is read back here and compared with the form it was
+    ;; printed from, and one that does not read back equal (the skeleton's lossy bigint / float literals) is named and
+    ;; refuses the census (exit 1) rather than reach the encoder changed.
+    (let [items (rest k/module-form)
+          defn? (fn [f] (and (list? f) (or (= (first f) 'wasm/defn) (= (first f) 'wasm/defn-))))
+          cut (fn [f] (if (defn? f) (skel-item f) f))
+          ctx-items (map cut items)
+          ctx (str "(wasm/module " (cs/join " " (map pr-str ctx-items)) ")")
+          defs (filter defn? items)
+          lines (map pr-str defs)
+          nl (filter (fn [l] (cs/includes? l "\n")) lines)
+          lossy (keep (fn [[f l]] (when (not= f (read-string l)) (second f))) (map vector defs lines))
+          ctx-lossy (keep (fn [[f g]] (when (not= f g) (if (defn? f) (second f) (take 2 f)))) (map vector ctx-items (rest (read-string ctx))))]
+      (spit out ctx)
+      (spit (nth args 2) (cs/join "\n" lines))
+      (println (str "CENSUS-INPUT: items " (count items) " · defns " (count defs) " · context " (count ctx) " B · lossy "
+                    (+ (count lossy) (count ctx-lossy)) " · multi-line " (count nl)))
+      (doseq [x (concat lossy ctx-lossy)] (println (str "LOSSY " (pr-str x))))
+      (when (or (seq lossy) (seq ctx-lossy) (seq nl)) (System/exit 1)))
     (= mode "skeleton")
     ;; one pr-str per item, joined in one pass (clojure.string/join) — pr-str of the whole vector folds its
     ;; pieces pairwise, re-copying the growing text per item
