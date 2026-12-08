@@ -19,7 +19,6 @@ vs.analyzer/rv-ctor
 vs.analyzer/rv-sub-let
 vs.analyzer/rv-temps
 vs.analyzer/rv-usym?
-vs.analyzer/rvm-binds
 vs.analyzer/rvm-ext
 vs.analyzer/rvm-find
 vs.analyzer/rvm-tname

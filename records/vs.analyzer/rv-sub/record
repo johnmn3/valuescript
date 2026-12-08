@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rv-sub
 source src/vs/analyzer.vs
-span sha256:0d09e73655c74765903279a95a0d6657fca2eedd0a1072febf10b848ba2e29e1 1927
-module fn fn.wasm sha256:c31d31ce6e33bb840cdda4a5755a1eb50a36c41a746555650324daaafb14b323 9062 kind=1
+span sha256:5cdce74297c6ca8edd6245bf61c6fbbf26f5860533ee30a7400fa7402c876282 2105
+module fn fn.wasm sha256:018ba5012fba2cb18558408827b3f016a5640c805c3b2bd7bf0e41ed8478c45c 9232 kind=1
 leaf fn 0 "vs.analyzer/form-mentions?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -16,21 +16,23 @@ leaf fn 9 "identity"
 leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "vs.analyzer/rvm-hit"
 leaf fn 12 "vs.analyzer/rvm-call"
-leaf fn 13 "vs.analyzer-scope/sc-lookup"
-leaf fn 14 "let"
-leaf fn 15 "loop"
-leaf fn 16 "vs.analyzer/rv-sub-let"
-leaf fn 17 "if"
-leaf fn 18 "do"
-leaf fn 19 "recur"
-leaf fn 20 "when"
-leaf fn 21 "when-not"
-leaf fn 22 "if-not"
-leaf fn 23 "and"
-leaf fn 24 "or"
-leaf fn 25 "cond"
-leaf fn 26 "vs.analyzer/lu-macro?"
-leaf fn 27 "syntax-quote"
+leaf fn 13 "vs.analyzer/rvm-if-hit?"
+leaf fn 14 "vs.analyzer/rvm-if-call"
+leaf fn 15 "vs.analyzer-scope/sc-lookup"
+leaf fn 16 "let"
+leaf fn 17 "loop"
+leaf fn 18 "vs.analyzer/rv-sub-let"
+leaf fn 19 "if"
+leaf fn 20 "do"
+leaf fn 21 "recur"
+leaf fn 22 "when"
+leaf fn 23 "when-not"
+leaf fn 24 "if-not"
+leaf fn 25 "and"
+leaf fn 26 "or"
+leaf fn 27 "cond"
+leaf fn 28 "vs.analyzer/lu-macro?"
+leaf fn 29 "syntax-quote"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-sub-from

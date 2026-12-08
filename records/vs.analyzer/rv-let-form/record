@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rv-let-form
 source src/vs/analyzer.vs
-span sha256:e311101c7c47323b392d8d2f2dd1bc5fa14be503b53b5b90f2f661c1fef9731a 2478
-module fn fn.wasm sha256:b08ad265998015cdaf7c91e18a7267506aebe802712ca1aa3ba3ccce88d90ba7 5317 kind=1
+span sha256:5a43d9064618e9c9652860a8741970d237764bebd13d6cef9439d3a42f2a6390 2428
+module fn fn.wasm sha256:490c13b626158e3cdc8f20d9544504cc8838d54187b932f8dbc70400f242be4c 5278 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/rv-ctor"
@@ -25,9 +25,8 @@ leaf fn 18 "values-equal"
 leaf fn 19 "vs.analyzer/rvm-usable"
 leaf fn 20 "vs.analyzer/rvm-ext"
 leaf fn 21 "vs.analyzer/rv-sub-let"
-leaf fn 22 "vs.analyzer/rvm-binds"
-leaf fn 23 "vs.analyzer/form-mentions?"
-leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 22 "vs.analyzer/form-mentions?"
+leaf fn 23 "vs.analyzer/accumulator-3"
 inline vs.analyzer/rv-any-mentions?
 inline vs.analyzer/rv-binds
 inline vs.analyzer/rv-temps

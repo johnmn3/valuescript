@@ -15,6 +15,7 @@ vs.analyzer/form-set?
 vs.analyzer/local-head?
 vs.analyzer/rv-index
 vs.analyzer/rvm-param?
+vs.analyzer/rvm-rebinds?
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

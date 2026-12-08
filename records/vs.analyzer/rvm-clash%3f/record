@@ -1,16 +1,17 @@
 vs-record 1
 name vs.analyzer/rvm-clash?
 source src/vs/analyzer.vs
-span sha256:c7341783f278af845d00231120eaa5c9d49fd6307be57d4c5ef57a4b030d3f31 666
-module fn fn.wasm sha256:b7b034be279cdfeb3ae2c68b44e0a5b8cb670e91228c475aef6e8fa8e12ec6d2 3303 kind=1
+span sha256:4d5e203c5091537559c9cdee96c468038d7cbf82a1dbe0d9848d29196dd2c42b 753
+module fn fn.wasm sha256:7a42eeb8062f4a59cd0e86a9639caef1e893d9a50d120f33dfb901e7beb91080 3474 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.analyzer-scope/sc-lookup"
 leaf fn 5 "vs.analyzer/form-mentions?"
-leaf fn 6 "vs.analyzer/form-set?"
-leaf fn 7 "vs.analyzer/rvm-clash?"
+leaf fn 6 "vs.analyzer/rvm-rebinds?"
+leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 8 "vs.analyzer/rvm-clash?"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rvm-param?
