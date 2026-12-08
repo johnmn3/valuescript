@@ -1578,7 +1578,13 @@
                                                   m (:leaves (rec i))))
                                         m (range lo hi))))
                           {} starts)
-        kcov (atom (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo)))
+        ;; THE INSTALLED BUNDLE STANDS (records.py units_of, its note of 2026-12-07): in a whole-file write a record the
+        ;; session held before its first mapped request ran is the bundle's `inst` — no request of this write framed it,
+        ;; so it is no late body and its closures are no orphans, whoever names it. `--forms` is not changed
+        first-mapped (if every 0
+                         (or (reduce (fn [m [rid lo hi]] (if (and (in-req? rid) (or (nil? m) (< lo m))) lo m)) nil starts) 0))
+        kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
+                         (range first-mapped)))
         walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil)
         late-add! (fn [dr x] (swap! late (fn [m] (assoc m dr (conj (get m dr []) (atom x))))))]
     ;; the walk: the records no K row covers go by their names

@@ -523,6 +523,19 @@ def units_of(sdir, out, reqsrc, every=False):
                 t = lb.decode('latin1')
                 if ('/' in t[1:] or t.startswith('clo-')) and t not in firstleaf: firstleaf[t] = rid
     for r0, k in kinfo.items(): kcov.update(range(r0, r0 + k['nr']))
+    # THE INSTALLED BUNDLE STANDS (a whole-file write: THE SESSION's harvest). A record the session held before its first
+    # mapped request ran is the bundle's `inst` — no request of this write framed it, so it is no late body and its
+    # closures are no orphans, whoever names it. MEASURED 2026-12-07 (079c6429145, a harvest of analyzer.vs + core.vs
+    # over pair 919a8118a56dc79c, dump kept): firstleaf gave an installed definition a definer the moment a recompiled
+    # form named it as a leaf, so (1) 34 installed vs.core definitions the analyzer's forms name were written again
+    # from their installed modules as late bodies (`order 1000000`) — prog--apply--2, prog--meta--1, prog-h-cpr and
+    # prog-h-type-object lost their `deps`, their stamps and an `inline` line that way, as 35 records of the tree had
+    # before them — and (2) prog-h-fold-slices' five closures, whose cids prog-h-fold-site (named by the recompiled
+    # prog-h-c9-vsum) holds too, went out as five spanless `_/clo-…` records of core.vs: linkstream refused the tree,
+    # `5 stale records`. `--forms` (eve's mint) keeps its own homing rules below and is not changed here
+    if not every:
+        first_mapped = min((starts[rid][0] for rid in reqsrc if rid in starts), default=0)
+        kcov.update(range(first_mapped))
     for rid, (lo, hi) in starts.items():
         cur = None
         for i in range(lo, hi):
