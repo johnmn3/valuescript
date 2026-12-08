@@ -170,7 +170,7 @@ jobs:
             fi
             gcc $C -I$A/out -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/win32" \
               -DVS_AOT_DIR="\"$PWD/$A\"" -DVSEN_AOT_DIR="\"$PWD/$A\"" -DVS_ROOT="\"$PWD\"" \
-              -Wno-unused-function -o $A/out/vs.exe $A/vs.c $L -lwinmm
+              -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c $L -lwinmm
             gcc $C -o $A/out/engine-manifest.exe $A/win32/engine-manifest.c $A/win32/vs_platform_win32.c -static -lws2_32 -lbcrypt || true
             $A/out/engine-manifest.exe "$(pwd)/$A" "$(pwd)/$A/out" || true
             if ! bash toolchain/engine-prebuilt/build-and-pack.sh windows-x86_64 "$PWD" "$dest"; then
