@@ -12,7 +12,7 @@ export { ProgramDO } from './do.mjs';       // the Durable Object class a bundle
 
 const live = new Live((env, own) => {
   const p = new Program(program, {
-    env: envOf(env, { VS_HOST: 'cloudflare-worker', VS_HOST_OPS: 'http,fetch,timer,kv,do,binding,analytics,random' }),
+    env: envOf(env, { VS_HOST: 'cloudflare-worker', VS_HOST_OPS: 'http,fetch,timer,kv,do,binding,analytics,random,d1' }),
   });
   p.ops = bindOps(p, { ...own, ...commonOps, ...bindingOps(env || {}, null) });
   return p;
