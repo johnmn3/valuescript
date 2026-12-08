@@ -2,7 +2,7 @@
  * vs-embed-native — the dynamic-link ABI's dev protocol (docs/dynamic-link-abi.md §6) served by NATIVE modules:
  * the C embedder vs/term/hosts/c/vs-embed.c with wasmtime replaced by the ABI-3 module runtime (vsmod.h, vs-load.c).
  *
- *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
+ *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] [--run <requests>] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
  *   vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]   the worker mesh
  *                   (vs-embed-native-mesh.c: vs-embed mesh's protocol, src/term/hosts/c/mesh.c, over native modules)
@@ -112,10 +112,28 @@ __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what
 
 /* ── rows ──────────────────────────────────────────────────────────────────────────────────────────────────── */
 static pthread_mutex_t out_mu = PTHREAD_MUTEX_INITIALIZER;
+/* THE RUN (`--run <requests>`, vs run's incremental path, src/vs/main/run.vs): the requests are read from that file and
+ * the program owns this process's stdio — while a delta's records run (serve_frame: in_prog) the image's fd 0 and fd 1
+ * are the real ones, its argv the program's (after `--` in the image's argv) and its proc_exit this process's exit.
+ * No row reaches stdout: an E or X row, or a delta's error, goes to stderr and makes the exit 1 */
+static int run_mode, in_prog, run_failed, run_trapped, run_argc;
+static char **run_argv;
+static FILE *req_in;
 static void row(const char *fmt, ...) {
   va_list ap;
   pthread_mutex_lock(&out_mu);
   va_start(ap, fmt);
+  if (run_mode) {
+    char b[1 << 12];
+    vsnprintf(b, sizeof b, fmt, ap);
+    if (b[0] == 'E' || b[0] == 'X' || (b[0] == 'Q' && strstr(b, "delta-error"))) {
+      fprintf(stderr, "vs: %s\n", b);
+      run_failed = 1;
+    }
+    va_end(ap);
+    pthread_mutex_unlock(&out_mu);
+    return;
+  }
   vfprintf(stdout, fmt, ap);
   va_end(ap);
   fputc('\n', stdout);
@@ -220,6 +238,7 @@ static int run_capture(char *const argv[], char *out, size_t cap) {
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
   posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  if (run_mode) posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);   /* THE RUN: a build's notes are not the program's stderr */
   int rc = posix_spawnp(&pid, argv[0], &fa, NULL, argv, environ);
   posix_spawn_file_actions_destroy(&fa);
   close(pfd[1]);
@@ -930,7 +949,7 @@ static int entry_params(const module *m) {
   return (int) (strchr(s, ':') - s);
 }
 static void build_note(int k, size_t n, const rec_t *r) {
-  fprintf(stderr, "vs-embed-native: record %d %zu B %.12s %s emit %lld us cc %lld us dlopen %lld us\n", k, n, r->bt.sha,
+  if (!run_mode) fprintf(stderr, "vs-embed-native: record %d %zu B %.12s %s emit %lld us cc %lld us dlopen %lld us\n", k, n, r->bt.sha,
           r->bt.hit ? "cache-hit" : "built", r->bt.emit_ns / 1000, r->bt.cc_ns / 1000, r->dl_ns / 1000);
 }
 /* the parameter count a load reads: a session record's $entry's (-1: none); a kernel record's one function export's */
@@ -1076,7 +1095,7 @@ static int rec_add_interp(int k, const char *path, const uint8_t *b, size_t n, i
   recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1, 1, 0, M, ir, wb, irn, n};
   M->native_arg = &recs[i];
   pthread_mutex_unlock(&rec_mu);
-  fprintf(stderr, "vs-embed-native: record %d %zu B %.12s interp ir %lld us read %lld us (%zu B IR)\n", k, n, bt.sha,
+  if (!run_mode) fprintf(stderr, "vs-embed-native: record %d %zu B %.12s interp ir %lld us read %lld us (%zu B IR)\n", k, n, bt.sha,
           ens / 1000, (t2 - t1) / 1000, irn);
   return i;
 }
@@ -1416,6 +1435,7 @@ static void load_on(thr_t *th, int id, int ri) {
       last_form_ran = 1;
     } else {
       st = "ran-trapped";
+      if (run_mode) run_trapped = 1;   /* THE RUN: the program stops at its first uncaught throw */
       if ((uint32_t) last_exn_word > 65535) { last_form_value = (int32_t) ((uint32_t) last_exn_word | 0x80000000u); last_form_ran = 1; }
     }
   }
@@ -1561,7 +1581,16 @@ static void stdout_bytes(const unsigned char *b, size_t n) {
 }
 /* the image's fd_write: fd 1 is the rows (above), every other fd WASI's own (vs-load's) */
 static int32_t img_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t done_p) {
-  if (fd != 1) return w_fd_write(I, fd, iov, n, done_p);
+  if (fd != 1 || in_prog) {
+    if (fd == 2 && run_mode && !in_prog) {   /* THE RUN: the session's own notes (W rows) are not the program's stderr */
+      uint32_t t = 0;
+      for (int32_t k = 0; k < n; k++) if (span(I, (uint32_t) iov + 8u * (uint32_t) k, 8)) t += get32(I, (uint32_t) iov + 8u * (uint32_t) k + 4);
+      if (!span(I, (uint32_t) done_p, 4)) return E_INVAL;
+      put32(I, (uint32_t) done_p, t);
+      return E_SUCCESS;
+    }
+    return w_fd_write(I, fd, iov, n, done_p);   /* THE RUN: the program's own stdout */
+  }
   uint32_t total = 0;
   for (int32_t k = 0; k < n; k++) {
     uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;
@@ -1671,16 +1700,18 @@ static char *serve_frame(char *json) {
   }
   last_form_ran = 0;
   prebuild(ks, cnt < 256 ? cnt : 256);
-  for (int pass = 0; pass < 2; pass++)
-    for (int j = 0; j < cnt; j++) {
+  in_prog = run_mode;   /* THE RUN: the program's records run on the real stdio (img_fd_read, img_fd_write) */
+  for (int pass = 0; pass < 2 && !run_trapped; pass++)
+    for (int j = 0; j < cnt && !run_trapped; j++) {
       if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
       if (kinds[j] < 0 && pass == 0) continue;
       char *w = NULL;
       int ri = rec_compile(ks[j], &w);
-      if (ri < 0) { char *a = delta_error(rid, w ? w : "compile"); free(w); return a; }
+      if (ri < 0) { in_prog = 0; char *a = delta_error(rid, w ? w : "compile"); free(w); return a; }
       if (kinds[j] >= 0) recs[ri].kind = kinds[j];
       load_on(&session_thr, id, ri);
     }
+  in_prog = 0;
   long long t1 = now_ns();
   const vsmod_export *tx = tbl_export(&session_thr);
   uint64_t tsz = tx ? img_I->tables[tx->index]->size : 0;
@@ -1695,7 +1726,7 @@ static char *serve_frame(char *json) {
  * loads and calls run here, on the image's thread, between two requests; every other fd is WASI's own (vs-load's) */
 static int32_t img_fd_read0(vs_inst *I, int32_t iovs_p, int32_t niov, int32_t pn);
 static int32_t img_fd_read(vs_inst *I, int32_t fd, int32_t iovs_p, int32_t niov, int32_t pn) {
-  if (fd != 0) return w_fd_read(I, fd, iovs_p, niov, pn);
+  if (fd != 0 || in_prog) return w_fd_read(I, fd, iovs_p, niov, pn);   /* THE RUN: the program's own stdin */
   /* the read point is the embedder's own code: a fault here is the embedder's, never a guest trap (each guest call
    * from here re-arms under pcall) */
   int was = session_thr.host.armed;
@@ -1772,7 +1803,39 @@ static void feed(const void *b, size_t n, int close_after) {
   pthread_cond_broadcast(&sjq.cv);
   pthread_mutex_unlock(&sjq.mu);
 }
-/* the image's imports: WASI (vs-load's), with fd_read, fd_write and the environment shadowed (above) */
+/* THE RUN's argv and exit: while the program runs (in_prog), its own argv (`*command-line-args*`, program-runtime pargv)
+ * and its proc_exit this process's exit, its output flushed — else the session's, as before */
+static int32_t img_args_sizes_get(vs_inst *I, int32_t a, int32_t b) {
+  if (!in_prog) return w_args_sizes_get(I, a, b);
+  int c = H.argc;
+  char **v = H.argv;
+  H.argc = run_argc;
+  H.argv = run_argv;
+  int32_t r = w_args_sizes_get(I, a, b);
+  H.argc = c;
+  H.argv = v;
+  return r;
+}
+static int32_t img_args_get(vs_inst *I, int32_t a, int32_t b) {
+  if (!in_prog) return w_args_get(I, a, b);
+  int c = H.argc;
+  char **v = H.argv;
+  H.argc = run_argc;
+  H.argv = run_argv;
+  int32_t r = w_args_get(I, a, b);
+  H.argc = c;
+  H.argv = v;
+  return r;
+}
+static void img_proc_exit(vs_inst *I, int32_t code) {
+  if (in_prog) {
+    fflush(stdout);
+    fflush(stderr);
+    _exit(code);
+  }
+  w_proc_exit(I, code);
+}
+/* the image's imports: WASI (vs-load's), with fd_read, fd_write, the environment, the argv and proc_exit shadowed (above) */
 static int img_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
   (void) ctx;
   (void) m;
@@ -1780,6 +1843,9 @@ static int img_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
     void *fn = NULL;
     if (!strcmp(im->name, "fd_read") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_read;
     else if (!strcmp(im->name, "fd_write") && !strcmp(im->sig, "iiii:i")) fn = (void *) img_fd_write;
+    else if (!strcmp(im->name, "args_sizes_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_args_sizes_get;
+    else if (!strcmp(im->name, "args_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_args_get;
+    else if (!strcmp(im->name, "proc_exit") && !strcmp(im->sig, "i:")) fn = (void *) img_proc_exit;
     else if (!strcmp(im->name, "environ_sizes_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_sizes_get;
     else if (!strcmp(im->name, "environ_get") && !strcmp(im->sig, "ii:i")) fn = (void *) img_environ_get;
     else fn = wasi_fn(im);
@@ -1906,13 +1972,13 @@ static void load_everywhere(int id, int ri) {
 }
 static void serve(void) {
   char line[256];
-  while (fgets(line, sizeof line, stdin)) {
+  while (fgets(line, sizeof line, req_in ? req_in : stdin)) {
     char op[16];
     int id = 0;
     size_t n = 0;
     if (sscanf(line, "%15s %d %zu", op, &id, &n) != 3) { fprintf(stderr, "vs-embed-native: bad request line\n"); continue; }
     char *p = malloc(n + 1);
-    if (n && !read_full(stdin, p, n)) { free(p); break; }
+    if (n && !read_full(req_in ? req_in : stdin, p, n)) { free(p); break; }
     p[n] = 0;
     long long t0 = now_ns();
     if (!strcmp(op, "ecall")) {
@@ -2033,6 +2099,10 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--symtab") && i + 1 < argc) symtab = argv[++i];
     else if (!strcmp(argv[i], "--engine") && i + 1 < argc) snprintf(engine_path, sizeof engine_path, "%s", argv[++i]);
     else if (!strcmp(argv[i], "--exec-load") && i + 1 < argc) exec_load_abi = !strcmp(argv[++i], "abi");
+    else if (!strcmp(argv[i], "--run") && i + 1 < argc) {   /* THE RUN (row(), above) */
+      if (!(req_in = fopen(argv[++i], "rb"))) { fprintf(stderr, "vs-embed-native: --run %s: %s\n", argv[i], strerror(errno)); return 66; }
+      run_mode = 1;
+    }
     else if (!strcmp(argv[i], "--dir") && i + 1 < argc) { if (ndirs < 64) dirs[ndirs++] = argv[++i]; else ++i; }
     else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* wasmtime's engine flags: natively always on */
     else if (!strcmp(argv[i], "--cwasm") && i + 1 < argc) ++i; /* vs-embed's precompiled image: the native object is
@@ -2040,7 +2110,7 @@ int main(int argc, char **argv) {
     else break;
   }
   if (i >= argc || !ndirs) {
-    fprintf(stderr, "usage: vs-embed-native [--so <image.so>] [--symtab <file>] [--engine <vs-aot>] [--exec-load abi]"
+    fprintf(stderr, "usage: vs-embed-native [--so <image.so>] [--symtab <file>] [--engine <vs-aot>] [--exec-load abi] [--run <requests>]"
                     " --dir <host>::<guest> [--dir …] <image.wasm> <argv…>\n");
     return 2;
   }
@@ -2064,7 +2134,7 @@ int main(int argc, char **argv) {
     symtab = st;
   }
   read_symtab(symtab);
-  fprintf(stderr, "vs-embed-native: %d leg rows, %d function rows from %s\n", nlegs, nfnrows, symtab);
+  if (!run_mode) fprintf(stderr, "vs-embed-native: %d leg rows, %d function rows from %s\n", nlegs, nfnrows, symtab);
   /* WASI: stdio, then every --dir preopened in order (vs-load's fd table); the first is the loader's */
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   for (int k = 0; k < ndirs; k++) {
@@ -2077,6 +2147,23 @@ int main(int argc, char **argv) {
     FD[fdnew(h, 1)].pre = guest;
   }
   int iargc = argc - i;
+  /* THE RUN: the image's argv ends at `--`; what follows is the program's (its argv[0] the image's last word) */
+  for (int k = 1; run_mode && k < iargc; k++)
+    if (!strcmp(argv[i + k], "--")) {
+      run_argc = iargc - k;
+      run_argv = malloc(sizeof(char *) * (run_argc + 1));
+      run_argv[0] = argv[i + k - 1];
+      for (int q = 1; q < run_argc; q++) run_argv[q] = argv[i + k + q];
+      run_argv[run_argc] = NULL;
+      iargc = k;
+      break;
+    }
+  if (run_mode && !run_argv) {
+    run_argc = 1;
+    run_argv = malloc(sizeof(char *) * 2);
+    run_argv[0] = argv[argc - 1];
+    run_argv[1] = NULL;
+  }
   char **iav = malloc(sizeof(char *) * (iargc + 1));
   iav[0] = "valuescript.wasm";
   for (int k = 1; k < iargc; k++) iav[k] = argv[i + k];
@@ -2096,7 +2183,7 @@ int main(int argc, char **argv) {
   if (!img_I->memory || !img_I->memory->shared) die("the image defines no shared memory");
   img_mem = img_I->memory;
   long long t3 = now_ns();
-  fprintf(stderr, "vs-embed-native: image ready: toolchain %lld us, dlopen %lld us, instantiate %lld us (%u functions)\n",
+  if (!run_mode) fprintf(stderr, "vs-embed-native: image ready: toolchain %lld us, dlopen %lld us, instantiate %lld us (%u functions)\n",
           (t1 - t0) / 1000, (t2 - t1) / 1000, (t3 - t2) / 1000, img_mod->d->nfuncs);
   struct sigaction sa;
   memset(&sa, 0, sizeof sa);
@@ -2127,7 +2214,7 @@ int main(int argc, char **argv) {
         pthread_mutex_unlock(&ms[q]->mu);
       }
     }
-    if (!pending) break;
+    if (!pending || run_mode) break;   /* THE RUN exits with its program: a background build is not waited for */
     struct timespec ts;
     clock_gettime(CLOCK_REALTIME, &ts);
     ts.tv_nsec += 20000000;
@@ -2145,11 +2232,12 @@ int main(int argc, char **argv) {
       if (recs[r].im0->ready) promoted++;
       swapped += recs[r].im0->nswapped;
     }
-    fprintf(stderr, "vs-embed-native: records %d: %d from the cache, %d built at load, %d interpreted (%d promoted, %u "
+    if (!run_mode) fprintf(stderr, "vs-embed-native: records %d: %d from the cache, %d built at load, %d interpreted (%d promoted, %u "
                     "functions swapped; tier %s, promote at %u)\n", nrecs, hit, built, interp, promoted, swapped,
             rec_tier_interp ? "interp" : "native", rec_promote);
   }
   if (emitd_in) fclose(emitd_in);
   if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
+  if (run_mode && (run_failed || run_trapped)) return 1;
   return image_exit < 0 ? 0 : image_exit;
 }
