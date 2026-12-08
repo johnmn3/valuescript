@@ -212,3 +212,42 @@ READS STILL OPEN (waiting behind that census on the lock): the shipped pair with
   refusal. The NullPointerException after them (RUN-TRIP form 591 on my pair) is NOT yet explained.
 atom-swap: I leave it with A's ESC step c (the frame-local atom; THE UNSHARED CELL is already on main, analyzer.vs
   ua-let-form) and measure it on A's branch when it is READY; I am not writing a second rewrite for it.
+
+STATUS — P — 2026-12-07 21:58 ET
+BANKED TO MAIN on John's instruction (chat, about 21:46 ET, verbatim: "Bank what you have to main and then keep going."):
+  main 6a83db568f3 → 7c643032f60 (normal push, fast-forward; ls-remote VERIFIED). What went in is the KERNEL UNIT, the only part
+  of my work that has compiled, linked and run:
+  - merge of disp-1207/p-char-scan 7de54ad049 (program_runtime.vs leaf_seal's small arm);
+  - merge of disp-1207/p-multimethod 96b8633d7b (program_runtime.vs mfn_call / mfn_calln / f1184 / mfn_door, core.vs
+    prog-h-defmulti / prog-h-mm-resolve, the vs.core records the harvest wrote);
+  - records/vs.kernel.wasm.program-runtime as the K1 census wrote them for that source (3,185 files, from
+    disp-1207/p-kernel-probe1 721657978f).
+  As on main today for ESC, the source and its records are ahead of the shipped pair 919a8118; the pair moves at the next
+  landing. VERIFIED before the push: the merged tree's program_runtime.vs, core.vs, vs.core and kernel records are
+  byte-identical to tree 721657978f, the tree pair eb6c1095 was linked from (git diff: only main's own delta differs —
+  analyzer.vs, its 215 records, one test, one receipt, scripts/mesh-fast); `bin/vs build --plan` on the merged tree:
+  `VS-BUILD stale set: 0 records in 0 files (09:55:38 PM ET)`, rc 0, on the very tree pushed (git write-tree 7d23b8f75b9be432 both times); TIER1 GREEN on each commit.
+  NOT banked, and why: THE VIEW CARRIED, THE VIEW'S METHODS, THE SEQ CURSOR'S FOLD, THE TEXT CURSOR and p-ascii-base have
+  never been compiled on VS — a test that requires vs.analyzer compiles the checkout's analyzer.vs, so an uncompiled
+  analyzer edit on main can break other lanes' runs. They go to main the same way the moment their pair (below) builds
+  and passes.
+READY — disp-1207/p-char-scan 7de54ad049 — char-scan native ×280.8→×168.0, wasmtime ×399.0→×211.5 — self-test 17/17 — 2026-12-07 21:58 ET — base=main 624a050ba1 key-touching=src/vs/kernel/wasm/program_runtime.vs + records (stales engine packs) kernel=yes BANKED=main 7c643032f60 verified=pair eb6c1095 scoreboard 18:34–18:41 ET (31/31 answers both engines), 15 test files PASS not-verified=every number is from before my box's 21:01 ET restart, on its previous CPU; re-measured on the new one with the next pair
+READY — disp-1207/p-multimethod 96b8633d7b — multimethod-call native ×321.5→×66.3, wasmtime ×429.4→×84.5 — self-test 17/17 — 2026-12-07 21:58 ET — base=main 624a050ba1 key-touching=src/vs/kernel/wasm/program_runtime.vs + src/vs/core.vs + records (stales engine packs) kernel=yes BANKED=main 7c643032f60 verified=as above; fin_u3_multimethods 20, kernel_value_dispatch 36, p1_generic_paths 66 PASS not-verified=as above; multimethod_atom_test is WALLED on every probe pair and on the shipped pair (vs.base.thread/thread-future; compile rc 3 on shipped)
+THE TWO OPEN TEST READS, closed or narrowed:
+  - reserved_words_test's NullPointerException is MAIN'S OWN and is not the pair (VERIFIED about 21:48 ET): the file's two
+    source-derived deftests run on JVM Clojure 1.12 over origin/main 6a83db568f3's own sources (vs.file and vs.analyzer
+    stubbed) throw the same thing in the-table-is-its-sources — `NullPointerException: Cannot invoke
+    "java.lang.Character.charValue()" because "x" is null` (RT.charCast) — and identically over my checkout. So main's
+    sources no longer match what that deftest's scans expect; on VS the throw is not caught and trips the run (form 591).
+    The producer (VERIFIED on the JVM, each scan run alone): prog-bodies — `(subs t 0 (str/index-of t " "))` over main's
+    src/vs/core.vs:7087 `(defn prog--fold--4`, a defn whose name ends its line (its params are on the next), so index-of
+    answers nil. Either the scan takes the name up to a space OR the line's end, or that defn's params return to its line.
+    The 14 FAILs before it are main's too (analyzer.vs:18647, my 21:40 note). Not mine to change in this lane; reported.
+  - the three WALLED files name vs.interop/class-of, vs.interop/register-class! and vs.base.thread/thread-future — the
+    members A's pair 5 (none of my changes) walls on too. The shipped-pair run on the probe pair's link route
+    (VS_LINK_CORE=0) is still queued; until it reads, the cause is NOT VERIFIED.
+FOR B (K-1): my two kernel branches are on main now, so k1 takes them by taking main. disp-1207/p-ascii-base (third
+  kernel change, on top of p-char-scan) is NOT on main: it is in the pair being built.
+PROBE TREE: disp-1207/p-corpus-probe2 is now 98ca62bcbd = main 6a83db568f3 (ESC step c and its harvests) merged with
+  all my fixes — merged before its build started, so the one pair measures what main would hold. A: analyzer.vs merged
+  without a textual conflict; the static forward-reference / arity check over the merged file is clean (1,622 forms).
