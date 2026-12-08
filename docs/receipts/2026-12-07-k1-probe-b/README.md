@@ -63,3 +63,19 @@ dispatcher at 7 or 8, `docs/dynamic-link-abi.md`). Repro (tree `disp-1207/k1` `7
 a probe compiled past `VS_COMPILE_WINDOW_BYTES` calling `vs.toolchain.records/kernel-records` (8 args) threw, direct
 and by apply; the same call unwindowed wrote 3179 defns + context. `vs-build.vs` runs `toolchain/kernel-records.vs`
 (compiled whole) as its own process instead.
+
+## The K-1 link over the WAT-free kernel (2026-12-07 9:16–9:38 PM ET, `1e48d128a83`)
+
+- The corpus harvest of encode.vs's 14 records died `proc: wasmtime: No such file or directory`: `vs build` started
+  session-start's SESSION under wasmtime. Fixed: `harvest-argv` passes `--aot` (the native launcher) where wasmtime is
+  absent (`1e48d128a83`). Then `HARVEST: src/vs/wasm/encode.vs · stale 0` and `RECORDS-CHECK: definitions 19089 ·
+  stale 0 · doubled 0` (VERIFIED); the records committed as `a741ae6a228`.
+- The link over kernel.wasm `ebe0484bc334187e`: the template assembled (`TEMPLATE: built from records … 1855745 B sha
+  8c539e363a69bc4d`; the `kernel.coll_seal_pending not a kernel export` failure is gone), `pairlink rc=0`, DROPDEL-VERIFY
+  OK, `link round 1 … verify rc=0` (+609 s) (VERIFIED). Then `STOP link: ran 720s, past 2x its ledger price (351 s)`,
+  during the final validate of byform.wasm (20,383,495 B).
+- Diagnosis: the priced window held five tool compiles from source into a fresh `<work>/tools` (wat-port 02:26:59,
+  kernel-assemble 02:27:21, bake 02:28:56, dropdel 02:30:21, validate 02:36:39 UTC, each with its first native build);
+  the template's native build alone was outside the price. Fixed at the guard (`3b18a1d86ca`): a tool's compile and a
+  module's first native build are outside the price, the deadline moved by their wall, as the template's was. A
+  helper's compile ran beside the link from 02:26 UTC (a 65 MB native build); the rerun runs alone.
