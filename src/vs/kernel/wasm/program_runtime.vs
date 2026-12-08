@@ -26488,12 +26488,46 @@
      ;; wrapper (a rest-arg builder a call, a second deref and methods read in $mfn_find, contains? and its key mint
      ;; before the get).
      ;; ($mfn_door, the door's lookup, is appended at the module's end: a defn's place in the module is its function index)
+     ;; THE METHOD CACHE (P, 2026-12-08; $mmc_fill at the module's end holds the rules). The door's two reads — the state
+     ;; (a deref: a pin, the atom's word, a keep the open scope gives back at its close) and the methods map's entry —
+     ;; are answered from THIS THREAD's table while the state atom's word is the one an entry was filled under:
+     ;;   (b|1, 0)  -> the state's dispatch fn (slot 4)
+     ;;   (b|1, dv) -> the method the exact arm answered for dv, dv a canonical keyword
+     ;; A hit takes no pin, no keep and no lookup: one word of the atom read and compared (tally_atom_now), twice a call
+     ;; — the second after the dispatch fn ran, which may itself have written the multimethod. Any other dispatch value,
+     ;; any preference, a hierarchy answer, a :default and a miss take the door as before.
      (wasm/defn- mfn_call [b n x y z]
-       (wasm/let [dv 0 st 0]
+       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0 kr 0]
          (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)
            (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x)) (wasm/return (mfn_calln b (pak_acc x))))
-           (wasm/set! st (kderef (wasm/i32-load b :offset 28)))
-           (wasm/set! dv (pcalln (seqat st (seqkind st) 4) n x y z))
+           (wasm/set! a (wasm/i32-load b :offset 28))
+           (wasm/set! k (wasm/bit-or b 1))
+           (wasm/set! e (ptc_entry k 0))
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
+             (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
+               (wasm/set! f (wasm/i32-load e :offset 20))
+               (wasm/set! kr (wasm/i32-load e :offset 24))))
+           (wasm/when (wasm/zero? f)
+             (wasm/set! st (kderef a))
+             (wasm/set! f (seqat st (seqkind st) 4))
+             (mmc_fill k 0 st f)
+             (wasm/set! kr (mmc_reader k st)))
+           ;; THE KEYWORD DISPATCH ($mm_kwdoor at the module's end): `(defmulti area :shape)` over a plain map is the
+           ;; keyword door's one probe, the read `(:shape x)` / `(:shape x d)` compiles to — not the image's generic apply
+           ;; THE READER KEYWORD ($mmc_reader / $mm_krdoor at the module's end): kr is the keyword the dispatch FORM
+           ;; reads off its one argument, kept in the state's slot 6 — one argument over a plain map is that probe too
+           (wasm/set! dv (wasm/if (mm_kwdoor f n x)
+                           (pm_hm_get3 x f (wasm/if (wasm/= n 2) y 0))
+                           (wasm/if (mm_krdoor kr n x)
+                             (pm_hm_get3 x kr 0)
+                             (pcalln f n x y z))))
+           (wasm/when (wasm/>u dv 65535)                              ;; key 0 is the state's entry, never a method's
+             (wasm/set! e (ptc_entry k dv))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/= (wasm/i32-load e :offset 4) dv))
+               (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
+                 (wasm/return (pcalln (wasm/i32-load e :offset 20) n x y z)))))
+           ;; the door: over the state this call already deref'd for its dispatch fn, else the state now
+           (wasm/when (wasm/zero? st) (wasm/set! st (kderef a)))
            (wasm/return (pcalln (mfn_door b st dv) n x y z)))
          (wasm/set! dv
            (wasm/if (wasm/bit-and (wasm/i32-load b :offset 32) (wasm/> n 0))
@@ -30249,7 +30283,7 @@
      ;; vanilla 1BRC fold, serial 100k): `get` 17 % of the process — contains? then get, each minting its own key leaf
      ;; and leaving it to the unit's toss
      (wasm/defn pm_hm_get3 {:export "prog:vs.core/rt-hm-get3"} [m k nf]
-       (wasm/let [x 0 r 0]
+       (wasm/let [x 0 r 0 d :- :f64 0]
          ;; the two legs free the mint they are handed (leg:r.cp / leg:r.g), so each gets its own
          (wasm/when (wasm/zero? (wasm/bit-and (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 237)) (wasm/zero? (sortedp m))))
            (wasm/return (wasm/if (wasm/= (f760 m (k7tokey k)) (box_bool 1)) (f742 m (k7tokey k)) nf)))
@@ -30257,6 +30291,12 @@
          (wasm/when (wasm/bit-and (wasm/>u k 65535) (wasm/= (wasm/i32-load k) 1802988646))
            (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
              (wasm/return (pg_hm_get_kw m k nf))))
+         ;; an INTEGER key ($ksw_iv's two shapes: a raw sub-64K scalar, an INT32 box) probes through the same scratch
+         ;; ($pg_hm_get_num at the module's end): the double $k7tokey would hand kernel tkn, shape for shape
+         (wasm/when (ksw_iv k)
+           (wasm/set! d (wasm/f64-convert-i32-u k))
+           (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+           (wasm/return (pg_hm_get_num m d nf)))
          (wasm/set! x (k7tokey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_get_or m x nf))
@@ -91527,15 +91567,17 @@
        (wasm/let [w 0]
          (wasm/set! w (wasm/bit-and (uzp f) 4095))
          (var_flags_swap v w (wasm/bit-xor w -1))))
+;; P-CHARSCAN (2026-12-07): the answer is the class word's for EVERY string leaf, not only one past 10,216 bytes. The
+;; bound stood because a small leaf's word was never a class (leaf_seal returned early; string.vs string_create wrote
+;; 0), so there was nothing to read; leaf_seal's small arm now writes it, and $str_upos / $str_ccount have read every
+;; leaf's word since P7. Still one atomic load, never a classify, never a write: a small leaf no builder sealed (word
+;; 0), the empty leaf (0) and a leaf led by 0x01 (0 or TXT1's mark, never 1) answer 0 as before.
 (wasm/defn rt_text_ascii_base {:export "prog:vs.core/rt-text-ascii-base"} [x]
-  (wasm/let [n 0]
-    (wasm/when (wasm/<=u x 65535) (wasm/return (cbox_i32 0)))
-    (wasm/when (wasm/zero? (six_leafp x)) (wasm/return (cbox_i32 0)))
-    (wasm/set! n (kernel/string_length x))
-    (wasm/when (wasm/<=u n 10216) (wasm/return (cbox_i32 0)))
-    (wasm/if (wasm/= (kernel/ks_atomic_load32 (wasm/+ x 20)) 1)
-      (cbox_i32 (wasm/+ x 24))
-      (cbox_i32 0))))
+  (wasm/when (wasm/<=u x 65535) (wasm/return (cbox_i32 0)))
+  (wasm/when (wasm/zero? (six_leafp x)) (wasm/return (cbox_i32 0)))
+  (wasm/if (wasm/= (kernel/ks_atomic_load32 (wasm/+ x 20)) 1)
+    (cbox_i32 (wasm/+ x 24))
+    (cbox_i32 0)))
      (wasm/defn f1330b {:export "prog:vs.core/rt-var-flags-swap!"} [v sb cb]
        (var_flags_swap v (wasm/bit-and (uzp sb) 4095) (uzp cb)))
      (wasm/defn f1331 {:export "prog:vs.core/rt-core-var?"} [s] (box_bool (iscv s)))
@@ -94699,9 +94741,193 @@
          (wasm/set! ms (seqat st k 0))
          (wasm/when (wasm/zero? (kernel/cnt (seqat st k 1)))
            (wasm/set! m (vs1_get3 ms dv 0))
-           (wasm/when (wasm/zero? (nilp m)) (wasm/return m)))
+           (wasm/when (wasm/zero? (nilp m))
+             ;; THE METHOD CACHE's fill: the exact arm's answer, for a dispatch value that is a canonical keyword
+             (wasm/when (pkwp dv)
+               (wasm/when (wasm/= (kw_intern (wasm/+ dv 24) (wasm/i32-load dv :offset 16)) dv)
+                 (mmc_fill (wasm/bit-or b 1) dv st m)))
+             (wasm/return m)))
          (vs1_get3 ms (pcall2 (wasm/i32-load b :offset 24) st dv) 0)))
      ;; ── P-MM ── end
+     ;; ── THE METHOD CACHE (P, 2026-12-08) ── appended after every function the module had, so no function index moves.
+     ;; MEASURED before (pair 6ef27a1a, native, n 200,000, a multimethod on `identity` over two keywords): 2,035 ns a
+     ;; call, where a deref of an atom is 864 ns (`(nth @a 4)` in the same loop), a keyword get of a two-entry map 455 and
+     ;; a call of a fn value in a Var 103. The door paid the deref and the get on every call for an answer that changes
+     ;; only when the multimethod is written.
+     ;; THIS THREAD's table is THE PROTOCOL CACHE's ($tmemo 7, $ptc_entry: 512 direct-mapped entries of 32 B, rule 12's
+     ;; per-thread memo — made once, read and written by this thread only, never published), shared entry for entry:
+     ;;   [b|1 : 4][key : 4][0 : 4][state : 4][0 : 4][fn : 4][pad : 8]
+     ;; b|1 is odd, so it is never a protocol entry's name (a leaf, 4-aligned) and $ptc_fn never reads one of these as
+     ;; its own; the words at +12 and +16 are, in both kinds, a counted hold or 0, so either fill gives back what it
+     ;; overwrites with the same two drops. key 0 names the state's DISPATCH FN (slot 4); any other key is a dispatch
+     ;; value and names its METHOD.
+     ;; WHY A HIT IS THE DOOR'S ANSWER. The entry HOLDS its state (THE TALLY: a counted hold taken at the fill, while the
+     ;; open scope still keeps the version $kderef read; dropped when the entry is overwritten), so that block cannot be
+     ;; freed and its address reused while the entry names it: the atom's word equal to the entry's is the same state,
+     ;; never an ABA — and a state is an immutable value, so its slot 4, and its methods map's exact entry for dv while
+     ;; its preferences are empty, are fixed. The exact arm reads no hierarchy and no :default, which is why only it
+     ;; fills. A defmethod, remove-method, remove-all-methods or prefer-method swaps the atom and the word moves. The
+     ;; block b itself is only a salt: were its address reused by another multimethod, that one's state is another
+     ;; block, held apart from this entry's.
+     ;; A dispatch value fills only as a CANONICAL KEYWORD: the block the intern table answers for its own text
+     ;; ($kw_intern, held for the run), so its address is never another value's and a call's dv equal to the entry's is
+     ;; that keyword. A keyword's copy, a string, a number, a vector, nil: the door.
+     ;; The fn an entry answers is called with no keep of the state, so it is held for the run at the fill
+     ;; (tally_permanent, as $ptab_put holds every impl a method table publishes): a multimethod's dispatch fn and its
+     ;; methods are a program's definitions. Leaks bounded by what a program defines and by the entries: at most 512
+     ;; states a thread holds.
+     (wasm/defn- mmc_fill {:return :none} [k key st f]
+       (wasm/let [e 0 o12 0 o16 0]
+         (wasm/when (wasm/<=u f 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/tally_hold st)) (wasm/return))   ;; THE REFUSED HOLD ($ptc_fill's rule)
+         (wasm/drop (kernel/tally_permanent f))
+         (wasm/set! e (ptc_entry k key))
+         (wasm/set! o12 (wasm/i32-load e :offset 12))
+         (wasm/set! o16 (wasm/i32-load e :offset 16))
+         (wasm/i32-store e k)
+         (wasm/i32-store e key :offset 4)
+         (wasm/i32-store e 0 :offset 8)
+         (wasm/i32-store e st :offset 12)
+         (wasm/i32-store e 0 :offset 16)
+         (wasm/i32-store e f :offset 20)
+         (wasm/i32-store e 0 :offset 24)   ;; THE READER KEYWORD's word: none until $mmc_reader writes the state's
+         (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
+         (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
+     ;; ── THE METHOD CACHE ── end
+     ;; ── THE KEYWORD DISPATCH (P, 2026-12-08) ── appended, so no function index moves.
+     ;; A multimethod whose dispatch fn is a KEYWORD — `(defmulti area :shape)`, Clojure's commonest form — applied it
+     ;; through $pcalln, the image's generic apply of a non-fn ($leg_W1 / $leg_W2: a keyword as a fn). MEASURED before
+     ;; (pair 6ef27a1a, native, n 200,000): `(defmulti mk :kind)` 4,246 ns a call against 2,402 for the same multimethod
+     ;; on `(fn [x] (:kind x))`, whose dispatch alone, a compiled `(:kind x)`, is 461. The door is core.vs
+     ;; prog-h-kw-door?'s, test for test — a keyword over a MAP root of typed kind below 2 (a plain map or a record's
+     ;; map; a deftype's map may answer through its own valAt) — and its answer is the one that door gives:
+     ;; rt-hm-get3 (the key scratch's probe), nil the not-found of one argument, the second argument the not-found of
+     ;; two, as `(:k m)` and `(:k m d)` read. Any other receiver, and any other count of arguments (a keyword takes one
+     ;; or two: the generic apply throws its arity), is $pcalln's as before.
+     (wasm/defn- mm_kwdoor [f n x]
+       (wasm/when (wasm/zero? (pkwp f)) (wasm/return 0))
+       (wasm/when (wasm/bit-and (wasm/not= n 1) (wasm/not= n 2)) (wasm/return 0))
+       (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+       (wasm/< (typed_kind x) 2))
+     ;; ── THE KEYWORD DISPATCH ── end
+     ;; ── THE KEY SCRATCH, AN INTEGER KEY (P, 2026-12-08) ── appended, so no function index moves.
+     ;; rt-hm-get3's integer arm minted its key for every get: $k7tokey -> kernel tkn (a staging block, the 9-B leaf
+     ;; [0][the double] string_create copies it into, the staging block's free), hm_get_or_off's probe over that leaf's
+     ;; bytes, then the leaf's free — two allocations and two frees around one probe, where a keyword's get makes none
+     ;; (THE KEY SCRATCH above $key_scratch). An integer key now probes as a keyword does: its key bytes — tkn's own,
+     ;; the tag 0 and the double, 9 B — and their hash written in this thread's key scratch, the probe's out words read
+     ;; from it. Rule 12's four hold as they do for the keyword, by the same block and the same code shape:
+     ;; (a) the block is $key_scratch's, this instance's ThreadUnsafe_THW_KEY_SCRATCH, never stored and never shared;
+     ;; (b) it holds 9 bytes of a number and a hash: no value, and the answer is eve_slot_child of the out word, a value
+     ;;     of the map; $pg_hm_get_num is reached only from rt-hm-get3 (a get) — an assoc mints its own key as before;
+     ;; (c) every attempt writes the tag, the double and the hash before hm_get reads them, and voids the keyword memo
+     ;;     first (the length word @2040 = -1, kw-hash-memo's rule: set before any of the three is rewritten), so a
+     ;;     keyword probed next rewrites its own key; nothing is zeroed;
+     ;; (d) made once by $key_scratch with the tally quiet, freed by nothing, named by no slot, count or epoch.
+     ;; A probe that waits on a serve rewrites the key before it retries ($num_probe writes it on every call).
+     ;; The bytes are the mint's, so the answer is: $k7tokey hands tkn (f64.convert_i32_u x) for a raw sub-64K scalar
+     ;; and (f64.convert_i32_s payload) for an INT32 box — rt-hm-get3 passes the same double — and tkn's leaf is
+     ;; [0][that double, little-endian], which hm_get_or_off hashes (xxh3_128 over the 9 bytes) and probes with.
+     ;; MEASURED before (pair 6ef27a1a, native, the scoreboard, 3 processes): map-get-int 1,362 ns a get of a
+     ;; 1,000-entry map against kw-lookup's 351 for a keyword get of a 3-entry one. And in one loop over that
+     ;; 1,000-entry map (n 300,000, a box running a build beside it, so read the ratio):
+     ;; (vs.core/rt-hm-get3 m (rem i 1000) nil) 2,082 ns against 216 for (vs.core/rt-hm-get3 m :nokey nil), the
+     ;; scratch's probe of the same root.
+     (wasm/defn- num_probe [m :- :i32 d :- :f64]
+       (wasm/let [b 0]
+         (wasm/set! b (key_scratch))
+         (wasm/i32-store b -1 :offset 2040)                                   ;; the keyword memo is void: these bytes are a number's
+         (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
+         (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
+         (kernel/xxh3_128 (wasm/+ b 32) 9 (wasm/+ b 16))                      ;; the key's hash, as hm_get_or_off takes it
+         (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) 9 b) (wasm/i32-load b) -1)))
+     ;; the value under the number d in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
+     (wasm/defn- num_get [m :- :i32 d :- :f64 nf :- :i32]
+       (wasm/let [o 0]
+         (wasm/set! o (num_probe m d))
+         (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
+     (wasm/defn- pg_hm_get_num [a0 :- :i32 d :- :f64 a2 :- :i32]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (num_get a0 d a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; ── THE KEY SCRATCH, AN INTEGER KEY ── end
+     ;; ── THE GET DOOR, ONE CROSSING (P, 2026-12-08) ──────────────────────────────────────────────────────────────
+     ;; (vs.core/rt-get-door c k nf): core's prog--get--2 / --3 asked get's three doors one after another before the one
+     ;; probe each leads to — THE KEYWORD DOOR (prog-h-kw-door?: a compiled predicate, so a call and its scope, over three
+     ;; kernel rows whose answers it boxed), THE RECORD-STRUCT DOOR (rt-rec-kw-get, then rt-nil?) and THE INTEGER DOOR
+     ;; (rt-int-key?, rt-map?, rt-set?, rt-typed-kind: four rows, four boxes, the kind compared by the generic <). Here
+     ;; are the three in core's order, each test the kernel predicate its row boxes ($pkwp, $mapp, $typed_kind, $nilp,
+     ;; $ksw_iv, $k7_tag_flags' set bit), and the probe: the first open door's answer, else c ITSELF — "no door", which
+     ;; core tells from an answer by rt-same? and takes get's long path. A get of c answers c only as its own not-found
+     ;; (a collection does not hold itself), and there the long path answers c too: for every (c, k) a door admits its
+     ;; answer is this probe's (the doors' notes at core.vs prog--get--2), so a c read as "no door" costs a walk, never
+     ;; an answer. Nothing is allocated, nothing kept: the tests read, the probe is $pm_hm_get3's or the record's slot.
+     ;; MEASURED before (pair 6ef27a1a = pp2, native, warm, n 1,000,000, a build running beside it, ns an iteration,
+     ;; scratchpad probe/kg2.clj over {:kind :a}): the bare loop 99.8 · prog-h-kw-door? alone 309.7 · rt-hm-get3 alone
+     ;; 623.3 · prog--get--2 749.1 — the door 210 of the 649 a get adds; the scoreboard's kw-lookup 350.6 ns ×11.6,
+     ;; map-get-int 1,362 ns ×34.3, record-field 212.5 ns ×32.3 (rows.tsv of 2026-12-08, 3 processes a side)
+     (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door"} [c k nf]
+       (wasm/let [rv 0]
+         (wasm/when (pkwp k)
+           (wasm/when (mapp c)
+             (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf)))))
+         (wasm/set! rv (rt_rec_kw_get c k))
+         (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
+         (wasm/when (ksw_iv k)
+           (wasm/when (mapp c)
+             (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
+               (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf))))))
+         c))
+     ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
+     ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
+     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b] (box_bool (wasm/= a b)))
+     ;; ── THE GET DOOR, ONE CROSSING ── end
+     ;; ── THE READER KEYWORD (P, 2026-12-08) ── appended, so no function index moves.
+     ;; A multimethod's dispatch is nearly always ONE keyword read off its one argument: `(defmulti area :shape)` or
+     ;; `(defmulti area (fn [s] (:shape s)))`. THE KEYWORD DISPATCH above serves a keyword that IS the dispatch fn; these
+     ;; two forms reach the call as a closure (macros.vs expand-defmulti wraps the keyword in a variadic fn, and the fn
+     ;; literal is a fn), so every call applied it: $pcalln, the closure's frame, its compiled `(:shape s)`, back.
+     ;; MEASURED before (pair 6ef27a1a, native, n 200,000): `(defmulti mk :kind)` 4,246 ns a call and the fn-literal form
+     ;; 2,402, where the read itself, a compiled `(:kind x)`, is 461.
+     ;; The macro reads the keyword off the dispatch FORM (macros.vs -mm-reader-kw: the keyword itself, or the literal
+     ;; `(fn [p] (k p))` — nothing else) and core.vs prog-h-defmulti-kwr keeps it as the state's SEVENTH slot (6), beside
+     ;; the dispatch fn in slot 4; a state of six slots (every other defmulti, and every state built before this) has
+     ;; none. The state is a value: the slot is written once, when the multimethod is made, and every later state is an
+     ;; assoc of that vector, so slot 6 says of slot 4 what the form said, for the multimethod's life.
+     ;; $mmc_reader — the state's reader keyword, 0 for none: slot 6 when the state has one and it is a CANONICAL keyword
+     ;; (the intern table's block for its text, held for the run: its address needs no hold and is no other value's) —
+     ;; written beside the state's entry (k, 0) of THE METHOD CACHE, in the entry's word +24 ($mmc_fill writes 0 there
+     ;; at every fill, so the word is never a stale one's), only when that entry is this state's: a refused fill leaves
+     ;; the entry another's and the keyword is this call's alone.
+     ;; $mm_krdoor — the door, core.vs prog--get--2's keyword door test for test (rt-get-door's first arm): ONE argument,
+     ;; a MAP root of typed kind below 2. Its answer is rt-hm-get3's with nil the not-found, which is what both forms
+     ;; compute for one argument: `(k x)`. Two arguments, a record struct, nil, any other receiver: the dispatch fn is
+     ;; applied as before — the keyword form's `(get x k (first r))`, the fn literal's arity error.
+     (wasm/defn- mmc_reader [k st]
+       (wasm/let [sk 0 r 0 e 0]
+         (wasm/set! sk (seqkind st))
+         (wasm/when (wasm/< (seqn st sk) 7) (wasm/return 0))
+         (wasm/set! r (seqat st sk 6))
+         (wasm/when (wasm/zero? (pkwp r)) (wasm/return 0))
+         (wasm/when (wasm/not= (kw_intern (wasm/+ r 24) (wasm/i32-load r :offset 16)) r) (wasm/return 0))
+         (wasm/set! e (ptc_entry k 0))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
+           (wasm/when (wasm/= (wasm/i32-load e :offset 12) st)
+             (wasm/i32-store e r :offset 24)))
+         r))
+     (wasm/defn- mm_krdoor [kr n x]
+       (wasm/when (wasm/zero? kr) (wasm/return 0))
+       (wasm/when (wasm/not= n 1) (wasm/return 0))
+       (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+       (wasm/< (typed_kind x) 2))
+     ;; ── THE READER KEYWORD ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

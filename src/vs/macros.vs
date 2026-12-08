@@ -1707,15 +1707,48 @@
         found))))
 ;; → (def name (vs.core/prog-h-defmulti (var name) "name" dispatch default hierarchy)): defonce, as clojure.core's
 ;; defmulti (a var already holding a multimethod keeps it); default :default, hierarchy nil (the global one)
-(defn- -defmulti-def [name d dflt hier]    ;; (def name (vs.core/prog-h-defmulti (var name) "name" d dflt hier))
+;; THE READER KEYWORD (P, 2026-12-08): kr, when the dispatch form reads ONE keyword off its one argument (-mm-reader-kw
+;; below), rides the def as a sixth argument of vs.core/prog-h-defmulti-kwr, which keeps it beside the dispatch fn in
+;; the multimethod's state; a dispatch form that is anything else expands as it always did (kr nil: the five-argument
+;; prog-h-defmulti, its record untouched)
+(defn- -defmulti-def [name d dflt hier kr]    ;; (def name (vs.core/prog-h-defmulti (var name) "name" d dflt hier))
   (-list3 (-sym "def") name
     (-make-list
-      (-acc6 (vs.reader-host/sym "prog-h-defmulti" "vs.core")
-             (-list2 (-sym "var") name)
-             (if (reader-symbol? name) (reader-symbol-name name) (str name))
-             d
-             (if (nil? dflt) (-kw "default") dflt)
-             hier))))
+      (let [a (-acc6 (vs.reader-host/sym (if (nil? kr) "prog-h-defmulti" "prog-h-defmulti-kwr") "vs.core")
+                     (-list2 (-sym "var") name)
+                     (if (reader-symbol? name) (reader-symbol-name name) (str name))
+                     d
+                     (if (nil? dflt) (-kw "default") dflt)
+                     hier)]
+        (if (nil? kr) a (-acc-push a kr))))))
+;; the keyword k when a defmulti's dispatch form is k itself — `(defmulti area :shape)` — or the literal
+;; `(fn [p] (k p))`: an unqualified `fn`, one plain parameter, one body form, the keyword invoked on that parameter and
+;; nothing else. nil for every other form (a named fn, two arities, a destructured or `&` parameter, a default, a
+;; second body form, a symbol naming a fn). For one argument both forms answer `(k x)`, which is all the kernel's call
+;; uses kr for (program_runtime $mfn_call, THE READER KEYWORD); every other call applies the dispatch fn as before.
+(defn- -mm-reader-kw [d]
+  (if (reader-keyword? d)
+    d
+    (if (if (vs.form-runtime/isList d) (-val-eq (vs.form-runtime/formCount d) 3) false)
+      (let [h (-fnth d 0) pv (-fnth d 1) b (-fnth d 2)]
+        (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (-val-eq (reader-symbol-name h) "fn") false) false)
+          (if (if (vs.form-runtime/isVector pv) (-val-eq (vs.form-runtime/formCount pv) 1) false)
+            (let [p (-fnth pv 0)]
+              (if (if (reader-symbol? p) (if (nil? (reader-symbol-ns p)) (not (-val-eq (reader-symbol-name p) "&")) false) false)
+                (if (if (vs.form-runtime/isList b) (-val-eq (vs.form-runtime/formCount b) 2) false)
+                  (let [k (-fnth b 0) a (-fnth b 1)]
+                    (if (if (reader-keyword? k)
+                          (if (reader-symbol? a)
+                            (if (nil? (reader-symbol-ns a)) (-val-eq (reader-symbol-name a) (reader-symbol-name p)) false)
+                            false)
+                          false)
+                      k
+                      nil))
+                  nil)
+                nil))
+            nil)
+          nil))
+      nil)))
 (defn expand-defmulti [name dispatch-fn dflt hier]
   ;; THE DISPATCH FN IS DEFINED BY ITS OWN DEF, then passed by name: a `fn` literal as an argument of the five-parameter
   ;; `prog-h-defmulti` call gaps the emit (`vs.jit-wasm/emit-gap`, rc 77) wherever the form is not a top-level one — a
@@ -1735,10 +1768,11 @@
                     (-list4 (-sym "if") (-list2 (-sym "nil?") r)
                       (-list2 dispatch-fn x)
                       (-list4 (-core-sym "get") x dispatch-fn (-list2 (-core-sym "first") r)))))
-                dispatch-fn)]
+                dispatch-fn)
+        kr    (-mm-reader-kw dispatch-fn)]
     (if (nil? dname)
-      (-defmulti-def name disp dflt hier)
-      (-list3 (-sym "do") (-list3 (-sym "def") dname disp) (-defmulti-def name dname dflt hier)))))
+      (-defmulti-def name disp dflt hier kr)
+      (-list3 (-sym "do") (-list3 (-sym "def") dname disp) (-defmulti-def name dname dflt hier kr)))))
 
 ;; (defmethod name dispatch-val [params] body…)
 (defn defmethod-core [name dispatch-val rest]

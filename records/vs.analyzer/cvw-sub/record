@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/cvw-sub
+source src/vs/analyzer.vs
+span sha256:f8190dad30812db2abe857c343d27ef5dda26c05f7b84910619fe0bd88b5f028 1532
+module fn fn.wasm sha256:9297ba7347eae96b1a0bf48dac09b50440d5413e0b73b90c925c8e66d8652f33 8072 kind=1
+leaf fn 0 "vs.analyzer/form-mentions?"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/cvw-sub"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/cvw-hit"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "values-equal"
+leaf fn 10 "."
+leaf fn 11 ".."
+leaf fn 12 "vs.analyzer-scope/sc-lookup"
+leaf fn 13 "let"
+leaf fn 14 "loop"
+leaf fn 15 "vs.analyzer/cvw-sub-let"
+leaf fn 16 "if"
+leaf fn 17 "do"
+leaf fn 18 "recur"
+leaf fn 19 "when"
+leaf fn 20 "when-not"
+leaf fn 21 "if-not"
+leaf fn 22 "and"
+leaf fn 23 "or"
+leaf fn 24 "cond"
+leaf fn 25 "vs.analyzer/lu-macro?"
+leaf fn 26 "syntax-quote"
+inline vs.analyzer/cvw-sub-from
+inline vs.analyzer/local-head?
+inline vs.analyzer/rv-usym?
+inline vs.analyzer/special-form-name?
+layout value collection
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -1,0 +1,13 @@
++
+<
+=
+form-count
+form-nth
+nil?
+not
+reader-symbol-name
+vs.analyzer/cvw-shape
+vs.analyzer/form-mentions?
+vs.analyzer/reader-symbol-meta
+vs.analyzer/rv-usym?
+vs.macros/defn-core

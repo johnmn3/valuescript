@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/tc-ok?
+source src/vs/analyzer.vs
+span sha256:cbdae40bf82e467c015d6f71a051d646fd3b39989b765e09d15287abc1fdea87 461
+module fn fn.wasm sha256:4165c2cc98255d782667ca6b251e6fe7215131883c8c86ebd0b1991b3b8a16ad 4251 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/tc-binds-core?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/tc-ok?"
+leaf fn 5 "vs.analyzer/form-set?"
+leaf fn 6 "vs.analyzer/zh-mentions?"
+leaf fn 7 ".charAt"
+leaf fn 8 "vs.analyzer/tc-len?"
+leaf fn 9 "vs.analyzer/tc-stop-head?"
+inline vs.analyzer/tc-chat?
+inline vs.analyzer/tc-kids-ok?
+inline vs.analyzer/zh-is?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

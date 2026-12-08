@@ -1,0 +1,8 @@
+vs.core/prog--conj
+vs.core/prog--swap!--3
+vs.core/prog-h-defmulti
+vs.core/prog-h-defonce-rooted?
+vs.core/prog-h-mm-atom
+vs.core/rt-mfn?
+vs.core/rt-var-get
+vs.macros/defn-core

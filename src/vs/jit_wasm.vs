@@ -11793,6 +11793,20 @@
             true))
         false))
     false))
+;; THE ARM THAT NEVER RUNS and THE CALL THAT NEVER RETURNS (P, 2026-12-08) — two things the purity walk read as impure
+;; that an iteration never pays for:
+;;   · `(if (int? x) A B)` where x is a rung long: the test is emitted as the constant 1 (OP68, w5-rung-intfold?, by
+;;     w5-emit-test-node's first arm and its backend twin), so B is dead code. The `if` is pure where x and A are.
+;;   · a call that never returns (w5-ah-noreturn-callee?: the pre-pass's throw-error, core's prog-h-fold-deopt! and
+;;     prog-h-text-miss!) over pure operands: it runs at most once in a loop's life, in the iteration that ends the loop.
+;;     Caught inside the same iteration it would need a `try` in the body, and a try is impure on its own; what the
+;;     callee allocates is logged in the callee's scope or the thrown value's, which the catcher's close pops (the note
+;;     at w5-ah-noreturn-callee?). An iteration scope around it bought nothing and cost every other iteration its open
+;;     and close.
+;; MEASURED before (pair 6ef27a1a, native, the scoreboard's char-scan over THE TEXT CURSOR, n 1,000,000): 25.2–25.8 ns an
+;; iteration against 2.0 for the same loop summing (rem i 1000) — r.sc and r.so in the loop's body, because the read's
+;; two cold arms (nth on a non-int index, nth's throw on an int outside the text) are calls.
+(defn w5-sc-int-true? [test env] (and (w5-rung-test? test env) (w5-rung-intfold? test env)))
 (defn w5-sc-pure? [node env]
   (if (nil? node)
     true
@@ -11800,10 +11814,14 @@
       (cond
         (= tn 0x4e4c4954) true                                                   ;; IRLit: a constant (a string / keyword is an interned leaf)
         (= tn 0x4e4c4f43) true                                                   ;; IRLocal
-        (= tn 0x4e494620) (and (w5-sc-pure? (ir-if-test node) env) (w5-sc-pure? (ir-if-then node) env) (w5-sc-pure? (ir-if-else node) env))
+        (= tn 0x4e494620) (if (w5-sc-int-true? (ir-if-test node) env)
+                            ;; THE ARM THAT NEVER RUNS: the test is OP68's constant 1, so the else arm is dead code
+                            (and (w5-sc-pure? (call-arg (ir-if-test node) 0) env) (w5-sc-pure? (ir-if-then node) env))
+                            (and (w5-sc-pure? (ir-if-test node) env) (w5-sc-pure? (ir-if-then node) env) (w5-sc-pure? (ir-if-else node) env)))
         (= tn 0x4e444f20) (let [n (forms-count node)]
                             (loop [i 0] (if (< i n) (if (w5-sc-pure? (forms-nth node i) env) (recur (inc i)) false) true)))
-        (= tn 0x4e43414c) (or (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env)
+        (= tn 0x4e43414c) (or (and (or (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env))
+                                       (w5-ah-noreturn-callee? node))               ;; THE CALL THAT NEVER RETURNS
                                    (let [n (ir-call-argc node)]
                                      (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
                               (w5-sc-mem-pure? node env))
@@ -11848,8 +11866,10 @@
     (let [tn (ir-type-key node)]
       (cond
         (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) nil
-        (= tn 0x4e494620) (let [r (w5-why-impure (ir-if-test node) env)]
-                            (if (nil? r) (let [r2 (w5-why-impure (ir-if-then node) env)] (if (nil? r2) (w5-why-impure (ir-if-else node) env) r2)) r))
+        (= tn 0x4e494620) (if (w5-sc-int-true? (ir-if-test node) env)
+                            (let [r (w5-why-impure (call-arg (ir-if-test node) 0) env)] (if (nil? r) (w5-why-impure (ir-if-then node) env) r))
+                            (let [r (w5-why-impure (ir-if-test node) env)]
+                              (if (nil? r) (let [r2 (w5-why-impure (ir-if-then node) env)] (if (nil? r2) (w5-why-impure (ir-if-else node) env) r2)) r)))
         (= tn 0x4e444f20) (w5-why-impure-n (fn [i] (forms-nth node i)) (forms-count node) env)
         (= tn 0x4e524543) (w5-why-impure-n (fn [i] (w5-recur-arg node i)) (recur-argc node) env)
         (= tn 0x4e43414c)
@@ -19203,10 +19223,11 @@
 ;; reaches past every toss (L24 R4: MEASURED 2026-10-24, +6.4 pages per eight caught throws of a 50-entry map). The
 ;; thrown value is logged in the throwing form's scope, which the catcher's close pops; the catch reads it before that.
 ;; a call that never returns: the pre-pass's throw-error, and core's prog-h-fold-deopt! (it throws the fold deopt on every
-;; path — core.vs; C9's fused slice step calls it, analyzer.vs f6-c9-slice-form)
+;; path — core.vs; C9's fused slice step calls it, analyzer.vs f6-c9-slice-form) and prog-h-text-miss! (THE TEXT CURSOR's
+;; read of an int index outside its text: nth's own throw — core.vs; analyzer.vs tc-read)
 (defn w5-ah-noreturn-callee? [node]
   (let [nm (uni-callee-name node)]
-    (or (= (w7i-tail-after-slash nm) "throw-error") (= nm "vs.core/prog-h-fold-deopt!"))))
+    (or (= (w7i-tail-after-slash nm) "throw-error") (= nm "vs.core/prog-h-fold-deopt!") (= nm "vs.core/prog-h-text-miss!"))))
 ;; the scratch locals a subtree's calls need at once: a call's candidates are live while its arguments run, so its need is its candidate-kind
 ;; arguments plus the deepest need under it (an IRFn is its own root: its calls are another frame's)
 (defn w5-ah-need-kids [node tk]
