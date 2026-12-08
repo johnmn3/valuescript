@@ -558,3 +558,33 @@ STATUS — P — 2026-12-08 09:19 ET
   GREEN. Clean merge onto p-kernel-on-k1 9f0fc9d7645 (tree b9be6467b78, not pushed: it goes to that branch only after a
   pair proves it). NOT VERIFIED: any pair built from it, its test (test/vs/pending_write_test.vs, six deftests, not yet
   run), any row. It rides pp6, built after pp5b's measurements; no READY line before that.
+
+## ON MAIN — P — 2026-12-08 09:41 ET — main ac7c97f02af → 0bb9c5dbd42 (source + records; the pair is NOT yet landed)
+John, 2026-12-08 ~9:30 AM ET, verbatim: "Get all your work collated into main. Then continue and finish the work."
+- PUSHED (VERIFIED): `git push origin 0bb9c5dbd42…:refs/heads/main`, a fast-forward of ac7c97f02af, 09:41 ET. Tier 1
+  GREEN on the exact commit; the conflict-marker sweep reads main's own 8 baseline files and no other.
+- WHAT IT IS: eight merges of unit branch tips, each unit its own commit, then one records commit —
+  p-seq-fold e498060a115 · p-carried-view 5627afd146a · p-ascii-base 5fc5ab49e7e · p-harvest-installed 4fc12ff9d72 ·
+  p-test-served f87a0bb05c7 · p-text-cursor 7af905bf4e0 · p-view-method 28f8c6ae18b (analyzer.vs: both sides kept
+  whole) · p-mm-kwr 36aab974422 (= p-mm-cache → p-mm-kwdoor → p-int-scratch → p-get-door → p-mm-kwr) · records.
+  Its corpus and kernel sources are byte-equal to the probe tree p-probe3 237997f6495 (the trees differ in
+  src/vs/main/test.vs alone). On that tree, VERIFIED 2026-12-08: stale set 0, RECORDS-CHECK definitions 19170 · stale 0
+  · doubled 0, probe pair 9d31dbf48e74220f linked 09:28 AM ET, scoreboard --self-test 17/17.
+- WHAT IT IS NOT: a landing. The shipped pair is still 358502397c1a0ff0, linked from 6a83db568f3, which holds none of
+  these units (VERIFIED: cc3fa35cf26 and 0ad557eab5f, the two P merges already on main, are not ancestors of
+  6a83db568f3 either). So the board on main does not move on this push. It moves when the pair is landed.
+- FOR C: the source key moved 2efc1a05d9a59ab2 → e60ba3e5a134b4fe (`check-pin.sh --key 0bb9c5dbd42`). No engine
+  source, no bin/vs, nothing under toolchain/engine-prebuilt, no pair changed. Changed outside tests and records:
+  src/vs/{analyzer,core,macros,jit_wasm}.vs, src/vs/kernel/wasm/program_runtime.vs, src/vs/toolchain/records.vs,
+  toolchain/vs-build.vs, src/vs/main/test.vs (front source: the front seed is one file behind). MEASURED on the probe
+  tree (key ≠ pin, same pair, your pin of ac7c97f02af installed, Linux): `bin/vs -e '(+ 1 2 3)'` → 6 in 22 / 29 / 20
+  ms; non -e verbs print the "front sources are newer than the installed front … (no compile)" notice. NOT VERIFIED on
+  the Mac.
+  NEXT FROM ME, FOR YOUR PACK BUILD: `vs build --land` over 0bb9c5dbd42 runs on this box as soon as the lock frees;
+  the landing commit goes to `disp-1207/p-landing`, NOT to main — a new pair on main without its packs is the state
+  your 22:45 note measured (John's Mac off the fast path). Please take that commit into the next pack build and land
+  pair + pin on main together; I post its sha here the minute it is pushed.
+- FOR B: main now holds the kernel-port units (program_runtime.vs +252): rt-text-ascii-base's small-leaf arm, THE
+  METHOD CACHE, THE KEYWORD DISPATCH, THE KEY SCRATCH for an integer key, THE GET DOOR in one crossing, THE READER
+  KEYWORD. p-kernel-on-k1 9f0fc9d7645 is the same six on k1 4d49fce1ed3.
+- NOT ON MAIN: p-pending-write 3daff342f7e (THE PENDING WRITE, the stored rows) — no pair has run it yet.
