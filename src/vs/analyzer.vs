@@ -2852,6 +2852,30 @@
 ;; The metadata wrap (quote-meta-wrap, UP1 A5) reads the datum as read, before sq-normalize: a datum holding a backtick
 ;; is rebuilt by sq-normalize, and the rebuilt form carries no reader metadata. The wrap's inner (quote datum) comes
 ;; back here with quote-meta-skip set, and that pass normalizes (the A5 × D3 collation).
+;; THE QUOTED NUMBER (2026-12-08): a number inside a quoted collection reached the run time as the quote node's datum,
+;; where a number num-literal-node builds from its bits (a double that is a whole number, a long past the float range,
+;; a BigDecimal / BigInt) read back as the plain number. MEASURED before (shipped pair 919a8118a56dc79c): '7.0 7.0 but
+;; '[7.0] [7], '{:a 7.0} {:a 7}, '(1 2.0 2.5) (1 2 2.5), (double? (first '[7.0])) false; unshared_atom_test's quoted
+;; table answered "straight 2.5" 7 for Clojure's 7.0. A quoted collection holding such a number is built instead, each
+;; element quoted (so each number takes num-literal-node's path): [ 'a … ], (clojure.core/list 'a …), an array-map
+;; (≤ 8 entries, a literal's own class) or a hash-map, a hash-set. A quoted collection with none stays one quote node
+(defn quote-num-kind [x ns]   ;; num-literal-node's kind of a number form: 0 is the plain literal
+  (if (and (text-chars-ns? ns) (not (cljs-lowering? ns))) (vs.core/rt-litkind x) 0))
+(defn quote-built-num? [x ns]   ;; x (a quoted datum) holds a number num-literal-node builds from its bits
+  (cond
+    (__vs-isNumberForm x) (not (= 0 (quote-num-kind x ns)))
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (let [n (form-count x)] (loop [i 0] (if (< i n) (if (quote-built-num? (form-nth x i) ns) true (recur (+ i 1))) false)))
+    :else false))
+(defn quote-of [x] (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) x)))
+(defn quote-els [x a]   ;; each element of x quoted, onto the accumulator a
+  (let [n (form-count x)] (loop [i 0 a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (quote-of (form-nth x i)))) a))))
+(defn quote-built [x]   ;; the collection x as the form that builds it, each element quoted
+  (cond
+    (form-vector? x) (make-vector (quote-els x (reader-accum-new)))
+    (form-map? x) (make-list (quote-els x (accumulator-1 (vs.reader-host/sym (if (> (form-count x) 16) "hash-map" "array-map") "clojure.core"))))
+    (form-set? x) (make-list (quote-els x (accumulator-1 (vs.reader-host/sym "hash-set" "clojure.core"))))
+    :else (make-list (quote-els x (accumulator-1 (vs.reader-host/sym "list" "clojure.core"))))))
 (defn vs-quote [form scope ns opts]
   (let [raw (form-nth form 1)
         qm (quote-meta-wrap raw ns)]
@@ -2859,7 +2883,11 @@
       (vs-analyze qm scope ns opts)
       (let [datum (auto-kw-normalize (sq-normalize raw ns) ns)
             lit (vs-analyze-literal datum scope ns opts)]
-        (if (nil? lit) (make-quote-node datum) lit)))))
+        (cond
+          (not (nil? lit)) lit
+          (if (or (form-list? datum) (form-vector? datum) (form-map? datum) (form-set? datum)) (quote-built-num? datum ns) false)
+          (vs-analyze (quote-built datum) scope ns opts)
+          :else (make-quote-node datum))))))
 
 ;; syntax-quote — (syntax-quote inner) → the code that builds inner (sq-expand, SYNTAX-QUOTE at the end of this file),
 ;; analyzed in place. Always non-nil.
