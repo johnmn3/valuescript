@@ -13395,25 +13395,38 @@
         (loop [i 0] (if (< i n) (let [r (tc-find (form-nth x i))] (if (nil? r) (recur (+ i 1)) r)) nil))))
     nil))
 ;; cx, the rewrite's context, is one vector [s b n] (the text's name, its base local, its count local)
-;; a read at index form idx (already rewritten): while the index is an int inside the text, the byte — compared with
-;; ch's code when ch is a char, else alone (the read was (head (.charAt S I)), head int or long); otherwise the read as
-;; written over core's nth, the index as evaluated. No fn value is passed here: a member holds no closure.
+;; a read at index form idx (already rewritten) is the char's CODE, a long on every arm, compared with ch's code when ch
+;; is a char and else alone (the read was (head (.charAt S I)), head int or long):
+;;   (let [ti I]
+;;     (if (int? ti)
+;;       (let [tl (long ti)] (if (< tl N) (if (< -1 tl) (mmap/u8 (+ B tl)) MISS) MISS))
+;;       (long (head (nth S ti)))))                       ;; any other index: the read as written, its code
+;; MISS is (vs.core/prog-h-text-miss! S ti): an int outside the text, where the read as written (core's nth) throws —
+;; the call makes that throw and never returns. No fn value is passed here: a member holds no closure.
+;; THE SHAPE IS THE EMITTER'S (P, 2026-12-08). Before, the two arms were the compare itself — (= byte code) on the hit,
+;; (= (nth S ti) ch) on the miss — and the bounds test was (if (< -1 tl) (< tl n) false): an `if` of a raw 0/1 and a boxed
+;; answer is boxed (runtime.box-bool twice an iteration and a generic truth test), and nth on the miss made the loop
+;; impure, so it opened and closed a scope every iteration. MEASURED (pair 6ef27a1a, native, n 1,000,000, the row's loop):
+;; 25.2–25.8 ns a read against 2.0 for the same loop summing (rem i 1000); its disassembly, per iteration: r.sc, r.so,
+;; box-bool, box-bool. Now each test is one compare of two longs (fused), an arm that never returns takes its other
+;; arm's class (jit_wasm.vs THE ARM THAT NEVER RETURNS), and under a long index (int? ti) is the constant it folds to
+;; (w5-rung-intfold?), so the read is a long, the compare over it is fused, and the loop is pure (w5-sc-pure?): no scope.
 (defn tc-read [idx cx head ch]
   (let [s (nth cx 0) b (nth cx 1) n (nth cx 2)
         ti (zh-sp-u (str s "__tci"))
         tl (zh-sp-u (str s "__tcl"))
         rd (zh-sp-l2 (vs.reader-host/sym "u8" "mmap") (zh-sp-l3 (zh-sym "+") b tl))
+        miss (zh-sp-l3 (vs.reader-host/sym "prog-h-text-miss!" "vs.core") (zh-sp-u s) ti)
         txt (zh-sp-l3 (zh-sym "nth") (zh-sp-u s) ti)
-        hit (if (nil? ch) rd (zh-sp-l3 (zh-sym "=") rd (vs.core/rt-ch-code ch)))
-        miss (if (nil? ch) (zh-sp-l2 head txt) (zh-sp-l3 (zh-sym "=") txt ch))]
-    (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 ti idx))
-              (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") ti)
-                        (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 tl (zh-sp-l2 (zh-sym "long") ti)))
-                                  (zh-sp-l4 (zh-sp-u "if")
-                                            (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") -1 tl) (zh-sp-l3 (zh-sym "<") tl n) false)
-                                            hit
-                                            miss))
-                        miss))))
+        other (zh-sp-l2 (zh-sym "long") (if (nil? ch) (zh-sp-l2 head txt) (zh-sp-l2 (zh-sp-vsq "rt-ch-code") txt)))
+        code (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 ti idx))
+                       (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") ti)
+                                 (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 tl (zh-sp-l2 (zh-sym "long") ti)))
+                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") tl n)
+                                                     (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") -1 tl) rd miss)
+                                                     miss))
+                                 other))]
+    (if (nil? ch) code (zh-sp-l3 (zh-sym "=") code (vs.core/rt-ch-code ch)))))
 (declare tc-rw)
 (defn tc-rw-onto [acc x from cx locals ns]
   (let [c (form-count x)]
