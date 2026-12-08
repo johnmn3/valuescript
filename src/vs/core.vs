@@ -6879,6 +6879,14 @@
                            (rt-passoc (rt-map0) :vs.fold/deopt
                                       prog-h-fold-deopt-mark))))
 
+(defn prog-h-text-miss!
+  "THE TEXT CURSOR's miss (analyzer.vs tc-read): the read of text s at an int index i outside it. The
+  read as written is core's nth, so its throw is this fn's. It returns on no path: jit_wasm.vs
+  w5-ah-noreturn-callee? names it, and a loop whose only call it is opens no scope."
+  [s i]
+  (prog--nth--2 s i)
+  (throw (prog--ex-info--2 "text cursor: an index inside the text reached the miss" (rt-map0))))
+
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)

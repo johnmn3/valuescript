@@ -140,3 +140,29 @@
   (is (= 11 (local-int small)))
   (is (= 1 (local-count small)) "the local count answers 2: indexes 0 and 1")
   (is (= 11 (inner-binds-eq small))))
+
+;; ── the read's cold arms (2026-12-08): an int outside the text takes core's nth's own throw (vs.core/prog-h-text-miss!),
+;; any other index the read as written. A long index — the row's (rem i 1000) — makes the loop pure: no scope an iteration
+(defn msg [f] (try (f) "no throw" (catch Exception e (.getMessage e))))
+(defn scan-step [n ^String s k] (loop [i 0 acc 0] (if (< i n) (recur (+ i k) (if (= (.charAt s i) \a) (inc acc) acc)) acc)))
+(defn sum-step [n ^String s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (int (.charAt s (rem i 11))))) acc)))
+
+(deftest the-miss-throws-the-read-s-own-message
+  (is (= (msg (fn [] (nth small 11))) (msg (fn [] (at-eq small 11)))))
+  (is (= (msg (fn [] (nth small -1))) (msg (fn [] (at-code small -1)))))
+  (is (= (msg (fn [] (nth big-ascii 18000))) (msg (fn [] (at-eq big-ascii 18000)))))
+  (is (= (msg (fn [] (nth "abc" 3))) (msg (fn [] (scan-row 5 "abc")))) "a long index, the pure loop's miss")
+  (is (= (msg (fn [] (nth small 11))) (msg (fn [] (scan-step 100 small 1)))) "the loop runs off the text's end")
+  (is (not= "no throw" (msg (fn [] (scan-step 100 small 1))))))
+
+(deftest a-long-index-reads-every-byte-it-names
+  (is (= 5 (scan-step 11 small 1)))
+  (is (= 3 (scan-step 11 small 5)) "indexes 0, 5 and 10 each hold a")
+  (is (= (* 3 1108) (sum-step 33 small)) "three passes over the text by (rem i 11)")
+  (is (= 0 (sum-step 0 small)))
+  (is (= 2000 (scan-step 18000 big-ascii 1))))
+
+(deftest an-index-that-is-no-int-answers-as-written
+  (is (= (= (nth small 3.0) \a) (at-eq small 3.0)))
+  (is (= (int (nth small 4.5)) (at-code small 4.5)))
+  (is (= (msg (fn [] (nth small nil))) (msg (fn [] (at-eq small nil))))))
