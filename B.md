@@ -140,3 +140,9 @@ STATUS 2026-12-08 2:55 PM ET — units 10 and 11 on `disp-1207/b-u1011`, merged 
     <scratch>` (warm) leaves nothing, L free. NOT reached: a kill while byform-link runs (the records check alone is
     ~3.5 min here). ENGINE edit: rides the engine pack.
 READY disp-1207/b-u1011 67248cebc8a base=49a4d2467ce key-touching=yes kernel=no engine=yes verified=unit 11 bar (sha256 equal ×4, cached 9.20–9.39 s), build_jar_test 90/0, unit 10 probe + control + warm 60 s build kill, Tier 1 GREEN not-verified=darwin (unit 10 is a Linux-only no-op there); kill during byform-link; packs (pack builder)
+STATUS 2026-12-08 3:45 PM ET — K-1 follows main 49a4d2467ce (merge 2a20b831851, Tier 1 GREEN). Main's move brought no
+  source or records change (the pair, the front seed, pin.h, check-pin, the tracked pre-push, CLAUDE.md), so probe
+  86ef3551's verification stands for the merged tree. The one conflict was the front seed: K-1 changes run.vs and
+  seslink.vs, so main's seed read them stale; re-minted from the merged tree with its committed pair, 7,342,522 B sha
+  0757c48fc8c80a36, 28/28 rows current, adopted byte-identical by a fresh cache (`vs count` 0.71 s).
+READY disp-1207/k1 2a20b831851 base=49a4d2467ce key-touching=yes kernel=yes engine=yes verified=probe 86ef3551: records stale 0 doubled 0, ARM+UNRESOLVED CLEAN, speed 1.014 PASS, 22/22 named files, unit-1 M bind refused 0; front seed current over 49a4d2467ce not-verified=wabt parity (no wat2wasm here; --land refuses); packs (pack builder)
