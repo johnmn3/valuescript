@@ -3608,6 +3608,8 @@
                                           (make-vector (rv-binds (reader-accum-new) temps cf (js-nth c 1)))
                                           (form-nth temps i)))))))))))
 (declare rv-sub)
+;; THE VIEW METHODS (below) are read by rv-sub-let and rv-form before their definitions.
+(declare rvm-tname rvm-usable rvm-ext rvm-binds rvm-hit rvm-call)
 (defn rv-sub-from [f from r names temps scope ns]
   (let [n (form-count f)]
     (loop [i 0 a (reader-accum-new)]
