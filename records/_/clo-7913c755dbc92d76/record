@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7913c755dbc92d76
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5addc254c213940ddb3fc294cc750bbfd6dac7fd4c8eef365bc3cc2c07f56e3d 485
+module clo-7913c755dbc92d76 clo-7913c755dbc92d76.wasm sha256:6be9b4c613938405d501eccf6cce76d668717975bb83ae3d1686cf187c7ea059 601 kind=1 cid=clo-7913c755dbc92d76 capc=0 argc=2 arity=66
+leaf clo-7913c755dbc92d76 0 "\x01."
+leaf clo-7913c755dbc92d76 1 "list"
+leaf clo-7913c755dbc92d76 2 "\x01clojure.lang.Numbers"
+leaf clo-7913c755dbc92d76 3 "\x01cohost.core\x00equiv"
+leaf clo-7913c755dbc92d76 4 "concat"
+leaf clo-7913c755dbc92d76 5 "seq"
+layout value
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-190198464d2c8e11
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
+module clo-190198464d2c8e11 clo-190198464d2c8e11.wasm sha256:1c084eee33754cf06557f0c4e1499273c687665fd7ad56140a0d8c35c2ba16f5 449 kind=1 cid=clo-190198464d2c8e11 capc=1 argc=0 arity=65
+leaf clo-190198464d2c8e11 0 "clo-11ec4d52d573890b"
+layout value
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

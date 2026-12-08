@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f82bba19c4db8c04
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7c38effdf583cba978eee11376944bbc8eb75da31abb90719890cac1fc2aa089 406
+module clo-f82bba19c4db8c04 clo-f82bba19c4db8c04.wasm sha256:d78540f924059df62eba8f487c3126186b5d1b17e7919f0d921ebb79af0ca62d 613 kind=1 cid=clo-f82bba19c4db8c04 capc=0 argc=2 arity=66
+leaf clo-f82bba19c4db8c04 0 "\x01."
+leaf clo-f82bba19c4db8c04 1 "list"
+leaf clo-f82bba19c4db8c04 2 "\x01clojure.lang.Numbers"
+leaf clo-f82bba19c4db8c04 3 "\x01cohost.core\x00unchecked_int_add"
+leaf clo-f82bba19c4db8c04 4 "concat"
+leaf clo-f82bba19c4db8c04 5 "seq"
+layout value
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

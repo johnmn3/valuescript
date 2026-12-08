@@ -3,12 +3,12 @@ name cohost.shim/core-line-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
 module meta meta.wasm sha256:85b4b25bb0614c0554822deb58245f930415ba6256c38ecdfae452984bc81a7b 493 kind=0
-module fn fn.wasm sha256:9c5851d8967a2c99cc7f490e87276040f047c3adf30ea906b1ef8070f3423fc6 607 kind=1 arity=65
+module fn fn.wasm sha256:67d9d3b133d8766933fdc5b9403fe6007d10d0f01909ad9d9d48b7888ac71e78 607 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-line-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/as-reader"
 leaf fn 1 "identity"
-leaf fn 2 "clo-fa1562c20125981f"
+leaf fn 2 "clo-dcea4179347099c3"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-1a56d0aee792f1ff
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
+module clo-1a56d0aee792f1ff clo-1a56d0aee792f1ff.wasm sha256:45d14ea5588906539c7b5a129676c7ed10b04983b73b75d36ea6f757d548b3e8 2343 kind=1 cid=clo-1a56d0aee792f1ff capc=2 argc=0 arity=66
+leaf clo-1a56d0aee792f1ff 0 "vs.core/rt-lng-bits"
+leaf clo-1a56d0aee792f1ff 1 "seq"
+leaf clo-1a56d0aee792f1ff 2 "chunked-seq?"
+leaf clo-1a56d0aee792f1ff 3 "chunk-first"
+leaf clo-1a56d0aee792f1ff 4 "vs.core/char-count"
+leaf clo-1a56d0aee792f1ff 5 "chunk-buffer"
+leaf clo-1a56d0aee792f1ff 6 "nth"
+leaf clo-1a56d0aee792f1ff 7 "get"
+leaf clo-1a56d0aee792f1ff 8 "chunk-append"
+leaf clo-1a56d0aee792f1ff 9 "vs.core/num-add"
+leaf clo-1a56d0aee792f1ff 10 "chunk"
+leaf clo-1a56d0aee792f1ff 11 "chunk-rest"
+leaf clo-1a56d0aee792f1ff 12 "clo-3c5804127edf752c"
+leaf clo-1a56d0aee792f1ff 13 "chunk-cons"
+leaf clo-1a56d0aee792f1ff 14 "first"
+leaf clo-1a56d0aee792f1ff 15 "rest"
+leaf clo-1a56d0aee792f1ff 16 "cons"
+layout value
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

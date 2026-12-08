@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-inc-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:33bcde3462fc0ad5994e7479cdb36d281d4a09f030f36090e9c44c4bf9ab0e32 380
-module meta meta.wasm sha256:b20a6d6df7154747271644260de4ef42b3a80f4e12d8daefcd454cf76883320b 971 kind=0
+module meta meta.wasm sha256:a767767a5fd718cbd88e51457efb562318b0eb2fbc6b01c24252f4f6f992064b 971 kind=0
 module fn fn.wasm sha256:84f6d8cb0b06d2f5061f060a7a66208b16204c7cc86c35a26d6a429fbf61b9b9 1683 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-inc-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Returns a number one greater than x, an int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-029c447adbb378fe"
+leaf meta 14 "clo-41238d60c3f24db5"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
@@ -29,4 +29,4 @@ leaf fn 2 "vs.core/num-inc"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_inc
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

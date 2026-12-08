@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f54c8fed2eef121b8365c38ede675d5cd7c6a8573a9533a0ff5f945184aae1a2 313
-module meta meta.wasm sha256:7a5a957450cbf529edf4b5008ad1398dd5f865871391a988970b17578c3c14d0 915 kind=0
+module meta meta.wasm sha256:cc41524d4a8c108f50d52d630da652a40438110836c77185f03ba6162eedcaeb 915 kind=0
 module fn fn.wasm sha256:5eb7a50ccb4d71ad72d512f52c93afab24bf1fe642b9441d1468362036659921 2220 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-byte"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to byte. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-0e7056cc00c73869"
+leaf meta 14 "clo-93a2a7a2ee5f1c06"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
@@ -42,4 +42,4 @@ leaf fn 15 "vs.core/num-sub"
 leaf fn 16 "vs.core/num-add"
 inline cohost.shim/RT-uncheckedByteCast
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

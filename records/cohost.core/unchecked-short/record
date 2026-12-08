@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ff265c898c22e69988aadd680efe131c50604c5f358a6bba5d6059fa22e7be89 318
-module meta meta.wasm sha256:1b0f9cb95546cb164729244f78be3ba67f7f17e64c80583f953e59191b98182a 918 kind=0
+module meta meta.wasm sha256:7f993b98c28c71d2d5a75c33c5d5eb9a6c676fa9c4d8727c1ef83f373222bc93 918 kind=0
 module fn fn.wasm sha256:869873c724d92c645c518a94f18b06adbc605a451663dbd9091279e522a8a206 2223 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-short"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to short. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-028245d96adb2c6d"
+leaf meta 14 "clo-bd4e2e6116043f74"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
@@ -42,4 +42,4 @@ leaf fn 15 "vs.core/num-sub"
 leaf fn 16 "vs.core/num-add"
 inline cohost.shim/RT-uncheckedShortCast
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

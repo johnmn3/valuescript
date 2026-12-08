@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/num
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7f32628ee1cb8d8f3522fc2d97201f47234473df2889c29a700e2f3d98894046 239
-module meta meta.wasm sha256:368de7d60304c714284ea5b03df80c9a061d1aeceade9faba64e7f385319e4cc 856 kind=0
+module meta meta.wasm sha256:0775709603756f89e19617bbef7d06fe4d305ba85498adaf9cc828350956cfc6 856 kind=0
 module fn fn.wasm sha256:d3f84fd31f75863b36f0c2b9fa86dd00e18dbd2060ce69cefbff5857e7d264fb 2259 kind=1 arity=65
 leaf meta 0 "cohost.core/num"
 leaf meta 1 "vs.core/rt-var-of"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to Number"
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-2eb7d837bab1fe5a"
+leaf meta 14 "clo-47cfcd720827b87b"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
@@ -58,4 +58,4 @@ leaf fn 31 "cohost.adapter/ex*"
 leaf fn 32 "throw-error"
 inline cohost.shim/Numbers-num
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

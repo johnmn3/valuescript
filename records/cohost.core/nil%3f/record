@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/nil?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eaaead99d45ad3a1d2b87c92f6c673c0f3f17ac621aa2158de586567a6aee2a3 252
-module meta meta.wasm sha256:5f00071bf942e5d169d243a2274618ffbe925316efb10ad1cb876e9c123de250 951 kind=0
+module meta meta.wasm sha256:0f44d3c099cfbcf6d4ac3b6f5075c81c1baa6a55bda35d305ba2311231d551e7 951 kind=0
 module fn fn.wasm sha256:1617e87b80acf46e4c730f145aa7fd47b9e17ed494c20fcf52612656d5698744 523 kind=1 arity=65
 leaf meta 0 "cohost.core/nil?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,10 +21,10 @@ leaf meta 13 "\x02:added"
 leaf meta 14 "1.0"
 leaf meta 15 "\x02:static"
 leaf meta 16 "\x02:inline"
-leaf meta 17 "clo-cdc56d1bc66aaed2"
+leaf meta 17 "clo-5a50d022fcc5e9d9"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
 leaf fn 1 "lookup-value"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

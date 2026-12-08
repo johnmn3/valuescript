@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3a502ba86edf71f8a74d11512df27b96c91f415a7a584ce5e708cfd476cc2ee5 308
-module meta meta.wasm sha256:a7d5aecb9d07e32f49a89af5051dc45b10b125a88a6569a03f861ff10d46e1ef 912 kind=0
+module meta meta.wasm sha256:d5b43f133813ac6417cfc54aa5a60ae75e59d599008034ce8d25a363117bfaf4 912 kind=0
 module fn fn.wasm sha256:a0ba54fb4e5699dd4d1e3e59bfae6128916b6a8758cbeacce0ebd6b3f11dda26 1710 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to int. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-94440e2f3f4198d2"
+leaf meta 14 "clo-da2469457043c4f3"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
@@ -37,4 +37,4 @@ leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-sub"
 inline cohost.shim/RT-uncheckedIntCast
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

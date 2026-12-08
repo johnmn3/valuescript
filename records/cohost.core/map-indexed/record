@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:39668605c34e372208dbedf6a48848de728ec92d00a2e45c0c606c5677c69b5c 1200
 module meta meta.wasm sha256:06ac652e14527e27e5c8d9dabdf413410ad9381f080527c96766ea00dc787819 1118 kind=0
 module fn fn.wasm sha256:d90e365f2897cd81f34f823b90b7d5f32faa3c1ec5fb23aae73d9547cbe2e5fd 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:5ac096b7a79ddb24d80ecce52ba0c8a7cdab7168c2fcd9cb2eb84c78bdfca372 591 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:de38d340fef2453249c75b31574c3152b98ef1a060cc61a3146a798b56978b40 591 kind=1 arity=66
 leaf meta 0 "cohost.core/map-indexed"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,6 +25,6 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-cd5c7cdb909245b3"
-leaf fn.1 0 "clo-df4c89ffe3d6dfef"
+leaf fn.1 0 "clo-192769769ff0fef6"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

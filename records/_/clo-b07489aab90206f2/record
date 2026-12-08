@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b07489aab90206f2
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-b07489aab90206f2 clo-b07489aab90206f2.wasm sha256:679ef7b6cf6761773e65a1a04d133f351b5f510dbdb4c02753adb1e771734b04 785 kind=1 cid=clo-b07489aab90206f2 capc=3 argc=1 arity=68
+leaf clo-b07489aab90206f2 0 "cohost.shim/h-sb-append!"
+leaf clo-b07489aab90206f2 1 "lookup-value"
+layout value collection
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

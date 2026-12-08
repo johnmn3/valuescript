@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-add-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7c38effdf583cba978eee11376944bbc8eb75da31abb90719890cac1fc2aa089 406
-module meta meta.wasm sha256:c0b440fd3dc3eafa3d5dcf96d777b430ea5e11d7030918d8bcbb16cd53974e84 976 kind=0
+module meta meta.wasm sha256:a6312ddd1513316d23da9f564f9c898aa1fc199f09fd75d2b049d787dae06cd1 976 kind=0
 module fn fn.wasm sha256:56fac0d26a7ef1eed03f409c3f899f46382b691c4c869794f8cb1584924ea9ea 2344 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-add-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the sum of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-12ce252fa9588bd3"
+leaf meta 15 "clo-f82bba19c4db8c04"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -30,4 +30,4 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_add
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

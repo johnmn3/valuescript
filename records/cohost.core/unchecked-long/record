@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:12d3485463b59078c663ee653232f8daac0b2801f1346a7e3ac006cd314e5404 313
-module meta meta.wasm sha256:bd87e4bd0c9126adc0fe32d8e9b98bfdada3c77d552af4ffce0b86dd251ac291 915 kind=0
+module meta meta.wasm sha256:5c63829ae2ac505414dfff307a7a0eec8d993c3e376f9a04e2cc77b344fbb8ba 915 kind=0
 module fn fn.wasm sha256:47c13dc067f10dd4678e3ec80532ff7f2dbf952629e15e6a2358ce62dd640556 1481 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to long. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-6727bb9aa3df19c9"
+leaf meta 14 "clo-142555385132aa6e"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
@@ -39,4 +39,4 @@ leaf fn 12 "vs.core/num-le"
 leaf fn 13 "cohost.shim/RT-longCast"
 inline cohost.shim/RT-uncheckedLongCast
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-negate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6643859817edbbd25409cb70a3e3867c467ee8cfc25fa4ff6da6592d26b9e474 364
-module meta meta.wasm sha256:bebebacf1f7c94a6c68bbd8722e63b5e6fe5561f3abba04054d2c42d65671144 959 kind=0
+module meta meta.wasm sha256:541c7718794c74c8f311d45e40485bca7539067fefca0c6436fbd6f8e9f2e0aa 959 kind=0
 module fn fn.wasm sha256:abbe69fc70830850c00ffacb45d275cc5cb43e337d0b2749c9633b441392a4ba 514 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Returns the negation of x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-262e5984cc05a20f"
+leaf meta 14 "clo-e04dfe6e9b0375ee"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
@@ -26,4 +26,4 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_minus"
 leaf fn 1 "lookup-value"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

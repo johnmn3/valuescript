@@ -3,7 +3,7 @@ name cohost.core/tree-seq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c0e54de4efe08bd918919ee1173eccb5d6ee6eda2a45ae3d74c251661af87def 663
 module meta meta.wasm sha256:d669290dd1424b6851e03dc7dbf044560e5e679387a72cf1ee6233ff203fd83c 1181 kind=0
-module fn fn.wasm sha256:e12a817013b5b20f0ca800545120a5989544b83b1da546a8f2797cb24da7602e 624 kind=1 arity=67
+module fn fn.wasm sha256:456e9a1af2d17871a6ca7c38cbab0b834207532065d50283ca17fcf6e146a99c 624 kind=1 arity=67
 leaf meta 0 "cohost.core/tree-seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,6 +24,6 @@ leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-862860277b54963c"
+leaf fn 0 "clo-4c88261f0518a0a8"
 layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

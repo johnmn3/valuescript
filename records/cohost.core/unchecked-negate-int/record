@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-negate-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:920c72a87dc241924a2473b31b8dfadc641c72de2b94fcfe3326e16618579ad8 382
-module meta meta.wasm sha256:0cd26f90f6a0df1e124abdfb70bc86935c986c028a946d70b8b8316b782624b1 967 kind=0
+module meta meta.wasm sha256:7b49b756e457b0ea2fbf100a72baff07e3a7cd3686804211d5238d24984c4824 967 kind=0
 module fn fn.wasm sha256:df89e5540a82448f1c918214bde69cdb5469455af59c04f8e1e76039199bf0cf 1662 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Returns the negation of x, an int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-65a3514cbc837047"
+leaf meta 14 "clo-179e07ff8da7c5e4"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
@@ -28,4 +28,4 @@ leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_negate
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
