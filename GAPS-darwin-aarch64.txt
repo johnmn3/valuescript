@@ -1,1 +1,2 @@
 GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
+GAP: cross-built on Linux (clang.wasm AArch64, ld64.lld, the zig-derived macOS sysroot John approved 2026-12-08); not yet run on a Mac
