@@ -1155,7 +1155,8 @@ static void repl_fast(const char *front, int argc, const char *head, const char 
  * cannot read it) is the compiled route's too: nothing the snapshot printed is shown, so a throw prints as it always did.
  * POSIX runs vs-load --image on a CoW mapping of the dump (r8-native-snap; this supersedes the wasmtime
  * dense-image path). Windows, or a kick that only built snap.cwasm, keeps wasmtime. A packed snap.img may bake
- * CI ROOT — snap_dir keys on tree/cwd/env, so a fresh clone's first -e is still eval_any_run; the kick is local.
+ * CI ROOT — snap_dir keys on tree/env (v2: not the working directory), so the kick is local: bin/vs runs it in the
+ * foreground when it installs an engine pack (VS_E_SNAP_SYNC), and the pack's snap.wasm and objects make it compile nothing.
  * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
  * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
 /* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
@@ -1240,7 +1241,8 @@ static int snap_wasmtime(char *out, size_t n) {
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 /* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC) left out */
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC,
+ * VS_E_SNAP_SYNC, VS_E_TIER) left out: how a build or a run goes, not what the image reads */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1249,7 +1251,8 @@ static char *snap_env(void) {
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
     if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
-        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18)) continue;   /* how a build runs, not what it reads */
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10))
+      continue;   /* how a build runs, not what it reads */
     if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
         !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
@@ -1281,10 +1284,12 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
   sha256 s;
   sha_init(&s);
-  sha_update(&s, "vs-e-snap-v1\n", 13);
+  /* v2: NO WORKING DIRECTORY (John 2026-12-07: the evaluator a fresh install prepares serves every directory).
+   * toolchain/eval-any.vs reads the working directory's project after its snap point, at the run, so the image holds
+   * none of it; the run sets PWD (snap_run). v1 keyed the image by tree, cwd and environment: an install's evaluator
+   * served only the directory it was built in, and every other directory's first -e built its own. */
+  sha_update(&s, "vs-e-snap-v2\n", 13);
   sha_update(&s, ROOT, strlen(ROOT));
-  sha_update(&s, "\n", 1);
-  sha_update(&s, CWD, strlen(CWD));
   sha_update(&s, "\n", 1);
   sha_update(&s, env, strlen(env));
   sha_hex(&s, hex);
@@ -1541,17 +1546,26 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
   fflush(stdout);
   fflush(stderr);
+  /* VS_E_SNAP_SYNC=1 (bin/vs, when it installs an engine pack: John 2026-12-07, "stop forcing users to compile what
+   * can already be pre-compiled, other than the expression or file itself, before they try on the first time"): this
+   * -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
+   * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
+  const char *sy = getenv("VS_E_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
-  if (pid > 0) {   /* the -e answered; the build goes on detached (John 9:02 AM ET: said once, on stderr) */
-    fprintf(stderr, "vs: -e: building this commit's fast evaluator in the background (log: %s/log); new expressions get "
-                    "fast once it finishes\n", dir);
+  if (pid > 0) {   /* the -e answered; the build goes on detached (John 9:02 AM ET: said once, on stderr), or is waited for */
+    if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    else fprintf(stderr, "vs: -e: building this commit's fast evaluator in the background (log: %s/log); new expressions get "
+                         "fast once it finishes\n", dir);
     return;
   }
-  setsid();
-  if (fork() != 0) _exit(0);   /* the builder is nobody's child: the -e that started it returns at once */
+  if (!sync) {
+    setsid();
+    if (fork() != 0) _exit(0);   /* the builder is nobody's child: the -e that started it returns at once */
+  }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
-  if (nice(10) < 0) {}
+  if (!sync && nice(10) < 0) {}   /* the install's own step, waited for, runs at the install's priority */
   char lg[PATH_MAX + 200], vs[PATH_MAX + 16], src[PATH_MAX + 64], tool[PATH_MAX + 64], ea[PATH_MAX + 200],
        eaw[PATH_MAX + 200], ean[PATH_MAX + 200], ins[PATH_MAX + 200], dump[PATH_MAX + 200], bak[PATH_MAX + 200],
        cw[PATH_MAX + 200], cwt[PATH_MAX + 200], ew[PATH_MAX + 200], fail[64],
@@ -1624,7 +1638,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), then either
    * bake-image + vs-aot --build (POSIX, r8-native-snap: a named build is an object-cache hit against eval-any except
    * _start) or the wasmtime bake + dense-image compile (fallback, Windows, or if the native path failed). */
-  int native_ok = 0, wasmtime_ok = 0;
+  int native_ok = 0, wasmtime_ok = 0, packed_miss = 0;
   if (ok && exists(aotbin) && exists(loadbin)) {
     char sopath[PATH_MAX + 16];
     /* THE SNAPSHOT NEVER COMPILES C. Its modules (eval-any, the instrumented one, the baked one) are functions of
@@ -1658,7 +1672,12 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
       if (ok && stat(dump, &ds) == 0) snprintf(got, sizeof got, "%lld", (long long) ds.st_size);
       if (ok && *got && exists(psnap) && read_line(plen, want, sizeof want) && !strcmp(want, got) && copy_file(psnap, bak))
         dprintf(log, "snap.wasm: prebuilt %s (the dump is %s B, as it was baked for)\n", psnap, got);
-      else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
+      else if (ok && exists(psnap) && !(sc && !strcmp(sc, "1"))) {
+        /* the pack's evaluator, another dump length: no object for a snap.wasm baked here can be in the pack, so the
+         * bake (55 s, MEASURED 2026-12-07 on an old pack) would end in vs-aot's refusal — stop before it */
+        dprintf(log, "snap.wasm: the dump is %s B, the pack's snap.wasm was baked for %s B\n", got, want);
+        ok = 0;
+      } else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
     }
     { char *av[] = {aotbin, "--build", bak, 0}; ok = ok && snap_step(log, sop, av); }
     if (ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img))
@@ -1675,13 +1694,25 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
       free(out);
     }
     native_ok = ok;
+    /* A NATIVE MISS UNDER THE PACK IS NOT COMPILED AROUND (John 2026-12-07: "stop forcing users to compile what can
+     * already be pre-compiled, other than the expression or file itself"). The wasmtime fallback below compiles the
+     * whole snapshot (106 s, MEASURED 2026-12-07 on this box when the pack's snap.wasm missed by its dump length); with
+     * the pack's evaluator installed, a miss is the pack's defect, said in the log, and -e stays on the packed
+     * evaluator. VS_E_SNAP_COMPILE=1 still allows it (a developer's own evaluator). */
+    { char pe[PATH_MAX + 220];
+      snprintf(pe, sizeof pe, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+      packed_miss = !native_ok && !(sc && !strcmp(sc, "1")) && exists(pe); }
     if (noc_was) setenv("VS_AOT_NO_COMPILE", noc_was, 1); else unsetenv("VS_AOT_NO_COMPILE");
     free(noc_was);
-    if (!native_ok) dprintf(log, "native snap failed; %s\n", w[0] ? "trying wasmtime" : "no wasmtime fallback");
+    if (!native_ok)
+      dprintf(log, "native snap failed; %s\n",
+              packed_miss ? "the engine pack's evaluator does not fit this machine (a pack defect: report it); not compiling "
+                            "around it"
+              : w[0] ? "trying wasmtime" : "no wasmtime fallback");
   }
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
                    "max-wasm-stack=67108864", __VA_ARGS__, 0}
-  if (!native_ok && w[0]) {
+  if (!native_ok && w[0] && !packed_miss) {
     ok = 1;
     { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
     { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
@@ -1908,10 +1939,13 @@ static int repl_snap_dir(char *dir, size_t dn) {
   else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
   sha256 s;
   sha_init(&s);
-  sha_update(&s, "vs-repl-snap-v1\n", 16);
+  /* v2: NO WORKING DIRECTORY (John 2026-12-08: "When the upgrade is shown to be complete, _all_ fucking `vs ...` calls
+   * should be going at full speed"). src/repl/repl.vs installs the working directory's project after its snap point, at
+   * the start, so the engine's image holds none of it and one fast start serves every directory; the host reads no
+   * directory before its point. v1 keyed it by tree, cwd and environment: the upgrade's REPL served only the directory
+   * it was built in. */
+  sha_update(&s, "vs-repl-snap-v2\n", 16);
   sha_update(&s, ROOT, strlen(ROOT));
-  sha_update(&s, "\n", 1);
-  sha_update(&s, CWD, strlen(CWD));
   sha_update(&s, "\n", 1);
   sha_update(&s, env, strlen(env));
   sha_hex(&s, hex);
@@ -1992,9 +2026,12 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   fflush(stderr);
   /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
    * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
-   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack) */
+   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack).
+   * VS_REPL_SNAP_SYNC=2 (bin/vs, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
+   * complete, _all_ fucking `vs ...` calls should be going at full speed"): waits, keeps nothing, at normal priority */
   const char *sy = getenv("VS_REPL_SNAP_SYNC");
-  int sync = sy && !strcmp(sy, "1");
+  int sync = sy && (!strcmp(sy, "1") || !strcmp(sy, "2"));
+  int keep = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
@@ -2008,7 +2045,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     if (fork() != 0) _exit(0);
   }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
-  if (nice(10) < 0) {}
+  if (!(sync && !keep) && nice(10) < 0) {}   /* the install's own step, waited for, runs at the install's priority */
   char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
   snprintf(lg, sizeof lg, "%s/log", dir);
   int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
@@ -2022,7 +2059,14 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   snprintf(vsb, sizeof vsb, "%s/out/vs", self_aot);
   snprintf(tool, sizeof tool, "%s/toolchain/eval-snap.vs", ROOT);
   snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
-  unsetenv("VS_AOT_NO_COMPILE");
+  /* A USER'S MACHINE COMPILES NOTHING HERE (John 2026-12-07 7:53 AM ET: no system compiles on a user's machine; 2026-12-07:
+   * "stop forcing users to compile what can already be pre-compiled"). With the pack's evaluator installed, every module
+   * this build runs or builds is the pack's — the dumps are SNAP-PAGES long on every machine (toolchain/eval-snap.vs), so
+   * the baked modules are the pack builder's — and a miss is the pack's defect, logged, the REPL starting the slower way.
+   * The pack's own build (VS_REPL_SNAP_SYNC=1, harvesting these objects) and a developer's tree without a pack compile. */
+  { char pre[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
+    if (!keep && exists(pre)) setenv("VS_AOT_NO_COMPILE", "1", 1); else unsetenv("VS_AOT_NO_COMPILE"); }
   int ok = 1;
   /* the pack's eval-snap WITH its names file, as the -e build copies it (snap_build above): vs-aot keys an object by the
    * module and the names beside it, so a copy without them missed the pack's object and compiled eval-snap from scratch
@@ -2072,7 +2116,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
     { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
     ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
-    if (!sync) { unlink(ins); unlink(bak); }   /* sync: kept for the pack's harvest */
+    if (!keep) { unlink(ins); unlink(bak); }   /* VS_REPL_SNAP_SYNC=1: kept for the pack's harvest */
     unlink(dump); unlink(sop);
     dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
   }

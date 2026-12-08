@@ -23,6 +23,8 @@ vs.analyzer/esc-l
 vs.analyzer/esc-subst
 vs.analyzer/esc-sym-is?
 vs.analyzer/esc-syms-in
+vs.analyzer/esc-trace!
+vs.analyzer/esc-trace?
 vs.analyzer/f6-direct-def-ent
 vs.analyzer/f6-direct-flag?
 vs.analyzer/f6-row-defn-parts

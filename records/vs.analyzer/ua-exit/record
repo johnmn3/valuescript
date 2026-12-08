@@ -1,18 +1,45 @@
 vs-record 1
 name vs.analyzer/ua-exit
 source src/vs/analyzer.vs
-span sha256:7ea466f1833a92d4ba4470551ba4761eadec22381082fb9b576fc1d2faad399a 155
-module fn fn.wasm sha256:e989e050c45cc3dcf44e7ad40b440dbde553ce3b20f0fd478f310264ff9d9c23 1723 kind=1
+span sha256:2c543fe013052bd7118931e565b248a02e0b7869769ff18fe15baf3573427687 1277
+module fn fn.wasm sha256:10163e39bd131627020ee6c7a79be4f1f13b4372d5f3f392ca8a3a283e123d2c 6462 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
-leaf fn 3 "loop"
+leaf fn 3 "clojure.core"
 leaf fn 4 "values-equal"
-leaf fn 5 "js-length"
-leaf fn 6 "vs.analyzer/form-mentions?"
-leaf fn 7 "vs.analyzer/ua-carry-loop"
-leaf fn 8 "vs.analyzer/ua-read"
+leaf fn 5 "vs.core"
+leaf fn 6 "cljs.core"
+leaf fn 7 "loop"
+leaf fn 8 "js-length"
+leaf fn 9 "vs.analyzer/form-mentions?"
+leaf fn 10 "vs.analyzer/ua-carry-loop"
+leaf fn 11 "try"
+leaf fn 12 "vs.analyzer/esc-clause?"
+leaf fn 13 "vs.analyzer/esc-trace-on"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "VS_ESC_TRACE"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "reset!"
+leaf fn 20 "VS_ESC_TRACE "
+leaf fn 21 "try: the frame's value"
+leaf fn 22 "str"
+leaf fn 23 "println"
+leaf fn 24 "vs.analyzer/reader-accum-new"
+leaf fn 25 "vs.analyzer/reader-accum-push"
+leaf fn 26 "vs.analyzer/ua-exit"
+leaf fn 27 "vs.analyzer/ua-block"
+leaf fn 28 "vs.analyzer/mx-acc-onto"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "refuse "
+leaf fn 31 "r16 try"
+leaf fn 32 "vs.analyzer/ua-bad"
+leaf fn 33 "vs.analyzer/ua-ltail"
+inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-refuse!
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
