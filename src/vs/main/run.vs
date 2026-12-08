@@ -176,7 +176,7 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
-(declare mesh-run run-workers with-scratch)
+(declare mesh-run mesh-exec run-workers with-scratch)
 
 ;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
 ;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
@@ -233,7 +233,7 @@
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program that composes libraries in front of it, VS_RUN_SESSION=0): the caller runs it whole"
-  [ctx file args capture]
+  [ctx file workers args capture]
   (let [img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)]
     (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
@@ -267,21 +267,21 @@
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
                   (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)}))
                   (fs/rename tmp bundle)))
-            w (or (fs/temp-dir (b/tmpdir ctx) "vs-run-session") (die "run: no scratch directory" 1))
-            rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))]
-        (try
-          (fs/copy-file abs (str w "/" logical))
-          (when (seq defs) (fs/copy-file bundle (str w "/run.vsrb")))
-          (fs/write-file (str w "/requests")
-                         (str (if (seq defs) (rq "inst" 1 "run.vsrb") "") (if nsf0 "" (rq "eval" 2 nsf))
-                              (rq "load" 3 logical) (rq "quit" 4 "")))
-          (let [r (h/proc-run (vec (concat [(b/embedder ctx) "--run" (str w "/requests") "--exec-load" "abi"
-                                            "--dir" (str w "::/.vss") "--dir" (str (:pwd ctx) "::/")
-                                            img "session" "exec" "lazy" logical "--"]
-                                           args))
-                              {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
-            {:exit (:exit r) :out (or (:out r) "")})
-          (finally (fs/rm-rf w)))))))
+            stem (fs/stem logical)]
+        (with-scratch ctx "vs-run"
+          (fn [t]
+            (let [cctx (-> ctx (assoc :inst-bundle (when (seq defs) bundle))
+                           (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
+                           (assoc-in [:env "VS_COMPILE_CACHE"] "0")
+                           (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
+                  c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                  tw (str t "/" stem ".threads.wasm")]
+              (cond
+                (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+                (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+                (do (b/err! ctx (:log c))
+                    (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
+                :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture)))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
@@ -300,8 +300,10 @@
         abs (fs/abs-file (:pwd ctx) file)
         sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
-        workers (run-workers ctx)]
+        workers (run-workers ctx)
+        inc (when (= mode :run) (run-incremental cctx file workers args capture))]
     (cond
+      inc inc
       (and (> workers 1) (= mode :eval))
       (with-scratch ctx "vs-eval"
         (fn [t]
@@ -312,8 +314,6 @@
             (mesh-run cctx src workers args capture))))
       (> workers 1) (mesh-run cctx file workers args capture)
       :else
-    (if-let [r (when (= mode :run) (run-incremental cctx file args capture))]
-      r
     (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
       (do (run-cache-emit-unres! ctx (:unres hit))
           (run-module-exec ctx file (:module hit) args capture))
@@ -355,7 +355,7 @@
                     (when (= mode :run) (run-fast-put! cctx abs module names n))
                     (run-cache-emit-unres! ctx n)
                     (run-module-exec ctx file module args capture))))))
-          (finally (fs/rm-rf tmp)))))))))
+          (finally (fs/rm-rf tmp))))))))
 (defn- eval-bb-out!
   "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
    final `nil` line dropped (bb-style); the run's exit code. aot/vs.c's THE -e ENTRY prints a hit's run the same way."

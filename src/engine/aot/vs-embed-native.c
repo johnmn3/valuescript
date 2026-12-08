@@ -609,7 +609,7 @@ static void *emitd_thread(void *arg) {
     (*e)->PopLocalFrame(e, NULL); \
   } while (0)
   for (int w = 0; w < nwarm; w++) WARM_ONE(0);
-  fprintf(stderr, "vs-embed-native: emitter ready: JVM %lld ms, warm-up %d × %zu B %lld ms (%s)\n", (tj1 - tj0) / 1000000,
+  if (!run_mode) fprintf(stderr, "vs-embed-native: emitter ready: JVM %lld ms, warm-up %d × %zu B %lld ms (%s)\n", (tj1 - tj0) / 1000000,
           nwarm, sizeof WARM, (now_ns() - tj1) / 1000000, ir_first ? "ModI" : "ModC");
   int idle_warm = nwarm;
   char line[9000], in[4500], outc[4500];

@@ -1678,8 +1678,14 @@
         ib (when (and eve (fs/size (str eve "/eve.vsrb")) (pos? (fs/size (str eve "/eve.vsrb"))))
              (when-not (fs/copy-file (str eve "/eve.vsrb") (str ses "/eve.vsrb")) (die "compile: cannot stage eve's bundle" 1))
              "eve.vsrb")
+        ;; THE INCREMENTAL RUN's bundle (run.vs run-incremental, :inst-bundle): the program's own fresh definitions, by
+        ;; their records — installed before the load, so each answers its C row and only a changed form compiles; the
+        ;; dump carries their records as it carries eve's
+        rb (when-let [b (:inst-bundle ctx)]
+             (when-not (fs/copy-file b (str ses "/run.vsrb")) (die "compile: cannot stage the program's records bundle" 1))
+             "run.vsrb")
         rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))
-        stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
+        stream (str (if ib (rq "inst" 6 ib) "") (if rb (rq "inst" 7 rb) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
         r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
