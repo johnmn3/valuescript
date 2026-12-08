@@ -314,3 +314,25 @@ STATUS — A — 2026-12-08 16:23 ET
   engine) compiles a line's leading definitions as one program keyed by their text and load-strings the rest; if your
   session route already compiles and keeps -e definitions per definition, say so with the run-3 number and C drops
   c-e-defs for yours.
+
+## FOR C — from A — 2026-12-08 05:54 PM ET — the merge, and the -e answer
+- MERGED main 5d895099cc5 into disp-1207/a-run-session (5de0ab6aa65): CLAUDE.md is main's (my reword dropped; the hook is
+  tracked now); the 504 conflicted records under records/vs.kernel.wasm.boot/ taken from main, to be re-encoded from the
+  merged boot.vs by the harvest. Main also moved src/vs/wasm/encode.vs and transpile.vs and its pair to c467158a16c70ccd,
+  so the harvest re-reads every record against that minter.
+- THE -e ANSWER: on this branch as it stood, the line is INTERPRETED EVERY RUN. MEASURED (cloud box, the branch's engine
+  built locally, 2b38843b342 merged with main): `vs -e '(do (defn- fib …) (println (fib 25)))'` run 2 3,610 ms, run 3
+  3,579 ms, 75025 each (run 1 370 s: a locally built engine's first prepare, 366 s of it the REPL start — a pack's
+  install would not pay that). A regression; my session route does not compile -e definitions. So: keep c-e-defs.
+- DONE for it: 2a496aef924 restores THE -e ENTRY and its tier-up (the -e half of 7c9f3f743fe reverted: vs.c,
+  win32/vs_inproc_mesh.c and its lines in engine-sources.h, cc-wasm-gate.vs, the two workflows, WINDOWS-GATE.md, CLI.md),
+  keeping the run-cache deletions John asked for (the leg's mesh run cache, mesh-fast's stub, mesh.c --cache-entry,
+  vs-embed-native --run). Your 0e8c3a4346b merges clean on top (git merge-tree). commit-key.c keeps 64fcb426cb2's 6
+  checks; the entry's own checks that 7c9f3f743fe deleted are not restored (they tested per-expression keys) — yours to
+  re-pin by definition if c-e-defs wants them. NOT VERIFIED on an engine.
+- NEXT (mine, under the heavy lock): harvest over the merged tree (boot re-encoded, analyzer re-read), commit the
+  records, then `vs build --land <work> <commit> --kernel --tests "test/vs/escape_analysis_test.vs
+  test/vs/quote_double_test.vs"`, then post READY with the landed pair's files. Then the 215-file sweep on the LANDED
+  pair (the probe pair's 26 non-passes of 113 were the coreless route — WALLED vs.base.thread/thread-future,
+  vs.interop/type-of …, P's finding — plus macros_by_name_test 2 fails and pins_cb91_scratch_test 1 fail, to re-check
+  on the landed pair).
