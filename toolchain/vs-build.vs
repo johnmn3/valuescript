@@ -904,11 +904,56 @@
                       (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
                       (recur (rest ps) (if wabt unchecked (conj unchecked p))))))))))))))
 
+
+(defn- session-census!
+  "THE KERNEL CENSUS IN THE SESSION: the defn texts `texts` encoded by THIS TREE's encoder (src/vs/wasm/encode.vs,
+   src/vs/toolchain/kencode.vs, src/vs/toolchain/bytes.vs), loaded into the dev image's session (THE FAST LOOP,
+   docs/procedure.md §1), against the context <d>/context, 100 defns a request; the K/R lines into <d>/encode.out ->
+   [rc the KERNEL-CENSUS line]. A compiled census tool links the PAIR's served vs.wasm.encode (compose.vs art-has-ns?
+   skips a namespace the artifact carries), so an encoder edit reaches it only after a landing; the kernel's own ops
+   (atomics, rotr, the one-armed if, i64.store32, the f32 reinterprets — MEASURED 2026-12-08: 23 defns refused and
+   rb_assoc trapping under the served encoder) are encoded here by the tree's"
+  [tree d texts]
+  (let [at (fn [p] (str tree "/" p)) ses (at d)
+        img (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")
+        embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tree "/src/engine/aot/out/vs-embed-native")))
+        n (count texts)
+        starts (vec (range 0 n 100))
+        reqs (mp/buf)
+        req (fn [op id p] (mp/buf-add! reqs (str op " " id " " (count p) "\n" p)))
+        files (concat ["ke-encode.vs" "ke-bytes.vs" "ke-kencode.vs" "ke-ctx.vs"] (map (fn [s] (str "kq" s ".vs")) starts))]
+    (doseq [[f src] [["ke-encode.vs" "src/vs/wasm/encode.vs"] ["ke-bytes.vs" "src/vs/toolchain/bytes.vs"]
+                     ["ke-kencode.vs" "src/vs/toolchain/kencode.vs"]]]
+      (file/write-file (str ses "/" f) (file/read-file (at src))))
+    (file/write-file (str ses "/ke-ctx.vs") "(def ctx-items (rest (read-string (slurp \"context\"))))")
+    (doseq [s starts]
+      (mp/delete! (str ses "/ko" s ".txt"))
+      (file/write-file (str ses "/kc" s ".vs") (str "[" (apply str (interpose "\n" (subvec texts s (min n (+ s 100))))) "]"))
+      (file/write-file (str ses "/kq" s ".vs")
+                       (str "(let [out (atom [])] (census! (fn [l] (swap! out conj l)) \"kernel\" ctx-items (read-string (slurp \"kc" s ".vs\")) "
+                            s " true) (spit \"ko" s ".txt\" (apply str (interpose \"\\n\" @out))) (str (count @out)))")))
+    (loop [fs files id 1] (when (seq fs) (req "load" id (first fs)) (recur (rest fs) (+ id 2))))
+    (req "quit" (+ 1 (* 2 (count files))) "")
+    (let [r (host/proc-run [embed "--exec-load" "abi" "--dir" (str ses "::/") img "session" "exec" "lazy" "session.vs"]
+                           {:in :text :in-text (mp/buf-str reqs) :out :file :out-file (str ses "/ke-rows") :err :file :err-file (str ses "/ke-err")})
+          rows (try (file/read-file (str ses "/ke-rows")) (catch Exception _ ""))
+          errs (filter (fn [l] (mp/starts-with? l "E ")) (text-lines rows))
+          enc-out (apply str (map (fn [s] (kr-lines (try (file/read-file (str ses "/ko" s ".txt")) (catch Exception _ "")))) starts))
+          cnt (fn [pfx] (count (filter (fn [l] (mp/starts-with? l pfx)) (text-lines enc-out))))
+          k (cnt "K ") rf (cnt "R ") failed (- n (+ k rf))
+          line (str "KERNEL-CENSUS: vs.kernel.wasm.kernel k1 (the session, this tree's encoder) · defns " n " · written " k
+                    " · refused " rf " · failed " failed)]
+      (file/write-file (at (str d "/encode.out")) enc-out)
+      (cond
+        (not (= 0 (:exit r))) [1 (str "kernel-census: the session exited " (:exit r) " (" ses "/ke-err)\n" line "\n")]
+        (seq errs) [1 (str "kernel-census: the session refused a request: " (first errs) "\n" line "\n")]
+        :else [0 (str line "\n")]))))
+
 ;; ── THE KERNEL LEG, WAT-FREE — kernel.wasm from vs.kernel.wasm.kernel's module-form on the native launcher ─────────────
 ;; scripts/kernel-rebuild writes the kernel's WAT under wasmtime and wabt assembles it; neither is on every box. This leg
 ;; takes the road the kernel PORTS take to the template (THE FOLD: census → kernel-assemble): vs-to-wat.vs `census`
 ;; writes the module's context and its defns, each read back equal to the form it was printed from (or refused) → the
-;; census encodes every defn (kernel-encode.vs, k1, `jobs` processes) → kernel-assemble.vs writes the module from the
+;; census encodes every defn in the dev image's session with THIS tree's encoder (session-census!) → kernel-assemble.vs writes the module from the
 ;; bodies and the context (K1's ks_lowered with it) → toolchain/validate.vs reads it valid. Where wasmtime and wabt are
 ;; on the PATH, kernel-rebuild's kernel is built too and the two must be the same bytes (KERNEL-PARITY).
 
@@ -934,18 +979,17 @@
           (if (not= 0 (:exit ci))
             (fail (str "kernel leg: census input refused (rc " (:exit ci) ") " cl))
             (let [texts (vec (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns.txt"))))))
-                  ;; the encoder: the kernel ports' own (<w>/ke.wasm) when this build compiled it, else compiled here
-                  _ (if (> (mp/file-size (str w "/ke.wasm")) 0)
-                      (file/write-file (at (str d "/ke.wasm")) (file/read-file (str w "/ke.wasm")))
-                      (tool "toolchain/kernel-encode.vs" "ke.wasm"))
-                  ;; the census's key (as kernel-leg's): its inputs' bytes — the context, the defns, the encoder
-                  ckey (str (sha-file (at (str d "/context"))) " " (sha-file (at (str d "/defns.txt"))) " " (sha-file (at (str d "/ke.wasm"))) " k1")
+                  ;; the census's key (as kernel-leg's): its inputs' bytes — the context, the defns, the encoder's sources
+                  ;; and the image whose session encodes them
+                  ckey (str (sha-file (at (str d "/context"))) " " (sha-file (at (str d "/defns.txt")))
+                            " " (sha-file (at "src/vs/wasm/encode.vs")) " " (sha-file (at "src/vs/toolchain/kencode.vs"))
+                            " " (sha-file (at "src/vs/toolchain/bytes.vs")) " " (sha-file (at "src/vs/kernel/wasm/valuescript-dev.wasm")) " k1 session")
                   kept (and (> (mp/file-size (at (str d "/encode.out"))) 0)
                             (= ckey (try (file/read-file (at (str d "/encode.key"))) (catch Exception _ ""))))
                   _ (when (not kept) (mp/delete! (at (str d "/encode.out"))) (mp/delete! (at (str d "/encode.key"))))
                   [crc ct] (if kept
                              [0 (str "kernel-census: kept (encode.key unchanged)\n" (file/read-file (at (str d "/census.log"))))]
-                             (census-encode! tree aot "vs.kernel.wasm.kernel" "k1" (str d "/ke.wasm") d jobs texts))
+                             (session-census! tree d texts))
                   ok (and (= crc 0) (contains-text? ct "refused 0 · failed 0"))
                   _ (when (and ok (not kept))
                       (file/write-file (at (str d "/census.log")) (str (last-line ct) "\n"))
@@ -1238,10 +1282,9 @@
       (let [k (str tree "/src/vs/kernel/wasm")]
         (when kernel
           ;; kernel-rebuild (wasmtime + wabt) builds the kernel where those are on the PATH, the WAT-free leg beside it as
-          ;; a check (KERNEL-PARITY, never a stop: its encoder is the installed pair's vs.wasm.encode, which refuses the
-          ;; kernel's atomic-rmw-or/-and/-xchg, atomic-fence, rotr, i32-popcnt, i32-extend8-s and i32-clz — 23 defns,
-          ;; MEASURED 2026-12-08 — until encode.vs has them and a landing serves them). Without wasmtime and wabt the
-          ;; WAT-free leg is the kernel, and its refusal stops the build, named.
+          ;; a check (KERNEL-PARITY, never a stop). Its census is the dev image's session over THIS tree's encoder
+          ;; (session-census!): the served vs.wasm.encode refused 23 kernel defns and trapped on rb_assoc, MEASURED
+          ;; 2026-12-08. Without wasmtime and wabt the WAT-free leg is the kernel, and its refusal stops the build, named.
           (let [kw (str tree "/.work/vs-build-kw/kernel.wasm")
                 wabt (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
                 _ (when wabt
@@ -1253,11 +1296,8 @@
                     (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
                       (file/write-file (str w "/kernel.exports") (or (:out x) ""))
                       (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1))))
-                ;; beside kernel-rebuild the WAT-free leg would spend a whole census to refuse the 23 defns above: it runs
-                ;; there once encode.vs serves those ops (then this line goes)
-                [krc kt] (if wabt
-                           [1 "kernel leg (WAT-free): not run beside kernel-rebuild — the served vs.wasm.encode lacks atomic-rmw-or/-and/-xchg, atomic-fence, rotr, i32-popcnt, i32-extend8-s, i32-clz\n"]
-                           (kernel-wasm-leg tree w (first host-cmd) jobs))]
+                ;; the WAT-free leg always: beside kernel-rebuild it is KERNEL-PARITY's other side
+                [krc kt] (kernel-wasm-leg tree w (first host-cmd) jobs)]
             (file/write-file (str w "/kernel-leg.log") kt)
             (print kt) (flush)
             (cond

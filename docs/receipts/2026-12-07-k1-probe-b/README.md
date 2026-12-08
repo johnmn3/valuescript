@@ -30,21 +30,31 @@ VS_HOST_CC=1 bin/vs build build <tree> --jobs 4 --link <work> --kernel
 (the census above is kept: `.work/vs-build-k/program_runtime/encode.key` — the port's sha, ke.wasm's sha, k1 —
 reuses `encode.out` on an exact match.)
 
-## The WAT-free kernel leg (`vs-build.vs` `kernel-wasm-leg`; not usable for K-1)
+## The WAT-free kernel leg (`vs-build.vs` `kernel-wasm-leg`) — the K-1 kernel, 2026-12-07 ET
 
 `vs-to-wat.vs census` writes the kernel module's context and defns (MEASURED: items 2755 · defns 1838 · context 113566 B
-· lossy 0 · multi-line 0 · one memory data, dropped 2772; 13 s), then the census encodes them with `kernel-encode.vs`
-and `kernel-assemble.vs` writes the module. A trial encode of all 1838 defns (four processes) found:
+· lossy 0 · multi-line 0 · one memory data, dropped 2772; 13 s).
 
-- **23 defns refused** by the served `vs.wasm.encode` — heads it has no arm for (nor has the tree's encode.vs source):
-  atomic-rmw-or ×6, atomic-rmw-and ×6, atomic-rmw-xchg ×4, atomic-fence ×3, rotr, i32-popcnt, i32-extend8-s, i32-clz.
-- **rb_assoc (defn 532) traps the encoder** (`vs-load: trap: unreachable`, rc 134) where a refusal is expected. Repro:
-  `vs-aot --host --dir <tree>::/ .work/vs-build/ke.wasm .work/kw-probe/context <[the defn's line]> 532 k1`.
+The served `vs.wasm.encode` (a compiled census tool links the pair's, `compose.vs` `art-has-ns?`) refused 23 defns —
+atomic-rmw-or ×6, atomic-rmw-and ×6, atomic-rmw-xchg ×4, atomic-fence ×3, rotr, i32-popcnt, i32-extend8-s, i32-clz —
+and trapped on rb_assoc (defn 532). Fixed at the producer, `src/vs/wasm/encode.vs`:
 
-A census encoder is the installed pair's `vs.wasm.encode` (a compile links the served namespace: `ke.wasm` recompiled
-over an edited encode.vs still refused — MEASURED), so an encoder arm reaches this leg only with the landing that
-serves it. Until then `--kernel` builds the kernel with kernel-rebuild where wasmtime and wabt exist (the WAT-free leg
-not run there, named), and the WAT-free leg only where they do not.
+- the atomic rmw and/or/xchg arms and atomic.fence; i32/i64 rotr; i32 clz, popcnt, extend8_s (`a0e3b39f1e9` …
+  `545508a96e3`);
+- rb_assoc's trap was the untyped one-armed `wasm/if` (if-type read `form-nth 3`); it emits `0x04 0x40` now;
+- i64.store32 (0x3e; under K1 `ks_store32` over the wrapped value, transpile.vs `$ks_store64:32`) and the f32/i32
+  reinterprets 0xbe/0xbc (`9f9746ddb23`).
+
+The census runs in the dev image's session (THE FAST LOOP), so it uses the tree's encoder, not the served one:
+`vs-build.vs` `session-census!` loads encode.vs, bytes.vs and kencode.vs (`vs.toolchain.kencode`, kernel-encode's
+helpers) into `valuescript-dev.wasm`'s session, then 100 defns a request. MEASURED: written 1838 · refused 0 · failed 0,
+19 chunks, 1 m 55 s.
+
+`kernel-assemble.vs` needed the kernel's global literals: an i64 one is a BigInt (`PRIME32_1 2654435761N`), an i32 one
+can be past 2^31 (`H1_INIT 3144134277`) (`988bd35176c`). The module (`6a387ce4311`): 325,471 B · types 60 · imports 1
+· funcs 1839 · exports 967 · K1; `toolchain/validate.vs` reads it valid; it exports `ks_lowered` and
+`coll_seal_pending` (VERIFIED). Its parity with kernel-rebuild + wabt is NOT RUN (no wabt here); the shipped
+kernel.wasm is 405,728 B, so the two are not the same bytes, cause not yet known.
 
 ## A producer defect found on the way
 
