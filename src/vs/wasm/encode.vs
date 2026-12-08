@@ -395,7 +395,7 @@
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (typed-type form k) nil))
         (= h 'wasm/call-indirect) (cu/form-nth (cu/form-nth (mx-row st 1 (cu/form-nth form 2) "type") 1) 3)
         (= h 'wasm/select) (ftype st (cu/form-nth form 1) hint)         ;; U4.4-S1: the kernel arms
-        (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy)) nil
+        (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy) (= h 'wasm/atomic-fence)) nil
         (= h 'wasm/local-tee) (local-type st (cu/form-nth form 1))
         (= h 'wasm/if) (if (typed? form 0) (typed-type form 0) (if-type st form hint))
         (= h 'wasm/when) nil
