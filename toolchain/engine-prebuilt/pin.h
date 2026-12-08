@@ -8,26 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
- * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built on macos-15 by
- * SeniorCareMarket/valuescript's engine-prebuilt workflow, the enterprise-paid CI mirror of this repository (johnmn3's
- * Actions are refused for billing): run 47769715432 from grok/land-main-1207b, its first-run gate pass=31 fail=0 skip=2;
- * one GAP (inspect not packed); published 2026-12-07 3:43 AM ET to its r8-artifacts/engine-native 3d6cd763fed.
- * Digests re-read from GitHub on the box. So this host's block names its own PIN_REPO (fetch.sh reads a host block's
- * defines after the common ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the
- * mirror. The .zst is one part, the .gz two. */
-#define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
+/* darwin-aarch64: the pack of disp-1207/c-first-run 37c72618be6 (key 8e958f2e8ecf252f), CROSS-BUILT ON LINUX — no Mac
+ * and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by build.c's cross mode, the 36
+ * modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C, compiled by clang.wasm
+ * AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed) against the macOS headers
+ * and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). 2026-12-08 12:57-2:28 AM ET; every
+ * module.so and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed. johnmn3/valuescript
+ * r8-artifacts/engine-native 2a0b67d80f5, on top of the linux-x86_64 pack 446b5557335. No .zst: the .gz is two parts,
+ * its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "2a0b67d80f50653199c1801cf0f90411cdc16a06"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/2a0b67d80f50653199c1801cf0f90411cdc16a06"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "183016e505e30feb5c0b6c19826de4bd684553259545474256b16266deb4e472"
-#define ENGINE_PREBUILT_ZST_PARTS "1"
+#define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "cfb5ea758edc02f1900caababbbf00b4f40ac4f31492ccdccd94599a1843a003"
+#define ENGINE_PREBUILT_GZ_SHA256 "c5b0c20588ae810d7d760f0efcf2ef02138e6a8f38fea7019fac5d06fe87f8d7"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "0ef7c366d12e16c6e717425d30c6fc4bbf7f367aeaaadd1280247258b14e9d8b" /* raw tar 710,757,888 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "2a754c2cd6c0cdaa"
+#define ENGINE_PREBUILT_SHA256 "96b8fbb6e63447526a7641e597b6aabf98805903074e7f31a38f024ddc0908a3" /* raw tar 723,005,440 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "8e958f2e8ecf252f"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
