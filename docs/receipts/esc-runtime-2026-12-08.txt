@@ -1,0 +1,100 @@
+ESC runtime speedup, gap analysis and remediation — 2026-12-08 (Agent A), measured on the cloud box (4 cores), wasmtime 45.0.1
+
+PAIRS
+  base  919a8118a56dc79c  pre-ESC (landing 743fe6ab8ea)
+  esc   358502397c1a0ff0  ESC step c as landed (ea4bfeab62f, on main at 31878a6aff5)
+  rem   947e03825449fcb6  the remediation probe pair: G1 + G2 + G3 + the '[7.0] quote fix, over main 696e4b51dd9
+                          (disp-1207/a-run-session 963008a19cb; records harvested by minter 9d31dbf48e74220f,
+                          RECORDS-CHECK 19179 definitions, stale 0, doubled 0; byform VALID, verify rc=0)
+
+METHOD
+  The 49 "run" probes of test/perf/museum/manifest.tsv at their small size (column 6), each compiled once per pair
+  (base, esc: their landed pairs, core route; rem: `VS_ENGINE=wasmtime VALUESCRIPT_PATH=<pair> bin/vs compile`),
+  run 3 times per pair interleaved (base, esc, rem per probe per round), median of `#museum … ns`. Outputs compared by
+  sha256 of the non-#museum lines. Same box, same session, one job at a time under the heavy lock.
+  Six probes (spectral_norm record_reduce minmax_reduce fsm_scan sieve nbody) trip on rem's IN-PROCESS compile
+  (`RUN-TRIP form k java.lang.Math/sqrt`, `java.lang.Character/isDigit`, a ClassCastException): a probe pair has no
+  core beside it, so `vs compile` composes in-process and the served java prelude is left out — the same route P found
+  for `vs test` (P.md 2026-12-08 03:26 ET). Through the windowed route (VS_COMPILE_WINDOW_BYTES=1) all six compile and
+  answer base's output at base's time; their rows below are windowed, as are the three atom probes' (rem medians from a
+  second interleaved round of the same session; base and esc from the first).
+
+RESULT (ms medians; allocations; × = base ÷ pair)
+  probe                   base       esc       rem    ×esc   ×rem  allocs base -> esc -> rem
+  atom_counter           966.9      42.1       1.5    22.95  640.02  684376 -> 95922 -> 19  (windowed)
+  atom_vec_conj          964.4     318.0      83.5     3.03   11.55  989259 -> 210308 -> 102527  (windowed)
+  atom_map_accum        4425.9    2502.3     945.0     1.77    4.68  1917965 -> 1296558 -> 641386  (windowed)
+  update_in_nested      2407.6    2162.4    2112.7     1.11    1.14  1672250 -> 1672250 -> 1472244
+  sieve                 9641.2   10259.7    9061.4     0.94    1.06  3257442 -> 3257442 -> 3257442  (windowed)
+  binary_trees           649.0     609.0     611.8     1.07    1.06  439042 -> 439042 -> 439042
+  spectral_norm          303.7     296.2     286.7     1.03    1.06  508640 -> 508640 -> 508640  (windowed)
+  iterate_nth            651.4     642.6     618.6     1.01    1.05  695860 -> 695860 -> 695860
+  zipmap_big            1993.5    2024.3    1901.2     0.98    1.05  598529 -> 598529 -> 598527
+  fsm_scan              6206.0    6278.2    5920.5     0.99    1.05  991018 -> 991018 -> 991018  (windowed)
+  trapezoid              731.3     693.7     699.8     1.05    1.04  1396011 -> 1396011 -> 1396011
+  conj_into             1298.7    1282.3    1251.6     1.01    1.04  697270 -> 697270 -> 697270
+  minmax_reduce          436.7     467.4     420.7     0.93    1.04  366778 -> 366778 -> 366778  (windowed)
+  kahan_mean_var         518.7     519.0     505.0     1.00    1.03  1006067 -> 1006067 -> 1006067
+  nbody                 2344.5    2410.8    2284.4     0.97    1.03  2083557 -> 2083557 -> 2083557  (windowed)
+  iterate_chain          920.6     947.0     900.2     0.97    1.02  1154677 -> 1154677 -> 1154677
+  anagrams              4707.9    4646.9    4605.6     1.01    1.02  3722194 -> 3722194 -> 3722194
+  record_reduce          903.6     884.5     884.2     1.02    1.02  780261 -> 780261 -> 780261  (windowed)
+  format_pad            7260.3    6991.9    7119.5     1.04    1.02  3948620 -> 3948620 -> 3948620
+  group_merge           7308.6    7040.1    7168.5     1.04    1.02  4670269 -> 4670269 -> 4269553
+  regex_fields         10848.3   10609.8   10702.8     1.02    1.01  8970559 -> 8970559 -> 8970559
+  split_parse           3551.0    3524.4    3506.8     1.01    1.01  2295521 -> 2295521 -> 2295521
+  str_concat_rows        674.4     669.9     667.1     1.01    1.01  801563 -> 801563 -> 801563
+  assoc_build           2458.9    2470.3    2433.9     1.00    1.01  1854468 -> 1854468 -> 1854466
+  bank_sim                 2.2       2.3       2.2     0.99    1.01  179 -> 179 -> 179
+  record_bodies         2792.9    2806.5    2782.9     1.00    1.00  3400301 -> 3400301 -> 3400301
+  reduce_kv             6036.6    6276.8    6023.8     0.96    1.00  3925342 -> 3925342 -> 3825340
+  transduce_xf          2077.0    2093.3    2091.6     0.99    0.99  2258926 -> 2258926 -> 2258926
+  partition_window      2803.8    2658.4    2827.8     1.05    0.99  2219028 -> 2219028 -> 2219028
+  format_report         7201.2    7081.7    7280.0     1.02    0.99  3959810 -> 3959810 -> 3959812
+  seq_combinators      25163.3   25369.3   25568.2     0.99    0.98  24762307 -> 24762307 -> 24762307
+  sum_frequencies      10059.0   10134.5   10257.1     0.99    0.98  7959920 -> 7959920 -> 7759920
+  fib_lazy             13716.9   13645.1   14000.5     1.01    0.98  14389595 -> 14389595 -> 14389595
+  interleave_pairs      3094.4    3094.0    3170.0     1.00    0.98  3106358 -> 3106358 -> 3106358
+  levenshtein           2679.1    2660.3    2745.9     1.01    0.98  1927734 -> 1927734 -> 1927734
+  fannkuch              6243.5    6297.4    6409.1     0.99    0.97  5753478 -> 5753478 -> 5753478
+  keep_mapcat_remove    5436.0    5458.9    5581.3     1.00    0.97  5028972 -> 5028972 -> 5028972
+  self_ref_fibs          493.3     502.5     507.6     0.98    0.97  575918 -> 575918 -> 575918
+  leibniz_pi             220.1     224.8     226.6     0.98    0.97  548043 -> 548043 -> 548043
+  welford               1457.0    1474.1    1500.6     0.99    0.97  2091577 -> 2091577 -> 2091577
+  collatz                 95.7     100.2      98.7     0.96    0.97  26187 -> 26187 -> 26189
+  nested_state           263.5     274.0     273.6     0.96    0.96  237014 -> 237014 -> 237014
+  particles                2.0       2.0       2.0     0.96    0.96  298 -> 298 -> 298
+  lazy_seq_deep        13980.3   14029.5   14571.5     1.00    0.96  14013450 -> 14013450 -> 14013450
+  mandelbrot            1280.0    1285.2    1341.9     1.00    0.95  2774133 -> 2774133 -> 2774133
+  lazy_primes           2206.6    2386.2    2341.3     0.92    0.94  2152820 -> 2152820 -> 2152820
+  str_join_build        4574.9    4670.3    5031.1     0.98    0.91  7175257 -> 7175257 -> 7175257
+  map_loop_state           1.7       1.8       1.9     0.94    0.89  154 -> 154 -> 154
+  map_filter_sum           0.4       0.4       0.4     1.00    0.86  49 -> 49 -> 49
+
+  every probe's output is the same on all three pairs (49/49)
+  geomean, all 49:            ×esc 1.100   ×rem 1.234
+  geomean, the 46 non-atom:   ×esc 0.997   ×rem 0.997
+
+GAP ANALYSIS (ESC step c as landed)
+  G1  a range / dotimes bound was copied to a let local (e--vs-ua); the JIT types only a fn's parameters, so the loop's
+      (< x e) boxed x past the int cache and called num-lt/2 every step. atom_counter: 42.1 ms, 95,922 allocations.
+  G2  (reduce + @hits) expands to the fused reduce whose fallback is ((deref (var reduce)) + (deref hits)); a list head
+      that is no symbol refused the whole let (`refuse r1 `). atom_vec_conj got only the counted-range gain.
+  G3  a carried map cell never took ZH's in-place loop: the run-time seed test was (vector? seed) only, and update's
+      (fnil + 0) hoist needs a top-level def the post-splice ESC site cannot add ("needs a helper").
+  G4  lazy_primes read ×0.90 in 3 reps this morning. 5 more reps (base 2163, esc 2156, rem 2179 ms medians): noise.
+  G5  the compiler's own records are minted by a pre-ESC builder, so compile time gains nothing until a re-mint (C's).
+
+REMEDIATION (analyzer.vs; pins: escape_analysis_test the-remediation-answers-clojures / -builds-in-place, 1/1 PASS on
+rem; quote_double_test 1/1 PASS on rem)
+  G1  THE BOUND IN PLACE: a bound that is a local reading no cell is compared where it stands.
+      atom_counter 42.1 -> 1.5 ms, 95,922 -> 19 allocations.
+  G2  a computed list head reading no tracked name is a call of its value. atom_vec_conj 318.0 -> 83.5 ms.
+  G3  P9's seed test also takes a map that is no record and carries no metadata (transient never touches its source);
+      under ESC the fn-builder hoist is a let around the loop. atom_map_accum 2502.3 -> 945.0 ms; the map seed also
+      cuts allocations in update_in_nested (-12%), group_merge (-8.6%), reduce_kv and sum_frequencies (-2.5%).
+
+OPEN
+  str_join_build reads 3% slower on rem than on base and esc through both routes (5 reps: 4,427 / 4,445 / 4,573 ms);
+  its source touches no cell or map seed. Being measured against main's own pair 9d31dbf48e74220f (rem's base).
+  The in-process `vs compile` on a coreless probe pair leaves out served java classes (above): a leg defect, not ESC's.
