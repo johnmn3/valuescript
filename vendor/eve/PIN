@@ -1,6 +1,7 @@
 # PIN — written by cohost's tools/vendor.py: the upstream commit this vendored tree was last synced to,
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
 # apps/network-atoms/src/eve/net/{atom,blobs,gateway,route,snapshot,wire}.cljc: synced to eve 84d20dbf (the v2 wire: XXH3-128 addresses, SHA-256 seals; 2026-12-08)
+# adapters/types/vs/src/eve/types.vs: synced to eve b95a2f0c (vs-core-interfaces upstreamed, with clojure.lang.IAtom / IAtom2; 2026-12-08)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
 commit 37213957073ff5ed79b3063ca8cee8b941f9eefb
@@ -39,7 +40,7 @@ db4678f6644f9fc25cb4b70e1e7c5c64951d3d5d adapters/http/vs/src/eve/http.vs
 25ad0c9e0a92ed328c7afc568032efb2095d8ee5 adapters/slab-io/vs/src/eve/slab_io.vs
 aa1d2ae019d3edbf9cb1b41aa6ddd31deeabad13 adapters/slab/heap/src/eve/process_slab.cljc
 a4fa1d418c880c48b3b9f50960354b841e03c8f8 adapters/thread/vs/src/eve/thread_host.vs
-c43cb4cd737a435b2899b72b56b60e8b03f07e31 adapters/types/vs/src/eve/types.vs
+e0ed649f101bdbbf15a2727d6d8d5772b35bb367 adapters/types/vs/src/eve/types.vs
 917cbcc4015ec5475bce24adf2d71ba76476541b apps/aegis/src/eve/aegis/ballot.cljc
 d426eafa1719ddb0b46c570621957886698941a0 apps/aegis/src/eve/aegis/claims.cljc
 7f335ea19cab5454f7adbab57808f4b0f579a07b apps/aegis/src/eve/aegis/clsag.cljc

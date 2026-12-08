@@ -39,8 +39,12 @@
   "The JVM interfaces a type keeps AS WRITTEN beside their eve.core protocol, because VS's core reads them on a deftype
    (vs.core: deref through clojure.lang.IDeref/deref, realized? through clojure.lang.IPending/isRealized). Translated
    only, eve.thread's Future and Promise were no IDeref to VS: (deref (eve.thread/future 42)) threw `deref: not an atom
-   or volatile` (MEASURED on CP31's pair 131ed7d6ff5ae111, 2026-11-27)."
-  '#{clojure.lang.IDeref clojure.lang.IPending})
+   or volatile` (MEASURED on CP31's pair 131ed7d6ff5ae111, 2026-11-27). clojure.lang.IAtom / IAtom2 likewise: VS's
+   reset!, swap!, compare-and-set!, swap-vals! and reset-vals! call a deftype's .reset / .swap / .compareAndSet /
+   .swapVals / .resetVals (valuescript core.vs prog-h-iatom, test/vs/iatom_type_test.vs); translated only, IAtom
+   became ISwap / IReset, which eve.core does not define, so eve.net.atom's NetAtom had no IAtom method to VS and
+   (reset! w v) threw its cast error (MEASURED on pair 919a8118, 2026-12-08)."
+  '#{clojure.lang.IDeref clojure.lang.IPending clojure.lang.IAtom clojure.lang.IAtom2})
 
 (def ^:private self-call->eve-core
   "A method a body calls on its own instance, (.m this ...), and the eve.core protocol fn that answers it (the type has
