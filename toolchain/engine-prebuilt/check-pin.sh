@@ -11,6 +11,9 @@
 # top level's *.md, hashed (git ls-tree -r <rev> | sha256, 16 hex). build-and-pack.sh keys its tool memo by it and
 # writes it into PIN-<host>.txt, and pin.h carries it per host as ENGINE_PREBUILT_SOURCE_KEY: the sources that host's
 # pack was built from.
+# .githooks/pre-push IS OUT OF THE KEY (John, 2026-12-08: "Put the fix in main"): the tracked hook that runs this check on a
+# push to main is no input of the engine, the front or a packed tool, and no commit before it tracks one, so every older key
+# is unchanged.
 #
 # WHY (John, 2026-12-02: "If there's no new artifacts for a new pin, it shouldn't try to move the compiler to the new
 # pin. And bots shouldn't put pins that don't have artifacts."; 2026-12-03: "We have artifacts before anyone sees a new
@@ -28,7 +31,7 @@
 # a pinned host's pack is of other sources (or names none); the message names the host and both keys. Exit 2: usage.
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
-src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|\t[^/]*\\.md$' | sha16; }
+src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' | sha16; }
 
 if [ "${1:-}" = --key ]; then
   src_key "${2:-HEAD}"
