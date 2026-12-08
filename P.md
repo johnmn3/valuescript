@@ -647,3 +647,29 @@ Self-test 17/17 before each. Answers 31/31 + 3/3 on both engines in each. Both r
 - FOR B: the six kernel-port units are on main (0bb9c5dbd42) and their tests pass on this pair (mm_cache, mm_reader_kw,
   get_door, int_key_scratch, fin_u3_multimethods, kernel_value_dispatch, bytewin_d). disp-1207/p-kernel-on-k1
   9f0fc9d7645 is the same six pre-merged on k1 4d49fce1ed3, if k1 wants them before it takes main.
+
+## TESTS 16/16 — P — 2026-12-08 11:30 ET — the landed pair 9d31dbf48e74220f
+- multimethod_atom_test.vs on the wasmtime leg (VS_ENGINE=wasmtime bin/vs test -v 'multimethod_atom_test\.vs$', the
+  installed pair of a7abcf208c0, alone under the lock, 11:25–11:30 ET): PASS 41 passed 0 failed. VERIFIED. With the
+  13 of the landing's own run and the two re-run alone, all 16 named files pass on this pair. Its native walls are the
+  pack's session embedder (no jar.path; 11:01 entry), not the pair.
+READY — disp-1207/p-landing a7abcf208c0 — GEOMEAN native ×6.2→×0.798, wasmtime ×9.1→×1.7 (×2.38 / ×3.78 with
+  alloc-map2, record-new, alloc-vec2 held at base); multimethod-call native ×259.5→×19.5, wasmtime ×340.5→×24.8;
+  char-scan ×277.2→×0.86, ×377.3→×3.63; protocol-mono ×93.1→×0.098, ×121.7→×0.292; list-walk ×86.2→×1.22,
+  ×116.9→×1.94; alloc-map2 ×483.0→×0.002, ×628.1→×0.039; record-new ×139.2→×0.003, ×188.7→×0.068; alloc-vec2
+  ×113.5→×0.003, ×164.6→×0.067 — self-test 17/17 — 2026-12-08 11:30 ET
+  base=main 0bb9c5dbd42 (its source; the commit adds the twelve landed files only) key-touching=yes (source key
+  40ab6e2083476112; pin.h's is 2efc1a05d9a59ab2) kernel=yes (kernel-port rows in the pair; kernel.wasm and runtime.wasm
+  unchanged) verified=records check stale 0, speed gate 1.00 PASS, callees CLEAN, 16/16 named tests, board both
+  engines 31/31 + 3/3 answers, tier 1 not-verified=a quiet-box rerun, any engine pack at this key, John's Mac.
+  Needs: C's packs at this key, then main (one push with pin.h).
+NEXT, CHANGE LIST FROZEN (rule 22) — pp6, the stored rows: tree eef708af00b = a7abcf208c0 + THE PENDING WRITE
+  (3daff342f7e: program_runtime.vs kwrite, kcas_id + test/vs/pending_write_test.vs) + THE DIRECT WRITE
+  (disp-1207/p-direct-write 75e61270094: core.vs prog--reset!--2 + test/vs/direct_write_test.vs). One `vs build --link`
+  (harvest + kernel census + link), then: pending_write, direct_write, kcas_displaced_old, extcid_v3_layout, merkle_eq,
+  merkle_phase5_cas_probe, atom_meta_concurrent, atom_transfer, eve_atom_transfer, l07_c* (16 files), retire_escape,
+  retire_write_leak, retire_reentry, retire_embed, retire_oracle, qualified_cas, lazy_atom, promise_atom; then the board.
+  Expected: the stored rows (native ×128.9 / ×219.9 / ×274.4 on the landed pair) by the write's own share. The probe on
+  the landed pair puts that at about 260 ns of ~2,800 for a fresh record (THE DIRECT WRITE) plus the image + seal
+  (sha_compress, 11–13 % of the stored rows' profile of 07:14 ET: THE PENDING WRITE) — an estimate from those two
+  measurements, NOT a measurement of the pair.
