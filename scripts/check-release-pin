@@ -67,13 +67,14 @@ note = pin.get('source', [''])[0] != src
 if pin.get('direct', [''])[0] != direct: bad.append('direct %s, these sources %s' % (pin.get('direct', ['-'])[0], direct))
 w = pin.get('wasm', [])
 if len(w) != 2 or not re.fullmatch(r'[0-9a-f]{64}', w[0]) or not w[1].isdigit(): bad.append('wasm row is not `wasm <sha256> <bytes>`')
-# bin/vs runs the pinned tool and never compiles it (the M5 receipt): its runner names no compile and no relative vs-aot
-bv = open(os.path.join(VS, 'bin/vs')).read()
-i = bv.find('vs_release_tool() {'); j = bv.find('\n}\n', i)
+# the front runs the pinned tool and never compiles it (the M5 receipt): its runner (vs.main.run release-tool, bin/vs's
+# vs_release_tool until 2026-12-08) names no compile
+bv = open(os.path.join(VS, 'src/vs/main/run.vs')).read()
+i = bv.find('(defn- release-tool'); j = bv.find('\n(defn', i + 1)
 body = bv[i:j] if i >= 0 else ''
-if not body: bad.append('bin/vs has no vs_release_tool')
-elif re.search(r'"\$n" compile|compile toolchain/release', body): bad.append('bin/vs vs_release_tool compiles the release tool')
-elif 'release.pin' not in body: bad.append('bin/vs vs_release_tool does not run the pinned tool')
+if not body: bad.append('src/vs/main/run.vs has no release-tool')
+elif re.search(r'compile-file|edit-compile|vs-tool|aot-compile', body): bad.append('src/vs/main/run.vs release-tool compiles the release tool')
+elif 'release.pin' not in body: bad.append('src/vs/main/run.vs release-tool does not run the pinned tool')
 if bad:
     for b in bad: print('check-release-pin: STALE ' + b + ' — run toolchain/release-pin, then bin/vs release push')
     print('CHECK-RELEASE-PIN: FAILED'); sys.exit(1)
