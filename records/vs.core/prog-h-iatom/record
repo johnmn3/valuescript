@@ -1,16 +1,15 @@
 vs-record 1
 name vs.core/prog-h-iatom
 source src/vs/core.vs
-span sha256:8332f3f9713fdfe16098ad66c997667b0c750a2449f31e2f01be0a302a25ff18 275
-module fn fn.wasm sha256:8c727a78ce35d26cd302ff26db5a71963dfec2c0ad12a2a3ab1a3d8faf152b80 778 kind=1
+span sha256:de52411a3885e63a8b8e70ad5240b80a4830d46063cb40ed3b34a180c92b7b8e 307
+module fn fn.wasm sha256:3b36fb7e240bfff4e355ea8d7585d3ec11c8ef74258dc1c3413dc49b66c50cdf 840 kind=1
 leaf fn 0 "vs.core/prog-h-iface-method"
 leaf fn 1 "vs.core/rt-nil?"
-leaf fn 2 "vs.core/rt-atom-peek"
-leaf fn 3 "vs.core/-atom-check!"
-leaf fn 4 "java.lang.ClassCastException"
-leaf fn 5 ": not an atom"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "throw-error"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 ": not an atom"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "throw-error"
 layout value
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

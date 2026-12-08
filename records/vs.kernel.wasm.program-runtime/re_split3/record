@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/re_split3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ec517ec07fb494605f346b5a2c79a1d3b64ac7aebe76551eee8370546f325b20 131
-module kbody k1.body sha256:c9a2770e21996664d34b621809e916206b8f50e678057c8d085bcbc8eb510057 15 mode=k1
+module kbody k1.body sha256:3762a35436d1cfd8576a3f76098805ee9394bd0772ea855c11202c9f0f71b6a5 15 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:clojure.string/split/3"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

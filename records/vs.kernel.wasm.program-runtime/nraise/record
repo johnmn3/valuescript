@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/nraise
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d2988a4c880f3df4a597966424dc02fea020da3a1020996aadfecc5b6dc8f02d 573
-module kbody k1.body sha256:0fa4eefb117347d64344f9b20b808b1d3f7ffba32c53263e2bfdff19971b7b73 106 mode=k1
+module kbody k1.body sha256:9141c437281df41e88143fae4eb73d4aaecac24c819484811011d52ac39401e4 106 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

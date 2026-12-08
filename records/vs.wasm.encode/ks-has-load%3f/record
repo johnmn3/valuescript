@@ -2,23 +2,28 @@ vs-record 1
 name vs.wasm.encode/ks-has-load?
 source src/vs/wasm/encode.vs
 span sha256:34680a37462a1d4e26442cc1119566718ec34075aa30a1ebbe56f5e8a0c3aec2 553
-module fn fn.wasm sha256:5dd8254d7425bbb2731bfcf1542402d327956eb0d6e4b04d9b676b613fd8492f 2326 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/vec-form?"
-leaf fn 2 "vs.compiler-utils/form-count"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "\x01wasm\x00i32-load"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00i32-load8-u"
-leaf fn 8 "\x01wasm\x00f64-load"
-leaf fn 9 "\x01wasm\x00i32-load8-s"
-leaf fn 10 "\x01wasm\x00i32-load16-u"
-leaf fn 11 "\x01wasm\x00i32-load16-s"
-leaf fn 12 "\x01wasm\x00i64-load"
-leaf fn 13 "\x01wasm\x00f32-load"
-leaf fn 14 "\x01wasm\x00i64-load32-u"
-leaf fn 15 "vs.wasm.encode/ks-has-load?"
+module fn fn.wasm sha256:9f67600ae04a2aec752aa964c8446ec2f21f38fa3156ebadd9f314458adbf915 2506 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vector?"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "\x01wasm\x00i32-load"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x01wasm\x00i32-load8-u"
+leaf fn 9 "\x01wasm\x00f64-load"
+leaf fn 10 "\x01wasm\x00i32-load8-s"
+leaf fn 11 "\x01wasm\x00i32-load16-u"
+leaf fn 12 "\x01wasm\x00i32-load16-s"
+leaf fn 13 "\x01wasm\x00i64-load"
+leaf fn 14 "\x01wasm\x00f32-load"
+leaf fn 15 "\x01wasm\x00i64-load32-u"
+leaf fn 16 "vs.wasm.encode/ks-has-load?"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/vec-form?
 inline vs.wasm.encode/load-opcode
 layout value
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

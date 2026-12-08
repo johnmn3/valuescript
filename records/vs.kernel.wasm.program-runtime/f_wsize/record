@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f_wsize
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:19106b89e4a3938a2b1d95a9f935c2618632be9028e0d37ab2fc01d5fb778410 394
-module kbody k1.body sha256:23edbc39ef1348c45bfbd59a18cb54eb43a3f2ffeb4488c4ee690835857242f8 85 mode=k1
+module kbody k1.body sha256:a69cc2cbc487001f944c468b24991eff22e27e4d001e526561166a0288819b91 61 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/file-size/1"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-served-node
 source src/vs/analyzer.vs
 span sha256:1b0a3359a7a3cc75b73c09b6c831453681ceea6e08000fee89b6326eaa0b077f 6138
-module fn fn.wasm sha256:28835d117c601850bd8065f4b596ef3845958ddb22d9aa8f03279844ff3dccec 8231 kind=1
+module fn fn.wasm sha256:b1670c4ea954707730d0ede59a29fa0772af08693a290c4c64ce6f2d4d71d8d8 10426 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "if"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -19,27 +19,29 @@ leaf fn 12 "values-equal"
 leaf fn 13 "rt-var?"
 leaf fn 14 "vs.analyzer/vs-analyze"
 leaf fn 15 "vs.analyzer/java-invoke-node"
-leaf fn 16 "vs.analyzer-scope/host-coll-method?"
-leaf fn 17 "coll?"
-leaf fn 18 "form-count"
-leaf fn 19 "charAt"
-leaf fn 20 "vs.analyzer-scope/nsc-lang?"
-leaf fn 21 "nth"
+leaf fn 16 "count"
+leaf fn 17 "nth"
+leaf fn 18 "coll?"
+leaf fn 19 "form-count"
+leaf fn 20 "charAt"
+leaf fn 21 "vs.analyzer-scope/nsc-lang?"
 leaf fn 22 "vs.analyzer/__vs-internId"
 leaf fn 23 "vs.analyzer/vs-child-opts"
-leaf fn 24 "vs.analyzer-scope/form-vec-from-acc"
-leaf fn 25 "substring"
-leaf fn 26 "vs.core/char-subs"
-leaf fn 27 "indexOf"
-leaf fn 28 "lastIndexOf"
-leaf fn 29 "prog--string?--1"
-leaf fn 30 "vs.core/prog-h-jindex-of"
-leaf fn 31 "vs.core/prog-h-jlast-index-of"
-leaf fn 32 "js-length"
-leaf fn 33 "vs.analyzer/form-vec"
-leaf fn 34 "let"
-leaf fn 35 "java-o__"
-leaf fn 36 "vs.analyzer/make-vector"
+leaf fn 24 "scope-form-count"
+leaf fn 25 "vs.analyzer-scope/frame-create-form"
+leaf fn 26 "substring"
+leaf fn 27 "vs.core/char-subs"
+leaf fn 28 "indexOf"
+leaf fn 29 "lastIndexOf"
+leaf fn 30 "prog--string?--1"
+leaf fn 31 "vs.core/prog-h-jindex-of"
+leaf fn 32 "vs.core/prog-h-jlast-index-of"
+leaf fn 33 "js-length"
+leaf fn 34 "vs.analyzer/form-vec"
+leaf fn 35 "let"
+leaf fn 36 "java-o__"
+leaf fn 37 "vs.analyzer/make-vector"
+inline vs.analyzer-scope/host-coll-method?
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -49,4 +51,4 @@ inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze-child
 inline vs.analyzer/vs-analyze-children
 layout value
-minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf cutoff=fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

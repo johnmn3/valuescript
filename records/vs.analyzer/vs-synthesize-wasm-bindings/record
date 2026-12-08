@@ -2,42 +2,47 @@ vs-record 1
 name vs.analyzer/vs-synthesize-wasm-bindings
 source src/vs/analyzer.vs
 span sha256:61580409aca03a1014424161e240d329e3d41d5357f695ea77a47ae5be904feb 1540
-module fn fn.wasm sha256:476dd838ed1fa1598847550082fa9bd979e2b94f47aa7ce3b61711d6f3737584 4186 kind=1
+module fn fn.wasm sha256:bfa19acf0ad488ea1890f11c142a4e707b78f2e87cf8898c4fb6c9e6f12a4a14 5253 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
-leaf fn 2 "vs.analyzer-scope/nsmod-count"
-leaf fn 3 "vs.analyzer-scope/nsmod-at"
-leaf fn 4 "vs.analyzer-scope/nsmod-bind"
-leaf fn 5 "vs.analyzer/vs-bind-map-entries"
-leaf fn 6 "js-length"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/bind-entry-key"
-leaf fn 9 "vs.analyzer/js-to-string"
-leaf fn 10 "."
-leaf fn 11 "subs"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "vs.analyzer-scope/nsmod-alias"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.analyzer-scope/nsmod-from"
-leaf fn 16 "vs.analyzer/bind-entry-sig"
-leaf fn 17 "vs.analyzer/js-number?"
-leaf fn 18 "js-array?"
-leaf fn 19 "form-count"
-leaf fn 20 "->"
-leaf fn 21 "vs.analyzer/vs-foreign-defn"
-leaf fn 22 "vs.analyzer/accumulator-push"
-leaf fn 23 "wasm$"
-leaf fn 24 "str"
-leaf fn 25 "vs.analyzer/check-reserved-name"
-leaf fn 26 "--vs-m0use/"
-leaf fn 27 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 28 "Unable to resolve symbol: "
-leaf fn 29 " in this context"
-leaf fn 30 "vs.analyzer-scope/sc-throw!"
-leaf fn 31 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 32 "vs.analyzer/note-def"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/vs-bind-map-entries"
+leaf fn 7 "js-length"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/bind-entry-key"
+leaf fn 10 "vs.analyzer/js-to-string"
+leaf fn 11 "."
+leaf fn 12 "subs"
+leaf fn 13 "greater-or-equal"
+leaf fn 14 "vs.analyzer/bind-entry-sig"
+leaf fn 15 "vs.analyzer/js-number?"
+leaf fn 16 "js-array?"
+leaf fn 17 "form-count"
+leaf fn 18 "->"
+leaf fn 19 "vs.analyzer/vs-foreign-defn"
+leaf fn 20 "vs.analyzer/accumulator-push"
+leaf fn 21 "wasm$"
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer/check-reserved-name"
+leaf fn 24 "--vs-m0use/"
+leaf fn 25 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 26 "Unable to resolve symbol: "
+leaf fn 27 " in this context"
+leaf fn 28 "vs.reader/reader-error!"
+leaf fn 29 "vs.analyzer-scope/-nameset-add"
+leaf fn 30 "vs.core/rt-drop-own"
+leaf fn 31 "vs.analyzer/note-def"
+inline vs.analyzer-scope/nsc-wasm-modules
+inline vs.analyzer-scope/nsmod-alias
+inline vs.analyzer-scope/nsmod-at
+inline vs.analyzer-scope/nsmod-bind
+inline vs.analyzer-scope/nsmod-count
+inline vs.analyzer-scope/nsmod-from
 inline vs.analyzer/ns-add-def
 inline vs.analyzer/vs-bind-sig-arity
 inline vs.analyzer/vs-str-index
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

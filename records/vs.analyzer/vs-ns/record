@@ -2,34 +2,33 @@ vs-record 1
 name vs.analyzer/vs-ns
 source src/vs/analyzer.vs
 span sha256:f25738eed5cba5c4d5bcba402191a62726551b8688f68da54cefb0a186a71337 1263
-module fn fn.wasm sha256:617ffa10f9f76262a6d98c8df929674a44b614b636887509e7a6d37e0e935796 2741 kind=1
+module fn fn.wasm sha256:9937aed35e7d04fc8b2bc3ba14fd3d08fd5fb8f1f076142d7cc2c1e4db6b53db 3635 kind=1
 leaf fn 0 "vs.analyzer-scope/parse-ns-form"
 leaf fn 1 "Expected (ns ...) form"
 leaf fn 2 "vs.analyzer/host-throw-error"
 leaf fn 3 "make-ns-node"
-leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/opt-allow-unresolved"
-leaf fn 7 "vs.analyzer-scope/nsc-register!"
-leaf fn 8 "vs.analyzer/ns-load-form"
-leaf fn 9 "vs.analyzer/vs-analyze"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/form-vec"
-leaf fn 12 "vs.analyzer-scope/nsc-js-modules"
-leaf fn 13 "vs."
-leaf fn 14 "vs.analyzer-scope/nsmod-count"
-leaf fn 15 "greater-than"
-leaf fn 16 "java.lang.UnsupportedOperationException"
-leaf fn 17 "No JavaScript host on this runtime: "
-leaf fn 18 "vs.analyzer-scope/nsmod-at"
-leaf fn 19 "vs.analyzer-scope/nsmod-ns"
-leaf fn 20 " (vs/docs/architecture.md)"
-leaf fn 21 "str"
-leaf fn 22 "vs.analyzer/ns-op-throw"
-leaf fn 23 "vs.analyzer-scope/nsc-wasm-modules"
-leaf fn 24 "vs.analyzer-scope/nsc-wit-modules"
-leaf fn 25 "vs.analyzer/vs-foreign-nodes"
-inline vs.analyzer/js-module-refusal
+leaf fn 4 "vs.analyzer-scope/ns-context-abs"
+leaf fn 5 "nsc: not an NsContext (no NSCTX)"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/opt-allow-unresolved"
+leaf fn 10 "vs.analyzer-scope/ns-registry"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.analyzer-scope/-list-append-off"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/ns-load-form"
+leaf fn 16 "vs.analyzer/vs-analyze"
+leaf fn 17 "vs.analyzer/accumulator-2"
+leaf fn 18 "vs.analyzer/form-vec"
+leaf fn 19 "vs.analyzer/js-module-refusal"
+leaf fn 20 "vs.analyzer/vs-foreign-nodes"
+inline vs.analyzer-scope/nsc-name
+inline vs.analyzer-scope/nsc-register!
+inline vs.analyzer-scope/nsc-wasm-modules
+inline vs.analyzer-scope/nsc-wit-modules
+inline vs.analyzer-scope/nsmod-count
 inline vs.analyzer/parse-ns-form
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

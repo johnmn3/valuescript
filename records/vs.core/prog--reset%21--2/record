@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--reset!--2
 source src/vs/core.vs
-span sha256:db005963e87d06ebc6faa7e2a052d324e834ffe0304716290bd3faa472128fd0 351
-module fn fn.wasm sha256:eee462be8f3c1f43aa7d42f786345cbeab56139a86421c2ea362833dc398c5c0 1238 kind=1
+span sha256:fd6a4d2181e674c0869931c21f6d75116d277d635f033ed421a8e014eac8f1b4 429
+module fn fn.wasm sha256:f31e1271140e4a740d7bf213918e8b026ee546be793768cf335d8939618e1e4d 2009 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-atom-meta"
@@ -17,7 +17,19 @@ leaf fn 10 "vs.core/rt-try2"
 leaf fn 11 "vs.core/rt-thrown?"
 leaf fn 12 "vs.core/rt-rethrow"
 leaf fn 13 "js/kr.runtime_deref"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "clojure.lang.IAtom"
+leaf fn 16 "reset"
+leaf fn 17 "vs.core/prog-h-iface-method"
+leaf fn 18 "java.lang.NullPointerException"
+leaf fn 19 "java.lang.ClassCastException"
+leaf fn 20 ": not an atom"
+leaf fn 21 "vs.core/rt-scat"
+leaf fn 22 "vs.core/prog-h-throwable"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.core/rt-call2"
 inline vs.core/-atom-or-volatile?
+inline vs.core/prog-h-iatom-reset
 inline vs.core/prog-h-state-aset
 layout value
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

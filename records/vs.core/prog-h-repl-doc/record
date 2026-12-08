@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl-doc
 source src/vs/core.vs
 span sha256:33514939b0664bb6ee5e100bdcb8732588157d3ed0edd79157e65629414b6bb6 698
-module fn fn.wasm sha256:49aedc5aa0ecffbcd49950e37e0f1033808fcd976ff5718320a592731e6d6159 2981 kind=1
+module fn fn.wasm sha256:a5365164781878f5ddf72b371ddcd4f6aeed2902ecd57798e9bd6ee3eb04d9f9 3012 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "&"
 leaf fn 2 "values-equal"
@@ -34,23 +34,24 @@ leaf fn 27 "identity"
 leaf fn 28 "vs.core/rt-seqat"
 leaf fn 29 "["
 leaf fn 30 "]"
-leaf fn 31 "vs.reader/read-string-all"
-leaf fn 32 "vs.core/rt-fc"
-leaf fn 33 "vs.core/rt-fnth"
-leaf fn 34 "vs.core/prog-h-misc-form-val0"
-leaf fn 35 "vs.core/rt-raw?"
-leaf fn 36 "vs.core/rt-reader-meta-form"
-leaf fn 37 "vs.core/prog--with-meta--2"
-leaf fn 38 "\x02:name"
-leaf fn 39 "\x02:special-form"
-leaf fn 40 "\x02:doc"
-leaf fn 41 "\x02:forms"
-leaf fn 42 "vs.core/rt-kvmap-own"
-leaf fn 43 ""
-leaf fn 44 "\x02:url"
-leaf fn 45 "-"
-leaf fn 46 "vs.core/rt-passoc"
+leaf fn 31 "vs.reader/make-reader-all"
+leaf fn 32 "vs.reader/vs-read-all"
+leaf fn 33 "vs.core/rt-fc"
+leaf fn 34 "vs.core/rt-fnth"
+leaf fn 35 "vs.core/prog-h-misc-form-val0"
+leaf fn 36 "vs.core/rt-raw?"
+leaf fn 37 "vs.core/rt-reader-meta-form"
+leaf fn 38 "vs.core/prog--with-meta--2"
+leaf fn 39 "\x02:name"
+leaf fn 40 "\x02:special-form"
+leaf fn 41 "\x02:doc"
+leaf fn 42 "\x02:forms"
+leaf fn 43 "vs.core/rt-kvmap-own"
+leaf fn 44 ""
+leaf fn 45 "\x02:url"
+leaf fn 46 "-"
+leaf fn 47 "vs.core/rt-passoc"
 inline vs.core/prog--resolve--1
 inline vs.core/prog-h-misc-read1
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

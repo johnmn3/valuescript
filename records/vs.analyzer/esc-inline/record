@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/esc-inline
 source src/vs/analyzer.vs
 span sha256:46cb79e84f1f49b870a71563b90ca43ccbbf0cd0b4f0205db3b2b19ffd094a07 1530
-module fn fn.wasm sha256:270b1faafdb81766be94e052c32ab906dd61e65b7a6075efbb604771c67e2da2 7007 kind=1
+module fn fn.wasm sha256:baf633afc8e9d63eb8291f7f43d2fd36f445e2328bf57bb8d01e462a1e1ede64 7207 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -10,29 +10,33 @@ leaf fn 3 "clojure.core"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "vs.analyzer/esc-trace-on"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "VS_ESC_TRACE"
-leaf fn 12 "System/getenv"
-leaf fn 13 "1"
-leaf fn 14 "reset!"
-leaf fn 15 "inline: qualified head not read "
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "VS_ESC_TRACE "
-leaf fn 19 "println"
-leaf fn 20 "quote"
-leaf fn 21 "syntax-quote"
-leaf fn 22 "vs.analyzer/lu-macro?"
-leaf fn 23 "identity"
-leaf fn 24 "vs.analyzer/esc-inline-call"
-leaf fn 25 "vs.analyzer/reader-accum-new"
-leaf fn 26 "vs.analyzer/esc-inline"
-leaf fn 27 "vs.analyzer/reader-accum-push"
-leaf fn 28 "vs.analyzer/make-list"
-leaf fn 29 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer-scope/ns-context-abs"
+leaf fn 8 "nsc: not an NsContext (no NSCTX)"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.analyzer/esc-trace-on"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "VS_ESC_TRACE"
+leaf fn 15 "System/getenv"
+leaf fn 16 "1"
+leaf fn 17 "reset!"
+leaf fn 18 "inline: qualified head not read "
+leaf fn 19 "/"
+leaf fn 20 "str"
+leaf fn 21 "VS_ESC_TRACE "
+leaf fn 22 "println"
+leaf fn 23 "quote"
+leaf fn 24 "syntax-quote"
+leaf fn 25 "vs.analyzer/lu-macro?"
+leaf fn 26 "identity"
+leaf fn 27 "vs.analyzer/esc-inline-call"
+leaf fn 28 "vs.analyzer/reader-accum-new"
+leaf fn 29 "vs.analyzer/esc-inline"
+leaf fn 30 "vs.analyzer/reader-accum-push"
+leaf fn 31 "vs.analyzer/make-list"
+leaf fn 32 "vs.analyzer/make-vector"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 inline vs.analyzer/esc-trace!
@@ -40,4 +44,4 @@ inline vs.analyzer/esc-trace?
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/ua-hn
 layout value collection
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

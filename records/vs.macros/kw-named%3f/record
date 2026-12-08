@@ -2,10 +2,12 @@ vs-record 1
 name vs.macros/kw-named?
 source src/vs/macros.vs
 span sha256:baf881f8c158a5a53a95d00f0961e3551421f55f9ea1d9e05768ac400bc86974 107
-module fn fn.wasm sha256:f77bb6806a752d9537fac54cfab0ba97057bd6cf7103323802148aa7c206880a 979 kind=1
+module fn fn.wasm sha256:dabce4db041857c743d95eb34658173d7d66823244055c53fc9362aef53f9801 1134 kind=1
 leaf fn 0 "name"
 leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 "vs.reader/keyword-ns"
+leaf fn 2 "vs.core/rt-kw-text"
+leaf fn 3 "vs.core/prog--namespace--1"
 inline vs.macros/-val-eq
+inline vs.reader/keyword-ns
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

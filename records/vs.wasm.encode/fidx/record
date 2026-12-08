@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.encode/fidx
 source src/vs/wasm/encode.vs
 span sha256:46da1197227108a964f46c69682da4cc0a9291689a2d5488f16b7fc2a2531d47 210
-module fn fn.wasm sha256:67f3050ccb51bc057addcfadee862eb5351b4d8a4570dbb561689d025e7ced49 875 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
+module fn fn.wasm sha256:660b03b970aaf7dec6e05cb3dc044d4b7160ca9f6ebe130eb54b7f12284eaa94 865 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "vs.core/rt-kwblk?"
 leaf fn 3 "vs.core/rt-kw-text"
 leaf fn 4 "values-equal"
+inline vs.compiler-utils/form-count
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 layout value
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

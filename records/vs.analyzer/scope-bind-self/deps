@@ -1,2 +1,3 @@
 vs.analyzer-scope/sc-bind-self!
+vs.core/rt-drop-own
 vs.macros/defn-core

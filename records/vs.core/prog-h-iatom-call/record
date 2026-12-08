@@ -1,16 +1,19 @@
 vs-record 1
 name vs.core/prog-h-iatom-call
 source src/vs/core.vs
-span sha256:b00a964b64386cae386f6564a4154dfd7e2d5c8de793bda7958e5687a307e5e2 491
-module fn fn.wasm sha256:15141f46af42a7093c014e5ccadfc8924ea237c83d25b5c586fea027bf16ad66 1298 kind=1
+span sha256:4ad1eb870803f4885067f53d49ed33272b91557423d888ebabc25e12ba49c554 598
+module fn fn.wasm sha256:72ad12ecef23cfdd825087e59318a215d91d2bca41024725c15413dbad39e24f 1393 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-call2"
 leaf fn 2 "vs.core/rt-call3"
-leaf fn 3 "vs.core/rt-calln"
-leaf fn 4 "vs.core/prog--vec--1"
-leaf fn 5 "vs.core/rt-vcount"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/rt-vslice"
-leaf fn 8 "vs.core/prog--seq"
+leaf fn 3 "vs.core/rt-accnew"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-calln"
+leaf fn 6 "vs.core/prog--vec--1"
+leaf fn 7 "vs.core/rt-vcount"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/rt-vslice"
+leaf fn 10 "vs.core/prog--seq"
+inline vs.core/prog-h-iatom-acc4
 layout value
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

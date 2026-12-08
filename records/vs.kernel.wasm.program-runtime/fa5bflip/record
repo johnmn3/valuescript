@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5bflip
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:49148f3c4727adaaaeb4803602d6215b6ced251e1b29289a193f20111e4148e7 79
-module kbody k1.body sha256:f79cdfabce9332dcd0cdb8e457fb2f5718dea1a3f16efd8524f3e62de58738c1 11 mode=k1
+module kbody k1.body sha256:b23cb3dddf05a19f1a4fb888298dd02bdf552b415f9cf4cc73312d2aa943c4a1 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-bflip/2"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

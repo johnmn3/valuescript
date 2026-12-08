@@ -2,11 +2,11 @@ vs-record 1
 name vs.wasm.encode/item
 source src/vs/wasm/encode.vs
 span sha256:570870a5fcd02cd13eb9eaf46ff688ccfd9037ca0197fdffda99de3d5fcb5927 294
-module fn fn.wasm sha256:cefb6916766f46678dcd4ccee9123217d2dc746093743b2ab8ccec6a3332262c 966 kind=1
+module fn fn.wasm sha256:b1f9dbf4b764694836fdcbbdd7dbfc9af232c491724cfb4be3ddefcfccf5d627 956 kind=1
 leaf fn 0 "vs.wasm.encode/items-of"
 leaf fn 1 "count"
 leaf fn 2 "nth"
-leaf fn 3 "vs.compiler-utils/form-count"
+leaf fn 3 "vs.form-runtime/formCount"
 leaf fn 4 "vs.form-runtime/formNth"
 leaf fn 5 "values-equal"
 leaf fn 6 "kernel-onedefn: "
@@ -16,4 +16,4 @@ leaf fn 9 "str"
 leaf fn 10 "throw-error"
 inline vs.wasm.encode/fnth-or
 layout value
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

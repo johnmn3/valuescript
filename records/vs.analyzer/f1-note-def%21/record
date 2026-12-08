@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
 span sha256:d47c98f741eed86157a44fed4ea2f887762cee6f82cd6e761c0de7f1aa5db464 1871
-module fn fn.wasm sha256:bcf16f99ce32db4834f536f18fd38be8ff170f636f1b22b813fb7bb667174584 4952 kind=1
+module fn fn.wasm sha256:8323ee59095eab25307ae18b521a43e2f959eaaa0a0265c950c1d42aa363037e 5152 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,29 +15,33 @@ leaf fn 8 "form-count"
 leaf fn 9 "js-nth"
 leaf fn 10 "vs.analyzer/f1-walk-q"
 leaf fn 11 "vs.analyzer/auto-walk-busy"
-leaf fn 12 "vs.analyzer-scope/nsc-name"
-leaf fn 13 "/"
-leaf fn 14 "str"
-leaf fn 15 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 16 "vs.analyzer/f1-meta-rebind?"
-leaf fn 17 "defn"
-leaf fn 18 "defn-"
-leaf fn 19 "heavy"
-leaf fn 20 "vs.analyzer/reader-accum-new"
-leaf fn 21 "vs.analyzer/make-vector"
-leaf fn 22 "vs.analyzer/par-fn-light?"
-leaf fn 23 "light"
-leaf fn 24 "vs.analyzer/par-light!"
-leaf fn 25 "unknown"
-leaf fn 26 "vs.analyzer/f1-fn-purity"
-leaf fn 27 "vs.analyzer/f1-verdict!"
-leaf fn 28 "def"
-leaf fn 29 "fn"
-leaf fn 30 "vs.analyzer/f1-core-head?"
-leaf fn 31 "fn*"
-leaf fn 32 "vs.analyzer/f1-purity"
+leaf fn 12 "vs.analyzer-scope/ns-context-abs"
+leaf fn 13 "nsc: not an NsContext (no NSCTX)"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "/"
+leaf fn 17 "str"
+leaf fn 18 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 19 "vs.analyzer/f1-meta-rebind?"
+leaf fn 20 "defn"
+leaf fn 21 "defn-"
+leaf fn 22 "heavy"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "vs.analyzer/par-fn-light?"
+leaf fn 26 "light"
+leaf fn 27 "vs.analyzer/par-light!"
+leaf fn 28 "unknown"
+leaf fn 29 "vs.analyzer/f1-fn-purity"
+leaf fn 30 "vs.analyzer/f1-verdict!"
+leaf fn 31 "def"
+leaf fn 32 "fn"
+leaf fn 33 "vs.analyzer/f1-core-head?"
+leaf fn 34 "fn*"
+leaf fn 35 "vs.analyzer/f1-purity"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-on?
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -2,10 +2,17 @@ vs-record 1
 name vs.wasm.encode/write-kernel-fn!
 source src/vs/wasm/encode.vs
 span sha256:853785053fa222b6585b5533ccd57aea04687254aaf6bcb256cbc2a18f319836 409
-module fn fn.wasm sha256:92ccfca8816650ad37f06d41b35ac3b00f5201fb5444ff686a98f9c389c448c4 496 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/dsl-list4"
-leaf fn 2 "vs.compiler-utils/dsl-list*"
-leaf fn 3 "vs.wasm.encode/write-kernel-fn-mx!"
-layout none
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+module fn fn.wasm sha256:40e8c392f5729ac060c36943055a85b445279ec7d27bd8d15a5559db5618071e 875 kind=1
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.core/rt-flist4"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "vs.form-runtime/makeList"
+leaf fn 7 "vs.wasm.encode/write-kernel-fn-mx!"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list4
+layout value
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-emit-a
 source src/vs/analyzer.vs
 span sha256:10353f853d0a9b3e483943808b3cd76e1270cb3d014afc0ec368b6980d55c265 4750
-module fn fn.wasm sha256:bd0d49f011c0af33a8fbda862242130dab4f41379cd1b86eaed1e8a8044cc1a0 6293 kind=1
+module fn fn.wasm sha256:ce1cc63f2c1e1744c5eafca74f7620c3209fd20f17a1c355b613b314b3b82f24 6652 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "n__f6"
 leaf fn 2 "vs.reader-host/sym"
@@ -27,24 +27,28 @@ leaf fn 20 "fn"
 leaf fn 21 "prog-h-fold-site"
 leaf fn 22 "vs.analyzer/reader-accum-new"
 leaf fn 23 "vs.analyzer/accumulator-4"
-leaf fn 24 "vs.analyzer-scope/nsc-name"
-leaf fn 25 "vs.analyzer/rd-lines-var?"
-leaf fn 26 "do"
-leaf fn 27 "vs.analyzer/rd-force-form"
-leaf fn 28 "vs.analyzer/rd-walk-held"
-leaf fn 29 "lookup-value"
-leaf fn 30 "reset!"
-leaf fn 31 "vs.analyzer/f6-direct-cap-raw!"
-leaf fn 32 "vs.core/rt-drop-own"
-leaf fn 33 "vs.analyzer/f6-direct-caps!"
-leaf fn 34 "identical?"
-leaf fn 35 "clojure.core"
-leaf fn 36 "rt-var-get"
-leaf fn 37 "var"
-leaf fn 38 "__f6cap"
-leaf fn 39 "str"
-leaf fn 40 "deref"
-leaf fn 41 "prog-h-fold-counted?"
+leaf fn 24 "vs.analyzer-scope/ns-context-abs"
+leaf fn 25 "nsc: not an NsContext (no NSCTX)"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
+leaf fn 28 "vs.analyzer/rd-lines-var?"
+leaf fn 29 "do"
+leaf fn 30 "vs.analyzer/rd-force-form"
+leaf fn 31 "vs.analyzer/rd-walk-held"
+leaf fn 32 "lookup-value"
+leaf fn 33 "reset!"
+leaf fn 34 "vs.analyzer/f6-direct-cap-raw!"
+leaf fn 35 "vs.core/rt-drop-own"
+leaf fn 36 "vs.analyzer/f6-direct-caps!"
+leaf fn 37 "identical?"
+leaf fn 38 "clojure.core"
+leaf fn 39 "rt-var-get"
+leaf fn 40 "var"
+leaf fn 41 "__f6cap"
+leaf fn 42 "str"
+leaf fn 43 "deref"
+leaf fn 44 "prog-h-fold-counted?"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f6-direct-aprime-t
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-engine
@@ -55,4 +59,4 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

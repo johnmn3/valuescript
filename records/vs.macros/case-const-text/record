@@ -2,13 +2,15 @@ vs-record 1
 name vs.macros/case-const-text
 source src/vs/macros.vs
 span sha256:4dcda08e51393bd772733a5c3447ba49d383f44876e9ce4fb0c7f7490a895d44 292
-module fn fn.wasm sha256:169988769238472d221afd9590bac84191c45df823e3b83c74526e4569906bec 1111 kind=1
+module fn fn.wasm sha256:6f4f2195900a4a4f5500eea96407ba948d37dbc44d6542c61847e874dcd78ee1 1391 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 ":"
-leaf fn 2 "vs.reader/keyword-ns"
-leaf fn 3 ""
-leaf fn 4 "/"
-leaf fn 5 "str"
-leaf fn 6 "name"
+leaf fn 2 "vs.core/rt-kw-text"
+leaf fn 3 "vs.core/prog--namespace--1"
+leaf fn 4 ""
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "name"
+inline vs.reader/keyword-ns
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2litkind
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:21e86ca86c40a4f25f035435078edf96037125be84fa64448f76dea011d86cc4 386
-module kbody k1.body sha256:558dcb3801d703dbac8ce68c3971ec48108d5f7dfb20ff00951966d6dab01b75 101 mode=k1
+module kbody k1.body sha256:33df9c2211792c6c82afaac92723e7c3fa13ad8e4bb42ca9c8b84150e869e372 77 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-litkind"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

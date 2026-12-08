@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+13 2 2 16 2 38
+b0+13 2 2 16 2 38 vs.compiler-utils/form-count
 b0+19 2 2 13 2 41
 b0+53 2 2 3 6 37
 b0+55 2 3 5 6 36
@@ -9,7 +9,7 @@ b0+71 2 4 7 6 35 cond
 b0+73 2 4 30 4 67
 b0+83 2 4 21 4 68 vs.wasm.encode/refuse!
 b0+410 2 4 7 6 35 cond
-b0+411 2 5 16 5 38
+b0+411 2 5 16 5 38 vs.compiler-utils/form-nth
 b0+466 2 5 13 5 43
 b0+552 2 4 7 6 35 cond
 b0+554 2 5 44 5 53

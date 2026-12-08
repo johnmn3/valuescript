@@ -3,7 +3,7 @@ name vs.core/prog-h-read2
 source src/vs/core.vs
 span sha256:873ff60908e517f910be6488daf4853217271e8d106a7a728f539388b541d798 929
 module fn fn.wasm sha256:d8f98beea975f34b2a5010ad5f52fbe7fcf6ce2f29742d0ef35c0626762f8ae1 2288 kind=1
-module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:56b8a357ff3a4e24893adde8cd741e6be3e345223e067a204ff75bd88417483a 1000 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
+module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:ef4f41986d8afdc7bebd3f43ec47e9de00965b26bb9d802af969e8ff9c08f518 1362 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
 leaf fn 2 "values-equal"
@@ -29,16 +29,20 @@ leaf clo-6077b3cbd8fa0788 1 "vs.core/rt-nil?"
 leaf clo-6077b3cbd8fa0788 2 ""
 leaf clo-6077b3cbd8fa0788 3 "vs.core/rt-strlen"
 leaf clo-6077b3cbd8fa0788 4 "vs.core/rt-ssub"
-leaf clo-6077b3cbd8fa0788 5 "vs.reader/read-form-text"
-leaf clo-6077b3cbd8fa0788 6 "throw"
-leaf clo-6077b3cbd8fa0788 7 "vs.core/rt-nil"
-leaf clo-6077b3cbd8fa0788 8 "vs.core/prog-h-rd-forms"
-leaf clo-6077b3cbd8fa0788 9 "vs.core/rt-fc"
-leaf clo-6077b3cbd8fa0788 10 "values-equal"
-leaf clo-6077b3cbd8fa0788 11 "vs.core/rt-fnth"
-leaf clo-6077b3cbd8fa0788 12 "vs.core/prog-h-rd-value"
+leaf clo-6077b3cbd8fa0788 5 "vs.reader/make-reader"
+leaf clo-6077b3cbd8fa0788 6 "vs.reader/vs-read-form"
+leaf clo-6077b3cbd8fa0788 7 "vs.reader/skip-sentinel?"
+leaf clo-6077b3cbd8fa0788 8 "vs.reader/cursor-pos"
+leaf clo-6077b3cbd8fa0788 9 "vs.reader/cursor-slice"
+leaf clo-6077b3cbd8fa0788 10 "throw"
+leaf clo-6077b3cbd8fa0788 11 "vs.core/rt-nil"
+leaf clo-6077b3cbd8fa0788 12 "vs.core/prog-h-rd-forms"
+leaf clo-6077b3cbd8fa0788 13 "vs.core/rt-fc"
+leaf clo-6077b3cbd8fa0788 14 "values-equal"
+leaf clo-6077b3cbd8fa0788 15 "vs.core/rt-fnth"
+leaf clo-6077b3cbd8fa0788 16 "vs.core/prog-h-rd-value"
 inline vs.core/prog-h-rd-pos
 inline vs.core/prog-h-read-text
 inline vs.core/prog-h-reader
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -7,5 +7,6 @@ vs.analyzer-scope/nsmod-ns
 vs.analyzer-scope/nsmod-set-bound!
 vs.analyzer/accumulator-push
 vs.analyzer/vs-analyze
+vs.core/rt-drop-own
 vs.macros/defn-core
 vs.macros/when-core

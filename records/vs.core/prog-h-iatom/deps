@@ -1,7 +1,5 @@
-vs.core/-atom-check!
 vs.core/prog-h-iface-method
 vs.core/prog-h-throwable
-vs.core/rt-atom-peek
 vs.core/rt-nil?
 vs.core/rt-scat
 vs.macros/defn-core

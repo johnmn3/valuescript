@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-ltail
 source src/vs/analyzer.vs
 span sha256:78a66d89ac070c28ecd4710e9bb3f40eb9517a6c9ec31fde3b309b51db87c665 3707
-module fn fn.wasm sha256:edc2afc0338fead7d4554291eb74e81ff834ef6ef797eac37200a81d0c15ebe2 11634 kind=1
+module fn fn.wasm sha256:1b6d441f344d58131897f9eed9c33e1c59f0ea53c10b709a95db1e845fe9d690 12217 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -47,14 +47,19 @@ leaf fn 40 "loop"
 leaf fn 41 "vs.analyzer/ua-carry-loop"
 leaf fn 42 "case"
 leaf fn 43 "vs.analyzer/scope-local"
-leaf fn 44 "vs.analyzer-scope/nsc-resolve"
-leaf fn 45 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 46 "r15"
-leaf fn 47 "cond"
-leaf fn 48 "vs.analyzer/mx-acc-onto"
-leaf fn 49 "vs.analyzer/ua-recur-in?"
-leaf fn 50 "r6 "
-leaf fn 51 "number?"
+leaf fn 44 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 45 "vs.analyzer-scope/ns-context-abs"
+leaf fn 46 "nsc: not an NsContext (no NSCTX)"
+leaf fn 47 "ex-info"
+leaf fn 48 "throw-error"
+leaf fn 49 "/"
+leaf fn 50 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 51 "r15"
+leaf fn 52 "cond"
+leaf fn 53 "vs.analyzer/mx-acc-onto"
+leaf fn 54 "vs.analyzer/ua-recur-in?"
+leaf fn 55 "r6 "
+leaf fn 56 "number?"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ua-do2
@@ -63,4 +68,4 @@ inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-refuse!
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

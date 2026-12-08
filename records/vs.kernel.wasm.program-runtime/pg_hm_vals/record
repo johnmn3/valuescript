@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/pg_hm_vals
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:8261fbe557f8b4f5de7d5a24ec09ab73f2c49a7f431e4b83622b119ee96e4f81 508
-module kbody k1.body sha256:a081b85694f43fd3a2546c6a8e9b070dfbee4940910ba9197da00dc20aa4aacd 65 mode=k1
+span sha256:34abfdbad156b038450bd5bae1fb0fa85ce04f41a1efd141abe4eafb74183eff 635
+module kbody k1.body sha256:05d2723193128c8a78cebcb4bc215e76c63a480f58cac920061ec311150ba1b6 80 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

@@ -1,38 +1,40 @@
 vs-record 1
 name vs.core/prog-h-state-commit-loop-w!
 source src/vs/core.vs
-span sha256:17171a98340de69a074d38f7fbccccce812b8586527c1798e0ebe0585114e4a9 751
-module fn fn.wasm sha256:a5702c357a7a911de24ccff05c3ae7c29074cb370536fa49e666b4715162cd3a 2798 kind=1
+span sha256:4b6ad0de43e51e9ce9ac0231af3e0c3348a53dc7c992a1daa3e2e89dc33fe1c2 838
+module fn fn.wasm sha256:e7906cd85c4faa4aa6b278b59efcbec0f14ff30eb06c78bd3c84cdf71a1a7dcd 2878 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
-leaf fn 2 "vs.core/rt-atom-peek"
-leaf fn 3 "vs.core/rt-epoch-pin"
-leaf fn 4 "vs.core/prog-h-state-guarded-apply"
-leaf fn 5 "vs.core/rt-thrown?"
-leaf fn 6 "validator"
-leaf fn 7 "vs.core/rt-atom-meta-get"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog-h-state-validate-fn"
-leaf fn 10 "vs.core/rt-try2"
-leaf fn 11 "vs.core/rt-epoch-unpin"
-leaf fn 12 "vs.core/rt-rethrow"
-leaf fn 13 "vs.core/rt-swap-own-kind"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "vs.core/num-equals"
-leaf fn 16 "vs.core/prog-h-state-conj-own?"
-leaf fn 17 "vs.core/rt-win-fresh?"
-leaf fn 18 "vs.core/rt-atom-cas-id!"
-leaf fn 19 "values-equal"
-leaf fn 20 "vs.core/rt-atom-retire!"
-leaf fn 21 "vs.core/rt-atom-mark!"
-leaf fn 22 "vs.core/prog-h-state-tail"
-leaf fn 23 "java.lang.IllegalStateException"
-leaf fn 24 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 25 "vs.core/prog-h-throwable"
-leaf fn 26 "throw-error"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/prog-h-iatom-swap"
+leaf fn 4 "vs.core/rt-epoch-pin"
+leaf fn 5 "vs.core/rt-atom-peek"
+leaf fn 6 "vs.core/prog-h-state-guarded-apply"
+leaf fn 7 "vs.core/rt-thrown?"
+leaf fn 8 "validator"
+leaf fn 9 "vs.core/rt-atom-meta-get"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/prog-h-state-validate-fn"
+leaf fn 12 "vs.core/rt-try2"
+leaf fn 13 "vs.core/rt-epoch-unpin"
+leaf fn 14 "vs.core/rt-rethrow"
+leaf fn 15 "vs.core/rt-swap-own-kind"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/prog-h-state-conj-own?"
+leaf fn 19 "vs.core/rt-win-fresh?"
+leaf fn 20 "vs.core/rt-atom-cas-id!"
+leaf fn 21 "values-equal"
+leaf fn 22 "vs.core/rt-atom-retire!"
+leaf fn 23 "vs.core/rt-atom-mark!"
+leaf fn 24 "vs.core/prog-h-state-tail"
+leaf fn 25 "java.lang.IllegalStateException"
+leaf fn 26 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 27 "vs.core/prog-h-throwable"
+leaf fn 28 "throw-error"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe cutoff=ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

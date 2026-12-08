@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5band
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a81afddab7bc1873647f8c6df2464445a80966c97cf3e812b14167b2db5e0bbb 77
-module kbody k1.body sha256:85815a6215799e5569be3913aac07e919d63783689bdec7bda981aa2894610c4 11 mode=k1
+module kbody k1.body sha256:e15e03a1219976dc583442ad6ffff503df2679af5dba2914c8949e33d3f4354c 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-band/2"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

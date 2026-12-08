@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-f
 source src/vs/core.vs
 span sha256:1d27ce5e71e6132703155ab5ef9300c996cea3dda5351c7d9dbeeee80940ec55 739
-module fn fn.wasm sha256:5e9735e66c7c21698bc44c62d69e58fb95964562148fc9ed178d0e16ce98ade0 4149 kind=1
+module fn fn.wasm sha256:813a9531cd995d158214bce045830e679a17e213a706cc867cdc8f287945f404 4180 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-seqat"
@@ -13,32 +13,33 @@ leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/num-double"
 leaf fn 8 "1e"
 leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.reader/read-string-all"
-leaf fn 11 "vs.core/rt-fc"
-leaf fn 12 "vs.core/rt-fnth"
-leaf fn 13 "vs.core/prog-h-misc-form-val0"
-leaf fn 14 "vs.core/rt-raw?"
-leaf fn 15 "vs.core/rt-reader-meta-form"
-leaf fn 16 "vs.core/prog--with-meta--2"
-leaf fn 17 "vs.core/rt-num"
-leaf fn 18 "vs.core/prog-h-clf-plain"
-leaf fn 19 "%."
-leaf fn 20 "f"
-leaf fn 21 "vs.core/rt-str?"
-leaf fn 22 "vs.core/rt-sym?"
-leaf fn 23 "vs.core/rt-kw?"
-leaf fn 24 "vs.core/prog-h-fmt-run"
-leaf fn 25 "java.lang.NullPointerException"
-leaf fn 26 "vs.core/prog-h-throwable"
-leaf fn 27 "throw-error"
-leaf fn 28 "java.lang.ClassCastException"
-leaf fn 29 "class "
-leaf fn 30 "vs.core/prog-h-class-name"
-leaf fn 31 " cannot be cast to class java.lang.String"
-leaf fn 32 "vs.core/rt-str-byte?"
-leaf fn 33 "+"
-leaf fn 34 "count"
-leaf fn 35 ""
+leaf fn 10 "vs.reader/make-reader-all"
+leaf fn 11 "vs.reader/vs-read-all"
+leaf fn 12 "vs.core/rt-fc"
+leaf fn 13 "vs.core/rt-fnth"
+leaf fn 14 "vs.core/prog-h-misc-form-val0"
+leaf fn 15 "vs.core/rt-raw?"
+leaf fn 16 "vs.core/rt-reader-meta-form"
+leaf fn 17 "vs.core/prog--with-meta--2"
+leaf fn 18 "vs.core/rt-num"
+leaf fn 19 "vs.core/prog-h-clf-plain"
+leaf fn 20 "%."
+leaf fn 21 "f"
+leaf fn 22 "vs.core/rt-str?"
+leaf fn 23 "vs.core/rt-sym?"
+leaf fn 24 "vs.core/rt-kw?"
+leaf fn 25 "vs.core/prog-h-fmt-run"
+leaf fn 26 "java.lang.NullPointerException"
+leaf fn 27 "vs.core/prog-h-throwable"
+leaf fn 28 "throw-error"
+leaf fn 29 "java.lang.ClassCastException"
+leaf fn 30 "class "
+leaf fn 31 "vs.core/prog-h-class-name"
+leaf fn 32 " cannot be cast to class java.lang.String"
+leaf fn 33 "vs.core/rt-str-byte?"
+leaf fn 34 "+"
+leaf fn 35 "count"
+leaf fn 36 ""
 inline vs.core/prog--*--2
 inline vs.core/prog--double--1
 inline vs.core/prog--format--&
@@ -47,4 +48,4 @@ inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-pp-w
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

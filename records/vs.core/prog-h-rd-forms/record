@@ -2,15 +2,27 @@ vs-record 1
 name vs.core/prog-h-rd-forms
 source src/vs/core.vs
 span sha256:a3e597390a5532713d764882aa36e959ac12b6b78e9536075f2b479fac14bff6 229
-module fn fn.wasm sha256:b02a6731a65cc93c0ea3259542bb33fe283e656278400bedb8555ac0cf67fa24 528 kind=1
-module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:0bc0f45b49e0c04dd7ac4b4b250ebf76b106f7c239f84f2acfed9f718f2554a0 374 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
-module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:9f95328a8bd54d48869a2c315d887844441a2f1a33a7bd0576cff746e197c270 375 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
-leaf fn 0 "vs.reader/set-read-mode!"
-leaf fn 1 "clo-4249c6c3aa76cde6"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "clo-6ce51bc2ec384b92"
-leaf fn 4 "vs.core/prog--try-runtime"
-leaf clo-4249c6c3aa76cde6 0 "vs.reader/read-string-all"
-leaf clo-6ce51bc2ec384b92 0 "vs.reader/set-read-mode!"
+module fn fn.wasm sha256:275dbbbf866befece2715dee31367aa0f610b2e06929a520e2e5e87c3bf42c0c 671 kind=1
+module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:eb0a8962ecb9137e2b7df2b35df2f6fdcb7f8915e73f356eeb31faab5b0edb2e 405 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
+module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:b8944261b22c91301ab21798cf36911c2f62102b7101d77484665c1b9074a12c 489 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
+leaf fn 0 "vs.reader/rc-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.reader/rc-features"
+leaf fn 4 "vs.reader/rc-suppress"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "clo-4249c6c3aa76cde6"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "clo-6ce51bc2ec384b92"
+leaf fn 9 "vs.core/prog--try-runtime"
+leaf clo-4249c6c3aa76cde6 0 "vs.reader/make-reader-all"
+leaf clo-4249c6c3aa76cde6 1 "vs.reader/vs-read-all"
+leaf clo-6ce51bc2ec384b92 0 "vs.reader/rc-mode"
+leaf clo-6ce51bc2ec384b92 1 "lookup-value"
+leaf clo-6ce51bc2ec384b92 2 "reset!"
+leaf clo-6ce51bc2ec384b92 3 "vs.reader/rc-features"
+leaf clo-6ce51bc2ec384b92 4 "vs.reader/rc-suppress"
+inline vs.reader/read-string-all
+inline vs.reader/set-read-mode!
 layout none
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

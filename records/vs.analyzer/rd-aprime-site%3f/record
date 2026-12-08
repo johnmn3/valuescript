@@ -2,31 +2,38 @@ vs-record 1
 name vs.analyzer/rd-aprime-site?
 source src/vs/analyzer.vs
 span sha256:60df839c557194a13cc869e9192acdcf519fb0f51af740e177ebfc6f943acdbe 655
-module fn fn.wasm sha256:d83198546ce49b8fc1bed07e2f6a2048a8c733adbabe754e37bc269f8fed0b29 3892 kind=1
-leaf fn 0 "vs.macros/f6-on?"
-leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
-leaf fn 3 "js-nth"
-leaf fn 4 "def"
-leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 6 "vs.analyzer/f1-meta-rebind?"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "vs.analyzer/agg-emit-names-ok?"
-leaf fn 10 "vs.analyzer/agg-defs"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.analyzer-scope/nsc-name"
-leaf fn 14 "/"
-leaf fn 15 "str"
-leaf fn 16 "vs.analyzer/accumulator-6"
-leaf fn 17 "vs.analyzer/f6-walk-ns"
-leaf fn 18 "reset!"
-leaf fn 19 "vs.analyzer/f6-direct-a-site"
-leaf fn 20 "vs.analyzer/f6-direct-aprime-t"
+module fn fn.wasm sha256:9ea6a82ec702583c8831ff81d881cc025c79f9d832283d799c268fe73bf00c15 4442 kind=1
+leaf fn 0 "vs.macros/f6-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "def"
+leaf fn 11 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 12 "vs.analyzer/f1-meta-rebind?"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/agg-emit-names-ok?"
+leaf fn 16 "vs.analyzer/agg-defs"
+leaf fn 17 "vs.analyzer-scope/ns-context-abs"
+leaf fn 18 "nsc: not an NsContext (no NSCTX)"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "/"
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer/accumulator-6"
+leaf fn 24 "vs.analyzer/f6-walk-ns"
+leaf fn 25 "vs.analyzer/f6-direct-a-site"
+leaf fn 26 "vs.analyzer/f6-direct-aprime-t"
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/rd-cx
 inline vs.analyzer/rd-def-head?
+inline vs.macros/f6-on?
 layout value
-minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf cutoff=fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc

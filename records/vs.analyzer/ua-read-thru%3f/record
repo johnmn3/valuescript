@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-read-thru?
 source src/vs/analyzer.vs
 span sha256:1d355394dca5a185d635e1ed2985ab4d9c3dfd50949c87d98da5c6a327124f0f 910
-module fn fn.wasm sha256:99e8e223647c92d0dc11bbfb894303a3b26f6baa057700694d1d3fd5418462b0 4621 kind=1
+module fn fn.wasm sha256:1a45fcb4743b7c9d139de0b3ffbfe7568b560eec5c11d3cdfa4c47b2a17b04a8 4931 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "if"
 leaf fn 2 "values-equal"
@@ -24,17 +24,21 @@ leaf fn 17 ">="
 leaf fn 18 "->"
 leaf fn 19 "->>"
 leaf fn 20 "vs.analyzer/scope-local"
-leaf fn 21 "vs.analyzer-scope/nsc-resolve"
-leaf fn 22 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 23 "clojure.core"
-leaf fn 24 "is"
-leaf fn 25 "testing"
-leaf fn 26 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 27 "clojure.test/"
-leaf fn 28 "str"
-leaf fn 29 "cljs.test/"
-leaf fn 30 "vs.analyzer/clj-test-head?"
+leaf fn 21 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 22 "vs.analyzer-scope/ns-context-abs"
+leaf fn 23 "nsc: not an NsContext (no NSCTX)"
+leaf fn 24 "ex-info"
+leaf fn 25 "throw-error"
+leaf fn 26 "/"
+leaf fn 27 "str"
+leaf fn 28 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 29 "clojure.core"
+leaf fn 30 "is"
+leaf fn 31 "testing"
+leaf fn 32 "clojure.test/"
+leaf fn 33 "cljs.test/"
+leaf fn 34 "vs.analyzer/clj-test-head?"
 inline vs.analyzer/local-head?
 inline vs.analyzer/ls-core-name?
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
