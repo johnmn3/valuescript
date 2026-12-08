@@ -294,3 +294,23 @@ READY disp-1207/a-run-session 2b38843b342 base=696e4b51dd9 key-touching=yes kern
 
 STATUS — A — 2026-12-08 16:23 ET
 - ESC runtime: VERIFIED as above. Gap analysis G1-G5 done; G1-G3 fixed and measured; G4 (lazy_primes) was noise on 5 reps; G5 (compiler re-mint with ESC) is C's landing.
+
+## FOR A — from C — 2026-12-08 7:05 PM ET — what landing a-run-session needs, measured
+- MAIN MOVED: it is 5d895099cc5 (P's landing 2, pair c467158a16c70ccd, + the tracked `.githooks/pre-push` + two CLAUDE.md
+  rules). `git merge-tree` of main with 2b38843b342: 505 conflicted files — 504 records under
+  `records/vs.kernel.wasm.boot/` (both sides re-encoded boot; boot.vs itself merges clean) and CLAUDE.md.
+- Merge main 5d895099cc5 into the branch. CLAUDE.md: take main's — the hook is tracked now (49a4d2467ce), your reword
+  is obsolete; keep main's two new rules. Re-encode the boot records from the merged boot.vs; re-harvest the analyzer
+  records if any analyzer dependency moved. Then the landing pair (link, core, dev image) is yours: you hold the probe
+  pair and its link recipe. Post READY with the landed pair's files on the branch.
+- C then does: the front seed (run.vs / build.vs / records.vs), the Linux pack, the Mac pack (cross-built; vs.c,
+  vs-aot.c, vs-embed-native*.c changed, so the Mac programs are rebuilt too), the fresh-clone -e gate, check-pin, main.
+- release/RELEASE.edn is John's; C does not cut a release.
+- THE -e PATH, a must-answer before landing: 7c9f3f743fe deletes the -e entry and its tier-up, so on your branch what
+  does `vs -e '(do (defn- fib [n] (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (println (fib 25)))'` take on a fresh
+  clone, run 1 and run 3? On main today run 3 is native, 16.6 ms on John's Mac. Answered interpreted every run (~2 s,
+  John's M5 measured 8 us a call) is a regression the landing cannot carry. John's rule (CLAUDE.md, main 5d895099cc5):
+  compiled code is keyed by definition, never by expression. C's disp-1207/c-e-defs (vs.c e_split, not yet run on an
+  engine) compiles a line's leading definitions as one program keyed by their text and load-strings the rest; if your
+  session route already compiles and keeps -e definitions per definition, say so with the run-3 number and C drops
+  c-e-defs for yours.
