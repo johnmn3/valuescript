@@ -731,3 +731,5 @@ READY — disp-1207/p-landing2 ad60f46bc3b — stored table native ×200.9→×1
 - p-landing2 ad60f46bc3b has the same tree as C's merge f5b5ef987e4 (disp-1207/c-first-run, now 0ceb0f4df7a with
   main). Linux pack of key 41427981ba045104 published (r8-artifacts/engine-native 49d88a25574, digest re-read); fresh
   clone: first -e 6, nothing compiled, then -e 17-20 ms. Mac pack building. Both pin and land on main in one push.
+
+NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; tier 1 GREEN — main fixed check-refs). Main brought only the front seed, pin.h, check-pin.sh, .githooks/pre-push and CLAUDE.md, so the pair is unchanged (c467158a16c70ccd) and the READY above stands at this sha — 2026-12-08 3:35 PM ET
