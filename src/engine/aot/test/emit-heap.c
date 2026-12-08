@@ -14,9 +14,6 @@
  *      JVM does: exit 72, the message on stderr, <key>.oom.log kept, no <key>.failed, and -Xmx/the flags passed.
  *      Check 3 needs the pinned Endive jar (VS_AOT_ENDIVE_JAR, or the one aot/build fetched into the cache) and
  *      javac, and is skipped without the jar.
- *   4. emit_c with JAVA set to fake-java-nospace, which answers as ModC on a full disk (java.io.IOException: No space
- *      left on device): exit 72, said, <key>.nospace.log kept, no <key>.failed, the build directory removed. Needs
- *      the jar as check 3 does.
  *
  * It prints PASS, FAIL or SKIP for each check and exits 0 only when none fails.
  */
@@ -50,11 +47,6 @@ static int fake_java(int argc, char **argv) { /* records its argv, then answers 
   FILE *f = fopen(p, "w");
   for (int i = 0; f && i < argc; i++) fprintf(f, "%s\n", argv[i]);
   if (f) fclose(f);
-  if (strstr(argv[0], "fake-java-nospace")) { /* answers as ModC did on 2026-12-07 18:39 ET on a full disk */
-    fprintf(stderr, "Exception in thread \"main\" java.io.IOException: No space left on device\n"
-                    "\tat spike.modc.ModC.writeBundle(ModC.java)\n");
-    return 1;
-  }
   fprintf(stderr, "Terminating due to java.lang.OutOfMemoryError: Java heap space\n");
   return 3;
 }
@@ -70,7 +62,7 @@ static const char *find_jar(void) {
 int main(int argc, char **argv) {
   const char *b = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
   char self[PATH_MAX];
-  if (!strncmp(b, "fake-java", 9)) return fake_java(argc, argv);
+  if (!strcmp(b, "fake-java")) return fake_java(argc, argv);
   snprintf(T, sizeof T, "/tmp/emit-heap.XXXXXX");
   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
   ssize_t k = readlink("/proc/self/exe", self, sizeof self - 1);
@@ -149,43 +141,6 @@ int main(int argc, char **argv) {
       snprintf(p, sizeof p, "%s/java-argv", T);
       check(log_has(p, "-Xmx2222m\n") && log_has(p, "-XX:+UseSerialGC\n") && log_has(p, "-XX:+ExitOnOutOfMemoryError\n"),
             "ModC was given -Xmx (the override, 2222m), the serial collector and ExitOnOutOfMemoryError");
-    }
-  }
-
-  /* 4. emit_c on a full disk: the disk, not the module, ended it */
-  {
-    const char *jar = find_jar();
-    if (!jar) printf("SKIP emit_c on a full disk (no pinned Endive jar found: set VS_AOT_ENDIVE_JAR)\n");
-    else {
-      char fj[PATH_MAX * 2], cache[PATH_MAX * 2], keydir[PATH_MAX * 3], wasm[PATH_MAX * 2], errf[PATH_MAX * 2], p[PATH_MAX * 4];
-      snprintf(fj, sizeof fj, "%s/fake-java-nospace", T);
-      if (symlink(self, fj) != 0) { perror("symlink"); return 2; }
-      snprintf(cache, sizeof cache, "%s/cache4", T);
-      snprintf(keydir, sizeof keydir, "%s/fedcba9876543210", cache);
-      snprintf(wasm, sizeof wasm, "%s/m4.wasm", T);
-      snprintf(errf, sizeof errf, "%s/emit4.err", T);
-      mkdir(cache, 0755);
-      put(wasm, "\\0asm stub\n");
-      fflush(stdout);
-      pid_t c = fork();
-      if (c == 0) {
-        setenv("VS_AOT_ENDIVE_JAR", jar, 1);
-        setenv("JAVA", fj, 1);
-        setenv("FAKE_JAVA_DIR", T, 1);
-        if (!freopen(errf, "w", stderr)) _exit(98);
-        emit_c(wasm, 0, cache, keydir, "test-toolchain");
-        _exit(0);
-      }
-      int st;
-      waitpid(c, &st, 0);
-      check(WIFEXITED(st) && WEXITSTATUS(st) == 72, "emit_c on a full disk exits 72");
-      check(log_has(errf, "the disk filled") && log_has(errf, "not kept as failed"), "it says the disk filled, not the module");
-      snprintf(p, sizeof p, "%s.failed", keydir);
-      check(access(p, F_OK) != 0, "no <key>.failed is kept, so the next launch builds again without VS_AOT_RETRY");
-      snprintf(p, sizeof p, "%s.nospace.log", keydir);
-      check(access(p, F_OK) == 0 && log_has(p, "No space left on device"), "<key>.nospace.log keeps the emitter's log");
-      snprintf(p, sizeof p, "%s.tmp.%ld", keydir, (long) c);
-      check(access(p, F_OK) != 0, "the build directory is removed");
     }
   }
   rm_rf(T);

@@ -52,8 +52,7 @@
  *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
  *                                          dbec3aeba7), and the next launch builds again. Batch C merge, 2026-11-30:
  *                                          the two kill paths combined, both tests kept (test/run.c killed,
- *                                          test/aot-retry.c). An emit the JVM's heap or the disk ended is not kept
- *                                          either (<key>.oom.log, <key>.nospace.log; test/emit-heap.c)
+ *                                          test/aot-retry.c)
  * Paths: the spike's aot directory is compiled in (-DVS_AOT_DIR, aot/build sets it; VS_AOT_DIR overrides), the
  * emitter's source beside it. cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot.
  * Env: CC (default cc), VS_AOT_JOBS, VS_AOT_ENDIVE_JAR (a local copy of the pinned jar), JAVA, JAVAC (default java,
@@ -682,19 +681,6 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     unlock(lock);
     fprintf(stderr, "vs-aot: the C emitter ran out of its heap (java.lang.OutOfMemoryError) on %s; it had %ld MB (-Xmx), "
                     "VS_AOT_EMIT_HEAP_MB=<MB> gives it more; log %s (not kept as failed)\n", wasm, emit_heap_used, oomlog);
-    exit(72);
-  }
-  if (!ok && log_has(log, "No space left on device")) { /* the disk, not the module: said, and no .failed */
-    /* 2026-12-07 18:39 ET: ModC.writeBundle's java.io.IOException on a full disk was kept as <key>.failed, so every
-     * later launch of that module refused until VS_AOT_RETRY=1 (and one from 12-06 07:02 sat there a day). The build
-     * directory goes first: it is what filled the disk, and the log is copied out of it before. */
-    char nslog[4500];
-    snprintf(nslog, sizeof nslog, "%s.nospace.log", keydir);
-    copy_file(log, nslog);
-    rm_rf(tmp);
-    unlock(lock);
-    fprintf(stderr, "vs-aot: the disk filled while emitting the C of %s (No space left on device); free space and run "
-                    "again; log %s (not kept as failed)\n", wasm, nslog);
     exit(72);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
