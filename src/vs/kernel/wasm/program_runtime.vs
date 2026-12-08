@@ -32419,11 +32419,15 @@
      ;; (vs.core/rt-block-image off) — P4 (eve/doc/network-atoms/IMPL-PLAN.md §4.2): the WIRE IMAGE of the collection
      ;; block at slab offset off (kernel eve_block_image: [tag][payload] with every inner slot's addressing bytes 0..47 zero
      ;; and a deferred slot's content image filled — the bytes its SHA @80 is the SHA-256 of, WIRE.md §7), a byte string;
-     ;; nil for an offset outside the slab or a block the kernel cannot image
+     ;; nil for an offset outside the slab or a block the kernel cannot image.
+     ;; P5 (P5-seal.md §6, crossing #11): the wire is a crossing — the block may be PENDING (its SHA zero until a
+     ;; crossing seals it), and its readers (vs.base.net.walk walk-block!, vs.meter.input seal-hex) compare or name the
+     ;; SHA @80 beside this image, so it is sealed first; coll_seal_pending is a no-op on anything else, as at rk_slot
      (wasm/defn pm_block_image {:export "prog:vs.core/rt-block-image"} [off]
        (wasm/let [o 0 n 0 b 0 r 0]
          (wasm/set! o (uzp off))
          (wasm/when (wasm/<u o 65536) (wasm/return 0))
+         (kernel/coll_seal_pending o)   ;; bounds-checked inside (coll_pending_p)
          (wasm/set! n (kernel/eve_block_image o 0 0))
          (wasm/when (wasm/<= n 0) (wasm/return 0))
          (wasm/set! b (alloc_sized n))
