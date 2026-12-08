@@ -216,7 +216,7 @@
     (fs/rm-rf w)
     (fs/mkdirs w)
     (try
-      (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)})
+      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
       (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
             r (inc-session! ctx img w ["macros" "library"] stream)
@@ -224,8 +224,8 @@
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
-              (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil)
-              (records/stamps lay rec)
+              (with-out-str (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil))
+              (with-out-str (records/stamps lay rec))
               true)))
       (catch :default _ false)
       (finally (fs/rm-rf w)))))
@@ -265,7 +265,7 @@
             _ (when (and (seq defs) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                  (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)})
+                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)}))
                   (fs/rename tmp bundle)))
             w (or (fs/temp-dir (b/tmpdir ctx) "vs-run-session") (die "run: no scratch directory" 1))
             rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))]
