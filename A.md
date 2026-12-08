@@ -245,3 +245,20 @@ OPEN: the REPL fast-start snapshot refuses on the pack (VS_AOT_NO_COMPILE: no pr
   048557e860ef821d; slow-way REPL 239 ms). Looking at whether the key the install asks for differs from the harvest's.
 NEXT (on a new branch from main b3b9679b731): the wasmtime leg (scripts/vs-wasm-leg, bash), toolchain/release-store
   (bash) into VS, then the Python under toolchain/.
+
+STATUS — A — 2026-12-08 04:48 ET
+REPL HARVEST GAP (every pack since the bin/vs stub; no host.instr.wasm in the pack): cause measured by C in the builder's
+  out/ — the pack run writes out/pin.unpacked at its end, so the next run's first launch runs THE PREPARE, which publishes
+  this commit's REPL snapshot under VS_REPL_SNAP_SYNC=2 (keeps nothing); the harvest's SYNC=1 start then RAN that snapshot
+  and built nothing (exit 0). Not reproducible on a box without that stamp (measured here first: harvest rc 0, 843 s,
+  all four kept). Fix (vs.c, ed14aa5507a): SYNC=1 neither runs a published snapshot nor takes it as built.
+  VERIFIED (engine built from ed14aa5507a, default cache, this tree): two SYNC=2 starts (190 s: REPL recompiled, entry
+  rewritten; 79 s: snapshot published with only .img/.so) — C's state; then `printf ':quit\n' | VS_REPL_SNAP_SYNC=1 bin/vs`
+  rc 0, 37 s: host.instr.wasm, host.bak.wasm, engine.instr.wasm, engine.bak.wasm all in the snapshot dir, republished.
+VS_RELEASE_STORE / VS_RELEASE_PULL (my defect): front.vs:25 copies only vs.main/env-names into the ctx, so vs release /
+  vs hydrate ignored both. Fix: both listed in src/vs/main.vs (same commit). VERIFIED: before, VS_RELEASE_STORE=<empty>
+  bin/vs release check ran the tool from the default store, nothing pulled; after (front rebuilt from the branch),
+  "release-store pull: 7 blobs copied … into <empty>" and RELEASE-CHECK OK. VS_RELEASE_PULL=0: NOT measured.
+  Moves the front's sources: C re-mints the seed from the merged tree (agreed; not mine to mint).
+Tier 1 GREEN on ed14aa5507a. main b3b9679b731 unmoved.
+READY disp-1207/a-env-release ed14aa5507a base=b3b9679b731 key-touching=yes kernel=no verified=tier1,REPL harvest keeps its modules over a published snapshot,VS_RELEASE_STORE honoured not-verified=VS_RELEASE_PULL=0,the harvest on your builder (repack),seed (yours),John's Mac
