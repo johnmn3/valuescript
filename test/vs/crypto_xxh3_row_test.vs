@@ -29,5 +29,6 @@
 (deftest the-row-is-eve-portable-xxh3
   (doseq [n [0 1 3 4 8 9 16 17 128 129 240 241 1024 1025 4096]]
     (let [v (vec (pattern n))]
-      (is (= (nb/hex (px/xxh3-128 v)) (hex (vs.core/rt-crypto-xxh3-128 (apply binary v))))
+      ;; px/xxh3-128 answers a vector of 0..255, which nb/hex (a byte string's .charCodeAt) does not read: its hex twin
+      (is (= (px/xxh3-128-hex v) (hex (vs.core/rt-crypto-xxh3-128 (apply binary v))))
           (str n " bytes: the kernel row and eve.net.xxh3")))))
