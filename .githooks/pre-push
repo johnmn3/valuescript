@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Written by toolchain/engine-prebuilt/check-pin.sh --install-hook. Re-run that to update.
+set -eu
+z=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  [ "$rref" = refs/heads/main ] && [ "$lsha" != "$z" ] || continue
+  t=$(mktemp)
+  if git show "$lsha:toolchain/engine-prebuilt/check-pin.sh" > "$t" 2>/dev/null; then
+    bash "$t" "$lsha" < /dev/null || { rm -f "$t"; exit 1; }
+  fi
+  rm -f "$t"
+done
