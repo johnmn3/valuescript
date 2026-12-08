@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3bigint
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b1ea6e03e28ce1b12ea52bf75b45c28a0d3837304a3fa10b7030a20e1e1bbff7 76
-module kbody k1.body sha256:94870a97cf9b76bc72f4382e11927cc987af10ca8e1d76a1d560917062c7fb49 7 mode=k1
+module kbody k1.body sha256:6c872edd6f58baa0c0fb361cd02ded52e82384759cf5c589e1d52306cf41a8be 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-bigint/1"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

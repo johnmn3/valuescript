@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_side_put
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6e9df435cfce9e0993514e83e928558bc7163a788a8854d8693e5d14d93cb40e 153
-module kbody k1.body sha256:b7778bab1b441febc23227b22d6e5faa18102ea1904099f1c310bdbc3be58c4e 18 mode=k1
+module kbody k1.body sha256:d45e55df542295aa9c7a7c76fe02a2dd1c18b61ebf841d02896b12e530d87a6f 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-side-put!"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

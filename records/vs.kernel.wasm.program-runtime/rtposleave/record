@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtposleave
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bb18cc549f74a162a1798ee295ef3fc595be61d3d13df16dc610372eeff4577d 324
-module kbody k1.body sha256:52da4e9efcc2879362598556977329eae2bb6c74ebd738636726a3ba42ec3a0e 37 mode=k1
+module kbody k1.body sha256:a9e0089182d55b225be96c450c16b9029f82bd22880372f56ac1106c08fc57d3 37 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.jit-wasm/rt-pos-leave"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

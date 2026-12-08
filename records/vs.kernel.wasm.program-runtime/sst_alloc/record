@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sst_alloc
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f742be0ab8528b7361ecfbacf644cd2bc3fa004c92981ab8a5ac1f1927a17eb2 113
-module kbody k1.body sha256:be55586fa16e3e12a0c0ae325ff6162c4ef412fe41d6e90ad00b307374d54ee3 12 mode=k1
+module kbody k1.body sha256:ae13b76056ef55da0a39f8511462ec8f5af7a3a9dea8ef75a3fd56b57a261509 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-struct-alloc"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

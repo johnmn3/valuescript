@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptc_call3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:675e449daa699516924e527be605de3b671daa71caa26adad6d72df753023303 103
-module kbody k1.body sha256:01796c8a03bf097a27b5d775117813761e02bc28d9991bc1c987d7237539031f 18 mode=k1
+module kbody k1.body sha256:7e918abf7d3c641cc606228deef55b592310d91960d9f7d1622bc173dbb8eb31 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptc-call3"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-iatom-cas
+source src/vs/core.vs
+span sha256:02e461080d64ac58051f0c3ffd6192c7d08656144a725fd351d43f1e6d7c3048 118
+module fn fn.wasm sha256:c4c1ac2b15020e1ccf516a2e7deca6233782ed41bc20d68bb665564415321520 853 kind=1
+leaf fn 0 "clojure.lang.IAtom"
+leaf fn 1 "compareAndSet"
+leaf fn 2 "vs.core/prog-h-iface-method"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-atom-peek"
+leaf fn 5 "vs.core/-atom-check!"
+leaf fn 6 "java.lang.ClassCastException"
+leaf fn 7 ": not an atom"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-call3"
+inline vs.core/prog-h-iatom
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-iatom
+source src/vs/core.vs
+span sha256:8332f3f9713fdfe16098ad66c997667b0c750a2449f31e2f01be0a302a25ff18 275
+module fn fn.wasm sha256:8c727a78ce35d26cd302ff26db5a71963dfec2c0ad12a2a3ab1a3d8faf152b80 778 kind=1
+leaf fn 0 "vs.core/prog-h-iface-method"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-atom-peek"
+leaf fn 3 "vs.core/-atom-check!"
+leaf fn 4 "java.lang.ClassCastException"
+leaf fn 5 ": not an atom"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

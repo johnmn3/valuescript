@@ -1,3 +1,4 @@
-vs.core/-atom-check!
+vs.core/-atom?
 vs.core/prog--compare-and-set!--3
+vs.core/prog-h-iatom-cas
 vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_subflag
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ac527571eb6d3090ae96677199627f3cc7bc1066bb1533102c7da7f13aa992b2 415
-module kbody k1.body sha256:ed7763ce4f3543ad6361f070ead839b0faf99a4e5dcd829b3eef42955b6ef7ac 58 mode=k1
+module kbody k1.body sha256:8eded3e490a1696af8f20bf5035f6ac731deec1a18c1f4c87af831f6cff31bd8 58 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

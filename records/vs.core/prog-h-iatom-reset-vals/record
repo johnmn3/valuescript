@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-iatom-reset-vals
+source src/vs/core.vs
+span sha256:5484483fb9afcf3a4d02a8887aa4dbf7ce36e1a635151d44c571778326f62b74 111
+module fn fn.wasm sha256:209fa2b58e5a81fbf171ece63fc93761a41b7528ccd339d85c7bc1090089c548 874 kind=1
+leaf fn 0 "vs.core/rt-nil"
+leaf fn 1 "clojure.lang.IAtom2"
+leaf fn 2 "resetVals"
+leaf fn 3 "vs.core/prog-h-iface-method"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-atom-peek"
+leaf fn 6 "vs.core/-atom-check!"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 ": not an atom"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-call2"
+inline vs.core/prog-h-iatom
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

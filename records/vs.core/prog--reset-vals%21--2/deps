@@ -1,4 +1,6 @@
 >=
+vs.core/-atom-or-volatile?
+vs.core/prog-h-iatom-reset-vals
 vs.core/prog-h-state-reset-vals-fn
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin

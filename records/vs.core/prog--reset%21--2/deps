@@ -1,6 +1,7 @@
 >=
 js/kr.runtime_deref
 vs.core/-atom-or-volatile?
+vs.core/prog-h-iatom-reset
 vs.core/prog-h-state-aset
 vs.core/rt-atom-mark!
 vs.core/rt-atom-meta
@@ -9,6 +10,7 @@ vs.core/rt-atom-retire!
 vs.core/rt-atom-write!
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin
+vs.core/rt-nil
 vs.core/rt-nil?
 vs.macros/defn-core
 vs.macros/when-core

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-iatom-call
+source src/vs/core.vs
+span sha256:b00a964b64386cae386f6564a4154dfd7e2d5c8de793bda7958e5687a307e5e2 491
+module fn fn.wasm sha256:15141f46af42a7093c014e5ccadfc8924ea237c83d25b5c586fea027bf16ad66 1298 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-call2"
+leaf fn 2 "vs.core/rt-call3"
+leaf fn 3 "vs.core/rt-calln"
+leaf fn 4 "vs.core/prog--vec--1"
+leaf fn 5 "vs.core/rt-vcount"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/rt-vslice"
+leaf fn 8 "vs.core/prog--seq"
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

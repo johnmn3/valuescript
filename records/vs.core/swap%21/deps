@@ -1,5 +1,6 @@
 nil?
-vs.core/-atom-check!
+vs.core/-atom?
+vs.core/prog-h-iatom-swap
 vs.core/prog-h-state-swapn
 vs.core/rt-vec0
 vs.macros/defn-core
