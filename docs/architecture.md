@@ -111,10 +111,11 @@ class's live blocks and pages, class 15, the epoch counters, the allocator's cou
 
 ## Host capabilities
 
-The module's only outward edges are its imports, and the shipped artifacts import exactly the 20 functions of
-`wasi_snapshot_preview1` (measured 2026-10-14 by `check-imports`; 19 on 2026-10-13, `wasm-objdump -x -j Import` on the builder, the core and a linked
-program): arguments, environment, preopened files and the six file-system calls (`path_*`, `fd_readdir`),
-stdout/stderr, the clock, `poll_oneoff`, `proc_exit` and `random_get` (the page-CID boot salt, L14 unit 3, 989fbb97e). Any further host capability is either a **named import group**
+The module's only outward edges are its imports, and the shipped artifacts import exactly the 22 functions of
+`wasi_snapshot_preview1` that `docs/abi.md` lists (measured 2026-12-08 by `check-imports`: "22 WASI of 22" for the
+builder and the core; 20 on 2026-10-14, before `fd_pread` and `fd_pwrite`): arguments, environment, preopened files,
+positioned reads and writes, the six file-system calls (`path_*`, `fd_readdir`), stdout/stderr, the clock,
+`poll_oneoff`, `proc_exit` and `random_get` (the page-CID boot salt, L14 unit 3, 989fbb97e). Any further host capability is either a **named import group**
 satisfied by an embedder for its target, with a `.vs` fallback that fails loudly where the group is absent — never
 computation hidden behind a host call — or, where a frame can carry it, an op of the **`vs.host` bridge**.
 Arithmetic, strings, regexes, UTF-8, collections and dispatch are all ValueScript or WAT inside the module.
@@ -124,8 +125,10 @@ A program's network, storage and timer calls are frames on its stdout — `ESC _
 arg …]> ESC \` — and answers and events return on its stdin as JSON lines (`{"t":"ans","r":rid,"v":…}`, `{"t":"http",
 …}`). No import is added and the builder is unchanged, so the same program runs under the stock `wasmtime` CLI, Node,
 a Cloudflare Worker or Durable Object and the browser page. A host announces itself with the WASI environment
-`VS_HOST=<name>` and `VS_HOST_OPS=<family,…>` (`net`, `http`, `fetch`, `kv`, `sql`, `timer`, `do`); with no host
-nothing is served and every request fails loudly (`no host serves op family :fetch`).
+`VS_HOST=<name>` and `VS_HOST_OPS=<family,…>` (the table below); with no host nothing is served and every request
+fails loudly (`no host serves op family :fetch`). Every op a program can name that a host does not serve is a line of
+`.host-unserved`, with its reason; `scripts/check-host-unserved` (tier 1) reads each wrapper's announcement and op table
+and holds the list exact.
 
 **The hosts**, and what language each is in (2026-10-12: "We have a wasmtime host. And we have a node host.
 For node, we can use JS. For wastime, we don't want to pay the rust build/confusion cost." and "we need a JS wrapper for
@@ -133,10 +136,11 @@ the Worker and DO hosts … That's part of the port."):
 
 | host                               | language                                                                                              | where                                                                                             | serves                                                       |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| wasmtime                           | Python over the stock CLI (the published `wasmtime` package where more is needed)                     | `src/term/hosts/wasmtime/vs-term` (`--bridge`), `src/repl/vs-nrepl`                                       | `net`, `fetch`, `timer`                                      |
-| Node                               | JavaScript                                                                                            | `src/term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `toolchain/wasm-threads/mesh.mjs` | `http`, `fetch`, `timer`                                     |
-| browser                            | JavaScript                                                                                            | `src/term/hosts/browser/` (`dom.js` the page bridge)                                                  | the `vs.dom` ops, `fetch`                                    |
-| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `src/hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http`, `fetch`, `timer`, `kv`, `do`, and in an object `sql` |
+| wasmtime                           | Python over the stock CLI (the published `wasmtime` package where more is needed)                     | `src/term/hosts/wasmtime/vs-term` (`--bridge`); `src/repl/vs-nrepl` serves the REPL, no vs.host op            | `net`, `fetch`, `timer`, `random`                            |
+| Node                               | JavaScript                                                                                            | `src/term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `toolchain/wasm-threads/mesh.mjs` | `http`, `fetch`, `timer`, `random`, `ws`                     |
+| browser                            | JavaScript                                                                                            | `src/term/hosts/browser/` (`dom.js` the page bridge)                                                  | the `vs.dom` ops, `opfs`, `idb`, `timer`, `fetch`, `worker`, `random`, `evedom`, and each family a page names a module for (`window.vsHostModules`: `prove`) |
+| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `src/hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http` (with `forward` to an object), `fetch`, `timer`, `kv`, `do`, `binding`, `analytics`, `random`; in an object also `sql`, `idb`, `ws` and `timer alarm` |
+| native                             | C (`vs-aot --host`, the host `vs run` gives a program)                                                | `src/engine/aot/vs-bridge*.h`                                                                         | `proc`, `net`, `fetch`, `timer`, `sql`                       |
 
 No host is written in Rust. A wrapper decides nothing a program means: it supplies the imports, moves bytes and makes
 the platform call an op names; what a request means, how a handler answers it and what a response is are `.vs`

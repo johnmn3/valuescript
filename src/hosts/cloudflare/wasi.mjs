@@ -1,4 +1,4 @@
-// wasi.mjs — the Cloudflare host of the vs.host bridge: the 19 wasi_snapshot_preview1 imports a VSv2 program asks of
+// wasi.mjs — the Cloudflare host of the vs.host bridge: the 22 wasi_snapshot_preview1 imports a VSv2 program asks of
 // a host, and the frame channel (L18 C8/C11; vs/src/vs/host.vs is the program's side).
 //
 // A Worker or Durable Object cannot block a thread (`Atomics.wait` is refused) and compiles no wasm bytes at run
