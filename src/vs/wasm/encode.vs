@@ -614,8 +614,17 @@
           (b! st 0x0b)
           t)
         (and (> (load-opcode h) 0) (st-ks? st))    ;; K1: transpile.vs ks-load-shim, op for op
-        (let [op (load-opcode h)]
-          (ks-ptr! st form 1 labels)
+        ;; THE PORT'S INLINE TEST (P, 2026-12-08; transpile.vs ks-port-flag, emit :mem-load): `block (result T)`, the
+        ;; address into the fn's `__ksp`, the shared enable word (header slot 480) read raw, and `if (result T)` the
+        ;; shim call over `__ksp` `else` the plain load over it (its :offset folded, so none of its own). The address
+        ;; is written inside the block, so its labels gain that block (a `br` in it keeps its depth)
+        (let [op (load-opcode h) t (mem-type op) k (local-index st '__ksp)]
+          (b! st 0x02) (b! st (bt-byte t))
+          (ks-ptr! st form 1 (cu/form-conj labels nil))
+          (b! st 0x21) (uleb! st k)
+          (b! st 0x41) (b! st 0x00) (b! st 0x28) (uleb! st 2) (uleb! st 480)
+          (b! st 0x04) (b! st (bt-byte t))
+          (b! st 0x20) (uleb! st k)
           (cond (= op 0x28) (ks-call! st 'ks_load32)
                 (= op 0x2d) (ks-call! st 'ks_load8)
                 (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
@@ -626,7 +635,11 @@
                 (= op 0x2a) (ks-call! st 'ks_load_f32)
                 (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
                 :else (refuse! (str "K1: load " h)))
-          (mem-type op))
+          (b! st 0x05)
+          (b! st 0x20) (uleb! st k)
+          (b! st op) (uleb! st (mem-align-of form 1 op)) (uleb! st 0)
+          (b! st 0x0b) (b! st 0x0b)
+          t)
         (> (load-opcode h) 0)
         (let [op (load-opcode h)]
           (enc! st (cu/form-nth form 1) :i32 labels)
@@ -1174,6 +1187,17 @@
           (loop [i 2 a a] (if (< i n) (recur (inc i) (klet-collect (cu/form-nth form i) a)) a)))
         (loop [i 1 a acc] (if (< i n) (recur (inc i) (klet-collect (cu/form-nth form i) a)) a))))))
 
+(defn- ks-has-load?
+  "form holds a load (its lists and vectors walked): a K1 fn that does declares `__ksp` after its own locals, as
+   transpile.vs emit :fn declares `$__ksp` once a lowered load registers it (THE PORT'S INLINE TEST, enc-form!)"
+  [form]
+  (if (or (cu/dsl-form? form) (cu/vec-form? form))
+    (let [n (cu/form-count form)]
+      (if (and (cu/dsl-form? form) (> n 0) (> (load-opcode (cu/form-nth form 0)) 0))
+        true
+        (loop [i 0] (if (< i n) (if (ks-has-load? (cu/form-nth form i)) true (recur (inc i))) false))))
+    false))
+
 (defn- klet-dedup "rows, each name once (its first), as transpile.vs emit :fn dedups the collected locals" [rows]
   (let [n (cu/form-count rows)]
     (loop [i 0 names (cu/dsl-list0) a (cu/acc)]
@@ -1236,11 +1260,14 @@
         let? (and (= nb 1) (head? (cu/form-nth defn-form b0) 'wasm/let))
         lf (if let? (cu/form-nth defn-form b0) nil)
         tops (if let? (klet-rows (cu/form-nth lf 1)) (cu/dsl-list0))   ;; the top let's own rows: their sets below
-        lrs (klet-dedup (cu/acc-list (loop [i b0 a (cu/acc)] (if (< i (cu/form-count defn-form)) (recur (inc i) (klet-collect (cu/form-nth defn-form i) a)) a))))
+        fks (and ks? (not (and (map? o) (get o :raw-memory))))
+        lrs0 (klet-dedup (cu/acc-list (loop [i b0 a (cu/acc)] (if (< i (cu/form-count defn-form)) (recur (inc i) (klet-collect (cu/form-nth defn-form i) a)) a))))
+        lrs (if (and fks (loop [i b0] (if (< i (cu/form-count defn-form)) (if (ks-has-load? (cu/form-nth defn-form i)) true (recur (inc i))) false)))
+              (cu/form-conj lrs0 (cu/dsl-list3 '__ksp :i32 0))
+              lrs0)
         nl (cu/form-count lrs)
         lt (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 1)) prs) (cu/form-map (fn [r] (cu/form-nth r 1)) lrs))
         ln (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 0)) prs) (cu/form-map (fn [r] (cu/form-nth r 0)) lrs))
-        fks (and ks? (not (and (map? o) (get o :raw-memory))))
         st (cu/dsl-list* mb (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) lt) ln) fs) fr) ret) tags) tagps) fks) mx)))]
     ;; the local declarations: one (count type) group per run of a type, as wabt writes them
     (let [ng (loop [i 0 g 0 prev nil] (if (< i nl) (let [t (cu/form-nth (cu/form-nth lrs i) 1)] (recur (inc i) (if (= t prev) g (inc g)) t)) g))]
