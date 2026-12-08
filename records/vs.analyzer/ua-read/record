@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-read
 source src/vs/analyzer.vs
-span sha256:955d236877994a19644ea5a39a270ec2e9bc58682f79793f97747a80f0078c62 1337
-module fn fn.wasm sha256:ad9196b197db062daebc2ea95cf6f3a81a6e051926e12ed9b3a66e337319a2d1 5684 kind=1
+span sha256:6a7946995a0f9e7a9af3e585b8d005dfa651c697d37ea2a5bc9623a7c6e89041 1439
+module fn fn.wasm sha256:9a14fc5ec95e9b65b580760ca46229cdb111540ae5ac26d5626e6bec743ce95d 7681 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/form-mentions?"
@@ -14,17 +14,35 @@ leaf fn 7 "vs.analyzer/ua-read"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/make-vector"
 leaf fn 10 "values-equal"
-leaf fn 11 "vs.analyzer/lu-macro?"
-leaf fn 12 "vs.analyzer-scope/sc-lookup"
-leaf fn 13 "syntax-quote"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "vs.analyzer/ua-bad"
-leaf fn 16 "lookup-value"
-leaf fn 17 "reset!"
+leaf fn 11 "vs.analyzer/ua-read-thru?"
+leaf fn 12 "vs.analyzer/lu-macro?"
+leaf fn 13 "vs.analyzer-scope/sc-lookup"
+leaf fn 14 "syntax-quote"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "r1 "
+leaf fn 17 "greater-than"
+leaf fn 18 "clojure.core"
+leaf fn 19 "vs.core"
+leaf fn 20 "cljs.core"
+leaf fn 21 "str"
+leaf fn 22 "refuse "
+leaf fn 23 "vs.analyzer/esc-trace-on"
+leaf fn 24 "lookup-value"
+leaf fn 25 "deref"
+leaf fn 26 "VS_ESC_TRACE"
+leaf fn 27 "System/getenv"
+leaf fn 28 "1"
+leaf fn 29 "reset!"
+leaf fn 30 "VS_ESC_TRACE "
+leaf fn 31 "println"
+leaf fn 32 "vs.analyzer/ua-bad"
+leaf fn 33 "r2"
 inline vs.analyzer/local-head?
 inline vs.analyzer/special-form-name?
+inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-refuse!
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tracked
 layout value collection
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

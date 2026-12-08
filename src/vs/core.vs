@@ -21300,6 +21300,17 @@
 ;; Every other dispatch (a keyword or a var as the dispatch fn, three args or more, a lazy arg seq, a key that is not
 ;; exact) takes the path as it was. MEASURED before (GEOMEAN-LEVERS §4.2 P3, main 9f7d6d5672, native): vfn_acc 71 % of
 ;; multimethod-call, the dispatch fn applied through prog-h-hof-applyv
+;; P-MM (2026-12-07): the block's RESOLVER (program_runtime $mfn_call, THE EXACT DOOR: flag 2). The kernel's call derefs
+;; the state once, applies the dispatch fn to the call's args and takes an exact method itself; this is the rest —
+;; one state st and one dispatch value v to the key of the method (isa?, prefers, :default), or MultiFn's "No method".
+;; The dispatch fn is never applied here, so it runs once a call. MEASURED before (main 8062c6b678, native):
+;; prog-h-mm-dispatch below, the block's wrapper until now, 48.4 % of multimethod-call.
+(defn prog-h-mm-resolve [st v]
+  (let [r (prog-h-mm-best st v)]
+    (if (rt-seqat r 1 0)
+      (rt-seqat r 1 1)
+      (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                               (prog--str--4 "No method in multimethod '" (prog--nth--2 st 5) "' for dispatch value: " (vs-pr-str v)))))))
 (defn prog-h-mm-dispatch [a args]
   (let [st (deref a)
         df (prog--nth--2 st 4)
@@ -21327,7 +21338,7 @@
       (throw (prog-h-throwable "java.lang.ClassCastException"
                                (rt-scat (rt-scat "class " (prog-h-class-name h)) " cannot be cast to class clojure.lang.IRef")))
       (let [a (rt-atom-new (prog-h-mm-state0 (rt-map0) dflt h d nm))]
-        (rt-mfn-new (rt-vfn (fn [args] (prog-h-mm-dispatch a args)) 0) a false nm)))))
+        (rt-mfn-new (fn [st v] (prog-h-mm-resolve st v)) a 2 nm)))))
 ;; get-method — the method the dispatch value would call (isa?, prefers, :default), else nil · prefers — the prefer
 ;; table · prefer-method — x preferred to y ("Preference conflict in multimethod '<n>': <y> is already preferred to <x>"
 ;; when y already is to x; the check runs inside the swap, so the conflict is judged against the table it replaces) ·
