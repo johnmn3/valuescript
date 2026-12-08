@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/>=
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dc611ee3cfe1a47a31b582cc77818047af021fced24074751019f5eba9348cd5 475
+module meta meta.wasm sha256:e25489fd52359de3976a756c99e8e413942c95d4f07386b81daf97a07e44ead4 979 kind=0
+module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:93d93f86e9a461378087ecb36f369e94c60683c12822f0b4cc8e62806d570e26 531 kind=1 arity=66
+leaf meta 0 "cohost.core/>="
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01>="
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01more"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns non-nil if nums are in monotonically non-increasing order,\x0a  otherwise false."
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-eb6afdeb47beb7c0"
+leaf meta 18 "\x02:added"
+leaf meta 19 "1.0"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.shim/Numbers-gte"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

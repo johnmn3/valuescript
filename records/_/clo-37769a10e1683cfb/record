@@ -1,0 +1,8 @@
+vs-record 1
+name clo-37769a10e1683cfb
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-37769a10e1683cfb clo-37769a10e1683cfb.wasm sha256:09099fe312b2f771da403a22a8e14910d39723ff32c6691796b80e80a26f5c88 581 kind=1 cid=clo-37769a10e1683cfb capc=2 argc=0 arity=66
+leaf clo-37769a10e1683cfb 0 "clo-664423ab9b7f9741"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

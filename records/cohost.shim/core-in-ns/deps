@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.adapter/ensure-bare-ns!
+cohost.adapter/refer-all!
+cohost.adapter/set-current-ns!
+cohost.adapter/try-all
+cohost.shim/Namespace-find
+not
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/when-not-core

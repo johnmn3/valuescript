@@ -1,0 +1,8 @@
+vs-record 1
+name clo-cf788ad6970a5cc4
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
+module clo-cf788ad6970a5cc4 clo-cf788ad6970a5cc4.wasm sha256:fc454b659d687e39c2b0e78aa5f28c8e37c331ba78fe2ac1281dbc5518c14290 448 kind=1 cid=clo-cf788ad6970a5cc4 capc=0 argc=1 arity=65
+leaf clo-cf788ad6970a5cc4 0 "java.lang.Math/ceil"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

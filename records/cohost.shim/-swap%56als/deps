@@ -1,0 +1,7 @@
+apply
+cohost.atom/atom-value?
+cohost.atom/swap-vals-atom!
+cohost.shim/swap-vals*
+cons
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

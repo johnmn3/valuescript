@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/eval
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:395850eac7e1951eb4dd0df37d382616dc6f4506165e45fdbf3ded5053c9e88d 203
+module meta meta.wasm sha256:56f2b1ea1f9484732a541ada4620398bb7d794645c821ebfe79271b32bc2d56d 843 kind=0
+module fn fn.wasm sha256:e9a9d97df0f2b8ff7564bdbea3936a28b2e2f4394c21f244a6285a7b58534e18 515 kind=1 arity=65
+leaf meta 0 "cohost.core/eval"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eval"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Evaluates the form data structure (not text!) and returns the result."
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.0"
+leaf meta 15 "\x02:static"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/eval-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+inline cohost.shim/Compiler-eval
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

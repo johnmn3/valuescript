@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/setup-reference
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:caeeea162501b226818caa4995bf34af193b20981954cadb5684498817b96cc5 263
+module meta meta.wasm sha256:5adabc00fa6bd9becddb7c4de2b5346d021c4d0d66320dbb42eb7fec11f326e9 759 kind=0
+module fn fn.wasm sha256:8a736c403310614fa03428a1bbaae94485beeffec8f9622a59e62bfb0b2e79cc 1051 kind=1 arity=66
+leaf meta 0 "cohost.core/setup-reference"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01setup-reference"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01options"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/hash-map"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/hash-map"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/apply"
+leaf fn 7 "\x02:meta"
+leaf fn 8 "get"
+leaf fn 9 "cohost.core/dot$resetMeta"
+leaf fn 10 "lookup-value"
+leaf fn 11 "\x02:validator"
+leaf fn 12 "cohost.core/dot$setValidator"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

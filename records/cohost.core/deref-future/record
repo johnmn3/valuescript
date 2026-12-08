@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/deref-future
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:81a3d4ff875a73865005d90de1992340c43ee0f8583c8dc83c4c852e15bc8818 389
+module meta meta.wasm sha256:30af236f0ce6295a45fbe7cc5731ab125de9e9f4a5691518b5edc987d604822b 787 kind=0
+module fn fn.wasm sha256:f4ab5fe7e6a6da56ec0505d0a87eaf964c752de466efbfe48c271e482ca05f2a 504 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:237b28a016ce56aae4d8614e72b45059a18e39905606978d56d6cbe2ef781599 689 kind=1 arity=67
+leaf meta 0 "cohost.core/deref-future"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref-future"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01fut"
+leaf meta 11 "\x01timeout-ms"
+leaf meta 12 "\x01timeout-val"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$get"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "clo-132a0d9f9dcc98ac"
+leaf fn.1 1 "clo-c24143395f858996"
+leaf fn.1 2 "try-runtime"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

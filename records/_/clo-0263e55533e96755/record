@@ -1,0 +1,42 @@
+vs-record 1
+name clo-0263e55533e96755
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1a5f1f2d577aaa874a8bc001df2ec7c8aefa14021c88bb5c932de4599f851ad 872
+module clo-0263e55533e96755 clo-0263e55533e96755.wasm sha256:dd2a47db4992e278d7c79e3f464bbfe4146c32d5184b46ded26c16abf1e7d9c9 3260 kind=1 cid=clo-0263e55533e96755 capc=1 argc=1 arity=66
+leaf clo-0263e55533e96755 0 "cohost.shim/h-sorted?"
+leaf clo-0263e55533e96755 1 "lookup-value"
+leaf clo-0263e55533e96755 2 "map?"
+leaf clo-0263e55533e96755 3 "\x02:cohost.memory/transient"
+leaf clo-0263e55533e96755 4 "\x02:cohost/kind"
+leaf clo-0263e55533e96755 5 "get"
+leaf clo-0263e55533e96755 6 "identical?"
+leaf clo-0263e55533e96755 7 "\x02:memory/state"
+leaf clo-0263e55533e96755 8 "deref"
+leaf clo-0263e55533e96755 9 "\x02:sealed"
+leaf clo-0263e55533e96755 10 "Transient used after persistent! call"
+leaf clo-0263e55533e96755 11 "\x02:type"
+leaf clo-0263e55533e96755 12 "\x02:cohost.memory/transient-sealed"
+leaf clo-0263e55533e96755 13 "zipmap"
+leaf clo-0263e55533e96755 14 "ex-info"
+leaf clo-0263e55533e96755 15 "throw-error"
+leaf clo-0263e55533e96755 16 "\x02:memory/scope"
+leaf clo-0263e55533e96755 17 "\x02:closed"
+leaf clo-0263e55533e96755 18 "Transient used outside its scope"
+leaf clo-0263e55533e96755 19 "\x02:cohost.memory/transient-scope-closed"
+leaf clo-0263e55533e96755 20 "cohost.memory/hosting"
+leaf clo-0263e55533e96755 21 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-0263e55533e96755 22 "\x02:cohost.memory/no-hosting"
+leaf clo-0263e55533e96755 23 "\x02:op"
+leaf clo-0263e55533e96755 24 "\x02:ops"
+leaf clo-0263e55533e96755 25 "vs.core/rt-kvmap-own"
+leaf clo-0263e55533e96755 26 "\x02:find"
+leaf clo-0263e55533e96755 27 "\x02:root"
+leaf clo-0263e55533e96755 28 "\x02:value?"
+leaf clo-0263e55533e96755 29 "boolean"
+leaf clo-0263e55533e96755 30 "\x02:vector"
+leaf clo-0263e55533e96755 31 "\x02:kind"
+leaf clo-0263e55533e96755 32 "vs.core/num-integer?"
+leaf clo-0263e55533e96755 33 "find"
+leaf clo-0263e55533e96755 34 "cohost.core/dot$getValue"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

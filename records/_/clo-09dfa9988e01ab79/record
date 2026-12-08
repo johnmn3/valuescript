@@ -1,0 +1,32 @@
+vs-record 1
+name clo-09dfa9988e01ab79
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-09dfa9988e01ab79 clo-09dfa9988e01ab79.wasm sha256:496c13ff105e9ac914b63f6752ce82ba96213ad145ec964729bc68a656b5a129 2144 kind=1 cid=clo-09dfa9988e01ab79 capc=1 argc=1 arity=66
+leaf clo-09dfa9988e01ab79 0 "nth"
+leaf clo-09dfa9988e01ab79 1 "number?"
+leaf clo-09dfa9988e01ab79 2 "\x02:cohost.shim/eof"
+leaf clo-09dfa9988e01ab79 3 "\x04\""
+leaf clo-09dfa9988e01ab79 4 "vs.core/num-equals"
+leaf clo-09dfa9988e01ab79 5 "\x04\\"
+leaf clo-09dfa9988e01ab79 6 "\x04("
+leaf clo-09dfa9988e01ab79 7 "\x04["
+leaf clo-09dfa9988e01ab79 8 "\x04{"
+leaf clo-09dfa9988e01ab79 9 "set"
+leaf clo-09dfa9988e01ab79 10 "contains?"
+leaf clo-09dfa9988e01ab79 11 "cohost.shim/h-sb-append!"
+leaf clo-09dfa9988e01ab79 12 "lookup-value"
+leaf clo-09dfa9988e01ab79 13 "\x04)"
+leaf clo-09dfa9988e01ab79 14 "\x04]"
+leaf clo-09dfa9988e01ab79 15 "\x04}"
+leaf clo-09dfa9988e01ab79 16 "java.lang.IllegalArgumentException"
+leaf clo-09dfa9988e01ab79 17 "No matching clause: "
+leaf clo-09dfa9988e01ab79 18 "str"
+leaf clo-09dfa9988e01ab79 19 "vs.core/prog-h-throwable"
+leaf clo-09dfa9988e01ab79 20 "throw-error"
+leaf clo-09dfa9988e01ab79 21 "\x04#"
+leaf clo-09dfa9988e01ab79 22 "\x04_"
+leaf clo-09dfa9988e01ab79 23 "cohost.shim/h-string-builder"
+leaf clo-09dfa9988e01ab79 24 "clo-09dfa9988e01ab79"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

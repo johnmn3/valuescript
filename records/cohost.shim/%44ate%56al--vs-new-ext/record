@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/DateVal--vs-new-ext
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:534d27b9093ffffd77fce186689b48606dc14fa271c6ed170676fbe7d8d38b6a 114
+order 1000000
+module fn fn.wasm sha256:ae3ca6571807d6ab223b2747f29b8716e0503422c48fd32fda61906253e767a4 699 kind=1 arity=67
+leaf fn 0 "cohost.shim/DateVal--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1204288881"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

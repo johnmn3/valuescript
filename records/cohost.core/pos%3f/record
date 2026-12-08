@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/pos?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1afea94195b9d9d313a784e1adf8a5ae898f80db9e631beb5bd140e3e81b1bb3 28
+module value value.wasm sha256:c0bf0fc4209f71ab5dc9827ab894c17ea49efbcf6ee8a3f80577b7f72eb8baba 496 kind=2
+module meta meta.wasm sha256:a3a7e4b191987ced16d7abc9b61ff9e10928be2f44c79201f30c3b2948b0e62d 481 kind=0
+leaf value 0 "cohost.core/pos?"
+leaf value 1 "vs.core/num-pos?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/pos?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

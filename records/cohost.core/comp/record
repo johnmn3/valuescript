@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/comp
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d45e91078c29e63615a4fb08b3b6386785d1982a38e549d5916f368000585d75 28
+module value value.wasm sha256:6c06e639b22822b13907ee119f0ff3957f6c9993eea7c10e53ecce51813315a7 484 kind=2
+module meta meta.wasm sha256:787219a71b6405dee15313f345fa8c7f283c29e7f29214580c931799e37d8bee 481 kind=0
+leaf value 0 "cohost.core/comp"
+leaf value 1 "comp"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/comp"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

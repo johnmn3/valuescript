@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.sql/execute-batch!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
+module meta meta.wasm sha256:84133ab95082938554f8c93753b66eef3a0ecc3251350d629d56836aaf708c51 728 kind=0
+module fn fn.wasm sha256:1cec5f0da41a3d4b7f57adc715ab9165a324e52f68106b0abc1871542a5a0c38 847 kind=1 arity=65
+leaf meta 0 "cohost.sql/execute-batch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01execute-batch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:batch"
+leaf fn 4 "vs.core/rt-win-open"
+leaf fn 5 "vs.core/rt-win-q1"
+leaf fn 6 "vs.core/rt-win-q2"
+leaf fn 7 "assoc"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 10 "clo-abb0911f970e9ce4"
+leaf fn 11 "vec"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c

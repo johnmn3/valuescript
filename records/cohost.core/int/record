@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/int
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e97d47c9a4545090ef762c0c3daeb8678566de2081e8df0a36d7660c8ce34eb3 312
+module meta meta.wasm sha256:249939ebbf6f6fc1ee0af7f98e794d74a72cfa4d8ebd0ea90e128f0f7d5e592b 853 kind=0
+module fn fn.wasm sha256:820088e5247d0442eaa392bca60d715644874acea93a2fb48c8e189fd23aafe3 501 kind=1 arity=65
+leaf meta 0 "cohost.core/int"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Coerce to int"
+leaf meta 13 "\x02:inline"
+leaf meta 14 "clo-c67d46792910cd50"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/RT-intCast"
+leaf fn 1 "lookup-value"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c
