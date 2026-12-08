@@ -5542,6 +5542,15 @@
 ;; ESC: the parity of a small count (a binding vector, a cond). `rem` has no arm in the analyzer's world (the probe pair's
 ;; ARM-CHECK: ARM-UNSERVED rem/2 — every let threw "rem" at compile, X 2 0 753 rem), so it counts down by twos.
 (defn esc-even? [n] (loop [i n] (if (> i 1) (recur (- i 2)) (= i 0))))
+;; THE BOUND IN PLACE (2026-12-08): a range bound that is already a plain local of the frame is read in place, never let
+;; bound to e--vs-dq / e--vs-ua: the int loop's typed copy unboxes a PARAMETER bound once at the frame's entry (THE
+;; PARAMETER EDGE, jit_wasm.vs w5-guard-params) and a let local is no parameter, so `(< x e)` boxed the counter and called
+;; num-lt/2 every step past the small-int cache. MEASURED before (pair 358502397c1a0ff0, wasmtime, n 100,000): museum
+;; c16 atom_counter 95,909 allocations; `(let [e n] (loop [x 0 …] (if (< x e) …)))` 95,906 against 5 for `(< x n)`.
+;; A local read twice is the same value (the walk binds only its counter and the carried cells, and ua-loop refuses a
+;; cell's name), so the answer is unchanged; any other bound is let bound as before.
+(defn esc-bound-local? [x scope]
+  (and (reader-symbol? x) (nil? (reader-symbol-ns x)) (not (nil? (scope-local scope (reader-symbol-name x))))))
 (defn rng-doseq-form [form uname scope ns]
   (if (if (= uname "doseq") (java-lowering? ns) false)
     (let [n (form-count form)
@@ -5554,8 +5563,11 @@
           (if (and (or (= nc 2) (= nc 3))
                    (reader-symbol? h) (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) "range")
                    (ls-core-name? "range" scope ns) (ls-core-name? "doseq" scope ns))
-            (let [e (vs.reader-host/sym "e--vs-dq" nil)
-                  s (vs.reader-host/sym "s--vs-dq" nil)
+            (let [ce (form-nth c (if (= nc 2) 1 2))
+                  ed (esc-bound-local? ce scope)
+                  sd (if (= nc 3) (esc-bound-local? (form-nth c 1) scope) false)
+                  e (if ed ce (vs.reader-host/sym "e--vs-dq" nil))
+                  s (if sd (form-nth c 1) (vs.reader-host/sym "s--vs-dq" nil))
                   x (vs.reader-host/sym "x--vs-dq" nil)
                   bind (make-vector (accumulator-2 (form-nth bv 0) x))
                   ;; one binding: the body as written; more: the doseq of the rest around it
@@ -5572,11 +5584,14 @@
                                                                          body
                                                                          (make-list (accumulator-2 (reader-symbol "recur")
                                                                                                    (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1))))))))]
-              (make-list (accumulator-3 (reader-symbol "let")
-                                        (make-vector (if (= nc 2)
-                                                       (accumulator-2 e (form-nth c 1))
-                                                       (accumulator-4 s (form-nth c 1) e (form-nth c 2))))
-                                        lp)))
+              (let [sb (if (= nc 3) (not sd) false)]   ;; the bindings left to make: s unless in place, then e unless in place
+                (if (if sb false ed)
+                  lp
+                  (make-list (accumulator-3 (reader-symbol "let")
+                                            (make-vector (if sb
+                                                           (if ed (accumulator-2 s (form-nth c 1)) (accumulator-4 s (form-nth c 1) e ce))
+                                                           (accumulator-2 e ce)))
+                                            lp)))))
             nil))
         nil))
     nil))
@@ -5692,6 +5707,10 @@
               ok (cond
                    (nil? h) false
                    (reader-keyword? h) true
+                   ;; a computed head that reads no tracked name: a call of its value, the arguments values like any
+                   ;; call's — the fused reduce's fallback `((deref (var reduce)) + @a)` (2026-12-08: museum c16
+                   ;; atom_vec_conj's `(reduce + @hits)` refused the whole let, `refuse r1 `, its head no symbol)
+                   (form-list? h) (not (ua-mentions? h names))
                    (reader-symbol? h)
                    (if (not (nil? (ua-tracked h names)))
                      false
@@ -5821,7 +5840,9 @@
                   c
                   (if (if (= (ua-hn c) "range") (= (form-count c) 2) false) (form-nth c 1) nil))
         x (ua-sym "x--vs-ua")
-        e (ua-sym "e--vs-ua")
+        cb (if (nil? counted) nil (ua-read counted names scope ns))
+        cd (if (nil? cb) false (if (esc-bound-local? cb scope) (not (ua-mentions? cb names)) false))   ;; THE BOUND IN PLACE
+        e (if cd cb (ua-sym "e--vs-ua"))
         sq (ua-sym "s--vs-ua")]
     (if (nil? counted)
       ;; any other collection: doseq's own CURSOR WALK (macros.vs build-for-loops) — what is walked, an index and a count
@@ -5862,7 +5883,7 @@
                                                                             (ua-block st 2 n names (ua-recur steps mods) true scope ns)))
                                                   (ua-tuple mods))))
                    rest))
-      (ua-rebind (reader-accum-push (reader-accum-push (reader-accum-new) e) (ua-read counted names scope ns)) mods
+      (ua-rebind (if cd (reader-accum-new) (reader-accum-push (reader-accum-push (reader-accum-new) e) cb)) mods
                  (esc-zh-loop (make-list (accumulator-3 (reader-symbol "loop")
                                            (ua-loop-binds (reader-accum-push (reader-accum-push (reader-accum-new) x) 0) mods)
                                            (make-list (accumulator-4 (reader-symbol "if")
@@ -6077,7 +6098,7 @@
 ;;   callee that does not qualify leaves F shared, and the let is analyzed as written. Calls link directly
 ;;   (lu-fresh's note: a with-redefs does not reach a compiled caller), so the copy holds at run time as ZH's NAME__zh does.
 (declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half
-         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars)
+         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets)
 (defn esc-l [acc] (make-list acc))
 (defn esc-sym-is? [x nm] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
 ;; every symbol name in a binding position of x (let / loop / fn params / doseq … vectors, destructuring included), onto acc
@@ -6310,11 +6331,15 @@
 (defn esc-zh-loop [lp mods scope ns]
   (if (if (zh-on?) (if (> (js-length mods) 0) (not (esc-zh-shadowed? scope)) false) false)
     (let [h0 (deref zh-helpers) c0 (deref zh-caps-emitted) n0 (deref zh-n) v0 (deref zh-site-vars)
+          _ (reset! zh-hoist-lets (reader-accum-new))
           z (zh-loop-site lp (make-vector (loop [i 0 a (reader-accum-new)]
                                             (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (js-nth mods i))) a)))
-                          ns)]
+                          ns)
+          hl (deref zh-hoist-lets)
+          _ (reset! zh-hoist-lets nil)]
       (if (if (nil? z) false (= (if (nil? h0) 0 (form-count h0)) (let [h1 (deref zh-helpers)] (if (nil? h1) 0 (form-count h1)))))
-        (do (esc-trace! "zh loop: owned accumulator in place") z)
+        (do (esc-trace! "zh loop: owned accumulator in place")
+            (if (> (js-length hl) 0) (make-list (accumulator-3 (reader-symbol "let") (make-vector hl) z)) z))
         (do (esc-trace! (if (nil? z) "zh loop: not linear, as written" "zh loop: needs a helper, as written"))
             (if (esc-trace?) (esc-trace! (str "zh loop handed " (pr-str lp))) nil)
             (reset! zh-helpers h0) (reset! zh-caps-emitted c0) (reset! zh-n n0) (reset! zh-site-vars v0) lp)))
@@ -12154,8 +12179,14 @@
         (vs.analyzer-scope/nsc-core-referred? ns (reader-symbol-name x)))
       false)
     (not (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x)))))
+;; ESC's hoist (G3, 2026-12-08): ESC hands its rewritten loop to zh-loop-site after the root's helper splice has run, so a
+;; def there cannot be added (esc-zh-loop drops such a site, "needs a helper"). Under ESC, zh-hoist-lets holds the
+;; builders as [local form …] and esc-zh-loop binds them in a let around the loop: the same call evaluated once, just
+;; before the loop instead of at load, so no var guard is needed. MEASURED before (museum c16 atom_map_accum, ESC pair
+;; 358502397c1a0ff0): `(update acc k (fnil + 0) i)` refused the in-place loop, `zh loop: needs a helper, as written`
+(def zh-hoist-lets (atom nil))
 (defn zh-hoist [f locals ns]
-  (let [top (deref zh-top)]
+  (let [top (if (nil? (deref zh-hoist-lets)) (deref zh-top) "esc")]
     (if (if (nil? top) false (form-list? f))
       (if (if (> (form-count f) 1)
             (let [h (form-nth f 0)]
@@ -12166,6 +12197,12 @@
                     (f1-core-head? h "juxt" locals ns) (f1-core-head? h "every-pred" locals ns) (f1-core-head? h "some-fn" locals ns))))
             false)
         (if (loop [i 1] (if (< i (form-count f)) (if (zh-const-arg? (form-nth f i) locals ns) (recur (+ i 1)) false) true))
+          (if (not (nil? (deref zh-hoist-lets)))
+            (let [k (+ (deref zh-n) 1)
+                  _ (reset! zh-n k)
+                  hs (vs.reader-host/sym (str "zh__h" k) nil)]
+              (reset! zh-hoist-lets (reader-accum-push (reader-accum-push (deref zh-hoist-lets) hs) f))
+              hs)
           (let [k (+ (deref zh-n) 1)
                 _ (reset! zh-n k)
                 hs (vs.reader-host/sym (str top "__zh-f" k) nil)]
@@ -12177,10 +12214,24 @@
                   (recur (+ i 1)))
                 nil))
             (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil) hs f)))
-            hs)
+            hs))
           f)
         f)
       f)))
+;; P9's run-time seed test: a vector (its transient a fresh builder over its items), or — ESC G3, 2026-12-08 — a map that
+;; is no record and carries no metadata: its transient writes only nodes it owns and copies the rest, "the collection it
+;; came from is never touched" (core.vs prog--transient--1), and persistent! answers a plain map, as (assoc m …) of such
+;; a map does. A record (persistent! would answer a plain map) or a map with metadata (persistent! drops it) runs the
+;; loop as written. MEASURED before (museum c16 atom_map_accum, ESC pair 358502397c1a0ff0): 1,300,000 allocations for
+;; 50,000 updates of the carried map, the in-place loop never entered
+(defn zh-seed-test [init]
+  (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-2 (zh-sym "vector?") init))
+                       true
+                       (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-2 (zh-sym "map?") init))
+                                            (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-2 (zh-sym "record?") init))
+                                                                 false
+                                                                 (zh-l (accumulator-2 (zh-sym "nil?") (zh-l (accumulator-2 (zh-sym "meta") init))))))
+                                            false)))))
 ;; the in-place twin of x's update at its one-update arity, nil when x is no such call
 (defn zh-mut-of [x locals ns]
   (let [n (form-count x)]
@@ -12517,7 +12568,7 @@
                   ;; the loop as written
                   (if (zh-empty-lit? init)
                     fast2
-                    (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-2 (zh-sym "vector?") init)) fast2 f))))))
+                    (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-seed-test init) fast2 f))))))
             nil)))
       nil)))
 (declare zh-walk)
