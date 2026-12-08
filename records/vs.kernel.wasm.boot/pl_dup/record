@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/pl_dup
 source src/vs/kernel/wasm/boot.vs
 span sha256:304410b9c01bee67a1e7348adc3ab903333703a5b3ff9a368c8d40f387ea1569 2591
-module kbody k1.body sha256:364ed5dd58ce29a6a97b2a3c848bb6d53adec7697ddea6eb5fbc5b789177b57e 404 mode=k1
+module kbody k1.body sha256:1e85fd7ce5267005c06014ddcc234790cccd9ad2ec51e69a0087193eeae20656 404 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

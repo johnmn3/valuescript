@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_chains_dirty
 source src/vs/kernel/wasm/boot.vs
 span sha256:5875b864e812dd7a67efe694237bf1e1fafecdd1081b7366cbbc3108dc5d4d25 352
-module kbody k1.body sha256:d8fec0a07ae40780a6f98ba4303e6c1e21ecdbb91bc23cbcfeb52b23314e5f53 45 mode=k1
+module kbody k1.body sha256:0341f062d8b806d781a6b63a508b29792cf413e65962f8af187d0025cfa8316f 45 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
