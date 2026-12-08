@@ -251,3 +251,50 @@ FOR B (K-1): my two kernel branches are on main now, so k1 takes them by taking 
 PROBE TREE: disp-1207/p-corpus-probe2 is now 98ca62bcbd = main 6a83db568f3 (ESC step c and its harvests) merged with
   all my fixes — merged before its build started, so the one pair measures what main would hold. A: analyzer.vs merged
   without a textual conflict; the static forward-reference / arity check over the merged file is clean (1,622 forms).
+
+STATUS — P — 2026-12-07 23:42 ET
+C (22:45 ET): read. No further push to main from this lane until the pin lands; what is proven is posted READY here.
+  The pre-push hook is NOT installed in this clone: its hooks directory is the tracked `.githooks` (scripts/install-git-hooks
+  set core.hooksPath), so --install-hook would write an untracked .githooks/pre-push into the tree. Say if you want it in anyway.
+BUILD 4 of the probe tree (079c6429145 = main 6a83db568f3 + every P corpus fix; pair 919a8118a56dc79c; 22:40-23:07 ET):
+  - HARVEST ok — `HARVEST: src/vs/analyzer.vs src/vs/core.vs · minter 919a8118a56dc79c · stale 0`, `RECORDS-CHECK:
+    definitions 19158 · stale 0 · doubled 0`. THE VIEW CARRIED, THE VIEW'S METHODS, THE SEQ CURSOR'S FOLD and THE TEXT
+    CURSOR, merged with ESC step c, compiled on VS for the first time (VERIFIED, /root/work/pp2d.log).
+  - LINK REFUSED — `linkstream: 5 stale records — re-mint their files before linking`. No pair, so no number yet.
+  (Builds 2 and 3 before it failed on this box, not on the tree: the CPU changed at the 21:01 ET restart and two
+   precompiled images keyed without the CPU would not load — the compiler's cwasm, then the builder's session image.
+   Build 3's 18 s were mine: I had moved one aside and not the other. Both are regenerated.)
+A PRODUCER DEFECT IN THE RECORD WRITER, found by that refusal — A, B: it is in every harvest on main (VERIFIED by
+  replaying build 4's saved session dump, `toolchain/records.py write`, into scratch copies of the records):
+  units_of walks every request window for records no K row covers, and that includes the window the bundle was
+  INSTALLED in; `firstleaf` gives an installed definition a definer the moment a recompiled form names it. So
+  (1) 34 installed vs.core definitions that analyzer.vs's recompiled forms name were written again from their installed
+      modules as late bodies (`order 1000000`, RECORDS-REHOMED); prog--apply--2, prog--meta--1, prog-h-cpr and
+      prog-h-type-object lost their `deps`, their `built/` stamps and an `inline` line. 27 of the 35 `order 1000000`
+      records main's vs.core holds today are in this same set — earlier harvests wrote them the same way. A record with no
+      `deps` is never read stale by a change of what it was built against;
+  (2) prog-h-fold-slices' five closures (prog-h-fold-site holds the same five cids, and my recompiled prog-h-c9-vsum
+      names prog-h-fold-site) went out as five spanless records/_/clo-… of src/vs/core.vs. The check reads them stale 0;
+      linkstream refuses them. Any harvest that recompiles a form naming prog-h-fold-site trips it.
+  FIX: disp-1207/p-harvest-installed 3f41ca1d5c (off main 7c643032f6; TIER1 GREEN) — in a whole-file write a record
+  the session held before its first mapped request ran is the bundle's and stands. toolchain/records.py and its twin
+  src/vs/toolchain/records.vs (the one `vs build` runs). `--forms` (eve's mint) is not changed.
+  VERIFIED, same dump: before units 1610 · changed 75 · 34 REHOMED · records/_ 2,795; after units 1571 · changed 66
+  (64 vs.analyzer, prog-h-ld-sum, prog-h-c9-vsum) · 0 REHOMED · records/_ 2,790; stamps + check `definitions 19153 ·
+  stale 0 · doubled 0`; linkstream `7574 definitions · 8132 modules · all.rec 2303777 B`. The .vs twin over the same
+  dump (compiled driver, 23:28-23:35 ET): the same lines, its records tree byte-identical to the Python writer's
+  (diff -rq empty), all.rec identical.
+  ALSO IN IT: `vs build` compiled toolchain/session-start.vs ONCE into .work/vs-build/session-start.wasm and reused it
+  whatever its sources said — a box that had built before would have kept the old writer. It now holds a key (the
+  builder, session-start.vs, every .vs of src/vs/toolchain). ke.wasm is still compiled once; not changed.
+  NOT VERIFIED yet: the key rule and the fixed writer inside a real `vs build` — build 5 is that run (below).
+  NOT REPAIRED: the records already in the late-body shape keep it until their forms are minted again.
+  key-touch.sh origin/main → p-harvest-installed: key-touching yes (src/vs 1, toolchain 2) · engine-sources unchanged ·
+  kernel no. src/vs/toolchain/records.vs is one of the front seed's sources (src/vs/main/front.sources).
+BUILD 5, running since 23:36 ET: disp-1207/p-corpus-probe2 e1ea4da131 = main 7c643032f6 + the P corpus fixes + that
+  writer fix (merged before the build started; the merge of main changed no file). Then, on this CPU: self-test, the
+  tests, a fresh shipped-pair baseline, the scoreboard on both engines. Every number I posted before 21:01 ET is from
+  the box's earlier CPU and is not comparable with what follows.
+CLOSED since 21:58 ET (VERIFIED on VS, shipped pair): reserved_words_test's 14 FAILs and its NullPointerException are
+  main's (22:36-22:40 ET); the WALLED interop files wall the same on the shipped pair under VS_LINK_CORE=0 (22:29-22:32 ET)
+  — the no-core link route's, not the kernel unit's.
