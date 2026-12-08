@@ -8,24 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of disp-1207/c-first-run 37c72618be6 (key 8e958f2e8ecf252f), CROSS-BUILT ON LINUX — no Mac
- * and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by build.c's cross mode, the 36
- * modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C, compiled by clang.wasm
- * AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed) against the macOS headers
- * and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). 2026-12-08 12:57-2:28 AM ET; every
- * module.so and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed. johnmn3/valuescript
- * r8-artifacts/engine-native 2a0b67d80f5, on top of the linux-x86_64 pack 446b5557335. No .zst: the .gz is two parts,
- * its joined digest re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "2a0b67d80f50653199c1801cf0f90411cdc16a06"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/2a0b67d80f50653199c1801cf0f90411cdc16a06"
+/* darwin-aarch64: the pack of disp-1207/c-first-run 8568cab1a4f (key 9508d0276d9def15), the same commit as linux-x86_64's,
+ * CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by
+ * build.c's cross mode, the 37 modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C,
+ * compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed)
+ * against the macOS headers and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). Every module.so
+ * and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed.
+ * johnmn3/valuescript r8-artifacts/engine-native 86ae1d7acca. No .zst: the .gz is two parts, its joined digest re-read
+ * from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "86ae1d7acca5438955003ea703a6043b4b6ca406"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/86ae1d7acca5438955003ea703a6043b4b6ca406"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "c5b0c20588ae810d7d760f0efcf2ef02138e6a8f38fea7019fac5d06fe87f8d7"
+#define ENGINE_PREBUILT_GZ_SHA256 "c235eeebd0f2c6fb71404d0af03c6e933fd329c5e58712acb0d6052e20fcbe3a"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "96b8fbb6e63447526a7641e597b6aabf98805903074e7f31a38f024ddc0908a3" /* raw tar 723,005,440 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "8e958f2e8ecf252f"
+#define ENGINE_PREBUILT_SHA256 "418f0f0a1e2cd17c3b353ba8099c71aa8fe523c9b1345338b70ded72a7483f12" /* raw tar 724,500,480 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "9508d0276d9def15"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -60,21 +60,22 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-first-run 37c72618be6 (main 31878a6aff5 merged; key 8e958f2e8ecf252f): out/
- * rebuilt from that commit by build.c, the modules and tier-up objects from its 29d19f6186 build (same toolchain id and
- * pack-object keys), packed by pack.sh on the lane box 2026-12-08 1:01 AM ET. Fresh-install check: fib 25 by -e tiers up
- * from the pack's objects in 15.7 s and runs native at 34 ms. johnmn3/valuescript r8-artifacts/engine-native
- * 446b5557335. No .zst: the .gz is three parts, its joined digest re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "446b5557335a757710504e8596f5e47670c207c4"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/446b5557335a757710504e8596f5e47670c207c4"
+/* linux-x86_64: the pack of disp-1207/c-first-run 8568cab1a4f (main b3b9679b731 + Agent A's a-env-release ed14aa5507a + the
+ * front seed re-minted from its sources; key 9508d0276d9def15), built by build-and-pack.sh on the lane box 2026-12-08
+ * 4:55-5:19 AM ET (1442 s); 37 modules, the REPL snapshot's now harvested. Fresh-install check: THE PREPARE once on the
+ * first -e (25.4 s, no module compiled), then -e 17-22 ms and REPL 30-36 ms; fib 25 by -e tiers up from the pack's objects
+ * and runs native at 26 ms. GAPS: inspect not packed. johnmn3/valuescript r8-artifacts/engine-native 92a293c67fd. No .zst:
+ * the .gz is three parts, its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "92a293c67fd28fb5c871ae0aeba7449c4b657408"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/92a293c67fd28fb5c871ae0aeba7449c4b657408"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "8f0d39e5f8c67552a9a7885b66b939bb83966bb4dfc561c7570304f6903d18b9"
+#define ENGINE_PREBUILT_GZ_SHA256 "d8385495a746f4e0d2d792da6c5b2124afe5798cf82e35edd9aa105d07a657b9"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "72cc1acf5a875f21bd18ff42eee41372e6890b61021244d20d78544bab26a73d" /* raw tar 840,693,760 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "8e958f2e8ecf252f"
+#define ENGINE_PREBUILT_SHA256 "f788377a77068fc7ddeec4f2aeaf14711ba7f7cd4bf94b1a66fcae049c407b5f" /* raw tar 843,315,200 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "9508d0276d9def15"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""

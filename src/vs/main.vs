@@ -92,7 +92,11 @@
    "VS_RUN_CACHE" "VS_MESH_RUN_CACHE" "VS_INSPECT_BROKER" "VS_SOURCEMAP_CONTENT" "WASMTIME_C_API"
    ;; a page build's source map (build.vs attach-sourcemap, docs/sourcemap.md §"A page build in DevTools"). MEASURED
    ;; absent before (2026-12-05): VS_SOURCEMAP_EMBED=1 VS_SOURCEMAP_HYDRATE=1 `vs compile` attached the plain map
-   "VS_SOURCEMAP_EMBED" "VS_SOURCEMAP_HYDRATE" "VS_SOURCEMAP_HYDRATE_WINDOW" "VS_SOURCEMAP_RECORDS"])
+   "VS_SOURCEMAP_EMBED" "VS_SOURCEMAP_HYDRATE" "VS_SOURCEMAP_HYDRATE_WINDOW" "VS_SOURCEMAP_RECORDS"
+   ;; THE RECORDS RELEASE (vs.main.run release-store, hydrate-run): the store's place and the pull's opt-out, which bin/vs's
+   ;; bash honoured until the verbs moved here (2026-12-08). Read from the context, so unread until listed: MEASURED absent
+   ;; (2026-12-08, read from front.vs:25) — VS_RELEASE_STORE and VS_RELEASE_PULL=0 were silently ignored
+   "VS_RELEASE_STORE" "VS_RELEASE_PULL"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -618,6 +622,11 @@
       ;; no mesh verb (operator 2026-11-27, 2026-11-30 "fix it"): every run is multi-threaded
       (= verb "mesh") (die "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)")
       (= verb "dist") {:do :dist :verb "dist" :args args}
+      ;; the records release (vs.main.run release-run, hydrate-run): bin/vs's bash until 2026-12-08
+      (= verb "release") {:do :release :verb "release" :args args}
+      (= verb "hydrate") {:do :hydrate :verb "hydrate"}
+      ;; `vs upgrade` is the launcher's (vs.c upgrade): it replaces the engine this front runs on
+      (= verb "upgrade") (die "`vs upgrade` runs through bin/vs (the launcher replaces the engine; this front cannot)")
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
