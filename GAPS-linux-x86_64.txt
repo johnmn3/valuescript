@@ -1,1 +1,21 @@
 GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/7cb9fbbff465f37af8dadaeb9ce35f46efacdfa824ffab151c09d7a1a70b22ea/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/45e8e20127aec58e59affeb0b368cb3df0ccda5b693077f121d2dee1a33c770e/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/c591f16ea807a6228e43d8abb854af6c31f3728406c368d16eab13ae20266160/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/3ce81bd809090a6a0a32080ef0af4dadeae96f1bc746753bb861b4aa88698bbc/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/382a90437f45251c31f21c382052f7dcdf5b3c46a8b016b65cafd3ba0cbeeb0c/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/465542cbb1d5570b639f34aa9d701fa45145f7d85a0cd0d84a0c05f709754edb/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/ee93d6e364fd6de01e35a05cb6d8ffe0d5a54e03e8150f897ede13eea45c5495/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/cdc7a7fb0e5cab65c57f278e369cbed5368dd64e246971e9745ee9bd65e734ef/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/f5ed50bff6851d38dbd8b9aef256042d90217533f42182fe7601530887820cb5/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/9962f269a79409c308a77df58eac2a2a4f3d71d4cb9730ef0e087ee3f7803303/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/7c54d272336d92004d38d256722b2f2175242bf0315f38357b99b6b77bcd72f4/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/c5f5b18eee04368c43d18010a3f1d9b1826a19340066dda238c57a6282d2a924/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/0df9d2db4cb01f57e7222d7be31b2b40c982629e45a09719abc8c2866744ea7c/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/d22f46e7d240a939d588d825d7e02c1a50437c4a2ae7d50b7f3ecb44c5ccd8d1/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/dc990dfc2aa77be1ce0240c56413f2ab07efb33f4e02da26c9f6379c87ebbc8d/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/00b2af1ddf073bdb38641af002c1fd9e3f3bd2b296b3b5e921f02fe3de36fe4b/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/82acfb4f2bfeb592d7d54001d9d7956a4f2fc1514d0ee37965da81582b3c4512/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/d9427641fa7d6a9bddf3d89fc1f919ec3b4cc05cd68fd0e6be4df6bf46444613/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/f45009e3588257694f2b0aaaed1eba316f04cf7b33f2b678208d396664b3a884/out.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-2044/vs/compile/2a25524074faedf29f9bf641803306cee1df29ec952975098222fb5a38ebc794/out.wasm
