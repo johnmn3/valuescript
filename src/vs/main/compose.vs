@@ -463,6 +463,12 @@
          (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
          (not (under "vendor/eve/"))
          (or (not (under "vendor/cohost/")) (under "vendor/cohost/resources/")) (not (under "vendor/cohost-core/"))
+         ;; the language's own tree (<vsroot>/src: THE JAVA PRELUDE's files, vs.main.java/java-libs, and the compiler's)
+         ;; is off it: the prelude is composed in front of a program's libraries, cohost's family among them, so a prelude
+         ;; file that referred cohost.core called it before its forms ran. MEASURED before (K6, usermanager's compile on
+         ;; the cohost-in dev image, 2026-12-08): java.io.CharArrayReader's register-class! threw `cohost.core/assoc`
+         ;; (E 5 2234). The front (src/vs/main, src/vs/toolchain: K6 Stage 2) keeps its reading.
+         (or (not (under "src/")) (under "src/vs/main/") (under "src/vs/toolchain/"))
          (not (contains? (served-closure ctx) f)))))
 
 (defn core-surface-text
