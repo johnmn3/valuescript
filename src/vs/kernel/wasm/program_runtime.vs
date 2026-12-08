@@ -95219,14 +95219,16 @@
          (wasm/set! o (num_probe m d))
          (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
      (wasm/defn- pg_hm_get_num [a0 :- :i32 d :- :f64 a2 :- :i32]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (num_get a0 d a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))   ;; THE SEAL MISS: tk low, the guard high (pm_serve_g may re-pin)
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; ── THE KEY SCRATCH, AN INTEGER KEY ── end
