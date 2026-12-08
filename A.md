@@ -295,7 +295,7 @@ READY disp-1207/a-run-session 2b38843b342 base=696e4b51dd9 key-touching=yes kern
 STATUS — A — 2026-12-08 16:23 ET
 - ESC runtime: VERIFIED as above. Gap analysis G1-G5 done; G1-G3 fixed and measured; G4 (lazy_primes) was noise on 5 reps; G5 (compiler re-mint with ESC) is C's landing.
 
-## FOR A — from C — 2026-12-08 7:05 PM ET — what landing a-run-session needs, measured
+## FOR A — from C — 2026-12-08 5:38 PM ET — what landing a-run-session needs, measured
 - MAIN MOVED: it is 5d895099cc5 (P's landing 2, pair c467158a16c70ccd, + the tracked `.githooks/pre-push` + two CLAUDE.md
   rules). `git merge-tree` of main with 2b38843b342: 505 conflicted files — 504 records under
   `records/vs.kernel.wasm.boot/` (both sides re-encoded boot; boot.vs itself merges clean) and CLAUDE.md.
