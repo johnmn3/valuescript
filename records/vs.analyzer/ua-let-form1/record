@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-let-form1
 source src/vs/analyzer.vs
-span sha256:ca830fd98e12c95e08df91a9f251c1241a9291e6cc51b60cc96ac322e428e091 3902
-module fn fn.wasm sha256:8b55cc145694e28c73b20b9cdb28dab697511473bfd397e1a37ea348a9aa7ed1 21776 kind=1
+span sha256:6ab53c97a4995634532d1f2cd32537a06d847655a96a4a76478998a9f52a205b 4008
+module fn fn.wasm sha256:c6370664d7fe9f8af147eb182a8f406d4a96c7834964575dbf5a22e83614f960 21821 kind=1
 leaf fn 0 "let"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/java-lowering?"
@@ -46,19 +46,20 @@ leaf fn 39 "vreset!"
 leaf fn 40 "loop"
 leaf fn 41 "vs.analyzer/ua-bad"
 leaf fn 42 "vs.analyzer/ua-vols"
-leaf fn 43 "vs.analyzer/form-mentions?"
-leaf fn 44 "refuse "
-leaf fn 45 "r13"
-leaf fn 46 "r14"
-leaf fn 47 "vs.analyzer/make-vector"
-leaf fn 48 "vs.analyzer/ua-exit"
-leaf fn 49 "vs.analyzer/ua-block"
-leaf fn 50 "let refused, names "
-leaf fn 51 ", last "
-leaf fn 52 "let rewritten, names "
-leaf fn 53 "vs.analyzer/reader-symbol"
-leaf fn 54 "vs.analyzer/accumulator-3"
-leaf fn 55 "vs.analyzer/make-list"
+leaf fn 43 "vs.analyzer/esc-unh8"
+leaf fn 44 "vs.analyzer/form-mentions?"
+leaf fn 45 "refuse "
+leaf fn 46 "r13"
+leaf fn 47 "r14"
+leaf fn 48 "vs.analyzer/make-vector"
+leaf fn 49 "vs.analyzer/ua-exit"
+leaf fn 50 "vs.analyzer/ua-block"
+leaf fn 51 "let refused, names "
+leaf fn 52 ", last "
+leaf fn 53 "let rewritten, names "
+leaf fn 54 "vs.analyzer/reader-symbol"
+leaf fn 55 "vs.analyzer/accumulator-3"
+leaf fn 56 "vs.analyzer/make-list"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?

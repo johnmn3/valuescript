@@ -22,6 +22,7 @@ vs.analyzer/special-form-name?
 vs.analyzer/ua-deref-of
 vs.analyzer/ua-hn
 vs.analyzer/ua-mentions?
+vs.analyzer/ua-read-thru?
 vs.analyzer/ua-refuse!
 vs.analyzer/ua-sym
 vs.analyzer/ua-tracked

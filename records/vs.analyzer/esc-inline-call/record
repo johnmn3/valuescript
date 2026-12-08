@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/esc-inline-call
 source src/vs/analyzer.vs
-span sha256:0535b5eee3a32d6ba138fff5191b4d10e3551912c28e2642a55e088564a2ca06 3166
-module fn fn.wasm sha256:693e1c321f41c4db50f199e555e948fd089e90c3ee2df53ab4f5f605e2c29434 11103 kind=1
+span sha256:9f4d68940b360b8fc00e9abb61be8cb7eb5d0503a3fae08a8fab996e99736677 3632
+module fn fn.wasm sha256:b86e7d12c3a9cf2b1bee9ff0e1158488757004ad5d68c70e80aea5e78698d318 11828 kind=1
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -48,10 +48,10 @@ leaf fn 41 "&"
 leaf fn 42 "vs.analyzer/reader-accum-push"
 leaf fn 43 "vs.analyzer/esc-syms-in"
 leaf fn 44 "identity"
-leaf fn 45 "vs.analyzer/esc-subst"
-leaf fn 46 "vs.analyzer/esc-n"
-leaf fn 47 "--vs-esc"
-leaf fn 48 "vs.reader-host/sym"
+leaf fn 45 "vs.analyzer/esc-n"
+leaf fn 46 "--vs-esc"
+leaf fn 47 "vs.reader-host/sym"
+leaf fn 48 "vs.analyzer/esc-subst"
 leaf fn 49 "let"
 leaf fn 50 "vs.analyzer/reader-symbol"
 leaf fn 51 "vs.analyzer/make-vector"
