@@ -1180,6 +1180,199 @@
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
                    "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
 
+
+(defn- split-tab "the tab-separated fields of l" [l]
+  (let [n (count l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (subs l p n)) (recur (inc i) (conj out (subs l p i))))))))
+
+;; ── THE BY-FORM LAND, in the language (was toolchain/byform-land + speed-gate + land-prime, bash under wasmtime) ──────
+;; The same steps over the linked work dir, every module on the native launcher: the nine landed files into <work>/land —
+;; the builder (byform.*), its manifest (manifest.vs `byform` over the source tree at the source commit), the core
+;; derived by core-modules + the builder's own `core drop` (its walk's E receipt: no coarse fallback), both seals
+;; verified — then THE SPEED GATE (the fixed probe compiled by the new pair and by the tree's, fastest of 3 over the same
+;; 162,000,000 bytes, STOP past the measured tolerance), then the prime (each landed module's native build). Under the
+;; land row's two-times stop; a tool's compile and a module's first native build outside the price, as in the link.
+;; MEASURED 2026-12-07 9:52 PM ET: the bash land died `FATAL compile manifest.vs` (`vs: wasmtime absent`) on a box with
+;; no wasmtime — the step every landing runs could not run where the rest of the build does.
+
+(def land-tolerance 1.036)   ;; toolchain/speed-gate TOLERANCE (receipt: speed-gate-54mb-calibration-2026-11-27)
+(def land-spread 1.085)      ;; toolchain/speed-gate SPREAD
+(def land-bytes 162000000)   ;; toolchain/speed-gate BYTES
+(def land-known "d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2")
+(def land-line "vs speed probe: the same 1,000,000 bytes on every landing\n")
+
+(defn- fx2 [x] (mp/py-fixed x 2))
+
+(defn byform-land!
+  "THE BY-FORM LAND over <work> (byform-link's: byform.{wasm,symtab,names}, template.wasm + template.built) and the
+   stream the link read, for <src> (the source commit) -> [rc its log]; the nine files in <work>/land"
+  [tree root aot work stream src]
+  (let [logs (str work "/logs") tools (str work "/tools") land (str work "/land") core (str land "/core")
+        out (mp/buf) say! (fn [s] (mp/buf-add! out (str s " (" (et-clock (System/currentTimeMillis)) ")\n")))
+        [lim price] (leg-limit-ms tree "land")
+        began (System/currentTimeMillis) dl (atom (+ began lim)) built (atom #{})
+        outside! (fn [f] (let [nb (System/currentTimeMillis) v (f)] (swap! dl + (- (System/currentTimeMillis) nb)) v))
+        fail (fn [s] (throw (ex-info s {:land true})))
+        tool (fn [t] (or (outside! (fn [] (tool! tree tools logs t (str "toolchain/" t ".vs"))))
+                         (fail (str "compile " t ".vs (logs/compile-" t ".log)"))))
+        native! (fn [m] (when (not (contains? @built m))
+                          (outside! (fn [] (host/proc-run [aot "--build" m] {:in :null :out :capture :err :capture})))
+                          (swap! built conj m)))
+        ;; a module run with <dir> preopened as `/` (cwd dir), stdout and stderr captured, under the deadline
+        run (fn [dir m args] (native! m)
+              (let [r (run-by! (-> [aot "--host" "--dir" (str dir "::/") m] (into args)) {:cwd dir :in :null :out :capture :err :capture} @dl)]
+                (when (:stopped r) (fail "STOP"))
+                r))
+        need (fn [r tag what] (let [t (str (:out r) (:err r))]
+                                (if (and (= 0 (:exit r)) (contains-text? t tag)) t (fail (str what " (rc " (:exit r) "): " (last-line t))))))
+        tagged (fn [t tag] (first (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
+        sha (fn [p] (sha-file p))
+        seal! (fn [m]
+                (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                      r (run d m ["symtab" "-"])]
+                  (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
+                  (file/write-file (str stem ".img") (str (:out r)))
+                  (tagged (need (run "/" (tool "symtab") ["seal" m (str stem ".img") (sha m)]) "SYMTAB-SEAL: " (str "seal " m)) "SYMTAB-SEAL: ")))
+        verify! (fn [m sc]
+                  (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                        r (run d m ["symtab" "-"])]
+                    (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
+                    (file/write-file (str stem ".vimg") (str (:out r)))
+                    (tagged (need (run "/" (tool "symtab") ["verify" m sc (str stem ".vimg") (sha m)]) "SYMTAB-VERIFY" (str (basename m) " sidecar")) "SYMTAB-VERIFY")))
+        corpus (map (fn [c] (str "vs/src/vs/" c ".vs")) corpus-order)
+        git-show (fn [rev path] (host/proc-run ["git" "-C" tree "show" (str rev ":" path)] {:in :null :out :capture :err :capture}))]
+    (mkdirs! logs) (mkdirs! tools)
+    (try
+      (do
+        (mp/delete! (str tools "/manifest.wasm"))   ;; the tree's manifest.vs carries the byform verb: compiled fresh
+        (doseq [t ["manifest" "symtab" "core-modules"]] (tool t))
+        (when (not (> (mp/file-size (str stream "/all.rec")) 0)) (fail (str "no linked stream at " stream " (all.rec)")))
+        (delete-tree! land) (mkdirs! core)
+        (doseq [x ["wasm" "symtab" "names"]]
+          (when (not (> (mp/file-size (str work "/byform." x)) 0)) (fail (str "no byform." x)))
+          (file/write-file (str land "/valuescript." x) (file/read-file (str work "/byform." x))))
+        (say! (str "land: the by-form artifact as valuescript.* (" (mp/file-size (str land "/valuescript.wasm")) " B, sha "
+                   (subs (sha (str land "/valuescript.wasm")) 0 16) ")"))
+        ;; the replaced manifest: the committed builder manifest this landing supersedes
+        (let [g (git-show "HEAD" "src/vs/kernel/wasm/valuescript.manifest.json")]
+          (when (not= 0 (:exit g)) (fail "no committed manifest"))
+          (file/write-file (str land "/replaced.manifest.json") (:out g)))
+        ;; the source tree at the source commit, with member digests
+        (let [st (str land "/source-tree")]
+          (doseq [f corpus]
+            (let [g (git-show src (subs f 3)) p (str st "/" f)]
+              (when (= 0 (:exit g))
+                (mkdirs! (subs p 0 (.lastIndexOf p "/")))
+                (file/write-file p (:out g))
+                (let [r (run "/" (tool "manifest") ["members" p (str p ".members")])]
+                  (when (or (not= 0 (:exit r)) (not (exists? (str p ".members")))) (fail (str "members " f)))))))
+          (say! (str "land: source tree at " src " + members"))
+          ;; the template THIS LINK built, its sha the one the link recorded
+          (when (not (and (> (mp/file-size (str work "/template.wasm")) 0) (> (mp/file-size (str work "/template.built")) 0)))
+            (fail "no template built by this link (<work>/template.wasm + template.built)"))
+          (when (not= (sha (str work "/template.wasm")) (trimmed (file/read-file (str work "/template.built"))))
+            (fail "template.wasm is not the template this link built (template.built)"))
+          (file/write-file (str land "/digests")
+                           (apply str (concat (map (fn [f] (str f " " (sha f) "\n"))
+                                                   [(str land "/valuescript.wasm") (str land "/valuescript.symtab") (str land "/valuescript.names") (str work "/template.wasm")])
+                                              (mapcat (fn [f] (concat [(str root "/" f " " (sha (str root "/" f)) "\n")]
+                                                                      (if (exists? (str st "/" f)) [(str st "/" f " " (sha (str st "/" f)) "\n")] [])))
+                                                      corpus))))
+          (let [t (need (run "/" (tool "manifest") ["byform" "--artifact" (str land "/valuescript.wasm") "--template" (str work "/template.wasm")
+                                                     "--template-manifest" (str land "/replaced.manifest.json") "--stream" stream
+                                                     "--source-commit" src "--repo" root "--source-tree" st "--digests" (str land "/digests")
+                                                     "--out" (str land "/valuescript.manifest.json")])
+                        "wrote " "builder manifest")]
+            (file/write-file (str logs "/land-manifest.log") t)
+            (say! (str "land: " (tagged t "wrote ")))))
+        ;; the core, derived from the builder
+        (doseq [x ["wasm" "names" "manifest.json"]] (file/write-file (str core "/valuescript." x) (file/read-file (str land "/valuescript." x))))
+        (let [t (need (run "/" (tool "core-modules") [(str land "/valuescript.wasm") (str tree "/toolchain/core-set.tsv") (str core "/valuescript-core.modules")])
+                      "CORE-MODULES: " "core-modules")]
+          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (subs l 0 i))))))
+        (file/write-file (str core "/core.drop")
+                         (apply str (keep (fn [l] (let [fs (split-tab l)] (when (and (= (first fs) "drop") (>= (count fs) 4)) (str (nth fs 2) "\t" (nth fs 3) "\n"))))
+                                          (text-lines (file/read-file (str core "/valuescript-core.modules"))))))
+        (let [r (run core (str core "/valuescript.wasm") ["core" "drop" "core.drop" "valuescript.wasm"])
+              e (str (:err r))
+              el (last (filter (fn [l] (mp/starts-with? l "E ")) (text-lines e)))
+              ef (when el (vec (split-words el)))]
+          (file/write-file (str core "/core.err") e)
+          (when (not= 0 (:exit r)) (fail (str "the core verb (land/core/core.err): " (last-line e))))
+          (when (not (> (mp/file-size (str core "/valuescript-core.wasm")) 0)) (fail "the core verb wrote no valuescript-core.wasm"))
+          (when (not (and ef (= 5 (count ef)) (= "0" (nth ef 3)) (= "0" (nth ef 4))))
+            (fail (str "the core verb's walk took a coarse fallback: " el)))
+          (say! (str "land: the core's walk " el " (no coarse fallback)")))
+        (say! (str "land: core " (seal! (str core "/valuescript-core.wasm"))))
+        (file/write-file (str core "/digests")
+                         (apply str (map (fn [f] (str core "/" f " " (sha (str core "/" f)) "\n"))
+                                         ["valuescript-core.wasm" "valuescript.wasm" "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.modules"])))
+        (let [t (need (run "/" (tool "manifest") ["core" "--core" (str core "/valuescript-core.wasm") "--builder" (str core "/valuescript.wasm")
+                                                   "--digests" (str core "/digests") "--out" (str core "/valuescript-core.manifest.json")])
+                      "wrote " "core manifest")]
+          (say! (str "land: core " (tagged t "wrote "))))
+        (doseq [x ["wasm" "symtab" "names" "manifest.json" "modules"]]
+          (file/write-file (str land "/valuescript-core." x) (file/read-file (str core "/valuescript-core." x))))
+        (say! (str "land: " (verify! (str land "/valuescript-core.wasm") (str land "/valuescript-core.symtab"))))
+        (say! (str "land: " (verify! (str land "/valuescript.wasm") (str land "/valuescript.symtab"))))
+        ;; THE SPEED GATE, alone after the land's work: the probe compiled by each pair, fastest of 3 over the same bytes
+        (let [w (str work "/speed") in (str w "/input") prev (str tree "/src/vs/kernel/wasm")
+              unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
+              chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
+          (mkdirs! w)
+          (file/write-file in "")
+          (loop [left land-bytes]
+            (when (> left 0)
+              (spit in (if (>= left cn) chunk (subs chunk 0 left)) :append true)
+              (recur (- left cn))))
+          (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
+            (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
+          (let [compile! (fn [dir who]
+                           (let [p (str w "/probe-" who ".wasm")]
+                             (mp/delete! p)
+                             (outside! (fn [] (run-log! [(str tree "/bin/vs") "compile" "toolchain/speed-probe.vs" "-o" p]
+                                                        {:cwd tree :env {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
+                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")}}
+                                                        (str w "/compile-" who ".log"))))
+                             (when (not (> (mp/file-size p) 0)) (unmeasured (str "the " who " pair cannot compile the probe (speed/compile-" who ".log)")))
+                             (native! p)
+                             p))
+                pn (compile! land "new") pp (compile! prev "previous")
+                nsha (subs (sha (str land "/valuescript.wasm")) 0 16) psha (subs (sha (str prev "/valuescript.wasm")) 0 16)
+                once (fn [p who i]
+                       (let [t0 (System/currentTimeMillis)
+                             r (run-by! [aot "--host" "--dir" "/::/" p in] {:in :null :out :capture :err :capture} @dl)
+                             t (/ (- (System/currentTimeMillis) t0) 1000.0)]
+                         (when (:stopped r) (fail "STOP"))
+                         (when (not= (trimmed (last-line (str (:out r)))) land-known)
+                           (unmeasured (str "run " i " by the " who " pair printed '" (trimmed (last-line (str (:out r)))) "', not the input's sha256")))
+                         (say! (str "speed: run " i " " who ": " (fx2 t) " s"))
+                         t))
+                [bn bp] (loop [i 1 bn nil bp nil]
+                          (let [tn (once pn "new" i) tp (once pp "previous" i)
+                                bn (if (or (nil? bn) (< tn bn)) tn bn) bp (if (or (nil? bp) (< tp bp)) tp bp)]
+                            (cond (>= i 3) [bn bp]
+                                  (<= (* land-spread bn) (* bp land-tolerance))
+                                  (do (say! (str "speed: round " i " decides: " land-spread " × ratio " (fx2 (/ bn bp)) " is within the tolerance")) [bn bp])
+                                  :else (recur (inc i) bn bp))))
+                verdict (if (> bn (* bp land-tolerance)) "STOP" "PASS")
+                line (str "SPEED-GATE: new " nsha " " (fx2 bn) " s · previous " psha " " (fx2 bp) " s · ratio " (fx2 (/ bn bp))
+                          " (tolerance " land-tolerance ") -> " verdict)]
+            (say! (str "land: " line))
+            (when (= verdict "STOP") (fail (str "THE SPEED GATE: " line)))))
+        (say! (str "BYFORM-LAND DONE: nine files in " land))
+        ;; THE PRIME: each landed module's native build, so the pair's first run compiles nothing (a failure is named, the
+        ;; pair lands)
+        (doseq [m ["valuescript.wasm" "valuescript-core.wasm"]]
+          (let [r (host/proc-run [aot "--build" (str land "/" m)] {:in :null :out :capture :err :capture})]
+            (say! (str "land: PRIME native " m (if (= 0 (:exit r)) "" (str " NOT BUILT: " (last-line (str (:out r) (:err r)))))))))
+        [0 (mp/buf-str out)])
+      (catch Exception e
+        (let [m (ex-message e)]
+          (if (or (= m "STOP") (> (System/currentTimeMillis) @dl))
+            [124 (str (mp/buf-str out) "STOP land: ran " (quot (- (System/currentTimeMillis) began) 1000) "s, past 2x its ledger price (" price
+                      " s, toolchain/prices.tsv) — killed. A diagnosis to make, not a run to repeat. (" (et-clock (System/currentTimeMillis)) ")\n")]
+            [1 (str (mp/buf-str out) "FATAL " m "\n")]))))))
+
 (defn- wasmtime?
   "wasmtime is on this box's PATH (a missing program is a thrown host error)"
   []
@@ -1359,8 +1552,10 @@
             (when (not= lrc 0) (say "byform-link FAILED (" w "/link.log): " (last-line lt)) (System/exit 1)))
           (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
           (when (not land) (System/exit 0))
-          (when (not= 0 (run-log! [(str root "/vs/toolchain/byform-land") (str link "/link") src] {:cwd root} (str w "/land.log")))
-            (say "byform-land FAILED (" w "/land.log)") (System/exit 1))
+          (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
+                              (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
+            (file/write-file (str w "/land.log") lt)
+            (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1)))
           (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines (file/read-file (str w "/land.log")))))))
           (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
                      "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
