@@ -8,7 +8,11 @@ js-length
 js-nth
 nil?
 not
+pr-str
 reset!
+str
+vs.analyzer/esc-trace!
+vs.analyzer/esc-trace?
 vs.analyzer/esc-zh-shadowed?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

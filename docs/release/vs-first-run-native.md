@@ -234,3 +234,39 @@ Also checked: no zig or third-party-compiler remnant (VERIFIED).
 
 The macOS receipt for this gate is John's. From a fresh clone, `SEAT_CAP=600 bash docs/release/mac-seat.sh` writes
 `docs/release/receipts/mac-<stamp>.txt`. The 600 s cap lets `vs upgrade` finish so that its time is recorded.
+
+## The first `-e` after an install runs at full speed (2026-12-07, 6:30 PM ET, branch `disp-1207/c-first-run`)
+
+John, 2026-12-07: "stop forcing users to compile what can already be pre-compiled, other than the expression or file
+itself, before they try on the first time."
+
+**Why the gate above failed.** The first `-e` ran on the packed interpreter (~330 ms) and started two builds
+behind it: the fast evaluator and the expression's own compile. The download already carried the fast evaluator. It
+was refused because its saved memory was one size on the machine that built the download (993 pages) and another here
+(1009 pages). So this machine baked its own and compiled it on wasmtime for 106 s.
+
+**What changed.**
+- The fast evaluator saves its memory at one fixed size on every machine (`toolchain/eval-snap.vs` SNAP-PAGES, 1536
+  pages). The download's copy fits every machine.
+- It no longer depends on the working directory (`aot/vs.c` `snap_dir`, vs-e-snap-v2; `toolchain/eval-any.vs` reads the
+  directory's project after the save point). One evaluator serves every directory.
+- Installing or upgrading the engine prepares it, compiling nothing; the step moves from `bin/vs` into `aot/vs.c`
+  (John 2026-12-08: "python and bash are illegal"; disp-1207/a-unbash).
+- A download that does not fit is logged as the download's defect. It is not compiled around, and the check stops at
+  the size before any work.
+- Guards: `test/vs/eval_snap_pages_test.vs`, the seat's gate on the FIRST run (`docs/release/mac-seat.sh`), and the rule
+  in `CLAUDE.md`.
+
+**Measured on the session box** (receipt: `docs/receipts/first-run-2026-12-07.txt`, VERIFIED):
+
+| | |
+| --- | ---: |
+| saved memory, two trees at different paths, cwds and HOMEs | 100,759,848 B each; the evaluator files are byte-identical |
+| the install's prepare step, empty cache, with a stand-in download of this commit | 4.8 s, no compiler run |
+| the first `vs -e '(+ 1 2 3)'` after it, from another directory | 13 ms, prints 6, nothing started behind it |
+| `vs -e '(+ 1 2 3)'` warm (hyperfine, 15 runs) | 8.7 ms |
+| the prepare step on the CURRENT download (built before this fix) | stops in 1.0 s; `-e` stays on the packed interpreter (177 ms) |
+
+**What remains:** the engine downloads of this branch's source key. They are built by the integrator, not by this lane.
+Until they are pinned, a machine whose saved memory differs from the download builder's gets the packed interpreter
+on its first `-e`.

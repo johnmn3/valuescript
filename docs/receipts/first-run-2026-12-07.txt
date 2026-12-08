@@ -1,0 +1,56 @@
+FIRST-RUN RECEIPT — 2026-12-07, Agent C, branch disp-1207/c-first-run (commit d5b9ecb2ea; 18f8f0de85 adds the guard
+test, the seat's gate, the rule and one priority line in vs.c, none of which this run exercises)
+John 2026-12-07: "stop forcing users to compile what can already be pre-compiled, other than the expression or file
+itself, before they try on the first time."
+
+Box: the 4-core session box, linux-x86_64. Times are UTC in the log; 23:09-23:30 UTC = 6:09-6:30 PM ET.
+Script: /home/user/c-sb/firstrun.sh + firstrun3.sh (scratch, quoted below in part). Two clones of the commit:
+P1 /home/user/c-p1, P2 /home/user/c-p2/a/much/longer/path/tree; each with the installed linux pack's out/ + prebuilt/
+(pin.unpacked 590e97e238427c16) and out/vs built from the commit's vs.c (gcc -O2, build.c's flags), engine.sources
+rewritten for the tree. The pack's vs-aot predates e4b1f5f06b (the cc --version memo); this run starts no cc either way.
+
+1. ONE EVALUATOR FOR EVERY MACHINE (VERIFIED)
+   The commit's eval-any.vs and eval-snap.vs, compiled by the pack's front; instrumented; run to the snap point twice:
+   tree P1, cwd P1, HOME /root; tree P2, cwd /home/user/c-p2/a, HOME /home/user/c-p2, LANG=C.
+     DUMP LENGTHS: tree1 100759848, tree2 100759848 (SNAP-PAGES 1536 x 65536 = 100663296 + the globals); same: YES
+     dumps: contents differ (expected: paths and environment)
+     SNAP.WASM FROM THE TWO TREES: IDENTICAL (e6cdd9872c7f8e16)
+   Before (MEASURED 2026-12-07, main 8062c6b678): the pack's dump was 993 pages, this box's 1009 — the pack's snap.wasm
+   was refused here and the machine compiled its own on wasmtime for 106 s.
+
+2. A STAND-IN PACK (the integrator's step, done here for the proof only; no pack was built or published)
+   eval-any.wasm, instr.wasm and snap.wasm compiled to objects (240 s, 231 s, 165 s on this box) and laid out where
+   fetch.sh unpacks a pack (prebuilt/<key>/linux-x86_64/module.so, prebuilt/eval-any/*, snap.dumplen 100759848).
+
+3. THE INSTALL, THEN THE FIRST -e (VERIFIED), empty XDG_CACHE_HOME
+   The install's prepare step (bin/vs vs_prepare_e's command: VS_E_SNAP_SYNC=1 VS_E_TIER=0 out/vs -e '(+ 1 2)'):
+     prepare: rc 0, 4782 ms (under strace)
+     programs it ran: out/vs 1, out/vs-aot 4, out/vs-load 3, git 1 (one exec; strace lists its PATH probes), env 1
+       — no cc, gcc, clang, cc-wasm-boot or wasmtime
+     its log: eval-any, eval-snap, instr.wasm, snap.wasm all "prebuilt"; every vs-aot --build an object from the pack;
+       "native check (+ 1 2): 3", "published"
+   Then from another directory (/home/user/c-p2), as a user types it:
+     (+ 1 2 3) -> 6  13 ms   (the first -e after the install)
+     (str "a" 1) -> a1  11 ms
+     (reduce + (range 10)) -> 45  11 ms
+     (+ 4 5 6) -> 15  11 ms
+     programs one -e ran: bin/vs (bash), out/vs — nothing else
+     hyperfine -N -w 2 -r 15 "bin/vs -e '(+ 1 2 3)'": 8.7 ms ± 0.2 ms (8.4-9.0)
+     background processes left: 0
+
+3b. THE OLD PACK UNDER THE NEW LAUNCHER (VERIFIED), P1, empty cache
+   The pinned pack's evaluator was built before SNAP-PAGES: its dump here is 1009 pages, its snap.wasm baked for 993.
+     prepare on the old pack: rc 0, 64808 ms — bake-image ran here (eval-snap: 1009 pages), then
+     "vs-aot: VS_AOT_NO_COMPILE: no prebuilt for snap.wasm (key 2447dc8af90d5666); refusing to compile"
+     "native snap failed; the engine pack's evaluator does not fit this machine (a pack defect: report it); not compiling around it"
+     first -e on the old pack: 6, 177 ms (the packed interpreter; no background build was started)
+   With 30ee9aa2d0's early stop (the same run again, vs.c of that commit, cache /home/user/c-fr-cache5):
+     prepare on the old pack, early stop: rc 0, 1033 ms
+     "snap.wasm: the dump is 66222376 B, the pack's snap.wasm was baked for 65173800 B" — then the same two lines
+   So: until packs of this commit are built and pinned, an install on a machine whose dump differs from the pack
+   builder's spends ~1 s preparing and ends on the packed interpreter (177 ms), compiling nothing. With the new packs
+   it is step 3.
+
+NEEDS: engine packs of this branch's source key (the integrator's build-and-pack.sh; key-touching: vs.c, eval-any.vs,
+eval-snap.vs). The pack's prebuilt/eval-any/snap.dumplen must then read 100759848 on every host
+(test/vs/eval_snap_pages_test.vs the-installed-pack-fits).
