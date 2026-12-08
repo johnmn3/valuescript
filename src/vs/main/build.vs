@@ -904,7 +904,7 @@
           (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
             (do (fs/rename (p ".wasm") (p ".threads.wasm"))
                 (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
-                (mesh-link-map ctx lk stem))
+                (when-not only (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
                   (errln! ctx (str "vs: the mesh link stopped (rc " rc ": " (cut160 (tail-line e)) "): the thread transform runs instead")))))
@@ -1718,7 +1718,11 @@
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
                    ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
-                   (:mesh-only ctx) (do (mesh-link! ctx lk stem) (if (fs/file? (str lk "/" stem ".threads.wasm")) 0 1))
+                   ;; its windows (r0) go beside the program, so a trap's map can be attached then (mesh-link-map)
+                   (:mesh-only ctx) (do (mesh-link! ctx lk stem)
+                                        (if (fs/file? (str lk "/" stem ".threads.wasm"))
+                                          (do (fs/rename ses (str dir "/r0")) 0)
+                                          1))
                    ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
                    ;; (attach-sourcemap's --records); before 2026-12-05 this link ran under VS_SOURCEMAP=0 and every
                    ;; program compiled over the served stream (aegis's client.wasm) carried no map

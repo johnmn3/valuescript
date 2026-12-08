@@ -155,7 +155,8 @@
                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
-                :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture)))))))))
+                :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
+                                 (fn [] (b/mesh-link-map cctx t stem)))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
@@ -497,19 +498,23 @@
   "The threads module `tw` run by the native embedder on `workers` workers over one shared memory, the working directory
    preopened at / (the run contract every `vs` run keeps). With `capture` its stdout is read ({:exit :out}, `-e`'s
    reading); else stdout is the front's and stderr is streamed and kept, so a trap's frames are read through the threads
-   module's map. {:exit :out}."
-  [ctx tw tn workers args capture]
-  (let [argv (mesh-host-argv ctx "embed" tw workers args)
-        envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
-    (if capture
-      (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
-        {:exit (:exit r) :out (or (:out r) "")})
-      (let [ef (str (b/tmpdir ctx) "/vs-run-err." (fs/unique))]
-        (try
-          (let [rc (run-teeing ctx argv envo ef)]
-            (when (not= rc 0) (trap-frames ctx tw ef tn))
-            {:exit rc :out ""})
-          (finally (fs/unlink ef)))))))
+   module's map — attached first by `map!` when one is given and the run left a wasm backtrace (THE INCREMENTAL RUN
+   maps only a trapped run). {:exit :out}."
+  ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
+  ([ctx tw tn workers args capture map!]
+   (let [argv (mesh-host-argv ctx "embed" tw workers args)
+         envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
+     (if capture
+       (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
+         {:exit (:exit r) :out (or (:out r) "")})
+       (let [ef (str (b/tmpdir ctx) "/vs-run-err." (fs/unique))]
+         (try
+           (let [rc (run-teeing ctx argv envo ef)]
+             (when (not= rc 0)
+               (when (and map! (str/includes? (or (fs/read-text ef) "") "wasm backtrace")) (map!))
+               (trap-frames ctx tw ef tn))
+             {:exit rc :out ""})
+           (finally (fs/unlink ef))))))))
 
 (defn run-workers
   "The run's thread count: a thread a core — the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1 — capped by
