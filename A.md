@@ -149,3 +149,21 @@ The container restarted mid-run (cause: don't know); everything on disk survived
   Re-queued, now chunked so a restart costs one chunk: the 219 ESC-candidate test files on pair 5, then the same on the
   shipped pair from a clean main worktree (624a050ba1b); then the census on pair 5 (coverage after: pair 4 rewrote 91
   lets of 682).
+
+STATUS — A — 2026-12-07 21:06 ET
+The container restarted twice more (cause: don't know); the comparison and the census now resume from disk by chunk.
+ESC comparison, pair 5 vs shipped, the 219 ESC-candidate test files: pair 5 has 6 of 12 chunks banked (114 files);
+  the shipped side runs after it from a clean main worktree (624a050ba1b). Read so far on pair 5:
+  - 3 FAILs. gap_coll_c4_sorted_enumeration_test (a timing ratio, 1.04) and pins_cb91_scratch_test (its page budget)
+    PASS run alone on pair 5 — load, not ESC. unshared_atom_test fails (= 7 7.0) — and FAILS THE SAME ON THE SHIPPED
+    PAIR (VERIFIED), with 2 more there: its allocation pins (< n 100) for q-counter / q-dotimes, which pair 5 passes.
+  - WALLED rows name vs.interop/* and vs.base.thread/* members, a NetAtom compile and two 600 s compile timeouts; they
+    are judged against the shipped side's rows when it lands, not before.
+PRE-EXISTING DEFECT FOUND, not ESC (VERIFIED on the shipped pair 919a8118a56dc79c): a whole-number double inside a QUOTED
+  collection reads back as a long — '[7.0] [7], '{:a 7.0} {:a 7}, '(1 2.0 2.5) (1 2 2.5), (double? (first '[7.0]))
+  false; bare '7.0 is right. It is unshared_atom_test's (= 7 7.0): its expected table is quoted. Cause: vs-quote
+  (analyzer.vs:2855) hands a collection's datum to one quote node, so its numbers skip num-literal-node (analyzer.vs:357).
+  Fix on its own branch disp-1207/a-quote-dbl 35a2e6f20f0 (off main 624a050ba1b): such a collection is built, each
+  element quoted. test/vs/quote_double_test.vs: on the shipped pair 5 passed, 8 failed (VERIFIED — the 8 are the
+  doubles). Its detection exercised over pair 5 from a program (VERIFIED). Its probe pair is built after ESC's
+  comparison releases the box; it gets its own READY line.
