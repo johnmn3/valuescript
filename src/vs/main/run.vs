@@ -156,7 +156,7 @@
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
                 :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
-                                 (fn [] (b/mesh-link-map cctx t stem)))))))))))
+                                 (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"

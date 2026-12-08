@@ -862,14 +862,17 @@
 
 (defn mesh-link-map
   "mesh_link_map: the threads module's own source map — the attach tool over <stem>.threads.wasm, its names and the
-   same windows (run once, no --wait), so a meshed trap's frames are read through the module that ran. A map the tool
-   cannot attach leaves the module as linked, said on stderr."
+   same windows (run once, no --wait), so a meshed trap's frames are read through the module that ran. Under
+   :map-records (THE INCREMENTAL RUN: its records tree, its source in :map-vsroot) the definitions the run reused, which
+   no window holds, map through their records (by hand 2026-12-08: deep.vs's `r` read `-`, then deep.vs:2:13). A map
+   the tool cannot attach leaves the module as linked, said on stderr."
   [ctx lk stem]
   (when (and (not= "0" (env ctx "VS_SOURCEMAP")) (fs/directory? (str lk "/r0")) (fs/file? (str lk "/" stem ".threads.names")))
     (let [sm (str lk "/" stem ".threads.sm.wasm")
           base (:form-base ctx)
           args (vec (concat [(str lk "/" stem ".threads.wasm") (str lk "/" stem ".threads.names")
                              (or (env ctx "VS_SOURCEMAP_SOURCE") (str stem ".vs")) "-o" sm]
+                            (when-let [r (:map-records ctx)] ["--records" r "--vsroot" (:map-vsroot ctx)])
                             (when base ["--form-base" (:forms base)])
                             (loop [i (if base (:runs base) 0) out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
           tool (vs-tool ctx "attach-sourcemap")]
