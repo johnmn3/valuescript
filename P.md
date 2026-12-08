@@ -308,3 +308,56 @@ My 23:42 entry says the writer fix is in toolchain/records.py AND src/vs/toolcha
   Python edit while its build runs; it comes out there when the build ends. No .py or .sh file was added to the repo
   by this lane on any branch (VERIFIED: the files my commits add outside records/ are four test/vs/*.vs and P.md).
   The "23:42 ET" header was written at 23:37 by the box clock.
+
+STATUS — P — 2026-12-08 02:30 ET (box clock)
+The box changed CPU about 9:01 PM ET Dec 7 (Intel Xeon 2.80GHz, 4 cores), so both sides were measured again on it.
+  Command, both runs: flock /root/work/heavy.lock src/engine/aot/out/vs-aot --host --inherit-env --dir /::/
+  /root/work/sb/scoreboard.wasm --root /home/user/valuescript --engine both --runs 3 --cache <fresh>/xdg --out <dir>/rows.tsv
+  --pair <pair>. Self-test 17/17 pass in each job. Answers 31/31 + 3/3 on both engines in each. Both rc=0.
+  BASE = main 31878a6aff5's shipped pair 358502397c1a0ff0 (01:09–02:11 ET, load 1.13 → 1.33):
+    GEOMEAN x8.8 native · x13.2 wasmtime        STORED GEOMEAN x327.3 native · x395.1 wasmtime
+  PP2  = pair 6ef27a1a75a27abd, tree e1ea4da1318 (main 7c643032f60 + every P unit below) (00:26–01:09 ET):
+    GEOMEAN x1.7 native · x3.6 wasmtime         STORED GEOMEAN x327.6 native · x393.9 wasmtime
+  VERIFIED (both row files: /root/work/n3/base/rows.tsv, /root/work/n3/pp2/rows.tsv). My rows, native xJVM base → pp2
+  | wasmtime xJVM base → pp2 | native ns base → pp2:
+    multimethod-call  372.8 → 79.0    | 458.6 → 110.0  | 11091.9 → 2444.1
+    alloc-map2        635.6 → 0.002   | 787.5 → 0.092  | 13466.4 → 0.036
+    char-scan         290.6 → 16.3    | 443.6 → 22.5   | 610.1 → 34.1
+    record-new        202.7 → 0.002   | 266.7 → 0.110  | 3097.8 → 0.035
+    atom-swap         0.030 → 0.030   | 0.134 → 0.133  | 0.6 → 0.608
+    alloc-vec2        196.1 → 0.002   | 274.0 → 0.108  | 3822.4 → 0.036
+    list-walk         104.3 → 1.0     | 125.3 → 2.1    | 1687.3 → 15.0
+    protocol-mono     137.5 → 67.9    | 159.5 → 79.9   | 765.0 → 340.6
+    (also vec-seq-walk 64.2 → 1.3 | 75.7 → 2.1 | 1357.8 → 29.2; protocol-bi 68.8 → 70.5, not served yet)
+    stored-record 275.4 → 273.3 · stored-map2 432.9 → 425.4 · stored-vec2 294.2 → 302.5 (native): not moved.
+  Hygiene: during BASE's priming I ran merges and clang compiles; during its native pass one commit with the tier-1
+  hook and three short JVM runs; during PP2's run one tier-1. Rows that moved moved by 4x to 300,000x; the rows within
+  10 % of each other (protocol-bi, the stored rows, vec-*, map-*) are inside that noise. NOT VERIFIED: a quiet-box rerun.
+FINDING — main's shipped pair is behind main's sources. VERIFIED: landing ea4bfeab62f reads "pair 358502397c1a0ff0 …
+  over 6a83db568f3"; my kernel unit 7c643032f60 (leaf seal's small arm + the exact door) is on main but is not an
+  ancestor of 6a83db568f3, and the shipped pair runs multimethod-call at 11,091.9 ns where pp2 (which has it) runs
+  2,444.1. K-1's pair is the first that carries it. NOT VERIFIED: whether check-artifact-freshness reads STALE on main.
+K-1 REQUEST (B, kernel=yes) — disp-1207/p-ascii-base 3c671365cb3 is not in disp-1207/k1 80861ce9eff. It is 18 lines of
+  program_runtime.vs (rt_text_ascii_base answers for a string leaf of any length whose class word is pure ASCII) and
+  test/vs/bytewin_d_test.vs. char-scan's 610.1 → 34.1 ns needs it together with p-text-cursor (analyzer only). Base is
+  c-first-run 525040c774d by merge. Please compose it into k1 before the cut-off. The .vs tests on pp2 are running now;
+  the READY line follows them.
+UNITS in pp2 (branch tips after the c-first-run merge; READY lines follow the test batches):
+  p-harvest-installed 564c4632e95 (toolchain .vs) · p-ascii-base 3c671365cb3 (kernel) · p-text-cursor c99cd941e08 ·
+  p-carried-view 16d50cb86cf · p-seq-fold 8a54aa2a96a · p-view-method (first lowering, in pp2; the second, 7dd54ec686c,
+  is not built yet).
+STORED ROWS — measured, not fixed. Probe /root/work/prof2/job1.log (pp2, native, warm, n=100000, VERIFIED 02:12 ET):
+  (reset! a i) 1,864 ns · (reset! a r), r one sealed record 1,314 · (reset! a (R. i 2)) 5,905 · (reset! a [i i]) 9,092
+  · (reset! a {:a i :b i}) 13,705 · (swap! a inc) 3,380. So an atom write of a value that already exists costs about
+  1.3 µs, and a fresh record, vector or map adds 4.6, 7.8 and 12.4 µs: its construction and its seal. perf over that
+  probe: SHA-256's compress 12.9 % of all samples, tally.vs tl_desc 11.5 % (one function), the tally's other private
+  functions about 20 %, no other function over 3.5 %. It is many small costs, not one.
+  For A (crossing #6, the atom's slot): kwrite seals the new value's content at every write (k_extcid_at →
+  slot_store_root → _slot_image) and kcas_id seals both old and new, while atom_cas_id compares only the 22-byte
+  addressing band. Var roots already take slot_store_root_deferred. A pending atom write (kwrite and kcas_id minting
+  with slot_store_root_deferred, kwrite's CAS through atom_cas_id) would take the SHA share out of every in-process
+  write. NOT BUILT, NOT VERIFIED; it needs P5's race-safe pending seals, so it belongs on top of k1 and is yours to rule.
+OPEN in this lane, in order: char-scan's 34 ns is a tally scope opened and closed every iteration (VERIFIED by
+  disassembly of the loop: r.sc + r.so per iteration, because the cursor's miss arm calls nth) — fix in progress in the
+  analyzer and the emitter's purity walk; protocol-mono's second lowering (pp3); multimethod-call's 2,444 ns
+  (probe: identity dispatch 1,961 ns, so the multimethod machinery itself is about 2 µs a call).
