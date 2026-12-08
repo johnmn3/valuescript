@@ -632,7 +632,7 @@
 
 ;; ── last_form, eval_source (THE EVAL CONTRACT) ── moved here from vs.main.run (2026-11-30, jolt-clj-body c-followup): the
 ;; text-only half of -e, so a WASI tool needing no host, build or run (toolchain/eval-entry.vs, bin/vs's -e entry on the
-;; leg) composes it with this namespace alone. MEASURED before: eval-entry.vs requiring vs.main.run compiled in 12m37s
+;; leg, deleted with that bash 2026-12-08) composed it with this namespace alone. MEASURED before: eval-entry.vs requiring vs.main.run compiled in 12m37s
 ;; (load ~33; it composed the whole front). Provenance: John 7:06 PM ET (fresh clone's warm vs -e 2.3-2.6 s), John
 ;; 1:58 PM ET ("That should be ms"), coordinator 7:53 PM ET broadcast (the shared gate).
 

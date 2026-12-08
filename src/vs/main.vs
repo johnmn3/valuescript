@@ -620,6 +620,11 @@
       ;; no mesh verb (operator 2026-11-27, 2026-11-30 "fix it"): every run is multi-threaded
       (= verb "mesh") (die "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)")
       (= verb "dist") {:do :dist :verb "dist" :args args}
+      ;; the records release (vs.main.run release-run, hydrate-run): bin/vs's bash until 2026-12-08
+      (= verb "release") {:do :release :verb "release" :args args}
+      (= verb "hydrate") {:do :hydrate :verb "hydrate"}
+      ;; `vs upgrade` is the launcher's (vs.c upgrade): it replaces the engine this front runs on
+      (= verb "upgrade") (die "`vs upgrade` runs through bin/vs (the launcher replaces the engine; this front cannot)")
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
