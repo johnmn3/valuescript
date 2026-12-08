@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rvm-rebinds?
+source src/vs/analyzer.vs
+span sha256:aded3983612ed13a717f1fcd17f7cdfed97a0c6f71bc7ce4a209b4b12ce4a067 712
+module fn fn.wasm sha256:464ba12c3abe8b3a7cbc7bf66afa0542a2ea7aa136b1a63202cfb878f2ab4cd7 2613 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/form-mentions?"
+leaf fn 3 "vs.analyzer/rvm-rebinds?"
+leaf fn 4 "vs.analyzer/form-set?"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

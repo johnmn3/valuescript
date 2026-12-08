@@ -1,6 +1,7 @@
 <
 =
 >
+>=
 bit-and
 form-count
 form-list?
@@ -21,6 +22,10 @@ vs.analyzer/rv-read
 vs.analyzer/rv-sub-from
 vs.analyzer/rv-sub-let
 vs.analyzer/rv-usym?
+vs.analyzer/rvm-call
+vs.analyzer/rvm-hit
+vs.analyzer/rvm-if-call
+vs.analyzer/rvm-if-hit?
 vs.analyzer/special-form-name?
 vs.macros/cond-core
 vs.macros/defn-core

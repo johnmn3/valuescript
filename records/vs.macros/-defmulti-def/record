@@ -1,23 +1,25 @@
 vs-record 1
 name vs.macros/-defmulti-def
 source src/vs/macros.vs
-span sha256:4fa62ec171c7c09758d2e4b21fbb11c09c8d3fd9f18a06edffcc16fdde1063f9 423
-module fn fn.wasm sha256:eb9ec3f5e1373f35569f0d105c33955c3917f6ff446ce5ad659c70ae4e77f4a0 2360 kind=1
+span sha256:6ea1acabfc4bbd658ce2616eaaf8b4f65e664ddb44d7f7039906b95c1c039e68 555
+module fn fn.wasm sha256:cb3a3830197b322c320d9c012b21afc713d6a619cdce43352dce69c0f153605d 2681 kind=1
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "prog-h-defmulti"
-leaf fn 3 "vs.core"
-leaf fn 4 "var"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "str"
-leaf fn 13 "default"
-leaf fn 14 "vs.reader-host/keyword"
+leaf fn 3 "prog-h-defmulti-kwr"
+leaf fn 4 "vs.core"
+leaf fn 5 "var"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "str"
+leaf fn 14 "default"
+leaf fn 15 "vs.reader-host/keyword"
+inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-kw
 inline vs.macros/-list2
@@ -25,4 +27,4 @@ inline vs.macros/-list3
 inline vs.macros/-make-list
 inline vs.macros/-sym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

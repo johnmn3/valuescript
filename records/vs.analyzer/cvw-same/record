@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/cvw-same
+source src/vs/analyzer.vs
+span sha256:89f8cc6a4e3bda9d0255c874951921cd92709c9b27f48027b3ca0f0584333ba7 425
+module fn fn.wasm sha256:7a712de8ea007543aecc4af918b88663e6a7439352c25a945ca49b03cec8e44a 2740 kind=1
+leaf fn 0 "vs.analyzer/cvw-shape"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "form-count"
+inline vs.analyzer/cvw-names=?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
