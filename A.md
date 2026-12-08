@@ -115,3 +115,20 @@ Running now: the ESC refusal census on pair 4 — 231 files (every test file tha
   the scoreboard), refusals tallied by tag. Its largest classes join pair 5's change list; then pair 5 is built once.
 Rigor plan: those 219 test files on pair 5 and on the shipped pair, verdicts compared (the whole suite is 17,082 s a pair
   by toolchain/prices.tsv).
+
+STATUS — A — 2026-12-07 19:22 ET
+ESC census DONE on pair 4 (1eb0b433e56e9bb4), VERIFIED: 231 files (every test file that makes an atom or volatile,
+  modi.vs, scoreboard.vs), each compiled with VS_ESC_TRACE=1, 1,753 s. Lets rewritten 91 (23 files), refused 591 (152).
+  Refusal tags: r1 914 (is 320, fn 59, future 37, spawn 17, testing 11, doseq 10 … in the first 131 files) · r9 740 ·
+  r14 232 · r2 188. Read in context: the fn / future / spawn / bare-pass refusals are real escapes and stay; r9 is the
+  cell-map pass declining a map used whole (the sampled lets hold no cell); r1 is / testing / if and every (= x @a) were
+  over-refusals — = < > not= are builtin macros here, so ua-read refused a comparison of a cell.
+  modi.vs: 308 lets read, 0 rewritten, 0 refused — its volatiles are made in constructor fns and passed as a state map
+  through helpers (modi.vs:475), out of a per-let analysis's reach. ESC does NOT move modi's vswap! share; that needs a
+  whole-program single-thread proof, a separate unit, not started.
+  Nonzero compile exits: 5 x rc 3 were mine (I edited analyzer.vs mid-census: "no macro image for THE SESSION") —
+  re-run on pair 5; 8 x rc 75 / 1 x rc 124 to be compared against the shipped pair on a clean main worktree.
+Pair 5 (00eed00776d, change list frozen in its commit message) building since the census released the lock:
+  params-renamed inline, T8 wrappers undone in a rewritten let, the read-through heads. Each exercised over pair 4 from a
+  program before the build (VERIFIED, .work/esc/bis/zzr.vs).
+Merged main 624a050ba1b into a-esc-c (13efea48eb9): docs, receipts and key-touch.sh only, no corpus file.
