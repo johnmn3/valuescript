@@ -673,3 +673,29 @@ NEXT, CHANGE LIST FROZEN (rule 22) — pp6, the stored rows: tree eef708af00b = 
   the landed pair puts that at about 260 ns of ~2,800 for a fresh record (THE DIRECT WRITE) plus the image + seal
   (sha_compress, 11–13 % of the stored rows' profile of 07:14 ET: THE PENDING WRITE) — an estimate from those two
   measurements, NOT a measurement of the pair.
+
+## READY — P — 2026-12-08 13:12 ET — the stored rows (probe pair pp6 6d6057768f48)
+READY — disp-1207/p-pending-write 5925f93c4c1 + disp-1207/p-direct-write 75e61270094 — stored-record native
+  ×128.9→×98.4, wasmtime ×168.2→×114.4; stored-vec2 ×219.9→×110.5, ×283.4→×136.6; stored-map2 ×274.4→×300.7,
+  ×358.2→×369.6 (unmoved: VS 6,590→6,714 ns native, 8,604→8,253 wasmtime; the JVM column 24.0→22.3); STORED GEOMEAN
+  native ×198.1→×148.4, wasmtime ×257.5→×179.4; headline ×0.798→×0.807 native, ×1.7→×1.6 wasmtime (31 rows, within
+  noise) — self-test 17/17 — 2026-12-08 13:12 ET
+  base=main 0bb9c5dbd42 (both branches; measured together as pp6 over the landing a7abcf208c0: tree eef708af00b, records
+  7dc4ea6c548 on disp-1207/p-probe6) key-touching=yes kernel=yes (p-pending-write: program_runtime.vs kwrite and
+  kcas_id; p-direct-write is core.vs only) verified=records check stale 0 (19,170 definitions); board on both engines,
+  answers 31/31 + 3/3 (pp6 12:19–12:40 ET against the landed pair's 10:59–11:24 ET, same box and CPU, about an hour
+  apart); 29 of 32 named tests pass native (the six l07 files that timed out at 60 s pass alone at 300 s, 12:41–12:56
+  ET, and the landed pair gives the same 6 pass / 2 walled on that set) not-verified=atom_meta_concurrent, lazy_atom,
+  promise_atom and multimethod_atom on this pair. Native walls them on both pairs at the session route (the pack has
+  no jar.path). The wasmtime leg needs a core beside the pair, which a probe link does not write (pp6 walls at
+  thread-future, 13:05 ET). The landed pair also walls (compile rc 3) now that the tree's records are pp6's, not the
+  ones it was linked from. They run on pp7's landing, which carries both units. Also not verified: the per-unit split
+  of the delta, a quiet-box rerun, John's Mac.
+NEXT, CHANGE LIST FROZEN (rule 22) — pp7 = pp6 + THE PORT'S INLINE TEST (disp-1207/p-ks-inline 63d14b87427 on main;
+  disp-1207/p-probe7 c071207b439 over pp6: transpile.vs emit :mem-load + encode.vs enc-form!/write-kernel-fn-mx!). The
+  five kernel ports read the shared keystream word (slot 480) inline at each load and call the ks.vs shim only when it
+  is set. MEASURED before: ks_load8/32/64 are 17.6 % self of multimethod-call's read on the landed pair, all with the
+  flag clear. Steps: P1 = `vs build --link` (encode.vs, 2 records) → the five ports re-encoded by kernel-encode compiled
+  over P1, records minted by P1 → one landing build (link, land, tests including the four above) → board against the
+  landed pair, back to back. Expected: the get-heavy rows lose up to the shims' share. That is an estimate from the
+  profile, NOT a measurement.
