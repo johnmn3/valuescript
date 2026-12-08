@@ -4734,7 +4734,8 @@
              ;; SHADOW's self test reads a twin as the def it doubles, so a def's twin never binds its own member to the def
              (wasm/when (wasm/= (lk_ksg L 64) 2)
                (wasm/set! y (wasm/bit-or y (wasm/shl (wasm/+ (wasm/i32-load (lk_ks L) :offset 96) 1) 2))))
-             (wasm/i32-store a y :offset 28)
+             ;; … and bit 30, K6: the site is a program run's (L+288, $link) — $lk_dpatch lifts it out before reading the rest
+             (wasm/i32-store a (wasm/bit-or y (wasm/shl (wasm/bit-and (wasm/i32-load L :offset 288) 1) 30)) :offset 28)
              (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 804) 1) :offset 804)
              (wasm/i32-store8 o 16)   ;; call · a padded placeholder
              (wasm/i32-store (wasm/+ o 1) 2155905152)
@@ -5113,12 +5114,12 @@
              (wasm/return e)))
          (wasm/when (lk_fleaf k) (wasm/return (lk_fres L k n)))   ;; a foreign name: its adapter (THE FOREIGN MODULES); its
          ;; spread site (seven args or more) above, "S &N" — $lk_dspread binds S's adapter at N
-         ;; K6: a site of a record MINTED AS A PROGRAM (L+204, $lk_dpatch from $link's map), its leaf a bare core name: the
+         ;; K6: a site of a record MINTED AS A PROGRAM (L+292, $lk_dpatch from the site's tag), its leaf a bare core name: the
          ;; program link's steps (0) and (0b) first ($lk_pdef_bare) — before the dispatcher, whose arm serves the CORPUS's
          ;; bare name. MEASURED before (the K6 builder link, seal round 1): cohost.adapter/build-defaults' `(cons <count>
          ;; …)` of a multi-arity fn value -> DIRECT/dispatch-2 -> utility.call-by-name-2 -> vs.core/vs-cons -> the
          ;; cons-cell HOST stub, `RUN-TRIP form 104 vs.core/cons-cell`; a program link binds it to vs.core/prog--cons
-         (wasm/when (wasm/i32-load L :offset 204)
+         (wasm/when (wasm/i32-load L :offset 292)
            (wasm/set! e (lk_pdef_bare L k n))
            (wasm/when (wasm/>= e 0)
              (wasm/when (wasm/zero? (wasm/i32-load L :offset 372)) (wasm/return e))   ;; plain: exactly n params
@@ -6519,20 +6520,18 @@
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 800) (wasm/shl i 5)))
+             ;; K6: bit 30 of +28, a program run's site ($lk_dsite) — L+292 for $lk_dres, and the tag's other readers below
+             ;; see +28 without it
+             (wasm/i32-store L (wasm/bit-and (wasm/shr-u (wasm/i32-load a :offset 28) 30) 1) :offset 292)
+             (wasm/i32-store a (wasm/bit-and (wasm/i32-load a :offset 28) 1073741823) :offset 28)
              ;; the body this site is in (THE MEMBER SHADOW's self test) — a hoisted twin's, its plain body ($lk_dsite +28)
              (wasm/i32-store L
                (wasm/select (wasm/shr-u (wasm/i32-load a :offset 28) 2) (wasm/+ (wasm/i32-load a) 1)
                  (wasm/>=u (wasm/i32-load a :offset 28) 4))
                :offset 956)
-             ;; K6: the site's body is a program run's (the map at L+200, $link) — $lk_dres's program-first step
-             (wasm/i32-store L
-               (wasm/if (wasm/i32-load L :offset 200)
-                 (wasm/i32-load8-u (wasm/+ (wasm/i32-load L :offset 200) (wasm/i32-load a)))
-                 0)
-               :offset 204)
              (wasm/i32-store a (lk_dres L (wasm/i32-load a :offset 12) (wasm/i32-load a :offset 16)) :offset
                20)
-             (wasm/i32-store L 0 :offset 204)
+             (wasm/i32-store L 0 :offset 292)
              (wasm/i32-store a (wasm/i32-load L :offset 852) :offset 24)
              (wasm/when (wasm/= (wasm/i32-load L :offset 852) 2)
                (lk_unres_row L (wasm/i32-load a :offset 12) (wasm/i32-load a)))
@@ -8313,8 +8312,8 @@
              (wasm/drop (wasi_snapshot_preview1/fd_close fd))
              ;; K6: a run MINTED AS A PROGRAM — one holding a definition of a namespace outside the corpus's `vs.` ($pl_progns:
              ;; the cohost family, toolchain/cohost-closure.txt, minted by eve-mint and linked here as corpus) — marks every
-             ;; record of it, those read before that name too, at PMOD +44 (1; 0 every other record): $link maps their bodies
-             ;; (L+200) and $lk_dres binds their bare core names as a program link does
+             ;; record of it, those read before that name too, at PMOD +44 (1; 0 every other record): $link tags their sites
+             ;; (L+288, $lk_dsite) and $lk_dres binds their bare core names as a program link does
              (wasm/i32-store mb prun :offset 44)
              (wasm/when (wasm/bit-and (wasm/zero? prun) (pl_progns name))
                (wasm/set! prun 1)
@@ -13038,7 +13037,7 @@
        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbtl 0 pb 0]
+                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbtl 0]
          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
          ;; the image
@@ -13142,23 +13141,15 @@
                  (wasm/set! d (wasm/+ d x))
                  (wasm/set! ci (wasm/+ ci 1))
                  (wasm/br cl)))
-             (wasm/set! pb (wasm/i32-load L :offset 60))
+             ;; K6: a record of a program run (PMOD +44, $pairlink) — L+288 while its bodies are written, so $lk_dsite tags each of
+             ;; its sites (bit 30 of the site's +28) for $lk_dres. (L+128..+239 is the template's section table, $lk_sec_s)
+             (wasm/i32-store L
+               (wasm/if (wasm/= (wasm/i32-load mb) 1146047824) (wasm/bit-and (wasm/i32-load mb :offset 44) 1) 0)   ;; 'PMOD'
+               :offset 288)
              (lk_prog L m len (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
                (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8)
                (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 12))
-             ;; K6: a record of a program run (PMOD +44, $pairlink) — its bodies, twins included, marked in the program-body
-             ;; map (L+200: one byte a body index, $lk_addf's cap; made at the first such record, 0 until then)
-             (wasm/when (wasm/= (wasm/i32-load mb) 1146047824)   ;; 'PMOD'
-               (wasm/when (wasm/i32-load mb :offset 44)
-                 (wasm/when (wasm/zero? (wasm/i32-load L :offset 200))
-                   (wasm/i32-store L (lk_alloc L 262144) :offset 200)
-                   (wasm/memory-fill (wasm/i32-load L :offset 200) 0 262144))
-                 (wasm/block bd
-                   (wasm/loop bl
-                     (wasm/br-if bd (wasm/>=u pb (wasm/i32-load L :offset 60)))
-                     (wasm/i32-store8 (wasm/+ (wasm/i32-load L :offset 200) pb) 1)
-                     (wasm/set! pb (wasm/+ pb 1))
-                     (wasm/br bl)))))
+             (wasm/i32-store L 0 :offset 288)
              (wasm/set! i (wasm/+ i 1))
              (wasm/br pl)))
          ;; f1's rest packers for 'r' calls (THE CALLS)
