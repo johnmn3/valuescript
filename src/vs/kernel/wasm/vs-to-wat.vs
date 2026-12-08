@@ -75,8 +75,8 @@
     ;; refuses the census (exit 1) rather than reach the encoder changed.
     ;; THE ONE MEMORY: a memory op's `:memory <name>` naming the module's one memory (its memory import's `:as`) is
     ;; dropped from the defns' text — memory 0, the only memory transpile and the encoder write (2,772 ops spell it,
-    ;; `:memory data`, MEASURED 2026-12-08). The census's encoder is the installed pair's vs.wasm.encode, and the
-    ;; served one before 640d69c5075 refuses the option; this keeps the kernel leg off that lag. A second memory, or a
+    ;; `:memory data`, MEASURED 2026-12-08). The census's encoder is the installed pair's vs.wasm.encode, and
+    ;; encode.vs refuses the option (a fix to it reaches the census only with the landing that serves it). A second memory, or a
     ;; `:memory` naming anything else, refuses the census.
     (let [items (rest k/module-form)
           mems (keep (fn [f] (when (and (list? f) (= (first f) 'wasm/import) (some (fn [x] (= x :memory)) f))

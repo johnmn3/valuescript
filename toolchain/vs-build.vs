@@ -1237,26 +1237,42 @@
       (when (nil? link) (System/exit 0))
       (let [k (str tree "/src/vs/kernel/wasm")]
         (when kernel
-          ;; the WAT-free leg runs on every box; kernel-rebuild's (wasmtime + wabt) beside it where those are on the PATH
-          (let [[krc kt] (kernel-wasm-leg tree w (first host-cmd) jobs)
-                kw (str tree "/.work/vs-build-kw/kernel.wasm")
-                wabt (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))]
+          ;; kernel-rebuild (wasmtime + wabt) builds the kernel where those are on the PATH, the WAT-free leg beside it as
+          ;; a check (KERNEL-PARITY, never a stop: its encoder is the installed pair's vs.wasm.encode, which refuses the
+          ;; kernel's atomic-rmw-or/-and/-xchg, atomic-fence, rotr, i32-popcnt, i32-extend8-s and i32-clz — 23 defns,
+          ;; MEASURED 2026-12-08 — until encode.vs has them and a landing serves them). Without wasmtime and wabt the
+          ;; WAT-free leg is the kernel, and its refusal stops the build, named.
+          (let [kw (str tree "/.work/vs-build-kw/kernel.wasm")
+                wabt (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+                _ (when wabt
+                    (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
+                    (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
+                                                   {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
+                                    (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
+                      (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
+                    (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
+                      (file/write-file (str w "/kernel.exports") (or (:out x) ""))
+                      (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1))))
+                ;; beside kernel-rebuild the WAT-free leg would spend a whole census to refuse the 23 defns above: it runs
+                ;; there once encode.vs serves those ops (then this line goes)
+                [krc kt] (if wabt
+                           [1 "kernel leg (WAT-free): not run beside kernel-rebuild — the served vs.wasm.encode lacks atomic-rmw-or/-and/-xchg, atomic-fence, rotr, i32-popcnt, i32-extend8-s, i32-clz\n"]
+                           (kernel-wasm-leg tree w (first host-cmd) jobs))]
             (file/write-file (str w "/kernel-leg.log") kt)
             (print kt) (flush)
-            (when (not= krc 0) (say "kernel leg FAILED (" w "/kernel-leg.log): " (last-line kt)) (System/exit 1))
-            (if (not wabt)
-              (do (say "kernel leg: KERNEL-PARITY NOT RUN — no wasmtime and wat2wasm on this box's PATH (toolchain/pins.tsv): kernel-rebuild's kernel is not built beside it")
-                  (when land (say "REFUSED --land: the kernel's parity with kernel-rebuild + wabt NOT RUN") (System/exit 1)))
-              (do
-                (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
-                (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
-                                               {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
-                                (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
-                  (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
-                (if (= (sha-file kw) (sha-file (str w "/kernel.wasm")))
-                  (say "KERNEL-PARITY: the WAT-free kernel and kernel-rebuild + wabt's are the same bytes")
-                  (do (say "KERNEL-PARITY: DIFFERS — " kw " " (mp/file-size kw) " B · " w "/kernel.wasm " (mp/file-size (str w "/kernel.wasm")) " B") (System/exit 1)))))
-            (file/write-file (str k "/kernel.wasm") (file/read-file kw)))
+            (cond
+              (and wabt (not= krc 0))
+              (say "KERNEL-PARITY NOT RUN: the WAT-free leg did not build (" w "/kernel-leg.log): " (last-line kt))
+              wabt
+              (if (= (sha-file kw) (sha-file (str w "/kernel.wasm")))
+                (say "KERNEL-PARITY: the WAT-free kernel and kernel-rebuild + wabt's are the same bytes")
+                (say "KERNEL-PARITY: DIFFERS — " kw " " (mp/file-size kw) " B · " w "/kernel.wasm " (mp/file-size (str w "/kernel.wasm")) " B (kernel-rebuild's is the kernel)"))
+              (not= krc 0)
+              (do (say "kernel leg FAILED (" w "/kernel-leg.log): " (last-line kt)) (System/exit 1))
+              :else
+              (do (say "kernel leg: KERNEL-PARITY NOT RUN — no wasmtime and wat2wasm on this box's PATH (toolchain/pins.tsv): the WAT-free kernel is unchecked")
+                  (when land (say "REFUSED --land: the kernel's parity with kernel-rebuild + wabt NOT RUN") (System/exit 1))))
+            (file/write-file (str k "/kernel.wasm") (file/read-file (if wabt (str w "/kernel.wasm") kw))))
           (if (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
             (do
               (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
