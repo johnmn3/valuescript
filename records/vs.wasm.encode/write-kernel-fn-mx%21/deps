@@ -13,7 +13,9 @@ vs.compiler-utils/acc-list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list0
 vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list3
 vs.compiler-utils/form-concat
+vs.compiler-utils/form-conj
 vs.compiler-utils/form-count
 vs.compiler-utils/form-map
 vs.compiler-utils/form-nth
@@ -33,6 +35,7 @@ vs.wasm.encode/klet-collect
 vs.wasm.encode/klet-dedup
 vs.wasm.encode/klet-rows
 vs.wasm.encode/kparam-rows
+vs.wasm.encode/ks-has-load?
 vs.wasm.encode/local-index
 vs.wasm.encode/number-form?
 vs.wasm.encode/uleb!
