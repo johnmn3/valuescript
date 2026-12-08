@@ -136,7 +136,7 @@
          (or (= h 'wasm/br) (= h 'wasm/br-if) (= h 'wasm/br-table) (= h 'wasm/return) (= h 'wasm/unreachable)
              (= h 'wasm/set!) (= h 'wasm/set-all!) (= h 'wasm/drop) (= h 'wasm/nop) (= h 'wasm/throw)
              (= h 'wasm/i32-store) (= h 'wasm/i64-store) (= h 'wasm/f32-store) (= h 'wasm/f64-store)
-             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
+             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/i64-store32) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
              (= h 'wasm/global-set)))))
 
 (defn- typed? "the form carries a `:- T` annotation after its `skip` leading args" [form skip]
@@ -251,14 +251,14 @@
 (defn- unary-in [h]
   (cond (or (= h 'wasm/f64-convert-i32) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
             (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)
-            (= h 'wasm/i32-clz) (= h 'wasm/i32-popcnt) (= h 'wasm/i32-extend8-s)) :i32
+            (= h 'wasm/i32-clz) (= h 'wasm/i32-popcnt) (= h 'wasm/i32-extend8-s) (= h 'wasm/f32-reinterpret-i32)) :i32
         (or (= h 'wasm/i32-wrap-i64) (= h 'wasm/f64-convert-i64) (= h 'wasm/f64-reinterpret-i64)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz) (= h 'wasm/f64-convert-i64-u)) :i64
         (or (= h 'wasm/i32-trunc-f64-s) (= h 'wasm/i32-trunc-sat-f64-s) (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/f64-trunc)
             (= h 'wasm/f64-neg) (= h 'wasm/f64-abs) (= h 'wasm/f64-floor) (= h 'wasm/f64-ceil) (= h 'wasm/f64-sqrt)
             (= h 'wasm/f64-nearest) (= h 'wasm/f32-demote-f64) (= h 'wasm/i64-reinterpret-f64) (= h 'wasm/i64-trunc-f64)
             (= h 'wasm/i64-trunc-f64-u)) :f64
-        (= h 'wasm/f64-promote-f32) :f32
+        (or (= h 'wasm/f64-promote-f32) (= h 'wasm/i32-reinterpret-f32)) :f32
         :else nil))
 
 (defn- unary-out [h]
@@ -269,7 +269,7 @@
         (or (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz)
             (= h 'wasm/i64-reinterpret-f64) (= h 'wasm/i64-trunc-f64) (= h 'wasm/i64-trunc-f64-u)) :i64
-        (= h 'wasm/f32-demote-f64) :f32
+        (or (= h 'wasm/f32-demote-f64) (= h 'wasm/f32-reinterpret-i32)) :f32
         :else :i32))
 
 (defn- unary-opcode [h]
@@ -285,6 +285,7 @@
         (= h 'wasm/f64-convert-i32-u) 0xb8 (= h 'wasm/f64-convert-i64-u) 0xba (= h 'wasm/f64-nearest) 0x9e
         (= h 'wasm/f32-demote-f64) 0xb6 (= h 'wasm/f64-promote-f32) 0xbb (= h 'wasm/i64-reinterpret-f64) 0xbd
         (= h 'wasm/i64-trunc-f64) 0xb0 (= h 'wasm/i64-trunc-f64-u) 0xb1
+        (= h 'wasm/i32-reinterpret-f32) 0xbc (= h 'wasm/f32-reinterpret-i32) 0xbe   ;; vs.wasm.types: ks_load_f32 / ks_store_f32
         :else 0x9f))                                       ;; f64-sqrt
 
 ;; the SIMD family (prefix 0xfd; W9 Phase F). The sub-opcodes are the §4.0 probe's measured
@@ -322,15 +323,15 @@
 
 (defn- store-opcode [h]
   (cond (= h 'wasm/i32-store) 0x36 (= h 'wasm/f64-store) 0x39 (= h 'wasm/i32-store8) 0x3a (= h 'wasm/i32-store16) 0x3b
-        (= h 'wasm/i64-store) 0x37                          ;; L20 C5 (backend.vs d-mmap-store-op)
+        (= h 'wasm/i64-store) 0x37 (= h 'wasm/i64-store32) 0x3e                          ;; L20 C5 (backend.vs d-mmap-store-op)
         (= h 'wasm/f32-store) 0x38                          ;; U4.4-S2
         :else 0))
 
 (defn- mem-type [op]
-  (cond (or (= op 0x2b) (= op 0x39)) :f64 (or (= op 0x29) (= op 0x37) (= op 0x35)) :i64 (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
+  (cond (or (= op 0x2b) (= op 0x39)) :f64 (or (= op 0x29) (= op 0x37) (= op 0x35) (= op 0x3e)) :i64 (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
 
 (defn- mem-align [op]
-  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x35) (= op 0x38)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
+  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x35) (= op 0x38) (= op 0x3e)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
         (or (= op 0x2f) (= op 0x2e) (= op 0x3b)) 1 :else 0))
 
 (defn- mem-opt
@@ -761,6 +762,7 @@
                 (= op 0x3a) (ks-call! st 'ks_store8)
                 (= op 0x3b) (ks-call! st 'ks_store16)
                 (= op 0x37) (ks-call! st 'ks_store64)
+                (= op 0x3e) (do (b! st 0xa7) (ks-call! st 'ks_store32))   ;; transpile.vs $ks_store64:32: the i32 shim over the wrapped value
                 (= op 0x39) (ks-call! st 'ks_store_f64)
                 (= op 0x38) (ks-call! st 'ks_store_f32)
                 :else (refuse! (str "K1: store " h)))
