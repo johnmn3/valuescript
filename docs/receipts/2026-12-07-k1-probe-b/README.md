@@ -104,3 +104,70 @@ Box: 4 cores, no wasmtime / wat2wasm; vs-aot native, engine built from the tree 
 - `vs build --land` here REFUSES: `kernel parity NOT RUN for program_runtime (no wat2wasm on this box)` — the merge
   re-encoded seven program_runtime bodies (f1184 leaf_of_buf leaf_seal mfn_call mfn_calln mfn_door pconcat_tab,
   `80861ce9eff`) that no wabt has checked. The landing runs on a box with wabt 1.0.39.
+
+## After main (0bb9c5dbd42): the probe pair 86ef35511f77301e (2026-12-08 10:43 AM – 12:50 PM ET)
+
+Provenance:
+- Tree: `disp-1207/k1` at `a4a62687a17`, which carries the merge `39f198b5985` of origin/main 0bb9c5dbd42, the
+  `rt-block-image` seal `5fff9a57b4b`, the meter opening `235fe74fb08` and the attestation test `58a0fb467f8`.
+- Engine: built from the merged `src/engine/aot` with `VS_HOST_CC=1`. Main's pinned pack is older than K-1's
+  `vs-embed-native.c`, so the launcher refuses that pack on this branch (exit 69).
+- Box: 4 cores, no wasmtime and no wat2wasm.
+
+The build: `bin/vs build build <tree> --jobs 4 --kernel --link …`, 10:43–11:14 AM ET.
+- `VS-BUILD stale set: 2 records in 1 files` (program_runtime).
+- program_runtime: `defns 3189 · written 3189 · refused 0 · failed 0 · parity NOT RUN`.
+- `RECORDS-CHECK: definitions 19180 · stale 0 · doubled 0`.
+- `KERNEL-LEG: kernel.wasm 480ad4dcd2efab17 405886 B · defns 1838 · valid · K1`. The kernel is unchanged: this round's
+  edits are in program_runtime.
+- `VS-BUILD linked …/byform.wasm 86ef35511f77301e`.
+- `ARM-CHECK: sites=28010 names=59 arms=561 unserved=9 -> CLEAN`.
+- `UNRESOLVED-CALLEES: sites=1110 names=45 allowed=1110 stale=0 -> CLEAN`.
+
+THE SPEED GATE: the gate's method run by hand (`vs-build.vs` land), 11:18–11:20 AM ET. The probe was compiled by each
+pair and run 3 times each, alternating, over the known 162,000,000-byte input; both pairs printed `d8d7883ef49a240c`.
+- New 86ef3551: 16.41, 16.56, 16.40 s.
+- Previous 358502 (main): 16.51, 16.16, 16.32 s.
+- Fastest 16.40 / 16.16 = **ratio 1.014 (tolerance 1.036) → PASS**.
+
+The 22 named tests, core-less on the probe (`VALUESCRIPT_PATH`, `VS_TEST_TIMEOUT=600`), 11:20 AM – 12:29 PM ET:
+`VS-TEST: files=22 pass=16 fail=4 walled=2`. Before the merge it was `pass=14 fail=3 walled=5`. Since then:
+- vs_bin_test timed out in the suite and passes alone through `bin/vs test`: `PASS (35 passed, 0 failed)`, 2 min 19 s.
+- net_walk (2 failures) and struct_value_digest (4) were fixed at `5e792113b39` (below). Rerun on the probe:
+  `PASS net_walk (334 passed, 0 failed)` and `PASS struct_value_digest (23 passed, 0 failed)`.
+
+The baseline: the same eight files on main's pair 358502, same setup, 10:01–10:25 AM ET.
+`files=8 pass=2 fail=1 walled=5`; attestation and meter_input pass there.
+
+| file | main 358502 | K-1 4c3a6835 (before) | K-1 86ef3551 (now) |
+| --- | --- | --- | --- |
+| attestation | PASS | 80/2 | PASS 82 |
+| meter_input | PASS | 103/21 | PASS |
+| merkle_eq | WALLED `java.lang.Long/parseLong` | same | PASS |
+| net_walk | WALLED compile rc 1 | WALLED "its SHA is 0000…" | PASS 334 |
+| struct_value_digest | WALLED `vs.base.net.bytes/from-b64` | same | PASS 23 |
+| binary_abi | 97/2 | 97/2 | 97/2 |
+| merkle_sorted | WALLED form 433 `eve.net.bytes/unhex` | same | WALLED form 24 `vs.net.blobs/walk-all` |
+| merkle_diff | WALLED compile rc 1 | WALLED compile timeout 600 s | same |
+
+What was fixed, each at its producer:
+- **P5 crossing #11** (P5-seal.md §6, open until now). Three readers read a pending block's own SHA raw:
+  - `rt-block-image` seals first (`5fff9a57b4b`);
+  - meter's `opening` fills deferred bands from the kernel image (`235fe74fb08`);
+  - walk's `value-key` seals through `rt-seal-verify` (`5e792113b39`);
+  - attestation_test reads through `h/seal-verify` (`58a0fb467f8`).
+- **`vs.merkle` defined `map-diff!`, `vec-diff!` and `vchild` twice.** The claim checker's later definitions replaced
+  the diff's: 'Wrong number of args (4)', and a silently wrong `vchild`. The claim checker's are now `claim-*`
+  (`5e792113b39`). Main has the same defect.
+
+Not K-1's, still red:
+- **binary_abi 97/2.** A ruling conflict. The analyzer lowers a user namespace's `.substring` to `vs.core/char-subs`, char
+  indexes (UP1 host-surface c6283). The test asserts UP1 A1's byte span. It fails identically on main.
+- **merkle_sorted.** Both pairs compile the same 23 unresolved callees, all names of the `vs.net.blobs` facade (`walk-all`
+  14, `walk` 6, `value-key` 3; `(def walk-all b1/walk-all)` …). They differ only in which form trips first.
+- **merkle_diff.** Walls at compile on both pairs.
+
+NOT VERIFIED here:
+- wabt parity of the WAT-free kernel (no wabt on this box), so `--land` refuses, by its own gate.
+- The engine pins: K-1 changes `vs-boot.c` and `vs-embed-native.c`, so `toolchain/engine-prebuilt/` needs new packs at
+  the landing.
