@@ -1939,10 +1939,13 @@ static int repl_snap_dir(char *dir, size_t dn) {
   else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
   sha256 s;
   sha_init(&s);
-  sha_update(&s, "vs-repl-snap-v1\n", 16);
+  /* v2: NO WORKING DIRECTORY (John 2026-12-08: "When the upgrade is shown to be complete, _all_ fucking `vs ...` calls
+   * should be going at full speed"). src/repl/repl.vs installs the working directory's project after its snap point, at
+   * the start, so the engine's image holds none of it and one fast start serves every directory; the host reads no
+   * directory before its point. v1 keyed it by tree, cwd and environment: the upgrade's REPL served only the directory
+   * it was built in. */
+  sha_update(&s, "vs-repl-snap-v2\n", 16);
   sha_update(&s, ROOT, strlen(ROOT));
-  sha_update(&s, "\n", 1);
-  sha_update(&s, CWD, strlen(CWD));
   sha_update(&s, "\n", 1);
   sha_update(&s, env, strlen(env));
   sha_hex(&s, hex);
@@ -2023,9 +2026,12 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   fflush(stderr);
   /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
    * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
-   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack) */
+   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack).
+   * VS_REPL_SNAP_SYNC=2 (bin/vs, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
+   * complete, _all_ fucking `vs ...` calls should be going at full speed"): waits, keeps nothing, at normal priority */
   const char *sy = getenv("VS_REPL_SNAP_SYNC");
-  int sync = sy && !strcmp(sy, "1");
+  int sync = sy && (!strcmp(sy, "1") || !strcmp(sy, "2"));
+  int keep = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
@@ -2039,7 +2045,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     if (fork() != 0) _exit(0);
   }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
-  if (nice(10) < 0) {}
+  if (!(sync && !keep) && nice(10) < 0) {}   /* the install's own step, waited for, runs at the install's priority */
   char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
   snprintf(lg, sizeof lg, "%s/log", dir);
   int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
@@ -2053,7 +2059,14 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   snprintf(vsb, sizeof vsb, "%s/out/vs", self_aot);
   snprintf(tool, sizeof tool, "%s/toolchain/eval-snap.vs", ROOT);
   snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
-  unsetenv("VS_AOT_NO_COMPILE");
+  /* A USER'S MACHINE COMPILES NOTHING HERE (John 2026-12-07 7:53 AM ET: no system compiles on a user's machine; 2026-12-07:
+   * "stop forcing users to compile what can already be pre-compiled"). With the pack's evaluator installed, every module
+   * this build runs or builds is the pack's — the dumps are SNAP-PAGES long on every machine (toolchain/eval-snap.vs), so
+   * the baked modules are the pack builder's — and a miss is the pack's defect, logged, the REPL starting the slower way.
+   * The pack's own build (VS_REPL_SNAP_SYNC=1, harvesting these objects) and a developer's tree without a pack compile. */
+  { char pre[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
+    if (!keep && exists(pre)) setenv("VS_AOT_NO_COMPILE", "1", 1); else unsetenv("VS_AOT_NO_COMPILE"); }
   int ok = 1;
   /* the pack's eval-snap WITH its names file, as the -e build copies it (snap_build above): vs-aot keys an object by the
    * module and the names beside it, so a copy without them missed the pack's object and compiled eval-snap from scratch
@@ -2103,7 +2116,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
     { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
     ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
-    if (!sync) { unlink(ins); unlink(bak); }   /* sync: kept for the pack's harvest */
+    if (!keep) { unlink(ins); unlink(bak); }   /* VS_REPL_SNAP_SYNC=1: kept for the pack's harvest */
     unlink(dump); unlink(sop);
     dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
   }
