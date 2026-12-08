@@ -250,7 +250,8 @@ was refused because its saved memory was one size on the machine that built the 
   pages). The download's copy fits every machine.
 - It no longer depends on the working directory (`aot/vs.c` `snap_dir`, vs-e-snap-v2; `toolchain/eval-any.vs` reads the
   directory's project after the save point). One evaluator serves every directory.
-- Installing or upgrading the engine prepares it in the foreground, compiling nothing (`bin/vs` `vs_prepare_e`).
+- Installing or upgrading the engine prepares it, compiling nothing; the step moves from `bin/vs` into `aot/vs.c`
+  (John 2026-12-08: "python and bash are illegal"; disp-1207/a-unbash).
 - A download that does not fit is logged as the download's defect. It is not compiled around, and the check stops at
   the size before any work.
 - Guards: `test/vs/eval_snap_pages_test.vs`, the seat's gate on the FIRST run (`docs/release/mac-seat.sh`), and the rule

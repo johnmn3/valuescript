@@ -40,18 +40,20 @@ changing the compiler or the kernel.
   `src/engine/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
   `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
   src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
-  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; JavaScript is only the
+  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is `.vs` or C, never bash or Python (John 2026-12-08: "python and bash are
+  illegal"; what remains is being moved out, never grown); JavaScript is only the
   Node, browser and Cloudflare host wrappers (§Host capabilities).
 - **A fresh install's first `vs -e` runs at full speed. Keep it that way.** John, 2026-12-07, said four times: "stop
   forcing users to compile what can already be pre-compiled, other than the expression or file itself, before they try
   on the first time." And: "This time, when you get it working, keep it that way." It went on and off for two weeks.
   An install or an upgrade (both manual) downloads the engine pack for the user's machine and prepares the `-e`
-  evaluator from it, in the foreground, compiling nothing (`bin/vs` `vs_prepare_e`); a launch compiles nothing but the
+  evaluator from it, compiling nothing (moving into `aot/vs.c`: bin/vs stays a stub, "python and bash are illegal",
+  John 2026-12-08); a launch compiles nothing but the
   user's own expression or file, and never builds anything before answering. What holds it, each pinned by
   `test/vs/eval_snap_pages_test.vs`: the evaluator's dump is one size on every machine (`toolchain/eval-snap.vs`
   SNAP-PAGES), so the pack's evaluator fits every machine; it is keyed without the working directory (`aot/vs.c`
   `snap_dir`, vs-e-snap-v2); a pack that misses is logged as the pack's defect, never compiled around. The measure is
-  `docs/release/mac-seat.sh`'s gate on a fresh clone and an empty cache: the FIRST `vs -e '(+ 1 2 3)'` prints 6 in 50 ms
+  taken on a fresh clone and an empty cache: the FIRST `vs -e '(+ 1 2 3)'` prints 6 in 50 ms
   or less and starts no build. A change to the engine, the evaluator or the pack that fails that gate does not land.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs`) are what the committed builder was compiled from; its

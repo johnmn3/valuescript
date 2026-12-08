@@ -109,42 +109,14 @@ vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
     # UPGRADES ARE EXPLICIT (John, 2026-12-04): a moved pin no longer replaces the standing engine on its
     # own. The launch says so and runs what is installed; `bin/vs upgrade` (VS_UPGRADE=1) fetches the pack.
     if [ "${VS_UPGRADE:-}" = 1 ]; then
-      bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check || return $?
-      return 0  # the upgrade verb prepares, last (vs_prepare)
+      bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
+      return $?
     fi
     echo "vs: a new engine pack is pinned for this tree; running the installed engine. \`bin/vs upgrade\` installs the new pack (a fetch, no compile)." >&2
     return 0
   fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
-  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" || return $?
-  [ "${VS_UPGRADE:-}" = 1 ] || vs_prepare  # an upgrade prepares last, after the release and the front (the verb below)
-}
-# THE INSTALL LEAVES EVERY COMMAND HOT (John 2026-12-07, said four times: "stop forcing users to compile what can already
-# be pre-compiled, other than the expression or file itself, before they try on the first time"; "This time, when you
-# get it working, keep it that way"; 2026-12-08: "The upgrade should show the progress of the upgrade. When the upgrade
-# is shown to be complete, _all_ fucking `vs ...` calls should be going at full speed."). An install or an upgrade
-# prepares, here, in the foreground, with a line per step, everything a later launch would otherwise build behind the
-# user's back: the -e evaluator (aot/vs.c snap_kick under VS_E_SNAP_SYNC=1), the REPL's entry and the REPL's start
-# image (repl_snap_kick under VS_REPL_SNAP_SYNC=2). Each is made from the pack's own modules and objects; nothing is
-# compiled (a pack that does not fit is logged as the pack's defect, never compiled around). Neither image keys on the
-# working directory (snap_dir vs-e-snap-v2, repl_snap_dir vs-repl-snap-v2). VS_UPGRADE is not passed on: the images are
-# keyed by the environment a later launch runs in, and no tier-up is started from here.
-vs_prepare() {
-  [ "${VS_ENGINE:-}" = wasmtime ] && return 0
-  [ -x "$n" ] || return 0
-  local t0 t1
-  echo "vs: preparing this install (once per install or upgrade; nothing is compiled)" >&2
-  if [ "${VS_E_SNAP:-1}" != 0 ]; then
-    printf '%s' "vs:   1/2 \`vs -e\` evaluator ... " >&2; t0=$SECONDS
-    env -u VS_UPGRADE VS_E_SNAP_SYNC=1 VS_E_TIER=0 "$n" -e '(+ 1 2)' > /dev/null 2>&1 || true
-    echo "done ($((SECONDS - t0)) s)" >&2
-  fi
-  printf '%s' "vs:   2/2 \`vs\` REPL start ... " >&2; t1=$SECONDS
-  # twice: the first run writes the REPL's entry (the front's answer for this tree) and, waited for, its start image;
-  # the second starts from them both, so the install ends with the REPL exactly as a user's first start will find it
-  printf ':exit\n' | env -u VS_UPGRADE VS_REPL_SNAP_SYNC=2 "$n" > /dev/null 2>&1 || true
-  printf ':exit\n' | env -u VS_UPGRADE VS_REPL_SNAP_SYNC=2 "$n" > /dev/null 2>&1 || true
-  echo "done ($((SECONDS - t1)) s)" >&2
+  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
 }
 vs_refuse_compile() { # vs_refuse_compile <why>
   echo "vs: $1" >&2
@@ -230,12 +202,7 @@ case "${1:-}" in upgrade) shift; export VS_UPGRADE=1
   # THE RELEASE (docs/release-model-PLAN.md §3-§4, §11): when the tree pins a records release, upgrade also moves the
   # records (vs_release_upgrade below). Explicit only (John 2026-12-06 2:11 PM ET, D1): a launch never does this.
   if [ -f "$(vs_release_tree)/release/RELEASE.edn" ]; then vs_release_upgrade || exit 1; fi
-  # the front is rebuilt (under VS_UPGRADE=1) before anything is prepared from it; then every command is prepared, and
-  # only then does the upgrade say it is complete (John 2026-12-08)
-  "$n" --version || exit $?
-  vs_prepare
-  echo "vs: upgrade complete: every \`vs\` command is ready" >&2
-  [ $# = 0 ] && exit 0
+  if [ $# = 0 ]; then "$n" --version; exit $?; fi
   exec "$n" "$@" ;;
 esac
 # A NEWER RELEASE IS NOTICED, NEVER INSTALLED (John 2026-12-06 2:11 PM ET, D1): when release/RELEASE.edn is newer than

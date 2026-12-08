@@ -12,7 +12,8 @@
       evaluator did not pass SNAP-PAGES (one that did would dump its own length and miss on every other machine).
    3. aot/vs.c keys the evaluator without the working directory (vs-e-snap-v2), and toolchain/eval-any.vs reads the
       directory's project after the snap point, so the evaluator an install prepares serves every directory.
-   4. bin/vs prepares it when it installs or upgrades an engine pack (VS_E_SNAP_SYNC=1, in the foreground).
+   4. aot/vs.c waits for it when asked (VS_E_SNAP_SYNC=1); the install's preparation step moves into aot/vs.c (bin/vs
+      stays a stub: John 2026-12-08, "python and bash are illegal").
    5. aot/vs.c does not compile around a pack that misses: the wasmtime fallback is not taken under the pack.
 
    The measure itself is docs/release/mac-seat.sh's gate: on a fresh clone and an empty cache, the first
@@ -54,23 +55,17 @@
       (let [i-snap (str/index-of a "(eval-any-snap-point)\n") i-cp (str/index-of a "(rs/project-classpath)")]
         (is (and i-snap i-cp (< i-snap i-cp)))))))
 
-(deftest the-install-prepares-it
-  (let [b (text "bin/vs") c (text "src/engine/aot/vs.c")]
-    (is (str/includes? b "bash \"$r/toolchain/engine-prebuilt/fetch.sh\" \"$r\" || return $?\n  [ \"${VS_UPGRADE:-}\" = 1 ] || vs_prepare"))
-    (is (str/includes? b "VS_E_SNAP_SYNC=1 VS_E_TIER=0 \"$n\" -e '(+ 1 2)'"))
-    (is (str/includes? c "const char *sy = getenv(\"VS_E_SNAP_SYNC\");") "snap_kick waits when the install asks")
+(deftest the-pack-is-never-compiled-around
+  (let [c (text "src/engine/aot/vs.c")]
+    (is (str/includes? c "const char *sy = getenv(\"VS_E_SNAP_SYNC\");") "snap_kick waits when asked (VS_E_SNAP_SYNC)")
     (is (str/includes? c "if (!native_ok && w[0] && !packed_miss) {") "no wasmtime compile around a pack miss")))
 
-;; THE UPGRADE ENDS WITH EVERY COMMAND HOT (John 2026-12-08: "When the upgrade is shown to be complete, _all_ fucking
-;; `vs ...` calls should be going at full speed." The Mac's upgrade had left the REPL building in the background).
-(deftest the-upgrade-prepares-every-command
-  (let [b (text "bin/vs") c (text "src/engine/aot/vs.c") r (text "src/repl/repl.vs")]
-    (testing "the upgrade verb prepares after the front's rebuild, then says it is complete"
-      (let [i-v (str/index-of b "\"$n\" --version || exit $?") i-p (when i-v (str/index-of b "  vs_prepare\n" i-v))
-            i-c (when i-p (str/index-of b "upgrade complete: every" i-p))]
-        (is (and i-v i-p i-c))))
-    (testing "the preparation waits for the REPL's start image"
-      (is (str/includes? b "VS_REPL_SNAP_SYNC=2 \"$n\"")))
+;; THE REPL'S START IMAGE SERVES EVERY DIRECTORY (John 2026-12-08: "When the upgrade is shown to be complete, _all_
+;; fucking `vs ...` calls should be going at full speed." The Mac's upgrade had left the REPL building in the background).
+;; The preparation step itself moves out of bin/vs into aot/vs.c (John 2026-12-08: "python and bash are illegal"; Agent A,
+;; disp-1207/a-unbash): bin/vs stays as main has it.
+(deftest the-repl-image-serves-every-directory
+  (let [c (text "src/engine/aot/vs.c") r (text "src/repl/repl.vs")]
     (testing "repl_snap_dir hashes no working directory"
       (let [i (str/index-of c "static int repl_snap_dir(") j (when i (str/index-of c "sha_hex(&s, hex);" i))]
         (is (and i j))
