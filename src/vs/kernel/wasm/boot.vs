@@ -274,7 +274,7 @@
      ;; THE LINK's table-cap exits, one code per site (a shared code left a 2,890-record pair
      ;; link dying 78 with nothing to name the table): 110 $lk_alloc past the arena end (L+4) · 111 joined
      ;; types (L+52) ≥ 4096 · 112 appended functions (L+60) ≥ 32768 · 113 a rewritten body outgrows its room ·
-     ;; 114 the K-list (L+308) ≥ 32768 leaves · 115 program fn defs (L+352) ≥ 8192 · 116 the template's canonical
+     ;; 114 the K-list (L+308) ≥ 32768 leaves · 115 program fn defs (L+352) ≥ 32768 · 116 the template's canonical
      ;; leaves (L+360) ≥ 8192 · 117 a u.f trampoline body outgrows its buffer · 118 zero-param entries (L+72) ≥
      ;; 8192 · 119 the functype cache (L+92) ≥ 1024 · 120/121 $pair_dump's arena: under the 512-page floor / grow
      ;; refused · 122 the stage-4 closure-record block ≥ 4094 records, 123 its module-record block ≥ 8190 · 124/125 $link's arena: under the template +
@@ -3233,11 +3233,12 @@
          (wasm/= (wasm/i32-load8-u (wasm/+ m i)) 2)))
      ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for every pair link (before 2026-11-09 a `:redef`
      ;; link's only): an opted def in a `program` link makes it at its first routed site — so a program with no opted def
-     ;; makes none (its link unchanged). Its empty word is the cache's own "not made yet" (0), as $lk_dinit's
+     ;; makes none (its link unchanged). Its empty word is the cache's own "not made yet" (0), as $lk_dinit's; its layout is
+     ;; $lk_dinit's (a word per stream def up to $lk_defadd's cap, 32,768, then the members at +131072)
      (wasm/defn- lk_dvcache {:return :none :raw-memory true} [L]
        (wasm/when (wasm/zero? (wasm/i32-load L :offset 1012))
-         (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
-         (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 32840)))
+         (wasm/i32-store L (lk_alloc L 131144) :offset 1012)
+         (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131144)))
      ;; an opted def's site left `:direct` (no Var route: the template lacks a leg, or an arity no route serves) — counted
      ;; and reported on stderr, `OPTOUT-DIRECT <n> <name>`, never silent (D9-16)
      ;; [$b, $b+$len) to stderr through an iovec of THE LINK's own arena (any link: L+628, the records, is a DELTA's only)
@@ -4626,17 +4627,20 @@
            (wasm/i32-store L (lk_alloc L 32768) :offset 648)
            (wasm/memory-fill (wasm/i32-load L :offset 648) 0 32768))
          ;; … and the Var-routed adapters' cache ($lk_dredef) of EVERY pair link (stg+4040; never a DELTA. Before 2026-11-09 a
-         ;; `:redef` link's only, stg+4168 — so a `:direct` pair made no u.d<n> member, ABI §3): one per stream def (8,192,
-         ;; L+348's cap) and the nine
-         ;; u.d<n> members (n = 0 … 8) after them at +32768, at L+1012 — a word of its own (L+648 is THE DELTA's cache AND a
+         ;; `:redef` link's only, stg+4168 — so a `:direct` pair made no u.d<n> member, ABI §3): one per stream def (32,768,
+         ;; L+348's cap — $lk_defadd's exit 115) and the nine
+         ;; u.d<n> members (n = 0 … 8) after them at +131072, at L+1012 — a word of its own (L+648 is THE DELTA's cache AND a
          ;; pair link's re-point counter, $lk_repoint: MEASURED, the FP-CUT probe B, a cache kept there was shifted a byte per
-         ;; kept-old member); then, at +32804, the nine members' region-base placeholders (producer 5: $lk_dredef,
+         ;; kept-old member); then, at +131108, the nine members' region-base placeholders (producer 5: $lk_dredef,
          ;; $lk_region). Nine, not four (D0-32): a loaded record's u.d4–u.d8 import is (a0 … an-1, name) like u.d0–u.d3's, and
          ;; with no member it kept the template's binding — the name-first u.f4–u.f6 (the name read from a0: MEASURED on the
-         ;; dev image d5b8d09f, `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`)
+         ;; dev image d5b8d09f, `(str "a" "b" "c" "d")` threw `text=a`) or none at 7 and 8 (`LEG!u.d7`, `LEG!u.d8`).
+         ;; K6: MEASURED before (the cohost dev image's `:redef` link, 2026-12-08 1:03 AM ET), a per-def area of 8,192 words
+         ;; under L+348's 32,768 — the corpus plus cohost is 11,308 defs, so def 8,192 on read the members' words and the
+         ;; arena past the cache as cached adapters: `cohost.core/every?` bound to funcidx 17301557, pairlink exit 81 in the walk
          (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
-           (wasm/i32-store L (lk_alloc L 32840) :offset 1012)
-           (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 32840))
+           (wasm/i32-store L (lk_alloc L 131144) :offset 1012)
+           (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131144))
          ;; every recorded closure's row, keyed by its cid's text, in the stream's order (the records of one cid share it)
          (wasm/set! cr (wasm/i32-load stg :offset 4032))
          (wasm/set! nc (wasm/if cr (wasm/i32-load cr) 0))
@@ -6653,7 +6657,7 @@
        (wasm/+ (wasm/select (wasm/i32-load L :offset 860) 4 (wasm/not= (wasm/i32-load L :offset 860) 0))
          (wasm/shl (wasm/i32-load L :offset 816) 2)))
      ;; THE DENSE REGION (model-migration U2.3 producer 5): in a `:redef` pair link whose u.d<n> members ask `fn-fi`
-     ;; ($lk_dredef: a placeholder recorded at L+1012's +32804 + 4n, n 0 … 8), table 0 holds, after THE LINK's own entries (T =
+     ;; ($lk_dredef: a placeholder recorded at L+1012's +131108 + 4n, n 0 … 8), table 0 holds, after THE LINK's own entries (T =
      ;; $lk_tsize), slot T + f = function f for every function of the output (L+36 + L+40 + L+60), padded with function 0 to
      ;; a multiple of four (a row is four slots: the next link's rows and a loader's vr-row-alloc base, min / 4, start past
      ;; it) -> the region's entry count, or 0. Its functions are no new roots: the member applies only what `fn-fi` names,
@@ -6665,7 +6669,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>u k 8))
-             (wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 32804 (wasm/shl k 2)))) (wasm/set! any 1))
+             (wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))) (wasm/set! any 1))
              (wasm/set! k (wasm/+ k 1))
              (wasm/br l)))
          (wasm/when (wasm/zero? any) (wasm/return 0))
@@ -6679,7 +6683,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>u k 8))
-             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ 32804 (wasm/shl k 2)))))
+             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))))
              (wasm/when p
                (wasm/i32-store8 p (wasm/bit-or 128 (wasm/bit-and t 127)))
                (wasm/i32-store8 p (wasm/bit-or 128 (wasm/bit-and (wasm/shr-u t 7) 127)) :offset 1)
@@ -12270,7 +12274,7 @@
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= i 0) (wasm/>u n 3)) (wasm/zero? (lk_defvar L i))) (wasm/return -1))
          (wasm/set! c (wasm/i32-load L :offset 1012))
          (wasm/when (wasm/zero? c) (wasm/return -1))
-         (wasm/set! a (wasm/if (wasm/>= i 0) (wasm/+ c (wasm/shl i 2)) (wasm/+ c (wasm/+ 32768 (wasm/shl n 2)))))
+         (wasm/set! a (wasm/if (wasm/>= i 0) (wasm/+ c (wasm/shl i 2)) (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))
          (wasm/when (wasm/i32-load a) (wasm/return (wasm/- (wasm/i32-load a) 1)))
          (wasm/set! k (lk_alloc L 16))
          ;; the Var route's legs: redef-var, apply-value-n (u.W<n>; u.W1 past 3, the packed call) and, past 3, redef-pack
@@ -12348,7 +12352,7 @@
                  (wasm/set! na (wasm/+ na 1)))
                (wasm/set! r (wasm/+ r 1))
                (wasm/br cl0)))
-           (wasm/set! a (wasm/+ c (wasm/+ 32768 (wasm/shl n 2)))))   ;; the member's cache word again
+           (wasm/set! a (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))   ;; the member's cache word again
          ;; the body: one i32 local (v, index n+1). Its room: 364 + 14n for the Var route, the canonical arms (40 B each) and
          ;; the fallback, and the by-name route's n+2 shapes at most 40 + 8n B each (a rest shape: 2 B per arg kept, rest.new,
          ;; then 4 B per arg conj'd, beside the shape test, the apply and its type) — n = 3: 5 x 64; n = 8: 10 x 104
@@ -12441,7 +12445,7 @@
              (wasm/i32-store16 d 16388 :offset 3)
              (wasm/set! d (wasm/+ d 5))
              (wasm/i32-store8 d 65)   ;; i32.const T: five LEB bytes, patched by $lk_telem
-             (wasm/i32-store (wasm/+ c (wasm/+ 32804 (wasm/shl n 2))) (wasm/+ d 1))
+             (wasm/i32-store (wasm/+ c (wasm/+ 131108 (wasm/shl n 2))) (wasm/+ d 1))
              (wasm/i32-store8 d 128 :offset 1)
              (wasm/i32-store8 d 128 :offset 2)
              (wasm/i32-store8 d 128 :offset 3)
