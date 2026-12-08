@@ -169,7 +169,7 @@
          (wasm/block done
            (wasm/loop next
              (wasm/br-if done (wasm/>=u i n))
-             (wasm/when (wasm/i64-load (wasm/+ p i) :memory data) (wasm/return 1))
+             (wasm/when (wasm/not= (wasm/i64-load (wasm/+ p i) :memory data) 0N) (wasm/return 1))
              (wasm/set! i (wasm/+ i 8))
              (wasm/br next)))
          0))
