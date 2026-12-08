@@ -149,17 +149,18 @@
         (recur (inc k) (quot v 16) (str (subs "0123456789abcdef" d (inc d)) out))))))
 
 (defn- hex-value
-  "the unsigned value of a hex text, nil when any character is not a hex digit"
-  [s]
-  (loop [i 0 v 0]
-    (if (= i (count s))
-      v
-      (let [c (.charCodeAt s i)
-            d (cond (and (>= c 48) (<= c 57)) (- c 48)
-                    (and (>= c 97) (<= c 102)) (- c 87)
-                    (and (>= c 65) (<= c 70)) (- c 55)
-                    :else -1)]
-        (when (>= d 0) (recur (inc i) (+ (* v 16) d)))))))
+  "the unsigned value of a hex text (of its bytes [from, to)), nil when any character is not a hex digit"
+  ([s] (hex-value s 0 (count s)))
+  ([s from to]
+   (loop [i from v 0]
+     (if (= i to)
+       v
+       (let [c (.charCodeAt s i)
+             d (cond (and (>= c 48) (<= c 57)) (- c 48)
+                     (and (>= c 97) (<= c 102)) (- c 87)
+                     (and (>= c 65) (<= c 70)) (- c 55)
+                     :else -1)]
+         (when (>= d 0) (recur (inc i) (+ (* v 16) d))))))))
 
 (def ^:private hex-pairs
   "the 256 byte values as two lowercase hex digits each"
@@ -227,26 +228,32 @@
             (if (and hit (:sha e) (nil? (:crc e)) (= (:sha hit) (:sha e))) (assoc e :crc (:crc hit)) e)))
         entries))
 
-(defn with-crc-rows
+(defn with-crc-text
   "with-cached-crcs over a full set, without a map: `sorted` (entries sorted by :name, as zip64-store and crc-lines
-   sort them) walked beside `rows` (crc-rows of a crc-lines text, in the same order). Same result as with-cached-crcs
-   over (read-crc-lines text)."
-  [sorted rows]
-  (let [n (count sorted) m (count rows)]
+   sort them) walked beside the lines of `text` (a crc-lines text, in the same order). An entry whose own line —
+   crc-line of its name and sha — is the next line takes that line's CRC on one compare; any other line is read for its
+   name only, to step past it. Same result as with-cached-crcs over (read-crc-lines text)."
+  [sorted text]
+  (let [lines (text-lines (or text "")) n (count sorted) m (count lines)]
     (loop [i 0 j 0 out (transient [])]
       (if (= i n)
         (persistent! out)
         (let [e (nth sorted i)]
           (if (= j m)
             (recur (inc i) j (conj! out e))
-            (let [r (nth rows j) nm (:name e) rn (nth r 0)
-                  c (if (= nm rn) 0 (compare nm rn))]
-              (cond (< c 0) (recur (inc i) j (conj! out e))
-                    (> c 0) (recur i (inc j) out)
-                    :else (recur (inc i) (inc j)
-                                 (conj! out (if (and (:sha e) (nil? (:crc e)) (= (nth r 1) (:sha e)))
-                                              (assoc e :crc (nth r 2))
-                                              e)))))))))))
+            (let [l (nth lines j) nm (:name e) sh (:sha e)
+                  pre (when (and sh (nil? (:crc e))) (str nm " " sh " crc32:"))
+                  k (when pre (count pre))
+                  v (when (and pre (= (count l) (+ k 8)) (= (subs l 0 k) pre)) (hex-value l k (+ k 8)))]
+              (if v
+                (recur (inc i) (inc j) (conj! out (assoc e :crc v)))
+                (let [s (str/index-of l " ")]
+                  (if (and s (> s 0))
+                    (let [c (compare nm (subs l 0 s))]
+                      (cond (< c 0) (recur (inc i) j (conj! out e))
+                            (> c 0) (recur i (inc j) out)
+                            :else (recur (inc i) (inc j) (conj! out e))))
+                    (recur i (inc j) out)))))))))))
 
 ;; ── STORE zip (deterministic) ─────────────────────────────────────────────────
 

@@ -244,17 +244,17 @@
 (defn- pack-tree! [root lst out & [cache-file]]
   (let [t0 (now)
         rows (mapv list-row (remove #(= % "") (str/split-lines (read-bytes lst))))
-        crows (if cache-file (let [r (wasi/path-read cache-file)] (jar/crc-rows (if (number? r) "" r))) [])
-        ents (jar/with-crc-rows (vec (sort-by :name (mapv (fn [r] (assoc r :bytes (read-bytes (str root "/" (:name r)))))
+        ctext (if cache-file (let [r (wasi/path-read cache-file)] (if (number? r) "" r)) "")
+        ents (jar/with-crc-text (vec (sort-by :name (mapv (fn [r] (assoc r :bytes (read-bytes (str root "/" (:name r)))))
                                                             rows)))
-                                crows)
+                                ctext)
         hits (count (filter :crc ents))
-        ;; every entry hit a line and no line is left over: crc-lines would write the cache's own lines again
-        same (and (= hits (count ents)) (= hits (count crows)))
+        ;; every entry hit its own line and the text is exactly those lines: crc-lines would write it again
+        same (and (= hits (count ents)) (= (count ctext) (reduce (fn [a e] (+ a (count (:name e)) (count (:sha e)) 17)) 0 ents)))
         caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
                                     :image {:tree "records" :files (count rows)}))
         t1 (now)
-        ents (mapv (fn [e] (assoc e :crc (jar/entry-crc e))) ents)
+        ents (if (= hits (count ents)) ents (mapv (fn [e] (if (:crc e) e (assoc e :crc (jar/entry-crc e)))) ents))
         t2 (now)
         zip (jar/zip64-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
         t3 (now)]
