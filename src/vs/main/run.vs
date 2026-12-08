@@ -21,7 +21,9 @@
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.read :as rd]
-            [vs.main.test :as t]))
+            [vs.main.test :as t]
+            [vs.toolchain.records :as records]
+            [vs.toolchain.session :as ses]))
 
 (defn- env [ctx k] (c/env ctx k))
 
@@ -176,6 +178,111 @@
 
 (declare mesh-run run-workers with-scratch)
 
+;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
+;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
+;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
+;; against the source by the records rules (vs.toolchain.session partition-set: a span gone, a stamp older); a changed
+;; or new definition is compiled by a harvest session (`macros library`, the fresh records installed so only what
+;; changed compiles) and written in; then the run session (`exec lazy`) installs the fresh definitions — each answers its
+;; C row from the session's cache, its records run as a compile's would (boot.vs ses_cexec) — and loads the file: only
+;; the file's top-level forms that are no definition compile. vs-embed-native --run gives the program its stdio, argv
+;; and exit. No whole-program key: a definition is reused by its own span and dependencies, nothing else.
+
+(defn- inc-ns-name
+  "the namespace an `(ns …)` form names, or nil"
+  [nsf]
+  (when nsf
+    (let [s (str/trim (.slice (str/trim nsf) 3))
+          n (.-length s)
+          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
+      (when (pos? e) (.slice s 0 e)))))
+
+(defn- inc-defs
+  "the names the records tree may install: the fresh definitions, not a file's top-level forms (`__form<n>`)"
+  [p]
+  (vec (remove (fn [n] (str/includes? n "/__form")) (:fresh p))))
+
+(defn- inc-session!
+  "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
+  [ctx img work words stream]
+  (h/proc-run (vec (concat [(b/embedder ctx) "--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
+              {:in :text :in-text stream :out :capture :err :capture}))
+
+(defn- inc-harvest!
+  "the program's changed and new definitions compiled and their records written into rec -> true; false when the
+   harvest session refused a form (the run session then compiles the file whole and reports it)"
+  [ctx img key lay rec logical nsf p]
+  (let [w (str (fs/dirname rec) "/work")]
+    (fs/rm-rf w)
+    (fs/mkdirs w)
+    (try
+      (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)})
+      (fs/copy-file (str lay "/" logical) (str w "/" logical))
+      (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            r (inc-session! ctx img w ["macros" "library"] stream)
+            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
+        (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
+          false
+          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
+              (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil)
+              (records/stamps lay rec)
+              true)))
+      (catch :default _ false)
+      (finally (fs/rm-rf w)))))
+
+(defn- run-incremental
+  "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
+   file that is not .vs, a program that composes libraries in front of it, VS_RUN_SESSION=0): the caller runs it whole"
+  [ctx file args capture]
+  (let [img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)]
+    (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+               (fs/file? (b/path ctx img)) (fs/file? abs)
+               (empty? (:libs (b/compose ctx abs false))))
+      (let [img (b/path ctx img)
+            raw (or (fs/read-text abs) "")
+            forms (ses/split-forms raw)
+            nsf0 (ses/ns-form forms)
+            nsn (or (inc-ns-name nsf0) "user")
+            nsf (or nsf0 "(ns user)")
+            key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)
+            rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
+            lay (str rd "/src")
+            rec (str rd "/records")
+            logical (fs/basename abs)
+            _ (fs/mkdirs lay)
+            _ (fs/mkdirs rec)
+            _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
+            part (fn [] (ses/partition-set rec lay [nsn] rd true))
+            p0 (part)
+            spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
+                             (:fresh p0)))
+            need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
+            p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
+            defs (inc-defs p)
+            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs)
+            bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
+            _ (when (and (seq defs) (not (fs/file? bundle)))
+                (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
+                (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
+                  (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)})
+                  (fs/rename tmp bundle)))
+            w (or (fs/temp-dir (b/tmpdir ctx) "vs-run-session") (die "run: no scratch directory" 1))
+            rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))]
+        (try
+          (fs/copy-file abs (str w "/" logical))
+          (when (seq defs) (fs/copy-file bundle (str w "/run.vsrb")))
+          (fs/write-file (str w "/requests")
+                         (str (if (seq defs) (rq "inst" 1 "run.vsrb") "") (if nsf0 "" (rq "eval" 2 nsf))
+                              (rq "load" 3 logical) (rq "quit" 4 "")))
+          (let [r (h/proc-run (vec (concat [(b/embedder ctx) "--run" (str w "/requests") "--exec-load" "abi"
+                                            "--dir" (str w "::/.vss") "--dir" (str (:pwd ctx) "::/")
+                                            img "session" "exec" "lazy" logical "--"]
+                                           args))
+                              {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+            {:exit (:exit r) :out (or (:out r) "")})
+          (finally (fs/rm-rf w)))))))
+
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
   [ctx text]
@@ -205,6 +312,8 @@
             (mesh-run cctx src workers args capture))))
       (> workers 1) (mesh-run cctx file workers args capture)
       :else
+    (if-let [r (when (= mode :run) (run-incremental cctx file args capture))]
+      r
     (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
       (do (run-cache-emit-unres! ctx (:unres hit))
           (run-module-exec ctx file (:module hit) args capture))
@@ -246,7 +355,7 @@
                     (when (= mode :run) (run-fast-put! cctx abs module names n))
                     (run-cache-emit-unres! ctx n)
                     (run-module-exec ctx file module args capture))))))
-          (finally (fs/rm-rf tmp))))))))
+          (finally (fs/rm-rf tmp)))))))))
 (defn- eval-bb-out!
   "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
    final `nil` line dropped (bb-style); the run's exit code. aot/vs.c's THE -e ENTRY prints a hit's run the same way."
