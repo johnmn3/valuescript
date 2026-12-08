@@ -1,0 +1,21 @@
+K's fast-path gate, 2026-12-08 (k_gate_driver.vs.txt: kernel.vs's two raw-crypto-body splices under the kernel's memory import, transpiled with {:keystream? true}; k_gate_harness.wat.txt: RFC 8032 7.1 TESTs 1-2, FIPS 180-4 SHA-512("abc"), four rejects). Driver compiled by /home/user/valuescript/bin/vs at 8062c6b6781; wasmtime 45.0.1, wabt 1.0.39. The first wabt call below omitted --enable-multi-memory (the kernel names its memory $data in every load), the second used the landing's flags.
+
+start 02:17:10 AM ET
+compile rc=0 243s
+emit rc=0 11s
+wrote kcrypto.wat 115561 bytes
+kcrypto.wat:1:8803: error: Specifying memory variable is not allowed
+...512_stream_init (param $st i32) (i64.store $data (local.get $st) (i64.cons...
+                                    ^^^^^^^^^
+kcrypto.wat:1:8867: error: unexpected token (, expected ).
+...$st) (i64.const 0x6a09e667f3bcc908)) (i64.store $data offset=8 (local.get ...
+                                        ^
+wabt rc=1
+ks calls: 0 · ks_lowered export: 1
+harness rc=1
+--- re-assembled with the landing's own flags (toolchain/vs-build.vs:772: --enable-threads --enable-exceptions --enable-multi-memory) ---
+wabt rc=0
+exports: ed25519_map_to_point ed25519_mul_add ed25519_public_key ed25519_scalarmult ed25519_sign ed25519_verify ks_lowered sha512 sha512_stream_final sha512_stream_init sha512_stream_update
+wasmtime run -W threads=y -W shared-memory=y --preload env=env.wasm --preload kernel=kcrypto.wasm main.wasm
+KPARITY ok=11 bad=00
+harness rc=0

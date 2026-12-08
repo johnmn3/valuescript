@@ -1,0 +1,27 @@
+(ns kcrypto-driver
+  "K's fast-path gate: the two bodies kernel.vs now splices, marked :raw-memory exactly as kernel.vs's raw-crypto-body
+   marks them (the same two defns, copied — kernel.vs keeps them private), under the kernel's own memory import, emitted
+   by transpile with {:keystream? true} (the K1 kernel leg's flag). A defn the marking missed would lower to a ks.vs shim
+   call this module does not import, and wabt would refuse it."
+  (:require [vs.wasm.transpile :as tp]
+            [vs.kernel.wasm.sha512 :as sha512]
+            [vs.kernel.wasm.ed25519 :as ed]))
+
+(defn- raw-defn [f]
+  (if (and (seq? f) (or (= (first f) 'wasm/defn) (= (first f) 'wasm/defn-)))
+    (let [h (first f) nm (second f) a (nth f 2) more (drop 3 f)]
+      (if (map? a)
+        (apply list h nm (assoc a :raw-memory true) more)
+        (apply list h nm {:raw-memory true} a more)))
+    f))
+(defn- raw-crypto-body [body] (reduce (fn [acc f] (conj acc (raw-defn f))) [] body))
+
+(let [out (first *command-line-args*)
+      form (apply list (cons 'wasm/module
+                             (reduce into []
+                                     ['[(wasm/import env/memory :memory 1 32768 :shared :as data)]
+                                      (raw-crypto-body sha512/body)
+                                      (raw-crypto-body ed/body)])))
+      wat (tp/vs-to-wat form {:keystream? true})]
+  (spit out wat)
+  (println "wrote" out (count wat) "bytes"))

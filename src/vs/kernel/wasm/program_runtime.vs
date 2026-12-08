@@ -128,6 +128,15 @@
      (wasm/import kernel/aes_gcm_init [:i32 :i32])
      (wasm/import kernel/aes_gcm_encrypt [:i32 :i32 :i32 :i32 :i32 :i32 :i32])
      (wasm/import kernel/aes_gcm_decrypt [:i32 :i32 :i32 :i32 :i32 :i32 :i32])
+     ;; #21 (2026-12-08): the kernel's own SHA-512 and Ed25519 (sha512.vs, ed25519.vs, spliced into kernel.vs) — the
+     ;; rt-crypto-ed25519-* / rt-crypto-sha512 rows below call them
+     (wasm/import kernel/sha512 [:i32 :i32 :i32 :i32] :- :none)
+     (wasm/import kernel/ed25519_public_key [:i32 :i32 :i32] :- :none)
+     (wasm/import kernel/ed25519_sign [:i32 :i32 :i32 :i32 :i32] :- :none)
+     (wasm/import kernel/ed25519_verify [:i32 :i32 :i32 :i32 :i32])
+     (wasm/import kernel/ed25519_scalarmult [:i32 :i32 :i32 :i32])
+     (wasm/import kernel/ed25519_mul_add [:i32 :i32 :i32 :i32 :i32 :i32])
+     (wasm/import kernel/ed25519_map_to_point [:i32 :i32 :i32 :i32 :i32] :- :none)
      (wasm/import kernel/eve_is_nil [:i32])
      (wasm/import kernel/vec_count [:i32])
      (wasm/import kernel/vec_nth_off [:i32 :i32] :as k_vnth)
@@ -33406,6 +33415,117 @@
          (wasm/when (wasm/< st 0) (wasm/unreachable))
          (wasm/when (wasm/= st 1) (wasm/set! r (out_of c buf n)))
          (kernel/crypto_stage_release (wasm/+ (wasm/+ 480 ap) n))
+         r))
+     ;; #21 (2026-12-08): SHA-512 and Ed25519 (RFC 8032 §5.1, cofactorless verify) with the edwards25519 group rows, the
+     ;; kernel's own (sha512.vs, ed25519.vs) — what eve.crypto's crypto/vs adapter called through the standalone
+     ;; ed25519.wasm, now rows: no :require-wasm module, so a program that verifies links on the mesh. Each row stages
+     ;; every operand and the work region in ONE kernel/crypto_stage raw region, as the AES rows do (the bodies are
+     ;; :raw-memory in kernel.vs), every byte a kernel export reads written by the row first; key material passes
+     ;; through and is forgotten. Shapes are the caller's to check (vs.crypto / eve.crypto); a row traps (unreachable)
+     ;; on a shape that reached it anyway — except verify, which answers false for a key that is not 32 bytes or a
+     ;; signature that is not 64, as RFC 8032 verify refuses them. Answers in the kind of the first argument (binary in,
+     ;; binary out).
+     ;;   rt-crypto-sha512 s                       -> the 64-byte digest (FIPS 180-4)
+     ;;   rt-crypto-ed25519-public-key seed        -> the 32-byte public key of a 32-byte seed (§5.1.5)
+     ;;   rt-crypto-ed25519-sign seed m            -> the 64-byte signature R ‖ S (§5.1.6)
+     ;;   rt-crypto-ed25519-verify pub m sig       -> true / false (§5.1.7: S ≥ L, a non-canonical key or R refused)
+     ;;   rt-crypto-ed25519-scalarmult s p         -> the encoding of [s]P (s 32 LE bytes, all 256 bits), nil if P is no point
+     ;;   rt-crypto-ed25519-mul-add a p b q        -> the encoding of [a]P + [b]Q, nil if either is no point
+     ;;   rt-crypto-ed25519-map-to-point u0 u1     -> RFC 9380 G.2's clear_cofactor(map(u0) + map(u1)), 32 bytes
+     ;; block: work region W [0,4352) · map scratch S [4352,6400) · KEY [6400,6432) · SIG [6432,6496) (mul-add: P
+     ;; [6432,6464), b [6464,6496)) · PT2 [6496,6528) · OUT [6528,6592) · MSG [6592, 6592+n)
+     (wasm/defn- ed_need [x n]
+       (wasm/when (wasm/zero? (bytesp x)) (wasm/unreachable))
+       (wasm/when (wasm/not= (bytes_len x) n) (wasm/unreachable))
+       0)
+     (wasm/defn- ed_stage [n]
+       (wasm/let [blk 0]
+         (wasm/set! blk (kernel/crypto_stage (wasm/+ n 6592)))
+         (wasm/when (wasm/< blk 0) (oom_blk))
+         blk))
+     (wasm/defn rt_crypto_sha512 {:export "prog:vs.core/rt-crypto-sha512"} [s]
+       (wasm/let [n 0 blk 0 r 0]
+         (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
+         (wasm/set! n (bytes_len s))
+         (wasm/set! blk (ed_stage n))
+         (wasm/drop (put_bytes blk 6592 s n))
+         (kernel/sha512 (wasm/+ blk 6592) n (wasm/+ blk 6528) blk)
+         (wasm/set! r (out_of s (wasm/+ blk 6528) 64))
+         (kernel/crypto_stage_release (wasm/+ n 6592))
+         r))
+     (wasm/defn rt_crypto_ed25519_public_key {:export "prog:vs.core/rt-crypto-ed25519-public-key"} [k]
+       (wasm/let [blk 0 r 0]
+         (wasm/drop (ed_need k 32))
+         (wasm/set! blk (ed_stage 0))
+         (wasm/drop (put_bytes blk 6400 k 32))
+         (kernel/ed25519_public_key (wasm/+ blk 6400) (wasm/+ blk 6528) blk)
+         (wasm/set! r (out_of k (wasm/+ blk 6528) 32))
+         (kernel/crypto_stage_release 6592)
+         r))
+     (wasm/defn rt_crypto_ed25519_sign {:export "prog:vs.core/rt-crypto-ed25519-sign"} [k m]
+       (wasm/let [n 0 blk 0 r 0]
+         (wasm/drop (ed_need k 32))
+         (wasm/when (wasm/zero? (bytesp m)) (wasm/unreachable))
+         (wasm/set! n (bytes_len m))
+         (wasm/set! blk (ed_stage n))
+         (wasm/drop (put_bytes blk 6400 k 32))
+         (wasm/drop (put_bytes blk 6592 m n))
+         (kernel/ed25519_sign (wasm/+ blk 6400) (wasm/+ blk 6592) n (wasm/+ blk 6528) blk)
+         (wasm/set! r (out_of k (wasm/+ blk 6528) 64))
+         (kernel/crypto_stage_release (wasm/+ n 6592))
+         r))
+     (wasm/defn rt_crypto_ed25519_verify {:export "prog:vs.core/rt-crypto-ed25519-verify"} [p m g]
+       (wasm/let [n 0 blk 0 ok 0]
+         (wasm/when (wasm/zero? (bytesp p)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp m)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (bytesp g)) (wasm/unreachable))
+         (wasm/when (wasm/not= (bytes_len p) 32) (wasm/return (box_bool 0)))
+         (wasm/when (wasm/not= (bytes_len g) 64) (wasm/return (box_bool 0)))
+         (wasm/set! n (bytes_len m))
+         (wasm/set! blk (ed_stage n))
+         (wasm/drop (put_bytes blk 6400 p 32))
+         (wasm/drop (put_bytes blk 6432 g 64))
+         (wasm/drop (put_bytes blk 6592 m n))
+         (wasm/set! ok (kernel/ed25519_verify (wasm/+ blk 6400) (wasm/+ blk 6592) n (wasm/+ blk 6432) blk))
+         (kernel/crypto_stage_release (wasm/+ n 6592))
+         (box_bool (wasm/= ok 1))))
+     (wasm/defn rt_crypto_ed25519_scalarmult {:export "prog:vs.core/rt-crypto-ed25519-scalarmult"} [s p]
+       (wasm/let [blk 0 r 0]
+         (wasm/drop (ed_need s 32))
+         (wasm/drop (ed_need p 32))
+         (wasm/set! blk (ed_stage 0))
+         (wasm/drop (put_bytes blk 6400 s 32))
+         (wasm/drop (put_bytes blk 6432 p 32))
+         (wasm/when (wasm/= (kernel/ed25519_scalarmult (wasm/+ blk 6400) (wasm/+ blk 6432) (wasm/+ blk 6528) blk) 1)
+           (wasm/set! r (out_of s (wasm/+ blk 6528) 32)))
+         (kernel/crypto_stage_release 6592)
+         r))
+     (wasm/defn rt_crypto_ed25519_mul_add {:export "prog:vs.core/rt-crypto-ed25519-mul-add"} [a p b q]
+       (wasm/let [blk 0 r 0]
+         (wasm/drop (ed_need a 32))
+         (wasm/drop (ed_need p 32))
+         (wasm/drop (ed_need b 32))
+         (wasm/drop (ed_need q 32))
+         (wasm/set! blk (ed_stage 0))
+         (wasm/drop (put_bytes blk 6400 a 32))
+         (wasm/drop (put_bytes blk 6432 p 32))
+         (wasm/drop (put_bytes blk 6464 b 32))
+         (wasm/drop (put_bytes blk 6496 q 32))
+         (wasm/when (wasm/= (kernel/ed25519_mul_add (wasm/+ blk 6400) (wasm/+ blk 6432) (wasm/+ blk 6464) (wasm/+ blk 6496)
+                                                    (wasm/+ blk 6528) blk) 1)
+           (wasm/set! r (out_of a (wasm/+ blk 6528) 32)))
+         (kernel/crypto_stage_release 6592)
+         r))
+     (wasm/defn rt_crypto_ed25519_map_to_point {:export "prog:vs.core/rt-crypto-ed25519-map-to-point"} [u0 u1]
+       (wasm/let [blk 0 r 0]
+         (wasm/drop (ed_need u0 32))
+         (wasm/drop (ed_need u1 32))
+         (wasm/set! blk (ed_stage 0))
+         (wasm/drop (put_bytes blk 6400 u0 32))
+         (wasm/drop (put_bytes blk 6432 u1 32))
+         (kernel/ed25519_map_to_point (wasm/+ blk 6400) (wasm/+ blk 6432) (wasm/+ blk 6528) blk (wasm/+ blk 4352))
+         (wasm/set! r (out_of u0 (wasm/+ blk 6528) 32))
+         (kernel/crypto_stage_release 6592)
          r))
      ;; ── CRYPTO boundary rows ── end
      ;; ── NUMPRINT boundary rows: sort, gensym, write ── begin

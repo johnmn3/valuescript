@@ -49,7 +49,9 @@
             [vs.kernel.wasm.attest  :as ats]
             [vs.kernel.wasm.numtower :as nt]
             [vs.kernel.wasm.hmemo   :as hmo]
-            [vs.kernel.wasm.thread-word :as thw]))
+            [vs.kernel.wasm.thread-word :as thw]
+            [vs.kernel.wasm.sha512  :as sha512]
+            [vs.kernel.wasm.ed25519 :as ed]))
 
 ;; Build a (wasm/module …) list by stitching the imports vector together
 ;; with each child module's body vector, then wrapping in
@@ -72,6 +74,18 @@
 ;;   => [1..10 100 200 300 nil nil nil nil nil nil 1000]   ✗
 ;;   (reduce into [] [<same two>])
 ;;   => [1..10 100..1000]                                  ✓
+;; raw-crypto-body: the body's forms with every defn marked :raw-memory (its attribute map given one, or the key added)
+;; — what aes.vs and gcm.vs spell in their own source, applied here so sha512.vs and ed25519.vs stay the same text the
+;; standalone ed25519_module.vs splices (a standalone module is plaintext: the flag changes nothing there)
+(defn- raw-defn [f]
+  (if (and (seq? f) (or (= (first f) 'wasm/defn) (= (first f) 'wasm/defn-)))
+    (let [h (first f) nm (second f) a (nth f 2) more (drop 3 f)]
+      (if (map? a)
+        (apply list h nm (assoc a :raw-memory true) more)
+        (apply list h nm {:raw-memory true} a more)))
+    f))
+(defn- raw-crypto-body [body] (reduce (fn [acc f] (conj acc (raw-defn f))) [] body))
+
 (def module-body
   (reduce into []
     [ '[(wasm/import env/memory :memory 1 32768 :shared :as data)]
@@ -184,7 +198,18 @@
       ;; thread_word.vs — THE PER-THREAD RUNTIME WORDS (model-migration P6, census V12): rand's state, the STM transaction
       ;; in force and a foreign thread's binding base, ThreadUnsafe_ globals of the instance where program_runtime.vs's box
       ;; table kept one word for every thread. LAST, after hmemo.vs, so every existing function and global keeps its index.
-      thw/body ]))
+      thw/body
+      ;; sha512.vs + ed25519.vs — THE KERNEL'S ED25519 (#21, 2026-12-08): SHA-512 and Ed25519 (RFC 8032 §5.1) with the
+      ;; edwards25519 group rows (scalarmult, mul-add, map-to-point), the bodies ed25519_module.vs splices into the
+      ;; standalone ed25519.wasm, here so program_runtime.vs's rt-crypto-ed25519-* / rt-crypto-sha512 rows call them as
+      ;; its SHA-256 and AES rows call sha256.vs and aes.vs — no :require-wasm module, so a program that verifies a
+      ;; signature links on the mesh (a merged module's memory refuses the mesh link: boot.vs lk_mesh_sec5, die 79,
+      ;; MEASURED 2026-12-08) and reads no ed25519.wasm beside it. Every defn :raw-memory (raw-crypto-body): the rows stage
+      ;; every operand and the work region in a kernel/crypto_stage raw region, as the AES rows do, so the K1 build does
+      ;; not lower the field arithmetic's loads and stores to ks.vs shim calls. Every symbol `ed_`/`ED_`/`ed25519_`/
+      ;; `sha512` prefixed. LAST, after thread_word.vs, so every existing function and global keeps its index.
+      (raw-crypto-body sha512/body)
+      (raw-crypto-body ed/body) ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))
