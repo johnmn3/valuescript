@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_hold_reset
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5c79409831fe1b3b80b87ed6d97da80b21c87053e91194afd1be93ca4667f4ee 482
-module kbody k1.body sha256:d1ed6c80435a196a37c3a24ec0d9509e55fd5be54b9048367db682025b368893 7 mode=k1
+module kbody k1.body sha256:f9368f2e81a1b5f159c69706dbcd76e671013a95bcd5cc27e3159c1b74956d81 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-hold-reset"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

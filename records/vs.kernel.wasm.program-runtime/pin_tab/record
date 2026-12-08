@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pin_tab
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e50a6c769fba9ac8e344ca5d081b72f4791c09c57ab7717d20b613b5195da991 394
-module kbody k1.body sha256:490c6fe170f297d31f1b7d289158089ecd5b639fed49204006859867469f9db7 54 mode=k1
+module kbody k1.body sha256:1192ce887be1ab7764242ae9bf692096357195cfb62e3d6ac211d2f97aae0657 54 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

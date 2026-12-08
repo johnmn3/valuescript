@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_atroff
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:62de645e36673681133809286a932f7f8bf3d81e322389e980614864f55b9fdd 121
-module kbody k1.body sha256:d1d740e2e57c810c0f7e8746416ec7724de5e1e738f37f9a2c70b4cb7dd8fd79 8 mode=k1
+module kbody k1.body sha256:ce9bd1fad27e0bc86d1a6b563aabccdb7d935f5fd001ca41b5692a589a2ba8ab 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-trace-off"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

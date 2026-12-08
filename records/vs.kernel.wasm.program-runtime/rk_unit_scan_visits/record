@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_unit_scan_visits
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8cb11bdf04b5d1cdf25ed677dbf47bb3c09fab06ad7130a72e2c4abce7a88329 98
-module kbody k1.body sha256:d50d09321c78038178a6f2d87edef1b8e33028f2a31e6ceb9d38e65d4ee23f38 7 mode=k1
+module kbody k1.body sha256:19ee141c9af1c68b29941fd24cefab6f2e55919b762f6474568f04f7150fbfea 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-unit-scan-visits"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
