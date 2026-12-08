@@ -6,6 +6,7 @@ form-count
 form-list?
 form-nth
 nil?
+not
 reader-symbol-name
 reader-symbol?
 reset!
@@ -13,7 +14,9 @@ str
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer/accumulator-3
 vs.analyzer/f1-core-head?
+vs.analyzer/reader-accum-push
 vs.analyzer/zh-const-arg?
+vs.analyzer/zh-hoist-lets
 vs.analyzer/zh-l
 vs.analyzer/zh-n
 vs.analyzer/zh-push-helper!

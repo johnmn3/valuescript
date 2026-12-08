@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/esc-bound-local?
+source src/vs/analyzer.vs
+span sha256:198571f29d56a9090e4e037f28cc3fc89355e22b1565020efd084f2d80f860a3 144
+module fn fn.wasm sha256:090fe38f09eedd6ecbaa461d83e56df9c8be029ee5512299ef314b2511f0044c 868 kind=1
+leaf fn 0 "vs.analyzer/scope-local"
+layout value
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb

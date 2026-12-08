@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/quote-built
+source src/vs/analyzer.vs
+span sha256:04731ff415ce249b6e08f9441a57b31eacd2613ff3b6fa986c81f3715ca78a25 517
+module fn fn.wasm sha256:1cc9e42b1d7c864a39871715eadc8c5f79b8ef1ee42613de70c4944d0c05b01b 2400 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "hash-map"
+leaf fn 10 "array-map"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf fn 13 "vs.analyzer/form-set?"
+leaf fn 14 "hash-set"
+leaf fn 15 "list"
+inline vs.analyzer/quote-els
+layout value
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb

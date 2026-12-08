@@ -66,8 +66,8 @@ changing the compiler or the kernel.
 - **Main moves only with its packs and a current front seed.** John, 2026-12-08, after main 0bb9c5dbd42 changed two
   front sources with neither and his Mac's `vs upgrade` rebuilt the front: "We don't force users to rebuild sources in
   this way, after an upgrade." Before any push to main, `toolchain/engine-prebuilt/check-pin.sh <commit>` passes: every
-  pinned host's pack is of that commit's sources and every `src/vs/main/front.sources` row hashes equal. The tracked
-  `.githooks/pre-push` runs it (`scripts/install-git-hooks` wires it). Never push main with hooks off, from a clone
+  pinned host's pack is of that commit's sources and every `src/vs/main/front.sources` row hashes equal. A pre-push hook runs it
+  (`check-pin.sh --install-hook` writes it into the clone's hooks directory, once per clone). Never push main with hooks off, from a clone
   without them, or through the API. Source that is not ready with its packs goes to a branch, and the pack builder
   lands it.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added

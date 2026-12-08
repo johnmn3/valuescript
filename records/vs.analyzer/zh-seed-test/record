@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/zh-seed-test
+source src/vs/analyzer.vs
+span sha256:6b489fd403219c6ee589177a50b885aa4f6e67bbb445fdfd18dd3f8f965a7a92 689
+module fn fn.wasm sha256:40b55b217cce1e086955dc0d150e6d94bc234c6252cff82a4ef5e903cabd3a3d 718 kind=1
+leaf fn 0 "if"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vector?"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "map?"
+leaf fn 7 "record?"
+leaf fn 8 "nil?"
+leaf fn 9 "meta"
+leaf fn 10 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout none
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
