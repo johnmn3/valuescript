@@ -1,6 +1,6 @@
 (ns binary-abi-test
   "The binary ABI's conformance battery (vs/docs/abi.md): a binary value is an ordinary string, byte-addressed —
-   `.-length` bytes long, `.charCodeAt` its byte, `.substring` its byte span (UP1 A1: `count` / `subs` / `nth` read a
+   `.-length` bytes long, `.charCodeAt` its byte, `.slice` its byte span (`.substring` is the JDK's char-indexed method in a user namespace, docs/abi.md, c6283; UP1 A1: `count` / `subs` / `nth` read a
    string's chars at the application level; a byte that begins no UTF-8 sequence is a char of its own).
    Every EVE host that claims the ABI runs this file unmodified, so it asserts only what the ABI
    promises on every host: `byte`, `bytes`, the readers over binary payloads, `spit` -> `slurp` round trips, the edge
@@ -119,13 +119,15 @@
   (testing ".charCodeAt is the byte, 0-255"
     (is (every? (fn [b] (= b (.charCodeAt all-bytes b))) edge))
     (is (= 195 (.charCodeAt (str (char 233)) 0))))
-  (testing ".substring slices bytes exactly, through a UTF-8 character too; subs slices chars (UP1 A1)"
-    (is (= [2 255] (codes (.substring (bytes (vs.core/byte 1) (vs.core/byte 2) (vs.core/byte 255) (vs.core/byte 0)) 1 3))))
-    (is (= [255 0] (codes (.substring (bytes (vs.core/byte 1) (vs.core/byte 2) (vs.core/byte 255) (vs.core/byte 0)) 2))))
-    (is (= [195] (codes (.substring "é" 0 1))))
-    (is (= [169] (codes (.substring "é" 1))))
+  (testing ".slice slices bytes exactly, through a UTF-8 character too; in a user namespace .substring and subs slice chars (docs/abi.md: the byte view is .slice in every namespace, .substring the JDK's here, c6283)"
+    (is (= [2 255] (codes (.slice (bytes (vs.core/byte 1) (vs.core/byte 2) (vs.core/byte 255) (vs.core/byte 0)) 1 3))))
+    (is (= [255 0] (codes (.slice (bytes (vs.core/byte 1) (vs.core/byte 2) (vs.core/byte 255) (vs.core/byte 0)) 2 4))))
+    (is (= [195] (codes (.slice "é" 0 1))))
+    (is (= [169] (codes (.slice "é" 1 2))))
+    (is (= "é" (.substring "é" 0 1)))
+    (is (= "" (.substring "é" 1)))
     (is (= "é" (subs "é" 0 1)))
-    (is (= edge (mapv (fn [b] (.charCodeAt (.substring all-bytes b (inc b)) 0)) edge))))
+    (is (= edge (mapv (fn [b] (.charCodeAt (.slice all-bytes b (inc b)) 0)) edge))))
   (testing "= is byte-for-byte equality"
     (is (= (vs.core/byte 255) (subs (bytes (vs.core/byte 0) (vs.core/byte 255)) 1)))
     (is (= (bytes (vs.core/byte 1) (vs.core/byte 2)) (bytes (vs.core/byte 1) (vs.core/byte 2))))
