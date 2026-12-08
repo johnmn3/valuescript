@@ -838,9 +838,21 @@
             (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
                   d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
-                  _ (mp/delete! (str tree "/" d "/encode.out"))
-                  [crc ctext] (try (kernel-census! tree aot port "k1" ".work/vs-build-k/ke.wasm" d jobs)
-                                   (catch Exception e [1 (str "kernel-census: " (ex-message e) "\n")]))
+                  ;; THE CENSUS'S KEY: what its output reads — the port's bytes, the encoder, the mode. An encode.out kept
+                  ;; under the same key is the census's own output for these inputs, reused (MEASURED 2026-12-08: the
+                  ;; census of program_runtime.vs, 3,179 defns at 4 jobs, 18 min on this box, then the build stopped at
+                  ;; its next step; the rerun repaid all of it for identical bytes)
+                  ckey (str (sha-file (str tree "/" port)) " " (sha-file ke) " k1")
+                  kept (and (> (mp/file-size (str tree "/" d "/encode.out")) 0) (> (mp/file-size (str tree "/" d "/census.log")) 0)
+                            (= ckey (try (file/read-file (str tree "/" d "/encode.key")) (catch Exception _ ""))))
+                  _ (when (not kept) (mp/delete! (str tree "/" d "/encode.out")) (mp/delete! (str tree "/" d "/encode.key")))
+                  [crc ctext] (if kept
+                                [0 (str "kernel-census: kept (encode.key unchanged: the port, ke.wasm, k1)\n" (file/read-file (str tree "/" d "/census.log")))]
+                                (try (kernel-census! tree aot port "k1" ".work/vs-build-k/ke.wasm" d jobs)
+                                     (catch Exception e [1 (str "kernel-census: " (ex-message e) "\n")])))
+                  _ (when (and (not kept) (= crc 0) (contains-text? ctext "refused 0 · failed 0"))
+                      (file/write-file (str tree "/" d "/census.log") (str (last-line ctext) "\n"))
+                      (file/write-file (str tree "/" d "/encode.key") ckey))
                   _ (file/write-file cl ctext)]
               (cond
                 (not= crc 0) (do (say! (str "vs-build: census " p ": " (last-line ctext) " (" cl ")")) [1 (mp/buf-str out) unchecked])
@@ -859,9 +871,18 @@
                                             [1 (str "wat2wasm: " (tail-bytes (str (:out r) (:err r)) 300))]
                                             (kernel-encode-parity (str tree "/" d "/port.wasm") (str tree "/" d "/encode.out")))))))
                       _ (when ptext (file/write-file pl ptext))
+                      ;; the records by toolchain/kernel-records.vs, its own process: this program is compiled in
+                      ;; windows, and a windowed program's call of a served library fn at 7 or 8 arguments throws
+                      ;; `Wrong number of args` (the pair has no dispatcher at 7 or 8, docs/dynamic-link-abi.md; MEASURED
+                      ;; 2026-12-08, vs.toolchain.records/kernel-records' 8, direct and by apply); the tool compiles whole
                       [rrc rtext] (when (= prc 0)
-                                    (try [0 (trimmed (with-out-str (records/kernel-records tree (str tree "/" port) ns (str tree "/" d) (str tree "/" d "/encode.out") minter (str tree "/records") "records")))]
-                                         (catch Exception e [1 (str "kernel-records: " (ex-message e))])))
+                                    (let [krw (str w "/kernel-records.wasm")]
+                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree} (str w "/kr.log")))
+                                        [1 (str "kernel-records.vs did not compile (" w "/kr.log)")]
+                                        (let [r (host/proc-run [aot "--host" "--env" (str "PWD=" tree) "--env" (str "VS_DIR=" tree) "--dir" "/::/" krw
+                                                                port ns d (str d "/encode.out") minter "records"]
+                                                               {:cwd tree :in :null :out :capture :err :capture})]
+                                          [(:exit r) (trimmed (str (:out r) (:err r)))]))))
                       _ (when rtext (file/write-file rl (str rtext "\n")))]
                   (cond
                     (not= prc 0) (do (say! (str "vs-build: parity " p ": " (last-line ptext))) [1 (mp/buf-str out) unchecked])
