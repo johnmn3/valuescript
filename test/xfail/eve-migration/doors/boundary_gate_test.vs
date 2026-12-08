@@ -1,3 +1,4 @@
+;; gaps: EM4-C8 · constraints: EM4/C8
 (ns em4.boundary-gate-test
   "EM4 C8 — the atom-boundary gate on VS (ARCHITECTURE.md §4.0; vs/docs/
    contention-domains.md §4): a nested value read from atom A is stored into atom B, A is overwritten and its pages

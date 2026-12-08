@@ -1,3 +1,4 @@
+;; gaps: L00-K0 · constraints: L00 the fixed-point failure's producer
 (ns alloc-block-alignment-test
   (:require [clojure.test :refer [deftest is testing]]))
 

@@ -1,3 +1,4 @@
+;; gaps: EM4-RATIO · constraints: EM4 held half (program_runtime.vs $ratl)
 ;; ratio_literal_test.vs — EM4 held half (2026-10-20 ET): a ratio literal whose numerator or denominator is past 18
 ;; digits reads as Clojure reads it — Numbers.divide(BigInteger, BigInteger): reduced, the sign on the numerator, a
 ;; whole result a Long when it fits, else a BigInt. Red-first: the committed builder's reader traps on the first such

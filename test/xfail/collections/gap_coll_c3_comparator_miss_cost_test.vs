@@ -1,3 +1,4 @@
+;; gaps: GAP-COLL-1 · constraints: L08/C3
 ;; vs-test-timeout: 900
 ;; gap_coll_c3_comparator_miss_cost_test.vs — L08 C3 (GAP-COLL-1's price).
 ;;

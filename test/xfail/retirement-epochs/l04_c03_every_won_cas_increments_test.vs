@@ -1,3 +1,4 @@
+;; gaps: RE-2 RE-8 · constraints: L04/C3
 ;; vs-test-timeout: 120
 (ns l04-c03-every-won-cas-increments-test
   "L04 C3 -- FAILS TODAY (R2: [0 0 ...]; R12: re_m4a 1 passed 1 failed).

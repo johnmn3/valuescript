@@ -1,3 +1,4 @@
+;; gaps: RE-2 · constraints: L04/C7
 ;; vs-test-timeout: 180
 (ns l04-c07-no-free-under-a-reader-at-the-current-epoch-test
   "L04 C7 -- FAILS TODAY (R4: the counters row does not exist; R7 is vacuous).

@@ -1,3 +1,4 @@
+;; gaps: RE-2 · constraints: L04/C2
 ;; vs-test-timeout: 180
 (ns l04-c02-pinned-reader-keeps-its-version-test
   "L04 C2 -- FAILS TODAY (R3: js/kr.retire_sweep RUN-TRIP; R4: js/kr.retire_counters

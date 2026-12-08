@@ -1,3 +1,4 @@
+;; gaps: ALLOC-12 · constraints: L03/C30 L03/C31
 ;; vs-test-timeout: 300
 (ns alloc-census-api-test
   "ALLOC-12 — C30, C31. Constraints: L03.

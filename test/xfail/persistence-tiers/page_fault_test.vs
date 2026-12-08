@@ -1,3 +1,4 @@
+;; gaps: G12 G6 · constraints: L14/C6 L14/C18 L14/M2
 (ns page-fault-test
   "L14 C6 / C18 / M2 (G12, G6) — readers resolve a child through its page CID, as VSv1 did (1b37d45e:src/vs/eve/sio.js:713
    parseExtCIDAddr): a slot whose page this slab does not hold is a PAGE FAULT — the kernel's exception tag, caught at the

@@ -1,3 +1,4 @@
+;; gaps: RAM-05 · constraints: C15
 (ns carried-name-test
   "RAM-05, C15 — the launcher's \"already carried by the artifact\" test matches a whole namespace name.
 

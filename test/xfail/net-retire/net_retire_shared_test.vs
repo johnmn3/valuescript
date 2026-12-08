@@ -1,3 +1,4 @@
+;; gaps: MD-4 · constraints: MD-4
 (ns net-retire-shared-test
   "RED-FIRST (MD-4, 2026-10-19): vs.net.remote-atom retires a block its new value still reaches. A block shared by two
    positions — the old value's :a and the inside of :s — is walked as old when :a is dropped (walks-of stops the old walk

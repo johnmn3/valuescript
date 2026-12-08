@@ -1,3 +1,4 @@
+;; gaps: JIT-01 · constraints: C2 C6
 (ns kl-c2-wide-arms-test
   "JIT-01 - C2/C6 (audit B2, round 2): a fixed arm of eight or more parameters dispatches at exactly its own count - alone, or beside a rest arm whose required count is at least the arm's (the sets Clojure accepts; round 5, audit M2) - through the name or through the fn's value, one wide arm or two on one name; the rest arm takes every other count at or above its minimum."
   (:require [clojure.test :refer [deftest is testing]]))

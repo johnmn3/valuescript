@@ -1,3 +1,4 @@
+;; gaps: L04-R6 · constraints: L04 round 6
 ;; vs-test-timeout: 300
 (ns l04-watch-write-keeps-held-versions-test
   "L04 round 6 -- a WATCHED write retires like an unwatched one, and it must not take cover from a version the program

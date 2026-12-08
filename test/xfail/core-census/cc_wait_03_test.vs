@@ -1,3 +1,4 @@
+;; gaps: CC-WAIT-03 · constraints: L09 round 5 M1 (mesh-only)
 ;; CC-WAIT-03 — `wait-any` blocks until the first member settles.
 ;;
 ;; MESH-ONLY (L09 round 5, M1; master plan rule 5: no permanently red file in the default suite). Its one assertion group is "wait-any blocks until a member settles on another thread".

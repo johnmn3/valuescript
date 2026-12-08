@@ -1,0 +1,6 @@
+# .block-read-callers — the files scripts/check-block-reads lets read an atom block by block outside the atom library
+# (atom.broker docs/vsv2-cutover/GAPS.md, "The reader's half": every app reads its atom with get / nth, and the library
+# fetches what the reads reach). One path per line, then " # " and why it is kept. An unlisted file with a block-level
+# fetch, page read, prefetch, snapshot decode or hand-rolled presigned read fails the check (REFUSED); a listed file with
+# none left, or gone, fails it (STALE); a line without its reason fails it (KEPT).
+scripts/gen-net-fixtures.vs # tooling, not an app: the G1 fixture writer cuts a value into its wire blobs with the walker (vs.net.blobs) to record them; it opens no atom

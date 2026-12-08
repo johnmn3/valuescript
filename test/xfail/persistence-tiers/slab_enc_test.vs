@@ -1,3 +1,4 @@
+;; gaps: G11 T14 · constraints: L14/C7 L05/C12
 (ns slab-enc-test
   "L14 C7 / L05 C12 — slab encryption at rest (G11, T14). Decided 2026-10-13: build the
    in-memory keystream encryption now; default ON for network atoms, default OFF for local atoms;

@@ -1,3 +1,4 @@
+;; gaps: RAM-06 · constraints: C21
 (ns git-dep-sha-opt-test
   "RAM-06, C21 — the `:sha` option spelling of a git coordinate resolves through the same fetch step as C19.
 

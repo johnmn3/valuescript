@@ -1,3 +1,4 @@
+;; gaps: ALLOC-03 · constraints: L03/C4 L03/C6 L03/C8
 ;; vs-test-timeout: 300
 (ns alloc-owner-stamp-test
   "ALLOC-03 — C4, C6, C8. Constraints: L03.

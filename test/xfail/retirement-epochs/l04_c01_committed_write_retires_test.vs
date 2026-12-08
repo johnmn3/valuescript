@@ -1,3 +1,4 @@
+;; gaps: RE-1 RE-2 RE-7 · constraints: L04/C1
 ;; vs-test-timeout: 180
 (ns l04-c01-committed-write-retires-test
   "L04 C1 -- FAILS TODAY (R1: [[0 0 11 0 0 0] 0]; R4: js/kr.retire_counters RUN-TRIP).

@@ -1,3 +1,4 @@
+;; gaps: CC-STREAM-04 · constraints: L09 round 5 M1 (mesh-only)
 ;; CC-STREAM-04 — `>!!` / `<!!` rendezvous handoff.
 ;;
 ;; MESH-ONLY (L09 round 5, M1; master plan rule 5: no permanently red file in the default suite). Every assertion needs a second thread parked in <!! / >!!.

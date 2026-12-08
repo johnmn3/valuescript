@@ -1,3 +1,4 @@
+;; gaps: RE-3 · constraints: L04/C6
 ;; vs-test-timeout: 180
 (ns l04-c06-the-write-window-is-pinned-test
   "L04 C6 -- FAILS TODAY (R6: [0 0] -- no reader pinned inside the swap fn).

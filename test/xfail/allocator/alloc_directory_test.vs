@@ -1,3 +1,4 @@
+;; gaps: ALLOC-03 ALLOC-10 · constraints: L03/C7
 ;; vs-test-timeout: 300
 (ns alloc-directory-test
   "ALLOC-03/ALLOC-10 — C7. Constraints: L03.
