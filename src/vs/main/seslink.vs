@@ -18,7 +18,9 @@
 ;; dropdel.vs, the template's own pairlink and symtab verbs, unresolved.vs), compiled by the front's vs-tool and run on
 ;; the native engine. The one host program besides the engine is `ln -sfn ../.. <root>/vs`, the layout the toolchain
 ;; names its files in (dropdel reads <repo>/vs/.dropdel-declared and the corpus there): the runtime has no symlink arm.
-;; Not ported, as the STATUS names them: check-procedure-current and price-guard (neither changes a byte).
+;; The link itself is `link-stream!` (any policy, any work dir): `link!` runs it for THE SESSION's :redef dev image, and
+;; `vs build --link` (toolchain/vs-build.vs) runs it for the :direct pair behind the two byform-link steps it keeps
+;; around the link (check-procedure-current and price-guard, neither of which changes a byte).
 ;; The front's compile is reached through `ops`, a map the caller (vs.main.build) builds: this namespace requires none
 ;; of it.
 
@@ -48,24 +50,20 @@
             (when e (subvec xs 0 (max 0 (dec e)))))]
     (and (seq a) b (= a b))))
 
-(defn link!
-  "The `:redef` dev image of the records tree at `vsroot` linked into the cache directory `c` (c/byform.wasm,
-   .symtab, .names): byform-link's steps under BYFORM_LINK_POLICY=redef in <vsroot>/.work/dev-image/work.<n>, the
-   finished image moved into place whole. `ops`: {:run (fn [loader-opts module args proc-opts] → {:exit …}) a module on
-   the native engine · :tool (fn [name src] → its compiled path, or nil) · :sha (fn [path] → hex) · :valid (fn [module]
-   → true, or ends the front) · :log (fn [line]) a line to stderr · :now (fn [] → ms), optional}. The image's path, or
-   nil with the reason on stderr (the link's log kept in its work dir)."
-  [ops vsroot c]
+(defn link-stream!
+  "byform-link's steps over the link stream <stream> into <lw> (byform.wasm, .symtab, .names, .rec, byform-link.log)
+   under the link policy `policy` (\"direct\": the probe and landing pair; \"redef\": every call of a stream def through its
+   table slot, the dev image): the template built from records (bake-cut), the dropdel → pairlink → seal →
+   dropdel --verify rounds, VALID, the unresolved-callees read and THE ARM CHECK. <root> is the link layout
+   (<root>/vs the tree: dropdel reads <repo>/vs/.dropdel-declared). `ops` as link!'s, plus :what (the artifact's name in
+   a refusal, default \"the macro image\"). nil, or throws {:seslink true} with the reason logged"
+  [ops vsroot root lw stream policy]
   (let [log! (:log ops)
         now (or (:now ops) (fn [] 0))
         t0 (now)
-        root (str vsroot "/.work/dev-image")
-        w (do (fs/mkdirs root) (fs/temp-dir root "work"))
-        stream (str w "/stream")
-        lw (str w "/link")
         logf (str lw "/byform-link.log")
         say (fn [s] (fs/append-file logf (str s " (+" (quot (- (now) t0) 1000) "s)\n")))
-        fail (fn [s] (say (str "FATAL " s)) (log! (str "vs: the macro image did not link: " s " (" logf ")")) (throw (ex-info s {:seslink true})))
+        fail (fn [s] (say (str "FATAL " s)) (log! (str "vs: " (or (:what ops) "the macro image") " did not link: " s " (" logf ")")) (throw (ex-info s {:seslink true})))
         run (fn [opts module args popts] ((:run ops) opts module args popts))
         tool (fn [name src] (or ((:tool ops) name src) (fail (str "compile " src))))
         dirvs ["--dir" (str vsroot "::/")]
@@ -79,6 +77,112 @@
                   (when-let [why (seal/image-refusal ib)] (fail (str "the seal of " module ": " why)))
                   (fs/write-file (str stem ".symtab") (seal/seal-bytes (.-length mb) ((:sha ops) module) ib))
                   (say (str "SYMTAB-SEAL: " stem ".symtab (" (.-length ib) " B table of " (fs/basename module) ")"))))]
+    (fs/mkdirs lw)
+    ;; ── the preflight (the bytes layer; the K1 runtime) ──
+    (when-not (bytes-layer-equal? vsroot)
+      (fail "vs.toolchain.bytes is not bake.vs's byte layer (copy bake.vs's ';; ── bytes' section through jget into bytes.vs)"))
+    (say "preflight: bytes layer EQUAL")
+    (when-not (str/includes? (or (fs/read-text (str vsroot "/src/vs/kernel/wasm/runtime.wasm")) "") "ks_lowered")
+      (fail "KERNEL_KEYSTREAM=1 over a plaintext runtime.wasm (no ks_lowered export)"))
+    (say (str "KERNEL_KEYSTREAM=1 · kernel.wasm sha " (.slice ((:sha ops) (str vsroot "/src/vs/kernel/wasm/kernel.wasm")) 0 16)))
+    ;; ── THE TEMPLATE, built from records (bake-cut) ──
+    (let [tb (now)
+          bc ".work/bake-cut"
+          trel (str ".work/byform-link/" (fs/basename (fs/dirname lw)))
+          wat-port (tool "wat-port" (str vsroot "/src/vs/kernel/wasm/wat-port.vs"))
+          kasm (tool "kernel-assemble" (str vsroot "/toolchain/kernel-assemble.vs"))
+          g (run dirvs wat-port ["generated" "src/vs/kernel/wasm/program_runtime.vs"] {:in :null :out :capture :err :capture})]
+      (fs/mkdirs (str vsroot "/" bc "/wat"))
+      (fs/mkdirs (str vsroot "/" trel))
+      (when-not (= 0 (:exit g)) (fail (str "program_runtime.vs's generated NODE section is not current: " (:out g) (:err g))))
+      (doseq [p ports]
+        (when-not (fs/directory? (str vsroot "/records/vs.kernel.wasm." p))
+          (fail (str "the " p " port has no records (records/vs.kernel.wasm." p "): the native link assembles every kernel port from its records")))
+        (let [r (run dirvs kasm ["k1" (str "records:records/vs.kernel.wasm." p) (str bc "/wat/" p ".wasm")] {:in :null :out :capture :err :capture})]
+          (when-not (= 0 (:exit r)) (fail (str "no " p " module from its records: " (:out r) (:err r))))
+          (say (str p ": " (or (last (filter (fn [l] (str/starts-with? l "KERNEL-ASSEMBLE: ")) (lines (:out r)))) "")))))
+      (say (str/trimr (with-out-str (serving/table vsroot (str vsroot "/" bc "/serving.tsv")))))
+      (let [bake (tool "bake" (str vsroot "/toolchain/bake.vs"))
+            r (run dirvs bake ["assemble" (str bc "/wat") (str trel "/template.wasm")] {:in :null :out :capture :err :capture})]
+        (when-not (and (= 0 (:exit r)) (fs/file? (str vsroot "/" trel "/template.wasm")))
+          (fail (str "the template (bake assemble): " (:out r) (:err r))))
+        (when-not (and (fs/rename (str vsroot "/" trel "/template.wasm") (str lw "/template.wasm"))
+                       (fs/rename (str vsroot "/" trel "/template.names") (str lw "/template.names")))
+          (fail "the template: move"))
+        (fs/rm-rf (str vsroot "/" trel)))
+      (seal! (str lw "/template.wasm"))
+      (fs/write-file (str lw "/template.built") (str ((:sha ops) (str lw "/template.wasm")) "\n"))
+      (say (str "TEMPLATE: built from records by this link — " (fs/size (str lw "/template.wasm")) " B sha "
+                (.slice ((:sha ops) (str lw "/template.wasm")) 0 16) " in " (quot (- (now) tb) 1000) "s")))
+    ;; ── the rounds: dropdel → pairlink → seal → dropdel --verify ──
+    (let [tpl (str lw "/template.wasm")
+          dropdel (tool "dropdel" (str vsroot "/toolchain/dropdel.vs"))
+          mods (filter (fn [nm] (and (str/starts-with? nm "m") (str/ends-with? nm ".wasm"))) (or (fs/list-names stream) []))]
+      (say (str "stream: " (count mods) " modules"))
+      (fs/unlink (str stream "/dropdel-keep.txt"))
+      (loop [round 1]
+        (doseq [x ["dropdel.txt" "all.wasm" "all.symtab" "all.names"]] (fs/unlink (str stream "/" x)))
+        (let [d (run dirall dropdel [tpl stream root] {:in :null :out :capture :err :capture})]
+          (fs/append-file logf (str (:out d) (:err d)))
+          (when-not (and (= 0 (:exit d)) (fs/file? (str stream "/dropdel.txt"))) (fail (str "dropdel round " round))))
+        (let [tp (now)
+              p (run ["--dir" (str stream "::/") "--dir" (str lw "::/vs1")] tpl
+                     (-> ["pairlink" "template.wasm"] (into (if (= policy "redef") ["redef"] [])) (into ["drop" "dropdel.txt" "all.rec"]))
+                     {:cwd stream :in :null :out :file :out-file (str stream "/out.txt") :err :file :err-file (str stream "/err.txt")})
+              err (or (fs/read-text (str stream "/err.txt")) "")
+              lz (filter (fn [l] (re-find #"^(L|D|Z) " l)) (lines err))]
+          (say (str "pairlink rc=" (:exit p) " wall=" (quot (- (now) tp) 1000) "s " (str/join " " lz)))
+          (when-not (and (= 0 (:exit p)) (fs/size (str stream "/all.wasm")) (pos? (fs/size (str stream "/all.wasm"))))
+            (fail (str "pairlink rc=" (:exit p) " round " round " (" stream "/err.txt)")))
+          (seal! (str stream "/all.wasm"))
+          (let [v (run dirall dropdel ["--verify" tpl (str stream "/all.wasm") stream ((:sha ops) tpl) ((:sha ops) (str stream "/all.wasm"))]
+                       {:in :null :out :capture :err :capture})
+                verdict (:exit v)]
+            (fs/append-file logf (str (:out v) (:err v)))
+            (say (str "link round " round ": pairlink " (or (first (filter (fn [l] (str/starts-with? l "L ")) lz)) "")
+                      " · verify rc=" verdict))
+            (cond (= verdict 0) nil
+                  (and (= verdict 3) (< round 3)) (recur (inc round))
+                  :else (fail (str "dropdel verify rc=" verdict " round " round)))))))
+    (doseq [x ["wasm" "symtab" "names" "rec"]]
+      (when-not (fs/copy-file (str stream "/all." x) (str lw "/byform." x)) (fail (str "no all." x))))
+    ;; ── VALID ──
+    ((:valid ops) (str lw "/byform.wasm"))
+    (say (str "byform VALID: " (fs/size (str lw "/byform.wasm")) " B sha " (.slice ((:sha ops) (str lw "/byform.wasm")) 0 16)))
+    ;; ── the unresolved-callees read and THE ARM CHECK ──
+    (let [un (tool "unresolved" (str vsroot "/toolchain/unresolved.vs"))
+          img (str lw "/byform.wasm") nms (str lw "/byform.names")
+          u (run dirall un [img nms (str vsroot "/.unresolved-callees")] {:in :null :out :capture :err :capture})
+          a (run dirall un ["arms" img nms] {:in :null :out :capture :err :capture})
+          tail (fn [r] (or (last (lines (str (:out r) (:err r)))) ""))]
+      (fs/write-file (str lw "/byform-unresolved.log") (str (:out u) (:err u)))
+      (fs/write-file (str lw "/byform-arms.log") (str (:out a) (:err a)))
+      (say (str "unresolved callees rc=" (:exit u) ": " (tail u)))
+      (say (str "arm check rc=" (:exit a) ": " (tail a)))
+      (when-not (= 0 (:exit a))
+        (fail (str "THE ARM CHECK: a name a member serves has no arm: "
+                   (str/join " " (filter (fn [l] (re-find #"^ARM-(MISSING|DOUBLE) " l)) (lines (:out a))))))))
+    (fs/write-file (str lw "/byform.stream") (str stream "\n"))
+    (say "BYFORM-LINK DONE")
+    nil))
+
+(defn link!
+  "The `:redef` dev image of the records tree at `vsroot` linked into the cache directory `c` (c/byform.wasm,
+   .symtab, .names): link-stream! under the policy redef in <vsroot>/.work/dev-image/work.<n>, over the stream the
+   records tree's linkstream writes there, the finished image moved into place whole. `ops`: {:run (fn [loader-opts
+   module args proc-opts] → {:exit …}) a module on the native engine · :tool (fn [name src] → its compiled path, or nil)
+   · :sha (fn [path] → hex) · :valid (fn [module] → true, or ends the front) · :log (fn [line]) a line to stderr · :now
+   (fn [] → ms), optional}. The image's path, or nil with the reason on stderr (the link's log kept in its work dir)."
+  [ops vsroot c]
+  (let [log! (:log ops)
+        now (or (:now ops) (fn [] 0))
+        t0 (now)
+        root (str vsroot "/.work/dev-image")
+        w (do (fs/mkdirs root) (fs/temp-dir root "work"))
+        stream (str w "/stream")
+        lw (str w "/link")
+        logf (str lw "/byform-link.log")
+        fail (fn [s] (fs/append-file logf (str "FATAL " s "\n")) (log! (str "vs: the macro image did not link: " s " (" logf ")")) (throw (ex-info s {:seslink true})))]
     (try
       (when-not (and (fs/directory? (str vsroot "/records")) (fs/file? (str vsroot "/toolchain/bake.vs")))
         (log! "vs: a user macro needs the macro image (a :redef link of the records tree), and this tree has no records to link it from")
@@ -90,91 +194,8 @@
       ;; ── the stream from the records tree (records.py linkstream) ──
       (let [o (with-out-str (records/linkstream vsroot (str vsroot "/records") stream stream))]
         (fs/write-file (str w "/link.out") o)
-        (say (str/trimr o)))
-      ;; ── the preflight (the bytes layer; the K1 runtime) ──
-      (when-not (bytes-layer-equal? vsroot)
-        (fail "vs.toolchain.bytes is not bake.vs's byte layer (copy bake.vs's ';; ── bytes' section through jget into bytes.vs)"))
-      (say "preflight: bytes layer EQUAL")
-      (when-not (str/includes? (or (fs/read-text (str vsroot "/src/vs/kernel/wasm/runtime.wasm")) "") "ks_lowered")
-        (fail "KERNEL_KEYSTREAM=1 over a plaintext runtime.wasm (no ks_lowered export)"))
-      (say (str "KERNEL_KEYSTREAM=1 · kernel.wasm sha " (.slice ((:sha ops) (str vsroot "/src/vs/kernel/wasm/kernel.wasm")) 0 16)))
-      ;; ── THE TEMPLATE, built from records (bake-cut) ──
-      (let [tb (now)
-            bc ".work/bake-cut"
-            trel (str ".work/byform-link/" (fs/basename w))
-            wat-port (tool "wat-port" (str vsroot "/src/vs/kernel/wasm/wat-port.vs"))
-            kasm (tool "kernel-assemble" (str vsroot "/toolchain/kernel-assemble.vs"))
-            g (run dirvs wat-port ["generated" "src/vs/kernel/wasm/program_runtime.vs"] {:in :null :out :capture :err :capture})]
-        (fs/mkdirs (str vsroot "/" bc "/wat"))
-        (fs/mkdirs (str vsroot "/" trel))
-        (when-not (= 0 (:exit g)) (fail (str "program_runtime.vs's generated NODE section is not current: " (:out g) (:err g))))
-        (doseq [p ports]
-          (when-not (fs/directory? (str vsroot "/records/vs.kernel.wasm." p))
-            (fail (str "the " p " port has no records (records/vs.kernel.wasm." p "): the native link assembles every kernel port from its records")))
-          (let [r (run dirvs kasm ["k1" (str "records:records/vs.kernel.wasm." p) (str bc "/wat/" p ".wasm")] {:in :null :out :capture :err :capture})]
-            (when-not (= 0 (:exit r)) (fail (str "no " p " module from its records: " (:out r) (:err r))))
-            (say (str p ": " (or (last (filter (fn [l] (str/starts-with? l "KERNEL-ASSEMBLE: ")) (lines (:out r)))) "")))))
-        (say (str/trimr (with-out-str (serving/table vsroot (str vsroot "/" bc "/serving.tsv")))))
-        (let [bake (tool "bake" (str vsroot "/toolchain/bake.vs"))
-              r (run dirvs bake ["assemble" (str bc "/wat") (str trel "/template.wasm")] {:in :null :out :capture :err :capture})]
-          (when-not (and (= 0 (:exit r)) (fs/file? (str vsroot "/" trel "/template.wasm")))
-            (fail (str "the template (bake assemble): " (:out r) (:err r))))
-          (when-not (and (fs/rename (str vsroot "/" trel "/template.wasm") (str lw "/template.wasm"))
-                         (fs/rename (str vsroot "/" trel "/template.names") (str lw "/template.names")))
-            (fail "the template: move"))
-          (fs/rm-rf (str vsroot "/" trel)))
-        (seal! (str lw "/template.wasm"))
-        (fs/write-file (str lw "/template.built") (str ((:sha ops) (str lw "/template.wasm")) "\n"))
-        (say (str "TEMPLATE: built from records by this link — " (fs/size (str lw "/template.wasm")) " B sha "
-                  (.slice ((:sha ops) (str lw "/template.wasm")) 0 16) " in " (quot (- (now) tb) 1000) "s")))
-      ;; ── the rounds: dropdel → pairlink (:redef) → seal → dropdel --verify ──
-      (let [tpl (str lw "/template.wasm")
-            dropdel (tool "dropdel" (str vsroot "/toolchain/dropdel.vs"))
-            mods (filter (fn [nm] (and (str/starts-with? nm "m") (str/ends-with? nm ".wasm"))) (or (fs/list-names stream) []))]
-        (say (str "stream: " (count mods) " modules"))
-        (fs/unlink (str stream "/dropdel-keep.txt"))
-        (loop [round 1]
-          (doseq [x ["dropdel.txt" "all.wasm" "all.symtab" "all.names"]] (fs/unlink (str stream "/" x)))
-          (let [d (run dirall dropdel [tpl stream root] {:in :null :out :capture :err :capture})]
-            (fs/append-file logf (str (:out d) (:err d)))
-            (when-not (and (= 0 (:exit d)) (fs/file? (str stream "/dropdel.txt"))) (fail (str "dropdel round " round))))
-          (let [tp (now)
-                p (run ["--dir" (str stream "::/") "--dir" (str lw "::/vs1")] tpl
-                       ["pairlink" "template.wasm" "redef" "drop" "dropdel.txt" "all.rec"]
-                       {:cwd stream :in :null :out :file :out-file (str stream "/out.txt") :err :file :err-file (str stream "/err.txt")})
-                err (or (fs/read-text (str stream "/err.txt")) "")
-                lz (filter (fn [l] (re-find #"^(L|D|Z) " l)) (lines err))]
-            (say (str "pairlink rc=" (:exit p) " wall=" (quot (- (now) tp) 1000) "s " (str/join " " lz)))
-            (when-not (and (= 0 (:exit p)) (fs/size (str stream "/all.wasm")) (pos? (fs/size (str stream "/all.wasm"))))
-              (fail (str "pairlink rc=" (:exit p) " round " round " (" stream "/err.txt)")))
-            (seal! (str stream "/all.wasm"))
-            (let [v (run dirall dropdel ["--verify" tpl (str stream "/all.wasm") stream ((:sha ops) tpl) ((:sha ops) (str stream "/all.wasm"))]
-                         {:in :null :out :capture :err :capture})
-                  verdict (:exit v)]
-              (fs/append-file logf (str (:out v) (:err v)))
-              (say (str "link round " round ": pairlink " (or (first (filter (fn [l] (str/starts-with? l "L ")) lz)) "")
-                        " · verify rc=" verdict))
-              (cond (= verdict 0) nil
-                    (and (= verdict 3) (< round 3)) (recur (inc round))
-                    :else (fail (str "dropdel verify rc=" verdict " round " round)))))))
-      (doseq [x ["wasm" "symtab" "names" "rec"]]
-        (when-not (fs/copy-file (str stream "/all." x) (str lw "/byform." x)) (fail (str "no all." x))))
-      ;; ── VALID: the image's native build (the object THE SESSION loads) ──
-      ((:valid ops) (str lw "/byform.wasm"))
-      (say (str "byform VALID: " (fs/size (str lw "/byform.wasm")) " B sha " (.slice ((:sha ops) (str lw "/byform.wasm")) 0 16)))
-      ;; ── the unresolved-callees read and THE ARM CHECK ──
-      (let [un (tool "unresolved" (str vsroot "/toolchain/unresolved.vs"))
-            img (str lw "/byform.wasm") nms (str lw "/byform.names")
-            u (run dirall un [img nms (str vsroot "/.unresolved-callees")] {:in :null :out :capture :err :capture})
-            a (run dirall un ["arms" img nms] {:in :null :out :capture :err :capture})
-            tail (fn [r] (or (last (lines (str (:out r) (:err r)))) ""))]
-        (say (str "unresolved callees rc=" (:exit u) ": " (tail u)))
-        (say (str "arm check rc=" (:exit a) ": " (tail a)))
-        (when-not (= 0 (:exit a))
-          (fail (str "THE ARM CHECK: a name a member serves has no arm: "
-                     (str/join " " (filter (fn [l] (re-find #"^ARM-(MISSING|DOUBLE) " l)) (lines (:out a))))))))
-      (fs/write-file (str lw "/byform.stream") (str stream "\n"))
-      (say "BYFORM-LINK DONE")
+        (fs/append-file logf (str (str/trimr o) "\n")))
+      (link-stream! ops vsroot root lw stream "redef")
       ;; ── into the cache, whole ──
       (let [tmp (str c "." (fs/unique))]
         (fs/mkdirs (fs/dirname c))
