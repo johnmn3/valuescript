@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_dfreshat
 source src/vs/kernel/wasm/boot.vs
 span sha256:c772027d80c34e92cc96ea513dddee520109f8becdb20dd61cce2433df31d486 422
-module kbody k1.body sha256:c67f89da31fe7543aca0a98517f681b24f6bbb1fe7a52e486222216656cea356 59 mode=k1
+module kbody k1.body sha256:66325496188cb0a5592ba5cd8efa9fd22f824b9b6ace85a311388aab8933f854 59 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
