@@ -438,6 +438,7 @@ src/vs/net/crypto.vs
 src/vs/net/graft.vs
 src/vs/net/pages.vs
 src/vs/net/presign.vs
+src/vs/net/route.vs
 src/vs/net/run.vs
 src/vs/net/s3_sign.vs
 src/vs/net/snapshot.vs

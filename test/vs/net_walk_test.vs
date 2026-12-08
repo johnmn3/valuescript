@@ -7,7 +7,8 @@
             [vs.base.bin :as bytes]   ; the binary (U1b: a walk's blobs are binaries)
             [vs.net.blobs :as walk]
             [vs.net.blobs :as blob-io]
-            [vs.base.net.snapshot :as snap]))
+            [vs.base.net.snapshot :as snap]
+            [vs.aegis.header :as h]))
 
 (def fixture-paths ["test/vs/fixtures/vsv2-blocks.edn" "vs/test/vs/fixtures/vsv2-blocks.edn"])
 
@@ -110,3 +111,22 @@
     (is (= (walk/value-key {:k (WkP. 1 2)}) (walk/value-key {:k (WkP. 1 2)})) "equal fields, one key"))
   (testing "a value holding none walks as before"
     (is (= 7 (count (:blocks (walk/walk-all {:k ["name-in-a-field" [1 2 3]]} (fn [_] false))))))))
+
+;; an ATTESTED record (aegis FORMAT.md §2.6: its digest SHA-256(image ‖ band), the band its own header's bytes 64..191)
+;; beneath a holder is banked under its digest with its band — eve.net.route's RECORD blob (kind 4). Before (read at
+;; valuescript 67b2217025f, 2026-12-08): walk-block! compared the digest with SHA-256(image) and threw "walk: the image
+;; of block … hashes to …, its SHA is …" for every record, so no chat write could cross the network atom's tree.
+(deftest an-attested-record-is-banked-with-its-band
+  (let [rec (hash-map :id "m1" :author "alice" :text "hello")
+        rc (h/attest! rec {:epoch 3 :spec-id (bytes/of-ints (repeat 32 5)) :evaluator (bytes/of-ints (repeat 16 9))
+                           :group-root (bytes/of-ints (repeat 32 7)) :principal-commit nil})
+        k (bytes/hex (vs.core/rt-block-text-bin (+ (vs.core/rt-addr rec) h/EXTCID_SHA_OFF) h/EXTCID_SHA_SIZE))
+        w (walk/walk-all {:messages [rec]} (fn [_] false))
+        img (get (:blocks w) k)
+        band (get (:bands w) k)]
+    (is (= 0 rc) "the record is attested")
+    (is (some? img) "the record is banked under its digest")
+    (is (= 128 (bytes/len band)) "with its 128-byte band")
+    (is (= k (bytes/hex (vs.core/rt-crypto-sha256 (bytes/join [img band])))) "its digest is SHA-256(image ‖ band)")
+    (is (not= k (bytes/hex (vs.core/rt-crypto-sha256 img))) "never its image's SHA")
+    (is (= [k] (vec (keys (:bands w)))) "only the record carries a band")))

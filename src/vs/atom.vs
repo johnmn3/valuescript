@@ -117,6 +117,12 @@
   [a]
   (get (deref (.-state a)) :root-key))
 
+(defn net-root-header
+  "the own header (256 bytes, eve.net.bytes ints) of block-root atom `a`'s root as it last read or wrote it — the region
+   of its stamped root blob (eve.net.atom/root-header) — nil for an unstamped root or none yet"
+  [a]
+  (net/root-header a))
+
 ;; close!: a vs.base.atom domain or an eve atom
 (defn close! [x] (if (and (map? x) (contains? x :slot)) (b/close! x) (e/close! x)))
 
@@ -147,14 +153,21 @@
 
 ;; the location
 (defn at
-  "the atom `loc` names: {:rung :net :endpoint :domain-id :name :api-key [:gak] [:platform p]} or {:rung :disk|:window
-   :domain path :name n [:init v]}. :platform (eve.net.platform's {:request :sleep :now-ms :seed}) stands in for the
-   host's own — a test's broker and store in process."
+  "the atom `loc` names: {:rung :net :endpoint :domain-id :name :api-key [:gak] [:root :block] [:claim f] [:stamp f]
+   [:platform p]} or {:rung :disk|:window :domain path :name n [:init v]}. :platform (eve.net.platform's {:request
+   :sleep :now-ms :seed}) stands in for the host's own — a test's broker and store in process. :root :block makes the
+   value ONE tree whose root key is the root block's reference (eve.net.atom's BLOCK ROOT); :claim is its CAS hook —
+   (f ctx) → the bytes the cas-root carries as `aegis`, ctx naming the swap's graft and its region opening; :stamp
+   answers the new root's own header (256 bytes), carried as a region of the root blob (a STAMPED ROOT,
+   eve.net.route)."
   [loc]
   (case (:rung loc)
     :net (let [cfg (cond-> {:endpoint (:endpoint loc) :domain-id (:domain-id loc) :atom-id (:name loc)
                             :api-key (:api-key loc)}
-                     (:gak loc) (assoc :gak (:gak loc)))]
+                     (:gak loc) (assoc :gak (:gak loc))
+                     (:root loc) (assoc :root (:root loc))
+                     (:claim loc) (assoc :claim (:claim loc))
+                     (:stamp loc) (assoc :stamp (:stamp loc)))]
            ;; the atom's collections are the kernel's own, read block by block through the slab's block tier
            ;; (vs.base.net.tree): the network tier is eve's disk tier with the store as the disk
            (let [p (or (:platform loc) (platform/platform))]
