@@ -6,9 +6,10 @@ change moves the release and never this pin. `bin/vs upgrade` moves both, the en
 
 Digest-pinned artifacts on branch `r8-artifacts/engine-native` of `johnmn3/valuescript` (the same shape as
 `r8-artifacts/llvm-wasm` and `toolchain/cc-wasm/pin.h`): a commit id, then each file's sha256. Not a tag or a
-GitHub Release. A host whose pack the CI mirror built (`SeniorCareMarket/valuescript`, enterprise-paid Actions; since
-2026-12-03 the `darwin-aarch64` pack) names that repository in its own block of `pin.h` (`ENGINE_PREBUILT_PIN_REPO`),
-and the pin is the mirror's `r8-artifacts/engine-native` commit.
+GitHub Release. A host whose pack the CI mirror built (`SeniorCareMarket/valuescript`, enterprise-paid Actions;
+the `darwin-aarch64` pack from 2026-12-03 to 2026-12-07) names that repository in its own block of `pin.h`
+(`ENGINE_PREBUILT_PIN_REPO`), and the pin is the mirror's `r8-artifacts/engine-native` commit. Since 2026-12-08 the
+`darwin-aarch64` pack is cross-built on Linux and published here (THE MAC PACK IS CROSS-BUILT ON LINUX, below).
 
 Each tarball holds, for one `HOST` (`linux-x86_64`, `linux-aarch64`, `darwin-aarch64`, `darwin-x86_64`,
 `windows-x86_64`):
@@ -85,6 +86,18 @@ repository at a clean commit: the snapshot publishes (`snap.img`, `snap.so`), it
 forms print what the packed eval-any prints. `vs-aot` runs a packed object where it lies
 (`<aot>/prebuilt/<key>/<HOST>/module.so`), before it asks any compiler for its version.
 
+
+THE MAC PACK IS CROSS-BUILT ON LINUX (since 2026-12-08: John, "Research how we can do mac builds without the mac
+machine's … from our wasm tool chain"; no Mac and no CI is needed). The programs come from `build.c` in its cross mode
+(`VS_BUILD_HOST_OUT` names a host `vs-aot`; `VS_AOT_CROSS_DARWIN_AARCH64` makes `vs-aot.c` target `darwin-aarch64`).
+The modules and tier-up objects come from `vs-aot --cross-pack <linux pack prebuilt> <out prebuilt>`, which recompiles
+the C the Linux pack's modules were made from. That C is in the `vs-aot` cache under each module key, and every key
+is host-independent. The compiler is clang.wasm AArch64 (`r8-artifacts/llvm-wasm`) through `cc-wasm-boot`, linked by
+`ld64.lld` (ad-hoc signed) against the macOS headers and `libSystem` stubs zig ships, used as files only and never
+zig itself (John, 2026-12-08). The wasm pieces (`eval-any`, `tools`, `vs-edit`, `vs-src`, `vs-tools`) are the Linux
+pack's. The first pack built this way is `r8-artifacts/engine-native` `2a0b67d80f5` (source key `8e958f2e8ecf252f`;
+36 of 36 modules and 1786 of 1786 objects, all Mach-O arm64, 91 min on 4 cores). Its gate is the first `vs upgrade`
+on a Mac: GAPS says it has not run on one.
 
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
