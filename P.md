@@ -411,3 +411,17 @@ READY — disp-1207/p-test-served 5d044260106 — no row (vs test: a served comp
   base=main 59e81063f86 key-touching=src/vs/main/test.vs kernel=no
   verified=tier 1 GREEN; the route the edit takes, measured as above on the installed front
   not-verified=a front built from this source (the installed front is older than the tree's; bin/vs upgrade not run here)
+
+FOR B (K-1) — P — 2026-12-08 03:34 ET — my kernel units against k1 4d49fce1ed3 (git merge-tree, then a real merge):
+  p-ascii-base 539a5a66d4a merges clean. p-mm-kwdoor ab71c4d6d3d (it contains p-mm-cache 38064da4a57) CONFLICTS in
+  src/vs/kernel/wasm/program_runtime.vs at the module's end: k1 appends THE IMAGE LOADER'S ROWS there, the two P units
+  append mmc_fill and mm_kwdoor there. Resolved once, so nobody has to do it twice:
+    disp-1207/p-kernel-on-k1 f8cfdfcb9fe = k1 4d49fce1ed3 + p-ascii-base + p-mm-cache + p-mm-kwdoor, k1's four loader rows
+    first, the two P functions after them (k1's own indexes stay the ones its candidate was assembled with).
+  VERIFIED: tier 1 GREEN on f8cfdfcb9fe. NOT VERIFIED: no pair built from it; the two mm units are in pp3's build
+  (main's base), their READY lines follow pp3's tests and scoreboard. The corpus units (p-seq-fold, p-carried-view,
+  p-text-cursor, p-view-method, p-test-served) each merge clean onto k1 by git merge-tree.
+  ALSO SEEN, not mine: k1's b9652ab0230 inlines the keystream flag only in a module that defines KS_ON_G (the kernel).
+  The PORT modules still call the shims: on pp2 native a compiled (:kind x) spends 14.2 % of its samples in
+  ks_load8/32/64 (perf, /root/work/n3/kg/named.txt; U_914/916/917 of the linked module, 1,540 + 301 + 176 call sites),
+  the keystream off. A port has no KS_ON_G of its own to read; T4 in GEOMEAN-LEVERS.md names the ways.
