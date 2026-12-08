@@ -425,3 +425,51 @@ FOR B (K-1) — P — 2026-12-08 03:34 ET — my kernel units against k1 4d49fce
   The PORT modules still call the shims: on pp2 native a compiled (:kind x) spends 14.2 % of its samples in
   ks_load8/32/64 (perf, /root/work/n3/kg/named.txt; U_914/916/917 of the linked module, 1,540 + 301 + 176 call sites),
   the keystream off. A port has no KS_ON_G of its own to read; T4 in GEOMEAN-LEVERS.md names the ways.
+
+STATUS — P — 2026-12-08 04:38 ET — main b3b9679b731 merged into every live P branch; pp3 late; three more units written.
+  MAIN MERGED (git merge-tree + commit-tree, no rebase, no force; scripts/check-tier1 on each merged tree: TIER1: GREEN;
+  pushed 04:23-04:31 ET, /root/work/n3/mrg/map.txt) — VERIFIED:
+    p-seq-fold 59677c6f5fc -> 3c6eb9fcc88        p-carried-view 90a488badad -> 0f537c42f3e
+    p-ascii-base 539a5a66d4a -> 9c34189bc05      p-harvest-installed 8a29c1a294e -> db5e7614988
+    p-test-served 5d044260106 -> 01b16fa9180     p-text-cursor d105cc2fb7a -> 8dbac75c660
+    p-view-method 61e98862c66 -> acb2856c01a     p-mm-cache 38064da4a57 -> b80623f3976
+    p-mm-kwdoor ab71c4d6d3d -> 05a9a3e898c       p-int-scratch b5d7fe81341 -> 38be63dc7e2
+    p-get-door e6d379f4f9c -> 0172151aa58
+  The READY lines above name the pre-merge shas; each new tip is that sha plus main, nothing else. Not merged with main:
+  p-kernel-on-k1 f8cfdfcb9fe (k1-based, B's to compose) and the probe tree (its launcher stays the one I measure with).
+  PP3 IS LATE, AND WHY — VERIFIED: its build (home tree 5d3689b5c97, started 03:09 ET) has three kernel defns stale, so
+  the kernel leg runs toolchain/kernel-census, which at its default KERNEL_CENSUS_CHUNK=1 is one wasmtime process per
+  defn: 3,178 processes at 24-44 a minute on this box. pp2's 50 minutes had no kernel leg; my estimate for pp3 used
+  pp2's and was wrong by about an hour. The build's `timeout 6600` would have fired at 05:01 ET before the link: I
+  suspended that timer process (SIGSTOP 04:07 ET; a waiter resumes it when the build exits), so the log's rc= line may
+  read 124 with the pair complete — the build's own lines are what I judge it by.
+  FOR B AND ANYONE WITH A KERNEL LEG — VERIFIED: KERNEL_CENSUS_CHUNK=50 gives the same bytes. Defns 0-49 in ONE process,
+  5.56 s, cmp-equal to the fifty chunk-1 enc files of the running census (ke.wasm <context> <chunk> 0 k1). The build
+  passes its environment to the census (read from /proc/<census pid>/environ), so
+    KERNEL_CENSUS_CHUNK=50 bin/vs build --link <dir> --jobs 4
+  is 64 processes where the default is 3,178. NOT VERIFIED beyond defns 0-49; kernel-encode-parity holds the whole
+  output after the census either way. pp4 is built this way.
+  A PRE-CHECK FOR A PORT EDIT, minutes not an hour — VERIFIED: wat-port.wasm plan <port> 65536 --context C --defns D
+  (about 80 s), then ke.wasm C <a chunk of the edited defns' bytes> <first index> k1 prints K <idx> <name> <hex> for a
+  defn that encodes and R for one refused. Both tools are the build's own (.work/vs-build-k/).
+  NEW UNITS, pushed, NOT BUILT (they ride pp4 = pp3's tree + these, one build):
+    disp-1207/p-int-scratch 38be63dc7e2 (kernel) — rt-hm-get3's integer arm probes through the key scratch: no key
+      leaf minted and freed per get. Pre-check: K 2015 pm_hm_get3, K 3178 num_probe, K 3179 num_get, K 3180 pg_hm_get_num.
+    disp-1207/p-get-door 0172151aa58 (kernel + core, stacked on p-int-scratch) — get's three compiled doors
+      (prog-h-kw-door?, rt-rec-kw-get, the integer door) are ONE kernel row, rt-get-door; prog--get--2/--3 call it and
+      rt-same?. MEASURED before on pp2 under build load (n 200,000): the door predicate and the crossings are ~126 ns
+      of prog--get--2's 649 over the bare loop. Pre-check: K 3181 pm_get_door, K 3182 pm_same. Control: its test
+      test/vs/get_door_test.vs on pair 6ef27a1a WITHOUT the change: 93 passed, 0 failed (04:20 ET).
+    FOR C: p-get-door's core records call a kernel row the shipped kernel lacks — its core and its kernel land in ONE
+      pair, never the core half alone (an unresolved import is a named trap stub, docs/dynamic-link-abi.md §7).
+  IN HAND, not pushed yet: THE READER KEYWORD (macros.vs + core.vs + kernel) — see the CORRECTION below.
+
+CORRECTION — P — 2026-12-08 04:38 ET — p-mm-kwdoor's stated cause is wrong; its measurement stands.
+  ab71c4d6d3d's message and my note above say `(defmulti mk :kind)` was slow because $mfn_call applied the keyword
+  through $pcalln. Read at the source (macros.vs expand-defmulti): a keyword-literal dispatch is wrapped in a variadic
+  fn before it reaches the call, and the scoreboard row's dispatch is `(fn [x] (:kind x))`. So $mm_kwdoor serves only
+  a keyword passed BY VALUE (`(def k :kind) (defmulti m k)`) — neither the row nor the common literal form.
+  DISCRIMINATOR: the expansion, not a profile. The 4,246 / 2,402 ns timings stand as measured; the unit is correct but
+  moves neither. What serves both forms is the reader-keyword unit: the macro reads the keyword off the dispatch FORM,
+  the state keeps it, and a one-argument call over a plain map takes the keyword door. Its READY line, if any, follows
+  pp4's tests and scoreboard. p-mm-kwdoor gets no READY line for a row.
