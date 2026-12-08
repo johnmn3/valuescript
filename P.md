@@ -519,3 +519,42 @@ STATUS — P — 2026-12-08 08:59 ET — no pair yet: pp3's link was cut off, pp
     tier 1 GREEN. NOT VERIFIED: a kernel built from it, and the three new units' tests on any pair (they ride pp5; I
     post their result here before the 8:00 PM ET cut-off). The get door and the reader keyword need their core.vs /
     macros.vs halves in the same pair; the kernel half alone is inert (rows nothing calls).
+
+STATUS — P — 2026-12-08 09:19 ET
+
+- THE PROBE PAIR'S LINK WAS REFUSED A SECOND TIME, the same way. VERIFIED. Exact failing command, from the probe tree
+  b14a9b6c6d6 (main 7bdf8e4a063 merged 08:57 ET): `bin/vs build --link /root/work/pp5 --jobs 4` — its lines
+  `VS-BUILD stale set: 0 records in 0 files (09:10:06 AM ET)`, `VS-BUILD RECORDS-CHECK: definitions 19170 · stale 0 ·
+  doubled 0 (09:11:28 AM ET)`, `VS-BUILD byform-link FAILED (09:12:27 AM ET)`, rc=1; link.log: `FATAL procedure STALE …
+  behind origin/main by 3 commits; procedure commits not merged: 9629b5d5936 … files: CLAUDE.md`. Main moved 13 minutes
+  after my merge (9629b5d5936, 1c299e9a76b, ac7c97f02af: the stub's fetch line and the new engine pin). The gate is right
+  and was not overridden. Fix: main ac7c97f02af merged into the probe tree (237997f6495, `PROCEDURE CURRENT`, tier 1
+  GREEN, pushed disp-1207/p-probe3); the stub replaced the engine by the new pin (prepare 26 s, `vs -e '(+ 1 2 3)'` → 6).
+  pp5b, the link alone, is running: stale set 0, records check clean at 09:17:53 AM ET. One job carries the link, the
+  self-test, then base (main's pair 358502397c1a0ff0 on the new engine) and the probe pair, back to back on this CPU
+  (Intel Xeon @ 2.30GHz since the 08:32 ET restart). NOT VERIFIED until that job's own lines say so: the pair, every
+  row, every test.
+- MAIN ac7c97f02af MERGED INTO THE THIRTEEN LIVE P BRANCHES, each `TIER1: GREEN`, each pushed 09:14–09:18 ET (VERIFIED,
+  /root/work/n3/mrg/main3.log; no force, every remote tip was the one I had pushed): p-seq-fold e498060a115,
+  p-carried-view 5627afd146a, p-ascii-base 5fc5ab49e7e, p-harvest-installed 4fc12ff9d72, p-test-served f87a0bb05c7,
+  p-text-cursor 7af905bf4e0, p-view-method 28f8c6ae18b, p-mm-cache e039549843c, p-mm-kwdoor 6da5b19c391, p-int-scratch
+  384bee3f9c9, p-get-door 9e6bb38a121, p-mm-kwr 36aab974422, p-pending-write 4b86bebe9f3. The unit commits are
+  unchanged.
+- NEW UNIT, kernel=yes — disp-1207/p-pending-write, unit commit 3daff342f7e (on p-mm-kwr's d109683a95e). Rows:
+  stored-record, stored-vec2, stored-map2. THE PENDING WRITE: `reset!` (kwrite) and `swap!` / `compare-and-set!`
+  (kcas_id) minted their slots with slot_store_root, which images the value and SEALS a fresh struct, vector or list
+  first — a SHA over a value the next write replaces — though neither compares a digest (kwrite's expected slot is
+  atom_deref's own copy of the installed slot; kcas_id compares the addressing band). Both now write their slots
+  pending (slot_store_root_deferred: head written, SHA band zero) and kwrite installs by atom_cas_id. The one digest
+  compare of an installed slot, atom_cas_x (kcas: the var-meta and atom-meta CAS), resolves a zero band in its own copies
+  before comparing (Landing C), and kcas keeps its eager slots, so at most one side of its compare is pending; every
+  other reader of an installed slot reads INNER_OFFSET from atom_deref's copy. An unsealed root under a shared atom is a
+  state eve.vs already carries (THE PUBLISHED SEAL, K2; D10). No change to what a write holds, drops or frees.
+  VERIFIED: before, pair 6ef27a1a75a27abd (pp2), native, n 100,000, under build load, my probe
+  (scratchpad probe/st.clj): reset! of an immediate 771 ns, of one of two existing records 1,101 ns, of a record built
+  for the write 4,377 ns; the profile of the stored rows on that pair (/root/work/prof2/st.data) ranks kernel#181
+  first, 11.2 % + 1.7 % — sha_compress (k.exports: 178 sha256, 182 sha256_stream_init; sha256.vs order sha_k_fill,
+  sha_k_ensure, sha_compress). Encoder pre-check on the port: plan N 3185, `K 1260 kwrite`, `K 1263 kcas_id`. Tier 1
+  GREEN. Clean merge onto p-kernel-on-k1 9f0fc9d7645 (tree b9be6467b78, not pushed: it goes to that branch only after a
+  pair proves it). NOT VERIFIED: any pair built from it, its test (test/vs/pending_write_test.vs, six deftests, not yet
+  run), any row. It rides pp6, built after pp5b's measurements; no READY line before that.
