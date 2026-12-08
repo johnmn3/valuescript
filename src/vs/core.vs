@@ -21275,6 +21275,18 @@
                                (rt-scat (rt-scat "class " (prog-h-class-name h)) " cannot be cast to class clojure.lang.IRef")))
       (let [a (rt-atom-new (prog-h-mm-state0 (rt-map0) dflt h d nm))]
         (rt-mfn-new (fn [st v] (prog-h-mm-resolve st v)) a 2 nm)))))
+;; THE READER KEYWORD (P, 2026-12-08; program_runtime $mmc_reader holds the rules): the defmulti whose dispatch FORM
+;; reads one keyword off its one argument — `(defmulti area :shape)`, `(defmulti area (fn [s] (:shape s)))`; macros.vs
+;; -mm-reader-kw decides, on the form — keeps that keyword kr as its state's seventh slot, written here once, before
+;; the multimethod is handed out. Every later state is an assoc of this vector (prog-h-mm-add / -rm / -prefer,
+;; remove-all-methods), so the slot stays; a var already holding a multimethod keeps it as it is (defonce), with the
+;; slot it was made with or none.
+(defn prog-h-defmulti-kwr [v nm d dflt h kr]
+  (if (if (prog-h-defonce-rooted? v) (rt-mfn? (rt-var-get v)) false)
+    (rt-var-get v)
+    (let [mf (prog-h-defmulti v nm d dflt h)]
+      (prog--swap!--3 (prog-h-mm-atom mf) (fn [s k] (prog--conj s k)) kr)
+      mf)))
 ;; get-method — the method the dispatch value would call (isa?, prefers, :default), else nil · prefers — the prefer
 ;; table · prefer-method — x preferred to y ("Preference conflict in multimethod '<n>': <y> is already preferred to <x>"
 ;; when y already is to x; the check runs inside the swap, so the conflict is judged against the table it replaces) ·

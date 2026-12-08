@@ -26497,7 +26497,7 @@
      ;; — the second after the dispatch fn ran, which may itself have written the multimethod. Any other dispatch value,
      ;; any preference, a hierarchy answer, a :default and a miss take the door as before.
      (wasm/defn- mfn_call [b n x y z]
-       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0]
+       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0 kr 0]
          (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)
            (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x)) (wasm/return (mfn_calln b (pak_acc x))))
            (wasm/set! a (wasm/i32-load b :offset 28))
@@ -26505,16 +26505,22 @@
            (wasm/set! e (ptc_entry k 0))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
              (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
-               (wasm/set! f (wasm/i32-load e :offset 20))))
+               (wasm/set! f (wasm/i32-load e :offset 20))
+               (wasm/set! kr (wasm/i32-load e :offset 24))))
            (wasm/when (wasm/zero? f)
              (wasm/set! st (kderef a))
              (wasm/set! f (seqat st (seqkind st) 4))
-             (mmc_fill k 0 st f))
+             (mmc_fill k 0 st f)
+             (wasm/set! kr (mmc_reader k st)))
            ;; THE KEYWORD DISPATCH ($mm_kwdoor at the module's end): `(defmulti area :shape)` over a plain map is the
            ;; keyword door's one probe, the read `(:shape x)` / `(:shape x d)` compiles to — not the image's generic apply
+           ;; THE READER KEYWORD ($mmc_reader / $mm_krdoor at the module's end): kr is the keyword the dispatch FORM
+           ;; reads off its one argument, kept in the state's slot 6 — one argument over a plain map is that probe too
            (wasm/set! dv (wasm/if (mm_kwdoor f n x)
                            (pm_hm_get3 x f (wasm/if (wasm/= n 2) y 0))
-                           (pcalln f n x y z)))
+                           (wasm/if (mm_krdoor kr n x)
+                             (pm_hm_get3 x kr 0)
+                             (pcalln f n x y z))))
            (wasm/when (wasm/>u dv 65535)                              ;; key 0 is the state's entry, never a method's
              (wasm/set! e (ptc_entry k dv))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/= (wasm/i32-load e :offset 4) dv))
@@ -94782,6 +94788,7 @@
          (wasm/i32-store e st :offset 12)
          (wasm/i32-store e 0 :offset 16)
          (wasm/i32-store e f :offset 20)
+         (wasm/i32-store e 0 :offset 24)   ;; THE READER KEYWORD's word: none until $mmc_reader writes the state's
          (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
          (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
      ;; ── THE METHOD CACHE ── end
@@ -94880,6 +94887,45 @@
      ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
      (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b] (box_bool (wasm/= a b)))
      ;; ── THE GET DOOR, ONE CROSSING ── end
+     ;; ── THE READER KEYWORD (P, 2026-12-08) ── appended, so no function index moves.
+     ;; A multimethod's dispatch is nearly always ONE keyword read off its one argument: `(defmulti area :shape)` or
+     ;; `(defmulti area (fn [s] (:shape s)))`. THE KEYWORD DISPATCH above serves a keyword that IS the dispatch fn; these
+     ;; two forms reach the call as a closure (macros.vs expand-defmulti wraps the keyword in a variadic fn, and the fn
+     ;; literal is a fn), so every call applied it: $pcalln, the closure's frame, its compiled `(:shape s)`, back.
+     ;; MEASURED before (pair 6ef27a1a, native, n 200,000): `(defmulti mk :kind)` 4,246 ns a call and the fn-literal form
+     ;; 2,402, where the read itself, a compiled `(:kind x)`, is 461.
+     ;; The macro reads the keyword off the dispatch FORM (macros.vs -mm-reader-kw: the keyword itself, or the literal
+     ;; `(fn [p] (k p))` — nothing else) and core.vs prog-h-defmulti-kwr keeps it as the state's SEVENTH slot (6), beside
+     ;; the dispatch fn in slot 4; a state of six slots (every other defmulti, and every state built before this) has
+     ;; none. The state is a value: the slot is written once, when the multimethod is made, and every later state is an
+     ;; assoc of that vector, so slot 6 says of slot 4 what the form said, for the multimethod's life.
+     ;; $mmc_reader — the state's reader keyword, 0 for none: slot 6 when the state has one and it is a CANONICAL keyword
+     ;; (the intern table's block for its text, held for the run: its address needs no hold and is no other value's) —
+     ;; written beside the state's entry (k, 0) of THE METHOD CACHE, in the entry's word +24 ($mmc_fill writes 0 there
+     ;; at every fill, so the word is never a stale one's), only when that entry is this state's: a refused fill leaves
+     ;; the entry another's and the keyword is this call's alone.
+     ;; $mm_krdoor — the door, core.vs prog--get--2's keyword door test for test (rt-get-door's first arm): ONE argument,
+     ;; a MAP root of typed kind below 2. Its answer is rt-hm-get3's with nil the not-found, which is what both forms
+     ;; compute for one argument: `(k x)`. Two arguments, a record struct, nil, any other receiver: the dispatch fn is
+     ;; applied as before — the keyword form's `(get x k (first r))`, the fn literal's arity error.
+     (wasm/defn- mmc_reader [k st]
+       (wasm/let [sk 0 r 0 e 0]
+         (wasm/set! sk (seqkind st))
+         (wasm/when (wasm/< (seqn st sk) 7) (wasm/return 0))
+         (wasm/set! r (seqat st sk 6))
+         (wasm/when (wasm/zero? (pkwp r)) (wasm/return 0))
+         (wasm/when (wasm/not= (kw_intern (wasm/+ r 24) (wasm/i32-load r :offset 16)) r) (wasm/return 0))
+         (wasm/set! e (ptc_entry k 0))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
+           (wasm/when (wasm/= (wasm/i32-load e :offset 12) st)
+             (wasm/i32-store e r :offset 24)))
+         r))
+     (wasm/defn- mm_krdoor [kr n x]
+       (wasm/when (wasm/zero? kr) (wasm/return 0))
+       (wasm/when (wasm/not= n 1) (wasm/return 0))
+       (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+       (wasm/< (typed_kind x) 2))
+     ;; ── THE READER KEYWORD ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
