@@ -1,31 +1,24 @@
 vs-record 1
 name clo-365afd0c90e51fc2
 source vendor/eve/adapters/types/vs/src/eve/types.vs
-span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
-module clo-365afd0c90e51fc2 clo-365afd0c90e51fc2.wasm sha256:b79eab64bed4cdf8eaa5c957fdf61180560e346189e1d107e9e246ee85ce895b 2162 kind=1 cid=clo-365afd0c90e51fc2 capc=0 argc=1 arity=65
+span sha256:add3f0408eb5571d6fcc429e32e6dc16298f86013b6b1d2aac01afb4385f8ce1 526
+module clo-365afd0c90e51fc2 clo-365afd0c90e51fc2.wasm sha256:cdd5ca5b5f77486e6697fad2d77b097a367642f57e3f1941bf90784a8f4ac456 1375 kind=1 cid=clo-365afd0c90e51fc2 capc=0 argc=1 arity=65
 leaf clo-365afd0c90e51fc2 0 "\x02:protocol"
 leaf clo-365afd0c90e51fc2 1 "get"
-leaf clo-365afd0c90e51fc2 2 "str"
-leaf clo-365afd0c90e51fc2 3 "Object"
-leaf clo-365afd0c90e51fc2 4 "vs.core/num-equals"
-leaf clo-365afd0c90e51fc2 5 "clojure.lang."
-leaf clo-365afd0c90e51fc2 6 "vs.core/char-starts-with?"
-leaf clo-365afd0c90e51fc2 7 "java."
-leaf clo-365afd0c90e51fc2 8 "clo-6e0027e56083ae43"
-leaf clo-365afd0c90e51fc2 9 "eve.deftype-proto.vocab/cljs-translate-protocol"
-leaf clo-365afd0c90e51fc2 10 "keep"
-leaf clo-365afd0c90e51fc2 11 "eve.types/vs-core-interfaces"
-leaf clo-365afd0c90e51fc2 12 "lookup-value"
-leaf clo-365afd0c90e51fc2 13 "contains?"
-leaf clo-365afd0c90e51fc2 14 "concat"
-leaf clo-365afd0c90e51fc2 15 "symbol?"
-leaf clo-365afd0c90e51fc2 16 "eve.deftype-proto.proto-map/cljs->jvm"
-leaf clo-365afd0c90e51fc2 17 "cljs.core"
-leaf clo-365afd0c90e51fc2 18 "namespace"
-leaf clo-365afd0c90e51fc2 19 "name"
-leaf clo-365afd0c90e51fc2 20 "symbol"
-leaf clo-365afd0c90e51fc2 21 "eve.types/eve-core-protocols"
-leaf clo-365afd0c90e51fc2 22 "eve.core"
-leaf clo-365afd0c90e51fc2 23 "assoc"
+leaf clo-365afd0c90e51fc2 2 "eve.deftype-proto.vocab/interface-sym?"
+leaf clo-365afd0c90e51fc2 3 "clo-6e0027e56083ae43"
+leaf clo-365afd0c90e51fc2 4 "eve.deftype-proto.vocab/cljs-translate-protocol"
+leaf clo-365afd0c90e51fc2 5 "keep"
+leaf clo-365afd0c90e51fc2 6 "eve.types/vs-core-interfaces"
+leaf clo-365afd0c90e51fc2 7 "lookup-value"
+leaf clo-365afd0c90e51fc2 8 "contains?"
+leaf clo-365afd0c90e51fc2 9 "concat"
+leaf clo-365afd0c90e51fc2 10 "eve.deftype-proto.vocab/cljs-protocol?"
+leaf clo-365afd0c90e51fc2 11 "eve.deftype-proto.vocab/strip-cljs-core"
+leaf clo-365afd0c90e51fc2 12 "eve.types/eve-core-protocols"
+leaf clo-365afd0c90e51fc2 13 "eve.core"
+leaf clo-365afd0c90e51fc2 14 "name"
+leaf clo-365afd0c90e51fc2 15 "symbol"
+leaf clo-365afd0c90e51fc2 16 "assoc"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
