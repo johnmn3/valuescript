@@ -130,3 +130,13 @@ STATUS 2026-12-08 1:50 PM ET — K-1 rebased on main 0bb9c5dbd42 (merge 39f198b5
   - the packs: engine sources changed (vs-boot.c, vs-embed-native.c), so main moves only with new linux-x86_64 and
     darwin-aarch64 packs. That is the pack builder's: K-1 waits on its branch.
 READY disp-1207/k1 c05d6947f47 base=0bb9c5dbd42 key-touching=yes kernel=yes engine=yes verified=probe 86ef3551: records stale 0 doubled 0, ARM+UNRESOLVED CLEAN, speed 1.014 PASS, 22/22 named files, unit-1 M bind refused 0, front seed current not-verified=wabt parity (no wat2wasm here; --land refuses); packs (pack builder)
+STATUS 2026-12-08 2:55 PM ET — units 10 and 11 on `disp-1207/b-u1011`, merged with main 49a4d2467ce (67248cebc8a, Tier 1
+  GREEN). Bars measured on this box (receipt: docs/receipts/2026-12-08-b-u1011/README.md):
+  - unit 11: three cached full-set packs (112,020 records, 87,019,032 B) 9.20 / 9.39 / 9.35 s against the 10 s bar; every
+    jar sha256 2757a97c…, the uncached pack's before the change; build_jar_test 90 passed, 0 failed. The first cut met
+    identity and missed time (46–47 s): the fix is a one-leaf zip64-store and the cache walked beside the sorted entries.
+  - unit 10: the probe (a `timeout`-grouped grandchild under `vs-aot --host`, killed by `flock L timeout 15`) leaves no
+    orphan and frees L; the control engine without THE TREE leaves both. `flock L timeout 60 bin/vs build --link
+    <scratch>` (warm) leaves nothing, L free. NOT reached: a kill while byform-link runs (the records check alone is
+    ~3.5 min here). ENGINE edit: rides the engine pack.
+READY disp-1207/b-u1011 67248cebc8a base=49a4d2467ce key-touching=yes kernel=no engine=yes verified=unit 11 bar (sha256 equal ×4, cached 9.20–9.39 s), build_jar_test 90/0, unit 10 probe + control + warm 60 s build kill, Tier 1 GREEN not-verified=darwin (unit 10 is a Linux-only no-op there); kill during byform-link; packs (pack builder)
