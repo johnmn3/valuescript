@@ -1546,7 +1546,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
   fflush(stdout);
   fflush(stderr);
-  /* VS_E_SNAP_SYNC=1 (bin/vs, when it installs an engine pack: John 2026-12-07, "stop forcing users to compile what
+  /* VS_E_SNAP_SYNC=1 (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing users to compile what
    * can already be pre-compiled, other than the expression or file itself, before they try on the first time"): this
    * -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
    * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
@@ -1957,11 +1957,22 @@ static int repl_snap_dir(char *dir, size_t dn) {
 static int repl_entry_shape(char **av, int n) {
   return n == 11 && !strcmp(av[1], "--host") && !strcmp(av[2], "--term") && !strcmp(av[9], "--engine");
 }
+/* VS_REPL_SNAP_SYNC=1 is THE PACK'S HARVEST (build-and-pack.sh): it asks for the build itself — the four intermediate
+ * modules kept for the pack — so a snapshot already published at this commit is neither run nor taken as built. MEASURED
+ * (Agent C, 2026-12-08, the builder's out/ of pack 2dd3967929c): the pack run writes out/pin.unpacked at its end, so the
+ * next run's first launch ran THE PREPARE (out/prepared 08:15 UTC, 5 min in), which published this commit's snapshot
+ * under VS_REPL_SNAP_SYNC=2 (nothing kept); the harvest's start then ran that snapshot, built nothing, exit 0 — "GAP:
+ * REPL snapshot modules not built" on every pack since bin/vs became the stub, and no host.instr.wasm in the pack. */
+static int repl_harvest(void) {
+  const char *sy = getenv("VS_REPL_SNAP_SYNC");
+  return sy && !strcmp(sy, "1");
+}
 static int repl_snap_run(char **av, int n, const char *head, const char *self_aot) {
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], from[2 * PATH_MAX + 8], want[2 * PATH_MAX + 8];
   char himg[PATH_MAX + 192], hso[PATH_MAX + 192], eimg[PATH_MAX + 192], eso[PATH_MAX + 192], load[PATH_MAX + 32];
   const char *x = getenv("VS_REPL_SNAP");
-  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return -1;
+  if ((x && !strcmp(x, "0")) || !*head || repl_harvest() || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir))
+    return -1;
   snprintf(f, sizeof f, "%s/commit", dir);
   if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
   snprintf(f, sizeof f, "%s/from", dir);
@@ -1989,7 +2000,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   const char *x = getenv("VS_REPL_SNAP");
   if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
+  if (!repl_harvest() && read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
     char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
     snprintf(fr, sizeof fr, "%s/from", dir);
     char *t = slurp(fr, 0);
@@ -2027,7 +2038,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
    * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
    * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack).
-   * VS_REPL_SNAP_SYNC=2 (bin/vs, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
+   * VS_REPL_SNAP_SYNC=2 (THE PREPARE below, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
    * complete, _all_ fucking `vs ...` calls should be going at full speed"): waits, keeps nothing, at normal priority */
   const char *sy = getenv("VS_REPL_SNAP_SYNC");
   int sync = sy && (!strcmp(sy, "1") || !strcmp(sy, "2"));
@@ -2142,6 +2153,247 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
 }
 #endif
 
+/* ── THE DUTIES THAT LEFT bin/vs (John 2026-12-08: the launcher takes less responsibility, the records more) ─────────
+ * bin/vs is a stub again: it runs this launcher, or on a clone that has none fetches the pinned pack once and runs it.
+ * Of the bash that grew back into it between 2026-12-01 and 12-07, what was not deleted outright (the clang.wasm
+ * self-build, the leg's -e cache) lives here — the run cache's hand-off, `vs upgrade`, a stale engine's replacement,
+ * the pin and release notices — or in the front (`vs release`, `vs hydrate`: src/vs/main/run.vs). Each applies only
+ * to a launch through bin/vs ($VS_LAUNCHER, the stub's own path, unset here so no child inherits it); a direct run of
+ * out/vs keeps its old answers (78 on a stale engine). */
+static char LAUNCHER[PATH_MAX];
+
+/* the stub again, with these words: it fetches the pinned pack when this engine is gone. Run as `sh <bin/vs> …` (its
+ * shebang is no help on Windows), waited for, its exit code this process's. */
+static int relaunch(int argc, char **argv) {
+  char **av = calloc((size_t) argc + 2, sizeof *av);
+  if (!av) die(71, "relaunch", strerror(errno));
+  av[0] = "sh";
+  av[1] = LAUNCHER;
+  for (int i = 1; i < argc; i++) av[i + 1] = argv[i];
+  av[argc + 1] = 0;
+  pid_t pid;
+  int r = posix_spawnp(&pid, "sh", 0, 0, av, environ);
+  free(av);
+  if (r != 0) die(71, LAUNCHER, strerror(r));
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+
+/* this engine out of the stub's way (renamed: a running executable can be renamed on every host, not always removed) */
+static void retire_engine(const char *outd) {
+  char from[PATH_MAX + 16], to[PATH_MAX + 32];
+#ifdef _WIN32
+  snprintf(from, sizeof from, "%s/vs.exe", outd);
+  snprintf(to, sizeof to, "%s/vs.retired.exe", outd);
+#else
+  snprintf(from, sizeof from, "%s/vs", outd);
+  snprintf(to, sizeof to, "%s/vs.retired", outd);
+#endif
+  unlink(to);
+  if (rename(from, to) != 0 && errno != ENOENT) die(73, from, strerror(errno));
+}
+
+/* THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs run [--workers N] <file>` and `vs <file.vs>` go first to
+ * `vs-embed mesh --run-cache` (src/term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and
+ * the named session image's digest and runs it with no compile. A miss runs the stub again with VS_RUN_CACHE_MISSED=1,
+ * cleared here, so the front's own run (src/vs/main/run.vs) takes it. VS_MESH_RUN_CACHE_SKIP=1 turns it off. */
+static void run_cache_handoff(const char *root, int argc, char **argv) {
+  if (getenv("VS_RUN_CACHE_MISSED")) { unsetenv("VS_RUN_CACHE_MISSED"); return; }
+  if (argc < 2) return;
+  const char *v = argv[1], *skip = getenv("VS_MESH_RUN_CACHE_SKIP");
+  size_t l = strlen(v);
+  if (strcmp(v, "run") != 0 && !(l > 3 && strcmp(v + l - 3, ".vs") == 0)) return;
+  if (skip && strcmp(skip, "1") == 0) return;
+  char emb[PATH_MAX + 32];
+  snprintf(emb, sizeof emb, "%s/src/term/hosts/c/vs-embed", root);
+  if (access(emb, X_OK) != 0) return;
+  char **av = calloc((size_t) argc + 4, sizeof *av);
+  if (!av) return;
+  av[0] = emb; av[1] = "mesh"; av[2] = "--run-cache"; av[3] = LAUNCHER;
+  for (int i = 1; i < argc; i++) av[i + 3] = argv[i];
+  av[argc + 3] = 0;
+  execv(emb, av);
+  free(av);   /* not run: the front's run takes it, as a miss would */
+}
+
+static int newer(const char *a, const char *b) {   /* a exists and is newer than b (b absent: newer) */
+  struct stat sa, sb;
+  if (stat(a, &sa) != 0) return 0;
+  if (stat(b, &sb) != 0) return 1;
+#ifdef __APPLE__
+  return sa.st_mtimespec.tv_sec > sb.st_mtimespec.tv_sec ||
+         (sa.st_mtimespec.tv_sec == sb.st_mtimespec.tv_sec && sa.st_mtimespec.tv_nsec > sb.st_mtimespec.tv_nsec);
+#elif defined(_WIN32)
+  return sa.st_mtime > sb.st_mtime;
+#else
+  return sa.st_mtim.tv_sec > sb.st_mtim.tv_sec ||
+         (sa.st_mtim.tv_sec == sb.st_mtim.tv_sec && sa.st_mtim.tv_nsec > sb.st_mtim.tv_nsec);
+#endif
+}
+
+/* THE NOTICES — said, never acted on (UPGRADES ARE EXPLICIT, John 2026-12-04; a newer release is noticed, never
+ * installed, John 2026-12-06 2:11 PM ET, D1): a pin.h newer than the pack this engine was unpacked from
+ * (out/pin.unpacked, fetch.sh's stamp; an engine with none is a developer's own build and is never told), and a
+ * release/RELEASE.edn newer than the installed one, said once per manifest (the `noticed` stamp). */
+static void launch_notices(const char *root, const char *outd) {
+  char pin[PATH_MAX + 64], stamp[PATH_MAX + 32], rel[PATH_MAX + 32], vc[PATH_MAX], inst[PATH_MAX + 32], noticed[PATH_MAX + 32];
+  snprintf(pin, sizeof pin, "%s/toolchain/engine-prebuilt/pin.h", root);
+  snprintf(stamp, sizeof stamp, "%s/pin.unpacked", outd);
+  if (exists(stamp) && newer(pin, stamp))
+    fprintf(stderr, "vs: a new engine pack is pinned for this tree; running the installed engine. `vs upgrade` installs "
+                    "the new pack (a fetch, no compile).\n");
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (x && *x) snprintf(vc, sizeof vc, "%s/vs/release", x);
+  else snprintf(vc, sizeof vc, "%s/.cache/vs/release", h ? h : "");
+  snprintf(rel, sizeof rel, "%s/release/RELEASE.edn", root);
+  snprintf(inst, sizeof inst, "%s/installed.edn", vc);
+  snprintf(noticed, sizeof noticed, "%s/noticed", vc);
+  if (exists(rel) && newer(rel, inst) && newer(rel, noticed)) {
+    /* a newer FILE is not a newer release: a fresh checkout or a new worktree writes RELEASE.edn after the install
+     * (MEASURED 2026-12-08, the cloud box: 0.9.5.5 installed, a worktree made after it, the notice said "newer" on every
+     * first launch). installed.edn is the manifest's data as release.vs renders it — RELEASE.edn without its leading
+     * `;;` lines, byte for byte (measured the same day) — so the same data is the same release, and nothing is said. */
+    size_t rn = 0, in = 0;
+    char *r = slurp(rel, &rn), *i = slurp(inst, &in);
+    const char *d = r;
+    while (d && d[0] == ';' && d[1] == ';') { const char *e = strchr(d, '\n'); d = e ? e + 1 : d + strlen(d); }
+    int same = r && i && rn - (size_t) (d - r) == in && !memcmp(d, i, in);
+    free(r);
+    free(i);
+    if (!same)
+      fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
+                      "verify, no compile)\n");
+    mkdirs(vc);
+    put_file(noticed, "");
+  }
+}
+
+/* one step of THE PREPARE: this engine run with `av`, `in` on its stdin, its output dropped, the environment this
+ * process's without VS_UPGRADE and with `set` (NAME=VALUE strings) added. Waited for; its result is not the install's. */
+static void prepare_step(const char *self, char *const av[], const char *in, const char *const set[]) {
+  size_t ne = 0, ns = 0;
+  while (environ[ne]) ne++;
+  while (set[ns]) ns++;
+  char **env = calloc(ne + ns + 1, sizeof *env);
+  if (!env) return;
+  size_t k = 0;
+  for (size_t i = 0; i < ne; i++) {
+    int drop = !strncmp(environ[i], "VS_UPGRADE=", 11);
+    for (size_t j = 0; j < ns && !drop; j++) {
+      const char *eq = strchr(set[j], '=');
+      size_t l = eq ? (size_t) (eq - set[j]) + 1 : 0;
+      drop = l && !strncmp(environ[i], set[j], l);
+    }
+    if (!drop) env[k++] = environ[i];
+  }
+  for (size_t j = 0; j < ns; j++) env[k++] = (char *) set[j];
+  env[k] = 0;
+  int p[2] = {-1, -1};
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  if (in && pipe(p) == 0) { posix_spawn_file_actions_adddup2(&fa, p[0], 0); posix_spawn_file_actions_addclose(&fa, p[1]); }
+  else posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  pid_t pid;
+  int r = posix_spawn(&pid, self, &fa, 0, av, env);
+  posix_spawn_file_actions_destroy(&fa);
+  if (p[0] >= 0) {
+    close(p[0]);
+    if (r == 0) { ssize_t w = write(p[1], in, strlen(in)); (void) w; }
+    close(p[1]);
+  }
+  free(env);
+  if (r == 0) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+}
+
+/* THE INSTALL LEAVES EVERY COMMAND HOT (John 2026-12-07, said four times: "stop forcing users to compile what can already
+ * be pre-compiled, other than the expression or file itself, before they try on the first time"; 2026-12-08: "The
+ * upgrade should show the progress of the upgrade. When the upgrade is shown to be complete, _all_ fucking `vs ...` calls
+ * should be going at full speed."). Once per unpacked pack (out/prepared older than out/pin.unpacked, fetch.sh's
+ * stamp) and at the end of `vs upgrade`, in the foreground with a line per step, everything a later launch would
+ * otherwise build behind the user's back: the -e evaluator (snap_kick under VS_E_SNAP_SYNC=1) and the REPL's entry and
+ * start image (repl_snap_kick under VS_REPL_SNAP_SYNC=2, twice: the first writes them, the second starts from both, as a
+ * user's first start will). Made from the pack's own modules and objects; nothing compiled. bin/vs's vs_prepare (Agent
+ * C, disp-1207/c-first-run) until it moved here with the rest of the launcher's work. */
+static void prepare(const char *outd) {
+  char self[PATH_MAX + 16], stamp[PATH_MAX + 32];
+  snprintf(self, sizeof self, "%s/vs", outd);
+  snprintf(stamp, sizeof stamp, "%s/prepared", outd);
+  fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
+  const char *es = getenv("VS_E_SNAP");
+  if (!es || strcmp(es, "0") != 0) {
+    time_t t0 = time(0);
+    fprintf(stderr, "vs:   1/2 `vs -e` evaluator ... ");
+    char *av[] = {self, "-e", "(+ 1 2)", 0};
+    const char *set[] = {"VS_E_SNAP_SYNC=1", "VS_E_TIER=0", 0};
+    prepare_step(self, av, 0, set);
+    fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
+  }
+  time_t t1 = time(0);
+  fprintf(stderr, "vs:   2/2 `vs` REPL start ... ");
+  char *av[] = {self, 0};
+  const char *set[] = {"VS_REPL_SNAP_SYNC=2", 0};
+  prepare_step(self, av, ":exit\n", set);
+  prepare_step(self, av, ":exit\n", set);
+  fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
+  put_file(stamp, "");
+}
+
+static void prepare_once(const char *outd) {   /* a pack unpacked since the last prepare (a fresh clone's first launch) */
+  char unp[PATH_MAX + 32], stamp[PATH_MAX + 32];
+  snprintf(unp, sizeof unp, "%s/pin.unpacked", outd);
+  snprintf(stamp, sizeof stamp, "%s/prepared", outd);
+  if (exists(unp) && newer(unp, stamp)) prepare(outd);
+}
+
+/* `vs upgrade [<command…>]` (John, 2026-12-04: the one explicit upgrade): this engine is retired and the stub fetches
+ * the pinned pack in its place (no compile), then — on the new engine, VS_UPGRADE_FETCHED marking the second pass — the
+ * records release moves up when the tree pins one (`vs hydrate`, the front's), and the command runs under VS_UPGRADE=1
+ * (the front rebuilt from this tree's sources); with no command, --version proves the upgrade. The argv to go on with,
+ * or no return. */
+static char **upgrade(const char *root, const char *outd, int *argc, char **argv) {
+  if (!getenv("VS_UPGRADE_FETCHED")) {
+    setenv("VS_UPGRADE_FETCHED", "1", 1);
+    retire_engine(outd);
+    exit(relaunch(*argc, argv));
+  }
+  unsetenv("VS_UPGRADE_FETCHED");
+  setenv("VS_UPGRADE", "1", 1);
+  char rel[PATH_MAX + 32];
+  snprintf(rel, sizeof rel, "%s/release/RELEASE.edn", root);
+  if (exists(rel)) {
+    char self[PATH_MAX + 16];
+    snprintf(self, sizeof self, "%s/vs", outd);
+    char *av[] = {self, "hydrate", 0};
+    pid_t pid;
+    int r = posix_spawn(&pid, self, 0, 0, av, environ), st = 1;
+    if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) {
+      fprintf(stderr, "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)\n");
+      exit(1);
+    }
+  }
+  /* the front rebuilt (VS_UPGRADE=1) before anything is prepared from it; then every command prepared; only then is the
+   * upgrade complete (John 2026-12-08) */
+  {
+    char self[PATH_MAX + 16];
+    snprintf(self, sizeof self, "%s/vs", outd);
+    char *av[] = {self, "--version", 0};
+    pid_t pid;
+    int r = posix_spawn(&pid, self, 0, 0, av, environ), st = 1;
+    if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
+  }
+  prepare(outd);
+  fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
+  if (*argc <= 2) exit(0);
+  argv[1] = argv[0];
+  *argc -= 1;
+  return argv + 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   win_mark(0);
@@ -2161,23 +2413,43 @@ int main(int argc, char **argv) {
     if (!*root) root = self_root;
   }
   if (!*root) die(64, "no tree (set VSROOT)", 0);
+  {
+    const char *l = getenv("VS_LAUNCHER");   /* a launch through bin/vs: the duties that left it apply (above) */
+    if (l && *l) { snprintf(LAUNCHER, sizeof LAUNCHER, "%s", l); unsetenv("VS_LAUNCHER"); }
+  }
+  if (*LAUNCHER) run_cache_handoff(root, argc, argv);
   /* THE ENGINE IS CURRENT, or this says so loudly and stops (coordinator 2026-11-30 7:07 / 7:21 PM ET: never a silent
    * fallback). The engine in <aot>/out records what it was built from (<aot>/out/engine.sources, aot/build.c's last step,
    * engine-sources.h); a pull that changed one of those sources leaves an engine they no longer describe. A stat per
-   * source while nothing moved. Refreshing it here instead is the bootstrap step (held for John's choice). */
+   * source while nothing moved. Through bin/vs, a stale engine is replaced by this tree's pinned pack (the stub fetches
+   * it; no compile) and the command runs on that; a pinned engine itself stale for this tree stops here. */
   {
     char outd[PATH_MAX + 8], why[PATH_MAX + 256];
     /* THIS executable's engine (<its aot>/out, from its own path), not $VS_AOT_DIR's: that names another launcher to
      * exec (test/front-key.c points it at a stub), not the engine running here */
     if (!located) die(71, "this executable's own path (to check its engine's sources)", strerror(errno));
     snprintf(outd, sizeof outd, "%s/out", self_aot);
+    if (*LAUNCHER && argc > 1 && strcmp(argv[1], "upgrade") == 0) argv = upgrade(root, outd, &argc, argv);
     if (engine_stale(self_aot, outd, why, sizeof why)) {
-      fprintf(stderr,
-              "vs: the native engine in %s is STALE: %s.\n"
-              "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile; VS_PREBUILT=0 rebuilds it "
-              "with clang.wasm instead)\n",
-              outd, why, root);
-      return 78;
+      fprintf(stderr, "vs: the native engine in %s is STALE: %s.\n", outd, why);
+      if (!*LAUNCHER) {
+        fprintf(stderr, "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile)\n", root);
+        return 78;
+      }
+      if (getenv("VS_REFETCHED")) {
+        fprintf(stderr, "vs: the pinned engine is also stale for this tree (the pin is older than these engine sources); "
+                        "VS_ENGINE=wasmtime runs the interpreter\n");
+        return 69;
+      }
+      fprintf(stderr, "vs: fetching this tree's pinned prebuilt engine (no compile)\n");
+      setenv("VS_REFETCHED", "1", 1);
+      retire_engine(outd);
+      return relaunch(argc, argv);
+    }
+    unsetenv("VS_REFETCHED");
+    if (*LAUNCHER) {
+      launch_notices(root, outd);
+      if (!getenv("VS_UPGRADE")) prepare_once(outd);
     }
   }
 #ifdef _WIN32

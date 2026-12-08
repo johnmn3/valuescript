@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/rvm-hit
+source src/vs/analyzer.vs
+span sha256:64a13d306fe0bf15bc2f6eafe636a9786c6062db1da8e79947d6ce929b6220d4 387
+module fn fn.wasm sha256:d0a5982daba69472a87ef851272b9e4b78a0ecdcbbc2adbb1aac4c07ad0e5f75 2086 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer-scope/sc-lookup"
+leaf fn 4 "vs.analyzer/lu-macro?"
+leaf fn 5 "#"
+leaf fn 6 "/"
+leaf fn 7 "str"
+inline vs.analyzer/local-head?
+inline vs.analyzer/rv-index
+inline vs.analyzer/rv-usym?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

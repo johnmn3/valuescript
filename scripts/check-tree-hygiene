@@ -21,7 +21,6 @@ HOMES = {
     'src/vs/kernel/wasm/':    'the shipped pair and the kernel seeds (CLAUDE.md "No build outputs": the exception)',
     'src/vs/main/front.wasm': 'the native front\'s committed seed (CLAUDE.md "No build outputs": the exception)',
     'src/vs/main/front.names': 'the front seed\'s name table, read with it',
-    'toolchain/eval-entry.wasm': 'the eval tool\'s committed seed, as src/vs/main/front.wasm is (bin/vs:159)',
     'toolchain/cc-wasm.wasm': 'the cc-wasm driver toolchain/cc-wasm/cc-wasm.c execs (CC_WASM_DRIVER)',
     'toolchain/fixtures/':    'fixtures the toolchain tests read',
     'test/fixtures/':         'fixtures the build tests read',

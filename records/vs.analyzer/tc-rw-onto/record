@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/tc-rw-onto
+source src/vs/analyzer.vs
+span sha256:64ba5326596faf21037f00358e7a0a7fe2742fc4f8e1e3c144234b69e661c3dd 191
+module fn fn.wasm sha256:580af13d79812af4da7612ac417895e30d37f25bd0b0577e3f015c5fcf08475a 758 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/tc-rw"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

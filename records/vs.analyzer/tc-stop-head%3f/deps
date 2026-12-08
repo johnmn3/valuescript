@@ -1,0 +1,10 @@
+=
+form-nth
+nil?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/auto-walk-skip-head?
+vs.analyzer/zh-capture-head?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

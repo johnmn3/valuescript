@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/cvw-loop-at
+source src/vs/analyzer.vs
+span sha256:487ce963bd86cdca8276d18391bfaa1c2a48cf015ad610f2e015b4c77eb30847 2217
+module fn fn.wasm sha256:88d05904bbdf72b7af4d919285e779627e2587934abef96129129ef7de5d21a7 4976 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/cvw-shape"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.analyzer/mx-next-n"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "cvw__"
+leaf fn 6 "_"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/cvw-tail"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.analyzer/cvw-sub"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.analyzer/form-mentions?"
+leaf fn 17 "identity"
+inline vs.analyzer/cvw-elem
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

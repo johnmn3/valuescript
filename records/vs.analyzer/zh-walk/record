@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
-span sha256:c4d03b03d2092bc554992a73e834939a4cd7f9167a0f20e00885cc6065e77ff9 1078
-module fn fn.wasm sha256:666f1b28488dd2bf2455bf5a10a2a54218cbf712392a450cd56582f20b922356 6712 kind=1
+span sha256:2cebfc2f494b1218c7744503b930cf5ef5e51b000b27c2cc87d5de8d16a7d4a1 1126
+module fn fn.wasm sha256:6d8c185da166162f21b2ade4ff891f84edf3f97e5922c06fcdc3e6ed5881872a 6897 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -18,21 +18,22 @@ leaf fn 11 "vs.analyzer/zh-body-lit-wrap"
 leaf fn 12 "loop"
 leaf fn 13 "vs.analyzer/zh-loop-site"
 leaf fn 14 "vs.analyzer/sc-loop-site"
-leaf fn 15 "vs.analyzer/h8-loop-site"
-leaf fn 16 "vs.analyzer/zh-site"
-leaf fn 17 "reduce"
-leaf fn 18 "count"
-leaf fn 19 "last"
-leaf fn 20 "vs.analyzer/zh-sp-site"
-leaf fn 21 "vs.analyzer/rm-site"
-leaf fn 22 "vs.analyzer/f1-form-locals"
-leaf fn 23 "vs.analyzer/reader-accum-new"
-leaf fn 24 "vs.analyzer/zh-walk"
-leaf fn 25 "vs.analyzer/reader-accum-push"
-leaf fn 26 "vs.analyzer/make-list"
-leaf fn 27 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/tc-loop-site"
+leaf fn 16 "vs.analyzer/h8-loop-site"
+leaf fn 17 "vs.analyzer/zh-site"
+leaf fn 18 "reduce"
+leaf fn 19 "count"
+leaf fn 20 "last"
+leaf fn 21 "vs.analyzer/zh-sp-site"
+leaf fn 22 "vs.analyzer/rm-site"
+leaf fn 23 "vs.analyzer/f1-form-locals"
+leaf fn 24 "vs.analyzer/reader-accum-new"
+leaf fn 25 "vs.analyzer/zh-walk"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "vs.analyzer/make-list"
+leaf fn 28 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
 layout value
-minter 73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6 cutoff=c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -1,0 +1,16 @@
+-
+=
+>
+>=
+form-count
+form-list?
+form-nth
+not
+reader-symbol-name
+str
+vs.analyzer/local-head?
+vs.analyzer/lu-macro?
+vs.analyzer/rv-index
+vs.analyzer/rv-usym?
+vs.macros/defn-core
+vs.macros/or-core
