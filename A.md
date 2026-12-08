@@ -262,3 +262,16 @@ VS_RELEASE_STORE / VS_RELEASE_PULL (my defect): front.vs:25 copies only vs.main/
   Moves the front's sources: C re-mints the seed from the merged tree (agreed; not mine to mint).
 Tier 1 GREEN on ed14aa5507a. main b3b9679b731 unmoved.
 READY disp-1207/a-env-release ed14aa5507a base=b3b9679b731 key-touching=yes kernel=no verified=tier1,REPL harvest keeps its modules over a published snapshot,VS_RELEASE_STORE honoured not-verified=VS_RELEASE_PULL=0,the harvest on your builder (repack),seed (yours),John's Mac
+
+STATUS — A — 2026-12-08 09:10 ET
+CORRECTION, mine: the bin/vs stub (a848eb3700c) broke the upgrade path for an install on a pre-stub engine. I moved a
+  stale engine's replacement into vs.c, but an engine from an OLDER pack has no such code: it returns 78 and stops, and
+  the stub fetched only when out/vs was absent. John's Mac exited 78 after pulling 7bdf8e4a063. I verified the new
+  engine's paths and never the transition from the old one. C's fix with John's "Yes": 9629b5d5936, one line in bin/vs
+  (pin.h newer than out/pin.unpacked -> fetch.sh <tree> check); main ac7c97f02af. Lesson: a launcher change is checked
+  starting from the PREVIOUS pinned engine, not only on a fresh install.
+Landed and re-checked on main 7bdf8e4a063 (before C's fix): my files byte-equal to ed14aa5507a; front.sources 28/28;
+  tier 1 GREEN; fresh Linux install: fetch + prepare + --version 64 s, -e 16-19 ms, REPL 23-26 ms (first start in a new
+  directory 869 ms), release check OK, vs run 9.5 s then 0.50-0.55 s. vs run's 13-18 ms hand-off needs
+  src/term/hosts/c/vs-embed, which no pack carries (the old bash had the same condition): pre-existing, raised with John.
+No open branch of mine.
