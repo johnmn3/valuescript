@@ -94849,6 +94849,37 @@
              (wasm/br again)))
          (wasm/unreachable)))
      ;; ── THE KEY SCRATCH, AN INTEGER KEY ── end
+     ;; ── THE GET DOOR, ONE CROSSING (P, 2026-12-08) ──────────────────────────────────────────────────────────────
+     ;; (vs.core/rt-get-door c k nf): core's prog--get--2 / --3 asked get's three doors one after another before the one
+     ;; probe each leads to — THE KEYWORD DOOR (prog-h-kw-door?: a compiled predicate, so a call and its scope, over three
+     ;; kernel rows whose answers it boxed), THE RECORD-STRUCT DOOR (rt-rec-kw-get, then rt-nil?) and THE INTEGER DOOR
+     ;; (rt-int-key?, rt-map?, rt-set?, rt-typed-kind: four rows, four boxes, the kind compared by the generic <). Here
+     ;; are the three in core's order, each test the kernel predicate its row boxes ($pkwp, $mapp, $typed_kind, $nilp,
+     ;; $ksw_iv, $k7_tag_flags' set bit), and the probe: the first open door's answer, else c ITSELF — "no door", which
+     ;; core tells from an answer by rt-same? and takes get's long path. A get of c answers c only as its own not-found
+     ;; (a collection does not hold itself), and there the long path answers c too: for every (c, k) a door admits its
+     ;; answer is this probe's (the doors' notes at core.vs prog--get--2), so a c read as "no door" costs a walk, never
+     ;; an answer. Nothing is allocated, nothing kept: the tests read, the probe is $pm_hm_get3's or the record's slot.
+     ;; MEASURED before (pair 6ef27a1a = pp2, native, warm, n 1,000,000, a build running beside it, ns an iteration,
+     ;; scratchpad probe/kg2.clj over {:kind :a}): the bare loop 99.8 · prog-h-kw-door? alone 309.7 · rt-hm-get3 alone
+     ;; 623.3 · prog--get--2 749.1 — the door 210 of the 649 a get adds; the scoreboard's kw-lookup 350.6 ns ×11.6,
+     ;; map-get-int 1,362 ns ×34.3, record-field 212.5 ns ×32.3 (rows.tsv of 2026-12-08, 3 processes a side)
+     (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door"} [c k nf]
+       (wasm/let [rv 0]
+         (wasm/when (pkwp k)
+           (wasm/when (mapp c)
+             (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf)))))
+         (wasm/set! rv (rt_rec_kw_get c k))
+         (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
+         (wasm/when (ksw_iv k)
+           (wasm/when (mapp c)
+             (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
+               (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf))))))
+         c))
+     ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
+     ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
+     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b] (box_bool (wasm/= a b)))
+     ;; ── THE GET DOOR, ONE CROSSING ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

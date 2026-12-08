@@ -306,6 +306,7 @@
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
+(declare rt-get-door rt-same?)   ;; THE GET DOOR, ONE CROSSING (2026-12-08)
 (declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key rt-rec-kw-get)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
@@ -5462,30 +5463,33 @@
 ;; takes the path below, whose answer is the same. MEASURED before (pair c63dec768bb25dfd against main 0332e11c97bb8992,
 ;; bench/levers/p1.clj, 7 processes a side, ns an op native / wasmtime): record-field (:a r) 775 / 1,126 on main's record
 ;; map against 1,008 / 1,497 on the struct; p1-get-field (get r :b) 699 / 897 against 989 / 1,093
+;; THE GET DOOR, ONE CROSSING (P, 2026-12-08): the three doors above are ONE kernel row, rt-get-door (program_runtime
+;; $pm_get_door) — the keyword door's three tests (prog-h-kw-door?'s, word for word), then rt-rec-kw-get's read and its
+;; nil test, then the integer door's four tests, in that order, each the kernel predicate the row above boxes, and the
+;; probe (rt-hm-get3's own body, or the record's slot). It answers the first open door's answer, else c itself: "no
+;; door", told by rt-same? (the same word; rt-ident? answers by value — NaN is never itself). A get of c answers c only
+;; as its own not-found, and the path below then answers c too, as it does for every (c, k) a door admits. Before, the
+;; keyword door was a compiled predicate (a call is a scope) over three rows and the generic < of a boxed kind, and an
+;; integer key walked that predicate, rt-rec-kw-get, rt-nil? and four more rows to reach its probe. MEASURED before
+;; (pair 6ef27a1a, native, warm, a build running beside it, n 1,000,000, ns an iteration, over {:kind :a}): the bare
+;; loop 99.8, prog-h-kw-door? alone 309.7, rt-hm-get3 alone 623.3, prog--get--2 749.1 — the door 210 of the 649 a get
+;; adds; scoreboard kw-lookup 350.6 ns ×11.6, map-get-int 1,362 ns ×34.3, record-field 212.5 ns ×32.3
 (defn prog--get--2 [c k]
-  (if (prog-h-kw-door? c k)
-    (rt-hm-get3 c k (rt-nil))
-  (let [rv (rt-rec-kw-get c k)]
-   (if (not (rt-nil? rv))
-    rv
-  (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
-    (rt-hm-get3 c k (rt-nil))
-  (if (rt-text? c)
-    (rt-str-char-at c k (rt-nil))
-    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))))))
+  (let [r (rt-get-door c k (rt-nil))]
+    (if (rt-same? r c)
+      (if (rt-text? c)
+        (rt-str-char-at c k (rt-nil))
+        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+          (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k))))
+      r)))
 (defn prog--get--3 [c k d]
-  (if (prog-h-kw-door? c k)
-    (rt-hm-get3 c k d)
-  (let [rv (rt-rec-kw-get c k)]
-   (if (not (rt-nil? rv))
-    rv
-  (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
-    (rt-hm-get3 c k d)
-  (if (rt-text? c)
-    (rt-str-char-at c k d)
-    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))))))
+  (let [r (rt-get-door c k d)]
+    (if (rt-same? r c)
+      (if (rt-text? c)
+        (rt-str-char-at c k d)
+        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+          (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))
+      r)))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
