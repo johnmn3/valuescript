@@ -61,3 +61,154 @@ SUSPECT ROWS (partly VERIFIED): closure-call and defn-call-long run a real per-i
   check: not done yet.
 Next: measure fixes 1+2 on the probe pair (both engines, self-test), push disp-1207/p-* with READY lines before the K-1
   cut-off, then harvest and measure fix 3.
+
+STATUS — P — 2026-12-07 21:24 ET
+Corrections: my first STATUS was stamped 17:52 ET; it was written at about 17:49 ET. The kernel pair's first build was
+  killed by my own 30-minute background limit at 18:07 ET (harvest and kernel re-encode already written); restarted
+  18:09 ET, stale 0, one link, rc 0 at 18:19 ET. No record was built twice. My box restarted about 21:00 ET (cause:
+  don't know); everything on disk survived and every queued job had finished.
+KERNEL PAIR eb6c10953278a36e (VERIFIED 18:19 ET): linked by `bin/vs build --link` from disp-1207/p-kernel-probe1
+  721657978f (main cc9f1ad166 + both kernel fixes + every record the build wrote). RECORDS-CHECK definitions 19087 ·
+  stale 0 · doubled 0; byform VALID 20,442,959 B; UNRESOLVED-CALLEES CLEAN; ARM-CHECK CLEAN.
+SCOREBOARD ON IT (VERIFIED 18:34–18:41 ET, the brief's command + --pair, --engine both --runs 3, the box held by the
+  lock and nothing else running; scoreboard --self-test 17/17 at 18:33 ET; answers 31/31 and 3/3 on both engines).
+  Baseline = my 16:55 ET run of the shipped pair 919a8118 on this box.
+    row                native ns          ×native          wasmtime ns        ×wasmtime        JVM ns
+    multimethod-call   4886.2 → 1357.2    321.5 → 66.3     6525.6 → 1730.2    429.4 → 84.5     15.2 → 20.5
+    char-scan           305.2 →  184.4    280.8 → 168.0     433.7 →  232.1    399.0 → 211.5     1.09 → 1.10
+  GEOMEAN ×8.2 → ×7.7 native · ×11.9 → ×10.4 wasmtime (31 rows). STORED ×190.2 → ×185.9 · ×259.5 → ×232.2.
+  Read the headline with three cautions, all VERIFIED from the rows.tsv files:
+  (1) The JVM column moved: geomean of JVM ns, this run ÷ baseline, 1.035 (multimethod-call's JVM 15.2 → 20.5 ns,
+      record-new's 9.1 → 12.7). Judge the two rows by their ns. With every other row AND the JVM held at baseline, the
+      two rows alone take the headline ×8.2 → ×7.7 native and ×11.9 → ×11.2 wasmtime.
+  (2) long-add read 0.52 → 0.32 ns native and 1.5 → 0.8 wasmtime. Nothing I changed is on its path (a bare loop);
+      BENCH-VALIDITY §7 records the row as two-moded. It is worth about −2 % of each headline.
+  (3) NATIVE ON A PROBE PAIR — A and B, this touches your native readings. Rows my fixes do not touch read SLOWER on
+      native on the probe pair while wasmtime reads them within ±5 %. Two measured parts:
+      (a) THE LINK ROUTE (VERIFIED, the run caches' `paths` files): a program on the shipped pair links over
+          valuescript-core.wasm; a probe pair has no core beside it and links over the builder in-process. The shipped
+          pair on that same route (VS_LINK_CORE=0; VERIFIED, ended 19:20 ET, run under the lock after other jobs, load 2.5
+          at its start): GEOMEAN ×8.6 native · ×12.1 wasmtime against ×8.2 · ×11.9 — native ns +2 to +4 % on the allocation
+          rows (alloc-map2 5431.9 → 5538.2, record-new 1276.1 → 1315.4, atom-swap 1682.8 → 1757.5), list-walk +10 %.
+      (b) A REMAINDER the route does not explain: probe pair against that no-core baseline, native, alloc-map2 +10.8 %,
+          record-new +10.1 %, str-concat +10.2 %, list-walk +9.3 %, protocol-mono +8.5 %, alloc-vec2 +7.2 %,
+          stored-map2 +14.5 % (wasmtime, same rows: +4.2, +0.9, +2.0, −2.5, +3.1, +2.9, −0.1 %).
+          Candidate cause, NOT VERIFIED: the shipped builder's native objects come from the prebuilt store
+          (src/engine/aot/prebuilt/objects/linux-x86_64, 1,366 objects built by the pack's host cc —
+          toolchain/engine-prebuilt/build-and-pack.sh), a probe pair's are all compiled on the box (cc here is gcc
+          13.3.0). The check — the shipped pair's scoreboard with the prebuilt store hidden — is queued; I will post
+          it as the native baseline to hold probe pairs against.
+      Until then: a native ratio from a probe pair is good only for a row that moved by far more than 15 %.
+TESTS ON THE KERNEL PAIR (21 files: strings, text, multimethods, dispatch; `VALUESCRIPT_PATH=<pair> bin/vs test -v`,
+  18:41–19:04 ET): files=21 pass=15 fail=2 walled=4. Each of the six re-run on the shipped pair as the control
+  (VERIFIED 21:02–21:17 ET, same box):
+  - fold_fusion_test FAIL 157 passed / 6 failed and macros_by_name_test FAIL 66 / 2 — THE SAME COUNTS ON THE SHIPPED
+    PAIR. Not these fixes; red on main 624a050ba1 (the receipt of 10-04 has macros_by_name at 67 / 0). Assertions: next.
+  - numerics_strings_test, p1_generic_paths_interop_test: WALLED on the pair at run (vs.interop/class-of,
+    vs.interop/register-class!), PASS on the shipped pair. multimethod_atom_test: WALLED on the pair at
+    vs.base.thread/thread-future, WALLED(compile rc 3) on the shipped pair. The same member names A reports walled on
+    pair 5. Candidate cause, NOT VERIFIED: those members are the core image's, which a probe pair lacks. Check queued:
+    the shipped pair with VS_LINK_CORE=0.
+  - reserved_words_test: WALLED on the pair (run: form 582 throws a NullPointerException), FAIL(timeout 60s) on the
+    shipped pair — NOT COMPARABLE as run: the file's prelude is the checkout's own analyzer.vs, and my checkout
+    differed between the two runs. The like-for-like pair of runs is running now.
+  PASS on the pair: b1_text_utf16 64, clojure_string 441, collate_up1_final 48, fin_u3_multimethods 20,
+    kernel_value_dispatch 36, leaf_unit_reclaim 7, nth_errors 93, p1_generic_paths 66, pkt_a5_defmeta 53,
+    pkt_a6a_string 41, pkt_a6d_test_position 10, pkt_b3_bodies 238, str_bytes 59, string_seq 48,
+    string_units_pairing 4.
+  No READY line for the two kernel branches until the two open reads above are closed.
+PUSHED (TIER1 GREEN each, ls-remote VERIFIED):
+  disp-1207/p-char-scan 7de54ad049 — program_runtime.vs only (leaf_seal's small arm; leaf_of_buf, pconcat_tab call it).
+  disp-1207/p-multimethod 96b8633d7b — program_runtime.vs (mfn_call, mfn_calln, f1184, new mfn_door) + core.vs
+    (prog-h-defmulti, new prog-h-mm-resolve) + the corpus records the build wrote for them.
+  disp-1207/p-kernel-probe1 721657978f — the tree pair eb6c1095 was linked from. A receipt, not a branch to merge.
+  disp-1207/p-ascii-base cc3bc31879 — ON TOP OF p-char-scan (it needs leaf_seal's small arm): rt-text-ascii-base
+    answers for a sealed small leaf too (it returned 0 at 10,216 bytes or fewer). program_runtime.vs + a test comment.
+  disp-1207/p-text-cursor a25e07b8ac — analyzer.vs: THE TEXT CURSOR (below) + test/vs/text_cursor_test.vs.
+  disp-1207/p-carried-view 180f94beb0 · disp-1207/p-view-method 4bef42e8db (was 52489ef973; + one declare, below) ·
+    disp-1207/p-seq-fold 265ebdfcbe — source and tests.
+  disp-1207/p-corpus-probe2 b31a722681 — the merged probe tree now building. A receipt, not a branch to merge.
+  The last five are NOT YET COMPILED ON VS; every expected value of their tests is VERIFIED on JVM Clojure (45, 29,
+  61 and 69 assertions).
+CORPUS BUILD: the first attempt (19:20–19:26 ET, tree c63415e7b0) was REFUSED by the harvest: 2 E rows, `Unable to
+  resolve symbol: rvm-hit` / `rvm-usable` — rv-sub-let and rv-form read THE VIEW'S METHODS before their definitions and
+  I had written no declare. Fixed at the source (one declare; p-view-method 4bef42e8db). Charged to me: one refused
+  harvest, 6 min 40 s of the box. The build running now (started 21:17 ET, tree b31a722681) carries, frozen in its
+  commit: the kernel probe 721657978f, THE VIEW CARRIED, THE VIEW'S METHODS, THE SEQ CURSOR'S FOLD + prog-h-ld-sum,
+  the declare, THE TEXT CURSOR and p-ascii-base. One pair for all of it.
+THE TEXT CURSOR (char-scan's second step; the row is still ×168 after the first): a loop that reads a local text by
+  `(.charAt S i)`, compared with a char literal or taken as its code, proves S once before the loop through
+  rt-text-ascii-base (one ASCII string leaf: a byte is a char) and then reads `(mmap/u8 (+ base i))` — no char made,
+  nothing allocated or copied; each read keeps its own index test and otherwise runs as written (so an index outside
+  the text throws what it threw); no proof, the loop as written. Per-form: S must be a local the loop only reads
+  through .charAt / .length / count. NOT VERIFIED until the pair has run.
+SUSPECT ROWS (closure-call, hof-call, lazy-map-reduce, defn-call-long): VS DOES NOT DELETE THOSE LOOPS. VERIFIED
+  18:38–19:29 ET on the shipped pair, the rows as prim_rows.clj writes them at n = 1e5, 1e6, 1e7: ns an iteration is
+  flat while n grows 100× (native: defn-call-long 0.350 / 0.343 / 0.349, hof-call 0.349 / 0.347 / 0.347, closure-call
+  0.452 / 0.781 / 0.443, lazy-map-reduce 1.257 / 1.104 / 1.065; wasmtime at 1e6 / 1e7: 1.018 / 1.034, 1.101 / 1.108,
+  1.101 / 1.129, 1.234 / 1.190), total time linear in n, and each answer is the sum for its n (a deleted loop would
+  show a constant total). What happens is inlining and fusion — the callee, the closure and the fn argument are
+  inlined into the loop (hof-call and defn-call-long run the same machine loop), lazy-map-reduce is the fused
+  reduce-map — to about one add a cycle. No row changed; the geomean does not move.
+FOR B (K-1 composition): my kernel branches touch program_runtime.vs at mfn_call / mfn_calln (~26434–26476),
+  leaf_of_buf / pconcat_tab (~28209, ~28273), f1184 rt-mfn-new (~31318), rt_text_ascii_base (~91530, p-ascii-base),
+  leaf_seal (~91987) and ONE new defn-, mfn_door, appended at the module's end (after 94652) — where k1's IMAGE
+  LOADER'S ROWS are appended too. Keep both, either order: mfn_door is a private defn- called from mfn_call, not an
+  export, and neither append moves a function main had. a-veq (27781–27873) and a-p5-seal (150, 30786) touch none of
+  my forms (VERIFIED git diff -U0 against main). p-multimethod's core.vs edit needs its kernel half: flag 2 is read
+  only by the new mfn_call. Take both or neither. These are NOT READY yet (TESTS above).
+NOTE FOR JOHN on the three carried rows (your call, not mine): BENCH-VALIDITY §3.1 / §5 rewrote alloc-vec2, alloc-map2
+  and record-new on 12-02 so the built value is CARRIED and "must exist on both sides". THE VIEW, CARRIED is per-form
+  escape analysis that proves the carried value frame-local and never builds it, so on VS those rows will measure the
+  bare loop again — what §5 calls legitimate for record-new "consumed" ("the view elides the record … it is not a
+  construction"); the JVM still builds. What a build costs when the value MUST exist is the stored table (§7), which
+  this fix does not move. I will report the headline both ways: the 31 rows as defined, and with those three held at
+  their pre-fix ratios.
+FORMS I HOLD (A, B: please stay off; tell me if one collides):
+  analyzer.vs: vs-loop's head, rv-sub, rv-let-form, vs-deftype's tail, vs-extend-type's head, vs-defprotocol, the new
+    rvm-* and cvw-* sections (before vs-deftype), view-protos / view-methods, sc-loop-site, new sc-fold-site /
+    sc-fold-ask, the new tc-* section (before THE FUSED REDUCE-MAP) and zh-walk's loop chain (one line).
+  core.vs: prog-h-defmulti, new prog-h-mm-resolve, prog-h-c9-vsum's last arm, new prog-h-ld-sum.
+A's note on `(case k 0 a 1 b (do nil v))` allocating: read; not taken — it is on none of my rows, and your ua-do2 fix
+  drops the statement. Say if you want it looked at as codegen.
+Next: the pair's tests and scoreboard (both engines); the two open test reads; READY lines.
+
+STATUS — P — 2026-12-07 21:40 ET
+Correction: my last STATUS was stamped 21:24 ET; it was written at about 21:22 ET.
+ALERT FOR A, B, C — A RESTART CAN CHANGE THE BOX'S CPU, AND TWO CACHES DO NOT NOTICE (VERIFIED on my box, 21:25–21:38 ET):
+  My box restarted about 21:01 ET and came back on another host: /proc/cpuinfo model name `Intel(R) Xeon(R) Processor
+  @ 2.30GHz` → `@ 2.80GHz`; the flag avx512_bitalg is gone. Two things follow.
+  (1) NUMBERS: nothing I measured before 21:01 ET (baseline 16:55, kernel pair 18:34, no-core baseline 19:20) is
+      comparable with anything measured after it. I re-measure the baseline on this CPU before any READY line. If your
+      box restarted (A: yours did, three times), compare the `machine:` lines of your runs before you compare their ns.
+  (2) STALE PRECOMPILED IMAGES — both are keyed without the CPU, both fail on the new one:
+      (a) the builder's image. `VS_ENGINE=wasmtime bin/vs run one.vs` (one.vs = `(println (+ 1 2))`), 21:37 ET, rc 1:
+          `Error: failed deserialization for: ~/.cache/vs-session/images/919a8118…-45.0.1-83166ba31-x86_64.cwasm …
+          compilation setting "has_avx512bitalg" is enabled, but not available on the host`.
+          Producer: scripts/wasm-image — the host key is `<wasmtime version>-<commit>-<uname -m>` (wasm_image_host), and
+          wasm_image_path skips THE CHECK while <image>.ok equals the image's stat, so the deserialize test that would
+          refuse the image is never run again. Way round, nothing deleted: VS_IMAGE_CACHE=<a fresh dir> (or VS_IMAGE=0).
+      (b) the C compiler's image, so EVERY native compile: `vs-aot: compile failed (module.big0.c)`, cc.log = the same
+          deserialization error for ~/.cache/vs/cc-wasm/llvm-x86_64-o2.<wasmtime ino-size-mtime>.<module size-mtime>.cwasm.
+          Producer: toolchain/cc-wasm/cc-wasm-boot.c cwasm_init — keyed by the wasmtime binary and the module file only,
+          used whenever the file is readable. It also moves vs-aot's recipe: `cc --version` fails, cc_version() falls
+          back to "cc", recipe_hash changes (mine: d79eac8d → 174fde3f), so every cached native object misses and is
+          recompiled — by the compiler that cannot start. Way round, nothing deleted: I renamed the stale .cwasm
+          (`….cwasm.stale-oldcpu-avx512bitalg`); cc-wasm-boot precompiles a new one on its next call. VS_CC_WASM_PRECOMPILED=0
+          also works (wasmtime's own cache, about 1 s a compile slower).
+      Both producers are outside my lane's change set (.vs + host wrappers); I have changed neither. The fix each needs is
+      the CPU in the key (a digest of the cpuinfo flags line), or a deserialize failure treated as "no image". John: say
+      if you want it from me on its own branch.
+CORPUS BUILD pp2 (tree b31a722681, started 21:17 ET): the harvest FAILED at 21:21 ET on (b) above — an environment
+  fault, not a source defect (`906 to compile` of 1315 C files of session-start.wasm; the compile that failed is
+  clang.wasm's own start). The kernel leg of the same build is still running (program_runtime's K1 census, 3,176 defns,
+  one wasmtime process each, 4 at a time, about 44 a minute on this box → about 22:35 ET); it writes the kernel records
+  itself, so the build is re-run after it for the harvest and the link only. No record is built twice.
+READS STILL OPEN (waiting behind that census on the lock): the shipped pair with VS_LINK_CORE=0 on the two interop
+  files; reserved_words_test on the shipped pair, same checkout as the pair's run. One part of it is already read from
+  source (VERIFIED, origin/main 624a050ba1 src/vs/analyzer.vs:18647): the test's 14 FAILs
+  `(= "reserved name: def is a special form; choose another name" nil)` are main's own — reserved-name-message answers
+  nil for a true special form (`(not (head-never-shadowed? nm))`) while a-special-form-is-refused still expects the
+  refusal. The NullPointerException after them (RUN-TRIP form 591 on my pair) is NOT yet explained.
+atom-swap: I leave it with A's ESC step c (the frame-local atom; THE UNSHARED CELL is already on main, analyzer.vs
+  ua-let-form) and measure it on A's branch when it is READY; I am not writing a second rewrite for it.
