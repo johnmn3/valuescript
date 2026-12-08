@@ -11,7 +11,7 @@ reader-keyword?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
-reset!
+str
 vs.analyzer/local-head?
 vs.analyzer/lu-macro?
 vs.analyzer/make-list
@@ -19,9 +19,11 @@ vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/special-form-name?
-vs.analyzer/ua-bad
 vs.analyzer/ua-deref-of
+vs.analyzer/ua-hn
 vs.analyzer/ua-mentions?
+vs.analyzer/ua-read-thru?
+vs.analyzer/ua-refuse!
 vs.analyzer/ua-sym
 vs.analyzer/ua-tracked
 vs.macros/cond-core

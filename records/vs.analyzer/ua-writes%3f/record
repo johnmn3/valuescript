@@ -2,16 +2,19 @@ vs-record 1
 name vs.analyzer/ua-writes?
 source src/vs/analyzer.vs
 span sha256:ac72095f324683412573c5429ed7d8a6158f28d10a4f52585d377ae8bd75e3b6 498
-module fn fn.wasm sha256:14ba37c0e867586b83d15c5e0268db7237e9687d2e8fab741c82f4cfef97284b 2592 kind=1
+module fn fn.wasm sha256:788c14991c6150be72a3285ac1c4170e9b3adb1c42014d072ba7f11198e0e446 2930 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
-leaf fn 3 "swap!"
+leaf fn 3 "clojure.core"
 leaf fn 4 "values-equal"
-leaf fn 5 "reset!"
-leaf fn 6 "vswap!"
-leaf fn 7 "vreset!"
-leaf fn 8 "vs.analyzer/ua-writes?"
+leaf fn 5 "vs.core"
+leaf fn 6 "cljs.core"
+leaf fn 7 "swap!"
+leaf fn 8 "reset!"
+leaf fn 9 "vswap!"
+leaf fn 10 "vreset!"
+leaf fn 11 "vs.analyzer/ua-writes?"
 inline vs.analyzer/ua-hn
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
