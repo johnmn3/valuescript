@@ -198,3 +198,21 @@ TIER 2 on the landed pair: gate-battery RED on two gates, both PRE-EXISTING (re-
   host-smoke: first run stopped at its 1-hour background limit after ~42 min of cold AOT builds of the host programs
   (the new pair invalidates the cache; 102 s is a warm price) with no result line; re-running now, 2-hour limit.
 NEXT: quote-dbl (disp-1207/a-quote-dbl eb95c25acd8, pushed): merge main, harvest, build, land.
+
+STATUS — A — 2026-12-08 01:34 ET
+UNBASH (John 2026-12-08: "python and bash are illegal"; plan approved: bin/vs a stub, its duties into vs.c and the
+  front). Rebased onto disp-1207/c-first-run 525040c774d as ordered; pushed as disp-1207/a-unbash-rb (the earlier
+  disp-1207/a-unbash de43948a32b was already pushed, so the rebase went to a new name: no force-push).
+  bin/vs: 371 lines of bash -> 18 of sh (run out/vs, or fetch the pinned pack once). vs.c: vs upgrade, a stale engine's
+  replacement (retire + relaunch the stub; 69 if the pinned engine is stale too), the run cache's hand-off, the pin and
+  release notices, THE PREPARE (C's vs_prepare, in C). Front: vs release, vs hydrate (src/vs/main/run.vs). Deleted
+  (John's yes): the leg's -e cache (toolchain/eval-entry.*, eval-window.vs) and the clang.wasm self-build.
+  Nothing under toolchain/engine-prebuilt/ touched; no bash or Python added. Tier 1 GREEN (20/20) on the tip.
+  VERIFIED (pre-rebase engine de43948a32b, cloud box): --version; release status; release check (OK 0.9.5.5 · chain 5 ·
+  175 libraries); hydrate (none -> 0.9.5.5, 619 s, 603 s of it the caps verify); upgrade's second pass through hydrate
+  and --version.
+  NOT VERIFIED: THE PREPARE in sync — that engine predates C's VS_E_SNAP_SYNC wait in snap_kick, so step 1 left the
+  -e snapshot build in the background (it published at 06:33 UTC) and step 2 hit my 1500 s timeout; re-testing on the
+  rebased engine now. upgrade's first pass and the stale refetch: they run through the pinned pack, which carries the
+  old launcher until it is rebuilt from this branch. The run-cache hand-off.
+READY disp-1207/a-unbash-rb b4cac0eebda base=525040c774d key-touching=yes kernel=no verified=tier1,--version,release status/check,hydrate,upgrade pass 2 (to prepare) not-verified=prepare (sync),upgrade pass 1,stale refetch,run-cache hand-off,John's Mac
