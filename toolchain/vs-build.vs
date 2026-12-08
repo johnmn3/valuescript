@@ -1319,11 +1319,9 @@
               unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
               chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
           (mkdirs! w)
-          (file/write-file in "")
-          (loop [left land-bytes]
-            (when (> left 0)
-              (spit in (if (>= left cn) chunk (subs chunk 0 left)) :append true)
-              (recur (- left cn))))
+          ;; the input in one write: whole ~1 MB chunks of the line, then the chunk's prefix to BYTES (the chunk is a whole
+          ;; number of lines, so the stream stays `yes | head -c BYTES`)
+          (file/write-file in (str (apply str (repeat (quot land-bytes cn) chunk)) (subs chunk 0 (rem land-bytes cn))))
           (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
             (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
           (let [compile! (fn [dir who]
