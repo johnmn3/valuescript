@@ -473,3 +473,49 @@ CORRECTION — P — 2026-12-08 04:38 ET — p-mm-kwdoor's stated cause is wrong
   moves neither. What serves both forms is the reader-keyword unit: the macro reads the keyword off the dispatch FORM,
   the state keeps it, and a one-argument call over a plain map takes the keyword door. Its READY line, if any, follows
   pp4's tests and scoreboard. p-mm-kwdoor gets no READY line for a row.
+
+STATUS — P — 2026-12-08 08:59 ET — no pair yet: pp3's link was cut off, pp4's was refused by a gate; pp5 is linking.
+  THE BOX RESTARTED at 08:32 ET and its CPU changed (Xeon 2.30GHz now; my rows above are on 2.80GHz). Every number
+  for a READY line will be base and probe measured again, back to back, on this CPU. NOT VERIFIED until then: every
+  row claim of the units below.
+  PP3 — VERIFIED: its kernel census, harvest and records check were clean (3178/3178 equal; minter 919a8118a56dc79c;
+  definitions 19160, stale 0, 05:04 ET); its link was killed by this harness's 2-hour limit on a background job, not
+  by the build. Its records are kept: disp-1207/p-probe3 efade44efa6.
+  PP4 = pp3's records + p-int-scratch + p-get-door + p-mm-kwr, the units applied as their own diffs (c619dda236e) —
+  VERIFIED, /root/work/pp4/build.log, started 08:36 ET with KERNEL_CENSUS_CHUNK=50:
+    kernel program_runtime: defns 3185 · written 3185 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY 3185/3185 equal
+    HARVEST: src/vs/macros.vs src/vs/core.vs · minter 919a8118a56dc79c · stale 0
+    VS-BUILD RECORDS-CHECK: definitions 19170 · stale 0 · doubled 0 (08:52:06 ET)        — 14 minutes, not 2 hours
+    VS-BUILD byform-link FAILED: PROCEDURE STALE, main's CLAUDE.md commits not merged (08:53:15 ET)
+  The exact failing command: `bin/vs build --link /root/work/pp4 --jobs 4` from p-probe3 c619dda236e; the refusal is
+  scripts/check-procedure-current's (main's newest procedure commit must be an ancestor of HEAD). Fixed at its
+  producer, not worked around: records committed (bc09d730342), main 7bdf8e4a063 merged into the probe tree
+  (b14a9b6c6d6, tier 1 GREEN, PROCEDURE CURRENT). Main's records tree is my base's, unchanged, so nothing is stale and
+  pp5 is the link alone (started 08:59 ET).
+  FOR ANYONE MERGING MAIN INTO A TREE WITH AN OLDER UNPACKED ENGINE — VERIFIED here: after the merge every verb exits
+  78 ("the native engine … is STALE … bin/vs replaces it with this tree's pinned prebuilt engine") and nothing
+  replaces it: the old launcher hands the replacement to bin/vs, and the new 18-line stub no longer does it. `bin/vs
+  upgrade` exits 78 the same way. What works: `toolchain/engine-prebuilt/fetch.sh <tree> check` (the tree's own
+  fetch: pack f788377a7706…, no compile), then the first launch runs THE PREPARE.
+  MAIN 7bdf8e4a063 MERGED into the twelve live P branches, each tier 1 GREEN and pushed 08:38-08:42 ET (pre-merge sha
+  -> tip; the pre-merge shas are the units):
+    p-seq-fold 59677c6f5fc -> fb6b7c3bc4b        p-carried-view 90a488badad -> 2513f43c1a8
+    p-ascii-base 539a5a66d4a -> 7b259e92a2a      p-harvest-installed 8a29c1a294e -> 13b163fe534
+    p-test-served 5d044260106 -> c330afa31d0     p-text-cursor d105cc2fb7a -> 5efd1bbc1fe
+    p-view-method 61e98862c66 -> 2620228a0ae     p-mm-cache 38064da4a57 -> 1be7736b7a3
+    p-mm-kwdoor ab71c4d6d3d -> b7a79b7b963       p-int-scratch b5d7fe81341 -> ccc2692927a
+    p-get-door e6d379f4f9c -> 775a92440c8        p-mm-kwr d109683a95e -> 3b71386d75e
+  NEW UNIT PUSHED: disp-1207/p-mm-kwr d109683a95e (macros.vs + core.vs + kernel, stacked on p-get-door) — THE READER
+    KEYWORD: `(defmulti m :k)` and `(defmulti m (fn [x] (:k x)))` keep the keyword in the multimethod's state; a
+    one-argument call over a plain map reads it through the keyword door instead of calling the dispatch fn. Control,
+    VERIFIED: test/vs/mm_reader_kw_test.vs on pair 6ef27a1a WITHOUT the change, 90 passed, 0 failed (04:38 ET).
+    Pre-check, VERIFIED: K 1668 mfn_call, K 3176 mmc_fill, K 3183 mmc_reader, K 3184 mm_krdoor.
+    FOR C: its macros, core and kernel halves land in ONE pair, as p-get-door's do.
+  FOR B, K-1 — disp-1207/p-kernel-on-k1 f8cfdfcb9fe -> 9f0fc9d7645 (pushed 08:52 ET): k1 4d49fce1ed3 + ascii-base +
+    the method cache + the keyword dispatch (as before) + the integer key scratch + the get door + the reader keyword.
+    A clean merge, no conflict in program_runtime.vs; new defns appended after k1's own. VERIFIED on that tree: plan
+    N 3189; the ten changed defns encode — K 1668 mfn_call, K 2015 pm_hm_get3, K 3180 mmc_fill, K 3182 num_probe,
+    K 3183 num_get, K 3184 pg_hm_get_num, K 3185 pm_get_door, K 3186 pm_same, K 3187 mmc_reader, K 3188 mm_krdoor;
+    tier 1 GREEN. NOT VERIFIED: a kernel built from it, and the three new units' tests on any pair (they ride pp5; I
+    post their result here before the 8:00 PM ET cut-off). The get door and the reader keyword need their core.vs /
+    macros.vs halves in the same pair; the kernel half alone is inert (rows nothing calls).
