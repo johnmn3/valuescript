@@ -1546,7 +1546,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
   fflush(stdout);
   fflush(stderr);
-  /* VS_E_SNAP_SYNC=1 (bin/vs, when it installs an engine pack: John 2026-12-07, "stop forcing users to compile what
+  /* VS_E_SNAP_SYNC=1 (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing users to compile what
    * can already be pre-compiled, other than the expression or file itself, before they try on the first time"): this
    * -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
    * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
@@ -2027,7 +2027,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
    * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
    * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack).
-   * VS_REPL_SNAP_SYNC=2 (bin/vs, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
+   * VS_REPL_SNAP_SYNC=2 (THE PREPARE below, installing or upgrading an engine pack: John 2026-12-08, "When the upgrade is shown to be
    * complete, _all_ fucking `vs ...` calls should be going at full speed"): waits, keeps nothing, at normal priority */
   const char *sy = getenv("VS_REPL_SNAP_SYNC");
   int sync = sy && (!strcmp(sy, "1") || !strcmp(sy, "2"));
@@ -2146,7 +2146,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
  * bin/vs is a stub again: it runs this launcher, or on a clone that has none fetches the pinned pack once and runs it.
  * Of the bash that grew back into it between 2026-12-01 and 12-07, what was not deleted outright (the clang.wasm
  * self-build, the leg's -e cache) lives here — the run cache's hand-off, `vs upgrade`, a stale engine's replacement,
- * the pin and release notices — or in the front (`vs release`, `vs hydrate`: src/vs/main/release.vs). Each applies only
+ * the pin and release notices — or in the front (`vs release`, `vs hydrate`: src/vs/main/run.vs). Each applies only
  * to a launch through bin/vs ($VS_LAUNCHER, the stub's own path, unset here so no child inherits it); a direct run of
  * out/vs keeps its old answers (78 on a stale engine). */
 static char LAUNCHER[PATH_MAX];

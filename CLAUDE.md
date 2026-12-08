@@ -53,7 +53,7 @@ changing the compiler or the kernel.
   forcing users to compile what can already be pre-compiled, other than the expression or file itself, before they try
   on the first time." And: "This time, when you get it working, keep it that way." It went on and off for two weeks.
   An install or an upgrade (both manual) downloads the engine pack for the user's machine and prepares the `-e`
-  evaluator from it, compiling nothing (moving into `aot/vs.c`: bin/vs stays a stub, "python and bash are illegal",
+  evaluator from it, compiling nothing (`aot/vs.c` THE PREPARE: bin/vs stays a stub, "python and bash are illegal",
   John 2026-12-08); a launch compiles nothing but the
   user's own expression or file, and never builds anything before answering. What holds it, each pinned by
   `test/vs/eval_snap_pages_test.vs`: the evaluator's dump is one size on every machine (`toolchain/eval-snap.vs`
