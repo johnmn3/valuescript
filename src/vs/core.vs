@@ -11523,29 +11523,38 @@
 ;; A DEFTYPE ATOM (clojure.lang.IAtom / IAtom2): reset!, swap!, compare-and-set!, swap-vals! and reset-vals! on an
 ;; operand that is no kernel ATOM or VOLATILE block call the operand's own method, as Clojure's call .reset / .swap /
 ;; .compareAndSet / .swapVals / .resetVals on an IAtom / IAtom2 — deref's IDeref arm, the same probe
-;; (prog-h-iface-method). An operand whose class implements neither raises the cast error it raised before: the kernel's
-;; (rt-atom-peek, who nil — the rows) or -atom-check!'s (who the fn's name — the value-position fns). MEASURED before
+;; (prog-h-iface-method). An operand whose class implements neither raises Clojure's exception (below). MEASURED before
 ;; (docs/receipts/2026-12-04-maintenance/rerun251.txt:215; 2026-12-08 on pair 919a8118, shape_int64_test.vs):
 ;; (reset! w {:big 4294967296}) of eve.net.atom's NetAtom, a host-deftype implementing clojure.lang.IAtom, threw
 ;; `{:vs-type "eve.net.atom/NetAtom" …` — the operand's cast error — and ended the program.
+;; No method: Clojure's `(.reset ^IAtom x v)` on x — NullPointerException for nil, else ClassCastException, raised here
+;; for the rows (who nil) as for the value-position fns. MEASURED before (2026-12-08, pair 0d6e0e4e0ee): the rows'
+;; operand went through rt-atom-peek, whose kernel cast refusal (katom_ref) threw the operand itself —
+;; (reset! (Plain. 1) 2) threw {:vs-type "ia4/Plain", :x 1} and (swap! nil inc) threw nil, neither an exception class.
 (defn prog-h-iatom [a iface mn who]
   (let [g (prog-h-iface-method a iface mn)]
     (if (rt-nil? g)
-      (do (if (rt-nil? who) (rt-atom-peek a) (-atom-check! a who))
-          (throw (prog-h-throwable "java.lang.ClassCastException" (rt-scat mn ": not an atom"))))
+      (throw (prog-h-throwable (if (rt-nil? a) "java.lang.NullPointerException" "java.lang.ClassCastException")
+                               (rt-scat (if (rt-nil? who) mn who) ": not an atom")))
       g)))
 ;; g over (this f), (this f x), (this f x y) or (this f x y args): n is the swap rows' operand count (3: x the operands
 ;; past f, a seq or a vector — prog-h-state-swapn, swap-vals!'s spread row)
+;; rt-calln reads its args from an ACC builder (program_runtime.vs calln: acc_len / acc_get), never a vector: a vector
+;; literal there read as no args. MEASURED before (2026-12-08, pair 0d6e0e4e0ee, `vs run` of a deftype implementing
+;; clojure.lang.IAtom / IAtom2 with iatom_type_test.vs's Cell): (swap! c + 1 2), (swap! c + 1 2 3), (swap-vals! c + 1 1 1)
+;; and (apply swap! c + [1 2]) threw "Wrong number of args (0) passed to a fn"; the 0- and 1-operand rows answered
+(defn prog-h-iatom-acc4 [a f x y] (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) a) f) x) y))
 (defn prog-h-iatom-call [g a f x y n]
   (if (= n 0) (rt-call2 g a f)
     (if (= n 1) (rt-call3 g a f x)
-      (if (= n 2) (rt-calln g [a f x y])
+      (if (= n 2) (rt-calln g (prog-h-iatom-acc4 a f x y))
         (let [v (prog--vec--1 x)
               c (rt-vcount v)]
           (if (= c 0) (rt-call2 g a f)
             (if (= c 1) (rt-call3 g a f (rt-seqat v 1 0))
-              (if (= c 2) (rt-calln g [a f (rt-seqat v 1 0) (rt-seqat v 1 1)])
-                (rt-calln g [a f (rt-seqat v 1 0) (rt-seqat v 1 1) (prog--seq (rt-vslice v 2 c))])))))))))
+              (if (= c 2) (rt-calln g (prog-h-iatom-acc4 a f (rt-seqat v 1 0) (rt-seqat v 1 1)))
+                (rt-calln g (rt-accpush (prog-h-iatom-acc4 a f (rt-seqat v 1 0) (rt-seqat v 1 1))
+                                        (prog--seq (rt-vslice v 2 c))))))))))))
 (defn prog-h-iatom-swap [a f x y n vals? who]
   (prog-h-iatom-call (if vals?
                        (prog-h-iatom a "clojure.lang.IAtom2" "swapVals" who)

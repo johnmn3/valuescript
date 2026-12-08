@@ -103,5 +103,7 @@
     (is (thrown? ClassCastException (compare-and-set! (Plain. 1) 1 2)))
     (is (thrown? ClassCastException (swap-vals! (Plain. 1) inc)))
     (is (thrown? ClassCastException (reset-vals! (Plain. 1) 2)))
-    (is (thrown? ClassCastException (swap! nil inc)))
-    (is (thrown? ClassCastException (reset! {:a 1} 2)))))
+    (is (thrown? ClassCastException (reset! {:a 1} 2))))
+  (testing "nil: clojure.core/swap! is (.swap ^IAtom atom f), a method call on null — NullPointerException on the JVM"
+    (is (thrown? NullPointerException (swap! nil inc)))
+    (is (thrown? NullPointerException (reset! nil 1)))))
