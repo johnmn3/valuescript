@@ -216,3 +216,19 @@ UNBASH (John 2026-12-08: "python and bash are illegal"; plan approved: bin/vs a 
   rebased engine now. upgrade's first pass and the stale refetch: they run through the pinned pack, which carries the
   old launcher until it is rebuilt from this branch. The run-cache hand-off.
 READY disp-1207/a-unbash-rb b4cac0eebda base=525040c774d key-touching=yes kernel=no verified=tier1,--version,release status/check,hydrate,upgrade pass 2 (to prepare) not-verified=prepare (sync),upgrade pass 1,stale refetch,run-cache hand-off,John's Mac
+
+STATUS — A — 2026-12-08 01:57 ET
+SUPERSEDES the READY above (same branch, one commit more). On the rebased engine (built from disp-1207/a-unbash-rb):
+  THE PREPARE VERIFIED: out/pin.unpacked touched (a pack "just unpacked"), bin/vs --version → the prepare in the
+  foreground: 1/2 -e evaluator done (180 s; its snapshot published for the commit, no build left behind), 2/2 REPL
+  done (933 s), out/prepared written, `vs 0.0.1`, rc 0, no process outliving it. This is a developer's tree with no
+  pack objects, so it compiled; on a pack the same steps compile nothing (C's VS_AOT_NO_COMPILE path, not re-measured
+  here).
+  RUN-CACHE HAND-OFF VERIFIED: bin/vs run <hello.vs>: miss 135 s (front compiles, entry written), then hits 13-18 ms
+  through vs-embed mesh --run-cache, against 507-540 ms with VS_MESH_RUN_CACHE_SKIP=1 (the front's own run); same output.
+  DEFECT FIXED (1c323c4a03f, found by that run): the release notice (bin/vs's `-nt` test, ported as it was) said
+  "newer records release" on the first launch of any checkout made after the install, the pinned release being the
+  installed one. vs.c now compares RELEASE.edn's data (without its `;;` lines) with installed.edn — byte-equal on
+  this box — and says nothing when they match; verified: touch RELEASE.edn, bin/vs --version printed only the version.
+  Tier 1 GREEN on 1c323c4a03f. main 31878a6aff5 and c-first-run 525040c774d unmoved (ls-remote 01:57 ET).
+READY disp-1207/a-unbash-rb 1c323c4a03f base=525040c774d key-touching=yes kernel=no verified=tier1,--version,release status/check,hydrate,upgrade pass 2,prepare (sync, dev tree),run-cache hand-off,release notice not-verified=upgrade pass 1 and stale refetch (need the pack rebuilt from this branch),prepare on a pack (no-compile),John's Mac
