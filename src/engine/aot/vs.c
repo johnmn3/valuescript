@@ -1957,11 +1957,22 @@ static int repl_snap_dir(char *dir, size_t dn) {
 static int repl_entry_shape(char **av, int n) {
   return n == 11 && !strcmp(av[1], "--host") && !strcmp(av[2], "--term") && !strcmp(av[9], "--engine");
 }
+/* VS_REPL_SNAP_SYNC=1 is THE PACK'S HARVEST (build-and-pack.sh): it asks for the build itself — the four intermediate
+ * modules kept for the pack — so a snapshot already published at this commit is neither run nor taken as built. MEASURED
+ * (Agent C, 2026-12-08, the builder's out/ of pack 2dd3967929c): the pack run writes out/pin.unpacked at its end, so the
+ * next run's first launch ran THE PREPARE (out/prepared 08:15 UTC, 5 min in), which published this commit's snapshot
+ * under VS_REPL_SNAP_SYNC=2 (nothing kept); the harvest's start then ran that snapshot, built nothing, exit 0 — "GAP:
+ * REPL snapshot modules not built" on every pack since bin/vs became the stub, and no host.instr.wasm in the pack. */
+static int repl_harvest(void) {
+  const char *sy = getenv("VS_REPL_SNAP_SYNC");
+  return sy && !strcmp(sy, "1");
+}
 static int repl_snap_run(char **av, int n, const char *head, const char *self_aot) {
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], from[2 * PATH_MAX + 8], want[2 * PATH_MAX + 8];
   char himg[PATH_MAX + 192], hso[PATH_MAX + 192], eimg[PATH_MAX + 192], eso[PATH_MAX + 192], load[PATH_MAX + 32];
   const char *x = getenv("VS_REPL_SNAP");
-  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return -1;
+  if ((x && !strcmp(x, "0")) || !*head || repl_harvest() || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir))
+    return -1;
   snprintf(f, sizeof f, "%s/commit", dir);
   if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
   snprintf(f, sizeof f, "%s/from", dir);
@@ -1989,7 +2000,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   const char *x = getenv("VS_REPL_SNAP");
   if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
+  if (!repl_harvest() && read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
     char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
     snprintf(fr, sizeof fr, "%s/from", dir);
     char *t = slurp(fr, 0);
