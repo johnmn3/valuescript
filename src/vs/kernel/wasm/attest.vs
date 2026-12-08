@@ -3,7 +3,8 @@
 ;;
 ;; Every offset, width and bit below is extcid.vs's name (invariant A); this file writes no layout number. It keeps no
 ;; global and no side record: the only state it writes is the block's own header (bytes 24..27, 64..223), and the only
-;; memory it allocates is a call-local 32-B digest block in eve_seal_verify, freed before return (rule 12).
+;; memory it allocates is call-local — a 32-B digest block in eve_seal_verify, a digest block and a stream state in
+;; eve_block_adopt_record — freed before return (rule 12).
 ;;
 ;; THE TWO WRITERS (invariant I: each extension field has exactly one writer in the kernel).
 ;;   seal_block_attested — a RECORD (invariant G: the record paths' values): EPOCH ‖ SPEC_ID ‖ GROUP_ROOT ‖
@@ -11,6 +12,9 @@
 ;;     record's digest includes who, when and under which spec it was written). eve.vs seal_block's ATTESTED branch
 ;;     (A1's contract, STATUS 2026-10-23 8:35 PM ET §2) hashes the band; it never writes EXT, ATTESTED, a HAS bit or
 ;;     bytes 64..255, so what this file sets survives the seal.
+;;     Its band is written by _ats_band alone, which a RECORD ADOPTED off the wire uses too (eve_block_adopt_record:
+;;     eve.net.route kind 4, image ‖ band — the band written into the rebuilt block before its re-seal, which must give
+;;     the record's key).
 ;;   root_stamp — an ATOM ROOT: EPOCH, SPEC_ID, EVALUATOR, PREV_ROOT. Outside the digest (invariant F, H): a root's SHA
 ;;     is the pure identity of the state, so a stamped root is `=` to its unstamped twin and its CAS key is unchanged.
 ;; Both refuse anything but a map or a vector root (eve.vs _seq_root_kind): an interior HAMT or vector node, a scalar,
@@ -22,7 +26,8 @@
 ;; the digest (eve.vs _seal_sha0, ATTESTED honored) and compares it with the SHA in the header — what a gate or a second
 ;; process that adopted the pages runs before it trusts a record's band.
 ;;
-;; Spliced LAST into kernel.vs (after extcid.vs), so every existing function and global keeps its index.
+;; Spliced LAST into kernel.vs (after extcid.vs), so every existing function and global keeps its index; what this file
+;; adds is added at its end (_ats_band, called from seal_block_attested above it, included).
 
 (ns vs.kernel.wasm.attest {:vs/lang true})
 
@@ -70,15 +75,7 @@
          (wasm/when (wasm/zero? (_seq_root_kind block)) (wasm/return -2))
          (wasm/set! p (_blk_payload block))
          (wasm/when (wasm/< p 0) (wasm/return -2))
-         (wasm/when (wasm/zero? (_ats_claim block
-                                            (wasm/bit-or (wasm/bit-or (wasm/global-get EXTCID_F_EXT) (wasm/global-get EXTCID_F_ATTESTED))
-                                                         (wasm/bit-or has_mask
-                                                                      (wasm/bit-or (wasm/global-get EXTCID_F_HAS_EPOCH)
-                                                                                   (wasm/global-get EXTCID_F_HAS_SPEC_ID))))
-                                            (wasm/global-get EXTCID_F_EXT)))
-           (wasm/return -1))
-         (wasm/memory-copy (wasm/+ block (wasm/global-get EXTCID_ATTEST_OFF)) ctx (wasm/global-get EXTCID_ATTEST_SIZE)
-                           :memory data)
+         (wasm/when (wasm/zero? (_ats_band block ctx has_mask)) (wasm/return -1))
          (seal_block block p)
          0))
 
@@ -147,6 +144,90 @@
                (wasm/br done))
              (wasm/set! i (wasm/+ i 8))
              (wasm/br next)))
+         (wasm/drop (free_block_off d))
+         r))
+
+     ;; _ats_band(block, ctx, has_mask) — THE ONE WRITER of a record's band (invariant I): claims the header — FLAGS
+     ;; given EXT | ATTESTED | HAS_EPOCH | HAS_SPEC_ID | has_mask, refused when EXT is already set — and copies the
+     ;; EXTCID_ATTEST_SIZE bytes at ctx to EXTCID_ATTEST_OFF. 1 written; 0 refused, nothing changed. Its two callers seal
+     ;; after it: seal_block_attested (seal_block), and _ats_adopt_band (eve.vs _adopt_coll's re-seal of a record adopted).
+     (wasm/defn- _ats_band [block ctx has_mask]
+       (wasm/when (wasm/zero? (_ats_claim block
+                                          (wasm/bit-or (wasm/bit-or (wasm/global-get EXTCID_F_EXT) (wasm/global-get EXTCID_F_ATTESTED))
+                                                       (wasm/bit-or has_mask
+                                                                    (wasm/bit-or (wasm/global-get EXTCID_F_HAS_EPOCH)
+                                                                                 (wasm/global-get EXTCID_F_HAS_SPEC_ID))))
+                                          (wasm/global-get EXTCID_F_EXT)))
+         (wasm/return 0))
+       (wasm/memory-copy (wasm/+ block (wasm/global-get EXTCID_ATTEST_OFF)) ctx (wasm/global-get EXTCID_ATTEST_SIZE)
+                         :memory data)
+       1)
+
+     ;; _ats_nz(p, n) → 1 iff any of the n bytes at p (n a multiple of 8) is not zero: an attested field is present
+     (wasm/defn- _ats_nz [p n]
+       (wasm/let [i :- :i32 0]
+         (wasm/block done
+           (wasm/loop next
+             (wasm/br-if done (wasm/>=u i n))
+             (wasm/when (wasm/i64-load (wasm/+ p i) :memory data) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 8))
+             (wasm/br next)))
+         0))
+
+     ;; _ats_adopt_band(b, band) — a RECORD ADOPTED (eve.vs _adopt_coll, for eve_block_adopt_record, before the rebuilt
+     ;; block's re-seal): the EXTCID_ATTEST_SIZE bytes at band written into b by _ats_band, HAS_GROUP / HAS_PRINCIPAL set
+     ;; where those fields are not zero (seal_block_attested's rule: an absent field's band is zero). 1 written; 0 when
+     ;; b is not a map or vector root (invariant G) or already carries an extension, nothing written.
+     (wasm/defn- _ats_adopt_band [b band]
+       (wasm/let [m :- :i32 0]
+         (wasm/when (wasm/zero? (_seq_root_kind b)) (wasm/return 0))
+         (wasm/when (_ats_nz (wasm/+ band (wasm/- (wasm/global-get EXTCID_GROUP_OFF) (wasm/global-get EXTCID_ATTEST_OFF)))
+                             (wasm/global-get EXTCID_GROUP_SIZE))
+           (wasm/set! m (wasm/global-get EXTCID_F_HAS_GROUP)))
+         (wasm/when (_ats_nz (wasm/+ band (wasm/- (wasm/global-get EXTCID_PRINCIPAL_OFF) (wasm/global-get EXTCID_ATTEST_OFF)))
+                             (wasm/global-get EXTCID_PRINCIPAL_SIZE))
+           (wasm/set! m (wasm/bit-or m (wasm/global-get EXTCID_F_HAS_PRINCIPAL))))
+         (_ats_band b band m)))
+
+     ;; eve_block_adopt_record(src, len, band, key) — a RECORD off the wire (eve.net.route kind 4: image ‖ band, its seal
+     ;; SHA-256(image ‖ band), FORMAT.md §2.6): the offset of the block adopted under the 32-byte key at key from the
+     ;; len-byte WIRE IMAGE at src and the EXTCID_ATTEST_SIZE attested bytes at band, or a negative as eve_block_adopt's
+     ;; (-2 image ‖ band does not hash to the key — a band edited is refused by its seal; -6 a value image or an image
+     ;; that is not a map or vector root, which is never a record). A key already adopted answers its block. The digest
+     ;; is one stream over image ‖ band in call-local blocks, freed before return (rule 12); the block is rebuilt by
+     ;; eve.vs _adopt_coll, whose re-seal hashes the band it was given (_seal_sha0, ATTESTED honored) and must be the
+     ;; digest — so the block registered is one whose image and band are the ones adopted. A map root's key may name
+     ;; it a SET root (the digest XOR 0xEE…, WIRE.md §7), as for eve_block_adopt.
+     (wasm/defn eve_block_adopt_record [src len band key]
+       (wasm/let [b :- :i32 (_st_find key)
+               d :- :i32 0
+               w :- :i32 0
+               r :- :i32 0
+               setp :- :i32 0]
+         (wasm/when b (wasm/return b))
+         (wasm/when (wasm/zero? len) (wasm/return -6))
+         (wasm/when (_val_image_kind src len) (wasm/return -6))
+         (wasm/set! d (rt_alloc_manual (size_to_class (wasm/global-get EXTCID_SHA_SIZE))))
+         (wasm/when (wasm/< d 0) (wasm/return -1))
+         (wasm/set! w (rt_alloc_manual (size_to_class (wasm/global-get SER_W_SHA))))
+         (wasm/when (wasm/< w 0)
+           (wasm/drop (free_block_off d))
+           (wasm/return -1))
+         (sha256_stream_init w)
+         (sha256_stream_update w src len)
+         (sha256_stream_update w band (wasm/global-get EXTCID_ATTEST_SIZE))
+         (sha256_stream_final w d)
+         (wasm/drop (free_block_off w))
+         (wasm/set! r (_sha32_eqx d key 0N))
+         (wasm/when (wasm/zero? r)
+           (wasm/when (wasm/= (wasm/i32-load8-u src :memory data) (wasm/global-get T_MAP))
+             (wasm/when (_sha32_eqx d key -1229782938247303442N)
+               (wasm/set! setp 1)
+               (wasm/set! r 1))))
+         (wasm/when (wasm/zero? r)
+           (wasm/drop (free_block_off d))
+           (wasm/return -2))
+         (wasm/set! r (_adopt_coll src len key d setp band))
          (wasm/drop (free_block_off d))
          r))
      ])

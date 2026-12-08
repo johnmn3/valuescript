@@ -14,8 +14,9 @@
    THE BLOCK TIER. The kernel asks the slab's tier fn (vs.core/rt-page-tier!) for a missing block with the 64 hex
    digits of its key (program_runtime.vs pm_serve's block tier). `serve!` fetches the key with its unresolved siblings
    — up to 32 keys in one presign batch and one round of GETs, straight from the store through the atom's own platform
-   (eve.net.blobs/fetch-blocks: each checked against its key, decrypted under the atom's gak) — and adopts each
-   (vs.core/rt-block-adopt!: rebuilt and re-sealed against its key). A block's SIBLINGS are the keys named by the blocks
+   (eve.net.blobs/fetch-block-parts: each checked against its key, decrypted under the atom's gak) — and adopts each
+   (vs.core/rt-block-adopt!: rebuilt and re-sealed against its key; a RECORD, eve.net.route kind 4, with its attested
+   band through vs.core/rt-block-adopt-record!, its key SHA-256(image ‖ band)). A block's SIBLINGS are the keys named by the blocks
    adopted in the same batch as its parent, cut in runs of 32: the children of one node are one batch, and the children
    of a batch of nodes (a vector's elements' maps, then their nodes, then their strings) are read a run at a time —
    VSv1's phase 2 (sio_net.js _collectUnresolvedSiblings), across the batch. The tier is the slab's block tier
@@ -59,13 +60,23 @@
                                          (reduce (fn [r k] (if (contains? r k) r (assoc r k {:at at :run ks}))) r ks)))
                            r runs)))))
 
+(defn- adopt!
+  "the block under k adopted from its parts ({:body :band}): a RECORD (eve.net.route kind 4, its band beside its image)
+   through vs.core/rt-block-adopt-record! — its band written into the block before the re-seal, which covers it — any
+   other block through vs.core/rt-block-adopt!. The kernel's code: an offset, or a negative"
+  [k {:keys [body band]}]
+  (if (some? band)
+    (vs.core/rt-block-adopt-record! (bytes/bin body) (bytes/bin band) k)
+    (vs.core/rt-block-adopt! (bytes/bin body) k)))
+
 (defn- adopt-all!
   "fetches ks (none resident) from the atom at's store in one batch and adopts each under its key; their children noted"
   [at ks]
   (when (seq ks)
-    (let [imgs (run/run (:platform at) (blobs/fetch-blocks (:cfg at) ks))]
+    (let [parts (run/run (:platform at) (blobs/fetch-block-parts (:cfg at) ks))
+          imgs (into {} (map (fn [[k p]] [k (:body p)])) parts)]
       (doseq [k ks]
-        (let [off (vs.core/rt-block-adopt! (bytes/bin (get imgs k)) k)]
+        (let [off (adopt! k (get parts k))]
           (when (< off 0)
             (throw (ex-info (str "block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
       (swap! -stats (fn [s] (-> s (update :adopted + (count ks)) (update :batches inc))))

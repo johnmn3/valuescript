@@ -3612,9 +3612,10 @@
          (wasm/when (wasm/zero? r) (wasm/return -4))
          r))
 
-     ;; _adopt_coll(src, len, key, d, setp) → the collection block rebuilt from its wire image (d its digest, setp 1 for
-     ;; a set root), registered under key (kind 0) — the block another thread registered first — or a negative (-1, -2,
-     ;; -3, -4, -6 as eve_block_adopt). The header is written as the kind's own constructor writes it (init_block_extcid,
+     ;; _adopt_coll(src, len, key, d, setp, band) → the collection block rebuilt from its wire image (d its digest, setp 1
+     ;; for a set root; band 0, or the address of a RECORD's 128 attested bytes — attest.vs eve_block_adopt_record, d then
+     ;; SHA-256(image ‖ band), FORMAT.md §2.6), registered under key (kind 0) — the block another thread registered first
+     ;; — or a negative (-1, -2, -3, -4, -6 as eve_block_adopt). The header is written as the kind's own constructor writes it (init_block_extcid,
      ;; then its type CID @0 — what core.vs's type-byte dispatch and the program runtime's $mapp / $vecp / $listp read —
      ;; with the meta words past the payload a constructor zeroes: a root's flag byte @ROOT_FLAGS_OFF, knc-flag-set for a
      ;; set, its edit id, its metadata @ROOT_META_OFF, a vec root's), the image EXPANDED from the type tag
@@ -3625,7 +3626,7 @@
      ;; walked (_seal_sha0) — into its own SHA, which must be d: the block rebuilt is one whose image is the image
      ;; adopted. Last, before it is registered, the block is checked canonical (eve_check_canonical, CANON_M_SHALLOW): a
      ;; refusal leaves it in its page, as above.
-     (wasm/defn- _adopt_coll [src len key d setp]
+     (wasm/defn- _adopt_coll [src len key d setp band]
        (wasm/let [tag :- :i32 (wasm/i32-load8-u src :memory data)
                lo :- :i64 0N
                hi :- :i64 0N
@@ -3702,6 +3703,10 @@
          (wasm/when setp (wasm/i32-store8 (wasm/+ b (wasm/global-get ROOT_FLAGS_OFF)) 1 :memory data))
          (wasm/set! r (_adopt_slots b blen))
          (wasm/when (wasm/not= r 1) (wasm/return (wasm/if (wasm/zero? r) -1 r)))
+         ;; a RECORD: its band and its ATTESTED bits written by attest.vs's one writer before the seal, which hashes
+         ;; image ‖ band (_seal_sha0); a block that is not a map or vector root is never a record (invariant G)
+         (wasm/when band
+           (wasm/when (wasm/zero? (_ats_adopt_band b band)) (wasm/return -6)))
          (wasm/if node
            (_vec_leaf_hash b 0 n)
            (_seal_sha0 b (wasm/- blen 1) (wasm/+ b (wasm/global-get EXTCID_SHA_OFF))))
@@ -3755,7 +3760,7 @@
          (wasm/when (wasm/zero? r)
            (wasm/drop (free_block_off d))
            (wasm/return -2))
-         (wasm/set! r (_adopt_coll src len key d setp))
+         (wasm/set! r (_adopt_coll src len key d setp 0))
          (wasm/drop (free_block_off d))
          r))
 

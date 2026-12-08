@@ -157,6 +157,7 @@
      (wasm/import kernel/eve_page_b64_chunk [:i32 :i32 :i32 :i32])
      (wasm/import kernel/eve_page_stats [:i32] :- :none)
      (wasm/import kernel/eve_block_adopt [:i32 :i32 :i32])
+     (wasm/import kernel/eve_block_adopt_record [:i32 :i32 :i32 :i32])   ;; a RECORD adopted (rt-block-adopt-record!)
      (wasm/import kernel/eve_block_lookup [:i32])
      (wasm/import kernel/eve_block_image [:i32 :i32 :i32])
      (wasm/import kernel/eve_check_canonical [:i32 :i32])   ;; MD-2: a tree checked canonical (rt-check-canonical)
@@ -32501,6 +32502,22 @@
          (wasm/set! c (pm_sha_bytes sha))
          (wasm/when (wasm/zero? c) (wasm/return (cbox_i32 -5)))
          (wasm/set! r (kernel/eve_block_adopt (bytes_flat img) (bytes_len img) c))
+         (wasm/drop (kernel/free_block_off c))
+         (cbox_i32 r)))
+     ;; (vs.core/rt-block-adopt-record! image band sha-hex) — a RECORD off the wire (eve.net.route kind 4, aegis FORMAT.md
+     ;; §2.6: its seal SHA-256(image ‖ band)): the offset of the block adopted under sha from its WIRE IMAGE and its
+     ;; attested band (kernel attest.vs eve_block_adopt_record: image ‖ band verified against sha, the block rebuilt as
+     ;; rt-block-adopt! rebuilds it, the band and its ATTESTED bits written before the re-seal), or a negative number as
+     ;; rt-block-adopt!'s: -2 image ‖ band does not hash to sha (a band edited is refused) · -5 the arguments are not two
+     ;; byte strings, the band of the kernel's EXTCID_ATTEST_SIZE, and 64 hex · -6 a value, or not a map or vector root
+     (wasm/defn pm_block_adopt_record {:export "prog:vs.core/rt-block-adopt-record!"} [img band sha]
+       (wasm/let [c 0 r 0]
+         (wasm/when (wasm/zero? (bytesp img)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/zero? (bytesp band)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/not= (bytes_len band) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
+         (wasm/set! c (pm_sha_bytes sha))
+         (wasm/when (wasm/zero? c) (wasm/return (cbox_i32 -5)))
+         (wasm/set! r (kernel/eve_block_adopt_record (bytes_flat img) (bytes_len img) (bytes_flat band) c))
          (wasm/drop (kernel/free_block_off c))
          (cbox_i32 r)))
      ;; (vs.core/rt-block-lookup sha-hex) — the offset of the block adopted under sha, or nil
