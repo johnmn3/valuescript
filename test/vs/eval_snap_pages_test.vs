@@ -56,7 +56,26 @@
 
 (deftest the-install-prepares-it
   (let [b (text "bin/vs") c (text "src/engine/aot/vs.c")]
-    (is (str/includes? b "bash \"$r/toolchain/engine-prebuilt/fetch.sh\" \"$r\" || return $?\n  vs_prepare_e\n"))
+    (is (str/includes? b "bash \"$r/toolchain/engine-prebuilt/fetch.sh\" \"$r\" || return $?\n  [ \"${VS_UPGRADE:-}\" = 1 ] || vs_prepare"))
     (is (str/includes? b "VS_E_SNAP_SYNC=1 VS_E_TIER=0 \"$n\" -e '(+ 1 2)'"))
     (is (str/includes? c "const char *sy = getenv(\"VS_E_SNAP_SYNC\");") "snap_kick waits when the install asks")
     (is (str/includes? c "if (!native_ok && w[0] && !packed_miss) {") "no wasmtime compile around a pack miss")))
+
+;; THE UPGRADE ENDS WITH EVERY COMMAND HOT (John 2026-12-08: "When the upgrade is shown to be complete, _all_ fucking
+;; `vs ...` calls should be going at full speed." The Mac's upgrade had left the REPL building in the background).
+(deftest the-upgrade-prepares-every-command
+  (let [b (text "bin/vs") c (text "src/engine/aot/vs.c") r (text "src/repl/repl.vs")]
+    (testing "the upgrade verb prepares after the front's rebuild, then says it is complete"
+      (let [i-v (str/index-of b "\"$n\" --version || exit $?") i-p (when i-v (str/index-of b "  vs_prepare\n" i-v))
+            i-c (when i-p (str/index-of b "upgrade complete: every" i-p))]
+        (is (and i-v i-p i-c))))
+    (testing "the preparation waits for the REPL's start image"
+      (is (str/includes? b "VS_REPL_SNAP_SYNC=2 \"$n\"")))
+    (testing "repl_snap_dir hashes no working directory"
+      (let [i (str/index-of c "static int repl_snap_dir(") j (when i (str/index-of c "sha_hex(&s, hex);" i))]
+        (is (and i j))
+        (is (str/includes? (subs c (or i 0) (or j 0)) "vs-repl-snap-v2"))
+        (is (not (str/includes? (subs c (or i 0) (or j 0)) "sha_update(&s, CWD")))))
+    (testing "the REPL reads the project after its snap point, never before it"
+      (let [i-snap (str/index-of r "(repl-snap-point)\n") i-cp (str/index-of r "(rs/project-classpath)")]
+        (is (and i-snap i-cp (< i-snap i-cp)))))))
