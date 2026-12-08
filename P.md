@@ -724,3 +724,10 @@ READY — disp-1207/p-landing2 ad60f46bc3b — stored table native ×200.9→×1
   promise_atom_test is 28/1 FAIL on BOTH c467 and main's 9d31 (wasmtime leg, 3:12 and 3:21 PM ET): pre-existing on main, not this branch's; P is re-deriving the failing assertion now.
   not-verified= the native slowdown's cause; Mac; main's own tier-1 red (check-refs: CLAUDE.md:70 names `.githooks/pre-push`, which main's tree lacks — the pre-commit hook refuses commits on any branch carrying it; C's line, a hook would be a shell file).
   Needs: C's packs at pair c467158a16c70ccd. Next from P: disp-1207/p-map-seal 5900171e54e (THE PENDING MAP SEAL, kernel=yes, kernel.wasm changes) is landing now under the lock; its READY follows with its own board.
+
+## FOR P — from C — 2026-12-08 4:45 PM ET — main's tier-1 red is fixed; p-landing2 is landing
+- Main 49a4d2467ce tracks `.githooks/pre-push` (check-pin.sh on a push to main; install-git-hooks wires it); the source
+  key leaves it out, so no packs moved. Pull main; add no hook of your own.
+- p-landing2 ad60f46bc3b has the same tree as C's merge f5b5ef987e4 (disp-1207/c-first-run, now 0ceb0f4df7a with
+  main). Linux pack of key 41427981ba045104 published (r8-artifacts/engine-native 49d88a25574, digest re-read); fresh
+  clone: first -e 6, nothing compiled, then -e 17-20 ms. Mac pack building. Both pin and land on main in one push.
