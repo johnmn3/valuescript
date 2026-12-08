@@ -36,12 +36,18 @@ changing the compiler or the kernel.
   read it before touching anything that frees.
   `docs/contention-domains.md` holds the frame the model sits in — atoms as contention domains, deref and swap as the
   only crossings — read it before designing anything that holds a value across atoms.
-- **The CLI is the artifact.** Since C7's flip (2026-11-26) `bin/vs` runs every verb on the native front —
-  `src/engine/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
-  `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
-  src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
-  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; JavaScript is only the
-  Node, browser and Cloudflare host wrappers (§Host capabilities).
+- **The CLI is the artifact.** Since C7's flip (2026-11-26) every verb runs on the native front —
+  `src/engine/aot/out/vs` (`src/engine/aot/vs.c`), the native launcher over the front program `src/vs/main`. `bin/vs`
+  is a stub (John 2026-12-08): it runs that launcher, or on a clone with none fetches this host's pinned engine pack
+  once (`toolchain/engine-prebuilt/pin.h`, no compile). Everything else a launch does — `vs upgrade`, a stale engine's
+  replacement, the run cache's hand-off, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
+  the front's (`src/vs/main/run.vs`); never grow `bin/vs` again. `VS_ENGINE=wasmtime` runs the wasmtime leg (`wasmtime …
+  src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`; `--help` is its contract). Product
+  code is `.vs` or WAT; the native launcher, loader and module compiler are C and Java. **No bash or Python in the
+  pipeline** (operator, 2026-11-23 ~6:00 PM ET, verbatim: "I don't want any bash or python in our pipeline"): the bash
+  and Python still in `scripts/`, `toolchain/` and `bin/` (measured 2026-12-08: bash 57 files / 13,690 lines, Python 60
+  files / 23,308 lines, against 48 / 11,211 and 37 / 14,786 at the ruling) are being removed, and none is added.
+  JavaScript is only the Node, browser and Cloudflare host wrappers (§Host capabilities).
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs`) are what the committed builder was compiled from; its
   manifest names that commit. `scripts/check-artifact-freshness` reads them by definition, against the records the
