@@ -91505,15 +91505,17 @@
        (wasm/let [w 0]
          (wasm/set! w (wasm/bit-and (uzp f) 4095))
          (var_flags_swap v w (wasm/bit-xor w -1))))
+;; P-CHARSCAN (2026-12-07): the answer is the class word's for EVERY string leaf, not only one past 10,216 bytes. The
+;; bound stood because a small leaf's word was never a class (leaf_seal returned early; string.vs string_create wrote
+;; 0), so there was nothing to read; leaf_seal's small arm now writes it, and $str_upos / $str_ccount have read every
+;; leaf's word since P7. Still one atomic load, never a classify, never a write: a small leaf no builder sealed (word
+;; 0), the empty leaf (0) and a leaf led by 0x01 (0 or TXT1's mark, never 1) answer 0 as before.
 (wasm/defn rt_text_ascii_base {:export "prog:vs.core/rt-text-ascii-base"} [x]
-  (wasm/let [n 0]
-    (wasm/when (wasm/<=u x 65535) (wasm/return (cbox_i32 0)))
-    (wasm/when (wasm/zero? (six_leafp x)) (wasm/return (cbox_i32 0)))
-    (wasm/set! n (kernel/string_length x))
-    (wasm/when (wasm/<=u n 10216) (wasm/return (cbox_i32 0)))
-    (wasm/if (wasm/= (kernel/ks_atomic_load32 (wasm/+ x 20)) 1)
-      (cbox_i32 (wasm/+ x 24))
-      (cbox_i32 0))))
+  (wasm/when (wasm/<=u x 65535) (wasm/return (cbox_i32 0)))
+  (wasm/when (wasm/zero? (six_leafp x)) (wasm/return (cbox_i32 0)))
+  (wasm/if (wasm/= (kernel/ks_atomic_load32 (wasm/+ x 20)) 1)
+    (cbox_i32 (wasm/+ x 24))
+    (cbox_i32 0)))
      (wasm/defn f1330b {:export "prog:vs.core/rt-var-flags-swap!"} [v sb cb]
        (var_flags_swap v (wasm/bit-and (uzp sb) 4095) (uzp cb)))
      (wasm/defn f1331 {:export "prog:vs.core/rt-core-var?"} [s] (box_bool (iscv s)))
