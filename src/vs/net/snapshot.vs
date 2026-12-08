@@ -3,7 +3,7 @@
    (eve's implementation, eve.net's byte vectors), and the names the old VS namespace (vs.base.net.snapshot, base) offered that eve's do not
    take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
    onto the binary. A program names this namespace."
-  (:refer-clojure :exclude [MAGIC VERSION arr->vec vec->arr trunk-bytes trunk-value slot slot-key slot? SLOT-SIZE old-references? SKEL-MAGIC SKEL-VERSION skeleton-blob skeleton-keys serialize-scalar frame unframe unserialize by-content? snapshot entries root-keys value-of TAG-FALSE TAG-TRUE TAG-INT32 TAG-FLOAT64 TAG-STR-SHORT TAG-STR-LONG masked collection? masked-slot slot-sha serialize-value deserialize-value snapshot-serialize snapshot-deserialize root-key])
+  (:refer-clojure :exclude [MAGIC VERSION arr->vec vec->arr trunk-bytes trunk-value slot slot-key slot? SLOT-SIZE old-references? SKEL-MAGIC SKEL-VERSION skeleton-blob skeleton-keys skeleton-refs serialize-scalar frame unframe unserialize by-content? snapshot entries root-keys value-of TAG-FALSE TAG-TRUE TAG-INT32 TAG-FLOAT64 TAG-STR-SHORT TAG-STR-LONG masked collection? masked-slot slot-sha serialize-value deserialize-value snapshot-serialize snapshot-deserialize root-key])
   (:require [eve.net.snapshot :as e]
             [vs.base.net.snapshot :as b0]))
 
@@ -23,6 +23,7 @@
 (def SKEL-VERSION e/SKEL-VERSION)
 (def skeleton-blob e/skeleton-blob)
 (def skeleton-keys e/skeleton-keys)
+(def skeleton-refs e/skeleton-refs)
 (def serialize-scalar e/serialize-scalar)
 (def frame e/frame)
 (def unframe e/unframe)

@@ -18,9 +18,11 @@
 ;; eve.net.atom/snapshot of the shape on babashka (L22/shapes.clj): base64 bytes. On 2026-10-17 eve's writer refused it
 ;; ("snapshot: a long outside int32 is not serializable"); since EM6 (2026-10-19 ET) the snapshot stores it as tag 7, its
 ;; eight bytes little-endian (eve.net.snapshot, WIRE.md §7), and this row is eve's write of it then
+;; (re-minted by eve.net.atom/reset! on babashka 2026-12-08 ET for the v2 wire — eve WIRE.md §9: the root key a reference,
+;; its XXH3-128 address then the SHA-256 seal it had before; each block keyed by its blob's address)
 (def SHAPES
  [
-  {:atom "r4" :value "{:big 4294967296}" :root-key "d1a8a7e797e5c9bbd65475391f8f308cdb80912779a48739d9b14380b94452df" :root-blob "UE5TVgEAAAAIAAAA7tsFBDpiaWcLAAAA7tsHAAAAAAEAAAA=" :blocks {}}
+  {:atom "r4" :value "{:big 4294967296}" :root-key "e3f086a9d54f5abdef9b1460b7a38afcce5e3ab9406a5eca41830ef0ca1fa5f6cecd390563479f27c4d06d7b9229e788" :root-blob "UE5TVgEAAAAHAAAA7tsHA2JpZwsAAADu2w8AAAAAAQAAAAAAAAAC" :blocks {"b5e76b7b71fe0432182bcc3de903aa01" "VEZSRwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADOXjq5QGpeykGDDvDKH6X2zs05BWNHnyfE0G17kinniAAAAAAAAAAAAAAAAAAAAAAC", "e3f086a9d54f5abdef9b1460b7a38afc" "UE5TVgEAAAAHAAAA7tsHA2JpZwsAAADu2w8AAAAAAQAAAAAAAAAC"}}
  ])
 
 ;; vs.net.remote-atom/reset! of the shape through a stand-in (L22/vs_shapes.vs, 2026-10-17 ET): base64 bytes
