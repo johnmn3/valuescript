@@ -137,3 +137,39 @@ Front: the committed seed src/vs/main/front.wasm ("vs: the front is the committe
    run B5 env VALUESCRIPT_PATH=$B
    ls_rm
    date -u; uptime
+
+== 5. Round 3: B = a genuinely linked builder, the tree's own dev image (2026-12-07 5:19-5:31 PM ET)
+   Why: rounds 1-2 left open whether B's failure was my synthetic B's. The dev image src/vs/kernel/wasm/valuescript-dev.wasm
+   (sha16 7973e32c5feb29b4, 20,684,188 B) is linked from the same records as A, and its sidecar valuescript-dev.symtab is
+   sealed to it (VSYMSEAL v1, size and sha256 match: checked). Same program, cwd and cache. Script /home/user/c-ab/ab3.sh.
+      22:19:52 up 3 min,  0 user,  load average: 0.61, 0.36, 0.13
+     Mon Dec  7 22:19:52 UTC 2026
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     D1 rc=70 ms=466917 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     D2 rc=70 ms=565 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     A5 rc=0 ms=2526 out=3| err-tail=
+     D3 rc=70 ms=519 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     Mon Dec  7 22:27:43 UTC 2026
+      22:27:43 up 11 min,  0 user,  load average: 3.88, 3.10, 1.60
+     EXIT=0
+   Result: the same as rounds 1-2. B's mesh link wrote no threads module (rc 70) three times; A answered (A5, output 3);
+   run-mesh still holds only A's entries (the second line is C4's prim_rows.clj, same builder).
+   VERIFIED (now with a real builder): a builder other than the shipped pair is never served A's threads module.
+   VERIFIED, a defect, not mine to fix here (build.vs is outside this lane): `vs run` under any builder other than the
+   shipped pair fails "the build's mesh link wrote no threads module". B1's stderr (/home/user/c-ab/D1.err) holds only the
+   link's statistic lines: the program link succeeded, and no "mesh link stopped" line was printed, so the mesh link
+   (`pairlink <builder> program mesh <stem>.rec`) exited 0 but wrote no `MESH` receipt. src/vs/main/build.vs mesh-link!
+   (:883-913) then drops the module without saying why: its only message is for rc != 0. The receipt's producer is the
+   builder's pairlink (src/vs/toolchain/bake.vs, the mesh rows :2382-2397). Why that receipt is missing under a
+   non-shipped builder is NOT VERIFIED; the next step is that link run by hand over a kept <stem>.rec.
+   Provenance: tree /home/user/valuescript eff88e94a9 (main 8062c6b678 + key-touch.sh), engine pack pin.unpacked
+   590e97e238427c16, wasmtime 45.0.1, cache /home/user/c-cache (A's entries from rounds 1-2), box restarted ~5:16 PM ET
+   before this round. Stopped there: three failures the same way.
