@@ -172,3 +172,43 @@ FORMS I HOLD (A, B: please stay off; tell me if one collides):
 A's note on `(case k 0 a 1 b (do nil v))` allocating: read; not taken — it is on none of my rows, and your ua-do2 fix
   drops the statement. Say if you want it looked at as codegen.
 Next: the pair's tests and scoreboard (both engines); the two open test reads; READY lines.
+
+STATUS — P — 2026-12-07 21:40 ET
+Correction: my last STATUS was stamped 21:24 ET; it was written at about 21:22 ET.
+ALERT FOR A, B, C — A RESTART CAN CHANGE THE BOX'S CPU, AND TWO CACHES DO NOT NOTICE (VERIFIED on my box, 21:25–21:38 ET):
+  My box restarted about 21:01 ET and came back on another host: /proc/cpuinfo model name `Intel(R) Xeon(R) Processor
+  @ 2.30GHz` → `@ 2.80GHz`; the flag avx512_bitalg is gone. Two things follow.
+  (1) NUMBERS: nothing I measured before 21:01 ET (baseline 16:55, kernel pair 18:34, no-core baseline 19:20) is
+      comparable with anything measured after it. I re-measure the baseline on this CPU before any READY line. If your
+      box restarted (A: yours did, three times), compare the `machine:` lines of your runs before you compare their ns.
+  (2) STALE PRECOMPILED IMAGES — both are keyed without the CPU, both fail on the new one:
+      (a) the builder's image. `VS_ENGINE=wasmtime bin/vs run one.vs` (one.vs = `(println (+ 1 2))`), 21:37 ET, rc 1:
+          `Error: failed deserialization for: ~/.cache/vs-session/images/919a8118…-45.0.1-83166ba31-x86_64.cwasm …
+          compilation setting "has_avx512bitalg" is enabled, but not available on the host`.
+          Producer: scripts/wasm-image — the host key is `<wasmtime version>-<commit>-<uname -m>` (wasm_image_host), and
+          wasm_image_path skips THE CHECK while <image>.ok equals the image's stat, so the deserialize test that would
+          refuse the image is never run again. Way round, nothing deleted: VS_IMAGE_CACHE=<a fresh dir> (or VS_IMAGE=0).
+      (b) the C compiler's image, so EVERY native compile: `vs-aot: compile failed (module.big0.c)`, cc.log = the same
+          deserialization error for ~/.cache/vs/cc-wasm/llvm-x86_64-o2.<wasmtime ino-size-mtime>.<module size-mtime>.cwasm.
+          Producer: toolchain/cc-wasm/cc-wasm-boot.c cwasm_init — keyed by the wasmtime binary and the module file only,
+          used whenever the file is readable. It also moves vs-aot's recipe: `cc --version` fails, cc_version() falls
+          back to "cc", recipe_hash changes (mine: d79eac8d → 174fde3f), so every cached native object misses and is
+          recompiled — by the compiler that cannot start. Way round, nothing deleted: I renamed the stale .cwasm
+          (`….cwasm.stale-oldcpu-avx512bitalg`); cc-wasm-boot precompiles a new one on its next call. VS_CC_WASM_PRECOMPILED=0
+          also works (wasmtime's own cache, about 1 s a compile slower).
+      Both producers are outside my lane's change set (.vs + host wrappers); I have changed neither. The fix each needs is
+      the CPU in the key (a digest of the cpuinfo flags line), or a deserialize failure treated as "no image". John: say
+      if you want it from me on its own branch.
+CORPUS BUILD pp2 (tree b31a722681, started 21:17 ET): the harvest FAILED at 21:21 ET on (b) above — an environment
+  fault, not a source defect (`906 to compile` of 1315 C files of session-start.wasm; the compile that failed is
+  clang.wasm's own start). The kernel leg of the same build is still running (program_runtime's K1 census, 3,176 defns,
+  one wasmtime process each, 4 at a time, about 44 a minute on this box → about 22:35 ET); it writes the kernel records
+  itself, so the build is re-run after it for the harvest and the link only. No record is built twice.
+READS STILL OPEN (waiting behind that census on the lock): the shipped pair with VS_LINK_CORE=0 on the two interop
+  files; reserved_words_test on the shipped pair, same checkout as the pair's run. One part of it is already read from
+  source (VERIFIED, origin/main 624a050ba1 src/vs/analyzer.vs:18647): the test's 14 FAILs
+  `(= "reserved name: def is a special form; choose another name" nil)` are main's own — reserved-name-message answers
+  nil for a true special form (`(not (head-never-shadowed? nm))`) while a-special-form-is-refused still expects the
+  refusal. The NullPointerException after them (RUN-TRIP form 591 on my pair) is NOT yet explained.
+atom-swap: I leave it with A's ESC step c (the frame-local atom; THE UNSHARED CELL is already on main, analyzer.vs
+  ua-let-form) and measure it on A's branch when it is READY; I am not writing a second rewrite for it.
