@@ -1,0 +1,5 @@
+vs.analyzer/accumulator-2
+vs.analyzer/make-list
+vs.analyzer/reader-symbol
+vs.analyzer/ua-block
+vs.macros/defn-core
