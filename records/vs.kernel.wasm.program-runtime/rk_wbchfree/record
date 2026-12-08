@@ -6,4 +6,4 @@ module kbody k1.body sha256:d3dd07e4953d64cd09e7a20d1165872066b5ec524157fa197039
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-wb-chunk-free"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb

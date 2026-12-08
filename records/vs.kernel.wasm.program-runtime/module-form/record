@@ -3,7 +3,7 @@ name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4d0a61dd2b87e7c78cc1ffaa51101546cc072475b4bca56d08b16947f512c1a4 190558
 module kcontext context sha256:4d0a61dd2b87e7c78cc1ffaa51101546cc072475b4bca56d08b16947f512c1a4 190558
-port sha256:dcd5207469a746a1f5a0c129341b2d82948760f33541bde8139708dcdaf5797a
+port sha256:1f7ea0921af3f4bb1b70348275b80345e3f86a16cd66eebfac4fc4b1b51ea4d1
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -524,4 +524,4 @@ link leg u.d6 6 direct
 link leg u.d7 7 direct
 link leg u.d8 8 direct
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
