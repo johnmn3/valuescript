@@ -1,3 +1,10 @@
+=
+js-string?
+nil?
+not
+number?
+reader-keyword?
+reader-symbol?
 vs.analyzer/accumulator-3
 vs.analyzer/make-list
 vs.analyzer/reader-symbol

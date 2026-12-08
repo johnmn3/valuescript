@@ -1,11 +1,13 @@
 vs-record 1
 name vs.analyzer/ua-do2
 source src/vs/analyzer.vs
-span sha256:f81045a79641a2bfa89986115417cc644400d96c8359487adfe6d39d3c733305 72
-module fn fn.wasm sha256:1573639f26317c94e34b6cd5af307bb2ee14fe136d432c48be472968949bdbcc 434 kind=1
-leaf fn 0 "do"
-leaf fn 1 "vs.analyzer/reader-symbol"
-leaf fn 2 "vs.analyzer/accumulator-3"
-leaf fn 3 "vs.analyzer/make-list"
-layout none
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+span sha256:a66ed057da5438a13fd19df6f37cf9669fbfd12dda1c1d6e3c75e37f0171cb91 238
+module fn fn.wasm sha256:89bc20295727ad7b6dab52b6b738c83e9ebad8c34a896f65153b5660463cdc8c 1284 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "number?"
+leaf fn 2 "do"
+leaf fn 3 "vs.analyzer/reader-symbol"
+leaf fn 4 "vs.analyzer/accumulator-3"
+leaf fn 5 "vs.analyzer/make-list"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
