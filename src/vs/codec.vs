@@ -1,9 +1,16 @@
 (ns vs.codec
   "vs.codec — eve's eve.codec (a value ⇄ eve's bytes; FORMAT-V1), the one public API (John's layering, 2026-11-26;
    INSPECT-SIMULATOR-PLAN U1 L6): eve's own implementation, every public name under a vs.* name. A program names this
-   namespace, never eve.codec."
+   namespace, never eve.codec.
+
+   TEXT CODECS (atom.broker G4, 2026-12-08: the broker's JWTs, password hashes and OAuth URLs called these names and
+   nothing defined them): base64url (RFC 4648 §5, unpadded on encode; either alphabet, padded or not, on decode),
+   lower-case hex and RFC 3986 percent-encoding, over bytes as vs.base.crypto reads them (a string is its bytes; a vector
+   of 0..255). The -bytes decoders answer a vector of 0..255 (eve.crypto's bytes); the others a byte string."
   (:refer-clojure :exclude [encode-sab-pointer encode-eve-pointer host-bytes? eve-bytes->value value->eve-bytes register-collection-writer! write-collection! value+sio->eve-bytes encode-value encode-val encode-val-out-of-line encode-key decode encode-fresh-pointer set-direct-map-encoder!])
-  (:require [eve.codec :as e]))
+  (:require [eve.codec :as e]
+            [vs.base.crypto :as bc]
+            [vs.base.net.bytes :as vb]))
 
 (def encode-sab-pointer e/encode-sab-pointer)
 (def encode-eve-pointer e/encode-eve-pointer)
@@ -21,3 +28,48 @@
 (def encode-fresh-pointer e/encode-fresh-pointer)
 (def set-direct-map-encoder! e/set-direct-map-encoder!)
 
+
+;; ── base64url, hex, percent-encoding ────────────────────────────────
+
+(defn- -url-alphabet
+  "standard base64 text in the URL alphabet, unpadded: + as -, / as _, every = dropped"
+  [t]
+  (let [n (.-length t)]
+    (loop [i 0 acc (transient [])]
+      (if (< i n)
+        (let [c (.charCodeAt t i)]
+          (recur (inc i) (cond (= c 43) (conj! acc 45) (= c 47) (conj! acc 95) (= c 61) acc :else (conj! acc c))))
+        (vb/of-ints (persistent! acc))))))
+
+(defn base64url-encode "the base64url text (RFC 4648 §5, no padding) of bytes x" [x]
+  (-url-alphabet (vb/to-b64 (bc/byte-string x))))
+
+(defn base64url-encode-bytes "the base64url text (RFC 4648 §5, no padding) of bytes x — a vector of 0..255 as well"
+  [x] (base64url-encode x))
+
+(defn base64url-decode "the byte string base64 text names (the URL or the standard alphabet, padded or not)" [t]
+  (vb/from-b64 t))
+
+(defn base64url-decode-bytes "the bytes base64 text names, a vector of 0..255" [t]
+  (vb/ints (base64url-decode t)))
+
+(defn hex-encode "the lower-case hex of bytes x (two digits a byte)" [x] (bc/bytes->hex x))
+
+(def ^:private -pct-digits "0123456789ABCDEF")
+
+(defn url-encode
+  "RFC 3986 percent-encoding of x (its string) for one URL component: an unreserved byte (A-Z a-z 0-9 - . _ ~) as it
+   is, every other byte as %XX in upper-case hex — encodeURIComponent's output with ! ' ( ) * encoded too"
+  [x]
+  (let [s (str x)
+        n (.-length s)]
+    (loop [i 0 acc (transient [])]
+      (if (< i n)
+        (let [b (.charCodeAt s i)]
+          (recur (inc i)
+                 (if (or (and (>= b 65) (<= b 90)) (and (>= b 97) (<= b 122)) (and (>= b 48) (<= b 57))
+                         (= b 45) (= b 46) (= b 95) (= b 126))
+                   (conj! acc b)
+                   (-> acc (conj! 37) (conj! (.charCodeAt -pct-digits (quot b 16)))
+                       (conj! (.charCodeAt -pct-digits (rem b 16)))))))
+        (vb/of-ints (persistent! acc))))))

@@ -25,6 +25,7 @@ VS_TEST_DIR=test/xfail/atoms bin/vs test
 | `l07_c16_one_atom_protocol_test.vs`       | one atom protocol (the builder's own `vs.core` swap!/add-watch are the rows'; `atom` opts-first refused)                                                                                                                                                        | ATOM-06 |
 | `l07_c1_stmt_swap_known_fn_test.vs`       | a statement `swap!` of a known fn with operands (conj assoc dissoc update) stores the value, not a slab offset (post-swap-stmt; the producer is `vs.jit-wasm/call-external`, see `jit-backend/README.md`; `post_swap_probe_sw2.vs` / `sw3.vs` are L09's probes) | ATOM-01 |
 | `l07_c16_volatile_family_test.vs`         | the builder's `vs.core` volatile family is the kernel VOLATILE block                                                                                                                                                                                            | ATOM-06 |
+| `net_graft_skeleton_test.vs`              | the network atom's skeletons (WIRE.md §4): every one well formed, every store block hashing to its key, a winner's skeleton grafted onto a reader's adopted tree read with no GET; red: a by-content fault no block tier serves (its header) | CHAT-PEER-1B |
 
 The forcing shape (`vs/test/atoms/README.md`, removed with the eval-leg runner): the swap fn performs a _winning_
 `(reset! a 999)` between the read of `old` and the CAS.
