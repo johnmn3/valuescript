@@ -2,7 +2,9 @@
   "G1 Y3 (Act 1 D1-2 item 4, with items 7 and 8) — THE MULTIMETHOD IS AN EPHEMERAL ATOM: its methods, prefers, :default and
    :hierarchy reference live in ONE atom in the runtime atom domain, and defmethod / remove-method / remove-all-methods /
    prefer-method are swaps of it (no side row, no plain store, no silent catch); the global hierarchy is its own atom, and
-   derive / underive (the 2-arity forms) are swaps of it. Dispatch reads deref the atoms (no cache to invalidate).
+   derive / underive (the 2-arity forms) are swaps of it. Dispatch reads deref the atoms, or answer
+   from this thread's entry while the atom's word is the one the entry was filled under (THE METHOD CACHE,
+   mm_cache_test.vs): a swap moves the word, so nothing is invalidated by hand.
    (a)-(e) pin today's behaviour (the regression baseline); (f) runs the writes from futures — on `vs test` the futures share
    one thread, so it cannot race here; its racing leg is the replay-safe mesh program
    vs/wasm-threads/tests/progs/g1_y3_multi_contention.vs (`vs run --workers 2 <it>`). vs-test-timeout: 300"

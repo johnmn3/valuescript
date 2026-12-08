@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-text-miss!
+source src/vs/core.vs
+span sha256:4b214dc232f9f5716a8c12995560ed37b61d9d64e933524ec117b6df55d8090f 431
+module fn fn.wasm sha256:862d2b11fc41028fd48e252ddfa7ab4a36d71834b1faad27df0c5613d003165d 496 kind=1
+leaf fn 0 "vs.core/prog--nth--2"
+leaf fn 1 "text cursor: an index inside the text reached the miss"
+leaf fn 2 "vs.core/rt-map0"
+leaf fn 3 "vs.core/prog--ex-info--2"
+leaf fn 4 "throw-error"
+layout none
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

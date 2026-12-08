@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/view-methods
+source src/vs/analyzer.vs
+span sha256:1a7ffe4dfc94066926ad4e9fc3237cac995f01e5b47ab03b0f3d980c74b3f43a 29
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

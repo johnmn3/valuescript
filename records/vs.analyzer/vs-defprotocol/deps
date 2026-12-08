@@ -4,6 +4,12 @@ reader-symbol-name
 reader-symbol?
 str
 vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-3
+vs.analyzer/make-list
+vs.analyzer/rvm-note!
+vs.analyzer/rvm-proto-names
+vs.analyzer/view-protos
 vs.analyzer/vs-analyze
+vs.core/rt-drop-own
 vs.macros/defn-core
 vs.macros/expand-defprotocol-leg
