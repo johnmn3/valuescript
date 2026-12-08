@@ -5,8 +5,8 @@
  * manifest and a seed front.wasm), its launcher a stub vs-aot (/bin/echo: the front's argv printed, nothing compiles).
  * It checks: the tree's commit stamp; a stamped commit that reads no manifest (the cached front's manifest removed, and
  * nothing notices); a new commit that leaves the front's sources unchanged (the stamp moves, nothing rebuilds); a dirty
- * tree (the stamp says so); and a commit that changes the front's sources (the refresh, the cached old front as the
- * builder). THE -e ENTRY's checks (a compiled module kept per expression) were deleted with it, 2026-12-08.
+ * tree (the stamp says so); a commit that changes the front's sources on a clean tree (UPGRADES ARE EXPLICIT: the installed front runs,
+ * nothing compiles); and the same with VS_UPGRADE=1 (the refresh, the cached old front as the builder). THE -e ENTRY's checks (a compiled module kept per expression) were deleted with it, 2026-12-08.
  *
  *   cc -Wno-format-truncation -o <aot>/out/commit-key-test <aot>/test/commit-key.c && <aot>/out/commit-key-test
  *
@@ -55,19 +55,20 @@ static void head(char *out) {
   if (p) { if (fgets(out, 64, p)) out[strcspn(out, "\n")] = 0; pclose(p); }
 }
 /* `vs -e '(+ 1 2 3)'` in the tree: its exit; stdout in OUT, stderr in ERR */
-static int vs_e(void) {
+static int vs_e_with(const char *env) {
   char cmd[PATH_MAX * 6], o[PATH_MAX + 16], e[PATH_MAX + 16];
   snprintf(o, sizeof o, "%s/out", T);
   snprintf(e, sizeof e, "%s/err", T);
   snprintf(cmd, sizeof cmd,
-           "cd %s && env -u VS_FRONT -u VS_WORKERS -u VS_MAX_THREADS -u VS_RUN_CACHE VSROOT=%s VS_AOT_DIR=%s/stub "
+           "cd %s && env -u VS_FRONT -u VS_WORKERS -u VS_MAX_THREADS -u VS_RUN_CACHE -u VS_UPGRADE %s VSROOT=%s VS_AOT_DIR=%s/stub "
            "VS_AOT_CACHE=%s/cache XDG_CACHE_HOME=%s/xdg %s -e '(+ 1 2 3)' >%s 2>%s",
-           R, R, T, T, T, VS, o, e);
+           R, env, R, T, T, T, VS, o, e);
   int rc = sh(cmd);
   slurp(o, OUT, sizeof OUT);
   slurp(e, ERR, sizeof ERR);
   return rc;
 }
+static int vs_e(void) { return vs_e_with(""); }
 static void expect(int ok, const char *what) {
   printf("%s %s\n", ok ? "PASS" : "FAIL", what);
   if (!ok) { FAILS++; fprintf(stderr, "  out: %s  err: %s\n", OUT, ERR); }
@@ -145,12 +146,18 @@ int main(int argc, char **argv) {
   expect(rc == 0 && strstr(OUT, "--host") && !strcmp(st, want), "dirty tree: stamp `<sha> dirty`");
   git("checkout -q -- README");
 
-  /* 5. a commit that changes the front's sources: the refresh runs, the cached (old) front the builder */
+  /* 5. a commit that changes the front's sources, on a clean tree: UPGRADES ARE EXPLICIT (vs.c; John 2026-12-04) —
+   * the installed front runs, nothing compiles, and it says `bin/vs upgrade` rebuilds it */
   snprintf(p, sizeof p, "%s/src/vs/main/front.vs", R); put(p, "(ns vs.main.front) ;; two\n");
   git("commit -q -am N+4");
   rc = vs_e();
+  expect(rc == 0 && strstr(OUT, "--host") && strstr(ERR, "running the installed front (no compile)") && !strstr(ERR, "rebuilding it with"),
+         "new commit changing the front: the installed front runs, no compile");
+
+  /* 6. the same commit with VS_UPGRADE=1 (bin/vs upgrade): the refresh runs, the cached (old) front the builder */
+  rc = vs_e_with("VS_UPGRADE=1");
   snprintf(p, sizeof p, "rebuilding it with %s/cache/front/%s/front.wasm", T, mine);
-  expect(rc == 75 && strstr(ERR, p), "new commit changing the front: the old cached front rebuilds it (stub: exit 75)");
+  expect(rc == 75 && strstr(ERR, p), "VS_UPGRADE=1: the old cached front rebuilds it (stub: exit 75)");
 
   snprintf(p, sizeof p, "rm -rf %s", T);
   if (!FAILS && system(p) != 0) fprintf(stderr, "commit-key-test: %s left behind\n", T);
