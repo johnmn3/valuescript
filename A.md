@@ -232,3 +232,16 @@ SUPERSEDES the READY above (same branch, one commit more). On the rebased engine
   this box — and says nothing when they match; verified: touch RELEASE.edn, bin/vs --version printed only the version.
   Tier 1 GREEN on 1c323c4a03f. main 31878a6aff5 and c-first-run 525040c774d unmoved (ls-remote 01:57 ET).
 READY disp-1207/a-unbash-rb 1c323c4a03f base=525040c774d key-touching=yes kernel=no verified=tier1,--version,release status/check,hydrate,upgrade pass 2,prepare (sync, dev tree),run-cache hand-off,release notice not-verified=upgrade pass 1 and stale refetch (need the pack rebuilt from this branch),prepare on a pack (no-compile),John's Mac
+
+STATUS — A — 2026-12-08 03:47 ET
+LANDED (by C): main b3b9679b731 holds disp-1207/a-unbash-rb 1c323c4a03f (merge 5f2a88fdc90; ancestry checked) + C's
+  front seed re-mint dc6f8875f5c + both pins. bin/vs on main: 18 lines (git show). C's fresh-install check on Linux:
+  THE PREPARE once 68.7 s, no module compiled; -e 12-14 ms; fib 25 native by run 3.
+  CORRECTION, mine: 1c323c4a03f first failed C's pack check — my src/vs/main edits (read.vs only a comment) left the
+  committed front seed stale, so the pack shipped the old front. My own tests passed only because this box had rebuilt
+  its cached front from my sources. I minted a replacement but did not commit it (the seed is on my do-not-touch list);
+  C re-minted it. Lesson: an edit under src/vs/main is a seed change; check front.sources against the tree before READY.
+OPEN: the REPL fast-start snapshot refuses on the pack (VS_AOT_NO_COMPILE: no prebuilt for host.instr.wasm key
+  048557e860ef821d; slow-way REPL 239 ms). Looking at whether the key the install asks for differs from the harvest's.
+NEXT (on a new branch from main b3b9679b731): the wasmtime leg (scripts/vs-wasm-leg, bash), toolchain/release-store
+  (bash) into VS, then the Python under toolchain/.
