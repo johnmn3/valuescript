@@ -345,6 +345,9 @@
   (let [off (root-off v)
         _ (refuse-struct! off)
         _ (refuse-sorted! off)
+        ;; P5 (P5-seal.md crossing #11): a collection's SHA is written on first need, so the root is sealed before its
+        ;; SHA is read — rt-seal-verify seals a pending block first (attest.vs eve_seal_verify), a no-op seal on any other
+        _ (vs.core/rt-seal-verify v)
         own (bytes/hex (read! (+ off SHA-OFF) IMG))
         h (read! (+ off OWN) 1)]
     (if (and (= T-MAP (bytes/at h 0)) (= 1 (bit-and (bytes/at (read! (+ off ROOT-FLAGS) 1) 0) 1))) (xor-ee own) own)))
