@@ -165,13 +165,16 @@
   "an untyped (wasm/if c a b)'s type as transpile.vs parse-if-inferred gives it: a bare-literal arm takes the other
    arm's type; an arm that never falls through does not type the if when the other does; else the arms' shared type"
   [st form hint]
+  (if (= (cu/form-count form) 3)
+    nil                          ;; (wasm/if c t): parse-if-inferred's `nil` else, a void if (MEASURED 2026-12-08: read past
+                                 ;; the form, kernel rb_assoc's one-armed if trapped the encoder, unreachable)
   (let [a (cu/form-nth form 2) b (cu/form-nth form 3)
         ta (if (and (number-form? a) (not (number-form? b))) (ftype st a (or (ftype st b hint) hint)) (ftype st a hint))
         tb (if (and (number-form? b) (not (number-form? a))) (ftype st b (or ta hint)) (ftype st b hint))
         pa (no-fall-through? a) pb (no-fall-through? b)]
     (cond (and pa (not pb)) tb
           (and pb (not pa)) ta
-          :else (let [w (widen ta tb)] (if (and (nil? w) (not (and (nil? ta) (nil? tb)))) (refuse! "wasm/if: arm types disagree") w)))))
+          :else (let [w (widen ta tb)] (if (and (nil? w) (not (and (nil? ta) (nil? tb)))) (refuse! "wasm/if: arm types disagree") w))))))
 
 (defn- cond-if
   "(wasm/cond t1 e1 … :else e) as the right-nested (wasm/if t1 e1 (wasm/if …)) transpile.vs parse-cond builds (U4.4-S2)"
@@ -200,6 +203,7 @@
         (= h 'wasm/do) (if (= n 1) true (void? st (cu/form-nth form (- n 1)) hint))
         (= h 'wasm/let) (void? st (cu/form-nth form (- n 1)) hint)
         (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy)) true   ;; U4.4-S1: the kernel's bulk-memory statements
+        (= h 'wasm/atomic-fence) true                                  ;; the kernel's fence (tally.vs, mesh.vs)
         (= h 'wasm/cond) (void? st (cond-if form) hint)               ;; U4.4-S2
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (nil? (typed-type form k)) true))
         :else (let [r (fn-row st h)] (and (not (nil? r)) (nil? (cu/form-nth r 2))))))))   ;; a call of a :none fn
@@ -212,7 +216,7 @@
 (defn- binop? "transpile.vs bin-arith-ops, bin-signed-ops, bin-unsigned-ops" [h]
   (or (= h 'wasm/+) (= h 'wasm/-) (= h 'wasm/*) (= h 'wasm/div) (= h 'wasm/div-u) (= h 'wasm/rem) (= h 'wasm/rem-u)
       (= h 'wasm/bit-and) (= h 'wasm/bit-or) (= h 'wasm/bit-xor) (= h 'wasm/shl) (= h 'wasm/shr) (= h 'wasm/shr-u)
-      (= h 'wasm/and) (= h 'wasm/or) (= h 'wasm/rotl)))       ;; U4.4-S2: transpile.vs's `and` / `or` are i32.and / i32.or
+      (= h 'wasm/and) (= h 'wasm/or) (= h 'wasm/rotl) (= h 'wasm/rotr)))   ;; U4.4-S2: transpile.vs's `and` / `or` are i32.and / i32.or
 
 (defn- binop-opcode [h t]
   (cond (= h 'wasm/+) (by-type t 0x6a 0x7c 0x92 0xa0) (= h 'wasm/-) (by-type t 0x6b 0x7d 0x93 0xa1)
@@ -224,6 +228,7 @@
         (= h 'wasm/shr-u) (by-type t 0x76 0x88 0 0)
         (= h 'wasm/and) (by-type t 0x71 0x83 0 0) (= h 'wasm/or) (by-type t 0x72 0x84 0 0)
         (= h 'wasm/rotl) (by-type t 0x77 0x89 0 0)
+        (= h 'wasm/rotr) (by-type t 0x78 0x8a 0 0)
         :else 0))
 
 (defn- cmp? "transpile.vs cmp-ops, cmp-unsigned-ops" [h]
@@ -245,7 +250,8 @@
 ;; the operand's type, the result's, the opcode (a 0xfc-prefixed one as 0xfc00 + its index)
 (defn- unary-in [h]
   (cond (or (= h 'wasm/f64-convert-i32) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
-            (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)) :i32
+            (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)
+            (= h 'wasm/i32-clz) (= h 'wasm/i32-popcnt) (= h 'wasm/i32-extend8-s)) :i32
         (or (= h 'wasm/i32-wrap-i64) (= h 'wasm/f64-convert-i64) (= h 'wasm/f64-reinterpret-i64)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz) (= h 'wasm/f64-convert-i64-u)) :i64
         (or (= h 'wasm/i32-trunc-f64-s) (= h 'wasm/i32-trunc-sat-f64-s) (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/f64-trunc)
@@ -274,6 +280,7 @@
         (= h 'wasm/f64-convert-i64) 0xb9 (= h 'wasm/f64-reinterpret-i64) 0xbf
         (= h 'wasm/i64-ctz) 0x7a (= h 'wasm/i64-popcnt) 0x7b (= h 'wasm/i64-clz) 0x79   ;; the bit counts (jit_wasm.vs, E4)
         (= h 'wasm/i32-ctz) 0x68   ;; W9 Phase F: the scan16 twins' mask position (i32.ctz; 0x67 is clz — round-trip caught it)
+        (= h 'wasm/i32-clz) 0x67 (= h 'wasm/i32-popcnt) 0x69 (= h 'wasm/i32-extend8-s) 0xc0   ;; the kernel's (vs.wasm.types numeric-unary-ops)
         ;; U4.4-S2, the kernel's (vs.wasm.types numeric-unary-ops; transpile.vs parse-i64-trunc-f64 is i64.trunc_f64_s)
         (= h 'wasm/f64-convert-i32-u) 0xb8 (= h 'wasm/f64-convert-i64-u) 0xba (= h 'wasm/f64-nearest) 0x9e
         (= h 'wasm/f32-demote-f64) 0xb6 (= h 'wasm/f64-promote-f32) 0xbb (= h 'wasm/i64-reinterpret-f64) 0xbd
@@ -337,6 +344,10 @@
         (let [x (cu/form-nth form i)]
           (cond (= x k) (cu/form-nth form (inc i))
                 (or (= x :offset) (= x :align)) (recur (+ i 2))
+                ;; `:memory <name>` names the module's one memory (kernel-assemble writes one memory import): memory 0,
+                ;; whose memarg carries no index (wabt 1.0.39 writes it, flag 0x40, only when it is not 0); the kernel
+                ;; spells it 2,772 times, `:memory data` (MEASURED 2026-12-08)
+                (and (= x :memory) (symbol? (cu/form-nth-or form (inc i) nil))) (recur (+ i 2))
                 :else (refuse! (str "memory op option " x))))))))
 
 (defn- mem-offset "a load's / store's :offset after its n operands, 0 when none" [form n]
@@ -373,7 +384,8 @@
         (> (float-binop h) 0) :f64
         (> (load-opcode h) 0) (mem-type (load-opcode h))
         (= h 'wasm/atomic-load) (cu/form-nth form 1)          ;; L20 C5: (wasm/atomic-load :i32|:i64 addr)
-        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add) (= h 'wasm/atomic-rmw-sub)) (cu/form-nth form 1)
+        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add) (= h 'wasm/atomic-rmw-sub)
+            (= h 'wasm/atomic-rmw-and) (= h 'wasm/atomic-rmw-or) (= h 'wasm/atomic-rmw-xchg)) (cu/form-nth form 1)
         (= h 'wasm/f64-const) :f64
         (= h 'wasm/memory-size) :i32
         (= h 'wasm/global-get) (cu/form-nth (cu/form-nth (mx-row st 0 (cu/form-nth form 1) "global") 1) 1)   ;; U4.4-S2
@@ -605,14 +617,23 @@
               k (if typed 3 1)
               t (if typed (typed-type form 0) (if-type st form hint))
               ls (cu/form-conj labels nil)]
-          (when (not (= (cu/form-count form) (+ k 3))) (refuse! "wasm/if takes a test and two arms"))
-          (enc! st (cu/form-nth form k) :i32 labels)
-          (b! st 0x04) (b! st (bt-byte t))
-          (enc! st (cu/form-nth form (+ k 1)) t ls)
-          (b! st 0x05)
-          (enc! st (cu/form-nth form (+ k 2)) t ls)
-          (b! st 0x0b)
-          t)
+          (cond
+            ;; (wasm/if c t): transpile.vs's void if with no (else …) — wasm/when's bytes
+            (and (not typed) (= (cu/form-count form) 3))
+            (do (enc! st (cu/form-nth form 1) :i32 labels)
+                (b! st 0x04) (b! st 0x40)
+                (enc! st (cu/form-nth form 2) hint ls)
+                (b! st 0x0b)
+                nil)
+            (not (= (cu/form-count form) (+ k 3))) (refuse! "wasm/if takes a test and two arms")
+            :else
+            (do (enc! st (cu/form-nth form k) :i32 labels)
+                (b! st 0x04) (b! st (bt-byte t))
+                (enc! st (cu/form-nth form (+ k 1)) t ls)
+                (b! st 0x05)
+                (enc! st (cu/form-nth form (+ k 2)) t ls)
+                (b! st 0x0b)
+                t)))
         (and (> (load-opcode h) 0) (st-ks? st))    ;; K1: transpile.vs ks-load-shim, op for op
         (let [op (load-opcode h)]
           (ks-ptr! st form 1 labels)
@@ -670,6 +691,17 @@
           (enc! st (cu/form-nth form 3) t labels)
           (b! st 0xfe) (b! st (if w? 0x26 0x25)) (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
           t)
+        ;; the kernel's other read-modify-writes (tally.vs, eve.vs): i32/i64.atomic.rmw.and 0xfe 0x2c/0x2d, .or 0x33/0x34,
+        ;; .xchg 0x41/0x42 — transpile.vs parse-atomic-rmw's (type ptr value, no option: offset 0), natural alignment
+        (or (= h 'wasm/atomic-rmw-and) (= h 'wasm/atomic-rmw-or) (= h 'wasm/atomic-rmw-xchg))
+        (let [t (cu/form-nth form 1) w? (= t :i64)]
+          (enc! st (cu/form-nth form 2) :i32 labels)
+          (enc! st (cu/form-nth form 3) t labels)
+          (b! st 0xfe)
+          (b! st (cond (= h 'wasm/atomic-rmw-and) (if w? 0x2d 0x2c) (= h 'wasm/atomic-rmw-or) (if w? 0x34 0x33) :else (if w? 0x42 0x41)))
+          (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
+          t)
+        (= h 'wasm/atomic-fence) (do (b! st 0xfe) (b! st 0x03) (b! st 0x00) nil)   ;; atomic.fence 0xfe 0x03 0x00
         (cmp? h) (cmp! st form labels)
         (binop? h) (binop! st form hint labels)
         (= h 'wasm/zero?)
