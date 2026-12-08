@@ -1328,9 +1328,12 @@
 
 ;; ---- loop / loop* --------------------------------------------------
 
+(declare cvw-loop-form)
 (defn vs-loop [form scope nsc opts]
-  (let [bindings (polymorphic-nth form 1)]
+  (let [bindings (polymorphic-nth form 1)
+        cv (if (simple-bindings bindings) (cvw-loop-form form scope nsc) nil)]   ;; THE VIEW, CARRIED: a carried literal only its loop reads is slots
     (cond
+      (not (nil? cv)) (vs-analyze cv scope nsc opts)
       (simple-bindings bindings)
       (let [loopscope (scope-loop-child scope)
             acc (reader-accum-new)]
@@ -3673,6 +3676,308 @@
           nil)
         (rv-direct-form form scope ns))
       nil)))
+;; ── THE VIEW, CARRIED (P, 2026-12-07) ─────────────────────────────────────────────────────────────────────────────
+;; A value a loop carries and only that loop's frame reads is its elements, as loop locals — the per-form escape
+;; reading of the three carried rows of the scoreboard (alloc-vec2, alloc-map2, record-new). The loop binding
+;;   `v [e0 … ek]`     a vector literal of 1..8 elements,
+;;   `m {:a e0 :b e1}` a map literal of 1..8 plain keyword keys, no two the same, or
+;;   `r (T. e0 … ek)`  a view type's constructor (THE VIEW, IN FLIGHT's rv-ctor: a deftype / defrecord of this
+;;                     namespace, every argument a field),
+;; runs over one slot per element when (1) every `recur` of the loop hands that position a form of the same shape (a
+;; literal of the same width; the same keys in the same order; the same constructor), spread into the slots in its own
+;; place, so every argument still evaluates left to right before any slot is rebound; and (2) every other mention of
+;; the name, in the later inits and the body, is a read of one element in a position this pass reads (rv-sub's
+;; positions: an argument of a plain call, a vector, if / do / recur / when / when-not / if-not / and / or / cond, the
+;; inits and body of a let or loop that does not take the name) — `(nth v K)` at a literal index inside the width,
+;; `(first v)` `(second v)` `(peek v)`, `(:k m)` `(get m :k)` of one of its keys, `(:f r)` `(.-f r)` `(get r :f)` of one
+;; of its fields — which is then the slot. The name alone as an exit tail (the accumulator answered) is the value built
+;; there from the slots, once. Anything else — a mention this pass does not read (a fn, a quote, a macro, a try, the
+;; name passed on or stored), a recur of another shape, a tail it cannot read, a hint or metadata on the name or the
+;; literal — keeps the loop as it was: the value is then built, exactly as before. The value is immutable and no
+;; reader but these sees it, so a slot IS the element wherever the name is in scope (no identity is observable: the
+;; name never reaches `identical?`, a store or a call). In a user namespace only (java-lowering?), off with SBV
+;; (VS_SBV=0). MEASURED before (main 8062c6b678, native, n 100000, this box): alloc-vec2 1,480 ns an iteration (JVM
+;; 10.7), alloc-map2 5,432 (13.1), record-new 1,276 (9.1) — the literal builder, THE TALLY's hold and drop of the
+;; carried value and its flush, profiled in docs/wave8-perf (P's report of 2026-12-07).
+(defn cvw-ukw? [k] (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
+(defn cvw-names=? [a b]
+  (let [n (form-count a)]
+    (if (= n (form-count b))
+      (loop [i 0] (if (< i n) (if (= (form-nth a i) (form-nth b i)) (recur (+ i 1)) false) true))
+      false)))
+(defn cvw-distinct? [names]
+  (let [n (form-count names)]
+    (loop [i 0]
+      (if (< i n)
+        (if (loop [j (+ i 1)] (if (< j n) (if (= (form-nth names i) (form-nth names j)) false (recur (+ j 1))) true))
+          (recur (+ i 1))
+          false)
+        true))))
+;; a map literal's keys as texts, in order — nil unless every key is a plain keyword
+(defn cvw-map-names [f]
+  (let [n (form-count f)]
+    (loop [i 0 a (reader-accum-new)]
+      (if (< i n)
+        (let [k (form-nth f i)] (if (cvw-ukw? k) (recur (+ i 2) (reader-accum-push a (vs-kw-text k))) nil))
+        (make-vector a)))))
+;; the constructor's spelling before its arguments ("T." / "new T"), which two forms of one shape share
+(defn cvw-ctor-key [f from]
+  (loop [i 0 s ""] (if (< i from) (recur (+ i 1) (str s " " (vs-form-to-string (form-nth f i)))) s)))
+;; the shape of an init or of a recur's argument: [kind names from width key] — kind 0 a vector literal, 1 a map
+;; literal (names: its keys' texts), 2 a view type's constructor (names: its fields; from: its first argument's index;
+;; key: its spelling) — else nil
+(defn cvw-shape [f ns]
+  (cond
+    (form-vector? f)
+      (let [w (form-count f)] (if (if (> w 0) (if (< w 9) (nil? (.-_meta f)) false) false) [0 nil 0 w ""] nil))
+    (form-map? f)
+      (let [n (form-count f)]
+        (if (if (> n 0) (if (< n 17) (if (= 0 (bit-and n 1)) (nil? (.-_meta f)) false) false) false)
+          (let [names (cvw-map-names f)]
+            (if (nil? names) nil (if (cvw-distinct? names) [1 names 0 (form-count names) ""] nil)))
+          nil))
+    (form-list? f)
+      (let [c (rv-ctor f ns)]
+        (if (nil? c)
+          nil
+          (let [w (form-count (js-nth c 0))]
+            (if (< w 9) [2 (js-nth c 0) (js-nth c 1) w (cvw-ctor-key f (js-nth c 1))] nil))))
+    :else nil))
+;; element i of a form of shape sh
+(defn cvw-elem [f sh i]
+  (let [kind (js-nth sh 0)]
+    (cond (= kind 0) (form-nth f i)
+          (= kind 1) (form-nth f (+ (+ i i) 1))
+          :else (form-nth f (+ (js-nth sh 2) i)))))
+;; g's shape when it is sh's (the same kind and width; a map's keys in the same order; the same constructor), else nil
+(defn cvw-same [g sh ns]
+  (let [s2 (cvw-shape g ns)]
+    (if (nil? s2)
+      nil
+      (if (if (= (js-nth s2 0) (js-nth sh 0)) (= (js-nth s2 3) (js-nth sh 3)) false)
+        (cond (= (js-nth sh 0) 0) s2
+              (= (js-nth sh 0) 1) (if (cvw-names=? (js-nth s2 1) (js-nth sh 1)) s2 nil)
+              :else (if (if (cvw-names=? (js-nth s2 1) (js-nth sh 1)) (= (js-nth s2 4) (js-nth sh 4)) false) s2 nil))
+        nil))))
+;; the value built from its slots, spelled as the binding's init bf spells it
+(defn cvw-build [bf sh temps]
+  (let [kind (js-nth sh 0) w (js-nth sh 3)]
+    (cond
+      (= kind 0) (make-vector (loop [i 0 a (reader-accum-new)] (if (< i w) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a)))
+      (= kind 1) (reader-map (loop [i 0 a (reader-accum-new)]
+                               (if (< i w) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth bf (+ i i))) (form-nth temps i))) a)))
+      :else (make-list (loop [i 0
+                              a (loop [q 0 a0 (reader-accum-new)] (if (< q (js-nth sh 2)) (recur (+ q 1) (reader-accum-push a0 (form-nth bf q))) a0))]
+                         (if (< i w) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a))))))
+;; f, a read of one element of r that the slots serve: the element's index — else -1
+(defn cvw-hit [f r sh scope ns]
+  (let [n (form-count f)
+        h (if (> n 0) (form-nth f 0) nil)
+        kind (js-nth sh 0)
+        w (js-nth sh 3)
+        t (if (> n 1) (form-nth f 1) nil)]
+    (if (if (rv-usym? t) (= (reader-symbol-name t) r) false)
+      (cond
+        (= kind 0)
+          (cond
+            (if (= n 3) (sbv-core-fn-head? h "nth" scope ns) false)
+              (let [k (form-nth f 2)] (if (number? k) (loop [q 0] (if (< q w) (if (= k q) q (recur (+ q 1))) -1)) -1))
+            (if (= n 2) (sbv-core-fn-head? h "first" scope ns) false) 0
+            (if (= n 2) (sbv-core-fn-head? h "second" scope ns) false) (if (> w 1) 1 -1)
+            (if (= n 2) (sbv-core-fn-head? h "peek" scope ns) false) (- w 1)
+            :else -1)
+        (if (= n 2) (cvw-ukw? h) false) (rv-index (js-nth sh 1) (vs-kw-text h))
+        (if (= n 3) (if (sbv-core-fn-head? h "get" scope ns) (cvw-ukw? (form-nth f 2)) false) false)
+          (rv-index (js-nth sh 1) (vs-kw-text (form-nth f 2)))
+        (if (= kind 2) (if (= n 2) (if (rv-usym? h) (if (> (string-length (reader-symbol-name h)) 2) (string-starts-with? (reader-symbol-name h) ".-") false) false) false) false)
+          (rv-index (js-nth sh 1) (subs (reader-symbol-name h) 2))
+        :else -1)
+      -1)))
+(defn cvw-reader-name? [b]
+  (or (form-mentions? b "nth") (form-mentions? b "first") (form-mentions? b "second") (form-mentions? b "peek") (form-mentions? b "get")))
+(declare cvw-sub)
+(defn cvw-sub-from [f from r sh temps scope ns]
+  (let [n (form-count f)]
+    (loop [i 0 a (reader-accum-new)]
+      (if (< i n)
+        (recur (+ i 1) (reader-accum-push a (if (< i from) (form-nth f i) (cvw-sub (form-nth f i) r sh temps scope ns))))
+        a))))
+;; a let / loop: its inits in order and its body, until a binding takes the name (rv-sub-let's walk); a binding that
+;; takes a reader's name (nth first second peek get) is not read at all — the mention stays and the loop is kept
+(defn cvw-sub-let [f r sh temps scope ns]
+  (let [bv (form-nth f 1)
+        nb (form-count bv)]
+    (if (loop [i 0] (if (< i nb) (if (cvw-reader-name? (form-nth bv i)) true (recur (+ i 2))) false))
+      f
+      (let [res (loop [i 0 a (reader-accum-new) live true]
+                  (if (< (+ i 1) nb)
+                    (let [b (form-nth bv i)
+                          init (form-nth bv (+ i 1))]
+                      (recur (+ i 2)
+                             (reader-accum-push (reader-accum-push a b) (if live (cvw-sub init r sh temps scope ns) init))
+                             (if live (not (form-mentions? b r)) false)))
+                    [a live]))
+            n (form-count f)]
+        (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth f 0)) (make-vector (js-nth res 0)))]
+                     (if (< i n)
+                       (recur (+ i 1) (reader-accum-push a (if (js-nth res 1) (cvw-sub (form-nth f i) r sh temps scope ns) (form-nth f i))))
+                       a)))))))
+;; f with every read of an element of r this pass reads replaced by the element's slot (rv-sub's positions)
+(defn cvw-sub [f r sh temps scope ns]
+  (if (form-mentions? f r)
+    (cond
+      (form-vector? f) (make-vector (cvw-sub-from f 0 r sh temps scope ns))
+      (form-list? f)
+      (let [hit (cvw-hit f r sh scope ns)]
+        (if (< hit 0)
+          (let [n (form-count f)
+                h (if (> n 0) (form-nth f 0) nil)]
+            (cond
+              (nil? h) f
+              (reader-keyword? h) (make-list (cvw-sub-from f 1 r sh temps scope ns))
+              (rv-usym? h)
+              (let [hn (reader-symbol-name h)]
+                (cond
+                  (= hn r) f
+                  (or (= hn ".") (= hn "..")) f
+                  (local-head? hn scope) (make-list (cvw-sub-from f 1 r sh temps scope ns))
+                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
+                  (cvw-sub-let f r sh temps scope ns)
+                  (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
+                      (= hn "or") (= hn "cond"))
+                  (make-list (cvw-sub-from f 1 r sh temps scope ns))
+                  (lu-macro? h ns scope) f
+                  (special-form-name? hn) f
+                  :else (make-list (cvw-sub-from f 1 r sh temps scope ns))))
+              (reader-symbol? h) (if (lu-macro? h ns scope) f (make-list (cvw-sub-from f 1 r sh temps scope ns)))
+              :else f))
+          (form-nth temps hit)))
+      :else f)
+    f))
+;; (recur …) of the loop (nb bindings), its argument for binding q a form of the binding's shape, spread into its
+;; elements in place; nil when the arity is not the loop's or the argument is of another shape
+(defn cvw-recur [x q nb sh ns]
+  (if (= (- (form-count x) 1) nb)
+    (let [g (form-nth x (+ q 1))
+          s2 (cvw-same g sh ns)]
+      (if (nil? s2)
+        nil
+        (let [w (js-nth sh 3) n (form-count x)]
+          (accumulator-1
+            (make-list (loop [i 0 a (reader-accum-new)]
+                         (if (< i n)
+                           (recur (+ i 1)
+                                  (if (= i (+ q 1))
+                                    (loop [e 0 a2 a] (if (< e w) (recur (+ e 1) (reader-accum-push a2 (cvw-elem g s2 e))) a2))
+                                    (reader-accum-push a (form-nth x i))))
+                           a)))))))
+    nil))
+(declare cvw-tail)
+;; cx, a tail's context, is one vector [q nb sh r bf temps ns scope] (q the binding's recur slot, nb the loop's binding
+;; count, sh the shape, r the name, bf the binding's init, temps the slot locals): eight values as one argument, so no
+;; member here passes the eight fixed parameters a compiler member may take (scripts/check-member-arity; sc-rw's cx)
+;; x with its elements at from, from+step, … (< stop) read as tails; [x'] or nil (sbv-tail-each's walk)
+(defn cvw-tail-each [x from step stop cx]
+  (loop [i 0 a (reader-accum-new)]
+    (if (< i (form-count x))
+      (if (and (>= i from) (< i stop) (= 0 (bit-and (- i from) (- step 1))))
+        (let [t (cvw-tail (form-nth x i) cx)]
+          (if (nil? t) nil (recur (+ i 1) (reader-accum-push a (js-nth t 0)))))
+        (recur (+ i 1) (reader-accum-push a (form-nth x i))))
+      (accumulator-1 (make-list a)))))
+;; a tail of the loop (sbv-tail's reading): its recurs spread over the slots, the name alone built from them; [x'] or
+;; nil — a user macro, a recur inside a form not read, or a binder on the way that takes the name
+(defn cvw-tail [x cx]
+  (let [q (nth cx 0) nb (nth cx 1) sh (nth cx 2) r (nth cx 3) bf (nth cx 4) temps (nth cx 5) ns (nth cx 6) scope (nth cx 7)]
+  (cond
+    (if (rv-usym? x) (= (reader-symbol-name x) r) false) (accumulator-1 (cvw-build bf sh temps))
+    (form-list? x)
+    (let [n (form-count x)
+          h (if (> n 0) (form-nth x 0) nil)
+          nm (if (and (reader-symbol? h) (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core"))
+                      (not (local-head? (reader-symbol-name h) scope)))
+               (reader-symbol-name h) nil)
+          um (if (reader-symbol? h) (or (not (nil? (mx-macro-for-head h ns))) (not (nil? (carried-macro-qname h ns scope)))) false)
+          ;; a binder on the way (let, when-let, if-let …) whose TARGET takes the name: the tail below is not the loop's r
+          bt (if (if (> n 1) (form-vector? (form-nth x 1)) false)
+               (let [bv (form-nth x 1)]
+                 (loop [i 0] (if (< i (form-count bv)) (if (form-mentions? (form-nth bv i) r) true (recur (+ i 2))) false)))
+               false)]
+      (cond
+        um nil
+        (nil? nm) (if (iife-sym-in? x "recur") nil (accumulator-1 x))
+        (= nm "recur") (cvw-recur x q nb sh ns)
+        (sbv-own-recur-head? nm) (accumulator-1 x)
+        (= nm "do") (if (> n 1) (cvw-tail-each x (- n 1) 1 n cx) (accumulator-1 x))
+        (or (= nm "when") (= nm "when-not")) (if (> n 2) (cvw-tail-each x (- n 1) 1 n cx) (accumulator-1 x))
+        (sbv-last-head? nm) (if bt nil (if (> n 2) (cvw-tail-each x (- n 1) 1 n cx) (accumulator-1 x)))
+        (or (= nm "if") (= nm "if-not")) (cvw-tail-each x 2 1 4 cx)
+        (sbv-if-head? nm) (if bt nil (cvw-tail-each x 2 1 4 cx))
+        (= nm "cond") (cvw-tail-each x 2 2 n cx)
+        (= nm "case") (let [t (cvw-tail-each x 3 2 (if (= 0 (bit-and (- n 2) 1)) n (- n 1)) cx)]
+                        (if (or (nil? t) (= 0 (bit-and (- n 2) 1))) t (cvw-tail-each (js-nth t 0) (- n 1) 1 n cx)))
+        :else (if (iife-sym-in? x "recur") nil (accumulator-1 x))))
+    :else (accumulator-1 x))))
+;; the binding at index j of bv is a candidate: a plain name with no hint, bound once, its init a shape
+(defn cvw-cand? [bv j ns]
+  (let [b (form-nth bv j)]
+    (if (if (rv-usym? b) (nil? (reader-symbol-meta b)) false)
+      (if (loop [i 0] (if (< i (form-count bv)) (if (if (= i j) false (form-mentions? (form-nth bv i) (reader-symbol-name b))) false (recur (+ i 2))) true))
+        (not (nil? (cvw-shape (form-nth bv (+ j 1)) ns)))
+        false)
+      false)))
+;; the loop with the binding at j on slots; nil when a recur, a tail or a mention is not read
+(defn cvw-loop-at [form bv j scope ns]
+  (let [r (reader-symbol-name (form-nth bv j))
+        bf (form-nth bv (+ j 1))
+        sh (cvw-shape bf ns)
+        w (js-nth sh 3)
+        nb2 (form-count bv)
+        nf (form-count form)
+        k (mx-next-n)
+        temps (make-vector (loop [i 0 a (reader-accum-new)]
+                             (if (< i w) (recur (+ i 1) (reader-accum-push a (vs.reader-host/sym (str "cvw__" k "_" i) nil))) a)))
+        q (loop [i 0 c 0] (if (< i j) (recur (+ i 2) (+ c 1)) c))
+        nb (loop [i 0 c 0] (if (< i nb2) (recur (+ i 2) (+ c 1)) c))
+        lastr (cvw-tail (form-nth form (- nf 1)) [q nb sh r bf temps ns scope])]
+    (if (nil? lastr)
+      nil
+      (let [nbv (make-vector
+                  (loop [i 0 a (reader-accum-new)]
+                    (if (< i nb2)
+                      (cond
+                        (< i j) (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (form-nth bv (+ i 1))))
+                        (= i j) (recur (+ i 2) (loop [e 0 a2 a]
+                                                 (if (< e w)
+                                                   (recur (+ e 1) (reader-accum-push (reader-accum-push a2 (form-nth temps e)) (cvw-elem bf sh e)))
+                                                   a2)))
+                        :else (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i))
+                                                                (cvw-sub (form-nth bv (+ i 1)) r sh temps scope ns))))
+                      a)))
+            out (make-list (loop [i 2 a (accumulator-2 (form-nth form 0) nbv)]
+                             (if (< i nf)
+                               (recur (+ i 1)
+                                      (reader-accum-push a (cvw-sub (if (= i (- nf 1)) (js-nth lastr 0) (form-nth form i)) r sh temps scope ns)))
+                               a)))
+            left (if (loop [i (+ (+ j w) (+ w 1))] (if (< i (form-count nbv)) (if (form-mentions? (form-nth nbv i) r) true (recur (+ i 2))) false))
+                   true
+                   (loop [i 2] (if (< i (form-count out)) (if (form-mentions? (form-nth out i) r) true (recur (+ i 1))) false)))]
+        (if left nil out)))))
+;; the pass's door (vs-loop, a loop of plain names): nil, or the loop to analyze in form's place — the first binding,
+;; in order, that goes on slots (the loop it answers comes back through here for the next)
+(defn cvw-loop-form [form scope ns]
+  (if (if (sbv-on?) (if (nil? ns) false (java-lowering? ns)) false)
+    (let [bv (form-nth form 1)
+          nb2 (form-count bv)]
+      ;; a loop binding that takes a reader's name (nth first second peek get) shadows it for the body: kept
+      (if (if (< (form-count form) 3) true (loop [i 0] (if (< i nb2) (if (cvw-reader-name? (form-nth bv i)) true (recur (+ i 2))) false)))
+        nil
+        (loop [j 0]
+          (if (< (+ j 1) nb2)
+            (let [t (if (cvw-cand? bv j ns) (cvw-loop-at form bv j scope ns) nil)]
+              (if (nil? t) (recur (+ j 2)) t))
+            nil))))
+    nil))
 (defn vs-deftype [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
   ;; a map-building `T--vs-new`, `->T`, and an extend-type for inline
