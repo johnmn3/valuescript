@@ -8148,7 +8148,7 @@
      ;; past a rest arm's 0x01"va", its <ns> not beginning `vs.`? The builder's corpus is the thirteen vs.* files
      ;; (docs/build.md); MEASURED over the K6 builder stream (2026-12-08): runs 0-12 name only vs.* definitions, runs
      ;; 13-27 (the cohost family) none
-     (wasm/defn- pl_progns {:raw-memory true} [k]
+     (wasm/defn- pl_progns {:raw-memory true} [k stg]
        (wasm/let [p 0 l 0]
          (wasm/when (wasm/zero? k) (wasm/return 0))
          (wasm/set! l (wasm/i32-load k :offset 16))
@@ -8161,8 +8161,11 @@
          ;; links before the cohost family (records.vs cohost-java), minted by eve-mint. MEASURED before (the K6 dev image's
          ;; `:redef` link, seal, 2026-12-08 4:53 AM ET): `RUN-TRIP form 1 host.construct-0` — vs.interop's run read as
          ;; corpus, register-class!'s swap fn bound `assoc` through DIRECT/dispatch-3 to the compiler's -c2-assoc3, whose
-         ;; JS-object arm is the unarmed host.construct-0
-         (wasm/when (wasm/bit-and (wasm/>=u l 11)
+         ;; JS-object arm is the unarmed host.construct-0. Only in a link that is not `program` (stg +4064): a program link
+         ;; (the windowed compile's, the front's among them) compiles vs.interop in front of the program as before. MEASURED
+         ;; with the exception in every link (pair 3fee68f4ac2ae959, 2026-12-08 9:30 AM ET): the front's rebuild stopped at
+         ;; `RUN-TRIP form 9133 throw … ArityException "Wrong number of args (1) passed to a fn"`
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 11) (wasm/zero? (wasm/i32-load stg :offset 4064)))
                       (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x7265746e692e7376"))   ;; "vs.inter"
                         (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 8 :align 1) 28783)   ;; "op"
                           (wasm/= (wasm/i32-load8-u p :offset 10) 47))))   ;; "/"
@@ -8353,7 +8356,7 @@
              ;; record of it, those read before that name too, at PMOD +44 (1; 0 every other record): $link tags their sites
              ;; (L+288, $lk_dsite) and $lk_dres binds their bare core names as a program link does
              (wasm/i32-store mb prun :offset 44)
-             (wasm/when (wasm/bit-and (wasm/zero? prun) (pl_progns name))
+             (wasm/when (wasm/bit-and (wasm/zero? prun) (pl_progns name stg))
                (wasm/set! prun 1)
                (wasm/i32-store mb 1 :offset 44)
                (wasm/set! rq (wasm/i32-load stg :offset 4024))
