@@ -8,24 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of disp-1207/c-first-run 8568cab1a4f (key 9508d0276d9def15), the same commit as linux-x86_64's,
+/* darwin-aarch64: the pack of disp-1207/c-first-run 9629b5d5936 (key 2efc1a05d9a59ab2), the same commit as linux-x86_64's,
  * CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by
- * build.c's cross mode, the 37 modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C,
+ * build.c's cross mode, the 36 modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C,
  * compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed)
  * against the macOS headers and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). Every module.so
  * and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed.
- * johnmn3/valuescript r8-artifacts/engine-native 86ae1d7acca. No .zst: the .gz is two parts, its joined digest re-read
+ * johnmn3/valuescript r8-artifacts/engine-native 0f7244deb4a. No .zst: the .gz is two parts, its joined digest re-read
  * from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "86ae1d7acca5438955003ea703a6043b4b6ca406"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/86ae1d7acca5438955003ea703a6043b4b6ca406"
+#define ENGINE_PREBUILT_PIN_COMMIT "0f7244deb4ab8b0abcb74be2f1532a3fe36e96f1"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0f7244deb4ab8b0abcb74be2f1532a3fe36e96f1"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "c235eeebd0f2c6fb71404d0af03c6e933fd329c5e58712acb0d6052e20fcbe3a"
+#define ENGINE_PREBUILT_GZ_SHA256 "9e1925b5c2c5f7aedc2deb9b5e58b0c42006837a07888bb3eb62473b5848097a"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "418f0f0a1e2cd17c3b353ba8099c71aa8fe523c9b1345338b70ded72a7483f12" /* raw tar 724,500,480 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "9508d0276d9def15"
+#define ENGINE_PREBUILT_SHA256 "406ca688e33eb37ba2e0a37792548374dfb91e71dad42500a643396dbd0e62a3" /* raw tar 714,024,960 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "2efc1a05d9a59ab2"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
