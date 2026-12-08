@@ -79,3 +79,28 @@ and by apply; the same call unwindowed wrote 3179 defns + context. `vs-build.vs`
   the template's native build alone was outside the price. Fixed at the guard (`3b18a1d86ca`): a tool's compile and a
   module's first native build are outside the price, the deadline moved by their wall, as the template's was. A
   helper's compile ran beside the link from 02:26 UTC (a 65 MB native build); the rerun runs alone.
+
+## THE SPEED GATE: K1 INLINE (2026-12-07 10:35 PM – 2026-12-08 3:50 AM ET)
+
+Box: 4 cores, no wasmtime / wat2wasm; vs-aot native, engine built from the tree with host cc (`VS_HOST_CC=1`).
+
+- Run 7's land (VS port, `0a4ffdc3a35`) passed every step through SYMTAB-VERIFY, then `SPEED-GATE: new 1e7a37172cb1e8d1
+  23.69 s · previous 919a8118a56dc79c 19.38 s · ratio 1.22 (tolerance 1.036) -> STOP` (VERIFIED; three rounds agreed).
+- Merged origin/main (`730a7b73611`: its pair 358502397c1a0ff0 carries the finished ESC analyzer, speed 1.01 PASS) and
+  disp-1207/c-first-run (`bb04e3bcbe3`). Probe pair 0194eab351deda84 against 358502397c1a0ff0, both whole-builder
+  templates, the gate's probe and input: 21.74 s vs 19.24 s, ratio 1.13 (VERIFIED) — the slowdown is K-1's own.
+- Callgrind over a 2 MB slice: the probe's own `hex` costs 911,793,170 Ir in both; `U_916` (ks_load32) 733,750,650 vs
+  58,583,466, called 8,875,247 times from one kernel row (`U_1030`) that main's pair reads inline. The generated C:
+  main's row tests the `KS_ON_G` global and loads plainly; K-1's calls the shim on every access.
+- Cause: transpile.vs's K1 INLINE (2026-10-29: in a module that defines KS_ON_G a lowered access reads the flag
+  inline) was never carried into encode.vs, the WAT-free census's encoder. The K1-INLINE-less kernel ebe0484bc334187e
+  was 325,471 B against main's 405,728 B. Fixed in `b9652ab0230`: the load / store arms emit transpile's block, temps
+  `__ksp` / `__ksp<k>` / `__ksv<k>` declared after the locals in its registration order. Kernel 480ad4dcd2efab17,
+  405,886 B, valid (VERIFIED). Wabt parity: NOT RUN (no wat2wasm here) — the byte check of these bodies is the box's.
+- Probe pair 4c3a68352a636fcf (`2b0fb9adec0` records) against 358502397c1a0ff0: new 18.58 / 17.30 / 17.96 s, previous
+  17.70 / 17.61 / 18.44 s — fastest 17.30 vs 17.61, ratio 0.98, PASS by the gate's rule (VERIFIED). Its link:
+  `ARM-CHECK: sites=27018 names=59 arms=561 unserved=9 -> CLEAN`, `UNRESOLVED-CALLEES: sites=1110 names=45
+  allowed=1110 stale=0 -> CLEAN` (VERIFIED).
+- `vs build --land` here REFUSES: `kernel parity NOT RUN for program_runtime (no wat2wasm on this box)` — the merge
+  re-encoded seven program_runtime bodies (f1184 leaf_of_buf leaf_seal mfn_call mfn_calln mfn_door pconcat_tab,
+  `80861ce9eff`) that no wabt has checked. The landing runs on a box with wabt 1.0.39.
