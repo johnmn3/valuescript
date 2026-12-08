@@ -28598,6 +28598,18 @@
            ;; value def, spelled bare as the analyzer keeps it, where pl:init stored the qualified record name
            ;; (e.g. `-ACCB-TK`). The hit is cached under the bare name — one registry row per
            ;; distinct bare read, not per def (an alias per def overflowed the table, see leg:def.set).
+           ;; A CORE NAME NEVER TAKES THE TAIL (2026-12-08): a name of the core-name roster ($iscv, header cell 508: the
+           ;; analyzer's core-var? set) is spelled bare only by the analyzer's core arm, so its value read is the core's
+           ;; fn value ($fnval, the caller's next step), never another namespace's def of the same name, and it is never
+           ;; cached under the bare name. MEASURED before (probe pair a3acd7b36129c1e8, vs.base.net.tree): a program that
+           ;; required vs.thread read `(filterv future-done? …)` as vs.thread/future-done? (eve.thread's) and threw "No
+           ;; implementation of method: :-entry of protocol: #'eve.thread.future/IFuture found for class:
+           ;; java.util.concurrent.FutureTask"; every vs.*/clojure.* library def of a roster name (vs.obj/get, vs.sorted/
+           ;; subseq, vs.numeric/bigint, …) answered so. A pair member's own value def read bare (`-ACCB-TK`) is no roster
+           ;; name and keeps the tail; no corpus file defs a value under a roster name. A table without the roster reads
+           ;; as before ($iscv traps on a 0 cell). test/vs/core_name_value_test.vs
+           (wasm/when (wasm/i32-load 508)
+             (wasm/when (iscv name) (wasm/return 0)))
            (wasm/set! v (vars/vr-get-tail name))
            (wasm/when v (wasm/drop (vars/vr-set name v)) (wasm/return v)))
          0))
