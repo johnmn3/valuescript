@@ -643,6 +643,12 @@
                     (art-has-ns? ctx ns) acc
                     (eve-stream-has-ns? ctx ns) acc
                     (and (= dl "clj") (core-serves-ns? ctx ns)) acc
+                    ;; a namespace the core serves is never read from Clojure's distribution (clojure-dist-roots, the
+                    ;; roots' last), whatever the requirer's dialect. MEASURED before (K6, the front rebuilt from this
+                    ;; tree, 2026-12-08): src/vs/main's `clojure.string` resolved to the distribution's string.clj, under
+                    ;; vendor/cohost/, so served-stream-reached? served the front's compile from eve's whole stream — a
+                    ;; 49 MB front whose start tripped form 9133 (ArityException)
+                    (and (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx)) (core-serves-ns? ctx ns)) acc
                     (contains? seen p) acc
                     :else (let [[seen out] (chain-step ctx p [(conj seen p) out])]
                             [seen (conj out p)])))))
