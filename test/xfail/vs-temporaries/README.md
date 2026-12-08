@@ -8,10 +8,7 @@ no runtime count, no ledger tier for frame positions.
 - `lu_frees_test.vs` — C3/C4/C5 at the language level: kept bytes per iteration of a let-bound literal, a map literal,
   a fresh fn's result and a recur supersession, each ≤ 64 B; a conj chain past 1,088 reads back whole; a dropped
   literal's element survives. Red on the committed builder: §1's 2,241 / 8,001 / 10,816 B and cc2's use-after-free.
-- `lazy_seq_in_loop_unit_test.vs` — a lazy seq over a vector made inside a unit is reclaimed at the unit's end
-  (§9 M16). Red on main's builder: 1,000 runs of `(first (keep f [1 2]))`, each in a
-  unit, leave +2,017 blocks of 576 B (the control, an empty unit, +17); vs.host's await shape the same. vs.host no
-  longer makes that shape (its loops test counts and scan by reduce, f2623b1cb); this pin is the kernel's.
+- `lazy_seq_in_loop_unit_test.vs` — MOVED to `test/vs/` on 2026-12-08: green on the pair `919a8118a56dc79c` (`VS-TEST: files=1 pass=1`; atom.broker BUGS.md B-2). It pinned (§9 M16) that a lazy seq over a vector made inside a unit is reclaimed at the unit's end; red then: 1,000 runs of `(first (keep f [1 2]))`, each in a unit, left +2,017 blocks of 576 B (the control +17).
 - **C1** runs on eve's tree, outside ``vs test``: <eve-on-vs>/run.sh /tmp/evs l4c1``— l4's write (eve.map-core
   through eve.slab-io, the walk, the free) 100,000 times with a``vs.memstat`` snapshot every 10,000. PASS when the run
   completes and live VS-slab bytes at 50,000 and at 100,000 differ by less than 1 MB (``L4C1 C1 PASS|FAIL` is its last

@@ -1,5 +1,6 @@
 # PIN — written by cohost's tools/vendor.py: the upstream commit this vendored tree was last synced to,
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
+# apps/network-atoms/src/eve/net/{atom,blobs,gateway,route,snapshot,wire}.cljc: synced to eve 84d20dbf (the v2 wire: XXH3-128 addresses, SHA-256 seals; 2026-12-08)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
 commit 37213957073ff5ed79b3063ca8cee8b941f9eefb
@@ -49,21 +50,22 @@ ca493576794b9c0101b9b640dda4efddbc985401 apps/aegis/src/eve/aegis/h2c.cljc
 480c08e9205b80b16a3c1d942528d12e0bbe7729 apps/aegis/src/eve/aegis/regions.cljc
 c6259de5ec5b5d44a58ab5244e961d0cc1e09845 apps/aegis/src/eve/aegis/rsabssa.cljc
 4b199a54d0f36ddd29a501c0ef172c4cc7abc862 apps/aegis/src/eve/aegis/session.cljc
-0fe8da5e061c261f6ac63dabe91ea0343c9ff99b apps/network-atoms/src/eve/net/atom.cljc
-24168d0150b4ad37b4596b92bc40f4087324d0a9 apps/network-atoms/src/eve/net/blobs.cljc
+7896b19bcbc0726006932720e3c0106c9dabce4e apps/network-atoms/src/eve/net/atom.cljc
+2e5b76c9699d6509bf73c7d713731ced70c0d40e apps/network-atoms/src/eve/net/blobs.cljc
 353fbc437bcbb1dc9942b2950f922e7006f0ce8e apps/network-atoms/src/eve/net/broker.cljc
 67c84a042113120787afe051f11cfd5deae01a8f apps/network-atoms/src/eve/net/broker_disk.cljc
 95b0af9dfea65a36a716a09daea3239f3672ca55 apps/network-atoms/src/eve/net/codec.cljc
 6dafd21f70a6e37f5e71dd41d61ca93d795dbfaa apps/network-atoms/src/eve/net/crypto.cljc
-a64a87afff6cbd7675cc34f0e6f268714241dd78 apps/network-atoms/src/eve/net/gateway.cljc
+cfc8ebeacbbf0b16224cc22a2b05eaacae1e032f apps/network-atoms/src/eve/net/gateway.cljc
 8f201a653229d883fff2837d905f067fa5a235e6 apps/network-atoms/src/eve/net/graft.cljc
 e0b904dc9cabb336078a1cc7ebcec33e968bc50f apps/network-atoms/src/eve/net/pages.cljc
 2c4dd8fef95793195d10d7fe92251df564d3c09a apps/network-atoms/src/eve/net/platform.cljc
 9b460d6eb54ad422b5f2b23487bc123a3e9d60fb apps/network-atoms/src/eve/net/presign.cljc
+633996486f43b336d3eb1d0843ba99af23ad30a3 apps/network-atoms/src/eve/net/route.cljc
 150d91129c4ccf0583d966430cfb6593b96fd594 apps/network-atoms/src/eve/net/run.cljc
-b45f51f991bb6253f542a5186cec2dfe23438a30 apps/network-atoms/src/eve/net/snapshot.cljc
+d7038bdc7d91bd1d2ad9e33b264c99eb1e4773fb apps/network-atoms/src/eve/net/snapshot.cljc
 ca70f13fbc0a51f18b85a7f84de9f651d1849e19 apps/network-atoms/src/eve/net/store.cljc
-ac0bf65fb6d7858b1efa8580e267637a34a150de apps/network-atoms/src/eve/net/wire.cljc
+808f13fddebd54bfc414d239a2c249296e9f8eb1 apps/network-atoms/src/eve/net/wire.cljc
 f7b4f90c108fb5a79bc3dd3269f9631d207ea025 hosts.edn
 a0175ec1180e50ca7b6b2de4b8f6780d92e43d0a src/eve/alpha.cljc
 7ce6b104a0013b5be41bef5dff86fa4a92ef4484 src/eve/alpha/col.cljc

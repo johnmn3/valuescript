@@ -41,52 +41,57 @@
 ;;
 ;; c-speed U2.1 (2026-11-07): 10 STALE lines off (vs.core/host-chunk vs.core/host-chunk-cons vs.core/host-chunk-first vs.core/host-chunk-rest vs.core/host-chunked-seq? vs.core/host-doall vs.core/host-seq? vs.core/seq-from-iterable vs.core/vec-slice-arm vs.core/vector-peek-arm): their only call sites were in VSv1's families U6 deleted from core.vs; the U2.1 link read them STALE (0 UNRESOLVED).
 ;; C1 (2026-11-09): vs.core/host-lazy-seq off — its one call site, vs-lazy-seq (core.vs), is the native carrier lazy-seq* now and the declare is deleted, so a builder carrying C1 binds no site to it (the line would read STALE there). Read against the pre-C1 builder this file is one name short (LANDING COUPLING above).
-vs.analyzer/host-map-has                     # HOST
-vs.analyzer/map-set                          # HOST
-vs.analyzer/obj-keys                         # HOST
-vs.core/am-assoc-arm                         # HOST
-vs.core/am-dissoc-arm                        # HOST
-vs.core/am-seq-arm                           # HOST
-vs.core/assoc-fallback                       # HOST
-vs.core/assoc-slab-arm                       # HOST
-vs.core/clj-to-js                            # HOST
+;; G6 L1 (2026-12-08 ET): each HOST row's reach, read from the records' call graph (records/*/*/deps, 10,208 records;
+;; reverse closure of the name). DEAD: no caller chain reaches it from any record, and no emitter or alias table names the
+;; chain's head — its row goes with its wrapper's deletion (a records landing: deleting a defn removes its record).
+;; REACHED: a chain reaches it; the arm it sits in must be ported or proven unselectable. NOT PROVEN DEAD: no record
+;; reaches it, but a table names its head by text.
+vs.analyzer/host-map-has                     # HOST  DEAD: its callers purity-cache-name / purity-meta-verdict have no caller in records/
+vs.analyzer/map-set                          # HOST  DEAD: its callers purity-cache-name / purity-meta-verdict have no caller in records/
+vs.analyzer/obj-keys                         # HOST  REACHED at compile time: vs-bind-map-entries <- vs-bind-validate, vs-synthesize-wasm-bindings (76 defs in its reverse closure)
+vs.core/am-assoc-arm                         # HOST  REACHED: -c2-assoc3, a roster member (bake.vs c2-alias-members "assoc"), and its 8 callers (vs-update, assoc-in-at, …)
+vs.core/am-dissoc-arm                        # HOST  DEAD: its caller array-map-dissoc-rest has no caller in records/
+vs.core/am-seq-arm                           # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/assoc-fallback                       # HOST  REACHED: -c2-assoc3, a roster member, and its 8 callers
+vs.core/assoc-slab-arm                       # HOST  REACHED AT RUN TIME: test/xfail/post-assoc-arm/swap_assoc_variadic_test.vs (L18-M6) traps `RUN-TRIP form 1 vs.core/assoc-slab-arm` through -c2-assoc3
+vs.core/clj-to-js                            # HOST  DEAD: its one caller vs.core/vs-clj-to-js has no caller in records/ and no emitter or alias table names it
 vs.core/conj-slab-arm                        # INTRINSIC
-vs.core/cons-cell                            # HOST
-vs.core/cons-rest                            # HOST
-vs.core/def-type-array                       # HOST
-vs.core/def-type-nth                         # HOST
-vs.core/deftype-array-count                  # HOST
-vs.core/host-defprotocol                     # HOST
-vs.core/host-deftype-get-field               # HOST
-vs.core/host-extend-type                     # HOST
-vs.core/host-instance                        # HOST
-vs.core/host-lazy-realize                    # HOST
-vs.core/host-slab-struct?                    # HOST
-vs.core/is-empty                             # HOST
-vs.core/js-array-seq-arm                     # HOST
-vs.core/js-to-clj                            # HOST
-vs.core/lookup-shape                         # HOST
-vs.core/lookup-shape-by-signature            # HOST
-vs.core/lookup-type-by-name                  # HOST
-vs.core/register-shape                       # HOST
-vs.core/satisfies                            # HOST
-vs.core/seq-chain                            # HOST
-vs.core/shape-registry-from-data             # HOST
-vs.core/shape-registry-to-map                # HOST
-vs.core/slab-struct-alloc                    # HOST
-vs.core/slab-struct-get                      # HOST
-vs.core/slab-struct-keys                     # HOST
-vs.core/slab-struct-literal                  # HOST
-vs.core/slab-struct-set                      # HOST
-vs.core/slab-struct-shape-id                 # HOST
+vs.core/cons-cell                            # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/cons-rest                            # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/def-type-array                       # HOST  DEAD: its one caller vs.core/vs-def-type-array has no caller in records/ and no emitter or alias table names it
+vs.core/def-type-nth                         # HOST  DEAD: its one caller vs.core/vs-def-type-nth has no caller in records/ and no emitter or alias table names it
+vs.core/deftype-array-count                  # HOST  DEAD: its one caller vs.core/vs-def-type-array-count has no caller in records/ and no emitter or alias table names it
+vs.core/host-defprotocol                     # HOST  NOT PROVEN DEAD: its caller vs-defprotocol has no caller in records/, but the link's alias table names vs.core/vs-defprotocol for `defprotocol` (boot.vs lk_textcomp)
+vs.core/host-deftype-get-field               # HOST  DEAD: its one caller vs.core/vs-deftype-get-field has no caller in records/ and no emitter or alias table names it
+vs.core/host-extend-type                     # HOST  DEAD: its one caller vs.core/vs-extend-type has no caller in records/ and no emitter or alias table names it
+vs.core/host-instance                        # HOST  DEAD: its one caller vs.core/vs-instance? has no caller in records/ and no emitter or alias table names it
+vs.core/host-lazy-realize                    # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/host-slab-struct?                    # HOST  DEAD: its one caller vs.core/vs-is-slab-struct has no caller in records/ and no emitter or alias table names it
+vs.core/is-empty                             # HOST  DEAD: its one caller vs.core/vs-empty? has no caller in records/ and no emitter or alias table names it
+vs.core/js-array-seq-arm                     # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/js-to-clj                            # HOST  DEAD: its one caller vs.core/vs-js-to-clj has no caller in records/ and no emitter or alias table names it
+vs.core/lookup-shape                         # HOST  DEAD: its one caller vs.core/vs-lookup-shape has no caller in records/ and no emitter or alias table names it
+vs.core/lookup-shape-by-signature            # HOST  DEAD: its one caller vs.core/vs-lookup-shape-by-signature has no caller in records/ and no emitter or alias table names it
+vs.core/lookup-type-by-name                  # HOST  DEAD: its one caller vs.core/vs-lookup-type-by-name has no caller in records/ and no emitter or alias table names it
+vs.core/register-shape                       # HOST  DEAD: its one caller vs.core/vs-register-shape has no caller in records/ and no emitter or alias table names it
+vs.core/satisfies                            # HOST  DEAD: its one caller vs.core/vs-satisfies? has no caller in records/ and no emitter or alias table names it
+vs.core/seq-chain                            # HOST  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+vs.core/shape-registry-from-data             # HOST  DEAD: its one caller vs.core/vs-shape-registry-from-data has no caller in records/ and no emitter or alias table names it
+vs.core/shape-registry-to-map                # HOST  DEAD: its one caller vs.core/vs-shape-registry-to-map has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-alloc                    # HOST  DEAD: its one caller vs.core/vs-slab-struct-alloc has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-get                      # HOST  DEAD: its one caller vs.core/vs-slab-struct-get has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-keys                     # HOST  DEAD: its one caller vs.core/vs-slab-struct-keys has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-literal                  # HOST  DEAD: its one caller vs.core/vs-slab-struct-literal has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-set                      # HOST  DEAD: its one caller vs.core/vs-slab-struct-set has no caller in records/ and no emitter or alias table names it
+vs.core/slab-struct-shape-id                 # HOST  DEAD: its one caller vs.core/vs-slab-struct-shape-id has no caller in records/ and no emitter or alias table names it
 vs.core/vector-get-arm                       # INTRINSIC
 vs.jit-wasm/emit-gap                         # GAP
 ;; (A)(ii), 2026-10-31 (U2.3's bake re-based off vs1, composed on claude/mm-act0-a; ruled 16:03 ET, signal 19055db7b): five
 ;; names truly undefined with REACHED callers — dead JS-era branches inside live fns, which trap today. Each is a G3 defect
 ;; to fix at its caller (a native .vs body, or the branch deleted); the reached callers are from
 ;; docs/port-gap-closure/coordination/data/model-migration/a-link-probe-ii/callers-reach.txt.
-js/Array.from                                # HOST  G3 defect: caller vs.core/vs-seq
-js/Array.of                                  # HOST  G3 defect: callers vs.core/partition-take, -c2-vector2, vs-doall, two closures
-set-property                                 # HOST  G3 defect: caller vs.core/coll-tag
-vs.core/__vs-eveHashMapRawArr                # HOST  G3 defect: callers vs.core/vs-hash-map, -c2-hash-map4
-vs.reader-host/symMeta                       # HOST  G3 defect: callers vs.macros/readFusionFlags, purity-sym-meta
+js/Array.from                                # HOST  G3 defect: caller vs.core/vs-seq  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+js/Array.of                                  # HOST  G3 defect: callers vs.core/partition-take, -c2-vector2, vs-doall, two closures  REACHED: named by vs-seq / vs-cons / vs-first / vs-count / vs-rest / vs-next / -c2-vector*, which 534+ prog-- rows reach in the records' deps; the arm is a VSv1 representation's (a non-LZSQ/CONS lazy tag, a JS array or string) — whether a wasm value can select it is the open question
+set-property                                 # HOST  G3 defect: caller vs.core/coll-tag  no record in records/ names it in its deps (2026-12-08); the site the gate binds is coll-tag's `(set! (.-_type a) t)`
+vs.core/__vs-eveHashMapRawArr                # HOST  G3 defect: callers vs.core/vs-hash-map, -c2-hash-map4  NOT PROVEN DEAD: vs-hash-map has no caller in records/; -c2-hash-map4 has none either but is a roster member (bake.vs c2-alias-members "hash-map")
+vs.reader-host/symMeta                       # HOST  G3 defect: callers vs.macros/readFusionFlags, purity-sym-meta  REACHED at compile time: vs.macros/purity-infer <- readFusionFlags / purity-sym-meta

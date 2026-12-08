@@ -424,7 +424,7 @@ with `src/repl/test/{lazy,print,output}_test.vs` as the pins.
 Two more consumers matter. The `vs.host` bridge refuses lazy seqs in its read and await loops by a measured rule:
 _"No lazy seq inside the read and await loops: a seq over a vector made inside a loop's iteration (`seq`, `keep`)
 outlives the request's unit — two 576-byte blocks an await, MEASURED on the Durable Object host 2026-10-26"_
-(`src/vs/host.vs:97-99`), pinned by `test/xfail/vs-temporaries/lazy_seq_in_loop_unit_test.vs`; that pin is the view's
+(`src/vs/host.vs:97-99`), pinned by `test/vs/lazy_seq_in_loop_unit_test.vs` (green since 2026-12-08, moved from `test/xfail/vs-temporaries/`); that pin is the view's
 memory bar in §7. And a second lazy HOF library, `src/vs/cljs/seq.vs` (`map`, `filter`, `remove`, `keep`, `concat`,
 `mapcat`, `map-indexed`, `take-while`, `drop-while` as one-carrier-per-element `lazy-seq` bodies), is what the
 analyzer gives ClojureScript namespaces; its named consumer is test.check's rose trees: _"eager, building one ran the

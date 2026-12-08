@@ -16,6 +16,10 @@ analytics/*@browser-page               # FAMILY  an Analytics Engine binding's w
 analytics/*@native                     # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
 analytics/*@node                       # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
 analytics/*@wasmtime                   # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+d1/*@browser-page                      # FAMILY  a D1 database binding (vs.cf.d1; wasi.mjs bindingOps d1): a Cloudflare binding; no other host has the platform object it calls — SQLite elsewhere is the sql family
+d1/*@native                            # FAMILY  a D1 database binding (vs.cf.d1; wasi.mjs bindingOps d1): a Cloudflare binding; no other host has the platform object it calls — SQLite elsewhere is the sql family
+d1/*@node                              # FAMILY  a D1 database binding (vs.cf.d1; wasi.mjs bindingOps d1): a Cloudflare binding; no other host has the platform object it calls — SQLite elsewhere is the sql family
+d1/*@wasmtime                          # FAMILY  a D1 database binding (vs.cf.d1; wasi.mjs bindingOps d1): a Cloudflare binding; no other host has the platform object it calls — SQLite elsewhere is the sql family
 binding/*@browser-page                 # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
 binding/*@native                       # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
 binding/*@node                         # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ua-case-arm
+source src/vs/analyzer.vs
+span sha256:ec8a2ea4a64a8a3226138691fec0dd0eaa320e57ff85d190050b4f811c28cd31 131
+module fn fn.wasm sha256:e056ebcf0403f94483f0d773cc36f77fc0253629def535d037c6b679179c1cee 535 kind=1
+leaf fn 0 "do"
+leaf fn 1 "vs.analyzer/reader-symbol"
+leaf fn 2 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.analyzer/make-list"
+leaf fn 4 "vs.analyzer/ua-block"
+layout none
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

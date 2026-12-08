@@ -33,6 +33,21 @@ static char MODULE[PATH_MAX], MODDIR[PATH_MAX], RESDIR[PATH_MAX + 16], BINDIR[PA
  * upgraded wasmtime compiles a new one; built once under an flock; any failure keeps the cached path.
  * VS_CC_WASM_PRECOMPILED=0 opts out. */
 static char CWASM[PATH_MAX + 96];
+/* macOS: NO NATIVE UNWIND TABLES IN THE PRECOMPILED MODULE. wasmtime hands macOS's libunwind one entry per function
+ * (__register_frame) and takes each back when the module is dropped (__deregister_frame), and libunwind searches its
+ * whole list for each one: quadratic in the module's functions. MEASURED 2026-12-07 (M5, wasmtime 45.0.1,
+ * `cc-wasm-boot --version`): clang's output at 0.03 s, the process exit at 5.2 s, every sample of the main thread in
+ * CodeMemory::drop -> __deregister_frame. A module of N one-line functions that returns from _start: N=40,000 0.23 s,
+ * N=80,000 0.82 s; compiled with -C native-unwind-info=n, 0.00 s both. A run that ends in proc_exit skips the drop
+ * (wasmtime exits the process), so only a clang that returns 0 from main paid it: every successful compile. Traps
+ * and backtraces do not read these tables (frame pointers; Mach exception ports). The name carries ".nu", so a
+ * module precompiled with the tables is not reused; it is removed once this one is built. Linux's libgcc takes the
+ * whole table in one call (0.037 s there) and keeps its module as it was. */
+#ifdef __APPLE__
+  #define CWASM_TAG ".nu"
+#else
+  #define CWASM_TAG ""
+#endif
 static const char *which(const char *b, char *out, size_t cap) {
   if (strchr(b, '/')) { snprintf(out, cap, "%s", b); return access(out, X_OK) == 0 ? out : 0; }
   const char *path = getenv("PATH");
@@ -58,7 +73,7 @@ static void cwasm_init(void) {
     size_t L = strlen(base);
     if (L > 5 && !strcmp(base + L - 5, ".wasm")) base[L - 5] = 0;
     /* keyed by the wasmtime binary and by the module file itself (a module replaced in place never reuses the old code) */
-    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
+    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.%llx-%llx" CWASM_TAG ".cwasm", base, (unsigned long long) st.st_ino,
              (unsigned long long) st.st_size, (unsigned long long) st.st_mtime, (unsigned long long) ms.st_size,
              (unsigned long long) ms.st_mtime);
   }
@@ -68,9 +83,23 @@ static void cwasm_init(void) {
   if (fd >= 0) flock(fd, LOCK_EX);
   if (access(CWASM, R_OK) != 0) {
     snprintf(tmp, sizeof tmp, "%s.part%ld", CWASM, (long) getpid());
+#ifdef __APPLE__
+    char *a[] = {(char *) wasmtime_bin(), "compile", "-W", "max-wasm-stack=8388608", "-C", "native-unwind-info=n", MODULE, "-o", tmp, 0};
+#else
     char *a[] = {(char *) wasmtime_bin(), "compile", "-W", "max-wasm-stack=8388608", MODULE, "-o", tmp, 0};
+#endif
     fprintf(stderr, "cc-wasm-boot: precompiling the module for this wasmtime (once)\n");
     if (!spawn_quiet(a) || rename(tmp, CWASM) != 0) { unlink(tmp); fprintf(stderr, "cc-wasm-boot: precompile failed; using wasmtime's cache\n"); }
+#ifdef __APPLE__
+    else { /* the module precompiled with unwind tables, and its lock: the same name without the tag */
+      char old[PATH_MAX + 128];
+      size_t L = strlen(CWASM), T = strlen(CWASM_TAG ".cwasm");
+      snprintf(old, sizeof old, "%.*s.cwasm", (int) (L - T), CWASM);
+      unlink(old);
+      snprintf(old, sizeof old, "%.*s.cwasm.lock", (int) (L - T), CWASM);
+      unlink(old);
+    }
+#endif
   }
   if (fd >= 0) { flock(fd, LOCK_UN); close(fd); }
   if (access(CWASM, R_OK) != 0) CWASM[0] = 0;
