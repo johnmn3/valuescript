@@ -594,6 +594,43 @@
     (when (nil? r) (refuse! (str "K1: the module binds no " sym)))
     (b! st 0x10) (uleb! st (cu/form-nth r 0))))
 
+(defn- ks-load-call!
+  "a lowered load's shim call over the address on the stack (transpile.vs ks-load-call): the narrow and signed shapes
+   extend the i32 shim's answer"
+  [st op h]
+  (cond (= op 0x28) (ks-call! st 'ks_load32)
+        (= op 0x2d) (ks-call! st 'ks_load8)
+        (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
+        (= op 0x2f) (ks-call! st 'ks_load16)
+        (= op 0x2e) (do (ks-call! st 'ks_load16) (b! st 0xc1))
+        (= op 0x29) (ks-call! st 'ks_load64)
+        (= op 0x2b) (ks-call! st 'ks_load_f64)
+        (= op 0x2a) (ks-call! st 'ks_load_f32)
+        (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
+        :else (refuse! (str "K1: load " h))))
+
+(defn- ks-store-call!
+  "a lowered store's shim call over the address and value on the stack (transpile.vs ks-store-call)"
+  [st op h]
+  (cond (= op 0x36) (ks-call! st 'ks_store32)
+        (= op 0x3a) (ks-call! st 'ks_store8)
+        (= op 0x3b) (ks-call! st 'ks_store16)
+        (= op 0x37) (ks-call! st 'ks_store64)
+        (= op 0x3e) (do (b! st 0xa7) (ks-call! st 'ks_store32))   ;; transpile.vs $ks_store64:32: the i32 shim over the wrapped value
+        (= op 0x39) (ks-call! st 'ks_store_f64)
+        (= op 0x38) (ks-call! st 'ks_store_f32)
+        :else (refuse! (str "K1: store " h))))
+
+;; K1 INLINE (transpile.vs emit :mem-load / :mem-store, 2026-10-29): in a module that defines KS_ON_G (the kernel) a
+;; lowered access reads the flag inline — off, the plain access over the folded address; on, the shim. MEASURED without
+;; it (2026-12-08, the K-1 probe pair 0194eab351deda84 against 358502397c1a0ff0, speed probe under callgrind): every
+;; kernel access called its shim — ks_load32 alone 8.9M calls from one row — and THE SPEED GATE read 1.13-1.22.
+;; ki: nil, or (the stores' ordinal cell, their temporaries' names in registration order)
+(defn- st-ki [st] (cu/form-nth-or st 10 nil))
+
+(defn- ks-on! "global.get KS_ON_G" [st]
+  (let [r (mx-row st 0 'KS_ON_G "global")] (b! st 0x23) (uleb! st (cu/form-nth r 0))))
+
 (defn- ks-ptr!
   "a K1 shim's address: the pointer, the :offset folded in with i32.add (transpile.vs ks-ptr-str)"
   [st form n labels]
@@ -636,19 +673,22 @@
                 (b! st 0x0b)
                 t)))
         (and (> (load-opcode h) 0) (st-ks? st))    ;; K1: transpile.vs ks-load-shim, op for op
-        (let [op (load-opcode h)]
-          (ks-ptr! st form 1 labels)
-          (cond (= op 0x28) (ks-call! st 'ks_load32)
-                (= op 0x2d) (ks-call! st 'ks_load8)
-                (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
-                (= op 0x2f) (ks-call! st 'ks_load16)
-                (= op 0x2e) (do (ks-call! st 'ks_load16) (b! st 0xc1))
-                (= op 0x29) (ks-call! st 'ks_load64)
-                (= op 0x2b) (ks-call! st 'ks_load_f64)
-                (= op 0x2a) (ks-call! st 'ks_load_f32)
-                (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
-                :else (refuse! (str "K1: load " h)))
-          (mem-type op))
+        (let [op (load-opcode h) t (mem-type op)]
+          (if (nil? (st-ki st))
+            (do (ks-ptr! st form 1 labels) (ks-load-call! st op h))
+            ;; K1 INLINE: block (result t) · local.set $__ksp <address> · global.get KS_ON_G · if (result t) the
+            ;; shim over $__ksp else the plain load over $__ksp (its alignment, offset 0: folded) · end · end
+            (let [ti (local-index st "__ksp") ls (cu/form-conj labels nil)]
+              (b! st 0x02) (b! st (bt-byte t))
+              (ks-ptr! st form 1 ls)
+              (b! st 0x21) (uleb! st ti)
+              (ks-on! st)
+              (b! st 0x04) (b! st (bt-byte t))
+              (b! st 0x20) (uleb! st ti) (ks-load-call! st op h)
+              (b! st 0x05)
+              (b! st 0x20) (uleb! st ti) (b! st op) (uleb! st (mem-align-of form 1 op)) (uleb! st 0)
+              (b! st 0x0b) (b! st 0x0b)))
+          t)
         (> (load-opcode h) 0)
         (let [op (load-opcode h)]
           (enc! st (cu/form-nth form 1) :i32 labels)
@@ -755,17 +795,28 @@
           (loop [i (- n 1)] (when (>= i 0) (b! st 0x21) (uleb! st (local-index st (cu/form-nth xs i))) (recur (dec i))))
           nil)
         (and (> (store-opcode h) 0) (st-ks? st))   ;; K1: transpile.vs ks-store-shim
-        (let [op (store-opcode h)]
-          (ks-ptr! st form 2 labels)
-          (enc! st (cu/form-nth form 2) (mem-type op) labels)
-          (cond (= op 0x36) (ks-call! st 'ks_store32)
-                (= op 0x3a) (ks-call! st 'ks_store8)
-                (= op 0x3b) (ks-call! st 'ks_store16)
-                (= op 0x37) (ks-call! st 'ks_store64)
-                (= op 0x3e) (do (b! st 0xa7) (ks-call! st 'ks_store32))   ;; transpile.vs $ks_store64:32: the i32 shim over the wrapped value
-                (= op 0x39) (ks-call! st 'ks_store_f64)
-                (= op 0x38) (ks-call! st 'ks_store_f32)
-                :else (refuse! (str "K1: store " h)))
+        (let [op (store-opcode h) ki (st-ki st)]
+          (if (nil? ki)
+            (do (ks-ptr! st form 2 labels)
+                (enc! st (cu/form-nth form 2) (mem-type op) labels)
+                (ks-store-call! st op h))
+            ;; K1 INLINE: this store's own $__ksp<k> / $__ksv<k> (the k-th it registered, before its operands', as
+            ;; transpile.vs emit :mem-store does) · block · set both · global.get KS_ON_G · if the shim else the plain
+            ;; store (its alignment, offset 0: folded) · end · end
+            (let [oc (cu/form-nth ki 0) j (deref oc) pr (nth (cu/form-nth ki 1) j)
+                  tp (local-index st (nth pr 0)) tv (local-index st (nth pr 1)) ls (cu/form-conj labels nil)]
+              (reset! oc (inc j))
+              (b! st 0x02) (b! st 0x40)
+              (ks-ptr! st form 2 ls)
+              (b! st 0x21) (uleb! st tp)
+              (enc! st (cu/form-nth form 2) (mem-type op) ls)
+              (b! st 0x21) (uleb! st tv)
+              (ks-on! st)
+              (b! st 0x04) (b! st 0x40)
+              (b! st 0x20) (uleb! st tp) (b! st 0x20) (uleb! st tv) (ks-store-call! st op h)
+              (b! st 0x05)
+              (b! st 0x20) (uleb! st tp) (b! st 0x20) (uleb! st tv) (b! st op) (uleb! st (mem-align-of form 2 op)) (uleb! st 0)
+              (b! st 0x0b) (b! st 0x0b)))
           nil)
         (> (store-opcode h) 0)
         (let [op (store-opcode h)]
@@ -1245,6 +1296,29 @@
           (when (and (or (not last?) (nil? ret)) (not (void? st f h))) (b! st 0x1a))
           (recur (inc i)))))))
 
+(defn- ks-on-g? "K1 INLINE: the module context defines KS_ON_G (transpile.vs ks-inline-module?)" [mx]
+  (let [gs (cu/form-nth mx 0) n (cu/form-count gs)]
+    (loop [i 0] (cond (>= i n) false (= (cu/form-nth (cu/form-nth gs i) 0) 'KS_ON_G) true :else (recur (inc i))))))
+
+(defn- ks-walk!
+  "K1 INLINE's temporaries in transpile.vs's registration order (emit :mem-load / :mem-store, the body pre-order): a
+   lowered load registers `__ksp` once; a lowered store `__ksp<k>` and `__ksv<k>`, k the count registered so far,
+   before its operands'. a: a cell holding [rows ((name type) …) · stores ((p v) …) · __ksp registered?], this call's
+   own (one defn, one thread)"
+  [form a]
+  (when (cu/dsl-form? form)
+    (let [n (cu/form-count form) h (cu/form-nth-or form 0 nil) lo (load-opcode h) so (store-opcode h) s (deref a)]
+      (cond
+        (and (> lo 0) (not (nth s 2)))
+        (reset! a [(conj (nth s 0) ["__ksp" :i32]) (nth s 1) true])
+        (> so 0)
+        (let [k (count (nth s 0)) p (str "__ksp" k) v (str "__ksv" k)]
+          (reset! a [(conj (conj (nth s 0) [p :i32]) [v (mem-type so)]) (conj (nth s 1) [p v]) (nth s 2)])))
+      (when (head? form 'wasm/let)                       ;; a let's inits, in its declarations, before its body
+        (let [dv (cu/form-nth form 1) nd (cu/form-count dv)]
+          (loop [i 0] (when (< i nd) (ks-walk! (cu/form-nth dv i) a) (recur (inc i))))))
+      (loop [i (if (head? form 'wasm/let) 2 1)] (when (< i n) (ks-walk! (cu/form-nth form i) a) (recur (inc i)))))))
+
 (declare write-kernel-fn-mx!)
 
 (defn write-kernel-fn!
@@ -1270,12 +1344,19 @@
         let? (and (= nb 1) (head? (cu/form-nth defn-form b0) 'wasm/let))
         lf (if let? (cu/form-nth defn-form b0) nil)
         tops (if let? (klet-rows (cu/form-nth lf 1)) (cu/dsl-list0))   ;; the top let's own rows: their sets below
-        lrs (klet-dedup (cu/acc-list (loop [i b0 a (cu/acc)] (if (< i (cu/form-count defn-form)) (recur (inc i) (klet-collect (cu/form-nth defn-form i) a)) a))))
+        fks (and ks? (not (and (map? o) (get o :raw-memory))))
+        ;; K1 INLINE: this defn's temporaries, declared after its own locals (transpile.vs emit :fn temp-strs)
+        kw (when (and fks (ks-on-g? mx))
+             (let [a (atom [[] [] false])]
+               (loop [i b0] (when (< i (cu/form-count defn-form)) (ks-walk! (cu/form-nth defn-form i) a) (recur (inc i))))
+               (deref a)))
+        lrs (cu/form-concat (klet-dedup (cu/acc-list (loop [i b0 a (cu/acc)] (if (< i (cu/form-count defn-form)) (recur (inc i) (klet-collect (cu/form-nth defn-form i) a)) a))))
+                            (if (nil? kw) (cu/dsl-list0) (cu/form-map (fn [r] (cu/dsl-list3 (nth r 0) (nth r 1) 0)) (nth kw 0))))
         nl (cu/form-count lrs)
         lt (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 1)) prs) (cu/form-map (fn [r] (cu/form-nth r 1)) lrs))
         ln (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 0)) prs) (cu/form-map (fn [r] (cu/form-nth r 0)) lrs))
-        fks (and ks? (not (and (map? o) (get o :raw-memory))))
-        st (cu/dsl-list* mb (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) lt) ln) fs) fr) ret) tags) tagps) fks) mx)))]
+        ki (if (nil? kw) nil (cu/dsl-list2 (atom 0) (nth kw 1)))
+        st (cu/dsl-list* mb (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) lt) ln) fs) fr) ret) tags) tagps) fks) mx) ki)))]
     ;; the local declarations: one (count type) group per run of a type, as wabt writes them
     (let [ng (loop [i 0 g 0 prev nil] (if (< i nl) (let [t (cu/form-nth (cu/form-nth lrs i) 1)] (recur (inc i) (if (= t prev) g (inc g)) t)) g))]
       (uleb! st ng)
