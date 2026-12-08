@@ -1,8 +1,0 @@
-vs-record 1
-name clo-79d88925c9fab5d5
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:2d08ae3145e22acfdc491454b99514cb3324529cfce101e7272db09373a36d70 587
-module clo-79d88925c9fab5d5 clo-79d88925c9fab5d5.wasm sha256:ef0b24232a9ec63a2525235dbbd36ec65aedb27255ca1d64ee9bd3e1358b9812 643 kind=1 cid=clo-79d88925c9fab5d5 capc=3 argc=1 arity=68
-leaf clo-79d88925c9fab5d5 0 "vs.core/num-pos?"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

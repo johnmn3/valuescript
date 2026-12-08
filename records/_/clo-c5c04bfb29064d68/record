@@ -1,9 +1,0 @@
-vs-record 1
-name clo-c5c04bfb29064d68
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:e5b807632914738f8edb2bbf1c6ef86b20120d86efbe7411b0d8a68cee4ea0ca 97
-module clo-c5c04bfb29064d68 clo-c5c04bfb29064d68.wasm sha256:dcd60d48e8647fe3ad44b510b3ebe2b30391eba7d7bed236a96bdf82048248c5 888 kind=1 cid=clo-c5c04bfb29064d68 capc=0 argc=2 arity=66
-leaf clo-c5c04bfb29064d68 0 "vs.core/num-bnot"
-leaf clo-c5c04bfb29064d68 1 "vs.core/rt-lng-bits"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

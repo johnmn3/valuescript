@@ -1,9 +1,0 @@
-vs-record 1
-name clo-21ba0585e4b81966
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
-module clo-21ba0585e4b81966 clo-21ba0585e4b81966.wasm sha256:82e0baf2e14c5a3cb0aae4cebd1b26e087962f5ce77e79c6a2067ccea553b3a0 456 kind=1 cid=clo-21ba0585e4b81966 capc=0 argc=1 arity=65
-leaf clo-21ba0585e4b81966 0 "flush"
-leaf clo-21ba0585e4b81966 1 "System/exit"
-layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-bf716f0b228cc9d8
-source vendor/cohost/src/cohost/sql.cljc
-span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
-module clo-bf716f0b228cc9d8 clo-bf716f0b228cc9d8.wasm sha256:3390735e00181b81e3f5ac44e0311a07de86270aa34861842c9c400edf535114 570 kind=1 cid=clo-bf716f0b228cc9d8 capc=1 argc=1 arity=66
-leaf clo-bf716f0b228cc9d8 0 "clo-3cfe6a92bda847f0"
-leaf clo-bf716f0b228cc9d8 1 "lazy-seq*"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

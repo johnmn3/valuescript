@@ -1,9 +1,0 @@
-vs-record 1
-name clo-d7c4d77b47629cdd
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:d6ea595e0d1cf9a316c5d22bf8e0140bb0c7de29968c996aba2c2c614b980a48 78
-module clo-d7c4d77b47629cdd clo-d7c4d77b47629cdd.wasm sha256:6511f5c3b4b81f57109ae55cd8431a4a2659b47b5c25ef420e5cd679020ba82b 884 kind=1 cid=clo-d7c4d77b47629cdd capc=0 argc=2 arity=66
-leaf clo-d7c4d77b47629cdd 0 "vs.core/num-bnot"
-leaf clo-d7c4d77b47629cdd 1 "vs.core/rt-lng-bits"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

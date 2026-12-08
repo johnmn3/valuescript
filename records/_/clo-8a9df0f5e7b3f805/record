@@ -1,8 +1,0 @@
-vs-record 1
-name clo-8a9df0f5e7b3f805
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
-module clo-8a9df0f5e7b3f805 clo-8a9df0f5e7b3f805.wasm sha256:12fbf645b2803cd8a03494e8abdd5ec930d5c6da05bd91fad627b4e5e45b5deb 452 kind=1 cid=clo-8a9df0f5e7b3f805 capc=0 argc=1 arity=65
-leaf clo-8a9df0f5e7b3f805 0 "vs.core/char-upper-case"
-layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

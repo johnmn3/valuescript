@@ -1,9 +1,0 @@
-vs-record 1
-name clo-2ae03c03c2a9b6cf
-source vendor/cohost/src/cohost/sql.cljc
-span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
-module clo-2ae03c03c2a9b6cf clo-2ae03c03c2a9b6cf.wasm sha256:d26d75d06253e3b55218ae18ec63d704b89b0987fa81e9f78585386e99a05003 820 kind=1 cid=clo-2ae03c03c2a9b6cf capc=1 argc=2 arity=67
-leaf clo-2ae03c03c2a9b6cf 0 "str"
-leaf clo-2ae03c03c2a9b6cf 1 "vs.core/num-equals"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

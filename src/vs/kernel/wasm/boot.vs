@@ -8162,9 +8162,8 @@
          ;; `:redef` link, seal, 2026-12-08 4:53 AM ET): `RUN-TRIP form 1 host.construct-0` — vs.interop's run read as
          ;; corpus, register-class!'s swap fn bound `assoc` through DIRECT/dispatch-3 to the compiler's -c2-assoc3, whose
          ;; JS-object arm is the unarmed host.construct-0. Only in a link that is not `program` (stg +4064): a program link
-         ;; (the windowed compile's, the front's among them) compiles vs.interop in front of the program as before. MEASURED
-         ;; with the exception in every link (pair 3fee68f4ac2ae959, 2026-12-08 9:30 AM ET): the front's rebuild stopped at
-         ;; `RUN-TRIP form 9133 throw … ArityException "Wrong number of args (1) passed to a fn"`
+         ;; (the windowed compile's, the front's among them) reads vs.interop as pair 26c3e6f2797c3901 did, the dev image's
+         ;; :redef link alone takes the exception (a program link's reading of it is unmeasured)
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 11) (wasm/zero? (wasm/i32-load stg :offset 4064)))
                       (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x7265746e692e7376"))   ;; "vs.inter"
                         (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 8 :align 1) 28783)   ;; "op"

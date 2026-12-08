@@ -1,9 +1,0 @@
-vs-record 1
-name clo-adb0ffa77f80325b
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:a059d07e544165181609a5e43364563757a77a24f1bf691e3c7c0f617991548a 215
-module clo-adb0ffa77f80325b clo-adb0ffa77f80325b.wasm sha256:3191d36eb41345b0b192e40086ed481be3f318cb2f0254b69d265d9bfa3c26f0 477 kind=1 cid=clo-adb0ffa77f80325b capc=0 argc=1 arity=65
-leaf clo-adb0ffa77f80325b 0 "vs.core/num-dec"
-leaf clo-adb0ffa77f80325b 1 "vs.core/num-max"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

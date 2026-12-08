@@ -1,9 +1,0 @@
-vs-record 1
-name clo-614d63c5e7ca3262
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:adfba6a57b7daf77795731e43d961a3291d428c71cfe51ca4d638a02e154b1a1 108
-module clo-614d63c5e7ca3262 clo-614d63c5e7ca3262.wasm sha256:6fb2305ccf66fa3ca7e4bebd02515c89eab352b71d8cebf3e65f006f0bd28ab9 446 kind=1 cid=clo-614d63c5e7ca3262 capc=0 argc=1 arity=65
-leaf clo-614d63c5e7ca3262 0 "\x01fn"
-leaf clo-614d63c5e7ca3262 1 "list"
-layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

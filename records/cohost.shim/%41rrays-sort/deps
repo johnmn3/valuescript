@@ -1,9 +1,0 @@
-cohost.adapter/sort-array!
-cohost.shim/as-comparator
-cohost.shim/h-sort-host-compare?
-cohost.shim/stock-compare
-compare
-identical?
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn
-vs.macros/and-core

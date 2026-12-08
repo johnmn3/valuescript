@@ -1,5 +1,0 @@
-cohost.shim/id-counter
-swap!
-vs.core/num-inc
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

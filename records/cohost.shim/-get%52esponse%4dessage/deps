@@ -1,7 +1,0 @@
-cohost.http/conn-response
-cohost.http/reason-phrases
-cohost.shim/http-member
-get
-vs.core/prog-h-def-var!
-vs.core/rt-kvmap-own
-vs.core/rt-var-of

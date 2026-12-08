@@ -1,9 +1,0 @@
-vs-record 1
-name clo-eb277d737c7420c1
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:f139458821f0903aa7df8c0e26481ed149e1dd5b356ee36d9245a5ef57302f63 101
-module clo-eb277d737c7420c1 clo-eb277d737c7420c1.wasm sha256:9000932eb99345412e568ccd605c8d6a39ddaa45b17156dfad04805ae94c5ce0 881 kind=1 cid=clo-eb277d737c7420c1 capc=0 argc=2 arity=66
-leaf clo-eb277d737c7420c1 0 "vs.core/num-bnot"
-leaf clo-eb277d737c7420c1 1 "vs.core/rt-lng-bits"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

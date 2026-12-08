@@ -1,8 +1,0 @@
-vs-record 1
-name clo-668c641f0741e72b
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
-module clo-668c641f0741e72b clo-668c641f0741e72b.wasm sha256:fa5b77caf50db9389a972fe8eabed845dff4225676e09a23cf56145d322a8d61 422 kind=1 cid=clo-668c641f0741e72b capc=0 argc=0 arity=64
-leaf clo-668c641f0741e72b 0 "System/nanoTime"
-layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
