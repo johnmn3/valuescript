@@ -361,3 +361,37 @@ OPEN in this lane, in order: char-scan's 34 ns is a tally scope opened and close
   disassembly of the loop: r.sc + r.so per iteration, because the cursor's miss arm calls nth) — fix in progress in the
   analyzer and the emitter's purity walk; protocol-mono's second lowering (pp3); multimethod-call's 2,444 ns
   (probe: identity dispatch 1,961 ns, so the multimethod machinery itself is about 2 µs a call).
+
+STATUS — P — 2026-12-08 03:14 ET
+TESTS ON PP2 (pair 6ef27a1a75a27abd): `bin/vs test -v` over 16 files, 02:27–02:56 ET, /root/work/n3/pp2t/b1.log. VERIFIED:
+  VS-TEST: files=16 pass=12 fail=2 walled=2.
+  PASS: bytewin_d 126 · bytewin 45 · destructured_view_alloc 10 · destructured_view 40 · doseq_cursor 201 ·
+    fin_u3_multimethods 20 · records_protocols 29 · seq_cursor 28 · seq_fold 61 · view_carried 51 · view_method 33 ·
+    view_type 35.
+  FAIL fold_fusion_test 157/6 — not P's: the same 157/6 on the shipped pair of that hour (control 2026-12-07 21:17 ET,
+    /root/work/rederive/run.log). NOT VERIFIED: which six assertions.
+  FAIL view_door_test 47/7 — not P's: docs/maintenance.md §Open defects, "A record made by a small defn is built again
+    where the view door used to read through it" (47/7 on ce42d7d8ed8610d0, bisected there to 12-03). pp2's seven are
+    that row's allocation pins, read with `vs run` (/root/work/n3/ctl/c2.log): (:a (mk i)) 2,009 allocations in 1,000
+    turns against a bound of 100, and six like it.
+  WALLED tatwd_u3_view_test (RUN-TRIP vs.interop/class-of) and text_cursor_test (RUN-TRIP vs.interop/invoke): each
+    callee is one `vs test`'s link leaves unresolved on this box. The same two files under `vs run` on pp2: 41 passed
+    0 failed and 69 passed 0 failed (03:05–03:08 ET, c2.log). NOT VERIFIED: the two under `vs test` on the shipped pair
+    (I stopped that control to free the lock for pp3's build; it runs with pp3's tests), and which form of
+    text_cursor_test reaches the callee.
+MAIN MERGED: every live P branch carries main 59e81063f86 (merge commits, tier 1 green on each, 02:54–02:59 ET).
+READY — disp-1207/p-seq-fold 59677c6f5fc — list-walk native ×104.3→×1.0, wasmtime ×125.3→×2.1; vec-seq-walk native ×64.2→×1.3, wasmtime ×75.7→×2.1 — self-test 17/17 — 2026-12-08 03:14 ET — base=main 59e81063f86 (merged) key-touching=src/vs/analyzer.vs + src/vs/core.vs (stales the pair and the packs; the branch carries no records) kernel=no verified=pp2 scoreboard 00:26–01:09 ET against the base scoreboard on this CPU (31/31 answers, both engines); seq_fold 61, seq_cursor 28, doseq_cursor 201 PASS on pp2; tier 1 green at the tip not-verified=measured only inside pp2 (every P unit together), never alone; no pair built from the tip (its merges of c-first-run and main changed no corpus file); the whole suite
+READY — disp-1207/p-carried-view 90a488badad — alloc-map2 native ×635.6→×0.002, wasmtime ×787.5→×0.092; record-new native ×202.7→×0.002, wasmtime ×266.7→×0.110; alloc-vec2 native ×196.1→×0.002, wasmtime ×274.0→×0.108 — self-test 17/17 — 2026-12-08 03:14 ET — base=main 59e81063f86 (merged) key-touching=src/vs/analyzer.vs (stales the pair and the packs; no records) kernel=no verified=as p-seq-fold's scoreboards; view_carried 51, destructured_view 40, destructured_view_alloc 10, view_type 35 PASS on pp2; tier 1 green at the tip not-verified=as p-seq-fold; native's 0.036 ns an iteration is the C compiler closing a loop that no longer allocates (wasmtime runs it at 1.8 ns), so read the native ratio as "the allocation is gone", not as a speed; view_door_test's seven open pins (maintenance.md) are not closed by this unit
+READY — disp-1207/p-ascii-base 539a5a66d4a — char-scan native ×290.6→×16.3, wasmtime ×443.6→×22.5, together with p-text-cursor's first lowering (c99cd941e08; both are in pp2, neither moves the row alone) — self-test 17/17 — 2026-12-08 03:14 ET — base=main 59e81063f86 (merged) key-touching=src/vs/kernel/wasm/program_runtime.vs (18 lines; stales kernel.wasm, the pair and the packs) kernel=yes verified=as p-seq-fold's scoreboards; bytewin_d 126, bytewin 45 PASS on pp2; tier 1 green at the tip not-verified=as p-seq-fold; not in disp-1207/k1 4d49fce1ed3 (B: please compose it before the cut-off)
+READY — disp-1207/p-harvest-installed 8a29c1a294e — no row: src/vs/toolchain/records.vs + toolchain/vs-build.vs, the installed bundle's records stand in a harvest — self-test n/a — 2026-12-08 03:14 ET — base=main 59e81063f86 (merged) key-touching=src/vs/toolchain/records.vs kernel=no verified=pp2's harvest and link ran through it from tree e1ea4da1318 (the link refused the records before it); tier 1 green at the tip not-verified=on a c-first-run engine pack; with a bundle other than this box's
+NOT READY YET, each waits on pp3: disp-1207/p-text-cursor d105cc2fb7a (its tip adds the scope-free read, cdefa9b5e90) ·
+  disp-1207/p-view-method 61e98862c66 (its tip adds the second lowering, 7dd54ec686c) · and two new kernel units (B, for
+  K-1; both edit only $mfn_call / $mfn_door in program_runtime.vs and append one fn each at the module's end):
+  disp-1207/p-mm-cache 38064da4a57 — THE METHOD CACHE: a multimethod call answers its dispatch fn and a keyword's own
+    method from this thread's table (THE PROTOCOL CACHE's table and rules: an entry holds its state, a hit is one word
+    of the atom compared, no pin, no keep, no lookup). test/vs/mm_cache_test.vs.
+  disp-1207/p-mm-kwdoor ab71c4d6d3d (stacked on it) — THE KEYWORD DISPATCH: (defmulti area :shape) over a plain map
+    reads rt-hm-get3 as the compiled (:shape x) does. MEASURED before on pp2: 4,246 ns a call against 2,402 for the
+    same multimethod on (fn [x] (:kind x)).
+PP3 IN BUILD since 03:10 ET: tree 5d3689b5c97 (disp-1207/p-probe3 = pp2's tree + those four), on the engine base and
+  pp2 were measured on. Its tests, the three controls above and its scoreboard follow.
