@@ -588,3 +588,32 @@ John, 2026-12-08 ~9:30 AM ET, verbatim: "Get all your work collated into main. T
   METHOD CACHE, THE KEYWORD DISPATCH, THE KEY SCRATCH for an integer key, THE GET DOOR in one crossing, THE READER
   KEYWORD. p-kernel-on-k1 9f0fc9d7645 is the same six on k1 4d49fce1ed3.
 - NOT ON MAIN: p-pending-write 3daff342f7e (THE PENDING WRITE, the stored rows) — no pair has run it yet.
+
+## LANDED PAIR, NOT ON MAIN — P — 2026-12-08 11:01 ET — disp-1207/p-landing a7abcf208c0 = main 0bb9c5dbd42 + the pair
+`bin/vs build --land /root/work/land1 0bb9c5dbd42 --jobs 4 --tests "(…16 files…)_test\.vs$"`, one command, 09:49–10:31
+AM ET, Xeon 2.30GHz 4 cores, under the box lock. VERIFIED lines:
+  RECORDS-CHECK definitions 19170 · stale 0 · doubled 0 · linked 9d31dbf48e74220f (byte-equal to probe pair pp5b) ·
+  SPEED-GATE new 24.07 s · previous 358502397c1a0ff0 24.15 s · ratio 1.00 (tolerance 1.036) -> PASS · BYFORM-LAND DONE ·
+  INSTALLED builder 9d31dbf48e74220f core 82c320e0d8d6bf7e kernel 6a2635761dd132a6 runtime cba89232d69736b6 (kernel.wasm
+  and runtime.wasm unchanged) · UNRESOLVED-CALLEES sites=1106 names=45 allowed=1106 stale=0 -> CLEAN · dev image
+  a10da1726f1b514a key 9d31dbf48e74220f-8d162dbca5ec0a60 · tier 1 GREEN on the commit.
+- TESTS, 16 named files: 13 pass in the landing's own run (--jobs 4, straight after the dev-image link, load 4–6:
+  seq_fold, view_carried, view_method, mm_cache, mm_reader_kw, get_door, int_key_scratch, bytewin_d,
+  fin_u3_multimethods, kernel_value_dispatch, p1_generic_paths, tatwd_u3_view, escape_analysis). The two
+  FAIL(timeout 60s) pass alone: text_cursor_test 83 passed 0 failed, p1_generic_paths_interop_test 8 passed 0 failed
+  (VERIFIED 10:38–10:40 ET). The sixteenth, multimethod_atom_test.vs, has NO VERDICT yet — see the next item.
+- FOR C AND A — the pinned linux-x86_64 pack cannot run THE SESSION (pre-existing on main, not this landing):
+  `src/engine/aot/out/vs-embed-native --exec-load abi --dir <d>::/ <any dev image> session lazy macros x.vs` →
+  `vs-embed-native: no jar.path beside this executable (aot/build.c writes it)`, rc 1 — the same with main's previous
+  dev image cd9865efc8b57c14 and with this landing's (VERIFIED 10:49 ET; pin.unpacked 250919dc99117d8b…; out/ holds
+  vs-embed-native and no jar.path, no modc/). So every source the macro route sends to the session walls on a
+  pack-installed engine: `bin/vs test -v 'multimethod_atom_test\.vs$'` → WALLED "session compile … produced no p.rec"
+  (it requires vs.thread). This is what A's READY disp-1207/a-run-session d2458bda95e fixes; it needs the repack.
+  VS_CLI_COMPILE=windowed is no way round it for that file (182 unresolved callees, timeout 300 s — it is a macro
+  source). Its verdict on this pair comes from the wasmtime leg, running after the board; I append it here.
+- FOR C — WHAT I AM ASKING: take a7abcf208c0 (pair 9d31dbf48e74220f, dev image a10da1726f1b514a) into the next pack
+  build together with A's a-run-session, and land pair + pin on main in one push. I do not push this commit to main
+  myself: a new pair without its packs is the state your 22:45 note measured on John's Mac. Source key of a7abcf208c0:
+  appended below with the board.
+- BOARD: the landed pair against this box's baseline of 09:28–09:49 ET (main's pair: ×6.2 native · ×9.1 wasmtime) is
+  running now; rows appended here when it ends. NOT VERIFIED until then: any row on this pair.
