@@ -1129,21 +1129,33 @@
                 began (System/currentTimeMillis)
                 dl (atom (+ began lim))
                 built (atom #{})
+                ;; ONE-TIME COSTS ARE OUTSIDE THE PRICE: a module's first native build (the template's, a tool's) and a
+                ;; tool's compile from source run before the leg's work, the deadline moved by their wall. MEASURED
+                ;; 2026-12-07 9:37 PM ET (K-1 probe, a fresh <work>/tools): five tool compiles (wat-port, kernel-assemble,
+                ;; bake, dropdel, validate) and their native builds put a link whose own steps finished (pairlink rc 0,
+                ;; verify rc 0) past 2x its 351 s row; the row prices the link, not the toolchain's first build
+                outside! (fn [f] (let [nb (System/currentTimeMillis) v (f)] (swap! dl + (- (System/currentTimeMillis) nb)) v))
+                tool (fn [t src]
+                       (let [hit (> (mp/file-size (str tools "/" t ".wasm")) 0)
+                             p (outside! (fn [] (tool! tree tools logs t src)))]
+                         (when (and p (not hit)) (note! (str "tool " t ": compiled (outside the price; logs/compile-" t ".log)")))
+                         p))
                 run (fn [lopts module args popts]
-                      ;; a template the native engine has not built: its build first, outside the price
-                      (when (and (mp/starts-with? (basename module) "template") (not (contains? @built module)))
+                      ;; a module the native engine has not built this link: its build first, outside the price
+                      (when (not (contains? @built module))
                         (let [nb (System/currentTimeMillis)
                               r (host/proc-run [aot "--build" module] {:in :null :out :capture :err :capture})
-                              nw (- (System/currentTimeMillis) nb)]
+                              nw (- (System/currentTimeMillis) nb)
+                              lg (str "native-" (basename module) ".log")]
                           (swap! dl + nw) (swap! built conj module)
-                          (file/write-file (str logs "/template-native.log") (str (:out r) (:err r)))
-                          (note! (str "the template's native build: " (quot nw 1000) " s, rc " (:exit r) " (outside the price; logs/template-native.log)"))))
+                          (file/write-file (str logs "/" lg) (str (:out r) (:err r)))
+                          (note! (str "the native build of " (basename module) ": " (quot nw 1000) " s, rc " (:exit r) " (outside the price; logs/" lg ")"))))
                       (run-by! (-> [aot "--host"] (into lopts) (conj module) (into args)) (merge {:in :null} popts) @dl))
                 ops {:run run
-                     :tool (fn [t src] (tool! tree tools logs t src))
+                     :tool tool
                      :sha sha-file
                      :valid (fn [m]
-                              (let [vt (tool! tree tools logs "validate" "toolchain/validate.vs")
+                              (let [vt (tool "validate" "toolchain/validate.vs")
                                     r (when vt (run ["--dir" "/::/"] vt [m] {:out :capture :err :capture}))]
                                 (file/write-file (str logs "/byform-valid.log") (str (:out r) (:err r)))
                                 (when-not (and r (= 0 (:exit r)))
