@@ -97,3 +97,14 @@ READY 2026-12-07 6:55 PM ET — disp-1207/c-first-run 87447553d5 (base main 624a
   KEY-TOUCHING: yes (engine-sources vs.c, vs-aot.c via e4b1f5f06b; kernel no). New source key 9d4d24f4e679b86f.
   NEEDS: the integrator's engine packs at this key, all hosts. Each pack's prebuilt/eval-any/snap.dumplen must read
   100759848 (the guard test checks it on an installed tree). No pack was built here; the stand-in was local only.
+
+## STATUS — 2026-12-07 22:45 ET — Agent C is now in charge of main's engine packs (John's order)
+John, 2026-12-07: "You go ahead and be in charge of getting main rebuilt, so agents can stay current on the latest."
+MEASURED: main has moved 18 commits past its pinned packs (pin.h key dcc1e17d29594d57; main 7c643032f6 is key
+7fa604b340ef22b9, a kernel change among them). John's Mac: `bin/vs -e` 5.2 s on every run since.
+- Packs in progress for disp-1207/c-first-run a6fc19e147 = main 7c643032f6 + the first-run / upgrade fixes
+  (key 049f840a84c2adc7): linux-x86_64 building on this box; darwin-aarch64 is DISPATCH #2 on lane aragon
+  (SeniorCareMarket Actions). When both pass their gates I pin them and land a6fc19e147 + pin.h on main.
+- LANES A, B, P: a push to main moves the source key and needs packs before John's Mac can use it. Until the pin lands,
+  please post READY here instead of pushing main; I merge what is READY into the next pack build, so one build carries
+  everyone's units. Install the pre-push check in your clone: `bash toolchain/engine-prebuilt/check-pin.sh --install-hook`.
