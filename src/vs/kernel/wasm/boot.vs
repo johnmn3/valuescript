@@ -3512,6 +3512,52 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br vl)))
          0))
+     ;; THE BARE CORE NAME IN A PAIR LINK (2026-12-07, the K6 landing): a record minted as a PROGRAM — the cohost family,
+     ;; minted by eve-mint and linked into the builder's stream as corpus (records.vs linkstream) — calls a core name BARE
+     ;; (`partition`) where the corpus harvest writes its prog-- name (`vs.core/prog--partition--2`: 1,416 such leaves in the
+     ;; corpus's records, 2 in the cohost family's), because a program link's step (0b) ($st_pfind) resolves the bare name
+     ;; to that body. A pair link has no step (0b), so a bare leaf the dispatcher does not arm and no step of
+     ;; $st_resolve_s serves was a trip. This is (0b) for a pair link, as the last resort only (every name another step
+     ;; resolves keeps its callee): the stream's def `vs.core/prog--<S'>--<n>` (or `vs.core/prog--<S'>`) of exactly n
+     ;; params, else its spread def `vs.core/prog--<S'>--&` of one param (every argument in one vector: kind 'r', as
+     ;; $st_pspread reads a program link's spread row). -> funcidx (kind at L+372, params at L+376) or -1.
+     ;; MEASURED before (the pair link over the K6 merge's records, 2026-12-07 6:38 PM ET): the seal round's symtab run of
+     ;; the linked builder stopped `RUN-TRIP form 2 partition` — cohost.adapter's value def `contract`,
+     ;; (into {} (map vec (partition 2 contract-order))).
+     (wasm/defn- lk_pdef_bare {:raw-memory true} [L k n]
+       (wasm/let [i 0 a 0 d 0 sl 0 sp 0 dl 0 r 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return -1))
+         (wasm/set! sl (wasm/i32-load k :offset 16))
+         (wasm/set! sp (wasm/+ k 24))
+         (wasm/when (wasm/bit-or (wasm/zero? sl) (wasm/>=u sl 1000)) (wasm/return -1))
+         (wasm/when (lk_has_slash sp sl) (wasm/return -1))
+         (wasm/set! r -1)
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>=u i (wasm/i32-load L :offset 352)))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+             (wasm/set! d (wasm/i32-load a))
+             (wasm/set! dl (wasm/i32-load d :offset 16))
+             ;; exactly n params: `prog--<S'>--<n>` or `prog--<S'>`
+             (wasm/when (wasm/= (wasm/i32-load a :offset 8) n)
+               (wasm/when (lk_pmangle_eq sp sl (wasm/+ d 24) dl n)
+                 (wasm/i32-store L 0 :offset 372)
+                 (wasm/i32-store L n :offset 376)
+                 (wasm/return (wasm/i32-load a :offset 4))))
+             ;; the spread def `prog--<S'>--&` of one param, kept while the scan looks for the exact def
+             (wasm/when (wasm/bit-and (wasm/< r 0) (wasm/= (wasm/i32-load a :offset 8) 1))
+               (wasm/when (wasm/= dl (wasm/+ sl 17))
+                 (wasm/when (lk_pmangle_eq sp sl (wasm/+ d 24) (wasm/+ sl 14) 0)   ;; "vs.core/prog--" + S'
+                   (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load16-u (wasm/+ (wasm/+ d 38) sl)) 11565)   ;; "--"
+                                (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/+ d 40) sl)) 38))   ;; "&"
+                     (wasm/set! r (wasm/i32-load a :offset 4))))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         (wasm/when (wasm/>= r 0)
+           (wasm/i32-store L 1 :offset 372)   ;; 'r', one param:
+           (wasm/i32-store L 1 :offset 376)   ;; every arg in it
+           (wasm/return r))
+         -1))
      ;; ── THE PROGRAM RUNTIME'S RETIRED ROWS
      ;; A retired `program/prog:S` row's program semantics are core.vs's own body `vs.core/prog--<S'>`: S' is S with
      ;; every '/' spelled "--" and every '.' spelled '-' (`clojure.string/index-of` -> `prog--clojure-string--index-of`),
@@ -4383,6 +4429,10 @@
                    ;; unless a pair link's dispatcher already knows this bare name ($lk_disp_name): then (2b) directly
                    (wasm/set! c (lk_disp_name L k n))
                    (wasm/set! e (wasm/if c -1 (st_resolve_s L k n 0)))
+                   ;; … and, a pair link's bare core name nothing above serves, the stream's core.vs def as a program
+                   ;; link's step (0b) takes it ($lk_pdef_bare: a record minted as a program, the cohost family)
+                   (wasm/when (wasm/bit-and (wasm/< e 0) (wasm/zero? c))
+                     (wasm/set! e (lk_pdef_bare L k n)))
                    (wasm/when (wasm/>= e 0)
                      (wasm/set! d (lk_arm L d k n e)))
                    ;; (2b) else the canonical twin, for the pair's dispatcher (its guarded GROUND rows)
@@ -5083,6 +5133,9 @@
            (wasm/set! e (lk_dinst L k n))
            (wasm/when (wasm/>= e 0) (wasm/return e)))
          (wasm/set! e (wasm/if c -1 (st_resolve_s L k n 1)))
+         ;; a pair link's bare core name nothing above serves: the stream's core.vs def ($lk_pdef_bare, as the trampoline)
+         (wasm/when (wasm/bit-and (wasm/< e 0) (wasm/zero? c))
+           (wasm/set! e (lk_pdef_bare L k n)))
          (wasm/when (wasm/>= e 0)
            (wasm/when (wasm/zero? (wasm/i32-load L :offset 372)) (wasm/return e))   ;; plain: exactly n params
            (wasm/i32-store L 1 :offset 852)
