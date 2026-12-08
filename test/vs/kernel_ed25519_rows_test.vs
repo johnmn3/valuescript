@@ -50,6 +50,33 @@
     (is (false? (vs.core/rt-crypto-ed25519-verify pk MSG2 (binary 1 2 3))) "a signature that is not 64 bytes")
     (is (false? (vs.core/rt-crypto-ed25519-verify (binary 1 2 3) MSG2 sg)) "a key that is not 32 bytes")))
 
+(deftest k-sha512-vectors
+  (is (= (str "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd4741"
+              "7a81a538327af927da3e")
+         (hex (vs.core/rt-crypto-sha512 ""))) "FIPS 180-2: the empty message")
+  (is (= (str "8e959b75dae313da8cf4f72814fc143f8f7779c6eb9f7fa17299aeadb6889018501d289e4900f7e4331b99dec4b5433ac7d329eeb6dd"
+              "26545e96e55b874be909")
+         (hex (vs.core/rt-crypto-sha512 (str "abcdefghbcdefghicdefghijdefghijkefghijklfghijklmghijklmnhijklmnoijklmnopjklmnopq"
+                                             "klmnopqrlmnopqrsmnopqrstnopqrstu"))))
+      "FIPS 180-2: the 896-bit message, two blocks"))
+
+;; RFC 8032 TEST 1's signature altered: one bit of R flipped, one bit of S flipped, and S + L (a non-canonical S that a
+;; verifier skipping RFC 8032 §5.1.7's `S < L` check accepts, since [S + L]B = [S]B)
+(def SIG1-FLIP-R (bin "5FZDAMNgrHKQhuLMgG6CioSHfx645dl02HPgZSJJAVVfuIIVkKM7rMYeOXAc+bRr0lv18FlbviRlUUFDjnoQCw=="))
+(def SIG1-FLIP-S (bin "5VZDAMNgrHKQhuLMgG6CioSHfx645dl02HPgZSJJAVVfuIIVkKM7rMceOXAc+bRr0lv18FlbviRlUUFDjnoQCw=="))
+(def SIG1-S+L (bin "5VZDAMNgrHKQhuLMgG6CioSHfx645dl02HPgZSJJAVVMjHhyqgZOBJ27MBP78pOA0lv18FlbviRlUUFDjnoQGw=="))
+
+(deftest k-verify-rejects
+  (let [pk1 (vs.core/rt-crypto-ed25519-public-key SEED1)
+        pk2 (vs.core/rt-crypto-ed25519-public-key SEED2)
+        sg2 (vs.core/rt-crypto-ed25519-sign SEED2 MSG2)]
+    (is (= SIG1 (hex (bin "5VZDAMNgrHKQhuLMgG6CioSHfx645dl02HPgZSJJAVVfuIIVkKM7rMYeOXAc+bRr0lv18FlbviRlUUFDjnoQCw==")))
+        "the altered signatures start from TEST 1's")
+    (is (false? (vs.core/rt-crypto-ed25519-verify pk2 (binary 0x73) sg2)) "the message's low bit flipped")
+    (is (false? (vs.core/rt-crypto-ed25519-verify pk1 "" SIG1-FLIP-R)) "a bit of R flipped")
+    (is (false? (vs.core/rt-crypto-ed25519-verify pk1 "" SIG1-FLIP-S)) "a bit of S flipped")
+    (is (false? (vs.core/rt-crypto-ed25519-verify pk1 "" SIG1-S+L)) "S >= L: non-canonical")))
+
 (deftest k-group-rows
   (is (= (hex B) (hex (vs.core/rt-crypto-ed25519-scalarmult ONE B))) "[1]B = B")
   (is (= (hex (vs.core/rt-crypto-ed25519-scalarmult TWO B)) (hex (vs.core/rt-crypto-ed25519-mul-add ONE B ONE B)))
