@@ -1152,6 +1152,20 @@
 (defn eve-order []
   (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
 
+;; K6: the eve family's java layer the cohost family's records reach — cohost.hosts.vs/adapter calls
+;; java.lang.Double/parseDouble, java.lang.Long/parseLong, java.lang.Math/ceil·floor·sqrt, java.util.Arrays/sort and
+;; vs.interop's -slurp, -spit and instance-of? (their deps, closed: + StrictMath) — with the namespaces their `ns` forms
+;; require (Number, Character, Iterator, NoSuchElementException, AbstractCollection, Random). THE SESSION's dev image links
+;; them before the family, in eve-closure.txt's order; the eve family's own mint keeps minting them (never the cohost
+;; list's: one minter a source). MEASURED before (the K6 dev image's `:redef` link, seal, 2026-12-08 3:01 AM ET):
+;; `RUN-TRIP form 1009 java.lang.Double/parseDouble` — the dev stream left the eve family out whole, so the family's
+;; init named a def no linked record defines
+(def ^:private cohost-java
+  #{"src/vs/interop.vs" "src/java/util/NoSuchElementException.vs" "src/java/util/Iterator.vs"
+    "src/java/util/AbstractCollection.vs" "src/java/util/Random.vs" "src/java/util/Arrays.vs" "src/java/lang/Character.vs"
+    "src/java/lang/Number.vs" "src/java/lang/Double.vs" "src/java/lang/Long.vs" "src/java/lang/StrictMath.vs"
+    "src/java/lang/Math.vs"})
+
 (defn- linkstream*
   "records.py linkstream: the builder link's stream from the tree at root into the directory outd (printed as
    outd-label) — the corpus, and with cohost? the cohost family after it -> 0; a stale record or a source outside the
@@ -1172,9 +1186,11 @@
     (when (seq kern)
       (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
                      (b/join-bytes (interpose ", " (sort-strs (vec (keys kern))))) ")")))
-    (let [fam (if cohost? (cohost-order) [])
+    (let [jv (if cohost? (filterv (fn [s] (contains? cohost-java s)) (eve-order)) [])
+          fam (if cohost? (into jv (cohost-order)) [])
           srcs (into corpus-order fam)
-          by-src (reduce dissoc by-src (if cohost? (eve-order) (into (eve-order) (cohost-order))))
+          by-src (reduce dissoc by-src (if cohost? (filterv (fn [s] (not (contains? cohost-java s))) (eve-order))
+                                          (into (eve-order) (cohost-order))))
           corpus (set srcs)
           unknown (sort-strs (filterv (fn [s] (not (contains? corpus s))) (vec (keys by-src))))]
       (when (seq unknown)

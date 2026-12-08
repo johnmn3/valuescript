@@ -9059,8 +9059,8 @@
      ;; `ground` rows of every namespace but the compiler's twelve), walked as a program is (§5.9, the core's own var rows
      ;; minted), and written renumbered: only the functions, types, globals and data the walk keeps, every kept body through
      ;; the function, type, global and data-segment maps, the active data without the baked leaves nothing addresses, its own
-     ;; table (the kept rows, remapped), its init (the template's, trimmed) and `_start` (boot-init · the init · the table's
-     ;; install · `core.main`). Output `valuescript-core.wasm` and `valuescript-core.names` beside the template.
+     ;; table (the kept rows, remapped), its init (the template's, trimmed) and `_start` (boot-init · the table's install ·
+     ;; the init · `core.main`). Output `valuescript-core.wasm` and `valuescript-core.names` beside the template.
      ;; `core drop <list> <template>` (the core enactment, vs/toolchain/core-modules.vs): the list's functions are no roots and
      ;; never kept bodies — the walk reads each as the stub, a kept body that names one keeps a stub, no row of the core names
      ;; it. The block X's fields past +96:
@@ -13458,7 +13458,7 @@
          (wasm/i32-store a 96)   ;; functype () -> (): 60 00 00
          (wasm/when (wasm/i32-load stg :offset 4040)
            ;; pairlink: the body above is `pl:init` (exported under that name — a later generation chains it);
-           ;; `_start` = boot-init · call pl:init · call the boot main, under the same tag-0 catch (a name
+           ;; `_start` = boot-init · the table's install · call pl:init · call the boot main, under the same tag-0 catch (a name
            ;; thrown out of the verb reads `RUN-TRIP form 0 <name>`, the process exits inside leg!trip)
            (wasm/i32-store a 1765436528 :offset 6)   ;; label "pl:init" (at +6)
            (wasm/i32-store a 7629166 :offset 10)
@@ -13475,11 +13475,15 @@
            (wasm/i32-store16 d 0 :offset 9)   ;; tag 0 -> label 0
            (wasm/i32-store8 d 16 :offset 11)   ;; call boot-init
            (wasm/set! d (put_u (wasm/+ d 12) bi))
-           (wasm/i32-store16 d 4122)   ;; drop · call pl:init
-           (wasm/set! d (put_u (wasm/+ d 2) (wasm/i32-load L :offset 664)))
-           ;; §4.6: install the successor table before any verb runs — a leaf.buf block of its size, the
+           (wasm/i32-store8 d 26)   ;; drop
+           (wasm/set! d (wasm/+ d 1))
+           ;; §4.6: install the successor table before pl:init and any verb run — a leaf.buf block of its size, the
            ;; passive segment copied in (memory.init), rooted at slab-header cell 65508. Not in pl:init: every later
-           ;; driver chains pl:init, and none chains this `_start`.
+           ;; driver chains pl:init, and none chains this `_start`. Before pl:init (K6): a form's init that reads a core
+           ;; fn by name (`prog:lookup-value/L`, $img_fnp -> fn-fi) reads THIS table. MEASURED before (the K6 dev image's
+           ;; `:redef` link, seal round 1, 2026-12-08 2:49 AM ET): the install ran after pl:init, so cohost.shim/unsupported's
+           ;; init `(swap! stubs conj f)` found no table at 65508, read `conj` as the pair's own value and trapped in
+           ;; `accconj` (accconj <- invoke/d2 <- clo-invoke2 <- rt-try2 <- … <- form201 <- pl:init <- _start)
            (wasm/i32-store8 d 65)   ;; i32.const <size>
            (wasm/if (wasm/i32-load (wasm/i32-load L :offset 104) :offset 32)   ;; the core: its size follows the walk (5-byte, patched)
              (wasm/do
@@ -13508,6 +13512,8 @@
            (wasm/i32-store d 37093408)
            (wasm/i32-store8 d 0 :offset 4)
            (wasm/set! d (wasm/+ d 5))
+           (wasm/i32-store8 d 16)   ;; call pl:init
+           (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 664)))
            (wasm/i32-store8 d 16)   ;; call the boot main (L+640)
            (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 640)))
            (wasm/i32-store d 537591819)   ;; end try_table · unreachable · end block · local.get
