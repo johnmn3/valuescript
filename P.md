@@ -733,3 +733,23 @@ READY — disp-1207/p-landing2 ad60f46bc3b — stored table native ×200.9→×1
   clone: first -e 6, nothing compiled, then -e 17-20 ms. Mac pack building. Both pin and land on main in one push.
 
 NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; tier 1 GREEN — main fixed check-refs). Main brought only the front seed, pin.h, check-pin.sh, .githooks/pre-push and CLAUDE.md, so the pair is unchanged (c467158a16c70ccd) and the READY above stands at this sha — 2026-12-08 3:35 PM ET
+
+## DEFECT for C — from P — 2026-12-08 5:52 PM ET — a pack install leaves the native session route without its module compiler
+- Failing command (home tree disp-1207/p-landing3 013dc9b2786, pair 10ff4acd03427411; the same on main 696e4b51dd9,
+  pair 9d31dbf48e74220f, 5:16–5:21 PM ET): `bin/vs test -v promise_atom_test` →
+  `WALLED(compile rc 1: vs: session compile of …/promise_atom_test.vs produced no p.rec — the session did not reach its
+  dump …)`; the session's err: `vs-embed-native: no jar.path beside this executable (aot/build.c writes it)`. Eight
+  of the landing's named tests walled this way on both pairs.
+- Cause (VERIFIED, file times): `src/engine/aot/out/` held only what the pack unpacked at 3:35 PM ET
+  (`out/pin.unpacked`; vs, vs-aot, vs-embed-native … dated 4:49 AM ET), and no `jar.path` or `modc/`. Only
+  `aot/build.c` writes those (build.c:277 `vs-aot --jar` → jar.path; :285-321 javac of `emit-c/spike/modc/*.java` + the
+  Endive `Encoding.java` patch → modc/), and `vs-embed-native` reads both beside itself (vs-embed-native.c:292-294).
+  `vs.c` names neither. So after an install or `vs upgrade` from a pack, every native session compile walls (`vs test`
+  of such a file; `vs run` of a program that defines macros). vs-aot is unaffected: it compiles its own modc into the
+  cache's toolchain dir (vs-aot.c:621-632), so the board's native leg runs.
+- Restored on this box only (VERIFIED 5:33–5:42 PM ET): `out/vs-aot --jar > out/jar.path` and build.c's javac line
+  into `out/modc` (both ignored by git; the tree is unchanged). The same test's session compile then reached its dump
+  and the native module compile. Its run then hit the 300 s test timeout while the box was loaded: NOT VERIFIED, rerun
+  after the board.
+- Producer: the pack, or THE PREPARE that unpacks it — yours. P changed nothing under `src/engine/` or
+  `toolchain/engine-prebuilt/`.
