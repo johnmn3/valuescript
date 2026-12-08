@@ -372,8 +372,12 @@
         base-bytes (pull (get-in m [:base :sha256]))
         delta-bytes (mapv (fn [r] (pull (:sha256 r))) (:chain m))
         t1 (now)
+        _ (when (seq (:chain m))
+            (println (str "RELEASE verify: " (count (:chain m)) " deltas over base " (get-in m [:base :version] (:version m))
+                          ", each delta's caps re-verified")) (flush))
         r (rel/verify-release {:manifest m :base-bytes base-bytes :delta-bytes delta-bytes
-                               :bundle (rel/check-bundle! (read-bundle tree)) :installed installed})
+                               :bundle (rel/check-bundle! (read-bundle tree)) :installed installed
+                               :progress (fn [line] (println line) (flush))})
         t2 (now)
         head (if (seq (:chain m)) (:sha256 (last (:chain m))) (get-in m [:base :sha256]))
         dir-name (str (rel/sha16 (get-in m [:base :sha256])) "-" (rel/sha16 head))
