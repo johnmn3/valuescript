@@ -230,7 +230,17 @@
 
 (defn- sha-file [p] (sha/hex (file/read-file p)))
 
-(defn- stem-of [base] (if (and (>= (.-length base) 3) (= (.slice base (- (.-length base) 3)) ".vs")) (.slice base 0 (- (.-length base) 3)) base))
+(defn- tool-key
+  "the key a build tool compiled into the work dir stands under: the builder that compiled it, its entry source and
+   every .vs source of src/vs/toolchain — the build's own rules (the record writer, the check, the bundle, the session)"
+  [tree entry minter]
+  (let [td (str tree "/src/vs/toolchain")]
+    (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\n"
+                  (apply str (map (fn [f] (str f " " (sha-file (str td "/" f)) "\n"))
+                                  (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
+                                          (mp/list-dir td))))))))
+
+(defn- stem-of [base] (if (and (>= (count base) 3) (= (subs base (- (count base) 3)) ".vs")) (subs base 0 (- (count base) 3)) base))
 
 (defn resolve-files
   "[[abs path, logical, base] …] for set names (core, universe) or <path>=<logical> specs (mint-records resolve_files),
@@ -756,9 +766,17 @@
           ss (let [s (System/getenv "VS_SESSION_START_WASM")] (if (and s (not= s "")) s (str w "/session-start.wasm")))
           _ (say "kernel ports and corpus harvest side by side (jobs " jobs ")")
           hv (harvest-argv tree root w (of "corpus") host-cmd ss)
-          ;; the session-start tool, compiled once into the build's work dir when no other is named (as ke.wasm)
-          _ (when (and hv (not (> (mp/file-size ss) 0)))
-              (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree} (str w "/ss.log")))
+          ;; the session-start tool, compiled into the build's work dir when no other is named and kept while its key
+          ;; stands (tool-key: the builder, its entry, src/vs/toolchain). MEASURED 2026-12-07: it was compiled once and
+          ;; reused whatever its sources said (as ke.wasm still is), so a fix of the record writer in
+          ;; src/vs/toolchain/records.vs never reached a box that had built before — the harvest kept the old writer
+          own-ss? (= ss (str w "/session-start.wasm"))
+          ss-key (when (and hv own-ss?) (tool-key tree "toolchain/session-start.vs" minter))
+          ss-held (when (and ss-key (exists? (str ss ".key"))) (try (file/read-file (str ss ".key")) (catch Exception e nil)))
+          _ (when (and hv (or (not (> (mp/file-size ss) 0)) (and own-ss? (not= ss-key ss-held))))
+              (when (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree} (str w "/ss.log")))
+                (fail (str "vs-build: session-start did not compile (" w "/ss.log)")))
+              (when own-ss? (file/write-file (str ss ".key") ss-key)))
           hid (when hv (host/proc-spawn hv {:cwd root :in :null :out :file :out-file (str w "/harvest.log") :err :file :err-file (str w "/harvest.err")}))
           [rk kout] (kernel-leg tree w (of "kernel") jobs minter)
           [rc cout] (if (nil? hid)

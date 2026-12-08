@@ -4,7 +4,7 @@ source src/vs/core.vs
 span sha256:2d6db57adef57d10dc89f980be49a2803ce7bdcaac25d3e2635a9902e374e52c 139
 module fn fn.wasm sha256:c60c1e4e52ad9348958754ac456fe67466f2c4998378de91c38d0417e0668c4a 464 kind=1
 module clo-af0655d8a8393925 clo-af0655d8a8393925.wasm sha256:ae41140d1f4df357caa62b9334b3cd845e53651eadb25ebd73415ff9bb5849f5 879 kind=1 cid=clo-af0655d8a8393925 capc=0 argc=1
-module clo-2f248c9dee7dd3eb clo-2f248c9dee7dd3eb.wasm sha256:b19af96bd438f8ff3574298744b0b51f88765de683c532838712adf4b53cf71a 395 kind=1 cid=clo-2f248c9dee7dd3eb capc=0 argc=1
+module clo-2f248c9dee7dd3eb clo-2f248c9dee7dd3eb.wasm sha256:a2783d3410c20773376710929cf7bfe6615739067046338f69942dd9a88be766 951 kind=1 cid=clo-2f248c9dee7dd3eb capc=0 argc=1
 leaf fn 0 "clo-af0655d8a8393925"
 leaf fn 1 "clo-2f248c9dee7dd3eb"
 leaf fn 2 "vs.core/prog-h-tree-walk"
@@ -13,8 +13,19 @@ leaf clo-af0655d8a8393925 1 "vs.core/rt-str?"
 leaf clo-af0655d8a8393925 2 "vs.core/rt-sym?"
 leaf clo-af0655d8a8393925 3 "vs.core/rt-kw?"
 leaf clo-2f248c9dee7dd3eb 0 "\x02:content"
-leaf clo-2f248c9dee7dd3eb 1 "vs.core/prog--get--2"
-leaf clo-2f248c9dee7dd3eb 2 "vs.core/prog--seq"
+leaf clo-2f248c9dee7dd3eb 1 "vs.core/rt-nil"
+leaf clo-2f248c9dee7dd3eb 2 "vs.core/rt-get-door"
+leaf clo-2f248c9dee7dd3eb 3 "vs.core/rt-same?"
+leaf clo-2f248c9dee7dd3eb 4 "vs.core/rt-text?"
+leaf clo-2f248c9dee7dd3eb 5 "vs.core/rt-str-char-at"
+leaf clo-2f248c9dee7dd3eb 6 "clojure.lang.ILookup"
+leaf clo-2f248c9dee7dd3eb 7 "valAt"
+leaf clo-2f248c9dee7dd3eb 8 "vs.core/prog-h-iface-method"
+leaf clo-2f248c9dee7dd3eb 9 "vs.core/rt-nil?"
+leaf clo-2f248c9dee7dd3eb 10 "vs.core/-c2-get3"
+leaf clo-2f248c9dee7dd3eb 11 "vs.core/rt-call2"
+leaf clo-2f248c9dee7dd3eb 12 "vs.core/prog--seq"
+inline vs.core/prog--get--2
 inline vs.core/prog--string?--1
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

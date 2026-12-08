@@ -6,7 +6,7 @@ module fn fn.wasm sha256:3328006a23379aafd84fec37f3e4a2dd832b995ea37f03c0eb02ff0
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
-module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:4094e533f17b33a07c6980dfe163a738cd9b628ea3656493aa4658af8e23cf4f 1985 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
+module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:3afb06f671c8c9c18904f032ff00255472bb1ef2d461ab091ef1c8c6b5bbf64d 2500 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
 module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
@@ -52,16 +52,25 @@ leaf clo-1c15f8f47b70d389 11 "vs.core/rt-nil?"
 leaf clo-1c15f8f47b70d389 12 "vs.core/prog-h-fold-cache"
 leaf clo-1c15f8f47b70d389 13 "lookup-value"
 leaf clo-1c15f8f47b70d389 14 "vs.core/deref"
-leaf clo-1c15f8f47b70d389 15 "vs.core/prog--get--2"
-leaf clo-1c15f8f47b70d389 16 "vs.core/prog--nth--2"
-leaf clo-1c15f8f47b70d389 17 "clo-68b3ee99eca64bd8"
-leaf clo-1c15f8f47b70d389 18 "vs.core/rt-known-swap-fn?"
-leaf clo-1c15f8f47b70d389 19 "vs.core/prog-h-state-commit-loop!"
-leaf clo-1c15f8f47b70d389 20 "vs.core/prog-h-state-swap-loop!"
+leaf clo-1c15f8f47b70d389 15 "vs.core/rt-get-door"
+leaf clo-1c15f8f47b70d389 16 "vs.core/rt-same?"
+leaf clo-1c15f8f47b70d389 17 "vs.core/rt-text?"
+leaf clo-1c15f8f47b70d389 18 "vs.core/rt-str-char-at"
+leaf clo-1c15f8f47b70d389 19 "clojure.lang.ILookup"
+leaf clo-1c15f8f47b70d389 20 "valAt"
+leaf clo-1c15f8f47b70d389 21 "vs.core/prog-h-iface-method"
+leaf clo-1c15f8f47b70d389 22 "vs.core/-c2-get3"
+leaf clo-1c15f8f47b70d389 23 "vs.core/rt-call2"
+leaf clo-1c15f8f47b70d389 24 "vs.core/prog--nth--2"
+leaf clo-1c15f8f47b70d389 25 "clo-68b3ee99eca64bd8"
+leaf clo-1c15f8f47b70d389 26 "vs.core/rt-known-swap-fn?"
+leaf clo-1c15f8f47b70d389 27 "vs.core/prog-h-state-commit-loop!"
+leaf clo-1c15f8f47b70d389 28 "vs.core/prog-h-state-swap-loop!"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
+inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
 layout value
-minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf cutoff=fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

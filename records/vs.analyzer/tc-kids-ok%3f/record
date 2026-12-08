@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/tc-kids-ok?
+source src/vs/analyzer.vs
+span sha256:e83c80c5d83e96a5416a3dab96e36a1a76d0573fe3bc724711ad295c13ea23d9 167
+module fn fn.wasm sha256:fbad072abd996b902562f0244d5c11931965640995632c2733166857cc5829cd 779 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/tc-ok?"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

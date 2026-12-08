@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/expand-defmulti
 source src/vs/macros.vs
-span sha256:65307e674180b93f38706993046c54d778037c6b013669824511c8d7e7f16111 2007
-module fn fn.wasm sha256:0515ed565974927e5b30f914929634f32a1a25c915aa728a400be15a3a381950 5596 kind=1
+span sha256:c14e043254f8bb40d07bac9ff5dc7a39cc29de677986e1d1911533f81904341e 2055
+module fn fn.wasm sha256:25c8caa6ef5c2e97650a0c1634e9da99e0ca8e5421d84fcae22c30e829e10b39 5640 kind=1
 leaf fn 0 "--vs-dispatch"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -23,9 +23,10 @@ leaf fn 16 "vs.form-runtime/makeList"
 leaf fn 17 "get"
 leaf fn 18 "clojure.core"
 leaf fn 19 "first"
-leaf fn 20 "vs.macros/-defmulti-def"
-leaf fn 21 "do"
-leaf fn 22 "def"
+leaf fn 20 "vs.macros/-mm-reader-kw"
+leaf fn 21 "vs.macros/-defmulti-def"
+leaf fn 22 "do"
+leaf fn 23 "def"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -33,4 +34,4 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rvm-bare?
+source src/vs/analyzer.vs
+span sha256:5f2812e464573130cbf46dad7a5e63dafdc9c818805c4fd9bde5454927b01926 391
+module fn fn.wasm sha256:39c03d784779eed7577b7efbfd8c5d4c1ea34506a7063cb44eded8a8429935de 1842 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/rvm-bare?"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/sc-fold-ask
+source src/vs/analyzer.vs
+span sha256:da20f18a47e497d2f6581fdca474b9e35462cad8220634ab16919428cf158616 453
+module fn fn.wasm sha256:7a037200c6448c290f596606de9895664eeb32326ef28215188caa942f5fc016 1033 kind=1
+leaf fn 0 "__scr"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "let"
+leaf fn 4 "clojure.core"
+leaf fn 5 "prog-h-c9-vsum"
+leaf fn 6 "vs.core"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "if"
+leaf fn 13 "identical?"
+leaf fn 14 "rerun"
+leaf fn 15 "vs.fold"
+leaf fn 16 "vs.reader-host/keyword"
+leaf fn 17 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sp-vsq
+inline vs.analyzer/zh-sym
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

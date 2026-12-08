@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/cvw-tail
+source src/vs/analyzer.vs
+span sha256:b9f3e8f369fc9c8090ea92b1332f2917afa4f109936b41fa822ff6e49e0a1e41 2068
+module fn fn.wasm sha256:9665f2705215dcee08154f37c4399fbd58906c464db013993b980878fadbd1a9 6912 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/cvw-build"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.analyzer-scope/sc-lookup"
+leaf fn 8 "vs.analyzer/mx-macro-for-head"
+leaf fn 9 "vs.analyzer/carried-macro-qname"
+leaf fn 10 "vs.analyzer/form-mentions?"
+leaf fn 11 "identity"
+leaf fn 12 "recur"
+leaf fn 13 "vs.analyzer/iife-sym-in?"
+leaf fn 14 "vs.analyzer/cvw-recur"
+leaf fn 15 "loop"
+leaf fn 16 "loop*"
+leaf fn 17 "fn"
+leaf fn 18 "fn*"
+leaf fn 19 "quote"
+leaf fn 20 "do"
+leaf fn 21 "vs.analyzer/cvw-tail-each"
+leaf fn 22 "when"
+leaf fn 23 "when-not"
+leaf fn 24 "vs.analyzer/sbv-last-head?"
+leaf fn 25 "if"
+leaf fn 26 "if-not"
+leaf fn 27 "if-let"
+leaf fn 28 "if-some"
+leaf fn 29 "cond"
+leaf fn 30 "case"
+inline vs.analyzer/local-head?
+inline vs.analyzer/rv-usym?
+inline vs.analyzer/sbv-if-head?
+inline vs.analyzer/sbv-own-recur-head?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

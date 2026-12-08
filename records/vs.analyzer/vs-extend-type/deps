@@ -1,6 +1,14 @@
 js-nth
+reader-symbol-name
+reader-symbol?
+vs.analyzer-scope/nsc-name
+vs.analyzer/accumulator-3
 vs.analyzer/core-protocol-sym?
 vs.analyzer/leg-type-key
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/rvm-note!
+vs.analyzer/view-methods
 vs.analyzer/vs-analyze
 vs.macros/defn-core
 vs.macros/expand-extend-type-leg*

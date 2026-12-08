@@ -1686,7 +1686,18 @@
                                                   m (:leaves (rec i))))
                                         m (range lo hi))))
                           {} starts)
-        kcov (atom (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo)))
+        ;; THE INSTALLED BUNDLE STANDS: in a whole-file write (THE SESSION's harvest) a record the session held before
+        ;; its first mapped request ran is the bundle's `inst` — no request of this write framed it, so it is no late
+        ;; body and its closures are no orphans, whoever names it. MEASURED 2026-12-07 (079c6429145, a harvest of
+        ;; analyzer.vs + core.vs over pair 919a8118a56dc79c): firstleaf gave an installed definition a definer the moment
+        ;; a recompiled form named it as a leaf, so 34 installed vs.core definitions were written again as late bodies
+        ;; (`order 1000000`; four lost their `deps` and stamps), and prog-h-fold-slices' five closures — prog-h-fold-site
+        ;; holds the same cids, and the recompiled prog-h-c9-vsum names it — went out as five spanless `_/clo-…`
+        ;; records of core.vs, which linkstream refused (`5 stale records`). `--forms` (eve's mint) is not changed
+        first-mapped (if every 0
+                         (or (reduce (fn [m [rid lo hi]] (if (and (in-req? rid) (or (nil? m) (< lo m))) lo m)) nil starts) 0))
+        kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
+                         (range first-mapped)))
         walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil)
         late-add! (fn [dr x] (swap! late (fn [m] (assoc m dr (conj (get m dr []) (atom x))))))]
     ;; the walk: the records no K row covers go by their names

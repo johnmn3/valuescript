@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/tc-stop-head?
+source src/vs/analyzer.vs
+span sha256:6f5ecd2ddb4f0e87f45c11dc62d4a99dfec79432fbe17c00f063a27805322b18 505
+module fn fn.wasm sha256:5dda6430cb6b8c568259afcc75e3370e1a773ee07d29d4f47f8e29c2b0802f01 2651 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "recur"
+leaf fn 2 "values-equal"
+leaf fn 3 "loop"
+leaf fn 4 "loop*"
+leaf fn 5 "vs.analyzer/zh-capture-head?"
+leaf fn 6 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 7 "comment"
+leaf fn 8 "is"
+leaf fn 9 "are"
+leaf fn 10 "assert"
+leaf fn 11 "case"
+leaf fn 12 "condp"
+leaf fn 13 "->>"
+leaf fn 14 "."
+leaf fn 15 ".."
+leaf fn 16 "areduce"
+leaf fn 17 "amap"
+leaf fn 18 "catch"
+leaf fn 19 "finally"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
