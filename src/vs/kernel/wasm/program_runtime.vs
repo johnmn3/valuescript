@@ -30277,7 +30277,7 @@
      ;; vanilla 1BRC fold, serial 100k): `get` 17 % of the process — contains? then get, each minting its own key leaf
      ;; and leaving it to the unit's toss
      (wasm/defn pm_hm_get3 {:export "prog:vs.core/rt-hm-get3"} [m k nf]
-       (wasm/let [x 0 r 0]
+       (wasm/let [x 0 r 0 d :- :f64 0]
          ;; the two legs free the mint they are handed (leg:r.cp / leg:r.g), so each gets its own
          (wasm/when (wasm/zero? (wasm/bit-and (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 237)) (wasm/zero? (sortedp m))))
            (wasm/return (wasm/if (wasm/= (f760 m (k7tokey k)) (box_bool 1)) (f742 m (k7tokey k)) nf)))
@@ -30285,6 +30285,12 @@
          (wasm/when (wasm/bit-and (wasm/>u k 65535) (wasm/= (wasm/i32-load k) 1802988646))
            (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
              (wasm/return (pg_hm_get_kw m k nf))))
+         ;; an INTEGER key ($ksw_iv's two shapes: a raw sub-64K scalar, an INT32 box) probes through the same scratch
+         ;; ($pg_hm_get_num at the module's end): the double $k7tokey would hand kernel tkn, shape for shape
+         (wasm/when (ksw_iv k)
+           (wasm/set! d (wasm/f64-convert-i32-u k))
+           (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+           (wasm/return (pg_hm_get_num m d nf)))
          (wasm/set! x (k7tokey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_get_or m x nf))
@@ -94795,6 +94801,54 @@
        (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
        (wasm/< (typed_kind x) 2))
      ;; ── THE KEYWORD DISPATCH ── end
+     ;; ── THE KEY SCRATCH, AN INTEGER KEY (P, 2026-12-08) ── appended, so no function index moves.
+     ;; rt-hm-get3's integer arm minted its key for every get: $k7tokey -> kernel tkn (a staging block, the 9-B leaf
+     ;; [0][the double] string_create copies it into, the staging block's free), hm_get_or_off's probe over that leaf's
+     ;; bytes, then the leaf's free — two allocations and two frees around one probe, where a keyword's get makes none
+     ;; (THE KEY SCRATCH above $key_scratch). An integer key now probes as a keyword does: its key bytes — tkn's own,
+     ;; the tag 0 and the double, 9 B — and their hash written in this thread's key scratch, the probe's out words read
+     ;; from it. Rule 12's four hold as they do for the keyword, by the same block and the same code shape:
+     ;; (a) the block is $key_scratch's, this instance's ThreadUnsafe_THW_KEY_SCRATCH, never stored and never shared;
+     ;; (b) it holds 9 bytes of a number and a hash: no value, and the answer is eve_slot_child of the out word, a value
+     ;;     of the map; $pg_hm_get_num is reached only from rt-hm-get3 (a get) — an assoc mints its own key as before;
+     ;; (c) every attempt writes the tag, the double and the hash before hm_get reads them, and voids the keyword memo
+     ;;     first (the length word @2040 = -1, kw-hash-memo's rule: set before any of the three is rewritten), so a
+     ;;     keyword probed next rewrites its own key; nothing is zeroed;
+     ;; (d) made once by $key_scratch with the tally quiet, freed by nothing, named by no slot, count or epoch.
+     ;; A probe that waits on a serve rewrites the key before it retries ($num_probe writes it on every call).
+     ;; The bytes are the mint's, so the answer is: $k7tokey hands tkn (f64.convert_i32_u x) for a raw sub-64K scalar
+     ;; and (f64.convert_i32_s payload) for an INT32 box — rt-hm-get3 passes the same double — and tkn's leaf is
+     ;; [0][that double, little-endian], which hm_get_or_off hashes (xxh3_128 over the 9 bytes) and probes with.
+     ;; MEASURED before (pair 6ef27a1a, native, the scoreboard, 3 processes): map-get-int 1,362 ns a get of a
+     ;; 1,000-entry map against kw-lookup's 351 for a keyword get of a 3-entry one. And in one loop over that
+     ;; 1,000-entry map (n 300,000, a box running a build beside it, so read the ratio):
+     ;; (vs.core/rt-hm-get3 m (rem i 1000) nil) 2,082 ns against 216 for (vs.core/rt-hm-get3 m :nokey nil), the
+     ;; scratch's probe of the same root.
+     (wasm/defn- num_probe [m :- :i32 d :- :f64]
+       (wasm/let [b 0]
+         (wasm/set! b (key_scratch))
+         (wasm/i32-store b -1 :offset 2040)                                   ;; the keyword memo is void: these bytes are a number's
+         (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
+         (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
+         (kernel/xxh3_128 (wasm/+ b 32) 9 (wasm/+ b 16))                      ;; the key's hash, as hm_get_or_off takes it
+         (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) 9 b) (wasm/i32-load b) -1)))
+     ;; the value under the number d in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
+     (wasm/defn- num_get [m :- :i32 d :- :f64 nf :- :i32]
+       (wasm/let [o 0]
+         (wasm/set! o (num_probe m d))
+         (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
+     (wasm/defn- pg_hm_get_num [a0 :- :i32 d :- :f64 a2 :- :i32]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (num_get a0 d a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; ── THE KEY SCRATCH, AN INTEGER KEY ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
