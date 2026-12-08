@@ -73,20 +73,42 @@
     ;; global's value is zeroed: so every printed item and defn is read back here and compared with the form it was
     ;; printed from, and one that does not read back equal (the skeleton's lossy bigint / float literals) is named and
     ;; refuses the census (exit 1) rather than reach the encoder changed.
+    ;; THE ONE MEMORY: a memory op's `:memory <name>` naming the module's one memory (its memory import's `:as`) is
+    ;; dropped from the defns' text — memory 0, the only memory transpile and the encoder write (2,772 ops spell it,
+    ;; `:memory data`, MEASURED 2026-12-08). The census's encoder is the installed pair's vs.wasm.encode, and the
+    ;; served one before 640d69c5075 refuses the option; this keeps the kernel leg off that lag. A second memory, or a
+    ;; `:memory` naming anything else, refuses the census.
     (let [items (rest k/module-form)
+          mems (keep (fn [f] (when (and (list? f) (= (first f) 'wasm/import) (some (fn [x] (= x :memory)) f))
+                               (second (drop-while (fn [x] (not= x :as)) f))))
+                     items)
+          mem0 (first mems)
+          dropped (atom 0)
+          strip (fn strip [f]
+                  (cond (list? f) (apply list (loop [xs (seq f) acc []]
+                                                (cond (nil? xs) acc
+                                                      (and (= (first xs) :memory) (next xs) (= (second xs) mem0))
+                                                      (do (swap! dropped inc) (recur (nnext xs) acc))
+                                                      :else (recur (next xs) (conj acc (strip (first xs)))))))
+                        (vector? f) (mapv strip f)
+                        :else f))
           defn? (fn [f] (and (list? f) (or (= (first f) 'wasm/defn) (= (first f) 'wasm/defn-))))
           cut (fn [f] (if (defn? f) (skel-item f) f))
           ctx-items (map cut items)
           ctx (str "(wasm/module " (cs/join " " (map pr-str ctx-items)) ")")
-          defs (filter defn? items)
+          defs (doall (map strip (filter defn? items)))
           lines (map pr-str defs)
+          other (filter (fn [l] (cs/includes? l ":memory ")) lines)
+          _ (when (or (> (count mems) 1) (seq other))
+              (println (str "CENSUS-INPUT REFUSED: memories " (pr-str (vec mems)) " · defns naming another " (count other)))
+              (System/exit 1))
           nl (filter (fn [l] (cs/includes? l "\n")) lines)
           lossy (keep (fn [[f l]] (when (not= f (read-string l)) (second f))) (map vector defs lines))
           ctx-lossy (keep (fn [[f g]] (when (not= f g) (if (defn? f) (second f) (take 2 f)))) (map vector ctx-items (rest (read-string ctx))))]
       (spit out ctx)
       (spit (nth args 2) (cs/join "\n" lines))
       (println (str "CENSUS-INPUT: items " (count items) " · defns " (count defs) " · context " (count ctx) " B · lossy "
-                    (+ (count lossy) (count ctx-lossy)) " · multi-line " (count nl)))
+                    (+ (count lossy) (count ctx-lossy)) " · multi-line " (count nl) " · one memory " mem0 " (dropped " @dropped ")"))
       (doseq [x (concat lossy ctx-lossy)] (println (str "LOSSY " (pr-str x))))
       (when (or (seq lossy) (seq ctx-lossy) (seq nl)) (System/exit 1)))
     (= mode "skeleton")
