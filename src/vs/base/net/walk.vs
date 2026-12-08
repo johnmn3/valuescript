@@ -58,6 +58,17 @@
     (when (nil? s) (throw (ex-info (str "walk: " n " bytes at " off " are outside the slab") {:off off :n n})))
     s))
 
+(def ^:private ZERO-SHA (apply str (repeat 64 "0")))
+(defn- own-sha
+  "the SHA @SHA-OFF of the block at off, as hex. A pending vector or list seal (eve.vs vec_seal_pending: a linear build's
+   root is sealed on first read) reads as 32 zero bytes, which no sealed block holds: the image cut (rt-block-image-bin,
+   eve_block_image) seals it, and the SHA is read again"
+  [off]
+  (let [h (bytes/hex (read! (+ off SHA-OFF) IMG))]
+    (if (= h ZERO-SHA)
+      (do (vs.core/rt-block-image-bin off) (bytes/hex (read! (+ off SHA-OFF) IMG)))
+      h)))
+
 (defn- u32 [b o] (bytes/read-u32le b o))
 (defn- popcount [x] (loop [x x c 0] (if (zero? x) c (recur (bit-and x (dec x)) (inc c)))))
 (defn popcount* "the set bits of a u32 (a hamt node's bitmaps)" [x] (popcount x))
@@ -362,7 +373,7 @@
   (let [off (root-off v)
         _ (refuse-struct! off)
         _ (refuse-sorted! off)
-        own (bytes/hex (read! (+ off SHA-OFF) IMG))
+        own (own-sha off)
         h (read! (+ off OWN) 1)]
     (if (and (= T-MAP (bytes/at h 0)) (= 1 (bit-and (bytes/at (read! (+ off ROOT-FLAGS) 1) 0) 1))) (xor-ee own) own)))
 

@@ -3305,6 +3305,13 @@
          (wasm/when (wasm/<u b (wasm/global-get HEADER_SIZE)) (wasm/return -1))
          (wasm/when (wasm/>u b (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return -1))
          (wasm/when (wasm/zero? (eve_ser_is_extcid_headed b)) (wasm/return -1))
+         ;; THE PENDING SEALS (vec_seal_pending, list_seal_pending): the image cut here is the block's seal image, and its
+         ;; reader checks it against the SHA @EXTCID_SHA_OFF (vs.base.net.walk walk-block!) — a pending vector or list root
+         ;; is sealed first, as _cc_seal seals one before it checks. MEASURED before (2026-12-08, pair 0d6e0e4e0ee,
+         ;; net_walk_test.vs): the walk of (read-string "[1 2 3]"), a linear build, threw "the image of block … hashes to
+         ;; b894f1a5…, its SHA is 0000…" (the 2026-12-04 suite the same, rerun251.txt)
+         (vec_seal_pending b)
+         (list_seal_pending b)
          (wasm/set! pay (_blk_payload b))
          (wasm/when (wasm/< pay 0) (wasm/return -1))
          ;; THE SEAL MISS (seal_block): an image cut over a deferred slot whose child is not resident would carry 32 zero
