@@ -161,26 +161,62 @@
                     :else -1)]
         (when (>= d 0) (recur (inc i) (+ (* v 16) d)))))))
 
+(def ^:private hex-pairs
+  "the 256 byte values as two lowercase hex digits each"
+  (vec (map (fn [i] (str (subs "0123456789abcdef" (quot i 16) (inc (quot i 16)))
+                         (subs "0123456789abcdef" (mod i 16) (inc (mod i 16)))))
+            (range 256))))
+
 (defn crc-line
   "an entry's record line: `<name> <sha> crc32:<8 lowercase hex>`"
   [name sha crc]
   (str name " " sha " crc32:" (hex8 crc)))
 
 (defn crc-lines
-  "the record lines of the entries that carry a :sha, sorted by name, newline-terminated (\"\" for none)"
+  "the record lines of the entries that carry a :sha, sorted by name, newline-terminated (\"\" for none) — one leaf,
+   each line crc-line's text"
   [entries]
-  (apply str (map (fn [e] (str (crc-line (:name e) (:sha e) (entry-crc e)) "\n"))
-                  (sort-by :name (filter :sha entries)))))
+  (let [es (vec (sort-by :name (filter :sha entries)))
+        out (b/leaf (reduce (fn [a e] (+ a (count (:name e)) (count (:sha e)) 17)) 0 es))]
+    (reduce (fn [p e]
+              (let [v (as-u32 (entry-crc e))
+                    p (b/put-str out p (:name e)) p (b/put8 out p 32) p (b/put-str out p (:sha e))
+                    p (b/put-str out p " crc32:")
+                    p (b/put-str out p (nth hex-pairs (bit-and (unsigned-bit-shift-right v 24) 255)))
+                    p (b/put-str out p (nth hex-pairs (bit-and (unsigned-bit-shift-right v 16) 255)))
+                    p (b/put-str out p (nth hex-pairs (bit-and (unsigned-bit-shift-right v 8) 255)))
+                    p (b/put-str out p (nth hex-pairs (bit-and v 255)))]
+                (b/put8 out p 10)))
+            0 es)
+    out))
+
+(defn- text-lines
+  "the lines of a text, cut at each newline; a last empty line is not one"
+  [t]
+  (let [n (count t)]
+    (loop [p 0 out (transient [])]
+      (if (>= p n)
+        (persistent! out)
+        (let [e (str/index-of t "\n" p) e (if (and e (>= e 0)) e n)]
+          (recur (inc e) (conj! out (subs t p e))))))))
+
+(defn crc-rows
+  "the record lines of a text as [name sha crc] rows, in the text's order; a line that is not
+   `<name> <sha> crc32:<8 hex>` (crc-line's shape) is skipped"
+  [text]
+  (persistent!
+    (reduce (fn [acc l]
+              (let [s1 (str/index-of l " ")
+                    s2 (when (and s1 (> s1 0)) (str/index-of l " " (inc s1)))
+                    c (when (and s2 (> s2 (inc s1))) (subs l (inc s2)))
+                    v (when (and c (= 14 (count c)) (str/starts-with? c "crc32:")) (hex-value (subs c 6)))]
+                (if (nil? v) acc (conj! acc [(subs l 0 s1) (subs l (inc s1) s2) v]))))
+            (transient []) (text-lines (or text "")))))
 
 (defn read-crc-lines
   "name -> {:sha s :crc n} from record lines; a line that is not `<name> <sha> crc32:<8 hex>` is skipped"
   [text]
-  (reduce (fn [m l]
-            (let [w (vec (remove #(= % "") (str/split l #" ")))
-                  c (when (= 3 (count w)) (nth w 2))
-                  v (when (and c (= 14 (count c)) (str/starts-with? c "crc32:")) (hex-value (subs c 6)))]
-              (if (nil? v) m (assoc m (nth w 0) {:sha (nth w 1) :crc v}))))
-          {} (str/split-lines (or text ""))))
+  (persistent! (reduce (fn [m [n s c]] (assoc! m n {:sha s :crc c})) (transient {}) (crc-rows text))))
 
 (defn with-cached-crcs
   "entries, each given the :crc its cached record line names when the line's sha is the entry's :sha; an entry with
@@ -190,6 +226,27 @@
           (let [hit (get cache (:name e))]
             (if (and hit (:sha e) (nil? (:crc e)) (= (:sha hit) (:sha e))) (assoc e :crc (:crc hit)) e)))
         entries))
+
+(defn with-crc-rows
+  "with-cached-crcs over a full set, without a map: `sorted` (entries sorted by :name, as zip64-store and crc-lines
+   sort them) walked beside `rows` (crc-rows of a crc-lines text, in the same order). Same result as with-cached-crcs
+   over (read-crc-lines text)."
+  [sorted rows]
+  (let [n (count sorted) m (count rows)]
+    (loop [i 0 j 0 out (transient [])]
+      (if (= i n)
+        (persistent! out)
+        (let [e (nth sorted i)]
+          (if (= j m)
+            (recur (inc i) j (conj! out e))
+            (let [r (nth rows j) nm (:name e) rn (nth r 0)
+                  c (if (= nm rn) 0 (compare nm rn))]
+              (cond (< c 0) (recur (inc i) j (conj! out e))
+                    (> c 0) (recur i (inc j) out)
+                    :else (recur (inc i) (inc j)
+                                 (conj! out (if (and (:sha e) (nil? (:crc e)) (= (nth r 1) (:sha e)))
+                                              (assoc e :crc (nth r 2))
+                                              e)))))))))))
 
 ;; ── STORE zip (deterministic) ─────────────────────────────────────────────────
 
@@ -230,38 +287,50 @@
                  (conj centrals (central-header nam crc size off))
                  (+ off (count rec))))))))
 
-(defn- u64-bytes [v] (b/join-bytes [(u32-bytes v) (u32-bytes 0)]))
+(def ^:private z64-local-head (b/bytes-of-ints [80 75 3 4 20 0 0 0 0 0 0 0 0 0]))           ;; sig, ver 20, flags/method/time/date 0
+(def ^:private z64-central-head (b/bytes-of-ints [80 75 1 2 45 0 20 0 0 0 0 0 0 0 0 0]))     ;; sig, made-by 45, needed 20, 0s
+(def ^:private z64-central-mid (b/bytes-of-ints [0 0 0 0 0 0 0 0 0 0 0 0]))                ;; extra, comment, disk, attrs 0
+
+(defn- put-u64 [buf p v] (b/put-i32 buf (b/put-i32 buf p v) 0))
 
 (defn zip64-store
   "zip-store's STORE zip with ZIP64 end records (APPNOTE 4.3.14/4.3.15), for more than a classic zip's 65,535
    entries (the records tree's frozen image: 110,905); central rows say version 45, sizes and offsets stay 32-bit
-   (under 4 GiB). Byte for byte the image-runner spike's pack-tree jar (docs/image-runner/image_jar.vs)."
+   (under 4 GiB). Byte for byte the image-runner spike's pack-tree jar (docs/image-runner/image_jar.vs). Written into
+   one leaf sized up front, each entry's crc and sizes once for both its headers (unit 11: the pieces-and-join body
+   took 19.9 s of a full-set pack, this one 3.4 s, the same bytes)."
   [entries]
-  (let [sorted (vec (sort-by :name entries))]
-    (loop [i 0 locals [] centrals [] off 0]
-      (if (= i (count sorted))
-        (let [cd (b/join-bytes centrals) n (count locals) z64-off (+ off (count cd))]
-          (b/join-bytes (concat locals
-                                [cd
-                                 (u32-bytes 101075792) (u64-bytes 44) (u16-bytes 45) (u16-bytes 45) (u32-bytes 0)
-                                 (u32-bytes 0) (u64-bytes n) (u64-bytes n) (u64-bytes (count cd)) (u64-bytes off)
-                                 (u32-bytes 117853008) (u32-bytes 0) (u64-bytes z64-off) (u32-bytes 1)
-                                 (u32-bytes 101010256) (u16-bytes 0) (u16-bytes 0) (u16-bytes 65535) (u16-bytes 65535)
-                                 (u32-bytes (count cd)) (u32-bytes off) (u16-bytes 0)])))
-        (let [e (nth sorted i)
-              nam (:name e)
-              bs (or (:bytes e) "")
-              crc (entry-crc e)
-              size (count bs)
-              rec (b/join-bytes [(local-header nam crc size) bs])]
-          (recur (inc i)
-                 (conj locals rec)
-                 (conj centrals (b/join-bytes [(u32-bytes 33639248) (u16-bytes 45) (u16-bytes 20) (u16-bytes 0)
-                                               (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u32-bytes crc)
-                                               (u32-bytes size) (u32-bytes size) (u16-bytes (count nam))
-                                               (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u16-bytes 0)
-                                               (u32-bytes 0) (u32-bytes off) nam]))
-                 (+ off (count rec))))))))
+  (let [es (vec (sort-by :name entries))
+        nn (count es)
+        loc (reduce (fn [a e] (+ a 30 (count (:name e)) (count (or (:bytes e) "")))) 0 es)
+        cds (reduce (fn [a e] (+ a 46 (count (:name e)))) 0 es)
+        out (b/leaf (+ loc cds 98))
+        heads (loop [i 0 p 0 acc (transient [])]
+                (if (= i nn)
+                  (persistent! acc)
+                  (let [e (nth es i) nam (:name e) bs (or (:bytes e) "") size (count bs)
+                        cs (b/leaf 12)
+                        _ (b/put-i32 cs (b/put-i32 cs (b/put-i32 cs 0 (entry-crc e)) size) size)
+                        q (b/put-str out p z64-local-head) q (b/put-str out q cs)
+                        q (b/put-u16 out q (count nam)) q (b/put-u16 out q 0)
+                        q (b/put-str out q nam) q (b/put-str out q bs)]
+                    (recur (inc i) q (conj! (conj! acc cs) p)))))
+        p (loop [i 0 p loc]
+            (if (= i nn)
+              p
+              (let [nam (:name (nth es i))
+                    q (b/put-str out p z64-central-head) q (b/put-str out q (nth heads (* 2 i)))
+                    q (b/put-u16 out q (count nam)) q (b/put-str out q z64-central-mid)
+                    q (b/put-i32 out q (nth heads (inc (* 2 i)))) q (b/put-str out q nam)]
+                (recur (inc i) q))))
+        p (b/put-i32 out p 101075792) p (put-u64 out p 44) p (b/put-u16 out p 45) p (b/put-u16 out p 45)
+        p (b/put-i32 out p 0) p (b/put-i32 out p 0) p (put-u64 out p nn) p (put-u64 out p nn)
+        p (put-u64 out p cds) p (put-u64 out p loc)
+        p (b/put-i32 out p 117853008) p (b/put-i32 out p 0) p (put-u64 out p (+ loc cds)) p (b/put-i32 out p 1)
+        p (b/put-i32 out p 101010256) p (b/put-u16 out p 0) p (b/put-u16 out p 0) p (b/put-u16 out p 65535)
+        p (b/put-u16 out p 65535) p (b/put-i32 out p cds) p (b/put-i32 out p loc)]
+    (b/put-u16 out p 0)
+    out))
 
 (defn pack-jar
   "Bytes of the vs_wasm_jar for label: META-INF/vs/caps.edn from lock :caps,

@@ -146,6 +146,23 @@
       (is (= 3 (count cache)))
       (is (= 3 (count (filter :crc (jar/with-cached-crcs crc-ents cache)))))
       (is (nil? (:crc (first (jar/with-cached-crcs (assoc-in crc-ents [0 :sha] "s-new") cache)))))))
+  (testing "the full-set walk (sorted entries beside the cache's rows) gives the map lookup's result"
+    (let [text (jar/crc-lines crc-ents)
+          sorted (vec (sort-by :name crc-ents))
+          changed (assoc-in sorted [1 :sha] "s-new")]
+      (is (= "a/fn.wasm" (first (first (jar/crc-rows text)))))
+      (is (= (jar/with-cached-crcs sorted (jar/read-crc-lines text)) (jar/with-crc-rows sorted (jar/crc-rows text))))
+      (is (= (jar/with-cached-crcs changed (jar/read-crc-lines text)) (jar/with-crc-rows changed (jar/crc-rows text))))
+      (is (nil? (:crc (nth (jar/with-crc-rows changed (jar/crc-rows text)) 1))))
+      (is (= 2 (count (filter :crc (jar/with-crc-rows (vec (rest sorted)) (jar/crc-rows text))))))
+      (is (= (apply str (map (fn [e] (str (jar/crc-line (:name e) (:sha e) (jar/crc32 (:bytes e))) "\n"))
+                             (filter :sha sorted)))
+             text))))
+  (testing "zip64-store's local records are zip-store's byte for byte (only the central rows' version and the ends differ)"
+    (let [c (jar/zip-store crc-ents) z (jar/zip64-store crc-ents) n (count c)
+          cd-off (+ (.charCodeAt c (- n 6)) (* 256 (.charCodeAt c (- n 5))))]
+      (is (= (.slice c 0 cd-off) (.slice z 0 cd-off)))
+      (is (= (+ (count c) 76) (count z)))))
   (testing "two cached packs are byte-identical to the uncached pack, classic and ZIP64"
     (let [once (jar/with-cached-crcs crc-ents (jar/read-crc-lines (jar/crc-lines crc-ents)))
           twice (jar/with-cached-crcs crc-ents (jar/read-crc-lines (jar/crc-lines once)))]

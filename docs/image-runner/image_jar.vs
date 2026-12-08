@@ -225,23 +225,32 @@
 ;; zip64-store (APPNOTE 4.3.14/4.3.15). THE CRC CACHE (REPORT §11 unit 11): a list line may carry the file's sha —
 ;; `<path> <sha>`, or `git ls-files -s`'s `<mode> <sha> <stage>\t<path>` as it prints — and pack-tree's optional
 ;; <crc-cache> holds the record lines `<path> <sha> crc32:<hex>` of the last pack: a file whose sha is unchanged takes
-;; its CRC from there, the rest are computed, and the cache is rewritten for the next pack. The jar's bytes are the
-;; uncached pack's either way. ──────
+;; its CRC from there (the sorted entries walked beside the cache's rows), the rest are computed, and the cache is
+;; rewritten for the next pack when a line would change. The jar's bytes are the uncached pack's either way. ──────
 
 (defn- list-row
   "a list line as {:name :sha}: `<path>`, `<path> <sha>`, or `<mode> <sha> <stage>\t<path>` (git ls-files -s)"
   [l]
   (let [t (str/index-of l "\t")]
     (if (and t (>= t 0))
-      {:name (subs l (inc t)) :sha (nth (str/split (subs l 0 t) #" ") 1)}
-      (let [w (str/split l #" ")] {:name (nth w 0) :sha (when (> (count w) 1) (nth w 1))}))))
+      (let [s1 (str/index-of l " ") s2 (str/index-of l " " (inc s1))]
+        {:name (subs l (inc t)) :sha (subs l (inc s1) (if (and s2 (>= s2 0) (< s2 t)) s2 t))})
+      (let [s (str/index-of l " ")]
+        (if (and s (>= s 0))
+          (let [s2 (str/index-of l " " (inc s))]
+            {:name (subs l 0 s) :sha (subs l (inc s) (if (and s2 (>= s2 0)) s2 (count l)))})
+          {:name l :sha nil})))))
 
 (defn- pack-tree! [root lst out & [cache-file]]
   (let [t0 (now)
         rows (mapv list-row (remove #(= % "") (str/split-lines (read-bytes lst))))
-        cache (if cache-file (let [r (wasi/path-read cache-file)] (jar/read-crc-lines (if (number? r) "" r))) {})
-        ents (jar/with-cached-crcs (mapv (fn [r] (assoc r :bytes (read-bytes (str root "/" (:name r))))) rows) cache)
+        crows (if cache-file (let [r (wasi/path-read cache-file)] (jar/crc-rows (if (number? r) "" r))) [])
+        ents (jar/with-crc-rows (vec (sort-by :name (mapv (fn [r] (assoc r :bytes (read-bytes (str root "/" (:name r)))))
+                                                            rows)))
+                                crows)
         hits (count (filter :crc ents))
+        ;; every entry hit a line and no line is left over: crc-lines would write the cache's own lines again
+        same (and (= hits (count ents)) (= hits (count crows)))
         caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
                                     :image {:tree "records" :files (count rows)}))
         t1 (now)
@@ -250,11 +259,11 @@
         zip (jar/zip64-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
         t3 (now)]
     (write-bytes! out zip 0)
-    (when cache-file (write-bytes! cache-file (jar/crc-lines ents) 0))
+    (when (and cache-file (not same)) (write-bytes! cache-file (jar/crc-lines ents) 0))
     (let [t4 (now)]
       (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (count zip) " · read "
                     (- t1 t0) " ms · crc " (- t2 t1) " ms (" hits " cached) · pack " (- t3 t2) " ms · write "
-                    (- t4 t3) " ms · total " (- t4 t0) " ms")))))
+                    (- t4 t3) " ms" (if (and cache-file same) " (cache unchanged)" "") " · total " (- t4 t0) " ms")))))
 
 (defn- extract-tree! [p dir]
   (let [t0 (now)
