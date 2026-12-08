@@ -1110,101 +1110,6 @@
 
 ;; ── linkstream: THE BUILDER LINK's stream from the tree alone ───────────────────────────────────────────────────
 
-(def ^:private corpus-order
-  ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
-   "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
-   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
-
-(defn cohost-order
-  "toolchain/cohost-closure.txt: the cohost family, corpus after src/vs's files (K6: the default core's own records)"
-  []
-  (let [b (read-bytes (join-path @vs-dir "toolchain/cohost-closure.txt"))] (if b (name-lines b) [])))
-
-(defn- linked-corpus [] (into corpus-order (cohost-order)))
-
-(defn eve-order []
-  (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
-
-(defn linkstream
-  "records.py linkstream: the builder link's stream from the tree at root into the directory outd (printed as
-   outd-label) -> 0; a stale record or a source outside the corpus throws"
-  [vsdir root outd outd-label]
-  (reset! vs-dir vsdir)
-  (let [outd outd
-        _ (mkdirs! outd)
-        entries (all-defs root)
-        [by-src src-order kern]
-        (reduce (fn [[by so kern] [_ d raw]]
-                  (let [r (read-record raw) s (:source r)]
-                    (if (contains? kernel-links (:link r))
-                      [by so (assoc kern s (inc (get kern s 0)))]
-                      [(update by s (fn [v] (conj (or v []) [d r]))) (if (contains? by s) so (conj so s)) kern])))
-                [{} [] {}] entries)]
-    (when (seq kern)
-      (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
-                     (b/join-bytes (interpose ", " (sort-strs (vec (keys kern))))) ")")))
-    (let [by-src (reduce dissoc by-src (eve-order))
-          corpus (set (linked-corpus))
-          unknown (sort-strs (filterv (fn [s] (not (contains? corpus s))) (vec (keys by-src))))]
-      (when (seq unknown)
-        (die 1 (cat* "linkstream: records from sources outside the corpus: ["
-                     (b/join-bytes (interpose ", " (map (fn [s] (cat* "'" s "'")) unknown))) "]")))
-      (let [[parts k ndefs unmatched]
-            (reduce
-             (fn [[parts k ndefs unmatched] src]
-               (let [defs (get by-src src)]
-                 (if (empty? defs) [parts k ndefs unmatched]
-                     (let [order (or (source-forms src) (die 1 (cat* "records: cannot read " src)))
-                           dig (fn [r] (when (:span r) (after-colon (:span r))))
-                           before? (fn [[_ x] [_ y]]
-                                     (let [ix (get order (dig x)) iy (get order (dig y))]
-                                       (cond (and ix iy) (or (< ix iy) (and (= ix iy) (< (b/cmp-bytes (:name x) (:name y)) 0)))
-                                             ix true
-                                             iy false
-                                             :else (< (b/cmp-bytes (:name x) (:name y)) 0))))
-                           defs (b/sort-by-index before? defs)
-                           [rec k clos unmatched]
-                           (reduce
-                            (fn [[rec k clos unmatched] [form [d r]]]
-                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))]
-                                (reduce
-                                 (fn [[rec k clos unmatched] m]
-                                   (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
-                                         mod (first (session-form canon (count (leaves-of r (get m "role")))))
-                                         lv (leaves-of r (get m "role"))
-                                         nm (mod-name m r)]
-                                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
-                                     [(conj rec (b/join-bytes
-                                                 (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (.-length nm)) nm (b/uleb (count lv))]
-                                                         (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (.-length leaf)) leaf]) (range) lv)
-                                                         [(b/uleb (.-length mod))])))
-                                      (inc k)
-                                      (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
-                                      unmatched]))
-                                 [rec k clos unmatched] (:mods r))))
-                            [[] k [] unmatched] (map-indexed vector defs))
-                           tail (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
-                                                      (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
-                                                      [(b/uleb 0)]))]
-                       [(conj (into parts rec) tail) k (+ ndefs (count defs)) unmatched]))))
-             [[] 0 0 []] (linked-corpus))
-            allrec (b/join-bytes parts)]
-        (write-bytes! (cat* outd "/all.rec") allrec)
-        (println (cat* "RECORDS-LINKSTREAM: " outd-label " · runs " (str (count by-src)) " · " (str ndefs) " definitions · " (str k)
-                       " modules · all.rec " (str (.-length allrec)) " B"))
-        (when (seq unmatched)
-          (doseq [n unmatched] (println (cat* "RECORDS-LINKSTREAM-STALE " n " (span matches no form of the current source)")))
-          (die 1 (cat* "linkstream: " (str (count unmatched)) " stale records — re-mint their files before linking")))
-        0))))
-
-;; ── evestream: eve's vendored records as one run ───────────────────────────────────────────────────────────────
-
-(defn- macro-leaf? "the :macro keyword as a leaf: `\\x02:macro` or `:macro`" [x]
-  (or (= x ":macro") (and (= (.-length x) 7) (= (.charCodeAt x 0) 2) (= (.slice x 1) ":macro"))))
-
-(defn- rest-arm? "a rest arm's name: `\\x01va<ns>/<name>`" [nm]
-  (and (>= (.-length nm) 3) (= (.charCodeAt nm 0) 1) (= (.slice nm 1 3) "va")))
-
 (defn- clo-leaves [lv] (filterv (fn [x] (starts? x "clo-")) lv))
 
 (defn- leaf-values "a record's leaves, role by role in the order the roles first appear (Python's dict order)" [r]
@@ -1228,6 +1133,137 @@
   (mapv (fn [m] (let [lv (leaves-of r (get m "role"))]
                   [m (first (session-form-of d (get m "file") (count lv))) lv]))
         (:mods r)))
+
+(defn- clo-cid? "a lifted closure's content address: `clo-` and 16 hex digits" [x]
+  (and (= (.-length x) 20) (starts? x "clo-")
+       (every? (fn [i] (let [c (.charCodeAt x i)] (or (<= 48 c 57) (<= 97 c 102)))) (range 4 20))))
+
+(def ^:private corpus-order
+  ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
+   "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
+   "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
+
+(defn cohost-order
+  "toolchain/cohost-closure.txt: the cohost family, corpus after src/vs's files (K6: the default core's own records)"
+  []
+  (let [b (read-bytes (join-path @vs-dir "toolchain/cohost-closure.txt"))] (if b (name-lines b) [])))
+
+(defn- linked-corpus [] (into corpus-order (cohost-order)))
+
+(defn eve-order []
+  (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
+
+(defn linkstream
+  "records.py linkstream: the builder link's stream from the tree at root into the directory outd (printed as
+   outd-label) -> 0; a stale record or a source outside the corpus throws"
+  [vsdir root outd outd-label]
+  (reset! vs-dir vsdir)
+  (let [outd outd
+        _ (mkdirs! outd)
+        entries (all-defs root)
+        [by-src src-order kern prov]
+        (reduce (fn [[by so kern prov] [_ d raw]]
+                  (let [r (read-record raw) s (:source r)]
+                    (if (contains? kernel-links (:link r))
+                      [by so (assoc kern s (inc (get kern s 0))) prov]
+                      [(update by s (fn [v] (conj (or v []) [d r]))) (if (contains? by s) so (conj so s)) kern
+                       (reduce (fn [prov m] (let [c (present m "cid")] (if (and c (or (not (contains? prov c)) (= (:name r) c))) (assoc prov c [d r]) prov))) prov (:mods r))])))
+                [{} [] {} {}] entries)]
+    (when (seq kern)
+      (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
+                     (b/join-bytes (interpose ", " (sort-strs (vec (keys kern))))) ")")))
+    (let [by-src (reduce dissoc by-src (eve-order))
+          corpus (set (linked-corpus))
+          unknown (sort-strs (filterv (fn [s] (not (contains? corpus s))) (vec (keys by-src))))]
+      (when (seq unknown)
+        (die 1 (cat* "linkstream: records from sources outside the corpus: ["
+                     (b/join-bytes (interpose ", " (map (fn [s] (cat* "'" s "'")) unknown))) "]")))
+      ;; K6: the cohost family is minted as a program (eve-mint), and a lifted closure is one content-addressed record whose
+      ;; source is its first minter — for 26 the cohost runs name, an eve source the builder stream leaves out (MEASURED
+      ;; 2026-12-07 over the landing's all.rec: clo-413984bb1c0f2815, cohost.adapter/installed's defonce thunk, carried by
+      ;; eve's data.cljc; the seal stopped at `RUN-TRIP form 106 clo-413984bb1c0f2815`). As evestream links a subset's,
+      ;; every closure a cohost record names and no linked record carries is linked from its carrier, transitively, at
+      ;; the head of the first cohost run, so the link reads it as program-minted. Only a closure's address is a want: a
+      ;; corpus leaf may be the bare string "clo-" (jit_wasm.vs names it).
+      (let [head (first (filterv (fn [s] (seq (get by-src s))) (cohost-order)))
+            have (set (for [[_ defs] by-src [_ r] defs m (:mods r) :when (present m "cid")] (get m "cid")))
+            want (vec (for [s (cohost-order) [_ r] (get by-src s) x (leaf-values r) :when (clo-cid? x)] x))
+            extra (loop [want want have have extra []]
+                    (if (empty? want) extra
+                        (let [cid (peek want) want (pop want)]
+                          (cond (contains? have cid) (recur want have extra)
+                                (not (contains? prov cid)) (die 1 (cat* "linkstream: no closure record carries " cid))
+                                :else
+                                (let [[d r] (get prov cid)
+                                      [want have extra] (reduce (fn [[want have extra] [m mod lv]]
+                                                                  (if (not= (get m "cid") cid) [want have extra]
+                                                                      [(into want (filterv clo-cid? lv)) (conj have cid) (conj extra [m mod lv r])]))
+                                                                [want have extra] (record-modules d r))]
+                                  (recur want have extra))))))]
+      (when (and (seq extra) (nil? head)) (die 1 "linkstream: closures to link and no cohost run to carry them"))
+      (when (seq extra)
+        (println (cat* "RECORDS-LINKSTREAM-EXTRAS: " (str (count extra)) " closures the cohost runs name, linked from their carriers at the head of " head)))
+      (let [[parts k ndefs unmatched]
+            (reduce
+             (fn [[parts k ndefs unmatched] src]
+               (let [defs (get by-src src)]
+                 (if (empty? defs) [parts k ndefs unmatched]
+                     (let [order (or (source-forms src) (die 1 (cat* "records: cannot read " src)))
+                           dig (fn [r] (when (:span r) (after-colon (:span r))))
+                           before? (fn [[_ x] [_ y]]
+                                     (let [ix (get order (dig x)) iy (get order (dig y))]
+                                       (cond (and ix iy) (or (< ix iy) (and (= ix iy) (< (b/cmp-bytes (:name x) (:name y)) 0)))
+                                             ix true
+                                             iy false
+                                             :else (< (b/cmp-bytes (:name x) (:name y)) 0))))
+                           defs (b/sort-by-index before? defs)
+                           ex (if (= src head) extra [])
+                           [rec0 k clos0]
+                           (reduce (fn [[rec k clos] [form [m mod lv r]]]
+                                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
+                                     [(conj rec (stream-entry form m r mod lv)) (inc k) (conj clos [(get m "cid") (get m "capc") (get m "argc")])])
+                                   [[] k []] (map-indexed vector ex))
+                           [rec k clos unmatched]
+                           (reduce
+                            (fn [[rec k clos unmatched] [form [d r]]]
+                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))]
+                                (reduce
+                                 (fn [[rec k clos unmatched] m]
+                                   (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
+                                         mod (first (session-form canon (count (leaves-of r (get m "role")))))
+                                         lv (leaves-of r (get m "role"))
+                                         nm (mod-name m r)]
+                                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
+                                     [(conj rec (b/join-bytes
+                                                 (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (.-length nm)) nm (b/uleb (count lv))]
+                                                         (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (.-length leaf)) leaf]) (range) lv)
+                                                         [(b/uleb (.-length mod))])))
+                                      (inc k)
+                                      (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
+                                      unmatched]))
+                                 [rec k clos unmatched] (:mods r))))
+                            [rec0 k clos0 unmatched] (map-indexed (fn [i x] [(+ (count ex) i) x]) defs))
+                           tail (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
+                                                      (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
+                                                      [(b/uleb 0)]))]
+                       [(conj (into parts rec) tail) k (+ ndefs (count ex) (count defs)) unmatched]))))
+             [[] 0 0 []] (linked-corpus))
+            allrec (b/join-bytes parts)]
+        (write-bytes! (cat* outd "/all.rec") allrec)
+        (println (cat* "RECORDS-LINKSTREAM: " outd-label " · runs " (str (count by-src)) " · " (str ndefs) " definitions · " (str k)
+                       " modules · all.rec " (str (.-length allrec)) " B"))
+        (when (seq unmatched)
+          (doseq [n unmatched] (println (cat* "RECORDS-LINKSTREAM-STALE " n " (span matches no form of the current source)")))
+          (die 1 (cat* "linkstream: " (str (count unmatched)) " stale records — re-mint their files before linking")))
+        0)))))
+
+;; ── evestream: eve's vendored records as one run ───────────────────────────────────────────────────────────────
+
+(defn- macro-leaf? "the :macro keyword as a leaf: `\\x02:macro` or `:macro`" [x]
+  (or (= x ":macro") (and (= (.-length x) 7) (= (.charCodeAt x 0) 2) (= (.slice x 1) ":macro"))))
+
+(defn- rest-arm? "a rest arm's name: `\\x01va<ns>/<name>`" [nm]
+  (and (>= (.-length nm) 3) (= (.charCodeAt nm 0) 1) (= (.slice nm 1 3) "va")))
 
 (defn evestream
   "records.py evestream: eve's vendored records as ONE run, a program link's run 0 (p.rec + m<k>.wasm, names, macros,
