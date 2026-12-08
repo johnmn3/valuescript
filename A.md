@@ -179,3 +179,22 @@ Landing of 6a83db568f3 (bin/vs build --land): RECORDS-CHECK 19095 · stale 0 · 
   does; the commit on main follows their results.
 ESC comparison stopped at 6 of 12 chunks for the landing (findings above stand); macros_by_name_test (2 failed on
   pair 5) is UNEXAMINED. Not done here: the native engine pack (key-touching) — NOT VERIFIED on John's Mac.
+
+STATUS — A — 2026-12-07 23:45 ET
+LANDED ON MAIN: 31878a6aff5 (pushed, fast-forward from 7c643032f60). It is ea4bfeab62f — the landing of ESC step c,
+  pair 358502397c1a0ff0 / core c4d61c26180cfdce / dev image cd9865efc8b57c14 key 358502397c1a0ff0-599850199bdb0c36,
+  over 6a83db568f3 — merged with P's two kernel fixes and their records (7c643032f60; clean, no pair file touched).
+  Verified on the cloud box: RECORDS-CHECK 19095 stale 0 doubled 0 · SPEED-GATE 1.01 PASS · unresolved callees CLEAN
+  (1106 sites, 45 names, 0 stale) · escape_analysis_test on the installed pair pass · tier 1 GREEN on the landing and
+  on the merge · ARTIFACT-FRESHNESS FRESH on the landing. NOT VERIFIED: John's Mac; the native engine pack (not rebuilt).
+  P's program_runtime.vs / core.vs fixes are in main's source and records but NOT in this pair: they need the next
+  landing (the kernel port re-encode).
+TIER 2 on the landed pair: gate-battery RED on two gates, both PRE-EXISTING (re-derived here):
+  - check-core-minimal: hello 2,023,569 B vs bound 797,000 B. The previous pair 919a8118a56dc79c (6a83db568f3) links
+    it at 2,023,186 B — the same FAIL; this landing adds 383 B, 4 functions. The bound is from 2026-10-27 (788,973 B).
+  - check-crypto-smoke: never reads the pair. It needs eve at ../../eve; run from /home/user/valuescript it reads
+    /home/user/eve and bb refuses eve.flat.chunk: "Can't have 2 overloads with same arity" (chunk.cljc:4234, FlatMap's
+    -lookup [_ k nf] under IMapSource and ILookup). Same on eve origin/main 068d85e — not the D9 commit (60f46ff).
+  host-smoke: first run stopped at its 1-hour background limit after ~42 min of cold AOT builds of the host programs
+  (the new pair invalidates the cache; 102 s is a warm price) with no result line; re-running now, 2-hour limit.
+NEXT: quote-dbl (disp-1207/a-quote-dbl eb95c25acd8, pushed): merge main, harvest, build, land.
