@@ -31976,6 +31976,32 @@
              (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
+     ;; THE SEAL MISS (kernel eve.vs seal_block / eve_block_image, 2026-12-08): an image cut, or a seal, over a deferred
+     ;; slot whose child's page is not resident faults that page in rather than fold 32 zero bytes for it — so the two
+     ;; rows that reach one with no other guard on the way, rt-block-image (a block of an adopted page, vs.merkle's cut)
+     ;; and rt-attest! (seal_block_attested over the block it is given), are guarded as every other reader is
+     (wasm/defn- pg_block_image [a0 a1 a2]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_block_image a0 a1 a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     (wasm/defn- pg_attest [a0 a1 a2]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/seal_block_attested a0 a1 a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
      (wasm/defn- pg_tkr [a0]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
@@ -32295,7 +32321,7 @@
        (wasm/when (wasm/<u x 65536) (wasm/return (cbox_i32 -5)))
        (wasm/when (wasm/zero? (bytesp ctx)) (wasm/return (cbox_i32 -5)))
        (wasm/when (wasm/not= (bytes_len ctx) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
-       (cbox_i32 (kernel/seal_block_attested x (bytes_flat ctx) (uzp mask))))
+       (cbox_i32 (pg_attest x (bytes_flat ctx) (uzp mask))))
      ;; (vs.core/rt-root-stamp! x prev epoch spec-id evaluator) — attest.vs root_stamp over the atom root x: prev nil (genesis)
      ;; or the 32-byte digest it replaced (EXTCID_PREV_ROOT_SIZE), epoch a number, spec-id 32 bytes (EXTCID_SPEC_ID_SIZE),
      ;; evaluator 16 bytes (EXTCID_EVALUATOR_SIZE); its code (0 stamped · -1 an attested record · -2 not a root), -5 when x
@@ -32509,10 +32535,10 @@
        (wasm/let [o 0 n 0 b 0 r 0]
          (wasm/set! o (uzp off))
          (wasm/when (wasm/<u o 65536) (wasm/return 0))
-         (wasm/set! n (kernel/eve_block_image o 0 0))
+         (wasm/set! n (pg_block_image o 0 0))
          (wasm/when (wasm/<= n 0) (wasm/return 0))
          (wasm/set! b (alloc_sized n))
-         (wasm/when (wasm/<= (kernel/eve_block_image o b n) 0)
+         (wasm/when (wasm/<= (pg_block_image o b n) 0)
            (free_sized b n)
            (wasm/return 0))
          (wasm/set! r (leaf_of_buf b n))

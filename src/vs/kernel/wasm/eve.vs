@@ -413,6 +413,11 @@
      ;; slot's in, seal_block / the vec node digest zero it first and store it into the block's own FLAGS after. Per
      ;; instance, as the defer flag: each thread's seals are its own (rule 11).
      (wasm/global ThreadUnsafe_EVE_SEAL_BITS {:mut :i32} 0)
+     ;; THE SEAL MISS: the first DEFERRED slot the walk in progress could not image — its child's page not resident here
+     ;; (_ser_deferred) — or 0. A digest or an image folded over such a slot is over 32 zero bytes, not the child's image,
+     ;; so neither is ever kept: seal_block and eve_block_image take the miss after their walk and fault its child in
+     ;; (_ser_miss_serve), then walk again. Per instance, as the defer flag; it holds an offset, never a value (rule 12).
+     (wasm/global ThreadUnsafe_EVE_SER_MISS {:mut :i32} 0)
      (wasm/global PT_ADOPTED_OWNER 2147483646)   ;; PHV2_OWNER of an adopted page: no thread's id, never 0 (L14 F5)
      (wasm/global PT_SPIN_LIMIT 16777216)         ;; a bounded wait on another thread's table write (L14 round 3)
      (wasm/global PT_EVICTED_MAGIC 1413699141)    ;; 'EVCT' LE: the magic an evicted adopted region's header carries (L14 unit 7)
@@ -1287,7 +1292,37 @@
      ;; walk — _seal_bits_store; a vec node's digest stores its own); ACTIVE, the HAS bits, EXT, ATTESTED and bits
      ;; 12..31 are left as found, and bytes 64..255 are never written. attest.vs seal_block_attested writes the band
      ;; and the flags, then calls here.
+     ;; THE SEAL MISS (ThreadUnsafe_EVE_SER_MISS, above): a walk that met a deferred slot whose child is not resident
+     ;; folded 32 zero bytes for it — a digest of no content. seal_block never keeps one: it takes the miss and faults the
+     ;; child in (_ser_miss_serve: eve_slot_child, THE PAGE FAULT the row's pg_* guard serves before it retries the row),
+     ;; then seals again. A builder meets such a slot only by COPYING slot bytes out of a block another slab wrote (a path
+     ;; copy of an adopted node — hamt.vs rebuild_*, collision_*, make_two_entry_node; vec.vs push_tail, pop_tail_leaf,
+     ;; trie_assoc_n, vec_copy_leaf_range, vec_slice_right; hm_persistent's seal of a transient's copied root slot): a
+     ;; slot this slab wrote (slot_store) names a child it resolved when it wrote it. Every row reaching those builders reads the source node's children through
+     ;; eve_slot_child and is guarded already (program_runtime.vs THE PAGE FAULT'S CATCH SITE). The pending seals
+     ;; (vec_seal_pending, list_seal_pending, sstruct_seal_pending) run from any slot_store, guarded or not, and seal
+     ;; blocks this slab built: they take _seal_block_walk and leave the miss unserved, as before.
      (wasm/defn seal_block {:return :none} [block_off payload_size]
+       (wasm/block done
+         (wasm/loop again
+           (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+           (_seal_block_walk block_off payload_size)
+           (wasm/br-if done (wasm/zero? (_ser_miss_serve)))
+           (wasm/br again))))
+
+     ;; _ser_miss_serve() → 1 when THE SEAL MISS was served (its child resolves now: walk again), 0 when there was none.
+     ;; The miss is taken (cleared) first; eve_slot_child answers the child, or throws THE PAGE FAULT — nothing is held
+     ;; across the throw: the walk's work block was freed before this runs. A deferred slot carries no scalar band, so
+     ;; the block pages' box refault never answers for it: a child it answers is one eve_slot_resolve finds now.
+     (wasm/defn- _ser_miss_serve []
+       (wasm/let [s :- :i32 (wasm/global-get ThreadUnsafe_EVE_SER_MISS)]
+         (wasm/when (wasm/zero? s) (wasm/return 0))
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+         (wasm/>u (eve_slot_child s) 0)))
+
+     ;; _seal_block_walk(block_off, payload_size) — one seal: the digest (THE SEAL IMAGE) into the SHA field, as above;
+     ;; a miss is left in ThreadUnsafe_EVE_SER_MISS for the caller.
+     (wasm/defn- _seal_block_walk {:return :none} [block_off payload_size]
        (wasm/let [f :- :i32 (wasm/i32-load (wasm/+ block_off (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)]
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS 0)
          (wasm/when (wasm/zero? (wasm/bit-and f (wasm/global-get EXTCID_F_ATTESTED)))
@@ -1477,17 +1512,21 @@
      ;; the owner stamp was masked to 0 for the seal and written back, the one mutable word under a seal (U8).
      (wasm/defn vec_seal_pending {:return :none} [blk]
        (wasm/let [prev :- :i32 0
-               bits :- :i32 0]
+               bits :- :i32 0
+               miss :- :i32 0]
          (wasm/when (wasm/zero? (vec_is_pending blk)) (wasm/return))
          ;; this seal may run INSIDE another block's seal walk (_ser_deferred → _slot_image → here): the walk's
-         ;; seal-equality accumulator (ThreadUnsafe_EVE_SEAL_BITS) is kept across it — the nested seal stores its own
-         ;; bits in its block's FLAGS, which the outer walk reads through _slot_image's tier 1
+         ;; seal-equality accumulator (ThreadUnsafe_EVE_SEAL_BITS) and its miss (ThreadUnsafe_EVE_SER_MISS) are kept
+         ;; across it — the nested seal stores its own bits in its block's FLAGS, which the outer walk reads through
+         ;; _slot_image's tier 1. It runs from any slot_store, guarded or not, so its own miss is not served (seal_block)
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))
          (wasm/set! prev (eve_defer_seal_set 0))
          (wasm/if (wasm/= (wasm/i64-load blk :memory data) (wasm/global-get VEC_ROOT_CID_LO))
-           (seal_block blk (wasm/global-get VEC_ROOT_PAYLOAD))
-           (seal_block blk (wasm/global-get VEC_NODE_PAYLOAD)))
+           (_seal_block_walk blk (wasm/global-get VEC_ROOT_PAYLOAD))
+           (_seal_block_walk blk (wasm/global-get VEC_NODE_PAYLOAD)))
          (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS miss)
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
      ;; ── THE PENDING LIST SEAL (seal at the crossing, GEOMEAN-LEVERS §4.2 P5 / §7, ruled 2026-12-02) ──────────────────
@@ -1505,12 +1544,15 @@
        (_sha32_zero blk))
      (wasm/defn list_seal_pending {:return :none} [blk]
        (wasm/let [prev :- :i32 0
-               bits :- :i32 0]
+               bits :- :i32 0
+               miss :- :i32 0]
          (wasm/when (wasm/zero? (list_is_pending blk)) (wasm/return))
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (vec_seal_pending)
          (wasm/set! prev (eve_defer_seal_set 0))
-         (seal_block blk (wasm/global-get LIST_ROOT_PAYLOAD))
+         (_seal_block_walk blk (wasm/global-get LIST_ROOT_PAYLOAD))
          (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS miss)
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
      ;; ── THE PENDING STRUCT SEAL (c-speed U2.1 K6b; PLAN.md §2.B 2 "Content address" and B-1.0) ──────────────────────
@@ -1583,15 +1625,18 @@
      (wasm/defn sstruct_seal_pending {:return :none} [blk]
        (wasm/let [prev :- :i32 0
                bits :- :i32 0
+               miss :- :i32 0
                stride :- :i32 0]
          (wasm/when (wasm/zero? (_sst_is_pending blk)) (wasm/return))
          (wasm/set! stride (shape_stride (struct_shape blk)))
          (wasm/when (wasm/<u stride 8) (wasm/return))
          (wasm/when (wasm/>u (wasm/+ 256 stride) (eve_block_alloc_size blk)) (wasm/return))
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (vec_seal_pending)
          (wasm/set! prev (eve_defer_seal_set 0))
          (_sst_seal_publish blk (wasm/- stride 1))
          (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SER_MISS miss)
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
      ;; _vec_leaf_hash(node, from, to) — the one vec node digest: [tag+flags+pad:9] then each occupied slot's image
@@ -1754,15 +1799,22 @@
      ;; slot_store would have written eagerly) in place of the zeros — so the digest of the same content is the eager
      ;; digest (L14 C5 / L09 C13) and the slot still reads 32 zero bytes after: VSv1 never wrote an on-demand SHA back
      ;; into the parent (1b37d45e:src/vs/eve/hamt.js:157-168). 0 when the child is not resident (eve_slot_resolve):
-     ;; nothing fed, the field is taken as it is. The image is computed into a call-local EXTCID_CORE-byte block
-     ;; (_slot_image writes its SHA field), freed before returning; F12: the exhaustion sentinel takes the emergency
-     ;; block's temp partition under its spinlock, never a trap.
+     ;; nothing fed and the slot recorded as THE SEAL MISS (ThreadUnsafe_EVE_SER_MISS, the first one a walk meets) —
+     ;; the walk's digest or image is then over 32 zero bytes, and its caller discards it, faults the child in and walks
+     ;; again (_ser_miss_serve). MEASURED before (atom.broker e2e lane B3, remove-member, 2026-12-08): a path copy of an
+     ;; adopted HAMT node kept its deferred :messages slot, whose page the writer had not faulted in; seal_block folded the
+     ;; zeros (header f1d44ef7…), the cut faulted the page in and imaged the child (da546302…), and the broker refused the
+     ;; opening (claim/opening-hash) — five nodes, each header the SHA of its image with its deferred bands zeroed. The
+     ;; image is computed into a call-local EXTCID_CORE-byte block (_slot_image writes its SHA field), freed before
+     ;; returning; F12: the exhaustion sentinel takes the emergency block's temp partition under its spinlock, never a trap.
      (wasm/defn- _ser_deferred [w ps h]
        (wasm/let [c :- :i32 (eve_slot_resolve h)
                t :- :i32 0
                emerg :- :i32 0]
          (wasm/when (wasm/<= c 0)
            (_seal_bits_or (wasm/global-get EXTCID_F_IDENT))   ;; not resident: what lies beneath is unknown here
+           (wasm/when (wasm/bit-and (wasm/< c 0) (wasm/zero? (wasm/global-get ThreadUnsafe_EVE_SER_MISS)))
+             (wasm/global-set ThreadUnsafe_EVE_SER_MISS h))
            (wasm/return 0))
          (wasm/set! t (rt_alloc_manual (size_to_class (wasm/global-get EXTCID_CORE))))
          (wasm/when (wasm/< t 0)
@@ -3255,17 +3307,24 @@
          (wasm/when (wasm/zero? (eve_ser_is_extcid_headed b)) (wasm/return -1))
          (wasm/set! pay (_blk_payload b))
          (wasm/when (wasm/< pay 0) (wasm/return -1))
-         (wasm/set! w (rt_alloc_manual (size_to_class (wasm/global-get SER_W_SHA))))
-         (wasm/when (wasm/< w 0) (wasm/return -2))
-         (wasm/i32-store (wasm/+ w (wasm/global-get SER_W_OUT)) 0 :memory data)
-         (_ser_walk w 4 b pay)
-         (wasm/set! len (wasm/i32-load (wasm/+ w (wasm/global-get SER_W_OUT)) :memory data))
-         (wasm/when dst
-           (wasm/if (wasm/>u len cap)
-             (wasm/set! len -3)
-             (wasm/do (wasm/i32-store (wasm/+ w (wasm/global-get SER_W_OUT)) dst :memory data)
-                      (_ser_walk w 2 b pay))))
-         (wasm/drop (free_block_off w))
+         ;; THE SEAL MISS (seal_block): an image cut over a deferred slot whose child is not resident would carry 32 zero
+         ;; bytes for it, an image of no content — the miss is served (its child faulted in) and the image cut again
+         (wasm/block done
+           (wasm/loop again
+             (wasm/global-set ThreadUnsafe_EVE_SER_MISS 0)
+             (wasm/set! w (rt_alloc_manual (size_to_class (wasm/global-get SER_W_SHA))))
+             (wasm/when (wasm/< w 0) (wasm/return -2))
+             (wasm/i32-store (wasm/+ w (wasm/global-get SER_W_OUT)) 0 :memory data)
+             (_ser_walk w 4 b pay)
+             (wasm/set! len (wasm/i32-load (wasm/+ w (wasm/global-get SER_W_OUT)) :memory data))
+             (wasm/when dst
+               (wasm/if (wasm/>u len cap)
+                 (wasm/set! len -3)
+                 (wasm/do (wasm/i32-store (wasm/+ w (wasm/global-get SER_W_OUT)) dst :memory data)
+                          (_ser_walk w 2 b pay))))
+             (wasm/drop (free_block_off w))
+             (wasm/br-if done (wasm/zero? (_ser_miss_serve)))
+             (wasm/br again)))
          len))
 
      ;; _tier2_span(lo, hi) → the payload bytes of a scalar a slot images inline (_slot_image tier 2: [type CID 16]
