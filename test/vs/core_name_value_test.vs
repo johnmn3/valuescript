@@ -1,3 +1,4 @@
+;; vs-test-timeout: 900 — MEASURED 2026-12-08 on pair 0d6e0e4e0ee, --jobs 1: compile ~165 s, run step ~405 s (the program alone, without vs.thread, runs in 1 ms: the step composes vs.thread); timed out at the 60 s default; 5/5 at 600
 ;; core_name_value_test.vs — a bare clojure.core name read AS A VALUE in one namespace is clojure.core's, whatever
 ;; another namespace of the program defines under the same name.
 ;;

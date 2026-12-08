@@ -1,3 +1,4 @@
+;; vs-test-timeout: 300 — MEASURED 2026-12-08 on pair 0d6e0e4e0ee, --jobs 1: compile ~288 s, run ~90 s (timed out at the 60 s default; 21/21 at 600)
 (ns net-record-adopt-test
   "A RECORD off the wire (eve.net.route kind 4: image ‖ band, its seal SHA-256(image ‖ band), aegis FORMAT.md §2.6) is
    adopted by the kernel under its key with its band (vs.core/rt-block-adopt-record!, attest.vs eve_block_adopt_record):
