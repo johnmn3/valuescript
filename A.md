@@ -132,3 +132,20 @@ Pair 5 (00eed00776d, change list frozen in its commit message) building since th
   params-renamed inline, T8 wrappers undone in a rewritten let, the read-through heads. Each exercised over pair 4 from a
   program before the build (VERIFIED, .work/esc/bis/zzr.vs).
 Merged main 624a050ba1b into a-esc-c (13efea48eb9): docs, receipts and key-touch.sh only, no corpus file.
+
+STATUS — A — 2026-12-07 20:11 ET
+Pair 5 (00eed00776d + records d8961c1c325) linked 358502397c1a0ff0, RECORDS-CHECK definitions 19095 · stale 0 ·
+  doubled 0 (VERIFIED 7:43 PM ET). escape_analysis on it: 72 passed, 0 failed (VERIFIED, after 6a83db568f3 made two of
+  my new fixtures cell maps — ESC inlines a seen callee only for a cell map; a plain cell passed bare stays refused, r2).
+  wasmtime, 10,000 writes, shipped -> pair 5 (VERIFIED):
+    q-mb7 51,201 -> 348 · q-modi 51,201 -> 346 · q-try-modi 61,216 -> 351 · q-loop-stmt 51,195 -> 344
+    q-vdot 57,098 / 51,195 -> 6,247 / 344 · q-vol 9,649 -> 9 · q-try 9,873 -> 11 · q-case 6,512 -> 9 · q-case-tail 9
+  Refusal fixtures keep their cells, every answer right: r-future 10,126 r-stored 9,817 r-captured 9,650
+    r-unseen-callee 19,316 r-vfuture 51,264 r-vcaptured 51,196 r-vescape 51,200 r-try-catch 9,752 r-case-future 78.
+  A1's done-bar against these: carried loop fires on q-mb7 (trace "carried loop" + "let rewritten") · q-mb7 pin 51,199
+  -> 348 · q-vdot 344 / 6,247 (twice: pair 4 6,248/344, pair 5 6,247/344) · try and case loop tails lose their cell
+  (q-try 11, q-case 9) · refusal fixtures keep their cells. All VERIFIED on the cloud box; NOT VERIFIED on John's Mac.
+The container restarted mid-run (cause: don't know); everything on disk survived, the three queued jobs did not.
+  Re-queued, now chunked so a restart costs one chunk: the 219 ESC-candidate test files on pair 5, then the same on the
+  shipped pair from a clean main worktree (624a050ba1b); then the census on pair 5 (coverage after: pair 4 rewrote 91
+  lets of 682).
