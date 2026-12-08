@@ -12,6 +12,7 @@ case $s in */*) d=${s%/*} ;; *) d=. ;; esac
 r=$d/..
 n=$r/src/engine/aot/out/vs
 if [ "${VS_ENGINE:-}" = wasmtime ]; then exec bash "$r/scripts/vs-wasm-leg" --cli "$@"; fi
+u=${n%/vs}/pin.unpacked; [ -x "$n" ] && [ -f "$u" ] && [ "$r/toolchain/engine-prebuilt/pin.h" -nt "$u" ] && "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check >&2
 [ -x "$n" ] || [ "${VS_PREBUILT:-1}" = 0 ] || "$r/toolchain/engine-prebuilt/fetch.sh" "$r" >&2
 [ -x "$n" ] && VS_LAUNCHER=$s exec "$n" "$@"
 echo "vs: no native engine for this host: no pinned pack fetched (no pin, a digest mismatch, or the fetch failed). VS_ENGINE=wasmtime runs the interpreter." >&2
