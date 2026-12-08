@@ -32,7 +32,7 @@ export class ProgramDO {
     const key = ctx.id ? String(ctx.id) : '', prev = LIVES.get(key);
     this.live = new Live((e, own) => {
       const me = this, timers = new Map(); this.timers = timers;       // a fresh program has no timers of the one that died
-      const p = new Program(program, { env: envOf(e, { VS_HOST: 'cloudflare-do', VS_HOST_OPS: 'http,fetch,timer,kv,sql,do,binding,analytics,idb,random,ws' }) });
+      const p = new Program(program, { env: envOf(e, { VS_HOST: 'cloudflare-do', VS_HOST_OPS: 'http,fetch,timer,kv,sql,do,binding,analytics,idb,random,ws,d1' }) });
       p.ops = bindOps(p, {
         ...own,
         fetch: commonOps.fetch,
