@@ -129,3 +129,21 @@ Should a collection value get its ExtCID digest only when its identity is first 
   (baseline job `/scratch-esc/job-p5-base.sh`, held behind ER-15 on heavy.lock).
 - Identity (§4): not yet read. The first run used `VS_WORKERS=1`, which `bin/vs` now refuses ("use --max-threads"), so both
   runs exited with rc 2. The baseline job reruns it with VS_MAX_THREADS=1.
+
+## 9. Crossing #11 in K-1 (agent B, disp-1207/k1, 2026-12-08)
+
+- Baseline (VERIFIED, 2026-12-08 10:25 AM ET): the eight files of §8's tail run against main's eager pair 358502 (core-less,
+  `VALUESCRIPT_PATH`) give `files=8 pass=2 fail=1 walled=5`. attestation and meter_input pass there. binary_abi (97/2),
+  merkle_eq, merkle_sorted, merkle_diff, struct_value_digest and net_walk fail or wall on main as well. So the shipped
+  builder walls §8's six the same way, and net_walk does not compile at all.
+- On the K-1 probe 4c3a68352a636fcf, three regressions belong to P5, each a raw read of a pending block's own SHA:
+  - net_walk: `walk-block!`, "its SHA is 0000…";
+  - meter_input: 21 failures, every commitment all zeros, then `:node-band`;
+  - attestation: 2 failures, the twins and the parents compared zero to zero.
+- The fixes:
+  - `pm_block_image` (`rt-block-image`, and so `-bin`) calls `coll_seal_pending` before it cuts the image, because the
+    wire is a crossing (5fff9a57b4b).
+  - `meter/input.vs` `opening` fills each zero slot band of the root and the path blocks from the kernel's image
+    (`banded`, 235fe74fb08).
+  - `attestation_test.vs` reads each SHA through `h/seal-verify` (58a0fb467f8).
+- Results: attestation on the probe gives 82 passed, 0 failed (VERIFIED). The two kernel-side fixes need the rebuilt pair.
