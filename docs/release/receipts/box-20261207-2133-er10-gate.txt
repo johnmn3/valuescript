@@ -1,0 +1,96 @@
+== host
+Linux vm 6.18.44-fc-v1300 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+
+tip 8062c6b67811dcf81920e685e1904691b114ba22 key dcc1e17d29594d57
+clone /home/user/c-fresh2  XDG_CACHE_HOME /tmp/vs-seat-cache.RgcU16 (empty)
+src/engine/aot/out absent (fresh)
+Mon Dec  7 21:33:14 UTC 2026
+ 21:33:14 up 52 min,  0 user,  load average: 1.05, 2.00, 2.02
+/dev/vda        252G   21G   49G  30% /
+wasmtime: /home/user/c-nocc/bin/wasmtime wasmtime 45.0.1 (83166ba31 2026-06-05)
+cc on PATH: none
+== vs --version (first launch: fetches and unpacks the pinned engine pack)
+vs: this tree pins a newer records release than the installed one; `bin/vs upgrade` moves up (fetch + verify, no compile)
+vs: fetching the linux-x86_64 prebuilt engine (sha256 24edfe431aea…)
+vs: using the pinned linux-x86_64 prebuilt engine
+vs: the front is the committed seed /home/user/c-fresh2/src/vs/main/front.wasm (its sources unchanged)
+vs 0.0.1
+wall 15504 ms rc 0
+== vs upgrade (engine pack, then records; its RELEASE line names fetch/verify/layout)
+vs: using the pinned linux-x86_64 prebuilt engine
+release-store pull: 7 blobs copied from r8-artifacts/records-image into /tmp/vs-seat-cache.RgcU16/vs/release/store
+RELEASE hydrate: none -> 0.9.5.5 · layout 503c5facaf94d0e8-9433154a94fb9e67 · caps re-verified 16810 records · fetch 1363 ms · verify 316284 ms · layout 5838 ms
+vs 0.0.1
+wall 332860 ms rc 0
+== vs release check
+RELEASE-CHECK: OK 0.9.5.5 · base 503c5facaf94d0e8 · chain 5 · caps libraries 175
+wall 751 ms rc 0
+== -e (+ 1 2 3) #1
+6
+vs: -e: this form ran interpreted (238 ms); compiling it in the background (log: /tmp/vs-seat-cache.RgcU16/vs/run-e-tier/9b4a1e3ea1e975fffe09eb1244ef7a64d49642a720707085df114772cab2b93f/log) — its next run is native
+vs: -e: building this commit's fast evaluator in the background (log: /tmp/vs-seat-cache.RgcU16/vs/run-e-snap/c60a5c0c9105e6199d1fc00807064cbc22e6009c2425182fac1b6561b2c12829/log); new expressions get fast once it finishes
+wall 327 ms rc 0
+== -e (+ 1 2 3) #2 (gate: prints 6, <= 50 ms)
+6
+wall 188 ms rc 0
+== settle (the background work the cold runs started; cap 600 s)
+running at the start (pid args):
+   2233 bin/../src/engine/aot/out/vs -e (+ 1 2 3)
+   2234 bin/../src/engine/aot/out/vs -e (+ 1 2 3)
+   2236 bin/../src/engine/aot/out/vs -e (+ 1 2 3)
+   2238 /home/user/c-fresh2/src/engine/aot/out/vs-load --host --inherit-env --env VSROOT=/home/user/c-fresh2 --env PWD=/home/user/c-fresh2 --env VS_FRONT=/tmp/vs-seat-cache.RgcU16/vs/aot/front/%home%use
+   2247 /home/user/c-fresh2/src/engine/aot/out/vs-load --inherit-env --dir / :/ /home/user/c-fresh2/src/engine/aot/prebuilt/830e8e02c50da5164eb219ff5b14c418aa8f0ee81a9c04fd9e14278e763ae137/linux-x86_64/
+settle: background work ended after 267693 ms
+== -e (+ 1 2 3) #3, after the settle (warm; informative, not the gate)
+6
+wall 149 ms rc 0
+== fib 25 -e #1
+75025
+vs: -e: this form ran interpreted (3552 ms); compiling it in the background (log: /tmp/vs-seat-cache.RgcU16/vs/run-e-tier/7624527150ba63e389146a0b4bac4a8f1de6c5e43c28ba0088dcb5acd2187410/log) — its next run is native
+wall 3640 ms rc 0
+== fib 25 -e #2
+75025
+wall 4009 ms rc 0
+== fib 25 -e #3
+75025
+wall 3767 ms rc 0
+== fib 30 -e
+832040
+vs: -e: this form ran interpreted (40929 ms); compiling it in the background (log: /tmp/vs-seat-cache.RgcU16/vs/run-e-tier/ee13076d766efe5095ed85e9a96a89d585e816bb59c996776dcc6edb4ab71e03/log) — its next run is native
+wall 41024 ms rc 0
+== new expression tier-up: (do (defn- s1796679864 [n] (if (< n 2) n (+ (s1796679864 (- n 1)) (s1796679864 (- n 2))))) (println (s1796679864 25)))
+run 1 at +5 ms: wall 3801 ms -> 75025
+run 2 at +4316 ms: wall 3757 ms -> 75025
+run 3 at +8581 ms: wall 4111 ms -> vs: -e: this form ran interpreted (4010 ms); compiling it in the background (log: /tmp/vs-seat-cache.RgcU16/vs/run-e-tier/cfd7b9561d5c7cf31d5775962025ed6a58b8a392b80d5943fcda203f9687ec14/log) — its next run is native
+run 4 at +13201 ms: wall 4131 ms -> 75025
+run 5 at +17843 ms: wall 3746 ms -> 75025
+run 6 at +22099 ms: wall 3640 ms -> 75025
+run 7 at +26247 ms: wall 3978 ms -> 75025
+run 8 at +30733 ms: wall 105174 ms -> 75025
+tier-up: not within 120 s ms after the first run started (8 runs)
+== process poll during a compiled -e (5 ms)
+running before the launch (not counted):
+   6366 bin/../src/engine/aot/out/vs -e (do (defn- s1796679864 [n] (if (< n 2) n (+ (s1796679864 (- n 1)) (s1796679864 (- n 2))))) (println (s1796679864 25)))
+   6367 bin/../src/engine/aot/out/vs -e (do (defn- s1796679864 [n] (if (< n 2) n (+ (s1796679864 (- n 1)) (s1796679864 (- n 2))))) (println (s1796679864 25)))
+   6369 /home/user/c-fresh2/src/engine/aot/out/vs-load --host --inherit-env --env VSROOT=/home/user/c-fresh2 --env PWD=/home/user/c-fresh2 --env VS_FRONT=/tmp/vs-seat-cache.RgcU16/vs/aot/front/%home%use
+   6588 /home/user/c-fresh2/src/engine/aot/out/vs-embed-native mesh /tmp/vs-run.1796679877561-3-0/e.threads.wasm --workers 4
+   6589 /home/user/c-fresh2/src/engine/aot/out/vs-aot --build /tmp/vs-run.1796679877561-3-0/e.threads.wasm
+   6725 /home/user/c-fresh2/src/engine/aot/out/cc-wasm-boot -O2 -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD -w -c -I/tmp/vs-seat-cache.RgcU16/vs/aot/141c4566831f76c47d250f87
+   6726 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/ --env PWD=/home/user/c-fresh2 --env TMPDIR=/tmp --argv0 clang /tmp/vs-seat-cache.RgcU16/vs/cc-wasm/llvm-x86_64-o2.98364-4068
+75025
+poll: 15 polls; SEEN under the launch: cc-wasm-boot wasmtime
+== summary
+gate: FAIL: -e (+ 1 2 3) second run, cold, 188 ms (bar <= 50 ms); after the settle 149 ms
+wall 15504 ms rc 0;wall 332860 ms rc 0;wall 751 ms rc 0;wall 327 ms rc 0;wall 188 ms rc 0;settle: background work ended after 267693 ms;wall 149 ms rc 0;wall 3640 ms rc 0;wall 4009 ms rc 0;wall 3767 ms rc 0;wall 41024 ms rc 0;tier-up: not within 120 s ms after the first run started (8 runs);poll: 15 polls; SEEN under the launch: cc-wasm-boot wasmtime;
+Mon Dec  7 21:46:40 UTC 2026
+ 21:46:40 up  1:06,  0 user,  load average: 2.36, 1.91, 1.82
+== cleanup: settle (cap 300 s), then stop what still runs against this run's cache
+running at the start (pid args):
+   6366 bin/../src/engine/aot/out/vs -e (do (defn- s1796679864 [n] (if (< n 2) n (+ (s1796679864 (- n 1)) (s1796679864 (- n 2))))) (println (s1796679864 25)))
+   6367 bin/../src/engine/aot/out/vs -e (do (defn- s1796679864 [n] (if (< n 2) n (+ (s1796679864 (- n 1)) (s1796679864 (- n 2))))) (println (s1796679864 25)))
+   6369 /home/user/c-fresh2/src/engine/aot/out/vs-load --host --inherit-env --env VSROOT=/home/user/c-fresh2 --env PWD=/home/user/c-fresh2 --env VS_FRONT=/tmp/vs-seat-cache.RgcU16/vs/aot/front/%home%use
+   6588 /home/user/c-fresh2/src/engine/aot/out/vs-embed-native mesh /tmp/vs-run.1796679877561-3-0/e.threads.wasm --workers 4
+   6589 /home/user/c-fresh2/src/engine/aot/out/vs-aot --build /tmp/vs-run.1796679877561-3-0/e.threads.wasm
+   6725 /home/user/c-fresh2/src/engine/aot/out/cc-wasm-boot -O2 -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD -w -c -I/tmp/vs-seat-cache.RgcU16/vs/aot/141c4566831f76c47d250f87
+   6726 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/ --env PWD=/home/user/c-fresh2 --env TMPDIR=/tmp --argv0 clang /tmp/vs-seat-cache.RgcU16/vs/cc-wasm/llvm-x86_64-o2.98364-4068
+settle: background work ended after 78446 ms
