@@ -171,3 +171,41 @@ NOT VERIFIED here:
 - wabt parity of the WAT-free kernel (no wabt on this box), so `--land` refuses, by its own gate.
 - The engine pins: K-1 changes `vs-boot.c` and `vs-embed-native.c`, so `toolchain/engine-prebuilt/` needs new packs at
   the landing.
+
+## The remaining reds fixed, unit 1's bar, the front (2026-12-08 12:41 PM – 1:41 PM ET)
+
+The named tests on probe 86ef3551, each failing file rerun after its fix (core-less, `VALUESCRIPT_PATH`):
+
+| file | was | fix | now |
+| --- | --- | --- | --- |
+| net_walk | 332/2, `value-key` "0000…" | walk `value-key` seals through `rt-seal-verify` (`5e792113b39`) | PASS 334 |
+| struct_value_digest | 19/4, 'Wrong number of args (4)' | `vs.merkle`'s claim-checker defs renamed `claim-*` (`5e792113b39`) | PASS 23 |
+| merkle_sorted | WALLED form 24 `vs.net.blobs/walk-all`, 23 unresolved callees (the same 23 on main's pair) | the first ns form names `vs.net.blobs`, which the launcher composes (`11494a2af98`) | PASS 142 |
+| binary_abi | 97/2 (on main too) | the byte span through `.slice`, `.substring`'s char answers, per docs/abi.md (`b9bbc65b0b9`) | PASS 101 |
+| merkle_diff | WALLED, compile timeout 600 s in the 22-file run | none: alone its compile is 7 min 39 s, exit 0 | PASS 3198 |
+| vs_bin | timeout 600 s in the 22-file run | none | PASS 35 alone |
+
+All 22 named files pass on this probe. Load is a real limit, though:
+- In the 22-file parallel run, merkle_diff and vs_bin hit the 600 s bound.
+- merkle_diff's compile alone is longer than its header's `vs-test-timeout: 300`.
+
+Unit 1's bar (`vs-boot --measure --manifest core.manifest`, pair 86ef3551, 1:09–1:10 PM ET):
+- `vs-boot: manifest: 2833 definitions, 3217 modules from 1 sources`.
+- `M build 3217 modules … failed 0`.
+- `M instantiate 3217 modules · … with a refused import 0 · failed 0`.
+- `M bind leaf-interned 24981`.
+- **`M bind refused 0`**, and 0 `X … UNRESOLVED` rows.
+
+The front: the committed seed was stale on 4 of its 28 sources.
+- `main/seslink.vs` and `main/run.vs` were K-1's.
+- `toolchain/records.vs` and `main/test.vs` were stale on main already.
+- It was re-minted with the installed pair (`1aa15a1720c`, front.wasm 7,341,452 B, sha256 6d0a172b6b7c41b9). 28/28 rows
+  are current, and a fresh cache adopts it byte-identical in 0.45 s.
+
+Main, by its own key report (`toolchain/engine-prebuilt/key-touch.sh origin/main HEAD`):
+- `landing fast-forward`, `key-touching: yes`.
+- `engine-sources: changed` (vs-boot.c, vs-embed-native.c).
+- `kernel: yes` (program_runtime, eve, hamt, hmemo, attest).
+
+So main moves only with new linux-x86_64 and darwin-aarch64 packs, which are the pack builder's. K-1 stays on
+`disp-1207/k1` for the pack builder to land.
