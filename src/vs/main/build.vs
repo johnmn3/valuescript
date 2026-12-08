@@ -883,15 +883,17 @@
 (defn mesh-link!
   "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
    (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
-   on stderr, then the sidecar (mesh-link-outputs)."
+   on stderr, then the sidecar (mesh-link-outputs). Under :mesh-only (THE INCREMENTAL RUN, where only the threads module
+   runs) there is no plain module: this is the stream's one link."
   [ctx lk stem]
   (when (= "1" (env ctx "VS_LINK_MESH"))
     (let [p (fn [s] (str lk "/" stem s))
-          plain (str lk "/.plain/" stem)]
+          plain (str lk "/.plain/" stem)
+          only (:mesh-only ctx)]
       (doseq [s [".threads.wasm" ".threads.names" ".threads.wasm.tcb.json"]] (fs/unlink (p s)))
       (fs/mkdirs (str lk "/.plain"))
-      (when (fs/rename (p ".wasm") (str plain ".wasm"))
-        (when (fs/file? (p ".names")) (fs/rename (p ".names") (str plain ".names")))
+      (when (or only (fs/rename (p ".wasm") (str plain ".wasm")))
+        (when (and (not only) (fs/file? (p ".names"))) (fs/rename (p ".names") (str plain ".names")))
         (let [art (artifact ctx)
               fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
               r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")] fdirs)
@@ -906,8 +908,9 @@
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
                   (errln! ctx (str "vs: the mesh link stopped (rc " rc ": " (cut160 (tail-line e)) "): the thread transform runs instead")))))
-          (fs/rename (str plain ".wasm") (p ".wasm"))
-          (when (fs/file? (str plain ".names")) (fs/rename (str plain ".names") (p ".names")))
+          (when-not only
+            (fs/rename (str plain ".wasm") (p ".wasm"))
+            (when (fs/file? (str plain ".names")) (fs/rename (str plain ".names") (p ".names"))))
           (fs/rm-rf (str lk "/.plain"))
           (err! ctx (render-lines (filter (fn [l] (str/starts-with? l "MESH")) (lines-of e))))
           (mesh-link-outputs ctx lk stem))))))
@@ -1714,6 +1717,8 @@
         (let [rc (cond
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
+                   ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
+                   (:mesh-only ctx) (do (mesh-link! ctx lk stem) (if (fs/file? (str lk "/" stem ".threads.wasm")) 0 1))
                    ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
                    ;; (attach-sourcemap's --records); before 2026-12-05 this link ran under VS_SOURCEMAP=0 and every
                    ;; program compiled over the served stream (aegis's client.wasm) carried no map

@@ -2156,7 +2156,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
 /* ── THE DUTIES THAT LEFT bin/vs (John 2026-12-08: the launcher takes less responsibility, the records more) ─────────
  * bin/vs is a stub again: it runs this launcher, or on a clone that has none fetches the pinned pack once and runs it.
  * Of the bash that grew back into it between 2026-12-01 and 12-07, what was not deleted outright (the clang.wasm
- * self-build, the leg's -e cache) lives here — the run cache's hand-off, `vs upgrade`, a stale engine's replacement,
+ * self-build, the leg's -e cache) lives here — `vs upgrade`, a stale engine's replacement,
  * the pin and release notices — or in the front (`vs release`, `vs hydrate`: src/vs/main/run.vs). Each applies only
  * to a launch through bin/vs ($VS_LAUNCHER, the stub's own path, unset here so no child inherits it); a direct run of
  * out/vs keeps its old answers (78 on a stale engine). */
@@ -2192,29 +2192,6 @@ static void retire_engine(const char *outd) {
 #endif
   unlink(to);
   if (rename(from, to) != 0 && errno != ENOENT) die(73, from, strerror(errno));
-}
-
-/* THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs run [--workers N] <file>` and `vs <file.vs>` go first to
- * `vs-embed mesh --run-cache` (src/term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and
- * the named session image's digest and runs it with no compile. A miss runs the stub again with VS_RUN_CACHE_MISSED=1,
- * cleared here, so the front's own run (src/vs/main/run.vs) takes it. VS_MESH_RUN_CACHE_SKIP=1 turns it off. */
-static void run_cache_handoff(const char *root, int argc, char **argv) {
-  if (getenv("VS_RUN_CACHE_MISSED")) { unsetenv("VS_RUN_CACHE_MISSED"); return; }
-  if (argc < 2) return;
-  const char *v = argv[1], *skip = getenv("VS_MESH_RUN_CACHE_SKIP");
-  size_t l = strlen(v);
-  if (strcmp(v, "run") != 0 && !(l > 3 && strcmp(v + l - 3, ".vs") == 0)) return;
-  if (skip && strcmp(skip, "1") == 0) return;
-  char emb[PATH_MAX + 32];
-  snprintf(emb, sizeof emb, "%s/src/term/hosts/c/vs-embed", root);
-  if (access(emb, X_OK) != 0) return;
-  char **av = calloc((size_t) argc + 4, sizeof *av);
-  if (!av) return;
-  av[0] = emb; av[1] = "mesh"; av[2] = "--run-cache"; av[3] = LAUNCHER;
-  for (int i = 1; i < argc; i++) av[i + 3] = argv[i];
-  av[argc + 3] = 0;
-  execv(emb, av);
-  free(av);   /* not run: the front's run takes it, as a miss would */
 }
 
 static int newer(const char *a, const char *b) {   /* a exists and is newer than b (b absent: newer) */
@@ -2417,7 +2394,6 @@ int main(int argc, char **argv) {
     const char *l = getenv("VS_LAUNCHER");   /* a launch through bin/vs: the duties that left it apply (above) */
     if (l && *l) { snprintf(LAUNCHER, sizeof LAUNCHER, "%s", l); unsetenv("VS_LAUNCHER"); }
   }
-  if (*LAUNCHER) run_cache_handoff(root, argc, argv);
   /* THE ENGINE IS CURRENT, or this says so loudly and stops (coordinator 2026-11-30 7:07 / 7:21 PM ET: never a silent
    * fallback). The engine in <aot>/out records what it was built from (<aot>/out/engine.sources, aot/build.c's last step,
    * engine-sources.h); a pull that changed one of those sources leaves an engine they no longer describe. A stat per
