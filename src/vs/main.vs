@@ -94,7 +94,11 @@
    "VS_RUN_CACHE" "VS_MESH_RUN_CACHE" "VS_INSPECT_BROKER" "VS_SOURCEMAP_CONTENT" "WASMTIME_C_API"
    ;; a page build's source map (build.vs attach-sourcemap, docs/sourcemap.md §"A page build in DevTools"). MEASURED
    ;; absent before (2026-12-05): VS_SOURCEMAP_EMBED=1 VS_SOURCEMAP_HYDRATE=1 `vs compile` attached the plain map
-   "VS_SOURCEMAP_EMBED" "VS_SOURCEMAP_HYDRATE" "VS_SOURCEMAP_HYDRATE_WINDOW" "VS_SOURCEMAP_RECORDS"])
+   "VS_SOURCEMAP_EMBED" "VS_SOURCEMAP_HYDRATE" "VS_SOURCEMAP_HYDRATE_WINDOW" "VS_SOURCEMAP_RECORDS"
+   ;; THE RECORDS RELEASE (vs.main.run release-store, hydrate-run): the store's place and the pull's opt-out, which bin/vs's
+   ;; bash honoured until the verbs moved here (2026-12-08). Read from the context, so unread until listed: MEASURED absent
+   ;; (2026-12-08, read from front.vs:25) — VS_RELEASE_STORE and VS_RELEASE_PULL=0 were silently ignored
+   "VS_RELEASE_STORE" "VS_RELEASE_PULL"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
