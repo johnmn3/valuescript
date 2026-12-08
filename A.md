@@ -279,3 +279,13 @@ No open branch of mine.
 READY disp-1207/a-run-session d2458bda95e base=ac7c97f02af key-touching=no kernel=no verified=tier1 GREEN; pack-shaped embedder (no jar.path/modc) runs `session exec lazy` 17.4 s first / 8.0 s second, 20/20 records from cache not-verified=mac/windows build of the edited embedder; needs a repack to reach users (2026-12-08 09:49 ET)
 
 READY disp-1207/a-run-session e6326a23890 base=0bb9c5dbd42 key-touching=yes kernel=yes verified=every `vs run <file.vs>` the session serves is THE INCREMENTAL RUN on the mesh (a thread a core, one-core too): definitions' records reused by span (C rows), only changed forms compile, one mesh link, map only on a trap; p.vs on linux-x86_64: unchanged 2.7-3.1 s, first run after an edit 19-29 s then 2.7-2.8 s, edited output correct (6 2470), a throw exits 1 with its RUN-TRIP row, -e 15 ms; whole-program run caches deleted with John's yes (run-fast, run-sha, run-mesh, the front's -e entry writer, vs.c's hand-off, vs-embed mesh --run-cache); records write keeps a held C row's record (held-record); boot.vs ses_cexec (C-row records run under exec), kernel encode parity 486/486, records check stale 0; tier1 GREEN on every commit not-verified=mac/windows; the whole suite; kept_digest_test.vs (was run_cache_key_test) not run; aot/vs.c's -e entry reader (eval_fast/eval_commit/tier-up, reads entries nothing writes now) and the wasmtime leg's run cache (bash) still to delete; vs-embed-native --run unused now; needs a seed re-mint + engine repack to reach users (2026-12-08 12:36 ET)
+
+STATUS — A — 2026-12-08 14:42 ET
+- ESC runtime A/B (pre-ESC pair 919a vs ESC pair 3585, 49 museum probes, wasmtime, 3 reps): VERIFIED. ESC fires on 3 of 49 —
+  atom_counter ×25.2, atom_vec_conj ×2.59, atom_map_accum ×1.65; outputs identical; other 46 within noise; geomean ×1.118.
+  lazy_primes 0.90 in all 3 reps (NOT VERIFIED as a regression: unconfirmed).
+- Gap analysis: G1 let-bound range bound boxes the counter; G2 the fused reduce's fallback refused the let (atom_vec_conj);
+  G3 the carried map never takes the in-place loop (vector?-only seed test + a hoist that needs a helper); G4 lazy_primes;
+  G5 the compiler's own records are not minted with ESC (compile speed unchanged until a re-mint — C's).
+- Remediation G1–G3 + the '[7.0] quote fix committed on disp-1207/a-run-session (869cd8364c7, merged over main 696e4b51dd9);
+  the one probe pair build is running now. NOT VERIFIED until it links and the tests + A/B re-run.
