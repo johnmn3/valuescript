@@ -32014,25 +32014,29 @@
      ;; rows that reach one with no other guard on the way, rt-block-image (a block of an adopted page, vs.merkle's cut)
      ;; and rt-attest! (seal_block_attested over the block it is given), are guarded as every other reader is
      (wasm/defn- pg_block_image [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_block_image a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_attest [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/seal_block_attested a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_tkr [a0]
