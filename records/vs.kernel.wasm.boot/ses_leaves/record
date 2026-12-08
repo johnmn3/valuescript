@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_leaves
 source src/vs/kernel/wasm/boot.vs
 span sha256:648b27200cf0d8782a49d0e558596ffa3e27a36cebf9113fc0b6b2d84e8e7cde 5054
-module kbody k1.body sha256:51d96e74bf3acda66f0a70df012fe12692c82aca261d05f82cd999c6ce6f4493 792 mode=k1
+module kbody k1.body sha256:c93d290833f205bcd8aabbd2e8adc0db2f94ab1c9f73d192359dd9871ebcb7cc 792 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
