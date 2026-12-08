@@ -21405,12 +21405,35 @@
      ;;     nothing.
      ;; (cas_scratch: its defn stands at the module's end — the merge of 2026-11-24 moved this lane's added defns behind stream 5's appended block, so no landed index moves)
      ;; (k_extcid_at: its defn stands at the module's end — the merge of 2026-11-24 moved this lane's added defns behind stream 5's appended block, so no landed index moves)
+     ;; THE PENDING WRITE (P, 2026-12-08). A blind write and an identity CAS never read a digest: kwrite's expected slot is
+     ;; atom_deref's own copy of the slot the atom holds, and kcas_id's compare is the addressing band (atom_cas_id,
+     ;; extcid_addr_equal: bytes 0..21). Yet both minted their slots with slot_store_root, which IMAGES the value — and
+     ;; the image of a fresh struct, vector or list SEALS it first (eve.vs _slot_image: sstruct_seal_pending,
+     ;; vec_seal_pending, list_seal_pending): a SHA over a value that the next write replaces, for a compare nothing
+     ;; makes. kwrite's CAS was atom_cas_x, which copied the installed slot twice more — the slot and the caller's
+     ;; own atom_deref copy of it — and compared the two copies' digest bands. MEASURED before (pair 6ef27a1a75a27abd,
+     ;; native, n 100,000, under build load): a
+     ;; reset! of an immediate 771 ns; of one of two records that already exist, turn about, 1,101 ns; of a record
+     ;; built for the write 4,377 ns (the scoreboard's stored-record 5,948 ns, stored-vec2 8,919, stored-map2 13,589).
+     ;; So both write their slots PENDING (kernel slot_store_root_deferred: the head — page CID, INNER_OFFSET, VERSION,
+     ;; FLAGS = ACTIVE — and a zero SHA band, all 64 B written: the form a var root's slot is born in, atom.vs
+     ;; atom_alloc_root and runtime.vs runtime_atom; this module's own katom_mint still mints a new atom's slot eagerly),
+     ;; and kwrite installs by atom_cas_id: the slot it read is the slot it replaces, by address, under WIP, and the
+     ;; displaced slot is reported as before. Nothing reads a digest that is not there: the one digest compare of an
+     ;; installed slot, atom_cas_x (kcas; atom_cas is its wrapper), resolves a zero band in its own copies before it
+     ;; compares (Landing C, atom.vs _extcid_resolve), as it does for a var root never written; every other reader of
+     ;; an installed slot takes atom_deref's copy and reads its INNER_OFFSET alone; a seal fold and rt-slot-text compute
+     ;; an image on demand (eve.vs: "zero SHA already means image not yet computed"). kcas keeps its eager slots: its
+     ;; compare is the digest's, so at most one side of it is pending, as Landing C requires. An unsealed value under a
+     ;; shared atom is a state the kernel already carries (eve.vs THE PUBLISHED SEAL, K2: two threads sealing one pending
+     ;; struct write the same bytes, word 0 last; D10: a deferred vector seal can seal a root after it is published). A
+     ;; value is sealed when something asks for its seal, once, as a var's root value is.
      (wasm/defn- kwrite [a v]
        (wasm/let [e 0 n 0 d 0 old 0]
          (wasm/set! e (cas_scratch))   ;; @0: atom_deref's copy of the atom's slot
          (wasm/set! n (wasm/+ e 64))   ;; @64: the new value's slot
-         (wasm/set! d (wasm/+ e 128))  ;; @128: D57 E4, the displaced slot's staging (atom_cas_x's out)
-         (k_extcid_at n v)
+         (wasm/set! d (wasm/+ e 128))  ;; @128: D57 E4, the displaced slot's staging (the CAS's out)
+         (kernel/slot_store_root_deferred n v)   ;; THE PENDING WRITE: no image, no seal
          ;; the hold ledger (C10): v is held BEFORE the CAS that publishes it, so a retire on another thread cannot
          ;; slip between the publish and the hold; the first write of an atom the ledger has not seen registers
          ;; the holder with the value it holds now
@@ -21421,7 +21444,7 @@
              (wasm/when (wasm/zero? (kernel/atom_deref a e)) (deref_wedged e))
              ;; a won CAS advances the epoch exactly once (VSv1 incrementEpoch,
              ;; epoch.js:144-146 -- RE-M4); the retire stamps with the new epoch
-             (wasm/when (kernel/atom_cas_x a e n d)
+             (wasm/when (kernel/atom_cas_id a e n d)   ;; THE PENDING WRITE: e is the atom's own slot, compared by address
                (wasm/set! old (wasm/i32-load d :offset 16))   ;; D57 E4: the value the winning CAS DISPLACED (was: e's pre-CAS copy), read before anything else runs
                (eek_issue (kernel/retire_epoch_inc))
                ;; the value the write replaced is released, on the write's own epoch
@@ -21480,8 +21503,9 @@
          (wasm/set! e (cas_scratch))   ;; THE CAS SCRATCH, as kcas
          (wasm/set! n (wasm/+ e 64))
          (wasm/set! d (wasm/+ e 128))
-         (k_extcid_at e old)
-         (k_extcid_at n new)
+         ;; THE PENDING WRITE (kwrite's note): the compare reads the addressing band alone, so neither slot is imaged
+         (kernel/slot_store_root_deferred e old)
+         (kernel/slot_store_root_deferred n new)
          (wasm/drop (kernel/tally_hold new))   ;; THE TALLY: the slot's hold, BEFORE the CAS publishes `new`
          (wasm/set! r (kernel/atom_cas_id a e n d))
          (wasm/when r (wasm/set! dw (wasm/i32-load d :offset 16)))

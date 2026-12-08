@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/aord_tadd
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7bbd45ff2762a442b4fe72bbbab66618c057d66664fa3d43704877f2181754fa 501
-module kbody k1.body sha256:3fcabc4bb7abe2a149eb0e40165e4aebe52a43ae1bcd0ceca7676238d51fa73a 97 mode=k1
+module kbody k1.body sha256:dff382fb1d8c778bdbd56ccdaf54430f4b599bdf52060c46519398625c690a67 119 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

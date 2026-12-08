@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2readmark
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:956d9b1d9d22f7ad67740aa13de249f2d37832c97ed19bde4cbd496b88319d96 204
-module kbody k1.body sha256:421f6571fbde6152b6a4dc7e9b788558d99b32c37ea5f4ed23d00cd231262cd6 22 mode=k1
+module kbody k1.body sha256:500cfd0a8718ccac0b5d28408153e11d95af6b608614fc57ff57cb370f22670e 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-read-mark"
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/vr_row_record
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:cc9db860745d3554abac427fd0446c23522f7155504b2c9247d78b34ee6f3491 275
-module kbody k1.body sha256:d27d5accffaeffe62436b3d1deae32123b76d883a3bd3f6624ecccb7ec6a69a1 56 mode=k1
+module kbody k1.body sha256:d48d8a916f1726c5764979f6ff66b0c48f7f39e308167236bdbdb118f991794f 56 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vr-row-record"
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

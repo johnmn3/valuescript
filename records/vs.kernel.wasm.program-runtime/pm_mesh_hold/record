@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_mesh_hold
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a364a6116e0a839f960d74dffee956f2f60757be47f7a04d1c5fc0eb074164fb 187
-module kbody k1.body sha256:91d30b08ffe73b58d955407b0f5f4b29dbab9bf1c3a7317c0b81e91dc03c3c34 22 mode=k1
+module kbody k1.body sha256:006dc4f13133e96ee148f6885f8d1d596b53fa988b33455d28dbc08ceab45a1c 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-mesh-hold"
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

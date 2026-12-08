@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_mark
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:be81af7cdcae9a9a33b4287393857de9d7c36dd0a24d4edda1be3b10f891de38 248
-module kbody k1.body sha256:f775169270ca69f74f4e2e97c74c27214bbb583a691ddfe146f6fd5f36851da2 33 mode=k1
+module kbody k1.body sha256:564cfad045ee692d269cc63b7f7163dd1e8382f7fe3e2563f6fb0496e94a122f 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

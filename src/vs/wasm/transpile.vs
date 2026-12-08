@@ -3784,6 +3784,20 @@
 (defn- ks-inline-module? [ctx]
   (boolean (some (fn [k] (= "KS_ON_G" (str k))) (keys (or (:globals ctx) {})))))
 
+;; THE PORT'S INLINE TEST (P, 2026-12-08): a lowered module that does NOT define KS_ON_G — the five kernel ports
+;; (boot, slab_io, vars, program_runtime, closures), which reach ks.vs through its imports — tests the enable flag
+;; inline at each LOAD too, reading the shared word itself: ks.vs KS_ENABLED_OFF, header slot 480, which ks_enable
+;; sets after its migration and ks_disable clears after its own (class (a), raw by contract). Set, the load is the
+;; shim call it was, and the shim's own per-instance KS_ON_G and ks_class decide exactly as before (an instance not yet
+;; synced reads raw there, as it did); clear, the plain load. The word is what the per-instance mirror copies, so the
+;; one case the two disagree is an instance whose mirror is stale after another's ks_disable: it read the decrypted
+;; slab through the keystream before, and reads it plain now. Stores keep their shim call (their temporaries are the
+;; kernel's per-store pair; the loads are what the profile names). MEASURED before (landed pair 9d31dbf48e74, native,
+;; perf over the scoreboard's multimethod-call read, `(:kind (if (even? i) a b))`, 308 ns an iteration): ks_load8
+;; 9.5 %, ks_load32 6.4 %, ks_load64 1.7 % self — every port load a call into the kernel, flag clear.
+(def ^:private ks-port-flag "(i32.load offset=480 (i32.const 0))")
+(defn- ks-flag-str [ctx] (if (ks-inline-module? ctx) (paren "global.get" "$KS_ON_G") ks-port-flag))
+
 (defn- ks-temp! [ctx nm ty]
   (let [a (:ks-temps ctx)]
     (when-not (some (fn [[n _]] (= n nm)) @a) (swap! a conj [nm ty]))
@@ -3847,7 +3861,7 @@
         ;; K1 INLINE (2026-10-29): in a module that defines KS_ON_G (the kernel), a lowered load or store tests the
         ;; flag inline and takes the plain access when it is off; its temporaries are collected here while the body
         ;; emits (a per-fn atom: one emit, one thread) and declared after the fn's own locals
-        ks-temps   (when (ks-inline-module? ctx) (atom []))
+        ks-temps   (when (or (ks-inline-module? ctx) (:keystream? ctx)) (atom []))
         body-str   (emit body (if ks-temps (assoc ctx :ks-temps ks-temps) ctx))
         temp-strs  (when ks-temps (map (fn [[nm ty]] (paren "local" nm ty)) @ks-temps))
         header     (concat param-strs result-strs local-strs temp-strs)
@@ -4285,7 +4299,7 @@
             ty (tyname (:type node))]
         (paren "block" (paren "result" ty)
                (paren "local.set" t (ks-ptr-str node ctx))
-               (paren "if" (paren "result" ty) (paren "global.get" "$KS_ON_G")
+               (paren "if" (paren "result" ty) (ks-flag-str ctx)
                       (paren "then" (ks-load-call shim g))
                       (paren "else" (ks-plain-load node g)))))
     (if shim
@@ -4314,7 +4328,7 @@
 
 (defmethod emit :mem-store [node ctx]
   (let [shim (ks-store-shim node)]
-    (if (and shim (:ks-temps ctx))
+    (if (and shim (:ks-temps ctx) (ks-inline-module? ctx))
       (let [k  (count @(:ks-temps ctx))
             vt (tyname (or (:operand-type node) (:type node)))
             tp (ks-temp! ctx (str "$__ksp" k) "i32")

@@ -11692,15 +11692,25 @@
 ;; another thread installs while the write is in flight is or is not applied to that one write, as on the general
 ;; path, which reads the validator before it writes. MEASURED before (main 82d7f54737, native, the gates atom-reset /
 ;; atom-reset-small): rt-var-find 11.8 % / 16.9 % of a reset!, the guarded region's own overhead 5.6 / 7.6 points
+;; THE DIRECT WRITE READS NOTHING BACK (P, 2026-12-08). Two of those rows served the escape mark, which THE TALLY
+;; retired, and the direct path no longer runs them:
+;; - the peek. Its value went to rt-atom-retire! alone, and the retire reads neither operand (program_runtime.vs
+;;   aretire: the gated flush; the write's own drop released the version it replaced, kwrite). Inside the pin the peek
+;;   records nothing either (rt-atom-peek hands out through tally_handout_strict, which answers 1 without a keep while
+;;   the writer's pin stands). So the retire is passed v twice.
+;; - the mark of the atom's value now, after the unpin: a deref and a keep of whatever the atom holds then. With no
+;;   watch nothing ran after the commit that could write the atom again; this thread's own value was marked above, and
+;;   another writer's value is marked by that writer's protocol — prog-h-state-tail's no-watch arm dropped the same row
+;;   for swap! (D10-50 (2)). The general path below keeps it: a watch may have written.
+;; What stays is what the write needs: the pin (v cannot be freed between its publication and its keep), the write, the
+;; gated flush, the keep of v for the caller that still holds it.
 (defn prog--reset!--2 [a v]
   (if (if (-atom-or-volatile? a) (rt-nil? (rt-atom-meta a)) false)
-    (let [e (rt-epoch-pin)
-          old (rt-atom-peek a)]
+    (let [e (rt-epoch-pin)]
       (rt-atom-write! a v)
-      (rt-atom-retire! a old v)
+      (rt-atom-retire! a v v)
       (rt-atom-mark! a v)
       (when (>= e 0) (rt-epoch-unpin e))
-      (rt-atom-mark! a (js/kr.runtime_deref a))
       v)
     (if (-atom-or-volatile? a)
       (let [r (prog-h-state-aset a v)]

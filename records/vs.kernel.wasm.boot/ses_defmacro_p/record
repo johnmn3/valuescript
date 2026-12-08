@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_defmacro_p
 source src/vs/kernel/wasm/boot.vs
 span sha256:c3a1c87a4560eb7305f43816815515e2f033d2e74f11dfade818413713c95440 1193
-module kbody k1.body sha256:fea9d817d8de40641e72c2fa3f548d802c021923ac529d87e31837294f5af550 225 mode=k1
+module kbody k1.body sha256:378835dc558a1668a62fa75a41b213f66f65d5b9b6f813e3dccd4f6650b0ad28 291 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 46fc6a2399a5f2da6f38c3ffa2fbf37ec836332f3375408b7ef29b10b1a2bfe1
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19

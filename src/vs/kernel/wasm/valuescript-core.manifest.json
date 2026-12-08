@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
-  "bytes": 3626935,
-  "sha256": "bf4972ee9979685d58509774be64f009053fc39033b99e2ae2706a17ef99e77b",
+  "bytes": 3656720,
+  "sha256": "075502b800c87c4a37f38589c75cae0f2eca8d7dd75e616371771529543b0c40",
   "memory": {
     "defined": true,
     "min": 263,
@@ -20,33 +20,33 @@
   "sections": {
     "type": 1109,
     "import": 841,
-    "function": 8622,
-    "global": 11072,
+    "function": 8548,
+    "global": 10950,
     "elem": 3900,
-    "code": 3127222,
-    "data": 474088
+    "code": 3157954,
+    "data": 473337
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript-core.symtab",
-    "sha256": "62280aeb9949147eb5456d356c5235ae43952e4d56d741d5d0f08d157ef6c1a4",
-    "rows": 4265,
-    "bytes": 200608
+    "sha256": "b108082df4f04ba7c6e93fa45bed35e0f7f2e4bc72f2cb8bc90b4f05e68136b7",
+    "rows": 4253,
+    "bytes": 199936
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript-core.names",
-    "sha256": "90d0cfc61fe14107ba7298ac616b0d40b6f27406be61e8c78964f5bada6dbd66"
+    "sha256": "7bafbba5ced1c564b03be3195c92376dfe6b8c9e8d71b130e9679587cc310d73"
   },
-  "builderSha256": "ac3a65cc8b8d9ff3b088e835709e0609f575df0be55c9b15dcfe8a4373c436fe",
+  "builderSha256": "c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 20874859,
-    "sourceCommit": "7ae82638804"
+    "bytes": 20936899,
+    "sourceCommit": "62720155797"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
-  "functions": 7791,
+  "functions": 7715,
   "namedFunctions": {
-    "vs.core": 2579,
-    "program": 1141,
+    "vs.core": 2572,
+    "program": 1132,
     "ROW": 225,
     "vs.reader": 156,
     "TRIP!vs.core": 143,
@@ -659,12 +659,12 @@
     "clo-926ccd3924e70a4c": 1,
     "clo-598455a52ce57f93": 1,
     "clo-94133e80e0f5f608": 1,
-    "form2390": 1,
-    "form2391": 1,
+    "form2384": 1,
+    "form2385": 1,
     "clo-e3a9296c7426d74a": 1,
     "clo-9205906671894f36": 1,
     "clo-cf9b6adf71856b00": 1,
-    "form2408": 1,
+    "form2402": 1,
     "clo-c48f74a222a0a6a9": 1,
     "clo-a731fe70dd7855c8": 1,
     "clo-d89063c63f23a8c5": 1,
@@ -705,13 +705,13 @@
     "form0": 1,
     "form12": 1,
     "form13": 1,
-    "form95": 1,
+    "form96": 1,
     "pl": 1,
     "_start": 1
   },
   "modules": {
     "file": "src/vs/kernel/wasm/valuescript-core.modules",
-    "sha256": "31fd160b91a19eeda2e26f6833732586cd81f899a18f651d2d383efb7b411d2f",
+    "sha256": "36c4a3abef3b24c5cf9a443456d43a3eae5150b303746848eee4a801d338b832",
     "maker": "vs/toolchain/core-modules.vs over the builder and vs/toolchain/core-set.tsv (the core enactment)"
   }
 }

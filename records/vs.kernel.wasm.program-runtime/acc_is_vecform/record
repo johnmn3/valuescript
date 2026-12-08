@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/acc_is_vecform
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:aa3b039111af3ecadee4c4f0299bb55337e43403d25b800a3b9a581c1b5147a9 210
-module kbody k1.body sha256:15c8d649e299b69ad099acb60c129f9da4259145adf073f4c5bb999dab6e62b9 40 mode=k1
+module kbody k1.body sha256:b718e63b902a7748c1c5bedaf2015b15ce74436c3d415cd17a090dbd52294ab5 64 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
