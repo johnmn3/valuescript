@@ -12569,6 +12569,63 @@
       (if (< q nv)
         (recur (+ q 2) (reader-accum-push (reader-accum-push acc (if (= q p) nm (form-nth bv q))) (if (= q p) init (form-nth bv (+ q 1)))))
         (make-vector acc)))))
+;; THE SEQ CURSOR'S FOLD (P, 2026-12-07; transducers-from-the-ground-up §5.2 "every source reduces itself"): the walk whose
+;; whole body is the sum
+;;   (loop [s (seq X) a INIT] (if s (recur (next s) (+ a (first s))) a))
+;; — exactly the two bindings, in either order; INIT a symbol or a scalar literal (it evaluates nothing, so it is read
+;; again below) — ASKS CORE FIRST, as C9's stage-less + site does (f6-c9-emit, "THE STAGE-LESS + SITE ASKS CORE FIRST"; C9
+;; runs ahead of ZH and never sees this loop):
+;;   (let [G X R (vs.core/prog-h-c9-vsum INIT G)] (if (identical? R :vs.fold/rerun) …the cursor's loop over G… R))
+;; core answers INIT plus the elements where they lie — a kernel vector's leaves, a kernel list's nodes (prog-h-ld-sum) —
+;; when every element is an INT32 box, INIT a small Long and every partial inside ±2^62, and :vs.fold/rerun for anything
+;; else; then the cursor's loop runs as it did, so every answer and every throw is the loop's. MEASURED before (main
+;; 8062c6b678, native, n = 100,000, 1,000 elements a walk): list-walk 605.8 ns an element, vec-seq-walk 581 — a scope
+;; close, a keep and a boxed add an element — against (reduce + acc v) 18.2 through this same core call.
+;; f the loop, bv its bindings, p the seq local's index in bv, a its name; locals hold the loop's own names (so a binding
+;; named first, next, if or + is no core head). The accumulator's index in bv (0 or 2), or -1: no such sum
+(defn sc-fold-site [f bv p a locals ns]
+  (if (if (= (form-count bv) 4) (= (form-count f) 3) false)
+    (let [q (if (= p 0) 2 0)
+          b (form-nth bv q)
+          init (form-nth bv (+ q 1))
+          an (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false) (reader-symbol-name b) nil)
+          body (form-nth f 2)]
+      (if (if (nil? an)
+            false
+            (if (= an a)
+              false
+              (if (or (form-list? init) (form-vector? init) (form-map? init) (form-set? init))
+                false
+                (if (zh-core? body "if" locals ns) (= (form-count body) 4) false))))
+        (let [th (form-nth body 2)
+              st (if (if (zh-is? (form-nth body 1) a)
+                       (if (zh-is? (form-nth body 3) an) (if (sc-recur? th) (= (form-count th) 3) false) false)
+                       false)
+                   (if (sc-next? (form-nth th (+ (zh-half p) 1)) a locals ns) (form-nth th (+ (zh-half q) 1)) nil)
+                   nil)]
+          ;; st, the accumulator's step: (+ an (first a)) exactly
+          (if (if (nil? st)
+                false
+                (if (zh-core? st "+" locals ns)
+                  (if (= (form-count st) 3)
+                    (if (zh-is? (form-nth st 1) an) (sc-first? (form-nth st 2) a locals ns) false)
+                    false)
+                  false))
+            q
+            -1))
+        -1))
+    -1))
+;; the cursor's loop `inner` over g, asked of core first when fq names the sum's accumulator (its INIT at bv[fq + 1])
+(defn sc-fold-ask [fq bv a g inner]
+  (if (< fq 0)
+    inner
+    (let [r (zh-sp-u (str a "__scr"))]
+      (zh-sp-l3 (zh-sym "let")
+                (make-vector (accumulator-2 r (zh-sp-l3 (zh-sp-vsq "prog-h-c9-vsum") (form-nth bv (+ fq 1)) g)))
+                (zh-sp-l4 (zh-sp-u "if")
+                          (zh-sp-l3 (zh-sym "identical?") r (vs.reader-host/keyword "rerun" "vs.fold"))
+                          inner
+                          r)))))
 (defn sc-loop-site [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
     (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
@@ -12587,7 +12644,8 @@
                          (if (sc-post-ok? bv p a) (sc-kids-ok? f 2 a (zh-half p) nb l2 ns) false)
                          false))]
               (if ok
-                (let [g (zh-sp-u (str a "__scv"))
+                (let [fq (sc-fold-site f bv p a l2 ns)
+                      g (zh-sp-u (str a "__scv"))
                       n (zh-sp-u (str a "__scn"))
                       i (zh-sp-u (str a "__sci"))
                       j (zh-half p)
@@ -12601,6 +12659,7 @@
                   ;; kind) — one builder for the walk where each `next` made a list root; a read past the count is nil,
                   ;; as (first nil)
                   (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 g x))
+                    (sc-fold-ask fq bv a g
                             (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") g)
                                       (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "count") g))) fast)
                                       (zh-sp-l4 (zh-sp-u "if")
@@ -12609,7 +12668,7 @@
                                                           (make-vector (reader-accum-push (reader-accum-push (accumulator-4 n (zh-sp-l2 (zh-sym "count") g) lb (zh-sp-l2 (zh-sp-vsq "rt-lix") g))
                                                                                                              lk) (zh-sp-l2 (zh-sp-vsq "rt-seqkind") lb)))
                                                           lfast)
-                                                slow))))
+                                                slow)))))
                 (recur (+ p 2))))
             nil)))
       nil)))
