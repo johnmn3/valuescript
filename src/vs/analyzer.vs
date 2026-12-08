@@ -13003,6 +13003,184 @@
                 (recur (+ p 2))))
             nil)))
       nil)))
+;; THE TEXT CURSOR (P, 2026-12-07; binary-native §5.2's root rule, P2-reads' raw read of a held immutable value): a loop
+;; that reads a text S by index,
+;;   (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt S (rem i 1000)) \a) (inc acc) acc)) acc))
+;; proves S once, before the loop, and then reads its bytes where they lie:
+;;   (let [B (long (vs.core/rt-text-ascii-base S))]            ;; the leaf's payload, or 0: no proof
+;;     (if (< 0 B)
+;;       (let [N (long (vs.core/rt-text-count S))] …the loop, its reads on the cursor…)
+;;       …the loop as written…))
+;; rt-text-ascii-base (the C6 door's row) answers only for ONE string leaf whose class word its builder wrote as pure
+;; ASCII, so a byte is a char, the byte count the char count, and index k is byte k. S is a local of the enclosing frame
+;; that the loop only reads — every mention of its name in the loop is `(.charAt S i)`, `(.length S)` or `(count S)`: no
+;; binder takes the name, nothing is handed it, no fn, macro, try, case or quote names it — so the value the proof read is
+;; the value every iteration reads; a text is immutable and the frame holds it, so its bytes stay where they are while the
+;; loop runs. On the cursor:
+;;   (= (.charAt S i) \c) · (= \c (.charAt S i))   → (= (mmap/u8 (+ B i)) <c's code>)       no char is made
+;;   (int (.charAt S i)) · (long (.charAt S i))    → (mmap/u8 (+ B i))
+;;   (.length S) · (count S)                       → N
+;; each read behind its own test — the index an int inside [0, N) — and otherwise the read as written over core's nth,
+;; which is what `.charAt` of a text is (the analyzer's charAt arm), so an index outside the text throws what it threw. Any other
+;; `.charAt` stays as written, on both arms. Nothing is rewritten under a head whose arguments are not plain operands
+;; (zh-capture-head? — a loop and its recur excepted — auto-walk-skip-head?, case, condp, ->>, is, are, assert, comment,
+;; areduce, amap, catch, finally). A loop with no read the cursor serves, or with any other mention of S, is not touched.
+;; Both arms are handed on to what the walk gives a loop no site took (H8's hoist, else its kids walked). MEASURED before (pair eb6c1095: main + leaf_seal's small arm,
+;; native, n 100000): char-scan 184 ns a read (JVM 1.1) — core's nth and its receiver tests, rt-str-char-at, the char,
+;; a generic = and a scope close.
+(defn tc-chat? [x s]
+  (if (form-list? x)
+    (if (= (form-count x) 3) (if (zh-is? (form-nth x 0) ".charAt") (zh-is? (form-nth x 1) s) false) false)
+    false))
+(defn tc-len? [x s locals ns]
+  (if (form-list? x)
+    (if (= (form-count x) 2)
+      (if (zh-is? (form-nth x 1) s) (if (zh-is? (form-nth x 0) ".length") true (zh-core? x "count" locals ns)) false)
+      false)
+    false))
+;; (= (.charAt S I) \c) · (= \c (.charAt S I)): [I \c] — else nil
+(defn tc-cmp [x s locals ns]
+  (if (if (zh-core? x "=" locals ns) (= (form-count x) 3) false)
+    (let [a (form-nth x 1) b (form-nth x 2)]
+      (if (if (tc-chat? a s) (vs.core/rt-char? b) false)
+        [(form-nth a 2) b]
+        (if (if (tc-chat? b s) (vs.core/rt-char? a) false) [(form-nth b 2) a] nil)))
+    nil))
+;; (int (.charAt S I)) · (long (.charAt S I)): [I] — else nil
+(defn tc-code [x s locals ns]
+  (if (if (or (zh-core? x "int" locals ns) (zh-core? x "long" locals ns)) (= (form-count x) 2) false)
+    (if (tc-chat? (form-nth x 1) s) [(form-nth (form-nth x 1) 2)] nil)
+    nil))
+;; a list the cursor neither reads into nor rewrites: its arguments are not plain operands evaluated where they stand.
+;; A loop and its recur are read through — their arguments ARE operands (the row's own read is a recur's argument), and a
+;; loop's binding vector goes through tc-ok?'s vector arm like any other.
+(defn tc-stop-head? [x ns]
+  (let [h (form-nth x 0)
+        hn (if (reader-symbol? h) (reader-symbol-name h) nil)]
+    (cond
+      (nil? hn) true
+      (or (= hn "recur") (= hn "loop") (= hn "loop*")) false
+      (zh-capture-head? x ns) true
+      :else (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert") (= hn "case")
+                (= hn "condp") (= hn "->>") (= hn ".") (= hn "..") (= hn "areduce") (= hn "amap") (= hn "catch")
+                (= hn "finally")))))
+;; a vector that may bind a name the cursor reads by — a bare =, int, long or count reached through vectors, maps and
+;; sets only, as a binding target is (the text's own name is refused by tc-ok?'s symbol arm)
+(defn tc-binds-core? [x]
+  (cond
+    (reader-symbol? x) (or (zh-is? x "=") (zh-is? x "int") (zh-is? x "long") (zh-is? x "count"))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [i 0] (if (< i n) (if (tc-binds-core? (form-nth x i)) true (recur (+ i 1))) false)))
+    :else false))
+(declare tc-ok?)
+(defn tc-kids-ok? [x from s locals ns]
+  (let [n (form-count x)]
+    (loop [i from] (if (< i n) (if (tc-ok? (form-nth x i) s locals ns) (recur (+ i 1)) false) true))))
+;; x names S only as the text of a read (.charAt / .length / count), and binds none of the names the cursor reads by
+(defn tc-ok? [x s locals ns]
+  (cond
+    (reader-symbol? x) (not (zh-is? x s))
+    (form-vector? x) (if (tc-binds-core? x) false (tc-kids-ok? x 0 s locals ns))
+    (or (form-map? x) (form-set? x)) (not (zh-mentions? x s))
+    (not (form-list? x)) true
+    (= (form-count x) 0) true
+    (tc-chat? x s) (tc-ok? (form-nth x 2) s locals ns)
+    (tc-len? x s locals ns) true
+    (tc-stop-head? x ns) (not (zh-mentions? x s))
+    :else (tc-kids-ok? x 0 s locals ns)))
+;; does x hold a read the cursor serves (tc-ok? holds of it)
+(defn tc-served? [x s locals ns]
+  (if (form-vector? x)
+    (let [n (form-count x)] (loop [i 0] (if (< i n) (if (tc-served? (form-nth x i) s locals ns) true (recur (+ i 1))) false)))
+    (if (if (form-list? x) (> (form-count x) 0) false)
+      (if (tc-stop-head? x ns)
+        false
+        (if (if (nil? (tc-cmp x s locals ns)) (not (nil? (tc-code x s locals ns))) true)
+          true
+          (let [n (form-count x)] (loop [i 0] (if (< i n) (if (tc-served? (form-nth x i) s locals ns) true (recur (+ i 1))) false)))))
+      false)))
+;; the text a loop reads: the name of the first (.charAt S I), S a plain name — else nil
+(defn tc-find [x]
+  (if (or (form-list? x) (form-vector? x))
+    (let [n (form-count x)]
+      (if (if (form-list? x) (if (= n 3) (if (zh-is? (form-nth x 0) ".charAt") (if (reader-symbol? (form-nth x 1)) (nil? (reader-symbol-ns (form-nth x 1))) false) false) false) false)
+        (reader-symbol-name (form-nth x 1))
+        (loop [i 0] (if (< i n) (let [r (tc-find (form-nth x i))] (if (nil? r) (recur (+ i 1)) r)) nil))))
+    nil))
+;; cx, the rewrite's context, is one vector [s b n] (the text's name, its base local, its count local)
+;; a read at index form idx (already rewritten): while the index is an int inside the text, the byte — compared with
+;; ch's code when ch is a char, else alone (the read was (head (.charAt S I)), head int or long); otherwise the read as
+;; written over core's nth, the index as evaluated. No fn value is passed here: a member holds no closure.
+(defn tc-read [idx cx head ch]
+  (let [s (nth cx 0) b (nth cx 1) n (nth cx 2)
+        ti (zh-sp-u (str s "__tci"))
+        tl (zh-sp-u (str s "__tcl"))
+        rd (zh-sp-l2 (vs.reader-host/sym "u8" "mmap") (zh-sp-l3 (zh-sym "+") b tl))
+        txt (zh-sp-l3 (zh-sym "nth") (zh-sp-u s) ti)
+        hit (if (nil? ch) rd (zh-sp-l3 (zh-sym "=") rd (vs.core/rt-ch-code ch)))
+        miss (if (nil? ch) (zh-sp-l2 head txt) (zh-sp-l3 (zh-sym "=") txt ch))]
+    (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 ti idx))
+              (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") ti)
+                        (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 tl (zh-sp-l2 (zh-sym "long") ti)))
+                                  (zh-sp-l4 (zh-sp-u "if")
+                                            (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") -1 tl) (zh-sp-l3 (zh-sym "<") tl n) false)
+                                            hit
+                                            miss))
+                        miss))))
+(declare tc-rw)
+(defn tc-rw-onto [acc x from cx locals ns]
+  (let [c (form-count x)]
+    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (reader-accum-push acc (tc-rw (form-nth x q) cx locals ns))) acc))))
+;; x on the cursor (tc-ok? holds of it)
+(defn tc-rw [x cx locals ns]
+  (let [s (nth cx 0)]
+    (cond
+      (reader-symbol? x) x
+      (form-vector? x) (make-vector (tc-rw-onto (reader-accum-new) x 0 cx locals ns))
+      (not (form-list? x)) x
+      (= (form-count x) 0) x
+      (tc-len? x s locals ns) (nth cx 2)
+      (tc-stop-head? x ns) x
+      :else
+      (let [m (tc-cmp x s locals ns)]
+        (if (nil? m)
+          (let [c (tc-code x s locals ns)]
+            (if (nil? c)
+              (zh-l (tc-rw-onto (reader-accum-new) x 0 cx locals ns))
+              (tc-read (tc-rw (nth c 0) cx locals ns) cx (form-nth x 0) nil)))
+          (tc-read (tc-rw (nth m 0) cx locals ns) cx nil (nth m 1)))))))
+;; a loop the cursor made, or left as written: what zh-walk gives a loop no earlier site took — H8's hoist, else its
+;; kids walked. A site's output is not walked again, so the cursor hands both of its arms on itself.
+(declare h8-loop-site)
+(defn tc-rest [lp locals ns]
+  (let [h (h8-loop-site lp locals ns)]
+    (if (nil? h)
+      (let [acc (zh-walk-kids lp (f1-form-locals lp locals) ns)] (if (nil? acc) lp (make-list acc)))
+      h)))
+(defn tc-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+      (let [s (tc-find f)
+            l2 (if (nil? s) locals (vs.macros/add-binding-locals bv locals))]
+        (if (if (nil? s)
+              false
+              (if (f1-local? locals s)
+                (if (zh-mentions? f "set!") false (if (tc-kids-ok? f 1 s l2 ns) (tc-served? f s l2 ns) false))
+                false))
+          (let [b (zh-sp-u (str s "__tcb"))
+                n (zh-sp-u (str s "__tcn"))
+                ;; the fast loop's kids are walked with B and N locals, as they are inside the lets this site wraps it in
+                lf (vs.macros/add-binding-locals n (vs.macros/add-binding-locals b locals))
+                fast (tc-rest (zh-l (tc-rw-onto (accumulator-1 (form-nth f 0)) f 1 [s b n] l2 ns)) lf ns)]
+            (zh-sp-l3 (zh-sym "let")
+                      (make-vector (accumulator-2 b (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-ascii-base") (zh-sp-u s)))))
+                      (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") 0 b)
+                                (zh-sp-l3 (zh-sym "let")
+                                          (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-count") (zh-sp-u s)))))
+                                          fast)
+                                (tc-rest f locals ns))))
+          nil))
+      nil)))
 ;; THE FUSED REDUCE-MAP (P6, 2026-12-03; GEOMEAN-LEVERS §4.2 P6): (reduce F I (map M V)), V a kernel vector at run time, is
 ;; ONE walk of V's items in core (prog-h-reduce-vmap) — (F acc (M x)), a Reduced ending it with its value — where the form
 ;; as written built map's lazy chunked seq and reduce walked its cells. F, I, M and V are evaluated once, in that order, as the form
@@ -13208,7 +13386,7 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns) z2 (if (nil? z) (sc-loop-site f locals ns) z)] (if (nil? z2) (h8-loop-site f locals ns) z2)) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2)] (if (nil? z3) (h8-loop-site f locals ns) z3)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
