@@ -206,6 +206,7 @@ static char tid[80];                      /* the toolchain id */
 static const char *cc_bin;
 static pid_t emitd_pid;
 static FILE *emitd_in, *emitd_out;
+static int rec_tier_interp;   /* defined below; toolchain_init sets it 0 when there is no resident emitter */
 static pthread_mutex_t emit_mu = PTHREAD_MUTEX_INITIALIZER;
 static long build_seq;
 
@@ -288,14 +289,20 @@ static void toolchain_init(const char *self) {
   if (strlen(tid) != 64) die("vs-aot --law gave no toolchain id");
   /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI; the
    * module compiler's classes and the pinned jar are aot/build.c's, beside this executable */
-  char cp[16384], jvm[4096], jarp[4200], jar[4096] = "";
+  /* NO RESIDENT EMITTER (an engine pack: toolchain/engine-prebuilt ships this executable without aot/build.c's jar.path
+   * and modc/ classes, and a user's machine may have no JVM): every record is built natively by vs-aot itself,
+   * `vs-aot --build <m.wasm>`, under the same cache law (rb_begin), so a record is built once per its bytes and found by
+   * every later session. MEASURED before (2026-12-08, the linux-x86_64 pack of ac7c97f02af): THE SESSION on the pack's
+   * embedder died at start, `no jar.path beside this executable`, so no `vs run` could take it. */
+  char cp[16384], jvm[4096], jarp[4200], jar[4096] = "", modcd[4300];
   snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
+  snprintf(modcd, sizeof modcd, "%s/modc", self_dir);
   FILE *jf = fopen(jarp, "r");
-  if (!jf || !fgets(jar, sizeof jar, jf)) die("no jar.path beside this executable (aot/build.c writes it)");
-  fclose(jf);
+  int have = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0 && libjvm_path(jvm, sizeof jvm);
+  if (jf) fclose(jf);
+  if (!have) { rec_tier_interp = 0; return; }
   jar[strcspn(jar, "\r\n")] = 0;
   snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
-  if (!libjvm_path(jvm, sizeof jvm)) die("no libjvm.so (JAVA_HOME, or java on PATH) for the resident emitter");
   int pin[2], pout[2];
   if (pipe(pin) || pipe(pout)) die("pipe");
   posix_spawn_file_actions_t fa;
@@ -348,6 +355,28 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   char key[65], in[4500], cfile[4500];
   rb_key(b, n, j, key);
   if (j->bt.hit) return;
+  if (!emitd_in) {   /* no resident emitter (toolchain_init): vs-aot builds the record and publishes it where rb_key looks */
+    char tmpd[4400], in[4500], got[4600];
+    pthread_mutex_lock(&emit_mu);
+    snprintf(tmpd, sizeof tmpd, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
+    pthread_mutex_unlock(&emit_mu);
+    mkdir(cache_dir, 0777);
+    if (mkdir(tmpd, 0777) && errno != EEXIST) { j->why = strdup("build: cannot make its directory"); return; }
+    snprintf(in, sizeof in, "%s/m.wasm", tmpd);
+    FILE *f = fopen(in, "wb");
+    if (!f || fwrite(b, 1, n, f) != n) { if (f) fclose(f); j->why = strdup("build: cannot write the module"); return; }
+    fclose(f);
+    long long t0 = now_ns();
+    char *bav[] = {engine_path, "--build", in, NULL};
+    int rc = run_capture(bav, got, sizeof got);
+    j->bt.cc_ns = now_ns() - t0;
+    unlink(in);
+    rmdir(tmpd);
+    if (rc != 0 || access(got, R_OK)) { j->why = strdup("build: vs-aot --build failed"); return; }
+    snprintf(j->so, sizeof j->so, "%s", got);
+    j->bt.hit = 1;   /* rb_end has nothing to wait for */
+    return;
+  }
   pthread_mutex_lock(&emit_mu);
   snprintf(j->tmp, sizeof j->tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
   pthread_mutex_unlock(&emit_mu);
