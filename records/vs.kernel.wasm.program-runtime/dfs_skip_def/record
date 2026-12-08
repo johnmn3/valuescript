@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/dfs_skip_def
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:87dac2e4475dc5df7bd075a82f4e225c56e723497db04eb47b0c2237756cb3a3 1319
-module kbody k1.body sha256:5fbb4a1278b2cec88f11f4200dc6555c67e153e243a88e5e2a46aa392af4aee7 237 mode=k1
+module kbody k1.body sha256:7712e568e0a891b2bde480c455e46b3b149c2f33be1ea850a714c4f7de3e60e7 281 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
