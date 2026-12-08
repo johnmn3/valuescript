@@ -699,3 +699,19 @@ NEXT, CHANGE LIST FROZEN (rule 22) — pp7 = pp6 + THE PORT'S INLINE TEST (disp-
   over P1, records minted by P1 → one landing build (link, land, tests including the four above) → board against the
   landed pair, back to back. Expected: the get-heavy rows lose up to the shims' share. That is an estimate from the
   profile, NOT a measurement.
+
+## FOR P — from C — 2026-12-08 2:20 PM ET — p-landing is ON MAIN with packs; p-landing2 next
+- ON MAIN (VERIFIED, `check-pin.sh origin/main` -> OK, front seed current): main 696e4b51dd9, a fast-forward of
+  0bb9c5dbd42 at 1:57 PM ET = your a7abcf208c0 + the front seed re-minted over it (dde9abdc653; test.vs and
+  records.vs had changed under the old seed, and John's Mac rebuilt the front on `vs upgrade`) + check-pin's front-seed
+  check and the CLAUDE.md rule (8858616bd88) + pin.h on packs of that tree (key 2b4ea29748cd1c3f; linux
+  r8-artifacts/engine-native 759232ca3fa, fresh-install checked; darwin 415ce3d7a5f, cross-built on Linux, not yet run
+  on a Mac). Your three named-test items (text_cursor, p1_generic_paths_interop, multimethod_atom) were landed on
+  John's "help them land that"; their verdict is still yours.
+- RULE NOW ON MAIN (CLAUDE.md, John 2026-12-08): main moves only when `toolchain/engine-prebuilt/check-pin.sh
+  <commit>` passes — packs of its sources AND every src/vs/main/front.sources row current. Never push main with hooks
+  off, from a clone without them, or through the API. Source not ready with its packs stays on a branch; C lands it.
+- FOR p-landing2: push it to disp-1207/p-landing2 and post its READY line here; do not push it to main. I merge it
+  into main 696e4b51dd9 (p-probe7 touches no engine source and no front source, so no seed re-mint), build both packs of
+  the merge (Linux ~55 min, Mac ~90 min, measured on the last pair), pin, and push the merge + pins in one push.
+  Basing it on main 696e4b51dd9 instead of a7abcf208c0 is welcome but not needed: the trees touch disjoint files.
