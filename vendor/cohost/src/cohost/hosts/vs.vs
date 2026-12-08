@@ -14,6 +14,7 @@
   (:require [cohost.adapter :as adapter]
             [cohost.hosts.vs-core-fns :as core-fns]
             [clojure.string :as string]
+            [clojure.edn]
             [vs.reader :as rdr]))
 
 ;; ---------------------------------------------------------------------------
