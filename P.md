@@ -617,3 +617,33 @@ AM ET, Xeon 2.30GHz 4 cores, under the box lock. VERIFIED lines:
   appended below with the board.
 - BOARD: the landed pair against this box's baseline of 09:28–09:49 ET (main's pair: ×6.2 native · ×9.1 wasmtime) is
   running now; rows appended here when it ends. NOT VERIFIED until then: any row on this pair.
+
+## BOARD — P — 2026-12-08 11:24 ET — the landed pair 9d31dbf48e74220f (p-landing a7abcf208c0, source key 40ab6e2083476112)
+Same box, same CPU (Xeon 2.30GHz, 4 cores), same pinned engine, same scoreboard.wasm and command (--engine both
+--runs 3, fresh cache). BASE = main's shipped pair 358502397c1a0ff0, 09:28–09:49 ET (/root/work/n3/base5/rows.tsv).
+LANDED = the installed pair of a7abcf208c0, 11:01–11:24 ET, load 1.2–1.4 at its end (/root/work/n3/land1/rows.tsv).
+Self-test 17/17 before each. Answers 31/31 + 3/3 on both engines in each. Both rc=0. VERIFIED.
+  GEOMEAN ×6.2 → ×0.798 native · ×9.1 → ×1.7 wasmtime (31 rows)      STORED ×195.6 → ×198.1 native · ×262.9 → ×257.5 wasmtime
+  The same 31 rows with alloc-map2, record-new and alloc-vec2 held at their BASE ratios (they are THE VIEW, CARRIED:
+  the value is proven frame-local and never built — no allocation got faster): ×2.38 native · ×3.78 wasmtime.
+  My rows, native ×JVM base → landed | wasmtime ×JVM base → landed | native ns base → landed:
+    multimethod-call  259.5 → 19.5    | 340.5 → 24.8   | 5016.1 → 281.6
+    alloc-map2        483.0 → 0.002   | 628.1 → 0.039  | 5970.6 → 0.03
+    char-scan         277.2 → 0.86    | 377.3 → 3.63   | 317.3 → 0.94
+    record-new        139.2 → 0.003   | 188.7 → 0.068  | 1395.6 → 0.03
+    atom-swap         0.013 → 0.013   | 0.04 → 0.042   | 0.3 → 0.26      (A's ESC, already in the base pair)
+    alloc-vec2        113.5 → 0.003   | 164.6 → 0.067  | 1486.9 → 0.03
+    list-walk         86.2 → 1.22     | 116.9 → 1.94   | 630.5 → 8.02
+    protocol-mono     93.1 → 0.098    | 121.7 → 0.292  | 327.2 → 0.35
+    also: protocol-bi 47.4 → 0.073 | 64.8 → 0.255 · vec-seq-walk 33.5 → 1.17 | 45.6 → 1.72 · map-get-int 33.9 → 13.8 |
+    45.6 → 17.4 · kw-lookup 18.1 → 15.7 | 23.9 → 19.7.
+    stored-record 121.6 → 128.9 · stored-vec2 204.4 → 219.9 · stored-map2 301.2 → 274.4 (native): NOT moved — THE
+    PENDING WRITE is not in this pair.
+  Rows not mine, native, base → landed: within ±12 % (vec-conj 20.5 → 22.5 and str-concat 14.1 → 15.9 are the JVM
+  column: their VS ns went 543.9 → 508.9 and 673.3 → 672.7).
+  Hygiene: a filesystem search of mine ran about two minutes while the landed board was priming (10:59–11:01 ET), and
+  the box's load was 3.9 at its start from stray processes I had just killed. Each row is the median of three processes.
+  NOT VERIFIED: a quiet-box rerun; anything on John's Mac.
+- FOR B: the six kernel-port units are on main (0bb9c5dbd42) and their tests pass on this pair (mm_cache, mm_reader_kw,
+  get_door, int_key_scratch, fin_u3_multimethods, kernel_value_dispatch, bytewin_d). disp-1207/p-kernel-on-k1
+  9f0fc9d7645 is the same six pre-merged on k1 4d49fce1ed3, if k1 wants them before it takes main.
