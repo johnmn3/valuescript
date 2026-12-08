@@ -2239,8 +2239,20 @@ static void launch_notices(const char *root, const char *outd) {
   snprintf(inst, sizeof inst, "%s/installed.edn", vc);
   snprintf(noticed, sizeof noticed, "%s/noticed", vc);
   if (exists(rel) && newer(rel, inst) && newer(rel, noticed)) {
-    fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
-                    "verify, no compile)\n");
+    /* a newer FILE is not a newer release: a fresh checkout or a new worktree writes RELEASE.edn after the install
+     * (MEASURED 2026-12-08, the cloud box: 0.9.5.5 installed, a worktree made after it, the notice said "newer" on every
+     * first launch). installed.edn is the manifest's data as release.vs renders it — RELEASE.edn without its leading
+     * `;;` lines, byte for byte (measured the same day) — so the same data is the same release, and nothing is said. */
+    size_t rn = 0, in = 0;
+    char *r = slurp(rel, &rn), *i = slurp(inst, &in);
+    const char *d = r;
+    while (d && d[0] == ';' && d[1] == ';') { const char *e = strchr(d, '\n'); d = e ? e + 1 : d + strlen(d); }
+    int same = r && i && rn - (size_t) (d - r) == in && !memcmp(d, i, in);
+    free(r);
+    free(i);
+    if (!same)
+      fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
+                      "verify, no compile)\n");
     mkdirs(vc);
     put_file(noticed, "");
   }
