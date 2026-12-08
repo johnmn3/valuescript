@@ -396,3 +396,18 @@ NOT READY YET, each waits on pp3: disp-1207/p-text-cursor d105cc2fb7a (its tip a
 PP3 IN BUILD since 03:10 ET: tree 5d3689b5c97 (disp-1207/p-probe3 = pp2's tree + those four), on the engine base and
   pp2 were measured on. Its tests, the three controls above and its scoreboard follow.
 CORRECTION — P — the STATUS and the four READY lines above are stamped 03:14 ET; the box clock read 03:11 ET at their commit (e92f0a0b258).
+
+FOUND — P — 2026-12-08 03:26 ET — the two WALLED files of pp2's b1 are the test runner's, not the tests' and not the pair's code.
+  CAUSE: src/vs/main/test.vs compiles a file in-process when it is under the window threshold and the artifact has no core
+    beside it (a probe pair: core-usable? false), without asking whether the file is SERVED by a stream; the chain has
+    already left out what the stream carries (vs.interop), so the link names its callees unresolved and the run trips
+    them. build.vs compile-here sends a served compile to the windowed link first; test.vs did not.
+  VERIFIED (pair 6ef27a1a75a27abd, home tree 13f767e2c58, the installed front):
+    VS_TEST_DIR=<dir with the file> bin/vs test -v text_cursor_test  ->  WALLED(run: form 48 vs.interop/invoke)   (03:15 ET)
+    the same + tatwd_u3_view_test with VS_COMPILE_WINDOW_BYTES=1 (both sent to --compile-windowed)  ->  PASS 69/0, PASS 41/0
+    (03:18-03:21 ET, /root/work/n3/ctl/t2/run.log); bin/vs run of both: 69/0 and 41/0 (/root/work/n3/ctl/c2.log).
+  The shipped pair has its core, so its suite takes --compile-core and never met this.
+READY — disp-1207/p-test-served 5d044260106 — no row (vs test: a served compile is windowed, as compile-here's is) — self-test n/a — 2026-12-08 03:26 ET
+  base=main 59e81063f86 key-touching=src/vs/main/test.vs kernel=no
+  verified=tier 1 GREEN; the route the edit takes, measured as above on the installed front
+  not-verified=a front built from this source (the installed front is older than the tree's; bin/vs upgrade not run here)
