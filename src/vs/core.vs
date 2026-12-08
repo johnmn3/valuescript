@@ -244,6 +244,7 @@
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
 (declare prog-h-iface-method prog-h-implements?)
+(declare prog-h-iatom-swap prog-h-iatom-reset prog-h-iatom-cas)
 (declare prog-h-num-cast prog-h-pa-cap prog-h-pa-long prog-h-pcalls-of prog-h-place prog-h-place-swap!)
 (declare prog-h-pm-call prog-h-pp-deep? prog-h-pp-map-entries prog-h-pr-install! prog-h-pr-join prog-h-pr-join0)
 (declare prog-h-pr-object0 prog-h-pr-reader-obj prog-h-pred-uvec? prog-h-print-text? prog-h-promise-cell prog-h-promise-val)
@@ -1220,7 +1221,7 @@
    write, the retire of the version replaced, the watches with (key atom old
    new)). Returns val."
   [atm val]
-  (prog--reset!--2 (-atom-check! atm "reset!") val))
+  (if (-atom? atm) (prog--reset!--2 atm val) (prog-h-iatom-reset atm val "reset!")))
 
 (defn swap!
   "CAS-retry: the program rows' swap protocol (prog-h-state-swapn): read ->
@@ -1228,7 +1229,9 @@
    re-applies (cap 1000 retries, then throws). Watches fire once, on the win,
    with (key atom old new). Returns the value swapped in."
   [atm f & args]
-  (prog-h-state-swapn (-atom-check! atm "swap!") f (if (nil? args) (rt-vec0) args)))
+  (if (-atom? atm)
+    (prog-h-state-swapn atm f (if (nil? args) (rt-vec0) args))
+    (prog-h-iatom-swap atm f (if (nil? args) (rt-vec0) args) nil 3 false "swap!")))
 
 (defn compare-and-set!
   "Atomically sets the value of atom to newval if and only if the current
@@ -1237,7 +1240,9 @@
    (prog--compare-and-set!--3): one compare-and-swap against the version
    it compared, the validator first, the watches on the win."
   [atm oldval newval]
-  (prog--compare-and-set!--3 (-atom-check! atm "compare-and-set!") oldval newval))
+  (if (-atom? atm)
+    (prog--compare-and-set!--3 atm oldval newval)
+    (prog-h-iatom-cas atm oldval newval "compare-and-set!")))
 
 (defn add-watch
   "Register a watch fn under `key`; fired as (f key atom old new) on every
@@ -11515,6 +11520,40 @@
           nv))))
 (defn prog-h-state-cap-exhausted []
   (throw (prog-h-throwable "java.lang.IllegalStateException" "swap!: CAS retry cap (1000) exhausted")))
+;; A DEFTYPE ATOM (clojure.lang.IAtom / IAtom2): reset!, swap!, compare-and-set!, swap-vals! and reset-vals! on an
+;; operand that is no kernel ATOM or VOLATILE block call the operand's own method, as Clojure's call .reset / .swap /
+;; .compareAndSet / .swapVals / .resetVals on an IAtom / IAtom2 — deref's IDeref arm, the same probe
+;; (prog-h-iface-method). An operand whose class implements neither raises the cast error it raised before: the kernel's
+;; (rt-atom-peek, who nil — the rows) or -atom-check!'s (who the fn's name — the value-position fns). MEASURED before
+;; (docs/receipts/2026-12-04-maintenance/rerun251.txt:215; 2026-12-08 on pair 919a8118, shape_int64_test.vs):
+;; (reset! w {:big 4294967296}) of eve.net.atom's NetAtom, a host-deftype implementing clojure.lang.IAtom, threw
+;; `{:vs-type "eve.net.atom/NetAtom" …` — the operand's cast error — and ended the program.
+(defn prog-h-iatom [a iface mn who]
+  (let [g (prog-h-iface-method a iface mn)]
+    (if (rt-nil? g)
+      (do (if (rt-nil? who) (rt-atom-peek a) (-atom-check! a who))
+          (throw (prog-h-throwable "java.lang.ClassCastException" (rt-scat mn ": not an atom"))))
+      g)))
+;; g over (this f), (this f x), (this f x y) or (this f x y args): n is the swap rows' operand count (3: x the operands
+;; past f, a seq or a vector — prog-h-state-swapn, swap-vals!'s spread row)
+(defn prog-h-iatom-call [g a f x y n]
+  (if (= n 0) (rt-call2 g a f)
+    (if (= n 1) (rt-call3 g a f x)
+      (if (= n 2) (rt-calln g [a f x y])
+        (let [v (prog--vec--1 x)
+              c (rt-vcount v)]
+          (if (= c 0) (rt-call2 g a f)
+            (if (= c 1) (rt-call3 g a f (rt-seqat v 1 0))
+              (if (= c 2) (rt-calln g [a f (rt-seqat v 1 0) (rt-seqat v 1 1)])
+                (rt-calln g [a f (rt-seqat v 1 0) (rt-seqat v 1 1) (prog--seq (rt-vslice v 2 c))])))))))))
+(defn prog-h-iatom-swap [a f x y n vals? who]
+  (prog-h-iatom-call (if vals?
+                       (prog-h-iatom a "clojure.lang.IAtom2" "swapVals" who)
+                       (prog-h-iatom a "clojure.lang.IAtom" "swap" who))
+                     a f x y n))
+(defn prog-h-iatom-reset [a v who] (rt-call2 (prog-h-iatom a "clojure.lang.IAtom" "reset" who) a v))
+(defn prog-h-iatom-cas [a old new who] (rt-call3 (prog-h-iatom a "clojure.lang.IAtom" "compareAndSet" who) a old new))
+(defn prog-h-iatom-reset-vals [a v] (rt-call2 (prog-h-iatom a "clojure.lang.IAtom2" "resetVals" (rt-nil)) a v))
 ;; a swap fn the protocol does not know: old is marked before f sees it (f may keep, store, embed or throw it, per
 ;; prog-h-state-take's contract); at the win the winner is marked FIRST and the replaced version then retires under
 ;; that mark (the veil-oom fix: this loop used to retire nothing, so every closure swap leaked the replaced
@@ -11537,18 +11576,21 @@
   ;; under this loop, reached from prog-h-type-note!'s swap! (every fused open! notes its tuple shape); with the peek
   ;; removed from the compiled probe, 10 of 10 counted unheld 0. Only an operand katom_ref refuses (neither an atom nor
   ;; a volatile: -atom-or-volatile? is its accept set) reaches the peek, and it raises before reading anything.
-  (when (not (-atom-or-volatile? a)) (rt-atom-peek a))
-  (loop [i 0]
-    (let [e (rt-epoch-pin)
-          old (rt-atom-peek a)
-          nv (do (rt-atom-mark! a old) (prog-h-state-pinned-apply e a f old x y n))]
-      (if (= 1 (rt-atom-cas-id! a old nv))
-        (do (rt-atom-mark! a nv)
-            (rt-atom-retire! a old nv)
-            (prog-h-state-tail e a old nv true)
-            (if vals? [old nv] nv))
-        (do (when (>= e 0) (rt-epoch-unpin e))
-            (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted)))))))
+  ;; An operand that is a deftype implementing clojure.lang.IAtom (IAtom2 for swap-vals!) is answered by its own
+  ;; method, unpinned (prog-h-iatom-swap); any other raises there, as before.
+  (if (not (-atom-or-volatile? a))
+    (prog-h-iatom-swap a f x y n vals? (rt-nil))
+    (loop [i 0]
+      (let [e (rt-epoch-pin)
+            old (rt-atom-peek a)
+            nv (do (rt-atom-mark! a old) (prog-h-state-pinned-apply e a f old x y n))]
+        (if (= 1 (rt-atom-cas-id! a old nv))
+          (do (rt-atom-mark! a nv)
+              (rt-atom-retire! a old nv)
+              (prog-h-state-tail e a old nv true)
+              (if vals? [old nv] nv))
+          (do (when (>= e 0) (rt-epoch-unpin e))
+              (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted))))))))
 ;; a swap fn the protocol knows (pure path-copy: conj assoc dissoc disj pop assoc-in inc dec + - * max min): old is not
 ;; marked (the old version's retire stands); the winner retires the version it replaced under the mark it found (L04
 ;; round 6: the mark may not move before the retire), then marks nv unless own (a statement swap whose writes are the
@@ -11556,34 +11598,36 @@
 ;; own here is fixed by the entry: false for a value-position swap!, true for a statement swap!'s own entry whose fn
 ;; writes no value the program handed it (prog-h-state-swap-stmt2).
 (defn prog-h-state-commit-loop! [a f x y n own]
-  (when (not (-atom-or-volatile? a)) (rt-atom-peek a))   ;; the cast before the pin, reading no value (D56), as prog-h-state-swap-loop! (above)
-  (loop [i 0]
-    (let [e (rt-epoch-pin)
-          old (rt-atom-peek a)
-          nv (prog-h-state-pinned-apply e a f old x y n)]
-      (if (= 1 (rt-atom-cas-id! a old nv))
-        (do (rt-atom-retire! a old nv)
-            (when (not own) (rt-atom-mark! a nv))
-            (prog-h-state-tail e a old nv own))
-        (do (when (>= e 0) (rt-epoch-unpin e))
-            (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted)))))))
+  (if (not (-atom-or-volatile? a))   ;; before the pin, reading no value (D56): an IAtom deftype's own swap, else the cast, as prog-h-state-swap-loop! (above)
+    (prog-h-iatom-swap a f x y n false (rt-nil))
+    (loop [i 0]
+      (let [e (rt-epoch-pin)
+            old (rt-atom-peek a)
+            nv (prog-h-state-pinned-apply e a f old x y n)]
+        (if (= 1 (rt-atom-cas-id! a old nv))
+          (do (rt-atom-retire! a old nv)
+              (when (not own) (rt-atom-mark! a nv))
+              (prog-h-state-tail e a old nv own))
+          (do (when (>= e 0) (rt-epoch-unpin e))
+              (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted))))))))
 ;; the same for a statement swap! with operands: whether the atom owns the version it writes is computed from THIS
 ;; attempt's old and the write window q0 q1 q2 (C6: not once, from a peek taken before the loop; a lost attempt's
 ;; winner is a store in the window, so a retry is never owned unless the window says it is), after f has answered and
 ;; before the CAS -- the win itself is a store in the window
 (defn prog-h-state-commit-loop-w! [a f x y n q0 q1 q2]
-  (when (not (-atom-or-volatile? a)) (rt-atom-peek a))   ;; the cast before the pin, reading no value, as prog-h-state-commit-loop! (above): a statement swap! of a known fn on a non-atom raises here, unpinned
-  (loop [i 0]
-    (let [e (rt-epoch-pin)
-          old (rt-atom-peek a)
-          nv (prog-h-state-pinned-apply e a f old x y n)
-          own (prog-h-state-own? f old x y q0 q1 q2)]
-      (if (= 1 (rt-atom-cas-id! a old nv))
-        (do (rt-atom-retire! a old nv)
-            (when (not own) (rt-atom-mark! a nv))
-            (prog-h-state-tail e a old nv own))
-        (do (when (>= e 0) (rt-epoch-unpin e))
-            (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted)))))))
+  (if (not (-atom-or-volatile? a))   ;; before the pin, reading no value, as prog-h-state-commit-loop! (above): a statement swap! of a known fn on an IAtom deftype calls its swap, on any other non-atom raises here, unpinned
+    (prog-h-iatom-swap a f x y n false (rt-nil))
+    (loop [i 0]
+      (let [e (rt-epoch-pin)
+            old (rt-atom-peek a)
+            nv (prog-h-state-pinned-apply e a f old x y n)
+            own (prog-h-state-own? f old x y q0 q1 q2)]
+        (if (= 1 (rt-atom-cas-id! a old nv))
+          (do (rt-atom-retire! a old nv)
+              (when (not own) (rt-atom-mark! a nv))
+              (prog-h-state-tail e a old nv own))
+          (do (when (>= e 0) (rt-epoch-unpin e))
+              (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted))))))))
 ;; a swap fn the protocol does not know is handed the version only once it is marked (prog-h-state-take: the fn may
 ;; keep, store, embed or throw it), and what it answers — which may be, or share, a value the program holds — is
 ;; written marked; the version it replaced retires at the win under the winner's mark (prog-h-state-swap-loop!)
@@ -11649,9 +11693,11 @@
       (when (>= e 0) (rt-epoch-unpin e))
       (rt-atom-mark! a (js/kr.runtime_deref a))
       v)
-    (let [r (prog-h-state-aset a v)]
-      (rt-atom-mark! a (js/kr.runtime_deref a))
-      r)))
+    (if (-atom-or-volatile? a)
+      (let [r (prog-h-state-aset a v)]
+        (rt-atom-mark! a (js/kr.runtime_deref a))
+        r)
+      (prog-h-iatom-reset a v (rt-nil)))))   ;; an IAtom deftype's own reset, else the operand's cast error (prog-h-iatom)
 ;; compare-and-set! (L07 C7) is ONE compare-and-swap against the version it compared (Clojure's Atom.compareAndSet:
 ;; validate(newv); state.compareAndSet(oldv, newv)): the compare is by value (`=`, as VSv1's _equals), the CAS is on the
 ;; identity of the version it read -- a validator that writes the atom during validation moves the version, the CAS
@@ -11671,10 +11717,12 @@
         true)
     false))
 (defn prog--compare-and-set!--3 [a old new]
-  (let [e (rt-epoch-pin)
-        r (rt-try3 (prog-h-state-cas-fn) a old new)]
-    (when (>= e 0) (rt-epoch-unpin e))
-    (if (rt-thrown? r) (rt-rethrow r) r)))
+  (if (-atom-or-volatile? a)
+    (let [e (rt-epoch-pin)
+          r (rt-try3 (prog-h-state-cas-fn) a old new)]
+      (when (>= e 0) (rt-epoch-unpin e))
+      (if (rt-thrown? r) (rt-rethrow r) r))
+    (prog-h-iatom-cas a old new (rt-nil))))   ;; an IAtom deftype's own compareAndSet, unpinned; else the cast error
 ;; the aux meta map, or a fresh one when the atom has none
 (defn prog-h-state-meta [a]
   (let [m (rt-atom-meta a)]
@@ -12547,10 +12595,12 @@
             [old v])
         (if (< i 1000) (recur (+ i 1)) (prog-h-state-cap-exhausted))))))
 (defn prog--reset-vals!--2 [a v]
-  (let [e (rt-epoch-pin)
-        r (rt-try2 (prog-h-state-reset-vals-fn) a v)]
-    (when (>= e 0) (rt-epoch-unpin e))
-    (if (rt-thrown? r) (rt-rethrow r) r)))
+  (if (-atom-or-volatile? a)
+    (let [e (rt-epoch-pin)
+          r (rt-try2 (prog-h-state-reset-vals-fn) a v)]
+      (when (>= e 0) (rt-epoch-unpin e))
+      (if (rt-thrown? r) (rt-rethrow r) r))
+    (prog-h-iatom-reset-vals a v)))   ;; an IAtom2 deftype's own resetVals, unpinned; else the cast error (prog-h-iatom)
 ;; atom? (jolt's predicate the corpus names: a clojure.lang.Atom — an atom block that is no ref, agent or future)
 (defn prog--atom?--1 [x] (if (-atom? x) (rt-nil? (rt-atom-meta-get x "kind")) false))
 
