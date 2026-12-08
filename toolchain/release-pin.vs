@@ -16,8 +16,8 @@
      bin/vs run toolchain/release-pin.vs keys
          `source <hex>`, `direct <hex16>`, `files …` for these sources
      bin/vs run toolchain/release-pin.vs check [--strict]
-         RED: the pin's `wasm` row is not `wasm <sha256> <bytes>`; bin/vs's vs_release_tool compiles the tool or does
-         not run the pin. A stale `direct` is RED with --strict (the landing), a NOTE without. A stale `source` alone
+         RED: the pin's `wasm` row is not `wasm <sha256> <bytes>`; the front's release runner (src/vs/main/run.vs
+         release-tool, bin/vs's vs_release_tool until 2026-12-08) compiles the tool or does not run the pin. A stale `direct` is RED with --strict (the landing), a NOTE without. A stale `source` alone
          (a library the tool requires moved in another lane) is a NOTE. Prints CHECK-RELEASE-PIN: OK or FAILED.
      bin/vs run toolchain/release-pin.vs pin <release.wasm> <store>
          put the module into <store>/sha256/<hex> and write toolchain/release.pin for these sources
@@ -115,16 +115,16 @@
                  (str/split-lines (or text "")))))
 
 (defn runner-body
-  "bin/vs's vs_release_tool function, its opening line to its closing `}` line (nil when bin/vs has none)"
+  "the front's release runner: src/vs/main/run.vs's `(defn- release-tool` to the next top-level `(defn` (nil when it has
+   none; bin/vs's vs_release_tool until 2026-12-08, when bin/vs became a stub)"
   [text]
-  (let [ls (str/split-lines (or text ""))
-        tail (drop-while (fn [l] (not (str/starts-with? l "vs_release_tool() {"))) ls)]
-    (when (seq tail)
-      (let [[body more] (split-with (fn [l] (not= l "}")) tail)]
-        (str/join "\n" (concat body (take 1 more)))))))
+  (let [t (or text "") i (str/index-of t "(defn- release-tool")]
+    (when i
+      (let [j (str/index-of t "\n(defn" (inc i))]
+        (subs t i (or j (count t)))))))
 
 (defn verdict
-  "{:bad [reason…] :notes [note…]} of a pin text, the current keys, bin/vs's text, strict?"
+  "{:bad [reason…] :notes [note…]} of a pin text, the current keys, src/vs/main/run.vs's text, strict?"
   [pin k binvs strict]
   (let [rows (pin-rows pin)
         pdirect (first (get rows "direct"))
@@ -139,10 +139,10 @@
                 (when-not (and (= 2 (count w)) (= 64 (count (first w))) (every? (fn [c] (str/index-of "0123456789abcdef" c)) (map str (first w)))
                                (seq (second w)) (every? (fn [c] (str/index-of "0123456789" c)) (map str (second w))))
                   ["the wasm row is not `wasm <sha256> <bytes>`"])
-                (cond (nil? body) ["bin/vs has no vs_release_tool"]
-                      (or (str/index-of body "\"$n\" compile") (str/index-of body "compile toolchain/release"))
-                      ["bin/vs vs_release_tool compiles the release tool"]
-                      (nil? (str/index-of body "release.pin")) ["bin/vs vs_release_tool does not run the pinned tool"]
+                (cond (nil? body) ["src/vs/main/run.vs has no release-tool"]
+                      (some (fn [w] (str/index-of body w)) ["compile-file" "edit-compile" "vs-tool" "aot-compile"])
+                      ["src/vs/main/run.vs release-tool compiles the release tool"]
+                      (nil? (str/index-of body "release.pin")) ["src/vs/main/run.vs release-tool does not run the pinned tool"]
                       :else nil)))
      :notes (vec (concat
                   (when (and stale (not strict)) [(str "NOTE " m "; bin/vs runs the pinned tool until the landing re-pins (gate 21)")])
@@ -155,7 +155,7 @@
     (if (nil? pin)
       (do (println "check-release-pin: toolchain/release.pin is missing") (println "CHECK-RELEASE-PIN: FAILED") 1)
       (let [k (keys-of)
-            {:keys [bad notes]} (verdict pin k (read-bytes "bin/vs") strict)]
+            {:keys [bad notes]} (verdict pin k (read-bytes "src/vs/main/run.vs") strict)]
         (doseq [n notes] (println (str "check-release-pin: " n)))
         (if (seq bad)
           (do (doseq [x bad] (println (str "check-release-pin: " x))) (println "CHECK-RELEASE-PIN: FAILED") 1)

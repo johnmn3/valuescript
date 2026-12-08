@@ -2,6 +2,7 @@ nil?
 reader-symbol-name
 reader-symbol?
 str
+vs.macros/-acc-push
 vs.macros/-acc6
 vs.macros/-kw
 vs.macros/-list2

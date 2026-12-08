@@ -4,12 +4,14 @@ deref
 form-nth
 form-vector?
 nil?
+not
 polymorphic-count
 polymorphic-nth
 reader-symbol-name
 reader-symbol?
 reset!
 vs.analyzer/accumulator-count
+vs.analyzer/cvw-loop-form
 vs.analyzer/loop-budget
 vs.analyzer/loop-destructure-form
 vs.analyzer/lu-loop-form

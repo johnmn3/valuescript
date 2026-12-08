@@ -83,8 +83,9 @@
 ;; rt-text-ascii-base is READ-ONLY by contract: one atomic load of the word @+20, never classify, never
 ;; CAS, never write. Its caller-visible consequences: repeated line reads over the same big leaf agree
 ;; with the split-lines ground truth every time (a word written wrongly, or a stale word trusted, would
-;; eventually disagree), and a small leaf — whose word is never consulted (<= 10,216 bytes always scans)
-;; answers exactly, however its block was recycled.
+;; eventually disagree), and a small leaf answers exactly, however its block was recycled: until 2026-12-07 its
+;; word was never consulted (<= 10,216 bytes always scanned); since leaf_seal classifies a small leaf at its builder
+;; (P-CHARSCAN) the word is read for it too — written before the leaf leaves its builder, 0 where no builder sealed it.
 (defn big-ascii [n] (apply str (repeat n "abcdefgh\n")))          ;; 9-byte lines, all ASCII
 (defn big-multi [n] (apply str (repeat n "éééé\n")))              ;; multibyte lines past the class bound
 

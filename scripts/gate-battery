@@ -62,8 +62,8 @@
 #                          refusal (docs/reserved-words.md; compiles one checker, ~20 s)
 #  20 check-header-map --strict  every region-0 header word is registered, and no RESERVED row is left without its
 #                          def (the landing's reading; tier 1 runs it without --strict)
-#  21 release-pin check --strict  toolchain/release.pin is the build of the release tool's sources, and bin/vs's
-#                          release runner runs it and compiles nothing (toolchain/release-pin.vs, run by bin/vs): a
+#  21 release-pin check --strict  toolchain/release.pin is the build of the release tool's sources, and the front's
+#                          release runner (src/vs/main/run.vs release-tool) runs it and compiles nothing (toolchain/release-pin.vs): a
 #                          landing that carries a release-tool edit compiles the tool, runs `release-pin.vs pin` and
 #                          `bin/vs release push`. A commit never compiles the tool: the source is ahead of its pinned
 #                          build until the landing, as an edited corpus form reads STALE until its pair

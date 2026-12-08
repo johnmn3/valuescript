@@ -1075,6 +1075,126 @@
         (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
           (run-eval-file-bb (cond-> ctx slot (assoc :run-e slot)) (str t "/e.vs") (:args p)))))))
 
+;; ── THE RECORDS RELEASE's verbs (docs/release/RELEASE-MODEL.md; John 2026-12-06 2:00 / 2:11 / 2:51 PM ET) — bin/vs's
+;; bash until John 2026-12-08 (bin/vs is a stub: the launcher takes less, the front and the records more) ──────────────
+;; release/RELEASE.edn pins a frozen base jar (a.b.c) + an ordered delta chain (a.b.c.d) by sha256; toolchain/release.vs
+;; does the work; its blob store is a file store mirrored from r8-artifacts/records-image by toolchain/release-store.
+;;   vs hydrate                 fetch + verify + lay out the pinned release (refused: nothing moves)
+;;   vs release cut <library>   the delta this tree implies (records/** that differ from the pinned release); --each
+;;   vs release <verb> …        refreeze / base <a.b.c> / check / status / delta … / any other release.vs verb
+;;   vs release push | pull     the store's blobs to / from r8-artifacts/records-image
+
+(defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
+(defn- release-cache [ctx] (str (b/cache-home ctx) "/vs/release"))
+
+(defn- release-pin-field
+  "the second word of the line of toolchain/release.pin whose first word is `k`"
+  [text k]
+  (some (fn [line] (let [ws (str/split (str/trim line) #"\s+")] (when (= (first ws) k) (second ws))))
+        (str/split-lines text)))
+
+(defn- release-store-run
+  "toolchain/release-store <verb> <tree> <store>: its output on stderr when `quiet` (a step of another verb)"
+  [ctx verb quiet]
+  (let [r (h/proc-run [(str (:vsroot ctx) "/toolchain/release-store") verb (:vsroot ctx) (release-store ctx)]
+                      {:in :inherit :out (if quiet :capture :inherit) :err :inherit})]
+    (when quiet (b/err! ctx (:out r)))
+    (:exit r)))
+
+(defn- release-tool
+  "The PINNED, precompiled toolchain/release.vs (toolchain/release.pin), run with `words`: never compiled here (John's
+   M5 receipt docs/release/receipts/mac-20261206-1702.txt: compiling it on first use AOT-built the front, 1216 C files).
+   Its module is a blob of the release store, fetched with the release and sha256-verified, run on the engine's vs-aot
+   when that answers from a prebuilt object (VS_AOT_NO_COMPILE=1: 69 otherwise), else on wasmtime, else refused; `/`
+   preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through."
+  [ctx words capture]
+  (let [r (:vsroot ctx)
+        st (release-store ctx)
+        pinf (str r "/toolchain/release.pin")
+        fail (fn [msg] (b/errln! ctx msg) {:exit 1})
+        outm (if capture :capture :inherit)]
+    (if-not (fs/file? pinf)
+      (fail (str "vs: no toolchain/release.pin in " r " (the release tool is not pinned)"))
+      (let [pin (fs/read-text pinf)
+            want (release-pin-field pin "wasm")
+            t (str st "/sha256/" want)]
+        (when-not (fs/file? t) (release-store-run ctx "pull" true))
+        (cond
+          (not (fs/file? t)) (fail (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st))
+          (not= (b/file-sha ctx t) want)
+          (fail (str "vs: REFUSED: the release tool in " st " has sha256 " (subs (b/file-sha ctx t) 0 16) ", the pin "
+                     (subs want 0 16)))
+          :else
+          (let [k (subs (b/sha256-hex (str (fs/read-text (str r "/toolchain/release.vs"))
+                                           (fs/read-text (str r "/src/vs/toolchain/release.vs"))))
+                        0 16)
+                a (b/aot ctx)]
+            (when (not= k (release-pin-field pin "direct"))
+              (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)"))
+            (let [n (when (fs/file? a)
+                      (h/proc-run (into [a "--host" "--dir" "/::/" t] words)
+                                  {:in :inherit :out outm :err :capture
+                                   :env {"VS_AOT_NO_COMPILE" "1" "VS_AOT_PROGRESS" "0"}}))]
+              (if (and n (not= 69 (:exit n)))
+                (do (b/err! ctx (:err n)) {:exit (:exit n) :out (:out n)})
+                (let [w (try (h/proc-run (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
+                                                "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words)
+                                         {:in :inherit :out outm :err :inherit})
+                             (catch :default _ nil))]
+                  (if (and w (not= 127 (:exit w)))
+                    {:exit (:exit w) :out (:out w)}
+                    (fail "vs: REFUSED: no way to run the release tool without compiling — install wasmtime 45.0.1 (docs/build.md), or use an engine pack that carries its object")))))))))))
+
+(defn- release-run!
+  "the tool run with `words`, its exit code (stdout passed through)"
+  [ctx words]
+  (:exit (release-tool ctx words false)))
+
+(defn hydrate-run
+  "`vs hydrate` (and `vs upgrade`'s second step, vs.c): the store pulled (VS_RELEASE_PULL=0 skips it), then the pinned
+   release fetched, verified and laid out; a refusal moves nothing. The exit code."
+  [ctx]
+  (let [r (:vsroot ctx)
+        st (release-store ctx)
+        ok (and (or (= (env ctx "VS_RELEASE_PULL") "0") (= 0 (release-store-run ctx "pull" true)))
+                (= 0 (release-run! ctx ["hydrate" r st (release-cache ctx)])))]
+    (if ok
+      0
+      (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
+
+(defn release-run
+  "`vs release <verb> …`, the tree and the store filled in; the exit code"
+  [ctx args]
+  (let [r (:vsroot ctx)
+        st (release-store ctx)
+        [v & more] args
+        a1 (first more)]
+    (case v
+      "cut" (cond (= a1 "--each") (release-run! ctx ["cut-each" r st])
+                  a1 (release-run! ctx ["cut" r st a1])
+                  :else (do (b/errln! ctx "vs: release cut <library>|--each") 1))
+      "delta" (release-run! ctx (into ["delta" r st] more))
+      ;; three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the 2 GiB
+      ;; slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
+      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true)
+                       o (or (:out p1) "")]
+                   (b/out! ctx o)
+                   (if (not= 0 (:exit p1))
+                     1
+                     (let [h (some (fn [line] (let [ws (str/split (str/trim line) #"\s+")]
+                                                (when (and (= (first ws) "RELEASE") (= (second ws) "refreeze-put"))
+                                                  (nth ws 2 nil))))
+                                   (str/split-lines o))]
+                       (cond
+                         (not h) (do (b/errln! ctx "vs: release refreeze: phase 1 printed no sha") 1)
+                         (not= 0 (release-run! ctx ["refreeze-again" r st h])) 1
+                         :else (release-run! ctx ["refreeze-commit" r st h])))))
+      "base" (if a1 (release-run! ctx ["base" r a1 st]) (do (b/errln! ctx "vs: release base <a.b.c>") 1))
+      "check" (release-run! ctx ["check" r])
+      "status" (release-run! ctx ["status" r (release-cache ctx)])
+      ("push" "pull") (release-store-run ctx v false)
+      (release-run! ctx (vec args)))))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -1089,6 +1209,8 @@
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
       :dist (dist-run ctx (:args p))
+      :release (release-run ctx (:args p))
+      :hydrate (hydrate-run ctx)
       :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
       :eval-form (eval-form-run ctx p)
       :count (count-forms ctx (:file p))

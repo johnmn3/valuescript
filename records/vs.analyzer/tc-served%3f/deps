@@ -1,0 +1,13 @@
++
+<
+>
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+not
+vs.analyzer/tc-cmp
+vs.analyzer/tc-code
+vs.analyzer/tc-stop-head?
+vs.macros/defn-core

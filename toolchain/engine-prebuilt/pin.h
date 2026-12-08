@@ -8,26 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
- * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built on macos-15 by
- * SeniorCareMarket/valuescript's engine-prebuilt workflow, the enterprise-paid CI mirror of this repository (johnmn3's
- * Actions are refused for billing): run 47769715432 from grok/land-main-1207b, its first-run gate pass=31 fail=0 skip=2;
- * one GAP (inspect not packed); published 2026-12-07 3:43 AM ET to its r8-artifacts/engine-native 3d6cd763fed.
- * Digests re-read from GitHub on the box. So this host's block names its own PIN_REPO (fetch.sh reads a host block's
- * defines after the common ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the
- * mirror. The .zst is one part, the .gz two. */
-#define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
+/* darwin-aarch64: the pack of disp-1207/c-first-run 9629b5d5936 (key 2efc1a05d9a59ab2), the same commit as linux-x86_64's,
+ * CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by
+ * build.c's cross mode, the 36 modules and 1786 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C,
+ * compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed)
+ * against the macOS headers and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). Every module.so
+ * and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed.
+ * johnmn3/valuescript r8-artifacts/engine-native 0f7244deb4a. No .zst: the .gz is two parts, its joined digest re-read
+ * from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "0f7244deb4ab8b0abcb74be2f1532a3fe36e96f1"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0f7244deb4ab8b0abcb74be2f1532a3fe36e96f1"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "183016e505e30feb5c0b6c19826de4bd684553259545474256b16266deb4e472"
-#define ENGINE_PREBUILT_ZST_PARTS "1"
+#define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "cfb5ea758edc02f1900caababbbf00b4f40ac4f31492ccdccd94599a1843a003"
+#define ENGINE_PREBUILT_GZ_SHA256 "9e1925b5c2c5f7aedc2deb9b5e58b0c42006837a07888bb3eb62473b5848097a"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "0ef7c366d12e16c6e717425d30c6fc4bbf7f367aeaaadd1280247258b14e9d8b" /* raw tar 710,757,888 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "2a754c2cd6c0cdaa"
+#define ENGINE_PREBUILT_SHA256 "406ca688e33eb37ba2e0a37792548374dfb91e71dad42500a643396dbd0e62a3" /* raw tar 714,024,960 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "2efc1a05d9a59ab2"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -62,21 +60,22 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-first-run 37c72618be6 (main 31878a6aff5 merged; key 8e958f2e8ecf252f): out/
- * rebuilt from that commit by build.c, the modules and tier-up objects from its 29d19f6186 build (same toolchain id and
- * pack-object keys), packed by pack.sh on the lane box 2026-12-08 1:01 AM ET. Fresh-install check: fib 25 by -e tiers up
- * from the pack's objects in 15.7 s and runs native at 34 ms. johnmn3/valuescript r8-artifacts/engine-native
- * 446b5557335. No .zst: the .gz is three parts, its joined digest re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "446b5557335a757710504e8596f5e47670c207c4"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/446b5557335a757710504e8596f5e47670c207c4"
+/* linux-x86_64: the pack of disp-1207/c-first-run 9629b5d5936 (main 7bdf8e4a063 + bin/vs's pin check, John "Yes"; key
+ * 2efc1a05d9a59ab2), built by build-and-pack.sh on the lane box 2026-12-08 8:47-9:02 AM ET (886 s); 36 modules. Fresh-install
+ * check: THE PREPARE once on the first -e (33.0 s, no module compiled), then -e 18 ms and REPL 34-39 ms; fib 25 by -e
+ * tiers up from the pack's objects and runs native at 30 ms. GAPS: inspect not packed. johnmn3/valuescript
+ * r8-artifacts/engine-native db67ceef61a. No .zst: the .gz is three parts, its joined digest re-read from GitHub after
+ * the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "db67ceef61ac911a13e5bee08577469265d79c73"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/db67ceef61ac911a13e5bee08577469265d79c73"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "8f0d39e5f8c67552a9a7885b66b939bb83966bb4dfc561c7570304f6903d18b9"
+#define ENGINE_PREBUILT_GZ_SHA256 "14c1661f8a613df15df400adde890f5ddd293c9f05e2505ba62485c77f491cf2"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "72cc1acf5a875f21bd18ff42eee41372e6890b61021244d20d78544bab26a73d" /* raw tar 840,693,760 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "8e958f2e8ecf252f"
+#define ENGINE_PREBUILT_SHA256 "250919dc99117d8b847018ccbab6ab78d7900c0bebf221046f39ccf7e6de34f0" /* raw tar 831,610,880 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "2efc1a05d9a59ab2"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
