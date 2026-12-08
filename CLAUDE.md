@@ -63,7 +63,10 @@ changing the compiler or the kernel.
   `snap_dir`, vs-e-snap-v2); a pack that misses is logged as the pack's defect, never compiled around. The measure is
   taken on a fresh clone and an empty cache: the FIRST `vs -e '(+ 1 2 3)'` prints 6 in 50 ms
   or less and starts no build. A change to the engine, the evaluator or the pack that fails that gate does not land.
-- **Compiled code is keyed by definition, never by expression.** John, 2026-12-08, after `vs -e` compiled fib again
+- **Compiled code is keyed by definition, never by expression.** First ruled by John 2026-12-01 ~3 AM ET, after `(+ 1 2
+  4)` following `(+ 1 2 3)` took 3.4 s on his Mac; the lane's receipt records it as "serving a repeat by its text is
+  cheating" (`docs/release/vs-e-cache/fast-e/RECEIPT.md`; `test/vs-e-new/new-expr.vs` is the benchmark it set). No
+  session read it before building on the text key. Again John, 2026-12-08, after `vs -e` compiled fib again
   for `(fib 26)` having compiled it for `(fib 25)`: "Creating two fns of the same name, since they're stable, shouldn't
   that hit the cache, by fn name/hash?" and "I've been trying to convince you to not key by expression for days and days
   and days now." A definition is compiled once, keyed by its own content and what it depends on; any expression that
