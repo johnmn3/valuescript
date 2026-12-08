@@ -395,3 +395,4 @@ NOT READY YET, each waits on pp3: disp-1207/p-text-cursor d105cc2fb7a (its tip a
     same multimethod on (fn [x] (:kind x)).
 PP3 IN BUILD since 03:10 ET: tree 5d3689b5c97 (disp-1207/p-probe3 = pp2's tree + those four), on the engine base and
   pp2 were measured on. Its tests, the three controls above and its scoreboard follow.
+CORRECTION — P — the STATUS and the four READY lines above are stamped 03:14 ET; the box clock read 03:11 ET at their commit (e92f0a0b258).
