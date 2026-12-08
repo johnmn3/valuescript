@@ -1,0 +1,47 @@
+vs-record 1
+name vs.wasm.encode/ks-walk!
+source src/vs/wasm/encode.vs
+span sha256:0d4973e0deab3beec6132fa429b79ba0bbd7cadc131a2f8c63ea8991c6295b9b 1250
+module fn fn.wasm sha256:a4a2eeaeda42a6b86d30138a3c919f2d491f4a605675c151887ed6949381429e 4847 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.compiler-utils/form-nth-or"
+leaf fn 3 "\x01wasm\x00i32-load"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
+leaf fn 6 "\x01wasm\x00f64-load"
+leaf fn 7 "\x01wasm\x00i32-load8-s"
+leaf fn 8 "\x01wasm\x00i32-load16-u"
+leaf fn 9 "\x01wasm\x00i32-load16-s"
+leaf fn 10 "\x01wasm\x00i64-load"
+leaf fn 11 "\x01wasm\x00f32-load"
+leaf fn 12 "\x01wasm\x00i64-load32-u"
+leaf fn 13 "\x01wasm\x00i32-store"
+leaf fn 14 "\x01wasm\x00f64-store"
+leaf fn 15 "\x01wasm\x00i32-store8"
+leaf fn 16 "\x01wasm\x00i32-store16"
+leaf fn 17 "\x01wasm\x00i64-store"
+leaf fn 18 "\x01wasm\x00i64-store32"
+leaf fn 19 "\x01wasm\x00f32-store"
+leaf fn 20 "deref"
+leaf fn 21 "greater-than"
+leaf fn 22 "nth"
+leaf fn 23 "__ksp"
+leaf fn 24 "\x02:i32"
+leaf fn 25 "conj"
+leaf fn 26 "reset!"
+leaf fn 27 "count"
+leaf fn 28 "str"
+leaf fn 29 "__ksv"
+leaf fn 30 "\x02:f64"
+leaf fn 31 "\x02:i64"
+leaf fn 32 "\x02:f32"
+leaf fn 33 "vs.compiler-utils/form-nth"
+leaf fn 34 "\x01wasm\x00let"
+leaf fn 35 "vs.wasm.encode/ks-walk!"
+inline vs.wasm.encode/head?
+inline vs.wasm.encode/load-opcode
+inline vs.wasm.encode/mem-type
+inline vs.wasm.encode/store-opcode
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

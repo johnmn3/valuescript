@@ -8,11 +8,14 @@ bit-and
 bit-shift-right
 count
 dec
+deref
 inc
 js-string?
 nil?
 not
+nth
 pr-str
+reset!
 str
 symbol?
 vs.compiler-utils/dsl-form?
@@ -48,7 +51,10 @@ vs.wasm.encode/ftype
 vs.wasm.encode/if-type
 vs.wasm.encode/klet-rows
 vs.wasm.encode/ks-call!
+vs.wasm.encode/ks-load-call!
+vs.wasm.encode/ks-on!
 vs.wasm.encode/ks-ptr!
+vs.wasm.encode/ks-store-call!
 vs.wasm.encode/label-depth
 vs.wasm.encode/lit-type
 vs.wasm.encode/load-opcode
@@ -69,6 +75,7 @@ vs.wasm.encode/simd-out
 vs.wasm.encode/simd-subop
 vs.wasm.encode/sleb-dec!
 vs.wasm.encode/sleb-hex!
+vs.wasm.encode/st-ki
 vs.wasm.encode/st-ks?
 vs.wasm.encode/st-mb
 vs.wasm.encode/st-mx

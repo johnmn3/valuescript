@@ -1,0 +1,15 @@
+vs-record 1
+name vs.wasm.encode/ks-on!
+source src/vs/wasm/encode.vs
+span sha256:dfc49c2ff3ad3d53e21dbbcc9ee4aaa2fc1dcf03498571a36ae45a26f333fbbe 126
+module fn fn.wasm sha256:eaabc4fd434f0d561100b893402423525af82da5e56c47730b6939f07108ffa3 560 kind=1
+leaf fn 0 "\x01KS_ON_G"
+leaf fn 1 "global"
+leaf fn 2 "vs.wasm.encode/mx-row"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-uleb"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/uleb!
+layout none
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
