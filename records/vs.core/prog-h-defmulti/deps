@@ -1,7 +1,7 @@
 vs.core/-atom?
 vs.core/prog-h-class-name
 vs.core/prog-h-defonce-rooted?
-vs.core/prog-h-mm-dispatch
+vs.core/prog-h-mm-resolve
 vs.core/prog-h-mm-state0
 vs.core/prog-h-throwable
 vs.core/rt-atom-new
@@ -12,5 +12,4 @@ vs.core/rt-nil?
 vs.core/rt-scat
 vs.core/rt-var-get
 vs.core/rt-var?
-vs.core/rt-vfn
 vs.macros/defn-core
