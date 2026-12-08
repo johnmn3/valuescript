@@ -413,6 +413,21 @@ export function bindingOps(env, storage) {
     if (!b) throw new Error(`no kv binding ${ns || 'KV'}`);
     return { async: b };
   };
+  // d1 (H3): a D1 database binding, each verb ONE call on it. A statement is [sql, params]; params are JSON values
+  // (number, string, boolean, null). A row is an object {column value}, a BLOB column's value an array of its bytes.
+  //   exec binding sql params  -> {results: [row …], changes, last_row_id}   (prepare(sql).bind(…params).all())
+  //   first binding sql params -> the first row, or null                     (prepare(sql).bind(…params).first())
+  //   batch binding stmts      -> [{results, changes, last_row_id} …], one per statement, in one transaction (DB.batch)
+  const d1Of = (name) => {
+    const b = env[name];
+    if (!b || typeof b.prepare !== 'function') throw new Error(`no d1 binding ${name}`);
+    return b;
+  };
+  const d1Val = (v) => v instanceof ArrayBuffer ? Array.from(new Uint8Array(v))
+                     : ArrayBuffer.isView(v) ? Array.from(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) : v;
+  const d1Row = (r) => { if (r == null) return null; const o = {}; for (const [k, v] of Object.entries(r)) o[k] = d1Val(v); return o; };
+  const d1Res = (r) => ({ results: (r.results || []).map(d1Row), changes: r.meta?.changes ?? 0, last_row_id: r.meta?.last_row_id ?? null });
+  const d1Stmt = (db, sql, params) => db.prepare(sql).bind(...(params || []));
   const ops = {
     kv: {
       async get(rid, ns, k) { const kv = kvOf(ns); this.answer(rid, kv.sync ? (kvSyncGet(kv.sync, k)?.v ?? null) : await kv.async.get(k)); },
@@ -458,28 +473,13 @@ export function bindingOps(env, storage) {
         this.answer(rid, await shape(r, enc));
       },
     },
-  };
-  // d1 (H3): a D1 database binding, each verb ONE call on it. A statement is [sql, params]; params are JSON values
-  // (number, string, boolean, null). A row is an object {column value}, a BLOB column's value an array of its bytes.
-  //   exec binding sql params  -> {results: [row …], changes, last_row_id}   (prepare(sql).bind(…params).all())
-  //   first binding sql params -> the first row, or null                     (prepare(sql).bind(…params).first())
-  //   batch binding stmts      -> [{results, changes, last_row_id} …], one per statement, in one transaction (DB.batch)
-  const d1Of = (name) => {
-    const b = env[name];
-    if (!b || typeof b.prepare !== 'function') throw new Error(`no d1 binding ${name}`);
-    return b;
-  };
-  const d1Val = (v) => v instanceof ArrayBuffer ? Array.from(new Uint8Array(v))
-                     : ArrayBuffer.isView(v) ? Array.from(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)) : v;
-  const d1Row = (r) => { if (r == null) return null; const o = {}; for (const [k, v] of Object.entries(r)) o[k] = d1Val(v); return o; };
-  const d1Res = (r) => ({ results: (r.results || []).map(d1Row), changes: r.meta?.changes ?? 0, last_row_id: r.meta?.last_row_id ?? null });
-  const d1Stmt = (db, sql, params) => db.prepare(sql).bind(...(params || []));
-  ops.d1 = {
-    async exec(rid, name, sql, params) { const db = d1Of(name); this.answer(rid, d1Res(await d1Stmt(db, sql, params).all())); },
-    async first(rid, name, sql, params) { const db = d1Of(name); this.answer(rid, d1Row(await d1Stmt(db, sql, params).first())); },
-    async batch(rid, name, stmts) {
-      const db = d1Of(name);
-      this.answer(rid, (await db.batch((stmts || []).map(([sql, params]) => d1Stmt(db, sql, params)))).map(d1Res));
+    d1: {
+      async exec(rid, name, sql, params) { const db = d1Of(name); this.answer(rid, d1Res(await d1Stmt(db, sql, params).all())); },
+      async first(rid, name, sql, params) { const db = d1Of(name); this.answer(rid, d1Row(await d1Stmt(db, sql, params).first())); },
+      async batch(rid, name, stmts) {
+        const db = d1Of(name);
+        this.answer(rid, (await db.batch((stmts || []).map(([sql, params]) => d1Stmt(db, sql, params)))).map(d1Res));
+      },
     },
   };
   if (storage && storage.sql) {
