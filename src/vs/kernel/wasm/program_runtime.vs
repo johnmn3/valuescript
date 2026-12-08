@@ -26510,7 +26510,11 @@
              (wasm/set! st (kderef a))
              (wasm/set! f (seqat st (seqkind st) 4))
              (mmc_fill k 0 st f))
-           (wasm/set! dv (pcalln f n x y z))
+           ;; THE KEYWORD DISPATCH ($mm_kwdoor at the module's end): `(defmulti area :shape)` over a plain map is the
+           ;; keyword door's one probe, the read `(:shape x)` / `(:shape x d)` compiles to — not the image's generic apply
+           (wasm/set! dv (wasm/if (mm_kwdoor f n x)
+                           (pm_hm_get3 x f (wasm/if (wasm/= n 2) y 0))
+                           (pcalln f n x y z)))
            (wasm/when (wasm/>u dv 65535)                              ;; key 0 is the state's entry, never a method's
              (wasm/set! e (ptc_entry k dv))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/= (wasm/i32-load e :offset 4) dv))
@@ -94775,6 +94779,22 @@
          (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
          (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
      ;; ── THE METHOD CACHE ── end
+     ;; ── THE KEYWORD DISPATCH (P, 2026-12-08) ── appended, so no function index moves.
+     ;; A multimethod whose dispatch fn is a KEYWORD — `(defmulti area :shape)`, Clojure's commonest form — applied it
+     ;; through $pcalln, the image's generic apply of a non-fn ($leg_W1 / $leg_W2: a keyword as a fn). MEASURED before
+     ;; (pair 6ef27a1a, native, n 200,000): `(defmulti mk :kind)` 4,246 ns a call against 2,402 for the same multimethod
+     ;; on `(fn [x] (:kind x))`, whose dispatch alone, a compiled `(:kind x)`, is 461. The door is core.vs
+     ;; prog-h-kw-door?'s, test for test — a keyword over a MAP root of typed kind below 2 (a plain map or a record's
+     ;; map; a deftype's map may answer through its own valAt) — and its answer is the one that door gives:
+     ;; rt-hm-get3 (the key scratch's probe), nil the not-found of one argument, the second argument the not-found of
+     ;; two, as `(:k m)` and `(:k m d)` read. Any other receiver, and any other count of arguments (a keyword takes one
+     ;; or two: the generic apply throws its arity), is $pcalln's as before.
+     (wasm/defn- mm_kwdoor [f n x]
+       (wasm/when (wasm/zero? (pkwp f)) (wasm/return 0))
+       (wasm/when (wasm/bit-and (wasm/not= n 1) (wasm/not= n 2)) (wasm/return 0))
+       (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+       (wasm/< (typed_kind x) 2))
+     ;; ── THE KEYWORD DISPATCH ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

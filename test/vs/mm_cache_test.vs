@@ -44,6 +44,44 @@
     (is (= 4 (mc-three 5 :l 1)))
     (is (= -4 (mc-three 5 :r 1)))))
 
+;; ── THE KEYWORD DISPATCH ($mm_kwdoor): a keyword dispatch fn reads every receiver as `(:k x)` / `(:k x d)` does ─────────
+(defrecord McRec [kind n])
+(defmulti mc-kw :kind)
+(defmethod mc-kw :a [x] [:a (:n x)])
+(defmethod mc-kw :b [x] [:b (:n x)])
+(defmethod mc-kw nil [x] [:nil x])
+(defmethod mc-kw :default [x] [:dflt (:kind x)])
+
+(defmulti mc-kw2 :kind)
+(defmethod mc-kw2 :a [x d] [:a d])
+(defmethod mc-kw2 :none [x d] [:none d])
+(defmethod mc-kw2 nil [x d] [:nil d])
+
+(deftest a-keyword-dispatch-fn-reads-as-the-keyword-does
+  (dotimes [_ 3]
+    (testing "a plain map, hit and miss"
+      (is (= [:a 1] (mc-kw {:kind :a :n 1})))
+      (is (= [:b 2] (mc-kw {:kind :b :n 2})))
+      (is (= [:nil {:n 3}] (mc-kw {:n 3})))
+      (is (= [:nil {}] (mc-kw {})))
+      (is (= [:nil {:kind nil}] (mc-kw {:kind nil})))
+      (is (= [:dflt :zz] (mc-kw {:kind :zz}))))
+    (testing "a sorted map, a map past the array-map size, a record, nil, a value that is no map"
+      (is (= [:a 4] (mc-kw (sorted-map :kind :a :n 4))))
+      (is (= [:b 5] (mc-kw (assoc (zipmap (range 40) (range 40)) :kind :b :n 5))))
+      (is (= [:a 6] (mc-kw (McRec. :a 6))))
+      (is (= [:b 7] (mc-kw (->McRec :b 7))))
+      (is (= [:nil nil] (mc-kw nil)))
+      (is (= [:nil 5] (mc-kw 5)))
+      (is (= [:nil "s"] (mc-kw "s")))
+      (is (= [:nil [1 2]] (mc-kw [1 2]))))
+    (testing "two arguments: the second is the keyword's not-found"
+      (is (= [:a 9] (mc-kw2 {:kind :a} 9)))
+      (is (= [:none :none] (mc-kw2 {} :none)))
+      (is (= [:nil nil] (mc-kw2 {} nil)))
+      (is (= [:a :none] (mc-kw2 (McRec. :a 1) :none)))
+      (is (= [:none :none] (mc-kw2 nil :none))))))
+
 ;; ── a defmethod after cached calls: a new value, then a replaced method ────────────────────────────────
 (defmulti mc-add identity)
 (defmethod mc-add :x [_] :x1)
