@@ -275,3 +275,5 @@ Landed and re-checked on main 7bdf8e4a063 (before C's fix): my files byte-equal 
   directory 869 ms), release check OK, vs run 9.5 s then 0.50-0.55 s. vs run's 13-18 ms hand-off needs
   src/term/hosts/c/vs-embed, which no pack carries (the old bash had the same condition): pre-existing, raised with John.
 No open branch of mine.
+
+READY disp-1207/a-run-session d2458bda95e base=ac7c97f02af key-touching=no kernel=no verified=tier1 GREEN; pack-shaped embedder (no jar.path/modc) runs `session exec lazy` 17.4 s first / 8.0 s second, 20/20 records from cache not-verified=mac/windows build of the edited embedder; needs a repack to reach users (2026-12-08 09:49 ET)
