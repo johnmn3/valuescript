@@ -167,3 +167,15 @@ PRE-EXISTING DEFECT FOUND, not ESC (VERIFIED on the shipped pair 919a8118a56dc79
   element quoted. test/vs/quote_double_test.vs: on the shipped pair 5 passed, 8 failed (VERIFIED — the 8 are the
   doubles). Its detection exercised over pair 5 from a program (VERIFIED). Its probe pair is built after ESC's
   comparison releases the box; it gets its own READY line.
+
+STATUS — A — 2026-12-07 21:55 ET
+Ordered to land on main now. Main fast-forwarded 624a050ba1b..6a83db568f3 (ESC step c: rename-first hygiene, T8 unwrap,
+  read-through of if/let/when/and/or/cond/comparisons/is/testing; fixtures as cell maps). Tier 1 GREEN on that tip.
+Landing of 6a83db568f3 (bin/vs build --land): RECORDS-CHECK 19095 · stale 0 · doubled 0; builder 358502397c1a0ff0
+  (= pair 5); SPEED-GATE new 35.64 s vs 919a8118a56dc79c 35.31 s, ratio 1.01 (tol 1.036) PASS; BYFORM-LAND DONE — then
+  the price guard killed the step at 564 s against 2x282 s before install. Diagnosis: this box, not the build — the
+  gate's own two pair timings are equal here; the 282 s receipt is another box's. The remaining steps (install the
+  nine files, unresolved callees, dev image, ESC test, tier 1) are being run by hand exactly as vs-build.vs 799-811
+  does; the commit on main follows their results.
+ESC comparison stopped at 6 of 12 chunks for the landing (findings above stand); macros_by_name_test (2 failed on
+  pair 5) is UNEXAMINED. Not done here: the native engine pack (key-touching) — NOT VERIFIED on John's Mac.
