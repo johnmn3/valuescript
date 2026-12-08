@@ -26488,12 +26488,36 @@
      ;; wrapper (a rest-arg builder a call, a second deref and methods read in $mfn_find, contains? and its key mint
      ;; before the get).
      ;; ($mfn_door, the door's lookup, is appended at the module's end: a defn's place in the module is its function index)
+     ;; THE METHOD CACHE (P, 2026-12-08; $mmc_fill at the module's end holds the rules). The door's two reads — the state
+     ;; (a deref: a pin, the atom's word, a keep the open scope gives back at its close) and the methods map's entry —
+     ;; are answered from THIS THREAD's table while the state atom's word is the one an entry was filled under:
+     ;;   (b|1, 0)  -> the state's dispatch fn (slot 4)
+     ;;   (b|1, dv) -> the method the exact arm answered for dv, dv a canonical keyword
+     ;; A hit takes no pin, no keep and no lookup: one word of the atom read and compared (tally_atom_now), twice a call
+     ;; — the second after the dispatch fn ran, which may itself have written the multimethod. Any other dispatch value,
+     ;; any preference, a hierarchy answer, a :default and a miss take the door as before.
      (wasm/defn- mfn_call [b n x y z]
-       (wasm/let [dv 0 st 0]
+       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0]
          (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)
            (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x)) (wasm/return (mfn_calln b (pak_acc x))))
-           (wasm/set! st (kderef (wasm/i32-load b :offset 28)))
-           (wasm/set! dv (pcalln (seqat st (seqkind st) 4) n x y z))
+           (wasm/set! a (wasm/i32-load b :offset 28))
+           (wasm/set! k (wasm/bit-or b 1))
+           (wasm/set! e (ptc_entry k 0))
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
+             (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
+               (wasm/set! f (wasm/i32-load e :offset 20))))
+           (wasm/when (wasm/zero? f)
+             (wasm/set! st (kderef a))
+             (wasm/set! f (seqat st (seqkind st) 4))
+             (mmc_fill k 0 st f))
+           (wasm/set! dv (pcalln f n x y z))
+           (wasm/when (wasm/>u dv 65535)                              ;; key 0 is the state's entry, never a method's
+             (wasm/set! e (ptc_entry k dv))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/= (wasm/i32-load e :offset 4) dv))
+               (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
+                 (wasm/return (pcalln (wasm/i32-load e :offset 20) n x y z)))))
+           ;; the door: over the state this call already deref'd for its dispatch fn, else the state now
+           (wasm/when (wasm/zero? st) (wasm/set! st (kderef a)))
            (wasm/return (pcalln (mfn_door b st dv) n x y z)))
          (wasm/set! dv
            (wasm/if (wasm/bit-and (wasm/i32-load b :offset 32) (wasm/> n 0))
@@ -94699,9 +94723,58 @@
          (wasm/set! ms (seqat st k 0))
          (wasm/when (wasm/zero? (kernel/cnt (seqat st k 1)))
            (wasm/set! m (vs1_get3 ms dv 0))
-           (wasm/when (wasm/zero? (nilp m)) (wasm/return m)))
+           (wasm/when (wasm/zero? (nilp m))
+             ;; THE METHOD CACHE's fill: the exact arm's answer, for a dispatch value that is a canonical keyword
+             (wasm/when (pkwp dv)
+               (wasm/when (wasm/= (kw_intern (wasm/+ dv 24) (wasm/i32-load dv :offset 16)) dv)
+                 (mmc_fill (wasm/bit-or b 1) dv st m)))
+             (wasm/return m)))
          (vs1_get3 ms (pcall2 (wasm/i32-load b :offset 24) st dv) 0)))
      ;; ── P-MM ── end
+     ;; ── THE METHOD CACHE (P, 2026-12-08) ── appended after every function the module had, so no function index moves.
+     ;; MEASURED before (pair 6ef27a1a, native, n 200,000, a multimethod on `identity` over two keywords): 2,035 ns a
+     ;; call, where a deref of an atom is 864 ns (`(nth @a 4)` in the same loop), a keyword get of a two-entry map 455 and
+     ;; a call of a fn value in a Var 103. The door paid the deref and the get on every call for an answer that changes
+     ;; only when the multimethod is written.
+     ;; THIS THREAD's table is THE PROTOCOL CACHE's ($tmemo 7, $ptc_entry: 512 direct-mapped entries of 32 B, rule 12's
+     ;; per-thread memo — made once, read and written by this thread only, never published), shared entry for entry:
+     ;;   [b|1 : 4][key : 4][0 : 4][state : 4][0 : 4][fn : 4][pad : 8]
+     ;; b|1 is odd, so it is never a protocol entry's name (a leaf, 4-aligned) and $ptc_fn never reads one of these as
+     ;; its own; the words at +12 and +16 are, in both kinds, a counted hold or 0, so either fill gives back what it
+     ;; overwrites with the same two drops. key 0 names the state's DISPATCH FN (slot 4); any other key is a dispatch
+     ;; value and names its METHOD.
+     ;; WHY A HIT IS THE DOOR'S ANSWER. The entry HOLDS its state (THE TALLY: a counted hold taken at the fill, while the
+     ;; open scope still keeps the version $kderef read; dropped when the entry is overwritten), so that block cannot be
+     ;; freed and its address reused while the entry names it: the atom's word equal to the entry's is the same state,
+     ;; never an ABA — and a state is an immutable value, so its slot 4, and its methods map's exact entry for dv while
+     ;; its preferences are empty, are fixed. The exact arm reads no hierarchy and no :default, which is why only it
+     ;; fills. A defmethod, remove-method, remove-all-methods or prefer-method swaps the atom and the word moves. The
+     ;; block b itself is only a salt: were its address reused by another multimethod, that one's state is another
+     ;; block, held apart from this entry's.
+     ;; A dispatch value fills only as a CANONICAL KEYWORD: the block the intern table answers for its own text
+     ;; ($kw_intern, held for the run), so its address is never another value's and a call's dv equal to the entry's is
+     ;; that keyword. A keyword's copy, a string, a number, a vector, nil: the door.
+     ;; The fn an entry answers is called with no keep of the state, so it is held for the run at the fill
+     ;; (tally_permanent, as $ptab_put holds every impl a method table publishes): a multimethod's dispatch fn and its
+     ;; methods are a program's definitions. Leaks bounded by what a program defines and by the entries: at most 512
+     ;; states a thread holds.
+     (wasm/defn- mmc_fill {:return :none} [k key st f]
+       (wasm/let [e 0 o12 0 o16 0]
+         (wasm/when (wasm/<=u f 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/tally_hold st)) (wasm/return))   ;; THE REFUSED HOLD ($ptc_fill's rule)
+         (wasm/drop (kernel/tally_permanent f))
+         (wasm/set! e (ptc_entry k key))
+         (wasm/set! o12 (wasm/i32-load e :offset 12))
+         (wasm/set! o16 (wasm/i32-load e :offset 16))
+         (wasm/i32-store e k)
+         (wasm/i32-store e key :offset 4)
+         (wasm/i32-store e 0 :offset 8)
+         (wasm/i32-store e st :offset 12)
+         (wasm/i32-store e 0 :offset 16)
+         (wasm/i32-store e f :offset 20)
+         (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
+         (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
+     ;; ── THE METHOD CACHE ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
