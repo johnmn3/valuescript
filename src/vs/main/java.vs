@@ -398,7 +398,7 @@
               (mapcat (fn [[k x]]
                         (if (= k "C")
                           ;; the class's file under the Java root, else under a VS_JAVA_ROOTS directory (colon-separated:
-                          ;; a TeaVM sister seat's generated namespaces, src/engine/sister-c/seat.sh's <seat>.vs-src), so
+                          ;; a TeaVM sister seat's generated namespaces, GenSeat's <seat>.vs-src), so
                           ;; a library that only imports a class the seat serves loads it as it loads a java.* class
                           (let [rel (str "/" (str/replace x "." "/") ".vs")
                                 p (some (fn [r] (let [p (str r rel)] (when (c/file? ctx p) p)))

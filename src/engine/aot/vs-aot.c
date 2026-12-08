@@ -15,6 +15,9 @@
  *                                       exit 1, nothing built (the run engine's warm test, vs.main.build/program-argv)
  *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
  *                                       content: BUILD-CUTOVER §5b P1); print its path — for vs-interp
+ *   vs-aot --cross-pack <pack prebuilt> <out prebuilt>
+ *                                       THE CROSS BUILD (a vs-aot compiled with -DVS_AOT_CROSS_DARWIN_AARCH64): a built
+ *                                       pack's modules and packed objects, compiled for HOST from the cache's C
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
@@ -97,7 +100,23 @@
 #else
   #define VS_ARCH "unknown"
 #endif
-#define HOST VS_OS "-" VS_ARCH
+/* THE TARGET. HOST names what this vs-aot builds for — the cache's host directories, prebuilt/<key>/<HOST>,
+ * prebuilt/objects/<HOST> and the link's flags — and is the machine it runs on, except in THE CROSS BUILD: a vs-aot
+ * compiled on Linux with -DVS_AOT_CROSS_DARWIN_AARCH64 builds the darwin-aarch64 pack's modules and objects from the C a
+ * Linux pack build left in the cache, through a compiler that emits Mach-O (CC: cc-wasm-boot with
+ * VS_CC_WASM_TARGET=arm64-apple-macos11, clang.wasm's AArch64 module and SDKROOT; John 2026-12-08: "do mac builds
+ * without the mac machine"). TARGET_APPLE chooses the link; __APPLE__ stays what the running system is. */
+#if defined(VS_AOT_CROSS_DARWIN_AARCH64)
+  #define HOST "darwin-aarch64"
+  #define TARGET_APPLE 1
+#else
+  #define HOST VS_OS "-" VS_ARCH
+  #if defined(__APPLE__)
+    #define TARGET_APPLE 1
+  #else
+    #define TARGET_APPLE 0
+  #endif
+#endif
 #ifndef VS_AOT_DIR
   #define VS_AOT_DIR ""   /* none compiled in (a Bazel-built engine, //engine:vs-aot): the sources are this executable's
                                * directory's parent, <aot>/out/vs-aot -> <aot> (aot_dir) */
@@ -906,7 +925,7 @@ static const char *file_opt(const char *src) {
     return aot_opt();
   return "-O0";
 }
-#if defined(__APPLE__)
+#if TARGET_APPLE
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
 /* a PE DLL cannot leave vs_* undefined: the shim forwards them to the loader executable's exports (win32/vsmod_win32_shim.c) */
@@ -994,6 +1013,38 @@ static void cc_version(char out[64]) {
   once = 1;
   snprintf(ver, sizeof ver, "cc");
 #ifndef _WIN32
+  /* THE MEMO. The recipe hash names the cache path, so the version is needed BEFORE the lookup: every launch of a
+   * compiled entry (a cache HIT) started the compiler to ask it. MEASURED 2026-12-07 (M5, wasmtime 45.0.1): that one
+   * `cc-wasm-boot --version` was 4.9-5.4 s of a 5.7 s `vs -e` (clang answers in 30 ms; wasmtime's exit then spends
+   * the rest unregistering the module's unwind entries with macOS's libunwind — cc-wasm-boot.c cwasm_init). So the
+   * answer is kept beside the cache, named by what can change it: the compiler executable (path, inode, size, mtime;
+   * a new pin is a new cc-wasm-boot) and a $VS_CC_WASM module. A compiler found on PATH is asked each time. */
+  char memo[PATH_MAX + 96];
+  memo[0] = 0;
+  {
+    const char *cc = cc_name(), *m = getenv("VS_CC_WASM");
+    struct stat cs, ms;
+    if (strchr(cc, '/') && stat(cc, &cs) == 0) {
+      char key[PATH_MAX * 2 + 256], hex[65], cache[PATH_MAX];
+      FILE *f;
+      memset(&ms, 0, sizeof ms);
+      if (m && *m && stat(m, &ms) != 0) memset(&ms, 0, sizeof ms);
+      snprintf(key, sizeof key, "%s\n%llx-%llx-%llx\n%s\n%llx-%llx\n", cc, (unsigned long long) cs.st_ino,
+               (unsigned long long) cs.st_size, (unsigned long long) cs.st_mtime, m ? m : "",
+               (unsigned long long) ms.st_size, (unsigned long long) ms.st_mtime);
+      sha_str(key, hex);
+      cache_dir(cache, sizeof cache);
+      snprintf(memo, sizeof memo, "%s/ccver.%.16s", cache, hex);
+      if ((f = fopen(memo, "r")) != 0) {
+        char l[64];
+        if (fgets(l, sizeof l, f)) {
+          l[strcspn(l, "\n")] = 0;
+          if (*l) { snprintf(ver, sizeof ver, "%s", l); fclose(f); goto done; }
+        }
+        fclose(f);
+      }
+    }
+  }
   {
     int p[2];
     pid_t pid;
@@ -1037,7 +1088,21 @@ static void cc_version(char out[64]) {
         int i = 0;
         while (s[i] && (isdigit((unsigned char) s[i]) || s[i] == '.') && i < 31) { v[i] = s[i]; i++; }
         v[i] = 0;
-        if (i) snprintf(ver, sizeof ver, "%s %s", kind, v);
+        if (i) {
+          snprintf(ver, sizeof ver, "%s %s", kind, v);
+          if (memo[0]) { /* kept only when the compiler answered with a version; written whole, then renamed */
+            char tmp[PATH_MAX + 128], cache[PATH_MAX];
+            FILE *f;
+            cache_dir(cache, sizeof cache);
+            mkdirs(cache);
+            snprintf(tmp, sizeof tmp, "%s.%ld", memo, (long) getpid());
+            if ((f = fopen(tmp, "w")) != 0) {
+              int ok = fprintf(f, "%s\n", ver) > 0;
+              ok = fclose(f) == 0 && ok;
+              if (!ok || rename(tmp, memo) != 0) remove(tmp);
+            }
+          }
+        }
       }
     }
   }
@@ -1050,7 +1115,7 @@ static void recipe_hash(char out[65]) {
   char line[1024], ver[64];
   cc_version(ver);
   snprintf(line, sizeof line, "cc %s\nhost " HOST "\ncompile %s -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden %s -w -c\nlink %s -lm\n", ver, aot_opt(), GUARD,
-#if defined(__APPLE__)
+#if TARGET_APPLE
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
            "-shared -Wl,--exclude-all-symbols win32/vsmod_win32_shim.c win32/vsmod.def"
@@ -1326,7 +1391,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       const char *ord = getenv("VS_AOT_ORDER_FILE");
       static char ordflag[4300];
       if (ord && ord[0] && exists(ord)) {
-#if defined(__APPLE__)
+#if TARGET_APPLE
         snprintf(ordflag, sizeof ordflag, "-Wl,-order_file,%s", ord);
 #else
         snprintf(ordflag, sizeof ordflag, "-Wl,--symbol-ordering-file,%s", ord);
@@ -1643,6 +1708,136 @@ int main(int argc, char **argv) {
     }
     printf("%d of %d objects copied\n", copied, n);
     return 0;
+  }
+  if (!strcmp(argv[1], "--cross-pack")) { /* vs-aot --cross-pack <pack prebuilt> <out prebuilt>: THE CROSS BUILD's pass
+                                            (HOST above). Every module of a built pack (<key>/<its host>/module.so) is
+                                            compiled and linked for HOST from the C the cache keeps under <key>/c, into
+                                            <out>/<key>/HOST/module.so; every packed object (<pack>/objects/<its host>/
+                                            <pack key>.o) is compiled for HOST from the cached file of that pack key, into
+                                            <out>/objects/HOST/. Nothing is emitted: C the cache lacks fails the pass. */
+    char cache[4096], rhex[65], prhex[65], pline[300], odir[4400];
+    char **want = 0;
+    int nwant = 0, cwant = 0, mods = 0, made = 0;
+    DIR *d;
+    struct dirent *e;
+    if (argc != 4) die(64, "usage", "vs-aot --cross-pack <pack prebuilt> <out prebuilt>");
+    cache_dir(cache, sizeof cache);
+    recipe_hash(rhex);
+    snprintf(pline, sizeof pline, "pack-objects-v1 %s %s", aot_opt(), GUARD);
+    sha_str(pline, prhex);
+    char objcache[4400];
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    /* the pack's objects: their pack keys, from the one host directory under <pack>/objects */
+    {
+      char od[4400];
+      snprintf(od, sizeof od, "%s/objects", argv[2]);
+      DIR *o = opendir(od);
+      struct dirent *h;
+      while (o && (h = readdir(o)) != 0) {
+        if (h->d_name[0] == '.') continue;
+        char hd[4700];
+        snprintf(hd, sizeof hd, "%s/%s", od, h->d_name);
+        DIR *x = opendir(hd);
+        struct dirent *f;
+        while (x && (f = readdir(x)) != 0) {
+          size_t L = strlen(f->d_name);
+          if (L != 66 || strcmp(f->d_name + 64, ".o")) continue;
+          if (nwant == cwant) { cwant = cwant ? cwant * 2 : 2048; want = realloc(want, (size_t) cwant * sizeof *want); if (!want) die(71, "memory", "out of memory"); }
+          want[nwant] = xstrdup(f->d_name);
+          want[nwant++][64] = 0;
+        }
+        if (x) closedir(x);
+      }
+      if (o) closedir(o);
+      if (nwant) qsort(want, (size_t) nwant, sizeof *want, cmpstr);
+    }
+    char *got = calloc((size_t) nwant + 1, 1);
+    if (!got) die(71, "memory", "out of memory");
+    snprintf(odir, sizeof odir, "%s/objects/" HOST, argv[3]);
+    if (nwant) mkdirs(odir);
+    /* one cache key: its module for HOST (compile_native, objects through the object cache), then its packed objects */
+    d = opendir(cache);
+    if (!d) die(73, "cross-pack: the cache", cache);
+    while ((e = readdir(d)) != 0) {
+      char keydir[4400], cdir[4500], hhex[65], h[4600], mh[4600], pre[4700];
+      if (strlen(e->d_name) != 64 || strspn(e->d_name, "0123456789abcdef") != 64) continue;
+      snprintf(keydir, sizeof keydir, "%s/%s", cache, e->d_name);
+      snprintf(cdir, sizeof cdir, "%s/c", keydir);
+      snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+      snprintf(mh, sizeof mh, "%s/module.h", cdir);
+      if (!sha_file(h, hhex)) continue;
+      int shared = exists(mh);
+      if (shared) { char mhex[65], both[200]; if (!sha_file(mh, mhex)) continue; snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex); sha_str(both, hhex); }
+      /* is it a module of the pack, and which of its files are packed objects */
+      int inpack = 0;
+      {
+        char pd[4700];
+        snprintf(pd, sizeof pd, "%s/%s", argv[2], e->d_name);
+        DIR *p = opendir(pd);
+        struct dirent *q;
+        while (p && (q = readdir(p)) != 0) {
+          if (q->d_name[0] == '.') continue;
+          snprintf(pre, sizeof pre, "%s/%s/module.so", pd, q->d_name);
+          if (exists(pre)) inpack = 1;
+        }
+        if (p) closedir(p);
+      }
+      int n, packed = 0;
+      char **srcs = list_c(cdir, &n), **pks = calloc((size_t) n + 1, sizeof *pks);
+      if (!pks) die(71, "memory", "out of memory");
+      for (int i = 0; i < n; i++) {
+        char src[4800], pk[65];
+        snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+        if (!nwant || !obj_key(src, hhex, prhex, pk)) continue;
+        char *kp = pk, **hit = bsearch(&kp, want, (size_t) nwant, sizeof *want, cmpstr);
+        if (hit && !got[hit - want]) { pks[i] = xstrdup(pk); packed++; }
+      }
+      if (inpack || packed) {
+        char hostdir[4600], obj[4700];
+        snprintf(CUR_MODULE, sizeof CUR_MODULE, "%.16s", e->d_name);
+        snprintf(hostdir, sizeof hostdir, "%s/" HOST ".%.8s", keydir, rhex);
+        snprintf(obj, sizeof obj, "%s/module.so", hostdir);
+        if (!exists(obj)) compile_native(cdir, hostdir, obj, objcache, shared);
+        if (inpack) {
+          char to[4700];
+          snprintf(to, sizeof to, "%s/%s/" HOST, argv[3], e->d_name);
+          mkdirs(to);
+          snprintf(to, sizeof to, "%s/%s/" HOST "/module.so", argv[3], e->d_name);
+          if (!copy_file(obj, to)) die(73, "cross-pack: copy", to);
+          mods++;
+        }
+        for (int i = 0; i < n; i++) {
+          char src[4800], key[65], o[4700], to[4700];
+          if (!pks[i]) continue;
+          snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+          if (!obj_key(src, hhex, rhex, key)) die(73, "cross-pack: read", src);
+          snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+          snprintf(to, sizeof to, "%s/%s.o", odir, pks[i]);
+          if (!copy_file(o, to)) die(73, "cross-pack: copy", to);
+          char *kp = pks[i], **hit = bsearch(&kp, want, (size_t) nwant, sizeof *want, cmpstr);
+          if (hit && !got[hit - want]) { got[hit - want] = 1; made++; }
+        }
+      }
+      for (int i = 0; i < n; i++) { free(srcs[i]); free(pks[i]); }
+      free(srcs); free(pks);
+    }
+    closedir(d);
+    int lost = 0, npack = 0;
+    {
+      DIR *p = opendir(argv[2]);
+      struct dirent *q;
+      while (p && (q = readdir(p)) != 0) {
+        if (strlen(q->d_name) != 64 || strspn(q->d_name, "0123456789abcdef") != 64) continue;
+        char to[4700];
+        npack++;
+        snprintf(to, sizeof to, "%s/%s/" HOST "/module.so", argv[3], q->d_name);
+        if (!exists(to)) { fprintf(stderr, "cross-pack: no cached C for the pack's module %s\n", q->d_name); lost++; }
+      }
+      if (p) closedir(p);
+    }
+    printf("cross-pack " HOST ": %d of %d modules, %d of %d packed objects\n", mods, npack, made, nwant);
+    for (int i = 0; i < nwant; i++) if (!got[i]) { fprintf(stderr, "cross-pack: no cached C for packed object %s\n", want[i]); lost++; }
+    return lost ? 73 : 0;
   }
   if (!strcmp(argv[1], "--objects")) { /* the module's native objects, one path a line in link order (named builds:
                                          the object cache keeps each file's object) — what a linked program links,

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/esc-unh8
+source src/vs/analyzer.vs
+span sha256:74649304157b7614f359ee405a32eeb0de32b04751b27b95cbb55016376253ed 1345
+module fn fn.wasm sha256:1f8a20b97434d8310b64dda0ead77cf484cc49f06bc9a2b69c172a4f3ae70c11 4038 kind=1
+leaf fn 0 "vs.analyzer/esc-h8-wrap?"
+leaf fn 1 "js-nth"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/esc-subst"
+leaf fn 5 "vs.analyzer/esc-unh8"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "values-equal"
+leaf fn 8 "do"
+leaf fn 9 "vs.analyzer/reader-symbol"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "js-length"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "greater-than"
+leaf fn 14 "clojure.core"
+leaf fn 15 "vs.core"
+leaf fn 16 "cljs.core"
+leaf fn 17 "quote"
+leaf fn 18 "syntax-quote"
+leaf fn 19 "vs.analyzer/make-vector"
+inline vs.analyzer/esc-l
+inline vs.analyzer/ua-hn
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

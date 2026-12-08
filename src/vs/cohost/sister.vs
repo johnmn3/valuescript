@@ -2,10 +2,10 @@
   "The route from a VS program to the TeaVM sister: the Java calls outside cohost's shims and VS's own java.* classes,
    answered by real Java classes the sister's seat compiles in (src/engine/sister-c/seat: TeaVM 0.14.1's C target on
    VS's native engine). The seat is a separate program on the native host; this namespace starts it on the first call
-   (VS_SISTER: the seat module seat.sh built; VS_SISTER_CMD: the host command that runs it, default `vs-aot --host`),
+   (VS_SISTER: the seat module GenSeat and TeaVM built; VS_SISTER_CMD: the host command that runs it, default `vs-aot --host`),
    reads the port it prints and keeps one loopback connection to it for the program's life.
 
-   A served class is a VS namespace seat.sh generated beside the module (<seat>.vs-src, GenSeat): it registers the
+   A served class is a VS namespace GenSeat generated beside the module (<seat>.vs-src, GenSeat): it registers the
    class with vs.interop — the constructor and each instance method a call of `construct` / `invoke` here — and
    defines a var a static method (`invoke-static`), so a program's `(C. …)`, `(.m x …)` and `C/m …` reach the seat
    unchanged once it requires the class's namespace. An object of the seat's is a handle here, {:vs-type <its served
@@ -43,7 +43,7 @@
 
 (defn- start! []
   (let [seat (or (env "VS_SISTER")
-                 (throw (ex-info "vs.cohost.sister: no seat: VS_SISTER names none (build one: src/engine/sister-c/seat.sh)"
+                 (throw (ex-info "vs.cohost.sister: no seat: VS_SISTER names none (a seat is GenSeat's dispatch over seat/SisterSeat.java on TeaVM's C target)"
                                  {:cohost/unsupported "the TeaVM sister"})))
         argv (conj (vec (remove (fn [s] (= s "")) (str/split (or (env "VS_SISTER_CMD") "vs-aot --host") #" "))) seat)
         p (host/proc-open argv {:in :null :out :pipe})

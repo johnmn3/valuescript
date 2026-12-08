@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/esc-simple?
 source src/vs/analyzer.vs
 span sha256:39f444096441febc4dd2b9ea4b3d5ddec1d94fcc05ea7fe63fdc3887eb83bd8a 561
-module fn fn.wasm sha256:24985acdb1ffdb47975189d88f0b0b10e18265f41ff0dbb43ee19e41f85ce69b 4175 kind=1
+module fn fn.wasm sha256:eba91b70d1cf5879e5f206ed3f996608306437361a9c2f284431cd55dbe1bf17 3574 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "greater-than"
 leaf fn 3 "js-nth"
-leaf fn 4 "values-equal"
-leaf fn 5 "atom"
-leaf fn 6 "volatile!"
-leaf fn 7 "vs.analyzer/esc-simple?"
-inline vs.analyzer/ua-cell-init?
+leaf fn 4 "clojure.core"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core"
+leaf fn 7 "cljs.core"
+leaf fn 8 "vs.analyzer/ua-cell-init?"
+leaf fn 9 "vs.analyzer/esc-simple?"
 inline vs.analyzer/ua-hn
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

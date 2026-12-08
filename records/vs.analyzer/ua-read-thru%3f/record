@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/ua-read-thru?
+source src/vs/analyzer.vs
+span sha256:1d355394dca5a185d635e1ed2985ab4d9c3dfd50949c87d98da5c6a327124f0f 910
+module fn fn.wasm sha256:99e8e223647c92d0dc11bbfb894303a3b26f6baa057700694d1d3fd5418462b0 4621 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-lookup"
+leaf fn 1 "if"
+leaf fn 2 "values-equal"
+leaf fn 3 "do"
+leaf fn 4 "let*"
+leaf fn 5 "let"
+leaf fn 6 "when"
+leaf fn 7 "when-not"
+leaf fn 8 "if-not"
+leaf fn 9 "and"
+leaf fn 10 "or"
+leaf fn 11 "cond"
+leaf fn 12 "="
+leaf fn 13 "not="
+leaf fn 14 "<"
+leaf fn 15 "<="
+leaf fn 16 ">"
+leaf fn 17 ">="
+leaf fn 18 "->"
+leaf fn 19 "->>"
+leaf fn 20 "vs.analyzer/scope-local"
+leaf fn 21 "vs.analyzer-scope/nsc-resolve"
+leaf fn 22 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 23 "clojure.core"
+leaf fn 24 "is"
+leaf fn 25 "testing"
+leaf fn 26 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 27 "clojure.test/"
+leaf fn 28 "str"
+leaf fn 29 "cljs.test/"
+leaf fn 30 "vs.analyzer/clj-test-head?"
+inline vs.analyzer/local-head?
+inline vs.analyzer/ls-core-name?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -95,8 +95,8 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   merged an int loop variable with an object one (Selector.c: int assigned to `void*`, a clang error), so awaitAny
   keeps no local across its park; TeaVM master's coroutine pass also carries a precise type inference for the
   variables a split saves, not backported (it needs master's BaseTypeInference), so (2) stays sidestepped.
-  The route from a VS program to the sister is wired: `src/engine/sister-c/seat.sh <classes.txt> <out.wasm> <jars…>`
-  builds a seat (GenSeat reads the listed classes' public members by reflection and writes their dispatch, and per
+  The route from a VS program to the sister is wired: a seat is built from a class list and its jars (the bash builders
+  `seat.sh`, `build.sh` and `run-seat-route` were not carried into main: tooling is `.vs` or C, John 2026-12-08) (GenSeat reads the listed classes' public members by reflection and writes their dispatch, and per
   class a VS namespace that registers it with vs.interop: the constructor and each instance method a call of the
   seat, each static method a var), and `vs.cohost.sister` starts the seat (`VS_SISTER`, `VS_SISTER_CMD`) and carries a
   program's `(C. …)`, `(.m x …)` and `C/m …` over one loopback connection — strings, numbers, booleans, chars and nil by

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ua-refuse!
+source src/vs/analyzer.vs
+span sha256:b08451b542bf1e0b243b8615604a8d8998ee31fe135316aca721109950dc1ff8 77
+module fn fn.wasm sha256:4254c0060efdb6148fc341348e9296be684d1d64b34543e4dd93a71200845b7b 904 kind=1
+leaf fn 0 "refuse "
+leaf fn 1 "str"
+leaf fn 2 "vs.analyzer/esc-trace-on"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "VS_ESC_TRACE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf fn 10 "VS_ESC_TRACE "
+leaf fn 11 "println"
+leaf fn 12 "vs.analyzer/ua-bad"
+inline vs.analyzer/esc-trace!
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
