@@ -4771,7 +4771,10 @@
 ;;     agrees with the marks the body's emission sees;
 ;;   · an IRIf → its arms' kind when they agree (a one-armed if's missing else is
 ;;     nil, 2); arms that disagree → 0 (a raw nil and a raw false are both 0 — no
-;;     box can tell them apart);
+;;     box can tell them apart); a recur arm answers no value, so the other arm's kind;
+;;   · an IRLoop → its body's (2026-12-08: `(loop [… acc 0] (if … (recur …) (zero? acc)))`
+;;     answered the INT 1 / 0 — the loop's raw 0x7f boxed with box_i32; MEASURED,
+;;     vs_crypto_kdf_test's constant-time-equal?, test/vs/loop_tail_pred_test.vs);
 ;;   · anything else → 0.
 ;; Its consumers (w5-emit-as, w6-emit-host-operand, w5-emit-coll-item) box a kind > 0
 ;; canonically only when the value is RAW (0x7f) and the frame imported the boxers
@@ -4809,10 +4812,17 @@
             (= tn 0x4e4c4554)                                          ;; IRLet: its body, under its marks
             (w5-nilbool-kind (ir-body node) (w5-let-boolmark-env node env))
             (= tn 0x4e494620)                                          ;; IRIf: both arms, when they agree
-            (let [kt  (w5-nilbool-kind (ir-if-then node) env)
+            (let [thn (ir-if-then node)
                   els (ir-if-else node)
+                  kt  (w5-nilbool-kind thn env)
                   ke  (if (nil? els) 2 (w5-nilbool-kind els env))]
-              (if (= kt ke) kt 0))
+              ;; a recur arm answers no value (it is a loop's or a fn's next pass), so the other arm's kind is the if's
+              (cond (= (ir-type-key thn) 0x4e524543) ke
+                    (and (some? els) (= (ir-type-key els) 0x4e524543)) kt
+                    (= kt ke) kt
+                    :else 0))
+            (= tn 0x4e4c5020)                                          ;; IRLoop: its body's tail, past its recur arms
+            (w5-nilbool-kind (ir-body node) env)
             :else 0))))))
 
 (defn w5-emit-as [mb node env target]
