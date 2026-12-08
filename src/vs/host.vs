@@ -790,12 +790,19 @@
             (when (some? m) (as-message m)))
           :else (recur))))))
 
+(def random-source
+  "nil: random-hex asks the host's `random` family. Else a fn of n answering 2n lowercase hex digits — what a program
+   run without a host (a test) installs (reset!) in its place, never a host program"
+  (atom nil))
+
 (defn random-hex
   "`n` bytes of the host's entropy (its CSPRNG: a page's crypto.getRandomValues), as 2n lowercase hex digits. A compiled
    program has no random_get of its own (core.vs RANDOM: rand is xorshift over a clock seed), so an IV or a key a program
-   must not repeat comes from here — family `random`"
+   must not repeat comes from here — family `random`. A program run with no host (a test under the plain wasmtime CLI,
+   which serves no family) installs its own source in random-source; a host program leaves it nil"
   [n]
-  (value! [:random :bytes n]))
+  (let [f (deref random-source)]
+    (if (some? f) (f n) (value! [:random :bytes n]))))
 
 ;; ── prove: the page's Noir prover (L18-ops) ──────────────────────────────────────────────────────────────────────
 ;; The page serves these (its noir_js + bb.js): a request is one op, its answer the prover's own value, a rejection
