@@ -2161,6 +2161,23 @@
                 (reduce (fn [out n] (conj out [(cat* ns "/" n) (join-path nd n)])) out (sort-strs (or (list-dir nd) []))))))
           [] (sort-strs (or (list-dir root) []))))
 
+(defn- held-record
+  "the record a held unit (a C row of THE SESSION's harvest) stands for when the row names the definition's ENTRY name
+   (entry-name: ns/<def head>) and the record goes by its form's first root — the record of that namespace whose span is
+   the form defining <def head> in `srcbytes` -> its name; nil when the row names a record itself or none matches.
+   MEASURED before (2026-12-08, `vs run p.vs` after an edit): `(defn f …)`'s record p/f__zhsp-rel answered its C row as
+   p/f, the deletion pass below found p/f__zhsp-rel unproduced and deleted it, and the next run compiled f again — two
+   compiles and two native builds of the program's module per edit"
+  [root nm srcbytes]
+  (when (and srcbytes (not (exists? (join-path (join-path root (def-rel nm)) "record"))))
+    (let [[ns h] (split-name nm)]
+      (when-let [f (some (fn [f] (when (= h (ses/def-head f)) f)) (ses/split-forms srcbytes))]
+        (let [tag (cat* "\nspan sha256:" (ses/sha f) " ")
+              nsd (join-path root (esc ns))]
+          (some (fn [x] (let [raw (read-bytes (join-path (join-path nsd x) "record"))]
+                          (when (and raw (contains-bytes? raw tag)) (:name (read-record raw)))))
+                (or (list-dir nsd) [])))))))
+
 (defn write
   "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]:
    the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the rest-arm names every
@@ -2250,7 +2267,8 @@
               (let [ix (idxs-of u)]
                 (swap! acc update :skipped conj [src (count ix) (b/sort-ints (vec (set (map (fn [i] (:kind (nth recs i))) ix))))]))
               (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) (swap! produced conj (:name m))
-              (:held m) (swap! produced conj (:name m))
+              (:held m) (do (swap! produced conj (:name m))
+                            (when-let [r (held-record root (:name m) srcbytes)] (swap! produced conj r)))
               :else
               (let [[nm ch] (write-unit ctx root u recs clos sdir srcbytes)]
                 (swap! src-of assoc (def-rel nm) (:source @u))
