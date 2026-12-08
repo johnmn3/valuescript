@@ -10,7 +10,6 @@ form-nth
 form-vector?
 reader-keyword?
 reader-symbol?
-reset!
 vs.analyzer/esc-key-ix
 vs.analyzer/esc-l
 vs.analyzer/esc-sym-is?
@@ -19,8 +18,8 @@ vs.analyzer/form-set?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
-vs.analyzer/ua-bad
 vs.analyzer/ua-hn
+vs.analyzer/ua-refuse!
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

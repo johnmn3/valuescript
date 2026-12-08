@@ -39,7 +39,7 @@ engine_cmd() { # ENGINE MODE WORKERS FILE -> the command words in CMD (array)
     vs:*)
       local t="${eng#vs:}"
       case "$mode" in
-        d2s | s2d | a2s) CMD=(python3 "$t/term/hosts/wasmtime/vs-term" --bridge "$MUSEUM_DIR/$file") ;;
+        d2s | s2d | a2s) CMD=(env VS_INLINING=1 python3 "$t/term/hosts/wasmtime/vs-term" --bridge "$MUSEUM_DIR/$file") ;;  # inliner on, as every tree before --serve ran it
         *) if [ "$w" -gt 1 ]; then CMD=("$t/bin/vs" mesh "$MUSEUM_DIR/$file" --workers "$w" --); else CMD=("$t/bin/vs" run "$MUSEUM_DIR/$file"); fi ;;
       esac ;;
   esac

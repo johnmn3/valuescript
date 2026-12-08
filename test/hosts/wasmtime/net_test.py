@@ -2,7 +2,7 @@
 """L18 C2 — a .vs program listens, accepts, connects, reads and writes TCP under the wasmtime host (HOST-02).
 
 VSv1 contract: `vs.net.*` / `vs.http.server` on Node (1b37d45e:src/vs/stdlib/http/server.js) — a program owns sockets.
-Runs progs/echo_server.vs under `vs-term --bridge`: 3 concurrent clients get their bytes back byte for byte, one of
+Runs progs/echo_server.vs under `vs-term --serve` (a long-lived server: THE INLINER's `serve` row): 3 concurrent clients get their bytes back byte for byte, one of
 them a 1 MiB payload; progs/client.vs connects to a Python listener, sends a line and prints the reply.
 """
 import hashlib
@@ -38,7 +38,7 @@ def echo_client(port, payload, out, key):
 
 
 def main():
-    srv = hostlib.Proc([hostlib.VS_TERM, "--bridge", os.path.join(hostlib.progs("wasmtime"), "echo_server.vs")])
+    srv = hostlib.Proc([hostlib.VS_TERM, "--serve", os.path.join(hostlib.progs("wasmtime"), "echo_server.vs")])
     try:
         line = srv.wait_line(300)
         C.check("echo_server prints its port", line is not None and line.strip().isdigit(), (line, srv.stderr_text()))

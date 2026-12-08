@@ -118,12 +118,17 @@
                                      (recur nil))
             :else (recur input)))))))
 
-(rs/install! (rs/project-classpath))
+(rs/install! [])
 
-;; THE REPL SNAPSHOT's point (toolchain/eval-snap.vs, its point named): every namespace loaded and the classpath installed;
-;; what follows — the user file, the journal, the loop — runs in every start, the snapshot's or not
+;; THE REPL SNAPSHOT's point (toolchain/eval-snap.vs, its point named): every namespace loaded; what follows — the
+;; working directory's project, the user file, the journal, the loop — runs in every start, the snapshot's or not
 (defn repl-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
 (repl-snap-point)
+;; THE IMAGE HOLDS NO WORKING DIRECTORY (John 2026-12-08: "When the upgrade is shown to be complete, _all_ fucking `vs
+;; ...` calls should be going at full speed"): the project — rs/project-classpath, VS_REPL_ROOT else PWD, read as
+;; deps.edn — is installed here, from this start's own environment, so the fast start an upgrade prepares serves every
+;; directory (aot/vs.c repl_snap_dir v2). Nothing before the point requires a namespace off the classpath.
+(reset! rs/classpath (rs/project-classpath))
 
 ;; ── user.clj: the first user.clj (then user.vs) on the classpath loads into the session before the first
 ;; input is answered, as stock clj loads user.clj when a REPL starts. Its own printing prints; an error in

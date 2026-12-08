@@ -332,8 +332,11 @@
 #   byte-identical; nqueen -24% / -30%. The compile grows with the module: `wasmtime compile` +2.1 s and 801 MB peak
 #   at 0.79 MB, +12.6 s and 4.76 GB peak at 5.71 MB; machine code 3.1-3.6x; startup +13 ms; peak RSS +5-9 MB.
 #   The table, a program's mode -> the inliner:
-#     serve  on   vs/term/hosts/wasmtime/vs-term --bridge, the wasmtime host of the vs.host bridge (Node's
-#                 vs-serve-node.mjs runs on V8, which inlines on its own)
+#     serve  on   src/term/hosts/wasmtime/vs-term --serve, the wasmtime host of the vs.host bridge for a long-lived
+#                 served program, up to a 6,000,000 B module (its SERVE_INLINE_MAX; past it the compile above is the
+#                 cost and a stderr line says the inliner was dropped; VS_INLINING=1 keeps it). A bare `vs-term
+#                 --bridge` run is one-shot: the `run` row. (Node's vs-serve-node.mjs runs on V8, which inlines on
+#                 its own)
 #     bench  on   test/up1-conformance/perf/run-perf (perf-check's runs), archive/bench-perf-history/2026-10/compare.py, and
 #                 vs/bench/atoms/run (its `vs run`, under VS_INLINING=1)
 #     mesh   off  the ruling names it, but `vs mesh`'s wasmtime host, vs/term/hosts/wasmtime/vs-mesh, embeds wasmtime-py

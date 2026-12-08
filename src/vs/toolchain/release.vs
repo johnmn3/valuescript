@@ -128,22 +128,30 @@
   [text]
   (vec (keep (fn [l] (when (str/starts-with? l "leaf ") (quoted l))) (lines text))))
 
+(defn- dir-record
+  "[name record] of the directory d's files ({file bytes}), or nil when d holds no record"
+  [d files]
+  (when-let [text (get files "record")]
+    [(or (record-name text) d)
+     {:dir d :record text :deps (lines (get files "deps"))
+      :modules (into {} (keep (fn [[f v]] (when (str/ends-with? f ".wasm") [(str d "/" f) v])) files))}]))
+
+(defn- split-path
+  "[dir file] of an image entry name, or nil for a META-INF/ entry or one at the top"
+  [k]
+  (let [i (str/last-index-of k "/")]
+    (when (and i (not (meta-entry? k))) [(subs k 0 i) (subs k (inc i))])))
+
+(defn- entries-by-dir
+  "{dir {file bytes}} of an entry map (image-records' grouping)"
+  [ents]
+  (reduce (fn [m [k v]] (if-let [[d f] (split-path k)] (update m d (fn [x] (assoc (or x {}) f v))) m)) {} ents))
+
 (defn image-records
   "{record-name {:dir :record :deps [callee…] :modules {entry bytes}}} of a jar-entry map (or a laid-out tree's map):
    one pass, entries grouped by their directory"
   [ents]
-  (let [by-dir (reduce (fn [m [k v]]
-                         (let [i (str/last-index-of k "/")]
-                           (if (or (nil? i) (meta-entry? k)) m
-                               (update m (subs k 0 i) (fn [d] (assoc (or d {}) (subs k (inc i)) v))))))
-                       {} ents)]
-    (into {}
-          (keep (fn [[d files]]
-                  (when-let [text (get files "record")]
-                    [(or (record-name text) d)
-                     {:dir d :record text :deps (lines (get files "deps"))
-                      :modules (into {} (keep (fn [[f v]] (when (str/ends-with? f ".wasm") [(str d "/" f) v])) files))}]))
-                by-dir))))
+  (into {} (keep (fn [[d files]] (dir-record d files)) (entries-by-dir ents))))
 
 ;; ── the capability table for host-bound names (PLAN §11.3) ───────────────────────────────────────────────────────────
 
@@ -284,28 +292,36 @@
 (defn reach
   "{record {:caps #{…} :path {cap [rec … host-name]} :dynamic? :dynamic-name}} for the records in `names` over the
    image `recs` (the post-chain image: a redefined callee is seen as redefined). A fixed point over the callee closure:
-   caps(n) = direct(n) ∪ caps(every callee); cycles converge; each cap keeps the first path that reached it."
-  [recs names]
-  (let [sub (closure-of recs names)
-        direct (into {} (map (fn [n] [n (direct-caps n (get recs n))]) sub))
-        callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))))]) sub))
-        start (into {} (map (fn [[n d]] [n {:caps (:caps d) :path (into {} (map (fn [[c via]] [c [n via]]) (:via d)))}]) direct))
-        final (loop [st start]
-                (let [[st2 changed]
-                      (reduce (fn [[st ch] n]
-                                (let [cur (get st n)
-                                      nxt (reduce (fn [a cn]
-                                                    (let [sc (get st cn)]
-                                                      (reduce (fn [a c] (if (contains? (:caps a) c) a
-                                                                            (-> a (update :caps conj c) (assoc-in [:path c] (vec (cons n (get-in sc [:path c])))))))
-                                                              a (:caps sc))))
-                                                  cur (get callees n))]
-                                  (if (= (count (:caps nxt)) (count (:caps cur))) [st ch] [(assoc st n nxt) true])))
-                              [st false] sub)]
-                  (if changed (recur st2) st2)))]
-    (into {} (map (fn [n] (let [d (get direct n)]
-                            [n (assoc (get final n) :dynamic? (:dynamic? d) :dynamic-name (:dynamic-name d))]))
-                  names))))
+   caps(n) = direct(n) ∪ caps(every callee); cycles converge; each cap keeps the first path that reached it.
+   A WORKLIST, not sweeps: a record whose caps grew re-queues its callers, so each edge is re-read only when its callee
+   changed (MEASURED 2026-12-07, release 0.9.5.5 on the box: the sweeps cost ~15 s a delta over ~9,400 records).
+   `direct` (optional) is an atom {record direct-caps} shared across calls over images that differ only in the records
+   its owner dropped from it (verify-release: across the chain's deltas)."
+  ([recs names] (reach recs names (atom {})))
+  ([recs names direct]
+   (let [sub (closure-of recs names)
+         dc (fn [n] (or (get @direct n) (let [d (direct-caps n (get recs n))] (swap! direct assoc n d) d)))
+         callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))))]) sub))
+         callers (reduce (fn [m [n cs]] (reduce (fn [m c] (update m c (fnil conj []) n)) m cs)) {} callees)
+         start (into {} (map (fn [n] (let [d (dc n)] [n {:caps (:caps d) :path (into {} (map (fn [[c via]] [c [n via]]) (:via d)))}])) sub))
+         final (loop [st start todo (vec sub) queued (set sub)]
+                 (if (empty? todo)
+                   st
+                   (let [n (peek todo) todo (pop todo) queued (disj queued n)
+                         cur (get st n)
+                         nxt (reduce (fn [a cn]
+                                       (let [sc (get st cn)]
+                                         (reduce (fn [a c] (if (contains? (:caps a) c) a
+                                                               (-> a (update :caps conj c) (assoc-in [:path c] (vec (cons n (get-in sc [:path c])))))))
+                                                 a (:caps sc))))
+                                     cur (get callees n))]
+                     (if (= (count (:caps nxt)) (count (:caps cur)))
+                       (recur st todo queued)
+                       (let [up (remove queued (get callers n))]
+                         (recur (assoc st n nxt) (into todo up) (into queued up)))))))]
+     (into {} (map (fn [n] (let [d (dc n)]
+                             [n (assoc (get final n) :dynamic? (:dynamic? d) :dynamic-name (:dynamic-name d))]))
+                   names)))))
 
 (defn reverse-closure
   "every record of recs whose callee closure contains one of `touched` (the touched records included)"
@@ -320,8 +336,9 @@
 (defn verdict
   "check every record in `names` against its library's caps in bundle; returns {:ok true :checked n :reach {rec caps}}
    or throws :release/cap-refused naming the record, the library, the capability and the call path"
-  [bundle recs names]
-  (let [rs (reach recs names)]
+  ([bundle recs names] (verdict bundle recs names (atom {})))
+  ([bundle recs names direct]
+  (let [rs (reach recs names direct)]
     (doseq [n (sort names)]
       (let [lib (library-of bundle (record-ns n))
             m (get bundle lib)
@@ -336,7 +353,7 @@
             (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
                                             (str/join " -> " (get-in r [:path c])))
                   {:record n :library lib :capability c :path (get-in r [:path c])})))))
-    {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))}))
+    {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
 
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
 
@@ -478,17 +495,44 @@
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 
+(defn- delta-dirs
+  "[by-dir' touched-dirs] of a delta over an image's entries-by-dir, in fold's order (its writes, then its `del` rows)"
+  [bd d]
+  (let [[bd t] (reduce (fn [[bd t] [k v]] (if-let [[dd f] (split-path k)] [(update bd dd (fn [x] (assoc (or x {}) f v))) (conj t dd)] [bd t]))
+                       [bd #{}] (:ents d))
+        dels (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) "")))]
+    (reduce (fn [[bd t] k] (if-let [[dd f] (split-path k)] [(update bd dd dissoc f) (conj t dd)] [bd t])) [bd t] dels)))
+
+(defn- delta-records
+  "[recs' name-of-dir' changed-names]: the records of the directories a delta touched, re-read from by-dir"
+  [recs nod bd touched]
+  (reduce (fn [[recs nod ch] dd]
+            (let [old (get nod dd)
+                  recs (if old (dissoc recs old) recs)
+                  ch (if old (conj ch old) ch)
+                  r (dir-record dd (get bd dd))]
+              (if r
+                [(assoc recs (first r) (second r)) (assoc nod dd (first r)) (conj ch (first r))]
+                [recs (dissoc nod dd) ch])))
+          [recs nod #{}] touched))
+
 (defn verify-release
   "re-verify a release before `current` moves: the manifest's structure; the base jar's and every delta's sha256
    against the manifest; the chain (parents, collisions); the caps bundle's sha against :caps :bundle and its
    libraries' shas against :caps :libs; and, per delta in order, the cap verdict RECOMPUTED over the image up to it
    (its touched records and every record whose closure contains one) — refusing an unauthorized reach even when the
    delta's own caps.edn claims ok — and equal to the recorded :checked. `installed` is the manifest being left (nil
-   on a first hydrate): a library whose caps moved since it with no :cap-changes row is refused.
+   on a first hydrate): a library whose caps moved since it with no :cap-changes row is refused. `progress`
+   (optional) is called with one line per delta verified.
+   The image up to each delta is the one before it with the delta's directories re-read, and a record's direct caps
+   are read once for the whole chain unless a delta rewrites it: the same verdicts as reading every image whole —
+   MEASURED 2026-12-07 (release 0.9.5.5, the box): image-records ~14 s and direct caps up to ~44 s per delta, so 316 s
+   for five deltas, and `bin/vs upgrade` printed nothing meanwhile (John's Mac read it as hung).
    Returns {:version :image <post-chain entries> :checked n}."
-  [{:keys [manifest base-bytes delta-bytes bundle installed]}]
+  [{:keys [manifest base-bytes delta-bytes bundle installed progress]}]
   (let [m (check-manifest manifest)
         bad (fn [kind msg] (fail kind (str "RELEASE REFUSED " (:version m) ": " msg) {}))
+        say (fn [line] (when progress (progress line)))
         base (get-in m [:base :sha256])]
     (when-not (= base (sha/hex base-bytes)) (bad :release/sha (str "base jar sha256 " (sha16 (sha/hex base-bytes)) " is not the pinned " (sha16 base))))
     (when-not (= (count delta-bytes) (count (:chain m))) (bad :release/sha (str (count delta-bytes) " delta jars for " (count (:chain m)) " chain rows")))
@@ -505,16 +549,27 @@
       (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
         (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))
       (check-chain base ds)
-      (let [checked
-            (reduce (fn [acc i]
-                      (let [d (nth ds i)
-                            image (image-records (fold base-ents (subvec ds 0 (inc i))))
-                            names (reverse-closure image (keys (:touches (:im d))))
-                            v (try (verdict bundle image names)
-                                   (catch Exception e (bad :release/cap-refused (str "delta " (inc i) ": " (ex-message e)))))
-                            rec (get-in d [:im :cap-verdict])]
-                        (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
-                          (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
-                        (+ acc (:checked v))))
-                    0 (range (count ds)))]
+      (let [bd0 (entries-by-dir base-ents)
+            recs0 (into {} (keep (fn [[d files]] (dir-record d files)) bd0))
+            nod0 (into {} (map (fn [[n r]] [(:dir r) n]) recs0))
+            direct (atom {})
+            nd (count ds)
+            checked
+            (loop [i 0 bd bd0 recs recs0 nod nod0 acc 0]
+              (if (< i nd)
+                (let [t0 (System/currentTimeMillis)
+                      d (nth ds i)
+                      [bd touched] (delta-dirs bd d)
+                      [recs nod changed] (delta-records recs nod bd touched)
+                      _ (swap! direct (fn [x] (apply dissoc x changed)))
+                      names (reverse-closure recs (keys (:touches (:im d))))
+                      v (try (verdict bundle recs names direct)
+                             (catch Exception e (bad :release/cap-refused (str "delta " (inc i) ": " (ex-message e)))))
+                      rec (get-in d [:im :cap-verdict])]
+                  (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
+                    (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
+                  (say (str "RELEASE verify: delta " (inc i) "/" nd " · caps re-verified " (:checked v) " records · "
+                            (- (System/currentTimeMillis) t0) " ms"))
+                  (recur (inc i) bd recs nod (+ acc (:checked v))))
+                acc))]
         {:version (:version m) :image (fold base-ents ds) :checked checked}))))

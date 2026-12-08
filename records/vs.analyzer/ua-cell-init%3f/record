@@ -2,13 +2,16 @@ vs-record 1
 name vs.analyzer/ua-cell-init?
 source src/vs/analyzer.vs
 span sha256:6317a95fa0b0b91a93169c980e9fe75ccd507c7776e1d35f641a9ab699a6eb92 170
-module fn fn.wasm sha256:0080262fcbea11a6c2de852f119f5b3ad296ad3d91c015aaa11aa0263ed4252c 1412 kind=1
+module fn fn.wasm sha256:f393c3caa1666fd5b3f26c13ffe1eee8b094a1325844afd07141f8779f0cc742 1750 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
-leaf fn 3 "atom"
+leaf fn 3 "clojure.core"
 leaf fn 4 "values-equal"
-leaf fn 5 "volatile!"
+leaf fn 5 "vs.core"
+leaf fn 6 "cljs.core"
+leaf fn 7 "atom"
+leaf fn 8 "volatile!"
 inline vs.analyzer/ua-hn
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

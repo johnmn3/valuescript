@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-mm-resolve
+source src/vs/core.vs
+span sha256:ee0a37b1e017a3bd72acc3ac7578f757059eb79eff6555fb423e92acd95d71f7 318
+module fn fn.wasm sha256:99f013652feae17b52758cf1bffb7ba49aa5982da1718f8ad931ce728b6bcdc3 811 kind=1
+leaf fn 0 "vs.core/prog-h-mm-best"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "No method in multimethod '"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "' for dispatch value: "
+leaf fn 5 "vs.core/vs-pr-str"
+leaf fn 6 "vs.core/prog--str--4"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "\x02:message"
+leaf fn 12 "throw-error"
+inline vs.core/prog-h-throwable
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

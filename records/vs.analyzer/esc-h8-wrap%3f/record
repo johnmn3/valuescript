@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/esc-h8-wrap?
+source src/vs/analyzer.vs
+span sha256:4028860d802569555263a5f53d19b73b8b3bc56fcb64af680200b51f177313bd 1033
+module fn fn.wasm sha256:2b0c4f66ebce1577a36150be09b237faf306ab9aa516324ec7233fc98600194b 2695 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "let"
+leaf fn 4 "values-equal"
+leaf fn 5 "clojure.core"
+leaf fn 6 "__h8"
+leaf fn 7 "str"
+inline vs.analyzer/esc-even?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
