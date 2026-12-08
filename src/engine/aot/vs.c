@@ -2142,6 +2142,144 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
 }
 #endif
 
+/* ── THE DUTIES THAT LEFT bin/vs (John 2026-12-08: the launcher takes less responsibility, the records more) ─────────
+ * bin/vs is a stub again: it runs this launcher, or on a clone that has none fetches the pinned pack once and runs it.
+ * Of the bash that grew back into it between 2026-12-01 and 12-07, what was not deleted outright (the clang.wasm
+ * self-build, the leg's -e cache) lives here — the run cache's hand-off, `vs upgrade`, a stale engine's replacement,
+ * the pin and release notices — or in the front (`vs release`, `vs hydrate`: src/vs/main/release.vs). Each applies only
+ * to a launch through bin/vs ($VS_LAUNCHER, the stub's own path, unset here so no child inherits it); a direct run of
+ * out/vs keeps its old answers (78 on a stale engine). */
+static char LAUNCHER[PATH_MAX];
+
+/* the stub again, with these words: it fetches the pinned pack when this engine is gone. Run as `sh <bin/vs> …` (its
+ * shebang is no help on Windows), waited for, its exit code this process's. */
+static int relaunch(int argc, char **argv) {
+  char **av = calloc((size_t) argc + 2, sizeof *av);
+  if (!av) die(71, "relaunch", strerror(errno));
+  av[0] = "sh";
+  av[1] = LAUNCHER;
+  for (int i = 1; i < argc; i++) av[i + 1] = argv[i];
+  av[argc + 1] = 0;
+  pid_t pid;
+  int r = posix_spawnp(&pid, "sh", 0, 0, av, environ);
+  free(av);
+  if (r != 0) die(71, LAUNCHER, strerror(r));
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+
+/* this engine out of the stub's way (renamed: a running executable can be renamed on every host, not always removed) */
+static void retire_engine(const char *outd) {
+  char from[PATH_MAX + 16], to[PATH_MAX + 32];
+#ifdef _WIN32
+  snprintf(from, sizeof from, "%s/vs.exe", outd);
+  snprintf(to, sizeof to, "%s/vs.retired.exe", outd);
+#else
+  snprintf(from, sizeof from, "%s/vs", outd);
+  snprintf(to, sizeof to, "%s/vs.retired", outd);
+#endif
+  unlink(to);
+  if (rename(from, to) != 0 && errno != ENOENT) die(73, from, strerror(errno));
+}
+
+/* THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs run [--workers N] <file>` and `vs <file.vs>` go first to
+ * `vs-embed mesh --run-cache` (src/term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and
+ * the named session image's digest and runs it with no compile. A miss runs the stub again with VS_RUN_CACHE_MISSED=1,
+ * cleared here, so the front's own run (src/vs/main/run.vs) takes it. VS_MESH_RUN_CACHE_SKIP=1 turns it off. */
+static void run_cache_handoff(const char *root, int argc, char **argv) {
+  if (getenv("VS_RUN_CACHE_MISSED")) { unsetenv("VS_RUN_CACHE_MISSED"); return; }
+  if (argc < 2) return;
+  const char *v = argv[1], *skip = getenv("VS_MESH_RUN_CACHE_SKIP");
+  size_t l = strlen(v);
+  if (strcmp(v, "run") != 0 && !(l > 3 && strcmp(v + l - 3, ".vs") == 0)) return;
+  if (skip && strcmp(skip, "1") == 0) return;
+  char emb[PATH_MAX + 32];
+  snprintf(emb, sizeof emb, "%s/src/term/hosts/c/vs-embed", root);
+  if (access(emb, X_OK) != 0) return;
+  char **av = calloc((size_t) argc + 4, sizeof *av);
+  if (!av) return;
+  av[0] = emb; av[1] = "mesh"; av[2] = "--run-cache"; av[3] = LAUNCHER;
+  for (int i = 1; i < argc; i++) av[i + 3] = argv[i];
+  av[argc + 3] = 0;
+  execv(emb, av);
+  free(av);   /* not run: the front's run takes it, as a miss would */
+}
+
+static int newer(const char *a, const char *b) {   /* a exists and is newer than b (b absent: newer) */
+  struct stat sa, sb;
+  if (stat(a, &sa) != 0) return 0;
+  if (stat(b, &sb) != 0) return 1;
+#ifdef __APPLE__
+  return sa.st_mtimespec.tv_sec > sb.st_mtimespec.tv_sec ||
+         (sa.st_mtimespec.tv_sec == sb.st_mtimespec.tv_sec && sa.st_mtimespec.tv_nsec > sb.st_mtimespec.tv_nsec);
+#elif defined(_WIN32)
+  return sa.st_mtime > sb.st_mtime;
+#else
+  return sa.st_mtim.tv_sec > sb.st_mtim.tv_sec ||
+         (sa.st_mtim.tv_sec == sb.st_mtim.tv_sec && sa.st_mtim.tv_nsec > sb.st_mtim.tv_nsec);
+#endif
+}
+
+/* THE NOTICES — said, never acted on (UPGRADES ARE EXPLICIT, John 2026-12-04; a newer release is noticed, never
+ * installed, John 2026-12-06 2:11 PM ET, D1): a pin.h newer than the pack this engine was unpacked from
+ * (out/pin.unpacked, fetch.sh's stamp; an engine with none is a developer's own build and is never told), and a
+ * release/RELEASE.edn newer than the installed one, said once per manifest (the `noticed` stamp). */
+static void launch_notices(const char *root, const char *outd) {
+  char pin[PATH_MAX + 64], stamp[PATH_MAX + 32], rel[PATH_MAX + 32], vc[PATH_MAX], inst[PATH_MAX + 32], noticed[PATH_MAX + 32];
+  snprintf(pin, sizeof pin, "%s/toolchain/engine-prebuilt/pin.h", root);
+  snprintf(stamp, sizeof stamp, "%s/pin.unpacked", outd);
+  if (exists(stamp) && newer(pin, stamp))
+    fprintf(stderr, "vs: a new engine pack is pinned for this tree; running the installed engine. `vs upgrade` installs "
+                    "the new pack (a fetch, no compile).\n");
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (x && *x) snprintf(vc, sizeof vc, "%s/vs/release", x);
+  else snprintf(vc, sizeof vc, "%s/.cache/vs/release", h ? h : "");
+  snprintf(rel, sizeof rel, "%s/release/RELEASE.edn", root);
+  snprintf(inst, sizeof inst, "%s/installed.edn", vc);
+  snprintf(noticed, sizeof noticed, "%s/noticed", vc);
+  if (exists(rel) && newer(rel, inst) && newer(rel, noticed)) {
+    fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
+                    "verify, no compile)\n");
+    mkdirs(vc);
+    put_file(noticed, "");
+  }
+}
+
+/* `vs upgrade [<command…>]` (John, 2026-12-04: the one explicit upgrade): this engine is retired and the stub fetches
+ * the pinned pack in its place (no compile), then — on the new engine, VS_UPGRADE_FETCHED marking the second pass — the
+ * records release moves up when the tree pins one (`vs hydrate`, the front's), and the command runs under VS_UPGRADE=1
+ * (the front rebuilt from this tree's sources); with no command, --version proves the upgrade. The argv to go on with,
+ * or no return. */
+static char **upgrade(const char *root, const char *outd, int *argc, char **argv) {
+  if (!getenv("VS_UPGRADE_FETCHED")) {
+    setenv("VS_UPGRADE_FETCHED", "1", 1);
+    retire_engine(outd);
+    exit(relaunch(*argc, argv));
+  }
+  unsetenv("VS_UPGRADE_FETCHED");
+  setenv("VS_UPGRADE", "1", 1);
+  char rel[PATH_MAX + 32];
+  snprintf(rel, sizeof rel, "%s/release/RELEASE.edn", root);
+  if (exists(rel)) {
+    char self[PATH_MAX + 16];
+    snprintf(self, sizeof self, "%s/vs", outd);
+    char *av[] = {self, "hydrate", 0};
+    pid_t pid;
+    int r = posix_spawn(&pid, self, 0, 0, av, environ), st = 1;
+    if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) {
+      fprintf(stderr, "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)\n");
+      exit(1);
+    }
+  }
+  static char *version[] = {0, "--version", 0};
+  if (*argc <= 2) { version[0] = argv[0]; *argc = 2; return version; }
+  argv[1] = argv[0];
+  *argc -= 1;
+  return argv + 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   win_mark(0);
@@ -2161,24 +2299,41 @@ int main(int argc, char **argv) {
     if (!*root) root = self_root;
   }
   if (!*root) die(64, "no tree (set VSROOT)", 0);
+  {
+    const char *l = getenv("VS_LAUNCHER");   /* a launch through bin/vs: the duties that left it apply (above) */
+    if (l && *l) { snprintf(LAUNCHER, sizeof LAUNCHER, "%s", l); unsetenv("VS_LAUNCHER"); }
+  }
+  if (*LAUNCHER) run_cache_handoff(root, argc, argv);
   /* THE ENGINE IS CURRENT, or this says so loudly and stops (coordinator 2026-11-30 7:07 / 7:21 PM ET: never a silent
    * fallback). The engine in <aot>/out records what it was built from (<aot>/out/engine.sources, aot/build.c's last step,
    * engine-sources.h); a pull that changed one of those sources leaves an engine they no longer describe. A stat per
-   * source while nothing moved. Refreshing it here instead is the bootstrap step (held for John's choice). */
+   * source while nothing moved. Through bin/vs, a stale engine is replaced by this tree's pinned pack (the stub fetches
+   * it; no compile) and the command runs on that; a pinned engine itself stale for this tree stops here. */
   {
     char outd[PATH_MAX + 8], why[PATH_MAX + 256];
     /* THIS executable's engine (<its aot>/out, from its own path), not $VS_AOT_DIR's: that names another launcher to
      * exec (test/front-key.c points it at a stub), not the engine running here */
     if (!located) die(71, "this executable's own path (to check its engine's sources)", strerror(errno));
     snprintf(outd, sizeof outd, "%s/out", self_aot);
+    if (*LAUNCHER && argc > 1 && strcmp(argv[1], "upgrade") == 0) argv = upgrade(root, outd, &argc, argv);
     if (engine_stale(self_aot, outd, why, sizeof why)) {
-      fprintf(stderr,
-              "vs: the native engine in %s is STALE: %s.\n"
-              "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile; VS_PREBUILT=0 rebuilds it "
-              "with clang.wasm instead)\n",
-              outd, why, root);
-      return 78;
+      fprintf(stderr, "vs: the native engine in %s is STALE: %s.\n", outd, why);
+      if (!*LAUNCHER) {
+        fprintf(stderr, "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile)\n", root);
+        return 78;
+      }
+      if (getenv("VS_REFETCHED")) {
+        fprintf(stderr, "vs: the pinned engine is also stale for this tree (the pin is older than these engine sources); "
+                        "VS_ENGINE=wasmtime runs the interpreter\n");
+        return 69;
+      }
+      fprintf(stderr, "vs: fetching this tree's pinned prebuilt engine (no compile)\n");
+      setenv("VS_REFETCHED", "1", 1);
+      retire_engine(outd);
+      return relaunch(argc, argv);
     }
+    unsetenv("VS_REFETCHED");
+    if (*LAUNCHER) launch_notices(root, outd);
   }
 #ifdef _WIN32
   win_mark(1);
