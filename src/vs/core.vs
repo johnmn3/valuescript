@@ -6883,6 +6883,14 @@
                            (rt-passoc (rt-map0) :vs.fold/deopt
                                       prog-h-fold-deopt-mark))))
 
+(defn prog-h-text-miss!
+  "THE TEXT CURSOR's miss (analyzer.vs tc-read): the read of text s at an int index i outside it. The
+  read as written is core's nth, so its throw is this fn's. It returns on no path: jit_wasm.vs
+  w5-ah-noreturn-callee? names it, and a loop whose only call it is opens no scope."
+  [s i]
+  (prog--nth--2 s i)
+  (throw (prog--ex-info--2 "text cursor: an index inside the text reached the miss" (rt-map0))))
+
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)
@@ -19410,6 +19418,73 @@
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
+;; THE SUM OF A LIST OF LONGS, in core (P, 2026-12-07; the cursor contract's list source — TATWD §5.2 "a list by its
+;; nodes … without the builder"). The source is the list where it lies; the cursor is a node. From the root (list.vs:
+;; LIST_ROOT_CID's low word 0x1111… @0, tag T_LIST 19 @256, count @257, the head slot @261) each node is reached through
+;; the slot before it (a node's next slot @261, its value slot @325; a slot's page-CID @0..15 and INNER_OFFSET @16), and
+;; every slot read is checked as prog-h-vd-run checks a vector's (eve_slot_resolve's LOCAL case: page-CID nonzero,
+;; INNER_OFFSET past the header and under the memory bound, no foreign run, the region base carrying 'PAGE' and the slot's
+;; page-CID) — a node's slot, then its element's, the element an INT32 box (type word -791621423, payload @+16). Nodes are
+;; immutable and the caller holds the list, so what is true of a slot here is true while the loop reads it. Nothing is
+;; built. It answers init plus the elements, or :vs.fold/rerun for ANYTHING it does not serve — a value that is no kernel
+;; LIST root, a seed that is no small Long, a slot that is not local, an element that is no INT32 box, a partial at or past
+;; ±2^62 — and the caller then runs what it ran before this existed. ONE loop, every variable a long, its arithmetic the
+;; tower's rows by name (prog-h-vd-run's note: a bare operator takes the frame off raw i64).
+;; MEASURED before (main 8062c6b678 with the shipped pair, native, a 1,000-long list, under a link's load): (reduce + acc l)
+;; 238 ns an element (rt-reduce-list: a call of + and a boxed sum an element), the hand walk
+;; (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a)) 623.
+(defn prog-h-ld-sum
+  "init plus the elements of l when l is a kernel LIST root whose every node slot and element slot is local, every
+  element an INT32 box, init a small Long and every partial inside ±2^62; else :vs.fold/rerun."
+  [l init]
+  (let [r (num-long (rt-addr l))]
+    (if (if (num-gt r 65535)
+          (if (num-equals (mmap/i32 r) 286331153)
+            (if (num-equals (mmap/i32 (num-add r 4)) 286331153)
+              (if (num-equals (mmap/u8 (num-add r 256)) 19) (prog-h-c9-small? init 62) false)
+              false)
+            false)
+          false)
+      (let [n (mmap/i32 (num-add r 257))
+            mb (num-mul 65536 (num-long (rt-memory-pages)))
+            hi62 (num-shl 1 62)
+            lo62 (num-sub 0 hi62)
+            ;; q the slot being checked, nd 0 while q names a node (the head slot, then each next slot) and the node while
+            ;; q is its value slot, c the nodes summed; the sum, or hi62 (no sum this loop keeps reaches it) when the
+            ;; list is not served to its end
+            s (loop [q (num-add r 261) nd 0 c 0 acc (num-long init)]
+                (if (num-lt c n)
+                  (let [e (mmap/i32 (num-add q 16))
+                        b (num-add 65536 (num-band (num-sub e 65536) -1048576))
+                        ;; an all-zero page-CID names no local block
+                        z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
+                    (if (num-ge e 65536)
+                      (if (num-le e (num-sub mb 32))
+                        (if (num-le (mmap/load-i32 176) 1)
+                          (if (num-equals (mmap/i32 b) 1346455365)
+                            (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                              (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                                (if (num-equals z 0)
+                                  (if (num-equals nd 0)
+                                    ;; e is the node: its value slot next
+                                    (recur (num-add e 325) e c acc)
+                                    ;; e is the node's element: an INT32 box, then the node's next slot
+                                    (if (num-equals (mmap/i32 e) -791621423)
+                                      (let [a2 (num-add acc (mmap/i32 (num-add e 16)))]
+                                        (if (num-lt a2 hi62)
+                                          (if (num-lt lo62 a2) (recur (num-add nd 261) 0 (num-add c 1) a2) hi62)
+                                          hi62))
+                                      hi62))
+                                  hi62)
+                                hi62)
+                              hi62)
+                            hi62)
+                          hi62)
+                        hi62)
+                      hi62))
+                  acc))]
+        (if (num-equals s hi62) :vs.fold/rerun s))
+      :vs.fold/rerun)))
 ;; ── THE CHUNK-LEVEL STEP, its first kernel (perf-C 2026-12-01; the cursor contract's second driver) ──────────────────────
 ;; A transducer that arrives as a VALUE cannot be fused at its site, so its run is stepped here. Today every element walks the
 ;; run's stages by a call a stage (prog-h-hof-xfstep) with the accumulator boxed through each. MEASURED before (shipped pair
@@ -19581,7 +19656,8 @@
                                     (prog-h-vd-los n k) init (fn [] :vs.fold/rerun))]
             (if (rt-ident? r :vs.fold/c9-deopt) :vs.fold/rerun r))
           :vs.fold/rerun)))
-    :vs.fold/rerun))
+    ;; a kernel LIST root (prog--reduce--3's own test, by its boolean rows): its nodes where they lie (prog-h-ld-sum)
+    (if (if (rt-kroot? v) (rt-klist? v) false) (prog-h-ld-sum v init) :vs.fold/rerun)))
 ;; THE CHUNK KERNEL'S RUN (perf-C 2026-12-01): ops over the whole of v on the calling thread, or — a run with no take, over
 ;; at least two slices of the floor, with a second processor — the fold over RANGES OF THE PARENT as prog-h-c9-vsum's: each
 ;; slice the same kernel from 0 where it lies, the partials joined in order by C9's checked +. A take is stateful across

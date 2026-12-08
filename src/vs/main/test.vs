@@ -236,11 +236,19 @@
                 missing (b/missing-ns-row (assoc ctx :sink-out sink :sink-err sink) src)
                 bytes (+ (or (fs/size src) 0) (if (:pre comp) (inc (or (fs/size (:pre comp)) 0)) 0))
                 wb (let [v (env ctx "VS_COMPILE_WINDOW_BYTES")] (if v (parse-long v) 327680))
+                served (env ctx "VS_EVE_STREAM_USE")
                 [rc out]
                 (cond
                   missing [75 (strip-nl @sink)]
-                  (or (> bytes wb) core)
-                  (let [r (bounded ctx ctmo (front-argv ctx [(if (> bytes wb) "--compile-windowed" "--compile-core") src])
+                  ;; a SERVED compile (VS_EVE_STREAM_USE) is windowed, as build.vs compile-here's is: only the windowed link
+                  ;; joins the stream, and the chain (compose) already left out every namespace the stream carries.
+                  ;; MEASURED before (2026-12-08, a probe pair with no core beside it, core-usable? false):
+                  ;; text_cursor_test.vs and tatwd_u3_view_test.vs — small, served by the Java prelude's stream —
+                  ;; compiled in-process, rc 0 with vs.interop's callees unresolved, and read
+                  ;; `WALLED(run: form 48 vs.interop/invoke)` and `WALLED(run: … vs.interop/class-of)`, where `vs run` of
+                  ;; the same files (compile-here) passed 69 and 41 of their assertions
+                  (or served (> bytes wb) core)
+                  (let [r (bounded ctx ctmo (front-argv ctx [(if (or served (> bytes wb)) "--compile-windowed" "--compile-core") src])
                                    {:env (child-env ctx)})]
                     [(:exit r) (strip-nl (str (:out r) (:err r)))])
                   :else

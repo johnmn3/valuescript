@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/cvw-reader-name?
+source src/vs/analyzer.vs
+span sha256:0c9a51503fb7e597ed77a47601004c6725e6b4acca05803440d66c9d09cd31da 165
+module fn fn.wasm sha256:18828e557c3bf858daf6d88995df9c4a0b07e2449ccc68ec50ad8a79320d48de 806 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/form-mentions?"
+leaf fn 2 "first"
+leaf fn 3 "second"
+leaf fn 4 "peek"
+leaf fn 5 "get"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

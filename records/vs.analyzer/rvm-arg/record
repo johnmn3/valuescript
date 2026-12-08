@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/rvm-arg
+source src/vs/analyzer.vs
+span sha256:9cee069262754299f1cf0c00219b4c96d4437eb4160061b7c09f386df6dfe151 68
+module fn fn.wasm sha256:9d2a0d58ad743d7057d206d75c3c18b5a43214b39197e69f03067ffb66a74eb8 405 kind=1
+leaf fn 0 "vwa--"
+leaf fn 1 "--"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+layout none
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

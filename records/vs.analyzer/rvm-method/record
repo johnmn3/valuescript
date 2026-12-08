@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/rvm-method
+source src/vs/analyzer.vs
+span sha256:27f785757b94c1c67cdb23244f8a40da3d826790ce371df7e2f8e9761cd9c261 1514
+module fn fn.wasm sha256:c778608c7b458de52a1392c307db252cb139a097d793ddce013ed23f9985592e 5015 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/view-protos"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "identity"
+leaf fn 7 "vs.analyzer/rvm-proto-count"
+leaf fn 8 "&"
+leaf fn 9 "vs.analyzer/form-mentions?"
+leaf fn 10 "recur"
+leaf fn 11 "set!"
+leaf fn 12 "#"
+leaf fn 13 "/"
+leaf fn 14 "str"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/accumulator-4"
+inline vs.analyzer/rv-index
+inline vs.analyzer/rv-usym?
+inline vs.analyzer/rvm-find
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

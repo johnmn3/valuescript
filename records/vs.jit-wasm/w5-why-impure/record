@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-why-impure
 source src/vs/jit_wasm.vs
-span sha256:2ac583aaee77c6bc259eaaa2510e03953b19e975ede5620a9bdecc0162f296a7 1641
-module fn fn.wasm sha256:97c35542f39a2971d0a5713eba8ea000306b24aa69273187fe9ce26a71efb16f 6590 kind=1
+span sha256:11d6077d20381f30296413e426570109e92b6970223f102984ab3e913e38ba7a 1859
+module fn fn.wasm sha256:7ba264c7b4337b4911e9409965d5097e63b95a08544cf4cb92a1e8263feb43db 7044 kind=1
 module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
 module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
 module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
@@ -10,36 +10,37 @@ module clo-14ca029b227d4cb8 clo-14ca029b227d4cb8.wasm sha256:114bfb85e8a17a02a08
 leaf fn 0 "values-equal"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w5-why-impure"
-leaf fn 4 "then"
-leaf fn 5 "else"
-leaf fn 6 "clo-9312569f7ccc32dc"
-leaf fn 7 "forms"
-leaf fn 8 "vs.jit-wasm/ir-count"
-leaf fn 9 "clo-160455f38b6880ba"
-leaf fn 10 "vs.jit-wasm/-ir-node-block?"
-leaf fn 11 "args"
-leaf fn 12 "vs.jit-wasm/-ir-slab-get"
-leaf fn 13 "vs.jit-wasm/w5-sc-pure?"
-leaf fn 14 "vs.jit-wasm/w5-sc-numeric-call?"
-leaf fn 15 "vs.jit-wasm/w5-rung-mt"
-leaf fn 16 "vs.jit-wasm/w5-rung-test?"
-leaf fn 17 "clo-5fb0e0e3e1b6d0d6"
-leaf fn 18 "vs.jit-wasm/uni-callee-name"
-leaf fn 19 "vs.jit-wasm/w5-rung-opname"
-leaf fn 20 "greater-or-equal"
-leaf fn 21 "less-or-equal"
-leaf fn 22 "boxed-arm:"
-leaf fn 23 "str"
-leaf fn 24 "call:"
-leaf fn 25 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 26 "clo-14ca029b227d4cb8"
-leaf fn 27 "bindings"
-leaf fn 28 "body"
-leaf fn 29 "vs.jit-wasm/w5-let-env"
-leaf fn 30 "vs.jit-wasm/w5-loop-mts"
-leaf fn 31 "vs.jit-wasm/w5-loop-env"
-leaf fn 32 "node-key:"
+leaf fn 3 "vs.jit-wasm/w5-rung-test?"
+leaf fn 4 "vs.jit-wasm/w5-rung-intfold?"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/w5-why-impure"
+leaf fn 7 "then"
+leaf fn 8 "else"
+leaf fn 9 "clo-9312569f7ccc32dc"
+leaf fn 10 "forms"
+leaf fn 11 "vs.jit-wasm/ir-count"
+leaf fn 12 "clo-160455f38b6880ba"
+leaf fn 13 "vs.jit-wasm/-ir-node-block?"
+leaf fn 14 "vs.jit-wasm/-ir-slab-get"
+leaf fn 15 "vs.jit-wasm/w5-sc-pure?"
+leaf fn 16 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 17 "vs.jit-wasm/w5-rung-mt"
+leaf fn 18 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 19 "vs.jit-wasm/uni-callee-name"
+leaf fn 20 "vs.jit-wasm/w5-rung-opname"
+leaf fn 21 "greater-or-equal"
+leaf fn 22 "less-or-equal"
+leaf fn 23 "boxed-arm:"
+leaf fn 24 "str"
+leaf fn 25 "call:"
+leaf fn 26 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 27 "clo-14ca029b227d4cb8"
+leaf fn 28 "bindings"
+leaf fn 29 "body"
+leaf fn 30 "vs.jit-wasm/w5-let-env"
+leaf fn 31 "vs.jit-wasm/w5-loop-mts"
+leaf fn 32 "vs.jit-wasm/w5-loop-env"
+leaf fn 33 "node-key:"
 leaf clo-9312569f7ccc32dc 0 "forms"
 leaf clo-9312569f7ccc32dc 1 "vs.jit-wasm/ir-get"
 leaf clo-160455f38b6880ba 0 "vs.jit-wasm/w5-recur-arg"
@@ -59,7 +60,8 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-sc-int-true?
 inline vs.jit-wasm/w5-sc-rung-call?
 inline vs.jit-wasm/w5-why-impure-n
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
