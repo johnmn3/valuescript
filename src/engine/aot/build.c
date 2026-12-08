@@ -21,6 +21,12 @@
  *   modc/            the module compiler's classes (every .java in emit-c/spike/modc), compiled against the pinned Endive jar
  *                    (`vs-aot --jar` fetches and checks it once)
  * VS_ENGINE_CC (the compiler as words; THE TOOLCHAIN SEAM, cc_prefix), else CC (default cc); JAVA, JAVAC (default java, javac on PATH). A step that fails prints its log and exits 1.
+ *
+ * THE CROSS BUILD (John 2026-12-08: the darwin-aarch64 engine built without a Mac): VS_BUILD_HOST_OUT names an out/
+ * this machine built (its vs-aot runs here), and VS_ENGINE_CC a compiler for the other target (cc-wasm-boot with
+ * VS_CC_WASM_TARGET=arm64-apple-macos11, clang.wasm's AArch64 module and SDKROOT). The steps that run what was built
+ * (`vs-aot --jar`) take that out/'s vs-aot; the test drivers, which run here, are not built. The embedder's JNI headers
+ * are this machine's JDK's: jni_md.h is the same for every LP64 Unix target.
  */
 #define _GNU_SOURCE
 #include <dirent.h>
@@ -266,7 +272,7 @@ int main(int argc, char **argv) {
   /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
   {
     char va[PATH_MAX + 32];
-    snprintf(va, sizeof va, "%s/vs-aot", OUT);
+    snprintf(va, sizeof va, "%s/vs-aot", env_or("VS_BUILD_HOST_OUT", OUT));   /* THE CROSS BUILD: this machine's vs-aot */
     snprintf(log, sizeof log, "%s/jar.log", OUT);
     snprintf(jarfile, sizeof jarfile, "%s/jar.path", OUT);
     char *x[] = {va, "--jar", 0};
@@ -366,7 +372,8 @@ int main(int argc, char **argv) {
 #endif
 
   /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */
-  { char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1);
+  if (!getenv("VS_BUILD_HOST_OUT")) { /* THE CROSS BUILD builds none: they run where they are built */
+    char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1);
     cc_as("builder-ab", "test/embed/builder-ab", x, 1); }
   /* THE ENGINE'S SOURCE MANIFEST, last, so an interrupted build leaves none and the next `vs` says the engine is stale */
   if (!engine_manifest_write(AOT, OUT)) { fprintf(stderr, "build: writing %s/" ENGINE_MANIFEST " failed\n", OUT); return 1; }
