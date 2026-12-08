@@ -91,5 +91,15 @@ while read -r x y z _; do
   esac
 done <<< "$pinh"
 end_block
-if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key) -> OK"; fi
+# THE FRONT SEED IS CURRENT (John, 2026-12-08, after main 0bb9c5dbd42 changed main/test.vs and toolchain/records.vs and
+# not the seed, and his Mac's `vs upgrade` rebuilt the front: "We don't force users to rebuild sources in this way,
+# after an upgrade."): each row of src/vs/main/front.sources hashes equal to that file of <rev>, as vs.c's
+# manifest_current reads it; a stale row is a front every user rebuilds. Re-mint: `VS_UPGRADE=1 bin/vs --version`.
+fs=$(git show "$rev:src/vs/main/front.sources" 2>/dev/null || true)
+while read -r h p; do
+  [ -n "${p:-}" ] || continue
+  g=$(git show "$rev:$p" 2>/dev/null | if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -d' ' -f1)
+  [ "$g" = "$h" ] || { echo "check-pin: the front seed is stale for $rev: $p changed since it was minted (every user would rebuild the front): re-mint it, then build the packs" >&2; bad=1; }
+done <<< "$fs"
+if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key), front seed current -> OK"; fi
 exit "$bad"

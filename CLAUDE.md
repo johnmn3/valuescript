@@ -63,6 +63,13 @@ changing the compiler or the kernel.
   `snap_dir`, vs-e-snap-v2); a pack that misses is logged as the pack's defect, never compiled around. The measure is
   taken on a fresh clone and an empty cache: the FIRST `vs -e '(+ 1 2 3)'` prints 6 in 50 ms
   or less and starts no build. A change to the engine, the evaluator or the pack that fails that gate does not land.
+- **Main moves only with its packs and a current front seed.** John, 2026-12-08, after main 0bb9c5dbd42 changed two
+  front sources with neither and his Mac's `vs upgrade` rebuilt the front: "We don't force users to rebuild sources in
+  this way, after an upgrade." Before any push to main, `toolchain/engine-prebuilt/check-pin.sh <commit>` passes: every
+  pinned host's pack is of that commit's sources and every `src/vs/main/front.sources` row hashes equal. The tracked
+  `.githooks/pre-push` runs it (`scripts/install-git-hooks` wires it). Never push main with hooks off, from a clone
+  without them, or through the API. Source that is not ready with its packs goes to a branch, and the pack builder
+  lands it.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs`) are what the committed builder was compiled from; its
   manifest names that commit. `scripts/check-artifact-freshness` reads them by definition, against the records the
