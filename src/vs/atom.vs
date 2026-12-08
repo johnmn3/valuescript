@@ -117,6 +117,12 @@
   [a]
   (get (deref (.-state a)) :root-key))
 
+(defn net-root-header
+  "the own header (256 bytes, eve.net.bytes ints) of block-root atom `a`'s root as it last read or wrote it — the region
+   of its stamped root blob (eve.net.atom/root-header) — nil for an unstamped root or none yet"
+  [a]
+  (net/root-header a))
+
 ;; close!: a vs.base.atom domain or an eve atom
 (defn close! [x] (if (and (map? x) (contains? x :slot)) (b/close! x) (e/close! x)))
 

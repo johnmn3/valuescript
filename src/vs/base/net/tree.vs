@@ -122,14 +122,25 @@
           img (if (and (some? img) (pos? (bytes/len img))) img (walk/value-canon off))]
       (when (some? img) (bytes/ints img)))))
 
+(defn band
+  "the attested band (a byte vector) of the record the slab holds under key — an ATTESTED block (aegis FORMAT.md §2.6),
+   stored as eve.net.route's RECORD blob — or nil"
+  [key]
+  (when-let [off (vs.core/rt-block-lookup key)]
+    (when-let [b (walk/band-at off)] (bytes/ints b))))
+
 (defn encode
-  "{:key :rec nil :blocks {key byte-vector} :local (fn [key] byte-vector-or-nil)} of collection v: its root key and the blocks of its changed paths (the kernel's
+  "{:key :rec nil :blocks {key byte-vector} :bands {key byte-vector} :local (fn [key] byte-vector-or-nil) :local-band
+   (fn [key] byte-vector-or-nil)} of collection v: its root key and the blocks of its changed paths (the kernel's
    walk, not entering a block the store holds already: one the slab adopted from it, one the handle's tally counts
-   (held?: written or read under the value it replaces), or a slot still named by content)"
+   (held?: written or read under the value it replaces), or a slot still named by content); :bands the records among
+   them (each its attested band: eve.net.route kind 4), :local-band the band of a record of v's own tree"
   [v _rec0 held?]
   (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))
         local (walk/images-of (:offs w))]
     {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:blocks w))
+     :bands (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:bands w))
+     :local-band (fn [k] (when-let [off (get (:offs w) k)] (when-let [b (walk/band-at off)] (bytes/ints b))))
      ;; :local — a key → the image of a block of v's own tree, the cut ones and every block beneath them included
      ;; (walk/images-of): the writer's tally holds the whole value it wrote, not only the blocks a reader adopted
      :local (fn [k] (when-let [img (local k)] (bytes/ints img)))}))
@@ -140,4 +151,5 @@
   {:open (fn [cfg key] (open platform cfg key))
    :encode encode
    :image image
+   :band band
    :hydrate (fn [cfg keys] (hydrate! platform cfg keys))})

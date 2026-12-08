@@ -311,23 +311,39 @@
                                    "a regex, a big-integer box), head " (head-hex (read! inner 16)))
                               {:off inner})))))))))
 
+(def ^:private ATTESTED 2048)   ;; extcid.vs EXTCID_F_ATTESTED: a record (its band is in its digest)
+(def ^:private BAND-OFF 64)     ;; extcid.vs EXTCID_ATTEST_OFF: the attested band, own header bytes 64..191
+(def ^:private BAND 128)        ;; extcid.vs EXTCID_ATTEST_SIZE
+
+(defn band-at
+  "the attested band (a binary, 128 bytes) of the block at off when it is an ATTESTED record (aegis FORMAT.md §2.6: its
+   digest SHA-256(image ‖ band)), else nil"
+  [off]
+  (when (not (zero? (bit-and (u32 (read! (+ off FLAGS-OFF) 4) 0) ATTESTED)))
+    (read! (+ off BAND-OFF) BAND)))
+
 (defn walk-block!
-  "walks the collection block at off: its key; banks its image unless it is known"
+  "walks the collection block at off: its key; banks its image unless it is known — a RECORD's (ATTESTED: its digest
+   SHA-256(image ‖ band), FORMAT.md §2.6) with its band under :bands, stored as eve.net.route's kind 4"
   [st known? off]
   (refuse-struct! off)
   (refuse-sorted! off)
   (let [image (vs.core/rt-block-image-bin off)]
     (when (nil? image) (throw (ex-info (str "walk: not portable — the kernel cuts no image of block " off) {:off off})))
     (let [own (bytes/hex (read! (+ off SHA-OFF) IMG))
-          got (sha-hex image)
+          band (band-at off)
+          got (sha-hex (if band (bytes/join [image band]) image))
           _ (when (not= own got)
-              (throw (ex-info (str "walk: the image of block " off " hashes to " got ", its SHA is " own) {:off off})))
+              (throw (ex-info (str "walk: the " (if band "image ‖ band" "image") " of block " off " hashes to " got
+                                   ", its SHA is " own)
+                              {:off off})))
           kind (kind-of image off)
           key (if (= kind :set-root) (xor-ee own) own)]
       (when (= kind :list-node) (list-value-portable! image))
-      (clojure.core/swap! st (fn [s] (assoc s :keys (conj (:keys s) key)
-                                             :blocks (assoc (:blocks s) key image)
-                                             :kinds (assoc (:kinds s) key kind))))
+      (clojure.core/swap! st (fn [s] (cond-> (assoc s :keys (conj (:keys s) key)
+                                                    :blocks (assoc (:blocks s) key image)
+                                                    :kinds (assoc (:kinds s) key kind))
+                                       band (assoc :bands (assoc (:bands s) key band)))))
       (doseq [sp (slot-positions image)] (walk-child! st known? off image sp))
       key)))
 
@@ -351,7 +367,8 @@
     (if (and (= T-MAP (bytes/at h 0)) (= 1 (bit-and (bytes/at (read! (+ off ROOT-FLAGS) 1) 0) 1))) (xor-ee own) own)))
 
 (defn walk
-  "{:root key :blocks {key bytes} :kinds {key kind} :keys #{key …} :set-root? bool} of the collection value v; known?
+  "{:root key :blocks {key bytes} :bands {key band} :kinds {key kind} :keys #{key …} :set-root? bool} of the collection
+   value v (:bands the records among the blocks, each its attested band); known?
    (default adopted?) names the blocks the store already holds. `walk` banks the root unless known? names it (a value
    the store already holds walks to {:root key :blocks {} :keys #{key}}); `walk-all` always walks the root"
   ([v] (walk v adopted?))
@@ -360,7 +377,7 @@
      (if (known? k)
        (do (refuse-sorted-beneath! (root-off v) k)
            (when (some? (vs.core/rt-block-lookup k)) (check-canonical! (root-off v) k))
-           {:root k :blocks {} :kinds {} :keys #{k} :offs {k (root-off v)} :set-root? false})
+           {:root k :blocks {} :bands {} :kinds {} :keys #{k} :offs {k (root-off v)} :set-root? false})
        (walk-all v known?)))))
 
 (defn walk-all
@@ -368,10 +385,10 @@
   ([v] (walk-all v adopted?))
   ([v known?]
    (let [off (root-off v)
-         st (atom {:blocks {} :kinds {} :keys #{} :offs {}})
+         st (atom {:blocks {} :bands {} :kinds {} :keys #{} :offs {}})
          root (walk-block! st known? off)
          s (deref st)]
-     {:root root :blocks (:blocks s) :kinds (:kinds s) :keys (:keys s) :offs (assoc (:offs s) root off)
+     {:root root :blocks (:blocks s) :bands (:bands s) :kinds (:kinds s) :keys (:keys s) :offs (assoc (:offs s) root off)
       :set-root? (= :set-root (get (:kinds s) root))})))
 
 (defn images-of

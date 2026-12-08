@@ -2,6 +2,7 @@
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
 # apps/network-atoms/src/eve/net/{atom,blobs,gateway,route,snapshot,wire}.cljc: synced to eve 84d20dbf (the v2 wire: XXH3-128 addresses, SHA-256 seals; 2026-12-08)
 # apps/network-atoms/src/eve/net/{atom,blobs,route,wire}.cljc: synced to eve 33fab909 (the block root, its claim hook and the stamped root blob kind; 2026-12-08)
+# apps/network-atoms/src/eve/net/{atom,blobs,codec,route}.cljc: synced to eve 2bb3274b (the RECORD blob kind 4: an attested record's image and band, sealed together; 2026-12-08)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
 commit 37213957073ff5ed79b3063ca8cee8b941f9eefb
