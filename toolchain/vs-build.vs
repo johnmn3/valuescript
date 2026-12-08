@@ -636,13 +636,15 @@
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
 (defn- kernel-leg
-  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
+  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled into <W>/ke.wasm at every leg, then per stale kernel port the census
    (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
   [tree w ports jobs minter]
   (let [out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
         kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")]
-    (if (and (not (> (mp/file-size ke) 0))
-             (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log"))))
+    ;; compiled at every leg (the compile cache answers an unchanged encoder at once), never reused because it exists.
+    ;; MEASURED before (K6 over main's THE PORT'S INLINE TEST, 2026-12-08): a <W>/ke.wasm of 12-07 encoded vars.vs
+    ;; without the inline test its transpile emits — KERNEL-ENCODE-PARITY 26/39, 13 differ, the landing refused
+    (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log")))
       (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out)])
       (do
         (mkdirs! kdir)
