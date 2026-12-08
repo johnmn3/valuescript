@@ -328,7 +328,10 @@
 
 (defn- mem-opt
   "a load's / store's option k (:offset or :align) among the keyword pairs after its n operands, in either order
-   (transpile.vs extract-kw-opts), nil when absent; any other option refused"
+   (transpile.vs extract-kw-opts), nil when absent; `:memory <name>` names the module's memory, which these encoders
+   write one of (kernel-assemble: one memory import) — memory 0, whose memarg carries no index (wabt 1.0.39 writes the
+   index, flag 0x40, only when it is not 0); the kernel spells it on 620 of its 1,838 defns (`:memory data`, MEASURED
+   2026-12-08); any other option refused"
   [form n k]
   (let [c (cu/form-count form)]
     (loop [i (+ 1 n)]
@@ -337,6 +340,7 @@
         (let [x (cu/form-nth form i)]
           (cond (= x k) (cu/form-nth form (inc i))
                 (or (= x :offset) (= x :align)) (recur (+ i 2))
+                (and (= x :memory) (symbol? (cu/form-nth-or form (inc i) nil))) (recur (+ i 2))
                 :else (refuse! (str "memory op option " x))))))))
 
 (defn- mem-offset "a load's / store's :offset after its n operands, 0 when none" [form n]
