@@ -45,10 +45,12 @@
 (defn r-case-future [n] (let [a (atom 0)] (case n 5 @(future (swap! a inc)) nil) (swap! a inc) @a))
 (defn r-loop-future [n] (let [a (atom 0)] (loop [i 0] (when (< i n) @(future (swap! a inc)) (recur (inc i)))) @a))
 (defn r-cond-future [n] (let [a (atom 0)] (cond (= n 5) @(future (swap! a inc)) :else nil) (swap! a inc) @a))
-(defn- bump-by [k v] (vswap! v + k))
-(defn q-param-named-cell [n] (let [k (volatile! 0)] (dotimes [i n] (bump-by i k)) @k))   ;; the callee's param k is not the cell k
-(defn- hand-off [F] @(future (vswap! F inc)))
-(defn r-param-handoff [n] (let [F (volatile! 0)] (dotimes [_ n] (hand-off F)) @F))   ;; inlined, the callee hands F to a future
+;; a cell map's seen callee whose second param is named as the map: inlined with every param renamed first, (bump-at F i)
+;; is (vswap! (:c F) + i) — substituted in order, the map's name would meet the param F and read (:c i)
+(defn- bump-at [k F] (vswap! (:c k) + F))
+(defn q-param-named-cell [n] (let [F {:c (volatile! 0)}] (dotimes [i n] (bump-at F i)) @(:c F)))
+(defn- hand-off [F] @(future (vswap! (:c F) inc)))
+(defn r-param-handoff [n] (let [F {:c (volatile! 0)}] (dotimes [_ n] (hand-off F)) @(:c F)))   ;; inlined, F goes to a future
 (defn q-read-thru [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) (if (when (> @v 0) (and true (pos? @v))) (let [x @v] (+ x 1)) 0)))
 (defn r-read-thru-fn [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) (if (pos? @v) ((fn [] (+ @v 1))) 0)))   ;; a fn under the if
 (defn r-exit-future [n] (let [a (atom 0)] (swap! a inc) (let [f (future (swap! a inc))] @f @a)))
