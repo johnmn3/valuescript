@@ -33335,6 +33335,27 @@
          (wasm/set! r (out_of s blk 32))
          (free_sized blk 32)
          r))
+     ;; rt-crypto-xxh3-128 s -> the 16-byte XXH3-128 digest (seed 0, default secret), big-endian high 64 bits first — the
+     ;; network atom's block ADDRESS (eve doc/network-atoms/WIRE.md §5, the v2 wire, operator decision 2026-12-07). The
+     ;; sha256 row's shape: a leaf or a binary hashed in place, a rope staged; the answer in kind. MEASURED before
+     ;; (2026-12-08, wasmtime leg, eve.crypto's VS adapter over the portable eve.net.xxh3): 6.4-7.0 ms a call on a 300-byte
+     ;; vector, 10,000 calls, the slab census flat (277 -> 278 pages).
+     (wasm/defn rt_crypto_xxh3_128 {:export "prog:vs.core/rt-crypto-xxh3-128"} [s]
+       (wasm/let [n 0 blk 0 msg 0 r 0]
+         (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
+         (wasm/set! n (bytes_len s))
+         (wasm/set! blk (alloc_sized 16))
+         (wasm/if (wasm/bit-or (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918")) (binp s))
+           (wasm/do
+             (kernel/xxh3_128 (wasm/+ s 24) n blk))
+           (wasm/do
+             (wasm/set! msg (alloc_sized (wasm/+ n 1)))
+             (wasm/drop (put_bytes msg 0 s n))
+             (kernel/xxh3_128 msg n blk)
+             (free_sized msg (wasm/+ n 1))))
+         (wasm/set! r (out_of s blk 16))
+         (free_sized blk 16)
+         r))
      ;; block: key [0,32) · round keys [32,272) · iv [272,288) · scratch [288,336) · data [336, 336+n)
      (wasm/defn rt_crypto_aes_ctr {:export "prog:vs.core/rt-crypto-aes-ctr"} [k v s]
        (wasm/let [n 0 blk 0 r 0]
