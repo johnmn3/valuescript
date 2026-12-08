@@ -41,7 +41,9 @@ changing the compiler or the kernel.
   is a stub (John 2026-12-08): it runs that launcher, or on a clone with none fetches this host's pinned engine pack
   once (`toolchain/engine-prebuilt/pin.h`, no compile). Everything else a launch does — `vs upgrade`, a stale engine's
   replacement, the run cache's hand-off, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
-  the front's (`src/vs/main/run.vs`); never grow `bin/vs` again. `VS_ENGINE=wasmtime` runs the wasmtime leg (`wasmtime …
+  the front's (`src/vs/main/run.vs`); never grow `bin/vs` again. Its one added line (John 2026-12-08, "Yes", after his
+  Mac exited 78 on a pull): when `pin.h` is newer than `out/pin.unpacked`, the stub runs `fetch.sh check`, since an
+  engine installed before THE PREPARE cannot replace itself and only the stub runs before it. `VS_ENGINE=wasmtime` runs the wasmtime leg (`wasmtime …
   src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`; `--help` is its contract). Product
   code is `.vs` or WAT; the native launcher, loader and module compiler are C and Java. **No bash or Python in the
   pipeline** (operator, 2026-11-23 ~6:00 PM ET, verbatim: "I don't want any bash or python in our pipeline"; John 2026-12-08: "python and bash are
