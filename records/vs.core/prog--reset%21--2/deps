@@ -4,7 +4,6 @@ vs.core/-atom-or-volatile?
 vs.core/prog-h-state-aset
 vs.core/rt-atom-mark!
 vs.core/rt-atom-meta
-vs.core/rt-atom-peek
 vs.core/rt-atom-retire!
 vs.core/rt-atom-write!
 vs.core/rt-epoch-pin

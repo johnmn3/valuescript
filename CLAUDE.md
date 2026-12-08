@@ -40,7 +40,7 @@ changing the compiler or the kernel.
   `src/engine/aot/out/vs` (`src/engine/aot/vs.c`), the native launcher over the front program `src/vs/main`. `bin/vs`
   is a stub (John 2026-12-08): it runs that launcher, or on a clone with none fetches this host's pinned engine pack
   once (`toolchain/engine-prebuilt/pin.h`, no compile). Everything else a launch does — `vs upgrade`, a stale engine's
-  replacement, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
+  replacement, the run cache's hand-off, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
   the front's (`src/vs/main/run.vs`); never grow `bin/vs` again. Its one added line (John 2026-12-08, "Yes", after his
   Mac exited 78 on a pull): when `pin.h` is newer than `out/pin.unpacked`, the stub runs `fetch.sh check`, since an
   engine installed before THE PREPARE cannot replace itself and only the stub runs before it. `VS_ENGINE=wasmtime` runs the wasmtime leg (`wasmtime …
@@ -63,12 +63,23 @@ changing the compiler or the kernel.
   `snap_dir`, vs-e-snap-v2); a pack that misses is logged as the pack's defect, never compiled around. The measure is
   taken on a fresh clone and an empty cache: the FIRST `vs -e '(+ 1 2 3)'` prints 6 in 50 ms
   or less and starts no build. A change to the engine, the evaluator or the pack that fails that gate does not land.
+- **Compiled code is keyed by definition, never by expression.** First ruled by John 2026-12-01 ~3 AM ET, after `(+ 1 2
+  4)` following `(+ 1 2 3)` took 3.4 s on his Mac; the lane's receipt records it as "serving a repeat by its text is
+  cheating" (`docs/release/vs-e-cache/fast-e/RECEIPT.md`; `test/vs-e-new/new-expr.vs` is the benchmark it set). No
+  session read it before building on the text key. Again John, 2026-12-08, after `vs -e` compiled fib again
+  for `(fib 26)` having compiled it for `(fib 25)`: "Creating two fns of the same name, since they're stable, shouldn't
+  that hit the cache, by fn name/hash?" and "I've been trying to convince you to not key by expression for days and days
+  and days now." A definition is compiled once, keyed by its own content and what it depends on; any expression that
+  defines or calls an unchanged definition reuses it, whatever else the expression says. A cache keyed by the text of a
+  whole command line or form (THE -e ENTRY's `vs-e-v1` key, `aot/vs.c` and `src/vs/main/run.vs`, is one) is the defect
+  this rule names: replace it; never add another.
 - **Main moves only with its packs and a current front seed.** John, 2026-12-08, after main 0bb9c5dbd42 changed two
   front sources with neither and his Mac's `vs upgrade` rebuilt the front: "We don't force users to rebuild sources in
   this way, after an upgrade." Before any push to main, `toolchain/engine-prebuilt/check-pin.sh <commit>` passes: every
-  pinned host's pack is of that commit's sources and every `src/vs/main/front.sources` row hashes equal. A pre-push hook runs it
-  (`check-pin.sh --install-hook` writes it into the clone's hooks directory, once per clone). Never push main with hooks off, from a clone
-  without them, or through the API. Source that is not ready with its packs goes to a branch, and the pack builder
+  pinned host's pack is of that commit's sources and every `src/vs/main/front.sources` row hashes equal. The tracked
+  `.githooks/pre-push` runs it on every push to main (`scripts/install-git-hooks` wires .githooks/ as `core.hooksPath`;
+  the hook is outside the source key, so it needs no packs). Never push main with hooks off, from a clone without them,
+  or through the API. Source that is not ready with its packs goes to a branch, and the pack builder
   lands it.
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs`) are what the committed builder was compiled from; its
