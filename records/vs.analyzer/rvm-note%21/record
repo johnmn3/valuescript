@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/rvm-note!
+source src/vs/analyzer.vs
+span sha256:57768565037f583f8dc94e23405934085ee970a4e165fbfe3e29d750eb3446f0 195
+module fn fn.wasm sha256:8605933182fd1ca27036fbccdf00c4a4bca618d4ced05daebcf47f1097030cd6 781 kind=1
+leaf fn 0 "deref"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.analyzer/mx-acc-from"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "reset!"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

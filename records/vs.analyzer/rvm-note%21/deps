@@ -1,0 +1,9 @@
+deref
+form-count
+nil?
+reset!
+vs.analyzer/make-list
+vs.analyzer/mx-acc-from
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core

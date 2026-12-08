@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/tc-binds-core?
+source src/vs/analyzer.vs
+span sha256:66e517435d7bbf94a8e42d82f855d3297331e4dc74391e76f828b2a716fc97f9 322
+module fn fn.wasm sha256:6e11b52139c020fcf7df36465f15abe75c9d4b0da5c95aacd90b3f7df9112c75 2945 kind=1
+leaf fn 0 "="
+leaf fn 1 "values-equal"
+leaf fn 2 "int"
+leaf fn 3 "long"
+leaf fn 4 "count"
+leaf fn 5 "vs.analyzer/form-set?"
+leaf fn 6 "form-count"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/tc-binds-core?"
+inline vs.analyzer/zh-is?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

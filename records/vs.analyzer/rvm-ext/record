@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/rvm-ext
+source src/vs/analyzer.vs
+span sha256:bdd4b309ada54fa8926054d8470fe214e7d2892bdf51dae9f2170188c119b950 450
+module fn fn.wasm sha256:8133828c74bbc49546612766f3005088c3778e7023644fa7cfab5066eb856d6b 1460 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vwm--"
+leaf fn 5 "--"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/make-vector"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

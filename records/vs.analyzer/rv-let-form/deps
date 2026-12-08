@@ -6,6 +6,7 @@ js-nth
 nil?
 not
 reader-symbol-name
+vs.analyzer-scope/nsc-name
 vs.analyzer/accumulator-3
 vs.analyzer/make-list
 vs.analyzer/make-vector
@@ -18,4 +19,10 @@ vs.analyzer/rv-ctor
 vs.analyzer/rv-sub-let
 vs.analyzer/rv-temps
 vs.analyzer/rv-usym?
+vs.analyzer/rvm-binds
+vs.analyzer/rvm-ext
+vs.analyzer/rvm-find
+vs.analyzer/rvm-tname
+vs.analyzer/rvm-usable
+vs.analyzer/view-methods
 vs.macros/defn-core

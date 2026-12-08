@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/rvm-proto-names
+source src/vs/analyzer.vs
+span sha256:af0d01489559e6c656a08970ecb56fcaac5bbbd29045a8955e3703b386ea76f1 503
+module fn fn.wasm sha256:5c150f0c76b703c6d0411178fdf214c7f9141731fffd4b3afb70956b567710ae 1335 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

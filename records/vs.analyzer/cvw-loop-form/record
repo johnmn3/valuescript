@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/cvw-loop-form
+source src/vs/analyzer.vs
+span sha256:81ae63dfa67aa12088936cc3efbd5fe95d3b2960deac94709fc91ef72ae076c3 635
+module fn fn.wasm sha256:6a3ffbd1f6314263283a2ac3c613ef54a6a20f3f421a2129afa70ff82add1a24 2568 kind=1
+leaf fn 0 "vs.analyzer/sbv-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_SBV"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/java-lowering?"
+leaf fn 9 "js-nth"
+leaf fn 10 "form-count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.analyzer/form-mentions?"
+leaf fn 13 "first"
+leaf fn 14 "second"
+leaf fn 15 "peek"
+leaf fn 16 "get"
+leaf fn 17 "vs.analyzer/cvw-cand?"
+leaf fn 18 "vs.analyzer/cvw-loop-at"
+inline vs.analyzer/cvw-reader-name?
+inline vs.analyzer/sbv-on?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

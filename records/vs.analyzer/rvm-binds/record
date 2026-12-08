@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/rvm-binds
+source src/vs/analyzer.vs
+span sha256:91bfeb77be03ec7914c6f763d880328900030c6d26b8ad0f3cb8abe01bc0389e 424
+module fn fn.wasm sha256:40b5bce203ab901de28a038d38ee880ee2b24e2e989314b3140090480a840b3c 1371 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/form-mentions?"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/rvm-fn"
+inline vs.analyzer/rv-any-mentions?
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

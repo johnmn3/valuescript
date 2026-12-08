@@ -16,6 +16,8 @@ vs.analyzer/accumulator-4
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push
 vs.analyzer/sc-bv
+vs.analyzer/sc-fold-ask
+vs.analyzer/sc-fold-site
 vs.analyzer/sc-kids-ok?
 vs.analyzer/sc-post-ok?
 vs.analyzer/sc-pre-ok?
