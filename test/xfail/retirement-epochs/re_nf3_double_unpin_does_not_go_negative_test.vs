@@ -1,3 +1,4 @@
+;; gaps: RE-NF3 · constraints: js-parity §4 S-2
 ;; vs-test-timeout: 120
 (ns re-nf3-double-unpin-does-not-go-negative-test
   "RE-NF3 double-unpin-does-not-go-negative — FAILS TODAY.

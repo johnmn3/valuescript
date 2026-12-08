@@ -1,3 +1,4 @@
+;; gaps: RAM-08 · constraints: C22
 (ns deflayout-alias-test
   "RAM-08, C22 — `(w/deflayout L [...])` defines the layout `L` when `w`
    is not an alias of another namespace, exactly as `(wasm/deflayout L [...])` does.

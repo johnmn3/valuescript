@@ -1,3 +1,4 @@
+;; gaps: EM4-IDENTITY · constraints: EM4 (EM4-REPORT.md §9)
 ;; arg_identity_test.vs — EM4, 2026-10-19 ET, red-first on this base's builder (main 620e4c4f06's valuescript.wasm).
 ;; A value passed to a fn is that value: `identical?` to what the caller passed (Clojure: a call passes references).
 ;; On this builder it is not, wherever the value reaches the callee through a seq:

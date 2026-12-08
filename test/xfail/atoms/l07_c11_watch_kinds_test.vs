@@ -1,3 +1,4 @@
+;; gaps: ATOM-02 · constraints: L07/C11
 (ns l07-c11-watch-kinds-test
   "L07 C11 -- every watch value fires once per committed write as (f key atom old new) with four real args and the
    atom identical to the ref: a plain fn, a variadic fn, a multi-arity fn with a 4-arity (its 4-arity branch), a

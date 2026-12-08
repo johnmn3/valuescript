@@ -1,3 +1,4 @@
+;; gaps: EM4-F1 · constraints: EM4 held half F1
 ;; f1_special_name_test.vs — EM4 held half, F1 (2026-10-20 ET): a namespace may replace a macro-like special name.
 ;; Clojure: `deftype`, `extend-type`, `fn`, `let`, `loop`, `letfn`, `ns`, `defprotocol` are macros (the special forms are
 ;; `deftype*`, `fn*`, `let*` …), so a namespace that excludes one with (:refer-clojure :exclude [n]) may define it, and a

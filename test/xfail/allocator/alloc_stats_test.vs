@@ -1,3 +1,4 @@
+;; gaps: ALLOC-11 · constraints: L03/C27 L03/C28 L03/C29
 ;; vs-test-timeout: 300
 (ns alloc-stats-test
   "ALLOC-11 — C27, C28, C29. Constraints: L03.

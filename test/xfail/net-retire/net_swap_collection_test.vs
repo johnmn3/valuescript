@@ -1,3 +1,4 @@
+;; gaps: MD-4 · constraints: MD-4
 (ns net-swap-collection-test
   "RED-FIRST (MD-4, 2026-10-19): a vs.net.remote-atom swap! whose f adds a map. MEASURED with `node bin/vs run` of this
    shape on four builders: main 929194207 — the nested case throws `Blob fetch failed: 321dbd3d… -> 404` (its walk banks

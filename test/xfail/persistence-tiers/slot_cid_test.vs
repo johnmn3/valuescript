@@ -1,3 +1,4 @@
+;; gaps: G12 · constraints: L14/C5
 (ns slot-cid-test
   "L14 C5 (G12) — every child slot carries its child's page CID, inner offset and SHA-256 on the DEFAULT path, as in
    VSv1: nodeSet wrote the child's page CID and inner offset into the slot and sealed the child eagerly

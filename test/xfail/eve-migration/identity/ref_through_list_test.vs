@@ -1,3 +1,4 @@
+;; gaps: EM4-IDENTITY · constraints: EM4 held half
 ;; ref_through_list_test.vs — EM4 held half (2026-10-20 ET): a value with an identity of its own keeps it through a list.
 ;; A kernel LIST node held its value INLINE (list.vs list_conj copies the block), so a value read back out of a list —
 ;; and so out of a rest arg, `cons`, `apply` over a list — was a copy. For a scalar (nil, a number, a string, a keyword,

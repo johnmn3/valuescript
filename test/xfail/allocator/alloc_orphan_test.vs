@@ -1,3 +1,4 @@
+;; gaps: ALLOC-05 · constraints: L03/C15 L03/C16 L03/C17 L03/C18
 ;; vs-test-timeout: 300
 (ns alloc-orphan-test
   "ALLOC-05 — C15, C16, C17, C18. Constraints: L03.

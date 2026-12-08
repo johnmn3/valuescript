@@ -1,3 +1,4 @@
+;; gaps: RAM-06 · constraints: C19 C21
 (ns git-dep-require-test
   "RAM-06, C19 + C21 — a git coordinate is fetched and composed.
 

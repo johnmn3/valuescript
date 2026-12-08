@@ -1,3 +1,4 @@
+;; gaps: RAM-01 · constraints: C3
 (ns auto-walk-hook-test
   "RAM-01, C3 — every top-level form of a program unit is rewritten by
    `vs.macros/auto-walk-form` before it is analyzed; a `(no-fuse …)` or `(quote …)` form is not entered; the walk spells its

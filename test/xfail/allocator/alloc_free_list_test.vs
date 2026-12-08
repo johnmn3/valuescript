@@ -1,3 +1,4 @@
+;; gaps: ALLOC-10 · constraints: L03/C24 L03/C25 L03/C26
 ;; vs-test-timeout: 300
 (ns alloc-free-list-test
   "ALLOC-10 — C24, C25, C26. Constraints: L03.

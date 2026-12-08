@@ -1,3 +1,4 @@
+;; gaps: RE-M4 · constraints: L04
 ;; vs-test-timeout: 120
 (ns re-m4b-failed-cas-does-not-increment-test
   "RE-M4b failed-cas-does-not-increment — PASSES TODAY (contract guard).

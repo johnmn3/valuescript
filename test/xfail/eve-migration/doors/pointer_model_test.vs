@@ -1,3 +1,4 @@
+;; gaps: EM4-C8 · constraints: EM4/C8
 ;; pointer_model_test.vs — EM4 held half, C8 (2026-10-20 ET): the 4D pointer-value's contract (PROPOSAL.md §3,
 ;; vs/docs/contention-domains.md §2), run against a MODEL of the proposed vs.domain over VS's current atoms.
 ;; pointer_value_test.vs states the same contract against vs.domain itself and walls until the proposal is taken; this

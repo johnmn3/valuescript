@@ -1,3 +1,4 @@
+;; gaps: RE-7 · constraints: L04/C13
 ;; vs-test-timeout: 180
 (ns l04-c13-collect-names-the-retire-set-test
   "L04 C13 -- FAILS TODAY (R1: retire_collect answers 0; emitted 0).

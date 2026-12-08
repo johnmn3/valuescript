@@ -1,3 +1,4 @@
+;; gaps: JIT-08 · constraints: L12/C5
 (ns jit-protocol-dispatch-bench-test
   "L12 C5 (JIT-08): the decision rule's bench - a protocol method call on a deftype within 2x of a direct fn call.
 

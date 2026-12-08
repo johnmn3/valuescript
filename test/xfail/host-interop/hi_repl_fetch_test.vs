@@ -1,3 +1,4 @@
+;; gaps: L15-C25 · constraints: L15/C25 (round-3 must-fix 2)
 ;; vs-test-timeout: 600
 ;; work: L15 host-interop · constraint: C25, REPL half (round-3 must-fix 2).
 ;; VSv1 citation: VSv1's vs.fetch (1b37d45e:src/vs/stdlib/fetch.js): an evaluated fetch is the compiled program's — with no host

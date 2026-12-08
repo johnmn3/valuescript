@@ -1,3 +1,4 @@
+;; gaps: RE-2 · constraints: L04/C4
 ;; vs-test-timeout: 300
 (ns l04-c04-sweep-cost-is-o-retired-test
   "L04 C4 -- FAILS TODAY (R4: the ring-slots counter does not exist; R11 O(epoch)).

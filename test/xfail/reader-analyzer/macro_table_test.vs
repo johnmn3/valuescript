@@ -1,3 +1,4 @@
+;; gaps: RAM-01 · constraints: C1
 (ns macro-table-test
   "RAM-01, C1 — every name in the built-in macro table is reachable from
    a user namespace: `vs.analyzer/lookup-macro` and `vs.macros/builtin-macro-name?` answer every name of ONE shared list,

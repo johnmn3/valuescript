@@ -85,7 +85,13 @@ table; a write is answered when flushed, so the loop never blocks), `fetch` (url
 announced as `VS_HOST=wasmtime`, `VS_HOST_OPS=net,fetch,timer`. No terminal handling in this mode. Python standard
 library only. Drivers: `vs/test-hosts/wasmtime/{net,fetch}_test.py`.
 
-A served program is long-lived, so `--bridge` runs it with Cranelift's inliner (`-C inlining=y`): the `serve` row of
-THE INLINER's table in `vs/scripts/vs-wasm-leg` (OPT-3; ruling 2026-10-19, D-OPT-3: on for long-lived hosts,
-off for one-shot runs), read with `vs-wasm-leg --inline-flags serve`; `VS_INLINING=0` runs it without. The terminal
-mode (`vs edit`) and `vs-mesh` take no inliner — the mesh because wasmtime-py 45 has no setter for it.
+THE INLINER (`scripts/vs-wasm-leg`'s table; OPT-3, ruling 2026-10-19, D-OPT-3: on for long-lived hosts, off for
+one-shot runs) gives the bridge two modes. A bare `--bridge` run is one-shot — a program that fetches, connects or
+waits and exits — and takes the `run` row: no inliner (`VS_INLINING=1` turns it on). `--serve` is `--bridge` for a
+long-lived served program and takes the `serve` row, Cranelift's inliner (`-C inlining=y`, read with `vs-wasm-leg
+--inline-flags serve`; `VS_INLINING=0` runs it without), up to a module of 6,000,000 B (`SERVE_INLINE_MAX`). Past it
+the program runs without the inliner and a stderr line says so (`VS_INLINING=1` keeps it): measured at 3659ca036 the
+inliner's compile costs +12.6 s and a 4.76 GB peak at 5.71 MB, and a 34 MB one-shot client run under the old
+`--bridge` (always the `serve` row) was killed at 9.5 GB compiling with it. The terminal mode (`vs edit`) and
+`vs-mesh` take no inliner — the mesh because wasmtime-py 45 has no setter for it. Driver:
+`test/hosts/wasmtime/inliner_choice_test.py`.

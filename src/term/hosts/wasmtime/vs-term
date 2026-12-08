@@ -44,9 +44,14 @@ Options:
                       and answers and events return on the program's fd 0 as JSON lines. Served here: net (TCP
                       sockets this process owns), fetch (urllib in a worker thread), timer. VS_HOST=wasmtime and
                       VS_HOST_OPS=net,fetch,timer,random are announced to the program. No terminal handling in this mode.
-                      A served program is long-lived, so wasmtime compiles it with Cranelift's inliner: the words
-                      `vs-wasm-leg --inline-flags serve` prints (THE INLINER, vs/scripts/vs-wasm-leg --help: on;
-                      VS_INLINING=0 turns it off).
+                      A --bridge run is one-shot: no Cranelift inliner (THE INLINER's `run` row, vs-wasm-leg --help:
+                      off; VS_INLINING=1 turns it on).
+  --serve             --bridge for a long-lived served program (a server, a listener): wasmtime compiles it with
+                      Cranelift's inliner, the words `vs-wasm-leg --inline-flags serve` prints (THE INLINER's `serve`
+                      row: on; VS_INLINING=0 turns it off) — up to a module of SERVE_INLINE_MAX bytes (6,000,000).
+                      Past that the inliner's compile costs more than a run can win back (measured at 3659ca036:
+                      +12.6 s and a 4.76 GB peak at 5.71 MB, and it grows with the module), so a bigger module runs
+                      without it and a stderr line says so; VS_INLINING=1 keeps it on.
 
 Python 3 standard library only; POSIX (termios). Windows is not served (vs/term/hosts/wasmtime/NOTES.md).
 """
@@ -77,18 +82,24 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 VS_BIN = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "bin", "vs"))
 VS_WASM_LEG = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "scripts", "vs-wasm-leg"))
 DEFER_LIMIT = 0.1  # seconds an event waits for an unfinished escape sequence to complete (a lone ESC key press)
+# --serve's module-size bound for THE INLINER (vs-wasm-leg --help). MEASURED at 3659ca036: `wasmtime compile` with
+# -C inlining=y costs +2.1 s and an 801 MB peak at 0.79 MB, +12.6 s and a 4.76 GB peak at 5.71 MB. Past the largest
+# module measured, no measurement bounds the cost: a 34 MB program (atom.broker's net_client.vs, 2026-12-07)
+# and timers_core.vs's 32 MB were killed at 9.5 GB and 13.8 GB anonymous memory compiling with it.
+SERVE_INLINE_MAX = 6000000
 
 
 def usage(msg=None):
     if msg:
         sys.stderr.write("vs-term: %s\n" % msg)
     sys.stderr.write("usage: vs-term [--dir HOST::GUEST] [--env NAME=VALUE] [--wasmtime PATH] [--names PATH] [--plain] "
-                     "<program.wasm|program.vs> [args...]\n")
+                     "[--bridge | --serve] <program.wasm|program.vs> [args...]\n")
     sys.exit(2)
 
 
 def parse_args(argv):
     dirs, envs, wasmtime, names, plain, bridge = [], [], os.environ.get("WASMTIME", "wasmtime"), None, False, False
+    serve = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -118,8 +129,9 @@ def parse_args(argv):
             plain = True
             i += 1
             continue
-        if a == "--bridge":
+        if a in ("--bridge", "--serve"):
             bridge = True
+            serve = serve or a == "--serve"
             i += 1
             continue
         if a.startswith("-"):
@@ -127,7 +139,7 @@ def parse_args(argv):
         break
     if i >= len(argv):
         usage("no program")
-    return dirs or [os.getcwd() + "::/"], envs, wasmtime, names, plain, bridge, argv[i], argv[i + 1:]
+    return dirs or [os.getcwd() + "::/"], envs, wasmtime, names, plain, bridge, serve, argv[i], argv[i + 1:]
 
 
 NS_SYMBOL = re.compile(r"[A-Za-z][\w\-]*(?:\.[\w\-]+)+")
@@ -219,6 +231,23 @@ def inline_flags(mode):
         sys.stderr.write("vs-term: vs-wasm-leg --inline-flags %s failed (rc %d)\n" % (mode, r.returncode))
         sys.exit(2)
     return r.stdout.decode().split()
+
+
+def inliner_words(bridge, serve, program):
+    """the inliner words of a run: none in the terminal mode; a bare --bridge run is one-shot, THE INLINER's `run`
+    row; --serve is long-lived, the `serve` row, dropped with a stderr line for a module past SERVE_INLINE_MAX bytes
+    unless VS_INLINING=1 asks for it"""
+    if not bridge:
+        return []
+    if not serve:
+        return inline_flags("run")
+    words = inline_flags("serve")
+    size = os.path.getsize(program)
+    if words and size > SERVE_INLINE_MAX and os.environ.get("VS_INLINING") != "1":
+        sys.stderr.write("vs-term: --serve: %s is %d B, past THE INLINER's %d B bound: run without -C inlining=y "
+                         "(VS_INLINING=1 keeps it)\n" % (program, size, SERVE_INLINE_MAX))
+        return []
+    return words
 
 
 def winsize(fd):
@@ -997,14 +1026,14 @@ def default_names(program):
 
 
 def main():
-    dirs, envs, wasmtime, names, plain, bridge, program, args = parse_args(sys.argv[1:])
+    dirs, envs, wasmtime, names, plain, bridge, serve, program, args = parse_args(sys.argv[1:])
     if not os.path.exists(program):
         usage("no such file: %s" % program)
     if program.endswith(".vs"):
         program = compile_vs(program)
     if names is None:
         names = default_names(program)
-    cmd = [wasmtime, "run"] + ARTIFACT_FLAGS + (inline_flags("serve") if bridge else [])
+    cmd = [wasmtime, "run"] + ARTIFACT_FLAGS + inliner_words(bridge, serve, program)
     for d in dirs:
         cmd += ["--dir", d]
     for e in envs:

@@ -1,3 +1,4 @@
+;; gaps: EM4-H3 · constraints: EM4 held half H3
 ;; qualified_locking_test.vs — EM4 held half, H3 (2026-10-20 ET): `clojure.core/locking` (what a syntax-quoted macro
 ;; writes — eve.host's core/clojure adapter on VS) is locking, as the bare name is. Red-first: on the committed
 ;; builder the qualified head is a call of an unbound fn — `RUN-TRIP … locking` (analyzer.vs java-sync-form? took a

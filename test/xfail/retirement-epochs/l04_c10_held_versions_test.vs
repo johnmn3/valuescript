@@ -1,3 +1,4 @@
+;; gaps: L04-C10 · constraints: L04/C10 (the 2026-10-12 ruling it quotes)
 ;; vs-test-timeout: 300
 (ns l04-c10-held-versions-test
   "L04 C10 -- RESOLVED by the ruling (2026-10-12, ~4:55 PM ET), verbatim:

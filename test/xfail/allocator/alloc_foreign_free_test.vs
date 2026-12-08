@@ -1,3 +1,4 @@
+;; gaps: ALLOC-04 · constraints: L03/C9 L03/C10 L03/C11
 ;; vs-test-timeout: 300
 (ns alloc-foreign-free-test
   "ALLOC-04 — C9, C10, C11. Constraints: L03.

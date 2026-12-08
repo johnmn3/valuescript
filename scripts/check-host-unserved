@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""check-host-unserved — the vs.host op a program can name and a host does not serve is a line of `.host-unserved`
+(docs/maintenance.md, tier 1; atom.broker docs/vsv2-cutover/GAPS.md G0). Before this list, no gap list named host
+capabilities, and the missing `ws` family went unnoticed for months (GAPS §0).
+
+WHAT A PROGRAM CAN NAME. Every op vector `[:family :verb …]` in the language's library (`src/vs/**/*.vs`) whose family
+some host announces or serves: the frames vs.host and its callers write (vs.host/value!, request!, op!). The host-side
+programs (`src/term`, `src/inspect`, `src/repl`) are not the library and are not read.
+
+THE HOSTS. The wrappers that run a program as a vs.host host, each read from its own source (`docs/architecture.md`
+§Host capabilities; `native` is `vs-aot --host`, the host `vs run` gives a program):
+
+  wasmtime            src/term/hosts/wasmtime/vs-term (--bridge): Bridge.FAMILIES, the `op_<family>_<verb>` methods
+  node                src/term/hosts/node/vs-serve-node.mjs: env VS_HOST_OPS, `const ops = {…}`
+  cloudflare-worker   src/hosts/cloudflare/worker.mjs over wasi.mjs: VS_HOST_OPS, the bindOps table it builds
+  cloudflare-do       src/hosts/cloudflare/do.mjs over wasi.mjs: VS_HOST_OPS, the bindOps table it builds
+  browser-page        src/term/hosts/browser/dom.js: VS_HOST_OPS, `hostOps` and its `hostOps.<family> = {…}` additions
+  native              src/engine/aot/vs-load.c (VS_HOST_OPS) over vs-bridge.h's bridge_frame and each serve_<family>
+
+Not read: the sister hosts (src/hosts/jvm, src/hosts/lpy), the CF simulator (src/inspect/cf_sim.vs), a page's child
+workers and mesh threads (they announce the page's own families), the toolchain's session embedder.
+
+A host SERVES (family, verb) when it announces the family (VS_HOST_OPS) and its op table has the verb. The rows:
+
+  family/*@host     FAMILY   the host does not announce the family: request! refuses `no host serves op family :f`
+  family/verb@host  VERB     the host announces the family and has no arm for the verb: its answer is `no op f/v`
+  family/op@*       CARRIER  a vs.host.dispatch carrier method no host op serves: it refuses not-served (W6)
+
+The throws: a carrier's `(not-served! :family "op")` names its row (CARRIER). The family-level refusals —
+vs.host/require-family!, vs.host.dispatch's unserved!, a wrapper's `no op f/v` answer — take the family and verb as data,
+so the matrix rows above are what they can throw.
+
+FORMAT (as `.unresolved-callees`): the row first, then `#`, then its class and its reason; `;;` lines are comments.
+
+THE RULES (each a plain pass/fail):
+  UNLISTED  a row the tree implies is not in the list (a new op a host does not serve, a host that stopped serving
+            one, a new `(not-served! :f "op")` site)
+  STALE     a listed row the tree no longer implies (a wrapper now serves it: delete the line)
+  KEPT      a row with no reason after its class, or a class that is not the row's
+  UNARMED   a (family, verb) of vs.host.dispatch's `ops` table with no arm in live-invoke (W4: it answered unknown-op)
+  REFUSED   a wrapper's table could not be read (exit 2): the reader is updated with the wrapper, never skipped
+
+  scripts/check-host-unserved            the check
+  scripts/check-host-unserved --rows     print the rows the tree implies (class per row), then the check
+python3 only; reads the working tree."""
+import glob
+import os
+import re
+import sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIST = '.host-unserved'
+HOSTS = ('wasmtime', 'node', 'cloudflare-worker', 'cloudflare-do', 'browser-page', 'native')
+
+
+class Refused(Exception):
+    pass
+
+
+def read(rel):
+    p = os.path.join(VS, rel)
+    if not os.path.isfile(p):
+        raise Refused('%s is missing' % rel)
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+# ── a JavaScript object literal's keys ────────────────────────────────────────────────────────────────────────────
+TOK = re.compile(r'''\s+|//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\.\.\.|[A-Za-z_$][\w$]*|\d[\w.]*|.''',
+                 re.S)
+REGEX_AFTER = set('(,=:[!&|?{};+-*%<>~^') | {'return', 'typeof'}
+
+
+def tokens(text, i):
+    """the tokens of text from index i: (kind, value, start), kind 'id' 'str' 'p' (punctuation); comments and blanks
+    dropped; a `/` where an operand is expected starts a regex literal, which is skipped whole"""
+    out, prev = [], '('
+    n = len(text)
+    while i < n:
+        m = TOK.match(text, i)
+        t = m.group(0)
+        if t.isspace() or t.startswith('//') or t.startswith('/*'):
+            i = m.end()
+            continue
+        if t == '/' and (prev in REGEX_AFTER):
+            j, cls = i + 1, False
+            while j < n and (text[j] != '/' or cls):
+                if text[j] == '\\':
+                    j += 1
+                elif text[j] == '[':
+                    cls = True
+                elif text[j] == ']':
+                    cls = False
+                j += 1
+            j += 1
+            while j < n and text[j].isalpha():
+                j += 1
+            out.append(('re', text[i:j], i))
+            prev, i = 'x', j
+            continue
+        kind = 'str' if t[0] in '\'"`' else 'id' if (t[0].isalpha() or t[0] in '_$') else 'p'
+        out.append((kind, t, i))
+        prev = t if kind != 'str' else 'x'
+        i = m.end()
+    return out
+
+
+def obj_entries(text, at):
+    """the entries of the object literal whose `{` is at text[at]: a list of (kind, key, value_start) — kind 'prop'
+    (value_start: the index of the value's first character), 'method', or 'spread' (key: the spread's source text)"""
+    if text[at] != '{':
+        raise Refused('no object literal at %d' % at)
+    toks = tokens(text, at)
+    depth, entries, cur = 0, [], []
+    for k, v, s in toks:
+        if v in '{[(' and k == 'p':
+            depth += 1
+            if depth == 1:
+                continue
+        elif v in '}])' and k == 'p':
+            depth -= 1
+            if depth == 0:
+                if cur:
+                    entries.append(cur)
+                break
+        if depth == 1 and k == 'p' and v == ',':
+            if cur:
+                entries.append(cur)
+            cur = []
+            continue
+        cur.append((k, v, s))
+    out = []
+    for e in entries:
+        if e[0][1] == '...':
+            end = e[-1][2] + len(e[-1][1])
+            out.append(('spread', text[e[1][2]:end], e[1][2]))
+            continue
+        j = 1 if (e[0][1] in ('async', 'get', 'set') and len(e) > 1 and e[1][1] not in ('(', ':')) else 0
+        k, v, s = e[j]
+        key = v[1:-1] if k == 'str' else v
+        nxt = e[j + 1][1] if len(e) > j + 1 else None
+        if nxt == ':':
+            out.append(('prop', key, e[j + 2][2]))
+        elif nxt == '(':
+            out.append(('method', key, None))
+        else:
+            out.append(('prop', key, None))
+    return out
+
+
+def brace_after(text, pat, start=0):
+    m = re.compile(pat, re.M).search(text, start)
+    if not m:
+        raise Refused('pattern %r not found' % pat)
+    i = text.index('{', m.end() - 1)
+    return i
+
+
+def family_table(text, at):
+    """{family: set(verbs)} of an op table literal at text[at] (family keys whose values are literals)"""
+    t = {}
+    for kind, key, vs in obj_entries(text, at):
+        if kind == 'prop' and vs is not None and text[vs] == '{':
+            t[key] = {k for kk, k, _ in obj_entries(text, vs) if kk in ('prop', 'method')}
+    return t
+
+
+def announced_js(text, where):
+    m = re.search(r"VS_HOST_OPS:\s*'([^']*)'", text)
+    if not m:
+        raise Refused('%s: no VS_HOST_OPS announcement' % where)
+    return {f for f in m.group(1).split(',') if f}
+
+
+# ── the hosts ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def host_wasmtime():
+    src = read('src/term/hosts/wasmtime/vs-term')
+    m = re.search(r'FAMILIES\s*=\s*\(([^)]*)\)', src)
+    if not m:
+        raise Refused('vs-term: no Bridge.FAMILIES')
+    ann = set(re.findall(r'"([a-z0-9-]+)"', m.group(1)))
+    t = {}
+    for fam, verb in re.findall(r'^\s*def op_([a-z0-9]+)_([a-z0-9_]+)\(', src, re.M):
+        t.setdefault(fam, set()).add(verb)
+    if not t:
+        raise Refused('vs-term: no op_<family>_<verb> methods')
+    return ann, t
+
+
+def host_node():
+    src = read('src/term/hosts/node/vs-serve-node.mjs')
+    t = family_table(src, brace_after(src, r'\bconst ops\s*=\s*\{'))
+    if 'http' not in t:
+        raise Refused('vs-serve-node.mjs: the ops table has no http family')
+    return announced_js(src, 'vs-serve-node.mjs'), t
+
+
+def cf_tables():
+    w = read('src/hosts/cloudflare/wasi.mjs')
+    own = family_table(w, brace_after(w, r'this\.make\(env,\s*\{'))
+    common = family_table(w, brace_after(w, r'export const commonOps\s*=\s*\{'))
+    bstart = w.index('export function bindingOps(')
+    base = family_table(w, brace_after(w, r'const ops\s*=\s*\{', bstart))
+    stored = {}
+    for fam in re.findall(r'\bops\.([a-z0-9]+)\s*=\s*\{', w[bstart:]):
+        stored[fam] = {k for kk, k, _ in obj_entries(w, brace_after(w, r'\bops\.%s\s*=\s*\{' % fam, bstart))
+                       if kk in ('prop', 'method')}
+    if not own.get('http') or not common or not base:
+        raise Refused('wasi.mjs: the Live http table, commonOps or bindingOps did not read')
+    return own, common, base, stored
+
+
+def host_cf(rel):
+    src = read(rel)
+    own, common, base, stored = cf_tables()
+    at = brace_after(src, r'bindOps\(p,\s*\{')
+    t = {}
+    for kind, key, vs in obj_entries(src, at):
+        if kind == 'spread':
+            if key == 'own':
+                t.update({f: set(v) for f, v in own.items()})
+            elif key == 'commonOps':
+                t.update({f: set(v) for f, v in common.items()})
+            elif key.startswith('bindingOps('):
+                t.update({f: set(v) for f, v in base.items()})
+                if not re.match(r'bindingOps\([^,]*,\s*null\s*\)', key):
+                    t.update({f: set(v) for f, v in stored.items()})
+            else:
+                raise Refused('%s: a spread the reader does not know: %s' % (rel, key))
+        elif kind == 'prop' and vs is not None:
+            if src[vs] == '{':
+                t[key] = {k for kk, k, _ in obj_entries(src, vs) if kk in ('prop', 'method')}
+            else:
+                m = re.match(r'commonOps\.([a-z0-9]+)', src[vs:])
+                if not m:
+                    raise Refused('%s: family %s is neither a literal nor commonOps.<family>' % (rel, key))
+                t[key] = set(common[m.group(1)])
+    return announced_js(src, rel), t
+
+
+def host_browser():
+    src = read('src/term/hosts/browser/dom.js')
+    t = family_table(src, brace_after(src, r'\bconst hostOps\s*=\s*\{'))
+    for fam in re.findall(r'^hostOps\.([a-z0-9]+)\s*=\s*\{', src, re.M):
+        t[fam] = {k for kk, k, _ in obj_entries(src, brace_after(src, r'^hostOps\.%s\s*=\s*\{' % fam))
+                  if kk in ('prop', 'method')}
+    m = re.search(r"'VS_HOST=browser-page',\s*'VS_HOST_OPS='\s*\+\s*\[([^\]]*)\]", src)
+    if not m:
+        raise Refused('dom.js: no browser-page VS_HOST_OPS announcement')
+    ann = set()
+    for s in re.findall(r"'([^']*)'", m.group(1)):
+        ann |= {f for f in s.split(',') if f}
+    return ann, t
+
+
+def host_native():
+    load = read('src/engine/aot/vs-load.c')
+    m = re.search(r'genv_set\("VS_HOST_OPS=([^"]*)"\)', load)
+    if not m:
+        raise Refused('vs-load.c: no VS_HOST_OPS announcement')
+    ann = {f for f in m.group(1).split(',') if f}
+    srcs = ''.join(read(os.path.relpath(p, VS)) for p in sorted(glob.glob(os.path.join(VS, 'src/engine/aot/vs-bridge*.h'))))
+    bf = srcs.index('static void bridge_frame(')
+    body = srcs[bf:srcs.index('\n}\n', bf)]
+    t = {}
+    for fam, fn in re.findall(r'!strcmp\(v\.a\[1\]\.s, "([a-z0-9]+)"\)[^;]*?\b(serve_[a-z0-9]+)\(', body):
+        i = srcs.find('static void %s(' % fn)
+        if i < 0:
+            raise Refused('native: %s is not defined in vs-bridge*.h' % fn)
+        fb = srcs[i:srcs.index('\n}\n', i)]
+        t[fam] = set(re.findall(r'strcmp\(verb, "([a-z0-9-]+)"\)', fb))
+    if not t:
+        raise Refused('native: bridge_frame names no family')
+    return ann, t
+
+
+READERS = {'wasmtime': host_wasmtime, 'node': host_node,
+           'cloudflare-worker': lambda: host_cf('src/hosts/cloudflare/worker.mjs'),
+           'cloudflare-do': lambda: host_cf('src/hosts/cloudflare/do.mjs'),
+           'browser-page': host_browser, 'native': host_native}
+
+
+# ── what a program can name ───────────────────────────────────────────────────────────────────────────────────────
+def vs_files():
+    return sorted(glob.glob(os.path.join(VS, 'src/vs/**/*.vs'), recursive=True))
+
+
+def code_only(text):
+    """the text with ;-comments and string literals blanked (positions kept), so a docstring names no op"""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == '\\' else 1
+            out.append('"' + ' ' * (j - i - 1) + '"')
+            i = j + 1
+        elif c == ';':
+            j = text.find('\n', i)
+            j = n if j < 0 else j
+            out.append(' ' * (j - i))
+            i = j
+        elif c == '\\' and i + 1 < n:
+            out.append(text[i:i + 2])
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out)
+
+
+def guest_pairs(families):
+    """(family, verb) -> the files that write it: every `[:family :verb` vector whose family a host announces or serves,
+    or that is written straight to the bridge (`(value! [:f :v` and request! op! — a family no host serves counts too)"""
+    pairs = {}
+    vec = re.compile(r'\[\s*:([a-z0-9-]+)\s+:([a-z0-9-]+)')
+    sent = re.compile(r'\((?:[a-z.-]+/)?(?:value!|request!|op!)\s+\[\s*:([a-z0-9-]+)\s+:')
+    codes = []
+    for p in vs_files():
+        with open(p, encoding='utf-8') as f:
+            code = code_only(f.read())
+        codes.append((p, code))
+        families = families | set(sent.findall(code))
+    for p, code in codes:
+        rel = os.path.relpath(p, VS)
+        for m in vec.finditer(code):
+            fam, verb = m.group(1), m.group(2)
+            if fam not in families:
+                continue
+            before = code[max(0, m.start() - 40):m.start()]
+            if re.search(r'\((get-in|assoc-in|update-in|select-keys|contains\?)\s+[^()\s]+\s*$', before):
+                continue
+            pairs.setdefault((fam, verb), set()).add(rel)
+    return pairs
+
+
+def carrier_rows():
+    rows = {}
+    for p in vs_files():
+        with open(p, encoding='utf-8') as f:
+            text = f.read()
+        code = code_only(text)
+        for m in re.finditer(r'\(not-served!\s+:([a-z0-9-]+)\s+"', code):
+            lit = text[m.end():text.index('"', m.end())]
+            op = re.split(r'[:\s]', lit, maxsplit=1)[0]
+            rows['%s/%s@*' % (m.group(1), op)] = 'CARRIER'
+    return rows
+
+
+def unarmed():
+    src = code_only(read('src/vs/host/dispatch.vs'))
+    raw = read('src/vs/host/dispatch.vs')
+    i = src.index('(def ops')
+    j = src.index('})', i)
+    ops = {}
+    for fam, verbs in re.findall(r':([a-z0-9-]+)\s+#\{([^}]*)\}', raw[i:j]):
+        ops[fam] = set(re.findall(r':([a-z0-9-]+)', verbs))
+    k = src.index('(defn- live-invoke')
+    arms = set(re.findall(r'\(and \(= family :([a-z0-9-]+)\) \(= verb :([a-z0-9-]+)\)\)', src[k:src.index('(defn live-backend', k)]))
+    if not ops or not arms:
+        raise Refused('dispatch.vs: the ops table or live-invoke did not read')
+    return sorted('%s/%s' % (f, v) for f, vs in ops.items() for v in vs if (f, v) not in arms)
+
+
+def implied():
+    hosts = {h: READERS[h]() for h in HOSTS}
+    families = set()
+    for ann, t in hosts.values():
+        families |= ann | set(t)
+    pairs = guest_pairs(families)
+    gfams = {}
+    for f, v in pairs:
+        gfams.setdefault(f, set()).add(v)
+    rows = {}
+    for h, (ann, t) in hosts.items():
+        for f, verbs in gfams.items():
+            if f not in ann:
+                rows['%s/*@%s' % (f, h)] = 'FAMILY'
+                continue
+            for v in verbs:
+                if v not in t.get(f, set()):
+                    rows['%s/%s@%s' % (f, v, h)] = 'VERB'
+    rows.update(carrier_rows())
+    return rows, hosts, pairs
+
+
+def listed():
+    rows, bad = {}, []
+    for n, line in enumerate(read(LIST).split('\n'), 1):
+        if not line.strip() or line.startswith(';;'):
+            continue
+        row, sep, why = line.partition('#')
+        row, why = row.strip(), why.strip()
+        cls = (why.split() or [''])[0]
+        reason = why[len(cls):].strip()
+        if row in rows:
+            bad.append('DUP       %s:%d %s' % (LIST, n, row))
+        rows[row] = (cls, reason, n)
+    return rows, bad
+
+
+def main(argv):
+    show = argv[1:] == ['--rows']
+    if argv[1:] and not show:
+        print('usage: check-host-unserved [--rows]', file=sys.stderr)
+        return 2
+    try:
+        want, hosts, pairs = implied()
+        have, problems = listed()
+        un = unarmed()
+    except Refused as e:
+        print('CHECK-HOST-UNSERVED: REFUSED — %s' % e)
+        return 2
+    if show:
+        for r in sorted(want):
+            print('%-34s %s' % (r, want[r]))
+    for r in sorted(set(want) - set(have)):
+        problems.append('UNLISTED  %s (%s)' % (r, want[r]))
+    for r in sorted(set(have) - set(want)):
+        problems.append('STALE     %s:%d %s — the tree no longer implies it (a host serves it now): delete the line'
+                        % (LIST, have[r][2], r))
+    for r in sorted(set(have) & set(want)):
+        cls, reason, n = have[r]
+        if cls != want[r]:
+            problems.append('KEPT      %s:%d %s — class %r, the tree reads %s' % (LIST, n, r, cls, want[r]))
+        elif not reason:
+            problems.append('KEPT      %s:%d %s — no reason' % (LIST, n, r))
+    for p in un:
+        problems.append('UNARMED   %s — in vs.host.dispatch/ops with no live-invoke arm (W4)' % p)
+    for p in problems:
+        print(p)
+    by = {}
+    for r, c in want.items():
+        by[c] = by.get(c, 0) + 1
+    summary = 'rows=%d (%s) · hosts=%d · guest ops=%d' % (
+        len(want), ' '.join('%s %d' % kv for kv in sorted(by.items())), len(hosts), len(pairs))
+    if problems:
+        print('CHECK-HOST-UNSERVED: FAILED (%d) %s' % (len(problems), summary))
+        return 1
+    print('CHECK-HOST-UNSERVED: OK %s' % summary)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

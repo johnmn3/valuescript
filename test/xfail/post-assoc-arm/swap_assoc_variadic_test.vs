@@ -1,3 +1,4 @@
+;; gaps: L18-M6 · constraints: vs.core/assoc-slab-arm, a HOST row of .unresolved-callees
 (ns post-assoc-arm-swap-assoc-variadic-test
   "`(swap! a assoc k v & kvs)` -- assoc with three or more key/value pairs through `swap!`.
 

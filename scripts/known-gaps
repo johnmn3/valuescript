@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """known-gaps — maintenance mode's known-gap report (docs/maintenance.md, tier 3): what the language declares it does not
-do yet, read from the three lists that declare it, each entry with its reason. A report to burn down, not a gate: it
+do yet, read from the four lists that declare it, each entry with its reason. A report to burn down, not a gate: it
 exits 0 whatever it reads, and 2 only when a list is missing or unreadable. The gates that hold each list exact are
-elsewhere (check-unresolved-callees, check-core-roster); this prints what they hold.
+elsewhere (check-unresolved-callees, check-core-roster, check-host-unserved); this prints what they hold.
 
   .unresolved-callees     the call sites the shipped builder binds to a name-throwing stub, by class (HOST, TREE, …)
   .core-roster-unserved   the core-var roster rows no static layer serves: `no-member` rows are open defects (a call
                           RUN-TRIPs), `resolves` rows are served by a table the static layers do not read
   test/xfail/             the red-by-design test files, by area, with the gap ids each names on its `;; gaps:` line
+  .host-unserved          the vs.host ops a program can name that a host does not serve, by host (family/verb@host,
+                          FAMILY VERB CARRIER)
 
   scripts/known-gaps            the report
   scripts/known-gaps --counts   one line per list: its totals only
@@ -78,19 +80,35 @@ def xfail():
     return areas
 
 
+def host_unserved():
+    rows = []
+    for line in read('.host-unserved').split('\n'):
+        if not line.strip() or line.startswith(';;'):
+            continue
+        row, _, why = line.partition('#')
+        cls = (why.strip().split() or ['?'])[0]
+        fam_verb, _, host = row.strip().partition('@')
+        rows.append((row.strip(), host, cls, why.strip()[len(cls):].strip()))
+    return rows
+
+
 def main(argv):
     counts_only = argv[1:] == ['--counts']
     if argv[1:] and not counts_only:
         print('usage: known-gaps [--counts]', file=sys.stderr)
         return 2
-    u, r, x = unresolved(), roster(), xfail()
+    u, r, x, h = unresolved(), roster(), xfail(), host_unserved()
     ucls = Counter(c for _, c, _ in u)
     rver = Counter(v for _, v, _ in r)
     nx = sum(len(v) for v in x.values())
     gap_ids = Counter(i for files in x.values() for _, ids in files for i in ids)
+    hcls = Counter(c for _, _, c, _ in h)
+    hhost = Counter(hh for _, hh, _, _ in h)
     print('KNOWN-GAPS unresolved-callees=%d (%s) · core-roster-unserved=%d (%s) · test/xfail=%d files in %d areas, %d gap ids'
+          ' · host-unserved=%d (%s) over %d hosts'
           % (len(u), ' '.join('%s %d' % kv for kv in sorted(ucls.items())), len(r),
-             ' '.join('%s %d' % kv for kv in sorted(rver.items())), nx, len(x), len(gap_ids)))
+             ' '.join('%s %d' % kv for kv in sorted(rver.items())), nx, len(x), len(gap_ids),
+             len(h), ' '.join('%s %d' % kv for kv in sorted(hcls.items())), len([k for k in hhost if k != '*'])))
     if counts_only:
         return 0
     print('\n== .unresolved-callees — call sites bound to a name-throwing stub, by class')
@@ -118,6 +136,12 @@ def main(argv):
             print('    ' + p)
         if len(unnamed) > 20:
             print('    … %d more' % (len(unnamed) - 20))
+    print('\n== .host-unserved — vs.host ops a program can name that a host does not serve, by host (* = every host)')
+    for host in sorted(hhost):
+        print('  %s (%d)' % (host, hhost[host]))
+        for row, hh, c, why in h:
+            if hh == host:
+                print('    %-24s %-8s %s' % (row.split('@')[0], c, why[:100]))
     return 0
 
 

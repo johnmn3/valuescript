@@ -1,3 +1,4 @@
+;; gaps: G12 · constraints: L14/C4
 (ns cid-spread-test
   "L14 C4 (G12) — a page CID is not predictable from the page sequence. VSv1 minted each page CID from a per-boot salt
    (1b37d45e:src/vs/eve/sio.js; alloc.vs next_page_cid ports the recipe: SHA-256 over [salt:32][counter:8][class:1]),
