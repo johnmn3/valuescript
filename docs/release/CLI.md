@@ -306,9 +306,9 @@ FAILs 1–2 (help drift) are gone; 3–6 are the composition FAILs (lib-chain, R
 | `VS_WORKERS` | front env-names, run.vs `run-workers`, bin/vs hand-off guard | refused on the front; the hand-off skips when it is set so the front refuses it |
 | "a worker a core" wording | docs/examples/reagami_counter/README.md | "a thread a core" |
 | leg `--workers`, `VS_WORKERS` | scripts/vs-wasm-leg (`split_file_args`, `run_default_mesh`, its help) | **removed** (John 1:15 PM ET, same way as mesh): refused with the front's words; `--max-threads N` / `VS_MAX_THREADS` cap a thread-a-core run; the leg's `vs run` help block is now the front's. Receipt: leg `run cores.vs` 8, `--max-threads 2` 2, `VS_MAX_THREADS=1` 1 |
-| plumbing that keeps the name | `vs-embed mesh --cache-entry`/`--run-cache` (C), `--cli mesh` with `VS_MESH_RUN_CACHE_SKIP=1` (mesh.c → leg), `cli_mesh`, `run_default_mesh`, `VS_MESH_*`, `vs.main.run/mesh-run`, `mesh-host-argv`, the kernel's `mesh` port | internal, not user-facing; renaming is risky (C, the cache keys, the kernel) — listed, not renamed |
+| plumbing that keeps the name | `cli_mesh`, `run_default_mesh`, `VS_MESH_*`, `vs.main.run/mesh-run`, `mesh-host-argv`, the kernel's `mesh` port | internal, not user-facing; renaming is risky (C, the cache keys, the kernel) — listed, not renamed |
 | `docs/mesh-in-the-link.md` | `--workers 1`, `VS_WORKERS=1` as the single-threaded contract | a design record, left as history |
 
-Leg lines that still answer `mesh`: `cli_entry`'s `mesh)` case (now `[ "${VS_MESH_RUN_CACHE_SKIP:-}" = 1 ] || die … 2`,
-then `cli_mesh` for the run cache's miss only), `cli_mesh` itself (~4351), and `run_default_mesh`'s direct call
+Leg lines that still answer `mesh`: `cli_entry`'s `mesh)` case (now `die … 2` always; the run cache whose miss reached it was deleted 2026-12-08),
+`cli_mesh` itself (~4351), and `run_default_mesh`'s direct call
 (`cli_mesh "$1" --workers "$w"`, ~2891).

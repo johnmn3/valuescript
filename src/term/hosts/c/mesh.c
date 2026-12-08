@@ -583,79 +583,10 @@ static void usage(void) {
   exit(2);
 }
 
-/* ── THE MESH RUN CACHE's hit test, here (race-nk 2026-11-16): scripts/vs-wasm-leg cli_mesh
- * execs `vs-embed mesh --cache-entry <dir> --leg <vs-wasm-leg> --file <prog.vs> [--workers N] [-- args]` once the entry's
- * switches match. The entry stands when `stat -c '%n %d %i %s %y'` over its `paths` would print its `stats` byte for
- * byte (the leg's rule, vs-wasm-leg THE MESH RUN CACHE): computed here with stat(2) — no `stat` process, no second bash
- * (MEASURED: bin/vs mesh hello 11.93-12.07 ms against vs-embed direct 5.84; the leg's bash and its `stat` fork were most
- * of the difference). A miss execs the leg's slow path (compile, transform, the entry rewritten) with
- * VS_MESH_RUN_CACHE_SKIP=1, so the fast path is not asked again. */
-static char *slurp_file(const char *p, size_t *n) {
-  int fd = open(p, O_RDONLY);
-  if (fd < 0) return NULL;
-  struct stat st;
-  if (fstat(fd, &st) || st.st_size > (1 << 20)) { close(fd); return NULL; }
-  char *b = malloc((size_t)st.st_size + 1);
-  ssize_t k = b ? read(fd, b, (size_t)st.st_size) : -1;
-  close(fd);
-  if (k != st.st_size) { free(b); return NULL; }
-  b[k] = 0; *n = (size_t)k;
-  return b;
-}
-static int run_cache_hit(const char *dir) {
-  char p[4400];
-  size_t np = 0, nw = 0;
-  snprintf(p, sizeof p, "%s/paths", dir);
-  char *paths = slurp_file(p, &np);
-  snprintf(p, sizeof p, "%s/stats", dir);
-  char *want = slurp_file(p, &nw);
-  int ok = paths && want;
-  if (ok && nw && want[nw - 1] == '\n') want[--nw] = 0;
-  size_t cap = nw + 8192, n = 0;
-  char *got = ok ? malloc(cap) : NULL, *save = NULL;
-  if (!got) ok = 0;
-  for (char *f = ok ? strtok_r(paths, "\n", &save) : NULL; ok && f; f = strtok_r(NULL, "\n", &save)) {
-    struct stat st;
-    struct tm tm;
-    char ts[64], tz[16], l[4700];
-    if (lstat(f, &st) || !localtime_r(&st.st_mtim.tv_sec, &tm)) { ok = 0; break; }   /* lstat: `stat` without -L */
-    strftime(ts, sizeof ts, "%Y-%m-%d %H:%M:%S", &tm);
-    strftime(tz, sizeof tz, "%z", &tm);
-    int k = snprintf(l, sizeof l, "%s%s %llu %llu %lld %s.%09ld %s", n ? "\n" : "", f, (unsigned long long)st.st_dev,
-                     (unsigned long long)st.st_ino, (long long)st.st_size, ts, st.st_mtim.tv_nsec, tz);
-    if (k < 0 || (size_t)k >= sizeof l || n + (size_t)k >= cap) { ok = 0; break; }
-    memcpy(got + n, l, (size_t)k); n += (size_t)k;
-  }
-  ok = ok && n == nw && !memcmp(got, want, n);
-  free(paths); free(want); free(got);
-  return ok;
-}
-
 /* argv[0] is "mesh"; the engine is vs-embed's own */
 int mesh_main_with(wasm_engine_t *eng, int argc, char **argv) {
   t_start = now_ns();
   engine = eng;
-  static char cpath[4400];
-  if (argc >= 7 && !strcmp(argv[1], "--cache-entry") && !strcmp(argv[3], "--leg") && !strcmp(argv[5], "--file")) {
-    const char *dir = argv[2], *leg = argv[4], *file = argv[6];
-    int given = 0;
-    for (int i = 7; i < argc && strcmp(argv[i], "--"); i++) if (!strcmp(argv[i], "--workers")) given = 1;
-    if (!run_cache_hit(dir)) {
-      char **sv = malloc(sizeof(char *) * (size_t)(argc + 4));
-      int k = 0;
-      sv[k++] = "bash"; sv[k++] = (char *)leg; sv[k++] = "--cli"; sv[k++] = "mesh"; sv[k++] = (char *)file;
-      for (int i = 7; i < argc; i++) sv[k++] = argv[i];
-      sv[k] = NULL;
-      setenv("VS_MESH_RUN_CACHE_SKIP", "1", 1);
-      execvp("bash", sv);
-      perror("vs-embed mesh: exec the leg's slow path");
-      return 127;
-    }
-    snprintf(cpath, sizeof cpath, "%s/prog.threads.wasm", dir);
-    argv[6] = cpath; argv += 5; argc -= 5;   /* "mesh" <module> [--workers N] [-- args] */
-    if (!given) { long c = sysconf(_SC_NPROCESSORS_ONLN); nworkers = c > 0 ? (int)(c < MAXW ? c : MAXW) : 2; }
-    argv[0] = "mesh";
-  }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) usage();
   const char *path = argv[1];
   prog_argv = malloc(sizeof(char *) * (argc + 1));

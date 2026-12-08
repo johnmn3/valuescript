@@ -24,7 +24,7 @@ static const char *const ENGINE_SOURCES[] = {
   "vs-bridge-sql.h", "vs-term.h", "vs-module.h",
 #ifdef _WIN32   /* the platform layer the Windows engine is also compiled from (win32/; WINDOWS-GATE.md) */
   "win32/vs_platform.h", "win32/vs_platform_win32.c", "win32/vsmod_win32_shim.c", "win32/vsmod.def",
-  "win32/engine-manifest.c", "win32/vs_inproc_mesh.c",
+  "win32/engine-manifest.c",
 #endif
   0};
 #define ENGINE_MANIFEST "engine.sources"

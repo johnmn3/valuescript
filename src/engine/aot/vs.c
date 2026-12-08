@@ -21,8 +21,8 @@
  * first time, by the committed seed <tree>/src/vs/main/front.wasm — with `vs compile <entry> -o …`, under a lock
  * (<cache>/front/lock), published by rename, its manifest last. The seed need only be able to compile the entry; it
  * is never run once a cached front exists. Once per commit (THE TREE'S COMMIT STAMP, <front dir>/commit; John 9:54-9:55
- * PM ET 2026-11-30, freshness is the commit): a launch whose HEAD equals the stamp of a clean tree hashes nothing, and
- * runs THE -e ENTRY certified for that commit before any front work; a moved HEAD runs the refresh above, once.
+ * PM ET 2026-11-30, freshness is the commit): a launch whose HEAD equals the stamp of a clean tree hashes nothing; a moved
+ * HEAD runs the refresh above, once.
  *
  * The tree: $VSROOT, else -DVS_ROOT when compiled in, else the one this executable sits in (<tree>/src/engine/aot/out/vs: self_locate; aot/build.c and //engine compile no path in). $VS_FRONT names a front
  * to run as is (no manifest, no rebuild). The cache: vs-aot's ($VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else
@@ -380,8 +380,7 @@ static int seed_adopt(const char *dir, const char *seed) {
  * builds nothing — else the committed seed, else it rebuilds. 1 when a sibling's front was adopted.
  * RECONCILED (2026-11-30, coordinator 7:04 PM ET follow-up): batch C's content-digest front_key() (<cache>/front/<sha256 of the
  * committed front.sources digests>) is removed, not folded in — the merge kept this per-tree layout, which already gives
- * its two properties (equal sources: the sibling's front adopted, no rebuild; differing: never another tree's), and a
- * warm `vs -e` (THE -e ENTRY, keyed by tree, cwd and form) never reads the front, so a shared directory buys it no hit. */
+ * its two properties (equal sources: the sibling's front adopted, no rebuild; differing: never another tree's). */
 static int sibling_adopt(const char *fronts, const char *mine, const char *dir) {
   DIR *d = opendir(fronts);
   struct dirent *e;
@@ -571,24 +570,11 @@ static int tree_clean(void) {
  * certified for HEAD). */
 static int CLEAN_NOW = -1;
 static int tree_clean_now(void) { if (CLEAN_NOW < 0) CLEAN_NOW = tree_clean(); return CLEAN_NOW; }
-/* an entry kept on a dirty tree, marked `<sha> dirty` for this commit: served while its files stat as kept, never
- * certified, never adopted, and the tree not asked again */
-static int put_file(const char *path, const char *text);
-static void entry_mark_dirty(const char *dir, const char *head) {
-  char f[PATH_MAX + 160], t[64];
-  snprintf(f, sizeof f, "%s/commit", dir);
-  snprintf(t, sizeof t, "%s dirty\n", head);
-  put_file(f, t);
-  snprintf(f, sizeof f, "%s/sources", dir);
-  unlink(f);   /* an earlier certificate's sources name other bytes than this entry's: never adopted from */
-}
 /* write `text` to `path` through `path`.<pid> and a rename; 1 on success */
 static int put_file(const char *path, const char *text) {
   char tmp[PATH_MAX + 32];
   snprintf(tmp, sizeof tmp, "%s.%ld", path, (long) getpid());
-#ifdef _WIN32   /* binary: a text-mode "\n" is written "\r\n", and `stats` is compared byte for byte (stats_hold, and
-                 * the front's run-e-hit) — run 46605406111: every warm -e failed its stats, re-certified (git diff,
-                 * ~1.1 s) and wrote "\r\n" again: 1157-1718 ms a launch */
+#ifdef _WIN32   /* binary: a text-mode "\n" is written "\r\n", and the REPL entry's `stats` is compared byte for byte */
   FILE *f = fopen(tmp, "wb");
 #else
   FILE *f = fopen(tmp, "w");
@@ -601,18 +587,7 @@ static int put_file(const char *path, const char *text) {
   return ok;
 }
 
-
-/* THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
- * compilation correctly"): `vs -e '<form>' [-q] [-- args…]` whose entry stands is run here, before the front boots —
- * the front (vs.main.run, eval-form-run) keeps the entry after a compile, in <cache home>/vs/run-e/<key>, the key the
- * SHA-256 of `vs-e-v1\n<tree>\n<cwd>\n<form>`; it stands while its `env` (NAME=VALUE a line: every switch the compile
- * reads) is this process's, every file of its `paths` has the stat signature (dev:ino:size:mtime-ns) of its `stats`,
- * and its threads module is there. A hit runs the module on its `embedder` (`mesh <module> --workers N [-- args…]`, the
- * working directory preopened, VS_MESH_PREOPEN) with stdout read and printed as the front's run_eval_file_bb prints it
- * (trailing newlines dropped, a final `nil` line dropped); anything else — a miss, a one-core run (VS_MAX_THREADS=1), VS_WORKERS (refused by the front), a cache turned off, an
- * option this does not know — is the front's, unchanged. Returns the run's exit code, or -1 (not run here).
- * MEASURED before (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): a warm `vs -e '(+ 1 2 3)'` took 615-743 ms —
- * the front's boot (~150 ms), its compose and compile key, the compile cache's copy and a run-mesh entry no run read. */
+/* a file read whole (NUL-terminated); its length in *len */
 static char *slurp(const char *p, size_t *len) {
   FILE *f = fopen(p, "rb");
   if (!f) return 0;
@@ -676,106 +651,18 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
   return n > 0 && !*p && !*s;
 }
 #ifdef _WIN32
-/* THE WARM -e IN-PROCESS (win32/vs_inproc_mesh.c): the mesh's stdout (fd 1) read through a pipe by a thread while it
- * runs; its every exit is vs_inproc_exit, which prints that output as the spawned path below prints it */
 #include <ctype.h>
 #include <io.h>
-#include <pthread.h>
-int vs_inproc_mesh(int argc, char **argv);
-static int ip_rfd = -1, ip_out = -1;
-/* VS_MESH_TIME=1 (a VS_MESH_ name: VS_* others key the mesh snapshot): the warm launch's phases on stderr, from the process's creation (GetProcessTimes), so the loader's share
- * shows: "vs: time created→main a, engine b, front c, entry d ms" (Actions run 46599323690: warm 93-186 ms, the
- * mesh's own phases 49.5 ms of it, the empty spawn 12) */
-static double win_ms_since_created(void) {
-  FILETIME c, e, k, u, now;
-  if (!GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u)) return -1;
-  GetSystemTimePreciseAsFileTime(&now);
-  ULARGE_INTEGER a = {.LowPart = c.dwLowDateTime, .HighPart = c.dwHighDateTime}, b = {.LowPart = now.dwLowDateTime, .HighPart = now.dwHighDateTime};
-  return (double) (b.QuadPart - a.QuadPart) / 1e4;
-}
-static double win_t[4];
-static void win_mark(int i) { if (getenv("VS_MESH_TIME")) win_t[i] = win_ms_since_created(); }
-static void win_report(void) {
-  if (getenv("VS_MESH_TIME"))
-    fprintf(stderr, "vs: time created->main %.1f, engine checked %.1f, front checked %.1f, entry held %.1f ms\n", win_t[0], win_t[1], win_t[2], win_t[3]);
-}
-static char *ip_buf;
-static size_t ip_len, ip_cap;
-static pthread_t ip_reader;
-static void *ip_read(void *arg) {
-  (void) arg;
-  for (;;) {
-    if (ip_len == ip_cap) {
-      size_t nc = ip_cap ? ip_cap * 2 : 65536;
-      char *nb = realloc(ip_buf, nc);
-      if (!nb) break;
-      ip_buf = nb;
-      ip_cap = nc;
-    }
-    int k = _read(ip_rfd, ip_buf + ip_len, (unsigned) (ip_cap - ip_len));
-    if (k <= 0) break;
-    ip_len += (size_t) k;
-  }
-  return 0;
-}
-__attribute__((noreturn)) void vs_inproc_exit(int rc) {
-  static volatile long once;
-  if (__atomic_exchange_n(&once, 1, __ATOMIC_SEQ_CST)) for (;;) Sleep(1000);   /* the first exit prints; others wait */
-  fflush(stdout);
-  _dup2(ip_out, 1);   /* the pipe's last write end closed: the reader sees its end */
-  pthread_join(ip_reader, 0);
-  size_t len = ip_len;
-  char *out = ip_buf ? ip_buf : "";
-  while (len && out[len - 1] == '\n') len--;
-  if (rc == 0) {
-    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
-      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
-      fwrite(out, 1, len, stdout);
-      fputc('\n', stdout);
-    }
-  } else if (len) {
-    fwrite(out, 1, len, stdout);
-    fputc('\n', stdout);
-  }
-  fflush(stdout);
-  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: time output printed %.1f ms (then ExitProcess)\n", win_ms_since_created());
-  fflush(stderr);
-  ExitProcess((UINT) rc);
-}
-static int inproc_ok(const char *emb) {   /* the entry's embedder is this engine's own (AOT is <aot>/out/vs-aot) */
-  char mine[PATH_MAX + 32];
-  size_t l = strlen(AOT);
-  if (l < 6 || l + 20 >= sizeof mine) return 0;
-  snprintf(mine, sizeof mine, "%.*svs-embed-native.exe", (int) (l - 6), AOT);
-  /* the entry names the embedder with or without ".exe" (the front writes it without: Actions run 46622188866's
-   * <entry>/prime, ".../out/vs-embed-native"); either is this engine's own — the run was spawned when it had none */
-  for (const char *a = emb, *b = mine;; a++, b++) {
-    char x = *a == '\\' ? '/' : (char) tolower((unsigned char) *a), y = *b == '\\' ? '/' : (char) tolower((unsigned char) *b);
-    if (!x && !strcmp(b, ".exe")) return 1;
-    if (x != y) return 0;
-    if (!x) return 1;
-  }
-}
-static int inproc_run(int n, char **av) {
-  int pfd[2];
-  fflush(stdout);
-  if (_pipe(pfd, 65536, _O_BINARY | _O_NOINHERIT)) return -1;
-  ip_rfd = pfd[0];
-  if ((ip_out = _dup(1)) < 0) { _close(pfd[0]); _close(pfd[1]); return -1; }
-  if (pthread_create(&ip_reader, 0, ip_read, 0)) { _close(pfd[0]); _close(pfd[1]); _close(ip_out); return -1; }
-  if (_dup2(pfd[1], 1)) { _close(pfd[1]); _close(pfd[0]); pthread_join(ip_reader, 0); _close(ip_out); return -1; }
-  _close(pfd[1]);
-  vs_inproc_exit(vs_inproc_mesh(n - 1, av + 1));   /* av[0] the embedder, av[1] "mesh" */
-}
 #endif
 
-/* THE -e ENTRY's slot for this command line: <cache home>/vs/run-e/<sha256 of vs-e-v1\n<tree>\n<cwd>\n<form>> in `dir`,
- * the `--` position in *dd and the run's thread count in *workers; -1 when the line is not one this runs */
-static int eval_slot(int argc, char **argv, char *dir, size_t dn, int *dd, long *workers) {
+/* `vs -e '<form>' [-q] [-- args…]` as the evaluators take it (snap_run, eval_any_run): the `--` position in *dd and the
+ * run's thread count in *workers; -1 when the line is not one they run. There is no per-expression entry: THE -e ENTRY
+ * (<cache home>/vs/run-e/<sha256 of the form>, a compiled module kept per exact expression) and its tier-up were
+ * deleted 2026-12-08 (John: no caching by the hash of a whole program or an exact expression). */
+static int eval_line(int argc, char **argv, int *dd, long *workers) {
   const char *x;
   if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
-  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
-      ((x = getenv("VS_MESH_RUN_CACHE")) && !strcmp(x, "0")))
+  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")))
     return -1;
   *dd = argc;
   for (int i = 3; i < argc; i++) {
@@ -794,176 +681,7 @@ static int eval_slot(int argc, char **argv, char *dir, size_t dn, int *dd, long 
     if (cap < *workers) *workers = cap;
   }
   if (*workers <= 1) return -1;
-  char home[PATH_MAX], hex[65];
-  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
-  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
-  sha256 s;
-  sha_init(&s);
-  sha_update(&s, "vs-e-v1\n", 8);
-#ifdef _WIN32   /* keyed as the front keys it: by the guest's VSROOT and PWD (/C:/…) */
-  { char g[PATH_MAX + 2];
-    guest_path(g, sizeof g, ROOT); sha_update(&s, g, strlen(g)); sha_update(&s, "\n", 1);
-    guest_path(g, sizeof g, CWD); sha_update(&s, g, strlen(g)); }
-#else
-  sha_update(&s, ROOT, strlen(ROOT));
-  sha_update(&s, "\n", 1);
-  sha_update(&s, CWD, strlen(CWD));
-#endif
-  sha_update(&s, "\n", 1);
-  sha_update(&s, argv[2], strlen(argv[2]));
-  sha_hex(&s, hex);
-  snprintf(dir, dn, "%s/vs/run-e/%s", home, hex);
   return 0;
-}
-/* the entry in `dir` is whole: its env is this process's, its threads module and map are there, its embedder runs;
- * the embedder's path in *emb (the caller frees it) */
-static int entry_whole(const char *dir, const char *front, char **emb) {
-  char f[PATH_MAX + 224], *envt;
-  /* the front's environment, as front_argv gives it, before the entry's switches are read */
-  setenv("VSROOT", ROOT, 1);
-  setenv("PWD", CWD, 1);
-  setenv("VS_FRONT", front, 1);
-  snprintf(f, sizeof f, "%s/env", dir);
-  if (!(envt = slurp(f, 0))) return 0;
-  int ok = env_holds(envt);
-  free(envt);
-  snprintf(f, sizeof f, "%s/embedder", dir);
-  *emb = ok ? slurp(f, 0) : 0;
-#ifdef _WIN32   /* the release's rule (R4 windows): the front wrote the guest's /C:/…; the host runs C:/… */
-  if (*emb) host_path(*emb);
-  ok = ok && *emb && **emb && (*emb)[1] == ':' && access(*emb, X_OK) == 0;
-#else
-  ok = ok && *emb && **emb == '/' && access(*emb, X_OK) == 0;
-#endif
-  snprintf(f, sizeof f, "%s/prog.threads.wasm", dir);
-  ok = ok && exists(f);
-  snprintf(f, sizeof f, "%s/prog.threads.wasm.tcb.json", dir);
-  ok = ok && exists(f);
-  if (!ok) { free(*emb); *emb = 0; }
-  return ok;
-}
-/* the entry's sources by content: `sources` (`<sha256> <absolute path>` a line, every file of its `paths`) holds when
- * each file's bytes are the ones recorded — vs.c's front.sources law (manifest_current), for the -e entry */
-static int entry_sources_hold(const char *dir) {
-  char f[PATH_MAX + 32], line[PATH_MAX + 80], hex[65];
-  snprintf(f, sizeof f, "%s/sources", dir);
-  FILE *in = fopen(f, "r");
-  if (!in) return 0;
-  int n = 0, ok = 1;
-  while (ok && fgets(line, sizeof line, in)) {
-    line[strcspn(line, "\n")] = 0;
-    if (strlen(line) < 67 || line[64] != ' ' || line[65] != '/') { ok = 0; break; }
-#ifdef _WIN32   /* recorded as the front's paths name them, the guest's /C:/…; read as the host's C:/… */
-    host_path(line + 65);
-#endif
-    if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
-    n++;
-  }
-  fclose(in);
-  return ok && n > 0;
-}
-/* THE ENTRY CERTIFIED FOR A COMMIT: `sources` (every file of `paths`, hashed), `stats` rewritten to the files' signatures
- * now (so the front's own run-e-hit agrees), and `commit` last. Only for a clean tree. 1 on success. */
-static int entry_certify(const char *dir, const char *head) {
-  char f[PATH_MAX + 32], sig[128], hex[65], *paths;
-  snprintf(f, sizeof f, "%s/paths", dir);
-  if (!(paths = slurp(f, 0))) return 0;
-  size_t cap = strlen(paths) * 2 + 4096, sl = 0, tl = 0;
-  char *src = malloc(cap + 64 * 1024), *sts = malloc(cap);
-  int ok = src && sts, n = 0;
-  for (char *p = paths, *e; ok && *p; p = e + 1) {
-    if (!(e = strchr(p, '\n'))) { ok = 0; break; }
-    *e = 0;
-#ifdef _WIN32   /* `paths` names the guest's /C:/…: hashed and signed as the host's C:/…, recorded as written */
-    char hp[PATH_MAX + 2];
-    snprintf(hp, sizeof hp, "%s", p);
-    host_path(hp);
-    if (*p != '/' || !sha_file(hp, hex)) { if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: certify: cannot hash %s\n", hp); ok = 0; break; }
-    run_stat_sig(hp, sig, sizeof sig);
-#else
-    if (*p != '/' || !sha_file(p, hex)) { ok = 0; break; }
-    run_stat_sig(p, sig, sizeof sig);
-#endif
-    sl += (size_t) snprintf(src + sl, cap + 64 * 1024 - sl, "%s %s\n", hex, p);
-    tl += (size_t) snprintf(sts + tl, cap - tl, "%s\n", sig);
-    n++;
-  }
-  if (ok && n > 0) {
-    snprintf(f, sizeof f, "%s/sources", dir);
-    ok = put_file(f, src);
-    snprintf(f, sizeof f, "%s/stats", dir);
-    ok = ok && put_file(f, sts);
-    char c[48];
-    snprintf(c, sizeof c, "%s\n", head);
-    snprintf(f, sizeof f, "%s/commit", dir);
-    ok = ok && put_file(f, c);
-  } else ok = 0;
-  free(paths);
-  free(src);
-  free(sts);
-  return ok;
-}
-/* the entry's threads module run on its embedder, its stdout printed as run_eval_file_bb prints it; the exit code */
-static int eval_exec(const char *dir, char *emb, long workers, int dd, int argc, char **argv) {
-  char tw[PATH_MAX + 192], wn[32];
-  snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
-  snprintf(wn, sizeof wn, "%ld", workers);
-  char **av = calloc((size_t) argc + 8, sizeof *av);
-  int n = 0, i;
-  av[n++] = emb;
-  av[n++] = "mesh";
-  av[n++] = tw;
-  av[n++] = "--workers";
-  av[n++] = wn;
-  if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
-  av[n] = 0;
-  setenv("VS_MESH_PREOPEN", CWD, 1);
-#ifdef _WIN32
-  win_mark(3);
-  win_report();
-  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: the mesh %s (%s)\n", inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF") ? "in this process" : "spawned", emb);
-  if (inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF")) inproc_run(n, av);   /* runs and exits; -1: spawn below */
-#endif
-  int pfd[2];
-  if (pipe(pfd)) return -1;
-  posix_spawn_file_actions_t fa;
-  posix_spawn_file_actions_init(&fa);
-  posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
-  posix_spawn_file_actions_addclose(&fa, pfd[0]);
-  posix_spawn_file_actions_addclose(&fa, pfd[1]);
-  pid_t pid;
-  int r = posix_spawn(&pid, emb, &fa, 0, av, environ);
-  posix_spawn_file_actions_destroy(&fa);
-  close(pfd[1]);
-  if (r != 0) die(74, emb, strerror(r));
-  size_t cap = 65536, len = 0;
-  char *out = malloc(cap);
-  ssize_t k;
-  for (;;) {
-    if (len == cap) { char *nb = realloc(out, cap * 2); if (!nb) die(71, "the run's output", "out of memory"); out = nb; cap *= 2; }
-    k = read(pfd[0], out + len, cap - len);
-    if (k < 0 && errno == EINTR) continue;
-    if (k <= 0) break;
-    len += (size_t) k;
-  }
-  close(pfd[0]);
-  int st;
-  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
-  int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
-  while (len && out[len - 1] == '\n') len--;
-  if (rc == 0) {
-    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
-      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
-      fwrite(out, 1, len, stdout);
-      fputc('\n', stdout);
-    }
-  } else if (len) {
-    fwrite(out, 1, len, stdout);
-    fputc('\n', stdout);
-  }
-  fflush(stdout);
-  return rc;
 }
 /* the entry's files as last certified: a stat each, no hash (MEASURED 2026-12-01 2:41 AM ET, vsc-commit-r3 N->N+1:
  * without it an edit not yet committed was not seen — answer.vs 42 -> 43 uncommitted still printed 42 — and only clean
@@ -979,105 +697,6 @@ static int entry_stats_hold(const char *dir) {
   free(stats);
   return held;
 }
-/* THE COMMIT HIT, before any front work: the entry stands for this commit (its `commit` is HEAD), is whole, and its
- * files are as certified (entry_stats_hold: a stat each; no file is hashed). A file touched since: its certificate is
- * dropped (the front's -e decides; an entry rebuilt from a dirty tree is never certified). -1 when not run here. */
-static int eval_commit(const char *front, int argc, char **argv, const char *head) {
-  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], *emb = 0;
-  int dd;
-  long workers;
-  if (!*head || eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0) return -1;
-  snprintf(f, sizeof f, "%s/commit", dir);
-  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
-  if (!entry_whole(dir, front, &emb)) return -1;
-#ifdef _WIN32
-  if (getenv("VS_MESH_TIME") && !entry_stats_hold(dir)) fprintf(stderr, "vs: -e: commit hit's stats do not hold (%s)\n", dir);
-#endif
-  if (!entry_stats_hold(dir)) { free(emb); unlink(f); return -1; }   /* f is <dir>/commit */
-  return eval_exec(dir, emb, workers, dd, argc, argv);
-}
-/* after the front is current: an entry certified for an EARLIER commit whose sources are byte-identical now is this
- * commit's (adopted: nothing compiles); an uncertified one whose stats hold (the front's own rule: it was just kept)
- * is certified for this commit — both only when the tree is clean (`clean`). Then it runs. -1 when not run here. */
-static int eval_fast(const char *front, int argc, char **argv, const char *head, int clean) {
-  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], dm[64], *emb = 0;
-  int dd;
-  long workers;
-  if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0) return -1;
-  if (!entry_whole(dir, front, &emb)) return -1;
-  snprintf(f, sizeof f, "%s/commit", dir);
-  int had = read_line(f, c, sizeof c);
-  int held = entry_stats_hold(dir);
-  snprintf(dm, sizeof dm, "%s dirty", head);
-#ifdef _WIN32
-  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: entry commit [%s] had %d held %d head [%s] clean %d\n", had ? c : "", had, held, head, clean);
-#endif
-  if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
-    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
-    free(emb);
-    unlink(f);   /* <dir>/commit: a file of it touched since; the front's -e decides, certified only on a clean tree */
-    return -1;
-  }
-  if (had && *head && !strcmp(c, dm)) {   /* kept on this commit's dirty tree: served while its files stat as kept */
-    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
-    free(emb);
-    unlink(f);
-    return -1;
-  }
-  if (had && *head && clean && is_sha(c) && entry_sources_hold(dir) && tree_clean_now()) {   /* certified, not dirty */
-    if (entry_certify(dir, head))
-      fprintf(stderr, "vs: -e: the entry of commit %.12s adopted for %.12s (its sources unchanged)\n", c, head);
-    return eval_exec(dir, emb, workers, dd, argc, argv);
-  }
-  if (!held) { free(emb); return -1; }
-  if (*head && clean) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
-  return eval_exec(dir, emb, workers, dd, argc, argv);
-}
-/* after the front's own -e (a miss): the entry it kept, certified for this commit when the tree is clean */
-static void eval_certify_after(const char *front, int argc, char **argv, const char *head) {
-  char dir[PATH_MAX + 128], f[PATH_MAX + 160], *emb = 0, *paths, *stats;
-  int dd;
-  long workers;
-  if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0 || !entry_whole(dir, front, &emb)) return;
-#ifndef _WIN32
-  free(emb);
-#endif
-  snprintf(f, sizeof f, "%s/paths", dir);
-  paths = slurp(f, 0);
-  snprintf(f, sizeof f, "%s/stats", dir);
-  stats = slurp(f, 0);
-  if (paths && stats && stats_hold(paths, stats)) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
-#ifdef _WIN32
-  /* THE OBJECT'S MEMO, primed (Windows): the front's own run reached the module's object by another road, so the
-   * next launch's in-process mesh asked vs-aot --build itself (Actions run 46613474974: "module 31.7 ms ... memo 0",
-   * the gate's second run 67 ms; memo 1 after it). The embedder is asked here, once, with VS_MESH_PRECOMPILE_ONLY
-   * (it answers the object and writes its memo; no program runs), so the next launch finds the memo. */
-  {   /* reached (the gate prints <entry>/prime; run 46617730772 found none) */
-    char pf[PATH_MAX + 160], pl[PATH_MAX + 200];
-    snprintf(pf, sizeof pf, "%s/prime", dir);
-    snprintf(pl, sizeof pl, "reached: paths %d stats %d inproc %d emb %s\n", paths != 0, stats != 0, emb && inproc_ok(emb), emb ? emb : "-");
-    put_file(pf, pl);
-  }
-  if (paths && stats && emb) {
-    char tw[PATH_MAX + 192];
-    snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
-    char *pav[] = {emb, "mesh", tw, 0};
-    pid_t pid;
-    int sr, st = -1;
-    setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
-    if ((sr = posix_spawn(&pid, emb, 0, 0, pav, environ)) == 0) { while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
-    unsetenv("VS_MESH_PRECOMPILE_ONLY");
-    char pf[PATH_MAX + 160], pl[PATH_MAX + 400];
-    snprintf(pf, sizeof pf, "%s/prime", dir);   /* what the priming did (the gate prints it) */
-    snprintf(pl, sizeof pl, "%s mesh %s: spawn %d, status %d\n", emb, tw, sr, st);
-    put_file(pf, pl);
-  }
-  free(emb);
-#endif
-  free(paths);
-  free(stats);
-}
-
 #ifndef _WIN32
 /* THE REPL ENTRY (John 2026-12-01 11:21 PM ET: "Starting the repl is still super slow"): `vs` with no arguments whose
  * entry stands execs the REPL's host here, before the front boots. The front (vs.main.run, repl-run) keeps the entry
@@ -1085,7 +704,7 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
  * line, an argument a line), `env` (NAME=VALUE a line: every variable the front reads), `paths` and `stats` (every
  * file the choice read — the REPL's two programs and their library sources, the builder, the core, the engine, the
  * front, the two compiled modules — each with its stat signature). It stands while its env is this process's and
- * every file stats as kept: the run cache's rule (THE -e ENTRY's), so an edit to any of them, committed or not, is
+ * every file stats as kept: a stat each, no hash, so an edit to any of them, committed or not, is
  * the front's again, and the front keeps the new entry. The host is exec'd with the environment the front gave it
  * (VSROOT, PWD and VS_FRONT set as front_argv sets them; the front's children inherit this process's).
  * MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37, linux-x86_64, 4 cores, load 0.2, nothing to compile):
@@ -1158,7 +777,7 @@ static void repl_fast(const char *front, int argc, const char *head, const char 
  * CI ROOT — snap_dir keys on tree/env (v2: not the working directory), so the kick is local: bin/vs runs it in the
  * foreground when it installs an engine pack (VS_E_SNAP_SYNC), and the pack's snap.wasm and objects make it compile nothing.
  * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
- * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
+ * the caches turned off (eval_line), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
 /* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
  * "A drip server that is always running? That's cheating"). The snapshot ran as a second process — posix_spawn of
  * out/vs-load, its output piped back — so every -e paid two process starts and the pipe copy. MEASURED before
@@ -1268,15 +887,15 @@ static char *snap_env(void) {
 }
 /* the snapshot's directory for this tree, working directory and environment; 0 when this line is not one it takes */
 static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
-  char slot[PATH_MAX + 128], home[PATH_MAX], hex[65];
+  char home[PATH_MAX], hex[65];
   int dd;
   long workers;
   const char *x = getenv("VS_E_SNAP"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  /* `-q` / `--quiet` after the form changes nothing (vs.main: "accepted; changes nothing") and eval_slot admits
+  /* `-q` / `--quiet` after the form changes nothing (vs.main: "accepted; changes nothing") and eval_line admits
    * nothing else before a `--`; program arguments (a `--`) are the compiled route's. MEASURED before (2026-12-01, the
    * macos-15 gate, Actions run 46799489589): `vs -e '(+ 1 2)' -q` was refused here for its fourth word and went to
    * the front's per-form compile — exit 66 on a machine with no C compiler. */
-  if ((x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
+  if ((x && !strcmp(x, "0")) || eval_line(argc, argv, &dd, &workers) < 0 || dd != argc) return 0;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
   char *env = snap_env();
   if (!env) return 0;
@@ -1373,7 +992,7 @@ static int snap_write_image(const char *src, const char *dst) {
   return n >= 0;
 }
 
-/* the snapshot run for this command line, printed as run_eval_file_bb prints (eval_exec's rule); -1 when not taken or
+/* the snapshot run for this command line, printed as run_eval_file_bb prints; -1 when not taken or
  * when its exit is not 0 (the compiled route's then, nothing of this run shown). POSIX prefers vs-load --image. */
 static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen) {
   unsetenv("VS_E_FORM");
@@ -1460,14 +1079,14 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
  * toolchain/eval-any.vs packed at <aot>/prebuilt/eval-any/eval-any.wasm, with its names and its native object
  * under prebuilt/<key>/<HOST>/. Same module snap_kick compiles; run with VS_E_FORM, no per-form e.vs / e.threads
  * compile and no attach-sourcemap. ~180 ms load/init, then the form. Exit 75 (a raise, no form) falls through to
- * the compiled route, as snap_run does. Standing run-e entries and a finished snap still win (called first). */
+ * the compiled route, as snap_run does. A finished snap still wins (called first). */
 static int eval_any_run(int argc, char **argv, const char *self_aot) {
-  char wasm[PATH_MAX + 200], slot[PATH_MAX + 128], aotbin[PATH_MAX + 16];
+  char wasm[PATH_MAX + 200], aotbin[PATH_MAX + 16];
   int dd;
   long workers;
   const char *x;
-  if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
-  if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_kick) */
+  if (!self_aot || !*self_aot || eval_line(argc, argv, &dd, &workers) < 0 || dd != argc) return -1;
+  if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
@@ -1756,167 +1375,6 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   unlink(lp);
   rmdir(lock);
   _exit(ok ? 0 : 1);
-}
-
-/* THE -e TIER-UP (John 7:40 PM ET 2026-12-06, his M5: a `defn-` fib over `bin/vs -e`, 2.05 s at fib 25 and 5.30 s at
- * fib 27 every run, 8.3 us a call, against bb's 38 ns; 7:51 PM ET: "probably interpreted, erroneously"). The snapshot
- * (snap_run, 6843e7dea4) and the packed eval-any (eval_any_run, e4876adf22) are the REPL's closure interpreter
- * (vs.repl.eval): they answer an unseen form in milliseconds, and once either stands the compiled route — the front's
- * per-form compile that keeps THE -e ENTRY (prog.threads.wasm, native) — is never reached for a form they answer, so
- * no entry is ever kept and a heavy form stays interpreted on every run. MEASURED (box, linux-x86_64, 9ccf823ab5,
- * load ~10): the interpreter 0.38 / 0.94 / 2.37 s at fib 20 / 22 / 24, ~15 us a call; the compiled entry 0.04-0.11 s
- * at fib 25 and 27, ~45 ns a call. A form the interpreter answered (exit 0) in VS_E_TIER_MS or more (default 200;
- * VS_E_TIER=0 off) has its entry built here in the background, once per commit: this launcher again, with the
- * interpreters off (VS_E_SNAP=0, VS_E_ANY=0), takes the compiled route, and the embedder's VS_MESH_PRECOMPILE_ONLY
- * builds the module's native object and exits without running the form (its effects happen once, in the answer
- * already given). The next run of the form is the entry's (eval_fast / eval_commit, before any interpreter).
- *   <cache home>/vs/run-e-tier/<the -e slot's key>/  log, commit (`<sha>` written when the build ends; not retried) */
-static double tier_now_ms(void) {
-  struct timespec t;
-  clock_gettime(CLOCK_MONOTONIC, &t);
-  return (double) t.tv_sec * 1e3 + (double) t.tv_nsec / 1e6;
-}
-/* NO SYSTEM COMPILE ON A USER'S MACHINE, ONE BUILD AT A TIME, A KILLED BUILD RETRIED (John 2026-12-07 7:53 AM ET: "It
- * needs to stop putting entire system compiles on to end users like that. That's a regression"; 7:59 AM ET: after he
- * killed two of these builds, fib stayed interpreted for good). MEASURED before (his M5, main 4c3a4ad633): fib 25 and
- * fib 27 each started a tier-up; the two ran at once (a lock per form only), each compiling the whole linked image —
- * the validation build of out.wasm (528 C files) and the mesh's e.threads.wasm (1012), shared 527/528 and 1011/1012
- * between the two forms, ~10 clang.wasm each — 8 min and on; killed (exit 143) each wrote `<sha> failed`, never
- * retried. Now:
- *   - the build runs only when this install's pack carries the system's objects (prebuilt/objects/<host>, vs-aot's pack
- *     lookup) and with VS_AOT_MAX_COMPILE (default 64): the form's own files compile, a system compile is refused
- *     before any compiler starts (VS_E_TIER=1 lifts the pack condition, not the cap; VS_AOT_MAX_COMPILE=0 lifts the cap);
- *   - one tier-up build on the machine at a time: <home>/vs/run-e-tier/.lock, flock'd by the builder for its whole
- *     run (released by the kernel when it dies, so a killed builder leaves no lock); a kick that finds it held starts
- *     nothing and writes nothing, so a later run kicks again;
- *   - at most VS_AOT_JOBS compiles at once (default a quarter of the CPUs, 1 to 4), nice 10;
- *   - `commit`: `<sha>` built; `<sha> refused` (the cap: not retried at this commit); `<sha> failed <n>`, retried until
- *     n is 3 — a build stopped by a signal (exit 128+, 143 SIGTERM, 137 SIGKILL) is not counted at all. */
-#define TIER_TRIES 3
-static int tier_host_dir(const char *self_aot, char *out, size_t n) {
-#if defined(__APPLE__)
-  const char *os = "darwin";
-#elif defined(__linux__)
-  const char *os = "linux";
-#else
-  const char *os = "unix";
-#endif
-#if defined(__x86_64__)
-  const char *ar = "x86_64";
-#elif defined(__aarch64__)
-  const char *ar = "aarch64";
-#else
-  const char *ar = "unknown";
-#endif
-  snprintf(out, n, "%s/prebuilt/objects/%s-%s", self_aot, os, ar);
-  struct stat st;
-  return stat(out, &st) == 0 && S_ISDIR(st.st_mode);
-}
-/* the build's state at this commit: 0 none or retry, 1 built / refused / out of tries (nothing to do) */
-static int tier_done(const char *f, const char *head) {
-  char c[160];
-  if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return 0;
-  const char *r = c + 40;
-  if (!*r || !strncmp(r, " refused", 8)) return 1;
-  if (!strncmp(r, " failed", 7)) { int k = atoi(r + 7); return (k < 1 ? 1 : k) >= TIER_TRIES; }
-  return 1;
-}
-static int tier_lock(const char *path, int wait) {
-  int fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
-  if (fd < 0) return -1;
-  if (flock(fd, LOCK_EX | (wait ? 0 : LOCK_NB)) != 0) { close(fd); return -1; }
-  return fd;
-}
-static void tier_kick(int argc, char **argv, const char *head, const char *self_aot, double ms) {
-  char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
-       objs[PATH_MAX + 64];
-  int dd;
-  long workers;
-  const char *x = getenv("VS_E_TIER"), *t = getenv("VS_E_TIER_MS");
-  double lim = t && *t ? atof(t) : 200.0;
-  if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot || ms < lim) return;
-  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) return;   /* no pack objects: no system compile */
-  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return;
-  const char *k = strrchr(slot, '/');
-  if (!k) return;
-  snprintf(dir, sizeof dir, "%.*s/run-e-tier%s", (int) (k - slot - 6), slot, k);   /* <home>/vs/run-e/<k> -> <home>/vs/run-e-tier/<k> */
-  snprintf(glock, sizeof glock, "%.*s/run-e-tier/.lock", (int) (k - slot - 6), slot);
-  snprintf(f, sizeof f, "%s/commit", dir);
-  if (tier_done(f, head)) return;   /* built, refused, or out of tries at this commit */
-  if (!tree_clean_now()) return;   /* the compiled route keeps a certified entry only for a clean tree */
-  snprintf(self, sizeof self, "%s/out/vs", self_aot);
-  if (!exists(self)) return;
-  mkdirs(dir);
-  { int probe = tier_lock(glock, 0); if (probe < 0) return; close(probe); }   /* a build is running: nothing now, a later run kicks */
-  fflush(stdout);
-  fflush(stderr);
-  pid_t pid = fork();
-  if (pid < 0) return;
-  if (pid > 0) {
-    int st;
-    while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
-    fprintf(stderr, "vs: -e: this form ran interpreted (%.0f ms); compiling it in the background (log: %s/log) — its next run is native\n", ms, dir);
-    return;
-  }
-  setsid();
-  pid_t g = fork();
-  if (g != 0) _exit(g < 0 ? 1 : 0);
-  int lk = tier_lock(glock, 0);
-  if (lk < 0) _exit(0);   /* another builder took it between the probe and here */
-  fcntl(lk, F_SETFD, 0);   /* held across the build's children too: a builder killed alone leaves them holding it until they end */
-  if (tier_done(f, head)) _exit(0);
-  if (nice(10) < 0) {}
-  snprintf(f, sizeof f, "%s/log", dir);
-  int log = open(f, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
-  if (log < 0 || nul < 0) _exit(1);
-  dup2(nul, 0);
-  dup2(log, 1);
-  dup2(log, 2);
-  for (int i = 3; i < 1024; i++) if (i != log && i != lk) close(i);
-  dprintf(log, "vs -e tier-up for %s, tree %s, cwd %s, interpreted %.0f ms, pid %ld\n", head, ROOT, CWD, ms, (long) getpid());
-  setenv("VS_E_SNAP", "0", 1);
-  setenv("VS_E_ANY", "0", 1);
-  setenv("VS_E_TIER", "0", 1);
-  setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
-  if (!getenv("VS_AOT_MAX_COMPILE")) setenv("VS_AOT_MAX_COMPILE", "64", 1);
-  if (!getenv("VS_AOT_JOBS")) {
-    long n = sysconf(_SC_NPROCESSORS_ONLN) / 4;
-    char j[16];
-    snprintf(j, sizeof j, "%ld", n < 1 ? 1 : n > 4 ? 4 : n);
-    setenv("VS_AOT_JOBS", j, 1);
-  }
-  dprintf(log, "VS_AOT_MAX_COMPILE=%s VS_AOT_JOBS=%s pack objects %s\n", getenv("VS_AOT_MAX_COMPILE"), getenv("VS_AOT_JOBS"),
-          objs);
-  unsetenv("VS_E_FORM");
-  unsetenv("VS_FRONT");
-  pid_t b;
-  int st = -1;
-  double t0 = tier_now_ms();
-  if (posix_spawn(&b, self, 0, 0, argv, environ) == 0) { while (waitpid(b, &st, 0) < 0 && errno == EINTR) {} }
-  int rc = st >= 0 && WIFEXITED(st) ? WEXITSTATUS(st) : st >= 0 && WIFSIGNALED(st) ? 128 + WTERMSIG(st) : -1;
-  dprintf(log, "compiled route exit %d in %.0f ms\n", rc, tier_now_ms() - t0);
-  /* how it ended: the log says whether vs-aot refused the cap, or a step was stopped by a signal */
-  int refused = 0, killed = rc >= 128;
-  { char *txt = slurp(f, 0);
-    if (txt) {
-      refused = strstr(txt, "VS_AOT_MAX_COMPILE:") != 0 || strstr(txt, "build exited 69") != 0;   /* the front reports the cap as its exit only */
-      if (strstr(txt, "build exited 143") || strstr(txt, "build exited 137") || strstr(txt, "stopped by signal")) killed = 1;
-      free(txt);
-    } }
-  snprintf(f, sizeof f, "%s/commit", dir);
-  if (rc == 0) snprintf(c, sizeof c, "%s\n", head);
-  else if (refused) snprintf(c, sizeof c, "%s refused\n", head);
-  else if (killed) { dprintf(log, "stopped by a signal: not counted; the next slow run builds it again\n"); c[0] = 0; }
-  else {
-    char old[160];
-    int n = 0;
-    if (read_line(f, old, sizeof old) && !strncmp(old, head, 40) && !strncmp(old + 40, " failed", 7)) n = atoi(old + 47);
-    snprintf(c, sizeof c, "%s failed %d\n", head, (n < 1 ? 0 : n) + 1);
-  }
-  if (c[0]) put_file(f, c);
-  else unlink(f);
-  close(lk);
-  _exit(rc == 0 ? 0 : 1);
 }
 
 /* THE REPL SNAPSHOT (John 2026-12-02: "Starting the repl is still super slow"; sub-1 ms start from the raw C launcher,
@@ -2373,7 +1831,6 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
 
 int main(int argc, char **argv) {
 #ifdef _WIN32
-  win_mark(0);
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
 #endif
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
@@ -2428,9 +1885,6 @@ int main(int argc, char **argv) {
       if (!getenv("VS_UPGRADE")) prepare_once(outd);
     }
   }
-#ifdef _WIN32
-  win_mark(1);
-#endif
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
   if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
@@ -2448,41 +1902,12 @@ int main(int argc, char **argv) {
   if (!git_head(ROOT, head)) head[0] = 0;
   char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
 #ifndef _WIN32
-  /* a standing -e entry, this commit's snap, or the packed eval-any: all before any front work, so a fresh
-   * clone's first -e does not compile attach-sourcemap or the form's e / e.threads (MEASURED 114 s before) */
+  /* this commit's snap or the packed eval-any: both before any front work, so a fresh clone's first -e compiles
+   * nothing (MEASURED 114 s before). A form neither answers (-- args, a raise, the caches off) is the front's. */
   {
     int erc;
-    char seed0[PATH_MAX + 32];
-    snprintf(seed0, sizeof seed0, "%s/src/vs/main/front.wasm", ROOT);
-    if (exists(seed0) && (erc = eval_fast(seed0, argc, argv, head, 0)) >= 0) {
-      if (*head) snap_kick(argc, argv, head, self_aot);
-      return erc;
-    }
-    /* THE -e TIER-UP's entry (and any entry the cached front kept): its env names the tree's cached front
-     * (<cache>/front/<tree>/front.wasm), not the seed, so the seed's test above misses it — and the interpreters below
-     * answered first, so a form compiled for this commit still ran interpreted (MEASURED 2026-12-06, the box: the
-     * tier-up's certified entry stood and fib 24 ran 2.4 s interpreted, every run). This commit's entry, certified,
-     * is run here, before any interpreter — eval_fast's law: this commit's entry by a stat a file; an earlier commit's
-     * adopted only when its sources hash the same and the tree is clean (so a pull keeps a compiled form compiled). */
-    if (!front || !*front) {
-      char cf[PATH_MAX * 2 + 64], rr[PATH_MAX];
-      cache_root(cache, sizeof cache);
-      if (*head && realpath(ROOT, rr)) {
-        for (char *c = rr; *c; c++) if (*c == '/') *c = '%';
-        snprintf(cf, sizeof cf, "%s/front/%s/front.wasm", cache, rr);
-        if (exists(cf) && (erc = eval_fast(cf, argc, argv, head, 1)) >= 0) {
-          snap_kick(argc, argv, head, self_aot);
-          return erc;
-        }
-      }
-    }
-    double te = tier_now_ms();
-    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) {
-      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
-      return erc;
-    }
+    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) return erc;
     if ((erc = eval_any_run(argc, argv, self_aot)) >= 0) {
-      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
     }
@@ -2509,24 +1934,12 @@ int main(int argc, char **argv) {
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
     /* THE TREE'S COMMIT STAMP: <front dir>/commit is `<sha>` when the front was current at that commit on a clean tree,
      * `<sha> dirty` when the tree had an uncommitted change then. HEAD equal to a clean stamp: the front is current by
-     * construction and its sources are not hashed (the 28-file hash every launch paid); THE -e ENTRY certified for
-     * this commit runs here, before any front work. HEAD moved (or a dirty stamp): the front's own refresh below —
+     * construction and its sources are not hashed (the 28-file hash every launch paid); nothing is
+     * hashed before the front runs. HEAD moved (or a dirty stamp): the front's own refresh below —
      * the cached, old front builds the new one — then the stamp is written for this commit. */
     snprintf(stamp, sizeof stamp, "%s/commit", dir);
     int stamped = *head && read_line(stamp, sv, sizeof sv) && !strncmp(sv, head, 40);   /* this commit's, clean or not */
-    if (stamped && !strcmp(sv, head) && exists(cur)) {
-      int rc = eval_commit(cur, argc, argv, head);
-#ifndef _WIN32
-      if (rc >= 0) { snap_kick(argc, argv, head, self_aot); return rc; }   /* a kept form: the snapshot still built for the next */
-#else
-      if (rc >= 0) return rc;
-#endif
-#ifndef _WIN32
-      { double te = tier_now_ms();   /* THE -e SNAPSHOT: an unseen form, this commit's image; a heavy one tiers up */
-        if ((rc = snap_run(argc, argv, head, self_aot)) >= 0) { if (rc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te); return rc; } }
-#endif
-      clean = 1;
-    }
+    if (stamped && !strcmp(sv, head) && exists(cur)) clean = 1;
     mkdirs(dir);
     /* UPGRADES ARE EXPLICIT (John, 2026-12-04: "It should not go into full compile mode unless I ask for a
      * full compile… make upgrades explicit"): a cached front whose sources no longer match a CLEAN tree is
@@ -2606,16 +2019,9 @@ int main(int argc, char **argv) {
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
-#ifdef _WIN32
-  win_mark(2);
-#else
+#ifndef _WIN32
   repl_fast(front, argc, head, self_aot);   /* THE REPL ENTRY: `vs` alone, its entry standing, is the REPL's host from here */
 #endif
-  { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
-#ifndef _WIN32
-    if (rc >= 0 && clean) snap_kick(argc, argv, head, self_aot);
-#endif
-    if (rc >= 0) return rc; }
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
@@ -2639,30 +2045,24 @@ int main(int argc, char **argv) {
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
 #endif
   av[n] = 0;
+#ifndef _WIN32
   {
-    /* a miss of THE -e ENTRY on a clean tree: the front runs as a child, and the entry it kept is certified for this
-     * commit after it (exec would leave nobody to do it, and the next launch would pay the stats) */
-    char ed[PATH_MAX + 128];
+    /* the front's own -e on a clean tree: run as a child, then this commit's snapshot built in the background for the
+     * next form (after the front's own work: a first launch builds the front's object first) */
     int edd;
     long ew;
-#ifdef _WIN32
-    if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: the front's own -e (head %d clean %d): %s\n", *head != 0, clean, *head && clean ? "a child, certified after" : "exec");
-#endif
-    if (*head && clean && eval_slot(argc, argv, ed, sizeof ed, &edd, &ew) == 0) {
+    if (*head && clean && eval_line(argc, argv, &edd, &ew) == 0) {
       pid_t pid;
       int r = posix_spawn(&pid, AOT, 0, 0, av, environ);
       if (r != 0) die(74, AOT, strerror(r));
       int st;
       while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
       int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
-      eval_certify_after(front, argc, argv, head);
-#ifndef _WIN32
-      snap_kick(argc, argv, head, self_aot);   /* this commit's snapshot, built in the background for the next form (after
-                                                 * the front's own work: a first launch builds the front's object first) */
-#endif
+      snap_kick(argc, argv, head, self_aot);
       return rc;
     }
   }
+#endif
   execv(AOT, av);
   die(74, AOT, strerror(errno));
   return 74;

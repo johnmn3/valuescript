@@ -40,7 +40,7 @@ changing the compiler or the kernel.
   `src/engine/aot/out/vs` (`src/engine/aot/vs.c`), the native launcher over the front program `src/vs/main`. `bin/vs`
   is a stub (John 2026-12-08): it runs that launcher, or on a clone with none fetches this host's pinned engine pack
   once (`toolchain/engine-prebuilt/pin.h`, no compile). Everything else a launch does — `vs upgrade`, a stale engine's
-  replacement, the run cache's hand-off, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
+  replacement, the pin and release notices — is `vs.c`'s, and `vs release` / `vs hydrate` are
   the front's (`src/vs/main/run.vs`); never grow `bin/vs` again. Its one added line (John 2026-12-08, "Yes", after his
   Mac exited 78 on a pull): when `pin.h` is newer than `out/pin.unpacked`, the stub runs `fetch.sh check`, since an
   engine installed before THE PREPARE cannot replace itself and only the stub runs before it. `VS_ENGINE=wasmtime` runs the wasmtime leg (`wasmtime …
