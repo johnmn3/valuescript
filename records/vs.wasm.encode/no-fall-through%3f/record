@@ -1,10 +1,10 @@
 vs-record 1
 name vs.wasm.encode/no-fall-through?
 source src/vs/wasm/encode.vs
-span sha256:16ebc9cf79d27767dfaf5a53efa085087faa03ee8c05cd4c8062e638cde4a88c 555
-module fn fn.wasm sha256:5adbb1abba1100203be1f7f071c63affda0f7c0035e471cfb55cec5efa81c37d 2651 kind=1
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formNth"
+span sha256:9e101547f03002b659cda8d9f7af517e7783558633cf2159f7683834c610769d 579
+module fn fn.wasm sha256:2fd7c34b545089e2047d92dd9aa06a9fbac5b54c5318cbbdc632c9efb4fa9f5e 2787 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "\x01wasm\x00br"
 leaf fn 3 "values-equal"
 leaf fn 4 "\x01wasm\x00br-if"
@@ -22,10 +22,9 @@ leaf fn 15 "\x01wasm\x00f32-store"
 leaf fn 16 "\x01wasm\x00f64-store"
 leaf fn 17 "\x01wasm\x00i32-store8"
 leaf fn 18 "\x01wasm\x00i32-store16"
-leaf fn 19 "\x01wasm\x00atomic-store"
-leaf fn 20 "\x01wasm\x00v128-store"
-leaf fn 21 "\x01wasm\x00global-set"
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-nth
+leaf fn 19 "\x01wasm\x00i64-store32"
+leaf fn 20 "\x01wasm\x00atomic-store"
+leaf fn 21 "\x01wasm\x00v128-store"
+leaf fn 22 "\x01wasm\x00global-set"
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

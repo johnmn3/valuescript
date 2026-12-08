@@ -1,14 +1,15 @@
 vs-record 1
 name vs.wasm.encode/store-opcode
 source src/vs/wasm/encode.vs
-span sha256:f01058c8b5421b88de083d327a06f016f05d94fc79d43d6846018e54682c6a7c 330
-module fn fn.wasm sha256:d74e2853163393745b2a6c8b3d229a9eb3a7802a6568ee39c0103d4c183821d3 1036 kind=1
+span sha256:7150e1b87100466b47273c7e6b1540c167585b01fe1bc62d872830b708b2da93 359
+module fn fn.wasm sha256:4df6e3dfcfbc45c730213e1a7e7c8ea0a75f37387dc0b620d3044ee2b4628986 1153 kind=1
 leaf fn 0 "\x01wasm\x00i32-store"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00f64-store"
 leaf fn 3 "\x01wasm\x00i32-store8"
 leaf fn 4 "\x01wasm\x00i32-store16"
 leaf fn 5 "\x01wasm\x00i64-store"
-leaf fn 6 "\x01wasm\x00f32-store"
+leaf fn 6 "\x01wasm\x00i64-store32"
+leaf fn 7 "\x01wasm\x00f32-store"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

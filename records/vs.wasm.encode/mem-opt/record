@@ -1,28 +1,29 @@
 vs-record 1
 name vs.wasm.encode/mem-opt
 source src/vs/wasm/encode.vs
-span sha256:7ad2673e1496dcc54f48ce8741f6d2a0e59f3c6b3cc31570de9d70b11f9fd719 522
-module fn fn.wasm sha256:600dd18dfe595c2652eaa7f1b41043e933dfc6196008767102f36be58639d76d 1488 kind=1
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.form-runtime/formNth"
+span sha256:87d09ce7c98d846fba933153212ebf6abc6a9511289fb7f48b00ff372759b4c0 936
+module fn fn.wasm sha256:c2ec658e0f66948696865121b7a85fe36bcf6f9208dd2b79176cf70afcdf3690 1827 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "\x02:offset"
 leaf fn 4 "\x02:align"
-leaf fn 5 "memory op option "
-leaf fn 6 "str"
-leaf fn 7 "vs.wasm.backend/gap-mode"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.wasm.backend/gap-why?"
-leaf fn 11 "UNI-GAP vs.wasm.encode:"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:encode"
-leaf fn 15 "vs.wasm.encode: "
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
+leaf fn 5 "\x02:memory"
+leaf fn 6 "vs.compiler-utils/form-nth-or"
+leaf fn 7 "symbol?"
+leaf fn 8 "memory op option "
+leaf fn 9 "str"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-GAP vs.wasm.encode:"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:encode"
+leaf fn 18 "vs.wasm.encode: "
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
 inline vs.wasm.encode/refuse!
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

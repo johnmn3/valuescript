@@ -27,6 +27,7 @@ vs.jit.wasm-builder/f64-const
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
+vs.macros/or-core
 vs.macros/when-core
 vs.wasm.encode/b!
 vs.wasm.encode/binop!

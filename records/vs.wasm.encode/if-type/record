@@ -1,17 +1,17 @@
 vs-record 1
 name vs.wasm.encode/if-type
 source src/vs/wasm/encode.vs
-span sha256:50ae456f93b6262b2982ec3176d96cd6b44032e2d5fc0dae588d6875945b4c04 801
-module fn fn.wasm sha256:59e9f346ce1af27b504df907ec5b19278297359d0ff64b76c72d302a8b80d2cd 6590 kind=1
-leaf fn 0 "vs.form-runtime/formNth"
-leaf fn 1 "symbol?"
-leaf fn 2 "vs.form-runtime/isList"
-leaf fn 3 "vector?"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "map?"
-leaf fn 6 "vs.wasm.encode/ftype"
-leaf fn 7 "vs.wasm.encode/no-fall-through?"
-leaf fn 8 "values-equal"
+span sha256:a2d4305ea8f0509ab34bdb493f307e5447dbc283cb7b46ff4c6a2c24826c7c7c 1071
+module fn fn.wasm sha256:d127c9e9aba17dc08e8bc2e9f3f78b95c07b297a4e0160f5d291d5d61d0bfd5b 5979 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "symbol?"
+leaf fn 4 "vs.compiler-utils/dsl-form?"
+leaf fn 5 "vs.compiler-utils/vec-form?"
+leaf fn 6 "map?"
+leaf fn 7 "vs.wasm.encode/ftype"
+leaf fn 8 "vs.wasm.encode/no-fall-through?"
 leaf fn 9 "vs.wasm.backend/gap-mode"
 leaf fn 10 "lookup-value"
 leaf fn 11 "deref"
@@ -25,9 +25,8 @@ leaf fn 18 "vs.wasm.encode: "
 leaf fn 19 "str"
 leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "throw-error"
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
