@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-mm-reader-kw
+source src/vs/macros.vs
+span sha256:b73cc8e6e7a465108a1aef1208108d08deb9cc0747e32eb283767dd23cc7cc28 1165
+module fn fn.wasm sha256:6e265624867289a134e5e23b7d88ceb66a9df83dcea5e4f1f99c72a0210efb34 4560 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "fn"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "&"
+inline vs.macros/-val-eq
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
