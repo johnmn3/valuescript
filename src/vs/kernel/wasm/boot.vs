@@ -8163,7 +8163,8 @@
          ;; corpus, register-class!'s swap fn bound `assoc` through DIRECT/dispatch-3 to the compiler's -c2-assoc3, whose
          ;; JS-object arm is the unarmed host.construct-0. Only in a link that is not `program` (stg +4064): a program link
          ;; (the windowed compile's, the front's among them) reads vs.interop as pair 26c3e6f2797c3901 did, the dev image's
-         ;; :redef link alone takes the exception (a program link's reading of it is unmeasured)
+         ;; :redef link alone takes the exception (MEASURED, 2026-12-08: applied in program links too, pair 3fee68f4's installed
+         ;; front tripped RUN-TRIP form 9133 ArityException)
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>=u l 11) (wasm/zero? (wasm/i32-load stg :offset 4064)))
                       (wasm/bit-and (wasm/= (wasm/i64-load p :align 1) (wasm/i64-const "0x7265746e692e7376"))   ;; "vs.inter"
                         (wasm/bit-and (wasm/= (wasm/i32-load16-u p :offset 8 :align 1) 28783)   ;; "op"
@@ -16216,8 +16217,8 @@
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! incb (wasm/i32-load ss :offset 1464))
          (wasm/set! scn (wasm/i32-load ss :offset 1472))
-         (wasm/memory-fill incb 0 2048)
-         (wasm/memory-fill scn 0 2048)
+         (wasm/memory-fill incb 0 4096)   ;; a bit a record: the records table's 32,766 (rec_add), as made below
+         (wasm/memory-fill scn 0 4096)
          (wasm/set! i r0)
          (wasm/block od
            (wasm/loop ol
@@ -16658,18 +16659,20 @@
          ;; ss+1512, written either way (rule 12)
          (wasm/i32-store ss library :offset 1512)
          ;; `exec`: the lazy install's state, made once — the installed definitions (a bit a record), their slots and arities
-         ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc)
+         ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc) — each
+         ;; indexed by a record of the records table, so sized for its 32,766 (rec_add: die 123 past it); before 2026-12-08
+         ;; they held 16,384, and a session past that many records wrote beyond them
          (wasm/when exec
            (wasm/i32-store stg 1 :offset 4172)   ;; the session's `exec` word: $rec_add names a fn definition's record (producer 8)
-           (wasm/i32-store ss (alloc_or_die 2048) :offset 1456)
-           (wasm/memory-fill (wasm/i32-load ss :offset 1456) 0 2048)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1456)
+           (wasm/memory-fill (wasm/i32-load ss :offset 1456) 0 4096)
            (wasm/set! pg (kernel/alloc_coalesc_page 0))
            (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 65536))
+           (wasm/set! r (kernel/coalesc_alloc_in_page pg 131072))
            (wasm/when (wasm/< r 0) (die 70))
            (wasm/i32-store ss r :offset 1460)
-           (wasm/i32-store ss (alloc_or_die 2048) :offset 1464)
-           (wasm/i32-store ss (alloc_or_die 2048) :offset 1472)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1464)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1472)
            (wasm/i32-store ss stg :offset 1468)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
@@ -17042,6 +17045,10 @@
          (wasm/i32-store stg 0 :offset 4020)
          (wasm/i32-store stg 0 :offset 4024)
          (wasm/i32-store stg 0 :offset 4028)
+         ;; THE CLOSURE TABLE ($clo_add makes it at the first row; $clo_root, $clo_seen read it first). MEASURED before
+         ;; (K6 dev image e5d4df83, 2026-12-08): unwritten here, a `session lazy macros` request read the stale word as the table
+         ;; and faulted at 0x726f632e (".cor") in clo_root, every session on the cohost-in image (16,391 records)
+         (wasm/i32-store stg 0 :offset 4032)
          (wasm/i32-store stg 0 :offset 4036)   ;; `pair`
          (wasm/i32-store stg 0 :offset 4040)   ;; `pairlink` (set by $pairlink before $link)
          (wasm/i32-store stg 0 :offset 4060)
