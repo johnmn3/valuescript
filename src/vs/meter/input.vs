@@ -297,6 +297,23 @@
 
 (defn- child-at [s h] (u32 s (+ h INNER-OFF)))
 
+(defn- banded
+  "the raw block s read at slab offset off, its slots from s0 on, CPS apart, with each slot band the slab holds as 32
+   zero bytes filled from the kernel's image of off (rt-block-image: [s from OWN to s0][each slot's 32-byte image]) —
+   a slot written deferred (P5, seal at the crossing: eve.vs _ser_deferred) keeps a zero band in the slab, and the image
+   carries the band an eager writer would have written, so the opening's blocks re-hash as the seal did"
+  [s off s0]
+  (let [image (vs.core/rt-block-image off)]
+    (if (nil? image)
+      s
+      (let [image (bytes/bin image) il (bytes/len image)]
+        (reduce (fn [s k]
+                  (let [h (+ s0 (* CPS k)) ib (+ (- s0 OWN) (* IMG k))]
+                    (if (and (bytes/zero-at? s (+ h SHA-OFF) IMG) (<= (+ ib IMG) il))
+                      (bytes/join [(slice s 0 (+ h SHA-OFF)) (slice image ib (+ ib IMG)) (slice s (+ h SHA-OFF IMG) (bytes/len s))])
+                      s)))
+                s (range (quot (- (bytes/len s) s0) CPS)))))))
+
 (defn opening
   "what a host hands a verifier for argument i of args (a map, a set or a vector): {:commitment (input-commitment args)
    :index i :blocks [the argument vector's raw blocks, its root first, down to the leaf holding argument i] :root-block
@@ -305,7 +322,7 @@
   (let [c (input-commitment args)
         v (arg-vector args)
         root-off (vs.core/rt-addr v)
-        root (rd root-off VEC-ROOT-SIZE)
+        root (banded (rd root-off VEC-ROOT-SIZE) root-off VEC-TAIL)
         path (leaf-path root i)
         tail-len (u32 root 265)
         ;; the blocks below the root along the path, each read at its sealed size (a leaf: its occupied slots)
@@ -320,7 +337,7 @@
                                    :else (loop [j 32]
                                            (if (and (> j 0) (zero? (bytes/at (rd (+ child NODE-SLOTS (* CPS (dec j)) VERSION-OFF) 1) 0)))
                                              (recur (dec j)) j)))]
-                     (recur (rest ps) (conj acc (rd child (+ NODE-SLOTS (* CPS occ)))) (inc depth)))))
+                     (recur (rest ps) (conj acc (banded (rd child (+ NODE-SLOTS (* CPS occ))) child NODE-SLOTS)) (inc depth)))))
         arg-off (child-at (peek blocks) (peek path))
         tag (bytes/at (rd arg-off (inc OWN)) OWN)
         raw (cond (= tag T-MAP) (rd arg-off MAP-ROOT-SIZE)
