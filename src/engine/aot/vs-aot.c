@@ -349,12 +349,14 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
  * by the OOM killer twice (walk 7, Batch C, 2026-11-30 17:33 and 18:02 ET). Its -Xmx is VS_AOT_EMIT_HEAP_MB when set;
  * else half of MemAvailable, at least EMIT_HEAP_FLOOR_MB and at most EMIT_HEAP_CEIL_MB. The floor is what the largest
  * module emitted here needs, with margin (the Batch C kernel, 19,442,328 B, measured 18:10 ET: -Xmx1024m ran out of heap, 1280m passed at 1,499 MB peak RSS, 2048m at 2,011 MB; the JVM's default, G1 with a quarter of the RAM, peaked at 2,867 MB): below it the emit cannot finish, so a smaller heap would only
- * trade the OOM killer for an OutOfMemoryError. The serial collector keeps the RSS close to the heap. A heap that runs
+ * trade the OOM killer for an OutOfMemoryError. The parallel collector, under the same -Xmx: on the 20,559,435 B kernel at
+ * the 2048 MB floor it emitted the same 12 files byte for byte in 12.9 s at 2,217 MB peak RSS, where the serial one took
+ * 16.2 s at 2,172 MB (2026-12-08, 4 cores) — the parse is allocation-bound and its pauses were the difference. A heap that runs
  * out ends the JVM at once (ExitOnOutOfMemoryError: no hang), vs-aot says so and how to raise it, and the build is
  * not kept as <key>.failed (the heap, not the module, was short). Test: test/emit-heap.c. */
 #define EMIT_HEAP_FLOOR_MB 2048
 #define EMIT_HEAP_CEIL_MB 4096
-#define EMIT_JVM_FLAGS "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError"
+#define EMIT_JVM_FLAGS "-XX:+UseParallelGC", "-XX:+ExitOnOutOfMemoryError"
 static const char *meminfo_path = "/proc/meminfo";
 static long mem_available_mb(void) { /* MemAvailable in MB, or -1 */
   char line[256];

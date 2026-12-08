@@ -17,15 +17,14 @@
  * after every instance exists, then _start; a worker calls vs_worker_loop(tcb, w). When main returns (or exits through
  * proc_exit) the host calls vs_mesh_shutdown (or sets the TCB's flag word), waits for the workers up to a short grace
  * and exits with main's code. Exit codes as mesh.c: main's, 134 a trap, 1 a host error or a worker failure; a trap is
- * named as this embedder's rows name it (wasm trap: <cause>; no wasm backtrace: a native frame is not a wasm one).
+ * named as this embedder's rows name it (wasm trap: <cause>), then its frames as a wasm backtrace (THE TRAP'S FRAMES).
  *
  * Carried from mesh.c unchanged in meaning: THE EVE-MMAP DOORBELL (on unless VS_MESH_MMAP=0: the memory grown to its
  * maximum, the version word, VS_EVE_DOORBELL; ops 10 MAP-RANGE, 4 UNMAP, 12/11 THE FOLD STORE's GET/PUT), THE BOOT
  * SNAPSHOT (a module exporting vs_boot/vs_run/vs_restore: VS_MESH_SNAP), VS_MESH_PRECOMPILE_ONLY, VS_MESH_STATS,
  * VS_MESH_THP. The store of both is VS_MESH_CWASM_DIR, else ~/.cache/vs-hosts/vs-embed-native-mesh (its own: a
  * snapshot is this engine's memory image), keyed by the module's sha256 (memoised by the file's dev, inode, size and
- * mtime, mesh.c's rule). Not carried: `--cache-entry` (THE MESH RUN CACHE's hit test, which execs the bash leg on a
- * miss) is refused, named; VS_MESH_PROFILER (perf maps of wasmtime's JIT) has no meaning for a native object.
+ * mtime, mesh.c's rule). Not carried: VS_MESH_PROFILER (perf maps of wasmtime's JIT) has no meaning for a native object.
  */
 #define MESH_GRACE_NS 2000000000LL
 #define MESH_MAXW 64
@@ -650,6 +649,74 @@ static int mcall(thr_t *th, vs_inst *I, const char *name, const int32_t *args, i
   *code = th->host.t.exit_code;
   return 2;
 }
+/* THE TRAP'S FRAMES (2026-12-08; before, "no wasm backtrace: a native frame is not a wasm one", so `vs run` showed no
+ * source line for a trap). The native frames vs_trap or the fault handler took (ehost bt) are mapped to Wasm functions
+ * as vs-load's trap report maps them (vs-term.h t_frames: the nearest defined function's entry at or below each return
+ * address inside the module's object), and printed as wasmtime prints a backtrace — `<k>: 0x<module offset> - <wasm
+ * function N>` — so the front's trap-frames (toolchain/detranspile.vs --trace) reads them through the module's map.
+ * The offset is the function's first instruction (after its locals) in the module's code section: a native frame
+ * carries no Wasm offset, so a frame names its function's first source line, not the trapping expression's. A function
+ * the C compiler inlined into its caller has no frame of its own. */
+static const char *m_path;
+#ifndef _WIN32
+static uint32_t mleb(const uint8_t *b, size_t n, size_t *p) {
+  uint32_t v = 0;
+  for (int s = 0; *p < n && s < 35; s += 7) {
+    uint8_t c = b[(*p)++];
+    v |= (uint32_t) (c & 0x7f) << s;
+    if (!(c & 0x80)) break;
+  }
+  return v;
+}
+static void mtrap_frames(thr_t *th) {
+  const vsmod_desc *d = mmod ? mmod->d : 0;
+  Dl_info mi;
+  if (!th || th->host.nbt <= 0 || !m_path || !d || d->nfuncs <= d->nfuncs_imported || !dladdr(d->funcs[0], &mi)) return;
+  uint32_t nd = d->nfuncs - d->nfuncs_imported;
+  size_t n = 0, p = 8;
+  uint8_t *b = read_file(m_path, &n);
+  size_t *at = b ? calloc(nd, sizeof *at) : 0;
+  if (!at) { free(b); return; }
+  while (p < n) {   /* the code section: each defined function's body, its local declarations skipped */
+    uint8_t id = b[p++];
+    size_t len = mleb(b, n, &p), end = p + len;
+    if (end > n) break;
+    if (id == 10) {
+      uint32_t cnt = mleb(b, n, &p);
+      for (uint32_t i = 0; i < cnt && p < end; i++) {
+        size_t sz = mleb(b, n, &p), fe = p + sz, q = p;
+        uint32_t nl = mleb(b, n, &q);
+        for (uint32_t j = 0; j < nl && q < fe; j++) { mleb(b, n, &q); q++; }
+        if (i < nd) at[i] = q;
+        p = fe;
+      }
+      break;
+    }
+    p = end;
+  }
+  char out[64 * 80];
+  int o = snprintf(out, sizeof out, "wasm backtrace:\n"), k = 0;
+  for (int i = 0; i < th->host.nbt && o < (int) sizeof out - 80; i++) {
+    Dl_info fi;
+    uintptr_t pc = (uintptr_t) th->host.bt[i] - 1;
+    if (!dladdr((void *) pc, &fi) || fi.dli_fbase != mi.dli_fbase) continue;
+    long best = -1;
+    uintptr_t s0 = 0;
+    for (uint32_t f = 0; f < nd; f++) {
+      uintptr_t s = (uintptr_t) d->funcs[f];
+      if (s <= pc && (best < 0 || s > s0)) { best = f; s0 = s; }
+    }
+    if (best < 0) continue;
+    o += snprintf(out + o, sizeof out - (size_t) o, "    %d: 0x%lx - <wasm function %ld>\n", k++, (unsigned long) at[best],
+                  (long) d->nfuncs_imported + best);
+  }
+  if (k) fputs(out, stderr);
+  free(at);
+  free(b);
+}
+#else
+static void mtrap_frames(thr_t *th) { (void) th; }
+#endif
 static int mexported(const char *name) {
   const vsmod_export *ex = export_find(mmod, name);
   return ex && ex->kind == VSMOD_FUNC;
@@ -715,7 +782,7 @@ static void *mworker(void *arg) {
   int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;
   int k = mcall(th, I, "vs_worker_loop", args, 2, &st, &why, &code);
   char m[96];
-  if (k == 1) { snprintf(m, sizeof m, "worker %d trapped", wid); mdie(134, m, why); }
+  if (k == 1) { mtrap_frames(th); snprintf(m, sizeof m, "worker %d trapped", wid); mdie(134, m, why); }
   if (k == 2) { snprintf(m, sizeof m, "worker %d called proc_exit(%d)", wid, code); mdie(code ? code : 1, m, NULL); }
   if (k == 3) { snprintf(m, sizeof m, "worker %d failed", wid); mdie(1, m, why); }
   if (st) {
@@ -770,7 +837,7 @@ static void *mrun_main(void *arg) {
   fflush(stdout);
   if (k == 0) m_main_rc = 0;
   else if (k == 2) m_main_rc = code;
-  else if (k == 1) { fprintf(stderr, "vs-mesh: crash: main trapped: %s\n", why ? why : "wasm trap"); m_main_rc = 134; }
+  else if (k == 1) { fprintf(stderr, "vs-mesh: crash: main trapped: %s\n", why ? why : "wasm trap"); mtrap_frames(th); m_main_rc = 134; }
   else { fprintf(stderr, "vs-mesh: crash: main failed: %s\n", why ? why : "error"); m_main_rc = 1; }
   free(why);
   m_t_main_end = now_ns();
@@ -836,11 +903,8 @@ static int mesh_main(int argc, char **argv) {
   m_t_start = now_ns();
   QUIET_TRAPS = 1;
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) musage();
-  if (!strcmp(argv[1], "--cache-entry")) {
-    fprintf(stderr, "vs-mesh: --cache-entry (THE MESH RUN CACHE's hit test, which execs the bash leg on a miss) is vs-embed's; the native embedder runs the module it is given\n");
-    return 2;
-  }
   const char *path = argv[1];
+  m_path = path;
   const char **pav = malloc(sizeof(char *) * (size_t) (argc + 1));
   int pac = 0;
   pav[pac++] = "program";

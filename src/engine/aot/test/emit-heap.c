@@ -139,8 +139,8 @@ int main(int argc, char **argv) {
       snprintf(p, sizeof p, "%s.oom.log", keydir);
       check(access(p, F_OK) == 0 && log_has(p, "OutOfMemoryError"), "<key>.oom.log keeps the emitter's log");
       snprintf(p, sizeof p, "%s/java-argv", T);
-      check(log_has(p, "-Xmx2222m\n") && log_has(p, "-XX:+UseSerialGC\n") && log_has(p, "-XX:+ExitOnOutOfMemoryError\n"),
-            "ModC was given -Xmx (the override, 2222m), the serial collector and ExitOnOutOfMemoryError");
+      check(log_has(p, "-Xmx2222m\n") && log_has(p, "-XX:+UseParallelGC\n") && log_has(p, "-XX:+ExitOnOutOfMemoryError\n"),
+            "ModC was given -Xmx (the override, 2222m), the parallel collector and ExitOnOutOfMemoryError");
     }
   }
   rm_rf(T);

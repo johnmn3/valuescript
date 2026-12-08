@@ -85,6 +85,8 @@ typedef struct {
   char trap[600];
   int trapped;
   volatile int armed;          /* the thread is inside guest code under a live exit frame */
+  void *bt[64];                /* the native frames at the trap (vs_trap, on_fault): THE TRAP'S FRAMES, the mesh's wasm backtrace */
+  int nbt;
 } ehost;
 typedef struct thr {
   int tid;
@@ -102,6 +104,9 @@ __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what
   ehost *h = (ehost *) I->thr->host;
   snprintf(h->trap, sizeof h->trap, "%s", what);
   h->trapped = 1;
+#ifndef _WIN32
+  h->nbt = backtrace(h->bt, 64);
+#endif
   thread_exit(I, 134);
 }
 
@@ -888,6 +893,9 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
     snprintf(th->host.trap, sizeof th->host.trap, "%s", oob ? "out of bounds memory access" : "call stack exhausted");
     th->host.trapped = 1;
     th->host.t.exit_code = 134;
+#ifndef _WIN32
+    th->host.nbt = backtrace(th->host.bt, 64);
+#endif
     longjmp(th->host.t.exit_frame, 1);
   }
   static const char m1[] = "vs-embed-native: fault outside guest code\n";
