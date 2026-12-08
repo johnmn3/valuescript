@@ -3581,6 +3581,28 @@
            (wasm/i32-store L 1 :offset 376)   ;; every arg in it
            (wasm/return r))
          -1))
+     ;; K6: a program-run site's VALUE READ in a `:redef` link — `lookup-value` [name], the call-by-name a minted program's
+     ;; value-position symref becomes ($sv_walk) — binds the override row's LOADED TWIN `S/L` (program-runtime
+     ;; `prog:lookup-value/L`, $ld_value): the name's fn value by THE LINK's order for a program, which THE CHAIN'S SERVICE
+     ;; ARM ($lk_clofill, a `:redef` pair link's) applies through `DIRECT/redef-<k>` and fn-fi. The image's own records and a
+     ;; linked program keep `S` ($st_resolve never reads `S/L`); a `:direct` pair writes no service arm, so -1 there.
+     ;; MEASURED before (the K6 builder link, seal round 1, 2026-12-07 11:22 PM ET): cohost.shim/unsupported's
+     ;; `(swap! stubs conj f)`, `stubs` a set: `conj` read through `prog:lookup-value` -> clo0 -> invoke/d2's ground row
+     ;; `accconj` (a vector builder's conj) -> `unreachable`. -> funcidx of exactly n params, or -1.
+     (wasm/defn- lk_ploaded {:raw-memory true} [L k n]
+       (wasm/let [sl 0 a 0 r 0]
+         (wasm/when (wasm/zero? (lk_redef L)) (wasm/return -1))
+         (wasm/set! sl (wasm/i32-load k :offset 16))
+         (wasm/when (wasm/bit-or (wasm/zero? sl) (wasm/>=u sl 1000)) (wasm/return -1))
+         (wasm/set! a (lk_alloc L (wasm/+ sl 8)))
+         (wasm/memory-copy a (wasm/+ k 24) sl)
+         (wasm/i32-store16 (wasm/+ a sl) 19503)   ;; "/L"
+         (wasm/set! r (st_find L a (wasm/+ sl 2) 3 -1))
+         (wasm/when (wasm/zero? r) (wasm/return -1))
+         (wasm/when (wasm/not= (wasm/i32-load8-u r :offset 14) n) (wasm/return -1))
+         (wasm/i32-store L 0 :offset 372)
+         (wasm/i32-store L n :offset 376)
+         (wasm/i32-load r :offset 8)))
      ;; ── THE PROGRAM RUNTIME'S RETIRED ROWS
      ;; A retired `program/prog:S` row's program semantics are core.vs's own body `vs.core/prog--<S'>`: S' is S with
      ;; every '/' spelled "--" and every '.' spelled '-' (`clojure.string/index-of` -> `prog--clojure-string--index-of`),
@@ -5120,6 +5142,8 @@
          ;; …)` of a multi-arity fn value -> DIRECT/dispatch-2 -> utility.call-by-name-2 -> vs.core/vs-cons -> the
          ;; cons-cell HOST stub, `RUN-TRIP form 104 vs.core/cons-cell`; a program link binds it to vs.core/prog--cons
          (wasm/when (wasm/i32-load L :offset 292)
+           (wasm/set! e (lk_ploaded L k n))
+           (wasm/when (wasm/>= e 0) (wasm/return e))
            (wasm/set! e (lk_pdef_bare L k n))
            (wasm/when (wasm/>= e 0)
              (wasm/when (wasm/zero? (wasm/i32-load L :offset 372)) (wasm/return e))   ;; plain: exactly n params

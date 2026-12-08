@@ -1148,15 +1148,15 @@
   []
   (let [b (read-bytes (join-path @vs-dir "toolchain/cohost-closure.txt"))] (if b (name-lines b) [])))
 
-(defn- linked-corpus [] (into corpus-order (cohost-order)))
 
 (defn eve-order []
   (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
 
-(defn linkstream
+(defn- linkstream*
   "records.py linkstream: the builder link's stream from the tree at root into the directory outd (printed as
-   outd-label) -> 0; a stale record or a source outside the corpus throws"
-  [vsdir root outd outd-label]
+   outd-label) — the corpus, and with cohost? the cohost family after it -> 0; a stale record or a source outside the
+   corpus throws"
+  [vsdir root outd outd-label cohost?]
   (reset! vs-dir vsdir)
   (let [outd outd
         _ (mkdirs! outd)
@@ -1172,8 +1172,10 @@
     (when (seq kern)
       (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
                      (b/join-bytes (interpose ", " (sort-strs (vec (keys kern))))) ")")))
-    (let [by-src (reduce dissoc by-src (eve-order))
-          corpus (set (linked-corpus))
+    (let [fam (if cohost? (cohost-order) [])
+          srcs (into corpus-order fam)
+          by-src (reduce dissoc by-src (if cohost? (eve-order) (into (eve-order) (cohost-order))))
+          corpus (set srcs)
           unknown (sort-strs (filterv (fn [s] (not (contains? corpus s))) (vec (keys by-src))))]
       (when (seq unknown)
         (die 1 (cat* "linkstream: records from sources outside the corpus: ["
@@ -1185,9 +1187,9 @@
       ;; every closure a cohost record names and no linked record carries is linked from its carrier, transitively, at
       ;; the head of the first cohost run, so the link reads it as program-minted. Only a closure's address is a want: a
       ;; corpus leaf may be the bare string "clo-" (jit_wasm.vs names it).
-      (let [head (first (filterv (fn [s] (seq (get by-src s))) (cohost-order)))
+      (let [head (first (filterv (fn [s] (seq (get by-src s))) fam))
             have (set (for [[_ defs] by-src [_ r] defs m (:mods r) :when (present m "cid")] (get m "cid")))
-            want (vec (for [s (cohost-order) [_ r] (get by-src s) x (leaf-values r) :when (clo-cid? x)] x))
+            want (vec (for [s fam [_ r] (get by-src s) x (leaf-values r) :when (clo-cid? x)] x))
             extra (loop [want want have have extra []]
                     (if (empty? want) extra
                         (let [cid (peek want) want (pop want)]
@@ -1247,7 +1249,7 @@
                                                       (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
                                                       [(b/uleb 0)]))]
                        [(conj (into parts rec) tail) k (+ ndefs (count ex) (count defs)) unmatched]))))
-             [[] 0 0 []] (linked-corpus))
+             [[] 0 0 []] srcs)
             allrec (b/join-bytes parts)]
         (write-bytes! (cat* outd "/all.rec") allrec)
         (println (cat* "RECORDS-LINKSTREAM: " outd-label " · runs " (str (count by-src)) " · " (str ndefs) " definitions · " (str k)
@@ -1256,6 +1258,25 @@
           (doseq [n unmatched] (println (cat* "RECORDS-LINKSTREAM-STALE " n " (span matches no form of the current source)")))
           (die 1 (cat* "linkstream: " (str (count unmatched)) " stale records — re-mint their files before linking")))
         0)))))
+
+;; K6 (2026-12-08): the cohost family is minted as a PROGRAM (eve-mint) — its bare core names, called and read as values,
+;; mean THE LINK's order for a program. The `:redef` dev image serves that: its sites resolve a program's way (boot.vs
+;; $lk_dres, the site's program-run flag) and a value read takes the loaded twin `lookup-value/L`, whose fn value the
+;; chain's service arm applies by the program order (fn-fi over the dense region). A `:direct` pair has neither (no dense
+;; region: operator, 2026-11-09), and its value arms keep the COMPILER's meaning of a bare name, which the corpus shares
+;; leaf for leaf — MEASURED (the K6 builder link with the family in, seal round 1, 2026-12-07 11:22 PM ET): cohost.shim's
+;; `(swap! stubs conj f)` over a set read `conj` through the pair's ground row `accconj` and trapped `unreachable`. So the
+;; pair links the corpus alone (linkstream-pair) and THE SESSION's dev image the corpus and the family (linkstream).
+(defn linkstream
+  "records.py linkstream: THE SESSION's dev image's stream — the corpus and the cohost family — from the tree at root into
+   the directory outd (printed as outd-label) -> 0; a stale record or a source outside the corpus throws"
+  [vsdir root outd outd-label]
+  (linkstream* vsdir root outd outd-label true))
+
+(defn linkstream-pair
+  "the builder pair's stream: the corpus alone (the cohost family is THE SESSION's, linkstream above) -> 0"
+  [vsdir root outd outd-label]
+  (linkstream* vsdir root outd outd-label false))
 
 ;; ── evestream: eve's vendored records as one run ───────────────────────────────────────────────────────────────
 
