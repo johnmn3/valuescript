@@ -95,6 +95,7 @@ rem; quote_double_test 1/1 PASS on rem)
       cuts allocations in update_in_nested (-12%), group_merge (-8.6%), reduce_kv and sum_frequencies (-2.5%).
 
 OPEN
-  str_join_build reads 3% slower on rem than on base and esc through both routes (5 reps: 4,427 / 4,445 / 4,573 ms);
-  its source touches no cell or map seed. Being measured against main's own pair 9d31dbf48e74220f (rem's base).
+  str_join_build reads 3% slower on rem than on base and esc (4,427 / 4,445 / 4,573 ms, 5 reps); main's own pair
+  9d31dbf48e74220f (rem's base, the P landing a7abcf208c0) reads the same (5 reps, interleaved: base 4,400, main 4,566,
+  rem 4,557 ms): it predates this remediation and came with that landing. Its source touches no cell or map seed.
   The in-process `vs compile` on a coreless probe pair leaves out served java classes (above): a leg defect, not ESC's.
