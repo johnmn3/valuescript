@@ -62,22 +62,21 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
- * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built by build-and-pack.sh on the lane box
- * 2026-12-07 2:11-3:11 AM ET (3590 s, cache carried from the 972a549652 attempt); one GAP (inspect not packed).
- * johnmn3/valuescript coord/engine-native-linux 7f758b0a97e, on top of 8ce00779c3d (key 0c04ddf21880304f). The .zst
- * is two parts, the .gz three; both joined digests re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "ce644e883d1b55f9d259f568cc1a04723ff67e51"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ce644e883d1b55f9d259f568cc1a04723ff67e51"
+/* linux-x86_64: the pack of disp-1207/c-first-run 37c72618be6 (main 31878a6aff5 merged; key 8e958f2e8ecf252f): out/
+ * rebuilt from that commit by build.c, the modules and tier-up objects from its 29d19f6186 build (same toolchain id and
+ * pack-object keys), packed by pack.sh on the lane box 2026-12-08 1:01 AM ET. Fresh-install check: fib 25 by -e tiers up
+ * from the pack's objects in 15.7 s and runs native at 34 ms. johnmn3/valuescript r8-artifacts/engine-native
+ * 446b5557335. No .zst: the .gz is three parts, its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "446b5557335a757710504e8596f5e47670c207c4"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/446b5557335a757710504e8596f5e47670c207c4"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "70af0897c4df8368b4ab2536f2565e87d358b843a9e15533878642f8284a1bd5"
-#define ENGINE_PREBUILT_ZST_PARTS "2"
+#define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "8bca8aa9e29e5d6cbb17da43e6597391de0560f3c66dc4b746df31a686801b2e"
+#define ENGINE_PREBUILT_GZ_SHA256 "8f0d39e5f8c67552a9a7885b66b939bb83966bb4dfc561c7570304f6903d18b9"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "86ac647f4598fed3b267e30c35b807d3ea2b5a6c8d6937d53dad4cd1ac4323db" /* raw tar 799,979,520 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "2a754c2cd6c0cdaa"
+#define ENGINE_PREBUILT_SHA256 "72cc1acf5a875f21bd18ff42eee41372e6890b61021244d20d78544bab26a73d" /* raw tar 840,693,760 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "8e958f2e8ecf252f"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
