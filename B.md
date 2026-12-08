@@ -110,3 +110,23 @@ STATUS 2026-12-07 6:20 PM ET — VERIFIED on this box with main's pinned linux-x
   docs/receipts/2026-12-07-b-loader/release-pin-and-boot-manifest.txt. Not yet run: the K-1 pair, the loaders (vs-boot, vs-embed).
 READY disp-1207/b-loader d686cf4311 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=release-pin.vs, release_test (receipt) not-verified=K-1 pair; loader C on a pair
 READY disp-1207/k1 2ecb757f35 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges, release-pin.vs + release_test not-verified=no pair built; release tool re-pin is a landing step (gate 21)
+STATUS 2026-12-08 1:50 PM ET — K-1 rebased on main 0bb9c5dbd42 (merge 39f198b5985; main has not moved since, so the
+  landing is a fast-forward). Probe pair 86ef35511f77301e: kernel 480ad4dcd2efab17. VERIFIED on this box with the merged
+  engine built from source (VS_HOST_CC=1):
+  - RECORDS-CHECK definitions 19180 · stale 0 · doubled 0;
+  - ARM-CHECK sites=28010 … unserved=9 -> CLEAN; UNRESOLVED-CALLEES sites=1110 … stale=0 -> CLEAN;
+  - SPEED-GATE (the gate's method, by hand): new 16.40 s, main 358502 16.16 s, ratio 1.014 (tol 1.036) -> PASS;
+  - 22/22 named files PASS, among them vs_bin 35/35, attestation, meter_input, net_walk 334, struct_value_digest 23,
+    merkle_sorted 142, merkle_eq, merkle_diff 3198 and binary_abi 101;
+  - unit 1's bar: `vs-boot --measure --manifest core.manifest` gives `M bind refused 0` and 0 X UNRESOLVED rows;
+  - the front seed re-minted, 28/28 current (1aa15a1720c).
+  Fixed on the way:
+  - P5 crossing #11 (rt-block-image, the meter opening, walk value-key, attestation_test);
+  - vs.merkle's three twice-defined fns;
+  - merkle_sorted's first ns form;
+  - binary_abi_test brought to docs/abi.md.
+  Receipt: docs/receipts/2026-12-07-k1-probe-b/README.md. NOT VERIFIED here:
+  - wabt parity of the WAT-free kernel (no wat2wasm on this box), so `vs build --land` refuses by its own gate;
+  - the packs: engine sources changed (vs-boot.c, vs-embed-native.c), so main moves only with new linux-x86_64 and
+    darwin-aarch64 packs. That is the pack builder's: K-1 waits on its branch.
+READY disp-1207/k1 c05d6947f47 base=0bb9c5dbd42 key-touching=yes kernel=yes engine=yes verified=probe 86ef3551: records stale 0 doubled 0, ARM+UNRESOLVED CLEAN, speed 1.014 PASS, 22/22 named files, unit-1 M bind refused 0, front seed current not-verified=wabt parity (no wat2wasm here; --land refuses); packs (pack builder)
