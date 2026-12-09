@@ -13597,7 +13597,9 @@
           (let [n (ir-vec-count a)]
             (if (and (>= n 2) (<= n 6) (= (bit-and n 1) 0)
                      (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item a i)) false (recur (inc i))) true)))
-              (quot n 2)
+              ;; the halving as nbinds's: the builder serves no `quot` (a compile-time call trips its gap — MEASURED
+              ;; on this unit's first landing build, p-stored 1b7d1a89287: the speed probe's compile, "X 4 0 1153 quot")
+              (bit-shift-right n 1)
               0))
           0))
       0)
