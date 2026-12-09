@@ -70,6 +70,7 @@ vendor/eve/adapters/process/vs/src/eve/process.vs
 vendor/eve/src/eve/deftype_proto/serialize.cljc
 vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+vendor/eve/src/eve/crypto_io.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 vendor/eve/src/eve/net/bytes.cljc
 vendor/eve/src/eve/net/u64.cljc
@@ -83,7 +84,7 @@ vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
-src/vs/base/net/bytes.vs
+src/vs/base/bin.vs
 vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 vendor/eve/src/eve/flat/source.cljc
 vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
