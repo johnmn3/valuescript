@@ -1,0 +1,15 @@
+vs-record 1
+name clo-0526bfb9ababe201
+source src/java/lang/Class.vs
+span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
+module clo-0526bfb9ababe201 clo-0526bfb9ababe201.wasm sha256:b47c96082b9cb056eab3e8bd5fd7c5c7f2fa85a1b91d2f86f870f7f35f9c7f39 546 kind=1 cid=clo-0526bfb9ababe201 capc=0 argc=1 arity=65
+leaf clo-0526bfb9ababe201 0 "public static final "
+leaf clo-0526bfb9ababe201 1 "\x02:type"
+leaf clo-0526bfb9ababe201 2 "get"
+leaf clo-0526bfb9ababe201 3 " "
+leaf clo-0526bfb9ababe201 4 "\x02:class"
+leaf clo-0526bfb9ababe201 5 "."
+leaf clo-0526bfb9ababe201 6 "\x02:name"
+leaf clo-0526bfb9ababe201 7 "str"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

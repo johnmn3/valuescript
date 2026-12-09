@@ -3,25 +3,15 @@ name java.lang.Class/cast!
 source src/java/lang/Class.vs
 span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
 order 1000000
-module fn fn.wasm sha256:35cf34df039fc8d13601a14682f45e27c73fe14c5e07de3910e8eff033d4c7a1 1814 kind=1 arity=66
-leaf fn 0 "map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
+module fn fn.wasm sha256:1278fa14b58b35a1624a9edab51bfb314be4df1e4015f8ab8ad0a13e22c1531e 905 kind=1 arity=66
+leaf fn 0 "vs.interop/instance-of?"
+leaf fn 1 "java.lang.ClassCastException"
+leaf fn 2 "Cannot cast "
+leaf fn 3 "vs.interop/class-name-of"
+leaf fn 4 " to "
 leaf fn 5 "\x02:name"
-leaf fn 6 "vs.interop/class-name-of"
-leaf fn 7 "vs.interop/linearize"
-leaf fn 8 "empty?"
-leaf fn 9 "first"
-leaf fn 10 "rest"
-leaf fn 11 "Cannot cast "
-leaf fn 12 " to "
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "\x02:message"
-leaf fn 16 "\x02:cause"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
+leaf fn 6 "get"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/throw!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

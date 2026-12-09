@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.Class/field
+source src/java/lang/Class.vs
+span sha256:58b6566cfb0c9b2fda7464e86e097990fa75c2bbd30a4d0b9d7f00ccc501c01f 735
+order 1000000
+module fn fn.wasm sha256:49e5393e6cddb44450133acd6cd8c9c49b354fd430f7833235587d17829aab39 1096 kind=1 arity=66
+leaf fn 0 "TYPE"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.Class/box-types"
+leaf fn 3 "lookup-value"
+leaf fn 4 "get"
+leaf fn 5 "java.lang.NoSuchFieldException"
+leaf fn 6 "str"
+leaf fn 7 "vs.interop/throw!"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.reflect.Field"
+leaf fn 10 "\x02:class"
+leaf fn 11 "\x02:name"
+leaf fn 12 "\x02:type"
+leaf fn 13 "java.lang.Class"
+leaf fn 14 "\x02:value"
+leaf fn 15 "vs.interop/class-for"
+leaf fn 16 "vs.core/rt-kvmap-own"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

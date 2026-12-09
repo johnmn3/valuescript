@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6fec2885e235b283
+source src/java/lang/Class.vs
+span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
+module clo-6fec2885e235b283 clo-6fec2885e235b283.wasm sha256:739aee58937e4fa59d9d14be6d01b12a8b978213937c9068666d9a3da6bbdbbc 476 kind=1 cid=clo-6fec2885e235b283 capc=0 argc=1 arity=65
+leaf clo-6fec2885e235b283 0 "\x02:type"
+leaf clo-6fec2885e235b283 1 "get"
+leaf clo-6fec2885e235b283 2 "vs.interop/class-for"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

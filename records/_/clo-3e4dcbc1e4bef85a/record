@@ -1,0 +1,15 @@
+vs-record 1
+name clo-3e4dcbc1e4bef85a
+source src/java/lang/Class.vs
+span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
+module clo-3e4dcbc1e4bef85a clo-3e4dcbc1e4bef85a.wasm sha256:70895c9d979b870b24fca8bc303041e7f21b72dd3e7e560a16c16f660de0e487 578 kind=1 cid=clo-3e4dcbc1e4bef85a capc=0 argc=1 arity=65
+leaf clo-3e4dcbc1e4bef85a 0 "vs.interop/class-for"
+leaf clo-3e4dcbc1e4bef85a 1 "lookup-value"
+leaf clo-3e4dcbc1e4bef85a 2 "\x02:name"
+leaf clo-3e4dcbc1e4bef85a 3 "get"
+leaf clo-3e4dcbc1e4bef85a 4 "vs.interop/class-info"
+leaf clo-3e4dcbc1e4bef85a 5 "\x02:interfaces"
+leaf clo-3e4dcbc1e4bef85a 6 "vec"
+leaf clo-3e4dcbc1e4bef85a 7 "mapv"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

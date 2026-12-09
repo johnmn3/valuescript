@@ -74,6 +74,33 @@
     obj
     (i/throw! "java.lang.ClassCastException" (str "Cannot cast " (i/class-name-of obj) " to " (class-name c)))))
 
+;; the boxes' public static TYPE fields: each one's primitive class, the value java.lang.<Box>/TYPE holds (Byte.vs … Long.vs)
+(def box-types
+  {"java.lang.Boolean" "boolean" "java.lang.Byte" "byte" "java.lang.Character" "char" "java.lang.Short" "short"
+   "java.lang.Integer" "int" "java.lang.Long" "long" "java.lang.Float" "float" "java.lang.Double" "double"
+   "java.lang.Void" "void"})
+
+(defn field
+  "Class.getField: the public field `n` of the class named `fqcn` as a java.lang.reflect.Field — a box's static TYPE,
+   its primitive class; any other name java.lang.NoSuchFieldException. MEASURED before (usermanager on the cohost default
+   core, THE SESSION): clojure.java.data's defnumbers macro, (.get (.getField (resolve 'Byte) \"TYPE\") box-cls) while it
+   expands, threw `E 5 2593 … No matching method getField found taking 1 args for class java.lang.Class`."
+  [fqcn n]
+  (let [p (when (= n "TYPE") (get box-types fqcn))]
+    (if (nil? p)
+      (i/throw! "java.lang.NoSuchFieldException" (str n))
+      {:vs-type "java.lang.reflect.Field" :class fqcn :name n :type "java.lang.Class" :value (i/class-for p)})))
+
+(i/register-class! "java.lang.reflect.Field"
+  {:super "java.lang.Object"
+   :interfaces []
+   :methods {"get"               (fn [this obj] (get this :value))
+             "getName"           (fn [this] (get this :name))
+             "getType"           (fn [this] (i/class-for (get this :type)))
+             "getDeclaringClass" (fn [this] (i/class-for (get this :class)))
+             "getModifiers"      (fn [this] 25)   ;; public static final
+             "toString"          (fn [this] (str "public static final " (get this :type) " " (get this :class) "." (get this :name)))}})
+
 (i/register-class! "java.lang.Class"
   {:super "java.lang.Object"
    :interfaces ["java.io.Serializable"]
@@ -94,6 +121,8 @@
              "isAnnotation"     (fn [this] false)
              "isRecord"         (fn [this] false)
              "getComponentType" (fn [this] (let [c (i/array-component-name (class-name this))] (if (nil? c) nil (i/class-for c))))
+             "getField"         (fn [this n] (field (class-name this) n))
+             "getDeclaredField" (fn [this n] (field (class-name this) n))
              "cast"             (fn [this obj] (cast! this obj))
              "desiredAssertionStatus" (fn [this] false)
              "toString"         (fn [this] (str (if (interface? (class-name this)) "interface " "class ") (class-name this)))
