@@ -19,6 +19,7 @@
  *                                       THE CROSS BUILD (a vs-aot compiled with -DVS_AOT_CROSS_DARWIN_AARCH64): a built
  *                                       pack's modules and packed objects, compiled for HOST from the cache's C
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
+ *   vs-aot --modc                       the module compiler for a JNI host: its classes (compiled once) and the jar
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
  *   vs-aot --toolchain-id               print the toolchain id
@@ -1641,6 +1642,64 @@ int main(int argc, char **argv) {
     mkdirs(cache);
     if (!ensure_jar(cache, jar, sizeof jar, log)) die(72, "jar (log)", log);
     printf("%s\n", jar);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--modc")) { /* the module compiler for a JNI host (vs-embed-native's resident emitter): every
+                                      class of emit-c/spike/modc and the Endive patch, compiled once per source set
+                                      into the toolchain (published by rename), then the jar: two lines, both paths.
+                                      An installed pack has neither aot/build.c's out/modc nor its out/jar.path. */
+    char cache[4096], jar[4400], log[4300], tc[4200], src[4300], enc[4400], cls[4400], tmp[4500], all[8192] = "";
+    char *x[72];
+    int a = 0, killed = 0;
+    cache_dir(cache, sizeof cache);
+    snprintf(tc, sizeof tc, "%s/.toolchain", cache);
+    mkdirs(tc);
+    snprintf(log, sizeof log, "%s/modc.log", tc);
+    if (!ensure_jar(cache, jar, sizeof jar, log)) die(72, "modc: the Endive jar (log)", log);
+    snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
+    encoding_patch(enc, sizeof enc);
+    x[a++] = (char *) (getenv("JAVAC") && *getenv("JAVAC") ? getenv("JAVAC") : "javac");
+    x[a++] = "-nowarn"; x[a++] = "-encoding"; x[a++] = "UTF-8"; x[a++] = "-cp"; x[a++] = jar; x[a++] = "-d"; x[a++] = tmp;
+    int first = a;
+    DIR *d = opendir(src);
+    if (!d) die(72, "modc: no emitter sources", src);
+    struct dirent *de;
+    while ((de = readdir(d)) && a < 68) {
+      size_t L = strlen(de->d_name);
+      if (L > 5 && !strcmp(de->d_name + L - 5, ".java")) {
+        char *p = malloc(strlen(src) + L + 2);
+        sprintf(p, "%s/%s", src, de->d_name);
+        x[a++] = p;
+      }
+    }
+    closedir(d);
+    if (a == first) die(72, "modc: no .java in", src);
+    for (int i = first; i < a; i++) /* readdir order is the filesystem's: sort, so the key is the source set's */
+      for (int j = i + 1; j < a; j++)
+        if (strcmp(x[j], x[i]) < 0) { char *s = x[i]; x[i] = x[j]; x[j] = s; }
+    x[a++] = enc;
+    for (int i = first; i < a; i++) { /* the key: each source's name and content */
+      char h[65], line[512];
+      const char *b = strrchr(x[i], '/');
+      if (!sha_file(x[i], h)) die(72, "modc: cannot read", x[i]);
+      snprintf(line, sizeof line, "%s %s\n", b ? b + 1 : x[i], h);
+      strncat(all, line, sizeof all - strlen(all) - 1);
+    }
+    char key[65];
+    sha_str(all, key);
+    snprintf(cls, sizeof cls, "%s/modc-%.16s", tc, key);
+    char mark[4500];
+    snprintf(mark, sizeof mark, "%s/spike/modc/ModC.class", cls);
+    if (!exists(mark)) {
+      snprintf(tmp, sizeof tmp, "%s.tmp.%ld", cls, (long) getpid());
+      rm_rf(tmp);
+      mkdirs(tmp);
+      x[a] = 0;
+      if (!run_kill_retry(x, log, &killed)) { rm_rf(tmp); die(72, "modc: javac of the module compiler (log)", log); }
+      if (!exists(cls)) rename(tmp, cls);
+      rm_rf(tmp);
+    }
+    printf("%s\n%s\n", cls, jar);
     return 0;
   }
   if (!strcmp(argv[1], "--ir")) { /* the interpreter's translation of the module, cached by content: print its path */

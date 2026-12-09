@@ -302,12 +302,25 @@ static void toolchain_init(const char *self) {
   char cp[16384], jvm[4096], jarp[4200], jar[4096] = "", modcd[4300];
   snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
   snprintf(modcd, sizeof modcd, "%s/modc", self_dir);
+  /* A pack's engine has a JVM's module compiler all the same when the machine has a JVM: vs-aot `--modc` compiles
+   * its classes once into the shared cache and prints them and the jar (2026-12-09: P's eight named tests walled on
+   * `no jar.path` on a pack install, P.md 5:52 PM ET). Only a machine with no JVM takes the no-emitter route. */
   FILE *jf = fopen(jarp, "r");
-  int have = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0 && libjvm_path(jvm, sizeof jvm);
+  int built = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0;
   if (jf) fclose(jf);
-  if (!have) { rec_tier_interp = 0; return; }
-  jar[strcspn(jar, "\r\n")] = 0;
-  snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
+  if (!libjvm_path(jvm, sizeof jvm)) { rec_tier_interp = 0; return; }
+  if (built) {
+    jar[strcspn(jar, "\r\n")] = 0;
+    snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
+  } else {
+    char mc[9000], *mj;
+    char *mav[] = {engine_path, "--modc", NULL};
+    if (run_capture(mav, mc, sizeof mc) != 0 || !(mj = strchr(mc, '\n')) || mj == mc) { rec_tier_interp = 0; return; }
+    *mj++ = 0;
+    mj[strcspn(mj, "\r\n")] = 0;
+    if (!*mj) { rec_tier_interp = 0; return; }
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", mc, mj);
+  }
   int pin[2], pout[2];
   if (pipe(pin) || pipe(pout)) die("pipe");
   posix_spawn_file_actions_t fa;
