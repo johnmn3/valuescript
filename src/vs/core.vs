@@ -19550,42 +19550,61 @@
             false)
           false)
       (let [n (mmap/i32 (num-add r 257))
-            mb (num-mul 65536 (num-long (rt-memory-pages)))
+            me (num-sub (num-mul 65536 (num-long (rt-memory-pages))) 32)
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
-            ;; q the slot being checked, nd 0 while q names a node (the head slot, then each next slot) and the node while
-            ;; q is its value slot, c the nodes summed; the sum, or hi62 (no sum this loop keeps reaches it) when the
-            ;; list is not served to its end
-            s (loop [q (num-add r 261) nd 0 c 0 acc (num-long init)]
+            ;; THE PAGE MEMO (P, 2026-12-09). q the slot being checked, nd 0 while q names a node (the head slot, then
+            ;; each next slot) and the node while q is its value slot, c the nodes summed. A slot whose page is the one a
+            ;; slot of its kind was last checked against in full — pn and its page-CID n0 n1 for node slots, pe e0 e1 for
+            ;; element slots (a list's nodes and its INT32 boxes sit on pages of different size classes, so one memo would
+            ;; trade places every slot) — is checked by its page-CID against that page's alone: the page held 'PAGE' and
+            ;; that nonzero CID when it was checked, and the caller holds the list, so its nodes' and elements' pages stay.
+            ;; g: 0 the slot is not served, 1 a memo's page, 2 checked in full (the memo of its kind becomes its page).
+            ;; The sum, or hi62 (no sum this loop keeps reaches it) when the list is not served to its end.
+            ;; MEASURED before (board b9 column B, pair 220fc409, native, 2026-12-09 12:52 PM ET): list-walk 10.42 ns an
+            ;; element against the JVM's 8.52 (×1.22); every slot paid the full check, eight loads and seven tests.
+            s (loop [q (num-add r 261) nd 0 c 0 acc (num-long init) pn 0 n0 0 n1 0 pe 0 e0 0 e1 0]
                 (if (num-lt c n)
                   (let [e (mmap/i32 (num-add q 16))
                         b (num-add 65536 (num-band (num-sub e 65536) -1048576))
-                        ;; an all-zero page-CID names no local block
-                        z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
-                    (if (num-ge e 65536)
-                      (if (num-le e (num-sub mb 32))
-                        (if (num-le (mmap/load-i32 176) 1)
-                          (if (num-equals (mmap/i32 b) 1346455365)
-                            (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
-                              (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
-                                (if (num-equals z 0)
-                                  (if (num-equals nd 0)
-                                    ;; e is the node: its value slot next
-                                    (recur (num-add e 325) e c acc)
-                                    ;; e is the node's element: an INT32 box, then the node's next slot
-                                    (if (num-equals (mmap/i32 e) -791621423)
-                                      (let [a2 (num-add acc (mmap/i32 (num-add e 16)))]
-                                        (if (num-lt a2 hi62)
-                                          (if (num-lt lo62 a2) (recur (num-add nd 261) 0 (num-add c 1) a2) hi62)
-                                          hi62))
-                                      hi62))
-                                  hi62)
+                        pb (if (num-equals nd 0) pn pe)
+                        k0 (if (num-equals nd 0) n0 e0)
+                        k1 (if (num-equals nd 0) n1 e1)
+                        g (if (num-ge e 65536)
+                            (if (num-le e me)
+                              (if (num-equals b pb)
+                                (if (num-equals (mmap/i64 q) k0) (if (num-equals (mmap/i64 (num-add q 8)) k1) 1 0) 0)
+                                ;; a page not checked yet: in full (eve_slot_resolve's LOCAL case; an all-zero
+                                ;; page-CID names no local block)
+                                (if (num-le (mmap/load-i32 176) 1)
+                                  (if (num-equals (mmap/i32 b) 1346455365)
+                                    (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                                      (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                                        (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 0 2) 2)
+                                        0)
+                                      0)
+                                    0)
+                                  0))
+                              0)
+                            0)]
+                    (if (num-equals g 0)
+                      hi62
+                      (if (num-equals nd 0)
+                        ;; e is the node: its value slot next
+                        (if (num-equals g 2)
+                          (recur (num-add e 325) e c acc b (mmap/i64 q) (mmap/i64 (num-add q 8)) pe e0 e1)
+                          (recur (num-add e 325) e c acc pn n0 n1 pe e0 e1))
+                        ;; e is the node's element: an INT32 box, then the node's next slot
+                        (if (num-equals (mmap/i32 e) -791621423)
+                          (let [a2 (num-add acc (mmap/i32 (num-add e 16)))]
+                            (if (num-lt a2 hi62)
+                              (if (num-lt lo62 a2)
+                                (if (num-equals g 2)
+                                  (recur (num-add nd 261) 0 (num-add c 1) a2 pn n0 n1 b (mmap/i64 q) (mmap/i64 (num-add q 8)))
+                                  (recur (num-add nd 261) 0 (num-add c 1) a2 pn n0 n1 pe e0 e1))
                                 hi62)
-                              hi62)
-                            hi62)
-                          hi62)
-                        hi62)
-                      hi62))
+                              hi62))
+                          hi62))))
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
