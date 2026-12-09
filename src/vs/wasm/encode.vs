@@ -137,6 +137,7 @@
              (= h 'wasm/set!) (= h 'wasm/set-all!) (= h 'wasm/drop) (= h 'wasm/nop) (= h 'wasm/throw)
              (= h 'wasm/i32-store) (= h 'wasm/i64-store) (= h 'wasm/f32-store) (= h 'wasm/f64-store)
              (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/i64-store32) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
+             (= h 'wasm/i64-store8) (= h 'wasm/i64-store16)
              (= h 'wasm/global-set)))))
 
 (defn- typed? "the form carries a `:- T` annotation after its `skip` leading args" [form skip]
@@ -319,20 +320,27 @@
         (= h 'wasm/i32-load16-u) 0x2f (= h 'wasm/i32-load16-s) 0x2e
         (= h 'wasm/i64-load) 0x29                           ;; L20 C5: the memory arms inline (backend.vs d-mmap-op)
         (= h 'wasm/f32-load) 0x2a (= h 'wasm/i64-load32-u) 0x35   ;; U4.4-S2 (transpile.vs load-store-specs)
+        ;; the i64 narrow loads (P, 2026-12-09): the kernel's ed25519.vs reads bytes and halves into i64s, and K-1's WAT-free
+        ;; census refused its five users by these heads (`R 1866 ed_fe_unpack vs.wasm.encode: head wasm/i64-load16-u`)
+        (= h 'wasm/i64-load8-s) 0x30 (= h 'wasm/i64-load8-u) 0x31 (= h 'wasm/i64-load16-s) 0x32 (= h 'wasm/i64-load16-u) 0x33
+        (= h 'wasm/i64-load32-s) 0x34
         :else 0))
 
 (defn- store-opcode [h]
   (cond (= h 'wasm/i32-store) 0x36 (= h 'wasm/f64-store) 0x39 (= h 'wasm/i32-store8) 0x3a (= h 'wasm/i32-store16) 0x3b
         (= h 'wasm/i64-store) 0x37 (= h 'wasm/i64-store32) 0x3e                          ;; L20 C5 (backend.vs d-mmap-store-op)
         (= h 'wasm/f32-store) 0x38                          ;; U4.4-S2
+        (= h 'wasm/i64-store8) 0x3c (= h 'wasm/i64-store16) 0x3d   ;; the i64 narrow stores (ed25519.vs; load-opcode above)
         :else 0))
 
 (defn- mem-type [op]
-  (cond (or (= op 0x2b) (= op 0x39)) :f64 (or (= op 0x29) (= op 0x37) (= op 0x35) (= op 0x3e)) :i64 (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
+  (cond (or (= op 0x2b) (= op 0x39)) :f64
+        (or (= op 0x29) (= op 0x37) (and (>= op 0x30) (<= op 0x35)) (= op 0x3c) (= op 0x3d) (= op 0x3e)) :i64
+        (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
 
 (defn- mem-align [op]
-  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x35) (= op 0x38) (= op 0x3e)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
-        (or (= op 0x2f) (= op 0x2e) (= op 0x3b)) 1 :else 0))
+  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x34) (= op 0x35) (= op 0x38) (= op 0x3e)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
+        (or (= op 0x2f) (= op 0x2e) (= op 0x3b) (= op 0x32) (= op 0x33) (= op 0x3d)) 1 :else 0))
 
 (defn- mem-opt
   "a load's / store's option k (:offset or :align) among the keyword pairs after its n operands, in either order
@@ -607,6 +615,11 @@
         (= op 0x2b) (ks-call! st 'ks_load_f64)
         (= op 0x2a) (ks-call! st 'ks_load_f32)
         (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
+        (= op 0x31) (do (ks-call! st 'ks_load8) (b! st 0xad))    ;; transpile.vs $ks_load64:8u / :16u / :8s / :16s / :32s
+        (= op 0x33) (do (ks-call! st 'ks_load16) (b! st 0xad))
+        (= op 0x30) (do (ks-call! st 'ks_load8) (b! st 0xc0) (b! st 0xac))
+        (= op 0x32) (do (ks-call! st 'ks_load16) (b! st 0xc1) (b! st 0xac))
+        (= op 0x34) (do (ks-call! st 'ks_load32) (b! st 0xac))
         :else (refuse! (str "K1: load " h))))
 
 (defn- ks-store-call!
@@ -617,6 +630,8 @@
         (= op 0x3b) (ks-call! st 'ks_store16)
         (= op 0x37) (ks-call! st 'ks_store64)
         (= op 0x3e) (do (b! st 0xa7) (ks-call! st 'ks_store32))   ;; transpile.vs $ks_store64:32: the i32 shim over the wrapped value
+        (= op 0x3c) (do (b! st 0xa7) (ks-call! st 'ks_store8))    ;; transpile.vs $ks_store64:8 / :16
+        (= op 0x3d) (do (b! st 0xa7) (ks-call! st 'ks_store16))
         (= op 0x39) (ks-call! st 'ks_store_f64)
         (= op 0x38) (ks-call! st 'ks_store_f32)
         :else (refuse! (str "K1: store " h))))
@@ -696,6 +711,11 @@
                     (= op 0x2b) (ks-call! st 'ks_load_f64)
                     (= op 0x2a) (ks-call! st 'ks_load_f32)
                     (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
+                    (= op 0x31) (do (ks-call! st 'ks_load8) (b! st 0xad))    ;; transpile.vs $ks_load64:8u / :16u / :8s / :16s / :32s
+                    (= op 0x33) (do (ks-call! st 'ks_load16) (b! st 0xad))
+                    (= op 0x30) (do (ks-call! st 'ks_load8) (b! st 0xc0) (b! st 0xac))
+                    (= op 0x32) (do (ks-call! st 'ks_load16) (b! st 0xc1) (b! st 0xac))
+                    (= op 0x34) (do (ks-call! st 'ks_load32) (b! st 0xac))
                     :else (refuse! (str "K1: load " h)))
               (b! st 0x05)
               (b! st 0x20) (uleb! st k)
