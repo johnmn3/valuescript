@@ -876,3 +876,21 @@ disp-1207/p-get-site 44dec8a07cf (THE GET DOOR AT THE CALL: get / keyword / nth 
 new kernel row rt-nth-door at program_runtime's end, test/vs/get_site_door_test.vs). Against disp-1207/k1 2a20b831851
 its only source conflict beyond main's is program_runtime's module end (both append; the nth door goes last). If it
 passes, the pre-merge onto B's merged k1 follows for the release.
+
+## P — 2026-12-09 03:42 AM ET — a landing dropped new definitions; fixed in the build's plan
+READY — disp-1207/p-new-forms 9ae1fde4d62 — no scoreboard rows (toolchain: toolchain/vs-build.vs only, on main a03a7af9dd8) — no pair, so no self-test — 2026-12-09 03:42 AM ET
+base=a03a7af9dd8 key-touching=no (not a front source; NOT VERIFIED with check-pin.sh) kernel=no
+verified=`vs build --plan` under the lock in /root/work/wt-ms, 3:39–3:41 AM ET (/root/work/n3/nf/plan2.log): main's tree
+→ "stale set: 0 records in 0 files"; the same tree with one new defn appended to core.vs → "stale set: 1 records in 1
+files · corpus src/vs/core.vs 1"; tier 1 green. not-verified=a landing over it (the next one that adds a definition).
+THE DEFECT, measured: the stale set was read off the records check alone, which judges the records that exist. A
+definition ADDED to a corpus file whose other records all stand appeared in no stale line, so the harvest never loaded
+the file and no pair held it. Found on p-landing5: p-get-site's two new core.vs functions (prog-h-get-miss2/-3) were
+missing from its stale set (analyzer.vs and the kernel port only); every program's get site would have called a name the
+pair did not define. p-get-site now calls core's existing prog--get--2/--3 on a miss (5f7159170e2; core.vs is its base
+byte for byte). The plan now adds each corpus definition whose qualified name no record carries. On main's tree all 13
+corpus files' definitions equal their records' names, so it marks nothing a landing would not compile anyway.
+p-landing5 (c-land-d + p-lookup + p-get-site, 0d6a116a1cd → records 97d39137cd4): harvest, kernel (3203/3203 encode
+parity), records check (19206 definitions, stale 0) and kernel/runtime K1 census done 2:06–2:44 AM ET; stopped at 2:49 AM
+ET before the link at the disk line (half of the 945 MB free at its start used). The link, the 17 named tests and the
+bench need ~700 MB; 378 MB are free. Waiting on John to free disk.
