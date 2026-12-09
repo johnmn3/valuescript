@@ -95851,6 +95851,57 @@
          (wasm/when r (wasm/return r))
          (kk_vnth c ix)))
      ;; ── THE FUSED VECTOR READ ── end
+     ;; ── THE VECTOR LITERAL IN ONE CALL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; A vector literal of one to six items that are no temporaries (jit_wasm.vs THE VECTOR LITERAL IN ONE CALL) calls
+     ;; `vs.core/rt-vec-lit` with its items as ARGUMENTS through u.d<n>; THE LINK resolves that call to the arity row
+     ;; `vs.core/rt-vec-lit/<n>` below (boot.vs step (0)). The row writes the n element offsets into a side block and
+     ;; builds the vector in ONE kernel call, vec.vs vec_from_offs: the vector n linear conjs onto a fresh root make (its
+     ;; strict shape, its slots slot_store'd, its leaf and root digests pending under this thread's defer flag) — the
+     ;; one accvec_run builds for persistent!. In place of the chain k.vc, then n × k.vp: vec_create, and per element
+     ;; $vjl → pg_vec_conj_lin's pin test, tick and try-table → vec_conj_lin → vec_conj_lin_0's owner guard, count read,
+     ;; child resolve, capacity read and tail-slot test.
+     ;; Counts are unchanged: neither path counts an element or the root (vec_conj_lin's uncounted root: its first
+     ;; holder's publish counts the whole tree). The root's linear-owner marker is write_vec_root's 0 where the chain's
+     ;; root carries this thread's: a literal's root is never a k.vp receiver again (the emit shape: k.vp follows only
+     ;; the k.vc or k.vp that made the root), so no later linear conj reads it. A fault a tier serves retries the whole
+     ;; build (pg_vlit, pg_vec_conj_lin's guard over the one call): what the lost attempt allocated is this scope's
+     ;; fresh, uncounted allocation, which its toss frees — accvec's rule. The side block is alloc_sized, every word
+     ;; written before vec_from_offs reads it, freed here, never zeroed. MEASURED before (pair 220fc409133a1236, perf,
+     ;; stored-vec2's `(reset! a [i i])`, 958 samples): the literal's k.vc 45 and k.vp 128 samples, 18 % of the row.
+     (wasm/defn- pg_vlit [t n]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/vec_from_offs t n))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; vlit(n, x0 … x5) → the fresh vector of the first n of x0 … x5 (1 ≤ n ≤ 6), each a value's block offset
+     (wasm/defn- vlit [n x0 x1 x2 x3 x4 x5]
+       (wasm/let [t 0 v 0]
+         (wasm/set! t (alloc_sized 24))
+         (wasm/i32-store t x0)
+         (wasm/i32-store t x1 :offset 4)
+         (wasm/i32-store t x2 :offset 8)
+         (wasm/i32-store t x3 :offset 12)
+         (wasm/i32-store t x4 :offset 16)
+         (wasm/i32-store t x5 :offset 20)
+         (wasm/set! v (pg_vlit t n))
+         (free_sized t 24)
+         (wasm/when (wasm/< v 0) (oom_vec))
+         v))
+     (wasm/defn rk_vlit1 {:export "prog:vs.core/rt-vec-lit/1"} [x0] (vlit 1 x0 0 0 0 0 0))
+     (wasm/defn rk_vlit2 {:export "prog:vs.core/rt-vec-lit/2"} [x0 x1] (vlit 2 x0 x1 0 0 0 0))
+     (wasm/defn rk_vlit3 {:export "prog:vs.core/rt-vec-lit/3"} [x0 x1 x2] (vlit 3 x0 x1 x2 0 0 0))
+     (wasm/defn rk_vlit4 {:export "prog:vs.core/rt-vec-lit/4"} [x0 x1 x2 x3] (vlit 4 x0 x1 x2 x3 0 0))
+     (wasm/defn rk_vlit5 {:export "prog:vs.core/rt-vec-lit/5"} [x0 x1 x2 x3 x4] (vlit 5 x0 x1 x2 x3 x4 0))
+     (wasm/defn rk_vlit6 {:export "prog:vs.core/rt-vec-lit/6"} [x0 x1 x2 x3 x4 x5] (vlit 6 x0 x1 x2 x3 x4 x5))
+     ;; ── THE VECTOR LITERAL IN ONE CALL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

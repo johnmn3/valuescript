@@ -2258,9 +2258,16 @@
     (if (< i n) (recur (inc i) (call-fi cx (jw/wu-fi-vj) (cu/dsl-list2 acc (d-host-operand cx (item i) env)))) acc)))
 
 (defn d-emit-vector
-  "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element"
+  "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element; THE VECTOR LITERAL IN ONE CALL
+   (jit_wasm.vs): one to six items, none a temporary (jw/w5-vlit-n), as the arguments of vs.core/rt-vec-lit/<n> through
+   u.d<n>, the name leaf last"
   [cx node env]
-  (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))
+  (let [vn (jw/w5-vlit-n node)
+        noff (if (> vn 0) (jw/w5-vlit-off) -1)]
+    (if (>= noff 0)
+      (cu/pair (dcall-form cx (cu/form-range vn (fn [i] (d-host-operand cx (jw/vec-item node i) env))) noff (jw/w5-vlit-ufi vn))
+               host-type)
+      (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))))
 
 (defn d-emit-set
   "wuni-emit-set: a set literal — its element vector, then one u.d1 call of `set` over it (w5-emit-dcall: the name

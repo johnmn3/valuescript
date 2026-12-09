@@ -74,6 +74,7 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
+(declare w5-vlit-n w5-vlit-off w5-emit-vlit w5-ah-cand-kind? wext-d-funcidx)   ;; THE VECTOR LITERAL IN ONE CALL (w5-emit-vector asks first)
 (declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
 (declare w5-sc-room? w5-sc-base w5-emit-sc-open w5-emit-sc-close-neutral)   ;; THE ARM'S OWN SCOPE (w5-emit-arr-aset-stmt)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
@@ -7643,15 +7644,22 @@
   (if (and (host-call-abi mb) (= (coll-base mb) 0))
     (emit-gap)
     (do
-      (let [cb (coll-base mb)]                          ;; coll ABI funcidx base (0 in coll/wasm-buffer-vec/w5k; nonzero in wext-coll)
-        (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 0))              ;; vec_create → [root]
-        (let [n (ir-vec-count node)]
-          (loop [i 0]
-            (when (< i n)
-              (w5-emit-coll-item mb (vec-item node i) env)  ;; [root, elemOff]
-              (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 1))       ;; vec_conj_off → [root]
-              (recur (inc i))))))
-      (w5-coll-root-mt mb))))
+      ;; THE VECTOR LITERAL IN ONE CALL in the wxc frame (a host-call frame with a coll base): its d<n> by wext-d-funcidx
+      (let [vn (if (host-call-abi mb) (w5-vlit-n node) 0)
+            vfi (if (> vn 0) (wext-d-funcidx vn) -1)
+            noff (if (>= vfi 0) (w5-vlit-off) -1)]
+        (if (>= noff 0)
+          (w5-emit-vlit mb node env vn noff vfi)
+          (do
+            (let [cb (coll-base mb)]                          ;; coll ABI funcidx base (0 in coll/wasm-buffer-vec/w5k; nonzero in wext-coll)
+              (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 0))              ;; vec_create → [root]
+              (let [n (ir-vec-count node)]
+                (loop [i 0]
+                  (when (< i n)
+                    (w5-emit-coll-item mb (vec-item node i) env)  ;; [root, elemOff]
+                    (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 1))       ;; vec_conj_off → [root]
+                    (recur (inc i))))))
+            (w5-coll-root-mt mb)))))))
 
 (defn w5-emit-map [mb node env]
   ;; A HOST-CALL frame that never marked a coll base (wext, whose imports start r.bi h.c0 …) has no hm_create /
@@ -13442,6 +13450,35 @@
   (vs.jit.wasm-builder/wasm-buffer-call mb (uni-mcn-fi mb))               ;; REUSE the u.mcN funcidx
   (w6-mt-host))
 
+;; ── THE VECTOR LITERAL IN ONE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────
+;; A vector literal of one to six items, none a temporary — no call, if, do, let or loop (w5-ah-cand-kind?, THE ARGUMENT
+;; LITERAL's test): a local, a literal, a closure — calls `vs.core/rt-vec-lit` with its n items as ARGUMENTS, in order,
+;; through the frame's u.d<n>, the name leaf last (w5-emit-dcall). THE LINK resolves the n-argument call to the arity row
+;; `vs.core/rt-vec-lit/<n>` (boot.vs step (0); no bare row), program_runtime.vs THE VECTOR LITERAL IN ONE CALL: one
+;; vec_from_offs over the n offsets builds the vector k.vc and n × k.vp build, without each push's pin test, try-table and
+;; owner guard. The items are no more and no less held than in the chain: a vector literal's items are never held (THE
+;; CALL-ARGUMENT HOLDS, "NOT covered": a value a form keeps only inside a value it builds), and the chain's root sits on
+;; the wasm stack as unheld as the arguments do. Empty `[]`, a wider literal and one with a temporary keep the chain. The
+;; analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, by row name) never meets the call.
+;; MEASURED before (pair 220fc409133a1236, perf, stored-vec2's `(reset! a [i i])`, 958 samples): k.vc 45 and k.vp 128.
+(defn w5-vlit-n [node]                                  ;; n (1 … 6) for such a literal, else 0
+  (let [n (ir-vec-count node)]
+    (if (and (>= n 1) (<= n 6)
+             (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item node i)) false (recur (inc i))) true)))
+      n
+      0)))
+(defn w5-vlit-off [] (wasm-intern-str "vs.core/rt-vec-lit"))   ;; -1: not internable → the chain
+(defn w5-vlit-ufi [n]                                   ;; the uni frame's u.d<n>
+  (cond (= n 1) (wu-fi-d1) (= n 2) (wu-fi-d2) (= n 3) (wu-fi-d3) (= n 4) (wu-fi-d4) (= n 5) (wu-fi-d5) :else (wu-fi-d6)))
+;; the n items, each as a slab offset, then the name leaf noff and the frame's d<n> (fi) → [vecOff]
+(defn w5-emit-vlit [mb node env n noff fi]
+  (loop [i 0]
+    (when (< i n)
+      (w6-emit-host-operand mb (vec-item node i) env)
+      (recur (inc i))))
+  (w5-emit-dcall mb noff fi)
+  (w6-mt-host))
+;; ── THE VECTOR LITERAL IN ONE CALL ── end
 ;; wuni-emit-vector — a VECTOR LITERAL [a b …] in a uni body (e.g. emit-new's
 ;; `plan`). vec_create then conj each element (a uni value — w6-emit-host-operand
 ;; boxes a raw scalar / interns a string / passes an offset). Returns the vec ROOT
@@ -13449,14 +13486,19 @@
 ;; coll-layout funcidx 0/1 = vc/vj, which in the uni layout are box_i32/box_f64) —
 ;; so the coll/cfn/w5k frames keep w5-emit-vector untouched, byte-identical.
 (defn wuni-emit-vector [mb node env]
-  (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
-  (let [n (ir-vec-count node)]
-    (loop [i 0]
-      (when (< i n)
-        (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
-        (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
-        (recur (inc i)))))
-  (w6-mt-host))
+  (let [vn (w5-vlit-n node)
+        noff (if (> vn 0) (w5-vlit-off) -1)]
+    (if (>= noff 0)
+      (w5-emit-vlit mb node env vn noff (w5-vlit-ufi vn))
+      (do
+        (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
+        (let [n (ir-vec-count node)]
+          (loop [i 0]
+            (when (< i n)
+              (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
+              (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
+              (recur (inc i)))))
+        (w6-mt-host)))))
 
 ;; wuni-emit-set — a SET LITERAL #{e0 e1 …} in a uni body. The generic w5-emit-set
 ;; hardcodes the coll ABI at (+ cb 2) = hm_create, which in the UNI layout (cb=0)
