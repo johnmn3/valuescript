@@ -1033,3 +1033,18 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier
   = p-next-on-e 0f61f69ec48 + p-arg-literal 0a991b02247 + p-desc-memo dbf77c920f2 + p-free-path 42a0c524e2d.
   FOR B: the kernel units are p-desc-memo (tally.vs, kernel.vs: two globals sets and one defn appended LAST) and
   p-free-path (bodies only, no defn added); p-arg-literal adds three program_runtime.vs rows at that module's end.
+
+READY — disp-1207/p-flush-pg 878eb743e6f — stored-map2 and every row that allocates or frees, native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:01 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel tally.vs, alloc.vs, eve.vs) kernel=yes verified=tier 1 GREEN (commit hook) not-verified=everything a kernel and pair show
+  Two commits (f8099b654b4, 878eb743e6f). Bodies only: no defn or global added, no index moves. Written out where
+  they run, with the same loads and atomics in the same order:
+  - the flush round's per-entry page and field addresses;
+  - tl_log_note's LOGGED flag;
+  - fl_pop's re-mark (page_of);
+  - eve_slot_resolve's region base and foreign-run first test;
+  - alloc_block / alloc_block_owned's thread id and page-queue check;
+  - fl_pop / fl_push's EH1 list.
+  MEASURED before, as shares of stored-map2's loop on pair 220fc409 (3,583 samples), not a result: 60 + 98 + 20 + 112
+  + 71 + 53 samples (about 11 %) sat in the calls removed and their bodies.
+READY — disp-1207/p-stored 3d61870d8fe — p-arg-literal + p-desc-memo + p-free-path + p-flush-pg pre-merged over 0f61f69ec48 — 2026-12-09 2:01 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; no merge conflicts not-verified=everything a pair shows
