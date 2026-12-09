@@ -29,9 +29,21 @@
 # build-and-pack.sh takes its key from this function (--key): one definition.
 # A pinned host is one whose block has a PIN_COMMIT. Exit 0: every pinned host's SOURCE_KEY is <rev>'s key. Exit 1:
 # a pinned host's pack is of other sources (or names none); the message names the host and both keys. Exit 2: usage.
+#
+# records/ AND EVERY RECORD'S SOURCE ARE OUT OF THE KEY (John 2026-12-09: "Finish that" — a records release's delta needs
+# no packs): a definition in a record's `source` file reaches a user as a delta of the records release (`vs release cut`),
+# which the session loads over the pair (vs-boot --manifest, with the delta's own natives) and the -e and REPL evaluators
+# take as source before their snap points (vs.repl.session/install-deltas!). No packed artifact is built from those files
+# but through the pair (src/vs/kernel/wasm/, in the key: a landing moves it) — the core variants are the pair's, and the
+# packed programs link the pair's core — and none is a front source (src/vs/main/front.sources: 0 of 165, 2026-12-09).
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
-src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' | sha16; }
+src_key() {
+  { echo; git grep -h '^source ' "$1" -- records/ 2>/dev/null | sed 's/^source //' | sort -u || true; } > "${TMPDIR:-/tmp}/check-pin-src.$$"
+  git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release|records)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' |
+    awk -F'\t' 'NR==FNR{s[$0]=1;next} !($2 in s)' "${TMPDIR:-/tmp}/check-pin-src.$$" - | sha16
+  rm -f "${TMPDIR:-/tmp}/check-pin-src.$$"
+}
 
 if [ "${1:-}" = --key ]; then
   src_key "${2:-HEAD}"

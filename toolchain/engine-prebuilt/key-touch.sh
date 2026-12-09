@@ -55,9 +55,11 @@ fi
 bkey=$(bash "$here/check-pin.sh" --key "$base")
 hkey=$(bash "$here/check-pin.sh" --key "$land")
 
-# the filter: src_key's own grep pattern, lifted from check-pin.sh's src_key line (the $'...' string)
-keyline() { git show "$1:toolchain/engine-prebuilt/check-pin.sh" 2>/dev/null | grep -m1 '^src_key()' || true; }
-pat=$(grep -m1 '^src_key()' "$here/check-pin.sh" | sed -n "s/.*grep -Ev \\\$'\\(.*\\)' | sha16.*/\\1/p")
+# the filter: src_key's own grep pattern, lifted from check-pin.sh's src_key (the $'...' string of its grep -Ev line;
+# src_key is one line before 2026-12-09 and a function body after, so both are read from its first line to its `}`)
+keybody() { awk '/^src_key\(\)/{p=1} p{print} p&&/}$/{exit}'; }
+keyline() { git show "$1:toolchain/engine-prebuilt/check-pin.sh" 2>/dev/null | keybody || true; }
+pat=$(keybody < "$here/check-pin.sh" | grep -m1 "grep -Ev \\$'" | sed -n "s/.*grep -Ev \\\$'\\(.*\\)' |.*/\\1/p")
 [ -n "$pat" ] || { echo "key-touch: cannot read src_key's filter from $here/check-pin.sh" >&2; exit 2; }
 pat=$(printf '%b' "$pat")   # the $'...' escapes: \t -> tab, \\. -> \.
 
@@ -70,6 +72,9 @@ if [ "$(keyline "$base")" = "$(keyline "$land")" ]; then echo "key-function: unc
 # changed paths (both sides of a rename, mode changes included), as ls-tree-shaped lines so the filter applies verbatim
 changed=$(git diff --raw --no-renames -z "$base" "$land" | tr '\0' '\n' | grep -v '^:' | sed 's/^/x x x\t/' || true)
 kin=$(printf '%s\n' "$changed" | grep -v '^$' | grep -Ev "$pat" | cut -f2 || true)
+# records' sources are out of the key too (check-pin.sh, 2026-12-09): the landing's record sources leave key-inputs
+rsrc=$( { echo; git grep -h '^source ' "$land" -- records/ 2>/dev/null | sed 's/^source //' | sort -u || true; } )
+kin=$(printf '%s\n' "$kin" | grep -v '^$' | grep -vxFf <(printf '%s\n' "$rsrc" | grep -v '^$'; echo ' ') || true)
 n=$(printf '%s\n' "$kin" | grep -c . || true)
 echo "key-inputs: $n files"
 if [ "$n" -gt 0 ]; then

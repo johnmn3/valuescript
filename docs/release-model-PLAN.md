@@ -206,7 +206,7 @@ index `releases.edn` there maps every version to its manifest sha (append-only),
    fixtures under `test/fixtures/release/caps/` (a delta calling an unauthorized cap refused at cut and at hydrate).
 3. `hydrate` against a local mirror (file://, then the artifacts branch): sha mismatch refused, idempotent, atomic switch.
 4. `upgrade` same-base and new-base, rollback by pointer; `bin/vs` wrapper + moved-manifest check.
-5. Engine-key narrowing in check-pin.sh / pin.h / fetch.sh.
+5. Engine-key narrowing in check-pin.sh / pin.h / fetch.sh. **2026-12-09 (Agent C, John: "Finish that"):** the pack key leaves out `records/` and every record's `source` file (check-pin.sh `src_key`; key-touch.sh reads the same), so a records-only delta needs no packs: the session loads it over the pair, with its natives per host (`vs release native`), and the `-e` / REPL evaluators take it as source before their snap points (`vs hydrate` writes `delta.forms`; `vs.repl.session/install-deltas!`; vs.c keys both snapshots by it). The pair stays in the key: a landing still moves it. NOT TESTED at this entry.
 6. Native cache fill (box linux-x86_64 VERIFIED; darwin cross-pack built, load NOT VERIFIED until John's Mac).
 7. The loader fix in vs-boot.c / vs-embed.c / vs-load-node.mjs (engine change; then one darwin CI pack), with the
    load-time cap refusal (§11).

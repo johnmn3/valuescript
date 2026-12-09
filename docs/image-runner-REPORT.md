@@ -1362,7 +1362,7 @@ Units, in dependency order (each: what · done bar (a check) · expected saving,
 8. **S4 on image records** (after 1; the harness runs today from scratch, §4). Bar: `fuse_rows.vs` compiled as image
    records (not session forms), best of 3 on a quiet box, against the linked pair, ratio per row, refused 0. Saving: none;
    it is the go/no-go for retiring the link. Restoring the harness into `test/perf/` is John's call.
-9. **Boot to the `-e` mark** (after 2–6): lazy bind at first call, or a bound-state snapshot (§5's embedder unit). Bar:
+9. **Boot to the `-e` mark** (after 2–6; 2026-12-09, Agent C: the `-e` and REPL evaluators now answer with the deltas after the pair without booting from records — `delta.forms` evaluated before their snap points (vs.repl.session/install-deltas!), the snapshot re-made at the prepare; a compiled caller inside the evaluator keeps its compiled body, as one inside the pair does. The record boot below is still not built): lazy bind at first call, or a bound-state snapshot (§5's embedder unit). Bar:
    `vs -e '(+ 1 2)'` from an image jar within 2× today's 33–65 ms. Saving: the 0.6–1.1 s up-front bind of 3,212 modules
    (VERIFIED, §5 table). Estimate of reachability NOT VERIFIED.
 10. **A killed vs-build kills its byform-link child; heavy.lock held through it is checked** (independent). Bar:
