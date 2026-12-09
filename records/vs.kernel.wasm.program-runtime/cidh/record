@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cidh
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d8793577da1d0bc7cad45dd675c77cbbc676f86d7a0b97365a0d46fb146873dc 4485
-module kbody k1.body sha256:89f3bd958555453c81508faf42b90c08f38a1ff3cf15177c367881e678eb3232 678 mode=k1
+module kbody k1.body sha256:ad043ec1ae6c3d1e8ea5de2f7d833e1972c24c2e65f6827b0c6bd27c550cf3d7 964 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

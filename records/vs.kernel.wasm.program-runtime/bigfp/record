@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bigfp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1e40171053faa1e6c7977b1eb690208b9cc667e64467f7bf42c000f08fb00792 70
-module kbody k1.body sha256:265944ee3d8e8ba5003b7753a4e734ee07a7c5e654c7b18d6d16209be3fd8219 17 mode=k1
+module kbody k1.body sha256:19a964ac947b68fb6826b49ef925d49840b7db96581c446dc94ed60bfc83378e 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

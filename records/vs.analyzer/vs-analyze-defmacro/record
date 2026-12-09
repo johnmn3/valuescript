@@ -2,36 +2,33 @@ vs-record 1
 name vs.analyzer/vs-analyze-defmacro
 source src/vs/analyzer.vs
 span sha256:c21fdb895c29eb81d7b8102ab1ae415b2abbbc2f06437976779beb67f73912b3 1688
-module fn fn.wasm sha256:8849e2171322196378670bb54745138bfaf950e3e11fa02639aab18950f802c7 1846 kind=1
+module fn fn.wasm sha256:8c5e380a52614b53a17fa6fa153462a80431ad5bb4d762cea85d641763bd0e90 1646 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/def-meta-kind"
 leaf fn 4 "deref"
 leaf fn 5 "vs.analyzer/def-meta-form"
-leaf fn 6 "vs.analyzer-scope/ns-context-abs"
-leaf fn 7 "nsc: not an NsContext (no NSCTX)"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.analyzer-scope/nsc-lang?"
-leaf fn 11 "defn"
-leaf fn 12 "merge"
-leaf fn 13 "clojure.core"
-leaf fn 14 "vs.reader-host/sym"
-leaf fn 15 "vs.analyzer/defn-meta-form"
-leaf fn 16 "macro"
-leaf fn 17 "vs.analyzer/accumulator-2"
-leaf fn 18 "vs.analyzer/reader-map"
-leaf fn 19 "vs.analyzer/accumulator-3"
-leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "do"
-leaf fn 22 "vs.analyzer/reader-symbol"
-leaf fn 23 "vs.analyzer/mx-defmacro!"
-leaf fn 24 "js-nth"
-leaf fn 25 "var"
-leaf fn 26 "vs.analyzer/accumulator-4"
-leaf fn 27 "vs.analyzer/vs-analyze"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "vs.analyzer-scope/nsc-lang?"
+leaf fn 8 "defn"
+leaf fn 9 "merge"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/defn-meta-form"
+leaf fn 13 "macro"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/reader-map"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "do"
+leaf fn 19 "vs.analyzer/reader-symbol"
+leaf fn 20 "vs.analyzer/mx-defmacro!"
+leaf fn 21 "js-nth"
+leaf fn 22 "var"
+leaf fn 23 "vs.analyzer/accumulator-4"
+leaf fn 24 "vs.analyzer/vs-analyze"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/user-def-meta?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

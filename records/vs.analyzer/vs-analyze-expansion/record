@@ -2,33 +2,35 @@ vs-record 1
 name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
 span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
-module fn fn.wasm sha256:ba3a66c80734a07a6f145747addefe74b5de74c47a0d344cecce3675adfb459f 2422 kind=1
+module fn fn.wasm sha256:8e71e97369b60f84f72eba9fd9a417e27957a8531a24f37d2f99d7138572e07e 2860 kind=1
 leaf fn 0 "declare"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/nsc-lang?"
-leaf fn 3 "vs.analyzer/vs-declare-lang"
-leaf fn 4 "vs.analyzer/def-meta-kind"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer/def-meta-form"
-leaf fn 8 "vs.analyzer-scope/ns-context-abs"
-leaf fn 9 "nsc: not an NsContext (no NSCTX)"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "defn"
-leaf fn 13 "reset!"
-leaf fn 14 "defmulti"
-leaf fn 15 "vs.analyzer/defmulti-meta-form"
-leaf fn 16 "defn-"
-leaf fn 17 "vs.analyzer/defn-meta-form"
-leaf fn 18 "js-nth"
-leaf fn 19 "--vs-private/"
-leaf fn 20 "str"
-leaf fn 21 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 22 "vs.analyzer/apply-macro"
-leaf fn 23 "vs.analyzer/rt-loc-macro"
-leaf fn 24 "vs.analyzer/vs-analyze"
-inline vs.analyzer-scope/nsc-mark-private!
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/cljs-spelled"
+leaf fn 7 "vs.analyzer/ns-add-def"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/__vs-internId"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/form-vec"
+leaf fn 13 "vs.analyzer/def-meta-kind"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "vs.analyzer/def-meta-form"
+leaf fn 17 "defn"
+leaf fn 18 "reset!"
+leaf fn 19 "defmulti"
+leaf fn 20 "vs.analyzer/defmulti-meta-form"
+leaf fn 21 "defn-"
+leaf fn 22 "vs.analyzer/defn-meta-form"
+leaf fn 23 "vs.analyzer-scope/nsc-mark-private!"
+leaf fn 24 "vs.analyzer/apply-macro"
+leaf fn 25 "vs.analyzer/rt-loc-macro"
+leaf fn 26 "vs.analyzer/vs-analyze"
 inline vs.analyzer/user-def-meta?
+inline vs.analyzer/vs-declare-lang
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

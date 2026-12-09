@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-read
 source src/vs/analyzer.vs
-span sha256:6a7946995a0f9e7a9af3e585b8d005dfa651c697d37ea2a5bc9623a7c6e89041 1439
-module fn fn.wasm sha256:9a14fc5ec95e9b65b580760ca46229cdb111540ae5ac26d5626e6bec743ce95d 7681 kind=1
+span sha256:ab5c1633dfb94ef51d6266574885ca266a84590493c5760e21cf1613a6584d10 1848
+module fn fn.wasm sha256:2f730da448b518cdffa7093ad3c51eaf5cb3fa71ae495907e153f8dbb428cea3 8191 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/form-mentions?"
@@ -45,4 +45,4 @@ inline vs.analyzer/ua-refuse!
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tracked
 layout value collection
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/kw-eq-call?
 source src/vs/analyzer.vs
 span sha256:564eceee714db9434f453afdf12281eb10d7b70d25993a5cbb58933811f5a86c 477
-module fn fn.wasm sha256:82a85e68092955d7e48857e1fd01b6872d9c56a11bcbcc2a738bf720e26e6134 3117 kind=1
+module fn fn.wasm sha256:85678cdcc20942cd2be733848bc46bee4c415f2df63fcb9f71af586b2372c5c9 2725 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/nsc-lang?"
@@ -11,17 +11,11 @@ leaf fn 4 "="
 leaf fn 5 "not="
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.analyzer-scope/sc-lookup"
-leaf fn 8 "local"
-leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 10 "vs.analyzer-scope/ns-context-abs"
-leaf fn 11 "nsc: not an NsContext (no NSCTX)"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-leaf fn 14 "/"
-leaf fn 15 "str"
-leaf fn 16 "vs.analyzer-scope/nsc-resolve-refer"
-inline vs.analyzer-scope/nsc-resolve
+leaf fn 8 "vs.analyzer-scope/bind-scope"
+leaf fn 9 "local"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve"
+leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/num-ns?
 inline vs.analyzer/scope-local
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

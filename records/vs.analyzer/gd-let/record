@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/gd-let
+source src/vs/analyzer.vs
+span sha256:bc6bd9dd9b76ccd34db14a96883accc73f2a7b73362b2a579e564992203238ea 103
+module fn fn.wasm sha256:de7a5270b7acdb9aa3ee62f2d1ef85f4666591b7276ac7962209c60146991b1f 468 kind=1
+leaf fn 0 "let"
+leaf fn 1 "vs.analyzer/reader-symbol"
+leaf fn 2 "vs.analyzer/make-vector"
+leaf fn 3 "vs.analyzer/accumulator-3"
+leaf fn 4 "vs.analyzer/make-list"
+layout none
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

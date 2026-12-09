@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/gd-get-call?
+source src/vs/analyzer.vs
+span sha256:300a5503fd8d55bff006c26eb804bd4f1c02ab2c1f76eca556e678cefa95dbdf 179
+module fn fn.wasm sha256:5221d0df65f258d2f7f1d78ed9126519c054b5b59d36f88eaa62ccb0fba01d75 1132 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "get"
+leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 4 "vs.analyzer/java-lowering?"
+leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+inline vs.analyzer/gd-site?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

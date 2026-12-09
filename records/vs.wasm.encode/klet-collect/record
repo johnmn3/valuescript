@@ -14,8 +14,4 @@ leaf fn 7 "vs.compiler-utils/acc+"
 leaf fn 8 "vs.wasm.encode/klet-collect"
 inline vs.wasm.encode/head?
 layout value
-<<<<<<< HEAD
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

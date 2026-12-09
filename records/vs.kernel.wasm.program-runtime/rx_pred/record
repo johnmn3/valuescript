@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_pred
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:18bad480ac43a7816746795a6be06d1f2c98d7056e950d18eb003ec2668d6471 271
-module kbody k1.body sha256:0d9ecfda15d401379d1242d625481e888164c2d271fb3aa0b6c4706d04a08351 48 mode=k1
+module kbody k1.body sha256:a71949609fb9235bf0650507e5c2641240c1af20b8e7166579d2a9a18f82a41f 48 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:pred"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

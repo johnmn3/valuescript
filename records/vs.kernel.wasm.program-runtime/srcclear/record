@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/srcclear
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9feb064141b061a87cddde1d370c173620ace0480c5624b7f5a4e8962445fe54 797
-<<<<<<< HEAD
-module kbody k1.body sha256:cdbc89d50d257fc210c181abfcde6cea392bbd2099c9f40e9d59a3a456af428e 125 mode=k1
+module kbody k1.body sha256:2fa1539d383c3e497c2a9e982f30ac7fcb809af3d50fc24bbbdaca9995de2815 191 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-srcClear"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:2d8ea1d40e8257254eb966fd52200297877bffcd102917fe94f11bafbec1fe7e 125 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:__vs-srcClear"
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,13 +2,9 @@ vs-record 1
 name vs.analyzer/ksr-qname
 source src/vs/analyzer.vs
 span sha256:312be65f6f0623a6c1880774c5b0053baacfb4c83928c3a45264197ac7772b34 71
-module fn fn.wasm sha256:81e4431b2a9729f30acbfafcb88356f223377555fe6116205bbe12ed0a7626ab 599 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "/"
-leaf fn 5 "str"
-inline vs.analyzer-scope/nsc-name
-layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+module fn fn.wasm sha256:9ef5099a86e2aff418cbb5135810eba69f4d15c249d5f9e3ee7460b435f25ba9 381 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "/"
+leaf fn 2 "str"
+layout none
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/esc-zh-loop
 source src/vs/analyzer.vs
-span sha256:b3d881935f19fcfca58c0a06314199dd66af6ad7c8c15e48017f59693e8ec1dc 1017
-module fn fn.wasm sha256:21685fafd66ec4bd45b4b309158dd8bd163f90e35ffe224ca36e1086df1e9754 4300 kind=1
+span sha256:df1916d5142b4cc8d516c05828bcff2a3c3a6d4d7b77038bf2ad2c78d20ce76a 1252
+module fn fn.wasm sha256:846e92f9686ea11e99e113c4b4b4acee42e2a00993a06703b4d05f6a5b2e7b82 4585 kind=1
 leaf fn 0 "vs.analyzer/zh-on?"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer/esc-zh-shadowed?"
@@ -12,28 +12,33 @@ leaf fn 5 "deref"
 leaf fn 6 "vs.analyzer/zh-caps-emitted"
 leaf fn 7 "vs.analyzer/zh-n"
 leaf fn 8 "vs.analyzer/zh-site-vars"
-leaf fn 9 "vs.analyzer/reader-accum-new"
-leaf fn 10 "js-nth"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/zh-loop-site"
-leaf fn 14 "form-count"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.analyzer/esc-trace-on"
-leaf fn 17 "VS_ESC_TRACE"
-leaf fn 18 "System/getenv"
-leaf fn 19 "1"
-leaf fn 20 "reset!"
-leaf fn 21 "VS_ESC_TRACE "
-leaf fn 22 "zh loop: owned accumulator in place"
-leaf fn 23 "str"
-leaf fn 24 "println"
-leaf fn 25 "zh loop: not linear, as written"
-leaf fn 26 "zh loop: needs a helper, as written"
-leaf fn 27 "zh loop handed "
-leaf fn 28 "pr-str"
-leaf fn 29 "zh loop: off or shadowed"
+leaf fn 9 "vs.analyzer/zh-hoist-lets"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "reset!"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/zh-loop-site"
+leaf fn 16 "form-count"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.analyzer/esc-trace-on"
+leaf fn 19 "VS_ESC_TRACE"
+leaf fn 20 "System/getenv"
+leaf fn 21 "1"
+leaf fn 22 "VS_ESC_TRACE "
+leaf fn 23 "zh loop: owned accumulator in place"
+leaf fn 24 "str"
+leaf fn 25 "println"
+leaf fn 26 "let"
+leaf fn 27 "vs.analyzer/reader-symbol"
+leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "zh loop: not linear, as written"
+leaf fn 31 "zh loop: needs a helper, as written"
+leaf fn 32 "zh loop handed "
+leaf fn 33 "pr-str"
+leaf fn 34 "zh loop: off or shadowed"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

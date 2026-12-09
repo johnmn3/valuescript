@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/tag-sym-resolves?
 source src/vs/analyzer.vs
 span sha256:ca083e4d6ffe9db0e4b188491fc79b8808fddf77572d7b359c62588ae2edb7f2 860
-module fn fn.wasm sha256:6af25d4fb32ddb19caa001c9baf59d7a3294e5752ade55a29a13e57393b66e20 4445 kind=1
+module fn fn.wasm sha256:8071e49d4732e4e94cb62b2a9a88ab25c03aa81ff500916116ddc3c9f415a953 2978 kind=1
 leaf fn 0 "vs.analyzer/cljs-spelled"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
@@ -10,23 +10,12 @@ leaf fn 3 "vs.analyzer/java-core-name"
 leaf fn 4 "vs.analyzer/text-core-name"
 leaf fn 5 "vs.analyzer/num-core-name"
 leaf fn 6 "vs.analyzer/core-var?"
-leaf fn 7 "vs.analyzer-scope/core-private-names"
-leaf fn 8 "lookup-value"
-leaf fn 9 "count"
-leaf fn 10 "nth"
-leaf fn 11 "values-equal"
-leaf fn 12 "--vs-exclude/"
-leaf fn 13 "str"
-leaf fn 14 "--vs-only-restricted"
-leaf fn 15 "--vs-only/"
-leaf fn 16 "vs.analyzer/java-class-symbol"
-leaf fn 17 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 18 "vs.analyzer-scope/ns-registry"
-leaf fn 19 "deref"
-leaf fn 20 "vs.analyzer-scope/nsc-name"
-leaf fn 21 "clojure.core"
-inline vs.analyzer-scope/nsc-core-private?
-inline vs.analyzer-scope/nsc-core-referred?
-inline vs.analyzer-scope/nsc-registered
+leaf fn 7 "vs.analyzer-scope/nsc-core-private?"
+leaf fn 8 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 9 "vs.analyzer/java-class-symbol"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 11 "vs.analyzer-scope/nsc-registered"
+leaf fn 12 "clojure.core"
+leaf fn 13 "values-equal"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

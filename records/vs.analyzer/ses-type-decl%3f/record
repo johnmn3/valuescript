@@ -2,26 +2,20 @@ vs-record 1
 name vs.analyzer/ses-type-decl?
 source src/vs/analyzer.vs
 span sha256:9278470f5d501a875244a15d3c503c4861e2988cd335bf642cafa525e0a868ca 255
-module fn fn.wasm sha256:0a7f9628b19a8698725e6d89c1d8e89e6d5441e8569ff8137135af1758f412e3 2310 kind=1
+module fn fn.wasm sha256:6fd5df49c824d704bb63727038d3f05742b987b32c3a8f569c9a39fafdb07aca 1538 kind=1
 leaf fn 0 "vs.core/prog-h-load-ns"
-leaf fn 1 "vs.analyzer-scope/ns-registry"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "values-equal"
+leaf fn 1 "vs.analyzer-scope/nsc-registered"
+leaf fn 2 "vs.analyzer/cljs-dialect"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
 leaf fn 5 "vs.analyzer-scope/nsc-name"
-leaf fn 6 "vs.analyzer/cljs-dialect"
-leaf fn 7 "vs.analyzer-scope/ns-context-abs"
-leaf fn 8 "nsc: not an NsContext (no NSCTX)"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
-leaf fn 11 "vs."
-leaf fn 12 "vs.analyzer/cljs-mutable-fields"
-leaf fn 13 "form-count"
-leaf fn 14 "greater-than"
-leaf fn 15 "vs.analyzer/cljs-type-part"
-leaf fn 16 "vs.analyzer/java-type-part"
-inline vs.analyzer-scope/nsc-registered
+leaf fn 6 "vs."
+leaf fn 7 "vs.analyzer/cljs-mutable-fields"
+leaf fn 8 "form-count"
+leaf fn 9 "greater-than"
+leaf fn 10 "vs.analyzer/cljs-type-part"
+leaf fn 11 "vs.analyzer/java-type-part"
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-type-form?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

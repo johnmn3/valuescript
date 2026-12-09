@@ -4,5 +4,4 @@ vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/sc-throw!
 vs.analyzer/check-reserved-name
 vs.analyzer/note-def
-vs.core/rt-drop-own
 vs.macros/defn-core
