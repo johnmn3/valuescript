@@ -14,5 +14,10 @@
 ;; requires it, and without it every vs.thread program compiled eve.thread's 7 sources in front of itself — MEASURED on
 ;; CP30's pair: A1's future_join_hold_test WALLED at its 300 s compile bound, `(vs.thread/future 42)` 11-20 min. The
 ;; fifth root adds exactly those 7 sources (eve/thread.cljc and eve/thread/*.cljc, 2,590 lines): 146 closure sources.
+;; THE JAVA PRELUDE, whole (K6, 2026-12-09): after these roots' closure, toolchain/eve-closure.txt lists every other
+;; class file under src/java and src/clojure (119), in require order, minted with eve's (eve-mint over the prelude's
+;; sources), so a Clojure program links its Java prelude from records and compiles none of it. MEASURED before
+;; (usermanager on the K6 pair da57e7541ab9dac5): 57 of those files compiled in front of the program, java.io.File,
+;; java.net.URI and clojure.java.io the largest (44, 43 and 41 forms).
 (ns vs.eve-stream
   (:require [eve.flat.chunk] [eve.map] [eve.vec] [eve.atom] [eve.thread]))
