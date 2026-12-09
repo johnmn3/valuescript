@@ -30559,7 +30559,26 @@
        (wasm/when (wasm/zero? (mapp x)) (wasm/return (box_bool 0)))
        (box_bool (wasm/not= (wasm/bit-and (wasm/i32-load8-u x :offset 325) 64) 0)))
      (wasm/defn tr_assoc {:export "prog:vs.core/rt-transient-assoc"} [t k v]
-       (wasm/let [x 0 c 0 srt 0 idx 0 b 0 dfr 0]
+       (wasm/let [x 0 c 0 srt 0 idx 0 b 0 dfr 0 d :- :f64 0]
+         ;; THE TRANSIENT'S NUMBER KEY (P, 2026-12-09): an integer key ($ksw_iv: a raw scalar or an INT32 box) of a map
+         ;; neither sorted nor array-ordered is written in THIS thread's KEY SCRATCH ($tk_assoc, at the module's end), not
+         ;; minted and freed. This is the path below, step for step: scanon answers k for an unsorted map; k7tokey's leaf
+         ;; for such a k is kmap.vs tkn's [0][its double]; aord_tadd returns at once for a map that is not ordered; and
+         ;; hm_assoc_mut_off copies the key's bytes into the node, so the leaf was dead after it ("the mint is dead"
+         ;; below). MEASURED before (pair 220fc409133a1236, perf of the scoreboard, /dev/shm/p-prof/Gsd.data,
+         ;; 2026-12-09): of map-assoc's 616 samples, k7tokey's mint and its free were 101 (kcanon_elt -> tkn ->
+         ;; km_mk_leaf: alloc_block, string_create, free_block_off; then this row's free_block_off).
+         (wasm/when (ksw_iv k)
+           (wasm/when (wasm/zero? (sortedp t))
+             (wasm/when (wasm/zero? (aordp t))
+               (wasm/set! d (wasm/f64-convert-i32-u k))
+               (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+               (wasm/set! dfr (kernel/eve_defer_seal_set 1))
+               (wasm/when (wasm/< (pg_tk_assoc t d v) 0)
+                 (oom_map))   ;; the slab is exhausted (H7, as below)
+               (wasm/drop (kernel/eve_defer_seal_set dfr))
+               (store_bump)
+               (wasm/return t))))
          (wasm/set! k (scanon t k))   ;; a sorted map keeps the key that compares 0 (GAP-COLL-1); numbers too
          (wasm/set! x (k7tokey k))
          ;; an allocation's sentinel (H7, MD-1 C5): the slab is exhausted — the persistent rows' message, then the trap
@@ -95721,6 +95740,44 @@
              (wasm/return (rk_scat_int a b)))))
        a)
      ;; ── THE STR DOOR AT THE CALL ── end
+     ;; ── THE TRANSIENT'S NUMBER KEY (P, 2026-12-09) ── appended, so no function index moves.
+     ;; assoc! of the number d's key into the transient root t, its value v ($tr_assoc's integer arm): the key k7tokey would
+     ;; mint — kmap.vs tkn's leaf, the tag 0 and d's eight bytes — written as a STRING_LEAF @+64 of THE KEY SCRATCH
+     ;; ($key_scratch: thw_memo 4, 2 KB, this thread's own; the header string_create writes, the CID's two words, the
+     ;; length 9 @+16, the index word 0 @+20, the key @+24), and kernel hm_assoc_mut_off over it, which hashes the key's
+     ;; span and copies its bytes into the node (hamt.vs: the staging is its caller's, freed by $tr_assoc's mint path
+     ;; right after). Rule 12's scratch: (a) a ThreadUnsafe global's block, never published; (b) no value names it once
+     ;; the call returns — the node holds a copy; (c) every byte read is written here first; (d) the block is the
+     ;; thread's for the instance's life, its bytes rewritten by each use. The keyword memo @2040 is voided first, as
+     ;; $num_probe voids it: the bytes past +32 are no longer a keyword's. The key is written INSIDE the guard's
+     ;; try ($pg_tk_assoc): a serve that waits (pm_serve_g) may run a get on this thread, which rewrites the scratch, and
+     ;; the retry writes the key again before the kernel reads it.
+     (wasm/defn- tk_assoc [t :- :i32 d :- :f64 v :- :i32]
+       (wasm/let [x 0]
+         (wasm/set! x (key_scratch))
+         (wasm/i32-store x -1 :offset 2040)                                       ;; the keyword memo is void
+         (wasm/set! x (wasm/+ x 64))
+         (wasm/i64-store x (wasm/i64-const "-7523094288207667918"))             ;; STRING_LEAF_CID_LO
+         (wasm/i64-store x (wasm/i64-const "-6148914691236517206") :offset 8)   ;; STRING_LEAF_CID_HI
+         (wasm/i32-store x 9 :offset 16)
+         (wasm/i32-store x 0 :offset 20)
+         (wasm/i32-store8 x 0 :offset 24)                                         ;; tkn's number-kind tag
+         (wasm/f64-store (wasm/+ x 25) d)                                         ;; its double, as tkn stores it
+         (k_hm_assoc_mut_off t x v)))
+     (wasm/defn- pg_tk_assoc [t :- :i32 d :- :f64 v :- :i32]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (tk_assoc t d v))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; ── THE TRANSIENT'S NUMBER KEY ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
