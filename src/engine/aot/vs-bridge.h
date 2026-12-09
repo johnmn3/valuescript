@@ -259,6 +259,80 @@ static void proc_signal_kids(int first, int last) {
 }
 static int KID_NEXT = 1;
 
+/* THE TREE (image-runner-REPORT §11 unit 10): a killed host takes every program it started with it, grandchildren
+ * included. proc_signal_kids reaches a child and a :session child's group, but a child that starts its own group
+ * escapes it — coreutils `timeout` does (setpgid(0,0)), and price-guard runs byform-link under one. MEASURED
+ * 2026-12-05 (REPORT §7, run 2): vs-build killed by `timeout 720`, its byform-link's `timeout -k 30 702 bash
+ * …/toolchain/byform-link` ran on 2 min to BYFORM-LINK DONE under no lock. So with --host this process is the child
+ * subreaper of everything it starts (proc_tree_arm): an orphaned descendant is reparented HERE, not to init, and on a
+ * SIGTERM/SIGHUP/SIGINT proc_kill_tree SIGKILLs every child — and the group a child leads — then the orphans each
+ * death hands up, until no child is left (at most ~2 s). A normal exit keeps proc_signal_kids's reach: a descendant
+ * the program meant to outlive it still goes to init. Linux only (PR_SET_CHILD_SUBREAPER, /proc); elsewhere a no-op.
+ * Async-signal-safe: open/read/close/getdents64, kill, killpg, waitpid, nanosleep — no stdio, no malloc. */
+#if defined(__linux__)
+#include <sys/prctl.h>
+#include <sys/syscall.h>
+static void proc_tree_arm(void) { prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0); }
+/* /proc/<pid>/stat's ppid and pgrp (fields 4 and 5, after the parenthesized comm); 0 when unreadable */
+static int proc_stat_ids(const char *pid, pid_t *ppid, pid_t *pgrp) {
+  char path[64] = "/proc/", buf[512];
+  size_t n = 6;
+  for (const char *c = pid; *c && n < sizeof path - 6; c++) path[n++] = *c;
+  memcpy(path + n, "/stat", 6);
+  int fd = open(path, O_RDONLY | O_CLOEXEC);
+  if (fd < 0) return 0;
+  ssize_t r = read(fd, buf, sizeof buf - 1);
+  close(fd);
+  if (r <= 0) return 0;
+  buf[r] = 0;
+  char *p = 0;
+  for (char *q = buf; *q; q++) if (*q == ')') p = q;   /* the LAST ')': a comm may hold one */
+  if (!p || !p[1] || !p[2] || !p[3]) return 0;
+  p += 4;                                              /* past ") S " */
+  long v[2] = {0, 0};
+  for (int k = 0; k < 2; k++) {
+    while (*p == ' ') p++;
+    if (*p < '0' || *p > '9') return 0;
+    while (*p >= '0' && *p <= '9') v[k] = v[k] * 10 + (*p++ - '0');
+  }
+  *ppid = (pid_t) v[0];
+  *pgrp = (pid_t) v[1];
+  return 1;
+}
+static void proc_kill_tree(void) {
+  pid_t self = getpid(), own = getpgrp();
+  for (int round = 0; round < 400; round++) {          /* 5 ms a round: ≤ 2 s */
+    int st;
+    pid_t w;
+    while ((w = waitpid(-1, &st, WNOHANG)) > 0) {}
+    if (w < 0 && errno == ECHILD) return;              /* no child left, live or dead */
+    int fd = open("/proc", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd < 0) return;
+    char buf[8192];
+    long n;
+    while ((n = syscall(SYS_getdents64, fd, buf, sizeof buf)) > 0)
+      for (long at = 0; at < n;) {
+        unsigned short reclen;
+        memcpy(&reclen, buf + at + 16, sizeof reclen);   /* linux_dirent64: d_ino 8, d_off 8, d_reclen 2, d_type 1, d_name */
+        const char *nm = buf + at + 19;
+        at += reclen;
+        if (*nm < '1' || *nm > '9') continue;
+        pid_t pid = 0, ppid, pgrp;
+        for (const char *c = nm; *c >= '0' && *c <= '9'; c++) pid = pid * 10 + (*c - '0');
+        if (!proc_stat_ids(nm, &ppid, &pgrp) || ppid != self) continue;
+        if (pgrp == pid && pgrp != own) killpg(pgrp, SIGKILL);   /* a group the child leads: `timeout`'s, a :session's */
+        kill(pid, SIGKILL);
+      }
+    close(fd);
+    struct timespec ts = {0, 5000000};
+    nanosleep(&ts, 0);
+  }
+}
+#else
+static void proc_tree_arm(void) {}
+static void proc_kill_tree(void) {}
+#endif
+
 static int tmpfd(void) {
   const char *d = getenv("TMPDIR");
   char p[4200];

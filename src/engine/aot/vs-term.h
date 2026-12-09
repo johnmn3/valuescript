@@ -183,6 +183,7 @@ static void *t_pump(void *unused) {
       else if (s == SIGINT || s == SIGQUIT) t_event("\x03", 1);
       else if (s == SIGTERM || s == SIGHUP) {   /* the programs proc started go with this one, as the Python hosts killed theirs */
         proc_signal_kids(SIGINT, SIGKILL);      /* a :session child's group, so eve's thread servers go with bb */
+        proc_kill_tree();                       /* and every descendant: THE TREE (vs-bridge.h) */
         term_restore();
         _exit(128 + s);
       }
