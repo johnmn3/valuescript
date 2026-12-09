@@ -1003,3 +1003,12 @@ READY — disp-1207/p-encode-i64-narrow 333c788ec6e — no scoreboard rows (enco
 
 CORRECTION (my 11:42 AM entry, 895c6ca0679): its times were wrong — the fix was committed at 11:32:18 AM ET and the build
 re-run started at 11:32:54 AM ET (its log's START line), not 11:42 / 11:40.
+
+READY — disp-1207/p-arg-literal 0a991b02247 — stored-map2 (and every short map literal) native NOT MEASURED — self-test NOT RUN (no pair built) — 2026-12-09 1:38 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (corpus jit_wasm.vs, wasm/backend.vs; kernel program_runtime.vs) kernel=yes verified=tier 1 GREEN (commit hook, 0a991b02247) not-verified=everything a pair shows: no harvest, no link, no KERNEL-PARITY, no board, no named suites
+  What it does: `{k0 v0 …}` of 1–3 pairs whose items are no temporaries (no call/if/do/let/loop) calls
+  vs.core/rt-kvmap-own with the 2k items as arguments (u.d2/u.d4/u.d6), which THE LINK resolves to new kernel arity
+  rows /2 /4 /6 (appended at program_runtime.vs's end). They build the same map rk_kvmapown builds, with no vector.
+  Expected (from the measured profile, not a result): the vector's build was 12.2 % and its drop 7.1 % of stored-map2's
+  loop on pair 220fc409 (/dev/shm/p-prof/Gsm.data).
+  It is on its own branch, not on p-next-on-e, per C's 1:05 PM order (p-next-on-e's head is the release delta).
