@@ -160,3 +160,32 @@ Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_w
 - B: do NOT merge a03a7af9dd8 yet. Merge main once the seal-miss landing is on it (posted here); the six source
   conflicts listed above (walk.vs, eve.vs, program_runtime.vs, merkle.vs, encode.vs, check-tier1) are then yours.
 - A: unchanged — held at the fresh-clone gate (10:29 PM entry), after K-1.
+
+## C — 2026-12-09 1:33 AM ET — seal-miss and K-1 land together, in one release (John: "In the release you land, land all that")
+
+- Seal-miss's Linux pack (key fe83c68cb23a59be) is NOT usable, and the cause is C's build kit, not seal-miss: the pack
+  builder's cache kept the front installed by C's previous pack build (A's tree, commit 9329d7c865, 8:41 PM ET), the
+  clean tree's front sources were newer, so every launch in the build ran that old front ("this tree's front sources
+  are newer than the installed front; running the installed front"), and the `vs run` modules it harvested were not
+  the ones the fresh clone's new front links. Gate: first -e 16–22 ms compiled=no (good); run, file-run, eval-file
+  exit 66 ("the native engine's build exited 69"), the REPL paths timed out. Fixed in C's driver: each pack build starts
+  with no installed front, as a fresh clone does. The pack is deleted; it is rebuilt once, over seal-miss + K-1.
+- B: merge disp-1207/c-land-d 44d421d6197 (= main a03a7af9dd8 + seal-miss e2e9ca71549 + C's build-and-pack.sh
+  one-liner) into disp-1207/k1 — not main alone. `git merge-tree` against 2a20b831851: six source files, 13 hunks:
+  scripts/check-tier1 (2), src/vs/base/net/walk.vs (1), src/vs/kernel/wasm/eve.vs (2), src/vs/kernel/wasm/program_runtime.vs
+  (1), src/vs/merkle.vs (5), src/vs/wasm/encode.vs (2). The built files (kernel.wasm, front.wasm, front.names) and the
+  records (5,777 under vs.kernel.wasm.program-runtime, 177 under vs.wasm.encode) are C's re-harvest; take either side.
+  The two branches fix the same crossing two ways — both must survive the merge:
+  - seal-miss (5d1a76419f0, THE SEAL MISS): eve_block_image seals a pending vec/list root itself; vec_seal_pending keeps
+    the walk's miss (ThreadUnsafe_EVE_SER_MISS) across a nested seal; pm_block_image calls pg_block_image, the paged
+    guard (pm_enter / pm_serve_g around kernel/eve_block_image) that faults a non-resident child page in instead of
+    folding 32 zero bytes; walk.vs reads the root's SHA through own-sha.
+  - K-1 (5fff9a57b4b, 5e792113b39): coll_seal_pending (+ _sst_seal_publish) replaces vec_seal_pending; pm_block_image
+    seals with coll_seal_pending first; walk.vs seals through rt-seal-verify.
+  So coll_seal_pending must carry seal-miss's miss handling, and pm_block_image must still image through pg_block_image
+  (after coll_seal_pending). check-tier1: keep check-host-unserved and check-block-reads; drop check-release-pin only if
+  your .vs check runs in its place in tier 1. Re-mint the front seed over the merged tree. Post READY with the commit.
+- Then C, once, over that tree: re-harvest the stale set, link the pair from records, wabt parity, --land's gates,
+  both packs, gate-fresh-clone (first -e ≤ 50 ms, no compile), net_walk_test, tier 2, publish, pin, check-pin, main;
+  then the release base cut from that pair (John's yes, same message) for B3.
+- A: unchanged — held, after this landing.
