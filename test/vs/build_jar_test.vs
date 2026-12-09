@@ -131,3 +131,45 @@
           caps (jar/jar-caps (jar/pack-jar lock "//fx:empty" "empty" {:vs ""}))]
       (is (= {:vs #{}} (:caps caps)))
       (is (= #{} (get-in caps [:namespaces "empty" :vs :proven]))))))
+
+(def crc-ents [{:name "b/record" :sha "s-b" :bytes "vs-record 1\nname b\n"}
+               {:name "a/fn.wasm" :sha "s-a" :bytes "\u0000asm\u0001\u0000\u0000\u0000ÿ\u0080"}
+               {:name "c/empty" :sha "s-c" :bytes ""}
+               {:name "d/nosha" :bytes "123456789"}])
+
+(deftest crc-cache-identical
+  (testing "image-runner-REPORT §11 unit 11: a record line carries the CRC-32 beside the sha"
+    (is (= "x s crc32:cbf43926" (jar/crc-line "x" "s" 3421780262)))
+    (is (= {:sha "s" :crc 3421780262} (get (jar/read-crc-lines "x s crc32:cbf43926\nnot a line\n") "x"))))
+  (testing "a CRC is reused only for an unchanged sha; an entry with no sha is computed"
+    (let [cache (jar/read-crc-lines (jar/crc-lines crc-ents))]
+      (is (= 3 (count cache)))
+      (is (= 3 (count (filter :crc (jar/with-cached-crcs crc-ents cache)))))
+      (is (nil? (:crc (first (jar/with-cached-crcs (assoc-in crc-ents [0 :sha] "s-new") cache)))))))
+  (testing "the full-set walk (sorted entries beside the cache's rows) gives the map lookup's result"
+    (let [text (jar/crc-lines crc-ents)
+          sorted (vec (sort-by :name crc-ents))
+          changed (assoc-in sorted [1 :sha] "s-new")]
+      (is (= "a/fn.wasm" (first (first (jar/crc-rows text)))))
+      (is (= (jar/with-cached-crcs sorted (jar/read-crc-lines text)) (jar/with-crc-text sorted text)))
+      (is (= (jar/with-cached-crcs changed (jar/read-crc-lines text)) (jar/with-crc-text changed text)))
+      (is (nil? (:crc (nth (jar/with-crc-text changed text) 1))))
+      (is (= 2 (count (filter :crc (jar/with-crc-text (vec (rest sorted)) text)))))
+      (let [junk (str "junk\n" text "zzz not a line\n")
+            added (vec (sort-by :name (conj crc-ents {:name "b0/new" :sha "s-n" :bytes "x"})))]
+        (is (= (jar/with-cached-crcs sorted (jar/read-crc-lines junk)) (jar/with-crc-text sorted junk)))
+        (is (= (jar/with-cached-crcs added (jar/read-crc-lines text)) (jar/with-crc-text added text)))
+        (is (= 3 (count (filter :crc (jar/with-crc-text added text))))))
+      (is (= (apply str (map (fn [e] (str (jar/crc-line (:name e) (:sha e) (jar/crc32 (:bytes e))) "\n"))
+                             (filter :sha sorted)))
+             text))))
+  (testing "zip64-store's local records are zip-store's byte for byte (only the central rows' version and the ends differ)"
+    (let [c (jar/zip-store crc-ents) z (jar/zip64-store crc-ents) n (count c)
+          cd-off (+ (.charCodeAt c (- n 6)) (* 256 (.charCodeAt c (- n 5))))]
+      (is (= (.slice c 0 cd-off) (.slice z 0 cd-off)))
+      (is (= (+ (count c) 76) (count z)))))
+  (testing "two cached packs are byte-identical to the uncached pack, classic and ZIP64"
+    (let [once (jar/with-cached-crcs crc-ents (jar/read-crc-lines (jar/crc-lines crc-ents)))
+          twice (jar/with-cached-crcs crc-ents (jar/read-crc-lines (jar/crc-lines once)))]
+      (is (= (sha/hex (jar/zip-store crc-ents)) (sha/hex (jar/zip-store once)) (sha/hex (jar/zip-store twice))))
+      (is (= (sha/hex (jar/zip64-store crc-ents)) (sha/hex (jar/zip64-store once)) (sha/hex (jar/zip64-store twice)))))))
