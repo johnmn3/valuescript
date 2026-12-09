@@ -162,7 +162,7 @@ front="$tree/src/vs/main/front.wasm"
 kernel="$tree/src/vs/kernel/wasm/valuescript.wasm"
 core="$tree/src/vs/kernel/wasm/valuescript-core.wasm"
 [ -f "$front" ] && install_obj "$front" front
-[ -f "$kernel" ] && install_obj "$kernel" kernel
+for k in "$kernel" "${kernel%.wasm}-dev.wasm"; do if [ -f "$k" ]; then install_obj "$k" "$(basename "$k" .wasm)"; fi; done   # the dev image: `vs run` (THE INCREMENTAL RUN) loads it
 [ -f "$core" ] && install_obj "$core" core
 # THE PINNED RELEASE TOOL (toolchain/release.pin; docs/release/RELEASE-MODEL.md): bin/vs runs it from the release store
 # on vs-aot only when its object is here (VS_AOT_NO_COMPILE), else on wasmtime — John's M5 receipt
