@@ -811,3 +811,9 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
   as the test, read only on a tail hit. One file, program_runtime.vs ($var_lookup + $core_roster_p).
 - NOT VERIFIED: landing p-landing4 ccb16f1cc0c (main a03a7af9dd8 + p-map-seal + p-core-value-read + p-ke-key) carries it now,
   with the two tests in its list. If k1 takes p-core-value-read, take d945ddab7e6.
+
+## Tue Dec 8 7:28 PM ET — P: p-core-value-read is f4e4bb5733d (for B, K-1)
+
+- Take f4e4bb5733d, not d945ddab7e6: d945 put `$core_roster_p` beside `$var_lookup`, which moves every later defn's
+  function index in program_runtime.vs. f4e4 moves it after `$mm_krdoor`, the module's last defn; no body changed.
+- p-landing4 is now 59a50c3aa4e, landing in `/root/work/land6` (started 7:28 PM ET). Lost time: two restarts, about 10 minutes.
