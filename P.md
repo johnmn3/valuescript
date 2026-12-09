@@ -1012,3 +1012,24 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (corpus jit_wasm.vs, was
   Expected (from the measured profile, not a result): the vector's build was 12.2 % and its drop 7.1 % of stored-map2's
   loop on pair 220fc409 (/dev/shm/p-prof/Gsm.data).
   It is on its own branch, not on p-next-on-e, per C's 1:05 PM order (p-next-on-e's head is the release delta).
+
+READY — disp-1207/p-desc-memo dbf77c920f2 — stored-map2 and every row that allocates or frees, native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 1:51 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel tally.vs, kernel.vs) kernel=yes verified=tier 1 GREEN (commit hook) not-verified=everything a kernel and pair show: no kernel build, no KERNEL-PARITY, no board, no named suites
+  What it does: tl_desc (a block's descriptor; reached from every free, flush, scope close and push) keeps a per-thread
+  memo of the last four bitmap-class pages it accepted. A block in one of them answers with no guard chain, no header
+  read and no call; the divide becomes a multiply by a stored reciprocal. Sound by tally.vs's own (S2): nothing tl_desc
+  reads ever changes for a page it accepted. New globals and tl_dm_fill are spliced last in kernel.vs (no index moves).
+  Expected (from the measured profile, not a result): tl_desc was 12.95 % of stored-map2's loop by itself on pair 220fc409.
+
+READY — disp-1207/p-free-path 42a0c524e2d — stored-map2 and every row that allocates or frees, native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 1:51 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel alloc.vs, tally.vs) kernel=yes verified=tier 1 GREEN (commit hook) not-verified=as above
+  What it does: six one-line accessor chains on the free and allocation paths written out where they run (the same
+  loads in the same order): page_has_queue, the free dispatch's region_foreign_p + page_of, tl_forget's fast exit,
+  tl_col, tl_dn, read_page_rq_off. Expected (measured profile shares of stored-map2's loop on pair 220fc409, not a result):
+  3.68 % + 1.54 % + 4.7 % + 2.74 % + 0.84 % + 1.12 % spent in those chains.
+
+READY — disp-1207/p-stored a49baafa6d0 — the three units above pre-merged for one landing — 2026-12-09 1:51 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; the three merge with no conflict not-verified=as above
+  = p-next-on-e 0f61f69ec48 + p-arg-literal 0a991b02247 + p-desc-memo dbf77c920f2 + p-free-path 42a0c524e2d.
+  FOR B: the kernel units are p-desc-memo (tally.vs, kernel.vs: two globals sets and one defn appended LAST) and
+  p-free-path (bodies only, no defn added); p-arg-literal adds three program_runtime.vs rows at that module's end.
