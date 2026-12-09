@@ -28654,8 +28654,19 @@
            ;; value def, spelled bare as the analyzer keeps it, where pl:init stored the qualified record name
            ;; (e.g. `-ACCB-TK`). The hit is cached under the bare name — one registry row per
            ;; distinct bare read, not per def (an alias per def overflowed the table, see leg:def.set).
-           (wasm/set! v (vars/vr-get-tail name))
-           (wasm/when v (wasm/drop (vars/vr-set name v)) (wasm/return v)))
+           ;; A name the IMAGE binds to a function ($img_fnp: clojure.core's `realized?`, `deref`, `promise` …) is never
+           ;; answered by a tail hit: the analyzer reads a clojure.core name BARE (vr-get-tail's note), so a language
+           ;; library that excludes a core name and defs its own — vs.thread's `(def realized? t/realized?)`, its `deref`,
+           ;; `promise`, `deliver`, `pmap` … — answered for the core's in EVERY namespace once it loaded, and the vr-set below
+           ;; kept it so. Such a name falls to $fnval, the core fn's own value. A pair member's own value def (`-ACCB-TK`)
+           ;; binds no function and still takes the tail. MEASURED before (main 696e4b51dd9, pair 9d31dbf48e74220f, wasmtime
+           ;; leg, 2026-12-08 3:40 PM ET): promise_atom_test 28 passed 1 failed — its probe compiled whole ran a–c clean and
+           ;; tripped at d's `(mapv realized? ps)`: "No implementation of method: :-entry of protocol:
+           ;; #'eve.thread.future/IFuture found for class: clojure.lang.AFunction" (the test requires vs.thread for
+           ;; thread-future; `(realized? p)` called direct was core's and passed)
+           (wasm/when (wasm/zero? (img_fnp name))
+             (wasm/set! v (vars/vr-get-tail name))
+             (wasm/when v (wasm/drop (vars/vr-set name v)) (wasm/return v))))
          0))
      ;; `lookup-value` [name] — the SAME lookup for the UNI frame, which has no getvar import: the stage-4
      ;; pre-pass ($sv_walk) rewrites a value-position IRSymRef into `(lookup-value "<name>")`, a call-by-name
