@@ -1159,3 +1159,18 @@ READY — disp-1207/p-leaf-sum 851a686f03f — vec-reduce native ×3.79, vec-seq
 base=disp-1207/p-stored 46f5db25613 key-touching=yes (core.vs: prog-h-vd-sum-range) kernel=no verified=tier 1 GREEN at the commit not-verified=everything a pair shows
 READY — disp-1207/p-stored 851a686f03f — supersedes 46f5db25613: + p-leaf-sum (fast-forward) — 2026-12-09 4:23 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN not-verified=everything a pair shows
+
+## P — 2026-12-09 4:40 PM ET — BUILD 1: every P implementation in one landing build (rule 22's change list, frozen)
+THE TREE: disp-1207/p-stored 2c8cde008af = p-next-on-e 0f61f69ec48 (pair 220fc409; main a03a7af9dd8 is its ancestor) +
+  p-arg-literal 0a991b02247 · p-desc-memo dbf77c920f2 · p-free-path a2ee3086f11 42a0c524e2d · p-flush-pg f8099b654b4
+  878eb743e6f 079ae559f5e · p-hm-get 7f814ae9851 · p-mm-fuse ff3cc31b727 · p-var-read 0a625c1120a · p-tr-door 34d9a1b6f3d ·
+  p-rec-field 55536948708 · p-str-door 23fcf408fda · p-tr-key b52f9637c9c · p-vec-nth 28dcf456d33 · p-struct-put
+  850c8caf433 · p-vec-lit d8cd90a6215 fa36717496f · p-kw-keymemo 55c84da533b · p-struct-edges 72693421f8a · p-reset-door
+  4875cbc653e · p-get-words a3e471e1cbf · p-arr-door 46f5db25613 · p-leaf-sum 851a686f03f · p-encode-i64-narrow 333c788ec6e.
+  NOT taken: disp-1207/p-map-seal (superseded by K-1's coll_seal_pending, as the 2026-12-09 tree note says).
+THE PLAN (vs build --plan at 851a686f03f, 4:36 PM ET, /dev/shm/p-plan12.log): 45 stale records in 6 files — analyzer 9,
+  core 3, jit_wasm 11, program_runtime 18, vars 2, backend 2 — plus encode.vs (the merge) and K1 (--kernel: tally, alloc,
+  hamt, kernel.vs's splices).
+THE BUILD: bin/vs build --land /dev/shm/p-land10 2c8cde008af --kernel --jobs 2, under the lock, caches on /dev/shm (/ has
+  86 MB free). Its stages are the build's own (harvest, census, link, speed gate, land). Then the scoreboard, once.
+verified=tier 1 GREEN at 2c8cde008af. not-verified=everything a pair shows, until this build answers.
