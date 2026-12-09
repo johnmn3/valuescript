@@ -4,7 +4,7 @@
    toolchain/kernel-encode prints them) and the port's own module items, in the layout wabt 1.0.39 assembles the port's
    vs-to-wat text into (`wat2wasm --enable-threads --enable-exceptions`, measured on vars.wasm K0 and K1): the type
    section (the declared `wasm/type`s first, in declaration order, then each other signature once, in first-appearance
-   order over the imports, the functions, the tags) · the imports in
+   order over the imports, the tags, the functions — the WAT's field order) · the imports in
    the module's order (under K1 the fourteen ks.vs shims the module does not bind first, wat-port.vs ks-shim-imports'
    order) · one type index a defn · the tags · the exports (each `wasm/defn`, under its `:export` name or its own, in defn
    order; K1's synthesized `ks_lowered` last) · the bodies, each after its size; between the functions and the tags the
@@ -145,8 +145,14 @@
       fsigs (concat (map (fn [d] (defn-sig d)) defns) (if k1? [[[] :i32]] []))     ;; K1's ks_lowered: () -> i32
       tsigs (map (fn [t] [(vec (nth t 2)) nil]) tags)
       isigs (concat (map (fn [r] [(nth r 1) (nth r 2)]) ksi) (map import-sig fimps))
-      ;; each signature once, in the order its field first appears in the module's text (MEASURED on vars: the tag's
-      ;; (i32) -> nil, declared before the defns, precedes theirs): the shims, then every item as written, then ks_lowered
+      ;; each signature once, in the order its field first appears in the WAT wabt assembles — the shims, the imports,
+      ;; the tags, the defns, then ks_lowered: the printers write a module's fields in that order (wat-port.vs's
+      ;; preamble: types · imports · memory · globals · tags, then the funcs; kernel-rebuild's kernel.wat the same),
+      ;; whatever order the port's source declares them in. MEASURED before (P, 2026-12-09, the landing build of
+      ;; p-stored 1b7d1a89287, /dev/shm/p-build13.log): the items as written put kernel.vs's tag gap, spliced in
+      ;; after 279 of its 1,891 defns, at type 6 where wabt has it at type 0, and KERNEL-PARITY read DIFFERS (425,544 B
+      ;; each, 1,613 bytes apart, the same 60 types permuted). The source order and the WAT's agree on every port the
+      ;; link assembles (boot's tag follows its first defn, die, of the tag's own signature).
       isig  (fn [x] (cond (= (head x) 'wasm/import) (when-not (some (fn [y] (= y :memory)) x) (import-sig x))
                           (= (head x) 'wasm/tag) [(vec (nth x 2)) nil]
                           (or (= (head x) 'wasm/defn) (= (head x) 'wasm/defn-)) (defn-sig x)
@@ -154,7 +160,11 @@
       decl  (vec (map (fn [t] (let [xs (vec t) i (idx-of xs :-) r (if (>= i 0) (nth xs (inc i)) :i32)] [(vec (nth xs 2)) (if (= r :none) nil r)]))
                       (filter (fn [x] (= (head x) 'wasm/type)) items)))
       types (reduce (fn [ts s] (if (some (fn [x] (= x s)) ts) ts (conj ts s))) decl
-                    (concat (map (fn [r] [(nth r 1) (nth r 2)]) ksi) (keep isig items) (if k1? [[[] :i32]] [])))
+                    (concat (map (fn [r] [(nth r 1) (nth r 2)]) ksi)
+                            (keep isig (filter (fn [x] (= (head x) 'wasm/import)) items))
+                            (keep isig (filter (fn [x] (= (head x) 'wasm/tag)) items))
+                            (keep isig defns)
+                            (if k1? [[[] :i32]] [])))
       ;; the tables: funcref, limits min [max] (wasm/table <name> <min> [<max>] :funcref)
       tbls  (map (fn [t] (let [xs (vec t) mx (nth xs 3)]
                            (b/join-bytes (if (number? mx) [(b/byte-str 0x70) (b/byte-str 0x01) (b/uleb (nth xs 2)) (b/uleb mx)]
