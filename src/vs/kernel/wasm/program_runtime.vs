@@ -94965,6 +94965,7 @@
          (wasm/when (wasm/zero? (kvecp c)) (wasm/return c))
          (wasm/when (wasm/zero? i) (wasm/return c))
          (wasm/when (wasm/<u i 65536) (wasm/return (k7nthv c i)))
+         (wasm/when (wasm/< i 0) (wasm/return c))   ;; no block: $k7nthv's own guard before its load
          (wasm/set! tk (wasm/i32-load i))
          (wasm/when (wasm/= tk -791621423) (wasm/return (k7nthv c i)))   ;; INT32
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
