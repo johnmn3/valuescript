@@ -34,3 +34,42 @@
                          (apply str (repeat 40 "ab\\\"cd"))
                          "\\n\\u0001\",null,\"b64\"]" "\u001b\\")
                     (host/frame 3 [:fetch :get b64 esc nil "b64"]))))))
+
+;; ── BYTES CROSS AS BYTES (U1): a binary argument goes as the frame's tail, an answer's tail comes back a binary ──
+(def all-bytes (apply binary (range 256)))   ; every byte value, 0x0A and 0x1B among them
+
+(deftest frame-with-a-tail
+  (testing "an op with a binary argument: `#n` before the json, the argument null in it, its raw bytes after ESC \\"
+    (is (= (str "\u001b_vshost #256 [null,\"fetch\",\"get\",\"http://x/\",\"PUT\",{},null,\"bytes\",null,\"bytes\"]"
+                "\u001b\\" (vs.core/rt-bin-str all-bytes))
+           (with-out-str (host/op! [:fetch :get "http://x/" "PUT" {} all-bytes "bytes" nil "bytes"])))))
+  (testing "an op with no binary argument is the plain frame"
+    (is (= (str "\u001b_vshost [null,\"net\",\"close\",3]\u001b\\") (with-out-str (host/op! [:net :close 3]))))))
+
+(defn- line [s] (str s "\n"))
+
+(deftest answer-with-a-tail
+  (let [head (line "{\"t\":\"ans\",\"r\":9001,\"v\":{\"status\":200,\"headers\":{},\"body\":null},\"bytes\":256}")
+        raw (vs.core/rt-bin-str all-bytes)
+        next (line "{\"t\":\"ans\",\"r\":9002,\"v\":7}")]
+    (testing "a tail in the same read as its line, a message after it: the tail is a binary of exactly its bytes"
+      (host/feed! (str head raw next))
+      (let [m (host/answer 9001)]
+        (is (binary? (get m "bytes")))
+        (is (= 256 (count (get m "bytes"))))
+        (is (= all-bytes (get m "bytes")))
+        (is (= 200 (get-in m ["v" "status"]))))
+      (is (= 7 (get (host/answer 9002) "v"))))
+    (testing "the same, cut across reads at every awkward place: inside the line, inside the tail (after its 0x0A)"
+      (let [all (str (line "{\"t\":\"ans\",\"r\":9003,\"v\":null,\"bytes\":256}") raw
+                     (line "{\"t\":\"ans\",\"r\":9004,\"v\":8}"))
+            cuts [10 41 52 60 200 301 302]]
+        (loop [from 0 cs cuts]
+          (if (empty? cs)
+            (host/feed! (subs all from))
+            (do (host/feed! (subs all from (first cs))) (recur (first cs) (rest cs)))))
+        (is (= all-bytes (get (host/answer 9003) "bytes")))
+        (is (= 8 (get (host/answer 9004) "v")))))
+    (testing "an empty tail is the empty binary"
+      (host/feed! (line "{\"t\":\"ans\",\"r\":9005,\"v\":null,\"bytes\":0}"))
+      (is (= (binary) (get (host/answer 9005) "bytes"))))))

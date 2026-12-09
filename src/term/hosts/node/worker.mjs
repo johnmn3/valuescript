@@ -31,7 +31,11 @@ p1.fd_read = (fd, iovs, n, nread) => {
   const v = dv(), u8 = new Uint8Array(mem.buffer); let got = 0, ri = Atomics.load(ctl, 1);
   for (let i = 0; i < n; i++) {
     const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true);
-    for (let k = 0; k < len && avail() > 0; k++) { u8[p + k] = data[ri % SIZE]; ri = (ri + 1) | 0; Atomics.store(ctl, 1, ri); got++; }
+    // what the ring holds, up to len, in one or two copies around its wrap, the read index stored once (a body's bytes
+    // were a store a byte)
+    const k = Math.min(len, avail()), at = ((ri % SIZE) + SIZE) % SIZE, first = Math.min(k, SIZE - at);
+    u8.set(data.subarray(at, at + first), p); if (k > first) u8.set(data.subarray(0, k - first), p + first);
+    ri = (ri + k) | 0; Atomics.store(ctl, 1, ri); got += k;
   }
   v.setUint32(nread, got, true); return 0;
 };
