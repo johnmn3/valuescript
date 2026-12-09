@@ -1056,3 +1056,28 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel tally.vs, alloc.
   at every access. MEASURED before (stored-map2, pair 220fc409, 3,583 samples): 62 + 49 + 43 samples in those accessors.
 READY — disp-1207/p-stored 7d1e450196c — supersedes 3d61870d8fe — 2026-12-09 2:04 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; no merge conflicts not-verified=everything a pair shows
+
+READY — disp-1207/p-hm-get 7f814ae9851 — kw-lookup, map-get-int, multimethod-call native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:29 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel hamt.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE GET'S DESCENT: node_get descends in one loop (it was a tail call per level), with its node readers written out in
+  place. hashes_equal compares two 8-byte words, bytes_equal steps 8 bytes at a time, popcount32 is i32.popcnt, and hm_get
+  reads its root child in place. Bodies only, so no function index moves. MEASURED before (pair 220fc409, perf dwarf of a
+  (mm x) loop, 5,916 samples): hm_get and its callees were 12 % of the loop.
+READY — disp-1207/p-mm-fuse ff3cc31b727 — multimethod-call native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:29 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel program_runtime.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE MULTIMETHOD'S ONE PASS: mfn_call reads the cache table base once and the state word once (a door runs no program
+  code; after a dispatch fn it is read again, as before). Both doors share one receiver test ($mm_rcv). The door's get goes
+  straight to the key scratch's probe for an unsorted map ($mm_kwget). A one-argument CLO method is invoked directly, as
+  leg_W1's first arm does it. The new defns are appended at the module's end. MEASURED before (same profile): the dispatch
+  was 40 % of the loop, and the parts removed about 16 % (the door tests 7.4 %, tally_atom_now 2.5 %, ptc_entry 1.4 %,
+  the pcalln chain 4.4 %).
+READY — disp-1207/p-var-read 0a625c1120a — every def read (multimethod-call, atom-swap, protocol misses) native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:29 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel vars.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE CACHE'S WORD: vr_cache_blk reads the identity cache's set-once, never-swapped atom value as one plain word at +40,
+  where it was a kernel tally_atom_now seqlock pass. MEASURED before (same profile): prog:lookup-value was 6.4 % of the
+  loop, vr_cache_blk 1.9 %.
+READY — disp-1207/p-stored b3990ea796e — supersedes 7d1e450196c: + p-hm-get + p-mm-fuse + p-var-read — 2026-12-09 2:29 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; one conflict (program_runtime.vs module end: the argument literal's appends and the multimethod pass's, both kept, in that order) not-verified=everything a pair shows
+  Where the multimethod row's time goes (same profile, NOT a result): the dispatch is 40 %. Each iteration's scope close,
+  which frees the boxed sum, is 30 %, and boxing that sum is 19 %. p-stored's tally and alloc units already cover the
+  accessors in those two parts. The var read is 6.4 %.
