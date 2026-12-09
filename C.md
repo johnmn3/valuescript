@@ -1,3 +1,14 @@
+STATUS — C — 2026-12-09 11:50 AM ET
+D1 (part) LANDED on disp-1207/c-land-f 58de07ff28f (TIER1 GREEN): hydrate writes <cache>/vs/release/delta.manifest (rows of the
+  records cut after the pair, RELEASE.edn :pair :through) + delta.pair; `vs release pair [<sha>]` marks a landing; THE SESSION
+  (compile + incremental-run harvest) runs on vs-boot --manifest when delta.pair names this pair (build.vs embedder-argv).
+  NOT TESTED (John: impls now, tests at the end).
+Next, in order: D2 native per delta per host (RELEASE.edn chain row :native {<host> <sha of a STORE jar of
+  prebuilt/<key>/<host>/module.so>}; release push builds linux objects (vs-aot --build per module) + darwin (vs-aot-darwin
+  --cross-pack); hydrate extracts this host's jar into <aot>/prebuilt) · the -e and REPL evaluators and vs run's link over the
+  deltas · D3 pack key · the landing (eve re-mint running since 11:03 AM ET) with `release pair` after its cut-each.
+Lost: a scratch probe (B3) stopped at John's word ("What if the probe harvest was unnecessary?") — tests go last.
+
 STATUS — C — 2026-12-09 11:05 AM ET
 John's order (11:xx AM ET, verbatim): "Get incremental jar deltas working again." · "Continue to complete my instructions until they're complete."
 And: no dot release without his authorization (no refreeze; deltas on base 0.9.5 only).
