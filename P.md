@@ -936,3 +936,70 @@ minter-only hunks keep both sides' cutoff/diverged lists; any other hunk takes t
 files in the record's own directory (741 of 742), else K-1's side (1, vs.wasm.encode/write-kernel-fn-mx!, re-minted
 whole by the harvest). 0 markers after; tier 1 green. not-verified=the records check over it — the landing build
 re-runs now (11:40 AM ET), its result follows here.
+
+## P — 2026-12-09 1:28 PM ET — p-next-on-e landed (pair 220fc409133a1236) and benched; READY
+
+RESULT — `vs bench --runs 3` (3 processes a side, median), back to back 12:50 PM–1:17 PM ET, this box (Xeon 2.10 GHz,
+4 cores), VERIFIED, /root/work/n3/b9/{A,B,C,D}.tsv, comparison /root/work/n3/b9/abcd.txt:
+- A main's pair c467158a16c70ccd on the pinned engine (users' path today): GEOMEAN ×0.762 · STORED ×152.6
+- B p-next-on-e's pair 220fc409133a1236 (0f61f69ec48), this box's engine built from the tree: GEOMEAN ×0.638 · STORED ×163.8
+- C main's pair on B's engine (VALUESCRIPT_PATH): GEOMEAN ×0.862 · STORED ×163.6
+- D c-land-e's pair fcd4192b7ff4b5b6 (7f25301e579, this tree's base) on B's engine: GEOMEAN ×0.792 · STORED ×164.5
+B against D is what my units did; D against C is what the base did. A against C is the engine alone (same pair):
+×0.762 vs ×0.862 headline, ×152.6 vs ×163.6 stored — this box's engine build is slower than the pinned pack.
+
+REGRESSIONS FIRST.
+- Mine: none survives a re-measure. The board read closure-call 0.534→0.925 ns and defn-call-long 0.417→0.467 (B's
+  closure-call runs 0.61 / 0.92 / 0.98: bimodal). Re-measured alone, 5 processes × 3 timings a pair, alternating B and D,
+  200,000,000 iterations each (/root/work/n3/cc/{cc.clj,out.txt}, 1:21–1:28 PM ET, VERIFIED): closure-call median 0.584
+  ns on B against 0.611 on D (ranges 0.537–0.993 / 0.543–0.777), defn-call-long 0.469 against 0.472 — no difference.
+  These loops run at about one cycle an iteration and move with code placement per process. Their wasm is identical
+  between the pairs (closure-call differs by one constant, 533→534), and so are their callees, except `runtime.box-i32`:
+  this build is the first to re-encode the runtime leg through c-land-e's own encoder with K1 INLINE (b9652ab0230, base
+  source), so each `call ks_load32` there became a flag test and a plain load (111 → 188 instructions; c-land-e's
+  committed pair still had the call form). VERIFIED by wasm-objdump of both pairs' prog.threads.wasm for prim_rows.clj.
+- The base's (D worse than C; B carries them unchanged, B against D overlapping): stored-vec2 3,045→3,453 ns (×1.13),
+  stored-record 2,567→2,855 (×1.11), vec-conj 699→773 (×1.11), str-concat 854→942 (×1.10; B 1,023, overlapping D),
+  map-assoc 2,012→2,138 (×1.06), list-walk 9.88→10.52 (×1.06). D also read the lookup rows slower than main's pair
+  (multimethod-call ×1.43, kw-lookup ×1.37, map-get-int ×1.20, record-field ×1.18, vec-nth ×1.14, vec-assoc ×1.13);
+  B is faster than main's pair on all of those except vec-assoc (×1.04, overlapping).
+
+Rows moved by my units (B against D, same engine, ranges apart unless marked): kw-eq 9.25→1.07 ns (×0.12), aget-long
+10.11→1.67 (×0.17), aset-long 9.72→1.54 (×0.16), kw-lookup 242→150 (×0.62), vec-nth 137→91 (×0.66), record-field
+139→99 (×0.71), multimethod-call 412→295 (×0.72), stored-map2 9,840→7,590 (×0.77), map-get-int 368→285 (×0.77,
+overlapping), vec-reduce 21.5→20.6 (overlapping).
+
+stored-map2 on pair 220fc409, where the time goes (perf --call-graph dwarf, 1,000,000 iterations, 3,583 samples,
+/dev/shm/p-prof/Gsm.data; kernel names by masked-body hash against kernel.wasm): building the literal
+(rt-kvmap-own) 36 %, reset! 36 % (rt-atom-retire!'s tally flush 21 %, rt-atom-write! 10 %), the scope close 9.5 %.
+tl_desc alone is 13 % (flush 4.9 %, the literal 3.0 %, scope close 1.6 %); inside it, the hardware divide for block
+classes 6–14 (288 … 10,240 bytes, not powers of two) takes about a tenth.
+
+READY — disp-1207/p-next-on-e 0f61f69ec48 — GEOMEAN native ×0.792→×0.638 (base pair → this pair, same engine; main's
+pair ×0.862); kw-eq ×8.58→×1.00, aget-long ×8.24→×1.26, aset-long ×10.0→×1.55, kw-lookup ×19.8→×13.4, vec-nth
+×12.4→×6.64, record-field ×23.0→×18.5, multimethod-call ×19.6→×17.1, stored-map2 ×333→×275
+(stored-vec2 ×127→×133 and stored-record ×105→×120: VS ns within range, the JVM side moved) — self-test 17/17 — 2026-12-09 1:28 PM ET
+  base=c-land-e 7f25301e579 (+ 223a9b27f6b, its 742 conflict-marked records resolved) key-touching=yes (front:
+  src/vs/main/test.vs, main.vs/run.vs/help.vs via p-bench; emitter: jit_wasm.vs, wasm/backend.vs) kernel=yes
+  (program_runtime.vs: K-a, K-b, THE NTH DOOR at the module's end, the literal's side block)
+  verified=the landing build 11:32:54 AM–12:45:33 PM ET (/dev/shm/p-build11.log): stale set 38, program_runtime
+  parity 3207/3207, RECORDS-CHECK 19,220 definitions stale 0 doubled 0, kernel K1 2bcb1eda69152e61, runtime K1
+  cba89232d69736b6, linked 220fc409133a1236, SPEED-GATE 0.94 PASS, callees CLEAN 1116; tier 1 green; pushed; the four
+  boards above; self-test 17/17 (1:11 PM ET)
+  not-verified=KERNEL-PARITY (not run: the census refused 5 ed25519 defns, FOR B below); the dev image (refused
+  before the records commit; not built since); the named suites on this pair.
+
+FOR B (K-1's WAT-free leg): KERNEL-PARITY NOT RUN on this build — the kernel census refused 5 of 1890 defns, every one
+by an i64 narrow access the encoder did not know (.work/vs-build-kw/encode.out: R 1854 ed_fe_pack wasm/i64-store16 ·
+R 1866 ed_fe_unpack wasm/i64-load16-u · R 1879 ed_sc_modl wasm/i64-store8 · R 1880 ed_sc_reduce wasm/i64-load8-u ·
+R 1883 ed25519_sign wasm/i64-load8-u; all ed25519.vs). Not this tree's: ed25519.vs and encode.vs are c-land-e's.
+READY — disp-1207/p-encode-i64-narrow 333c788ec6e — no scoreboard rows (encoder: K-1's census writes ed25519) — no pair, so no self-test — 2026-12-09 1:28 PM ET
+  base=disp-1207/p-next-on-e 223a9b27f6b key-touching=yes (corpus: src/vs/wasm/encode.vs) kernel=no (the encoder; the
+  kernel's bytes come from the WAT leg either way) verified=tier 1 green; every wasm/ head ed25519.vs uses is now known
+  to the encoder (grep) not-verified=a landing over it (KERNEL-CENSUS refused 0, then KERNEL-PARITY equal) — the next one.
+  The eight i64 narrow accesses (load8/16/32 _s/_u, store8/16) with their types and natural alignments; K1 lowers
+  them as transpile.vs ks-load-call / ks-store-call do (the i32 shim, i32.extend8_s/16_s where signed,
+  i64.extend_i32_s/u; a store wraps its value before the i32 shim), in the shim calls and the K1 INLINE load.
+
+CORRECTION (my 11:42 AM entry, 895c6ca0679): its times were wrong — the fix was committed at 11:32:18 AM ET and the build
+re-run started at 11:32:54 AM ET (its log's START line), not 11:42 / 11:40.
