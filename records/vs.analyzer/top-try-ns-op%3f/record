@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/top-try-ns-op?
+source src/vs/analyzer.vs
+span sha256:0aaa615e81d60115bd1d1375b2e2135139ad4b1fd6c01134c02662e0b8abeb3b 168
+module fn fn.wasm sha256:0be27cf83e1e57c752eb5b276949c32166722d9aabec0f9a460e35d00567bca8 912 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ns-op-name"
+leaf fn 4 "require"
+leaf fn 5 "values-equal"
+leaf fn 6 "use"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

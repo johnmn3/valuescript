@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/top-try-load-form
+source src/vs/analyzer.vs
+span sha256:cd561c94fcbb7ecb9b6c3813ec6e2db1d0bf631bfc9485660a51fb296718a5ae 1577
+module fn fn.wasm sha256:4b16ad54f81a66358778839f8ece56dc2029d91fef7142345c433a49a57fff9d 8759 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-parent"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "greater-than"
+leaf fn 4 "catch"
+leaf fn 5 "values-equal"
+leaf fn 6 "finally"
+leaf fn 7 "vs.analyzer/ns-op-name"
+leaf fn 8 "require"
+leaf fn 9 "use"
+leaf fn 10 "identity"
+leaf fn 11 "vs.analyzer/ns-op-lib-names"
+leaf fn 12 "count"
+leaf fn 13 "nth"
+leaf fn 14 "vs.analyzer/ns-loaded?"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "do"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/make-list"
+inline vs.analyzer/top-try-head?
+inline vs.analyzer/top-try-ns-op?
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
