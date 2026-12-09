@@ -1798,12 +1798,13 @@
          (wasm/return (_ser_skip_to cur (wasm/+ h (wasm/global-get EXTCID_CORE)) end))
          (wasm/unreachable)))
 
-     ;; _eve_region_base(off) — base of the 1-MB region holding slab offset off.
+     ;; _eve_region_base(off) — base of the 1-MB region holding slab offset off. A mask, not a divide: REGION_SIZE is a
+     ;; power of two, and the native engine reads it as a global, so `div-u` by it was a hardware divide on every slot
+     ;; resolve (MEASURED 2026-12-09, perf on the lk3 kw-lookup probe: eve_slot_resolve 3–16 % of the row).
      (wasm/defn- _eve_region_base [off]
        (wasm/+ (wasm/global-get HEADER_SIZE)
-            (wasm/* (wasm/div-u (wasm/- off (wasm/global-get HEADER_SIZE))
-                                (wasm/global-get REGION_SIZE))
-                    (wasm/global-get REGION_SIZE))))
+               (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE))
+                             (wasm/- 0 (wasm/global-get REGION_SIZE)))))
 
      ;; _eve_page_cid_ok(off) — 1 iff off is a slab block position whose
      ;; region header is mapped: off ≥u HEADER_SIZE and off ≤u memory − 32 —
@@ -2649,9 +2650,7 @@
      ;; before it remaps a slot over another page (vs.tier -window-ready, row rt-region-held?).
      (wasm/defn eve_region_held [off]
        (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-       (region_held (wasm/+ (wasm/global-get HEADER_SIZE)
-                            (wasm/* (wasm/div-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/global-get REGION_SIZE))
-                                    (wasm/global-get REGION_SIZE)))))
+       (region_held (_eve_region_base off)))
 
      ;; eve_hold_stats(out) — four i32 at out, every one written: this thread's hold-list depth · regions held now (every
      ;; thread) · holds taken · holds released
