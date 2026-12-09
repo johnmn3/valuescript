@@ -96025,6 +96025,66 @@
          (wasm/when (wasm/>= (wasm/i32-load e :offset 16) 0) (wasm/drop (rk_ep_unpin e)))
          v))
      ;; ── THE RESET DOOR AT THE CALL ── end
+     ;; ── THE ARRAY STORE'S DOOR (P, 2026-12-09) ── appended, so no function index moves.
+     ;; (vs.core/rt-aset-door a i v): core.vs prog--aset--3 asks this row first. Its arm is prog--aset--3's builder arm,
+     ;; step for step, where core's cast is the value itself: a builder ($acc_is, rt-acc?'s test) at an index that is a
+     ;; raw scalar 1-65535 or an INT32 box inside the builder's length, of an element kind prog-h-aset-coerce leaves alone
+     ;; — kind 0 or below (an untyped builder; -1, a spent one, as core reads it), 9 or more (Object, a class's array) —
+     ;; or a long array (kind 4) and a Long ($nkind 0: num-ulong's n_ucast answers the same 64 bits), or a double array
+     ;; (kind 6) and a Double ($nkind 1: prog--double--1 answers a Double as it is). There it makes core's two calls,
+     ;; rt-store! ($store_bump) and rt-acc-set ($f1131, which reads the index as rt-idx's answer would give it, through
+     ;; $uzp, and stores the raw array's eight bytes or the slot under THE STORE RULE), and answers $f1131's answer, v.
+     ;; Everywhere else — a map, an eventually-linear array, nil, a Double or out-of-range index (core's cast and its
+     ;; ArrayIndexOutOfBoundsException), a short / int / byte / float / char / boolean array (core's cast or its throw),
+     ;; a v that is a itself — it writes nothing and answers a, and core decides the call from its start. Core's long
+     ;; arm answers the cast (mk_lng of v's value) where this answers v: the same Long. The emitter's inline aset
+     ;; (jit_wasm.vs w5-emit-aset, E15a) takes only a builder of no primitive kind, so `(aset ^longs a i x)` reached
+     ;; core's arm: rt-acc?, rt-store!, rt-idx, prog-h-aset-coerce's rt-arr-kind and its two frames, num-ulong,
+     ;; prog-h-arr-num's rt-num?, rt-acc-set — ten rows and three frames for an eight-byte store. MEASURED before (board
+     ;; b9new, pair 220fc409133a1236, native): aset-long 7.89 ns against the JVM's 0.80 (×9.8).
+     (wasm/defn pm_aset_door {:export "prog:vs.core/rt-aset-door"} [a i v]
+       (wasm/let [j -1 k 0]
+         (wasm/when (acc_is a)
+           (wasm/when (wasm/not= v a)
+             (wasm/if (wasm/<u i 65536)
+               (wasm/when (wasm/> i 0) (wasm/set! j i))
+               (wasm/when (wasm/<=u i (wasm/- (wasm/shl (wasm/memory-size) 16) 20))
+                 (wasm/when (wasm/= (wasm/i32-load i) -791621423)   ;; INT32
+                   (wasm/set! j (wasm/i32-load i :offset 16)))))
+             (wasm/when (wasm/>= j 0)
+               (wasm/when (wasm/<u j (acc_len a))
+                 (wasm/set! k (wasm/i32-load a :offset 12))
+                 (wasm/when (wasm/bit-or (wasm/bit-or (wasm/<= k 0) (wasm/>= k 9))
+                                         (wasm/bit-or (wasm/bit-and (wasm/= k 4) (wasm/= (nkind v) 0))
+                                                      (wasm/bit-and (wasm/= k 6) (wasm/= (nkind v) 1))))
+                   (store_bump)
+                   (wasm/return (f1131 a i v)))))))
+         a))
+     ;; (vs.core/rt-aget-door x k): core.vs prog--aget--2 asks this row first. Its arm is prog--aget--2's array arm where
+     ;; the element read is the answer: a builder ($acc_is — never a MAP, so core's rt-map? arm is not it) at an index
+     ;; that is a raw scalar 1-65535 or an INT32 box in [0, length) — core's `(>= k 0)` and `(< k 2147483647)` hold,
+     ;; and rt-aget1's $aget1 reads $acc_get at it — whose element is truthy (core's `(if v v …)` answers it). That
+     ;; element is the answer: a value slot's own word (marked by $acc_slot's read floor, as $aget1's read marks it) or a
+     ;; raw element's fresh Long / Double. Everywhere else — a nil or false element (prog-h-aget-nil's cast and bounds),
+     ;; any other index, a map, a form, an eventually-linear array — it answers x, read nothing that core will not read
+     ;; again, and core decides the call from its start; an element that is x itself is core's answer there too. The
+     ;; emitter's inline aget (jit_wasm.vs w5-emit-aget's raw arm) reads a short / int / float / double array in place
+     ;; and calls core for a long array (kind 4). MEASURED before (board b9new, pair 220fc409133a1236, native): aget-long
+     ;; 8.38 ns against the JVM's 1.03 (×8.1).
+     (wasm/defn pm_aget_door {:export "prog:vs.core/rt-aget-door"} [x k]
+       (wasm/let [j -1 v 0]
+         (wasm/when (acc_is x)
+           (wasm/if (wasm/<u k 65536)
+             (wasm/when (wasm/> k 0) (wasm/set! j k))
+             (wasm/when (wasm/<=u k (wasm/- (wasm/shl (wasm/memory-size) 16) 20))
+               (wasm/when (wasm/= (wasm/i32-load k) -791621423)   ;; INT32
+                 (wasm/set! j (wasm/i32-load k :offset 16)))))
+           (wasm/when (wasm/>= j 0)
+             (wasm/when (wasm/<u j (acc_len x))
+               (wasm/set! v (acc_get x j))
+               (wasm/when (ctruthy v) (wasm/return v)))))
+         x))
+     ;; ── THE ARRAY STORE'S DOOR ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

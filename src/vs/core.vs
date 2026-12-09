@@ -308,6 +308,7 @@
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
 (declare rt-get-door rt-same?)   ;; THE GET DOOR, ONE CROSSING (2026-12-08)
+(declare rt-aset-door rt-aget-door)   ;; THE ARRAY STORE'S DOOR (P, 2026-12-09)
 (declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key rt-rec-kw-get)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
@@ -10015,11 +10016,19 @@
 ;; read +61 MB of it; read this way 26 MB). The index and the answer are tested as values, not by a row call: nil, a
 ;; non-number (the comparisons refuse it) and false all reach prog-h-aget-nil, whose cast answers them; nqueen n12
 ;; +9% CPU of BASE's aget this way, +40% asking rt-num? / rt-nil? (MEASURED, idle box)
+;; THE ARRAY STORE'S DOOR, its read (P, 2026-12-09): rt-aget-door (program_runtime $pm_aget_door) is the array arm below
+;; where it answers at once — a builder, an INT32 or raw index inside its length, a truthy element — and answers that
+;; element; every other (x k) it answers x, and the arms below decide it as before (an element that is x itself is their
+;; answer too). The emitter's inline aget reads a short / int / float / double array in place and calls this row for a
+;; long array. MEASURED before (board b9new, pair 220fc409133a1236, native): aget-long 8.38 ns, the JVM 1.03 (×8.1)
 (defn prog--aget--2 [x k]
-  (if (rt-map? x)
-    (-c2-get3 x k (rt-nil))
-    (let [v (if k (if (>= k 0) (if (< k 2147483647) (rt-aget1 x k) (rt-nil)) (rt-nil)) (rt-nil))]
-      (if v v (prog-h-aget-nil x k)))))
+  (let [r (rt-aget-door x k)]
+    (if (rt-same? r x)
+      (if (rt-map? x)
+        (-c2-get3 x k (rt-nil))
+        (let [v (if k (if (>= k 0) (if (< k 2147483647) (rt-aget1 x k) (rt-nil)) (rt-nil)) (rt-nil))]
+          (if v v (prog-h-aget-nil x k))))
+      r)))
 ;; an aget that read nil, or whose index was not read at once (not a number, negative, NaN, past 2^31): an array checks
 ;; the index (prog-h-int-cast) and its bounds; any other operand is the pair's own read, as before
 (defn prog-h-aget-nil [x k]
@@ -10255,12 +10264,22 @@
 (defn prog-h-aset-coerce [a v]
   (let [k (rt-arr-kind a)]
     (if (if (> k 0) (< k 9) false) (prog-h-arr-coerce k v) v)))
+;; THE ARRAY STORE'S DOOR (P, 2026-12-09): rt-aset-door (program_runtime $pm_aset_door) is the builder arm below where
+;; the cast leaves v as it is — an index of an INT32 or a raw scalar inside the length, an element kind core does not
+;; cast (0 or below, 9 or more) or a Long into a long array or a Double into a double array — and makes its two calls,
+;; rt-store! and rt-acc-set, answering v; every other (a i v) it answers a, written nothing, and the arms below decide
+;; it as before. A v that is a itself is refused there, so a door's answer is never a. The emitter's inline aset
+;; (jit_wasm.vs E15a) takes no primitive array, so a long array's store came here: ten rows and three frames. MEASURED
+;; before (board b9new, pair 220fc409133a1236, native): aset-long 7.89 ns, the JVM 0.80 (×9.8)
 (defn prog--aset--3 [a i v]
-  (if (rt-acc? a)
-    (do (rt-store!) (rt-acc-set a (rt-idx i) (prog-h-aset-coerce a v)))
-    (if (prog-h-ea? a)
-      (prog-h-ea-aset a i v)   ;; the eventually-linear array (L09 C11): a swap of the handle's version, one task parked
-      (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "aset: not an array: " (rt-jstype a)))))))
+  (let [r (rt-aset-door a i v)]
+    (if (rt-same? r a)
+      (if (rt-acc? a)
+        (do (rt-store!) (rt-acc-set a (rt-idx i) (prog-h-aset-coerce a v)))
+        (if (prog-h-ea? a)
+          (prog-h-ea-aset a i v)   ;; the eventually-linear array (L09 C11): a swap of the handle's version, one task parked
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "aset: not an array: " (rt-jstype a))))))
+      r)))
 ;; (aset a i j … v): the indices but the last walk into the inner arrays, the last one is written there and the value
 ;; answered (Clojure's aset; VSv1 runtime.js:5408)
 (defn prog--aset--& [v]
