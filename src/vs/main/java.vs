@@ -641,7 +641,14 @@
         meths (vec (keep (fn [[k x]] (when (= k "M") x)) roots))
         live-files (fn [ms]
                      (when (seq ms)
-                       (let [trees (shim-trees ctx root)
+                       (let [;; a Clojure-dialect file reads no JavaScript host's API: the js/ and goog/ shims are THE CLJS
+                             ;; PRELUDE's (cljs-libs), which a .clj program never takes. MEASURED before (K6, usermanager,
+                             ;; 2026-12-09): vs.cljs, vs.cljs.json, js.JSON and js.console (175 forms) compiled in front of
+                             ;; the Clojure program, which names no js/ symbol — this rule's registering files of called
+                             ;; method names
+                             trees (if (= "clj" (c/file-dialect ctx file))
+                                     (filterv (fn [d] (not (contains? #{"js" "goog"} (fs/basename d)))) (shim-trees ctx root))
+                                     (shim-trees ctx root))
                              ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
                              ;; substring test per name (the names are Java identifiers), which needs no regex walk of
                              ;; every class file at every library's java-libs
