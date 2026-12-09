@@ -343,3 +343,10 @@ STATUS — A — 2026-12-08 21:27 ET
 - Test sweep of the landed pair 725c174e14df4d73 (branch tip 3ebf684f4ab): 132 of 215 files done; the run hit the 2 h background limit and stopped. 122 pass. VERIFIED.
 - 10 non-pass, and all 10 also fail on the earlier probe pair: macros_by_name (2 of 68 fail), pins_cb91_scratch (1 of 31), fin_u5_records (2 of 69), d59-pend-probe (timed out at 60 s); walled: l06_c6_auto_explain and hi_repl_timers (the eve.host/defcore macro is not loaded), lazy_throw_restore_race (IFuture on a LazySeq), merkle_diff, net_run, net_walk (600 s compile timeout). NOT VERIFIED: whether they also fail on main's pair. That has not been run yet.
 - 83 files not run.
+
+STATUS — A — 2026-12-09 07:54 ET
+- Test sweep of the landed pair 725c174e14df4d73 (tip 3ebf684f4ab) done: 196 of 215 files pass. VERIFIED.
+- The 19 non-passing files were re-run on main's pair (a03a7af9dd8), and 17 fail the same way there: macros_by_name, pins_cb91_scratch, fin_u5_records, retire_stride, shape_list/map/vector, shape_int64, tatwd_d3_bars, view_door, toolchain_bake, r19_anode_aux_table, merkle_diff, net_walk, lazy_throw_restore_race, l06_c6_auto_explain, hi_repl_timers. VERIFIED.
+- d59-pend-probe: it passed once on main and failed once on the landed pair; on a re-run it failed on both (272 s vs 262 s). Flaky, not mine. VERIFIED.
+- net_run_test: it walled at its own 600 s compile limit on the landed pair and passed on main. Compile-only timings, with only the compile cache empty: landed 600 / 608 / 597 s, main 571 / 571 / 607 s, so about 3% slower and the two ranges overlap. The file sits at its 600 s limit on both pairs. VERIFIED (3 samples each).
+- From a fully empty cache, my branch also links the dev image once, about 8 min, which brings net_run to 1,229 / 1,178 s against main's 625 / 623 s. That is because the dev image (valuescript-dev.*) is not committed on the branch. Whether to commit it is a question for John.
