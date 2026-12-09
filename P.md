@@ -1129,3 +1129,7 @@ READY — disp-1207/p-struct-put 850c8caf433 — stored-record native (pair 220f
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=no kernel=yes verified=tier 1 GREEN (t1-sstput.log) not-verified=everything a pair shows
 READY — disp-1207/p-stored 74c14d59568 — supersedes 4e4687df5d9: + p-struct-put — 2026-12-09 3:20 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN (t1-mrg-sstput.log); the merge was clean not-verified=everything a pair shows
+READY — disp-1207/p-vec-lit fa36717496f — stored-vec2 native (pair 220fc409: 3449 ns ×135) → not measured: a vector literal of 1–6 items with no temporaries calls vs.core/rt-vec-lit/<n> through u.d<n> (one vec_from_offs) in place of k.vc + n × k.vp; MEASURED before, the chain was 18 % of stored-vec2 (k.vc 45 + k.vp 128 of 958 samples) — self-test not run — 2026-12-09 3:26 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN on both commits (t1-vlit-k.log, t1-vlit-e.log) not-verified=everything a pair shows. LANDING ORDER: d8cd90a6215 (the kernel rows) must be in the image that links fa36717496f's (the emitter's) output; a session image without the rows cannot resolve the call
+READY — disp-1207/p-stored e4f1cfa1a54 — supersedes 74c14d59568: + p-vec-lit — 2026-12-09 3:26 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN (t1-mrg-vlit.log); the module-end conflict was resolved by keeping p-stored's end whole and appending the new section after it not-verified=everything a pair shows
