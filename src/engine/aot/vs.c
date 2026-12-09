@@ -816,6 +816,104 @@ static int eval_slot(int argc, char **argv, char *dir, size_t dn, int *dd, long 
   snprintf(dir, dn, "%s/vs/run-e/%s", home, hex);
   return 0;
 }
+/* COMPILED CODE IS KEYED BY DEFINITION, NEVER BY EXPRESSION (John 2026-12-01: serving a repeat by its text is cheating,
+ * docs/release/vs-e-cache/fast-e/RECEIPT.md; 2026-12-08: "Creating two fns of the same name, since they're stable,
+ * shouldn't that hit the cache, by fn name/hash?" — "Stop compiling by expression"; CLAUDE.md). MEASURED before
+ * (John's Mac, main 79d285b4195): `(do (defn- fib …) (println (fib 25)))` tiered up, then `… (fib 26)` compiled fib
+ * again (3.4-3.6 s first run, 1 C file), because THE -e ENTRY was keyed by the whole form's text. Now `-e` splits its
+ * text as Clojure reads it: the leading definitions (def, defn, defn-) and the rest. The program that is compiled and
+ * kept is the definitions alone, with THE REPL's evaluator installed and the rest read at run time
+ * (`(load-string <VS_E_REST>)`, vs.repl.session's runtime compiler: a name resolves to the program's own compiled var),
+ * so its key is the definitions' text: any rest runs on the compiled definitions, compiling nothing. A form with no
+ * definition is never compiled here: the evaluator answers it (the core it calls is compiled in the pack). */
+static size_t e_form_end(const char *s, size_t i, size_t n) {   /* one form from s[i]: the index after it */
+  int depth = 0;
+  if (s[i] != '(' && s[i] != '[' && s[i] != '{' && !(s[i] == '#' && i + 1 < n && (s[i + 1] == '(' || s[i + 1] == '{'))) {
+    if (s[i] == '"') goto str;
+    while (i < n && !strchr(" \t\r\n,()[]{}\";", s[i])) { if (s[i] == '\\') i++; i++; }
+    return i;
+  }
+  while (i < n) {
+    char c = s[i];
+    if (c == ';') { while (i < n && s[i] != '\n') i++; continue; }
+    if (c == '\\') { i += 2; continue; }   /* a character literal: \( \" \; never open, close or start anything */
+    if (c == '"') {
+    str:
+      for (i++; i < n && s[i] != '"'; i++) if (s[i] == '\\') i++;
+      if (i >= n) return 0;
+      i++;
+      if (depth == 0) return i;
+      continue;
+    }
+    if (c == '(' || c == '[' || c == '{') depth++;
+    else if (c == ')' || c == ']' || c == '}') { if (--depth == 0) return i + 1; if (depth < 0) return 0; }
+    i++;
+  }
+  return 0;   /* unbalanced */
+}
+static int e_forms(const char *s, size_t n, size_t *st, size_t *en, int max) {   /* top-level forms of s[0,n): count, -1 if unreadable */
+  int k = 0;
+  size_t i = 0;
+  for (;;) {
+    while (i < n && (strchr(" \t\r\n,", s[i]) || s[i] == ';')) {
+      if (s[i] == ';') { while (i < n && s[i] != '\n') i++; } else i++;
+    }
+    if (i >= n) return k;
+    if (k == max) return -1;
+    size_t e = e_form_end(s, i, n);
+    if (!e) return -1;
+    st[k] = i; en[k] = e; k++;
+    i = e;
+  }
+}
+static int e_head_is(const char *f, size_t len, const char *word) {   /* `(word …` */
+  size_t i = 1, w = strlen(word);
+  if (len < 2 || f[0] != '(') return 0;
+  while (i < len && strchr(" \t\r\n,", f[i])) i++;
+  return i + w < len && !strncmp(f + i, word, w) && strchr(" \t\r\n,)", f[i + w]);
+}
+/* the line's definitions program in *prog and its rest in *rest (the caller frees both): 1 when the text is leading
+ * definitions then at least one other form; 0 otherwise (nothing here is keyed by it) */
+static int e_split(const char *text, char **prog, char **rest) {
+  enum { MAXF = 256 };
+  size_t st[MAXF], en[MAXF], n = strlen(text), base = 0;
+  int k = e_forms(text, n, st, en, MAXF);
+  if (k == 1 && e_head_is(text + st[0], en[0] - st[0], "do")) {   /* (do …): its children are the top level */
+    size_t i = st[0] + 1;
+    while (i < en[0] && strchr(" \t\r\n,", text[i])) i++;
+    base = i + 2;
+    k = e_forms(text + base, en[0] - 1 - base, st, en, MAXF);
+  }
+  if (k < 2) return 0;
+  const char *t = text + base;
+  int d = 0;
+  while (d < k && (e_head_is(t + st[d], en[d] - st[d], "defn") || e_head_is(t + st[d], en[d] - st[d], "defn-") ||
+                   e_head_is(t + st[d], en[d] - st[d], "def")))
+    d++;
+  if (d == 0 || d == k) return 0;
+  for (int j = d; j < k; j++)   /* a definition after the rest: its order with the rest's effects is the line's own */
+    if (e_head_is(t + st[j], en[j] - st[j], "defn") || e_head_is(t + st[j], en[j] - st[j], "defn-") ||
+        e_head_is(t + st[j], en[j] - st[j], "def") || e_head_is(t + st[j], en[j] - st[j], "ns"))
+      return 0;
+  static const char head[] = "(ns user (:require [vs.repl.session]))\n";
+  static const char tail[] = "(vs.repl.session/install! [])\n(load-string (or (System/getenv \"VS_E_REST\") \"nil\"))\n";
+  size_t pl = sizeof head + sizeof tail, rl = 1;
+  for (int j = 0; j < d; j++) pl += en[j] - st[j] + 1;
+  for (int j = d; j < k; j++) rl += en[j] - st[j] + 1;
+  char *p = malloc(pl), *r = malloc(rl);
+  if (!p || !r) { free(p); free(r); return 0; }
+  size_t o = 0;
+  memcpy(p, head, sizeof head - 1); o = sizeof head - 1;
+  for (int j = 0; j < d; j++) { memcpy(p + o, t + st[j], en[j] - st[j]); o += en[j] - st[j]; p[o++] = '\n'; }
+  memcpy(p + o, tail, sizeof tail);
+  o = 0;
+  for (int j = d; j < k; j++) { memcpy(r + o, t + st[j], en[j] - st[j]); o += en[j] - st[j]; r[o++] = '\n'; }
+  r[o] = 0;
+  *prog = p;
+  *rest = r;
+  return 1;
+}
+
 /* the entry in `dir` is whole: its env is this process's, its threads module and map are there, its embedder runs;
  * the embedder's path in *emb (the caller frees it) */
 static int entry_whole(const char *dir, const char *front, char **emb) {
@@ -2447,6 +2545,24 @@ int main(int argc, char **argv) {
   int clean = 0;
   if (!git_head(ROOT, head)) head[0] = 0;
   char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
+  /* THE -e LINE BY DEFINITION (e_split): the interpreters take the line as typed (iav); the entry, the tier-up and the
+   * front's compiled route take the definitions program, its rest in VS_E_REST. A line with no definition is never
+   * tiered up. */
+  char **iav = argv;
+#ifndef _WIN32
+  char *eprog = 0, *erest = 0;
+  if (argc >= 3 && (!strcmp(argv[1], "-e") || !strcmp(argv[1], "--eval")) && !getenv("VS_E_REST") &&
+      e_split(argv[2], &eprog, &erest)) {
+    char **eav = malloc(sizeof(char *) * (size_t) (argc + 1));
+    if (eav) {
+      memcpy(eav, argv, sizeof(char *) * (size_t) (argc + 1));
+      eav[2] = eprog;
+      setenv("VS_E_REST", erest, 1);
+      argv = eav;
+    }
+  }
+#endif
+  int edefs = argv != iav;
 #ifndef _WIN32
   /* a standing -e entry, this commit's snap, or the packed eval-any: all before any front work, so a fresh
    * clone's first -e does not compile attach-sourcemap or the form's e / e.threads (MEASURED 114 s before) */
@@ -2455,7 +2571,7 @@ int main(int argc, char **argv) {
     char seed0[PATH_MAX + 32];
     snprintf(seed0, sizeof seed0, "%s/src/vs/main/front.wasm", ROOT);
     if (exists(seed0) && (erc = eval_fast(seed0, argc, argv, head, 0)) >= 0) {
-      if (*head) snap_kick(argc, argv, head, self_aot);
+      if (*head) snap_kick(argc, iav, head, self_aot);
       return erc;
     }
     /* THE -e TIER-UP's entry (and any entry the cached front kept): its env names the tree's cached front
@@ -2471,19 +2587,19 @@ int main(int argc, char **argv) {
         for (char *c = rr; *c; c++) if (*c == '/') *c = '%';
         snprintf(cf, sizeof cf, "%s/front/%s/front.wasm", cache, rr);
         if (exists(cf) && (erc = eval_fast(cf, argc, argv, head, 1)) >= 0) {
-          snap_kick(argc, argv, head, self_aot);
+          snap_kick(argc, iav, head, self_aot);
           return erc;
         }
       }
     }
     double te = tier_now_ms();
-    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) {
-      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
+    if ((erc = snap_run(argc, iav, head, self_aot)) >= 0) {
+      if (erc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
       return erc;
     }
-    if ((erc = eval_any_run(argc, argv, self_aot)) >= 0) {
-      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
-      if (*head) snap_kick(argc, argv, head, self_aot);
+    if ((erc = eval_any_run(argc, iav, self_aot)) >= 0) {
+      if (erc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
+      if (*head) snap_kick(argc, iav, head, self_aot);
       return erc;
     }
   }
@@ -2517,13 +2633,13 @@ int main(int argc, char **argv) {
     if (stamped && !strcmp(sv, head) && exists(cur)) {
       int rc = eval_commit(cur, argc, argv, head);
 #ifndef _WIN32
-      if (rc >= 0) { snap_kick(argc, argv, head, self_aot); return rc; }   /* a kept form: the snapshot still built for the next */
+      if (rc >= 0) { snap_kick(argc, iav, head, self_aot); return rc; }   /* a kept form: the snapshot still built for the next */
 #else
       if (rc >= 0) return rc;
 #endif
 #ifndef _WIN32
       { double te = tier_now_ms();   /* THE -e SNAPSHOT: an unseen form, this commit's image; a heavy one tiers up */
-        if ((rc = snap_run(argc, argv, head, self_aot)) >= 0) { if (rc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te); return rc; } }
+        if ((rc = snap_run(argc, iav, head, self_aot)) >= 0) { if (rc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te); return rc; } }
 #endif
       clean = 1;
     }
@@ -2613,7 +2729,7 @@ int main(int argc, char **argv) {
 #endif
   { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
 #ifndef _WIN32
-    if (rc >= 0 && clean) snap_kick(argc, argv, head, self_aot);
+    if (rc >= 0 && clean) snap_kick(argc, iav, head, self_aot);
 #endif
     if (rc >= 0) return rc; }
   char **av = calloc((size_t) argc + 14, sizeof *av);
@@ -2657,7 +2773,7 @@ int main(int argc, char **argv) {
       int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
       eval_certify_after(front, argc, argv, head);
 #ifndef _WIN32
-      snap_kick(argc, argv, head, self_aot);   /* this commit's snapshot, built in the background for the next form (after
+      snap_kick(argc, iav, head, self_aot);   /* this commit's snapshot, built in the background for the next form (after
                                                  * the front's own work: a first launch builds the front's object first) */
 #endif
       return rc;
