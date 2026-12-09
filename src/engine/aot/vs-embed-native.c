@@ -303,7 +303,7 @@ static void toolchain_init(const char *self) {
   snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
   snprintf(modcd, sizeof modcd, "%s/modc", self_dir);
   /* A pack's engine has a JVM's module compiler all the same when the machine has a JVM: vs-aot `--modc` compiles
-   * its classes once into the shared cache and prints them and the jar (2026-12-09: P's eight named tests walled on
+   * its classes once into the shared cache and prints them and the jar (2026-12-08: P's eight named tests walled on
    * `no jar.path` on a pack install, P.md 5:52 PM ET). Only a machine with no JVM takes the no-emitter route. */
   FILE *jf = fopen(jarp, "r");
   int built = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0;
