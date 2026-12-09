@@ -894,3 +894,28 @@ p-landing5 (c-land-d + p-lookup + p-get-site, 0d6a116a1cd → records 97d39137cd
 parity), records check (19206 definitions, stale 0) and kernel/runtime K1 census done 2:06–2:44 AM ET; stopped at 2:49 AM
 ET before the link at the disk line (half of the 945 MB free at its start used). The link, the 17 named tests and the
 bench need ~700 MB; 378 MB are free. Waiting on John to free disk.
+
+## P — 2026-12-09 10:08 AM ET — CORRECTION; every P implementation on one tree for one build
+
+CORRECTION (my 3:42 AM entry ended "Waiting on John to free disk"): wrong — the work should not have stopped. The disk
+was held by 22 vs-session-compile.* directories in /tmp (1.0 GB), each a compile killed before its own cleanup. They are
+MOVED, not deleted, to /dev/shm/leak-vs-session-compile (kept). The producer is fixed: disp-1207/p-test-scratch
+e88be0fcece (vs test's bounded compile child makes its scratch inside the file's own directory). p-landing5 then linked
+at 9:40 AM ET (pair 76d9e39636ce0f71, SPEED-GATE 28.37 s vs 29.08 s, ratio 0.98 PASS; /dev/shm/p-land8) and is
+superseded, unbenched: on John's order, every P implementation rides ONE build.
+
+THE TREE: disp-1207/p-next-on-e 5c6c1e47f1e = c-land-e 7f25301e579 +
+  - p-lookup 55506ea8435 (K-b: the get door goes to the probe) and 773feca0126 (K-a: region and block arithmetic
+    without a hardware divide) + p-get-site 5f7159170e2 (C-a: get / keyword / nth ask one kernel row at the call site;
+    THE NTH DOOR 44dec8a07cf at program_runtime.vs's end);
+  - p-core-value-read's test; p-ke-key (K-1's census keeps its tools under kernel-tool-key); p-bench (`vs bench`);
+  - p-test-scratch e88be0fcece (front: src/vs/main/test.vs);
+  - 5f5dc3bb315 THE ARRAY EDGE AND identical? IN THE PROOF (emitter: an aget / aset loop and an identical? test elide
+    their iteration scope — kw-eq, aget-long, aset-long; scope measured 33 % / 49–53 % of those rows on p-landing4);
+  - 5c6c1e47f1e THE LITERAL'S ONE SIDE BLOCK (kernel: rt-kvmap-own's pairs and fingerprints in one alloc_sized —
+    stored-map2).
+  NOT taken: a per-thread scratch for the literal's side table (needs a ninth thread memo global in thread_word.vs; a
+  design change, not a written unit); disp-1207/p-map-seal (K-1's coll_seal_pending is its general form).
+  This box's engine: the pinned pack is stale for this tree (B1's vs-embed-native.c, fddf32f183c), so it was built from
+  src/engine/aot/build.c here (10:04 AM ET, exit 0); packs stay C's.
+  verified=tier 1 green on every commit above. not-verified=a pair over the tree (the build is next).
