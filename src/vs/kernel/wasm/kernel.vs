@@ -215,7 +215,10 @@
       tl/memo-body
       ;; tally.vs THE CLASS-15 MEMO (P, 2026-12-09): tl_desc's per-thread memo of its last class-15 answer — four
       ;; ThreadUnsafe_ globals. LAST, after ed25519.vs, so every existing function and global keeps its index.
-      tl/c15-memo-body ]))
+      tl/c15-memo-body
+      ;; thread_word.vs THE KEYWORD'S KEY MEMO's word (P, 2026-12-09): one ThreadUnsafe_ global, k 8 of thw_memo. LAST, after
+      ;; ed25519.vs, so every existing function and global keeps its index.
+      thw/kkl-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

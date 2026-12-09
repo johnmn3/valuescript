@@ -30795,7 +30795,7 @@
      ;; collide — and any literal past 256 pairs (the pairwise check's bound) take the chain, unchanged. Still ONE seal of
      ;; each node at construction: when a value gets its digest is not changed, and no stored byte of any value either.
      (wasm/defn rk_kvmapown {:export "prog:vs.core/rt-kvmap-own"} [kvs]
-       (wasm/let [n 0 k 0 j 0 i 0 x 0 f 0 dup 0 pairs 0 fps 0 root 0]
+       (wasm/let [n 0 k 0 j 0 i 0 x 0 f 0 dup 0 pairs 0 fps 0 root 0 e 0 y 0]
          (wasm/when (nilp kvs) (wasm/return (khm0)))
          (wasm/set! n (fcr kvs))
          (wasm/set! k (wasm/shr-u n 1))
@@ -30810,11 +30810,17 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= j k))
-             (wasm/set! x (k7tokey (fnthr kvs (wasm/shl j 1))))
-             (wasm/when (wasm/< x 0) (oom_map))
+             ;; THE KEYWORD'S KEY MEMO: a short keyword's key leaf and fingerprint from this thread's memo, else a mint
+             (wasm/set! y (fnthr kvs (wasm/shl j 1)))
+             (wasm/set! e (kkl_ent y))
+             (wasm/if e
+               (wasm/do (wasm/set! x (wasm/i32-load e :offset 4))
+                        (wasm/set! f (wasm/i32-load e :offset 8)))
+               (wasm/do (wasm/set! x (k7tokey y))
+                        (wasm/when (wasm/< x 0) (oom_map))
+                        (wasm/set! f (kfp x))))
              (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) x)
              (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) (fnthr kvs (wasm/+ (wasm/shl j 1) 1)) :offset 4)
-             (wasm/set! f (kfp x))
              (wasm/set! i 0)
              (wasm/block d2
                (wasm/loop l2
@@ -30843,7 +30849,12 @@
          (wasm/block d4
            (wasm/loop l4
              (wasm/br-if d4 (wasm/>= i j))
-             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ pairs (wasm/shl i 3)))))
+             ;; a memo's leaf is kept: the mint is freed unless it is the leaf its key's memo entry names (a kept leaf is
+             ;; never freed, so no fresh mint can share its offset)
+             (wasm/set! x (wasm/i32-load (wasm/+ pairs (wasm/shl i 3))))
+             (wasm/set! e (kkl_slot (fnthr kvs (wasm/shl i 1))))
+             (wasm/when (wasm/bit-or (wasm/zero? e) (wasm/not= (wasm/i32-load e :offset 4) x))
+               (wasm/drop (kernel/free_block_off x)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l4)))
          (free_sized pairs (wasm/* k 12))
@@ -95575,7 +95586,7 @@
      ;; @12k the k keys as given (the chain re-mints from them). Every word is written before it is read: the values and the
      ;; given keys first, a mint and a fingerprint at step j (the dup scan reads fps[i] for i < j), never zeroed (rule 12).
      (wasm/defn- rk_kvlit [t k]
-       (wasm/let [j 0 i 0 x 0 f 0 dup 0 fps 0 raws 0 root 0 m 0 n0 0]
+       (wasm/let [j 0 i 0 x 0 f 0 dup 0 fps 0 raws 0 root 0 m 0 n0 0 e 0 mm 0]
          (wasm/set! fps (wasm/+ t (wasm/shl k 3)))
          (wasm/set! raws (wasm/+ t (wasm/* k 12)))
          ;; mint the k keys in Clojure's order (the arguments were evaluated k0 v0 k1 v1 …) and their fingerprints; a
@@ -95583,10 +95594,17 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= j k))
-             (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
-             (wasm/when (wasm/< x 0) (oom_map))
+             ;; THE KEYWORD'S KEY MEMO: a short keyword's key leaf and fingerprint from this thread's memo (bit j of mm: kept,
+             ;; never freed here); any other key minted and fingerprinted as before
+             (wasm/set! e (kkl_ent (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
+             (wasm/if e
+               (wasm/do (wasm/set! x (wasm/i32-load e :offset 4))
+                        (wasm/set! f (wasm/i32-load e :offset 8))
+                        (wasm/set! mm (wasm/bit-or mm (wasm/shl 1 j))))
+               (wasm/do (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
+                        (wasm/when (wasm/< x 0) (oom_map))
+                        (wasm/set! f (kfp x))))
              (wasm/i32-store (wasm/+ t (wasm/shl j 3)) x)
-             (wasm/set! f (kfp x))
              (wasm/set! i 0)
              (wasm/block d2
                (wasm/loop l2
@@ -95614,7 +95632,8 @@
          (wasm/block d4
            (wasm/loop l4
              (wasm/br-if d4 (wasm/>= i j))
-             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ t (wasm/shl i 3)))))
+             (wasm/when (wasm/zero? (wasm/bit-and mm (wasm/shl 1 i)))   ;; a memo's leaf is kept
+               (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ t (wasm/shl i 3))))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l4)))
          ;; a key given twice, or two fingerprints alike: the chain, as rk_kvmap_chain builds it from the vector — k
@@ -95902,6 +95921,44 @@
      (wasm/defn rk_vlit5 {:export "prog:vs.core/rt-vec-lit/5"} [x0 x1 x2 x3 x4] (vlit 5 x0 x1 x2 x3 x4 0))
      (wasm/defn rk_vlit6 {:export "prog:vs.core/rt-vec-lit/6"} [x0 x1 x2 x3 x4 x5] (vlit 6 x0 x1 x2 x3 x4 x5))
      ;; ── THE VECTOR LITERAL IN ONE CALL ── end
+     ;; ── THE KEYWORD'S KEY MEMO (P, 2026-12-09) ── appended, so no function index moves.
+     ;; A map literal's keyword key was minted on every build and freed after it ($k7tokey → $kw_key → kmap.vs tks: a
+     ;; staging block, string_create's leaf, the staging's free; then the build's copy of the span, then the leaf's free)
+     ;; and fingerprinted ($kfp) — the same bytes every time, since a keyword is ONE block a text for the run (tab_intern,
+     ;; tally_permanent: no keyword block is ever freed, so its offset names it for the run). This thread's memo keeps,
+     ;; per short keyword (text <= 62 B), its key leaf and fingerprint: 256 entries of [keyword:4][leaf:4][fp:4][pad:4],
+     ;; direct-mapped on the keyword's offset. A hit answers the kept leaf (rk_kvlit / rk_kvmapown never free it); a miss
+     ;; on a FREE slot mints the leaf with the tally quiet (no scope's log notes it) and keeps it; a miss on a slot another
+     ;; keyword holds answers 0 and the caller mints and frees as before — an entry is never replaced, so a leaf named in
+     ;; a build's pairs is never freed under it. The build reads the key's bytes and copies them (hamt.vs
+     ;; key_canonical_span; no edge to the leaf), so a kept leaf is reached by no value. Rule 12's four: (a) the table is
+     ;; thread_word.vs ThreadUnsafe_THW_MEMO_KKL (thw_memo 8), one per instance, never published; (b) it holds keyword
+     ;; offsets (permanent blocks it never hands out) and key leaves no value names; (c) each entry is written whole
+     ;; before the keyword word that makes it a hit, and a fresh table's entries are written empty by its maker ($tmemo);
+     ;; (d) the table and its leaves are kept for the instance's life, freed by nothing, unknown to the tally's walk.
+     ;; MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf, stored-map2 `(reset! a {:a i :b i})`,
+     ;; /dev/shm/p-prof/Gsm.data): tks 203 of 3,583 samples (5.7 %: string_create 70, the staging's free 70).
+     ;; kkl_slot(y) → the memo entry keyword y maps to, or 0 when y is no keyword or its text is past 62 B
+     (wasm/defn- kkl_slot [y]
+       (wasm/when (wasm/zero? (pkwp y)) (wasm/return 0))
+       (wasm/when (wasm/>u (wasm/i32-load y :offset 16) 62) (wasm/return 0))
+       (wasm/+ (tmemo 8 4096) (wasm/shl (wasm/bit-and (wasm/bit-xor (wasm/shr-u y 6) (wasm/shr-u y 14)) 255) 4)))
+     ;; kkl_ent(y) → y's entry (its key leaf @+4, its fingerprint @+8), made on a miss whose slot is free; 0: no entry
+     (wasm/defn- kkl_ent [y]
+       (wasm/let [e 0 x 0]
+         (wasm/set! e (kkl_slot y))
+         (wasm/when (wasm/zero? e) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load e) y) (wasm/return e))
+         (wasm/when (wasm/i32-load e) (wasm/return 0))
+         (wasm/drop (kernel/tally_quiet_begin))
+         (wasm/set! x (kw_key y))
+         (wasm/drop (kernel/tally_quiet_end))
+         (wasm/when (wasm/< x 65536) (wasm/return 0))
+         (wasm/i32-store e x :offset 4)
+         (wasm/i32-store e (kfp x) :offset 8)
+         (wasm/i32-store e y)   ;; the keyword last: the entry is a hit only once it is whole
+         e))
+     ;; ── THE KEYWORD'S KEY MEMO ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
