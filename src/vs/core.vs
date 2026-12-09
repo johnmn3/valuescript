@@ -8825,7 +8825,10 @@
               ;; 25 26: alter-meta! / alter-var-root as VALUES past three args — their any-count rows. MEASURED before
               ;; (builder 426737fe): (let [f alter-meta!] (f v assoc :c 3)) threw "Wrong number of args (4) passed
               ;; to a fn", so cohost could not root cohost.core/alter-meta! and stock core.clj's four-argument calls
-              (if (= nm "alter-meta!") 25 (if (= nm "alter-var-root") 26 0))))))))))))))))))))))
+              ;; 27: swap-vals! as a VALUE past three args — its spread row (it has no fixed row past four, as swap! has).
+              ;; MEASURED before (pair 44fbedba30a05699, iatom_type_test.vs's Cell): (apply swap-vals! state f x y args)
+              ;; threw "Wrong number of args (5) passed to a fn"
+              (if (= nm "alter-meta!") 25 (if (= nm "alter-var-root") 26 (if (= nm "swap-vals!") 27 0)))))))))))))))))))))))
 ;; the tower's compares (UP1 A2 slice 5: a user namespace's < > <= >=; slice 6 its =), and `==`: kind 4, each
 ;; adjacent pair
 (defn prog-h-hof-numcmp? [nm]
@@ -8927,7 +8930,7 @@
         s (prog-h-pr-join v (if (= b 2) true (if (= b 3) true (> b 5))))
         s2 (if (= (bit-and b 1) 1) (rt-scat s "\n") s)]
     (if (> b 3) (rt-write s2) s2)))
-(declare prog--alter-meta!--& prog--alter-var-root--&)
+(declare prog--alter-meta!--& prog--alter-var-root--& prog--swap-vals!--&)
 (defn prog-h-hof-spread [f k o]
   (let [n (rt-hof-len o)]
     (if (< k 4)
@@ -8951,7 +8954,8 @@
                   (if (= k 16) (prog-h-hof-liststar o n)
                     (if (= k 25) (prog--alter-meta!--& (rt-accvec o))
                       (if (= k 26) (prog--alter-var-root--& (rt-accvec o))
-                        (prog-h-hof-printn k (rt-accvec o))))))))))))))
+                        (if (= k 27) (prog--swap-vals!--& (rt-accvec o))
+                          (prog-h-hof-printn k (rt-accvec o)))))))))))))))
 (defn prog-h-hof-bytes? [f]
   (let [nm (rt-clo-name f)]
     (if (if (rt-raw? nm) false (rt-str? nm)) (= nm "bytes") false)))

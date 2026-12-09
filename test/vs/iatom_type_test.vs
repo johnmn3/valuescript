@@ -95,7 +95,10 @@
       (is (= :k (reset! a :k)))
       (is (true? (compare-and-set! a :k :m)))
       (is (= [:m :n] (swap-vals! a (fn [_] :n))))
-      (is (= [:n 0] (reset-vals! a 0)))))
+      (is (= [:n 0] (reset-vals! a 0)))
+      ;; swap-vals! as a value past three args: its spread row (core.vs prog-h-hof-spreadkind2, kind 27)
+      (is (= [0 3] (apply swap-vals! a + 1 1 [1])))
+      (is (= [3 7] (apply swap-vals! a + [1 1 1 1])))))
   (testing "a value that is no atom and implements no IAtom still throws ClassCastException"
     (is (thrown? ClassCastException (reset! (Plain. 1) 2)))
     (is (thrown? ClassCastException (swap! (Plain. 1) inc)))
