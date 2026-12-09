@@ -6,4 +6,4 @@ module kbody k1.body sha256:da9d5e06b7c0e587c9623d991635f39a850c7664596eb940ac24
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-srcClear"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
