@@ -4839,8 +4839,9 @@
 ;; prog--get--2 / --3 open with ONE kernel row, rt-get-door (program_runtime $pm_get_door), and walk their long path only
 ;; where it answers c itself ("no door", told by rt-same?); prog--nth--2 answers a kernel VEC at a number index with
 ;; vector-nth2 ($k7nthv) on either of its VEC arms, and that pair is rt-nth-door's ($pm_nth_door), which answers v itself
-;; for every other. Here those first steps are the site's, and only a miss calls core: the long path as
-;; vs.core/prog-h-get-miss2 / -miss3 (prog--get--2 / --3 after the door, arm for arm) and prog--nth--2 as it is. The
+;; for every other. Here those first steps are the site's, and only a miss calls core: prog--get--2 / --3 and
+;; prog--nth--2 as they are, which ask their door once more (a miss pays one more kernel row; no new core definition,
+;; since a landing harvests only the files whose records are stale and core.vs's would not be). The
 ;; answer is the call's for every operand: the door's notes at core.vs prog--get--2 and at $pm_nth_door. A hit saves
 ;; core's frame and its scope's open and close around the one kernel row.
 ;; MEASURED before (pair c467158a16c70ccd, native, n 1,000,000, the second run, ns an iteration; /root/work/n3/lk4, the
@@ -4874,8 +4875,8 @@
         cs (gd-opd c cn direct?) ks (gd-opd k kn direct?) ds (if three? (gd-opd d dn direct?) nil)
         r (reader-symbol (str "r__gd" n))
         miss (if three?
-               (make-list (accumulator-4 (vs.reader-host/sym "prog-h-get-miss3" "vs.core") cs ks ds))
-               (make-list (accumulator-3 (vs.reader-host/sym "prog-h-get-miss2" "vs.core") cs ks)))
+               (make-list (accumulator-4 (vs.reader-host/sym "prog--get--3" "vs.core") cs ks ds))
+               (make-list (accumulator-3 (vs.reader-host/sym "prog--get--2" "vs.core") cs ks)))
         body (gd-let (accumulator-2 r (make-list (accumulator-4 (vs.reader-host/sym "rt-get-door" "vs.core") cs ks ds)))
                      (make-list (accumulator-4 (reader-symbol "if")
                                                (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r cs))

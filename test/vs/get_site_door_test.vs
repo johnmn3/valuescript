@@ -1,7 +1,7 @@
 (ns get-site-door-test
   "THE GET DOOR AT THE CALL (analyzer.vs gd-*): a program's (get c k), (get c k d), (:k c), (:k c d) and (nth v i) are
    written at the site as one kernel row (rt-get-door / rt-nth-door) and, where it answers the collection itself, core's
-   long path (prog-h-get-miss2 / -miss3, prog--nth--2). These rows pin what the rewrite itself could break: every
+   call as it is (prog--get--2 / --3, prog--nth--2). These rows pin what the rewrite itself could break: every
    operand is evaluated once and in order, a local of any name keeps its meaning, a miss reaches the same answer as the
    call, and nth's doors and errors are the call's. Every expected value is Clojure's. The doors' own edges are
    get_door_test.vs, nth's errors nth_errors_test.vs."
