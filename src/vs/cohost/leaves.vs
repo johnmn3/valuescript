@@ -10,12 +10,41 @@
                 (the native host's sockets): (serve! {:port :host} handler); handler {:method :url :headers :body} ->
                 {:status :headers :body :body-as}. Labeled distances: the server runs on the calling thread and the leaf
                 does not return (the bridge's loader runs one thread; see http-serve); one request a connection
-                (vs.http.net answers HTTP/1.0); :stop ends nothing."
+                (vs.http.net answers HTTP/1.0); :stop ends nothing.
+   :byte-streams  java.io's byte streams for cohost.http's bodies (K6): a Ring request's :body is a
+                java.io.ByteArrayInputStream over the request's bytes, so ring.middleware.params' slurp reads a POSTed
+                form; a File or InputStream response body (ring's resource routes) is served as its bytes."
   (:require [cohost.adapter :as adapter]
             [vs.host :as host]
             [vs.http.net :as hnet]
             [vs.base.net.bytes :as b]
+            [vs.interop :as i]
+            [java.io.ByteArrayInputStream]
+            [java.io.ByteArrayOutputStream]
+            [java.io.InputStream]
+            [java.io.File]
+            [java.nio.file.Files]
+            [java.nio.charset.Charset :as cs]
             [clojure.string :as str]))
+
+(defn- read-all
+  "the bytes of an InputStream or a File (a byte[]), nil for any other value"
+  [x]
+  (cond (i/instance-of? "java.io.InputStream" x) (i/invoke x "readAllBytes")
+        (i/instance-of? "java.io.File" x) (java.nio.file.Files/readAllBytes (i/invoke x "toPath"))
+        :else nil))
+
+(defn byte-streams
+  "cohost's :byte-streams capability over java.io's shims: bytes are byte[] values (bytes?)"
+  []
+  {:input (fn [bs] (i/construct "java.io.ByteArrayInputStream" bs))
+   :output (fn [] (i/construct "java.io.ByteArrayOutputStream"))
+   :output-bytes (fn [out] (i/invoke out "toByteArray"))
+   :bytes? (fn [x] (bytes? x))
+   :text-bytes (fn [s] (i/invoke (str s) "getBytes" "UTF-8"))
+   :b64-bytes (fn [s] (cs/-byte-array (b/from-b64 (str s))))
+   :bytes-b64 (fn [bs] (b/to-b64 (cs/-byte-string bs)))
+   :read-all read-all})
 
 (defn sql-exec
   "one statement over the host's database with positional `params`: its rows, each a map {column value}"
@@ -30,7 +59,8 @@
     {:method (str/upper-case (name (:request-method req)))
      :url (str (:uri req) (when qs (str "?" qs)))
      :headers (:headers req)
-     :body (if (nil? body) "" body)}))
+     :body (if (nil? body) "" body)
+     :body-b64 (b/to-b64 (if (nil? body) "" body))}))
 
 (defn- ->net-response
   "the leaf handler's answer as vs.http.net writes it: a :b64 body decoded to its bytes"
@@ -60,6 +90,6 @@
 (defn install!
   "merges this namespace's leaves into the installed adapter; the merged adapter"
   []
-  (adapter/install! (assoc (adapter/current) :sql-exec sql-exec :http-serve http-serve)))
+  (adapter/install! (assoc (adapter/current) :sql-exec sql-exec :http-serve http-serve :byte-streams byte-streams)))
 
 (install!)
