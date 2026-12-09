@@ -1090,6 +1090,7 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
 
 static void on_host_signal(int s) {
   proc_signal_kids(SIGINT, SIGKILL);
+  proc_kill_tree();            /* and their descendants, a group of their own included: THE TREE (vs-bridge.h) */
   _exit(128 + s);
 }
 
@@ -1162,6 +1163,7 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
       signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */
+      proc_tree_arm();            /* the subreaper of what the proc family starts: THE TREE (vs-bridge.h) */
       genv_set("VS_HOST=native");
       genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql");
       a++;
