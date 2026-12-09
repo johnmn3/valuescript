@@ -10468,7 +10468,7 @@
          (wasm/when (wasm/>= i (kernel/cnt coll))
            (wasm/when hasnf (wasm/return nf))
            (wasm/unreachable))
-         (kk_vnth coll i)))
+         (vnth_g coll i)))
      ;; the 2-operand spelling: notFound is ABSENT at the source site, so the JS
      ;; leg's `is-undef-js notFound` is TRUE and an out-of-range read THROWS.
      (wasm/defn k7vnth2 [coll idx]
@@ -10513,24 +10513,24 @@
      (wasm/defn k7nthv [coll idx]
        (wasm/let [n 0 tk 0 i 0 d :- :f64 0]
          (wasm/when (wasm/zero? (kvecp coll)) (wasm/unreachable))
-         (wasm/set! n (kernel/cnt coll))
+         (wasm/set! n (wasm/i32-load coll :offset 257))   ;; a VEC (above): kernel/cnt's own read, vec.vs VEC_COUNT_OFF
          (wasm/when (wasm/zero? idx) (wasm/return (nthv_nan idx)))   ;; 0 is nil
          (wasm/when (wasm/<u idx 65536)   ;; a raw scalar: the number
            (wasm/when (wasm/< idx n)
-             (wasm/return (kk_vnth coll idx)))
+             (wasm/return (vnth_g coll idx)))
            (wasm/return (nthv_oob (cbox_i32 idx))))
          (wasm/when (wasm/< idx 0) (wasm/return (nthv_nan idx)))
          (wasm/set! tk (wasm/i32-load idx))
          (wasm/when (wasm/= tk -791621423)   ;; INT32
            (wasm/set! i (wasm/i32-load (wasm/+ idx 16)))
            (wasm/when (wasm/bit-and (wasm/>= i 0) (wasm/< i n))
-             (wasm/return (kk_vnth coll i)))
+             (wasm/return (vnth_g coll i)))
            (wasm/return (nthv_oob idx)))
          (wasm/when (wasm/not= tk -151587082)   ;; not a FLOAT64
            (wasm/return (nthv_nan idx)))
          (wasm/set! d (wasm/f64-load (wasm/+ idx 16)))
          (wasm/when (wasm/bit-and (wasm/>= d (wasm/f64-const "0")) (wasm/< d (wasm/f64-convert-i32 n)))   ;; NaN fails both
-           (wasm/return (kk_vnth coll (wasm/i32-trunc-f64-s d))))
+           (wasm/return (vnth_g coll (wasm/i32-trunc-f64-s d))))
          (nthv_oob idx)))
      ;; __vs-vecHasIdxArm — core's `contains?` on a VEC (core.vs, tb 18): a BOOL, true iff k is an
      ;; index ($k7_idxof — Number.isInteger over INT32 / integral FLOAT64) inside [0, count).
@@ -10641,7 +10641,7 @@
          (wasm/block done
            (wasm/loop L
              (wasm/br-if done (wasm/>= i n))
-             (wasm/set! e (kk_vnth src i))
+             (wasm/set! e (vnth_g src i))
              (wasm/when (wasm/zero? vals)
                (wasm/set! e (k7_fromkey e)))
              (wasm/set! out (pg_vec_conj_lin out e))   ;; linear: `out` is this call's fresh vector (c-speed U2.1, below)
@@ -23236,7 +23236,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/set! t (sx_insert t (wasm/if isset (kk_vnth src i) (k7_fromkey (kk_vnth src i))) cmp))
+             (wasm/set! t (sx_insert t (wasm/if isset (vnth_g src i) (k7_fromkey (vnth_g src i))) cmp))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          t))
@@ -23530,7 +23530,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/i32-store (wasm/+ fs (wasm/shl i 2)) (kfp (kk_vnth ks i)))
+             (wasm/i32-store (wasm/+ fs (wasm/shl i 2)) (kfp (vnth_g ks i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/set! out (kk_veccreate))
@@ -23554,7 +23554,7 @@
              (wasm/when (wasm/< hit 0)
                (free_sized fs (wasm/shl (wasm/+ n 1) 2))
                (wasm/return (hamt_enum root vals)))
-             (wasm/set! out (pg_vec_conj_lin out (wasm/if vals (kk_vnth vs hit) (k7_fromkey (kk_vnth ks hit)))))   ;; linear: fresh
+             (wasm/set! out (pg_vec_conj_lin out (wasm/if vals (vnth_g vs hit) (k7_fromkey (vnth_g ks hit)))))   ;; linear: fresh
              (wasm/when (wasm/< out 0) (oom_vec))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br lj)))
@@ -94152,8 +94152,8 @@
            (wasm/block vd
              (wasm/loop vl
                (wasm/br-if vd (wasm/>= i n))
-               (wasm/set! k (kk_vnth ks i))
-               (wasm/set! v (kk_vnth vs i))
+               (wasm/set! k (vnth_g ks i))
+               (wasm/set! v (vnth_g vs i))
                (wasm/if (wasm/zero? md)
                  (wasm/set! acc (pcall3 f acc k v))
                  (wasm/if (wasm/bit-and (wasm/= md 2) fst)
@@ -95420,16 +95420,77 @@
      ;; an element is never v. MEASURED (lk4, pair c467, native): a hand-written kvec test + vector-nth2 read 89.2 ns
      ;; against `nth`'s 130.8.
      (wasm/defn pm_nth_door {:export "prog:vs.core/rt-nth-door"} [c i]
-       (wasm/let [tk 0]
+       (wasm/let [tk 0 r 0]
          (wasm/when (wasm/zero? (kvecp c)) (wasm/return c))
          (wasm/when (wasm/zero? i) (wasm/return c))
-         (wasm/when (wasm/<u i 65536) (wasm/return (k7nthv c i)))
+         ;; THE FUSED VECTOR READ (below) first, for a raw or INT32 index: the element where it lies, else $k7nthv as before
+         (wasm/when (wasm/<u i 65536)
+           (wasm/set! r (vnth_fast c i))
+           (wasm/when r (wasm/return r))
+           (wasm/return (k7nthv c i)))
          (wasm/when (wasm/< i 0) (wasm/return c))   ;; no block: $k7nthv's own guard before its load
          (wasm/set! tk (wasm/i32-load i))
-         (wasm/when (wasm/= tk -791621423) (wasm/return (k7nthv c i)))   ;; INT32
+         (wasm/when (wasm/= tk -791621423)   ;; INT32
+           (wasm/set! r (vnth_fast c (wasm/i32-load i :offset 16)))
+           (wasm/when r (wasm/return r))
+           (wasm/return (k7nthv c i)))
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
          c))
      ;; ── THE NTH DOOR AT THE CALL ── end
+     ;; ── THE FUSED VECTOR READ (P, 2026-12-09) ── appended, so no function index moves.
+     ;; vnth_fast(c, ix) → element ix of the kernel VEC c read where it lies, or 0: take the guarded path ($kk_vnth).
+     ;; It is kernel vec.vs vec_nth_off (vec_nth_slot's tail-first radix walk, each slot through eve_slot_child) written
+     ;; out in this module, for the one shape no other answer can come from: a slab with NO page table (PAGE_TABLE_ROOT_OFF
+     ;; 148 zero: pm_enter takes no pin), NO SHA table (SHA_TABLE_ROOT_OFF 180 zero: no block page — _bp_make claims that
+     ;; table first, eve_page_register the page table, so no region of this slab is adopted and eve_slot_resolve's
+     ;; _pt_in_adopted answers 0 for every slot) and NO tier policy (PR_TIER_POLICY_OFF 164 a raw word: pm_tick returns
+     ;; before its tick). Every slot on the walk must carry no page CID (its 16 bytes @0 zero) and name a block
+     ;; (INNER_OFFSET @16 past the slab header) — eve_slot_resolve's first arm, answered `inner` there; a slot with a CID,
+     ;; an empty or by-SHA slot (inner 0), and a node too near the memory's end for the next slot's read, all answer 0 and
+     ;; the guarded path decides them (a fault, the NIL block for a nil element) exactly as before. Out of [0, count) is 0
+     ;; too: $k7nthv throws it. Offsets are vec.vs's: VEC_COUNT_OFF 257, VEC_SHIFT_OFF 261, VEC_TAIL_LEN_OFF 265,
+     ;; VEC_TAIL_OFF 273, VEC_TRIE_OFF 337, VEC_NODE_CHILDREN_OFF 265, EXTCID_CORE 64. MEASURED before on pair
+     ;; 220fc409133a1236 (vec-nth, native, 91.04 ns; perf, 25 samples): every sample in the kernel chain — rt-nth-door →
+     ;; k7nthv → kernel/cnt → vec_count, kk_vnth's pin → vec_nth_off → vec_nth_slot → vec_count, then eve_slot_child →
+     ;; eve_slot_resolve per level and once for the element: nine calls, four of them across the module edge.
+     (wasm/defn- vnth_fast [c ix]
+       (wasm/let [n 0 m 0 rem 0 sh 0 s 0 nd 0]
+         (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
+         (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return 0))   ;; PR_TIER_POLICY_OFF
+         (wasm/set! n (wasm/i32-load c :offset 257))
+         (wasm/when (wasm/< ix 0) (wasm/return 0))
+         (wasm/when (wasm/>= ix n) (wasm/return 0))
+         ;; the highest node a slot read may lie in: the last child slot's INNER_OFFSET ends 265 + 31·64 + 20 past it
+         (wasm/set! m (wasm/- (wasm/shl (wasm/memory-size) 16) 2304))
+         (wasm/set! rem (wasm/- n (wasm/i32-load c :offset 265)))   ;; the tail's first index
+         (wasm/if (wasm/>= ix rem)
+           (wasm/do (wasm/set! s (wasm/+ c 273)) (wasm/set! rem (wasm/- ix rem)))
+           (wasm/do (wasm/set! s (wasm/+ c 337)) (wasm/set! sh (wasm/i32-load c :offset 261)) (wasm/set! rem ix)))
+         (wasm/block done
+           (wasm/loop step
+             (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "0")) (wasm/return 0))
+             (wasm/when (wasm/not= (wasm/i64-load s :offset 8) (wasm/i64-const "0")) (wasm/return 0))
+             (wasm/set! nd (wasm/i32-load s :offset 16))
+             (wasm/when (wasm/<u nd 65536) (wasm/return 0))
+             (wasm/when (wasm/>u nd m) (wasm/return 0))
+             (wasm/set! s (wasm/+ nd (wasm/+ 265 (wasm/shl (wasm/bit-and (wasm/shr-u rem sh) 31) 6))))
+             (wasm/br-if done (wasm/zero? sh))
+             (wasm/set! sh (wasm/- sh 5))
+             (wasm/br step)))
+         ;; the element's slot: the same first arm, its block not read
+         (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "0")) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i64-load s :offset 8) (wasm/i64-const "0")) (wasm/return 0))
+         (wasm/set! nd (wasm/i32-load s :offset 16))
+         (wasm/when (wasm/<u nd 65536) (wasm/return 0))
+         nd))
+     ;; vnth_g(c, ix) → element ix of the kernel VEC c, ix inside [0, count): the fused read, else the guarded one
+     (wasm/defn- vnth_g [c ix]
+       (wasm/let [r 0]
+         (wasm/set! r (vnth_fast c ix))
+         (wasm/when r (wasm/return r))
+         (kk_vnth c ix)))
+     ;; ── THE FUSED VECTOR READ ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
