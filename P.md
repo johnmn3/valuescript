@@ -1115,3 +1115,13 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel program_runtime.
   serve writes it again. MEASURED before (pair 220fc409, perf, map-assoc 616 samples): the mint and its free were 101.
 READY — disp-1207/p-stored ff8af8f364a — supersedes 4a43ddde46b: + p-str-door + p-tr-key — 2026-12-09 3:04 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; each merge had one conflict, program_runtime.vs's module end, both sides appended and all kept, in order not-verified=everything a pair shows
+READY — disp-1207/p-vec-nth 28dcf456d33 — vec-nth native ×A→×B: not measured (THE FUSED VECTOR READ) — self-test not run — 2026-12-09 3:10 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=no kernel=yes verified=tier 1 GREEN not-verified=everything a pair shows (no pair built, encoder not run)
+  What it does: (nth v i) of a kernel VEC reads the element in program_runtime, no kernel calls. Before, the read made
+  nine calls, four of them into the kernel module. It walks the vector's trie inline (vec_nth_off's tail-first walk)
+  when the slab has no page table, no SHA table and no tier policy, and every slot on the way names a local block.
+  Anything else (a page CID, an empty slot, an index out of range) takes the old guarded path. k7nthv, k7_vnth and the
+  module's element loops use it too. MEASURED before (pair 220fc409, perf, vec-nth 91.04 ns, 25 samples): every
+  sample was in that kernel chain.
+READY — disp-1207/p-stored 4e4687df5d9 — supersedes ff8af8f364a: + p-vec-nth — 2026-12-09 3:10 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; the merge had one conflict, program_runtime.vs's module end, both sides appended and all kept, in order not-verified=everything a pair shows
