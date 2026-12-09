@@ -48,6 +48,10 @@
                                         the .vs suite under test/, one artifact run per file; --jobs N files at
                                         a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
                                         --rebank rewrites the receipt from a full green run (vs test --help)
+  vs bench [--runs N] [--out <rows.tsv>]
+                                        the perf table (test/perf/scoreboard): its rows run by `vs run` and by
+                                        `clojure`, N processes a side (3); each row's ns VS ÷ JVM, then one
+                                        geomean; `clojure` on PATH
   vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
                                         THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
                                         stale set re-minted (kernel ports, the corpus harvest), the check, the
