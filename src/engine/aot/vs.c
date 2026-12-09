@@ -371,6 +371,30 @@ static int seed_adopt(const char *dir, const char *seed) {
   return adopt(dir, sman, "", seed, snames);
 }
 
+/* THE PACK'S OWN FRONT (2026-12-09, John: "The whole point of this was to stop these \"whole repack\"s."): a front
+ * change ships in a release delta — the new seed in git, its native object in the delta's :native jar, which hydrate
+ * lays into <aot>/prebuilt where vs-aot finds it by the module's bytes — so the front that runs `vs hydrate` must be
+ * one whose object is already here: the installed front, never the new seed. A fresh clone has none, so the engine
+ * pack carries its own (<aot>/prebuilt/front/: the seed, names and relative manifest of the commit it was packed from;
+ * build-and-pack.sh) and a clean tree with no front installs it as the front. Its manifest holds when the tree's front
+ * sources are the pack's (the seed's case, as before); after a front delta it does not, and the launch runs it as the
+ * installed front (UPGRADES ARE EXPLICIT below) until `vs upgrade` hydrates and then adopts the seed. 1 when installed. */
+static int pack_front_install(const char *dir, const char *aot) {
+  static const char *f[] = {"front.wasm", "front.names", "front.sources"};   /* the manifest last */
+  char src[PATH_MAX + 64], dst[PATH_MAX + 64];
+  snprintf(src, sizeof src, "%s/prebuilt/front/front.sources", aot);
+  if (!exists(src)) return 0;
+  snprintf(src, sizeof src, "%s/prebuilt/front/front.wasm", aot);
+  if (!exists(src)) return 0;
+  mkdirs(dir);
+  for (int i = 0; i < 3; i++) {
+    snprintf(src, sizeof src, "%s/prebuilt/front/%s", aot, f[i]);
+    snprintf(dst, sizeof dst, "%s/%s", dir, f[i]);
+    if (exists(src) && !copy_file(src, dst)) return 0;
+  }
+  return 1;
+}
+
 /* THE FRONT IS THE TREE'S (2026-11-30): <cache>/front/<the tree's realpath, each / as %>/ holds one tree's front and
  * its manifest. MEASURED before (2026-11-30 9:08 AM ET, this box): <cache>/front was ONE front for every tree, its
  * manifest naming the absolute sources of the tree that last built it (/workspace/1brc-z/repo) — those unchanged, it
@@ -2469,8 +2493,14 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     snprintf(self, sizeof self, "%s/vs", outd);
     char *av[] = {self, "hydrate", 0};
     pid_t pid;
+    /* the release moves up on the INSTALLED front (THE PACK'S OWN FRONT above): a front delta's native object is in
+     * the release this hydrate lays, so the new seed is adopted only after it, by --version under VS_UPGRADE below */
+    unsetenv("VS_UPGRADE");
+    setenv("VS_UPGRADE_HYDRATE", "1", 1);
     int r = posix_spawn(&pid, self, 0, 0, av, environ), st = 1;
     if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    unsetenv("VS_UPGRADE_HYDRATE");
+    setenv("VS_UPGRADE", "1", 1);
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) {
       fprintf(stderr, "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)\n");
       exit(1);
@@ -2670,6 +2700,8 @@ int main(int argc, char **argv) {
       clean = 1;
     }
     mkdirs(dir);
+    if (!exists(cur) && tree_clean_now() && pack_front_install(dir, self_aot))
+      fprintf(stderr, "vs: the front is this engine pack's own (%s/prebuilt/front)\n", self_aot);
     /* UPGRADES ARE EXPLICIT (John, 2026-12-04: "It should not go into full compile mode unless I ask for a
      * full compile… make upgrades explicit"): a cached front whose sources no longer match a CLEAN tree is
      * the installed front — a pull never rebuilds it, and the committed seed is not adopted over it. The
@@ -2678,7 +2710,8 @@ int main(int argc, char **argv) {
      * front rebuilds for it. No commit stamp is written on a fallback launch, so the state stays honest. */
     int front_fallback = 0;
     if (!clean && exists(cur) && !manifest_current(man) && !upgrade_requested() && tree_clean_now()) {
-      fprintf(stderr, "vs: this tree's front sources are newer than the installed front; running the installed front (no compile). `bin/vs upgrade` rebuilds it.\n");
+      if (!getenv("VS_UPGRADE_HYDRATE"))
+        fprintf(stderr, "vs: this tree's front sources are newer than the installed front; running the installed front (no compile). `bin/vs upgrade` rebuilds it.\n");
       front_fallback = 1;
     }
     if (!clean && !front_fallback && !(exists(cur) && manifest_current(man))) {

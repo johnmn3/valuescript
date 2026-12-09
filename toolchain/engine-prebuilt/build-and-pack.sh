@@ -162,6 +162,8 @@ front="$tree/src/vs/main/front.wasm"
 kernel="$tree/src/vs/kernel/wasm/valuescript.wasm"
 core="$tree/src/vs/kernel/wasm/valuescript-core.wasm"
 [ -f "$front" ] && install_obj "$front" front
+# the pack's own front (vs.c THE PACK'S OWN FRONT): a fresh clone's installed front, so a front delta's hydrate runs on it
+mkdir -p "$aot/prebuilt/front" && cp -a "$front" "${front%.wasm}.names" "${front%.wasm}.sources" "$aot/prebuilt/front/"
 for k in "$kernel" "${kernel%.wasm}-dev.wasm"; do if [ -f "$k" ]; then install_obj "$k" "$(basename "$k" .wasm)"; fi; done   # the dev image: `vs run` (THE INCREMENTAL RUN) loads it
 [ -f "$core" ] && install_obj "$core" core
 # THE PINNED RELEASE TOOL (toolchain/release.pin; docs/release/RELEASE-MODEL.md): bin/vs runs it from the release store
