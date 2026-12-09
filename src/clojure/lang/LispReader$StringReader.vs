@@ -7,7 +7,15 @@
    the closing quote throws \"EOF while reading string\"." {:vs/lang true}
   (:require [vs.interop :as i]))
 
-(defn- rch "Reader.read: the next char's code, -1 at the end" [r] (.read r))
+(defn- rch
+  "Reader.read: the next char's code, -1 at the end. On THE DEFAULT CORE *in* under with-in-str is a cohost io reader (a
+   map with :cohost/kind), whose Reader.read is cohost.shim/-read — the member a program's own (.read r) is rewritten to;
+   this namespace is the language's and is not rewritten, so it asks for that member by name"
+  [r]
+  (if (and (map? r) (contains? r :cohost/kind))
+    (let [v (resolve 'cohost.shim/-read)]
+      (if v ((deref v) r) (.read r)))
+    (.read r)))
 
 (defn- eof! [] (throw (ex-info "EOF while reading string" {})))
 
