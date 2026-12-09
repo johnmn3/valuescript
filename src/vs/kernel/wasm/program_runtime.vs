@@ -94897,17 +94897,32 @@
      ;; scratchpad probe/kg2.clj over {:kind :a}): the bare loop 99.8 · prog-h-kw-door? alone 309.7 · rt-hm-get3 alone
      ;; 623.3 · prog--get--2 749.1 — the door 210 of the 649 a get adds; the scoreboard's kw-lookup 350.6 ns ×11.6,
      ;; map-get-int 1,362 ns ×34.3, record-field 212.5 ns ×32.3 (rows.tsv of 2026-12-08, 3 processes a side)
+     ;; THE DOOR'S PROBE, NOT ITS TESTS TWICE (P, 2026-12-09): a door that admits (c, k) has proved what $pm_hm_get3 tests
+     ;; first — c a MAP root ($mapp: $k7_kncrootp and tag 237), so $sortedp(c) is its flag bit 2 alone — and what its key
+     ;; arms test after: k a keyword ($pkwp: the block in the slab, its magic) or an integer ($ksw_iv). An unsorted map
+     ;; goes to the probe $pm_hm_get3 would pick ($pg_hm_get_kw under its 2,000-byte bound, $pg_hm_get_num with the same
+     ;; double); a sorted one, or a longer keyword, to $pm_hm_get3 itself, as before. MEASURED before (pair c467, native,
+     ;; perf on the lk3 kw-lookup probe, 2026-12-09): the type predicates asked twice were ~22 % of the row.
      (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door"} [c k nf]
-       (wasm/let [rv 0]
+       (wasm/let [rv 0 d :- :f64 0]
          (wasm/when (pkwp k)
            (wasm/when (mapp c)
-             (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf)))))
+             (wasm/when (wasm/< (typed_kind c) 2)
+               (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 2))
+                 (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
+                   (wasm/return (pg_hm_get_kw c k nf))))
+               (wasm/return (pm_hm_get3 c k nf)))))
          (wasm/set! rv (rt_rec_kw_get c k))
          (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
          (wasm/when (ksw_iv k)
            (wasm/when (mapp c)
              (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
-               (wasm/when (wasm/< (typed_kind c) 2) (wasm/return (pm_hm_get3 c k nf))))))
+               (wasm/when (wasm/< (typed_kind c) 2)
+                 (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 2))
+                   (wasm/set! d (wasm/f64-convert-i32-u k))
+                   (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+                   (wasm/return (pg_hm_get_num c d nf)))
+                 (wasm/return (pm_hm_get3 c k nf))))))
          c))
      ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
      ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
