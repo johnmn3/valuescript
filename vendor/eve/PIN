@@ -182,3 +182,4 @@ bac6436181d959e1bdeb2fb65672623a219fffe3 src/eve/uuid.cljc
 22fc400b7d6fa8f2dbc0482373f037b5a4e59899 src/eve/view.cljc
 91090b60e05c7e9e738d2ccb18280b3452167a68 src/eve/wire.cljc
 # adapters/crypto/**, apps/aegis/src/eve/aegis/{ballot,claims,clsag,commit,h2c,hpke,merkle,regions,rsabssa,session}.cljc, apps/network-atoms/src/eve/net/*.cljc, src/eve/{bin,crypto_io,digest,keyring,flat/check,flat/chunk,net/bytes,net/json,net/u64,deftype_proto/serialize}.cljc, adapters/encoding/vs/src/eve/encoding.vs: synced to eve 05958196 (unfuck/u2: bytes are eve.bin binaries, not vectors of 0..255; 2026-12-09)
+# adapters/http/vs/src/eve/http.vs: LOCAL EDIT in valuescript (U8, 2026-12-09), to upstream — a request body of :body-as :bytes goes raw as a binary (no b64 round trip), :as :bytes answers an eve.bin binary over the bridge's raw body; the old b64->array mapped unchecked-byte over enc/b64->bytes, which U2 made a byte-array

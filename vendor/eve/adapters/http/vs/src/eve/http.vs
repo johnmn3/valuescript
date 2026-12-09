@@ -4,26 +4,41 @@
    `platform` answers what this host lends eve.net (eve/src/eve/net/run.cljc): {:request f :request-all g}, f taking
    {:method :url :headers :body :as :body-as} and answering {:status :headers :body} SYNCHRONOUSLY — vs.host/fetch
    blocks the calling thread until its answer arrives. The body conventions are eve.net.run's, and :b64 is vs.host's
-   own: :body-as :b64 sends the bytes its base64 :body names, :body-as :bytes the byte array :body is (sent as base64);
-   :as :b64 answers the response body as base64, :as :bytes as a byte array (eve.host's, which eve.codec reads);
-   otherwise bodies are UTF-8 text. Header names are answered lower case. A transport failure, or a host that serves
+   own: :body-as :b64 sends the bytes its base64 :body names; :as :b64 answers the response body as base64. BYTES CROSS
+   AS BYTES (VS's vs.host THE WIRE, its U1 2026-12-09; eve's U2: eve.net's bytes are eve.bin binaries): :body-as
+   :bytes sends :body — a host byte array or an eve.bin binary — as the bridge's raw tail, and :as :bytes answers the
+   response body as an eve.bin binary viewing the B1 binary the bridge answered (no copy, and no base64 on the way:
+   eve.net.blobs views it with as-bin). Otherwise bodies are UTF-8 text. Header names are answered lower case. A transport failure, or a host that serves
    no fetch, answers {:error message}. request-all keeps up to vs.host/FETCH-ALL-LIMIT requests in flight at once."
   (:require [clojure.string :as str]
-            [eve.encoding :as enc]
+            [eve.deftype-proto.serialize :as ser]
             [vs.host :as host]))
 
-;; eve.encoding's codec slots are the kernel's base64 rows (one call over the run's bytes; ValueScript's layering U1b —
-;; these went through a vector a byte at a time)
-(defn- array->b64 "base64 text of a byte array's bytes" [a] (enc/bytes->b64 a))
-(defn- b64->array "the byte array of base64 text" [s] (byte-array (map unchecked-byte (enc/b64->bytes s))))
+(defn- b1
+  "a request body's bytes as the B1 binary the bridge sends raw: a B1 as itself; an eve.bin binary its run's bytes
+   (eve.bin's run: [host-bytes off]); a host byte array (eve.encoding's, what eve.net.bytes/host-bytes answers here)
+   copied once into a B1"
+  [x]
+  (let [as-b1 (fn [hb] (if (binary? hb) hb (binary hb)))]
+    (cond (binary? x) x
+          (ser/bin? x) (let [r (ser/bin-run x) hb (as-b1 (nth r 0)) off (nth r 1) n (ser/bin-length x)]
+                         (if (and (zero? off) (= n (count hb))) hb (vs.core/rt-bin-sub hb off (+ off n))))
+          :else (as-b1 x))))
 
 (defn- init
-  "vs.host/fetch's init of an eve.net request: a byte-array body goes as base64, a :bytes answer is asked as base64"
+  "vs.host/fetch's init of an eve.net request: a :bytes body goes as the bridge's raw tail (a B1 binary :body), a :bytes
+   answer is asked as bytes"
   [{:keys [method headers body as body-as]}]
   (cond-> {:method (or method "GET") :headers (or headers {})}
-    (some? body) (assoc :body (if (= :bytes body-as) (array->b64 body) body))
-    (contains? #{:b64 :bytes} body-as) (assoc :body-as :b64)
-    (contains? #{:b64 :bytes} as) (assoc :as :b64)))
+    (some? body) (assoc :body (if (= :bytes body-as) (b1 body) body))
+    (= :b64 body-as) (assoc :body-as :b64)
+    (= :b64 as) (assoc :as :b64)
+    (= :bytes as) (assoc :as :bytes)))
+
+(defn- bytes-body
+  "an :as :bytes answer's body as an eve.bin binary over the B1 the bridge answered (no copy); an empty one for none"
+  [b]
+  (let [b (if (binary? b) b (binary))] (ser/bin-view b 0 (count b))))
 
 (defn- answer
   "eve.net's answer of vs.host's response to req"
@@ -32,7 +47,7 @@
     {:error (str (:error resp))}
     {:status (:status resp)
      :headers (into {} (map (fn [[k v]] [(str/lower-case (name k)) v]) (:headers resp)))
-     :body (if (= :bytes (:as req)) (b64->array (or (:body resp) "")) (:body resp))}))
+     :body (if (= :bytes (:as req)) (bytes-body (:body resp)) (:body resp))}))
 
 (defn- failure [e] {:error (or (ex-message e) (str e))})
 
