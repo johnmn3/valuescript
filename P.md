@@ -1125,3 +1125,7 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=no kernel=yes verified=tier 
   sample was in that kernel chain.
 READY — disp-1207/p-stored 4e4687df5d9 — supersedes ff8af8f364a: + p-vec-nth — 2026-12-09 3:10 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; the merge had one conflict, program_runtime.vs's module end, both sides appended and all kept, in order not-verified=everything a pair shows
+READY — disp-1207/p-struct-put 850c8caf433 — stored-record native (pair 220fc409: 2899 ns ×121) → not measured: rt-struct-set-mut reads the record's shape and writes the field in place (int32, f64, bool, i64, ref through tally_store + slot_store) instead of the kernel's struct-set call chain — self-test not run — 2026-12-09 3:20 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=no kernel=yes verified=tier 1 GREEN (t1-sstput.log) not-verified=everything a pair shows
+READY — disp-1207/p-stored 74c14d59568 — supersedes 4e4687df5d9: + p-struct-put — 2026-12-09 3:20 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN (t1-mrg-sstput.log); the merge was clean not-verified=everything a pair shows
