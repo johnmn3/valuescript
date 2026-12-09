@@ -446,10 +446,13 @@
         t1 (now)
         _ (when (seq (:chain m))
             (println (str "RELEASE verify: " (count (:chain m)) " deltas over base " (get-in m [:base :version] (:version m))
-                          ", each delta's caps re-verified")) (flush))
+                          " (a delta verified before on this machine is not recomputed)")) (flush))
+        vdir (str cache "/verified")
         r (rel/verify-release {:manifest m :base-bytes base-bytes :delta-bytes delta-bytes
                                :bundle (rel/check-bundle! (read-bundle tree)) :installed installed
-                               :progress (fn [line] (println line) (flush))})
+                               :progress (fn [line] (println line) (flush))
+                               :verified {:has? (fn [k] (= "ok\n" (read-bytes (str vdir "/" k))))
+                                          :put! (fn [k] (mkdirs! made vdir) (write-bytes! (str vdir "/" k) "ok\n"))}})
         t2 (now)
         head (if (seq (:chain m)) (:sha256 (last (:chain m))) (get-in m [:base :sha256]))
         dir-name (str (rel/sha16 (get-in m [:base :sha256])) "-" (rel/sha16 head))

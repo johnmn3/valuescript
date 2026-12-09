@@ -607,8 +607,12 @@
    are read once for the whole chain unless a delta rewrites it: the same verdicts as reading every image whole —
    MEASURED 2026-12-07 (release 0.9.5.5, the box): image-records ~14 s and direct caps up to ~44 s per delta, so 316 s
    for five deltas, and `bin/vs upgrade` printed nothing meanwhile (John's Mac read it as hung).
+   `verified` (optional) {:has? (fn [key]) :put! (fn [key])}: a delta whose chain prefix was verified before under
+   this caps bundle (key: sha256 of the bundle sha, the base sha and the delta shas through it) is not recomputed —
+   John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: "The idea of
+   delta jars is that it only takes minutes." Each run still checks every jar's sha, the chain and the bundle.
    Returns {:version :image <post-chain entries> :checked n}."
-  [{:keys [manifest base-bytes delta-bytes bundle installed progress]}]
+  [{:keys [manifest base-bytes delta-bytes bundle installed progress verified]}]
   (let [m (check-manifest manifest)
         bad (fn [kind msg] (fail kind (str "RELEASE REFUSED " (:version m) ": " msg) {}))
         say (fn [line] (when progress (progress line)))
@@ -633,7 +637,13 @@
             nod0 (into {} (map (fn [[n r]] [(:dir r) n]) recs0))
             direct (atom {})
             nd (count ds)
+            vkey (fn [i] (sha/hex (str (get-in m [:caps :bundle]) " " base " "
+                                       (str/join " " (map :sha256 (take (inc i) (:chain m)))))))
+            seen? (fn [i] (boolean (and verified ((:has? verified) (vkey i)))))
             checked
+            (if (and (pos? nd) (every? seen? (range nd)))
+              (do (say (str "RELEASE verify: deltas 1-" nd " verified before under this caps bundle (shas, chain, bundle re-checked)"))
+                  (reduce + 0 (map (fn [d] (or (get-in d [:im :cap-verdict :checked]) 0)) ds)))
             (loop [i 0 bd bd0 recs recs0 nod nod0 acc 0]
               (if (< i nd)
                 (let [t0 (System/currentTimeMillis)
@@ -641,14 +651,18 @@
                       [bd touched] (delta-dirs bd d)
                       [recs nod changed] (delta-records recs nod bd touched)
                       _ (swap! direct (fn [x] (apply dissoc x changed)))
-                      names (reverse-closure recs (keys (:touches (:im d))))
-                      v (try (verdict bundle recs names direct)
-                             (catch Exception e (bad :release/cap-refused (str "delta " (inc i) ": " (ex-message e)))))
                       rec (get-in d [:im :cap-verdict])]
-                  (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
-                    (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
-                  (say (str "RELEASE verify: delta " (inc i) "/" nd " · caps re-verified " (:checked v) " records · "
-                            (- (System/currentTimeMillis) t0) " ms"))
-                  (recur (inc i) bd recs nod (+ acc (:checked v))))
-                acc))]
+                  (if (seen? i)
+                    (do (say (str "RELEASE verify: delta " (inc i) "/" nd " · verified before"))
+                        (recur (inc i) bd recs nod (+ acc (or (:checked rec) 0))))
+                    (let [names (reverse-closure recs (keys (:touches (:im d))))
+                          v (try (verdict bundle recs names direct)
+                                 (catch Exception e (bad :release/cap-refused (str "delta " (inc i) ": " (ex-message e)))))]
+                      (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
+                        (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
+                      (when verified ((:put! verified) (vkey i)))
+                      (say (str "RELEASE verify: delta " (inc i) "/" nd " · caps re-verified " (:checked v) " records · "
+                                (- (System/currentTimeMillis) t0) " ms"))
+                      (recur (inc i) bd recs nod (+ acc (:checked v))))))
+                acc)))]
         {:version (:version m) :image (fold base-ents ds) :checked checked}))))
