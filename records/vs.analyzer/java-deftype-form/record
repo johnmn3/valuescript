@@ -2,31 +2,27 @@ vs-record 1
 name vs.analyzer/java-deftype-form
 source src/vs/analyzer.vs
 span sha256:41ba5a6d639bfd9694fc971f31ccbfb47bf2ce1f40bbcfc46e3a48989b62b3da 751
-module fn fn.wasm sha256:37b245618f598b956984cc7a81ccb531605ecf1496af3966e815619cf8478d02 2328 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "--vs-record/"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/java-type-part"
-leaf fn 11 "form-count"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "do"
-leaf fn 14 "vs.analyzer/reader-symbol"
-leaf fn 15 "/"
-leaf fn 16 "vs.macros/expand-deftype-leg-k"
-leaf fn 17 "."
-leaf fn 18 "vs.analyzer/java-merge-overloads"
-leaf fn 19 "vs.macros/expand-java-type-leg"
-inline vs.analyzer-scope/nsc-name
+module fn fn.wasm sha256:c65a734dacf9d6ebbf4d4991c8e88fe1bae2096b9e0fef707f758aad317bd124 2128 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "--vs-record/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/java-type-part"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "do"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "/"
+leaf fn 13 "vs.macros/expand-deftype-leg-k"
+leaf fn 14 "."
+leaf fn 15 "vs.analyzer/java-merge-overloads"
+leaf fn 16 "vs.macros/expand-java-type-leg"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/form-slice
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

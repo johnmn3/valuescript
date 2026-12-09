@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/uq_closedover
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:64062459c09d1e69ddec3f86681295c081b00c3e56bc8e3211a6509da8bfbebd 2586
-module kbody k1.body sha256:e052a719e08c4693439cd05a49aa99cdbdace899477ed78f302b7ad05ee4c440 431 mode=k1
+module kbody k1.body sha256:75a12a789fb9262bb0e65786e131f4681c2a7847ab3272122d9674b666ad7eca 629 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

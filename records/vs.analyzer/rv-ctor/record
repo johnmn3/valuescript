@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rv-ctor
 source src/vs/analyzer.vs
 span sha256:61bd71c9aba1371a18d5217ec0bcc51b72ab9bc8220886c1d1aad789ed2b70fa 1043
-module fn fn.wasm sha256:40e6d5fa192e5a75d8f05e967cc723b37f9b2c119ec0011f0591942859ae5e82 4114 kind=1
+module fn fn.wasm sha256:434f5d4d1006ae2b4e6170fd6e20c4c27aee26d4d2d3d760bb4e0acbf9d647c4 3914 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -10,17 +10,13 @@ leaf fn 3 "new"
 leaf fn 4 "values-equal"
 leaf fn 5 "."
 leaf fn 6 "subs"
-leaf fn 7 "vs.analyzer-scope/ns-context-abs"
-leaf fn 8 "nsc: not an NsContext (no NSCTX)"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
-leaf fn 11 "vs.analyzer/view-types"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "identity"
-leaf fn 15 "vw--"
-inline vs.analyzer-scope/nsc-name
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "vs.analyzer/view-types"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "identity"
+leaf fn 12 "vw--"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -34,6 +34,11 @@ vs.analyzer/cljs-type-part
 vs.analyzer/ctor-class-name
 vs.analyzer/form-slice
 vs.analyzer/form-vec
+vs.analyzer/gd-get-call?
+vs.analyzer/gd-get-form
+vs.analyzer/gd-nth-call?
+vs.analyzer/gd-nth-form
+vs.analyzer/gd-site?
 vs.analyzer/java-call-node
 vs.analyzer/java-ctor-class
 vs.analyzer/java-definterface!
@@ -80,7 +85,6 @@ vs.analyzer/vs-analyze-child
 vs.analyzer/vs-analyze-children
 vs.analyzer/vs-compile-error!
 vs.analyzer/vs-kw-text
-vs.core/rt-drop-own
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

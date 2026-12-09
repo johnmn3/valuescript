@@ -2,39 +2,35 @@ vs-record 1
 name vs.analyzer/zh-cap!
 source src/vs/analyzer.vs
 span sha256:6ca0ab561ef60ab9690dd8e53bc9e2c0bbf0ccd03066d7a92f4885647d54add4 898
-module fn fn.wasm sha256:ea60b7723b15dfbdf4791d4a8a9c8d3d2873aa11311f8627c71b55b26ad71742 2816 kind=1
+module fn fn.wasm sha256:a6b463398c0be6af0f52e5984e47faa6c698e8c820f5f4b0c660accf480495df 2616 kind=1
 leaf fn 0 "__zhcap"
 leaf fn 1 "str"
 leaf fn 2 "zhcap_c_"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "/"
-leaf fn 8 "vs.analyzer/zh-caps-emitted"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "values-equal"
-leaf fn 14 "identity"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "vs.analyzer/make-vector"
-leaf fn 18 "reset!"
-leaf fn 19 "def"
-leaf fn 20 "vs.reader-host/sym"
-leaf fn 21 "clojure.core"
-leaf fn 22 "var"
-leaf fn 23 "vs.analyzer/accumulator-2"
-leaf fn 24 "vs.analyzer/make-list"
-leaf fn 25 "vs.analyzer/accumulator-3"
-leaf fn 26 "vs.analyzer/zh-helpers"
-inline vs.analyzer-scope/nsc-name
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "vs.analyzer/zh-caps-emitted"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "values-equal"
+leaf fn 11 "identity"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "reset!"
+leaf fn 16 "def"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "clojure.core"
+leaf fn 19 "var"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "vs.analyzer/accumulator-3"
+leaf fn 23 "vs.analyzer/zh-helpers"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/zh-cap-sym-name
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 inline vs.analyzer/zh-sym
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

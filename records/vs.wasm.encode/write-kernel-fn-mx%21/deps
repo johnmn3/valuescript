@@ -10,6 +10,7 @@ map?
 nil?
 not
 nth
+some?
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
@@ -39,6 +40,7 @@ vs.wasm.encode/klet-collect
 vs.wasm.encode/klet-dedup
 vs.wasm.encode/klet-rows
 vs.wasm.encode/kparam-rows
+vs.wasm.encode/ks-has-load?
 vs.wasm.encode/ks-on-g?
 vs.wasm.encode/ks-walk!
 vs.wasm.encode/local-index

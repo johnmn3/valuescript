@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3evenp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3473e97c6d930538fa3d8d9c6325784c5ab054ecd0063a1f8d080279e617c1d9 76
-module kbody k1.body sha256:34b9a3d46898440600ef15e363226379ead17b59d0039d379cd1d26545d35cca 9 mode=k1
+module kbody k1.body sha256:61ae1a3d03eeaadb6fd64476483b933059a62a905d5c878908ce8af106059372 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-even?/1"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

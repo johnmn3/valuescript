@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/gd-site?
+source src/vs/analyzer.vs
+span sha256:6ed07f3d3e756dd17e5eaf4df6133e4ba04cda0f3f5b9b7d66baf7f29eb24b16 90
+module fn fn.wasm sha256:5bb595a857308b849b5a6d248c7f3c4ca60e4628d9aaf8fe68c8777f2baa1f12 581 kind=1
+leaf fn 0 "vs.analyzer/java-lowering?"
+leaf fn 1 "vs.analyzer-scope/nsc-lang?"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/gd-nth-form
+source src/vs/analyzer.vs
+span sha256:2f066ca63b7fa472712da56a8f63d96e26a692be1b0febf85b13bd13b28c07bf 821
+module fn fn.wasm sha256:49b01eee7c5f79bea5eb38b001fceb97022365af48cbebb285d54fbe7ef6b9c1 3052 kind=1
+leaf fn 0 "vs.analyzer/mx-next-n"
+leaf fn 1 "v__gd"
+leaf fn 2 "str"
+leaf fn 3 "i__gd"
+leaf fn 4 "vs.analyzer/reader-symbol"
+leaf fn 5 "r__gd"
+leaf fn 6 "rt-nth-door"
+leaf fn 7 "vs.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "if"
+leaf fn 13 "rt-same?"
+leaf fn 14 "prog--nth--2"
+leaf fn 15 "vs.analyzer/accumulator-4"
+leaf fn 16 "let"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/reader-accum-new"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/gd-bind
+inline vs.analyzer/gd-let
+inline vs.analyzer/gd-opd
+inline vs.analyzer/gd-plain?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

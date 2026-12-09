@@ -2,30 +2,26 @@ vs-record 1
 name vs.analyzer/vs-defprotocol
 source src/vs/analyzer.vs
 span sha256:e06df6b87ae25a3af88a2bada4b570052e9fbe8343adffb85511eb20d0824a6f 626
-module fn fn.wasm sha256:5f8b8291a5e0874333998529dd34c5069a4db5762f41e6c75fb7dac111a05dab 2572 kind=1
+module fn fn.wasm sha256:da34c4018f41a10f5228c26b287816e5584dee18bb709fda3895dc388355b0bc 2246 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/view-protos"
 leaf fn 2 "lookup-value"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "form-count"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer/accumulator-3"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "deref"
-leaf fn 14 "vs.analyzer/mx-acc-from"
-leaf fn 15 "reset!"
-leaf fn 16 "vs.core/rt-drop-own"
-leaf fn 17 "/"
-leaf fn 18 "str"
-leaf fn 19 "vs.macros/expand-defprotocol-leg"
-leaf fn 20 "vs.analyzer/vs-analyze"
-inline vs.analyzer-scope/nsc-name
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "deref"
+leaf fn 11 "vs.analyzer/mx-acc-from"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "/"
+leaf fn 15 "str"
+leaf fn 16 "vs.macros/expand-defprotocol-leg"
+leaf fn 17 "vs.analyzer/vs-analyze"
 inline vs.analyzer/rvm-note!
 inline vs.analyzer/rvm-proto-names
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

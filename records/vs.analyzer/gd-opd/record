@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/gd-opd
+source src/vs/analyzer.vs
+span sha256:8306004be9913545666c5f753d6cbf08dc8780ad3c59773d65cb33d899d5fbe9 81
+module fn fn.wasm sha256:960f25002605ea1d39ecc0ce8610c3d8f3c4d811b88fbc34fa5cfe22c83f753a 728 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol"
+inline vs.analyzer/gd-lit?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

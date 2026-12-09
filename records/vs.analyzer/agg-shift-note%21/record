@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-shift-note!
 source src/vs/analyzer.vs
 span sha256:48a24c430b9eeb78375f012ff96107dde6a4b9c39883d76b43bd1e02c6ec5d6d 636
-module fn fn.wasm sha256:8c8c8cbca5d52fb19491d3cacdd5634aa0007cab59d6a6e6edb3c429563ee8c1 1560 kind=1
+module fn fn.wasm sha256:18b537f4cad8d2a98b78f4f019d58c199a8f99252e1cfd0ecdc18640ad0f569b 1360 kind=1
 leaf fn 0 "vs.analyzer/agg-shifts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -11,15 +11,11 @@ leaf fn 4 "form-count"
 leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer-scope/ns-context-abs"
-leaf fn 9 "nsc: not an NsContext (no NSCTX)"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "/"
-leaf fn 13 "str"
-leaf fn 14 "vs.analyzer/accumulator-2"
-leaf fn 15 "vs.analyzer/make-vector"
-leaf fn 16 "reset!"
-inline vs.analyzer-scope/nsc-name
+leaf fn 8 "vs.analyzer-scope/nsc-name"
+leaf fn 9 "/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "reset!"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

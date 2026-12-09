@@ -2,12 +2,9 @@ vs-record 1
 name vs.analyzer/opt-allow-unresolved-ns?
 source src/vs/analyzer.vs
 span sha256:c6c7be0cab0b5873cfd97bbc9dd73ee61c226cdb1bfcdeda4484b6d1704b7745 56
-module fn fn.wasm sha256:51ab4dd9fb5217d69e5706ab4d8b1dde6d991a8d57d1df0c5c1cc40ec291c980 877 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/nsc-lang?"
+module fn fn.wasm sha256:9eaec7287aa381fec662932a023994597cbd91f879a0661e719d867e9e6ed979 677 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs.analyzer-scope/nsc-lang?"
 inline vs.analyzer/user-def-meta?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

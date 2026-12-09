@@ -2,30 +2,27 @@ vs-record 1
 name vs.analyzer/quote-meta-wrap
 source src/vs/analyzer.vs
 span sha256:9e677666f7f637c946fac440e2cbdf818a2e002d3f9d46d9a6002ac051ce0754 1499
-module fn fn.wasm sha256:4bd8cfafacbc1a899f3ef2efa92f34a674ad6a4a387bae6725ad2933df728762 4376 kind=1
+module fn fn.wasm sha256:98d6e5d40499b4639e75b02837019db54fe014109159814cd8e5060cfc1ab76e 3924 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
-leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/nsc-lang?"
-leaf fn 6 "vs.analyzer/quote-meta-nested?"
-leaf fn 7 "vs.analyzer/quote-meta-build"
-leaf fn 8 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 9 "vs.analyzer/quote-meta-skip"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "reset!"
-leaf fn 13 "with-meta"
-leaf fn 14 "clojure.core"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "quote"
-leaf fn 17 "vs.analyzer/reader-symbol"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "vs.analyzer/accumulator-3"
-leaf fn 21 "vs.analyzer/reader-form-meta-form"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs.analyzer-scope/nsc-lang?"
+leaf fn 3 "vs.analyzer/quote-meta-nested?"
+leaf fn 4 "vs.analyzer/quote-meta-build"
+leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 6 "vs.analyzer/quote-meta-skip"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "reset!"
+leaf fn 10 "with-meta"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "quote"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/accumulator-3"
+leaf fn 18 "vs.analyzer/reader-form-meta-form"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/user-def-meta?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

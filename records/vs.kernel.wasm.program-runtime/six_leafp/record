@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/six_leafp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c4b9940de2cd58391d03ddd1acbaa896a4826724d69e3592458e94db4a4ed2d1 192
-module kbody k1.body sha256:9c84c9620a257929542c1dfa7208f12c456b53297ae4a720868516280e57de73 25 mode=k1
+module kbody k1.body sha256:8072603b7177091be642a2f2f2c0329dcadc0a3dcd7f89a42df182bcb5ae56f3 49 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

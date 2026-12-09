@@ -2,15 +2,10 @@ vs-record 1
 name vs.analyzer/scope-closed-over
 source src/vs/analyzer.vs
 span sha256:f53212c92503f6452f94cb378ab461f8750e035c8a9a97f5b2e635fbf4b134b8 622
-module fn fn.wasm sha256:e3251ab93e1e982816d4fafd67a98e6d7e488692098fd8445908a22a6ff3f465 1232 kind=1
-leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-inline vs.analyzer-scope/sc-closed-over-at
-inline vs.analyzer-scope/sc-closed-over-count
+module fn fn.wasm sha256:f5bac18f2753dacbe37ac936981e943249c1e2b5053d72d640c54afb177fb154 694 kind=1
+leaf fn 0 "vs.analyzer-scope/sc-closed-over-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer-scope/sc-closed-over-at"
+leaf fn 3 "vs.analyzer/reader-accum-push"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

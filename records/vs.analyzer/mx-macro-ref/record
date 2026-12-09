@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macro-ref
 source src/vs/analyzer.vs
 span sha256:2aaf2bcfe68eace4583569166d930cbd37cbed8e4f5f10ff2b628cadc61a89dc 1043
-module fn fn.wasm sha256:19fbc09974010c8403d2618219b896943a0de4275c32fd4e10cb4c73997e379b 3553 kind=1
+module fn fn.wasm sha256:7ff79a020d666c1a121c51e3bf6bed11e5625a00e187b420b51e85cbbc5cc66c 3353 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.analyzer/mx-table"
 leaf fn 2 "lookup-value"
@@ -19,19 +19,15 @@ leaf fn 12 "vs.core/-c2-get3"
 leaf fn 13 "\x02:private"
 leaf fn 14 "/"
 leaf fn 15 "subs"
-leaf fn 16 "vs.analyzer-scope/ns-context-abs"
-leaf fn 17 "nsc: not an NsContext (no NSCTX)"
-leaf fn 18 "ex-info"
-leaf fn 19 "throw-error"
-leaf fn 20 "var: #'"
-leaf fn 21 " is not public"
-leaf fn 22 "str"
-leaf fn 23 "vs.reader/reader-error!"
-inline vs.analyzer-scope/nsc-name
+leaf fn 16 "vs.analyzer-scope/nsc-name"
+leaf fn 17 "var: #'"
+leaf fn 18 " is not public"
+leaf fn 19 "str"
+leaf fn 20 "vs.reader/reader-error!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-lookup
 inline vs.analyzer/mx-var-flag?
 inline vs.analyzer/str-last-slash
 inline vs.analyzer/vs-compile-error!
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

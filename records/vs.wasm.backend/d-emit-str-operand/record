@@ -2,30 +2,32 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:9626e3bdb07b13b18866788422fd11ba651d8c8005f117354fe302ab220ef328 1508 kind=1
-leaf fn 0 "vs.jit-wasm/w2-str-lit?"
-leaf fn 1 "vs.jit-wasm/-w1istr"
-leaf fn 2 "vs.wasm.backend/gap-mode"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 7 "UNI-GAP"
-leaf fn 8 "w1-emit-interned: no slab leaf"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:dsl-gap"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 15 "true?"
-leaf fn 16 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 17 "vs.jit-wasm/w5-rung-type?"
-leaf fn 18 "vs.wasm.backend/d-emit-rung"
-leaf fn 19 "vs.compiler-utils/pair"
-leaf fn 20 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 21 "vs.compiler-utils/pair-form"
+module fn fn.wasm sha256:8867cdd5ec2838ed1231b1b26845182a221afecd5a35e2caeeba1ac76962d744 1879 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/-w1istr"
+leaf fn 4 "vs.wasm.backend/gap-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 8 "UNI-GAP"
+leaf fn 9 "w1-emit-interned: no slab leaf"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:dsl-gap"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 16 "true?"
+leaf fn 17 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 18 "vs.jit-wasm/w5-rung-type?"
+leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 20 "vs.compiler-utils/pair"
+leaf fn 21 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 22 "vs.compiler-utils/pair-form"
+inline vs.jit-wasm/w2-str-lit?
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-interned
 layout value
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
