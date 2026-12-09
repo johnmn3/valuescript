@@ -248,8 +248,14 @@
                   ;; `WALLED(run: form 48 vs.interop/invoke)` and `WALLED(run: … vs.interop/class-of)`, where `vs run` of
                   ;; the same files (compile-here) passed 69 and 41 of their assertions
                   (or served (> bytes wb) core)
+                  ;; THE BOUNDED CHILD'S SCRATCH IS THIS FILE'S (P, 2026-12-09): the compile's TMPDIR is `t`, so what it makes
+                  ;; there (build.vs compile-session's vs-session-compile.*, the windows' vs-windows.*, vs-libserved.*) goes
+                  ;; with `t` in the finally below — a child the bound kills never reaches its own `done`. MEASURED before (a
+                  ;; box's /tmp, 2026-12-09 9:15 AM ET): 22 vs-session-compile.* directories, 1.0 GB, each a compile cut off
+                  ;; (one with its rows and link written and no `done`, one in its session run with no rows), and a landing
+                  ;; stopped at its disk line before its link
                   (let [r (bounded ctx ctmo (front-argv ctx [(if (or served (> bytes wb)) "--compile-windowed" "--compile-core") src])
-                                   {:env (child-env ctx)})]
+                                   {:env (assoc (child-env ctx) "TMPDIR" t)})]
                     [(:exit r) (strip-nl (str (:out r) (:err r)))])
                   :else
                   (let [_ (b/native-build! ctx (b/artifact ctx))
