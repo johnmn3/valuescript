@@ -353,3 +353,9 @@ STATUS — A — 2026-12-09 07:54 ET
 
 READY disp-1207/a-run-session 7ec87e911e8 base=a03a7af9dd8 key-touching=yes kernel=yes verified=landing 725c174e14df4d73 + its dev image 4920cb13bd1b8317 (key 725c174e14df4d73-15963997714be4b4) now committed; tier1 GREEN; sweep 196/215, the 19 compared on main (see STATUS above) not-verified=host-smoke, whole suite, Mac/Windows
 (2026-12-09 09:16 ET) Only change since 3ebf684f4ab: the three valuescript-dev files of the landing.
+
+STATUS — A — 2026-12-09 09:27 ET
+- Census of where escape analysis declines to optimize, run on the landed pair 725c174e14df4d73 (VS_ESC_TRACE=1, guest compile called directly) over the 49 museum probes, the 4 other museum files that use atoms and test/vs/escape_analysis_test.vs. VERIFIED.
+  - Museum: 0 refusals. All 3 local-atom probes are rewritten (atom_counter handed to the loop rewrite; atom_map_accum and atom_vec_conj take the accumulator in place). The c05/c06 files' atoms are top-level defs, which are shared and correctly not candidates.
+  - The test file: 21 refusals (r14 ×6, r2 ×5, r1 future ×5, r9 ×2, r16 try, r1 fn, r1), which matches its 21 must-refuse r-* functions. No class of refusal is left to fix in the probes.
+- Found: `vs compile` (the wasmtime leg) drops the guest's VS_ESC_TRACE lines, so the trace is visible only when the guest compile is called directly. The leg is bash, so I left it alone.
