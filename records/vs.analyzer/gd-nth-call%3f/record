@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/gd-nth-call?
+source src/vs/analyzer.vs
+span sha256:4a0f778fb96eab6035e69c6e91eef254d47c95a317450c45285df33a28033782 150
+module fn fn.wasm sha256:f183536158c9936bfb01ae7a99e77ff2e491a758dac9631c2666487d7b0cff5f 947 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 4 "vs.analyzer/java-lowering?"
+leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+inline vs.analyzer/gd-site?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/gd-bind
+source src/vs/analyzer.vs
+span sha256:2a5b4576866844b525b54916ae192de223bd3e4e3dd68ad2817568cbe9bae3d5 111
+module fn fn.wasm sha256:28b56115b9ba08c447e3e65e0f5e2ade4b4e539266fd0d087f70f156f82cefcc 687 kind=1
+leaf fn 0 "vs.analyzer/reader-symbol"
+leaf fn 1 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/gd-lit?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

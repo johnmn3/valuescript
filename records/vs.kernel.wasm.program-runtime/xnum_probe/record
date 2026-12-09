@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/xnum_probe
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:eb97df9f0aa927d488d84737ec603c81d83696b4a48dd705af12342ce532cdae 481
-<<<<<<< HEAD
-module kbody k1.body sha256:e7821cb82dbddcaa5eaae336a16b3d25da716f2daec2cfbbd71e043731b3b0b8 94 mode=k1
+module kbody k1.body sha256:a9faa02bed1e1b567a84e4a10549d2dfbeedc5056c57167895f8180f599d29ee 138 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:a674996994873fb83f382caa45191a2e85aae27583b30f186a866e094ea9e70e 94 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

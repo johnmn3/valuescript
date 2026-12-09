@@ -6,4 +6,4 @@ module clo-cd34988e50fcb71e clo-cd34988e50fcb71e.wasm sha256:6d5d6d29d5abae2674c
 leaf clo-cd34988e50fcb71e 0 "rest"
 leaf clo-cd34988e50fcb71e 1 "clo-a6a7e5baea946514"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

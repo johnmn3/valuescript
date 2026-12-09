@@ -1,16 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/vec_conj
 source src/vs/kernel/wasm/program_runtime.vs
-<<<<<<< HEAD
 span sha256:cc10fbfa4ad2345a926a9602388ea23a0d901e19cbfad9876b86c92013cec343 640
-module kbody k1.body sha256:b8988e9ace1e0124a8099a82948274f343be9fa5b4b98c0cf4782752c2738c08 81 mode=k1
+module kbody k1.body sha256:619a8e7e3947005c49a0fc91fa805fcd47cd7d2af96a26dd879313c103ab9391 81 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-span sha256:1d4fa4410645579b7b9b40610fc9568b403b95bf3a45812b17a724e5dac20a67 513
-module kbody k1.body sha256:a986028d3f99db72abcf2a18b881ee3671c3c3c937382af90f02750602adc04e 66 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

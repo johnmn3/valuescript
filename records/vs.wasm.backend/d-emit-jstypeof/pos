@@ -4,6 +4,8 @@ b0+11 2 5 11 5 31
 b0+47 2 5 3 18 57
 b0+53 2 6 14 6 50 vs.wasm.backend/d-emit-jstype-host-leg
 b0+149 2 5 3 18 57
+b0+151 2 7 12 7 51
+b0+161 2 5 3 18 57
 b0+163 2 8 14 18 45
 b0+169 2 8 45 8 70 vs.wasm.backend/d-eq-emit-bad?
 b0+625 2 8 14 18 45

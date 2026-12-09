@@ -2,29 +2,25 @@ vs-record 1
 name vs.analyzer/par-light!
 source src/vs/analyzer.vs
 span sha256:0aa09f18f4f0664077592b11115824a602816aa23fbbc026560a1d76efc760da 442
-module fn fn.wasm sha256:4b494043c54106c295f8453b74bdfb1c1ade1ea2f7d6be2d3f810ac10aaa60a9 2399 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "/"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer/par-lights"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "values-equal"
-leaf fn 12 "identity"
-leaf fn 13 "heavy"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/accumulator-2"
-leaf fn 17 "vs.analyzer/make-vector"
-leaf fn 18 "vs.analyzer/make-list"
-leaf fn 19 "reset!"
-inline vs.analyzer-scope/nsc-name
+module fn fn.wasm sha256:47203442f163858631fb16b19348d3141b9b08de1c58b2a328b991184336edfa 2199 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer/par-lights"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "form-count"
+leaf fn 7 "js-nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "identity"
+leaf fn 10 "heavy"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "reset!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/par-light-find
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

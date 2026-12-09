@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_u8
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f0abbac4cd492183a79648d6135d391fe5a3ffb77e07e22e0a982052831bfcac 94
-module kbody k1.body sha256:3c37454713233d9052b3948762a9e452240b3c0cbfdec8d929b63f71d72acc38 12 mode=k1
+module kbody k1.body sha256:2e9103c05a65305cf920a5b88c48194bc66d4fafe1a7a9bb75b3723401f95bf3 36 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/u8/1"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

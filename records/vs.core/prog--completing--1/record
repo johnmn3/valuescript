@@ -6,4 +6,4 @@ module fn fn.wasm sha256:b553ecd5d8cdc985de759316babe9266b4b9f9e247d76dea2d589dc
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--completing--2"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,20 +2,16 @@ vs-record 1
 name vs.analyzer/vs-declare-lang
 source src/vs/analyzer.vs
 span sha256:91a027d89e5cf3c5fbad360e817101d5a80c83171d5438ffb33cae0864cb5fa4 457
-module fn fn.wasm sha256:0eb4f93f564d4a43f8a28e3eee38a9af1efe7a420481eded43eff21a03c2bd5a 1328 kind=1
+module fn fn.wasm sha256:1de38b228008410cec1712ca5ca287ba0e0338a8054a2c9314d051fdb986bc36 1128 kind=1
 leaf fn 0 "form-count"
-leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/cljs-spelled"
-leaf fn 7 "vs.analyzer/ns-add-def"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/__vs-internId"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/form-vec"
-inline vs.analyzer-scope/nsc-name
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/cljs-spelled"
+leaf fn 4 "vs.analyzer/ns-add-def"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/__vs-internId"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/form-vec"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

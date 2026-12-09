@@ -1,0 +1,4 @@
+vs.analyzer/gd-lit?
+vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
+vs.macros/defn-core

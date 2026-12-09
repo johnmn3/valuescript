@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ksr-walk
 source src/vs/analyzer.vs
 span sha256:0ffc868a9a2651e3ce7838ba313036af37cf2e76327dcba23542a8cce66efbd5 6734
-module fn fn.wasm sha256:d9a435f943201528ff41c74cfa56d53153114a7791a064a8103e0b3a28bf71fc 18044 kind=1
+module fn fn.wasm sha256:9d9dbbdab5937be16ff272ac7dc3fdf612611cd5fbc6d99656bba0b2f5b96629 17815 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -12,35 +12,32 @@ leaf fn 5 "syntax-quote"
 leaf fn 6 "comment"
 leaf fn 7 "defn"
 leaf fn 8 "defn-"
-leaf fn 9 "vs.analyzer-scope/ns-context-abs"
-leaf fn 10 "nsc: not an NsContext (no NSCTX)"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "/"
-leaf fn 14 "str"
-leaf fn 15 "vs.analyzer/ksr-defs"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "vs.analyzer/ksr-template"
-leaf fn 19 "vs.analyzer/ksr-defn-parts"
-leaf fn 20 "vs.analyzer/reader-accum-new"
-leaf fn 21 "vs.analyzer/reader-accum-push"
-leaf fn 22 "vs.analyzer/ksr-bound-syms"
-leaf fn 23 "identity"
-leaf fn 24 "vs.analyzer/ksr-walk"
-leaf fn 25 "vs.analyzer/make-list"
-leaf fn 26 "let"
-leaf fn 27 "loop"
-leaf fn 28 "vs.analyzer/make-vector"
-leaf fn 29 "vs.analyzer/ksr-sites"
-leaf fn 30 "vs.analyzer/ksr-rewrite-loop-site"
-leaf fn 31 "reset!"
-leaf fn 32 "fn"
-leaf fn 33 "with-redefs"
-leaf fn 34 "reduce"
-leaf fn 35 "vs.analyzer/ksr-rewrite-site"
-leaf fn 36 "vs.analyzer/ksr-rewrite-rec-site"
-leaf fn 37 "vs.analyzer/reader-map"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "/"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/ksr-defs"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.analyzer/ksr-template"
+leaf fn 16 "vs.analyzer/ksr-defn-parts"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/ksr-bound-syms"
+leaf fn 20 "identity"
+leaf fn 21 "vs.analyzer/ksr-walk"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "let"
+leaf fn 24 "loop"
+leaf fn 25 "vs.analyzer/make-vector"
+leaf fn 26 "vs.analyzer/ksr-sites"
+leaf fn 27 "vs.analyzer/ksr-rewrite-loop-site"
+leaf fn 28 "reset!"
+leaf fn 29 "fn"
+leaf fn 30 "with-redefs"
+leaf fn 31 "reduce"
+leaf fn 32 "vs.analyzer/ksr-rewrite-site"
+leaf fn 33 "vs.analyzer/ksr-rewrite-rec-site"
+leaf fn 34 "vs.analyzer/reader-map"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-def-entry
@@ -48,4 +45,4 @@ inline vs.analyzer/ksr-qname
 inline vs.analyzer/ksr-vec-has-sym?
 inline vs.analyzer/ksr-walk-generic
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

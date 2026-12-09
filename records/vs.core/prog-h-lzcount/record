@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzcount
 source src/vs/core.vs
 span sha256:274d74df003990339a098a68f5398f3dfe3a57c8616a4170d50bad92f897cb58 158
-module fn fn.wasm sha256:6aa51d8bda570c756e3f803b9c1fd04564c6f0284501b0da95602a124201382e 1024 kind=1
+module fn fn.wasm sha256:e46a4b76f51b12038c72209aa1df7676ea9418d14b20103874edecfa03becc0b 1172 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -11,4 +11,4 @@ leaf fn 4 "vs.core/rt-floor-div"
 leaf fn 5 "vs.core/rt-idx"
 inline vs.core/prog-h-count-num
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

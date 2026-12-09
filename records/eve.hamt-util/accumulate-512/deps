@@ -1,5 +1,9 @@
 assoc
+clojure.core/assoc!
 clojure.core/merge
+clojure.core/persistent!
+clojure.core/transient
+clojure.core/vector?
 eve.hamt-util/add64
 eve.hamt-util/m32to64
 eve.hamt-util/read-u64le

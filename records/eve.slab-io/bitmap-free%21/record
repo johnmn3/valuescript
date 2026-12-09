@@ -3,7 +3,7 @@ name eve.slab-io/bitmap-free!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:fe9223637fa9d853282be21dbfd8700cc3ce64ce258b9a48dbccfa7ea908a2f3 481
 module meta meta.wasm sha256:9b93c958557b1b0b39fc710c5bf69d092583157f84a952b1e63c6f99aeddecb7 877 kind=0
-module fn fn.wasm sha256:92fc846781ff1f6d054960b3171066173f79b56a52502b668f7140cbeed0656b 2614 kind=1 arity=67
+module fn fn.wasm sha256:269b9cf06d98c8019448a58cfd83b94563e9d2573c23db76ab3f41b306b640be 2614 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "mmap/load-i32"
 leaf fn 7 "mmap/cas-i32!"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

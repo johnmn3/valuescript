@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/chr_eq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7dc491008dc554b232a77b6d0295af2ed9b05d29bebb15159044c404dacfa702 482
-module kbody k1.body sha256:27b007a5ee79ca77a18295e25fc1280a2e179bca9ed9678f091198530ea04a58 81 mode=k1
+module kbody k1.body sha256:8067d6e6372daf3e695117de36a78cd4e2cbaa4f6e4c1d0b9a86b40f51507f2d 213 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

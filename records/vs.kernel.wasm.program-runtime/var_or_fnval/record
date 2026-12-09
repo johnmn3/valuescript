@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/var_or_fnval
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b63743bdf051a678556fd02c44cf02cee3a5bb763d1183903d52ed4d136bb301 3558
-<<<<<<< HEAD
-module kbody k1.body sha256:33a75e11ce2071807d74ac374d49e9273e6f94a17b8c3e3ceb0a7971d5d402ea 413 mode=k1
+module kbody k1.body sha256:dd77766cb7075ad037fa6c4c5086a4f0a94d9eb40d6978ae16a27d46cffd4d3f 415 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:host.var-or-fn-value"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:6dc0f41644cca777242b9d2fe9a237cc390dcb07e905fe9b75eb1a030dc90271 413 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "leg:host.var-or-fn-value"
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

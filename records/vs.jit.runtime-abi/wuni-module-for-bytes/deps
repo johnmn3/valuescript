@@ -2,7 +2,6 @@
 <
 >
 not
-vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/body-has-anode-ctor

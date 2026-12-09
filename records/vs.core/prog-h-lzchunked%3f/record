@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-lzchunked?
 source src/vs/core.vs
 span sha256:2d9b98733c8b992f698bc082e82645470c480c468e5c12d27c31184157706886 184
-module fn fn.wasm sha256:e4468240869519f918603c4d9b3634588e37bb22826fd6bf2f07a69751031973 628 kind=1
+module fn fn.wasm sha256:1618462232f0c33b477625bcecc87a767871107929d7183f7d9e5634a0695180 632 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "vs.core/num-long"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

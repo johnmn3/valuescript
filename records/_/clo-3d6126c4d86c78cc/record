@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3d6126c4d86c78cc
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-3d6126c4d86c78cc clo-3d6126c4d86c78cc.wasm sha256:3c936e762ab5e8f477b8d74a8fd5982d37cf7eefde1a806343350d15168f9edf 703 kind=1 cid=clo-3d6126c4d86c78cc capc=0 argc=5 arity=69
+leaf clo-3d6126c4d86c78cc 0 "\x02:domain-state"
+leaf clo-3d6126c4d86c78cc 1 "vs.core/prog-h-raw-get"
+leaf clo-3d6126c4d86c78cc 2 "concat"
+leaf clo-3d6126c4d86c78cc 3 "eve.atom/mmap-swap!"
+layout value collection
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

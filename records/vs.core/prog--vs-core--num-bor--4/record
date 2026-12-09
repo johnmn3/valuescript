@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--vs-core--num-bor--4
 source src/vs/core.vs
 span sha256:c28fe8ba4d61a7464c6bf3fb07b1424db7a93421b177bbb27097ba117a15c882 82
-module fn fn.wasm sha256:0d28da787c9ca3fd82458907b29806cd295b3fab43d859d3c235b08ead92b4c4 1114 kind=1
+module fn fn.wasm sha256:2ddcfd79aee5be6301ec8b9f7e3e57e819c098c3312d8a5ce4848d463c1f4453 1118 kind=1
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

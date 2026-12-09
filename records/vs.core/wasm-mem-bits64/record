@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-mem-bits64
 source src/vs/core.vs
 span sha256:1d9157bbe8beac4d095471efe14a5ea666170098f354e612b6900d694bd72b0a 176
-module fn fn.wasm sha256:698b10a697d99190f1dedb07fd5b3b62ee02b77d7efb814618dc3045157b86f5 828 kind=1
+module fn fn.wasm sha256:1d382389cefeec7151741bc86f53c50cc505a1f2d36783aad22a27b1b0a0c78d 832 kind=1
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "vs.core/num-mulp"
 leaf fn 2 "vs.core/num-mod"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.core/num-subp"
 leaf fn 6 "vs.core/num-long"
 inline vs.core/wasm-mem-two64
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

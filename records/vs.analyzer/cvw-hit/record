@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-hit
 source src/vs/analyzer.vs
 span sha256:22e6aadb5af02d45b9d612552538adfed2492de1b811a1e83a50c1aa5e8d217b 1267
-module fn fn.wasm sha256:e2fcc02adc437aef62d2d235ddcb239b1b805eb328cb26d95d4281e7d2512724 5657 kind=1
+module fn fn.wasm sha256:2eb0f10ff7f3654e4277b7307e352588c7559c7626321f346824a71164bfa218 5377 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -12,14 +12,13 @@ leaf fn 5 "number?"
 leaf fn 6 "first"
 leaf fn 7 "second"
 leaf fn 8 "peek"
-leaf fn 9 "vs.core/rt-kw-text"
-leaf fn 10 "vs.core/prog--namespace--1"
-leaf fn 11 "vs.analyzer/vs-kw-text"
-leaf fn 12 "get"
-leaf fn 13 ".-"
-leaf fn 14 "subs"
+leaf fn 9 "vs.reader/keyword-ns"
+leaf fn 10 "vs.analyzer/vs-kw-text"
+leaf fn 11 "get"
+leaf fn 12 ".-"
+leaf fn 13 "subs"
 inline vs.analyzer/cvw-ukw?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

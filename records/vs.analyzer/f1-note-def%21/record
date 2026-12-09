@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
 span sha256:d47c98f741eed86157a44fed4ea2f887762cee6f82cd6e761c0de7f1aa5db464 1871
-module fn fn.wasm sha256:8323ee59095eab25307ae18b521a43e2f959eaaa0a0265c950c1d42aa363037e 5152 kind=1
+module fn fn.wasm sha256:bcf16f99ce32db4834f536f18fd38be8ff170f636f1b22b813fb7bb667174584 4952 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,33 +15,29 @@ leaf fn 8 "form-count"
 leaf fn 9 "js-nth"
 leaf fn 10 "vs.analyzer/f1-walk-q"
 leaf fn 11 "vs.analyzer/auto-walk-busy"
-leaf fn 12 "vs.analyzer-scope/ns-context-abs"
-leaf fn 13 "nsc: not an NsContext (no NSCTX)"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 19 "vs.analyzer/f1-meta-rebind?"
-leaf fn 20 "defn"
-leaf fn 21 "defn-"
-leaf fn 22 "heavy"
-leaf fn 23 "vs.analyzer/reader-accum-new"
-leaf fn 24 "vs.analyzer/make-vector"
-leaf fn 25 "vs.analyzer/par-fn-light?"
-leaf fn 26 "light"
-leaf fn 27 "vs.analyzer/par-light!"
-leaf fn 28 "unknown"
-leaf fn 29 "vs.analyzer/f1-fn-purity"
-leaf fn 30 "vs.analyzer/f1-verdict!"
-leaf fn 31 "def"
-leaf fn 32 "fn"
-leaf fn 33 "vs.analyzer/f1-core-head?"
-leaf fn 34 "fn*"
-leaf fn 35 "vs.analyzer/f1-purity"
-inline vs.analyzer-scope/nsc-name
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "/"
+leaf fn 14 "str"
+leaf fn 15 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 16 "vs.analyzer/f1-meta-rebind?"
+leaf fn 17 "defn"
+leaf fn 18 "defn-"
+leaf fn 19 "heavy"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "vs.analyzer/par-fn-light?"
+leaf fn 23 "light"
+leaf fn 24 "vs.analyzer/par-light!"
+leaf fn 25 "unknown"
+leaf fn 26 "vs.analyzer/f1-fn-purity"
+leaf fn 27 "vs.analyzer/f1-verdict!"
+leaf fn 28 "def"
+leaf fn 29 "fn"
+leaf fn 30 "vs.analyzer/f1-core-head?"
+leaf fn 31 "fn*"
+leaf fn 32 "vs.analyzer/f1-purity"
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-on?
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

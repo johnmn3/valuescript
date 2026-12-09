@@ -6,4 +6,4 @@ module fn fn.wasm sha256:50db8e29432218c68443cae257ac9fd8ec41cc50acd9e1a13c74e2b
 leaf fn 0 " vs-yield-scope"
 leaf fn 1 "vs.core/rt-var-set!"
 layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

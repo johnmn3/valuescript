@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-str1
 source src/vs/core.vs
 span sha256:f1f8810062a8db08450ea3f41edf09227556cfc034d1b72be634b78f0ec1cc27 1220
-module fn fn.wasm sha256:c4c3e5915ac937d2f999ec70a23b6966c22b0b15439db0318de0baa28eb8cd99 2509 kind=1
+module fn fn.wasm sha256:9f40984279ad903fe01469be6fb7319e528b9129d5a71244de30067a42390601 2513 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/prog-h-uuid?"
 leaf fn 2 "\x02:uuid"
@@ -30,4 +30,4 @@ leaf fn 23 "vs.core/rt-addr"
 leaf fn 24 "vs.core/prog-h-fmt-hex32"
 inline vs.core/prog-h-reduced?
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

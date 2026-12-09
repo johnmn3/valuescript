@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog-h-fmt-long-hash
 source src/vs/core.vs
 span sha256:ce0770e71cd2da89da155796bd087d3e4a520a889e746dfb1e95d0d71aa43bae 97
-module fn fn.wasm sha256:df0635037f29acf1819f2fda631e643b799835aa287a01785e64691f8104b147 1532 kind=1
+module fn fn.wasm sha256:3f1bcb4ea93bd10da9f97e9949d61f13c61a3d09ddfd36c402b9286833ca7ee6 1536 kind=1
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/prog--bit-or--2"
 leaf fn 3 "vs.core/prog--bit-xor--2"
 inline vs.core/prog-h-fmt-halves-xor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

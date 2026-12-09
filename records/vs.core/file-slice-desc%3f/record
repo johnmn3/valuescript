@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/file-slice-desc?
 source src/vs/core.vs
 span sha256:56b56c773d158b20ca24b7e0df18f1898af07aaa37d357b225b33add09599c2e 136
-module fn fn.wasm sha256:dd54d872833bb763b6e4cc9e9b6e5f0472e10c874d23c1587ed574046ac6ff00 1449 kind=1
+module fn fn.wasm sha256:4db1f9f34f0e0af6b22d3dcaf6827b7075626bab200a2afb702130c6e820498b 1453 kind=1
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "values-equal"
@@ -16,4 +16,4 @@ leaf fn 9 "vs.core/rt-call1"
 leaf fn 10 "vs.core/rt-truthy?"
 inline vs.core/file-range?
 layout value collection
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -15,4 +15,4 @@ leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/-c2-get3"
 leaf fn 10 "vs.core/rt-call2"
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

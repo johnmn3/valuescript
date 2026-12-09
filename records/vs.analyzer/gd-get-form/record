@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/gd-get-form
+source src/vs/analyzer.vs
+span sha256:7ae679757e6699618caf616fd94fbd999aa9272ff8620eea1263c0f5d9676aef 1084
+module fn fn.wasm sha256:63afd00667d312825542ab1dc791c2330b416d510b1229b50f7d4f0cabd0acb9 4530 kind=1
+leaf fn 0 "vs.analyzer/mx-next-n"
+leaf fn 1 "c__gd"
+leaf fn 2 "str"
+leaf fn 3 "k__gd"
+leaf fn 4 "d__gd"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "r__gd"
+leaf fn 7 "prog--get--3"
+leaf fn 8 "vs.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "prog--get--2"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "rt-get-door"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "if"
+leaf fn 17 "rt-same?"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/make-vector"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/gd-bind
+inline vs.analyzer/gd-let
+inline vs.analyzer/gd-opd
+inline vs.analyzer/gd-plain?
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

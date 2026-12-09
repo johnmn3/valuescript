@@ -3,7 +3,7 @@ name eve.hamt-util/has-bit?
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:7f9c46ae6b041ff0740ccc69138c6a2c9ba442be55b4310df576495ac2205f1e 131
 module meta meta.wasm sha256:8d1e254de2f3e553f020b2e76b1f2ee390b3bab14b95d81a784d7ac2a6cedff8 960 kind=0
-module fn fn.wasm sha256:0703ef966e98b2ac91d9357156387433a1858440df0bcb72d84843add8122ef5 1075 kind=1 arity=66
+module fn fn.wasm sha256:52dbb34f2f8bfdcba101ecce3128ca538f70357a0f93fed04298320e8a62891c 1075 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/has-bit?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-long"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -3,7 +3,7 @@ name eve.digest/root-digest
 source vendor/eve/src/eve/digest.cljc
 span sha256:79bc32f7405d54c8d33f17c7886c7dfc51475d8bd9d6a4aef36652e1f4218d42 758
 module meta meta.wasm sha256:1e7fdbc56fa093625ef610f034a8a55f9fdb303f286a5700e9f153130f7b3391 1095 kind=0
-module fn fn.wasm sha256:2dfcd26c51d6894744c478905e822b006f3b828bf2ccbdd03ac1104f8ad1d58f 12417 kind=1 arity=67
+module fn fn.wasm sha256:ef5f073f5cf638e501659fc6ffa6108b5b6b485399b2724ffdb5bd7e1cedadf1 12417 kind=1 arity=67
 leaf meta 0 "eve.digest/root-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,7 @@ leaf fn 14 "range"
 leaf fn 15 "mapv"
 leaf fn 16 "eve.digest/compute-digest"
 leaf fn 17 "eve.digest/ensure-block!"
-leaf fn 18 "clo-2c64fb66f4e82ef9"
+leaf fn 18 "clo-595ea7adc684cf8e"
 leaf fn 19 "vs.core/num-uint"
 leaf fn 20 "mmap/cas-i32!"
 leaf fn 21 "eve.deftype-proto.alloc/-sio-cas-i32!"
@@ -48,4 +48,4 @@ leaf fn 22 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

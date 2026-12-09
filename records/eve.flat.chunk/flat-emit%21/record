@@ -5,7 +5,7 @@ span sha256:3ea9ce6327382a1dcd71c61727bd485e3c7e38f1144fa3ea03b4862415b0a41a 218
 module meta meta.wasm sha256:e5f440b6c60c2de6fdc27eb405b433f10c446f135fd7d0392eaa0fa5877a9bca 954 kind=0
 module value value.wasm sha256:8eb9c1968e333b6385f4fb3927bd0c65ed4d4ec9573f3e54e5cb95e49ce3f72b 520 kind=2
 module meta.1 meta.1.wasm sha256:8bbae6f19d752f10533549c95fac69e4c7bbe0777b47f075631f814b6011f1a0 702 kind=0
-module fn fn.wasm sha256:f3548a939554de5681374b96400e44d61a3051b299193592537df170b29a5fae 104910 kind=1 arity=67
+module fn fn.wasm sha256:218e6cdadb7ad8bcfec0535fa8e7c1aa50587fce9ffbe458c1ac22c4a3902dcc 102251 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/flat-emit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -96,17 +96,17 @@ leaf fn 49 "\x02:shapes"
 leaf fn 50 "\x02:shape"
 leaf fn 51 "\x02:cols"
 leaf fn 52 "\x02:n"
-leaf fn 53 "range"
-leaf fn 54 "atom"
-leaf fn 55 "\x02:width"
-leaf fn 56 "vs.core/rt-kvmap-own"
-leaf fn 57 "\x02:ks"
-leaf fn 58 "eve.flat.chunk/col-at"
-leaf fn 59 "binary"
-leaf fn 60 "\x02:wide?"
-leaf fn 61 "vs.core/num-long"
-leaf fn 62 "identity"
-leaf fn 63 "clo-44b9b2bedf3b764b"
+leaf fn 53 "atom"
+leaf fn 54 "\x02:width"
+leaf fn 55 "vs.core/rt-kvmap-own"
+leaf fn 56 "\x02:ks"
+leaf fn 57 "eve.flat.chunk/col-at"
+leaf fn 58 "binary"
+leaf fn 59 "\x02:wide?"
+leaf fn 60 "vs.core/num-long"
+leaf fn 61 "identity"
+leaf fn 62 "clo-b55827ac1e81c3e7"
+leaf fn 63 "range"
 leaf fn 64 "mapv"
 leaf fn 65 "eve.deftype-proto.data/compare-bytes"
 leaf fn 66 "make-fn-value"
@@ -128,4 +128,4 @@ inline eve.flat.chunk/off-at
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

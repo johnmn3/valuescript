@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 29 1 80
-b0+17 2 1 45 1 79 vs.core/prog--rand-int--1
-b0+152 2 1 29 1 80
-b0+156 0 0 0 0 0
+b0+19 2 1 29 1 80
+b0+21 2 1 45 1 79 vs.core/prog--rand-int--1
+b0+156 2 1 29 1 80
+b0+160 0 0 0 0 0

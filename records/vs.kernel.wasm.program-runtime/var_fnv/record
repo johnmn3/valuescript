@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/var_fnv
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a3ddee2e10dcd4d8f7bdbf7e0218e3220ff1c4437f99c60b1755e6566b042d39 687
-<<<<<<< HEAD
-module kbody k1.body sha256:e832c27bdd69c0f347835dd2fba39a00efb0554768e4ce3f944356ec7bb1988f 103 mode=k1
+module kbody k1.body sha256:053b2575fbfb8fb2b3899b875872940a86aed125b59dc49705df92709c08f856 169 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:79fa2f1b3c75c587729ba0b5496a78503f1f8e91dfdfd7051b6b8f11a4a1d791 103 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

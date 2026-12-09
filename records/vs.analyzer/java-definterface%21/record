@@ -2,26 +2,19 @@ vs-record 1
 name vs.analyzer/java-definterface!
 source src/vs/analyzer.vs
 span sha256:2090117b1eccca2990a1ac70620f1a349e63635a83d9041abc1cffe9f28a8cbb 254
-module fn fn.wasm sha256:54465823ffa76e8f98fa7961793708c1050d092b33fb1a7d17a99498968c7a62 1749 kind=1
+module fn fn.wasm sha256:4b282713ce197f085f195a2daab41d528922d3a0e745e5407e6c5690dbee4458 1041 kind=1
 leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "--vs-java"
-leaf fn 6 "vs.analyzer-scope/-nameset-add"
-leaf fn 7 "vs.core/rt-drop-own"
-leaf fn 8 ""
-leaf fn 9 "subs"
-leaf fn 10 "-"
-leaf fn 11 "values-equal"
-leaf fn 12 "_"
-leaf fn 13 "str"
-leaf fn 14 "."
-leaf fn 15 "vs.analyzer-scope/-map-put"
-inline vs.analyzer-scope/nsc-add-def!
-inline vs.analyzer-scope/nsc-add-import!
-inline vs.analyzer-scope/nsc-name
+leaf fn 1 "--vs-java"
+leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 ""
+leaf fn 5 "subs"
+leaf fn 6 "-"
+leaf fn 7 "values-equal"
+leaf fn 8 "_"
+leaf fn 9 "str"
+leaf fn 10 "."
+leaf fn 11 "vs.analyzer-scope/nsc-add-import!"
 inline vs.analyzer/dashes-to-underscores
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

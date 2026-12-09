@@ -3,7 +3,7 @@ name eve.types/plain-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:2cc2578c428983ed9c9a727113a0e92b1f98ee7e953b245eb490444c5a4bbabd 415
 module meta meta.wasm sha256:38f632661debab681539cb8751367d67d13ff721f3820c1cb240c832846ddd83 897 kind=0
-module fn fn.wasm sha256:ccaec274822d116fffe24ee4ae6480a0ec2012349c37b0f6163b91a27d66b26c 1090 kind=1 arity=68
+module fn fn.wasm sha256:e3fcf0c288f97f14798fde4b58da5a24d9eaed8e17624f411671f294c868b2fe 1605 kind=1 arity=68
 leaf meta 0 "eve.types/plain-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,6 +34,17 @@ leaf fn 7 "concat"
 leaf fn 8 "seq"
 leaf fn 9 "eve.types/printed?"
 leaf fn 10 "\x01eve.core\x00-pr-writer"
-leaf fn 11 "eve.deftype-proto.sio/print-method-form"
+leaf fn 11 "x"
+leaf fn 12 "gensym"
+leaf fn 13 "w"
+leaf fn 14 "\x01clojure.core\x00defmethod"
+leaf fn 15 "\x01eve.deftype-proto.sio\x00print-method"
+leaf fn 16 "vector"
+leaf fn 17 "lookup-value"
+leaf fn 18 "apply"
+leaf fn 19 "\x01print-dup"
+leaf fn 20 "resolve"
+leaf fn 21 "\x01defmethod"
+inline eve.deftype-proto.sio/print-method-form
 layout value collection
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

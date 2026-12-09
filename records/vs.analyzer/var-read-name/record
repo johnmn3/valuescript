@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/var-read-name
 source src/vs/analyzer.vs
 span sha256:a25401912659864b9ca37ebd1306aa1a5832fbdfd1abc7cded9331c3913992fc 791
-module fn fn.wasm sha256:dce5d965e0022137348ced78ca08a696810e524d93ce07b219412d01900916d5 2129 kind=1
+module fn fn.wasm sha256:d9330aaa73550cbd70bde9dabc53eba856ac57d8261f8a1247837342e0755061 1929 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"
 leaf fn 2 "values-equal"
@@ -13,10 +13,6 @@ leaf fn 6 "/"
 leaf fn 7 "str"
 leaf fn 8 "vs.analyzer-scope/nsc-resolve"
 leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 10 "vs.analyzer-scope/ns-context-abs"
-leaf fn 11 "nsc: not an NsContext (no NSCTX)"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-inline vs.analyzer-scope/nsc-name
+leaf fn 10 "vs.analyzer-scope/nsc-name"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

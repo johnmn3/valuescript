@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sv_cplx
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:309a2069077ba7146f0aa209e73cd2996fe8301268e4e51960de52ad332cf7b9 345
-<<<<<<< HEAD
-module kbody k1.body sha256:435f3bce891ad47c7a6e55c69fb47a03b4fb03e9abff5b4e8e14588b8583cbd5 71 mode=k1
+module kbody k1.body sha256:9eec96ececc5768b76088016b9987930a653789e45e0cb2b9ac49d2e64789d14 93 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:50347ded548466d4ab91ab900f42af6d20ffa9ce066a3a46db6ceca9f35266c7 71 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
