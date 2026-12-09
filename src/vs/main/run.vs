@@ -502,6 +502,15 @@
    maps only a trapped run). {:exit :out}."
   ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
   ([ctx tw tn workers args capture map!]
+   ;; VS_RUN_KEEP=<dir> (the pack builder's, toolchain/engine-prebuilt/build-and-pack.sh): the threads module, its
+   ;; .tcb.json and .names copied into a fresh <dir>/<n>/ before the run, so the pack can carry its per-file objects
+   ;; (vs-aot --pack-objects) — the scratch dir is removed after the run. MEASURED before (C, 2026-12-08 10:29 PM ET):
+   ;; a fresh install's `vs run` / `vs <file>` / `vs eval` compiled the whole system (exit 69 under VS_AOT_NO_COMPILE).
+   (when-let [k (env ctx "VS_RUN_KEEP")]
+     (let [d (str k "/" (fs/unique))]
+       (fs/mkdirs d)
+       (doseq [p [tw (str tw ".tcb.json") tn]]
+         (when (and p (fs/file? p)) (fs/copy-file p (str d "/" (fs/basename p)))))))
    (let [argv (mesh-host-argv ctx "embed" tw workers args)
          envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
      (if capture
