@@ -91289,32 +91289,44 @@
        (wasm/when (lngp v) (wasm/return (lngv v)))
        (pthrow_cast v)
        (wasm/unreachable))
+     ;; THE FIELD'S WRITE IN PLACE (P, 2026-12-09): the shape's words are read here, where sstruct.vs reads them — the
+     ;; shape @+260 (struct_shape), its count @+257 (shape_count, SS_REC_N), field x's record @+265 + 16x (ss_field,
+     ;; SS_REC_FIELDS / SS_FIELD_SIZE) with its type @+8 and offset @+12, the field at s + 264 + offset - 8
+     ;; (struct_field_addr, SS_BLK_FIELDS / SS_HDR) — and each type's store is struct_put's / struct_put_f64's /
+     ;; struct_put_i64's own: an int32 its four bytes, a boolean one byte (1 for a truthy v), a float64 or an int64 its
+     ;; eight, a ref field slot_store's whole slot (after the tally's hold, as before). The same words written, in the
+     ;; same order; the three kernel reads and the put's own six calls (struct_field_addr → shape_field_off →
+     ;; struct_shape → ss_field, shape_field_type → ss_field) are gone. MEASURED before (pair 220fc409133a1236, the
+     ;; scoreboard under perf record --call-graph dwarf, /dev/shm/p-prof/Gsd.data, stored-record 805 samples):
+     ;; rt-struct-set-mut 202, struct_put 56 of it.
      (wasm/defn sst_put {:export "prog:vs.core/rt-struct-set-mut"} [s i v]
-       (wasm/let [x 0 sh 0 t 0]
+       (wasm/let [x 0 sh 0 t 0 f 0 a 0]
          (wasm/set! x (uzp i))
-         (wasm/set! sh (kernel/struct_shape s))
-         (wasm/when (wasm/>=u x (kernel/shape_count sh)) (wasm/unreachable))
-         (wasm/set! t (kernel/shape_field_type sh x))
+         (wasm/set! sh (wasm/i32-load s :offset 260))
+         (wasm/when (wasm/>=u x (wasm/i32-load sh :offset 257)) (wasm/unreachable))
+         (wasm/set! f (wasm/+ sh (wasm/+ 265 (wasm/shl x 4))))
+         (wasm/set! t (wasm/i32-load f :offset 8))
+         (wasm/set! a (wasm/+ s (wasm/+ 256 (wasm/i32-load f :offset 12))))
          (wasm/when (wasm/= t 1)
-           (kernel/struct_put s x (sst_i32 v))
+           (wasm/i32-store a (sst_i32 v))
            (wasm/return s))
          (wasm/when (wasm/= t 2)
            (wasm/when (numk v)
-             (kernel/struct_put_f64 s x (numv v))
+             (wasm/f64-store a (numv v))
              (wasm/return s))
            (wasm/when (wasm/bit-and (wasm/> v 0) (wasm/<u v 65536))
-             (kernel/struct_put_f64 s x (wasm/f64-convert-i32 v))
+             (wasm/f64-store a (wasm/f64-convert-i32 v))
              (wasm/return s))
            (pthrow_cast v))
          (wasm/when (wasm/= t 3)
-           (kernel/struct_put s x (ctruthy v))
+           (wasm/i32-store8 a (wasm/if (ctruthy v) 1 0))
            (wasm/return s))
          (wasm/when (wasm/= t 5)
-           (kernel/struct_put_i64 s x (sst_lng v))
+           (wasm/i64-store a (sst_lng v))
            (wasm/return s))
          (wasm/when (wasm/= t 4)
            (wasm/drop (kernel/tally_store s 0 v))   ;; THE TALLY: a counted struct holds a ref field's value
-           (kernel/struct_put s x v)
+           (kernel/slot_store a v)
            (wasm/return s))
          (wasm/unreachable)))
      ;; ── L11 C12 ── end
