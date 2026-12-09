@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sx_delmin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:176741096b4d8dffd097691a7ea93ffcd4799bc4614a833ba3df4aef2811bd0c 245
-<<<<<<< HEAD
 module kbody k1.body sha256:084f5fb4b4fd4b47f37f992155fe852fa6ff062819ae6bdd6464029ae2c83eb0 48 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:15ae6e8e7fc6ebced698ee530f1d343f1b1fae772d5b3a1a513ac35d89d6ad5f 48 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

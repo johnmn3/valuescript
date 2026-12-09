@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sv_hoistcoll
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:83cd9cd082f1998b158fb7c6c3345f5a594d6a28a1519e0c251f8d7a51387710 1227
-<<<<<<< HEAD
 module kbody k1.body sha256:a87d34ab913791bfbbb2dc057b74fec9f800004433b50b375f6925fa00673d8c 212 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:045f582f2990efd230bc017ecfb45bd2d4a5b6a5bc5cd21eb44bb7947a8118b8 212 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

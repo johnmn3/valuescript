@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wbccs
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:85825d7a580a0f87c8338fc417d96146a47896e3fa95d3bde4196b59fb6e39fc 317
-<<<<<<< HEAD
 module kbody k1.body sha256:f61e5b957dcb4bdc5c8f5ef5482e5f6321d71de26b542c2ef6a11a9f3ad96480 62 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:5ecb639d2477698c2ada2e85efadea5357f3b2e1644da405f054087517641b6d 62 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

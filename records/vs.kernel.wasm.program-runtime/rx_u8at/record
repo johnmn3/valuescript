@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_u8at
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:414b8547780f5e28ad83bafdfabab7a307e880698e9df7b3f0c0f726f67a5cd8 1165
-<<<<<<< HEAD
 module kbody k1.body sha256:cf53fe6a62873d08395faf31d86b2d101e6ac0f398de3ea5e77d9b3afafb6cb6 187 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:328f93498f1ea1e67de073a477d3b11cec0568bc1bf12fa864c8616e30e2e948 187 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

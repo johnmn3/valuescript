@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/srcposset
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0fde75b05137b3efd868d24cfe3e4d6fcb6accbf908e3f18bc18399a01ba7431 308
-<<<<<<< HEAD
 module kbody k1.body sha256:3c9ccdb4fe199cdf54ff2c03beb6cbdf55286ca195f5160f7f31c346091c0c98 37 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-srcPosSet"
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:4deda8cfe1bf05fa993e44faeaadb0a7a692c8a9c086ff08292ebe07ee705bb4 37 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:__vs-srcPosSet"
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

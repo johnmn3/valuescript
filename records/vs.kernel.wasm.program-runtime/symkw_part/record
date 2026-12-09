@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/symkw_part
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d92313dd50486988bd130f192e40a0e6402b2fb7fdb15f62ba9b73f2b8160d52 1426
-<<<<<<< HEAD
 module kbody k1.body sha256:e15afe895a71b1e14be8760084b9fa3a122cc833b420d85f3f8148fab2675cbd 232 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:0e1a5adb0096f771e0730fab5846bc8066a872e57c74ee57c79d0638f2a3104c 232 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/w8jvlen
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:658cc53c710682bc0d3d8ccc21a67ef5f5a6bcee16c3851780d21dbf10097a3b 56
-<<<<<<< HEAD
 module kbody k1.body sha256:f1642899a1f3ca29db1a8a873c8fad725ba4eb434d24dae1513b9f95bec9e077 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:96b1cb63e283ede54fb2f84d6365e3c311e743ba926783860a21505fa4f7bd60 8 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

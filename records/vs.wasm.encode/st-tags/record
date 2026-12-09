@@ -2,19 +2,8 @@ vs-record 1
 name vs.wasm.encode/st-tags
 source src/vs/wasm/encode.vs
 span sha256:a65f4341fd67688978422e6e557dc51e3fd8b85e27b9ec1e378b2597355f5e21 130
-<<<<<<< HEAD
-module fn fn.wasm sha256:4f01aeb21c381233aae9ac84236ece630f3c40f28fd040ded474fc12d52b9743 480 kind=1
-leaf fn 0 "vs.core/rt-flist0"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.form-runtime/formNth"
-inline vs.compiler-utils/dsl-list0
-inline vs.compiler-utils/form-nth-or
-layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
 module fn fn.wasm sha256:9f2a4cee70e796c49c4eddd634168ead24bf4a67b468abc02a1854c0f1186649 401 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-list0"
 leaf fn 1 "vs.compiler-utils/form-nth-or"
 layout none
 minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1

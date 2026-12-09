@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sm_mark_size
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0af697e42a288a2b064660b7792cf6125308a01a8163dd4b760b994dec05ed2b 525
-<<<<<<< HEAD
 module kbody k1.body sha256:a6a900758e56e4afb903f1be74d2d39bbcc07e44220a893b516b761ace541369 91 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
-=======
-module kbody k1.body sha256:83e6cbd63dce458cf74f3dd8268fe8d8f9399c96a3bea9661b0b5c21dcb35d55 91 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
->>>>>>> origin/disp-1207/k1
