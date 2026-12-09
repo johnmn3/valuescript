@@ -28,6 +28,11 @@
                                       Also writes <cache>/delta.manifest (vs-boot's rows of the records the chain
                                       cut AFTER the pair, the newest body of each) and <cache>/delta.pair (that pair's
                                       sha256): a launch over that pair loads those rows (vs.main.build/embedder-argv).
+     hydrate <tree> <store> <cache> <prebuilt> <host>   the same, and this host's objects of every delta after the
+                                      pair (chain rows' :native) laid into <prebuilt>/<key>/<host>/module.so
+     native-put <tree> <store> <d> <host> <stage>   the files under <stage> (<key>/<host>/module.so) as one jar,
+                                      put, and named on chain row <d> as :native {<host> {:sha256 …}}
+     delta-modules <tree> <store> <d> <out>   chain row <d>'s record modules into <out>/<sha256>.wasm, paths printed
      pair <tree> <pair-sha256>        RELEASE.edn :pair {:sha256 … :through <chain length>}: the landing's mark —
                                       deltas 1…through are in that pair (cut from the records it was linked from)
      status <tree> <cache>            pinned vs installed version, one line (bin/vs's notice)
@@ -368,7 +373,7 @@
     (refreeze-again! tree store h)
     (refreeze-commit! tree store h)))
 
-(defn- hydrate! [tree store cache]
+(defn- hydrate! [tree store cache & [prebuilt host]]
   (let [t0 (now)
         m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
         installed (let [t (read-bytes (str cache "/installed.edn"))] (when t (read-string t)))
@@ -412,7 +417,22 @@
       (write-bytes! (str cache "/delta.manifest.tmp") text)
       (wasi/path-rename (str cache "/delta.manifest.tmp") (str cache "/delta.manifest"))
       (write-bytes! (str cache "/delta.pair") (str (if pr (:sha256 pr) "") "\n"))
-      (println (str "RELEASE delta rows: " (count rows) " (deltas after the pair: " (count late) ")")))
+      (println (str "RELEASE delta rows: " (count rows) " (deltas after the pair: " (count late) ")"))
+      ;; this host's objects of every delta after the pair, laid into <prebuilt>/<key>/<host>/module.so: a launch loads
+      ;; the delta rows and compiles nothing (an object already there is kept: its key is its content)
+      (when (and prebuilt host)
+        (let [made (atom #{})
+              n (reduce (fn [n r]
+                          (if-let [h (get-in r [:native host :sha256])]
+                            (reduce (fn [n [nm bs]]
+                                      (let [f (str prebuilt "/" nm)]
+                                        (if (stat-type f) n
+                                            (do (mkdirs! made (parent f)) (write-bytes! (str f ".tmp") bs)
+                                                (wasi/path-rename (str f ".tmp") f) (inc n)))))
+                                    n (rel/entries (pull h)))
+                            n))
+                        0 (drop (or (:through pr) 0) (:chain m)))]
+          (println (str "RELEASE native " host ": " n " objects laid into " prebuilt)))))
     (write-bytes! (str cache "/current.tmp") (str dir-name "\n" (:version m) "\n"))
     (wasi/path-rename (str cache "/current.tmp") (str cache "/current"))
     (write-bytes! (str cache "/installed.edn") (rel/render m))
@@ -426,6 +446,40 @@
                    (nil? i) (str "RELEASE status: " (:version m) " pinned · none installed · `bin/vs upgrade` hydrates it")
                    (= (:version m) (:version i)) (str "RELEASE status: " (:version m) " installed (current)")
                    :else (str "RELEASE status: " (:version m) " pinned · " (:version i) " installed · `bin/vs upgrade` moves up")))
+    0))
+
+(defn- native-put!
+  "THE DELTA'S NATIVE CODE (John 2026-12-09: release native artifacts for targets incrementally, with the jar deltas):
+   every file under <stage> (vs-aot's prebuilt layout, <key>/<host>/module.so) as one STORE jar, put in the store and
+   named on chain row <d> as :native {<host> {:sha256 … :bytes …}} — release-store pushes and pulls it with the jars,
+   and hydrate lays this host's out into <aot>/prebuilt, where vs-aot finds an object before it would compile one"
+  [tree store d host stage]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        i (dec (parse-long d))
+        _ (when-not (< -1 i (count (:chain m))) (throw (ex-info (str "REFUSED: no chain row " d) {})))
+        ents (into {} (map (fn [[k v]] [(subs k 1) v]) (tree-entries stage "")))
+        _ (when (empty? ents) (throw (ex-info (str "REFUSED: nothing under " stage) {})))
+        bs (rel/image-store ents)
+        h (store-put! store bs)]
+    (write-manifest! tree (assoc-in m [:chain i :native host] {:sha256 h :bytes (count bs) :objects (count ents)}))
+    (println (str "RELEASE native " host " delta " d ": " (count ents) " objects · " (rel/sha16 h) " · " (count bs) " bytes"))
+    0))
+
+(defn- delta-modules!
+  "chain row <d>'s record modules (every records/**.wasm entry of its jar) written into <out> as <sha256>.wasm, one a
+   line printed: the inputs `vs release native` builds"
+  [tree store d out]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        r (nth (:chain m) (dec (parse-long d)) nil)
+        _ (when-not r (throw (ex-info (str "REFUSED: no chain row " d) {})))
+        ents (:ents (rel/load-delta (store-fetch store (:sha256 r))))
+        made (atom #{})]
+    (mkdirs! made out)
+    (doseq [[nm bs] (sort-by first ents)
+            :when (and (str/starts-with? nm "records/") (str/ends-with? nm ".wasm"))]
+      (let [f (str out "/" (sha/hex bs) ".wasm")]
+        (when-not (stat-type f) (write-bytes! f bs))
+        (println f)))
     0))
 
 (defn- pair!
@@ -454,7 +508,9 @@
       (and (= v "refreeze-put") (= 2 (count r))) (do (apply refreeze-put! r) 0)
       (and (= v "refreeze-again") (= 3 (count r))) (apply refreeze-again! r)
       (and (= v "refreeze-commit") (= 3 (count r))) (apply refreeze-commit! r)
-      (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
+      (and (= v "hydrate") (or (= 3 (count r)) (= 5 (count r)))) (apply hydrate! r)
+      (and (= v "native-put") (= 5 (count r))) (apply native-put! r)
+      (and (= v "delta-modules") (= 4 (count r))) (apply delta-modules! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       (and (= v "pair") (= 2 (count r))) (apply pair! r)
       :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))

@@ -914,6 +914,7 @@
 ;;   vs release cut <library>   the delta this tree implies (records/** that differ from the pinned release); --each
 ;;   vs release <verb> …        refreeze / base <a.b.c> / check / status / delta … / any other release.vs verb
 ;;   vs release push | pull     the store's blobs to / from r8-artifacts/records-image
+;;   vs release native <d> [<cross vs-aot> <cross host>]   chain row d's native objects, per host, put on its row
 ;;   vs release pair [<sha>]    the landing's mark: the chain so far is in this pair (default the shipped pair)
 
 (defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
@@ -982,6 +983,60 @@
   [ctx words]
   (:exit (release-tool ctx words false)))
 
+(defn- aot-law
+  "vs-aot --law: [toolchain-id host] — the host is the host-recipe directory's name before its first `.`"
+  [ctx]
+  (let [r (h/proc-run [(b/aot ctx) "--law"] {:in :inherit :out :capture :err :capture})
+        ls (str/split-lines (str/trim (or (:out r) "")))
+        hr (nth ls 2 "")]
+    (when (and (= 0 (:exit r)) (= 64 (count (first ls))))
+      [(first ls) (first (str/split hr #"\."))])))
+
+(defn- release-prebuilt [ctx] (str (fs/dirname (fs/dirname (b/aot ctx))) "/prebuilt"))
+
+(defn- release-native!
+  "`vs release native <d> [<cross vs-aot> <cross host>]` — THE DELTA'S NATIVE CODE, built where the release is cut: chain
+   row d's record modules (the release tool's delta-modules), each built by this engine's vs-aot (`--build`, the cache
+   law) and staged as <key>/<host>/module.so; then, with a cross vs-aot, the same stage cross-packed for that host
+   (`--cross-pack`); each host's stage put as one jar on row d (native-put). A user's hydrate lays its host's objects
+   into <aot>/prebuilt, so a delta's records load with no compile. The exit code."
+  [ctx d cross xhost]
+  (let [r (:vsroot ctx)
+        st (release-store ctx)
+        [tid host] (or (aot-law ctx) (die "vs: release native: vs-aot --law answered nothing" 1))
+        w (str (release-cache ctx) "/native-build/" d)
+        mods (str w "/modules")
+        stage (str w "/" host)
+        _ (fs/rm-rf w)
+        _ (fs/mkdirs stage)
+        p (release-tool ctx ["delta-modules" r st d mods] true)
+        paths (when (= 0 (:exit p)) (remove (fn [l] (= "" (str/trim l))) (str/split-lines (or (:out p) ""))))]
+    (cond
+      (not= 0 (:exit p)) 1
+      (empty? paths) (do (b/errln! ctx (str "vs: release native: delta " d " has no record module")) 1)
+      :else
+      (let [bad (keep (fn [m]
+                        (let [o (h/proc-run [(b/aot ctx) "--build" m] {:in :inherit :out :capture :err :capture})
+                              so (str/trim (or (:out o) ""))
+                              msha (fs/stem (fs/basename m))
+                              key (b/sha256-hex (str "toolchain:" tid "\nmodule:" msha "\n"))
+                              dst (str stage "/" key "/" host)]
+                          (if (and (= 0 (:exit o)) (fs/file? so))
+                            (do (fs/mkdirs dst) (fs/copy-file so (str dst "/module.so")) nil)
+                            (str m ": " (str/trim (or (:err o) ""))))))
+                      paths)]
+        (if (seq bad)
+          (do (doseq [x bad] (b/errln! ctx (str "vs: release native: build failed " x))) 1)
+          (let [rc (release-run! ctx ["native-put" r st d host stage])]
+            (if (or (not= 0 rc) (not cross))
+              rc
+              (let [xs (str w "/" xhost)
+                    _ (fs/mkdirs xs)
+                    x (h/proc-run [cross "--cross-pack" stage xs] {:in :inherit :out :inherit :err :inherit})]
+                (if (not= 0 (:exit x))
+                  (do (b/errln! ctx (str "vs: release native: " cross " --cross-pack failed")) 1)
+                  (release-run! ctx ["native-put" r st d xhost xs]))))))))))
+
 (defn hydrate-run
   "`vs hydrate` (and `vs upgrade`'s second step, vs.c): the store pulled (VS_RELEASE_PULL=0 skips it), then the pinned
    release fetched, verified and laid out; a refusal moves nothing. The exit code."
@@ -989,7 +1044,9 @@
   (let [r (:vsroot ctx)
         st (release-store ctx)
         ok (and (or (= (env ctx "VS_RELEASE_PULL") "0") (= 0 (release-store-run ctx "pull" true)))
-                (= 0 (release-run! ctx ["hydrate" r st (release-cache ctx)])))]
+                (= 0 (release-run! ctx (into ["hydrate" r st (release-cache ctx)]
+                                             ;; this host's delta objects into the engine's prebuilt store (no compile)
+                                             (when-let [[_ host] (aot-law ctx)] [(release-prebuilt ctx) host])))))]
     (if ok
       0
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
@@ -1026,6 +1083,8 @@
       "status" (release-run! ctx ["status" r (release-cache ctx)])
       ;; the landing's mark: deltas 1…n are in this pair (default: the tree's shipped pair)
       "pair" (release-run! ctx ["pair" r (or a1 (b/file-sha ctx (b/artifact ctx)))])
+      "native" (if a1 (release-native! ctx a1 (second more) (nth more 2 nil))
+                   (do (b/errln! ctx "vs: release native <d> [<cross vs-aot> <cross host>]") 1))
       ("push" "pull") (release-store-run ctx v false)
       (release-run! ctx (vec args)))))
 
