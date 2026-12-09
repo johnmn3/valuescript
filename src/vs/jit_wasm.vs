@@ -77,6 +77,7 @@
 (declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
 (declare w5-sc-room? w5-sc-base w5-emit-sc-open w5-emit-sc-close-neutral)   ;; THE ARM'S OWN SCOPE (w5-emit-arr-aset-stmt)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
+(declare w5-kvlit-k w5-kvlit-ufi w5-emit-kvlit w5-ah-cand-kind?)   ;; THE ARGUMENT LITERAL (before w5-wide-jsobj?; the hold kinds at the end)
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
 ;; ir-count. Same-name defns SHADOW any host registration of the same
@@ -11143,13 +11144,16 @@
                           (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-applyval1))
                           (w6-mt-host))
                       :else (emit-gap))
-                    (do
-                      (loop [i 0]                               ;; each operand as a slab offset
-                        (when (< i argc)
-                          (w6-emit-host-operand mb (call-arg node i) env)
-                          (recur (inc i))))
-                      (w5-emit-dcall mb noff hf)                ;; then the fn-name leaf, then d<argc>
-                      (w6-mt-host)))))))))))
+                    (let [kv (w5-kvlit-k node)]                 ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
+                      (if (> kv 0)
+                        (w5-emit-kvlit mb node env noff (wext-d-funcidx (* 2 kv)) kv)
+                        (do
+                          (loop [i 0]                           ;; each operand as a slab offset
+                            (when (< i argc)
+                              (w6-emit-host-operand mb (call-arg node i) env)
+                              (recur (inc i))))
+                          (w5-emit-dcall mb noff hf)            ;; then the fn-name leaf, then d<argc>
+                          (w6-mt-host)))))))))))))
 
 ;; ── pred-in-test FUSION (w1-eq-bool-arms) ────────────────────────────────────
 ;; A predicate consumed DIRECTLY by an `if` test skips boxing entirely: the
@@ -13570,6 +13574,44 @@
 ;; arrives this wide (f1 $va_call packs its rest before stage 4); a fixed-arity def cannot take nine params in any frame.
 (defn w5-wide-jsobj? [node argc]
   (and (> argc 8) (= (-wcnm node) "js-obj")))
+;; ── THE ARGUMENT LITERAL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────────
+;; `(vs.core/rt-kvmap-own [k0 v0 …])`, the analyzer's map literal (lu-literal-form, EM7 C3), of one to three pairs whose
+;; items are no temporaries — none a call, an if, a do, a let or a loop (w5-ah-cand-kind?): a local, a literal, a closure
+;; — calls the row with the 2k items as its ARGUMENTS, k0 v0 k1 v1 … in the vector's order, through the u.d<2k> slot
+;; every frame imports (u.d2 / u.d4 / u.d6), the callee's own name leaf last. THE LINK resolves the 2k-argument call to the
+;; arity row `vs.core/rt-kvmap-own/<2k>` (boot.vs step (0): the bare row takes one param), program_runtime.vs THE ARGUMENT
+;; LITERAL, which builds the map rk_kvmapown builds — the same mints, fingerprints, one-shot build, ORDER replay and chain
+;; fallback — without the vector: no k.vc, no 2k in-place pushes, no retire_drop_nodes of it.
+;; The items are no more and no less held than in the vector: a vector literal's items are never held (THE CALL-ARGUMENT
+;; HOLDS, "NOT covered": a value a form keeps only inside a value it builds), a local is held at its binding, a literal is a
+;; constant, and a number the call boxes is never held, as for any call. An item that IS a temporary keeps the vector, which
+;; holds it while the items after it run. The analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, which
+;; interprets that output by row name, vs.repl.vocab) never meets the 2k-argument call.
+;; MEASURED on pair 220fc409133a1236 (perf --call-graph dwarf, stored-map2's `(reset! a {:a i :b i})`): the vector's build
+;; 12.2 % of the loop (k.vc 1.45 %, k.vp 10.72 %), its drop inside rt-kvmap-own 7.1 %.
+(defn w5-kvlit-k [node]                                   ;; k (1 … 3) for such a call, else 0
+  (if (= (ir-call-argc node) 1)
+    (if (= (uni-callee-name node) "vs.core/rt-kvmap-own")
+      (let [a (call-arg node 0)]
+        (if (= (ir-type-key a) 0x4e564543)                 ;; IRVector
+          (let [n (ir-vec-count a)]
+            (if (and (>= n 2) (<= n 6) (= (bit-and n 1) 0)
+                     (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item a i)) false (recur (inc i))) true)))
+              (quot n 2)
+              0))
+          0))
+      0)
+    0))
+(defn w5-kvlit-ufi [k] (cond (= k 1) (wu-fi-d2) (= k 2) (wu-fi-d4) :else (wu-fi-d6)))   ;; the uni frame's u.d<2k>
+;; the 2k items, each as a slab offset, then the callee's name leaf noff and u.d<2k> (fi)
+(defn w5-emit-kvlit [mb node env noff fi k]
+  (let [a (call-arg node 0) n (* 2 k)]
+    (loop [i 0]
+      (when (< i n)
+        (w6-emit-host-operand mb (vec-item a i) env)
+        (recur (inc i))))
+    (w5-emit-dcall mb noff fi)
+    (w6-mt-host)))
 (defn -w5-objasg-off [node]                                   ;; "<callee ns>/object-assign" interned; -1 = not
   (let [nm0  (uni-callee-name node)
         tail (w7i-tail-after-slash nm0)]
@@ -15087,6 +15129,9 @@
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ (wcall-fi mb) argc))         ;; u.W<argc>: base+argc
           (w6-mt-host))
         (emit-gap))                                  ;; >3 args / no u.W import → gap
+      ;; THE ARGUMENT LITERAL: a short map literal's 2k items as the arguments of vs.core/rt-kvmap-own/<2k> (u.d<2k>)
+      (> (w5-kvlit-k node) 0)
+      (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node)) (w5-kvlit-k node))
       ;; `str` splits into runs only past the direct imports (u.d3–u.d6 always, u.d7/u.d8 when the frame has them); a
       ;; 3–8-operand call is ONE call by name below, as the wext frame emits it (str/3 … str/8: each operand
       ;; rendered once, the pieces joined raw). A wider one is runs of at most 6 operands, each one `str/m` call,

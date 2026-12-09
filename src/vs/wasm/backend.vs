@@ -4319,6 +4319,11 @@
                       (cu/form-concat (cu/dsl-list1 (cu/pair-form (d-emit-as cx (jw/call-fn-node node) env host-type)))
                             (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))))) host-type)
             (gap! "w5-emit-uni-call#0: a fn-value call past 3 args or without u.W (the current frame gaps)"))
+        ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
+        (> (jw/w5-kvlit-k node) 0)
+          (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]
+            (cu/pair (dcall-form cx (cu/form-range (* 2 k) (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
+                         noff (jw/w5-kvlit-ufi k)) host-type))
         (and (= name "str") (> argc 6) (or (> argc 8) (< (jw/w5-wide-fi-d env) 0)))
           (d-emit-str-runs cx node env noff argc 6)
         (jw/w5-wide-jsobj? node argc)

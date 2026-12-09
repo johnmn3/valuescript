@@ -95430,6 +95430,106 @@
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
          c))
      ;; ── THE NTH DOOR AT THE CALL ── end
+     ;; ── THE ARGUMENT LITERAL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; A map literal of one to three pairs whose items are no temporaries reaches here as ARGUMENTS, not as a vector:
+     ;; the emitter (jit_wasm.vs w5-kvlit-k, both emitters) calls `vs.core/rt-kvmap-own` with the 2k items k0 v0 k1 v1 …,
+     ;; which THE LINK resolves to the arity row `vs.core/rt-kvmap-own/<2k>` below (boot.vs step (0): the bare row takes
+     ;; one param, so the arity row answers). The literal is the one rk_kvmapown builds — the same key mints, fingerprints,
+     ;; one-shot hm_build_entries, ORDER replay and chain fallback, in the same order — without the vector: its k.vc, its
+     ;; 2k in-place pushes ($vjl) and its retire_drop_nodes are gone. MEASURED on pair 220fc409133a1236 (perf call graph,
+     ;; stored-map2 `(reset! a {:a i :b i})`, /dev/shm/p-prof/Gsm.data): the vector's build was 12.2 % of the loop (k.vc
+     ;; 1.45 %, k.vp 10.72 %) and its drop 7.1 % inside rt-kvmap-own.
+     ;; ONE side block t of 16k bytes: @0 the k pairs (8 B: the key's mint at +0, the value at +4), @8k the k fingerprints,
+     ;; @12k the k keys as given (the chain re-mints from them). Every word is written before it is read: the values and the
+     ;; given keys first, a mint and a fingerprint at step j (the dup scan reads fps[i] for i < j), never zeroed (rule 12).
+     (wasm/defn- rk_kvlit [t k]
+       (wasm/let [j 0 i 0 x 0 f 0 dup 0 fps 0 raws 0 root 0 m 0 n0 0]
+         (wasm/set! fps (wasm/+ t (wasm/shl k 3)))
+         (wasm/set! raws (wasm/+ t (wasm/* k 12)))
+         ;; mint the k keys in Clojure's order (the arguments were evaluated k0 v0 k1 v1 …) and their fingerprints; a
+         ;; fingerprint met twice ends the one-shot (rk_kvmapown's loop, the key read from the arguments)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j k))
+             (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
+             (wasm/when (wasm/< x 0) (oom_map))
+             (wasm/i32-store (wasm/+ t (wasm/shl j 3)) x)
+             (wasm/set! f (kfp x))
+             (wasm/set! i 0)
+             (wasm/block d2
+               (wasm/loop l2
+                 (wasm/br-if d2 (wasm/>= i j))
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ fps (wasm/shl i 2))) f) (wasm/set! dup 1))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l2)))
+             (wasm/i32-store (wasm/+ fps (wasm/shl j 2)) f)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br-if d dup)
+             (wasm/br l)))
+         (wasm/when (wasm/zero? dup)
+           (wasm/set! root (pg_hm_build t k))
+           (wasm/when (wasm/< root 0) (oom_map))   ;; the slab's sentinel is no map (pscr_promote_core's K3 rule)
+           (aord_on root k)                         ;; k <= 3: ordered, as aord_w leaves a map of fewer than 8
+           (wasm/set! i 0)
+           (wasm/block d3
+             (wasm/loop l3
+               (wasm/br-if d3 (wasm/>= i k))
+               (aord_put root i (wasm/i32-load (wasm/+ fps (wasm/shl i 2))))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l3))))
+         ;; the mints are dead either way (the build copied their spans; the chain mints its own): j of them were made
+         (wasm/set! i 0)
+         (wasm/block d4
+           (wasm/loop l4
+             (wasm/br-if d4 (wasm/>= i j))
+             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ t (wasm/shl i 3)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l4)))
+         ;; a key given twice, or two fingerprints alike: the chain, as rk_kvmap_chain builds it from the vector — k
+         ;; persistent assocs from {}, each key minted and its mint freed, each superseded intermediate root freed
+         (wasm/when dup
+           (wasm/set! m (khm0))
+           (wasm/set! i 0)
+           (wasm/block d5
+             (wasm/loop l5
+               (wasm/br-if d5 (wasm/>= i k))
+               (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl i 2)))))
+               (wasm/when (wasm/< x 0) (oom_map))
+               (wasm/set! n0 (pg_hm_assoc_off m x (wasm/i32-load (wasm/+ t (wasm/shl i 3)) :offset 4)))
+               (wasm/when (wasm/< n0 0) (oom_map))
+               (wasm/set! n0 (aord_w m x n0 8))
+               (wasm/drop (kernel/free_block_off x))
+               (wasm/when (wasm/> (kernel/cnt n0) (kernel/cnt m))
+                 (wasm/drop (kernel/retire_tree_diff_free m n0)))
+               (wasm/set! m n0)
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l5)))
+           (wasm/set! root m))
+         (free_sized t (wasm/shl k 4))
+         root))
+     ;; the side block with pair j's key given at @12k + 4j and its value at @8j + 4
+     (wasm/defn- rk_kvlit_put {:return :none} [t k j key val]
+       (wasm/i32-store (wasm/+ (wasm/+ t (wasm/* k 12)) (wasm/shl j 2)) key)
+       (wasm/i32-store (wasm/+ t (wasm/shl j 3)) val :offset 4))
+     (wasm/defn rk_kvlit1 {:export "prog:vs.core/rt-kvmap-own/2"} [k0 v0]
+       (wasm/let [t 0]
+         (wasm/set! t (alloc_sized 16))
+         (rk_kvlit_put t 1 0 k0 v0)
+         (rk_kvlit t 1)))
+     (wasm/defn rk_kvlit2 {:export "prog:vs.core/rt-kvmap-own/4"} [k0 v0 k1 v1]
+       (wasm/let [t 0]
+         (wasm/set! t (alloc_sized 32))
+         (rk_kvlit_put t 2 0 k0 v0)
+         (rk_kvlit_put t 2 1 k1 v1)
+         (rk_kvlit t 2)))
+     (wasm/defn rk_kvlit3 {:export "prog:vs.core/rt-kvmap-own/6"} [k0 v0 k1 v1 k2 v2]
+       (wasm/let [t 0]
+         (wasm/set! t (alloc_sized 48))
+         (rk_kvlit_put t 3 0 k0 v0)
+         (rk_kvlit_put t 3 1 k1 v1)
+         (rk_kvlit_put t 3 2 k2 v2)
+         (rk_kvlit t 3)))
+     ;; ── THE ARGUMENT LITERAL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
