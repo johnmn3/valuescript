@@ -16,16 +16,16 @@
  * and .o is Mach-O arm64. GAPS: not yet run on a Mac; inspect not packed.
  * johnmn3/valuescript r8-artifacts/engine-native 9cda0e87d34. No .zst: the .gz is three parts, its joined digest re-read
  * from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "9cda0e87d34e92af97b593e73adc3757691ab8c2"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/9cda0e87d34e92af97b593e73adc3757691ab8c2"
+#define ENGINE_PREBUILT_PIN_COMMIT "db0e28bb926c2ef0e32170deb332de55c3be04a9"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/db0e28bb926c2ef0e32170deb332de55c3be04a9"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "4a3c6ac2f22f6abe3274bdd7de0f49bcc17c71d86e66ee0bd8461820e2b12bc9"
-#define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "75a16e422f57c85af7f92f3c00f84fab24651645b735ad72fe98dbfbf03ac296" /* raw tar 770,365,440 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "bf6cdbaedc46f784"
+#define ENGINE_PREBUILT_GZ_SHA256 "f27902ebea868ec3c3cd0aa6b6e0b9811693d37167dc849d0cea23e1e929ee0f"
+#define ENGINE_PREBUILT_GZ_PARTS "2"
+#define ENGINE_PREBUILT_SHA256 "e840404dcbf23300cbfe543c760ed219aa626f292c37e612671ba07d820d13ab" /* raw tar 711,567,360 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "975b59e3c3d7860c"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -67,16 +67,16 @@
  * and REPL 35 ms; fib 25 by -e tiers up from the pack's objects and runs native at 25 ms. GAPS: inspect not packed.
  * johnmn3/valuescript r8-artifacts/engine-native e0cc8547972. No .zst: the .gz is three parts, its joined digest re-read
  * from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "e0cc8547972d332e842debec6afd46e5be7e68bc"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/e0cc8547972d332e842debec6afd46e5be7e68bc"
+#define ENGINE_PREBUILT_PIN_COMMIT "4941d8d9fd7ed14f962e0ec28e17ef818b71de02"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/4941d8d9fd7ed14f962e0ec28e17ef818b71de02"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "f55ed35f926ae3a6b1ba4563e15ea388154f8bed1e8bd97ad1c22a0fc0d46029"
+#define ENGINE_PREBUILT_GZ_SHA256 "afd83746d6406b6384d0ca4f747b8e7deeadbea72bbf63ca2272e3117d821ad2"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "9002282b388aadcce38617b3fc3d6d9d671adeaa76149ca73fcdc35817ae0a98" /* raw tar 892,436,480 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "bf6cdbaedc46f784"
+#define ENGINE_PREBUILT_SHA256 "b424c53e971e173935f776ac9e5810c6123bbbb61954fe5727173515ebbbadc0" /* raw tar 783,206,400 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "975b59e3c3d7860c"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
