@@ -502,11 +502,19 @@
      ;; STATUS-column entry's address. A bitmap class: every column is 4 B wide and STATUS is column 0, so the
      ;; field sits at d + N * 4 * col. Class 15: the columns are alloc.vs's (STATUS 4, GEOM 8, COUNT 4, FLAGS 4,
      ;; BIRTH 8, EPOCH 4); the entry index comes back out of d (the STATUS entry is at table base + idx * 4) ──
+     ;; P, 2026-12-09: tl_page_of_desc written out (the same mask and the same PHV2_PAGE_SIZE load) — every tl_word,
+     ;; tl_set_flag, tl_take_flag and tl_count_word paid it as a third call (tl_log_note's tl_set_flag on every allocation:
+     ;; 2.74 % of stored-map2's loop on pair 220fc409133a1236, /dev/shm/p-prof/Gsm.data)
      (wasm/defn- tl_col [d col]
-       (wasm/let [page :- :i32 (tl_page_of_desc d)
+       (wasm/let [page :- :i32 0
                n :- :i32 0
                base :- :i32 0
                idx :- :i32 0]
+         (wasm/set! page (wasm/+ (wasm/global-get HEADER_SIZE)
+                                 (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/set! n (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+         (wasm/when (wasm/bit-or (wasm/= n 65536) (wasm/bit-or (wasm/= n 262144) (wasm/= n 1048576)))
+           (wasm/set! page (wasm/+ page (wasm/bit-and (wasm/- d page) (wasm/- 0 n)))))
          (wasm/set! n (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
          (wasm/if (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_CLASS_IDX)) :memory data)
                           (wasm/global-get OVERFLOW_CLASS))
@@ -571,8 +579,20 @@
          (wasm/return -1))
        (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
 
+     ;; P, 2026-12-09: tl_page_of_desc and tl_dn_pg written out (the same loads) — two calls per descriptor the scope
+     ;; close's log walk reads (tally_log_close: 0.84 % of stored-map2's loop on pair 220fc409133a1236)
      (wasm/defn- tl_dn [d]
-       (tl_dn_pg (tl_page_of_desc d)))
+       (wasm/let [page :- :i32 0
+               s :- :i32 0]
+         (wasm/set! page (wasm/+ (wasm/global-get HEADER_SIZE)
+                                 (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/set! s (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+         (wasm/when (wasm/bit-or (wasm/= s 65536) (wasm/bit-or (wasm/= s 262144) (wasm/= s 1048576)))
+           (wasm/set! page (wasm/+ page (wasm/bit-and (wasm/- d page) (wasm/- 0 s)))))
+         (wasm/when (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                            (wasm/global-get OVERFLOW_CLASS))
+           (wasm/return -1))
+         (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data)))
 
      (wasm/defn- tl_col_n [d n col]
        (wasm/if (wasm/< n 0)
@@ -2479,15 +2499,31 @@
                tn :- :i32 0
                t :- :i32 0
                v :- :i32 0
-               c15 :- :i32 0]
+               c15 :- :i32 0
+               ps :- :i32 0]
          (wasm/when (wasm/zero? d) (wasm/return))
-         (wasm/set! pg (tl_page_of_desc d))
+         ;; tl_page_of_desc, inline (P, 2026-12-09): the region, a mask, then the sub-page its PHV2_PAGE_SIZE word names
+         (wasm/set! pg (wasm/+ (wasm/global-get HEADER_SIZE)
+                               (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/set! ps (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+         (wasm/when (wasm/bit-or (wasm/= ps 65536) (wasm/bit-or (wasm/= ps 262144) (wasm/= ps 1048576)))
+           (wasm/set! pg (wasm/+ pg (wasm/bit-and (wasm/- d pg) (wasm/- 0 ps)))))
          (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
          ;; the fast exit first (D6-44 (1)): an untouched block pays its two loads and nothing more — c15 is
          ;; derived only for a block the tally actually holds, and a row-carrying class-15 block never reaches
-         ;; the exit (its SIDE flag is inside TALLY_F_ALL)
-         (wasm/when (wasm/zero? (wasm/bit-and (tl_word_pg d pg tn) (wasm/global-get TALLY_F_ALL)))
-           (wasm/when (wasm/zero? (tl_count_word_pg d pg tn)) (wasm/return)))
+         ;; the exit (its SIDE flag is inside TALLY_F_ALL). A bitmap class's two words are read inline (P, 2026-12-09:
+         ;; tl_col_pg's bitmap arm, d + n * 4 * col — the same two atomic loads in the same order, without tl_word_pg,
+         ;; tl_count_word_pg and their two tl_col_pg calls; MEASURED before on pair 220fc409133a1236, stored-map2,
+         ;; /dev/shm/p-prof/Gsm.data: tl_forget's own samples and its accessors were 4.7 % of the loop beside its
+         ;; tl_desc). Class 15 keeps the accessors
+         (wasm/if (wasm/not= (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                             (wasm/global-get OVERFLOW_CLASS))
+           (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-load :i32 (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_FLAGS))))
+                                                (wasm/global-get TALLY_F_ALL)))
+             (wasm/when (wasm/zero? (wasm/atomic-load :i32 (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_COUNT)))))
+               (wasm/return)))
+           (wasm/when (wasm/zero? (wasm/bit-and (tl_word_pg d pg tn) (wasm/global-get TALLY_F_ALL)))
+             (wasm/when (wasm/zero? (tl_count_word_pg d pg tn)) (wasm/return))))
          (wasm/set! c15 (wasm/= (read_class_idx (page_of off)) (wasm/global-get OVERFLOW_CLASS)))
          (wasm/drop (wasm/atomic-rmw-xchg :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)) 0))
          (wasm/set! t (wasm/atomic-rmw-and :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS))
