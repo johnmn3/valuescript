@@ -1,3 +1,25 @@
+STATUS — C — 2026-12-09 11:05 AM ET
+John's order (11:xx AM ET, verbatim): "Get incremental jar deltas working again." · "Continue to complete my instructions until they're complete."
+And: no dot release without his authorization (no refreeze; deltas on base 0.9.5 only).
+Measured this session (c-land-f 2566f5e160d, this box):
+  - Deltas 0.9.5.1-0.9.5.5 were cut and pushed (4e3db001e09, 12-07). No launcher ever loaded them: `git log -S` over vs.c, run.vs,
+    bin/vs finds no vs-boot / release-layout wiring. Users run the pair inside the engine pack, so every change since 12-07 shipped
+    as a landing + both packs (9 pin.h moves on main).
+  - The landing over 2566f5e160d stopped at RECORDS-CHECK stale 410: the shipped pair fcd4192b (K-1's) emits encode.vs/analyzer.vs
+    forms differently than the records' builder of record 4e1d888 (od-byte-state: same span and deps, different output).
+    Fix per procedure §1 step 5 ("a landing whose pair changes how code is emitted re-mints"): universe re-mint (781 s, stale 0 over
+    its 7,614), then the eve family (eve-mint, running from 11:03 AM ET; 6,801 s measured 11-27). Stale records banked on
+    disp-1207/c-land14-wip de4afacb193 (not for merge).
+  - Blocker 4 fix 3 (leaf relocation) is NOT needed for the release path: records/ modules already import l.<bytes> leaves
+    (records/vs.analyzer/lu-mentions%3f/fn.wasm: 5 `l.` globals) — B's 12-07 correction stands.
+The work (image-runner REPORT §11 units; done: 1 = B1 fddf32f183c, 10, 11), all before the one landing:
+  D1 the launch paths (vs run, -e, REPL) load the hydrated delta records over the pair through vs-boot's manifest rows (B3's proof
+     first: one harvested record, manifest of it alone, dev image, new body answers).
+  D2 native code per delta per host: the delta's record modules built by vs-aot's key law (linux) and cross-packed (darwin), published
+     beside the delta jar on r8-artifacts/records-image; hydrate drops them into the prebuilt store (no compile on a user's machine).
+  D3 the pack key follows the engine and the pair, not the whole tree (PLAN step 5), so a records-only delta needs no pack.
+  D4 this round ships through it: engine C changed (7 files) -> one engine pack per host; library records -> deltas on 0.9.5.
+
 STATUS — C — 2026-12-07 15:43 ET
 Base: origin/main 8062c6b678 (key dcc1e17d29594d57, VERIFIED check-pin.sh --key). Host: my own cloud container (4 cores, 57 GB free),
   not the box and not John's Mac. INTEGRATOR.md does not exist yet (no W0 note).
