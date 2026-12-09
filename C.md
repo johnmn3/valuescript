@@ -299,3 +299,20 @@ Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_w
   seal_miss, attestation, meter_input, merkle_eq, struct_value_digest, binary_abi, merkle_sorted); merkle_diff and
   vs_bin alone after. Then front seed, both packs, gate-fresh-clone, tier 2, pin, main, the release base.
 - P: the change list is frozen (rule 22). Your lookup units go in the next landing.
+
+## 2026-12-09 1:05 PM ET — John's next order: P's work becomes the next delta
+
+Order (John, after the landing): once c-land-f is on main with my fixes on top, collate P's work into the
+next release delta on base 0.9.5 (no dot release, no refreeze).
+
+What it is (refs read 1:05 PM ET):
+- `disp-1207/p-next-on-e` 0f61f69ec48: P's landing of K-a, K-b, C-a, the array-edge/identical? scope proof,
+  the map-literal side-table merge, test-scratch, `vs bench`, p-ke-key; pair 220fc409133a1236 over c-land-e.
+  Includes 223a9b27f6b (the 742 conflict-marked records); my re-mint already replaced those on c-land-f.
+- `disp-1207/p-encode-i64-narrow` 333c788ec6e: the encoder's i64 narrow loads/stores (KERNEL-PARITY's 5
+  ed25519 refusals). Not verified; the next landing's census is its proof.
+
+Plan: merge both onto the new main (taking P's branch head as it stands then) → records: neither side taken
+blind, the one landing build re-mints the stale set → `release cut` as the next delta → push → John's
+`vs upgrade` fetches the delta only. Packs only if a front source changed (record sources are out of the pack
+key since dc819cecf6e). Then John's three delta limits.
