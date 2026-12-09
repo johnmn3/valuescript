@@ -2032,11 +2032,31 @@
              (wasm/set! d (tl_desc (wasm/bit-and x (wasm/global-get TALLY_LOW31))))
              (wasm/set! keep 0)
              (wasm/when (wasm/not= d 0)
-               (wasm/set! pg (tl_page_of_desc d))
+               ;; P, 2026-12-09: the page and the entry's three field addresses written out, once per entry —
+               ;; tl_page_of_desc's mask and PHV2_PAGE_SIZE load, then tl_col_pg's class test made once where tl_word_pg,
+               ;; tl_count_word_pg and the epoch's tl_col_pg each made it (a bitmap class: d + n * 4 * col; class 15 keeps
+               ;; tl_col_pg). The same atomics on the same words in the same order. MEASURED before on pair
+               ;; 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): tl_page_of_desc and tl_col_pg under
+               ;; tl_flush_round, 60 of 3,583 samples
+               (wasm/set! pg (wasm/+ (wasm/global-get HEADER_SIZE)
+                                     (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+               (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+               (wasm/when (wasm/bit-or (wasm/= tn 65536) (wasm/bit-or (wasm/= tn 262144) (wasm/= tn 1048576)))
+                 (wasm/set! pg (wasm/+ pg (wasm/bit-and (wasm/- d pg) (wasm/- 0 tn)))))
                (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
-               (wasm/set! t (tl_word_pg d pg tn))
+               (wasm/if (wasm/= (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                                (wasm/global-get OVERFLOW_CLASS))
+                 (wasm/do
+                   (wasm/set! fa (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS)))
+                   (wasm/set! ca (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)))
+                   (wasm/set! ea (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH))))
+                 (wasm/do
+                   (wasm/set! fa (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_FLAGS))))
+                   (wasm/set! ca (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_COUNT))))
+                   (wasm/set! ea (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_EPOCH))))))
+               (wasm/set! t (wasm/atomic-load :i32 fa))
                (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))
-                 (wasm/set! c (tl_count_word_pg d pg tn))
+                 (wasm/set! c (wasm/atomic-load :i32 ca))
                  (wasm/when (wasm/not= c (wasm/global-get TALLY_CDEAD))
                    (wasm/if (wasm/bit-or (wasm/not= c 0) (wasm/not= (wasm/bit-and t (wasm/global-get TALLY_F_TAKEN)) 0))
                      (wasm/do (wasm/when (wasm/zero? todo) (wasm/set! todo (tl_wchunk 0)))   ;; T3: the todo, at its first push
@@ -2044,7 +2064,7 @@
                      ;; THE PARK EPOCH (K3d): a count-0, not-TAKEN entry whose block carries another park's stamp is a stale
                      ;; entry of a block freed while queued and handed out again — dropped here, the block untouched (its live
                      ;; park, if any, is its own entry's business)
-                     (wasm/when (wasm/zero? (wasm/not= (wasm/atomic-load :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH))) ep))
+                     (wasm/when (wasm/zero? (wasm/not= (wasm/atomic-load :i32 ea) ep))
                        (wasm/if (wasm/>= (wasm/- ms ep) 2)
                          (wasm/do (wasm/when (wasm/zero? todo) (wasm/set! todo (tl_wchunk 0)))   ;; T3: the todo, at its first push
                                   (wasm/set! todo (tl_push todo x)))
@@ -2077,14 +2097,27 @@
              (wasm/set! ok 0)
              (wasm/when (wasm/not= d 0)
                (wasm/block got
-               (wasm/set! pg (tl_page_of_desc d))
+               ;; P, 2026-12-09: the page written out (tl_page_of_desc's mask and load), as in the partition above
+               (wasm/set! pg (wasm/+ (wasm/global-get HEADER_SIZE)
+                                     (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+               (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+               (wasm/when (wasm/bit-or (wasm/= tn 65536) (wasm/bit-or (wasm/= tn 262144) (wasm/= tn 1048576)))
+                 (wasm/set! pg (wasm/+ pg (wasm/bit-and (wasm/- d pg) (wasm/- 0 tn)))))
                (wasm/set! tn (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
                ;; the entry's three descriptor words, located ONCE (each tl_col_pg reads the page's class word; the claim
                ;; below touches the flags word three times and the count word up to three: MEASURED, the first claim of
-               ;; this lane re-located every access and the land's speed gate read 1.05-1.06 three times)
-               (wasm/set! fa (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS)))
-               (wasm/set! ca (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)))
-               (wasm/set! ea (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH)))
+               ;; this lane re-located every access and the land's speed gate read 1.05-1.06 three times). P, 2026-12-09:
+               ;; the class test made once, a bitmap class's three addresses d + n * 4 * col written out (tl_col_pg's arm)
+               (wasm/if (wasm/= (wasm/i32-load (wasm/+ pg (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                                (wasm/global-get OVERFLOW_CLASS))
+                 (wasm/do
+                   (wasm/set! fa (tl_col_pg d pg tn (wasm/global-get TL_COL_FLAGS)))
+                   (wasm/set! ca (tl_col_pg d pg tn (wasm/global-get TL_COL_COUNT)))
+                   (wasm/set! ea (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH))))
+                 (wasm/do
+                   (wasm/set! fa (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_FLAGS))))
+                   (wasm/set! ca (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_COUNT))))
+                   (wasm/set! ea (wasm/+ d (wasm/* (wasm/* tn 4) (wasm/global-get TL_COL_EPOCH))))))
                  (wasm/loop again
                    (wasm/set! t (wasm/atomic-load :i32 fa))
                    (wasm/br-if got (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))))
@@ -2539,9 +2572,25 @@
            (wasm/set! n 0))
          (wasm/i32-store (wasm/+ (wasm/+ lg 16) (wasm/shl n 2)) r :memory data)
          (wasm/i32-store (wasm/+ lg 4) (wasm/+ n 1) :memory data)
-         ;; the block's LOGGED flag, on its own descriptor
+         ;; the block's LOGGED flag, on its own descriptor. P, 2026-12-09: tl_set_flag's tl_col written out for a bitmap
+         ;; class (the page by tl_page_of_desc's mask and load into lg, its TOTAL_BLOCKS into n, the FLAGS field at
+         ;; d + n * 4 * col: the same atomic OR on the same word); class 15 keeps tl_set_flag. MEASURED before on pair
+         ;; 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): tl_set_flag and its tl_col under tl_log_note, 78 of
+         ;; 3,583 samples
          (wasm/let [d :- :i32 (tl_desc r)]
-           (wasm/when (wasm/not= d 0) (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_LOGGED)))))))
+           (wasm/when (wasm/zero? d) (wasm/return))
+           (wasm/set! lg (wasm/+ (wasm/global-get HEADER_SIZE)
+                                 (wasm/bit-and (wasm/- d (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+           (wasm/set! n (wasm/i32-load (wasm/+ lg (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+           (wasm/when (wasm/bit-or (wasm/= n 65536) (wasm/bit-or (wasm/= n 262144) (wasm/= n 1048576)))
+             (wasm/set! lg (wasm/+ lg (wasm/bit-and (wasm/- d lg) (wasm/- 0 n)))))
+           (wasm/if (wasm/= (wasm/i32-load (wasm/+ lg (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                            (wasm/global-get OVERFLOW_CLASS))
+             (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_LOGGED)))
+             (wasm/drop (wasm/atomic-rmw-or :i32
+                          (wasm/+ d (wasm/* (wasm/* (wasm/i32-load (wasm/+ lg (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data) 4)
+                                            (wasm/global-get TL_COL_FLAGS)))
+                          (wasm/global-get TALLY_F_LOGGED)))))))
 
      ;; L24 d1 (2026-10-27): a module-buffer record or chunk table (tl_wbk 1 / 2) the LOST close frees HOLDS the blocks its
      ;; slots name (program_runtime.vs wb_put — the store rule at construction: the chunks, the reps, the field boxes), so
