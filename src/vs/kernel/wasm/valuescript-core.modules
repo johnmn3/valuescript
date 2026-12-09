@@ -862,7 +862,6 @@ drop	lib	13839	vs.core/prog--deref--3
 drop	lib	13840	vs.core/prog--swap-vals!--2
 drop	lib	13841	vs.core/prog--swap-vals!--3
 drop	lib	13842	vs.core/prog--swap-vals!--4
-drop	lib	13843	vs.core/prog--swap-vals!--&
 drop	lib	13846	vs.core/prog--reset-vals!--2
 drop	lib	13847	vs.core/prog--reset-vals!--2
 drop	lib	13848	vs.core/prog--atom?--1
@@ -3469,7 +3468,6 @@ leaf	lib	prog--stream?--1
 leaf	lib	prog--struct-map--&
 leaf	lib	prog--subseq--3
 leaf	lib	prog--subseq--5
-leaf	lib	prog--swap-vals!--&
 leaf	lib	prog--swap-vals!--2
 leaf	lib	prog--swap-vals!--3
 leaf	lib	prog--swap-vals!--4
@@ -4900,7 +4898,6 @@ leaf	lib	vs.core/prog--stream?--1
 leaf	lib	vs.core/prog--struct-map--&
 leaf	lib	vs.core/prog--subseq--3
 leaf	lib	vs.core/prog--subseq--5
-leaf	lib	vs.core/prog--swap-vals!--&
 leaf	lib	vs.core/prog--swap-vals!--2
 leaf	lib	vs.core/prog--swap-vals!--3
 leaf	lib	vs.core/prog--swap-vals!--4
