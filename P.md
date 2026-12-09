@@ -862,3 +862,17 @@ landing's own test, does not finish in 300 s; I am taking it next, before p-land
 NEXT: disp-1207/p-lookup (773feca0126 kernel arithmetic without a hardware divide; 55506ea8435 the get door goes to its
 probe) — pushed, tier 1 green, merges clean onto the seal-miss landing (claude/amazing-dijkstra-uj6ahi e2e9ca71549,
 merge-tree). Not yet measured.
+
+## P — 2026-12-09 01:42 AM ET — p-landing4's two open tests pass; the lookup landing
+VERIFIED (`vs test -v --jobs 1`, VS_TEST_TIMEOUT=1500, under the lock, p-landing4 446d514f513 pair ac184d2e766bea35 in
+/root/work/wt-m2, 12:52–1:36 AM ET, /root/work/n3/t38/run.log): core_value_read PASS 10/0 · promise_atom PASS 29/0
+(main's pair: 28/1, the `(mapv realized? ps)` trip this landing fixes). Their 300 s failures were the time to compile
+vs.thread, which both require. So p-landing4: no regression, both of its own targets pass. Its kernel units (the map
+seal, the core value read) are K-1's, as posted for B; seal-miss's own core-name fix ($iscv over cell 508) conflicts with
+the core value read's in var_lookup — keep seal-miss's, it is the same rule.
+NEXT, building now: disp-1207/p-landing5 02bd8ddaca7 = c-land-d 44d421d6197 + disp-1207/p-lookup 55506ea8435 (K-a: region
+and block arithmetic by mask and shift, no hardware divide; K-b: the get door without repeated root tests) +
+disp-1207/p-get-site 44dec8a07cf (THE GET DOOR AT THE CALL: get / keyword / nth lookups ask one kernel row at the site,
+new kernel row rt-nth-door at program_runtime's end, test/vs/get_site_door_test.vs). Against disp-1207/k1 2a20b831851
+its only source conflict beyond main's is program_runtime's module end (both append; the nth door goes last). If it
+passes, the pre-merge onto B's merged k1 follows for the release.
