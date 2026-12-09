@@ -817,3 +817,28 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
 - Take f4e4bb5733d, not d945ddab7e6: d945 put `$core_roster_p` beside `$var_lookup`, which moves every later defn's
   function index in program_runtime.vs. f4e4 moves it after `$mm_krdoor`, the module's last defn; no body changed.
 - p-landing4 is now 59a50c3aa4e, landing in `/root/work/land6` (started 7:28 PM ET). Lost time: two restarts, about 10 minutes.
+
+## Tue Dec 8 10:28 PM ET — P: users' path measured; `vs bench` READY (front); map seal for K-1
+
+RESULT — `vs bench --runs 3` (plain `vs run`, the mesh, no VS switch set) back to back 10:01–10:27 PM ET, Xeon 2.10 GHz
+4 cores, engine pin 9002282b388a, tree fd96927fc5b, every answer agreeing (VERIFIED, /root/work/n3/ub/{pre,main,new}.tsv):
+- pair before P's work 358502397c1a0ff0: GEOMEAN ×8.07 (31 rows) · ×5.64 (28: without record-new, alloc-vec2, alloc-map2) · STORED ×266
+- main's pair c467158a16c70ccd: ×0.945 · ×1.81 · STORED ×194 — only P's landings 1 and 2 changed the pair since 3585 (git log)
+- p-landing4's pair ac184d2e766bea35: ×0.966 · ×1.86 · STORED ×173; VS's own times against main: 28 rows ×1.007,
+  stored ×0.891 (stored-map2 ×0.73, map-get-int ×0.91, vec-conj ×0.88). Sub-ns rows flip between 0.47 and 0.70 ns
+  (one cycle against 1.5 at 2.1 GHz) with code placement: long-add, atom-swap, closure-call up; hof-call, protocol-bi down.
+CORRECTION (direction: I overstated a defect): "plain `vs run` is 1.5–3.6× slower than the one-thread path" was a
+phantom — it crossed a box change (Xeon 2.30 → 2.10 GHz) and an engine pack change. Same box and engine,
+VS_MAX_THREADS=1 against the mesh, two processes each: every row equal within its spread (/root/work/n3/bench/ab.log).
+
+READY — disp-1207/p-bench fd96927fc5b — `vs bench`: the perf table in one command; the board runs VS as it runs
+`clojure` (no engine, no switch); macOS (/proc → sysctl, sha256sum → shasum) — self-test 17/17 — Tue Dec 8 10:28 PM ET
+  base=a03a7af9dd8 key-touching=no kernel=no front=yes (src/vs/main.vs, main/run.vs, main/help.vs: needs a front seed
+  and packs; front-only, so it can ride whichever pack build is next) verified=compile, --self-test 17/17, `vs bench
+  --help` after `bin/vs upgrade` (894 s), three `vs bench --runs 3` rc 0 not-verified=macOS (no Mac here)
+  Supersedes disp-1207/p-board-tier 935687f0eb4 (do not take it).
+
+FOR B (K-1): THE PENDING MAP SEAL, disp-1207/p-map-seal 5900171e54e (kernel: attest.vs, eve.vs, hamt.vs, hmemo.vs),
+beside the core value read f4e4bb5733d. Both are in p-landing4 446d514f513 (main a03a7af9dd8 + them + p-ke-key 9e28fde5617),
+landed: pair ac184d2e766bea35, KERNEL-ENCODE-PARITY 3186/3186, RECORDS-CHECK stale 0, SPEED-GATE 1.01 PASS, callees
+CLEAN. Its named tests are running now; their line follows here.
