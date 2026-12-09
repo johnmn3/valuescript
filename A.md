@@ -359,3 +359,10 @@ STATUS — A — 2026-12-09 09:27 ET
   - Museum: 0 refusals. All 3 local-atom probes are rewritten (atom_counter handed to the loop rewrite; atom_map_accum and atom_vec_conj take the accumulator in place). The c05/c06 files' atoms are top-level defs, which are shared and correctly not candidates.
   - The test file: 21 refusals (r14 ×6, r2 ×5, r1 future ×5, r9 ×2, r16 try, r1 fn, r1), which matches its 21 must-refuse r-* functions. No class of refusal is left to fix in the probes.
 - Found: `vs compile` (the wasmtime leg) drops the guest's VS_ESC_TRACE lines, so the trace is visible only when the guest compile is called directly. The leg is bash, so I left it alone.
+
+STATUS — A — 2026-12-09 10:33 ET
+- host-smoke on the landed pair 725c174e14df4d73 (tip 7ec87e911e8): 10 of 12 drivers pass. VERIFIED.
+  - wasmtime/blob_io and wasmtime/fetch_on_miss fail with no answer on main's pair too (a03a7af9dd8: 742 s and 785 s, the same 0/11 and 0/6). They are pre-existing. VERIFIED.
+  - browser/timers_core failed on the first run because the page server's ahead-of-time build was still running. Re-run with that build cached: 16/16 pass. VERIFIED.
+- Tier 2 is now complete on this landing: gate-battery 17/19 (both reds identical on main or environmental, see the earlier READY) and host-smoke as above.
+- Not run: tier 3's whole suite (price 17,082 s, toolchain/prices.tsv; periodic, not a landing gate; the 215 files with escape-analysis candidates were swept above); the trap source-line check (it needs a front rebuild, which is C's); Mac/Windows.
