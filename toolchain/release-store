@@ -20,7 +20,9 @@ man="$tree/release/RELEASE.edn"
 [ -f "$man" ] || { echo "release-store: no $man" >&2; exit 1; }
 # the release's jars, and the precompiled release tool toolchain/release.pin names (bin/vs runs it; never compiled on
 # a user's machine)
-shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}'
+# — not the :pair's sha (vs release pair): the pair is the tree's own src/vs/kernel/wasm/valuescript.wasm, in git, never a blob
+pair=$(grep -oE ':pair \{:sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}' || true)
+shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}' | grep -vx "${pair:-none}"
          [ -f "$tree/toolchain/release.pin" ] && awk '$1 == "wasm" { print $2 }' "$tree/toolchain/release.pin"; } | sort -u)
 # one cache per remote: a branch ref fetched from one remote must never answer for another (a push to a second remote
 # read the first's ref as "the branch already holds it" and published a tree without the jars)
