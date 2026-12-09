@@ -139,11 +139,15 @@
   "the environment one engine's VS processes run under. :env overrides the host's (vs.host proc-run), and a nil
    unsets, so the native side cannot inherit a VS_ENGINE=wasmtime from the shell that started the tool. `cache`
    (--cache) is the VS processes' XDG_CACHE_HOME — the measured tree's cache, apart from the one this tool's own host
-   was built in, so a baseline starts from a fresh cache."
+   was built in, so a baseline starts from a fresh cache. The native side runs under VS_RUN_ENGINE=native, the prime
+   and every timed process alike: no timed process can take the interpreter tier (src/vs/main/build.vs program-argv:
+   without it `vs run` asks `vs-aot --built` and, on a miss, runs the program in vs-interp, promoting a function only
+   for its NEXT call — a row's loop is one call, so it stays interpreted for the whole process, and its row reads as
+   any other). Before (7b6df7bfb4a) only the prime ran under it, and the timed processes relied on its build."
   [engine pair cache]
   (let [e (if (= engine "wasmtime")
             {"VS_ENGINE" "wasmtime" "VS_MAX_THREADS" "1" "VS_WORKERS" nil "VS_MESH_RUN_CACHE_SKIP" "1"}
-            {"VS_ENGINE" nil "VS_MAX_THREADS" "1" "VS_WORKERS" nil "VS_MESH_RUN_CACHE_SKIP" "1"})]
+            {"VS_ENGINE" nil "VS_MAX_THREADS" "1" "VS_WORKERS" nil "VS_MESH_RUN_CACHE_SKIP" "1" "VS_RUN_ENGINE" "native"})]
     (let [e (if pair (assoc e "VALUESCRIPT_PATH" pair) e)]
       (if cache (assoc e "XDG_CACHE_HOME" cache) e))))
 
@@ -208,13 +212,13 @@
           ;; THE PRIME (bench seat, 2026-12-02): one untimed process per engine first, so every timed process runs the
           ;; engine's steady state. On native, `vs run` takes the interpreter tier (src/vs/main/build.vs run-engine,
           ;; program-argv: vs-interp --promote, no on-stack replacement) until the program's native object is built;
-          ;; the prime runs with VS_RUN_ENGINE=native, which builds it before the run, so the timed processes run it
-          ;; native from their start. MEASURED (E1, main 82d7f54737, fresh cache, docs/perf-research/BENCH-VALIDITY.md):
+          ;; every native process runs with VS_RUN_ENGINE=native (engine-env), which builds it before the run, so no timed
+          ;; process runs interpreted. MEASURED (E1, main 82d7f54737, fresh cache, docs/perf-research/BENCH-VALIDITY.md):
           ;; long-add 29.9 ns in a cold first process, 0.37 ns in the next; protocol-mono 46,635 against 1,382.
           ;; On the leg the prime pays the program's compile; its rows are not read.
           primed (reduce (fn [acc e]
                            (let [r (sh [(str root "/bin/vs") "run" prog "1000"]
-                                       {:cwd root :env (if (= e "native") (assoc (engine-env e pair cache) "VS_RUN_ENGINE" "native") (engine-env e pair cache))})]
+                                       {:cwd root :env (engine-env e pair cache)})]
                              (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r) "ROW")))
                                (throw (ex-info (str "VS " e " prime: exited " (:exit r) ": " (tail (str (:out r) "\n" (:err r)))) {:exit 1})))
                              (err "scoreboard: VS " e " primed")
@@ -280,7 +284,7 @@
           (println (str "  VS " e ": ") (:id r) "·" (env-str (engine-env e pair cache)) (str/join " " vs-argv) "×" k
                    "· load" (:load r)
                    (if (some #{e} primed)
-                     (str "· primed by one untimed run at n 1000" (if (= e "native") " under VS_RUN_ENGINE=native" ""))
+                     (str "· primed by one untimed run at n 1000" (if (= e "native") ", every process under VS_RUN_ENGINE=native" ""))
                      ""))))
       (println "  JVM: " (str "(cd " jdir ", deps.edn {})") (str/join " " (jvm-argv njvm)) "×" k "· load" jload)
       (print-table main)
