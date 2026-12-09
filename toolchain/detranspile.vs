@@ -11,7 +11,9 @@
    * --trace <log>: the frames of a wasm backtrace in <log> (wasmtime's `<k>: 0x<module offset> - <function>` lines)
      read through the map, one a line: `<k>: <source>:<line>:<col> · <function>[ · in <macro>]`, or `<k>: - · <function>`
      for code the map does not cover (the core's own); <function> is the map's name for a program function, else
-     <names>' name for the frame's `<wasm function N>`, else what wasmtime printed. A log with no frame prints nothing.
+     <names>' name for the frame's `<wasm function N>`, else what wasmtime printed. A frame at a program
+     function's entry, before any of its code with a source (the native embedder names a frame by its function:
+     vs-embed-native-mesh.c), reads the function's first source position. A log with no frame prints nothing.
    Refused (exit 1, nothing written): a module with no embedded map, and (by default) a map that embeds no source text
    — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
@@ -88,6 +90,21 @@
         (let [e (loop [e p] (if (and (< e n) (not= (.charCodeAt s e) 10)) (recur (inc e)) e))]
           (recur (inc e) (conj out (subs s p e))))))))
 
+(defn- entry-segment
+  "si, the segment covering off — or, when off lies in program function fi before any of its code that has a source
+   (its prologue: the native embedder's backtrace names a frame by its function's entry, vs-embed-native-mesh.c THE
+   TRAP'S FRAMES), the function's first segment with one, so the frame reads its function's first source position"
+  [mp fi off si]
+  (if (or (< fi 0) (< si 0) (>= (aget (:src mp) si) 0))
+    si
+    (let [st (:fstart mp)
+          end (if (< (inc fi) (alength st)) (aget st (inc fi)) -1)
+          gen (:gen mp) src (:src mp) n (:n mp)]
+      (loop [k (max 0 (sm/segment-at mp (aget st fi)))]
+        (cond (or (>= k n) (and (>= end 0) (>= (aget gen k) end))) si
+              (and (>= (aget gen k) (aget st fi)) (>= (aget src k) 0)) (if (> (aget gen k) off) k si)
+              :else (recur (inc k)))))))
+
 (defn- trace-text
   "every frame of the log's lines, read through the map (see the ns doc)"
   [mp log names]
@@ -100,7 +117,7 @@
                         fi (sm/func-at mp off)
                         ;; a program function holds off when off is before the next one's code; past the last one's
                         ;; end the map's last segment (its function's end, no source) holds it
-                        si (sm/segment-at mp off)
+                        si (entry-segment mp fi off (sm/segment-at mp off))
                         prog? (and (>= fi 0) (>= si 0) (>= (aget (:src mp) si) 0))
                         fname (cond prog? (aget (:fname mp) fi)
                                     :else (let [w (wasm-function-index text)

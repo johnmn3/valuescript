@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/quote-num-kind
+source src/vs/analyzer.vs
+span sha256:6fbf2204ba1ce740f2716d6ab48247094dbb2c1b1cc48a102ebf73c93a29e96e 182
+module fn fn.wasm sha256:5e5dea20786904968d9eabf0db38c3375c60b7c4f2d4699952b8c843fd406c76 702 kind=1
+leaf fn 0 "vs.analyzer/text-chars-ns?"
+leaf fn 1 "vs.analyzer/cljs-lowering?"
+leaf fn 2 "vs.core/rt-litkind"
+layout value
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb

@@ -2,9 +2,11 @@
 form-count
 form-nth
 nil?
+not
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
+vs.analyzer/esc-bound-local?
 vs.analyzer/esc-zh-loop
 vs.analyzer/make-list
 vs.analyzer/make-vector
@@ -14,6 +16,7 @@ vs.analyzer/reader-symbol
 vs.analyzer/ua-block
 vs.analyzer/ua-hn
 vs.analyzer/ua-loop-binds
+vs.analyzer/ua-mentions?
 vs.analyzer/ua-read
 vs.analyzer/ua-rebind
 vs.analyzer/ua-recur

@@ -1,14 +1,13 @@
-# scripts/mesh-fast — SOURCED, never run: THE COMPILER'S SWITCHES and THE MESH RUN CACHE's fast path, one copy for
-# bin/vs and vs-wasm-leg (race-nk, 2026-11-16). bin/vs sources it before any second bash starts; the leg sources it for
-# GUEST_SWITCHES and for `vs-wasm-leg --cli mesh` called directly.
+# scripts/mesh-fast — SOURCED, never run: THE COMPILER'S SWITCHES and _session_image_id, one copy for vs-wasm-leg (and the
+# checks that read GUEST_SWITCHES). It held THE MESH RUN CACHE's fast path too; that cache was deleted 2026-12-08.
 #
 # THE COMPILER'S SWITCHES (env words the guest reads: they change the emitted module) — one definition, read by
-# guest_env_args, compile_cache_key and THE MESH RUN CACHE
+# guest_env_args and compile_cache_key
 GUEST_SWITCHES=(VS_PAR VS_PAR_TRACE VS_ZH VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_BYTEROW VS_KSR VS_SBV VS_ESC_TRACE)
 # _session_image_id <vs root> <builder path> — THE IMAGE A SESSION COMPILE RUNS IN, named as macro_image (vs-wasm-leg) finds it:
 # VS_CLI_SESSION_IMAGE's path and sha16, else the landed <pair dir>/valuescript-dev.wasm by content, else the
 # builder's sha16 and the records tree's git id — the dev-image cache dir. A program that compiles in THE SESSION is compiled by that image's
-# analyzer, not by the builder: the compile cache key and THE MESH RUN CACHE carry this id for such a program. MEASURED
+# analyzer, not by the builder: the compile cache key carries this id for such a program. MEASURED
 # before (2026-11-21): `vs mesh` of the emitted cohost program on CP13 was served the module spike 5 had compiled in the
 # image linked from the pre-CP13 records (same builder bytes) — fold 11.5 s where CP13's analyzer folds it in 25-43 ms.
 _session_image_id() {
@@ -23,11 +22,3 @@ _session_image_id() {
     k="$(file_sha "$d")"; printf 'landed:%s' "${k:0:16}"; return 0; fi
   printf 'dev:%s-%s' "$k" "$r"
 }
-# _mesh_fast — RETIRED (John, 2026-11-30 8:24 AM ET): THE MESH RUN CACHE's fast path keyed an entry by tree and program
-# only, so a run naming another builder or session image was served the first one's module (docs/PERF-SCOREBOARD.md §8;
-# lanes/run-cache-key/ab-before.txt). bin/vs no longer calls it; its one other caller, scripts/vs-wasm-leg's
-# `--cli mesh` line, falls through to cli_mesh. THE KEY NAMES THE BUILDER now (John, 2026-11-30 8:48 AM ET): cli_mesh
-# writes and reads <cache>/vs/mesh-run/<tree>@@<program>@@b<builder sha16>[@@s<image sha16>], and bin/vs hands a run to
-# `vs-embed mesh --run-cache` (src/term/hosts/c/mesh.c), which computes the same name. GUEST_SWITCHES and _session_image_id
-# above stay: the leg's keys and mesh.c read them.
-_mesh_fast() { return 0; }

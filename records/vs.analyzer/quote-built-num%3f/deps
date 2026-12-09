@@ -1,0 +1,15 @@
++
+<
+=
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+not
+vs.analyzer/__vs-isNumberForm
+vs.analyzer/form-set?
+vs.analyzer/quote-num-kind
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -156,3 +156,48 @@
   (let [a (atom 0)]
     (dotimes [i 100] (swap! a + i))
     (is (= 4950 @a))))
+
+;; ── remediation, 2026-12-08 (the museum c16 gap analysis)
+;; G1 THE BOUND IN PLACE: a range / dotimes bound that is a local is compared where it stands; one read from a cell is
+;; snapshotted first — the loop writes the cell, the bound must not move
+(defn q-range-param [n] (let [a (atom 0)] (doseq [i (range n)] (swap! a + i)) @a))
+(defn q-range-local [n] (let [m (* 2 n) a (atom 0)] (doseq [i (range m)] (swap! a + i)) @a))
+(defn q-range-from [n] (let [s 2 a (atom 0)] (doseq [i (range s n)] (swap! a + i)) @a))
+(defn r-range-cell [n] (let [a (atom n)] (doseq [i (range @a)] (swap! a inc)) @a))
+(defn r-dotimes-cell [n] (let [a (atom n)] (dotimes [i @a] (swap! a inc)) @a))
+;; G2: a fused reduce's fallback `((deref (var reduce)) + @a)` reads the cell in place
+(defn q-reduce-read [n] (let [hits (atom [])] (dotimes [i n] (swap! hits conj i)) (reduce + @hits)))
+(defn r-reduce-captured [n] (let [hits (atom []) g (fn [] (count @hits))] (dotimes [i n] (swap! hits conj i)) [(g) (reduce + @hits)]))
+;; G3: a carried map cell updated through (fnil + 0) is a transient; a record or a map with metadata keeps its kind
+(defn q-map-update [n] (let [acc (atom {})] (doseq [i (range n)] (swap! acc update (mod i 7) (fnil + 0) i)) @acc))
+(defn r-map-update-captured [n] (let [acc (atom {}) g (fn [] (count @acc))] (doseq [i (range n)] (swap! acc update (mod i 7) (fnil + 0) i)) [(g) @acc]))
+(defn q-map-meta [n] (let [acc (atom (with-meta {} {:m 1}))] (dotimes [i n] (swap! acc assoc i i)) [(count @acc) (meta @acc)]))
+(defrecord EscP [x])
+(defn q-map-record [n] (let [acc (atom (->EscP 0))] (dotimes [i n] (swap! acc update :x + i)) [(record? @acc) (:x @acc)]))
+(defn q-p9-map-seed [m n] (loop [i 0 acc m] (if (< i n) (recur (inc i) (assoc acc i i)) [(count acc) (meta acc) (count m)])))
+
+(deftest the-remediation-answers-clojures
+  (is (= 4950 (q-range-param 100)))
+  (is (= 19900 (q-range-local 100)))
+  (is (= 4949 (q-range-from 100)))
+  (is (= 10 (r-range-cell 5)))
+  (is (= 10 (r-dotimes-cell 5)))
+  (is (= 4950 (q-reduce-read 100)))
+  (is (= [100 4950] (r-reduce-captured 100)))
+  (is (= {0 196 1 154 2 161 3 168 4 175 5 182 6 189} (q-map-update 50)))
+  (is (= [7 {0 196 1 154 2 161 3 168 4 175 5 182 6 189}] (r-map-update-captured 50)))
+  (is (= [10 {:m 1}] (q-map-meta 10)))
+  (is (= [true 45] (q-map-record 10)))
+  (is (= [10 {:k 1} 0] (q-p9-map-seed (with-meta {} {:k 1}) 10)))
+  (is (= [10 nil 1] (q-p9-map-seed {:a 1} 9))))
+
+;; the read-through and the in-place map build fewer blocks than their captured twins
+(deftest the-remediation-builds-in-place
+  (let [[r1 n1] (allocs #(q-reduce-read 10000))
+        [r2 n2] (allocs #(r-reduce-captured 10000))]
+    (is (= 49995000 r1)) (is (= [10000 49995000] r2))
+    (is (< n1 20000) (str "q-reduce-read 10000 allocs " n1)) (is (> n2 n1)))
+  (let [[r1 n1] (allocs #(q-map-update 10000))
+        [r2 n2] (allocs #(r-map-update-captured 10000))]
+    (is (= r1 (second r2)))
+    (is (< (* 2 n1) n2) (str "q-map-update 10000 allocs " n1 " captured " n2))))

@@ -435,22 +435,12 @@
 #   vs-wasm-leg --self-test               the assertions at the bottom; exit 0 when every one holds
 set -uo pipefail
 
-# THE COMPILER'S SWITCHES (GUEST_SWITCHES: env words the guest reads, read by guest_env_args, compile_cache_key and THE
-# MESH RUN CACHE) and THE MESH RUN CACHE's FAST PATH (_mesh_fast) live in scripts/mesh-fast — one copy, sourced by bin/vs
-# before any second bash and here. THE MESH RUN CACHE (2026-11-16, race-nk): `vs mesh <file.vs> [--workers N] [--host
-# embed] [-- args…]` whose entry stands runs the cached thread-transformed module on the C embedder (`vs-embed mesh`,
-# src/term/hosts/c/mesh.c) with no compile, no transform and no parse of the rest of this file. cli_mesh (the slow path,
-# below) writes the entry after a compile and a transform: <cache>/vs/mesh-run/<key>/ holds prog.threads.wasm (+ its
-# .tcb.json), `paths` (the program, every library its lib_chain read, the builder, the core and its module index, this
-# launcher, the thread transform and the embedder, one a line), `stats` (their `stat -c '%n %d %i %s %y'` at write
-# time) and `switches` (THE COMPILER'S SWITCHES' values it was compiled under). <key> = the program's absolute path. A
-# hit is the switches equal (bash builtins, mesh-fast) and the stat signature equal byte for byte (`vs-embed mesh
-# --cache-entry`, run_cache_hit: stat(2), no `stat` process); a miss there execs this file's slow path with
-# VS_MESH_RUN_CACHE_SKIP=1. Not in the key: the composed preludes' own sources (compile_cache_key's `prelude` row); a
-# prelude edit with no builder or launcher change is served the old module — VS_MESH_RUN_CACHE=0 turns the cache off.
+# THE COMPILER'S SWITCHES (GUEST_SWITCHES: env words the guest reads, read by guest_env_args and compile_cache_key) and
+# _session_image_id live in scripts/mesh-fast, sourced here. There is no run cache: THE MESH RUN CACHE (<cache>/vs/
+# mesh-run/<tree>@@<program>@@b<builder>, served by `vs-embed mesh --cache-entry`) was deleted 2026-12-08 (John: no
+# caching by the hash of a whole program); every `vs run` on this leg compiles and runs.
 case "$0" in */*) _vsfast="${0%/*}" ;; *) _vsfast="$(dirname "$(command -v "$0")")" ;; esac
 . "$_vsfast/mesh-fast"
-# (no `--cli mesh` fast path: there is no mesh verb, John 2026-11-30 "fix it"; bin/vs serves `vs run` from the cache)
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # LIBS_DIR — the libraries beside vs/ in the repository vs/ is nested in (<repo>/libs, each laid out as the
 # repository it will be extracted to: libs/README.md): every libs/<lib>/src is a library root after <vsroot>/src, so
@@ -4423,28 +4413,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   [ -n "$file" ] || die "mesh: no program file (\`vs mesh <file.vs> [--host embed|wasmtime|node] [--workers N]\`)" 2
   [ -f "$file" ] || die "no such program file: $file" 2
   case "$host" in embed|wasmtime|node) ;; *) die "mesh: --host is embed, wasmtime or node, not '$host'" 2 ;; esac
-  # THE MESH RUN CACHE's entry: <cache>/vs/mesh-run/<the tree>@@<the program>@@b<the builder's sha16>[@@s<the named
-  # session image's sha16>] — THE KEY NAMES THE BUILDER (2026-11-30, John): keyed by tree and program alone, a run naming
-  # another builder or image was served the first one's module (docs/PERF-SCOREBOARD.md §8; lanes/run-cache-key/
-  # ab-before.txt). src/term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) computes the same name. A hit
-  # here (switches equal, then the stat signature, which `vs-embed mesh --cache-entry` checks) runs the entry with no
-  # compile; MEASURED before (2026-11-30, lanes/run-cache-key/profile-warm-leg.txt): every leg run compiled, 594-766 ms
-  # warm for a trivial program, 329-356 of it the compile cache's key.
-  local ks mk md sw="" n ms
-  ks="$(file_sha "$ARTIFACT")"; ks="@@b${ks:0:16}"
-  [ -z "${VS_CLI_SESSION_IMAGE:-}" ] || { n="$(file_sha "$VS_CLI_SESSION_IMAGE")"; ks="$ks@@s${n:0:16}"; }
-  case "$file" in /*) mk="$file" ;; *) mk="$PWD/$file" ;; esac
-  md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/$(cd "$VSROOT" && pwd -P | sed 's#/#%#g')@@${mk//\//%}$ks"
   local mlink=1; { [ "${VS_MESH_LINK:-1}" = 0 ] || [ "${VS_MESH_TRANSFORM:-0}" = 1 ]; } && mlink=0
-  for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
-  sw="$sw mesh-link=$mlink"   # the module this entry holds: the link's (1) or the transform's (0)
-  if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] \
-     && [ -x "$VSROOT/src/term/hosts/c/vs-embed" ] && [ -f "$md/switches" ] && [ -f "$md/prog.threads.wasm" ]; then
-    ms="$(< "$md/switches")"
-    case "$ms" in *" session-image="*) ms="${ms% session-image=*}"; [ "$(< "$md/switches")" = "$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")" ] || ms="" ;; esac
-    [ "$ms" = "$sw" ] && exec "$VSROOT/src/term/hosts/c/vs-embed" mesh --cache-entry "$md" --leg "$0" --file "$file" \
-      --workers "${workers:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}" ${args[@]+-- "${args[@]}"}
-  fi
   # THE C EMBEDDER is the default host (2026-11-16): vs-embed mesh (src/term/hosts/c/mesh.c) over the prebuilt wasmtime C
   # library — no interpreter in the run. Built on first use, and again when its source is newer (--if-stale), as
   # VS_CLI_HOST=embed builds it.
@@ -4472,7 +4441,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   # VS_MESH_LINK=0 (or VS_MESH_TRANSFORM=1) takes the transform. It was opt-in until scripts/check-mesh-link read answers /
   # repoint / no-python ok on every program (probe pair 5, 7d7968d3: hello, vanilla_main, burndown, scope_threads_test,
   # thread_smoke_test answer-identical to the transform at 1 and 4 workers, 0 python3 calls; threading_qualified_heads_test
-  # exits 1 the same way on both modules, a defect of its own). mlink is set with THE MESH RUN CACHE's key above.
+  # exits 1 the same way on both modules, a defect of its own). mlink is set at the top of cli_mesh.
   VS_LINK_MESH=$mlink VS_SOURCEMAP_SOURCE="$(basename "$file")" "$0" --cli compile "$file" -o "$t/$stem.wasm" > "$t/compile.log" 2>&1
   rc=$?
   [ "$rc" = 0 ] || { cat "$t/compile.log" >&2; exit "$rc"; }
@@ -4486,23 +4455,6 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
       rm -rf "$t"; trap - EXIT; FILE="$file"; PROG_ARGS=(${args[@]+"${args[@]}"}); return 0
     fi
     cat "$t/transform.log" >&2; die "mesh: the thread transform refused $file" 1
-  fi
-  # THE MESH RUN CACHE (its key and its hit: the top of cli_mesh): the transformed module and the stat signature of every
-  # file it was built from, so the next run of the same program skips straight to the host
-  if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ]; then
-    local paths=()   # md and sw: THE MESH RUN CACHE's key above (the tree, the program, the builder, the named image)
-    session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
-    paths=("$(realpath "$file")")
-    while IFS= read -r n; do [ -n "$n" ] && [ -f "$n" ] && paths+=("$(realpath "$n")"); done < <(lib_chain "$file")
-    for n in "$ARTIFACT" "$CORE" "$CORE_MODULES" "$0" "$VSROOT/toolchain/wasm-threads/transform.py" "$VSROOT/src/term/hosts/c/vs-embed"; do
-      [ -f "$n" ] && paths+=("$(realpath "$n")")
-    done
-    if mkdir -p "$md.tmp.$$" && cp -f "$t/$stem.threads.wasm" "$md.tmp.$$/prog.threads.wasm" \
-       && cp -f "$t/$stem.threads.wasm.tcb.json" "$md.tmp.$$/prog.threads.wasm.tcb.json" \
-       && printf '%s\n' "${paths[@]}" > "$md.tmp.$$/paths" && printf '%s' "$sw" > "$md.tmp.$$/switches" \
-       && stat -c '%n %d %i %s %y' "${paths[@]}" > "$md.tmp.$$/stats"; then
-      rm -rf "$md"; mv -f "$md.tmp.$$" "$md" 2>/dev/null || rm -rf "$md.tmp.$$"
-    else rm -rf "$md.tmp.$$"; fi
   fi
   # THE DEFAULT MESH keeps the run contract's trap frames (RUN CONTRACT, THE SOURCE MAP): stderr streams as the program
   # writes it and, when the run traps, the backtrace is read again through the program's map, as run_program does
@@ -4519,9 +4471,6 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
       mesh_trace_rebase "$t/$stem.threads.wasm" "$t/$stem.wasm" "$t/run.err" > "$t/run.rebased.err"
       trap_frames "$t/$stem.wasm" "$t/run.rebased.err" "$t/$stem.names"
     fi
-    # a run that trapped keeps no mesh-run entry: the next run takes this path again, and its frames are read (the
-    # cached fast path runs the embedder alone)
-    [ "$rc" = 0 ] || ! grep -q 'wasm backtrace' "$t/run.err" 2>/dev/null || [ -z "${md:-}" ] || rm -rf "$md"
     exit "$rc"
   fi
   case "$host" in
@@ -4738,9 +4687,7 @@ cli_entry() {
     detranspile)    shift; cli_detranspile "$@" ;;
     dwarf)          shift; cli_dwarf "$@" ;;
     test)           shift; test_mode "$@" ;;
-    mesh)           [ "${VS_MESH_RUN_CACHE_SKIP:-}" = 1 ] || die "there is no \`vs mesh\`: every \`vs run\` is multi-threaded, a thread a core — run it with \`vs run <file.vs>\` (see \`vs --help\`)" 2
-                    shift; cli_mesh "$@"   # internal only (the run cache's miss: vs-embed mesh --cache-entry); returns only on THE DEFAULT MESH's fallback
-                    [ "${VS_MESH_FALLBACK:-0}" = 1 ] && [ -n "${FILE:-}" ] && run_program "$FILE"; exit 1 ;;
+    mesh)           die "there is no \`vs mesh\`: every \`vs run\` is multi-threaded, a thread a core — run it with \`vs run <file.vs>\` (see \`vs --help\`)" 2 ;;
     edit)           shift; cli_edit "$@" ;;
     inspect)        shift; cli_inspect "$@" ;;
     src|src!)       shift; cli_src "$verb" "$@" ;;

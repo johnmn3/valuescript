@@ -19,6 +19,7 @@
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as h]
+            [vs.toolchain.session :as ses]
             [vs.toolchain.wasm :as wasm]))
 
 (b/init-bytes!)
@@ -1020,6 +1021,19 @@
   [root]
   (reduce (fn [t [_ _ raw]] (reduce (fn [t l] (if (starts? l "inline ") (conj t (subs l 7)) t)) t (lines raw))) #{} (all-defs root)))
 
+(defn- entry-name
+  "the name a definition's cache entry is installed under (tag 8; boot.vs ses_install keys it \" sd <name>\" and bumps
+   \" sg <name>\"): the name THE SESSION's load looks it up by — ses_hit's key, ses_defhead's symbol in the form's
+   namespace — when the span is a def form of a bare symbol (vs.toolchain.session/def-head), else the record's name.
+   A record is named by its form's FIRST ROOT, which is not the def when stage 3 hoists a helper ahead of it: `(defn f
+   [n] (reduce + (map sq (range n))))` is the record p/reduce__zhcap. MEASURED before (2026-12-08, a 5-form program's
+   records installed into `session exec lazy`): its entry went in as \" sd p/reduce__zhcap\", the load asked for
+   \" sd p/f\", and f recompiled every session (1.2 s of the run's 1.3 s compile) while sq and add3 answered C rows"
+  [r span]
+  (let [h (ses/def-head span)
+        [ns _] (split-name (:name r))]
+    (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0) (not= ns "_")) (cat* ns "/" h) (:name r))))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
@@ -1066,10 +1080,10 @@
                      [parts nent ntpl]
                      (if (nil? span)
                        [parts nent ntpl]
-                       (let [deps (if (some? dtext) (text-lines dtext) []) nm (:name r)
+                       (let [deps (if (some? dtext) (text-lines dtext) []) nm (entry-name r span)
                              parts (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
                                                        (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))]
-                         (if (contains? tset nm)
+                         (if (contains? tset (:name r))
                            [(into parts [(b/uleb 9) (b/uleb (count nm)) nm]) (inc nent) (inc ntpl)]
                            [parts (inc nent) ntpl])))]
                  [parts (+ nrec (count mods)) (+ nleaf (reduce + (map (fn [[_ _ lv _]] (count lv)) mods))) nent ntpl lf]))))
@@ -2147,6 +2161,23 @@
                 (reduce (fn [out n] (conj out [(cat* ns "/" n) (join-path nd n)])) out (sort-strs (or (list-dir nd) []))))))
           [] (sort-strs (or (list-dir root) []))))
 
+(defn- held-record
+  "the record a held unit (a C row of THE SESSION's harvest) stands for when the row names the definition's ENTRY name
+   (entry-name: ns/<def head>) and the record goes by its form's first root — the record of that namespace whose span is
+   the form defining <def head> in `srcbytes` -> its name; nil when the row names a record itself or none matches.
+   MEASURED before (2026-12-08, `vs run p.vs` after an edit): `(defn f …)`'s record p/f__zhsp-rel answered its C row as
+   p/f, the deletion pass below found p/f__zhsp-rel unproduced and deleted it, and the next run compiled f again — two
+   compiles and two native builds of the program's module per edit"
+  [root nm srcbytes]
+  (when (and srcbytes (not (exists? (join-path (join-path root (def-rel nm)) "record"))))
+    (let [[ns h] (split-name nm)]
+      (when-let [f (some (fn [f] (when (= h (ses/def-head f)) f)) (ses/split-forms srcbytes))]
+        (let [tag (cat* "\nspan sha256:" (ses/sha f) " ")
+              nsd (join-path root (esc ns))]
+          (some (fn [x] (let [raw (read-bytes (join-path (join-path nsd x) "record"))]
+                          (when (and raw (contains-bytes? raw tag)) (:name (read-record raw)))))
+                (or (list-dir nsd) [])))))))
+
 (defn write
   "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]:
    the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the rest-arm names every
@@ -2236,7 +2267,8 @@
               (let [ix (idxs-of u)]
                 (swap! acc update :skipped conj [src (count ix) (b/sort-ints (vec (set (map (fn [i] (:kind (nth recs i))) ix))))]))
               (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) (swap! produced conj (:name m))
-              (:held m) (swap! produced conj (:name m))
+              (:held m) (do (swap! produced conj (:name m))
+                            (when-let [r (held-record root (:name m) srcbytes)] (swap! produced conj r)))
               :else
               (let [[nm ch] (write-unit ctx root u recs clos sdir srcbytes)]
                 (swap! src-of assoc (def-rel nm) (:source @u))

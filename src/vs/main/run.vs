@@ -21,7 +21,9 @@
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.read :as rd]
-            [vs.main.test :as t]))
+            [vs.main.test :as t]
+            [vs.toolchain.records :as records]
+            [vs.toolchain.session :as ses]))
 
 (defn- env [ctx k] (c/env ctx k))
 
@@ -33,148 +35,128 @@
 (def eval-source rd/eval-source)
 ;; ── run_program ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-;; ── run cache (vs/run-fast, vs/run, vs/run-mesh) ───────────────────────────────────────────────────────────────────
+;; ── NO WHOLE-PROGRAM RUN CACHE (John 2026-12-08: caching by the hash of a whole program or an exact expression is
+;; ruled illegal; "Yes" to deleting them once THE INCREMENTAL RUN stood). vs/run-fast (by the program's stat signature),
+;; vs/run (by compile-cache-key's SHA-256), vs/run-mesh and THE -e ENTRY's vs/run-e are gone with aot/vs.c's hand-off
+;; to them: a program is reused by its definitions' records (THE INCREMENTAL RUN below), nothing else. VS_RUN_CACHE=0
+;; still turns off THE REPL ENTRY (the host's command line, not a compile).
 
 (defn- run-cache-on? [ctx]
   (and (not= "0" (env ctx "VS_RUN_CACHE")) (not= "0" (env ctx "VS_COMPILE_CACHE"))))
 
-(def ^:private run-cache-env-keys
-  ["VS_SOURCE_DIR" "VS_LIB_ROOTS" "VS_REPL" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_UNI_FRAME"
-   "VS_UNRESOLVED" "VS_COMPILE_WINDOW_BYTES" "VS_COMPILE_WINDOW_SLICE"
-   "VS_EVE_STREAM_USE" "VS_LIB_STREAM" "VS_CLI_SESSION_IMAGE" "VS_FRONT" "VALUESCRIPT_PATH"
-   "VS_CORE_WASM" "VS_RUN_ENGINE"])
+(declare mesh-run mesh-exec run-workers with-scratch)
 
-(defn- run-switches-base [ctx extra]
-  (str (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) (concat b/guest-switches run-cache-env-keys)))
-       extra))
+;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
+;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
+;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
+;; against the source by the records rules (vs.toolchain.session partition-set: a span gone, a stamp older); a changed
+;; or new definition is compiled by a harvest session (`macros library`, the fresh records installed so only what
+;; changed compiles) and written in. Then the program compiles as THE SESSION compiles it (build.vs compile-session)
+;; with its fresh definitions installed first (:inst-bundle) — each answers its C row from the session's cache, only the
+;; rest compiles — and its dump is linked once, as the mesh's threads module (:mesh-only), and run on a thread a core
+;; (mesh-exec). No whole-program key: a definition is reused by its own span and dependencies, nothing else.
 
-(defn- run-switches-current [ctx abs extra]
-  (str (run-switches-base ctx extra)
-       (when (b/session-route? ctx abs) (str " session-image=" (b/session-image-id ctx)))))
+(defn- inc-ns-name
+  "the namespace an `(ns …)` form names, or nil"
+  [nsf]
+  (when nsf
+    (let [s (str/trim (.slice (str/trim nsf) 3))
+          n (.-length s)
+          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
+      (when (pos? e) (.slice s 0 e)))))
 
-(defn- run-switches-match? [ctx saved extra]
-  (let [base (run-switches-base ctx extra)
-        want (if (str/includes? saved " session-image=")
-               (str base " session-image=" (b/session-image-id ctx))
-               base)]
-    (= saved want)))
+(defn- inc-defs
+  "the names the records tree may install: the fresh definitions, not a file's top-level forms (`__form<n>`)"
+  [p]
+  (vec (remove (fn [n] (str/includes? n "/__form")) (:fresh p))))
 
-;; THE KEY NAMES THE BUILDER (2026-11-30): an entry is the tree, the program, the builder's digest (sha16 of its bytes)
-;; and, when VS_CLI_SESSION_IMAGE names the image THE SESSION compiles in, that image's digest. Two builders (or two
-;; images) of one tree and program are two entries, so an A/B run alternating between them is never served the other's
-;; module and keeps both warm. The digests are b/file-sha's, kept by stat signature (THE DIGEST KEPT): a warm lookup
-;; stats the builder and reads one small file, it does not hash 19 MB. The implicit images (landed beside the pair, or
-;; this box's dev image) are named by the builder's digest already, and the `session-image=` switch carries the rest.
-;; MEASURED before (docs/PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): scripts/mesh-fast's run cache, keyed by
-;; tree and program, served the first compile to every later run that named another builder (VALUESCRIPT_PATH) or
-;; session image (VS_CLI_SESSION_IMAGE): runs meant for a probe pair measured the shipped pair's module.
-(defn run-cache-key
-  "The run cache's entry name for the program at `abs` (vs/run-fast and vs/run-mesh): the tree, the program, `b` and
-   the builder's sha16, and `s` and the named session image's sha16 when VS_CLI_SESSION_IMAGE is set."
-  [ctx abs]
-  (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")
-       "@@b" (.slice (b/file-sha ctx (b/artifact ctx)) 0 16)
-       (when-let [img (env ctx "VS_CLI_SESSION_IMAGE")] (str "@@s" (.slice (b/file-sha ctx img) 0 16)))))
+(defn- inc-session!
+  "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
+  [ctx img work words stream]
+  (h/proc-run (vec (concat [(b/embedder ctx) "--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
+              {:in :text :in-text stream :out :capture :err :capture}))
 
-;; the native loader is in the stats beside the builder: it runs the builder's link, so what an entry holds — a threads
-;; module, or a refusal — is its answer too. MEASURED (2026-11-27): the loader without fd_pwrite refused every mesh link,
-;; and the refusal it cached stood after the loader was fixed (`vs run --workers 4` on one thread until the program
-;; changed), the stats of the program, builder and core unchanged
-(defn- run-paths-stats [ctx abs]
-  (let [ps (vec (distinct (filter (fn [p] (and p (fs/file? p)))
-                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)
-                                           (str (fs/dirname (b/aot ctx)) "/vs-load")]
-                                          (when-let [f (env ctx "VS_FRONT")] [f])
-                                          (when (b/repl-mode? ctx abs)
-                                            (let [e (str (:vsroot ctx) "/src/vs/repl/embed.vs")]
-                                              (conj (c/lib-chain ctx e) e)))
-                                          (c/lib-chain ctx abs)))))
-        ss (mapv (fn [p] (or (fs/stat-sig p) "-")) ps)]
-    [ps ss]))
+(defn- inc-harvest!
+  "the program's changed and new definitions compiled and their records written into rec -> true; false when the
+   harvest session refused a form (the run session then compiles the file whole and reports it)"
+  [ctx img key lay rec logical nsf p]
+  (let [w (str (fs/dirname rec) "/work")]
+    (fs/rm-rf w)
+    (fs/mkdirs w)
+    (try
+      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)}))
+      (fs/copy-file (str lay "/" logical) (str w "/" logical))
+      (let [[stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            r (inc-session! ctx img w ["macros" "library"] stream)
+            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
+        (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
+          false
+          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
+              (with-out-str (records/write lay w (str w "/harvest.rows") rec (conj mapping (str "--minter=" key)) nil))
+              (with-out-str (records/stamps lay rec))
+              true)))
+      (catch :default _ false)
+      (finally (fs/rm-rf w)))))
 
-(defn- run-stats-hit? [d]
-  (when-let [pt (fs/read-text (str d "/paths"))]
-    (when-let [st (fs/read-text (str d "/stats"))]
-      (let [ps (rd/source-lines pt)
-            ss (rd/source-lines st)]
-        (and (seq ps)
-             (= (count ps) (count ss))
-             (every? (fn [[p s]] (= (fs/stat-sig p) s)) (map vector ps ss)))))))
-
-(defn- trim-cache-dir! [root]
-  (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
-    (when (> (count es) 80)
-      (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
-        (fs/rm-rf (str root "/" e))))))
-
-(defn- run-module-exec [ctx file module args capture]
-  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
-  (let [opts (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
-        argv (b/program-argv ctx opts module args "interp")
-        _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
-        r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
-    (if (and (= 70 (:exit r)) (not= (first argv) (b/aot ctx)))
-      (let [nav (vec (concat [(b/aot ctx)] opts [module] args))]
-        (b/native-build! ctx module)
-        (let [r2 (h/proc-run nav {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
-          {:exit (:exit r2) :out (or (:out r2) "")}))
-      {:exit (:exit r) :out (or (:out r) "")})))
-
-(defn- run-cache-emit-unres! [ctx n]
-  (when (pos? n)
-    (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)"))))
-
-(defn- run-fast-hit [ctx abs]
-  (when (run-cache-on? ctx)
-    (let [d (str (b/cache-home ctx) "/vs/run-fast/" (run-cache-key ctx abs))]
-      (when (and (fs/file? (str d "/out.wasm"))
-                 (when-let [sw (fs/read-text (str d "/switches"))]
-                   (run-switches-match? ctx sw ""))
-                 (run-stats-hit? d))
-        {:module (str d "/out.wasm")
-         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
-
-(defn- run-fast-put! [ctx abs module names unres]
-  (when (and (run-cache-on? ctx) (fs/file? module))
-    (let [root (str (b/cache-home ctx) "/vs/run-fast")
-          k (run-cache-key ctx abs)
-          tmp (str root "/.tmp." k "." (fs/unique))
-          dst (str root "/" k)
-          [ps ss] (run-paths-stats ctx abs)
-          sw (run-switches-current ctx abs "")]
-      (fs/rm-rf tmp)
-      (when (and (fs/mkdirs tmp)
-                 (fs/copy-file module (str tmp "/out.wasm"))
-                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
-                 (fs/write-file (str tmp "/out.unres") (str unres "\n"))
-                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
-                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
-                 (fs/write-file (str tmp "/switches") sw))
-        (fs/rm-rf dst)
-        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
-        (trim-cache-dir! root)))))
-
-(defn- run-sha-get [ctx key]
-  (when (and (run-cache-on? ctx) key)
-    (let [d (str (b/cache-home ctx) "/vs/run/" key)]
-      (when (fs/file? (str d "/out.wasm"))
-        {:module (str d "/out.wasm")
-         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
-
-(defn- run-sha-put! [ctx key module names unres]
-  (when (and (run-cache-on? ctx) key (fs/file? module))
-    (let [root (str (b/cache-home ctx) "/vs/run")
-          tmp (str root "/.tmp." key "." (fs/unique))
-          dst (str root "/" key)]
-      (fs/rm-rf tmp)
-      (when (and (fs/mkdirs tmp)
-                 (fs/copy-file module (str tmp "/out.wasm"))
-                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
-                 (fs/write-file (str tmp "/out.unres") (str unres "\n")))
-        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
-        (trim-cache-dir! root)))))
-
-(declare mesh-run run-workers with-scratch)
+(defn- run-incremental
+  "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
+   file that is not .vs, a program that composes libraries in front of it, VS_RUN_SESSION=0): the caller runs it whole"
+  [ctx file workers args capture]
+  (let [img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)]
+    (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+               (fs/file? (b/path ctx img)) (fs/file? abs)
+               (empty? (:libs (b/compose ctx abs false))))
+      (let [img (b/path ctx img)
+            raw (or (fs/read-text abs) "")
+            forms (ses/split-forms raw)
+            nsf0 (ses/ns-form forms)
+            nsn (or (inc-ns-name nsf0) "user")
+            nsf (or nsf0 "(ns user)")
+            key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)
+            rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
+            lay (str rd "/src")
+            rec (str rd "/records")
+            logical (fs/basename abs)
+            _ (fs/mkdirs lay)
+            _ (fs/mkdirs rec)
+            _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
+            part (fn [] (ses/partition-set rec lay [nsn] rd true))
+            p0 (part)
+            spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
+                             (:fresh p0)))
+            need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
+            p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
+            defs (inc-defs p)
+            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs)
+            bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
+            _ (when (and (seq defs) (not (fs/file? bundle)))
+                (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
+                (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
+                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img)}))
+                  (fs/rename tmp bundle)))
+            stem (fs/stem logical)]
+        (with-scratch ctx "vs-run"
+          (fn [t]
+            (let [src (str t "/" logical)
+                  _ (when-not (fs/write-file src raw) (die (str "run: cannot copy " file " into " t) 1))
+                  cout (atom "") cerr (atom "")
+                  cctx (-> ctx (assoc :inst-bundle (when (seq defs) bundle) :mesh-only true :sink-out cout :sink-err cerr)
+                           (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
+                           (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] abs)
+                           (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
+                  rc (try (b/compile-here cctx src)
+                          (catch :default e
+                            (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))
+                  c {:exit rc :log @cerr}
+                  tw (str t "/" stem ".threads.wasm")]
+              (cond
+                (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+                (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+                (do (b/err! ctx (:log c))
+                    (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
+                :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
+                                 (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
@@ -183,19 +165,19 @@
 
 (defn run-program
   "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`, and the clj grammar's runs) — every program
-   run of `vs`. On more than one worker (run-workers: the default, a worker a core) the program runs multi-threaded
-   (mesh-run); on one (`--workers 1`, a one-CPU machine) it uses the native run cache when warm (vs/run-fast by stat
-   signature for :run, vs/run by compile-cache-key SHA-256 otherwise), on a miss compiles a scratch copy (compile_here)
-   and caches the module, then runs it on the native engine with the working directory preopened at /."
+   run of `vs`, multi-threaded on a thread a core (run-workers; EVERY RUN IS MULTI-THREADED, below). A `run` of a .vs
+   file THE SESSION serves is THE INCREMENTAL RUN (its definitions' records reused, only a changed one compiled); every
+   other run compiles (mesh-run) — there is no whole-program run cache."
   [ctx file mode args capture]
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
-        abs (fs/abs-file (:pwd ctx) file)
         sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
-        workers (run-workers ctx)]
+        workers (run-workers ctx)
+        ir (when (= mode :run) (run-incremental cctx file workers args capture))]
     (cond
-      (and (> workers 1) (= mode :eval))
+      ir ir
+      (= mode :eval)
       (with-scratch ctx "vs-eval"
         (fn [t]
           (let [bn (fs/basename file)
@@ -203,50 +185,8 @@
             (when-not (fs/write-file src (eval-text ctx (or (fs/read-text (b/path ctx file)) "")))
               (die (str "eval: cannot write the program into " t) 1))
             (mesh-run cctx src workers args capture))))
-      (> workers 1) (mesh-run cctx file workers args capture)
-      :else
-    (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
-      (do (run-cache-emit-unres! ctx (:unres hit))
-          (run-module-exec ctx file (:module hit) args capture))
-      ;; the scratch copy keeps a .cljs program's extension: its dialect is read from it (compose's file_dialect — THE
-      ;; CLJS PRELUDE, #js, js/ shims). MEASURED before: `vs run p.cljs` compiled p.cljs.vs as Clojure — `#js` refused
-      ;; ("not supported (no JavaScript host on this runtime)"), clj->js an unresolved callee (RUN-TRIP)
-      (let [base (let [bn (fs/basename file)] (if (or (str/ends-with? bn ".vs") (str/ends-with? bn ".cljs")) bn (str bn ".vs")))
-            stem (.slice base 0 (.lastIndexOf base "."))
-            tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
-            src (str tmp "/" base)
-            text (or (fs/read-text (b/path ctx file)) "")]
-        (try
-          (when-not (fs/write-file src (if (= mode :eval) (eval-text ctx text) text))
-            (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
-          (let [skey (when (run-cache-on? cctx)
-                       (b/compile-cache-key cctx src {:run true :smap (not= "0" (env cctx "VS_SOURCEMAP"))} base))]
-            (if-let [hit (run-sha-get cctx skey)]
-              (do (when (= mode :run)
-                    (let [hdir (str (b/cache-home cctx) "/vs/run/" skey)]
-                      (run-fast-put! cctx abs (:module hit) (str hdir "/out.names") (:unres hit))))
-                  (run-cache-emit-unres! ctx (:unres hit))
-                  (run-module-exec ctx file (:module hit) args capture))
-              (let [kctx (assoc-in cctx [:env "VS_RUN_COPY"] src)
-                    cout (atom "") cerr (atom "")
-                    rc (try (b/compile-here (assoc kctx :sink-out cout :sink-err cerr) src)
-                            (catch :default e
-                              (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))]
-                (cond
-                  (or (not= rc 0) (not (fs/file? (str tmp "/" stem ".wasm"))))
-                  (do (b/err! ctx @cerr)
-                      (when (= rc 0)
-                        (die (str "run: the compile completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
-                      {:exit rc :out ""})
-                  :else
-                  (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))
-                        module (str tmp "/" stem ".wasm")
-                        names (str tmp "/" stem ".names")]
-                    (run-sha-put! cctx skey module names n)
-                    (when (= mode :run) (run-fast-put! cctx abs module names n))
-                    (run-cache-emit-unres! ctx n)
-                    (run-module-exec ctx file module args capture))))))
-          (finally (fs/rm-rf tmp))))))))
+      :else (mesh-run cctx file workers args capture))))
+
 (defn- eval-bb-out!
   "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
    final `nil` line dropped (bb-style); the run's exit code. aot/vs.c's THE -e ENTRY prints a hit's run the same way."
@@ -554,124 +494,27 @@
     (h/net-close (:err ph))
     (:exit (h/proc-wait (:id ph)))))
 
-(defn- run-mesh-cache-on? [ctx]
-  (and (run-cache-on? ctx) (not= "0" (env ctx "VS_MESH_RUN_CACHE"))))
-
-(defn run-mesh-hit [ctx abs mlink host]
-  (when (and (run-mesh-cache-on? ctx) (= mlink "1"))
-    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-cache-key ctx abs))
-          tw (str d "/prog.threads.wasm")]
-      (when (and (fs/file? tw)
-                 (fs/file? (str tw ".tcb.json"))
-                 (when-let [sw (fs/read-text (str d "/switches"))]
-                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
-                 (run-stats-hit? d))
-        {:tw tw :tn (str d "/prog.threads.names")}))))
-
-(defn run-mesh-put! [ctx abs mlink host tw tn]
-  (when (and (run-mesh-cache-on? ctx) (= mlink "1") (fs/file? tw) (fs/file? (str tw ".tcb.json")))
-    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
-          k (run-cache-key ctx abs)
-          tmp (str root "/.tmp." k "." (fs/unique))
-          dst (str root "/" k)
-          [ps ss] (run-paths-stats ctx abs)
-          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
-      (fs/rm-rf tmp)
-      (when (and (fs/mkdirs tmp)
-                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
-                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
-                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
-                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
-                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
-                 (fs/write-file (str tmp "/switches") sw))
-        (fs/rm-rf dst)
-        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
-        (trim-cache-dir! root)))))
-
-;; THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
-;; compilation correctly"): `vs -e '<form>'` is cached by what it compiles — the form, the tree, the working directory —
-;; in <cache>/vs/run-e/<key>, key the SHA-256 of `vs-e-v1\n<vsroot>\n<pwd>\n<form>`. The entry holds the threads module
-;; (prog.threads.wasm, its .tcb.json, its .names), `paths` and `stats` (the builder, the core and its index, the loader,
-;; this front, the form's library chain, scripts/eval-render.vs: each file's stat signature, the run cache's rule),
-;; `env` (every switch the compile reads, NAME=VALUE a line) and `embedder` (the native embedder it runs on). It stands
-;; while all of those do; aot/vs.c reads the same entry and runs a hit before this front boots. MEASURED before
-;; (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): every warm `vs -e '(+ 1 2 3)'` took 615-743 ms, its run
-;; cache never hit — run-mesh's key was the scratch copy's path (/tmp/vs-eval.<unique>/e.vs) and its switches named the
-;; scratch VS_SOURCE_DIR — so each run composed and keyed the compile (the compile cache hit), copied the 3 MB threads
-;; module out of it and wrote another run-mesh entry that no run would read.
-(def ^:private run-e-env-keys
-  (vec (distinct (concat b/guest-switches run-cache-env-keys
-                         ["VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_EVE_ROOT" "VS_EVE_STREAM_SESSION"
-                          "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_AOT" "VS_LINK_MESH" "VS_COMPILE_VALIDATE"]))))
-
-(defn- run-e-env-text
-  "THE -e ENTRY's `env`: NAME=VALUE a line for every switch its compile reads (an unset one empty); nil when a value
-   holds a newline (that entry is not kept)."
-  [ctx]
-  (let [vs (map (fn [n] [n (or (env ctx n) "")]) run-e-env-keys)]
-    (when-not (some (fn [[_ v]] (str/includes? v "\n")) vs)
-      (str/join (map (fn [[n v]] (str n "=" v "\n")) vs)))))
-
-(defn- run-e-slot
-  "THE -e ENTRY's place for `form` under ctx: {:dir :env}, or nil when the run cache is off or the switches cannot be kept."
-  [ctx form]
-  (when (run-mesh-cache-on? ctx)
-    (when-let [et (run-e-env-text ctx)]
-      {:dir (str (b/cache-home ctx) "/vs/run-e/"
-                 (b/sha256-hex (str "vs-e-v1\n" (:vsroot ctx) "\n" (:pwd ctx) "\n" form)))
-       :env et})))
-
-(defn- run-e-hit [ctx slot]
-  (let [d (:dir slot) tw (str d "/prog.threads.wasm")]
-    (when (and (fs/file? tw)
-               (fs/file? (str tw ".tcb.json"))
-               (= (fs/read-text (str d "/embedder")) (native-embedder ctx))
-               (= (fs/read-text (str d "/env")) (:env slot))
-               (run-stats-hit? d))
-      {:tw tw :tn (str d "/prog.threads.names")})))
-
-(defn- run-e-put!
-  "THE -e ENTRY kept: the threads module `tw` (`tn` its names) of the scratch program `abs` — its paths the run cache's
-   for it with `abs` itself left out (the key names the form) and scripts/eval-render.vs put in (it wraps the form).
-   Not kept for a program THE SESSION compiles (its image is no file a stat can follow)."
-  [ctx slot abs tw tn]
-  (when (and slot (fs/file? tw) (fs/file? (str tw ".tcb.json")) (not (b/session-route? ctx abs)))
-    (let [root (str (b/cache-home ctx) "/vs/run-e")
-          dst (:dir slot)
-          tmp (str dst ".tmp." (fs/unique))
-          [ps ss] (run-paths-stats ctx abs)
-          er (str (:vsroot ctx) "/scripts/eval-render.vs")
-          kept (concat (remove (fn [[p _]] (= p abs)) (map vector ps ss)) [[er (or (fs/stat-sig er) "-")]])]
-      (fs/rm-rf tmp)
-      (when (and (fs/mkdirs tmp)
-                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
-                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
-                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
-                 (fs/write-file (str tmp "/paths") (str (str/join "\n" (map first kept)) "\n"))
-                 (fs/write-file (str tmp "/stats") (str (str/join "\n" (map second kept)) "\n"))
-                 (fs/write-file (str tmp "/embedder") (native-embedder ctx))
-                 (fs/write-file (str tmp "/env") (:env slot)))
-        (fs/rm-rf dst)
-        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
-        (trim-cache-dir! root)))))
-
 (defn- mesh-exec
   "The threads module `tw` run by the native embedder on `workers` workers over one shared memory, the working directory
    preopened at / (the run contract every `vs` run keeps). With `capture` its stdout is read ({:exit :out}, `-e`'s
    reading); else stdout is the front's and stderr is streamed and kept, so a trap's frames are read through the threads
-   module's map. {:exit :out}."
-  [ctx tw tn workers args capture]
-  (let [argv (mesh-host-argv ctx "embed" tw workers args)
-        envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
-    (if capture
-      (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
-        {:exit (:exit r) :out (or (:out r) "")})
-      (let [ef (str (b/tmpdir ctx) "/vs-run-err." (fs/unique))]
-        (try
-          (let [rc (run-teeing ctx argv envo ef)]
-            (when (not= rc 0) (trap-frames ctx tw ef tn))
-            {:exit rc :out ""})
-          (finally (fs/unlink ef)))))))
+   module's map — attached first by `map!` when one is given and the run left a wasm backtrace (THE INCREMENTAL RUN
+   maps only a trapped run). {:exit :out}."
+  ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
+  ([ctx tw tn workers args capture map!]
+   (let [argv (mesh-host-argv ctx "embed" tw workers args)
+         envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
+     (if capture
+       (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
+         {:exit (:exit r) :out (or (:out r) "")})
+       (let [ef (str (b/tmpdir ctx) "/vs-run-err." (fs/unique))]
+         (try
+           (let [rc (run-teeing ctx argv envo ef)]
+             (when (not= rc 0)
+               (when (and map! (str/includes? (or (fs/read-text ef) "") "wasm backtrace")) (map!))
+               (trap-frames ctx tw ef tn))
+             {:exit rc :out ""})
+           (finally (fs/unlink ef))))))))
 
 (defn run-workers
   "The run's thread count: a thread a core — the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1 — capped by
@@ -699,32 +542,28 @@
 ;; native loader's missing fd_pwrite from C7's flip on — every native `vs run` ran on one thread for days, and THE
 ;; REFUSAL KEPT cached that answer so a warm run reached it faster.
 (defn mesh-run
-  "The program `file` compiled with THE MESH LINK's threads module (the run cache's entry reused when it stands), then
-   run on `workers` workers with `args`; {:exit :out}. Dies when the program cannot be given its threads module."
+  "The program `file` compiled with THE MESH LINK's threads module, then run on `workers` workers with `args`;
+   {:exit :out}. No whole-program cache: the compile cache is off for it (VS_COMPILE_CACHE=0). Dies when the program
+   cannot be given its threads module."
   [ctx file workers args capture]
   (let [no-mt (fn [why] (die (str "vs: cannot run " file " multi-threaded: " why) 70))]
     (when-not (fs/file? (native-embedder ctx))
       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
-    (let [abs (fs/abs-file (:pwd ctx) file)
-          base (fs/basename file)
+    (let [base (fs/basename file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
-      ;; THE -e ENTRY (:run-e, eval-form-run): a scratch program has no standing run-mesh entry (its path is new each run)
-      (if-let [hit (when-not (:run-e ctx) (run-mesh-hit ctx abs "1" "embed"))]
-        (mesh-exec ctx (:tw hit) (:tn hit) workers args capture)
-        (with-scratch ctx "vs-run"
-          (fn [t]
-            (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
-                  c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
-                  tw (str t "/" stem ".threads.wasm")
-                  tn (str t "/" stem ".threads.names")]
-              (cond
-                (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
-                (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
-                (do (b/err! ctx (:log c))
-                    (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
-                :else
-                (do (if (:run-e ctx) (run-e-put! ctx (:run-e ctx) abs tw tn) (run-mesh-put! ctx abs "1" "embed" tw tn))
-                    (mesh-exec ctx tw tn workers args capture))))))))))
+      (with-scratch ctx "vs-run"
+        (fn [t]
+          (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base)
+                         (assoc-in [:env "VS_COMPILE_CACHE"] "0"))
+                c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                tw (str t "/" stem ".threads.wasm")
+                tn (str t "/" stem ".threads.names")]
+            (cond
+              (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+              (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+              (do (b/err! ctx (:log c))
+                  (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
+              :else (mesh-exec ctx tw tn workers args capture))))))))
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
 ;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
@@ -1060,20 +899,12 @@
   (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
 
 (defn- eval-form-run
-  "cli_eval_form's run: `vs -e '<form>'` — THE -e ENTRY's threads module run when it stands (no compose, no compile
-   key, no copy), else the form written to a scratch e.vs and run as run_eval_file_bb runs it, the entry kept after its
-   compile (mesh-run). On a one-core run (`VS_MAX_THREADS=1`, or one CPU) the form runs as before, unkept here. The run's exit code."
+  "cli_eval_form's run: `vs -e '<form>'` — the form written to a scratch e.vs and run as run_eval_file_bb runs it
+   (mesh-run; no entry kept by the form's text: caching by an exact expression is ruled illegal). The run's exit code."
   [ctx p]
-  (let [tctx (b/table-ctx ctx)
-        _ (b/check-env* tctx)
-        workers (run-workers tctx)
-        slot (when (> workers 1) (run-e-slot tctx (:form p)))
-        hit (when slot (run-e-hit tctx slot))]
-    (if hit
-      (eval-bb-out! ctx (mesh-exec tctx (:tw hit) (:tn hit) workers (:args p) true))
-      (with-scratch ctx "vs-e"
-        (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
-          (run-eval-file-bb (cond-> ctx slot (assoc :run-e slot)) (str t "/e.vs") (:args p)))))))
+  (with-scratch ctx "vs-e"
+    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
+      (run-eval-file-bb ctx (str t "/e.vs") (:args p)))))
 
 ;; ── THE RECORDS RELEASE's verbs (docs/release/RELEASE-MODEL.md; John 2026-12-06 2:00 / 2:11 / 2:51 PM ET) — bin/vs's
 ;; bash until John 2026-12-08 (bin/vs is a stub: the launcher takes less, the front and the records more) ──────────────

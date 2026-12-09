@@ -1,0 +1,6 @@
+not
+vs.analyzer/cljs-lowering?
+vs.analyzer/text-chars-ns?
+vs.core/rt-litkind
+vs.macros/and-core
+vs.macros/defn-core

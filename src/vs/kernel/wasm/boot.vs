@@ -15062,6 +15062,9 @@
                    (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4016) 0)
                                 (wasm/not= (vars/vr-find-root (ses_key stg ss 544502560 (wasm/i32-load ce :offset 16) 0)) 0))
                      (ses_tmpl ss pf prc))
+                   ;; … and under exec its records run with the request as a compile's would (ses_cexec)
+                   (wasm/when (wasm/bit-and (wasm/i32-load ss :offset 1500) (wasm/zero? (wasm/i32-load ss :offset 1504)))
+                     (ses_cexec stg ss ce))
                    (ses_row ss 67 id prc (wasm/i32-load ce :offset 8) (wasm/i32-load ce :offset 4) (wasm/memory-size)
                      (wasm/i32-wrap-i64 (wasm/div-u (wasm/- (ses_now ss) t0) (wasm/i64-const "0x3e8")))
                      (wasm/i32-load ce :offset 16))
@@ -16021,12 +16024,35 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ml)))
          (ses_wu ss fd 0)))
+     ;; THE CACHE UNDER EXEC: a C-answered definition's records that are no fn definition (its publication: a defn's meta
+     ;; record binds its Var) are marked to run with the request (ss+1516, a bit a record; ss+1520 the lowest marked + 1, 0
+     ;; none), as they would were it compiled — a fn definition is reached through the leaves, as a compiled one's is.
+     ;; MEASURED before (2026-12-08, inc/p.vs, a records bundle installed then the file loaded under `session exec lazy`):
+     ;; sq and add3 answered C, their meta records never ran, and the file's (println (add3 1 2 3) …) trapped on the unbound
+     ;; p/add3
+     (wasm/defn- ses_cexec {:return :none} [stg ss ce]
+       (wasm/let [r 0 i 0 e 0 lo 0]
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/when (wasm/zero? r) (wasm/return))
+         (wasm/set! i (wasm/i32-load ce :offset 4))
+         (wasm/set! e (wasm/+ i (wasm/i32-load ce :offset 8)))
+         (wasm/when (wasm/>u e (wasm/i32-load r)) (wasm/set! e (wasm/i32-load r)))
+         (wasm/block d
+           (wasm/loop L
+             (wasm/br-if d (wasm/>=u i e))
+             (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+               (lk_bset (wasm/i32-load ss :offset 1516) i)
+               (wasm/set! lo (wasm/i32-load ss :offset 1520))
+               (wasm/when (wasm/bit-or (wasm/zero? lo) (wasm/<u i (wasm/- lo 1))) (wasm/i32-store ss (wasm/+ i 1) :offset 1520)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))))
      ;; the request's run (above): the stream, the frame, the answer, the R row
      (wasm/defn- ses_exec {:return :none} [stg ss id r0]
-       (wasm/let [n 0 ln 0 p 0 q 0 f 0 fd 0 v 0 t 0 k 0 r 0 i 0 e 0 incb 0 scn 0 ch 0 ninc 0 nd 0 j 0 a 0 mb 0 x 0 ninst 0]
+       (wasm/let [n 0 ln 0 p 0 q 0 f 0 fd 0 v 0 t 0 k 0 r 0 i 0 e 0 incb 0 scn 0 ch 0 ninc 0 nd 0 j 0 a 0 mb 0 x 0 ninst 0 lo 0]
          (wasm/set! n (ses_nrec stg))
-         (wasm/when (wasm/<=u n r0) (wasm/return))
-         (ses_flat stg ss r0)
+         (wasm/set! lo (wasm/i32-load ss :offset 1520))   ;; the C-answered definitions' records marked (ses_cexec)
+         (wasm/when (wasm/bit-and (wasm/<=u n r0) (wasm/zero? lo)) (wasm/return))
+         (ses_flat stg ss (wasm/if lo (wasm/select (wasm/- lo 1) r0 (wasm/<u (wasm/- lo 1) r0)) r0))
          ;; LAZY INSTALL: the request's own records that are no fn definition, then — to a fixed point — every pending
          ;; (uninstalled) fn definition an included record's leaves name (ses_inc). A definition nothing reaches stays pending:
          ;; never linked, never installed
@@ -16042,6 +16068,17 @@
              (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8)) (lk_bset incb i))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ol)))
+         (wasm/when lo   ;; … and the marked ones below the mark, taken: the marks cleared for the next request
+           (wasm/set! i (wasm/- lo 1))
+           (wasm/set! e (wasm/i32-load ss :offset 1516))
+           (wasm/block cxd
+             (wasm/loop cxl
+               (wasm/br-if cxd (wasm/>=u i (wasm/select r0 n (wasm/<u r0 n))))
+               (wasm/when (lk_bget e i) (lk_bset incb i))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br cxl)))
+           (wasm/memory-fill e 0 2048)
+           (wasm/i32-store ss 0 :offset 1520))
          (ses_redef stg ss incb)   ;; THE REDEFINITION: a pending definition of an installed name joins at once
          (wasm/set! ch 1)
          (wasm/block xd
@@ -16488,6 +16525,10 @@
            (wasm/i32-store ss (alloc_or_die 2048) :offset 1464)
            (wasm/i32-store ss (alloc_or_die 2048) :offset 1472)
            (wasm/i32-store ss stg :offset 1468)
+           ;; THE CACHE UNDER EXEC's marks (ses_cexec): a bit a record, none marked
+           (wasm/i32-store ss (alloc_or_die 2048) :offset 1516)
+           (wasm/memory-fill (wasm/i32-load ss :offset 1516) 0 2048)
+           (wasm/i32-store ss 0 :offset 1520)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
            (wasm/when (wasm/zero? macros)   ;; under `macros` THE INLINER stays on: no redefinition, a compile

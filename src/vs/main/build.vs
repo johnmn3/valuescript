@@ -862,14 +862,17 @@
 
 (defn mesh-link-map
   "mesh_link_map: the threads module's own source map — the attach tool over <stem>.threads.wasm, its names and the
-   same windows (run once, no --wait), so a meshed trap's frames are read through the module that ran. A map the tool
-   cannot attach leaves the module as linked, said on stderr."
+   same windows (run once, no --wait), so a meshed trap's frames are read through the module that ran. Under
+   :map-records (THE INCREMENTAL RUN: its records tree, its source in :map-vsroot) the definitions the run reused, which
+   no window holds, map through their records (by hand 2026-12-08: deep.vs's `r` read `-`, then deep.vs:2:13). A map
+   the tool cannot attach leaves the module as linked, said on stderr."
   [ctx lk stem]
   (when (and (not= "0" (env ctx "VS_SOURCEMAP")) (fs/directory? (str lk "/r0")) (fs/file? (str lk "/" stem ".threads.names")))
     (let [sm (str lk "/" stem ".threads.sm.wasm")
           base (:form-base ctx)
           args (vec (concat [(str lk "/" stem ".threads.wasm") (str lk "/" stem ".threads.names")
                              (or (env ctx "VS_SOURCEMAP_SOURCE") (str stem ".vs")) "-o" sm]
+                            (when-let [r (:map-records ctx)] ["--records" r "--vsroot" (:map-vsroot ctx)])
                             (when base ["--form-base" (:forms base)])
                             (loop [i (if base (:runs base) 0) out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
           tool (vs-tool ctx "attach-sourcemap")]
@@ -883,15 +886,17 @@
 (defn mesh-link!
   "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
    (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
-   on stderr, then the sidecar (mesh-link-outputs)."
+   on stderr, then the sidecar (mesh-link-outputs). Under :mesh-only (THE INCREMENTAL RUN, where only the threads module
+   runs) there is no plain module: this is the stream's one link."
   [ctx lk stem]
   (when (= "1" (env ctx "VS_LINK_MESH"))
     (let [p (fn [s] (str lk "/" stem s))
-          plain (str lk "/.plain/" stem)]
+          plain (str lk "/.plain/" stem)
+          only (:mesh-only ctx)]
       (doseq [s [".threads.wasm" ".threads.names" ".threads.wasm.tcb.json"]] (fs/unlink (p s)))
       (fs/mkdirs (str lk "/.plain"))
-      (when (fs/rename (p ".wasm") (str plain ".wasm"))
-        (when (fs/file? (p ".names")) (fs/rename (p ".names") (str plain ".names")))
+      (when (or only (fs/rename (p ".wasm") (str plain ".wasm")))
+        (when (and (not only) (fs/file? (p ".names"))) (fs/rename (p ".names") (str plain ".names")))
         (let [art (artifact ctx)
               fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
               r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")] fdirs)
@@ -902,12 +907,13 @@
           (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
             (do (fs/rename (p ".wasm") (p ".threads.wasm"))
                 (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
-                (mesh-link-map ctx lk stem))
+                (when-not only (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
                   (errln! ctx (str "vs: the mesh link stopped (rc " rc ": " (cut160 (tail-line e)) "): the thread transform runs instead")))))
-          (fs/rename (str plain ".wasm") (p ".wasm"))
-          (when (fs/file? (str plain ".names")) (fs/rename (str plain ".names") (p ".names")))
+          (when-not only
+            (fs/rename (str plain ".wasm") (p ".wasm"))
+            (when (fs/file? (str plain ".names")) (fs/rename (str plain ".names") (p ".names"))))
           (fs/rm-rf (str lk "/.plain"))
           (err! ctx (render-lines (filter (fn [l] (str/starts-with? l "MESH")) (lines-of e))))
           (mesh-link-outputs ctx lk stem))))))
@@ -1678,8 +1684,14 @@
         ib (when (and eve (fs/size (str eve "/eve.vsrb")) (pos? (fs/size (str eve "/eve.vsrb"))))
              (when-not (fs/copy-file (str eve "/eve.vsrb") (str ses "/eve.vsrb")) (die "compile: cannot stage eve's bundle" 1))
              "eve.vsrb")
+        ;; THE INCREMENTAL RUN's bundle (run.vs run-incremental, :inst-bundle): the program's own fresh definitions, by
+        ;; their records — installed before the load, so each answers its C row and only a changed form compiles; the
+        ;; dump carries their records as it carries eve's
+        rb (when-let [b (:inst-bundle ctx)]
+             (when-not (fs/copy-file b (str ses "/run.vsrb")) (die "compile: cannot stage the program's records bundle" 1))
+             "run.vsrb")
         rq (fn [op id t] (str op " " id " " (.-length t) "\n" t))
-        stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
+        stream (str (if ib (rq "inst" 6 ib) "") (if rb (rq "inst" 7 rb) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
         r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
@@ -1708,6 +1720,12 @@
         (let [rc (cond
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
+                   ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
+                   ;; its windows (r0) go beside the program, so a trap's map can be attached then (mesh-link-map)
+                   (:mesh-only ctx) (do (mesh-link! ctx lk stem)
+                                        (if (fs/file? (str lk "/" stem ".threads.wasm"))
+                                          (do (fs/rename ses (str dir "/r0")) 0)
+                                          1))
                    ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
                    ;; (attach-sourcemap's --records); before 2026-12-05 this link ran under VS_SOURCEMAP=0 and every
                    ;; program compiled over the served stream (aegis's client.wasm) carried no map
