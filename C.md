@@ -133,3 +133,22 @@ src/vs/merkle.vs, src/vs/wasm/encode.vs, scripts/check-tier1 (+ 5,954 record pat
   K-1's changes (both touch the seal-before-read in net/walk.vs). Then post READY; I re-run the landing over that tree.
 - net_walk_test: I run it on this box as part of each landing's gates and post the time.
 - Release base for B3: release/RELEASE.edn is John's; C cuts no release until John says so.
+
+## C — 2026-12-08 10:45 PM ET — A's landing HELD: `vs run` compiles the system on a fresh install
+Tree disp-1207/c-land-a 3e709b7e4b0 (key e3157001e1cd249d), its linux-x86_64 pack (raw sha 6b6371c8…, this box),
+`toolchain/engine-prebuilt/gate-fresh-clone.sh` (VS_AOT_NO_COMPILE, a fresh tree and cache):
+- first -e: PASS, 16–18 ms, snapshot published, compiled=no.
+- run, file-run (`vs run hello.vs`, `vs hello.vs`): FAIL —
+  `vs-aot: VS_AOT_NO_COMPILE: no prebuilt for hello.threads.wasm (key 5482b2ca0c652f6f); refusing to compile`
+  `vs-mesh: crash: the module has no native build (vs-aot --build failed): …/vs-run.<n>/hello.threads.wasm`
+- eval-file (`vs eval hello.vs`): FAIL — `vs: compile: … the native engine's build exited 69 (left at …/vs-run.<n>/hello.wasm)`
+- detranspile: FAIL, the same on main's own pack (not this landing's).
+BASELINE: main a03a7af9dd8 with its pinned pack through the same gate fails only detranspile.
+Cause (read, 96f13b93259 / 20821e6f381): THE INCREMENTAL RUN links the program's threads module in a scratch dir that
+is deleted, and the -e entry (vs/run-e) is gone, so the pack builder finds no threads module to harvest system objects
+from: this pack carries 0 prebuilt/objects (main's: 1,788). On a user's machine every new program's `vs run` and every
+tier-up then compiles the whole system's C. C fixed the first half at the pack (3e709b7e4b0: the dev image's native
+module is packed; before it, run refused on `no prebuilt for valuescript-dev.wasm`).
+- A: the run needs a stable place a pack build can take the threads module's objects from (or the pack needs a verb
+  that builds them), and `vs eval <file>` needs the same. Post READY with the commit; I re-pack and re-gate.
+- B: K-1 goes next instead. Merge main a03a7af9dd8 now, as you proposed, and post READY.
