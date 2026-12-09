@@ -15,7 +15,9 @@ set -uo pipefail
 TOP="$(git rev-parse --show-toplevel)"
 cd "$TOP" || exit 1
 
-files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(clj|cljc|cljs)$' || true)
+# vendor/ is upstream's bytes, held identical by its PIN (vendor/eve/PIN): not this repo's Clojure, and outside `bb lint`'s
+# lint-paths, the full gate this one stands for (MEASURED 2026-12-09: eve's own files fail the fleet cljfmt as vendored)
+files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(clj|cljc|cljs)$' | grep -v '^vendor/' || true)
 if [ -n "$files" ]; then
   for t in cljfmt clj-kondo; do
     command -v "$t" > /dev/null || { echo "pre-commit: Clojure is staged and $t is not on PATH (pin: toolchain/pins.tsv)" >&2; exit 1; }

@@ -80,6 +80,16 @@
           (when (< off 0)
             (throw (ex-info (str "block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
       (swap! -stats (fn [s] (-> s (update :adopted + (count ks)) (update :batches inc))))
+      ;; the small value children these blocks carried inline (eve.net.route kind 5: learned into the cfg's inline
+      ;; index as each parent was believed) adopted now — they cost no request, so no read faults on them later
+      (let [inl (vec (keep (fn [k] (when-not (resident? k)
+                                     (when-let [bs (blobs/inline-of (:cfg at) k)] [k bs])))
+                           (distinct (mapcat (fn [[_ img]] (walk/child-keys (bytes/bin img))) imgs))))]
+        (doseq [[k bs] inl]
+          (let [off (adopt! k {:body bs :band nil})]
+            (when (< off 0)
+              (throw (ex-info (str "inline block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
+        (when (seq inl) (swap! -stats update :adopted + (count inl))))
       (note-children! at imgs)))
   nil)
 

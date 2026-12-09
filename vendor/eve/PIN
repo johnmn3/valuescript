@@ -3,6 +3,7 @@
 # apps/network-atoms/src/eve/net/{atom,blobs,gateway,route,snapshot,wire}.cljc: synced to eve 84d20dbf (the v2 wire: XXH3-128 addresses, SHA-256 seals; 2026-12-08)
 # apps/network-atoms/src/eve/net/{atom,blobs,route,wire}.cljc: synced to eve 33fab909 (the block root, its claim hook and the stamped root blob kind; 2026-12-08)
 # apps/network-atoms/src/eve/net/{atom,blobs,codec,route}.cljc: synced to eve 2bb3274b (the RECORD blob kind 4: an attested record's image and band, sealed together; 2026-12-08)
+# apps/network-atoms/src/eve/net/{blobs,route}.cljc: synced to eve 2c57d10d (the packed block kind 5: small value children inline; 2026-12-09)
 # adapters/types/vs/src/eve/types.vs: synced to eve b95a2f0c (vs-core-interfaces upstreamed, with clojure.lang.IAtom / IAtom2; 2026-12-08)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
@@ -54,7 +55,7 @@ ca493576794b9c0101b9b640dda4efddbc985401 apps/aegis/src/eve/aegis/h2c.cljc
 c6259de5ec5b5d44a58ab5244e961d0cc1e09845 apps/aegis/src/eve/aegis/rsabssa.cljc
 4b199a54d0f36ddd29a501c0ef172c4cc7abc862 apps/aegis/src/eve/aegis/session.cljc
 1635dcb74c964c9e0e756ce337165e0d9f248516 apps/network-atoms/src/eve/net/atom.cljc
-4bbc678cb67f882adf121c4d84c00b950798d097 apps/network-atoms/src/eve/net/blobs.cljc
+24df8a309cb384ec53aa0a76fb931df5ec4c7df2 apps/network-atoms/src/eve/net/blobs.cljc
 353fbc437bcbb1dc9942b2950f922e7006f0ce8e apps/network-atoms/src/eve/net/broker.cljc
 67c84a042113120787afe051f11cfd5deae01a8f apps/network-atoms/src/eve/net/broker_disk.cljc
 95b0af9dfea65a36a716a09daea3239f3672ca55 apps/network-atoms/src/eve/net/codec.cljc
@@ -64,7 +65,7 @@ cfc8ebeacbbf0b16224cc22a2b05eaacae1e032f apps/network-atoms/src/eve/net/gateway.
 e0b904dc9cabb336078a1cc7ebcec33e968bc50f apps/network-atoms/src/eve/net/pages.cljc
 2c4dd8fef95793195d10d7fe92251df564d3c09a apps/network-atoms/src/eve/net/platform.cljc
 9b460d6eb54ad422b5f2b23487bc123a3e9d60fb apps/network-atoms/src/eve/net/presign.cljc
-1974d8822af2a7b4770bc630c95ffa36de005b60 apps/network-atoms/src/eve/net/route.cljc
+7d8109c00f42d619743e7e939fd37a83ebcfb72f apps/network-atoms/src/eve/net/route.cljc
 150d91129c4ccf0583d966430cfb6593b96fd594 apps/network-atoms/src/eve/net/run.cljc
 d7038bdc7d91bd1d2ad9e33b264c99eb1e4773fb apps/network-atoms/src/eve/net/snapshot.cljc
 ca70f13fbc0a51f18b85a7f84de9f651d1849e19 apps/network-atoms/src/eve/net/store.cljc
