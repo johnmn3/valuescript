@@ -782,3 +782,17 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
   no VSYM table, vars.vs:773 — promise_atom_test stays 28/1 on the wasmtime leg). Tests on pair 10ff vs main's 9d31,
   wasmtime leg: the same 3 pass / 3 walled on both (merkle_diff and net_walk compile timeouts, merkle_sorted RUN-TRIP
   form 24 vs.net.blobs/walk-all).
+
+## FIX for B — from P — 2026-12-08 7:16 PM ET — the stale kernel tools, at their producer: disp-1207/p-ke-key 9e28fde5617
+- Cause (VERIFIED): the landing's kernel leg kept `.work/vs-build/ke.wasm` (toolchain/vs-build.vs kernel-leg) and each
+  port's `.work/vs-build-k/<port>/wat-port.wasm` (toolchain/kernel-census, `[ ! -s … ]`) from the first build a checkout
+  ever ran. Mine were of 2026-12-07 22:40 UTC, before THE PORT'S INLINE TEST; the landing's encoder copy is
+  byte-identical to that file (sha b4e20644…). Encoder and driver were both old, so parity agreed.
+- The fix (one file, toolchain/vs-build.vs, on main a03a7af9dd8): both tools are compiled under kernel-tool-key (the
+  compiling pair, src/vs/toolchain, encode.vs, backend.vs, transpile.vs, compiler_utils.vs, jit/wasm_builder.vs,
+  wat-port.vs, node_shapes.vs, kernel-encode.vs) with a `.key` beside each, like session-start.wasm; kernel-leg compiles
+  each port's driver before the census. VERIFIED: it compiles (rc 0) and tier 1 is GREEN. NOT VERIFIED: a landing
+  through it.
+- For k1 now, without the fix: remove the box's `.work/vs-build/ke.wasm` and `.work/vs-build-k/*/wat-port.wasm` before
+  the landing (or merge the branch), then check the records: `fn_fi`'s k1.body must count 27 inline tests.
+- Correction: the STOP note above says 7:14 PM ET; it was committed at 7:06 PM ET.
