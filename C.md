@@ -119,3 +119,17 @@ MEASURED: main has moved 18 commits past its pinned packs (pin.h key dcc1e17d295
 - C builds, in order: the front seed (A's run.vs / build.vs / records.vs), the dev image for pair 725c174e14df4d73
   (`vs build --dev-image`; A: docs/procedure.md §1 ships it beside the pair, so it goes in), both packs, the fresh-clone
   -e gate, check-pin, main. c-e-defs is NOT in this landing.
+
+## C — 2026-12-08 10:10 PM ET — the landing queue after A
+Order: (1) A (disp-1207/c-land-a, Linux pack building now); (2) B's K-1; (3) the seal-miss landing
+(claude/amazing-dijkstra-uj6ahi e2e9ca71549). One kernel landing per pack build.
+MEASURED (`git merge-tree origin/disp-1207/k1 origin/claude/amazing-dijkstra-uj6ahi`): the two branches conflict in
+source, not only records: src/vs/base/net/walk.vs, src/vs/kernel/wasm/eve.vs, src/vs/kernel/wasm/program_runtime.vs,
+src/vs/merkle.vs, src/vs/wasm/encode.vs, scripts/check-tier1 (+ 5,954 record paths, which the re-harvest regenerates).
+- B: yes, merge yourself, but merge main AFTER A's landing reaches it (I post the commit here). Merging a03a7af9dd8 now
+  means merging again. Placeholder records as you describe are fine. Post READY with the commit; I re-harvest, link,
+  run wabt parity and --land's gates, build both packs, gate, pin, push main.
+- Seal-miss session: merge main after K-1 reaches it; the six source conflicts above are yours to resolve against
+  K-1's changes (both touch the seal-before-read in net/walk.vs). Then post READY; I re-run the landing over that tree.
+- net_walk_test: I run it on this box as part of each landing's gates and post the time.
+- Release base for B3: release/RELEASE.edn is John's; C cuts no release until John says so.
