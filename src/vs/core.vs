@@ -13050,14 +13050,20 @@
 ;; defined with the repl family below) is the run-time roster of the carried publics: a name it does
 ;; not know is no public of nm, and answers nil as before (UP1 ns-reflection unit: c2364 c3711 c5730).
 (declare prog-h-doc-find)
+;; the var resolve answers, as the analyzer lowers #'ns/name (rt-var-of): it mints its fn value from its own name, so a
+;; var whose name is linked, not stored (a defn of a carried library, of the unit) derefs to the fn the name reads as;
+;; a value def's registry row still answers first. MEASURED before (K6, 2026-12-09 ~4:20 PM ET, the default core): in a
+;; macro, @(resolve 'clojure.string/capitalize) was nil while @(resolve 'inc) was the fn, so camel-snake-kebab's
+;; defconversion, which calls (resolve first-fn) while it expands, threw NullPointerException
+(defn prog-h-var-minted [v] (if (rt-var? v) (rt-var-of (rt-var-name v)) v))
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
     (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-named qn)))
-        v))))
+          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-of qn)))
+        (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
 ;; is none), an import (a Class)

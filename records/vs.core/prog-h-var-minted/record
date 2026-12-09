@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-var-minted
+source src/vs/core.vs
+span sha256:a6cae5f5e0e25a3b8a1bdf0b15e8cb2c8e806632b523640d950f536a49cfd4ed 75
+module fn fn.wasm sha256:19cc2227846052d7b62356614f44af4e85d95bd3b2a9ccb201319143bec4a8ec 490 kind=1
+leaf fn 0 "vs.core/rt-var?"
+leaf fn 1 "vs.core/rt-var-name"
+leaf fn 2 "vs.core/rt-var-of"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
