@@ -426,15 +426,18 @@
 
 (declare -overrides runtime-compiler)
 
+(declare install-deltas!)
+
 (defn install!
   "the vocabulary the evaluator calls through: the runtime's functions, then the REPL's own over them; and the runtime
-   compiler vs.core's eval family calls (UP1 C2, below)"
+   compiler vs.core's eval family calls (UP1 C2, below); then the records release's deltas (install-deltas!)"
   [cp]
   (reset! classpath (vec cp))
   (reset! ev/vocab (merge vocab/fns (-overrides)))
   ;; a call site compiles to a single-arity wrapper only for names the REPL does not override
   (reset! ev/vocab-arity (reduce (fn [m k] (dissoc m k)) vocab/by-arity (keys (-overrides))))
   (vs.core/rt-var-set! " vs-repl" runtime-compiler)
+  (install-deltas!)
   nil)
 
 (defn- -overrides
@@ -786,6 +789,79 @@
          s2 (dissoc @ev/ctx :out)]
      (swap! journal conj {:session id :ns ns0 :text text :kind (if file? "file" "")})
      [s2 rs])))
+
+;; ── THE RELEASE'S DELTAS IN THE EVALUATOR ────────────────────────────────────────────────────────────────────
+;; John 2026-12-09, "Finish that": `vs -e` and the REPL answer with the records release's deltas, as THE SESSION does
+;; (src/vs/main/build.vs delta-manifest). The evaluator is a whole program (toolchain/eval-any.vs, src/repl/repl.vs,
+;; nrepl.vs): its core is compiled in and it takes no record module (eval-any.wasm exports 8 names, the pair 31,207).
+;; So a delta reaches it as the REPL takes any redefinition: `vs hydrate` writes <cache>/vs/release/delta.forms
+;; (toolchain/release.vs delta-forms) — every definition cut after the pair, as its source, under a header
+;; `;; vs-delta <ns> <name> <kind> [a:<alias>=<lib> | r:<name>=<lib>]…` naming its namespace's aliases and refers —
+;; and install! evaluates each one whose namespace the vocabulary serves (builtin-ns?: one a user's form can name;
+;; another namespace's definitions reach no form here, and a require loads that namespace from its source, which is
+;; the release's), before every snap point, so the -e and REPL snapshots hold them and a run compiles nothing
+;; (vs.c keys both snapshots by delta.forms). Two passes: the second resolves a new definition another one names. A
+;; definition evaluated replaces the vocabulary's entry (for vs.core / clojure.core also the bare name, which every
+;; namespace resolves), which a call reads after the session's globals and before the program's own; a compiled
+;; caller inside the program keeps the body it was compiled with, as a record loaded over the pair does (report §2n).
+;; VS_RELEASE_DELTAS=0 turns it off. What did not evaluate is written to <cache>/vs/release/delta.evaluator.
+
+(defn- delta-cache []
+  (let [x (System/getenv "XDG_CACHE_HOME")]
+    (str (if (and x (not= x "")) x (str (System/getenv "HOME") "/.cache")) "/vs/release")))
+
+(defn- delta-blocks
+  "delta.forms's text -> [[ns name kind [opts] text] …]"
+  [t]
+  (let [close (fn [acc cur] (if cur (conj acc (conj (pop cur) (str/join "\n" (peek cur)))) acc))]
+    (loop [ls (str/split-lines t) cur nil acc []]
+      (if (empty? ls)
+        (close acc cur)
+        (let [l (first ls)]
+          (if (str/starts-with? l ";; vs-delta ")
+            (let [ws (vec (remove (fn [w] (= w "")) (str/split (subs l 12) #" ")))]
+              (recur (rest ls) [(nth ws 0 "") (nth ws 1 "") (nth ws 2 "") (subvec ws (min 3 (count ws))) []]
+                     (close acc cur)))
+            (recur (rest ls) (when cur (conj (pop cur) (conj (peek cur) l))) acc)))))))
+
+(defn- delta-eval!
+  "one block in a fresh context in its namespace -> true when every form evaluated"
+  [[nsn nm kind opts text]]
+  (reset! ev/ctx (assoc (new-session) :output-limit nil :no-check true :out (fn [_] nil)))
+  (out-reset!)
+  (ev/unwind-bindings!)
+  (r-in-ns (symbol nsn))
+  (doseq [o opts]
+    (let [i (str/index-of o "=") k (subs o 0 2) a (subs o 2 i) lib (subs o (inc i))]
+      (vs.core/rt-try-any
+        (fn [] (if (= k "a:") (r-alias (symbol a) (symbol lib)) (r-refer (symbol lib) :only [(symbol a)]))))))
+  (let [rs (eval-text text nil false)
+        ok (not (some (fn [r] (:error r)) rs))]
+    (ev/unwind-bindings!)
+    (when (and ok (= kind "fn") (contains? @ev/globals nm))
+      (let [v (get @ev/globals nm)
+            base (subs nm (inc (or (str/last-index-of nm "/") -1)))
+            core? (or (= nsn "vs.core") (= nsn "clojure.core"))
+            ks (if core? [base (str "clojure.core/" base) (str "vs.core/" base)] [nm])]
+        (swap! ev/vocab (fn [m] (reduce (fn [m k] (if (or core? (contains? m k)) (assoc m k v) m)) m ks)))
+        (swap! ev/vocab-arity (fn [m] (reduce dissoc m ks)))))
+    ok))
+
+(defn install-deltas! []
+  (when (not= "0" (System/getenv "VS_RELEASE_DELTAS"))
+    (let [d (delta-cache) t (try-slurp (str d "/delta.forms"))]
+      (when (and (string? t) (not= t ""))
+        (let [saved @ev/ctx
+              bs (filterv (fn [b] (builtin-ns? (nth b 0))) (delta-blocks t))
+              _ (doseq [b bs] (delta-eval! b))
+              bad (vec (remove delta-eval! bs))]
+          (reset! ev/ctx saved)
+          (out-reset!)
+          (vs.core/rt-try-any
+            (fn [] (spit (str d "/delta.evaluator")
+                         (str (- (count bs) (count bad)) " of " (count bs) " delta definitions evaluated\n"
+                              (apply str (map (fn [b] (str "NOT " (nth b 1) "\n")) bad))))))
+          nil)))))
 
 ;; ── the runtime compiler: eval, load-string, load-file, macroexpand-1, macroexpand, in-ns (UP1 C2) ──────────
 ;; vs.core's eval family calls the " vs-repl" var (core.vs prog-h-repl; a key no program spells) with an op and its

@@ -1364,6 +1364,30 @@ static char *snap_env(void) {
   free(v);
   return t;
 }
+/* THE RELEASE'S DELTAS (John 2026-12-09, "Finish that"): the -e and REPL evaluators take the records release's deltas
+ * after the pair as source (<cache home>/vs/release/delta.forms, `vs hydrate`'s; src/vs/repl/session.vs
+ * install-deltas!, before each snap point), so a snapshot is of one delta.forms: its size and mtime join the key, and a
+ * hydrate that rewrites it makes the next prepare (`vs upgrade`) build a new snapshot. One stat a launch. */
+static void snap_key_deltas(sha256 *s, const char *home) {
+  char p[PATH_MAX + 64], b[96];
+  struct stat st;
+  long long sec;
+  long nsec;
+  snprintf(p, sizeof p, "%s/vs/release/delta.forms", home);
+  if (stat(p, &st) != 0) return;
+#ifdef __APPLE__
+  sec = (long long) st.st_mtimespec.tv_sec;
+  nsec = (long) st.st_mtimespec.tv_nsec;
+#elif defined(_WIN32)
+  sec = (long long) st.st_mtime;
+  nsec = 0;
+#else
+  sec = (long long) st.st_mtim.tv_sec;
+  nsec = (long) st.st_mtim.tv_nsec;
+#endif
+  int n = snprintf(b, sizeof b, "deltas:%lld:%lld.%09ld\n", (long long) st.st_size, sec, nsec);
+  sha_update(s, b, (size_t) n);
+}
 /* the snapshot's directory for this tree, working directory and environment; 0 when this line is not one it takes */
 static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   char slot[PATH_MAX + 128], home[PATH_MAX], hex[65];
@@ -1390,6 +1414,7 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   sha_update(&s, ROOT, strlen(ROOT));
   sha_update(&s, "\n", 1);
   sha_update(&s, env, strlen(env));
+  snap_key_deltas(&s, home);
   sha_hex(&s, hex);
   free(env);
   snprintf(dir, dn, "%s/vs/run-e-snap/%s", home, hex);
@@ -2046,6 +2071,7 @@ static int repl_snap_dir(char *dir, size_t dn) {
   sha_update(&s, ROOT, strlen(ROOT));
   sha_update(&s, "\n", 1);
   sha_update(&s, env, strlen(env));
+  snap_key_deltas(&s, home);
   sha_hex(&s, hex);
   free(env);
   snprintf(dir, dn, "%s/vs/repl-snap/%s", home, hex);

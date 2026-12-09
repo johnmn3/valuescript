@@ -43,6 +43,7 @@
    Exit 0 · 1 REFUSED (the reason printed) · 2 usage."
   {:vs/lang true}
   (:require [clojure.string :as str]
+            [vs.toolchain.records :as recs]
             [vs.toolchain.release :as rel]
             [vs.toolchain.sha256 :as sha]))
 
@@ -373,6 +374,56 @@
     (refreeze-again! tree store h)
     (refreeze-commit! tree store h)))
 
+(defn- rec-field [t k] (some (fn [l] (when (str/starts-with? l (str k " ")) (subs l (inc (count k))))) (str/split-lines t)))
+
+(defn- ns-opts
+  "an ns form's text -> [ns-name [\"a:<alias>=<lib>\" | \"r:<name>=<lib>\" …]] (its :require clauses), or nil"
+  [text]
+  (let [f (try (read-string text) (catch Exception _ nil))]
+    (when (and (seq? f) (= 'ns (first f)) (symbol? (second f)))
+      [(str (second f))
+       (vec (mapcat (fn [c]
+                      (when (and (seq? c) (= :require (first c)))
+                        (mapcat (fn [spec]
+                                  (when (vector? spec)
+                                    (let [lib (str (first spec)) m (apply hash-map (rest spec))]
+                                      (concat (when-let [a (get m :as)] [(str "a:" a "=" lib)])
+                                              (when (sequential? (get m :refer))
+                                                (map (fn [x] (str "r:" x "=" lib)) (get m :refer)))))))
+                                (rest c))))
+                    (drop 2 f)))])))
+
+(defn- delta-forms
+  "THE DELTAS FOR THE EVALUATORS (John 2026-12-09, \"Finish that\"): `vs -e` and the REPL are whole programs that take
+   no record module, so what the deltas after the pair changed reaches them as source: each record's newest definition,
+   found in this tree's source by its span digest (records.py source_span), headed `;; vs-delta <ns> <name> <kind>
+   <opts>` with its namespace's aliases and refers (ns-opts). vs.repl.session/install-deltas! evaluates them before the
+   snap points. -> [text written missing]"
+  [tree late]
+  (let [rmap (reduce (fn [m d] (reduce (fn [m r] (assoc m r (get (:ents d) (str r "/record")))) m (rel/record-dirs (:ents d))))
+                     {} late)
+        srcs (atom {})
+        src-of (fn [s] (or (get @srcs s)
+                           (let [t (read-bytes (str tree "/" s))
+                                 fs (when t (map-indexed (fn [i [a b]] [i (subs t a b)]) (recs/split-forms t)))
+                                 v {:by (into {} (map (fn [[i x]] [(sha/hex x) [i x]]) fs))
+                                    :ns (some (fn [[_ x]] (when (str/starts-with? x "(ns ") (ns-opts x))) fs)}]
+                             (swap! srcs assoc s v) v)))
+        found (keep (fn [[_ t]]
+                      (let [nm (rec-field t "name") s (rec-field t "source") sp (rec-field t "span")
+                            dg (when sp (let [x (subs sp (inc (str/index-of sp ":")))] (subs x 0 (or (str/index-of x " ") (count x)))))
+                            kind (let [m (rec-field t "module")] (if m (subs m 0 (or (str/index-of m " ") (count m))) "fn"))]
+                        (if-let [v (and nm s dg (src-of s))]
+                          (if-let [[i x] (get (:by v) dg)]
+                            (let [[nsn opts] (or (:ns v) [(subs nm 0 (or (str/last-index-of nm "/") 0)) []])]
+                              {:key [s i] :text (str ";; vs-delta " nsn " " nm " " kind
+                                                     (apply str (map (fn [o] (str " " o)) opts)) "\n" x "\n")})
+                            {:missing nm})
+                          {:missing (or nm "?")})))
+                    (filter second rmap))
+        ok (sort-by :key (filter :text found))]
+    [(apply str (map :text ok)) (count ok) (count (filter :missing found))]))
+
 (defn- hydrate! [tree store cache & [prebuilt host]]
   (let [t0 (now)
         m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
@@ -418,6 +469,12 @@
       (wasi/path-rename (str cache "/delta.manifest.tmp") (str cache "/delta.manifest"))
       (write-bytes! (str cache "/delta.pair") (str (if pr (:sha256 pr) "") "\n"))
       (println (str "RELEASE delta rows: " (count rows) " (deltas after the pair: " (count late) ")"))
+      ;; the same definitions as source for the -e and REPL evaluators (delta-forms; vs.c keys their snapshots by it)
+      (let [[ft n miss] (delta-forms tree late)]
+        (write-bytes! (str cache "/delta.forms.tmp") ft)
+        (wasi/path-rename (str cache "/delta.forms.tmp") (str cache "/delta.forms"))
+        (println (str "RELEASE delta forms: " n " definitions for the evaluators"
+                      (if (pos? miss) (str ", " miss " not found in this tree's sources (the evaluators answer their old bodies)") ""))))
       ;; this host's objects of every delta after the pair, laid into <prebuilt>/<key>/<host>/module.so: a launch loads
       ;; the delta rows and compiles nothing (an object already there is kept: its key is its content)
       (when (and prebuilt host)
