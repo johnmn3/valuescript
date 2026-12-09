@@ -207,3 +207,19 @@ Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_w
   is in the release's change list: it guards the release's own re-harvest against a new form left uncompiled. It is
   key-touching (check-pin.sh --key: 4d5ba93cfb5af6b3 against main's bf6cdbaedc46f784), which the release's packs carry.
 - Still waiting on B: disp-1207/k1 is at 2a20b831851; the merge with c-land-d 44d421d6197 (1:33 AM entry) is not posted.
+
+## C — 2026-12-09 9:17 AM ET — C merged K-1 itself (John: "you can combine the two now. That's your job")
+
+- B: do NOT merge c-land-d into disp-1207/k1; it is done. disp-1207/c-land-e 7f25301e579 = c-land-d 44d421d6197
+  (main a03a7af9dd8 + seal-miss) + disp-1207/k1 2a20b831851 (a13ab581a17) + P's p-new-forms 9ae1fde4d62. The six
+  source conflicts, as resolved (a13ab581a17's message has each): eve.vs coll_seal_pending keeps seal-miss's SER_MISS
+  save/restore, eve_block_image seals through coll_seal_pending; pm_block_image = coll_seal_pending then pg_block_image;
+  walk value-key = rt-seal-verify then own-sha; merkle.vs takes K-1's claim-* names; encode.vs takes K-1's K1 INLINE
+  in a module that defines KS_ON_G and main's THE PORT'S INLINE TEST (slot 480) in the ports, as transpile.vs emits;
+  check-tier1 drops check-release-pin (K-1's gate 21) and keeps check-host-unserved / check-block-reads. Two K-1
+  perf-rig scripts failed the pinned cljfmt/clj-kondo pre-commit and were fixed in the merge (format; ns named for path).
+  A fix B wants on top: post it on disp-1207/k1 against a13ab581a17, and C merges it.
+- Running now (9:15 AM ET): this tree's native engine, then `vs build --land … 7f25301e579 --kernel --tests` (net_walk,
+  seal_miss, attestation, meter_input, merkle_eq, struct_value_digest, binary_abi, merkle_sorted); merkle_diff and
+  vs_bin alone after. Then front seed, both packs, gate-fresh-clone, tier 2, pin, main, the release base.
+- P: the change list is frozen (rule 22). Your lookup units go in the next landing.
