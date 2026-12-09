@@ -95430,6 +95430,23 @@
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
          c))
      ;; ── THE NTH DOOR AT THE CALL ── end
+     ;; ── THE STR DOOR AT THE CALL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; (vs.core/rt-str2-door a b) — a program's (str a b) at the site (analyzer.vs sd-str-form): core.vs prog--str--2's
+     ;; first arm, test for test — a TEXT a (rt-text?: $textp) and a NUMBER b (rt-num?: b > 0, signed, and $isnumf) — is
+     ;; rt-scat-int's one leaf ($rk_scat_int: an integer's digits written straight in, any other number through its
+     ;; text), which this row answers; for every other pair it answers a, and the site calls prog--str--2 as it is. Were
+     ;; an answer ever a itself, the site's miss would call prog--str--2, which answers the same pair the same: "no door"
+     ;; costs a call, never an answer. The leaf is the caller's scope's, as rt-scat-int's is when prog--str--2 calls it,
+     ;; less prog--str--2's own frame and scope.
+     ;; MEASURED before (pair 220fc409133a1236, perf of the scoreboard, /dev/shm/p-prof/Gsd.data, str-concat's 340
+     ;; samples, 2026-12-09): prog--str--2 held 139 — its scope's open and close 63, rt-text? and rt-num? 10, the leaf 60.
+     (wasm/defn pm_str2_door {:export "prog:vs.core/rt-str2-door"} [a b]
+       (wasm/when (textp a)
+         (wasm/when (wasm/> b 0)
+           (wasm/when (isnumf b)
+             (wasm/return (rk_scat_int a b)))))
+       a)
+     ;; ── THE STR DOOR AT THE CALL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

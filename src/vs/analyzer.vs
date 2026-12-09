@@ -4884,6 +4884,41 @@
     (if direct?
       body
       (gd-let (let [b (gd-bind (gd-bind (reader-accum-new) c cn) k kn)] (if three? (gd-bind b d dn) b)) body))))
+;; ── THE STR DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
+;; A program namespace's (str a b) asks one kernel row at the site: rt-str2-door (program_runtime $pm_str2_door) answers
+;; core.vs prog--str--2's first arm itself — a text a and a number b, rt-scat-int's one leaf — and for every other pair it
+;; answers a, and the site calls prog--str--2 as it is (a miss pays one row more). A hit saves core's frame and its
+;; scope's open and close around the leaf. MEASURED before (pair 220fc409133a1236, perf of the scoreboard,
+;; /dev/shm/p-prof/Gsd.data, 2026-12-09): of str-concat's 340 samples prog--str--2 held 139, its scope 63 of them.
+;; THE GET DOOR's sites (gd-site?), and more: not in a namespace marked --vs-java, whose `str` is vs.interop/java-str
+;; (java-core-name), and a bare head only where the namespace does not define str itself. The operands are read where
+;; they are used only when both are symbols; otherwise both are bound first, in order — a literal too, since the door's
+;; "no door" answer is told by identity with a, and a literal read twice need not be one block.
+(defn sd-str-call? [head form scope ns]
+  (if (= (form-count form) 3)
+    (if (sbv-core-fn-head? head "str" scope ns)
+      (if (gd-site? ns)
+        (if (vs.analyzer-scope/nsc-defs-has? ns "--vs-java")
+          false
+          (if (nil? (reader-symbol-ns head)) (not (vs.analyzer-scope/nsc-defs-has? ns "str")) true))
+        false)
+      false)
+    false))
+(defn sd-str-form [a b]
+  (let [direct? (if (reader-symbol? a) (reader-symbol? b) false)
+        n (mx-next-n)
+        as (if direct? a (reader-symbol (str "a__sd" n)))
+        bs (if direct? b (reader-symbol (str "b__sd" n)))
+        r (reader-symbol (str "r__sd" n))
+        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-str2-door" "vs.core") as bs)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--str--2" "vs.core") as bs))
+                                               r)))]
+    (if direct?
+      body
+      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) bs) b)
+              body))))
 ;; (nth v i): rt-nth-door answers a kernel VEC at a number index ($k7nthv, which both of prog--nth--2's VEC arms reach);
 ;; every other pair it answers v, and prog--nth--2 decides it
 (defn gd-nth-form [v i]
@@ -4946,6 +4981,8 @@
     (qualified-method-head? head form)                           ;; (C/.m x args…), Clojure 1.12's qualified method
       (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (reader-symbol (reader-symbol-name head))) (form-slice form 1)))
                   scope ns opts)
+    (sd-str-call? head form scope ns)                            ;; (str a b): THE STR DOOR AT THE CALL
+      (vs-analyze (sd-str-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (gd-get-call? head form scope ns)                            ;; (get c k) · (get c k d): THE GET DOOR AT THE CALL
       (vs-analyze (gd-get-form (form-nth form 1) (form-nth form 2)
                                (if (= (form-count form) 4) (form-nth form 3) nil) (= (form-count form) 4))
