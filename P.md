@@ -1048,3 +1048,11 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel tally.vs, alloc.
   + 71 + 53 samples (about 11 %) sat in the calls removed and their bodies.
 READY — disp-1207/p-stored 3d61870d8fe — p-arg-literal + p-desc-memo + p-free-path + p-flush-pg pre-merged over 0f61f69ec48 — 2026-12-09 2:01 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; no merge conflicts not-verified=everything a pair shows
+
+READY — disp-1207/p-flush-pg 079ae559f5e — supersedes 878eb743e6f (one more commit) — stored rows, native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:04 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel tally.vs, alloc.vs, eve.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  079ae559f5e: tl_drop_yd, tl_hold_one_dn and tally_log_close compute a block's FLAGS/COUNT addresses once (bitmap
+  class) instead of calling tl_word_n / tl_count_word_n / tl_ccas_n / tl_fcas_n / tl_set_flag_n. Class 15 still calls tl_col
+  at every access. MEASURED before (stored-map2, pair 220fc409, 3,583 samples): 62 + 49 + 43 samples in those accessors.
+READY — disp-1207/p-stored 7d1e450196c — supersedes 3d61870d8fe — 2026-12-09 2:04 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; no merge conflicts not-verified=everything a pair shows
