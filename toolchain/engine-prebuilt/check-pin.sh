@@ -36,11 +36,14 @@
 # take as source before their snap points (vs.repl.session/install-deltas!). No packed artifact is built from those files
 # but through the pair (src/vs/kernel/wasm/, in the key: a landing moves it) — the core variants are the pair's, and the
 # packed programs link the pair's core — and none is a front source (src/vs/main/front.sources: 0 of 165, 2026-12-09).
+# test/ AND scripts/ ARE OUT OF THE KEY (John 2026-12-09: "The whole point of this was to stop these 'whole repack's."):
+# no packed artifact is built from them — build-and-pack.sh and pack.sh read neither, and the packed programs name them
+# only as paths they run at runtime (vs test, the gate) — so a test or a script edit needs no pack.
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
 src_key() {
   { echo; git grep -h '^source ' "$1" -- records/ 2>/dev/null | sed 's/^source //' | sort -u || true; } > "${TMPDIR:-/tmp}/check-pin-src.$$"
-  git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release|records)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' |
+  git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release|records|test|scripts)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' |
     awk -F'\t' 'NR==FNR{s[$0]=1;next} !($2 in s)' "${TMPDIR:-/tmp}/check-pin-src.$$" - | sha16
   rm -f "${TMPDIR:-/tmp}/check-pin-src.$$"
 }
