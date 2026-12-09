@@ -235,15 +235,24 @@
         changed (into {} (filter (fn [[k bs]] (not= bs (get cur k))) mine))
         gone (sort (filter (fn [k] (and (str/starts-with? k "records/") (not (contains? mine k)))) (keys cur)))
         ;; a tree behind the chain (another agent's delta landed after this tree's records were built) would revert it:
-        ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it
+        ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it —
+        ;; unless its definition was minted anew: a re-mint can reproduce an older module or position table byte for byte
+        ;; (landing over 2566f5e160d, 2026-12-09: vs.core/vs-merge's fn.wasm and pos equal base 0.9.5's under minter
+        ;; fcd4192b7ff4b5b6), but its record file names the new mint. A tree behind the chain carries the older record
+        ;; file too, so the definition's record decides: new (changed, and no older version) is a re-mint, accepted
+        superseded (fn [k bs] ;; the delta whose write superseded these bytes, when they are an older version; else nil
+                     (loop [vs (cons [nil (get base-ents k)] (map (fn [d] [d (get (:ents d) k)]) prior)) older nil]
+                       (when (seq vs)
+                         (let [[d b] (first vs)]
+                           (if (and older (some? b)) d
+                               (recur (rest vs) (or older (and (some? b) (= b bs)))))))))
+        reminted? (fn [k] (let [r (str (def-dir k) "/record") bs (get changed r)]
+                            (and (some? bs) (nil? (superseded r bs)))))
         _ (doseq [[k bs] changed]
-            (loop [vs (cons [nil (get base-ents k)] (map (fn [d] [d (get (:ents d) k)]) prior)) older nil]
-              (when (seq vs)
-                (let [[d b] (first vs)]
-                  (when (and older (some? b))
-                    (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
-                                         " — the tree is behind the release; merge and rebuild, then cut") {})))
-                  (recur (rest vs) (or older (and (some? b) (= b bs))))))))
+            (when-let [d (superseded k bs)]
+              (when-not (reminted? k)
+                (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
+                                     " — the tree is behind the release; merge and rebuild, then cut") {})))))
         ;; … and a deletion of an entry a delta wrote is refused when the tree shows none of that delta's writes (it never
         ;; had the entry: it is behind, not deleting)
         saw? (fn [d] (some (fn [[e bs]] (and (not (str/starts-with? e "META-INF/")) (= (get mine e) bs))) (:ents d)))
