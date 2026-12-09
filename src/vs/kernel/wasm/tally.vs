@@ -1393,17 +1393,24 @@
      ;; T3 (2026-12-03): the same with d's geometry n = tl_dn(d) in hand too — tl_hold_one_d's body from its (tl_dn d) on,
      ;; unchanged; a caller that already holds n (tally_scope_close's vn) passes it instead of a second tl_dn. Exact: tl_dn's
      ;; inputs are the page's CLASS_IDX and TOTAL_BLOCKS, written once at mint (the T1 note at tl_dn_pg)
+     ;; P, 2026-12-09: the FLAGS and COUNT fields' addresses once for a bitmap class (n >= 0: d + n * 4 * col, tl_col_n's
+     ;; arm), and the counted and publish arms' tl_word_n / tl_count_word_n / tl_set_flag_n / tl_ccas_n / tl_fcas_n
+     ;; written out over them; class 15 (n -1) asks tl_col at each access, as tl_col_n did — the same atomics on the same
+     ;; words in the same order (the refusal and the publish-add loop keep the calls). MEASURED before on pair
+     ;; 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): the accessors under tl_hold_one_dn 49 of 3,583 samples
      (wasm/defn- tl_hold_one_dn [b d n leaf]
        (wasm/let [t :- :i32 0
                c :- :i32 0
                nt :- :i32 0
-               k :- :i32 0]
+               k :- :i32 0
+               fa :- :i32 (wasm/+ d (wasm/* (wasm/* n 4) (wasm/global-get TL_COL_FLAGS)))
+               ca :- :i32 (wasm/+ d (wasm/* (wasm/* n 4) (wasm/global-get TL_COL_COUNT)))]
          (wasm/when (wasm/zero? d) (wasm/return 0))
          (wasm/block done
            (wasm/loop again
-             (wasm/set! t (tl_word_n d n))
+             (wasm/set! t (wasm/atomic-load :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa)))
              (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
-               (wasm/set! c (tl_count_word_n d n))
+               (wasm/set! c (wasm/atomic-load :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_COUNT)) ca)))
                (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 0))
                ;; claimed by a flush: the block is being freed, so a hold of it is a dangling reference in the caller
                (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
@@ -1414,7 +1421,9 @@
                (wasm/when (wasm/zero? c)
                  (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_QUEUED))
                    (wasm/drop (tl_set_flag_n d n (wasm/global-get TALLY_F_TAKEN)))))
-               (wasm/br-if again (wasm/not= (tl_ccas_n d n c (tl_inc c)) c))
+               (wasm/br-if again (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_COUNT)) ca)
+                                              c (tl_inc c))
+                                            c))
                (wasm/when (wasm/zero? c) (tl_cnt_a (wasm/global-get TALLY_CNT_TAKEN_OFF) 1))
                (tl_cnt_a (wasm/global-get TALLY_CNT_HOLDS_OFF) 1)
                (wasm/return 0))
@@ -1441,13 +1450,15 @@
              (wasm/when leaf (wasm/set! nt (wasm/bit-or nt (wasm/global-get TALLY_F_LEAF))))
              (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
                (wasm/set! nt (wasm/bit-or nt (wasm/global-get TALLY_F_LOGHELD))))
-             (wasm/br-if again (wasm/not= (tl_fcas_n d n t nt) t))
+             (wasm/br-if again (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa)
+                                            t nt)
+                                          t))
              ;; D58 MOVE 1 (E7): the publish arm decides on the COUNT word, the same word the flush claims with --
              ;; CAS 0 -> k (k = 2 when the LOGGED/log-hold case applies, else 1: the two values the rmw-add this
              ;; replaces could produce from a legitimate uncounted 0). No pre-check anywhere: this CAS and the
              ;; flush's claim CAS (0 -> CDEAD) serialize on one word; exactly one wins.
              (wasm/set! k (wasm/if (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)) 2 1))
-             (wasm/set! c (tl_ccas_n d n 0 k))
+             (wasm/set! c (wasm/atomic-rmw-cas :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_COUNT)) ca) 0 k))
              (wasm/when (wasm/not= c 0)
                (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
                  ;; claimed by a flush: undo this call's flags-CAS -- only while the count still reads CDEAD
@@ -1723,14 +1734,22 @@
          2))
      ;; the drop with x's descriptor d (non-zero) and its geometry n (tl_dn) in hand — T1 items 1-2: one page derivation
      ;; a drop, where each field access and the enqueue's park stamp (a second tl_desc of the same block) paid their own
+     ;; P, 2026-12-09: the FLAGS and COUNT fields' addresses once for a bitmap class (n >= 0: d + n * 4 * col, tl_col_n's
+     ;; arm), and tl_word_n / tl_count_word_n / tl_ccas_n / tl_set_flag_n written out over them; class 15 (n -1) asks
+     ;; tl_col at each access, as tl_col_n did — the same atomics on the same words in the same order. MEASURED before
+     ;; on pair 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): the four accessors under tl_drop_yd 62 of
+     ;; 3,583 samples
      (wasm/defn- tl_drop_yd [x d n]
-       (wasm/let [c :- :i32 0]
-         (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d n) (wasm/global-get TALLY_F_PUB)))   ;; a hold never taken
+       (wasm/let [c :- :i32 0
+               fa :- :i32 (wasm/+ d (wasm/* (wasm/* n 4) (wasm/global-get TL_COL_FLAGS)))
+               ca :- :i32 (wasm/+ d (wasm/* (wasm/* n 4) (wasm/global-get TL_COL_COUNT)))]
+         (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-load :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa))
+                                              (wasm/global-get TALLY_F_PUB)))   ;; a hold never taken
            (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
            (wasm/return 0))
          (wasm/block done
            (wasm/loop again
-             (wasm/set! c (tl_count_word_n d n))
+             (wasm/set! c (wasm/atomic-load :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_COUNT)) ca)))
              (wasm/when (wasm/= c (wasm/global-get TALLY_CPERM)) (wasm/return 1))
              ;; already parked (a second drop of one hold), or claimed by a flush
              (wasm/when (wasm/zero? c)
@@ -1739,13 +1758,17 @@
              (wasm/when (wasm/= c (wasm/global-get TALLY_CDEAD))
                (tl_cnt (wasm/global-get TALLY_CNT_UNHELD_OFF) 1)
                (wasm/return 0))
-             (wasm/br-if again (wasm/not= (tl_ccas_n d n c (wasm/- c 1)) c))))
+             (wasm/br-if again (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_COUNT)) ca)
+                                            c (wasm/- c 1))
+                                          c))))
          (tl_cnt_a (wasm/global-get TALLY_CNT_DROPS_OFF) 1)
          (wasm/when (wasm/not= c 1) (wasm/return 1))
          (tl_cnt_a (wasm/global-get TALLY_CNT_ZEROS_OFF) 1)
          ;; THE TOSS'S FLUSH GATE: one more zero this thread parked since its last advancing flush (a global, no memory)
          (wasm/global-set ThreadUnsafe_TALLY_ZPEND (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 1))
-         (wasm/when (wasm/zero? (tl_set_flag_n d n (wasm/global-get TALLY_F_QUEUED)))
+         (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-rmw-or :i32 (wasm/if (wasm/< n 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa)
+                                                                  (wasm/global-get TALLY_F_QUEUED))
+                                              (wasm/global-get TALLY_F_QUEUED)))
            (wasm/when (wasm/zero? (tl_enqueue_d x d n))
              ;; not queued and not pended (no pend chunk could be made — a counted leak): QUEUED goes back, so its next zero queues it
              (wasm/drop (tl_take_flag_n d n (wasm/global-get TALLY_F_QUEUED)))))
@@ -2651,6 +2674,7 @@
                lso :- :i32 0
                ldo :- :i32 0
                lx :- :i32 0
+               fa :- :i32 0
                freed :- :i32 0]
          (wasm/when (wasm/zero? lg) (wasm/return 0))
          (wasm/set! outer (wasm/i32-load (wasm/+ lg 8) :memory data))
@@ -2759,6 +2783,11 @@
                    ;; T1 items 1-2: the entry's page geometry once (the loop paid a page derivation for each of its up to
                    ;; five field accesses, and the LOG'S HOLD drop a second tl_desc of the same block)
                    (wasm/set! dn (tl_dn d))
+                   ;; P, 2026-12-09: the FLAGS field's address once per entry for a bitmap class (dn >= 0: d + dn * 4 * col,
+                   ;; tl_col_n's arm); each tl_word_n / tl_fcas_n below written out over it (class 15, dn -1, keeps tl_col)
+                   ;; — the same atomics on the same word. MEASURED before on pair 220fc409133a1236, stored-map2
+                   ;; (/dev/shm/p-prof/Gsm.data): tl_word_n and tl_fcas_n under tally_log_close 43 of 3,583 samples
+                   (wasm/set! fa (wasm/+ d (wasm/* (wasm/* dn 4) (wasm/global-get TL_COL_FLAGS))))
                    ;; 1BRC Unit 1 (PLANS.md Area 2 Option D (2)): LOGGED and LOGHELD taken in ONE CAS of the flags word that
                    ;; REQUIRES LOGGED (t: the word it replaced; 0 when LOGGED was clear — then nothing is cleared and nothing
                    ;; dropped, as before). Whoever clears LOGGED owns LOGHELD with it, so a LOGHELD another log's close or
@@ -2768,20 +2797,22 @@
                    ;; PUB, so a t with LOGHELD never reaches the free below, and PUB is still read after the take as before
                    (wasm/block taken
                      (wasm/loop again
-                       (wasm/set! t (tl_word_n d dn))
+                       (wasm/set! t (wasm/atomic-load :i32 (wasm/if (wasm/< dn 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa)))
                        (wasm/when (wasm/zero? (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED)))
                          (wasm/set! t 0)
                          (wasm/br taken))
                        (wasm/br-if taken
-                         (wasm/= (tl_fcas_n d dn t
-                                            (wasm/bit-and t (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_LOGGED)
-                                                                                        (wasm/global-get TALLY_F_LOGHELD))
-                                                                          -1)))
+                         (wasm/= (wasm/atomic-rmw-cas :i32 (wasm/if (wasm/< dn 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa)
+                                   t
+                                   (wasm/bit-and t (wasm/bit-xor (wasm/bit-or (wasm/global-get TALLY_F_LOGGED)
+                                                                              (wasm/global-get TALLY_F_LOGHELD))
+                                                                 -1)))
                                  t))
                        (wasm/br again)))
                    (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_LOGGED))
                      (wasm/when (wasm/zero? won)
-                       (wasm/when (wasm/zero? (wasm/bit-and (tl_word_n d dn) (wasm/global-get TALLY_F_PUB)))
+                       (wasm/when (wasm/zero? (wasm/bit-and (wasm/atomic-load :i32 (wasm/if (wasm/< dn 0) (tl_col d (wasm/global-get TL_COL_FLAGS)) fa))
+                                                            (wasm/global-get TALLY_F_PUB)))
                          (wasm/when (tl_freeable b)
                            (wasm/when (wasm/= (tl_lost_free b) 1)
                              (tl_trace_note b)
