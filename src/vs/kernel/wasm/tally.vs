@@ -448,8 +448,16 @@
          (wasm/set! n (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
          (wasm/set! rel (wasm/- v (wasm/+ page doff)))
          (wasm/when (wasm/>=u rel (wasm/* n bs)) (wasm/return 0))             ;; before the blocks (wraps) or past the last
-         (wasm/set! idx (wasm/div-u rel bs))
-         (wasm/when (wasm/not= (wasm/* idx bs) rel) (wasm/return 0))          ;; inside a block, not its first byte
+         ;; inside a block, not its first byte → 0. Block classes 0–5 (4 … 128 bytes) are powers of two: their index is a
+         ;; shift, their alignment a mask — the native engine's divide was 7–11 % of a lookup row's scope close (MEASURED
+         ;; 2026-12-09, perf on the lk3 kw-lookup probe). bs = 0 never reaches here: rel >=u 0 returned above.
+         (wasm/if (wasm/zero? (wasm/bit-and bs (wasm/- bs 1)))
+           (wasm/do
+             (wasm/when (wasm/bit-and rel (wasm/- bs 1)) (wasm/return 0))
+             (wasm/set! idx (wasm/shr-u rel (wasm/i32-ctz bs))))
+           (wasm/do
+             (wasm/set! idx (wasm/div-u rel bs))
+             (wasm/when (wasm/not= (wasm/* idx bs) rel) (wasm/return 0))))
          ;; the STATUS column's entry for idx: the columns end at DATA_OFF, the STATUS column first (desc_bytes_for, inline)
          (wasm/+ (wasm/- (wasm/+ page doff)
                          (wasm/bit-and (wasm/+ (wasm/* n (wasm/global-get DESC_COL_BYTES_BM)) 15) -16))
