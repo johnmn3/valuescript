@@ -475,12 +475,10 @@
                               ds)]
       (assoc ents meta-manifest (if (seq rows) (str (str/join "\n" rows) "\n") "")))))
 
-(defn cut-delta
-  "a delta jar's bytes over base / parent (shas), for `library`, from {entry bytes} and delta.manifest rows
-   [[entry kind name basis]…]; the cap proof runs first over the post-delta image (the touched records and every
-   record whose closure contains one) against bundle, and refuses a record of another library without an owner grant.
-   base-ents and prior are the base's entries and the chain below (load-delta maps)."
-  [{:keys [base parent library owner-grants base-ents prior bundle ents rows]}]
+(defn- delta-touches
+  "{record basis} of a delta's rows; refuses a record with two bases, and a record of another library without an owner
+   grant (a delta may only redefine its own library's Vars)"
+  [library owner-grants bundle rows]
   (let [touches (reduce (fn [m [_ _ nm basis]]
                           (when (and (contains? m nm) (not= (get m nm) basis)) (fail :release/delta (str "record " nm " has two bases in one delta") {}))
                           (assoc m nm basis)) {} rows)
@@ -490,17 +488,33 @@
         (when-not (or (= lib library) (contains? grants lib))
           (fail :release/cap-refused (str "CAP REFUSED: the delta for " library " redefines " nm " of library " (pr-str lib)
                                           " with no owner grant (a delta may only redefine its own library's Vars)") {:record nm :library lib}))))
-    (let [mtext (str (str/join "\n" (map (fn [r] (str/join " " r)) rows)) "\n")
-          provisional {:ents (assoc ents meta-delta mtext)}
-          image (image-records (fold base-ents (conj (vec prior) provisional)))
-          checked (reverse-closure image (keys touches))
-          v (verdict bundle image checked)
-          caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs (reduce into #{} (vals (:reach v)))})
-                                      :image {:delta true :base base :parent parent :library library :owner-grants (into #{} grants)
-                                              :files (count ents) :touches touches
-                                              :reach (into {} (filter (fn [[n _]] (contains? touches n)) (:reach v)))
-                                              :cap-verdict {:ok true :checked (:checked v) :against (bundle-sha bundle)}}))]
-      (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) (assoc ents meta-caps caps meta-delta mtext))))))
+    touches))
+
+(defn- delta-mtext [rows] (str (str/join "\n" (map (fn [r] (str/join " " r)) rows)) "\n"))
+
+(defn- delta-jar
+  "a delta jar's bytes: its entries, its delta.manifest and the caps entry carrying the verdict v"
+  [{:keys [base parent library owner-grants ents touches mtext v bundle]}]
+  (let [caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs (reduce into #{} (vals (:reach v)))})
+                                    :image {:delta true :base base :parent parent :library library :owner-grants (into #{} owner-grants)
+                                            :files (count ents) :touches touches
+                                            :reach (into {} (filter (fn [[n _]] (contains? touches n)) (:reach v)))
+                                            :cap-verdict {:ok true :checked (:checked v) :against (bundle-sha bundle)}}))]
+    (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) (assoc ents meta-caps caps meta-delta mtext)))))
+
+(defn cut-delta
+  "a delta jar's bytes over base / parent (shas), for `library`, from {entry bytes} and delta.manifest rows
+   [[entry kind name basis]…]; the cap proof runs first over the post-delta image (the touched records and every
+   record whose closure contains one) against bundle, and refuses a record of another library without an owner grant.
+   base-ents and prior are the base's entries and the chain below (load-delta maps)."
+  [{:keys [base parent library owner-grants base-ents prior bundle ents rows]}]
+  (let [touches (delta-touches library owner-grants bundle rows)
+        mtext (delta-mtext rows)
+        provisional {:ents (assoc ents meta-delta mtext)}
+        image (image-records (fold base-ents (conj (vec prior) provisional)))
+        v (verdict bundle image (reverse-closure image (keys touches)))]
+    (delta-jar {:base base :parent parent :library library :owner-grants owner-grants :ents ents :touches touches
+                :mtext mtext :v v :bundle bundle})))
 
 (defn refreeze
   "the next base: base + chain folded into one ZIP64 jar, re-proven whole against bundle. Returns {:bytes :verdict}"
@@ -594,6 +608,36 @@
                 [(assoc recs (first r) (second r)) (assoc nod dd (first r)) (conj ch (first r))]
                 [recs (dissoc nod dd) ch])))
           [recs nod #{}] touched))
+
+(defn cut-chain
+  "the deltas of one landing over base + prior, one per [library ents rows] of `groups`, in order, each over the one
+   before it — cut-delta's jars, byte for byte, with the image kept incrementally instead of folded whole per delta:
+   the base's records read once, each prior delta and each new one re-reading only the directories it touches
+   (delta-dirs / delta-records, verify-release's walk), the direct caps memo kept across deltas. MEASURED 2026-12-09,
+   the landing over 2566f5e160d (25 libraries): cut-each folding the whole image per library died after four, rc 1
+   \"no memory left in the slab\". (emit! library bytes) stores each jar and returns its sha256, the next one's parent."
+  [{:keys [base base-ents prior bundle groups emit!]}]
+  (let [direct (atom {})
+        bd0 (entries-by-dir base-ents)
+        recs0 (into {} (keep (fn [[d files]] (dir-record d files)) bd0))
+        nod0 (into {} (map (fn [[n r]] [(:dir r) n]) recs0))
+        step (fn [[bd recs nod] d]
+               (let [[bd t] (delta-dirs bd d)
+                     [recs nod ch] (delta-records recs nod bd t)]
+                 (swap! direct (fn [x] (apply dissoc x ch)))
+                 [bd recs nod]))
+        st0 (reduce step [bd0 recs0 nod0] prior)]
+    (loop [gs (seq groups) st st0 parent (if (seq prior) (:sha (last prior)) base) n 0]
+      (if-not gs n
+        (let [[library ents rows] (first gs)
+              touches (delta-touches library #{} bundle rows)
+              mtext (delta-mtext rows)
+              st (step st {:ents (assoc ents meta-delta mtext)})
+              recs (second st)
+              v (verdict bundle recs (reverse-closure recs (keys touches)) direct)
+              h (emit! library (delta-jar {:base base :parent parent :library library :owner-grants #{} :ents ents
+                                           :touches touches :mtext mtext :v v :bundle bundle}))]
+          (recur (next gs) st h (inc n)))))))
 
 (defn verify-release
   "re-verify a release before `current` moves: the manifest's structure; the base jar's and every delta's sha256

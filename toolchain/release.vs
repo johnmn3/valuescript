@@ -232,7 +232,13 @@
   (let [cur (rel/fold base-ents prior)
         last-touch (rel/check-chain base prior)
         mine (tree-entries tree "records")
-        changed (into {} (filter (fn [[k bs]] (not= bs (get cur k))) mine))
+        ;; a record file that differs only in its `minter` line (the builders the provenance rule has seen reproduce it)
+        ;; is no change to what the record runs: every landing's builder joins the line of every record it re-mints
+        ;; (2026-12-09, the landing over 2566f5e160d: 19,165 of 19,247 record files, 3,291 definitions changed beyond it)
+        sans-minter (fn [s] (remove (fn [l] (str/starts-with? l "minter ")) (str/split-lines s)))
+        same? (fn [k bs old] (or (= bs old)
+                                 (and (some? old) (str/ends-with? k "/record") (= (sans-minter bs) (sans-minter old)))))
+        changed (into {} (filter (fn [[k bs]] (not (same? k bs (get cur k)))) mine))
         gone (sort (filter (fn [k] (and (str/starts-with? k "records/") (not (contains? mine k)))) (keys cur)))
         ;; a tree behind the chain (another agent's delta landed after this tree's records were built) would revert it:
         ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it —
@@ -301,27 +307,31 @@
         bundle (rel/check-bundle! (read-bundle tree))
         base (get-in m [:base :sha256])
         base-ents (rel/entries (store-fetch store base))
-        ft (delta-from-tree tree base base-ents (chain-of store m))
+        prior (chain-of store m)
+        ft (delta-from-tree tree base base-ents prior)
         lib-of (fn [nm] (or (rel/library-of bundle (rel/record-ns nm))
                             (throw (ex-info (str "REFUSED: record " nm " (namespace " (rel/record-ns nm) ") has no library in release/caps") {}))))
         groups (group-by (fn [[_ _ nm _]] (lib-of nm)) (:rows ft))]
-    (doseq [lib (sort (keys groups))]
-      (let [m (rel/check-manifest (read-manifest tree))
-            prior (chain-of store m)
-            parent (if (seq prior) (:sha (last prior)) base)
-            rows (vec (get groups lib))
-            ents (into {} (keep (fn [[e _ _ _]] (when-let [b (get (:ents ft) e)] [e b])) rows))   ; a "del" row carries no bytes
-            bs (rel/cut-delta {:base base :parent parent :library lib :owner-grants #{} :base-ents base-ents :prior prior
-                               :bundle bundle :ents ents :rows rows})
-            d (rel/load-delta bs)
-            h (store-put! store bs)
-            n (inc (count (:chain m)))
-            m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (count bs)
-                                          :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
-                   (assoc :version (str (get-in m [:base :version]) "." n)))]
-        (write-manifest! tree (rel/check-manifest m2))
-        (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (count bs) " bytes · records "
-                      (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))))
+    (rel/cut-chain
+     {:base base :base-ents base-ents :prior prior :bundle bundle
+      :groups (map (fn [lib]
+                     (let [rows (vec (get groups lib))]
+                       [lib (into {} (keep (fn [[e _ _ _]] (when-let [b (get (:ents ft) e)] [e b])) rows)) rows])) ; a "del" row carries no bytes
+                   (sort (keys groups)))
+      :emit! (fn [lib bs]
+               (let [m (rel/check-manifest (read-manifest tree))
+                     parent (if (seq (:chain m)) (:sha256 (last (:chain m))) base)
+                     d (rel/load-delta bs)
+                     h (store-put! store bs)
+                     n (inc (count (:chain m)))
+                     m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (count bs)
+                                                   :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
+                            (assoc :version (str (get-in m [:base :version]) "." n)))]
+                 (write-manifest! tree (rel/check-manifest m2))
+                 (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (count bs) " bytes · records "
+                               (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))
+                 (flush)
+                 h))})
     0))
 
 ;; THE REFREEZE IN THREE PHASES, each holding one image (MEASURED 2026-12-06, the 0.9.4 + 0.9.4.1 refreeze of 19,096
