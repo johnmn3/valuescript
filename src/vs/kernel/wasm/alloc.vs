@@ -1023,7 +1023,7 @@
          (wasm/when (wasm/<u base (wasm/global-get HEADER_SIZE)) (wasm/return -1))
          (wasm/when (wasm/bit-and (wasm/- base (wasm/global-get HEADER_SIZE)) (wasm/- (wasm/global-get REGION_SIZE) 1))
            (wasm/return -1))
-         (wasm/set! k (wasm/div-u (wasm/- base (wasm/global-get HEADER_SIZE)) (wasm/global-get REGION_SIZE)))
+         (wasm/set! k (wasm/shr-u (wasm/- base (wasm/global-get HEADER_SIZE)) (wasm/i32-ctz (wasm/global-get REGION_SIZE))))
          (wasm/when (wasm/>u k (wasm/global-get LAST_SOUND_REGION_SLOT)) (wasm/return -1))
          k))
 
@@ -1063,7 +1063,7 @@
                k :- :i32 0]
          (wasm/when (wasm/<=u r 1) (wasm/return 0))
          (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-         (wasm/set! k (wasm/div-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/global-get REGION_SIZE)))
+         (wasm/set! k (wasm/shr-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/i32-ctz (wasm/global-get REGION_SIZE))))
          (wasm/when (wasm/>u k (wasm/global-get LAST_SOUND_REGION_SLOT)) (wasm/return 0))
          (wasm/bit-and (wasm/shr-u (wasm/atomic-load :i32 (wasm/+ r (wasm/+ (wasm/global-get RFL_FOREIGN)
                                                                           (wasm/shl (wasm/shr-u k 5) 2))))
@@ -1146,7 +1146,7 @@
                b :- :i32 0
                m :- :i32 0]
          (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-         (wasm/set! k (wasm/div-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/global-get REGION_SIZE)))
+         (wasm/set! k (wasm/shr-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/i32-ctz (wasm/global-get REGION_SIZE))))
          (wasm/when (wasm/>u k (wasm/global-get LAST_SOUND_REGION_SLOT)) (wasm/return 0))
          (wasm/set! b (wasm/+ (wasm/global-get HEADER_SIZE) (wasm/* k (wasm/global-get REGION_SIZE))))
          (wasm/when (wasm/>u (wasm/shr-u (wasm/+ b (wasm/global-get REGION_SIZE)) 16) (wasm/memory-size)) (wasm/return 0))
@@ -1202,8 +1202,7 @@
          ;; byte, past the file's end a SIGBUS — the load below never runs for it
          (wasm/when (region_in_foreign_run off) (wasm/return 1))
          (wasm/set! b (wasm/+ (wasm/global-get HEADER_SIZE)
-                              (wasm/* (wasm/div-u (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/global-get REGION_SIZE))
-                                      (wasm/global-get REGION_SIZE))))
+                              (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
          (wasm/when (wasm/>u (wasm/+ b 48) (wasm/* (wasm/memory-size) 65536)) (wasm/return 0))
          (wasm/set! m (wasm/atomic-load :i32 b))
          (wasm/when (wasm/= m 1413699141)
@@ -2226,7 +2225,9 @@
                prev :- :i32 0]
          ;; block_idx = (block_off - (page + data_off)) / block_size
          (wasm/set! block_idx
-           (wasm/div-u (wasm/- block_off (wasm/+ page data_off)) block_size))
+           (wasm/if (wasm/bit-and (wasm/not= block_size 0) (wasm/= (wasm/bit-and block_size (wasm/- block_size 1)) 0))
+             (wasm/shr-u (wasm/- block_off (wasm/+ page data_off)) (wasm/i32-ctz block_size))
+             (wasm/div-u (wasm/- block_off (wasm/+ page data_off)) block_size)))
          (wasm/set! word_idx (wasm/shr-u block_idx 5))
          (wasm/set! bit (wasm/bit-and block_idx 31))
          (wasm/set! mask (wasm/shl 1 bit))
@@ -2441,10 +2442,8 @@
 
      (wasm/defn page_of [off]
        (wasm/let [region :- :i32 (wasm/+ (wasm/global-get HEADER_SIZE)
-                                   (wasm/* (wasm/div-u
-                                             (wasm/- off (wasm/global-get HEADER_SIZE))
-                                             (wasm/global-get REGION_SIZE))
-                                           (wasm/global-get REGION_SIZE)))
+                                   (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE))
+                                                 (wasm/- 0 (wasm/global-get REGION_SIZE))))
                magic :- :i32 (wasm/i32-load
                                (wasm/+ region (wasm/global-get PHV2_MAGIC))
                                :memory data)
@@ -2461,7 +2460,7 @@
                             (wasm/bit-or (wasm/= s 262144)
                                          (wasm/= s 1048576)))
            (wasm/return
-             (wasm/+ region (wasm/* (wasm/div-u (wasm/- off region) s) s))))
+             (wasm/+ region (wasm/bit-and (wasm/- off region) (wasm/- 0 s)))))
          region))
 
      ;; alloc_page_at(off) → the allocator page holding off (page_of's answer, sub-page aware), or 0 when off is on NO
@@ -2741,7 +2740,9 @@
          (wasm/set! data_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data))
          (wasm/set! block_size (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BLOCK_SIZE)) :memory data))
          (wasm/set! block_idx
-           (wasm/div-u (wasm/- off (wasm/+ page data_off)) block_size))
+           (wasm/if (wasm/bit-and (wasm/not= block_size 0) (wasm/= (wasm/bit-and block_size (wasm/- block_size 1)) 0))
+             (wasm/shr-u (wasm/- off (wasm/+ page data_off)) (wasm/i32-ctz block_size))
+             (wasm/div-u (wasm/- off (wasm/+ page data_off)) block_size)))
          (wasm/set! word_addr
            (wasm/+ (wasm/+ page bm_off)
                    (wasm/* (wasm/shr-u block_idx 5) 4)))
@@ -3760,7 +3761,9 @@
                word_addr :- :i32 0
                w :- :i32 0]
          (wasm/set! block_idx
-           (wasm/div-u (wasm/- block_off (wasm/+ page data_off)) block_size))
+           (wasm/if (wasm/bit-and (wasm/not= block_size 0) (wasm/= (wasm/bit-and block_size (wasm/- block_size 1)) 0))
+             (wasm/shr-u (wasm/- block_off (wasm/+ page data_off)) (wasm/i32-ctz block_size))
+             (wasm/div-u (wasm/- block_off (wasm/+ page data_off)) block_size)))
          (wasm/set! word_idx (wasm/shr-u block_idx 5))
          (wasm/set! bit (wasm/bit-and block_idx 31))
          (wasm/set! mask (wasm/shl 1 bit))
