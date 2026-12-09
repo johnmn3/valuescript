@@ -1,3 +1,21 @@
+STATUS — C — 2026-12-09 11:34 AM ET
+D2 LANDED on disp-1207/c-land-f 39e5379ffb3 (TIER1 GREEN): `vs release native <d> [<cross vs-aot> <cross host>]` compiles chain
+  row d's record modules (vs-aot --build), stages each at its vs-aot key (<key>/<host>/module.so), stores the stage as a STORE
+  jar and names it on the row as :native {<host> {:sha256 …}}; release push/pull carries it (any :sha256 in RELEASE.edn);
+  hydrate lays this host's objects of every row after :pair into <aot>/prebuilt, where vs-aot finds them before compiling.
+  NOT TESTED (tests last).
+This round: the landing re-links the pair from these records, so post14's release phase is hydrate, cut --each, `release
+  pair` (through = every row cut), push, check. Rows after the pair: 0, so no per-row natives this round; they serve the
+  next records-only delta. Base stays 0.9.5.
+The -e and REPL evaluators: NOT served by deltas. They are toolchain/eval-any.vs compiled whole-program (vs.repl.eval
+  interprets forms over the program's own core), and the packs bake them from the sources. The plan names this: image-runner
+  REPORT §11 unit 9 (boot to the -e mark from records, after units 2-6), not built. So D3 (no pack for a records-only delta)
+  waits on it: today a core source change changes what the pack's evaluator answers, and check-pin's key (all of src/vs)
+  is right to move.
+Eve re-mint: the 11:03 AM run was stopped at the 30-min background limit mid-session (not resumable: resume covers only
+  the write after a finished session). Re-run at 12:4x PM ET with the 2-h limit, log c-pack/evemint17.log. Then land14 with
+  SKIP_ENGINE=1, then post14 from commit.
+
 STATUS — C — 2026-12-09 11:50 AM ET
 D1 (part) LANDED on disp-1207/c-land-f 58de07ff28f (TIER1 GREEN): hydrate writes <cache>/vs/release/delta.manifest (rows of the
   records cut after the pair, RELEASE.edn :pair :through) + delta.pair; `vs release pair [<sha>]` marks a landing; THE SESSION
