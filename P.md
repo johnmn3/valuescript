@@ -1081,3 +1081,21 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier
   Where the multimethod row's time goes (same profile, NOT a result): the dispatch is 40 %. Each iteration's scope close,
   which frees the boxed sum, is 30 %, and boxing that sum is 19 %. p-stored's tally and alloc units already cover the
   accessors in those two parts. The var read is 6.4 %.
+READY — disp-1207/p-tr-door 34d9a1b6f3d — vec-conj, vec-assoc, map-assoc native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:53 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (analyzer.vs; kernel program_runtime.vs, tally.vs, alloc.vs, kernel.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE TRANSIENT WRITE DOOR AT THE CALL: the analyzer rewrites a program's conj! / assoc! as the get door does. It
+  becomes (let [r (rt-conj-door t x)] (if (rt-same? r t) r (prog--conj!--2 t x))). The kernel's door pushes onto a live
+  builder, or assoc!es into a live transient set or map, with no frame and no scope. THE CLASS-15 MEMO: tl_desc keeps
+  the last big block's descriptor per thread. It is checked against the descriptor's status and data offset, so a block
+  whose descriptor was merged or reused misses. Its globals are spliced last in kernel.vs, so no index moves.
+  find_desc_by_data_off reads its two columns in place.
+READY — disp-1207/p-rec-field 55536948708 — record-field native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 2:53 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel program_runtime.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE FUSED FIELD READ: rt_rec_kw_get makes recp's and pkwp's tests, the '/' scan and shape_index_of's walk itself. It
+  reads the field in place: int32 and boolean fields only while pg_struct_get would take no pin (no page table @148, no
+  policy @164); ref fields and anything under a page table or a policy still go through sst_at. THE RECORD FIRST:
+  pm_get_door sends a keyword over a block tagged 0x1A straight there, before $mapp. Bodies only, so no index moves.
+  MEASURED before (pair 220fc409, perf, record-field): 21 of the row's 34 samples were rt-rec-kw-get's ~20 calls for one
+  load.
+READY — disp-1207/p-stored 4a43ddde46b — supersedes b3990ea796e: + p-tr-door + p-rec-field — 2026-12-09 2:53 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; p-tr-door's merge had four both-sides-append conflicts (kernel.vs, tally.vs ×2, program_runtime.vs module ends), all kept, in that order; p-rec-field merged clean not-verified=everything a pair shows
