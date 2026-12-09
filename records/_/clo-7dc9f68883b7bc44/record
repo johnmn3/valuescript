@@ -1,0 +1,28 @@
+vs-record 1
+name clo-7dc9f68883b7bc44
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7cfea64f24ebae805bf7e72a3e6b6ccc0afbe1030cac74c44b09e6f63b79ab0d 1377
+module clo-7dc9f68883b7bc44 clo-7dc9f68883b7bc44.wasm sha256:e0dd0d0a9c468c5bb030511307cc620fbf9c59b221436aefb07ab3f9b8ceae45 1974 kind=1 cid=clo-7dc9f68883b7bc44 capc=2 argc=1 arity=67
+leaf clo-7dc9f68883b7bc44 0 "symbol?"
+leaf clo-7dc9f68883b7bc44 1 "resolve"
+leaf clo-7dc9f68883b7bc44 2 "special-symbol?"
+leaf clo-7dc9f68883b7bc44 3 "var?"
+leaf clo-7dc9f68883b7bc44 4 "meta"
+leaf clo-7dc9f68883b7bc44 5 "\x02:macro"
+leaf clo-7dc9f68883b7bc44 6 "get"
+leaf clo-7dc9f68883b7bc44 7 "true?"
+leaf clo-7dc9f68883b7bc44 8 "\x01clojure.core"
+leaf clo-7dc9f68883b7bc44 9 "\x02:ns"
+leaf clo-7dc9f68883b7bc44 10 "vs.core/num-equals"
+leaf clo-7dc9f68883b7bc44 11 "\x02:name"
+leaf clo-7dc9f68883b7bc44 12 "name"
+leaf clo-7dc9f68883b7bc44 13 "vs.macros/builtin-macro-name?"
+leaf clo-7dc9f68883b7bc44 14 "boolean"
+leaf clo-7dc9f68883b7bc44 15 "/"
+leaf clo-7dc9f68883b7bc44 16 "str"
+leaf clo-7dc9f68883b7bc44 17 "vs.analyzer/mx-lookup"
+leaf clo-7dc9f68883b7bc44 18 "some?"
+leaf clo-7dc9f68883b7bc44 19 "var-get"
+leaf clo-7dc9f68883b7bc44 20 "ifn?"
+layout value collection
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

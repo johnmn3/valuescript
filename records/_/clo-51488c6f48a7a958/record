@@ -1,0 +1,8 @@
+vs-record 1
+name clo-51488c6f48a7a958
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7cfea64f24ebae805bf7e72a3e6b6ccc0afbe1030cac74c44b09e6f63b79ab0d 1377
+module clo-51488c6f48a7a958 clo-51488c6f48a7a958.wasm sha256:d7fa088b1f9ad689a6b3e1ab87b80effa0858092a2211985e17e0130781259ad 589 kind=1 cid=clo-51488c6f48a7a958 capc=2 argc=2 arity=68
+leaf clo-51488c6f48a7a958 0 "clo-61bc1389f2c1a432"
+layout value collection
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

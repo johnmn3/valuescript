@@ -11,6 +11,7 @@ cohost.hosts.vs/alias!
 cohost.hosts.vs/alter-var-root!
 cohost.hosts.vs/current-ns
 cohost.hosts.vs/ensure-bare-ns!
+cohost.hosts.vs/host-eval
 cohost.hosts.vs/macro-var?
 cohost.hosts.vs/mark-macro!
 cohost.hosts.vs/re-find-at
@@ -25,7 +26,6 @@ cohost.hosts.vs/with-ns
 delay*
 delay?
 double
-eval
 find-ns
 format
 get

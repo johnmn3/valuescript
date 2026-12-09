@@ -1,7 +1,7 @@
 vs-record 1
 name clo-dedc83acce69fd02
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
+span sha256:2d226df57f5587ac0c730faa506363a2a982e4e58065ebfd29095e88cda7800a 4195
 module clo-dedc83acce69fd02 clo-dedc83acce69fd02.wasm sha256:ee30a4514d25d2788d76665cecc949ce79bc7b2fa5721d6526b82743e017a07c 979 kind=1 cid=clo-dedc83acce69fd02 capc=0 argc=2 arity=66
 leaf clo-dedc83acce69fd02 0 "find-ns"
 leaf clo-dedc83acce69fd02 1 "ns-resolve"
@@ -12,4 +12,4 @@ leaf clo-dedc83acce69fd02 5 "\x02:ns"
 leaf clo-dedc83acce69fd02 6 "get"
 leaf clo-dedc83acce69fd02 7 "vs.core/num-equals"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

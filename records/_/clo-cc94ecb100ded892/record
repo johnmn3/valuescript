@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cc94ecb100ded892
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7cfea64f24ebae805bf7e72a3e6b6ccc0afbe1030cac74c44b09e6f63b79ab0d 1377
+module clo-cc94ecb100ded892 clo-cc94ecb100ded892.wasm sha256:043254a9ec2378e0f6720b9974511ee3d0e6ee9201bbaad57b8faea49e655b43 592 kind=1 cid=clo-cc94ecb100ded892 capc=2 argc=1 arity=67
+leaf clo-cc94ecb100ded892 0 "nth"
+leaf clo-cc94ecb100ded892 1 "clo-61bc1389f2c1a432"
+layout value collection
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

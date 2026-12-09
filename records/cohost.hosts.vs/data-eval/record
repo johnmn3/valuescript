@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.hosts.vs/data-eval
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7cfea64f24ebae805bf7e72a3e6b6ccc0afbe1030cac74c44b09e6f63b79ab0d 1377
+module meta meta.wasm sha256:73eef10e38591f80205298c7ea02d05c18cbcf71c26b18455b7fe832fc70552b 903 kind=0
+module fn fn.wasm sha256:812313ca4b3d6f2f3903faeed1f5e6810f968f49ae13b1c59c77a1b9f47e0a63 877 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/data-eval"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01data-eval"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "form's value when it needs no compile; (fail) otherwise"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01fail"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "volatile!"
+leaf fn 1 "identity"
+leaf fn 2 "clo-54cd352c972119a7"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "clo-f7e13b6c5ea62426"
+leaf fn 5 "clo-7dc9f68883b7bc44"
+leaf fn 6 "vreset!"
+leaf fn 7 "clo-61bc1389f2c1a432"
+layout value
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

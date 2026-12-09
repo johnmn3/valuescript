@@ -1,0 +1,39 @@
+vs-record 1
+name clo-61bc1389f2c1a432
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7cfea64f24ebae805bf7e72a3e6b6ccc0afbe1030cac74c44b09e6f63b79ab0d 1377
+module clo-61bc1389f2c1a432 clo-61bc1389f2c1a432.wasm sha256:af1aa6817317261506bb1b8f0a541b86411a46685617053c024d9f6ed22d0f85 2755 kind=1 cid=clo-61bc1389f2c1a432 capc=2 argc=1 arity=67
+leaf clo-61bc1389f2c1a432 0 "symbol?"
+leaf clo-61bc1389f2c1a432 1 "special-symbol?"
+leaf clo-61bc1389f2c1a432 2 "resolve"
+leaf clo-61bc1389f2c1a432 3 "var?"
+leaf clo-61bc1389f2c1a432 4 "var-get"
+leaf clo-61bc1389f2c1a432 5 "some?"
+leaf clo-61bc1389f2c1a432 6 "seq?"
+leaf clo-61bc1389f2c1a432 7 "empty?"
+leaf clo-61bc1389f2c1a432 8 "first"
+leaf clo-61bc1389f2c1a432 9 "\x01quote"
+leaf clo-61bc1389f2c1a432 10 "vs.core/num-equals"
+leaf clo-61bc1389f2c1a432 11 "second"
+leaf clo-61bc1389f2c1a432 12 "\x01var"
+leaf clo-61bc1389f2c1a432 13 "\x01if"
+leaf clo-61bc1389f2c1a432 14 "clo-61bc1389f2c1a432"
+leaf clo-61bc1389f2c1a432 15 "nth"
+leaf clo-61bc1389f2c1a432 16 "\x01do"
+leaf clo-61bc1389f2c1a432 17 "clo-51488c6f48a7a958"
+leaf clo-61bc1389f2c1a432 18 "rest"
+leaf clo-61bc1389f2c1a432 19 "reduce"
+leaf clo-61bc1389f2c1a432 20 "vs--closure"
+leaf clo-61bc1389f2c1a432 21 "mapv"
+leaf clo-61bc1389f2c1a432 22 "apply"
+leaf clo-61bc1389f2c1a432 23 "record?"
+leaf clo-61bc1389f2c1a432 24 "vector?"
+leaf clo-61bc1389f2c1a432 25 "map?"
+leaf clo-61bc1389f2c1a432 26 "vs.core/rt-kvmap-own"
+leaf clo-61bc1389f2c1a432 27 "clo-cc94ecb100ded892"
+leaf clo-61bc1389f2c1a432 28 "map"
+leaf clo-61bc1389f2c1a432 29 "into"
+leaf clo-61bc1389f2c1a432 30 "set?"
+leaf clo-61bc1389f2c1a432 31 "vs.core/rt-setof-own"
+layout value collection
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

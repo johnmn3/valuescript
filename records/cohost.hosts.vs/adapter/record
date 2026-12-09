@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.hosts.vs/adapter
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
-module value value.wasm sha256:5c385abc3d0f5f96d766a38e31dccd7dc8038064f03ac6e3d275136f320855d6 4954 kind=2
+span sha256:2d226df57f5587ac0c730faa506363a2a982e4e58065ebfd29095e88cda7800a 4195
+module value value.wasm sha256:b87919a739a195e33f8d0c5339089704d8b5ba1d17425b5f2607bb463e0cfa30 4943 kind=2
 module meta meta.wasm sha256:cc74db9e434e0535c258043cef21ce80f174561b592f759648bc82edb7dc5d20 488 kind=0
 leaf value 0 "cohost.hosts.vs/adapter"
 leaf value 1 "\x02:name"
@@ -47,7 +47,7 @@ leaf value 39 "cohost.hosts.vs/with-ns"
 leaf value 40 "\x02:set-current-ns!"
 leaf value 41 "clo-98d6e1a3c0087a66"
 leaf value 42 "\x02:eval"
-leaf value 43 "clo-a189ef6743ce2423"
+leaf value 43 "cohost.hosts.vs/host-eval"
 leaf value 44 "\x02:macroexpand-1"
 leaf value 45 "clo-ad0217e60f5d3302"
 leaf value 46 "\x02:mark-macro!"
@@ -141,4 +141,4 @@ leaf meta 0 "cohost.hosts.vs/adapter"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
