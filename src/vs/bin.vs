@@ -8,7 +8,8 @@
      (ubyte b i)                      the byte at i, unsigned
      (slice b from [to])              another view of the same bytes, no copy
      (compare a b)                    unsigned lexicographic, a shorter run first
-     (of-bytes bs) (->bytes b)        the edges: a host byte array (a B1 binary here) in, one copy; out, one copy
+     (of-bytes bs) (->bytes b)        the edges: a host byte array (a B1 binary here) in, one copy; out, the B1
+     (eve b)                          b as eve's binary (eve.bin's Bin over the B1, no copy): what eve's byte API takes
      (view c off n) (own b) (run b)   eve.bin's views, the escape copy, the run a writer copies
      (hex b) (unhex s)                lower-case hex text ⇄ a binary
      (to-b64 b) (from-b64 s)          base64 text ⇄ a binary
@@ -49,10 +50,29 @@
 (defn bin? "x is a binary: the core's, or eve's Bin" [x] (or (binary? x) (b/bin? x)))
 (defn ubyte "the byte at i of binary x, unsigned 0..255" [x i] (if (binary? x) (binary-ubyte x i) (b/ubyte x i)))
 (defn of-bytes "the binary of host bytes bs — on VS the host's bytes ARE binaries: itself" [bs] (if (binary? bs) bs (b/of-bytes bs)))
-(defn ->bytes "binary x as host bytes — on VS a binary: itself (eve's Bin: its bytes, one copy)" [x] (if (binary? x) x (b/->bytes x)))
+(defn ->bytes
+  "binary x as the core's binary (B1) — a B1 itself; eve's Bin over a B1 chunk (eve's flat-io chunk on VS is one) the
+   chunk when the Bin views all of it, else the kernel's cut of the viewed bytes (one copy); a Bin viewing a domain's
+   block its bytes copied once. (eve.bin/->bytes answers eve.encoding's byte array, which is no B1: the vs.base.bin
+   operations below read B1s.)"
+  [x]
+  (cond (binary? x) x
+        (b/bin? x) (let [c (.-c x) off (.-off x) n (b/length x)]
+                     (if (binary? c)
+                       (if (and (zero? off) (= n (count c))) c (vs.core/rt-bin-sub c off (+ off n)))
+                       (binary (b/->bytes x))))
+        :else (b/->bytes x)))
+(defn eve
+  "binary x as eve's binary (eve.bin's Bin), what eve.net, eve.crypto and eve.aegis take and answer since eve's U2
+   (2026-12-09: no vector of 0..255 crosses eve's byte API): a B1 viewed in place (no copy), eve's Bin as itself; nil
+   as nil"
+  [x]
+  (cond (nil? x) nil
+        (b/bin? x) x
+        :else (let [x (if (binary? x) x (vb/bin x))] (b/view-bytes x 0 (count x)))))
 
-;; the binary's operations: vs.base.bin's (VS's own, no eve) over the core binary; an eve Bin through ->bytes (one copy)
-(defn len "the number of bytes of binary x" [x] (if (binary? x) (count x) (count (->bytes x))))
+;; the binary's operations: vs.base.bin's (VS's own, no eve) over the core binary; an eve Bin through ->bytes
+(defn len "the number of bytes of binary x" [x] (if (binary? x) (count x) (b/length x)))
 (defn at "the byte at i of binary x, unsigned 0..255" [x i] (ubyte x i))
 (defn slice "the binary of bytes [from, to) of x" ([x from] (slice x from (len x))) ([x from to] (vb/slice (->bytes x) from to)))
 (defn compare "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix" [a b]

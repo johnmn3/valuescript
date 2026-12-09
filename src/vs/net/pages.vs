@@ -1,6 +1,6 @@
 (ns vs.net.pages
   "vs.net.pages — the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 L8): eve.net.pages's every public name
-   (eve's implementation, eve.net's byte vectors), and the names the old VS namespace (vs.base.net.pages, base) offered that eve's do not
+   (eve's implementation, eve.net's bytes: eve.bin binaries since eve's U2, 2026-12-09), and the names the old VS namespace (vs.base.net.pages, base) offered that eve's do not
    take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
    onto the binary. A program names this namespace."
   (:refer-clojure :exclude [region-base write-pages read-pages page-b64 b64-page install! installed stats page-bytes page-ids page-extent page-text root-text root-value store-tier region-bytes kstat-tier run-policy! bound! working-set! tier-stats pinned window-tier sql-store browser-store page-store-tier save! restore])

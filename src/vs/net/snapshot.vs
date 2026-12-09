@@ -1,17 +1,16 @@
 (ns vs.net.snapshot
   "vs.net.snapshot — the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 L8): eve.net.snapshot's every public name
-   (eve's implementation, eve.net's byte vectors), and the names the old VS namespace (vs.base.net.snapshot, base) offered that eve's do not
+   (eve's implementation, eve.net's bytes: eve.bin binaries since eve's U2, 2026-12-09, which retired arr->vec and
+   vec->arr — the codec's host byte array is viewed as a binary, no vector between them), and the names the old VS namespace (vs.base.net.snapshot, base) offered that eve's do not
    take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
    onto the binary. A program names this namespace."
-  (:refer-clojure :exclude [MAGIC VERSION arr->vec vec->arr trunk-bytes trunk-value slot slot-key slot? SLOT-SIZE old-references? SKEL-MAGIC SKEL-VERSION skeleton-blob skeleton-keys skeleton-refs serialize-scalar frame unframe unserialize by-content? snapshot entries root-keys value-of TAG-FALSE TAG-TRUE TAG-INT32 TAG-FLOAT64 TAG-STR-SHORT TAG-STR-LONG masked collection? masked-slot slot-sha serialize-value deserialize-value snapshot-serialize snapshot-deserialize root-key])
+  (:refer-clojure :exclude [MAGIC VERSION trunk-bytes trunk-value slot slot-key slot? SLOT-SIZE old-references? SKEL-MAGIC SKEL-VERSION skeleton-blob skeleton-keys skeleton-refs serialize-scalar frame unframe unserialize by-content? snapshot entries root-keys value-of kids TAG-FALSE TAG-TRUE TAG-INT32 TAG-FLOAT64 TAG-STR-SHORT TAG-STR-LONG masked collection? masked-slot slot-sha serialize-value deserialize-value snapshot-serialize snapshot-deserialize root-key])
   (:require [eve.net.snapshot :as e]
             [vs.base.net.snapshot :as b0]))
 
 ;; eve.net.snapshot
 (def MAGIC e/MAGIC)
 (def VERSION e/VERSION)
-(def arr->vec e/arr->vec)
-(def vec->arr e/vec->arr)
 (def trunk-bytes e/trunk-bytes)
 (def trunk-value e/trunk-value)
 (def slot e/slot)
@@ -33,6 +32,7 @@
 (def entries e/entries)
 (def root-keys e/root-keys)
 (def value-of e/value-of)
+(def kids e/kids)
 
 ;; what the old net.snapshot offered (its names that eve's do not take), through vs.base.net.snapshot
 (def TAG-FALSE b0/TAG-FALSE)

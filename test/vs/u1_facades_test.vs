@@ -36,11 +36,19 @@
   (is (fn? wire/create) "eve.net.wire's"))
 
 (deftest u1-crypto-bytes
-  (let [v [104 195 169 108 108 111 255 0]]                 ; the UTF-8 of "héllo", then FF 00
+  ;; eve.net's bytes are eve.bin binaries (eve's U2, 2026-12-09): the literal made one where it is made (of-ints)
+  (let [v (nb/of-ints [104 195 169 108 108 111 255 0])]   ; the UTF-8 of "héllo", then FF 00
+    (is (nb/bin? v) "eve.net.bytes's of-ints answers eve's binary")
+    (is (= 8 (nb/bcount v)))
     (is (= "68c3a96c6c6fff00" (nb/hex v)) "eve.net.bytes's hex (eve.encoding's slot: a table here)")
     (is (= "aMOpbGxv/wA=" (nb/to-b64 v)) "eve.net.bytes's base64 (the kernel's row)")
     (is (= "1d9b9f05ce1d56d9d2570af8cc2c8b198bab1bc79f155aed1758984344296724" (nb/hex (crypto/sha256 v)))
-        "vs.crypto/sha256 of eve's byte vector → eve.crypto")
+        "vs.crypto/sha256 of eve's binary → eve.crypto")
+    (is (= "1d9b9f05ce1d56d9d2570af8cc2c8b198bab1bc79f155aed1758984344296724"
+           (nb/hex (crypto/sha256 (bin/eve (bin/from-b64 "aMOpbGxv/wA=")))))
+        "a B1 made eve's binary (vs.bin/eve) → eve.crypto, the same digest")
+    (is (= :not-binary (try (nb/hex [104 195]) nil (catch Exception e (:type (ex-data e)))))
+        "a vector of 0..255 is no eve byte value: refused by name")
     (is (= "1d9b9f05ce1d56d9d2570af8cc2c8b198bab1bc79f155aed1758984344296724"
            (bin/hex (bin/of-bytes (crypto/sha256 (bin/from-b64 "aMOpbGxv/wA=")))))
         "vs.crypto/sha256 of a binary → the kernel row (U1b), the same digest")))

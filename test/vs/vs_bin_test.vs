@@ -5,7 +5,8 @@
    bytes. join is a byte join: a 0x01 lead byte and a split surrogate pair (ED A0 80 | ED B0 80) cross it verbatim,
    where `str` (a text join) would drop or rewrite them."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.bin :as bin]))
+            [vs.bin :as bin]
+            [vs.net.bytes :as nb]))
 
 (def B (bin/from-b64 "aMOpbGxv/wA="))   ; 68 c3 a9 6c 6c 6f ff 00
 
@@ -33,6 +34,22 @@
   (is (bin/bin? B))
   (is (identical? B (bin/of-bytes B)) "on VS a host byte array IS a binary")
   (is (identical? B (bin/->bytes B))))
+
+(deftest vs-bin-eve
+  ;; eve's byte API takes eve.bin's Bin since eve's U2 (2026-12-09): vs.bin/eve views a B1 as one, ->bytes answers the B1
+  ;; under it, and every vs.bin operation reads either
+  (let [e (bin/eve B)]
+    (is (bin/bin? e))
+    (is (not (binary? e)) "eve's Bin, not the core's B1")
+    (is (identical? e (bin/eve e)) "eve's binary as itself")
+    (is (nil? (bin/eve nil)))
+    (is (= 8 (bin/len e)) "the length from eve.bin's field (count is no size of a Bin on VS)")
+    (is (identical? B (bin/->bytes e)) "a whole view: the B1 it views, no copy")
+    (is (= "68c3a96c6c6fff00" (bin/hex e)))
+    (is (= 255 (bin/ubyte e 6)))
+    (is (= "a96c6c" (bin/hex (nb/slice e 2 5))) "a part view: the kernel's cut of the viewed bytes")
+    (is (= (bin/slice B 2 5) (bin/->bytes (nb/slice e 2 5))))
+    (is (= "68c3a96c6c6fff00" (nb/hex (bin/eve [104 195 169 108 108 111 255 0]))) "a sequence of 0..255 made eve's binary")))
 
 (deftest vs-bin-words
   (is (= "efbeadde" (bin/hex (bin/u32le 3735928559))) "struct.pack('<I', 0xdeadbeef)")

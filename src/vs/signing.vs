@@ -12,11 +12,14 @@
    the normal form with the \"signature\" key removed. THE SIGNATURE: {\"pubkey\" <32 bytes hex> \"sig\" <64 bytes hex>
    \"signedAt\" <text> \"signer\" <text, optional>}; signedAt is not signed (it was not in the JavaScript scheme either).
 
-   Seeds, keys and signatures are eve.net byte vectors (vs.net.bytes), as vs.crypto's Ed25519 takes them."
+   Seeds, keys and signatures are eve.net's bytes (vs.net.bytes): eve.bin binaries since eve's U2 (2026-12-09), as
+   vs.crypto's Ed25519 takes them; a seed handed in as the core's binary or a sequence of 0..255 is made eve's binary
+   here (vs.bin/eve)."
   (:require [clojure.string :as str]
             [vs.crypto :as crypto]
             [vs.cljs.json :as json]
-            [vs.net.bytes :as b]))
+            [vs.net.bytes :as b]
+            [vs.bin :as vbin]))
 
 (defn- key-text [k]
   (cond (string? k) k
@@ -43,7 +46,7 @@
   [v]
   (encode v))
 
-(defn canonical-bytes "the UTF-8 bytes of v's canonical JSON, a byte vector" [v] (b/utf8 (canonical-json v)))
+(defn canonical-bytes "the UTF-8 bytes of v's canonical JSON, a binary (eve.net.bytes/utf8)" [v] (b/utf8 (canonical-json v)))
 
 (defn- field [m k] (if (contains? m k) (get m k) (get m (keyword k))))
 
@@ -68,8 +71,8 @@
   "m (its \"signature\" key replaced) with the signature of its signed bytes under the 32-byte Ed25519 seed;
    opts {:signed-at text (required: the signature's \"signedAt\") :signer text (optional)}"
   [m seed {:keys [signed-at signer]}]
-  (let [seed (vec seed)]
-    (when-not (= 32 (count seed)) (throw (ex-info "vs.signing: the seed must be 32 bytes" {:stage "sign"})))
+  (let [seed (vbin/eve seed)]
+    (when-not (= 32 (b/bcount seed)) (throw (ex-info "vs.signing: the seed must be 32 bytes" {:stage "sign"})))
     (when-not (string? signed-at) (throw (ex-info "vs.signing: :signed-at is required" {:stage "sign"})))
     (assoc (unsigned m) "signature"
            (cond-> {"pubkey" (b/hex (crypto/ed25519-public-key seed))

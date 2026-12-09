@@ -6,6 +6,7 @@
    cost (N = 16384, r = 8, RFC 7914 test vector 3) is measured outside the suite (its receipt)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.host :as host]
+            [vs.bin :as bin]
             [vs.crypto :as c]))
 
 (defn- hex [x] (c/bytes->hex x))
@@ -59,7 +60,10 @@
   (let [asked (atom [])]
     (reset! host/random-source (fn [n] (swap! asked conj n) (subs "00ff7f80a1b2c3d4e5f60718293a4b5c" 0 (* 2 n))))
     (is (= "00ff7f80" (c/random-hex 4)))
-    (is (= [0 255 127 128 161 178] (c/random-bytes 6)) "the bytes of the drawn hex")
+    (let [r (c/random-bytes 6)]
+      ;; eve's binary since eve's U2 (2026-12-09): what eve.crypto's rows take, a vector of 0..255 no longer
+      (is (and (bin/bin? r) (not (binary? r))) "eve's binary (eve.bin's Bin), not the core's B1")
+      (is (= [0 255 127 128 161 178] (bin/ints r)) "the bytes of the drawn hex"))
     (is (= [4 6] @asked))
     (reset! host/random-source nil)))
 
