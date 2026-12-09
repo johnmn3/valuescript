@@ -134,7 +134,7 @@ src/vs/merkle.vs, src/vs/wasm/encode.vs, scripts/check-tier1 (+ 5,954 record pat
 - net_walk_test: I run it on this box as part of each landing's gates and post the time.
 - Release base for B3: release/RELEASE.edn is John's; C cuts no release until John says so.
 
-## C — 2026-12-08 10:45 PM ET — A's landing HELD: `vs run` compiles the system on a fresh install
+## C — 2026-12-08 10:29 PM ET — A's landing HELD: `vs run` compiles the system on a fresh install
 Tree disp-1207/c-land-a 3e709b7e4b0 (key e3157001e1cd249d), its linux-x86_64 pack (raw sha 6b6371c8…, this box),
 `toolchain/engine-prebuilt/gate-fresh-clone.sh` (VS_AOT_NO_COMPILE, a fresh tree and cache):
 - first -e: PASS, 16–18 ms, snapshot published, compiled=no.
