@@ -331,7 +331,7 @@
 (declare rt-mesh-hold rt-take rt-tally-store! rt-typed-kind rt-unit-begin rt-unit-end rt-unit-end-hold rt-untyped rt-var-dynamic! rt-var-find)
 (declare rt-known-swap-fn?)   ;; D10-50: program_runtime.vs prog:vs.core/rt-known-swap-fn?
 (declare rt-var-flags rt-var-flags! rt-var-flags-swap! rt-var-get rt-var-meta rt-var-meta! rt-var-cas-meta! rt-var-name)
-(declare rt-var-named rt-var-of rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
+(declare rt-var-named rt-var-of rt-var-of-fnv rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
@@ -13055,14 +13055,31 @@
 ;; a value def's registry row still answers first. MEASURED before (K6, 2026-12-09 ~4:20 PM ET, the default core): in a
 ;; macro, @(resolve 'clojure.string/capitalize) was nil while @(resolve 'inc) was the fn, so camel-snake-kebab's
 ;; defconversion, which calls (resolve first-fn) while it expands, threw NullPointerException
-(defn prog-h-var-minted [v] (if (rt-var? v) (rt-var-of (rt-var-name v)) v))
+;; a qualified name's var, its fn value callable from a LOADED record: under THE SESSION (program-runtime
+;; `prog:__vs-session-exec?`, the flag vs.wasm.backend reads; a `:redef` image) the fn value by name is the loaded reader's,
+;; clo1(name, name), which the chain's service arm applies through `DIRECT/redef-<k>` (program-runtime $ld_value,
+;; `prog:lookup-value/L`); rt-var-of's clo0(name) reaches the chain's own arms, which carry only the names the image's
+;; link saw read as values. A `:direct` image writes no service arm, so there the var keeps rt-var-of's value.
+;; MEASURED before (the cohost default core, THE SESSION, usermanager's camel-snake-kebab): its macro helper's
+;; `(convert-case (resolve first-fn) …)` called the var of clojure.string/capitalize -> `E 5 1310 2 … clojure.string/capitalize`.
+;; A var whose deref is nil (a def of nil in the registry) keeps rt-var-of's: rt-var-of-fnv sets MAYBE-FN, under which
+;; var-get answers the fn value in place of a registry nil.
+;; MEASURED (probe t3, dev image of records c49316a170): the header cell read 0 inside a defmacro's body, so it is no
+;; test of the image; the session flag is.
+(declare __vs-session-exec?)
+(defn prog-h-name-var [qn]
+  (let [v (rt-var-of qn)]
+    (if (not (true? (__vs-session-exec?)))
+      v
+      (if (rt-nil? (rt-var-get v)) v (rt-var-of-fnv qn (rt-clo-mk1 qn qn))))))
+(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v)) v))
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
     (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-of qn)))
+          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn)))
         (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped

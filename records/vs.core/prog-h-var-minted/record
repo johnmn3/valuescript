@@ -1,10 +1,17 @@
 vs-record 1
 name vs.core/prog-h-var-minted
 source src/vs/core.vs
-span sha256:a6cae5f5e0e25a3b8a1bdf0b15e8cb2c8e806632b523640d950f536a49cfd4ed 75
-module fn fn.wasm sha256:19cc2227846052d7b62356614f44af4e85d95bd3b2a9ccb201319143bec4a8ec 490 kind=1
+span sha256:a95a39ab704884cdeb0c5f17ff96e495443d5881a3d743fa486fe9c3d0af6251 81
+module fn fn.wasm sha256:d65fd1e9c530699873aa8cd465cd3ac66a1d77026e16da3d9567bc2051432ada 938 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-var-name"
 leaf fn 2 "vs.core/rt-var-of"
+leaf fn 3 "vs.core/__vs-session-exec?"
+leaf fn 4 "true?"
+leaf fn 5 "vs.core/rt-var-get"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-clo-mk1"
+leaf fn 8 "vs.core/rt-var-of-fnv"
+inline vs.core/prog-h-name-var
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

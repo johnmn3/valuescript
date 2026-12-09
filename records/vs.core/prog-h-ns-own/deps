@@ -2,6 +2,7 @@
 vs.core/-c2-get3
 vs.core/prog-h-core-name?
 vs.core/prog-h-doc-find
+vs.core/prog-h-name-var
 vs.core/prog-h-ns-get
 vs.core/prog-h-var-minted
 vs.core/rt-mksym2
@@ -9,5 +10,4 @@ vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-scat
 vs.core/rt-var-named
-vs.core/rt-var-of
 vs.macros/defn-core

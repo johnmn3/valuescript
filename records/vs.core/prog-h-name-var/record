@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-name-var
+source src/vs/core.vs
+span sha256:190b3216a471d0cf78656e44e92d961236d943a00790c1828ee47d16ffb4ec99 182
+module fn fn.wasm sha256:9a28329aee0cbc790045e72687cfa1e8620096a607a9b11161ed9dbd26850c7c 792 kind=1
+leaf fn 0 "vs.core/rt-var-of"
+leaf fn 1 "vs.core/__vs-session-exec?"
+leaf fn 2 "true?"
+leaf fn 3 "vs.core/rt-var-get"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-clo-mk1"
+leaf fn 6 "vs.core/rt-var-of-fnv"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

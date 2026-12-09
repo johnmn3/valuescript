@@ -1,0 +1,9 @@
+not
+true?
+vs.core/__vs-session-exec?
+vs.core/rt-clo-mk1
+vs.core/rt-nil?
+vs.core/rt-var-get
+vs.core/rt-var-of
+vs.core/rt-var-of-fnv
+vs.macros/defn-core

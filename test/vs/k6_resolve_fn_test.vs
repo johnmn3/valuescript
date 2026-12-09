@@ -20,3 +20,11 @@
 
 (deftest the-units-own-defn-resolved-calls
   (is (= "<a>" ((resolve 'k6-resolve-fn-test/my-fn) "a"))))
+
+;; the var itself called (Clojure's Var.invoke), as camel-snake-kebab's macro helper does with (resolve first-fn).
+;; MEASURED before (THE SESSION, dev image of records c49316a170): the var's by-name value reached the chain's wall,
+;; `E … clojure.string/capitalize` (core.vs prog-h-name-var)
+(defmacro call-var [s arg] ((resolve s) arg))
+
+(deftest a-resolved-var-called-in-a-macro
+  (is (= "Abc" (call-var clojure.string/capitalize "abc"))))
