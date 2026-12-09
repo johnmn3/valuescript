@@ -241,6 +241,48 @@
           k))))
 
 ;; ---------------------------------------------------------------------------
+;; eval without the runtime compiler. A static artifact — and THE SESSION, whose image compiles a program's forms and
+;; runs its macros — sets no " vs-repl" var, so VS's eval raises UnsupportedOperationException (core.vs prog-h-repl).
+;; A form whose value needs no compile is still eval's to answer: a constant, a quoted form, a symbol (its var's value),
+;; (var s), if, do, a collection of such forms, and a call of a function by such forms. MEASURED before (K6, usermanager
+;; run 11, 2026-12-08 ~9:40 PM ET): instaparse.auto-flatten-seq's compile-if macro evals
+;; `(resolve 'clojure.core/mix-collection-hash)` while it expands, and THE SESSION refused the form "eval needs the REPL".
+;; Anything else (fn, let, def, a macro call) needs the compiler: eval raises as before.
+
+(defn- data-eval
+  "form's value when it needs no compile; (fail) otherwise"
+  [form fail]
+  (letfn [(head-fn [h]
+            (let [v (when (symbol? h) (resolve h))]
+              (cond (or (special-symbol? h) (and (var? v) (macro-var? v))) (fail)
+                    (symbol? h) (let [f (if (var? v) (var-get v) v)] (if (ifn? f) f (fail)))
+                    :else (let [f (ev h)] (if (ifn? f) f (fail))))))
+          (ev [x]
+            (cond
+              (symbol? x) (if (special-symbol? x)
+                            (fail)
+                            (let [v (resolve x)] (cond (var? v) (var-get v) (some? v) v :else (fail))))
+              (seq? x) (if (empty? x)
+                         x
+                         (let [h (first x)]
+                           (cond (= h 'quote) (second x)
+                                 (= h 'var) (or (resolve (second x)) (fail))
+                                 (= h 'if) (if (ev (second x)) (ev (nth x 2 nil)) (ev (nth x 3 nil)))
+                                 (= h 'do) (reduce (fn [_ y] (ev y)) nil (rest x))
+                                 :else (let [f (head-fn h)] (apply f (mapv ev (rest x)))))))
+              (record? x) x
+              (vector? x) (mapv ev x)
+              (map? x) (into {} (map (fn [[k v]] [(ev k) (ev v)])) x)
+              (set? x) (into #{} (map ev) x)
+              :else x))]
+    (ev form)))
+
+(defn- host-eval
+  "Clojure's eval: the runtime compiler's when the artifact carries it, else data-eval, else the compiler's refusal"
+  [form]
+  (if (vs.core/rt-nil? (vs.core/rt-var-find " vs-repl"))
+    (data-eval form (fn [] (eval form)))
+    (eval form)))
 
 (def adapter
   {:name :vs
@@ -274,7 +316,7 @@
    :current-ns current-ns
    :with-ns with-ns
    :set-current-ns! (fn [ns-sym] (in-ns ns-sym) nil)
-   :eval (fn [form] (eval form))
+   :eval host-eval
    :macroexpand-1 (fn [form] (macroexpand-1 form))
    :mark-macro! mark-macro!
    :alter-var-root! alter-var-root!
