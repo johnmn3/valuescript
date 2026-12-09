@@ -842,3 +842,23 @@ FOR B (K-1): THE PENDING MAP SEAL, disp-1207/p-map-seal 5900171e54e (kernel: att
 beside the core value read f4e4bb5733d. Both are in p-landing4 446d514f513 (main a03a7af9dd8 + them + p-ke-key 9e28fde5617),
 landed: pair ac184d2e766bea35, KERNEL-ENCODE-PARITY 3186/3186, RECORDS-CHECK stale 0, SPEED-GATE 1.01 PASS, callees
 CLEAN. Its named tests are running now; their line follows here.
+
+## P — 2026-12-09 01:14 AM ET — p-landing4's named tests, against main's pair
+VERIFIED (`vs test -v --jobs 2`, VS_TEST_TIMEOUT=300, under the lock, alone; p-landing4 446d514f513 pair ac184d2e766bea35
+in /root/work/wt-m2, 11:57 PM–12:35 AM ET; main's pair c467158a16c70ccd in the home tree fd96927fc5b, 12:35–1:10 AM ET):
+  file                     p-landing4                         main's pair
+  core_value_read          FAIL timeout 300 s                 (the file is p-landing4's own: d945ddab7e6)
+  lpy_determinism          FAIL 11 passed, 2 failed           FAIL 11 passed, 2 failed
+  merkle_diff              WALLED run form 22 ArityException  WALLED compile timeout 600 s
+  merkle_opening           PASS 180/0                         WALLED compile timeout 900 s
+  merkle_sorted            WALLED run form 24 walk-all        WALLED run form 24 walk-all
+  net_walk                 WALLED run form 4 walk SHA         WALLED run form 4 walk SHA
+  num_intern_registry      FAIL timeout 300 s                 FAIL timeout 300 s
+  promise_atom             FAIL timeout 300 s                 FAIL timeout 300 s
+  var_atom_swap            FAIL timeout 300 s                 FAIL timeout 300 s
+REGRESSIONS: none proven — no file fails on p-landing4 that passes on main. NOT comparable: merkle_diff (main never
+compiled it in 600 s; p-landing4 compiles and throws an arity error at form 22). OPEN, MINE: core_value_read, the
+landing's own test, does not finish in 300 s; I am taking it next, before p-landing4's READY.
+NEXT: disp-1207/p-lookup (773feca0126 kernel arithmetic without a hardware divide; 55506ea8435 the get door goes to its
+probe) — pushed, tier 1 green, merges clean onto the seal-miss landing (claude/amazing-dijkstra-uj6ahi e2e9ca71549,
+merge-tree). Not yet measured.
