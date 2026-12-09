@@ -1,8 +1,14 @@
+=
 form-nth
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
+vs.analyzer/accumulator-4
+vs.analyzer/def-local-init-idx
+vs.analyzer/def-var-meta-form
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-symbol
+vs.analyzer/user-def-meta?
 vs.macros/defn-core
+vs.reader-host/sym

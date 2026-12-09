@@ -1,29 +1,31 @@
 vs-record 1
 name vs.analyzer/vs-def
 source src/vs/analyzer.vs
-span sha256:8c5e2a6130f7d8b1c7421236153fbf6d4719cefb5192821581f77d11de4c3df1 247
-module fn fn.wasm sha256:6b7fe146719e380ace058bd1b31aa511e4711c2352fc3c69c9a0ef48204de39d 1841 kind=1
+span sha256:3140334ed65c1be9237a6e7b7bc2a5a8d9de554f3da39c6b53bda0ee4d9b7cae 807
+module fn fn.wasm sha256:4f684fbc6cfa6dc23e3a1032a00f1fbfaeaa951eebba3b0f2de4fb28c61a7f98 2797 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-symbol-meta"
-leaf fn 4 "vs.analyzer/form-reads-local?"
-leaf fn 5 "vs.analyzer/cljs-spelled"
-leaf fn 6 "vs.analyzer/ns-add-def"
-leaf fn 7 "var"
-leaf fn 8 "vs.analyzer/reader-symbol"
-leaf fn 9 "vs.analyzer/accumulator-2"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "do"
-leaf fn 12 "alter-var-root"
-leaf fn 13 "fn"
-leaf fn 14 "_"
-leaf fn 15 "vs.analyzer/accumulator-1"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "vs.analyzer/accumulator-3"
-leaf fn 18 "vs.analyzer/vs-analyze"
-leaf fn 19 "vs.analyzer/vs-def-core"
-inline vs.analyzer/def-local-form
+leaf fn 3 "vs.analyzer/form-reads-local?"
+leaf fn 4 "vs.analyzer/cljs-spelled"
+leaf fn 5 "vs.analyzer/def-meta-kind"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "defn"
+leaf fn 9 "vs.analyzer/def-meta-form"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 12 "vs.analyzer/meta-form-private?"
+leaf fn 13 "vs.analyzer-scope/nsc-mark-private!"
+leaf fn 14 "vs.analyzer/ns-add-def"
+leaf fn 15 "vs.analyzer-scope/nsc-name"
+leaf fn 16 "vs."
+leaf fn 17 "--vs-value/"
+leaf fn 18 "str"
+leaf fn 19 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 20 "vs.analyzer/def-local-form"
+leaf fn 21 "vs.analyzer/vs-analyze"
+leaf fn 22 "vs.analyzer/vs-def-core"
 inline vs.analyzer/def-reads-local?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55,d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

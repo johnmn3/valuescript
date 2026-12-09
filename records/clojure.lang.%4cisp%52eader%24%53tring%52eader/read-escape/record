@@ -1,0 +1,28 @@
+vs-record 1
+name clojure.lang.LispReader$StringReader/read-escape
+source src/clojure/lang/LispReader$StringReader.vs
+span sha256:7c64fffbc54ded7855fc6b2c6137c4f1f29b287c0d024b89acf71b89615bcda8 387
+order 1000000
+module fn fn.wasm sha256:8260df556a4247e90b8f2324d0fd245bef4ab07597cdee79d022e1451c9515f7 2746 kind=1 arity=65
+leaf fn 0 "read"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "values-equal"
+leaf fn 3 "EOF while reading string"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x04\x09"
+leaf fn 8 "\x04\x0d"
+leaf fn 9 "\x04\x0a"
+leaf fn 10 "\x04\\"
+leaf fn 11 "\x04\""
+leaf fn 12 "\x04\x08"
+leaf fn 13 "\x04\x0c"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "less-or-equal"
+leaf fn 16 "Invalid digit: "
+leaf fn 17 "char"
+leaf fn 18 "str"
+leaf fn 19 "Unsupported escape character: \\"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

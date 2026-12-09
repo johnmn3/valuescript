@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.LispReader$StringReader/rch
+source src/clojure/lang/LispReader$StringReader.vs
+span sha256:f379089324a00f7ea7243fc984feb05cbeb2528087622bb7ec207eae522e77d8 76
+order 1000000
+module fn fn.wasm sha256:8b2acad307c8b5d574ab39ac732640b3a507b8e4a4b6ec22f3a3275d4079fc85 458 kind=1 arity=65
+leaf fn 0 "read"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

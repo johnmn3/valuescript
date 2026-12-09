@@ -1,0 +1,15 @@
+vs-record 1
+name clojure.lang.LispReader$StringReader/__form8
+source src/clojure/lang/LispReader$StringReader.vs
+span sha256:55754aa7ad542947ef800d950aae31bcd07a4c10bf2322edcbb4f59d23f6b327 139
+module meta meta.wasm sha256:a8ab7250af261950a64d991491792b22403c1b65952b43535be7e46a67cc14ce 685 kind=0
+leaf meta 0 "clojure.lang.LispReader$StringReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "clojure.lang.AFn"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-0346c9846cd78780"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

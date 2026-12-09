@@ -1,9 +1,8 @@
-=
-form-count
 form-nth
 nil?
+not
 reader-symbol?
+vs.analyzer/def-local-init-idx
 vs.analyzer/form-reads-local?
-vs.analyzer/reader-symbol-meta
 vs.macros/and-core
 vs.macros/defn-core

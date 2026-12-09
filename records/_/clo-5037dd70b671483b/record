@@ -1,0 +1,32 @@
+vs-record 1
+name clo-5037dd70b671483b
+source src/clojure/lang/LispReader$StringReader.vs
+span sha256:d82121a07b43f68709df15be6a522663ad97dbc240941b30bb26a4cff2753419 108
+module clo-5037dd70b671483b clo-5037dd70b671483b.wasm sha256:61c845e1be7e167edfa424c4a21865b5bfa833b86add556317bd51c87a580744 3410 kind=1 cid=clo-5037dd70b671483b capc=0 argc=4 arity=68
+leaf clo-5037dd70b671483b 0 "transient"
+leaf clo-5037dd70b671483b 1 "read"
+leaf clo-5037dd70b671483b 2 "vs.interop/invoke"
+leaf clo-5037dd70b671483b 3 "values-equal"
+leaf clo-5037dd70b671483b 4 "EOF while reading string"
+leaf clo-5037dd70b671483b 5 "vs.core/rt-kvmap-own"
+leaf clo-5037dd70b671483b 6 "ex-info"
+leaf clo-5037dd70b671483b 7 "throw-error"
+leaf clo-5037dd70b671483b 8 "persistent!"
+leaf clo-5037dd70b671483b 9 "str"
+leaf clo-5037dd70b671483b 10 "lookup-value"
+leaf clo-5037dd70b671483b 11 "apply"
+leaf clo-5037dd70b671483b 12 "\x04\x09"
+leaf clo-5037dd70b671483b 13 "\x04\x0d"
+leaf clo-5037dd70b671483b 14 "\x04\x0a"
+leaf clo-5037dd70b671483b 15 "\x04\\"
+leaf clo-5037dd70b671483b 16 "\x04\""
+leaf clo-5037dd70b671483b 17 "\x04\x08"
+leaf clo-5037dd70b671483b 18 "\x04\x0c"
+leaf clo-5037dd70b671483b 19 "greater-or-equal"
+leaf clo-5037dd70b671483b 20 "less-or-equal"
+leaf clo-5037dd70b671483b 21 "Invalid digit: "
+leaf clo-5037dd70b671483b 22 "char"
+leaf clo-5037dd70b671483b 23 "Unsupported escape character: \\"
+leaf clo-5037dd70b671483b 24 "conj!"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

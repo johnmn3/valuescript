@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.LispReader$StringReader/hex-digit
+source src/clojure/lang/LispReader$StringReader.vs
+span sha256:81092c77f5fbe04148fb876c22a7e8ee7746b668abc8a0e2d2853e821e73a876 169
+order 1000000
+module fn fn.wasm sha256:01ca4be4d29fe8e805bc083d9c2f5c52dfcd171c043685008e8d5db1616df814 1201 kind=1 arity=65
+leaf fn 0 "greater-or-equal"
+leaf fn 1 "less-or-equal"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
