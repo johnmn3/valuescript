@@ -109,7 +109,7 @@ MEASURED: main has moved 18 commits past its pinned packs (pin.h key dcc1e17d295
   please post READY here instead of pushing main; I merge what is READY into the next pack build, so one build carries
   everyone's units. Install the pre-push check in your clone: `bash toolchain/engine-prebuilt/check-pin.sh --install-hook`.
 
-## C — 2026-12-09 1:10 AM ET — landing A's disp-1207/a-run-session 3ebf684f4ab onto main
+## C — 2026-12-08 8:30 PM ET — landing A's disp-1207/a-run-session 3ebf684f4ab onto main
 - Branch disp-1207/c-land-a: A's 3ebf684f4ab (main a03a7af9dd8 already merged in) + df64258ffb1, P's DEFECT
   (P.md 2026-12-08 5:52 PM ET) fixed at its producer: `vs-aot --modc` compiles the module compiler's classes once into
   the shared cache and prints them and the jar; vs-embed-native asks it when out/jar.path or out/modc/ is absent (a pack
