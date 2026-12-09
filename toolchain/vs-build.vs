@@ -36,6 +36,7 @@
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
+            [vs.toolchain.session :as ses]
             [vs.host :as host]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
@@ -166,6 +167,42 @@
 
 (defn- member? [v x] (loop [i 0] (cond (= i (count v)) false (= (nth v i) x) true :else (recur (inc i)))))
 
+(defn- ns-name-of
+  "the name of the first `(ns ` form among forms (session.vs ns-form), as present-plan reads it: past `(ns` and its
+   whitespace, up to whitespace or `)` — nil when there is none"
+  [forms]
+  (let [f (ses/ns-form forms)]
+    (when f
+      (let [n (count f) ws? (fn [c] (or (= c 32) (<= 9 c 13)))
+            p (+ (mp/index-of f "(ns" 0) 3)
+            b (loop [i p] (if (and (< i n) (ws? (vs.core/rt-str-byte-at f i))) (recur (inc i)) i))
+            e (loop [i b] (if (and (< i n) (let [c (vs.core/rt-str-byte-at f i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
+        (when (> e b) (subs f b e))))))
+
+(defn unrecorded
+  "THE UNRECORDED DEFINITION (P, 2026-12-09): [[source #{name …}] …], each corpus file holding a top-level definition
+   (session.vs def-head, qualified by the file's ns as present-plan qualifies it) that no record of the tree names.
+   The rest of the stale set is read off the records check, which judges the records that exist; a definition ADDED
+   beside forms whose records all stand is in no stale line, so its file was never harvested and no pair held it
+   (MEASURED 2026-12-09, disp-1207/p-landing5: core.vs's new prog-h-get-miss2 / -miss3 beside 2,840 current records
+   made a stale set of analyzer.vs and the kernel port alone, and every program's get site would have called a name
+   the pair did not define). On that tree each corpus file's definitions were exactly its records' names but for the
+   ten new ones of the analyzer.vs being landed, so the rule marks nothing a landing would not compile anyway. tab:
+   the records' name table (plan's)"
+  [tree tab]
+  (vec (keep (fn [src]
+               (let [forms (ses/split-forms (file/read-file (str tree "/" src)))
+                     ns (ns-name-of forms)
+                     miss (reduce (fn [acc f]
+                                    (let [h (ses/def-head f)]
+                                      (if (nil? h)
+                                        acc
+                                        (let [q (if (or (nil? ns) (>= (mp/index-of h "/" 0) 0)) h (str ns "/" h))]
+                                          (if (< (mp/name-pos tab q) 0) (conj acc q) acc)))))
+                                  #{} forms)]
+                 (when (seq miss) [src miss])))
+             corpus)))
+
 (defn plan
   "the stale set by file: [[kind source count] …] sorted by source (a record no tree record names: source `None`)"
   [tree check-text py?]
@@ -181,6 +218,8 @@
                      src (if (< q 0) "None" (let [s (mp/buf-get srcs q)] (if (nil? s) "None" s)))]
                  (recur (inc i) (assoc acc src (conj (get acc src #{}) nm))))
                acc))
+        ;; and each corpus file's definitions no record names yet (unrecorded): its file is harvested whole
+        by (reduce (fn [acc [src nms]] (assoc acc src (into (get acc src #{}) nms))) by (unrecorded tree tab))
         srcs-sorted (b/sort-strings (vec (keys by)))]
     (mapv (fn [src] [(cond (member? kernel-ports src) "kernel" (member? corpus src) "corpus" (member? eve src) "eve" :else "other")
                      src (count (get by src))])
