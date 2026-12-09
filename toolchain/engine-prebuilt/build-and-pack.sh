@@ -538,10 +538,10 @@ if [ -f "$hello" ]; then
   # run 46815645812 (bec3ed349a3) failed compile and compile-aot on "the native engine's build exited 69".
   VS_SOURCEMAP_SOURCE=toolchain/engine-prebuilt/gate/hello.vs "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
   cec=$?
-  "$tree/bin/vs" "$hello"
+  VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" "$hello"   # VS_RUN_KEEP: the threads module kept for --pack-objects (run.vs mesh-exec)
   rec=$?
   "$tree/bin/vs" count "$hello" >/dev/null
-  "$tree/bin/vs" eval "$hello" >/dev/null
+  VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" eval "$hello" >/dev/null
   set -e
   if [ "$cec" -eq 0 ] && [ -f "$packc/gate-out/hello.wasm" ]; then
     install_obj "$packc/gate-out/hello.wasm" gate-hello
@@ -687,7 +687,7 @@ for form in '(+ 1 2)' \
 done
 while IFS= read -r w; do
   "$VS_AOT" --pack-objects "$w" "$eobj" || gap "-e tier-up objects: $w"
-done < <(find "$packc/vs/run-e" -name prog.threads.wasm 2>/dev/null; find "$packc/vs/compile" -maxdepth 2 -name out.wasm 2>/dev/null)
+done < <(find "$packc/vs/run-e" -name prog.threads.wasm 2>/dev/null; find "$packc/vs/compile" -maxdepth 2 -name out.wasm 2>/dev/null; find "$packc/run-keep" -name '*.threads.wasm' 2>/dev/null)   # run-keep: a fresh install's `vs <file>` compiles only its own files
 echo "build-and-pack: -e tier-up objects: $(find "$eobj" -name '*.o' | wc -l | tr -d ' ') in $eobj ($(du -sh "$eobj" | cut -f1))"
 [ -n "$(find "$eobj" -name '*.o' | head -1)" ] || { rm -rf "$eobj"; gap "no -e tier-up objects: the tier-up stays off on this pack"; }
 
