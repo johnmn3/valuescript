@@ -4834,6 +4834,69 @@
   (make-list (reader-accum-push (__vs-jsConcat (accumulator-1 (reader-symbol "do")) pins)
                                 (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
                                                           (form-slice form 1))))))
+;; ── THE GET DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
+;; A program namespace's (get c k), (get c k d), (:k c), (:k c d) and (nth v i) take their first step at the site. Core's
+;; prog--get--2 / --3 open with ONE kernel row, rt-get-door (program_runtime $pm_get_door), and walk their long path only
+;; where it answers c itself ("no door", told by rt-same?); prog--nth--2 answers a kernel VEC at a number index with
+;; vector-nth2 ($k7nthv) on either of its VEC arms, and that pair is rt-nth-door's ($pm_nth_door), which answers v itself
+;; for every other. Here those first steps are the site's, and only a miss calls core: the long path as
+;; vs.core/prog-h-get-miss2 / -miss3 (prog--get--2 / --3 after the door, arm for arm) and prog--nth--2 as it is. The
+;; answer is the call's for every operand: the door's notes at core.vs prog--get--2 and at $pm_nth_door. A hit saves
+;; core's frame and its scope's open and close around the one kernel row.
+;; MEASURED before (pair c467158a16c70ccd, native, n 1,000,000, the second run, ns an iteration; /root/work/n3/lk4, the
+;; expansion written by hand in the loop): (:b m3) 216.6 → 159.0 · (:a record) 109.6 → 85.2 · (nth v i) 130.8 → 89.2 ·
+;; (get m int-key) 291.5 → 295.8 (the probe dominates; no gain, none lost).
+;; Only outside the language's own namespaces (java-lowering?'s rule, and the {:vs/lang true} marker): the compiler,
+;; vs.core and the vs. libraries keep their calls, so no corpus form compiles differently. Each operand is evaluated once
+;; and in order: when every operand is a symbol, a keyword or nil they are read where they are used; otherwise every
+;; operand but a keyword or nil is bound first, in order, to a local of the form's own gensym number.
+(defn gd-site? [ns] (if (java-lowering? ns) (not (vs.analyzer-scope/nsc-lang? ns)) false))
+(defn gd-plain? [x] (or (reader-symbol? x) (reader-keyword? x) (nil? x)))
+(defn gd-lit? [x] (or (reader-keyword? x) (nil? x)))
+(defn gd-get-call? [head form scope ns]
+  (if (or (= (form-count form) 3) (= (form-count form) 4))
+    (if (sbv-core-fn-head? head "get" scope ns) (gd-site? ns) false)
+    false))
+(defn gd-nth-call? [head form scope ns]
+  (if (= (form-count form) 3)
+    (if (sbv-core-fn-head? head "nth" scope ns) (gd-site? ns) false)
+    false))
+;; the operand's name at the site: itself when read where used, else the local nm
+(defn gd-opd [x nm direct?] (if direct? x (if (gd-lit? x) x (reader-symbol nm))))
+(defn gd-bind [acc x nm] (if (gd-lit? x) acc (reader-accum-push (reader-accum-push acc (reader-symbol nm)) x)))
+(defn gd-let [binds body]
+  (make-list (accumulator-3 (reader-symbol "let") (make-vector binds) body)))
+;; (get c k) · (get c k d) — and (:k c) · (:k c d), whose keyword is k
+(defn gd-get-form [c k d three?]
+  (let [direct? (if (gd-plain? c) (if (gd-plain? k) (if three? (gd-plain? d) true) false) false)
+        n (mx-next-n)
+        cn (str "c__gd" n) kn (str "k__gd" n) dn (str "d__gd" n)
+        cs (gd-opd c cn direct?) ks (gd-opd k kn direct?) ds (if three? (gd-opd d dn direct?) nil)
+        r (reader-symbol (str "r__gd" n))
+        miss (if three?
+               (make-list (accumulator-4 (vs.reader-host/sym "prog-h-get-miss3" "vs.core") cs ks ds))
+               (make-list (accumulator-3 (vs.reader-host/sym "prog-h-get-miss2" "vs.core") cs ks)))
+        body (gd-let (accumulator-2 r (make-list (accumulator-4 (vs.reader-host/sym "rt-get-door" "vs.core") cs ks ds)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r cs))
+                                               miss r)))]
+    (if direct?
+      body
+      (gd-let (let [b (gd-bind (gd-bind (reader-accum-new) c cn) k kn)] (if three? (gd-bind b d dn) b)) body))))
+;; (nth v i): rt-nth-door answers a kernel VEC at a number index ($k7nthv, which both of prog--nth--2's VEC arms reach);
+;; every other pair it answers v, and prog--nth--2 decides it
+(defn gd-nth-form [v i]
+  (let [direct? (if (gd-plain? v) (gd-plain? i) false)
+        n (mx-next-n)
+        vn (str "v__gd" n) in (str "i__gd" n)
+        vo (gd-opd v vn direct?) io (gd-opd i in direct?)
+        r (reader-symbol (str "r__gd" n))
+        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-nth-door" "vs.core") vo io)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r vo))
+                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--nth--2" "vs.core") vo io))
+                                               r)))]
+    (if direct? body (gd-let (gd-bind (gd-bind (reader-accum-new) v vn) i in) body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
     (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
@@ -4882,6 +4945,12 @@
     (qualified-method-head? head form)                           ;; (C/.m x args…), Clojure 1.12's qualified method
       (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (reader-symbol (reader-symbol-name head))) (form-slice form 1)))
                   scope ns opts)
+    (gd-get-call? head form scope ns)                            ;; (get c k) · (get c k d): THE GET DOOR AT THE CALL
+      (vs-analyze (gd-get-form (form-nth form 1) (form-nth form 2)
+                               (if (= (form-count form) 4) (form-nth form 3) nil) (= (form-count form) 4))
+                  scope ns opts)
+    (gd-nth-call? head form scope ns)                            ;; (nth v i): its kernel VEC arm at the call
+      (vs-analyze (gd-nth-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (reader-keyword? head)
       ;; args ride the offset-preserving reader-accum accumulator (as in
       ;; host-new): a JS-array HANDLE's negative i32 would be loaded by the
@@ -4899,13 +4968,18 @@
       (if (and (= (form-count form) 2)
                (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-nativemut/" (vs-kw-text head))))
         (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-field-get" "vs.core") (form-nth form 1) head)) scope ns opts)
+        (if (if (or (= (form-count form) 2) (= (form-count form) 3)) (gd-site? ns) false)
+          ;; THE GET DOOR AT THE CALL (above vs-analyze-list-tail): the keyword's get, its door asked here
+          (vs-analyze (gd-get-form (form-nth form 1) (resolve-auto-kw head ns)
+                                   (if (= (form-count form) 3) (form-nth form 2) nil) (= (form-count form) 3))
+                      scope ns opts)
         (let [target (vs-analyze-child (form-nth form 1) scope ns opts 1)
               args (reader-accum-push (reader-accum-push (reader-accum-new) target)
                                    (make-literal-node (resolve-auto-kw head ns)))
               args (if (> (form-count form) 2)
                      (reader-accum-push args (vs-analyze-child (form-nth form 2) scope ns opts 2))
                      args)]
-          (make-call-node (make-var-node (__vs-internId "get") "get") (form-vec args))))
+          (make-call-node (make-var-node (__vs-internId "get") "get") (form-vec args)))))
     (and (reader-symbol? head) (not (reader-symbol-ns head))
          (string-starts-with? (reader-symbol-name head) ".")
          (> (string-length (reader-symbol-name head)) 1))
