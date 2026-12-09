@@ -19790,11 +19790,27 @@
 ;; JDK's own name (java.util.regex.Pattern/quote), reached by its qualified name only, and a special form is
 ;; dispatched on an unqualified head, so the def shadows nothing. The internals and the intrinsics are refused there as
 ;; anywhere: the link and the emitter read those names by their tails.
+;; A LINK WORD the pre-pass writes by its bare name (THE TABLE's first group: the comparison words, throw-error,
+;; try-runtime, the fn-value and rest-parameter words, parse-number, array-push) is free in an explicit namespace: a def
+;; there is the qualified name ns/word — its V row, the J rows of its calls, THE LINK's override row — and the link's
+;; step (0) reads a qualified leaf's tail only for a `__vs` tail or a vocabulary word (boot.vs $st_resolve,
+;; $lk_vocab_word: frame-create, object-assign), so the runtime's bare call never reaches it. `user` keeps the refusal,
+;; and so do the tail-read vocabulary words and lookup-value / make-fn-value (THE SESSION binds their loaded twins).
+;; MEASURED before (usermanager on the default core, THE SESSION): selmer.filters' `(defn parse-number …)` stopped the
+;; compile, `E 5 2347 2 … reserved name: parse-number is a runtime internal (it implements a wide number literal)`.
+(defn link-word-free-in-ns? [nsn nm]
+  (and (not (= nsn "user"))
+       (or (= nm "less-than") (= nm "greater-than") (= nm "less-or-equal") (= nm "greater-or-equal")
+           (= nm "values-equal") (= nm "values-not-equal") (= nm "number-zero?") (= nm "number-positive?")
+           (= nm "number-negative?") (= nm "throw-error") (= nm "try-runtime") (= nm "make-variadic-fn")
+           (= nm "make-arity-fn") (= nm "seq-rest") (= nm "parse-number") (= nm "array-push"))))
 (defn reserved-name-message [nsn nm]
   (if (or (nil? nsn) (string-starts-with? nsn "vs."))
     nil
     (let [impl (reserved-runtime-name nm)]
       (cond
+        (and impl (link-word-free-in-ns? nsn nm))
+          nil
         impl
           (str "reserved name: " nm " is a runtime internal (it implements " impl "); choose another name")
         ;; Clojure's true special forms (head-never-shadowed?: def if do let* fn* …) are no Vars, so a namespace may define
