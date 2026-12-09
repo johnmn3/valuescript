@@ -249,33 +249,45 @@
 ;; `(resolve 'clojure.core/mix-collection-hash)` while it expands, and THE SESSION refused the form "eval needs the REPL".
 ;; Anything else (fn, let, def, a macro call) needs the compiler: eval raises as before.
 
+;; Top-level fns, no letfn: THE SESSION's image could not call letfn's `ev` by value. MEASURED before (K6, 2026-12-09
+;; ~10:10 AM ET, a macro doing (eval '(inc 1)) on the default core): `E … 2 … clo-61bc1389f2c1a432` — the mapv over the
+;; call's args reached `ev` as a value, and that closure did not resolve in the session.
+(declare data-ev)
+
+(defn- data-head-fn
+  "the fn a call's head names, or (fail)"
+  [h fail]
+  (let [v (when (symbol? h) (resolve h))]
+    (cond (or (special-symbol? h) (and (var? v) (macro-var? v))) (fail)
+          (symbol? h) (let [f (if (var? v) (var-get v) v)] (if (ifn? f) f (fail)))
+          :else (let [f (data-ev h fail)] (if (ifn? f) f (fail))))))
+
+(defn- data-ev
+  "x's value when it needs no compile; (fail) otherwise"
+  [x fail]
+  (cond
+    (symbol? x) (if (special-symbol? x)
+                  (fail)
+                  (let [v (resolve x)] (cond (var? v) (var-get v) (some? v) v :else (fail))))
+    (seq? x) (if (empty? x)
+               x
+               (let [h (first x)]
+                 (cond (= h 'quote) (second x)
+                       (= h 'var) (or (resolve (second x)) (fail))
+                       (= h 'if) (if (data-ev (second x) fail) (data-ev (nth x 2 nil) fail) (data-ev (nth x 3 nil) fail))
+                       (= h 'do) (loop [ys (rest x) r nil] (if (seq ys) (recur (rest ys) (data-ev (first ys) fail)) r))
+                       :else (let [f (data-head-fn h fail)]
+                               (apply f (loop [ys (rest x) acc []] (if (seq ys) (recur (rest ys) (conj acc (data-ev (first ys) fail))) acc)))))))
+    (record? x) x
+    (vector? x) (loop [ys (seq x) acc []] (if ys (recur (next ys) (conj acc (data-ev (first ys) fail))) acc))
+    (map? x) (loop [es (seq x) acc {}] (if es (let [[k v] (first es)] (recur (next es) (assoc acc (data-ev k fail) (data-ev v fail)))) acc))
+    (set? x) (loop [ys (seq x) acc #{}] (if ys (recur (next ys) (conj acc (data-ev (first ys) fail))) acc))
+    :else x))
+
 (defn- data-eval
   "form's value when it needs no compile; (fail) otherwise"
   [form fail]
-  (letfn [(head-fn [h]
-            (let [v (when (symbol? h) (resolve h))]
-              (cond (or (special-symbol? h) (and (var? v) (macro-var? v))) (fail)
-                    (symbol? h) (let [f (if (var? v) (var-get v) v)] (if (ifn? f) f (fail)))
-                    :else (let [f (ev h)] (if (ifn? f) f (fail))))))
-          (ev [x]
-            (cond
-              (symbol? x) (if (special-symbol? x)
-                            (fail)
-                            (let [v (resolve x)] (cond (var? v) (var-get v) (some? v) v :else (fail))))
-              (seq? x) (if (empty? x)
-                         x
-                         (let [h (first x)]
-                           (cond (= h 'quote) (second x)
-                                 (= h 'var) (or (resolve (second x)) (fail))
-                                 (= h 'if) (if (ev (second x)) (ev (nth x 2 nil)) (ev (nth x 3 nil)))
-                                 (= h 'do) (reduce (fn [_ y] (ev y)) nil (rest x))
-                                 :else (let [f (head-fn h)] (apply f (mapv ev (rest x)))))))
-              (record? x) x
-              (vector? x) (mapv ev x)
-              (map? x) (into {} (map (fn [[k v]] [(ev k) (ev v)])) x)
-              (set? x) (into #{} (map ev) x)
-              :else x))]
-    (ev form)))
+  (data-ev form fail))
 
 (defn- host-eval
   "Clojure's eval: the runtime compiler's when the artifact carries it, else data-eval, else the compiler's refusal"

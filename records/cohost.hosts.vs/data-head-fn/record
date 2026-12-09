@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.hosts.vs/data-head-fn
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:59edf7acec9244a70901d34b0bcf5ac7b541ebc56b5ca2085c80977c49e042bc 338
+module meta meta.wasm sha256:0351cc54f02a1d25a87099079a38990c1feb4c4e41f72e5988d613c76be9fa08 888 kind=0
+module fn fn.wasm sha256:8aac00ce9f8a51f704ad772261fd67c8850efc3adff7dd3d360a073c1b058087 1993 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/data-head-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01data-head-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the fn a call's head names, or (fail)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x01fail"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "resolve"
+leaf fn 2 "special-symbol?"
+leaf fn 3 "var?"
+leaf fn 4 "meta"
+leaf fn 5 "\x02:macro"
+leaf fn 6 "get"
+leaf fn 7 "true?"
+leaf fn 8 "\x01clojure.core"
+leaf fn 9 "\x02:ns"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "\x02:name"
+leaf fn 12 "name"
+leaf fn 13 "vs.macros/builtin-macro-name?"
+leaf fn 14 "boolean"
+leaf fn 15 "/"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/mx-lookup"
+leaf fn 18 "some?"
+leaf fn 19 "var-get"
+leaf fn 20 "ifn?"
+leaf fn 21 "cohost.hosts.vs/data-ev"
+leaf fn 22 "lookup-value"
+inline cohost.hosts.vs/macro-var?
+layout value
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

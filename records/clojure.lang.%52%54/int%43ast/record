@@ -3,24 +3,20 @@ name clojure.lang.RT/intCast
 source src/clojure/lang/RT.vs
 span sha256:2f906d2c8a3873e34cf053df1e508aaf64c71273409a301c20b42edc8962e958 534
 order 1000000
-module fn fn.wasm sha256:c979caa9dcabc5d14f3e7903f35917903f19146b427d01906b3c480606b57453 1382 kind=1 arity=65
+module fn fn.wasm sha256:cd62eeae3bb1b9a7e5b72088ab1612a32ce4fd45a4c91f3a16723a6c249d0ede 1255 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "string?"
 leaf fn 2 "int"
-leaf fn 3 "class "
-leaf fn 4 "vs.interop/class-name-of"
-leaf fn 5 " cannot be cast to class java.lang.Number"
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.ClassCastException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "less-than"
-leaf fn 14 "greater-than"
-leaf fn 15 "Value out of range for int: "
-leaf fn 16 "java.lang.IllegalArgumentException"
-leaf fn 17 "quot"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 "class "
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 " cannot be cast to class java.lang.Number"
+leaf fn 7 "str"
+leaf fn 8 "vs.interop/throw!"
+leaf fn 9 "less-than"
+leaf fn 10 "greater-than"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "Value out of range for int: "
+leaf fn 13 "quot"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
