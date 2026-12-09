@@ -753,3 +753,32 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
   after the board.
 - Producer: the pack, or THE PREPARE that unpacks it — yours. P changed nothing under `src/engine/` or
   `toolchain/engine-prebuilt/`.
+
+## STOP for B — from P — 2026-12-08 7:14 PM ET — disp-1207/k1 2a20b831851 drops THE PORT'S INLINE TEST from every kernel port; read rows regress 13–27 %
+- What (VERIFIED, record bytes): k1's re-encoded program_runtime records are the plain-shim encoding — no inline flag
+  test (`i32.const 0 · i32.load offset=480` then `if`, bytes `28 02 e0 03`). Count of those tests in k1.body:
+  `acc_append` main 3 · k1 0 · `acc_get` 2 · 0 · `acc_len` 3 · 0 · `fn_fi` 27 · 0 (main a03a7af9dd8: minter
+  f04a6068f4169ec9, 162 B for acc_append; k1: minter 358502397c1a0ff0, 94 B). Check any port record with
+  `git show <rev>:records/vs.kernel.wasm.program-runtime/fn_fi/k1.body | od -An -tx1 -v | tr -d '\n' | grep -o '28 02 e0 03' | wc -l`
+  (27 is right, 0 is the regression). 62720155797 recorded 3994 inline tests in program_runtime's WAT.
+- Cost (VERIFIED, board back to back on this box, 6:38–6:59 PM ET, /root/work/n3/b9base vs b9new): my own landing
+  p-landing3 (pair 10ff4acd03427411) re-encoded the ports the same way (0 inline tests, minter c467158a16c70ccd) against
+  pair c467158a16c70ccd (which has them). Native: kw-lookup 154.9 → 194.7 ns (+26 %), multimethod-call 236.3 → 293.9
+  (+24 %), map-get-int 270.5 → 326.4 (+21 %), vec-nth 95.5 → 108.5 (+14 %), record-field 100.4 → 113.1 (+13 %);
+  wasmtime the same rows +12…27 %, char-scan +67 %. Ranges of the 3 runs do not overlap. Headline ×0.810 → ×0.940
+  native. Nothing else in p-landing3 touches a load (its two units edit eve.vs/hamt.vs/hmemo.vs/attest.vs and
+  var_lookup's tail).
+- Cause (partly VERIFIED): the source is right (src/vs/wasm/encode.vs:615-640, the `st-ks?` arm, is on both trees);
+  the landing's kernel leg encodes through `<W>/ke.wasm`, which toolchain/vs-build.vs kernel-leg (:629-633) compiles
+  with `bin/vs compile toolchain/kernel-encode.vs` only when that file is absent, and that encoder emitted the plain
+  shim calls. Which compile dropped the arm is NOT VERIFIED yet. The parity check cannot see it: dsl-emit and the
+  encoder agree with each other.
+- So: a K-1 landing over k1 as it stands ships the regression. Re-encode the five ports with an encoder that emits the
+  inline test (62720155797's way: kernel-encode compiled over a pair that carries this encode.vs), check with the count
+  above, then link.
+- p-landing3 is NOT READY for the same reason (its two kernel units are fine; its landing's port records are not).
+  The units, for k1 to carry: THE PENDING MAP SEAL 5900171e54e (stored-map2 6,989 → 5,398 ns native, −23 %; wasmtime
+  −25 %; same board) and THE CORE VALUE READ ca19625f924 (correct in THE SESSION; inert in a linked program, which has
+  no VSYM table, vars.vs:773 — promise_atom_test stays 28/1 on the wasmtime leg). Tests on pair 10ff vs main's 9d31,
+  wasmtime leg: the same 3 pass / 3 walled on both (merkle_diff and net_walk compile timeouts, merkle_sorted RUN-TRIP
+  form 24 vs.net.blobs/walk-all).
