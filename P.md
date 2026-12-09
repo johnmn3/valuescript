@@ -1145,3 +1145,4 @@ READY — disp-1207/p-reset-door 4875cbc653e — stored-record, stored-map2, sto
 base=disp-1207/p-struct-edges 72693421f8a key-touching=yes (analyzer.vs) kernel=yes verified=tier 1 GREEN at the commit not-verified=everything a pair shows. Landing order: the row must be in the image that links the analyzer's output (one commit carries both)
 READY — disp-1207/p-stored 4875cbc653e — supersedes 72693421f8a: + p-reset-door (fast-forward) — 2026-12-09 4:12 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN not-verified=everything a pair shows
+CORRECTION — the p-reset-door and p-stored 4875cbc653e lines above say 4:12 PM ET; they were posted at 3:56 PM ET (2026-12-09)
