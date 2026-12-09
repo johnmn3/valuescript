@@ -653,8 +653,8 @@
    for five deltas, and `bin/vs upgrade` printed nothing meanwhile (John's Mac read it as hung).
    `verified` (optional) {:has? (fn [key]) :put! (fn [key])}: a delta whose chain prefix was verified before under
    this caps bundle (key: sha256 of the bundle sha, the base sha and the delta shas through it) is not recomputed —
-   John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: "The idea of
-   delta jars is that it only takes minutes." Each run still checks every jar's sha, the chain and the bundle.
+   John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: \"The idea of
+   delta jars is that it only takes minutes.\" Each run still checks every jar's sha, the chain and the bundle.
    Returns {:version :image <post-chain entries> :checked n}."
   [{:keys [manifest base-bytes delta-bytes bundle installed progress verified]}]
   (let [m (check-manifest manifest)
