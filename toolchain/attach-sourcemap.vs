@@ -57,7 +57,11 @@
             [vs.toolchain.sourcemap :as sm]
             [vs.toolchain.records :as rec]
             [vs.toolchain.sha256 :as h]
-            [vs.file :as file]))
+            [vs.file :as file])
+  ;; a byte tool: the language's count and subs (byte-exact, constant-time on a string), not the default core's char
+  ;; walks. MEASURED before (K6, 2026-12-09 ~10:20 AM ET): a six-line program's map attach ran 26+ CPU-minutes in
+  ;; `records`, every field read a cohost.core/subs that counts the p.rec text's characters again
+  (:refer-clojure :exclude [count subs]))
 
 (defn- refuse [msg] (println (str "attach-sourcemap: " msg)) (System/exit 1))
 
