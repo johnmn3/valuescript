@@ -95409,6 +95409,25 @@
      ;; run before arity): `ClassCastException vs.core/prog--pcalls--&`
      (wasm/defn load_rowarity {:export "prog:vs.load.rowarity"} [k a]
        (rowarity_put k a))
+     ;; ── THE NTH DOOR AT THE CALL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; analyzer.vs THE GET DOOR AT THE CALL writes a program's (nth v i) as this row and, when it answers v itself,
+     ;; core.vs prog--nth--2: a kernel VEC at a NUMBER index (a raw sub-64K scalar, an INT32, a FLOAT64 — never 0, nil)
+     ;; is $k7nthv, which is what prog--nth--2 reaches for that pair on either of its arms (the INT32 arm's vector-nth2,
+     ;; the ladder's type-byte-18 vector-nth2, both $k7nthv), its out-of-range throw included; every other receiver or
+     ;; index (a bigint, nil, a string …) answers v, and prog--nth--2 decides it as before. A VEC never holds itself, so
+     ;; an element is never v. MEASURED (lk4, pair c467, native): a hand-written kvec test + vector-nth2 read 89.2 ns
+     ;; against `nth`'s 130.8.
+     (wasm/defn pm_nth_door {:export "prog:vs.core/rt-nth-door"} [c i]
+       (wasm/let [tk 0]
+         (wasm/when (wasm/zero? (kvecp c)) (wasm/return c))
+         (wasm/when (wasm/zero? i) (wasm/return c))
+         (wasm/when (wasm/<u i 65536) (wasm/return (k7nthv c i)))
+         (wasm/when (wasm/< i 0) (wasm/return c))   ;; no block: $k7nthv's own guard before its load
+         (wasm/set! tk (wasm/i32-load i))
+         (wasm/when (wasm/= tk -791621423) (wasm/return (k7nthv c i)))   ;; INT32
+         (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
+         c))
+     ;; ── THE NTH DOOR AT THE CALL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
