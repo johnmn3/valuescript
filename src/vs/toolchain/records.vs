@@ -1152,6 +1152,15 @@
 (defn eve-order []
   (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
 
+(defn served-order
+  "THE SERVED CLOSURE: what a program links from records, never compiled — eve's list, then the cohost family's
+   (cohost-order), each source once. Each list keeps its own minter (eve-mint over each list); the served stream reads
+   both. K6: every program composes cohost.core (THE DEFAULT CORE), and with the family off this order THE SESSION
+   compiled it from source on every compile — MEASURED before (usermanager, 2026-12-08 ~7:50 PM ET): 690 cohost.core,
+   52 vacohost.core and 32 cohost.hosts.vs forms of the session's 1,873 (its load: 4 min 18 s)"
+  []
+  (let [e (eve-order)] (into e (remove (set e) (cohost-order)))))
+
 ;; K6: the eve family's java layer the cohost family's records reach — cohost.hosts.vs/adapter calls
 ;; java.lang.Double/parseDouble, java.lang.Long/parseLong, java.lang.Math/ceil·floor·sqrt, java.util.Arrays/sort and
 ;; vs.interop's -slurp, -spit and instance-of? (their deps, closed: + StrictMath) — with the namespaces their `ns` forms
@@ -1308,7 +1317,7 @@
    in closure order) with every lifted closure it names and does not carry linked ahead from its carrier -> 0"
   [vsdir root outd outd-label srcs]
   (reset! vs-dir vsdir)
-  (let [closure (eve-order)
+  (let [closure (served-order)
         cset (set closure)
         subset? (boolean (seq srcs))   ; records.py: `srcs or EVE_ORDER` — an empty list is the whole closure
         srcs (if subset? srcs closure)

@@ -124,7 +124,7 @@
   ;; evestream and bundle share each module's session form (records.vs sform-memo): set here, cleared at the end
   (reset! r/sform-memo {})
   (r/evestream vsdir rroot sdir sdir-label srcs)
-  (let [srcs (if (seq srcs) srcs (r/eve-order))
+  (let [srcs (if (seq srcs) srcs (r/served-order))
         [shas nss] (reduce (fn [[shas nss] src]
                              (let [bs (or (r/read-bytes (r/join-path root src)) (r/die 1 (cat* "served-stream: cannot read " src)))]
                                [(conj shas (cat* (r/sha bs) "  " src))
@@ -206,7 +206,7 @@
    outside the closure (the reason on stderr)"
   [vsdir rroot root files]
   (reset! r/vs-dir vsdir)
-  (let [order (r/eve-order) oset (set order)
+  (let [order (r/served-order) oset (set order)
         want (mapv (fn [f] (if (r/starts? f "/") (relpath f root) f)) files)
         bad (first (remove oset want))]
     (if (some? bad)

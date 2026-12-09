@@ -1230,6 +1230,15 @@
                  (when (and (= 0 (:exit r)) (not= o "")) o)))))
 
 (defn- eve-stream-list [ctx] (str (:vsroot ctx) "/toolchain/eve-closure.txt"))
+(defn- cohost-stream-list [ctx] (str (:vsroot ctx) "/toolchain/cohost-closure.txt"))
+
+(defn- served-listed
+  "THE SERVED CLOSURE's sources (vs.toolchain.records/served-order): eve's list and the cohost family's, relative to
+   the tree, as a set. K6: cohost is part of VS as eve is, so a program links the family from its records and THE
+   SESSION installs it (eve.vsrb), never compiles it"
+  [ctx]
+  (set (concat (lines-of (or (fs/read-text (path ctx (eve-stream-list ctx))) ""))
+               (lines-of (or (fs/read-text (path ctx (cohost-stream-list ctx))) "")))))
 
 (defn eve-stream-posture?
   "eve_stream_dir's preconditions: the stream on (VS_EVE_STREAM not 0, no VS_EVE_ROOT), its closure list, the records
@@ -1252,7 +1261,7 @@
                                (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
          (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
-                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
+                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (cohost-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
                                   tools "  -\n"
                                   (str/join (map (fn [l] (str (.slice l (inc (.-length v)) (.-length l)) "\n")) libs))))
                  0 24))))
@@ -1311,7 +1320,7 @@
     (let [v (:vsroot ctx)
           ctx0 (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil)
           libs (vec (remove (fn [l] (= l "NS")) (j/java-libs ctx0 file)))
-          closure (set (lines-of (fs/read-text (path ctx (eve-stream-list ctx)))))]
+          closure (served-listed ctx)]
       (when (and (seq libs)
                  (every? (fn [l] (and (str/starts-with? l (str v "/")) (contains? closure (.slice l (inc (.-length v)) (.-length l))))) libs))
         (let [d (java-stream-dir ctx libs)]
@@ -1336,7 +1345,7 @@
                                (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/"
          (.slice (sha256-hex (str "records-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
-                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
+                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (cohost-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
                                   tools "  -\n"))
                  0 24))))
 
@@ -1382,7 +1391,7 @@
           ;; them eve's, yet its session installed the whole stream (13,049 records) and its link wrote all of it
           ;; (31.7 MB, 241 s). A closure mint that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
           v (:vsroot ctx)
-          listed (set (lines-of (or (fs/read-text (path ctx (eve-stream-list ctx))) "")))
+          listed (served-listed ctx)
           rel (fn [l] (when (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l))))
           ;; every source the prelude composes (compose's :sources: the require chain AND the Java shims java-libs
           ;; adds — vs.interop, java.*; MEASURED: from lib-chain alone the closure left them out, and THE SESSION

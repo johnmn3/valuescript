@@ -353,6 +353,11 @@
 
 (def core-surface-marker "#_:vs/default-core")
 
+;; core.clj names cohost's emitted core leaves out (cohost.policy: their bodies are clojure.lang Java) that the language
+;; serves from a shim namespace: referred, beside cohost.core's publics, into a surface source whose text names one and
+;; keeps no own. Only where named, so no other program's chain carries the shim.
+(def core-language-refers [["enumeration-seq" "vs.java-seqs"]])
+
 ;; THE SURFACE KEPT: a surface file's own names and ns form span (vs.main.read/own-names, ns-form-span) and cohost.core's
 ;; publics (core-publics) outlive the process in <cache>/vs/surf/<the path, escaped>, reused while the file's stat
 ;; signature and the front that read it are the same — THE REQUIRES KEPT's rule, for the surface. MEASURED before
@@ -447,11 +452,13 @@
                 names))))))
 
 (defn- served-closure
-  "The served closure list's sources (toolchain/eve-closure.txt), absolute, as a set."
+  "The served closure list's sources (toolchain/eve-closure.txt, then the cohost family's toolchain/cohost-closure.txt:
+   vs.toolchain.records/served-order), absolute, as a set."
   [ctx]
   (memo ctx [:served-closure (:vsroot ctx)]
         (fn [] (set (keep (fn [l] (let [l (str/trim l)] (when (and (not= l "") (not (str/starts-with? l "#"))) (str (:vsroot ctx) "/" l))))
-                          (str/split (or (fs/read-text (str (:vsroot ctx) "/toolchain/eve-closure.txt")) "") #"\n"))))))
+                          (str/split (str (or (fs/read-text (str (:vsroot ctx) "/toolchain/eve-closure.txt")) "") "\n"
+                                          (or (fs/read-text (str (:vsroot ctx) "/toolchain/cohost-closure.txt")) "")) #"\n"))))))
 
 (defn core-surface?
   "Is the file `p` on THE DEFAULT CORE's surface (see above)."
@@ -484,8 +491,10 @@
   (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
     t
     (let [{:keys [own only span]} (surface-of ctx p t)
-          names (remove (fn [n] (or (contains? own n) (and only (not (contains? only n))))) (core-surface-names ctx))
-          refer (str "[cohost.core :refer [" (str/join " " names) "]]")]
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
+          names (filter keep? (core-surface-names ctx))
+          lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang))]
       (if-let [[_ end] span]
         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
