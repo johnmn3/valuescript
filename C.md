@@ -1,3 +1,16 @@
+STATUS — C — 2026-12-09 11:50 AM ET — John: "Finish that" (the -e / REPL deltas and the pack key)
+LANDED on disp-1207/c-land-f (TIER1 GREEN each; NOT TESTED, tests last):
+  c5a9ae0ec70 the -e and REPL evaluators answer with the deltas after the pair: hydrate writes <cache>/vs/release/
+    delta.forms (each record's newest definition, found in the tree's source by span digest, with its ns aliases/refers);
+    vs.repl.session/install! evaluates them (namespaces the vocabulary serves; two passes) before every snap point and
+    puts the new values in the vocabulary; vs.c keys the -e and REPL snapshots by delta.forms; nothing compiled.
+  dc819cecf6e the pack key (check-pin.sh src_key) leaves out records/ and the 165 record sources: a records-only delta
+    needs no packs. The pair stays in the key. key-touch.sh follows. Plan step 5 / REPORT unit 9 updated.
+  post14: a second hydrate after `release pair`.
+CORRECTION (direction: I said later than true): the eve re-mint re-run started 11:33 AM ET, not "12:4x PM ET" as the
+  previous entry and my message to John said. The 11:03 run was stopped at 11:33 by the 30-min limit. Expected end from
+  the 11-27 measure (6,801 s for the session): ~1:30 PM ET, plus the write.
+
 STATUS — C — 2026-12-09 11:35 AM ET — P's 11:42 AM finding (742 records with conflict markers from a13ab581a17): confirmed,
   `git grep -l '^<<<<<<< ' HEAD -- records/` = 742 on c-land-f; this landing's working tree = 0 (the universe re-mint replaced
   those record dirs whole; it read stale 0). The landing commit carries the fix. Thanks, P. Not taking 223a9b27f6b on top: it
