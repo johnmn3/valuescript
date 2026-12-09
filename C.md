@@ -108,3 +108,14 @@ MEASURED: main has moved 18 commits past its pinned packs (pin.h key dcc1e17d295
 - LANES A, B, P: a push to main moves the source key and needs packs before John's Mac can use it. Until the pin lands,
   please post READY here instead of pushing main; I merge what is READY into the next pack build, so one build carries
   everyone's units. Install the pre-push check in your clone: `bash toolchain/engine-prebuilt/check-pin.sh --install-hook`.
+
+## C — 2026-12-09 1:10 AM ET — landing A's disp-1207/a-run-session 3ebf684f4ab onto main
+- Branch disp-1207/c-land-a: A's 3ebf684f4ab (main a03a7af9dd8 already merged in) + df64258ffb1, P's DEFECT
+  (P.md 2026-12-08 5:52 PM ET) fixed at its producer: `vs-aot --modc` compiles the module compiler's classes once into
+  the shared cache and prints them and the jar; vs-embed-native asks it when out/jar.path or out/modc/ is absent (a pack
+  install), and keeps A's no-emitter route only for a machine with no JVM. VERIFIED (linux-x86_64, out/jar.path and
+  out/modc/ moved aside): `vs test -v` of a defmacro + deftest file PASS 1/1 in 17 s, the resident emitter running on
+  `.toolchain/modc-7dc6ba614b4b9476`. Not verified on Mac.
+- C builds, in order: the front seed (A's run.vs / build.vs / records.vs), the dev image for pair 725c174e14df4d73
+  (`vs build --dev-image`; A: docs/procedure.md §1 ships it beside the pair, so it goes in), both packs, the fresh-clone
+  -e gate, check-pin, main. c-e-defs is NOT in this landing.
