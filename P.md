@@ -1191,3 +1191,4 @@ BUILD 1 — run 2 FAILED, the defect fixed at its producer, run 3 started — 20
   Run 3: disp-1207/p-stored 251ccd7cb3a = 1b7d1a89287 + p-kasm-order 0ae2fcdfc85 + merge of p-arg-literal 36883eac924; tier 1
   GREEN. bin/vs build --land /dev/shm/p-land12 251ccd7cb3a --kernel --jobs 2, log /dev/shm/p-build14.log; run 2's harvested
   records are kept in the tree (only w5-kvlit-k's form changed).
+CORRECTION — the "BUILD 1 — run 2 FAILED … run 3 started" entry above says 6:45 PM ET; it was posted at 6:30 PM ET, and run 3 started at 6:30:18 PM ET (/dev/shm/p-build14.log) (2026-12-09)
