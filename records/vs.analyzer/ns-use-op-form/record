@@ -2,29 +2,28 @@ vs-record 1
 name vs.analyzer/ns-use-op-form
 source src/vs/analyzer.vs
 span sha256:b0df0bde9ee5b81612cd0ca27fb00ab8abdd56c2fea6ad681ca4d96702c53298 750
-module fn fn.wasm sha256:e086bf301ee13db99ee194c5160a6540606187480d020ad88c0ab2a893d409e8 3917 kind=1
-leaf fn 0 "."
-leaf fn 1 "str"
-leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
-leaf fn 4 "js-nth"
-leaf fn 5 "clojure.core"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer-scope/carried-publics"
-leaf fn 8 "prog-h-use!"
-leaf fn 9 "vs.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "only"
-leaf fn 12 "vs.analyzer-scope/spec-opt"
-leaf fn 13 ""
-leaf fn 14 " "
+module fn fn.wasm sha256:24a65e0b2bb6126f0ff25d56f2371267a6d614d038f9ccf2681e514721651336 3624 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-qual-name"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "clojure.core"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer-scope/carried-publics"
+leaf fn 7 "prog-h-use!"
+leaf fn 8 "vs.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "only"
+leaf fn 11 "vs.analyzer-scope/spec-opt"
+leaf fn 12 ""
+leaf fn 13 " "
+leaf fn 14 "str"
 leaf fn 15 "identity"
 leaf fn 16 "exclude"
 leaf fn 17 "vs.analyzer/reader-accum-new"
 leaf fn 18 "vs.analyzer/reader-accum-push"
 leaf fn 19 "vs.analyzer/make-list"
-inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer/accumulator-5
 inline vs.analyzer/ns-names-text
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

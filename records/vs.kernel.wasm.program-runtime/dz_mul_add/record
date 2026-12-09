@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/dz_mul_add
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3dbceb07f1c20baea9bb5ec924cbbfe3da3fbf2675ed27b134667ddbf4f89cb3 519
-module kbody k1.body sha256:375822f2b5f9ecba23a384fc944ba1a9e2ebba4ee028043d071edd79eec1d8fa 68 mode=k1
+module kbody k1.body sha256:a363610a6836b4a0a124f5906d204ff1d02839487b71c6bd3092eeeb0dcaa950 92 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

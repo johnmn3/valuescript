@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ep_unpin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:48e5ff90ebfef10602a9248f21c907c7ebd38adbaab58b76dd4afa4f6170e52f 678
-module kbody k1.body sha256:5783deaf767963498d7fcf3f5c96123351618e4ad324adb581bc34de6fef26d2 96 mode=k1
+module kbody k1.body sha256:0c0404616aa2fa36352559d107bb36edb1d625faa98ed9d5def4105eebc1eb12 140 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-epoch-unpin"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

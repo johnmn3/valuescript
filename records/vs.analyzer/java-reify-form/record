@@ -2,24 +2,18 @@ vs-record 1
 name vs.analyzer/java-reify-form
 source src/vs/analyzer.vs
 span sha256:072075aa156ae9bdc2a4128adada73c0889c7224d270c1ffa92fdb2bda8b40f7 485
-module fn fn.wasm sha256:15371d399f4076e8c34fafebab050718f14010a9cd50032ea5d11de71e90ad01 1869 kind=1
+module fn fn.wasm sha256:8d33bdcdf51cb493447418f8abdccc9e13f71c41e7315e91471410f033ee8bcd 1159 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs.analyzer-scope/-nameset-add"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "vs.analyzer/java-type-part"
-leaf fn 10 "--vs-java"
-leaf fn 11 "/reify__"
-leaf fn 12 ".reify__"
-leaf fn 13 "vs.analyzer/java-merge-overloads"
-leaf fn 14 "vs.macros/expand-reify-leg"
-inline vs.analyzer-scope/nsc-add-def!
-inline vs.analyzer-scope/nsc-name
+leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "vs.analyzer/java-type-part"
+leaf fn 6 "--vs-java"
+leaf fn 7 "/reify__"
+leaf fn 8 ".reify__"
+leaf fn 9 "vs.analyzer/java-merge-overloads"
+leaf fn 10 "vs.macros/expand-reify-leg"
 inline vs.analyzer/java-reify-site!
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

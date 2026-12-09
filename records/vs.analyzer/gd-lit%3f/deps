@@ -1,0 +1,4 @@
+nil?
+reader-keyword?
+vs.macros/defn-core
+vs.macros/or-core

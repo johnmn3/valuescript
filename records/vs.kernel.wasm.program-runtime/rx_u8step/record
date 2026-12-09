@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_u8step
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5ecf0bb7df6a3d1de3bb2e32558b98a8bbba0e8c4480b089bd0af089a0b5c0d9 217
-module kbody k1.body sha256:7e071923e139cbfae3979e6c88149a856664c43d3f308c4a454fe52e55acc861 33 mode=k1
+module kbody k1.body sha256:dd29efa1d9f099bf9d7ed346dff7245cdbc69240b09e655af7cbe0dcbddbe403 55 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:u8step"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lztake
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f6e6c256ab0fe11de3d5bb781ef2e77dace46f6e9f461134b02eeea55fcbc923 605
-module kbody k1.body sha256:cc97c4018588f56ed1b6a75149be970a98fb6f56c8b33064e3aa5bed5cb7274d 106 mode=k1
+module kbody k1.body sha256:3214ac4635e867cd48d1ad8a7bc09b74a9810cec421db14999a2773a4e4fd499 150 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/is_form_blk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c03dda88b8bd7aefc9b98bbc78066616251f6cd0ef01c52f89104e5a14179c4f 300
-module kbody k1.body sha256:a77ff736da623773c755f4ca94eeb82638307ec507b70bf14d5514e551c7df54 60 mode=k1
+module kbody k1.body sha256:9d375c5076170e3437afb50fa6aed695eb78e978cc026af0e8b74c9e1161b2af 82 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

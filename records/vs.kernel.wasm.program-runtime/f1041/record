@@ -6,4 +6,4 @@ module kbody k1.body sha256:73f5be443786177fd5e96bb8ce8e8ee6503dd61c4cb4d02dece6
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/println-cap/1"
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

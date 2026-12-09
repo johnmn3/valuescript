@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rv-let-form
 source src/vs/analyzer.vs
 span sha256:5a43d9064618e9c9652860a8741970d237764bebd13d6cef9439d3a42f2a6390 2428
-module fn fn.wasm sha256:6a5724323fd950b60069223391eb3f83f70ff2ee193ec60246aa453a05660e24 5478 kind=1
+module fn fn.wasm sha256:490c13b626158e3cdc8f20d9544504cc8838d54187b932f8dbc70400f242be4c 5278 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/rv-ctor"
@@ -19,22 +19,18 @@ leaf fn 12 "vs.analyzer/make-list"
 leaf fn 13 "vs.analyzer/view-methods"
 leaf fn 14 "lookup-value"
 leaf fn 15 "vs.analyzer/rvm-tname"
-leaf fn 16 "vs.analyzer-scope/ns-context-abs"
-leaf fn 17 "nsc: not an NsContext (no NSCTX)"
-leaf fn 18 "ex-info"
-leaf fn 19 "throw-error"
-leaf fn 20 "deref"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.analyzer/rvm-usable"
-leaf fn 23 "vs.analyzer/rvm-ext"
-leaf fn 24 "vs.analyzer/rv-sub-let"
-leaf fn 25 "vs.analyzer/form-mentions?"
-leaf fn 26 "vs.analyzer/accumulator-3"
-inline vs.analyzer-scope/nsc-name
+leaf fn 16 "vs.analyzer-scope/nsc-name"
+leaf fn 17 "deref"
+leaf fn 18 "values-equal"
+leaf fn 19 "vs.analyzer/rvm-usable"
+leaf fn 20 "vs.analyzer/rvm-ext"
+leaf fn 21 "vs.analyzer/rv-sub-let"
+leaf fn 22 "vs.analyzer/form-mentions?"
+leaf fn 23 "vs.analyzer/accumulator-3"
 inline vs.analyzer/rv-any-mentions?
 inline vs.analyzer/rv-binds
 inline vs.analyzer/rv-temps
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/rvm-find
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

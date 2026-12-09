@@ -2,29 +2,25 @@ vs-record 1
 name vs.analyzer/vs-extend-type
 source src/vs/analyzer.vs
 span sha256:6cdc25b1878380abcf44e5e5524ab86d6ff36a3d4cbc2de86e4f2667971dcf2e 871
-module fn fn.wasm sha256:8e9b46f456d19af331ed94d4109d61663bb84ae5d0e33ca52c70a97e7aebee68 1572 kind=1
+module fn fn.wasm sha256:4a6ab398f29a8273148caebe75407f43adc2da8dcbc17b2eda2b0125b510ec92 1372 kind=1
 module clo-654cd90d180e75d5 clo-654cd90d180e75d5.wasm sha256:80606317cc5d4185b13852092d75f72a715b44497d1bcbe9c612a6c380e5ccc4 365 kind=1 cid=clo-654cd90d180e75d5 capc=2 argc=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/view-methods"
 leaf fn 2 "lookup-value"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "vs.analyzer/accumulator-3"
-leaf fn 10 "deref"
-leaf fn 11 "form-count"
-leaf fn 12 "vs.analyzer/mx-acc-from"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/leg-type-key"
-leaf fn 16 "clo-654cd90d180e75d5"
-leaf fn 17 "vs.macros/expand-extend-type-leg*"
-leaf fn 18 "vs.analyzer/vs-analyze"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "deref"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.analyzer/mx-acc-from"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/leg-type-key"
+leaf fn 13 "clo-654cd90d180e75d5"
+leaf fn 14 "vs.macros/expand-extend-type-leg*"
+leaf fn 15 "vs.analyzer/vs-analyze"
 leaf clo-654cd90d180e75d5 0 "vs.analyzer/core-protocol-sym?"
-inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/rvm-note!
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
