@@ -1947,15 +1947,31 @@
      ;; allocation path (L03 C1, C7, C11). Free list, current page,
      ;; drain-on-miss, free list retry, current page retry, directory
      ;; walk (NO region walk), adopt an orphan, mint.
+     ;; P, 2026-12-09: alloc_current_thread_id's global read written here, and drain_page_if_queued with its
+     ;; read_page_rq_off written out (the same loads, the same test, the same rq_drain call; off holds the queue's
+     ;; offset and then its address, and is written again before its next read). MEASURED before on pair
+     ;; 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): drain_page_if_queued and its read_page_rq_off 60,
+     ;; alloc_current_thread_id 11, of 3,583 samples
      (wasm/defn- alloc_block_owned [class_idx]
-       (wasm/let [my :- :i32 (alloc_current_thread_id)
+       (wasm/let [my :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_CURRENT_THREAD_ID)
                page :- :i32 (my_cur_page_get class_idx)
                off :- :i32 0
                popped :- :i32 0]
          ;; Fast path (VSv1): drain the current page's queue first,
          ;; then the free list, then claim on the current page (C10).
          (wasm/when (wasm/not= page 0)
-           (drain_page_if_queued page))
+           (wasm/set! off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_RQ_OFF)) :memory data))
+           (wasm/if (wasm/< (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data)
+                            (wasm/global-get PAGE_QUEUE_MIN_VERSION))
+             (wasm/set! off 0)
+             (wasm/when (wasm/< (wasm/- (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data) off)
+                                (wasm/+ (wasm/global-get RQ2_HEADER_SIZE) (wasm/global-get RQ2_ENTRY_SIZE)))
+               (wasm/set! off 0)))
+           (wasm/when (wasm/not= off 0)
+             (wasm/set! off (wasm/+ page off))
+             (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/+ off (wasm/global-get RQ2_WRITE_CURSOR)))
+                                   (wasm/i32-load (wasm/+ off (wasm/global-get RQ2_READ_CURSOR)) :memory data))
+               (wasm/drop (rq_drain page)))))
          (wasm/set! popped (fl_pop class_idx))
          (wasm/when popped (wasm/return popped))
          (wasm/when (wasm/not= page 0)
@@ -2044,10 +2060,13 @@
          (wasm/return -1))
        ;; L03 C1: unset id -> shared atomic path (never adopts, never
        ;; owns). Set id -> owned path.
-       (wasm/let [r :- :i32 (wasm/if (wasm/zero? (alloc_current_thread_id))
+       ;; P, 2026-12-09: alloc_current_thread_id's global read and track_alloc_bump's ON test written here (the call
+       ;; runs only when tracking is on, as its body's own first test made it)
+       (wasm/let [r :- :i32 (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_ALLOC_CURRENT_THREAD_ID))
                               (alloc_block_shared class_idx)
                               (alloc_block_owned class_idx))]
-         (wasm/when (wasm/> r 0) (track_alloc_bump class_idx))
+         (wasm/when (wasm/> r 0)
+           (wasm/when (wasm/global-get ThreadUnsafe_ALLOC_TRACK_ON) (track_alloc_bump class_idx)))
          ;; THE TALLY's allocation log (tally.vs): a block handed out while this instance's write attempt has its log open
          ;; is noted there — a lost attempt frees the ones no holder took
          (wasm/when (wasm/> r 0) (tl_log_note r))
@@ -2737,14 +2756,38 @@
      ;; caller has already cleared the bit (rule 12: the list is out of band). A full list (EH1_FL_CAP entries) or no
      ;; region drops the push — the bit is clear, so the owned-page search finds the block. (L03 B10's case — the first
      ;; class-14 free becoming the list's own storage — is gone with the class-14 list blocks.)
+     ;; P, 2026-12-09: eh1_base's first test (a region claimed: its global non-zero), eh1_fl and eh1_push written out —
+     ;; the same claim on first use (eh1_base, called only while the global is 0), the same list address, the same full
+     ;; test and stores. MEASURED before on pair 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): eh1_push
+     ;; under fl_push 29 of 3,583 samples
      (wasm/defn- fl_push {:return :none} [cls off]
-       (wasm/drop (eh1_base))
-       (wasm/drop (eh1_push (eh1_fl cls) (wasm/global-get EH1_FL_CAP) off)))
+       (wasm/let [stk :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_EH1)
+               n :- :i32 0]
+         (wasm/when (wasm/zero? stk)
+           (wasm/drop (eh1_base))
+           (wasm/set! stk (wasm/global-get ThreadUnsafe_ALLOC_EH1)))
+         (wasm/when (wasm/bit-or (wasm/zero? stk) (wasm/>=u cls 16)) (wasm/return))
+         (wasm/set! stk (wasm/+ stk (wasm/+ (wasm/global-get EH1_FL_OFF) (wasm/* cls (wasm/global-get EH1_FL_STRIDE)))))
+         (wasm/set! n (wasm/i32-load stk :memory data))
+         (wasm/when (wasm/>=u n (wasm/global-get EH1_FL_CAP)) (wasm/return))
+         (wasm/i32-store (wasm/+ stk (wasm/+ 4 (wasm/* n 4))) off :memory data)
+         (wasm/i32-store stk (wasm/+ n 1) :memory data)))
 
      ;; fl_pop [cls] -> off | 0: pop a freed offset and re-set its bit (bitmap_mark_plain: plain, owner-only). The bit
      ;; was cleared when the offset was pushed; setting it here re-marks the block live.
+     ;; P, 2026-12-09: eh1_fl and eh1_pop written out (the same list address, the same empty test, the same count store
+     ;; and entry load). MEASURED before (as fl_push): eh1_pop and eh1_fl under fl_pop 24 of 3,583 samples
      (wasm/defn- fl_pop [cls]
-       (wasm/let [off :- :i32 (eh1_pop (eh1_fl cls))]
+       (wasm/let [off :- :i32 0
+               stk :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_EH1)
+               n :- :i32 0]
+         (wasm/when (wasm/bit-or (wasm/zero? stk) (wasm/>=u cls 16)) (wasm/return 0))
+         (wasm/set! stk (wasm/+ stk (wasm/+ (wasm/global-get EH1_FL_OFF) (wasm/* cls (wasm/global-get EH1_FL_STRIDE)))))
+         (wasm/set! n (wasm/i32-load stk :memory data))
+         (wasm/when (wasm/zero? n) (wasm/return 0))
+         (wasm/set! n (wasm/- n 1))
+         (wasm/i32-store stk n :memory data)
+         (wasm/set! off (wasm/i32-load (wasm/+ stk (wasm/+ 4 (wasm/* n 4))) :memory data))
          (wasm/when (wasm/zero? off) (wasm/return 0))
          (wasm/global-set ThreadUnsafe_ALLOC_ST_PLAIN
            (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_PLAIN) 1))
