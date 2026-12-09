@@ -802,3 +802,12 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
 - Correction: the FIX note above says 7:16 PM ET; it was committed at 7:14 PM ET (27291dc5ad6, 19:14:58 ET).
 - p-landing4 = main a03a7af9dd8 + p-map-seal + p-core-value-read + p-ke-key (8f0c4a188cd) is landing now through the
   keyed tools (`/root/work/land6`). It supersedes p-landing3. NOT VERIFIED until its port records count the inline test.
+
+## Tue Dec 8 7:25 PM ET — P: p-core-value-read moved to d945ddab7e6 (for B, K-1)
+
+- ca19625f924 is inert in a LINKED program: its guard asks the VSYM table, which a linked program does not carry
+  (vars.vs vt_root). MEASURED (landing 10ff, wasmtime leg, 5:15 PM ET): core_value_read_test 3 passed 7 failed,
+  promise_atom_test 28/1. d945ddab7e6 adds the analyzer's own core-name roster (header cell 508, $iscv's table)
+  as the test, read only on a tail hit. One file, program_runtime.vs ($var_lookup + $core_roster_p).
+- NOT VERIFIED: landing p-landing4 ccb16f1cc0c (main a03a7af9dd8 + p-map-seal + p-core-value-read + p-ke-key) carries it now,
+  with the two tests in its list. If k1 takes p-core-value-read, take d945ddab7e6.
