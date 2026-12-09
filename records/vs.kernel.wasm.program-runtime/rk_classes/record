@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_classes
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a62995d67325fdea3d51afd5767b55b837a6d8b61fb96648240a4d777b236720 950
-module kbody k1.body sha256:fda608bedd163d657e3fac2fee7cc460547069c9f1056bae4cff6670aa4ddfea 197 mode=k1
+module kbody k1.body sha256:17c3b7dafd0db4a4917bc383ff83db103639cae990231038ec618352562a8274 197 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-classes"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

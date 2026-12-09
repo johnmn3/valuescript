@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/re_cplower
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:536d8537639e1a2cb68e7c4ff373b99224b7176419601ac243065335141c97b7 54
-module kbody k1.body sha256:f3b13892cc435de178101d09bcbf19b5d80f483d34cf3a044f5f2ae906c66bef 11 mode=k1
+module kbody k1.body sha256:efb38ce887cdbdb938b72cd6951fa654009e522b7bd35032ea815351a659231e 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_peekpastline
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:efd2f05f810f2b2a8c078efceca8c9edb21c3834373f0186239a41d4436b47a6 606
-module kbody k1.body sha256:c5336f3b0bf5ed009fd861444156c5835746be950419ffe0dcbaaa0d11e49cc9 165 mode=k1
+module kbody k1.body sha256:9d06d708a9b3f8138c4e22c43ee38d7fd75b0325802459ce9d7a3925435b53ca 165 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

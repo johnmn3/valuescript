@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtvarofas
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bc351bd6c3863ee428031d4f3a922524c23e7ac59eec8a3a340a3cb0d65b3527 91
-module kbody k1.body sha256:165964639b1e63d7825c3c9775f9902b648c391b1a234ed49948a85f24e14704 12 mode=k1
+module kbody k1.body sha256:a904fad7190952e77696419ddac22d203fe9dfd5e18c186c707bf4da31882bd2 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-var-of-as"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

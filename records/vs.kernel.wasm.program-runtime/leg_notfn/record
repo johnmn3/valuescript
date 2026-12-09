@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/leg_notfn
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5a1f9ab20df652b2848bcf4e2dcd74157f16c320c8cd982bd366e1b28a06c7f7 103
-module kbody k1.body sha256:11fb70b2d2fb97f9a467199222c21751eb5096ab9d5c2f9bbb0280295a798a69 8 mode=k1
+module kbody k1.body sha256:8328521ee8031e6e649a3e2cedc263ab4d388f3a27ccb3fd4b952b7147715afd 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg!not-callable"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

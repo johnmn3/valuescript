@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtlocmacro
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e1f22e089bfb39cda7eda3dbc78ecb7de62a6f32aae9fc8434a76cdfcf7cb99d 463
-module kbody k1.body sha256:55ff88a8c2a145fb06ae26a5af29e1fb9aca4d7b2c863d352a1a1d242140a8f6 77 mode=k1
+module kbody k1.body sha256:8a7fad38cb75acf39c21c6e0d05981eb9d08becffeacdfc664dd4f18c1af00d6 77 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.analyzer/rt-loc-macro"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_attest
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4e0cedce0b9a05403b25033e306d09db8e4377331a4ea9964693e6fe44d65086 388
-module kbody k1.body sha256:8fe46df26a81632316e8b0e624bfde9e32cd5ffeb54ee72faec7b801d1d7d5b8 68 mode=k1
+module kbody k1.body sha256:dc05525c9a9c59702b585a4ee99f1e89cfc2dc18f52e176efdcfdaaea8b82da9 68 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-attest!"
 layout kernel
-minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
