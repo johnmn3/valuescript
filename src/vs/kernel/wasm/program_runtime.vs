@@ -30697,8 +30697,11 @@
          (wasm/set! n (fcr kvs))
          (wasm/set! k (wasm/shr-u n 1))
          (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 256)) (wasm/return (rk_kvmap_chain kvs)))
-         (wasm/set! pairs (alloc_sized (wasm/* k 8)))
-         (wasm/set! fps (alloc_sized (wasm/* k 4)))
+         ;; ONE side block (P, 2026-12-09): the k pairs @0 (8 B each), their k fingerprints @8k (4 B each) — the two tables
+         ;; were two alloc_sized and two free_sized a literal; every word is written before it is read (pairs[j] and fps[j]
+         ;; at step j, the dup scan reads fps[i] for i < j), never zeroed (rule 12)
+         (wasm/set! pairs (alloc_sized (wasm/* k 12)))
+         (wasm/set! fps (wasm/+ pairs (wasm/shl k 3)))
          ;; mint the k keys, in Clojure's evaluation order (k0 v0 k1 v1 …: the vector holds them evaluated), and their
          ;; fingerprints; any fingerprint met twice ends the one-shot
          (wasm/block d
@@ -30740,8 +30743,7 @@
              (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ pairs (wasm/shl i 3)))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l4)))
-         (free_sized pairs (wasm/* k 8))
-         (free_sized fps (wasm/* k 4))
+         (free_sized pairs (wasm/* k 12))
          (wasm/when dup (wasm/return (rk_kvmap_chain kvs)))
          (wasm/drop (kernel/retire_drop_nodes kvs))
          root))
