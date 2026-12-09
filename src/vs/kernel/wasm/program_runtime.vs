@@ -26534,35 +26534,58 @@
      ;; — the second after the dispatch fn ran, which may itself have written the multimethod. Any other dispatch value,
      ;; any preference, a hierarchy answer, a :default and a miss take the door as before.
      (wasm/defn- mfn_call [b n x y z]
-       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0 kr 0]
+       (wasm/let [dv 0 st 0 a 0 k 0 e 0 f 0 kr 0 tb 0 aw 0 door 0 r 0]
          (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)
            (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x)) (wasm/return (mfn_calln b (pak_acc x))))
            (wasm/set! a (wasm/i32-load b :offset 28))
            (wasm/set! k (wasm/bit-or b 1))
-           (wasm/set! e (ptc_entry k 0))
+           ;; THE MULTIMETHOD'S ONE PASS ($ptc_at, $mm_rcv, $mm_kwget at the module's end): this thread's table base once,
+           ;; the state word once while no program code runs, the door's receiver tests once
+           (wasm/set! tb (tmemo 7 16384))
+           (wasm/set! e (ptc_at tb k 0))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
-             (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
+             (wasm/set! aw (kernel/tally_atom_now a))
+             (wasm/when (wasm/= (wasm/i32-load e :offset 12) aw)
                (wasm/set! f (wasm/i32-load e :offset 20))
                (wasm/set! kr (wasm/i32-load e :offset 24))))
            (wasm/when (wasm/zero? f)
              (wasm/set! st (kderef a))
+             (wasm/set! aw st)
              (wasm/set! f (seqat st (seqkind st) 4))
              (mmc_fill k 0 st f)
              (wasm/set! kr (mmc_reader k st)))
-           ;; THE KEYWORD DISPATCH ($mm_kwdoor at the module's end): `(defmulti area :shape)` over a plain map is the
+           ;; THE KEYWORD DISPATCH ($mm_kwdoor's tests at the module's end): `(defmulti area :shape)` over a plain map is the
            ;; keyword door's one probe, the read `(:shape x)` / `(:shape x d)` compiles to — not the image's generic apply
-           ;; THE READER KEYWORD ($mmc_reader / $mm_krdoor at the module's end): kr is the keyword the dispatch FORM
-           ;; reads off its one argument, kept in the state's slot 6 — one argument over a plain map is that probe too
-           (wasm/set! dv (wasm/if (mm_kwdoor f n x)
-                           (pm_hm_get3 x f (wasm/if (wasm/= n 2) y 0))
-                           (wasm/if (mm_krdoor kr n x)
-                             (pm_hm_get3 x kr 0)
-                             (pcalln f n x y z))))
+           ;; THE READER KEYWORD ($mmc_reader / $mm_krdoor's tests at the module's end): kr is the keyword the dispatch FORM
+           ;; reads off its one argument, kept in the state's slot 6 — one argument over a plain map is that probe too.
+           ;; Both doors' receiver test is $mm_rcv's, made once (r -1: not made yet); a door's answer is rt-hm-get3's
+           ;; ($mm_kwget: its keyword arm straight to the key scratch's probe when the map is unsorted)
+           (wasm/set! r -1)
+           (wasm/when (wasm/bit-and (pkwp f) (wasm/bit-or (wasm/= n 1) (wasm/= n 2)))
+             (wasm/set! r (mm_rcv x))
+             (wasm/when r
+               (wasm/set! door 1)
+               (wasm/set! dv (mm_kwget x f (wasm/if (wasm/= n 2) y 0) r))))
+           (wasm/when (wasm/zero? door)
+             (wasm/when (wasm/bit-and (wasm/not= kr 0) (wasm/= n 1))
+               (wasm/when (wasm/< r 0) (wasm/set! r (mm_rcv x)))
+               (wasm/when (wasm/> r 0)
+                 (wasm/set! door 1)
+                 (wasm/set! dv (mm_kwget x kr 0 r)))))
+           (wasm/when (wasm/zero? door)
+             (wasm/set! dv (pcalln f n x y z)))
            (wasm/when (wasm/>u dv 65535)                              ;; key 0 is the state's entry, never a method's
-             (wasm/set! e (ptc_entry k dv))
+             (wasm/set! e (ptc_at tb k dv))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/= (wasm/i32-load e :offset 4) dv))
-               (wasm/when (wasm/= (wasm/i32-load e :offset 12) (kernel/tally_atom_now a))
-                 (wasm/return (pcalln (wasm/i32-load e :offset 20) n x y z)))))
+               ;; the state the method is read in: a door ran no program code since aw was read, so aw is this call's
+               ;; state; a dispatch fn is program code (its body may defmethod), so after it the state is read now
+               (wasm/when (wasm/zero? door) (wasm/set! aw (kernel/tally_atom_now a)))
+               (wasm/when (wasm/= (wasm/i32-load e :offset 12) aw)
+                 (wasm/set! f (wasm/i32-load e :offset 20))
+                 ;; one argument to a CLO method: $leg_W1's first arm, taken here ($pcalln -> $pcall1 -> $leg_W1 -> it)
+                 (wasm/when (wasm/= n 1)
+                   (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f x))))
+                 (wasm/return (pcalln f n x y z)))))
            ;; the door: over the state this call already deref'd for its dispatch fn, else the state now
            (wasm/when (wasm/zero? st) (wasm/set! st (kderef a)))
            (wasm/return (pcalln (mfn_door b st dv) n x y z)))
@@ -95430,6 +95453,37 @@
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
          c))
      ;; ── THE NTH DOOR AT THE CALL ── end
+     ;; ── THE MULTIMETHOD'S ONE PASS (P, 2026-12-09) ── appended after every function the module had, so no function index
+     ;; moves. $mfn_call read the same things more than once on every call: this thread's protocol-cache table ($tmemo 7,
+     ;; a kernel thw_memo call) once per entry, the multimethod's state word (kernel tally_atom_now, a seqlock read) once
+     ;; for the state's entry and again for the method's, the receiver's root tests in $mm_kwdoor or $mm_krdoor and again
+     ;; in rt-hm-get3 ($k7_kncrootp four times over), and a method of one argument through $pcalln -> $pcall1 -> $leg_W1.
+     ;; MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf, a loop of (mm x) over {:kind :a} for a
+     ;; multimethod on `(fn [x] (:kind x))`, /dev/shm/p-prof/Gmm.data, 5,916 samples in the loop): $mm_krdoor 4.0 %,
+     ;; rt-hm-get3's own root tests 3.4 %, tally_atom_now 2.5 %, $ptc_entry 1.4 %, $pcalln's chain 4.4 %.
+     ;; $ptc_at: the entry of (name, w) in the table at tb — $ptc_entry's address, tb its $tmemo 7. The two must agree.
+     (wasm/defn- ptc_at [tb name w]
+       (wasm/+ tb (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
+     ;; $mm_rcv: the doors' receiver test made once — 0 when x is no MAP root or its typed kind is 2 or more (both doors
+     ;; refuse it: $mapp, then $typed_kind below 2, whose $meta_off is 332 for a map root); else 1 for an unsorted map and
+     ;; 2 for a sorted one ($sortedp's bit, @+325 bit 2)
+     (wasm/defn- mm_rcv [x]
+       (wasm/let [s 0]
+         (wasm/when (wasm/zero? (k7_kncrootp x)) (wasm/return 0))
+         (wasm/when (wasm/not= (k7_tag x) 237) (wasm/return 0))
+         (wasm/set! s (wasm/i32-load x :offset 332))
+         (wasm/when (rtypp s)
+           (wasm/when (wasm/>= (wasm/i32-load s :offset 28) 2) (wasm/return 0)))
+         (wasm/if (wasm/bit-and (wasm/i32-load8-u x :offset 325) 2) 2 1)))
+     ;; $mm_kwget: rt-hm-get3's answer for map x ($mm_rcv's r, 1 or 2) and program keyword k ($pkwp): its own gate passes
+     ;; an unsorted map, and its keyword arm takes a text of at most 2,000 B to the key scratch's probe — taken here
+     ;; straight; any other case is rt-hm-get3 whole
+     (wasm/defn- mm_kwget [x k nf r]
+       (wasm/when (wasm/= r 1)
+         (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
+           (wasm/return (pg_hm_get_kw x k nf))))
+       (pm_hm_get3 x k nf))
+     ;; ── THE MULTIMETHOD'S ONE PASS ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
