@@ -1097,6 +1097,18 @@
                sh :- :i32 0
                vlen :- :i32 0
                kind :- :i32 0]
+         ;; THE LEAF FIRST (P, 2026-12-09): a string leaf, an INT32 box and a FLOAT64 box — the blocks a toss frees most, one
+         ;; per string a loop builds and per boxed number it lets go — have no edge, and were told so only by the last arm
+         ;; below ($rt_leaf_scalar) after every other kind's test: two 16-B CID compares ($tl_cid16), the root tag
+         ;; ($rt_root_tag), the module buffer's ($tl_wbk), the FORM tests ($tl_formp, $tl_rawformp), each a call. No arm
+         ;; above the last matches these three full CID words (their first words are no ASCII typekey, no root's, no node's,
+         ;; not 0; their +8 is never the complement $tl_rawformp asks), so the answer is the last arm's: w, nothing pushed,
+         ;; nothing noted — $tl_freeable's first arm, test for test. MEASURED before (pair 220fc409133a1236, perf of the
+         ;; scoreboard, /dev/shm/p-prof/Gsd.data, 2026-12-09): tl_edges 31 of str-concat's 340 samples, under every toss.
+         (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get STRING_LEAF_CID_LO))
+                                 (wasm/bit-or (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO))
+                                              (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))))
+           (wasm/return w))
          ;; atoms and volatiles: the slot's hold of the current value is the commits' — released with the atom block
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get RT_ATOM_CID_LO)) (wasm/= c64 (wasm/global-get RT_VOL_CID_LO)))
            (wasm/when (wasm/= mode (wasm/global-get TALLY_DROP))
