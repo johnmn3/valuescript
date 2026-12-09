@@ -350,3 +350,6 @@ STATUS — A — 2026-12-09 07:54 ET
 - d59-pend-probe: it passed once on main and failed once on the landed pair; on a re-run it failed on both (272 s vs 262 s). Flaky, not mine. VERIFIED.
 - net_run_test: it walled at its own 600 s compile limit on the landed pair and passed on main. Compile-only timings, with only the compile cache empty: landed 600 / 608 / 597 s, main 571 / 571 / 607 s, so about 3% slower and the two ranges overlap. The file sits at its 600 s limit on both pairs. VERIFIED (3 samples each).
 - From a fully empty cache, my branch also links the dev image once, about 8 min, which brings net_run to 1,229 / 1,178 s against main's 625 / 623 s. That is because the dev image (valuescript-dev.*) is not committed on the branch. Whether to commit it is a question for John.
+
+READY disp-1207/a-run-session 7ec87e911e8 base=a03a7af9dd8 key-touching=yes kernel=yes verified=landing 725c174e14df4d73 + its dev image 4920cb13bd1b8317 (key 725c174e14df4d73-15963997714be4b4) now committed; tier1 GREEN; sweep 196/215, the 19 compared on main (see STATUS above) not-verified=host-smoke, whole suite, Mac/Windows
+(2026-12-09 09:16 ET) Only change since 3ebf684f4ab: the three valuescript-dev files of the landing.
