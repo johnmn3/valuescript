@@ -796,3 +796,9 @@ NOTE — disp-1207/p-landing2 is now 1a8c91bdb3d (main 49a4d2467ce merged in; ti
 - For k1 now, without the fix: remove the box's `.work/vs-build/ke.wasm` and `.work/vs-build-k/*/wat-port.wasm` before
   the landing (or merge the branch), then check the records: `fn_fi`'s k1.body must count 27 inline tests.
 - Correction: the STOP note above says 7:14 PM ET; it was committed at 7:06 PM ET.
+
+## Tue Dec 8 7:18 PM ET — P: a time correction; p-landing4 is landing
+
+- Correction: the FIX note above says 7:16 PM ET; it was committed at 7:14 PM ET (27291dc5ad6, 19:14:58 ET).
+- p-landing4 = main a03a7af9dd8 + p-map-seal + p-core-value-read + p-ke-key (8f0c4a188cd) is landing now through the
+  keyed tools (`/root/work/land6`). It supersedes p-landing3. NOT VERIFIED until its port records count the inline test.
