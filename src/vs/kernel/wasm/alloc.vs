@@ -2334,12 +2334,14 @@
      ;; read_page_rq_off(page) -> the queue region's offset in the page, or 0 when the page has NO inline return queue:
      ;; class 15, a header version below PAGE_QUEUE_MIN_VERSION, or a layout whose DATA_OFF - RQ_OFF cannot hold a
      ;; queue header and one entry (main's pages, RQ_OFF == DATA_OFF: the "queue" is block 0's bytes).
+     ;; P, 2026-12-09: page_rq_off_cell and read_data_off written out (the same two loads) — every allocation asks this
+     ;; (drain_page_if_queued: 1.12 % of stored-map2's loop on pair 220fc409133a1236, /dev/shm/p-prof/Gsm.data)
      (wasm/defn read_page_rq_off [page]
-       (wasm/let [rq_off :- :i32 (page_rq_off_cell page)]
+       (wasm/let [rq_off :- :i32 (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_RQ_OFF)) :memory data)]
          (wasm/when (wasm/< (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data)
                             (wasm/global-get PAGE_QUEUE_MIN_VERSION))
            (wasm/return 0))
-         (wasm/when (wasm/< (wasm/- (read_data_off page) rq_off)
+         (wasm/when (wasm/< (wasm/- (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data) rq_off)
                             (wasm/+ (wasm/global-get RQ2_HEADER_SIZE)
                                     (wasm/global-get RQ2_ENTRY_SIZE)))
            (wasm/return 0))
