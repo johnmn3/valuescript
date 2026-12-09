@@ -2900,16 +2900,24 @@
 
      ;; find_desc_by_data_off — scan all descriptors for one whose
      ;; DATA_OFFSET equals target. Returns idx or -1.
+     ;; P, 2026-12-09: the two columns' first entries and entry widths once, before the scan — desc_addr is linear in idx
+     ;; (dt_abs + n * prefix + idx * width + sub), so entry i of a column is its first entry + i * width: the same two
+     ;; plain loads of the same words in the same order, without desc_load / desc_addr / desc_col_prefix / _width / _sub
+     ;; per entry (the native engine inlines no call). MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gsd.data):
+     ;; under vec-conj's pushes, desc_load 7.5 %, desc_addr 7.0 % and desc_col_width 3.5 % (self) of the row's samples
      (wasm/defn- find_desc_by_data_off [dt_abs max_desc target]
        (wasm/let [i :- :i32 0
-               s :- :i32 0]
+               s :- :i32 0
+               sa :- :i32 (desc_addr dt_abs max_desc 0 (wasm/global-get DESC_STATUS))
+               sw :- :i32 (desc_col_width (wasm/global-get DESC_STATUS))
+               oa :- :i32 (desc_addr dt_abs max_desc 0 (wasm/global-get DESC_DATA_OFFSET))
+               ow :- :i32 (desc_col_width (wasm/global-get DESC_DATA_OFFSET))]
          (wasm/block done
            (wasm/loop scan
              (wasm/br-if done (wasm/>=u i max_desc))
-             (wasm/set! s (desc_load dt_abs max_desc i (wasm/global-get DESC_STATUS)))
+             (wasm/set! s (wasm/i32-load (wasm/+ sa (wasm/* i sw)) :memory data))
              (wasm/when (wasm/not= s (wasm/global-get STATUS_ZEROED_UNUSED))
-               (wasm/when (wasm/= (desc_load dt_abs max_desc i
-                                       (wasm/global-get DESC_DATA_OFFSET))
+               (wasm/when (wasm/= (wasm/i32-load (wasm/+ oa (wasm/* i ow)) :memory data)
                             target)
                  (wasm/return i)))
              (wasm/set! i (wasm/+ i 1))

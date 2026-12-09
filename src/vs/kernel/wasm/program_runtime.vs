@@ -95430,6 +95430,55 @@
          (wasm/when (wasm/= tk -151587082) (wasm/return (k7nthv c i)))   ;; FLOAT64
          c))
      ;; ── THE NTH DOOR AT THE CALL ── end
+     ;; ── THE TRANSIENT WRITE DOOR AT THE CALL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; analyzer.vs td-* writes a program's (conj! t x) and (assoc! t k v) — and the owned loop accumulator's rewrite
+     ;; (zh-*) writes every (conj a x) / (assoc a k v) of such a loop as one of those — as one of the two rows below and,
+     ;; where it does not answer t itself, core.vs prog--conj!--2 / prog--assoc!--3 as they are. A row writes only on
+     ;; the arms where it answers t, so a miss has written nothing and core decides the call from its start. A miss
+     ;; answers a word that is never t (0, or 1 when t is the 0 word), which the site tells apart with rt-same?.
+     ;; Each hit arm is core's own arm, step for step, without the frames:
+     ;;   conj!  a builder (acc_is, element kind 0: no Java array, not spent — kind -1): prog--conj!--2's (rt-store!)
+     ;;          then (rt-accpush t x) — $store_bump, then f1086's accpush (f1086 answers t); a live transient SET:
+     ;;          prog-h-tr-conj's (rt-transient-assoc t x x), tr_assoc answering t
+     ;;   assoc! a builder as above at an INT32 index j: prog-h-assoc!'s (rt-int k) is k itself for an INT32, n is
+     ;;          (rt-seqn t 3) — fcr's acc_len — then (rt-store!) and j < n (rt-acc-set t k v, f1131) or j = n
+     ;;          (rt-accpush t v); any other index, or j past n, is core's (its throws); a live transient map or set:
+     ;;          (rt-transient-assoc t k v)
+     ;; MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf of the whole scoreboard, /dev/shm/p-prof/Gsd.data,
+     ;; 2:33 PM ET): vec-conj 53 % of its samples under prog--conj!--2, 32 % of them its push; vec-assoc 64 % under
+     ;; prog--assoc!--3, map-assoc 86 % — the push or the trie write under two core frames, each a scope, an rt-acc?, a
+     ;; spent test through rt-arr-kind and num-equals (vec-assoc: num-equals 20 %).
+     (wasm/defn pm_conj_door {:export "prog:vs.core/rt-conj-door"} [t x]
+       (wasm/when (acc_is t)
+         (wasm/when (wasm/zero? (wasm/i32-load t :offset 12))
+           (store_bump)
+           (wasm/drop (accpush t x))
+           (wasm/return t)))
+       (wasm/when (tr_live t)
+         (wasm/when (wasm/bit-and (k7_tag_flags t) 1)
+           (wasm/return (tr_assoc t x x))))
+       (wasm/select 1 0 (wasm/zero? t)))
+     (wasm/defn pm_assoc_door {:export "prog:vs.core/rt-assoc-door"} [t k v]
+       (wasm/let [j 0 n 0]
+         (wasm/when (acc_is t)
+           (wasm/when (wasm/zero? (wasm/i32-load t :offset 12))
+             (wasm/when (wasm/>=u k 65536)
+               (wasm/when (wasm/<=u (wasm/+ k 20) (wasm/shl (wasm/memory-size) 16))
+                 (wasm/when (wasm/= (wasm/i32-load k) -791621423)   ;; INT32
+                   (wasm/set! j (wasm/i32-load k :offset 16))
+                   (wasm/set! n (acc_len t))
+                   (wasm/when (wasm/<u j n)
+                     (store_bump)
+                     (wasm/drop (f1131 t k v))
+                     (wasm/return t))
+                   (wasm/when (wasm/= j n)
+                     (store_bump)
+                     (wasm/drop (accpush t v))
+                     (wasm/return t)))))))
+         (wasm/when (tr_live t)
+           (wasm/return (tr_assoc t k v)))
+         (wasm/select 1 0 (wasm/zero? t))))
+     ;; ── THE TRANSIENT WRITE DOOR AT THE CALL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
