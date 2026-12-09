@@ -449,6 +449,22 @@
            (wasm/set! idx (wasm/i32-wrap-i64 (wasm/shr-u (wasm/* (wasm/i64-extend-i32-u rel) mg) 38)))
            (wasm/when (wasm/not= (wasm/* idx bs) rel) (wasm/return 0))   ;; inside a block, not its first byte
            (wasm/return (wasm/+ dt (wasm/shl idx 2))))
+         ;; THE CLASS-15 MEMO (P, 2026-12-09; c15-memo-body at this file's end): this thread's last class-15 answer — the
+         ;; block v, its STATUS entry d, its DATA_OFFSET entry and v's offset in the page's data. A v equal to it answers
+         ;; d when d still says ALLOCATED and its DATA_OFFSET still names v: exactly the arm's answer below, which is the
+         ;; first descriptor not ZEROED_UNUSED whose DATA_OFFSET is v's, when that one is ALLOCATED — and a page holds at
+         ;; most one such descriptor (alloc.vs: an allocation turns a FREE descriptor ALLOCATED at its own offset and
+         ;; gives the remainder a ZEROED_UNUSED slot at another; a merge turns the absorbed descriptor ZEROED_UNUSED). A
+         ;; descriptor reused for another block, or v freed, fails one of the two reads and takes the arm. The guards
+         ;; before the arm never move for a page they accepted (S2's argument is the page's, not the descriptor's). The
+         ;; empty memo (all 0) never answers: d and its offset entry are one word, which cannot read both 1 and 0.
+         ;; MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf of the scoreboard, /dev/shm/p-prof/Gsd.data):
+         ;; vec-conj's every push looks up its growing data block (class 15 past 10,240 B) — tl_desc 22 % of the row,
+         ;; find_desc_by_data_off, desc_load, desc_addr and desc_col_width under it.
+         (wasm/when (wasm/= v (wasm/global-get ThreadUnsafe_TDC_V))
+           (wasm/when (wasm/= (wasm/i32-load (wasm/global-get ThreadUnsafe_TDC_D) :memory data) (wasm/global-get STATUS_ALLOCATED))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/global-get ThreadUnsafe_TDC_O) :memory data) (wasm/global-get ThreadUnsafe_TDC_R))
+               (wasm/return (wasm/global-get ThreadUnsafe_TDC_D)))))
          (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE)) (wasm/return 0))
          (wasm/when (wasm/bit-and v 3) (wasm/return 0))
          ;; v + 32 must lie inside the memory, compared without wrapping: a raw negative word (0xfff10000) wraps v + 32 to a
@@ -482,6 +498,11 @@
            (wasm/when (wasm/< idx 0) (wasm/return 0))
            (wasm/when (wasm/not= (desc_load dt (read_total_blocks page) idx (wasm/global-get DESC_STATUS)) (wasm/global-get STATUS_ALLOCATED))
              (wasm/return 0))
+           ;; THE CLASS-15 MEMO's fill (above): this answer, its offset entry and v's offset
+           (wasm/global-set ThreadUnsafe_TDC_V v)
+           (wasm/global-set ThreadUnsafe_TDC_D (desc_addr dt (read_total_blocks page) idx (wasm/global-get DESC_STATUS)))
+           (wasm/global-set ThreadUnsafe_TDC_O (desc_addr dt (read_total_blocks page) idx (wasm/global-get DESC_DATA_OFFSET)))
+           (wasm/global-set ThreadUnsafe_TDC_R (wasm/- v (wasm/+ page doff)))
            (wasm/return (desc_addr dt (read_total_blocks page) idx (wasm/global-get DESC_STATUS))))
          (wasm/when (wasm/<u (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data)
                              (wasm/global-get PAGE_DESC_VERSION))
@@ -4543,4 +4564,18 @@
                (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO3 lo) (wasm/global-set ThreadUnsafe_TDM_LEN3 len)
                         (wasm/global-set ThreadUnsafe_TDM_BS3 bs) (wasm/global-set ThreadUnsafe_TDM_MG3 mg)
                         (wasm/global-set ThreadUnsafe_TDM_COL3 col)))))))
+   ])
+
+;; ── THE CLASS-15 MEMO (P, 2026-12-09) — spliced LAST into kernel.vs (after ed25519.vs), so every existing function and
+;; global keeps its index. tl_desc reads it first and fills it in its class-15 arm (the notes there). Per thread and
+;; holding no value: ThreadUnsafe_ globals of the instance (rule 12, the operator's 2026-10-29 "memo tricks that are kept
+;; safe per thread"): never shared, never published, no block in memory, no count, no reader; v is a key compared, never
+;; read through, and every answer is checked against the descriptor's two words before it is given. An instance starts
+;; empty (all 0), which never answers.
+(def c15-memo-body
+  '[
+     (wasm/global ThreadUnsafe_TDC_V {:mut :i32} 0)   ;; the block last answered by the class-15 arm
+     (wasm/global ThreadUnsafe_TDC_D {:mut :i32} 0)   ;;   its STATUS entry (the answer)
+     (wasm/global ThreadUnsafe_TDC_O {:mut :i32} 0)   ;;   its DATA_OFFSET entry
+     (wasm/global ThreadUnsafe_TDC_R {:mut :i32} 0)   ;;   v's offset in the page's data (DATA_OFFSET's word for v)
    ])

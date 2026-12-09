@@ -212,7 +212,10 @@
       (raw-crypto-body ed/body)
       ;; tally.vs THE DESCRIPTOR MEMO (P, 2026-12-09): tl_desc's per-thread page memo — its ThreadUnsafe_ globals and
       ;; tl_dm_fill. LAST, after ed25519.vs, so every existing function and global keeps its index.
-      tl/memo-body ]))
+      tl/memo-body
+      ;; tally.vs THE CLASS-15 MEMO (P, 2026-12-09): tl_desc's per-thread memo of its last class-15 answer — four
+      ;; ThreadUnsafe_ globals. LAST, after ed25519.vs, so every existing function and global keeps its index.
+      tl/c15-memo-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

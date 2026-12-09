@@ -4898,6 +4898,47 @@
                                                (make-list (accumulator-3 (vs.reader-host/sym "prog--nth--2" "vs.core") vo io))
                                                r)))]
     (if direct? body (gd-let (gd-bind (gd-bind (reader-accum-new) v vn) i in) body))))
+;; ── THE TRANSIENT WRITE DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────
+;; A program namespace's (conj! t x) and (assoc! t k v) — the owned loop accumulator's rewrite (zh-*, below) writes every
+;; linear (conj a x) / (assoc a k v) of a loop over an empty literal as these, clojure.core-qualified — ask one kernel row at
+;; the site: rt-conj-door / rt-assoc-door (program_runtime $pm_conj_door / $pm_assoc_door) write a builder or a live
+;; transient on core's own arms and answer t; everywhere else they write nothing and answer a word that is never t, and
+;; the site calls core's prog--conj!--2 / prog--assoc!--3 as they are. A hit saves core's frames (prog--assoc!--3 is two)
+;; and their scopes, rt-acc?, and the spent test through rt-arr-kind and num-equals. MEASURED before (pair
+;; 220fc409133a1236, the whole scoreboard under perf --call-graph dwarf, /dev/shm/p-prof/Gsd.data): vec-conj 53 % of its
+;; samples under prog--conj!--2 with 32 % its push; vec-assoc 64 % under prog--assoc!--3; map-assoc 86 %.
+;; The sites, operand order and evaluation-once rule are THE GET DOOR's (gd-*): outside the language's own namespaces only,
+;; so no corpus form compiles differently; a bare head also needs the namespace not to define the name itself.
+(defn td-head? [head nm form n scope ns]
+  (if (= (form-count form) n)
+    (if (sbv-core-fn-head? head nm scope ns)
+      (if (gd-site? ns)
+        (if (nil? (reader-symbol-ns head)) (not (vs.analyzer-scope/nsc-defs-has? ns nm)) true)
+        false)
+      false)
+    false))
+(defn td-conj-call? [head form scope ns] (td-head? head "conj!" form 3 scope ns))
+(defn td-assoc-call? [head form scope ns] (td-head? head "assoc!" form 4 scope ns))
+;; (conj! t x) · (assoc! t k v): k nil when conj!
+(defn td-form [t k x assoc?]
+  (let [direct? (if (gd-plain? t) (if (gd-plain? x) (if assoc? (gd-plain? k) true) false) false)
+        n (mx-next-n)
+        tn (str "t__td" n) kn (str "k__td" n) xn (str "x__td" n)
+        ts (gd-opd t tn direct?) ks (if assoc? (gd-opd k kn direct?) nil) xs (gd-opd x xn direct?)
+        r (reader-symbol (str "r__td" n))
+        door (if assoc?
+               (make-list (accumulator-4 (vs.reader-host/sym "rt-assoc-door" "vs.core") ts ks xs))
+               (make-list (accumulator-3 (vs.reader-host/sym "rt-conj-door" "vs.core") ts xs)))
+        miss (if assoc?
+               (make-list (accumulator-4 (vs.reader-host/sym "prog--assoc!--3" "vs.core") ts ks xs))
+               (make-list (accumulator-3 (vs.reader-host/sym "prog--conj!--2" "vs.core") ts xs)))
+        body (gd-let (accumulator-2 r door)
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r ts))
+                                               r miss)))]
+    (if direct?
+      body
+      (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
     (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
@@ -4952,6 +4993,10 @@
                   scope ns opts)
     (gd-nth-call? head form scope ns)                            ;; (nth v i): its kernel VEC arm at the call
       (vs-analyze (gd-nth-form (form-nth form 1) (form-nth form 2)) scope ns opts)
+    (td-conj-call? head form scope ns)                           ;; (conj! t x): THE TRANSIENT WRITE DOOR AT THE CALL
+      (vs-analyze (td-form (form-nth form 1) nil (form-nth form 2) false) scope ns opts)
+    (td-assoc-call? head form scope ns)                          ;; (assoc! t k v): the same door
+      (vs-analyze (td-form (form-nth form 1) (form-nth form 2) (form-nth form 3) true) scope ns opts)
     (reader-keyword? head)
       ;; args ride the offset-preserving reader-accum accumulator (as in
       ;; host-new): a JS-array HANDLE's negative i32 would be loaded by the
