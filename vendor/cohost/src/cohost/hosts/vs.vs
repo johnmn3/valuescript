@@ -259,6 +259,11 @@
   [h fail]
   (let [v (when (symbol? h) (resolve h))]
     (cond (or (special-symbol? h) (and (var? v) (macro-var? v))) (fail)
+          ;; resolve and ns-resolve are called here, not by value: THE SESSION's image has no value of them to call.
+          ;; MEASURED before (K6, 2026-12-09 ~10:35 AM ET): ((var-get (resolve 'resolve)) 'clojure.core/inc) in a macro
+          ;; tripped `E … 2 … resolve` — instaparse's compile-if evals (resolve 'clojure.core/mix-collection-hash)
+          (contains? #{'resolve 'clojure.core/resolve} h) (fn [s] (resolve s))
+          (contains? #{'ns-resolve 'clojure.core/ns-resolve} h) (fn ([n s] (ns-resolve n s)) ([n e s] (ns-resolve n e s)))
           (symbol? h) (let [f (if (var? v) (var-get v) v)] (if (ifn? f) f (fail)))
           :else (let [f (data-ev h fail)] (if (ifn? f) f (fail))))))
 

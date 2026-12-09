@@ -1,0 +1,8 @@
+vs-record 1
+name clo-c9fa35a463e5da11
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:74b3232bd90676791081f9af80d7dbfe6883bba0c5461f179c4b1787ff2adb33 898
+module clo-c9fa35a463e5da11 clo-c9fa35a463e5da11.wasm sha256:980a502f7b3b5a0020fa2183901dc2d4fe42a0a1f5db641748e104a46a7d6656 505 kind=1 cid=clo-c9fa35a463e5da11 capc=0 argc=3 arity=67
+leaf clo-c9fa35a463e5da11 0 "ns-resolve"
+layout value collection
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

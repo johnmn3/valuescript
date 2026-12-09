@@ -1,0 +1,8 @@
+vs-record 1
+name clo-e0d4287c8e0dc529
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:74b3232bd90676791081f9af80d7dbfe6883bba0c5461f179c4b1787ff2adb33 898
+module clo-e0d4287c8e0dc529 clo-e0d4287c8e0dc529.wasm sha256:ca3f6812c7c47fd9319e0db87efeafb1e6fa7e8532c3eca689f9c5ef67d07a5e 468 kind=1 cid=clo-e0d4287c8e0dc529 capc=0 argc=2 arity=66
+leaf clo-e0d4287c8e0dc529 0 "ns-resolve"
+layout value
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
