@@ -706,6 +706,12 @@
   ([text] (sql-exec text []))
   ([text params] (vec (value! [:sql :exec text params]))))
 
+(defn sql-meta
+  "the result columns of one statement, prepared and not run: a vector of [label table], in column order (table \"\"
+   for an expression)"
+  [text]
+  (vec (map vec (value! [:sql :meta text]))))
+
 ;; ── timer ────────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn timer-wait
   "waits `ms` milliseconds (the host's wait, which the platform makes without blocking its thread); nil"

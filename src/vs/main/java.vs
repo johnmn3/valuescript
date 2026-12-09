@@ -412,7 +412,8 @@
 ;; ── java_regs, java_classes ──────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- regs-of
-  "java_regs over one file: the wanted names `want` the source `src` REGISTERS, in the order the awk finds them."
+  "java_regs over one file: the names the source `src` REGISTERS that `want` (a predicate) accepts, in the order the awk
+   finds them."
   [want src]
   (let [n (.-length src)
         reg (fn [st m] (if (contains? (:got st) m) st (-> st (update :got conj m) (update :out conj m))))
@@ -421,7 +422,7 @@
                      st (cond (and (:pv st) (= d (inc (:pd st)))) (-> st (assoc :pv false) (cond-> (:pk st) (reg (:pend st))) (assoc :pend ""))
                               (and (not= "" (:pend st)) (= d (:pd st))) (assoc st :pend "")
                               :else st)
-                     st (if (contains? want s)
+                     st (if (want s)
                           (assoc st :pend s :pd d :pk (and (= "{" (get (:kind st) d)) (even? (get (:cnt st) d 0))))
                           st)]
                  (update-in st [:cnt d] (fnil inc 0))))
@@ -495,13 +496,16 @@
   ;; file quotes ("m" in its text): the scan is kept per file and per that set. MEASURED before (2026-12-05,
   ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library and each run
   ;; scanned the candidate class files again here (gdb, two samples: java-libs -> java-regs -> regs-of)
+  ;; K6: the scan is kept per FILE, every name it registers, and the wanted set filters it: each library asks a different
+  ;; set, so a key of (file, wanted names) missed once per library (run 11: 52 s, 24 s and 7 s of compose in this scan)
   (let [want (set names)]
     (vec (mapcat (fn [f]
-                   (let [t (text ctx f)
-                         w (vec (sort (filter (fn [m] (not (neg? (.indexOf t (str "\"" m "\""))))) want)))]
-                     (if (empty? w)
+                   (let [t (text ctx f)]
+                     (if (not (some (fn [m] (not (neg? (.indexOf t (str "\"" m "\""))))) want))
                        []
-                       (map (fn [m] [m f]) (c/memo ctx [:regs-of f w] (fn [] (regs-of (set w) t)))))))
+                       (map (fn [m] [m f])
+                            (filter (fn [m] (contains? want m))
+                                    (c/memo ctx [:regs-of f] (fn [] (regs-of (fn [_] true) t))))))))
                  files))))
 
 (def ^:private make-re
