@@ -14176,29 +14176,37 @@
 ;; nested literal maps flattened recursively (a work vector of [map prefix] pairs;
 ;; entry order is immaterial — the chain is parallel to the table and the
 ;; materialization groups by prefix). nil when any key is not an unqualified
-;; keyword (a string / symbol / qualified key has no slot spelling here)
+;; keyword (a string / symbol / qualified key has no slot spelling here). An init that is
+;; no literal map — a local, a call, a vector — is nil: no slot table. MEASURED before
+;; (2026-12-09, selmer.filter-parser's `(reduce get-accessor context-map accessor)`, a
+;; step defn the recognizer takes and the init a local): the walk read the SYMBOL
+;; context-map as a map's entries (form-count / form-nth of a symbol block) and the
+;; analyzer threw `page … is not resident and no tier serves it` (X 2), or read other
+;; memory as keys, by where the symbol's block sat
 (defn ksr-init-slots [init]
-  (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
-         a (reader-accum-new)
-         bad false]
-    (if (= (form-count work) 0)
-      (if bad nil (make-vector a))
-      (let [top (form-nth work 0)
-            m (form-nth top 0)
-            prefix (form-nth top 1)
-            i (form-nth top 2)
-            rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
-        (if (>= i (form-count m))
-          (recur rest-work a bad)
-          (let [k (form-nth m i)
-                v (form-nth m (+ i 1))
-                advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
-            (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
-              (recur advanced a true)
-              (let [path (ksr-vec-push prefix k)]
-                (if (form-map? v)
-                  (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
-                  (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad))))))))))
+  (if (not (form-map? init))
+    nil
+    (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
+           a (reader-accum-new)
+           bad false]
+      (if (= (form-count work) 0)
+        (if bad nil (make-vector a))
+        (let [top (form-nth work 0)
+              m (form-nth top 0)
+              prefix (form-nth top 1)
+              i (form-nth top 2)
+              rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
+          (if (>= i (form-count m))
+            (recur rest-work a bad)
+            (let [k (form-nth m i)
+                  v (form-nth m (+ i 1))
+                  advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
+              (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
+                (recur advanced a true)
+                (let [path (ksr-vec-push prefix k)]
+                  (if (form-map? v)
+                    (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
+                    (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad)))))))))))
 
 
 ;; ── the slot table ───────────────────────────────────────────────────────────────────
