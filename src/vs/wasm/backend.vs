@@ -1440,10 +1440,19 @@
                                                   (dcall-form cx (cu/dsl-list3 lw
                                                                                (if six (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
                                                                                (if held (d-box-local cx vsc et) (cu/pair-form (d-emit-as-boxed cx v env host-type))))
-                                                              (jw/-wcoff node) (jw/wu-fi-d3)))]
-                           (if six
-                             call
-                             (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2)) call))))]
+                                                              (jw/-wcoff node) (jw/wu-fi-d3)))
+                               arm (if six
+                                     call
+                                     (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2)) call))
+                               ;; THE ARM'S OWN SCOPE (jw/w5-emit-arr-aset-stmt): r.so before the boxes, r.sc (0, s) · drop after
+                               ;; the row, where the frame has room for one
+                               li (lsym (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env)))]
+                           (if (jw/w5-sc-room? mb env)
+                             (cu/dsl-list4 'wasm/do
+                                           (cu/dsl-list3 'wasm/set! li (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0)))
+                                           arm
+                                           (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env) (cu/dsl-list2 0 li))))
+                             arm)))]
     (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list sets) st))))
 (defn d-emit-aget-tail
   "w5-emit-aget-tail: THE ARRAY READ INLINE's read with the boxed index already in local ti -> a host form"

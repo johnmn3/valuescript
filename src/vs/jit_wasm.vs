@@ -75,6 +75,7 @@
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
 (declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
+(declare w5-sc-room? w5-sc-base w5-emit-sc-open w5-emit-sc-close-neutral)   ;; THE ARM'S OWN SCOPE (w5-emit-arr-aset-stmt)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
@@ -6664,14 +6665,18 @@
               true))
           :else false))
       :else false)))
-(defn w5-arr-aset? [mb node env]
+;; the store statement's shape, the env's alone (w5-sc-stmt-pure? asks it with no mb): in a frame with scopes the call holds no
+;; argument (w5-ah-locals answers empty there), so where the frame's scopes are on, the shape IS w5-arr-aset?
+(defn w5-arr-aset-shape? [node env]
   (and (or (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0)) (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 3)
        (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
        (let [et (w5-arr-param-mt (call-arg node 0) env) ix (call-arg node 1) v (call-arg node 2)]
          (and (w5-rung-type? et)
               (= (w5-rung-mt ix env) 0xF2) (= (w5-rung-mt v env) et)
               (or (w5-rung-simple? ix env)
-                  (if (= et 0xF3) (w5-arr-dbl-pure? v env) (w5-rung-simple? v env)))))
+                  (if (= et 0xF3) (w5-arr-dbl-pure? v env) (w5-rung-simple? v env)))))))
+(defn w5-arr-aset? [mb node env]
+  (and (w5-arr-aset-shape? node env)
        (= (-vcount (w5-ah-locals mb node env)) 0)))
 ;; the scratch the value waits in when it is evaluated once: a Double the numbox, a long s0 (only with a simple index)
 (defn w5-arr-vs [mb et] (if (= et 0xF3) (numbox-scratch mb) (w5-rung-s mb 0)))
@@ -6707,13 +6712,20 @@
     (w5-raw-mem mb (if dbl 0x39 0x37) 24)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     ;; the row by name over the array, the boxed index and the boxed value: a computed index is boxed into t first (boxing reads no
-    ;; scratch another operand still needs); a simple index and a value not held are boxed where they stand
-    (when (not six) (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t))
-    (vs.jit.wasm-builder/local-get mb lw)
-    (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
-    (if (w5-arr-vheld? six et) (w5-emit-box-local mb vsc et) (w5-emit-as-boxed mb v env (w6-mt-host)))
-    (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
-    (vs.jit.wasm-builder/wasm-buffer-drop mb)
+    ;; scratch another operand still needs); a simple index and a value not held are boxed where they stand.
+    ;; THE ARM'S OWN SCOPE (P, 2026-12-09): the arm opens a scope of its own around its boxes and the row (r.so before, r.sc after,
+    ;; stack-neutral), where the frame has room for one — the boxes it makes are freed when it ends, not by the iteration's close,
+    ;; which THE STORE IN THE PROOF (w5-sc-stmt-pure?) lets a loop of these statements elide. An int or short array (class word 1,
+    ;; kind not 4) takes this arm on every store; without its own scope its boxes would wait for the frame's close
+    (let [room (w5-sc-room? mb env) li (+ (w5-sc-base mb env) (w5-sc-depth env))]
+      (when room (w5-emit-sc-open mb env li))
+      (when (not six) (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t))
+      (vs.jit.wasm-builder/local-get mb lw)
+      (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
+      (if (w5-arr-vheld? six et) (w5-emit-box-local mb vsc et) (w5-emit-as-boxed mb v env (w6-mt-host)))
+      (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
+      (vs.jit.wasm-builder/wasm-buffer-drop mb)
+      (when room (w5-emit-sc-close-neutral mb env li)))
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
 
 ;; ── THE RAW READ (a boxed frame) ──
@@ -11817,6 +11829,24 @@
 ;; iteration against 2.0 for the same loop summing (rem i 1000) — r.sc and r.so in the loop's body, because the read's
 ;; two cold arms (nth on a non-int index, nth's throw on an int outside the text) are calls.
 (defn w5-sc-int-true? [test env] (and (w5-rung-test? test env) (w5-rung-intfold? test env)))
+;; THE ARRAY EDGE AND identical? IN THE PROOF (P, 2026-12-09) — three calls the walk read as impure that allocate nothing and hold
+;; nothing in the iteration that runs them:
+;;   · `(aget P i)` of an array-edge parameter at a rung type (w5-arr-read-mt: P tested at entry a raw i64 / f64 array): one load
+;;     (w5-emit-rung-arr-aget). Its slow arm runs where P's class word changed under the frame — P is a parameter whose class the
+;;     entry tested, and a raw array's class word is set when it is made — or the index is out of bounds, where the row throws.
+;;   · `(aset P i v)` as a STATEMENT (w5-sc-stmt-pure?, a do's non-final form: w5-emit-stmt's arm) of that shape (w5-arr-aset-shape?,
+;;     in a frame with scopes, where it is w5-arr-aset?): one store of a raw number, which releases nothing. Its slow arm (an int or
+;;     short array, a class word changed, an index out of bounds) opens a scope of its own (THE ARM'S OWN SCOPE,
+;;     w5-emit-arr-aset-stmt), so its boxes are freed when it ends.
+;;   · `(identical? a b)` (w5-ident-name? :ident — never `=`, which may run a user equiv): the row is ident_raw under box_bool
+;;     (program_runtime.vs prog:identical?: eq_raw and numk allocate nothing, the boolean is the cached box), the compiler pair's
+;;     vs-identical? two probes and strict-equal? (core.vs: "no allocation"); in test position the same word answers inline
+;;     (w5-emit-ident-test). The scoreboard's kw-eq, `(= k :a)` lowered to identical? (analyzer kw-eq-form), opened and closed a
+;;     scope every iteration around it: MEASURED (GEOMEAN-LEVERS §3, main after the views) scope open + close 33 % of the row.
+;; aget-long and aset-long were the same: the iteration scope was 49–53 % of each (§3), the `rem` index already proven (T2).
+(defn w5-sc-ident-call? [node] (and (= (ir-call-argc node) 2) (= (w5-ident-name? node) :ident)))
+(defn w5-sc-arr-read? [node env] (and (= (w5-rung-op node) 0) (w5-rung-type? (w5-arr-read-mt node env))))
+(declare w5-sc-stmt-pure?)
 (defn w5-sc-pure? [node env]
   (if (nil? node)
     true
@@ -11828,10 +11858,17 @@
                             ;; THE ARM THAT NEVER RUNS: the test is OP68's constant 1, so the else arm is dead code
                             (and (w5-sc-pure? (call-arg (ir-if-test node) 0) env) (w5-sc-pure? (ir-if-then node) env))
                             (and (w5-sc-pure? (ir-if-test node) env) (w5-sc-pure? (ir-if-then node) env) (w5-sc-pure? (ir-if-else node) env)))
-        (= tn 0x4e444f20) (let [n (forms-count node)]
-                            (loop [i 0] (if (< i n) (if (w5-sc-pure? (forms-nth node i) env) (recur (inc i)) false) true)))
+        (= tn 0x4e444f20) (let [n (forms-count node)]                            ;; a non-final form is a statement (w5-sc-stmt-pure?)
+                            (loop [i 0]
+                              (if (< i n)
+                                (if (if (< i (- n 1)) (w5-sc-stmt-pure? (forms-nth node i) env) (w5-sc-pure? (forms-nth node i) env))
+                                  (recur (inc i))
+                                  false)
+                                true)))
         (= tn 0x4e43414c) (or (and (or (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env))
-                                       (w5-ah-noreturn-callee? node))               ;; THE CALL THAT NEVER RETURNS
+                                       (w5-ah-noreturn-callee? node)                ;; THE CALL THAT NEVER RETURNS
+                                       (w5-sc-ident-call? node)                     ;; THE ARRAY EDGE AND identical? IN THE PROOF
+                                       (w5-sc-arr-read? node env))
                                    (let [n (ir-call-argc node)]
                                      (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
                               (w5-sc-mem-pure? node env))
@@ -11839,6 +11876,12 @@
         (= tn 0x4e524543) (let [n (recur-argc node)]
                             (loop [i 0] (if (< i n) (if (w5-sc-pure? (w5-recur-arg node i) env) (recur (inc i)) false) true)))
         :else false))))
+;; a do's non-final form, which w5-emit-stmt emits: THE ARRAY EDGE's store statement over pure operands (only where the frame's
+;; scopes are on — there the shape is w5-arr-aset?, the arm w5-emit-stmt takes), else the form as a value
+(defn w5-sc-stmt-pure? [node env]
+  (if (and (not (nil? node)) (> (w5-sc-k env) 0) (w5-arr-aset-shape? node env))
+    (and (w5-sc-pure? (call-arg node 0) env) (w5-sc-pure? (call-arg node 1) env) (w5-sc-pure? (call-arg node 2) env))
+    (w5-sc-pure? node env)))
 ;; a let's inits are judged each under the bindings before it and its body under all of them (the env w5-let-env builds, the
 ;; types w5-emit-let-value binds at); a loop's body under its bindings at their joined types (w5-loop-mts, w5-loop-env) —
 ;; the rung reads a binding's type from the env, so a body over `(* i 2)` is pure only where i is a rung local
@@ -11933,6 +11976,10 @@
         (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
         (= tn 0x4e494620) (or (w5-ci? (ir-if-test node)) (w5-ci? (ir-if-then node)) (w5-ci? (ir-if-else node)))
         (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-ci? (forms-count node))
+        ;; THE ARRAY EDGE AND identical? IN THE PROOF left this predicate as it was: a loop it calls certain that the proof elides
+        ;; holds only rung reads of raw numbers (w5-sc-arr-read?), raw stores and identical? — no read of a reference the floor
+        ;; protects (an inline boxed aget is no pure node, and the row's read marks itself) — and a let it calls lazy keeps its
+        ;; plain open (THE LAZY MARK), as before
         (= tn 0x4e43414c) (or (not (or (w5-sc-numeric-call? node) (w5-mem-op? node)))
                               (w5-any-n? (fn [i] (call-arg node i)) w5-ci? (ir-call-argc node)))
         (or (= tn 0x4e4c4554) (= tn 0x4e4c5020)) (or (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
