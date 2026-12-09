@@ -1,5 +1,9 @@
-=
+not
+polymorphic-nth
 vs.analyzer/cljs-letfn-form
+vs.analyzer/letfn-specs-named
+vs.analyzer/letfn-specs-valid
 vs.analyzer/vs-analyze
-vs.analyzer/vs-letfn-hoistable
+vs.analyzer/vs-letfn-core-1
+vs.macros/and-core
 vs.macros/defn-core
