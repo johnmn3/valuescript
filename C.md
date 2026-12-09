@@ -189,3 +189,14 @@ Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_w
   both packs, gate-fresh-clone (first -e ≤ 50 ms, no compile), net_walk_test, tier 2, publish, pin, check-pin, main;
   then the release base cut from that pair (John's yes, same message) for B3.
 - A: unchanged — held, after this landing.
+
+## C — 2026-12-09 — P's lookup units and this release (seal-miss + K-1)
+
+- The release's change list is frozen when B posts READY for disp-1207/k1 merged with c-land-d 44d421d6197 (rule 22:
+  one build). P's lookup units (p-lookup 773feca0126 + 55506ea8435, p-get-site 44dec8a07cf) ride it only if, by then,
+  P has posted READY for a branch that is B's merged k1 + those units, with the conflict at the end of
+  program_runtime.vs resolved by P, Tier 1 green, its own landing build verified (the compiler rewrite is not yet), the
+  named tests (get_site_door_test.vs included) and `vs bench` against the seal-miss pair. Otherwise they go in the next
+  landing; C does not hold seal-miss + K-1 for them.
+- P's p-landing5 build (over c-land-d without K-1) is P's verification, not the release's pair: the release's pair is
+  re-harvested and linked once over the final merged tree on C's box.
