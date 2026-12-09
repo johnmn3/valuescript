@@ -1099,3 +1099,19 @@ base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel program_runtime.
   load.
 READY — disp-1207/p-stored 4a43ddde46b — supersedes b3990ea796e: + p-tr-door + p-rec-field — 2026-12-09 2:53 PM ET
 base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; p-tr-door's merge had four both-sides-append conflicts (kernel.vs, tally.vs ×2, program_runtime.vs module ends), all kept, in that order; p-rec-field merged clean not-verified=everything a pair shows
+READY — disp-1207/p-str-door 23fcf408fda — str-concat native NOT MEASURED (every row that frees boxes: the leaf arm) — self-test NOT RUN (no kernel built) — 2026-12-09 3:04 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (analyzer.vs; kernel program_runtime.vs, tally.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE STR DOOR AT THE CALL: the analyzer rewrites a program's (str a b) as the get door does. The kernel row
+  rt-str2-door makes prog--str--2's first arm itself (a text and a number give rt-scat-int's one leaf) and answers a
+  for any other pair, so the site falls back to prog--str--2. It skips --vs-java namespaces (their str is java-str).
+  THE LEAF FIRST: tl_edges answers "no edge" at once for a string leaf, an INT32 box or a FLOAT64 box. Before, those
+  were told only by its last arm, after six called tests. MEASURED before (pair 220fc409, perf, str-concat 340
+  samples): prog--str--2 139, 63 of them its scope; tl_edges 31.
+READY — disp-1207/p-tr-key b52f9637c9c — map-assoc native NOT MEASURED — self-test NOT RUN (no kernel built) — 2026-12-09 3:04 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes (kernel program_runtime.vs) kernel=yes verified=tier 1 GREEN not-verified=everything a kernel and pair show
+  THE TRANSIENT'S NUMBER KEY: tr_assoc writes an integer key of an unsorted, unordered map as tkn's bytes [0][double]
+  into THE KEY SCRATCH (rule 12, this thread's) and runs hm_assoc_mut_off over it, which copies the bytes into the
+  node. Before, it minted a leaf and freed it per assoc!. The key is written inside the guard's try, so a retry after a
+  serve writes it again. MEASURED before (pair 220fc409, perf, map-assoc 616 samples): the mint and its free were 101.
+READY — disp-1207/p-stored ff8af8f364a — supersedes 4a43ddde46b: + p-str-door + p-tr-key — 2026-12-09 3:04 PM ET
+base=disp-1207/p-next-on-e 0f61f69ec48 key-touching=yes kernel=yes verified=tier 1 GREEN; each merge had one conflict, program_runtime.vs's module end, both sides appended and all kept, in order not-verified=everything a pair shows
