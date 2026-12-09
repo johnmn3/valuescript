@@ -1555,6 +1555,27 @@
   [ctx]
   (or (env ctx "VS_EMBED") (str (fs/dirname (aot ctx)) "/vs-embed-native")))
 
+(defn delta-manifest
+  "THE DELTA ROWS a session loads over the pair (John 2026-12-09: \"Get incremental jar deltas working again\"): the
+   hydrated release's <cache>/vs/release/delta.manifest (toolchain/release.vs hydrate: the records its chain cut after
+   the pair's landing, newest body each) when it has a row and its delta.pair names THIS pair; else nil — a manifest of
+   another pair's deltas is never loaded (VS_RELEASE_DELTAS=0 turns it off)"
+  [ctx]
+  (let [d (str (cache-home ctx) "/vs/release")
+        m (str d "/delta.manifest")]
+    (when (and (not= "0" (env ctx "VS_RELEASE_DELTAS")) (pos? (or (fs/size m) 0))
+               (= (str/trim (or (fs/read-text (str d "/delta.pair")) "")) (file-sha ctx (artifact ctx))))
+      m)))
+
+(defn embedder-argv
+  "THE SESSION's embedder as an argv head: with delta rows for this pair (delta-manifest), vs-boot beside the native
+   launcher — vs-embed-native whole plus the manifest, each row's module loaded and named at the image's first read
+   point (vs-boot.c, dynamic-link ABI §4.5), so the session compiles against the deltas' new bodies; else embedder"
+  [ctx]
+  (let [m (when-not (env ctx "VS_EMBED") (delta-manifest ctx))
+        b (str (fs/dirname (aot ctx)) "/vs-boot")]
+    (if (and m (fs/file? b)) [b "--manifest" m] [(embedder ctx)])))
+
 (defn- uleb
   "[value next-position] of the unsigned LEB128 at byte `p` of `s`"
   [s p]
@@ -1694,7 +1715,7 @@
         stream (str (if ib (rq "inst" 6 ib) "") (if rb (rq "inst" 7 rb) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
-        r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
+        r (session-rows! (vec (concat (embedder-argv ctx) ["--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
                                       [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))

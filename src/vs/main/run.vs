@@ -73,7 +73,7 @@
 (defn- inc-session!
   "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
   [ctx img work words stream]
-  (h/proc-run (vec (concat [(b/embedder ctx) "--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
+  (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
               {:in :text :in-text stream :out :capture :err :capture}))
 
 (defn- inc-harvest!
@@ -914,6 +914,7 @@
 ;;   vs release cut <library>   the delta this tree implies (records/** that differ from the pinned release); --each
 ;;   vs release <verb> …        refreeze / base <a.b.c> / check / status / delta … / any other release.vs verb
 ;;   vs release push | pull     the store's blobs to / from r8-artifacts/records-image
+;;   vs release pair [<sha>]    the landing's mark: the chain so far is in this pair (default the shipped pair)
 
 (defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
 (defn- release-cache [ctx] (str (b/cache-home ctx) "/vs/release"))
@@ -1023,6 +1024,8 @@
       "base" (if a1 (release-run! ctx ["base" r a1 st]) (do (b/errln! ctx "vs: release base <a.b.c>") 1))
       "check" (release-run! ctx ["check" r])
       "status" (release-run! ctx ["status" r (release-cache ctx)])
+      ;; the landing's mark: deltas 1…n are in this pair (default: the tree's shipped pair)
+      "pair" (release-run! ctx ["pair" r (or a1 (b/file-sha ctx (b/artifact ctx)))])
       ("push" "pull") (release-store-run ctx v false)
       (release-run! ctx (vec args)))))
 

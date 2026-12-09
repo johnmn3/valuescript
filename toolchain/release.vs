@@ -25,6 +25,11 @@
                                       (chain, caps, recomputed verdicts, silent caps moves against <cache>/installed.edn),
                                       lay out <cache>/layout/<base16>-<head16>, then move <cache>/current (tmp + rename)
                                       and write <cache>/installed.edn. Refused: nothing moves. `vs upgrade` runs this.
+                                      Also writes <cache>/delta.manifest (vs-boot's rows of the records the chain
+                                      cut AFTER the pair, the newest body of each) and <cache>/delta.pair (that pair's
+                                      sha256): a launch over that pair loads those rows (vs.main.build/embedder-argv).
+     pair <tree> <pair-sha256>        RELEASE.edn :pair {:sha256 … :through <chain length>}: the landing's mark —
+                                      deltas 1…through are in that pair (cut from the records it was linked from)
      status <tree> <cache>            pinned vs installed version, one line (bin/vs's notice)
 
    THE BLOB STORE (John 2026-12-06 2:11 PM ET, D5): fetch / put / has? over a store root. This tool speaks the file
@@ -390,6 +395,24 @@
           (let [f (str tmp "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs)))
         (write-bytes! (str tmp "/.complete") (str (:version m) "\n"))
         (wasi/path-rename tmp dir)))
+    ;; THE DELTA ROWS (John 2026-12-09: "Get incremental jar deltas working again"): the records the chain cut after
+    ;; the pair's landing (:pair :through), each record's newest body once, as vs-boot manifest rows with absolute
+    ;; paths into the layout; a launch over :pair's sha loads them over the pair. No :pair: none (nothing is known to
+    ;; be newer than the pair).
+    (let [pr (:pair m)
+          late (if pr (drop (or (:through pr) 0) (map rel/load-delta delta-bytes)) [])
+          rec-of (fn [row] (let [e (subs row 0 (or (str/index-of row " ") (count row)))]
+                             (subs e 0 (or (str/last-index-of e "/") (count e)))))
+          ;; a delta's rows replace every earlier row of the records it wrote (a record may have several modules)
+          rows (reduce (fn [acc d] (let [rs (mapv (fn [row] [(rec-of row) row]) (rel/boot-rows (:ents d) (rel/record-dirs (:ents d))))
+                                         ks (into #{} (map first rs))]
+                                     (into (vec (remove (fn [[k _]] (contains? ks k)) acc)) rs)))
+                       [] late)
+          text (apply str (map (fn [[_ row]] (str dir "/" row "\n")) rows))]
+      (write-bytes! (str cache "/delta.manifest.tmp") text)
+      (wasi/path-rename (str cache "/delta.manifest.tmp") (str cache "/delta.manifest"))
+      (write-bytes! (str cache "/delta.pair") (str (if pr (:sha256 pr) "") "\n"))
+      (println (str "RELEASE delta rows: " (count rows) " (deltas after the pair: " (count late) ")")))
     (write-bytes! (str cache "/current.tmp") (str dir-name "\n" (:version m) "\n"))
     (wasi/path-rename (str cache "/current.tmp") (str cache "/current"))
     (write-bytes! (str cache "/installed.edn") (rel/render m))
@@ -403,6 +426,17 @@
                    (nil? i) (str "RELEASE status: " (:version m) " pinned · none installed · `bin/vs upgrade` hydrates it")
                    (= (:version m) (:version i)) (str "RELEASE status: " (:version m) " installed (current)")
                    :else (str "RELEASE status: " (:version m) " pinned · " (:version i) " installed · `bin/vs upgrade` moves up")))
+    0))
+
+(defn- pair!
+  "the landing's mark: RELEASE.edn :pair {:sha256 <the pair> :through <chain length>} — deltas 1…through were cut from
+   the records that pair was linked from, so a launch over it loads only the ones after"
+  [tree pair]
+  (when-not (re-matches #"[0-9a-f]{64}" pair) (throw (ex-info (str "REFUSED: pair sha " pair " is not 64 hex") {})))
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        n (count (:chain m))]
+    (write-manifest! tree (assoc m :pair {:sha256 pair :through n}))
+    (println (str "RELEASE pair " (subs pair 0 16) " · through delta " n " (" (:version m) ")"))
     0))
 
 (defn- run [a]
@@ -422,6 +456,7 @@
       (and (= v "refreeze-commit") (= 3 (count r))) (apply refreeze-commit! r)
       (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
+      (and (= v "pair") (= 2 (count r))) (apply pair! r)
       :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
