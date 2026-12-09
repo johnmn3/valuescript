@@ -1423,6 +1423,7 @@
    compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
    the vendored eve gets eve's stream (eve-stream-decide), or the compile is refused naming why."
   [ctx file]
+  (let [ctx (table-ctx ctx)]   ; the chain below asks which namespaces the core serves: the artifact's table answers
   ;; the compile's scratch copy (VS_PROGRAM_COPY) keeps the decision made for the file it copies (VS_PROGRAM_SOURCE).
   ;; MEASURED before (2026-11-27, `vs compile` of a vs.thread program, VS_COMPOSE_TRACE): the decision for the program
   ;; ({:use <eve's stream> :session true}) was made again for the copy under /tmp, which reaches no eve (an eve
@@ -1449,7 +1450,7 @@
           (-> ctx
               (assoc-in [:env "VS_EVE_STREAM_USE"] (:use e))
               (assoc-in [:env "VS_EVE_STREAM_SESSION"] (when (:session e) "1"))))
-        (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file))))))
+        (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file)))))))
 
 (defn eve-stream-stage!
   "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0, the program's windows renamed r1 … and

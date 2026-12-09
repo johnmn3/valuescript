@@ -123,9 +123,14 @@
   "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
    vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
   [ctx ns]
-  (memo ctx [:core-serves ns]
-        (fn [] (let [t (:table ctx)]
-                 (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))))
+  ;; kept only when the table is in hand: an answer without it (false) memoized under the run's memo stood for every
+  ;; later, tabled, compose. MEASURED before (K6, 2026-12-08 ~9:20 PM ET): compile-file decided THE SERVED STREAM
+  ;; on an untabled context, `clojure.string` was memoized unserved, resolved to Clojure's distribution under
+  ;; vendor/cohost/, and the front's compile linked eve's whole stream — a 49 MB front whose start tripped form 9137
+  (if-let [t (:table ctx)]
+    (memo ctx [:core-serves ns]
+          (fn [] (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))
+    false))
 
 (defn eve-stream-has-ns?
   "eve_stream_has_ns: is the compile in hand served by THE SERVED STREAM (VS_EVE_STREAM_USE names its directory) and
