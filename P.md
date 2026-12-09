@@ -1175,3 +1175,19 @@ THE BUILD: bin/vs build --land /dev/shm/p-land10 2c8cde008af --kernel --jobs 2, 
   86 MB free). Its stages are the build's own (harvest, census, link, speed gate, land). Then the scoreboard, once.
 verified=tier 1 GREEN at 2c8cde008af. not-verified=everything a pair shows, until this build answers.
 BUILD 1 RESTARTED — 2026-12-09 4:50 PM ET — tree disp-1207/p-stored 1b7d1a89287 = 2c8cde008af + p-list-page 1b7d1a89287 (fast-forward). The first start (4:40 PM ET, /dev/shm/p-build12.log) was stopped 7 minutes in, still harvesting, to carry one more unit (rule 22: stop and restart carrying it). THE PAGE MEMO in prog-h-ld-sum (list-walk ×1.22 on pair 220fc409, board b9 column B): a slot on the page a slot of its kind was last checked against in full is checked by its page-CID alone; node slots and element slots keep separate memos. tier 1 GREEN at the commit. Build: bin/vs build --land /dev/shm/p-land11 1b7d1a89287 --kernel --jobs 2, log /dev/shm/p-build13.log.
+BUILD 1 — run 2 FAILED, the defect fixed at its producer, run 3 started — 2026-12-09 6:45 PM ET
+  CORRECTION: the restart line above says 4:50 PM ET; run 2 started at 4:48:27 PM ET (/dev/shm/p-build13.log).
+  Run 2 (p-stored 1b7d1a89287): harvest RECORDS-CHECK definitions 19263 · stale 0 · doubled 0 (5:48 PM ET); kernel ports
+  program_runtime KERNEL-ENCODE-PARITY 3235/3235, vars 39/39; KERNEL-CENSUS k1 written 1891 refused 0 (p-encode-i64-narrow:
+  VERIFIED — in build 11 this leg did not build); linked 75524e74ed381426 (6:20 PM ET); then FATAL SPEED-GATE: UNMEASURED,
+  "the new pair cannot compile the probe" (6:26 PM ET). The probe's compile: "X 4 0 1153 quot" — a compile-time gap trip.
+  DEFECT (mine, p-arg-literal 0a991b02247): jit_wasm w5-kvlit-k answered (quot n 2); the builder serves no quot. FIXED:
+  disp-1207/p-arg-literal 36883eac924 halves by bit-shift-right, as nbinds does. Checked: no other library function is newly
+  called by this build's compiler-side changes (added call heads against the base files with comments stripped).
+  KERNEL-PARITY read DIFFERS in run 2 (both 425,544 B, 1,613 bytes apart): the same 60 types in another order. CAUSE:
+  toolchain/kernel-assemble.vs ordered signatures by the port's source order; wabt assembles the printed WAT, whose fields
+  are imports, globals, tags, then funcs, and kernel.vs's tag gap is spliced in after 279 of 1,891 defns. FIXED:
+  disp-1207/p-kasm-order 0ae2fcdfc85 (WAT field order; no port the link assembles changes order — static, run 3 checks it).
+  Run 3: disp-1207/p-stored 251ccd7cb3a = 1b7d1a89287 + p-kasm-order 0ae2fcdfc85 + merge of p-arg-literal 36883eac924; tier 1
+  GREEN. bin/vs build --land /dev/shm/p-land12 251ccd7cb3a --kernel --jobs 2, log /dev/shm/p-build14.log; run 2's harvested
+  records are kept in the tree (only w5-kvlit-k's form changed).
