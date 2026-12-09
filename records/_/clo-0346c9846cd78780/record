@@ -1,8 +1,0 @@
-vs-record 1
-name clo-0346c9846cd78780
-source src/clojure/lang/LispReader$StringReader.vs
-span sha256:55754aa7ad542947ef800d950aae31bcd07a4c10bf2322edcbb4f59d23f6b327 139
-module clo-0346c9846cd78780 clo-0346c9846cd78780.wasm sha256:c39a38362c8ae42dd639370519739462a71e27d64781afe5165730f4ac00f23e 457 kind=1 cid=clo-0346c9846cd78780 capc=0 argc=0 arity=64
-leaf clo-0346c9846cd78780 0 "clojure.lang.LispReader$StringReader/string-reader"
-layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
