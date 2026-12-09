@@ -2,7 +2,7 @@
   "The broker's wire (eve/doc/network-atoms/WIRE.md; production's b80bb555f:old/src/eve/coordinator.cljs and
    worker.cljs, as vs.net.coordinator speaks it) as sans-IO STEPS (eve.net.run): each function answers a step whose
    value is the answer map; eve.net.run/run carries it over a host's platform. Small JSON in and out (eve.net.json),
-   blobs as base64 (eve.net.bytes). 409 is an answer ({:status \"conflict\" …}), 403 an answer ({:status \"denied\"
+   a blob inside it as base64 text, decoded once into an eve.bin binary (eve.net.bytes) and encoded from one. 409 is an answer ({:status \"conflict\" …}), 403 an answer ({:status \"denied\"
    …}); any other non-2xx where an answer is required throws — except create: session establishment retries a
    not-yet-up gateway a bounded number of times before its failure throws (see create). That exception is
    establishment only; it does not widen to the CAS path, whose no-retries stance is eve.net.atom's own.
@@ -148,18 +148,32 @@
 
 (def PRESIGN-BATCH 100)
 
-(defn presign
-  "POST …/presign {keys mode ttl}, PRESIGN-BATCH keys at a time → {sha url} (B-creds, WIRE.md §8); mode read | write |
-   head | delete"
-  ([cfg mode shas] (presign cfg mode shas 300))
+(def PRESIGN-TTL "seconds a presigned URL lives (the broker signs it for ttl; the store refuses it after: 403 \"Request has
+  expired\")" 300)
+
+(defn presign-requests
+  "the POST …/presign requests naming every key — PRESIGN-BATCH keys a request ({keys mode ttl}) — and the chunk each
+   names: [[req keys] …]"
+  ([cfg mode shas] (presign-requests cfg mode shas PRESIGN-TTL))
   ([cfg mode shas ttl]
    (let [url (domain-url cfg "/presign")]
-     (letfn [(batch [left acc]
-               (if (empty? left)
-                 (r/done acc)
-                 (let [ks (vec (take PRESIGN-BATCH left))]
-                   (r/request (post cfg url {"keys" ks "mode" (name mode) "ttl" ttl})
-                              (fn [resp]
-                                (ok! resp "POST" url)
-                                (batch (drop PRESIGN-BATCH left) (merge acc (select-keys (get (body-of resp) "urls") ks))))))))]
-       (batch (vec (distinct shas)) {})))))
+     (mapv (fn [ks] [(post cfg url {"keys" (vec ks) "mode" (name mode) "ttl" ttl}) (vec ks)])
+           (partition-all PRESIGN-BATCH (distinct shas))))))
+
+(defn presign-urls
+  "{sha url} from the answers of presign-requests' requests (in their order); throws on a failed call"
+  [rks resps]
+  (reduce (fn [acc [[req ks] resp]]
+            (ok! resp "POST" (:url req))
+            (merge acc (select-keys (get (body-of resp) "urls") ks)))
+          {} (map vector rks resps)))
+
+(defn presign
+  "POST …/presign {keys mode ttl} → {sha url} (B-creds, WIRE.md §8): PRESIGN-BATCH keys a call, every call sent TOGETHER
+   (one requests step: a round of 1,000 keys is one round trip, not ten in turn); mode read | write | head | delete"
+  ([cfg mode shas] (presign cfg mode shas PRESIGN-TTL))
+  ([cfg mode shas ttl]
+   (let [rks (presign-requests cfg mode shas ttl)]
+     (if (empty? rks)
+       (r/done {})
+       (r/requests (mapv first rks) (fn [resps] (r/done (presign-urls rks resps))))))))

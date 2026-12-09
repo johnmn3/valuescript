@@ -135,15 +135,35 @@
 ;; read through eve.net.bytes): a code point past U+FFFF answers as its UTF-16 surrogate pair, as
 ;; every other host's row answers. The spike's one-liner here answered the code points themselves,
 ;; which diverges from the other rows on astral characters and would split the wire's bytes by host.
+;; U2 (2026-12-09): one eager pass into a transient, a char at a time — the lazy mapcat it was (a seq and a vector a
+;; character) was 9.0 s of a mirror click's 45 s in a CPU profile, under eve.net.json's reader.
 (defn utf16-units
   "The UTF-16 code units of string s, as integers: a code point past U+FFFF as its surrogate pair."
   [s]
-  (vec (mapcat (fn [c] (let [cp (int c)]
-                         (if (> cp 0xFFFF)
-                           (let [v (- cp 0x10000)] [(+ 0xD800 (quot v 1024)) (+ 0xDC00 (mod v 1024))])
-                           [cp])))
-               s)))
+  (loop [cs (seq s) out (transient [])]
+    (if cs
+      (let [cp (int (first cs))]
+        (recur (next cs)
+               (if (> cp 0xFFFF)
+                 (let [v (- cp 0x10000)] (conj! (conj! out (+ 0xD800 (quot v 1024))) (+ 0xDC00 (mod v 1024))))
+                 (conj! out cp))))
+      (persistent! out))))
+
+;; THE TEXT BY INDEX (eve.net.json, U2 2026-12-09): the host's own string indexing, one indexing the three agree on —
+;; the count, the unit at i as an integer, the string of [from, to) — so a reader walks a text without a vector of its
+;; units. Here a UTF-8 byte: the byte view every namespace keeps (`.-length`, `.charCodeAt`, `.slice`; VS's
+;; docs/abi.md §Bytes). JSON's own characters are ASCII, one byte each, and no byte of a multi-byte character is below
+;; 0x80, so the byte walk finds the same delimiters, and a run cut between them is whole characters.
+(defn unit-count "the count of string s's bytes" [s] (.-length s))
+(defn unit-at "the byte at i of string s" [s i] (.charCodeAt s i))
+(defn unit-slice "the string of bytes [from, to) of s" [s from to] (.slice s from to))
 (defn host-char? [v] (char? v))
+(defn byte-array?
+  "x is a host byte array: what the flat writer and reader take as chunk bytes wherever a value itself might be
+   them."
+  [x]
+  (instance? (Class/forName "[B") x))
+
 (defn host-array? [v] false)
 
 (defn new-cache [] (atom {}))
@@ -156,6 +176,12 @@
   (and (== (alength a) (alength b))
        (loop [i 0]
          (if (>= i (alength a)) true (if (not= (aget a i) (aget b i)) false (recur (inc i)))))))
+
+(defn illegal-state
+  "The host's illegal-state exception (an operation the value's state refuses: pop on an empty vector), with
+   message msg."
+  [msg]
+  (ex-info msg {:eve/illegal-state true}))
 
 (defn illegal-argument [msg] (ex-info msg {:eve/illegal-argument true}))
 (defn index-out-of-bounds [msg] (ex-info msg {:eve/index-out-of-bounds true}))
@@ -229,24 +255,18 @@
 ;; lookup a byte here. MEASURED before (U1b-BYTE-STRINGS-INVENTORY.md): every slot nil, so eve.net.bytes ran its
 ;; portable reference over vectors one byte at a time on VS.
 (def ^:private HEX2 (vec (for [b (range 256)] (str (nth "0123456789abcdef" (quot b 16)) (nth "0123456789abcdef" (mod b 16))))))
-(defn- run-bytes [b] (vs.core/rt-bin-str (binary b)))   ; a byte piece's bytes (array or vector), as the kernel rows read them
+(defn- run-bytes [b] (vs.core/rt-bin-str (binary b)))   ; the byte array's bytes, as the kernel rows read them
 (defn bytes->b64 [b] (vs.core/rt-b64-encode (run-bytes b)))
 (defn b64->bytes [s]
-  ;; the bytes as eve.net.bytes holds them: a vector of 0-255, the portable reference's answer (from-b64-portable).
-  ;; MEASURED before (2026-12-04): this slot answered a byte ARRAY, and eve.net.atom's canonical-form check
-  ;; (not= img (trunk-bytes v)) compares the fetched image with a vector, so every image a VS reader fetched was refused
-  (let [bs (vs.core/rt-b64-decode s) n (.-length bs)]
-    (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (.charCodeAt bs i))) (persistent! acc)))))
+  (let [bs (vs.core/rt-b64-decode s) n (.-length bs) out (byte-array n)]
+    (loop [i 0] (when (< i n) (aset out i (unchecked-byte (.charCodeAt bs i))) (recur (inc i))))
+    out))
 (defn bytes->hex [b]
-  ;; any byte piece `binary` takes (a byte array, a vector of byte values), as bytes->b64 reads it
-  (let [bs (run-bytes b) n (.-length bs)]
+  (let [n (alength b)]
     (loop [i 0 acc (transient [])]
-      (if (< i n) (recur (inc i) (conj! acc (nth HEX2 (.charCodeAt bs i)))) (apply str (persistent! acc))))))
+      (if (< i n) (recur (inc i) (conj! acc (nth HEX2 (bit-and (aget b i) 0xFF)))) (apply str (persistent! acc))))))
 (defn hex->bytes [h]
-  ;; a vector of 0-255, as unhex-portable answers
   (let [v (fn [c] (cond (and (>= c 48) (<= c 57)) (- c 48) (and (>= c 97) (<= c 102)) (- c 87) (and (>= c 65) (<= c 70)) (- c 55) :else 0))
-        n (quot (.-length h) 2)]
-    (loop [i 0 acc (transient [])]
-      (if (< i n)
-        (recur (inc i) (conj! acc (+ (* 16 (v (.charCodeAt h (* 2 i)))) (v (.charCodeAt h (inc (* 2 i)))))))
-        (persistent! acc)))))
+        n (quot (.-length h) 2) out (byte-array n)]
+    (loop [i 0] (when (< i n) (aset out i (unchecked-byte (+ (* 16 (v (.charCodeAt h (* 2 i)))) (v (.charCodeAt h (inc (* 2 i))))))) (recur (inc i))))
+    out))

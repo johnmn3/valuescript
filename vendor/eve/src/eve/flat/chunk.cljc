@@ -14,15 +14,16 @@
    host-independent contract of FORMAT-V1 §2–5 — one value packs to the
    same bytes on the JVM and on Node (X1.2)."
   (:refer-clojure :exclude [bytes])
-  (:require #?(:clje [eve.host :refer [long double shorts ints longs floats doubles objects booleans]])
+  (:require [eve.host]
+            #?(:clje [eve.host :refer [long double shorts ints longs floats doubles objects booleans]])
             [eve.codec :as codec]
             [eve.encoding :as enc]
-            #?(:clj [eve.crypto :as crypto]
-               :cljs [eve.crypto :as crypto]
-               :lg [eve.crypto :as crypto]
-               :lpy [eve.crypto :as crypto]
-               :cljr [eve.crypto :as crypto]
-               :clje [eve.crypto :as crypto])
+            #?@(:clj [[eve.crypto :as crypto] [eve.crypto-io :as io]]
+                :cljs [[eve.crypto :as crypto] [eve.crypto-io :as io]]
+                :lg [[eve.crypto :as crypto] [eve.crypto-io :as io]]
+                :lpy [[eve.crypto :as crypto] [eve.crypto-io :as io]]
+                :cljr [[eve.crypto :as crypto] [eve.crypto-io :as io]]
+                :clje [[eve.crypto :as crypto] [eve.crypto-io :as io]])
             #?(:clje [eve.host :refer [long alength]])
             [eve.deftype-proto.data :as d]
             #?@(:clje [[eve.types :as etypes]
@@ -69,46 +70,17 @@
 
 #?(:clj (set! *warn-on-reflection* true))
 
-#?(;; jank and glojure read the :clj arm but have no Class/forName (jank: the
-   ;; symbol does not resolve; glojure: EvalASTMaybeHostForm), so the def lives
-   ;; on the JVM-class hosts only; host-bytes? answers through their own arms.
-   :jank nil
-   :glj nil
-   :clj (def ^:private byte-array-class
-          ;; the JVM's [B, looked up once (Class/forName per call was a name lookup per value written or read)
-          (Class/forName "[B")))
-
 ;; clojerl resolves a ^bytes tag as a form in this namespace, and this
 ;; namespace defines its own bytes (the eve.flat API's, below), so on clje
 ;; the tag names that var rather than eve.host's.
 #?(:clje (declare bytes))
 
 (defn- host-bytes?
-  "x is a host byte array (the JVM's [B): the test the flat writer and
-   reader use wherever a value itself might be chunk bytes. Jank has
-   no Class/forName: its byte arrays are the completion's arrays whose
-   eve.encoding subtype is 2 (the byte kinds), discriminated through
-   the portable encoding surface."
+  "x is a host byte array: the test the flat writer and reader use wherever a value itself might be chunk bytes
+   (eve.encoding/byte-array?, the host's answer: the JVM's [B, a Uint8Array, a CLR byte array, a byte array of
+   eve.host on clojerl, the subtype-2 arrays of jank and glojure)."
   [x]
-  #?(:jank (boolean (and (enc/host-array? x)
-                         (let [sb (enc/array-subtype+bytes x)]
-                           (and sb (= 2 (nth sb 0))))))
-     ;; glojure's byte arrays are Go []int8, which its [B class does
-     ;; not name (measured: unpack of chunk bytes answered the bytes
-     ;; themselves) — the encoding subtype discriminates them, as
-     ;; on jank above.
-     :glj (boolean (and (enc/host-array? x)
-                        (let [sb (enc/array-subtype+bytes x)]
-                          (and sb (= 2 (nth sb 0))))))
-     :clj (instance? byte-array-class x)
-     :cljs (instance? js/Uint8Array x)
-     ;; ClojureCLR's byte-array is System.Byte[] (subtype 1); SByte is 2.
-     :cljr (boolean (and (some? x) (.IsArray (class x))
-                         (let [et (str (.GetElementType (class x)))]
-                           (or (= et "System.Byte") (= et "System.SByte")))))
-     :clje (or (instance? eve.host.ByteArray x)
-               (instance? eve.host.ConstByteArray x))
-     :default false))
+  (enc/byte-array? x))
 
 (defn- flat-bytes-of-plain
   "A plain value's flat (eve.codec) bytes — the digest's input for a
@@ -410,7 +382,7 @@
 #?(:jank nil
    :glj nil
    :clj (def ^:private object-array-class
-          ;; the JVM's Object[], looked up once (as byte-array-class; not on jank or glojure, as there)
+          ;; the JVM's Object[], looked up once (not on jank or glojure)
           (Class/forName "[Ljava.lang.Object;")))
 
 (defn- host-object-array?
@@ -481,6 +453,10 @@
 (defn to-rep
   "A plain value (or a flat handle) as a rep tree."
   [v]
+  ;; an atom (FORMAT-DECISIONS §13) is a reference into its domain: it does not cross an IO edge
+  (when (d/atom-ref? v)
+    (throw (ex-info "flat chunk: an eve atom is a reference into its domain; it does not cross an IO edge"
+                    {:type ::atom-ref})))
   (let [nom (convert-nominal-rep v)
         rep (cond
               (flat-handle? v) (-rep v)
@@ -527,8 +503,8 @@
   [xs]
   (mapv second (sort-by first d/compare-bytes
                         (#?(:jolt mapv :default map)
-                         (fn [x] [(try (key-bytes x)
-                                       (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _
+                         (fn [x] [(eve.host/try-any (key-bytes x)
+                                       (catch _
                                          (utf8-bytes (pr-str x)))) x]) xs))))
 
 (defn- shaped-keys
@@ -1315,12 +1291,15 @@
    :clje (defn- plain-integer? [x] (enc/fixed-integer? x))
    :lpy (defn- plain-integer? [x] (and (integer? x) (not (or (true? x) (false? x)))))
    :cljs (defn- plain-integer?
-           "An integer on this host: a js/BigInt, or an integral JS number
-   (Eve's CLJS number model writes those as integers, as its scalar
-   codec does). NaN and the infinities are not integers."
+           "An integer on this host: a js/BigInt, or a JS number that is a
+   safe integer (|x| <= 2^53-1) — what Eve's CLJS number model writes as
+   an integer, as its scalar codec does (FORMAT-DECISIONS §4: an integer
+   past ±2^53 goes out as float64). A wider integral double (1e300) is a
+   double: as an i64 cell it would wrap (1e300 to 0). NaN and the
+   infinities are not integers."
            [x]
            (or (bigint? x)
-               (and (number? x) (== x (js/Math.floor x)) (js/isFinite x)))))
+               (and (number? x) (js/Number.isSafeInteger x)))))
 #?(:cljs (defn- val=
            "Column-value equality: integers compare in BigInt space, so a
    js/BigInt and an integral number of the same value are one value."
@@ -1588,7 +1567,7 @@
     (map? rep)
     (if-let [ks (shaped-keys rep)]
       (write-map-node! w cx (get (:shapes cx) [nil ks]) rep)
-      (let [es (mapv (fn [[k v]] [(try (key-bytes k) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil)) k v]) rep)
+      (let [es (mapv (fn [[k v]] [(eve.host/try-any (key-bytes k) (catch _ nil)) k v]) rep)
             es (sort (fn [a b] (if (and (first a) (first b))
                                  (d/compare-bytes (first a) (first b))
                                  (compare (pr-str (second a)) (pr-str (second b))))) es)
@@ -1750,11 +1729,11 @@
                     (let [out (fio/chunk-bytes (fio/buf-chunk w padded))
                           ctx (header-ctx out false)
                           hqv (int (or hq
-                                       (try (node-hasheq* ctx root)
-                                            (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil))
+                                       (eve.host/try-any (node-hasheq* ctx root)
+                                            (catch _ nil))
                                        -2147483648))
-                          dg (try (handle-digest ctx root)
-                                  (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil))]
+                          dg (eve.host/try-any (handle-digest ctx root)
+                                  (catch _ nil))]
                       (fio/buf-patch-u32 w 32 hqv)
                       (when dg
                         (fio/buf-seek w 36)
@@ -2397,8 +2376,8 @@
     (flat-handle? b) (if (sister-value? b) (= b a) (node-equiv (handle-ctx b) (handle-off b) a))
     (and (not (coll? a)) (not (coll? b))
          (not (host-bytes? a)) (not (host-bytes? b)))
-    (let [ba (try (flat-bytes-of-plain a) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil))
-          bb (try (flat-bytes-of-plain b) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil))]
+    (let [ba (eve.host/try-any (flat-bytes-of-plain a) (catch _ nil))
+          bb (eve.host/try-any (flat-bytes-of-plain b) (catch _ nil))]
       (if (and ba bb) (enc/bytes= ba bb) (= a b)))
     (host-bytes? a)
     (and (host-bytes? b) (enc/bytes= a b))
@@ -2515,12 +2494,12 @@
   (or (when (and (== off (.-root ctx)) (some? (.-rdigest ctx)))
         ;; the root recipe (R12): the digest latched at pack time
         (.-rdigest ctx))
-      (try (let [out (fio/buf 4)]
+      (eve.host/try-any (let [out (fio/buf 4)]
              (flat-emit! ctx off out)
              ;; cljs: hash the writer's prefix in place (no copy, no byte-vec)
              (sha-vec #?(:cljs (.subarray (fio/buf-raw out) 0 (fio/buf-pos out))
                          :default (buf-bytes-out out))))
-           (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil))))
+           (catch _ nil))))
 
 ;; --- read-value --------------------------------------------------------
 
@@ -2532,25 +2511,28 @@
 
 (defn- sha-vec
   "SHA-256 of bs as a vector of unsigned byte ints — eve.digest's own
-   pipeline (eve.crypto takes and returns byte vectors)."
+   pipeline (eve.crypto takes and returns eve.bin binaries, or reads a host
+   byte array in place: eve.crypto-io)."
   [bs]
-  (mapv (fn [b] (bit-and b 0xFF))
-        ;; eve.crypto's input per host: the JVM's and bb's (adapters/crypto/java)
-        ;; take a byte array as it is; every other host's takes the bytes as a
-        ;; vector of 0..255, read here through fio
-        (crypto/sha256 #?(:jank (byte-vec bs) :glj (byte-vec bs) :lg (byte-vec bs)
-                          :bb bs :clj bs
-                          ;; host bytes (array('b') / bytearray) go straight
-                          ;; to hashlib; byte-vec + python/list of every byte
-                          ;; was a second multi-ms walk on every pack
-                          :lpy bs
-                          :cljs (if (or (vector? bs) (instance? js/Uint8Array bs)) bs (byte-vec bs))
-                          :default (byte-vec bs)))))
+  (io/ints
+   ;; eve.crypto's input per host: a host byte array as it is (the JVM's and
+   ;; bb's byte[]; basilisp's array('b') / bytearray straight to hashlib —
+   ;; byte-vec + python/list of every byte was a second multi-ms walk on every
+   ;; pack; JavaScript's Uint8Array); else the bytes read through fio, made one
+   ;; binary
+   (crypto/sha256 #?(:jank (io/of-ints (byte-vec bs)) :glj (io/of-ints (byte-vec bs)) :lg (io/of-ints (byte-vec bs))
+                     :bb bs :clj bs
+                     :lpy bs
+                     :cljs (cond (instance? js/Uint8Array bs) bs
+                                 (vector? bs) (io/of-ints bs)
+                                 :else (io/of-ints (byte-vec bs)))
+                     :default (io/of-ints (byte-vec bs))))
+   "eve.flat.chunk"))
 
 (defn eve-digest
   "Eve's content digest of a plain value, or nil when it has none."
   [v]
-  (try (sha-vec (flat-bytes-of-plain v)) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil)))
+  (eve.host/try-any (sha-vec (flat-bytes-of-plain v)) (catch _ nil)))
 
 (defn- emit-i32le [out v]
   (fio/buf-u8 out (bit-and v 0xFF)) (fio/buf-u8 out (bit-and (bit-shift-right v 8) 0xFF))
@@ -2716,6 +2698,7 @@
 ;; --- handle plumbing ----------------------------------------------------
 
 (defprotocol IHandlePos (-hctx [h]) (-hoff [h]))
+(defprotocol IRowHandle (-row-index [h]))
 (defn handle-ctx [h] (-hctx h))
 (defn handle-off [h] (-hoff h))
 (defn root-handle?
@@ -2723,6 +2706,13 @@
    nested inside a larger value's chunk."
   [h]
   (cond
+    ;; a batch row (FlatRow, every host's) is one row of the batch at its
+    ;; offset, never the root: its position is the BATCH's, which is the root
+    ;; when the batch is (a packed vector of maps). Read as the root, the store's
+    ;; embed wrote the whole batch where the row was stored (MEASURED 2026-12-01
+    ;; on main 6f52953, JVM: an element of (seq (get @a :maps)) swap!'d into
+    ;; another atom read back as the whole vector of maps).
+    (satisfies? IRowHandle h) false
     (satisfies? IHandlePos h) (== (-hoff h) (.-root ^Ctx (-hctx h)))
     ;; a sister reads through its field source: a record node is the root
     ;; only at its chunk's root; a batch row never is
@@ -2738,7 +2728,6 @@
 
 (defprotocol IRecordInfo (-tkey [h]) (-fp [h]))
 
-(defprotocol IRowHandle (-row-index [h]))
 
 (defprotocol IGenericRecord)
 
@@ -2846,10 +2835,10 @@
     :else (let [bs (flat-bytes-of-plain x)] (fio/buf-bytes out bs 0 (byte-len bs)))))
 
 (defn- row-digest-of [h]
-  (try (let [out (fio/buf 4)]
+  (eve.host/try-any (let [out (fio/buf 4)]
          (emit-flat-any! out h)
          (sha-vec (buf-bytes-out out)))
-       (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :cljr Exception :clje _ :default Throwable) _ nil)))
+       (catch _ nil)))
 
 (defn- vec-rep-of [ctx off]
   (mapv (fn [i] (rep-of (elem-at ctx off i))) (range (elem-count ctx off))))
@@ -3948,10 +3937,18 @@
   "reduce over a node seq by first/next walking: the host's own
    reduce may not dispatch over the seq types the node walks
    answer (glojure's coll-reduce has no ChunkedCons dispatch,
-   measured in the flat smoke's handle row)."
+   measured in the flat smoke's handle row). `reduced` stops the
+   walk and is unwrapped, as clojure.core/reduce does: it was not
+   checked, so a flat collection's reduce on bb, Basilisp, Glojure,
+   let-go and jank ran to the end and answered the Reduced box
+   (MEASURED 2026-12-01 on Basilisp, main's code: Reduced(value=4)
+   for (reduce (fn [_ x] (reduced x)) nil v) over [0 1 2 3 4])."
   ([f s] (if-let [s (seq s)] (pg-reduce f (first s) (next s)) (f)))
   ([f init s] (loop [s (seq s) acc init]
-                (if (nil? s) acc (recur (next s) (f acc (first s)))))))
+                (if (nil? s)
+                  acc
+                  (let [acc (f acc (first s))]
+                    (if (reduced? acc) (deref acc) (recur (next s) acc)))))))
 
 
 
@@ -4894,7 +4891,12 @@
                        (if (identical? ::absent v)
                          (throw (python/KeyError k))
                          v)))
-  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  ;; a Python Mapping iterates its KEYS (basilisp's own PersistentMap does:
+  ;; iter(self._inner)); the Mapping mixin's items()/values() index self with
+  ;; what __iter__ yields. It yielded entries, so items() raised KeyError(entry)
+  ;; (the plain packer's to_ir: a nested flat map stored into an atom, MEASURED
+  ;; 2026-12-01 on Basilisp, main's code). seq still answers the entries.
+  (__iter__ [_] (python/iter (map first (entries-of-node ctx off))))
   (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
   (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
   (__str__ [_] (pr-str (-rep _))))
@@ -4950,7 +4952,12 @@
                        (if (identical? ::absent v)
                          (throw (python/KeyError k))
                          v)))
-  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  ;; a Python Mapping iterates its KEYS (basilisp's own PersistentMap does:
+  ;; iter(self._inner)); the Mapping mixin's items()/values() index self with
+  ;; what __iter__ yields. It yielded entries, so items() raised KeyError(entry)
+  ;; (the plain packer's to_ir: a nested flat map stored into an atom, MEASURED
+  ;; 2026-12-01 on Basilisp, main's code). seq still answers the entries.
+  (__iter__ [_] (python/iter (map first (entries-of-node ctx off))))
   (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
   (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
   (__str__ [_] (pr-str (-rep _))))
@@ -5006,7 +5013,12 @@
                        (if (identical? ::absent v)
                          (throw (python/KeyError k))
                          v)))
-  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  ;; a Python Mapping iterates its KEYS (basilisp's own PersistentMap does:
+  ;; iter(self._inner)); the Mapping mixin's items()/values() index self with
+  ;; what __iter__ yields. It yielded entries, so items() raised KeyError(entry)
+  ;; (the plain packer's to_ir: a nested flat map stored into an atom, MEASURED
+  ;; 2026-12-01 on Basilisp, main's code). seq still answers the entries.
+  (__iter__ [_] (python/iter (map first (entries-of-node ctx off))))
   (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
   (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
   (__str__ [_] (pr-str (-rep _))))
@@ -5059,7 +5071,7 @@
                        (if (identical? ::absent v)
                          (throw (python/KeyError k))
                          v)))
-  (__iter__ [_] (python/iter (pg-entries-seq (row-entries ctx off row))))
+  (__iter__ [_] (python/iter (map first (row-entries ctx off row))))
   (__eq__ [_ other] (entries-equiv (row-entries ctx off row) other))
   (__hash__ [_] (entries-hasheq-of (row-entries ctx off row)))
   (__str__ [_] (pr-str (-rep _))))
@@ -5168,7 +5180,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatColVec [ctx off mm _h _d]
   IFlatHandle
@@ -5225,7 +5237,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatList [ctx off mm _h _d]
   IFlatHandle
@@ -5271,7 +5283,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatList ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatBatch [ctx off mm _h _d]
   IFlatHandle
@@ -5328,7 +5340,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype ^:eve/map FlatMap [ctx off mm _h _d]
   IFlatHandle
@@ -5380,7 +5392,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatMap ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype ^:eve/map FlatRecord [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -5440,7 +5452,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype ^:eve/map FlatTagged [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -5496,7 +5508,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype ^:eve/map FlatRow [ctx off row mm _h _d]
   IFlatHandle
@@ -5550,7 +5562,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRow ctx off row m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatSet [ctx off mm _h _d]
   IFlatHandle
@@ -5594,7 +5606,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatSet ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (defmethod print-method FlatVec [x w] (ecore/-pr-writer x w nil))
 (defmethod print-method FlatColVec [x w] (ecore/-pr-writer x w nil))
@@ -5673,7 +5685,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatColVec [ctx off mm _h _d]
   IFlatHandle
@@ -5730,7 +5742,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatList [ctx off mm _h _d]
   IFlatHandle
@@ -5776,7 +5788,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatList ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatBatch [ctx off mm _h _d]
   IFlatHandle
@@ -5833,7 +5845,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatMap [ctx off mm _h _d]
   IFlatHandle
@@ -5885,7 +5897,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatMap ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatRecord [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -5945,7 +5957,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatTagged [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -6001,7 +6013,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatRow [ctx off row mm _h _d]
   IFlatHandle
@@ -6055,7 +6067,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRow ctx off row m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatSet [ctx off mm _h _d]
   IFlatHandle
@@ -6099,7 +6111,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatSet ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (defmethod print-method FlatVec [x w] (ecore/-pr-writer x w nil))
 (defmethod print-method FlatColVec [x w] (ecore/-pr-writer x w nil))
@@ -6170,7 +6182,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatColVec [ctx off mm _h _d]
   IFlatHandle
@@ -6227,7 +6239,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatList [ctx off mm _h _d]
   IFlatHandle
@@ -6273,7 +6285,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatList ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatBatch [ctx off mm _h _d]
   IFlatHandle
@@ -6330,7 +6342,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatMap [ctx off mm _h _d]
   IFlatHandle
@@ -6382,7 +6394,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatMap ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatRecord [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -6442,7 +6454,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatTagged [ctx off mm _h _d tkey fp]
   IFlatHandle
@@ -6498,7 +6510,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatRow [ctx off row mm _h _d]
   IFlatHandle
@@ -6552,7 +6564,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatRow ctx off row m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (deftype FlatSet [ctx off mm _h _d]
   IFlatHandle
@@ -6596,7 +6608,7 @@
   ecore/IWithMeta
   (-with-meta [_ m] (->FlatSet ctx off m _h _d))
   ecore/IPrintWithWriter
-  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (ecore/-write w (pr-str (-rep this)))))
 
 (defmethod print-method FlatVec [x w] (ecore/-pr-writer x w nil))
 (defmethod print-method FlatColVec [x w] (ecore/-pr-writer x w nil))
@@ -6667,7 +6679,7 @@
   IWithMeta
   (-with-meta [_ m] (->FlatVec ctx off m _h _d))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatColVec [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6707,7 +6719,7 @@
   IWithMeta
   (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatList [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6741,7 +6753,7 @@
   IWithMeta
   (-with-meta [_ m] (->FlatList ctx off m _h _d))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatMap [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6781,7 +6793,7 @@
   (-invoke [this k] (-lookup this k))
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatSet [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6820,7 +6832,7 @@
   IWithMeta
   (-with-meta [_ m] (->FlatSet ctx off m _h _d))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatBatch [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6860,7 +6872,7 @@
   IWithMeta
   (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatRow [ctx off row mm ^:mutable _h ^:mutable _d]
   IFlatHandle
@@ -6902,7 +6914,7 @@
   (-invoke [this k] (-lookup this k))
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatTagged [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
   ;; the generic record's marker, as the JVM's and bb's FlatTagged carry
@@ -6949,7 +6961,7 @@
   (-invoke [this k] (-lookup this k))
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this)))))
 )
 #?(:cljs (deftype FlatRecord [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
   IRecordInfo
@@ -6997,7 +7009,7 @@
   (-invoke [this k] (-lookup this k))
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _))))))
+  (-pr-writer [this w _] (-write w (pr-str (-rep this))))))
 
 ;; --- collection-op completions (flat-all-hosts lane, Nov 16 2026):
 ;; cljs.core's conj / pop / empty / reduce dispatch DIRECTLY to
@@ -7135,12 +7147,12 @@
   "Run an append thunk; nil when it overflowed the u16 target, in which
    case the caller re-packs instead."
   [thunk]
-  (try (thunk)
+  (eve.host/try-any (thunk)
        ;; :cljs :default, as in eve.dataset.batch: cljs.core/ExceptionInfo
        ;; names nothing an SCI host evaluating this file can resolve,
        ;; and the body already discriminates on the ex-data type and
        ;; rethrows everything else.
-       (catch #?(:jank Throwable :clj clojure.lang.ExceptionInfo :cljs :default :lpy basilisp.lang.exception/ExceptionInfo :cljr clojure.lang.ExceptionInfo :clje _) e
+       (catch e
          (if (= ::append-overflow (:type (ex-data e)))
            nil
            (throw e)))))
@@ -7199,10 +7211,10 @@
                           ;; new keys node: a VEC over old key offsets + the
                           ;; new one, in canonical order of key bytes
                           pairs (sort-by first d/compare-bytes
-                                         (conj (mapv (fn [i e] [(try (key-bytes e) (catch #?(:cljs :default :cljd dynamic :cljr Exception :lpy python/BaseException :clje _ :glj go/any :jank jank.runtime.object_ref :default Throwable) _ (utf8-bytes (pr-str e))))
+                                         (conj (mapv (fn [i e] [(eve.host/try-any (key-bytes e) (catch _ (utf8-bytes (pr-str e))))
                                                                 (nth (child-offsets-of ctx ko) i)])
                                                      (range n) old-elems)
-                                               [(try (key-bytes v) (catch #?(:cljs :default :cljd dynamic :cljr Exception :lpy python/BaseException :clje _ :glj go/any :jank jank.runtime.object_ref :default Throwable) _ (utf8-bytes (pr-str v)))) eo]))
+                                               [(eve.host/try-any (key-bytes v) (catch _ (utf8-bytes (pr-str v)))) eo]))
                           keys-off (append-vec-node w (mapv second pairs))
                           s (fio/buf-pos w)]
                       (fio/buf-u8 w 0x24) (fio/buf-varint w (inc n)) (fio/buf-off w keys-off)
@@ -7214,10 +7226,7 @@
   (let [ctx (handle-ctx h) off (handle-off h) t (tag-at ctx off) vr (to-rep v)
         n (elem-count ctx off)]
     (cond
-      (or (< i 0) (> i n)) (throw #?(:cljs (js/Error. (str i))
-                    :cljr (IndexOutOfRangeException. (str i))
-                    :clje (ex-info (str i) {})
-                    :default (IndexOutOfBoundsException. (str i))))
+      (or (< i 0) (> i n)) (throw (enc/index-out-of-bounds (str i)))
       (== i n) (cons-flat h v)
       (== t 0x22)
       (or (when (appendable? ctx vr)
@@ -7235,11 +7244,7 @@
       (== t 0x22)
       (let [offs (child-offsets-of ctx off)]
         (if (empty? offs)
-          (throw #?(:jank (ex-info "Can't pop empty vector" {})
-                    :cljs (js/Error. "Can't pop empty vector")
-                    :cljr (InvalidOperationException. "Can't pop empty vector")
-                    :clje (ex-info "Can't pop empty vector" {})
-                    :default (IllegalStateException. "Can't pop empty vector")))
+          (throw (enc/illegal-state "Can't pop empty vector"))
           (or (append-attempt
                (fn [] (let [w (grown-buf ctx)
                             root (append-vec-node w (pop offs))]
@@ -7248,11 +7253,7 @@
       (== t 0x25)
       (let [offs (child-offsets-of ctx off)]
         (if (empty? offs)
-          (throw #?(:jank (ex-info "Can't pop empty list" {})
-                    :cljs (js/Error. "Can't pop empty list")
-                    :cljr (InvalidOperationException. "Can't pop empty list")
-                    :clje (ex-info "Can't pop empty list" {})
-                    :default (IllegalStateException. "Can't pop empty list")))
+          (throw (enc/illegal-state "Can't pop empty list"))
           (or (append-attempt
                (fn [] (let [w (grown-buf ctx)
                             root (write-offsets-node! w 0x25 #(fio/buf-varint w (dec (count offs))) (subvec offs 1))]

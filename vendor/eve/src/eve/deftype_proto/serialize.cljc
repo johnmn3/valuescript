@@ -7,6 +7,7 @@
    tags, the registries a type registers its constructors and writers in, the
    slab's default I/O."
   (:require
+   [eve.host]
    [eve.deftype-proto.data :as d]
    [eve.process :as proc]))
 
@@ -65,6 +66,16 @@
 (def ^:const FAST_TAG_SAB_VEC 0x12)
 (def ^:const FAST_TAG_SAB_LIST 0x13)
 
+;; An atom (FORMAT-DECISIONS §13): a reference to the atom's block, a slab
+;; pointer like a map's — [0xEE][0xDB][0x21][block:i32LE] = 7 bytes. The block
+;; is one class-0 (32-byte) block of the domain: +0 u8 0x21 (its kind), +4 i32
+;; the root pointer (the CAS word; NIL -1 an atom holding nil), +8 u32 the
+;; FNV-1a hash of its name (0 anonymous), +12 reserved (written 0). Read, it
+;; answers the atom's handle (eve.atom registers the constructor), never its
+;; value; a store refuses another domain's (no pointer leaks between domains).
+(def ^:const FAST_TAG_ATOM 0x21)
+(def ^:const ATOM_BLOCK_TYPE_ID 0x21)
+
 ;; Record tag — stores a CLJS record as a SabMap with :eve/record-tag metadata.
 ;; Format: [0xEE][0xDB][0x1A][sab-map-offset:i32] = 7 bytes
 (def ^:const FAST_TAG_RECORD 0x1A)
@@ -84,7 +95,10 @@
 ;; reader holds it, never a copy — and an eve binary writes as the 0x28 scalar. eve.bin owns the type and loads ABOVE the
 ;; codec and the flat reader (eve.deftype's macros load them), so they reach it here; eve.bin fills the slot at its load.
 ;; {:bin? (fn [x]) :view-bytes (fn [host-bytes off n] → a binary viewing them) :scalar-bytes (fn [b] → [EE DB 28 …])
-;;  :run (fn [b] → [host-bytes off] of its run)}
+;;  :run (fn [b] → [host-bytes off] of its run) :ubyte (fn [b i] → byte i, 0..255) :slice (fn [b from to] → a view)
+;;  :->bytes (fn [b] → a fresh host byte array of its bytes) :length (fn [b] → its byte length, from its field: count
+;;  is no size on every host)} — the last four for eve.net.bytes, which loads below eve.bin
+;;  too (eve.crypto's portable Ed25519 reads it, and eve.flat.chunk reads eve.crypto).
 (defonce ^:private bin-impl (atom nil))
 
 (defn register-bin! [m] (reset! bin-impl m))
@@ -105,6 +119,18 @@
 (defn bin-scalar-bytes "Binary b's eve bytes [EE DB 28][len varint][run]." [b] ((:scalar-bytes @bin-impl) b))
 
 (defn bin-run "[host-bytes off] of binary b's run." [b] ((:run @bin-impl) b))
+
+(defn bin-length "The byte length of binary b, from its field (ValueScript's count does not size a Bin)." [b]
+  ((:length @bin-impl) b))
+
+(defn bin-ops
+  "The slot's functions (the map above) — what a reader below eve.bin calls in a loop, fetched once; a thrown ex-info
+   {:type :eve/no-bin} before eve.bin loads."
+  []
+  (let [m @bin-impl]
+    (when (nil? m)
+      (throw (ex-info "eve: binaries are eve.bin's values: require eve.bin" {:type :eve/no-bin})))
+    m))
 
 ;; EveArray tag — SAB pointer to a live eve-array (zero-copy wrapper).
 ;; Format: [0xEE][0xDB][0x1C][block-offset:i32] = 7 bytes.
@@ -400,7 +426,7 @@
    (swap! deftype-layouts assoc-in [(int type-id) (int name-hash)] fields)
    ;; clojerl's analyzer cannot resolve clojure.core/long (its one
    ;; use in this file); Erlang integers need no coercion anyway.
-   (swap! deftype-sizes assoc-in [(int type-id) (int name-hash)] #?(:clje total-size :default (long total-size)))))
+   (swap! deftype-sizes assoc-in [(int type-id) (int name-hash)] (eve.host/long total-size))))
 
 (defn deftype-layout
   "The pointing fields of the eve-deftype block at header-off of sio (its
@@ -562,7 +588,8 @@
          :hash-set  FAST_TAG_SAB_SET
          :eve-vec   FAST_TAG_SAB_VEC
          :eve-list  FAST_TAG_SAB_LIST
-         :eve/array FAST_TAG_EVE_ARRAY}))
+         :eve/array FAST_TAG_EVE_ARRAY
+         :eve/atom  FAST_TAG_ATOM}))
 
 (defn register-sab-fast-tag!
   "Register a -sab-tag keyword → pointer tag byte mapping."
