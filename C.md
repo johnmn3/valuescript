@@ -316,3 +316,19 @@ Plan: merge both onto the new main (taking P's branch head as it stands then) �
 blind, the one landing build re-mints the stale set → `release cut` as the next delta → push → John's
 `vs upgrade` fetches the delta only. Packs only if a front source changed (record sources are out of the pack
 key since dc819cecf6e). Then John's three delta limits.
+
+## 2026-12-09 3:20 PM ET — landing done, release 0.9.5.65 cut, Linux pack running
+
+- Landing over 2566f5e160d: pair 8bb8317a73e4a3e6, speed ratio 0.80, records stale 0, callees clean. Commit 0053d16a4f0.
+- Release 0.9.5.65 (f222e426fdb): 60 deltas on base 0.9.5, pair through 65. Fixed on the way (all on c-land-f):
+  78bb53a4fdd/91cd19a2280 re-mints that repeat old bytes are not "behind"; c8de984868a a delta verified before on this
+  machine is not re-verified; 5fd5a62756e cut-chain (incremental image — cut --each ran out of slab after 4 libraries)
+  and minter-only record changes are no change (19,165 of 19,247 records); release-store leaves :pair out of its blobs
+  (every user's pull would have failed).
+- So a front change ships as a delta: a0a41771132 (vs upgrade hydrates on the installed front; the pack carries its
+  own front for fresh clones). 8ee021f5bde test/ and scripts/ out of the pack key.
+- MEASURED: hydrate 0.9.5.5 -> 0.9.5.65 verified 60 new deltas in 792 s here (release tool on wasmtime: its native
+  object comes with the pack). Next fix: verify cost (vs.core 171 s, vs.reader 135 s — reverse closure).
+- My errors: unescaped quote in a docstring (one lost re-pin); a vs.c edit during the release job retired the local
+  engine mid-run (~5 min).
+- Disk: 2.1 GB free at pack start; moved (not deleted) c-land14, the old layout and xmac/dest8 to /dev/shm/c-moved.
