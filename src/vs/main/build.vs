@@ -943,10 +943,17 @@
 (defn vs-tool-src
   "vs_tool over the program at `src` (a toolchain program, or another the toolchain compiles as one: the kernel's
    wat-port.vs), compiled once into <cache>/vs-tools/<name>-<key>.wasm; its path, or nil (vs-tool)."
-  [ctx name src]
-  (if-not (c/file? ctx src)
-    (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
-    (let [cache (str (cache-home ctx) "/vs-tools")
+  [ctx0 name src]
+  (if-not (c/file? ctx0 src)
+    (do (errln! ctx0 (str "vs: the tool " src " is absent")) nil)
+    (let [;; A TOOL IS THE LANGUAGE'S PROGRAM: it compiles on the language's core (VS_CORE=vs), whatever core the program
+          ;; it serves runs on. MEASURED before (K6, 2026-12-09 ~4:35 PM ET, VS_CORE unset): the default core's
+          ;; attach-sourcemap was 26 MB against the language core's 4.4 MB, cost a 5-minute native build (4,473 C files)
+          ;; before its first run, and on a five-line program's link tripped `RUN-TRIP form 6109 … Wrong number of args
+          ;; (1) passed to a fn` after `go`, so every `vs run` on the default core failed "the source map was not
+          ;; attached"; the language core's build of the same source attached that link's map (7 functions, 67 mappings)
+          ctx (c/with-env ctx0 "VS_CORE" "vs")
+          cache (str (cache-home ctx) "/vs-tools")
           ;; THE SURFACE THE FRONT COMPILED IT ON joins the key: the default core's refer (compose.vs, read.vs) and
           ;; VS_CORE. MEASURED (2026-12-05 ET, the merged maintenance + cohost tree): an attach-sourcemap built by the
           ;; cohost front (cohost.core referred into every program) was served to the maintenance front's build under
