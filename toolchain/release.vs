@@ -252,8 +252,8 @@
                          (let [[d b] (first vs)]
                            (if (and older (some? b)) d
                                (recur (rest vs) (or older (and (some? b) (= b bs)))))))))
-        reminted? (fn [k] (let [r (str (def-dir k) "/record") bs (get changed r)]
-                            (and (some? bs) (nil? (superseded r bs)))))
+        reminted? (fn [k] (let [r (str (def-dir k) "/record") bs (get mine r)]   ; its bytes: a minter-only re-mint counts
+                            (and (some? bs) (not= bs (get cur r)) (nil? (superseded r bs)))))
         _ (doseq [[k bs] changed]
             (when-let [d (superseded k bs)]
               (when-not (reminted? k)
