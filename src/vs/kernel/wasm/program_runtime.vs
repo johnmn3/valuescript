@@ -27541,10 +27541,41 @@
      ;; 108b46f9caca0f1a, bench/perfc/lever_rows.clj record-field): (:a r) 4,042 ns on native, against 705 ns when the
      ;; record was a map — -c2-get3 reached the struct through five generic `=` of the type byte and the " vs-struct-get"
      ;; hook, which minted the keyword's namespace and name as strings to find the field by name
+     ;; THE FUSED FIELD READ (P, 2026-12-09) — the body only, so no function index moves. MEASURED before (pair
+     ;; 220fc409133a1236, native, perf on test/perf/scoreboard/prim_rows.clj record-field, 2026-12-09): 98.98 ns a read
+     ;; against the JVM's 5.35; of the row's 34 samples rt-rec-kw-get held 21, every one in a call — recp, pkwp, the
+     ;; kernel's struct_shape and shape_index_of (shape_count, ss_field, string_bytes_off, ss_bytes_eq a field), then
+     ;; sst_at asking struct_shape, shape_count and shape_field_type again and pg_struct_get taking the row's pin around
+     ;; k_struct_get (struct_field_addr, shape_field_off, ss_field, struct_shape, shape_field_type, each a crossing
+     ;; into the kernel), about twenty calls for one aligned load. The native engine inlines no call, so each paid in
+     ;; full. Now the same tests and the same reads are made here, in place, over the layouts the kernel defines:
+     ;;   the struct (recp's tests): typekey 0 @+0, the tag 0x1A @+256, the record flag 0x20 of the byte @+257's top
+     ;;   three bits, its shape @+260 (sstruct.vs struct_shape);
+     ;;   the keyword (pkwp's tests): 'kwlf' @+0, its text's length @+16, ":name" @+24;
+     ;;   the shape (sstruct.vs): its field count @+257 (SS_REC_N), field i's record of 16 B @+265 (SS_REC_FIELDS,
+     ;;   SS_FIELD_SIZE) — the name's STRING_LEAF @+0 (its bytes @+24, STRING_BYTES_OFF), the name's length @+4, the
+     ;;   field's type @+8, its offset in eve's layout @+12; shape_index_of's walk, test for test (length, then bytes);
+     ;;   the field: s + 264 (SS_BLK_FIELDS) + off − 8 (SS_HDR), struct_field_addr's sum.
+     ;; The value: a float64 (2) and an int64 (5) field as sst_at reads them (struct_get_f64 / _i64 take no pin); an
+     ;; int32 (1) or boolean (3) field in place while pg_struct_get's pin would be none — no CID-to-region table (the word
+     ;; @148, pm_enter's test) and no working-set policy (the word @164 no block, so policy_now answers 0 and pm_tick
+     ;; returns at once): k_struct_get's load of such a field throws nothing for its try-table to catch, and the pin it
+     ;; takes otherwise is the region's guard, kept. A ref field (4), and any field under a page table or a policy:
+     ;; sst_at, as before.
      (wasm/defn rt_rec_kw_get {:export "prog:vs.core/rt-rec-kw-get"} [s k]
-       (wasm/let [n 0 i 1 x 0]
-         (wasm/when (wasm/zero? (recp s)) (wasm/return 0))
-         (wasm/when (wasm/zero? (pkwp k)) (wasm/return 0))
+       (wasm/let [n 0 i 1 x -1 sh 0 c 0 f 0 kb 0 j 0 t 0 a 0]
+         ;; recp, in place
+         (wasm/when (wasm/<u s 65536) (wasm/return 0))
+         (wasm/when (wasm/>=u s (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ s 264) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/i32-load s) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load8-u s :offset 256) 26) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/bit-and (wasm/i32-load8-u s :offset 257) 224) 32) (wasm/return 0))
+         ;; pkwp, in place
+         (wasm/when (wasm/<u k 65536) (wasm/return 0))
+         (wasm/when (wasm/>=u k (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ k 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load k) 1802988646) (wasm/return 0))
          (wasm/set! n (wasm/i32-load k :offset 16))
          (wasm/when (wasm/<u n 2) (wasm/return 0))
          ;; ":ns/name" names no record field (the record map's keys are the unqualified keywords)
@@ -27554,8 +27585,38 @@
              (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ k (wasm/+ 24 i))) 47) (wasm/return 0))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (wasm/set! x (kernel/shape_index_of (kernel/struct_shape s) (wasm/+ k 25) (wasm/- n 1)))
+         ;; shape_index_of, in place: the name is the text after the ':' — [k+25, k+25+n)
+         (wasm/set! n (wasm/- n 1))
+         (wasm/set! sh (wasm/i32-load s :offset 260))
+         (wasm/set! c (wasm/i32-load sh :offset 257))
+         (wasm/block found
+           (wasm/loop nxt
+             (wasm/br-if found (wasm/>=u j c))
+             (wasm/set! f (wasm/+ sh (wasm/+ 265 (wasm/shl j 4))))
+             (wasm/when (wasm/= (wasm/i32-load f :offset 4) n)
+               (wasm/set! kb (wasm/+ (wasm/i32-load f) 24))
+               (wasm/set! i 0)
+               (wasm/block ne
+                 (wasm/loop b
+                   (wasm/br-if ne (wasm/>=u i n))
+                   (wasm/br-if ne (wasm/not= (wasm/i32-load8-u (wasm/+ kb i)) (wasm/i32-load8-u (wasm/+ k (wasm/+ 25 i)))))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br b)))
+               (wasm/when (wasm/= i n)
+                 (wasm/set! x j)
+                 (wasm/br found)))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br nxt)))
          (wasm/when (wasm/< x 0) (wasm/return 0))
+         ;; the field, read by its type (sst_at's arms)
+         (wasm/set! t (wasm/i32-load f :offset 8))
+         (wasm/set! a (wasm/+ s (wasm/+ 256 (wasm/i32-load f :offset 12))))
+         (wasm/when (wasm/= t 2) (wasm/return (mk_dbl (wasm/f64-load a))))
+         (wasm/when (wasm/= t 5) (wasm/return (mk_lng (wasm/i64-load a))))
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF: pm_enter would take no pin
+           (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF: no policy for pm_tick
+             (wasm/when (wasm/= t 1) (wasm/return (cbox_i32 (wasm/i32-load a))))
+             (wasm/when (wasm/= t 3) (wasm/return (box_bool (wasm/i32-load8-u a))))))
          (sst_at s x)))
      ;; (vs.core/rt-struct-with s i v) — a NEW struct of s's shape, flags, type word and layout with field i v and every
      ;; other field s's (P1: assoc of a record struct's declared field). The header as struct_alloc writes it, the two
@@ -95329,9 +95390,19 @@
      ;; goes to the probe $pm_hm_get3 would pick ($pg_hm_get_kw under its 2,000-byte bound, $pg_hm_get_num with the same
      ;; double); a sorted one, or a longer keyword, to $pm_hm_get3 itself, as before. MEASURED before (pair c467, native,
      ;; perf on the lk3 kw-lookup probe, 2026-12-09): the type predicates asked twice were ~22 % of the row.
+     ;; THE RECORD FIRST (P, 2026-12-09): a keyword over a block of the struct tag 0x1A @+256 is no map ($mapp asks tag
+     ;; 237) and goes to the record's read at once — $rt_rec_kw_get makes every one of $recp's tests itself — instead of
+     ;; through $mapp's two calls. A nil field, or a struct that is no record, answers nil there and the door goes on as
+     ;; before. MEASURED before: the record-field row of THE FUSED FIELD READ's note (rt_rec_kw_get).
      (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door"} [c k nf]
        (wasm/let [rv 0 d :- :f64 0]
          (wasm/when (pkwp k)
+           (wasm/when (wasm/>=u c 65536)
+             (wasm/when (wasm/<u c (wasm/shl (wasm/memory-size) 16))
+               (wasm/when (wasm/<=u (wasm/+ c 258) (wasm/shl (wasm/memory-size) 16))
+                 (wasm/when (wasm/= (wasm/i32-load8-u c :offset 256) 26)
+                   (wasm/set! rv (rt_rec_kw_get c k))
+                   (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))))))
            (wasm/when (mapp c)
              (wasm/when (wasm/< (typed_kind c) 2)
                (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 2))
