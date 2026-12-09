@@ -19484,29 +19484,41 @@
             e (num-min n (num-long hi))
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
-            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the range is not served to its end
-            s (loop [i (num-long lo) acc (num-long init) lf 0 le 0 sv 0]
+            ;; THE SERVED CHECK BEFORE THE SUM (P, 2026-12-09). Every leaf of [lo, e) is asked of prog-h-vd-run in its own
+            ;; loop, one call per run of up to 1,024 leaves: 1 when every one is served, 0 when one is not. The sum's loop
+            ;; below then holds no call, so the scope proof (jit_wasm.vs w5-sc-elide?: numeric rows in the rung, loads over
+            ;; proven longs) elides its iteration scope. Before, the leaf-edge call sat in the element loop's body and every
+            ;; ELEMENT opened and closed a scope: MEASURED (pair 220fc409, board b9 B, 2026-12-09 12:52 PM ET) vec-reduce
+            ;; 20.6 ns an element (JVM 5.42) and vec-seq-walk 17.5 (JVM 16.56), both this loop (C9's prog-h-c9-vsum), for
+            ;; two loads and an add. Asking every leaf before summing answers exactly what the old order did: the sum is
+            ;; pure, and a leaf that is not served made it :vs.fold/rerun wherever it stood.
+            ok (loop [j (num-shr (num-long lo) 5)]
+                 (if (num-lt (num-shl j 5) e)
+                   (let [c (num-long (prog-h-vd-run v j))]
+                     (if (num-equals c 0) 0 (recur (num-add j c))))
+                   1))
+            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the range is not served to its end. A refused
+            ;; range starts at e with hi62, so the loop answers hi62 at once (no loop under an `if` in this init: such a
+            ;; loop left the rung, prog-h-vd-run's note)
+            s (loop [i (if (num-equals ok 0) e (num-long lo)) acc (if (num-equals ok 0) hi62 (num-long init)) lf 0 le 0]
                 (if (num-lt i e)
                   (if (num-lt i le)
                     (let [x (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16))
                           a2 (num-add acc x)]
                       (if (num-lt a2 hi62)
-                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le sv) hi62)
+                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le) hi62)
                         hi62))
-                    ;; a leaf's edge: the served run's end, then the leaf's base by the walk with no checks
-                    (let [sv2 (if (num-lt i sv) sv (num-add (num-band i -32) (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
-                      (if (num-lt i sv2)
-                        (if (num-ge i t0)
-                          (recur i acc (mmap/i32 (num-add r 289)) n sv2)
-                          (let [nd0 (mmap/i32 (num-add r 353))
-                                nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
-                                nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
-                                nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
-                                nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
-                                nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
-                                nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
-                            (recur i acc nd6 (num-add (num-band i -32) 32) sv2)))
-                        hi62)))
+                    ;; a leaf's edge: the leaf's base by the walk with no checks (the check ran above)
+                    (if (num-ge i t0)
+                      (recur i acc (mmap/i32 (num-add r 289)) n)
+                      (let [nd0 (mmap/i32 (num-add r 353))
+                            nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
+                            nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
+                            nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
+                            nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
+                            nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
+                            nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
+                        (recur i acc nd6 (num-add (num-band i -32) 32)))))
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
