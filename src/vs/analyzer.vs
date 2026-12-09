@@ -4974,6 +4974,34 @@
     (if direct?
       body
       (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
+;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ───────────────────────────────────────────────────────────────────────
+;; A program namespace's (reset! a v) asks one kernel row at the site: rt-reset-door (program_runtime $pm_reset_door) runs
+;; core.vs prog--reset!--2's direct arm itself — an atom or volatile with no meta atom: pin, write, gated flush, the mark
+;; of v in the open scope, unpin — and answers v; for every other a it answers a, and the site calls prog--reset!--2 as
+;; it is (a miss pays one row more). A hit saves core's frame, its scope's materialization (the mark's keep made it),
+;; its close and toss, -atom? with its own scope, and v's second keep (reset!'s close into the caller's scope, where the
+;; door's mark now keeps it once). MEASURED before (pair 220fc409133a1236, perf of the scoreboard,
+;; /dev/shm/p-prof/Gsd.data, 2026-12-09): of stored-record's 805 samples prog--reset!--2 held 374; its own scope's close
+;; was 41, the mark 31, -atom? 16. The sites are THE TRANSIENT WRITE DOOR's (td-head?: THE GET DOOR's, and a bare head only
+;; where the namespace does not define reset! itself). The operands are read where they are used only when both are
+;; symbols; otherwise both are bound first, in order (a, then v, as the call evaluates them), since "no door" is told by
+;; identity with a.
+(defn rd-reset-call? [head form scope ns] (td-head? head "reset!" form 3 scope ns))
+(defn rd-reset-form [a v]
+  (let [direct? (if (reader-symbol? a) (reader-symbol? v) false)
+        n (mx-next-n)
+        as (if direct? a (reader-symbol (str "a__rd" n)))
+        vn (if direct? v (reader-symbol (str "v__rd" n)))
+        r (reader-symbol (str "r__rd" n))
+        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-reset-door" "vs.core") as vn)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--reset!--2" "vs.core") as vn))
+                                               r)))]
+    (if direct?
+      body
+      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) vn) v)
+              body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
     (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
@@ -5034,6 +5062,8 @@
       (vs-analyze (td-form (form-nth form 1) nil (form-nth form 2) false) scope ns opts)
     (td-assoc-call? head form scope ns)                          ;; (assoc! t k v): the same door
       (vs-analyze (td-form (form-nth form 1) (form-nth form 2) (form-nth form 3) true) scope ns opts)
+    (rd-reset-call? head form scope ns)                          ;; (reset! a v): THE RESET DOOR AT THE CALL
+      (vs-analyze (rd-reset-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (reader-keyword? head)
       ;; args ride the offset-preserving reader-accum accumulator (as in
       ;; host-new): a JS-array HANDLE's negative i32 would be loaded by the

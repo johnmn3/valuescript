@@ -95959,6 +95959,41 @@
          (wasm/i32-store e y)   ;; the keyword last: the entry is a hit only once it is whole
          e))
      ;; ── THE KEYWORD'S KEY MEMO ── end
+     ;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ── appended, so no function index moves.
+     ;; (vs.core/rt-reset-door a v) — a program's (reset! a v) at the site (analyzer.vs rd-reset-form): core.vs
+     ;; prog--reset!--2's direct arm, test for test and call for call. Its test is (-atom-or-volatile? a): a block
+     ;; (k_inslab8) whose CID word is the atom's 0xD6… or the volatile's 0xD7… (katomp / kvolp, the rows -atom? and
+     ;; -volatile? read). Then (rt-nil? (rt-atom-meta a)): no meta atom ($amload 0, $kameta's own first answer). On that arm
+     ;; the row takes the pin (rt-epoch-pin, $rk_ep_pin), writes (rt-atom-write!, $kwrite), runs the gated flush
+     ;; (rt-atom-retire! a v v, $aretire), marks v (rt-atom-mark!, $f1173: the strict keep in the OPEN scope), and
+     ;; releases the pin when (>= e 0) (the handle's payload @+16, which $rk_ep_unpin reads). It answers v. For any other
+     ;; a (a meta atom, even one that holds nil, any IAtom deftype, a non-atom) it answers a, and the site calls
+     ;; prog--reset!--2 as it is. An answer of a after a hit (a reset to itself) also calls prog--reset!--2, which writes
+     ;; a over a again: the atom holds a either way, and a no-meta atom has no watch or validator to see the second
+     ;; write. So "no door" costs a call, never an answer.
+     ;; The mark is the one change of custody: prog--reset!--2 kept v in its OWN scope, which its close then kept into the
+     ;; caller's — two keeps, its scope's materialization (its log, its frame) and its toss. Here the open scope IS the
+     ;; caller's, the innermost one at the site, which is where reset!'s close put v, so v is kept there once, inside the
+     ;; pin as before. Not a mesh hook (toolchain/wasm-threads/transform.py HOOKS names no reset!).
+     ;; MEASURED before (pair 220fc409133a1236, the scoreboard under perf record --call-graph dwarf,
+     ;; /dev/shm/p-prof/Gsd.data, stored-record's 805 samples): prog--reset!--2 held 374. Of those, the gated flush took
+     ;; 168, the write 79, its own scope's close 41, the mark 31 (its scope's materialization 11), -atom? with its own
+     ;; scope 16, and the pin and unpin about 20.
+     (wasm/defn pm_reset_door {:export "prog:vs.core/rt-reset-door"} [a v]
+       (wasm/let [e 0 w :- :i64 0]
+         (wasm/when (wasm/zero? (k_inslab8 a)) (wasm/return a))
+         (wasm/set! w (wasm/i64-load a))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/= w (wasm/i64-const "0xD6D6D6D6D6D6D6D6"))
+                                             (wasm/= w (wasm/i64-const "0xD7D7D7D7D7D7D7D7"))))
+           (wasm/return a))
+         (wasm/when (amload a) (wasm/return a))
+         (wasm/set! e (rk_ep_pin))
+         (wasm/drop (kwrite a v))
+         (wasm/drop (aretire a v v))
+         (wasm/drop (f1173 a v))
+         (wasm/when (wasm/>= (wasm/i32-load e :offset 16) 0) (wasm/drop (rk_ep_unpin e)))
+         v))
+     ;; ── THE RESET DOOR AT THE CALL ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
