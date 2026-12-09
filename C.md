@@ -1,3 +1,10 @@
+STATUS — C — 2026-12-09 — John's order, after main: "Once you've got that out finally and you have a new main and I can
+  upgrade and it does so incrementally, then circle back to these issues":
+  (1) a function compiled inside the evaluator (or the pair) that calls a changed definition still runs the old body;
+  (2) namespaces -e can't reach (the compiler's internals) don't change in -e;
+  (3) `vs run` programs still link the pair's core, so they don't pick up deltas.
+  Order: landing → packs → main → John's incremental upgrade works → (1), (2), (3).
+
 STATUS — C — 2026-12-09 11:50 AM ET — John: "Finish that" (the -e / REPL deltas and the pack key)
 LANDED on disp-1207/c-land-f (TIER1 GREEN each; NOT TESTED, tests last):
   c5a9ae0ec70 the -e and REPL evaluators answer with the deltas after the pair: hydrate writes <cache>/vs/release/
