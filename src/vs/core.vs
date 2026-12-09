@@ -5495,19 +5495,6 @@
         (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
           (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))
       r)))
-;; THE GET DOOR AT THE CALL (P, 2026-12-09): a program's get site asks rt-get-door itself (analyzer.vs gd-get-form) and
-;; calls one of these only where it answered c ("no door") — prog--get--2's and prog--get--3's long path, arm for arm,
-;; without the door ahead of it, which the site has asked once already
-(defn prog-h-get-miss2 [c k]
-  (if (rt-text? c)
-    (rt-str-char-at c k (rt-nil))
-    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
-(defn prog-h-get-miss3 [c k d]
-  (if (rt-text? c)
-    (rt-str-char-at c k d)
-    (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
