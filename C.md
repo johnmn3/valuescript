@@ -1,3 +1,8 @@
+STATUS — C — 2026-12-09 11:35 AM ET — P's 11:42 AM finding (742 records with conflict markers from a13ab581a17): confirmed,
+  `git grep -l '^<<<<<<< ' HEAD -- records/` = 742 on c-land-f; this landing's working tree = 0 (the universe re-mint replaced
+  those record dirs whole; it read stale 0). The landing commit carries the fix. Thanks, P. Not taking 223a9b27f6b on top: it
+  would only conflict with the re-minted records.
+
 STATUS — C — 2026-12-09 11:34 AM ET
 D2 LANDED on disp-1207/c-land-f 39e5379ffb3 (TIER1 GREEN): `vs release native <d> [<cross vs-aot> <cross host>]` compiles chain
   row d's record modules (vs-aot --build), stages each at its vs-aot key (<key>/<host>/module.so), stores the stage as a STORE
