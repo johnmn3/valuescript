@@ -167,21 +167,12 @@
 
 (defn- member? [v x] (loop [i 0] (cond (= i (count v)) false (= (nth v i) x) true :else (recur (inc i)))))
 
-(defn- ns-name-of
-  "the name of the first `(ns ` form among forms (session.vs ns-form), as present-plan reads it: past `(ns` and its
-   whitespace, up to whitespace or `)` — nil when there is none"
-  [forms]
-  (let [f (ses/ns-form forms)]
-    (when f
-      (let [n (count f) ws? (fn [c] (or (= c 32) (<= 9 c 13)))
-            p (+ (mp/index-of f "(ns" 0) 3)
-            b (loop [i p] (if (and (< i n) (ws? (vs.core/rt-str-byte-at f i))) (recur (inc i)) i))
-            e (loop [i b] (if (and (< i n) (let [c (vs.core/rt-str-byte-at f i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
-        (when (> e b) (subs f b e))))))
+(declare ns-name-of)
 
 (defn unrecorded
   "THE UNRECORDED DEFINITION (P, 2026-12-09): [[source #{name …}] …], each corpus file holding a top-level definition
-   (session.vs def-head, qualified by the file's ns as present-plan qualifies it) that no record of the tree names.
+   (session.vs def-head, qualified by the file's ns form's name unless it holds a slash, as present-plan qualifies it)
+   that no record of the tree names.
    The rest of the stale set is read off the records check, which judges the records that exist; a definition ADDED
    beside forms whose records all stand is in no stale line, so its file was never harvested and no pair held it
    (MEASURED 2026-12-09, disp-1207/p-landing5: core.vs's new prog-h-get-miss2 / -miss3 beside 2,840 current records
@@ -192,7 +183,8 @@
   [tree tab]
   (vec (keep (fn [src]
                (let [forms (ses/split-forms (file/read-file (str tree "/" src)))
-                     ns (ns-name-of forms)
+                     ;; the file's ns form's name (ns-name-of below, which reads a text: here the form's own)
+                     ns (let [f (ses/ns-form forms)] (when f (ns-name-of f)))
                      miss (reduce (fn [acc f]
                                     (let [h (ses/def-head f)]
                                       (if (nil? h)
