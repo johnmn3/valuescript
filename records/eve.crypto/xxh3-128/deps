@@ -1,7 +1,10 @@
 clojure.core/merge
-eve.net.portable-crypto/xxh3-128
 list
+vec
+vs.base.net.bytes/ints
+vs.base.net.bytes/of-ints
 vs.core/prog-h-def-meta!
+vs.core/rt-crypto-xxh3-128
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

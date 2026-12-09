@@ -3,7 +3,7 @@ name eve.crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7ac431b493274ddc6969e0a6e00f41111ea4344bf4f70ac82d29936d93501f01 277
 module meta meta.wasm sha256:5e273e0c213d84525452fcfc93c89532372eed947453fb019ef831d890ba88f0 944 kind=0
-module fn fn.wasm sha256:4a232d1b9b2b19d467487c01b3f3eda0a88e9c6214ec6cdf50d6313ba3ebf557 3317 kind=1 arity=68
+module fn fn.wasm sha256:94b9ec9411228d481316119d6a8230ae88320e5839bc62885a174e0fbf12515c 924 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,23 +24,10 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vector?"
-leaf fn 2 "count"
-leaf fn 3 "number-zero?"
-leaf fn 4 ""
-leaf fn 5 "vs.base.net.bytes/-table"
-leaf fn 6 "vs.core/rt-strleaf"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/rt-strput"
-leaf fn 9 "vs.core/rt-strleaf-done"
-leaf fn 10 "vs.core/rt-crypto-aead-open"
-leaf fn 11 "some?"
-leaf fn 12 "vs.base.net.bytes/len"
-leaf fn 13 "transient"
-leaf fn 14 "vs.base.net.bytes/at"
-leaf fn 15 "conj!"
-leaf fn 16 "persistent!"
+leaf fn 1 "vs.base.net.bytes/of-ints"
+leaf fn 2 "vs.core/rt-crypto-aead-open"
+leaf fn 3 "some?"
+leaf fn 4 "vs.base.net.bytes/ints"
 inline eve.crypto/run
-inline vs.base.net.bytes/ints
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

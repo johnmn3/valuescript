@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/xxh3-128
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:6dedffb7f4e89f34108f581f87e2e833e496f337f3f19380a5728c92b2958a43 89
-module meta meta.wasm sha256:c1fd5ae4276fa180fe9965a568a49f79425a64a17edb0c68c6d85b6bf21c0917 817 kind=0
-module fn fn.wasm sha256:b47412eb9a6c749c6eca8413e7f71d63fe4a4d6d5b42c81569926c45b954be0d 3221 kind=1 arity=65
+span sha256:ddb603358b81afe45e009ea98e40271beb2000008d43da9771ef8f5309aff0d2 483
+module meta meta.wasm sha256:36f6410cf9bc7d3f923831ede15b73b42524d511454147faff3166b7c7471ea5 1161 kind=0
+module fn fn.wasm sha256:2355b66d2f436019ba1cd651d10c126aaf62ee05f1c3ba3a15a743b6e3a19e37 535 kind=1 arity=65
 leaf meta 0 "eve.crypto/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01xxh3-128"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo"
+leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo: the kernel's row (vs.core/rt-crypto-xxh3-128) \xe2\x80\x94 the network atom's\x0a   block address (doc/network-atoms/WIRE.md \xc2\xa75). MEASURED before (2026-12-08, the wasmtime leg): the portable\x0a   eve.net.xxh3 6.4-7.0 ms a call on 300 bytes; 2026-12-09, the Clojurians mirror's page: a channel click 40 s, 25 s of\x0a   it computing between its block fetches"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "list"
@@ -21,25 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.xxh3/SECRET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.net.u64/from-le"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "eve.net.u64/TWO32"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "eve.net.xxh3/avalanche64"
-leaf fn 12 "eve.net.xxh3/len1to3"
-leaf fn 13 "eve.net.xxh3/len4to8"
-leaf fn 14 "eve.net.xxh3/len9to16"
-leaf fn 15 "eve.net.xxh3/len17to128"
-leaf fn 16 "eve.net.xxh3/len129to240"
-leaf fn 17 "eve.net.xxh3/hash-long"
-leaf fn 18 "eve.net.u64/be-bytes"
-leaf fn 19 "into"
-inline eve.net.portable-crypto/xxh3-128
+leaf fn 1 "vs.base.net.bytes/of-ints"
+leaf fn 2 "vs.core/rt-crypto-xxh3-128"
+leaf fn 3 "vs.base.net.bytes/ints"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
