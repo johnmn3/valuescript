@@ -2757,13 +2757,24 @@
 
      ;; bitmap_mark_plain [off] -> block size: set the bitmap bit of the block at off on its page (a plain owner op — the
      ;; page is mine; the bitmap is the page's own allocation index, H4) and answer the page's block size.
+     ;; P, 2026-12-09: page_of written out (its region mask, its magic test, its sub-page arm: the same loads in the same
+     ;; order, block_size standing in for its s). MEASURED before on pair 220fc409133a1236, stored-map2
+     ;; (/dev/shm/p-prof/Gsm.data): page_of under bitmap_mark_plain, 20 of 3,583 samples
      (wasm/defn- bitmap_mark_plain [off]
-       (wasm/let [page :- :i32 (page_of off)
+       (wasm/let [page :- :i32 (wasm/+ (wasm/global-get HEADER_SIZE)
+                                       (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE))
+                                                     (wasm/- 0 (wasm/global-get REGION_SIZE))))
                bm_off :- :i32 0
                data_off :- :i32 0
                block_size :- :i32 0
                block_idx :- :i32 0
                word_addr :- :i32 0]
+         (wasm/when (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_MAGIC)) :memory data)
+                            (wasm/global-get PAGE_MAGIC))
+           (wasm/set! block_size (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+           (wasm/when (wasm/bit-or (wasm/= block_size 65536)
+                                   (wasm/bit-or (wasm/= block_size 262144) (wasm/= block_size 1048576)))
+             (wasm/set! page (wasm/+ page (wasm/bit-and (wasm/- off page) (wasm/- 0 block_size))))))
          ;; O1(d), b1 2026-11-05: the readers' loads written inline, not three calls.
          (wasm/set! bm_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BM_OFF)) :memory data))
          (wasm/set! data_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data))

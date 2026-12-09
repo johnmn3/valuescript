@@ -3906,13 +3906,21 @@
            (wasm/return 0))
          ;; a CID with an offset below the slab header (or 0) names no position in any page: not resident
          (wasm/when (wasm/<u inner (wasm/global-get HEADER_SIZE)) (wasm/return -1))
-         (wasm/set! r (_eve_region_base inner))
+         ;; P, 2026-12-09: _eve_region_base's mask written out, and region_in_foreign_run's first test (no list region:
+         ;; REGION_FL_OFF's word <=u 1 answers 0 before any other load) made here, so a slab with no list region pays
+         ;; neither call; with one, the call answers as before. MEASURED before on pair 220fc409133a1236, stored-map2
+         ;; (/dev/shm/p-prof/Gsm.data): eve_slot_resolve 87 self of 3,583 samples, _eve_region_base 25
+         (wasm/set! r (wasm/+ (wasm/global-get HEADER_SIZE)
+                              (wasm/bit-and (wasm/- inner (wasm/global-get HEADER_SIZE))
+                                            (wasm/- 0 (wasm/global-get REGION_SIZE)))))
          ;; K4 (B0's build): the slot's INNER_OFFSET is its WRITER's, so the region at it in THIS slab may lie in a foreign
          ;; run — a vs.mmap window, past its file's end a SIGBUS on the first load (the broker's ring cast-vote, B2 1:46 PM
          ;; ET). The foreign-region record answers first (alloc.vs region_in_foreign_run, no byte of the region read): such
          ;; a region holds no page of this slab, so the child is not local and resolution goes on to the table / the fault.
          (wasm/when (wasm/<=u inner (wasm/- (wasm/* (wasm/memory-size) 65536) 32))
-           (wasm/when (wasm/zero? (region_in_foreign_run inner))
+           (wasm/when (wasm/if (wasm/<=u (wasm/atomic-load :i32 (wasm/global-get REGION_FL_OFF)) 1)
+                        1
+                        (wasm/zero? (region_in_foreign_run inner)))
              (wasm/when (wasm/= (wasm/i32-load r :memory data) (wasm/global-get PAGE_MAGIC))
                (wasm/when (wasm/= lo (wasm/i64-load (wasm/+ r (wasm/global-get PHV2_PAGE_CID)) :memory data))
                  (wasm/when (wasm/= hi (wasm/i64-load (wasm/+ r (wasm/+ (wasm/global-get PHV2_PAGE_CID) 8)) :memory data))
