@@ -15,7 +15,10 @@
  *                                        one HTTP request on a worker thread: {"status" n, "headers" {name value} (names
  *                                        lower case; a repeated name its last value), "body" s} (base64 for enc "b64");
  *                                        a 4xx or 5xx is an answer, no response an error; cf (Cloudflare's option) is
- *                                        ignored; benc "b64": body is base64 text of the bytes to send
+ *                                        ignored; benc "b64": body is base64 text of the bytes to send. BYTES (vs.host
+ *                                        THE WIRE): enc "bytes" answers "body" null with the body's bytes as the
+ *                                        answer's tail ("bytes": n, the n raw bytes after its line); benc "bytes": the
+ *                                        body is the frame's tail (`#n` frame, its op's last argument — tail below)
  *   [rid "timer" "wait" ms]              true after ms milliseconds
  *   [rid "timer" "count"]                how many waits this host has answered
  * THE MECHANISM of fetch: libcurl (libcurl.so.4, opened with dlopen on the first fetch — HTTP and HTTPS, redirects
@@ -51,6 +54,18 @@ static void ans_rid_error(long rid, const char *why) {
   sb_s(&ANS, ",\"error\":");
   sb_jstr(&ANS, why, strlen(why));
   sb_s(&ANS, "}\n");
+}
+/* an answer with a TAIL (vs.host THE WIRE, BYTES CROSS AS BYTES): its line says "bytes": n, the n raw bytes follow it */
+static void ans_rid_tail(long rid, const char *value_json, const char *tail, size_t n) {
+  if (rid < 0) return;
+  sb_s(&ANS, "{\"t\":\"ans\",\"r\":");
+  sb_num(&ANS, rid);
+  sb_s(&ANS, ",\"v\":");
+  sb_s(&ANS, value_json);
+  sb_s(&ANS, ",\"bytes\":");
+  sb_num(&ANS, (long long) n);
+  sb_s(&ANS, "}\n");
+  sb_put(&ANS, tail ? tail : "", n);
 }
 static long rid_of(jv *rid) { return rid && rid->t == J_NUM ? (long) rid->num : -1; }
 
@@ -115,7 +130,7 @@ static void sb_jstr_utf8(sbuf *b, const unsigned char *s, size_t n) {
 }
 
 /* ---- the worker threads' answers: posted under a lock, the loop woken through a pipe ---- */
-typedef struct posted { long rid; int fd, event; char *value, *error; struct posted *next; } posted;
+typedef struct posted { long rid; int fd, event; char *value, *error; sbuf tail; int has_tail; struct posted *next; } posted;
 static pthread_mutex_t POST_MU = PTHREAD_MUTEX_INITIALIZER;
 static posted *POST_HEAD, *POST_TAIL;
 static int WAKE[2] = {-1, -1};
@@ -131,18 +146,20 @@ static void wake_init(void) {
   }
 }
 /* from a worker thread: value (JSON text, taken), error (taken) or fd (a connection) */
-static void post(long rid, char *value, char *error, int fd) {
+static void post_with(long rid, char *value, char *error, int fd, sbuf *tail) {
   posted *p = calloc(1, sizeof *p);
   p->rid = rid;
   p->value = value;
   p->error = error;
   p->fd = fd;
+  if (tail) { p->tail = *tail; p->has_tail = 1; *tail = (sbuf) {0}; }   /* the tail's buffer is the posted answer's now */
   pthread_mutex_lock(&POST_MU);
   if (POST_TAIL) POST_TAIL->next = p; else POST_HEAD = p;
   POST_TAIL = p;
   pthread_mutex_unlock(&POST_MU);
   if (write(WAKE[1], "x", 1) < 0) {}
 }
+static void post(long rid, char *value, char *error, int fd) { post_with(rid, value, error, fd, 0); }
 /* from a host thread: an event line (JSON text, taken) for fd 0, after the answers queued before it */
 static void post_event(char *line) {
   posted *p = calloc(1, sizeof *p);
@@ -487,7 +504,7 @@ static int curl_open(void) {
   return 1;
 }
 
-typedef struct { long rid; char *url, *method; struct curl_slist *hs; sbuf body, out, hdr; int has_body, b64; } fetch_job;
+typedef struct { long rid; char *url, *method; struct curl_slist *hs; sbuf body, out, hdr; int has_body, b64, bytes; } fetch_job;
 static size_t fetch_write(char *p, size_t sz, size_t n, void *ud) { sb_put(&((fetch_job *) ud)->out, p, sz * n); return sz * n; }
 /* each response's header lines; a status line starts a new response (a redirect's), so the last one's are kept */
 static size_t fetch_header(char *p, size_t sz, size_t n, void *ud) {
@@ -559,10 +576,13 @@ static void *fetch_work(void *arg) {
       free(vals[q]);
     }
     sb_s(&v, "},\"body\":");
-    if (j->b64) sb_b64(&v, (unsigned char *) (j->out.p ? j->out.p : ""), j->out.n);
+    if (j->bytes) sb_s(&v, "null");
+    else if (j->b64) sb_b64(&v, (unsigned char *) (j->out.p ? j->out.p : ""), j->out.n);
     else sb_jstr_utf8(&v, (unsigned char *) (j->out.p ? j->out.p : ""), j->out.n);
     sb_c(&v, '}');
-    post(j->rid, v.p, 0, -1);
+    if (!v.p) sb_put(&v, "", 0);
+    if (j->bytes) { if (!j->out.p) sb_put(&j->out, "", 0); post_with(j->rid, v.p, 0, -1, &j->out); }   /* the body, raw */
+    else post(j->rid, v.p, 0, -1);
   }
   CU.cleanup(c);
 done:
@@ -570,7 +590,7 @@ done:
   free(j->url); free(j->method); free(j->body.p); free(j->out.p); free(j->hdr.p); free(j);
   return 0;
 }
-static void serve_fetch(jv *rid, const char *verb, jv *args, size_t nargs) {
+static void serve_fetch(jv *rid, const char *verb, jv *args, size_t nargs, const char *tail, size_t tail_n) {
   long r = rid_of(rid);
   if (strcmp(verb, "get")) { char why[300]; snprintf(why, sizeof why, "no op fetch/%s", verb); ans_rid_error(r, why); return; }
   if (!curl_open()) { ans_rid_error(r, CU.why); return; }
@@ -582,6 +602,7 @@ static void serve_fetch(jv *rid, const char *verb, jv *args, size_t nargs) {
   j->url = strdup(url->s);
   j->method = strdup(method && method->t == J_STR ? method->s : "GET");
   j->b64 = enc && enc->t == J_STR && !strcmp(enc->s, "b64");
+  j->bytes = enc && enc->t == J_STR && !strcmp(enc->s, "bytes");
   int ua = 0;
   if (hs && hs->t == J_OBJ)
     for (size_t i = 0; i < hs->n; i++) {
@@ -597,7 +618,10 @@ static void serve_fetch(jv *rid, const char *verb, jv *args, size_t nargs) {
   /* a User-Agent of this host's own when the program sends none (the Python host's rule: a zone with bot checks
    * refuses a library's default) */
   if (!ua) j->hs = CU.slist_append(j->hs, "User-Agent: vs-term");
-  if (body && body->t == J_STR) {
+  if (benc && benc->t == J_STR && !strcmp(benc->s, "bytes")) {   /* the body is the frame's tail */
+    j->has_body = 1;
+    sb_put(&j->body, tail ? tail : "", tail_n);
+  } else if (body && body->t == J_STR) {
     j->has_body = 1;
     if (benc && benc->t == J_STR && !strcmp(benc->s, "b64")) {
       if (!b64_decode(body->s, body->len, &j->body)) { CU.slist_free_all(j->hs); free(j->url); free(j->method); free(j); ans_rid_error(r, "fetch: body is not base64"); return; }
@@ -636,10 +660,12 @@ static void bridge_take_posted(void) {
     if (p->event) { sb_s(&ANS, p->value); sb_c(&ANS, '\n'); free(p->value); free(p); p = nx; continue; }
     INFLIGHT--;
     if (p->error) ans_rid_error(p->rid, p->error);
+    else if (p->has_tail) ans_rid_tail(p->rid, p->value, p->tail.p, p->tail.n);
     else if (p->fd >= 0) { char num[32]; snprintf(num, sizeof num, "%ld", sk_new(p->fd, 0)); ans_rid(p->rid, num); }
     else ans_rid(p->rid, p->value);
     free(p->error);
     free(p->value);
+    free(p->tail.p);
     free(p);
     p = nx;
   }

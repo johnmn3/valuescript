@@ -130,6 +130,15 @@ fails loudly (`no host serves op family :fetch`). Every op a program can name th
 `.host-unserved`, with its reason; `scripts/check-host-unserved` (tier 1) reads each wrapper's announcement and op table
 and holds the list exact.
 
+**Bytes cross as bytes** (U1, 2026-12-09). A body is never base64 text on the bridge when the program asks for bytes. A
+frame `ESC _ vshost SP #<n> SP <json> ESC \` is followed by `n` raw bytes — its op's one binary argument (B1,
+`vs.base.bin`), written `null` in the json and handed to the op as its last argument; an answer line that says
+`"bytes":<n>` is followed by `n` raw bytes, which the program's reader (`vs.host/feed!`) takes by count and files as a
+binary under the message's `"bytes"` — one kernel copy of what `fd_read` brought in. `vs.host/fetch` uses both: `:as
+:bytes` answers `:body` as a binary, and a binary `:body` is sent as the frame's tail. Every host that serves `fetch`
+serves them (the five below); `:as :b64` / `:body-as :b64` stay for their callers. It is a bridge op, not an import
+group: the bytes still move over fd 0 and fd 1, so the stock `wasmtime` CLI's WASI carries them unchanged.
+
 **The hosts**, and what language each is in (2026-10-12: "We have a wasmtime host. And we have a node host.
 For node, we can use JS. For wastime, we don't want to pay the rust build/confusion cost." and "we need a JS wrapper for
 the Worker and DO hosts … That's part of the port."):

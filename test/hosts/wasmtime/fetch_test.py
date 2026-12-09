@@ -20,11 +20,13 @@ def main():
     wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "fetch.vs"))
     h = hostlib.Proc([hostlib.VS_TERM, "--bridge", "--env", "FIXTURE_PORT=%d" % port, "--env", "REFUSED_PORT=%d" % refused, wasm])
     try:
-        lines = [h.wait_line(120, i) for i in range(4)]
+        lines = [h.wait_line(120, i) for i in range(6)]
         C.check("GET: status, one header, the body", lines[0] == "get:200|yes|fixture body", (lines, h.stderr_text()))
         C.check("POST: the body comes back", lines[1] == "post:200|posted body", lines[1])
         C.check("a 404 is a response", lines[2] == "missing:404", lines[2])
         C.check("a refused port answers {:error …}, not a trap", lines[3] == "refused:error|false", (lines[3], h.stderr_text()))
+        C.check("U1: :as :bytes answers the 256 byte values as a binary", lines[4] == "bytes-get:200|true|256|true", (lines[4], h.stderr_text()))
+        C.check("U1: a binary body goes as its bytes and comes back a binary", lines[5] == "bytes-post:200|true|256|true", (lines[5], h.stderr_text()))
     finally:
         h.stop()
         srv.shutdown()

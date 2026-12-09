@@ -646,16 +646,26 @@ FRAME_CLOSE = b"\x1b\\"
 
 
 class FrameCutter:
-    """a program's stdout cut into frames: feed(bytes) -> (passthrough bytes, [frame json text …]); a frame split
-    across reads waits for its end, and so does a partial opener at the end of the data"""
+    """a program's stdout cut into frames: feed(bytes) -> (passthrough bytes, [(frame json text, tail bytes or None) …]);
+    a frame split across reads waits for its end, and so does a partial opener at the end of the data. A frame
+    `ESC _ vshost SP #<n> SP <json> ESC \\` has a TAIL: the n bytes after its end (vs.host THE WIRE), taken by count"""
 
     def __init__(self):
         self.buf = b""
+        self.held = None                         # (json text, n): a frame whose tail is still coming
 
     def feed(self, data):
         self.buf += data
         out, frames = bytearray(), []
         while True:
+            if self.held is not None:
+                text, n = self.held
+                if len(self.buf) < n:
+                    return bytes(out), frames
+                frames.append((text, self.buf[:n]))
+                self.buf = self.buf[n:]
+                self.held = None
+                continue
             i = self.buf.find(FRAME_OPEN)
             if i < 0:
                 # keep a tail that could be the start of an opener
@@ -672,8 +682,13 @@ class FrameCutter:
             if j < 0:
                 self.buf = self.buf[i:]
                 return bytes(out), frames
-            frames.append(self.buf[i + len(FRAME_OPEN):j].decode("utf-8", "replace"))
+            text = self.buf[i + len(FRAME_OPEN):j].decode("utf-8", "replace")
             self.buf = self.buf[j + len(FRAME_CLOSE):]
+            m = re.match(r"#(\d+) ", text)
+            if m:
+                self.held = (text[m.end():], int(m.group(1)))
+            else:
+                frames.append((text, None))
 
 
 class Bridge:
@@ -704,18 +719,25 @@ class Bridge:
         self.cutter = FrameCutter()
 
     # ── answers ──
-    def reply(self, rid, v=None, error=None):
+    def reply(self, rid, v=None, error=None, tail=None):
         m = {"t": "ans", "r": rid}
         if error is not None:
             m["error"] = str(error)
+            tail = None
         else:
             m["v"] = v
-        self.send(m)
+        self.send(m, tail)
 
-    def send(self, m):
+    def send(self, m, tail=None):
+        """m as one line on the child's stdin; with `tail` (bytes) the line says "bytes": n and the n raw bytes follow
+        it (vs.host THE WIRE, BYTES CROSS AS BYTES)"""
         if not self.child_in_open:
             return
+        if tail is not None:
+            m = dict(m, bytes=len(tail))
         self.to_child += (json.dumps(m, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+        if tail:
+            self.to_child += tail
         self.update_child_in()
 
     def update_child_in(self):
@@ -726,9 +748,9 @@ class Bridge:
         if self.child_in_open and self.to_child:
             self.sel.register(self.child_in, selectors.EVENT_WRITE, ("child_in", None))
 
-    def post(self, rid, v=None, error=None):
-        """from a worker thread: an answer for the loop to send"""
-        self.done.append((rid, v, error))
+    def post(self, rid, v=None, error=None, tail=None):
+        """from a worker thread: an answer for the loop to send (with `tail`, bytes: the answer's tail)"""
+        self.done.append((rid, v, error, tail))
         try:
             os.write(self.wake_w, b"x")
         except OSError:
@@ -739,16 +761,17 @@ class Bridge:
         out, frames = self.cutter.feed(data)
         if out:
             self.write_out(out)
-        for text in frames:
+        for text, tail in frames:
             try:
                 op = json.loads(text)
             except ValueError as e:
                 sys.stderr.write("vs-term: bad vshost frame (%s): %.80s\n" % (e, text))
                 continue
-            self.dispatch(op)
+            self.dispatch(op, tail)
 
-    def dispatch(self, op):
-        rid, family, verb, args = op[0], op[1], op[2], op[3:]
+    def dispatch(self, op, tail=None):
+        """one op; a frame's tail, when it has one, is the op's last argument"""
+        rid, family, verb, args = op[0], op[1], op[2], op[3:] + ([tail] if tail is not None else [])
         fn = getattr(self, "op_%s_%s" % (family, verb), None)
         if fn is None:
             if rid is not None:
@@ -890,10 +913,11 @@ class Bridge:
         self.watch(h)
 
     # ── fetch ──
-    def op_fetch_get(self, rid, url, method, headers, body, enc=None, cf=None, benc=None):   # cf: Cloudflare's fetch option; this host has none and ignores it; benc "b64": the body is base64 text of the bytes to send
+    def op_fetch_get(self, rid, url, method, headers, body, enc=None, cf=None, benc=None, tail=None):   # cf: Cloudflare's fetch option; this host has none and ignores it; benc "b64": the body is base64 text of the bytes to send; benc "bytes": the body is the frame's tail; enc "bytes": the answer's body is its tail
         def work():
             try:
-                data = (base64.b64decode(body) if benc == "b64" else body.encode("utf-8")) if body is not None else None
+                data = (bytes(tail) if benc == "bytes" else
+                        (base64.b64decode(body) if benc == "b64" else body.encode("utf-8")) if body is not None else None)
                 hs = dict(headers or {})
                 # a User-Agent of this host's own when the program sends none: Cloudflare answers urllib's default
                 # (Python-urllib/3.x) with 403 on a zone with bot checks (MEASURED 2026-10-26: a deployed broker's
@@ -906,10 +930,13 @@ class Bridge:
                 except urllib.error.HTTPError as e:   # a 4xx or 5xx is an answer
                     r = e
                 payload = r.read()
-                self.post(rid, {"status": r.status if hasattr(r, "status") else r.code,
-                                "headers": {k.lower(): v for k, v in r.headers.items()},
-                                "body": base64.b64encode(payload).decode("ascii") if enc == "b64"
-                                else payload.decode("utf-8", "replace")})
+                status, hs = r.status if hasattr(r, "status") else r.code, {k.lower(): v for k, v in r.headers.items()}
+                if enc == "bytes":
+                    self.post(rid, {"status": status, "headers": hs, "body": None}, tail=payload)
+                else:
+                    self.post(rid, {"status": status, "headers": hs,
+                                    "body": base64.b64encode(payload).decode("ascii") if enc == "b64"
+                                    else payload.decode("utf-8", "replace")})
             except Exception as e:
                 self.post(rid, error="%s: %s" % (type(e).__name__, getattr(e, "reason", e)))
         threading.Thread(target=work, daemon=True).start()
@@ -934,13 +961,13 @@ class Bridge:
         except BlockingIOError:
             pass
         while self.done:
-            rid, v, error = self.done.popleft()
+            rid, v, error, tail = self.done.popleft()
             if error is not None:
                 self.reply(rid, error=error)
             elif isinstance(v, tuple) and v and v[0] == "connected":
                 self.reply(rid, self.new_handle(v[1]))
             else:
-                self.reply(rid, v)
+                self.reply(rid, v, tail=tail)
 
     def run(self, stderr_relay):
         out_fd, err_fd = self.child.stdout.fileno(), self.child.stderr.fileno()

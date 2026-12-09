@@ -15,8 +15,8 @@ function makeRing() {
     while (pending.length) {
       const b = pending[0], wi = Atomics.load(ctl, 0), room = SIZE - ((wi - Atomics.load(ctl, 1)) | 0);
       if (room <= 0) { setTimeout(pump, 4); return; }                                         // the guest reads it
-      const n = Math.min(room, b.length);
-      for (let i = 0; i < n; i++) ring[(wi + i) % SIZE] = b[i];
+      const n = Math.min(room, b.length), at = ((wi % SIZE) + SIZE) % SIZE, first = Math.min(n, SIZE - at);
+      ring.set(b.subarray(0, first), at); if (n > first) ring.set(b.subarray(first, n), 0);   // one copy, split at the wrap
       Atomics.store(ctl, 0, (wi + n) | 0); Atomics.notify(ctl, 0);
       if (n < b.length) { pending[0] = b.subarray(n); setTimeout(pump, 4); return; }
       pending.shift();
@@ -28,11 +28,16 @@ function makeRing() {
 const main = makeRing();
 let jspi = null; const early = [];                          // JSPI mode (jspi.js): the program on this thread, fd 0 fed directly
 const jspiMode = window.vsJspiSupported && !/[?&]worker=1/.test(location.search);
-const send = (m) => {
-  const b = enc.encode(JSON.stringify(m) + '\n');
+const feed = (b) => {
   if (jspiMode) { if (jspi) jspi.feed(b); else early.push(b); return; }
   main.write(b);
 };
+// one message on the program's fd 0; with `tail` (a Uint8Array) the line says "bytes": n and the n raw bytes follow it —
+// vs.host THE WIRE, BYTES CROSS AS BYTES: a body the program asked for as bytes is never base64 text on this page
+const lineOf = (m, tail) => enc.encode(JSON.stringify(tail ? { ...m, bytes: tail.length } : m) + '\n');
+const send = (m, tail) => { feed(lineOf(m, tail)); if (tail && tail.length) feed(tail); };
+// an op's answer with a tail: what an op resolves to when its answer's bytes are the tail (hostOp sends it so)
+class Tail { constructor(v, bytes) { this.v = v; this.bytes = bytes; } }
 
 let timerWaits = 0;                                        // `timer wait`s answered (hostOps.timer.count)
 
@@ -81,13 +86,16 @@ const hostOps = {
   timer: { wait: (ms) => new Promise((ok) => setTimeout(() => { timerWaits++; ok(true); }, ms)), count: () => timerWaits },
   // `fetch get` (the network atom on this page, eve's doc/network-atoms/IMPL-PLAN.md §4.7): one platform fetch, answered as
   // the wasmtime host answers it (vs/term/hosts/wasmtime/vs-term op_fetch_get) — {status, headers (names lower-cased),
-  // body}; `as` "b64": the body as base64 text of its bytes; `bodyAs` "b64": the request body is base64 text of the bytes
-  // to send; `cf` is Cloudflare's option, which a page has not. A 4xx or 5xx is an answer; a refused request an error.
+  // body}; `as` "bytes": the body's bytes as the answer's tail ("body" null) — the arrayBuffer's bytes straight into the
+  // fd 0 ring, nothing encoded; `bodyAs` "bytes": the request body is the frame's tail (the op's last argument); `as` /
+  // `bodyAs` "b64": base64 text (kept for its callers); `cf` is Cloudflare's option, which a page has not. A 4xx or 5xx
+  // is an answer; a refused request an error.
   fetch: {
-    get: (url, method, headers, body, as, _cf, bodyAs) => fetch(url, { method, headers: headers || {},
-      body: body == null ? undefined : bodyAs === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body })
+    get: (url, method, headers, body, as, _cf, bodyAs, tail) => fetch(url, { method, headers: headers || {},
+      body: bodyAs === 'bytes' ? tail : body == null ? undefined : bodyAs === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body })
       .then(async (r) => {
         const h = {}; r.headers.forEach((v, k) => { h[k.toLowerCase()] = v; });
+        if (as === 'bytes') return new Tail({ status: r.status, headers: h, body: null }, new Uint8Array(await r.arrayBuffer()));
         let b;
         if (as === 'b64') { const u = new Uint8Array(await r.arrayBuffer()); let t = '';
           for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); b = btoa(t); }
@@ -106,29 +114,60 @@ function lookup(family, verb) {
   loaded[family] = loaded[family] || import(modules[family]);
   return loaded[family].then((m) => m[family] && m[family][verb]);
 }
-// one op of a program: its answer goes back through `reply` (the program's fd 0) as {"t":"ans","r":rid,"v":…}
+// one op of a program: its answer goes back through `reply` (the program's fd 0) as {"t":"ans","r":rid,"v":…} — with
+// its tail when the op answers a Tail. A frame's tail, when it has one, is the op's last argument (in `a`)
 function hostOp(reply, rid, family, verb, ...a) {
   const p = lookup(family, verb).then((f) => {
     if (!f) throw new Error('this page serves no op ' + family + '/' + verb);
     return f(...a);
   });
-  p.then((v) => { if (rid !== null) reply({ t: 'ans', r: rid, v }); },
+  p.then((v) => { if (rid !== null) { if (v instanceof Tail) reply({ t: 'ans', r: rid, v: v.v }, v.bytes); else reply({ t: 'ans', r: rid, v }); } },
          (e) => { if (rid !== null) reply({ t: 'ans', r: rid, error: String(e && e.message || e) }); });
 }
 
 // A program's output cut into frames: each vs.host frame [rid, family, verb, arg …] to on.host, every other byte to
-// on.text. One cutter per program (the page's own, and each worker's below).
+// on.text (decoded as UTF-8, a character split across writes kept for the next). Cut as BYTES: a frame
+// `ESC _ vshost SP #<n> SP <json> ESC \` has a TAIL, the n raw bytes after its end (vs.host THE WIRE), which is the op's
+// last argument. One cutter per program (the page's own, and each worker's below).
+const OPEN = enc.encode('\x1b_vshost '), CLOSE = enc.encode('\x1b\\');
+function find(hay, needle, from) {
+  for (let i = hay.indexOf(needle[0], from); i >= 0 && i <= hay.length - needle.length; i = hay.indexOf(needle[0], i + 1)) {
+    let k = 1; while (k < needle.length && hay[i + k] === needle[k]) k++;
+    if (k === needle.length) return i;
+  }
+  return -1;
+}
 function cutter(on) {
-  let out = '';                                             // the program's output not yet cut into frames
+  let buf = new Uint8Array(0), held = null;                 // buf: output not yet cut; held: [op, n] whose tail is coming
+  const td = new TextDecoder();
+  const text = (b) => { const t = td.decode(b, { stream: true }); if (t) on.text(t); };
   return (bytes) => {
-    out += dec.decode(bytes, { stream: true });
+    if (buf.length) { const b = new Uint8Array(buf.length + bytes.length); b.set(buf); b.set(bytes, buf.length); buf = b; }
+    else buf = bytes;
     for (;;) {
-      const s = out.indexOf('\x1b_vshost ');
-      if (s < 0) { if (out) on.text(out); out = ''; return; }
-      if (s > 0) { on.text(out.slice(0, s)); out = out.slice(s); }
-      const e = out.indexOf('\x1b\\');
-      if (e < 0) return;                                    // the rest of the frame is still coming
-      const [rid, family, verb, ...a] = JSON.parse(out.slice(9, e)); out = out.slice(e + 2);   // [rid, family, verb, arg …]
+      if (held) {
+        if (buf.length < held[1]) return;
+        const [[rid, family, verb, ...a], n] = held; held = null;
+        a.push(buf.slice(0, n)); buf = buf.subarray(n);
+        on.host(rid, family, verb, a); continue;
+      }
+      const s = find(buf, OPEN, 0);
+      if (s < 0) {                                          // keep a tail that could start an opener
+        let keep = 0;
+        for (let k = Math.min(OPEN.length - 1, buf.length); k > 0; k--) {
+          let ok = true; for (let j = 0; j < k; j++) if (buf[buf.length - k + j] !== OPEN[j]) { ok = false; break; }
+          if (ok) { keep = k; break; }
+        }
+        if (buf.length > keep) text(buf.subarray(0, buf.length - keep));
+        buf = buf.slice(buf.length - keep); return;
+      }
+      if (s > 0) { text(buf.subarray(0, s)); buf = buf.subarray(s); }
+      const e = find(buf, CLOSE, OPEN.length);
+      if (e < 0) { buf = buf.slice(0); return; }            // the rest of the frame is still coming
+      const t = dec.decode(buf.subarray(OPEN.length, e)); buf = buf.subarray(e + CLOSE.length);
+      const m = /^#(\d+) /.exec(t), op = JSON.parse(m ? t.slice(m[0].length) : t);   // [rid, family, verb, arg …]
+      if (m) { held = [op, Number(m[1])]; continue; }
+      const [rid, family, verb, ...a] = op;
       on.host(rid, family, verb, a);
     }
   };
@@ -150,7 +189,7 @@ const childFamilies = ['timer', 'random', ...Object.keys(modules)].join(',');
 function spawnChild(url, mode) {
   const wid = ++nextChild, ring = makeRing(), stdio = mode === 'stdio', w = new Worker('worker.js');
   const toParent = (m) => send({ t: 'wkr', r: wid, ...m });
-  const reply = (m) => ring.write(enc.encode(JSON.stringify(m) + '\n'));
+  const reply = (m, tail) => { ring.write(lineOf(m, tail)); if (tail && tail.length) ring.write(tail); };
   const cut = cutter({
     host: (rid, family, verb, a) => (family === 'worker' && verb === 'post' ? toParent({ text: a[0] })
       : hostOp(reply, rid, family, verb, ...a)),

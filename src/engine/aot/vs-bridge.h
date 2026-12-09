@@ -602,7 +602,9 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
   answer_error(rid, why);
 }
 
-static void bridge_frame(const char *s, size_t n) {
+/* one frame's json (and its TAIL — vs.host THE WIRE: the n raw bytes after a `#n` frame's end, its op's last argument;
+ * fetch's the one op that reads it — 0 and 0 for a frame with none) */
+static void bridge_frame(const char *s, size_t n, const char *tail, size_t tail_n) {
   if (UPSTREAM < 0) { const char *u = getenv("VS_HOST_UPSTREAM"); UPSTREAM = u && !strcmp(u, "1"); }
   const char *p = s, *e = s + n;
   jv v;
@@ -613,7 +615,7 @@ static void bridge_frame(const char *s, size_t n) {
   }
   if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
-  else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3, tail, tail_n);
   else if (!strcmp(v.a[1].s, "timer") && !(UPSTREAM && !strcmp(v.a[2].s, "alarm"))) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (UPSTREAM) {
@@ -626,8 +628,10 @@ static void bridge_frame(const char *s, size_t n) {
     static const char pre[] = "\x1b_vshost ", post[] = "\x1b\\";
     sbuf f = {0};
     sb_put(&f, pre, sizeof pre - 1);
+    if (tail) { char num[32]; snprintf(num, sizeof num, "#%zu ", tail_n); sb_s(&f, num); }   /* a tail goes up as it came */
     sb_put(&f, s, n);
     sb_put(&f, post, sizeof post - 1);
+    if (tail) sb_put(&f, tail, tail_n);
     for (size_t at = 0; at < f.n;) { ssize_t w = write(1, f.p + at, f.n - at); if (w <= 0) break; at += (size_t) w; }
     free(f.p);
   } else {
@@ -640,12 +644,26 @@ static void bridge_frame(const char *s, size_t n) {
 
 /* ---- the frame cutter over fd 1 ---- */
 static const char FPFX[] = "\x1b_vshost ";
-static int FST, FPM;  /* 0 bytes pass; 1 FPM bytes of the prefix seen; 2 in a frame; 3 in a frame, ESC seen */
-static sbuf FBUF;
+static int FST, FPM;  /* 0 bytes pass; 1 FPM bytes of the prefix seen; 2 in a frame; 3 in a frame, ESC seen; 4 in a
+                       * frame's tail, FWANT bytes still to come */
+static sbuf FBUF, FTAIL;
+static size_t FWANT, FJSON;   /* FJSON: where the json starts in FBUF (after a `#n ` tail count) */
 static void bridge_write(const uint8_t *p, size_t n) {
   sbuf out = {0};
   for (size_t i = 0; i < n; i++) {
     char c = (char) p[i];
+    if (FST == 4) {   /* a tail: taken by count, as many bytes of this write as it still wants, in one copy */
+      size_t k = n - i < FWANT ? n - i : FWANT;
+      sb_put(&FTAIL, p + i, k);
+      FWANT -= k;
+      i += k - 1;
+      if (!FWANT) {
+        bridge_frame(FBUF.p + FJSON, FBUF.n - FJSON, FTAIL.p ? FTAIL.p : "", FTAIL.n);
+        FBUF.n = FTAIL.n = 0;
+        FST = 0;
+      }
+      continue;
+    }
     switch (FST) {
       case 0:
         if (c == 0x1b) { FST = 1; FPM = 1; } else sb_c(&out, c);
@@ -665,7 +683,15 @@ static void bridge_write(const uint8_t *p, size_t n) {
       default:
         if (c == '\\') {
           if (out.n) { for (size_t at = 0; at < out.n;) { ssize_t w = write(1, out.p + at, out.n - at); if (w <= 0) break; at += (size_t) w; } out.n = 0; }
-          bridge_frame(FBUF.p ? FBUF.p : "", FBUF.n);
+          if (FBUF.n && FBUF.p[0] == '#') {   /* `#n <json>`: n bytes of tail follow the frame's end */
+            size_t q = 1, want = 0;
+            while (q < FBUF.n && FBUF.p[q] >= '0' && FBUF.p[q] <= '9') want = want * 10 + (size_t) (FBUF.p[q++] - '0');
+            if (q < FBUF.n && FBUF.p[q] == ' ') q++;
+            FJSON = q;
+            FTAIL.n = 0;
+            if (want) { FWANT = want; FST = 4; break; }
+            bridge_frame(FBUF.p + q, FBUF.n - q, "", 0);
+          } else bridge_frame(FBUF.p ? FBUF.p : "", FBUF.n, 0, 0);
           FBUF.n = 0;
           FST = 0;
         } else {

@@ -50,7 +50,10 @@ const wasi = {
     while (avail() === 0 && !closed()) waitInput(Infinity);
     let ri = Atomics.load(ctl, 1);
     for (let i = 0; i < n; i++) { const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true);
-      for (let k = 0; k < len && avail() > 0; k++) { m[p + k] = data[ri % SIZE]; ri = (ri + 1) | 0; Atomics.store(ctl, 1, ri); got++; } }
+      // what the ring holds, up to len, in one or two copies around its wrap, the read index stored once
+      const k = Math.min(len, avail()), at = ((ri % SIZE) + SIZE) % SIZE, first = Math.min(k, SIZE - at);
+      m.set(data.subarray(at, at + first), p); if (k > first) m.set(data.subarray(0, k - first), p + first);
+      ri = (ri + k) | 0; Atomics.store(ctl, 1, ri); got += k; }
     v.setUint32(nread, got, true); return 0;
   },
   fd_pread(fd, iovs, n, offset, nread) {   // fd_read at an offset, the position left where it was (the runtime's wasi/pread!)

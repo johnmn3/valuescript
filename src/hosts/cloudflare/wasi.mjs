@@ -33,7 +33,7 @@ export class Program {
     this.out = opts.out || ((b) => console.log(dec.decode(b)));
     this.err = opts.err || ((b) => console.error(dec.decode(b)));
     this.inq = []; this.inBytes = 0; this.closed = false; this.waiters = [];
-    this.buf = new Uint8Array(0); this.mem = null; this.exited = null; this.trap = null;
+    this.buf = new Uint8Array(0); this.held = null; this.mem = null; this.exited = null; this.trap = null;
     this.inflight = new Set();                                      // the rids of the platform calls not answered yet (Live.idle)
   }
 
@@ -120,14 +120,30 @@ export class Program {
   }
   wake() { const w = this.waiters; this.waiters = []; for (const r of w) r(); }
   deliver(msg) { const b = enc.encode(JSON.stringify(msg) + '\n'); this.inq.push(b); this.inBytes += b.length; this.wake(); }
+  // a message with a TAIL (vs.host THE WIRE, BYTES CROSS AS BYTES): its line says "bytes": n and the n raw bytes follow,
+  // queued as they are — fd_read copies them into the program's memory, the one copy
+  deliverTail(msg, bytes) {
+    const b = enc.encode(JSON.stringify({ ...msg, bytes: bytes.length }) + '\n');
+    this.inq.push(b); this.inBytes += b.length;
+    if (bytes.length) { this.inq.push(bytes); this.inBytes += bytes.length; }
+    this.wake();
+  }
   end() { this.closed = true; this.wake(); }
   answer(rid, v) { if (rid != null) { this.inflight.delete(rid); this.deliver({ t: 'ans', r: rid, v }); } }
+  answerTail(rid, v, bytes) { if (rid != null) { this.inflight.delete(rid); this.deliverTail({ t: 'ans', r: rid, v }, bytes); } }
   fail(rid, e) { if (rid != null) { this.inflight.delete(rid); this.deliver({ t: 'ans', r: rid, error: String(e && e.message ? e.message : e) }); } }
 
-  // ── the program's stdout: frames to dispatch, every other byte through ──
+  // ── the program's stdout: frames to dispatch, every other byte through. A frame `ESC _ vshost SP #<n> SP <json> ESC \`
+  // has a TAIL: the n bytes after its end are its op's binary argument, its last (vs.host THE WIRE), taken by count ──
   take(bytes) {
     const b = new Uint8Array(this.buf.length + bytes.length); b.set(this.buf); b.set(bytes, this.buf.length); this.buf = b;
     for (;;) {
+      if (this.held) {
+        const [op, n] = this.held;
+        if (this.buf.length < n) return;
+        const tail = this.buf.slice(0, n); this.buf = this.buf.slice(n); this.held = null;
+        this.dispatch(op, tail); continue;
+      }
       const i = indexOf(this.buf, OPEN);
       if (i < 0) {
         let keep = 0;
@@ -142,20 +158,24 @@ export class Program {
       const j = indexOf(this.buf, CLOSE, i + OPEN.length);
       if (j < 0) { this.buf = this.buf.slice(i); return; }
       const text = dec.decode(this.buf.subarray(i + OPEN.length, j)); this.buf = this.buf.slice(j + CLOSE.length);
-      try { this.dispatch(JSON.parse(text)); } catch (e) { console.error('vs.host: bad frame:', e); }
+      const m = /^#(\d+) /.exec(text);
+      let op; try { op = JSON.parse(m ? text.slice(m[0].length) : text); } catch (e) { console.error('vs.host: bad frame:', e); continue; }
+      if (m) this.held = [op, Number(m[1])]; else this.dispatch(op);
     }
   }
-  dispatch([rid, family, verb, ...args]) {
+  dispatch([rid, family, verb, ...args], tail) {                   // a frame's tail, when it has one, is the op's last argument
     if (this.retired) return;                                       // a retired program makes no platform call (Live.retire)
     const f = this.ops[family] && this.ops[family][verb];
     if (!f) { this.fail(rid, `no op ${family}/${verb}`); return; }
     if (rid != null) this.inflight.add(rid);
+    if (tail) args.push(tail);
     try { const r = f(rid, ...args); if (r && typeof r.catch === 'function') r.catch((e) => this.fail(rid, e)); }
     catch (e) { this.fail(rid, e); }
   }
 }
 
-// a Response as an op's answer: {status, headers, body} — the body UTF-8 text, or base64 text for enc "b64"
+// a Response as an op's answer: {status, headers, body} — the body UTF-8 text, or base64 text for enc "b64" (enc "bytes":
+// the caller answers with answerTail, bodyBytes below)
 export async function shape(r, enc) {
   let body;
   if (enc === 'b64') { const u = new Uint8Array(await r.arrayBuffer()); let bin = ''; for (const b of u) bin += String.fromCharCode(b); body = btoa(bin); }
@@ -176,9 +196,13 @@ function randomHex(n) {
 export const commonOps = {
   random: { bytes(rid, n) { this.answer(rid, randomHex(n)); } },
   fetch: {
-    get(rid, url, method, headers, body, enc, cf, benc) {    // cf: the platform's own fetch option, handed over verbatim; benc 'b64': the body is base64 text of the bytes to send
-      return fetch(url, { method, headers, body: body == null ? undefined : benc === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body, ...(cf != null ? { cf } : {}) })
-        .then(async (r) => this.answer(rid, await shape(r, enc)))
+    // cf: the platform's own fetch option, handed over verbatim; benc 'b64': the body is base64 text of the bytes to send;
+    // benc 'bytes': the body is the frame's tail; enc 'bytes': the answer's body is its tail ("body" null), never text
+    get(rid, url, method, headers, body, enc, cf, benc, tail) {
+      return fetch(url, { method, headers, body: benc === 'bytes' ? tail : body == null ? undefined : benc === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body, ...(cf != null ? { cf } : {}) })
+        .then(async (r) => enc === 'bytes'
+          ? this.answerTail(rid, { status: r.status, headers: Object.fromEntries(r.headers), body: null }, new Uint8Array(await r.arrayBuffer()))
+          : this.answer(rid, await shape(r, enc)))
         .catch((e) => this.fail(rid, e));
     },
   },

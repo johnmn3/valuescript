@@ -17,3 +17,15 @@
 
 (let [r (host/fetch (str "http://127.0.0.1:" (System/getenv "REFUSED_PORT") "/"))]
   (println (str "refused:" (if (contains? r :error) "error" "no-error") "|" (contains? r :status))))
+
+;; U1 — bytes cross as bytes: the body as a binary (:as :bytes), a binary body sent as its raw bytes
+(def all-bytes (apply binary (range 256)))
+
+(let [g (host/fetch (str base "/bytes256") {:as :bytes})
+      b (:body g)]
+  (println (str "bytes-get:" (:status g) "|" (binary? b) "|" (count b) "|" (= b all-bytes))))
+
+(let [p (host/fetch (str base "/echo") {:method "POST" :headers {"content-type" "application/octet-stream"}
+                                        :body all-bytes :as :bytes})
+      b (:body p)]
+  (println (str "bytes-post:" (:status p) "|" (binary? b) "|" (count b) "|" (= b all-bytes))))

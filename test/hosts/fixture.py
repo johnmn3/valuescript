@@ -1,5 +1,5 @@
-"""a local HTTP fixture for the fetch drivers: GET /hello -> 200 "fixture body" + X-Fixture; POST /echo echoes the body;
-anything else 404"""
+"""a local HTTP fixture for the fetch drivers: GET /hello -> 200 "fixture body" + X-Fixture; GET /bytes256 -> the 256 byte
+values; GET /blob/<n> -> n bytes; POST /echo echoes the body; anything else 404"""
 import http.server
 import socket
 import threading
@@ -31,6 +31,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/hello":
             self.reply(200, "fixture body", {"X-Fixture": "yes"})
+        elif self.path == "/bytes256":                       # every byte value once (vs.host fetch :as :bytes)
+            self.reply(200, bytes(range(256)))
+        elif self.path.startswith("/blob/"):                 # /blob/<n>: n bytes, each its index mod 251 (the bench's bodies)
+            n = int(self.path[6:])
+            self.reply(200, bytes(i % 251 for i in range(n)))
         else:
             self.reply(404, "not here")
 
