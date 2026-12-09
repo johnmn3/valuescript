@@ -27,7 +27,13 @@
    2026-11-26 — the portable cipher ran a block at a time over persistent vectors)"
   [key iv data]
   (vb/ints (vs.core/rt-crypto-aes-ctr (run key) (run iv) (run data))))
-(defn xxh3-128 "the 16-byte XXH3-128 digest, big-endian hi then lo" [bs] (p/xxh3-128 bs))
+(defn xxh3-128
+  "the 16-byte XXH3-128 digest, big-endian hi then lo: the kernel's row (vs.core/rt-crypto-xxh3-128) — the network atom's
+   block address (doc/network-atoms/WIRE.md §5). MEASURED before (2026-12-08, the wasmtime leg): the portable
+   eve.net.xxh3 6.4-7.0 ms a call on 300 bytes; 2026-12-09, the Clojurians mirror's page: a channel click 40 s, 25 s of
+   it computing between its block fetches"
+  [bs]
+  (vb/ints (vs.core/rt-crypto-xxh3-128 (vb/of-ints (vec bs)))))
 (defn random-bytes "refused: a compiled VS program has no entropy source" [n]
   (throw (ex-info "eve.crypto/random-bytes: a compiled ValueScript program has no entropy source (VS's docs/abi.md)"
                   {:n n})))
