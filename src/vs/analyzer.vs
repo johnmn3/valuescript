@@ -1807,24 +1807,53 @@
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
       (let [n (form-count x)] (loop [i 0] (if (< i n) (if (form-reads-local? (form-nth x i) scope) true (recur (+ i 1))) false)))
     :else false))
+;; K6 (usermanager on cohost): a defn under a let — instaparse.cfg's `(let [string-reader …] (defn safe-read-string …))`
+;; — is the same def: defn's expansion puts its metadata on the name (macros.vs defn-name-meta), so "no metadata on the
+;; name" sent every such defn to vs-def-core and stopped `E … vs.jit-wasm/emit-gap` at stage 4 (MEASURED, dev image
+;; d73a1de7f5f302a5: `(let [z 7] (defn g1 [s] (str s z)))`). A named or docstring'd def reading a local lowers too, its var
+;; taking the metadata vs-def-core gives it (prog-h-def-meta!, the pending defn meta consumed as there), and its name is a
+;; value def: no fn is compiled under it, so a bare call reaches the root through the var (note-value-def!).
+(defn def-local-init-idx [form]
+  (let [n (form-count form)]
+    (cond (= n 3) 2
+          (and (= n 4) (js-string? (form-nth form 2))) 3
+          :else nil)))
 (defn def-reads-local? [form scope]
-  (and (= (form-count form) 3)
-       (reader-symbol? (form-nth form 1))
-       (nil? (reader-symbol-meta (form-nth form 1)))
-       (form-reads-local? (form-nth form 2) scope)))
-(defn def-local-form [form]
-  (let [v (make-list (accumulator-2 (reader-symbol "var") (form-nth form 1)))]
+  (let [i (def-local-init-idx form)]
+    (and (not (nil? i))
+         (reader-symbol? (form-nth form 1))
+         (form-reads-local? (form-nth form i) scope))))
+(defn def-local-form [form ns dmeta]
+  (let [nsym (form-nth form 1)
+        i (def-local-init-idx form)
+        v (make-list (accumulator-2 (reader-symbol "var") nsym))
+        vm (if (user-def-meta? ns) (def-var-meta-form nsym (if (= i 3) (form-nth form 2) nil) ns dmeta false) nil)
+        avr (make-list (accumulator-3 (reader-symbol "alter-var-root") v
+                                      (make-list (accumulator-3 (reader-symbol "fn")
+                                                                (make-vector (accumulator-1 (reader-symbol "_")))
+                                                                (form-nth form i)))))]
     (make-list
-      (accumulator-3 (reader-symbol "do")
-                     (make-list (accumulator-3 (reader-symbol "alter-var-root") v
-                                               (make-list (accumulator-3 (reader-symbol "fn")
-                                                                         (make-vector (accumulator-1 (reader-symbol "_")))
-                                                                         (form-nth form 2)))))
-                     v))))
+      (if vm
+        (accumulator-4 (reader-symbol "do") avr
+                       (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
+                                                 (make-list (accumulator-2 (reader-symbol "var") nsym)) vm))
+                       v)
+        (accumulator-3 (reader-symbol "do") avr v)))))
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
-    (do (ns-add-def ns (cljs-spelled ns (reader-symbol-name (form-nth form 1))))
-        (vs-analyze (def-local-form form) scope ns opts))
+    (let [nsym (form-nth form 1)
+          name (cljs-spelled ns (reader-symbol-name nsym))
+          pk @def-meta-kind
+          dmeta (if (= pk "defn") @def-meta-form nil)
+          _p (if (= pk "defn") (do (reset! def-meta-kind nil) (reset! def-meta-form nil)) nil)
+          _pv (if (or (meta-form-private? (reader-symbol-meta-form nsym)) (meta-form-private? dmeta))
+                (vs.analyzer-scope/nsc-mark-private! ns name)
+                nil)]
+      (ns-add-def ns name)
+      (if (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")
+        nil
+        (vs.analyzer-scope/nsc-add-def! ns (str "--vs-value/" name)))
+      (vs-analyze (def-local-form form ns dmeta) scope ns opts))
     (vs-def-core form scope ns opts)))
 (defn vs-def-core [form scope ns opts]
   (let [name-sym (form-nth form 1)]
