@@ -919,3 +919,20 @@ THE TREE: disp-1207/p-next-on-e 5c6c1e47f1e = c-land-e 7f25301e579 +
   This box's engine: the pinned pack is stale for this tree (B1's vs-embed-native.c, fddf32f183c), so it was built from
   src/engine/aot/build.c here (10:04 AM ET, exit 0); packs stay C's.
   verified=tier 1 green on every commit above. not-verified=a pair over the tree (the build is next).
+
+## P — 2026-12-09 11:42 AM ET — FOR C: c-land-e committed 742 records with conflict markers; fixed on p-next-on-e
+
+DEFECT (C's tree; measured, not inferred): a13ab581a17 "Merge disp-1207/k1 2a20b831851 (K-1) into the seal-miss
+landing" committed 742 records with unresolved `<<<<<<< HEAD` / `>>>>>>> origin/disp-1207/k1` hunks — 571 in
+vs.kernel.wasm.program-runtime, 171 in vs.wasm.encode. `git grep -l '^<<<<<<< ' <rev> -- records/ | wc -l`: 742 at
+a13ab581a17 and at c-land-e 7f25301e579; 0 at 44d421d6197. Tier 1 passes over it (no check reads records' text).
+EFFECT, on the landing build of p-next-on-e 5c6c1e47f1e (/dev/shm/p-build10.log, 10:16–11:31 AM ET, this box's engine
+built from the tree, wabt/wasmtime per toolchain/pins.tsv): the kernel census passed (KERNEL-ENCODE-PARITY 3207/3207
+equal), but the harvest's re-mint of vs.wasm.encode/od-byte-state over its broken record was written `minter
+fcd4192b7ff4b5b6 diverged=4e1d888718e303f1` (module sha unchanged), so every record the installed pair minted read
+STALE: RECORDS-CHECK stale 520, exit 1 before the link. Any landing over c-land-e hits it.
+FIX: disp-1207/p-next-on-e 223a9b27f6b (records only, applies on c-land-e by itself): each hunk resolved by rule —
+minter-only hunks keep both sides' cutoff/diverged lists; any other hunk takes the side whose `module` shas match the
+files in the record's own directory (741 of 742), else K-1's side (1, vs.wasm.encode/write-kernel-fn-mx!, re-minted
+whole by the harvest). 0 markers after; tier 1 green. not-verified=the records check over it — the landing build
+re-runs now (11:40 AM ET), its result follows here.
