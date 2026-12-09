@@ -28640,9 +28640,10 @@
            ;; tripped at d's `(mapv realized? ps)`: "No implementation of method: :-entry of protocol:
            ;; #'eve.thread.future/IFuture found for class: clojure.lang.AFunction" (the test requires vs.thread for
            ;; thread-future; `(realized? p)` called direct was core's and passed)
-           ;; Nor is a name on the analyzer's own CORE-NAME ROSTER ($core_roster_p, header cell 508: the table $iscv scans
-           ;; for the analyzer's `core-var?`): that roster is exactly why the read is bare, and a LINKED program carries no
-           ;; VSYM (vars.vs vt_root), so $img_fnp is 0 there for every name. MEASURED before (landing 10ff, the wasmtime
+           ;; Nor is a name on the analyzer's own CORE-NAME ROSTER ($core_roster_p, at the module's end — a defn's place is
+           ;; its function index; header cell 508: the table $iscv scans for the analyzer's `core-var?`): that roster is
+           ;; exactly why the read is bare, and a LINKED program carries no VSYM (vars.vs vt_root), so $img_fnp is 0 there
+           ;; for every name. MEASURED before (landing 10ff, the wasmtime
            ;; leg, 2026-12-08 5:15 PM ET): with the $img_fnp test alone, core_value_read_test 3 passed 7 failed and
            ;; promise_atom_test 28 passed 1 failed — the same `(mapv realized? ps)` trip. The roster is read only for a hit.
            (wasm/when (wasm/zero? (img_fnp name))
@@ -28651,21 +28652,6 @@
                (wasm/when (core_roster_p name) (wasm/return 0))
                (wasm/drop (vars/vr-set name v))
                (wasm/return v))))
-         0))
-     ;; is the bare name nm on the analyzer's core-name roster — header cell 508, [n][pad][off×n] over STRING_LEAF images
-     ;; of core_vars.vs core-var-table ∪ intern.vs's core band, the table $iscv scans for `core-var?`? 0 when the image
-     ;; carries no roster ($iscv traps there: the analyzer cannot run without it; a value read can)
-     (wasm/defn- core_roster_p [nm]
-       (wasm/let [t 0 n 0 i 0]
-         (wasm/set! t (wasm/i32-load 508))
-         (wasm/when (wasm/zero? t) (wasm/return 0))
-         (wasm/set! n (wasm/i32-load t))
-         (wasm/block done
-           (wasm/loop L
-             (wasm/br-if done (wasm/>=u i n))
-             (wasm/when (str_content_eq (wasm/i32-load (wasm/+ (wasm/+ t 8) (wasm/shl i 2))) nm) (wasm/return 1))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br L)))
          0))
      ;; `lookup-value` [name] — the SAME lookup for the UNI frame, which has no getvar import: the stage-4
      ;; pre-pass ($sv_walk) rewrites a value-position IRSymRef into `(lookup-value "<name>")`, a call-by-name
@@ -94961,6 +94947,21 @@
        (wasm/when (wasm/not= n 1) (wasm/return 0))
        (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
        (wasm/< (typed_kind x) 2))
+     ;; is the bare name nm on the analyzer's core-name roster — header cell 508, [n][pad][off×n] over STRING_LEAF images
+     ;; of core_vars.vs core-var-table ∪ intern.vs's core band, the table $iscv scans for `core-var?`? 0 when the image
+     ;; carries no roster ($iscv traps there: the analyzer cannot run without it; a value read can)
+     (wasm/defn- core_roster_p [nm]
+       (wasm/let [t 0 n 0 i 0]
+         (wasm/set! t (wasm/i32-load 508))
+         (wasm/when (wasm/zero? t) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load t))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>=u i n))
+             (wasm/when (str_content_eq (wasm/i32-load (wasm/+ (wasm/+ t 8) (wasm/shl i 2))) nm) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         0))
      ;; ── THE READER KEYWORD ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
