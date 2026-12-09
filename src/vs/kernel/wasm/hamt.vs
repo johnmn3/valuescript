@@ -154,13 +154,10 @@
      ;; Bitmap + node-field primitives
      ;; ============================================================
 
-     ;; popcount32 — population count (Kernighan parallel-bit-sum variant).
+     ;; popcount32 — population count: wasm's own i32.popcnt (THE GET'S DESCENT, P 2026-12-09: the parallel bit-sum it
+     ;; replaces gave the same count in 12 ops where the instruction is one; alloc.vs already counts bitmap words with it).
      (wasm/defn popcount32 [x]
-       (wasm/set! x (wasm/- x (wasm/bit-and (wasm/shr-u x 1) 1431655765)))
-       (wasm/set! x (wasm/+ (wasm/bit-and x 858993459)
-                      (wasm/bit-and (wasm/shr-u x 2) 858993459)))
-       (wasm/shr-u (wasm/* (wasm/bit-and (wasm/+ x (wasm/shr-u x 4)) 252645135)
-                     16843009) 24))
+       (wasm/i32-popcnt x))
 
      ;; mask_hash — extract a 5-bit slice starting at `shift` bits into
      ;; the 128-bit key hash at `hash_off` (in $data).
@@ -231,35 +228,34 @@
                       (wasm/+ (wasm/* cc (wasm/global-get EXTCID_CORE))
                            (wasm/* dc (wasm/global-get HASH_SIZE))))))
 
-     ;; hashes_equal — 16-byte byte-equality.
+     ;; hashes_equal — 16-byte equality, as two 8-byte words (THE GET'S DESCENT: the same 16 bytes compared, 1 when all
+     ;; are equal; a byte loop of 16 compares and branches before. MEASURED before, pair 220fc409133a1236, perf
+     ;; --call-graph dwarf of a multimethod loop over {:kind :a} (/dev/shm/p-prof/Gmm.data): 3.9 % of the loop)
      (wasm/defn- hashes_equal [a b]
-       (wasm/let [i :- :i32 0
-               eq :- :i32 1]
-         (wasm/block d
-           (wasm/loop cmp
-             (wasm/br-if d (wasm/>=u i 16))
-             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ a i) :memory data)
-                             (wasm/i32-load8-u (wasm/+ b i) :memory data))
-               (wasm/set! eq 0)
-               (wasm/br d))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br cmp)))
-         eq))
+       (wasm/bit-and (wasm/= (wasm/i64-load a :memory data) (wasm/i64-load b :memory data))
+                     (wasm/= (wasm/i64-load (wasm/+ a 8) :memory data) (wasm/i64-load (wasm/+ b 8) :memory data))))
 
-     ;; bytes_equal — arbitrary-length byte comparison.
+     ;; bytes_equal — arbitrary-length byte comparison: 8 bytes a step while 8 remain, then the tail a byte at a time — the
+     ;; same bytes compared as the byte loop it replaces, none past len (THE GET'S DESCENT)
      (wasm/defn- bytes_equal [a b len]
-       (wasm/let [i :- :i32 0
-               eq :- :i32 1]
+       (wasm/let [i :- :i32 0]
+         (wasm/block w
+           (wasm/loop wl
+             (wasm/br-if w (wasm/>u (wasm/+ i 8) len))
+             (wasm/when (wasm/not= (wasm/i64-load (wasm/+ a i) :memory data)
+                                   (wasm/i64-load (wasm/+ b i) :memory data))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 8))
+             (wasm/br wl)))
          (wasm/block d
            (wasm/loop cmp
              (wasm/br-if d (wasm/>=u i len))
              (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ a i) :memory data)
                              (wasm/i32-load8-u (wasm/+ b i) :memory data))
-               (wasm/set! eq 0)
-               (wasm/br d))
+               (wasm/return 0))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br cmp)))
-         eq))
+         1))
 
      ;; skip_to_kv — walk `di` kv entries from `kv_base`. Each entry
      ;; is [klen:i32 kbytes vlen:i32 vbytes].
@@ -374,7 +370,7 @@
                            (wasm/+ 4 (wasm/global-get EXTCID_CORE)) :memory data)   ;; the count and the child slot
          t))
 
-     ;; node_get — recursive HAMT descent. Returns 1 if the key was
+     ;; node_get — HAMT descent. Returns 1 if the key was
      ;; found at or below `node` (and writes val_off,val_len to
      ;; `out_off`+0 and `out_off`+4); returns 0 on miss.
      ;;
@@ -382,13 +378,20 @@
      ;; `key_off` / `key_len` are the key bytes in $data.
      ;; `shift` is the current bit-offset into the hash (0 at root,
      ;; +5 per level).
+     ;; THE GET'S DESCENT (P, 2026-12-09): one loop over the levels where each level was a tail call of its own, and the
+     ;; node readers written out in place — read_data_bm, read_node_bm, bitpos/mask_hash, popcount32 (i32.popcnt),
+     ;; has_bit, get_index, read_key_hash_off, kv_start, skip_to_kv and hashes_equal (two 8-byte words) — the same loads in
+     ;; the same order, the same answer. The native engine inlines no call, so each reader was a call a level. MEASURED
+     ;; before (pair 220fc409133a1236, perf --call-graph dwarf of `(mm x)` over {:kind :a}, a multimethod on
+     ;; `(fn [x] (:kind x))`, /dev/shm/p-prof/Gmm.data): hm_get 12 % of the loop, its readers' calls about half of it;
+     ;; every keyword and integer get (kw-lookup, map-get-int, a multimethod's reader keyword) probes here.
      (wasm/defn- node_get [node kh key_off key_len shift out_off]
-       (wasm/let [tag :- :i32 (wasm/i32-load8-u (wasm/+ node 256) :memory data)
-               data_bm :- :i32 (read_data_bm node)
-               node_bm :- :i32 (read_node_bm node)
-               bit :- :i32 (bitpos kh shift)
-               cc :- :i32 (popcount32 node_bm)
-               dc :- :i32 (popcount32 data_bm)
+       (wasm/let [tag :- :i32 0
+               data_bm :- :i32 0
+               node_bm :- :i32 0
+               bit :- :i32 0
+               cc :- :i32 0
+               dc :- :i32 0
                ci :- :i32 0
                di :- :i32 0
                child_off :- :i32 0
@@ -398,70 +401,103 @@
                stored_key_len :- :i32 0
                stored_key_off :- :i32 0
                stored_val_off :- :i32 0
-               stored_val_len :- :i32 0]
-         ;; P7 (eve/doc/network-atoms/IMPL-PLAN.md §4.5): this thread's read Bloom marks the node the lookup ENDS in (eve.vs
-         ;; _rb_note) — a collision bucket, or a bitmap node whose slot for the key holds no child subtree — never one it
-         ;; descends through
-         (wasm/when (wasm/global-get ThreadUnsafe_EVE_READ_BLOOM)
-           (wasm/when (wasm/bit-or (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION)) (wasm/zero? (has_bit node_bm bit)))
-             (_rb_note node)))
-         ;; Collision bucket: scan entries by key
-         ;; bytes, as eve's nodeGet does (no hash compare — entries share
-         ;; the bucket's hash). ci reused as the count, di as the
-         ;; cursor; the bitmap bindings above read in-bounds garbage
-         ;; off the collision header and go unused in this arm.
-         (wasm/when (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION))
-           (wasm/set! ci (wasm/i32-load8-u
-                        (wasm/+ node (wasm/global-get HAMTK_COLL_COUNT_OFF))
-                        :memory data))
-           (wasm/set! kv_off (wasm/+ node
-                               (wasm/global-get HAMTK_COLL_ENTRIES_OFF)))
-           (wasm/block coll_done
-             (wasm/loop coll_step
-               (wasm/br-if coll_done (wasm/>=u di ci))
-               (wasm/set! stored_key_len (wasm/i32-load kv_off :memory data))
-               (wasm/set! stored_key_off (wasm/+ kv_off 4))
-               (wasm/set! stored_val_off (wasm/+ stored_key_off stored_key_len))
-               (wasm/set! stored_val_len
-                       (wasm/i32-load stored_val_off :memory data))
-               (wasm/when (wasm/= stored_key_len key_len)
-                 (wasm/when (bytes_equal key_off stored_key_off key_len)
-                   (wasm/i32-store out_off (wasm/+ stored_val_off 4)
-                                :memory data)
-                   (wasm/i32-store (wasm/+ out_off 4) stored_val_len
-                                :memory data)
-                   (wasm/return 1)))
-               (wasm/set! kv_off (wasm/+ stored_val_off (wasm/+ 4 stored_val_len)))
-               (wasm/set! di (wasm/+ di 1))
-               (wasm/br coll_step)))
-           (wasm/return 0))
-         ;; If this slot holds a child subtree, descend.
-         (wasm/when (has_bit node_bm bit)
-           (wasm/set! ci (get_index node_bm bit))
-           (wasm/set! child_off (read_child_off node ci))
-           (wasm/when (wasm/zero? child_off) (wasm/return 0))
-           (wasm/return (node_get child_off kh key_off key_len
-                               (wasm/+ shift (wasm/global-get SHIFT_STEP))
-                               out_off)))
-         ;; Otherwise try the inline-data slot.
-         (wasm/when (has_bit data_bm bit)
-           (wasm/set! di (get_index data_bm bit))
-           (wasm/set! stored_hash_off (read_key_hash_off node cc di))
-           (wasm/when (wasm/zero? (hashes_equal kh stored_hash_off))
+               stored_val_len :- :i32 0
+               bi :- :i32 0
+               combined :- :i32 0]
+         (wasm/loop level
+           (wasm/set! tag (wasm/i32-load8-u (wasm/+ node 256) :memory data))
+           (wasm/set! data_bm (wasm/i32-load (wasm/+ node (wasm/global-get NODE_DATA_BM_OFF)) :memory data))
+           (wasm/set! node_bm (wasm/i32-load (wasm/+ node (wasm/global-get NODE_NODE_BM_OFF)) :memory data))
+           ;; bitpos: 1 << mask_hash(kh, shift) — the 5-bit slice, the last digest byte read alone (mask_hash's clamp)
+           (wasm/set! bi (wasm/shr-u shift 3))
+           (wasm/if (wasm/>=u bi (wasm/- (wasm/global-get HASH_SIZE) 1))
+             (wasm/set! combined
+                     (wasm/i32-load8-u (wasm/+ kh (wasm/- (wasm/global-get HASH_SIZE) 1)) :memory data))
+             (wasm/set! combined
+                     (wasm/bit-or
+                       (wasm/i32-load8-u (wasm/+ kh bi) :memory data)
+                       (wasm/shl (wasm/i32-load8-u (wasm/+ kh (wasm/+ bi 1)) :memory data) 8))))
+           (wasm/set! bit (wasm/shl 1 (wasm/bit-and (wasm/shr-u combined (wasm/bit-and shift 7)) 31)))
+           (wasm/set! cc (wasm/i32-popcnt node_bm))
+           (wasm/set! dc (wasm/i32-popcnt data_bm))
+           ;; P7 (eve/doc/network-atoms/IMPL-PLAN.md §4.5): this thread's read Bloom marks the node the lookup ENDS in (eve.vs
+           ;; _rb_note) — a collision bucket, or a bitmap node whose slot for the key holds no child subtree — never one it
+           ;; descends through
+           (wasm/when (wasm/global-get ThreadUnsafe_EVE_READ_BLOOM)
+             (wasm/when (wasm/bit-or (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION))
+                                     (wasm/zero? (wasm/bit-and node_bm bit)))
+               (_rb_note node)))
+           ;; Collision bucket: scan entries by key
+           ;; bytes, as eve's nodeGet does (no hash compare — entries share
+           ;; the bucket's hash). ci reused as the count, di as the
+           ;; cursor; the bitmap reads above read in-bounds garbage
+           ;; off the collision header and go unused in this arm.
+           (wasm/when (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION))
+             (wasm/set! ci (wasm/i32-load8-u
+                          (wasm/+ node (wasm/global-get HAMTK_COLL_COUNT_OFF))
+                          :memory data))
+             (wasm/set! di 0)
+             (wasm/set! kv_off (wasm/+ node
+                                 (wasm/global-get HAMTK_COLL_ENTRIES_OFF)))
+             (wasm/block coll_done
+               (wasm/loop coll_step
+                 (wasm/br-if coll_done (wasm/>=u di ci))
+                 (wasm/set! stored_key_len (wasm/i32-load kv_off :memory data))
+                 (wasm/set! stored_key_off (wasm/+ kv_off 4))
+                 (wasm/set! stored_val_off (wasm/+ stored_key_off stored_key_len))
+                 (wasm/set! stored_val_len
+                         (wasm/i32-load stored_val_off :memory data))
+                 (wasm/when (wasm/= stored_key_len key_len)
+                   (wasm/when (bytes_equal key_off stored_key_off key_len)
+                     (wasm/i32-store out_off (wasm/+ stored_val_off 4)
+                                  :memory data)
+                     (wasm/i32-store (wasm/+ out_off 4) stored_val_len
+                                  :memory data)
+                     (wasm/return 1)))
+                 (wasm/set! kv_off (wasm/+ stored_val_off (wasm/+ 4 stored_val_len)))
+                 (wasm/set! di (wasm/+ di 1))
+                 (wasm/br coll_step)))
              (wasm/return 0))
-           (wasm/set! kv_base (kv_start node cc dc))
-           (wasm/set! kv_off (skip_to_kv kv_base di))
-           (wasm/set! stored_key_len (wasm/i32-load kv_off :memory data))
-           (wasm/set! stored_key_off (wasm/+ kv_off 4))
-           (wasm/when (wasm/= stored_key_len key_len)
-             (wasm/when (bytes_equal key_off stored_key_off key_len)
-               (wasm/set! stored_val_off (wasm/+ stored_key_off stored_key_len))
-               (wasm/set! stored_val_len
-                       (wasm/i32-load stored_val_off :memory data))
-               (wasm/i32-store out_off (wasm/+ stored_val_off 4) :memory data)
-               (wasm/i32-store (wasm/+ out_off 4) stored_val_len :memory data)
-               (wasm/return 1)))
-           (wasm/return 0))
+           ;; If this slot holds a child subtree, descend: the next level, as the tail call was.
+           (wasm/when (wasm/bit-and node_bm bit)
+             (wasm/set! ci (wasm/i32-popcnt (wasm/bit-and node_bm (wasm/- bit 1))))
+             (wasm/set! child_off (read_child_off node ci))
+             (wasm/when (wasm/zero? child_off) (wasm/return 0))
+             (wasm/set! node child_off)
+             (wasm/set! shift (wasm/+ shift (wasm/global-get SHIFT_STEP)))
+             (wasm/br level))
+           ;; Otherwise try the inline-data slot.
+           (wasm/when (wasm/bit-and data_bm bit)
+             (wasm/set! di (wasm/i32-popcnt (wasm/bit-and data_bm (wasm/- bit 1))))
+             (wasm/set! kv_base (wasm/+ node (wasm/+ (wasm/global-get NODE_CHILDREN_OFF)
+                                                     (wasm/* cc (wasm/global-get EXTCID_CORE)))))
+             (wasm/set! stored_hash_off (wasm/+ kv_base (wasm/* di (wasm/global-get HASH_SIZE))))
+             (wasm/when (wasm/not= (wasm/i64-load kh :memory data) (wasm/i64-load stored_hash_off :memory data))
+               (wasm/return 0))
+             (wasm/when (wasm/not= (wasm/i64-load (wasm/+ kh 8) :memory data)
+                                   (wasm/i64-load (wasm/+ stored_hash_off 8) :memory data))
+               (wasm/return 0))
+             ;; skip_to_kv: walk di kv entries — [klen:4][key][vlen:4][val] each — from the kv region's start
+             (wasm/set! kv_off (wasm/+ kv_base (wasm/* dc (wasm/global-get HASH_SIZE))))
+             (wasm/set! ci 0)
+             (wasm/block sk
+               (wasm/loop step
+                 (wasm/br-if sk (wasm/>=u ci di))
+                 (wasm/set! kv_off (wasm/+ kv_off (wasm/+ 4 (wasm/i32-load kv_off :memory data))))
+                 (wasm/set! kv_off (wasm/+ kv_off (wasm/+ 4 (wasm/i32-load kv_off :memory data))))
+                 (wasm/set! ci (wasm/+ ci 1))
+                 (wasm/br step)))
+             (wasm/set! stored_key_len (wasm/i32-load kv_off :memory data))
+             (wasm/set! stored_key_off (wasm/+ kv_off 4))
+             (wasm/when (wasm/= stored_key_len key_len)
+               (wasm/when (bytes_equal key_off stored_key_off key_len)
+                 (wasm/set! stored_val_off (wasm/+ stored_key_off stored_key_len))
+                 (wasm/set! stored_val_len
+                         (wasm/i32-load stored_val_off :memory data))
+                 (wasm/i32-store out_off (wasm/+ stored_val_off 4) :memory data)
+                 (wasm/i32-store (wasm/+ out_off 4) stored_val_len :memory data)
+                 (wasm/return 1)))
+             (wasm/return 0)))
          0))
 
      ;; hm_get — public key lookup.
@@ -477,7 +513,7 @@
      ;; (invariant A: no scratch); caller allocates + passes the 8 B
      ;; out buffer as a slab offset.
      (wasm/defn hm_get [root key_hash_off key_data_off key_data_len out_off]
-       (wasm/let [root_node :- :i32 (read_root_child root)]
+       (wasm/let [root_node :- :i32 (eve_slot_child (wasm/+ root (wasm/global-get ROOT_CHILD_OFF)))]   ;; read_root_child, in place
          (wasm/when (wasm/zero? root_node) (wasm/return 0))
          (node_get root_node key_hash_off key_data_off key_data_len
                    0 out_off)))
