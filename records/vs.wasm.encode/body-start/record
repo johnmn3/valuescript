@@ -2,11 +2,14 @@ vs-record 1
 name vs.wasm.encode/body-start
 source src/vs/wasm/encode.vs
 span sha256:b43a07182cfcd63b82efac6e356b4cb182700512e9fa7b43290bf320c20eecfa 158
-module fn fn.wasm sha256:5c007b63b73802935b4438520c10984a1546b1b88630ffb912dc7149269280fc 767 kind=1
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.form-runtime/formNth"
-leaf fn 2 "\x02:-"
-leaf fn 3 "values-equal"
+module fn fn.wasm sha256:4b2278c978bf05bae6f8501128d210f8e617df3ebf001289bf39fe3308a75064 693 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth-or"
+leaf fn 1 "\x02:-"
+leaf fn 2 "values-equal"
 inline vs.wasm.encode/typed?
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

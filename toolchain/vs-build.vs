@@ -40,7 +40,8 @@
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
             [vs.file :as file]
-            [vs.main.help :as help]))
+            [vs.main.help :as help]
+            [vs.main.seslink :as seslink]))
 
 (defn- fail [msg] (binding [*out* *err*] (println msg)) (System/exit 1))
 
@@ -621,59 +622,782 @@
 
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
+;; ── THE KERNEL CENSUS (was toolchain/kernel-census, bash + Python under wasmtime) ─────────────────────────────────────
+;; THE FOLD's per-defn encode census for one kernel port (U4.4 design §5 M1; U4.4-S2): the port's CONTEXT and defn
+;; spans by wat-port.vs `plan` (compiled over the installed pair, D4-59), then kernel-encode (<enc>, compiled by the
+;; caller) over each run of KERNEL_CENSUS_CHUNK defns (default 1: one defn a process), `jobs` processes at a time. Both
+;; modules run on the native launcher (`<aot> --host --dir <tree>::/`, the tree preopened at / as wasmtime's
+;; `--dir <tree>::/` did). Writes <d>/{context,defns,plan,plan.src,encode.out} and returns
+;; [rc "KERNEL-CENSUS: <port> <mode> · defns n · written k · refused r · failed f"]. Paths: d, port, enc relative to tree.
+
+(defn- tail-bytes [t n] (let [t (or t "")] (if (> (count t) n) (subs t (- (count t) n)) t)))
+
+(defn- kr-lines
+  "the `K `/`R ` lines of a text, each with its line end (grep -aE '^[KR] ')"
+  [t]
+  (apply str (keep (fn [l] (when (or (mp/starts-with? l "K ") (mp/starts-with? l "R ")) (str l "\n"))) (text-lines (or t "")))))
+
+(defn- census-encode!
+  "THE CENSUS'S ENCODE: the defn texts `texts` (each one form, in index order) by the encoder module `enc` against the
+   context <d>/context, <chunk> defns a process (KERNEL_CENSUS_CHUNK, default 1), `jobs` processes side by side; the
+   K/R lines into <d>/encode.out -> [0 the KERNEL-CENSUS line] (its `label`: the port, or the kernel)"
+  [tree aot label mode enc d jobs texts]
+  (let [at (fn [p] (str tree "/" p))
+        run (fn [module args opts] (host/proc-spawn (into [aot "--host" "--dir" (str tree "::/") (at module)] args) (merge {:cwd tree :in :null} opts)))
+        out (mp/buf) err! (fn [s] (mp/buf-add! out (str s "\n")))
+        n (count texts)
+        chunk (let [c (System/getenv "KERNEL_CENSUS_CHUNK")] (if (and c (not= c "")) (parse-long c) 1))
+        starts (vec (range 0 n chunk))
+        ;; the defn texts, <chunk> a file, each a vector of them
+        _ (doseq [s starts]
+            (file/write-file (at (str d "/chunk" s ".vs")) (str "[" (apply str (interpose "\n" (subvec texts s (min n (+ s chunk))))) "]")))
+        k1 (if (= mode "k1") ["k1"] [])
+        one (fn [s] (run enc (into [(str d "/context") (str d "/chunk" s ".vs") (str s)] k1)
+                         {:out :file :out-file (at (str d "/run" s ".out")) :err :file :err-file (at (str d "/run" s ".err"))}))
+        reap (fn [[s id]]
+               (let [r (host/proc-wait id)
+                     o (try (file/read-file (at (str d "/run" s ".out"))) (catch Exception e ""))
+                     e (try (file/read-file (at (str d "/run" s ".err"))) (catch Exception e ""))]
+                 (mp/delete! (at (str d "/run" s ".out"))) (mp/delete! (at (str d "/run" s ".err")))
+                 (if (= 0 (:exit r))
+                   (kr-lines o)
+                   (let [f (str "kernel-census: defns " s ".. rc " (:exit r) ": " (tail-bytes e 300))]
+                     (err! f) (str f "\n")))))
+        ;; THE CHUNKS SIDE BY SIDE: `jobs` at a time, each its own process over its own input; reaped in chunk
+        ;; order, by id (the corpus harvest is this process's child too: never wait on whichever ends first)
+        done (loop [todo starts live [] done []]
+               (cond
+                 (and (seq todo) (< (count live) jobs)) (recur (rest todo) (conj live [(first todo) (one (first todo))]) done)
+                 (seq live) (recur todo (subvec live 1) (conj done (reap (first live))))
+                 :else done))
+        enc-out (apply str done)
+        cnt (fn [pfx] (count (filter (fn [l] (mp/starts-with? l pfx)) (text-lines enc-out))))
+        line (str "KERNEL-CENSUS: " label " " mode " · defns " n " · written " (cnt "K ") " · refused " (cnt "R ")
+                  " · failed " (cnt "kernel-census: "))]
+    (file/write-file (at (str d "/encode.out")) enc-out)
+    [0 (str (mp/buf-str out) line "\n")]))
+
+(defn kernel-census!
+  [tree aot port mode enc d jobs]
+  (let [at (fn [p] (str tree "/" p))
+        pair (str tree "/src/vs/kernel/wasm")
+        run (fn [module args opts] (host/proc-spawn (into [aot "--host" "--dir" (str tree "::/") (at module)] args) (merge {:cwd tree :in :null} opts)))
+        out (mp/buf) err! (fn [s] (mp/buf-add! out (str s "\n")))]
+    (mkdirs! (at d))
+    (cond
+      (not (and (> (mp/file-size (str pair "/valuescript.wasm")) 0) (> (mp/file-size (str pair "/valuescript-core.wasm")) 0)))
+      [1 "kernel-census: the installed pair is absent"]
+
+      (and (not (> (mp/file-size (at (str d "/wat-port.wasm"))) 0))
+           (not= 0 (run-log! [(str tree "/bin/vs") "compile" "src/vs/kernel/wasm/wat-port.vs" "-o" (at (str d "/wat-port.wasm"))]
+                             {:cwd tree :env {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
+                                              "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")}}
+                             (at (str d "/compile-wat-port.log")))))
+      [1 (str "kernel-census: wat-port.vs did not compile (" (at (str d "/compile-wat-port.log")) ")")]
+
+      :else
+      (let [src (file/read-file (at port))
+            psha (sha/hex src)
+            ;; the plan is the PORT'S, kept only while the port's bytes are the ones it was made from (MEASURED before,
+            ;; 2026-11-23: boot.vs edited between two censuses into one work dir, the old spans cut the new source)
+            fresh (and (> (mp/file-size (at (str d "/defns"))) 0) (> (mp/file-size (at (str d "/context"))) 0)
+                       (= psha (try (file/read-file (at (str d "/plan.src"))) (catch Exception e ""))))
+            prc (if fresh
+                  0
+                  (:exit (host/proc-wait (run (str d "/wat-port.wasm") ["plan" port "65536" "--context" (str d "/context") "--defns" (str d "/defns")]
+                                              {:out :file :out-file (at (str d "/plan")) :err :file :err-file (at (str d "/plan.err"))}))))]
+        (if (not= prc 0)
+          [1 (str "kernel-census: plan rc " prc ": " (tail-bytes (try (file/read-file (at (str d "/plan.err"))) (catch Exception e "")) 400))]
+          (let [_ (when-not fresh (file/write-file (at (str d "/plan.src")) psha))
+                spans (mapv (fn [l] (let [w (split-words l)] [(parse-long (nth w 0)) (parse-long (nth w 1))]))
+                            (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns"))))))]
+            ;; the defn texts are the port's source bytes (byte spans, as `plan --defns` gives them)
+            (census-encode! tree aot port mode enc d jobs (mapv (fn [[a b]] (subs src a b)) spans))))))))
+
+;; the K lines' hex bodies (the parity reads them)
+(defn- hexval [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) (<= 65 c 70) (- c 55) :else (throw (ex-info "kernel-records: a body is no hex" {}))))
+(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (count h) 2)))))
+
+;; ── THE PORT'S WAT (was toolchain/dsl-emit, bash + Python under wasmtime) and THE PARITY (toolchain/kernel-encode-parity)
+;; The WAT of a kernel module's wasm-DSL port as vs.wasm.transpile/vs-to-wat writes it, one window of defns per process
+;; (wat-port.vs `plan` → `fns` windows of DSL_EMIT_BUDGET bytes of defn text, K1's synthesized tail alone → `preamble` and
+;; `exports` over the union of the defns' runtime ops → `(module <preamble> <defn>… <exports>)`, single spaces, an empty
+;; fragment dropped — vs-to-wat's single-shot text, byte for byte). A window whose process traps runs again from its
+;; first defn without a fragment (THE RESUME, Act 4 U4.2); a defn that traps as its process's first fails the emit. No
+;; emit cache: every defn is emitted (the cache changed no byte, only the wall). The WAT is the parity's input only:
+;; wabt 1.0.39 assembles it and every census body is held to its code entry.
+
+(defn- dsl-emit!
+  "-> [rc text] — <d>/port.wat from <port> by <drv> (wat-port.wasm), K1 (--keystream); paths relative to tree"
+  [tree aot drv port out d jobs]
+  (let [at (fn [p] (str tree "/" p))
+        run (fn [args log] (host/proc-spawn (into [aot "--host" "--dir" (str tree "::/") (at drv)] args)
+                                             {:cwd tree :in :null :out :file :out-file (at log) :err :file :err-file (at (str log ".err"))}))
+        budget (let [c (System/getenv "DSL_EMIT_BUDGET")] (if (and c (not= c "")) (parse-long c) 65536))
+        rd (fn [p] (try (file/read-file (at p)) (catch Exception e "")))
+        why (fn [log] (let [t (str (rd log) (rd (str log ".err")))
+                            l (first (filter (fn [l] (or (contains-text? l "RUN-TRIP") (contains-text? l "trap") (contains-text? l "Error"))) (text-lines t)))]
+                        (tail-bytes (or l (last-line t)) 300)))]
+    (delete-tree! (at d)) (mkdirs! (at d))
+    (if (not= 0 (:exit (host/proc-wait (run ["plan" port (str budget) "--keystream" "--spans" (str d "/spans") "--context" (str d "/context") "--defns" (str d "/defns")]
+                                           (str d "/plan")))))
+      [1 (str "plan failed: " (why (str d "/plan")))]
+      (let [n (parse-long (nth (split-words (first (text-lines (rd (str d "/plan"))))) 1))
+            sizes (mapv (fn [l] (let [w (split-words l)] (- (parse-long (nth w 1)) (parse-long (nth w 0)))))
+                        (remove (fn [l] (= l "")) (text-lines (rd (str d "/defns")))))
+            nall (inc n)
+            ;; consecutive defns while their text stays within the budget; K1's tail (defn n) alone
+            wins (reduce (fn [ws k]
+                           (let [sz (if (< k n) (nth sizes k) 0) [s c t] (peek ws)]
+                             (if (or (= k n) (empty? ws) (= (+ s c) n) (> (+ t sz) budget))
+                               (conj ws [k 1 sz])
+                               (conj (pop ws) [s (inc c) (+ t sz)]))))
+                         [] (range nall))
+            frag? (fn [k] (> (mp/file-size (at (str d "/f" k ".wat"))) 0))
+            round! (fn [todo]
+                     (loop [todo todo live [] failed []]
+                       (cond
+                         (and (seq todo) (< (count live) jobs))
+                         (let [[s c] (first todo) log (str d "/w" s ".log")]
+                           (recur (rest todo) (conj live [s c log (run ["fns" port (str d "/f") (str s) (str c) "--keystream" "--spans" (str d "/spans")] log)]) failed))
+                         (seq live)
+                         (let [[s c log id] (first live)]
+                           (recur todo (subvec live 1) (if (= 0 (:exit (host/proc-wait id))) failed (conj failed [s c log]))))
+                         :else failed)))
+            res (loop [todo (mapv (fn [[s c]] [s c]) wins) resumed 0]
+                  (let [failed (round! todo)]
+                    (if (empty? failed)
+                      [0 resumed]
+                      (let [next (mapv (fn [[s c log]]
+                                         (let [k (loop [k s] (if (and (< k (+ s c)) (frag? k)) (recur (inc k)) k))]
+                                           (if (> k s) [k (- (+ s c) k)] [:fail (str "fns " s " " c " failed: " (why log))])))
+                                       failed)
+                            bad (first (filter (fn [[x _]] (= x :fail)) next))]
+                        (if bad [1 (second bad)] (recur next (+ resumed (count next))))))))]
+        (if (not= 0 (first res))
+          [1 (second res)]
+          (let [ops (str "[" (apply str (map (fn [k] (let [o (trimmed (rd (str d "/f" k ".ops")))] (str (subs o 1 (dec (count o))) " "))) (range nall))) "]")
+                _ (file/write-file (at (str d "/ops.txt")) ops)
+                pe (fn [verb] (host/proc-wait (run [verb port (str d "/" verb) (str d "/ops.txt") "--keystream" "--spans" (str d "/spans")] (str d "/" verb ".log"))))]
+            (cond
+              (not= 0 (:exit (pe "preamble"))) [1 (str "preamble failed: " (why (str d "/preamble.log")))]
+              (not= 0 (:exit (pe "exports"))) [1 (str "exports failed: " (why (str d "/exports.log")))]
+              :else
+              (let [frags (concat [(str d "/preamble")] (map (fn [k] (str d "/f" k ".wat")) (range nall)) [(str d "/exports")])]
+                (file/write-file (at out) (b/join-bytes (concat ["(module"] (mapcat (fn [f] (let [t (rd f)] (if (= t "") [] [" " t]))) frags) [")"])))
+                [0 (str "windows=" (count wins) " defns=" nall "/" nall " ops=" (count (remove (fn [i] (>= (.indexOf "[] \n" (subs ops i (inc i))) 0)) (range (count ops))))
+                        " resumed " (second res))]))))))))
+
+(defn- uleb-at [t p] (loop [p p r 0 s 1] (let [x (.charCodeAt t p)] (if (< x 128) [(+ r (* x s)) (inc p)] (recur (inc p) (+ r (* (- x 128) s)) (* s 128))))))
+
+(defn- code-bodies
+  "the code section's function bodies of a module (each after its size), in order"
+  [t]
+  (loop [p 8]
+    (if (>= p (count t))
+      []
+      (let [sid (.charCodeAt t p) [n q] (uleb-at t (inc p))]
+        (if (= sid 10)
+          (let [[k q] (uleb-at t q)]
+            (loop [i 0 q q out []] (if (>= i k) out (let [[sz q] (uleb-at t q)] (recur (inc i) (+ q sz) (conj out (subs t q (+ q sz))))))))
+          (recur (+ q n)))))))
+
+(defn- hex-of [s] (apply str (map (fn [i] (let [c (.charCodeAt s i)] (str (subs "0123456789abcdef" (quot c 16) (inc (quot c 16))) (subs "0123456789abcdef" (rem c 16) (inc (rem c 16)))))) (range (count s)))))
+
+(defn kernel-encode-parity
+  "THE FOLD's parity gate (U4.4-S1, design §4): every `K <k> <name> <hex>` line of the census held to code entry k of
+   <wasm>, the module wabt 1.0.39 assembled from the same port's vs-to-wat text: the entry's body bytes, byte for byte.
+   A checker of the census's output, not a step: it decides nothing a record holds -> [rc text], rc 0 only when every
+   defn is EQUAL. Lines `PARITY <k> <name> EQUAL|DIFFERS at <byte> …|REFUSED <why>`, then
+   `KERNEL-ENCODE-PARITY: <equal>/<defns> equal · <refused> refused · <differ> differ (wabt code entries n)`"
+  [wasm lines]
+  (let [bodies (code-bodies (file/read-file wasm)) out (mp/buf)
+        [eq ref dif tot]
+        (reduce (fn [[eq ref dif tot] l]
+                  (let [f (split-words l)]
+                    (cond
+                      (= (first f) "R") (do (mp/buf-add! out (str "PARITY " (nth f 1) " " (nth f 2) " REFUSED " (subs l (min (count l) (+ 4 (count (nth f 1)) (count (nth f 2)))) (min (count l) (+ 204 (count (nth f 1)) (count (nth f 2))))) "\n"))
+                                            [eq (inc ref) dif (inc tot)])
+                      (= (first f) "K")
+                      (let [k (parse-long (nth f 1)) mine (unhex (nth f 3)) want (if (< k (count bodies)) (nth bodies k) "")]
+                        (if (= mine want)
+                          (do (mp/buf-add! out (str "PARITY " k " " (nth f 2) " EQUAL " (count mine) " B\n")) [(inc eq) ref dif (inc tot)])
+                          (let [m (min (count mine) (count want)) a (loop [i 0] (if (and (< i m) (= (.charCodeAt mine i) (.charCodeAt want i))) (recur (inc i)) i))
+                                win (fn [s] (hex-of (subs s (min (count s) (max 0 (- a 4))) (min (count s) (+ a 12)))))]
+                            (mp/buf-add! out (str "PARITY " k " " (nth f 2) " DIFFERS at " a " (encode " (count mine) " B, wabt " (count want) " B): encode " (win mine) " | wabt " (win want) "\n"))
+                            [eq ref (inc dif) (inc tot)])))
+                      :else [eq ref dif tot])))
+                [0 0 0 0] (text-lines (file/read-file lines)))]
+    [(if (and (= eq tot) (> tot 0)) 0 1)
+     (str (mp/buf-str out) "KERNEL-ENCODE-PARITY: " eq "/" tot " equal · " ref " refused · " dif " differ (wabt code entries " (count bodies) ")\n")]))
+
+(defn- wat2wasm?
+  "wabt's wat2wasm is on this box's PATH (a missing program is a thrown host error)"
+  []
+  (try (= 0 (:exit (host/proc-run ["wat2wasm" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+
 (defn- kernel-leg
   "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
-   (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
-  [tree w ports jobs minter]
+   (K1, N jobs) → the port's WAT + wat2wasm → the parity → the records, every step in the language on the native launcher
+   (<aot>) but wabt's assembler -> [rc the leg's output parity-not-run]. Where this box has no wat2wasm the parity is NOT
+   RUN, said on its own line, and the leg's third value names the ports: --land refuses them (a landing is checked)."
+  [tree w ports jobs minter aot]
   (let [out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
-        kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")]
-    (if (and (not (> (mp/file-size ke) 0))
+        kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")
+        jobs (if (string? jobs) (parse-long jobs) jobs)
+        wabt (wat2wasm?)]
+    (if (and (seq ports) (not (> (mp/file-size ke) 0))
              (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log"))))
-      (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out)])
+      (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out) []])
       (do
         (mkdirs! kdir)
-        (file/write-file (str kdir "/ke.wasm") (file/read-file ke))
-        (loop [ps ports]
+        (when (seq ports) (file/write-file (str kdir "/ke.wasm") (file/read-file ke)))
+        (loop [ps ports unchecked []]
           (if (empty? ps)
-            [0 (mp/buf-str out)]
+            [0 (mp/buf-str out) unchecked]
             (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
                   d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
-                  _ (mp/delete! (str tree "/" d "/encode.out"))
-                  crc (run-log! ["bash" "toolchain/kernel-census" port "k1" ".work/vs-build-k/ke.wasm" d]
-                                {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_CENSUS_JOBS" (str jobs)}} cl)
-                  ctext (file/read-file cl)]
+                  ;; THE CENSUS'S KEY: what its output reads — the port's bytes, the encoder, the mode. An encode.out kept
+                  ;; under the same key is the census's own output for these inputs, reused (MEASURED 2026-12-08: the
+                  ;; census of program_runtime.vs, 3,179 defns at 4 jobs, 18 min on this box, then the build stopped at
+                  ;; its next step; the rerun repaid all of it for identical bytes)
+                  ckey (str (sha-file (str tree "/" port)) " " (sha-file ke) " k1")
+                  kept (and (> (mp/file-size (str tree "/" d "/encode.out")) 0) (> (mp/file-size (str tree "/" d "/census.log")) 0)
+                            (= ckey (try (file/read-file (str tree "/" d "/encode.key")) (catch Exception _ ""))))
+                  _ (when (not kept) (mp/delete! (str tree "/" d "/encode.out")) (mp/delete! (str tree "/" d "/encode.key")))
+                  [crc ctext] (if kept
+                                [0 (str "kernel-census: kept (encode.key unchanged: the port, ke.wasm, k1)\n" (file/read-file (str tree "/" d "/census.log")))]
+                                (try (kernel-census! tree aot port "k1" ".work/vs-build-k/ke.wasm" d jobs)
+                                     (catch Exception e [1 (str "kernel-census: " (ex-message e) "\n")])))
+                  _ (when (and (not kept) (= crc 0) (contains-text? ctext "refused 0 · failed 0"))
+                      (file/write-file (str tree "/" d "/census.log") (str (last-line ctext) "\n"))
+                      (file/write-file (str tree "/" d "/encode.key") ckey))
+                  _ (file/write-file cl ctext)]
               (cond
-                (not= crc 0) (do (say! (str "vs-build: census " p " (" cl ")")) [1 (mp/buf-str out)])
-                (not (contains-text? ctext "refused 0 · failed 0")) (do (say! (str "vs-build: census " p ": " (last-line ctext))) [1 (mp/buf-str out)])
+                (not= crc 0) (do (say! (str "vs-build: census " p ": " (last-line ctext) " (" cl ")")) [1 (mp/buf-str out) unchecked])
+                (not (contains-text? ctext "refused 0 · failed 0")) (do (say! (str "vs-build: census " p ": " (last-line ctext))) [1 (mp/buf-str out) unchecked])
                 :else
-                (let [ok (and (= 0 (run-log! ["bash" "toolchain/dsl-emit" (str d "/wat-port.wasm") port (str d "/port.wat") (str d "/emit")]
-                                             {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} el))
-                              (let [r (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" (str d "/port.wat") "-o" (str d "/port.wasm")]
-                                                     {:cwd tree :out :capture :err :capture})]
-                                (mp/buf-add! out (str (or (:out r) "") (or (:err r) "")))
-                                (= 0 (:exit r)))
-                              (= 0 (run-log! ["python3" "toolchain/kernel-encode-parity" (str d "/port.wasm") (str d "/encode.out")] {:cwd tree} pl)))]
+                (let [[prc ptext] (if (not wabt)
+                                    [0 nil]
+                                    (let [[erc etext] (try (dsl-emit! tree aot (str d "/wat-port.wasm") port (str d "/port.wat") (str d "/emit") jobs)
+                                                           (catch Exception e [1 (ex-message e)]))]
+                                      (file/write-file el (str etext "\n"))
+                                      (if (not= erc 0)
+                                        [1 (str "dsl-emit: " etext)]
+                                        (let [r (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" (str d "/port.wat") "-o" (str d "/port.wasm")]
+                                                               {:cwd tree :in :null :out :capture :err :capture})]
+                                          (if (not= 0 (:exit r))
+                                            [1 (str "wat2wasm: " (tail-bytes (str (:out r) (:err r)) 300))]
+                                            (kernel-encode-parity (str tree "/" d "/port.wasm") (str tree "/" d "/encode.out")))))))
+                      _ (when ptext (file/write-file pl ptext))
+                      ;; the records by toolchain/kernel-records.vs, its own process: this program is compiled in
+                      ;; windows, and a windowed program's call of a served library fn at 7 or 8 arguments throws
+                      ;; `Wrong number of args` (the pair has no dispatcher at 7 or 8, docs/dynamic-link-abi.md; MEASURED
+                      ;; 2026-12-08, vs.toolchain.records/kernel-records' 8, direct and by apply); the tool compiles whole
+                      [rrc rtext] (when (= prc 0)
+                                    (let [krw (str w "/kernel-records.wasm")]
+                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree} (str w "/kr.log")))
+                                        [1 (str "kernel-records.vs did not compile (" w "/kr.log)")]
+                                        (let [r (host/proc-run [aot "--host" "--env" (str "PWD=" tree) "--env" (str "VS_DIR=" tree) "--dir" "/::/" krw
+                                                                port ns d (str d "/encode.out") minter "records"]
+                                                               {:cwd tree :in :null :out :capture :err :capture})]
+                                          [(:exit r) (trimmed (str (:out r) (:err r)))]))))
+                      _ (when rtext (file/write-file rl (str rtext "\n")))]
                   (cond
-                    (not ok) (do (say! (str "vs-build: parity " p ": " (try (last-line (file/read-file pl)) (catch Exception e "")))) [1 (mp/buf-str out)])
-                    (not= 0 (run-log! ["python3" "toolchain/kernel-records" port ns d (str d "/encode.out") minter "records"] {:cwd tree} rl))
-                    (do (say! (str "vs-build: kernel-records " p " (" rl ")")) [1 (mp/buf-str out)])
+                    (not= prc 0) (do (say! (str "vs-build: parity " p ": " (last-line ptext))) [1 (mp/buf-str out) unchecked])
+                    (not= rrc 0) (do (say! (str "vs-build: " rtext " (" rl ")")) [1 (mp/buf-str out) unchecked])
                     :else
                     (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
-                      (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (last-line (file/read-file pl))))
-                      (recur (rest ps)))))))))))))
+                      (when (not wabt)
+                        (say! (str "kernel " p ": parity NOT RUN — no wat2wasm on this box's PATH (wabt 1.0.39, toolchain/pins.tsv): its census bodies are unchecked against wabt")))
+                      (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (if ptext (last-line ptext) "parity NOT RUN") " · " (last-line rtext)))
+                      (recur (rest ps) (if wabt unchecked (conj unchecked p))))))))))))))
+
+
+(defn- session-census!
+  "THE KERNEL CENSUS IN THE SESSION: the defn texts `texts` encoded by THIS TREE's encoder (src/vs/wasm/encode.vs,
+   src/vs/toolchain/kencode.vs, src/vs/toolchain/bytes.vs), loaded into the dev image's session (THE FAST LOOP,
+   docs/procedure.md §1), against the context <d>/context, 100 defns a request; the K/R lines into <d>/encode.out ->
+   [rc the KERNEL-CENSUS line]. A compiled census tool links the PAIR's served vs.wasm.encode (compose.vs art-has-ns?
+   skips a namespace the artifact carries), so an encoder edit reaches it only after a landing; the kernel's own ops
+   (atomics, rotr, the one-armed if, i64.store32, the f32 reinterprets — MEASURED 2026-12-08: 23 defns refused and
+   rb_assoc trapping under the served encoder) are encoded here by the tree's"
+  [tree d texts]
+  (let [at (fn [p] (str tree "/" p)) ses (at d)
+        img (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")
+        embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tree "/src/engine/aot/out/vs-embed-native")))
+        n (count texts)
+        starts (vec (range 0 n 100))
+        reqs (mp/buf)
+        req (fn [op id p] (mp/buf-add! reqs (str op " " id " " (count p) "\n" p)))
+        files (concat ["ke-encode.vs" "ke-bytes.vs" "ke-kencode.vs" "ke-ctx.vs"] (map (fn [s] (str "kq" s ".vs")) starts))]
+    (doseq [[f src] [["ke-encode.vs" "src/vs/wasm/encode.vs"] ["ke-bytes.vs" "src/vs/toolchain/bytes.vs"]
+                     ["ke-kencode.vs" "src/vs/toolchain/kencode.vs"]]]
+      (file/write-file (str ses "/" f) (file/read-file (at src))))
+    (file/write-file (str ses "/ke-ctx.vs") "(def ctx-items (rest (read-string (slurp \"context\"))))")
+    (doseq [s starts]
+      (mp/delete! (str ses "/ko" s ".txt"))
+      (file/write-file (str ses "/kc" s ".vs") (str "[" (apply str (interpose "\n" (subvec texts s (min n (+ s 100))))) "]"))
+      (file/write-file (str ses "/kq" s ".vs")
+                       (str "(let [out (atom [])] (census! (fn [l] (swap! out conj l)) \"kernel\" ctx-items (read-string (slurp \"kc" s ".vs\")) "
+                            s " true) (spit \"ko" s ".txt\" (apply str (interpose \"\\n\" @out))) (str (count @out)))")))
+    (loop [fs files id 1] (when (seq fs) (req "load" id (first fs)) (recur (rest fs) (+ id 2))))
+    (req "quit" (+ 1 (* 2 (count files))) "")
+    (let [r (host/proc-run [embed "--exec-load" "abi" "--dir" (str ses "::/") img "session" "exec" "lazy" "session.vs"]
+                           {:in :text :in-text (mp/buf-str reqs) :out :file :out-file (str ses "/ke-rows") :err :file :err-file (str ses "/ke-err")})
+          rows (try (file/read-file (str ses "/ke-rows")) (catch Exception _ ""))
+          errs (filter (fn [l] (mp/starts-with? l "E ")) (text-lines rows))
+          enc-out (apply str (map (fn [s] (kr-lines (try (file/read-file (str ses "/ko" s ".txt")) (catch Exception _ "")))) starts))
+          cnt (fn [pfx] (count (filter (fn [l] (mp/starts-with? l pfx)) (text-lines enc-out))))
+          k (cnt "K ") rf (cnt "R ") failed (- n (+ k rf))
+          line (str "KERNEL-CENSUS: vs.kernel.wasm.kernel k1 (the session, this tree's encoder) · defns " n " · written " k
+                    " · refused " rf " · failed " failed)]
+      (file/write-file (at (str d "/encode.out")) enc-out)
+      (cond
+        (not (= 0 (:exit r))) [1 (str "kernel-census: the session exited " (:exit r) " (" ses "/ke-err)\n" line "\n")]
+        (seq errs) [1 (str "kernel-census: the session refused a request: " (first errs) "\n" line "\n")]
+        :else [0 (str line "\n")]))))
+
+;; ── THE KERNEL LEG, WAT-FREE — kernel.wasm from vs.kernel.wasm.kernel's module-form on the native launcher ─────────────
+;; scripts/kernel-rebuild writes the kernel's WAT under wasmtime and wabt assembles it; neither is on every box. This leg
+;; takes the road the kernel PORTS take to the template (THE FOLD: census → kernel-assemble): vs-to-wat.vs `census`
+;; writes the module's context and its defns, each read back equal to the form it was printed from (or refused) → the
+;; census encodes every defn in the dev image's session with THIS tree's encoder (session-census!) → kernel-assemble.vs writes the module from the
+;; bodies and the context (K1's ks_lowered with it) → toolchain/validate.vs reads it valid. Where wasmtime and wabt are
+;; on the PATH, kernel-rebuild's kernel is built too and the two must be the same bytes (KERNEL-PARITY).
+
+(defn- kernel-wasm-leg
+  "-> [rc text]; the kernel module at <tree>/.work/vs-build-kw/kernel.wasm"
+  [tree w aot jobs]
+  (let [d ".work/vs-build-kw" at (fn [p] (str tree "/" p))
+        out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
+        fail (fn [s] (say! s) [1 (mp/buf-str out)])
+        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree} (at (str d "/compile-" wasm ".log"))))
+                              nil
+                              (str src " did not compile (" (at (str d "/compile-" wasm ".log")) ")")))
+        run (fn [args] (host/proc-run (into [aot "--host" "--dir" (str tree "::/")] args) {:cwd tree :in :null :out :capture :err :capture}))]
+    (delete-tree! (at (str d "/run"))) (mkdirs! (at d))
+    (let [t0 (System/currentTimeMillis)
+          e1 (tool "src/vs/kernel/wasm/vs-to-wat.vs" "vs-to-wat.wasm")]
+      (if e1
+        (fail (str "kernel leg: " e1))
+        (let [_ (say! (str "kernel leg: driver compiled (" (quot (- (System/currentTimeMillis) t0) 1000) " s)"))
+              ci (run [(at (str d "/vs-to-wat.wasm")) (str d "/context") "census" (str d "/defns.txt")])
+              cl (or (first (filter (fn [l] (mp/starts-with? l "CENSUS-INPUT:")) (text-lines (str (:out ci))))) "")]
+          (say! (str (:out ci) (:err ci)))
+          (if (not= 0 (:exit ci))
+            (fail (str "kernel leg: census input refused (rc " (:exit ci) ") " cl))
+            (let [texts (vec (remove (fn [l] (= l "")) (text-lines (file/read-file (at (str d "/defns.txt"))))))
+                  ;; the census's key (as kernel-leg's): its inputs' bytes — the context, the defns, the encoder's sources
+                  ;; and the image whose session encodes them
+                  ckey (str (sha-file (at (str d "/context"))) " " (sha-file (at (str d "/defns.txt")))
+                            " " (sha-file (at "src/vs/wasm/encode.vs")) " " (sha-file (at "src/vs/toolchain/kencode.vs"))
+                            " " (sha-file (at "src/vs/toolchain/bytes.vs")) " " (sha-file (at "src/vs/kernel/wasm/valuescript-dev.wasm")) " k1 session")
+                  kept (and (> (mp/file-size (at (str d "/encode.out"))) 0)
+                            (= ckey (try (file/read-file (at (str d "/encode.key"))) (catch Exception _ ""))))
+                  _ (when (not kept) (mp/delete! (at (str d "/encode.out"))) (mp/delete! (at (str d "/encode.key"))))
+                  [crc ct] (if kept
+                             [0 (str "kernel-census: kept (encode.key unchanged)\n" (file/read-file (at (str d "/census.log"))))]
+                             (session-census! tree d texts))
+                  ok (and (= crc 0) (contains-text? ct "refused 0 · failed 0"))
+                  _ (when (and ok (not kept))
+                      (file/write-file (at (str d "/census.log")) (str (last-line ct) "\n"))
+                      (file/write-file (at (str d "/encode.key")) ckey))]
+              (say! (trimmed ct))
+              (if (not ok)
+                (fail (str "kernel leg: census " (last-line ct)))
+                (let [e2 (tool "toolchain/kernel-assemble.vs" "kernel-assemble.wasm")
+                      a (when (nil? e2) (run [(at (str d "/kernel-assemble.wasm")) "k1" (str d "/encode.out") (str d "/kernel.wasm") (str d "/context")]))]
+                  (cond
+                    e2 (fail (str "kernel leg: " e2))
+                    (not= 0 (:exit a)) (fail (str "kernel leg: kernel-assemble rc " (:exit a) ": " (tail-bytes (str (:out a) (:err a)) 400)))
+                    :else
+                    (let [_ (say! (trimmed (str (:out a))))
+                          e3 (tool "toolchain/validate.vs" "validate.wasm")
+                          v (when (nil? e3) (run [(at (str d "/validate.wasm")) (str d "/kernel.wasm")]))
+                          kb (file/read-file (at (str d "/kernel.wasm")))]
+                      (cond
+                        e3 (fail (str "kernel leg: " e3))
+                        (not= 0 (:exit v)) (fail (str "kernel leg: the kernel is not valid: " (trimmed (str (:out v) (:err v)))))
+                        (not (contains-text? kb "ks_lowered")) (fail "kernel leg: the assembled kernel carries no ks_lowered export — not K1, refused")
+                        :else
+                        (do (say! (str "KERNEL-LEG: kernel.wasm " (subs (sha-file (at (str d "/kernel.wasm"))) 0 16) " " (mp/file-size (at (str d "/kernel.wasm")))
+                                       " B · defns " (count texts) " · valid · K1 (ks_lowered) · " (quot (- (System/currentTimeMillis) t0) 1000) " s"))
+                            [0 (mp/buf-str out)])))))))))))))
+
+;; ── THE BY-FORM BUILDER LINK — vs.main.seslink/link-stream!, the one link (the front's dev image runs it too) ──────────
+;; What toolchain/byform-link added around the link, kept here: the procedure check (was scripts/check-procedure-current)
+;; and THE TWO-TIMES STOP (was toolchain/price-guard). Every module runs on the native launcher; a new template's native
+;; build runs before its first run, outside the price (wasmtime compiled a module inside the run the price measured),
+;; the deadline moved by its wall.
+
+(def procedure-files
+  ["docs/procedure.md" "toolchain/prices.tsv" "CLAUDE.md" "AGENTS.md" "docs/build.md" "toolchain/bake-cut" "toolchain/byform-link"
+   "toolchain/byform-land" "toolchain/price-guard" "toolchain/vs-build.vs" "toolchain/session-start.vs" "toolchain/records.py"
+   "toolchain/chain" "toolchain/README.md"])
+
+(defn procedure-current
+  "is this checkout building by MAIN's current procedure? (scripts/check-procedure-current) The newest commit on
+   origin/main that touched a procedure file must be an ancestor of HEAD -> [3 text] STALE, else [0 text] (CURRENT, or
+   UNKNOWN when origin/main cannot be read: offline warns, never blocks)"
+  [tree]
+  (let [git (fn [args] (try (host/proc-run (into ["git" "-C" tree] args) {:in :null :out :capture :err :null}) (catch Exception _ {:exit 1 :out ""})))
+        out (fn [args] (trimmed (or (:out (git args)) "")))]
+    (git ["fetch" "-q" "origin" "main"])
+    (if (not= 0 (:exit (git ["rev-parse" "-q" "--verify" "origin/main"])))
+      [0 "PROCEDURE UNKNOWN: origin/main cannot be read (offline?) — main's procedure governs; check it before building"]
+      (let [last (out (into ["log" "-1" "--format=%H" "origin/main" "--"] procedure-files))
+            anc? (fn [] (= 0 (:exit (git ["merge-base" "--is-ancestor" last "HEAD"]))))]
+        (cond
+          (= last "") [0 "PROCEDURE UNKNOWN: no procedure commit found on origin/main"]
+          (or (anc?)
+              (and (= (out ["rev-parse" "--is-shallow-repository"]) "true")
+                   (do (git ["fetch" "-q" "--deepen=800" "origin" "main" (out ["rev-parse" "--abbrev-ref" "HEAD"])]) (anc?))))
+          [0 (str "PROCEDURE CURRENT: main's last procedure change (" (out ["log" "-1" "--format=%h %ad" "--date=short" last]) ") is merged")]
+          :else
+          (let [mb (out ["merge-base" "HEAD" "origin/main"])]
+            [3 (str "PROCEDURE STALE: main changed the build procedure in commits this branch has not merged — merge origin/main first.\n"
+                    "  main's procedure governs (docs/procedure.md).\n"
+                    (if (= mb "")
+                      "  (no merge base found: the clone may be too shallow — git fetch --deepen=2000 origin main)\n"
+                      (str "  behind origin/main by " (out ["rev-list" "--count" (str mb "..origin/main")]) " commits; procedure commits not merged:\n"
+                           (apply str (map (fn [l] (str "    " (subs l 0 (min 136 (count l))) "\n"))
+                                           (take 15 (text-lines (out (into ["log" "--format=%h %ad %s" "--date=short" (str mb "..origin/main") "--"] procedure-files))))))
+                           "  files: " (apply str (interpose " " (text-lines (out (into ["diff" "--name-only" mb "origin/main" "--"] procedure-files))))) "\n")))]))))))
+
+
+(defn- leg-limit-ms
+  "THE TWO-TIMES STOP (was toolchain/price-guard): twice the leg's ledger price (toolchain/prices.tsv, read from the
+   tree, never from the environment; a decimal limit rounds up to the next whole second), in ms -> [limit-ms price];
+   throws when the ledger has no price for the leg"
+  [tree leg]
+  (let [row (first (filter (fn [l] (mp/starts-with? l (str leg "\t"))) (text-lines (file/read-file (str tree "/toolchain/prices.tsv")))))
+        p (when row (let [a (inc (count leg)) e (mp/index-of row "\t" a)] (subs row a (if (< e 0) (count row) e))))
+        ;; the price in tenths of a second: digits, at most one `.` between digits (price-guard's case pattern)
+        dot (when p (mp/index-of p "." 0))
+        ok (and p (> (count p) 0) (not= dot 0) (not= dot (dec (count p)))
+                (every? (fn [i] (let [c (.charCodeAt p i)] (or (<= 48 c 57) (and (= c 46) (= i dot))))) (range (count p))))
+        whole (when ok (parse-long (if (< dot 0) p (subs p 0 dot))))
+        frac? (and ok (>= dot 0) (some (fn [i] (not= (.charCodeAt p i) 48)) (range (inc dot) (count p))))]
+    (when (not ok) (throw (ex-info (str "FATAL price-guard: no price for '" leg "' in toolchain/prices.tsv") {})))
+    ;; 2 x price rounded up to a whole second: 2 x whole, +1 when a nonzero fraction makes 2 x it pass the next second
+    [(* 1000 (+ (* 2 whole) (if frac? (let [f (subs p (inc dot)) n (parse-long f) d (reduce (fn [a _] (* a 10)) 1 (range (count f)))] (quot (+ (* 2 n) (dec d)) d)) 0))) p]))
+
+(defn- run-by!
+  "proc-run's map for argv / opts, the child stopped — SIGKILL to its process group, {:exit 124 :stopped true} — once
+   `deadline` (epoch ms; nil: none) passes: the step raced against a `sleep` child for the time left, whichever ends
+   first decides (no other child of this process runs beside a link step)"
+  [argv opts deadline]
+  (if (nil? deadline)
+    (host/proc-run argv opts)
+    (let [left (- deadline (System/currentTimeMillis))]
+      (if (<= left 0)
+        {:exit 124 :stopped true}
+        (let [id (host/proc-spawn argv (assoc opts :session true))
+              sl (host/proc-spawn ["sleep" (str (quot (+ left 999) 1000))] {:in :null :out :null :err :null})
+              r (host/proc-wait nil)]
+          (if (= (:id r) id)
+            (do (host/proc-kill sl) (host/proc-wait sl) r)
+            (do (host/proc-kill id) (host/proc-wait id) {:exit 124 :stopped true})))))))
+
+(defn- tool!
+  "the toolchain program <src> (relative to the tree, or absolute) compiled once into <tools>/<t>.wasm by the installed
+   pair -> its path, or nil (<logs>/compile-<t>.log)"
+  [tree tools logs t src]
+  (let [wasm (str tools "/" t ".wasm")]
+    (if (> (mp/file-size wasm) 0)
+      wasm
+      (when (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" wasm] {:cwd tree} (str logs "/compile-" t ".log")))
+        wasm))))
+
+(defn byform-link!
+  "THE BY-FORM BUILDER LINK over <stream> into <work> (absolute paths): vs.main.seslink/link-stream! under
+   BYFORM_LINK_POLICY (direct, or redef behind the decommission guard), behind the procedure check and the two-times stop
+   -> [rc its log]; rc 124 a stop, 4 a decommissioned :redef link"
+  [tree root aot work stream]
+  (let [logs (str work "/logs") tools (str work "/tools") lg (str work "/byform-link.log")
+        notes (mp/buf) note! (fn [s] (mp/buf-add! notes (str s "\n")))
+        text (fn [] (str (mp/buf-str notes) (try (file/read-file lg) (catch Exception _ ""))))
+        policy (let [p (System/getenv "BYFORM_LINK_POLICY")] (if (and p (not= p "")) p "direct"))]
+    (mkdirs! logs) (mkdirs! tools) (mp/delete! lg)
+    (if (and (= policy "redef") (not= (System/getenv "VS_DECOMMISSIONED_FLOW") "1") (not= (System/getenv "BYFORM_LINK_PURPOSE") "macro-image")
+             (let [m (try (file/read-file (str tree "/src/vs/kernel/wasm/valuescript.manifest.json")) (catch Exception _ ""))
+                   i (mp/index-of m "\"sourceCommit\"" 0)
+                   src (when (>= i 0) (let [a (inc (mp/index-of m "\"" (+ i 15)))] (subs m a (mp/index-of m "\"" a))))]
+               (or (nil? src)
+                   (not= 0 (:exit (host/proc-run ["git" "-C" tree "diff" "--quiet" src "--" "records"] {:in :null :out :null :err :null})))
+                   (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:in :null :out :capture :err :null})) ""))))))
+      [4 "DECOMMISSIONED: this is being decommissioned - use the fast path (docs/procedure.md §1): a :redef dev image is linked ONCE PER LANDING, over the landed records. A kernel port change needs a probe pair (the default :direct link). Override, with the reason named in your commit: VS_DECOMMISSIONED_FLOW=1\n"]
+      (let [[prc ptext] (if (= (System/getenv "VS_PROCEDURE_STALE_OK") "1") [0 "procedure check skipped: VS_PROCEDURE_STALE_OK=1"] (procedure-current tree))]
+        (file/write-file (str logs "/procedure.log") (str ptext "\n"))
+        (note! ptext)
+        (if (= prc 3)
+          [1 (str (text) "FATAL procedure STALE: merge origin/main first (logs/procedure.log)\n")]
+          (let [leg (if (= policy "redef") "link-redef" "link")
+                [lim price] (leg-limit-ms tree leg)
+                began (System/currentTimeMillis)
+                dl (atom (+ began lim))
+                built (atom #{})
+                ;; ONE-TIME COSTS ARE OUTSIDE THE PRICE: a module's first native build (the template's, a tool's) and a
+                ;; tool's compile from source run before the leg's work, the deadline moved by their wall. MEASURED
+                ;; 2026-12-07 9:37 PM ET (K-1 probe, a fresh <work>/tools): five tool compiles (wat-port, kernel-assemble,
+                ;; bake, dropdel, validate) and their native builds put a link whose own steps finished (pairlink rc 0,
+                ;; verify rc 0) past 2x its 351 s row; the row prices the link, not the toolchain's first build
+                outside! (fn [f] (let [nb (System/currentTimeMillis) v (f)] (swap! dl + (- (System/currentTimeMillis) nb)) v))
+                tool (fn [t src]
+                       (let [hit (> (mp/file-size (str tools "/" t ".wasm")) 0)
+                             p (outside! (fn [] (tool! tree tools logs t src)))]
+                         (when (and p (not hit)) (note! (str "tool " t ": compiled (outside the price; logs/compile-" t ".log)")))
+                         p))
+                run (fn [lopts module args popts]
+                      ;; a module the native engine has not built this link: its build first, outside the price
+                      (when (not (contains? @built module))
+                        (let [nb (System/currentTimeMillis)
+                              r (host/proc-run [aot "--build" module] {:in :null :out :capture :err :capture})
+                              nw (- (System/currentTimeMillis) nb)
+                              lg (str "native-" (basename module) ".log")]
+                          (swap! dl + nw) (swap! built conj module)
+                          (file/write-file (str logs "/" lg) (str (:out r) (:err r)))
+                          (note! (str "the native build of " (basename module) ": " (quot nw 1000) " s, rc " (:exit r) " (outside the price; logs/" lg ")"))))
+                      (run-by! (-> [aot "--host"] (into lopts) (conj module) (into args)) (merge {:in :null} popts) @dl))
+                ops {:run run
+                     :tool tool
+                     :sha sha-file
+                     :valid (fn [m]
+                              (let [vt (tool "validate" "toolchain/validate.vs")
+                                    r (when vt (run ["--dir" "/::/"] vt [m] {:out :capture :err :capture}))]
+                                (file/write-file (str logs "/byform-valid.log") (str (:out r) (:err r)))
+                                (when-not (and r (= 0 (:exit r)))
+                                  (throw (ex-info (str "byform INVALID (logs/byform-valid.log): " (last-line (str (:out r) (:err r)))) {:seslink true})))
+                                true))
+                     :log note!
+                     :now (fn [] (System/currentTimeMillis))
+                     :what "the pair"}
+                r (try (seslink/link-stream! ops tree root work stream policy) [0 nil]
+                       (catch Exception e [1 (ex-message e)]))]
+            (cond
+              (> (System/currentTimeMillis) @dl)
+              (let [line (str "STOP " leg ": ran " (quot (- (System/currentTimeMillis) began) 1000) "s, past 2x its ledger price (" price
+                              " s, toolchain/prices.tsv) — killed. A diagnosis to make, not a run to repeat. (" (et-clock (System/currentTimeMillis)) ")")]
+                (mkdirs! (str tree "/.work"))
+                (file/write-file (str tree "/.work/price-stops.log")
+                                 (str (try (file/read-file (str tree "/.work/price-stops.log")) (catch Exception _ "")) line "\n"))
+                [124 (str (text) line "\n")])
+              (not= 0 (first r)) [1 (str (text) "FATAL " (second r) "\n")]
+              :else [0 (text)])))))))
 
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
                    "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
 
+
+(defn- split-tab "the tab-separated fields of l" [l]
+  (let [n (count l)] (loop [p 0 out []] (let [i (mp/index-of l "\t" p)] (if (< i 0) (conj out (subs l p n)) (recur (inc i) (conj out (subs l p i))))))))
+
+;; ── THE BY-FORM LAND, in the language (was toolchain/byform-land + speed-gate + land-prime, bash under wasmtime) ──────
+;; The same steps over the linked work dir, every module on the native launcher: the nine landed files into <work>/land —
+;; the builder (byform.*), its manifest (manifest.vs `byform` over the source tree at the source commit), the core
+;; derived by core-modules + the builder's own `core drop` (its walk's E receipt: no coarse fallback), both seals
+;; verified — then THE SPEED GATE (the fixed probe compiled by the new pair and by the tree's, fastest of 3 over the same
+;; 162,000,000 bytes, STOP past the measured tolerance), then the prime (each landed module's native build). Under the
+;; land row's two-times stop; a tool's compile and a module's first native build outside the price, as in the link.
+;; MEASURED 2026-12-07 9:52 PM ET: the bash land died `FATAL compile manifest.vs` (`vs: wasmtime absent`) on a box with
+;; no wasmtime — the step every landing runs could not run where the rest of the build does.
+
+(def land-tolerance 1.036)   ;; toolchain/speed-gate TOLERANCE (receipt: speed-gate-54mb-calibration-2026-11-27)
+(def land-spread 1.085)      ;; toolchain/speed-gate SPREAD
+(def land-bytes 162000000)   ;; toolchain/speed-gate BYTES
+(def land-known "d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2")
+(def land-line "vs speed probe: the same 1,000,000 bytes on every landing\n")
+
+(defn- fx2 [x] (mp/py-fixed x 2))
+
+(defn byform-land!
+  "THE BY-FORM LAND over <work> (byform-link's: byform.{wasm,symtab,names}, template.wasm + template.built) and the
+   stream the link read, for <src> (the source commit) -> [rc its log]; the nine files in <work>/land"
+  [tree root aot work stream src]
+  (let [logs (str work "/logs") tools (str work "/tools") land (str work "/land") core (str land "/core")
+        out (mp/buf) say! (fn [s] (mp/buf-add! out (str s " (" (et-clock (System/currentTimeMillis)) ")\n")))
+        [lim price] (leg-limit-ms tree "land")
+        began (System/currentTimeMillis) dl (atom (+ began lim)) built (atom #{})
+        outside! (fn [f] (let [nb (System/currentTimeMillis) v (f)] (swap! dl + (- (System/currentTimeMillis) nb)) v))
+        fail (fn [s] (throw (ex-info s {:land true})))
+        tool (fn [t] (or (outside! (fn [] (tool! tree tools logs t (str "toolchain/" t ".vs"))))
+                         (fail (str "compile " t ".vs (logs/compile-" t ".log)"))))
+        native! (fn [m] (when (not (contains? @built m))
+                          (outside! (fn [] (host/proc-run [aot "--build" m] {:in :null :out :capture :err :capture})))
+                          (swap! built conj m)))
+        ;; a module run with <dir> preopened as `/` (cwd dir), stdout and stderr captured, under the deadline
+        run (fn [dir m args] (native! m)
+              (let [r (run-by! (-> [aot "--host" "--dir" (str dir "::/") m] (into args)) {:cwd dir :in :null :out :capture :err :capture} @dl)]
+                (when (:stopped r) (fail "STOP"))
+                r))
+        need (fn [r tag what] (let [t (str (:out r) (:err r))]
+                                (if (and (= 0 (:exit r)) (contains-text? t tag)) t (fail (str what " (rc " (:exit r) "): " (last-line t))))))
+        tagged (fn [t tag] (first (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
+        sha (fn [p] (sha-file p))
+        seal! (fn [m]
+                (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                      r (run d m ["symtab" "-"])]
+                  (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
+                  (file/write-file (str stem ".img") (str (:out r)))
+                  (tagged (need (run "/" (tool "symtab") ["seal" m (str stem ".img") (sha m)]) "SYMTAB-SEAL: " (str "seal " m)) "SYMTAB-SEAL: ")))
+        verify! (fn [m sc]
+                  (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                        r (run d m ["symtab" "-"])]
+                    (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
+                    (file/write-file (str stem ".vimg") (str (:out r)))
+                    (tagged (need (run "/" (tool "symtab") ["verify" m sc (str stem ".vimg") (sha m)]) "SYMTAB-VERIFY" (str (basename m) " sidecar")) "SYMTAB-VERIFY")))
+        corpus (map (fn [c] (str "vs/src/vs/" c ".vs")) corpus-order)
+        git-show (fn [rev path] (host/proc-run ["git" "-C" tree "show" (str rev ":" path)] {:in :null :out :capture :err :capture}))]
+    (mkdirs! logs) (mkdirs! tools)
+    (try
+      (do
+        (mp/delete! (str tools "/manifest.wasm"))   ;; the tree's manifest.vs carries the byform verb: compiled fresh
+        (doseq [t ["manifest" "symtab" "core-modules"]] (tool t))
+        (when (not (> (mp/file-size (str stream "/all.rec")) 0)) (fail (str "no linked stream at " stream " (all.rec)")))
+        (delete-tree! land) (mkdirs! core)
+        (doseq [x ["wasm" "symtab" "names"]]
+          (when (not (> (mp/file-size (str work "/byform." x)) 0)) (fail (str "no byform." x)))
+          (file/write-file (str land "/valuescript." x) (file/read-file (str work "/byform." x))))
+        (say! (str "land: the by-form artifact as valuescript.* (" (mp/file-size (str land "/valuescript.wasm")) " B, sha "
+                   (subs (sha (str land "/valuescript.wasm")) 0 16) ")"))
+        ;; the replaced manifest: the committed builder manifest this landing supersedes
+        (let [g (git-show "HEAD" "src/vs/kernel/wasm/valuescript.manifest.json")]
+          (when (not= 0 (:exit g)) (fail "no committed manifest"))
+          (file/write-file (str land "/replaced.manifest.json") (:out g)))
+        ;; the source tree at the source commit, with member digests
+        (let [st (str land "/source-tree")]
+          (doseq [f corpus]
+            (let [g (git-show src (subs f 3)) p (str st "/" f)]
+              (when (= 0 (:exit g))
+                (mkdirs! (subs p 0 (.lastIndexOf p "/")))
+                (file/write-file p (:out g))
+                (let [r (run "/" (tool "manifest") ["members" p (str p ".members")])]
+                  (when (or (not= 0 (:exit r)) (not (exists? (str p ".members")))) (fail (str "members " f)))))))
+          (say! (str "land: source tree at " src " + members"))
+          ;; the template THIS LINK built, its sha the one the link recorded
+          (when (not (and (> (mp/file-size (str work "/template.wasm")) 0) (> (mp/file-size (str work "/template.built")) 0)))
+            (fail "no template built by this link (<work>/template.wasm + template.built)"))
+          (when (not= (sha (str work "/template.wasm")) (trimmed (file/read-file (str work "/template.built"))))
+            (fail "template.wasm is not the template this link built (template.built)"))
+          (file/write-file (str land "/digests")
+                           (apply str (concat (map (fn [f] (str f " " (sha f) "\n"))
+                                                   [(str land "/valuescript.wasm") (str land "/valuescript.symtab") (str land "/valuescript.names") (str work "/template.wasm")])
+                                              (mapcat (fn [f] (concat [(str root "/" f " " (sha (str root "/" f)) "\n")]
+                                                                      (if (exists? (str st "/" f)) [(str st "/" f " " (sha (str st "/" f)) "\n")] [])))
+                                                      corpus))))
+          (let [t (need (run "/" (tool "manifest") ["byform" "--artifact" (str land "/valuescript.wasm") "--template" (str work "/template.wasm")
+                                                     "--template-manifest" (str land "/replaced.manifest.json") "--stream" stream
+                                                     "--source-commit" src "--repo" root "--source-tree" st "--digests" (str land "/digests")
+                                                     "--out" (str land "/valuescript.manifest.json")])
+                        "wrote " "builder manifest")]
+            (file/write-file (str logs "/land-manifest.log") t)
+            (say! (str "land: " (tagged t "wrote ")))))
+        ;; the core, derived from the builder
+        (doseq [x ["wasm" "names" "manifest.json"]] (file/write-file (str core "/valuescript." x) (file/read-file (str land "/valuescript." x))))
+        (let [t (need (run "/" (tool "core-modules") [(str land "/valuescript.wasm") (str tree "/toolchain/core-set.tsv") (str core "/valuescript-core.modules")])
+                      "CORE-MODULES: " "core-modules")]
+          (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (subs l 0 i))))))
+        (file/write-file (str core "/core.drop")
+                         (apply str (keep (fn [l] (let [fs (split-tab l)] (when (and (= (first fs) "drop") (>= (count fs) 4)) (str (nth fs 2) "\t" (nth fs 3) "\n"))))
+                                          (text-lines (file/read-file (str core "/valuescript-core.modules"))))))
+        (let [r (run core (str core "/valuescript.wasm") ["core" "drop" "core.drop" "valuescript.wasm"])
+              e (str (:err r))
+              el (last (filter (fn [l] (mp/starts-with? l "E ")) (text-lines e)))
+              ef (when el (vec (split-words el)))]
+          (file/write-file (str core "/core.err") e)
+          (when (not= 0 (:exit r)) (fail (str "the core verb (land/core/core.err): " (last-line e))))
+          (when (not (> (mp/file-size (str core "/valuescript-core.wasm")) 0)) (fail "the core verb wrote no valuescript-core.wasm"))
+          (when (not (and ef (= 5 (count ef)) (= "0" (nth ef 3)) (= "0" (nth ef 4))))
+            (fail (str "the core verb's walk took a coarse fallback: " el)))
+          (say! (str "land: the core's walk " el " (no coarse fallback)")))
+        (say! (str "land: core " (seal! (str core "/valuescript-core.wasm"))))
+        (file/write-file (str core "/digests")
+                         (apply str (map (fn [f] (str core "/" f " " (sha (str core "/" f)) "\n"))
+                                         ["valuescript-core.wasm" "valuescript.wasm" "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.modules"])))
+        (let [t (need (run "/" (tool "manifest") ["core" "--core" (str core "/valuescript-core.wasm") "--builder" (str core "/valuescript.wasm")
+                                                   "--digests" (str core "/digests") "--out" (str core "/valuescript-core.manifest.json")])
+                      "wrote " "core manifest")]
+          (say! (str "land: core " (tagged t "wrote "))))
+        (doseq [x ["wasm" "symtab" "names" "manifest.json" "modules"]]
+          (file/write-file (str land "/valuescript-core." x) (file/read-file (str core "/valuescript-core." x))))
+        (say! (str "land: " (verify! (str land "/valuescript-core.wasm") (str land "/valuescript-core.symtab"))))
+        (say! (str "land: " (verify! (str land "/valuescript.wasm") (str land "/valuescript.symtab"))))
+        ;; THE SPEED GATE, alone after the land's work: the probe compiled by each pair, fastest of 3 over the same bytes
+        (let [w (str work "/speed") in (str w "/input") prev (str tree "/src/vs/kernel/wasm")
+              unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
+              chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
+          (mkdirs! w)
+          ;; the input in one write: whole ~1 MB chunks of the line, then the chunk's prefix to BYTES (the chunk is a whole
+          ;; number of lines, so the stream stays `yes | head -c BYTES`)
+          (file/write-file in (str (apply str (repeat (quot land-bytes cn) chunk)) (subs chunk 0 (rem land-bytes cn))))
+          (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
+            (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
+          (let [compile! (fn [dir who]
+                           (let [p (str w "/probe-" who ".wasm")]
+                             (mp/delete! p)
+                             (outside! (fn [] (run-log! [(str tree "/bin/vs") "compile" "toolchain/speed-probe.vs" "-o" p]
+                                                        {:cwd tree :env {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
+                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")}}
+                                                        (str w "/compile-" who ".log"))))
+                             (when (not (> (mp/file-size p) 0)) (unmeasured (str "the " who " pair cannot compile the probe (speed/compile-" who ".log)")))
+                             (native! p)
+                             p))
+                pn (compile! land "new") pp (compile! prev "previous")
+                nsha (subs (sha (str land "/valuescript.wasm")) 0 16) psha (subs (sha (str prev "/valuescript.wasm")) 0 16)
+                once (fn [p who i]
+                       (let [t0 (System/currentTimeMillis)
+                             r (run-by! [aot "--host" "--dir" "/::/" p in] {:in :null :out :capture :err :capture} @dl)
+                             t (/ (- (System/currentTimeMillis) t0) 1000.0)]
+                         (when (:stopped r) (fail "STOP"))
+                         (when (not= (trimmed (last-line (str (:out r)))) land-known)
+                           (unmeasured (str "run " i " by the " who " pair printed '" (trimmed (last-line (str (:out r)))) "', not the input's sha256")))
+                         (say! (str "speed: run " i " " who ": " (fx2 t) " s"))
+                         t))
+                [bn bp] (loop [i 1 bn nil bp nil]
+                          (let [tn (once pn "new" i) tp (once pp "previous" i)
+                                bn (if (or (nil? bn) (< tn bn)) tn bn) bp (if (or (nil? bp) (< tp bp)) tp bp)]
+                            (cond (>= i 3) [bn bp]
+                                  (<= (* land-spread bn) (* bp land-tolerance))
+                                  (do (say! (str "speed: round " i " decides: " land-spread " × ratio " (fx2 (/ bn bp)) " is within the tolerance")) [bn bp])
+                                  :else (recur (inc i) bn bp))))
+                verdict (if (> bn (* bp land-tolerance)) "STOP" "PASS")
+                line (str "SPEED-GATE: new " nsha " " (fx2 bn) " s · previous " psha " " (fx2 bp) " s · ratio " (fx2 (/ bn bp))
+                          " (tolerance " land-tolerance ") -> " verdict)]
+            (say! (str "land: " line))
+            (when (= verdict "STOP") (fail (str "THE SPEED GATE: " line)))))
+        (say! (str "BYFORM-LAND DONE: nine files in " land))
+        ;; THE PRIME: each landed module's native build, so the pair's first run compiles nothing (a failure is named, the
+        ;; pair lands)
+        (doseq [m ["valuescript.wasm" "valuescript-core.wasm"]]
+          (let [r (host/proc-run [aot "--build" (str land "/" m)] {:in :null :out :capture :err :capture})]
+            (say! (str "land: PRIME native " m (if (= 0 (:exit r)) "" (str " NOT BUILT: " (last-line (str (:out r) (:err r)))))))))
+        [0 (mp/buf-str out)])
+      (catch Exception e
+        (let [m (ex-message e)]
+          (if (or (= m "STOP") (> (System/currentTimeMillis) @dl))
+            [124 (str (mp/buf-str out) "STOP land: ran " (quot (- (System/currentTimeMillis) began) 1000) "s, past 2x its ledger price (" price
+                      " s, toolchain/prices.tsv) — killed. A diagnosis to make, not a run to repeat. (" (et-clock (System/currentTimeMillis)) ")\n")]
+            [1 (str (mp/buf-str out) "FATAL " m "\n")]))))))
+
+(defn- wasmtime?
+  "wasmtime is on this box's PATH (a missing program is a thrown host error)"
+  []
+  (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+
 (defn- harvest-argv
   "the corpus leg's session (toolchain/vs-build corpus_leg: session-start's harvest of every stale corpus file, in
-   corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale"
+   corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale. Without
+   wasmtime on the PATH THE SESSION runs on the native launcher (session-start --aot): MEASURED 2026-12-07 9:14 PM ET,
+   the harvest of encode.vs's 14 records died `proc: wasmtime: No such file or directory` on a box with no wasmtime"
   [tree root w files host-cmd ss]
   (let [stale (set files)
         specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
     (when (seq specs)
-      (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest") "harvest"]) (into specs)))))
+      (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
+          (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
+          (into ["harvest"]) (into specs)))))
 
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
@@ -762,7 +1486,7 @@
                 (fail (str "vs-build: session-start did not compile (" w "/ss.log)")))
               (when own-ss? (file/write-file (str ss ".key") ss-key)))
           hid (when hv (host/proc-spawn hv {:cwd root :in :null :out :file :out-file (str w "/harvest.log") :err :file :err-file (str w "/harvest.err")}))
-          [rk kout] (kernel-leg tree w (of "kernel") jobs minter)
+          [rk kout unchecked] (kernel-leg tree w (of "kernel") jobs minter (first host-cmd))
           [rc cout] (if (nil? hid)
                       [0 ""]
                       (let [r (host/proc-wait hid)
@@ -774,6 +1498,9 @@
                         [(if ok 0 1) (str (if hl (str hl "\n") "") (if ok "" (str "vs-build: harvest (" w "/harvest.log)\n")))]))]
       (print kout) (print cout) (flush)
       (when (or (not= rk 0) (not= rc 0)) (say "FAILED (kernel rc " rk " · corpus rc " rc ")") (System/exit 1))
+      ;; a landing is checked: a kernel port whose census bodies wabt did not check is never landed
+      (when (and land (seq unchecked))
+        (say "REFUSED --land: kernel parity NOT RUN for " (apply str (interpose " " unchecked)) " (no wat2wasm on this box)") (System/exit 1))
       (let [chk (with-out-str (records/check tree (str tree "/records") nil))
             _ (file/write-file (str w "/check.log") chk)
             cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")]
@@ -784,20 +1511,48 @@
       (when (nil? link) (System/exit 0))
       (let [k (str tree "/src/vs/kernel/wasm")]
         (when kernel
-          (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
-          (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
-                                         {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
-                          (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
-            (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
-          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
-            (file/write-file (str w "/kernel.exports") (or (:out x) ""))
-            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1)))
-          (file/write-file (str k "/kernel.wasm") (file/read-file (str w "/kernel.wasm")))
-          (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
-            (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
-          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
-            (file/write-file (str w "/runtime.exports") (or (:out x) ""))
-            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1)))
+          ;; kernel-rebuild (wasmtime + wabt) builds the kernel where those are on the PATH, the WAT-free leg beside it as
+          ;; a check (KERNEL-PARITY, never a stop). Its census is the dev image's session over THIS tree's encoder
+          ;; (session-census!): the served vs.wasm.encode refused 23 kernel defns and trapped on rb_assoc, MEASURED
+          ;; 2026-12-08. Without wasmtime and wabt the WAT-free leg is the kernel, and its refusal stops the build, named.
+          (let [kw (str tree "/.work/vs-build-kw/kernel.wasm")
+                wabt (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+                _ (when wabt
+                    (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
+                    (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
+                                                   {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
+                                    (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
+                      (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
+                    (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
+                      (file/write-file (str w "/kernel.exports") (or (:out x) ""))
+                      (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1))))
+                ;; the WAT-free leg always: beside kernel-rebuild it is KERNEL-PARITY's other side
+                [krc kt] (kernel-wasm-leg tree w (first host-cmd) jobs)]
+            (file/write-file (str w "/kernel-leg.log") kt)
+            (print kt) (flush)
+            (cond
+              (and wabt (not= krc 0))
+              (say "KERNEL-PARITY NOT RUN: the WAT-free leg did not build (" w "/kernel-leg.log): " (last-line kt))
+              wabt
+              (if (= (sha-file kw) (sha-file (str w "/kernel.wasm")))
+                (say "KERNEL-PARITY: the WAT-free kernel and kernel-rebuild + wabt's are the same bytes")
+                (say "KERNEL-PARITY: DIFFERS — " kw " " (mp/file-size kw) " B · " w "/kernel.wasm " (mp/file-size (str w "/kernel.wasm")) " B (kernel-rebuild's is the kernel)"))
+              (not= krc 0)
+              (do (say "kernel leg FAILED (" w "/kernel-leg.log): " (last-line kt)) (System/exit 1))
+              :else
+              (do (say "kernel leg: KERNEL-PARITY NOT RUN — no wasmtime and wat2wasm on this box's PATH (toolchain/pins.tsv): the WAT-free kernel is unchecked")
+                  (when land (say "REFUSED --land: the kernel's parity with kernel-rebuild + wabt NOT RUN") (System/exit 1))))
+            (file/write-file (str k "/kernel.wasm") (file/read-file (if wabt (str w "/kernel.wasm") kw))))
+          (if (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+            (do
+              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
+                (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
+              (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
+                (file/write-file (str w "/runtime.exports") (or (:out x) ""))
+                (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1))))
+            ;; no WAT-free runtime leg yet: the installed runtime.wasm is kept, and must already be K1
+            (do (say "runtime leg NOT RUN (no wasmtime and wat2wasm): the installed runtime.wasm kept")
+                (when (not (contains-text? (file/read-file (str k "/runtime.wasm")) "ks_lowered")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1))))
           (say "kernel K1 " (subs (sha-file (str k "/kernel.wasm")) 0 16) " " (mp/file-size (str k "/kernel.wasm")) " B · runtime K1 "
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
@@ -806,13 +1561,17 @@
                             (file/write-file (str w "/linkstream.log") t) true)
                           (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
             (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
-          (when (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") (str link "/link") (str link "/stream")]
-                                  {:cwd root :env {"KERNEL_KEYSTREAM" "1"}} (str w "/link.log")))
-            (say "byform-link FAILED (" w "/link.log)") (System/exit 1))
+          (mkdirs! (str link "/link"))
+          (let [[lrc lt] (try (byform-link! tree root (first host-cmd) (str link "/link") (str link "/stream"))
+                              (catch Exception e [1 (str "byform-link: " (ex-message e) "\n")]))]
+            (file/write-file (str w "/link.log") lt)
+            (when (not= lrc 0) (say "byform-link FAILED (" w "/link.log): " (last-line lt)) (System/exit 1)))
           (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
           (when (not land) (System/exit 0))
-          (when (not= 0 (run-log! [(str root "/vs/toolchain/byform-land") (str link "/link") src] {:cwd root} (str w "/land.log")))
-            (say "byform-land FAILED (" w "/land.log)") (System/exit 1))
+          (let [[lrc lt] (try (byform-land! tree root (first host-cmd) (str link "/link") (str link "/stream") src)
+                              (catch Exception e [1 (str "byform-land: " (ex-message e) "\n")]))]
+            (file/write-file (str w "/land.log") lt)
+            (when (not= lrc 0) (say "byform-land FAILED (" w "/land.log): " (last-line lt)) (System/exit 1)))
           (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines (file/read-file (str w "/land.log")))))))
           (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
                      "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]

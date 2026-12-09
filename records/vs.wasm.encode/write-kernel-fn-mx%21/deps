@@ -2,17 +2,24 @@
 <
 =
 >=
+atom
+deref
 get
 inc
 map?
 nil?
 not
+nth
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list0
 vs.compiler-utils/dsl-list1
+<<<<<<< HEAD
+=======
+vs.compiler-utils/dsl-list2
+>>>>>>> origin/disp-1207/k1
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/form-concat
 vs.compiler-utils/form-conj
@@ -35,7 +42,12 @@ vs.wasm.encode/klet-collect
 vs.wasm.encode/klet-dedup
 vs.wasm.encode/klet-rows
 vs.wasm.encode/kparam-rows
+<<<<<<< HEAD
 vs.wasm.encode/ks-has-load?
+=======
+vs.wasm.encode/ks-on-g?
+vs.wasm.encode/ks-walk!
+>>>>>>> origin/disp-1207/k1
 vs.wasm.encode/local-index
 vs.wasm.encode/number-form?
 vs.wasm.encode/uleb!

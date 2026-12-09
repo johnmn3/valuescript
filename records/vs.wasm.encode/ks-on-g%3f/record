@@ -1,0 +1,11 @@
+vs-record 1
+name vs.wasm.encode/ks-on-g?
+source src/vs/wasm/encode.vs
+span sha256:38ff0dba3805f1230fe92b9b8473ac7a05437ac6a0b4ffbe4288051bebbb85a9 269
+module fn fn.wasm sha256:6428255509a1cdd65fd3da25a178f563798c6a8551a9aef162f1813751b0ea42 703 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 2 "\x01KS_ON_G"
+leaf fn 3 "values-equal"
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

@@ -1,0 +1,112 @@
+From 60f46ff78a8cf1003a5e54ac295aaf9b3c564515 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 20:32:13 +0000
+Subject: [PATCH] =?UTF-8?q?flat:=20node-equiv=20answers=20identity=20first?=
+ =?UTF-8?q?=20=E2=80=94=20a=20handle=20on=20the=20same=20node=20is=20that?=
+ =?UTF-8?q?=20node?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+node-equiv (chunk.cljc) read both digests before anything else, so two handles on one node (one Ctx, one offset:
+two gets of the same nested value) paid two digest reads, or a walk, to answer true. same-node? (beside
+IHandlePos, declared with handle-ctx) answers it first, as Clojure's Util.equiv answers identity first; the
+answer is the one the digest compare or the walk gives.
+
+Not at a BATCH (0x26): every row of a batch carries the batch's offset (root-handle?, 82c7ed6), so one offset
+there is many values. Not for a sister (no node position) or a handle with no single chunk position (freeze's
+ConcatBatch implements IFlatHandle without IHandlePos): the positional test is spelled as flat-handle? spells
+its own, instance? on the JVM, satisfies? elsewhere.
+
+Test: view-kind-test rows-of-one-batch-compare-by-value (two rows of one batch unequal / equal; two handles on
+one nested node equal).
+
+NOT VERIFIED on any host: on this box (eve 068d85e) clojure -M:jvm-test could not build its classpath (Maven
+Central 429 for org.clojure:clojure:1.12.0, twice), and bb test:bb (babashka v1.13.231) fails to load
+eve.flat.sister with "Can't have 2 overloads with same arity" with or without this change (pre-existing).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4F5sjSpnjgPK9cFhJn
+---
+ src/eve/flat/chunk.cljc      | 21 +++++++++++++++++++--
+ test/eve/view_kind_test.cljc | 15 +++++++++++++++
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+
+diff --git a/src/eve/flat/chunk.cljc b/src/eve/flat/chunk.cljc
+index 1fe4dbd..a8d6cca 100644
+--- a/src/eve/flat/chunk.cljc
++++ b/src/eve/flat/chunk.cljc
+@@ -2152,7 +2152,7 @@
+ 
+ ;; --- equality and hash over nodes (FORMAT-V1 §8) ----------------------
+ 
+-(declare flat-emit! sym-entry-bytes emit-flat-value! emit-framed! emit-i32le sha-vec handle-digest node-equiv-walk digest-of handle-ctx handle-off eve-digest)
++(declare flat-emit! sym-entry-bytes emit-flat-value! emit-framed! emit-i32le sha-vec handle-digest node-equiv-walk digest-of handle-ctx handle-off eve-digest same-node?)
+ 
+ (defn- rep-hasheq ^long [x]
+   ;; clojure.core/hash IS hasheq over Eve values (and Murmur3's
+@@ -2409,10 +2409,17 @@
+ (defn- node-equiv
+   "equiv between the node at off and any other value: digest first
+    when both sides have one (a plain value's digest is Eve's own
+-   digest of it), else an element walk in the other side's own terms."
++   digest of it), else an element walk in the other side's own terms.
++   Identity first: a handle on the same node (one Ctx, one offset) is
++   that node, so it answers true before either digest is read — the
++   answer the digest compare or the walk would give, without either.
++   Not at a BATCH (0x26): every row of a batch carries the batch's
++   offset (root-handle?), so one offset there is many values. A sister
++   has no node position and keeps its own equality."
+   [^Ctx ctx ^long off other]
+   (cond
+     (nil? other) false
++    (and (flat-handle? other) (not (sister-value? other)) (same-node? ctx off other)) true
+     :else
+     (let [da (handle-digest ctx off)
+           db (if (flat-handle? other) (digest-of other) (eve-digest other))]
+@@ -2719,6 +2726,16 @@
+ 
+ (defprotocol IHandlePos (-hctx [h]) (-hoff [h]))
+ (defprotocol IRowHandle (-row-index [h]))
++;; node-equiv's identity test: other is a positioned handle (a heap value that answers the handle protocol with no
++;; single chunk position — freeze's ConcatBatch — is not) on the node at off of the same Ctx, and that node is no
++;; BATCH, whose offset every one of its rows carries (root-handle?). The positional test as flat-handle? spells it.
++(defn- same-node? [^Ctx ctx ^long off other]
++  (and #?(:jank (satisfies? IHandlePos other) :bb (satisfies? IHandlePos other) :glj (satisfies? IHandlePos other)
++          :clj (instance? eve.flat.chunk.IHandlePos other)
++          :default (satisfies? IHandlePos other))
++       (identical? ctx (-hctx other))
++       (== off (long (-hoff other)))
++       (not (== (tag-at ctx off) 0x26))))
+ (defn handle-ctx [h] (-hctx h))
+ (defn handle-off [h] (-hoff h))
+ (defn root-handle?
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+index e7b4537..e6d99bf 100644
+--- a/test/eve/view_kind_test.cljc
++++ b/test/eve/view_kind_test.cljc
+@@ -301,6 +301,21 @@
+       #?(:lpy nil
+          :default (is (= [(first stored) (first stored) (second stored)] (vec (d/eve->clj out))))))))
+ 
++(deftest rows-of-one-batch-compare-by-value
++  ;; chunk/node-equiv answers identity first — a handle on the same node (one Ctx, one offset) is that node — except at
++  ;; a BATCH, whose offset every one of its rows carries: two rows of one batch are one offset and two values. The
++  ;; nested :b vectors are the identity case: each get answers its own handle on the same node.
++  (let [src-a (e/atom ::vk-eq-src nil)]
++    (reset! src-a {:maps [{:a 1 :b [1 2]} {:a 2 :b [3 4]} {:a 1 :b [1 2]}]})
++    (let [r @src-a
++          [x y z] (seq (get r :maps))]
++      (is (not= x y) "two rows of one batch, unequal")
++      (is (= x z) "two rows of one batch, equal")
++      (is (= (get x :b) (get x :b)) "two handles on one nested node")
++      (is (not= (get x :b) (get y :b)))
++      (is (= (get x :b) (get z :b)))
++      (is (= [1 2] (vec (get x :b)))))))
++
+ (deftest named-atoms-share-the-default-domain-and-a-read-moves-between-them
+   ;; the operator's case (2026-12-01): "(def a (e/atom ::a {:maps [{:x 1}]})) (def b (e/atom ::b [])) (swap! b conj
+   ;; (first (:maps @a))) — That should be the default domain ... So, that should 'just work' and not throw, on all eve
+-- 
+2.43.0
+

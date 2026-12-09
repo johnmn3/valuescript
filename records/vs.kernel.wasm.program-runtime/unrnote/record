@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/unrnote
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5d2639475db066e29fbbd67383d003e163729f9425a97042104cdbc321fbf015 499
+<<<<<<< HEAD
 module kbody k1.body sha256:cce9254ebb941cc773891e588d6923e4f2e28b6464339cb44be4a7c7cb06e266 77 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+module kbody k1.body sha256:d77cf35a47390cba823ce50e2920b5526d1c4541f44d23c89bd2095dfd441cac 77 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

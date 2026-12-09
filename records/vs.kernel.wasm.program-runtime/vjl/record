@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/vjl
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bc822296cf9b42cc379cf0891fd11971bcfba6dfc06c7bebb82f730c0bc21e66 530
+<<<<<<< HEAD
 module kbody k1.body sha256:ffde07d29e08fd6403c1c8ac79cc8a18372b7bfb3a5727a1c05eb7cda58b5310 26 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+module kbody k1.body sha256:caabb2520d53b012a52997d03a661324b817594b44fb74d5dc96286d83c9a92f 26 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

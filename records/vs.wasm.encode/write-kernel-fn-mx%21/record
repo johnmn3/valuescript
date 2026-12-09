@@ -1,12 +1,22 @@
 vs-record 1
 name vs.wasm.encode/write-kernel-fn-mx!
 source src/vs/wasm/encode.vs
+<<<<<<< HEAD
 span sha256:373785026b7f92295150dddca896e458390b47e7d558e6c635177c8161f40439 3472
 module fn fn.wasm sha256:ba709190bec9d0101c0b2d737fcbd43a59426d264ef60355aba1a719a6785472 13405 kind=1
 module clo-e86ff24a9a8a77d2 clo-e86ff24a9a8a77d2.wasm sha256:c3a48ff40d4500ac024ba4ce9c7cefc05639fbfab819d03c768010eaf61ac0f7 358 kind=1 cid=clo-e86ff24a9a8a77d2 capc=0 argc=1
 module clo-e5dbe9cfe8e4770f clo-e5dbe9cfe8e4770f.wasm sha256:2c2a0e928939ca64eaf39fbfb0e5ecdce1d437331791b1d466be01d586d84f5f 358 kind=1 cid=clo-e5dbe9cfe8e4770f capc=0 argc=1
 leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "vs.form-runtime/formCount"
+=======
+span sha256:7531c92a3ecb12431b96eaf36e843459ba6f641c72251b8269f0486955e8db78 3807
+module fn fn.wasm sha256:5711acca59b7a27859e265fa1431dca68769181371986c25ab89718a21a60af8 10746 kind=1
+module clo-366cd7bc18be046a clo-366cd7bc18be046a.wasm sha256:cab3f053271a45a6783e166554ae872b5d8854691e27f4fb2743a8216f7cb247 389 kind=1 cid=clo-366cd7bc18be046a capc=0 argc=1
+module clo-e86ff24a9a8a77d2 clo-e86ff24a9a8a77d2.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-e86ff24a9a8a77d2 capc=0 argc=1
+module clo-e5dbe9cfe8e4770f clo-e5dbe9cfe8e4770f.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-e5dbe9cfe8e4770f capc=0 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-nth-or"
+>>>>>>> origin/disp-1207/k1
 leaf fn 2 "map?"
 leaf fn 3 "\x02:return"
 leaf fn 4 "get"
@@ -14,6 +24,7 @@ leaf fn 5 "\x02:i32"
 leaf fn 6 "\x02:none"
 leaf fn 7 "values-equal"
 leaf fn 8 "vs.wasm.encode/kparam-rows"
+<<<<<<< HEAD
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "greater-than"
 leaf fn 11 "\x01wasm\x00let"
@@ -82,13 +93,80 @@ inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-map
 inline vs.compiler-utils/form-nth
 inline vs.compiler-utils/form-nth-or
+=======
+leaf fn 9 "vs.compiler-utils/form-count"
+leaf fn 10 "vs.compiler-utils/dsl-form?"
+leaf fn 11 "greater-than"
+leaf fn 12 "\x01wasm\x00let"
+leaf fn 13 "vs.wasm.encode/klet-rows"
+leaf fn 14 "vs.compiler-utils/dsl-list0"
+leaf fn 15 "\x02:raw-memory"
+leaf fn 16 "\x01KS_ON_G"
+leaf fn 17 "atom"
+leaf fn 18 "vs.wasm.encode/ks-walk!"
+leaf fn 19 "deref"
+leaf fn 20 "vs.compiler-utils/acc"
+leaf fn 21 "vs.wasm.encode/klet-collect"
+leaf fn 22 "vs.compiler-utils/acc-list"
+leaf fn 23 "vs.compiler-utils/form-index-of"
+leaf fn 24 "vs.compiler-utils/form-conj"
+leaf fn 25 "vs.compiler-utils/acc+"
+leaf fn 26 "clo-366cd7bc18be046a"
+leaf fn 27 "nth"
+leaf fn 28 "vs.compiler-utils/form-map"
+leaf fn 29 "vs.compiler-utils/form-concat"
+leaf fn 30 "clo-e86ff24a9a8a77d2"
+leaf fn 31 "clo-e5dbe9cfe8e4770f"
+leaf fn 32 "vs.compiler-utils/dsl-list2"
+leaf fn 33 "vs.compiler-utils/dsl-list*"
+leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 35 "less-than"
+leaf fn 36 "\x02:f64"
+leaf fn 37 "\x02:i64"
+leaf fn 38 "\x02:f32"
+leaf fn 39 "\x02:v128"
+leaf fn 40 "value type "
+leaf fn 41 "str"
+leaf fn 42 "vs.wasm.backend/gap-mode"
+leaf fn 43 "lookup-value"
+leaf fn 44 "vs.wasm.backend/gap-why?"
+leaf fn 45 "UNI-GAP vs.wasm.encode:"
+leaf fn 46 "println"
+leaf fn 47 "vs.jit-wasm/emit-gap"
+leaf fn 48 "\x02:encode"
+leaf fn 49 "vs.wasm.encode: "
+leaf fn 50 "vs.core/rt-kvmap-own"
+leaf fn 51 "throw-error"
+leaf fn 52 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 53 "symbol?"
+leaf fn 54 "vs.compiler-utils/vec-form?"
+leaf fn 55 "vs.wasm.encode/ftype"
+leaf fn 56 "vs.compiler-utils/dsl-list1"
+leaf fn 57 "vs.wasm.encode/bt-byte"
+leaf fn 58 "vs.jit-wasm/rt-pos-enter"
+leaf fn 59 "vs.wasm.encode/enc-form!"
+leaf fn 60 "vs.jit-wasm/rt-pos-leave"
+leaf fn 61 "local "
+leaf fn 62 "vs.wasm.encode/kbody!"
+leaf fn 63 "\x02:emitted"
+leaf clo-366cd7bc18be046a 0 "nth"
+leaf clo-366cd7bc18be046a 1 "vs.compiler-utils/dsl-list3"
+leaf clo-e86ff24a9a8a77d2 0 "vs.compiler-utils/form-nth"
+leaf clo-e5dbe9cfe8e4770f 0 "vs.compiler-utils/form-nth"
+>>>>>>> origin/disp-1207/k1
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/kernel-fn-ret
+inline vs.wasm.encode/klet-dedup
+inline vs.wasm.encode/ks-on-g?
 inline vs.wasm.encode/local-index
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/uleb!
 inline vs.wasm.encode/vt-byte
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

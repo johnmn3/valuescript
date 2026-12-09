@@ -56,6 +56,40 @@
 
 (defn- export-name [d] (let [o (defn-opts d) e (when o (get o :export))] (if (string? e) e (str (second d)))))
 
+;; a global's literal (the kernel's: vs-to-wat writes an i64 one as a BigInt, `2654435761N`, and an i32 one past
+;; 2^31 unsigned, `3144134277`, as wabt reads both): the i64's signed LEB128 from its decimal text — encode.vs
+;; sleb-dec!'s walk over base-10,000 limbs — and the i32 wrapped to its two's complement
+(defn- dec-limbs [s]
+  (let [a (if (= (.charCodeAt s 0) 45) 1 0)
+        n (loop [i a] (if (and (< i (count s)) (<= 48 (.charCodeAt s i) 57)) (recur (inc i)) i))
+        h (rem (- n a) 4)]
+    (loop [i a lim (+ a (if (= h 0) 4 h)) v 0 ac []]
+      (cond (>= i n) (conj ac v)
+            (= i lim) (recur i (+ lim 4) 0 (conj ac v))
+            :else (recur (inc i) lim (+ (* v 10) (- (.charCodeAt s i) 48)) ac)))))
+(defn- limbs-divmod [ls]
+  (loop [i 0 r 0 ac []]
+    (if (>= i (count ls)) [ac r] (let [x (+ (* r 10000) (nth ls i)) q (quot x 128)] (recur (inc i) (- x (* q 128)) (conj ac q))))))
+(defn- limbs-zero? [ls] (every? (fn [x] (= x 0)) ls))
+(defn- limbs-one? [ls] (and (= (peek ls) 1) (limbs-zero? (pop ls))))
+(defn- limbs-inc [ls]
+  (loop [i (dec (count ls)) c 1 out ()]
+    (if (< i 0)
+      (vec (if (= c 0) out (cons c out)))
+      (let [x (+ (nth ls i) c)] (recur (dec i) (if (>= x 10000) 1 0) (cons (if (>= x 10000) (- x 10000) x) out))))))
+(defn- sleb-dec [s]
+  (loop [neg (= (.charCodeAt s 0) 45) m (dec-limbs s) out []]
+    (let [dm (limbs-divmod m) r (nth dm 1) up (and neg (> r 0))
+          b (if up (- 128 r) r) q (if up (limbs-inc (nth dm 0)) (nth dm 0))
+          sign (not (= (bit-and b 0x40) 0)) qz (limbs-zero? q)]
+      (if (or (and qz (not sign)) (and neg sign (limbs-one? q)))
+        (b/join-bytes (map b/byte-str (conj out b)))
+        (recur (and neg (not qz)) q (conj out (bit-or b 0x80)))))))
+(defn- global-init [t v]
+  (cond (= t :i32) (b/sleb (if (> v 2147483647) (- v 4294967296) v))
+        (= t :i64) (sleb-dec (str v))
+        :else (throw (ex-info (str "global type " t) {}))))
+
 (defn- hexval [c] (if (<= c 57) (- c 48) (- c 87)))
 (defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (count h) 2)))))
 
@@ -131,7 +165,7 @@
                                t (if (>= i 0) (nth xs (inc i)) :i32) v (last xs)]
                            (b/join-bytes [(b/byte-str (vt t)) (b/byte-str (if (and o (get o :mut)) 1 0))
                                           (b/byte-str (cond (= t :i32) 0x41 (= t :i64) 0x42 :else (throw (ex-info (str "global type " t) {}))))
-                                          (b/sleb v) (b/byte-str 0x0b)])))
+                                          (global-init t v) (b/byte-str 0x0b)])))
                  (filter (fn [x] (= (head x) 'wasm/global)) items))
       tix   (fn [s] (idx-of types s))
       ;; the imports in the module's order: the ks shims first (wat-port prepends them), then each item as written

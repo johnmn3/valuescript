@@ -7,7 +7,7 @@
 # flags; gate 8 compiles one driver and emits the kernel modules from their DSL ports, and gate 7 assembles what gate 8
 # emitted and has wasmtime compile each module, so gate 8 runs first; gate 10 compiles its check
 # (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder and links the program over the
-# shipped core; gates 12 and 19 compile one checker each with the shipped builder. The battery's price is the
+# shipped core; gates 12, 19 and 21 compile one checker each (21 through bin/vs run). The battery's price is the
 # `battery` row of toolchain/prices.tsv. It
 # prints one PASS / FAIL row per gate and the artifact's freshness line, then `RESULT: GREEN` (exit 0) or `RESULT: RED`
 # (exit 1). Gate numbers are names: 1 (check-wasm-ratchet) and 4 (check-js), the JS-elimination ratchets, and 11
@@ -62,6 +62,11 @@
 #                          refusal (docs/reserved-words.md; compiles one checker, ~20 s)
 #  20 check-header-map --strict  every region-0 header word is registered, and no RESERVED row is left without its
 #                          def (the landing's reading; tier 1 runs it without --strict)
+#  21 release-pin check --strict  toolchain/release.pin is the build of the release tool's sources, and the front's
+#                          release runner (src/vs/main/run.vs release-tool) runs it and compiles nothing (toolchain/release-pin.vs): a
+#                          landing that carries a release-tool edit compiles the tool, runs `release-pin.vs pin` and
+#                          `bin/vs release push`. A commit never compiles the tool: the source is ahead of its pinned
+#                          build until the landing, as an edited corpus form reads STALE until its pair
 #
 # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
 # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
@@ -101,6 +106,7 @@ run_gate "17 check-crypto-smoke"   bash scripts/check-crypto-smoke
 run_gate "18 check-alloc-surface"  bash scripts/check-alloc-surface
 run_gate "19 scan-reserved-names"  bash scripts/scan-reserved-names
 run_gate "20 check-header-map --strict" bash scripts/check-header-map --strict
+run_gate "21 release-pin check --strict" bin/vs run toolchain/release-pin.vs check --strict
 
 printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"

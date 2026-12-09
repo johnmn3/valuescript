@@ -1,0 +1,32 @@
+vs-record 1
+name vs.wasm.encode/ks-load-call!
+source src/vs/wasm/encode.vs
+span sha256:f93ba7a45bef7d7e7461acae59cf6a824d274099e31f04908568e6bf4f0cf21f 742
+module fn fn.wasm sha256:27b84758dc4c273b58e5a1fecded79ea14726c7e6cc88652b553c3eece45cd78 2039 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01ks_load32"
+leaf fn 2 "vs.wasm.encode/ks-call!"
+leaf fn 3 "\x01ks_load8"
+leaf fn 4 "vs.compiler-utils/form-nth"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "\x01ks_load16"
+leaf fn 7 "\x01ks_load64"
+leaf fn 8 "\x01ks_load_f64"
+leaf fn 9 "\x01ks_load_f32"
+leaf fn 10 "K1: load "
+leaf fn 11 "str"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/refuse!
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383

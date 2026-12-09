@@ -132,6 +132,7 @@
                i :- :i32 0
                r :- :i32 1]
          (wasm/when (wasm/< p 0) (wasm/return -2))
+         (coll_seal_pending block)   ;; P5: a pending block is sealed first (eve.vs THE PENDING COLLECTION SEAL)
          (wasm/set! d (rt_alloc_manual (size_to_class (wasm/global-get EXTCID_SHA_SIZE))))
          (wasm/when (wasm/< d 0) (wasm/return -4))
          (_seal_sha0 block p d)

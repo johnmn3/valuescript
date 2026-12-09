@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/binop?
 source src/vs/wasm/encode.vs
-span sha256:eeb0aab5ff0775b148a0bcbbaab0ca86cfaa3a7c6993583e20d9acd9bd2e1916 367
-module fn fn.wasm sha256:241e407bd40aafbbdd9ab0db9bdae877791b3077087d218f1c5e27e7f66cc676 2070 kind=1
+span sha256:f395268d50eb0530836cac018f7f09fc9f93af9290fefc1bd1bc93f64a088d7f 384
+module fn fn.wasm sha256:00b7c7d77fb9f158c7b7c7b28953179885c69cf1198c8cf0f89e76b902fb2e23 2184 kind=1
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00-"
@@ -20,5 +20,10 @@ leaf fn 13 "\x01wasm\x00shr-u"
 leaf fn 14 "\x01wasm\x00and"
 leaf fn 15 "\x01wasm\x00or"
 leaf fn 16 "\x01wasm\x00rotl"
+leaf fn 17 "\x01wasm\x00rotr"
 layout value
+<<<<<<< HEAD
 minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

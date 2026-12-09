@@ -1,0 +1,5 @@
+vs.compiler-utils/form-nth
+vs.macros/defn-core
+vs.wasm.encode/b!
+vs.wasm.encode/mx-row
+vs.wasm.encode/uleb!

@@ -28,7 +28,11 @@
 
 (defn- addr [x] (vs.core/rt-addr x))
 (defn- hdr [x off n] (bytes/hex (vs.core/rt-block-text (+ (addr x) off) n)))
-(defn- sha [x] (hdr x h/EXTCID_SHA_OFF h/EXTCID_SHA_SIZE))
+;; a collection's digest is computed on first need (P5, seal at the crossing, ruled 2026-12-06): until then its SHA bytes
+;; read zero. seal-verify is a crossing (attest.vs eve_seal_verify seals a pending block first), so each raw SHA read
+;; here is of the digest the block's identity is — what an eager build wrote at construction
+(defn- sealed [x] (h/seal-verify x) x)
+(defn- sha [x] (hdr (sealed x) h/EXTCID_SHA_OFF h/EXTCID_SHA_SIZE))
 (defn- band [x] (hdr x h/EXTCID_ATTEST_OFF h/EXTCID_ATTEST_SIZE))
 (defn- ext [x] (hdr x h/EXTCID_EXT_OFF (- h/EXTCID_OWN h/EXTCID_EXT_OFF)))
 (defn- has? [x bit] (not (zero? (bit-and (h/header-flags x) bit))))
@@ -90,7 +94,7 @@
   (let [r (record "state" 1)
         twin (record "state" 1)
         s0 (sha r)
-        prev (vs.core/rt-block-text (+ (addr twin) h/EXTCID_SHA_OFF) h/EXTCID_SHA_SIZE)]
+        prev (vs.core/rt-block-text (+ (addr (sealed twin)) h/EXTCID_SHA_OFF) h/EXTCID_SHA_SIZE)]
     (is (= 0 (h/root-stamp! r {:prev-root prev :epoch 2 :spec-id spec-id :evaluator evaluator})))
     (testing "the SHA is not touched; `=` with the unstamped twin holds"
       (is (= s0 (sha r)))

@@ -80,6 +80,7 @@ are retired and not reused.
 | 17 `check-crypto-smoke` | The claim evaluator, ring signatures and blind ballots refuse forgeries (eve's smoke set, on babashka). |
 | 18 `check-alloc-surface` | The allocator's free-list and retire bodies are the ones the memory model names. |
 | 19 `scan-reserved-names` | No tracked `.vs` file defines a name the language reserves, asked of the builder's own analyzer. |
+| 21 `release-pin check --strict` | `toolchain/release.pin` is the build of the release tool's sources, its `wasm` row is well formed, and `bin/vs`'s release runner runs the pinned tool and compiles nothing (`toolchain/release-pin.vs`, run by `bin/vs`). A release-tool edit commits without a compile; its landing compiles the tool, runs `bin/vs run toolchain/release-pin.vs pin <release.wasm> <store>` and `bin/vs release push`. (Tier 1 compiles nothing and does not read the pin: the per-commit refusal it held, and the Python check that held it, were retired 2026-12-07.) |
 | 20 `check-header-map --strict` | Tier 1's rule, and no RESERVED header row is left without its def. |
 
 The freshness line (`scripts/check-artifact-freshness`) is printed, not gated: the installed pair is the build of the

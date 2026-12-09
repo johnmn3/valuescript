@@ -82,8 +82,13 @@ index `releases.edn` there maps every version to its manifest sha (append-only),
    vs-aot key law (`vs-aot.c:26`), so the front-store and the record store are one store. Filled in order: a fetched
    native pack for the base (built once by CI or by the cloud fill, §6); then a local compile of only the misses (the
    delta's records) with the pinned clang.wasm for the host CPU (83 ms/record arm64 Mach-O on the box, REPORT §2l-aa64).
-5. **Boot** points the record loaders at the `current` layout's `META-INF/vs/image.manifest` (base rows + appended delta
-   rows, later rows win per name).
+5. **Boot** points the record loaders at the `current` layout's `META-INF/vs/image.manifest`. Since 2026-12-07 the
+   manifest is built, not appended (`src/vs/toolchain/release.vs` boot-rows / base-manifest / fold): a base lists
+   core.vs's record modules; each delta drops the rows of the entries and records it rewrote or deleted and appends
+   its records' rows `<entry> <fn|form> <name> [<arm> [<fname>]]`, the arm and publication name read from the
+   record's own `arity=`/`rest=1`/`fname=` (docs/dynamic-link-abi.md §4.5), so each changed definition loads once,
+   its new body, named. (The earlier fold appended `<entry> fn <name>` for every entry a delta wrote — records, deps
+   and stamps included — and named nothing.)
 
 ## 4. Upgrade: forward through deltas, or a jump to a new refreeze
 

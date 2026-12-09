@@ -8,8 +8,14 @@
  *   vs-boot [--so <image.so>] [--symtab <file>] [--engine <vs-aot>] [--jobs <n>] [--measure] [--exec-load abi]
  *           --manifest <file> --dir <host>::<guest> [--dir …] <image.wasm> <argv…>
  *
- * THE MANIFEST is text, one module a line, in load order: `<module.wasm path> <fn|form> <name>` — `fn` a fn record (its
- * $entry held, ABI §2), `form` a form record (its zero-parameter $entry run once at load). --write-manifest reads the
+ * THE MANIFEST is text, one module a line, in load order: `<module.wasm path> <fn|form> <name> [<arm> [<fname>]]` — `fn`
+ * a fn record (its $entry held, ABI §2), `form` a form record (its zero-parameter $entry run once at load). <arm> is the
+ * record's arm count as its module line names it (`arity=`: the arity + 64, | 65536 with `rest=1`), written for a fn
+ * module that has one (THE SESSION's harvest writes it; a record without it — vs.core's own — is loaded unnamed, as
+ * before); <fname> the name the module publishes under when it is not the record's (`fname=`, the records tool's %xx escape, src/vs/toolchain/records.vs).
+ * A fn line with an <arm> is NAMED before its load (ABI §4.5: the image's vs.load.rowname and vs.load.rowarity, k =
+ * KBASE + line), so its vr-row-record publishes it through the name's Var — a delta's new body answers after a fresh
+ * boot (docs/image-runner-REPORT.md §2m). --write-manifest reads the
  * records tree's own `record` files (vs/toolchain/records.py's layout: `source`, `order`, `module <role> <file> sha256:…
  * <bytes> kind=<k> …`) and writes every module of a record whose `source` is one of <source>..., ordered by the
  * position of its source among the arguments, then the record's `order` line (none: after every numbered one), then
@@ -42,11 +48,25 @@
 #define main vs_embed_native_main
 #include "vs-embed-native.c"
 #undef main
+#include <ctype.h>
 #include <dirent.h>
 #include <limits.h>
 
 /* ── the manifest ───────────────────────────────────────────────────────────────────────────────────────────── */
-typedef struct { char *path; int form; char *name; int ri; } ment_t;
+/* the records tool's unesc (src/vs/toolchain/records.vs): every %xx (two hex digits) its byte */
+static char *unesc(const char *s) {
+  size_t n = strlen(s), o = 0;
+  char *r = malloc(n + 1);
+  for (size_t i = 0; i < n; i++) {
+    unsigned v;
+    if (s[i] == '%' && i + 2 < n && isxdigit((unsigned char) s[i + 1]) && isxdigit((unsigned char) s[i + 2]) &&
+        sscanf(s + i + 1, "%2x", &v) == 1) { r[o++] = (char) v; i += 2; }
+    else r[o++] = s[i];
+  }
+  r[o] = 0;
+  return r;
+}
+typedef struct { char *path; int form; char *name; int ri; int arm; char *pub; } ment_t;
 static ment_t *man;
 static int nman;
 #define KBASE 1000000                    /* a manifest record's k: KBASE + its line, never a session module's m<k> */
@@ -56,10 +76,11 @@ static int read_manifest(const char *file) {
   if (!f) return 0;
   char line[8192];
   while (fgets(line, sizeof line, f)) {
-    char p[4200], kind[16], nm[3000] = "";
-    if (sscanf(line, "%4199s %15s %2999[^\n]", p, kind, nm) < 2) continue;
+    char p[4200], kind[16], nm[3000] = "", fn[3000] = "";
+    int arm = 0;
+    if (sscanf(line, "%4199s %15s %2999s %d %2999s", p, kind, nm, &arm, fn) < 2) continue;
     man = realloc(man, sizeof *man * (nman + 1));
-    man[nman] = (ment_t) {strdup(p), !strcmp(kind, "form"), strdup(nm), -1};
+    man[nman] = (ment_t) {strdup(p), !strcmp(kind, "form"), strdup(nm), -1, arm > 0 ? arm : 0, fn[0] ? unesc(fn) : strdup(nm)};
     nman++;
   }
   fclose(f);
@@ -67,7 +88,7 @@ static int read_manifest(const char *file) {
 }
 
 /* ── --write-manifest: the records tree's own lines, ordered, nothing decided ──────────────────────────────────── */
-typedef struct { int src; long order; char *name; int line; char *path; int form; } wm_t;
+typedef struct { int src; long order; char *name; int line; char *path; int form; int arm; char *fname; } wm_t;
 static int wm_cmp(const void *a, const void *b) {
   const wm_t *x = a, *y = b;
   if (x->src != y->src) return x->src - y->src;
@@ -98,7 +119,7 @@ static int write_manifest(const char *root, char **srcs, int nsrc) {
       char line[8192], name[3000] = "", source[4200] = "";
       long order = LONG_MAX;
       int src = -1, ln = 0;
-      typedef struct { char file[600]; int form; } mod_t;
+      typedef struct { char file[600]; int form; int arm; char fname[600]; } mod_t;
       mod_t mods[64];
       int nm = 0;
       while (fgets(line, sizeof line, f)) {
@@ -111,9 +132,12 @@ static int write_manifest(const char *root, char **srcs, int nsrc) {
           if (sscanf(line + 7, "%599s %599s", role, file) != 2) continue;
           size_t fl = strlen(file);
           if (fl < 5 || strcmp(file + fl - 5, ".wasm")) continue;      /* a kernel body (k1.body) is no module */
-          const char *k = strstr(line, " kind=");
+          const char *k = strstr(line, " kind="), *ar = strstr(line, " arity="), *fn = strstr(line, " fname=");
           int kind = k ? atoi(k + 6) : 1;
           snprintf(mods[nm].file, sizeof mods[nm].file, "%s", file);
+          mods[nm].arm = ar ? (atoi(ar + 7) | (strstr(line, " rest=1") ? 65536 : 0)) : 0;   /* THE ARMS: + 64 already */
+          mods[nm].fname[0] = 0;
+          if (fn) sscanf(fn + 7, "%599s", mods[nm].fname);
           mods[nm++].form = kind == 0 || kind == 2;                   /* a statement's or a value def's: run at load */
         }
       }
@@ -125,14 +149,18 @@ static int write_manifest(const char *root, char **srcs, int nsrc) {
         v = realloc(v, sizeof *v * (nv + 1));
         char *p = NULL;
         if (asprintf(&p, "%s/%s", dir, mods[m].file) < 0) return 70;
-        v[nv++] = (wm_t) {src, order, strdup(name), ln++, p, mods[m].form};
+        v[nv++] = (wm_t) {src, order, strdup(name), ln++, p, mods[m].form, mods[m].form ? 0 : mods[m].arm, strdup(mods[m].fname)};
       }
     }
     closedir(dd);
   }
   closedir(rd);
   qsort(v, nv, sizeof *v, wm_cmp);
-  for (long i = 0; i < nv; i++) printf("%s %s %s\n", v[i].path, v[i].form ? "form" : "fn", v[i].name);
+  for (long i = 0; i < nv; i++) {
+    printf("%s %s %s", v[i].path, v[i].form ? "form" : "fn", v[i].name);
+    if (v[i].arm) printf(" %d%s%s", v[i].arm, v[i].fname[0] ? " " : "", v[i].fname);
+    printf("\n");
+  }
   fprintf(stderr, "vs-boot: manifest: %ld definitions, %ld modules from %d sources\n", ndefs, nv, nsrc);
   return 0;
 }
@@ -227,6 +255,14 @@ static int measure_bind(void *ctx, const module *m, vs_inst *I, const vsmod_impo
     snprintf(fn, sizeof fn, "f%d", fi);
     cls = fi < 0 ? C_STUB_NOROW : export_find(img_mod, fn) ? C_LEGROW : C_STUB_ROW_NOEXPORT;
   }
+  /* a leaf global: the census runs no guest code (the image never started), so it is tallied resolvable when the image
+   * carries THE LEAF RELOCATION's two rows and given the zero slot; the boot interns it (load_leaf) */
+  if (cls < 0 && im->kind == VSMOD_GLOBAL && !strcmp(im->module, "l") && img_func("ThreadUnsafeLoadScratch") &&
+      img_func("vs.load.intern")) {
+    tally[C_LEAF]++;
+    I->gimp[kidx] = &zero_slot;
+    return 1;
+  }
   int nstub0 = c->nstub;
   char *w = NULL;
   int ok = rec_bind(ctx, m, I, im, kidx, &w);
@@ -281,13 +317,21 @@ static int32_t boot_fd_read(vs_inst *I, int32_t fd, int32_t iovs_p, int32_t niov
     int was = session_thr.host.armed;
     session_thr.host.armed = 0;         /* the loader's own code: a fault here is never a guest trap (img_fd_read's rule) */
     long long t0 = now_ns();
-    int loaded = 0;
+    int loaded = 0, named = 0, unnamed = 0;
     for (int i = 0; i < nman; i++) {
       if (man[i].ri < 0) { row("X 0 0 %d 0 0 0 load not-built %s", KBASE + i, man[i].name); continue; }
+      if (!man[i].form && man[i].arm) {         /* ABI §4.5: named before its load, as THE SESSION names what it compiles */
+        char *w = NULL;
+        int got = load_name(&session_thr, KBASE + i, man[i].pub, man[i].arm, &w);
+        if (got > 0) named++;
+        else { unnamed++; row("X 0 0 %d 0 0 0 name %s %s", KBASE + i, got ? (w ? w : "failed") : "no-image-rows", man[i].name); }
+        free(w);
+      }
       load_on(&session_thr, 0, man[i].ri);
       loaded += session_thr.have[man[i].ri];
     }
     row("B 0 %d %d %lld 0 0 manifest-loaded", nman, loaded, (now_ns() - t0) / 1000);
+    row("M named %d · not named %d", named, unnamed);
     session_thr.host.armed = was;
   }
   return img_fd_read(I, fd, iovs_p, niov, pn);

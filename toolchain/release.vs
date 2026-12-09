@@ -190,7 +190,9 @@
         t2 (now)
         caps (str (pr-str {:vs/manifest 1 :label "image:core" :image {:records (count recs)
                                                                        :cap-verdict {:ok true :checked (:checked v) :against (rel/bundle-sha bundle)}}}) "\n")
-        bs (rel/image-store (assoc ents rel/meta-caps caps))
+        ;; the boot manifest a fresh boot of the base walks (rel/base-manifest: core.vs's records, the order vs-boot's
+        ;; write_manifest prints); a delta's records are added to it by rel/fold
+        bs (rel/image-store (assoc ents rel/meta-caps caps rel/meta-manifest (rel/base-manifest ents)))
         t3 (now)
         h (store-put! store bs)
         m (with-caps {:version version :base {:version version :sha256 h :bytes (count bs)

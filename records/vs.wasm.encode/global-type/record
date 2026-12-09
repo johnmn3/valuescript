@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.encode/global-type
 source src/vs/wasm/encode.vs
 span sha256:28b27d6ee4cbd08e9be67db68ceb2f43849c67c14594f3c8f477c9798aed7d94 87
-module fn fn.wasm sha256:69ce10b7dea74ecc136cd6f02299f1006e5f1a22838d5db0825e7230d4ae1e7f 1027 kind=1
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:d1905b317966d0c100d5ae6200b19759e6efb83b7117c17b41b5efa9aa693627 1037 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
 leaf fn 2 "vs.core/rt-kwblk?"
 leaf fn 3 "vs.core/rt-kw-text"
@@ -14,4 +14,8 @@ inline vs.wasm.encode/fidx
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

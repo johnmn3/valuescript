@@ -2,9 +2,12 @@ vs-record 1
 name vs.wasm.encode/tt-skip
 source src/vs/wasm/encode.vs
 span sha256:23202cb94046af28ca5d092933b2351ab14ae53b94116a322a74e8c4226028db 126
-module fn fn.wasm sha256:ca97b90d243a4ec3f782648ed0db41b7ae82c091e5166f83f123ec8a073fbe2e 465 kind=1
-leaf fn 0 "vs.form-runtime/formNth"
+module fn fn.wasm sha256:73a2b986c5ea375b58af870f8560915a6d9c9d154a874742619d5fad0d68cfb4 475 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "symbol?"
-inline vs.compiler-utils/form-nth
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

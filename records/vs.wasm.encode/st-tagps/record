@@ -2,6 +2,7 @@ vs-record 1
 name vs.wasm.encode/st-tagps
 source src/vs/wasm/encode.vs
 span sha256:2bc8905dbd86398c73affca5549aa55e679cc27d4d7fc0db7719aa65199a4e66 97
+<<<<<<< HEAD
 module fn fn.wasm sha256:03882e68e342e6a32efe82c0fe2ddd8b34225aa299e0f24edc4831cbc1bedbe3 480 kind=1
 leaf fn 0 "vs.core/rt-flist0"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -10,3 +11,10 @@ inline vs.compiler-utils/dsl-list0
 inline vs.compiler-utils/form-nth-or
 layout value
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+module fn fn.wasm sha256:6bc4b38a675af4d6c4e6b064070a1781e633574e9efdcb276ce97824302ee678 401 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-list0"
+leaf fn 1 "vs.compiler-utils/form-nth-or"
+layout none
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

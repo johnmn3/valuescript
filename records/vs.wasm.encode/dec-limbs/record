@@ -2,18 +2,19 @@ vs-record 1
 name vs.wasm.encode/dec-limbs
 source src/vs/wasm/encode.vs
 span sha256:04036f4df53d6bddd16599aeb8451b2b1b585165f306217d2d73f213cbe358af 1074
-module fn fn.wasm sha256:8eaa91919378d822007a352c96200eef5c497be31afb1d9ed4524a4faafdda5a 1877 kind=1
+module fn fn.wasm sha256:09ec9887c126a7d9bd9b93fd112104a9b42b030ad2d174e268f1fe99c8898129 1841 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "values-equal"
 leaf fn 2 "count"
 leaf fn 3 "less-than"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/makeList"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
+leaf fn 6 "vs.compiler-utils/acc"
+leaf fn 7 "vs.compiler-utils/acc+"
+leaf fn 8 "vs.compiler-utils/acc-list"
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

@@ -1300,7 +1300,7 @@
      ;; trie_assoc_n, vec_copy_leaf_range, vec_slice_right; hm_persistent's seal of a transient's copied root slot): a
      ;; slot this slab wrote (slot_store) names a child it resolved when it wrote it. Every row reaching those builders reads the source node's children through
      ;; eve_slot_child and is guarded already (program_runtime.vs THE PAGE FAULT'S CATCH SITE). The pending seals
-     ;; (vec_seal_pending, list_seal_pending, sstruct_seal_pending) run from any slot_store, guarded or not, and seal
+     ;; (coll_seal_pending, list_seal_pending, sstruct_seal_pending) run from any slot_store, guarded or not, and seal
      ;; blocks this slab built: they take _seal_block_walk and leave the miss unserved, as before.
      (wasm/defn seal_block {:return :none} [block_off payload_size]
        (wasm/block done
@@ -1326,12 +1326,18 @@
        (wasm/let [f :- :i32 (wasm/i32-load (wasm/+ block_off (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)]
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS 0)
          (wasm/when (wasm/zero? (wasm/bit-and f (wasm/global-get EXTCID_F_ATTESTED)))
-           ;; THE PENDING VECTOR SEAL (U1, perf-1brc-vanilla 2026-10-25; the section below vec_leaf_append_hash): under this
-           ;; thread's defer flag a T_VEC block (a root or a node) is not sealed — its SHA field is written as 32 zero
-           ;; bytes, PENDING — and whatever needs its digest seals it then, once (vec_seal_pending). An ATTESTED block is
-           ;; never deferred.
-           (wasm/when (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL)
-             (wasm/when (wasm/= (read_block_type_tag block_off) (wasm/global-get T_VEC))
+           ;; SEAL AT THE CROSSING (wave-8 P5 prototype; the section THE PENDING COLLECTION SEAL below): a collection
+           ;; block — a map root, a HAMT bitmap or collision node, a list root or node, a vector root or node — is not
+           ;; sealed where it is built. Its SHA field is written as 32 zero bytes, PENDING, and whatever needs its digest
+           ;; seals it then, once (coll_seal_pending). Before (U1) only a T_VEC block under the defer flag was left
+           ;; pending. Deferred only when the on-demand seal (over _blk_payload's size) hashes exactly what this call
+           ;; would: the sizes agree, or the block is a vec node sealed by its stream (VEC_NODE_PAYLOAD: the stream
+           ;; covers its occupied slots, which is _blk_payload's cut — hamt.vs _cc_seal holds the two equal). Anything
+           ;; else is sealed here as before. An ATTESTED block is never deferred.
+           (wasm/when (coll_pending_p block_off 0)
+             (wasm/when (wasm/bit-or (wasm/bit-and (wasm/= (read_block_type_tag block_off) (wasm/global-get T_VEC))
+                                                   (wasm/= payload_size (wasm/global-get VEC_NODE_PAYLOAD)))
+                                     (wasm/= (_blk_payload block_off) payload_size))
                (vec_mark_pending block_off)
                (wasm/return)))
            ;; A T_VEC interior / leaf node hashes through its kept stream — the image of its occupied slots — and keeps
@@ -1484,47 +1490,80 @@
      ;; block never defers. MEASURED before this (the vanilla 1BRC fold, 200k rows, serial, ExtCID v2): 26 % of the
      ;; process in SHA-256, 95 % of it the linear conj's per-push seals (the root re-sealed, the leaf stream extended, the
      ;; child imaged — per push).
+     ;; _vec_defer_p(blk) — P5: a vector node is left pending (not only under the defer flag) unless ATTESTED, when it is
+     ;; a kind the on-demand seal recognises (coll_pending_p's kind test: a block left pending that no reader would seal
+     ;; would carry a zero digest for ever)
      (wasm/defn- _vec_defer_p [blk]
-       (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL) 0)
-                     (wasm/zero? (wasm/bit-and (wasm/i32-load (wasm/+ blk (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)
-                                               (wasm/global-get EXTCID_F_ATTESTED)))))
+       (wasm/bit-and (wasm/zero? (wasm/bit-and (wasm/i32-load (wasm/+ blk (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)
+                                               (wasm/global-get EXTCID_F_ATTESTED)))
+                     (coll_pending_p blk 0)))
+     ;; vec_mark_pending(blk) — the PENDING marker: the builder writes blk's SHA field as 32 zero bytes (a field the
+     ;; builder initialises, not a scrub: a path copy or a reused block may hold a stale digest there — rule 12)
      (wasm/defn- vec_mark_pending {:return :none} [blk]
        (wasm/memory-fill (wasm/+ blk (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data))
-     ;; vec_is_pending(blk) → 1 iff blk is a T_VEC root or node (a slab block of at least the smallest vector block's
-     ;; size, its CID a vec root's or node's, its tag T_VEC) whose SHA is all zero
-     (wasm/defn- vec_is_pending [blk]
-       (wasm/let [lo :- :i64 0N]
+
+     ;; ── THE PENDING COLLECTION SEAL (wave-8 P5 prototype, docs/wave8-perf/P5-seal.md) ─────────────────────────────
+     ;; A collection block is sealed when its identity is asked for — a parent's slot image (_slot_image: `=` of a
+     ;; parent, a key's canon, an atom's commit), `=` by seal (eve_seal_eq), the hash memo, a verifier, the canon
+     ;; checker — not when it is built. MEASURED before (stack samples, shipped pair f7a16406, 130 a row): a map assoc
+     ;; loop had sha256_stream_update on the stack in 32 % of samples and seal_block in 43 %. eve's own builders already
+     ;; work this way (vendor/eve eve.digest: the digest computed on first need and latched write-once).
+     ;; PENDING is the SHA field's FIRST WORD reading zero (an atomic load, ks.vs class (d)); the on-demand seal is the
+     ;; PUBLISHED seal (_sst_seal_publish, K2): the image hashed into call-local state, words 1..3 stored, word 0 LAST
+     ;; with one atomic store, the seal-equality bits by _seal_bits_store's CAS. Two threads sealing one pending block
+     ;; write the same bytes; a reader that sees word 0 non-zero sees the whole digest.
+     ;; coll_pending_p(blk, want) → 1 iff blk is its own ExtCID-headed block (INNER_OFFSET = blk, the test _slot_image's
+     ;; tier 1 makes) of a collection kind sealed on demand — CID a map root's, a HAMT node's, a list root's or node's, a
+     ;; vec root's or node's; tag T_MAP, T_HAMT_NODE_BITMAP, T_HAMT_NODE_COLLISION, T_LIST or T_VEC; an allocation that
+     ;; holds a header (288 B) — and, when want is non-zero, its SHA's first word reads zero (atomically): PENDING. With
+     ;; want 0 it answers the kind alone (seal_block: a builder's block may hold a stale digest until it is marked). The
+     ;; cheapest test leads: the CID word. (In vec_is_pending's place, so every later function keeps its index.)
+     (wasm/defn coll_pending_p [blk want]
+       (wasm/let [lo :- :i64 0N
+               tag :- :i32 0]
          (wasm/when (wasm/<u blk (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-         (wasm/when (wasm/>u blk (wasm/- (wasm/* (wasm/memory-size) 65536) (wasm/global-get VEC_ROOT_SIZE))) (wasm/return 0))
-         (wasm/when (wasm/<u (eve_block_alloc_size blk) (wasm/global-get VEC_ROOT_SIZE)) (wasm/return 0))
+         (wasm/when (wasm/>u blk (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return 0))
          (wasm/set! lo (wasm/i64-load blk :memory data))
-         (wasm/when (wasm/bit-and (wasm/not= lo (wasm/global-get VEC_ROOT_CID_LO))
-                            (wasm/not= lo (wasm/global-get VEC_NODE_CID_LO)))
+         (wasm/when (wasm/bit-and
+                      (wasm/bit-and (wasm/bit-and (wasm/not= lo (wasm/global-get MAP_ROOT_CID_LO))
+                                                  (wasm/not= lo (wasm/global-get HAMT_NODE_CID_LO)))
+                                    (wasm/bit-and (wasm/not= lo (wasm/global-get LIST_ROOT_CID_LO))
+                                                  (wasm/not= lo (wasm/global-get LIST_NODE_CID_LO))))
+                      (wasm/bit-and (wasm/not= lo (wasm/global-get VEC_ROOT_CID_LO))
+                                    (wasm/not= lo (wasm/global-get VEC_NODE_CID_LO))))
            (wasm/return 0))
-         (wasm/when (wasm/not= (read_block_type_tag blk) (wasm/global-get T_VEC)) (wasm/return 0))
-         (_sha32_zero blk)))
-     ;; vec_seal_pending(blk) — a pending T_VEC block sealed now, with the flag off for the seal: a node by its occupied
-     ;; slots' images (seal_block's T_VEC arm, from slot 0), a root by its payload as stored (vec.vs vec_seal_lin_root's
-     ;; rule). Any other block: nothing. Two threads sealing one pending block write the same bytes.
-     ;; THE PAD IS CONTENT (Act 5 BUILD 3b, X3c / U8): the root's +269 word is the pad every root builder writes 0 (vec.vs
-     ;; VEC_PAD_OFF; the owner is the descriptor's since Act 5 Phase 1, tally.vs THE TRANSIENT OWNER PROTOCOL), so nothing
-     ;; is saved, zeroed and put back around the seal: eve_block_image and _seal_sha0 hash exactly what is stored. Before,
-     ;; the owner stamp was masked to 0 for the seal and written back, the one mutable word under a seal (U8).
-     (wasm/defn vec_seal_pending {:return :none} [blk]
-       (wasm/let [prev :- :i32 0
+         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ blk (wasm/global-get EXTCID_INNER_OFF)) :memory data) blk)
+           (wasm/return 0))
+         (wasm/set! tag (read_block_type_tag blk))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-or (wasm/= tag (wasm/global-get T_MAP)) (wasm/= tag (wasm/global-get T_LIST)))
+                                             (wasm/bit-or (wasm/= tag (wasm/global-get T_VEC))
+                                                          (wasm/bit-or (wasm/= tag (wasm/global-get T_HAMT_NODE_BITMAP))
+                                                                       (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION))))))
+           (wasm/return 0))
+         (wasm/when (wasm/<u (eve_block_alloc_size blk) 288) (wasm/return 0))
+         (wasm/when (wasm/zero? want) (wasm/return 1))
+         (wasm/= (ks_atomic_load64 (wasm/+ blk (wasm/global-get EXTCID_SHA_OFF))) 0N)))
+     ;; coll_seal_pending(blk) — a pending collection block sealed now (the PUBLISHED seal over _blk_payload's size),
+     ;; with the defer flag off for the seal and the walk's seal-equality accumulator kept across it: this seal may run
+     ;; INSIDE another block's seal walk (_ser_deferred → _slot_image → here), which reads the nested block's bits
+     ;; through _slot_image's tier 1. Its own deferred slots fold on demand (_ser_slot → _ser_deferred), so a pending
+     ;; tree seals top-down into the bytes the eager tree had. A sealed block, any other block, or one _blk_payload
+     ;; cannot size: nothing. (In vec_seal_pending's place — U1's pending vector seal, which this generalizes.)
+     ;; THE PAD IS CONTENT (Act 5 BUILD 3b, X3c / U8): a vec root's +269 word is the pad every root builder writes 0 (vec.vs
+     ;; VEC_PAD_OFF), so nothing is saved, zeroed and put back around the seal. THE SEAL MISS: the walk's miss
+     ;; (ThreadUnsafe_EVE_SER_MISS) is kept across it too, and its own miss is not served (seal_block serves it).
+     (wasm/defn coll_seal_pending {:return :none} [blk]
+       (wasm/let [p :- :i32 0
+               prev :- :i32 0
                bits :- :i32 0
                miss :- :i32 0]
-         (wasm/when (wasm/zero? (vec_is_pending blk)) (wasm/return))
-         ;; this seal may run INSIDE another block's seal walk (_ser_deferred → _slot_image → here): the walk's
-         ;; seal-equality accumulator (ThreadUnsafe_EVE_SEAL_BITS) and its miss (ThreadUnsafe_EVE_SER_MISS) are kept
-         ;; across it — the nested seal stores its own bits in its block's FLAGS, which the outer walk reads through
-         ;; _slot_image's tier 1. It runs from any slot_store, guarded or not, so its own miss is not served (seal_block)
+         (wasm/when (wasm/zero? (coll_pending_p blk 1)) (wasm/return))
+         (wasm/set! p (_blk_payload blk))
+         (wasm/when (wasm/< p 0) (wasm/return))
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
          (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))
          (wasm/set! prev (eve_defer_seal_set 0))
-         (wasm/if (wasm/= (wasm/i64-load blk :memory data) (wasm/global-get VEC_ROOT_CID_LO))
-           (_seal_block_walk blk (wasm/global-get VEC_ROOT_PAYLOAD))
-           (_seal_block_walk blk (wasm/global-get VEC_NODE_PAYLOAD)))
+         (_sst_seal_publish blk p)
          (wasm/drop (eve_defer_seal_set prev))
          (wasm/global-set ThreadUnsafe_EVE_SER_MISS miss)
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
@@ -1548,7 +1587,7 @@
                miss :- :i32 0]
          (wasm/when (wasm/zero? (list_is_pending blk)) (wasm/return))
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
-         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (vec_seal_pending)
+         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (coll_seal_pending)
          (wasm/set! prev (eve_defer_seal_set 0))
          (_seal_block_walk blk (wasm/global-get LIST_ROOT_PAYLOAD))
          (wasm/drop (eve_defer_seal_set prev))
@@ -1632,7 +1671,7 @@
          (wasm/when (wasm/<u stride 8) (wasm/return))
          (wasm/when (wasm/>u (wasm/+ 256 stride) (eve_block_alloc_size blk)) (wasm/return))
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
-         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (vec_seal_pending)
+         (wasm/set! miss (wasm/global-get ThreadUnsafe_EVE_SER_MISS))   ;; kept, and its own not served (coll_seal_pending)
          (wasm/set! prev (eve_defer_seal_set 0))
          (_sst_seal_publish blk (wasm/- stride 1))
          (wasm/drop (eve_defer_seal_set prev))
@@ -3305,12 +3344,12 @@
          (wasm/when (wasm/<u b (wasm/global-get HEADER_SIZE)) (wasm/return -1))
          (wasm/when (wasm/>u b (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return -1))
          (wasm/when (wasm/zero? (eve_ser_is_extcid_headed b)) (wasm/return -1))
-         ;; THE PENDING SEALS (vec_seal_pending, list_seal_pending): the image cut here is the block's seal image, and its
+         ;; THE PENDING SEALS (coll_seal_pending, list_seal_pending): the image cut here is the block's seal image, and its
          ;; reader checks it against the SHA @EXTCID_SHA_OFF (vs.base.net.walk walk-block!) — a pending vector or list root
          ;; is sealed first, as _cc_seal seals one before it checks. MEASURED before (2026-12-08, pair 0d6e0e4e0ee,
          ;; net_walk_test.vs): the walk of (read-string "[1 2 3]"), a linear build, threw "the image of block … hashes to
          ;; b894f1a5…, its SHA is 0000…" (the 2026-12-04 suite the same, rerun251.txt)
-         (vec_seal_pending b)
+         (coll_seal_pending b)
          (list_seal_pending b)
          (wasm/set! pay (_blk_payload b))
          (wasm/when (wasm/< pay 0) (wasm/return -1))
@@ -4312,9 +4351,13 @@
      ;; gives, so eve_seal_eq decided two equal maps UNEQUAL by their SHAs (MEASURED: `(persistent! (assoc! (transient {})
      ;; :x (get {} :q)))` not `=` to {:x nil}; assoc_odd_args_test's dangling key). Tier 0 reads no child byte, so the
      ;; eager image costs what the deferred store saved: nothing.
+     ;; P5 (THE PENDING COLLECTION SEAL): a slot naming a PENDING collection block (coll_is_pending) is written deferred
+     ;; too, flag or not — imaging it here would seal the child where it is built, the cost P5 moves to the crossing.
+     ;; A pending child is never 0, so THE NIL CHILD's rule below is untouched.
      (wasm/defn slot_store {:return :none} [slot child]
        (_slot_head slot child)
-       (wasm/if (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL) 0) (wasm/not= child 0))
+       (wasm/if (wasm/bit-or (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_EVE_DEFER_SEAL) 0) (wasm/not= child 0))
+                             (coll_pending_p child 1))
          ;; deferred: no image and no bits — the seal over the parent computes both (_ser_deferred)
          (wasm/memory-fill (wasm/+ slot (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data)
          (wasm/do (_seal_count_bump)
@@ -4418,8 +4461,8 @@
            (wasm/memory-fill (wasm/+ dst 20) 0 12 :memory data)
            (wasm/return (wasm/global-get EXTCID_F_IDENT)))
          ;; THE PENDING VECTOR SEAL (U1): a pending T_VEC child is sealed now, once, before its image is read
-         (vec_seal_pending child_block)
-         (list_seal_pending child_block)   ;; THE PENDING LIST SEAL (P5): so is a list root `next` made
+         (coll_seal_pending child_block)   ;; THE PENDING COLLECTION SEAL (P5): a pending map, HAMT node, list or vector
+         (list_seal_pending child_block)   ;; THE PENDING LIST SEAL (P5, debc03671d): a list root `next` made; a no-op once sealed
          ;; THE PENDING STRUCT SEAL (c-speed U2.1 K6b): so is a pending slab struct, so tier 1 copies its content's SHA
          (sstruct_seal_pending child_block)
          (wasm/set! asize (eve_block_alloc_size child_block))
@@ -4899,6 +4942,9 @@
            (wasm/when (wasm/bit-or (wasm/i32-load (wasm/+ a (wasm/global-get ROOT_META_OFF)) :memory data)
                                    (wasm/i32-load (wasm/+ b (wasm/global-get ROOT_META_OFF)) :memory data))
              (wasm/return -1)))
+         ;; P5: `=` is a crossing — a pending root is sealed here, once (coll_seal_pending), so `=` stays seal-decided
+         (coll_seal_pending a)
+         (coll_seal_pending b)
          (wasm/when (_sha32_zero a) (wasm/return -1))
          (wasm/when (_sha32_zero b) (wasm/return -1))
          (wasm/set! bits (wasm/bit-or (wasm/i32-load (wasm/+ a (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)

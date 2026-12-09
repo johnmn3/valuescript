@@ -1,5 +1,7 @@
+=
 nil?
 not
+vs.compiler-utils/form-count
 vs.compiler-utils/form-nth
 vs.macros/and-core
 vs.macros/cond-core

@@ -136,7 +136,7 @@
          (or (= h 'wasm/br) (= h 'wasm/br-if) (= h 'wasm/br-table) (= h 'wasm/return) (= h 'wasm/unreachable)
              (= h 'wasm/set!) (= h 'wasm/set-all!) (= h 'wasm/drop) (= h 'wasm/nop) (= h 'wasm/throw)
              (= h 'wasm/i32-store) (= h 'wasm/i64-store) (= h 'wasm/f32-store) (= h 'wasm/f64-store)
-             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
+             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/i64-store32) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
              (= h 'wasm/global-set)))))
 
 (defn- typed? "the form carries a `:- T` annotation after its `skip` leading args" [form skip]
@@ -165,13 +165,16 @@
   "an untyped (wasm/if c a b)'s type as transpile.vs parse-if-inferred gives it: a bare-literal arm takes the other
    arm's type; an arm that never falls through does not type the if when the other does; else the arms' shared type"
   [st form hint]
+  (if (= (cu/form-count form) 3)
+    nil                          ;; (wasm/if c t): parse-if-inferred's `nil` else, a void if (MEASURED 2026-12-08: read past
+                                 ;; the form, kernel rb_assoc's one-armed if trapped the encoder, unreachable)
   (let [a (cu/form-nth form 2) b (cu/form-nth form 3)
         ta (if (and (number-form? a) (not (number-form? b))) (ftype st a (or (ftype st b hint) hint)) (ftype st a hint))
         tb (if (and (number-form? b) (not (number-form? a))) (ftype st b (or ta hint)) (ftype st b hint))
         pa (no-fall-through? a) pb (no-fall-through? b)]
     (cond (and pa (not pb)) tb
           (and pb (not pa)) ta
-          :else (let [w (widen ta tb)] (if (and (nil? w) (not (and (nil? ta) (nil? tb)))) (refuse! "wasm/if: arm types disagree") w)))))
+          :else (let [w (widen ta tb)] (if (and (nil? w) (not (and (nil? ta) (nil? tb)))) (refuse! "wasm/if: arm types disagree") w))))))
 
 (defn- cond-if
   "(wasm/cond t1 e1 … :else e) as the right-nested (wasm/if t1 e1 (wasm/if …)) transpile.vs parse-cond builds (U4.4-S2)"
@@ -200,6 +203,7 @@
         (= h 'wasm/do) (if (= n 1) true (void? st (cu/form-nth form (- n 1)) hint))
         (= h 'wasm/let) (void? st (cu/form-nth form (- n 1)) hint)
         (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy)) true   ;; U4.4-S1: the kernel's bulk-memory statements
+        (= h 'wasm/atomic-fence) true                                  ;; the kernel's fence (tally.vs, mesh.vs)
         (= h 'wasm/cond) (void? st (cond-if form) hint)               ;; U4.4-S2
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (nil? (typed-type form k)) true))
         :else (let [r (fn-row st h)] (and (not (nil? r)) (nil? (cu/form-nth r 2))))))))   ;; a call of a :none fn
@@ -212,7 +216,7 @@
 (defn- binop? "transpile.vs bin-arith-ops, bin-signed-ops, bin-unsigned-ops" [h]
   (or (= h 'wasm/+) (= h 'wasm/-) (= h 'wasm/*) (= h 'wasm/div) (= h 'wasm/div-u) (= h 'wasm/rem) (= h 'wasm/rem-u)
       (= h 'wasm/bit-and) (= h 'wasm/bit-or) (= h 'wasm/bit-xor) (= h 'wasm/shl) (= h 'wasm/shr) (= h 'wasm/shr-u)
-      (= h 'wasm/and) (= h 'wasm/or) (= h 'wasm/rotl)))       ;; U4.4-S2: transpile.vs's `and` / `or` are i32.and / i32.or
+      (= h 'wasm/and) (= h 'wasm/or) (= h 'wasm/rotl) (= h 'wasm/rotr)))   ;; U4.4-S2: transpile.vs's `and` / `or` are i32.and / i32.or
 
 (defn- binop-opcode [h t]
   (cond (= h 'wasm/+) (by-type t 0x6a 0x7c 0x92 0xa0) (= h 'wasm/-) (by-type t 0x6b 0x7d 0x93 0xa1)
@@ -224,6 +228,7 @@
         (= h 'wasm/shr-u) (by-type t 0x76 0x88 0 0)
         (= h 'wasm/and) (by-type t 0x71 0x83 0 0) (= h 'wasm/or) (by-type t 0x72 0x84 0 0)
         (= h 'wasm/rotl) (by-type t 0x77 0x89 0 0)
+        (= h 'wasm/rotr) (by-type t 0x78 0x8a 0 0)
         :else 0))
 
 (defn- cmp? "transpile.vs cmp-ops, cmp-unsigned-ops" [h]
@@ -245,14 +250,15 @@
 ;; the operand's type, the result's, the opcode (a 0xfc-prefixed one as 0xfc00 + its index)
 (defn- unary-in [h]
   (cond (or (= h 'wasm/f64-convert-i32) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
-            (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)) :i32
+            (= h 'wasm/f64-convert-i32-u) (= h 'wasm/i32-ctz)
+            (= h 'wasm/i32-clz) (= h 'wasm/i32-popcnt) (= h 'wasm/i32-extend8-s) (= h 'wasm/f32-reinterpret-i32)) :i32
         (or (= h 'wasm/i32-wrap-i64) (= h 'wasm/f64-convert-i64) (= h 'wasm/f64-reinterpret-i64)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz) (= h 'wasm/f64-convert-i64-u)) :i64
         (or (= h 'wasm/i32-trunc-f64-s) (= h 'wasm/i32-trunc-sat-f64-s) (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/f64-trunc)
             (= h 'wasm/f64-neg) (= h 'wasm/f64-abs) (= h 'wasm/f64-floor) (= h 'wasm/f64-ceil) (= h 'wasm/f64-sqrt)
             (= h 'wasm/f64-nearest) (= h 'wasm/f32-demote-f64) (= h 'wasm/i64-reinterpret-f64) (= h 'wasm/i64-trunc-f64)
             (= h 'wasm/i64-trunc-f64-u)) :f64
-        (= h 'wasm/f64-promote-f32) :f32
+        (or (= h 'wasm/f64-promote-f32) (= h 'wasm/i32-reinterpret-f32)) :f32
         :else nil))
 
 (defn- unary-out [h]
@@ -263,7 +269,7 @@
         (or (= h 'wasm/i64-trunc-sat-f64-s) (= h 'wasm/i64-extend-i32-s) (= h 'wasm/i64-extend-i32-u)
             (= h 'wasm/i64-ctz) (= h 'wasm/i64-popcnt) (= h 'wasm/i64-clz)
             (= h 'wasm/i64-reinterpret-f64) (= h 'wasm/i64-trunc-f64) (= h 'wasm/i64-trunc-f64-u)) :i64
-        (= h 'wasm/f32-demote-f64) :f32
+        (or (= h 'wasm/f32-demote-f64) (= h 'wasm/f32-reinterpret-i32)) :f32
         :else :i32))
 
 (defn- unary-opcode [h]
@@ -274,10 +280,12 @@
         (= h 'wasm/f64-convert-i64) 0xb9 (= h 'wasm/f64-reinterpret-i64) 0xbf
         (= h 'wasm/i64-ctz) 0x7a (= h 'wasm/i64-popcnt) 0x7b (= h 'wasm/i64-clz) 0x79   ;; the bit counts (jit_wasm.vs, E4)
         (= h 'wasm/i32-ctz) 0x68   ;; W9 Phase F: the scan16 twins' mask position (i32.ctz; 0x67 is clz — round-trip caught it)
+        (= h 'wasm/i32-clz) 0x67 (= h 'wasm/i32-popcnt) 0x69 (= h 'wasm/i32-extend8-s) 0xc0   ;; the kernel's (vs.wasm.types numeric-unary-ops)
         ;; U4.4-S2, the kernel's (vs.wasm.types numeric-unary-ops; transpile.vs parse-i64-trunc-f64 is i64.trunc_f64_s)
         (= h 'wasm/f64-convert-i32-u) 0xb8 (= h 'wasm/f64-convert-i64-u) 0xba (= h 'wasm/f64-nearest) 0x9e
         (= h 'wasm/f32-demote-f64) 0xb6 (= h 'wasm/f64-promote-f32) 0xbb (= h 'wasm/i64-reinterpret-f64) 0xbd
         (= h 'wasm/i64-trunc-f64) 0xb0 (= h 'wasm/i64-trunc-f64-u) 0xb1
+        (= h 'wasm/i32-reinterpret-f32) 0xbc (= h 'wasm/f32-reinterpret-i32) 0xbe   ;; vs.wasm.types: ks_load_f32 / ks_store_f32
         :else 0x9f))                                       ;; f64-sqrt
 
 ;; the SIMD family (prefix 0xfd; W9 Phase F). The sub-opcodes are the §4.0 probe's measured
@@ -315,15 +323,15 @@
 
 (defn- store-opcode [h]
   (cond (= h 'wasm/i32-store) 0x36 (= h 'wasm/f64-store) 0x39 (= h 'wasm/i32-store8) 0x3a (= h 'wasm/i32-store16) 0x3b
-        (= h 'wasm/i64-store) 0x37                          ;; L20 C5 (backend.vs d-mmap-store-op)
+        (= h 'wasm/i64-store) 0x37 (= h 'wasm/i64-store32) 0x3e                          ;; L20 C5 (backend.vs d-mmap-store-op)
         (= h 'wasm/f32-store) 0x38                          ;; U4.4-S2
         :else 0))
 
 (defn- mem-type [op]
-  (cond (or (= op 0x2b) (= op 0x39)) :f64 (or (= op 0x29) (= op 0x37) (= op 0x35)) :i64 (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
+  (cond (or (= op 0x2b) (= op 0x39)) :f64 (or (= op 0x29) (= op 0x37) (= op 0x35) (= op 0x3e)) :i64 (or (= op 0x2a) (= op 0x38)) :f32 :else :i32))
 
 (defn- mem-align [op]
-  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x35) (= op 0x38)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
+  (cond (or (= op 0x28) (= op 0x36) (= op 0x2a) (= op 0x35) (= op 0x38) (= op 0x3e)) 2 (or (= op 0x2b) (= op 0x39) (= op 0x29) (= op 0x37)) 3
         (or (= op 0x2f) (= op 0x2e) (= op 0x3b)) 1 :else 0))
 
 (defn- mem-opt
@@ -337,6 +345,10 @@
         (let [x (cu/form-nth form i)]
           (cond (= x k) (cu/form-nth form (inc i))
                 (or (= x :offset) (= x :align)) (recur (+ i 2))
+                ;; `:memory <name>` names the module's one memory (kernel-assemble writes one memory import): memory 0,
+                ;; whose memarg carries no index (wabt 1.0.39 writes it, flag 0x40, only when it is not 0); the kernel
+                ;; spells it 2,772 times, `:memory data` (MEASURED 2026-12-08)
+                (and (= x :memory) (symbol? (cu/form-nth-or form (inc i) nil))) (recur (+ i 2))
                 :else (refuse! (str "memory op option " x))))))))
 
 (defn- mem-offset "a load's / store's :offset after its n operands, 0 when none" [form n]
@@ -373,7 +385,8 @@
         (> (float-binop h) 0) :f64
         (> (load-opcode h) 0) (mem-type (load-opcode h))
         (= h 'wasm/atomic-load) (cu/form-nth form 1)          ;; L20 C5: (wasm/atomic-load :i32|:i64 addr)
-        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add) (= h 'wasm/atomic-rmw-sub)) (cu/form-nth form 1)
+        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add) (= h 'wasm/atomic-rmw-sub)
+            (= h 'wasm/atomic-rmw-and) (= h 'wasm/atomic-rmw-or) (= h 'wasm/atomic-rmw-xchg)) (cu/form-nth form 1)
         (= h 'wasm/f64-const) :f64
         (= h 'wasm/memory-size) :i32
         (= h 'wasm/global-get) (cu/form-nth (cu/form-nth (mx-row st 0 (cu/form-nth form 1) "global") 1) 1)   ;; U4.4-S2
@@ -383,7 +396,7 @@
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (typed-type form k) nil))
         (= h 'wasm/call-indirect) (cu/form-nth (cu/form-nth (mx-row st 1 (cu/form-nth form 2) "type") 1) 3)
         (= h 'wasm/select) (ftype st (cu/form-nth form 1) hint)         ;; U4.4-S1: the kernel arms
-        (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy)) nil
+        (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy) (= h 'wasm/atomic-fence)) nil
         (= h 'wasm/local-tee) (local-type st (cu/form-nth form 1))
         (= h 'wasm/if) (if (typed? form 0) (typed-type form 0) (if-type st form hint))
         (= h 'wasm/when) nil
@@ -581,6 +594,43 @@
     (when (nil? r) (refuse! (str "K1: the module binds no " sym)))
     (b! st 0x10) (uleb! st (cu/form-nth r 0))))
 
+(defn- ks-load-call!
+  "a lowered load's shim call over the address on the stack (transpile.vs ks-load-call): the narrow and signed shapes
+   extend the i32 shim's answer"
+  [st op h]
+  (cond (= op 0x28) (ks-call! st 'ks_load32)
+        (= op 0x2d) (ks-call! st 'ks_load8)
+        (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
+        (= op 0x2f) (ks-call! st 'ks_load16)
+        (= op 0x2e) (do (ks-call! st 'ks_load16) (b! st 0xc1))
+        (= op 0x29) (ks-call! st 'ks_load64)
+        (= op 0x2b) (ks-call! st 'ks_load_f64)
+        (= op 0x2a) (ks-call! st 'ks_load_f32)
+        (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
+        :else (refuse! (str "K1: load " h))))
+
+(defn- ks-store-call!
+  "a lowered store's shim call over the address and value on the stack (transpile.vs ks-store-call)"
+  [st op h]
+  (cond (= op 0x36) (ks-call! st 'ks_store32)
+        (= op 0x3a) (ks-call! st 'ks_store8)
+        (= op 0x3b) (ks-call! st 'ks_store16)
+        (= op 0x37) (ks-call! st 'ks_store64)
+        (= op 0x3e) (do (b! st 0xa7) (ks-call! st 'ks_store32))   ;; transpile.vs $ks_store64:32: the i32 shim over the wrapped value
+        (= op 0x39) (ks-call! st 'ks_store_f64)
+        (= op 0x38) (ks-call! st 'ks_store_f32)
+        :else (refuse! (str "K1: store " h))))
+
+;; K1 INLINE (transpile.vs emit :mem-load / :mem-store, 2026-10-29): in a module that defines KS_ON_G (the kernel) a
+;; lowered access reads the flag inline — off, the plain access over the folded address; on, the shim. MEASURED without
+;; it (2026-12-08, the K-1 probe pair 0194eab351deda84 against 358502397c1a0ff0, speed probe under callgrind): every
+;; kernel access called its shim — ks_load32 alone 8.9M calls from one row — and THE SPEED GATE read 1.13-1.22.
+;; ki: nil, or (the stores' ordinal cell, their temporaries' names in registration order)
+(defn- st-ki [st] (cu/form-nth-or st 10 nil))
+
+(defn- ks-on! "global.get KS_ON_G" [st]
+  (let [r (mx-row st 0 'KS_ON_G "global")] (b! st 0x23) (uleb! st (cu/form-nth r 0))))
+
 (defn- ks-ptr!
   "a K1 shim's address: the pointer, the :offset folded in with i32.add (transpile.vs ks-ptr-str)"
   [st form n labels]
@@ -605,40 +655,65 @@
               k (if typed 3 1)
               t (if typed (typed-type form 0) (if-type st form hint))
               ls (cu/form-conj labels nil)]
-          (when (not (= (cu/form-count form) (+ k 3))) (refuse! "wasm/if takes a test and two arms"))
-          (enc! st (cu/form-nth form k) :i32 labels)
-          (b! st 0x04) (b! st (bt-byte t))
-          (enc! st (cu/form-nth form (+ k 1)) t ls)
-          (b! st 0x05)
-          (enc! st (cu/form-nth form (+ k 2)) t ls)
-          (b! st 0x0b)
-          t)
+          (cond
+            ;; (wasm/if c t): transpile.vs's void if with no (else …) — wasm/when's bytes
+            (and (not typed) (= (cu/form-count form) 3))
+            (do (enc! st (cu/form-nth form 1) :i32 labels)
+                (b! st 0x04) (b! st 0x40)
+                (enc! st (cu/form-nth form 2) hint ls)
+                (b! st 0x0b)
+                nil)
+            (not (= (cu/form-count form) (+ k 3))) (refuse! "wasm/if takes a test and two arms")
+            :else
+            (do (enc! st (cu/form-nth form k) :i32 labels)
+                (b! st 0x04) (b! st (bt-byte t))
+                (enc! st (cu/form-nth form (+ k 1)) t ls)
+                (b! st 0x05)
+                (enc! st (cu/form-nth form (+ k 2)) t ls)
+                (b! st 0x0b)
+                t)))
         (and (> (load-opcode h) 0) (st-ks? st))    ;; K1: transpile.vs ks-load-shim, op for op
-        ;; THE PORT'S INLINE TEST (P, 2026-12-08; transpile.vs ks-port-flag, emit :mem-load): `block (result T)`, the
-        ;; address into the fn's `__ksp`, the shared enable word (header slot 480) read raw, and `if (result T)` the
-        ;; shim call over `__ksp` `else` the plain load over it (its :offset folded, so none of its own). The address
-        ;; is written inside the block, so its labels gain that block (a `br` in it keeps its depth)
-        (let [op (load-opcode h) t (mem-type op) k (local-index st '__ksp)]
-          (b! st 0x02) (b! st (bt-byte t))
-          (ks-ptr! st form 1 (cu/form-conj labels nil))
-          (b! st 0x21) (uleb! st k)
-          (b! st 0x41) (b! st 0x00) (b! st 0x28) (uleb! st 2) (uleb! st 480)
-          (b! st 0x04) (b! st (bt-byte t))
-          (b! st 0x20) (uleb! st k)
-          (cond (= op 0x28) (ks-call! st 'ks_load32)
-                (= op 0x2d) (ks-call! st 'ks_load8)
-                (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
-                (= op 0x2f) (ks-call! st 'ks_load16)
-                (= op 0x2e) (do (ks-call! st 'ks_load16) (b! st 0xc1))
-                (= op 0x29) (ks-call! st 'ks_load64)
-                (= op 0x2b) (ks-call! st 'ks_load_f64)
-                (= op 0x2a) (ks-call! st 'ks_load_f32)
-                (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
-                :else (refuse! (str "K1: load " h)))
-          (b! st 0x05)
-          (b! st 0x20) (uleb! st k)
-          (b! st op) (uleb! st (mem-align-of form 1 op)) (uleb! st 0)
-          (b! st 0x0b) (b! st 0x0b)
+        (let [op (load-opcode h) t (mem-type op)]
+          (if (nil? (st-ki st))
+            ;; THE PORT'S INLINE TEST (P, 2026-12-08; transpile.vs ks-port-flag, emit :mem-load): a lowered module that
+            ;; does not define KS_ON_G (the five kernel ports). `block (result T)`, the address into the fn's `__ksp`, the
+            ;; shared enable word (header slot 480) read raw, and `if (result T)` the shim call over `__ksp` `else` the
+            ;; plain load over it (its :offset folded, so none of its own). The address is written inside the block, so
+            ;; its labels gain that block (a `br` in it keeps its depth)
+            (let [k (local-index st '__ksp)]
+              (b! st 0x02) (b! st (bt-byte t))
+              (ks-ptr! st form 1 (cu/form-conj labels nil))
+              (b! st 0x21) (uleb! st k)
+              (b! st 0x41) (b! st 0x00) (b! st 0x28) (uleb! st 2) (uleb! st 480)
+              (b! st 0x04) (b! st (bt-byte t))
+              (b! st 0x20) (uleb! st k)
+              (cond (= op 0x28) (ks-call! st 'ks_load32)
+                    (= op 0x2d) (ks-call! st 'ks_load8)
+                    (= op 0x2c) (do (ks-call! st 'ks_load8) (b! st 0xc0))
+                    (= op 0x2f) (ks-call! st 'ks_load16)
+                    (= op 0x2e) (do (ks-call! st 'ks_load16) (b! st 0xc1))
+                    (= op 0x29) (ks-call! st 'ks_load64)
+                    (= op 0x2b) (ks-call! st 'ks_load_f64)
+                    (= op 0x2a) (ks-call! st 'ks_load_f32)
+                    (= op 0x35) (do (ks-call! st 'ks_load32) (b! st 0xad))   ;; $ks_load64:32u: the i32 shim, i64.extend_i32_u
+                    :else (refuse! (str "K1: load " h)))
+              (b! st 0x05)
+              (b! st 0x20) (uleb! st k)
+              (b! st op) (uleb! st (mem-align-of form 1 op)) (uleb! st 0)
+              (b! st 0x0b) (b! st 0x0b))
+            ;; K1 INLINE (a module that defines KS_ON_G, the kernel): block (result t) · local.set $__ksp <address> ·
+            ;; global.get KS_ON_G · if (result t) the shim over $__ksp else the plain load over $__ksp (its alignment,
+            ;; offset 0: folded) · end · end
+            (let [ti (local-index st "__ksp") ls (cu/form-conj labels nil)]
+              (b! st 0x02) (b! st (bt-byte t))
+              (ks-ptr! st form 1 ls)
+              (b! st 0x21) (uleb! st ti)
+              (ks-on! st)
+              (b! st 0x04) (b! st (bt-byte t))
+              (b! st 0x20) (uleb! st ti) (ks-load-call! st op h)
+              (b! st 0x05)
+              (b! st 0x20) (uleb! st ti) (b! st op) (uleb! st (mem-align-of form 1 op)) (uleb! st 0)
+              (b! st 0x0b) (b! st 0x0b)))
           t)
         (> (load-opcode h) 0)
         (let [op (load-opcode h)]
@@ -683,6 +758,17 @@
           (enc! st (cu/form-nth form 3) t labels)
           (b! st 0xfe) (b! st (if w? 0x26 0x25)) (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
           t)
+        ;; the kernel's other read-modify-writes (tally.vs, eve.vs): i32/i64.atomic.rmw.and 0xfe 0x2c/0x2d, .or 0x33/0x34,
+        ;; .xchg 0x41/0x42 — transpile.vs parse-atomic-rmw's (type ptr value, no option: offset 0), natural alignment
+        (or (= h 'wasm/atomic-rmw-and) (= h 'wasm/atomic-rmw-or) (= h 'wasm/atomic-rmw-xchg))
+        (let [t (cu/form-nth form 1) w? (= t :i64)]
+          (enc! st (cu/form-nth form 2) :i32 labels)
+          (enc! st (cu/form-nth form 3) t labels)
+          (b! st 0xfe)
+          (b! st (cond (= h 'wasm/atomic-rmw-and) (if w? 0x2d 0x2c) (= h 'wasm/atomic-rmw-or) (if w? 0x34 0x33) :else (if w? 0x42 0x41)))
+          (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
+          t)
+        (= h 'wasm/atomic-fence) (do (b! st 0xfe) (b! st 0x03) (b! st 0x00) nil)   ;; atomic.fence 0xfe 0x03 0x00
         (cmp? h) (cmp! st form labels)
         (binop? h) (binop! st form hint labels)
         (= h 'wasm/zero?)
@@ -735,16 +821,28 @@
           (loop [i (- n 1)] (when (>= i 0) (b! st 0x21) (uleb! st (local-index st (cu/form-nth xs i))) (recur (dec i))))
           nil)
         (and (> (store-opcode h) 0) (st-ks? st))   ;; K1: transpile.vs ks-store-shim
-        (let [op (store-opcode h)]
-          (ks-ptr! st form 2 labels)
-          (enc! st (cu/form-nth form 2) (mem-type op) labels)
-          (cond (= op 0x36) (ks-call! st 'ks_store32)
-                (= op 0x3a) (ks-call! st 'ks_store8)
-                (= op 0x3b) (ks-call! st 'ks_store16)
-                (= op 0x37) (ks-call! st 'ks_store64)
-                (= op 0x39) (ks-call! st 'ks_store_f64)
-                (= op 0x38) (ks-call! st 'ks_store_f32)
-                :else (refuse! (str "K1: store " h)))
+        (let [op (store-opcode h) ki (st-ki st)]
+          (if (nil? ki)
+            (do (ks-ptr! st form 2 labels)
+                (enc! st (cu/form-nth form 2) (mem-type op) labels)
+                (ks-store-call! st op h))
+            ;; K1 INLINE: this store's own $__ksp<k> / $__ksv<k> (the k-th it registered, before its operands', as
+            ;; transpile.vs emit :mem-store does) · block · set both · global.get KS_ON_G · if the shim else the plain
+            ;; store (its alignment, offset 0: folded) · end · end
+            (let [oc (cu/form-nth ki 0) j (deref oc) pr (nth (cu/form-nth ki 1) j)
+                  tp (local-index st (nth pr 0)) tv (local-index st (nth pr 1)) ls (cu/form-conj labels nil)]
+              (reset! oc (inc j))
+              (b! st 0x02) (b! st 0x40)
+              (ks-ptr! st form 2 ls)
+              (b! st 0x21) (uleb! st tp)
+              (enc! st (cu/form-nth form 2) (mem-type op) ls)
+              (b! st 0x21) (uleb! st tv)
+              (ks-on! st)
+              (b! st 0x04) (b! st 0x40)
+              (b! st 0x20) (uleb! st tp) (b! st 0x20) (uleb! st tv) (ks-store-call! st op h)
+              (b! st 0x05)
+              (b! st 0x20) (uleb! st tp) (b! st 0x20) (uleb! st tv) (b! st op) (uleb! st (mem-align-of form 2 op)) (uleb! st 0)
+              (b! st 0x0b) (b! st 0x0b)))
           nil)
         (> (store-opcode h) 0)
         (let [op (store-opcode h)]
@@ -1235,6 +1333,29 @@
           (when (and (or (not last?) (nil? ret)) (not (void? st f h))) (b! st 0x1a))
           (recur (inc i)))))))
 
+(defn- ks-on-g? "K1 INLINE: the module context defines KS_ON_G (transpile.vs ks-inline-module?)" [mx]
+  (let [gs (cu/form-nth mx 0) n (cu/form-count gs)]
+    (loop [i 0] (cond (>= i n) false (= (cu/form-nth (cu/form-nth gs i) 0) 'KS_ON_G) true :else (recur (inc i))))))
+
+(defn- ks-walk!
+  "K1 INLINE's temporaries in transpile.vs's registration order (emit :mem-load / :mem-store, the body pre-order): a
+   lowered load registers `__ksp` once; a lowered store `__ksp<k>` and `__ksv<k>`, k the count registered so far,
+   before its operands'. a: a cell holding [rows ((name type) …) · stores ((p v) …) · __ksp registered?], this call's
+   own (one defn, one thread)"
+  [form a]
+  (when (cu/dsl-form? form)
+    (let [n (cu/form-count form) h (cu/form-nth-or form 0 nil) lo (load-opcode h) so (store-opcode h) s (deref a)]
+      (cond
+        (and (> lo 0) (not (nth s 2)))
+        (reset! a [(conj (nth s 0) ["__ksp" :i32]) (nth s 1) true])
+        (> so 0)
+        (let [k (count (nth s 0)) p (str "__ksp" k) v (str "__ksv" k)]
+          (reset! a [(conj (conj (nth s 0) [p :i32]) [v (mem-type so)]) (conj (nth s 1) [p v]) (nth s 2)])))
+      (when (head? form 'wasm/let)                       ;; a let's inits, in its declarations, before its body
+        (let [dv (cu/form-nth form 1) nd (cu/form-count dv)]
+          (loop [i 0] (when (< i nd) (ks-walk! (cu/form-nth dv i) a) (recur (inc i))))))
+      (loop [i (if (head? form 'wasm/let) 2 1)] (when (< i n) (ks-walk! (cu/form-nth form i) a) (recur (inc i)))))))
+
 (declare write-kernel-fn-mx!)
 
 (defn write-kernel-fn!
@@ -1261,14 +1382,22 @@
         lf (if let? (cu/form-nth defn-form b0) nil)
         tops (if let? (klet-rows (cu/form-nth lf 1)) (cu/dsl-list0))   ;; the top let's own rows: their sets below
         fks (and ks? (not (and (map? o) (get o :raw-memory))))
+        ;; K1 INLINE: this defn's temporaries, declared after its own locals (transpile.vs emit :fn temp-strs) — in a
+        ;; module that defines KS_ON_G; in a port (none), THE PORT'S INLINE TEST's one `__ksp`, when the defn loads
+        kw (when (and fks (ks-on-g? mx))
+             (let [a (atom [[] [] false])]
+               (loop [i b0] (when (< i (cu/form-count defn-form)) (ks-walk! (cu/form-nth defn-form i) a) (recur (inc i))))
+               (deref a)))
         lrs0 (klet-dedup (cu/acc-list (loop [i b0 a (cu/acc)] (if (< i (cu/form-count defn-form)) (recur (inc i) (klet-collect (cu/form-nth defn-form i) a)) a))))
-        lrs (if (and fks (loop [i b0] (if (< i (cu/form-count defn-form)) (if (ks-has-load? (cu/form-nth defn-form i)) true (recur (inc i))) false)))
-              (cu/form-conj lrs0 (cu/dsl-list3 '__ksp :i32 0))
-              lrs0)
+        lrs (cond (some? kw) (cu/form-concat lrs0 (cu/form-map (fn [r] (cu/dsl-list3 (nth r 0) (nth r 1) 0)) (nth kw 0)))
+                  (and fks (loop [i b0] (if (< i (cu/form-count defn-form)) (if (ks-has-load? (cu/form-nth defn-form i)) true (recur (inc i))) false)))
+                  (cu/form-conj lrs0 (cu/dsl-list3 '__ksp :i32 0))
+                  :else lrs0)
         nl (cu/form-count lrs)
         lt (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 1)) prs) (cu/form-map (fn [r] (cu/form-nth r 1)) lrs))
         ln (cu/form-concat (cu/form-map (fn [r] (cu/form-nth r 0)) prs) (cu/form-map (fn [r] (cu/form-nth r 0)) lrs))
-        st (cu/dsl-list* mb (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) lt) ln) fs) fr) ret) tags) tagps) fks) mx)))]
+        ki (if (nil? kw) nil (cu/dsl-list2 (atom 0) (nth kw 1)))
+        st (cu/dsl-list* mb (cu/acc-list (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc+ (cu/acc) lt) ln) fs) fr) ret) tags) tagps) fks) mx) ki)))]
     ;; the local declarations: one (count type) group per run of a type, as wabt writes them
     (let [ng (loop [i 0 g 0 prev nil] (if (< i nl) (let [t (cu/form-nth (cu/form-nth lrs i) 1)] (recur (inc i) (if (= t prev) g (inc g)) t)) g))]
       (uleb! st ng)

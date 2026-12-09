@@ -1130,7 +1130,7 @@
                         0 16)
                 a (b/aot ctx)]
             (when (not= k (release-pin-field pin "direct"))
-              (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (toolchain/release-pin re-pins)"))
+              (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)"))
             (let [n (when (fs/file? a)
                       (h/proc-run (into [a "--host" "--dir" "/::/" t] words)
                                   {:in :inherit :out outm :err :capture

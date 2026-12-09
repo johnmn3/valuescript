@@ -1102,7 +1102,7 @@
                                                  {:present true :v (:v (nth c 1))})
                   :else {:present false :at :other-key :depth d :bit bit :node band})))))))
 
-(defn- open-map-diff!
+(defn- claim-map-diff!
   "two map roots p0 p1 under the claim node nd: the HAMT walk, then the count against the claimed keys' presence"
   [ox p0 p1 nd path]
   (let [ks (kinfo nd path)]
@@ -1161,7 +1161,7 @@
           (if (vclaimed? nd i) (diff-val! ox x y (sub nd i) (conj path i)) (refuse! :claim/extra-change {:path (conj path i)}))))
       (recur (inc i)))))
 
-(defn- open-vchild [n p l c clo]
+(defn- claim-vchild [n p l c clo]
   (if n
     (nth (:bands n) c nil)
     (when (and (= (- l 5) (:shift p)) (zero? clo)) (:trie p))))
@@ -1179,14 +1179,14 @@
             (loop [c 0]
               (let [clo (+ lo (* c span))]
                 (when (and (< c 32) (< clo hi))
-                  (vtrie! vx (- l 5) clo (open-vchild a p0 l c clo) (open-vchild b p1 l c clo))
+                  (vtrie! vx (- l 5) clo (claim-vchild a p0 l c clo) (claim-vchild b p1 l c clo))
                   (recur (inc c)))))))))))
 
 (defn- vholder "the band of the block holding the 32 elements from lo (a multiple of 32, lo < count): a trie leaf or the tail"
   [ox side p lo path]
   (if (< lo (tailoff p)) (vleaf-band ox side p lo path) (:tail p)))
 
-(defn- open-vec-diff!
+(defn- claim-vec-diff!
   "two vector roots p0 p1 (bands b0 b1) under the claim node nd: the indices on one side only (each claimed), the common
    trie range, then the range past the shorter trie, leaf against leaf"
   [ox p0 p1 nd path]
@@ -1222,8 +1222,8 @@
       (when (= t0 :vec) (vroot-check! b0 p0))
       (when (= t1 :vec) (vroot-check! b1 p1))
       (cond
-        (and (= t0 :map) (= t1 :map)) (open-map-diff! ox p0 p1 nd path)
-        (and (= t0 :vec) (= t1 :vec)) (open-vec-diff! ox p0 p1 nd path)
+        (and (= t0 :map) (= t1 :map)) (claim-map-diff! ox p0 p1 nd path)
+        (and (= t0 :vec) (= t1 :vec)) (claim-vec-diff! ox p0 p1 nd path)
         (:end nd) (do (when p0 (doseq [b (:kb p0)] (enter-all! ox 0 b path)))
                       (when p1 (doseq [b (:kb p1)] (enter-all! ox 1 b path))))
         :else (refuse! :claim/extra-change {:path path})))))

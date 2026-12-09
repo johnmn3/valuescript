@@ -156,6 +156,7 @@
      (wasm/import kernel/eve_seal_eq [:i32 :i32 :i32])   ;; MD-1: `=` of two collection roots by their seals, -1 walks ($eqv_m)
      (wasm/import kernel/eve_seal_count [])           ;; L09 C13: this thread's count of child-image computations (rt-kstat-seals)
      (wasm/import kernel/eve_child_image [:i32 :i32] :- :none)   ;; L09 C13: one child's image computed into a scratch block (rt-child-image)
+     (wasm/import kernel/coll_seal_pending [:i32] :- :none)   ;; P5: a pending collection block sealed now (eve.vs THE PENDING COLLECTION SEAL; rk_slot)
      ;; the attestation rows' kernel (attest.vs, ExtCID v3 IMPL-PLAN §5 A2 R-A2.5): rt-attest! rt-root-stamp! rt-header-ext
      ;; rt-header-flags rt-seal-verify
      (wasm/import kernel/seal_block_attested [:i32 :i32 :i32])
@@ -27869,13 +27870,28 @@
          (wasm/zero? (wasm/bit-and (wasm/bit-xor (wasm/i32-load a :offset 24) (wasm/i32-load b :offset 24))
                                    (wasm/- (wasm/shl 1 (wasm/shl n 3)) 1)))))
      (wasm/defn- eqv_m [a b strict]
-       (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0]
+       (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0 top 0]
          (wasm/when (wasm/= a b) (wasm/return (wasm/zero? (nanbox a))))
          ;; T5 front door (2026-12-03): two DISTINCT raw scalars (below 64 KiB is a raw scalar, never a block — $uzp's
          ;; convention) are unequal, answered before the ladder below that each climbs whole (lzfam_p, arr_kind, seqkind,
          ;; mapp): `(= (type-byte c) 18)`, `(= n 0)` and core's other ~800 small-integer tests that miss. MEASURED before
          ;; (GEOMEAN-LEVERS §4.1 T5): values-equal 35.5 % of list-walk, 29 % of char-scan, 25 % of map-get-int
          (wasm/when (wasm/<u a 65536) (wasm/when (wasm/<u b 65536) (wasm/return 0)))
+         ;; A4 THE STRING FRONT DOOR (2026-12-07): a text or symbol block on the left (a STRING_LEAF or STRING_ROPE inside
+         ;; the slab: string_is_string reads the first 8 bytes unguarded, so both words are bounded first) against a raw
+         ;; word is unequal, and against another string answers $eq_raw's string arm at once — content (length first,
+         ;; str_content_eq) and the TXT1 mark. That is the answer the ladder below gives in both strict modes: every test
+         ;; on the way (pchp, lzfam_p, recp, arr_kind, seqkind, mapp; then $peq's nkind, $eq_raw's nilp / xkind / numk;
+         ;; after it lrp / fmp / sst_p) is false of a string. Before, each `(= nm "bit-and")` of core's name chains and
+         ;; each `(= o "I32_EQZ")` of a program climbed all of them first (modi.vs profile, 2026-12-06: values-equal 11 %).
+         ;; A non-string on either side, a word past the slab included, still takes the ladder as before.
+         (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 8))
+         (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a top))
+           (wasm/when (kernel/string_is_string a)
+             (wasm/when (wasm/<u b 65536) (wasm/return 0))
+             (wasm/when (wasm/<u b top)
+               (wasm/when (kernel/string_is_string b)
+                 (wasm/return (wasm/bit-and (str_content_eq a b) (wasm/= (txt1p a) (txt1p b))))))))
          (wasm/when (pchp a) (wasm/when (pchp b) (wasm/return (chr_eq a b))))
          ;; a delayed seq compares as its items, realized whole (Clojure's `=` walks both)
          (wasm/when (lzfam_p a) (wasm/set! a (lzall a)))
@@ -27899,11 +27915,13 @@
           ;; ($lr_eqs / $lr_eq2) — never through $seqat, which would cache every line for one `=`
           (wasm/when (wasm/= ka 5) (wasm/return (wasm/if (wasm/= kb 5) (lr_eq2 a b) (lr_eqs a b kb))))
           (wasm/when (wasm/= kb 5) (wasm/return (lr_eqs b a ka)))
+           ;; A4 (2026-12-07): the counts first — two sequentials of different counts are unequal whatever their seals
+           ;; say (a seal covers its count), and a count is one read where a seal is a dozen
+           (wasm/set! n (seqn a ka))
+           (wasm/when (wasm/not= n (seqn b kb)) (wasm/return 0))
           (wasm/when (wasm/bit-and (wasm/= ka 1) (wasm/= kb 1))   ;; two vectors: their seals, where they decide
              (wasm/set! r (kernel/eve_seal_eq a b strict))
              (wasm/when (wasm/>= r 0) (wasm/return r)))
-           (wasm/set! n (seqn a ka))
-           (wasm/when (wasm/not= n (seqn b kb)) (wasm/return 0))
            ;; MERKLE PHASE 4 (§2a(i)): a kind-2 side (a kernel list) is ITERATED, not
            ;; indexed. seqat on a list is pg_rt_nth, and the kernel's list nth walks
            ;; list_rest i steps from the head on every call — O(n^2) for one `=`
@@ -27940,11 +27958,12 @@
            ;; true. Only bit 0: the SORTED bit and its key class (bits 1-4) make no other kind — `(= (sorted-set 1) #{1})`.
            (wasm/when (wasm/bit-and (wasm/bit-xor (k7_tag_flags a) (k7_tag_flags b)) 1)
              (wasm/return 0))
-           ;; their seals, where they decide (the kind tests above ran first)
-           (wasm/set! r (kernel/eve_seal_eq a b strict))
-           (wasm/when (wasm/>= r 0) (wasm/return r))
+           ;; the counts, then their seals where they decide (the kind tests above ran first; A4 2026-12-07: a count
+           ;; mismatch is unequal whatever the seals say, and is one read)
            (wasm/set! n (kernel/cnt a))
            (wasm/when (wasm/not= n (kernel/cnt b)) (wasm/return 0))
+           (wasm/set! r (kernel/eve_seal_eq a b strict))
+           (wasm/when (wasm/>= r 0) (wasm/return r))
            (wasm/set! ks (pg_hm_keys a))
            (wasm/set! vs (pg_hm_vals a))
            (wasm/block d
@@ -30899,6 +30918,10 @@
          (wasm/i32-store (wasm/+ s 16) inner)
          (rk_region_cid_to inner (wasm/+ s 20))
          (wasm/memory-copy (wasm/+ s 36) (wasm/+ slot 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the slot's SHA
+         ;; P5 (P5-seal.md §6, crossing #12): the child may be PENDING (its SHA zero until a crossing seals it) — seal it
+         ;; first, so child-sha reads the digest the eager build wrote; coll_seal_pending is a no-op on anything else
+         (wasm/when (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))
+           (kernel/coll_seal_pending inner))
          (wasm/if (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE
            (wasm/memory-copy (wasm/+ s 68) (wasm/+ inner 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the child's own SHA
            (wasm/memory-fill (wasm/+ s 68) 0 32))
@@ -32660,12 +32683,16 @@
      ;; (vs.core/rt-block-image off) — P4 (eve/doc/network-atoms/IMPL-PLAN.md §4.2): the WIRE IMAGE of the collection
      ;; block at slab offset off (kernel eve_block_image: [tag][payload] with every inner slot's addressing bytes 0..47 zero
      ;; and a deferred slot's content image filled — the bytes its SHA @80 is the SHA-256 of, WIRE.md §7), a byte string;
-     ;; nil for an offset outside the slab or a block the kernel cannot image
+     ;; nil for an offset outside the slab or a block the kernel cannot image.
+     ;; P5 (P5-seal.md §6, crossing #11): the wire is a crossing — the block may be PENDING (its SHA zero until a
+     ;; crossing seals it), and its readers (vs.base.net.walk walk-block!, vs.meter.input seal-hex) compare or name the
+     ;; SHA @80 beside this image, so it is sealed first; coll_seal_pending is a no-op on anything else, as at rk_slot
      (wasm/defn pm_block_image {:export "prog:vs.core/rt-block-image"} [off]
        (wasm/let [o 0 n 0 b 0 r 0]
          (wasm/set! o (uzp off))
          (wasm/when (wasm/<u o 65536) (wasm/return 0))
-         (wasm/set! n (pg_block_image o 0 0))
+         (kernel/coll_seal_pending o)   ;; bounds-checked inside (coll_pending_p)
+         (wasm/set! n (pg_block_image o 0 0))   ;; THE SEAL MISS: through the paged guard
          (wasm/when (wasm/<= n 0) (wasm/return 0))
          (wasm/set! b (alloc_sized n))
          (wasm/when (wasm/<= (pg_block_image o b n) 0)
@@ -95326,6 +95353,47 @@
        (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
        (wasm/< (typed_kind x) 2))
      ;; ── THE READER KEYWORD ── end
+     ;; ── THE IMAGE LOADER'S ROWS (image-runner unit 1 and blocker 4; docs/image-runner-REPORT.md §2a, §2m, §11 unit 1;
+     ;; dynamic-link-abi.md §3 "a leaf global", §4.5). Appended LAST, after every function above, so no function index moves.
+     ;; A loader (vs-boot / vs-embed-native, vs-embed, the Node host) that loads a RECORD the image never linked does with
+     ;; these four what THE LINK's `_start` and THE SESSION's $rec_add do for the records they own; the host moves bytes and
+     ;; calls, every decision is the image's. Each is a host-called `prog:` export: an override row of the symtab (bake.vs
+     ;; symtab-rows), so THE LINK's walk keeps it and the loader finds its `f<i>` by name, in a `:direct` and a `:redef` pair
+     ;; alike — no global is exported (a port global has no symtab row outside a `:redef` link, and a scratch address read
+     ;; before the image has run would be 0).
+     ;;
+     ;; THE LEAF RELOCATION at load: a record's `l.<bytes>` import (its leaf, by its text) -> the leaf THIS image interns for
+     ;; that text. The host asks for a block of n bytes, writes the import's field name into it, and interns it; the
+     ;; answer is the immutable i32 global it binds. The block is a call temporary of the calling thread — rule 12's four
+     ;; clauses: (a) it is this call's, handed to the one host thread that asked and to no other, never published; (b) it
+     ;; holds text, no value — no reader, slot or count names it, the intern copies the bytes it keeps (an intern entry owns
+     ;; its text at +24, as `__vs-lit-intern` above relies on); (c) the host writes all n bytes before `vs.load.intern`
+     ;; reads exactly n; (d) `vs.load.intern` frees it before it answers, so the allocator's own rules are the only ones
+     ;; it meets. MEASURED before (vs-boot --measure, dev image at 4349d6220f0, REPORT §2): 3,128 of core's 3,212 records
+     ;; refused a leaf global (24,867 refusals, `UNRESOLVED!l.<name>`) — no image exported either name.
+     (wasm/defn load_scratch {:export "prog:ThreadUnsafeLoadScratch"} [n]
+       (leg!buf n))
+     ;; … the text at p (n bytes, the block ThreadUnsafeLoadScratch(n) answered) interned as THE LINK's `_start` interns a
+     ;; record's leaf (leg!intern: the 0x02 / 0x03 / 0x04 marks read as a keyword, a string, a char literal) -> the leaf;
+     ;; the block freed
+     (wasm/defn load_intern {:export "prog:vs.load.intern"} [p n]
+       (wasm/let [r 0]
+         (wasm/set! r (leg!intern p n))
+         (free_sized p (wasm/+ n 8))
+         r))
+     ;; THE NAMING at load (blocker 4, fix 1): the loader's record k (a RAW i32, the k it will hand vr-row-record — vs-boot's
+     ;; KBASE + line is past 64 KiB, which `__vs-kernel-rowname`'s uzp would read as a block) is the fn definition named by
+     ;; the leaf `name` — what THE SESSION's $rec_add does when it compiles a fn record (boot.vs: program/rowname, raw k),
+     ;; so the load's vr-row-record(k, R) publishes vr-set(name, clo0(R)) and arms the name's cell. MEASURED before (REPORT
+     ;; §2m, the 1-def control): a delta's new body loaded from a manifest, never named, answered the OLD body (`4`)
+     (wasm/defn load_rowname {:export "prog:vs.load.rowname"} [k name]
+       (rowname k name))
+     ;; THE ARMS at load (blocker 4, fix 2): record k's arm count as the record names it (its `arity=`: the arity + 64, |
+     ;; 65536 for a rest def's `rest=1`) — what `inst` does for a bundle's record (boot.vs ses_install: rowarity_put, the
+     ;; bundle's tag 10), so a 2-arity publication is not read as a multi-arity value. MEASURED before (REPORT §2m, the 4-def
+     ;; run before arity): `ClassCastException vs.core/prog--pcalls--&`
+     (wasm/defn load_rowarity {:export "prog:vs.load.rowarity"} [k a]
+       (rowarity_put k a))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

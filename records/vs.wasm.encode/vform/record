@@ -2,14 +2,15 @@ vs-record 1
 name vs.wasm.encode/vform
 source src/vs/wasm/encode.vs
 span sha256:269ab32186ec7116c73962c730f32dc8fc655113e052b1780cf1d3c5d5432994 150
-module fn fn.wasm sha256:44b7f3f28be78026d666bf5d4b0605bc5070611984372d7ee252900a778347d2 691 kind=1
-leaf fn 0 "vs.kernel-collections/reader_accum_new"
+module fn fn.wasm sha256:11b499fef1feb22a44c519ff13bc00747e7d951e32ee26ad70bc5bdf72509591 652 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
 leaf fn 1 "count"
 leaf fn 2 "nth"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/makeVector"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-vec
+leaf fn 3 "vs.compiler-utils/acc+"
+leaf fn 4 "vs.compiler-utils/acc-vec"
 layout value
+<<<<<<< HEAD
 minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+=======
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+>>>>>>> origin/disp-1207/k1

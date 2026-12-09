@@ -1,0 +1,32 @@
+vs-record 1
+name vs.wasm.encode/ks-store-call!
+source src/vs/wasm/encode.vs
+span sha256:95488f666b95544b7c299a1066ef19c8454ef7e482f7c9e0739e0c7b7a2bfaa2 594
+module fn fn.wasm sha256:0faeffd1df937ca9b911f47c2a2c13472e4ed25fe133de9a6f8d5c3f66452595 1802 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01ks_store32"
+leaf fn 2 "vs.wasm.encode/ks-call!"
+leaf fn 3 "\x01ks_store8"
+leaf fn 4 "\x01ks_store16"
+leaf fn 5 "\x01ks_store64"
+leaf fn 6 "vs.compiler-utils/form-nth"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 8 "\x01ks_store_f64"
+leaf fn 9 "\x01ks_store_f32"
+leaf fn 10 "K1: store "
+leaf fn 11 "str"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+inline vs.wasm.encode/b!
+inline vs.wasm.encode/refuse!
+layout value
+minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
