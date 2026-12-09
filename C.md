@@ -200,3 +200,10 @@ Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_w
   landing; C does not hold seal-miss + K-1 for them.
 - P's p-landing5 build (over c-land-d without K-1) is P's verification, not the release's pair: the release's pair is
   re-harvested and linked once over the final merged tree on C's box.
+
+## C — 2026-12-09 8:30 AM ET — P's p-new-forms rides the seal-miss + K-1 release
+
+- disp-1207/p-new-forms 9ae1fde4d62 (toolchain/vs-build.vs: a corpus definition with no record makes its file stale)
+  is in the release's change list: it guards the release's own re-harvest against a new form left uncompiled. It is
+  key-touching (check-pin.sh --key: 4d5ba93cfb5af6b3 against main's bf6cdbaedc46f784), which the release's packs carry.
+- Still waiting on B: disp-1207/k1 is at 2a20b831851; the merge with c-land-d 44d421d6197 (1:33 AM entry) is not posted.
