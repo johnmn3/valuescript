@@ -59,6 +59,10 @@
    "VS_TEST_DIR" "VS_TEST_JOBS" "VS_TEST_LEGS" "VS_TEST_RECEIPT" "VS_SRC_EVAL_ON_SAVE"
    "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
    "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"
+   ;; read by run.vs, build.vs and test.vs and missing here until 2026-12-09, so the front never saw them: VS_RUN_KEEP
+   ;; (the pack's harvest of a run's threads module: the linux pack of 8ace7a8b292 carried 0 objects and a fresh
+   ;; install's `vs <file>` compiled the whole system), VS_RUN_SESSION, VS_RELEASE_DELTAS, VS_TEST_COMPILE_TIMEOUT
+   "VS_RUN_KEEP" "VS_RUN_SESSION" "VS_RELEASE_DELTAS" "VS_TEST_COMPILE_TIMEOUT"
    ;; groups 3 and 4: the compile and the run
    "TMPDIR" "VS_AOT" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
    "VS_COMPILE_WINDOW_SLICE" "VS_COMPILE_JOBS" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_SOURCEMAP_FILE" "VS_SOURCEMAP_SOURCE"

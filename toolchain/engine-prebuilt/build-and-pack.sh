@@ -684,14 +684,17 @@ for form in '(+ 1 2)' \
             '(do (defn- f [m] (reduce-kv (fn [a k v] (assoc a (keyword (str k)) (* v v))) {} m)) (println (count (f (zipmap (range 1000) (range 1000))))))' \
             '(println (apply str (interpose "," (map (fn [x] (str "x" x)) (filter odd? (range 50))))))'; do
   echo "build-and-pack: -e tier-up objects for $form"
-  VS_E_SNAP=0 VS_E_ANY=0 VS_E_TIER=0 VS_MESH_PRECOMPILE_ONLY=1 VS_AOT_MAX_COMPILE=0 VS_AOT_NO_COMPILE= \
+  VS_RUN_KEEP="$packc/run-keep" VS_E_SNAP=0 VS_E_ANY=0 VS_E_TIER=0 VS_MESH_PRECOMPILE_ONLY=1 VS_AOT_MAX_COMPILE=0 VS_AOT_NO_COMPILE= \
     run_to 3600 -- "$tree/bin/vs" -e "$form" || gap "-e tier-up compile failed for $form"
 done
 while IFS= read -r w; do
   "$VS_AOT" --pack-objects "$w" "$eobj" || gap "-e tier-up objects: $w"
-done < <(find "$packc/vs/run-e" -name prog.threads.wasm 2>/dev/null; find "$packc/vs/compile" -maxdepth 2 -name out.wasm 2>/dev/null; find "$packc/run-keep" -name '*.threads.wasm' 2>/dev/null)   # run-keep: a fresh install's `vs <file>` compiles only its own files
+done < <(find "$packc/run-keep" -name '*.threads.wasm' 2>/dev/null)   # run-keep (VS_RUN_KEEP, run.vs mesh-exec): the -e forms' and the fixture's threads modules
+# (vs/run-e and vs/compile, harvested here before, are gone with the run caches, 7c9f3f743fe: the packs of builds 10-15,
+# 2026-12-09, carried 0 objects and their fresh-clone gates failed file-run, run and eval-file on "exited 69")
 echo "build-and-pack: -e tier-up objects: $(find "$eobj" -name '*.o' | wc -l | tr -d ' ') in $eobj ($(du -sh "$eobj" | cut -f1))"
-[ -n "$(find "$eobj" -name '*.o' | head -1)" ] || { rm -rf "$eobj"; gap "no -e tier-up objects: the tier-up stays off on this pack"; }
+# A pack with no objects makes a fresh install's `vs <file>` and `vs run` compile the whole system: no pack, not a GAP.
+[ "$(count_files "$eobj" '*.o')" -gt 0 ] || { echo "build-and-pack: no -e tier-up objects in $eobj: refusing to pack" >&2; exit 1; }
 
 unset XDG_CACHE_HOME
 
