@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/expand-by-name
 source src/vs/macros.vs
-span sha256:21d47c7acea3778e32c68fb653fd6c23a76647037294e33a2c82e5f96bcb482b 8609
-module fn fn.wasm sha256:75a7fa59c370e66a7834d3b2e195fdd87aa13f3c48cfc9c8fbc113cd56eb845a 36767 kind=1
+span sha256:1ade434640915b00e05417e9f44e51f6189922f4e97e8317508a59bbda4a707f 8663
+module fn fn.wasm sha256:a350f3cfa99dee9a16ac2e634930d9a3664cea07ae394f776a58a331af8e48a3 36910 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "->"
@@ -200,27 +200,29 @@ leaf fn 193 "amap"
 leaf fn 194 "vs.macros/amap-core"
 leaf fn 195 "defstruct"
 leaf fn 196 "vs.macros/defstruct-core"
-leaf fn 197 "p/thrown?"
-leaf fn 198 "vs.macros/-kw"
-leaf fn 199 "vs.macros/m08-thrown-body"
-leaf fn 200 "<"
-leaf fn 201 "vs.macros/compare-core"
-leaf fn 202 "<="
-leaf fn 203 ">"
-leaf fn 204 ">="
-leaf fn 205 "="
-leaf fn 206 "not="
-leaf fn 207 "w/deflayout"
-leaf fn 208 "deflayout"
-leaf fn 209 "vs.wasm"
-leaf fn 210 "vs.macros/-acc1"
-leaf fn 211 "vs.macros/-acc-into"
-leaf fn 212 "vs.macros/-make-list"
-leaf fn 213 "vs.macros/builtin-macro-name?"
-leaf fn 214 "builtin-macro-names lists "
-leaf fn 215 " but expand-by-name has no row for it"
-leaf fn 216 "str"
-leaf fn 217 "vs.macros/-throw-err"
+leaf fn 197 "proxy"
+leaf fn 198 "vs.macros/proxy-core"
+leaf fn 199 "p/thrown?"
+leaf fn 200 "vs.macros/-kw"
+leaf fn 201 "vs.macros/m08-thrown-body"
+leaf fn 202 "<"
+leaf fn 203 "vs.macros/compare-core"
+leaf fn 204 "<="
+leaf fn 205 ">"
+leaf fn 206 ">="
+leaf fn 207 "="
+leaf fn 208 "not="
+leaf fn 209 "w/deflayout"
+leaf fn 210 "deflayout"
+leaf fn 211 "vs.wasm"
+leaf fn 212 "vs.macros/-acc1"
+leaf fn 213 "vs.macros/-acc-into"
+leaf fn 214 "vs.macros/-make-list"
+leaf fn 215 "vs.macros/builtin-macro-name?"
+leaf fn 216 "builtin-macro-names lists "
+leaf fn 217 " but expand-by-name has no row for it"
+leaf fn 218 "str"
+leaf fn 219 "vs.macros/-throw-err"
 inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
@@ -234,4 +236,4 @@ inline vs.macros/expand-no-fuse
 inline vs.macros/form-tail
 inline vs.macros/or-core
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

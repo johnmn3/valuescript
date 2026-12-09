@@ -82,7 +82,7 @@
 (declare -val-eq arr-push kw-named? defn-strip-trail-meta -make-map expand-deftype-leg-k*
   expand-deftype-leg-kh* is-transducible? auto-walk-form auto-walk-list auto-walk-def auto-walk-defn
   auto-walk-doseq auto-walk-dotimes auto-walk-fn auto-walk-for auto-walk-let
-  shape-walk amap-core areduce-core builtin-macro-name? defstruct-core memfn-core pvalues-core while-core
+  shape-walk amap-core areduce-core builtin-macro-name? defstruct-core memfn-core proxy-core pvalues-core while-core
   with-open-core -auto-par-refusal -group-refusal builtin-macro-form? expand-by-name path-thread purity-infer
   transducify-auto-par)
 
@@ -9226,6 +9226,7 @@
       (-val-eq name "areduce")         (areduce-core a)
       (-val-eq name "amap")            (amap-core a)
       (-val-eq name "defstruct")       (defstruct-core (-fnth a 0) (-tail-of a 1))
+      (-val-eq name "proxy")           (proxy-core a)
       (-val-eq name "p/thrown?")       (m08-thrown-body (-kw "default") a)
       ;; the comparison family: an expansion only off two operands (builtin-macro-form?)
       (-val-eq name "<")               (compare-core name form)
@@ -9272,7 +9273,7 @@
      ["testing" "is" "are" "when-var-exists" "with-open" "while" "clojure.template/do-template"
       "clojure.repl/doc" "clojure.repl/dir" "clojure.repl/source" "clojure.pprint/with-pprint-dispatch"
       "clojure.pprint/pp" "clojure.pprint/formatter" "clojure.pprint/formatter-out"])
-     ["memfn" "pvalues" "areduce" "amap" "defstruct" "p/thrown?" "<" "<=" ">" ">=" "=" "not=" "w/deflayout"]))
+     ["memfn" "pvalues" "areduce" "amap" "defstruct" "proxy" "p/thrown?" "<" "<=" ">" ">=" "=" "not=" "w/deflayout"]))
 ;; Membership, NOTHING BUILT: a `cond` over `-val-eq`, the strset shape the emitter lowers natively (-m08-missing-var?
 ;; and analyzer.vs's `special-form?` are the same shape). `lookup-macro` asks this for every list head the analyzer meets
 ;; (vs-analyze-macro-call) and in its head screens (clj-core-head?, stmt-macro-ok?, sq-core?), so it runs per call form;
@@ -9332,6 +9333,7 @@
     (-val-eq name "memfn") true                  (-val-eq name "pvalues") true
     (-val-eq name "areduce") true                (-val-eq name "amap") true
     (-val-eq name "defstruct") true              (-val-eq name "p/thrown?") true
+    (-val-eq name "proxy") true
     (-val-eq name "<") true                      (-val-eq name "<=") true
     (-val-eq name ">") true                      (-val-eq name ">=") true
     (-val-eq name "=") true                      (-val-eq name "not=") true
@@ -9431,6 +9433,7 @@
     (-val-eq name "clojure.pprint/formatter-out") "vs.macros/expand-by-name"
     (-val-eq name "memfn")               "vs.macros/memfn-core"
     (-val-eq name "pvalues")             "vs.macros/pvalues-core"
+    (-val-eq name "proxy")               "vs.macros/proxy-core"
     (-val-eq name "areduce")             "vs.macros/areduce-core"
     (-val-eq name "amap")                "vs.macros/amap-core"
     (-val-eq name "defstruct")           "vs.macros/defstruct-core"
@@ -9486,6 +9489,31 @@
     (loop [i 0 acc (-acc1 (-core-sym "pcalls"))]
       (if (< i n)
         (recur (+ i 1) (-acc-push acc (-list3 (-sym "fn") (-vec0) (-fnth exprs i))))
+        (-make-list acc)))))
+;; (proxy [C …] [ctor-args…] (m [a…] body…) | (m ([a…] body…) …) …) → (reify C … (m [this a…] body…) …): a proxy's
+;; method bodies name `this` without declaring it, so each arity takes it as its first parameter; reify's Java method
+;; blocks (the analyzer's java-block-class) register the methods. There is no superclass instance, so the superclass
+;; constructor's arguments are not evaluated (cohost.shim's proxy fill reads them the same way). MEASURED before
+;; (usermanager on the default core, THE SESSION): ring.middleware.multipart-params' `(proxy [AbstractFileUpload] [])`
+;; stopped the compile, `E 5 2151 2 … Unable to resolve symbol: proxy in this context`.
+(defn proxy-arity [nm params body]
+  (-make-list (-acc-into (-acc-push (-acc1 nm) (-make-vector (-acc-into (-acc1 (-sym "this")) params))) body)))
+(defn proxy-arities [acc m]
+  (let [n (vs.form-runtime/formCount m)]
+    (loop [j 1 acc acc]
+      (if (< j n)
+        (let [c (-fnth m j)]
+          (recur (+ j 1) (-acc-push acc (proxy-arity (-fnth m 0) (-fnth c 0) (-tail-of c 1)))))
+        acc))))
+(defn proxy-core [a]
+  (let [n (vs.form-runtime/formCount a)]
+    (loop [i 2 acc (-acc-into (-acc1 (-sym "reify")) (-fnth a 0))]
+      (if (< i n)
+        (let [m (-fnth a i)]
+          (recur (+ i 1)
+                 (if (vs.form-runtime/isVector (-fnth m 1))
+                   (-acc-push acc (proxy-arity (-fnth m 0) (-fnth m 1) (-tail-of m 2)))
+                   (proxy-arities acc m))))
         (-make-list acc)))))
 ;; (defstruct name keys…) → (def name (create-struct keys…))
 (defn defstruct-core [name ks]

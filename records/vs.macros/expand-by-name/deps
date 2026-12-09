@@ -71,6 +71,7 @@ vs.macros/m08-thrown-body
 vs.macros/memfn-core
 vs.macros/or-core
 vs.macros/path-thread
+vs.macros/proxy-core
 vs.macros/pvalues-core
 vs.macros/some-chain
 vs.macros/spawn-core

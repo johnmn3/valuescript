@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/builtin-expander
 source src/vs/macros.vs
-span sha256:5d33debbf0bde00ca8784988c73906029afa3918457704bff74feae85e2b7d24 6556
-module fn fn.wasm sha256:4b8e212c65a660061515f088e8c2efad891d57b85403f916f3890995a3af3d65 31478 kind=1
+span sha256:d6feaa7855a51461025ac594df5d44eb49fab42e64aac337337e98a5b07419b5 6620
+module fn fn.wasm sha256:7ec6329b34c1ceac9e5b5e5ba29f6f6d68f6fc39b22e797396a63e1f6ae1a28b 31611 kind=1
 leaf fn 0 "->"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/thread-first-core"
@@ -158,22 +158,24 @@ leaf fn 151 "memfn"
 leaf fn 152 "vs.macros/memfn-core"
 leaf fn 153 "pvalues"
 leaf fn 154 "vs.macros/pvalues-core"
-leaf fn 155 "areduce"
-leaf fn 156 "vs.macros/areduce-core"
-leaf fn 157 "amap"
-leaf fn 158 "vs.macros/amap-core"
-leaf fn 159 "defstruct"
-leaf fn 160 "vs.macros/defstruct-core"
-leaf fn 161 "p/thrown?"
-leaf fn 162 "vs.macros/m08-thrown-body"
-leaf fn 163 "<"
-leaf fn 164 "vs.macros/compare-core"
-leaf fn 165 "<="
-leaf fn 166 ">"
-leaf fn 167 ">="
-leaf fn 168 "="
-leaf fn 169 "not="
-leaf fn 170 "w/deflayout"
+leaf fn 155 "proxy"
+leaf fn 156 "vs.macros/proxy-core"
+leaf fn 157 "areduce"
+leaf fn 158 "vs.macros/areduce-core"
+leaf fn 159 "amap"
+leaf fn 160 "vs.macros/amap-core"
+leaf fn 161 "defstruct"
+leaf fn 162 "vs.macros/defstruct-core"
+leaf fn 163 "p/thrown?"
+leaf fn 164 "vs.macros/m08-thrown-body"
+leaf fn 165 "<"
+leaf fn 166 "vs.macros/compare-core"
+leaf fn 167 "<="
+leaf fn 168 ">"
+leaf fn 169 ">="
+leaf fn 170 "="
+leaf fn 171 "not="
+leaf fn 172 "w/deflayout"
 inline vs.macros/-val-eq
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

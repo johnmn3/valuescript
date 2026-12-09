@@ -1,0 +1,14 @@
++
+<
+vs.form-runtime/formCount
+vs.form-runtime/isVector
+vs.macros/-acc-into
+vs.macros/-acc-push
+vs.macros/-acc1
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-tail-of
+vs.macros/defn-core
+vs.macros/proxy-arities
+vs.macros/proxy-arity

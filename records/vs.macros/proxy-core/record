@@ -1,0 +1,24 @@
+vs-record 1
+name vs.macros/proxy-core
+source src/vs/macros.vs
+span sha256:c0cedbdaee4dd11e86c18a3401d5050af1f20596b2417b1b28967b3024adea4d 421
+module fn fn.wasm sha256:26cce74f44a1e2a654ada88fa22d4b5fc1df939c3a01ca7cc3e10cfdbdb9bc56 1864 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "reify"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.macros/-tail-of"
+leaf fn 8 "vs.macros/proxy-arity"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/makeList"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/proxy-arities
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
