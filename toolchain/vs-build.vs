@@ -226,6 +226,24 @@
                                   (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
                                           (mp/list-dir td))))))))
 
+(def kernel-tool-sources
+  "what the kernel leg's two compiled tools are made of beside src/vs/toolchain: the encoder (toolchain/kernel-encode.vs)
+   and the transpiler driver (src/vs/kernel/wasm/wat-port.vs), with the namespaces they require"
+  ["toolchain/kernel-encode.vs" "src/vs/kernel/wasm/wat-port.vs" "src/vs/kernel/wasm/node_shapes.vs" "src/vs/wasm/encode.vs"
+   "src/vs/wasm/backend.vs" "src/vs/wasm/transpile.vs" "src/vs/compiler_utils.vs" "src/vs/jit/wasm_builder.vs"])
+
+(defn- kernel-tool-key
+  "the key the kernel leg's encoder (<W>/ke.wasm) and each port's transpiler driver (wat-port.wasm) stand under:
+   tool-key over the entry, and every source of kernel-tool-sources. MEASURED 2026-12-08 (P): both were compiled once
+   and kept while the file existed (kernel-leg's ke.wasm; toolchain/kernel-census's `[ ! -s wat-port.wasm ]`), so the
+   p-landing3 landing (pair 10ff4acd03427411) encoded every kernel port with the .work/vs-build encoder and the
+   .work/vs-build-k driver of 2026-12-07 22:40 UTC, before THE PORT'S INLINE TEST (c071207b439): fn_fi's k1.body held 0
+   inline flag tests (main's: 27), encoder and driver agreed so the parity passed, and the board's read rows ran
+   13-27 % slower (kw-lookup 154.9 -> 194.7 ns native). disp-1207/k1 2a20b831851's records read the same"
+  [tree entry minter]
+  (sha/hex (str (tool-key tree entry minter)
+                (apply str (map (fn [f] (str f " " (sha-file (str tree "/" f)) "\n")) kernel-tool-sources)))))
+
 (defn- stem-of [base] (if (and (>= (count base) 3) (= (subs base (- (count base) 3)) ".vs")) (subs base 0 (- (count base) 3)) base))
 
 (defn resolve-files
@@ -621,14 +639,26 @@
 
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
+(defn- keyed-tool!
+  "the tool compiled from entry into out unless out is already there under key (its out.key) -> the compile's exit code,
+   0 when kept; the key is written only after a compile that succeeded"
+  [tree entry out key log]
+  (if (and (> (mp/file-size out) 0) (exists? (str out ".key"))
+           (= key (try (file/read-file (str out ".key")) (catch Exception e nil))))
+    0
+    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] {:cwd tree} log)]
+      (when (= rc 0) (file/write-file (str out ".key") key))
+      rc)))
+
 (defn- kernel-leg
-  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
-   (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
+  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled into <W>/ke.wasm and each port's wat-port.vs driver into its
+   work dir, each kept only while its kernel-tool-key stands, then per stale kernel port the census (K1, N jobs) →
+   dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
   [tree w ports jobs minter]
   (let [out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
         kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")]
-    (if (and (not (> (mp/file-size ke) 0))
-             (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log"))))
+    (if (not= 0 (keyed-tool! tree "toolchain/kernel-encode.vs" ke (kernel-tool-key tree "toolchain/kernel-encode.vs" minter)
+                             (str w "/ke.log")))
       (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out)])
       (do
         (mkdirs! kdir)
@@ -640,10 +670,18 @@
                   d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
                   _ (mp/delete! (str tree "/" d "/encode.out"))
-                  crc (run-log! ["bash" "toolchain/kernel-census" port "k1" ".work/vs-build-k/ke.wasm" d]
-                                {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_CENSUS_JOBS" (str jobs)}} cl)
-                  ctext (file/read-file cl)]
+                  ;; the port's driver, compiled here under its key: kernel-census compiles one only when none is there
+                  wl (str w "/wat-port-" p ".log")
+                  wrc (do (mkdirs! (str tree "/" d))
+                          (keyed-tool! tree "src/vs/kernel/wasm/wat-port.vs" (str tree "/" d "/wat-port.wasm")
+                                       (kernel-tool-key tree "src/vs/kernel/wasm/wat-port.vs" minter) wl))
+                  crc (if (not= wrc 0)
+                        wrc
+                        (run-log! ["bash" "toolchain/kernel-census" port "k1" ".work/vs-build-k/ke.wasm" d]
+                                  {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_CENSUS_JOBS" (str jobs)}} cl))
+                  ctext (if (= wrc 0) (file/read-file cl) "")]
               (cond
+                (not= wrc 0) (do (say! (str "vs-build: wat-port did not compile for " p " (" wl ")")) [1 (mp/buf-str out)])
                 (not= crc 0) (do (say! (str "vs-build: census " p " (" cl ")")) [1 (mp/buf-str out)])
                 (not (contains-text? ctext "refused 0 · failed 0")) (do (say! (str "vs-build: census " p ": " (last-line ctext))) [1 (mp/buf-str out)])
                 :else
@@ -752,7 +790,7 @@
           hv (harvest-argv tree root w (of "corpus") host-cmd ss)
           ;; the session-start tool, compiled into the build's work dir when no other is named and kept while its key
           ;; stands (tool-key: the builder, its entry, src/vs/toolchain). MEASURED 2026-12-07: it was compiled once and
-          ;; reused whatever its sources said (as ke.wasm still is), so a fix of the record writer in
+          ;; reused whatever its sources said (as ke.wasm was too, until kernel-tool-key), so a fix of the record writer in
           ;; src/vs/toolchain/records.vs never reached a box that had built before — the harvest kept the old writer
           own-ss? (= ss (str w "/session-start.wasm"))
           ss-key (when (and hv own-ss?) (tool-key tree "toolchain/session-start.vs" minter))
