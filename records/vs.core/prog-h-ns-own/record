@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
 span sha256:0c8be6ec316e272248961c7e80cf8d54f80cb2fb1cf615f6050b215c8994640c 376
-module fn fn.wasm sha256:26328b42715502562a0304ff6996dcf4e1f569a9d3704a1dff3449a7d231beb2 2182 kind=1
+module fn fn.wasm sha256:e75e89407bcaa1b15f90e9ffdb35681068706645e475a24e1049308a4b240052 2424 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-core-name?"
@@ -22,11 +22,13 @@ leaf fn 15 "vs.core/prog-h-doc-find"
 leaf fn 16 "vs.core/rt-var-of"
 leaf fn 17 "vs.core/__vs-session-exec?"
 leaf fn 18 "true?"
-leaf fn 19 "vs.core/rt-var-get"
-leaf fn 20 "vs.core/rt-clo-mk1"
-leaf fn 21 "vs.core/rt-var-of-fnv"
-leaf fn 22 "vs.core/rt-var?"
-leaf fn 23 "vs.core/rt-var-name"
+leaf fn 19 " vs-svc-arm"
+leaf fn 20 "vs.core/rt-var-find"
+leaf fn 21 "vs.core/rt-var-get"
+leaf fn 22 "vs.core/rt-clo-mk1"
+leaf fn 23 "vs.core/rt-var-of-fnv"
+leaf fn 24 "vs.core/rt-var?"
+leaf fn 25 "vs.core/rt-var-name"
 inline vs.core/prog-h-name-var
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-var-minted

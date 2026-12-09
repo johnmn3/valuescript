@@ -28,3 +28,12 @@
 
 (deftest a-resolved-var-called-in-a-macro
   (is (= "Abc" (call-var clojure.string/capitalize "abc"))))
+
+;; camel-snake-kebab's shape: the macro hands the resolved vars to a fn of another defn, which calls one and maps the
+;; other. MEASURED before (probe t10, THE SESSION under `vs run`): `(__vs-session-exec?)` read false in the macro body,
+;; the var kept clo0 and the call threw `E 1 4 2 … clojure.string/capitalize`
+(defn convert-with [first-fn rest-fn xs] (vec (cons (first-fn (first xs)) (map rest-fn (rest xs)))))
+(defmacro converted [a b & xs] (convert-with (resolve a) (resolve b) xs))
+
+(deftest resolved-vars-handed-to-a-fn-in-a-macro
+  (is (= ["Ab" "cd" "ef"] (converted clojure.string/capitalize clojure.string/lower-case "ab" "CD" "Ef"))))

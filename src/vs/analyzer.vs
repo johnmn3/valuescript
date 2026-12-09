@@ -22177,6 +22177,7 @@
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
+        _ (vs.core/prog-h-svc-arm!)   ;; THE SERVICE ARM'S MARK (core.vs prog-h-name-var): this process is THE SESSION
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the

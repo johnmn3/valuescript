@@ -13066,10 +13066,18 @@
 ;; var-get answers the fn value in place of a registry nil.
 ;; MEASURED (probe t3, dev image of records c49316a170): the header cell read 0 inside a defmacro's body, so it is no
 ;; test of the image; the session flag is.
+;; THE SERVICE ARM'S MARK: a process that has applied a user macro's fn is a compiler that loaded it — THE SESSION, whose
+;; dev image's chain carries the service arm — so clo1 is applied there whatever the session's posture. The analyzer
+;; sets it before it applies a user macro (vs.analyzer/mx-call-loaded); a registry Var, as " vs-load-ns" is.
+;; MEASURED before (probe t10, the cohost default core, THE SESSION under `vs run`): inside a defmacro's body
+;; `(__vs-session-exec?)` read false — the `exec` posture's mark is not a `vs run` compile's — so `(resolve
+;; 'clojure.string/capitalize)` kept clo0 and camel-snake-kebab's defconversion threw `E 1 4 2 … clojure.string/capitalize`.
+(defn prog-h-svc-arm! [] (rt-var-set! " vs-svc-arm" true))
+(defn prog-h-svc-arm? [] (true? (rt-var-find " vs-svc-arm")))
 (declare __vs-session-exec?)
 (defn prog-h-name-var [qn]
   (let [v (rt-var-of qn)]
-    (if (not (true? (__vs-session-exec?)))
+    (if (not (or (true? (__vs-session-exec?)) (prog-h-svc-arm?)))
       v
       (if (rt-nil? (rt-var-get v)) v (rt-var-of-fnv qn (rt-clo-mk1 qn qn))))))
 (defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v)) v))
