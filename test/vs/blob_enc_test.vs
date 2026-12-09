@@ -84,7 +84,7 @@
         sha (b/sha256-hex blob)
         stored (bc/encrypt-blob ctx blob)
         cfg {:presign (fn [mode shas] (into {} (map (fn [s] [s (str "https://store.example/bkt/" s "?sig")]) shas)))
-             :fetch (fn [_ _] {:status 200 :headers {} :body (vs.base.net.wire/base64-encode stored)})}]
+             :fetch (fn [_ _] {:status 200 :headers {} :body (bytes/bin stored)})}]   ;; :as :bytes: the bytes
     (let [off (b/fetch-blob nil sha cfg ctx)]
       (is (= (bytes/hex blob) (bytes/hex (b/read-block-bytes nil off (bytes/len blob))))
           "fetched, decrypted, checked against its address, adopted"))
@@ -100,7 +100,7 @@
                       (if (= "HEAD" (:method init))
                         {:status 404 :headers {} :body ""}
                         (do (swap! objs assoc (last (clojure.string/split (first (clojure.string/split url #"\?")) #"/"))
-                                   (vs.base.net.wire/base64-decode (:body init)))
+                                   (bytes/bin (:body init)))   ;; a PUT's body is the binary, raw
                             {:status 200 :headers {} :body ""})))}]
     (b/upload-blob :enc3 cfg sha plain ctx)
     (let [stored (get (deref objs) sha)]
