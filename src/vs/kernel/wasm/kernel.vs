@@ -209,7 +209,10 @@
       ;; not lower the field arithmetic's loads and stores to ks.vs shim calls. Every symbol `ed_`/`ED_`/`ed25519_`/
       ;; `sha512` prefixed. LAST, after thread_word.vs, so every existing function and global keeps its index.
       (raw-crypto-body sha512/body)
-      (raw-crypto-body ed/body) ]))
+      (raw-crypto-body ed/body)
+      ;; tally.vs THE DESCRIPTOR MEMO (P, 2026-12-09): tl_desc's per-thread page memo — its ThreadUnsafe_ globals and
+      ;; tl_dm_fill. LAST, after ed25519.vs, so every existing function and global keeps its index.
+      tl/memo-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

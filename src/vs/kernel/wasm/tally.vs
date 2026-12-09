@@ -406,7 +406,49 @@
                dt :- :i32 0
                region :- :i32 0
                mend :- :i32 0
-               s :- :i32 0]
+               s :- :i32 0
+               mg :- :i64 0]
+         ;; THE DESCRIPTOR MEMO (P, 2026-12-09; tl_dm_fill below the module's last splice): this thread's last four
+         ;; bitmap-class pages, each as its block span [lo, lo + len), its block size, the size's reciprocal and its STATUS
+         ;; column. A v inside a span answers from it with no guard, no header read and no call — (S2) below is why: every
+         ;; guard this function reads, and every header word, never moves for a page it accepted, so any v of that page's
+         ;; span gets the same answer the guards would give. Only the v-specific tests remain: v a block's first byte
+         ;; (idx * bs = rel), the span's own bound (rel <u len), and v + 32 inside the memory (the fill takes only a span
+         ;; whose end + 32 is inside it; memory only grows). An empty entry has len 0 and never answers. MEASURED before
+         ;; (pair 220fc409133a1236, perf annotate of /dev/shm/p-prof/Gsm.data, stored-map2): this function was 12.95 % of
+         ;; the loop's samples by itself, most of them its guard chain's ten loads, two calls and keystream tests; its
+         ;; divide 9 % of it.
+         (wasm/block m
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO0)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN0))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS0))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG0))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL0))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO1)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN1))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS1))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG1))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL1))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO2)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN2))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS2))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG2))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL2))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO3)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN3))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS3))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG3))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL3))
+             (wasm/br m)))
+         (wasm/when bs                                   ;; a hit: bs >= 4 (a miss leaves the let's 0)
+           ;; idx = floor(rel / bs) exactly: mg = ceil(2^38 / bs), and rel < 2^20 (the fill's bound) keeps the error under
+           ;; 2^-18 < 1 / bs (bs <= 10,240 < 2^14): never across an integer. rel * mg < 2^20 * 2^36
+           (wasm/set! idx (wasm/i32-wrap-i64 (wasm/shr-u (wasm/* (wasm/i64-extend-i32-u rel) mg) 38)))
+           (wasm/when (wasm/not= (wasm/* idx bs) rel) (wasm/return 0))   ;; inside a block, not its first byte
+           (wasm/return (wasm/+ dt (wasm/shl idx 2))))
          (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE)) (wasm/return 0))
          (wasm/when (wasm/bit-and v 3) (wasm/return 0))
          ;; v + 32 must lie inside the memory, compared without wrapping: a raw negative word (0xfff10000) wraps v + 32 to a
@@ -448,6 +490,10 @@
          (wasm/set! n (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
          (wasm/set! rel (wasm/- v (wasm/+ page doff)))
          (wasm/when (wasm/>=u rel (wasm/* n bs)) (wasm/return 0))             ;; before the blocks (wraps) or past the last
+         ;; THE DESCRIPTOR MEMO's fill: v is in this page's span and no entry held it, so no entry holds the page
+         (tl_dm_fill (wasm/+ page doff) (wasm/* n bs) bs mend
+                     (wasm/- (wasm/+ page doff)
+                             (wasm/bit-and (wasm/+ (wasm/* n (wasm/global-get DESC_COL_BYTES_BM)) 15) -16)))
          ;; inside a block, not its first byte → 0. Block classes 0–5 (4 … 128 bytes) are powers of two: their index is a
          ;; shift, their alignment a mask — the native engine's divide was 7–11 % of a lookup row's scope close (MEASURED
          ;; 2026-12-09, perf on the lk3 kw-lookup probe). bs = 0 never reaches here: rel >=u 0 returned above.
@@ -4320,4 +4366,65 @@
      ;; DATA_OFF — hence every block — stays 16-aligned for every n (an odd n left every block of the page at 4 mod 8).
      (wasm/defn- desc_bytes_for [n]
        (wasm/bit-and (wasm/+ (wasm/* n (wasm/global-get DESC_COL_BYTES_BM)) 15) -16))
+   ])
+
+;; ── THE DESCRIPTOR MEMO (P, 2026-12-09) — spliced LAST into kernel.vs (after ed25519.vs), so every existing function and
+;; global keeps its index. tl_desc reads the entries; tl_dm_fill writes one after the guard chain accepted a bitmap-class
+;; page. Per thread and holding no value: ThreadUnsafe_ globals of the instance (rule 12, the operator's 2026-10-29 "memo
+;; tricks that are kept safe per thread"): never shared, never published, no block in memory, no count, no reader; an
+;; instance starts with every entry empty (len 0). Sound by tl_desc's (S2): for a page it accepted, no guard it read and
+;; no header word it used ever moves, so an entry never goes stale; class 15 (no (S2)) is never memoized.
+(def memo-body
+  '[
+     (wasm/global ThreadUnsafe_TDM_LO0  {:mut :i32} 0)   ;; entry 0: the first block's address (page + DATA_OFF)
+     (wasm/global ThreadUnsafe_TDM_LEN0 {:mut :i32} 0)   ;;   the span's bytes (n * bs), 0 = empty
+     (wasm/global ThreadUnsafe_TDM_BS0  {:mut :i32} 0)   ;;   the block size
+     (wasm/global ThreadUnsafe_TDM_MG0  {:mut :i64} :- :i64 0)   ;;   ceil(2^38 / bs)
+     (wasm/global ThreadUnsafe_TDM_COL0 {:mut :i32} 0)   ;;   the STATUS column's first entry
+     (wasm/global ThreadUnsafe_TDM_LO1  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN1 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS1  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG1  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL1 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LO2  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN2 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS2  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG2  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL2 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LO3  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN3 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS3  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG3  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL3 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_NEXT {:mut :i32} 0)   ;; the entry the next fill takes (round robin, 0..3)
+
+     ;; tl_dm_fill(lo, len, bs, mend, col) — the next entry takes the page whose blocks span [lo, lo + len). Refused, so
+     ;; tl_desc keeps its guard chain for the page: an empty span (bs 0 never divides), a span past 2^20 bytes (the
+     ;; reciprocal's exactness bound; a page is at most a 1 MB region), and a span whose end + 32 is past the memory's end
+     ;; mend (tl_desc's v + 32 test, which the entry would skip; the memory only grows, so a span it took stays inside)
+     (wasm/defn- tl_dm_fill {:return :none} [lo len bs mend col]
+       (wasm/let [w :- :i32 0
+               mg :- :i64 0]
+         (wasm/when (wasm/zero? len) (wasm/return))
+         (wasm/when (wasm/>u len 1048576) (wasm/return))
+         (wasm/when (wasm/>u (wasm/+ lo len) (wasm/- mend 32)) (wasm/return))
+         (wasm/set! mg (wasm/div-u (wasm/+ (wasm/shl (wasm/i64-extend-i32-u 1) 38) (wasm/i64-extend-i32-u (wasm/- bs 1)))
+                                   (wasm/i64-extend-i32-u bs)))
+         (wasm/set! w (wasm/global-get ThreadUnsafe_TDM_NEXT))
+         (wasm/global-set ThreadUnsafe_TDM_NEXT (wasm/bit-and (wasm/+ w 1) 3))
+         (wasm/if (wasm/= w 0)
+           (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO0 lo) (wasm/global-set ThreadUnsafe_TDM_LEN0 len)
+                    (wasm/global-set ThreadUnsafe_TDM_BS0 bs) (wasm/global-set ThreadUnsafe_TDM_MG0 mg)
+                    (wasm/global-set ThreadUnsafe_TDM_COL0 col))
+           (wasm/if (wasm/= w 1)
+             (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO1 lo) (wasm/global-set ThreadUnsafe_TDM_LEN1 len)
+                      (wasm/global-set ThreadUnsafe_TDM_BS1 bs) (wasm/global-set ThreadUnsafe_TDM_MG1 mg)
+                      (wasm/global-set ThreadUnsafe_TDM_COL1 col))
+             (wasm/if (wasm/= w 2)
+               (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO2 lo) (wasm/global-set ThreadUnsafe_TDM_LEN2 len)
+                        (wasm/global-set ThreadUnsafe_TDM_BS2 bs) (wasm/global-set ThreadUnsafe_TDM_MG2 mg)
+                        (wasm/global-set ThreadUnsafe_TDM_COL2 col))
+               (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO3 lo) (wasm/global-set ThreadUnsafe_TDM_LEN3 len)
+                        (wasm/global-set ThreadUnsafe_TDM_BS3 bs) (wasm/global-set ThreadUnsafe_TDM_MG3 mg)
+                        (wasm/global-set ThreadUnsafe_TDM_COL3 col)))))))
    ])
