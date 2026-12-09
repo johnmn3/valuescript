@@ -3312,12 +3312,14 @@
              (wasm/set! dst (_hb_put_entry pairs dst (_hb_rec w x)))
              (wasm/set! r (wasm/+ x 1))
              (wasm/br wl)))
-         (seal_block blk (wasm/+ (wasm/global-get HAMTK_COLL_HEADER_PAYLOAD) kvt))
+         ;; THE PENDING MAP SEAL (eve.vs, P): left pending — its SHA the zeros init_block_extcid wrote — sealed by
+         ;; whatever first needs its digest (map_seal_pending)
          blk))
      ;; _hb_node(pairs, w, lo, hi, shift) → the bitmap node of the records [lo, hi) — every one agreeing with the others on
-     ;; the slices below shift — sealed, or a negative sentinel. Two passes over the runs: the shape (bitmaps, counts,
-     ;; kv_total), then, into the node so sized, each run in bit order: an inline entry's hash and tuple, a bucket's or a
-     ;; child's slot (the child built first: slot_store copies its seal)
+     ;; the slices below shift — PENDING (THE PENDING MAP SEAL, eve.vs), or a negative sentinel. Two passes over the runs:
+     ;; the shape (bitmaps, counts, kv_total), then, into the node so sized, each run in bit order: an inline entry's hash
+     ;; and tuple, a bucket's or a child's slot (the child built first, pending; its slot DEFERRED —
+     ;; slot_store_root_deferred: the head, a zero SHA band, which the seal over this node folds on demand)
      (wasm/defn- _hb_node [pairs w lo hi shift]
        (wasm/let [r :- :i32 lo
                e :- :i32 0
@@ -3373,13 +3375,12 @@
                                 (_hb_bucket pairs w r e)
                                 (_hb_node pairs w r e (wasm/+ shift (wasm/global-get SHIFT_STEP)))))
                  (wasm/when (wasm/< c 0) (wasm/return c))
-                 (write_extcid_local (wasm/+ blk (wasm/+ (wasm/global-get NODE_CHILDREN_OFF)
-                                                         (wasm/* ci (wasm/global-get EXTCID_CORE))))
-                                     c)
+                 (slot_store_root_deferred (wasm/+ blk (wasm/+ (wasm/global-get NODE_CHILDREN_OFF)
+                                                               (wasm/* ci (wasm/global-get EXTCID_CORE))))
+                                           c)
                  (wasm/set! ci (wasm/+ ci 1))))
              (wasm/set! r e)
              (wasm/br fl)))
-         (seal_block blk (node_payload_size cc dc kvt))
          blk))
      ;; _hb_count(pairs, w, n) → the distinct keys of the n sorted records (equal keys are adjacent): the root's count
      (wasm/defn- _hb_count [pairs w n]
@@ -3447,8 +3448,8 @@
            (wasm/return root))
          (init_map_root_block root)
          (wasm/i32-store (wasm/+ root (wasm/global-get ROOT_COUNT_OFF)) (_hb_count pairs w n) :memory data)
-         (write_extcid_local (wasm/+ root (wasm/global-get ROOT_CHILD_OFF)) node)
-         (seal_block root (wasm/global-get ROOT_PAYLOAD_SIZE))
+         ;; THE PENDING MAP SEAL (eve.vs, P): the root's child slot deferred and the root left pending, as its nodes are
+         (slot_store_root_deferred (wasm/+ root (wasm/global-get ROOT_CHILD_OFF)) node)
          (wasm/drop (free_block_off w))
          root))
    ])
@@ -3531,6 +3532,7 @@
        (wasm/let [pay :- :i32 (_blk_payload b)]
          (vec_seal_pending b)   ;; THE PENDING VECTOR SEAL (eve.vs, U1): a pending vector is sealed before it is checked
          (list_seal_pending b)   ;; THE PENDING LIST SEAL (eve.vs, P5): so is a pending list root
+         (map_seal_pending b)   ;; THE PENDING MAP SEAL (eve.vs, P): and a map hm_build_entries left pending
          (wasm/when (wasm/< pay 0) (wasm/return (wasm/global-get CANON_LAYOUT)))
          (_seal_sha0 b pay (wasm/+ w (wasm/global-get CW_HASH)))
          (wasm/if (_sha32_eqx (wasm/+ w (wasm/global-get CW_HASH)) (wasm/+ b (wasm/global-get EXTCID_SHA_OFF)) 0N)

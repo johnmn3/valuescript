@@ -463,6 +463,7 @@
                i :- :i32 0
                h :- :i32 0]
          (wasm/when (wasm/zero? bl) (wasm/return))
+         (map_seal_pending node)   ;; THE PENDING MAP SEAL (P): the Bloom's key is the node's digest, not 32 zero bytes
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i 4))
@@ -1591,6 +1592,60 @@
          (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
          (wasm/set! prev (eve_defer_seal_set 0))
          (_sst_seal_publish blk (wasm/- stride 1))
+         (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
+
+     ;; ── THE PENDING MAP SEAL (P, 2026-12-08: the scoreboard's alloc-map2 and stored-map2) ──────────────────────────────
+     ;; hamt.vs hm_build_entries — the one-shot build of a map from its entries (a map literal's, program_runtime.vs
+     ;; rk_kvmapown; a promoted tuple map's) — leaves its root, its bitmap nodes and its collision buckets PENDING: the
+     ;; SHA field their header init wrote (init_block_extcid: 32 zero bytes) is left as it is, and every child slot it
+     ;; writes is deferred (slot_store_root_deferred: the head, a zero SHA band), as a pending vector's are (THE PENDING
+     ;; VECTOR SEAL above). A map is sealed when something needs its digest, once: _slot_image (a parent's slot image, a
+     ;; key's kmap.vs tkr, an atom CAS's resolved band, _ser_deferred inside another seal), hamt.vs _cc_seal, _rb_note (a
+     ;; read Bloom's key), hmemo.vs hmemo_put (the hash memo's key) and attest.vs eve_seal_verify call map_seal_pending;
+     ;; eve_seal_eq answers -1 (walk) for a pending map root. A map built on one thread is published unsealed (an atom's
+     ;; pending root slot, program_runtime.vs THE PENDING WRITE), so two threads may seal one at once: the seal is THE
+     ;; PUBLISHED SEAL (_sst_seal_publish, K2) — word 0 stored last with one atomic store, the pending test reading word 0
+     ;; with one atomic load — so a reader never takes a half-written digest for a sealed one, and both write the same
+     ;; bytes. The sealed digest is the eager build's, byte for byte: the same image, each deferred slot folded as
+     ;; slot_store would have imaged it. MEASURED before (installed pair c467158a16c70ccd, native, perf over
+     ;; `(reset! a {:a i :b i})` ×20,000,000): SHA-256 17 % of the process (sha_compress 13.8 %, read_be32 2.9 %) — the
+     ;; root's and the node's seal, for a digest nothing on that row, or on alloc-map2's, ever reads.
+     ;; _map_is_pending(blk) → 1 iff blk is a map root (MAP_ROOT_CID_LO, T_MAP — a set root too), a bitmap node or a
+     ;; collision bucket (HAMT_NODE_CID_LO, T_HAMT_NODE_BITMAP / _COLLISION), an allocation of at least 288 B (tier 1's
+     ;; own bound), whose SHA's word 0 reads zero (ks_atomic_load64, paired with _sst_seal_publish's last store). The
+     ;; cheapest test leads: CID word 0, one load (blk + 288 inside the memory, proved first, covers every word read).
+     (wasm/defn- _map_is_pending [blk]
+       (wasm/let [lo :- :i64 0N
+               tag :- :i32 0]
+         (wasm/when (wasm/<u blk (wasm/global-get HEADER_SIZE)) (wasm/return 0))
+         (wasm/when (wasm/>u blk (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return 0))
+         (wasm/set! lo (wasm/i64-load blk :memory data))
+         (wasm/when (wasm/bit-and (wasm/not= lo (wasm/global-get MAP_ROOT_CID_LO))
+                                  (wasm/not= lo (wasm/global-get HAMT_NODE_CID_LO)))
+           (wasm/return 0))
+         (wasm/set! tag (read_block_type_tag blk))
+         (wasm/when (wasm/bit-and (wasm/not= tag (wasm/global-get T_MAP))
+                                  (wasm/bit-and (wasm/not= tag (wasm/global-get T_HAMT_NODE_BITMAP))
+                                                (wasm/not= tag (wasm/global-get T_HAMT_NODE_COLLISION))))
+           (wasm/return 0))
+         (wasm/when (wasm/<u (eve_block_alloc_size blk) 288) (wasm/return 0))
+         (wasm/= (ks_atomic_load64 (wasm/+ blk (wasm/global-get EXTCID_SHA_OFF))) 0N)))
+     ;; map_seal_pending(blk) — a pending map block sealed now (_sst_seal_publish over the payload its header names,
+     ;; _blk_payload), with the defer flag off and the walk's seal-equality accumulator kept across it, as
+     ;; sstruct_seal_pending (this seal may run inside another block's seal walk; its deferred child slots seal their
+     ;; pending children on the way, top-down). A block _blk_payload cannot size is left unsealed. Any other block:
+     ;; nothing.
+     (wasm/defn map_seal_pending {:return :none} [blk]
+       (wasm/let [prev :- :i32 0
+               bits :- :i32 0
+               p :- :i32 0]
+         (wasm/when (wasm/zero? (_map_is_pending blk)) (wasm/return))
+         (wasm/set! p (_blk_payload blk))
+         (wasm/when (wasm/< p 0) (wasm/return))
+         (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! prev (eve_defer_seal_set 0))
+         (_sst_seal_publish blk p)
          (wasm/drop (eve_defer_seal_set prev))
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
@@ -4351,6 +4406,7 @@
          (list_seal_pending child_block)   ;; THE PENDING LIST SEAL (P5): so is a list root `next` made
          ;; THE PENDING STRUCT SEAL (c-speed U2.1 K6b): so is a pending slab struct, so tier 1 copies its content's SHA
          (sstruct_seal_pending child_block)
+         (map_seal_pending child_block)   ;; THE PENDING MAP SEAL (P): so is a map hm_build_entries left pending
          (wasm/set! asize (eve_block_alloc_size child_block))
          (wasm/set! cid_lo (wasm/i64-load child_block :memory data))
          (wasm/set! cid_hi (wasm/i64-load (wasm/+ child_block 8) :memory data))
@@ -4827,7 +4883,12 @@
              (wasm/return -1))
            (wasm/when (wasm/bit-or (wasm/i32-load (wasm/+ a (wasm/global-get ROOT_META_OFF)) :memory data)
                                    (wasm/i32-load (wasm/+ b (wasm/global-get ROOT_META_OFF)) :memory data))
-             (wasm/return -1)))
+             (wasm/return -1))
+           ;; THE PENDING MAP SEAL (P): a pending map root is sealed here, once, so equality stays the digest compare it
+           ;; was while every map was sealed at its build; after map_seal_pending the whole digest is in place (sealed
+           ;; here, or word 0 read non-zero: the published seal stores it last)
+           (map_seal_pending a)
+           (map_seal_pending b))
          (wasm/when (_sha32_zero a) (wasm/return -1))
          (wasm/when (_sha32_zero b) (wasm/return -1))
          (wasm/set! bits (wasm/bit-or (wasm/i32-load (wasm/+ a (wasm/global-get EXTCID_FLAGS_OFF)) :memory data)

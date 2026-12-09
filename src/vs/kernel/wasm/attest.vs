@@ -128,12 +128,15 @@
 
      ;; eve_seal_verify(block) — R-A2.3: 1 iff the digest recomputed now (eve.vs _seal_sha0: the image, ‖ the attested
      ;; band when ATTESTED) equals the SHA in block's header; 0 when it does not; -2 for a block _blk_payload cannot size;
-     ;; -4 when the 32-B digest block cannot be allocated. Writes nothing in block.
+     ;; -4 when the 32-B digest block cannot be allocated. Writes nothing in block — but a pending map block (eve.vs THE
+     ;; PENDING MAP SEAL) is sealed first, as any reader of its digest seals it: its digest is the one its build defers.
      (wasm/defn eve_seal_verify [block]
-       (wasm/let [p :- :i32 (_blk_payload block)
+       (wasm/let [p :- :i32 0
                d :- :i32 0
                i :- :i32 0
                r :- :i32 1]
+         (map_seal_pending block)
+         (wasm/set! p (_blk_payload block))
          (wasm/when (wasm/< p 0) (wasm/return -2))
          (wasm/set! d (rt_alloc_manual (size_to_class (wasm/global-get EXTCID_SHA_SIZE))))
          (wasm/when (wasm/< d 0) (wasm/return -4))

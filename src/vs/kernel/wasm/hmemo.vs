@@ -83,9 +83,12 @@
        (wasm/i32-load (wasm/+ (_hmemo_entry b) 4) :memory data))
 
      ;; hmemo_put(b, w) — the hash word w of root b's content memoized on this thread (nothing when b has no digest
-     ;; yet): the entry's digest and word written, then its validity word
+     ;; yet): the entry's digest and word written, then its validity word. A pending map root (eve.vs THE PENDING MAP
+     ;; SEAL) is sealed first, so a map built by hm_build_entries keys the memo as one sealed at its build did.
      (wasm/defn hmemo_put {:return :none} [b w]
-       (wasm/let [e :- :i32 (_hmemo_entry b)]
+       (wasm/let [e :- :i32 0]
+         (map_seal_pending b)
+         (wasm/set! e (_hmemo_entry b))
          (wasm/when (wasm/zero? e) (wasm/return))
          (wasm/memory-copy (wasm/+ e 8) (wasm/+ b (wasm/global-get EXTCID_SHA_OFF)) (wasm/global-get EXTCID_SHA_SIZE)
                            :memory data)
