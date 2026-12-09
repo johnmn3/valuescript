@@ -1109,6 +1109,30 @@
                                  (wasm/bit-or (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO))
                                               (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))))
            (wasm/return w))
+         ;; a slab struct: CID word 0, self-offset @+16, tag 0x1A @+256 (sstruct.vs); its REF fields (type 4) by shape — the
+         ;; shape's count @+257 (SS_REC_N), field i's record @+265 + 16i (SS_REC_FIELDS, SS_FIELD_SIZE) with its type @+8 and
+         ;; offset @+12, the field's edge word at b + 272 + offset (the slot's inner offset; sstruct.vs struct_alloc writes it
+         ;; 0 at the make). THE STRUCT SECOND (P, 2026-12-09): this arm stood below every collection's, after two 16-B CID
+         ;; compares ($tl_cid16), the root tag ($rt_root_tag) and eleven word compares, and read the shape through
+         ;; shape_count / shape_field_type / shape_field_off (one call per read). No arm it now precedes matches a struct:
+         ;; their CID words and tags (atom 0xD6…, volatile 0xD7…, cursor, splice, 'scmp' 'sidx' 'rtyp' 'LOCS' 'clo ' the
+         ;; vector form 'rawa' the builder 'LZSQ' 'CONS' 'LZST', HAMT 0xDD…, vector node 0x77…, list node 0x33…) all have a
+         ;; nonzero first word, and the root tags are 0xED 0x12 0x13, not 0x1A — so a struct takes this arm wherever it
+         ;; stands, and any other block falls through to the same arms in the same order. MEASURED before (pair
+         ;; 220fc409133a1236, /dev/shm/p-prof/Gsd.data, stored-record): tl_edges 31 of rt-struct-set-mut's samples
+         (wasm/when (wasm/bit-and (wasm/= lo 0) (wasm/= (wasm/i32-load (wasm/+ b 16) :memory data) b))
+           (wasm/when (wasm/= (rt_tag b) 26)
+             (wasm/set! sh (wasm/i32-load (wasm/+ b 260) :memory data))
+             (wasm/set! n (wasm/i32-load (wasm/+ sh 257) :memory data))
+             (wasm/block sd
+               (wasm/loop sl
+                 (wasm/br-if sd (wasm/>=u i n))
+                 (wasm/set! cc (wasm/+ sh (wasm/+ 265 (wasm/shl i 4))))
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ cc 8) :memory data) 4)
+                   (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/+ 272 (wasm/i32-load (wasm/+ cc 12) :memory data))) :memory data))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br sl)))
+             (wasm/return w)))
          ;; atoms and volatiles: the slot's hold of the current value is the commits' — released with the atom block
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get RT_ATOM_CID_LO)) (wasm/= c64 (wasm/global-get RT_VOL_CID_LO)))
            (wasm/when (wasm/= mode (wasm/global-get TALLY_DROP))
@@ -1230,19 +1254,7 @@
            (wasm/when (wasm/= vlen (wasm/global-get EXTCID_CORE))
              (wasm/return (tl_push_ref mode w (rt_slot_off (wasm/+ b (wasm/global-get LNODE_HEADER_SIZE))))))
            (wasm/return w))
-         ;; a slab struct: CID word 0, self-offset @+16, tag 0x1A @+256 (sstruct.vs); its REF fields (type 4) by shape
-         (wasm/when (wasm/bit-and (wasm/= lo 0) (wasm/= (wasm/i32-load (wasm/+ b 16) :memory data) b))
-           (wasm/when (wasm/= (rt_tag b) 26)
-             (wasm/set! sh (wasm/i32-load (wasm/+ b 260) :memory data))
-             (wasm/set! n (shape_count sh))
-             (wasm/block sd
-               (wasm/loop sl
-                 (wasm/br-if sd (wasm/>=u i n))
-                 (wasm/when (wasm/= (shape_field_type sh i) 4)
-                   (wasm/set! w (tl_push_ref mode w (wasm/i32-load (wasm/+ b (wasm/+ 272 (shape_field_off sh i))) :memory data))))
-                 (wasm/set! i (wasm/+ i 1))
-                 (wasm/br sl)))
-             (wasm/return w)))
+         ;; a slab struct took its arm above (THE STRUCT SECOND)
          ;; the module buffer: a record's slots and a chunk table's chunks are its edges; a chunk and the int-keyed reps
          ;; are leaves (their words are bytes and raw ints)
          (wasm/set! kind (tl_wbk b lo))

@@ -254,15 +254,40 @@
      ;; constructor writes the flags"): 0 a plain struct, 0x40 a typed tuple, 0x80|n a uniform tuple of n Longs — written
      ;; here, by the constructor, never after (a tuple built with flags 0 is B-1.5's defect). A negative answer is the
      ;; allocator's failure.
+     ;; THE EDGE WORDS AT THE MAKE (P, 2026-12-09): each REF field's EDGE WORD — the slot's inner-offset word @+16, which
+     ;; the tally's walk reads as the field's edge (tally.vs tl_edges: blk + 272 + the field's offset) — is written here,
+     ;; "no edge" (0: under HEADER_SIZE, refused by tl_ref_shaped and tl_is_block), before the block is answered. The walk
+     ;; can run before the builder's stores: the FIRST ref store publishes the block under its log (program_runtime.vs
+     ;; sst_put's tally_store, the K6 arm: a hold that walks the edges, BEFORE the field's own slot_store), and a builder
+     ;; that answers the block from a call before writing it (core.vs prog-h-tup-new) is kept by that call's scope close —
+     ;; a hold and a walk. Before, both walks read the reused block's stale slots — the previous occupant's field values —
+     ;; and held each as an edge the struct does not own: a count on a stranger, never given back (the store drops old 0).
+     ;; MEASURED before (pair 220fc409133a1236, the scoreboard under perf record --call-graph dwarf,
+     ;; /dev/shm/p-prof/Gsd.data, stored-record): tl_hold_one 22 of rt-struct-set-mut's samples ran under the first
+     ;; store's publish walk (tl_hold_dn's worklist pop), when no field had been written yet. Only the edge word is written,
+     ;; one per ref field; the payload is otherwise the builder's (rule 12: the builder initialises every field that is
+     ;; read, and the walk reads this one first); slot_store writes the whole slot, this word with it.
      (wasm/defn struct_alloc [shape flags]
        (wasm/let [stride :- :i32 (shape_stride shape)
-               blk :- :i32 (alloc_block (size_to_class (wasm/+ 256 stride)))]
+               blk :- :i32 (alloc_block (size_to_class (wasm/+ 256 stride)))
+               n :- :i32 0
+               i :- :i32 0
+               f :- :i32 0]
          (wasm/when (wasm/< blk 0) (wasm/return blk))
          (init_block_extcid blk)
          (write_block_type_tag blk (wasm/global-get T_SSTRUCT))
          (wasm/i32-store8 (wasm/+ blk 257) flags :memory data)
          (wasm/i32-store16 (wasm/+ blk 258) 0 :memory data)
          (wasm/i32-store (wasm/+ blk 260) shape :memory data)
+         (wasm/set! n (wasm/i32-load (wasm/+ shape (wasm/global-get SS_REC_N)) :memory data))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! f (wasm/+ shape (wasm/+ (wasm/global-get SS_REC_FIELDS) (wasm/shl i 4))))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ f 8) :memory data) (wasm/global-get SS_T_REF))
+               (wasm/i32-store (wasm/+ blk (wasm/+ 272 (wasm/i32-load (wasm/+ f 12) :memory data))) 0 :memory data))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
          blk))
      (wasm/defn struct_shape [s] (wasm/i32-load (wasm/+ s 260) :memory data))
      (wasm/defn struct_is [s] (wasm/if (wasm/= (wasm/i32-load8-u (wasm/+ s 256) :memory data) (wasm/global-get T_SSTRUCT)) 1 0))
