@@ -161,5 +161,8 @@
                 (section 7 (vec-bytes exps))
                 (section 10 (vec-bytes code))]))]
   (file/write-file out module)
-  (println (str "KERNEL-ASSEMBLE: " out " " (.-length module) " B · types " (count types) " · imports " (+ (count ksi) (count imps))
-                " · funcs " (count fsigs) " · exports " (count exps) (if k1? " · K1" " · K0"))))
+  ;; two calls of at most 8 args: a call of a cohost split defn past its fixed arms trips THE LINK's spread
+  ;; (MEASURED 2026-12-09, the dev image's link on the cohost default core: `RUN-TRIP form 6029 cohost.core/str &13`)
+  (println (str (str "KERNEL-ASSEMBLE: " out " " (.-length module) " B · types " (count types))
+                (str " · imports " (+ (count ksi) (count imps)) " · funcs " (count fsigs) " · exports " (count exps)
+                     (if k1? " · K1" " · K0")))))
