@@ -1,2 +1,0 @@
-clojure.lang.LispReader$StringReader/read-string-body
-vs.macros/defn-core
