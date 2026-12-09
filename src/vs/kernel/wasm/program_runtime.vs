@@ -30499,7 +30499,8 @@
      (wasm/defn- kw_probe [m k]
        (wasm/let [n 0 b 0 i 0 hit 0]
          (wasm/set! n (wasm/i32-load k :offset 16))
-         (wasm/set! b (key_scratch))
+         (wasm/set! b (kernel/thw_memo 4))                 ;; $key_scratch's own first read, in place: made once a thread
+         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
          (wasm/when (wasm/= (wasm/i32-load b :offset 2040) n)
            (wasm/set! hit 1)
            (wasm/block d
@@ -30511,11 +30512,25 @@
                      (wasm/set! hit 0)
                      (wasm/set! i n))
                    (wasm/set! i (wasm/+ i 8)))
-                 (wasm/do
-                   (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
-                     (wasm/set! hit 0)
+                 ;; THE MASKED TAIL (P, 2026-12-09): the last n - i bytes (1 to 7) as one 8-byte word each side, the bytes
+                 ;; past n masked off — the same bytes compared, none past n counted. The scratch side lies in its 2,048 B
+                 ;; block (n <= 2,000: every caller's gate); the keyword's word is read only where it lies inside memory,
+                 ;; else the byte step as before. MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gmm.data, a
+                 ;; multimethod on `(fn [x] (:kind x))`): this function's own time 189 of 5,916 samples, its byte loop
+                 ;; over "kind" most of it
+                 (wasm/if (wasm/<=u (wasm/+ (wasm/+ k 32) i) (wasm/shl (wasm/memory-size) 16))
+                   (wasm/do
+                     (wasm/when (wasm/not= (wasm/bit-and (wasm/bit-xor (wasm/i64-load (wasm/+ (wasm/+ b 33) i))
+                                                                       (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
+                                                         (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 64 (wasm/shl (wasm/- n i) 3)))))
+                                           0N)
+                       (wasm/set! hit 0))
                      (wasm/set! i n))
-                   (wasm/set! i (wasm/+ i 1))))
+                   (wasm/do
+                     (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
+                       (wasm/set! hit 0)
+                       (wasm/set! i n))
+                     (wasm/set! i (wasm/+ i 1)))))
                (wasm/br l))))
          (wasm/when (wasm/zero? hit)
            (wasm/i32-store b -1 :offset 2040)                                 ;; the memo is void while the key is rewritten
@@ -31814,17 +31829,22 @@
      ;; value's region could land (one thread: none). The previous mechanism closed it by holding under the pin; it also
      ;; held every answer of a scan, which the ruling rejects.
      ;; the row's pin: an epoch (retire_begin_read) when the slab has a CID-to-region table, else -1; then the policy's tick
+     ;; THE ROW'S GUARD WITHOUT ITS CALLS (P, 2026-12-09): $pm_tick's first act is $policy_now, whose first act is the
+     ;; load of PR_TIER_POLICY_OFF (164) — 0 when no working-set policy is installed, and then both answer at once. That
+     ;; word is read here first, so a slab with no policy pays neither call; with one, $pm_tick runs as before. $pm_leave
+     ;; makes $pm_unpin's one test in place. Every guarded row ($pg_hm_get_kw, $pg_hm_get_num, … — 64 entries, 54 leaves)
+     ;; took the three calls on every read; the native engine inlines no call (hamt.vs THE GET'S DESCENT).
      (wasm/defn- pm_enter []
        (wasm/let [g -1]
          (wasm/when (wasm/atomic-load :i32 148) (wasm/set! g (kernel/retire_begin_read)))   ;; PAGE_TABLE_ROOT_OFF
-         (pm_tick g)
+         (wasm/when (wasm/atomic-load :i32 164) (pm_tick g))                                 ;; PR_TIER_POLICY_OFF
          g))
      ;; the row's pin released (g < 0: none was taken)
      (wasm/defn- pm_unpin {:return :none} [g]
        (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g))))
      ;; the row's pin released; the answer r holds nothing (the form's binding sites hold it: r.h)
      (wasm/defn- pm_leave [g r]
-       (pm_unpin g)
+       (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
        r)
      ;; pm_serve for a guard holding pin g: answers the serve's token in the low word and the pin the guard holds after it
      ;; in the high word; a throw (a miss no tier serves, or not a fault at all) releases the pin on its way out.
@@ -95386,7 +95406,8 @@
      ;; scratch's probe of the same root.
      (wasm/defn- num_probe [m :- :i32 d :- :f64]
        (wasm/let [b 0]
-         (wasm/set! b (key_scratch))
+         (wasm/set! b (kernel/thw_memo 4))                                    ;; $key_scratch's first read, in place ($kw_probe)
+         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
          (wasm/i32-store b -1 :offset 2040)                                   ;; the keyword memo is void: these bytes are a number's
          (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
          (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
@@ -95436,8 +95457,13 @@
      ;; 237) and goes to the record's read at once — $rt_rec_kw_get makes every one of $recp's tests itself — instead of
      ;; through $mapp's two calls. A nil field, or a struct that is no record, answers nil there and the door goes on as
      ;; before. MEASURED before: the record-field row of THE FUSED FIELD READ's note (rt_rec_kw_get).
+     ;; THE RECEIVER IN ONE TEST (P, 2026-12-09): the keyword arm's three predicates — $mapp, $typed_kind below 2 and
+     ;; $k7_tag_flags' sorted bit, eight calls on every keyword get ($mapp -> $k7_kncrootp, $k7_tag; $typed_kind ->
+     ;; $meta_off, $k7_tag, $rtypp; $k7_tag_flags) — are $mm_rcv's one pass (THE MULTIMETHOD'S ONE PASS, at the module's
+     ;; end): 0 for no MAP root or a typed kind of 2 or more (the door goes on, as when $mapp or $typed_kind refused), 1
+     ;; for an unsorted map (the key scratch's probe), 2 for a sorted one ($pm_hm_get3) — the same three answers.
      (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door"} [c k nf]
-       (wasm/let [rv 0 d :- :f64 0]
+       (wasm/let [rv 0 d :- :f64 0 r 0]
          (wasm/when (pkwp k)
            (wasm/when (wasm/>=u c 65536)
              (wasm/when (wasm/<u c (wasm/shl (wasm/memory-size) 16))
@@ -95445,23 +95471,28 @@
                  (wasm/when (wasm/= (wasm/i32-load8-u c :offset 256) 26)
                    (wasm/set! rv (rt_rec_kw_get c k))
                    (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))))))
-           (wasm/when (mapp c)
-             (wasm/when (wasm/< (typed_kind c) 2)
-               (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 2))
-                 (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
-                   (wasm/return (pg_hm_get_kw c k nf))))
-               (wasm/return (pm_hm_get3 c k nf)))))
+           (wasm/set! r (mm_rcv c))
+           (wasm/when r
+             (wasm/when (wasm/= r 1)
+               (wasm/when (wasm/<=u (wasm/i32-load k :offset 16) 2000)
+                 (wasm/return (pg_hm_get_kw c k nf))))
+             (wasm/return (pm_hm_get3 c k nf))))
+         ;; the integer arm first: an integer key ($ksw_iv: a raw scalar, or a block of the INT32 magic) is no keyword, so
+         ;; $rt_rec_kw_get's own keyword test answers it 0 — nil — and the door went on to this arm; the record's read is
+         ;; skipped for it. The receiver's tests are $mm_rcv's one pass, as the keyword arm's (above): a MAP root of typed
+         ;; kind below 2, then $k7_tag_flags' set bit (a set admits no door) and the sorted bit ($mm_rcv's 2)
+         (wasm/when (ksw_iv k)
+           (wasm/set! r (mm_rcv c))
+           (wasm/when r
+             (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
+               (wasm/when (wasm/= r 1)
+                 (wasm/set! d (wasm/f64-convert-i32-u k))
+                 (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
+                 (wasm/return (pg_hm_get_num c d nf)))
+               (wasm/return (pm_hm_get3 c k nf))))
+           (wasm/return c))
          (wasm/set! rv (rt_rec_kw_get c k))
          (wasm/when (wasm/zero? (nilp rv)) (wasm/return rv))
-         (wasm/when (ksw_iv k)
-           (wasm/when (mapp c)
-             (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 1))
-               (wasm/when (wasm/< (typed_kind c) 2)
-                 (wasm/when (wasm/zero? (wasm/bit-and (k7_tag_flags c) 2))
-                   (wasm/set! d (wasm/f64-convert-i32-u k))
-                   (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
-                   (wasm/return (pg_hm_get_num c d nf)))
-                 (wasm/return (pm_hm_get3 c k nf))))))
          c))
      ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
      ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c

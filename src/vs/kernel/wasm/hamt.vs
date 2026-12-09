@@ -489,8 +489,29 @@
                  (wasm/br step)))
              (wasm/set! stored_key_len (wasm/i32-load kv_off :memory data))
              (wasm/set! stored_key_off (wasm/+ kv_off 4))
+             ;; THE SHORT KEY IN TWO WORDS (P, 2026-12-09): a key of 1 to 16 bytes — a keyword of up to 15 characters with
+             ;; its tag, a number's tag and double (9 bytes: the key scratch's integer key) — compared as one or two 8-byte
+             ;; words each side, the bytes past key_len masked off: the same bytes $bytes_equal compares, none past key_len
+             ;; counted. The words are read only where both keys' 16 bytes lie inside memory (the stored key is followed by
+             ;; its value's length and its 64 B slot, so its words are always in its entry); otherwise, and for a longer
+             ;; key, $bytes_equal as before. MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gmm.data):
+             ;; $bytes_equal 90 of 5,916 samples for the 5-byte key of `(:kind x)`, a call and a byte loop on every hit
              (wasm/when (wasm/= stored_key_len key_len)
-               (wasm/when (bytes_equal key_off stored_key_off key_len)
+               (wasm/when (wasm/if (wasm/bit-and (wasm/bit-and (wasm/>=u key_len 1) (wasm/<=u key_len 16))
+                                                 (wasm/bit-and (wasm/<=u (wasm/+ key_off 16) (wasm/shl (wasm/memory-size) 16))
+                                                               (wasm/<=u (wasm/+ stored_key_off 16) (wasm/shl (wasm/memory-size) 16))))
+                            (wasm/if (wasm/<=u key_len 8)
+                              (wasm/= (wasm/bit-and (wasm/bit-xor (wasm/i64-load key_off :memory data)
+                                                                  (wasm/i64-load stored_key_off :memory data))
+                                                    (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 64 (wasm/shl key_len 3)))))
+                                      0N)
+                              (wasm/bit-and
+                                (wasm/= (wasm/i64-load key_off :memory data) (wasm/i64-load stored_key_off :memory data))
+                                (wasm/= (wasm/bit-and (wasm/bit-xor (wasm/i64-load (wasm/+ key_off 8) :memory data)
+                                                                    (wasm/i64-load (wasm/+ stored_key_off 8) :memory data))
+                                                      (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 128 (wasm/shl key_len 3)))))
+                                        0N)))
+                            (bytes_equal key_off stored_key_off key_len))
                  (wasm/set! stored_val_off (wasm/+ stored_key_off stored_key_len))
                  (wasm/set! stored_val_len
                          (wasm/i32-load stored_val_off :memory data))
