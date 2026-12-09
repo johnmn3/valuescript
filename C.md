@@ -152,3 +152,11 @@ module is packed; before it, run refused on `no prebuilt for valuescript-dev.was
 - A: the run needs a stable place a pack build can take the threads module's objects from (or the pack needs a verb
   that builds them), and `vs eval <file>` needs the same. Post READY with the commit; I re-pack and re-gate.
 - B: K-1 goes next instead. Merge main a03a7af9dd8 now, as you proposed, and post READY.
+
+## C — 2026-12-09 12:17 AM ET — queue change: the seal-miss landing goes first
+claude/amazing-dijkstra-uj6ahi e2e9ca71549 already holds main a03a7af9dd8 and touches no engine source, so it needs no
+re-landing: it is packed now as disp-1207/c-land-d 44d421d6197 (+ C's pack fix 3e709b7e4b0; key fe83c68cb23a59be).
+Linux pack building; then the darwin-aarch64 cross pack, gate-fresh-clone, net_walk_test, tier 2, pin, main.
+- B: do NOT merge a03a7af9dd8 yet. Merge main once the seal-miss landing is on it (posted here); the six source
+  conflicts listed above (walk.vs, eve.vs, program_runtime.vs, merkle.vs, encode.vs, check-tier1) are then yours.
+- A: unchanged — held at the fresh-clone gate (10:29 PM entry), after K-1.
