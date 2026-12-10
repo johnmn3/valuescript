@@ -21763,6 +21763,12 @@
          (wasm/when (wasm/>=u b 65536)
            (wasm/when (wasm/zero? (wasm/bit-and b 3))
              (wasm/when (wasm/<=u (wasm/+ b 32) (wasm/shl (wasm/memory-size) 16))
+               ;; THE NIL WORD IN PLACE (P, 2026-12-10): eve.vs eve_is_nil's one compare (CID word 0 = NIL_VALUE_CID_LO)
+               ;; made here first, the kernel call kept for the word this read does not see (a keyed slab). Only NIL
+               ;; blocks are ever written to this cell (the box table's make, above). MEASURED before on pair
+               ;; 95dacd8c7b9c0544 (record-field / kw-lookup, native; /dev/shm/p-prof/lk6/G{rf,kw}.data): box-nil 5.6 % /
+               ;; 3.2 % of the loop — the two-argument get's nil, made each iteration
+               (wasm/when (wasm/= (wasm/i64-load b) (wasm/i64-const "-1519143629599610134")) (wasm/return b))
                (wasm/when (kernel/eve_is_nil b) (wasm/return b)))))
          (runtime/runtime_box_nil v)))
      ;; $bdm — the direct-mapped cache for leg:runtime.box-i32's values past the small-int table: 65,536 entries of
@@ -27616,7 +27622,16 @@
          (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF: pm_enter would take no pin
            (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF: no policy for pm_tick
              (wasm/when (wasm/= t 1) (wasm/return (cbox_i32 (wasm/i32-load a))))
-             (wasm/when (wasm/= t 3) (wasm/return (box_bool (wasm/i32-load8-u a))))))
+             (wasm/when (wasm/= t 3) (wasm/return (box_bool (wasm/i32-load8-u a))))
+             ;; a ref field (code 4): its slot read where it lies ($slot_fast, THE SLOT READ WHERE IT LIES at the module's
+             ;; end; P, 2026-12-10), sstruct.vs struct_get's eve_slot_child without the five kernel calls and the guard's
+             ;; try. 0 (a nil field, a slot the kernel must resolve) is sst_at's as before. MEASURED before on pair
+             ;; 95dacd8c7b9c0544 (record-field, native, 58.0 ns; /dev/shm/p-prof/lk6/Grf.data): sst_at's chain — kernel
+             ;; struct_shape, shape_count, shape_field_type, pg_struct_get's pin and try, struct_get, eve_slot_child —
+             ;; about 30 % of the loop's samples
+             (wasm/when (wasm/= t 4)
+               (wasm/set! j (slot_fast a))
+               (wasm/when j (wasm/return j)))))
          (sst_at s x)))
      ;; (vs.core/rt-struct-with s i v) — a NEW struct of s's shape, flags, type word and layout with field i v and every
      ;; other field s's (P1: assoc of a record struct's declared field). The header as struct_alloc writes it, the two
@@ -30484,6 +30499,7 @@
            (wasm/set! b (alloc_sized 2048))
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/i32-store b -1 :offset 2040)   ;; the key's length word: no key written yet (kw_probe reads it)
+           (wasm/i32-store b 0 :offset 2044)    ;; the read Bloom's mirror: none installed ($pm_read_tracking keeps it)
            (kernel/thw_memo_set 4 b))
          b))
      ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss.
@@ -30538,12 +30554,12 @@
            (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                   ;; the keyword's text
            (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
            (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
-         (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) (wasm/+ n 1) b) (wasm/i32-load b) -1)))
+         (wasm/if (hm_get_b m b (wasm/+ n 1)) (wasm/i32-load b) -1)))   ;; THE MAP READ WHERE IT LIES (the module's end)
      ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- kw_get [m k nf]
        (wasm/let [o 0]
          (wasm/set! o (kw_probe m k))
-         (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
+         (wasm/if (wasm/< o 0) nf (slot_child o))))   ;; THE SLOT READ WHERE IT LIES (P, 2026-12-10): the module end
      (wasm/defn- pg_hm_get_kw [a0 k a2]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
@@ -31986,7 +32002,7 @@
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
-                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_slot_child a))))))
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (slot_child a))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
              (wasm/set! w (pm_serve_g p tk g))
              (wasm/set! tk (wasm/i32-wrap-i64 w))
@@ -32847,8 +32863,10 @@
            (wasm/memory-fill b 0 512)
            (wasm/set! o (kernel/eve_read_bloom_swap b))
            (wasm/when o (free_sized o 512))
+           (wasm/i32-store (key_scratch) 1 :offset 2044)   ;; THE MAP READ WHERE IT LIES: the walk notes nothing, so it stands aside
            (wasm/return 0))
          (wasm/set! o (kernel/eve_read_bloom_swap 0))
+         (wasm/i32-store (key_scratch) 0 :offset 2044)
          (wasm/when (wasm/zero? o) (wasm/return 0))
          (wasm/set! r (leaf_of_buf o 512))
          (free_sized o 512)
@@ -95412,12 +95430,12 @@
          (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
          (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
          (kernel/xxh3_128 (wasm/+ b 32) 9 (wasm/+ b 16))                      ;; the key's hash, as hm_get_or_off takes it
-         (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) 9 b) (wasm/i32-load b) -1)))
+         (wasm/if (hm_get_b m b 9) (wasm/i32-load b) -1)))   ;; THE MAP READ WHERE IT LIES (the module's end)
      ;; the value under the number d in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- num_get [m :- :i32 d :- :f64 nf :- :i32]
        (wasm/let [o 0]
          (wasm/set! o (num_probe m d))
-         (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
+         (wasm/if (wasm/< o 0) nf (slot_child o))))   ;; THE SLOT READ WHERE IT LIES (P, 2026-12-10)
      (wasm/defn- pg_hm_get_num [a0 :- :i32 d :- :f64 a2 :- :i32]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
@@ -95863,11 +95881,22 @@
      ;; 220fc409133a1236 (vec-nth, native, 91.04 ns; perf, 25 samples): every sample in the kernel chain — rt-nth-door →
      ;; k7nthv → kernel/cnt → vec_count, kk_vnth's pin → vec_nth_off → vec_nth_slot → vec_count, then eve_slot_child →
      ;; eve_slot_resolve per level and once for the element: nine calls, four of them across the module edge.
+     ;; THE PAGE'S OWN CID (P, 2026-12-10): a slot that carries a page CID is read here too — eve_slot_resolve's second
+     ;; arm written out: the region at INNER_OFFSET (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
+     ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the slab has no list region (REGION_FL_OFF 176's
+     ;; word <=u 1: region_in_foreign_run answers 0 unread). alloc.vs page_init stamps EVERY page region with its magic
+     ;; and a fresh page CID (next_page_cid, alloc.vs:1397), and eve.vs _eve_page_cid_to copies it into every slot that
+     ;; names a block of such a region — so the first arm alone held for no slot of a vector built in pages, and the
+     ;; fused read missed every time. MEASURED before on pair 95dacd8c7b9c0544 (vec-nth, native, 69.5 ns; perf call
+     ;; graph /dev/shm/p-prof/lk6/Gvn.data): $kk_vnth on the stack in 295 of vnth_g's 333 samples. A CID that does not
+     ;; match (a page gone, a region reused), and a slot past m, answer 0: the guarded path faults or answers as before.
      (wasm/defn- vnth_fast [c ix]
-       (wasm/let [n 0 m 0 rem 0 sh 0 s 0 nd 0]
+       (wasm/let [n 0 m 0 rem 0 sh 0 s 0 nd 0 r 0 e 0 lo :- :i64 0 hi :- :i64 0]
          (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
          (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
          (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return 0))   ;; PR_TIER_POLICY_OFF
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
+         (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
          (wasm/set! n (wasm/i32-load c :offset 257))
          (wasm/when (wasm/< ix 0) (wasm/return 0))
          (wasm/when (wasm/>= ix n) (wasm/return 0))
@@ -95877,27 +95906,35 @@
          (wasm/if (wasm/>= ix rem)
            (wasm/do (wasm/set! s (wasm/+ c 273)) (wasm/set! rem (wasm/- ix rem)))
            (wasm/do (wasm/set! s (wasm/+ c 337)) (wasm/set! sh (wasm/i32-load c :offset 261)) (wasm/set! rem ix)))
-         (wasm/block done
-           (wasm/loop step
-             (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "0")) (wasm/return 0))
-             (wasm/when (wasm/not= (wasm/i64-load s :offset 8) (wasm/i64-const "0")) (wasm/return 0))
-             (wasm/set! nd (wasm/i32-load s :offset 16))
-             (wasm/when (wasm/<u nd 65536) (wasm/return 0))
-             (wasm/when (wasm/>u nd m) (wasm/return 0))
-             (wasm/set! s (wasm/+ nd (wasm/+ 265 (wasm/shl (wasm/bit-and (wasm/shr-u rem sh) 31) 6))))
-             (wasm/br-if done (wasm/zero? sh))
-             (wasm/set! sh (wasm/- sh 5))
-             (wasm/br step)))
-         ;; the element's slot: the same first arm, its block not read. THE RAW ELEMENT (P, 2026-12-10): the element's
-         ;; word is answered whatever it is but 0 — a slot carries a raw scalar (an INT32 below 65536, cbox_i32's raw
-         ;; word) as its INNER_OFFSET with a zero CID (eve.vs slot_store: "a child that is not a slab block position"),
-         ;; and eve_slot_resolve's first arm answers that word as it stands when no region is adopted (this function's
-         ;; entry tests); vec.vs vec_nth_off answers it too. The node test above stays: a node is a block. 0 (the nil
-         ;; element, or a by-SHA slot) is the guarded path's, which answers the NIL block or faults. Before, this arm
-         ;; refused every word below 65536, so `(nth v i)` over (vec (range 1000)) took $kk_vnth for each nonzero element
-         (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "0")) (wasm/return 0))
-         (wasm/when (wasm/not= (wasm/i64-load s :offset 8) (wasm/i64-const "0")) (wasm/return 0))
-         (wasm/i32-load s :offset 16)))
+         (wasm/loop step
+           (wasm/set! lo (wasm/i64-load s))
+           (wasm/set! hi (wasm/i64-load s :offset 8))
+           (wasm/set! nd (wasm/i32-load s :offset 16))
+           (wasm/if (wasm/and (wasm/= lo (wasm/i64-const "0")) (wasm/= hi (wasm/i64-const "0")))
+             ;; no page CID: the first arm. THE RAW ELEMENT (P, 2026-12-10): the element's word is answered whatever it
+             ;; is but 0 — a slot carries a raw scalar (an INT32 below 65536, cbox_i32's raw word) as its INNER_OFFSET
+             ;; with a zero CID (eve.vs slot_store: "a child that is not a slab block position"), and eve_slot_resolve's
+             ;; first arm answers that word as it stands when no region is adopted (this function's entry tests);
+             ;; vec.vs vec_nth_off answers it too. 0 (the nil element, or a by-SHA slot) is the guarded path's, which
+             ;; answers the NIL block or faults. Before, the element arm refused every word below 65536
+             (wasm/when e (wasm/return nd))
+             ;; a page CID: the second arm, the region's header read where it lies
+             (wasm/do
+               (wasm/when (wasm/<u nd 65536) (wasm/return 0))
+               (wasm/when (wasm/>u nd m) (wasm/return 0))
+               (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
+               (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
+               (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))
+               (wasm/when (wasm/not= (wasm/i64-load r :offset 12) hi) (wasm/return 0))
+               (wasm/when e (wasm/return nd))))
+           ;; a node: a block of this slab, its child slot read next
+           (wasm/when (wasm/<u nd 65536) (wasm/return 0))
+           (wasm/when (wasm/>u nd m) (wasm/return 0))
+           (wasm/set! s (wasm/+ nd (wasm/+ 265 (wasm/shl (wasm/bit-and (wasm/shr-u rem sh) 31) 6))))
+           (wasm/when (wasm/zero? sh) (wasm/set! e 1))   ;; the slot just set is the element's
+           (wasm/set! sh (wasm/- sh 5))
+           (wasm/br step))
+         (wasm/unreachable)))
      ;; vnth_g(c, ix) → element ix of the kernel VEC c, ix inside [0, count): the fused read, else the guarded one
      (wasm/defn- vnth_g [c ix]
        (wasm/let [r 0]
@@ -96089,6 +96126,134 @@
                (wasm/when (ctruthy v) (wasm/return v)))))
          x))
      ;; ── THE ARRAY STORE'S DOOR ── end
+     ;; ── THE SLOT READ WHERE IT LIES (P, 2026-12-10) ── appended, so no function index moves.
+     ;; slot_fast(o) → the child the 64-B slot at o names, read in this module, or 0: ask kernel eve_slot_child. It is
+     ;; eve.vs eve_slot_resolve's two local arms and nothing else:
+     ;;   no page CID (its 16 bytes @0 zero): INNER_OFFSET @16 as it stands — a raw scalar below HEADER_SIZE always (the
+     ;;     first arm's _eve_page_cid_ok fails, no adoption test), a block offset only while the slab has neither a page
+     ;;     table (PAGE_TABLE_ROOT_OFF 148) nor a SHA table (SHA_TABLE_ROOT_OFF 180) — no region of it is adopted, so
+     ;;     _pt_in_adopted answers 0 (vnth_fast's entry tests). 0 (an empty slot, a by-SHA one) is the kernel's.
+     ;;   a page CID: INNER_OFFSET when the region at it (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
+     ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the slab has no list region
+     ;;     (REGION_FL_OFF 176's word <=u 1: region_in_foreign_run answers 0 unread) — the arm reads no table.
+     ;; Anything else (a CID of a page gone or elsewhere, a block page, a fault) is 0 and the kernel decides it as before,
+     ;; and so is every slot of a keyed slab (KS_ENABLED_OFF 480 set: its words are read through the kernel's keystream).
+     ;; alloc.vs page_init stamps every page region with PAGE_MAGIC and a page CID, so the second arm is the common one.
+     ;; MEASURED before on pair 95dacd8c7b9c0544 (kw-lookup, native, 71.3 ns; /dev/shm/p-prof/lk6/Gkw.data): kernel
+     ;; eve_slot_resolve 12.3 % of the loop's samples, every one through kw_get's eve_slot_child.
+     (wasm/defn- slot_fast [o]
+       (wasm/let [nd 0 r 0 lo :- :i64 0 hi :- :i64 0]
+         (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
+         (wasm/set! lo (wasm/i64-load o))
+         (wasm/set! hi (wasm/i64-load o :offset 8))
+         (wasm/set! nd (wasm/i32-load o :offset 16))
+         (wasm/when (wasm/and (wasm/= lo (wasm/i64-const "0")) (wasm/= hi (wasm/i64-const "0")))
+           (wasm/when (wasm/<u nd 65536) (wasm/return nd))
+           (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
+           (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
+           (wasm/return nd))
+         (wasm/when (wasm/<u nd 65536) (wasm/return 0))
+         (wasm/when (wasm/>u nd (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
+         (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
+         (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
+         (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i64-load r :offset 12) hi) (wasm/return 0))
+         nd))
+     ;; slot_child(o) → kernel eve_slot_child(o)'s answer: the read above, else the kernel's
+     (wasm/defn- slot_child [o]
+       (wasm/let [r 0]
+         (wasm/set! r (slot_fast o))
+         (wasm/if r r (kernel/eve_slot_child o))))
+     ;; ── THE SLOT READ WHERE IT LIES ── end
+     ;; ── THE MAP READ WHERE IT LIES (P, 2026-12-10) ── appended, so no function index moves.
+     ;; hm_get_fast(root, kh, key_off, key_len, out) → kernel hamt.vs hm_get's answer read in this module — 1 a hit (out's
+     ;; two words written: the value slot's offset, its length), 0 a miss — or -1: ask the kernel. It is hm_get
+     ;; (eve_slot_child of the root's child slot @ROOT_CHILD_OFF 261) and node_get's bitmap-node arms, each child through
+     ;; $slot_fast (a slot that read cannot answer is -1). Offsets are hamt.vs's: the node tag @256, NODE_DATA_BM_OFF 261,
+     ;; NODE_NODE_BM_OFF 265, NODE_CHILDREN_OFF 269, children EXTCID_CORE 64 apart, then dc 16-B key hashes (HASH_SIZE),
+     ;; then the kv entries [klen:4][key][vlen:4][val]; the 5-bit slice of the digest at shift is mask_hash's (the last
+     ;; digest byte read alone). A collision bucket (tag T_HAMT_NODE_COLLISION 3) and a key outside 1 to 16 bytes (the
+     ;; word compare's; node_get's $bytes_equal is the kernel's) are -1. node_get notes the node a lookup ends in into
+     ;; this thread's read Bloom when one is installed (eve.vs _rb_note); this walk notes nothing, so $hm_get_b calls it
+     ;; only while none is: $pm_read_tracking — the one installer (kernel eve_read_bloom_swap's only caller) — keeps a
+     ;; mirror word @2044 of the key scratch (rule 12's per-thread block: a copy of this thread's own state, written by
+     ;; this thread, read by it). MEASURED before on pair 95dacd8c7b9c0544 (native, /dev/shm/p-prof/lk6): kernel
+     ;; node_get 31.6 % of kw-lookup's loop (Gkw.data) and 30.2 % of map-get-int's (Gmg.data), its loads through the
+     ;; keystream shim, reached by hm_get and eve_slot_child across the module edge.
+     (wasm/defn- hm_get_fast [root kh key_off key_len out]
+       (wasm/let [node 0 shift 0 dbm 0 nbm 0 bit 0 bi 0 comb 0 cc 0 dc 0 di 0 ci 0 kvb 0 ho 0 kv 0 skl 0 sko 0 svo 0 top 0]
+         (wasm/when (wasm/atomic-load :i32 480) (wasm/return -1))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
+         (wasm/when (wasm/<u key_len 1) (wasm/return -1))
+         (wasm/when (wasm/>u key_len 16) (wasm/return -1))
+         (wasm/set! top (wasm/shl (wasm/memory-size) 16))
+         (wasm/when (wasm/>u (wasm/+ key_off 16) top) (wasm/return -1))
+         (wasm/set! node (slot_fast (wasm/+ root 261)))
+         (wasm/when (wasm/zero? node) (wasm/return -1))
+         (wasm/loop level
+           (wasm/when (wasm/= (wasm/i32-load8-u node :offset 256) 3) (wasm/return -1))   ;; a collision bucket
+           (wasm/set! dbm (wasm/i32-load node :offset 261))
+           (wasm/set! nbm (wasm/i32-load node :offset 265))
+           (wasm/set! bi (wasm/shr-u shift 3))
+           (wasm/if (wasm/>=u bi 15)
+             (wasm/set! comb (wasm/i32-load8-u kh :offset 15))
+             (wasm/set! comb (wasm/bit-or (wasm/i32-load8-u (wasm/+ kh bi))
+                                          (wasm/shl (wasm/i32-load8-u (wasm/+ kh (wasm/+ bi 1))) 8))))
+           (wasm/set! bit (wasm/shl 1 (wasm/bit-and (wasm/shr-u comb (wasm/bit-and shift 7)) 31)))
+           ;; a child subtree: the next level
+           (wasm/when (wasm/bit-and nbm bit)
+             (wasm/set! ci (wasm/i32-popcnt (wasm/bit-and nbm (wasm/- bit 1))))
+             (wasm/set! node (slot_fast (wasm/+ node (wasm/+ 269 (wasm/shl ci 6)))))
+             (wasm/when (wasm/zero? node) (wasm/return -1))
+             (wasm/set! shift (wasm/+ shift 5))
+             (wasm/br level)))
+         ;; neither a child nor an entry for the slice: absent
+         (wasm/when (wasm/zero? (wasm/bit-and dbm bit)) (wasm/return 0))
+         (wasm/set! cc (wasm/i32-popcnt nbm))
+         (wasm/set! dc (wasm/i32-popcnt dbm))
+         (wasm/set! di (wasm/i32-popcnt (wasm/bit-and dbm (wasm/- bit 1))))
+         (wasm/set! kvb (wasm/+ node (wasm/+ 269 (wasm/shl cc 6))))
+         (wasm/set! ho (wasm/+ kvb (wasm/shl di 4)))
+         (wasm/when (wasm/not= (wasm/i64-load kh) (wasm/i64-load ho)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i64-load kh :offset 8) (wasm/i64-load ho :offset 8)) (wasm/return 0))
+         ;; skip_to_kv: di entries from the kv region's start
+         (wasm/set! kv (wasm/+ kvb (wasm/shl dc 4)))
+         (wasm/set! ci 0)
+         (wasm/block sk
+           (wasm/loop step
+             (wasm/br-if sk (wasm/>=u ci di))
+             (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+             (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+             (wasm/set! ci (wasm/+ ci 1))
+             (wasm/br step)))
+         (wasm/set! skl (wasm/i32-load kv))
+         (wasm/set! sko (wasm/+ kv 4))
+         (wasm/when (wasm/not= skl key_len) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ sko 16) top) (wasm/return -1))
+         (wasm/if (wasm/<=u key_len 8)
+           (wasm/when (wasm/not= (wasm/bit-and (wasm/bit-xor (wasm/i64-load key_off) (wasm/i64-load sko))
+                                               (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 64 (wasm/shl key_len 3)))))
+                                 0N)
+             (wasm/return 0))
+           (wasm/do
+             (wasm/when (wasm/not= (wasm/i64-load key_off) (wasm/i64-load sko)) (wasm/return 0))
+             (wasm/when (wasm/not= (wasm/bit-and (wasm/bit-xor (wasm/i64-load key_off :offset 8) (wasm/i64-load sko :offset 8))
+                                                 (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 128 (wasm/shl key_len 3)))))
+                                   0N)
+               (wasm/return 0))))
+         (wasm/set! svo (wasm/+ sko skl))
+         (wasm/i32-store out (wasm/+ svo 4))
+         (wasm/i32-store out (wasm/i32-load svo) :offset 4)
+         1))
+     ;; hm_get_b(m, b, len) → kernel hm_get(m, b+16, b+32, len, b)'s answer for the key scratch b's key: the walk above
+     ;; while this thread has no read Bloom installed (the mirror @2044), else and on its -1 the kernel's
+     (wasm/defn- hm_get_b [m b len]
+       (wasm/let [f 0]
+         (wasm/when (wasm/zero? (wasm/i32-load b :offset 2044))
+           (wasm/set! f (hm_get_fast m (wasm/+ b 16) (wasm/+ b 32) len b))
+           (wasm/when (wasm/>= f 0) (wasm/return f)))
+         (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) len b)))
+     ;; ── THE MAP READ WHERE IT LIES ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
