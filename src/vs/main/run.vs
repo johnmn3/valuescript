@@ -566,8 +566,12 @@
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
       (with-scratch ctx "vs-run"
         (fn [t]
+          ;; VS_COMPILE_VALIDATE=0: the run loads the threads module, whose own native build (mesh-exec) refuses what the
+          ;; engine cannot load; validating the plain <stem>.wasm as well was a second native build of the same code
+          ;; (528 C files). MEASURED 2026-12-10 (fresh clone, the pack of cec0f2b7a38): file-run, run, eval-file and
+          ;; the -e tier-up each failed on that build alone ("does not validate ... exited 69"; the tier-up "refused").
           (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base)
-                         (assoc-in [:env "VS_COMPILE_CACHE"] "0"))
+                         (assoc-in [:env "VS_COMPILE_CACHE"] "0") (assoc-in [:env "VS_COMPILE_VALIDATE"] "0"))
                 c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
                 tw (str t "/" stem ".threads.wasm")
                 tn (str t "/" stem ".threads.names")]

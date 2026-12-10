@@ -544,6 +544,13 @@ if [ -f "$hello" ]; then
   rec=$?
   "$tree/bin/vs" count "$hello" >/dev/null
   VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" eval "$hello" >/dev/null
+  # and as a fresh install runs it: no session image (VS_RUN_SESSION=0: mesh-run, not THE INCREMENTAL RUN) and, until
+  # its `vs upgrade`, no release deltas (VS_RELEASE_DELTAS=0). MEASURED 2026-12-10: the pack of cec0f2b7a38 was built
+  # on a tree with both, and a fresh clone's run matched none of its objects.
+  for rd in 1 0; do
+    VS_RELEASE_DELTAS=$rd VS_RUN_SESSION=0 VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" "$hello" >/dev/null || gap "fixture run (deltas $rd) failed"
+    VS_RELEASE_DELTAS=$rd VS_RUN_KEEP="$packc/run-keep" "$tree/bin/vs" eval "$hello" >/dev/null || gap "fixture eval (deltas $rd) failed"
+  done
   set -e
   if [ "$cec" -eq 0 ] && [ -f "$packc/gate-out/hello.wasm" ]; then
     install_obj "$packc/gate-out/hello.wasm" gate-hello
@@ -683,9 +690,11 @@ for form in '(+ 1 2)' \
             '(do (defn- fib [n] (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (println (fib 27)))' \
             '(do (defn- f [m] (reduce-kv (fn [a k v] (assoc a (keyword (str k)) (* v v))) {} m)) (println (count (f (zipmap (range 1000) (range 1000))))))' \
             '(println (apply str (interpose "," (map (fn [x] (str "x" x)) (filter odd? (range 50))))))'; do
-  echo "build-and-pack: -e tier-up objects for $form"
-  VS_RUN_KEEP="$packc/run-keep" VS_E_SNAP=0 VS_E_ANY=0 VS_E_TIER=0 VS_MESH_PRECOMPILE_ONLY=1 VS_AOT_MAX_COMPILE=0 VS_AOT_NO_COMPILE= \
-    run_to 3600 -- "$tree/bin/vs" -e "$form" || gap "-e tier-up compile failed for $form"
+  for rd in 1 0; do   # with and without the release deltas, as the fixture above
+    echo "build-and-pack: -e tier-up objects for $form (deltas $rd)"
+    VS_RELEASE_DELTAS=$rd VS_RUN_KEEP="$packc/run-keep" VS_E_SNAP=0 VS_E_ANY=0 VS_E_TIER=0 VS_MESH_PRECOMPILE_ONLY=1 VS_AOT_MAX_COMPILE=0 VS_AOT_NO_COMPILE= \
+      run_to 3600 -- "$tree/bin/vs" -e "$form" || gap "-e tier-up compile failed for $form (deltas $rd)"
+  done
 done
 while IFS= read -r w; do
   "$VS_AOT" --pack-objects "$w" "$eobj" || gap "-e tier-up objects: $w"
