@@ -22013,10 +22013,9 @@
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
 ;; file defined before it; Clojure's compiler has loaded every earlier top-level form by then. A compile runs none of its
-;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
-;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
-;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
+;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), a fn def (its Var,
+;; which a macro may read by name), and a VALUE def — `(def name init)` — whose record runs, Clojure's load rule (its
+;; init runs at compile time); a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
 ;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
   (if @ses-saw-defmacro
@@ -22029,6 +22028,14 @@
         (cond
           (not core?) (ses-class-decl? hs hn)
           (= hn "defmacro") true
+          ;; A FN DEF LOADS TOO (Clojure's rule: every earlier top-level form is loaded). A macro may read a fn through
+          ;; its Var by NAME — `(resolve 'ns/f)`, camel-snake-kebab's defconversion over
+          ;; camel-snake-kebab.internals.misc/capitalize-http-header — and the lazy install, which reaches a fn only
+          ;; from a record's leaves, never sets the Var: only the def's own records, run, do. MEASURED before (dev image
+          ;; d73a1de7f5f302a5-01674f860ea346b1, `session lazy macros`): (defn cap-h …) then a macro calling
+          ;; (resolve 'pm.misc/cap-h) stopped `E … NullPointerException`; usermanager's `vs run` stopped so at form
+          ;; 2558. The same def as a loaded value def resolved. Each load costs about 85 ms on that image (200 defs).
+          (or (= hn "defn") (= hn "defn-")) true
           (= hn "def")
             (if (< (form-count form) 3)
               false
@@ -22036,7 +22043,7 @@
                 (if (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))
                   (let [ih (reader-symbol-name (form-nth init 0))]
                     (cond
-                      (or (= ih "fn") (= ih "fn*")) false
+                      (or (= ih "fn") (= ih "fn*")) true   ;; a fn def loads (above)
                       ;; A COMPUTED INIT IN A NAMESPACE WITH NO MACRO IS THE PROGRAM'S WORK, NOT THE COMPILE'S: it is
                       ;; emitted and runs when the program runs. A value a macro reads is a literal, a state cell or a
                       ;; collection built by its constructor (ses-def-cell-head?), a defonce (below), or a def of a
