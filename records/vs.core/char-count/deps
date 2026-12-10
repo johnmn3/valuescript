@@ -1,0 +1,10 @@
+count
+vs.core/line-range?
+vs.core/prog-h-ea-alength
+vs.core/prog-h-ea?
+vs.core/prog-h-struct-call
+vs.core/rt-bin-len
+vs.core/rt-bin?
+vs.core/rt-text-count
+vs.core/rt-text?
+vs.macros/defn-core
