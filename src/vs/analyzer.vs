@@ -22076,8 +22076,15 @@
           ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
           (= hn "ns") true
           (= hn "in-ns") true
-          ;; a deftype that declares a class loads (ses-type-decl?, above)
-          (= hn "deftype") (ses-type-decl? form)
+          ;; a deftype or defrecord loads, whether it declares a class (ses-type-decl?, above) or not: Clojure's compiler
+          ;; defines the type before the next form, so a macro may construct one — clout's route-compile builds a
+          ;; CompiledRoute record while compojure's GET expands. MEASURED before (dev image
+          ;; d73a1de7f5f302a5-01674f860ea346b1, `session lazy macros`): (defrecord CR [a b]) then a macro calling
+          ;; (->CR "/" 7) trapped the image (`unreachable`), a defrecord was never asked (no arm), a plain deftype
+          ;; answered false; the same deftype implementing a definterface loaded and the macro built it. usermanager's
+          ;; `vs run` trapped so at its route table (`(GET "/" [] …)`, after form 2909)
+          (= hn "deftype") true
+          (= hn "defrecord") true
           ;; … and so does every defprotocol, the declaration such a deftype's protocol blocks extend: Clojure's compiler
           ;; has evaluated a top-level defprotocol before the next form. MEASURED before (2026-11-24, CP19 dev image
           ;; 57a116925c9a1b71, `session lazy macros library`, interop.vs first): `(defprotocol IG (-unwrap [this]))` then

@@ -23,3 +23,19 @@
 (deftest the-fns-at-run-time
   (is (= "<y!>" (cap-h "y")))
   (is (= "<z!>" (conv (resolve 'k6-macro-resolve-fn-test/cap-h) "z"))))
+
+;; A record or type a macro constructs while it expands: the defrecord / deftype loads before the next form
+;; (vs.analyzer ses-load-now?), as clout's route-compile builds a CompiledRoute while compojure's GET expands. MEASURED
+;; before (same image): (->CR "/" 7) in a macro trapped the image (`unreachable`); usermanager trapped at its routes.
+(defrecord Route [source n])
+(deftype Box [v])
+(defn route-source [] (:source (->Route "/user" 7)))
+(defmacro record-at-expansion [] (route-source))
+(defmacro type-at-expansion [] (.-v (->Box 41)))
+(defmacro record-literal [] (->Route "/x" 2))
+
+(deftest a-macro-constructs-a-record-or-type
+  (is (= "/user" (record-at-expansion)))
+  (is (= 41 (type-at-expansion)))
+  (is (= "/x" (:source (record-literal))))
+  (is (instance? Route (record-literal))))
