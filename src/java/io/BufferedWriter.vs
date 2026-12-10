@@ -40,7 +40,7 @@
 
 (defn- fm-write [st w x]
   (let [s (if (string? x) x (str x))   ;; Writer.write(int) hands -writeStr a char
-        n (+ (vs.core/rt-stream-ref w 2) (.-length s))]
+        n (+ (vs.core/rt-stream-ref w 2) (count s))]
     (vs.core/rt-accpush (vs.core/rt-stream-ref w 1) s)
     (vs.core/rt-stream-set! w 2 n)
     (if (>= n (nth (vs.core/rt-stream-ref w 3) 1)) (fm-flush st w))
@@ -77,8 +77,8 @@
                              (if (fm? m)
                                (fm-write st m s)
                                (do (if (get m :closed) (r/-closed!))
-                                   (reset! st (assoc m :parts (conj (get m :parts) s) :n (+ (get m :n) (.-length s))))
-                                   (if (>= (+ (get m :n) (.-length s)) (get m :sz)) (flush-buffer this))))
+                                   (reset! st (assoc m :parts (conj (get m :parts) s) :n (+ (get m :n) (count s))))
+                                   (if (>= (+ (get m :n) (count s)) (get m :sz)) (flush-buffer this))))
                              nil))
              ;; write of a string and newLine reach the file mode's pieces directly: one method call a write, not a
              ;; second dispatch of -writeStr through vs.interop/invoke (Writer.write's path, which every other overload

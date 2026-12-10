@@ -23,7 +23,7 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ records.wasm check records
    Exit 0 · 1 as each verb says · 2 usage." {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.records :as records]))
+  (:require [vs.toolchain.records :as records]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
 

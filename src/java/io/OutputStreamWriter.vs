@@ -17,7 +17,7 @@
   (let [st (w/-st this) s @st]
     (if (> (get s :n) 0)
       (do (reset! st (assoc s :parts [] :n 0))
-          (i/invoke (get s :out) "write" (apply str (get s :parts)))))
+          (i/invoke (get s :out) "write" (apply bytes (get s :parts)))))
     nil))
 
 (defn -methods []
@@ -25,8 +25,8 @@
                    (let [st (w/-st this) m @st]
                      (if (get m :closed) (r/-closed!))
                      (let [bs (cs/-encode (get m :cs) s)]
-                       (reset! st (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (.-length bs))))
-                       (if (>= (+ (get m :n) (.-length bs)) 8192) (flush-buffer this))
+                       (reset! st (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (count bs))))
+                       (if (>= (+ (get m :n) (count bs)) 8192) (flush-buffer this))
                        nil)))
    "flush"       (fn [this]
                    (if (get @(w/-st this) :closed) (r/-closed!))

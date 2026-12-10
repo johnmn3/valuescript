@@ -37,7 +37,7 @@
                      :else x))
       args (vec *command-line-args*)
       _ (reset! be/gap-mode 1)
-      r (enc/onedefn [(nth args 0) (->form (vs.core/read-string (slurp (nth args 1)))) (->form (vs.core/read-string (slurp (nth args 2))))
+      r (enc/onedefn [(nth args 0) (->form (read-string (slurp (nth args 1)))) (->form (read-string (slurp (nth args 2))))
                   (= "k1" (nth args 4 nil))])]
   (spit (nth args 3) (nth r 0))
   (doseq [l (nth r 1)] (println l)))

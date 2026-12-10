@@ -22,7 +22,7 @@
           {:kind :file
            :path (str/join " " (drop-last 2 parts))
            :digest (nth parts (- (count parts) 2))
-           :size (let [v (js/parseInt (last parts))] (if (== v v) (long v) v))}))
+           :size (js/parseInt (last parts))}))
       :else {:kind :other :line s})))
 
 (defn parse-digest-table

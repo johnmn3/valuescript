@@ -155,7 +155,7 @@
   "the index of the first / in s, or -1"
   [s]
   (loop [i 0]
-    (cond (>= i (.-length s)) -1
+    (cond (>= i (count s)) -1
           (= (.charCodeAt s i) 47) i
           :else (recur (inc i)))))
 
@@ -165,7 +165,7 @@
   (cond
     (keyword? v) (if (namespace v) (keyword (namespace v)) v)
     (symbol? v)  (if (namespace v) (symbol (namespace v)) v)
-    (string? v)  (let [i (slash-i v)] (if (neg? i) v (.slice v 0 i)))
+    (string? v)  (let [i (slash-i v)] (if (neg? i) v (subs v 0 i)))
     :else        v))
 
 (defn- members-index

@@ -32,8 +32,7 @@
      now             () -> ms                performance.now
    Parse decisions, the line-token cache, wood conversion, and the
    render composition live here." {:vs/lang true}
-  (:require [veil.app :as app])
-  (:refer-clojure :exclude [aget aset]))
+  (:require [veil.app :as app]))
 
 (def state (js-obj))
 

@@ -34,9 +34,9 @@
             (recur (assoc s :eof true))
             (recur (assoc s :eof true :pending ""
                             :buf (cs/-code-points (first (cs/-decode-part (get s :cs) (get s :pending) true))))))
-          (let [all (str (get s :pending) bs)
+          (let [all (bytes (get s :pending) bs)
                 [txt k] (cs/-decode-part (get s :cs) all false)]
-            (recur (assoc s :pending (.slice all k) :buf (into (get s :buf) (cs/-code-points txt))))))))))
+            (recur (assoc s :pending (subs all k) :buf (into (get s :buf) (cs/-code-points txt))))))))))
 
 (defn -read-chars [this n]
   (let [st (r/-st this)]
@@ -52,7 +52,7 @@
   "are all the bytes of `bs` below 0x80 — answered from the leaf's index word, which only a leaf past 10,216 bytes
    carries (a smaller one answers false: the decoder reads it)"
   [bs]
-  (if (> (.-length bs) 10216)
+  (if (> (count bs) 10216)
     (do (vs.core/char-count bs) (not= 0 (vs.core/rt-text-ascii-base bs)))
     false))
 
@@ -76,9 +76,9 @@
             (and (= "" (get s :pending)) (= "UTF-8" (get s :cs)) (ascii-bytes? bs))
               bs
             :else
-              (let [all (str (get s :pending) bs)
+              (let [all (bytes (get s :pending) bs)
                     [txt k] (cs/-decode-part (get s :cs) all false)]
-                (reset! st (assoc s :pending (.slice all k)))
+                (reset! st (assoc s :pending (subs all k)))
                 txt))))))
 
 (defn -ready [this]

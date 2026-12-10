@@ -28,7 +28,7 @@
         to (:to main)]
     (cond
       ;; Single printable character (not modified by Ctrl/Meta)
-      (and (= 1 (.-length key-str))
+      (and (= 1 (count key-str))
            (not (:ctrl event))
            (not (:meta event)))
       {:from from :to to :insert key-str}

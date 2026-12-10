@@ -9,7 +9,7 @@
 
 (defn- show [x]
   (cond (string? x) x
-        (or (j/box? x) (vector? x) (number? x)) (j/to-str x)
+        (or (j/box? x) (vector? x)) (j/to-str x)
         (nil? x) "null"
         :else (pr-str x)))
 

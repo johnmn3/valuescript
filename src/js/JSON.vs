@@ -44,7 +44,7 @@
                    (write-entries (filter (fn [e] (not (skip? (nth e 1))))
                                           (map (fn [k] [k (j/get-prop x k)]) (j/own-keys x)))
                                   "{" "}" ind depth out)))
-    (map? x) (write-entries (map (fn [e] [(let [k (key e)] (cond (keyword? k) (name k) (number? k) (j/to-str k) :else (str k))) (val e)]) x) "{" "}" ind depth out)
+    (map? x) (write-entries (map (fn [e] [(let [k (key e)] (if (keyword? k) (name k) (str k))) (val e)]) x) "{" "}" ind depth out)
     (or (seq? x) (set? x)) (write-entries (map (fn [v] [nil v]) x) "[" "]" ind depth out)
     :else (conj out (json/quote-str (str x)))))
 

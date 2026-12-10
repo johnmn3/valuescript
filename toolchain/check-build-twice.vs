@@ -5,7 +5,7 @@
    pair otherwise (tier-2-only for the sister until fixed). Paths are cwd-relative (the guest root).
    Exit 0 on PASS, 1 otherwise."
   {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.bytes :as b]
+  (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-twice :as tw]))
 
 (b/init-bytes!)

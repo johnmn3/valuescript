@@ -16,12 +16,6 @@
 
 ;; ── Viewport ───────────────────────────────────────────────────────
 
-(defn- css-px
-  "A pixel height as CSS text, printed as the JavaScript number this view was
-   written against printed it: an integral double without its \".0\"."
-  [n]
-  (str (if (and (float? n) (< -9.007199254740992E15 n 9.007199254740992E15) (== n (double (long n)))) (long n) n) "px"))
-
 (defn- render-line
   "Render a single line as hiccup. Returns [:div.veil-line ...]."
   [doc line-num decos]
@@ -50,13 +44,13 @@
     [:div {:class "veil-editor"}
       [:div {:class "veil-scroller"}
         [:div {:class "veil-spacer-top"
-               :style (str "height:" (css-px top-px))}]
+               :style (str "height:" top-px "px")}]
         (into [:div {:class "veil-content"
                      :contenteditable "true"
                      :spellcheck "false"}]
               lines)
         [:div {:class "veil-spacer-bottom"
-               :style (str "height:" (css-px (max 0 bot-px)))}]]]))
+               :style (str "height:" (max 0 bot-px) "px")}]]]))
 
 (defn render-gutter
   "Render line number gutter for the viewport."

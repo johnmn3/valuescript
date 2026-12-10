@@ -34,8 +34,7 @@
   (:require [clojure.string :as str]
             [vs.cst :as cst]
             [vs.src-api :as api]
-            [vs.main.help :as help])
-  (:refer-clojure :exclude [aget alength aset conj! make-array]))
+            [vs.main.help :as help]))
 
 (def read-subs ["find" "refs" "callers" "overview" "history" "status"])
 (def write-subs ["rename!" "insert!" "undo!"])
@@ -401,7 +400,7 @@
         1)
       :else
       (let [anchor (nth args 0)
-            slash (loop [j (dec (.-length anchor))] (if (= 47 (.charCodeAt anchor j)) j (recur (dec j))))   ;; a byte index (.slice); one exists
+            slash (.lastIndexOf anchor "/")
             nsn (.slice anchor 0 slash)
             dname (.slice anchor (inc slash))
             targets (vec (drop 2 before))

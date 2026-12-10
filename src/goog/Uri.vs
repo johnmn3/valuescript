@@ -26,8 +26,8 @@
             :else (recur (inc i))))))
 
 (defn- digits? [s]
-  (and (> (.-length s) 0)
-       (loop [i 0] (cond (>= i (.-length s)) true
+  (and (> (count s) 0)
+       (loop [i 0] (cond (>= i (count s)) true
                          (let [c (.charCodeAt s i)] (and (>= c 48) (<= c 57))) (recur (inc i))
                          :else false))))
 
@@ -102,7 +102,7 @@
          (if (or (not (= "" domain)) (= scheme "file"))
            (str "//" (if (= "" user) "" (str (encode-special user "#/?@" true) "@"))
                 (remove-double-encoding (g/encode-uri-component domain))
-                (if (nil? port) "" (str ":" (j/to-str port))))
+                (if (nil? port) "" (str ":" port)))
            "")
          (if (= "" path)
            ""

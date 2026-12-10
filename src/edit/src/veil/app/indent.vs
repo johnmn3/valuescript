@@ -15,11 +15,11 @@
   "Count the number of leading-whitespace columns on a line. Tabs
    expand to INDENT_WIDTH."
   [line-text]
-  (let [len (.-length line-text)]
+  (let [len (count line-text)]
     (loop [i 0 cols 0]
       (if (>= i len)
         cols
-        (let [c (.slice line-text i (inc i))]
+        (let [c (subs line-text i (inc i))]
           (cond
             (= " " c)  (recur (inc i) (inc cols))
             (= "\t" c) (recur (inc i) (+ cols INDENT_WIDTH))

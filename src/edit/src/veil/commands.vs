@@ -52,7 +52,7 @@
     (if (<= line-num 1)
       view  ;; already at first line
       (let [prev-line (t/text-line doc (dec line-num))
-            new-col (min col (.-length (:text prev-line)))
+            new-col (min col (count (:text prev-line)))
             new-pos (+ (:from prev-line) new-col)]
         (v/view-dispatch view {:selection (sel/cursor new-pos)})))))
 
@@ -74,7 +74,7 @@
     (if (>= line-num total)
       view  ;; already at last line
       (let [next-line (t/text-line doc (inc line-num))
-            new-col (min col (.-length (:text next-line)))
+            new-col (min col (count (:text next-line)))
             new-pos (+ (:from next-line) new-col)]
         (v/view-dispatch view {:selection (sel/cursor new-pos)})))))
 

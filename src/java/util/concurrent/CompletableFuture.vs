@@ -21,8 +21,7 @@
             [java.util.concurrent.ExecutionException]
             [java.util.concurrent.CompletionException]
             [java.util.concurrent.CancellationException]
-            [java.util.concurrent.TimeoutException])
-  (:refer-clojure :exclude [hash]))
+            [java.util.concurrent.TimeoutException]))
 
 ;; ── states ────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -st [cf] (deref (get cf :state)))

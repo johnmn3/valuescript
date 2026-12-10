@@ -32,7 +32,7 @@
        --env PWD=$PWD --dir /::/ build-lock.wasm <args>
    Exit codes: 0 ok · 1 refusal/failure · 2 usage."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.sha256 :as sha]))
 
@@ -49,7 +49,7 @@
   "everything verify-lock reads at root"
   [root]
   (let [manifest-text (read-or-nil (str root "/caps.proof.edn"))
-        manifest (when manifest-text (vs.core/read-string manifest-text))
+        manifest (when manifest-text (read-string manifest-text))
         mods (distinct (for [[_ legs] manifest [_ row] legs] (or (:module row) (:runtime row))))]
     {:lock-text (read-or-nil (str root "/bazel.lock.edn"))
      :config-text (read-or-nil (str root "/bazel.vs.edn"))
@@ -89,7 +89,7 @@
       (let [base (if text
                    (cond-> (model/read-lock text) source (assoc :generated-digest (sha/hex source)))
                    (model/skeleton-lock source))
-            lock (model/lock-with-caps base (vs.core/read-string manifest-text))]
+            lock (model/lock-with-caps base (read-string manifest-text))]
         (write! lock-path (model/lock->text lock))
         (println (str "build-lock: :caps <- caps.proof.edn (" (count (:caps lock)) " targets, "
                       (reduce + 0 (map count (vals (:caps lock)))) " legs) -> " lock-path))

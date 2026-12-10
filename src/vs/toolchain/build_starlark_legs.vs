@@ -25,7 +25,7 @@
     (sequential? v)
     (let [items (map (fn [x] (render-value (str indent "    ") x)) v)
           one (str "[" (str/join ", " items) "]")]
-      (if (and (<= (count v) 1) (< (.-length one) 60))
+      (if (and (<= (count v) 1) (< (count one) 60))
         one
         (str "[\n" (str/join "" (map (fn [i] (str indent "    " i ",\n")) items)) indent "]")))
     :else (pr-str v)))

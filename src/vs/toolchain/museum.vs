@@ -15,8 +15,7 @@
      timing valid (load1 < 3), rc — tab-separated, the header run.sh writes.
    - THE BOARD (lib/render.py): SCOREBOARD.md from results.tsv, manifest.tsv and refs.tsv, line for line." {:vs/lang true}
   (:require [clojure.string :as str]
-            [vs.toolchain.sha256 :as sha])
-  (:refer-clojure :exclude [aget aset make-array]))
+            [vs.toolchain.sha256 :as sha]))
 
 ;; ── THE INPUTS: lib/gen.py ──────────────────────────────────────────────────────────────────────────────────────────
 

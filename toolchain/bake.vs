@@ -12,5 +12,5 @@
     (let [r (bake/assemble (nth args 1))]
       (file/write-file (nth args 2) (:module r))
       (file/write-file (str (subs (nth args 2) 0 (- (count (nth args 2)) 5)) ".names") (:names r))
-      (println (str "BAKE assemble: " (nth args 2) " " (.-length (:module r)) " B")))
+      (println (str "BAKE assemble: " (nth args 2) " " (count (:module r)) " B")))
     :else (bake/fail "usage: assemble <wat-dir> <out.wasm>")))

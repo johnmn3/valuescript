@@ -14,9 +14,9 @@
 (b/init-bytes!)
 
 (defn- bs [ints] (b/bytes-of-ints ints))
-(defn- nm [s] (b/join-bytes [(b/uleb (.-length s)) s]))
+(defn- nm [s] (b/join-bytes [(b/uleb (count s)) s]))
 (defn- vec-of [items] (b/join-bytes (cons (b/uleb (count items)) items)))
-(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (.-length content)) content]))
+(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (count content)) content]))
 
 (defn module
   "a core module: {:types [[nparams nresults] …] (i32 only) :imports [[module name typeidx] …]
@@ -31,7 +31,7 @@
         cd (vec-of (mapv (fn [f]
                            (let [body (b/join-bytes [(if (= 0 (:locals f)) (bs [0]) (bs [1 (:locals f) 0x7f]))
                                                      (:code f)])]
-                             (b/join-bytes [(b/uleb (.-length body)) body])))
+                             (b/join-bytes [(b/uleb (count body)) body])))
                          funcs))
         da (when (seq data)
              (vec-of (mapv (fn [[off d]] (b/join-bytes [(bs [0 0x41]) (b/sleb off) (bs [0x0b]) (nm d)])) data)))]

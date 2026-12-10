@@ -14,7 +14,7 @@
                          nil
                          (let [e (min cnt (+ pos n))]
                            (reset! (is/-st this) (assoc s :pos e))
-                           (.slice (get s :buf) pos e)))))
+                           (subs (get s :buf) pos e)))))
    "-available"    (fn [this] (let [s (closed-check @(is/-st this))] (- (get s :count) (get s :pos))))
    "skip"          (fn [this n]
                      (let [s (closed-check @(is/-st this)) k (max 0 (min n (- (get s :count) (get s :pos))))]
@@ -23,11 +23,11 @@
 
 (defn- make [bs off len]
   (i/new-object "java.io.ByteArrayInputStream"
-                {:st (atom {:buf bs :pos off :mark off :count (min (.-length bs) (+ off len))})}))
+                {:st (atom {:buf bs :pos off :mark off :count (min (count bs) (+ off len))})}))
 
 (i/register-class! "java.io.ByteArrayInputStream"
   {:super "java.io.InputStream" :interfaces []
-   :ctor (fn ([b] (let [bs (cs/-byte-string b)] (make bs 0 (.-length bs))))
+   :ctor (fn ([b] (let [bs (cs/-byte-string b)] (make bs 0 (count bs))))
              ([b off len] (make (cs/-byte-string b) off len)))
    :methods (merge (-methods (fn [s] s))
                    {"markSupported" (fn [this] true)

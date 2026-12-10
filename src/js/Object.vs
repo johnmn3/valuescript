@@ -15,7 +15,7 @@
 
 (defn- same-value? [a b]
   (cond (and (j/nan? a) (j/nan? b)) true
-        (and (number? a) (number? b)) (== a b)
+        (and (number? a) (number? b)) (= a b)
         (and (map? a) (map? b) (contains? a :vs-props)) (identical? (get a :vs-props) (get b :vs-props))
         :else (= a b)))
 

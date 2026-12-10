@@ -9,7 +9,7 @@
    Exit 0 on a written jar · 1 a missing or unproven lockfile entry (or a
    missing input) · 2 usage."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.sha256 :as sha]))
@@ -79,7 +79,7 @@
             out (abs-path (:out m))
             bytes (jar/pack-jar lock (:label m) (:ns m) legs)]
         (write-bytes! out bytes)
-        (println (str "wrote " out " sha256 " (sha/hex bytes) " bytes " (.-length bytes)))
+        (println (str "wrote " out " sha256 " (sha/hex bytes) " bytes " (count bytes)))
         0)
       (catch Exception e
         (let [t (:type (ex-data e))]

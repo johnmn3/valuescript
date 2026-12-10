@@ -7,7 +7,7 @@
    file count. With --check, write nothing: exit 0 when every generated file under <root> is
    byte-identical to a fresh generation, 1 (and one STALE line per path) when not."
   {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.build-starlark :as sl]))
+  (:require [vs.toolchain.build-starlark :as sl]))
 
 (defn run
   "build-starlark <root> [--check] -> exit code."

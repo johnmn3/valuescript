@@ -138,7 +138,7 @@
          (map (fn [i]
                 (let [b (-byte s i)]
                   (if (-uri-unreserved? b)
-                    (.slice s i (inc i))
+                    (.substring s i (inc i))
                     (str "%" (-hex-digit (quot b 16)) (-hex-digit (rem b 16))))))
               (range (-len s)))))
 

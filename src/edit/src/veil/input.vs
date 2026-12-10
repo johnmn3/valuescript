@@ -112,14 +112,14 @@
         ;; Which line?
         line-n (clamp
                  (+ (:from (:viewport view))
-                    (int (/ (double (max 0 y)) (max 1 line-height))))
+                    (int (/ (max 0 y) (max 1 line-height))))
                  1
                  (t/text-lines (:doc (:state view))))
         ;; Which column?
         line (t/text-line (:doc (:state view)) line-n)
-        col (clamp (int (/ (double (max 0 x)) (max 1 char-width)))
+        col (clamp (int (/ (max 0 x) (max 1 char-width)))
                    0
-                   (.-length (:text line)))]
+                   (count (:text line)))]
     (+ (:from line) col)))
 
 ;; ── Drag selection ─────────────────────────────────────────────────

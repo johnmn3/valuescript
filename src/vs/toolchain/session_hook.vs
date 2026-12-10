@@ -35,7 +35,7 @@
 
    Off unless the handoff says on (VS_ENGINE_B=1): open returns nil and nothing here runs. New namespace: no records
    (W0-B ruling)." {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-keys :as bk]
@@ -158,7 +158,7 @@
                   ;; a miss is published to tiers 1 and 2: :built is labelled tier 2 (the harness contract, EXPECTED-action-log.txt)
                   tier (or tier 2)
                   _ (swap! (:engine h) eng/settle-told a tier outcome ms)
-                  line (str "ACT " (pr-str {:label (:label a) :key (.slice (:key a) 0 12) :tier tier :outcome outcome :ms ms}))]
+                  line (str "ACT " (pr-str {:label (:label a) :key (subs (:key a) 0 12) :tier tier :outcome outcome :ms ms}))]
               (swap! (:report h) conj line)
               line))
           looked)))

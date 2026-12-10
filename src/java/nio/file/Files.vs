@@ -231,9 +231,9 @@
        (let [bs (cs/-byte-string (i/invoke src "readAllBytes"))
              q (path-str dst)]
          (if (and (exists q) (not (contains? (opt-names opts) "REPLACE_EXISTING"))) (fail q 20))
-         (let [r (f/-hwrite q bs 0)] (if (= r 0) (.-length bs) (fail q r))))
+         (let [r (f/-hwrite q bs 0)] (if (= r 0) (count bs) (fail q r))))
      (i/instance-of? "java.io.OutputStream" dst)
-       (let [bs (read-bytes src)] (i/invoke dst "write" bs) (.-length bs))
+       (let [bs (read-bytes src)] (i/invoke dst "write" bs) (count bs))
      :else
        (let [bs (read-bytes src) q (path-str dst)]
          (if (and (exists q) (not (contains? (opt-names opts) "REPLACE_EXISTING"))) (fail q 20))

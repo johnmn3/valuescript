@@ -15,10 +15,10 @@
   (let [bs (is/-read-bytes (get s :in) (get s :size))]
     (cond (nil? bs) nil
           (< (get s :mk) 0) (assoc s :buf bs :pos 0)
-          :else (let [kept (.slice (get s :buf) (get s :mk))]
-                  (if (> (.-length kept) (max (get s :lim) (get s :size)))
+          :else (let [kept (subs (get s :buf) (get s :mk))]
+                  (if (> (count kept) (max (get s :lim) (get s :size)))
                     (assoc s :mk -1 :buf bs :pos 0)
-                    (assoc s :buf (str kept bs) :pos (.-length kept) :mk 0))))))
+                    (assoc s :buf (bytes kept bs) :pos (count kept) :mk 0))))))
 
 (i/register-class! "java.io.BufferedInputStream"
   {:super "java.io.InputStream" :interfaces []
@@ -32,16 +32,16 @@
                                  ;; the JDK's read1 bypass: a read of at least the buffer's size, unmarked, with the
                                  ;; buffer used up, reads the wrapped stream directly (fast-lines: a FileInputStream's
                                  ;; 64 KB chunk reaches InputStreamReader whole, so its all-ASCII test can answer)
-                                 (if (and (>= (get s :pos) (.-length (get s :buf))) (>= n (get s :size)) (< (get s :mk) 0))
+                                 (if (and (>= (get s :pos) (count (get s :buf))) (>= n (get s :size)) (< (get s :mk) 0))
                                    (is/-read-bytes (get s :in) n)
-                               (let [s (if (>= (get s :pos) (.-length (get s :buf))) (fill s) s)]
-                                 (if (or (nil? s) (>= (get s :pos) (.-length (get s :buf))))
+                               (let [s (if (>= (get s :pos) (count (get s :buf))) (fill s) s)]
+                                 (if (or (nil? s) (>= (get s :pos) (count (get s :buf))))
                                    nil
-                                   (let [e (min (.-length (get s :buf)) (+ (get s :pos) n))]
+                                   (let [e (min (count (get s :buf)) (+ (get s :pos) n))]
                                      (reset! (is/-st this) (assoc s :pos e))
-                                     (.slice (get s :buf) (get s :pos) e)))))))
+                                     (subs (get s :buf) (get s :pos) e)))))))
              "-available"    (fn [this] (let [s (open-state this)]
-                                          (+ (- (.-length (get s :buf)) (get s :pos)) (i/invoke (get s :in) "available"))))
+                                          (+ (- (count (get s :buf)) (get s :pos)) (i/invoke (get s :in) "available"))))
              "markSupported" (fn [this] true)
              "mark"          (fn [this limit]
                                (let [s @(is/-st this)]

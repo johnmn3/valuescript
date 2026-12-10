@@ -22,7 +22,7 @@
 (defn- skip-ws
   "past whitespace, commas and ; comments"
   [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i i]
       (cond (>= i n) i
             (ws? (b-at s i)) (recur (inc i))
@@ -34,7 +34,7 @@
 (defn- scan-string
   "past the closing quote of a string whose opening quote is at i"
   [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [j (inc i)]
       (cond (>= j n) (fail "EOF while reading string")
             (= 92 (b-at s j)) (recur (+ j 2))
@@ -44,15 +44,15 @@
 (defn- scan-token
   "past a symbol / number / keyword token starting at i"
   [s i]
-  (let [n (.-length s)
+  (let [n (count s)
         j (loop [j i] (if (and (< j n) (not (delim? (b-at s j)))) (recur (inc j)) j))
-        t (.slice s i j)]
+        t (subs s i j)]
     (if (or (= t ":") (= t "::")) (fail (str "Invalid token: " t)) j)))
 
 (defn- scan-char
   "past a character literal whose backslash is at i"
   [s i]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (if (>= (inc i) n)
       (fail "EOF while reading character")
       (let [b (b-at s (inc i)) j (+ i 1 (utf8-len b))]
@@ -65,7 +65,7 @@
 (defn- scan-seq
   "past the closer of a sequence whose items start at i -> [next-index counted-forms]"
   [s i closer]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i i cnt 0]
       (let [i (skip-ws s i)]
         (if (>= i n)
@@ -83,12 +83,12 @@
   "the form after a prefix (quote, deref, meta …) at i; it must exist"
   [s i]
   (let [i (skip-ws s i)]
-    (if (>= i (.-length s)) (fail "EOF while reading") (nth (scan-form s i) 0))))
+    (if (>= i (count s)) (fail "EOF while reading") (nth (scan-form s i) 0))))
 
 (defn scan-form
   "one form at i (whitespace already skipped) -> [next-index counts?] (a #_ discard does not count)"
   [s i]
-  (let [n (.-length s) b (b-at s i)]
+  (let [n (count s) b (b-at s i)]
     (cond
       (= b 40) [(scan-coll s (inc i) 41 false) true]
       (= b 91) [(scan-coll s (inc i) 93 false) true]
@@ -116,8 +116,8 @@
                        (if (and (< k n) (= 40 (b-at s k)))
                          [(scan-coll s (inc k) 41 false) true]
                          (fail "reader conditional body must be a list")))
-            (and (<= (+ i 5) n) (= "uuid" (.slice s (inc i) (+ i 5)))) [(scan-next s (+ i 5)) true]
-            :else (fail (str "Unsupported reader macro #" (.slice s (inc i) (min n (+ i 1 (utf8-len c)))) " (tagged literals other than #uuid, #= and #: "
+            (and (<= (+ i 5) n) (= "uuid" (subs s (inc i) (+ i 5)))) [(scan-next s (+ i 5)) true]
+            :else (fail (str "Unsupported reader macro #" (char c) " (tagged literals other than #uuid, #= and #: "
                              "maps are not read by this REPL)")))))
       :else [(scan-token s i) true])))
 
@@ -125,7 +125,7 @@
   "nil when every form of s can be handed to the reader, else the read error"
   [s]
   (try
-    (let [n (.-length s)]
+    (let [n (count s)]
       (loop [i 0]
         (let [i (skip-ws s i)]
           (if (>= i n) nil (recur (nth (scan-form s i) 0))))))

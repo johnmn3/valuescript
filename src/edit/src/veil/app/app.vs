@@ -9,8 +9,7 @@
             [vs.nexus :as nx]
             [veil.app.tabs :as tabs]
             [veil.app.highlight :as highlight]
-            [veil.app.theme :as theme])
-  (:refer-clojure :exclude [aget]))
+            [veil.app.theme :as theme]))
 
 ;; ── Nexus Actions (pure: state → effects) ──────────────────────
 
@@ -36,8 +35,8 @@
    "action/insert-text"
    (fn [state {:keys [from to text]}]
      (let [doc (or (get state ":doc") "")
-           new-doc (str (.slice doc 0 from) text (.slice doc to))
-           new-cursor (+ from (.-length (or text "")))
+           new-doc (str (subs doc 0 from) text (subs doc to))
+           new-cursor (+ from (count text))
            dirty (not= new-doc (get state ":original-doc"))]
        [["effect/swap-in" [":doc"] new-doc]
         ["effect/swap-in" [":cursor"] new-cursor]
@@ -413,7 +412,7 @@
         total-lines (.-length lines)
         ;; Virtual viewport: only render lines near the cursor
         viewport-size 60
-        viewport-start (max 0 (- cursor-line (quot viewport-size 2)))
+        viewport-start (max 0 (- cursor-line (/ viewport-size 2)))
         viewport-end (min total-lines (+ viewport-start viewport-size))]
     [:div {:class "veil-editor-area" :data-testid "editor-area"}
       ;; Gutter

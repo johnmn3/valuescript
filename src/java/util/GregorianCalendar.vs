@@ -16,8 +16,7 @@
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]
-            [java.util.Date])
-  (:refer-clojure :exclude [hash]))
+            [java.util.Date]))
 
 (def -field-names ["ERA" "YEAR" "MONTH" "WEEK_OF_YEAR" "WEEK_OF_MONTH" "DAY_OF_MONTH" "DAY_OF_YEAR" "DAY_OF_WEEK"
                    "DAY_OF_WEEK_IN_MONTH" "AM_PM" "HOUR" "HOUR_OF_DAY" "MINUTE" "SECOND" "MILLISECOND"

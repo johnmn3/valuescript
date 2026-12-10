@@ -61,7 +61,7 @@
 (defn- parse-log
   "rows parsed from an action-log file body (one EDN map per non-blank line)"
   [s]
-  (let [ls (filter (fn [l] (not= l "")) (clojure.string/split (or s "") #"\n"))]
+  (let [ls (filter (fn [l] (not= l "")) (clojure.string/split (or s "") "\n"))]
     (mapv read-string ls)))
 
 (defn- rm-rf!

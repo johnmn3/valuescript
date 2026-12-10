@@ -148,7 +148,7 @@
     "iterator"       (fn [this] (let [p (get this :path)]
                                   (if (= p "/") () (map -make (-names p)))))
     "equals"         (fn [this o] (and (-path? o) (= (get this :path) (get o :path))))
-    "hashCode"       (fn [this] (.-length (get this :path)))
+    "hashCode"       (fn [this] (count (get this :path)))
     "compareTo"      (fn [this o] (compare (get this :path) (get o :path)))}})
 
 ;; java.io.File.toPath builds a Path, so it is registered here (a second registration of java.io.File)

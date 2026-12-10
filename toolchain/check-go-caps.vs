@@ -9,7 +9,7 @@
    the import that proved it. Tagger findings (os/exec, table gaps) are printed and FAIL the gate: a finding is
    build-visible. Paths are cwd-relative. Exit 0 on PASS, 1 otherwise."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-tags-go :as tg]))

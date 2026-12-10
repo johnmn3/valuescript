@@ -15,7 +15,7 @@
    `CHECK-EXAMPLES: <passed>/<examples> -> PASS|FAIL`; exit 0 only when every step of every example holds · 2 usage.
    Runs under a host that serves vs.host's :proc family (the native host, vs-aot --host)."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.toolchain.readme-cmds :as rc]
             [java.lang.System :as System]))
@@ -24,7 +24,7 @@
 
 (defn- now-ms [] (System/currentTimeMillis))
 
-(defn- clip [s n] (let [s (str s)] (if (> (.-length s) n) (str "…" (.slice s (- (.-length s) n))) s)))
+(defn- clip [s n] (let [s (str s)] (if (> (count s) n) (str "…" (subs s (- (count s) n))) s)))
 
 (defn- join-path [dir p]
   (cond (str/starts-with? p "/") p

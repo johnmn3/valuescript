@@ -50,7 +50,7 @@
       (if (= word-start col)
         nil
         {:from (+ (:from line) word-start)
-         :text (.slice line-text word-start col)}))))
+         :text (subs line-text word-start col)}))))
 
 ;; ── Filtering ──────────────────────────────────────────────────────
 
@@ -127,7 +127,7 @@
       (let [completion (nth filtered idx)
             apply-val (:apply completion)]
         {:spec {:from (:from ac-state)
-                :to (+ (:from ac-state) (.-length (:prefix ac-state)))
+                :to (+ (:from ac-state) (count (:prefix ac-state)))
                 :insert (if (string? apply-val) apply-val (:label completion))}
          :ac-state (assoc ac-state :active false)}))))
 

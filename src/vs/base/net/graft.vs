@@ -32,9 +32,9 @@
   "the GRFT V3 bytes (a binary) of {:old-root :new-root (64 hex) :epoch :timestamp-ms :branch [hex…] :blobs
    [hex…] :retired [hex…]}"
   [{:keys [old-root new-root epoch timestamp-ms branch blobs retired]}]
-  (let [ts (long (or timestamp-ms 0))   ; a whole count of ms: a double (a host clock) taken as its long
+  (let [ts (or timestamp-ms 0)
         branch (vec branch) blobs (vec blobs) retired (vec retired)]
-    (bytes/join (-> [(bytes/u32le MAGIC) (bytes/u8 VERSION) (bytes/u8 0) (bytes/u32le (long (or epoch 0)))
+    (bytes/join (-> [(bytes/u32le MAGIC) (bytes/u8 VERSION) (bytes/u8 0) (bytes/u32le (or epoch 0))
                      (bytes/u32le (mod ts 4294967296)) (bytes/u32le (quot ts 4294967296)) (bytes/of-ints (repeat 6 0))
                      (sha-bytes old-root) (sha-bytes new-root)
                      (bytes/u32le (count branch)) (bytes/u32le (count blobs)) (bytes/u32le (count retired))]

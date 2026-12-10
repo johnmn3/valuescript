@@ -15,7 +15,7 @@
   [bs]
   (apply str (map (fn [k] (let [b (.charCodeAt bs k) h (bit-shift-right b 4) l (bit-and b 15)]
                             (str "%" (subs cs/-hex h (inc h)) (subs cs/-hex l (inc l)))))
-                  (range (.-length bs)))))
+                  (range (count bs)))))
 
 (defn- encode-in [s cname]
   (let [cps (cs/-code-points s) n (count cps)]

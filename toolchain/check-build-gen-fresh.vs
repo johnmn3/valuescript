@@ -8,7 +8,7 @@
    manifest has no Starlark tree yet and the half reports as not generated. Exit 0 when every half
    that applies passes, 1 otherwise."
   {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.build-gen :as gen]
+  (:require [vs.toolchain.build-gen :as gen]
             [vs.toolchain.build-starlark :as sl]
             [vs.toolchain.session :as session]))
 

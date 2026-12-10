@@ -8,7 +8,7 @@
                                        none exists; nothing and rc 2 when one exists and is refused (IMAGE-REFUSED on
                                        stderr)
    Run under a host that serves vs.host's :proc family: `vs-aot --host --dir /::/ wasm-image.wasm <verb> …`." {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.image :as image]))
+  (:require [vs.toolchain.image :as image]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
 

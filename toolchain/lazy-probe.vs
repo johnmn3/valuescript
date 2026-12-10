@@ -16,7 +16,7 @@
   (loop [s (nats 0) i 0 acc 0]
     (if (< i n) (recur (rest s) (inc i) (+ acc (first s))) acc)))
 
-(let [n (.-length (slurp (first *command-line-args*)))]
+(let [n (count (slurp (first *command-line-args*)))]
   (println (str "lazy-probe n=" n
                 " a=" (walk n)
                 " b=" (reduce + (map inc (range n)))

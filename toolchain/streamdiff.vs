@@ -8,7 +8,7 @@
      code diffs (leaf immediates masked) <n> [(<k>, <name>), …]     (the first 10; records of the same name only)
    Run compiled, with a directory holding both streams preopened as
    `/`. Exit 0 · 1 a stream cannot be read · 2 usage." {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.stream :as stream]
+  (:require [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]
             [vs.toolchain.text :as text]))
 

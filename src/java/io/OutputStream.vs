@@ -15,13 +15,13 @@
 (defn -write
   "OutputStream.write, every overload"
   ([this b]
-   (cond (number? b) (-write-bytes this (vs.core/byte (bit-and b 255)))
+   (cond (number? b) (-write-bytes this (byte b))
          (nil? b) (i/throw! "java.lang.NullPointerException" nil)
          :else (-write-bytes this (cs/-byte-string b))))
   ([this b off len]
    (let [bs (cs/-byte-string b)]
-     (r/-check-range off len (.-length bs))
-     (-write-bytes this (.slice bs off (+ off len))))))
+     (r/-check-range off len (count bs))
+     (-write-bytes this (subs bs off (+ off len))))))
 
 (defn nullOutputStream []
   (i/new-object "java.io.OutputStream" {:st (atom {:closed false})}))

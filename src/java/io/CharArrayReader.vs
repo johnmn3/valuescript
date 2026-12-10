@@ -13,7 +13,7 @@
 (def -string-methods
   (sr/-methods (fn [this] (let [s @(r/-st this)]
                             (if (get s :closed) (r/-closed!))
-                            (< (get s :pos) (.-length (get s :s)))))))
+                            (< (get s :pos) (count (get s :s)))))))
 
 (i/register-class! "java.io.CharArrayReader"
   {:super "java.io.Reader" :interfaces []

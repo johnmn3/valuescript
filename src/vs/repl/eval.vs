@@ -94,10 +94,10 @@
 (defn split-name
   "\"a.b/c\" -> [\"a.b\" \"c\"]; \"c\" -> [nil \"c\"]; \"/\" -> [nil \"/\"]"
   [nm]
-  (let [n (.-length nm)]
+  (let [n (count nm)]
     (loop [i (dec n)]
       (cond (<= i 0) [nil nm]
-            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(.slice nm 0 i) (.slice nm (inc i))])
+            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(subs nm 0 i) (subs nm (inc i))])
             :else (recur (dec i))))))
 
 (defn current-ns [] (or (:ns @ctx) "user"))
@@ -157,8 +157,8 @@
 (declare session-var-bare)
 
 (defn- session-var [nm]
-  (let [i (loop [j (dec (.-length nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
-        nm (if (and (> i 0) (< i (dec (.-length nm)))) (.slice nm (inc i)) nm)]
+  (let [i (loop [j (dec (count nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
+        nm (if (and (> i 0) (< i (dec (count nm)))) (subs nm (inc i)) nm)]
     (session-var-bare nm)))
 
 (defn- session-var-bare [nm]

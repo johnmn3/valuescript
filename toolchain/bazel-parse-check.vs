@@ -6,7 +6,7 @@
    the expected target count. Writes only under <out>; runs no Bazel (Bazel is venue-only,
    JOB-QUEUE.md). Exit 0, or 1 with an ERROR line (e.g. a missing manifest: run build-starlark)."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.toolchain.bazel-parse-check :as pc]
             [vs.toolchain.build-starlark :as sl]))
 

@@ -49,13 +49,13 @@
                               (cond
                                 (> (count d) 0)
                                   (let [b (first d)]
-                                    (if (<= (.-length b) n)
+                                    (if (<= (count b) n)
                                       (do (swap! p assoc :data (subvec d 1)) b)
-                                      (do (swap! p assoc :data (into [(.slice b n)] (subvec d 1))) (.slice b 0 n))))
+                                      (do (swap! p assoc :data (into [(subs b n)] (subvec d 1))) (subs b 0 n))))
                                 (get @p :writer-closed) nil
                                 :else (i/throw! "java.io.IOException" "Write end dead"))))
              "-available" (fn [this] (let [p (-pipe-of this)]
-                                       (if (nil? p) 0 (reduce + 0 (map (fn [b] (.-length b)) (get @p :data))))))
+                                       (if (nil? p) 0 (reduce + 0 (map count (get @p :data))))))
              "connect"    (fn [this out] (-connect! this out))
              "close"      (fn [this] (let [p (-pipe-of this)]
                                        (if (not (nil? p)) (swap! p (fn [m] (assoc m :reader-closed true :data []))))

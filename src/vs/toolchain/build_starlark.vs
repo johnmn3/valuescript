@@ -43,15 +43,15 @@
   "The Starlark string literal for s: double-quoted, with \\ \" and newline/tab/CR escaped."
   [s]
   (let [s (str s)
-        n (.-length s)]
+        n (count s)]
     (loop [i 0 start 0 acc []]
       (if (>= i n)
-        (str "\"" (apply str (conj acc (.slice s start n))) "\"")
+        (str "\"" (apply str (conj acc (subs s start n))) "\"")
         (let [c (.charCodeAt s i)
               esc (cond (= c 92) "\\\\" (= c 34) "\\\"" (= c 10) "\\n" (= c 9) "\\t" (= c 13) "\\r"
                         :else nil)]
           (if esc
-            (recur (inc i) (inc i) (conj acc (.slice s start i) esc))
+            (recur (inc i) (inc i) (conj acc (subs s start i) esc))
             (recur (inc i) start acc)))))))
 
 (defn starlark-list

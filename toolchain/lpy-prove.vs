@@ -5,7 +5,7 @@
    passed). Live prove-module of python.wasm is a separate, slow path (29MB slurp)
    and is not this command."
   {:vs/lang true}
-  (:require [System :as System] [vs.toolchain.lpy-prove :as prove]
+  (:require [vs.toolchain.lpy-prove :as prove]
             [vs.toolchain.build-tags-py :as tags]))
 
 (def mini-path "test/fixtures/build/mini/py/mini_paths.py")
@@ -21,7 +21,7 @@
   [args]
   (cond
     (and (= (first args) "--ceiling") (= (count args) 2))
-    (let [c (vs.core/read-string (slurp (second args)))]
+    (let [c (read-string (slurp (second args)))]
       (println (str "lpy-prove: ceiling imports " (:import-count c)
                     " unknown " (count (:unknown c))
                     " proven " (count (:proven c))))

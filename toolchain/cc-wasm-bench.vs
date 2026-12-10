@@ -4,7 +4,7 @@
    as removing an output), each through vs.host proc-run with its output to <label>.<i>.log, and prints one TSV line a
    run: label, run, wall ms, exit, load1 (from /proc/loadavg), then min / median / max. No bash, no python."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.host :as h]))
 
 (defn- load1 []
@@ -24,7 +24,7 @@
   [[label runs before sep & argv]]
   (if (not= sep "--")
     (do (println "usage: cc-wasm-bench <label> <runs> <before-file|-> -- <argv...>") 2)
-    (let [n (parse-long runs)
+    (let [n (Long/parseLong runs)
           pre (befores before)
           ms (loop [i 1 acc []]
                (if (> i n)

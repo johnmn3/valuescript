@@ -24,7 +24,7 @@
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
    prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-jar :as jar]
@@ -147,7 +147,7 @@
                    " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run \"tier 2: the host's cc\"\n"
                    "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"}}\n"))
       (run! "tar" ["tar" "-czf" (str out ".tar.gz") "-C" (parent out) name] {})
-      (println (str "vs-install: BUILT " out " · app/" name ".wasm " (.-length wb) " B sha256 " (sha/hex wb)
+      (println (str "vs-install: BUILT " out " · app/" name ".wasm " (count wb) " B sha256 " (sha/hex wb)
                     " · key " (subs key 0 12) " · caps " (count proven) " · libs " (count lrows) " · " out ".tar.gz · " (secs t-all)))
       0)))
 
@@ -155,7 +155,7 @@
 
 (defn- check! [vs dir]
   (let [vs (abs-path vs) dir (abs-path dir)
-        m (vs.core/read-string (or (read-bytes (str dir "/INSTALL.edn")) (fail! (str "no " dir "/INSTALL.edn"))))
+        m (read-string (or (read-bytes (str dir "/INSTALL.edn")) (fail! (str "no " dir "/INSTALL.edn"))))
         wb (read-bytes (str dir "/" (:module m)))
         nb (read-bytes (str dir "/app/" (:name m) ".names"))
         cb (read-bytes (str dir "/app/META-INF/vs/caps.edn"))
@@ -169,7 +169,7 @@
                           k (key-of tid wb nb)]
                       (concat
                        (when-not (= proven (set (:caps m))) [(str (:module m) " proves caps other than INSTALL.edn's")])
-                       (when-not (and cb (= proven (set (:caps (vs.core/read-string cb))))) ["app/META-INF/vs/caps.edn is not the module's proven caps"]
+                       (when-not (and cb (= proven (set (:caps (read-string cb))))) ["app/META-INF/vs/caps.edn is not the module's proven caps"]
                          )
                        (when-not (= k (:key m)) [(str "the key recomputed (" k ") is not INSTALL.edn's " (:key m))])
                        (when-not (exists? (str dir "/cache/" k "/c/BUILD")) [(str "cache/" k "/c (the universal C) is absent")]))))

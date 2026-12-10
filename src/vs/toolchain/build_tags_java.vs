@@ -48,8 +48,8 @@
   (let [m (wasm/parse-imports b) s (:bytes m)]
     (vec (sort (distinct
                 (for [imp (:imports m) :when (= 0 (:kind imp))]
-                  (str (.slice s (first (:module imp)) (second (:module imp))) "/"
-                       (.slice s (first (:name imp)) (second (:name imp))))))))))
+                  (str (subs s (first (:module imp)) (second (:module imp))) "/"
+                       (subs s (first (:name imp)) (second (:name imp))))))))))
 
 (defn- split-import
   "\"module/name\" -> [module name] at the LAST slash (a component module name carries its own: wasi:io/streams)"

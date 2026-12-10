@@ -19,7 +19,7 @@
    :methods {"-writeBytes" (fn [this bs]
                              (let [s @(os/-st this)]
                                (if (get s :closed) (i/throw! "java.io.IOException" "Stream Closed"))
-                               (if (> (.-length bs) 0)
+                               (if (> (count bs) 0)
                                  (let [r (f/-hwrite (get s :path) bs 1)]
                                    (if (not= r 0) (i/throw! "java.io.IOException" (f/-reason r)))))
                                nil))

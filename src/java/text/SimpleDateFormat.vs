@@ -18,8 +18,7 @@
             [java.util.TimeZone :as tz]
             [java.util.Date]
             [java.util.GregorianCalendar :as gc]
-            [java.text.ParseException])
-  (:refer-clojure :exclude [hash]))
+            [java.text.ParseException]))
 
 ;; ── the pattern ───────────────────────────────────────────────────────────────────────────────────────────────
 (def -letters "GyMdkHmsSEDFwWahKzZYuXL")
@@ -27,7 +26,7 @@
 (defn -ch [s k] (subs s k (+ k 1)))
 
 (defn -letter? [c]
-  (let [k (int (first c))] (or (and (>= k 65) (<= k 90)) (and (>= k 97) (<= k 122)))))
+  (let [k (int c)] (or (and (>= k 65) (<= k 90)) (and (>= k 97) (<= k 122)))))
 
 (defn -quoted
   "the quoted text of p starting after the quote at k (a doubled quote inside is one quote): [text next-index]"

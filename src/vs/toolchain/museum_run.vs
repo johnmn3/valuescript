@@ -20,7 +20,7 @@
    - each under `timeout $MUSEUM_TIMEOUT` (default 1800 s), VS_ROW VS_PAR VS_ZH VS_SBV unset, then the switches set.
    Each run appends run.sh's row to results.tsv; a run over the museum's own results.tsv renders SCOREBOARD.md.
    Exit 0 · 1 a refusal · 2 usage." {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.toolchain.museum :as m]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.session :as s]

@@ -12,7 +12,7 @@
    CC (the 2026-12-01 fork bomb); the linux step prints the -v include search list of one compile.
    Each step prints one line a product: path, bytes, wall ms; and exits non-zero at the first failure. No bash, no python."
   {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [clojure.string :as str]
             [vs.host :as h]))
 
 (defn- env [k d] (let [v (System/getenv k)] (if (and v (not= v "")) v d)))
