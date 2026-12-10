@@ -30513,48 +30513,10 @@
      ;; block; the words read are words this thread wrote, validated before use. MEASURED before (§4.3): the hash about
      ;; 4 % of kw-lookup
      (wasm/defn- kw_probe [m k]
-       (wasm/let [n 0 b 0 i 0 hit 0]
-         (wasm/set! n (wasm/i32-load k :offset 16))
-         (wasm/set! b (kernel/thw_memo 4))                 ;; $key_scratch's own first read, in place: made once a thread
-         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
-         (wasm/when (wasm/= (wasm/i32-load b :offset 2040) n)
-           (wasm/set! hit 1)
-           (wasm/block d
-             (wasm/loop l
-               (wasm/br-if d (wasm/>= i n))
-               (wasm/if (wasm/<= (wasm/+ i 8) n)
-                 (wasm/do
-                   (wasm/when (wasm/not= (wasm/i64-load (wasm/+ (wasm/+ b 33) i)) (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
-                     (wasm/set! hit 0)
-                     (wasm/set! i n))
-                   (wasm/set! i (wasm/+ i 8)))
-                 ;; THE MASKED TAIL (P, 2026-12-09): the last n - i bytes (1 to 7) as one 8-byte word each side, the bytes
-                 ;; past n masked off — the same bytes compared, none past n counted. The scratch side lies in its 2,048 B
-                 ;; block (n <= 2,000: every caller's gate); the keyword's word is read only where it lies inside memory,
-                 ;; else the byte step as before. MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gmm.data, a
-                 ;; multimethod on `(fn [x] (:kind x))`): this function's own time 189 of 5,916 samples, its byte loop
-                 ;; over "kind" most of it
-                 (wasm/if (wasm/<=u (wasm/+ (wasm/+ k 32) i) (wasm/shl (wasm/memory-size) 16))
-                   (wasm/do
-                     (wasm/when (wasm/not= (wasm/bit-and (wasm/bit-xor (wasm/i64-load (wasm/+ (wasm/+ b 33) i))
-                                                                       (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
-                                                         (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 64 (wasm/shl (wasm/- n i) 3)))))
-                                           0N)
-                       (wasm/set! hit 0))
-                     (wasm/set! i n))
-                   (wasm/do
-                     (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
-                       (wasm/set! hit 0)
-                       (wasm/set! i n))
-                     (wasm/set! i (wasm/+ i 1)))))
-               (wasm/br l))))
-         (wasm/when (wasm/zero? hit)
-           (wasm/i32-store b -1 :offset 2040)                                 ;; the memo is void while the key is rewritten
-           (wasm/i32-store8 b 1 :offset 32)                                   ;; tks's string-kind tag
-           (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                   ;; the keyword's text
-           (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
-           (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
-         (wasm/if (hm_get_b m b (wasm/+ n 1)) (wasm/i32-load b) -1)))   ;; THE MAP READ WHERE IT LIES (the module's end)
+       (wasm/let [b 0]
+         (wasm/set! b (kwp_key k))   ;; the key written, or found whole, in the scratch (THE OPEN READ, the module's end)
+         ;; THE MAP READ WHERE IT LIES (the module's end)
+         (wasm/if (hm_get_b m b (wasm/+ (wasm/i32-load k :offset 16) 1)) (wasm/i32-load b) -1)))
      ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- kw_get [m k nf]
        (wasm/let [o 0]
@@ -30562,6 +30524,11 @@
          (wasm/if (wasm/< o 0) nf (slot_child o))))   ;; THE SLOT READ WHERE IT LIES (P, 2026-12-10): the module end
      (wasm/defn- pg_hm_get_kw [a0 k a2]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         ;; THE OPEN READ (the module's end): no page table and no tier policy, so no fault can come — no try
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF
+           (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF
+             (wasm/set! p (open_probe a0 (kwp_key k) (wasm/+ (wasm/i32-load k :offset 16) 1) a2))
+             (wasm/when (wasm/>= p 0) (wasm/return p))))
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
@@ -95440,12 +95407,7 @@
      ;; scratch's probe of the same root.
      (wasm/defn- num_probe [m :- :i32 d :- :f64]
        (wasm/let [b 0]
-         (wasm/set! b (kernel/thw_memo 4))                                    ;; $key_scratch's first read, in place ($kw_probe)
-         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
-         (wasm/i32-store b -1 :offset 2040)                                   ;; the keyword memo is void: these bytes are a number's
-         (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
-         (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
-         (kernel/xxh3_128 (wasm/+ b 32) 9 (wasm/+ b 16))                      ;; the key's hash, as hm_get_or_off takes it
+         (wasm/set! b (nmp_key d))   ;; the number's key written in the scratch (THE OPEN READ, the module's end)
          (wasm/if (hm_get_b m b 9) (wasm/i32-load b) -1)))   ;; THE MAP READ WHERE IT LIES (the module's end)
      ;; the value under the number d in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- num_get [m :- :i32 d :- :f64 nf :- :i32]
@@ -95454,6 +95416,11 @@
          (wasm/if (wasm/< o 0) nf (slot_child o))))   ;; THE SLOT READ WHERE IT LIES (P, 2026-12-10)
      (wasm/defn- pg_hm_get_num [a0 :- :i32 d :- :f64 a2 :- :i32]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         ;; THE OPEN READ (the module's end): no page table and no tier policy, so no fault can come — no try
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF
+           (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF
+             (wasm/set! p (open_probe a0 (nmp_key d) 9 a2))
+             (wasm/when (wasm/>= p 0) (wasm/return p))))
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
@@ -96379,6 +96346,89 @@
          (wasm/when (wasm/= k 1) (wasm/return (wasm/- (kernel/cnt x) 1)))
          -1))
      ;; ── THE COUNT READ'S RAW ROW ── end
+     ;; ── THE OPEN READ (P, 2026-12-10) ── appended, so no function index moves.
+     ;; A keyword or integer get of an unsorted map ($pg_hm_get_kw, $pg_hm_get_num: rt-hm-get3, the get door
+     ;; and the multimethod's dispatch read) ran its probe inside the guard's try-table on every call. The
+     ;; native engine enters a try with a setjmp (emit-c ModC: `if (setjmp(...))` at the try's entry, the
+     ;; function's locals volatile), and the guard adds $pm_enter, $kw_get / $num_get and $pm_leave to every
+     ;; read. The guard serves a page fault, and no fault can come while the slab has no page table
+     ;; (PAGE_TABLE_ROOT_OFF 148 zero: no page is adopted and $pm_enter pins nothing) and no tier policy past a
+     ;; raw word (PR_TIER_POLICY_OFF 164 <=u 65535: $pm_tick returns before its tick) — $rt_rec_kw_get's
+     ;; ref-field gate — when the probe is $hm_get_fast's walk and the answer $slot_fast's: neither calls a
+     ;; kernel row or throws, and every fault is the kernel's (eve.vs _page_fault, from eve_slot_child).
+     ;; So $open_probe answers what the guarded probe answers — the hit's child, nf on a miss — or -1 in every
+     ;; other case (a read Bloom installed, the walk's -1, a slot $slot_fast leaves to the kernel), and the row
+     ;; then runs its guard as before, over the key this read wrote: $kwp_key's memo finds it whole, $nmp_key
+     ;; rewrites it. $kwp_key and $nmp_key are $kw_probe's and $num_probe's key writing, moved here unchanged and
+     ;; shared by both paths. MEASURED before on pair 95dacd8c7b9c0544 (multimethod-call, native, 144 ns a call;
+     ;; /dev/shm/p-prof/mm/Gmm.data): $pg_hm_get_kw's frame on 152 of the loop's samples, setjmp's own frames on
+     ;; 10 of the process's. The rest of the 152 was the kernel's hm_get, which THE MAP READ WHERE IT LIES
+     ;; (above) replaces. This unit's share is NOT VERIFIED.
+     (wasm/defn- kwp_key [k]
+       (wasm/let [n 0 b 0 i 0 hit 0]
+         (wasm/set! n (wasm/i32-load k :offset 16))
+         (wasm/set! b (kernel/thw_memo 4))                 ;; $key_scratch's own first read, in place: made once a thread
+         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
+         (wasm/when (wasm/= (wasm/i32-load b :offset 2040) n)
+           (wasm/set! hit 1)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (wasm/if (wasm/<= (wasm/+ i 8) n)
+                 (wasm/do
+                   (wasm/when (wasm/not= (wasm/i64-load (wasm/+ (wasm/+ b 33) i)) (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
+                     (wasm/set! hit 0)
+                     (wasm/set! i n))
+                   (wasm/set! i (wasm/+ i 8)))
+                 ;; THE MASKED TAIL (P, 2026-12-09): the last n - i bytes (1 to 7) as one 8-byte word each side, the bytes
+                 ;; past n masked off — the same bytes compared, none past n counted. The scratch side lies in its 2,048 B
+                 ;; block (n <= 2,000: every caller's gate); the keyword's word is read only where it lies inside memory,
+                 ;; else the byte step as before. MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gmm.data, a
+                 ;; multimethod on `(fn [x] (:kind x))`): this function's own time 189 of 5,916 samples, its byte loop
+                 ;; over "kind" most of it
+                 (wasm/if (wasm/<=u (wasm/+ (wasm/+ k 32) i) (wasm/shl (wasm/memory-size) 16))
+                   (wasm/do
+                     (wasm/when (wasm/not= (wasm/bit-and (wasm/bit-xor (wasm/i64-load (wasm/+ (wasm/+ b 33) i))
+                                                                       (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
+                                                         (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 64 (wasm/shl (wasm/- n i) 3)))))
+                                           0N)
+                       (wasm/set! hit 0))
+                     (wasm/set! i n))
+                   (wasm/do
+                     (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
+                       (wasm/set! hit 0)
+                       (wasm/set! i n))
+                     (wasm/set! i (wasm/+ i 1)))))
+               (wasm/br l))))
+         (wasm/when (wasm/zero? hit)
+           (wasm/i32-store b -1 :offset 2040)                                 ;; the memo is void while the key is rewritten
+           (wasm/i32-store8 b 1 :offset 32)                                   ;; tks's string-kind tag
+           (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                   ;; the keyword's text
+           (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
+           (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
+         b))
+     ;; nmp_key(d) → the key scratch with the number d's key written ($num_probe's writing, moved unchanged)
+     (wasm/defn- nmp_key [d :- :f64]
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 4))                                    ;; $key_scratch's first read, in place ($kw_probe)
+         (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
+         (wasm/i32-store b -1 :offset 2040)                                   ;; the keyword memo is void: these bytes are a number's
+         (wasm/i32-store8 b 0 :offset 32)                                     ;; tkn's number-kind tag
+         (wasm/f64-store (wasm/+ b 33) d)                                     ;; its double, as tkn stores it
+         (kernel/xxh3_128 (wasm/+ b 32) 9 (wasm/+ b 16))                      ;; the key's hash, as hm_get_or_off takes it
+         b))
+     ;; open_probe(m, b, len, nf) → the child under the key scratch b's key in root m, nf on a miss, or -1: the
+     ;; guard decides
+     (wasm/defn- open_probe [m b len nf]
+       (wasm/let [f 0 r 0]
+         ;; a read Bloom installed: node_get must note the node ($hm_get_b's test)
+         (wasm/when (wasm/i32-load b :offset 2044) (wasm/return -1))
+         (wasm/set! f (hm_get_fast m (wasm/+ b 16) (wasm/+ b 32) len b))
+         (wasm/when (wasm/zero? f) (wasm/return nf))
+         (wasm/when (wasm/< f 0) (wasm/return -1))
+         (wasm/set! r (slot_fast (wasm/i32-load b)))
+         (wasm/if r r -1)))
+     ;; ── THE OPEN READ ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
