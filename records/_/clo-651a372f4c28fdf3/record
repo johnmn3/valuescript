@@ -1,0 +1,28 @@
+vs-record 1
+name clo-651a372f4c28fdf3
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-651a372f4c28fdf3 clo-651a372f4c28fdf3.wasm sha256:564bcd5c2d32841dc47967465443c829fc2c62dd9914e7f2d01fcd77ec18b7fd 2663 kind=1 cid=clo-651a372f4c28fdf3 capc=1 argc=0 arity=65
+leaf clo-651a372f4c28fdf3 0 "vs.core/rt-lng-bits"
+leaf clo-651a372f4c28fdf3 1 "seq"
+leaf clo-651a372f4c28fdf3 2 "chunked-seq?"
+leaf clo-651a372f4c28fdf3 3 "chunk-first"
+leaf clo-651a372f4c28fdf3 4 "vs.core/char-count"
+leaf clo-651a372f4c28fdf3 5 "chunk-buffer"
+leaf clo-651a372f4c28fdf3 6 "nth"
+leaf clo-651a372f4c28fdf3 7 "first"
+leaf clo-651a372f4c28fdf3 8 "next"
+leaf clo-651a372f4c28fdf3 9 "\x02:name"
+leaf clo-651a372f4c28fdf3 10 "\x02:args"
+leaf clo-651a372f4c28fdf3 11 "\x02:body"
+leaf clo-651a372f4c28fdf3 12 "vs.core/rt-kvmap-own"
+leaf clo-651a372f4c28fdf3 13 "chunk-append"
+leaf clo-651a372f4c28fdf3 14 "vs.core/num-add"
+leaf clo-651a372f4c28fdf3 15 "chunk"
+leaf clo-651a372f4c28fdf3 16 "chunk-rest"
+leaf clo-651a372f4c28fdf3 17 "clo-238e6181ddbc9678"
+leaf clo-651a372f4c28fdf3 18 "chunk-cons"
+leaf clo-651a372f4c28fdf3 19 "rest"
+leaf clo-651a372f4c28fdf3 20 "cons"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.zip.CRC32/__form0
+source src/java/util/zip/CRC32.vs
+span sha256:406902016c29ecb27631d7392dd70c8b519b1d56c83ad7e3679499af75ea362f 1209
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:9fb26bdb6dc3e60510b01b30cd2661b06f628bb2ee0fcbf9714f73b9688efd05 489 kind=0
+leaf meta.1 0 "java.util.zip.CRC32"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

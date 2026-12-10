@@ -25474,6 +25474,10 @@
          (wasm/set! r (passoc (throwable (cls_exinfo) msg) (kw_of_text (mklit 418564367418 0 5)) (wasm/if (nilp data) (khm0) data)))
          ;; a typed value of kind 2, as a deftype instance: no map?, no coll?, `=` to itself only (UP1 finish unit 13)
          (root_copy_slot r (rtyp_mk (root_meta r) 2))))
+     ;; a sorted map or set is no throwable and is asked nothing (its lookup is a tree search, its comparator comparing
+     ;; :vs-type with the keys). MEASURED before (2026-12-03, pair 752a4d890aa451ea): (ex-message (sorted-map-by > 1 :a))
+     ;; and ex-data of it, and of (sorted-set-by > 1), threw "class clojure.lang.Keyword cannot be cast to class
+     ;; java.lang.Number"; Clojure 1.12.0 answers nil
      (wasm/defn- throwablep [x]
        (wasm/let [t 0]
          (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))

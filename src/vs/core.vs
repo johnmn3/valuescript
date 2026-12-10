@@ -4997,8 +4997,10 @@
       (if (if (rt-map? c) (if (rt-sorted? c) false true) false)
         (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
           c
-          (let [h (rt-var-find " vs-jview")]
-            (if (rt-nil? h) c (rt-call1 h c))))
+          (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+            c
+            (let [h (rt-var-find " vs-jview")]
+              (if (rt-nil? h) c (rt-call1 h c)))))
         c)
       ;; a deftype implementing clojure.lang.Seqable: its own seq (nil -> no items), as RT.seq calls .seq()
       (let [r (rt-call1 s c)] (if (rt-nil? r) [] r)))))

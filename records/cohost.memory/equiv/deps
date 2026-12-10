@@ -1,7 +1,15 @@
 clojure.core/merge
+<<<<<<<< HEAD:records/cohost.memory/equiv/deps
 cohost.memory/canonical-form-of
 list
 vs.core/num-equals
+========
+eve.jlog/ANCHOR_RIDS_MAX
+eve.jlog/TABLE_BYTES
+list
+vs.core/num-add
+vs.core/num-mul
+>>>>>>>> origin/claude/cool-knuth-wto9wc:records/eve.jlog/anchor-max-bytes/deps
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

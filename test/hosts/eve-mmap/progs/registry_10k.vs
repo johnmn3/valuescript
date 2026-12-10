@@ -1,6 +1,7 @@
 (ns registry-10k
-  "FORMAT-DECISIONS §12 (2026-10-24): one domain holds 10,000 named atoms — each claims its own slot, the slot table grows
-   past the 256 the .root header holds (root word 20, by CAS), every value reads back, and the domain reopened finds them.
+  "One domain holds 10,000 named atoms (FORMAT-DECISIONS §12, 2026-10-24: past the 256 the .root header holds). Since
+   §13 (2026-12-02) each is a block of the slab — its own, registered by name as a 0x21 reference — and no slot is
+   claimed: the slot table stays the header's 256. Every value reads back, and the domain reopened finds them.
    Run under vs-eve-host (vs/test-hosts/eve-mmap/registry_test.py): EVE_BASE names the domain's files, under an
    --eve-root the host maps. One line a fact, for the driver."
   (:require [vs.atom :as ed]))
@@ -15,6 +16,8 @@
   (println (str "claimed " n " " (- t1 t0) "ms"))
   (println (str "capacity " (ed/slot-capacity d)))
   (println (str "distinct-slots " (count (distinct (map :slot atoms)))))
+  (println (str "blocks " (count (filter neg? (map :slot atoms)))))
+  (println (str "block-kind " (count (filter #(= 33 (first (ed/atom-block-words %))) atoms))))
   (dotimes [i n] (ed/reset-value! (nth atoms i) (str "v" i)))
   (println (str "written " (- (System/currentTimeMillis) t1) "ms"))
   (println (str "distinct-values " (count (distinct (map ed/value atoms)))))

@@ -1,12 +1,18 @@
+<<<<<<<< HEAD:records/cohost.scan/blank/deps
 apply
 clojure.core/merge
 list
 map
 str
 vs.core/num-equals
+========
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.jlog/get-i32
+>>>>>>>> origin/claude/cool-knuth-wto9wc:records/eve.jlog/body-old/deps
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
-vs.macros/or-core

@@ -12417,6 +12417,15 @@
 ;; found no binding, inits was empty, d-emit-idoor's `(-vnth inits 0)` answered nil, and d-idoor-test's caller-trust
 ;; folded `(call-arg init 0)` read address 28 — `out of bounds memory access` compiling toolchain/speed-probe.vs (`hex`),
 ;; at a word that moved with unrelated loops of the form. cs stays a parameter: the emitters compare the two counts.
+;; THE GUARDS ARE NOT READ FROM THIS VECTOR (2026-12-03): the emitters count it, and each builds its guards from the let's
+;; own bindings by this test. An accumulator's read (-acc-nth: frame-slot-int, a raw i32) is returned boxed, so `(-vnth
+;; inits j)` handed d-idoor-test the node inside an INT32 box, whose word +28 the caller-trust `call-arg` read as IRCall's
+;; args. MEASURED before (the pair 8439e8d7e9123f6c, linked from ff7d2555465f66ff's universe mint — THE SESSION's mint,
+;; THE INLINER off, so `jw/call-arg` reached the by-name arm where earlier minters had inlined it to a generic ir-get):
+;; under VS_RUNG=why toolchain/speed-probe.vs's compile trapped `out of bounds memory access` at 0x7974698c — the text
+;; "tity" + 24 — and without it the door's guards tested the wrong local, the door stayed shut, and the probe ran 15.5 s/MB
+;; (0.53 on ff7d2555). The same records with the three DSL files' taken from the minters before compiled it sound and at
+;; 0.53 s/MB.
 (defn w5-idoor-inits [mb node env cs]
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)]
@@ -12433,9 +12442,16 @@
           r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node eb))]
       (if (= r -1) 0x7f r))))
 (defn w5-emit-idoor [mb node env rt cs]
-  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits mb node env cs)]
-    (w5-emit-idoor-test mb (-vnth inits 0) env)
-    (loop [j 1] (when (< j (-vcount inits)) (w5-emit-idoor-test mb (-vnth inits j) env) (vs.jit.wasm-builder/i32-and mb) (recur (inc j))))
+  (let [rmt (w5-idoor-rmt node env rt) nb (nbinds node)]
+    ;; each guard from its binding's init where the let holds it, by w5-idoor-inits' own test (see its note)
+    (loop [i 0 k 0]
+      (when (< i nb)
+        (let [init (bind-init node i)]
+          (if (and (= (w5-init-mt init env) (w6-mt-host)) (w5-idoor-init? mb init env))
+            (do (w5-emit-idoor-test mb init env)
+                (when (> k 0) (vs.jit.wasm-builder/i32-and mb))
+                (recur (inc i) (inc k)))
+            (recur (inc i) k)))))
     (if (= (w6-valtype rmt) 0x7c) (vs.jit.wasm-builder/if-result-f64 mb) (vs.jit.wasm-builder/if-result-i32 mb))
     (w5-emit-loop-at1 mb node (w5-idoor-env node env cs) rmt)   ;; the typed copy (answers rmt: rt is set)
     (vs.jit.wasm-builder/wasm-buffer-else mb)

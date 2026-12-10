@@ -62,6 +62,7 @@ src/java/io/IOException.vs
 src/java/io/Reader.vs
 src/java/io/BufferedReader.vs
 src/java/lang/System.vs
+src/java/util/zip/CRC32.vs
 src/vs/base/thread.vs
 vendor/eve/adapters/core/vs/src/eve/host.vs
 vendor/eve/src/eve/fast_proto.cljc

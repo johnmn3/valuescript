@@ -39,7 +39,39 @@ serves:
 `resident-regions` (the working-set mechanism vs.tier's policy runs, C9/C10) and `page-window!`, `map-page!`,
 `tier-counts` (the disk tier past 2 GiB, C12: OP_PAGE remaps a window region over `DIR/page.<k>.bin`, k past slot 2046
 included, after syncing the region's present mapping; VS_EVE_WINDOW_MB bounds the resident bytes, never the total —
-the header comment of `vs-eve-host.c` is the op reference). `vs.eve-disk` (`vs/src/vs/eve_disk.vs`) is eve's format and protocol over it.
+the header comment of `vs-eve-host.c` is the op reference). `vs.atom` over `vs.base.atom` (`vs/src/vs/base/atom.vs`; was
+`vs.eve-disk`, `vs/src/vs/eve_disk.vs`) is eve's format and protocol over it.
+
+## eve's atoms are blocks (FORMAT-DECISIONS §13, 2026-12-02)
+
+A new atom — named or anonymous — is one class-0 block of the slab: `+0` the i32 `0x21`, `+4` the root pointer (the CAS
+word), `+8` the FNV-1a hash of its name (0 anonymous), `+12..+31` written 0. The registry (slot 0's map) maps a name to the
+block's reference `[0xEE 0xDB 0x21][block]`; a slot index there (a domain written before §13) still resolves to its slot,
+read and written as before. A value read here answers an atom as its handle `{:domain d :slot loc}` (a block's loc is
+`(- -1 block)`), swapped through the block's `+4` word with the slot protocol (the new root held before the CAS, the old
+one let go after a won CAS). This participant has no GC hook, so a handle holds no count and an anonymous atom keeps its
+maker's count for good (eve's rule for such a host). Storing an atom: its own domain only, never a slot atom, never a key
+or set element; as another atom's whole value always (the root's hold is the swap's own); inside a collection only where
+eve.tally counts the reference — its `:atom` kind, which the vendored eve (0.9.3.2) lacks: until the eve family is
+re-vendored and re-minted (docs/build.md, *The vendored eve*), such a store is refused by name rather than left
+uncounted. What that tally cannot read costs two more things, which no store of this participant's makes: a collection
+it frees lets none of its atoms go (a leak), and a node it path-copies hands its atom references to the copy uncounted —
+the count moves with the node, exact while that node has one holder; a node another value shares too can, once eve frees
+it, let the atom go once more than it is held. The re-mint closes all three.
+
+**Journaled domains.** eve's disk domains are journaled by default (`persistent-atom-domain`: `<base>.jlog`, eve's
+doc/jlog-redo-spec.md), and a recovery (an open no live process holds) folds the log's newest anchor and the records
+after it over the root's table and the atom blocks' root words. So this participant journals its commits through eve's
+own `eve.jlog` (over `eve.region` on these windows), as `eve.atom`'s writer does: the seq reserved after the old root is
+read and before the CAS, ABORT for a lost CAS, the COMMIT — its delta keyed by the slot, or by the block as `(- -1 block)`,
+and the redo of its new blocks and touched rows — or NOREDO after a force when it allocates in the coalesced class; then
+the wait until the prefix watermark passes it (the host's msync, `OP_SYNC`), and only then the old root let go. A block
+atom's making is its own COMMIT, durable before the atom can be named; a reservation past half the ring checkpoints
+first, and `close!` checkpoints as eve's close does (an ANCHOR with the BLK1 block statements, then the reader map and
+the root forced). Its open is eve's joiner's: under the recovery hold (`ROOT_HOLD` =
+`HOLD_RECOVERING`) a live domain is joined as it stands, and one no live process holds is recovered first — the prefix's
+redo replayed, the table and the block words laid, the records past the prefix voided, a fresh ANCHOR — before its slot
+is claimed inside the hold. A legacy `<base>.journal` is left to an eve process to migrate (the open refuses).
 
 ## The doorbell page (little-endian)
 

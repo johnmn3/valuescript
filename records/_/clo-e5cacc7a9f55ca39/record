@@ -1,0 +1,14 @@
+vs-record 1
+name clo-e5cacc7a9f55ca39
+source src/java/util/zip/CRC32.vs
+span sha256:41bc32a5c6ebc8d2f62958b3d047b6d17b1c4605b33d14abdbf3c8777094bd07 284
+module clo-e5cacc7a9f55ca39 clo-e5cacc7a9f55ca39.wasm sha256:f50451779747a51b76ea9739f12d20cd30f7f68ea1cae3d643d09b910ab31eac 2268 kind=1 cid=clo-e5cacc7a9f55ca39 capc=3 argc=1 arity=68
+leaf clo-e5cacc7a9f55ca39 0 "java.util.zip.CRC32/-table"
+leaf clo-e5cacc7a9f55ca39 1 "lookup-value"
+leaf clo-e5cacc7a9f55ca39 2 "mod"
+leaf clo-e5cacc7a9f55ca39 3 "aget"
+leaf clo-e5cacc7a9f55ca39 4 "nth"
+leaf clo-e5cacc7a9f55ca39 5 "quot"
+leaf clo-e5cacc7a9f55ca39 6 "java.util.zip.CRC32/-p32"
+layout value collection
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

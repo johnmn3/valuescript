@@ -1,0 +1,51 @@
+vs-record 1
+name eve.jlog/read-anchor
+source vendor/eve/src/eve/jlog.cljc
+span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
+module meta meta.wasm sha256:51affcbb7a9d8aa1fb702920ae42bff03eb04fc4705a8221aa14b307bc76dca4 1003 kind=0
+module fn fn.wasm sha256:9ef2c4862270a1e6108e09b8ff0a2f68fe81c03eb20a92366c53b30cc3fb3321 2650 kind=1 arity=66
+leaf meta 0 "eve.jlog/read-anchor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-anchor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The ANCHOR whose first slot is SEQ, its parts' bodies joined (an anchor that states many block atoms is a run of\x0a   slots, as a large commit is), with :cnt its slot count; nil when it is not a whole, valid ANCHOR."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01seq"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "\x02:mask"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.jlog/decode-at"
+leaf fn 5 "identity"
+leaf fn 6 "eve.jlog/K_ANCHOR"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:kind"
+leaf fn 9 "=="
+leaf fn 10 "\x02:part"
+leaf fn 11 "vs.core/num-zero?"
+leaf fn 12 "\x02:cnt"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "clo-42a7d51376817d93"
+leaf fn 17 "range"
+leaf fn 18 "mapv"
+leaf fn 19 "clo-acd0c37f8bf33be6"
+leaf fn 20 "every?"
+leaf fn 21 "\x02:body"
+leaf fn 22 "map"
+leaf fn 23 "eve.jlog/concat-bodies"
+inline eve.jlog/part-word
+inline eve.jlog/read-record
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

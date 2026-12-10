@@ -1,20 +1,30 @@
 assoc
 clojure.core/assoc!
 clojure.core/conj!
+clojure.core/deref
 clojure.core/first
+clojure.core/identical?
 clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/reduced?
+clojure.core/reset!
+clojure.core/rest
 clojure.core/seq
 clojure.core/transient
 clojure.core/unreduced
+<<<<<<<< HEAD:records/eve.net.ed25519/mod-l__line-fold2/deps
 clojure.core/vector?
 conj
+========
+>>>>>>>> origin/claude/cool-knuth-wto9wc:records/eve.net.ed25519/mod-l__zhsp-rel/deps
 eve.net.ed25519/L
 eve.net.ed25519/fdiv
 eve.net.ed25519/mod-l__line-fold2
+eve.net.ed25519/mod-l__zhsp-reduce
+eve.net.ed25519/mod-l__zhsp-rel
+eve.net.ed25519/reduce__zhcap
 list
 mmap/u8
 nth
@@ -23,6 +33,8 @@ reduce
 vec
 vs.core/bw-view
 vs.core/char-count
+vs.core/frame-slot-offset
+vs.core/lazy-seq?
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-equals
@@ -45,8 +57,9 @@ vs.core/rt-indexed?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-range-parts
-vs.core/rt-supersede
+vs.core/rt-var-of
 vs.core/rt-var-of-fn
 vs.core/split
 vs.macros/defn-core
 vs.macros/expand-auto-thread-first
+vs.macros/when-core

@@ -22,7 +22,6 @@ vs.compiler-utils/form-map
 vs.compiler-utils/form-nth
 vs.compiler-utils/fresh-label
 vs.compiler-utils/pair-form
-vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/body-has-anode-ctor

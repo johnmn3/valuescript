@@ -1,0 +1,35 @@
+vs-record 1
+name eve.jlog/fold-blocks
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module meta meta.wasm sha256:b2b38348a705fa2f95a607d529233f310f552b02709125b5c91028c20279f81f 1014 kind=0
+module fn fn.wasm sha256:d0fe02e8c818d258d15081e68c4315d372aa53643e91eb4a9fc31d27ad12aaa2 931 kind=1 arity=66
+leaf meta 0 "eve.jlog/fold-blocks"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fold-blocks"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "{loc [root hash]}: ANCHOR's block statements with RECS' (logical records, in log order) deltas keyed by block\x0a   applied \xe2\x80\x94 a making record states the new atom (root NIL), a commit its new root \xe2\x80\x94 the newest per block."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01anchor"
+leaf meta 12 "\x01recs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "clo-29eeed5866b79e60"
+leaf fn 2 "map"
+leaf fn 3 "eve.jlog/anchor-blocks"
+leaf fn 4 "into"
+leaf fn 5 "vs.core/prog-h-lin-asis?"
+leaf fn 6 "clo-2d5d93d19f0055c1"
+leaf fn 7 "reduce"
+leaf fn 8 "clo-9eace3b1f8f59930"
+leaf fn 9 "vs.core/prog-h-lin-seal"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

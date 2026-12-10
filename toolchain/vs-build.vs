@@ -1741,6 +1741,36 @@
     (req "dump" (+ id 2) "")
     [(mp/buf-str out) m i (+ id 2)]))
 
+(def ^:private eve-snap
+  "the records tree as an eve mint found it, before it removed the family (records/snapshot): carry-family-provenance!'s
+   old records"
+  (atom {}))
+
+(defn- carry-family-provenance!
+  "the family's records were removed before the write, so the write saw no old record and named every record its own
+   (a fresh-root record): each record at <out>/<rel> that had one before gets that record's provenance back — output the
+   old record's byte for byte keeps the old minter with this builder as a cutoff (records/carry-provenance!, the early
+   cutoff), output changed while its span and every stamped dependency stayed the same is marked diverged
+   (records/mark-divergence!). MEASURED before (2026-12-03 12:05 AM ET, eve-mint-par over toolchain/eve-closure.txt on
+   the pair ff7d2555465f66ff, the tree's builder of record 4e1d888718e303f1): all 7,819 family records were written as
+   ff7d2555's own, which made it the plurality minter, so the check took it as the builder of record and read 7,384
+   corpus records `unverified` (stale 7384, exit 1)"
+  [out snap rels minter tag]
+  (let [[names kept] (reduce (fn [[names kept] rel]
+                               (let [d (str out "/" rel) rp (str d "/record")]
+                                 (if (exists? rp)
+                                   (let [nm (:name (records/read-record (file/read-file rp))) old (first (get snap nm))]
+                                     (if (some? old)
+                                       (do (records/carry-provenance! d old)
+                                           [(conj names nm) (if (< (mp/index-of (file/read-file rp) (str "\nminter " minter) 0) 0) (inc kept) kept)])
+                                       [names kept]))
+                                   [names kept])))
+                             [[] 0] rels)
+        marked (records/mark-divergence! out snap names minter)]
+    (println (str tag ": provenance carried over the removal: " (count names) " records had one before · " kept
+                  " reproduced byte for byte (old minter, cutoff= this builder) · diverged " (count marked)))
+    (doseq [n (take 20 marked)] (println (str tag " DIVERGED " n ": span and dependencies unchanged, output changed — the emitters differ")))))
+
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
    (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
@@ -1958,15 +1988,36 @@
                 w))
             (vec (repeat n 0)) (text-lines (file/read-file (str wdir "/rows"))))))
 
+(defn- class-dep?
+  "does the file of text t (ns form f) use the Java class shim whose namespace is x (java.* / javax.*: a shim's namespace
+   is its class's name) by interop — its qualified name as a token (a constructor `x.`, a hint, a value), or its simple
+   name as a token where that resolves bare (java.lang.*, auto-imported, or a name the ns form imports)? An interop use
+   names no namespace and calls no `<ns>/`. MEASURED (2026-12-02 10:22 PM ET, eve-mint-par over toolchain/eve-closure.txt,
+   2 groups): group g0 never loaded ConcurrentHashMap.vs or System.vs, and its session answered E rows at
+   fast_proto.cljc's `(java.util.concurrent.ConcurrentHashMap.)` ('No matching ctor … taking 0 args') and atom.cljc's
+   `(System/getProperty prop)`."
+  [t f x]
+  (and (or (mp/starts-with? x "java.") (mp/starts-with? x "javax."))
+       (or (names-ns? t x false)
+           (let [d (loop [k (dec (count x))] (if (or (< k 0) (= (.charCodeAt x k) 46)) k (recur (dec k))))
+                 s (subs x (inc d))]
+             (and (> (count s) 0)
+                  (or (= (subs x 0 (inc d)) "java.lang.") (names-ns? f s false))
+                  (names-ns? t s false))))))
+
 (defn par-closures
-  "eve-mint-par closures: each list file's closure (itself, the list's first, and every earlier file whose namespace
-   its ns form names or its body calls by `<ns>/`; a template edge's file's too) and its byte count"
+  "eve-mint-par closures: each list file's closure (itself, the list's first, every earlier file whose namespace its ns
+   form names or its body calls by `<ns>/`, and every earlier Java class shim it uses by interop (class-dep?); a template
+   edge's file's too) and its byte count"
   [root lst edges]
   (let [txt (mapv (fn [p] (file/read-file (str root "/" p))) lst)
         nss (mapv ns-name-of txt)]
     [(reduce (fn [clos i]
                (let [t (nth txt i) f (ns-form-text t)
-                     c (reduce (fn [c j] (let [x (nth nss j)] (if (and x (or (names-ns? f x false) (names-ns? t x true))) (into c (nth clos j)) c)))
+                     c (reduce (fn [c j] (let [x (nth nss j)]
+                                           (if (and x (or (names-ns? f x false) (names-ns? t x true) (class-dep? t f x)))
+                                             (into c (nth clos j))
+                                             c)))
                                #{i 0} (range i))
                      c (reduce (fn [c j] (into c (nth clos j))) c (get edges i))]
                  (conj clos c)))
@@ -2026,10 +2077,11 @@
 
 (defn eve-mint-par
   "toolchain/eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <tree>]
-   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]: the plan printed as its EVE-PAR lines;
-   the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its own copy of
-   out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check, stamps,
-   check (in process)"
+   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
+   its EVE-PAR lines; the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its
+   own copy of out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check,
+   stamps, check (in process). --sessions-only stops after the sessions (their dumps checked) and --write-only is the
+   rest over the same work dir: a mint whose sessions and write together outlast one process's run splits in two"
   [tool-tree cwd args]
   (when (< (count args) 3) (println "usage: eve-mint-par <list> <out-root> <work> [options]") (System/exit 2))
   (let [[lst out work] (mapv (fn [x] (normpath cwd x)) (take 3 args))
@@ -2038,6 +2090,7 @@
                 (let [x (first a)]
                   (cond (= x "--plan-only") (recur (rest a) (assoc o :plan-only true))
                         (= x "--write-only") (recur (rest a) (assoc o :write-only true))
+                        (= x "--sessions-only") (recur (rest a) (assoc o :sessions-only true))
                         (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices"} x) (recur (drop 2 a) (assoc o x (second a)))
                         :else (fail (str "eve-mint-par: unknown option " x))))))
         root (normpath cwd (get o "--root")) k (parse-long (get o "--groups")) jobs (parse-long (get o "--jobs"))
@@ -2111,9 +2164,15 @@
           res (mapv (fn [g] (get @res g)) (range (count groups)))]
       (when (some (fn [r] (or (> (:e r) 0) (not= (:rc r) 0) (not (:dumped r)))) res)
         (println "EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)") (System/exit 1))
-      (let [srcs (set L) [names sources dirs] (record-sources out)
+      (when (:sessions-only o)
+        (println (str "EVE-PAR: sessions only — " (count res) " dumps in " work " (sessions " (mp/py-fixed t-ses 0) " s); the write is --write-only over it"))
+        (System/exit 0))
+      ;; the tree before the removal (records.py snapshot): each record's provenance is carried across it below
+      (let [snap (records/snapshot out)
+            srcs (set L) [names sources dirs] (record-sources out)
             gone (count (filter (fn [k2] (when (contains? srcs (mp/buf-get sources k2)) (delete-tree! (mp/buf-get dirs k2)) true)) (range (mp/buf-n names))))]
-        (println (str "EVE-PAR: " gone " records of the list's sources removed from " out " before the write")))
+        (println (str "EVE-PAR: " gone " records of the list's sources removed from " out " before the write"))
+        (reset! eve-snap snap))
       ;; the write: each group into its own copy of the tree, then its owned sources' records into out-root
       (let [t0 (now-s)
             van (str work "/vanames")
@@ -2182,6 +2241,7 @@
                                         [xn xd] (get (:copies acc) (:g r))))
                               [0 0] res)]
           (println (str "EVE-PAR XCHECK: " xn " non-owned copies compared with their owners' · " xd " differ")))
+        (carry-family-provenance! out @eve-snap (map (fn [[rel _]] rel) taken) minter "EVE-PAR")
         (let [t-write (secs t0)
               rc1 (records/stamps root out)
               rc2 (records/check root out nil)]

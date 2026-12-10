@@ -286,14 +286,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; below recursed class-name-of -> vector? -> prog-h-implements? -> the hook -> class-name-of until the stack ran out
     (and (vs.core/prog-h-struct? x) (string? (vs.core/prog-h-vs-type x)))
     (type-key->class-name (vs.core/prog-h-vs-type x))
+    ;; a sorted map is asked nothing, as core.vs prog-h-vs-type asks it nothing: its lookup is a tree search, its
+    ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
+    ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
+    ;; java.lang.Number"; Clojure 1.12.0 answers false
     (map? x)
-    (let [t (vs.core/-c2-get3 x :vs-type nil)]
-      (cond
-        (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
-        (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
-        (sorted? x) "clojure.lang.PersistentTreeMap"
-        (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
-        :else "clojure.lang.PersistentHashMap"))
+    (if (sorted? x)
+      "clojure.lang.PersistentTreeMap"
+      (let [t (vs.core/-c2-get3 x :vs-type nil)]
+        (cond
+          (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
+          (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+          (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+          :else "clojure.lang.PersistentHashMap")))
     (boolean? x) "java.lang.Boolean"
     (= (type x) "bigint") "clojure.lang.BigInt"  ; `type` is core's here: vs.* is outside the Java lowering
     (vs.core/rt-ratio? x) "clojure.lang.Ratio"  ; the exact numbers (UP1 A2)

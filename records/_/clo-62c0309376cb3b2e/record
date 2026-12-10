@@ -1,0 +1,19 @@
+vs-record 1
+name clo-62c0309376cb3b2e
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+module clo-62c0309376cb3b2e clo-62c0309376cb3b2e.wasm sha256:8efd00ee38cb69a7ef54380af6e80b4b2de6e1c69b957c7baceed12eb7f64222 2746 kind=1 cid=clo-62c0309376cb3b2e capc=1 argc=2 arity=67
+leaf clo-62c0309376cb3b2e 0 "nth"
+leaf clo-62c0309376cb3b2e 1 "vs.core/num-zero?"
+leaf clo-62c0309376cb3b2e 2 "vs.core/num-bnot"
+leaf clo-62c0309376cb3b2e 3 "eve.vec/MASK"
+leaf clo-62c0309376cb3b2e 4 "lookup-value"
+leaf clo-62c0309376cb3b2e 5 "vs.core/rt-lng-bits"
+leaf clo-62c0309376cb3b2e 6 "vs.core/num-mul"
+leaf clo-62c0309376cb3b2e 7 "eve.deftype-proto.alloc/node-i32"
+leaf clo-62c0309376cb3b2e 8 "eve.vec/SHIFT_STEP"
+leaf clo-62c0309376cb3b2e 9 "vs.core/num-sub"
+leaf clo-62c0309376cb3b2e 10 "eve.vec/NODE_SIZE"
+leaf clo-62c0309376cb3b2e 11 "vs.core/num-min"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

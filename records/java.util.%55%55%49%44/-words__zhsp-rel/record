@@ -1,0 +1,16 @@
+vs-record 1
+name java.util.UUID/-words__zhsp-rel
+source src/java/util/UUID.vs
+span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
+module value value.wasm sha256:26671203407eaa202782aaee0e8dffd4e494d6cb123614a7361570723736d1d5 518 kind=2 fname=java.util.%55%55%49%44%2freduce__zhcap
+module fn fn.wasm sha256:542ff587cdf3881269a619ddada958e436c62b3bcaa86658ae7d51fec4eff4b0 642 kind=1 arity=65
+leaf value 0 "java.util.UUID/reduce__zhcap"
+leaf value 1 "reduce"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf fn 0 "vs.core/lazy-seq?"
+leaf fn 1 "reset!"
+inline java.util.UUID/-words__zhsp-rel
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c3fb57500c70c18f
+source src/java/util/zip/CRC32.vs
+span sha256:a1f0a2a2a6f6e3d6e15c3548c354e92c5b2b87686204bb0bc42727dcdd4f264c 484
+module clo-c3fb57500c70c18f clo-c3fb57500c70c18f.wasm sha256:f80a72488c38abe85ba8a087de74a8bde622bff144a08f3c7d1e3029e74241b6 653 kind=1 cid=clo-c3fb57500c70c18f capc=0 argc=2 arity=66
+leaf clo-c3fb57500c70c18f 0 "number?"
+leaf clo-c3fb57500c70c18f 1 "java.util.zip.CRC32/-byte!"
+leaf clo-c3fb57500c70c18f 2 "alength"
+leaf clo-c3fb57500c70c18f 3 "java.util.zip.CRC32/-range!"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

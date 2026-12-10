@@ -1,0 +1,24 @@
+vs-record 1
+name java.util.zip.CRC32/-range!
+source src/java/util/zip/CRC32.vs
+span sha256:41bc32a5c6ebc8d2f62958b3d047b6d17b1c4605b33d14abdbf3c8777094bd07 284
+order 1000000
+module fn fn.wasm sha256:0449368e383af2cf0a3c70cefc2b9702f91d80f1c6ff9a864dc95b85c50f024e 1443 kind=1 arity=68
+leaf fn 0 "less-than"
+leaf fn 1 "alength"
+leaf fn 2 "greater-than"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-win-open"
+leaf fn 10 "vs.core/rt-win-q1"
+leaf fn 11 "vs.core/rt-win-q2"
+leaf fn 12 "\x02:state"
+leaf fn 13 "get"
+leaf fn 14 "clo-e5cacc7a9f55ca39"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt2"
+layout value collection
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

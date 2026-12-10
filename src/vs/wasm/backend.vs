@@ -2369,11 +2369,19 @@
                   0)))
 (defn d-emit-idoor
   "w5-emit-idoor: THE INT LOOP DOOR (jw/w5-idoor-cands decides) — the candidates' guards ANDed, then `if (result rmt)` over
-   the typed copy and the loop as it was, each at rmt -> [form rmt]"
+   the typed copy and the loop as it was, each at rmt -> [form rmt]. Each guard is read from its binding's init where
+   the let holds it (jw/bind-init: the node's own offset), picked by jw/w5-idoor-inits' own test, in binding order —
+   never through the inits vector: its read (jw/-vnth of an accumulator, a raw int returned boxed) hands the node back
+   inside an INT32 box, and d-idoor-test's caller-trust `call-arg` reads the box as an IRCall (jw/w5-idoor-inits)"
   [cx node env rt cs]
-  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits (cx-mb cx) node env cs)
-        g (loop [j 1 g (d-idoor-test cx (jw/-vnth inits 0) env)]
-            (if (< j (jw/-vcount inits)) (recur (inc j) (cu/dsl-list3 'wasm/bit-and g (d-idoor-test cx (jw/-vnth inits j) env))) g))]
+  (let [mb (cx-mb cx) rmt (jw/w5-idoor-rmt node env rt) nb (jw/nbinds node)
+        g (loop [i 0 g nil]
+            (if (< i nb)
+              (let [init (jw/bind-init node i)]
+                (recur (inc i) (if (and (= (jw/w5-init-mt init env) host-type) (jw/w5-idoor-init? mb init env))
+                                 (let [t (d-idoor-test cx init env)] (if (nil? g) t (cu/dsl-list3 'wasm/bit-and g t)))
+                                 g)))
+              g))]
     (cu/pair (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype rmt)) g
                            (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-idoor-env node env cs) rmt))
                            (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-idoor-env node env (jw/-vempty)) rmt)))

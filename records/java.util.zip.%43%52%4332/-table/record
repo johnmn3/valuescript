@@ -1,0 +1,12 @@
+vs-record 1
+name java.util.zip.CRC32/-table
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module value value.wasm sha256:2968d5d6f46c7b5eb4f6c378e0820ad15946372b0a83ca892880a8fd2fb32c8e 626 kind=2
+leaf value 0 "java.util.zip.CRC32/-table"
+leaf value 1 "clo-8417aece87db4443"
+leaf value 2 "range"
+leaf value 3 "vec"
+leaf value 4 "vs.core/rt-def-set!"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
