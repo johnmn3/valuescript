@@ -701,6 +701,13 @@ while IFS= read -r w; do
 done < <(find "$packc/run-keep" -name '*.wasm' 2>/dev/null)   # run-keep (VS_RUN_KEEP, run.vs mesh-exec): the -e forms' and the fixture's threads modules
 # (vs/run-e and vs/compile, harvested here before, are gone with the run caches, 7c9f3f743fe: the packs of builds 10-15,
 # 2026-12-09, carried 0 objects and their fresh-clone gates failed file-run, run and eval-file on "exited 69")
+# the fixture's threads modules whole (prebuilt/<key>/<host>/module.so, keyed by the module's bytes), as gate-hello is:
+# under VS_AOT_NO_COMPILE vs-aot loads a whole prebuilt or refuses, it does not link from objects. MEASURED
+# 2026-12-10: the pack of 691cabd1dce carried the objects, and its fresh-clone gate failed file-run, run and
+# eval-file on "VS_AOT_NO_COMPILE: no prebuilt for hello.threads.wasm".
+while IFS= read -r w; do
+  install_obj "$w" gate-run || gap "fixture threads module: $w"
+done < <(find "$packc/run-keep" -name 'hello.threads.wasm' 2>/dev/null)
 echo "build-and-pack: -e tier-up objects: $(find "$eobj" -name '*.o' | wc -l | tr -d ' ') in $eobj ($(du -sh "$eobj" | cut -f1))"
 # A pack with no objects makes a fresh install's `vs <file>` and `vs run` compile the whole system: no pack, not a GAP.
 [ "$(count_files "$eobj" '*.o')" -gt 0 ] || { echo "build-and-pack: no -e tier-up objects in $eobj: refusing to pack" >&2; exit 1; }
