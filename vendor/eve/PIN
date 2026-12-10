@@ -3,6 +3,11 @@
 # apps/network-atoms/src/eve/net/{atom,blobs,gateway,route,snapshot,wire}.cljc: synced to eve 84d20dbf (the v2 wire: XXH3-128 addresses, SHA-256 seals; 2026-12-08)
 # apps/network-atoms/src/eve/net/{atom,blobs,route,wire}.cljc: synced to eve 33fab909 (the block root, its claim hook and the stamped root blob kind; 2026-12-08)
 # apps/network-atoms/src/eve/net/{atom,blobs,codec,route}.cljc: synced to eve 2bb3274b (the RECORD blob kind 4: an attested record's image and band, sealed together; 2026-12-08)
+# apps/network-atoms/src/eve/net/{blobs,route}.cljc: synced to eve 2c57d10d (the packed block kind 5: small value children inline; 2026-12-09)
+# apps/network-atoms/src/eve/net/blobs.cljc: synced to eve cdc474d7 (each 100 presigned just before its own requests; 2026-12-09)
+# adapters/dom/vs/src/eve/dom/vs_host.vs: :array? from eve d52c8288 (a growable array, vs.cljs/array-of's tagged map, is an array; 2026-12-09)
+# apps/network-atoms/src/eve/net/blobs.cljc: synced to eve 2e14cf30 (a PUT batch's bodies built before its URLs are signed; 2026-12-09)
+# adapters/crypto/vs/src/eve/crypto.vs: xxh3-128 on the kernel's row, from eve 67a4d575 (E1; 2026-12-09)
 # adapters/types/vs/src/eve/types.vs: synced to eve b95a2f0c (vs-core-interfaces upstreamed, with clojure.lang.IAtom / IAtom2; 2026-12-08)
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
@@ -26,8 +31,8 @@ dd7cd27988a262ac63d44d2f89da492717d57b47 adapters/crypto/portable/src/eve/net/po
 783ea80067e4318f81c46059f7a048a793fa4bad adapters/crypto/portable/src/eve/net/sha256.cljc
 b2ebe9c9c40371be3cc6cbe92ce0bd325f8e124b adapters/crypto/portable/src/eve/net/sha512.cljc
 3df01118e2006d6c8943d379eca89838269e8ca5 adapters/crypto/portable/src/eve/net/xxh3.cljc
-3c1c78f88195454e9923f48916dc5d3a61a4d6c0 adapters/crypto/vs/src/eve/crypto.vs
-643519259169f3b45273519fcbf9f326470f8632 adapters/dom/vs/src/eve/dom/vs_host.vs
+8675222023764220233ce3f65b37493a2375779f adapters/crypto/vs/src/eve/crypto.vs
+0da42e15e0a470ced96f05feb3d6ec96e71aca24 adapters/dom/vs/src/eve/dom/vs_host.vs
 10a11f3ecb5d38eb5bb5c2ff05d759ccfc1a9f2f adapters/encoding/vs/src/eve/encoding.vs
 6bd23309f290fc63d5cbfb4e5b1f6dd6a261f760 adapters/flat-io/portable/src/eve/flat_io.cljc
 12b824487b9196bc30ca0e943a60790b70f4f0f9 adapters/flat-io/portable/src/eve_flat_io_lpy.py
@@ -54,7 +59,7 @@ ca493576794b9c0101b9b640dda4efddbc985401 apps/aegis/src/eve/aegis/h2c.cljc
 c6259de5ec5b5d44a58ab5244e961d0cc1e09845 apps/aegis/src/eve/aegis/rsabssa.cljc
 4b199a54d0f36ddd29a501c0ef172c4cc7abc862 apps/aegis/src/eve/aegis/session.cljc
 1635dcb74c964c9e0e756ce337165e0d9f248516 apps/network-atoms/src/eve/net/atom.cljc
-4bbc678cb67f882adf121c4d84c00b950798d097 apps/network-atoms/src/eve/net/blobs.cljc
+359c17fdeecfbb1d159c0f2851df97c19b3a323c apps/network-atoms/src/eve/net/blobs.cljc
 353fbc437bcbb1dc9942b2950f922e7006f0ce8e apps/network-atoms/src/eve/net/broker.cljc
 67c84a042113120787afe051f11cfd5deae01a8f apps/network-atoms/src/eve/net/broker_disk.cljc
 95b0af9dfea65a36a716a09daea3239f3672ca55 apps/network-atoms/src/eve/net/codec.cljc
@@ -64,7 +69,7 @@ cfc8ebeacbbf0b16224cc22a2b05eaacae1e032f apps/network-atoms/src/eve/net/gateway.
 e0b904dc9cabb336078a1cc7ebcec33e968bc50f apps/network-atoms/src/eve/net/pages.cljc
 2c4dd8fef95793195d10d7fe92251df564d3c09a apps/network-atoms/src/eve/net/platform.cljc
 9b460d6eb54ad422b5f2b23487bc123a3e9d60fb apps/network-atoms/src/eve/net/presign.cljc
-1974d8822af2a7b4770bc630c95ffa36de005b60 apps/network-atoms/src/eve/net/route.cljc
+7d8109c00f42d619743e7e939fd37a83ebcfb72f apps/network-atoms/src/eve/net/route.cljc
 150d91129c4ccf0583d966430cfb6593b96fd594 apps/network-atoms/src/eve/net/run.cljc
 d7038bdc7d91bd1d2ad9e33b264c99eb1e4773fb apps/network-atoms/src/eve/net/snapshot.cljc
 ca70f13fbc0a51f18b85a7f84de9f651d1849e19 apps/network-atoms/src/eve/net/store.cljc
@@ -176,3 +181,8 @@ bac6436181d959e1bdeb2fb65672623a219fffe3 src/eve/uuid.cljc
 943e2ba9bb762b2524743f0e7bb5e6b2824a124f src/eve/vec.cljc
 22fc400b7d6fa8f2dbc0482373f037b5a4e59899 src/eve/view.cljc
 91090b60e05c7e9e738d2ccb18280b3452167a68 src/eve/wire.cljc
+# adapters/crypto/**, apps/aegis/src/eve/aegis/{ballot,claims,clsag,commit,h2c,hpke,merkle,regions,rsabssa,session}.cljc, apps/network-atoms/src/eve/net/*.cljc, src/eve/{bin,crypto_io,digest,keyring,flat/check,flat/chunk,net/bytes,net/json,net/u64,deftype_proto/serialize}.cljc, adapters/encoding/vs/src/eve/encoding.vs: synced to eve 05958196 (unfuck/u2: bytes are eve.bin binaries, not vectors of 0..255; 2026-12-09)
+# adapters/http/vs/src/eve/http.vs: LOCAL EDIT in valuescript (U8, 2026-12-09), to upstream — a request body of :body-as :bytes goes raw as a binary (no b64 round trip), :as :bytes answers an eve.bin binary over the bridge's raw body; the old b64->array mapped unchecked-byte over enc/b64->bytes, which U2 made a byte-array
+# adapters/core/vs/src/eve/host.vs: synced to eve 05958196 (eve.host/try-any, which eve's 228d8436 added and U2's src/eve/flat/chunk.cljc calls; U8 2026-12-09 — the 38-file U2 sync left it at the pin, and the eve mint answered chunk's try-any forms 'unsupported form catch')
+# src/eve/deftype_proto/data.cljc, src/eve/hamt_util.cljc, adapters/xxh3/portable/src/eve/xxh3.cljc (new), hosts.edn's :vs row (+ adapters/xxh3/portable/src): synced to eve 05958196 (U8 2026-12-09) — U2's src/eve/flat/chunk.cljc calls eve.deftype-proto.data/atom-ref? and src/eve/bin.cljc eve.hamt-util/key-hash, which these pin versions lacked (a :redef link answered 'unresolved callee' for both); hamt-util's key-hash requires eve.xxh3, the inbuilt (portable) root
+# adapters/types/vs/src/eve/types.vs: LOCAL EDIT in valuescript (U8, 2026-12-10), to upstream — host-type carries the type's own Object equals into the VS deftype (with-equals): VS's = on a deftype reads its IPersistentCollection equiv, else its own equals (valuescript src/vs/interop.vs -jequals), and translate-protos keeps only toString/hashCode, so eve.bin's Bin compared by its fields — a slice never equalled the same bytes from unhex (valuescript test/vs/eve_bin_equiv_test.vs: 9 passed, 2 failed before), eve.net.codec's prefix? read scalar bands as references (net_block_root_test: route: no route for seal d1d0d0d0…). Slab types (map, vec, set, list, array) are unchanged: their equals call JVM statics.

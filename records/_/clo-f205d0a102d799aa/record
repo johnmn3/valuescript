@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f205d0a102d799aa
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:7b661aa9e33aac397ea788bae5bb0a186de71b9319f6688638b9dbaefcadbd5c 640
+module clo-f205d0a102d799aa clo-f205d0a102d799aa.wasm sha256:4a61d617faf18b82922168fd6f2a4ace3849cf2a2bce8b934cc0f87b2c9e16d9 684 kind=1 cid=clo-f205d0a102d799aa capc=0 argc=1 arity=65
+leaf clo-f205d0a102d799aa 0 "vs.core/num-bnot"
+leaf clo-f205d0a102d799aa 1 "vs.core/rt-lng-bits"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

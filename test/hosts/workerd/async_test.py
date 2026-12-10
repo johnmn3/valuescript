@@ -45,6 +45,8 @@ def main():
         C.check("vs.cf.kv connect's `list` answers the page through the facade (the key just put, complete)",
                 (r.get("list") or {}).get("names") == ["greeting"] and (r.get("list") or {}).get("complete") is True, (r, w.stderr_text()[:600]))
         C.check("the Durable Object stub call answered", r.get("do") == "the object answers" and r.get("do-status") == 200, r)
+        C.check("U1: :as :bytes answers the 256 byte values as a binary", r.get("bytes-get") == "200|true|256|true", r)
+        C.check("U1: a binary body goes as its bytes and comes back a binary", r.get("bytes-post") == "200|true|256|true", r)
     finally:
         if w:
             w.stop()

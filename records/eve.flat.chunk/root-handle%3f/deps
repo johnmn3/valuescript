@@ -3,6 +3,7 @@ clojure.core/merge
 eve.flat.chunk/-hctx
 eve.flat.chunk/-hoff
 eve.flat.chunk/IHandlePos--vs-sat?
+eve.flat.chunk/IRowHandle--vs-sat?
 eve.flat.chunk/RecordSource
 eve.flat.chunk/RowSource
 eve.flat.source/-sister-source

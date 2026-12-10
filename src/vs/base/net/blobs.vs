@@ -6,7 +6,8 @@
    (vs.net.coordinator) and there is no /blob/<sha> endpoint.
 
    NATIVE. Like vs.net.coordinator this is `.vs` end to end and loads on the shipped CLI: no plain object, typed array,
-   WeakMap or Promise. The wire is a `vs.host` `fetch` op (a GET answered :as :b64, a PUT with :body-as :b64), so every
+   WeakMap or Promise. The wire is a `vs.host` `fetch` op — a GET answered :as :bytes, a PUT whose :body is the blob's
+   binary: the bytes cross the bridge as bytes, raw, no base64 on the way (vs.host THE WIRE, U1 2026-12-09) — so every
    function is synchronous — it returns its value, not a Promise. A config carries :presign — (fn [mode shas] {sha
    url}), vs.net.coordinator/presigner over the broker's /presign (B-creds, WIRE.md §8): the client holds no key id and
    no secret and signs nothing; and it may carry :fetch, a function [url init] answering {:status :headers :body},
@@ -33,8 +34,9 @@
   (:require [vs.host :as host]
             [vs.net.s3-sign :as s3]
             [vs.base.net.crypto :as crypto]
-            [vs.base.net.wire :as coord]
+            [vs.base.net.wire :as coord]   ; (its base64 is no longer this namespace's wire: bytes cross as bytes)
             [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
+            [eve.bin :as eb]
             [eve.net.codec :as codec]))
 
 ;; ── option reading ──────────────────────────────────────────────────
@@ -50,10 +52,16 @@
        (if (nil? v) dflt v)))))
 
 (defn- -bin
-  "the bytes of x as a binary, read in place below: a binary as it is, a byte string's bytes (one copy), a vector of
+  "the bytes of x as a binary, read in place below: a binary as it is, eve's binary (eve.bin's Bin) the B1 it views (its
+   chunk when it views all of it, else the kernel's cut of its bytes), a byte string's bytes (one copy), a vector of
    0..255, nil as empty (vs.base.bin/bin)"
   [x]
-  (bytes/bin x))
+  (if (eb/bin? x)
+    (let [c (.-c x) off (.-off x) n (eb/length x)]
+      (if (binary? c)
+        (if (and (zero? off) (= n (count c))) c (vs.core/rt-bin-sub c off (+ off n)))
+        (binary (eb/->bytes x))))
+    (bytes/bin x)))
 
 (defn- -ints [x] (bytes/ints (-bin x)))
 
@@ -177,14 +185,25 @@
   (or (= got sha)
       (let [p (-bin plain)] (and (pos? (bytes/len p)) (= 0xED (bytes/at p 0)) (= sha (-xor-ee-hex got))))))
 
+(defn- -body-bytes
+  "the bytes of a GET's answer asked :as :bytes: its :body, a binary (the bridge's raw tail). Any other body — base64 or
+   UTF-8 text — is a host that did not answer bytes, refused by name"
+  [sha resp]
+  (let [b (:body resp)]
+    (if (binary? b)
+      b
+      (throw (ex-info (str "blob " (subs sha 0 (min 16 (count sha))) "…: the host answered no bytes for :as :bytes (a "
+                           (if (string? b) "text" (pr-str (type b))) " body)")
+                      {:sha sha :type :not-bytes})))))
+
 (defn- -plain-of
-  "the plaintext bytes of `sha`'s blob from the store's response to its GET (:as :b64): decrypted under `ctx`, checked
+  "the plaintext bytes of `sha`'s blob from the store's response to its GET (:as :bytes): decrypted under `ctx`, checked
    against the address"
   [sha ctx resp]
   (let [status (:status resp)]
     (if (not (and (>= status 200) (< status 300)))
       (throw (ex-info (str "Blob fetch failed: " (subs sha 0 (min 16 (count sha))) "... -> " status) {:status status :sha sha}))
-      (let [wire (coord/base64-decode (:body resp))
+      (let [wire (-body-bytes sha resp)
             plain (-bin (if (-has-gak? ctx) (crypto/crypt-blob ctx wire) wire))
             got (sha256-hex plain)]
         (if (address-ok? sha got plain)
@@ -194,7 +213,7 @@
 (defn- -fetch-plain!
   "fetches `sha` through `url` (a presigned GET), decrypts under `ctx`, checks the address: the plaintext bytes"
   [sha s3-config ctx url]
-  (-plain-of sha ctx (-http s3-config url {:method "GET" :as :b64})))
+  (-plain-of sha ctx (-http s3-config url {:method "GET" :as :bytes})))
 
 (defn- -fetch-blob!
   "fetches `sha` through `url` (a presigned GET), decrypts under `ctx`, checks the address, loads it: the offset"
@@ -216,18 +235,19 @@
   "the bytes of the blob under `sha` (a binary), fetched through a presigned GET and checked against their address —
    NOT adopted: a blob that is no block (a graft, vs.net.graft) is read this way"
   [sha s3-config]
-  (let [resp (-http s3-config (-url s3-config "read" sha) {:method "GET" :as :b64})
+  (let [resp (-http s3-config (-url s3-config "read" sha) {:method "GET" :as :bytes})
         status (:status resp)]
     (if (not (and (>= status 200) (< status 300)))
       (throw (ex-info (str "Blob fetch failed: " (subs sha 0 (min 16 (count sha))) "... -> " status) {:status status :sha sha}))
-      (let [plain (-bin (coord/base64-decode (:body resp)))
+      (let [plain (-body-bytes sha resp)
             got (sha256-hex plain)]
         (if (= got sha)
           plain
           (throw (ex-info (str "blob hash mismatch: asked for " sha ", received " got) {:sha sha :got got})))))))
 
 (defn fetch-images
-  "{sha image} of every sha — the blob's plaintext as a vector of 0..255 — fetched through ONE presign call and a GET
+  "{sha image} of every sha — the blob's plaintext as eve's binary (eve.bin's view over the B1, no copy: eve.net.codec
+   takes binaries since eve's U2) — fetched through ONE presign call and a GET
    each, the GETs in flight together (-http-all), decrypted under `ctx` when it carries a gak, each checked against its
    address (`blob hash mismatch`; a SET root's: XOR 0xEE…). NOT adopted: the network atom's reader decodes them
    (eve.net.codec, vs.net.remote-atom)"
@@ -237,8 +257,8 @@
      {}
      (let [shas (vec (distinct shas))
            urls (-urls s3-config "read" shas)
-           rs (-http-all s3-config (mapv (fn [sha] [(-url-in urls sha "read") {:method "GET" :as :b64}]) shas))]
-       (into {} (map (fn [sha r] [sha (bytes/ints (-plain-of sha ctx r))]) shas rs))))))
+           rs (-http-all s3-config (mapv (fn [sha] [(-url-in urls sha "read") {:method "GET" :as :bytes}]) shas))]
+       (into {} (map (fn [sha r] [sha (let [p (-plain-of sha ctx r)] (eb/view-bytes p 0 (count p)))]) shas rs))))))
 
 (defn fetch-tree
   "`have` ({key image}) with every block reachable from `roots` (keys) fetched: fetch-images a level — one presign call
@@ -275,7 +295,7 @@
        (let [base (-bin data)
              payload (if (-has-gak? ctx) (crypto/crypt-blob ctx base) base)
              url (-url s3-config "write" sha)
-             resp (-http s3-config url {:method "PUT" :body (coord/base64-encode payload) :body-as :b64
+             resp (-http s3-config url {:method "PUT" :body payload
                                         :headers {"Content-Type" "application/octet-stream"}})
              status (:status resp)]
          (if (and (>= status 200) (< status 300))
@@ -305,8 +325,8 @@
                 puts (-http-all s3-config
                                 (mapv (fn [[k d]]
                                         [(-url-in wu k "write")
-                                         {:method "PUT" :body-as :b64 :headers {"Content-Type" "application/octet-stream"}
-                                          :body (coord/base64-encode (-bin d))}])
+                                         {:method "PUT" :headers {"Content-Type" "application/octet-stream"}
+                                          :body (-bin d)}])
                                       missing))]
             (doseq [[[k _] r] (map vector missing puts)]
               (when-not (and (>= (:status r) 200) (< (:status r) 300))

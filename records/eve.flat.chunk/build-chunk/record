@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/build-chunk
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:0d977d241b6a24936279a6301b5663c0bb278b361c93cff81855e449305c14fd 3659
+span sha256:aed49cae5af1c7c623703591c5f5cfdc3225585a8deaffd3b27559280bb10dda 3479
 module meta meta.wasm sha256:32b74366b8d101ef7e0dccde6a7a7615ebe6853743a20a1861948c77e45228bd 1832 kind=0
 module fn fn.wasm sha256:7422875c7ed54c52294d272c30be68b0609b30836424e0d23c4c6b5084b89d68 26253 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/build-chunk"
@@ -89,4 +89,4 @@ inline eve.flat-io/buf-u16
 inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

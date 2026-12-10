@@ -31,7 +31,7 @@ module meta.23 meta.23.wasm sha256:679526c221c847ca701455630edda067d5489d1f2b036
 module meta.24 meta.24.wasm sha256:52c8dc7b6086a235a28707f977c0014da647c175f6f52ed0f2e7b343e5c52e07 853 kind=0
 module meta.25 meta.25.wasm sha256:f374c8b7a45ade36f01131e09e7b581bca43839d6b5b10943aa873b97c9d0cf8 568 kind=0
 module meta.26 meta.26.wasm sha256:5aabc96db9e881e10e906fe0eac1f8297808f26c305416ce05435d248ec7390f 867 kind=0
-module meta.27 meta.27.wasm sha256:283d75a911e45755463b6c7d5f328d4bae475fab14b28a5dbebdde7802350b6f 1621 kind=0
+module meta.27 meta.27.wasm sha256:dc1f69ed1896c2a4e906634d2d032520ab710b43b4efd595f335d709010353dd 1661 kind=0
 leaf value 0 "eve.rseq/RSeq--vs-shape"
 leaf value 1 "eve.rseq/RSeq"
 leaf value 2 "ci"
@@ -321,8 +321,9 @@ leaf meta.27 29 "toString"
 leaf meta.27 30 "clo-cd80daa6a34eb563"
 leaf meta.27 31 "hashCode"
 leaf meta.27 32 "clo-e3726cad07fd870c"
-leaf meta.27 33 "vs.core/rt-kvmap-own"
-leaf meta.27 34 "zipmap"
-leaf meta.27 35 "vs.interop/register-class!"
+leaf meta.27 33 "equals"
+leaf meta.27 34 "vs.core/rt-kvmap-own"
+leaf meta.27 35 "zipmap"
+leaf meta.27 36 "vs.interop/register-class!"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

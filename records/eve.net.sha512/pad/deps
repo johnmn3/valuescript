@@ -1,6 +1,6 @@
 clojure.core/merge
 conj
-eve.net.u64/be-bytes
+eve.net.sha512/be-bytes
 eve.net.u64/from-int
 into
 list

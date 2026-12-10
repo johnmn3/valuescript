@@ -1,6 +1,9 @@
 clojure.core/merge
+eve.crypto/out
+eve.crypto/vints
 eve.net.portable-crypto/sha384
 list
+vs.base.bin/of-ints
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

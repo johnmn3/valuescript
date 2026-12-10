@@ -1,0 +1,9 @@
+vs-record 1
+name clo-415b5d38a477f21d
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-415b5d38a477f21d clo-415b5d38a477f21d.wasm sha256:bc1c2aab2d50fbf34e19bea5e6214533cc45e2fac7008f783c53874255de65d0 570 kind=1 cid=clo-415b5d38a477f21d capc=1 argc=1 arity=66
+leaf clo-415b5d38a477f21d 0 "clo-ec973d22be0b2b73"
+leaf clo-415b5d38a477f21d 1 "lazy-seq*"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

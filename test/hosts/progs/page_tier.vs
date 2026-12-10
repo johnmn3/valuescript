@@ -11,7 +11,6 @@
    tier adopted, Phase 3 unit 3.2 — went with the block tier: EM6.)"
   (:require [vs.net.wire :as coord]
             [vs.net.blobs :as blob-io]
-            [vs.base.net.bytes :as bytes]
             [eve.net.codec :as codec]))
 
 (def store {:presign (coord/presigner {:endpoint (str "http://127.0.0.1:" (System/getenv "STORE_PORT")) :domain-id "store" :api-key ""})})
@@ -26,7 +25,7 @@
   (= "write" (System/getenv "PT_MODE"))
   (let [m (zipmap (range n) (map want (range n)))
         {root :root blocks :blocks} (codec/encode m)]
-    (doseq [[k img] blocks] (blob-io/upload-blob nil store k (bytes/of-ints img)))
+    (doseq [[k img] blocks] (blob-io/upload-blob nil store k img))   ;; eve's binary: PUT as its bytes
     (println (str "blobs:" (count blocks)))
     (println (str "root:" root))
     (println "done"))

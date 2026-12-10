@@ -1,0 +1,11 @@
+vs-record 1
+name eve.hamt-util/__form58
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:6adb9fcf472a18c1fe6991f078ee7cde58314aa10ab2addacd295d0fdc619252 88
+module meta meta.wasm sha256:8471f5dba88acbf439f3ee52428e7444e4b198d8d7157427afdb30df055358f8 679 kind=0
+leaf meta 0 "eve.xxh3/xxh3-128-over"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.hamt-util/xxh3-secret"
+leaf meta 3 "eve.hamt-util/register-xxh3-128-impl!"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

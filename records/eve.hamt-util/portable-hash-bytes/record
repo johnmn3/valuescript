@@ -1,8 +1,8 @@
 vs-record 1
 name eve.hamt-util/portable-hash-bytes
 source vendor/eve/src/eve/hamt_util.cljc
-span sha256:99dcfc72c83fc8e52cdc2c5fd6f4a4ce80b787a5c8de0fe062a1ed73b0bbd2d3 2858
-module meta meta.wasm sha256:c3fd3af306c89301968c8279b49ecdd2d79d00b0f90feb9b88573ad859884bca 1076 kind=0
+span sha256:93a1ff485ae4e807fa27e65eee1c8aa58f370a0230a30464b4e3c3c3a3c410c9 2938
+module meta meta.wasm sha256:3387b0eb351746975b92990ac95dbfc26d0daaacff99770840711d9f80dea802 1156 kind=0
 module fn fn.wasm sha256:0615bf1af20de5de30b6cbbda756181b54ee2cc13f7eb008c0bfb3d55599ef78 18800 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/portable-hash-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01portable-hash-bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "Murmur3_x86_32 hash (seed=0) of byte array.\x0a   Returns int32, identical on every host. Primitive-hinted (2026-11-05, jvm-heap-grade\x0a   step 3): boxed, this was ~175-215 ns over 6 key bytes on the JVM."
+leaf meta 9 "Murmur3_x86_32 hash (seed=0) of byte array \xe2\x80\x94 not eve's hash: no trie\x0a   navigates by it since 2026-12-08 (key-hash does). Returns int32, identical\x0a   on every host. Primitive-hinted (2026-11-05, jvm-heap-grade\x0a   step 3): boxed, this was ~175-215 ns over 6 key bytes on the JVM."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01buf"
 leaf meta 12 "\x02:tag"
@@ -44,4 +44,4 @@ inline eve.int32/imul
 inline eve.int32/rotl
 inline eve.int32/ushr
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -53,18 +53,20 @@
     (is (= (bytes/hex abc-blob) (bytes/hex (b/read-block-bytes nil off (bytes/len abc-blob)))) "its bytes are the blob")
     (is (thrown? Exception (b/load-blob-into-slab nil (b/sha256-hex "abc") "abc")) "bytes that are no block image are refused")))
 
-;; a stand-in object store: GET answers the bytes it holds by key (the last path segment), PUT stores them
+;; a stand-in object store, as the host's fetch answers (vs.host THE WIRE: bytes cross as bytes): GET :as :bytes answers
+;; the binary it holds by key (the last path segment), a PUT's binary :body is stored as it came
 (defn- store [objs]
   (fn [url init]
     (let [key (last (clojure.string/split (first (clojure.string/split url #"\?")) #"/"))]
       (cond
         (= "PUT" (:method init))
-        (do (swap! objs assoc key (c/base64-decode (:body init))) {:status 200 :headers {} :body ""})
+        (do (swap! objs assoc key (bytes/bin (:body init))) {:status 200 :headers {} :body ""})
         (= "HEAD" (:method init))
         {:status (if (contains? (deref objs) key) 200 404) :headers {} :body ""}
         :else
         (let [o (get (deref objs) key)]
-          (if (nil? o) {:status 404 :headers {} :body ""} {:status 200 :headers {} :body (c/base64-encode o)}))))))
+          (if (nil? o) {:status 404 :headers {} :body ""}
+              {:status 200 :headers {} :body (if (= :bytes (:as init)) (bytes/bin o) (c/base64-encode o))}))))))
 
 ;; the URL supplier a client holds (B-creds): presigned URLs from the broker, never a key or a secret
 (defn- supplier [mode shas]

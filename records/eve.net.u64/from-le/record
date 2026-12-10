@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.u64/from-le
 source vendor/eve/src/eve/net/u64.cljc
-span sha256:a5f19c90677b1544453c1112cbbfe9a71dcd68f994fc31360ce9e41803a9da24 274
-module meta meta.wasm sha256:ec12fd05f3b1dc5cdc7066698481d3538ae0e231d429bf0c28f59cef047f2e19 863 kind=0
-module fn fn.wasm sha256:3a2df7c102322ee6538d86010c79c673d740991affb57f90fe82f52c7163e913 816 kind=1 arity=66
+span sha256:92caa402d175b83e7982ae8ce1254a93c72403c3ed5267e46ebf2df4b4b2332b 129
+module meta meta.wasm sha256:015c112548358157d45fcaad0372e9ff39fe19203e3e387eb0a86d2ff7f53a89 847 kind=0
+module fn fn.wasm sha256:d86586a0230991de0f060c57d4269721e62ffd625d0bf0d7c2c13cd2beef1295 2974 kind=1 arity=66
 leaf meta 0 "eve.net.u64/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01from-le"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "[hi lo] of the 8 little-endian bytes of `bs` (a sequence of 0..255) at offset i"
+leaf meta 9 "[hi lo] of the 8 little-endian bytes of binary `bs` at offset i"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "\x01i"
@@ -21,9 +21,22 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-27014b1a3319ae5d"
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
-leaf fn 2 "nth"
-leaf fn 3 "vs.core/num-mul"
+leaf fn 2 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 6 "\x02:type"
+leaf fn 7 "\x02:eve/no-bin"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:ubyte"
+leaf fn 12 "get"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "identity"
+inline eve.net.u64/u32-le
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

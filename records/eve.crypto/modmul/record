@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/modmul
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:b6817c4ad29f602132fb015f507eeff7fa9625f4ec1352754d8501025d101a5f 112
+span sha256:95e2d0bc35fe64b2fbba60bf8feb4f056a981e96f4783bcbb69dd82dcd592574 184
 module meta meta.wasm sha256:92336f61c5ae26aca5514fc4becce5fa9741e0c198164d0eda51fab80c58efb2 855 kind=0
-module fn fn.wasm sha256:cc59ca51b37f4d2e351f0e9f310d100098f0bf391de8180519efeffb6c9cee03 879 kind=1 arity=67
+module fn fn.wasm sha256:5a10132412a8a5e7c31bbdd8b1dfc100926072aac11eae76c28b7a44c1fd3905 2281 kind=1 arity=67
 leaf meta 0 "eve.crypto/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,14 +24,35 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.crypto/OPS"
 leaf fn 1 "lookup-value"
-leaf fn 2 "seq?"
-leaf fn 3 "seq-to-map-for-destructuring"
-leaf fn 4 "\x02:from-be"
-leaf fn 5 "get"
-leaf fn 6 "\x02:to-be"
-leaf fn 7 "\x02:mul"
-leaf fn 8 "\x02:mod"
-leaf fn 9 "vs.core/char-count"
+leaf fn 2 "modmul"
+leaf fn 3 "eve.crypto/b1"
+leaf fn 4 "vs.base.bin/bin"
+leaf fn 5 "count"
+leaf fn 6 "transient"
+leaf fn 7 "binary-ubyte"
+leaf fn 8 "conj!"
+leaf fn 9 "persistent!"
+leaf fn 10 "seq?"
+leaf fn 11 "seq-to-map-for-destructuring"
+leaf fn 12 "\x02:from-be"
+leaf fn 13 "get"
+leaf fn 14 "\x02:to-be"
+leaf fn 15 "\x02:mul"
+leaf fn 16 "\x02:mod"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.base.bin/of-ints"
+leaf fn 19 "some?"
+leaf fn 20 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 21 "deref"
+leaf fn 22 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 23 "\x02:type"
+leaf fn 24 "\x02:eve/no-bin"
+leaf fn 25 "zipmap"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
+leaf fn 28 "\x02:view-bytes"
+inline eve.crypto/out
+inline eve.crypto/vints
 inline eve.net.bigops/modmul-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

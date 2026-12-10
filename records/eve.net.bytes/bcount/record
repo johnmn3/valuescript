@@ -1,0 +1,49 @@
+vs-record 1
+name eve.net.bytes/bcount
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:73bd8aa660b4f988785bd3e2b21b0383f8f5d71d17aa69ace47b03a704ff9d94 157
+module meta meta.wasm sha256:bad962b1d3c6fe90cc37e09abd84ec8200c7b78488077d9543aa2b19725d369d 858 kind=0
+module fn fn.wasm sha256:bbfa94d54aacf902465b39c1bd3b89af2fada99730958cdfbec8302d4ac67789 1332 kind=1 arity=65
+leaf meta 0 "eve.net.bytes/bcount"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bcount"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the byte length of binary b (its field, through the slot: count is no size on ValueScript)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:length"
+leaf fn 10 "get"
+leaf fn 11 "some?"
+leaf fn 12 "\x02:bin?"
+leaf fn 13 "boolean"
+leaf fn 14 "eve.net.bytes/"
+leaf fn 15 "bcount"
+leaf fn 16 ": not an eve.bin binary (a "
+leaf fn 17 "vs.interop/type-of"
+leaf fn 18 ")"
+leaf fn 19 "str"
+leaf fn 20 "\x02:not-binary"
+leaf fn 21 "\x02:where"
+leaf fn 22 "vs.core/rt-kvmap-own"
+inline eve.deftype-proto.serialize/bin-ops
+inline eve.net.bytes/need!
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

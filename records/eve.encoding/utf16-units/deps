@@ -1,7 +1,11 @@
 clojure.core/merge
+conj!
+first
 list
-mapcat
-vec
+next
+persistent!
+seq
+transient
 vs.core/num-add
 vs.core/num-gt
 vs.core/num-int

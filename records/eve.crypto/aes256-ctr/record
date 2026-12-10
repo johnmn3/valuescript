@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/aes256-ctr
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:d1009290cee2f8d386578d4ccb2a54e705f3e743a23cf7ac56d2fa93f66abbfe 305
+span sha256:b69afc40a15b3279146bdb5a58916cb03555cb2df3955cb88a148b7d142c409a 423
 module meta meta.wasm sha256:3e68c8c9837688ca8ee400f2c8bc16c2a72fb9bf4a0e0f460e86f3f5d1de2899 1007 kind=0
-module fn fn.wasm sha256:d13868087a5fd2e553ed73bcac05ef233672604b5e7e306e427c83ef868ecf4b 2534 kind=1 arity=67
+module fn fn.wasm sha256:8774f4af2801365d8671ac8c4fb01028e16024c990a706595ef5f2d1a4251141 1805 kind=1 arity=67
 leaf meta 0 "eve.crypto/aes256-ctr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,23 +22,33 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vec"
-leaf fn 1 "vector?"
-leaf fn 2 "count"
-leaf fn 3 "number-zero?"
-leaf fn 4 ""
-leaf fn 5 "vs.base.net.bytes/-table"
-leaf fn 6 "vs.core/rt-strleaf"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/rt-strput"
-leaf fn 9 "vs.core/rt-strleaf-done"
-leaf fn 10 "vs.core/rt-crypto-aes-ctr"
-leaf fn 11 "vs.base.net.bytes/len"
-leaf fn 12 "transient"
-leaf fn 13 "vs.base.net.bytes/at"
-leaf fn 14 "conj!"
-leaf fn 15 "persistent!"
-inline eve.crypto/run
-inline vs.base.net.bytes/ints
+leaf fn 0 "aes256-ctr"
+leaf fn 1 "eve.crypto/b1"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.crypto: "
+leaf fn 4 "an AES-256 key"
+leaf fn 5 " is "
+leaf fn 6 " bytes, not "
+leaf fn 7 "str"
+leaf fn 8 "\x02:what"
+leaf fn 9 "\x02:count"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "a CTR iv"
+leaf fn 14 "vs.core/rt-crypto-aes-ctr"
+leaf fn 15 "some?"
+leaf fn 16 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 20 "\x02:type"
+leaf fn 21 "\x02:eve/no-bin"
+leaf fn 22 "zipmap"
+leaf fn 23 "\x02:view-bytes"
+leaf fn 24 "get"
+leaf fn 25 "vs.core/rt-lng-bits"
+inline eve.crypto/out
+inline eve.crypto/sized!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

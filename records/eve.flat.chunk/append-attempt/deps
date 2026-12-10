@@ -1,5 +1,6 @@
 clojure.core/identical?
 clojure.core/merge
+eve.host/try-any
 ex-data
 get
 list

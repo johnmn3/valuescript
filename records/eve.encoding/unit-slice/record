@@ -1,0 +1,32 @@
+vs-record 1
+name eve.encoding/unit-slice
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:e34adb957d8c23b4424fef4375a6a6956a59253b0e41dae726bc9b109f9eb79c 86
+module meta meta.wasm sha256:208fec99f2156e9991b29c3cd98f7feea7f43f31f69deeac0c8d07df2151a1fd 846 kind=0
+module fn fn.wasm sha256:4d9f050161051e763c31b448d6ade7547318012ce857d11104e63dd5219c9d06 781 kind=1 arity=67
+leaf meta 0 "eve.encoding/unit-slice"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unit-slice"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the string of bytes [from, to) of s"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01to"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "slice"
+leaf fn 4 "vs.interop/invoke"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

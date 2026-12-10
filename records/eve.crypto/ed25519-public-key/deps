@@ -1,8 +1,10 @@
 clojure.core/merge
-eve.crypto/ROWS
-get
+eve.crypto/b1
+eve.crypto/out
+eve.crypto/sized!
 list
 vs.core/prog-h-def-meta!
+vs.core/rt-crypto-ed25519-public-key
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

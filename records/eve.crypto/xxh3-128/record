@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/xxh3-128
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:6dedffb7f4e89f34108f581f87e2e833e496f337f3f19380a5728c92b2958a43 89
-module meta meta.wasm sha256:c1fd5ae4276fa180fe9965a568a49f79425a64a17edb0c68c6d85b6bf21c0917 817 kind=0
-module fn fn.wasm sha256:b47412eb9a6c749c6eca8413e7f71d63fe4a4d6d5b42c81569926c45b954be0d 3221 kind=1 arity=65
+span sha256:0e4f50b3413a7507c4b2bbc8bd9924a41f9afb531d13f1f3f66636be205eb440 361
+module meta meta.wasm sha256:511a0363c5fc2d68295457949eab14957451675038a347a4cc24f9fd81981e36 1046 kind=0
+module fn fn.wasm sha256:eabaf1202e9537fb10a393082bbd52ed2a56e41b546324950b19df0152292a3f 1121 kind=1 arity=65
 leaf meta 0 "eve.crypto/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,33 +13,29 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01xxh3-128"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo"
+leaf meta 9 "the 16-byte XXH3-128 digest, big-endian hi then lo: the kernel's row (vs.core/rt-crypto-xxh3-128) \xe2\x80\x94 the network atom's\x0a   block address (doc/network-atoms/WIRE.md \xc2\xa75). MEASURED before (2026-12-08, the wasmtime leg): the portable\x0a   eve.net.xxh3 6.4-7.0 ms a call on 300 bytes"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01bs"
 leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vec"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.xxh3/SECRET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.net.u64/from-le"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "eve.net.u64/TWO32"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "eve.net.xxh3/avalanche64"
-leaf fn 12 "eve.net.xxh3/len1to3"
-leaf fn 13 "eve.net.xxh3/len4to8"
-leaf fn 14 "eve.net.xxh3/len9to16"
-leaf fn 15 "eve.net.xxh3/len17to128"
-leaf fn 16 "eve.net.xxh3/len129to240"
-leaf fn 17 "eve.net.xxh3/hash-long"
-leaf fn 18 "eve.net.u64/be-bytes"
-leaf fn 19 "into"
-inline eve.net.portable-crypto/xxh3-128
+leaf fn 0 "xxh3-128"
+leaf fn 1 "eve.crypto/b1"
+leaf fn 2 "vs.core/rt-crypto-xxh3-128"
+leaf fn 3 "some?"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 9 "\x02:type"
+leaf fn 10 "\x02:eve/no-bin"
+leaf fn 11 "zipmap"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "\x02:view-bytes"
+leaf fn 15 "get"
+inline eve.crypto/out
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,6 +1,6 @@
 clojure.core/merge
-eve.net.u64/u32-le
 eve.net.xxh3/SECRET
+eve.net.xxh3/u32-le
 list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

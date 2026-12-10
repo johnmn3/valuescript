@@ -1,6 +1,6 @@
 (ns vs.net.crypto
   "vs.net.crypto — the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 L8): eve.net.crypto's every public name
-   (eve's implementation, eve.net's byte vectors), and the names the old VS namespace (vs.base.net.crypto, base) offered that eve's do not
+   (eve's implementation, eve.net's bytes: eve.bin binaries since eve's U2, 2026-12-09), and the names the old VS namespace (vs.base.net.crypto, base) offered that eve's do not
    take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
    onto the binary. A program names this namespace."
   (:refer-clojure :exclude [hmac-sha256 hkdf-sha256 derive-block-key blob-iv crypt-blob encrypt-blob decrypt-blob aes256-encrypt-block aes256-ctr ctx-block-key])

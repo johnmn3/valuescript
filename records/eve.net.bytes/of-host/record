@@ -1,0 +1,40 @@
+vs-record 1
+name eve.net.bytes/of-host
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:cdb4cab132f688fcaa5e0b9b03f64b6c8b8d189e832d667a3457e126bf29c1a1 275
+module meta meta.wasm sha256:1eba7a191bf600b8f218a1dcbb5348e62cec8ffaaf9acf6c50c9ed90d75d0eb1 1037 kind=0
+module fn fn.wasm sha256:0441e3efef1a2da94b083c452dcc3fef22c65ab1f4830c4f6a77cda68267b9b2 926 kind=1 arity=65
+leaf meta 0 "eve.net.bytes/of-host"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01of-host"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the binary of host byte array hb \xe2\x80\x94 a view of it, no copy: the caller hands hb over and never writes it again (an\x0a   HTTP answer's body, eve.encoding's output, a fresh array built here)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hb"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 5 "\x02:type"
+leaf fn 6 "\x02:eve/no-bin"
+leaf fn 7 "zipmap"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "\x02:view-bytes"
+leaf fn 11 "get"
+inline eve.deftype-proto.serialize/bin-view
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

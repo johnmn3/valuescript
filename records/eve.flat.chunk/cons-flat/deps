@@ -29,6 +29,7 @@ eve.flat.chunk/utf8-bytes
 eve.flat.chunk/write-node!
 eve.flat.chunk/write-offsets-node!
 eve.flat.chunk/writer-cx-of
+eve.host/try-any
 first
 into
 list

@@ -105,12 +105,12 @@
     (is (= {:a [1 2 3]} (deref (handle "b3" false))))))
 
 (deftest a-stamped-root-carries-its-own-header-in-the-root-blob
-  (let [hdr (fn [ctx] (vec (map (fn [i] (mod (+ i (:epoch ctx)) 256)) (range route/HEADER))))
+  (let [hdr (fn [ctx] (eb/of-ints (map (fn [i] (mod (+ i (:epoch ctx)) 256)) (range route/HEADER))))   ;; eve.bin bytes
         w (handle "b4" true hdr)]
     (va/net-reset! w {:room "lobby" :msgs msgs})
     (let [row (get @rows "b4")
           blob (eb/from-b64 (:root-blob row))]
-      (is (= 3 (last blob)) "the root blob's kind byte names a stamped root")
+      (is (= 3 (eb/ubyte blob (dec (eb/bcount blob)))) "the root blob's kind byte names a stamped root")
       (is (= (hdr {:epoch 0}) (route/header-of blob)) "its first 256 bytes are the header the hook answered")
       (is (route/ref-ok? (:root-key row) blob) "the reference's address covers the header, its seal the image")
       (is (= {:room "lobby" :msgs msgs} (deref (handle "b4" false)))))))

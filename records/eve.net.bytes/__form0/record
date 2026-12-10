@@ -1,14 +1,14 @@
 vs-record 1
 name eve.net.bytes/__form0
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:b3968bbe318153fadf39b7b898a66aa2fedb4cc2adbfa236f5745e67ad90bc6a 1021
+span sha256:c62c9d1cfb644823d183b80a29e11879b19468781eaa5750c438aa13dce5f744 3107
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:61abd76b8a63b02f3704ac2de405d726f8f6eecb4993047ae9e5de7967345c23 606 kind=0
+module meta.1 meta.1.wasm sha256:c24f59e890ab511d347abf2c943de0635ae0c2bb02bfa22bcae5c363a54073f9 750 kind=0
 leaf meta.1 0 "eve.net.bytes"
-leaf meta.1 1 "e eve.encoding"
-leaf meta.1 2 "conj! persistent! transient"
-leaf meta.1 3 "transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj!"
+leaf meta.1 1 "e eve.encoding ser eve.deftype-proto.serialize"
+leaf meta.1 2 "conj! alength aset unchecked-byte persistent! transient"
+leaf meta.1 3 "aset eve.host/aset alength eve.host/alength unchecked-byte eve.host/unchecked-byte transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj!"
 leaf meta.1 4 ""
 leaf meta.1 5 "vs.core/prog-h-ns-load!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

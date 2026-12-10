@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.bin/at
+source src/vs/base/bin.vs
+span sha256:e3434f6bbdf93703e55bd32bf4f01831ee499746a3919623f52055031a1d3984 58
+order 1000000
+module fn fn.wasm sha256:482253ef0561a349c5135cc6a794a24fdeba46834ec1a035d030c729ff27037d 470 kind=1 arity=66
+leaf fn 0 "binary-ubyte"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

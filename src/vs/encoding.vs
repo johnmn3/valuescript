@@ -1,6 +1,6 @@
 (ns vs.encoding
   "vs.encoding — eve's eve.encoding, the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1): eve's own implementation, every public name of eve.encoding under a vs.* name (its macros expand into eve's own). A program names this namespace, never eve.encoding."
-  (:refer-clojure :exclude [throw-index-out-of-bounds throw-unsupported unsupported map-entry arraycopy copy-of-range utf8-bytes utf8-string long-bits->double double->long-bits fixed-integer? floating? big-integer? integer->twos twos->integer ratio? ratio-parts make-ratio bigdec? bigdec-parts make-bigdec date? date-ms ms->date uuid->bytes! bytes->uuid utf16-units host-char? host-array? new-cache cache-get cache-put! bytes= illegal-argument index-out-of-bounds read-f32-le read-f64-le f32-le-bytes f64-le-bytes make-bytes bytes-of bytes-copy map-hash-code write! typed-array typed-aget typed-aset! array-subtype+bytes f64s-le i32s-le f64s->bytes-le i32s->bytes-le code-points->string bytes->b64 b64->bytes bytes->hex hex->bytes])
+  (:refer-clojure :exclude [throw-index-out-of-bounds throw-unsupported unsupported map-entry arraycopy copy-of-range utf8-bytes utf8-string long-bits->double double->long-bits fixed-integer? floating? big-integer? integer->twos twos->integer ratio? ratio-parts make-ratio bigdec? bigdec-parts make-bigdec date? date-ms ms->date uuid->bytes! bytes->uuid utf16-units unit-count unit-at unit-slice host-char? byte-array? host-array? new-cache cache-get cache-put! bytes= illegal-state illegal-argument index-out-of-bounds read-f32-le read-f64-le f32-le-bytes f64-le-bytes make-bytes bytes-of bytes-copy map-hash-code write! typed-array typed-aget typed-aset! array-subtype+bytes f64s-le i32s-le f64s->bytes-le i32s->bytes-le code-points->string bytes->b64 b64->bytes bytes->hex hex->bytes])
   (:require [eve.encoding :as e]))
 
 (def throw-index-out-of-bounds e/throw-index-out-of-bounds)
@@ -30,12 +30,17 @@
 (def uuid->bytes! e/uuid->bytes!)
 (def bytes->uuid e/bytes->uuid)
 (def utf16-units e/utf16-units)
+(def unit-count e/unit-count)
+(def unit-at e/unit-at)
+(def unit-slice e/unit-slice)
 (def host-char? e/host-char?)
+(def byte-array? e/byte-array?)
 (def host-array? e/host-array?)
 (def new-cache e/new-cache)
 (def cache-get e/cache-get)
 (def cache-put! e/cache-put!)
 (def bytes= e/bytes=)
+(def illegal-state e/illegal-state)
 (def illegal-argument e/illegal-argument)
 (def index-out-of-bounds e/index-out-of-bounds)
 (def read-f32-le e/read-f32-le)

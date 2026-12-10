@@ -1,5 +1,5 @@
 clojure.core/merge
-eve.net.bytes/unhex
+eve.net.ed25519/unhex
 mapv
 set
 vs.core/prog-h-def-meta!

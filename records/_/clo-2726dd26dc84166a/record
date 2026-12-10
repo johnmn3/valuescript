@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2726dd26dc84166a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
+span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
 module clo-2726dd26dc84166a clo-2726dd26dc84166a.wasm sha256:4d4acc99dc23d6d8499505d173391d7339d06d26186132bad38332986213be23 4081 kind=1 cid=clo-2726dd26dc84166a capc=3 argc=0 arity=67
 leaf clo-2726dd26dc84166a 0 "\x02:vs-lay--1363630886"
 leaf clo-2726dd26dc84166a 1 "vs.core/rt-slot-ref"
@@ -46,4 +46,4 @@ leaf clo-2726dd26dc84166a 39 "into"
 leaf clo-2726dd26dc84166a 40 "eve.flat.chunk/write-offsets-node!"
 leaf clo-2726dd26dc84166a 41 "eve.flat.chunk/finish-append"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

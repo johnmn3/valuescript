@@ -7,6 +7,7 @@ eve.bin/line-end
 eve.bin/line-next
 eve.bin/run
 eve.host/field
+eve.host/long
 nth
 reduced?
 vs.core/num-add
@@ -14,7 +15,6 @@ vs.core/num-long
 vs.core/num-lt
 vs.core/num-sub
 vs.core/prog-h-def-meta!
-vs.core/rt-drop-own
 vs.core/rt-field
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

@@ -3,7 +3,7 @@ name eve.net.portable-crypto/xxh3-128
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:1fed091be76c1192f0d75c7f016776b9f7caac2a365926d88b041f62327df771 120
 module meta meta.wasm sha256:16fe5c0151ec4af37a33d7d542d27d606d20b3ab18cbcf7b89694aa7d23509b0 869 kind=0
-module fn fn.wasm sha256:f8a94f3b0107425835ad54bf924016082a6ec42b4e2b8622b417336eade79a84 3221 kind=1 arity=65
+module fn fn.wasm sha256:bf4421bb01746dd2fedeb3a55fb4fa8c56948c47180a95656e5df8cf0b99fb68 1183 kind=1 arity=65
 leaf meta 0 "eve.net.portable-crypto/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,24 +22,17 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.xxh3/SECRET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.net.u64/from-le"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "eve.net.u64/TWO32"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "eve.net.xxh3/avalanche64"
-leaf fn 12 "eve.net.xxh3/len1to3"
-leaf fn 13 "eve.net.xxh3/len4to8"
-leaf fn 14 "eve.net.xxh3/len9to16"
-leaf fn 15 "eve.net.xxh3/len17to128"
-leaf fn 16 "eve.net.xxh3/len129to240"
-leaf fn 17 "eve.net.xxh3/hash-long"
-leaf fn 18 "eve.net.u64/be-bytes"
-leaf fn 19 "into"
+leaf fn 2 "eve.net.xxh3/len0"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.net.xxh3/len1to3"
+leaf fn 5 "eve.net.xxh3/len4to8"
+leaf fn 6 "eve.net.xxh3/len9to16"
+leaf fn 7 "eve.net.xxh3/len17to128"
+leaf fn 8 "eve.net.xxh3/len129to240"
+leaf fn 9 "eve.net.xxh3/hash-long"
+leaf fn 10 "nth"
+leaf fn 11 "eve.net.xxh3/be-bytes"
+leaf fn 12 "into"
 inline eve.net.xxh3/xxh3-128
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

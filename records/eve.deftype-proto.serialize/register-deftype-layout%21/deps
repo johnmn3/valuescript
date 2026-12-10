@@ -2,6 +2,7 @@ assoc-in
 clojure.core/merge
 eve.deftype-proto.serialize/deftype-layouts
 eve.deftype-proto.serialize/deftype-sizes
+eve.host/long
 list
 swap!
 vs.core/num-int

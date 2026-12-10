@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.sha512/digest
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
-span sha256:25726be5385e47275aee495a7c51a7103cfa52488e70fae0154dbd448e7a5ad4 176
+span sha256:519edf5c4bd5f465507b01864fc31d5dbe4bccfc3c707d338541051f378a99ff 174
 module meta meta.wasm sha256:ef3212f1450ea5cf052ce339da6266d1b88929272c761bfadb856cfc2a64c2b3 795 kind=0
-module fn fn.wasm sha256:2bcdf14c161b1852c921c1892db22853061ed717666399b93cf1b6a6ea0a4a26 1573 kind=1 arity=66
+module fn fn.wasm sha256:043444bac3fe93de391aaf43f449245e4a2ef46f36815302652c639a810aa196 1576 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,7 +32,7 @@ leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "eve.net.u64/TWO32"
 leaf fn 10 "lookup-value"
 leaf fn 11 "vs.core/num-quot"
-leaf fn 12 "eve.net.u64/be-bytes"
+leaf fn 12 "eve.net.sha512/be-bytes"
 leaf fn 13 "identity"
 leaf fn 14 "clo-4db3fd7dc0f503fb"
 leaf fn 15 "eve.net.u64/steps"
@@ -41,4 +41,4 @@ leaf fn 17 "make-fn-value"
 leaf fn 18 "mapcat"
 inline eve.net.sha512/pad
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

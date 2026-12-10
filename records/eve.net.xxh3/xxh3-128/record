@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.xxh3/xxh3-128
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
-span sha256:ab33a0907ff76bcc13f0508b48e60b4af0cfc25942976ae8aacc175943ffc95f 200
+span sha256:88feecc9a1b098329bbd0bb492a8cf55cdb0306aa6a7b327979664fcabb7984e 196
 module meta meta.wasm sha256:53e39eb0874b9163bb926640c525c27ce00b501286122d9cca346be0a9a9ae00 861 kind=0
-module fn fn.wasm sha256:de3e43e6c8b0939741848d61c52813f1c0c12b4bbc87dc41229be4952a868224 3221 kind=1 arity=65
+module fn fn.wasm sha256:ca4c33acd7213fe181b8df4772e9409f8f24cbf7e0e5990f22eeaa90055d6717 1183 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,24 +22,17 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "eve.net.xxh3/SECRET"
-leaf fn 3 "lookup-value"
-leaf fn 4 "eve.net.u64/from-le"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "eve.net.u64/TWO32"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "eve.net.xxh3/avalanche64"
-leaf fn 12 "eve.net.xxh3/len1to3"
-leaf fn 13 "eve.net.xxh3/len4to8"
-leaf fn 14 "eve.net.xxh3/len9to16"
-leaf fn 15 "eve.net.xxh3/len17to128"
-leaf fn 16 "eve.net.xxh3/len129to240"
-leaf fn 17 "eve.net.xxh3/hash-long"
-leaf fn 18 "eve.net.u64/be-bytes"
-leaf fn 19 "into"
+leaf fn 2 "eve.net.xxh3/len0"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.net.xxh3/len1to3"
+leaf fn 5 "eve.net.xxh3/len4to8"
+leaf fn 6 "eve.net.xxh3/len9to16"
+leaf fn 7 "eve.net.xxh3/len17to128"
+leaf fn 8 "eve.net.xxh3/len129to240"
+leaf fn 9 "eve.net.xxh3/hash-long"
+leaf fn 10 "nth"
+leaf fn 11 "eve.net.xxh3/be-bytes"
+leaf fn 12 "into"
 inline eve.net.xxh3/xxh3-128-words
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

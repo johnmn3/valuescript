@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:dbf8ecc4e8979b2f702b55d09e06ab333f609a1f0b80d61f61d2bad56e69563a 86
-module meta meta.wasm sha256:03d8e6d952d1c6c6547ee5031122152eb49fdc43aa639cb66b94c0ca6b45acfa 856 kind=0
-module fn fn.wasm sha256:2475f6a377d8ae1f78ef0627f5624656f133f3ee01f54f61165891fef66a8cc6 659 kind=1 arity=68
+span sha256:478f4e637a2e0e09c3b57cca97b792b1b2d318c187d59fa8e7e42ed30dc9f01a 340
+module meta meta.wasm sha256:7e3fffc57392145d8704f4f0ffea8b0503f605d6b62719bab05d8ded2e319468 904 kind=0
+module fn fn.wasm sha256:e01d64d55989c5c96ff713e07ceecbeddef81f7cb3375956fbfd914db0bae7ad 1521 kind=1 arity=68
 leaf meta 0 "eve.crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01ed25519-mul-add"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the encoding of [a]P + [b]Q"
+leaf meta 9 "the encoding of [a]P + [b]Q; nil when either is no point (the kernel's row)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01a"
 leaf meta 12 "\x01p"
@@ -23,10 +23,24 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.crypto/ED"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:mul-add"
-leaf fn 3 "get"
-leaf fn 4 "apply"
+leaf fn 0 "ed25519-mul-add"
+leaf fn 1 "eve.crypto/b1"
+leaf fn 2 "clo-a73aadc60c44b627"
+leaf fn 3 "every?"
+leaf fn 4 "vs.core/rt-crypto-ed25519-mul-add"
+leaf fn 5 "some?"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:eve/no-bin"
+leaf fn 13 "zipmap"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "\x02:view-bytes"
+leaf fn 17 "get"
+inline eve.crypto/out
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

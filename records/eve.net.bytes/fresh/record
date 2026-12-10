@@ -1,0 +1,38 @@
+vs-record 1
+name eve.net.bytes/fresh
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:fd0a790e491c0a7b0e215c8e7aae508492e3e091dc4e9959fad45f83b859bac9 140
+module meta meta.wasm sha256:039858f8d22e9e2e4e6ecf04c2825dd30aa42192e56b3691b43b1a14cf2f6bc6 919 kind=0
+module fn fn.wasm sha256:629020b311b674d528bf3a4230b5d6257509e7853597a6f86c8dd815b7381d64 932 kind=1 arity=66
+leaf meta 0 "eve.net.bytes/fresh"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.bytes"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fresh"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a binary of the first n bytes of host byte array out (built here: nobody else holds it)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01out"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:view-bytes"
+leaf fn 10 "get"
+inline eve.deftype-proto.serialize/bin-view
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

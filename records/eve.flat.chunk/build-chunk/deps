@@ -23,6 +23,7 @@ eve.flat.chunk/write-node!
 eve.flat.chunk/write-shapetab!
 eve.flat.chunk/write-symtab!
 eve.flat.chunk/write-typetab!
+eve.host/try-any
 get
 seq
 vs.core/char-count

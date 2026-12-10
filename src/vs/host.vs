@@ -9,6 +9,23 @@
    returns on fd 0 as one JSON object a line:
        {\"t\":\"ans\",\"r\":<rid>,\"v\":<value>}      the answer to request <rid>     (or \"error\":\"<why>\" for a failure)
        {\"t\":\"<family>\", …}                     an event of that family (an http request, a socket ready, …)
+
+   BYTES CROSS AS BYTES (U1, 2026-12-09). A body is never base64 text on this wire when the program asks for bytes:
+       ESC _ vshost SP #<n> SP <json> ESC \\ <n raw bytes>    an op with a TAIL: the one binary argument of the op
+                                                             (B1, vs.base.bin) is written null in the json and its
+                                                             bytes follow the frame's end; the host hands them to the op
+                                                             as its LAST argument (after every json argument)
+       {\"t\":\"ans\",\"r\":<rid>,\"v\":<value>,\"bytes\":<n>}\\n <n raw bytes>
+                                                             an answer (or event) with a TAIL: the n bytes after its
+                                                             newline are the message's \"bytes\" — a binary, made by one
+                                                             kernel copy of what fd 0 read (feed!); never parsed as text
+   The json part needs no change of the frame cutter's search (a json array never starts with #, and no json holds a raw
+   ESC); the line part none of a JSON reader's (a tail is counted, so a newline inside it is a byte, not an end).
+   fetch is the first op on it: `:as :bytes` answers :body as a binary (\"as\" \"bytes\"; the host answers \"body\" null
+   with the body's bytes as the tail), and a binary :body is sent as the frame's tail (\"benc\" \"bytes\"). Base64
+   (`:as :b64`, `:body-as :b64`) is kept, unchanged, for the callers that still use it. A tail is a bridge op's, not an
+   import group's: the bytes still cross fd 0 / fd 1 under the stock wasmtime CLI's WASI, so every host serves it
+   with the same program (CLAUDE.md §Host capabilities).
    vs.dom keeps its own frames (vsdom) and its own message types; its messages and this namespace's share the one
    fd 0 reader below (pump!): a program has one reader, never two, and a message is filed by its \"t\" — the dom's types
    under :dom, \"ans\" under its rid, any other under its family.
@@ -262,10 +279,29 @@
            (json/write-str v))
          "\u001b\\")))
 
-(defn op!
-  "writes the op (a vector [family verb arg …]) as one fire-and-forget frame (rid null) on fd 1; nil"
+(defn- -tail-of
+  "the one binary argument of op (B1), nil when it has none"
   [op]
-  (print (frame nil op))
+  (reduce (fn [_ x] (if (binary? x) (reduced x) nil)) nil op))
+
+(defn- -send!
+  "writes op as one frame on fd 1: a plain frame, or — when an argument is a binary — the frame with a TAIL (THE WIRE,
+   BYTES CROSS AS BYTES): that argument null in the json, its bytes after the frame's end, written as they are (the
+   binary's bytes as a byte string: one copy, no text encoding)"
+  [rid op]
+  (let [b (-tail-of op)]
+    (if (nil? b)
+      (print (frame rid op))
+      (let [f (frame rid (mapv (fn [x] (if (binary? x) nil x)) op))]
+        (print (str "\u001b_vshost #" (count b) " " (subs f 9)))
+        (print (vs.core/rt-bin-str b))))
+    nil))
+
+(defn op!
+  "writes the op (a vector [family verb arg …]) as one fire-and-forget frame (rid null) on fd 1; nil. A binary argument
+   goes as the frame's tail (THE WIRE)"
+  [op]
+  (-send! nil op)
   nil)
 
 ;; ── the one fd 0 reader ──────────────────────────────────────────────────────────────────────────────────────────
@@ -305,24 +341,60 @@
           (= n 1) (nth v lo)
           :else (let [mid (+ lo (quot n 2))] (str (join-range v lo mid) (join-range v mid hi))))))
 
+;; a message's TAIL being read (THE WIRE, BYTES CROSS AS BYTES): nil, or [message bytes-still-wanted pieces-read]
+(def -tail (atom nil))
+
+(defn- tail-done!
+  "files the message whose tail's pieces (byte strings, in order) are all read, its \"bytes\" the binary of them: one
+   kernel copy (rt-bin-of) of a tail read in one piece, the pieces joined once first otherwise"
+  [m parts]
+  (let [n (count parts)
+        s (cond (= n 0) "" (= n 1) (nth parts 0) :else (join-range parts 0 n))]
+    (route! (assoc m "bytes" (vs.core/rt-bin-of s)))))
+
+(defn- line!
+  "one complete line from fd 0: a message filed, or — when it announces a tail (\"bytes\" n) — held until its n bytes
+   are read"
+  [l]
+  (when (not (clojure.string/blank? l))
+    (let [m (json/read-str l)
+          n (get m "bytes")]
+      (cond (not (number? n)) (route! m)
+            (<= n 0) (tail-done! m [])
+            :else (reset! -tail [m (long n) []])))))
+
 (defn feed!
   "files each complete message in `chunk`, text read from fd 0 (pump!'s read): the chunk is cut at each newline by
    index, within the chunk only; a line's earlier pieces wait in -linebuf and are joined once, when its newline comes.
    A host answer of several MB (a page's /deref, a client's post body) arrives over many 64 KB reads: re-joining and
-   regex-splitting the whole buffer per read copied it once per read"
+   regex-splitting the whole buffer per read copied it once per read. A line that announces a tail (\"bytes\" n) is
+   followed by n raw bytes, taken by count, never cut at a newline: the whole chunk when the tail spans it (no copy),
+   else its part (one copy)"
   [chunk]
   (loop [from 0]
-    (let [j (clojure.string/index-of chunk "\n" from)]
-      (if (nil? j)
-        (when (< from (count chunk)) (swap! -linebuf conj (subs chunk from)))
-        (let [pend (deref -linebuf)
-              l (if (pos? (count pend))
-                  (let [v (conj pend (subs chunk from j))]
-                    (reset! -linebuf [])
-                    (join-range v 0 (count v)))
-                  (subs chunk from j))]
-          (when (not (clojure.string/blank? l)) (route! (json/read-str l)))
-          (recur (inc j)))))))
+    (let [t (deref -tail)
+          size (count chunk)]
+      (if (some? t)
+        (when (< from size)
+          (let [[m want parts] t
+                k (min want (- size from))
+                piece (if (and (= from 0) (= k size)) chunk (subs chunk from (+ from k)))
+                parts (conj parts piece)]
+            (if (= k want)
+              (do (reset! -tail nil) (tail-done! m parts))
+              (reset! -tail [m (- want k) parts]))
+            (recur (+ from k))))
+        (let [j (clojure.string/index-of chunk "\n" from)]
+          (if (nil? j)
+            (when (< from size) (swap! -linebuf conj (subs chunk from)))
+            (let [pend (deref -linebuf)
+                  l (if (pos? (count pend))
+                      (let [v (conj pend (subs chunk from j))]
+                        (reset! -linebuf [])
+                        (join-range v 0 (count v)))
+                      (subs chunk from j))]
+              (line! l)
+              (recur (inc j)))))))))
 
 (defn pump!
   "reads what fd 0 holds, waiting up to `ms` for it (nil: until something arrives), and files each complete message
@@ -365,7 +437,7 @@
   [op]
   (require-family! (first op))
   (let [rid (swap! -next-rid inc)]
-    (print (frame rid op))
+    (-send! rid op)
     rid))
 
 (defn answer
@@ -567,21 +639,28 @@
 
 ;; ── fetch ────────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- fetch-op [url init]
-  [:fetch :get url (get init :method "GET") (get init :headers {}) (get init :body nil)
-   (if (= (get init :as) :b64) "b64" nil) (get init :cf nil) (if (= (get init :body-as) :b64) "b64" nil)])
+  (let [as (get init :as)
+        body (get init :body nil)]
+    [:fetch :get url (get init :method "GET") (get init :headers {}) body
+     (cond (= as :b64) "b64" (= as :bytes) "bytes" :else nil)
+     (get init :cf nil)
+     (cond (binary? body) "bytes" (= (get init :body-as) :b64) "b64" :else nil)]))
 
 (defn- fetch-response [m]
   (if (contains? m "error")
     {:error (get m "error")}
-    (let [v (get m "v")]
-      {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+    (let [v (get m "v")
+          b (get m "bytes")]
+      {:status (get v "status") :headers (get v "headers") :body (if (binary? b) b (get v "body"))})))
 
 (defn fetch
   "the response of an HTTP request: {:status n :headers {name value} :body text}, or {:error why} when no response
-   came (a refused connection is an answer, not a trap). `init`: {:method \"GET\" :headers {…} :body text :as :b64} —
-   :as :b64 answers :body as base64 text (bytes survive); :body-as :b64 says the request :body is base64 text of the
-   bytes to send (a PUT of a blob); :cf {…} is the platform's own fetch option (Cloudflare's `cf`, e.g.
-   {\"cacheTtl\" 0}), handed to the host verbatim — a host that has no such option ignores it."
+   came (a refused connection is an answer, not a trap). `init`: {:method \"GET\" :headers {…} :body text :as :bytes} —
+   :as :bytes answers :body as a binary (B1, `binary?`): the body's bytes cross fd 0 as raw bytes (THE WIRE, BYTES
+   CROSS AS BYTES), never as text; :as :b64 answers :body as base64 text (kept for its callers); a binary :body is sent
+   as its bytes, raw, after the op's frame; :body-as :b64 says a string :body is base64 text of the bytes to send (kept
+   for its callers); :cf {…} is the platform's own fetch option (Cloudflare's `cf`, e.g. {\"cacheTtl\" 0}), handed to
+   the host verbatim — a host that has no such option ignores it."
   ([url] (fetch url {}))
   ([url init]
    (require-family! :fetch)

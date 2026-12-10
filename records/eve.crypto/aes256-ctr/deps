@@ -1,7 +1,8 @@
 clojure.core/merge
-eve.crypto/run
+eve.crypto/b1
+eve.crypto/out
+eve.crypto/sized!
 list
-vs.base.net.bytes/ints
 vs.core/prog-h-def-meta!
 vs.core/rt-crypto-aes-ctr
 vs.core/rt-kvmap-own

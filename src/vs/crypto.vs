@@ -5,8 +5,11 @@
      host;
      and what vs.crypto offered — the kernel's own SHA-256, AES-256-CTR and AES-256-GCM (sha256, sha256-hex, aes-ctr,
      aead-seal, aead-open), hex, byte-string — served by vs.base.crypto.
-   sha256 takes the binary (the core's B1; the kernel row reads it in place and answers a binary — U1b) or a byte string
-   through the base, and eve's byte vector through eve.crypto: one name, each representation to its implementation.
+   sha256 takes the binary (the core's B1; the kernel row reads it in place and answers a binary — U1b), a byte string
+   or a vector of 0..255 through the base, and eve's binary (eve.bin's Bin) through eve.crypto: one name, each
+   representation to its implementation. eve.crypto's names take and answer eve's binaries since eve's U2 (2026-12-09):
+   a B1 is read in place, eve's Bin is answered, a vector of 0..255 is refused ({:type :not-binary}) — vs.bin/eve
+   makes eve's binary of a B1.
    A program names vs.crypto, never eve.crypto or vs.base.crypto.
 
    ENTROPY (atom.broker G4, 2026-12-08): random-hex and random-bytes are the host's CSPRNG through vs.host/random-hex
@@ -20,7 +23,9 @@
    with vs.core/rt-bytes and cut with vs.core/rt-ssub (str re-encodes binary pieces as text: vs.base.net.bytes)."
   (:refer-clojure :exclude [])
   (:require [vs.base.crypto :as b]
+            [vs.base.bin :as vb]
             [vs.host :as host]
+            [eve.bin :as eb]
             [eve.crypto :as e]))
 
 ;; eve.crypto
@@ -43,8 +48,8 @@
 (def ed25519-map-to-point e/ed25519-map-to-point)
 
 ;; sha256: one name over every representation
-(defn sha256 "the SHA-256 digest: a binary for a binary, a byte string for a byte string (the kernel's row), eve's byte
-  vector for a byte vector (eve.crypto)" [x] (if (vector? x) (e/sha256 x) (b/sha256 x)))
+(defn sha256 "the SHA-256 digest: a binary for a binary, a byte string for a byte string or a vector of 0..255 (the
+  kernel's row), eve's binary for eve's binary (eve.crypto)" [x] (if (eb/bin? x) (e/sha256 x) (b/sha256 x)))
 
 ;; what vs.crypto offered, through the base
 (defn byte-string [x] (b/byte-string x))
@@ -63,8 +68,8 @@
   (host/random-hex n))
 
 (defn byte-vector
-  "the bytes of x — a string (its bytes), a binary or a vector — as eve's rows take them (ed25519-sign, -verify, …): a
-   vector of 0..255"
+  "the bytes of x — a string (its bytes), a binary or a vector — as a vector of 0..255 (eve's rows took these before
+   eve's U2, 2026-12-09; they take binaries now: random-bytes, vs.bin/eve)"
   [x]
   (let [s (b/byte-string x)
         n (.-length s)]
@@ -72,9 +77,10 @@
       (if (< i n) (recur (inc i) (conj! acc (.charCodeAt s i))) (persistent! acc)))))
 
 (defn random-bytes
-  "n bytes of the host's CSPRNG, a vector of 0..255 (vs.host/random-hex, family `random`)"
+  "n bytes of the host's CSPRNG as eve's binary (eve.bin's Bin over a B1: what eve.crypto's rows and eve.aegis take —
+   a seed, a nonce, a key; vs.host/random-hex, family `random`)"
   [n]
-  (byte-vector (b/hex->bytes (random-hex n))))
+  (let [bs (vb/unhex (random-hex n))] (eb/view-bytes bs 0 (count bs))))
 
 ;; ── HMAC-SHA256 and PBKDF2 over byte strings ────────────────────────
 

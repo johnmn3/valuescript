@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.bytes/decode-cp
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:da2cd764933695734eb94e57046747027b6b14d41947c5b917490e0676a2c647 468
-module meta meta.wasm sha256:06fd119e423b284ec414f6d7e9021e6462f3b61778be420e0ebb4497b481ca8b 843 kind=0
-module fn fn.wasm sha256:20125eca8457ed6c65b810d1a88bb417ef7436bd85b127dae1e3a61ba760e982 1149 kind=1 arity=66
+span sha256:b40b17a61ed2abffbd0cff9c45cba017037a41ff6ac41025e5daf216d3403ad2 430
+module meta meta.wasm sha256:039e92b589c1ed860f1da38e0893ac261750fce81dda7e8eafb15dc7e753e17b 854 kind=0
+module fn fn.wasm sha256:c435b5b0f0470a21e7a3f4eb5079bdf595b6da97c00b8aec981550251e22dd7d 1703 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/decode-cp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,18 +13,31 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01decode-cp"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "[code point, byte count] of the UTF-8 sequence at i"
+leaf meta 9 "[code point, byte count] of the UTF-8 sequence at i of binary b"
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
+leaf meta 11 "\x01b"
 leaf meta 12 "\x01i"
 leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.core/num-mod"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-add"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:ubyte"
+leaf fn 10 "get"
+leaf fn 11 "identity"
+leaf fn 12 "clo-961950b053c028d1"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-mod"
+leaf fn 16 "vs.core/num-mul"
+inline eve.net.bytes/ub
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

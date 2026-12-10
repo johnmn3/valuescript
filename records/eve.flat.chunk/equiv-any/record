@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/equiv-any
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
+span sha256:00dfa591aaae36bba9cc44a2f3b05d4fd452c5d4aa278b0c3881ede47b7617ba 871
 module meta meta.wasm sha256:f26865845df887d0ed4bf7dc674e9d5cd642332c019140ab932572d58ed369df 1111 kind=0
-module fn fn.wasm sha256:da676d7b90b9ed86a671eb5c878c4970e96dfee0ee1543c7f89ecb7edb123911 18620 kind=1 arity=66
+module fn fn.wasm sha256:f35c2e22d268d423d2a4270935561098cb7be1164c46a9e8985e25e5ab1db991 18640 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/equiv-any"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,25 +42,26 @@ leaf fn 16 "lookup-value"
 leaf fn 17 "eve.flat.chunk/handle-ctx"
 leaf fn 18 "eve.flat.chunk/handle-off"
 leaf fn 19 "coll?"
-leaf fn 20 "eve.flat.chunk/byte-array-class"
-leaf fn 21 "clo-2ab7db1cb9821a3a"
-leaf fn 22 "clo-0273bf88ee1e4617"
-leaf fn 23 "try-runtime"
-leaf fn 24 "clo-0ce746dd95087f27"
-leaf fn 25 "clo-89e5c238e98e3f10"
-leaf fn 26 "alength"
-leaf fn 27 "=="
-leaf fn 28 "vs.core/rt-scope-open-mark"
-leaf fn 29 "vs.core/rt-lng-bits"
-leaf fn 30 "vs.core/num-ge"
-leaf fn 31 "vs.core/num-double"
-leaf fn 32 "aget"
-leaf fn 33 "vs.core/num-not-equals"
-leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "identity"
-leaf fn 36 "vs.core/rt-long-of"
+leaf fn 20 "[B"
+leaf fn 21 "vs.interop/for-name"
+leaf fn 22 "clo-2ab7db1cb9821a3a"
+leaf fn 23 "clo-f77a08e8cd32d35b"
+leaf fn 24 "try-runtime"
+leaf fn 25 "clo-0ce746dd95087f27"
+leaf fn 26 "clo-45cc790f3279c2fc"
+leaf fn 27 "alength"
+leaf fn 28 "=="
+leaf fn 29 "vs.core/rt-scope-open-mark"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/num-ge"
+leaf fn 32 "vs.core/num-double"
+leaf fn 33 "aget"
+leaf fn 34 "vs.core/num-not-equals"
+leaf fn 35 "vs.core/num-inc"
+leaf fn 36 "identity"
+leaf fn 37 "vs.core/rt-long-of"
 inline eve.encoding/bytes=
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/sister-value?
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

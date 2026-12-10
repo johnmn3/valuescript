@@ -24,17 +24,26 @@ if (!prog) { process.stderr.write('usage: vs-serve-node.mjs [--port N] [--env NA
 
 const SIZE = 1 << 20, sab = new SharedArrayBuffer(16 + SIZE);   // ctl: [0] bytes written, [1] bytes read, [2] input closed
 const ctl = new Int32Array(sab, 0, 4), ring = new Uint8Array(sab, 16);
-const pending = [];                                              // encoded lines waiting for room in the ring
+const pending = [];                                              // encoded lines (and tails) waiting for room in the ring
+// what fits goes in now, the rest as the guest reads (a tail larger than the ring arrives in parts: the guest's reader
+// counts its bytes), each part copied into the ring by one or two set()s around its wrap
 function pump() {
   while (pending.length) {
-    const b = pending[0], wi = Atomics.load(ctl, 0);
-    if (((wi - Atomics.load(ctl, 1)) | 0) + b.length > SIZE) { setTimeout(pump, 2); return; }   // the guest reads it
-    for (let i = 0; i < b.length; i++) ring[(wi + i) % SIZE] = b[i];
-    Atomics.store(ctl, 0, (wi + b.length) | 0); Atomics.notify(ctl, 0); pending.shift();
+    const b = pending[0], wi = Atomics.load(ctl, 0), room = SIZE - ((wi - Atomics.load(ctl, 1)) | 0);
+    if (room <= 0) { setTimeout(pump, 2); return; }                                           // the guest reads it
+    const n = Math.min(room, b.length), at = ((wi % SIZE) + SIZE) % SIZE, first = Math.min(n, SIZE - at);
+    ring.set(b.subarray(0, first), at); if (n > first) ring.set(b.subarray(first, n), 0);
+    Atomics.store(ctl, 0, (wi + n) | 0); Atomics.notify(ctl, 0);
+    if (n < b.length) { pending[0] = b.subarray(n); setTimeout(pump, 2); return; }
+    pending.shift();
   }
 }
-const send = (m) => { pending.push(Buffer.from(JSON.stringify(m) + '\n')); if (pending.length === 1) pump(); };
+const push = (b) => { pending.push(b); if (pending.length === 1) pump(); };
+const send = (m) => push(Buffer.from(JSON.stringify(m) + '\n'));
+// a message with a TAIL (vs.host THE WIRE, BYTES CROSS AS BYTES): its line says "bytes": n, the n raw bytes follow it
+const sendTail = (m, bytes) => { push(Buffer.from(JSON.stringify({ ...m, bytes: bytes.length }) + '\n')); if (bytes.length) push(bytes); };
 const answer = (rid, v) => rid != null && send({ t: 'ans', r: rid, v });
+const answerTail = (rid, v, bytes) => rid != null && sendTail({ t: 'ans', r: rid, v }, bytes);
 const fail = (rid, e) => rid != null && send({ t: 'ans', r: rid, error: String(e && e.cause && e.cause.code ? `${e}: ${e.cause.code}` : e) });
 
 const strict = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
@@ -152,29 +161,41 @@ const ops = {
     },
   },
   fetch: {
-    get: (rid, url, method, headers, body, enc, _cf, benc) => {
-      fetch(url, { method, headers, body: body == null ? undefined : benc === 'b64' ? Buffer.from(body, 'base64') : body })
-        .then(async (r) => answer(rid, { status: r.status, headers: Object.fromEntries(r.headers),
-                                         body: enc === 'b64' ? Buffer.from(await r.arrayBuffer()).toString('base64') : await r.text() }),
-              (e) => fail(rid, e));
+    // enc "bytes": the body's bytes as the answer's tail ("body" null); benc "bytes": the request body is the frame's
+    // tail (the op's last argument); "b64" either way: base64 text, as before
+    get: (rid, url, method, headers, body, enc, _cf, benc, tail) => {
+      fetch(url, { method, headers, body: benc === 'bytes' ? tail : body == null ? undefined : benc === 'b64' ? Buffer.from(body, 'base64') : body })
+        .then(async (r) => {
+          const h = Object.fromEntries(r.headers);
+          if (enc === 'bytes') return answerTail(rid, { status: r.status, headers: h, body: null }, new Uint8Array(await r.arrayBuffer()));
+          answer(rid, { status: r.status, headers: h,
+                        body: enc === 'b64' ? Buffer.from(await r.arrayBuffer()).toString('base64') : await r.text() });
+        }, (e) => fail(rid, e));
     },
   },
   // `timer count`: the waits answered so far (L15 C24 — the drivers' proof that the loop's waits went through this op)
   timer: { wait: (rid, ms) => { setTimeout(() => { timerWaits++; answer(rid, true); }, ms); },
            count: (rid) => answer(rid, timerWaits) },
 };
-function dispatch([rid, family, verb, ...args]) {
+// a frame's tail, when it has one, is its op's last argument
+function dispatch([rid, family, verb, ...args], tail) {
   const f = ops[family] && ops[family][verb];
   if (!f) { fail(rid, `no op ${family}/${verb}`); return; }
-  try { f(rid, ...args); } catch (e) { fail(rid, e); }
+  try { if (tail) f(rid, ...args, tail); else f(rid, ...args); } catch (e) { fail(rid, e); }
 }
 
-// the program's stdout: frames to dispatch, every other byte through
+// the program's stdout: frames to dispatch, every other byte through. A frame `ESC _ vshost SP #<n> SP <json> ESC \`
+// has a TAIL: the n bytes after its end are its op's binary argument (vs.host THE WIRE), taken by count
 const OPEN = Buffer.from('\x1b_vshost '), CLOSE = Buffer.from('\x1b\\');
-let buf = Buffer.alloc(0);
+let buf = Buffer.alloc(0), held = null;                         // held: [op, n] — a frame whose tail is still coming
 function take(bytes) {
   buf = Buffer.concat([buf, bytes]);
   for (;;) {
+    if (held) {
+      if (buf.length < held[1]) return;
+      const [op, n] = held, tail = new Uint8Array(buf.subarray(0, n)); held = null; buf = buf.subarray(n);
+      dispatch(op, tail); continue;
+    }
     const i = buf.indexOf(OPEN);
     if (i < 0) {                                                 // keep a tail that could start an opener
       let keep = 0;
@@ -186,7 +207,9 @@ function take(bytes) {
     const j = buf.indexOf(CLOSE, i + OPEN.length);
     if (j < 0) { buf = buf.subarray(i); return; }
     const text = buf.subarray(i + OPEN.length, j).toString('utf8'); buf = buf.subarray(j + CLOSE.length);
-    try { dispatch(JSON.parse(text)); } catch (e) { process.stderr.write(`vs-serve-node: bad vshost frame: ${e}\n`); }
+    const m = /^#(\d+) /.exec(text);
+    let op; try { op = JSON.parse(m ? text.slice(m[0].length) : text); } catch (e) { process.stderr.write(`vs-serve-node: bad vshost frame: ${e}\n`); continue; }
+    if (m) held = [op, Number(m[1])]; else dispatch(op);
   }
 }
 

@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d1e2141c983dd9aff6a916e352742f8167757065ee2c51e92c9b80bf9940d9e1 752
+span sha256:53b67f40bbe92535517962c9aa277c21f8ef977591fef9c1186a0a229380e409 662
 module meta meta.wasm sha256:4a162e096fd661b8179b827033445641f5969c8834ea8a990c880a7bf8cfca90 1064 kind=0
 module value value.wasm sha256:137d1bbc57630c0138a6a596655c0ee4461144c995d32e0acb0e3c2aab975034 523 kind=2
 module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
@@ -72,4 +72,4 @@ leaf fn 7 "clo-1387e450bbd9af0b"
 leaf fn 8 "clo-279dcd4409f53d93"
 leaf fn 9 "try-runtime"
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

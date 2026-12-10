@@ -30,14 +30,34 @@
    replaced) and the slots still named by content (never read: in the store by construction) are not walked into, so
    only the changed paths are imaged.
 
+   BYTES. eve.net's bytes are eve.bin binaries (eve's U2, 2026-12-09): the parts a fetch answers and the images, bands
+   and blocks this tree hands eve.net.atom are eve's Bin, a view over the kernel's binary (B1: eve's flat-io chunk on VS
+   is one) — `ebin` views a B1 (no copy) and `b1` answers the B1 under a Bin (the chunk when the Bin views all of it,
+   else the kernel's cut of its bytes) for the kernel's rows. No vector of 0..255 crosses this edge.
+
    NAMED LIMITS. The registry keeps a key → [atom, run] entry for every key a block adopted here names (a slab atom:
    every thread's fault reads it); it is never trimmed while the program runs." {:vs/lang true}
   (:require [vs.base.bin :as bytes]
             [vs.base.net.walk :as walk]
             [vs.base.net.pages :as pages]
             [vs.base.net.snapshot :as snap]
+            [eve.bin :as eb]
             [eve.net.blobs :as blobs]
             [eve.net.run :as run]))
+
+(defn- ebin "the kernel's binary b as eve's binary: eve.bin's view over it, no copy (nil as nil)" [b]
+  (when (some? b) (eb/view-bytes b 0 (count b))))
+
+(defn- b1
+  "eve's binary x as the kernel's binary (B1): the chunk a Bin views when it views all of it, else the kernel's cut of
+   the viewed bytes (one copy); a Bin over a domain's block its bytes copied once; a B1 as itself; nil as nil"
+  [x]
+  (cond (nil? x) nil
+        (binary? x) x
+        :else (let [c (.-c x) off (.-off x) n (eb/length x)]
+                (if (binary? c)
+                  (if (and (zero? off) (= n (count c))) c (vs.core/rt-bin-sub c off (+ off n)))
+                  (binary (eb/->bytes x))))))
 
 (def RUN "the most keys one fault fetches: the missed block and its unresolved siblings" 32)
 
@@ -51,9 +71,9 @@
 (defn- resident? [k] (some? (vs.core/rt-block-lookup k)))
 
 (defn- note-children!
-  "the keys the blocks of imgs ({key byte-vector}) name, registered in runs of RUN under the atom at"
+  "the keys the blocks of imgs ({key image}, eve's binaries) name, registered in runs of RUN under the atom at"
   [at imgs]
-  (let [kids (vec (distinct (mapcat (fn [[_ img]] (walk/child-keys (bytes/bin img))) imgs)))
+  (let [kids (vec (distinct (mapcat (fn [[_ img]] (walk/child-keys (b1 img))) imgs)))
         runs (partition-all RUN (remove resident? kids))]
     (swap! -registry
            (fn [r] (reduce (fn [r ks] (let [ks (vec ks)]
@@ -66,8 +86,8 @@
    other block through vs.core/rt-block-adopt!. The kernel's code: an offset, or a negative"
   [k {:keys [body band]}]
   (if (some? band)
-    (vs.core/rt-block-adopt-record! (bytes/bin body) (bytes/bin band) k)
-    (vs.core/rt-block-adopt! (bytes/bin body) k)))
+    (vs.core/rt-block-adopt-record! (b1 body) (b1 band) k)
+    (vs.core/rt-block-adopt! (b1 body) k)))
 
 (defn- adopt-all!
   "fetches ks (none resident) from the atom at's store in one batch and adopts each under its key; their children noted"
@@ -80,6 +100,16 @@
           (when (< off 0)
             (throw (ex-info (str "block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
       (swap! -stats (fn [s] (-> s (update :adopted + (count ks)) (update :batches inc))))
+      ;; the small value children these blocks carried inline (eve.net.route kind 5: learned into the cfg's inline
+      ;; index as each parent was believed) adopted now — they cost no request, so no read faults on them later
+      (let [inl (vec (keep (fn [k] (when-not (resident? k)
+                                     (when-let [bs (blobs/inline-of (:cfg at) k)] [k bs])))
+                           (distinct (mapcat (fn [[_ img]] (walk/child-keys (b1 img))) imgs))))]
+        (doseq [[k bs] inl]
+          (let [off (adopt! k {:body bs :band nil})]
+            (when (< off 0)
+              (throw (ex-info (str "inline block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
+        (when (seq inl) (swap! -stats update :adopted + (count inl))))
       (note-children! at imgs)))
   nil)
 
@@ -122,7 +152,7 @@
     (count want)))
 
 (defn image
-  "the wire image of the block the slab holds under key, as a byte vector (eve.net.codec reads it); nil when none. A value
+  "the wire image of the block the slab holds under key, as eve's binary (eve.net.codec reads it); nil when none. A value
    block (a string, keyword, flat number) is no collection the kernel images (rt-block-image-bin answers nil): its wire
    form is its canonical bytes (walk/value-canon). MEASURED before (2026-12-06, probe pair 175af44ea7abd744): a writer
    whose new value shares a string with a block an earlier reader adopted got [] for it, and eve.net.atom's hold threw
@@ -131,30 +161,34 @@
   (when-let [off (vs.core/rt-block-lookup key)]
     (let [img (vs.core/rt-block-image-bin off)
           img (if (and (some? img) (pos? (bytes/len img))) img (walk/value-canon off))]
-      (when (some? img) (bytes/ints img)))))
+      (when (some? img) (ebin img)))))
 
 (defn band
-  "the attested band (a byte vector) of the record the slab holds under key — an ATTESTED block (aegis FORMAT.md §2.6),
+  "the attested band (eve's binary) of the record the slab holds under key — an ATTESTED block (aegis FORMAT.md §2.6),
    stored as eve.net.route's RECORD blob — or nil"
   [key]
   (when-let [off (vs.core/rt-block-lookup key)]
-    (when-let [b (walk/band-at off)] (bytes/ints b))))
+    (when-let [b (walk/band-at off)] (ebin b))))
 
 (defn encode
-  "{:key :rec nil :blocks {key byte-vector} :bands {key byte-vector} :local (fn [key] byte-vector-or-nil) :local-band
-   (fn [key] byte-vector-or-nil)} of collection v: its root key and the blocks of its changed paths (the kernel's
-   walk, not entering a block the store holds already: one the slab adopted from it, one the handle's tally counts
-   (held?: written or read under the value it replaces), or a slot still named by content); :bands the records among
-   them (each its attested band: eve.net.route kind 4), :local-band the band of a record of v's own tree"
+  "{:key :rec nil :blocks {key image} :bands {key band} :local (fn [key] image-or-nil) :local-band (fn [key]
+   band-or-nil)} of collection v, every image and band eve's binary: its root key and the blocks of its changed paths (the kernel's
+   walk, not entering a block the handle's tally counts — held?: written or read under the value it replaces, so in the
+   store and routed by this handle — or a slot still named by content); :bands the records among them (each its
+   attested band: eve.net.route kind 4), :local-band the band of a record of v's own tree.
+   A block the slab holds but this handle does not count (another handle wrote or read it) is walked and imaged: eve.net
+   routes a block by the handle's own route index, so a cut there has no route. MEASURED before (U8, 2026-12-10):
+   the cut was (or adopted? held?), and a second handle writing the value a first one had written and read back walked
+   to its root alone — net_block_root_test's second deftest threw `eve.net.atom: no route for seal b8f00a6f…`"
   [v _rec0 held?]
-  (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))
+  (let [w (walk/walk v held?)
         local (walk/images-of (:offs w))]
-    {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:blocks w))
-     :bands (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:bands w))
-     :local-band (fn [k] (when-let [off (get (:offs w) k)] (when-let [b (walk/band-at off)] (bytes/ints b))))
+    {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (ebin b)])) (:blocks w))
+     :bands (into {} (map (fn [[k b]] [k (ebin b)])) (:bands w))
+     :local-band (fn [k] (when-let [off (get (:offs w) k)] (when-let [b (walk/band-at off)] (ebin b))))
      ;; :local — a key → the image of a block of v's own tree, the cut ones and every block beneath them included
      ;; (walk/images-of): the writer's tally holds the whole value it wrote, not only the blocks a reader adopted
-     :local (fn [k] (when-let [img (local k)] (bytes/ints img)))}))
+     :local (fn [k] (when-let [img (local k)] (ebin img)))}))
 
 (defn tree
   "eve.net.atom's :tree for a network atom run over platform"

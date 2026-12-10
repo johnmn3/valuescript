@@ -1,0 +1,21 @@
+vs-record 1
+name clo-bae2c9f80aec79b5
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:472893f1d05ce0d5821c5feb4f6704d942b00054b7adab8d9f0fc1b40ce6c27f 775
+module clo-bae2c9f80aec79b5 clo-bae2c9f80aec79b5.wasm sha256:5fc31ea12c7cad527802de7da34374a0ee20f8646c47f1707663e1df5c542ca4 1577 kind=1 cid=clo-bae2c9f80aec79b5 capc=0 argc=1 arity=65
+leaf clo-bae2c9f80aec79b5 0 "seq?"
+leaf clo-bae2c9f80aec79b5 1 "\x01catch"
+leaf clo-bae2c9f80aec79b5 2 "first"
+leaf clo-bae2c9f80aec79b5 3 "vs.core/num-equals"
+leaf clo-bae2c9f80aec79b5 4 "second"
+leaf clo-bae2c9f80aec79b5 5 "drop"
+leaf clo-bae2c9f80aec79b5 6 "\x02:exception"
+leaf clo-bae2c9f80aec79b5 7 "identical?"
+leaf clo-bae2c9f80aec79b5 8 "\x01Exception"
+leaf clo-bae2c9f80aec79b5 9 "list*"
+leaf clo-bae2c9f80aec79b5 10 "\x02:unsupported"
+leaf clo-bae2c9f80aec79b5 11 "\x01UnsupportedOperationException"
+leaf clo-bae2c9f80aec79b5 12 "\x01Throwable"
+leaf clo-bae2c9f80aec79b5 13 "rest"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

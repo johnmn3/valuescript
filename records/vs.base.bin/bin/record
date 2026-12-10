@@ -1,0 +1,18 @@
+vs-record 1
+name vs.base.bin/bin
+source src/vs/base/bin.vs
+span sha256:b35be354f1a89277bf8c48f69d5f4cdadd2877237c5a3099fcb5c50268039658 398
+order 1000000
+module fn fn.wasm sha256:409fe86453641a59d5692bb1ce5d952a7c895b2e81dbb286ad62501ad5cdcfe1 1191 kind=1 arity=65
+leaf fn 0 "binary"
+leaf fn 1 "binary?"
+leaf fn 2 "string?"
+leaf fn 3 "vs.core/rt-bin-of"
+leaf fn 4 "symbol?"
+leaf fn 5 "keyword?"
+leaf fn 6 "lookup-value"
+leaf fn 7 "clo-4b5aa3636c14c0e2"
+leaf fn 8 "map"
+leaf fn 9 "apply"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

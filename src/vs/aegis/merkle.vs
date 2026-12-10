@@ -3,10 +3,12 @@
    name of eve's namespace, eve's implementation. A program names this namespace — an eve.* namespace resolves only
    for a requirer inside VS's own trees (compose.vs eve-internal-requirer?; INSPECT-SIMULATOR-PLAN §6: \"put the code
    in a vs.* face\"), and atom.broker's aegis chat and broker are programs."
-  (:refer-clojure :exclude [compare-bytes key-bytes chain field-of record-get record-leaf sidecar-leaf sidecar-root membership-opening verify-membership non-membership-opening verify-non-membership key-assoc-witness verify-key-assoc key-dissoc-witness verify-key-dissoc])
+  (:refer-clojure :exclude [compare-bytes byte-ints bytes32? key-bytes chain field-of record-get record-leaf sidecar-leaf sidecar-root membership-opening verify-membership non-membership-opening verify-non-membership key-assoc-witness verify-key-assoc key-dissoc-witness verify-key-dissoc])
   (:require [eve.aegis.merkle :as e]))
 
 (def compare-bytes e/compare-bytes)
+(def byte-ints e/byte-ints)
+(def bytes32? e/bytes32?)
 (def key-bytes e/key-bytes)
 (def chain e/chain)
 (def field-of e/field-of)

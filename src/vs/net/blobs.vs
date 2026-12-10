@@ -1,9 +1,9 @@
 (ns vs.net.blobs
   "vs.net.blobs — the one public API (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 L8): eve.net.blobs's every public name
-   (eve's implementation, eve.net's byte vectors), and the names the old VS namespaces (vs.base.net.blobs, vs.base.net.walk, bases) offered that eve's do not
+   (eve's implementation, eve.net's bytes: eve.bin binaries since eve's U2, 2026-12-09), and the names the old VS namespaces (vs.base.net.blobs, vs.base.net.walk, bases) offered that eve's do not
    take. A name both define is eve's here; a caller of the old meaning (a byte string) stays on the base until U1b moves it
    onto the binary. A program names this namespace."
-  (:refer-clojure :exclude [key-of address-ok? PARALLEL fetch-blocks upload-blocks with-routes address-of learn! sha256-hex sha256Hex sha-index-lookup shaIndexLookup blob-url blobUrl load-blob-into-slab read-block-bytes loadBlobIntoSlab readBlockBytes fetch-blob fetch-raw fetch-images fetch-tree fetchBlob fetchBlobSync upload-blob uploadBlob upload-all upload-blobs uploadBlobs fetch-blob-batch fetchBlobBatch EXTCID-SIZE encode-extcid decode-extcid base T-MAP T-HAMT T-COLL T-VEC T-LIST popcount* xor-ee TIER2-SPAN value-canon string-blob slot-positions child-keys CANON-REASONS check-canonical! T-STRUCT walk-block! adopted? value-key walk walk-all delta upload!])
+  (:refer-clojure :exclude [key-of address-ok? PARALLEL fetch-blocks upload-blocks with-routes address-of learn! attest-of attested-bands band-of-seal learn-bands! PREFETCH-MAX URL-MARGIN-MS sha256-hex sha256Hex sha-index-lookup shaIndexLookup blob-url blobUrl load-blob-into-slab read-block-bytes loadBlobIntoSlab readBlockBytes fetch-blob fetch-raw fetch-images fetch-tree fetchBlob fetchBlobSync upload-blob uploadBlob upload-all upload-blobs uploadBlobs fetch-blob-batch fetchBlobBatch EXTCID-SIZE encode-extcid decode-extcid base T-MAP T-HAMT T-COLL T-VEC T-LIST popcount* xor-ee TIER2-SPAN value-canon string-blob slot-positions child-keys CANON-REASONS check-canonical! T-STRUCT walk-block! adopted? value-key walk walk-all delta upload!])
   (:require [eve.net.blobs :as e]
             [vs.base.net.blobs :as b0]
             [vs.base.net.walk :as b1]))
@@ -17,6 +17,14 @@
 (def with-routes e/with-routes)       ;; the v2 wire's route index (eve WIRE.md §5, §7): {seal → XXH3-128 address}
 (def address-of e/address-of)
 (def learn! e/learn!)
+;; since eve's U2 (2026-12-09): a record's attestation travels beside its image, no longer in the image's metadata (an
+;; eve.bin binary carries none) — attest-of cfg answers the attestation of a record cfg's band index holds
+(def attest-of e/attest-of)
+(def attested-bands e/attested-bands)
+(def band-of-seal e/band-of-seal)
+(def learn-bands! e/learn-bands!)
+(def PREFETCH-MAX e/PREFETCH-MAX)
+(def URL-MARGIN-MS e/URL-MARGIN-MS)
 
 ;; what the old net.blobs offered (its names that eve's do not take), through vs.base.net.blobs
 (def sha256-hex b0/sha256-hex)

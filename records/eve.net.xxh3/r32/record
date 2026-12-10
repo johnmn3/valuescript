@@ -1,7 +1,7 @@
 vs-record 1
 name eve.net.xxh3/r32
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
-span sha256:47501768cff06a05784d17c165d32eac7fe5cdc76955a2bca58a80ffa16307ad 38
+span sha256:54a3fabc22463b874d93ec54f6be93f7c790fa5c0c2922e17e219c928e62ce4a 36
 module meta meta.wasm sha256:17da33d1f70cc05bff366061b4a2661ecf8e6cb2c4aedcb2da09f3a25b60402a 784 kind=0
 module fn fn.wasm sha256:43b9a8e1726ae154762d1a194691921022969533a2d7cd7a68b1d2d5fd290cff 627 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/r32"
@@ -24,6 +24,6 @@ leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-inline eve.net.u64/u32-le
+inline eve.net.xxh3/u32-le
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

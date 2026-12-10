@@ -1,7 +1,7 @@
 clojure.core/merge
+eve.crypto/b1
+eve.crypto/out
 list
-vs.base.net.bytes/ints
-vs.base.net.bytes/of-ints
 vs.core/prog-h-def-meta!
 vs.core/rt-crypto-sha256
 vs.core/rt-kvmap-own

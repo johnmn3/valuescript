@@ -2,6 +2,7 @@ clojure.core/identical?
 clojure.core/merge
 deref
 eve.deftype-proto.data/flat-of-hook
+eve.host/try-any
 fn?
 list
 requiring-resolve

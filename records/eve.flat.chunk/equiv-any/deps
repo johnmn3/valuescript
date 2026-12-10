@@ -8,6 +8,7 @@ eve.flat.chunk/handle-off
 eve.flat.chunk/host-bytes?
 eve.flat.chunk/node-equiv
 eve.flat.chunk/sister-value?
+eve.host/try-any
 list
 not
 vs.core/num-equals

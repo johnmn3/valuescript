@@ -1,7 +1,7 @@
 vs-record 1
 name eve.bin/of-bytes
 source vendor/eve/src/eve/bin.cljc
-span sha256:7ad60fe0069295b9b4dba36d1e8cff2d460391a4385100b3bfeb901b3495d23f 220
+span sha256:8b0356ecee9ec23b97a117c2acb868f14b5c3f61fb6331d9379f5625b9918262 199
 module meta meta.wasm sha256:b55e068a2d040cf3495521ad4ca299f9dd486e11d389f75d098767a46f8e0567 941 kind=0
 module fn fn.wasm sha256:f13ff240e2d549fa729df90a67b96dfb50ae5208563c8d10e358283d27429afb 1840 kind=1 arity=65
 leaf meta 0 "eve.bin/of-bytes"
@@ -44,4 +44,4 @@ leaf fn 17 "vs.core/rt-struct-set-mut"
 inline eve.bin/copy-run
 inline eve.bin/view-bytes
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

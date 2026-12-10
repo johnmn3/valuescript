@@ -1,5 +1,6 @@
 clojure.core/merge
 eve.encoding/hex->bytes
+eve.net.bytes/of-host
 eve.net.bytes/unhex-portable
 list
 vs.core/prog-h-def-meta!

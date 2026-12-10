@@ -5,7 +5,7 @@ span sha256:33eda3e8a06d7fcd6d4c2e6251fcd207f709a39c7b1f9831eadf3a00a7fad427 112
 module meta meta.wasm sha256:4b8557c43531059fc8a873aa4634a5b78a4f851fde35ae261570318a12b13ee0 914 kind=0
 module value value.wasm sha256:8e9656967f82133295084c723bf73624bdd1498b7efae064b6dcb4f669d7e014 518 kind=2
 module meta.1 meta.1.wasm sha256:08bf19845c3da20abcf450c18654dd89410e97752841abb0a62a4900b6845867 698 kind=0
-module fn fn.wasm sha256:ef0953ad4a05667cfaf37b48ea284c4bd289b26d4a2eec8b5b58d2a342c1e71d 1892 kind=1 arity=65
+module fn fn.wasm sha256:43e549f5c80310b205fca7d4a93257500bb0c7941bcb516291c34e12036df968 1870 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,8 +44,8 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "vs.core/rt-ptc-call1"
-leaf fn 3 "eve.flat.chunk/byte-array-class"
-leaf fn 4 "lookup-value"
+leaf fn 3 "[B"
+leaf fn 4 "vs.interop/for-name"
 leaf fn 5 "map?"
 leaf fn 6 "\x02:vs-type"
 leaf fn 7 "get"
@@ -66,4 +66,4 @@ leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

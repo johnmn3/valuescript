@@ -1,11 +1,14 @@
+clojure.core/aset
+clojure.core/byte-array
 clojure.core/get
 clojure.core/merge
-conj!
+eve.host/aset
+eve.host/byte-array
+eve.host/unchecked-byte
 list
-persistent!
-transient
 vs.core/num-inc
 vs.core/num-lt
+vs.core/num-ubyte
 vs.core/prog-h-def-meta!
 vs.core/rt-b64-decode
 vs.core/rt-kvmap-own
@@ -14,3 +17,4 @@ vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.interop/invoke
 vs.macros/defn-core
+vs.macros/when-core

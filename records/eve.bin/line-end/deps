@@ -3,6 +3,7 @@ clojure.core/list
 clojure.core/merge
 clojure.core/with-meta
 eve.bin/u8-at
+eve.host/long
 vs.core/num-inc
 vs.core/num-long
 vs.core/num-lt

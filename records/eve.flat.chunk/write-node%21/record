@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/write-node!
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
+span sha256:773787880a6e938314fc717c56d49f0c2a067d697da0531ae3c4082703730ce3 3433
 module meta meta.wasm sha256:a08d7bbd291a55d009654e64efeb854561fad15f07a9431929e7fa81432c8bc8 899 kind=0
 module value value.wasm sha256:1d48bda795b29f2ded4e164a0fb71cd0c3c45063530bd51f52581bc77bc3381a 521 kind=2
 module meta.1 meta.1.wasm sha256:d96000d716e2079f048992f0a38c185ba02b20475e8188092f43bba7a3f2a37f 704 kind=0
@@ -138,4 +138,4 @@ inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/typed-index
 inline eve.flat.chunk/typed-shape
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

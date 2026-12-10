@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:7ac431b493274ddc6969e0a6e00f41111ea4344bf4f70ac82d29936d93501f01 277
-module meta meta.wasm sha256:5e273e0c213d84525452fcfc93c89532372eed947453fb019ef831d890ba88f0 944 kind=0
-module fn fn.wasm sha256:4a232d1b9b2b19d467487c01b3f3eda0a88e9c6214ec6cdf50d6313ba3ebf557 3317 kind=1 arity=68
+span sha256:3e8ed95b9e42abdd23f7291aeaebf9b4e7e25d10190053fdc2d26b09687a9c35 434
+module meta meta.wasm sha256:9c978e9312d340d8bbfe81d64a07aca01764c29ed3b6ffb2d20993039ac26948 963 kind=0
+module fn fn.wasm sha256:9c43e158c4f4ce050efd76e435c69cec828a4788dd1afd2594a64e3fe145b814 2051 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01aes256-gcm-open"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify \xe2\x80\x94 the kernel's row"
+leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify \xe2\x80\x94 the kernel's row; aad nil is no aad"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01iv"
@@ -23,24 +23,34 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vec"
-leaf fn 1 "vector?"
-leaf fn 2 "count"
-leaf fn 3 "number-zero?"
-leaf fn 4 ""
-leaf fn 5 "vs.base.net.bytes/-table"
-leaf fn 6 "vs.core/rt-strleaf"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/rt-strput"
-leaf fn 9 "vs.core/rt-strleaf-done"
-leaf fn 10 "vs.core/rt-crypto-aead-open"
-leaf fn 11 "some?"
-leaf fn 12 "vs.base.net.bytes/len"
-leaf fn 13 "transient"
-leaf fn 14 "vs.base.net.bytes/at"
-leaf fn 15 "conj!"
-leaf fn 16 "persistent!"
-inline eve.crypto/run
-inline vs.base.net.bytes/ints
+leaf fn 0 "aes256-gcm-open"
+leaf fn 1 "eve.crypto/b1"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.crypto: "
+leaf fn 4 "an AES-256 key"
+leaf fn 5 " is "
+leaf fn 6 " bytes, not "
+leaf fn 7 "str"
+leaf fn 8 "\x02:what"
+leaf fn 9 "\x02:count"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "a GCM iv"
+leaf fn 14 "binary"
+leaf fn 15 "vs.core/rt-crypto-aead-open"
+leaf fn 16 "some?"
+leaf fn 17 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 21 "\x02:type"
+leaf fn 22 "\x02:eve/no-bin"
+leaf fn 23 "zipmap"
+leaf fn 24 "\x02:view-bytes"
+leaf fn 25 "get"
+leaf fn 26 "vs.core/rt-lng-bits"
+inline eve.crypto/out
+inline eve.crypto/sized!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

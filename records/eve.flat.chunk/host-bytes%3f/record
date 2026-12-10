@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/host-bytes?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:46c29cec64238b4a04d78a8126d926fc3d1bf3022eb96592e08c313b9a156197 1374
-module meta meta.wasm sha256:b915a4636586bd1620a6a0e497e47ebe16ff8aecff071820cdf0e62e0e31ea0a 1139 kind=0
-module fn fn.wasm sha256:e1b3ac2ba60518add47588041b6fb3ba508f347e26af4d446d15b845d98c05b3 1415 kind=1 arity=65
+span sha256:c0c46fb6f1afa3ec26b3fe194261fbf862dbada51e58b4c190db27cad6c03025 338
+module meta meta.wasm sha256:565ed8eb80dadbecadb4b530526d9f9d9f5d09518aaac650c46efda9cb8d27b3 1115 kind=0
+module fn fn.wasm sha256:80b3a69ea07747f8669a7736ae6c62f94067eae7a849bdee4cb99d7203993952 1393 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-bytes?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01host-bytes?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "x is a host byte array (the JVM's [B): the test the flat writer and\x0a   reader use wherever a value itself might be chunk bytes. Jank has\x0a   no Class/forName: its byte arrays are the completion's arrays whose\x0a   eve.encoding subtype is 2 (the byte kinds), discriminated through\x0a   the portable encoding surface."
+leaf meta 9 "x is a host byte array: the test the flat writer and reader use wherever a value itself might be chunk bytes\x0a   (eve.encoding/byte-array?, the host's answer: the JVM's [B, a Uint8Array, a CLR byte array, a byte array of\x0a   eve.host on clojerl, the subtype-2 arrays of jank and glojure)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01x"
 leaf meta 12 "\x02:private"
@@ -21,8 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.flat.chunk/byte-array-class"
-leaf fn 1 "lookup-value"
+leaf fn 0 "[B"
+leaf fn 1 "vs.interop/for-name"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
@@ -34,6 +34,6 @@ leaf fn 9 "vs.interop/linearize"
 leaf fn 10 "empty?"
 leaf fn 11 "first"
 leaf fn 12 "rest"
-inline vs.interop/instance-of?
+inline eve.encoding/byte-array?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
