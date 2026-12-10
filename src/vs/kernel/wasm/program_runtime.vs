@@ -33435,6 +33435,18 @@
              (wasm/br-if e (wasm/= u (wasm/i64-const "0")))
              (wasm/set! w (wasm/- w 1))
              (wasm/br l)))
+         ;; THE ASCII CLASS FROM ITS PIECES (P, 2026-12-10): a whose word is the ASCII class (1, $six_class's answer
+         ;; over every byte below 128) and the sign and digits, every one below 128, make a result whose every byte is
+         ;; below 128 — the word $leaf_seal's walk would compute, stored by the same ks_atomic store, under the same
+         ;; size bound (10,216 B). Its lead is a's first byte, which is not 0x01: $leaf_seal never classifies a leaf led
+         ;; by 0x01 and nothing else stores 1, so TXT1 does not mark the result and $txt1_as's clear finds the fresh
+         ;; word 0 ($leaf_new). MEASURED before (pair 95dacd8c7b9c0544, str-concat, /dev/shm/p-prof/mm/Gsc.folded):
+         ;; $leaf_seal 94 and $txt1_as 22 of the loop's 1,623 samples
+         (wasm/when (wasm/<=u (wasm/+ (wasm/+ n neg) d) 10216)
+           (wasm/when (six_leafp a)
+             (wasm/when (wasm/= (kernel/ks_atomic_load32 (wasm/+ a 20)) 1)
+               (kernel/ks_atomic_store32 (wasm/+ stg 20) 1)
+               (wasm/return stg))))
          (leaf_seal (txt1_as stg a))))
      ;; PAIR12-STRN (box 2026-11-16): `str` of 3..8 parts as ONE leaf (core.vs prog--str--3..8; pair12/apply_strn_core.py). The
      ;; parts as scat renders them (coerce_str); "" fills an unused slot. One staging buffer and one leaf for the whole
