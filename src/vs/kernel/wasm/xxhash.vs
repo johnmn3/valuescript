@@ -119,9 +119,27 @@
          result_lo))
 
      ;; Fold 64-bit product's 128-bit result via xor of lo ^ hi.
+     ;; THE PRODUCT IN LOCALS (P, 2026-12-10): mul64to128's arithmetic written here, its high word never stored — the low
+     ;; word is the wrapping product a·b (lo_lo + cross1·2^32 + cross2·2^32 mod 2^64, the same word), the high word the
+     ;; same sum of halves and carry. hi_out is no longer read or written (the signature stays: no type moves). Before,
+     ;; each fold stored the high word to the thread's workspace and loaded it back, both through the keystream shim.
+     ;; len4to8 and len9to16 take a product's high word as (fold ⊕ lo): lo ⊕ hi ⊕ lo = hi.
      (wasm/defn- mul128_fold64 {:return :i64} [a :- :i64 b :- :i64 hi_out :- :i32]
-       (wasm/let [lo :- :i64 (mul64to128 a b hi_out)]
-         (wasm/bit-xor lo (wasm/i64-load hi_out :memory data))))
+       (wasm/let [a_lo :- :i64 (wasm/bit-and a 4294967295N)
+               a_hi :- :i64 (wasm/shr-u a 32)
+               b_lo :- :i64 (wasm/bit-and b 4294967295N)
+               b_hi :- :i64 (wasm/shr-u b 32)
+               lo_lo :- :i64 (wasm/* a_lo b_lo)
+               cross1 :- :i64 (wasm/* a_hi b_lo)
+               cross2 :- :i64 (wasm/* a_lo b_hi)]
+         (wasm/bit-xor (wasm/* a b)
+                       (wasm/+ (wasm/* a_hi b_hi)
+                               (wasm/+ (wasm/shr-u cross1 32)
+                                       (wasm/+ (wasm/shr-u cross2 32)
+                                               (wasm/shr-u (wasm/+ (wasm/shr-u lo_lo 32)
+                                                                   (wasm/+ (wasm/bit-and cross1 4294967295N)
+                                                                           (wasm/bit-and cross2 4294967295N)))
+                                                           32)))))))
 
      ;; 32×32→64 multiply with inputs pre-masked to low 32 bits.
      (wasm/defn- m32to64 {:return :i64} [a :- :i64 b :- :i64]
@@ -137,10 +155,14 @@
              (wasm/bit-or (wasm/shl (wasm/bit-and (wasm/shr-u v 8) 255) 16)
                        (wasm/shl (wasm/bit-and v 255) 24))))))
 
-     ;; Byte-swap full 64 bits.
+     ;; Byte-swap full 64 bits. (P, 2026-12-10: three mask-and-shift steps — bytes, then halfwords, then words — in place
+     ;; of two swap32 calls of four shifts each; the same permutation.)
      (wasm/defn- swap64 {:return :i64} [x :- :i64]
-       (wasm/bit-or (wasm/shl (swap32 (wasm/bit-and x 4294967295N)) 32)
-                 (swap32 (wasm/shr-u x 32))))
+       (wasm/set! x (wasm/bit-or (wasm/bit-and (wasm/shr-u x 8) 71777214294589695N)
+                                 (wasm/shl (wasm/bit-and x 71777214294589695N) 8)))
+       (wasm/set! x (wasm/bit-or (wasm/bit-and (wasm/shr-u x 16) 281470681808895N)
+                                 (wasm/shl (wasm/bit-and x 281470681808895N) 16)))
+       (wasm/bit-or (wasm/shr-u x 32) (wasm/shl x 32)))
 
      ;; XXH64 finalizer.
      (wasm/defn- xxh64_avalanche {:return :i64} [h :- :i64]
@@ -186,25 +208,11 @@
        (wasm/i64-load (wasm/+ ws (wasm/global-get XXH_WS_MIX_HI)) :memory data))
 
      ;; Write the 128-bit result as 16 big-endian bytes: hi then lo.
+     ;; (P, 2026-12-10: each half byte-swapped and stored as one little-endian word — the same 16 bytes, most significant
+     ;; first, in two stores where the loops made sixteen, each through the keystream shim.)
      (wasm/defn- write_be {:return :none} [out :- :i32 hi :- :i64 lo :- :i64]
-       (wasm/let [i :- :i32 7]
-         (wasm/block dh
-           (wasm/loop wh
-             (wasm/i32-store8 (wasm/+ out i)
-                           (wasm/i32-wrap-i64 (wasm/bit-and hi 255)) :memory data)
-             (wasm/set! hi (wasm/shr-u hi 8))
-             (wasm/br-if dh (wasm/zero? i))
-             (wasm/set! i (wasm/- i 1))
-             (wasm/br wh)))
-         (wasm/set! i 7)
-         (wasm/block dl
-           (wasm/loop wl
-             (wasm/i32-store8 (wasm/+ out (wasm/+ i 8))
-                           (wasm/i32-wrap-i64 (wasm/bit-and lo 255)) :memory data)
-             (wasm/set! lo (wasm/shr-u lo 8))
-             (wasm/br-if dl (wasm/zero? i))
-             (wasm/set! i (wasm/- i 1))
-             (wasm/br wl)))))
+       (wasm/i64-store out (swap64 hi) :memory data)
+       (wasm/i64-store (wasm/+ out 8) (swap64 lo) :memory data))
 
      ;; len = 0 path
      (wasm/defn- len0 {:return :none} [out]
@@ -246,13 +254,11 @@
                input_64 :- :i64 (wasm/bit-or input_lo (wasm/shl input_hi 32))
                keyed :- :i64 (wasm/bit-xor input_64
                                         (wasm/bit-xor (s64 16) (s64 24)))
-               hi_out :- :i32 (wasm/+ ws (wasm/global-get XXH_WS_MUL_HI))
-               m_lo :- :i64 (mul64to128
-                              keyed
-                              (wasm/+ (wasm/global-get PRIME64_1)
+               pm :- :i64 (wasm/+ (wasm/global-get PRIME64_1)
                                    (wasm/shl (wasm/i64-extend-i32-u len) 2))
-                              hi_out)
-               m_hi :- :i64 (wasm/i64-load hi_out :memory data)]
+               ;; the product in locals (mul128_fold64 above): lo the wrapping product, hi the fold ⊕ lo
+               m_lo :- :i64 (wasm/* keyed pm)
+               m_hi :- :i64 (wasm/bit-xor (mul128_fold64 keyed pm 0) m_lo)]
          (wasm/set! m_hi (wasm/+ m_hi (wasm/shl m_lo 1)))
          (wasm/set! m_lo (wasm/bit-xor m_lo (wasm/shr-u m_hi 3)))
          (wasm/set! m_lo (wasm/bit-xor m_lo (wasm/shr-u m_lo 35)))
@@ -269,12 +275,11 @@
                bitfliph :- :i64 (wasm/bit-xor (s64 48) (s64 56))
                m_lo :- :i64 0 m_hi :- :i64 0
                h_lo :- :i64 0 h_hi :- :i64 0
-               hi_out :- :i32 (wasm/+ ws (wasm/global-get XXH_WS_MUL_HI))]
-         (wasm/set! m_lo (mul64to128
-                        (wasm/bit-xor (wasm/bit-xor in_lo in_hi) bitflipl)
-                        (wasm/global-get PRIME64_1)
-                        hi_out))
-         (wasm/set! m_hi (wasm/i64-load hi_out :memory data))
+               a :- :i64 0]
+         ;; the two products in locals (mul128_fold64 above): lo the wrapping product, hi the fold ⊕ lo
+         (wasm/set! a (wasm/bit-xor (wasm/bit-xor in_lo in_hi) bitflipl))
+         (wasm/set! m_lo (wasm/* a (wasm/global-get PRIME64_1)))
+         (wasm/set! m_hi (wasm/bit-xor (mul128_fold64 a (wasm/global-get PRIME64_1) 0) m_lo))
          (wasm/set! m_lo (wasm/+ m_lo (wasm/shl (wasm/i64-extend-i32-u (wasm/- len 1)) 54)))
          (wasm/set! in_hi (wasm/bit-xor in_hi bitfliph))
          (wasm/set! m_hi (wasm/+ m_hi
@@ -282,8 +287,8 @@
                                 (m32to64 in_hi
                                          (wasm/- (wasm/global-get PRIME32_2) 1)))))
          (wasm/set! m_lo (wasm/bit-xor m_lo (swap64 m_hi)))
-         (wasm/set! h_lo (mul64to128 m_lo (wasm/global-get PRIME64_2) hi_out))
-         (wasm/set! h_hi (wasm/i64-load hi_out :memory data))
+         (wasm/set! h_lo (wasm/* m_lo (wasm/global-get PRIME64_2)))
+         (wasm/set! h_hi (wasm/bit-xor (mul128_fold64 m_lo (wasm/global-get PRIME64_2) 0) h_lo))
          (wasm/set! h_hi (wasm/+ h_hi (wasm/* m_hi (wasm/global-get PRIME64_2))))
          (wasm/set! h_lo (xxh3_avalanche h_lo))
          (wasm/set! h_hi (xxh3_avalanche h_hi))

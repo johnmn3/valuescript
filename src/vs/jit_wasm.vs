@@ -74,8 +74,11 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
+(declare w5-vlit-n w5-vlit-off w5-emit-vlit w5-ah-cand-kind? wext-d-funcidx)   ;; THE VECTOR LITERAL IN ONE CALL (w5-emit-vector asks first)
 (declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
+(declare w5-sc-room? w5-sc-base w5-emit-sc-open w5-emit-sc-close-neutral)   ;; THE ARM'S OWN SCOPE (w5-emit-arr-aset-stmt)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
+(declare w5-kvlit-k w5-kvlit-ufi w5-emit-kvlit w5-ah-cand-kind?)   ;; THE ARGUMENT LITERAL (before w5-wide-jsobj?; the hold kinds at the end)
 
 ;; ── spine node-accessors — pure .vs over the kernel reads ir-get / ir-nth /
 ;; ir-count. Same-name defns SHADOW any host registration of the same
@@ -5871,16 +5874,41 @@
 ;; bound or feed is a `count` keeps its rung locals. The row is called by name over the boxed operand (vs.core/char-count in a program
 ;; namespace, analyzer.vs text-core-name: chars over UTF-8) and its answer read as the long (w5-emit-lng-of). MEASURED on that branch
 ;; (its STATUS 2026-10-26 01:25 ET): a `(count s)` feed 831 -> 64 ns an iteration. vs.wasm.backend's d-rung-length is the DSL twin
+;; THE COUNT READ'S RAW ROW: a vs.core/char-count read calls vs.core/rt-count-raw first (program_runtime.vs
+;; pm_count_raw: a text's or a kernel root's count as a raw i32, -1 for any other value), extended into the i64 scratch
+;; s0 and kept when it is >= 0; only -1 calls char-count, whose answer is read as before. The operand is held in t
+;; across both calls. vs.core/count (a byte row) is not taken. MEASURED on pair 95dacd8c (str-concat's loop): char-count
+;; 12 % of the samples, a third of it its own scope close
+(defn w5-length-raw-off [node]
+  (if (= (uni-callee-name node) "vs.core/char-count") (wasm-intern-str "vs.core/rt-count-raw") -1))
 (defn w5-emit-rung-length [mb node env]
   (let [t (w5-mmap-scratch mb)
-        noff (-wcoff node)]
+        noff (-wcoff node)
+        roff (w5-length-raw-off node)]
     (if (< noff 0)
       (emit-gap)
       (do
         (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
-        (w5-emit-dcall mb noff (wu-fi-d1))
-        (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-lng-of mb t)))))
+        (if (< roff 0)
+          (do
+            (w5-emit-dcall mb noff (wu-fi-d1))
+            (vs.jit.wasm-builder/local-set mb t)
+            (w5-emit-lng-of mb t))
+          (let [s0 (w5-rung-s mb 0)]
+            (vs.jit.wasm-builder/local-set mb t)
+            (vs.jit.wasm-builder/local-get mb t)
+            (w5-emit-dcall mb roff (wu-fi-d1))
+            (w5-op mb 0xac)                                                      ;; i64.extend_i32_s
+            (vs.jit.wasm-builder/local-tee mb s0)
+            (w5-i64-const mb 0) (w5-op mb 0x59)                                  ;; i64.ge_s
+            (vs.jit.wasm-builder/if-result mb 0x7e)
+            (vs.jit.wasm-builder/local-get mb s0)
+            (vs.jit.wasm-builder/wasm-buffer-else mb)
+            (vs.jit.wasm-builder/local-get mb t)
+            (w5-emit-dcall mb noff (wu-fi-d1))
+            (vs.jit.wasm-builder/local-set mb t)
+            (w5-emit-lng-of mb t)
+            (vs.jit.wasm-builder/wasm-buffer-end mb)))))))
 ;; a boxed node's answer held to a Long (vs.core/rt-long-of) and read as the long — THE SERVED SHAPE's then arm (F3h)
 ;; ── OP68: rt-addr IN THE RUNG (c-speed U2.2, L-EMIT) ──────────────────────────────────────────────────────────────────────────────────────
 ;; `(vs.core/rt-addr x)` is a rung producer of class long — its answer is x's slab offset as a number (the port row
@@ -6664,14 +6692,18 @@
               true))
           :else false))
       :else false)))
-(defn w5-arr-aset? [mb node env]
+;; the store statement's shape, the env's alone (w5-sc-stmt-pure? asks it with no mb): in a frame with scopes the call holds no
+;; argument (w5-ah-locals answers empty there), so where the frame's scopes are on, the shape IS w5-arr-aset?
+(defn w5-arr-aset-shape? [node env]
   (and (or (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0)) (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 3)
        (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
        (let [et (w5-arr-param-mt (call-arg node 0) env) ix (call-arg node 1) v (call-arg node 2)]
          (and (w5-rung-type? et)
               (= (w5-rung-mt ix env) 0xF2) (= (w5-rung-mt v env) et)
               (or (w5-rung-simple? ix env)
-                  (if (= et 0xF3) (w5-arr-dbl-pure? v env) (w5-rung-simple? v env)))))
+                  (if (= et 0xF3) (w5-arr-dbl-pure? v env) (w5-rung-simple? v env)))))))
+(defn w5-arr-aset? [mb node env]
+  (and (w5-arr-aset-shape? node env)
        (= (-vcount (w5-ah-locals mb node env)) 0)))
 ;; the scratch the value waits in when it is evaluated once: a Double the numbox, a long s0 (only with a simple index)
 (defn w5-arr-vs [mb et] (if (= et 0xF3) (numbox-scratch mb) (w5-rung-s mb 0)))
@@ -6707,13 +6739,20 @@
     (w5-raw-mem mb (if dbl 0x39 0x37) 24)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     ;; the row by name over the array, the boxed index and the boxed value: a computed index is boxed into t first (boxing reads no
-    ;; scratch another operand still needs); a simple index and a value not held are boxed where they stand
-    (when (not six) (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t))
-    (vs.jit.wasm-builder/local-get mb lw)
-    (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
-    (if (w5-arr-vheld? six et) (w5-emit-box-local mb vsc et) (w5-emit-as-boxed mb v env (w6-mt-host)))
-    (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
-    (vs.jit.wasm-builder/wasm-buffer-drop mb)
+    ;; scratch another operand still needs); a simple index and a value not held are boxed where they stand.
+    ;; THE ARM'S OWN SCOPE (P, 2026-12-09): the arm opens a scope of its own around its boxes and the row (r.so before, r.sc after,
+    ;; stack-neutral), where the frame has room for one — the boxes it makes are freed when it ends, not by the iteration's close,
+    ;; which THE STORE IN THE PROOF (w5-sc-stmt-pure?) lets a loop of these statements elide. An int or short array (class word 1,
+    ;; kind not 4) takes this arm on every store; without its own scope its boxes would wait for the frame's close
+    (let [room (w5-sc-room? mb env) li (+ (w5-sc-base mb env) (w5-sc-depth env))]
+      (when room (w5-emit-sc-open mb env li))
+      (when (not six) (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-set mb t))
+      (vs.jit.wasm-builder/local-get mb lw)
+      (if six (w5-emit-as-boxed mb ix env (w6-mt-host)) (vs.jit.wasm-builder/local-get mb t))
+      (if (w5-arr-vheld? six et) (w5-emit-box-local mb vsc et) (w5-emit-as-boxed mb v env (w6-mt-host)))
+      (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
+      (vs.jit.wasm-builder/wasm-buffer-drop mb)
+      (when room (w5-emit-sc-close-neutral mb env li)))
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
 
 ;; ── THE RAW READ (a boxed frame) ──
@@ -7630,15 +7669,22 @@
   (if (and (host-call-abi mb) (= (coll-base mb) 0))
     (emit-gap)
     (do
-      (let [cb (coll-base mb)]                          ;; coll ABI funcidx base (0 in coll/wasm-buffer-vec/w5k; nonzero in wext-coll)
-        (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 0))              ;; vec_create → [root]
-        (let [n (ir-vec-count node)]
-          (loop [i 0]
-            (when (< i n)
-              (w5-emit-coll-item mb (vec-item node i) env)  ;; [root, elemOff]
-              (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 1))       ;; vec_conj_off → [root]
-              (recur (inc i))))))
-      (w5-coll-root-mt mb))))
+      ;; THE VECTOR LITERAL IN ONE CALL in the wxc frame (a host-call frame with a coll base): its d<n> by wext-d-funcidx
+      (let [vn (if (host-call-abi mb) (w5-vlit-n node) 0)
+            vfi (if (> vn 0) (wext-d-funcidx vn) -1)
+            noff (if (>= vfi 0) (w5-vlit-off) -1)]
+        (if (>= noff 0)
+          (w5-emit-vlit mb node env vn noff vfi)
+          (do
+            (let [cb (coll-base mb)]                          ;; coll ABI funcidx base (0 in coll/wasm-buffer-vec/w5k; nonzero in wext-coll)
+              (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 0))              ;; vec_create → [root]
+              (let [n (ir-vec-count node)]
+                (loop [i 0]
+                  (when (< i n)
+                    (w5-emit-coll-item mb (vec-item node i) env)  ;; [root, elemOff]
+                    (vs.jit.wasm-builder/wasm-buffer-call mb (+ cb 1))       ;; vec_conj_off → [root]
+                    (recur (inc i))))))
+            (w5-coll-root-mt mb)))))))
 
 (defn w5-emit-map [mb node env]
   ;; A HOST-CALL frame that never marked a coll base (wext, whose imports start r.bi h.c0 …) has no hm_create /
@@ -11131,13 +11177,16 @@
                           (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-applyval1))
                           (w6-mt-host))
                       :else (emit-gap))
-                    (do
-                      (loop [i 0]                               ;; each operand as a slab offset
-                        (when (< i argc)
-                          (w6-emit-host-operand mb (call-arg node i) env)
-                          (recur (inc i))))
-                      (w5-emit-dcall mb noff hf)                ;; then the fn-name leaf, then d<argc>
-                      (w6-mt-host)))))))))))
+                    (let [kv (w5-kvlit-k node)]                 ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
+                      (if (> kv 0)
+                        (w5-emit-kvlit mb node env noff (wext-d-funcidx (* 2 kv)) kv)
+                        (do
+                          (loop [i 0]                           ;; each operand as a slab offset
+                            (when (< i argc)
+                              (w6-emit-host-operand mb (call-arg node i) env)
+                              (recur (inc i))))
+                          (w5-emit-dcall mb noff hf)            ;; then the fn-name leaf, then d<argc>
+                          (w6-mt-host)))))))))))))
 
 ;; ── pred-in-test FUSION (w1-eq-bool-arms) ────────────────────────────────────
 ;; A predicate consumed DIRECTLY by an `if` test skips boxing entirely: the
@@ -11192,7 +11241,7 @@
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
 (declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test
-         w5-ident-test? w5-emit-ident-test)
+         w5-ident-test? w5-emit-ident-test w5-same-test? w5-emit-same-test)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -11247,6 +11296,9 @@
     ;; P10: (identical? a b) / (= x :kw) of two pure operands — the same word answers inline (THE SAME-WORD TEST, below)
     (w5-ident-test? mb test env)
     (do (w5-emit-ident-test mb test env) :ok)
+    ;; THE DOOR'S SAME WORD: (vs.core/rt-same? r c) of two pure operands is the i32 compare of the two words (below)
+    (w5-same-test? mb test env)
+    (do (w5-emit-same-test mb test env) :ok)
     :else (w5-emit-test-generic mb test env)))
 ;; THE INT EDGE IN A TEST (P3, wave 8, 2026-11-30): (int? x) of a boxed local in test position reads the parameter edge's own
 ;; predicate inline ($i32p, w5-emit-guard-test-one): nil no · below 65536 a raw scalar, yes · an INT32 box inside the slab,
@@ -11407,6 +11459,23 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE DOOR'S SAME WORD (P, 2026-12-10): the analyzer's doors at the call (THE GET DOOR AT THE CALL, THE NTH DOOR AT THE
+;; CALL, the str, conj! and assoc! doors — analyzer.vs gd-get-form and its kin) test a row's answer against its receiver
+;; with (vs.core/rt-same? r c), whose row is program_runtime.vs $pm_same: (box_bool (= a b)) — the same word, nothing else
+;; (no NaN rule, no slab bound: "no door" must read for every c). In test position the two words are compared here: the
+;; operands are two locals or a keyword literal (w5-ident-operand?: boxed host words, re-read freely), each emitted once,
+;; in the call's order, so the flag is the row's own answer without its call, its cached boolean box and that box's
+;; truthiness decode. MEASURED before (pair 95dacd8c7b9c0544, build 1, rows.clj VS_RUNG=why compile disassembled with
+;; wabt's wasm2wat, /dev/shm/p-prof/lk5/rows.wat func 10364 kw-lookup): every iteration of the T1 rung copy called
+;; prog:vs.core/rt-same? and decoded its box through the generic test's nil / slab / two-header-word compare
+;; vs.wasm.backend's d-same-test is the DSL twin
+(defn w5-same-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
+       (w5-uni-env? env)
+       (= (uni-callee-name test) "vs.core/rt-same?")
+       (w5-ident-operand? (call-arg test 0) env) (w5-ident-operand? (call-arg test 1) env)))
+(defn w5-emit-same-test [mb test env]
+  (w5-emit-typed mb (call-arg test 0) env) (w5-emit-typed mb (call-arg test 1) env) (vs.jit.wasm-builder/i32-eq mb))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]
     (cond
@@ -11817,6 +11886,26 @@
 ;; iteration against 2.0 for the same loop summing (rem i 1000) — r.sc and r.so in the loop's body, because the read's
 ;; two cold arms (nth on a non-int index, nth's throw on an int outside the text) are calls.
 (defn w5-sc-int-true? [test env] (and (w5-rung-test? test env) (w5-rung-intfold? test env)))
+;; THE ARRAY EDGE AND identical? IN THE PROOF (P, 2026-12-09) — three calls the walk read as impure that allocate nothing and hold
+;; nothing in the iteration that runs them:
+;;   · `(aget P i)` of an array-edge parameter at a rung type (w5-arr-read-mt: P tested at entry a raw i64 / f64 array): one load
+;;     (w5-emit-rung-arr-aget). Its slow arm runs where P's class word changed under the frame — P is a parameter whose class the
+;;     entry tested, and a raw array's class word is set when it is made — or the index is out of bounds, where the row throws.
+;;   · `(aset P i v)` as a STATEMENT (w5-sc-stmt-pure?, a do's non-final form: w5-emit-stmt's arm) of that shape (w5-arr-aset-shape?,
+;;     in a frame with scopes, where it is w5-arr-aset?): one store of a raw number, which releases nothing. Its slow arm (an int or
+;;     short array, a class word changed, an index out of bounds) opens a scope of its own (THE ARM'S OWN SCOPE,
+;;     w5-emit-arr-aset-stmt), so its boxes are freed when it ends.
+;;   · `(identical? a b)` (w5-ident-name? :ident — never `=`, which may run a user equiv): the row is ident_raw under box_bool
+;;     (program_runtime.vs prog:identical?: eq_raw and numk allocate nothing, the boolean is the cached box), the compiler pair's
+;;     vs-identical? two probes and strict-equal? (core.vs: "no allocation"); in test position the same word answers inline
+;;     (w5-emit-ident-test). The scoreboard's kw-eq, `(= k :a)` lowered to identical? (analyzer kw-eq-form), opened and closed a
+;;     scope every iteration around it: MEASURED (GEOMEAN-LEVERS §3, main after the views) scope open + close 33 % of the row.
+;; aget-long and aset-long were the same: the iteration scope was 49–53 % of each (§3), the `rem` index already proven (T2).
+;; (vs.core/rt-same? a b) too (THE DOOR'S SAME WORD): $pm_same is box_bool of one compare, the cached box, nothing allocated
+(defn w5-sc-ident-call? [node]
+  (and (= (ir-call-argc node) 2) (or (= (w5-ident-name? node) :ident) (= (uni-callee-name node) "vs.core/rt-same?"))))
+(defn w5-sc-arr-read? [node env] (and (= (w5-rung-op node) 0) (w5-rung-type? (w5-arr-read-mt node env))))
+(declare w5-sc-stmt-pure?)
 (defn w5-sc-pure? [node env]
   (if (nil? node)
     true
@@ -11828,10 +11917,17 @@
                             ;; THE ARM THAT NEVER RUNS: the test is OP68's constant 1, so the else arm is dead code
                             (and (w5-sc-pure? (call-arg (ir-if-test node) 0) env) (w5-sc-pure? (ir-if-then node) env))
                             (and (w5-sc-pure? (ir-if-test node) env) (w5-sc-pure? (ir-if-then node) env) (w5-sc-pure? (ir-if-else node) env)))
-        (= tn 0x4e444f20) (let [n (forms-count node)]
-                            (loop [i 0] (if (< i n) (if (w5-sc-pure? (forms-nth node i) env) (recur (inc i)) false) true)))
+        (= tn 0x4e444f20) (let [n (forms-count node)]                            ;; a non-final form is a statement (w5-sc-stmt-pure?)
+                            (loop [i 0]
+                              (if (< i n)
+                                (if (if (< i (- n 1)) (w5-sc-stmt-pure? (forms-nth node i) env) (w5-sc-pure? (forms-nth node i) env))
+                                  (recur (inc i))
+                                  false)
+                                true)))
         (= tn 0x4e43414c) (or (and (or (and (w5-sc-numeric-call? node) (w5-sc-rung-call? node env))
-                                       (w5-ah-noreturn-callee? node))               ;; THE CALL THAT NEVER RETURNS
+                                       (w5-ah-noreturn-callee? node)                ;; THE CALL THAT NEVER RETURNS
+                                       (w5-sc-ident-call? node)                     ;; THE ARRAY EDGE AND identical? IN THE PROOF
+                                       (w5-sc-arr-read? node env))
                                    (let [n (ir-call-argc node)]
                                      (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
                               (w5-sc-mem-pure? node env))
@@ -11839,6 +11935,12 @@
         (= tn 0x4e524543) (let [n (recur-argc node)]
                             (loop [i 0] (if (< i n) (if (w5-sc-pure? (w5-recur-arg node i) env) (recur (inc i)) false) true)))
         :else false))))
+;; a do's non-final form, which w5-emit-stmt emits: THE ARRAY EDGE's store statement over pure operands (only where the frame's
+;; scopes are on — there the shape is w5-arr-aset?, the arm w5-emit-stmt takes), else the form as a value
+(defn w5-sc-stmt-pure? [node env]
+  (if (and (not (nil? node)) (> (w5-sc-k env) 0) (w5-arr-aset-shape? node env))
+    (and (w5-sc-pure? (call-arg node 0) env) (w5-sc-pure? (call-arg node 1) env) (w5-sc-pure? (call-arg node 2) env))
+    (w5-sc-pure? node env)))
 ;; a let's inits are judged each under the bindings before it and its body under all of them (the env w5-let-env builds, the
 ;; types w5-emit-let-value binds at); a loop's body under its bindings at their joined types (w5-loop-mts, w5-loop-env) —
 ;; the rung reads a binding's type from the env, so a body over `(* i 2)` is pure only where i is a rung local
@@ -11933,6 +12035,10 @@
         (or (= tn 0x4e4c4954) (= tn 0x4e4c4f43)) false
         (= tn 0x4e494620) (or (w5-ci? (ir-if-test node)) (w5-ci? (ir-if-then node)) (w5-ci? (ir-if-else node)))
         (= tn 0x4e444f20) (w5-any-n? (fn [i] (forms-nth node i)) w5-ci? (forms-count node))
+        ;; THE ARRAY EDGE AND identical? IN THE PROOF left this predicate as it was: a loop it calls certain that the proof elides
+        ;; holds only rung reads of raw numbers (w5-sc-arr-read?), raw stores and identical? — no read of a reference the floor
+        ;; protects (an inline boxed aget is no pure node, and the row's read marks itself) — and a let it calls lazy keeps its
+        ;; plain open (THE LAZY MARK), as before
         (= tn 0x4e43414c) (or (not (or (w5-sc-numeric-call? node) (w5-mem-op? node)))
                               (w5-any-n? (fn [i] (call-arg node i)) w5-ci? (ir-call-argc node)))
         (or (= tn 0x4e4c4554) (= tn 0x4e4c5020)) (or (w5-any-n? (fn [i] (bind-init node i)) w5-ci? (nbinds node))
@@ -13391,6 +13497,35 @@
   (vs.jit.wasm-builder/wasm-buffer-call mb (uni-mcn-fi mb))               ;; REUSE the u.mcN funcidx
   (w6-mt-host))
 
+;; ── THE VECTOR LITERAL IN ONE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────
+;; A vector literal of one to six items, none a temporary — no call, if, do, let or loop (w5-ah-cand-kind?, THE ARGUMENT
+;; LITERAL's test): a local, a literal, a closure — calls `vs.core/rt-vec-lit` with its n items as ARGUMENTS, in order,
+;; through the frame's u.d<n>, the name leaf last (w5-emit-dcall). THE LINK resolves the n-argument call to the arity row
+;; `vs.core/rt-vec-lit/<n>` (boot.vs step (0); no bare row), program_runtime.vs THE VECTOR LITERAL IN ONE CALL: one
+;; vec_from_offs over the n offsets builds the vector k.vc and n × k.vp build, without each push's pin test, try-table and
+;; owner guard. The items are no more and no less held than in the chain: a vector literal's items are never held (THE
+;; CALL-ARGUMENT HOLDS, "NOT covered": a value a form keeps only inside a value it builds), and the chain's root sits on
+;; the wasm stack as unheld as the arguments do. Empty `[]`, a wider literal and one with a temporary keep the chain. The
+;; analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, by row name) never meets the call.
+;; MEASURED before (pair 220fc409133a1236, perf, stored-vec2's `(reset! a [i i])`, 958 samples): k.vc 45 and k.vp 128.
+(defn w5-vlit-n [node]                                  ;; n (1 … 6) for such a literal, else 0
+  (let [n (ir-vec-count node)]
+    (if (and (>= n 1) (<= n 6)
+             (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item node i)) false (recur (inc i))) true)))
+      n
+      0)))
+(defn w5-vlit-off [] (wasm-intern-str "vs.core/rt-vec-lit"))   ;; -1: not internable → the chain
+(defn w5-vlit-ufi [n]                                   ;; the uni frame's u.d<n>
+  (cond (= n 1) (wu-fi-d1) (= n 2) (wu-fi-d2) (= n 3) (wu-fi-d3) (= n 4) (wu-fi-d4) (= n 5) (wu-fi-d5) :else (wu-fi-d6)))
+;; the n items, each as a slab offset, then the name leaf noff and the frame's d<n> (fi) → [vecOff]
+(defn w5-emit-vlit [mb node env n noff fi]
+  (loop [i 0]
+    (when (< i n)
+      (w6-emit-host-operand mb (vec-item node i) env)
+      (recur (inc i))))
+  (w5-emit-dcall mb noff fi)
+  (w6-mt-host))
+;; ── THE VECTOR LITERAL IN ONE CALL ── end
 ;; wuni-emit-vector — a VECTOR LITERAL [a b …] in a uni body (e.g. emit-new's
 ;; `plan`). vec_create then conj each element (a uni value — w6-emit-host-operand
 ;; boxes a raw scalar / interns a string / passes an offset). Returns the vec ROOT
@@ -13398,14 +13533,19 @@
 ;; coll-layout funcidx 0/1 = vc/vj, which in the uni layout are box_i32/box_f64) —
 ;; so the coll/cfn/w5k frames keep w5-emit-vector untouched, byte-identical.
 (defn wuni-emit-vector [mb node env]
-  (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
-  (let [n (ir-vec-count node)]
-    (loop [i 0]
-      (when (< i n)
-        (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
-        (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
-        (recur (inc i)))))
-  (w6-mt-host))
+  (let [vn (w5-vlit-n node)
+        noff (if (> vn 0) (w5-vlit-off) -1)]
+    (if (>= noff 0)
+      (w5-emit-vlit mb node env vn noff (w5-vlit-ufi vn))
+      (do
+        (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
+        (let [n (ir-vec-count node)]
+          (loop [i 0]
+            (when (< i n)
+              (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
+              (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
+              (recur (inc i)))))
+        (w6-mt-host)))))
 
 ;; wuni-emit-set — a SET LITERAL #{e0 e1 …} in a uni body. The generic w5-emit-set
 ;; hardcodes the coll ABI at (+ cb 2) = hm_create, which in the UNI layout (cb=0)
@@ -13523,6 +13663,46 @@
 ;; arrives this wide (f1 $va_call packs its rest before stage 4); a fixed-arity def cannot take nine params in any frame.
 (defn w5-wide-jsobj? [node argc]
   (and (> argc 8) (= (-wcnm node) "js-obj")))
+;; ── THE ARGUMENT LITERAL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────────
+;; `(vs.core/rt-kvmap-own [k0 v0 …])`, the analyzer's map literal (lu-literal-form, EM7 C3), of one to three pairs whose
+;; items are no temporaries — none a call, an if, a do, a let or a loop (w5-ah-cand-kind?): a local, a literal, a closure
+;; — calls the row with the 2k items as its ARGUMENTS, k0 v0 k1 v1 … in the vector's order, through the u.d<2k> slot
+;; every frame imports (u.d2 / u.d4 / u.d6), the callee's own name leaf last. THE LINK resolves the 2k-argument call to the
+;; arity row `vs.core/rt-kvmap-own/<2k>` (boot.vs step (0): the bare row takes one param), program_runtime.vs THE ARGUMENT
+;; LITERAL, which builds the map rk_kvmapown builds — the same mints, fingerprints, one-shot build, ORDER replay and chain
+;; fallback — without the vector: no k.vc, no 2k in-place pushes, no retire_drop_nodes of it.
+;; The items are no more and no less held than in the vector: a vector literal's items are never held (THE CALL-ARGUMENT
+;; HOLDS, "NOT covered": a value a form keeps only inside a value it builds), a local is held at its binding, a literal is a
+;; constant, and a number the call boxes is never held, as for any call. An item that IS a temporary keeps the vector, which
+;; holds it while the items after it run. The analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, which
+;; interprets that output by row name, vs.repl.vocab) never meets the 2k-argument call.
+;; MEASURED on pair 220fc409133a1236 (perf --call-graph dwarf, stored-map2's `(reset! a {:a i :b i})`): the vector's build
+;; 12.2 % of the loop (k.vc 1.45 %, k.vp 10.72 %), its drop inside rt-kvmap-own 7.1 %.
+(defn w5-kvlit-k [node]                                   ;; k (1 … 3) for such a call, else 0
+  (if (= (ir-call-argc node) 1)
+    (if (= (uni-callee-name node) "vs.core/rt-kvmap-own")
+      (let [a (call-arg node 0)]
+        (if (= (ir-type-key a) 0x4e564543)                 ;; IRVector
+          (let [n (ir-vec-count a)]
+            (if (and (>= n 2) (<= n 6) (= (bit-and n 1) 0)
+                     (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item a i)) false (recur (inc i))) true)))
+              ;; the halving as nbinds's: the builder serves no `quot` (a compile-time call trips its gap — MEASURED
+              ;; on this unit's first landing build, p-stored 1b7d1a89287: the speed probe's compile, "X 4 0 1153 quot")
+              (bit-shift-right n 1)
+              0))
+          0))
+      0)
+    0))
+(defn w5-kvlit-ufi [k] (cond (= k 1) (wu-fi-d2) (= k 2) (wu-fi-d4) :else (wu-fi-d6)))   ;; the uni frame's u.d<2k>
+;; the 2k items, each as a slab offset, then the callee's name leaf noff and u.d<2k> (fi)
+(defn w5-emit-kvlit [mb node env noff fi k]
+  (let [a (call-arg node 0) n (* 2 k)]
+    (loop [i 0]
+      (when (< i n)
+        (w6-emit-host-operand mb (vec-item a i) env)
+        (recur (inc i))))
+    (w5-emit-dcall mb noff fi)
+    (w6-mt-host)))
 (defn -w5-objasg-off [node]                                   ;; "<callee ns>/object-assign" interned; -1 = not
   (let [nm0  (uni-callee-name node)
         tail (w7i-tail-after-slash nm0)]
@@ -15011,6 +15191,33 @@
       (w6-emit-host-operand-c mb arg env false)           ;; raw offset / 0
       (vs.jit.wasm-builder/wasm-buffer-end mb))))
 
+;; THE STR DOOR'S RAW LONG (P, 2026-12-10): (vs.core/rt-str2-door a n) — THE STR DOOR AT THE CALL (analyzer.vs
+;; sd-str-form, whose operands are always locals) — where n is a local the rung holds as a long: a as a slab offset,
+;; then the long into the i64 scratch s0 and its two words raw, the call vs.core/rt-str2-door-l (program_runtime.vs
+;; $pm_str2_door_l, u.d3), its answer the door's own (the leaf, or a for "no door"). No box is made for n; the site's
+;; miss arm boxes n for prog--str--2 as before. s0 is free here as in w5-emit-box-rung: a's code and n's read finish
+;; before the set, and nothing runs between the set and the two reads. MEASURED before (pair 95dacd8c7b9c0544,
+;; str-concat, /dev/shm/p-prof/mm/Gsc.folded): the T1 rung copy boxed the counter for the door every iteration
+;; (runtime.box-i32 340 of the loop's 1,623 samples), a fresh block past 65,535 that the iteration's scope then freed.
+;; vs.wasm.backend's d-emit-str2-long is the DSL twin
+(defn w5-str2-long? [node env]
+  (and (= (ir-call-argc node) 2)
+       (= (uni-callee-name node) "vs.core/rt-str2-door")
+       (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)
+       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
+(defn w5-emit-str2-long [mb node env]
+  (let [noff (wasm-intern-str "vs.core/rt-str2-door-l")]
+    (if (< noff 0)
+      (emit-gap)
+      (let [s (w5-rung-s mb 0)]
+        (w6-emit-host-operand mb (call-arg node 0) env)                                   ;; a
+        (w5-emit-rung mb (call-arg node 1) env 0xF2)                                      ;; n, an i64
+        (vs.jit.wasm-builder/local-set mb s)
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7)                              ;; lo: i32.wrap_i64
+        (vs.jit.wasm-builder/local-get mb s) (w5-i64-const mb 32) (w5-op mb 0x88) (w5-op mb 0xa7)   ;; hi: shr_u, wrap
+        (w5-emit-dcall mb noff (wu-fi-d3))
+        (w6-mt-host)))))
+
 (defn w5-emit-uni-call [mb node env]
   (let [noff (-wcoff node)
         argc (ir-call-argc node)
@@ -15040,6 +15247,12 @@
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ (wcall-fi mb) argc))         ;; u.W<argc>: base+argc
           (w6-mt-host))
         (emit-gap))                                  ;; >3 args / no u.W import → gap
+      ;; THE STR DOOR'S RAW LONG: the door's number a rung long, its two words raw to vs.core/rt-str2-door-l (above)
+      (w5-str2-long? node env)
+      (w5-emit-str2-long mb node env)
+      ;; THE ARGUMENT LITERAL: a short map literal's 2k items as the arguments of vs.core/rt-kvmap-own/<2k> (u.d<2k>)
+      (> (w5-kvlit-k node) 0)
+      (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node)) (w5-kvlit-k node))
       ;; `str` splits into runs only past the direct imports (u.d3–u.d6 always, u.d7/u.d8 when the frame has them); a
       ;; 3–8-operand call is ONE call by name below, as the wext frame emits it (str/3 … str/8: each operand
       ;; rendered once, the pieces joined raw). A wider one is runs of at most 6 operands, each one `str/m` call,

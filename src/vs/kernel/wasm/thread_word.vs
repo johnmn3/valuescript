@@ -75,7 +75,8 @@
        (wasm/global-get ThreadUnsafe_THW_READ_MARK))
      (wasm/defn thw_read_mark_set {:export true :return :none} [on]
        (wasm/global-set ThreadUnsafe_THW_READ_MARK (wasm/not= on 0)))
-     ;; this thread's memo table k (0 $bdm · 1 DOUBLE · 2 LONG · 3 $fnval · 7 THE PROTOCOL CALL-SITE CACHE, P2 2026-12-03),
+     ;; this thread's memo table k (0 $bdm · 1 DOUBLE · 2 LONG · 3 $fnval · 7 THE PROTOCOL CALL-SITE CACHE, P2 2026-12-03 ·
+     ;; 8 THE KEYWORD'S KEY MEMO, P 2026-12-09),
      ;; 0 when not made yet · set once its maker has written every entry; k 4 is THE KEY SCRATCH's block, k 5 THE CAS
      ;; SCRATCH's, k 6 THE PIN STACK's (program_runtime.vs), no memo: rule 12's per-thread scratch
      (wasm/defn thw_memo {:export true} [k]
@@ -85,7 +86,8 @@
              (wasm/if (wasm/= k 4) (wasm/global-get ThreadUnsafe_THW_KEY_SCRATCH)
                (wasm/if (wasm/= k 5) (wasm/global-get ThreadUnsafe_THW_CAS_SCRATCH)
                  (wasm/if (wasm/= k 6) (wasm/global-get ThreadUnsafe_THW_PIN_TAB)
-                   (wasm/if (wasm/= k 7) (wasm/global-get ThreadUnsafe_THW_MEMO_PTC) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV)))))))))
+                   (wasm/if (wasm/= k 7) (wasm/global-get ThreadUnsafe_THW_MEMO_PTC)
+                     (wasm/if (wasm/= k 8) (wasm/global-get ThreadUnsafe_THW_MEMO_KKL) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV))))))))))
      (wasm/defn thw_memo_set {:export true :return :none} [k t]
        (wasm/if (wasm/= k 0) (wasm/global-set ThreadUnsafe_THW_MEMO_BDM t)
          (wasm/if (wasm/= k 1) (wasm/global-set ThreadUnsafe_THW_MEMO_DBL t)
@@ -93,7 +95,8 @@
              (wasm/if (wasm/= k 4) (wasm/global-set ThreadUnsafe_THW_KEY_SCRATCH t)
                (wasm/if (wasm/= k 5) (wasm/global-set ThreadUnsafe_THW_CAS_SCRATCH t)
                  (wasm/if (wasm/= k 6) (wasm/global-set ThreadUnsafe_THW_PIN_TAB t)
-                   (wasm/if (wasm/= k 7) (wasm/global-set ThreadUnsafe_THW_MEMO_PTC t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t)))))))))
+                   (wasm/if (wasm/= k 7) (wasm/global-set ThreadUnsafe_THW_MEMO_PTC t)
+                     (wasm/if (wasm/= k 8) (wasm/global-set ThreadUnsafe_THW_MEMO_KKL t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t))))))))))
 
      ;; THE PERSISTENT SCRATCH'S PER-THREAD STATE (c-speed U2.1 K6e; PLAN.md §2.A "Per-thread state",
      ;; vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183): the vs.ThreadUnsafePscr rows' words — the head run (its first
@@ -221,3 +224,26 @@
            (wasm/global-set ThreadUnsafe_THW_HMA_SCRATCH b))
          b))
    ])
+
+;; THE KEYWORD'S KEY MEMO's word (P, 2026-12-09): k 8 of thw_memo — program_runtime.vs THE KEYWORD'S KEY MEMO (4 KB), 0 = not
+;; made yet. Its own splice, LAST in kernel.vs (after ed25519.vs, which defines globals after this file's body), so every
+;; existing function and global keeps its index; thw_memo / thw_memo_set above name it. Rule 12's four clauses are held
+;; where the table is used (program_runtime.vs).
+;; THE BUILD'S WORK RECORDS (P, 2026-12-10): hamt.vs hm_build_entries' records for a build of at most 24 keys — this
+;; thread's 576-B block (class 7), made as THE HASH WORKSPACE is; -1 when the allocator refused (the build then takes its
+;; own block, as before). Its global and its maker are appended after THE KEYWORD'S KEY MEMO's word, in this splice,
+;; LAST in kernel.vs, so every existing function and global keeps its index; rule 12's four clauses are held where the
+;; block is used (hamt.vs hm_build_entries).
+(def kkl-body
+  '[(wasm/global ThreadUnsafe_THW_MEMO_KKL {:mut :i32} 0)
+    (wasm/global ThreadUnsafe_THW_HB_WORK {:mut :i32} 0)
+    (wasm/defn thw_hb_work []
+      (wasm/let [b :- :i32 0]
+        (wasm/set! b (wasm/global-get ThreadUnsafe_THW_HB_WORK))
+        (wasm/when (wasm/zero? b)
+          (wasm/drop (tally_quiet_begin))
+          (wasm/set! b (alloc_block 7))   ;; class 7, 576 B: 24 records of 24 B
+          (wasm/drop (tally_quiet_end))
+          (wasm/when (wasm/< b 0) (wasm/return -1))
+          (wasm/global-set ThreadUnsafe_THW_HB_WORK b))
+        b))])

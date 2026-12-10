@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-vd-sum-range
 source src/vs/core.vs
-span sha256:26588455f9969f5bd4d3c1dcbffce692b166d5c755820962f4b28adaebaf4a21 2914
-module fn fn.wasm sha256:4bfeeebfeba404241956d3f18412b86577b26008becb318e4f26f53f45b8b4b2 9242 kind=1
+span sha256:2ec62ecca8d8e33dc4977a7a24a03834a23c11c7378525d72c82cfdb6b086ff1 4087
+module fn fn.wasm sha256:a42a5ddb54c099f44e0acbbefc69e3badb6107ec8eb47e94fe08b6fef1e6696d 9076 kind=1
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -16,8 +16,7 @@ leaf fn 9 "vs.core/prog-h-c9-nlim52"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "vs.core/prog-h-vd-run"
 leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "\x02:vs.fold/rerun"
+leaf fn 13 "\x02:vs.fold/rerun"
 inline vs.core/prog-h-c9-small?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

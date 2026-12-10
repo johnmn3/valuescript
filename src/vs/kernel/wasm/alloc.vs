@@ -1315,26 +1315,53 @@
      ;; adds). A pre-layout image page (main's layout: RQ_OFF == DATA_OFF,
      ;; the "queue" bytes are block 0) fails every test — L00's rule,
      ;; validated against data_off here so it holds without the version cell.
+     ;; THE QUEUE TEST, INLINE (P, 2026-12-09): the same tests on the same header words in the same order, the accessors
+     ;; written out — read_page_rq_off (page_rq_off_cell, the version, read_data_off), read_class_idx, read_total_blocks,
+     ;; ret_bytes_for (ret_pending_off, ret_summary_bytes, bm_bytes_for) and alloc_page_dt_bytes (desc_bytes_for) were
+     ;; eleven calls a test, and every free of a block on an owned page asks it (free_on_owned_page). The native engine
+     ;; inlines no call. MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf of stored-map2,
+     ;; /dev/shm/p-prof/Gsm.data): page_no_queue was 3.68 % of the loop, more than the bitmap clear it gates (1.76 %).
      (wasm/defn- page_has_queue [page]
-       (wasm/let [rq_off :- :i32 (read_page_rq_off page)
-               cap :- :i32 0]
+       (wasm/let [rq_off :- :i32 0
+               cap :- :i32 0
+               doff :- :i32 0
+               ver :- :i32 0
+               words :- :i32 0]
+         ;; read_page_rq_off: 0 below PAGE_QUEUE_MIN_VERSION, or when DATA_OFF - RQ_OFF holds no header and entry
+         (wasm/set! ver (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data))
+         (wasm/when (wasm/< ver (wasm/global-get PAGE_QUEUE_MIN_VERSION)) (wasm/return 0))
+         (wasm/set! rq_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_RQ_OFF)) :memory data))
+         (wasm/set! doff (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data))
+         (wasm/when (wasm/< (wasm/- doff rq_off)
+                            (wasm/+ (wasm/global-get RQ2_HEADER_SIZE) (wasm/global-get RQ2_ENTRY_SIZE)))
+           (wasm/return 0))
          (wasm/when (wasm/zero? rq_off) (wasm/return 0))
          (wasm/set! cap (wasm/i32-load
                           (wasm/+ (wasm/+ page rq_off)
                                   (wasm/global-get RQ2_CAPACITY))
                           :memory data))
-         (wasm/when (wasm/= (read_class_idx page) (wasm/global-get OVERFLOW_CLASS))
+         (wasm/when (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_CLASS_IDX)) :memory data)
+                            (wasm/global-get OVERFLOW_CLASS))
            (wasm/when (wasm/bit-or (wasm/<= cap 0)
                               (wasm/>u cap (wasm/global-get C15_MAX_DESC)))
              (wasm/return 0))
            (wasm/return
-             (wasm/<u (wasm/- (read_data_off page)
+             (wasm/<u (wasm/- doff
                               (wasm/+ (wasm/+ rq_off (wasm/global-get RQ2_HEADER_SIZE))
                                       (wasm/* cap (wasm/global-get RQ2_ENTRY_SIZE))))
                       16)))
-         (wasm/when (wasm/not= cap (read_total_blocks page)) (wasm/return 0))
-         ;; version 5: the descriptor columns sit between the queue and the blocks (alloc_page_dt_bytes: 0 below 5)
-         (wasm/<u (wasm/- (wasm/- (read_data_off page) rq_off) (wasm/+ (ret_bytes_for cap) (alloc_page_dt_bytes page)))
+         (wasm/when (wasm/not= cap (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_TOTAL_BLOCKS)) :memory data))
+           (wasm/return 0))
+         ;; ret_bytes_for(cap) = RQ2_HEADER_SIZE + ret_summary_bytes(cap) + bm_bytes_for(cap); version 5: the descriptor
+         ;; columns (desc_bytes_for of the block count, which is cap here) sit between the queue and the blocks
+         (wasm/set! words (wasm/shr-u (wasm/+ cap 31) 5))
+         (wasm/<u (wasm/- (wasm/- doff rq_off)
+                          (wasm/+ (wasm/+ (wasm/+ (wasm/global-get RQ2_HEADER_SIZE)
+                                                  (wasm/bit-and (wasm/+ (wasm/shl (wasm/shr-u (wasm/+ words 31) 5) 2) 15) -16))
+                                          (wasm/bit-and (wasm/+ (wasm/shr-u (wasm/+ cap 7) 3) 15) -16))
+                                  (wasm/if (wasm/<u ver (wasm/global-get PAGE_DESC_VERSION))
+                                    0
+                                    (wasm/bit-and (wasm/+ (wasm/* cap (wasm/global-get DESC_COL_BYTES_BM)) 15) -16))))
                   16)))   ;; ... within the mint's 16-rounding of data_off
 
      ;; page_no_queue [page] -> 1 | 0: the page has NO valid return queue
@@ -1920,15 +1947,31 @@
      ;; allocation path (L03 C1, C7, C11). Free list, current page,
      ;; drain-on-miss, free list retry, current page retry, directory
      ;; walk (NO region walk), adopt an orphan, mint.
+     ;; P, 2026-12-09: alloc_current_thread_id's global read written here, and drain_page_if_queued with its
+     ;; read_page_rq_off written out (the same loads, the same test, the same rq_drain call; off holds the queue's
+     ;; offset and then its address, and is written again before its next read). MEASURED before on pair
+     ;; 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): drain_page_if_queued and its read_page_rq_off 60,
+     ;; alloc_current_thread_id 11, of 3,583 samples
      (wasm/defn- alloc_block_owned [class_idx]
-       (wasm/let [my :- :i32 (alloc_current_thread_id)
+       (wasm/let [my :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_CURRENT_THREAD_ID)
                page :- :i32 (my_cur_page_get class_idx)
                off :- :i32 0
                popped :- :i32 0]
          ;; Fast path (VSv1): drain the current page's queue first,
          ;; then the free list, then claim on the current page (C10).
          (wasm/when (wasm/not= page 0)
-           (drain_page_if_queued page))
+           (wasm/set! off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_RQ_OFF)) :memory data))
+           (wasm/if (wasm/< (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data)
+                            (wasm/global-get PAGE_QUEUE_MIN_VERSION))
+             (wasm/set! off 0)
+             (wasm/when (wasm/< (wasm/- (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data) off)
+                                (wasm/+ (wasm/global-get RQ2_HEADER_SIZE) (wasm/global-get RQ2_ENTRY_SIZE)))
+               (wasm/set! off 0)))
+           (wasm/when (wasm/not= off 0)
+             (wasm/set! off (wasm/+ page off))
+             (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/+ off (wasm/global-get RQ2_WRITE_CURSOR)))
+                                   (wasm/i32-load (wasm/+ off (wasm/global-get RQ2_READ_CURSOR)) :memory data))
+               (wasm/drop (rq_drain page)))))
          (wasm/set! popped (fl_pop class_idx))
          (wasm/when popped (wasm/return popped))
          (wasm/when (wasm/not= page 0)
@@ -2017,10 +2060,13 @@
          (wasm/return -1))
        ;; L03 C1: unset id -> shared atomic path (never adopts, never
        ;; owns). Set id -> owned path.
-       (wasm/let [r :- :i32 (wasm/if (wasm/zero? (alloc_current_thread_id))
+       ;; P, 2026-12-09: alloc_current_thread_id's global read and track_alloc_bump's ON test written here (the call
+       ;; runs only when tracking is on, as its body's own first test made it)
+       (wasm/let [r :- :i32 (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_ALLOC_CURRENT_THREAD_ID))
                               (alloc_block_shared class_idx)
                               (alloc_block_owned class_idx))]
-         (wasm/when (wasm/> r 0) (track_alloc_bump class_idx))
+         (wasm/when (wasm/> r 0)
+           (wasm/when (wasm/global-get ThreadUnsafe_ALLOC_TRACK_ON) (track_alloc_bump class_idx)))
          ;; THE TALLY's allocation log (tally.vs): a block handed out while this instance's write attempt has its log open
          ;; is noted there — a lost attempt frees the ones no holder took
          (wasm/when (wasm/> r 0) (tl_log_note r))
@@ -2307,12 +2353,14 @@
      ;; read_page_rq_off(page) -> the queue region's offset in the page, or 0 when the page has NO inline return queue:
      ;; class 15, a header version below PAGE_QUEUE_MIN_VERSION, or a layout whose DATA_OFF - RQ_OFF cannot hold a
      ;; queue header and one entry (main's pages, RQ_OFF == DATA_OFF: the "queue" is block 0's bytes).
+     ;; P, 2026-12-09: page_rq_off_cell and read_data_off written out (the same two loads) — every allocation asks this
+     ;; (drain_page_if_queued: 1.12 % of stored-map2's loop on pair 220fc409133a1236, /dev/shm/p-prof/Gsm.data)
      (wasm/defn read_page_rq_off [page]
-       (wasm/let [rq_off :- :i32 (page_rq_off_cell page)]
+       (wasm/let [rq_off :- :i32 (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_RQ_OFF)) :memory data)]
          (wasm/when (wasm/< (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_VERSION)) :memory data)
                             (wasm/global-get PAGE_QUEUE_MIN_VERSION))
            (wasm/return 0))
-         (wasm/when (wasm/< (wasm/- (read_data_off page) rq_off)
+         (wasm/when (wasm/< (wasm/- (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data) rq_off)
                             (wasm/+ (wasm/global-get RQ2_HEADER_SIZE)
                                     (wasm/global-get RQ2_ENTRY_SIZE)))
            (wasm/return 0))
@@ -2708,14 +2756,38 @@
      ;; caller has already cleared the bit (rule 12: the list is out of band). A full list (EH1_FL_CAP entries) or no
      ;; region drops the push — the bit is clear, so the owned-page search finds the block. (L03 B10's case — the first
      ;; class-14 free becoming the list's own storage — is gone with the class-14 list blocks.)
+     ;; P, 2026-12-09: eh1_base's first test (a region claimed: its global non-zero), eh1_fl and eh1_push written out —
+     ;; the same claim on first use (eh1_base, called only while the global is 0), the same list address, the same full
+     ;; test and stores. MEASURED before on pair 220fc409133a1236, stored-map2 (/dev/shm/p-prof/Gsm.data): eh1_push
+     ;; under fl_push 29 of 3,583 samples
      (wasm/defn- fl_push {:return :none} [cls off]
-       (wasm/drop (eh1_base))
-       (wasm/drop (eh1_push (eh1_fl cls) (wasm/global-get EH1_FL_CAP) off)))
+       (wasm/let [stk :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_EH1)
+               n :- :i32 0]
+         (wasm/when (wasm/zero? stk)
+           (wasm/drop (eh1_base))
+           (wasm/set! stk (wasm/global-get ThreadUnsafe_ALLOC_EH1)))
+         (wasm/when (wasm/bit-or (wasm/zero? stk) (wasm/>=u cls 16)) (wasm/return))
+         (wasm/set! stk (wasm/+ stk (wasm/+ (wasm/global-get EH1_FL_OFF) (wasm/* cls (wasm/global-get EH1_FL_STRIDE)))))
+         (wasm/set! n (wasm/i32-load stk :memory data))
+         (wasm/when (wasm/>=u n (wasm/global-get EH1_FL_CAP)) (wasm/return))
+         (wasm/i32-store (wasm/+ stk (wasm/+ 4 (wasm/* n 4))) off :memory data)
+         (wasm/i32-store stk (wasm/+ n 1) :memory data)))
 
      ;; fl_pop [cls] -> off | 0: pop a freed offset and re-set its bit (bitmap_mark_plain: plain, owner-only). The bit
      ;; was cleared when the offset was pushed; setting it here re-marks the block live.
+     ;; P, 2026-12-09: eh1_fl and eh1_pop written out (the same list address, the same empty test, the same count store
+     ;; and entry load). MEASURED before (as fl_push): eh1_pop and eh1_fl under fl_pop 24 of 3,583 samples
      (wasm/defn- fl_pop [cls]
-       (wasm/let [off :- :i32 (eh1_pop (eh1_fl cls))]
+       (wasm/let [off :- :i32 0
+               stk :- :i32 (wasm/global-get ThreadUnsafe_ALLOC_EH1)
+               n :- :i32 0]
+         (wasm/when (wasm/bit-or (wasm/zero? stk) (wasm/>=u cls 16)) (wasm/return 0))
+         (wasm/set! stk (wasm/+ stk (wasm/+ (wasm/global-get EH1_FL_OFF) (wasm/* cls (wasm/global-get EH1_FL_STRIDE)))))
+         (wasm/set! n (wasm/i32-load stk :memory data))
+         (wasm/when (wasm/zero? n) (wasm/return 0))
+         (wasm/set! n (wasm/- n 1))
+         (wasm/i32-store stk n :memory data)
+         (wasm/set! off (wasm/i32-load (wasm/+ stk (wasm/+ 4 (wasm/* n 4))) :memory data))
          (wasm/when (wasm/zero? off) (wasm/return 0))
          (wasm/global-set ThreadUnsafe_ALLOC_ST_PLAIN
            (wasm/+ (wasm/global-get ThreadUnsafe_ALLOC_ST_PLAIN) 1))
@@ -2728,13 +2800,24 @@
 
      ;; bitmap_mark_plain [off] -> block size: set the bitmap bit of the block at off on its page (a plain owner op — the
      ;; page is mine; the bitmap is the page's own allocation index, H4) and answer the page's block size.
+     ;; P, 2026-12-09: page_of written out (its region mask, its magic test, its sub-page arm: the same loads in the same
+     ;; order, block_size standing in for its s). MEASURED before on pair 220fc409133a1236, stored-map2
+     ;; (/dev/shm/p-prof/Gsm.data): page_of under bitmap_mark_plain, 20 of 3,583 samples
      (wasm/defn- bitmap_mark_plain [off]
-       (wasm/let [page :- :i32 (page_of off)
+       (wasm/let [page :- :i32 (wasm/+ (wasm/global-get HEADER_SIZE)
+                                       (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE))
+                                                     (wasm/- 0 (wasm/global-get REGION_SIZE))))
                bm_off :- :i32 0
                data_off :- :i32 0
                block_size :- :i32 0
                block_idx :- :i32 0
                word_addr :- :i32 0]
+         (wasm/when (wasm/= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_MAGIC)) :memory data)
+                            (wasm/global-get PAGE_MAGIC))
+           (wasm/set! block_size (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+           (wasm/when (wasm/bit-or (wasm/= block_size 65536)
+                                   (wasm/bit-or (wasm/= block_size 262144) (wasm/= block_size 1048576)))
+             (wasm/set! page (wasm/+ page (wasm/bit-and (wasm/- off page) (wasm/- 0 block_size))))))
          ;; O1(d), b1 2026-11-05: the readers' loads written inline, not three calls.
          (wasm/set! bm_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_BM_OFF)) :memory data))
          (wasm/set! data_off (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_DATA_OFF)) :memory data))
@@ -2900,16 +2983,24 @@
 
      ;; find_desc_by_data_off — scan all descriptors for one whose
      ;; DATA_OFFSET equals target. Returns idx or -1.
+     ;; P, 2026-12-09: the two columns' first entries and entry widths once, before the scan — desc_addr is linear in idx
+     ;; (dt_abs + n * prefix + idx * width + sub), so entry i of a column is its first entry + i * width: the same two
+     ;; plain loads of the same words in the same order, without desc_load / desc_addr / desc_col_prefix / _width / _sub
+     ;; per entry (the native engine inlines no call). MEASURED before (pair 220fc409133a1236, /dev/shm/p-prof/Gsd.data):
+     ;; under vec-conj's pushes, desc_load 7.5 %, desc_addr 7.0 % and desc_col_width 3.5 % (self) of the row's samples
      (wasm/defn- find_desc_by_data_off [dt_abs max_desc target]
        (wasm/let [i :- :i32 0
-               s :- :i32 0]
+               s :- :i32 0
+               sa :- :i32 (desc_addr dt_abs max_desc 0 (wasm/global-get DESC_STATUS))
+               sw :- :i32 (desc_col_width (wasm/global-get DESC_STATUS))
+               oa :- :i32 (desc_addr dt_abs max_desc 0 (wasm/global-get DESC_DATA_OFFSET))
+               ow :- :i32 (desc_col_width (wasm/global-get DESC_DATA_OFFSET))]
          (wasm/block done
            (wasm/loop scan
              (wasm/br-if done (wasm/>=u i max_desc))
-             (wasm/set! s (desc_load dt_abs max_desc i (wasm/global-get DESC_STATUS)))
+             (wasm/set! s (wasm/i32-load (wasm/+ sa (wasm/* i sw)) :memory data))
              (wasm/when (wasm/not= s (wasm/global-get STATUS_ZEROED_UNUSED))
-               (wasm/when (wasm/= (desc_load dt_abs max_desc i
-                                       (wasm/global-get DESC_DATA_OFFSET))
+               (wasm/when (wasm/= (wasm/i32-load (wasm/+ oa (wasm/* i ow)) :memory data)
                             target)
                  (wasm/return i)))
              (wasm/set! i (wasm/+ i 1))
@@ -3413,9 +3504,6 @@
        ;;    block count, so there is no full-queue fallback and no sticky
        ;;    flag; only a double free is refused (0).
        (wasm/when (wasm/<u off (wasm/global-get HEADER_SIZE)) (wasm/return 0))
-       ;; L14 unit 7: a block of an adopted, evicted or refused region is never freed here (refused, 0): nothing of this
-       ;; slab is reclaimed from it, and its region may be reused for another page (region_foreign_p)
-       (wasm/when (region_foreign_p off) (wasm/return 0))
        ;; ExtCID v3 (A0's arbitration, 2026-10-24): a block on NO allocator page is not this allocator's to free either —
        ;; refused (0), as a foreign region's is. Its page_of base carries no PAGE_MAGIC: a program's static constant (a
        ;; string literal's block in the template's data, which a v3 slot names where a v2 slot embedded the value), or a run
@@ -3425,11 +3513,44 @@
        ;; tally.vs tl_desc refuses the same blocks by the same test, so no count, queue or flush ever names one.
        ;; O1(b), b1 2026-11-05: page_of runs once per free — the page the magic test reads is the page the dispatch
        ;; uses (same call, same off). cls, my and owner are read after the magic test, in the order they were before.
-       (wasm/let [page :- :i32 (page_of off)
+       ;; THE DISPATCH'S PAGE, INLINE (P, 2026-12-09): region_foreign_p and page_of written out over one region base —
+       ;; the same loads in the same order (the foreign tests' atomic loads stay atomic), with the region base, a mask,
+       ;; computed once where each computed its own. MEASURED before (pair 220fc409133a1236, perf --call-graph dwarf of
+       ;; stored-map2, /dev/shm/p-prof/Gsm.data): the two calls were 1.54 % of the loop (0.98 % and 0.56 %).
+       (wasm/let [page :- :i32 0
                cls  :- :i32 0
                my :- :i32 0
                owner :- :i32 0
-               rq :- :i32 0]
+               rq :- :i32 0
+               region :- :i32 0
+               m :- :i32 0
+               s :- :i32 0]
+         ;; L14 unit 7: a block of an adopted, evicted or refused region is never freed here (refused, 0): nothing of this
+         ;; slab is reclaimed from it, and its region may be reused for another page (region_foreign_p, inline: a region of
+         ;; a foreign run from the record alone — an interior region's first word may be a mapped file's byte, past the
+         ;; file's end a SIGBUS, so no load runs for it; then, inside the memory, an evicted region held by the adopted
+         ;; owner, a refused region's run, or a PAGE region of the adopted owner)
+         (wasm/when (region_in_foreign_run off) (wasm/return 0))
+         (wasm/set! region (wasm/+ (wasm/global-get HEADER_SIZE)
+                                   (wasm/bit-and (wasm/- off (wasm/global-get HEADER_SIZE)) (wasm/- 0 (wasm/global-get REGION_SIZE)))))
+         (wasm/when (wasm/<=u (wasm/+ region 48) (wasm/* (wasm/memory-size) 65536))
+           (wasm/set! m (wasm/atomic-load :i32 region))
+           (wasm/when (wasm/= m 1413699141)                                     ;; 'EVCT'
+             (wasm/when (wasm/= (wasm/atomic-load :i32 (wasm/+ region (wasm/global-get PHV2_OWNER))) 2147483646)
+               (wasm/return 0)))
+           (wasm/when (wasm/= m 1313296966)                                     ;; 'FRGN'
+             (wasm/when (wasm/>= (wasm/i32-load (wasm/+ region 4) :memory data) 1)
+               (wasm/return 0)))
+           (wasm/when (wasm/= m (wasm/global-get PAGE_MAGIC))
+             (wasm/when (wasm/= (wasm/atomic-load :i32 (wasm/+ region (wasm/global-get PHV2_OWNER))) 2147483646)
+               (wasm/return 0))))
+         ;; page_of, inline: one of the three sub-page sizes addresses the sub-page by its own header, else the region
+         (wasm/set! page region)
+         (wasm/when (wasm/= (wasm/i32-load (wasm/+ region (wasm/global-get PHV2_MAGIC)) :memory data)
+                            (wasm/global-get PAGE_MAGIC))
+           (wasm/set! s (wasm/i32-load (wasm/+ region (wasm/global-get PHV2_PAGE_SIZE)) :memory data))
+           (wasm/when (wasm/bit-or (wasm/= s 65536) (wasm/bit-or (wasm/= s 262144) (wasm/= s 1048576)))
+             (wasm/set! page (wasm/+ region (wasm/bit-and (wasm/- off region) (wasm/- 0 s))))))
          (wasm/when (wasm/not= (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_MAGIC)) :memory data)
                                (wasm/global-get PAGE_MAGIC))
            (wasm/return 0))

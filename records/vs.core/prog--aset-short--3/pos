@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 54 1 72 vs.core/prog--short--1
-b0+469 0 0 0 0 0
+b0+11 2 1 35 1 73
+b0+15 2 1 54 1 72 vs.core/prog--short--1
+b0+473 2 1 35 1 73
+b0+477 0 0 0 0 0

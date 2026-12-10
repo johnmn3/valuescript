@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/td-form
+source src/vs/analyzer.vs
+span sha256:5373db658c2459e051213d7f0f72f4d7c37fc7d9adb4fe9d88a0a49a6b6526f2 1227
+module fn fn.wasm sha256:1ed4b9aab414046a90e20fbb8a8008e9f6d18dab5a23892852149e30de934b1c 4665 kind=1
+leaf fn 0 "vs.analyzer/mx-next-n"
+leaf fn 1 "t__td"
+leaf fn 2 "str"
+leaf fn 3 "k__td"
+leaf fn 4 "x__td"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "r__td"
+leaf fn 7 "rt-assoc-door"
+leaf fn 8 "vs.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "rt-conj-door"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "prog--assoc!--3"
+leaf fn 15 "prog--conj!--2"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "if"
+leaf fn 18 "rt-same?"
+leaf fn 19 "let"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "vs.analyzer/reader-accum-new"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/gd-bind
+inline vs.analyzer/gd-let
+inline vs.analyzer/gd-opd
+inline vs.analyzer/gd-plain?
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

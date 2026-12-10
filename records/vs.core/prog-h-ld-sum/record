@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-ld-sum
 source src/vs/core.vs
-span sha256:9138f73211c960b887007952715be36af5692736354ba15a7dfd2081144b31d0 2965
-module fn fn.wasm sha256:1e02b6ce9caf72b47ccb51baf9d4597f69b1427c6349114ec9d5bcf7f8580978 7546 kind=1
+span sha256:0435d26474c304d852a1071be5616a76d135147fd432c83133034686c564ea26 4735
+module fn fn.wasm sha256:e8ff8c4d09aa2a551e04ca5c2ccabfb43e9c90a364a4db31abcf3abbaedb9f87 9212 kind=1
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/num-sub"
 leaf fn 14 "\x02:vs.fold/rerun"
 inline vs.core/prog-h-c9-small?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

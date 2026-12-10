@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/sd-str-call?
+source src/vs/analyzer.vs
+span sha256:bba25537ddb6ecd419cdb2870cfacc62b3a852566eef51549f9b1f2f9a2a9a8a 359
+module fn fn.wasm sha256:4196fdfd5abed08876c284905b3b09d445415cb9170a405b7e536ff060affd27 1466 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 4 "vs.analyzer/java-lowering?"
+leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+leaf fn 6 "--vs-java"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/gd-site?
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

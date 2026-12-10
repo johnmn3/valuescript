@@ -258,6 +258,24 @@
                                   (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
                                           (mp/list-dir td))))))))
 
+(def kernel-tool-sources
+  "what the kernel leg's two compiled tools are made of beside src/vs/toolchain: the encoder (toolchain/kernel-encode.vs)
+   and the transpiler driver (src/vs/kernel/wasm/wat-port.vs), with the namespaces they require"
+  ["toolchain/kernel-encode.vs" "src/vs/kernel/wasm/wat-port.vs" "src/vs/kernel/wasm/node_shapes.vs" "src/vs/wasm/encode.vs"
+   "src/vs/wasm/backend.vs" "src/vs/wasm/transpile.vs" "src/vs/compiler_utils.vs" "src/vs/jit/wasm_builder.vs"])
+
+(defn- kernel-tool-key
+  "the key the kernel leg's encoder (<W>/ke.wasm) and each port's transpiler driver (wat-port.wasm) stand under:
+   tool-key over the entry, and every source of kernel-tool-sources. MEASURED 2026-12-08 (P): both were compiled once
+   and kept while the file existed (kernel-leg's ke.wasm; toolchain/kernel-census's `[ ! -s wat-port.wasm ]`), so the
+   p-landing3 landing (pair 10ff4acd03427411) encoded every kernel port with the .work/vs-build encoder and the
+   .work/vs-build-k driver of 2026-12-07 22:40 UTC, before THE PORT'S INLINE TEST (c071207b439): fn_fi's k1.body held 0
+   inline flag tests (main's: 27), encoder and driver agreed so the parity passed, and the board's read rows ran
+   13-27 % slower (kw-lookup 154.9 -> 194.7 ns native). disp-1207/k1 2a20b831851's records read the same"
+  [tree entry minter]
+  (sha/hex (str (tool-key tree entry minter)
+                (apply str (map (fn [f] (str f " " (sha-file (str tree "/" f)) "\n")) kernel-tool-sources)))))
+
 (defn- stem-of [base] (if (and (>= (count base) 3) (= (subs base (- (count base) 3)) ".vs")) (subs base 0 (- (count base) 3)) base))
 
 (defn resolve-files
@@ -867,8 +885,20 @@
   []
   (try (= 0 (:exit (host/proc-run ["wat2wasm" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
 
+(defn- keyed-tool!
+  "the tool compiled from entry into out (env: the compile's environment, or nil) unless out is already there under key
+   (its out.key) -> the compile's exit code, 0 when kept; the key is written only after a compile that succeeded"
+  [tree entry out key log env]
+  (if (and (> (mp/file-size out) 0) (> (mp/file-size (str out ".key")) 0)
+           (= key (try (file/read-file (str out ".key")) (catch Exception _ nil))))
+    0
+    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] (if env {:cwd tree :env env} {:cwd tree}) log)]
+      (when (= rc 0) (file/write-file (str out ".key") key))
+      rc)))
+
 (defn- kernel-leg
-  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
+  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled into <W>/ke.wasm and each port's wat-port.vs driver into its
+   work dir, each kept only while its kernel-tool-key stands (keyed-tool!), then per stale kernel port the census
    (K1, N jobs) → the port's WAT + wat2wasm → the parity → the records, every step in the language on the native launcher
    (<aot>) but wabt's assembler -> [rc the leg's output parity-not-run]. Where this box has no wat2wasm the parity is NOT
    RUN, said on its own line, and the leg's third value names the ports: --land refuses them (a landing is checked)."
@@ -877,8 +907,9 @@
         kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")
         jobs (if (string? jobs) (parse-long jobs) jobs)
         wabt (wat2wasm?)]
-    (if (and (seq ports) (not (> (mp/file-size ke) 0))
-             (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log"))))
+    (if (and (seq ports)
+             (not= 0 (keyed-tool! tree "toolchain/kernel-encode.vs" ke (kernel-tool-key tree "toolchain/kernel-encode.vs" minter)
+                                  (str w "/ke.log") nil)))
       (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out) []])
       (do
         (mkdirs! kdir)
@@ -889,18 +920,30 @@
             (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
                   d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
                   cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
-                  ;; THE CENSUS'S KEY: what its output reads — the port's bytes, the encoder, the mode. An encode.out kept
-                  ;; under the same key is the census's own output for these inputs, reused (MEASURED 2026-12-08: the
-                  ;; census of program_runtime.vs, 3,179 defns at 4 jobs, 18 min on this box, then the build stopped at
-                  ;; its next step; the rerun repaid all of it for identical bytes)
-                  ckey (str (sha-file (str tree "/" port)) " " (sha-file ke) " k1")
-                  kept (and (> (mp/file-size (str tree "/" d "/encode.out")) 0) (> (mp/file-size (str tree "/" d "/census.log")) 0)
+                  ;; the port's driver, compiled here under its kernel-tool-key over the installed pair kernel-census! would
+                  ;; compile it over (kernel-census! compiles one only when none is there, so a kept file was never renewed)
+                  pair (str tree "/src/vs/kernel/wasm")
+                  wl (str w "/wat-port-" p ".log")
+                  wrc (do (mkdirs! (str tree "/" d))
+                          (keyed-tool! tree "src/vs/kernel/wasm/wat-port.vs" (str tree "/" d "/wat-port.wasm")
+                                       (kernel-tool-key tree "src/vs/kernel/wasm/wat-port.vs" minter) wl
+                                       {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
+                                        "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")}))
+                  ;; THE CENSUS'S KEY: what its output reads — the port's bytes, the encoder, the driver, the mode. An
+                  ;; encode.out kept under the same key is the census's own output for these inputs, reused (MEASURED
+                  ;; 2026-12-08: the census of program_runtime.vs, 3,179 defns at 4 jobs, 18 min on this box, then the
+                  ;; build stopped at its next step; the rerun repaid all of it for identical bytes)
+                  ckey (when (= wrc 0)
+                         (str (sha-file (str tree "/" port)) " " (sha-file ke) " " (sha-file (str tree "/" d "/wat-port.wasm")) " k1"))
+                  kept (and ckey (> (mp/file-size (str tree "/" d "/encode.out")) 0) (> (mp/file-size (str tree "/" d "/census.log")) 0)
                             (= ckey (try (file/read-file (str tree "/" d "/encode.key")) (catch Exception _ ""))))
                   _ (when (not kept) (mp/delete! (str tree "/" d "/encode.out")) (mp/delete! (str tree "/" d "/encode.key")))
-                  [crc ctext] (if kept
-                                [0 (str "kernel-census: kept (encode.key unchanged: the port, ke.wasm, k1)\n" (file/read-file (str tree "/" d "/census.log")))]
-                                (try (kernel-census! tree aot port "k1" ".work/vs-build-k/ke.wasm" d jobs)
-                                     (catch Exception e [1 (str "kernel-census: " (ex-message e) "\n")])))
+                  [crc ctext] (cond
+                                (not= wrc 0) [1 (str "kernel-census: wat-port.vs did not compile (" wl ")\n")]
+                                kept [0 (str "kernel-census: kept (encode.key unchanged: the port, ke.wasm, wat-port.wasm, k1)\n"
+                                             (file/read-file (str tree "/" d "/census.log")))]
+                                :else (try (kernel-census! tree aot port "k1" ".work/vs-build-k/ke.wasm" d jobs)
+                                           (catch Exception e [1 (str "kernel-census: " (ex-message e) "\n")])))
                   _ (when (and (not kept) (= crc 0) (contains-text? ctext "refused 0 · failed 0"))
                       (file/write-file (str tree "/" d "/census.log") (str (last-line ctext) "\n"))
                       (file/write-file (str tree "/" d "/encode.key") ckey))
@@ -1507,7 +1550,7 @@
           hv (harvest-argv tree root w (of "corpus") host-cmd ss)
           ;; the session-start tool, compiled into the build's work dir when no other is named and kept while its key
           ;; stands (tool-key: the builder, its entry, src/vs/toolchain). MEASURED 2026-12-07: it was compiled once and
-          ;; reused whatever its sources said (as ke.wasm still is), so a fix of the record writer in
+          ;; reused whatever its sources said (as ke.wasm was too, until kernel-tool-key), so a fix of the record writer in
           ;; src/vs/toolchain/records.vs never reached a box that had built before — the harvest kept the old writer
           own-ss? (= ss (str w "/session-start.wasm"))
           ss-key (when (and hv own-ss?) (tool-key tree "toolchain/session-start.vs" minter))

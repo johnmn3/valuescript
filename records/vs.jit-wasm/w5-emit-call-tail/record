@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-call-tail
 source src/vs/jit_wasm.vs
-span sha256:e7d8a97b8b8126c58a97ce34b671ba1167e40351c1481c71444d11de1ed5d954 5280
-module fn fn.wasm sha256:6137dd09ea20c8901e1d9cf2be83d8c88ca5641da38afccd0f6dc2785b6e2591 4827 kind=1
+span sha256:e9fd9b5815e94c541a4d8a6bf4a2e26f66cb028c523179a86da4abe27f1ba598 5539
+module fn fn.wasm sha256:a3e8683a0d97cca3a8ca053608d02c69e9d024b560fb39a5863f6e43263d0601 5031 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -43,11 +43,13 @@ leaf fn 36 "fn"
 leaf fn 37 "slot"
 leaf fn 38 "vs.jit-wasm/wext-fi-applyval1"
 leaf fn 39 "vs.jit-wasm/w6-mt-host"
-leaf fn 40 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 40 "vs.jit-wasm/w5-kvlit-k"
+leaf fn 41 "vs.jit-wasm/w5-emit-kvlit"
+leaf fn 42 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/callee-is-value
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-emit-as
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

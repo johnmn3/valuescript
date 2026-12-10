@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-vlit-n
+source src/vs/jit_wasm.vs
+span sha256:212bc9f467346e14df586d5709ed5a9ca8c5f2aa9d782f34b42dc07823d2f442 287
+module fn fn.wasm sha256:2cfba7d3c2f5073cd8b371a16ae3d62b45cdc94b30e8a521f63a90bbbcd5c84c 999 kind=1
+leaf fn 0 "items"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/vec-item
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

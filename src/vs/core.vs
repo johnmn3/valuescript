@@ -308,6 +308,7 @@
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
 (declare rt-get-door rt-same?)   ;; THE GET DOOR, ONE CROSSING (2026-12-08)
+(declare rt-aset-door rt-aget-door)   ;; THE ARRAY STORE'S DOOR (P, 2026-12-09)
 (declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key rt-rec-kw-get)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
@@ -10015,11 +10016,19 @@
 ;; read +61 MB of it; read this way 26 MB). The index and the answer are tested as values, not by a row call: nil, a
 ;; non-number (the comparisons refuse it) and false all reach prog-h-aget-nil, whose cast answers them; nqueen n12
 ;; +9% CPU of BASE's aget this way, +40% asking rt-num? / rt-nil? (MEASURED, idle box)
+;; THE ARRAY STORE'S DOOR, its read (P, 2026-12-09): rt-aget-door (program_runtime $pm_aget_door) is the array arm below
+;; where it answers at once — a builder, an INT32 or raw index inside its length, a truthy element — and answers that
+;; element; every other (x k) it answers x, and the arms below decide it as before (an element that is x itself is their
+;; answer too). The emitter's inline aget reads a short / int / float / double array in place and calls this row for a
+;; long array. MEASURED before (board b9new, pair 220fc409133a1236, native): aget-long 8.38 ns, the JVM 1.03 (×8.1)
 (defn prog--aget--2 [x k]
-  (if (rt-map? x)
-    (-c2-get3 x k (rt-nil))
-    (let [v (if k (if (>= k 0) (if (< k 2147483647) (rt-aget1 x k) (rt-nil)) (rt-nil)) (rt-nil))]
-      (if v v (prog-h-aget-nil x k)))))
+  (let [r (rt-aget-door x k)]
+    (if (rt-same? r x)
+      (if (rt-map? x)
+        (-c2-get3 x k (rt-nil))
+        (let [v (if k (if (>= k 0) (if (< k 2147483647) (rt-aget1 x k) (rt-nil)) (rt-nil)) (rt-nil))]
+          (if v v (prog-h-aget-nil x k))))
+      r)))
 ;; an aget that read nil, or whose index was not read at once (not a number, negative, NaN, past 2^31): an array checks
 ;; the index (prog-h-int-cast) and its bounds; any other operand is the pair's own read, as before
 (defn prog-h-aget-nil [x k]
@@ -10255,12 +10264,22 @@
 (defn prog-h-aset-coerce [a v]
   (let [k (rt-arr-kind a)]
     (if (if (> k 0) (< k 9) false) (prog-h-arr-coerce k v) v)))
+;; THE ARRAY STORE'S DOOR (P, 2026-12-09): rt-aset-door (program_runtime $pm_aset_door) is the builder arm below where
+;; the cast leaves v as it is — an index of an INT32 or a raw scalar inside the length, an element kind core does not
+;; cast (0 or below, 9 or more) or a Long into a long array or a Double into a double array — and makes its two calls,
+;; rt-store! and rt-acc-set, answering v; every other (a i v) it answers a, written nothing, and the arms below decide
+;; it as before. A v that is a itself is refused there, so a door's answer is never a. The emitter's inline aset
+;; (jit_wasm.vs E15a) takes no primitive array, so a long array's store came here: ten rows and three frames. MEASURED
+;; before (board b9new, pair 220fc409133a1236, native): aset-long 7.89 ns, the JVM 0.80 (×9.8)
 (defn prog--aset--3 [a i v]
-  (if (rt-acc? a)
-    (do (rt-store!) (rt-acc-set a (rt-idx i) (prog-h-aset-coerce a v)))
-    (if (prog-h-ea? a)
-      (prog-h-ea-aset a i v)   ;; the eventually-linear array (L09 C11): a swap of the handle's version, one task parked
-      (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "aset: not an array: " (rt-jstype a)))))))
+  (let [r (rt-aset-door a i v)]
+    (if (rt-same? r a)
+      (if (rt-acc? a)
+        (do (rt-store!) (rt-acc-set a (rt-idx i) (prog-h-aset-coerce a v)))
+        (if (prog-h-ea? a)
+          (prog-h-ea-aset a i v)   ;; the eventually-linear array (L09 C11): a swap of the handle's version, one task parked
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "aset: not an array: " (rt-jstype a))))))
+      r)))
 ;; (aset a i j … v): the indices but the last walk into the inner arrays, the last one is written there and the value
 ;; answered (Clojure's aset; VSv1 runtime.js:5408)
 (defn prog--aset--& [v]
@@ -19465,29 +19484,41 @@
             e (num-min n (num-long hi))
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
-            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the range is not served to its end
-            s (loop [i (num-long lo) acc (num-long init) lf 0 le 0 sv 0]
+            ;; THE SERVED CHECK BEFORE THE SUM (P, 2026-12-09). Every leaf of [lo, e) is asked of prog-h-vd-run in its own
+            ;; loop, one call per run of up to 1,024 leaves: 1 when every one is served, 0 when one is not. The sum's loop
+            ;; below then holds no call, so the scope proof (jit_wasm.vs w5-sc-elide?: numeric rows in the rung, loads over
+            ;; proven longs) elides its iteration scope. Before, the leaf-edge call sat in the element loop's body and every
+            ;; ELEMENT opened and closed a scope: MEASURED (pair 220fc409, board b9 B, 2026-12-09 12:52 PM ET) vec-reduce
+            ;; 20.6 ns an element (JVM 5.42) and vec-seq-walk 17.5 (JVM 16.56), both this loop (C9's prog-h-c9-vsum), for
+            ;; two loads and an add. Asking every leaf before summing answers exactly what the old order did: the sum is
+            ;; pure, and a leaf that is not served made it :vs.fold/rerun wherever it stood.
+            ok (loop [j (num-shr (num-long lo) 5)]
+                 (if (num-lt (num-shl j 5) e)
+                   (let [c (num-long (prog-h-vd-run v j))]
+                     (if (num-equals c 0) 0 (recur (num-add j c))))
+                   1))
+            ;; the sum, or hi62 (no sum this loop keeps reaches it) when the range is not served to its end. A refused
+            ;; range starts at e with hi62, so the loop answers hi62 at once (no loop under an `if` in this init: such a
+            ;; loop left the rung, prog-h-vd-run's note)
+            s (loop [i (if (num-equals ok 0) e (num-long lo)) acc (if (num-equals ok 0) hi62 (num-long init)) lf 0 le 0]
                 (if (num-lt i e)
                   (if (num-lt i le)
                     (let [x (mmap/i32 (num-add (mmap/i32 (num-add lf (num-add 281 (num-mul 64 (num-band i 31))))) 16))
                           a2 (num-add acc x)]
                       (if (num-lt a2 hi62)
-                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le sv) hi62)
+                        (if (num-lt lo62 a2) (recur (num-add i 1) a2 lf le) hi62)
                         hi62))
-                    ;; a leaf's edge: the served run's end, then the leaf's base by the walk with no checks
-                    (let [sv2 (if (num-lt i sv) sv (num-add (num-band i -32) (num-mul 32 (num-long (prog-h-vd-run v (num-shr i 5))))))]
-                      (if (num-lt i sv2)
-                        (if (num-ge i t0)
-                          (recur i acc (mmap/i32 (num-add r 289)) n sv2)
-                          (let [nd0 (mmap/i32 (num-add r 353))
-                                nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
-                                nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
-                                nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
-                                nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
-                                nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
-                                nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
-                            (recur i acc nd6 (num-add (num-band i -32) 32) sv2)))
-                        hi62)))
+                    ;; a leaf's edge: the leaf's base by the walk with no checks (the check ran above)
+                    (if (num-ge i t0)
+                      (recur i acc (mmap/i32 (num-add r 289)) n)
+                      (let [nd0 (mmap/i32 (num-add r 353))
+                            nd1 (if (num-ge sh 30) (mmap/i32 (num-add nd0 (num-add 281 (num-mul 64 (num-band (num-shr i 30) 31))))) nd0)
+                            nd2 (if (num-ge sh 25) (mmap/i32 (num-add nd1 (num-add 281 (num-mul 64 (num-band (num-shr i 25) 31))))) nd1)
+                            nd3 (if (num-ge sh 20) (mmap/i32 (num-add nd2 (num-add 281 (num-mul 64 (num-band (num-shr i 20) 31))))) nd2)
+                            nd4 (if (num-ge sh 15) (mmap/i32 (num-add nd3 (num-add 281 (num-mul 64 (num-band (num-shr i 15) 31))))) nd3)
+                            nd5 (if (num-ge sh 10) (mmap/i32 (num-add nd4 (num-add 281 (num-mul 64 (num-band (num-shr i 10) 31))))) nd4)
+                            nd6 (if (num-ge sh 5) (mmap/i32 (num-add nd5 (num-add 281 (num-mul 64 (num-band (num-shr i 5) 31))))) nd5)]
+                        (recur i acc nd6 (num-add (num-band i -32) 32)))))
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))
@@ -19519,42 +19550,61 @@
             false)
           false)
       (let [n (mmap/i32 (num-add r 257))
-            mb (num-mul 65536 (num-long (rt-memory-pages)))
+            me (num-sub (num-mul 65536 (num-long (rt-memory-pages))) 32)
             hi62 (num-shl 1 62)
             lo62 (num-sub 0 hi62)
-            ;; q the slot being checked, nd 0 while q names a node (the head slot, then each next slot) and the node while
-            ;; q is its value slot, c the nodes summed; the sum, or hi62 (no sum this loop keeps reaches it) when the
-            ;; list is not served to its end
-            s (loop [q (num-add r 261) nd 0 c 0 acc (num-long init)]
+            ;; THE PAGE MEMO (P, 2026-12-09). q the slot being checked, nd 0 while q names a node (the head slot, then
+            ;; each next slot) and the node while q is its value slot, c the nodes summed. A slot whose page is the one a
+            ;; slot of its kind was last checked against in full — pn and its page-CID n0 n1 for node slots, pe e0 e1 for
+            ;; element slots (a list's nodes and its INT32 boxes sit on pages of different size classes, so one memo would
+            ;; trade places every slot) — is checked by its page-CID against that page's alone: the page held 'PAGE' and
+            ;; that nonzero CID when it was checked, and the caller holds the list, so its nodes' and elements' pages stay.
+            ;; g: 0 the slot is not served, 1 a memo's page, 2 checked in full (the memo of its kind becomes its page).
+            ;; The sum, or hi62 (no sum this loop keeps reaches it) when the list is not served to its end.
+            ;; MEASURED before (board b9 column B, pair 220fc409, native, 2026-12-09 12:52 PM ET): list-walk 10.42 ns an
+            ;; element against the JVM's 8.52 (×1.22); every slot paid the full check, eight loads and seven tests.
+            s (loop [q (num-add r 261) nd 0 c 0 acc (num-long init) pn 0 n0 0 n1 0 pe 0 e0 0 e1 0]
                 (if (num-lt c n)
                   (let [e (mmap/i32 (num-add q 16))
                         b (num-add 65536 (num-band (num-sub e 65536) -1048576))
-                        ;; an all-zero page-CID names no local block
-                        z (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 1 0) 0)]
-                    (if (num-ge e 65536)
-                      (if (num-le e (num-sub mb 32))
-                        (if (num-le (mmap/load-i32 176) 1)
-                          (if (num-equals (mmap/i32 b) 1346455365)
-                            (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
-                              (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
-                                (if (num-equals z 0)
-                                  (if (num-equals nd 0)
-                                    ;; e is the node: its value slot next
-                                    (recur (num-add e 325) e c acc)
-                                    ;; e is the node's element: an INT32 box, then the node's next slot
-                                    (if (num-equals (mmap/i32 e) -791621423)
-                                      (let [a2 (num-add acc (mmap/i32 (num-add e 16)))]
-                                        (if (num-lt a2 hi62)
-                                          (if (num-lt lo62 a2) (recur (num-add nd 261) 0 (num-add c 1) a2) hi62)
-                                          hi62))
-                                      hi62))
-                                  hi62)
+                        pb (if (num-equals nd 0) pn pe)
+                        k0 (if (num-equals nd 0) n0 e0)
+                        k1 (if (num-equals nd 0) n1 e1)
+                        g (if (num-ge e 65536)
+                            (if (num-le e me)
+                              (if (num-equals b pb)
+                                (if (num-equals (mmap/i64 q) k0) (if (num-equals (mmap/i64 (num-add q 8)) k1) 1 0) 0)
+                                ;; a page not checked yet: in full (eve_slot_resolve's LOCAL case; an all-zero
+                                ;; page-CID names no local block)
+                                (if (num-le (mmap/load-i32 176) 1)
+                                  (if (num-equals (mmap/i32 b) 1346455365)
+                                    (if (num-equals (mmap/i64 (num-add b 4)) (mmap/i64 q))
+                                      (if (num-equals (mmap/i64 (num-add b 12)) (mmap/i64 (num-add q 8)))
+                                        (if (num-equals 0 (mmap/i64 q)) (if (num-equals 0 (mmap/i64 (num-add q 8))) 0 2) 2)
+                                        0)
+                                      0)
+                                    0)
+                                  0))
+                              0)
+                            0)]
+                    (if (num-equals g 0)
+                      hi62
+                      (if (num-equals nd 0)
+                        ;; e is the node: its value slot next
+                        (if (num-equals g 2)
+                          (recur (num-add e 325) e c acc b (mmap/i64 q) (mmap/i64 (num-add q 8)) pe e0 e1)
+                          (recur (num-add e 325) e c acc pn n0 n1 pe e0 e1))
+                        ;; e is the node's element: an INT32 box, then the node's next slot
+                        (if (num-equals (mmap/i32 e) -791621423)
+                          (let [a2 (num-add acc (mmap/i32 (num-add e 16)))]
+                            (if (num-lt a2 hi62)
+                              (if (num-lt lo62 a2)
+                                (if (num-equals g 2)
+                                  (recur (num-add nd 261) 0 (num-add c 1) a2 pn n0 n1 b (mmap/i64 q) (mmap/i64 (num-add q 8)))
+                                  (recur (num-add nd 261) 0 (num-add c 1) a2 pn n0 n1 pe e0 e1))
                                 hi62)
-                              hi62)
-                            hi62)
-                          hi62)
-                        hi62)
-                      hi62))
+                              hi62))
+                          hi62))))
                   acc))]
         (if (num-equals s hi62) :vs.fold/rerun s))
       :vs.fold/rerun)))

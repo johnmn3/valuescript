@@ -626,6 +626,10 @@
       ;; no mesh verb (operator 2026-11-27, 2026-11-30 "fix it"): every run is multi-threaded
       (= verb "mesh") (die "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)")
       (= verb "dist") {:do :dist :verb "dist" :args args}
+      ;; THE PERF TABLE (vs.main.run bench-run): `vs bench --help` answers from the usage text, compiling nothing
+      (= verb "bench") (if (some (fn [a] (contains? #{"-h" "--help" "-?"} a)) args)
+                         {:exit 0 :out (help-block usage-text "  vs bench ")}
+                         {:do :bench :verb "bench" :args args})
       ;; the records release (vs.main.run release-run, hydrate-run): bin/vs's bash until 2026-12-08
       (= verb "release") {:do :release :verb "release" :args args}
       (= verb "hydrate") {:do :hydrate :verb "hydrate"}

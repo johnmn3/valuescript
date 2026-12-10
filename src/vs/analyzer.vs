@@ -4912,6 +4912,41 @@
     (if direct?
       body
       (gd-let (let [b (gd-bind (gd-bind (reader-accum-new) c cn) k kn)] (if three? (gd-bind b d dn) b)) body))))
+;; ── THE STR DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
+;; A program namespace's (str a b) asks one kernel row at the site: rt-str2-door (program_runtime $pm_str2_door) answers
+;; core.vs prog--str--2's first arm itself — a text a and a number b, rt-scat-int's one leaf — and for every other pair it
+;; answers a, and the site calls prog--str--2 as it is (a miss pays one row more). A hit saves core's frame and its
+;; scope's open and close around the leaf. MEASURED before (pair 220fc409133a1236, perf of the scoreboard,
+;; /dev/shm/p-prof/Gsd.data, 2026-12-09): of str-concat's 340 samples prog--str--2 held 139, its scope 63 of them.
+;; THE GET DOOR's sites (gd-site?), and more: not in a namespace marked --vs-java, whose `str` is vs.interop/java-str
+;; (java-core-name), and a bare head only where the namespace does not define str itself. The operands are read where
+;; they are used only when both are symbols; otherwise both are bound first, in order — a literal too, since the door's
+;; "no door" answer is told by identity with a, and a literal read twice need not be one block.
+(defn sd-str-call? [head form scope ns]
+  (if (= (form-count form) 3)
+    (if (sbv-core-fn-head? head "str" scope ns)
+      (if (gd-site? ns)
+        (if (vs.analyzer-scope/nsc-defs-has? ns "--vs-java")
+          false
+          (if (nil? (reader-symbol-ns head)) (not (vs.analyzer-scope/nsc-defs-has? ns "str")) true))
+        false)
+      false)
+    false))
+(defn sd-str-form [a b]
+  (let [direct? (if (reader-symbol? a) (reader-symbol? b) false)
+        n (mx-next-n)
+        as (if direct? a (reader-symbol (str "a__sd" n)))
+        bs (if direct? b (reader-symbol (str "b__sd" n)))
+        r (reader-symbol (str "r__sd" n))
+        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-str2-door" "vs.core") as bs)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--str--2" "vs.core") as bs))
+                                               r)))]
+    (if direct?
+      body
+      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) bs) b)
+              body))))
 ;; (nth v i): rt-nth-door answers a kernel VEC at a number index ($k7nthv, which both of prog--nth--2's VEC arms reach);
 ;; every other pair it answers v, and prog--nth--2 decides it
 (defn gd-nth-form [v i]
@@ -4926,6 +4961,75 @@
                                                (make-list (accumulator-3 (vs.reader-host/sym "prog--nth--2" "vs.core") vo io))
                                                r)))]
     (if direct? body (gd-let (gd-bind (gd-bind (reader-accum-new) v vn) i in) body))))
+;; ── THE TRANSIENT WRITE DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────
+;; A program namespace's (conj! t x) and (assoc! t k v) — the owned loop accumulator's rewrite (zh-*, below) writes every
+;; linear (conj a x) / (assoc a k v) of a loop over an empty literal as these, clojure.core-qualified — ask one kernel row at
+;; the site: rt-conj-door / rt-assoc-door (program_runtime $pm_conj_door / $pm_assoc_door) write a builder or a live
+;; transient on core's own arms and answer t; everywhere else they write nothing and answer a word that is never t, and
+;; the site calls core's prog--conj!--2 / prog--assoc!--3 as they are. A hit saves core's frames (prog--assoc!--3 is two)
+;; and their scopes, rt-acc?, and the spent test through rt-arr-kind and num-equals. MEASURED before (pair
+;; 220fc409133a1236, the whole scoreboard under perf --call-graph dwarf, /dev/shm/p-prof/Gsd.data): vec-conj 53 % of its
+;; samples under prog--conj!--2 with 32 % its push; vec-assoc 64 % under prog--assoc!--3; map-assoc 86 %.
+;; The sites, operand order and evaluation-once rule are THE GET DOOR's (gd-*): outside the language's own namespaces only,
+;; so no corpus form compiles differently; a bare head also needs the namespace not to define the name itself.
+(defn td-head? [head nm form n scope ns]
+  (if (= (form-count form) n)
+    (if (sbv-core-fn-head? head nm scope ns)
+      (if (gd-site? ns)
+        (if (nil? (reader-symbol-ns head)) (not (vs.analyzer-scope/nsc-defs-has? ns nm)) true)
+        false)
+      false)
+    false))
+(defn td-conj-call? [head form scope ns] (td-head? head "conj!" form 3 scope ns))
+(defn td-assoc-call? [head form scope ns] (td-head? head "assoc!" form 4 scope ns))
+;; (conj! t x) · (assoc! t k v): k nil when conj!
+(defn td-form [t k x assoc?]
+  (let [direct? (if (gd-plain? t) (if (gd-plain? x) (if assoc? (gd-plain? k) true) false) false)
+        n (mx-next-n)
+        tn (str "t__td" n) kn (str "k__td" n) xn (str "x__td" n)
+        ts (gd-opd t tn direct?) ks (if assoc? (gd-opd k kn direct?) nil) xs (gd-opd x xn direct?)
+        r (reader-symbol (str "r__td" n))
+        door (if assoc?
+               (make-list (accumulator-4 (vs.reader-host/sym "rt-assoc-door" "vs.core") ts ks xs))
+               (make-list (accumulator-3 (vs.reader-host/sym "rt-conj-door" "vs.core") ts xs)))
+        miss (if assoc?
+               (make-list (accumulator-4 (vs.reader-host/sym "prog--assoc!--3" "vs.core") ts ks xs))
+               (make-list (accumulator-3 (vs.reader-host/sym "prog--conj!--2" "vs.core") ts xs)))
+        body (gd-let (accumulator-2 r door)
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r ts))
+                                               r miss)))]
+    (if direct?
+      body
+      (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
+;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ───────────────────────────────────────────────────────────────────────
+;; A program namespace's (reset! a v) asks one kernel row at the site: rt-reset-door (program_runtime $pm_reset_door) runs
+;; core.vs prog--reset!--2's direct arm itself — an atom or volatile with no meta atom: pin, write, gated flush, the mark
+;; of v in the open scope, unpin — and answers v; for every other a it answers a, and the site calls prog--reset!--2 as
+;; it is (a miss pays one row more). A hit saves core's frame, its scope's materialization (the mark's keep made it),
+;; its close and toss, -atom? with its own scope, and v's second keep (reset!'s close into the caller's scope, where the
+;; door's mark now keeps it once). MEASURED before (pair 220fc409133a1236, perf of the scoreboard,
+;; /dev/shm/p-prof/Gsd.data, 2026-12-09): of stored-record's 805 samples prog--reset!--2 held 374; its own scope's close
+;; was 41, the mark 31, -atom? 16. The sites are THE TRANSIENT WRITE DOOR's (td-head?: THE GET DOOR's, and a bare head only
+;; where the namespace does not define reset! itself). The operands are read where they are used only when both are
+;; symbols; otherwise both are bound first, in order (a, then v, as the call evaluates them), since "no door" is told by
+;; identity with a.
+(defn rd-reset-call? [head form scope ns] (td-head? head "reset!" form 3 scope ns))
+(defn rd-reset-form [a v]
+  (let [direct? (if (reader-symbol? a) (reader-symbol? v) false)
+        n (mx-next-n)
+        as (if direct? a (reader-symbol (str "a__rd" n)))
+        vn (if direct? v (reader-symbol (str "v__rd" n)))
+        r (reader-symbol (str "r__rd" n))
+        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-reset-door" "vs.core") as vn)))
+                     (make-list (accumulator-4 (reader-symbol "if")
+                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--reset!--2" "vs.core") as vn))
+                                               r)))]
+    (if direct?
+      body
+      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) vn) v)
+              body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
     (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
@@ -4974,12 +5078,20 @@
     (qualified-method-head? head form)                           ;; (C/.m x args…), Clojure 1.12's qualified method
       (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (reader-symbol (reader-symbol-name head))) (form-slice form 1)))
                   scope ns opts)
+    (sd-str-call? head form scope ns)                            ;; (str a b): THE STR DOOR AT THE CALL
+      (vs-analyze (sd-str-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (gd-get-call? head form scope ns)                            ;; (get c k) · (get c k d): THE GET DOOR AT THE CALL
       (vs-analyze (gd-get-form (form-nth form 1) (form-nth form 2)
                                (if (= (form-count form) 4) (form-nth form 3) nil) (= (form-count form) 4))
                   scope ns opts)
     (gd-nth-call? head form scope ns)                            ;; (nth v i): its kernel VEC arm at the call
       (vs-analyze (gd-nth-form (form-nth form 1) (form-nth form 2)) scope ns opts)
+    (td-conj-call? head form scope ns)                           ;; (conj! t x): THE TRANSIENT WRITE DOOR AT THE CALL
+      (vs-analyze (td-form (form-nth form 1) nil (form-nth form 2) false) scope ns opts)
+    (td-assoc-call? head form scope ns)                          ;; (assoc! t k v): the same door
+      (vs-analyze (td-form (form-nth form 1) (form-nth form 2) (form-nth form 3) true) scope ns opts)
+    (rd-reset-call? head form scope ns)                          ;; (reset! a v): THE RESET DOOR AT THE CALL
+      (vs-analyze (rd-reset-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (reader-keyword? head)
       ;; args ride the offset-preserving reader-accum accumulator (as in
       ;; host-new): a JS-array HANDLE's negative i32 would be loaded by the

@@ -1,0 +1,9 @@
+=
+form-count
+nil?
+not
+reader-symbol-ns
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/gd-site?
+vs.analyzer/sbv-core-fn-head?
+vs.macros/defn-core

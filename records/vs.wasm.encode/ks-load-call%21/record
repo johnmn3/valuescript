@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/ks-load-call!
 source src/vs/wasm/encode.vs
-span sha256:f93ba7a45bef7d7e7461acae59cf6a824d274099e31f04908568e6bf4f0cf21f 742
-module fn fn.wasm sha256:27b84758dc4c273b58e5a1fecded79ea14726c7e6cc88652b553c3eece45cd78 2039 kind=1
+span sha256:dc8f091b02ee55e22fc038479ec17333d17c0ec58e91507de0f4bf2507f6e3c0 1141
+module fn fn.wasm sha256:62246bf63b97ad863942424eb4a5f7d226e465d9453bd7d9430b6c2d8dc8caae 2689 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01ks_load32"
 leaf fn 2 "vs.wasm.encode/ks-call!"
@@ -29,4 +29,4 @@ leaf fn 22 "throw-error"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

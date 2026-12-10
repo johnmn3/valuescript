@@ -1440,10 +1440,19 @@
                                                   (dcall-form cx (cu/dsl-list3 lw
                                                                                (if six (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
                                                                                (if held (d-box-local cx vsc et) (cu/pair-form (d-emit-as-boxed cx v env host-type))))
-                                                              (jw/-wcoff node) (jw/wu-fi-d3)))]
-                           (if six
-                             call
-                             (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2)) call))))]
+                                                              (jw/-wcoff node) (jw/wu-fi-d3)))
+                               arm (if six
+                                     call
+                                     (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-box-local cx s0 0xF2)) call))
+                               ;; THE ARM'S OWN SCOPE (jw/w5-emit-arr-aset-stmt): r.so before the boxes, r.sc (0, s) · drop after
+                               ;; the row, where the frame has room for one
+                               li (lsym (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env)))]
+                           (if (jw/w5-sc-room? mb env)
+                             (cu/dsl-list4 'wasm/do
+                                           (cu/dsl-list3 'wasm/set! li (call-fi cx (jw/w5-sc-fi-open env) (cu/dsl-list0)))
+                                           arm
+                                           (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env) (cu/dsl-list2 0 li))))
+                             arm)))]
     (cu/dsl-list* 'wasm/do (cu/form-conj (cu/acc-list sets) st))))
 (defn d-emit-aget-tail
   "w5-emit-aget-tail: THE ARRAY READ INLINE's read with the boxed index already in local ti -> a host form"
@@ -1758,18 +1767,30 @@
                   (cu/dsl-list4 'wasm/select s0 s1 (cu/dsl-list3 (if (= op 65) 'wasm/< 'wasm/>) s0 s1)))))
 
 (defn d-rung-length
-  "w5-emit-rung-length: F3h, THE LENGTH READ IN THE RUNG (jit_wasm.vs) — (count x) at a rung target: the row by name over the boxed
-   operand, its answer read as the long"
+  "w5-emit-rung-length: F3h, THE LENGTH READ IN THE RUNG (jit_wasm.vs) — (count x) at a rung target: the row by name
+   over the boxed operand, its answer read as the long. THE COUNT READ'S RAW ROW: a vs.core/char-count read
+   (jw/w5-length-raw-off) holds the operand in t, calls vs.core/rt-count-raw, keeps its answer extended into s0 when
+   >= 0, and calls char-count only on -1"
   [cx node env]
   (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx)))
-        noff (jw/-wcoff node)]
+        noff (jw/-wcoff node)
+        roff (jw/w5-length-raw-off node)
+        x (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type))]
     (if (< noff 0)
       (gap! "w5-emit-rung-length: the callee leaf")
-      (cu/dsl-list3 (quote wasm/do)
-                    (cu/dsl-list3 (quote wasm/set!) t
-                                  (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
-                                              noff (jw/wu-fi-d1)))
-                    (d-lng-of t)))))
+      (if (< roff 0)
+        (cu/dsl-list3 (quote wasm/do)
+                      (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 x) noff (jw/wu-fi-d1)))
+                      (d-lng-of t))
+        (let [s0 (rung-s cx 0)
+              raw (cu/dsl-list2 'wasm/i64-extend-i32-s (dcall-form cx (cu/dsl-list1 t) roff (jw/wu-fi-d1)))
+              miss (cu/dsl-list3 'wasm/do
+                                 (cu/dsl-list3 'wasm/set! t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                 (d-lng-of t))]
+          (cu/dsl-list3 'wasm/do
+                        (cu/dsl-list3 'wasm/set! t x)
+                        (cu/dsl-list6 'wasm/if :- :i64 (cu/dsl-list3 'wasm/>= (cu/dsl-list3 'wasm/local-tee s0 raw) 0)
+                                      s0 miss)))))))
 
 (defn d-rung-scan16 [cx node env]
   ;; (vs.core/rt-scan16 base ws we C) — rung op 69 (W9 Phase F), jit_wasm.vs's
@@ -2249,9 +2270,16 @@
     (if (< i n) (recur (inc i) (call-fi cx (jw/wu-fi-vj) (cu/dsl-list2 acc (d-host-operand cx (item i) env)))) acc)))
 
 (defn d-emit-vector
-  "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element"
+  "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element; THE VECTOR LITERAL IN ONE CALL
+   (jit_wasm.vs): one to six items, none a temporary (jw/w5-vlit-n), as the arguments of vs.core/rt-vec-lit/<n> through
+   u.d<n>, the name leaf last"
   [cx node env]
-  (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))
+  (let [vn (jw/w5-vlit-n node)
+        noff (if (> vn 0) (jw/w5-vlit-off) -1)]
+    (if (>= noff 0)
+      (cu/pair (dcall-form cx (cu/form-range vn (fn [i] (d-host-operand cx (jw/vec-item node i) env))) noff (jw/w5-vlit-ufi vn))
+               host-type)
+      (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))))
 
 (defn d-emit-set
   "wuni-emit-set: a set literal — its element vector, then one u.d1 call of `set` over it (w5-emit-dcall: the name
@@ -4298,6 +4326,24 @@
                (call-fi cx unfi (cu/dsl-list1 ls))
                (dcall-form cx (cu/dsl-list1 ls) noff (jw/wu-fi-d1))) host-type)))))
 
+(defn d-emit-str2-long
+  "jw/w5-emit-str2-long (THE STR DOOR'S RAW LONG): (vs.core/rt-str2-door a n), n a local the rung holds as a long —
+   a as a slab offset, then the long into the i64 scratch s0 and its two words raw, the call vs.core/rt-str2-door-l
+   (u.d3); no box for n"
+  [cx node env]
+  (let [noff (jw/wasm-intern-str "vs.core/rt-str2-door-l")]
+    (if (< noff 0)
+      (gap! "w5-emit-str2-long: the rt-str2-door-l leaf")
+      (let [s0 (rung-s cx 0)]
+        (cu/pair (dcall-form cx (cu/dsl-list3 (d-host-operand cx (jw/call-arg node 0) env)
+                                              (cu/dsl-list3 'wasm/do
+                                                            (cu/dsl-list3 'wasm/set! s0
+                                                              (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
+                                                            (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                              (cu/dsl-list2 'wasm/i32-wrap-i64 (cu/dsl-list3 'wasm/shr-u s0 32)))
+                             noff (jw/wu-fi-d3))
+                 host-type)))))
+
 ;; skeleton of jw/w5-emit-uni-call — arms gap until ported (vs/toolchain/dsl-skeleton.py)
 (defn d-emit-uni-call
   [cx node env]
@@ -4310,6 +4356,14 @@
                       (cu/form-concat (cu/dsl-list1 (cu/pair-form (d-emit-as cx (jw/call-fn-node node) env host-type)))
                             (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))))) host-type)
             (gap! "w5-emit-uni-call#0: a fn-value call past 3 args or without u.W (the current frame gaps)"))
+        ;; THE STR DOOR'S RAW LONG (jw/w5-str2-long?): the door's number a rung long, its words raw to rt-str2-door-l
+        (jw/w5-str2-long? node env)
+          (d-emit-str2-long cx node env)
+        ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
+        (> (jw/w5-kvlit-k node) 0)
+          (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]
+            (cu/pair (dcall-form cx (cu/form-range (* 2 k) (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
+                         noff (jw/w5-kvlit-ufi k)) host-type))
         (and (= name "str") (> argc 6) (or (> argc 8) (< (jw/w5-wide-fi-d env) 0)))
           (d-emit-str-runs cx node env noff argc 6)
         (jw/w5-wide-jsobj? node argc)
@@ -4395,7 +4449,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
-(declare d-int-edge-test d-eqk-box-test d-ident-test)
+(declare d-int-edge-test d-eqk-box-test d-ident-test d-same-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4419,6 +4473,8 @@
         (d-eqk-box-test cx test env)
       (jw/w5-ident-test? mb test env)
         (d-ident-test cx test env)
+      (jw/w5-same-test? mb test env)
+        (d-same-test cx test env)
       :else
         (d-emit-test-generic cx test env))))
 
@@ -4475,6 +4531,14 @@
                                                             (d-emit-test-generic cx test env))
                                               (d-emit-test-generic cx test env)))
                   (d-emit-test-generic cx test env))))
+
+(defn d-same-test
+  "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands — the two words compared, each
+   emitted once in the call's order; the row's own answer ($pm_same: box_bool of the same compare) without its call"
+  [cx test env]
+  (cu/dsl-list3 'wasm/=
+                (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))
+                (cu/pair-form (d-emit-typed cx (jw/call-arg test 1) env))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)

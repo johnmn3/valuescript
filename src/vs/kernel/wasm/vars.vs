@@ -478,11 +478,18 @@
                 ;; freed under a reader, so there is nothing for a pin to hold back and nothing for a keep to
                 ;; keep. The handle's magic check stays (vr_cache_handle, inside vr_cache_atom). 0 when there
                 ;; is no cache and the build failed -- a miss, never a wrong answer
+                ;; THE CACHE'S WORD (P, 2026-12-09): the value word read ONCE, a plain load — the atom's value word @+40
+                ;; (atom.vs ATOM_EXTCID_OFF 24 + core.vs EXTCID_INNER_OFF 16: the word kernel tally_atom_now reads, as
+                ;; $vr_aval does) — with no seqlock pass: the seqlock orders a read against a WRITER of the word, and this
+                ;; atom has none after the store tally_atom_new makes before the CAS that publishes it (the proof above). The
+                ;; handle's atomic load of cell 272 orders this load after that store. MEASURED before (pair 220fc409133a1236,
+                ;; perf --call-graph dwarf, a loop calling a multimethod Var, /dev/shm/p-prof/Gmm.data): prog:lookup-value
+                ;; 6.4 % of the loop, $vr_cache_blk's tally_atom_now (a kernel call and two ks_atomic_load32 calls) 1.9 %
                 (wasm/defn- vr_cache_blk []
                   (wasm/let [a 0]
                     (wasm/set! a (vr_cache_atom))
                     (wasm/when (wasm/zero? a) (wasm/return 0))
-                    (kernel/tally_atom_now a)))
+                    (wasm/i32-load (wasm/+ a 40))))
                 ;; the cached Var of name leaf $s, or 0
                 (wasm/defn- vr_cached [s]
                   (wasm/let [c 0

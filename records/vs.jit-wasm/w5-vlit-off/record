@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-vlit-off
+source src/vs/jit_wasm.vs
+span sha256:844f48b31a2b7b9dceabc5ad8b0c3433c1e3d050d3fd45ddcc611a361f942d7c 60
+module fn fn.wasm sha256:4391b222b95a7eff4237425abdf879125b07c1b183f30bdc229a1c724508f933 382 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+layout none
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

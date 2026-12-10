@@ -910,6 +910,20 @@
     (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
                        {:in :inherit :out :inherit :err :inherit}))))
 
+(defn bench-run
+  "`vs bench [--runs N] [--out <rows.tsv>] …` — THE PERF TABLE, one command (John, 2026-12-08, of the compile-then-host
+   recipe it replaces: \"It should be more like `vs test blah`\"): test/perf/scoreboard/scoreboard.vs compiled once
+   (vs-tool-src: keyed by its sources, the builder and the core), then run on the native launcher with the bridge on and
+   `/` preopened — the board runs `vs run` and `clojure` through vs.host's proc family, which `vs run` does not serve —
+   over this tree, the words as written after it. The board's exit code."
+  [ctx args]
+  (b/check-env* ctx)
+  (let [root (:vsroot ctx)
+        tool (or (b/vs-tool-src ctx "scoreboard" (str root "/test/perf/scoreboard/scoreboard.vs"))
+                 (die "bench: the board test/perf/scoreboard/scoreboard.vs did not compile" 1))]
+    (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool "--root" root] args)
+                       {:in :inherit :out :inherit :err :inherit}))))
+
 (defn- with-max-threads
   "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
   [ctx m]
@@ -1119,6 +1133,7 @@
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
       :dist (dist-run ctx (:args p))
+      :bench (bench-run ctx (:args p))
       :release (release-run ctx (:args p))
       :hydrate (hydrate-run ctx)
       :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))

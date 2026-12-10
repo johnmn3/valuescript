@@ -2,23 +2,8 @@ vs-record 1
 name vs.core/prog--aset-byte--3
 source src/vs/core.vs
 span sha256:04578407f2b6f42bd082e8c0ea425fad71cd5bae73dd6f7a8bce1dab7bdbf051 68
-module fn fn.wasm sha256:88e2a8a444c45ec6da04ff04698a378ef0de8c1d8c996fa8e4f81b17fe5a26c7 1128 kind=1
+module fn fn.wasm sha256:47279fe653bccced7ba3f0738b8b29463d514293c974ba4e9ab8239ce618a0b5 385 kind=1
 leaf fn 0 "vs.core/num-byte"
-leaf fn 1 "vs.core/rt-acc?"
-leaf fn 2 "vs.core/rt-store!"
-leaf fn 3 "vs.core/rt-idx"
-leaf fn 4 "vs.core/rt-arr-kind"
-leaf fn 5 "less-than"
-leaf fn 6 "vs.core/prog-h-arr-coerce"
-leaf fn 7 "vs.core/rt-acc-set"
-leaf fn 8 "vs.core/prog-h-ea?"
-leaf fn 9 "vs.core/prog-h-ea-aset"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "aset: not an array: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-inline vs.core/prog--aset--3
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+leaf fn 1 "vs.core/prog--aset--3"
+layout none
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

@@ -1,23 +1,28 @@
 (ns perfc.scoreboard
-  "scoreboard — Perf-C, wave 8, P0; two engines, bench seat (perf research Q3), 2026-12-02: the operation table from ONE
-   command on ONE box, with its receipt. It runs test/perf/scoreboard/prim_rows.clj on VS — the native engine (the prebuilt the
-   product path runs, src/engine/aot/out/vs) and/or the wasmtime leg (VS_ENGINE=wasmtime), one worker, the
-   run cache off — and on JVM Clojure, K fresh processes a side, and prints for every row: the median of the processes'
-   medians and their spread (ns an operation), VS ÷ JVM per engine, and whether each engine's answers agree with the
-   JVM's (one more JVM process at the VS n answers that). Then one geomean of the ratios per engine. Compiled once, run
-   under a host that serves the :proc family:
+  "scoreboard — VS against JVM Clojure on the operation table, from one command:
+     vs bench [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]
+   It runs test/perf/scoreboard/prim_rows.clj the way anyone runs a program in each language — `vs run <file> <n>` and
+   `clojure -M -i <file> -e (-main n)` — one untimed run a side, then K fresh processes a side, and prints for every row
+   the median of the processes' medians and their spread (ns an operation), VS ÷ JVM, and whether VS's answers agree
+   with the JVM's (one more JVM process at the VS n answers that); then one geomean of the ratios.
+   VS is a language: the board runs it as it runs `clojure`, with no engine, no environment and no switch of its own.
+   How a `vs run` runs — which tier, how many threads, the run cache — is VS's default, and a row that is slow or
+   interpreted under that default is VS's defect, fixed in VS, never routed around here. Before (to 935687f0eb4) the
+   board picked an engine (--engine native|wasmtime|both) and ran VS under VS_ENGINE, VS_RUN_ENGINE=native,
+   VS_MAX_THREADS=1 and VS_MESH_RUN_CACHE_SKIP=1: a path no user's `vs run` takes. The board inherits the environment it
+   is started in, as any program does; the receipt names each variable of `vs-env-names` that environment sets (a
+   probe pair is VALUESCRIPT_PATH=<builder.wasm>, another cache XDG_CACHE_HOME=<dir>).
+   `vs bench` compiles this program once and runs it over its tree; by hand, on a host that serves vs.host's :proc family:
      bin/vs compile test/perf/scoreboard/scoreboard.vs -o <work>/scoreboard.wasm
-     vs-aot --host --inherit-env --dir /::/ <work>/scoreboard.wasm --root <tree, absolute> [--engine native|wasmtime|both]
-            [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]
-   --cache <dir> runs the VS processes with XDG_CACHE_HOME=<dir> (a fresh directory for a baseline).
-   --engine both (the default) scores the native engine and the wasmtime leg against ONE set of JVM processes.
-   --pair runs VS on a probe pair (VALUESCRIPT_PATH) instead of the tree's shipped pair.
-   The last lines, one per engine:
-     scoreboard: GEOMEAN VS÷JVM ×<g> · engine <e> · <n> rows · <K> processes a side · answers <agree>/<n>
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <work>/scoreboard.wasm [--root <tree, absolute>] …
+   (--root defaults to the working directory). It runs on Linux and macOS: the machine line reads /proc where there is
+   one, else sysctl; a digest is sha256sum's, else `shasum -a 256`'s.
+   The last line:
+     scoreboard: GEOMEAN VS÷JVM ×<g> · <n> rows · <K> processes a side · answers <agree>/<n>
    THE STORED TABLE (coordinator's ruling, 2026-12-02 2:12 PM ET): prim_rows also prints `SROW` lines — a record, a
    two-key map and a two-element vector, each built and stored through an atom every iteration. They are a second
-   table printed beside the 31 rows, with their own line per engine just above the headline's:
-     scoreboard: STORED GEOMEAN VS÷JVM ×<g> · engine <e> · <n> rows · <K> processes a side · answers <agree>/<n>
+   table printed beside the 31 rows, with their own line just above the headline's:
+     scoreboard: STORED GEOMEAN VS÷JVM ×<g> · <n> rows · <K> processes a side · answers <agree>/<n>
    They are never part of the headline geomean; an answer that differs there fails the run all the same. In --out's
    TSV the last column, `table`, is `rows` or `stored`.
    A row whose VS median reads 0.0 ns has no ratio (the clock resolved no work); it is printed as such, counted on the
@@ -126,42 +131,59 @@
 
 (defn pad [s n] (let [s (str s)] (if (< (count s) n) (str s (apply str (repeat (- n (count s)) " "))) s)))
 
-(defn load-of [] (str/join " " (take 3 (str/split (str/trim (slurp "/proc/loadavg")) #" "))))
+(defn text-of
+  "a file's text, or nil where there is none (/proc on macOS)"
+  [p]
+  (try (slurp p) (catch Exception _ nil)))
+
+(defn sysctl [k] (sh-line ["sysctl" "-n" k] {}))
+
+(defn load-of
+  "the 1-, 5- and 15-minute load: /proc/loadavg, or where there is no /proc sysctl's vm.loadavg (`{ 1.92 2.01 2.10 }`).
+   MEASURED before (John's Mac, main a03a7af9dd8, 2026-12-08 ~8:05 PM ET): the board stopped at its first line,
+   `/proc/loadavg (No such file or directory)`, having read /proc alone."
+  []
+  (let [s (or (text-of "/proc/loadavg") (sysctl "vm.loadavg"))]
+    (str/join " " (take 3 (remove (fn [t] (or (= t "{") (= t "}") (= t ""))) (str/split (str/trim s) #" +"))))))
 
 (defn machine []
-  (let [ls (str/split-lines (slurp "/proc/cpuinfo"))
-        model (some (fn [l] (when (str/starts-with? l "model name") (str/trim (second (str/split l #":" 2))))) ls)
-        cores (count (filter (fn [l] (str/starts-with? l "processor")) ls))
-        mem (some (fn [l] (when (str/starts-with? l "MemTotal:") (str/trim (subs l 9)))) (str/split-lines (slurp "/proc/meminfo")))]
-    (str (or model "-") " · " cores " cores · " (or mem "-"))))
+  (if-let [ci (text-of "/proc/cpuinfo")]
+    (let [ls (str/split-lines ci)
+          model (some (fn [l] (when (str/starts-with? l "model name") (str/trim (second (str/split l #":" 2))))) ls)
+          cores (count (filter (fn [l] (str/starts-with? l "processor")) ls))
+          mem (some (fn [l] (when (str/starts-with? l "MemTotal:") (str/trim (subs l 9))))
+                    (str/split-lines (or (text-of "/proc/meminfo") "")))]
+      (str (or model "-") " · " cores " cores · " (or mem "-")))
+    (let [b (parse-long (sysctl "hw.memsize"))]
+      (str (sysctl "machdep.cpu.brand_string") " · " (sysctl "hw.ncpu") " cores · " (if b (str (quot b 1024) " kB") "-")))))
 
-(defn engine-env
-  "the environment one engine's VS processes run under. :env overrides the host's (vs.host proc-run), and a nil
-   unsets, so the native side cannot inherit a VS_ENGINE=wasmtime from the shell that started the tool. `cache`
-   (--cache) is the VS processes' XDG_CACHE_HOME — the measured tree's cache, apart from the one this tool's own host
-   was built in, so a baseline starts from a fresh cache."
-  [engine pair cache]
-  (let [e (if (= engine "wasmtime")
-            {"VS_ENGINE" "wasmtime" "VS_MAX_THREADS" "1" "VS_WORKERS" nil "VS_MESH_RUN_CACHE_SKIP" "1"}
-            {"VS_ENGINE" nil "VS_MAX_THREADS" "1" "VS_WORKERS" nil "VS_MESH_RUN_CACHE_SKIP" "1"})]
-    (let [e (if pair (assoc e "VALUESCRIPT_PATH" pair) e)]
-      (if cache (assoc e "XDG_CACHE_HOME" cache) e))))
+(defn hex64? [s]
+  (and (= 64 (count s)) (every? (fn [c] (str/includes? "0123456789abcdef" (str c))) s)))
 
-(defn engine-id
-  "what names an engine in the receipt: the wasmtime version, or the native engine's binary digest and its pin"
-  [engine root]
-  (if (= engine "wasmtime")
-    (sh-line ["wasmtime" "--version"] {})
-    (let [aot (str root "/src/engine/aot/out")
-          vsd (sh-line ["sha256sum" (str aot "/vs")] {})
-          pin (sh-line ["cat" (str aot "/pin.unpacked")] {})]
-      (str "native out/vs " (subs vsd 0 (min 16 (count vsd))) " · pin.unpacked " (subs pin 0 (min 12 (count pin)))))))
+(defn digest16
+  "the first 16 hex digits of a file's SHA-256: sha256sum's, else `shasum -a 256`'s (macOS ships the second), else -"
+  [f]
+  (let [one (fn [argv] (try (let [d (first (str/split (sh-line argv {}) #" +"))] (when (hex64? d) d))
+                            (catch Exception _ nil)))
+        d (or (one ["sha256sum" f]) (one ["shasum" "-a" "256" f]))]
+    (if d (subs d 0 16) "-")))
 
-(defn env-str [e]
-  (str/join " " (map (fn [[a b]] (if (nil? b) (str "-u " a) (str a "=" b))) (sort-by first e))))
+(defn vs-id
+  "what names the VS the board ran: the launcher's digest and the engine pack's pin"
+  [root]
+  (let [aot (str root "/src/engine/aot/out")
+        pin (str/trim (or (text-of (str aot "/pin.unpacked")) "-"))]
+    (str "out/vs " (digest16 (str aot "/vs")) " · pin.unpacked " (subs pin 0 (min 12 (count pin))))))
+
+(def vs-env-names
+  "the variables that change how a `vs run` runs, named in the receipt when the environment the board was started in
+   sets them. The board sets none of them, as it sets none for the JVM."
+  ["VALUESCRIPT_PATH" "XDG_CACHE_HOME" "VS_ENGINE" "VS_RUN_ENGINE" "VS_MAX_THREADS" "VS_WORKERS" "VS_PROMOTE"
+   "VS_INTERP" "VS_MESH_RUN_CACHE" "VS_MESH_RUN_CACHE_SKIP" "VS_LINK_CORE"])
+
 
 (defn rate
-  "one engine's rows against the JVM's: {name {:vs :ratio :agree :unrated}}"
+  "VS's rows against the JVM's: {name {:vs :ratio :agree :unrated}}"
   [names vs jvm jans]
   (reduce (fn [m nm]
             (let [v (get vs nm) j (get jvm nm) a (get jans nm)
@@ -176,23 +198,24 @@
 (defn geomean [rs]
   (if (empty? rs) 0.0 (Math/exp (/ (reduce + (map (fn [r] (Math/log r)) rs)) (count rs)))))
 
+
+(def usage
+  "usage: vs bench [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>] (by hand: scoreboard.wasm [--root <tree, absolute>] …)")
+
 (defn measure [args]
-  (let [root (arg args "--root" nil)
+  (let [root (or (arg args "--root" nil) (System/getenv "PWD"))
         k (parse-long (arg args "--runs" "3"))
-        eng (arg args "--engine" "both")
-        engines (if (= eng "both") ["native" "wasmtime"] (if (or (= eng "native") (= eng "wasmtime")) [eng] nil))
         nvs (arg args "--n-vs" "100000")
         njvm (arg args "--n-jvm" "1000000")
-        pair (arg args "--pair" nil)
-        cache (arg args "--cache" nil)
         out (arg args "--out" nil)
         ;; --prog / --ns: another row file of the same shape (ROW / SROW lines, a -main of n) — the lever benches,
         ;; test/perf/scoreboard/lever_rows.clj (perfc.lever-rows); an absolute --prog is read where it is
         prog (arg args "--prog" "test/perf/scoreboard/prim_rows.clj")
         pns (arg args "--ns" "perfc.prim-rows")]
-    (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1) (nil? engines))
-      (throw (ex-info "usage: scoreboard --root <tree, absolute> [--engine native|wasmtime|both] [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]" {:exit 2})))
-    (let [builder (if pair pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
+    (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1))
+      (throw (ex-info usage {:exit 2})))
+    (let [pair (System/getenv "VALUESCRIPT_PATH")
+          builder (or pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
           vs-argv [(str root "/bin/vs") "run" prog nvs]
           ;; the JVM runs from an empty directory whose deps.edn is {} (docs/wave8-perf/RUNBOOK.md): the tree's own deps.edn
           ;; names git dependencies that are no part of the operation table
@@ -200,106 +223,82 @@
           jvm-argv (fn [n] ["clojure" "-M" "-i" (if (str/starts-with? prog "/") prog (str root "/" prog)) "-e" (str "(" pns "/-main \"" n "\")")])
           at (sh-line ["date" "+%Y-%m-%d %I:%M %p ET"] {:env {"TZ" "America/New_York"}})
           commit (sh-line ["git" "-C" root "rev-parse" "--short=12" "HEAD"] {})
-          bsha (subs (sh-line ["sha256sum" builder] {}) 0 16)
           jv (let [r (sh ["java" "-version"] {})]
                (or (some (fn [l] (when (str/includes? l "version") (str/trim l))) (str/split-lines (str (:out r) (:err r)))) "-"))
+          set-env (keep (fn [n] (when-let [v (System/getenv n)] (str n "=" v))) vs-env-names)
           load0 (load-of)
-          ;; each engine's K processes, then the JVM's K, then the one JVM process at the VS n that answers.
-          ;; THE PRIME (bench seat, 2026-12-02): one untimed process per engine first, so every timed process runs the
-          ;; engine's steady state. On native, `vs run` takes the interpreter tier (src/vs/main/build.vs run-engine,
-          ;; program-argv: vs-interp --promote, no on-stack replacement) until the program's native object is built;
-          ;; the prime runs with VS_RUN_ENGINE=native, which builds it before the run, so the timed processes run it
-          ;; native from their start. MEASURED (E1, main 82d7f54737, fresh cache, docs/perf-research/BENCH-VALIDITY.md):
-          ;; long-add 29.9 ns in a cold first process, 0.37 ns in the next; protocol-mono 46,635 against 1,382.
-          ;; On the leg the prime pays the program's compile; its rows are not read.
-          primed (reduce (fn [acc e]
-                           (let [r (sh [(str root "/bin/vs") "run" prog "1000"]
-                                       {:cwd root :env (if (= e "native") (assoc (engine-env e pair cache) "VS_RUN_ENGINE" "native") (engine-env e pair cache))})]
-                             (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r) "ROW")))
-                               (throw (ex-info (str "VS " e " prime: exited " (:exit r) ": " (tail (str (:out r) "\n" (:err r)))) {:exit 1})))
-                             (err "scoreboard: VS " e " primed")
-                             (conj acc e)))
-                         [] engines)
-          runs (reduce (fn [acc e]
-                         (let [l0 (load-of)
-                               outs (side (str "VS " e) k (fn [] (sh vs-argv {:cwd root :env (engine-env e pair cache)})))]
-                           (assoc acc e {:outs outs :load (str l0 " → " (load-of)) :id (engine-id e root)})))
-                       {} engines)
+          ;; THE UNTIMED RUN, one a side at n 1000: a program's first run in either language pays what its second does
+          ;; not (VS compiles the file; clojure computes the classpath), and no timed process is a first run. Nothing
+          ;; else is done for VS: if its later runs are slow, the board shows it.
+          _ (doseq [[label argv dir] [["VS" (assoc vs-argv 3 "1000") root] ["JVM" (jvm-argv "1000") jdir]]]
+              (let [r (sh argv {:cwd dir})]
+                (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r) "ROW")))
+                  (throw (ex-info (str label " untimed run: exited " (:exit r) ": " (tail (str (:out r) "\n" (:err r)))) {:exit 1})))
+                (err "scoreboard: " label " untimed run done")))
+          vl0 (load-of)
+          vouts (side "VS" k (fn [] (sh vs-argv {:cwd root})))
+          vload (str vl0 " → " (load-of))
           jl0 (load-of)
           jouts (side "JVM" k (fn [] (sh (jvm-argv njvm) {:cwd jdir})))
           jaouts (side "JVM answers" 1 (fn [] (sh (jvm-argv nvs) {:cwd jdir})))
           jload (str jl0 " → " (load-of))
           load1 (load-of)
-          lead (first engines)
           ;; one table per tag, all from the same processes: ROW = the 31 rows of the headline; SROW = the stored table
           ;; (a value built and stored through an atom every iteration), printed beside it with its own geomean
           table (fn [tag]
                   (let [[jn jvm] (summarize jouts tag)
                         [_ jans] (summarize jaouts tag)
-                        per (reduce (fn [m e] (assoc m e (summarize (:outs (get runs e)) tag))) {} engines)
-                        names (let [n (first (get per lead))] (if (seq n) n jn))
-                        rated (reduce (fn [m e] (assoc m e (rate names (second (get per e)) jvm jans))) {} engines)]
+                        [vn vs] (summarize vouts tag)
+                        names (if (seq vn) vn jn)
+                        rated (rate names vs jvm jans)]
                     {:names names :jvm jvm :jans jans :rated rated
-                     :sorted (sort-by (fn [nm] (- (or (:ratio (get (get rated lead) nm)) 0.0))) names)}))
+                     :sorted (sort-by (fn [nm] (- (or (:ratio (get rated nm)) 0.0))) names)}))
           main (table "ROW")
           stored (table "SROW")
           stat (fn [v] (if v (str (f1 (:med v)) " [" (f1 (:lo v)) "–" (f1 (:hi v)) "]") "-"))
           print-table (fn [t]
-                        (println (apply str (pad "row" 18)
-                                        (concat (mapcat (fn [e] [(pad (str "VS " e " ns [lo–hi]") 34) (pad "÷JVM" 10)]) engines)
-                                                [(pad "JVM ns [lo–hi]" 28) "answers"])))
+                        (println (str (pad "row" 18) (pad "VS ns [lo–hi]" 34) (pad "÷JVM" 10) (pad "JVM ns [lo–hi]" 28) "answers"))
                         (doseq [nm (:sorted t)]
                           (let [j (get (:jvm t) nm)
-                                per (map (fn [e] (get (get (:rated t) e) nm)) engines)]
-                            (println (apply str (pad nm 18)
-                                            (concat (mapcat (fn [r] [(pad (stat (:vs r)) 34)
-                                                                     (pad (if (:ratio r) (str "×" (f1 (:ratio r))) (if (:unrated r) "0 ns" "-")) 10)])
-                                                            per)
-                                                    [(pad (stat j) 28)
-                                                     (str/join " "
-                                                               (map (fn [e r] (if (:agree r) (str e ":agree")
-                                                                                  (str e ":DIFFER vs " (:ans r) " jvm " (:ans (get (:jans t) nm)))))
-                                                                    engines per))]))))))
-          geo-lines (fn [t what]
-                      (mapv (fn [e]
-                              (let [rs (vals (get (:rated t) e))
-                                    ratios (keep :ratio rs)
-                                    unrated (count (filter :unrated rs))
-                                    agree (count (filter :agree rs))]
-                                {:agree? (= agree (count (:names t)))
-                                 :line (str "scoreboard: " what " VS÷JVM ×" (f1 (geomean ratios)) " · engine " e " · "
-                                            (count ratios) " rows"
-                                            (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
-                                            " · " k " processes a side · answers " agree "/" (count (:names t)))}))
-                            engines))]
+                                r (get (:rated t) nm)]
+                            (println (str (pad nm 18)
+                                          (pad (stat (:vs r)) 34)
+                                          (pad (if (:ratio r) (str "×" (f1 (:ratio r))) (if (:unrated r) "0 ns" "-")) 10)
+                                          (pad (stat j) 28)
+                                          (if (:agree r) "agree" (str "DIFFER vs " (:ans r) " jvm " (:ans (get (:jans t) nm)))))))))
+          geo-line (fn [t what]
+                     (let [rs (vals (:rated t))
+                           ratios (keep :ratio rs)
+                           unrated (count (filter :unrated rs))
+                           agree (count (filter :agree rs))]
+                       {:agree? (= agree (count (:names t)))
+                        :line (str "scoreboard: " what " VS÷JVM ×" (f1 (geomean ratios)) " · "
+                                   (count ratios) " rows"
+                                   (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
+                                   " · " k " processes a side · answers " agree "/" (count (:names t)))}))]
       (println (str "scoreboard: " pns " (" prog ") ·") at)
       (println "  machine:" (machine) "· load" load0 "→" load1)
-      (println "  tree:" commit "· builder" bsha (if pair "(probe pair)" "(the tree's shipped pair)") "·" jv)
-      (doseq [e engines]
-        (let [r (get runs e)]
-          (println (str "  VS " e ": ") (:id r) "·" (env-str (engine-env e pair cache)) (str/join " " vs-argv) "×" k
-                   "· load" (:load r)
-                   (if (some #{e} primed)
-                     (str "· primed by one untimed run at n 1000" (if (= e "native") " under VS_RUN_ENGINE=native" ""))
-                     ""))))
-      (println "  JVM: " (str "(cd " jdir ", deps.edn {})") (str/join " " (jvm-argv njvm)) "×" k "· load" jload)
+      (println "  tree:" commit "· builder" (digest16 builder) (if pair "(VALUESCRIPT_PATH)" "(the tree's shipped pair)") "·" jv)
+      (println "  VS: " (vs-id root) "·" (str/join " " vs-argv) "×" k "· load" vload "· after one untimed run at n 1000"
+               (if (seq set-env) (str "· the environment sets " (str/join " " set-env)) "· the environment sets none of VS's switches"))
+      (println "  JVM:" (str "(cd " jdir ", deps.edn {})") (str/join " " (jvm-argv njvm)) "×" k "· load" jload "· after one untimed run at n 1000")
       (print-table main)
       (when (seq (:names stored))
         (println "stored values — a value built and stored through an atom every iteration; beside the rows above, not in the headline")
         (print-table stored))
       (when out
-        (spit out (apply str "row\tengine\tvs_med\tvs_lo\tvs_hi\tjvm_med\tjvm_lo\tjvm_hi\tratio\tanswers\ttable\n"
-                         (for [tw [[main "rows"] [stored "stored"]] e engines nm (:names (first tw))]
+        (spit out (apply str "row\tvs_med\tvs_lo\tvs_hi\tjvm_med\tjvm_lo\tjvm_hi\tratio\tanswers\ttable\n"
+                         (for [tw [[main "rows"] [stored "stored"]] nm (:names (first tw))]
                            (let [t (first tw) what (second tw)
-                                 r (get (get (:rated t) e) nm) v (:vs r) j (get (:jvm t) nm)]
-                             (str nm "\t" e "\t" (:med v) "\t" (:lo v) "\t" (:hi v) "\t" (:med j) "\t" (:lo j) "\t" (:hi j)
+                                 r (get (:rated t) nm) v (:vs r) j (get (:jvm t) nm)]
+                             (str nm "\t" (:med v) "\t" (:lo v) "\t" (:hi v) "\t" (:med j) "\t" (:lo j) "\t" (:hi j)
                                   "\t" (:ratio r) "\t" (if (:agree r) "agree" "differ") "\t" what "\n"))))))
-      ;; the stored table's geomeans first, the headline's last: the last lines stay the 31 rows'
-      (let [slines (if (seq (:names stored)) (geo-lines stored "STORED GEOMEAN") [])
-            lines (geo-lines main "GEOMEAN")]
-        (doseq [l slines] (println (:line l)))
-        (doseq [l lines] (println (:line l)))
-        (if (and (every? :agree? lines) (every? :agree? slines)) 0 1)))))
+      ;; the stored table's geomean first, the headline's last: the last line stays the 31 rows'
+      (let [sline (when (seq (:names stored)) (geo-line stored "STORED GEOMEAN"))
+            line (geo-line main "GEOMEAN")]
+        (when sline (println (:line sline)))
+        (println (:line line))
+        (if (and (:agree? line) (or (nil? sline) (:agree? sline))) 0 1)))))
 
 (let [code (try (if (= (first *command-line-args*) "--self-test") (self-test) (measure (vec *command-line-args*)))
                 (catch Exception e

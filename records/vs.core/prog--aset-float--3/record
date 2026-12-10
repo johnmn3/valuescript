@@ -2,24 +2,9 @@ vs-record 1
 name vs.core/prog--aset-float--3
 source src/vs/core.vs
 span sha256:b3df708ea4e3fe23302de77e0bef47fd7d9a42879d91193afe9e2911e5169705 75
-module fn fn.wasm sha256:4640bc3dec9f2a8c03f14cc807b0f46dd217ea6122da7c1dd09a186066a727f5 1129 kind=1
+module fn fn.wasm sha256:0b975f18ee63afac2a6ddee1b08c0bce23ead9324ed2bbcda6ca8c8f118c2463 386 kind=1
 leaf fn 0 "vs.core/num-float"
-leaf fn 1 "vs.core/rt-acc?"
-leaf fn 2 "vs.core/rt-store!"
-leaf fn 3 "vs.core/rt-idx"
-leaf fn 4 "vs.core/rt-arr-kind"
-leaf fn 5 "less-than"
-leaf fn 6 "vs.core/prog-h-arr-coerce"
-leaf fn 7 "vs.core/rt-acc-set"
-leaf fn 8 "vs.core/prog-h-ea?"
-leaf fn 9 "vs.core/prog-h-ea-aset"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "aset: not an array: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-inline vs.core/prog--aset--3
+leaf fn 1 "vs.core/prog--aset--3"
 inline vs.core/prog--float--1
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+layout none
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f
