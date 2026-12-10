@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qbigcall
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:04f1b58c01b197134088fca66eb4578cec93aba0a24253e118ec3f639d41d7e5 226
-module kbody k1.body sha256:860f71354b9339ac6be0d187540290fe0869c87964fa37e23ad7b28be355a8c0 54 mode=k1
+module kbody k1.body sha256:06a8b66eeef4cb3f9545a03d86906e9e0baa772e84b6ce6162bd72a8bba2f617 54 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -1,0 +1,14 @@
+assoc-in
+clojure.core/merge
+cohost.atom/fill-active?
+cohost.atom/registry-atom
+cohost.atom/representable?
+list
+swap!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

@@ -1,19 +1,28 @@
 vs-record 1
 name vs.analyzer/def-local-form
 source src/vs/analyzer.vs
-span sha256:67ef473b8b709111ea615234383124d841b5f59a777467d5380bf3dde714798d 584
-module fn fn.wasm sha256:7e20cbb87de9622c043fdf5d428950ebe24955c0120fa1e2314d0ca375f9316f 714 kind=1
-leaf fn 0 "var"
-leaf fn 1 "vs.analyzer/reader-symbol"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/accumulator-2"
-leaf fn 4 "vs.analyzer/make-list"
-leaf fn 5 "do"
-leaf fn 6 "alter-var-root"
-leaf fn 7 "fn"
-leaf fn 8 "_"
-leaf fn 9 "vs.analyzer/accumulator-1"
-leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer/accumulator-3"
+span sha256:3a27a08867d8dc4f2abc4ae715681c7fbec6018f4c31ff894d2cf4ce08e7ac9e 1007
+module fn fn.wasm sha256:5e1b90cbb9f32b04126e3e88bf761b11f5f5b760cd62f6efe5e76f0b33a88379 1837 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "var"
+leaf fn 4 "vs.analyzer/reader-symbol"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/user-def-meta?"
+leaf fn 8 "vs.analyzer/def-var-meta-form"
+leaf fn 9 "alter-var-root"
+leaf fn 10 "fn"
+leaf fn 11 "_"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "do"
+leaf fn 16 "prog-h-def-meta!"
+leaf fn 17 "vs.core"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/accumulator-4"
+inline vs.analyzer/def-local-init-idx
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

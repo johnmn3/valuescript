@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/neg-int?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7a6a32a12f3ed1b24d68a150ef1839fa0ae4bf110bc27ee0f260942b7748da86 232
+module meta meta.wasm sha256:3b94f0653ebbeee3e9966f7a779506cd5001559b9c04f1f401bf1d7988ff2fb5 794 kind=0
+module fn fn.wasm sha256:3f24b3ebb92284de66a8e70c39cd1302438800015cd7999c4380a87984a6aa74 1013 kind=1 arity=65
+leaf meta 0 "cohost.core/neg-int?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01neg-int?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Return true if x is a negative fixed precision integer"
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.9"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.Long"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01java.lang.Integer"
+leaf fn 3 "\x01java.lang.Short"
+leaf fn 4 "\x01java.lang.Byte"
+leaf fn 5 "cohost.core/neg?"
+leaf fn 6 "lookup-value"
+inline cohost.core/int?
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

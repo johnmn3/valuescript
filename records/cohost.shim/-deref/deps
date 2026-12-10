@@ -1,0 +1,14 @@
+cohost.atom/atom-value?
+cohost.atom/deref-atom
+cohost.shim/proxy-deref
+cohost.shim/proxy-value?
+cohost.thread/agent-state
+cohost.thread/agent-value?
+cohost.thread/deref-blocking
+cohost.thread/future-value?
+cohost.thread/promise-value?
+deref
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/or-core

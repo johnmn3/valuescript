@@ -5,7 +5,7 @@
    Key strings are parsed into {:mod bool :shift bool :alt bool
    :meta bool :key \"z\"} and matched against keyboard events.
 
-   Phase 9 of the Veil code editor." {:vs/lang true})
+   Phase 9 of the Veil code editor.")
 
 ;; ── Key string parsing ─────────────────────────────────────────────
 

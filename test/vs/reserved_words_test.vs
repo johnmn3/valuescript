@@ -21,7 +21,7 @@
 (defn seq-rest-of [xs] (rest xs))
 (defn strings-length [s] (count s))
 
-(defn- msg [nm] (an/reserved-name-message "reserved-words-test" nm))
+(defn- msg [nm] (an/reserved-name-message "user" nm))
 (defn- internal [nm what] (str "reserved name: " nm " is a runtime internal (it implements " what "); choose another name"))
 (defn- special [nm] (str "reserved name: " nm " is a special form; choose another name"))
 
@@ -45,9 +45,20 @@
     (is (string? (msg "__vs-rt-floor"))))
   (testing "in any namespace but the language's own"
     (is (= (internal "less-than" "<") (an/reserved-name-message "user" "less-than")))
-    (is (= (internal "less-than" "<") (an/reserved-name-message "my.app.core" "less-than")))
+    (is (= (internal "string-length" "a runtime leaf of the intern table")
+           (an/reserved-name-message "my.app.core" "string-length")))
+    (is (= (internal "lookup-value" "a name read as a value") (an/reserved-name-message "my.app.core" "lookup-value")))
     (is (nil? (an/reserved-name-message "vs.core" "less-than")))
     (is (nil? (an/reserved-name-message "vs.jit-wasm" "align-up")))))
+
+;; a link word the pre-pass writes by its bare name is free in an explicit namespace: the def there is ns/word, which
+;; THE LINK's bare lookup never reaches (vs.analyzer/link-word-free-in-ns?). MEASURED before: selmer.filters'
+;; (defn parse-number …) stopped usermanager's compile on the default core.
+(deftest a-link-word-is-free-in-an-explicit-namespace
+  (is (nil? (an/reserved-name-message "my.app.core" "less-than")))
+  (is (nil? (an/reserved-name-message "selmer.filters" "parse-number")))
+  (is (= (internal "parse-number" "a wide number literal") (an/reserved-name-message "user" "parse-number")))
+  (is (= (internal "frame-create" "the slab frame constructor") (an/reserved-name-message "my.app" "frame-create"))))
 
 (deftest a-special-form-is-refused
   (doseq [nm ["def" "if" "do" "let" "fn" "loop" "recur" "quote" "throw" "try" "catch" "finally" "new" "set!" "var"

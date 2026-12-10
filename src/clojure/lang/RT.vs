@@ -12,6 +12,12 @@
 
 (defn classForNameNonLoading [n] (c/forName n))
 
+(defn loadClassForName
+  "RT.loadClassForName: the Class when the runtime knows it, else nil (the JVM's answer to a ClassNotFoundException;
+   next.jdbc loads a dbtype's driver class through it)"
+  [n]
+  (if (c/known? n) (c/forName n) nil))
+
 (defn booleanCast [x] (if (boolean? x) x (some? x)))
 
 (defn intCast

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/uq_fn_taken
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:81d41283f157c1cea7e88679b254575b3ba989d04afc3fadfec4648e3d0ccfed 821
-module kbody k1.body sha256:e5489d39a94205b79eb3f4885e4ffb045a91fedbdae1e5ea666254e87120bbe7 285 mode=k1
+module kbody k1.body sha256:c26da9b002335732477231807366ad9c34ea775fc8641b8bff12972ace239ae5 285 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -116,7 +116,7 @@
 ;; `registerJitCacheInvalidator` likewise dissolves: it was a JS-side
 ;; setter that dodged the jit.js -> intern.js circular import.
 
-(ns vs.intern {:vs/lang true})
+(ns vs.intern)
 
 ;; ── IN-3: the fixed core-id table, AS DATA ──────────────────────────
 ;;

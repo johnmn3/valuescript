@@ -1,0 +1,17 @@
+clojure.core/merge
+cohost.adapter/capability
+cohost.shim/RT-readString
+cohost.shim/code-peek
+cohost.shim/code-prefixes!
+cohost.shim/code-skip!
+cohost.shim/edn-scan!
+cohost.shim/h-sb-append!
+cohost.shim/h-string-builder
+list
+nil?
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -3,7 +3,7 @@
    test/up1-conformance/A6-CONTRACT.md). An instance is mutable: {:vs-type \"java.lang.StringBuilder\" :buf
    (atom <string>) :id n}, equal only to itself. The methods are registered on the JDK's own superclass,
    java.lang.AbstractStringBuilder, so java.lang.StringBuffer shares them; indices count UTF-16 units, as
-   java.lang.String's do, and append renders its argument as String.valueOf does." {:vs/lang true}
+   java.lang.String's do, and append renders its argument as String.valueOf does."
   (:require [vs.interop :as i]
             [java.lang.String :as s]))
 

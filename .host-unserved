@@ -89,6 +89,7 @@ sql/*@browser-page                     # FAMILY  SQLite is a Durable Object's st
 sql/*@cloudflare-worker                # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
 sql/*@node                             # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
 sql/*@wasmtime                         # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
+sql/meta@cloudflare-do                 # VERB    a statement's result columns prepared and not run (vs.host/sql-meta, K6 usermanager: next.jdbc's column labels); a Durable Object's storage.sql runs what it prepares and names no source table
 timer/alarm-delete@browser-page        # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
 timer/alarm-delete@cloudflare-worker   # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
 timer/alarm-delete@native              # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake; vs-aot --host sends it upstream only under VS_HOST_UPSTREAM=1 (the simulator)

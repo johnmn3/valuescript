@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sym_is_pct
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8821cc3a492b1038e468e5dc68368e4ed2f704b41fc3bc3a0b703c86ef24866c 506
-module kbody k1.body sha256:fabd659cbedc132048d5889678106b1a0af771c6b15b380c04f1a43147dd5d4e 77 mode=k1
+module kbody k1.body sha256:592470bb6efdd19c71bde53490ac602660760281e2f2d7615d14212311f3a65f 77 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

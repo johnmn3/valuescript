@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_frame_store
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1f7e21b6cc9f6cb43a2d936f0da9c1ec4496fbe8f2afb99faff6871f361ca521 331
-module kbody k1.body sha256:04a9df73b89ce799fc4f2e7c0aa6e418559d8814edc4e8d1afd9730852784027 46 mode=k1
+module kbody k1.body sha256:27a085385482e589d0c9acc9b354c53f87d9b164fdd1c9c18ac8fdfa9dfbc71e 46 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:r.ss"
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

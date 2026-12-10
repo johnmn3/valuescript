@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/link-word-free-in-ns?
+source src/vs/analyzer.vs
+span sha256:9f7cf9d7dfa8ef25de7777657b444e806430a78217b59616ded4c2bf190432d9 474
+module fn fn.wasm sha256:16ee850f7a8de4f3dbcef22cd61b2e397c0fc4da2133bc850f907b31dbe7e50e 2303 kind=1
+leaf fn 0 "user"
+leaf fn 1 "values-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "greater-than"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "values-not-equal"
+leaf fn 7 "number-zero?"
+leaf fn 8 "number-positive?"
+leaf fn 9 "number-negative?"
+leaf fn 10 "throw-error"
+leaf fn 11 "try-runtime"
+leaf fn 12 "make-variadic-fn"
+leaf fn 13 "make-arity-fn"
+leaf fn 14 "seq-rest"
+leaf fn 15 "parse-number"
+leaf fn 16 "array-push"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

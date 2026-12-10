@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_parsepastline
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6f27f363c4b8a0c21978d918fdee7399b90d7bb531acb60c9ca80ced6dfea0a9 654
-module kbody k1.body sha256:92f4771c7b822a3d542333a244b31a0bd84ee189526d2e3b35c16f3093225973 178 mode=k1
+module kbody k1.body sha256:9de45a31f54e85dfd17bdc635dcbab4c69b19469ce97253ab2443e803eaf478f 178 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -1,0 +1,11 @@
+clojure.core/merge
+cohost.core/comp
+cohost.core/complement
+cohost.core/seq
+cohost.core/string?
+cohost.core/tree-seq
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

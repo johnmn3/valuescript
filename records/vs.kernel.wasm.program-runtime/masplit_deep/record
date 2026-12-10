@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/masplit_deep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6ee6d1c597bbb39fb0473a6200fa6de64ea52bb5380f5fe62cc159fbbd1b18a6 1889
-module kbody k1.body sha256:b2d7539aeb0ce099e96aa94251d22f422681bcc8664354ec7a5e1f4679859210 204 mode=k1
+module kbody k1.body sha256:99784ff7fde23ecb500a9d36560722949ed5a1338ec0e1bbf137ddbf4f95cef6 204 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

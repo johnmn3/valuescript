@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/builtin-macro-name?
 source src/vs/macros.vs
-span sha256:40e1aa2de29654095e32f4473cc75a34ace4c9a8017c35399a813bb05bc02977 3890
-module fn fn.wasm sha256:a57a7a5bc8df9e0378189fe46c9f481d1fcf2405239be4f390a4e7203c580ee1 29474 kind=1
+span sha256:ae6782b45c2f0eaa74d911a716edf496e1f3e0aea2eb5b87585c259844aa3249 3922
+module fn fn.wasm sha256:aac5bfde2ece532e9ed1d1e516ea7262759552e487a1ed2b3a6feb52207753c9 29581 kind=1
 leaf fn 0 "->"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "->>"
@@ -94,13 +94,14 @@ leaf fn 87 "areduce"
 leaf fn 88 "amap"
 leaf fn 89 "defstruct"
 leaf fn 90 "p/thrown?"
-leaf fn 91 "<"
-leaf fn 92 "<="
-leaf fn 93 ">"
-leaf fn 94 ">="
-leaf fn 95 "="
-leaf fn 96 "not="
-leaf fn 97 "w/deflayout"
+leaf fn 91 "proxy"
+leaf fn 92 "<"
+leaf fn 93 "<="
+leaf fn 94 ">"
+leaf fn 95 ">="
+leaf fn 96 "="
+leaf fn 97 "not="
+leaf fn 98 "w/deflayout"
 inline vs.macros/-val-eq
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

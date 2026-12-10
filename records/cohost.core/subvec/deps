@@ -1,0 +1,9 @@
+clojure.core/merge
+clojure.core/subvec
+cohost.core/count
+cohost.core/subvec
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

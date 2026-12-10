@@ -1,0 +1,93 @@
+# K6 handoff: usermanager-example on cohost (2026-12-09, 1:55 AM ET)
+
+The goal: `vs run` starts Sean Corfield's usermanager-example on the cohost core (Clojure's core.clj semantics),
+serves its pages on a port, and gets there fast (the operator's bar: well under 5 minutes the first time, under a
+second on the second launch). **It does not serve yet.** The last full run (run 11) stopped inside the app's libraries.
+The fix for that stop is committed and minted, but no run has carried it yet.
+
+Branch: `grok/k6-land-1207` (johnmn3/valuescript), pushed. Main has moved since (`a03a7af9dd8`, Agent C's pins), so
+merge main into the branch before landing.
+
+## What is on the branch (newest last, all pushed)
+
+| commit | what |
+| --- | --- |
+| `a00bac379ea` | landing 23: pair `da57e7541ab9dac5`, dev image `2e052dc8d260d2a0` |
+| `88fe8dec46c` | cohost is served from records like eve (`records.vs` `served-order` = eve list + `toolchain/cohost-closure.txt`; `build.vs` `served-listed`). Before this, every program recompiled cohost.core from source. Also `src/vs/java_seqs.vs` `enumeration-seq` (ring needs it; cohost leaves it out) and `compose.vs` `core-language-refers` |
+| `616c8374455` | a Clojure file no longer pulls the js/ and goog/ shims (175 forms gone from usermanager) |
+| `7407085fe6d` | note only |
+| `bcca8759914` | **front fix:** `served-ctx` reads the artifact's symbol table before deciding the stream. Without it `clojure.string` resolved to Clojure's distribution under vendor/cohost and the front linked eve's whole stream: a 49 MB front that crashes at start |
+| `877c1e85b45` | `cohost.hosts.vs` `host-eval` / `data-eval`: `eval` without the REPL answers constants, quote, symbols, `var`, `if`, `do`, collections and plain calls. instaparse's `compile-if` macro evals `(resolve 'clojure.core/mix-collection-hash)` while expanding |
+| `f5ae2d83d58` | `toolchain/attach-sourcemap.vs`: a p.rec field read stops at the string's end (cohost's `subs` throws past the end; VS's clamped) |
+| `1393e724d04` | records: `cohost.hosts.vs` re-minted with `877c1e85b45` (records check: 23,358 definitions, stale 0) |
+
+## The usermanager run
+
+Box setup (none of it is in the repo except the copies under `k6-probes/`):
+- App: `git clone https://github.com/seancorfield/usermanager-example /home/user/um` (commit `d85f20d`), then put
+  `k6-probes/usermanager-run.vs` there as `um_run.vs`.
+- Dependencies: `k6-probes/usermanager-deps.pom.xml` → `mvn dependency:copy-dependencies` (61 jars) → unzip each jar
+  into `/home/user/um-deps/roots/<jar-name>/`. `roots.txt` is those directories joined by `:`.
+- Run (on this box `VS_HOST_CC=1` is required, or the dev image's native build is redone, 918 s):
+
+```bash
+cd /home/user/um && env -u VS_CORE VS_HOST_CC=1 VS_SESSION_KEEP=1 VS_COMPOSE_TRACE=1 VS_CLJ_ROOTS="/home/user/um/src:/home/user/um/resources:$(cat /home/user/um-deps/roots.txt)" PORT=8080 /path/to/valuescript/bin/vs run um_run.vs > um-run.log 2>&1
+```
+
+Then probe `GET /`, `GET /user/list`, `GET /user/form`, `POST /user/save` on `:8080`.
+
+Measured runs:
+- **Run 10** (before `88fe8dec46c`): THE SESSION compiled 1,873 forms in 4m18s, 774 of them cohost's. Stopped at
+  `enumeration-seq` (ring.util.response).
+- **Run 11** (9:32–9:39 PM ET, 7m23s): cohost served from records; the closure stream covered 62 of 160 listed
+  sources. The session compiled 832 forms in 3m49s and stopped at instaparse's `eval` ("eval needs the REPL").
+  Time went: about 90 s composing, about 1 min minting the closure stream (once), and 3m49s of session.
+- **Run 12** (1:45 AM ET, first run with the `eval` fix): stopped by me at 4 min, still in its first step with no
+  output. Probably re-minting the served stream, since cohost's records changed. Not measured.
+
+About 60 library namespaces come after instaparse in the load order (clout, medley, compojure, 25 ring middleware,
+selmer, next.jdbc, the app). None has been reached yet.
+
+## Traps (each cost hours)
+
+1. **The committed front seed has the `bcca8759914` bug.** Any front rebuild by the seed comes out 49 MB and broken.
+   Rebuild once with `VS_CORE=vs VS_HOST_CC=1 VS_UPGRADE=1 LIB_CHAIN_SKIP=clojure.string bin/vs --version`, which gives
+   an 8.9 MB front (about 8 min). From then on that front builds itself correctly. Re-seed `src/vs/main/front.*`
+   from a good front before landing; check-pin requires it.
+2. **Editing a cohost source blocks the build tool.** Cohost is in the served stream now and the tool composes on
+   the cohost core, so the edited source's stale records refuse the stream the tool needs. Run every mint with
+   `VS_CORE=vs`.
+3. **`eve-mint`'s out-root must be absolute.** A relative one writes under `/` (the tool runs at the guest's `/`).
+   A stray `/records` from that mistake is on this box (the safety check refused to delete it).
+4. Run every heavy job under `flock /home/user/bigjob.lock`. Do not end a turn waiting on a background job: the box
+   is reclaimed while idle and the job dies with it (lost 3 h on 12-09).
+
+Mint one source (about 3 min the first time for the tool, then about 20 s):
+
+```bash
+echo vendor/cohost/src/cohost/hosts/vs.vs > /tmp/list.txt
+env VS_HOST_CC=1 VS_CORE=vs bin/vs build eve-mint "$PWD" /tmp/list.txt "$PWD/records" "$PWD/.work/mint"
+```
+
+Commit `records/` after it prints `RECORDS-CHECK: … stale 0`.
+
+## Open (in order)
+
+1. Run usermanager. Fix each stop at its producer: cohost (`vendor/cohost`, then re-mint), VS's core or the shims.
+   Repeat until the four probes answer.
+2. Speed, which is needed for the 5-minute bar:
+   - The Java prelude is not served: about 60 java.* shim namespaces compile in every session. The lists are in
+     `k6-probes/`. Append `java-prelude-unserved.txt` (119 files) to `toolchain/eve-closure.txt`, then eve-mint
+     `java-prelude-mint-list.txt` (137 files) into `records/`. These must go together: a listed file without records
+     refuses the stream.
+   - `compose`'s Java-library scan runs once per compose and the compile composes four times: 52 s, 24 s and 7 s in
+     run 11. `java.vs` `java-regs` memoizes per (file, wanted names), so each library misses; memoize per file.
+   - THE SESSION ran at about 3.6 library forms a second in run 11 (7.3 in run 10, which had no background build
+     competing).
+3. The dev image has one unresolved callee: `clojure.edn/read-string` in `clo-4cb31c86f1c41aee` (cohost.hosts.vs
+   `:edn-read-string`).
+4. Landing K6: merge main, re-seed the front, Tier 2 (`scripts/gate-battery`, `scripts/host-smoke`), release
+   refreeze/cut/push (origin and `VS_RELEASE_REMOTE`), packs and pins (Agent C), `check-pin`, fast-forward main.
+   Then Q7 and T7, both measured but not landed:
+   - Q7: 0.343/0.509/0.508/0.508 ns/op, build 11 s.
+   - T7: thin/base ×0.778/×0.906, stored ×0.811/×1.141, first build +19.5/+30.3 s, VS/JVM 9.9→8.2, 10.7→6.0.

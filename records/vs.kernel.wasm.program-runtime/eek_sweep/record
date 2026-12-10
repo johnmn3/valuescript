@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/eek_sweep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:15201c38de5d64bd6f04710fbfc3ab6345b0b18531980ad5b6502506b0a397e6 325
-module kbody k1.body sha256:a1f177aafa989f4b6f2a27db50bef64d947423f00f220186d5f886b3b212111d 53 mode=k1
+module kbody k1.body sha256:feef32dcb474b4ff30deab9c4f458a48b6d5d38862d2dd5fa523ebbe3b7319c4 53 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

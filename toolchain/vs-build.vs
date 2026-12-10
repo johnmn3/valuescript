@@ -32,8 +32,7 @@
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
    Solution code (rule 16): every computation here is the language's own."
-  {:vs/lang true}
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
             [vs.toolchain.session :as ses]
@@ -90,35 +89,35 @@
   "the bytes Python's print of a latin-1-read name wrote, read back: each two-byte UTF-8 sequence of a code point below
    256 as that byte"
   [s]
-  (if (loop [i 0] (if (< i (count s)) (if (> (.charCodeAt s i) 127) false (recur (inc i))) true))
+  (if (loop [i 0] (if (< i (.-length s)) (if (> (.charCodeAt s i) 127) false (recur (inc i))) true))
     s
     (do (b/init-bytes!)
         (let [out (mp/buf)]
           (loop [i 0]
-            (when (< i (count s))
+            (when (< i (.-length s))
               (let [c (.charCodeAt s i)]
-                (if (and (or (= c 194) (= c 195)) (< (inc i) (count s)))
+                (if (and (or (= c 194) (= c 195)) (< (inc i) (.-length s)))
                   (do (mp/buf-add! out (b/byte-str (bit-or (bit-shift-left (bit-and c 3) 6) (bit-and (.charCodeAt s (inc i)) 63))))
                       (recur (+ i 2)))
-                  (do (mp/buf-add! out (subs s i (inc i))) (recur (inc i)))))))
+                  (do (mp/buf-add! out (.slice s i (inc i))) (recur (inc i)))))))
           (mp/buf-str out)))))
 
 (defn stale-names
   "the names the check's RECORDS-STALE and RECORDS-DOUBLED lines name, in order; py?: the lines records.py printed (a
    name read as latin-1 and printed as UTF-8, read back), else the in-process check's (the names' own bytes)"
   [text py?]
-  (let [n (count text) out (mp/buf)]
+  (let [n (.-length text) out (mp/buf)]
     (loop [p 0]
       (when (< p n)
         (let [e (let [i (mp/index-of text "\n" p)] (if (< i 0) n i))
-              line (subs text p e)]
+              line (.slice text p e)]
           (cond
             (mp/starts-with? line "RECORDS-STALE ")
-            (let [rest (subs line 14) sp (let [i (.indexOf rest " ")] (if (< i 0) (count rest) i)) t (subs rest 0 sp)]
-              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (if (mp/starts-with? rest (str t " built against an older ")) t (subs t 0 (dec (count t)))))))
+            (let [rest (.slice line 14) sp (let [i (mp/index-of rest " " 0)] (if (< i 0) (.-length rest) i)) t (.slice rest 0 sp)]
+              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (if (mp/starts-with? rest (str t " built against an older ")) t (.slice t 0 (dec (.-length t)))))))
             (mp/starts-with? line "RECORDS-DOUBLED ")
-            (let [rest (subs line 16) sp (let [i (.indexOf rest " ")] (if (< i 0) (count rest) i))]
-              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (subs rest 0 sp)))))
+            (let [rest (.slice line 16) sp (let [i (mp/index-of rest " " 0)] (if (< i 0) (.-length rest) i))]
+              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (.slice rest 0 sp)))))
           (recur (inc e)))))
     out))
 
@@ -127,23 +126,23 @@
    -> [names sources]: each record's `name` line and its last `source` line's first field (records.py read_record)"
   [root]
   (let [names (mp/buf) srcs (mp/buf) dirs (mp/buf)
-        pre (str root "/") np (count pre)]
+        pre (str root "/") np (.-length pre)]
     (doseq [p (file-seq root)]
-      (let [n (count p)]
-        (when (and (> n (+ np 7)) (mp/starts-with? p pre) (= (subs p (- n 7)) "/record") (not= (.charCodeAt p np) 46))
+      (let [n (.-length p)]
+        (when (and (> n (+ np 7)) (mp/starts-with? p pre) (= (.slice p (- n 7)) "/record") (not= (.charCodeAt p np) 46))
           (let [s1 (mp/index-of p "/" np) s2 (if (< s1 0) -1 (mp/index-of p "/" (inc s1)))]
             (when (and (> s1 np) (= s2 (- n 7)) (> s2 (inc s1)))
-              (let [t (file/read-file p) tn (count t)]
+              (let [t (file/read-file p) tn (.-length t)]
                 (loop [q 0 name nil src nil]
                   (if (< q tn)
                     (let [e (let [i (mp/index-of t "\n" q)] (if (< i 0) tn i))
-                          sp (let [i (mp/index-of (subs t q e) " " 0)] (if (< i 0) e (+ q i)))
-                          tok (subs t q sp)]
-                      (cond (= tok "name") (recur (inc e) (if (< (+ q 5) e) (subs t (+ q 5) e) "") src)
-                            (= tok "source") (recur (inc e) name (let [z (let [i (if (< (inc sp) e) (mp/index-of (subs t (inc sp) e) " " 0) -1)] (if (< i 0) e (+ (inc sp) i)))]
-                                                                   (subs t (min (inc sp) e) z)))
+                          sp (let [i (mp/index-of (.slice t q e) " " 0)] (if (< i 0) e (+ q i)))
+                          tok (.slice t q sp)]
+                      (cond (= tok "name") (recur (inc e) (if (< (+ q 5) e) (.slice t (+ q 5) e) "") src)
+                            (= tok "source") (recur (inc e) name (let [z (let [i (if (< (inc sp) e) (mp/index-of (.slice t (inc sp) e) " " 0) -1)] (if (< i 0) e (+ (inc sp) i)))]
+                                                                   (.slice t (min (inc sp) e) z)))
                             :else (recur (inc e) name src)))
-                    (do (mp/buf-add! names name) (mp/buf-add! srcs src) (mp/buf-add! dirs (subs p 0 (- n 7))))))))))))
+                    (do (mp/buf-add! names name) (mp/buf-add! srcs src) (mp/buf-add! dirs (.slice p 0 (- n 7))))))))))))
     [names srcs dirs]))
 
 (def kernel-ports (mapv (fn [p] (str "src/vs/kernel/wasm/" p ".vs")) ["boot" "slab_io" "vars" "program_runtime" "closures"]))
@@ -157,14 +156,14 @@
   "the lines of t, each stripped of spaces, tabs and line ends at both ends, the empty ones dropped (Python's
    l.strip() over the file's lines)"
   [t]
-  (let [n (count t) ws? (fn [c] (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 11) (= c 12)))]
+  (let [n (.-length t) ws? (fn [c] (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 11) (= c 12)))]
     (loop [p 0 out []]
       (if (>= p n)
         out
         (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))
               a (loop [a p] (if (and (< a e) (ws? (.charCodeAt t a))) (recur (inc a)) a))
               z (loop [z e] (if (and (> z a) (ws? (.charCodeAt t (dec z)))) (recur (dec z)) z))]
-          (recur (inc e) (if (> z a) (conj out (subs t a z)) out)))))))
+          (recur (inc e) (if (> z a) (conj out (.slice t a z)) out)))))))
 
 (defn- member? [v x] (loop [i 0] (cond (= i (count v)) false (= (nth v i) x) true :else (recur (inc i)))))
 
@@ -195,6 +194,9 @@
                                   #{} forms)]
                  (when (seq miss) [src miss])))
              corpus)))
+(defn- cohost-closure "toolchain/cohost-closure.txt's sources in order, [] without the file" [tree]
+  (let [f (str tree "/toolchain/cohost-closure.txt")]
+    (if (mp/exists? f) (lines-of (file/read-file f)) [])))
 
 (defn plan
   "the stale set by file: [[kind source count] …] sorted by source (a record no tree record names: source `None`)"
@@ -203,6 +205,10 @@
         tab (mp/name-table (aget names 0) (mp/buf-n names))
         eve (let [t (file/read-file (str tree "/toolchain/eve-closure.txt"))]
               (lines-of t))
+        ;; the cohost family (toolchain/cohost-closure.txt): linked into the builder's stream as corpus (records.vs
+        ;; linkstream), never on eve's served closure; minted by eve-mint over its own list (shim.cljc redefines names,
+        ;; which the corpus harvest refuses)
+        cohost (cohost-closure tree)
         stale (stale-names check-text py?)
         ;; per source, its distinct names
         by (loop [i 0 acc {}]
@@ -214,7 +220,7 @@
         ;; and each corpus file's definitions no record names yet (unrecorded): its file is harvested whole
         by (reduce (fn [acc [src nms]] (assoc acc src (into (get acc src #{}) nms))) by (unrecorded tree tab))
         srcs-sorted (b/sort-strings (vec (keys by)))]
-    (mapv (fn [src] [(cond (member? kernel-ports src) "kernel" (member? corpus src) "corpus" (member? eve src) "eve" :else "other")
+    (mapv (fn [src] [(cond (member? kernel-ports src) "kernel" (member? corpus src) "corpus" (member? cohost src) "cohost" (member? eve src) "eve" :else "other")
                      src (count (get by src))])
           srcs-sorted)))
 
@@ -228,19 +234,25 @@
 (defn normpath
   "Python's os.path.abspath: a relative path taken against cwd, then `.`, `..` and repeated slashes resolved"
   [cwd p]
-  (let [p (if (and (> (count p) 0) (= (.charCodeAt p 0) 47)) p (str cwd "/" p))
+  (let [p (if (and (> (.-length p) 0) (= (.charCodeAt p 0) 47)) p (str cwd "/" p))
         parts (loop [i 0 st 0 out []]
-                (if (> i (count p))
+                (if (> i (.-length p))
                   out
-                  (if (or (= i (count p)) (= (.charCodeAt p i) 47))
-                    (let [seg (subs p st i)]
+                  (if (or (= i (.-length p)) (= (.charCodeAt p i) 47))
+                    (let [seg (.slice p st i)]
                       (recur (inc i) (inc i) (cond (or (= seg "") (= seg ".")) out
                                                    (= seg "..") (if (empty? out) out (pop out))
                                                    :else (conj out seg))))
                     (recur (inc i) st out))))]
     (str "/" (apply str (interpose "/" parts)))))
 
-(defn- basename [p] (let [i (.lastIndexOf p "/")] (if (< i 0) p (subs p (inc i)))))
+(defn- last-byte-of
+  "the byte index of the last occurrence of the one-byte string x in s, or -1"
+  [s x]
+  (let [c (.charCodeAt x 0)]
+    (loop [i (dec (.-length s))] (cond (< i 0) -1 (= (.charCodeAt s i) c) i :else (recur (dec i))))))
+
+(defn- basename [p] (let [i (last-byte-of p "/")] (if (< i 0) p (.slice p (inc i)))))
 
 (defn- exists? [p] (mp/exists? p))
 
@@ -283,8 +295,8 @@
    with its two refusals"
   [repo cwd specs]
   (let [files (reduce (fn [acc s]
-                        (let [eq (.indexOf s "=")]
-                          (cond (>= eq 0) (let [path (subs s 0 eq)] (conj acc [(normpath cwd path) (subs s (inc eq)) (basename path)]))
+                        (let [eq (mp/index-of s "=" 0)]
+                          (cond (>= eq 0) (let [path (.slice s 0 eq)] (conj acc [(normpath cwd path) (.slice s (inc eq)) (basename path)]))
                                 (= s "core") (conj acc [(str repo "/vs/src/vs/core.vs") "src/vs/core.vs" "core.vs"])
                                 (= s "universe") (into acc (map (fn [l] [(str repo "/vs/" l) l (basename l)]) universe))
                                 :else (fail (str "mint-records: unknown set or spec " (text/quote-str s)
@@ -300,9 +312,9 @@
 
 (defn- trimmed [t]
   (let [ws? (fn [c] (or (= c 10) (= c 32) (= c 13) (= c 9) (= c 11) (= c 12)))
-        e (loop [e (count t)] (if (and (> e 0) (ws? (.charCodeAt t (dec e)))) (recur (dec e)) e))
+        e (loop [e (.-length t)] (if (and (> e 0) (ws? (.charCodeAt t (dec e)))) (recur (dec e)) e))
         a (loop [a 0] (if (and (< a e) (ws? (.charCodeAt t a))) (recur (inc a)) a))]
-    (subs t a e)))
+    (.slice t a e)))
 
 (defn reference-current?
   "the recorded reference matches this builder and file set (mint-records reference_current)"
@@ -332,10 +344,10 @@
 (defn- copy-tree!
   "every file under src copied to the same place under dst (shutil.copytree, dirs_exist_ok)"
   [src dst]
-  (let [np (count src)]
+  (let [np (.-length src)]
     (mp/mkdir! dst)
     (doseq [p (rest (file-seq src))]
-      (let [q (str dst (subs p np))]
+      (let [q (str dst (.slice p np))]
         (if (dir? p) (mp/mkdir! q) (file/write-file q (file/read-file p)))))))
 
 (defn- delete-tree!
@@ -420,12 +432,12 @@
   (let [t (try (file/read-file (str dir "/ses.out")) (catch Exception e nil))]
     (if (nil? t)
       -1
-      (let [n (count t) pre (str tag " ")]
+      (let [n (.-length t) pre (str tag " ")]
         (loop [p 0 c 0]
           (if (>= p n)
             c
             (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))]
-              (recur (inc e) (if (mp/starts-with? (subs t p (min e (+ p 2))) pre) (inc c) c)))))))))
+              (recur (inc e) (if (mp/starts-with? (.slice t p (min e (+ p 2))) pre) (inc c) c)))))))))
 
 (defn- prepare-dump!
   "a reference dump's dir for one file (pmint.py do_serial / pmint2.py do_files): the last session's outputs removed,
@@ -433,7 +445,7 @@
   [d srcpath logical base]
   (mp/mkdir! d)
   (doseq [j (mp/list-dir d)]
-    (when (or (and (mp/starts-with? j "m") (>= (count j) 5) (= (subs j (- (count j) 5)) ".wasm")) (= j "p.rec") (= j "ses.out") (= j "ses.err"))
+    (when (or (and (mp/starts-with? j "m") (>= (.-length j) 5) (= (.slice j (- (.-length j) 5)) ".wasm")) (= j "p.rec") (= j "ses.out") (= j "ses.err"))
       (mp/delete! (str d "/" j))))
   (file/write-file (str d "/" base) (file/read-file srcpath))
   (file/write-file (str d "/meta.json") (str "{\"logical\": " (mp/json-str logical) ", \"base\": " (mp/json-str base) "}"))
@@ -460,7 +472,7 @@
   "serial-rows.json's rows as [:obj [k [:raw text]] …] (Python's load and dump give each scalar back as it was written)"
   [work]
   (try (let [s (file/read-file (str work "/serial-rows.json"))]
-         (mapv (fn [p] (into [:obj] (map (fn [[k at]] [k [:raw (subs s at (b/json-skip s at))]]) (b/json-entries s p))))
+         (mapv (fn [p] (into [:obj] (map (fn [[k at]] [k [:raw (.slice s at (b/json-skip s at))]]) (b/json-entries s p))))
                (b/json-array-positions s 0)))
        (catch Exception e [])))
 
@@ -542,7 +554,7 @@
    relative paths are taken against. --partition: plan2 with its probes, run2, merge2, verify"
   [tree cwd args]
   (let [t-all (System/currentTimeMillis)
-        repo (let [i (.lastIndexOf tree "/")] (if (<= i 0) "/" (subs tree 0 i)))
+        repo (let [i (last-byte-of tree "/")] (if (<= i 0) "/" (.slice tree 0 i)))
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
         (loop [i 2 builder (str repo "/vs/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
@@ -558,7 +570,7 @@
                     :else (recur (inc i) builder jobs serial fresh into partition (conj specs x))))
             [builder jobs serial fresh into partition specs]))]
     (when (empty? specs) (println "usage: mint-records <work-dir> <out-root> [options] core|universe|<path>=<logical> ...") (System/exit 2))
-    (when (and into (every? (fn [s] (>= (.indexOf s "=") 0)) specs) (not= (System/getenv "VS_DECOMMISSIONED_FLOW") "1"))
+    (when (and into (every? (fn [s] (>= (mp/index-of s "=" 0) 0)) specs) (not= (System/getenv "VS_DECOMMISSIONED_FLOW") "1"))
       (binding [*out* *err*]
         (print (str "DECOMMISSIONED: this is being decommissioned - use the fast path.\n"
                     "  A file mint into the records tree is the old harvest. Write the edited files' records through THE SESSION:\n"
@@ -580,7 +592,7 @@
           vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
           rs (str work "/root-serial")
           wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
-      (println (str "MINT-RECORDS: builder " builder " sha256 " (subs bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
+      (println (str "MINT-RECORDS: builder " builder " sha256 " (.slice bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
                     " · mode " (if serial "serial" "parallel")))
       (when serial
         (file/write-file (str work "/builder.txt") builder)
@@ -639,27 +651,27 @@
                         "s · incremental: the current reference shipped as the product) · tree at " out-root)))))))
 
 (defn- split-words "the space-separated words of t" [t]
-  (let [n (count t)]
+  (let [n (.-length t)]
     (loop [p 0 out []]
       (if (>= p n) out
           (let [e (let [i (mp/index-of t " " p)] (if (< i 0) n i))]
-            (recur (inc e) (if (> e p) (conj out (subs t p e)) out)))))))
+            (recur (inc e) (if (> e p) (conj out (.slice t p e)) out)))))))
 
 ;; ── one build (toolchain/vs-build's run): the stale set, the kernel ports beside the corpus harvest, the check, the
 ;; link and the land — each tool vs-build runs spawned through vs.host proc with its argv, cwd and env ────────────────
 
 (defn- say [& xs] (println (str "VS-BUILD " (apply str xs) " (" (et-clock (System/currentTimeMillis)) ")")))
 
-(defn- mkdirs! [p] (loop [i 1] (let [j (mp/index-of p "/" i)] (when (>= j 0) (mp/mkdir! (subs p 0 j)) (recur (inc j))))) (mp/mkdir! p))
+(defn- mkdirs! [p] (loop [i 1] (let [j (mp/index-of p "/" i)] (when (>= j 0) (mp/mkdir! (.slice p 0 j)) (recur (inc j))))) (mp/mkdir! p))
 
 (defn- last-line
   "tail -1 of a text: its last line (a trailing line end ignored)"
   [t]
-  (let [t (if (and (> (count t) 0) (= (.charCodeAt t (dec (count t))) 10)) (subs t 0 (dec (count t))) t)
-        i (.lastIndexOf t "\n")]
-    (if (< i 0) t (subs t (inc i)))))
+  (let [t (if (and (> (.-length t) 0) (= (.charCodeAt t (dec (.-length t))) 10)) (.slice t 0 (dec (.-length t))) t)
+        i (last-byte-of t "\n")]
+    (if (< i 0) t (.slice t (inc i)))))
 
-(defn- text-lines [t] (let [n (count t)] (loop [p 0 out []] (if (>= p n) out (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))] (recur (inc e) (conj out (subs t p e))))))))
+(defn- text-lines [t] (let [n (.-length t)] (loop [p 0 out []] (if (>= p n) out (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))] (recur (inc e) (conj out (.slice t p e))))))))
 
 (defn- run-log!
   "runs argv (opts: :cwd :env) with stdout and stderr into the log file `log` (a shell's `> log 2>&1`: the two as one
@@ -1479,15 +1491,15 @@
    valuescript-dev.wasm + .symtab + .key (<pair sha16>-<HEAD:records id16>) in k and into this box's cache dir
    (~/.cache/vs-hosts/dev-image/<key>/byform.*), so neither a later compile nor eve-mint links it again -> true when
    shipped. Refused while the records tree has uncommitted changes: the key names HEAD's records, not the worktree's."
-  [tree root w link k]
+  [tree root w link k stream]
   (let [rid (let [o (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :null})) "")]
-              (subs o 0 (min 16 (count o))))
+              (.slice o 0 (min 16 (.-length o))))
         dirty (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
-        key (str (subs (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
+        key (str (.slice (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
         d (str link "/dev")]
     (cond (not= dirty "")
           (do (say "dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image") false)
-          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d (str link "/stream")]
+          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d stream]
                             {:cwd root :env {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"}}
                             (str w "/dev-link.log")))
           (do (say "dev image link FAILED (" w "/dev-link.log)") false)
@@ -1499,7 +1511,7 @@
               (file/write-file (str c "/" f) (file/read-file (str d "/" f))))
             (when (exists? (str d "/byform.names")) (file/write-file (str c "/byform.names") (file/read-file (str d "/byform.names"))))
             (file/write-file (str k "/valuescript-dev.key") (str key "\n"))
-            (say "dev image " (subs (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
+            (say "dev image " (.slice (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
             true))))
 
 (defn build
@@ -1529,7 +1541,7 @@
                                   true)
                               (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
                 (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
-              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm")) 0 1))))
+              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm") (str dl "/stream")) 0 1))))
         ;; getconf, not nproc: macOS has no nproc, and a missing program is a thrown host error, not an empty :out
         ;; (engine-prebuilt run 46799489589, darwin-aarch64: `vs build --plan` -> "proc: nproc: No such file or directory")
         jobs (or jobs (trimmed (or (try (:out (host/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture})) (catch Exception _ nil)) "4")))
@@ -1541,6 +1553,8 @@
     (say "stale set: " (reduce + 0 (map (fn [r] (nth r 2)) rows)) " records in " (count rows) " files")
     (doseq [[k s n] rows] (println (str "  " k " " s " " n)))
     (when (some (fn [r] (= (first r) "other")) rows) (fail "vs-build: a stale record of no known family (above): re-mint it by hand"))
+    (when (and (not plan?) (some (fn [r] (= (first r) "cohost")) rows))
+      (fail "vs-build: stale cohost records (above): re-mint the family first — bin/vs build eve-mint <tree> toolchain/cohost-closure.txt records <work>"))
     (when plan? (System/exit 0))
     (let [minter (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
           of (fn [kind] (vec (keep (fn [[k s _]] (when (= k kind) s)) rows)))
@@ -1567,7 +1581,7 @@
                             log (str (file/read-file (str w "/harvest.log")) (try (file/read-file (str w "/harvest.err")) (catch Exception e "")))
                             hl (last (filter (fn [l] (mp/starts-with? l "HARVEST:")) (text-lines log)))
                             ok (and hl (or (contains-text? hl "stale 0")
-                                           (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (subs hl 0 i) "stale ")))))]
+                                           (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (.slice hl 0 i) "stale ")))))]
                         (file/write-file (str w "/harvest.log") log)
                         [(if ok 0 1) (str (if hl (str hl "\n") "") (if ok "" (str "vs-build: harvest (" w "/harvest.log)\n")))]))]
       (print kout) (print cout) (flush)
@@ -1578,7 +1592,7 @@
       (let [chk (with-out-str (records/check tree (str tree "/records") nil))
             _ (file/write-file (str w "/check.log") chk)
             cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")]
-        (say (subs cl 0 (min 80 (count cl))))
+        (say (.slice cl 0 (min 80 (.-length cl))))
         (when (not (contains-text? chk "stale 0 · doubled 0"))
           (when (seq (of "eve")) (say "the eve family is stale (" (count (of "eve")) " files): toolchain/eve-mint toolchain/eve-closure.txt records, on the dev image"))
           (System/exit 1)))
@@ -1631,7 +1645,8 @@
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
           (mkdirs! link)
-          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
+          ;; the pair's stream is the corpus alone; THE SESSION's dev image links the cohost family too (records.vs, K6)
+          (when (not (try (let [t (with-out-str (records/linkstream-pair tree (str tree "/records") (str link "/stream") (str link "/stream")))]
                             (file/write-file (str w "/linkstream.log") t) true)
                           (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
             (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
@@ -1651,11 +1666,15 @@
                      "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
             (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
             (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
-          (say "INSTALLED builder " (subs (sha-file (str k "/valuescript.wasm")) 0 16) " core " (subs (sha-file (str k "/valuescript-core.wasm")) 0 16)
-               " kernel " (subs (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (subs (sha-file (str k "/runtime.wasm")) 0 16))
+          (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
+               " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
-          (when (not (dev-image! tree root w link k)) (System/exit 1))
+          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream-dev") (str link "/stream-dev")))]
+                            (file/write-file (str w "/linkstream-dev.log") t) true)
+                          (catch Exception e (file/write-file (str w "/linkstream-dev.log") (str (ex-message e) "\n")) false)))
+            (say "linkstream (dev image) FAILED (" w "/linkstream-dev.log)") (System/exit 1))
+          (when (not (dev-image! tree root w link k (str link "/stream-dev"))) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
@@ -1668,9 +1687,9 @@
 (defn- clock24
   "date +%T under TZ=America/New_York: HH:MM:SS"
   [ms]
-  (let [c (et-clock ms) h (parse-long (subs c 0 2)) pm (= (subs c 9 11) "PM")
+  (let [c (et-clock ms) h (parse-long (.slice c 0 2)) pm (= (.slice c 9 11) "PM")
         h24 (cond (and pm (< h 12)) (+ h 12) (and (not pm) (= h 12)) 0 :else h)]
-    (str (two h24) (subs c 2 8))))
+    (str (two h24) (.slice c 2 8))))
 
 (defn- count-tag [t tag] (count (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
 
@@ -1695,7 +1714,7 @@
    e<i>_f<j>_<base>, `load <id> <len>\\n<name>` per form in the list's order, then `emit` and `dump` -> [the stream, the
    write's <id>=<source>:<file> map, the number of sources, the dump's id]"
   [tree srcs ses]
-  (let [out (mp/buf) req (fn [op id p] (mp/buf-add! out (str op " " id " " (count p) "\n" p)))
+  (let [out (mp/buf) req (fn [op id p] (mp/buf-add! out (str op " " id " " (.-length p) "\n" p)))
         ;; THE READ'S DIALECT (vs.main.compose/read-dialect): a source under a host root — cohost's vendored roots,
         ;; portable sources written for many hosts — reads its :vs branches and :default, never :clj. The reader's
         ;; dialect is the session's (rc-dialect, set by `#vs/dialect`, kept across requests), so a source whose dialect
@@ -1706,14 +1725,14 @@
         ;; symbol: frame-bindings`, REFUSED
         [i id m _] (reduce (fn [[i id m d0] src]
                            (let [i (inc i) t (file/read-file (str tree "/" src)) [ss es] (mp/split-forms t)
-                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))
+                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (.-length s)) "0")) s)))
                                  d (mint-dialect src)
                                  id (mint-dialect-req! ses pre src d d0 id req)]
                              (loop [j 0 id id m m]
                                (if (< j (mp/buf-n ss))
                                  (let [js (str j) nm (str pre "_f" (apply str (repeat (- 4 (count js)) "0")) js "_" (basename src))
                                        id (inc id)]
-                                   (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss j) (mp/buf-get es j)))
+                                   (file/write-file (str ses "/" nm) (.slice t (mp/buf-get ss j) (mp/buf-get es j)))
                                    (req "load" id nm)
                                    (recur (inc j) id (conj m (str id "=" src ":" nm))))
                                  [i id m d]))))
@@ -1734,11 +1753,11 @@
         r16 (let [g (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :capture})
                   o (or (:out g) "")]
               (when (seq (:err g)) (binding [*out* *err*] (print (:err g)) (flush)))   ;; git's complaint, where bash lets it through
-              (subs o 0 (min 16 (count o))))
+              (.slice o 0 (min 16 (.-length o))))
         home (or (System/getenv "HOME") "")
         ;; THE IMAGE, as the native front's session-image picks it (vs.main.build/session-image): VS_CLI_SESSION_IMAGE,
         ;; else the dev image landed beside the pair when its key names this pair and records tree, else this box's
-        key16 (str (subs minter0 0 16) "-" r16)
+        key16 (str (.slice minter0 0 16) "-" r16)
         landed (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")
         landed? (and (exists? landed) (exists? (str tree "/src/vs/kernel/wasm/valuescript-dev.key"))
                      (= (first (text-lines (file/read-file (str tree "/src/vs/kernel/wasm/valuescript-dev.key")))) key16))
@@ -1749,18 +1768,18 @@
         _ (when (not (exists? img))
             (eprint "eve-mint: no macro image at " img " (run any `vs run` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)")
             (System/exit 2))
-        id16 (if (= img landed) (subs minter0 0 16) (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b)))))
-        minter (if (= id16 (subs minter0 0 16))
+        id16 (if (= img landed) (.slice minter0 0 16) (let [d (.slice img 0 (last-byte-of img "/")) b (basename d)] (.slice b 0 (min 16 (.-length b)))))
+        minter (if (= id16 (.slice minter0 0 16))
                  minter0
                  (let [e (or (System/getenv "EVE_MINT_MINTER") "")]
-                   (when (not (and (>= (count e) 16) (= (subs e 0 16) id16) (= (count e) 64)))
+                   (when (not (and (>= (.-length e) 16) (= (.slice e 0 16) id16) (= (.-length e) 64)))
                      (eprint "eve-mint: the image " img " is pair " id16 "'s, not the shipped pair's: set EVE_MINT_MINTER to its full sha256")
                      (System/exit 2))
                    e))
         ;; THE EMBEDDER: VS_EMBED, else the native one beside the native launcher (vs.main.build/embedder) — the
         ;; same argv as vs-embed's; only the C embedder (wasmtime) takes a --cwasm
         embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tree "/src/engine/aot/out/vs-embed-native")))
-        cw (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm")
+        cw (str home "/.cache/vs-hosts/vs-embed/" (.slice (sha-file img) 0 16) ".cwasm")
         cwa (if (and (= embed (str tree "/src/term/hosts/c/vs-embed")) (exists? cw)) ["--cwasm" cw] [])
         ses (str w "/r0")
         _ (mkdirs! ses)
@@ -1846,25 +1865,25 @@
 (defn ns-form-text
   "eve-mint-par ns_form: the text of the first `(ns ` form, brackets matched outside strings and comments ('' when none)"
   [t]
-  (let [i (mp/index-of t "(ns " 0) n (count t)]
+  (let [i (mp/index-of t "(ns " 0) n (.-length t)]
     (if (< i 0)
       ""
       (loop [j i d 0 instr false]
         (if (>= j n)
-          (subs t i)
+          (.slice t i)
           (let [c (.charCodeAt t j)]
             (cond
               instr (cond (= c 92) (recur (+ j 2) d true) (= c 34) (recur (inc j) d false) :else (recur (inc j) d true))
               (= c 34) (recur (inc j) d true)
-              (= c 59) (let [k (mp/index-of t "\n" j)] (if (< k 0) (subs t i) (recur k d false)))
+              (= c 59) (let [k (mp/index-of t "\n" j)] (if (< k 0) (.slice t i) (recur k d false)))
               (or (= c 40) (= c 91) (= c 123)) (recur (inc j) (inc d) false)
-              (or (= c 41) (= c 93) (= c 125)) (if (= (dec d) 0) (subs t i (inc j)) (recur (inc j) (dec d) false))
+              (or (= c 41) (= c 93) (= c 125)) (if (= (dec d) 0) (.slice t i (inc j)) (recur (inc j) (dec d) false))
               :else (recur (inc j) d false))))))))
 
 (defn- ns-name-of
   "re.search(r'\\(ns\\s+([^\\s()\\[\\]{}]+)', t): the first namespace name after `(ns` and whitespace, or nil"
   [t]
-  (let [n (count t)
+  (let [n (.-length t)
         stop? (fn [c] (or (mp/space? c) (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)))]
     (loop [from 0]
       (let [i (mp/index-of t "(ns" from)]
@@ -1872,12 +1891,12 @@
           nil
           (let [a (loop [k (+ i 3)] (if (and (< k n) (mp/space? (.charCodeAt t k))) (recur (inc k)) k))
                 e (loop [k a] (if (and (< k n) (not (stop? (.charCodeAt t k)))) (recur (inc k)) k))]
-            (if (and (> a (+ i 3)) (> e a)) (subs t a e) (recur (inc i)))))))))
+            (if (and (> a (+ i 3)) (> e a)) (.slice t a e) (recur (inc i)))))))))
 
 (defn- names-ns?
   "an occurrence of name x in t not preceded by a B byte or `.`, and followed by `/` (slash?) or by no B byte"
   [t x slash?]
-  (let [n (count t) m (count x)]
+  (let [n (.-length t) m (.-length x)]
     (loop [from 0]
       (let [i (mp/index-of t x from)]
         (cond (< i 0) false
@@ -1891,21 +1910,21 @@
 (defn- reqs-files
   "a serial eve-mint work dir's reqs: request id -> its list file's index (from the e<i>_f<j>_ name)"
   [wdir]
-  (let [d (file/read-file (str wdir "/reqs")) n (count d)]
+  (let [d (file/read-file (str wdir "/reqs")) n (.-length d)]
     (loop [p 0 fof {}]
       (if (>= p n)
         fof
-        (let [nl (mp/index-of d "\n" p) hdr (split-words (subs d p nl)) id (parse-long (nth hdr 1)) k (parse-long (nth hdr 2))
-              body (subs d (inc nl) (+ nl 1 k))
-              fi (when (and (mp/starts-with? body "e") (> (count body) 2))
-                   (let [z (loop [q 1] (if (and (< q (count body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
-                     (when (and (> z 1) (mp/starts-with? (subs body z) "_f")
-                                (let [y (loop [q (+ z 2)] (if (and (< q (count body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
-                                  (and (> y (+ z 2)) (< y (count body)) (= (.charCodeAt body y) 95))))
-                       (dec (parse-long (subs body 1 z))))))]
+        (let [nl (mp/index-of d "\n" p) hdr (split-words (.slice d p nl)) id (parse-long (nth hdr 1)) k (parse-long (nth hdr 2))
+              body (.slice d (inc nl) (+ nl 1 k))
+              fi (when (and (mp/starts-with? body "e") (> (.-length body) 2))
+                   (let [z (loop [q 1] (if (and (< q (.-length body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
+                     (when (and (> z 1) (mp/starts-with? (.slice body z) "_f")
+                                (let [y (loop [q (+ z 2)] (if (and (< q (.-length body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
+                                  (and (> y (+ z 2)) (< y (.-length body)) (= (.charCodeAt body y) 95))))
+                       (dec (parse-long (.slice body 1 z))))))]
           (recur (+ nl 1 k) (if fi (assoc fof id fi) fof)))))))
 
-(defn- row-fields "line.split(' ')" [l] (let [n (count l)] (loop [p 0 out []] (let [e (let [i (mp/index-of l " " p)] (if (< i 0) n i))] (if (>= e n) (conj out (subs l p)) (recur (inc e) (conj out (subs l p e))))))))
+(defn- row-fields "line.split(' ')" [l] (let [n (.-length l)] (loop [p 0 out []] (let [e (let [i (mp/index-of l " " p)] (if (< i 0) n i))] (if (>= e n) (conj out (.slice l p)) (recur (inc e) (conj out (.slice l p e))))))))
 
 (defn template-edges
   "eve-mint-par template_edges: file i -> the earlier files whose definitions a form of i inlined (J rows, by the V row
@@ -1915,7 +1934,7 @@
         [ends vdef js] (reduce (fn [[ends vdef js] l]
                                  (let [f (row-fields l)]
                                    (cond (and (= (first f) "D") (> (count f) 6)) [(conj ends [(parse-long (nth f 6)) (parse-long (nth f 1))]) vdef js]
-                                         (and (= (first f) "V") (> (count f) 7) (mp/starts-with? (nth f 7) "#'")) [ends (assoc vdef (subs (nth f 7) 2) (parse-long (nth f 1))) js]
+                                         (and (= (first f) "V") (> (count f) 7) (mp/starts-with? (nth f 7) "#'")) [ends (assoc vdef (.slice (nth f 7) 2) (parse-long (nth f 1))) js]
                                          (and (= (first f) "J") (> (count f) 7)) [ends vdef (conj js [(parse-long (nth f 1)) (nth f 7)])]
                                          :else [ends vdef js])))
                                [[] {} []] (text-lines (file/read-file (str wdir "/rows"))))
@@ -1976,11 +1995,11 @@
   "eve-mint-par stage: a group's request stream into <gd>/reqs and its form files into <gd>/r0 -> [mapping dump-id]"
   [root lst gd own-load slices g prefix]
   (let [ses (str gd "/r0") out (mp/buf) mapping (atom [])
-        add (fn [op id body] (mp/buf-add! out (str op " " id " " (count body) "\n" body)))]
+        add (fn [op id body] (mp/buf-add! out (str op " " id " " (.-length body) "\n" body)))]
     (delete-tree! gd) (mkdirs! ses)
     (let [rid (if prefix
                 (let [t (file/read-file prefix) [ss es] (mp/split-forms t)
-                      r (loop [j 0 rid 0] (if (< j (mp/buf-n ss)) (do (add "eval" (inc rid) (subs t (mp/buf-get ss j) (mp/buf-get es j))) (recur (inc j) (inc rid))) rid))]
+                      r (loop [j 0 rid 0] (if (< j (mp/buf-n ss)) (do (add "eval" (inc rid) (.slice t (mp/buf-get ss j) (mp/buf-get es j))) (recur (inc j) (inc rid))) rid))]
                   (add "emit" (inc r) "") (inc r))
                 0)
           [rid _] (reduce (fn [[rid d0] j]
@@ -1991,7 +2010,7 @@
                           (loop [fi 0 rid rid]
                             (if (< fi (mp/buf-n ss))
                               (let [fs (str fi) nm (str pre "_f" (apply str (repeat (- 4 (count fs)) "0")) fs "_" (basename src)) rid (inc rid)]
-                                (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss fi) (mp/buf-get es fi)))
+                                (file/write-file (str ses "/" nm) (.slice t (mp/buf-get ss fi) (mp/buf-get es fi)))
                                 (add "load" rid nm) (swap! mapping conj (str rid "=" src ":" nm))
                                 (recur (inc fi) rid))
                               [rid d]))))
@@ -2035,10 +2054,10 @@
     (doseq [g (range (count groups))]
       (let [[own load] (nth groups g)]
         (println (str "EVE-PAR plan g" g ": owns " (count own) " files · loads " (count load) " · cost "
-                      (mp/py-fixed (/ (cost load) tot) 3) " of the serial · owns " (py-names-list (map (fn [j] (basename (nth L j))) (take 6 own)))
+                      (mp/py-fixed (/ (double (cost load)) tot) 3) " of the serial · owns " (py-names-list (map (fn [j] (basename (nth L j))) (take 6 own)))
                       (if (> (count own) 6) "…" "")))))
-    (println (str "EVE-PAR plan: " (count groups) " groups · critical group " (mp/py-fixed (/ (reduce max 0 (map (fn [[_ l]] (cost l)) groups)) tot) 3)
-                  " of the serial · total work " (mp/py-fixed (/ (reduce + 0 (map (fn [[_ l]] (cost l)) groups)) tot) 2) "x"))
+    (println (str "EVE-PAR plan: " (count groups) " groups · critical group " (mp/py-fixed (/ (double (reduce max 0 (map (fn [[_ l]] (cost l)) groups))) tot) 3)
+                  " of the serial · total work " (mp/py-fixed (/ (double (reduce + 0 (map (fn [[_ l]] (cost l)) groups))) tot) 2) "x"))
     (when (:plan-only o) (System/exit 0))
     (let [img (System/getenv "VS_CLI_SESSION_IMAGE")
           _ (when (and (not (:write-only o)) (or (nil? img) (= img "") (not (exists? img)) (dir? img)))
@@ -2086,7 +2105,7 @@
                                             dumped (and (exists? (str ses "/p.rec")) (some (fn [r] (mp/starts-with? r (str "D " dump " "))) rows) (> (mp/file-size (str ses "/p.rec")) 0))]
                                         (println (str "EVE-PAR g" g ": session rc " rc " · " (mp/py-fixed wall 0) " s · " (count m) " requests · E " (count e)
                                                       " · dump " (if dumped "ok" "MISSING")))
-                                        (doseq [r (take 10 e)] (println (str "EVE-PAR g" g ": " (subs r 0 (min 200 (count r))))))
+                                        (doseq [r (take 10 e)] (println (str "EVE-PAR g" g ": " (.slice r 0 (min 200 (.-length r))))))
                                         (swap! res assoc g {:g g :rc rc :wall wall :e (count e) :dumped (boolean dumped) :gd gd :ses ses :mp m}))))))
           t-ses (secs t-all)
           res (mapv (fn [g] (get @res g)) (range (count groups)))]
@@ -2109,10 +2128,10 @@
             home-key (fn [src rec]
                        (when (not (contains? @formix src))
                          (let [t (file/read-file (str root "/" src)) [ss es] (mp/split-forms t)]
-                           (swap! formix assoc src (reduce (fn [m j] (let [h (sha/hex (subs t (mp/buf-get ss j) (mp/buf-get es j)))] (assoc m h j)))
+                           (swap! formix assoc src (reduce (fn [m j] (let [h (sha/hex (.slice t (mp/buf-get ss j) (mp/buf-get es j)))] (assoc m h j)))
                                                            {} (range (mp/buf-n ss))))))
-                       (let [sp (or (:span rec) "") c (mp/index-of sp ":" 0) sp (if (< c 0) sp (subs sp (inc c)))
-                             s2 (mp/index-of sp " " 0) sp (if (< s2 0) sp (subs sp 0 s2))]
+                       (let [sp (or (:span rec) "") c (mp/index-of sp ":" 0) sp (if (< c 0) sp (.slice sp (inc c)))
+                             s2 (mp/index-of sp " " 0) sp (if (< s2 0) sp (.slice sp 0 s2))]
                          [(get lidx src) (get (get @formix src) sp 1073741824)]))
             key< (fn [[a b] [c d]] (or (< a c) (and (= a c) (< b d))))
             acc (reduce
@@ -2151,7 +2170,7 @@
         (doseq [[rel d] taken]
           (let [dst (str out "/" rel)]
             (when (dir? dst) (delete-tree! dst))
-            (mkdirs! (subs dst 0 (.lastIndexOf dst "/")))
+            (mkdirs! (.slice dst 0 (last-byte-of dst "/")))
             (copy-tree! d dst)))
         ;; cross-check: a non-owned copy against its owner's (filecmp.dircmp: the entries' names, the files' bytes)
         (let [same-dir? (fn [a c] (let [la (set (mp/list-dir a)) lc (set (mp/list-dir c))]
@@ -2194,8 +2213,8 @@
 (defn- tree-files
   "every file under d as [relative path, full path] (os.walk), the names `skip` left out"
   [d skip]
-  (let [pre (str d "/") np (count pre)]
-    (vec (keep (fn [p] (when (and (> (count p) np) (not (dir? p)) (not (contains? skip (basename p)))) [(subs p np) p])) (rest (file-seq d))))))
+  (let [pre (str d "/") np (.-length pre)]
+    (vec (keep (fn [p] (when (and (> (.-length p) np) (not (dir? p)) (not (contains? skip (basename p)))) [(.slice p np) p])) (rest (file-seq d))))))
 
 (defn- dir-bytes "pmint.py dir_bytes: relative path -> sha256 of every file under d (but `skip`)" [d skip]
   (into {} (map (fn [[rel p]] [rel (sha-file p)]) (tree-files d skip))))
@@ -2207,7 +2226,7 @@
     (if (empty? ls)
       out
       (let [l (first ls)]
-        (cond (mp/starts-with? l "== ") (recur (rest ls) (subs l 3) out)
+        (cond (mp/starts-with? l "== ") (recur (rest ls) (.slice l 3) out)
               (mp/starts-with? l "vs-pos") (recur (rest ls) role out)
               :else (let [f (row-fields l)]
                       (recur (rest ls) role (conj out [role (subvec f 1 (min 6 (count f))) (if (> (count f) 6) (nth f 6) "")]))))))))
@@ -2225,7 +2244,7 @@
 (defn- defs-of
   "pmint.py MINT.all_defs as names: [name dir] of every definition directory with a record (`_` names bare)"
   [root]
-  (mapv (fn [[rel d _]] (let [i (mp/index-of rel "/" 0) ns (records/unesc (subs rel 0 i)) n (records/unesc (subs rel (inc i)))]
+  (mapv (fn [[rel d _]] (let [i (mp/index-of rel "/" 0) ns (records/unesc (.slice rel 0 i)) n (records/unesc (.slice rel (inc i)))]
                           [(if (= ns "_") n (str ns "/" n)) d]))
         (records/all-defs root)))
 
@@ -2239,7 +2258,7 @@
         results (atom [])]
     (run-sessions! jobs (mapv (fn [[tag src no nc sdir stem owned cset base]] {:builder cwasm :dir sdir :stem stem :pre true :tag tag :file src :owned owned :cset cset :base base}) tasks)
                    (fn [spec rc wall]
-                     (let [sdir (:dir spec) d (subs sdir 0 (- (count sdir) 4)) errs (count-rows sdir "E") scratch (str d "/root")
+                     (let [sdir (:dir spec) d (.slice sdir 0 (- (.-length sdir) 4)) errs (count-rows sdir "E") scratch (str d "/root")
                            t0 (now-s)
                            ww (if (and (= rc 0) (= errs 0))
                                 (do (with-out-str (records/write vsdir sdir (str sdir "/ses.out") scratch [(str "1=" (:file spec) ":" (:base spec)) (str "--minter=" minter)] nil))
@@ -2287,7 +2306,7 @@
         (let [r (get owner n) src (str (:scratch r) "/" (records/def-rel n)) dst (str out "/" (records/def-rel n))
               rp (str dst "/record") old (when (exists? rp) (file/read-file rp))]
           (when (dir? dst) (delete-tree! dst))
-          (mkdirs! (subs dst 0 (.lastIndexOf dst "/")))
+          (mkdirs! (.slice dst 0 (last-byte-of dst "/")))
           (wasi/path-rename src dst)
           (when (some? old) (records/carry-provenance! dst old))))
       (let [marked (records/mark-divergence! out snap names minter)]
@@ -2331,11 +2350,11 @@
     (reduce (fn [[hard m posoff] l]
               (cond (mp/starts-with? l "POS-OFFSET-DIFF ") [hard m (inc posoff)]
                     (mp/starts-with? l "DIFF ")
-                    (let [r (subs l 5) i (mp/index-of r " (" 0) p (if (< i 0) r (subs r 0 i))
+                    (let [r (.slice l 5) i (mp/index-of r " (" 0) p (if (< i 0) r (.slice r 0 i))
                           caused (or (= p mx) (mp/starts-with? p (str mx "/"))
                                      (and (contains-text? p "/built/")
                                           (let [st (basename p) k (mp/index-of st "@" 0)]
-                                            (and (>= k 0) (= (records/unesc (subs st 0 k)) "vs.analyzer/mx-fn-value")))))]
+                                            (and (>= k 0) (= (records/unesc (.slice st 0 k)) "vs.analyzer/mx-fn-value")))))]
                       (if caused [hard (inc m) posoff] [(conj hard p) m posoff]))
                     :else [hard m posoff]))
             [[] 0 0] (text-lines text))))

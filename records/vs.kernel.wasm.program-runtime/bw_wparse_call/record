@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_wparse_call
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:43f23be5b92ba6b1a19bddba0cfeaa8cd9165ca7af036b236528dbebb0f5ced3 185
-module kbody k1.body sha256:297d2ccc4e98c6a1c43a77d0b343fb3e6d249cfd647c86cc4013feb8e36870a1 42 mode=k1
+module kbody k1.body sha256:59349679aba5804410aa43dc69de5d9b02e869ce2fd39040f21db24ac87f8639 42 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

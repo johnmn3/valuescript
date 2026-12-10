@@ -1,0 +1,28 @@
+vs-record 1
+name java.lang.Class/box-types
+source src/java/lang/Class.vs
+span sha256:0eeb481785c62eebb6e709ba0631a89f2809ebd659a459a1d0d5d63069130146 262
+module value value.wasm sha256:5475df5bffe791c5d9f2bd97b2d45f714518aaa56415e68c0cb2aaf5fd038452 843 kind=2
+leaf value 0 "java.lang.Class/box-types"
+leaf value 1 "java.lang.Boolean"
+leaf value 2 "java.lang.Byte"
+leaf value 3 "java.lang.Character"
+leaf value 4 "java.lang.Short"
+leaf value 5 "java.lang.Integer"
+leaf value 6 "java.lang.Long"
+leaf value 7 "java.lang.Float"
+leaf value 8 "java.lang.Double"
+leaf value 9 "java.lang.Void"
+leaf value 10 "boolean"
+leaf value 11 "byte"
+leaf value 12 "char"
+leaf value 13 "short"
+leaf value 14 "int"
+leaf value 15 "long"
+leaf value 16 "float"
+leaf value 17 "double"
+leaf value 18 "void"
+leaf value 19 "zipmap"
+leaf value 20 "vs.core/rt-def-set!"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

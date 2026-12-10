@@ -5,7 +5,7 @@
    Severity: :error :warning :info :hint.
    LintSource: (fn [state] diagnostics-vector).
 
-   Phase 13 of the Veil code editor." {:vs/lang true}
+   Phase 13 of the Veil code editor."
   (:require [veil.rangeset :as rs]))
 
 (defn make-diagnostic [from to severity message]

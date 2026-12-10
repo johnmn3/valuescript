@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/bytes
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a604a6f03472d6a1e164b1f270e570a95ceba98ab33910b75ca9a91b3fc3250e 327
+order 1000000
+module fn fn.wasm sha256:e84b289e7244fbf36ba7229d9ef3f56ef60636d5b5cd583fd9ff29877bf08a04 504 kind=1 arity=65
+leaf fn 0 "cohost.shim/Numbers-bytes"
+leaf fn 1 "lookup-value"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

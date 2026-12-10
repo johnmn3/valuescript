@@ -41,7 +41,8 @@
 ;; forms are active whenever the flag is on and a kernel ctx with a knc
 ;; is wired via setSlabFormsCtx (jit ctx setup); see slabFormsActive.
 ;;
-(ns vs.form-runtime {:vs/lang true})
+(ns vs.form-runtime
+  (:refer-clojure :exclude [aget aset]))
 
 ;; ── state (host objects; main-thread only) ────────────────────────────
 (def frState (let [o (js/Object.)]

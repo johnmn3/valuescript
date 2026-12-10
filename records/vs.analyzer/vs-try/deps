@@ -1,4 +1,5 @@
 vs.analyzer/ns-op-throw
+vs.analyzer/top-try-load-form
 vs.analyzer/try-refusal
 vs.analyzer/vs-analyze
 vs.analyzer/vs-try-core

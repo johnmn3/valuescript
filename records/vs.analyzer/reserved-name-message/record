@@ -1,26 +1,27 @@
 vs-record 1
 name vs.analyzer/reserved-name-message
 source src/vs/analyzer.vs
-span sha256:fe2cf91a8e24e95e142b132619b9c5b8f978f9db6ec3936e3b76f7cd88006e67 1701
-module fn fn.wasm sha256:54d20faceab6be8af429ac00b1f6364c75aedc884f666a70ddb68c1748ef8297 3497 kind=1
+span sha256:85c3abfa7b4bdfe159de3af5a15471d0e650b6badf3257fc8851fb0ca801db83 1765
+module fn fn.wasm sha256:071559e647350928d7f574f0b383a9d3e35a43d06ddd86d8aeb688996cb8b409 3724 kind=1
 leaf fn 0 "vs."
 leaf fn 1 "vs.analyzer/reserved-runtime-name"
-leaf fn 2 "reserved name: "
-leaf fn 3 " is a runtime internal (it implements "
-leaf fn 4 "); choose another name"
-leaf fn 5 "str"
-leaf fn 6 "syntax-quote"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/head-never-shadowed?"
-leaf fn 9 "java."
-leaf fn 10 " is a special form; choose another name"
-leaf fn 11 "vs--"
-leaf fn 12 "__vs"
-leaf fn 13 " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name"
-leaf fn 14 "vs.jit-wasm/w5-intrinsic-callee?"
-leaf fn 15 "vs.analyzer/core-var?"
-leaf fn 16 "js-obj"
-leaf fn 17 " is a runtime internal (it implements an emitter intrinsic); choose another name"
+leaf fn 2 "vs.analyzer/link-word-free-in-ns?"
+leaf fn 3 "reserved name: "
+leaf fn 4 " is a runtime internal (it implements "
+leaf fn 5 "); choose another name"
+leaf fn 6 "str"
+leaf fn 7 "syntax-quote"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/head-never-shadowed?"
+leaf fn 10 "java."
+leaf fn 11 " is a special form; choose another name"
+leaf fn 12 "vs--"
+leaf fn 13 "__vs"
+leaf fn 14 " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name"
+leaf fn 15 "vs.jit-wasm/w5-intrinsic-callee?"
+leaf fn 16 "vs.analyzer/core-var?"
+leaf fn 17 "js-obj"
+leaf fn 18 " is a runtime internal (it implements an emitter intrinsic); choose another name"
 inline vs.analyzer/special-form-name?
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

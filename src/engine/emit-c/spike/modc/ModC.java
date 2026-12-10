@@ -216,6 +216,7 @@ public final class ModC {
     // it gets a part file of its own. The policy is in the C, so every recipe stays one set of flags and the emitter's
     // hash (the cache key) carries it; clang never sees it.
     static final int BIG_LINES = 40000;
+    static final long PART_CAP = 16L << 20; // chars of bodies in one split part (write)
     static final String BIG_OPT = "\"O1\", \"no-tree-dominator-opts\", \"no-tree-pta\"";
 
     static boolean big(String body) {
@@ -250,29 +251,34 @@ public final class ModC {
         String main = "#include \"" + base + ".h\"\n" + defs + out;
         Files.write(outC, main.getBytes(StandardCharsets.UTF_8));
         total += main.length();
-        StringBuilder[] parts = new StringBuilder[split];
-        long[] sizes = new long[split];
-        for (int k = 0; k < split; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
         List<String> order = new ArrayList<>();
         int nbig = 0;
+        long body = 0;
         for (String b : bodies) {
-            if (!big(b)) { order.add(b); continue; }
+            if (!big(b)) { order.add(b); body += b.length(); continue; }
             String bc = "#include \"" + base + ".h\"\n" + wrapBig(b);
             Files.write(dir.resolve(base + ".big" + (nbig++) + ".c"), bc.getBytes(StandardCharsets.UTF_8));
             files++;
             total += bc.length();
         }
+        // K parts at least, more when a part would pass PART_CAP: the dev image's 348 MB of C split 8 made 38 MB parts,
+        // and clang.wasm (the default compiler, a 4 GB wasm memory) ran out of memory on one ("LLVM ERROR: out of
+        // memory", 2026-12-08). A module under K * PART_CAP splits exactly as before.
+        int n = (int) Math.max(split, (body + PART_CAP - 1) / PART_CAP);
+        StringBuilder[] parts = new StringBuilder[n];
+        long[] sizes = new long[n];
+        for (int k = 0; k < n; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
         order.sort((x, y) -> Integer.compare(y.length(), x.length())); // largest first, to the lightest part
         for (String b : order) {
             int k = 0;
-            for (int j = 1; j < split; j++) if (sizes[j] < sizes[k]) k = j;
+            for (int j = 1; j < n; j++) if (sizes[j] < sizes[k]) k = j;
             parts[k].append(b);
             sizes[k] += b.length();
         }
         // a part with no bodies is not written (each part is a cc process: a 2-function module split 8 wrote 7 empty
         // ones, ~22 ms each); the written parts are numbered p0..p<n-1> without gaps
         int w = 0;
-        for (int k = 0; k < split; k++) {
+        for (int k = 0; k < n; k++) {
             if (sizes[k] == 0) continue;
             Files.write(dir.resolve(base + ".p" + (w++) + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
             files++;

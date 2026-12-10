@@ -397,8 +397,13 @@
               (when (or (:interop st) (seq meth)) [["F" (str (:vsroot ctx) "/src/vs/interop.vs")]])
               (mapcat (fn [[k x]]
                         (if (= k "C")
-                          (let [p (str root "/" (str/replace x "." "/") ".vs")]
-                            (if (c/file? ctx p) [["L" x] ["F" p]] [["L" x]]))
+                          ;; the class's file under the Java root, else under a VS_JAVA_ROOTS directory (colon-separated:
+                          ;; a TeaVM sister seat's generated namespaces, GenSeat's <seat>.vs-src), so
+                          ;; a library that only imports a class the seat serves loads it as it loads a java.* class
+                          (let [rel (str "/" (str/replace x "." "/") ".vs")
+                                p (some (fn [r] (let [p (str r rel)] (when (c/file? ctx p) p)))
+                                        (cons root (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))]
+                            (if p [["L" x] ["F" p]] [["L" x]]))
                           (let [p (str root "/" (c/ns-rel x) ".vs")]
                             (when (c/file? ctx p) [["F" p]]))))
                       (:order st))
@@ -407,7 +412,8 @@
 ;; ── java_regs, java_classes ──────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- regs-of
-  "java_regs over one file: the wanted names `want` the source `src` REGISTERS, in the order the awk finds them."
+  "java_regs over one file: the names the source `src` REGISTERS that `want` (a predicate) accepts, in the order the awk
+   finds them."
   [want src]
   (let [n (.-length src)
         reg (fn [st m] (if (contains? (:got st) m) st (-> st (update :got conj m) (update :out conj m))))
@@ -416,7 +422,7 @@
                      st (cond (and (:pv st) (= d (inc (:pd st)))) (-> st (assoc :pv false) (cond-> (:pk st) (reg (:pend st))) (assoc :pend ""))
                               (and (not= "" (:pend st)) (= d (:pd st))) (assoc st :pend "")
                               :else st)
-                     st (if (contains? want s)
+                     st (if (want s)
                           (assoc st :pend s :pd d :pk (and (= "{" (get (:kind st) d)) (even? (get (:cnt st) d 0))))
                           st)]
                  (update-in st [:cnt d] (fnil inc 0))))
@@ -486,8 +492,21 @@
   "java_regs: which of the method names `names` each file REGISTERS — a string \"m\" that is a map key whose value is
    not a literal, or that a (fn …) / #(…) follows — as [name file] pairs, file by file."
   [ctx names files]
+  ;; regs-of only ever asks whether a string the source holds is wanted, so its answer is that of the wanted names the
+  ;; file quotes ("m" in its text): the scan is kept per file and per that set. MEASURED before (2026-12-05,
+  ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library and each run
+  ;; scanned the candidate class files again here (gdb, two samples: java-libs -> java-regs -> regs-of)
+  ;; K6: the scan is kept per FILE, every name it registers, and the wanted set filters it: each library asks a different
+  ;; set, so a key of (file, wanted names) missed once per library (run 11: 52 s, 24 s and 7 s of compose in this scan)
   (let [want (set names)]
-    (vec (mapcat (fn [f] (map (fn [m] [m f]) (regs-of want (text ctx f)))) files))))
+    (vec (mapcat (fn [f]
+                   (let [t (text ctx f)]
+                     (if (not (some (fn [m] (not (neg? (.indexOf t (str "\"" m "\""))))) want))
+                       []
+                       (map (fn [m] [m f])
+                            (filter (fn [m] (contains? want m))
+                                    (c/memo ctx [:regs-of f] (fn [] (regs-of (fn [_] true) t))))))))
+                 files))))
 
 (def ^:private make-re
   #"(new-object|construct\*?|throwable|throw!|:vs-type)[ \t\r\f\v]+\"([A-Za-z_][A-Za-z0-9_.$]*)\"")
@@ -539,9 +558,18 @@
    `throw!` / `:vs-type` \"C\" literal, file by file and line by line; then the class of every `(register-class! \"C\"
    …)` that carries a :ctor."
   [ctx files]
-  (let [srcs (map (fn [f] (text ctx f)) files)]
-    (vec (concat (for [s srcs l (rd/source-lines s) m (re-seq make-re l)] (nth m 2))
-                 (mapcat registered-ctor-classes srcs)))))
+  ;; each file's two scans once per context (both callers pour the answer into a set). MEASURED before (2026-12-05,
+  ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library, and each run
+  ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
+  ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
+  (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
+                             (fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))))
+        ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
+                              (fn [] (let [s (text ctx f)]
+                                       ;; the scan answers only `(register-class! "C" …)` forms: a source without the
+                                       ;; name has none
+                                       (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))]
+    (vec (concat (mapcat lits files) (mapcat ctors files)))))
 
 ;; ── java_libs ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -566,6 +594,20 @@
   "The namespace a file's first `(ns NAME` line names (sed's `s/^[ \\t]*(ns[ \\t]\\{1,\\}\\([^ \\t()]*\\).*/\\1/p`), or nil."
   [src]
   (some (fn [l] (when-let [m (re-find #"^[ \t]*\(ns[ \t]+([^ \t()]*)" l)] (nth m 1))) (rd/source-lines src)))
+
+(defn- shim-trees
+  "The trees under the Java root `root` that rule (4) reads for registering files: a directory, but vs/, holding a
+   file that registers a class (`register-class!`) — the host-API shims (java/, js/, clojure/, goog/). The apps and
+   libraries the root also holds (edit/, repl/, term/, hosts/, veil/, …) register methods of their own and are no
+   shim: MEASURED before (2026-12-05 11:42 PM ET, usermanager on the default core): src/edit's veil.app.server — a
+   string-keyed route map whose keys match called methods (`end`), no register-class! — was composed into the
+   program and failed the session on its js/JSON.stringify. Kept in the context's memo."
+  [ctx root]
+  (c/memo ctx [:shim-trees root]
+          (fn []
+            (vec (filter (fn [d] (and (not= "vs" (fs/basename d))
+                                      (some (fn [f] (not (neg? (.indexOf (text ctx f) "register-class!")))) (vs-files-under ctx d))))
+                         (fs/glob-dirs (:pwd ctx) root ""))))))
 
 (defn java-libs
   "java_libs: the files THE JAVA PRELUDE compiles in front of the file, each after the libraries it requires, each once
@@ -603,10 +645,20 @@
         meths (vec (keep (fn [[k x]] (when (= k "M") x)) roots))
         live-files (fn [ms]
                      (when (seq ms)
-                       (let [trees (fs/glob-dirs (:pwd ctx) root "")
-                             trees (remove (fn [d] (= "vs" (fs/basename d))) trees)
-                             pat (re-pattern (str "\"(" (str/join "|" (map (fn [m] (str/replace m "$" "\\$")) ms)) ")\""))
-                             cands (sort (filter (fn [f] (and (not (seen? f)) (re-find pat (text ctx f))))
+                       (let [;; a Clojure-dialect file reads no JavaScript host's API: the js/ and goog/ shims are THE CLJS
+                             ;; PRELUDE's (cljs-libs), which a .clj program never takes. MEASURED before (K6, usermanager,
+                             ;; 2026-12-09): vs.cljs, vs.cljs.json, js.JSON and js.console (175 forms) compiled in front of
+                             ;; the Clojure program, which names no js/ symbol — this rule's registering files of called
+                             ;; method names
+                             trees (if (= "clj" (c/file-dialect ctx file))
+                                     (filterv (fn [d] (not (contains? #{"js" "goog"} (fs/basename d)))) (shim-trees ctx root))
+                                     (shim-trees ctx root))
+                             ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
+                             ;; substring test per name (the names are Java identifiers), which needs no regex walk of
+                             ;; every class file at every library's java-libs
+                             quoted (mapv (fn [m] (str "\"" m "\"")) ms)
+                             cands (sort (filter (fn [f] (and (not (seen? f))
+                                                              (let [t (text ctx f)] (some (fn [q] (not (neg? (.indexOf t q)))) quoted))))
                                                  (mapcat (fn [d] (vs-files-under ctx d)) trees)))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)

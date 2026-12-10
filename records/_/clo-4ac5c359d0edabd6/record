@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4ac5c359d0edabd6
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
+module clo-4ac5c359d0edabd6 clo-4ac5c359d0edabd6.wasm sha256:2390e2ce19f7a63400db3c49d3f2d70fe9b00b283c0226623be07bace02ff342 438 kind=1 cid=clo-4ac5c359d0edabd6 capc=0 argc=1 arity=65
+leaf clo-4ac5c359d0edabd6 0 "lazy-seq*"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

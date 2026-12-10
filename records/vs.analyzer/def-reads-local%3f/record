@@ -1,12 +1,12 @@
 vs-record 1
 name vs.analyzer/def-reads-local?
 source src/vs/analyzer.vs
-span sha256:a3a843f23d2ec7eb8a590ec88fb342537110ecfdceef95607c20a889dcfe259f 214
-module fn fn.wasm sha256:ce12adf1f2b603d760b75201a361ff7eae55c15af25da02b85447f75434f23e8 1124 kind=1
+span sha256:0c91e940fa47723eda1e8b69c9e59764367e363a47cc71d85588b02c36cbeedd 196
+module fn fn.wasm sha256:b0d823e81e76c3a4f3ff08545df02dc0ddc7965a68c2afda6f3a387571f2dac7 1488 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-symbol-meta"
-leaf fn 4 "vs.analyzer/form-reads-local?"
+leaf fn 3 "vs.analyzer/form-reads-local?"
+inline vs.analyzer/def-local-init-idx
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

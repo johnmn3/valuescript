@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/indexed?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7bc45447449aec84f92efd4df706493e0fd8abb19f5e20435a856b6a4c0d91ba 199
+module meta meta.wasm sha256:fa9d424ca3f82dd730f04182d2f7e003c1d5c40916f7f778a8e945ad51ce87e9 819 kind=0
+module fn fn.wasm sha256:3cf2d7c3b0bb1155085091a5f193952e68764aabc199937227deb7a96d506132 482 kind=1 arity=65
+leaf meta 0 "cohost.core/indexed?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01indexed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Return true if coll implements Indexed, indicating efficient lookup by index"
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.9"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Indexed"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$clojure_lang_Indexed
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

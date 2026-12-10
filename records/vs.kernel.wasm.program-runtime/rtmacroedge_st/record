@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtmacroedge_st
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f66d628298a2c6ef81481f340ea45df7146c5493951868cf8290b33838104c89 387
-module kbody k1.body sha256:12c8fdc0ff2286c23e8408b437996b8225d185a2d8ad484d8822fa6b6b87458f 80 mode=k1
+module kbody k1.body sha256:cc1a33b102d4b6fd9ea1429cf17f12a1040443484eb07539d9c5197e45f6be4d 80 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

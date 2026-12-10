@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5rand
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:db9bb13c449a9e868591040323e08899706225e348cf1249c32c846deaa32af3 1248
-module kbody k1.body sha256:ab16ee945f067941a71dbb2f69c934f984d257e978f0733cb02ba2ec3ceeb8ef 193 mode=k1
+module kbody k1.body sha256:dde260c94b0933904408fd72644f312a41f502c4b01ddab573ff01b7cb487952 193 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-rand/0"
 layout kernel
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

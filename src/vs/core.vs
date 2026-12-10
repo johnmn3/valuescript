@@ -333,7 +333,7 @@
 (declare rt-mesh-hold rt-take rt-tally-store! rt-typed-kind rt-unit-begin rt-unit-end rt-unit-end-hold rt-untyped rt-var-dynamic! rt-var-find)
 (declare rt-known-swap-fn?)   ;; D10-50: program_runtime.vs prog:vs.core/rt-known-swap-fn?
 (declare rt-var-flags rt-var-flags! rt-var-flags-swap! rt-var-get rt-var-meta rt-var-meta! rt-var-cas-meta! rt-var-name)
-(declare rt-var-named rt-var-of rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
+(declare rt-var-named rt-var-of rt-var-of-fnv rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
@@ -9142,12 +9142,14 @@
     (if (< j n)
       (if (rt-lazy? (prog-h-hof-nth o j)) true (recur (+ j 1)))
       false)))
-;; o's colls (items 1..n-1) as seq sources, made once: a delayed coll itself, any other a SEQ view of its items
+;; o's colls (items 1..n-1) as seq sources, made once: each as the 2-coll map reads its colls (prog--map--3: a
+;; Seqable deftype through its own seq, any other coll as it is) — MEASURED before (2026-12-05, the default core):
+;; (map vector [1 2] [3 4] [5 6]) threw "Don't know how to create ISeq from: object" where the 2-coll map and mapv
+;; answered; the sources were a SEQ view of each coll's items, which prog--seq does not read on that core
 (defn prog-h-hof-lzsrcs [o n]
   (loop [j 1 cs (rt-vec0)]
     (if (< j n)
-      (let [c (prog-h-hof-nth o j)]
-        (recur (+ j 1) (rt-vconj cs (if (rt-lazy? c) c (rt-seq-from (prog-h-hof-cat (rt-accnew) c) 3 0)))))
+      (recur (+ j 1) (rt-vconj cs (prog-h-jview (prog-h-hof-nth o j))))
       cs)))
 ;; f over the sources cs, one element per step: every source's first item, f applied through apply's rules (any
 ;; count), then the rests — nil once a source ends
@@ -13130,14 +13132,45 @@
 ;; defined with the repl family below) is the run-time roster of the carried publics: a name it does
 ;; not know is no public of nm, and answers nil as before (UP1 ns-reflection unit: c2364 c3711 c5730).
 (declare prog-h-doc-find)
+;; the var resolve answers, as the analyzer lowers #'ns/name (rt-var-of): it mints its fn value from its own name, so a
+;; var whose name is linked, not stored (a defn of a carried library, of the unit) derefs to the fn the name reads as;
+;; a value def's registry row still answers first. MEASURED before (K6, 2026-12-09 ~4:20 PM ET, the default core): in a
+;; macro, @(resolve 'clojure.string/capitalize) was nil while @(resolve 'inc) was the fn, so camel-snake-kebab's
+;; defconversion, which calls (resolve first-fn) while it expands, threw NullPointerException
+;; a qualified name's var, its fn value callable from a LOADED record: under THE SESSION (program-runtime
+;; `prog:__vs-session-exec?`, the flag vs.wasm.backend reads; a `:redef` image) the fn value by name is the loaded reader's,
+;; clo1(name, name), which the chain's service arm applies through `DIRECT/redef-<k>` (program-runtime $ld_value,
+;; `prog:lookup-value/L`); rt-var-of's clo0(name) reaches the chain's own arms, which carry only the names the image's
+;; link saw read as values. A `:direct` image writes no service arm, so there the var keeps rt-var-of's value.
+;; MEASURED before (the cohost default core, THE SESSION, usermanager's camel-snake-kebab): its macro helper's
+;; `(convert-case (resolve first-fn) …)` called the var of clojure.string/capitalize -> `E 5 1310 2 … clojure.string/capitalize`.
+;; A var whose deref is nil (a def of nil in the registry) keeps rt-var-of's: rt-var-of-fnv sets MAYBE-FN, under which
+;; var-get answers the fn value in place of a registry nil.
+;; MEASURED (probe t3, dev image of records c49316a170): the header cell read 0 inside a defmacro's body, so it is no
+;; test of the image; the session flag is.
+;; THE SERVICE ARM'S MARK: a process that has applied a user macro's fn is a compiler that loaded it — THE SESSION, whose
+;; dev image's chain carries the service arm — so clo1 is applied there whatever the session's posture. The analyzer
+;; sets it before it applies a user macro (vs.analyzer/mx-call-loaded); a registry Var, as " vs-load-ns" is.
+;; MEASURED before (probe t10, the cohost default core, THE SESSION under `vs run`): inside a defmacro's body
+;; `(__vs-session-exec?)` read false — the `exec` posture's mark is not a `vs run` compile's — so `(resolve
+;; 'clojure.string/capitalize)` kept clo0 and camel-snake-kebab's defconversion threw `E 1 4 2 … clojure.string/capitalize`.
+(defn prog-h-svc-arm! [] (rt-var-set! " vs-svc-arm" true))
+(defn prog-h-svc-arm? [] (true? (rt-var-find " vs-svc-arm")))
+(declare __vs-session-exec?)
+(defn prog-h-name-var [qn]
+  (let [v (rt-var-of qn)]
+    (if (not (or (true? (__vs-session-exec?)) (prog-h-svc-arm?)))
+      v
+      (if (rt-nil? (rt-var-get v)) v (rt-var-of-fnv qn (rt-clo-mk1 qn qn))))))
+(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v)) v))
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
     (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-named qn)))
-        v))))
+          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn)))
+        (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
 ;; is none), an import (a Class)

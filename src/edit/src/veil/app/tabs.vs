@@ -4,7 +4,7 @@
    Each tab holds: {:file :doc :cursor :scroll :dirty :original-doc}
    Tab state: {:tabs [] :active 0}
 
-   Phase 20 of the Veil code editor." {:vs/lang true})
+   Phase 20 of the Veil code editor.")
 
 ;; ── Construction ──────────────────────────────────────────────────
 

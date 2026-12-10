@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.core/min
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:382f0d992f0b154b0fd62dd99c9f4e80e2a4e936cbcbd157c9fb07438134cf47 248
+module meta meta.wasm sha256:9eee33161ab80269f188129675df21284aa361f6a0319fa54c1f120ed51e6472 872 kind=0
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:de330f1397cec07c5dac056b1243449d4ca89ecb26dcca5e8949fd4e6357f662 1236 kind=1 arity=66
+leaf meta 0 "cohost.core/min"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01min"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01more"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns the least of the nums."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:inline"
+leaf meta 19 "cohost.core/nary-inline"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.shim/h-nan?"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/num-lt"
+inline cohost.shim/Numbers-min
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

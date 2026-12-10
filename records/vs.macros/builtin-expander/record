@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/builtin-expander
 source src/vs/macros.vs
-span sha256:5d33debbf0bde00ca8784988c73906029afa3918457704bff74feae85e2b7d24 6556
-module fn fn.wasm sha256:4b8e212c65a660061515f088e8c2efad891d57b85403f916f3890995a3af3d65 31478 kind=1
+span sha256:d6feaa7855a51461025ac594df5d44eb49fab42e64aac337337e98a5b07419b5 6620
+module fn fn.wasm sha256:7ec6329b34c1ceac9e5b5e5ba29f6f6d68f6fc39b22e797396a63e1f6ae1a28b 31611 kind=1
 leaf fn 0 "->"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/thread-first-core"
@@ -158,22 +158,24 @@ leaf fn 151 "memfn"
 leaf fn 152 "vs.macros/memfn-core"
 leaf fn 153 "pvalues"
 leaf fn 154 "vs.macros/pvalues-core"
-leaf fn 155 "areduce"
-leaf fn 156 "vs.macros/areduce-core"
-leaf fn 157 "amap"
-leaf fn 158 "vs.macros/amap-core"
-leaf fn 159 "defstruct"
-leaf fn 160 "vs.macros/defstruct-core"
-leaf fn 161 "p/thrown?"
-leaf fn 162 "vs.macros/m08-thrown-body"
-leaf fn 163 "<"
-leaf fn 164 "vs.macros/compare-core"
-leaf fn 165 "<="
-leaf fn 166 ">"
-leaf fn 167 ">="
-leaf fn 168 "="
-leaf fn 169 "not="
-leaf fn 170 "w/deflayout"
+leaf fn 155 "proxy"
+leaf fn 156 "vs.macros/proxy-core"
+leaf fn 157 "areduce"
+leaf fn 158 "vs.macros/areduce-core"
+leaf fn 159 "amap"
+leaf fn 160 "vs.macros/amap-core"
+leaf fn 161 "defstruct"
+leaf fn 162 "vs.macros/defstruct-core"
+leaf fn 163 "p/thrown?"
+leaf fn 164 "vs.macros/m08-thrown-body"
+leaf fn 165 "<"
+leaf fn 166 "vs.macros/compare-core"
+leaf fn 167 "<="
+leaf fn 168 ">"
+leaf fn 169 ">="
+leaf fn 170 "="
+leaf fn 171 "not="
+leaf fn 172 "w/deflayout"
 inline vs.macros/-val-eq
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

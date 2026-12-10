@@ -1,4 +1,4 @@
-(ns veil.ac-lsp-test {:vs/lang true}
+(ns veil.ac-lsp-test
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.autocomplete :as ac]

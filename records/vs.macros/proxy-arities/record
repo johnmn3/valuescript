@@ -1,0 +1,13 @@
+vs-record 1
+name vs.macros/proxy-arities
+source src/vs/macros.vs
+span sha256:ddd69538cd1b6dda6bc5dc9d14d42a7c462c4d913d4fca56e5b905822b06a7d6 251
+module fn fn.wasm sha256:3120915e2254f8902eb79657b21381dea7b3b045cc46f2a74bbe4543a0d07ae3 726 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-tail-of"
+leaf fn 3 "vs.macros/proxy-arity"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+inline vs.macros/-acc-push
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

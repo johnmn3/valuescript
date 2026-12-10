@@ -31,10 +31,43 @@ static int sql_open(char *why, size_t cap) {
   return 1;
 }
 
+/* [rid "sql" "meta" text] -> the statement's result columns, prepared and never stepped: [[label table] …] in column
+ * order, table "" for an expression (sqlite3_column_table_name; ResultSetMetaData.getTableName, which next.jdbc
+ * qualifies its keys by — K6: usermanager's views read :addressbook/id, :department/name) */
+static void serve_sql_meta(jv *rid, jv *args, size_t nargs) {
+  char why[600];
+  if (nargs < 1 || args[0].t != J_STR) { answer_error(rid, "sql meta: the statement's text is not a string"); return; }
+  if (!sql_open(why, sizeof why)) { answer_error(rid, why); return; }
+  sqlite3_stmt *st = 0;
+  if (sqlite3_prepare_v2(SQL_DB, args[0].s, (int) args[0].len, &st, 0) != SQLITE_OK) {
+    snprintf(why, sizeof why, "sql meta: %s", sqlite3_errmsg(SQL_DB));
+    answer_error(rid, why);
+    return;
+  }
+  sbuf out = {0};
+  sb_c(&out, '[');
+  int nc = st ? sqlite3_column_count(st) : 0;
+  for (int c = 0; c < nc; c++) {
+    const char *name = sqlite3_column_name(st, c), *tab = sqlite3_column_table_name(st, c);
+    if (c) sb_c(&out, ',');
+    sb_c(&out, '[');
+    sb_jstr(&out, name ? name : "", name ? strlen(name) : 0);
+    sb_c(&out, ',');
+    sb_jstr(&out, tab ? tab : "", tab ? strlen(tab) : 0);
+    sb_c(&out, ']');
+  }
+  if (st) sqlite3_finalize(st);
+  sb_c(&out, ']');
+  sb_c(&out, 0);
+  answer_value(rid, out.p);
+  free(out.p);
+}
+
 static void serve_sql(jv *rid, const char *verb, jv *args, size_t nargs) {
   char why[600];
+  if (!strcmp(verb, "meta")) { serve_sql_meta(rid, args, nargs); return; }
   if (strcmp(verb, "exec")) {
-    snprintf(why, sizeof why, "sql: no verb %s (exec)", verb);
+    snprintf(why, sizeof why, "sql: no verb %s (exec, meta)", verb);
     answer_error(rid, why);
     return;
   }

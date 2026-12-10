@@ -1,0 +1,10 @@
+vs-record 1
+name clojure.lang.RT/loadClassForName
+source src/clojure/lang/RT.vs
+span sha256:73852f57008fb447ecc75ece4d97181781434f509de92b07ae5e2757326e8b75 240
+order 1000000
+module fn fn.wasm sha256:986aca4c9470bd6f9a0e5687f29c7f5444a9165f862e108f5187228b92062d87 589 kind=1 arity=65
+leaf fn 0 "java.lang.Class/known?"
+leaf fn 1 "java.lang.Class/forName"
+layout value
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

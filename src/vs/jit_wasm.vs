@@ -11764,12 +11764,17 @@
 ;; iteration (and an explicit loop's carry scope) with the value; a throw's pop drops the carried values with the scope.
 ;; MEASURED before: a throw out of a loop skipped the carried holds' releases (vs/spike/l24/q11_loop_throw.vs: 17 blocks
 ;; a round); a fn-level recur had no iteration scope (q20: 4,672 pages over 200,000 iterations; the same `loop` flat).
-;; Env keys: -7500-lid the carry scope's depth for loop lid ((- -2 d)); -30000000-slot a carried slot's keep index j.
+;; Env keys: -7500-lid the carry scope's depth for loop lid ((- -2 d)); -33000000-slot a carried slot's keep index j.
+;; Not -30000000-slot: that is F3r's interval lo key (w5-rng-lo-key), and a carried slot with an interval read its lo as
+;; its keep index. MEASURED before (2026-12-09, pair d73a1de7f5f302a5 and da57e7541ab9dac5 alike): `(loop [j 3 q 0 r 0] …
+;; (let [limb (vs.core/rt-str-byte-at st i) cur (+ (* r 65536) limb)] (recur (dec j) … (rem cur 1000000000))))` emitted
+;; the recur's keep of r as `r.cy (C, 999999997, r)` — rem's lo -999999999 as (- -2 v) — and tally_keep_set trapped
+;; past the block's 26 slots; vs.toolchain.image/ns-split is that loop, so every `vs build` harvest trapped at its lookup.
 (defn w5-sc-fi-keepset [env] (+ (w5-hold-fi env) 5))
 (defn w5-cx-key [lid] (- -7500 lid))
 (defn w5-cx-env [env lid d] (w5-env-put env (w5-cx-key lid) (- -2 d)))
 (defn w5-cx-depth [env lid] (let [v (w5-env-get env (w5-cx-key lid))] (if (<= v -2) (- -2 v) -1)))
-(defn w5-cxmark [slot] (- -30000000 slot))
+(defn w5-cxmark [slot] (- -33000000 slot))
 (defn w5-cx-index [env slot] (let [v (w5-env-get env (w5-cxmark slot))] (if (<= v -2) (- -2 v) -1)))
 ;; the positions of an explicit loop's carried locals: its hold-capable slots, in binding order
 (defn w5-cx-positions [hf fl mts nb]

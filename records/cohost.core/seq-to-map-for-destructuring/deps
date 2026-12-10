@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.core/first
+cohost.core/next
+cohost.core/seq
+cohost.core/to-array
+cohost.shim/PersistentArrayMap-EMPTY
+cohost.shim/PersistentArrayMap-createAsIfByAssoc
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

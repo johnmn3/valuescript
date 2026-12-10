@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/bit-and
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c0475b220776b2783db5269565ded5b73fdb68a1ba058c91aa5ff1cbbd252433 229
+module meta meta.wasm sha256:6d096851ea25e23a339f073b93e3d079cb94556ffab276ca2a0a02fad5ccbb69 864 kind=0
+module fn fn.wasm sha256:c9936f68811deed7171cd9a5cdf2d89db13d33ec101a70bafaaa4e34e419d307 885 kind=1 arity=66
+leaf meta 0 "cohost.core/bit-and"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit-and"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01more"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Bitwise and"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "\x01and"
+leaf meta 18 "cohost.core/nary-inline"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+inline cohost.shim/Numbers-and
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

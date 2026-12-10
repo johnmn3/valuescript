@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/def-local-init-idx
+source src/vs/analyzer.vs
+span sha256:b5d0ad291a8379060bc0113c73cd46ca69a6284a3b4cc753bed4a86f6e0d0266 160
+module fn fn.wasm sha256:4d940f0084fea4d866191036d1c0f3de8655e7989aca26727428f2dba0c1d01a 862 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

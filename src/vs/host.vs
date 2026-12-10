@@ -48,8 +48,8 @@
    as `ws-message` / `ws-close` events in the program's request loop — next-request hands them to on-ws-event!'s
    handler, so a program serving Ring requests serves its sockets in the same loop); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
-   including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
-  (:require [vs.cljs.json :as json]
+   including the order of a listing and the page a limit cuts (vs.cf.kv)."
+  (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))
 
@@ -264,7 +264,7 @@
    a time, 12.6 ms by the scan; a shorter string is cheaper checked by the codec). Every program on this bridge links
    the regex module already (served splits with one)."
   [x]
-  (if (and (string? x) (> (count x) 128) (nil? (re-find -needs-escape x)))
+  (if (and (string? x) (> (.-length x) 128) (nil? (re-find -needs-escape x)))
     (str "\"" x "\"")
     (json/write-str x)))
 
@@ -274,7 +274,7 @@
   [rid op]
   (let [v (into [rid] op)]
     (str "\u001b_vshost "
-         (if (some (fn [x] (and (string? x) (> (count x) 128))) v)
+         (if (some (fn [x] (and (string? x) (> (.-length x) 128))) v)
            (str "[" (clojure.string/join "," (map -frame-arg v)) "]")
            (json/write-str v))
          "\u001b\\")))
@@ -321,6 +321,11 @@
   "has the host not closed fd 0 (end of input) yet?"
   []
   (deref -open))
+
+(defn- -int
+  "a JSON number (vs.cljs.json reads every number as a double) as the integer it names; anything else as it is"
+  [x]
+  (if (number? x) (long x) x))
 
 (defn- route!
   [m]
@@ -405,7 +410,7 @@
       (if (nil? chunk)
         (do (reset! -open false) 0)
         (do (feed! chunk)
-            (count chunk))))
+            (.-length chunk))))
     0))
 
 (defn take-events!
@@ -577,7 +582,7 @@
         :else
         (let [u (get m "url")
               q (clojure.string/index-of u "?")]
-          {:host/id (get m "id")
+          {:host/id (-int (get m "id"))
            :request-method (keyword (clojure.string/lower-case (get m "method")))
            :href (get m "href")
            :uri (if q (subs u 0 q) u)
@@ -651,7 +656,7 @@
     {:error (get m "error")}
     (let [v (get m "v")
           b (get m "bytes")]
-      {:status (get v "status") :headers (get v "headers") :body (if (binary? b) b (get v "body"))})))
+      {:status (-int (get v "status")) :headers (get v "headers") :body (if (binary? b) b (get v "body"))})))
 
 (defn fetch
   "the response of an HTTP request: {:status n :headers {name value} :body text}, or {:error why} when no response
@@ -740,7 +745,7 @@
   ([binding name url init]
    (let [v (value! [:do :fetch binding name url (get init :method "GET") (get init :headers {}) (get init :body nil)
                     (if (= (get init :as) :b64) "b64" nil)])]
-     {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+     {:status (-int (get v "status")) :headers (get v "headers") :body (get v "body")})))
 
 ;; ── binding: a service or assets binding's fetch ─────────────────────────────────────────────────────────────────
 (defn binding-fetch
@@ -758,7 +763,7 @@
                      (get init :body nil)
                      (if (= (get init :as) :b64) "b64" nil)
                      (if (= (get init :body-as) :b64) "b64" nil)])]
-      {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+      {:status (-int (get v "status")) :headers (get v "headers") :body (get v "body")})))
 
 ;; ── opfs, idb: the browser's storage (L14 C16; VSv1's OPFS L3 and IndexedDB tiers, 1b37d45e:src/vs/eve/opfs_page_pool.js,
 ;; idb_page_pool.js) ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -780,6 +785,12 @@
   ([text] (sql-exec text []))
   ([text params] (vec (value! [:sql :exec text params]))))
 
+(defn sql-meta
+  "the result columns of one statement, prepared and not run: a vector of [label table], in column order (table \"\"
+   for an expression)"
+  [text]
+  (vec (map vec (value! [:sql :meta text]))))
+
 ;; ── timer ────────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn timer-wait
   "waits `ms` milliseconds (the host's wait, which the platform makes without blocking its thread); nil"
@@ -791,7 +802,7 @@
   "how many `timer wait`s the host has answered this program — the host's own count, so a driver can tell a wait the
    host's op served from one WASI poll_oneoff served (L15 C24, round 3)"
   []
-  (value! [:timer :count]))
+  (-int (value! [:timer :count])))
 
 ;; ── worker: a program the page started as a Web Worker ───────────────────────────────────────────────────────────
 ;; The page host starts such a program in a Web Worker and sets WASI env VS_WORKER=1 for it (the announcement
@@ -823,7 +834,7 @@
         i (loop [k 0]
             (cond
               (>= k (count v)) -1
-              (= (get (nth v k) "r") r) k
+              (= (-int (get (nth v k) "r")) r) k
               :else (recur (inc k))))]
     (when (>= i 0)
       (swap! -events assoc family (into (subvec v 0 i) (subvec v (inc i))))
@@ -858,7 +869,7 @@
                      (cond
                        (contains? m "text") {:text (get m "text")}
                        (contains? m "out") {:out (get m "out")}
-                       :else {:exit (get m "exit")}))]
+                       :else {:exit (-int (get m "exit"))}))]
     (loop []
       (let [m (-take-from! :wkr wid)]
         (cond

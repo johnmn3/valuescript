@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/env_tok_eq
 source src/vs/kernel/wasm/boot.vs
 span sha256:dc9c519695edfb926afdacda3fb6b482e3413e640fe6254bb19ed8296788d325 416
-module kbody k1.body sha256:4f0758b2c6b83f5c18d9d3dc82031d83c013d5060fa605cad1e2b3da7ea2b7ff 60 mode=k1
+module kbody k1.body sha256:16091af34484b8a2fb1796d1d25d9bf8f474b98f0217761c9059091cbf074d1d 104 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe

@@ -1,0 +1,9 @@
+cohost.io/server-closed?
+cohost.io/socket-closed?
+cohost.shim/http-member
+cohost.sql/connection-closed?
+cohost.sql/rs-closed?
+cohost.sql/statement-closed?
+vs.core/prog-h-def-var!
+vs.core/rt-kvmap-own
+vs.core/rt-var-of

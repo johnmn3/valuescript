@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/builtin-macro-names
 source src/vs/macros.vs
-span sha256:ee8239f816b9541133a6c2daa58f5075b6f6357990d7f465740a179efc6b4632 1366
-module fn fn.wasm sha256:e5dfa42278d68a27700b82387c58c4f5e5d3c7eaf7b88087a3fc6e65b5368c97 2076 kind=1
+span sha256:89d21b82adcfbe0203d5420c164adc9240f7274a8f4b3991ff2bbaac9d335dde 1374
+module fn fn.wasm sha256:e07c7948f75407d9e1b87ef56aa074378d1e4ac45386104aa74ebb0c83aca02b 2091 kind=1
 leaf fn 0 "->"
 leaf fn 1 "->>"
 leaf fn 2 "as->"
@@ -92,13 +92,14 @@ leaf fn 85 "pvalues"
 leaf fn 86 "areduce"
 leaf fn 87 "amap"
 leaf fn 88 "defstruct"
-leaf fn 89 "p/thrown?"
-leaf fn 90 "<"
-leaf fn 91 "<="
-leaf fn 92 ">"
-leaf fn 93 ">="
-leaf fn 94 "="
-leaf fn 95 "not="
-leaf fn 96 "w/deflayout"
+leaf fn 89 "proxy"
+leaf fn 90 "p/thrown?"
+leaf fn 91 "<"
+leaf fn 92 "<="
+leaf fn 93 ">"
+leaf fn 94 ">="
+leaf fn 95 "="
+leaf fn 96 "not="
+leaf fn 97 "w/deflayout"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

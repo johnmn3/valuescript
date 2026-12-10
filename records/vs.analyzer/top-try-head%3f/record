@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/top-try-head?
+source src/vs/analyzer.vs
+span sha256:c212631c715066b7920d50184058048410fd66842b65b1ec8d2a96e540a16bdd 194
+module fn fn.wasm sha256:cbdb4d861852b1f958c45bece36c83c96dfcf68f6beb1b8155773c281b4d9801 1320 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

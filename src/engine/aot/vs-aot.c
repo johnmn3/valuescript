@@ -909,7 +909,24 @@ static const char *aot_opt(void) {
   const char *o = getenv("VS_AOT_OPT");
   return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
 }
-#define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
+#define COMP_FLAGS_AT(o) (char *) (o), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
+/* a giant's own level. The emitter puts each function over 40,000 lines of C in a file of its own, <base>.big<k>.c,
+ * behind a GCC-only pragma that clang never sees (ModC.java BIG_LINES, wrapBig). They are the whole-program functions —
+ * _start, vs/boot, vs/restore, the link stub's image adopt and publish, the invoke/d0-d3 dispatchers — so every new
+ * program has new ones, twice (plain and .threads), and the object cache, which serves a new program's per-definition
+ * files, cannot serve these. MEASURED (this box, 4 cores, 2026-12-04/05 ET, cc-wasm-boot over a default-core program's C):
+ * vs/boot 490 s at -O2, 484 s at -O1, 18 s at -O0; invoke/d1 (three at once) 389 s at -O2, 338 s at -O1, 27 s at -O0. The nine
+ * giants at -O2 were most of an 18-minute build. So a giant is compiled at -O0; the runtime price is in docs/cohost-in-vs/PLAN.md
+ * K6. Only at the default level: an explicit VS_AOT_OPT is every file's level. The level joins the file's object key
+ * (obj_key), so the policy is a new object, never a stale hit, and every other file's key is as it was. */
+static const char *file_opt(const char *src) {
+  const char *b = strrchr(src, '/'), *g;
+  size_t n;
+  b = b ? b + 1 : src;
+  if (getenv("VS_AOT_OPT") || !(g = strstr(b, ".big")) || !(n = strspn(g + 4, "0123456789")) || strcmp(g + 4 + n, ".c"))
+    return aot_opt();
+  return "-O0";
+}
 #if TARGET_APPLE
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -1154,8 +1171,10 @@ static char **list_c(const char *dir, int *count) {
   *count = n;
   return v;
 }
-/* the object cache's key of one self-contained file: sha256 of the ABI header it includes, the recipe and its text */
+/* the object cache's key of one self-contained file: sha256 of the ABI header it includes, the recipe and its text;
+ * a giant compiled at its own level (file_opt) adds that level */
 static int obj_key(const char *src, const char *hhex, const char *rhex, char out[65]) {
+  const char *o = file_opt(src);
   FILE *f = fopen(src, "rb");
   unsigned char buf[65536];
   size_t k;
@@ -1163,7 +1182,8 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
   sha256 s;
   if (!f) return 0;
   sha_init(&s);
-  snprintf(head, sizeof head, "vsmod.h:%s\nrecipe:%s\n", hhex, rhex);
+  if (strcmp(o, aot_opt())) snprintf(head, sizeof head, "vsmod.h:%s\nrecipe:%s\nopt:%s\n", hhex, rhex, o);
+  else snprintf(head, sizeof head, "vsmod.h:%s\nrecipe:%s\n", hhex, rhex);
   sha_update(&s, head, strlen(head));
   while ((k = fread(buf, 1, sizeof buf, f)) > 0) sha_update(&s, buf, k);
   fclose(f);
@@ -1291,7 +1311,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       again--;
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[k], 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
       pid[k] = spawn(argv, log, 0);
       tstart[k] = now_ms();
@@ -1309,7 +1329,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
       pid[next] = spawn(argv, log, 0);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }

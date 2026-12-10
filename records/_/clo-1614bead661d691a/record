@@ -1,0 +1,30 @@
+vs-record 1
+name clo-1614bead661d691a
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-1614bead661d691a clo-1614bead661d691a.wasm sha256:a36be48dfa655157c2955203de4302371bf821f0ce68e07eb283af4f144da156 1863 kind=1 cid=clo-1614bead661d691a capc=0 argc=3 arity=67
+leaf clo-1614bead661d691a 0 "\x02:>>"
+leaf clo-1614bead661d691a 1 "cohost.core/first"
+leaf clo-1614bead661d691a 2 "lookup-value"
+leaf clo-1614bead661d691a 3 "cohost.core/next"
+leaf clo-1614bead661d691a 4 "cohost.core/="
+leaf clo-1614bead661d691a 5 "cohost.core/take"
+leaf clo-1614bead661d691a 6 "cohost.core/drop"
+leaf clo-1614bead661d691a 7 "nth"
+leaf clo-1614bead661d691a 8 "cohost.core/count"
+leaf clo-1614bead661d691a 9 "\x01throw"
+leaf clo-1614bead661d691a 10 "list"
+leaf clo-1614bead661d691a 11 "\x01java.lang.IllegalArgumentException."
+leaf clo-1614bead661d691a 12 "\x01cohost.core\x00str"
+leaf clo-1614bead661d691a 13 "No matching clause: "
+leaf clo-1614bead661d691a 14 "concat"
+leaf clo-1614bead661d691a 15 "seq"
+leaf clo-1614bead661d691a 16 "\x01if"
+leaf clo-1614bead661d691a 17 "clo-1614bead661d691a"
+leaf clo-1614bead661d691a 18 "\x02:else"
+leaf clo-1614bead661d691a 19 "\x01cohost.core\x00if-let"
+leaf clo-1614bead661d691a 20 "vector"
+leaf clo-1614bead661d691a 21 "\x01p__f2134699482_1__auto__"
+leaf clo-1614bead661d691a 22 "apply"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

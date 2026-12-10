@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/get-method
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6b17e73d90c9e0f50951838a52a225b1565c0d1e9bf2e0558f468074de0bddaa 312
+module meta meta.wasm sha256:d3eff02375c05f856de03744790d4566f7ac8ef195334765c2471cced5bb566b 948 kind=0
+module fn fn.wasm sha256:c6ec91dcc040dab3e714f5fc70524d8741bce0b5f68df7921457b3032182b70a 539 kind=1 arity=66
+leaf meta 0 "cohost.core/get-method"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01multifn"
+leaf meta 10 "\x01dispatch-val"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Given a multimethod and a dispatch value, returns the dispatch fn\x0a  that would apply to that value, or nil if none apply and no default"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getMethod"
+leaf fn 1 "lookup-value"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

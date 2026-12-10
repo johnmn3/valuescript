@@ -1,0 +1,9 @@
+vs-record 1
+name clo-74a418ac0a688d17
+source src/java/lang/Class.vs
+span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
+module clo-74a418ac0a688d17 clo-74a418ac0a688d17.wasm sha256:22402f2e78d97281a6c7037be586e188d3412fa41e36e8bdc02b7a7a8a7cd9cb 474 kind=1 cid=clo-74a418ac0a688d17 capc=0 argc=2 arity=66
+leaf clo-74a418ac0a688d17 0 "\x02:value"
+leaf clo-74a418ac0a688d17 1 "get"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

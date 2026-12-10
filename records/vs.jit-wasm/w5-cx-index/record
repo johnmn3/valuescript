@@ -2,8 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-cx-index
 source src/vs/jit_wasm.vs
 span sha256:0fbb04fae5be40cb5e65f407ef0aa7397cabb00eb062cc3b262141598db08b6c 100
-module fn fn.wasm sha256:1b0608f5dc755ba18cebfaca9578ded0b582f07212f2ea137f74dbe6ac6d2f28 579 kind=1
+module fn fn.wasm sha256:37ebf38df17a42716296355c8b1fb7fb907c3cdd891d0560290fc2a2760fe033 579 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 inline vs.jit-wasm/w5-cxmark
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

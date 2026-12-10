@@ -1,0 +1,44 @@
+vs-record 1
+name vacohost.core/assoc!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:3134db1f2f85abdc4b08be551683a0a71c74a31eff90659d9ba9caf930ecb7cd 2954 kind=1 arity=68
+leaf fn 0 "cohost.core/dot$assoc"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x01clojure.lang.ITransientAssociative"
+leaf fn 3 "cohost.shim/instance-of?"
+leaf fn 4 "\x01java.lang.ClassCastException"
+leaf fn 5 "class "
+leaf fn 6 "cohost.shim/class-of"
+leaf fn 7 " cannot be cast to class "
+leaf fn 8 "symbol?"
+leaf fn 9 "cohost.shim/canon-cache"
+leaf fn 10 "deref"
+leaf fn 11 "cohost.shim/absent"
+leaf fn 12 "get"
+leaf fn 13 "identical?"
+leaf fn 14 "cohost.shim/short-name"
+leaf fn 15 "contains?"
+leaf fn 16 "cohost.shim/short-name-extra"
+leaf fn 17 "name"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-dec"
+leaf fn 21 "."
+leaf fn 22 "nth"
+leaf fn 23 "str"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "java.lang."
+leaf fn 26 "symbol"
+leaf fn 27 "vs.core/rt-win-open"
+leaf fn 28 "vs.core/rt-win-q1"
+leaf fn 29 "vs.core/rt-win-q2"
+leaf fn 30 "assoc"
+leaf fn 31 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 32 "cohost.adapter/ex*"
+leaf fn 33 "throw-error"
+leaf fn 34 "cohost.core/first"
+leaf fn 35 "cohost.core/next"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

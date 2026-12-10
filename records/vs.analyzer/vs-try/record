@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/vs-try
 source src/vs/analyzer.vs
-span sha256:0475637812fe85db3c42aa05fa0f0d6dc080e8eac58c901f20a4ad7ac422da7f 210
-module fn fn.wasm sha256:4ffe64958e6ca9b231d24276690ef8758ad2456319382673d6194ed394b0bd32 606 kind=1
+span sha256:14892222e661cc1d0874b55a76ce82def1b2cf7114e2ad83ee2909e6af5f2e97 314
+module fn fn.wasm sha256:12a3c54bd6bc9e58e5d7bb89a2ef9b49052e393e9f2b04315105040006733518 855 kind=1
 leaf fn 0 "vs.analyzer/try-refusal"
-leaf fn 1 "java.lang.IllegalArgumentException"
-leaf fn 2 "vs.analyzer/ns-op-throw"
-leaf fn 3 "vs.analyzer/vs-analyze"
-leaf fn 4 "vs.analyzer/vs-try-core"
+leaf fn 1 "vs.analyzer/top-try-load-form"
+leaf fn 2 "vs.analyzer/vs-analyze"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "vs.analyzer/ns-op-throw"
+leaf fn 5 "vs.analyzer/vs-try-core"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

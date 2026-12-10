@@ -1,5 +1,5 @@
 (ns veil.facet-test
-  "Phase 3 gate tests for veil.facet — Facets + Extensions." {:vs/lang true}
+  "Phase 3 gate tests for veil.facet — Facets + Extensions."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]

@@ -1,11 +1,13 @@
 vs-record 1
 name vs.analyzer/vs-letfn-core
 source src/vs/analyzer.vs
-span sha256:c4c8677697a031de59c641f24eec4458130312ecb150f0b70c4c85d437eff4fa 271
-module fn fn.wasm sha256:30350f034b63a3c28be2973866bf35a5209117d3b9b00f1db03345599b753248 578 kind=1
-leaf fn 0 "vs.analyzer/vs-letfn-hoistable"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.analyzer/cljs-letfn-form"
-leaf fn 3 "vs.analyzer/vs-analyze"
+span sha256:7f7aa48b66035b96cc706ad88df1bb22f4bd542cb7664e8bbfbfa84eedab2e75 248
+module fn fn.wasm sha256:68024db5d524985fa0471fe47ef7ae86d63d85edf4007f47db8db51885d63978 875 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/letfn-specs-valid"
+leaf fn 2 "vs.analyzer/letfn-specs-named"
+leaf fn 3 "vs.analyzer/cljs-letfn-form"
+leaf fn 4 "vs.analyzer/vs-analyze"
+leaf fn 5 "vs.analyzer/vs-letfn-core-1"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

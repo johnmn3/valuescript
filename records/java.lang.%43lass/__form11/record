@@ -1,0 +1,27 @@
+vs-record 1
+name java.lang.Class/__form11
+source src/java/lang/Class.vs
+span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
+module meta meta.wasm sha256:386ca6c50660dd4cb8fb68030625e03f4ed4f5b5f3cf169a48ff3b887190f87e 1063 kind=0
+leaf meta 0 "java.lang.reflect.Field"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "get"
+leaf meta 6 "clo-74a418ac0a688d17"
+leaf meta 7 "getName"
+leaf meta 8 "clo-42af6abf7821319d"
+leaf meta 9 "getType"
+leaf meta 10 "clo-6fec2885e235b283"
+leaf meta 11 "getDeclaringClass"
+leaf meta 12 "clo-ba6df089492aac6e"
+leaf meta 13 "getModifiers"
+leaf meta 14 "clo-090d2b7fc937983e"
+leaf meta 15 "toString"
+leaf meta 16 "clo-0526bfb9ababe201"
+leaf meta 17 "vs.core/rt-kvmap-own"
+leaf meta 18 "zipmap"
+leaf meta 19 "vs.interop/register-class!"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

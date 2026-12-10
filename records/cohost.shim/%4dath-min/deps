@@ -1,0 +1,9 @@
+cohost.shim/h-nan?
+cohost.shim/neg-zero?
+vs.core/num-float?
+vs.core/num-le
+vs.core/num-zero?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/cond-core

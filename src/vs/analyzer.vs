@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -1416,7 +1416,26 @@
 ;; test-xfail/jit-backend/letfn_outer_capture_test.vs): such a letfn was hoisted out of its frame — an invalid module
 ;; (`type mismatch: expected i32, found f64`) or the wrong local's value (`(let [b [a a]] (letfn [(w [i] b)] (w 0)))`
 ;; answered 0).
+;; a letfn whose specs are each a named fn in any of fn's shapes — (f [x] …) or the multi-arity (f ([x] …) ([x y] …)) —
+;; is valid Clojure; the hoisted IRLetfn reads one param vector a spec (letfn-specs-valid), so a multi-arity spec takes
+;; the let-bound fns' lowering (cljs-letfn-form: (fn f ([x] …) ([x y] …))), which any fn shape is. MEASURED before (K6,
+;; 2026-12-09 ~5:53 PM ET): compojure.core/make-context's (letfn [(handler ([request] …) ([request respond raise] …))] …)
+;; stopped usermanager's session at form 1966 "unsupported form letfn"
+(defn letfn-specs-named [specs]
+  (and (form-vector? specs)
+       (loop [i 0]
+         (if (< i (polymorphic-count specs))
+           (let [spec (polymorphic-nth specs i)]
+             (if (and (form-list? spec) (> (form-count spec) 1) (reader-symbol? (polymorphic-nth spec 0))
+                      (or (form-vector? (polymorphic-nth spec 1)) (form-list? (polymorphic-nth spec 1))))
+               (recur (+ i 1))
+               false))
+           true))))
 (defn vs-letfn-core [form scope nsc opts]
+  (if (and (not (letfn-specs-valid (polymorphic-nth form 1))) (letfn-specs-named (polymorphic-nth form 1)))
+    (vs-analyze (cljs-letfn-form form) scope nsc opts)
+    (vs-letfn-core-1 form scope nsc opts)))
+(defn vs-letfn-core-1 [form scope nsc opts]
   (let [node (vs-letfn-hoistable form scope nsc opts)]
     (if (= false node)   ;; false: a fn reads an enclosing local (nil stays the malformed-specs answer)
       (vs-analyze (cljs-letfn-form form) scope nsc opts)
@@ -1807,24 +1826,53 @@
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
       (let [n (form-count x)] (loop [i 0] (if (< i n) (if (form-reads-local? (form-nth x i) scope) true (recur (+ i 1))) false)))
     :else false))
+;; K6 (usermanager on cohost): a defn under a let — instaparse.cfg's `(let [string-reader …] (defn safe-read-string …))`
+;; — is the same def: defn's expansion puts its metadata on the name (macros.vs defn-name-meta), so "no metadata on the
+;; name" sent every such defn to vs-def-core and stopped `E … vs.jit-wasm/emit-gap` at stage 4 (MEASURED, dev image
+;; d73a1de7f5f302a5: `(let [z 7] (defn g1 [s] (str s z)))`). A named or docstring'd def reading a local lowers too, its var
+;; taking the metadata vs-def-core gives it (prog-h-def-meta!, the pending defn meta consumed as there), and its name is a
+;; value def: no fn is compiled under it, so a bare call reaches the root through the var (note-value-def!).
+(defn def-local-init-idx [form]
+  (let [n (form-count form)]
+    (cond (= n 3) 2
+          (and (= n 4) (js-string? (form-nth form 2))) 3
+          :else nil)))
 (defn def-reads-local? [form scope]
-  (and (= (form-count form) 3)
-       (reader-symbol? (form-nth form 1))
-       (nil? (reader-symbol-meta (form-nth form 1)))
-       (form-reads-local? (form-nth form 2) scope)))
-(defn def-local-form [form]
-  (let [v (make-list (accumulator-2 (reader-symbol "var") (form-nth form 1)))]
+  (let [i (def-local-init-idx form)]
+    (and (not (nil? i))
+         (reader-symbol? (form-nth form 1))
+         (form-reads-local? (form-nth form i) scope))))
+(defn def-local-form [form ns dmeta]
+  (let [nsym (form-nth form 1)
+        i (def-local-init-idx form)
+        v (make-list (accumulator-2 (reader-symbol "var") nsym))
+        vm (if (user-def-meta? ns) (def-var-meta-form nsym (if (= i 3) (form-nth form 2) nil) ns dmeta false) nil)
+        avr (make-list (accumulator-3 (reader-symbol "alter-var-root") v
+                                      (make-list (accumulator-3 (reader-symbol "fn")
+                                                                (make-vector (accumulator-1 (reader-symbol "_")))
+                                                                (form-nth form i)))))]
     (make-list
-      (accumulator-3 (reader-symbol "do")
-                     (make-list (accumulator-3 (reader-symbol "alter-var-root") v
-                                               (make-list (accumulator-3 (reader-symbol "fn")
-                                                                         (make-vector (accumulator-1 (reader-symbol "_")))
-                                                                         (form-nth form 2)))))
-                     v))))
+      (if vm
+        (accumulator-4 (reader-symbol "do") avr
+                       (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
+                                                 (make-list (accumulator-2 (reader-symbol "var") nsym)) vm))
+                       v)
+        (accumulator-3 (reader-symbol "do") avr v)))))
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
-    (do (ns-add-def ns (cljs-spelled ns (reader-symbol-name (form-nth form 1))))
-        (vs-analyze (def-local-form form) scope ns opts))
+    (let [nsym (form-nth form 1)
+          name (cljs-spelled ns (reader-symbol-name nsym))
+          pk @def-meta-kind
+          dmeta (if (= pk "defn") @def-meta-form nil)
+          _p (if (= pk "defn") (do (reset! def-meta-kind nil) (reset! def-meta-form nil)) nil)
+          _pv (if (or (meta-form-private? (reader-symbol-meta-form nsym)) (meta-form-private? dmeta))
+                (vs.analyzer-scope/nsc-mark-private! ns name)
+                nil)]
+      (ns-add-def ns name)
+      (if (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")
+        nil
+        (vs.analyzer-scope/nsc-add-def! ns (str "--vs-value/" name)))
+      (vs-analyze (def-local-form form ns dmeta) scope ns opts))
     (vs-def-core form scope ns opts)))
 (defn vs-def-core [form scope ns opts]
   (let [name-sym (form-nth form 1)]
@@ -3185,11 +3233,47 @@
 ;; `finally` leg.
 ;;
 ;; the all-offsets check is vacuously true.
+;; a top-level (try (require …) … (catch C e (require …) …)): the optional-dependency idiom (instaparse.viz:
+;; (try (require '[rhizome.viz :as r]) (catch Exception e (require '[instaparse.viz-not-found :as r])))). Clojure
+;; runs it as the file loads, so the aliases it makes stand for the forms after it. The unit decides it here, as the
+;; load would: every lib the body's require / use names is present → the body, at the top level; one is absent → the
+;; first catch's body (the absent lib's FileNotFoundException is an Exception). Only when the try is at the top level,
+;; has no finally, and its body and that catch's body are require / use forms and nothing else; else nil.
+(defn top-try-ns-op? [f scope ns]
+  (and (form-list? f) (> (form-count f) 0)
+       (let [op (ns-op-name (form-nth f 0) scope ns)] (or (= op "require") (= op "use")))))
+(defn top-try-head? [f nm]
+  (and (form-list? f) (> (form-count f) 0) (reader-symbol? (form-nth f 0)) (nil? (reader-symbol-ns (form-nth f 0)))
+       (= (reader-symbol-name (form-nth f 0)) nm)))
+(defn top-try-load-form [form scope ns]
+  (if (not (nil? (vs.analyzer-scope/sc-parent scope)))
+    nil
+    (let [n (form-count form)
+          k (loop [i 1] (if (>= i n) n (if (or (top-try-head? (form-nth form i) "catch") (top-try-head? (form-nth form i) "finally")) i (recur (+ i 1)))))
+          c (if (< k n) (form-nth form k) nil)
+          body-ok (and (> k 1) (loop [i 1] (if (>= i k) true (if (top-try-ns-op? (form-nth form i) scope ns) (recur (+ i 1)) false))))
+          catch-ok (and (not (nil? c)) (top-try-head? c "catch") (> (form-count c) 3)
+                        (loop [i (+ k 1)] (if (>= i n) true (if (top-try-head? (form-nth form i) "catch") (recur (+ i 1)) false)))
+                        (loop [i 3] (if (>= i (form-count c)) true (if (top-try-ns-op? (form-nth c i) scope ns) (recur (+ i 1)) false))))]
+      (if (and body-ok catch-ok)
+        (let [present (loop [i 1] (if (>= i k) true
+                                    (let [libs (ns-op-lib-names (form-nth form i))
+                                          ok (loop [j 0] (if (>= j (count libs)) true (if (ns-loaded? (nth libs j)) (recur (+ j 1)) false)))]
+                                      (if ok (recur (+ i 1)) false))))
+              a (reader-accum-push (reader-accum-new) (reader-symbol "do"))
+              a (if present
+                  (loop [i 1 a a] (if (>= i k) a (recur (+ i 1) (reader-accum-push a (form-nth form i)))))
+                  (loop [i 3 a a] (if (>= i (form-count c)) a (recur (+ i 1) (reader-accum-push a (form-nth c i))))))]
+          (make-list a))
+        nil))))
 (defn vs-try [form scope ns opts]
-  (let [m (try-refusal form scope ns)]
+  (let [m (try-refusal form scope ns)
+        tl (if m nil (top-try-load-form form scope ns))]
+    (if tl
+      (vs-analyze tl scope ns opts)
     (if m
       (vs-analyze (ns-op-throw "java.lang.IllegalArgumentException" m) scope ns opts)
-      (vs-try-core form scope ns opts))))
+      (vs-try-core form scope ns opts)))))
 (defn vs-try-core [form scope ns opts]
   (if (try-check! form)
     (vs-analyze (try-dispatch-form form scope ns) scope ns opts)
@@ -14358,29 +14442,37 @@
 ;; nested literal maps flattened recursively (a work vector of [map prefix] pairs;
 ;; entry order is immaterial — the chain is parallel to the table and the
 ;; materialization groups by prefix). nil when any key is not an unqualified
-;; keyword (a string / symbol / qualified key has no slot spelling here)
+;; keyword (a string / symbol / qualified key has no slot spelling here). An init that is
+;; no literal map — a local, a call, a vector — is nil: no slot table. MEASURED before
+;; (2026-12-09, selmer.filter-parser's `(reduce get-accessor context-map accessor)`, a
+;; step defn the recognizer takes and the init a local): the walk read the SYMBOL
+;; context-map as a map's entries (form-count / form-nth of a symbol block) and the
+;; analyzer threw `page … is not resident and no tier serves it` (X 2), or read other
+;; memory as keys, by where the symbol's block sat
 (defn ksr-init-slots [init]
-  (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
-         a (reader-accum-new)
-         bad false]
-    (if (= (form-count work) 0)
-      (if bad nil (make-vector a))
-      (let [top (form-nth work 0)
-            m (form-nth top 0)
-            prefix (form-nth top 1)
-            i (form-nth top 2)
-            rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
-        (if (>= i (form-count m))
-          (recur rest-work a bad)
-          (let [k (form-nth m i)
-                v (form-nth m (+ i 1))
-                advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
-            (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
-              (recur advanced a true)
-              (let [path (ksr-vec-push prefix k)]
-                (if (form-map? v)
-                  (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
-                  (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad))))))))))
+  (if (not (form-map? init))
+    nil
+    (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
+           a (reader-accum-new)
+           bad false]
+      (if (= (form-count work) 0)
+        (if bad nil (make-vector a))
+        (let [top (form-nth work 0)
+              m (form-nth top 0)
+              prefix (form-nth top 1)
+              i (form-nth top 2)
+              rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
+          (if (>= i (form-count m))
+            (recur rest-work a bad)
+            (let [k (form-nth m i)
+                  v (form-nth m (+ i 1))
+                  advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
+              (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
+                (recur advanced a true)
+                (let [path (ksr-vec-push prefix k)]
+                  (if (form-map? v)
+                    (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
+                    (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad)))))))))))
 
 
 ;; ── the slot table ───────────────────────────────────────────────────────────────────
@@ -19972,11 +20064,27 @@
 ;; JDK's own name (java.util.regex.Pattern/quote), reached by its qualified name only, and a special form is
 ;; dispatched on an unqualified head, so the def shadows nothing. The internals and the intrinsics are refused there as
 ;; anywhere: the link and the emitter read those names by their tails.
+;; A LINK WORD the pre-pass writes by its bare name (THE TABLE's first group: the comparison words, throw-error,
+;; try-runtime, the fn-value and rest-parameter words, parse-number, array-push) is free in an explicit namespace: a def
+;; there is the qualified name ns/word — its V row, the J rows of its calls, THE LINK's override row — and the link's
+;; step (0) reads a qualified leaf's tail only for a `__vs` tail or a vocabulary word (boot.vs $st_resolve,
+;; $lk_vocab_word: frame-create, object-assign), so the runtime's bare call never reaches it. `user` keeps the refusal,
+;; and so do the tail-read vocabulary words and lookup-value / make-fn-value (THE SESSION binds their loaded twins).
+;; MEASURED before (usermanager on the default core, THE SESSION): selmer.filters' `(defn parse-number …)` stopped the
+;; compile, `E 5 2347 2 … reserved name: parse-number is a runtime internal (it implements a wide number literal)`.
+(defn link-word-free-in-ns? [nsn nm]
+  (and (not (= nsn "user"))
+       (or (= nm "less-than") (= nm "greater-than") (= nm "less-or-equal") (= nm "greater-or-equal")
+           (= nm "values-equal") (= nm "values-not-equal") (= nm "number-zero?") (= nm "number-positive?")
+           (= nm "number-negative?") (= nm "throw-error") (= nm "try-runtime") (= nm "make-variadic-fn")
+           (= nm "make-arity-fn") (= nm "seq-rest") (= nm "parse-number") (= nm "array-push"))))
 (defn reserved-name-message [nsn nm]
   (if (or (nil? nsn) (string-starts-with? nsn "vs."))
     nil
     (let [impl (reserved-runtime-name nm)]
       (cond
+        (and impl (link-word-free-in-ns? nsn nm))
+          nil
         impl
           (str "reserved name: " nm " is a runtime internal (it implements " impl "); choose another name")
         ;; Clojure's true special forms (head-never-shadowed?: def if do let* fn* …) are no Vars, so a namespace may define
@@ -22167,14 +22275,16 @@
       (and (cljs-lowering? ns) (cljs-type-form? form ns)) true
       (java-type-part form 3 ns 3) true
       :else false)))
+;; THE DEFN'S VAR STORE: `(vs.core/rt-var-set! "ns/f" ns/f)`, the form ses-defn-store puts after a top-level defn — a
+;; head ses-load-now? loads (its record names ns/f, so the lazy install brings the defn in, and its run stores the fn)
+(defn ses-var-store? [hs hn] (and (= hs "vs.core") (= hn "rt-var-set!")))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
 ;; file defined before it; Clojure's compiler has loaded every earlier top-level form by then. A compile runs none of its
-;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), and a VALUE def —
-;; `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its init runs at compile time). A
-;; fn def a macro body calls is reached by the loader's lazy install from the macro's own records, so it needs no load
-;; of its own; a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
+;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), the store of a defn's fn
+;; in its Var (ses-defn-store, below), and a VALUE def — `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its
+;; init runs at compile time); a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
 ;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
   (if @ses-saw-defmacro
@@ -22185,7 +22295,7 @@
             hs (reader-symbol-ns h)
             core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
         (cond
-          (not core?) (ses-class-decl? hs hn)
+          (not core?) (or (ses-var-store? hs hn) (ses-class-decl? hs hn))
           (= hn "defmacro") true
           (= hn "def")
             (if (< (form-count form) 3)
@@ -22227,8 +22337,15 @@
           ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
           (= hn "ns") true
           (= hn "in-ns") true
-          ;; a deftype that declares a class loads (ses-type-decl?, above)
-          (= hn "deftype") (ses-type-decl? form)
+          ;; a deftype or defrecord loads, whether it declares a class (ses-type-decl?, above) or not: Clojure's compiler
+          ;; defines the type before the next form, so a macro may construct one — clout's route-compile builds a
+          ;; CompiledRoute record while compojure's GET expands. MEASURED before (dev image
+          ;; d73a1de7f5f302a5-01674f860ea346b1, `session lazy macros`): (defrecord CR [a b]) then a macro calling
+          ;; (->CR "/" 7) trapped the image (`unreachable`), a defrecord was never asked (no arm), a plain deftype
+          ;; answered false; the same deftype implementing a definterface loaded and the macro built it. usermanager's
+          ;; `vs run` trapped so at its route table (`(GET "/" [] …)`, after form 2909)
+          (= hn "deftype") true
+          (= hn "defrecord") true
           ;; … and so does every defprotocol, the declaration such a deftype's protocol blocks extend: Clojure's compiler
           ;; has evaluated a top-level defprotocol before the next form. MEASURED before (2026-11-24, CP19 dev image
           ;; 57a116925c9a1b71, `session lazy macros library`, interop.vs first): `(defprotocol IG (-unwrap [this]))` then
@@ -22249,6 +22366,28 @@
 ;; MEASURED before (specs/macro/sem/top1.vs, JVM Clojure 1.12.0 against dev image ae8b9e05): `(do (defmacro t1 [] 5)
 ;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
 ;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
+;; THE DEFN'S VAR (ses-top-forms' defn arm): a top-level `(defn f …)` / `(defn- f …)` — the head bare — is
+;; `(clojure.core/defn f …)` then `(vs.core/rt-var-set! "ns/f" ns/f)`, so a macro that reads f through its Var by name
+;; — `(resolve 'ns/f)`, `#'ns/f` — gets the fn, as Clojure's compiler, which has loaded every earlier form, gives it.
+;; A defn links by name and stores no Var root; the lazy install reaches it from a record's leaves and runs none of its
+;; records; the store form loads (ses-var-store?), one load a defn, and the program runs it too. The qualified head
+;; stands when asked again. Else nil. MEASURED before (dev image d73a1de7f5f302a5-2edc28f8ca054fcb, `session lazy
+;; macros`): (defn cap-h …) then a macro calling @(resolve 'pm.misc/cap-h) threw `pm.misc/cap-h` (rt-var-find of the
+;; name nil; the by-name call reaches only the image's own names) while a direct call answered; with
+;; `(def _ (vs.core/rt-var-set! "pm.misc/cap-h" pm.misc/cap-h))` after it, both @(resolve …) and @#'… answered.
+;; usermanager's `vs run` stopped so at camel-snake-kebab's defconversion (form 2558).
+(defn ses-defn-store [form h hn ns]
+  (let [nm (if (> (form-count form) 2) (form-nth form 1) nil)]
+    (if (and (nil? (reader-symbol-ns h)) (or (= hn "defn") (= hn "defn-"))
+             (reader-symbol? nm) (nil? (reader-symbol-ns nm)))
+      (let [nsn (vs.analyzer-scope/nsc-name ns)
+            n (reader-symbol-name nm)]
+        (make-list
+          (accumulator-2
+            (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym hn "clojure.core")) form 1 (form-count form)))
+            (make-list (accumulator-3 (vs.reader-host/sym "rt-var-set!" "vs.core") (str nsn "/" n)
+                                      (vs.reader-host/sym n nsn))))))
+      nil)))
 (defn ses-top-forms [form scope ns]
   (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
@@ -22258,6 +22397,8 @@
       (cond
         (and (= hn "do") (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core")))
           (make-list (mx-acc-from form 1 (form-count form)))
+        (and (nil? hs) (or (= hn "defn") (= hn "defn-")))
+          (ses-defn-store form h hn ns)
         (not (nil? (mx-macro-for-head h ns)))
           (make-list (accumulator-1 (rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
                                                   form hn)))
@@ -22335,6 +22476,7 @@
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
+        _ (vs.core/prog-h-svc-arm!)   ;; THE SERVICE ARM'S MARK (core.vs prog-h-name-var): this process is THE SESSION
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
