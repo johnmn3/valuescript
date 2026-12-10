@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/td-conj-call?
+source src/vs/analyzer.vs
+span sha256:82e2f45d1e5aeb0299e82e21fd38bacb5727b0b7de98a467f42126aa4aee812f 81
+module fn fn.wasm sha256:f06ba6b729c5fbd8a90ad387e2b226889426970b26ac4239cc2478eef31fa9ed 1357 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "conj!"
+leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 4 "vs.analyzer/java-lowering?"
+leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/td-head?
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

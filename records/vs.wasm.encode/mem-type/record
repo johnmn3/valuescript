@@ -1,12 +1,14 @@
 vs-record 1
 name vs.wasm.encode/mem-type
 source src/vs/wasm/encode.vs
-span sha256:9132de9acce9e9c1eb0e46a00abae266d140d29b26f6f8e8ccb582e4b8c1be50 167
-module fn fn.wasm sha256:80c4d11a1a3deebaf30e29159e706f5602018faa96e47a075968192a747ec49f 1175 kind=1
+span sha256:3e8f807c8ac975704cb4687f7dc98a00931ccee9c3352c5d742dbb480dd01515 227
+module fn fn.wasm sha256:14e6bebf4768260f0c964da9a6735d3fdab198e80f5d45326198c8d4fb8c9ba5 1516 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x02:f64"
-leaf fn 2 "\x02:i64"
-leaf fn 3 "\x02:f32"
-leaf fn 4 "\x02:i32"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "less-or-equal"
+leaf fn 4 "\x02:i64"
+leaf fn 5 "\x02:f32"
+leaf fn 6 "\x02:i32"
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

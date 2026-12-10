@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-kvlit-ufi
+source src/vs/jit_wasm.vs
+span sha256:e322425468fe43b58cae7e1fe8b4c4398442465263cf757e9839955300a5cb01 85
+module fn fn.wasm sha256:b339f94d6a6dd4891556c2d5578e041fc549e9bda5b2b6cb416ada8704e7ced1 535 kind=1
+leaf fn 0 "values-equal"
+inline vs.jit-wasm/wu-fi-d2
+inline vs.jit-wasm/wu-fi-d4
+inline vs.jit-wasm/wu-fi-d6
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

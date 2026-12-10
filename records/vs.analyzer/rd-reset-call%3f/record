@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/rd-reset-call?
+source src/vs/analyzer.vs
+span sha256:95ba809a2f8b9ebfd3a3403459ba07055752104ea4a0668e5810bf96bd599149 83
+module fn fn.wasm sha256:1de615d91344dc60707ff27b8b32ab32162031723c6ed24a731240eda1e75e71 1358 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 4 "vs.analyzer/java-lowering?"
+leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer/td-head?
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

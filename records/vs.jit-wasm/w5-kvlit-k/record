@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-kvlit-k
+source src/vs/jit_wasm.vs
+span sha256:75245cd82ad0b8713ada84d061d9cc55432004cbfdde3ff1f45cf9c8664d6a8d 824
+module fn fn.wasm sha256:1742df95135ad7b294708f4b8448485feedd95dbab3a2c68a6422535e367ce30 1878 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "items"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "vs.jit-wasm/w5-ah-cand-kind?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/vec-item
+layout value
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f

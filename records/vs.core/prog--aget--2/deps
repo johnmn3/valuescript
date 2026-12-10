@@ -2,7 +2,9 @@
 >=
 vs.core/-c2-get3
 vs.core/prog-h-aget-nil
+vs.core/rt-aget-door
 vs.core/rt-aget1
 vs.core/rt-map?
 vs.core/rt-nil
+vs.core/rt-same?
 vs.macros/defn-core

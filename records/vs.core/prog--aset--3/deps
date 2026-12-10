@@ -5,7 +5,9 @@ vs.core/prog-h-ea?
 vs.core/prog-h-throwable
 vs.core/rt-acc-set
 vs.core/rt-acc?
+vs.core/rt-aset-door
 vs.core/rt-idx
 vs.core/rt-jstype
+vs.core/rt-same?
 vs.core/rt-store!
 vs.macros/defn-core

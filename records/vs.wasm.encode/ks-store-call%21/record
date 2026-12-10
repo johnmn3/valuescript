@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/ks-store-call!
 source src/vs/wasm/encode.vs
-span sha256:95488f666b95544b7c299a1066ef19c8454ef7e482f7c9e0739e0c7b7a2bfaa2 594
-module fn fn.wasm sha256:0faeffd1df937ca9b911f47c2a2c13472e4ed25fe133de9a6f8d5c3f66452595 1802 kind=1
+span sha256:71efce23a3c4972c9c75e26a00bf49ee9af2e9db468beb72d246110e4f5f2479 760
+module fn fn.wasm sha256:1459e0ddef2d37e6dc753d7754563fbad8be27a0f0e3a7f50e7d085f20b6adf5 2046 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01ks_store32"
 leaf fn 2 "vs.wasm.encode/ks-call!"
@@ -29,4 +29,4 @@ leaf fn 22 "throw-error"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 layout value
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383 cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f
