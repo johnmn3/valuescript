@@ -663,6 +663,11 @@
 
 (defn- say [& xs] (println (str "VS-BUILD " (apply str xs) " (" (et-clock (System/currentTimeMillis)) ")")))
 
+(defn- cache-home
+  "the cache directory as the front names it (vs.main.build/cache-home): XDG_CACHE_HOME, else HOME/.cache"
+  []
+  (let [x (System/getenv "XDG_CACHE_HOME")] (if (and x (not= x "")) x (str (or (System/getenv "HOME") "") "/.cache"))))
+
 (defn- mkdirs! [p] (loop [i 1] (let [j (mp/index-of p "/" i)] (when (>= j 0) (mp/mkdir! (.slice p 0 j)) (recur (inc j))))) (mp/mkdir! p))
 
 (defn- last-line
@@ -1517,7 +1522,10 @@
                             (str w "/dev-link.log")))
           (do (say "dev image link FAILED (" w "/dev-link.log)") false)
           :else
-          (let [c (str (or (System/getenv "HOME") "") "/.cache/vs-hosts/dev-image/" key)]
+          ;; the cache the front reads (vs.main.build/cache-home: XDG_CACHE_HOME, else HOME/.cache). MEASURED before
+          ;; (2026-12-10 6:49 PM ET, the collation landing, XDG_CACHE_HOME set): this wrote HOME/.cache alone, which the
+          ;; front never reads there, and the write died "cannot write /root/.cache/vs-hosts/dev-image/…/byform.wasm"
+          (let [c (str (cache-home) "/vs-hosts/dev-image/" key)]
             (mkdirs! c)
             (doseq [[f t] [["byform.wasm" "valuescript-dev.wasm"] ["byform.symtab" "valuescript-dev.symtab"]]]
               (file/write-file (str k "/" t) (file/read-file (str d "/" f)))
@@ -1806,7 +1814,7 @@
         img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")]
               (cond (and v (not= v "")) v
                     landed? landed
-                    :else (str home "/.cache/vs-hosts/dev-image/" key16 "/byform.wasm")))
+                    :else (str (cache-home) "/vs-hosts/dev-image/" key16 "/byform.wasm")))
         _ (when (not (exists? img))
             (eprint "eve-mint: no macro image at " img " (run any `vs run` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)")
             (System/exit 2))
