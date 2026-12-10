@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:e47f92869d82f71ee729aeb43f752c1f9371fd10dbf364678df3a989539d8130 6736
-module fn fn.wasm sha256:a03895bbd269eab45d06a3c7939f4a6a7c53b2ae7c41e4d7bfe001cf6c180d20 7030 kind=1
+span sha256:c1c6d52383237bef033fd80f20c0935c7b2b57cb12f5eedff7d1d9d60f73afbf 5891
+module fn fn.wasm sha256:7f24f0eabdff3c1827720b52cb59ddc5279637081a965a15286952444dca4d43 7041 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,15 +12,15 @@ leaf fn 5 "js-nth"
 leaf fn 6 "clojure.core"
 leaf fn 7 "values-equal"
 leaf fn 8 "cljs.core"
-leaf fn 9 "register-class!"
-leaf fn 10 "vs.interop"
-leaf fn 11 "vs.cljs"
-leaf fn 12 "vs.core/prog-h-load-ns"
-leaf fn 13 "vs.analyzer-scope/nsc-registered"
-leaf fn 14 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 15 "defmacro"
-leaf fn 16 "defn"
-leaf fn 17 "defn-"
+leaf fn 9 "vs.core"
+leaf fn 10 "rt-var-set!"
+leaf fn 11 "register-class!"
+leaf fn 12 "vs.interop"
+leaf fn 13 "vs.cljs"
+leaf fn 14 "vs.core/prog-h-load-ns"
+leaf fn 15 "vs.analyzer-scope/nsc-registered"
+leaf fn 16 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 17 "defmacro"
 leaf fn 18 "def"
 leaf fn 19 "fn"
 leaf fn 20 "fn*"
@@ -45,5 +45,6 @@ leaf fn 38 "defprotocol"
 inline vs.analyzer/ses-class-decl?
 inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
+inline vs.analyzer/ses-var-store?
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

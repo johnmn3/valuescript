@@ -2,9 +2,11 @@ vs-record 1
 name vs.core/prog--mapv--3
 source src/vs/core.vs
 span sha256:57c59d0b0c2ccde1ca803587ef6dec10cdc35d88c41a8496f8e97d6fb6788d4f 72
-module fn fn.wasm sha256:80a90b684c828d2ebacc37b4666d657837d9ce47f387125cd1cf50acb7ecfb60 408 kind=1
-leaf fn 0 "vs.core/prog--map--3"
-leaf fn 1 "vs.core/rt-items"
-leaf fn 2 "vs.core/rt-accvec"
+module fn fn.wasm sha256:0f8f555226022510f966aab15373472aa55fa90433f1238810c4fcc298c946bb 447 kind=1
+leaf fn 0 "vs.core/prog-h-jview"
+leaf fn 1 "vs.core/prog-h-hof-lzmap2"
+leaf fn 2 "vs.core/rt-items"
+leaf fn 3 "vs.core/rt-accvec"
+inline vs.core/prog--map--3
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

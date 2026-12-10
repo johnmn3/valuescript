@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/rk_slot
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:27f1075238ae42a56ae26fba733c6d00ec215cda716b13c65e0498da0d6d11db 1683
-module kbody k1.body sha256:1084f3744bef65ee7bea1c6793a67edc888b1f883401225769ad0184e1528d2f 248 mode=k1
+span sha256:7d503806bf8518d4c39e234b991beba2527028916e505d1bfd70251b4397947d 2087
+module kbody k1.body sha256:ab5c3e156b81d436a056e4cc639e7b55a74eff89659ab655c59dcb6bbb050387 275 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-slot"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

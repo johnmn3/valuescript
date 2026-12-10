@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_tally_store
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:06960d739f4101b17c4c76dda8fa623a0799f4012af78f2cced210ebb36a704c 134
-module kbody k1.body sha256:3e432e21e6f95cad4e376956104a7418f8ef2543feeddabfa8bbe3b107441845 14 mode=k1
+module kbody k1.body sha256:6ebc07969adde2e4f4eb9cf9dd11ae8c7d3da2c479d82fc641dbc34bfe49a06c 14 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-tally-store!"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

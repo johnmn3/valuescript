@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
-module fn fn.wasm sha256:dc894a36014f26e80c83e9443864c13da6364f36152a47ba5596e3db8762fdb9 6390 kind=1
+module fn fn.wasm sha256:3a08a8607c38fb250adbd3270abffe3a8c2df55386ee7023beb32147425d4f84 5966 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/vs-def"
@@ -34,40 +34,37 @@ leaf fn 27 "loop*"
 leaf fn 28 "recur"
 leaf fn 29 "vs.analyzer/vs-recur"
 leaf fn 30 "quote"
-leaf fn 31 "vs.analyzer/quote-meta-wrap"
-leaf fn 32 "vs.analyzer/sq-normalize"
-leaf fn 33 "vs.analyzer/auto-kw-normalize"
-leaf fn 34 "vs.analyzer/vs-analyze-literal"
-leaf fn 35 "throw"
-leaf fn 36 "try"
-leaf fn 37 "vs.analyzer/try-refusal"
-leaf fn 38 "vs.analyzer/top-try-load-form"
-leaf fn 39 "vs.analyzer/vs-try-core"
-leaf fn 40 "new"
-leaf fn 41 "vs.analyzer/vs-new"
-leaf fn 42 "set!"
-leaf fn 43 "vs.analyzer/cljs-set-form"
-leaf fn 44 "vs.analyzer/native-cell-set-form"
-leaf fn 45 "vs.analyzer/vs-set-host!"
-leaf fn 46 "ns"
-leaf fn 47 "vs.analyzer/vs-ns"
-leaf fn 48 "var"
-leaf fn 49 "vs.analyzer/vs-var"
-leaf fn 50 "js*"
-leaf fn 51 "vs.analyzer/analyze-tail"
-leaf fn 52 "vs.analyzer/form-vec"
-leaf fn 53 "js-await"
-leaf fn 54 "letfn"
-leaf fn 55 "vs.analyzer/letfn-specs-valid"
-leaf fn 56 "vs.analyzer/cljs-letfn-form"
-leaf fn 57 "vs.analyzer/vs-letfn-core"
-leaf fn 58 "defprotocol"
-leaf fn 59 "vs.analyzer/vs-defprotocol"
-leaf fn 60 "deftype"
-leaf fn 61 "vs.analyzer/vs-deftype"
-leaf fn 62 "extend-type"
-leaf fn 63 "vs.analyzer/vs-extend-type"
-leaf fn 64 "vs.analyzer/vs-unported-throw"
+leaf fn 31 "vs.analyzer/vs-quote"
+leaf fn 32 "throw"
+leaf fn 33 "try"
+leaf fn 34 "vs.analyzer/try-refusal"
+leaf fn 35 "vs.analyzer/top-try-load-form"
+leaf fn 36 "vs.analyzer/vs-try-core"
+leaf fn 37 "new"
+leaf fn 38 "vs.analyzer/vs-new"
+leaf fn 39 "set!"
+leaf fn 40 "vs.analyzer/cljs-set-form"
+leaf fn 41 "vs.analyzer/native-cell-set-form"
+leaf fn 42 "vs.analyzer/vs-set-host!"
+leaf fn 43 "ns"
+leaf fn 44 "vs.analyzer/vs-ns"
+leaf fn 45 "var"
+leaf fn 46 "vs.analyzer/vs-var"
+leaf fn 47 "js*"
+leaf fn 48 "vs.analyzer/analyze-tail"
+leaf fn 49 "vs.analyzer/form-vec"
+leaf fn 50 "js-await"
+leaf fn 51 "letfn"
+leaf fn 52 "vs.analyzer/letfn-specs-valid"
+leaf fn 53 "vs.analyzer/cljs-letfn-form"
+leaf fn 54 "vs.analyzer/vs-letfn-core"
+leaf fn 55 "defprotocol"
+leaf fn 56 "vs.analyzer/vs-defprotocol"
+leaf fn 57 "deftype"
+leaf fn 58 "vs.analyzer/vs-deftype"
+leaf fn 59 "extend-type"
+leaf fn 60 "vs.analyzer/vs-extend-type"
+leaf fn 61 "vs.analyzer/vs-unported-throw"
 inline vs.analyzer/vs-do
 inline vs.analyzer/vs-fn*
 inline vs.analyzer/vs-js*
@@ -75,9 +72,8 @@ inline vs.analyzer/vs-js-await
 inline vs.analyzer/vs-let
 inline vs.analyzer/vs-letfn
 inline vs.analyzer/vs-loop*
-inline vs.analyzer/vs-quote
 inline vs.analyzer/vs-set!
 inline vs.analyzer/vs-throw
 inline vs.analyzer/vs-try
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

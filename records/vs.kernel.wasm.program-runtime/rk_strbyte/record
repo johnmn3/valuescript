@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_strbyte
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fd383ab665dacd8c6070e03626ce91cb085786b5b79c6a3d342f7a23ef4fed5a 116
-module kbody k1.body sha256:3f424ce73a4f8d6c34fe77e1eb960a473d102960a7f6c0adfa74a9c2d37044ea 15 mode=k1
+module kbody k1.body sha256:7d5fefade7c39c94548824cc465e6d78f639f4a5bfd56d076d3118c7dc1b06ee 15 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-str-byte-at"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

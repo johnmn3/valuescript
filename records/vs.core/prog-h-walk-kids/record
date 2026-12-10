@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-walk-kids
 source src/vs/core.vs
 span sha256:b4207591abe854c70867e4d4625d97bab0d72c35332034c5d23dfd4834ef094d 878
-module fn fn.wasm sha256:8864dbec091baf81cc1f8b1a5a3a0063e7f7df81b56d1c1d0fdbb9f25250865f 3473 kind=1
+module fn fn.wasm sha256:8458383e52ac51c1964e5ad276c06ddd02ae8ccd1710234b6408b6da7bf2e6c5 3882 kind=1
 leaf fn 0 "vs.core/prog--coll?--1"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/prog--seq"
@@ -46,9 +46,14 @@ leaf fn 39 "vs.core/prog-h-throwable"
 leaf fn 40 "throw-error"
 leaf fn 41 "vs.core/prog-h-coll-empty"
 leaf fn 42 "vs.core/rt-meta-carry"
-leaf fn 43 "vs.core/prog--into"
+leaf fn 43 "vs.core/prog-h-jview"
+leaf fn 44 "vs.core/rt-items"
+leaf fn 45 "vs.core/rt-lix"
+leaf fn 46 "vs.core/rt-hof-len"
+leaf fn 47 "vs.core/rt-hof-at"
 inline vs.core/prog--empty--1
+inline vs.core/prog--into
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

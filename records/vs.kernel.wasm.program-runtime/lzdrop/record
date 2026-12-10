@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lzdrop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e2d7f5bc899ac37de3b3ccf783ddb627689f8fadf24f068f40a057cf2a16cfed 465
-module kbody k1.body sha256:a65ba638a4cd164aeb0cc0e4aa2732fbebc983920cb8e9d6b4969a24ccdbdb35 99 mode=k1
+module kbody k1.body sha256:0b62e93b0e834c9cfbbe63a42b8d0e868dd4377ebdde34677d0791fad0e2a12a 99 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

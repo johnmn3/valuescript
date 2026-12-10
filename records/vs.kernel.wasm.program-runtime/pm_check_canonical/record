@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_check_canonical
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5646b439b30c3c13e183cb99d1793498c4ff960359231b4b4bbf5578788d2434 364
-module kbody k1.body sha256:2aa5db5e753c16d14efca5ea8c471ddfad582a552ebd6c3667e7b7fe0b184dff 57 mode=k1
+module kbody k1.body sha256:a99a670aaf39c2a3b443b040be89fa802edc27a7252965ad42c06e59b516de32 57 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-check-canonical"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

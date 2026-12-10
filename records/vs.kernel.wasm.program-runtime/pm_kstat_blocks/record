@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_kstat_blocks
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4d13fd3e6f3a3fc93307820ec5e1e95c4bac50dfbf5d5500ad1d199c665b5392 251
-module kbody k1.body sha256:b77192184c2fc84958d73b75ef91038b3e0750a19fb923aa63b3fa8bb9cd70ee 27 mode=k1
+module kbody k1.body sha256:b80ed58af8aa7750055e4116c85317cf7d76f249f9cc28a6de194e2e2c2179a1 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-blocks"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

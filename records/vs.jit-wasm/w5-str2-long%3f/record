@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-str2-long?
+source src/vs/jit_wasm.vs
+span sha256:8210c29aca9679c59961b2bcd3db050159cbe531bab983635a36c9410e5f7e6f 227
+module fn fn.wasm sha256:61670db5137ab2dc56df1e5a604d67a579c0351a4a2d26e3013747990a005db5 1247 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "vs.core/rt-str2-door"
+leaf fn 6 "vs.jit-wasm/w5-rung-mt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

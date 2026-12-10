@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-top-forms
 source src/vs/analyzer.vs
-span sha256:337efb9940c3e553e80fca63d86bad8f115a7fc3bb7de534b22452e16244e52c 754
-module fn fn.wasm sha256:486fa30409445a13c91c757039a9ca5f2128c75e376b681519fec8ab218f592e 3057 kind=1
+span sha256:b86ec70e6a61fe467ede550c2bacdcd289ffe527f3ad40d67d617ab27bd04584 852
+module fn fn.wasm sha256:0d15538d6bf08aecb272c7003d77a4fde95687e03831ea2d5bcddfd1e92a8fc0 3459 kind=1
 leaf fn 0 "f"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
 leaf fn 2 "vs.core/rt-str-hash32"
@@ -24,13 +24,16 @@ leaf fn 17 "cljs.core"
 leaf fn 18 "vs.analyzer/reader-accum-new"
 leaf fn 19 "vs.analyzer/reader-accum-push"
 leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "vs.analyzer/mx-macro-ref-for-head"
-leaf fn 22 "vs.analyzer/auto-kw-normalize"
-leaf fn 23 "vs.analyzer/mx-expand"
-leaf fn 24 "vs.analyzer/rt-loc-macro"
+leaf fn 21 "defn"
+leaf fn 22 "defn-"
+leaf fn 23 "vs.analyzer/ses-defn-store"
+leaf fn 24 "vs.analyzer/mx-macro-ref-for-head"
+leaf fn 25 "vs.analyzer/auto-kw-normalize"
+leaf fn 26 "vs.analyzer/mx-expand"
+leaf fn 27 "vs.analyzer/rt-loc-macro"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-gensym-form!
 inline vs.analyzer/mx-macro-for-head
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

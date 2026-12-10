@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ses-defn-store
+source src/vs/analyzer.vs
+span sha256:7353548120840d38a54b81be7428040553829974c07203be31a9817b1eceadd5 667
+module fn fn.wasm sha256:bae16ae7f9c4da97ced7c3d0ffb8876ca0690d2df2786e044e1f6fe70d8023c6 1869 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "defn"
+leaf fn 3 "values-equal"
+leaf fn 4 "defn-"
+leaf fn 5 "vs.analyzer-scope/nsc-name"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "rt-var-set!"
+leaf fn 12 "vs.core"
+leaf fn 13 "/"
+leaf fn 14 "str"
+inline vs.analyzer/accumulator-1
+inline vs.analyzer/accumulator-2
+inline vs.analyzer/accumulator-3
+inline vs.analyzer/mx-acc-onto
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

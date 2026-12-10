@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--union--&
 source src/vs/core.vs
 span sha256:1a08ab081fcac58d7530ef2befe64253c4de7df822a347dcdb27a6b9f8f2762a 632
-module fn fn.wasm sha256:e51ba05ba1f66270978c2227dc4e5b2f9f98df10b853302e67105e95d61931f1 2353 kind=1
+module fn fn.wasm sha256:a8b29a2360fa551ab90328345204024c1b16d88dd5c183df7ca37231715fde73 3360 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
@@ -14,9 +14,13 @@ leaf fn 7 "vs.core/rt-seqn"
 leaf fn 8 "vs.core/rt-nil"
 leaf fn 9 "vs.core/rt-setof"
 leaf fn 10 "vs.core/prog--nth--3"
-leaf fn 11 "vs.core/prog--into"
-leaf fn 12 "vs.core/prog-h-cset-maxi"
+leaf fn 11 "vs.core/prog-h-jview"
+leaf fn 12 "vs.core/rt-hof-len"
+leaf fn 13 "vs.core/rt-hof-at"
+leaf fn 14 "vs.core/prog--conj"
+leaf fn 15 "vs.core/prog-h-cset-maxi"
 inline vs.core/prog--hash-set--0
+inline vs.core/prog--into
 inline vs.core/prog-h-cset-count
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

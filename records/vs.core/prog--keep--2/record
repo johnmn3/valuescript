@@ -2,20 +2,8 @@ vs-record 1
 name vs.core/prog--keep--2
 source src/vs/core.vs
 span sha256:3208019777bcccd1ae28f3afa75e5b9b0146904b9d044aa9bf6e72bcedd8b92d 64
-module fn fn.wasm sha256:4ef3213974edd440a47b736c3e5b998df879dae49ca02c8c61a6f06b72bb1f7e 1324 kind=1
-leaf fn 0 "clojure.lang.Seqable"
-leaf fn 1 "seq"
-leaf fn 2 "vs.core/prog-h-iface-method"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-sorted?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 " vs-jview"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/prog-h-lzhof"
-inline vs.core/prog-h-jview
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+module fn fn.wasm sha256:d49b828824d465204eda6d1ca4def7d7a14ca1934338e301596eae3d37f2f4b4 391 kind=1
+leaf fn 0 "vs.core/prog-h-jview"
+leaf fn 1 "vs.core/prog-h-lzhof"
+layout none
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

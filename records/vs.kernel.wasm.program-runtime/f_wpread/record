@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f_wpread
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:242cd465a75f05cff470030145753acd7e6eb9017858b3fbcb60797fcf555996 1063
-module kbody k1.body sha256:ccad7e8088da31855f9c6b690970a58d8ec073dd1296c5bb7a98e570a36f8a2d 211 mode=k1
+module kbody k1.body sha256:996744f799ba4fb81b4933464fad1615d1382b606b1eadad74f95f24eb48b3ec 211 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/pread!/4"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

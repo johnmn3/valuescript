@@ -1,9 +1,13 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 40 1 59 vs.jit-wasm/ir-call-argc
-b0+172 2 1 37 1 62
-b0+180 2 1 32 1 96 and
-b0+266 2 1 66 1 87 vs.jit-wasm/w5-ident-name?
-b0+768 2 1 63 1 95
-b0+774 2 1 32 1 96 and
-b0+778 0 0 0 0 0
+b0+11 2 2 11 2 30 vs.jit-wasm/ir-call-argc
+b0+172 2 2 8 2 33
+b0+180 2 2 3 2 118 and
+b0+266 2 2 41 2 62 vs.jit-wasm/w5-ident-name?
+b0+768 2 2 38 2 70
+b0+774 2 2 34 2 117 or
+b0+863 2 2 74 2 96
+b0+869 2 2 71 2 116
+b0+875 2 2 34 2 117 or
+b0+876 2 2 3 2 118 and
+b0+880 0 0 0 0 0

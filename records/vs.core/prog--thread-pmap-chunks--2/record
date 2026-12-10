@@ -2,15 +2,18 @@ vs-record 1
 name vs.core/prog--thread-pmap-chunks--2
 source src/vs/core.vs
 span sha256:ecb9e446d23fcdfcbcfdcad7830675e4ebd69223bcc72ecf9c13db2cffdaa62d 222
-module fn fn.wasm sha256:ca8dd910fa239bd1dc1d2e23f4e76f8d4babf5d45e219715d1a0caf7a9a64c7d 780 kind=1
+module fn fn.wasm sha256:5952985600db788254d93c88fd948022c76cf621493495eb53f002b7dfe57201 850 kind=1
 module clo-5c95c49276cb51de clo-5c95c49276cb51de.wasm sha256:74f939f8356dbe2200de350c36dccf1564091894183d4eae3e32380565c12d0f 392 kind=1 cid=clo-5c95c49276cb51de capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-count"
 leaf fn 2 "less-than"
 leaf fn 3 "vs.core/prog-h-worker?"
 leaf fn 4 "clo-5c95c49276cb51de"
-leaf fn 5 "vs.core/prog--mapv"
-leaf fn 6 "vs.core/prog-h-par-dispatch"
+leaf fn 5 "vs.core/prog-h-jview"
+leaf fn 6 "vs.core/prog-h-hof-each"
+leaf fn 7 "vs.core/rt-accvec"
+leaf fn 8 "vs.core/prog-h-par-dispatch"
 leaf clo-5c95c49276cb51de 0 "vs.core/prog-h-par-stat!"
+inline vs.core/prog--mapv
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

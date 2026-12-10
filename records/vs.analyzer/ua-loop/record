@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/ua-loop
 source src/vs/analyzer.vs
-span sha256:406b1ff017babcd8fd0511f4552baa5f25717f1268caf0d002bacb0f4eb38620 5454
-module fn fn.wasm sha256:c735550e6f3d5d5f4e1757cc3e3025ee3279f16a4aa0f343b3bf6606095f925a 7583 kind=1
-module clo-a3253789a01a316d clo-a3253789a01a316d.wasm sha256:8271398930cdcd7deb3ec70d528c74535db6b492a15a7cf18de4c17e292ceb58 436 kind=1 cid=clo-a3253789a01a316d capc=0 argc=3
+span sha256:f4168790fd949983940f38d8193850ac85ad5170d6b9cbe0f5ab75d9ede87b3e 5655
+module fn fn.wasm sha256:7a8997f0ce4c6caee78bf932aa6d8101b8b8a1147abbe12b2a225ef4987523bd 9167 kind=1
+module clo-bc158339f148e9e9 clo-bc158339f148e9e9.wasm sha256:8271398930cdcd7deb3ec70d528c74535db6b492a15a7cf18de4c17e292ceb58 436 kind=1 cid=clo-bc158339f148e9e9 capc=0 argc=3
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "greater-than"
@@ -15,45 +15,49 @@ leaf fn 7 "dotimes"
 leaf fn 8 "range"
 leaf fn 9 "x--vs-ua"
 leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "e--vs-ua"
-leaf fn 12 "s--vs-ua"
-leaf fn 13 "c--vs-ua"
-leaf fn 14 "i--vs-ua"
-leaf fn 15 "n--vs-ua"
-leaf fn 16 "<"
-leaf fn 17 "+"
-leaf fn 18 "rt-kvec?"
-leaf fn 19 "count"
-leaf fn 20 "vs.analyzer/accumulator-3"
-leaf fn 21 "vs.analyzer/make-list"
-leaf fn 22 "clo-a3253789a01a316d"
-leaf fn 23 "let"
-leaf fn 24 "vs.analyzer/reader-symbol"
-leaf fn 25 "vs.analyzer/ua-read"
-leaf fn 26 "vs.analyzer/accumulator-2"
-leaf fn 27 "vs.analyzer/make-vector"
-leaf fn 28 "if"
-leaf fn 29 "vs.analyzer/accumulator-4"
-leaf fn 30 "seq"
-leaf fn 31 "vs.analyzer/reader-accum-new"
-leaf fn 32 "vs.analyzer/reader-accum-push"
-leaf fn 33 "recur"
-leaf fn 34 "next"
-leaf fn 35 "loop"
-leaf fn 36 "js-length"
-leaf fn 37 "first"
-leaf fn 38 "nth"
-leaf fn 39 "vs.analyzer/ua-block"
-leaf fn 40 "vs.analyzer/ua-rebind"
-leaf fn 41 "vs.analyzer/esc-zh-loop"
-leaf clo-a3253789a01a316d 0 "if"
-leaf clo-a3253789a01a316d 1 "vs.analyzer/reader-symbol"
-leaf clo-a3253789a01a316d 2 "vs.analyzer/accumulator-4"
-leaf clo-a3253789a01a316d 3 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/ua-read"
+leaf fn 12 "vs.analyzer/scope-local"
+leaf fn 13 "js-length"
+leaf fn 14 "vs.analyzer/form-mentions?"
+leaf fn 15 "e--vs-ua"
+leaf fn 16 "s--vs-ua"
+leaf fn 17 "c--vs-ua"
+leaf fn 18 "i--vs-ua"
+leaf fn 19 "n--vs-ua"
+leaf fn 20 "<"
+leaf fn 21 "+"
+leaf fn 22 "rt-kvec?"
+leaf fn 23 "count"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "clo-bc158339f148e9e9"
+leaf fn 27 "let"
+leaf fn 28 "vs.analyzer/reader-symbol"
+leaf fn 29 "vs.analyzer/accumulator-2"
+leaf fn 30 "vs.analyzer/make-vector"
+leaf fn 31 "if"
+leaf fn 32 "vs.analyzer/accumulator-4"
+leaf fn 33 "seq"
+leaf fn 34 "vs.analyzer/reader-accum-new"
+leaf fn 35 "vs.analyzer/reader-accum-push"
+leaf fn 36 "recur"
+leaf fn 37 "next"
+leaf fn 38 "loop"
+leaf fn 39 "first"
+leaf fn 40 "nth"
+leaf fn 41 "vs.analyzer/ua-block"
+leaf fn 42 "vs.analyzer/ua-rebind"
+leaf fn 43 "vs.analyzer/esc-zh-loop"
+leaf clo-bc158339f148e9e9 0 "if"
+leaf clo-bc158339f148e9e9 1 "vs.analyzer/reader-symbol"
+leaf clo-bc158339f148e9e9 2 "vs.analyzer/accumulator-4"
+leaf clo-bc158339f148e9e9 3 "vs.analyzer/make-list"
+inline vs.analyzer/esc-bound-local?
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-loop-binds
+inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tuple
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -38,13 +38,17 @@ vs.jit-wasm/w5-emit-corename-arm
 vs.jit-wasm/w5-emit-dcall
 vs.jit-wasm/w5-emit-ir-ctor
 vs.jit-wasm/w5-emit-jsobj-fold
+vs.jit-wasm/w5-emit-kvlit
 vs.jit-wasm/w5-emit-objmodel-arm
 vs.jit-wasm/w5-emit-reader-ctor
 vs.jit-wasm/w5-emit-spread
 vs.jit-wasm/w5-emit-str-runs
+vs.jit-wasm/w5-emit-str2-long
 vs.jit-wasm/w5-emit-unintern-arm
 vs.jit-wasm/w5-i32-scratch
 vs.jit-wasm/w5-ir-ctor-callee?
+vs.jit-wasm/w5-kvlit-k
+vs.jit-wasm/w5-kvlit-ufi
 vs.jit-wasm/w5-objmodel-arm-argc-ok?
 vs.jit-wasm/w5-reader-ctor-callee?
 vs.jit-wasm/w5-sc-base
@@ -52,6 +56,7 @@ vs.jit-wasm/w5-sc-depth
 vs.jit-wasm/w5-sc-fi-store
 vs.jit-wasm/w5-sc-need
 vs.jit-wasm/w5-sc-on?
+vs.jit-wasm/w5-str2-long?
 vs.jit-wasm/w5-unintern-callee?
 vs.jit-wasm/w5-value-mt
 vs.jit-wasm/w5-wide-fi-d

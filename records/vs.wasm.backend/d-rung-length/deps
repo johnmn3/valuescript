@@ -1,9 +1,12 @@
 <
 vs.compiler-utils/dsl-list1
+vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
 vs.compiler-utils/pair-form
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
+vs.jit-wasm/w5-length-raw-off
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/wu-fi-d1
 vs.macros/defn-core
@@ -14,3 +17,4 @@ vs.wasm.backend/dcall-form
 vs.wasm.backend/gap!
 vs.wasm.backend/host-type
 vs.wasm.backend/lsym
+vs.wasm.backend/rung-s

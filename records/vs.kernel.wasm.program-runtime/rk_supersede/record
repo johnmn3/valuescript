@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_supersede
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:59a41afe87d89e7604c74718faa84ed8c0ed8b35fcc3933c997c68e1d26639f3 142
-module kbody k1.body sha256:92a02df01dfd095d44926d0c4af70712c0de177d7fadd6b50166b59ac0fe7b88 12 mode=k1
+module kbody k1.body sha256:5be9099ea0506ff071e08a162c0d933fc1878b57eaf1a853b6ecb22e823ac9dd 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-supersede"
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

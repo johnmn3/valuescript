@@ -3,7 +3,7 @@ name vs.core/prog-h-pmap-eager
 source src/vs/core.vs
 span sha256:2cf9586693cc9342e1a9efdd4dcbd2140eaa5f50c0b2fbdbc9f67116c7af322b 421
 module fn fn.wasm sha256:7d401248ca8113771b537d20319db013596a1384d5dd76f8c3c1c5ecbfdb1a14 1517 kind=1
-module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:16a10c6f6a8a67ea3e0278ccd400fd07d7f54314a95b5a636bcf149895cd314d 351 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
+module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:7ae68fcaa1caba9e2a9ed30163d0d7c46ea7569c9ce83d2ef88a2f5ac11fcbc3 417 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "clo-3460088ab712e5c8"
@@ -21,7 +21,10 @@ leaf fn 13 "vs.core/rt-hof-len"
 leaf fn 14 "vs.core/rt-hof-at"
 leaf fn 15 "vs.core/rt-accpush"
 leaf fn 16 "vs.core/rt-accvec"
-leaf clo-3460088ab712e5c8 0 "vs.core/prog--mapv"
+leaf clo-3460088ab712e5c8 0 "vs.core/prog-h-jview"
+leaf clo-3460088ab712e5c8 1 "vs.core/prog-h-hof-each"
+leaf clo-3460088ab712e5c8 2 "vs.core/rt-accvec"
+inline vs.core/prog--mapv
 inline vs.core/prog-h-hof-cat
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

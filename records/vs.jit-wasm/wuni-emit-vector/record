@@ -1,18 +1,29 @@
 vs-record 1
 name vs.jit-wasm/wuni-emit-vector
 source src/vs/jit_wasm.vs
-span sha256:fdf61302396fac1f51b26ff8be4fee1948e229d927eef0a5d7e5bbb591ef6ebe 420
-module fn fn.wasm sha256:6def6f2305477428414e93ef85c48c8c8645f1495268eefb1efd546707b6323f 669 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 1 "items"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/w6-emit-host-operand-c"
+span sha256:c38908c71a097aedfe5aed491a6b5d78ead1f011145e99fd11818f045c34673a 632
+module fn fn.wasm sha256:2de0044fd6ea1a1844d2487db5130b42d420ea827ed20722654404912a85a1eb 2129 kind=1
+leaf fn 0 "items"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
+inline vs.jit-wasm/w5-emit-vlit
+inline vs.jit-wasm/w5-vlit-n
+inline vs.jit-wasm/w5-vlit-off
+inline vs.jit-wasm/w5-vlit-ufi
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lngmp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1138b9f8789f39df3df28b50cb75c414f40025c544cd9331f82ced83a889b636 70
-module kbody k1.body sha256:4225fb2be40ef9533276431f311e9b4f761f4ff000737b0ad810a5db758018fb 17 mode=k1
+module kbody k1.body sha256:f53416d1c116f5731dd2434f41202b2d10017f7562221d64c82910155e8eb316 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

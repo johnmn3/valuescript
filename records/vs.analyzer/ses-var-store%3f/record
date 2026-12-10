@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ses-var-store?
+source src/vs/analyzer.vs
+span sha256:7049e57b6748d444d36ed8047a9ec3b44a0b9966d28d26b8f77dff18f61aac76 73
+module fn fn.wasm sha256:5715162dbb460413de270b959d1dd1dba77596b3e6ac7a3ddbafec19381925ed 475 kind=1
+leaf fn 0 "vs.core"
+leaf fn 1 "values-equal"
+leaf fn 2 "rt-var-set!"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

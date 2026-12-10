@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-vmap
 source src/vs/core.vs
 span sha256:c85bb5493da3e2199534b259f516dec640b9fc26fa5e9e357c05897b9921a949 481
-module fn fn.wasm sha256:deea2debe65902b7de01949470304ca97b11847392a1852924bed1f52c167acd 1171 kind=1
+module fn fn.wasm sha256:48c96f570042309eac11514edccbc88aebd9a32c6e920ed5489f2a3a69aafbd7 1694 kind=1
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/rt-lix"
@@ -11,7 +11,17 @@ leaf fn 4 "vs.core/rt-hof-at"
 leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-call2"
 leaf fn 7 "vs.core/prog-h-reduced?"
-leaf fn 8 "vs.core/prog--map"
-leaf fn 9 "vs.core/prog--reduce--3"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "vs.core/rt-sorted?"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.thread/AsyncIterable"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/prog-h-map-async-wasm"
+leaf fn 16 "vs.core/prog-h-jview"
+leaf fn 17 "vs.core/prog-h-lzhof"
+leaf fn 18 "vs.core/prog--reduce--3"
+inline vs.core/prog--map
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

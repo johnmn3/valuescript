@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/cvw-map-names
 source src/vs/analyzer.vs
 span sha256:4932133a17f10cd1fefa8920dafa11942e0393f112b250c37ae5557bf14a02b1 240
-module fn fn.wasm sha256:092f00a854f606892aafddb0d19411bca679e0efd9a2b488052fd40a8415b6d3 1090 kind=1
+module fn fn.wasm sha256:ea263a5383fd975b0051923c2330e7510da7c061326d5dee5c413a6a620a79e4 1245 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.reader/keyword-ns"
-leaf fn 4 "vs.analyzer/vs-kw-text"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 3 "vs.core/rt-kw-text"
+leaf fn 4 "vs.core/prog--namespace--1"
+leaf fn 5 "vs.analyzer/vs-kw-text"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
 inline vs.analyzer/cvw-ukw?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

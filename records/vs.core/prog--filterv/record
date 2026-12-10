@@ -2,21 +2,9 @@ vs-record 1
 name vs.core/prog--filterv
 source src/vs/core.vs
 span sha256:8f266c60afc3d0cab144163b5ebebe6d107dc605d0f9a1fb72c1cf787e8c403e 77
-module fn fn.wasm sha256:0be95b837f72c29e4b627856b6c185c531d58a7ac231725b0235d071b0610aae 1350 kind=1
-leaf fn 0 "clojure.lang.Seqable"
-leaf fn 1 "seq"
-leaf fn 2 "vs.core/prog-h-iface-method"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-sorted?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 " vs-jview"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/prog-h-hof-each"
-leaf fn 13 "vs.core/rt-accvec"
-inline vs.core/prog-h-jview
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+module fn fn.wasm sha256:7622e3bea9a3d60e1b440d3027cab221cfa963552281c9a3209f387668477b4d 417 kind=1
+leaf fn 0 "vs.core/prog-h-jview"
+leaf fn 1 "vs.core/prog-h-hof-each"
+leaf fn 2 "vs.core/rt-accvec"
+layout none
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -5,8 +5,17 @@ vs.jit-wasm/emit-gap
 vs.jit-wasm/w5-emit-as-boxed
 vs.jit-wasm/w5-emit-dcall
 vs.jit-wasm/w5-emit-lng-of
+vs.jit-wasm/w5-i64-const
+vs.jit-wasm/w5-length-raw-off
 vs.jit-wasm/w5-mmap-scratch
+vs.jit-wasm/w5-op
+vs.jit-wasm/w5-rung-s
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wu-fi-d1
+vs.jit.wasm-builder/if-result
+vs.jit.wasm-builder/local-get
 vs.jit.wasm-builder/local-set
+vs.jit.wasm-builder/local-tee
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
 vs.macros/defn-core

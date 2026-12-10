@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-sc-pure?
 source src/vs/jit_wasm.vs
-span sha256:38f6094d4b1c67c680e6fa7863f98297534b326e68b0d9802ef44699111c8c29 1761
-module fn fn.wasm sha256:9c136b074df831d8cb8661e225a9d39241cec4d4a93a3abcee3ec11259e981a3 4318 kind=1
+span sha256:fe4cfa47fc1396b8351c5f2b60bb470a5a6611f37ba6703e4d360bd89ec827df 2262
+module fn fn.wasm sha256:045bd99ab33375050bed837bacb39197600833fc9aeb4aff625e47253a2519f4 5143 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -14,15 +14,20 @@ leaf fn 7 "then"
 leaf fn 8 "else"
 leaf fn 9 "forms"
 leaf fn 10 "vs.jit-wasm/ir-count"
-leaf fn 11 "vs.jit-wasm/w5-sc-numeric-call?"
-leaf fn 12 "vs.jit-wasm/w5-rung-mt"
-leaf fn 13 "vs.jit-wasm/w5-ah-noreturn-callee?"
-leaf fn 14 "identity"
-leaf fn 15 "vs.jit-wasm/w5-sc-mem-pure?"
-leaf fn 16 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 17 "vs.jit-wasm/-ir-node-block?"
-leaf fn 18 "vs.jit-wasm/-ir-slab-get"
-leaf fn 19 "vs.jit-wasm/w5-recur-arg"
+leaf fn 11 "vs.jit-wasm/w5-sc-stmt-pure?"
+leaf fn 12 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 13 "vs.jit-wasm/w5-rung-mt"
+leaf fn 14 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 15 "vs.jit-wasm/w5-sc-ident-call?"
+leaf fn 16 "vs.jit-wasm/uni-callee-name"
+leaf fn 17 "vs.jit-wasm/w5-rung-opname"
+leaf fn 18 "vs.jit-wasm/w5-arr-read-mt"
+leaf fn 19 "identity"
+leaf fn 20 "vs.jit-wasm/w5-sc-mem-pure?"
+leaf fn 21 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 22 "vs.jit-wasm/-ir-node-block?"
+leaf fn 23 "vs.jit-wasm/-ir-slab-get"
+leaf fn 24 "vs.jit-wasm/w5-recur-arg"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -31,7 +36,8 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/recur-argc
+inline vs.jit-wasm/w5-sc-arr-read?
 inline vs.jit-wasm/w5-sc-int-true?
 inline vs.jit-wasm/w5-sc-rung-call?
 layout value
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

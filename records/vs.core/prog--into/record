@@ -2,24 +2,12 @@ vs-record 1
 name vs.core/prog--into
 source src/vs/core.vs
 span sha256:b33dc3189752f44dd974ddcd82e4446e32cdc45c7245ca9824de71c7e618925b 324
-module fn fn.wasm sha256:79e7c010ef04aec40285c90979fd0d6521216dfc61e6540abc971156d0be93d1 1709 kind=1
-leaf fn 0 "clojure.lang.Seqable"
-leaf fn 1 "seq"
-leaf fn 2 "vs.core/prog-h-iface-method"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-sorted?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 " vs-jview"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/rt-items"
-leaf fn 13 "vs.core/rt-lix"
-leaf fn 14 "vs.core/rt-hof-len"
-leaf fn 15 "vs.core/rt-hof-at"
-leaf fn 16 "vs.core/prog--conj"
-inline vs.core/prog-h-jview
+module fn fn.wasm sha256:c973264624cc897ed7fe833143f09de195b0dfee7d8852b7c0f848e714ef9143 794 kind=1
+leaf fn 0 "vs.core/prog-h-jview"
+leaf fn 1 "vs.core/rt-items"
+leaf fn 2 "vs.core/rt-lix"
+leaf fn 3 "vs.core/rt-hof-len"
+leaf fn 4 "vs.core/rt-hof-at"
+leaf fn 5 "vs.core/prog--conj"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

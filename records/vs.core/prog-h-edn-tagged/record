@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-tagged
 source src/vs/core.vs
 span sha256:b895505e7fcf9ccd9be79991e2826339c1da2d082bed76e8f6fc3b517ab67a20 1188
-module fn fn.wasm sha256:9ba6f7873b7d61a7eb1f4e06126225663f8b871d586398513d03592422c687c2 4695 kind=1
+module fn fn.wasm sha256:e9c882d26bf2287eb8ec4fb4c18994aa0fd035191f9424aa232a43bed2666f6e 4726 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -31,32 +31,33 @@ leaf fn 24 "vs.core/prog-h-edn-deftag?"
 leaf fn 25 "#inst "
 leaf fn 26 "vs.core/vs-pr-str"
 leaf fn 27 "vs.core/rt-scat"
-leaf fn 28 "vs.reader/read-string-all"
-leaf fn 29 "vs.core/rt-fc"
-leaf fn 30 "values-equal"
-leaf fn 31 "vs.core/rt-fnth"
-leaf fn 32 "vs.core/prog-h-misc-form-val0"
-leaf fn 33 "vs.core/rt-raw?"
-leaf fn 34 "vs.core/rt-reader-meta-form"
-leaf fn 35 "vs.core/prog--with-meta--2"
-leaf fn 36 "uuid"
-leaf fn 37 "vs.core/rt-str?"
-leaf fn 38 "vs.core/rt-kw?"
-leaf fn 39 "vs.core/prog--parse-uuid--1"
-leaf fn 40 "java.lang.IllegalArgumentException"
-leaf fn 41 "Invalid UUID string: "
-leaf fn 42 "vs.core/prog-h-throwable"
-leaf fn 43 "#uuid data not a string"
-leaf fn 44 "\x02:default"
-leaf fn 45 "No reader function for tag "
-leaf fn 46 "vs.core/rt-num?"
-leaf fn 47 "vs.core/rt-str1"
-leaf fn 48 "vs.core/deferred-text?"
-leaf fn 49 "vs.core/materialise-text!"
-leaf fn 50 "vs.core/prog-h-str1"
-leaf fn 51 "vs.core/rt-call2"
-leaf fn 52 "vs.core/rt-vec0"
-leaf fn 53 "vs.core/rt-vconj-lin"
+leaf fn 28 "vs.reader/make-reader-all"
+leaf fn 29 "vs.reader/vs-read-all"
+leaf fn 30 "vs.core/rt-fc"
+leaf fn 31 "values-equal"
+leaf fn 32 "vs.core/rt-fnth"
+leaf fn 33 "vs.core/prog-h-misc-form-val0"
+leaf fn 34 "vs.core/rt-raw?"
+leaf fn 35 "vs.core/rt-reader-meta-form"
+leaf fn 36 "vs.core/prog--with-meta--2"
+leaf fn 37 "uuid"
+leaf fn 38 "vs.core/rt-str?"
+leaf fn 39 "vs.core/rt-kw?"
+leaf fn 40 "vs.core/prog--parse-uuid--1"
+leaf fn 41 "java.lang.IllegalArgumentException"
+leaf fn 42 "Invalid UUID string: "
+leaf fn 43 "vs.core/prog-h-throwable"
+leaf fn 44 "#uuid data not a string"
+leaf fn 45 "\x02:default"
+leaf fn 46 "No reader function for tag "
+leaf fn 47 "vs.core/rt-num?"
+leaf fn 48 "vs.core/rt-str1"
+leaf fn 49 "vs.core/deferred-text?"
+leaf fn 50 "vs.core/materialise-text!"
+leaf fn 51 "vs.core/prog-h-str1"
+leaf fn 52 "vs.core/rt-call2"
+leaf fn 53 "vs.core/rt-vec0"
+leaf fn 54 "vs.core/rt-vconj-lin"
 inline vs.core/prog--get--3
 inline vs.core/prog--str--1
 inline vs.core/prog--vector--3
@@ -64,4 +65,4 @@ inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-uuid-read
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--filter
 source src/vs/core.vs
 span sha256:f3a1c13d5b2ee48b5932236ad682e567546fde2e92553171deb819458e1cba90 128
-module fn fn.wasm sha256:351d5a8647b91566044dd88cdc3417cb32b107deef752a9e4a553ac2779e0251 1707 kind=1
+module fn fn.wasm sha256:451a1e290581a64038f7a68ffb7e34206c6710eda9adb13d77135984e588649f 892 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,15 +11,8 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/prog-h-filter-async-wasm"
-leaf fn 8 "clojure.lang.Seqable"
-leaf fn 9 "seq"
-leaf fn 10 "vs.core/prog-h-iface-method"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 " vs-jview"
-leaf fn 13 "vs.core/rt-var-find"
-leaf fn 14 "vs.core/rt-call1"
-leaf fn 15 "vs.core/prog-h-lzhof"
+leaf fn 8 "vs.core/prog-h-jview"
+leaf fn 9 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-async-iterable?
-inline vs.core/prog-h-jview
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

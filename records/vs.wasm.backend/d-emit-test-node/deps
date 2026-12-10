@@ -15,6 +15,7 @@ vs.jit-wasm/w5-heapclass-test-fusible?
 vs.jit-wasm/w5-ident-test?
 vs.jit-wasm/w5-int-edge-test?
 vs.jit-wasm/w5-rung-test?
+vs.jit-wasm/w5-same-test?
 vs.jit-wasm/w5-typename-eq?
 vs.macros/and-core
 vs.macros/cond-core
@@ -29,3 +30,4 @@ vs.wasm.backend/d-eqk-box-test
 vs.wasm.backend/d-ident-test
 vs.wasm.backend/d-int-edge-test
 vs.wasm.backend/d-rung-test
+vs.wasm.backend/d-same-test

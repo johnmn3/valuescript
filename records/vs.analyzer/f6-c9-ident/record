@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-ident
 source src/vs/analyzer.vs
 span sha256:e8966794506cbbb1469a01f4af411a241e7fa3eb51a86bd8400cc5f6d8f9b369 653
-module fn fn.wasm sha256:f10080075ec03369bbb7ea145f0e4ba332ee45743ee1ab482b4f6ec8e363e7d6 3670 kind=1
+module fn fn.wasm sha256:9b261ad329e0b093ab2a89a12a2761689d7309be5192d2ef7532d7903a8e2f6f 3706 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "max"
 leaf fn 2 "js-nth"
@@ -13,12 +13,14 @@ leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 7 "clojure.core"
 leaf fn 8 "vs.reader-host/sym"
 leaf fn 9 "-9223372036854775808"
-leaf fn 10 "vs.reader/read-string"
-leaf fn 11 "min"
-leaf fn 12 "9223372036854775807"
-leaf fn 13 "bit-and"
-leaf fn 14 "bit-or"
-leaf fn 15 "bit-xor"
+leaf fn 10 "vs.reader/make-reader"
+leaf fn 11 "vs.reader/vs-read-form"
+leaf fn 12 "min"
+leaf fn 13 "9223372036854775807"
+leaf fn 14 "bit-and"
+leaf fn 15 "bit-or"
+leaf fn 16 "bit-xor"
 inline vs.analyzer/f6-c9-core?
+inline vs.reader/read-string
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

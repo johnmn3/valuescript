@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
 span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-module fn fn.wasm sha256:efc8efd3d7ddc4b58ec26fc19f642e8edf9a4163a05d552981d788558c2f802d 2725 kind=1
+module fn fn.wasm sha256:569edd6e8d2084321196d7b393713b04c2cbe8d692b426d5e3f6790341a4cfce 3214 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:7c547dfe325bab0644301e7e10d1c59f352d50ad6659e989c6a959b7e88cbc1f 1106 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
@@ -33,7 +33,14 @@ leaf fn 25 "vs.core/prog-h-entry-cce"
 leaf fn 26 "vs.core/rt-call1"
 leaf fn 27 "vs.core/prog--assoc--3"
 leaf fn 28 "clo-a565ef0055484966"
-leaf fn 29 "vs.core/prog--map"
+leaf fn 29 "vs.core/rt-map?"
+leaf fn 30 "vs.core/rt-sorted?"
+leaf fn 31 "\x02:vs-type"
+leaf fn 32 "vs.core/-c2-get3"
+leaf fn 33 "vs.thread/AsyncIterable"
+leaf fn 34 "vs.core/prog-h-map-async-wasm"
+leaf fn 35 "vs.core/prog-h-jview"
+leaf fn 36 "vs.core/prog-h-lzhof"
 leaf clo-a565ef0055484966 0 "vs.core/prog--find--2"
 leaf clo-a565ef0055484966 1 "vs.core/rt-nil?"
 leaf clo-a565ef0055484966 2 "clojure.lang.IMapEntry"
@@ -48,9 +55,10 @@ leaf clo-a565ef0055484966 10 "vs.core/rt-nil"
 leaf clo-a565ef0055484966 11 "vs.core/prog--nth--3"
 leaf clo-a565ef0055484966 12 "vs.core/prog-h-entry-cce"
 leaf clo-a565ef0055484966 13 "vs.core/rt-call1"
+inline vs.core/prog--map
 inline vs.core/prog--val--1
 inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-replace1
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

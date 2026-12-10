@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rng-doseq-form
 source src/vs/analyzer.vs
-span sha256:08b001eed40f77ab18e2d5f5514c5bd11d9da95f4cfb51de02ee29cda9ace712 2822
-module fn fn.wasm sha256:73a1bdd91d086fbfd6ee1b9a58507f80749218f3e735315e4179e83bce0e456e 4806 kind=1
+span sha256:b2d975bfcfd2a311c49ce5b004dd810564cb15346b300f966b76f127eff10635 3256
+module fn fn.wasm sha256:8f8eeb6c5db15c0670e1b36fcb2c758e0efd2a1b31121eee109190ec824c26f9 6745 kind=1
 leaf fn 0 "doseq"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/java-lowering?"
@@ -31,7 +31,8 @@ leaf fn 24 "clojure.core"
 leaf fn 25 "recur"
 leaf fn 26 "+"
 leaf fn 27 "vs.analyzer/accumulator-4"
+inline vs.analyzer/esc-bound-local?
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
