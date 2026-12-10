@@ -509,8 +509,12 @@
    (when-let [k (env ctx "VS_RUN_KEEP")]
      (let [d (str k "/" (fs/unique))]
        (fs/mkdirs d)
-       (doseq [p [tw (str tw ".tcb.json") tn]]
-         (when (and p (fs/file? p)) (fs/copy-file p (str d "/" (fs/basename p)))))))
+       ;; and the module the compile validated beside it (<stem>.wasm, build.vs validate-module: its own native build,
+       ;; 528 C files the threads module's objects do not cover — the fresh-clone gate of d25ca77c5b4's pack, 2026-12-10,
+       ;; failed file-run, run and eval-file on that build alone, "exited 69")
+       (let [pw (when (str/ends-with? tw ".threads.wasm") (str (.slice tw 0 (- (.-length tw) 13)) ".wasm"))]
+         (doseq [p [tw (str tw ".tcb.json") tn pw]]
+           (when (and p (fs/file? p)) (fs/copy-file p (str d "/" (fs/basename p))))))))
    (let [argv (mesh-host-argv ctx "embed" tw workers args)
          envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
      (if capture

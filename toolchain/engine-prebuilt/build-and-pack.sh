@@ -689,7 +689,7 @@ for form in '(+ 1 2)' \
 done
 while IFS= read -r w; do
   "$VS_AOT" --pack-objects "$w" "$eobj" || gap "-e tier-up objects: $w"
-done < <(find "$packc/run-keep" -name '*.threads.wasm' 2>/dev/null)   # run-keep (VS_RUN_KEEP, run.vs mesh-exec): the -e forms' and the fixture's threads modules
+done < <(find "$packc/run-keep" -name '*.wasm' 2>/dev/null)   # run-keep (VS_RUN_KEEP, run.vs mesh-exec): the -e forms' and the fixture's threads modules
 # (vs/run-e and vs/compile, harvested here before, are gone with the run caches, 7c9f3f743fe: the packs of builds 10-15,
 # 2026-12-09, carried 0 objects and their fresh-clone gates failed file-run, run and eval-file on "exited 69")
 echo "build-and-pack: -e tier-up objects: $(find "$eobj" -name '*.o' | wc -l | tr -d ' ') in $eobj ($(du -sh "$eobj" | cut -f1))"
