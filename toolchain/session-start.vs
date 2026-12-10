@@ -57,9 +57,9 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--aot vs-aot] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--aot vs-aot] [--restamp names] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
 
-(def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt" "aot"})
+(def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt" "aot" "restamp"})
 
 (def flag-opts #{"no-cwasm" "keep-work" "quiet"})
 
@@ -110,6 +110,7 @@
      :word (or (get o "word") [])
      :no-cwasm (get o "no-cwasm")
      :aot (get o "aot")
+     :restamp (get o "restamp")
      :quiet (get o "quiet")}))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
@@ -220,6 +221,26 @@
         e (loop [i n] (if (and (> i a) (ws? (.charCodeAt t (dec i)))) (recur (dec i)) i))]
     (subs t a e)))
 
+;; THE RESTAMP: a record whose source and stamps stand but whose minter the records check cannot verify (another
+;; builder's, with no record of its file showing that builder reproducing the builder of record's output) is installed
+;; from the bundle like any fresh record, so the harvest never compiled it and never wrote it: its minter line never
+;; gained the builder of record as a cutoff and the check kept reading it stale. MEASURED 2026-12-10 4:43 PM ET
+;; (collation landing, builder of record fcd4192b): the harvest re-stamped the 44 such records of analyzer, macros,
+;; reader, jit_wasm and encode (recompiled whole: only vs.core is installed) and left all 50 of core.vs untouched
+;; (stale 50). --restamp <file> names them, one a line: each leaves the fresh set and is compiled from its form, so the
+;; write keeps its old minter with this builder as a cutoff when its output is byte-equal. Its dependents are not
+;; added: they are built against its digest, which a byte-equal re-mint does not change, and the check after the
+;; write reads them by it.
+(defn- restamp [p file]
+  (if (nil? file)
+    p
+    (let [names (set (remove (fn [l] (= l "")) (map strip (s/split-on (slurp file) 10))))
+          moved (vec (filter (fn [n] (contains? names n)) (:fresh p)))]
+      (when (seq moved) (err "HARVEST-RESTAMP: " (count moved) " installed definitions recompiled for their minter line"))
+      (if (empty? moved)
+        p
+        (assoc p :fresh (vec (remove (fn [n] (contains? names n)) (:fresh p))) :stale (into (vec (:stale p)) moved))))))
+
 (defn- harvest [c specs]
   (when (empty? specs) (usage))
   (let [eve (set (remove (fn [l] (= l "")) (map strip (s/split-on (slurp (s/join (:vsdir c) "toolchain/eve-closure.txt")) 10))))
@@ -234,6 +255,7 @@
         p (partition! c true)
         partition-ms (- (now) t0)
         closure-files (:stale-files p)
+        p (restamp p (:restamp c))
         specs (reduce (fn [specs src]
                         (if (some (fn [sp] (= (second (spec-parts sp)) src)) specs)
                           specs

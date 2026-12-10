@@ -684,6 +684,17 @@
 
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
+(defn- restamp-names
+  "the names of the check's RECORDS-STALE lines that fault a record for its minter alone (`minted by <b>, unverified:`
+   or `minted by <b>, which diverged from`): its source and stamps stand, so only a re-mint by the builder of record
+   clears it"
+  [chk]
+  (stale-names (apply str (map (fn [l] (str l "\n"))
+                               (filter (fn [l] (and (mp/starts-with? l "RECORDS-STALE ")
+                                                    (or (contains-text? l ", unverified: ") (contains-text? l ", which diverged from "))))
+                                       (text-lines chk))))
+               false))
+
 ;; ── THE KERNEL CENSUS (was toolchain/kernel-census, bash + Python under wasmtime) ─────────────────────────────────────
 ;; THE FOLD's per-defn encode census for one kernel port (U4.4 design §5 M1; U4.4-S2): the port's CONTEXT and defn
 ;; spans by wat-port.vs `plan` (compiled over the installed pair, D4-59), then kernel-encode (<enc>, compiled by the
@@ -1483,6 +1494,7 @@
         specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
     (when (seq specs)
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
+          (into (if (> (mp/file-size (str w "/restamp")) 0) ["--restamp" (str w "/restamp")] []))
           (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
           (into ["harvest"]) (into specs)))))
 
@@ -1549,8 +1561,12 @@
         w (str tree "/.work/vs-build") root (str tree "/.work/layout")
         _ (mkdirs! w) _ (mkdirs! root)
         _ (host/proc-run ["ln" "-sfn" "../.." (str root "/vs")])
-        rows (plan tree (with-out-str (records/check tree (str tree "/records") nil)) false)
-        _ (file/write-file (str w "/plan") (apply str (map (fn [[k s n]] (str k " " s " " n "\n")) rows)))]
+        chk0 (with-out-str (records/check tree (str tree "/records") nil))
+        rows (plan tree chk0 false)
+        _ (file/write-file (str w "/plan") (apply str (map (fn [[k s n]] (str k " " s " " n "\n")) rows)))
+        ;; THE RESTAMP (session-start's --restamp): the records the check reads stale for their minter alone, which the
+        ;; harvest would otherwise install unchanged from its bundle
+        _ (file/write-file (str w "/restamp") (let [rn (restamp-names chk0)] (apply str (map (fn [i] (str (mp/buf-get rn i) "\n")) (range (mp/buf-n rn))))))]
     (say "stale set: " (reduce + 0 (map (fn [r] (nth r 2)) rows)) " records in " (count rows) " files")
     (doseq [[k s n] rows] (println (str "  " k " " s " " n)))
     (when (some (fn [r] (= (first r) "other")) rows) (fail "vs-build: a stale record of no known family (above): re-mint it by hand"))
