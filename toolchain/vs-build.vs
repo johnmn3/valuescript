@@ -2044,9 +2044,15 @@
           _ (when (and (not (:write-only o)) (or (nil? img) (= img "") (not (exists? img)) (dir? img)))
               (fail "eve-mint-par: set VS_CLI_SESSION_IMAGE to the macro image (as eve-mint)"))
           minter (or (get o "--minter") (sha-file (str root "/src/vs/kernel/wasm/valuescript.wasm")))
-          embed (str tool-tree "/src/term/hosts/c/vs-embed")
+          ;; THE EMBEDDER, as eve-mint picks it: VS_EMBED, else the native one beside the native launcher — the C
+          ;; embedder (wasmtime) is built on no box that runs the native front, and only it takes a --cwasm. MEASURED
+          ;; before (2026-12-10 10:53 PM ET, pair 95dacd8c): the serial mint's one session reached 31,921 of the
+          ;; 32,768 pages by its emit and trapped in its dump's arms; this verb, which splits that session, named an
+          ;; embedder this box does not have (no src/term/hosts/c/vs-embed)
+          embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tool-tree "/src/engine/aot/out/vs-embed-native")))
           home (or (System/getenv "HOME") "")
-          cw (if (:write-only o) "" (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm"))
+          cw (if (or (:write-only o) (not= embed (str tool-tree "/src/term/hosts/c/vs-embed"))) ""
+                 (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm"))
           cwa (if (and (not= cw "") (exists? cw)) ["--cwasm" cw] [])
           _ (mkdirs! work)
           _ (file/write-file (str work "/plan.json")
