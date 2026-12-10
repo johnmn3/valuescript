@@ -47,7 +47,7 @@
 ;; carried to the next iteration: 11,729 ns). Now the read's record is an argument made at run time, and the built
 ;; record is carried to the next iteration and read there.
 (defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
-(defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
+(defn record-new [n a] (loop [i 0 acc 0] (if (< i n) (do (reset! a (R. i (bit-and acc 65535))) (let [r @a] (recur (inc i) (+ acc (:a r) (:b r))))) acc)))
 (defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
 (defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
 (defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
@@ -56,9 +56,17 @@
 (defn vec-seq-walk [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq v) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
 (defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
 (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
-(defn atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))
-(defn alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
-(defn alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
+;; atom-swap, alloc-vec2, alloc-map2, record-new — REWRITTEN 2026-12-10 (honest-rows; docs/perf-research/BENCH-VALIDITY.md §9). On
+;; main 1552372af6 they read 0.03 ns (alloc/record rows, under one cycle an iteration) and 0.34 ns (atom-swap, the plain
+;; add's loop): VS's escape analysis had proved the carried value, or the frame-local atom, local and dropped the allocation
+;; or the CAS, while the JVM did the work (11.8 / 15.5 / 18.0 / 17.9 ns). Now the built value is WRITTEN to an atom that is
+;; an ARGUMENT made in -main (so it cannot be proven local, as in the stored table), READ BACK every iteration, and the
+;; read feeds a checksum that the next iteration's value is built from (data-dependent on i and on the running sum; the
+;; row's answer is the checksum, which both sides must print equal). The same operation on both sides: build a small
+;; value, publish it through an atom, read it. atom-swap's atom is an argument for the same reason.
+(defn atom-swap [n a] (reset! a 0) (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a)))
+(defn alloc-vec2 [n a] (loop [i 0 acc 0] (if (< i n) (do (reset! a [i (bit-and acc 65535)]) (let [r @a] (recur (inc i) (+ acc (nth r 0) (nth r 1))))) acc)))
+(defn alloc-map2 [n a] (loop [i 0 acc 0] (if (< i n) (do (reset! a {:a i :b (bit-and acc 65535)}) (let [r @a] (recur (inc i) (+ acc (:a r) (:b r))))) acc)))
 ;; kw-eq — REWRITTEN 2026-12-02 (BENCH-VALIDITY.md §3.2): with `k` a constant the JVM folded the compare (0.16 ns = its
 ;; bare loop; 3.4 ns with -XX:-DoEscapeAnalysis) while VS ran it, so the row compared a call to nothing. Now the keyword
 ;; is an argument made at run time, and both sides compare (JVM 1.14 ns).
@@ -97,7 +105,8 @@
         m3 (zipmap [:a :b :c] (map inc (range 3)))   ;; kw-lookup's map, built at run time: {:a 1 :b 2 :c 3}
         ka (keyword (str "a"))                       ;; kw-eq's keyword, made at run time: :a
         rr (R. (+ 5 (rem n 7)) 2)                    ;; record-field's record, made at run time
-        sa (atom nil)]                               ;; the stored table's atom
+        sa (atom nil)                                ;; the stored table's atom
+        ha (atom nil)]                               ;; the honest rows' atom: an argument, so never proven frame-local
     (row "long-add" n #(long-add n))
     (row "double-add" n #(double-add n))
     (row "double-mul-add" n #(double-mul-add n))
@@ -116,7 +125,7 @@
     (row "vec-conj" n #(vec-conj n))
     (row "vec-assoc" n #(vec-assoc n v))
     (row "record-field" n #(record-field n rr))
-    (row "record-new" n #(record-new n))
+    (row "record-new" n #(record-new n ha))
     (row "str-concat" n #(str-concat n))
     (row "char-scan" n #(char-scan n s))
     (row "aget-long" n #(aget-long n a))
@@ -125,9 +134,9 @@
     (row "vec-seq-walk" n #(vec-seq-walk n v))
     (row "vec-reduce" n #(vec-reduce n v))
     (row "lazy-map-reduce" n #(lazy-map-reduce n))
-    (row "atom-swap" n #(atom-swap n))
-    (row "alloc-vec2" n #(alloc-vec2 n))
-    (row "alloc-map2" n #(alloc-map2 n))
+    (row "atom-swap" n #(atom-swap n ha))
+    (row "alloc-vec2" n #(alloc-vec2 n ha))
+    (row "alloc-map2" n #(alloc-map2 n ha))
     (row "kw-eq" n #(kw-eq n ka))
     (srow "stored-record" n #(stored-record n sa))
     (srow "stored-map2" n #(stored-map2 n sa))

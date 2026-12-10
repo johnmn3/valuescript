@@ -379,3 +379,61 @@ process an engine, VS at n = 1e5, JVM at n = 1e6, 3:21–3:22 PM ET, load 1.4–
   the row. On aget-long and aset-long it is one of three separate causes of the iteration's scope (the `aget`, the
   `aset`, the `rem`): with a mask in place of the `rem` the two loops still cost 8.8 and 8.6 ns. The rows are not
   changed; the lever is the emitter's (GEOMEAN-LEVERS.md §4.1 T2).
+
+## 9. Four rows eliminated again (main 1552372af6): record-new, alloc-vec2, alloc-map2, atom-swap — 2026-12-10
+
+eve-release, box (8-core Xeon), 3:45–5:30 PM ET. Main 1552372af6. Board-1210-3 (Dec 10, 1:55 PM ET): headline
+native ×0.863, wasmtime ×1.7. VS native read record-new 0.033 ns, alloc-vec2 0.032, alloc-map2 0.032, atom-swap
+0.389, while the JVM read 11.8 / 15.5 / 18.0 / 17.9. Without those four rows native is ×1.92.
+
+**Scaling** (probe-scale.clj, the unchanged rows; min of 3), total time in µs:
+
+| row | VS native n=1e5 | VS native n=1e7 | × | JVM n=1e7 ns/op |
+|---|---|---|---|---|
+| long-add | 39.9 | 3,659 | ×92 | 0.42 |
+| record-new | 2.84 | 238 | ×84 | 12.0 |
+| alloc-vec2 | 2.89 | 220 | ×76 | 14.5 |
+| alloc-map2 | 2.81 | 239 | ×85 | 16.2 |
+| atom-swap | 33.7 | 3,362 | ×100 | 17.9 |
+
+(The JVM's own n=1e5 run had not reached steady state; its n=1e7 is shown.) The three allocation rows cost ~0.025 ns an
+iteration, under one cycle: VS's escape analysis keeps the carried value's fields in registers, only the final read
+runs. The old fixes of §3.1 and §5 (carry the value to the next iteration) no longer stop VS. atom-swap costs exactly
+the long-add loop: the frame-local atom is proven local and swap! becomes a plain add.
+
+The suspect fast rows (closure-call, hof-call, protocol-mono/bi, defn-call-long, lazy-map-reduce) scale ×89–×100 from
+n=1e5 to n=1e7 on both sides (VS native 0.5–1.2 ns an op, JVM 4–13 ns): their loops run and VS is really faster
+there. They are not changed.
+
+**Forced versions** (probe-honest2.clj). The value is written to an atom that is an ARGUMENT (so it cannot be proven
+local, as in the stored table §7), read back every iteration, and the read feeds a checksum the next iteration's
+value is built from. Answers agree with the JVM (533177941439 at n=1e6; atom-swap 499999500000).
+
+| row, published through an argument atom | VS native 1e5 | VS native 1e6 | VS wasmtime 1e5 | JVM 1e6 |
+|---|---|---|---|---|
+| record-new | 3,685 | 4,086 | 5,096 | 25.8 |
+| alloc-vec2 | 3,893 | 4,176 | 5,190 | 28.5 |
+| alloc-map2 | 6,653 | 7,009 | 9,280 | 28.4 |
+| atom-swap (argument atom, same loop) | 1,689 | 1,789 | 2,182 | 15.9 |
+
+**Legitimate optimization, reported beside the board:** the carried form, with a checksum so nothing is dead
+(test/perf/scoreboard/carried_probe.clj): VS native 0.67–0.76 ns, VS wasmtime 1.4–1.5 ns, JVM 21.8–25.2 ns.
+For user code that carries a small value between iterations, VS avoids the allocation and the JVM does not. The board
+now measures the published form, which is the stored table's cost.
+
+**The board on the rewritten rows** (one board, 5:13–5:38 PM ET, load 8.4 → 4.9, 3 processes a side, both engines):
+
+| | native | wasmtime |
+|---|---|---|
+| headline, 31 rows, board-1210-3 (old rows) | ×0.863 | ×1.7 |
+| **headline, 31 rows, rewritten rows** | **×3.3** | **×4.8** |
+| stored table, rewritten | ×121.4 | ×174.8 |
+
+| row | VS native ns old → new | native ÷JVM old → new | VS wasmtime ns old → new | wasmtime ÷JVM old → new | JVM ns old → new |
+|---|---|---|---|---|---|
+| record-new | 0.033 → 3,587 | ×0.003 → ×123.7 | 0.917 → 5,004 | ×0.078 → ×172.6 | 11.8 → 29.0 |
+| alloc-vec2 | 0.032 → 3,910 | ×0.002 → ×133.6 | 0.917 → 5,542 | ×0.059 → ×189.4 | 15.5 → 29.3 |
+| alloc-map2 | 0.032 → 6,415 | ×0.002 → ×202.3 | 0.766 → 9,651 | ×0.043 → ×304.4 | 18.0 → 31.7 |
+| atom-swap | 0.389 → 1,754 | ×0.022 → ×107.4 | 1.2 → 2,324 | ×0.068 → ×142.4 | 17.9 → 16.3 |
+
+All 31 rows agree with the JVM on both engines. The JVM's alloc rows rose too (it now also writes and reads the atom).
