@@ -1,6 +1,6 @@
 (ns k6-cohost-refer-macro-test
   (:require [clojure.test :refer [deftest is]]
-            [cohost.core :refer [sorted-map-by sorted-map atom count deref]]))
+            [cohost.core :refer [sorted-map-by sorted-map atom count deref class?]]))
 
 ;; cohost.core's fns called by a macro's helper while the macro expands, in a namespace referring them from cohost.core.
 ;; sorted-map-by / sorted-set-by carry a one-argument arity (vendor/cohost-core core.vs) so each has a plain
@@ -39,3 +39,15 @@
   (is (= "double" (.getName (.get (.getField Double "TYPE") Double))))
   (is (= "TYPE" (.getName (.getField Integer "TYPE"))))
   (is (thrown? Exception (.getField Long "NOPE"))))
+
+;; cohost.core's class? of a VS class value: the host's java.lang.Class (vendor/cohost hosts/vs.vs :host-class), as
+;; clojure.java.data's defnumbers asserts of `(resolve box)` while it expands. MEASURED before (usermanager, THE
+;; SESSION on the cohost default core, form 2605): `Assert failed: (class? box-cls)`.
+(defmacro resolved-class? [box] (class? (resolve box)))
+
+(deftest cohost-class?-of-a-host-class
+  (is (true? (resolved-class? Byte)))
+  (is (true? (class? Long)))
+  (is (true? (class? (resolve 'Integer))))
+  (is (false? (class? {:vs-type "nope"})))
+  (is (false? (class? 'java.lang.Long-not-a-class-value))))

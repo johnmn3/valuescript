@@ -330,6 +330,11 @@
    ;; docs/vs-cohost/STATUS.md 2026-11-07 5:35 PM ET, WORKPROBE): `dot$nth` 34.9 µs a call where the stock `nth` it
    ;; wraps is 1.2 — host-object? took x's class and a map lookup at every call
    :host-data? (fn [_] true)
+   ;; a VS class value — `(resolve 'Byte)`, `Long` — is the host's java.lang.Class: the shim's class? (class-token?) knows
+   ;; only the tokens, so its instance? asks the host here (adapter host-instance?). MEASURED before (usermanager's
+   ;; `vs run` on the cohost default core, form 2605): clojure.java.data's defnumbers stopped `Assert failed: (class?
+   ;; box-cls)`, box-cls `(resolve 'Byte)`, while VS's own class? of it answered true
+   :host-class (fn [token] (when (= token 'java.lang.Class) java.lang.Class))
    :current-ns current-ns
    :with-ns with-ns
    :set-current-ns! (fn [ns-sym] (in-ns ns-sym) nil)
