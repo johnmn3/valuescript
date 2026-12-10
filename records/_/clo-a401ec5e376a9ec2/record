@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a401ec5e376a9ec2
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-a401ec5e376a9ec2 clo-a401ec5e376a9ec2.wasm sha256:94bdcdb049693a0649ad23b123a18e877aa1a6cc9d663bb731bd2daded9afa80 520 kind=1 cid=clo-a401ec5e376a9ec2 capc=0 argc=2 arity=66
+leaf clo-a401ec5e376a9ec2 0 "eve.bin/bin="
+leaf clo-a401ec5e376a9ec2 1 "lookup-value"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

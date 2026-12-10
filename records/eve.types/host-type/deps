@@ -4,6 +4,7 @@ clojure.core/merge
 clojure.core/seq
 eve.deftype-proto.vocab/impls->forms
 eve.types/translate-protos
+eve.types/with-equals
 list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

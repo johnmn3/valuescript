@@ -6,4 +6,4 @@ module clo-33f23da4cf8d4cc1 clo-33f23da4cf8d4cc1.wasm sha256:11ef062055a63cceb21
 leaf clo-33f23da4cf8d4cc1 0 "eve.obj.impl/obj-hash"
 leaf clo-33f23da4cf8d4cc1 1 "lookup-value"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

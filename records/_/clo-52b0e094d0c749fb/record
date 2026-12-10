@@ -1,9 +1,0 @@
-vs-record 1
-name clo-52b0e094d0c749fb
-source vendor/eve/src/eve/crc32.cljc
-span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
-module clo-52b0e094d0c749fb clo-52b0e094d0c749fb.wasm sha256:d29aca7995dd1afa55c35e25b7accc1521e5752b78cc311daa68a9edcd493e1d 541 kind=1 cid=clo-52b0e094d0c749fb capc=0 argc=1 arity=65
-leaf clo-52b0e094d0c749fb 0 "clo-8e2cd0202cc2f331"
-leaf clo-52b0e094d0c749fb 1 "lazy-seq*"
-layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
