@@ -1515,6 +1515,37 @@ static int fetch_from_store_rel(const char *rel, const char *hostdir, const char
   if (exists(prebuilt) && fetch_one_store(prebuilt, rel, hostdir, obj)) return 1;
   return 0;
 }
+/* THE PLAN (Q7, native first when the build is cheap): what a --build of the module would compile, nothing compiled —
+ * "<to compile> <files>" on stdout, the files the object cache lacks and all of them, keyed as compile_native keys them
+ * (an unnamed build's module.h joins the key). The front (src/vs/main/build.vs native-cheap?) runs the program native
+ * first when few files are left to compile, else on the interpreter tier. */
+static void plan_print(const char *cdir, const char *objcache, int shared) {
+  char h[4500], hhex[65], rhex[65];
+  char **srcs;
+  int n, miss = 0;
+  snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+  if (!sha_file(h, hhex)) die(73, "plan: the ABI header", h);
+  if (shared) {
+    char mh[4500], mhex[65], both[200];
+    snprintf(mh, sizeof mh, "%s/module.h", cdir);
+    if (!sha_file(mh, mhex)) die(73, "plan: the module header", mh);
+    snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex);
+    sha_str(both, hhex);
+  }
+  recipe_hash(rhex);
+  srcs = list_c(cdir, &n);
+  for (int i = 0; i < n; i++) {
+    char src[4800], key[65], o[4400];
+    snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+    if (!obj_key(src, hhex, rhex, key)) die(73, "plan: read", src);
+    snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+    if (!exists(o)) miss++;
+  }
+  printf("%d %d\n", miss, n);
+}
+/* build: 0 the object only when it is there, 1 built (or fetched) when it is not, 2 the plan (plan_print: the module's
+ * C emitted as --build emits it, then counted against the object cache; nothing compiled) — 2 returns 2 once it has
+ * printed the plan, 1 when the object is there already */
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
        names[4200], nhex[65], objcache[4300];
@@ -1574,13 +1605,15 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
       fprintf(stderr, "vs-aot: this module's build failed earlier (log %s); VS_AOT_RETRY=1 builds it again\n", failed);
       exit(72);
     }
-    note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
+    if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
+    else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
     emit_c(wasm, named ? names : 0, cache, keydir, tid);
   }
   {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    if (build == 2) { plan_print(cdir, objcache, !named); return 2; }
     compile_native(cdir, hostdir, obj, objcache, !named);
   }
   return 1;
@@ -1629,7 +1662,7 @@ int main(int argc, char **argv) {
     }
   }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -1867,6 +1900,11 @@ int main(int argc, char **argv) {
       if (!exists(o)) die(73, "objects: not in the object cache (an unnamed build keeps none)", o);
       printf("%s\n", o);
     }
+    return 0;
+  }
+  if (!strcmp(argv[1], "--plan")) { /* Q7: "built" when the object is there, else "<to compile> <files>" (plan_print) */
+    if (argc != 3) die(64, "usage", "vs-aot --plan <module.wasm>");
+    if (native_object(argv[2], obj, sizeof obj, 2) == 1) printf("built\n");
     return 0;
   }
   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else
