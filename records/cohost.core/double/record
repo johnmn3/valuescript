@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/double
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cf08ea4ee6f6bbce5eaaa2de2d45e7457eec1c82bb3477117b5fd4eb7ab8931d 264
-module meta meta.wasm sha256:b7a9b550acf82e04bc4dee59ab6449b2d64611f1217440dfcdfd00f452db5606 862 kind=0
+module meta meta.wasm sha256:61c8a9f086a4bbdb49548db43647bbf583af4386d6e5cbe7344c00cbdfa8fcb3 862 kind=0
 module fn fn.wasm sha256:716284bd0c8874cf1219ee69151ecbaa513ffb3ab580a549ed74137ae3f1baff 435 kind=1 arity=65
 leaf meta 0 "cohost.core/double"
 leaf meta 1 "vs.core/rt-var-of"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to double"
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-1bb10f3e216ac2b9"
+leaf meta 14 "clo-75d1dd0616e3a7f8"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"

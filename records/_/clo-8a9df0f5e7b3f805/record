@@ -5,4 +5,4 @@ span sha256:2d226df57f5587ac0c730faa506363a2a982e4e58065ebfd29095e88cda7800a 419
 module clo-8a9df0f5e7b3f805 clo-8a9df0f5e7b3f805.wasm sha256:12fbf645b2803cd8a03494e8abdd5ec930d5c6da05bd91fad627b4e5e45b5deb 452 kind=1 cid=clo-8a9df0f5e7b3f805 capc=0 argc=1 arity=65
 leaf clo-8a9df0f5e7b3f805 0 "vs.core/char-upper-case"
 layout value
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

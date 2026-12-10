@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-remainder-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
-module meta meta.wasm sha256:e634e0caff7ca5c5f833b31fd3b50f5cbd5ac2a53510f1d184b53afaa4172649 1007 kind=0
-module fn fn.wasm sha256:4feca9153297c6c604457fa89adc2d8b18dd6ca6bcdcf441247406593941c103 501 kind=1 arity=66
+module meta meta.wasm sha256:c9efc185f0ad0b9136d5ac67f1ee678674a8652621ce6fd8b238478acad5f386 1007 kind=0
+module fn fn.wasm sha256:cb98afeff6e9a035e4f534d39827c24c78d969bc5130d784a17fa2e599a4f89d 1950 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-remainder-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,11 +19,15 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the remainder of division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-414d025d064e7a50"
+leaf meta 15 "clo-004b5b359ac27b1b"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Numbers-unchecked_int_remainder"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-rem"
+leaf fn 3 "vs.core/num-bnot"
+inline cohost.shim/Numbers-unchecked_int_remainder
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

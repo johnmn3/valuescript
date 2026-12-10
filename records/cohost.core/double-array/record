@@ -3,8 +3,8 @@ name cohost.core/double-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:afe70e2abcb1ad1dde6fd44398d955f5942212e3e90e6a447afc7349eebcbc86 435
 module meta meta.wasm sha256:cc3587e75422da2aaf3aca2c53bf1ba1dfc687b08686245a3f0fcfce48929081 969 kind=0
-module fn fn.wasm sha256:97b2e0d1f621fec284779f19a4de1c34932ef4c04028ea99ad1631ef1469ecaf 461 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4c6a99d4883dcdb369af0cedfecb765f51f6ceec8750e3e3e4e132539657efe5 490 kind=1 arity=66
+module fn fn.wasm sha256:5f35be3001680ddd76be481317d5d1363d01cbe6536b8eb7980287df47c75ac0 511 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:62b42b13bee6e8b07f9581ead436600186eb2fb61283c709b7494a44b32ed3c0 540 kind=1 arity=66
 leaf meta 0 "cohost.core/double-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,6 +28,8 @@ leaf meta 19 "1.0"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-double_array"
+leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Numbers-double_array"
+leaf fn.1 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

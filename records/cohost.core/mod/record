@@ -3,7 +3,7 @@ name cohost.core/mod
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:feb22c62ba96879050425c922830121d42a5ede2d6c4aa27a698a57d043213e5 313
 module meta meta.wasm sha256:75f4abd721cc5aef892f6b90a7ea78804254c75691ab9f61198c5abc9b6781b9 844 kind=0
-module fn fn.wasm sha256:2a7e3b677c4edee299e7e663066940e79af3aa93bc4a53e7680f000496f40797 866 kind=1 arity=66
+module fn fn.wasm sha256:dc2815c3da43c4d31dc376f28a9dde46e8f8eab10fef0a76428fa05a7ecd42bf 870 kind=1 arity=66
 leaf meta 0 "cohost.core/mod"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-remainder"
-leaf fn 1 "cohost.core/zero?"
-leaf fn 2 "lookup-value"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/zero?"
 leaf fn 3 "cohost.core/pos?"
 leaf fn 4 "cohost.core/="
 leaf fn 5 "cohost.core/+"

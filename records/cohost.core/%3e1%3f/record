@@ -3,7 +3,7 @@ name cohost.core/>1?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f534e645874dad852ffad49ecac6b8b0ebc91e4739a9d59a3b50198c71997f17 103
 module meta meta.wasm sha256:846c789df611e3198cb4d4f5d31e3a35e108162ead4882c4f85d38cd2c50b0f6 717 kind=0
-module fn fn.wasm sha256:d200bea23ba2439b60ee2422dd72366ed28edeb4f87e3a8431bebd00f92a6440 455 kind=1 arity=65
+module fn fn.wasm sha256:30a97a53f0056d7876f5509ddd64049a3a8357314c78491225cec17220ac110e 505 kind=1 arity=65
 leaf meta 0 "cohost.core/>1?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +19,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-gt"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

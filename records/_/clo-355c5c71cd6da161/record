@@ -1,0 +1,40 @@
+vs-record 1
+name clo-355c5c71cd6da161
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-355c5c71cd6da161 clo-355c5c71cd6da161.wasm sha256:705086903f9d437fad81e2c193460c9d7e7a965a3ad0d6ab07f6174e4f69be8b 2676 kind=1 cid=clo-355c5c71cd6da161 capc=0 argc=3 arity=67
+leaf clo-355c5c71cd6da161 0 "cohost.core/str"
+leaf clo-355c5c71cd6da161 1 "lookup-value"
+leaf clo-355c5c71cd6da161 2 "vec__"
+leaf clo-355c5c71cd6da161 3 "cohost.shim/id-counter"
+leaf clo-355c5c71cd6da161 4 "vs.core/num-inc"
+leaf clo-355c5c71cd6da161 5 "swap!"
+leaf clo-355c5c71cd6da161 6 "symbol"
+leaf clo-355c5c71cd6da161 7 "seq__"
+leaf clo-355c5c71cd6da161 8 "first__"
+leaf clo-355c5c71cd6da161 9 "\x01&"
+leaf clo-355c5c71cd6da161 10 "vs.core/rt-setof-own"
+leaf clo-355c5c71cd6da161 11 "cohost.core/some"
+leaf clo-355c5c71cd6da161 12 "cohost.core/conj"
+leaf clo-355c5c71cd6da161 13 "cohost.core/list"
+leaf clo-355c5c71cd6da161 14 "\x01cohost.core\x00seq"
+leaf clo-355c5c71cd6da161 15 "cohost.core/seq"
+leaf clo-355c5c71cd6da161 16 "cohost.core/first"
+leaf clo-355c5c71cd6da161 17 "cohost.core/="
+leaf clo-355c5c71cd6da161 18 "cohost.core/next"
+leaf clo-355c5c71cd6da161 19 "clo-2bd5727d549cd760"
+leaf clo-355c5c71cd6da161 20 "\x02:as"
+leaf clo-355c5c71cd6da161 21 "\x02:else"
+leaf clo-355c5c71cd6da161 22 "cohost.shim/new-Exception"
+leaf clo-355c5c71cd6da161 23 "Unsupported binding form, only :as can follow & parameter"
+leaf clo-355c5c71cd6da161 24 "throw-error"
+leaf clo-355c5c71cd6da161 25 "\x01cohost.core\x00first"
+leaf clo-355c5c71cd6da161 26 "list"
+leaf clo-355c5c71cd6da161 27 "concat"
+leaf clo-355c5c71cd6da161 28 "seq"
+leaf clo-355c5c71cd6da161 29 "\x01cohost.core\x00next"
+leaf clo-355c5c71cd6da161 30 "apply"
+leaf clo-355c5c71cd6da161 31 "\x01cohost.core\x00nth"
+leaf clo-355c5c71cd6da161 32 "cohost.shim/Numbers-inc"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -3,7 +3,7 @@ name cohost.core/aset-byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:aa352405c08a5207564e93f14748ffe0ecdcd6953503ba46341cff9890e62c50 635
 module meta meta.wasm sha256:cd9cc06f2e508534565a0e7f299a6c13818e1eb31b8b84f26cf32c8354ec5b28 901 kind=0
-module fn fn.wasm sha256:c5f3d40a90dbf495e2af82538a3cca005f037e3bc93c1d4bc90a7a6129647bc8 549 kind=1 arity=67
+module fn fn.wasm sha256:c8ae0022b501debfe758dc65ebedfaee21b2ba125464083cd84e361a1c3b5184 599 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-byte"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,9 @@ leaf meta 18 "\x01idxv"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-byte"
-leaf fn 1 "cohost.shim/Array-setByte"
+leaf fn 0 "cohost.shim/Array-setByte"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-byte"
 inline cohost.core/byte
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

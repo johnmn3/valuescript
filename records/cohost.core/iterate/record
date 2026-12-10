@@ -3,7 +3,7 @@ name cohost.core/iterate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fd7655a8aa18185c79ddb815529c3d7398bcea1cab1b0162e19b8f5bea84ed76 232
 module meta meta.wasm sha256:859957100027d740357189b943165e9c53e825735f648ac4bf089915e03f67ca 885 kind=0
-module fn fn.wasm sha256:44d09d099d096d45508d7cf0e2b64fcb15f21d517f847c36f8d07f5d7c99d03f 484 kind=1 arity=66
+module fn fn.wasm sha256:6653e073d74839d58dd062e977bfeff9738c7237531745ae89ca342f3d813248 534 kind=1 arity=66
 leaf meta 0 "cohost.core/iterate"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,6 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Iterate-create"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

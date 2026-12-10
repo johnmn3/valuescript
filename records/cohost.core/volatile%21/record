@@ -3,7 +3,7 @@ name cohost.core/volatile!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3dd342196012053dca3c7fd75a92869bf954651b1c61c1577489186fe0be63aa 182
 module meta meta.wasm sha256:a3ca1d588076a727f3361fccd0ffd44deb623e4bf019336e2a970e286f85be09 804 kind=0
-module fn fn.wasm sha256:37b087f72abcc99fac331db2e0ca6a74fd73f731c55a764b20d45172aca82314 453 kind=1 arity=65
+module fn fn.wasm sha256:810d894214708ecf4f13dff949514ca63a4563d9b5fd21adf40cf811246d5276 503 kind=1 arity=65
 leaf meta 0 "cohost.core/volatile!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,6 @@ leaf meta 14 "1.7"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/new-Volatile"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

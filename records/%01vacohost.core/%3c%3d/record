@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/<=
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:997d6710f0cef788ec961416b9ae79f66b1b7c95bbc50dffe6f21abde1e5be2f 908
 order 1000000
 module fn fn.wasm sha256:d02ba4a2a0847c7025cbc87f10c43544cbb6802759a54844cc23a562cd6f1a9b 935 kind=1 arity=67
 leaf fn 0 "cohost.core/<="

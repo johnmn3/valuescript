@@ -3,7 +3,7 @@ name cohost.core/replicate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:13bc760f2b6a5bf45ff731cc0ed3814b8e24023c8b4bcbf75884894b0230a48d 194
 module meta meta.wasm sha256:f6dacac47ebf01d73e196cf12753480ff38e6596ee0509d0caae15901fb0bef1 854 kind=0
-module fn fn.wasm sha256:72b1f4b8c545c7872f696b9a3697d5582082e18f3fdd152263adc32d61c47c9c 565 kind=1 arity=66
+module fn fn.wasm sha256:e3a69907478948bc07a3c4e7988d0c74d24addf30325d369e2fc54508df0d8b5 569 kind=1 arity=66
 leaf meta 0 "cohost.core/replicate"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

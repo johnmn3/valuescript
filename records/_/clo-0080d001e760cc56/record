@@ -1,7 +1,7 @@
 vs-record 1
 name clo-0080d001e760cc56
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 module clo-0080d001e760cc56 clo-0080d001e760cc56.wasm sha256:6a3de4c4379eee251ca1e162c149707fdf071b6362c3570240341bf3acfb3eb0 1151 kind=1 cid=clo-0080d001e760cc56 capc=3 argc=0 arity=67
 leaf clo-0080d001e760cc56 0 "cohost.core/map"
 leaf clo-0080d001e760cc56 1 "lookup-value"

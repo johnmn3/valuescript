@@ -3,7 +3,7 @@ name cohost.core/stream-reduce!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:999ca5f50f1966c26d8112e7341b85db8ef28e8d8b11a4aca6bf6c2112c7f64e 377
 module meta meta.wasm sha256:21ddf7dde3c6c55b46e1d97ffd7bed178438365fdc075af80dda22ef5ce3de6f 925 kind=0
-module fn fn.wasm sha256:e210aaabdf600a7af593b135cf91767d00472bec34a5c9b8b8dde64f71614e66 586 kind=1 arity=66
+module fn fn.wasm sha256:dbd721298c53ec5f5d5cbd660070079d61e746e7c911c376423c9a06d04d11c5 599 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:243511c67ffbc72524db1a5cb3f5aaaac417bfd85cfe41207ca7aa125eeeb8ae 623 kind=1 arity=67
 leaf meta 0 "cohost.core/stream-reduce!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,9 +26,11 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$iterator"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.shim/protocols-iterator-reduce!"
+leaf fn 2 "cohost.shim/RT-chunkIteratorSeq"
+leaf fn 3 "reduce"
 leaf fn.1 0 "cohost.core/dot$iterator"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.shim/protocols-iterator-reduce!"
+inline cohost.shim/protocols-iterator-reduce!
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

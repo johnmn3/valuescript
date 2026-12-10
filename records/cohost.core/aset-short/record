@@ -3,7 +3,7 @@ name cohost.core/aset-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9022056f3c678ca1bf81160ca8db20fade7291563fbbe6c7ae59a0732c5a6c53 641
 module meta meta.wasm sha256:62fc52b1b8438d8369dd9c14fa981936635036b0329eedc2dc7c4e87174266d6 904 kind=0
-module fn fn.wasm sha256:8c3e219e6c174cfaa023557349a6ba415e4e8bb1beac4f592481ab6534ba648a 551 kind=1 arity=67
+module fn fn.wasm sha256:f13a374168dd500a0720804172f311b46d272c6f71a8c2b18fa8a4f68ef9ae47 601 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-short"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,9 @@ leaf meta 18 "\x01idxv"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-short"
-leaf fn 1 "cohost.shim/Array-setShort"
+leaf fn 0 "cohost.shim/Array-setShort"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-short"
 inline cohost.core/short
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

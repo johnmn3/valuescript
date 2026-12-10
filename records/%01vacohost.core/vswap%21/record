@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/vswap!
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
 module fn fn.wasm sha256:5371cfbb5ad2a67d46dcd47636a6ef043dc863d4b27aa762fe513c3b2e80bef5 901 kind=1 arity=69
 leaf fn 0 "\x02:tag"

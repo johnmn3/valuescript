@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-dec
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3865483ff1e2a940e2e6df6d6e5d5d96cc5e385d19265deda51097083b3f71f3 361
-module meta meta.wasm sha256:57835c3c440be739689f962c49f691a38e5ac18dcc37047a39e692aaeb8adb20 960 kind=0
-module fn fn.wasm sha256:ed528bf8205ef59a83397ab85e212c1d09ed7ab0518d9220a2cf92809b5ce555 462 kind=1 arity=65
+module meta meta.wasm sha256:170fbaace12ee751daddc99030cecf1fb75494743f88e683f2c00891fdcac59c 960 kind=0
+module fn fn.wasm sha256:2e4a3a0e4ba8ac5fe312e90eae96760831d4a4b27dd0df26cb6cfb9bce871b95 512 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-dec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Returns a number one less than x, a long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-0f710758a94ff3b5"
+leaf meta 14 "clo-355e1115136c35c2"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_dec"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

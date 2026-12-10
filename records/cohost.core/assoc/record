@@ -3,7 +3,7 @@ name cohost.core/assoc
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fe4150e8894e057a5b710ae2245a0ca72678dd86a375ff09ca4c3bf65249513b 718
 module meta meta.wasm sha256:404b1ce86943ce101991a94032a5e816d0884062e35842c4d5ee93690fc88401 1106 kind=0
-module fn fn.wasm sha256:7e5eb6198a638b52faa51db616c893099389129cc196a43c741540612380a492 515 kind=1 arity=67
+module fn fn.wasm sha256:ced2c78d465882a6ccfb2955df494dbeb55f87f0b1d37c36a39dd5cbe9b25594 565 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -27,6 +27,7 @@ leaf meta 19 "\x02:static"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-assoc"
+leaf fn 1 "lookup-value"
 inline cohost.core/nnext
 inline cohost.core/second
 layout value collection

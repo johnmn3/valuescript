@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/==
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5addc254c213940ddb3fc294cc750bbfd6dac7fd4c8eef365bc3cc2c07f56e3d 485
-module meta meta.wasm sha256:2edf104e476177e0da9ad5e2f7a971a2f5dfdb913e5994915417a11fd0687cf6 985 kind=0
+module meta meta.wasm sha256:eaa85e5134d0a385e6b6a71837e6b50d862eca33f79563bbfbaebc5fe099014d 985 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:83b73e0324102f16e0242ebc9d5067552f0ed5af780d7e5ebdbdbd2d7d19240f 483 kind=1 arity=66
 leaf meta 0 "cohost.core/=="
@@ -22,7 +22,7 @@ leaf meta 13 "list"
 leaf meta 14 "\x02:doc"
 leaf meta 15 "Returns non-nil if nums all have the equivalent\x0a  value (type-independent), otherwise false"
 leaf meta 16 "\x02:inline"
-leaf meta 17 "clo-9a03b3fd2214aa8b"
+leaf meta 17 "clo-67561377b7d60ed2"
 leaf meta 18 "\x02:added"
 leaf meta 19 "1.0"
 leaf meta 20 "merge"

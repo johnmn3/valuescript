@@ -3,7 +3,7 @@ name cohost.core/realized?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c67f1ac7298892602973035dfdcf596035c5365d8d07505e919c8665744a1d8e 169
 module meta meta.wasm sha256:cc77c85ac4450b44d6bc8890dc8fed711fcc83bde3cda64b9c611d19f9738d41 796 kind=0
-module fn fn.wasm sha256:0746a5f234b2b6d7f38ddfced779e79c169cabb879e390cfe04ba98dd6bf6d3d 452 kind=1 arity=65
+module fn fn.wasm sha256:15c3788553784e6cb2385aec5bd15764909d91ea48c25b4eab1e140a1f761d68 502 kind=1 arity=65
 leaf meta 0 "cohost.core/realized?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,6 @@ leaf meta 14 "1.4"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/-isRealized"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -3,7 +3,7 @@ name cohost.core/sigs
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
 module meta meta.wasm sha256:3da668310a8b5804025cfd5a4bfdb74a89f88f8ede692bcb64ace63daab5e147 683 kind=0
-module fn fn.wasm sha256:5f659fa12d66de0bf6dfee3be2549f01b3a92073623d2f6962e0e1ce022b9992 2528 kind=1 arity=65
+module fn fn.wasm sha256:8dbd3233613a733bee18906f4f112ab4f23798bbdefebe33821aa3d41e6c5070 2616 kind=1 arity=65
 leaf meta 0 "cohost.core/sigs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,8 +17,8 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/assert-valid-fdecl"
-leaf fn 1 "clo-e381721bd2707c85"
-leaf fn 2 "clo-06e8f4a82a65c2d1"
+leaf fn 1 "clo-d7ea3a22d36c28f6"
+leaf fn 2 "clo-a484acadb2734df9"
 leaf fn 3 "cohost.core/first"
 leaf fn 4 "lookup-value"
 leaf fn 5 "\x01clojure.lang.ISeq"
@@ -32,15 +32,17 @@ leaf fn 12 "cohost.core/dot$indexOf"
 leaf fn 13 "cohost.core/dot$getName"
 leaf fn 14 "."
 leaf fn 15 "cohost.shim/Util-equiv"
-leaf fn 16 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
-leaf fn 17 "cohost.shim/Util-equals"
-leaf fn 18 "cohost.shim/Compiler_HostExpr-maybeClass"
-leaf fn 19 "cohost.shim/Symbol-intern"
-leaf fn 20 "cohost.core/assoc"
-leaf fn 21 "cohost.core/with-meta"
-leaf fn 22 "cohost.core/next"
-leaf fn 23 "cohost.core/seq"
-leaf fn 24 "cohost.core/list"
+leaf fn 16 "cohost.shim/Util-equals"
+leaf fn 17 "cons"
+leaf fn 18 "seq-rest"
+leaf fn 19 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
+leaf fn 20 "cohost.shim/Compiler_HostExpr-maybeClass"
+leaf fn 21 "cohost.shim/Symbol-intern"
+leaf fn 22 "cohost.core/assoc"
+leaf fn 23 "cohost.core/with-meta"
+leaf fn 24 "cohost.core/next"
+leaf fn 25 "cohost.core/seq"
+leaf fn 26 "cohost.core/list"
 inline cohost.core/seq?
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

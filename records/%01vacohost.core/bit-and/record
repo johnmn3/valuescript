@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/bit-and
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:c0475b220776b2783db5269565ded5b73fdb68a1ba058c91aa5ff1cbbd252433 229
 order 1000000
 module fn fn.wasm sha256:5e7682f009129357362f8ca3586ccc76fea2e2a9cf04637e6e2988e8cc5d41f9 707 kind=1 arity=67
 leaf fn 0 "cohost.core/bit-and"

@@ -3,7 +3,7 @@ name cohost.core/aset-float
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3398b66df9b7249e663a328143ea598a8427fb21ce5b6b98674a27bb11cfd41a 641
 module meta meta.wasm sha256:3a4ec086bd06131634a66e8f178d7474af60b722cd7e304012fe4947517f0088 904 kind=0
-module fn fn.wasm sha256:15048e97d3b62f7b9443d4168829638a6fea24917f2816f6a62f0cb6e71a0027 539 kind=1 arity=67
+module fn fn.wasm sha256:65681a5fa3223721d7315c1db4417cf467b733f4661c201ef01ac05e1e08e445 589 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-float"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,9 @@ leaf meta 18 "\x01idxv"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "float"
-leaf fn 1 "cohost.shim/Array-setFloat"
+leaf fn 0 "cohost.shim/Array-setFloat"
+leaf fn 1 "lookup-value"
+leaf fn 2 "float"
 inline cohost.core/float
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

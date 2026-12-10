@@ -1,0 +1,16 @@
+vs-record 1
+name clo-bd6ab655ea6deeb4
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:90152950fa53a7d88271d28806fb7dbdf42f2a5ec493b1fa3999fa2a5e57dbb5 404
+module clo-bd6ab655ea6deeb4 clo-bd6ab655ea6deeb4.wasm sha256:a641a229e92ef650230e24804cc5bd184efd736aa57a4f096feb593e555c862f 719 kind=1 cid=clo-bd6ab655ea6deeb4 capc=0 argc=1 arity=65
+leaf clo-bd6ab655ea6deeb4 0 "\x01."
+leaf clo-bd6ab655ea6deeb4 1 "list"
+leaf clo-bd6ab655ea6deeb4 2 "\x01clojure.lang.Numbers"
+leaf clo-bd6ab655ea6deeb4 3 "cohost.core/*unchecked-math*"
+leaf clo-bd6ab655ea6deeb4 4 "lookup-value"
+leaf clo-bd6ab655ea6deeb4 5 "\x01unchecked_dec"
+leaf clo-bd6ab655ea6deeb4 6 "\x01dec"
+leaf clo-bd6ab655ea6deeb4 7 "concat"
+leaf clo-bd6ab655ea6deeb4 8 "seq"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

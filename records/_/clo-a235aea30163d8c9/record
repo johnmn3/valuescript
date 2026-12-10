@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a235aea30163d8c9
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
+module clo-a235aea30163d8c9 clo-a235aea30163d8c9.wasm sha256:7c9c964b94f4ea0728b174db8668f1ad027d2fd8e7e4bb950296fcf2bc0a6967 570 kind=1 cid=clo-a235aea30163d8c9 capc=1 argc=1 arity=66
+leaf clo-a235aea30163d8c9 0 "clo-768307d2ccc7d7c6"
+leaf clo-a235aea30163d8c9 1 "lazy-seq*"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

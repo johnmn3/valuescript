@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-char
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:446b1dfbb21e7da66c2bc0783fc4896efcc475fc161b64c233985329a1c13dae 319
-module meta meta.wasm sha256:01b646772d228eef3312c7a317a88ef373b821a5ec408a361d532e4e3112271d 915 kind=0
+module meta meta.wasm sha256:a66e2fe80a0ddf7c22be9b48a8c4b4b31b169fc688dc6dd08b8a092521906b9c 915 kind=0
 module fn fn.wasm sha256:13983731a1827af7de7346e7ba3d79cff1b5f0b0463a3484206895140ac664a4 433 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-char"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to char. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-45fc9e25b42e1d73"
+leaf meta 14 "clo-a945c46efe3cd152"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"

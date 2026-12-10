@@ -1,7 +1,7 @@
-aset-short
 clojure.core/merge
 cohost.core/aget
 cohost.core/apply
+cohost.core/aset-short
 cohost.core/short
 cohost.shim/Array-setShort
 list

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c58d4093067f04cb
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 module clo-c58d4093067f04cb clo-c58d4093067f04cb.wasm sha256:7d1c9b99414c2a51b6f987a70140d9bf13a1ae7513cc4ff5ce70faed080b38df 561 kind=1 cid=clo-c58d4093067f04cb capc=1 argc=1 arity=66
 leaf clo-c58d4093067f04cb 0 "nth"
 leaf clo-c58d4093067f04cb 1 "cohost.core/concat"

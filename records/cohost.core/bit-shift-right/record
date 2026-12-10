@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/bit-shift-right
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4568e4d9a7e29009d2d275d079dc1f4dbd9d3867799787218f4a288a7e2b32d3 313
-module meta meta.wasm sha256:5f98370b2b549322cf92dfd3bf86426829bf25cee584ea7d8c57b44c61df35a5 895 kind=0
-module fn fn.wasm sha256:0dd0b6ba90928fa7622ab119f0fff566d6973278b29173bb2d3e37fe9b41a0c9 488 kind=1 arity=66
+module meta meta.wasm sha256:6616f1a06666c27ac22a2b5b749a5e25a90e0ab31fd7a1cf27b2819b03e690d5 895 kind=0
+module fn fn.wasm sha256:4d5599a997406d621783acd53b0ae52c2270c3c8aaaeda2765c2f71f95084acd 885 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-shift-right"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,11 +19,13 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Bitwise shift right"
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-79cbf0c1c3ebd0d6"
+leaf meta 15 "clo-015c5e35ed349577"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Numbers-shiftRight"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+inline cohost.shim/Numbers-shiftRight
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

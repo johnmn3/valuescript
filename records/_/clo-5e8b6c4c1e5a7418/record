@@ -7,4 +7,4 @@ leaf clo-5e8b6c4c1e5a7418 0 "clojure.lang/IPending"
 leaf clo-5e8b6c4c1e5a7418 1 "vs.core/prog-h-type-object"
 leaf clo-5e8b6c4c1e5a7418 2 "vs.interop/instance-of?"
 layout value
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

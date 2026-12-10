@@ -2,12 +2,12 @@ vs-record 1
 name cohost.core/dot$nth
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:66e13b15de760cef4bbeaa48790ac6aa4b5184f069dbc92bbfa121d6b6744a01 54
-module value value.wasm sha256:3939756967f063357c3d3bbe2a82d7480ef82230d38a172f61c8b7221fb7e6e8 535 kind=2
+module value value.wasm sha256:f44e0a68118ed2ff274c83b9a8cbca2d393cd4cc5a2979d7b019ecf730456dac 536 kind=2
 module meta meta.wasm sha256:cfa5674922740d9520c0e40a3a4116036ca073f85fd68955bf346811971ca59a 484 kind=0
 leaf value 0 "cohost.core/dot$nth"
 leaf value 1 "nth"
 leaf value 2 "cohost.shim/-nth"
-leaf value 3 "lookup-value"
+leaf value 3 "make-fn-value"
 leaf value 4 "cohost.shim/dot"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/dot$nth"

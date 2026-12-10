@@ -3,7 +3,7 @@ name cohost.core/macroexpand
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eda603f7554a22ad9d30ad5dab187fdd28e5696e427f80e7cdf350e11528b02f 364
 module meta meta.wasm sha256:c7b82333df263593cf6d432cae83fc1311149db1ec6a0a72856870bfd3d9f84e 963 kind=0
-module fn fn.wasm sha256:aca35edf3e50f8db30dba3db6c120570d712819c2ac9c3b452c068a3daa40d07 628 kind=1 arity=65
+module fn fn.wasm sha256:314744584f3b0a584dc64685340cbe3fa55fe38c406a9547e634fec6e346e7c1 679 kind=1 arity=65
 leaf meta 0 "cohost.core/macroexpand"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,8 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Compiler-macroexpand1"
 leaf fn 1 "cohost.shim/Util-identical"
-leaf fn 2 "cohost.core/macroexpand"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/macroexpand"
 inline cohost.core/identical?
 inline cohost.core/macroexpand-1
 layout value

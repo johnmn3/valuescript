@@ -3,7 +3,7 @@ name cohost.sql/execute-batch!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
 module meta meta.wasm sha256:84133ab95082938554f8c93753b66eef3a0ecc3251350d629d56836aaf708c51 728 kind=0
-module fn fn.wasm sha256:4dfa95fe3aff52c2802c533762c9340cddf8824bc4c911c4ac8a60d3c9ec9ecf 847 kind=1 arity=65
+module fn fn.wasm sha256:c8dd2700c876c1e25f003b0e8067da62c2201078e7e5771f1e8a32bc6db7603e 847 kind=1 arity=65
 leaf meta 0 "cohost.sql/execute-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 6 "vs.core/rt-win-q2"
 leaf fn 7 "assoc"
 leaf fn 8 "lookup-value"
 leaf fn 9 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 10 "clo-af7ca6cc7f4030ad"
+leaf fn 10 "clo-a235aea30163d8c9"
 leaf fn 11 "vec"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

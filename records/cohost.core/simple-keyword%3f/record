@@ -3,7 +3,7 @@ name cohost.core/simple-keyword?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:14b2775470358a6579aaa23bcfb28d217f46d5739e64bb352370da27739e434c 250
 module meta meta.wasm sha256:6a3da068d440e172fe68c54c9b76f1290c032717a6ef81799751a32d730ed80b 803 kind=0
-module fn fn.wasm sha256:9fbec7d3a9129bce505d8e9f1f9ce594bcc4f131bd082215d691bd445464e736 728 kind=1 arity=65
+module fn fn.wasm sha256:3efa46923af5dd0d299f72c5fb12aaa65c45452a766d193af01c1044f29a622a 732 kind=1 arity=65
 leaf meta 0 "cohost.core/simple-keyword?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

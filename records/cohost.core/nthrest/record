@@ -3,7 +3,7 @@ name cohost.core/nthrest
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:747b3d40b8a3d18f6a9efc7a34ef099e07b59bac207aaa063bb014a923acdf77 589
 module meta meta.wasm sha256:29f29164fcc5e6eb5b97d2e63b6c8a0e34844d1bc1042f772676fe8e78c7fc77 839 kind=0
-module fn fn.wasm sha256:3a75cfddc487c9c93eac273f633a812c6887fbcb6acadbc82016c54ed5580d99 1863 kind=1 arity=66
+module fn fn.wasm sha256:978d3fd3c7e41b17e32b270f7fbbdd8f651cfb34dd5a83e7d914c28460e66647 1871 kind=1 arity=66
 leaf meta 0 "cohost.core/nthrest"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

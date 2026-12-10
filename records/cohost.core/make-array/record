@@ -3,7 +3,7 @@ name cohost.core/make-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3306753e60d2a9fe47a3e0ce932128379f55de769ad9a9ccea3fbbf9b1849d0b 871
 module meta meta.wasm sha256:c472dfed221e4470839417038225c43da8608ff0ea729652ec36318a1df4bb88 1156 kind=0
-module fn fn.wasm sha256:7f1b65aace78f9730873f2e3dd88793a70fcc1d4cd498c7644f11310f661e140 519 kind=1 arity=66
+module fn fn.wasm sha256:52f1aa78821ebf4d05e8af168a4320ca5b975d49114e3284932d543c669d6369 569 kind=1 arity=66
 leaf meta 0 "cohost.core/make-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,8 @@ leaf meta 19 "\x02:static"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-intCast"
-leaf fn 1 "cohost.shim/Array-newInstance"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/Array-newInstance"
 inline cohost.core/alength
 inline cohost.core/int
 inline cohost.core/long

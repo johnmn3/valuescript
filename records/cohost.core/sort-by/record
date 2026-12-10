@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:43e03ce5303d6bd425024a5474428aafc05fb0db27daa007f5f0818be72249e0 616
 module meta meta.wasm sha256:caea1f86582ba41839a272d94227db9adc62e83af37fc9249fe85a01b76586ce 1188 kind=0
 module fn fn.wasm sha256:d072d84adf574240448d522f8931fa4c40712d40c09fbaa58c236474c0ecb937 527 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:5474da3e47b5d384bfa52858fed046122b01afea28aaa255424887b1b9681865 1099 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:9f861277a84a986e53398e9a241c04cce008a8ca2b88725fd307bd38c135542a 1103 kind=1 arity=67
 leaf meta 0 "cohost.core/sort-by"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

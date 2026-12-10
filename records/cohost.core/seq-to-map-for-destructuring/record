@@ -3,7 +3,7 @@ name cohost.core/seq-to-map-for-destructuring
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:962beec72984097ef0ce14ac623f23754fb8137517f00b15bded4ff5114572da 349
 module meta meta.wasm sha256:69273332898cb22d308f4a07c6f0113667809017c3e2022f6f8d483d56eef991 884 kind=0
-module fn fn.wasm sha256:d1d660d75666ed355b61143b11b0c1585ff78b0af456b2ec1f2891cc14e11934 883 kind=1 arity=65
+module fn fn.wasm sha256:1033397de2745bc169f06623b7922b53b22c53bac355b7f2e60099de6737ec82 887 kind=1 arity=65
 leaf meta 0 "cohost.core/seq-to-map-for-destructuring"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

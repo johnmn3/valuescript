@@ -2,12 +2,13 @@ vs-record 1
 name cohost.core/list
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dba42211a08fbc1a2312c66e06883feda2967c78c4f2da4573bf83187c559777 139
-module value value.wasm sha256:c10645754dc558b762b540e494206e7a045c324d206a7866caa7dc2b7730df93 514 kind=2
+module value value.wasm sha256:714efadd1ada82ef659be6cbadb9124b314d0172be821a569b031b10ced0bb6b 545 kind=2
 module meta meta.wasm sha256:18200707566d6bc90b45b8468dd47384aed3ce462e37a025920773228e00cf8d 788 kind=0
 leaf value 0 "cohost.core/list"
 leaf value 1 "cohost.shim/PersistentList-creator"
-leaf value 2 "lookup-value"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 2 "make-fn-value"
+leaf value 3 "make-variadic-fn"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/list"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

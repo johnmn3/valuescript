@@ -3,7 +3,7 @@ name cohost.core/false?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:b8c9857707efeceef9c82bd173ad67f6b8515670f6782b9d86200458efce64a3 188
 module meta meta.wasm sha256:f4d7ffb841a8e13d7b76aebdef70246101d9cd2a8729e55decf600190b33563b 829 kind=0
-module fn fn.wasm sha256:4c8be1930e63711b1a6c2deac0036f4f0b334e28370d3aedd22cd81b35291251 473 kind=1 arity=65
+module fn fn.wasm sha256:898d46cd7c415f6e48ce144963018acf93e1eece3bb061c8db8867b3c501f0d6 523 kind=1 arity=65
 leaf meta 0 "cohost.core/false?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,6 @@ leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

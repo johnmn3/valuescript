@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
 module meta meta.wasm sha256:11c16d98bce076a4167be5438771f1c3b60b1e1ef5bae75d35f534226e061fa7 933 kind=0
 module fn fn.wasm sha256:b05d08c5d1f62ce498a239014e10afa0909615dfe2102b813f8011ee62f763ba 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:274306dc909329aea4b9c821b7229a4c19d594a0f99516b3d0c02fa8a3768939 1645 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:5beab0bd6eab61dbd11f7032486c4152d1060eac5fa23fc495ce7fb10b002b97 1653 kind=1 arity=66
 leaf meta 0 "cohost.core/drop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -39,8 +39,8 @@ leaf fn.1 10 "cohost.core/seq"
 leaf fn.1 11 "list"
 leaf fn.1 12 "clo-d39f1189cd5ecdb2"
 leaf fn.1 13 "identity"
-leaf fn.1 14 "clo-f28194b144a4479a"
-leaf fn.1 15 "cohost.shim/new-LazySeq"
+leaf fn.1 14 "cohost.shim/new-LazySeq"
+leaf fn.1 15 "clo-f28194b144a4479a"
 inline cohost.core/int?
 inline cohost.core/is$clojure_lang_IDrop
 layout value

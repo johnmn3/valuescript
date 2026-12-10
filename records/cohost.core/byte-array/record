@@ -3,8 +3,8 @@ name cohost.core/byte-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a314273487d5840d4410efb97f030e5cc7779655c99f1f916f4ada58c7ff428e 423
 module meta meta.wasm sha256:97e3c26745c75321a93b4b560676af8003e2d94543349cf38e18c31e7a9f886a 963 kind=0
-module fn fn.wasm sha256:f14c5303e48b1230adaec666bf40506084fc7c11884f1f68c04f3ee11b86a928 459 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:08b852112e187bd28a44597f444707ea0308e52a55485eccaf2b525f9a24f28c 488 kind=1 arity=66
+module fn fn.wasm sha256:a7b6811de2f0c0328da69864234208ab07a8576a249ba75e22c77ef2e17d6ab6 509 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:80646e4e2505a0b295152eed30d9658de9c1a8a791a97fdaac6592a54f824f74 538 kind=1 arity=66
 leaf meta 0 "cohost.core/byte-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,6 +28,8 @@ leaf meta 19 "1.1"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-byte_array"
+leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Numbers-byte_array"
+leaf fn.1 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

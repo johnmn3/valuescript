@@ -3,7 +3,7 @@ name cohost.core/eval
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:395850eac7e1951eb4dd0df37d382616dc6f4506165e45fdbf3ded5053c9e88d 203
 module meta meta.wasm sha256:56f2b1ea1f9484732a541ada4620398bb7d794645c821ebfe79271b32bc2d56d 843 kind=0
-module fn fn.wasm sha256:7491c28bee45e3de02f41e372b5b12aa1e74c5ac1eebf9be255e65c8067cfed9 454 kind=1 arity=65
+module fn fn.wasm sha256:e9a9d97df0f2b8ff7564bdbea3936a28b2e2f4394c21f244a6285a7b58534e18 515 kind=1 arity=65
 leaf meta 0 "cohost.core/eval"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,6 +22,9 @@ leaf meta 14 "1.0"
 leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Compiler-eval"
+leaf fn 0 "cohost.shim/eval-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+inline cohost.shim/Compiler-eval
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

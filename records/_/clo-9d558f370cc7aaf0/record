@@ -2,7 +2,8 @@ vs-record 1
 name clo-9d558f370cc7aaf0
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
-module clo-9d558f370cc7aaf0 clo-9d558f370cc7aaf0.wasm sha256:49e025c1ee7465e4932815240db69e87e4be63d3ad9c3dc32a87edf587b2997e 853 kind=1 cid=clo-9d558f370cc7aaf0 capc=3 argc=2 arity=69
+module clo-9d558f370cc7aaf0 clo-9d558f370cc7aaf0.wasm sha256:55b906bde9bd5ff5a3c5ba3fb1d21352fa13c3768a96e17a0506aef2ad5b623d 879 kind=1 cid=clo-9d558f370cc7aaf0 capc=3 argc=2 arity=69
 leaf clo-9d558f370cc7aaf0 0 "cohost.shim/Util-identical"
+leaf clo-9d558f370cc7aaf0 1 "lookup-value"
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

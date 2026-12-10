@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/quot
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:14fa7f2f74d33d9209cff11b54f9f96311e0d5cae65b9aa6ffad8d53053736eb 341
-module meta meta.wasm sha256:6298c8b81a6f6d2c176e951838882dc5a0a17b5013cc514d67fe076c60fa1028 945 kind=0
-module fn fn.wasm sha256:eb52701e67a89d577c7307774797f1fb32cb8204593fb29a9215cb0bd68aba28 486 kind=1 arity=66
+module meta meta.wasm sha256:05d497bf8320f33caeddc2c3f9fb0ecfa8821608affca5572c967b59ef550d4a 945 kind=0
+module fn fn.wasm sha256:ce2230b71b3b6c9d48449fd4c8dd771f72a97023f02c68dd3aca1e935a5f09f1 536 kind=1 arity=66
 leaf meta 0 "cohost.core/quot"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,9 +22,10 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-f9e2971567e34587"
+leaf meta 18 "clo-6fd1924fb4d534fe"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-quotient"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

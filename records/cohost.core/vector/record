@@ -35,5 +35,6 @@ leaf meta 21 "1.0"
 leaf meta 22 "\x02:static"
 leaf meta 23 "merge"
 leaf meta 24 "vs.core/prog-h-def-meta!"
+inline cohost.shim/LazilyPersistentVector-create
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

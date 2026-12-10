@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c0dae36e550bd650
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 module clo-c0dae36e550bd650 clo-c0dae36e550bd650.wasm sha256:dccf6e34e0ea9a9684c608fdd544629a0365dfae6515424c941f9d5c4a9156e6 734 kind=1 cid=clo-c0dae36e550bd650 capc=1 argc=2 arity=67
 leaf clo-c0dae36e550bd650 0 "vs.core/rt-kvmap-own"
 leaf clo-c0dae36e550bd650 1 "cohost.core/seq"

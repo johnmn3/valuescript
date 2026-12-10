@@ -3,7 +3,7 @@ name cohost.core/sorted-map-by
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8a82bd4d83138fb1d256b0285aa6aa51bcc3699bdb3656c2c92c16461c135ba8 449
 module meta meta.wasm sha256:238b9f7afbdc0cbd25465b4a91143d49baaf3378e887cacdfb95fa867f1961ac 1006 kind=0
-module fn fn.wasm sha256:775ce4d5599793d5d0b21b0773c62f566eceddb60a119b2f36f768363011323e 483 kind=1 arity=65
+module fn fn.wasm sha256:4612e3a616cda0cdcdea273c52f7e2b346bd48a439bc6c71af9fe1491e88f00e 533 kind=1 arity=65
 leaf meta 0 "cohost.core/sorted-map-by"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,6 @@ leaf meta 17 "\x02:static"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/PersistentTreeMap-create"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

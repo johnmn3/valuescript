@@ -3,7 +3,7 @@ name cohost.core/into1
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:696480d1755595adb90de1e2b7cec5f40d35bf6205d8141f532cd81d3652244b 330
 module meta meta.wasm sha256:919cd68a2557f571b11e2b7f96d3246acfa6e60935e921ef86f8c381de2e96c0 905 kind=0
-module fn fn.wasm sha256:2ed66ad7df27a6b5de61a62402760b6446c2a1208e118c70d856705b0047bfed 939 kind=1 arity=66
+module fn fn.wasm sha256:acbbc113b4bfdf44c6c5f0c0660a1563a9eeb733510c7e6b2fb88238fbe85941 2836 kind=1 arity=66
 leaf meta 0 "cohost.core/into1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,8 +33,37 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "cohost.core/reduce1"
 leaf fn 7 "cohost.core/dot$persistent"
 leaf fn 8 "\x01clojure.lang.ITransientCollection"
-leaf fn 9 "cohost.shim/check-cast"
-leaf fn 10 "cohost.core/conj"
+leaf fn 9 "\x01java.lang.ClassCastException"
+leaf fn 10 "class "
+leaf fn 11 "cohost.shim/class-of"
+leaf fn 12 " cannot be cast to class "
+leaf fn 13 "symbol?"
+leaf fn 14 "cohost.shim/canon-cache"
+leaf fn 15 "deref"
+leaf fn 16 "cohost.shim/absent"
+leaf fn 17 "get"
+leaf fn 18 "identical?"
+leaf fn 19 "cohost.shim/short-name"
+leaf fn 20 "contains?"
+leaf fn 21 "cohost.shim/short-name-extra"
+leaf fn 22 "name"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-dec"
+leaf fn 26 "."
+leaf fn 27 "nth"
+leaf fn 28 "str"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "java.lang."
+leaf fn 31 "symbol"
+leaf fn 32 "vs.core/rt-win-open"
+leaf fn 33 "vs.core/rt-win-q1"
+leaf fn 34 "vs.core/rt-win-q2"
+leaf fn 35 "assoc"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 37 "cohost.adapter/ex*"
+leaf fn 38 "throw-error"
+leaf fn 39 "cohost.core/conj"
 inline cohost.core/is$clojure_lang_IEditableCollection
 inline cohost.core/persistent!
 inline cohost.core/transient

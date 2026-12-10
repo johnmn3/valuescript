@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/alength
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ccf2c459f0ed5c1fba88db92879529634b96a0638a136dc1fb8c26e7da3d4bac 311
-module meta meta.wasm sha256:ad62099a7cb638410453c37e8bee864dd44fa66202e89c85144a5abff0ea46ec 921 kind=0
-module fn fn.wasm sha256:0c0a83ce73e8408efa1ab1b2e991e99b3d8818d112787c527b7b0bcb8dd43dd9 451 kind=1 arity=65
+module meta meta.wasm sha256:c5c8b5d262eee82fa211254dea2e68a7046d2200627d48dda778b4f072aae43c 921 kind=0
+module fn fn.wasm sha256:d5529895b6562fc22a4eaa2011efbd7e5a168bcf9a91936af9659dcbb00006f3 501 kind=1 arity=65
 leaf meta 0 "cohost.core/alength"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,11 +18,12 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Returns the length of the Java array. Works on arrays of all\x0a  types."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-1e0f38e3e9514ad4"
+leaf meta 14 "clo-80713687243ff7cf"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-alength"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

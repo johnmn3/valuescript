@@ -3,7 +3,7 @@ name cohost.core/reduce-kv
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:37fb906a059c21606cf2ecb640b671899c8e0be253158a194efaac21e6f4c39d 534
 module meta meta.wasm sha256:4f2f60572bb2610f61fa191daf51a3a8ee344b12406edbe261202d62bfd4ce75 1150 kind=0
-module fn fn.wasm sha256:33a74f34ed0b9364f6785f18292c23518ccc10df520697b2da543c46d10bb38d 526 kind=1 arity=67
+module fn fn.wasm sha256:80d5540eb0433a9d7418fce57c254a15f3e89a9547f6550fb7b0afb25353a1e7 566 kind=1 arity=67
 leaf meta 0 "cohost.core/reduce-kv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,8 @@ leaf meta 15 "\x02:added"
 leaf meta 16 "1.4"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/protocols-kv-reduce"
+leaf fn 0 "cohost.shim/-kvreduce"
+leaf fn 1 "lookup-value"
+inline cohost.shim/protocols-kv-reduce
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/aget
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
 order 1000000
 module fn fn.wasm sha256:904bacf8788b221eb81e8dd050b6595deb65604545af070c94b50d1d3a4c042c 699 kind=1 arity=67
 leaf fn 0 "cohost.core/aget"

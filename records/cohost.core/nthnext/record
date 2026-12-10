@@ -3,7 +3,7 @@ name cohost.core/nthnext
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a714529afcce7055497c74d654cfa7bdb70c38c193a973595960ccd8e5bac189 425
 module meta meta.wasm sha256:e377be15f7b73cd25c651a60ca60e81f44f57abc5b1d2577b04948da71f91dc8 845 kind=0
-module fn fn.wasm sha256:0f818ef58a954fc27326c94ef163966c4a8a54825e2f8313c4419e97379b0de7 1733 kind=1 arity=66
+module fn fn.wasm sha256:3b25fd040b3bc09c392b75a088c40987ddb9650e7955b10f3d0798c5f7ab08ce 1741 kind=1 arity=66
 leaf meta 0 "cohost.core/nthnext"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

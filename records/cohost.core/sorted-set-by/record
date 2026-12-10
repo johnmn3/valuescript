@@ -3,7 +3,7 @@ name cohost.core/sorted-set-by
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:49c3093e1010144057b5955d972cfab31001d08ce0788a0a6049e8155f1a0592 401
 module meta meta.wasm sha256:243583193aa68a33713617158bc9ead158e5fff637b43313187a43147a396671 965 kind=0
-module fn fn.wasm sha256:b9296b901c860cb2ff4fea3beb99042f2d3e2576bf6f203d6dc14979123d5e27 483 kind=1 arity=65
+module fn fn.wasm sha256:1d3fb09efd5aea1e9984d3d036787aff9a6099487a67ead91776f9e3ae07a0dd 533 kind=1 arity=65
 leaf meta 0 "cohost.core/sorted-set-by"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,6 @@ leaf meta 17 "\x02:static"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/PersistentTreeSet-create"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

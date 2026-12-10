@@ -2,7 +2,7 @@ vs-record 1
 name clo-14eac5b23988a847
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9703185917a8cdcb13cac87abc6571fd3ca7973abb2b1f164663b52f2ee28038 1113
-module clo-14eac5b23988a847 clo-14eac5b23988a847.wasm sha256:46aace1a7ef74a044172b250ced6240170b7837af2e5f94aef11b5a5bde9355d 2316 kind=1 cid=clo-14eac5b23988a847 capc=3 argc=0 arity=67
+module clo-14eac5b23988a847 clo-14eac5b23988a847.wasm sha256:639e3b71485401c969399a6d4494d6cd6eb031c0c333c92658286fd34fea77ff 2324 kind=1 cid=clo-14eac5b23988a847 capc=3 argc=0 arity=67
 leaf clo-14eac5b23988a847 0 "cohost.core/seq"
 leaf clo-14eac5b23988a847 1 "lookup-value"
 leaf clo-14eac5b23988a847 2 "cohost.core/take"

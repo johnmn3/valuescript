@@ -1,7 +1,7 @@
-aset-float
 clojure.core/merge
 cohost.core/aget
 cohost.core/apply
+cohost.core/aset-float
 cohost.core/float
 cohost.shim/Array-setFloat
 list

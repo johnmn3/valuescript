@@ -6,4 +6,4 @@ module clo-e4180707897e0b6e clo-e4180707897e0b6e.wasm sha256:820e623901d899c299f
 leaf clo-e4180707897e0b6e 0 "clo-dba9aae025663941"
 leaf clo-e4180707897e0b6e 1 "alter-meta!"
 layout value collection
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -3,7 +3,8 @@ name cohost.core/ints
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e8d23db90e7fed1cc3f03e8a5e5ce80ffad776e3337c2109045ab1e4d3f62474 319
 order 1000000
-module fn fn.wasm sha256:d0128bfe824b170e57955f85b53f00b6bcc633320c0976f3c7d73e9df0162ea9 453 kind=1 arity=65
+module fn fn.wasm sha256:ce863100fb08858513b4de78999a904ca74e05bf440bd3ac806a689dc0194ef4 503 kind=1 arity=65
 leaf fn 0 "cohost.shim/Numbers-ints"
+leaf fn 1 "lookup-value"
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

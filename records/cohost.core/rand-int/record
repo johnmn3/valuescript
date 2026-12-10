@@ -3,7 +3,7 @@ name cohost.core/rand-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:bcd0d611521a1dd88d804248d6b35639cbfd8aef97c9f79771f490be6ab9f3ac 179
 module meta meta.wasm sha256:6df0bcdf789a806124bcb10c3de0a7139a811029299f96096893e38e47e25665 844 kind=0
-module fn fn.wasm sha256:f3fad14dff4500d41603bf1be15370eccf31dff6c25790c643af89262bc01d50 483 kind=1 arity=65
+module fn fn.wasm sha256:7d23b6d2c39e83ab57d11a8f79822d404aaa34183cf57ac5004dd6cf9cdfbb61 533 kind=1 arity=65
 leaf meta 0 "cohost.core/rand-int"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,6 +24,7 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/rand"
 leaf fn 1 "cohost.shim/RT-intCast"
+leaf fn 2 "lookup-value"
 inline cohost.core/int
 layout value
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

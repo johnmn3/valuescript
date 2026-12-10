@@ -1,7 +1,7 @@
-aset-double
 clojure.core/merge
 cohost.core/aget
 cohost.core/apply
+cohost.core/aset-double
 cohost.core/double
 cohost.shim/Array-setDouble
 list

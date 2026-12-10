@@ -1,12 +1,16 @@
 vs-record 1
 name vacohost.core/aset-short
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
+span sha256:9022056f3c678ca1bf81160ca8db20fade7291563fbbe6c7ae59a0732c5a6c53 641
 order 1000000
-module fn fn.wasm sha256:c539afa60ab2f1be37c34b8a17dce68331ee95c85afba5e5bfa01e421d1b7720 654 kind=1 arity=68
-leaf fn 0 "aset-short"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/aget"
-leaf fn 3 "cohost.core/apply"
+module fn fn.wasm sha256:f3f2ad16a86e9564b4746fd499c7ac1a7cf67daaafa4da7dc99038fd33a54f66 809 kind=1 arity=68
+leaf fn 0 "cohost.core/aset-short"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/aset-short"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/aget"
+leaf fn 7 "cohost.core/apply"
 layout value collection
 minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
