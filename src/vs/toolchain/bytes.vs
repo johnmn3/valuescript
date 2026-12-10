@@ -7,6 +7,7 @@
 
    Everything below the ns form is bake.vs's `;; ── bytes` section through `jget`, byte for byte; vs/toolchain/chain's
    cut stage refuses a tree where the two differ. Change it there first, then copy it here."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset int-array make-array]))
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────

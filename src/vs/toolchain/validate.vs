@@ -19,7 +19,7 @@
    does is refused here, as every construct outside the list above is.
 
    All of a body's state is one int array (the operand stack, the control frames, the locals' types): on the compiled
-   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
+   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")." {:vs/lang true}
   (:require [clojure.string :as str])
   (:refer-clojure :exclude [aget aset int-array]))
 

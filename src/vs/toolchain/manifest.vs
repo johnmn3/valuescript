@@ -7,7 +7,7 @@
 
    What the Python scripts read from git arrives here as explicit inputs: the driver passes the full commit shas, extracts the
    corpus at each commit into a tree (`<tree>/vs/src/vs/…`), runs `members` over each file there, and hashes every file
-   the manifest names with `sha256` (one process each), handing the digests over as `<path> <sha256>` lines."
+   the manifest names with `sha256` (one process each), handing the digests over as `<path> <sha256>` lines." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as sym]

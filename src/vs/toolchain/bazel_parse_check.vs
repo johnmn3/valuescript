@@ -17,6 +17,7 @@
    and names the exact bazel query commands the venue runs (parse every BUILD file; resolve every
    deps/srcs label). Two include() label forms are tried because Bazel's docs don't settle whether
    the label must name an existing package (P2). No records for this namespace (W0-B ruling)."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (def include-cases

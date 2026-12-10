@@ -36,7 +36,7 @@
    (the kernel forgets memory, it does not scrub it).
 
    THE IV IS THE CALLER'S. A (key, iv) pair must never repeat (GCM under a repeated pair leaks the XOR of the plaintexts and
-   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv.")
+   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv." {:vs/lang true})
 
 ;; ── byte strings ────────────────────────────────────────────────────
 

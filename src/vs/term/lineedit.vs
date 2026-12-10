@@ -22,6 +22,7 @@
 
    Input is BYTES: a byte string is read by .charCodeAt / .-length / .slice; a code point is a string of its UTF-8
    bytes, the buffer a vector of them (its count the code points), and display columns come from cp-width."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── bytes and code points ───────────────────────────────────────────────────────────────────────────────────────

@@ -12,7 +12,7 @@
      reads as (funcidx, offset in the function) whatever bytes precede the function;
    * base64 and the base64 VLQ the mappings are written in.
    Every table a tool builds per mark or per mapping is an int array: on the compiled path a vector conj costs ~6-11 KB
-   and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
+   and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b])
   (:refer-clojure :exclude [aget alength aset int-array make-array]))

@@ -1,6 +1,6 @@
 (ns java.nio.file.FileSystemException
   "java.nio.file.FileSystemException — a file system operation failed on one or two files (UP1 A6b). Its message
-   is the JDK's: `<file>[ -> <other>][: <reason>]`, or the reason alone when there is no file."
+   is the JDK's: `<file>[ -> <other>][: <reason>]`, or the reason alone when there is no file." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.IOException]))
 

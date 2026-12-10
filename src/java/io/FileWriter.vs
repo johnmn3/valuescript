@@ -1,7 +1,7 @@
 (ns java.io.FileWriter
   "java.io.FileWriter — an OutputStreamWriter over a java.io.FileOutputStream (UP1 A6b): (file-or-name),
    (file-or-name append), (file-or-name charset), (file-or-name charset append). The file is created (or truncated,
-   unless appending) at construction; one that cannot be is java.io.FileNotFoundException then."
+   unless appending) at construction; one that cannot be is java.io.FileNotFoundException then." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.OutputStreamWriter :as osw]
             [java.io.FileOutputStream]))

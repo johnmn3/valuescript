@@ -5,7 +5,7 @@
    CompletionContext: {:state EditorState :pos int :explicit bool}
    Completion: {:label str :detail str :apply fn-or-str :type keyword}
 
-   Phase 11 of the Veil code editor."
+   Phase 11 of the Veil code editor." {:vs/lang true}
   (:require [veil.text :as t]
             [veil.selection :as sel]))
 

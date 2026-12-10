@@ -42,6 +42,7 @@
 ;; is wired via setSlabFormsCtx (jit ctx setup); see slabFormsActive.
 ;;
 (ns vs.form-runtime
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; ── state (host objects; main-thread only) ────────────────────────────

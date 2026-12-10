@@ -3,7 +3,7 @@
    (vs/toolchain/README.md, \"The facts\"): its sections, functions, call graph and reachable set, read by
    vs.toolchain.wasm and vs.toolchain.callgraph and written by vs.toolchain.facts. The trampolines file names the
    by-name trampolines by function index, one a line (`#` starts a comment) — the module's own table's facts; without
-   it the module's name section names them. Exit 0 · 1 the module is refused (the reason on stdout) · 2 usage."
+   it the module's name section names them. Exit 0 · 1 the module is refused (the reason on stdout) · 2 usage." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.facts :as facts]))
 

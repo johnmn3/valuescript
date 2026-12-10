@@ -15,7 +15,7 @@
    THE METHODS THAT BUILD ANOTHER CLASS live with the class they build, as a second registration of java.io.File
    (register-class! merges): toURI in java/net/URI.vs, toURL in java/net/URL.vs, toPath in java/nio/file/Path.vs.
    So a program that names File loads none of them, and one that calls .toURI / .toURL / .toPath loads that file
-   by the method's name. -fnf builds a java.io.FileNotFoundException for the stream classes, which require it."
+   by the method's name. -fnf builds a java.io.FileNotFoundException for the stream classes, which require it." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.IOException]

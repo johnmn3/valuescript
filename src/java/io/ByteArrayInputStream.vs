@@ -1,6 +1,6 @@
 (ns java.io.ByteArrayInputStream
   "java.io.ByteArrayInputStream — an input stream over a byte array (UP1 A6b): (buf) · (buf off len), a byte string
-   or a seqable of numbers; mark / reset supported; close has no effect. State: :buf :pos :mark :count."
+   or a seqable of numbers; mark / reset supported; close has no effect. State: :buf :pos :mark :count." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.InputStream :as is]
             [java.nio.charset.Charset :as cs]))

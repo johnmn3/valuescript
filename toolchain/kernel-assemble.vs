@@ -13,7 +13,7 @@
    bytes wabt writes for the same port — toolchain/kernel-assemble's gate is `cmp` against them. Paths relative to vs/,
    preopened as `/`. The port is its CONTEXT (wat-port.vs `plan --context`: every item, every defn cut to its
    signature): under `records:` the text its context record carries (`<ns-dir>/module-form/context`, toolchain/
-   kernel-records), else the path given; no port is required by name (U4.4-S2)."
+   kernel-records), else the path given; no port is required by name (U4.4-S2)." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.file :as file]))
 

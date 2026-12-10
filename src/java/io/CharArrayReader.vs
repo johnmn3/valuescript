@@ -1,7 +1,7 @@
 (ns java.io.CharArrayReader
   "java.io.CharArrayReader — a reader over a char array (UP1 A6b): (buf) · (buf off len); a char is a char or a code
    point. ready while characters remain; mark (limit ignored) and reset; a negative skip skips
-   nothing."
+   nothing." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.Writer :as w]

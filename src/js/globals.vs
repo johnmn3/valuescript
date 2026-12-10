@@ -4,7 +4,7 @@
    undefined, NaN, Infinity, setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, globalThis.
 
    A URI is encoded from the string's UTF-8 bytes (what JavaScript encodes) and decoded back to them; a malformed
-   escape is the URIError JavaScript throws. Timers and microtasks run in vs.cljs's loop (vs.cljs/run-loop!)."
+   escape is the URIError JavaScript throws. Timers and microtasks run in vs.cljs's loop (vs.cljs/run-loop!)." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (def -hex "0123456789ABCDEF")

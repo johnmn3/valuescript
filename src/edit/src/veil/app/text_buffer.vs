@@ -21,6 +21,7 @@
    it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself).
 
    The host Math calls answer whole offsets as longs (`long`), as the indices they are."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 ;; ── line geometry ────────────────────────────────────────────────

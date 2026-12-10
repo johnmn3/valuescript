@@ -11,7 +11,7 @@
 
    Every reader here takes its bytes as a binary (the core's value) or a byte string: a binary is read through ONE
    string view (`view`; the core has no binary sub-range row yet), in place. `seal-bytes` and `module-digest` answer
-   byte strings: their callers write them through the file arms (wasi/path-write takes a string)."
+   byte strings: their callers write them through the file arms (wasi/path-write takes a string)." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 

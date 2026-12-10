@@ -2,7 +2,7 @@
   "goog.string — the Closure Library's string helpers CLJS libraries call (CLJSJ; docs/cljs-compat/design.md §5):
    isEmptyOrWhitespace, isEmptyString, isNumeric, splitLimit, trim, startsWith, endsWith, contains, htmlEscape,
    urlEncode, urlDecode, padNumber, caseInsensitiveCompare, regExpEscape, and format (goog.string.format's sprintf,
-   served here too)."
+   served here too)." {:vs/lang true}
   (:require [vs.cljs :as j]
             [js.globals :as g]
             [js.Number :as num]))

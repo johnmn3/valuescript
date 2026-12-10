@@ -3,7 +3,7 @@
    {:vs-type \"java.util.concurrent.TimeUnit\" :name \"SECONDS\" :ordinal 3 :nanos 1000000000}: constants compare
    equal by value, as an enum compares by identity. Conversions truncate toward zero and saturate at Long's range,
    as the JDK's do (a whole-number result past 2^53 is the nearest double: VS has no 64-bit long, packet A2).
-   sleep waits through the Thread/sleep program-runtime arm."
+   sleep waits through the Thread/sleep program-runtime arm." {:vs/lang true}
   (:require [vs.interop :as i]
             [Thread :as arm])
   (:refer-clojure :exclude [hash]))

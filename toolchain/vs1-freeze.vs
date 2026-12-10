@@ -39,7 +39,7 @@
    Refused (exit 1, nothing written): a renamed export onto a name another export has; a respelled string equal to
    another string (the bake's dispatch arms compare a name by its offset); a dropped name the pair does not export; a
    faithful member whose form the corpus tree lacks. One receipt line on success: `VS1-FREEZE: …`. Solution code
-   (rule 16): every computation here is the language's own."
+   (rule 16): every computation here is the language's own." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]

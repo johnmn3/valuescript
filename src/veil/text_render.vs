@@ -20,6 +20,7 @@
    (vs/docs/abi.md, Bytes). A user namespace: a line is read by byte through the host methods (.-length, .slice,
    .charCodeAt); the join is `vs.core/bytes` and the one-byte string `vs.core/byte` (core.clj's `bytes` is a byte-array cast and
    its `byte` a checked cast)."
+  {:vs/lang true}
   (:require [veil.text :as t]
             [veil.selection :as sel]
             [veil.heightmap :as hm]

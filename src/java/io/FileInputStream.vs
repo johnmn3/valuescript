@@ -7,7 +7,7 @@
    memory and a file past 4 GiB reads to its end (the descriptor's position is the host's, 64-bit; its size is
    wasi/file-size, an i64). State: :fd :pos (bytes handed out) :size :closed :path.
    Anything else (a builder without the arms, a path that does not open as a regular file) is read whole when the
-   stream is constructed (the java.io.File host layer), State: :buf :pos :mark :count :closed :path."
+   stream is constructed (the java.io.File host layer), State: :buf :pos :mark :count :closed :path." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.InputStream :as is]
             [java.io.ByteArrayInputStream :as bais]

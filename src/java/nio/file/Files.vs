@@ -8,7 +8,7 @@
 
    `list` is a core fn's name: on a builder whose link binds a bare core reference to any program def with that
    tail (BASE's boot.wat $lk_nameeq) loading this file replaces clojure.core/list program-wide; verify it only with
-   the coordinator's fixed link."
+   the coordinator's fixed link." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.File :as f]

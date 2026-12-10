@@ -27,6 +27,7 @@
    one string literal's slice, and a char literal's token can be empty and a literal at the end of a text unclosed —
    the language's reader answers those, cohost.core's throws (MEASURED 2026-12-05 on the default core: `build-gen /`
    -> 'EOF while reading string'; an empty token -> 'EOF while reading')."
+  {:vs/lang true}
   (:refer-clojure :exclude [read-string])
   (:require [clojure.string :as str]
             [vs.toolchain.session :as session]

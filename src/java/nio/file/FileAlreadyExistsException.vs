@@ -1,5 +1,5 @@
 (ns java.nio.file.FileAlreadyExistsException
-  "java.nio.file.FileAlreadyExistsException — a file that already exists (UP1 A6b): a FileSystemException; constructed (file) or (file other reason)."
+  "java.nio.file.FileAlreadyExistsException — a file that already exists (UP1 A6b): a FileSystemException; constructed (file) or (file other reason)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.file.FileSystemException :as fse]))
 

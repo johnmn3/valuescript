@@ -10,7 +10,7 @@
    Implementation uses tagged maps {:type :leaf/:node ...} rather than
    deftype, because vs's deftype + extend-type protocol dispatch has
    edge cases with field access. We'll migrate to deftypes when the
-   compiler matures — the public API stays identical."
+   compiler matures — the public API stays identical." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Constants ──────────────────────────────────────────────────────

@@ -38,6 +38,7 @@
     :sister <configuration> :unit <unit> :grant <capability set + facets>}.
    The grant is in the key: the same inputs under a wider grant are a
    different action and a different cache entry."
+  {:vs/lang true}
   (:require [clojure.string :as cstr]
             [vs.toolchain.sha256 :as sha256]))
 

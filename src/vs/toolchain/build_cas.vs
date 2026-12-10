@@ -35,6 +35,7 @@
    a hit. Publishing holds the build lock; a lock older than the stale bound (aot.cljc's :lock-timeout-ms, 30 min) is
    treated as abandoned and broken. READ DISCIPLINE: every get re-digests the bytes it read and REFUSES an entry whose
    bytes no longer match its digest (ex-info {:cas/error :corrupt}) — in every tier, the in-memory one included."
+  {:vs/lang true}
   (:require [System :as System] [Thread :as Thread] [clojure.string :as cstr]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-keys :as bk]))

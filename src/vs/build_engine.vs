@@ -82,6 +82,7 @@
    (canonical EDN, §3.3). :key-seam is :build-keys. unit-kinds is vs.toolchain.build-model/units
    (#{:ns :record :lib}). key-inputs :inputs is a vector of unit-digest strings in unit-id sort
    order, matching action-key's contract. The unit's own digest stays on the graph unit."
+  {:vs/lang true}
   (:require [vs.toolchain.build-keys :as bk]
             [vs.toolchain.build-model :as mdl]
             [vs.toolchain.build-cas :as cas]))

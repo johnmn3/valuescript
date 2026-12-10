@@ -11,7 +11,7 @@
    setLenient false. Unparsable text throws java.text.ParseException \"Unparseable date: \\\"…\\\"\".
 
    Named limits: the symbols are English only (a Locale argument is accepted and ignored); getCalendar answers a new
-   calendar on the formatter's zone (mutating it does not reach the formatter)."
+   calendar on the formatter's zone (mutating it does not reach the formatter)." {:vs/lang true}
   (:require [vs.interop :as i]
             [System :as arm]
             [clojure.string :as cs]

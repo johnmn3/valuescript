@@ -3,7 +3,7 @@
    (ToNumber: a string, a boolean, null); the transcendental functions are java.lang.StrictMath's fdlibm port (UP1
    A6a, bit for bit with the JDK — JavaScript engines answer within an ulp of it); floor, ceil, round, trunc, sign,
    abs, min, max, clz32, imul and fround's identity are computed here. Math.random is Park-Miller's minimal standard
-   generator seeded from the clock."
+   generator seeded from the clock." {:vs/lang true}
   (:require [vs.cljs :as j]
             [java.lang.StrictMath :as sm]))
 

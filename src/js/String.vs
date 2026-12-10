@@ -5,6 +5,7 @@
    equal JavaScript's UTF-16 units for text inside the Basic Multilingual Plane (past it a character is one, not two
    units — the deviation the design records). toUpperCase / toLowerCase map ASCII letters, as clojure.string's case
    fns. A RegExp argument (a CLJS literal or a RegExp box) is served by js.RegExp's positions."
+  {:vs/lang true}
   (:require [vs.cljs :as j]
             [js.RegExp :as rx]))
 

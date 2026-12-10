@@ -14,6 +14,7 @@
    shows on the left with its old line number, the :add side on
    the right with its new line number, and :ctx rows span both
    columns."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 (defn parse

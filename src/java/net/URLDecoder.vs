@@ -1,7 +1,7 @@
 (ns java.net.URLDecoder
   "java.net.URLDecoder — application/x-www-form-urlencoded decoding (UP1 A6b; the JDK's algorithm): + is a space,
    and every run of consecutive %XY escapes is one byte sequence decoded in the charset (malformed bytes replaced);
-   a bad escape is java.lang.IllegalArgumentException with the JDK's message."
+   a bad escape is java.lang.IllegalArgumentException with the JDK's message." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.charset.Charset :as cs]
             [java.io.UnsupportedEncodingException]))

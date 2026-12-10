@@ -14,6 +14,7 @@
 
    Offsets are BYTE offsets into the UTF-8 line strings (`.-length`,
    `.slice`), as they were when this was a language namespace."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Constants ──────────────────────────────────────────────────────

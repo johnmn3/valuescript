@@ -8,7 +8,7 @@
    (the map has none). Code no source maps reads line 0. The file names are the map's `sources`, under --comp-dir
    (default `.`). Default out: <module stem>.dwarf.wasm. Refused (exit 1, nothing written): a module without an
    embedded map, and one that already carries a `.debug_info` section. One receipt line:
-   `DWARF: <out> (<rows> rows, <functions> subprograms, <files> files, <module bytes> -> <out bytes> B)`."
+   `DWARF: <out> (<rows> rows, <functions> subprograms, <files> files, <module bytes> -> <out bytes> B)`." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]

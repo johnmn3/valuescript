@@ -4,7 +4,7 @@
    :ref …}; the protocol is lower case. Known protocols are the JDK's handlers (http https ftp file jar mailto jrt);
    another is MalformedURLException `unknown protocol: x`, none `no protocol: spec`. openStream reads a file: URL
    (java.io.FileInputStream); there is no network, so any other protocol is java.net.UnknownHostException. Also
-   registered here, with the class it builds: java.io.File's toURL (the end of this file)."
+   registered here, with the class it builds: java.io.File's toURL (the end of this file)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.net.MalformedURLException]

@@ -40,7 +40,7 @@
    `gapcheck` checks a gap's claim: where the backend gaps, the current framer frames the same node too. The current
    frame's own gap is a trip (the unresolved vs.jit-wasm/emit-gap), so a root whose gap is the current frame's ends the
    process there; `Q <k> <bytes>` instead says the current frame framed a root the backend gapped on — an arm still to
-   port, whatever its gap says. The parity script runs it one root per process over the roots that gapped."
+   port, whatever its gap says. The parity script runs it one root per process over the roots that gapped." {:vs/lang true}
   (:require [vs.reader :as rd]
             [vs.analyzer :as an]
             [vs.analyzer-scope :as asc]

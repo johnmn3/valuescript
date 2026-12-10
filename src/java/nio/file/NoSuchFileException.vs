@@ -1,5 +1,5 @@
 (ns java.nio.file.NoSuchFileException
-  "java.nio.file.NoSuchFileException — a file that does not exist (UP1 A6b): a FileSystemException; constructed (file) or (file other reason)."
+  "java.nio.file.NoSuchFileException — a file that does not exist (UP1 A6b): a FileSystemException; constructed (file) or (file other reason)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.file.FileSystemException :as fse]))
 

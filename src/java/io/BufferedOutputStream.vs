@@ -1,7 +1,7 @@
 (ns java.io.BufferedOutputStream
   "java.io.BufferedOutputStream — bytes held until 8192 (or the size given) wait, then written to the wrapped stream
    (UP1 A6b); a write as large as the buffer goes straight through; flush and close pass the bytes on.
-   State: :out :parts :n :size :closed."
+   State: :out :parts :n :size :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]))
 

@@ -14,7 +14,7 @@
 
    Encoding maps nREPL's absence of nil and booleans: a nil dictionary value is left out, nil elsewhere is the
    empty string, true / false are the strings \"true\" / \"false\"; a keyword is its name's string (\":k\"), a
-   non-integer number its decimal string.")
+   non-integer number its decimal string." {:vs/lang true})
 
 ;; ── encoding ────────────────────────────────────────────────────────────────────────────────────────────────
 

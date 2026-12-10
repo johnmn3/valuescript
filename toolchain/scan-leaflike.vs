@@ -10,7 +10,7 @@
    false positives (`  FP (<k>, <name>, <hex address>, <the leaf's first 24 bytes>)`). The repo is
    given as an argument, not found through git; run compiled, with a directory holding
    the stream and the repo preopened as `/`. Exit 0 · 1 an input cannot be read (the stream, or not one corpus file)
-   · 2 usage."
+   · 2 usage." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]

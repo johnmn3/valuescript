@@ -33,6 +33,7 @@
      init     { slabConfig, threadId, appStateOff }   → ready
      parse    { id, path, text, newPages? }           → parse-result | error
      render   { id, stateLoc?, newPages? }            → render-result | error"
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; ── early-message queue ────────────────────────────────────────────

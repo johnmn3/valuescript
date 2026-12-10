@@ -12,6 +12,7 @@
    `memory` argument is accepted and unused. Root-region probes live in
    kernel/wasm/enc_probe.vs. This namespace holds NO marshaling and no
    logic beyond that check."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 (defn- -kernel-carries? [kx probe]

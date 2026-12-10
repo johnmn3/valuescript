@@ -13,7 +13,7 @@
    (read-str s obj-fn arr-fn)   objects passed to obj-fn as a vector of [key value] pairs in text order, arrays to
                                 arr-fn as a vector — what JSON.parse uses to build JavaScript objects and arrays
    (write-str x)                the JSON text of x: maps (keyword keys written by name), vectors and seqs, strings,
-                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil")
+                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil" {:vs/lang true})
 
 (defn- ws [s p]
   (loop [p p]

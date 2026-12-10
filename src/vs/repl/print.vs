@@ -20,6 +20,7 @@
 
    No IO, no session: the caller passes the bounds (vs.repl.session `print-opts` reads them from the session — the
    seam a per-evaluation binding layer would fill instead)."
+  {:vs/lang true}
   (:refer-clojure :exclude [bytes]))
 
 ;; ── the output: pieces under a byte budget ──────────────────────────────────────────────────────────────────

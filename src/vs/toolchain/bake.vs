@@ -8,7 +8,7 @@
    Bytes are strings of one character per byte. A leaf the program owns (`__vs-rt-strleaf`) is written in place by
    `__vs-rt-strput`, which copies a string's bytes raw; `str` never joins bytes (it drops a piece whose first byte is
    0x01). Loops over bytes carry integers only: a persistent collection costs kilobytes an operation on this runtime.
-   The modules are read by vs.toolchain.wasm, the files by vs.file."
+   The modules are read by vs.toolchain.wasm, the files by vs.file." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
             [vs.file :as file])
   (:refer-clojure :exclude [aget alength aset int-array make-array]))

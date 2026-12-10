@@ -7,6 +7,7 @@
    tagger) — and requires proven ⊆ against. Writes {:label :leg :kind :against :proven :headroom :over :tagger}
    (:tagger :none for declared) then exits 0; on proven ⊄ against prints one DRIFT line per capability naming
    the import(s) that proved it and exits 1 (the build failure). Paths are cwd-relative."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-model :as bm]

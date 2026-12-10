@@ -18,6 +18,7 @@
    The per-function tables (types, bodies, exports, globals) are int arrays: every persistent conj / assoc costs
    kilobytes on the compiled path (vs/toolchain/README.md, \"Memory\"), and the builder has 9,920 functions.
    Solution code (rule 16): no host interop; every computation here is the language's own."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset int-array make-array]))
 
 ;; ── bytes and LEB128 ────────────────────────────────────────────────────────────────────────────────────

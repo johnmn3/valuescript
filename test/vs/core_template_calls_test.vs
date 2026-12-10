@@ -8,6 +8,7 @@
    `lib` module back in (so the calls above pass even over that core), the shipped core read as bytes: no vs.core
    function of valuescript-core.wasm is a stub (a body of nothing but `unreachable`). 16265df1's core: 117. A user
    namespace: the names file is read by its byte offsets (vs.toolchain.symtab), so a name is cut out by `.slice`."
+  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as symtab])

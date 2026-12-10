@@ -14,6 +14,7 @@
 
    Scans BYTES (`.-length`, `.slice`): escapes are ASCII and the text
    runs are byte slices joined back together."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 ;; ── SGR state ────────────────────────────────────────────────────

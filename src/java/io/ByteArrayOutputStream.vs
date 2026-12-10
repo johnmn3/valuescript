@@ -1,7 +1,7 @@
 (ns java.io.ByteArrayOutputStream
   "java.io.ByteArrayOutputStream — an output stream collecting bytes (UP1 A6b): toByteArray answers them as a byte[]
    (java.nio.charset.Charset/-byte-array: signed numbers), toString decodes them (UTF-8, or the charset given), size, reset, writeTo; close has no effect.
-   State: :parts :n."
+   State: :parts :n." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]
             [java.io.UnsupportedEncodingException]

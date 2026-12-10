@@ -2,6 +2,7 @@
   "js.Number — JavaScript's Number and Number.prototype (CLJSJ; docs/cljs-compat/design.md §5). A number here is a
    double, as JavaScript's, and prints as JavaScript prints it; toFixed / toPrecision / toString(radix) format it
    in .vs. Numbers are worked as doubles here (a long argument is made one) and printed through j/to-str."
+  {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))

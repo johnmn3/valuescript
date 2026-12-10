@@ -6,7 +6,7 @@
    are spelled here over longs (int32, uint32, shl32 …; a double argument is floored and taken modulo 2^32 first, as
    JavaScript's ToInt32 does) — every intermediate stays below 2^53. The statics
    (fromBits, fromNumber, fromString, getOne …) are this namespace's fns, as `(:require [goog.math.Long :as long])`
-   then `long/fromBits` reaches them; the global goog.math.Long is the class, for instance?."
+   then `long/fromBits` reaches them; the global goog.math.Long is the class, for instance?." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 ;; ── 32-bit words, as JavaScript's bit operations see a number ──────────────────────────────────────────────────────

@@ -2,7 +2,7 @@
   "drophc <stream-dir> — THE LINK's DROP_HC rule: every member any of whose
    records' modules calls the interop imports h.c0 / h.c1 / h.c2 (a `call` or `return_call` to them), or whose module
    is already zeroed, is dropped whole — its defn's record and its closure records (`clo-…`) — by truncating each of
-   its modules to 0 bytes, so the template's whole member stays. Idempotent. Run compiled, `/` preopened as `/`."
+   its modules to 0 bytes, so the template's whole member stays. Idempotent. Run compiled, `/` preopened as `/`." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.bytes :as b]

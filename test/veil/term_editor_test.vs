@@ -1,7 +1,7 @@
 (ns veil.term-editor-test
   "veil.term-editor, headless: terminal bytes -> keys -> veil.input -> one swap! of the editor atom each -> a save
    on every swap! that changes the text (through a recording writer, never a file), undo over every kind of edit,
-   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end."
+   a bracketed paste, keys split across chunks, the session's own keys, and the frame drawn at the end." {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [veil.text :as t]

@@ -4,7 +4,7 @@
    the names file (`<funcidx>\\t<name>` lines, read by vs.toolchain.symtab; an index's last line names it) names
    becomes that name — `<wasm function N>` the name, `function[N]` `function[N]::<name>`, the texts wasmtime printed
    when the module carried one; a `function[N]::` is left as it is. An index the file does not name stays as it was.
-   The log is stdin, the result stdout. The launcher's wall reasons do the same in awk (vs-wasm-leg `symbolize`)."
+   The log is stdin, the result stdout. The launcher's wall reasons do the same in awk (vs-wasm-leg `symbolize`)." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b])
   (:refer-clojure :exclude [aget alength int-array]))

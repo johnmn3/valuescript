@@ -21,7 +21,7 @@
    prints on one line. Where nothing aligns, the form prints as a block with every comment inside it hoisted above
    it — a comment is never dropped. `node-shapes` (program-runtime.wat) puts the generated NODE family
    (vs.kernel.wasm.node-shapes, from kernel_collections.vs's table) where irtdfind · irtypename · hgfields · tdget
-   and their comments were."
+   and their comments were." {:vs/lang true}
   (:require [vs.wasm.parse :as p]
             [vs.kernel.wasm.node-shapes :as node-shapes]
             [clojure.string :as cs]))

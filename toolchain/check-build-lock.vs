@@ -15,6 +15,7 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ check-build-lock.wasm <args>
    Exit 0 GREEN · 1 RED · 2 usage."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.sha256 :as sha]))

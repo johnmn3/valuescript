@@ -29,7 +29,7 @@
    WASI floor, then the pair's bodies; THE LINK copies the template's functions in order). Refused (exit 1, nothing
    written): an exported body whose function the generation names otherwise; a generation whose manifest names another
    sha256, or no fixed point; an orphan the pair does not export; a kept member whose body the generation stubs. One
-   receipt line on success: `MINT: …`. Solution code (rule 16): every computation here is the language's own."
+   receipt line on success: `MINT: …`. Solution code (rule 16): every computation here is the language's own." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]

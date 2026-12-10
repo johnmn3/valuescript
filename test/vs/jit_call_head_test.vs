@@ -1,4 +1,4 @@
-(ns vs.jit-backend-call-head-test
+(ns vs.jit-backend-call-head-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]])
   (:refer-clojure :exclude [aget]))
 

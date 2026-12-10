@@ -21,7 +21,7 @@
    so a closure captures it by value and a recursive call never sees its caller's bindings. `recur` answers a marker the enclosing
    `fn` arity or `loop` rebinds on (the analyzer only lets it stand in tail position). A var compiles to a read
    of its CURRENT value (a redefinition is seen by every caller); `def` interns its var when it is compiled, as
-   Clojure's compiler does, so a recursive fn's call to itself compiles to the var."
+   Clojure's compiler does, so a recursive fn's call to itself compiles to the var." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.interop]
             [vs.repl.vocab]))

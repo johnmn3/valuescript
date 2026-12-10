@@ -1,6 +1,6 @@
 (ns java.io.BufferedWriter
   "java.io.BufferedWriter — characters held until 8192 (or the size given) wait, then written to the wrapped writer
-   (UP1 A6b); flush and close pass them on, newLine writes \\n. State: :out :parts :n :sz :closed."
+   (UP1 A6b); flush and close pass them on, newLine writes \\n. State: :out :parts :n :sz :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.Writer :as w]

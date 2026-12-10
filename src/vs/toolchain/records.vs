@@ -15,7 +15,7 @@
    Paths are absolute: the root, the out dir, and `vs-dir` — the ValueScript tree a record's `source` is read against
    (records.py's VSDIR). Names are byte strings and are only ever joined by vs.toolchain.bytes/join-bytes: a record's
    name may begin with the byte 0x01 (a rest arm's `\\x01va<ns>/<name>`), which `str` does not carry as a piece
-   (merge2.vs stream-bytes)."
+   (merge2.vs stream-bytes)." {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as h]

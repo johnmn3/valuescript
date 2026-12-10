@@ -4,6 +4,7 @@
    is one var, and its deps file is that var's references — the graph the records tool already stores. This file
    does not edit the analyzer, the records format, or any record. Prints TSV:
    batch_size, n_vars, n_units, n_edges, cost_ms, load1."
+  {:vs/lang true}
   (:require [System :as System] [vs.build-engine :as eng]
             [vs.toolchain.bytes :as b]))
 

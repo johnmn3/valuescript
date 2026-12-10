@@ -4,7 +4,7 @@
    Given a document and cursor position, finds the matching bracket
    if the cursor is on a bracket character. Supports (), [], and {}.
 
-   Phase 19 of the Veil code editor.")
+   Phase 19 of the Veil code editor." {:vs/lang true})
 
 ;; ── Bracket pairs ────────────────────────────────────────────────
 

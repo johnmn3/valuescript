@@ -8,6 +8,7 @@
    records <eager>/<lazy> matched <n> eager-only <a> lazy-only <b> closures <eager>/<lazy>`. Exit 0 · 1 a record
    unmatched or a stream unreadable · 2 usage. Run compiled, with `/` preopened. p.rec: ULEBs — tag 1 · form · kind ·
    namelen · name · nleaves · (address · len · bytes)* · modlen | tag 2 · n · (cidlen · cid · capc · argc)* | tag 0."
+  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 

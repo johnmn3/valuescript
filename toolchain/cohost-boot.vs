@@ -19,6 +19,7 @@
    src/hosts/cohost-boot/bench_run.vs joined, compiled by bin/vs and run natively: BENCH lines and the geomean, both sides compiled.
    all (default): slice, build, boot.
    Exit 0 · 1 a stage failed · 2 usage."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.host :as host]
             [vs.file :as file]

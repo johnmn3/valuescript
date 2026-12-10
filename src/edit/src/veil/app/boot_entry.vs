@@ -22,6 +22,7 @@
    onNs), loader.require('veil.app'), the two tracked compiled modules installed into the
    runtime (veil.app.text-buffer, then veil.app.boot), veil.app.boot/run! —
    which owns everything after — and the boot-error surface."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 (js/console.log "[boot.js] module loading...")

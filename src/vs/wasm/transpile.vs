@@ -42,7 +42,7 @@
      (wasm/const NAME n)                   module form: a compile-time
                                            integer — every NAME in a defn is
                                            read as the literal n (a body
-                                           value, an :offset); emits nothing"
+                                           value, an :offset); emits nothing" {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.wasm.types :as t]))
 

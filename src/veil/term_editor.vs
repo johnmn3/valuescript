@@ -21,6 +21,7 @@
 
    A user namespace: text and keys are read by byte through the host methods (.-length, .slice, .charCodeAt), and
    the join is `vs.core/bytes` (core.clj's `bytes` is a byte-array cast)."
+  {:vs/lang true}
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]

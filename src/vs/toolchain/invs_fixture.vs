@@ -7,6 +7,7 @@
                  build-proof maps to wasi:sockets/tcp + wasi:sockets/udp: outside mini.core's caps.edn
    The jars are //src/mini:mini.core packed by vs.toolchain.build-jar/pack-jar (claude/bazel-w7-jar-caps)
    from the miniature lockfile; packing is deterministic, so a jar's sha256 is its identity."
+  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-jar :as jar]))
 

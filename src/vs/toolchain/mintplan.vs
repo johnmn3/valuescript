@@ -14,6 +14,7 @@
    byte string, read with the byte-exact methods (`.-length`, `.slice`, `.charCodeAt`, the runtime's byte search);
    the file tests are written over the program runtime's file arms (wasi/path-*), no java.io.File. Solution code
    (rule 16): no other host interop."
+  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.text :as text]
             [vs.file :as file])

@@ -1,7 +1,7 @@
 (ns vs.toolchain.facts
   "vs.toolchain.facts — a module's facts, the toolchain's stable text form, one fact a line (vs/toolchain/README.md,
    \"The facts\"): what vs.toolchain.wasm reads and vs.toolchain.callgraph derives, as `wasm-facts` writes it and the
-   reader's fixtures hold it. Solution code (rule 16): no host interop."
+   reader's fixtures hold it. Solution code (rule 16): no host interop." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph])

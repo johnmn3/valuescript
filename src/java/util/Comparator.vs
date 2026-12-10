@@ -3,7 +3,7 @@
    arguments (Clojure's fns are Comparators: an int answer, or a boolean meaning less-than, as AFunction.compare
    reads it) or a shim answering compare. The statics answer fns; the default methods — compare, reversed,
    thenComparing* — are registered on the interface, so (.reversed f) reaches them for any fn through
-   clojure.lang.AFunction's interfaces (vs.interop's builtin lists java.util.Comparator among them)."
+   clojure.lang.AFunction's interfaces (vs.interop's builtin lists java.util.Comparator among them)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]))
 

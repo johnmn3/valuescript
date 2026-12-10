@@ -9,7 +9,7 @@
    This module defines the event→change translation logic. The actual
    DOM wiring happens in the browser peer (Phase 16).
 
-   Phase 6 of the Veil code editor."
+   Phase 6 of the Veil code editor." {:vs/lang true}
   (:require [veil.text :as t]
             [veil.selection :as sel]
             [veil.commands :as cmd]

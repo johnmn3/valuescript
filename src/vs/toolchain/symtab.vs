@@ -14,6 +14,7 @@
    A sidecar and a names file are read as binaries (`slurp-bytes`, the core's value), each through ONE string view
    (`view`): the core has no binary sub-range row yet, and a row's key is a cut of the pool, so the accessors read the
    view in place (`.charCodeAt` one byte, `.slice` a key), as vs.base.wire's decode does."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 (defn- view "a binary's one string view (rt-bin-str, one copy); a byte string as it is" [b]

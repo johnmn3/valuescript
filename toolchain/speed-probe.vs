@@ -7,6 +7,7 @@
    84f500c18547ac32 35.23 s, by the lineage builder 3a88fb7b77 4.63 s. K6 (2026-12-05): the body was ported to the Clojure
    model (a user namespace: 64-bit bit ops, overflow-checked longs) with its 32-bit words made explicit (`rotr`, `u32`,
    `unchecked-int`) and the same digest, so a baseline recorded before the port timed a different program."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset int-array make-array]))
 
 (defn- u32 "x as an unsigned 32-bit word" [x] (bit-and x 0xffffffff))

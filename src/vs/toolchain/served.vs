@@ -4,7 +4,7 @@
    into a record stream, which a program that requires them links as run 0 instead of compiling them in front of
    itself. The stream directory's files and every verb's contract are served-stream's docstring; this file re-encodes
    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
-   answers its exit code; a refusal throws ex-info {:records/exit 1}."
+   answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 

@@ -5,7 +5,7 @@
    instance's :st, and implements the internal `-readBytes` [this n] — a byte string of 1..n bytes, nil at end of
    input — and `-available`; this class implements the Java overloads on them: read () -> 0..255 or -1 / (b) /
    (b off len) into a mutable array (signed byte values, as Java's byte[] holds), readAllBytes, readNBytes, skip,
-   skipNBytes, available, mark / reset (unsupported), transferTo, close."
+   skipNBytes, available, mark / reset (unsupported), transferTo, close." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.IOException]
             [java.io.EOFException]

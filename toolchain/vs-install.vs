@@ -23,6 +23,7 @@
    (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
    prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]

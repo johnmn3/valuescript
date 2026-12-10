@@ -14,7 +14,7 @@
    whitespace and line ends, `s[-300:]` in code points; `{n:,}` groups digits by three, and an `E` field is the integer
    its digits spell (any length). Exit 0 OK · 1 a rule failed · 2 usage / unreadable input (and 1 where the Python
    raised: `--stream` or `--receipts` last, a bad stream tag, a core that is not a module). Run compiled, with `/`
-   preopened as `/`."
+   preopened as `/`." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.corpus :as corpus]

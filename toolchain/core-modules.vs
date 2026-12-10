@@ -25,7 +25,7 @@
    `drop <module> <funcidx> <name>` and `leaf <module> <name>` rows, tab-separated, sorted; the core is
    `valuescript.wasm core drop <the drop rows' funcidx and name> valuescript.wasm`. Prints `CORE-MODULES: …` with the
    counts. The table is the builder's sealed sidecar (`<stem>.symtab`), the names its `<stem>.names`. Exit 0 · 1 an
-   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`."
+   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.symtab :as symtab]

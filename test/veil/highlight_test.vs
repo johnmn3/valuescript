@@ -1,5 +1,5 @@
 (ns veil.highlight-test
-  "Phase 19 gate tests for syntax highlighting tokenizer."
+  "Phase 19 gate tests for syntax highlighting tokenizer." {:vs/lang true}
   (:require [clojure.test :refer [deftest testing is]]
             [veil.app.highlight :as h]))
 

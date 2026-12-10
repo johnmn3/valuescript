@@ -6,6 +6,7 @@
    defn/def forms).
 
    Phase 27 of the Veil code editor."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 ;; ── Clojure/VS documentation database (mock) ──────────────────

@@ -5,7 +5,7 @@
    Key strings are parsed into {:mod bool :shift bool :alt bool
    :meta bool :key \"z\"} and matched against keyboard events.
 
-   Phase 9 of the Veil code editor."
+   Phase 9 of the Veil code editor." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Key string parsing ─────────────────────────────────────────────

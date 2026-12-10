@@ -17,6 +17,7 @@
    no registry name that covers process-spawn. A surface the table does
    not know is a table-gap finding naming the module or call, never
    silently tagged nothing. New namespace: no records (D11 / W0-B)."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]))
 

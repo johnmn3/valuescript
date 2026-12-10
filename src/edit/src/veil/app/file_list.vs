@@ -4,7 +4,7 @@
    Provides tree flattening and fuzzy file path matching for the
    Ctrl+P quick-open palette.
 
-   Phase 25 of the Veil code editor.")
+   Phase 25 of the Veil code editor." {:vs/lang true})
 
 ;; ── Tree flattening ──────────────────────────────────────────────
 

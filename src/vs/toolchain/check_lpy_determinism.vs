@@ -4,6 +4,7 @@
    payload (lpy_compile.py inside python.wasm). Hashing and equality live here
    in VS; the payload itself is Python because Basilisp is a Python compiler.
    New namespace: no records."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn parse-digest-line

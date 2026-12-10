@@ -8,7 +8,7 @@
    Records are numbered in stream order (k), and record k's module is `m<k>.wasm` beside the stream. Every per-record
    and per-leaf field is an int array: a generation's stream holds thousands of records (vs/toolchain/README.md,
    \"Memory\"). A stream is taken as a binary (the core's value) or a byte string; a binary is read through ONE string
-   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view."
+   view (rt-bin-str, one copy: the core has no binary sub-range row yet), and :bytes is that view." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm])
   (:refer-clojure :exclude [aget aset int-array]))
 

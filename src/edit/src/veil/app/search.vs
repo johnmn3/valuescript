@@ -6,6 +6,7 @@
    pure transitions (next/prev/replace-one/replace-all).
 
    Phase 22 of the Veil code editor."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget]))
 
 ;; ── Match finding ────────────────────────────────────────────────

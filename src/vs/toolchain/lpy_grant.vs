@@ -16,6 +16,7 @@
    fd-class / clock-id refinement is how traces refuse to treat them as cli stdio.
 
    New namespace: no records."
+  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.wasm :as wasm])

@@ -6,7 +6,7 @@
    `trampoline` reads whichever applies), `live-arms` (the shadowing rule), `call-graph` (a trampoline counts its live
    arms only), `roots` and `reach`. Malformed input is refused with the reader's ex-info naming the defect. The call
    graph is int arrays: a link's trampolines hold thousands of arms, and every persistent conj / assoc costs kilobytes
-   on the compiled path (vs/toolchain/README.md, \"Memory\"). Solution code (rule 16): no host interop."
+   on the compiled path (vs/toolchain/README.md, \"Memory\"). Solution code (rule 16): no host interop." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.wasm :as wasm])
   (:refer-clojure :exclude [aget alength aset int-array]))

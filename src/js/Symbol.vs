@@ -2,7 +2,7 @@
   "js.Symbol — JavaScript's Symbol (CLJSJ; docs/cljs-compat/design.md §5): Symbol(description) makes a fresh box,
    equal to no other symbol, usable as a property key (by identity: its own description string is not the key);
    Symbol.for keeps one symbol per key; the well-known symbols (iterator, asyncIterator, toStringTag, hasInstance)
-   are boxes too."
+   are boxes too." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (def -seq (atom 0))

@@ -16,7 +16,7 @@
    (module (func … (param …) (result …) <body>)) where the body
    contains i32.add / i32.sub / i32.mul / local.get / local.set /
    i32.const / call. Subsequent slices extend coverage to W2
-   (control flow + I/O), W3 (memory, SIMD, atomics, GC)."
+   (control flow + I/O), W3 (memory, SIMD, atomics, GC)." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.wasm.types :as t]))
 

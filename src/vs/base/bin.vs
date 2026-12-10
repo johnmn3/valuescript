@@ -22,7 +22,7 @@
      (unhex h)                   the binary of hex text (either case)
      (to-b64 b) (from-b64 s)     base64 text ⇄ a binary, the kernel's rows
      (compare a b)               -1 / 0 / 1, unsigned lexicographic, a shorter run first
-     (bytes? x)                  is x a binary"
+     (bytes? x)                  is x a binary" {:vs/lang true}
   (:refer-clojure :exclude [compare]))
 
 (defn bytes? "is x a binary" [x] (binary? x))

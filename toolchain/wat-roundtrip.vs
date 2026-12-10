@@ -17,7 +17,7 @@
    slab). A window's module is the whole module text with every func outside the window cut to its signature
    (`$name`, inline exports, params, result): the ingest still sees every import, tag, name and export, so the
    window's funcs convert and emit exactly as in the whole module. The cutting is a character scan over strings
-   (cheap here); the module is never read into a tree whole."
+   (cheap here); the module is never read into a tree whole." {:vs/lang true}
   (:require [vs.wasm.parse :as p]
             [vs.wasm.transpile :as tp]
             [clojure.string :as cs]))

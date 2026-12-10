@@ -21,7 +21,7 @@
 
    THE MEMORY: each event — an accept, a read, a write answered — is a unit (vs.core/rt-unit-begin / rt-unit-end, as
    vs.http-server's requests): what handling it allocated goes with it. What lives across events — the connections'
-   buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit."
+   buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.base.net.bytes :as b]
             [clojure.string :as str]))

@@ -7,6 +7,7 @@
      invs-jvm --jar <x.jar> --leg <sister> [--cache <dir>] [--jar-path <path-on-argv>] [--run-export <name>]
    Paths are read against $PWD. Run compiled, `/` preopened as `/` (as invs-wasmtime). Exit 0 admitted ·
    1 refused (prints `REFUSED <capability> <type>: <message>`) · 2 usage."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.invs-runner :as run]
             [vs.toolchain.sha256 :as sha]))

@@ -22,6 +22,7 @@
    core worker) — is defined below in veil.app: no CST tokens here, so the editor highlights by its own tokenizer.
    Document offsets are BYTE offsets (`.-length`, `.slice`, `__vs-rt-str-find`), as they were when this was a
    language namespace."
+  {:vs/lang true}
   (:require [veil.app :as app]
             [vs.replicant :as r]
             [vs.nexus :as nx]

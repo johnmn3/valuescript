@@ -39,6 +39,7 @@
 
    Solution code (rule 16): no host interop; the reader, the jar reader, the proof tables and the Phase 1
    carriers are the only inputs."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.host.roots :as roots]

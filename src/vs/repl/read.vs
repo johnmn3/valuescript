@@ -8,7 +8,7 @@
 
    `check` walks the source's SHAPE — delimiters, strings, characters, comments, the dispatch forms, a map's form
    count — and answers nil when the reader can be trusted with it, else the read error to print. It reads no value:
-   it only decides. When D2c lands it stays as a cheap first line.")
+   it only decides. When D2c lands it stays as a cheap first line." {:vs/lang true})
 
 (defn- ws? [b] (or (= b 32) (= b 9) (= b 10) (= b 13) (= b 44) (= b 12)))
 (defn- delim? [b] (or (ws? b) (= b 40) (= b 41) (= b 91) (= b 93) (= b 123) (= b 125) (= b 34) (= b 59)))

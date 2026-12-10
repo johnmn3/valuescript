@@ -5,6 +5,7 @@
    (John's DP-3, vs.build-install/default-policy). An out-of-grant import is refused by name.
    Timings use the item-10 harness arithmetic (vs.toolchain.link-latency). The narrowed
    runtime pin is recorded here; the blob is not in git."
+  {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.build-engine :as eng]
             [vs.build-install :as bi]

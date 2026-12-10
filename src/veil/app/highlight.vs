@@ -5,7 +5,7 @@
    Each tokenizer takes a line of text and returns a vector of token maps:
      {:text \"...\" :type :keyword/:string/:comment/:number/:special/:paren/:symbol/:operator}
 
-   Phase 19 of the Veil code editor."
+   Phase 19 of the Veil code editor." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── Language detection ───────────────────────────────────────────

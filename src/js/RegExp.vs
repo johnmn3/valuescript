@@ -14,6 +14,7 @@
    matches before it end. A search from a lastIndex past 0 sees the walk from 0 (an overlapping later match is not
    found — recorded). Offsets are character offsets, as js.String's (count and subs of the parts and matches); the
    pattern and replacement texts are walked by byte (.charCodeAt, .slice), their syntax being ASCII."
+  {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 ;; ── the pattern rewrites for the flags the engine lacks ──────────────────────────────────────────────────────────

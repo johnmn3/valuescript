@@ -5,7 +5,7 @@
    for an opaque URI; `toString` is the string parsed. The getX accessors decode each run of %XX escapes as UTF-8
    with replacement (URI.decode); getRawX answers the component as written. Positions in a URISyntaxException
    message count UTF-16 units, as the JDK's do. Also registered here, with the class they build: java.io.File's
-   toURI and a java.nio.file.Path's toUri (the end of this file)."
+   toURI and a java.nio.file.Path's toUri (the end of this file)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.charset.Charset :as cs]
             [java.net.URISyntaxException]

@@ -42,6 +42,7 @@
      termClose       (id) -> nil
      readBodyText    (req) -> Promise<string>
      origHandler     (req, res) -> any         PeerServer fallback"
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; ── response helpers ───────────────────────────────────────────

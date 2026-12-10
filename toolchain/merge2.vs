@@ -10,7 +10,7 @@
    (a `.vs` program has no directory operations); what `empty` means and who makes it are the drivers'.
    Prints `<window> records <n> invalid-zeroed <n>` per window, then `merged <n> records -> <out-dir> invalid modules
    zeroed: <n>`. Run compiled, with a directory holding the windows and
-   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage."
+   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.stream :as stream]
             [vs.toolchain.validate :as validate]
             [vs.toolchain.wasm :as wasm]))

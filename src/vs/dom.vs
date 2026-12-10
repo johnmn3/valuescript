@@ -12,7 +12,7 @@
 
    With no page (the host serves no :evedom) nothing is installed: a program that reads js/document there throws the
    ReferenceError JavaScript would — unless it asks for eve.dom's headless document (headless!): a model DOM in-process,
-   the same ops answered by eve.dom.headless instead of a page (tests, server-side renders)."
+   the same ops answered by eve.dom.headless instead of a page (tests, server-side renders)." {:vs/lang true}
   (:require [vs.cljs :as j]
             [vs.host :as host]
             [eve.dom.core :as core]

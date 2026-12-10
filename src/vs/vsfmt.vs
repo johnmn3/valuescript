@@ -34,7 +34,7 @@
 ;; Thread-safety: the rosters are immutable data +
 ;; pure fns; the memo box is module state set per top-level form — the
 ;; same single-thread contract as the JS body's module-level _fmtMemo.
-(ns vs.vsfmt
+(ns vs.vsfmt {:vs/lang true}
   (:require [vs.cst])
   (:refer-clojure :exclude [aget alength aset conj! make-array]))
 

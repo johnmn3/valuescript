@@ -3,6 +3,7 @@
    bytes: a source is its UTF-8 bytes (`slurp`), and a character past ASCII is read back from them where a rule needs
    it. Also the in-place sort and search over arrays the tools' lookups ride on (a persistent set costs ~25 KB an
    entry on the compiled path; vs/toolchain/README.md, \"Memory\")."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 (def files

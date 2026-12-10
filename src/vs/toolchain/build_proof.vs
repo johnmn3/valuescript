@@ -26,6 +26,7 @@
      wildcard, and any module outside every table is UNKNOWN.
 
    Solution code (rule 16): no host interop; the reader and the registry are the only inputs."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.wasm :as wasm]))

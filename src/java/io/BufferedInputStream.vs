@@ -2,7 +2,7 @@
   "java.io.BufferedInputStream — bytes read 8192 (or the size given) at a time from the wrapped stream (UP1 A6b):
    mark(limit) keeps the bytes read since it until more than max(limit, size) have passed (then reset is
    java.io.IOException \"Resetting to invalid mark\"); available counts the buffer and the wrapped stream.
-   State: :in :buf (bytes since the mark, or since the last fill) :pos :mk :lim :size :closed."
+   State: :in :buf (bytes since the mark, or since the last fill) :pos :mk :lim :size :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.InputStream :as is]))
 

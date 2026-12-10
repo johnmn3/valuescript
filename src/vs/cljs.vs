@@ -27,6 +27,7 @@
    :setters read and write properties that live elsewhere (a string's length, a DOM node's value), its :super the
    prototype chain. This file is a library, compiled in front of a program that needs it (the launcher's CLJS
    prelude), so changing it needs no bake."
+  {:vs/lang true}
   (:require [System :as System])
   (:refer-clojure :exclude [aset]))
 

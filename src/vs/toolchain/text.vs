@@ -3,7 +3,7 @@
    the chain's Python tools printed them (`'…'`, or `\"…\"` when the text holds a `'` and no `\"`; `\\\\`, the quote,
    `\\t` `\\n` `\\r` escaped, any other control byte as `\\xNN`; a byte string `b'…'` with every byte past 0x7e as
    `\\xNN` too), tuples `(a, b)` and lists `[x, y]`. A string is its bytes: a byte past 0x7e prints as itself
-   (the names these tools print are ASCII)."
+   (the names these tools print are ASCII)." {:vs/lang true}
   (:require [clojure.string :as str])
   (:refer-clojure :exclude [aset make-array]))
 

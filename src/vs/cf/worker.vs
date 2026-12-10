@@ -17,7 +17,7 @@
    Worker's bindings are not data — a handler reads a var or secret with System/getenv and a namespace through
    vs.cf.kv. A response is {:status :headers :body}: a string goes out as text, a map / vector / seq / set as JSON.
 
-   No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint."
+   No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint." {:vs/lang true}
   (:require [System :as System] [clojure.string :as str]
             [vs.host :as host]
             [vs.base.http-server :as server]

@@ -19,7 +19,7 @@
    A SESSION-ONLY flavor; this copy is never landed. A builder that already publishes its members (abi.md I1's
    generation exports, model-migration U2.1) keeps its exports and table: the copy moves the memory and the data. Run
    compiled, with the directory holding both files preopened as `/`. Prints `session-copy: <functions> functions
-   <globals> globals <tags> tags · table <min> · <bytes> B`. Exit 0 · 1 not a module of that shape · 2 usage."
+   <globals> globals <tags> tags · table <min> · <bytes> B`. Exit 0 · 1 not a module of that shape · 2 usage." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 

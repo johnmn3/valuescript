@@ -4,7 +4,7 @@
    This is the main editor application, following the same pattern as
    valuescript.inspector.app. All view functions return hiccup. Nexus handles
    action dispatch and effects. The vs runtime compiles this and serves
-   it to the browser via PeerServer."
+   it to the browser via PeerServer." {:vs/lang true}
   (:require [vs.replicant :as r]
             [vs.nexus :as nx]
             [veil.app.tabs :as tabs]

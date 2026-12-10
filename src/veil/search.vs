@@ -4,7 +4,7 @@
    SearchCursor walks the document text matching literal strings or
    regexes. SearchState tracks active query and match highlights.
 
-   Phase 10 of the Veil code editor."
+   Phase 10 of the Veil code editor." {:vs/lang true}
   (:require [clojure.string :as str]
             [veil.text :as t]
             [veil.rangeset :as rs]))

@@ -4,7 +4,7 @@
    the record's own name or, for a closure record (`clo-<hash>`, a content-hashed cid no template member carries), the
    nearest preceding named record (its enclosing defn). Last line: `KEPT <n> of <records>`. Same output as
    vs/scripts/the-link/kept.py; run compiled, with the stream's parent preopened as `/`. Exit 0 · 1 the stream cannot
-   be read · 2 usage."
+   be read · 2 usage." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.stream :as stream])
   (:refer-clojure :exclude [aget]))
 

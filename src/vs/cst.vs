@@ -46,6 +46,7 @@
 ;; their source string, everything else is immutable table data (and
 ;; install-time derivations of it) or a pure fn over its arguments.
 (ns vs.cst
+  {:vs/lang true}
   (:refer-clojure :exclude [aget alength aset char conj! make-array pop!]))
 
 ;; ── node type tags ────────────────────────────────────────────────────

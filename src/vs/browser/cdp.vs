@@ -18,7 +18,7 @@
      (click! pg id)               a left click at the element's box centre (scrolled into view first)
      (type! pg id s)              the element focused, its contents selected, s inserted in their place
      (wait-until pg ms f)         f's value once it is truthy, polling every 250 ms, else nil after ms
-     (close! b)                   the browser stopped"
+     (close! b)                   the browser stopped" {:vs/lang true}
   (:require [System :as System] [vs.base.bin :as bin]
             [vs.cljs.json :as json]
             [vs.host :as host]

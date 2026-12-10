@@ -35,6 +35,7 @@
 ;;     did, built as a .then chain (facade targets refuse hasAwait).
 
 (ns vs.sandbox-meter
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a

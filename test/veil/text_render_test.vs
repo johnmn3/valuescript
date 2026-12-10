@@ -1,7 +1,7 @@
 (ns veil.text-render-test
   "veil.text-render: an editor view drawn as a terminal frame — a line's cells (tabs, control bytes, wide and
    combining characters, a byte that starts no character), clipping at both edges, the gutter and the status line,
-   the cursor's cell, scrolling that follows the cursor, the selection, and the bytes of a paint and a repaint."
+   the cursor's cell, scrolling that follows the cursor, the selection, and the bytes of a paint and a repaint." {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [veil.text :as t]

@@ -32,7 +32,7 @@
    compiled entries as metadata (:vs.http.router/compiled) for
    reverse-route.
 
-   THREAD SAFETY: no module-level mutable state."
+   THREAD SAFETY: no module-level mutable state." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (def ^:private -methods [:get :post :put :delete :patch :head :options])

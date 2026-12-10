@@ -4,7 +4,7 @@
 ;;
 ;; Its own program (vs/scripts/src-eval.vs): the evaluator links over the builder (the compiler's namespaces), which
 ;; the core-linked `vs src` program does not carry — the launcher runs this one only for --eval and update-in.
-(ns vs.src-eval
+(ns vs.src-eval {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.repl.session :as rs]
             [vs.repl.eval :as ev]

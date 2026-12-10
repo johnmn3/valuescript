@@ -5,7 +5,7 @@
    infrastructure. Opens the editor in a browser, same pattern as
    `vs inspect`.
 
-   Phase 16 of the Veil code editor."
+   Phase 16 of the Veil code editor." {:vs/lang true}
   (:require [veil.text :as t]
             [veil.state :as st]
             [veil.view :as v]

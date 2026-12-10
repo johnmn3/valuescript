@@ -14,6 +14,7 @@
    Everything else passes through as plain text.
    No escaping of literal HTML — we emit hiccup, Replicant handles
    text-node safety."
+  {:vs/lang true}
   (:refer-clojure :exclude [aget into-array]))
 
 ;; ── Inline helpers ────────────────────────────────────────────────

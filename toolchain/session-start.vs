@@ -42,7 +42,7 @@
    --keep-work keeps it.
 
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
-   own exit code) · 2 usage or an unknown exec command."
+   own exit code) · 2 usage or an unknown exec command." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]

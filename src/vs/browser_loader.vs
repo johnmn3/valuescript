@@ -28,6 +28,7 @@
 ;; head-guard is NOT carried — see -bl-extract-deps.)
 
 (ns vs.browser-loader
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a

@@ -15,7 +15,7 @@
      function's entry, before any of its code with a source (the native embedder names a frame by its function:
      vs-embed-native-mesh.c), reads the function's first source position. A log with no frame prints nothing.
    Refused (exit 1, nothing written): a module with no embedded map, and (by default) a map that embeds no source text
-   — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)."
+   — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.symtab :as tab]

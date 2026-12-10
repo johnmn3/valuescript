@@ -5,6 +5,7 @@
    functional interface) or a shim with applyAsLong. Arithmetic wraps at Long's range as the JDK's does: increments
    and adds are unchecked-add / unchecked-subtract over 64-bit longs. This file's -methods also builds
    AtomicInteger's."
+  {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn -wrap64

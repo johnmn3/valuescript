@@ -9,7 +9,7 @@
    (.indexOf, subs) instead of one code point at a time. A UTF-8 chunk whose bytes are all below 0x80 (the leaf's own
    index word: vs.core/char-count classifies it once, natively, 8 bytes a step; vs.core/rt-text-ascii-base reads it)
    IS its text, handed out as read; any other chunk goes through the decoder above, so malformed input is replaced
-   exactly as -readChars replaces it."
+   exactly as -readChars replaces it." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.InputStream :as is]

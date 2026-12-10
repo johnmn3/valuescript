@@ -1,7 +1,7 @@
 (ns js.Date
   "js.Date — JavaScript's Date (CLJSJ; docs/cljs-compat/design.md §5). A Date is a box holding its time value (epoch
    milliseconds). The program has no time zone (WASI gives none), so local time IS UTC: getHours answers getUTCHours,
-   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs."
+   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))

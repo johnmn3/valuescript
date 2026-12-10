@@ -35,6 +35,7 @@
 ;; process). The knc route only ever fires on the main thread (the wasm
 ;; runtime handle is null on workers).
 (ns vs.kernel-collections
+  {:vs/lang true}
   (:refer-clojure :exclude [aget aset]))
 
 ;; C1 — Ref registries + identity (the slab-Ref substrate and the F4

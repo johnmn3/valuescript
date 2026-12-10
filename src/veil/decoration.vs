@@ -10,7 +10,7 @@
    Plus a simple keyword-based syntax highlighter and the
    decorate-line pipeline that turns text + decorations into hiccup.
 
-   Phase 7 of the Veil code editor."
+   Phase 7 of the Veil code editor." {:vs/lang true}
   (:require [veil.rangeset :as rs]))
 
 ;; ── Decoration constructors ───────────────────────────────────────

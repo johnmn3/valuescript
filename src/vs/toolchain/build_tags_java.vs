@@ -17,6 +17,7 @@
    imports); check-superset answers gate (c) (inferred ⊇ Layer-2 proven; proven ⊄ inferred is W4-D's drift failure).
 
    Solution code: no host interop; the wasm reader and the registry are the only inputs."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-keys :as bk]

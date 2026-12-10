@@ -12,7 +12,7 @@
    `same-code?` is equality of that text with each `i32.const` naming one of the record's own leaves read as the leaf's
    bytes (`vs/scripts/the-link/streamdiff.py`'s mask). Immediates compare by value; `i64.const`, the float constants,
    `select`'s types, `try_table`'s catches and the 0xfc / 0xfe sub-opcodes' immediates compare by their bytes (the
-   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order."
+   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream])
   (:refer-clojure :exclude [aget alength aset make-array]))

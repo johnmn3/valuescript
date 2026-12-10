@@ -28,6 +28,7 @@
    SEAM (W3-C rules_vs): the .bzl load labels, the default rule symbol and the extension/tag names
    live only in call-shape and bridge-shape below; §3.5/§2.2 name the rules and the @deps/@pip/@go
    repos, not the load paths or tag names. No records for this namespace (W0-B ruling)."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-cas :as cas]
             [vs.toolchain.build-gen :as gen]

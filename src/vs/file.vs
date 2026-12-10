@@ -13,7 +13,7 @@
    `write-file: cannot write` one, never a trap. The rest of the file system is Clojure's spelling over the
    program runtime's `wasi/path-*` arms (vs/docs/abi.md §A program's files): `(java.io.File. p)`'s exists, isFile,
    isDirectory, length, list, mkdir, delete, renameTo …, and `(spit p x :append true)` /
-   `(slurp p :encoding \"UTF-8\")`. There is no seeking, network or process spawning here.")
+   `(slurp p :encoding \"UTF-8\")`. There is no seeking, network or process spawning here." {:vs/lang true})
 
 (defn read-file
   "The bytes of the file at `path`, as a string of its bytes."

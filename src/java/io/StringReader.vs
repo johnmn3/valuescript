@@ -3,6 +3,7 @@
    supported (its limit ignored) and reset returns to the mark or to the start, skip moves forward or, when
    negative, back. State: the string, a byte cursor, the mark. The string is walked by byte (.-length, .charCodeAt,
    .slice)."
+  {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]))
 

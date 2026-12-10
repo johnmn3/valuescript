@@ -28,7 +28,7 @@
    buildCanonicalRequest, uriEncode, sha256Hex, hmacSha256, bytesToHex,
    hexToBytes, resetSigningKeyCache. A multi-arity defn does not run in a
    linked program on this leg (MEASURED `RUN-TRIP … g2`), so the optional
-   trailing arguments are a variadic tail."
+   trailing arguments are a variadic tail." {:vs/lang true}
   (:require [System :as System] [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── config ──────────────────────────────────────────────────────────

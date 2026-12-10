@@ -3,7 +3,7 @@
    inside {:vs-type \"java.util.concurrent.atomic.AtomicReference\" :value <atom>}. Named divergence: compareAndSet
    compares by value (=), not by the JDK's identity (==) — a value read back from a ValueScript atom is not
    identical? to the one stored (measured), so identity would refuse the read-then-swap every caller writes; an
-   equal-but-distinct expected value therefore also matches here."
+   equal-but-distinct expected value therefore also matches here." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn -same? [a b] (or (identical? a b) (= a b)))

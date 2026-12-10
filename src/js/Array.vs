@@ -5,7 +5,7 @@
    (push, pop, shift, unshift, splice) replace it, so every alias sees the change, as in JavaScript; every method that
    answers a new array answers a fresh one. The core's own fixed arrays (make-array, int-array …) answer the same reads
    and their in-place writes; growing one is still the TypeError naming the method. A callback is called with the
-   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness."
+   element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness." {:vs/lang true}
   (:require [vs.cljs :as j])
   (:refer-clojure :exclude [aset]))
 

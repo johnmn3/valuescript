@@ -2,7 +2,7 @@
   "java.io.FileOutputStream — bytes written to a file (UP1 A6b): (file-or-name) · (file-or-name append). The file is
    created, or truncated unless appending, at construction; one that cannot be opened is
    java.io.FileNotFoundException `<path> (<reason>)`. Every write reaches the file at once (appended through the
-   java.io.File host layer). Writes after close are java.io.IOException \"Stream Closed\"."
+   java.io.File host layer). Writes after close are java.io.IOException \"Stream Closed\"." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]
             [java.io.FileNotFoundException]

@@ -7,7 +7,7 @@
    (vs/scripts/vs-wasm-leg). Default out: <module stem>.debug.wasm. Refused (exit 1, nothing written): a module that
    already carries a `name` section (the copy would hold two), a names file with no names, one that names a function
    the module does not have (another module's names file). One receipt line:
-   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`."
+   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`." {:vs/lang true}
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]

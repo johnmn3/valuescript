@@ -6,6 +6,7 @@
    build-model against the frozen registry before anything is rendered, and a jank target with no :jank
    declaration is refused (:build-starlark-legs/jank-undeclared) — jank has no tagger to fall back on.
    Pure data → text; W3-B's build-starlark keeps the VS leg (vs_library)."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as bm]))
 

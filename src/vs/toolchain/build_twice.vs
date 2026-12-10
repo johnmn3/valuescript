@@ -8,6 +8,7 @@
    compare: [[name bytes-a bytes-b] …] -> {:pairs [{:name :a <hex> :b <hex> :equal bool} …] :equal bool
    :tier3 :admitted | :tier-2-only}. :tier-2-only is the §7 admission's answer when any pair differs: the rule
    states tier-2-only for this sister until fixed."
+  {:vs/lang true}
   (:require [vs.toolchain.sha256 :as sha]))
 
 (defn compare-pairs

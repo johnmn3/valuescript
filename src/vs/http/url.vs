@@ -16,6 +16,7 @@
    Special schemes (http https ws wss ftp file) take any run of slashes after the colon and read `\\` as `/`; another
    scheme with // has an authority, without it an empty host and the rest as its path. Userinfo is dropped from the host.
    Not read: IDNA, percent-encoding of the path, IPv6 zones, dot-segment removal."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn- -hex-val [c]

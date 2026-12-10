@@ -10,7 +10,7 @@
    is ASCII (every delimiter, `&`, `def`, the record lines' keys): its whitespace is ASCII's (Python's `\\s` also takes
    U+0085, U+00A0 and the U+2000 spaces, which no def head carries), a byte >= 0x80 is a word byte to the `&` test
    (Python's `\\w` holds of letters, not of punctuation like U+2014), and a record's head is its first 2048 code
-   points, counted by UTF-8 lead bytes."
+   points, counted by UTF-8 lead bytes." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 

@@ -48,7 +48,7 @@
    as `ws-message` / `ws-close` events in the program's request loop — next-request hands them to on-ws-event!'s
    handler, so a program serving Ring requests serves its sockets in the same loop); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
-   including the order of a listing and the page a limit cuts (vs.cf.kv)."
+   including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
   (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))

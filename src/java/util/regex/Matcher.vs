@@ -13,7 +13,7 @@
    Named limits: start(g) / end(g) of a group g > 0 are located by searching the group's text inside the match
    (exact unless that text occurs earlier in the match than where it was captured); named groups, lookaround and
    inline flags are the engine's refusals (C4); find(int) and a region match the region's text on its own, so ^
-   and \\b see the region's edges (Java's default anchoring, opaque bounds)."
+   and \\b see the region's edges (Java's default anchoring, opaque bounds)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]))
 
