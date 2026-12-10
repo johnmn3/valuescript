@@ -1,4 +1,3 @@
-*
 +
 <
 =
@@ -21,11 +20,9 @@ vs.jit-wasm/uni-flag
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-dcall
 vs.jit-wasm/w5-emit-jsobj-fold
-vs.jit-wasm/w5-emit-kvlit
 vs.jit-wasm/w5-emit-spread
 vs.jit-wasm/w5-emit-str-runs
 vs.jit-wasm/w5-emit-uni-call
-vs.jit-wasm/w5-kvlit-k
 vs.jit-wasm/w5-wide-jsobj?
 vs.jit-wasm/w6-emit-host-operand
 vs.jit-wasm/w6-mt-host

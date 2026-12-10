@@ -14,7 +14,6 @@ reader-symbol?
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
-vs.analyzer/esc-bound-local?
 vs.analyzer/esc-even?
 vs.analyzer/java-lowering?
 vs.analyzer/ls-core-name?
