@@ -173,11 +173,15 @@
 (defn encode
   "{:key :rec nil :blocks {key image} :bands {key band} :local (fn [key] image-or-nil) :local-band (fn [key]
    band-or-nil)} of collection v, every image and band eve's binary: its root key and the blocks of its changed paths (the kernel's
-   walk, not entering a block the store holds already: one the slab adopted from it, one the handle's tally counts
-   (held?: written or read under the value it replaces), or a slot still named by content); :bands the records among
-   them (each its attested band: eve.net.route kind 4), :local-band the band of a record of v's own tree"
+   walk, not entering a block the handle's tally counts — held?: written or read under the value it replaces, so in the
+   store and routed by this handle — or a slot still named by content); :bands the records among them (each its
+   attested band: eve.net.route kind 4), :local-band the band of a record of v's own tree.
+   A block the slab holds but this handle does not count (another handle wrote or read it) is walked and imaged: eve.net
+   routes a block by the handle's own route index, so a cut there has no route. MEASURED before (U8, 2026-12-10):
+   the cut was (or adopted? held?), and a second handle writing the value a first one had written and read back walked
+   to its root alone — net_block_root_test's second deftest threw `eve.net.atom: no route for seal b8f00a6f…`"
   [v _rec0 held?]
-  (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))
+  (let [w (walk/walk v held?)
         local (walk/images-of (:offs w))]
     {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (ebin b)])) (:blocks w))
      :bands (into {} (map (fn [[k b]] [k (ebin b)])) (:bands w))
