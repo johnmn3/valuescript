@@ -1974,6 +1974,90 @@ static int tier_lock(const char *path, int wait) {
   if (flock(fd, LOCK_EX | (wait ? 0 : LOCK_NB)) != 0) { close(fd); return -1; }
   return fd;
 }
+/* THE -e ENTRY WRITTEN BY THE TIER-UP (2026-12-10). The entry's writer was the front's run-e-put!, deleted with the
+ * whole-program run caches (96f13b93259, 2026-12-08: it keyed the entry by the form's text, ruled illegal); this
+ * launcher's reader (eval_fast) stayed, keyed by the definitions program since 0e8c3a4346b, so the tier-up compiled
+ * each form and nothing kept it. MEASURED before (2026-12-10, a fresh clone of the pack of 691cabd1dce): the tier-up
+ * "compiled route exit 0 in 109538 ms", then fib 26 ran interpreted at 5.6, 5.4 s and fib 32 at 98.8, 93.6 s; John's
+ * M5 on main 8ace7a8b292, 3.0 s and 52.6 s every run. Now the tier-up's compile keeps its threads module (VS_RUN_KEEP,
+ * run.vs mesh-exec) and this writes it into the slot eval_slot names for the definitions program: the module, its
+ * .tcb.json and names, `embedder`, `env` (the compile's switches this process has), `paths` (the builder, the core,
+ * the loader, the embedder, the front's eval wrapper and the hydrated release's delta.manifest: what the compile read),
+ * then entry_certify writes `sources`, `stats` and `commit`. 1 when the entry stands. */
+static int tier_entry_put(const char *keep, const char *slot, const char *self_aot, const char *head) {
+  char k[PATH_MAX + 512], tw[PATH_MAX + 640], tmp[PATH_MAX + 160], f[PATH_MAX + 224];
+  DIR *d = opendir(keep);
+  if (!d) return 0;
+  struct dirent *e;
+  tw[0] = 0;
+  while ((e = readdir(d)) != 0 && !tw[0]) {
+    if (e->d_name[0] == '.') continue;
+    snprintf(k, sizeof k, "%s/%s", keep, e->d_name);
+    DIR *s = opendir(k);
+    struct dirent *g;
+    while (s && (g = readdir(s)) != 0) {
+      size_t L = strlen(g->d_name);
+      if (L > 13 && !strcmp(g->d_name + L - 13, ".threads.wasm")) { snprintf(tw, sizeof tw, "%s/%s", k, g->d_name); break; }
+    }
+    if (s) closedir(s);
+  }
+  closedir(d);
+  if (!tw[0]) return 0;
+  snprintf(tmp, sizeof tmp, "%s.tmp.%ld", slot, (long) getpid());
+  mkdirs(tmp);
+  int ok = 1;
+  snprintf(f, sizeof f, "%s/prog.threads.wasm", tmp);
+  ok = ok && copy_file(tw, f);
+  { char a[PATH_MAX + 700]; snprintf(a, sizeof a, "%s.tcb.json", tw);
+    snprintf(f, sizeof f, "%s/prog.threads.wasm.tcb.json", tmp); ok = ok && copy_file(a, f);
+    snprintf(a, sizeof a, "%.*s.threads.names", (int) (strlen(tw) - 13), tw);
+    snprintf(f, sizeof f, "%s/prog.threads.names", tmp); if (exists(a)) copy_file(a, f); }
+  char emb[PATH_MAX + 64];
+  snprintf(emb, sizeof emb, "%s/out/vs-embed-native", self_aot);
+  snprintf(f, sizeof f, "%s/embedder", tmp);
+  ok = ok && access(emb, X_OK) == 0 && put_file(f, emb);
+  /* the switches the compile reads, as this process has them (unset: empty) */
+  static const char *keys[] = {"VS_CLJ_ROOTS", "VS_CLJS_ROOTS", "VS_LIB_ROOTS", "VS_GIT_ROOTS", "VS_HOST_ROOTS",
+                               "VS_EVE_ROOT", "VS_AOT", "VS_LINK_CORE", "VS_UNRESOLVED", "VS_RELEASE_DELTAS",
+                               "VALUESCRIPT_PATH", "VALUESCRIPT_CORE_PATH", 0};
+  char envt[8192];
+  size_t el = 0;
+  for (int i = 0; keys[i] && ok; i++) {
+    const char *v = getenv(keys[i]);
+    if (v && strchr(v, '\n')) ok = 0;
+    else el += (size_t) snprintf(envt + el, sizeof envt - el, "%s=%s\n", keys[i], v ? v : "");
+    if (el >= sizeof envt) ok = 0;
+  }
+  snprintf(f, sizeof f, "%s/env", tmp);
+  ok = ok && put_file(f, envt);
+  /* what the compile read; a file absent here is not named (entry_certify hashes every one) */
+  char cand[8][PATH_MAX + 96], paths[8 * (PATH_MAX + 98)], stats[8 * 4];
+  const char *home = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  snprintf(cand[0], sizeof cand[0], "%s/src/vs/kernel/wasm/valuescript.wasm", ROOT);
+  snprintf(cand[1], sizeof cand[1], "%s/src/vs/kernel/wasm/valuescript-core.wasm", ROOT);
+  snprintf(cand[2], sizeof cand[2], "%s/out/vs-load", self_aot);
+  snprintf(cand[3], sizeof cand[3], "%s", emb);
+  snprintf(cand[4], sizeof cand[4], "%s/scripts/eval-render.vs", ROOT);
+  if (home && *home) snprintf(cand[5], sizeof cand[5], "%s/vs/release/delta.manifest", home);
+  else snprintf(cand[5], sizeof cand[5], "%s/.cache/vs/release/delta.manifest", h ? h : "");
+  size_t pl = 0, sl = 0;
+  for (int i = 0; i < 6; i++) {
+    if (!exists(cand[i])) continue;
+    pl += (size_t) snprintf(paths + pl, sizeof paths - pl, "%s\n", cand[i]);
+    sl += (size_t) snprintf(stats + sl, sizeof stats - sl, "-\n");
+  }
+  snprintf(f, sizeof f, "%s/paths", tmp);
+  ok = ok && pl > 0 && put_file(f, paths);
+  snprintf(f, sizeof f, "%s/stats", tmp);
+  ok = ok && put_file(f, stats);
+  { char *rav[] = {"rm", "-rf", (char *) slot, 0}; pid_t r; int rs;
+    if (ok && posix_spawnp(&r, "rm", 0, 0, rav, environ) == 0) { while (waitpid(r, &rs, 0) < 0 && errno == EINTR) {} } }
+  ok = ok && rename(tmp, slot) == 0;
+  ok = ok && entry_certify(slot, head);   /* sources, stats (the files' signatures now) and commit, last */
+  if (!ok) { char *rav[] = {"rm", "-rf", tmp, 0}; pid_t r; int rs;
+    if (posix_spawnp(&r, "rm", 0, 0, rav, environ) == 0) { while (waitpid(r, &rs, 0) < 0 && errno == EINTR) {} } }
+  return ok;
+}
 static void tier_kick(int argc, char **argv, const char *head, const char *self_aot, double ms) {
   char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
        objs[PATH_MAX + 64];
@@ -2036,6 +2120,11 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
           objs);
   unsetenv("VS_E_FORM");
   unsetenv("VS_FRONT");
+  char keep[PATH_MAX + 224];
+  snprintf(keep, sizeof keep, "%s/keep", dir);
+  { char *rav[] = {"rm", "-rf", keep, 0}; pid_t r; int rs;
+    if (posix_spawnp(&r, "rm", 0, 0, rav, environ) == 0) { while (waitpid(r, &rs, 0) < 0 && errno == EINTR) {} } }
+  setenv("VS_RUN_KEEP", keep, 1);   /* the front's mesh-exec copies the threads module it built here (run.vs) */
   pid_t b;
   int st = -1;
   double t0 = tier_now_ms();
@@ -2050,6 +2139,10 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
       if (strstr(txt, "build exited 143") || strstr(txt, "build exited 137") || strstr(txt, "stopped by signal")) killed = 1;
       free(txt);
     } }
+  if (rc == 0 && !tier_entry_put(keep, slot, self_aot, head)) {
+    dprintf(log, "the compiled program was not kept as the -e entry (%s): counted as a failure\n", keep);
+    rc = 1;
+  }
   snprintf(f, sizeof f, "%s/commit", dir);
   if (rc == 0) snprintf(c, sizeof c, "%s\n", head);
   else if (refused) snprintf(c, sizeof c, "%s refused\n", head);
