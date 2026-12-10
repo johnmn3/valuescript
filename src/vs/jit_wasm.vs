@@ -5874,16 +5874,41 @@
 ;; bound or feed is a `count` keeps its rung locals. The row is called by name over the boxed operand (vs.core/char-count in a program
 ;; namespace, analyzer.vs text-core-name: chars over UTF-8) and its answer read as the long (w5-emit-lng-of). MEASURED on that branch
 ;; (its STATUS 2026-10-26 01:25 ET): a `(count s)` feed 831 -> 64 ns an iteration. vs.wasm.backend's d-rung-length is the DSL twin
+;; THE COUNT READ'S RAW ROW: a vs.core/char-count read calls vs.core/rt-count-raw first (program_runtime.vs
+;; pm_count_raw: a text's or a kernel root's count as a raw i32, -1 for any other value), extended into the i64 scratch
+;; s0 and kept when it is >= 0; only -1 calls char-count, whose answer is read as before. The operand is held in t
+;; across both calls. vs.core/count (a byte row) is not taken. MEASURED on pair 95dacd8c (str-concat's loop): char-count
+;; 12 % of the samples, a third of it its own scope close
+(defn w5-length-raw-off [node]
+  (if (= (uni-callee-name node) "vs.core/char-count") (wasm-intern-str "vs.core/rt-count-raw") -1))
 (defn w5-emit-rung-length [mb node env]
   (let [t (w5-mmap-scratch mb)
-        noff (-wcoff node)]
+        noff (-wcoff node)
+        roff (w5-length-raw-off node)]
     (if (< noff 0)
       (emit-gap)
       (do
         (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
-        (w5-emit-dcall mb noff (wu-fi-d1))
-        (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-lng-of mb t)))))
+        (if (< roff 0)
+          (do
+            (w5-emit-dcall mb noff (wu-fi-d1))
+            (vs.jit.wasm-builder/local-set mb t)
+            (w5-emit-lng-of mb t))
+          (let [s0 (w5-rung-s mb 0)]
+            (vs.jit.wasm-builder/local-set mb t)
+            (vs.jit.wasm-builder/local-get mb t)
+            (w5-emit-dcall mb roff (wu-fi-d1))
+            (w5-op mb 0xac)                                                      ;; i64.extend_i32_s
+            (vs.jit.wasm-builder/local-tee mb s0)
+            (w5-i64-const mb 0) (w5-op mb 0x59)                                  ;; i64.ge_s
+            (vs.jit.wasm-builder/if-result mb 0x7e)
+            (vs.jit.wasm-builder/local-get mb s0)
+            (vs.jit.wasm-builder/wasm-buffer-else mb)
+            (vs.jit.wasm-builder/local-get mb t)
+            (w5-emit-dcall mb noff (wu-fi-d1))
+            (vs.jit.wasm-builder/local-set mb t)
+            (w5-emit-lng-of mb t)
+            (vs.jit.wasm-builder/wasm-buffer-end mb)))))))
 ;; a boxed node's answer held to a Long (vs.core/rt-long-of) and read as the long — THE SERVED SHAPE's then arm (F3h)
 ;; ── OP68: rt-addr IN THE RUNG (c-speed U2.2, L-EMIT) ──────────────────────────────────────────────────────────────────────────────────────
 ;; `(vs.core/rt-addr x)` is a rung producer of class long — its answer is x's slab offset as a number (the port row

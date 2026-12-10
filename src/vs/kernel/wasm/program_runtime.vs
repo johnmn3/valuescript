@@ -96361,6 +96361,24 @@
                (wasm/return stg))))
          (leaf_seal (txt1_as stg a))))
      ;; ── THE STR DOOR'S RAW LONG ── end
+     ;; ── THE COUNT READ'S RAW ROW ──────────────────────────────────────────────────────────────────────────────
+     ;; vs.core/char-count's two common answers as a raw i32, -1 for every other value: the rung's length read
+     ;; (jit_wasm.vs w5-emit-rung-length, op 67) calls this first and char-count only on -1, so `(count s)` in a loop is
+     ;; one call, no scope and no box. A text is char-count's first arm (rt-text? -> rt-text-count = str_ccount). A
+     ;; kernel map / vector / list root is its last arm, (count x) = $cnt's root arm: kernel/cnt, less the :vs-type
+     ;; field of a record ($typed_kind 1); a $typed_kind 2 value (a deftype instance, an ExceptionInfo) answers -1, for
+     ;; cnt_iface. A root's CID @+0 is no binary's, no lazy carrier's and no cell's, and a root is no atom and no
+     ;; struct, so the arms between (rt-bin?, prog-h-ea?, line-range?, $cnt's lzfam_p) never take one. MEASURED on pair
+     ;; 95dacd8c (str-concat's loop): char-count 12 % of the loop's samples, its own scope close a third of that
+     (wasm/defn pm_count_raw {:export "prog:vs.core/rt-count-raw"} [x]
+       (wasm/let [k 0]
+         (wasm/when (textp x) (wasm/return (str_ccount x)))
+         (wasm/when (wasm/zero? (k7_kncrootp x)) (wasm/return -1))
+         (wasm/set! k (typed_kind x))
+         (wasm/when (wasm/zero? k) (wasm/return (kernel/cnt x)))
+         (wasm/when (wasm/= k 1) (wasm/return (wasm/- (kernel/cnt x) 1)))
+         -1))
+     ;; ── THE COUNT READ'S RAW ROW ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

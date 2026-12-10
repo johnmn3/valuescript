@@ -1767,18 +1767,30 @@
                   (cu/dsl-list4 'wasm/select s0 s1 (cu/dsl-list3 (if (= op 65) 'wasm/< 'wasm/>) s0 s1)))))
 
 (defn d-rung-length
-  "w5-emit-rung-length: F3h, THE LENGTH READ IN THE RUNG (jit_wasm.vs) — (count x) at a rung target: the row by name over the boxed
-   operand, its answer read as the long"
+  "w5-emit-rung-length: F3h, THE LENGTH READ IN THE RUNG (jit_wasm.vs) — (count x) at a rung target: the row by name
+   over the boxed operand, its answer read as the long. THE COUNT READ'S RAW ROW: a vs.core/char-count read
+   (jw/w5-length-raw-off) holds the operand in t, calls vs.core/rt-count-raw, keeps its answer extended into s0 when
+   >= 0, and calls char-count only on -1"
   [cx node env]
   (let [t (lsym (jw/w5-mmap-scratch (cx-mb cx)))
-        noff (jw/-wcoff node)]
+        noff (jw/-wcoff node)
+        roff (jw/w5-length-raw-off node)
+        x (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type))]
     (if (< noff 0)
       (gap! "w5-emit-rung-length: the callee leaf")
-      (cu/dsl-list3 (quote wasm/do)
-                    (cu/dsl-list3 (quote wasm/set!) t
-                                  (dcall-form cx (cu/dsl-list1 (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
-                                              noff (jw/wu-fi-d1)))
-                    (d-lng-of t)))))
+      (if (< roff 0)
+        (cu/dsl-list3 (quote wasm/do)
+                      (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 x) noff (jw/wu-fi-d1)))
+                      (d-lng-of t))
+        (let [s0 (rung-s cx 0)
+              raw (cu/dsl-list2 'wasm/i64-extend-i32-s (dcall-form cx (cu/dsl-list1 t) roff (jw/wu-fi-d1)))
+              miss (cu/dsl-list3 'wasm/do
+                                 (cu/dsl-list3 'wasm/set! t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                 (d-lng-of t))]
+          (cu/dsl-list3 'wasm/do
+                        (cu/dsl-list3 'wasm/set! t x)
+                        (cu/dsl-list6 'wasm/if :- :i64 (cu/dsl-list3 'wasm/>= (cu/dsl-list3 'wasm/local-tee s0 raw) 0)
+                                      s0 miss)))))))
 
 (defn d-rung-scan16 [cx node env]
   ;; (vs.core/rt-scan16 base ws we C) — rung op 69 (W9 Phase F), jit_wasm.vs's
