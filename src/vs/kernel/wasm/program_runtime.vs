@@ -95033,9 +95033,11 @@
          (wasm/set! b (kernel/thw_memo 5))
          (wasm/when (wasm/zero? b)
            (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! b (alloc_sized 512))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf
+           (wasm/set! b (alloc_sized 576))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf,
+                                             ;; @512..559 THE LITERAL'S SIDE BLOCK (kvl_side), @572 its in-use word
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/< b 0) (oom_atom))
+           (wasm/i32-store b 0 :offset 572)   ;; the side block: not in use
            (kernel/thw_memo_set 5 b))
          b))
      ;; one 64-B slot naming $v written at $s (k_extcid's slot writer, into the caller's scratch slot)
@@ -95705,7 +95707,7 @@
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l5)))
            (wasm/set! root m))
-         (free_sized t (wasm/shl k 4))
+         (kvl_side_done t (wasm/shl k 4))
          root))
      ;; the side block with pair j's key given at @12k + 4j and its value at @8j + 4
      (wasm/defn- rk_kvlit_put {:return :none} [t k j key val]
@@ -95713,18 +95715,18 @@
        (wasm/i32-store (wasm/+ t (wasm/shl j 3)) val :offset 4))
      (wasm/defn rk_kvlit1 {:export "prog:vs.core/rt-kvmap-own/2"} [k0 v0]
        (wasm/let [t 0]
-         (wasm/set! t (alloc_sized 16))
+         (wasm/set! t (kvl_side 16))
          (rk_kvlit_put t 1 0 k0 v0)
          (rk_kvlit t 1)))
      (wasm/defn rk_kvlit2 {:export "prog:vs.core/rt-kvmap-own/4"} [k0 v0 k1 v1]
        (wasm/let [t 0]
-         (wasm/set! t (alloc_sized 32))
+         (wasm/set! t (kvl_side 32))
          (rk_kvlit_put t 2 0 k0 v0)
          (rk_kvlit_put t 2 1 k1 v1)
          (rk_kvlit t 2)))
      (wasm/defn rk_kvlit3 {:export "prog:vs.core/rt-kvmap-own/6"} [k0 v0 k1 v1 k2 v2]
        (wasm/let [t 0]
-         (wasm/set! t (alloc_sized 48))
+         (wasm/set! t (kvl_side 48))
          (rk_kvlit_put t 3 0 k0 v0)
          (rk_kvlit_put t 3 1 k1 v1)
          (rk_kvlit_put t 3 2 k2 v2)
@@ -96254,6 +96256,34 @@
            (wasm/when (wasm/>= f 0) (wasm/return f)))
          (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) len b)))
      ;; ── THE MAP READ WHERE IT LIES ── end
+     ;; ── THE LITERAL'S SIDE BLOCK IS THE THREAD'S (P, 2026-12-10) ── appended, so no function index moves.
+     ;; rk_kvlit's side block (16k B, k <= 3: at most 48) is @512 of THE CAS SCRATCH (thw_memo k 5), where every short
+     ;; literal claimed a block (alloc_sized) and freed it (free_sized). MEASURED before (pair 95dacd8c, stored-map2's
+     ;; call graph, /dev/shm/p-prof/st2/Gsm.folded, 9:36–9:40 PM ET 2026-12-09): the pair was 300 of rt-kvmap-own/4's
+     ;; 2,502 samples, 3.9 % of the loop. Root CLAUDE.md rule 12's four clauses: (a) the block's one name is thread_word.vs
+     ;; ThreadUnsafe_THW_CAS_SCRATCH, one instance a thread; (b) it holds no value as a holder: the keys' mints, the given
+     ;; keys and values are words the literal's own arguments and mints already hold (the caller holds the arguments; the
+     ;; mints are freed by rk_kvlit itself, as before) — no reader, slot or count names the block, no value word is ever
+     ;; its address; (c) every word read is written first in this literal: the given keys and values by rk_kvlit_put, a
+     ;; mint and a fingerprint at step j before any read (rk_kvlit's own rule, unchanged), the in-use word at the
+     ;; scratch's creation; (d) kept for the instance's life, freed by nothing. THE IN-USE WORD: rk_kvlit's build may wait
+     ;; on a serve (pg_hm_build: pm_serve_g runs the installed tier fn, a program that may build a literal of its own on
+     ;; this thread) while the outer literal still reads its side block after it; so a literal whose scratch is in use
+     ;; claims its own block, as before. A literal that leaves by an exception (oom_map, a refused serve) leaves the word
+     ;; set: every later literal on that thread claims its own block — the old path, never a shared one.
+     (wasm/defn- kvl_side [n]
+       (wasm/let [b 0]
+         (wasm/set! b (cas_scratch))
+         (wasm/when (wasm/i32-load b :offset 572) (wasm/return (alloc_sized n)))
+         (wasm/i32-store b 1 :offset 572)
+         (wasm/+ b 512)))
+     (wasm/defn- kvl_side_done {:return :none} [t n]
+       (wasm/let [b 0]
+         (wasm/set! b (cas_scratch))
+         (wasm/if (wasm/= t (wasm/+ b 512))
+           (wasm/i32-store b 0 :offset 572)
+           (free_sized t n))))
+     ;; ── THE LITERAL'S SIDE BLOCK IS THE THREAD'S ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

@@ -229,5 +229,21 @@
 ;; made yet. Its own splice, LAST in kernel.vs (after ed25519.vs, which defines globals after this file's body), so every
 ;; existing function and global keeps its index; thw_memo / thw_memo_set above name it. Rule 12's four clauses are held
 ;; where the table is used (program_runtime.vs).
+;; THE BUILD'S WORK RECORDS (P, 2026-12-10): hamt.vs hm_build_entries' records for a build of at most 24 keys — this
+;; thread's 576-B block (class 7), made as THE HASH WORKSPACE is; -1 when the allocator refused (the build then takes its
+;; own block, as before). Its global and its maker are appended after THE KEYWORD'S KEY MEMO's word, in this splice,
+;; LAST in kernel.vs, so every existing function and global keeps its index; rule 12's four clauses are held where the
+;; block is used (hamt.vs hm_build_entries).
 (def kkl-body
-  '[(wasm/global ThreadUnsafe_THW_MEMO_KKL {:mut :i32} 0)])
+  '[(wasm/global ThreadUnsafe_THW_MEMO_KKL {:mut :i32} 0)
+    (wasm/global ThreadUnsafe_THW_HB_WORK {:mut :i32} 0)
+    (wasm/defn thw_hb_work []
+      (wasm/let [b :- :i32 0]
+        (wasm/set! b (wasm/global-get ThreadUnsafe_THW_HB_WORK))
+        (wasm/when (wasm/zero? b)
+          (wasm/drop (tally_quiet_begin))
+          (wasm/set! b (alloc_block 7))   ;; class 7, 576 B: 24 records of 24 B
+          (wasm/drop (tally_quiet_end))
+          (wasm/when (wasm/< b 0) (wasm/return -1))
+          (wasm/global-set ThreadUnsafe_THW_HB_WORK b))
+        b))])

@@ -3205,9 +3205,9 @@
      ;; [input index:4] (its last 4 bytes never written, never read); the records are heap-sorted by the hash in SLICE
      ;; order — the slice at shift 0 first, as the descent reads them, so every subtree's keys are one contiguous range
      ;; whose runs ascend by bit — then equal hashes by key bytes, equal keys by input index (the last one wins); one
-     ;; recursive pass over the ranges then builds the nodes bottom-up. The records are one call-local work block,
-     ;; written before they are read and freed before the answer (rule 12: nothing kept, as hm_assoc_off's staging
-     ;; slots). When the work block cannot be had (an n past what one coalescing page's data region holds — 989,600 B,
+     ;; recursive pass over the ranges then builds the nodes bottom-up. The records are one work block, written before
+     ;; they are read: for at most 24 records this thread's own (thread_word.vs thw_hb_work, rule 12's per-thread
+     ;; scratch, as hm_assoc_off's staging), else a call-local block freed before the answer. When the work block cannot be had (an n past what one coalescing page's data region holds — 989,600 B,
      ;; 41,233 records — or the slab full), or the build fails (a node past node_class's 65,535 B), the map is built by
      ;; the assoc chain instead (PLAN.md: "a node past 65,535 B falls back to the generic build"): the same map — or the
      ;; chain's own failure — its superseded paths left to the caller's log.
@@ -3473,15 +3473,34 @@
                r :- :i32 0
                s :- :i64 0N
                node :- :i32 0
-               root :- :i32 0]
+               root :- :i32 0
+               own :- :i32 1]
          (wasm/when (wasm/<= n 0) (wasm/return (hm_create)))
          ;; the work block: a bitmap class's block, else one class-15 block (alloc_node's protocol, any size its page holds)
          (wasm/when (wasm/>u n 44739242) (wasm/return (_hb_chain pairs n)))   ;; 24 n past 2^30: no block, no overflow
-         (wasm/set! size (wasm/* n 24))
-         (wasm/set! cls (size_to_class size))
-         (wasm/set! w (wasm/if (wasm/>= cls 0)
-                        (alloc_block cls)
-                        (alloc_node (wasm/global-get OVERFLOW_CLASS) size)))
+         ;; THE BUILD'S WORK RECORDS ARE THE THREAD'S (P, 2026-12-10): a build of at most 24 records (576 B) writes them
+         ;; into thread_word.vs thw_hb_work — this thread's one block, made once with the tally quiet — where every build
+         ;; claimed a block and freed it before its answer. MEASURED before (pair 95dacd8c, stored-map2's call graph,
+         ;; /dev/shm/p-prof/st2/Gsm.folded, 9:36–9:40 PM ET 2026-12-09): the work block's alloc and free were ~430 of
+         ;; hm_build_entries' 2,043 samples (21 %), 5.6 % of the loop. Root CLAUDE.md rule 12's four clauses: (a) its one
+         ;; name is the ThreadUnsafe_THW_HB_WORK global of this instance, one instance a thread; (b) it holds no value —
+         ;; a record is a key's 16-B hash and its input index, copies (no reader, slot or count names the block, no value
+         ;; word is ever its address); (c) every word read is written first in this call: the hash loop writes record i's
+         ;; index and hash for every i < n before _hb_sort reads any (the record's last 4 bytes are never written and
+         ;; never read, as before); (d) kept for the instance's life, freed by nothing — the tally, the epoch and the free
+         ;; lists never learn of it. No call under hm_build_entries runs another on this thread: a fault in it is an
+         ;; exception that abandons the build (pg_hm_build catches it outside, serves it, and runs the whole build again,
+         ;; every record rewritten). A larger build, or a refused scratch (-1), takes its own block as before.
+         (wasm/set! w -1)
+         (wasm/when (wasm/<=u n 24) (wasm/set! w (thw_hb_work)))
+         (wasm/if (wasm/>= w 0)
+           (wasm/set! own 0)
+           (wasm/do
+             (wasm/set! size (wasm/* n 24))
+             (wasm/set! cls (size_to_class size))
+             (wasm/set! w (wasm/if (wasm/>= cls 0)
+                            (alloc_block cls)
+                            (alloc_node (wasm/global-get OVERFLOW_CLASS) size)))))
          (wasm/when (wasm/< w 0) (wasm/return (_hb_chain pairs n)))
          ;; each key hashed once: the record's index first (_hb_span reads it), then its hash
          (wasm/block hd
@@ -3496,17 +3515,17 @@
          (_hb_sort pairs w n)
          (wasm/set! node (_hb_node pairs w 0 n 0))
          (wasm/when (wasm/< node 0)
-           (wasm/drop (free_block_off w))
+           (wasm/when own (wasm/drop (free_block_off w)))
            (wasm/return (_hb_chain pairs n)))
          (wasm/set! root (alloc_block 7))   ;; class 7 = 576 B, hm_assoc's root
          (wasm/when (wasm/< root 0)
-           (wasm/drop (free_block_off w))
+           (wasm/when own (wasm/drop (free_block_off w)))
            (wasm/return root))
          (init_map_root_block root)
          (wasm/i32-store (wasm/+ root (wasm/global-get ROOT_COUNT_OFF)) (_hb_count pairs w n) :memory data)
          (write_extcid_local (wasm/+ root (wasm/global-get ROOT_CHILD_OFF)) node)
          (seal_block root (wasm/global-get ROOT_PAYLOAD_SIZE))
-         (wasm/drop (free_block_off w))
+         (wasm/when own (wasm/drop (free_block_off w)))
          root))
    ])
 
