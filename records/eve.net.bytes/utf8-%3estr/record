@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.bytes/utf8->str
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:3e69a1a6be5e28a68c5245d8fd591baa090ec5e6c224b5f8a9e6db3523f4a66d 249
-module meta meta.wasm sha256:7ed706c4fe38c9cf56d7915a042039b4bc76dd64b9279b9f3207d58fb472ea25 800 kind=0
-module fn fn.wasm sha256:01d44f578a7db4aaba3adff9bb2bbc9028fb94e621532c2e06d44ef5d7ea3a5c 1666 kind=1 arity=65
+span sha256:48a939c1f88fd9d2a46c72a089fc6d7ee9b5e0c0d862055790234fab292afd99 250
+module meta meta.wasm sha256:8cd98d5471f1b6564913ae2fa764f7222b07e58b29652b377a84735c462bd22c 802 kind=0
+module fn fn.wasm sha256:ec1e2389d80e4cce074118287e6c289496d129eb7f7643019afd2c1c1d85858c 1781 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/utf8->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,25 +13,44 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01utf8->str"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the string of UTF-8 bytes"
+leaf meta 9 "the string of UTF-8 binary b"
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
+leaf meta 11 "\x01b"
 leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "transient"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-ge"
-leaf fn 4 "persistent!"
-leaf fn 5 "eve.encoding/code-points->string"
-leaf fn 6 "nth"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-mod"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "conj!"
-inline eve.net.bytes/decode-cp
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:length"
+leaf fn 10 "get"
+leaf fn 11 "some?"
+leaf fn 12 "\x02:bin?"
+leaf fn 13 "boolean"
+leaf fn 14 "eve.net.bytes/"
+leaf fn 15 "bcount"
+leaf fn 16 ": not an eve.bin binary (a "
+leaf fn 17 "vs.interop/type-of"
+leaf fn 18 ")"
+leaf fn 19 "str"
+leaf fn 20 "\x02:not-binary"
+leaf fn 21 "\x02:where"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "transient"
+leaf fn 24 "vs.core/num-ge"
+leaf fn 25 "persistent!"
+leaf fn 26 "eve.encoding/code-points->string"
+leaf fn 27 "eve.net.bytes/decode-cp"
+leaf fn 28 "nth"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "conj!"
+inline eve.net.bytes/bcount
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

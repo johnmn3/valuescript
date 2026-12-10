@@ -1,9 +1,9 @@
 vs-record 1
 name eve.encoding/utf16-units
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
-span sha256:24250aa50a30febb193e90f74b4cdc0c10f872bb0290037225a997ebfd73eac4 365
+span sha256:a06952a7693af3fe4ea763002a7ba56b5f4e79ff987984ac64e01dfda002f934 438
 module meta meta.wasm sha256:02ec087e193a9406e3f420d9d0eebc13a17ed1951b6f7da4898c8e3ee5caf3b4 871 kind=0
-module fn fn.wasm sha256:9858c316918e0a63a7eebc504468ed4f3d2290249aa97084b7a14c90e19b6b42 551 kind=1 arity=65
+module fn fn.wasm sha256:360fe9e1989ffee4a9e94cda1dcd3ededae4abd5a20ea1eb45ab7f12866b4d44 1046 kind=1 arity=65
 leaf meta 0 "eve.encoding/utf16-units"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,17 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-af5557f09e176ff3"
-leaf fn 1 "mapcat"
-leaf fn 2 "vec"
+leaf fn 0 "seq"
+leaf fn 1 "transient"
+leaf fn 2 "first"
+leaf fn 3 "vs.core/num-int"
+leaf fn 4 "next"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "conj!"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "persistent!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

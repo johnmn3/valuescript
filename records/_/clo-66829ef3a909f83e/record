@@ -1,0 +1,22 @@
+vs-record 1
+name clo-66829ef3a909f83e
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:240a9aec0cc6b0d7991bb167599916eee8160bfd11860363b9d1ee81c1fb50a6 252
+module clo-66829ef3a909f83e clo-66829ef3a909f83e.wasm sha256:7995637a968d58c1aa8279bf4bc16b70164e9d67fc32d913583ed285a71c1d04 928 kind=1 cid=clo-66829ef3a909f83e capc=0 argc=0 arity=64
+leaf clo-66829ef3a909f83e 0 "\x02:eve-map"
+leaf clo-66829ef3a909f83e 1 "eve.deftype-proto.serialize/FAST_TAG_SAB_MAP"
+leaf clo-66829ef3a909f83e 2 "lookup-value"
+leaf clo-66829ef3a909f83e 3 "\x02:hash-set"
+leaf clo-66829ef3a909f83e 4 "eve.deftype-proto.serialize/FAST_TAG_SAB_SET"
+leaf clo-66829ef3a909f83e 5 "\x02:eve-vec"
+leaf clo-66829ef3a909f83e 6 "eve.deftype-proto.serialize/FAST_TAG_SAB_VEC"
+leaf clo-66829ef3a909f83e 7 "\x02:eve-list"
+leaf clo-66829ef3a909f83e 8 "eve.deftype-proto.serialize/FAST_TAG_SAB_LIST"
+leaf clo-66829ef3a909f83e 9 "\x02:eve/array"
+leaf clo-66829ef3a909f83e 10 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
+leaf clo-66829ef3a909f83e 11 "\x02:eve/atom"
+leaf clo-66829ef3a909f83e 12 "eve.deftype-proto.serialize/FAST_TAG_ATOM"
+leaf clo-66829ef3a909f83e 13 "vs.core/rt-kvmap-own"
+leaf clo-66829ef3a909f83e 14 "atom"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

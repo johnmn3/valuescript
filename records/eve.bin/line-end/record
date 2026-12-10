@@ -1,7 +1,7 @@
 vs-record 1
 name eve.bin/line-end
 source vendor/eve/src/eve/bin.cljc
-span sha256:330fe1e7b2994919af1483be4e6bdd679beb02afb722b64e52287747523b445b 314
+span sha256:bb70038c7ba6c085bcebc038a5466cc10f59f5f0575d6aefe87fcd720edade28 280
 module meta meta.wasm sha256:a54e79fcdac6a056b63b03e04f672abaed3c50cc0afcc978a1403a9b03726855 1150 kind=0
 module fn fn.wasm sha256:483f4285424bd0c6738d58064b84b5ea55ab23c1724d71c243ad801be3e7498d 3224 kind=1 arity=67
 leaf meta 0 "eve.bin/line-end"
@@ -38,4 +38,4 @@ leaf fn 7 "vs.core/num-long"
 leaf fn 8 "vs.core/num-double"
 inline eve.bin/u8-at
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

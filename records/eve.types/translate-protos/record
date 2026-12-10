@@ -1,7 +1,7 @@
 vs-record 1
 name eve.types/translate-protos
 source vendor/eve/adapters/types/vs/src/eve/types.vs
-span sha256:add3f0408eb5571d6fcc429e32e6dc16298f86013b6b1d2aac01afb4385f8ce1 526
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
 order 1000000
 module fn fn.wasm sha256:8bfc3f846902443ec3d8fffd0c4f4d9c54074b73a6779b9d421cde9ebbdbe198 1979 kind=1 arity=66
 leaf fn 0 "clo-a1ad3008ba42c736"
@@ -46,4 +46,4 @@ leaf fn 38 "concat"
 leaf fn 39 "vec"
 leaf fn 40 "conj"
 layout value
-minter 358502397c1a0ff0974c03dee868f71dd29c9753d35ada4e84f90ba2e7483383
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

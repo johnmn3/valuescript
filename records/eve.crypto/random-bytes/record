@@ -1,8 +1,8 @@
 vs-record 1
 name eve.crypto/random-bytes
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:369ee5aecda7239387d5325c606f03029abb5bb597fbc5b63c891749e4e4d33e 222
-module meta meta.wasm sha256:aa6ddd6165c5d32e9278832a2de2e3522297ce5ea0ef777880298bdfc3d2a829 826 kind=0
+span sha256:6efa09f1328643fce3fa716c4dcb313416257c8305ae1308b6a2d36c0ad4ccd4 231
+module meta meta.wasm sha256:7d84ff1bc0af608212ac8a61f29379d207000cc6c9b2038dd4eb831bc209dafe 835 kind=0
 module fn fn.wasm sha256:216a56dc0511e4862c1e85e7c9c9c58c00f67bee266490d30097f9f20906b34b 608 kind=1 arity=65
 leaf meta 0 "eve.crypto/random-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01random-bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "refused: a compiled VS program has no entropy source"
+leaf meta 9 "refused: a compiled ValueScript program has no entropy source"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01n"
 leaf meta 12 "list"
@@ -26,4 +26,4 @@ leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

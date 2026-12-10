@@ -1,0 +1,28 @@
+vs-record 1
+name eve.net.xxh3/u32-le
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:42c4fb5439577d43c2989db4f6476e1339ded7baf036d1267e47e790dad59d7d 120
+module meta meta.wasm sha256:813b1c80f2631161be8b45ee7f9ab2a59bb35e79d6a7ae6234faec6246821dc9 790 kind=0
+module fn fn.wasm sha256:e35574e52d905ce46fc42ea7a0c7a2d40377392d64a73d218213d56bf4421b6a 617 kind=1 arity=66
+leaf meta 0 "eve.net.xxh3/u32-le"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.xxh3"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01u32-le"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-inc"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-add"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

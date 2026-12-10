@@ -1,6 +1,7 @@
 clojure.core/merge
 eve.encoding/bytes->hex
 eve.net.bytes/hex-portable
+eve.net.bytes/host-bytes
 list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

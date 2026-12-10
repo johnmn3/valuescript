@@ -6,12 +6,12 @@ eve.net.u64/mul
 eve.net.u64/mul128
 eve.net.u64/shl
 eve.net.u64/shr
-eve.net.u64/u32-le
 eve.net.u64/xor
 eve.net.xxh3/P64-1
 eve.net.xxh3/PMX2
 eve.net.xxh3/avalanche
 eve.net.xxh3/s64
+eve.net.xxh3/u32-le
 list
 vs.core/num-mul
 vs.core/num-sub

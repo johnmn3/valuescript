@@ -43,5 +43,6 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+inline eve.net.bigops/to-be-by
 layout value
 minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

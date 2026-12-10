@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.xxh3/len4to8
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
-span sha256:b053b8fd67584a58508321351c5ff16ce48b842da889ba8b954d181c6d34cd3c 413
+span sha256:afd63e79b67e139bae2738d67d94efff516ea7c51fb17fc70f0a7d7489afbd39 409
 module meta meta.wasm sha256:3a727ce886fc3b1a43295ce88743f69d8acf53b73e7457bd7e5809b8cfe0611f 792 kind=0
-module fn fn.wasm sha256:84dea75ee2dbff05fc22ee3192bbce445c8102b9b263293ff48d5eaad675f4b5 17561 kind=1 arity=66
+module fn fn.wasm sha256:d8a305f1987774adf2654c8609238fe6b6b32705a5dbb3c96273a9e41a0eed2f 20659 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,25 +28,24 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-inc"
 leaf fn 6 "eve.net.xxh3/SECRET"
 leaf fn 7 "lookup-value"
-leaf fn 8 "eve.net.u64/from-le"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "identity"
-leaf fn 13 "eve.net.xxh3/P64-1"
-leaf fn 14 "vs.core/num-quot"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 "eve.net.u64/mul128"
-leaf fn 17 "eve.net.u64/POW2"
-leaf fn 18 "eve.net.xxh3/PMX2"
-leaf fn 19 "eve.net.u64/mul"
-leaf fn 20 "eve.net.xxh3/avalanche"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "eve.net.u64/TWO32"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "identity"
+leaf fn 12 "eve.net.xxh3/P64-1"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "eve.net.u64/mul128"
+leaf fn 16 "eve.net.u64/POW2"
+leaf fn 17 "eve.net.xxh3/PMX2"
+leaf fn 18 "eve.net.u64/mul"
+leaf fn 19 "eve.net.xxh3/avalanche"
 inline eve.net.u64/add
 inline eve.net.u64/from-int
 inline eve.net.u64/shl
 inline eve.net.u64/shr
-inline eve.net.u64/u32-le
 inline eve.net.u64/xor
 inline eve.net.xxh3/s64
+inline eve.net.xxh3/u32-le
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

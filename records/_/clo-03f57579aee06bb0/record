@@ -1,0 +1,9 @@
+vs-record 1
+name clo-03f57579aee06bb0
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:7b661aa9e33aac397ea788bae5bb0a186de71b9319f6688638b9dbaefcadbd5c 640
+module clo-03f57579aee06bb0 clo-03f57579aee06bb0.wasm sha256:735ee59f62d6ff0a16406376301d51d5ded5a7c038779281386e5d7ff01479c3 683 kind=1 cid=clo-03f57579aee06bb0 capc=0 argc=1 arity=65
+leaf clo-03f57579aee06bb0 0 "vs.core/num-bnot"
+leaf clo-03f57579aee06bb0 1 "vs.core/rt-lng-bits"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

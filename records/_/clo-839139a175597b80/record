@@ -1,0 +1,9 @@
+vs-record 1
+name clo-839139a175597b80
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-839139a175597b80 clo-839139a175597b80.wasm sha256:bd93d0eb6b998886d08328a917d2c8c911e02b766791d431fb382f7f49da9714 570 kind=1 cid=clo-839139a175597b80 capc=1 argc=1 arity=66
+leaf clo-839139a175597b80 0 "clo-41b190d3eee6ea24"
+leaf clo-839139a175597b80 1 "lazy-seq*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

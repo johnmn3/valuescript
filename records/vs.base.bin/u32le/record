@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.bin/u32le
+source src/vs/base/bin.vs
+span sha256:5ef16b97d9970eeca6c38d29a49fc0bf67f6ec256be66b66c823c4510590b5c7 250
+order 1000000
+module fn fn.wasm sha256:f1d1e23645a61fe7f5b8d960d4d95a391eaf4f118040a6c1565af303997dcc38 740 kind=1 arity=65
+leaf fn 0 "binary"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

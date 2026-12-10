@@ -2,6 +2,7 @@ clojure.core/merge
 eve.deftype-proto.data/compare-bytes
 eve.flat.chunk/key-bytes
 eve.flat.chunk/utf8-bytes
+eve.host/try-any
 first
 list
 mapv

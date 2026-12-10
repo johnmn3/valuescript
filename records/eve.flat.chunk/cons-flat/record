@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/cons-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
+span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
 module meta meta.wasm sha256:6d0adf831c224cae2d0fd00c6be20b5f8369c5d59d1fd2ccb2d8ddf935f57233 739 kind=0
 module value value.wasm sha256:eb5a0a3653e7646b374b27c14aebf6bd6296deeefd3b4c6e2ac480ba9a13b122 519 kind=2
 module meta.1 meta.1.wasm sha256:aedac1ae8f6cf58b2aff1a184bf67d9a6e27a5b90910245e0024db5bbab709b6 700 kind=0
@@ -79,4 +79,4 @@ inline eve.flat.chunk/repack
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

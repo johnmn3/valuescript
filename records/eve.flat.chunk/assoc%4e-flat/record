@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/assocN-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9b22ef342446d5bf30012fc75e89f09f45ed31f0a45447b686d79b0a862a737d 858
+span sha256:33aa5eef951231b8bd98043ac1ab42b5b36c944f555544ec401e632ddbea20cc 687
 module meta meta.wasm sha256:876c66f0ede7ca476bf6466a849a2497058cbb12eacdd01f3b7e865c743f121a 759 kind=0
 module value value.wasm sha256:adbc132cc7738ff3293f75279576cba1d59f549f079dc4baf4038b7e312da885 521 kind=2
 module meta.1 meta.1.wasm sha256:cf2962199074bb13227b7a6a94258cb5828d561a408374cc7cf24ebafdb2fc03 704 kind=0
-module fn fn.wasm sha256:c665dd722e311ed550e312df5b2536f829f89ddf6011bd874b87f395db99f673 2739 kind=1 arity=67
+module fn fn.wasm sha256:a98da66b03e6453a9611387d17e1b37e9c1a4ce26928e1c3e69efdfe402eef99 2748 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/assocN-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,27 +53,29 @@ leaf fn 12 "eve.flat.chunk/to-rep"
 leaf fn 13 "eve.flat.chunk/elem-count"
 leaf fn 14 "vs.core/num-lt"
 leaf fn 15 "vs.core/num-gt"
-leaf fn 16 "java.lang.IndexOutOfBoundsException"
-leaf fn 17 "cons"
-leaf fn 18 "seq-rest"
-leaf fn 19 "vs.interop/java-str"
-leaf fn 20 "vs.interop/construct"
-leaf fn 21 "throw-error"
-leaf fn 22 "=="
-leaf fn 23 "eve.flat.chunk/cons-flat"
-leaf fn 24 "eve.flat.chunk/appendable?"
-leaf fn 25 "clo-d1cb612c64f70156"
-leaf fn 26 "eve.flat.chunk/append-attempt"
-leaf fn 27 "clo-ac95a99600989958"
-leaf fn 28 "eve.flat.chunk/open"
-leaf fn 29 "lookup-value"
-leaf fn 30 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf fn 31 "eve.flat.chunk/scan"
-leaf fn 32 "eve.flat.chunk/build-chunk"
-leaf fn 33 "clo-c5665f2bf30e7ab2"
+leaf fn 16 "cons"
+leaf fn 17 "seq-rest"
+leaf fn 18 "vs.interop/java-str"
+leaf fn 19 "\x02:eve/index-out-of-bounds"
+leaf fn 20 "zipmap"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf fn 23 "=="
+leaf fn 24 "eve.flat.chunk/cons-flat"
+leaf fn 25 "eve.flat.chunk/appendable?"
+leaf fn 26 "clo-d1cb612c64f70156"
+leaf fn 27 "eve.flat.chunk/append-attempt"
+leaf fn 28 "clo-ac95a99600989958"
+leaf fn 29 "eve.flat.chunk/open"
+leaf fn 30 "lookup-value"
+leaf fn 31 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 32 "eve.flat.chunk/scan"
+leaf fn 33 "eve.flat.chunk/build-chunk"
+leaf fn 34 "clo-c5665f2bf30e7ab2"
+inline eve.encoding/index-out-of-bounds
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/tag-at
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

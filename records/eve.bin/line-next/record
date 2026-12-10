@@ -1,7 +1,7 @@
 vs-record 1
 name eve.bin/line-next
 source vendor/eve/src/eve/bin.cljc
-span sha256:f78ba4b267bc2354e305b0916463eef8f7d746bdabdb51713b4d321af37f1cd3 265
+span sha256:eb8d18c24d7aa051fe7c60ec7e07be204bd0d8ed55f0b9a60ff8833cfa9cbd02 231
 module meta meta.wasm sha256:80190c8a9f687c8be189d395dd4e97598827d5646c08d6eb342573ec89f9464c 1130 kind=0
 module fn fn.wasm sha256:afe7cc26af38cf860c05a2f89d858d5f6174c1c9736a973cb1815a6c05b3a367 4543 kind=1 arity=67
 leaf meta 0 "eve.bin/line-next"
@@ -39,4 +39,4 @@ leaf fn 8 "vs.core/num-long"
 leaf fn 9 "vs.core/num-double"
 inline eve.bin/u8-at
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

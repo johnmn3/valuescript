@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/root-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9122afc5050ef59f380747dec167ed3b3b352f49111d1883108286263e614bf7 620
+span sha256:b43aaf081c2912f46bd48d90b43cbf4f8843093f163096bdcfcbc6ba55466bf3 1108
 module meta meta.wasm sha256:a9c7ebbc4fb3eef95941776f1d27b5f15673f940b534b718d3743ab586c4bfec 895 kind=0
-module fn fn.wasm sha256:9691a0a95d45a9bf8dccce996f6b527b59b3343a5625dc9e8faaa5614c11a00a 4055 kind=1 arity=65
+module fn fn.wasm sha256:911bfa55c7ef02c1dde3bcd93577d0e64cd8b766a9d702dfd17b623894ddcf31 6117 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/root-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,7 +47,7 @@ leaf fn 23 "seq"
 leaf fn 24 "vs.core/rt-regex?"
 leaf fn 25 "regexp"
 leaf fn 26 "object"
-leaf fn 27 "eve.flat.chunk/IHandlePos"
+leaf fn 27 "eve.flat.chunk/IRowHandle"
 leaf fn 28 "lookup-value"
 leaf fn 29 "deref"
 leaf fn 30 "vals"
@@ -57,29 +57,31 @@ leaf fn 33 "vs.core/prog-h-proto-find"
 leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
-leaf fn 37 "eve.flat.chunk/IHandlePos--vs-t--hoff"
-leaf fn 38 "vs.core/rt-ptc-call1"
-leaf fn 39 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf fn 40 "\x02:vs-lay--1363630886"
-leaf fn 41 "\x02:root"
-leaf fn 42 "vs.core/rt-field"
-leaf fn 43 "=="
-leaf fn 44 "eve.flat.source/ISister"
-leaf fn 45 "satisfies?"
-leaf fn 46 "eve.flat.source/ISister--vs-t--sister-source"
-leaf fn 47 "eve.flat.chunk/RecordSource"
-leaf fn 48 "vs.core/prog-h-type-key"
-leaf fn 49 "vs.core/num-equals"
-leaf fn 50 "\x02:vs-lay--1724047067"
-leaf fn 51 "\x02:vs-lay--1192910741"
-leaf fn 52 "\x02:off"
-leaf fn 53 "vs.core/rt-field2"
-leaf fn 54 "vs.core/rt-slot-ref"
-leaf fn 55 "\x02:ctx"
-leaf fn 56 "eve.flat.chunk/RowSource"
+leaf fn 37 "eve.flat.chunk/IHandlePos"
+leaf fn 38 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf fn 39 "vs.core/rt-ptc-call1"
+leaf fn 40 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf fn 41 "\x02:vs-lay--1363630886"
+leaf fn 42 "\x02:root"
+leaf fn 43 "vs.core/rt-field"
+leaf fn 44 "=="
+leaf fn 45 "eve.flat.source/ISister"
+leaf fn 46 "satisfies?"
+leaf fn 47 "eve.flat.source/ISister--vs-t--sister-source"
+leaf fn 48 "eve.flat.chunk/RecordSource"
+leaf fn 49 "vs.core/prog-h-type-key"
+leaf fn 50 "vs.core/num-equals"
+leaf fn 51 "\x02:vs-lay--1724047067"
+leaf fn 52 "\x02:vs-lay--1192910741"
+leaf fn 53 "\x02:off"
+leaf fn 54 "vs.core/rt-field2"
+leaf fn 55 "vs.core/rt-slot-ref"
+leaf fn 56 "\x02:ctx"
+leaf fn 57 "eve.flat.chunk/RowSource"
 inline eve.flat.chunk/-hctx
 inline eve.flat.chunk/-hoff
 inline eve.flat.chunk/IHandlePos--vs-sat?
+inline eve.flat.chunk/IRowHandle--vs-sat?
 inline eve.flat.source/-sister-source
 layout value collection
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.sha512/pad
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
-span sha256:20a0410ff1f0bebcff857eb3929583aca4fcc12aa456c37bbbb52c3c27381e8b 326
+span sha256:a9eaacca02c48854b5fde8848bb7dfddd6f7b6ed9b80d6974358425a8735c550 324
 module meta meta.wasm sha256:bc18a688b9581b0f94fb9e435a28095d79b92700b3b992f44dacbe024c858434 771 kind=0
-module fn fn.wasm sha256:78ca57907f8eb5b3b2861cd81efe5eeeae81580e523cea19505328a87b85d502 1316 kind=1 arity=65
+module fn fn.wasm sha256:30d7d7bc53ccb9d8275a20190bc47a0cfc3f25859202d030fd1d9e12513b966e 1319 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/pad"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "eve.net.u64/TWO32"
 leaf fn 10 "lookup-value"
 leaf fn 11 "vs.core/num-quot"
-leaf fn 12 "eve.net.u64/be-bytes"
+leaf fn 12 "eve.net.sha512/be-bytes"
 inline eve.net.u64/from-int
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

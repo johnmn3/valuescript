@@ -1,9 +1,0 @@
-vs-record 1
-name clo-cb01c5c9388f8610
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
-module clo-cb01c5c9388f8610 clo-cb01c5c9388f8610.wasm sha256:adef1e7e065085c3f46eba3da92ec6f7d8819ebc70ee272131c64a0f16d98c9f 541 kind=1 cid=clo-cb01c5c9388f8610 capc=0 argc=1 arity=65
-leaf clo-cb01c5c9388f8610 0 "clo-089aa731b4b44b21"
-leaf clo-cb01c5c9388f8610 1 "lazy-seq*"
-layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

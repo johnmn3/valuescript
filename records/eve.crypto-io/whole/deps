@@ -1,0 +1,15 @@
+==
+clojure.core/merge
+eve.crypto-io/run
+eve.encoding/arraycopy
+eve.encoding/make-bytes
+eve.host/alength
+list
+nth
+vs.core/num-zero?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

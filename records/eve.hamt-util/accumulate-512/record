@@ -3,7 +3,7 @@ name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
 module meta meta.wasm sha256:230dc9bcdae07570e2fd1975706ca472952cb84afafc824ddb94e1d9fa556756 851 kind=0
-module fn fn.wasm sha256:35b9916248203afdbd03b7d7ec9790d908a6ec75f4aab16f3d1a5a7749dd8db6 32641 kind=1 arity=68
+module fn fn.wasm sha256:c67494df1f2a64c2533e0517383fcc883c7939bc2834f0fa3eaafe6e9fd39971 64758 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,31 +22,35 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "aget"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "eve.hamt-util/xxh3-secret"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "identity"
-leaf fn 10 "nth"
-leaf fn 11 "eve.hamt-util/u32-range"
-leaf fn 12 "vs.core/num-ge"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "assoc"
-leaf fn 15 "second"
-leaf fn 16 "first"
-leaf fn 17 "eve.hamt-util/mul128"
-leaf fn 18 "vs.core/rt-drop-own"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "vs.core/num-long"
+leaf fn 0 "vector?"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "eve.hamt-util/xxh3-secret"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-double"
+leaf fn 11 "identity"
+leaf fn 12 "nth"
+leaf fn 13 "eve.hamt-util/u32-range"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "assoc!"
+leaf fn 17 "second"
+leaf fn 18 "first"
+leaf fn 19 "eve.hamt-util/mul128"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "persistent!"
+leaf fn 23 "assoc"
+leaf fn 24 "vs.core/num-long"
 inline eve.hamt-util/add64
 inline eve.hamt-util/m32to64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -3,7 +3,7 @@ name eve.tally/placed-counts
 source vendor/eve/src/eve/tally.cljc
 span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
 module meta meta.wasm sha256:4dd2e7456bc3e0a4bae463295969b1b34330d83eec43b20768268997406338d4 1308 kind=0
-module fn fn.wasm sha256:4259152bb0915acd3e954c39748f39d7ba702a270d3a1733e108731f09618f4d 15551 kind=1 arity=68
+module fn fn.wasm sha256:53f1d86008a60b7cec83b83f6f6662a587e5e571389adaed3310adedd2767b9c 15568 kind=1 arity=68
 leaf meta 0 "eve.tally/placed-counts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 7 "peek"
 leaf fn 8 "pop"
 leaf fn 9 "get"
 leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "assoc"
+leaf fn 11 "assoc!"
 leaf fn 12 "contains?"
 leaf fn 13 "\x02:opaque"
 leaf fn 14 "vs.core/num-equals"
@@ -58,4 +58,4 @@ leaf fn 30 "conj"
 leaf fn 31 "mmap/i32"
 inline eve.tally/readable?
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

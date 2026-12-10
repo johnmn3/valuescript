@@ -1,9 +1,9 @@
 clojure.core/merge
+eve.net.sha512/be-bytes
 eve.net.sha512/block-words
 eve.net.sha512/compress
 eve.net.sha512/pad
 eve.net.sha512/schedule
-eve.net.u64/be-bytes
 eve.net.u64/steps
 list
 mapcat

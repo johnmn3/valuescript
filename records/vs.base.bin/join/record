@@ -1,0 +1,17 @@
+vs-record 1
+name vs.base.bin/join
+source src/vs/base/bin.vs
+span sha256:af794bb1bd84845483a15bb5202f6342415b2df2f1dd3049a974ba216e473c5a 421
+order 1000000
+module fn fn.wasm sha256:c38bb6c99307d4712c9ca9771fbc62a85988c5b8cac4e5bd03b1157d2529c2a3 678 kind=1 arity=65
+leaf fn 0 "empty?"
+leaf fn 1 "binary"
+leaf fn 2 "bytes"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.base.bin/piece"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "mapv"
+leaf fn 7 "apply"
+leaf fn 8 "vs.core/rt-bin-of"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

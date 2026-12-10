@@ -1,0 +1,53 @@
+vs-record 1
+name eve.crypto-io/whole
+source vendor/eve/src/eve/crypto_io.cljc
+span sha256:61e0ee9f451e88f7f31ade7ee2f124bf8b7248172d007993e5bbe6cc6feb8917 442
+module meta meta.wasm sha256:80bcd50106bdbe7075866f8de2d374d970e12b5ab19f7238f769eede2199641a 923 kind=0
+module fn fn.wasm sha256:79d548e6d1d61c5febd2dfa0f6603f003b2548d7c3be3fa4c87d7c688a182577 1789 kind=1 arity=66
+leaf meta 0 "eve.crypto-io/whole"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01whole"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A host byte array of exactly x's bytes: the array x views when x covers all of it; on JavaScript a subarray (a\x0a   view); else one copy."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01where"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin?"
+leaf fn 1 "eve.deftype-proto.serialize/bin-run"
+leaf fn 2 "nth"
+leaf fn 3 "eve.deftype-proto.serialize/bin-length"
+leaf fn 4 "some?"
+leaf fn 5 "eve.crypto-io/host-bytes-type"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.interop/type-of"
+leaf fn 8 "identical?"
+leaf fn 9 "eve.host/alength"
+leaf fn 10 "eve.crypto/"
+leaf fn 11 ": not an eve.bin binary ("
+leaf fn 12 "pr-str"
+leaf fn 13 ") \xe2\x80\x94 a byte vector is made a "
+leaf fn 14 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
+leaf fn 15 "str"
+leaf fn 16 "\x02:type"
+leaf fn 17 "\x02:not-binary"
+leaf fn 18 "\x02:where"
+leaf fn 19 "\x02:got"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/num-zero?"
+leaf fn 24 "=="
+leaf fn 25 "eve.encoding/make-bytes"
+leaf fn 26 "eve.encoding/arraycopy"
+inline eve.crypto-io/run
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

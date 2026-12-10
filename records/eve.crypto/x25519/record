@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/x25519
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:c7200cd9f21fe7edd19b7b1b7600cad3b95b00c0e4a5b1997db35b9587f04028 124
+span sha256:7f43d1513553cf35ef0735900a7479029728918f994d634b290dfa141e6c41f0 208
 module meta meta.wasm sha256:d05354f895fd321bb369d05a2df94f88dcf56a4347f6f7c79c91164bce598903 862 kind=0
-module fn fn.wasm sha256:c7d1636c66e98c27ba0150f5da577f6a661ac3600ba7c8bc42fd0ef41f99a18c 550 kind=1 arity=66
+module fn fn.wasm sha256:c6e2d8ceab7e8e74f0a26f0eb7a35fd12c1eced3e2361edcaecf2d394ffa0e5e 1835 kind=1 arity=66
 leaf meta 0 "eve.crypto/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,27 @@ leaf fn 0 "eve.crypto/ED"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:x25519"
 leaf fn 3 "get"
+leaf fn 4 "x25519"
+leaf fn 5 "eve.crypto/b1"
+leaf fn 6 "vs.base.bin/bin"
+leaf fn 7 "count"
+leaf fn 8 "transient"
+leaf fn 9 "binary-ubyte"
+leaf fn 10 "conj!"
+leaf fn 11 "persistent!"
+leaf fn 12 "some?"
+leaf fn 13 "vs.base.bin/of-ints"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 16 "deref"
+leaf fn 17 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 18 "\x02:type"
+leaf fn 19 "\x02:eve/no-bin"
+leaf fn 20 "zipmap"
+leaf fn 21 "ex-info"
+leaf fn 22 "throw-error"
+leaf fn 23 "\x02:view-bytes"
+inline eve.crypto/out
+inline eve.crypto/vints
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

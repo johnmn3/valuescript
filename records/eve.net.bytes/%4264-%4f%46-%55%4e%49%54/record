@@ -2,22 +2,33 @@ vs-record 1
 name eve.net.bytes/B64-OF-UNIT
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:0928a8e9109e06761cfc02555bbbd49777819f9027e96a0622fbe03186b4b855 136
-module value value.wasm sha256:38cb6f81b263de5669e3c91847cd2f437f6446ca3de08467b2dd83a267b3b376 950 kind=2
+module value value.wasm sha256:94d7e8bcdd7761b407db5ec4ce507f95c2c02c43abaf0e582bf358874d36f4a8 1543 kind=2
 module meta meta.wasm sha256:326905a038eab1480d363eaa29f8ee3f379b931e6bd7402feeeb4d11a51d36a0 698 kind=0
 leaf value 0 "eve.net.bytes/B64-OF-UNIT"
 leaf value 1 "eve.net.bytes/B64"
 leaf value 2 "lookup-value"
-leaf value 3 "eve.encoding/utf16-units"
-leaf value 4 "identity"
-leaf value 5 "repeat"
-leaf value 6 "vec"
-leaf value 7 "range"
-leaf value 8 "vs.core/prog-h-lin-asis?"
-leaf value 9 "clo-f7a8ddb437f5fb34"
-leaf value 10 "reduce"
-leaf value 11 "clo-c817340ffbc815b0"
-leaf value 12 "vs.core/prog-h-lin-seal"
-leaf value 13 "vs.core/rt-def-set!"
+leaf value 3 "seq"
+leaf value 4 "transient"
+leaf value 5 "first"
+leaf value 6 "vs.core/num-int"
+leaf value 7 "next"
+leaf value 8 "vs.core/num-gt"
+leaf value 9 "vs.core/num-sub"
+leaf value 10 "vs.core/num-quot"
+leaf value 11 "vs.core/num-add"
+leaf value 12 "conj!"
+leaf value 13 "vs.core/num-mod"
+leaf value 14 "persistent!"
+leaf value 15 "identity"
+leaf value 16 "repeat"
+leaf value 17 "vec"
+leaf value 18 "range"
+leaf value 19 "vs.core/prog-h-lin-asis?"
+leaf value 20 "clo-f7a8ddb437f5fb34"
+leaf value 21 "reduce"
+leaf value 22 "clo-c817340ffbc815b0"
+leaf value 23 "vs.core/prog-h-lin-seal"
+leaf value 24 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.bytes/B64-OF-UNIT"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -30,5 +41,6 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+inline eve.encoding/utf16-units
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

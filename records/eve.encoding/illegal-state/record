@@ -1,0 +1,27 @@
+vs-record 1
+name eve.encoding/illegal-state
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:c1c3dee2370bd917910805f2556859350395cc9969c0e5a089dffc370cdb71c1 196
+module meta meta.wasm sha256:ffdb80cfaf16e92e3fdd9f40cd5aa5e101c7766d91960fcd839af9f1e9ae8468 903 kind=0
+module fn fn.wasm sha256:39b35a527bf16eedde3fc1350062e73dd1bd3198c2c99e60f10812b5748a701e 505 kind=1 arity=65
+leaf meta 0 "eve.encoding/illegal-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01illegal-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The host's illegal-state exception (an operation the value's state refuses: pop on an empty vector), with\x0a   message msg."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01msg"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve/illegal-state"
+leaf fn 1 "zipmap"
+leaf fn 2 "ex-info"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

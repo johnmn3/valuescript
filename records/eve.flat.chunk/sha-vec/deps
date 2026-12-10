@@ -1,8 +1,7 @@
 clojure.core/merge
+eve.crypto-io/ints
 eve.crypto/sha256
 list
-mapv
-vs.core/num-band
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

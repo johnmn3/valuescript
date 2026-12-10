@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.bytes/slice
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:68215111e77170abf3c0d4f45c60de7aac7b31306c19e9d8795fffe676296eb0 70
-module meta meta.wasm sha256:6c671c9ce34a6952c09ff21cfaf4fda3e1da03e8a4a652fda78e6cbf84162b05 820 kind=0
-module fn fn.wasm sha256:f579ca2380586a1fc94db5882f06f6f385b588d0febb63ddfc285a9a6215c3d2 514 kind=1 arity=67
+span sha256:1f962a63ba6b40460b62746fda1c35cc9b9e7eac5a1073b8cb5e4e69c89761c9 130
+module meta meta.wasm sha256:5150039508ebac7c77aafd8649557bb8d5bfb4a9f1b47eea8e25c45384ad0968 855 kind=0
+module fn fn.wasm sha256:300a51468416f06e49633b86ef2741a80b8995be5db3733162461d38741f4f27 1395 kind=1 arity=67
 leaf meta 0 "eve.net.bytes/slice"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,16 +13,39 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01slice"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "bytes [from, to)"
+leaf meta 9 "the view of bytes [from, to) of binary b \xe2\x80\x94 no copy"
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
+leaf meta 11 "\x01b"
 leaf meta 12 "\x01from"
 leaf meta 13 "\x01to"
 leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vec"
-leaf fn 1 "subvec"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:slice"
+leaf fn 10 "get"
+leaf fn 11 "some?"
+leaf fn 12 "\x02:bin?"
+leaf fn 13 "boolean"
+leaf fn 14 "eve.net.bytes/"
+leaf fn 15 "slice"
+leaf fn 16 ": not an eve.bin binary (a "
+leaf fn 17 "vs.interop/type-of"
+leaf fn 18 ")"
+leaf fn 19 "str"
+leaf fn 20 "\x02:not-binary"
+leaf fn 21 "\x02:where"
+leaf fn 22 "vs.core/rt-kvmap-own"
+inline eve.deftype-proto.serialize/bin-ops
+inline eve.net.bytes/need!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

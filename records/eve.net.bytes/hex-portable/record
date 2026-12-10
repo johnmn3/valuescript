@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.bytes/hex-portable
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:b4fdcde275041339d7136d46e125a1f14702747200e71f1685c326b96a6784d9 174
-module meta meta.wasm sha256:9971c8511e23568fff471b398ef694682e2b2ccc4f80fd28e725df384a5afff3 883 kind=0
-module fn fn.wasm sha256:1104b4ef23df611b218e215f32c65fa90e036a127727e61970e37b2f1f19f762 569 kind=1 arity=65
+span sha256:fce49e642e85ce7d85024c1eceb460b414ef74d3ba68a33e7106f6d79cd8ff90 301
+module meta meta.wasm sha256:6df79a05e23adc5c8361fa839325e1f78dd77676f7ac6d27e5576396fb080095 875 kind=0
+module fn fn.wasm sha256:f9e26f6e0d730c7d58f82060837ac56edbda56b5d233dcf115372249903f5f14 2061 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,17 +13,47 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01hex-portable"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "lower-case hex of a byte sequence \xe2\x80\x94 the portable reference eve.encoding's bytes->hex plug is held to"
+leaf meta 9 "lower-case hex of binary b \xe2\x80\x94 the portable reference eve.encoding's bytes->hex plug is held to"
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
+leaf meta 11 "\x01b"
 leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "str"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-1937f704658cb156"
-leaf fn 3 "map"
-leaf fn 4 "apply"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:length"
+leaf fn 10 "get"
+leaf fn 11 "some?"
+leaf fn 12 "\x02:bin?"
+leaf fn 13 "boolean"
+leaf fn 14 "eve.net.bytes/"
+leaf fn 15 "bcount"
+leaf fn 16 ": not an eve.bin binary (a "
+leaf fn 17 "vs.interop/type-of"
+leaf fn 18 ")"
+leaf fn 19 "str"
+leaf fn 20 "\x02:not-binary"
+leaf fn 21 "\x02:where"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "\x02:ubyte"
+leaf fn 24 "transient"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "eve.net.bytes/HEX2"
+leaf fn 29 "nth"
+leaf fn 30 "conj!"
+leaf fn 31 "persistent!"
+leaf fn 32 "apply"
+inline eve.net.bytes/bcount
+inline eve.net.bytes/ub
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.base.bin/HEX2
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module value value.wasm sha256:e0495cc4b118726cb7da48e231c3d1c33a3e1984bd7de60dc00a4b1dde340203 664 kind=2
+leaf value 0 "vs.base.bin/HEX2"
+leaf value 1 "0123456789abcdef"
+leaf value 2 "identity"
+leaf value 3 "clo-839139a175597b80"
+leaf value 4 "range"
+leaf value 5 "vec"
+leaf value 6 "vs.core/rt-def-set!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,30 @@
+vs-record 1
+name eve.net.ed25519/unhex
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:79ba233444a965125c5cad684ecaa809e9787a023faf20f797d709b9dc9b0313 153
+module meta meta.wasm sha256:b3cb50b633386c0e39e2662f1327054b670d4e96514ee4dec595b6d1ed9e04f5 776 kind=0
+module fn fn.wasm sha256:ced5032790fa169e1fffc61fcf7198930f337352ba4ccde9e0be725d4da29284 698 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/unhex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unhex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-a0ec5065e0128b5d"
+leaf fn 1 "identity"
+leaf fn 2 "clo-845686e7d1bba019"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "range"
+leaf fn 6 "mapv"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

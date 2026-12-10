@@ -1,4 +1,5 @@
 atom
+eve.deftype-proto.serialize/FAST_TAG_ATOM
 eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY
 eve.deftype-proto.serialize/FAST_TAG_SAB_LIST
 eve.deftype-proto.serialize/FAST_TAG_SAB_MAP

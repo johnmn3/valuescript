@@ -1,11 +1,11 @@
 vs-record 1
 name eve.net.ed25519/SMALL-ORDER
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
-span sha256:02d470cabd571d08f165489922efebd0286e4bbbcb8ece452c408a4d2fb7037b 1401
-module value value.wasm sha256:017779f0be49c3bb0d7001bc88f9220ed625dbabcd317ea62374bbc07817eb6d 1132 kind=2
+span sha256:f2a519501dd34fae064b1bb709252dfc4e33923963377220fec67bb594941c5f 1399
+module value value.wasm sha256:88bb1f81e2c8097a82d35df4ddb82cd5174bfbd6d95755d5094038d901b3b3eb 1134 kind=2
 module meta meta.wasm sha256:b5648c3dd12c36a36eb623de6d1580ca9857fa59dc9ce4c260653c77d091ef73 702 kind=0
 leaf value 0 "eve.net.ed25519/SMALL-ORDER"
-leaf value 1 "eve.net.bytes/unhex"
+leaf value 1 "eve.net.ed25519/unhex"
 leaf value 2 "make-fn-value"
 leaf value 3 "0100000000000000000000000000000000000000000000000000000000000000"
 leaf value 4 "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05"
@@ -31,4 +31,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

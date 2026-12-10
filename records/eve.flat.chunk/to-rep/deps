@@ -2,6 +2,7 @@
 apply
 clojure.core/merge
 clojure.core/nth
+eve.deftype-proto.data/atom-ref?
 eve.deftype-proto.serialize/bin-run
 eve.deftype-proto.serialize/bin?
 eve.flat.chunk/-rep
@@ -15,6 +16,7 @@ eve.flat.chunk/flat-handle?
 eve.flat.chunk/host-bytes?
 eve.flat.chunk/host-object-array?
 eve.flat.chunk/typed-rep
+ex-info
 into
 list
 map

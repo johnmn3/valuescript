@@ -1,0 +1,43 @@
+vs-record 1
+name eve.crypto-io/out
+source vendor/eve/src/eve/crypto_io.cljc
+span sha256:2b5057551f6a3cf50326d6398b065c3f32f4af75de4ccb3fb4145cd59ddc99d9 303
+module meta meta.wasm sha256:969aefbc6327fe8e773ca8240d0c3f73dc769ee33d0cde9313ebe896bacc9425 941 kind=0
+module fn fn.wasm sha256:41f53d388cbc56414146754f786bd7449ef3c233f4f93a184815a358734aedda 1643 kind=1 arity=65
+leaf meta 0 "eve.crypto-io/out"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01out"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An adapter's answer as a binary: nil as nil (a tag that does not verify, no point, no inverse), a binary as itself,\x0a   a host byte array viewed, a sequence of 0..255 copied once."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.serialize/bin?"
+leaf fn 1 "some?"
+leaf fn 2 "eve.crypto-io/host-bytes-type"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.interop/type-of"
+leaf fn 5 "identical?"
+leaf fn 6 "eve.host/alength"
+leaf fn 7 "eve.deftype-proto.serialize/bin-view"
+leaf fn 8 "vec"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "eve.encoding/make-bytes"
+leaf fn 12 "nth"
+leaf fn 13 "eve.host/unchecked-byte"
+leaf fn 14 "eve.host/aset"
+leaf fn 15 "vs.core/num-inc"
+inline eve.crypto-io/host-bytes?
+inline eve.crypto-io/of-ints
+inline eve.crypto-io/view
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

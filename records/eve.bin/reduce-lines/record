@@ -3,7 +3,7 @@ name eve.bin/reduce-lines
 source vendor/eve/src/eve/bin.cljc
 span sha256:dacf319327b45227372d3facb10da89ca49bc765f52ba70aed1566e08bf8701f 563
 module meta meta.wasm sha256:3454e66a8ce502e84e62203fdf5cbdc5ea92080823693ec2ae3430215dd5cf03 1001 kind=0
-module fn fn.wasm sha256:0f5e67552d156d394247a8eee411e989034affe70482fad2eebc3aa4a2af5841 14142 kind=1 arity=67
+module fn fn.wasm sha256:cf4aa63ce7737df766c0685bd1b42f8ea697c9aa625667ee216a649bffd19c8d 13967 kind=1 arity=67
 leaf meta 0 "eve.bin/reduce-lines"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,10 +59,9 @@ leaf fn 29 "vs.core/rt-struct-alloc-t"
 leaf fn 30 "vs.core/rt-struct-set-mut"
 leaf fn 31 "reduced?"
 leaf fn 32 "deref"
-leaf fn 33 "vs.core/rt-drop-own"
 inline eve.bin/line-at
 inline eve.bin/line-end
 inline eve.bin/line-next
 inline eve.bin/run
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

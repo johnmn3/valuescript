@@ -27,6 +27,7 @@ eve.flat.chunk/write-column!
 eve.flat.chunk/write-keys-node!
 eve.flat.chunk/write-map-node!
 eve.flat.chunk/write-offsets-node!
+eve.host/try-any
 every?
 first
 get

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/ed25519-map-to-point
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:02920484a4396df969a279f5250fab662704f32f7efbaf85baa693fbf848d08e 314
-module meta meta.wasm sha256:f429583d5f31f84ab09f863f4143ddd9772ebad3a739caa3f37b640e0c1996a6 1042 kind=0
-module fn fn.wasm sha256:269487ffe73751e558040dbcf9bebb50bd527cb7655f44ba77071d79a48da902 550 kind=1 arity=66
+span sha256:7832946718b3697a8b9a6f669249f0b33a361d9d39bb8440bacedbc04cc32e06 426
+module meta meta.wasm sha256:d6d45fef925b7e37afff9947401d0cd792dc3dbf6978da5d4058319280e0188c 1002 kind=0
+module fn fn.wasm sha256:2f30707659e0653946976b822eab41e7effeeb52977e12e23b06e80bd1808b89 1768 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-map-to-point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01ed25519-map-to-point"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the 32-byte encoding of clear_cofactor(map_to_curve(u0) + map_to_curve(u1)) on edwards25519 (RFC 9380 G.2.1\xe2\x80\x93G.2.2),\x0a   u0 and u1 32 little-endian bytes (bit 255 dropped) \xe2\x80\x94 eve.net.portable-crypto's map over this adapter's modpow"
+leaf meta 9 "the 32-byte encoding of clear_cofactor(map_to_curve(u0) + map_to_curve(u1)) on edwards25519 (RFC 9380 G.2.1\xe2\x80\x93G.2.2),\x0a   u0 and u1 32 little-endian bytes (bit 255 dropped) \xe2\x80\x94 the kernel's row"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01u0"
 leaf meta 12 "\x01u1"
@@ -21,8 +21,33 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.crypto/modpow"
-leaf fn 1 "make-fn-value"
-leaf fn 2 "eve.net.portable-crypto/ed25519-map-to-point"
+leaf fn 0 "ed25519-map-to-point"
+leaf fn 1 "eve.crypto/b1"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "eve.crypto: "
+leaf fn 4 "u0"
+leaf fn 5 " is "
+leaf fn 6 " bytes, not "
+leaf fn 7 "str"
+leaf fn 8 "\x02:what"
+leaf fn 9 "\x02:count"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "u1"
+leaf fn 14 "vs.core/rt-crypto-ed25519-map-to-point"
+leaf fn 15 "some?"
+leaf fn 16 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 20 "\x02:type"
+leaf fn 21 "\x02:eve/no-bin"
+leaf fn 22 "zipmap"
+leaf fn 23 "\x02:view-bytes"
+leaf fn 24 "get"
+leaf fn 25 "vs.core/rt-lng-bits"
+inline eve.crypto/out
+inline eve.crypto/sized!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.base.bin/unhex
+source src/vs/base/bin.vs
+span sha256:9b0af82dae690a133736d1ec4d394adc908b5b9ac742269370548c8c8f111976 306
+order 1000000
+module fn fn.wasm sha256:3a779441ad94d6868394e93e94b5009d333ff286005c357c77e7aeac4e91629f 2380 kind=1 arity=65
+leaf fn 0 "length"
+leaf fn 1 "quot"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "transient"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "conj!"
+leaf fn 8 "binary"
+leaf fn 9 "lookup-value"
+leaf fn 10 "persistent!"
+leaf fn 11 "apply"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

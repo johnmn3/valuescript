@@ -1,0 +1,12 @@
+vs-record 1
+name vaeve.host/try-any
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:472893f1d05ce0d5821c5feb4f6704d942b00054b7adab8d9f0fc1b40ce6c27f 775
+order 1
+module fn fn.wasm sha256:608bbb49dcefabd68e6b24c8908954817f77d07e136b5aeb7d4616ff66f89876 623 kind=1 arity=67
+leaf fn 0 "\x01try"
+leaf fn 1 "clo-bae2c9f80aec79b5"
+leaf fn 2 "map"
+leaf fn 3 "cons"
+layout value collection
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

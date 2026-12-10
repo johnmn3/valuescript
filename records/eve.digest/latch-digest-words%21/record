@@ -3,7 +3,7 @@ name eve.digest/latch-digest-words!
 source vendor/eve/src/eve/digest.cljc
 span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
 module meta meta.wasm sha256:b19d2bf63b73a6e5956b792efeea8f0912c5561d294e32b4cc61f93d628c31d1 1285 kind=0
-module fn fn.wasm sha256:dc3f85c50a5cafb119d55dd63b2ac528b9ff0baefda2dc7e63b84f74a6d24650 11632 kind=1 arity=67
+module fn fn.wasm sha256:b14a3eba48634110d556f2b2e54aa3ac9dfce3784c372e4ebf298576aec44a96 11632 kind=1 arity=67
 leaf meta 0 "eve.digest/latch-digest-words!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,7 +39,7 @@ leaf fn 13 "clo-7a21cfb87180c1ac"
 leaf fn 14 "range"
 leaf fn 15 "mapv"
 leaf fn 16 "vs.core/num-equals"
-leaf fn 17 "clo-dbb90ec9adffee64"
+leaf fn 17 "clo-ddcd055dd387383d"
 leaf fn 18 "vs.core/num-uint"
 leaf fn 19 "mmap/cas-i32!"
 leaf fn 20 "eve.deftype-proto.alloc/-sio-cas-i32!"
@@ -47,4 +47,4 @@ leaf fn 21 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

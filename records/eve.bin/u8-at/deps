@@ -3,6 +3,7 @@ clojure.core/list
 clojure.core/merge
 clojure.core/with-meta
 eve.host/aget
+eve.host/long
 vs.core/num-band
 vs.core/num-long
 vs.core/prog-h-def-meta!

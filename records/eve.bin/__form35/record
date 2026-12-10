@@ -1,0 +1,26 @@
+vs-record 1
+name eve.bin/__form35
+source vendor/eve/src/eve/bin.cljc
+span sha256:a58666c2b4a2a3371244c2648e6fe65e2009d36149d4a88096c11120459b3b50 169
+module meta meta.wasm sha256:f50c669a6ddfc67dd50255b29b3aa451bec9a8975fb4764cd4adb96a96f8dfc4 876 kind=0
+leaf meta 0 "\x02:bin?"
+leaf meta 1 "eve.bin/bin?"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "\x02:view-bytes"
+leaf meta 4 "eve.bin/view-bytes"
+leaf meta 5 "\x02:scalar-bytes"
+leaf meta 6 "eve.bin/scalar-bytes"
+leaf meta 7 "\x02:run"
+leaf meta 8 "eve.bin/run"
+leaf meta 9 "\x02:ubyte"
+leaf meta 10 "eve.bin/ubyte"
+leaf meta 11 "\x02:slice"
+leaf meta 12 "eve.bin/slice"
+leaf meta 13 "\x02:->bytes"
+leaf meta 14 "eve.bin/->bytes"
+leaf meta 15 "\x02:length"
+leaf meta 16 "eve.bin/length"
+leaf meta 17 "vs.core/rt-kvmap-own"
+leaf meta 18 "eve.deftype-proto.serialize/register-bin!"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

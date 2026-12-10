@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.bytes/read-u32le
 source vendor/eve/src/eve/net/bytes.cljc
-span sha256:623d20ef3d5da05e6e3124d8fd5fe6ef7d992dfe842696b805f45277f76ec312 145
-module meta meta.wasm sha256:78a18181d19a75879256b44ea743f5b326585d4a86948caa64c97b1a7f10921e 813 kind=0
-module fn fn.wasm sha256:e35574e52d905ce46fc42ea7a0c7a2d40377392d64a73d218213d56bf4421b6a 617 kind=1 arity=66
+span sha256:d53536f4a75e5cc1a298fe444224fb44614f83501df821b75dae4115f241b788 164
+module meta meta.wasm sha256:7544f52cdc1bfaa6e5c1498516e4142a7d943152c9a1b00fa1e688a515187a15 824 kind=0
+module fn fn.wasm sha256:acb1521edcc78f4dbea9da98745eedc81f2b34f1a71a5abc5de90a73cfdb00aa 1065 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/read-u32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,17 +13,28 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01read-u32le"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the u32 at offset i"
+leaf meta 9 "the u32 at offset i of binary b"
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
+leaf meta 11 "\x01b"
 leaf meta 12 "\x01i"
 leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "nth"
-leaf fn 1 "vs.core/num-inc"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/num-add"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve: binaries are eve.bin's values: require eve.bin"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:eve/no-bin"
+leaf fn 6 "zipmap"
+leaf fn 7 "ex-info"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:ubyte"
+leaf fn 10 "get"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
+inline eve.net.bytes/ub
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

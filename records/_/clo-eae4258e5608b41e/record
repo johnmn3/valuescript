@@ -1,8 +1,8 @@
 vs-record 1
 name clo-eae4258e5608b41e
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:4a1209be67a4cf71841e4280d6dad8208ef6b4795da02da4ce8ac72e8eab6eb9 252
-module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:aaadeed05cbf47aa44d6270f57ac777e4e2081f01599aabe3b82bbf8a24d1074 1708 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
+span sha256:0ea56f8df31bb1b1a20ee782410770b672e5e87f8cb904c6b017699fca6e49aa 162
+module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:61ced5d8d9d10aaffbff08864f163d0f2365e565cf841bcff7ca5ef05b8d3249 4559 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
 leaf clo-eae4258e5608b41e 0 "\x02:b"
 leaf clo-eae4258e5608b41e 1 "byte-array"
 leaf clo-eae4258e5608b41e 2 "atom"
@@ -22,6 +22,42 @@ leaf clo-eae4258e5608b41e 15 "aset"
 leaf clo-eae4258e5608b41e 16 "vs.core/num-inc"
 leaf clo-eae4258e5608b41e 17 "vs.core/rt-drop-own"
 leaf clo-eae4258e5608b41e 18 "binary"
-leaf clo-eae4258e5608b41e 19 "eve.flat.chunk/sha-vec"
+leaf clo-eae4258e5608b41e 19 "sha256"
+leaf clo-eae4258e5608b41e 20 "eve.crypto/b1"
+leaf clo-eae4258e5608b41e 21 "vs.core/rt-crypto-sha256"
+leaf clo-eae4258e5608b41e 22 "some?"
+leaf clo-eae4258e5608b41e 23 "vs.core/char-count"
+leaf clo-eae4258e5608b41e 24 "eve.deftype-proto.serialize/bin-impl"
+leaf clo-eae4258e5608b41e 25 "lookup-value"
+leaf clo-eae4258e5608b41e 26 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf clo-eae4258e5608b41e 27 "\x02:type"
+leaf clo-eae4258e5608b41e 28 "\x02:eve/no-bin"
+leaf clo-eae4258e5608b41e 29 "zipmap"
+leaf clo-eae4258e5608b41e 30 "ex-info"
+leaf clo-eae4258e5608b41e 31 "throw-error"
+leaf clo-eae4258e5608b41e 32 "\x02:view-bytes"
+leaf clo-eae4258e5608b41e 33 "\x02:bin?"
+leaf clo-eae4258e5608b41e 34 "boolean"
+leaf clo-eae4258e5608b41e 35 "\x02:run"
+leaf clo-eae4258e5608b41e 36 "nth"
+leaf clo-eae4258e5608b41e 37 "\x02:length"
+leaf clo-eae4258e5608b41e 38 "eve.crypto-io/host-bytes-type"
+leaf clo-eae4258e5608b41e 39 "vs.interop/type-of"
+leaf clo-eae4258e5608b41e 40 "identical?"
+leaf clo-eae4258e5608b41e 41 "alength"
+leaf clo-eae4258e5608b41e 42 "eve.crypto/"
+leaf clo-eae4258e5608b41e 43 "eve.flat.chunk"
+leaf clo-eae4258e5608b41e 44 ": not an eve.bin binary ("
+leaf clo-eae4258e5608b41e 45 "pr-str"
+leaf clo-eae4258e5608b41e 46 ") \xe2\x80\x94 a byte vector is made a "
+leaf clo-eae4258e5608b41e 47 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
+leaf clo-eae4258e5608b41e 48 "str"
+leaf clo-eae4258e5608b41e 49 "\x02:not-binary"
+leaf clo-eae4258e5608b41e 50 "\x02:where"
+leaf clo-eae4258e5608b41e 51 "\x02:got"
+leaf clo-eae4258e5608b41e 52 "transient"
+leaf clo-eae4258e5608b41e 53 "vs.core/num-bnot"
+leaf clo-eae4258e5608b41e 54 "conj!"
+leaf clo-eae4258e5608b41e 55 "persistent!"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -2,14 +2,14 @@ clojure.core/hash-map
 clojure.core/merge
 clojure.core/nth
 eve.codec/value->eve-bytes
+eve.crypto-io/ints
+eve.crypto-io/out
 eve.crypto/sha256
 eve.digest/pack-words
 eve.thread-host/attempt
 list
-mapv
 pop-thread-bindings
 push-thread-bindings
-vs.core/num-band
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

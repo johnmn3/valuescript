@@ -1,9 +1,9 @@
 vs-record 1
 name eve.net.xxh3/r64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
-span sha256:4de55cecae84cdf2f57e37448f993c0be34d6f6d8b37ea30bda04280ffa3fa00 35
+span sha256:390588d8214bf8ef49cdddd0956a3316b19f9587095319b44ba43700e3178444 33
 module meta meta.wasm sha256:66e78c8a4db87a4e9f92ce076f7c3ab28604c862e8ecca21235e62b67972473f 784 kind=0
-module fn fn.wasm sha256:4284b33f0692cec10bc84489d65bcd991371d7d50117332a63314ca305d30da3 477 kind=1 arity=66
+module fn fn.wasm sha256:88c49f2a54d6fdcc53a343e995185a36aa62cc8aada6b4cc336f7189c9bb9e68 1943 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/r64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,6 +20,12 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.u64/from-le"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "nth"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "identity"
+inline eve.net.xxh3/from-le
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

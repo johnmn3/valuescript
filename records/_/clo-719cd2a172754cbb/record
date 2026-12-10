@@ -1,9 +1,0 @@
-vs-record 1
-name clo-719cd2a172754cbb
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
-module clo-719cd2a172754cbb clo-719cd2a172754cbb.wasm sha256:e196751d8bdeeb78313f3b7e076fa50ada72670eee3c38845fda36ab467835a2 569 kind=1 cid=clo-719cd2a172754cbb capc=0 argc=1 arity=65
-leaf clo-719cd2a172754cbb 0 "clo-00b3a665d17a4467"
-leaf clo-719cd2a172754cbb 1 "lazy-seq*"
-layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

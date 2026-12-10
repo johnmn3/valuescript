@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.bin/len
+source src/vs/base/bin.vs
+span sha256:bbb07dd1739fba8b0bb09aa1a9838d6da1cedc767f73658e97e5d8ed2ec82f79 46
+order 1000000
+module fn fn.wasm sha256:85226f714b453e3dbdb9ffce52c390b7d9042e7b5136af9716fa921ef3bbd3b3 434 kind=1 arity=65
+leaf fn 0 "count"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
