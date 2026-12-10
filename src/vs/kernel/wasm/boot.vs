@@ -16646,9 +16646,17 @@
                (wasm/br L))
              ;; "dump": the record stream, then the session ends (the dump's arena is grown past the slab's frontier)
              (wasm/when (wasm/= op 1886221668)
-               (pair_dump stg (wasm/i32-load ss :offset 1424))
                ;; THE ARMS (EVE-IN-LANDING-PLAN E4): `A <id> <k> <count + 64>` for every record whose arity THE SESSION named
-               ;; (program-runtime $rowarity), after the stream — records.py writes it on the record, the bundle carries it
+               ;; (program-runtime $rowarity) — records.py writes it on the record, the bundle carries it; the
+               ;; writer takes the A rows wherever its rows hold them (vs.toolchain.records/write's arity map).
+               ;; THE ARMS BEFORE THE ARENA: everything the dump's request allocates — the arms' registry keys
+               ;; ($rowarity_get interns a key a record) and the state's publish — runs BEFORE $pair_dump grows its
+               ;; arena past the slab's frontier, as $pair_dump's own rule has it for what the stream needs; after the
+               ;; stream, the request only freezes the tables and writes its D row, neither of which allocates.
+               ;; MEASURED before (2026-12-10 10:53 PM ET, the eve family's serial mint on pair 95dacd8c,
+               ;; /dev/shm/p-evemint13): the session reached 31,921 of the 32,768 pages by its emit, $pair_dump took
+               ;; the rest, and the session trapped (`unreachable`) after the 3,150th A row, between the stream and its
+               ;; D row: the mint refused
                (wasm/set! i 0)
                (wasm/block ad
                  (wasm/loop al
@@ -16657,10 +16665,11 @@
                    (wasm/when r (ses_row ss 65 id i r 0 0 0 0))
                    (wasm/set! i (wasm/+ i 1))
                    (wasm/br al)))
+               (ses_pub stg ss)
+               (pair_dump stg (wasm/i32-load ss :offset 1424))
                ;; the transients' persistent!: no write reaches either table after the dump (tx_own refuses it)
                (tx_freeze (wasm/i32-load stg :offset 4024))
                (tx_freeze (wasm/i32-load stg :offset 4144))
-               (ses_pub stg ss)
                (ses_row ss 68 id (wasm/i32-load ss :offset 1416) (wasm/i32-load ss :offset 1420) (wasm/memory-size) 0
                  (ses_nrec stg) 0)
                (wasm/br done))
