@@ -1,8 +1,0 @@
-vs-record 1
-name clo-404f5c4a66447dad
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:787f83479a0cbeb42de9560d791652c1b114f06ccff1247cf1f6417108ad6127 258
-module clo-404f5c4a66447dad clo-404f5c4a66447dad.wasm sha256:6ab6ba18f6b595b392b521f6c4125f2918bab3656d64ba8fd6fdc98593836e24 433 kind=1 cid=clo-404f5c4a66447dad capc=1 argc=0 arity=65
-leaf clo-404f5c4a66447dad 0 "eval"
-layout value
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe cutoff=d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

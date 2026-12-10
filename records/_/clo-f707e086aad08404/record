@@ -1,9 +1,0 @@
-vs-record 1
-name clo-f707e086aad08404
-source vendor/cohost/src/cohost/scan.cljc
-span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
-module clo-f707e086aad08404 clo-f707e086aad08404.wasm sha256:9f1822d3b4ffb45cb202f6ff47717c05e849c5e71a8f81ab4d677ac4972fad4b 602 kind=1 cid=clo-f707e086aad08404 capc=1 argc=2 arity=67
-leaf clo-f707e086aad08404 0 "clo-52ff356cc9e5e397"
-leaf clo-f707e086aad08404 1 "some"
-layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

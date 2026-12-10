@@ -1,8 +1,0 @@
-cohost.shim/Math-PI
-cohost.shim/math-fn
-double
-vs.core/num-div
-vs.core/num-mul
-vs.core/prog-h-def-var!
-vs.core/rt-dbl-bits
-vs.core/rt-var-of

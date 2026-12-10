@@ -1,6 +1,0 @@
-cohost.adapter/mutable-list
-cohost.shim/hc
-get
-vs.core/prog-h-def-var!
-vs.core/rt-var-of
-vs.macros/expand-by-name
