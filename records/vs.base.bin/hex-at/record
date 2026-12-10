@@ -2,38 +2,16 @@ vs-record 1
 name vs.base.bin/hex-at
 source src/vs/base/bin.vs
 span sha256:b97c4c96687cdb75affc2e3582be40705c0ab669bdac16f2b76999cd0ba2eed5 231
-module meta meta.wasm sha256:f6bce59699e8102f6b5084c017a7762576381784321e27a7de17b08d19fd00a0 859 kind=0
-module fn fn.wasm sha256:c609b4b69e4b3cc13f32faa162b0d5344c1977028c7e4a70133ed32ae6ac17bf 1498 kind=1 arity=67
-leaf meta 0 "vs.base.bin/hex-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hex-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the lower-case hex text of the n bytes at off, read in place"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01n"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:49b7df3b601e37e6a9bcfaf6fb1064c422aa2ed79a1f20b69010ddf922967611 922 kind=1 arity=67
 leaf fn 0 "transient"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-inc"
-leaf fn 4 "vs.base.bin/HEX2"
-leaf fn 5 "lookup-value"
-leaf fn 6 "binary-ubyte"
-leaf fn 7 "nth"
-leaf fn 8 "conj!"
-leaf fn 9 "str"
-leaf fn 10 "persistent!"
-leaf fn 11 "apply"
-leaf fn 12 "vs.core/num-lt"
+leaf fn 1 "vs.base.bin/HEX2"
+leaf fn 2 "lookup-value"
+leaf fn 3 "binary-ubyte"
+leaf fn 4 "nth"
+leaf fn 5 "conj!"
+leaf fn 6 "str"
+leaf fn 7 "persistent!"
+leaf fn 8 "apply"
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

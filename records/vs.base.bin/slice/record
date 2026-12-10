@@ -2,32 +2,12 @@ vs-record 1
 name vs.base.bin/slice
 source src/vs/base/bin.vs
 span sha256:85214d530350b1243b83de8de36621c8c59399517f4d10a4d97d757ab0e03969 317
-module meta meta.wasm sha256:fa4b632613f59ed283b79b37605ea4de97150fcdaf24e3e550d8d7bf381a5431 982 kind=0
-module fn fn.wasm sha256:cf5aa4711e5ecb2e70a38947c3147399600df8e69f72137cbea450864725e774 1116 kind=1 arity=67
-leaf meta 0 "vs.base.bin/slice"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slice"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the bytes [from, to) of b (to clamped to the length): the kernel's rt-bin-sub row (CP31), one copy of those bytes\x0a   only \xe2\x80\x94 before it, this copied b whole to a string view per call"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01from"
-leaf meta 13 "\x01to"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:c37a69f0648afe1f4e9b0c1dd4b94d83ebfab6ca2dc0950031c96f1e6fa21b20 673 kind=1 arity=67
 leaf fn 0 "vs.base.bin/bin"
-leaf fn 1 "vs.core/char-count"
-leaf fn 2 "binary"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 1 "count"
+leaf fn 2 "min"
+leaf fn 3 "binary"
 leaf fn 4 "vs.core/rt-bin-sub"
-leaf fn 5 "vs.core/num-min"
-leaf fn 6 "vs.core/num-le"
 layout value collection
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

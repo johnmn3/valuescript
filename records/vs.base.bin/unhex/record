@@ -2,41 +2,20 @@ vs-record 1
 name vs.base.bin/unhex
 source src/vs/base/bin.vs
 span sha256:9b0af82dae690a133736d1ec4d394adc908b5b9ac742269370548c8c8f111976 306
-module meta meta.wasm sha256:0cf01abd8650cdf072684a7571465e9dd86d3f433b4e123c67906fe9ea4660f2 800 kind=0
-module fn fn.wasm sha256:b49a0418440f3757c8b8acd12300fd0d400dcad27db61f8d70c8a32ee8067be9 3002 kind=1 arity=65
-leaf meta 0 "vs.base.bin/unhex"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unhex"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the binary of hex text h (either case)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:3a779441ad94d6868394e93e94b5009d333ff286005c357c77e7aeac4e91629f 2380 kind=1 arity=65
 leaf fn 0 "length"
-leaf fn 1 "vs.core/num-quot"
+leaf fn 1 "quot"
 leaf fn 2 "vs.core/rt-scope-open-mark"
 leaf fn 3 "transient"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "conj!"
-leaf fn 12 "binary"
-leaf fn 13 "lookup-value"
-leaf fn 14 "persistent!"
-leaf fn 15 "apply"
-inline vs.base.bin/hexval
+leaf fn 4 "charCodeAt"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "conj!"
+leaf fn 8 "binary"
+leaf fn 9 "lookup-value"
+leaf fn 10 "persistent!"
+leaf fn 11 "apply"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

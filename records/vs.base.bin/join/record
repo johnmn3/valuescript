@@ -2,30 +2,14 @@ vs-record 1
 name vs.base.bin/join
 source src/vs/base/bin.vs
 span sha256:747e2f929593513425c69723407917488dcfe5f0bc440a89fbdc8cd65287ba57 742
-module meta meta.wasm sha256:f442e017c92e27c084e6790691648d894290a6fd51c2b495aa3230e058a7a00e 1082 kind=0
-module fn fn.wasm sha256:b68935f5c1ae5d43916521141d4a807ae998a3da85f80dac80c9a637875c3de6 896 kind=1 arity=65
-leaf meta 0 "vs.base.bin/join"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01join"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "one binary of the binaries (or byte strings) bs, in order: ONE copy of the total (the kernel's byte join, pbytes_all,\x0a   behind the core's variadic bytes) \xe2\x80\x94 the core's variadic `binary` folds rt-bytes left, a copy of the growing body per\x0a   piece (MEASURED: eve_wire_test's 64 MB pages map trapped encoding through it)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:4b7f8896dfd4540509edc7a1dd83c3c38e54f2df06236db8e3c8b6e84ef9f733 896 kind=1 arity=65
 leaf fn 0 "empty?"
 leaf fn 1 "binary"
 leaf fn 2 "vs.base.bin/piece"
 leaf fn 3 "make-fn-value"
 leaf fn 4 "mapv"
-leaf fn 5 "clo-0059eed5155edf6f"
+leaf fn 5 "clo-3865074101955be5"
 leaf fn 6 "reduce"
 leaf fn 7 "vs.base.bin/__vs-rt-strleaf"
 leaf fn 8 "identity"
@@ -33,4 +17,4 @@ leaf fn 9 "clo-dc141804c30ae274"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-bin-of"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

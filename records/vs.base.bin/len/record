@@ -2,26 +2,10 @@ vs-record 1
 name vs.base.bin/len
 source src/vs/base/bin.vs
 span sha256:b2e52e55d9718c5d0a1d8118d8c302001952b2bcaee26d0157e093b428881e07 130
-module meta meta.wasm sha256:662922bf8c1cfcac625b2fbbed9a0bc0a2fdfe66677bd3e4b700f777c37855ca 831 kind=0
-module fn fn.wasm sha256:491b6bd0a85f8b644a24604613de524573533269c69dbe0cd6084511e7e64da5 569 kind=1 arity=65
-leaf meta 0 "vs.base.bin/len"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01len"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the number of bytes (a byte string's too: its byte length, not its chars)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:a2bd0d02eb9f7f145855af40427c45737af6cccbb78397a41253a5f401589afd 556 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "length"
-leaf fn 2 "vs.core/char-count"
+leaf fn 2 "count"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

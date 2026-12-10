@@ -2,31 +2,13 @@ vs-record 1
 name vs.base.bin/ints
 source src/vs/base/bin.vs
 span sha256:166c522ee38420be7ff1df3315ec57085db8d13d3b5db43cffa5f15c9757387a 216
-module meta meta.wasm sha256:9bcf5995ce582cf26881cb4aebf43b3a1f07ee4f46b661f794c1821e9e973e11 813 kind=0
-module fn fn.wasm sha256:7dbaff66e4c31cd818cc283ffa834f1482a0bc3da2576d3e1d218dbc0cee1ec6 918 kind=1 arity=65
-leaf meta 0 "vs.base.bin/ints"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ints"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the bytes as a vector of 0..255 (a byte string is taken)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:a158fe6c684aa049fcd12a7bf50688ee1b6dd803ca84b00ad42e6244f3615df0 751 kind=1 arity=65
 leaf fn 0 "vs.base.bin/bin"
-leaf fn 1 "vs.core/char-count"
+leaf fn 1 "count"
 leaf fn 2 "transient"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "binary-ubyte"
-leaf fn 6 "conj!"
-leaf fn 7 "persistent!"
+leaf fn 3 "binary-ubyte"
+leaf fn 4 "conj!"
+leaf fn 5 "persistent!"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

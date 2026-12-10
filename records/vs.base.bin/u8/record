@@ -2,26 +2,8 @@ vs-record 1
 name vs.base.bin/u8
 source src/vs/base/bin.vs
 span sha256:62aec35709b5639244b2b821e25e1c78271dd7fa87c5be55d119958a3d2659d8 62
-module meta meta.wasm sha256:ac104fce0dddb49f0b8d18dd86cb7448d69a517c474b75c657459b988b29a309 777 kind=0
-module fn fn.wasm sha256:78d81d5213972076cbd39dbb293d06083cdebb6e0971ccbe4b90b46b15d4ba02 708 kind=1 arity=65
-leaf meta 0 "vs.base.bin/u8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01u8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "one byte, as a binary"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-bnot"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "binary"
+order 1000000
+module fn fn.wasm sha256:b6d8ed431fd708500f9f99bbbb9473bbf8b891dae0d6a84b60febb275edbec91 508 kind=1 arity=65
+leaf fn 0 "binary"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

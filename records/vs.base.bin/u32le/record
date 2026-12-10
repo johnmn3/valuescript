@@ -2,26 +2,8 @@ vs-record 1
 name vs.base.bin/u32le
 source src/vs/base/bin.vs
 span sha256:5ef16b97d9970eeca6c38d29a49fc0bf67f6ec256be66b66c823c4510590b5c7 250
-module meta meta.wasm sha256:c57a6732733eec5a8a019658815bdd255766658277d20036d34d1ae5263b2d1b 819 kind=0
-module fn fn.wasm sha256:1d7e5e3cafe23a41d308b3dc481dd01517a73c493b39771a99faf84b98fdb761 1374 kind=1 arity=65
-leaf meta 0 "vs.base.bin/u32le"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01u32le"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the four little-endian bytes of n (mod 2^32), as a binary"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-bnot"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "binary"
+order 1000000
+module fn fn.wasm sha256:f1d1e23645a61fe7f5b8d960d4d95a391eaf4f118040a6c1565af303997dcc38 740 kind=1 arity=65
+leaf fn 0 "binary"
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

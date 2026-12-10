@@ -1,9 +1,0 @@
-vs-record 1
-name clo-428de3c546f86130
-source src/vs/base/bin.vs
-span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
-module clo-428de3c546f86130 clo-428de3c546f86130.wasm sha256:4f10cbb798fc680efcdb0dda3add46514a0690d6f00dc94fc4579c5d68a1244b 570 kind=1 cid=clo-428de3c546f86130 capc=1 argc=1 arity=66
-leaf clo-428de3c546f86130 0 "clo-00f173a29879d083"
-leaf clo-428de3c546f86130 1 "lazy-seq*"
-layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

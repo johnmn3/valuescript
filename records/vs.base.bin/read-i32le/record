@@ -2,31 +2,8 @@ vs-record 1
 name vs.base.bin/read-i32le
 source src/vs/base/bin.vs
 span sha256:bb7e204db7db1e692ea92e5180bb13038dad044f9898dfd0b765b0ea737af37f 136
-module meta meta.wasm sha256:88434540a10b4e05aa5391dda800a1cf1c200b0c00222c4af428af00288c78f2 826 kind=0
-module fn fn.wasm sha256:b159428520a48696e5999a0bbd42496f96c9328b653cbdc30b9a3fe63bd85c44 820 kind=1 arity=66
-leaf meta 0 "vs.base.bin/read-i32le"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.base.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-i32le"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the signed little-endian i32 at off"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01off"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:904c799974ba7f722a0ebd8c78a0940eee59931410439cd952008853aac1f6c0 973 kind=1 arity=66
 leaf fn 0 "binary-ubyte"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/num-mul"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "vs.core/num-sub"
-inline vs.base.bin/read-u32le
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
