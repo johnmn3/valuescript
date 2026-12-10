@@ -1,14 +1,14 @@
 vs-record 1
 name eve.hamt-util/__form0
 source vendor/eve/src/eve/hamt_util.cljc
-span sha256:2d55fc9e41fd30887f36f494181499c6b346f3a1e0e50b41cddbc37ef1a6b483 1612
+span sha256:660ad41e68c9675cebf6e8d94590ba62d5e8a3e10f7163a2ee5201f0ba28c30f 2677
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:1a9defc93ca08388bff043522063000f9f05d5a7194e2b6163f1102d5af343b7 707 kind=0
+module meta.1 meta.1.wasm sha256:8caa6005a152270cb8952b05b771b929578a4fdf8363a8789b7cf560783bf6f3 726 kind=0
 leaf meta.1 0 "eve.hamt-util"
-leaf meta.1 1 "enc eve.encoding i32 eve.int32"
+leaf meta.1 1 "enc eve.encoding i32 eve.int32 host-xxh3 eve.xxh3"
 leaf meta.1 2 "bytes alength aget aset long reset!"
 leaf meta.1 3 "aget eve.host/aget aset eve.host/aset alength eve.host/alength bytes eve.host/bytes long eve.host/long reset! eve.host/reset! const-bytes eve.host/const-bytes"
 leaf meta.1 4 ""
 leaf meta.1 5 "vs.core/prog-h-ns-load!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

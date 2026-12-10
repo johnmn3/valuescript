@@ -1,3 +1,4 @@
+clojure.core/alength
 clojure.core/merge
 eve.crypto-io/host-bytes?
 eve.crypto-io/refuse

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-22251d438f4030e8
-source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
-span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
-module clo-22251d438f4030e8 clo-22251d438f4030e8.wasm sha256:935425a1fd8b3e9ef04feec5fb619f0ad93c6d45cc61d346c8dab48f7ec488d6 541 kind=1 cid=clo-22251d438f4030e8 capc=0 argc=1 arity=65
-leaf clo-22251d438f4030e8 0 "clo-01a835d58603527a"
-leaf clo-22251d438f4030e8 1 "lazy-seq*"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

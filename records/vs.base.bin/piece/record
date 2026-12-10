@@ -7,4 +7,4 @@ module fn fn.wasm sha256:5e5dcbaef39b65a136f232cc4b148abed11c62e49d037737b7c9572
 leaf fn 0 "binary?"
 leaf fn 1 "vs.core/rt-bin-str"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

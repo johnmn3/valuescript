@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.data/values-view-hook
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:ac78dcca9d2cd10e2e662b75c7f0b8d8e330ea8ff9d8b1f0434fb79ce71a3490 188
+module value value.wasm sha256:b06baf4dd05cd119f439d1641dad6dea2e8f63a0283310d848a0deddd2e291c1 637 kind=2
+module meta meta.wasm sha256:01596027dbc443f28cc2e820b19f59cc314fb5178ed078c4c2e7c469a5dc23d8 726 kind=0
+leaf value 0 "eve.deftype-proto.data/values-view-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/values-view-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01values-view-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

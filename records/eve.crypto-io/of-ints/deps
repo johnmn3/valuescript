@@ -1,3 +1,4 @@
+clojure.core/aset
 clojure.core/merge
 eve.deftype-proto.serialize/bin-view
 eve.encoding/make-bytes
@@ -9,6 +10,7 @@ vec
 vs.core/char-count
 vs.core/num-inc
 vs.core/num-lt
+vs.core/num-ubyte
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

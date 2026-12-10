@@ -3,7 +3,7 @@ name eve.crypto-io/run
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:357760b1b13bbac191623f270db41549cd03d0540d57db41823cc0cd7ba97cd3 327
 module meta meta.wasm sha256:5514ff9b7e05fbcd87e2fc535e998b2cbc432d3a9a6b71133096674ed3549c41 894 kind=0
-module fn fn.wasm sha256:7fee43b0071300efab5da9d4460733d1f5158238167e50e36d6e4b28eae67aaa 1424 kind=1 arity=66
+module fn fn.wasm sha256:e2c0e1335d3ceae8ec50a3dafcad5f48e32c27215c29dc605d8271bc0c101097 1578 kind=1 arity=66
 leaf meta 0 "eve.crypto-io/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,30 +21,37 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.deftype-proto.serialize/bin?"
-leaf fn 1 "eve.deftype-proto.serialize/bin-run"
-leaf fn 2 "nth"
-leaf fn 3 "eve.deftype-proto.serialize/bin-length"
-leaf fn 4 "some?"
-leaf fn 5 "eve.crypto-io/host-bytes-type"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.interop/type-of"
-leaf fn 8 "identical?"
-leaf fn 9 "eve.host/alength"
-leaf fn 10 "eve.crypto/"
-leaf fn 11 ": not an eve.bin binary ("
-leaf fn 12 "pr-str"
-leaf fn 13 ") \xe2\x80\x94 a byte vector is made a "
-leaf fn 14 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
-leaf fn 15 "str"
-leaf fn 16 "\x02:type"
-leaf fn 17 "\x02:not-binary"
-leaf fn 18 "\x02:where"
-leaf fn 19 "\x02:got"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "ex-info"
-leaf fn 22 "throw-error"
+leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+leaf fn 4 "\x02:bin?"
+leaf fn 5 "get"
+leaf fn 6 "boolean"
+leaf fn 7 "\x02:run"
+leaf fn 8 "nth"
+leaf fn 9 "\x02:length"
+leaf fn 10 "eve.crypto-io/host-bytes-type"
+leaf fn 11 "vs.interop/type-of"
+leaf fn 12 "identical?"
+leaf fn 13 "alength"
+leaf fn 14 "eve.crypto/"
+leaf fn 15 ": not an eve.bin binary ("
+leaf fn 16 "pr-str"
+leaf fn 17 ") \xe2\x80\x94 a byte vector is made a "
+leaf fn 18 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
+leaf fn 19 "str"
+leaf fn 20 "\x02:type"
+leaf fn 21 "\x02:not-binary"
+leaf fn 22 "\x02:where"
+leaf fn 23 "\x02:got"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "ex-info"
+leaf fn 26 "throw-error"
 inline eve.crypto-io/host-bytes?
 inline eve.crypto-io/refuse
+inline eve.deftype-proto.serialize/bin-length
+inline eve.deftype-proto.serialize/bin-run
+inline eve.deftype-proto.serialize/bin?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

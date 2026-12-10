@@ -1,0 +1,16 @@
+vs-record 1
+name clo-0163ab132faffaff
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
+module clo-0163ab132faffaff clo-0163ab132faffaff.wasm sha256:faf3d68159b2f89332b0913318a773726b9773a61b7429de625ab3c90e1e3cef 886 kind=1 cid=clo-0163ab132faffaff capc=0 argc=1 arity=65
+leaf clo-0163ab132faffaff 0 "symbol?"
+leaf clo-0163ab132faffaff 1 "sequential?"
+leaf clo-0163ab132faffaff 2 "clo-0163ab132faffaff"
+leaf clo-0163ab132faffaff 3 "vs--closure"
+leaf clo-0163ab132faffaff 4 "mapcat"
+leaf clo-0163ab132faffaff 5 "map?"
+leaf clo-0163ab132faffaff 6 "keys"
+leaf clo-0163ab132faffaff 7 "vals"
+leaf clo-0163ab132faffaff 8 "concat"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

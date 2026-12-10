@@ -1,9 +1,0 @@
-vs-record 1
-name clo-34280b6889364e9c
-source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
-module clo-34280b6889364e9c clo-34280b6889364e9c.wasm sha256:6538098c086e605756b6dc70dd60fc47649f2cb17151f7fde520ddd3b6b4303b 541 kind=1 cid=clo-34280b6889364e9c capc=0 argc=1 arity=65
-leaf clo-34280b6889364e9c 0 "clo-b9e21e90cf31bc0f"
-leaf clo-34280b6889364e9c 1 "lazy-seq*"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

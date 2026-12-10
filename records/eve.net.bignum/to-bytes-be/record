@@ -3,7 +3,7 @@ name eve.net.bignum/to-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
 module meta meta.wasm sha256:dbc1ee830f3ffd3cf6f71742365825232d4ed65ba85797249e18f7d3f8060046 852 kind=0
-module fn fn.wasm sha256:f2f41f9d2d703c96091a41ba2714c5ae04023b47a08568e3efe693e67b35215a 992 kind=1 arity=66
+module fn fn.wasm sha256:2817d83df575a41d012c659bd79242ca308ed824d46f9d853862e6c65df6f727 992 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/to-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-80f3584ae072a37a"
+leaf fn 0 "clo-a0553fb91d107523"
 leaf fn 1 "range"
 leaf fn 2 "vec"
 leaf fn 3 "vs.core/char-count"

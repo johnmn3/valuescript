@@ -2,10 +2,10 @@ vs-record 1
 name eve.crypto-io/host-bytes-type
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:3a204d80666a4379ef3a8ac97f961511688a8c97d1190e778b79971a8b7f3136 150
-module value value.wasm sha256:4e9eb5c6b2aa2981b154c2a5654fe614277fbc6d78b9dad93594631168845ed0 528 kind=2
+module value value.wasm sha256:f2ee415aa681ad33837511f8159f033cfb1931922c9824b4ae9e5a6d019a087d 515 kind=2
 module meta meta.wasm sha256:5da92adbcafda2f94fdde4da95274cf8d6a215d8568524650fc217929b3f9d78 706 kind=0
 leaf value 0 "eve.crypto-io/host-bytes-type"
-leaf value 1 "eve.encoding/make-bytes"
+leaf value 1 "byte-array"
 leaf value 2 "vs.interop/type-of"
 leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.crypto-io/host-bytes-type"
@@ -20,5 +20,6 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+inline eve.encoding/make-bytes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

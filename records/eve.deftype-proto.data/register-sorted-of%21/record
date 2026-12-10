@@ -1,0 +1,27 @@
+vs-record 1
+name eve.deftype-proto.data/register-sorted-of!
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:747c9e8225da9e3adf597952c047acf3e54c878af09ab097cc766f892741060c 157
+module meta meta.wasm sha256:a314562b776d5a0ed001285cf7a3a49d01ce26e51250ec4a74db6902fe7d85be 904 kind=0
+module fn fn.wasm sha256:9a29b91a9a7e13acab119bb42bb94b9bdfa435c717cb7ac08cf859cc3969e2f3 502 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.data/register-sorted-of!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-sorted-of!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "eve.sorted's registration of the sorted arm eve->clj consults first (see\x0a   sorted-of-hook)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/sorted-of-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

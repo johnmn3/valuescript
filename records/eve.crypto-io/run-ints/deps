@@ -1,5 +1,9 @@
+clojure.core/aget
+clojure.core/conj!
 clojure.core/list
 clojure.core/merge
+clojure.core/persistent!
+clojure.core/transient
 clojure.core/with-meta
 eve.host/aget
 eve.host/conj!

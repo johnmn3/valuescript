@@ -1,0 +1,10 @@
+vs-record 1
+name clo-38668eb816db38a3
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:213b02af99a9b7df23fb51866bdfdaf7fa6795f90246f0e5cccd4b6ed989a389 156
+module clo-38668eb816db38a3 clo-38668eb816db38a3.wasm sha256:56fe6cf2a7214a1db75499645bdf7fe4d83808a9bfba787e8b0a7045ae2fbfa3 473 kind=1 cid=clo-38668eb816db38a3 capc=0 argc=0 arity=64
+leaf clo-38668eb816db38a3 0 "eve.deftype-proto.data/hook-nil"
+leaf clo-38668eb816db38a3 1 "make-fn-value"
+leaf clo-38668eb816db38a3 2 "atom"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,4 +1,5 @@
 ==
+clojure.core/alength
 clojure.core/merge
 eve.crypto-io/run
 eve.encoding/arraycopy
@@ -8,6 +9,7 @@ list
 nth
 vs.core/num-zero?
 vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

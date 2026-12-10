@@ -3,7 +3,7 @@ name eve.crypto-io/run-ints
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:8da3dcf7d71d48b5647c566198df98b8302ca00cbcee21ed4c8e57f44bb1f54a 265
 module meta meta.wasm sha256:8364ca9120496e02ce8350d0707dae647525e674b04815c6799db165c5125bdc 952 kind=0
-module fn fn.wasm sha256:785083ca69dabb584659a8d3fda0d5a76ce1de0ab2c319b9856fee404ba11493 1789 kind=1 arity=67
+module fn fn.wasm sha256:cd41d95d169a3ecbcaa01e2fd06e047762969f829cee6b27946f6e45e7d551ae 2821 kind=1 arity=67
 leaf meta 0 "eve.crypto-io/run-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,16 @@ leaf meta 17 "\x01n"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.host/transient"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-inc"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "eve.host/aget"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "eve.host/conj!"
-leaf fn 7 "eve.host/persistent!"
-leaf fn 8 "vs.core/num-lt"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "conj!"
+leaf fn 9 "persistent!"
+leaf fn 10 "vs.core/num-lt"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

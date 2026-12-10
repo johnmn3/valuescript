@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.data/shared-hook
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:213b02af99a9b7df23fb51866bdfdaf7fa6795f90246f0e5cccd4b6ed989a389 156
+module value value.wasm sha256:8aa94a4674c8d8b38ed134333db42cb76fcd5ea71d301a6731d359cc0d704587 618 kind=2
+module meta meta.wasm sha256:f9380e3322cecb248c781944d1a342ea86e7158b33ad46883f3f303fd1c8ea0f 716 kind=0
+leaf value 0 "eve.deftype-proto.data/shared-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-38668eb816db38a3"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/shared-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shared-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

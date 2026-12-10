@@ -1,8 +1,8 @@
 vs-record 1
 name eve.hamt-util/xxh3-128-portable
 source vendor/eve/src/eve/hamt_util.cljc
-span sha256:9faccf8c3fc877808d00a1e89d1d2441f87993b4c715f35d2f75fa3fd96ec64e 663
-module meta meta.wasm sha256:10973b2a93833574c782f7d534d37b2b6bbfb52c72416407d85ee6173b9f811e 1030 kind=0
+span sha256:9f397a181cc290b928ed61ad2aa2d1d5310804874e94f73e697550cbb93e29f3 662
+module meta meta.wasm sha256:c79997c0d4f8d4016681eef6a3a1aa9843f7eb66b548a803d8f89bf795515e82 982 kind=0
 module fn fn.wasm sha256:6a133a9d04b5c2edc5fff536245eac754aa1fe5c0ae7821f1c6527872d42953a 6116 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,11 +16,10 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Portable XXH3-128 (seed 0, default secret) of a byte array.\x0a   Returns the 16-byte digest as a fresh platform byte array\x0a   (byte[] on JVM, Uint8Array on CLJS), big-endian, high word first."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01buf"
-leaf meta 12 "\x02:private"
+leaf meta 12 "list"
 leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "eve.hamt-util/xxh3-len-0"
@@ -65,4 +64,4 @@ inline eve.hamt-util/byte-len
 inline eve.hamt-util/digest->bytes
 inline eve.hamt-util/xxh3-long
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
