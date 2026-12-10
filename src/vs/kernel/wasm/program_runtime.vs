@@ -30514,7 +30514,7 @@
      ;; 4 % of kw-lookup
      (wasm/defn- kw_probe [m k]
        (wasm/let [b 0]
-         (wasm/set! b (kw_key k))   ;; the key written, or found whole, in the scratch (THE OPEN READ, the module's end)
+         (wasm/set! b (kwp_key k))   ;; the key written, or found whole, in the scratch (THE OPEN READ, the module's end)
          ;; THE MAP READ WHERE IT LIES (the module's end)
          (wasm/if (hm_get_b m b (wasm/+ (wasm/i32-load k :offset 16) 1)) (wasm/i32-load b) -1)))
      ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
@@ -30527,7 +30527,7 @@
          ;; THE OPEN READ (the module's end): no page table and no tier policy, so no fault can come — no try
          (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF
            (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF
-             (wasm/set! p (open_probe a0 (kw_key k) (wasm/+ (wasm/i32-load k :offset 16) 1) a2))
+             (wasm/set! p (open_probe a0 (kwp_key k) (wasm/+ (wasm/i32-load k :offset 16) 1) a2))
              (wasm/when (wasm/>= p 0) (wasm/return p))))
          (wasm/set! g (pm_enter))
          (wasm/block out
@@ -95391,7 +95391,7 @@
      ;; scratch's probe of the same root.
      (wasm/defn- num_probe [m :- :i32 d :- :f64]
        (wasm/let [b 0]
-         (wasm/set! b (num_key d))   ;; the number's key written in the scratch (THE OPEN READ, the module's end)
+         (wasm/set! b (nmp_key d))   ;; the number's key written in the scratch (THE OPEN READ, the module's end)
          (wasm/if (hm_get_b m b 9) (wasm/i32-load b) -1)))   ;; THE MAP READ WHERE IT LIES (the module's end)
      ;; the value under the number d in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- num_get [m :- :i32 d :- :f64 nf :- :i32]
@@ -95403,7 +95403,7 @@
          ;; THE OPEN READ (the module's end): no page table and no tier policy, so no fault can come — no try
          (wasm/when (wasm/zero? (wasm/atomic-load :i32 148))   ;; PAGE_TABLE_ROOT_OFF
            (wasm/when (wasm/<=u (wasm/atomic-load :i32 164) 65535)   ;; PR_TIER_POLICY_OFF
-             (wasm/set! p (open_probe a0 (num_key d) 9 a2))
+             (wasm/set! p (open_probe a0 (nmp_key d) 9 a2))
              (wasm/when (wasm/>= p 0) (wasm/return p))))
          (wasm/set! g (pm_enter))
          (wasm/block out
@@ -96233,13 +96233,13 @@
      ;; kernel row or throws, and every fault is the kernel's (eve.vs _page_fault, from eve_slot_child).
      ;; So $open_probe answers what the guarded probe answers — the hit's child, nf on a miss — or -1 in every
      ;; other case (a read Bloom installed, the walk's -1, a slot $slot_fast leaves to the kernel), and the row
-     ;; then runs its guard as before, over the key this read wrote: $kw_key's memo finds it whole, $num_key
-     ;; rewrites it. $kw_key and $num_key are $kw_probe's and $num_probe's key writing, moved here unchanged and
+     ;; then runs its guard as before, over the key this read wrote: $kwp_key's memo finds it whole, $nmp_key
+     ;; rewrites it. $kwp_key and $nmp_key are $kw_probe's and $num_probe's key writing, moved here unchanged and
      ;; shared by both paths. MEASURED before on pair 95dacd8c7b9c0544 (multimethod-call, native, 144 ns a call;
      ;; /dev/shm/p-prof/mm/Gmm.data): $pg_hm_get_kw's frame on 152 of the loop's samples, setjmp's own frames on
      ;; 10 of the process's. The rest of the 152 was the kernel's hm_get, which THE MAP READ WHERE IT LIES
      ;; (above) replaces. This unit's share is NOT VERIFIED.
-     (wasm/defn- kw_key [k]
+     (wasm/defn- kwp_key [k]
        (wasm/let [n 0 b 0 i 0 hit 0]
          (wasm/set! n (wasm/i32-load k :offset 16))
          (wasm/set! b (kernel/thw_memo 4))                 ;; $key_scratch's own first read, in place: made once a thread
@@ -96282,8 +96282,8 @@
            (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
            (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
          b))
-     ;; num_key(d) → the key scratch with the number d's key written ($num_probe's writing, moved unchanged)
-     (wasm/defn- num_key [d :- :f64]
+     ;; nmp_key(d) → the key scratch with the number d's key written ($num_probe's writing, moved unchanged)
+     (wasm/defn- nmp_key [d :- :f64]
        (wasm/let [b 0]
          (wasm/set! b (kernel/thw_memo 4))                                    ;; $key_scratch's first read, in place ($kw_probe)
          (wasm/when (wasm/zero? b) (wasm/set! b (key_scratch)))
