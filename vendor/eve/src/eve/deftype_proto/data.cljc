@@ -417,6 +417,16 @@
 
 (def ^:const ROOT_MAGIC_V2 0x524F4F55)       ;; bumped from 0x524F4F54
 
+;; V3 (2026-12-08): the domain's tries navigate by eve.hamt-util/key-hash — the int32
+;; fold of the key bytes' XXH3-128 — where V2's navigated by Murmur3_x86_32
+;; (portable-hash-bytes). The layout is V2's byte for byte; only what the node
+;; hash column (and the sorted treap's priority, a record's hash) holds changed,
+;; so a V2 domain read by this build would misplace every key. It is refused by
+;; name, never misread and never written (eve.atom/await-domain-root! checks the
+;; magic before any slab is mapped). Operator ruling 2026-12-07: "Murmur is a
+;; facade for clojure only. We use xxh3-128 everywhere except shim like compat."
+(def ^:const ROOT_MAGIC_V3 0x524F4F56)       ;; 'ROOV': bumped from V2 0x524F4F55
+
 ;; Atom table header starts right after the worker registry
 (def ^:const ATOM_TABLE_HEADER_START (+ ROOT_SAB_HEADER_SIZE WORKER_REGISTRY_SIZE))
 (def ^:const ATOM_TABLE_HEADER_SIZE 64)
@@ -604,6 +614,103 @@
   (swap! collection-preds assoc kind pred)
   pred)
 
+(defonce ^:private sorted-of-hook
+  ;; eve.sorted's registration (it requires this namespace): (fn [v f] -> v,
+  ;; an eve sorted map or set, as the host's own sorted map or set in v's
+  ;; order, each key and value through f; nil for any other value, or on a
+  ;; host with no sorted collection of its own)
+  (atom nil))
+
+(defn register-sorted-of!
+  "eve.sorted's registration of the sorted arm eve->clj consults first (see
+   sorted-of-hook)."
+  [f]
+  (reset! sorted-of-hook f))
+
+(defonce ^:private values-view-hook
+  ;; eve.view registers it at load: a built-in collection's view over the
+  ;; values a constructor was given (kind :map, :vector or :set)
+  (atom nil))
+
+(defn register-values-view!
+  "The view layer's registration of (f kind coll): a built-in collection's
+   view over coll, a host collection of the values given."
+  [f]
+  (reset! values-view-hook f))
+
+;; The hooks' defaults below are named fns, never (fn [_] ...): clojerl compiles a def's value into its module as a
+;; literal, and an atom holding an anonymous fn is not one — eve did not load on clojerl
+;; ("Init value for #'eve.deftype-proto.data/values-view-pred is not a literal", 2026-12-02); a named fn is
+;; (as serialize.cljc's never-shared; HOST-CONTRACT §10).
+(defn- hook-false [_] false)
+(defn- hook-nil [_] nil)
+
+(defonce ^:private values-view-pred
+  ;; eve.view registers it with values-view: is x a view over the values given
+  (atom hook-false))
+
+(defn register-values-view-pred!
+  "The view layer's registration of (pred x): x is a collection's view over
+   the values given (what values-view answers)."
+  [pred]
+  (reset! values-view-pred pred))
+
+(defonce ^:private atom-ref-pred
+  ;; eve.atom registers it at load: is x an eve atom's handle (FORMAT-DECISIONS §13: an atom is a block, and a value
+  ;; may hold one as a reference). A handle is a reference into its domain, never a value: eve->clj and a read answer
+  ;; it as itself, and the IO edge (eve.flat.chunk's packer) refuses it.
+  (atom hook-false))
+
+(defn register-atom-ref-pred!
+  "eve.atom's registration of (pred x): x is an eve atom's handle."
+  [pred]
+  (reset! atom-ref-pred pred))
+
+(defn atom-ref?
+  "x is an eve atom's handle (FORMAT-DECISIONS §13): a reference, answered as itself where a value is materialized."
+  [x]
+  (boolean (@atom-ref-pred x)))
+
+(defonce ^:private shared-hook
+  ;; eve.view registers it at load: the persistent value under a view a store
+  ;; may hold by its pointer
+  (atom hook-nil))
+
+(defn register-shared!
+  "The view layer's registration of (f x): the persistent value under x when x
+   is a view of a pinned version whose read holds a pin of its own, else nil."
+  [f]
+  (reset! shared-hook f))
+
+(defn shared-value
+  "The persistent value under x — a view of a pinned version whose read holds a
+   pin of its own (read-end B, or inside `$`) — else nil. A store into the same
+   domain holds that value by its pointer (one count, the tally's \"storing a
+   block another holder has costs one increment\"): the version the read pins
+   is still alive, so nothing is copied, built or packed. Under read-end C a
+   view holds no pin and is never shared."
+  [x]
+  (@shared-hook x))
+
+(defn values-view?
+  "x is a built-in collection's view over the values given. A store writes
+   one as the persistent kind of those values; it is never embedded as flat
+   bytes (it carries none of its own)."
+  [x]
+  (@values-view-pred x))
+
+(defn values-view
+  "What a built-in collection's constructor answers with no domain bound
+   (John, 2026-12-01: outside a transaction a constructor answers the view,
+   as an eve-deftype's does; before that these constructors threw
+   :no-domain-context): the collection's view over the values given — coll,
+   a host map, vector, set or list of them. It owns no Eve memory; a store
+   builds the persistent kind from it and the packer writes it flat. A list
+   has no view type and answers as coll, as every kind does where no view
+   layer is loaded (eve.view registers it)."
+  [kind coll]
+  (if-let [f @values-view-hook] (f kind coll) coll))
+
 (defn- flat-of-fn
   "The registered kind arm, loading eve.flat.freeze (which registers it) the
    first time it is needed — as eve.atom's deref delivery resolves it: a
@@ -616,8 +723,8 @@
       (= ::none h) nil
       :else #?(:cljs nil
                :clje nil
-               :default (do (try (requiring-resolve 'eve.flat.freeze/deliver-flat)
-                                 (catch #?(:cljd dynamic :cljr Exception :lpy python/BaseException :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))
+               :default (do (eve.host/try-any (requiring-resolve 'eve.flat.freeze/deliver-flat)
+                                 (catch _ nil))
                             (let [h @flat-of-hook]
                               (if (fn? h) h (do (reset! flat-of-hook ::none) nil))))))))
 
@@ -653,17 +760,27 @@
     (nil? v) nil
     (or (string? v) (number? v) (boolean? v)
         (keyword? v) (symbol? v) (char? v)) v
+    ;; an atom's handle (FORMAT-DECISIONS §13): a reference into its domain, as itself
+    (atom-ref? v) v
     :else
     (let [u (reduce (fn [x uf] (let [y (uf x)] (if (identical? y x) x (reduced y)))) v @unwrap-hook)]
       (if-not (identical? u v)
         (eve->clj u)
     (let [preds @collection-preds
           vp (:vector preds)
-          sp (:set preds)]
+          sp (:set preds)
+          so @sorted-of-hook
+          ;; a sorted map or set as the host's own sorted one, in its order:
+          ;; the map and set arms below answer a hash map or set, which loses
+          ;; it (MEASURED 2026-12-03 ET: test/coop's capstone, where clojerl,
+          ;; Node and nbb deref plain data, read coop.mix's :members — an
+          ;; eve.sorted set — as a hash set, ["node1:37" "node0:37"])
+          sv (when (fn? so) (so v eve->clj))]
       ;; Collection arms before flat-of: an EveHashSet is also a slab
       ;; value, and flat-of would answer a tagged form whose slots print
       ;; as {:cnt :root-off} instead of a host set (glojure, 2026-11-24 ET).
       (cond
+        (some? sv) sv
         (and vp (vp v)) (mapv eve->clj v)
         (and sp (sp v)) (into #{} (map eve->clj) v)
         :else
