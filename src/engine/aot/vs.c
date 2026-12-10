@@ -1614,7 +1614,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   long workers;
   const char *x;
   if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
-  if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_kick) */
+  if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_build) */
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
@@ -2058,45 +2058,63 @@ static int tier_entry_put(const char *keep, const char *slot, const char *self_a
     if (posix_spawnp(&r, "rm", 0, 0, rav, environ) == 0) { while (waitpid(r, &rs, 0) < 0 && errno == EINTR) {} } }
   return ok;
 }
-static void tier_kick(int argc, char **argv, const char *head, const char *self_aot, double ms) {
+/* `commit` names this commit's build: built (`<sha>` alone) */
+static int tier_built(const char *f, const char *head) {
+  char c[160];
+  return read_line(f, c, sizeof c) && !strncmp(c, head, 40) && !c[40];
+}
+/* THE -e COMPILE BEFORE THE ANSWER (John 2026-12-10, after his M5 ran fib 26 interpreted at 3.2 s while the tier-up
+ * compiled it in the background, then 45 ms a run: "I no longer want to see a temporary period where things are
+ * interpreted and slow like this … Instead, it just just make the user wait for the compile to finish, and then it goes
+ * fast. Because it's only a few seconds."). A line with definitions and no standing entry has its definitions program
+ * compiled here, in the foreground, before anything of it runs: this launcher again with the interpreters off and
+ * VS_MESH_PRECOMPILE_ONLY (the module's native object built, the form not run), its threads module kept as THE -e
+ * ENTRY (tier_entry_put); the caller then runs the entry, so the line's effects happen once, natively. The tier-up's
+ * conditions hold (above): the pack's objects, the cap, one build on the machine at a time — a second launch waits on
+ * the first's lock and then finds its entry — and a clean tree. Where no entry can be built (no objects, a dirty tree,
+ * the cap refused, three failures) the line runs interpreted, as before. 1 when this commit's entry was built. */
+static int tier_build(int argc, char **argv, const char *head, const char *self_aot) {
   char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
        objs[PATH_MAX + 64];
   int dd;
   long workers;
-  const char *x = getenv("VS_E_TIER"), *t = getenv("VS_E_TIER_MS");
-  double lim = t && *t ? atof(t) : 200.0;
-  if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot || ms < lim) return;
-  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) return;   /* no pack objects: no system compile */
-  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return;
+  const char *x = getenv("VS_E_TIER");
+  if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot) return 0;
+  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) return 0;   /* no pack objects: no system compile */
+  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
   const char *k = strrchr(slot, '/');
-  if (!k) return;
+  if (!k) return 0;
   snprintf(dir, sizeof dir, "%.*s/run-e-tier%s", (int) (k - slot - 6), slot, k);   /* <home>/vs/run-e/<k> -> <home>/vs/run-e-tier/<k> */
   snprintf(glock, sizeof glock, "%.*s/run-e-tier/.lock", (int) (k - slot - 6), slot);
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (tier_done(f, head)) return;   /* built, refused, or out of tries at this commit */
-  if (!tree_clean_now()) return;   /* the compiled route keeps a certified entry only for a clean tree */
+  int was = tier_built(f, head);   /* built, yet the caller found no entry: built again */
+  if (!was && tier_done(f, head)) return 0;   /* refused, or out of tries at this commit */
+  if (!tree_clean_now()) return 0;   /* the compiled route keeps a certified entry only for a clean tree */
   snprintf(self, sizeof self, "%s/out/vs", self_aot);
-  if (!exists(self)) return;
+  if (!exists(self)) return 0;
   mkdirs(dir);
-  { int probe = tier_lock(glock, 0); if (probe < 0) return; close(probe); }   /* a build is running: nothing now, a later run kicks */
+  int tty = isatty(2);
+  double t0 = tier_now_ms();
+  if (tty) fprintf(stderr, "vs: compiling this line's definitions (once: a later line that uses them runs native) ...");
   fflush(stdout);
   fflush(stderr);
   pid_t pid = fork();
-  if (pid < 0) return;
+  if (pid < 0) { if (tty) fprintf(stderr, "\n"); return 0; }
   if (pid > 0) {
-    int st;
+    int st = -1;
     while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
-    fprintf(stderr, "vs: -e: this form ran interpreted (%.0f ms); compiling it in the background (log: %s/log) — its next run is native\n", ms, dir);
-    return;
+    int ok = st >= 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    if (tty) {
+      if (ok) fprintf(stderr, " done (%.1f s)\n", (tier_now_ms() - t0) / 1e3);
+      else fprintf(stderr, " not built (%.1f s; log: %s/log): running it interpreted\n", (tier_now_ms() - t0) / 1e3, dir);
+    }
+    return ok;
   }
-  setsid();
-  pid_t g = fork();
-  if (g != 0) _exit(g < 0 ? 1 : 0);
-  int lk = tier_lock(glock, 0);
-  if (lk < 0) _exit(0);   /* another builder took it between the probe and here */
+  int lk = tier_lock(glock, 1);   /* a build running on this machine: wait for it */
+  if (lk < 0) _exit(1);
   fcntl(lk, F_SETFD, 0);   /* held across the build's children too: a builder killed alone leaves them holding it until they end */
-  if (tier_done(f, head)) _exit(0);
-  if (nice(10) < 0) {}
+  if (!was && tier_built(f, head)) _exit(0);   /* the build waited on was this one */
+  if (!was && tier_done(f, head)) _exit(1);
   snprintf(f, sizeof f, "%s/log", dir);
   int log = open(f, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
   if (log < 0 || nul < 0) _exit(1);
@@ -2104,16 +2122,16 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   dup2(log, 1);
   dup2(log, 2);
   for (int i = 3; i < 1024; i++) if (i != log && i != lk) close(i);
-  dprintf(log, "vs -e tier-up for %s, tree %s, cwd %s, interpreted %.0f ms, pid %ld\n", head, ROOT, CWD, ms, (long) getpid());
+  dprintf(log, "vs -e compile for %s, tree %s, cwd %s, pid %ld\n", head, ROOT, CWD, (long) getpid());
   setenv("VS_E_SNAP", "0", 1);
   setenv("VS_E_ANY", "0", 1);
   setenv("VS_E_TIER", "0", 1);
   setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
   if (!getenv("VS_AOT_MAX_COMPILE")) setenv("VS_AOT_MAX_COMPILE", "64", 1);
-  if (!getenv("VS_AOT_JOBS")) {
-    long n = sysconf(_SC_NPROCESSORS_ONLN) / 4;
+  if (!getenv("VS_AOT_JOBS")) {   /* the user waits on it: half the CPUs, 1 to 6 (each clang.wasm holds its own memory) */
+    long n = sysconf(_SC_NPROCESSORS_ONLN) / 2;
     char j[16];
-    snprintf(j, sizeof j, "%ld", n < 1 ? 1 : n > 4 ? 4 : n);
+    snprintf(j, sizeof j, "%ld", n < 1 ? 1 : n > 6 ? 6 : n);
     setenv("VS_AOT_JOBS", j, 1);
   }
   dprintf(log, "VS_AOT_MAX_COMPILE=%s VS_AOT_JOBS=%s pack objects %s\n", getenv("VS_AOT_MAX_COMPILE"), getenv("VS_AOT_JOBS"),
@@ -2127,10 +2145,10 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   setenv("VS_RUN_KEEP", keep, 1);   /* the front's mesh-exec copies the threads module it built here (run.vs) */
   pid_t b;
   int st = -1;
-  double t0 = tier_now_ms();
+  double tb = tier_now_ms();
   if (posix_spawn(&b, self, 0, 0, argv, environ) == 0) { while (waitpid(b, &st, 0) < 0 && errno == EINTR) {} }
   int rc = st >= 0 && WIFEXITED(st) ? WEXITSTATUS(st) : st >= 0 && WIFSIGNALED(st) ? 128 + WTERMSIG(st) : -1;
-  dprintf(log, "compiled route exit %d in %.0f ms\n", rc, tier_now_ms() - t0);
+  dprintf(log, "compiled route exit %d in %.0f ms\n", rc, tier_now_ms() - tb);
   /* how it ended: the log says whether vs-aot refused the cap, or a step was stopped by a signal */
   int refused = 0, killed = rc >= 128;
   { char *txt = slurp(f, 0);
@@ -2146,7 +2164,7 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   snprintf(f, sizeof f, "%s/commit", dir);
   if (rc == 0) snprintf(c, sizeof c, "%s\n", head);
   else if (refused) snprintf(c, sizeof c, "%s refused\n", head);
-  else if (killed) { dprintf(log, "stopped by a signal: not counted; the next slow run builds it again\n"); c[0] = 0; }
+  else if (killed) { dprintf(log, "stopped by a signal: not counted; the next run builds it again\n"); c[0] = 0; }
   else {
     char old[160];
     int n = 0;
@@ -2715,7 +2733,7 @@ int main(int argc, char **argv) {
 #ifndef _WIN32
   /* a standing -e entry, this commit's snap, or the packed eval-any: all before any front work, so a fresh
    * clone's first -e does not compile attach-sourcemap or the form's e / e.threads (MEASURED 114 s before) */
-  {
+  for (int pass = 0; pass < 2; pass++) {   /* pass 1: after tier_build wrote this line's entry */
     int erc;
     char seed0[PATH_MAX + 32];
     snprintf(seed0, sizeof seed0, "%s/src/vs/main/front.wasm", ROOT);
@@ -2741,16 +2759,14 @@ int main(int argc, char **argv) {
         }
       }
     }
-    double te = tier_now_ms();
-    if ((erc = snap_run(argc, iav, head, self_aot)) >= 0) {
-      if (erc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
-      return erc;
-    }
+    /* no entry for a line with definitions: compiled now, while the user waits, then run native (tier_build) */
+    if (pass == 0 && edefs && tier_build(argc, argv, head, self_aot)) continue;
+    if ((erc = snap_run(argc, iav, head, self_aot)) >= 0) return erc;
     if ((erc = eval_any_run(argc, iav, self_aot)) >= 0) {
-      if (erc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
       if (*head) snap_kick(argc, iav, head, self_aot);
       return erc;
     }
+    break;
   }
 #endif
   if (!front || !*front) {
@@ -2787,8 +2803,8 @@ int main(int argc, char **argv) {
       if (rc >= 0) return rc;
 #endif
 #ifndef _WIN32
-      { double te = tier_now_ms();   /* THE -e SNAPSHOT: an unseen form, this commit's image; a heavy one tiers up */
-        if ((rc = snap_run(argc, iav, head, self_aot)) >= 0) { if (rc == 0 && edefs) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te); return rc; } }
+      /* THE -e SNAPSHOT: an unseen form, this commit's image (a line with definitions was compiled above, tier_build) */
+      if ((rc = snap_run(argc, iav, head, self_aot)) >= 0) return rc;
 #endif
       clean = 1;
     }
