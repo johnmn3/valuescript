@@ -95888,12 +95888,16 @@
              (wasm/br-if done (wasm/zero? sh))
              (wasm/set! sh (wasm/- sh 5))
              (wasm/br step)))
-         ;; the element's slot: the same first arm, its block not read
+         ;; the element's slot: the same first arm, its block not read. THE RAW ELEMENT (P, 2026-12-10): the element's
+         ;; word is answered whatever it is but 0 — a slot carries a raw scalar (an INT32 below 65536, cbox_i32's raw
+         ;; word) as its INNER_OFFSET with a zero CID (eve.vs slot_store: "a child that is not a slab block position"),
+         ;; and eve_slot_resolve's first arm answers that word as it stands when no region is adopted (this function's
+         ;; entry tests); vec.vs vec_nth_off answers it too. The node test above stays: a node is a block. 0 (the nil
+         ;; element, or a by-SHA slot) is the guarded path's, which answers the NIL block or faults. Before, this arm
+         ;; refused every word below 65536, so `(nth v i)` over (vec (range 1000)) took $kk_vnth for each nonzero element
          (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "0")) (wasm/return 0))
          (wasm/when (wasm/not= (wasm/i64-load s :offset 8) (wasm/i64-const "0")) (wasm/return 0))
-         (wasm/set! nd (wasm/i32-load s :offset 16))
-         (wasm/when (wasm/<u nd 65536) (wasm/return 0))
-         nd))
+         (wasm/i32-load s :offset 16)))
      ;; vnth_g(c, ix) → element ix of the kernel VEC c, ix inside [0, count): the fused read, else the guarded one
      (wasm/defn- vnth_g [c ix]
        (wasm/let [r 0]
