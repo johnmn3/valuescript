@@ -22009,12 +22009,15 @@
       (and (cljs-lowering? ns) (cljs-type-form? form ns)) true
       (java-type-part form 3 ns 3) true
       :else false)))
+;; THE DEFN'S VAR STORE: `(vs.core/rt-var-set! "ns/f" ns/f)`, the form ses-defn-store puts after a top-level defn — a
+;; head ses-load-now? loads (its record names ns/f, so the lazy install brings the defn in, and its run stores the fn)
+(defn ses-var-store? [hs hn] (and (= hs "vs.core") (= hn "rt-var-set!")))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
 ;; file defined before it; Clojure's compiler has loaded every earlier top-level form by then. A compile runs none of its
-;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), a fn def (its Var,
-;; which a macro may read by name), and a VALUE def — `(def name init)` — whose record runs, Clojure's load rule (its
+;; program, so it loads exactly what an expansion can reach through a Var: a `defmacro` (its fn), the store of a defn's fn
+;; in its Var (ses-defn-store, below), and a VALUE def — `(def name init)` whose init is no fn form — whose record runs, Clojure's load rule (its
 ;; init runs at compile time); a top-level ns / in-ns loads too (its load mark: the namespace the compile is in); anything else (a
 ;; deftest, a top-level call) is never run by a compile.
 (defn ses-load-now? [form]
@@ -22026,16 +22029,8 @@
             hs (reader-symbol-ns h)
             core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
         (cond
-          (not core?) (ses-class-decl? hs hn)
+          (not core?) (or (ses-var-store? hs hn) (ses-class-decl? hs hn))
           (= hn "defmacro") true
-          ;; A FN DEF LOADS TOO (Clojure's rule: every earlier top-level form is loaded). A macro may read a fn through
-          ;; its Var by NAME — `(resolve 'ns/f)`, camel-snake-kebab's defconversion over
-          ;; camel-snake-kebab.internals.misc/capitalize-http-header — and the lazy install, which reaches a fn only
-          ;; from a record's leaves, never sets the Var: only the def's own records, run, do. MEASURED before (dev image
-          ;; d73a1de7f5f302a5-01674f860ea346b1, `session lazy macros`): (defn cap-h …) then a macro calling
-          ;; (resolve 'pm.misc/cap-h) stopped `E … NullPointerException`; usermanager's `vs run` stopped so at form
-          ;; 2558. The same def as a loaded value def resolved. Each load costs about 85 ms on that image (200 defs).
-          (or (= hn "defn") (= hn "defn-")) true
           (= hn "def")
             (if (< (form-count form) 3)
               false
@@ -22043,7 +22038,7 @@
                 (if (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))
                   (let [ih (reader-symbol-name (form-nth init 0))]
                     (cond
-                      (or (= ih "fn") (= ih "fn*")) true   ;; a fn def loads (above)
+                      (or (= ih "fn") (= ih "fn*")) false
                       ;; A COMPUTED INIT IN A NAMESPACE WITH NO MACRO IS THE PROGRAM'S WORK, NOT THE COMPILE'S: it is
                       ;; emitted and runs when the program runs. A value a macro reads is a literal, a state cell or a
                       ;; collection built by its constructor (ses-def-cell-head?), a defonce (below), or a def of a
@@ -22105,6 +22100,28 @@
 ;; MEASURED before (specs/macro/sem/top1.vs, JVM Clojure 1.12.0 against dev image ae8b9e05): `(do (defmacro t1 [] 5)
 ;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
 ;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
+;; THE DEFN'S VAR (ses-top-forms' defn arm): a top-level `(defn f …)` / `(defn- f …)` — the head bare — is
+;; `(clojure.core/defn f …)` then `(vs.core/rt-var-set! "ns/f" ns/f)`, so a macro that reads f through its Var by name
+;; — `(resolve 'ns/f)`, `#'ns/f` — gets the fn, as Clojure's compiler, which has loaded every earlier form, gives it.
+;; A defn links by name and stores no Var root; the lazy install reaches it from a record's leaves and runs none of its
+;; records; the store form loads (ses-var-store?), one load a defn, and the program runs it too. The qualified head
+;; stands when asked again. Else nil. MEASURED before (dev image d73a1de7f5f302a5-2edc28f8ca054fcb, `session lazy
+;; macros`): (defn cap-h …) then a macro calling @(resolve 'pm.misc/cap-h) threw `pm.misc/cap-h` (rt-var-find of the
+;; name nil; the by-name call reaches only the image's own names) while a direct call answered; with
+;; `(def _ (vs.core/rt-var-set! "pm.misc/cap-h" pm.misc/cap-h))` after it, both @(resolve …) and @#'… answered.
+;; usermanager's `vs run` stopped so at camel-snake-kebab's defconversion (form 2558).
+(defn ses-defn-store [form h hn ns]
+  (let [nm (if (> (form-count form) 2) (form-nth form 1) nil)]
+    (if (and (nil? (reader-symbol-ns h)) (or (= hn "defn") (= hn "defn-"))
+             (reader-symbol? nm) (nil? (reader-symbol-ns nm)))
+      (let [nsn (vs.analyzer-scope/nsc-name ns)
+            n (reader-symbol-name nm)]
+        (make-list
+          (accumulator-2
+            (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym hn "clojure.core")) form 1 (form-count form)))
+            (make-list (accumulator-3 (vs.reader-host/sym "rt-var-set!" "vs.core") (str nsn "/" n)
+                                      (vs.reader-host/sym n nsn))))))
+      nil)))
 (defn ses-top-forms [form scope ns]
   (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
@@ -22114,6 +22131,8 @@
       (cond
         (and (= hn "do") (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core")))
           (make-list (mx-acc-from form 1 (form-count form)))
+        (and (nil? hs) (or (= hn "defn") (= hn "defn-")))
+          (ses-defn-store form h hn ns)
         (not (nil? (mx-macro-for-head h ns)))
           (make-list (accumulator-1 (rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
                                                   form hn)))

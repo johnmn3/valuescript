@@ -3,8 +3,8 @@
 
 ;; A macro that reads a fn through its Var by name while it expands — `(resolve 'ns/f)` then a call of what it found —
 ;; as camel-snake-kebab's defconversion reads camel-snake-kebab.internals.misc/capitalize-http-header. THE SESSION
-;; loads a fn def before the next form (vs.analyzer ses-load-now?), so its Var holds the fn, as Clojure's compiler has
-;; it; the lazy install alone never set the Var. MEASURED before (dev image d73a1de7f5f302a5-01674f860ea346b1,
+;; follows a top-level defn with the store of its fn in its Var (vs.analyzer ses-defn-store), so the Var holds the fn, as
+;; Clojure's compiler has it; a defn links by name and the lazy install alone never set the Var. MEASURED before (dev image d73a1de7f5f302a5-01674f860ea346b1,
 ;; `session lazy macros`): the resolve answered a Var with no root and the call stopped `E … NullPointerException`;
 ;; usermanager's `vs run` stopped so at form 2558.
 
@@ -15,10 +15,12 @@
 
 (defn name-of [sym] (conv (resolve sym) "x"))
 (defmacro resolved-name [sym] (name-of sym))
+(defmacro through-var [] (@#'k6-macro-resolve-fn-test/cap-h "v"))
 
 (deftest a-macro-calls-a-fn-it-resolves-by-name
   (is (= "<x!>" (resolved-name k6-macro-resolve-fn-test/cap-h)))
-  (is (= "x!" (resolved-name suffix))))
+  (is (= "x!" (resolved-name suffix)))
+  (is (= "<v!>" (through-var))))
 
 (deftest the-fns-at-run-time
   (is (= "<y!>" (cap-h "y")))
