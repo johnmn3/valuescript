@@ -95033,11 +95033,13 @@
          (wasm/set! b (kernel/thw_memo 5))
          (wasm/when (wasm/zero? b)
            (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! b (alloc_sized 576))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf,
-                                             ;; @512..559 THE LITERAL'S SIDE BLOCK (kvl_side), @572 its in-use word
+           (wasm/set! b (alloc_sized 640))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf,
+                                             ;; @512..559 THE LITERAL'S SIDE BLOCK (kvl_side), @572 its in-use word,
+                                             ;; @576..599 THE VECTOR LITERAL'S (vlit), @604 its in-use word
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/< b 0) (oom_atom))
-           (wasm/i32-store b 0 :offset 572)   ;; the side block: not in use
+           (wasm/i32-store b 0 :offset 572)   ;; the map literal's side block: not in use
+           (wasm/i32-store b 0 :offset 604)   ;; the vector literal's: not in use
            (kernel/thw_memo_set 5 b))
          b))
      ;; one 64-B slot naming $v written at $s (k_extcid's slot writer, into the caller's scratch slot)
@@ -95961,6 +95963,14 @@
      ;; fresh, uncounted allocation, which its toss frees — accvec's rule. The side block is alloc_sized, every word
      ;; written before vec_from_offs reads it, freed here, never zeroed. MEASURED before (pair 220fc409133a1236, perf,
      ;; stored-vec2's `(reset! a [i i])`, 958 samples): the literal's k.vc 45 and k.vp 128 samples, 18 % of the row.
+     ;; THE SIDE BLOCK IS THE THREAD'S (P, 2026-12-10): @576 of THE CAS SCRATCH (thw_memo k 5), as rk_kvlit's (kvl_side,
+     ;; whose note states rule 12's four clauses for the scratch: here the six words are element offsets the caller's
+     ;; arguments hold, written whole before vec_from_offs reads any). An in-use word @604 sends a literal built inside
+     ;; another's serve (pg_vlit: pm_serve_g runs the tier fn, which may build a vector literal on this thread while the
+     ;; outer one still reads its block on the retry) to its own block, as before; a literal that leaves by an exception
+     ;; leaves the word set, and every later one on that thread claims its own block. MEASURED before (pair 95dacd8c,
+     ;; stored-vec2's call graph, /dev/shm/p-prof/st2/Gsv.folded, 9:36-9:40 PM ET 2026-12-09): alloc_sized 126 and
+     ;; free_sized 185 of rt-vec-lit/2's 1,241 samples, 4.8 % of the loop.
      (wasm/defn- pg_vlit [t n]
        (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
@@ -95976,8 +95986,12 @@
          (wasm/unreachable)))
      ;; vlit(n, x0 … x5) → the fresh vector of the first n of x0 … x5 (1 ≤ n ≤ 6), each a value's block offset
      (wasm/defn- vlit [n x0 x1 x2 x3 x4 x5]
-       (wasm/let [t 0 v 0]
-         (wasm/set! t (alloc_sized 24))
+       (wasm/let [t 0 v 0 b 0]
+         (wasm/set! b (cas_scratch))
+         (wasm/if (wasm/i32-load b :offset 604)
+           (wasm/set! t (alloc_sized 24))
+           (wasm/do (wasm/i32-store b 1 :offset 604)
+                    (wasm/set! t (wasm/+ b 576))))
          (wasm/i32-store t x0)
          (wasm/i32-store t x1 :offset 4)
          (wasm/i32-store t x2 :offset 8)
@@ -95985,7 +95999,9 @@
          (wasm/i32-store t x4 :offset 16)
          (wasm/i32-store t x5 :offset 20)
          (wasm/set! v (pg_vlit t n))
-         (free_sized t 24)
+         (wasm/if (wasm/= t (wasm/+ b 576))
+           (wasm/i32-store b 0 :offset 604)
+           (free_sized t 24))
          (wasm/when (wasm/< v 0) (oom_vec))
          v))
      (wasm/defn rk_vlit1 {:export "prog:vs.core/rt-vec-lit/1"} [x0] (vlit 1 x0 0 0 0 0 0))
@@ -96260,17 +96276,18 @@
      ;; rk_kvlit's side block (16k B, k <= 3: at most 48) is @512 of THE CAS SCRATCH (thw_memo k 5), where every short
      ;; literal claimed a block (alloc_sized) and freed it (free_sized). MEASURED before (pair 95dacd8c, stored-map2's
      ;; call graph, /dev/shm/p-prof/st2/Gsm.folded, 9:36–9:40 PM ET 2026-12-09): the pair was 300 of rt-kvmap-own/4's
-     ;; 2,502 samples, 3.9 % of the loop. Root CLAUDE.md rule 12's four clauses: (a) the block's one name is thread_word.vs
-     ;; ThreadUnsafe_THW_CAS_SCRATCH, one instance a thread; (b) it holds no value as a holder: the keys' mints, the given
-     ;; keys and values are words the literal's own arguments and mints already hold (the caller holds the arguments; the
-     ;; mints are freed by rk_kvlit itself, as before) — no reader, slot or count names the block, no value word is ever
-     ;; its address; (c) every word read is written first in this literal: the given keys and values by rk_kvlit_put, a
-     ;; mint and a fingerprint at step j before any read (rk_kvlit's own rule, unchanged), the in-use word at the
-     ;; scratch's creation; (d) kept for the instance's life, freed by nothing. THE IN-USE WORD: rk_kvlit's build may wait
-     ;; on a serve (pg_hm_build: pm_serve_g runs the installed tier fn, a program that may build a literal of its own on
-     ;; this thread) while the outer literal still reads its side block after it; so a literal whose scratch is in use
-     ;; claims its own block, as before. A literal that leaves by an exception (oom_map, a refused serve) leaves the word
-     ;; set: every later literal on that thread claims its own block — the old path, never a shared one.
+     ;; 2,502 samples, 3.9 % of the loop. Root CLAUDE.md rule 12's four clauses: (a) the block's one name is
+     ;; thread_word.vs ThreadUnsafe_THW_CAS_SCRATCH, one instance a thread (vlit's block @576 is held to the same four);
+     ;; (b) it holds no value as a holder: the keys' mints, the given keys and values are words the literal's own
+     ;; arguments and mints already hold (the caller holds the arguments; the mints are freed by rk_kvlit itself, as
+     ;; before) — no reader, slot or count names the block, no value word is ever its address; (c) every word read is
+     ;; written first in this literal: the given keys and values by rk_kvlit_put, a mint and a fingerprint at step j
+     ;; before any read (rk_kvlit's own rule, unchanged), the in-use word at the scratch's creation; (d) kept for the
+     ;; instance's life, freed by nothing. THE IN-USE WORD: rk_kvlit's build may wait on a serve (pg_hm_build:
+     ;; pm_serve_g runs the installed tier fn, a program that may build a literal of its own on this thread) while the
+     ;; outer literal still reads its side block after it; so a literal whose scratch is in use claims its own block, as
+     ;; before. A literal that leaves by an exception (oom_map, a refused serve) leaves the word set: every later
+     ;; literal on that thread claims its own block — the old path, never a shared one.
      (wasm/defn- kvl_side [n]
        (wasm/let [b 0]
          (wasm/set! b (cas_scratch))
