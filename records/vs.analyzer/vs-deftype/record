@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
 span sha256:8a01c131188884157efe896a96a5ee94978c945cfbb670a030af61ae0dedb618 4926
-module fn fn.wasm sha256:ad7f563f3e9e1ef51d6aef4444ff9f1d75577facf83329febc85f799cd13713b 6284 kind=1
+module fn fn.wasm sha256:ee0cf576ea4bae71f169741417a8afab126d8bd86df5583335f66f51e7f71ac6 6168 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "--vs-field/"
@@ -39,16 +39,12 @@ leaf fn 32 "--vs-java"
 leaf fn 33 "vs.analyzer/leg-fields-add!"
 leaf fn 34 "vs.analyzer/java-deftype-form"
 leaf fn 35 "vs.analyzer/native-field-hints"
-leaf fn 36 "prog-h-field-cell"
-leaf fn 37 "vs.core"
-leaf fn 38 "vs.reader-host/sym"
-leaf fn 39 "vs.macros/expand-deftype-leg-kh*"
-leaf fn 40 "vs.analyzer/view-methods"
-leaf fn 41 "vs.analyzer/rvm-type-methods"
+leaf fn 36 "vs.macros/expand-deftype-leg-kh"
+leaf fn 37 "vs.analyzer/view-methods"
+leaf fn 38 "vs.analyzer/rvm-type-methods"
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 inline vs.analyzer/rvm-note!
 inline vs.analyzer/view-type-add!
-inline vs.macros/expand-deftype-leg-kh
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

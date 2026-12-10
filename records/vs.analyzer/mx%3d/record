@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx=
 source src/vs/analyzer.vs
 span sha256:42a50b8eb43d1a60f7671eb977e45ccaac09921a1a47a5a541e1ae4a434b2175 581
-module fn fn.wasm sha256:8879f267bcda405975618555b2332026015e032385cc22ae9527544ddb9ee46e 4991 kind=1
+module fn fn.wasm sha256:7310da24c96f6b5bb620fa791d9eaa6a845773e1260db41b8254d1da5a2512b8 4711 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -10,13 +10,11 @@ leaf fn 3 "vs.analyzer/mx="
 leaf fn 4 "vs.analyzer/mx-map="
 leaf fn 5 "vs.analyzer/form-set?"
 leaf fn 6 "name"
-leaf fn 7 "vs.core/rt-kw-text"
-leaf fn 8 "vs.core/prog--namespace--1"
-leaf fn 9 "fn?"
+leaf fn 7 "vs.reader/keyword-ns"
+leaf fn 8 "fn?"
 inline vs.analyzer/mx-coll?
 inline vs.analyzer/mx-items=
 inline vs.analyzer/mx-seq-form?
 inline vs.analyzer/mx-set=
-inline vs.reader/keyword-ns
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

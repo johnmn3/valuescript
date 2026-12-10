@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-repl-doc
 source src/vs/core.vs
 span sha256:33514939b0664bb6ee5e100bdcb8732588157d3ed0edd79157e65629414b6bb6 698
-module fn fn.wasm sha256:a5365164781878f5ddf72b371ddcd4f6aeed2902ecd57798e9bd6ee3eb04d9f9 3012 kind=1
+module fn fn.wasm sha256:49aedc5aa0ecffbcd49950e37e0f1033808fcd976ff5718320a592731e6d6159 2981 kind=1
 leaf fn 0 "vs.core/prog-h-str1"
 leaf fn 1 "&"
 leaf fn 2 "values-equal"
@@ -34,23 +34,22 @@ leaf fn 27 "identity"
 leaf fn 28 "vs.core/rt-seqat"
 leaf fn 29 "["
 leaf fn 30 "]"
-leaf fn 31 "vs.reader/make-reader-all"
-leaf fn 32 "vs.reader/vs-read-all"
-leaf fn 33 "vs.core/rt-fc"
-leaf fn 34 "vs.core/rt-fnth"
-leaf fn 35 "vs.core/prog-h-misc-form-val0"
-leaf fn 36 "vs.core/rt-raw?"
-leaf fn 37 "vs.core/rt-reader-meta-form"
-leaf fn 38 "vs.core/prog--with-meta--2"
-leaf fn 39 "\x02:name"
-leaf fn 40 "\x02:special-form"
-leaf fn 41 "\x02:doc"
-leaf fn 42 "\x02:forms"
-leaf fn 43 "vs.core/rt-kvmap-own"
-leaf fn 44 ""
-leaf fn 45 "\x02:url"
-leaf fn 46 "-"
-leaf fn 47 "vs.core/rt-passoc"
+leaf fn 31 "vs.reader/read-string-all"
+leaf fn 32 "vs.core/rt-fc"
+leaf fn 33 "vs.core/rt-fnth"
+leaf fn 34 "vs.core/prog-h-misc-form-val0"
+leaf fn 35 "vs.core/rt-raw?"
+leaf fn 36 "vs.core/rt-reader-meta-form"
+leaf fn 37 "vs.core/prog--with-meta--2"
+leaf fn 38 "\x02:name"
+leaf fn 39 "\x02:special-form"
+leaf fn 40 "\x02:doc"
+leaf fn 41 "\x02:forms"
+leaf fn 42 "vs.core/rt-kvmap-own"
+leaf fn 43 ""
+leaf fn 44 "\x02:url"
+leaf fn 45 "-"
+leaf fn 46 "vs.core/rt-passoc"
 inline vs.core/prog--resolve--1
 inline vs.core/prog-h-misc-read1
 layout value

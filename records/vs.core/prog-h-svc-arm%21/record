@@ -1,9 +1,0 @@
-vs-record 1
-name vs.core/prog-h-svc-arm!
-source src/vs/core.vs
-span sha256:c0cba373cf181761d4efdb80d2adea250dc83e24d007bb59b662ba264f14990b 58
-module fn fn.wasm sha256:968d977a41ba8b9289d08340321ea8700b7dd0893c4bcffddcb1e011bead6b36 385 kind=1
-leaf fn 0 " vs-svc-arm"
-leaf fn 1 "vs.core/rt-var-set!"
-layout none
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
