@@ -2,8 +2,24 @@ vs-record 1
 name vs.base.bin/bin
 source src/vs/base/bin.vs
 span sha256:b35be354f1a89277bf8c48f69d5f4cdadd2877237c5a3099fcb5c50268039658 398
-order 1000000
-module fn fn.wasm sha256:409fe86453641a59d5692bb1ce5d952a7c895b2e81dbb286ad62501ad5cdcfe1 1191 kind=1 arity=65
+module meta meta.wasm sha256:d8ab6e6fdd866de5e6b2ce5fed59b615252be7027429aaf7b479bffa2a8e6d71 866 kind=0
+module fn fn.wasm sha256:6daa71d75e8a8abbdbbac6f34671a617715537550e9a1e9b69a41d1c44fd56a2 1191 kind=1 arity=65
+leaf meta 0 "vs.base.bin/bin"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bin"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x as a binary: a binary itself; a byte string's bytes (one copy: rt-bin-of); a sequence of 0..255; nil empty"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary"
 leaf fn 1 "binary?"
 leaf fn 2 "string?"
@@ -11,8 +27,8 @@ leaf fn 3 "vs.core/rt-bin-of"
 leaf fn 4 "symbol?"
 leaf fn 5 "keyword?"
 leaf fn 6 "lookup-value"
-leaf fn 7 "clo-4b5aa3636c14c0e2"
+leaf fn 7 "clo-b0c047ce7431f245"
 leaf fn 8 "map"
 leaf fn 9 "apply"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

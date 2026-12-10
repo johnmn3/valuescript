@@ -3,7 +3,7 @@ name eve.tally/drop-root!
 source vendor/eve/src/eve/tally.cljc
 span sha256:e7212bcba551bf58e6090594c0b1570bd5656c7f7cd54c4ae06ee5eb11e6ed13 249
 module meta meta.wasm sha256:2e6e585dc3aa45d49f1c92086228b7ea4f877ad8b651a7693d3c5f405c144dd0 922 kind=0
-module fn fn.wasm sha256:d1b0aaf498a10780affbd233f97c77e6b5a9e223979f7e3edaebab82facd19ec 12423 kind=1 arity=67
+module fn fn.wasm sha256:eb7d8f9708cb85041ccf4f07c15b98dfdf7c5f5fcaff78e92a17111ad3b65d93 12931 kind=1 arity=67
 leaf meta 0 "eve.tally/drop-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,15 +44,16 @@ leaf fn 18 "\x02:list"
 leaf fn 19 "\x02:leaf"
 leaf fn 20 "\x02:varray"
 leaf fn 21 "\x02:frozen"
-leaf fn 22 "vs.core/num-ge"
-leaf fn 23 "vs.core/num-le"
-leaf fn 24 "\x02:deftype"
-leaf fn 25 "\x02:opaque"
-leaf fn 26 "eve.tally/drop-one!"
-leaf fn 27 "vs.core/num-long"
-leaf fn 28 "mmap/i32"
+leaf fn 22 "\x02:atom"
+leaf fn 23 "vs.core/num-ge"
+leaf fn 24 "vs.core/num-le"
+leaf fn 25 "\x02:deftype"
+leaf fn 26 "\x02:opaque"
+leaf fn 27 "eve.tally/drop-one!"
+leaf fn 28 "vs.core/num-long"
+leaf fn 29 "mmap/i32"
 inline eve.tally/drop!
 inline eve.tally/live?
 inline eve.tally/root-kind
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

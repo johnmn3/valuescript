@@ -3,7 +3,7 @@ name eve.map/collect-tree-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:4ab58fce36ecd8e3d93ef68a8c2fb229c608b645556ca2679b85f857581d4229 2435
 module meta meta.wasm sha256:c243b138b3f7e9732b3ade9ca489109a822b721eeba7cb37929d799880796dd2 999 kind=0
-module fn fn.wasm sha256:df677110ca56135993e5ffae9b11667db8ffca2f6dff85df30005084125a094f 972 kind=1 arity=67
+module fn fn.wasm sha256:478b37bf44947b36c6567899fcf528a667b40808b0452adf9e4003c31c12034c 972 kind=1 arity=67
 leaf meta 0 "eve.map/collect-tree-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf fn 2 "=="
 leaf fn 3 "transient"
 leaf fn 4 "volatile!"
 leaf fn 5 "identity"
-leaf fn 6 "clo-42578a2e1fbd685c"
+leaf fn 6 "clo-fcdc3ed4d10297d0"
 leaf fn 7 "deref"
 leaf fn 8 "persistent!"
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

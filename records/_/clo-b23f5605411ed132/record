@@ -1,24 +1,25 @@
 vs-record 1
 name clo-b23f5605411ed132
-source src/java/lang/Class.vs
-span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
-module clo-b23f5605411ed132 clo-b23f5605411ed132.wasm sha256:80d1238d81d31392711a1086262a55bb5fe83202d11db6717ae125b8c6352a8e 1106 kind=1 cid=clo-b23f5605411ed132 capc=0 argc=2 arity=66
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-b23f5605411ed132 clo-b23f5605411ed132.wasm sha256:0504f575c485941fbd02a37aad04fd598e2cadc80a237ad642e32eb324168386 1150 kind=1 cid=clo-b23f5605411ed132 capc=0 argc=2 arity=66
 leaf clo-b23f5605411ed132 0 "\x02:name"
 leaf clo-b23f5605411ed132 1 "get"
 leaf clo-b23f5605411ed132 2 "TYPE"
 leaf clo-b23f5605411ed132 3 "values-equal"
 leaf clo-b23f5605411ed132 4 "java.lang.Class/box-types"
 leaf clo-b23f5605411ed132 5 "lookup-value"
-leaf clo-b23f5605411ed132 6 "java.lang.NoSuchFieldException"
-leaf clo-b23f5605411ed132 7 "str"
-leaf clo-b23f5605411ed132 8 "vs.interop/throw!"
-leaf clo-b23f5605411ed132 9 "\x02:vs-type"
-leaf clo-b23f5605411ed132 10 "java.lang.reflect.Field"
-leaf clo-b23f5605411ed132 11 "\x02:class"
-leaf clo-b23f5605411ed132 12 "\x02:type"
-leaf clo-b23f5605411ed132 13 "java.lang.Class"
-leaf clo-b23f5605411ed132 14 "\x02:value"
-leaf clo-b23f5605411ed132 15 "vs.interop/class-for"
-leaf clo-b23f5605411ed132 16 "vs.core/rt-kvmap-own"
+leaf clo-b23f5605411ed132 6 "str"
+leaf clo-b23f5605411ed132 7 "\x02:vs-type"
+leaf clo-b23f5605411ed132 8 "java.lang.NoSuchFieldException"
+leaf clo-b23f5605411ed132 9 "\x02:message"
+leaf clo-b23f5605411ed132 10 "\x02:cause"
+leaf clo-b23f5605411ed132 11 "vs.core/rt-kvmap-own"
+leaf clo-b23f5605411ed132 12 "throw-error"
+leaf clo-b23f5605411ed132 13 "java.lang.reflect.Field"
+leaf clo-b23f5605411ed132 14 "\x02:class"
+leaf clo-b23f5605411ed132 15 "\x02:type"
+leaf clo-b23f5605411ed132 16 "java.lang.Class"
+leaf clo-b23f5605411ed132 17 "\x02:value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

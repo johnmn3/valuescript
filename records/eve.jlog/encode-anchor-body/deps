@@ -9,12 +9,14 @@ clojure.core/with-meta
 comp
 eve.host/alength
 eve.jlog/ANCHOR_RIDS_MAX
+eve.jlog/BLK_TAG
 eve.jlog/RID_TAG
 eve.jlog/body-writer
 key
 seq
 sort-by
 take
+vec
 vs.core/char-count
 vs.core/num-add
 vs.core/num-lt

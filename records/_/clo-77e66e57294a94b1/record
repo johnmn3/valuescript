@@ -1,9 +1,0 @@
-vs-record 1
-name clo-77e66e57294a94b1
-source vendor/eve/src/eve/thread/pool.cljc
-span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
-module clo-77e66e57294a94b1 clo-77e66e57294a94b1.wasm sha256:6e940f59751e8874b1da6948473610cc6b6ce9a8e412ec4ceca75c08023b7776 683 kind=1 cid=clo-77e66e57294a94b1 capc=3 argc=1 arity=68
-leaf clo-77e66e57294a94b1 0 "clo-9f2afc97d524e0ac"
-leaf clo-77e66e57294a94b1 1 "lazy-seq*"
-layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

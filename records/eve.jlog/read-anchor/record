@@ -3,7 +3,7 @@ name eve.jlog/read-anchor
 source vendor/eve/src/eve/jlog.cljc
 span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
 module meta meta.wasm sha256:51affcbb7a9d8aa1fb702920ae42bff03eb04fc4705a8221aa14b307bc76dca4 1003 kind=0
-module fn fn.wasm sha256:9ef2c4862270a1e6108e09b8ff0a2f68fe81c03eb20a92366c53b30cc3fb3321 2650 kind=1 arity=66
+module fn fn.wasm sha256:5fd45263bfcd9808f42f78d83b6b9a7132bc02c6922c8c4df01a1b34c68e0f8b 2686 kind=1 arity=66
 leaf meta 0 "eve.jlog/read-anchor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,9 +43,9 @@ leaf fn 18 "mapv"
 leaf fn 19 "clo-acd0c37f8bf33be6"
 leaf fn 20 "every?"
 leaf fn 21 "\x02:body"
-leaf fn 22 "map"
-leaf fn 23 "eve.jlog/concat-bodies"
+leaf fn 22 "eve.jlog/concat-bodies"
+leaf fn 23 "map"
 inline eve.jlog/part-word
 inline eve.jlog/read-record
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

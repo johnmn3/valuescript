@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/root-kind
 source vendor/eve/src/eve/tally.cljc
-span sha256:b6c2f9712e2d58f64f30b075d30afa2b6266d31293c29c5872d4dd6944bd2cd0 569
+span sha256:ada5b10740404b7aae299e875e616b1cfd99a24d90092e8ebf6c073190baa274 659
 module meta meta.wasm sha256:b687541b467a6b31f5bc559f32e03219655d7148f49a34739c0bba379a255044 882 kind=0
-module fn fn.wasm sha256:141000e3c64b5aa68c1569fc3cd8696acf71c8bc17a72fd479df512e943d9fb1 10285 kind=1 arity=66
+module fn fn.wasm sha256:9cfbf36138a9c42bbcafea5a1ed54b47b229d2df2c6c9c81f17e4d4f7d4b2a20 10793 kind=1 arity=66
 leaf meta 0 "eve.tally/root-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,12 +36,13 @@ leaf fn 11 "\x02:list"
 leaf fn 12 "\x02:leaf"
 leaf fn 13 "\x02:varray"
 leaf fn 14 "\x02:frozen"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 "vs.core/num-le"
-leaf fn 17 "\x02:deftype"
-leaf fn 18 "\x02:opaque"
-leaf fn 19 "vs.core/num-bnot"
-leaf fn 20 "mmap/i32"
+leaf fn 15 "\x02:atom"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "\x02:deftype"
+leaf fn 19 "\x02:opaque"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "mmap/i32"
 inline eve.slab-io/read-u8
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

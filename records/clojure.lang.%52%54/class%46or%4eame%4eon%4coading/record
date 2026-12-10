@@ -3,7 +3,30 @@ name clojure.lang.RT/classForNameNonLoading
 source src/clojure/lang/RT.vs
 span sha256:a96801c6f82ef3c52c4b0e79770d66ea7e3691259156da98759d7f05894888ae 47
 order 1000000
-module fn fn.wasm sha256:ea05e6653bb60906da6f4be164529035f5f38386d5c61d24397c8d5db90e0667 452 kind=1 arity=65
-leaf fn 0 "java.lang.Class/forName"
+module fn fn.wasm sha256:acfe5dd0684ed50382ccd4d929646a594d63e928c72dfb0bfe73fb1407bbbead 2067 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Cannot invoke \"String.length()\" because \"className\" is null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "vs.interop/-builtin"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.interop/-read-builtin"
+leaf fn 12 "reset!"
+leaf fn 13 "get"
+leaf fn 14 "vs.interop/registry"
+leaf fn 15 "merge"
+leaf fn 16 "some?"
+leaf fn 17 "java.lang.Class/interface-names"
+leaf fn 18 "contains?"
+leaf fn 19 "vs.interop/array-descriptor?"
+leaf fn 20 "java.lang.Class"
+leaf fn 21 "\x02:name"
+leaf fn 22 "str"
+leaf fn 23 "java.lang.ClassNotFoundException"
 layout value
-minter da57e7541ab9dac536decf90c01411509addb27f453626a121dede60958c3cfe
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

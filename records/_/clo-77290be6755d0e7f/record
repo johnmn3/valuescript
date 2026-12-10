@@ -1,9 +1,0 @@
-vs-record 1
-name clo-77290be6755d0e7f
-source vendor/eve/src/eve/crc32.cljc
-span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
-module clo-77290be6755d0e7f clo-77290be6755d0e7f.wasm sha256:17398c119a2e3b509fda3db1016b4a1fa794371af3dfa13dc07e7e9517e8a17c 541 kind=1 cid=clo-77290be6755d0e7f capc=0 argc=1 arity=65
-leaf clo-77290be6755d0e7f 0 "clo-425b5507c44adc9b"
-leaf clo-77290be6755d0e7f 1 "lazy-seq*"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,8 +1,8 @@
 vs-record 1
 name eve.jlog/fold
 source vendor/eve/src/eve/jlog.cljc
-span sha256:af4ef2195485d82e9fc55450a222ef2594ccdaf530d5a4d03838dad5dd5fa3e4 972
-module meta meta.wasm sha256:ee391b4356eb78c1747afd93b03022fff9ba181d925aee5db2ee741a117bca49 1108 kind=0
+span sha256:3b3c68c6f5c5c8dd1fde1a29d7337a97c1ef8e08f76aece4e0a0213b46470add 1060
+module meta meta.wasm sha256:f1f4f34bca360dc24a012f064698d2b884854c38def3dc627dab8650b29fe2ba 1196 kind=0
 module fn fn.wasm sha256:ddbab1880a5a6e8fca9516eadfddb93593a9f4c18229869e3860db0e9ba5d1a6 30998 kind=1 arity=66
 leaf meta 0 "eve.jlog/fold"
 leaf meta 1 "vs.core/rt-var-of"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01fold"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "[table label]: ANCHOR's atom table (a copy) with the deltas of RECS' COMMIT and NOREDO records applied in log\x0a   order \xe2\x80\x94 each the slot's new pointer and its name hash \xe2\x80\x94 and the highest label (serial) among the anchor's and\x0a   theirs. ABORT and VOID records carry no delta; an ANCHOR among RECS is a fold of what came before it."
+leaf meta 9 "[table label]: ANCHOR's atom table (a copy) with the deltas of RECS' COMMIT and NOREDO records applied in log\x0a   order \xe2\x80\x94 each the slot's new pointer and its name hash \xe2\x80\x94 and the highest label (serial) among the anchor's and\x0a   theirs. A delta keyed by block (a negative key) is no slot's: the table keeps slots 0-255 only. ABORT and VOID records carry no delta; an ANCHOR among RECS is a fold of what came before it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01anchor"
 leaf meta 12 "\x01recs"
@@ -67,4 +67,4 @@ inline eve.jlog/get-i32
 inline eve.jlog/put-u32!
 inline eve.jlog/serial-
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0059eed5155edf6f
+source src/vs/base/bin.vs
+span sha256:747e2f929593513425c69723407917488dcfe5f0bc440a89fbdc8cd65287ba57 742
+module clo-0059eed5155edf6f clo-0059eed5155edf6f.wasm sha256:55b69e73d5b64c7f7896476e099cafcdbf941f4d5281ec48b531df6630c0464a 531 kind=1 cid=clo-0059eed5155edf6f capc=0 argc=2 arity=66
+leaf clo-0059eed5155edf6f 0 "vs.core/rt-scope-open-mark"
+leaf clo-0059eed5155edf6f 1 "length"
+leaf clo-0059eed5155edf6f 2 "vs.core/num-add"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

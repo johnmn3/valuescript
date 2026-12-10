@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:b49a2a1a3d0058715d4572f1f672b0b6ed86431e367568b043426a0702ada242 871
 module meta meta.wasm sha256:104503a12cf8ab950735bc1bba3309a93e3e7f38ead344c615aa358852f4b76f 1137 kind=0
 module fn fn.wasm sha256:1931e980c0f1906cb54adbf13f7c92006fafc642bd9fb63c4fb7b797c4e9814f 503 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:a1c9eb55127fd4fc1993da8f12646fd308517d89e11e22461b0e398c9af67039 8669 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:1b4ba71e50a83da4f8a2078ace2a700e71477287a2def23b585db656583ceb4c 6707 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-anchor-fresh!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,44 +56,30 @@ leaf fn.1 27 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn.1 28 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn.1 29 "vs.core/rt-ptc-call2"
 leaf fn.1 30 "\x02:nonce"
-leaf fn.1 31 "seq"
-leaf fn.1 32 "eve.jlog/ANCHOR_RIDS_MAX"
-leaf fn.1 33 "vs.core/num-sub"
-leaf fn.1 34 "key"
-leaf fn.1 35 "comp"
-leaf fn.1 36 "sort-by"
-leaf fn.1 37 "take"
-leaf fn.1 38 "alength"
-leaf fn.1 39 "vs.core/char-count"
-leaf fn.1 40 "eve.jlog/body-writer"
-leaf fn.1 41 "nth"
-leaf fn.1 42 "eve.jlog/RID_TAG"
-leaf fn.1 43 "vs.core/rt-kvec?"
-leaf fn.1 44 "first"
-leaf fn.1 45 "next"
-leaf fn.1 46 "eve.jlog/encode-record"
-leaf fn.1 47 "\x02:data-off"
-leaf fn.1 48 "eve.jlog/SLOT_BYTES"
-leaf fn.1 49 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn.1 50 "vs.core/rt-drop-own"
-leaf fn.1 51 "vs.core/num-uint"
-leaf fn.1 52 "vs.core/num-long"
-leaf fn.1 53 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn.1 54 "eve.jlog/H_DURABLE"
-leaf fn.1 55 "eve.jlog/decode-at"
-leaf fn.1 56 "vs.core/num-inc"
-leaf fn.1 57 "vs.core/num-pos?"
-leaf fn.1 58 "vs.core/num-min"
-leaf fn.1 59 "eve.mem/sync-region!"
-leaf fn.1 60 "eve.mem/IMemRegion--vs-t--notify-i32!"
-leaf fn.1 61 "eve.jlog/H_ANCHOR"
+leaf fn.1 31 "eve.jlog/encode-anchor-body"
+leaf fn.1 32 "eve.jlog/encode-record"
+leaf fn.1 33 "\x02:data-off"
+leaf fn.1 34 "eve.jlog/SLOT_BYTES"
+leaf fn.1 35 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn.1 36 "vs.core/rt-drop-own"
+leaf fn.1 37 "vs.core/num-uint"
+leaf fn.1 38 "vs.core/num-long"
+leaf fn.1 39 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn.1 40 "eve.jlog/H_DURABLE"
+leaf fn.1 41 "eve.jlog/decode-at"
+leaf fn.1 42 "vs.core/num-inc"
+leaf fn.1 43 "vs.core/num-sub"
+leaf fn.1 44 "vs.core/num-pos?"
+leaf fn.1 45 "vs.core/num-min"
+leaf fn.1 46 "eve.mem/sync-region!"
+leaf fn.1 47 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn.1 48 "eve.jlog/H_ANCHOR"
 inline eve.jlog/advance-anchor!
 inline eve.jlog/claim-seal!
-inline eve.jlog/encode-anchor-body
 inline eve.jlog/force-through!
 inline eve.jlog/release!
 inline eve.jlog/write-slot!
 inline eve.mem/-load-i32
 inline eve.mem/-read-bytes
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

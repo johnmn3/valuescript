@@ -3,7 +3,7 @@ name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
 module meta meta.wasm sha256:63024d985c6c6527acf85fdb27ab2be046e94a53af13c6c616c96817377fdeed 1070 kind=0
-module fn fn.wasm sha256:0c3273207c6d019d5cb618e0ccd5e71f6fd6155705951ded61b181dbd31949cc 16328 kind=1 arity=66
+module fn fn.wasm sha256:da51d8bd524b6de0463e7b2d3568fc639e004b286182086467350559640d10e4 16532 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,19 +44,20 @@ leaf fn 18 "vs.core/num-le"
 leaf fn 19 "\x02:leaf"
 leaf fn 20 "\x02:varray"
 leaf fn 21 "\x02:frozen"
-leaf fn 22 "\x02:deftype"
-leaf fn 23 "\x02:vval"
-leaf fn 24 "vs.core/num-inc"
-leaf fn 25 "vs.core/num-long"
-leaf fn 26 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 27 "lookup-value"
-leaf fn 28 "vs.core/num-ulong"
-leaf fn 29 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 30 "vs.core/num-lt"
-leaf fn 31 "conj!"
+leaf fn 22 "\x02:atom"
+leaf fn 23 "\x02:deftype"
+leaf fn 24 "\x02:vval"
+leaf fn 25 "vs.core/num-inc"
+leaf fn 26 "vs.core/num-long"
+leaf fn 27 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 28 "lookup-value"
+leaf fn 29 "vs.core/num-ulong"
+leaf fn 30 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "conj!"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

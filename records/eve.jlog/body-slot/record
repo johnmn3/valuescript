@@ -3,7 +3,7 @@ name eve.jlog/body-slot
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6cfa39bbbca70b32ed7a5769796c4c42f3d914c19e06e90ef5c1921b932f151d 252
 module meta meta.wasm sha256:f0acdc9a0cfff626c62e2a2e891f7e1dcafd52c6170a18351313cf71f4ebfcf9 1046 kind=0
-module fn fn.wasm sha256:a1fadc699a41efa6d4b357e94550d1a7d4fd585f5db55ab27573660d82ec7470 2570 kind=1 arity=65
+module fn fn.wasm sha256:50a7a0197444b7ff8d280161cfba974758b89e9df140da2b6283b48790860fad 2574 kind=1 arity=65
 leaf meta 0 "eve.jlog/body-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 5 "vs.core/num-long"
 leaf fn 6 "vs.core/num-bnot"
 inline eve.jlog/get-i32
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/refs
 source vendor/eve/src/eve/tally.cljc
-span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+span sha256:59b1853b9b783a8b295a8ad839d5cbdb6f865fa6b0d225cfe589cf43ed3a34c8 2876
 module meta meta.wasm sha256:51d8180bff9ea635c9679fe6ad3f40979031fb633b52d4308c8b0bc21db96239 907 kind=0
-module fn fn.wasm sha256:d009d3e3c0fcb2973588568213f8c9b44ebeb518ae8f67b2c5549fe0e3b906c2 130904 kind=1 arity=67
+module fn fn.wasm sha256:e43f0c6ee5a57ad6710cf35a7700df329cdaafc14dd73b1dde799a5bfbbdacba 147503 kind=1 arity=67
 leaf meta 0 "eve.tally/refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,7 @@ leaf fn 37 "vs.core/num-le"
 leaf fn 38 "vs.core/num-quot"
 leaf fn 39 "vs.core/num-min"
 leaf fn 40 "clo-c87fe40e7fef5183"
-leaf fn 41 "clo-4c7b511409cc230b"
+leaf fn 41 "clo-acff243eccbf89bb"
 leaf fn 42 "transient"
 leaf fn 43 "vs.core/num-ge"
 leaf fn 44 "persistent!"
@@ -79,28 +79,31 @@ leaf fn 52 "\x02:varray"
 leaf fn 53 "eve.tally/varray-refs"
 leaf fn 54 "\x02:frozen"
 leaf fn 55 "\x02:frozen-seg"
-leaf fn 56 "\x02:deftype"
+leaf fn 56 "\x02:atom"
 leaf fn 57 "mmap/u8"
 leaf fn 58 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 59 "vs.core/num-bor"
-leaf fn 60 "eve.deftype-proto.serialize/type-refs-registry"
-leaf fn 61 "deref"
-leaf fn 62 "vs.core/num-int"
-leaf fn 63 "get"
-leaf fn 64 "vs.core/rt-indexed?"
-leaf fn 65 "vs.core/char-count"
-leaf fn 66 "reduced?"
-leaf fn 67 "unreduced"
-leaf fn 68 "vs.core/rt-range-parts"
-leaf fn 69 "seq"
-leaf fn 70 "first"
-leaf fn 71 "next"
+leaf fn 59 "vs.core/num-int"
+leaf fn 60 "\x02:deftype"
+leaf fn 61 "\x02:opaque"
+leaf fn 62 "vs.core/num-bor"
+leaf fn 63 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 64 "deref"
+leaf fn 65 "get"
+leaf fn 66 "vs.core/rt-indexed?"
+leaf fn 67 "vs.core/char-count"
+leaf fn 68 "reduced?"
+leaf fn 69 "unreduced"
+leaf fn 70 "vs.core/rt-range-parts"
+leaf fn 71 "seq"
+leaf fn 72 "first"
+leaf fn 73 "next"
 inline eve.slab-io/read-i32
 inline eve.tally/cache+
 inline eve.tally/live-slots
 inline eve.tally/live?
+inline eve.tally/root-kind
 inline eve.tally/slot-refs
 inline eve.tally/tail-offset
 inline eve.tally/type-layout
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -3,7 +3,7 @@ name eve.thread.task/form-hash
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:52a6e29c1869e9a2c2d4a969b50f3afbac13d57c21a32ef56c8a5e6cd9f0567e 484
 module meta meta.wasm sha256:b299826a6017c60ace51db118f5ba0f6d8d5bbeeac970def8a1b4e6ff9ee0fed 1087 kind=0
-module fn fn.wasm sha256:8623de249e1ac0f6965049750ce212f3cfde8df0c5f8d1cb2a09a75f33bde6b0 686 kind=1 arity=65
+module fn fn.wasm sha256:a8d957b5de72e915f4b29567c18ed109e2860258d72a8a8324541399649f84f2 1274 kind=1 arity=65
 leaf meta 0 "eve.thread.task/form-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,20 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-bfb61efe1d6d6f71"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "eve.thread.task/canonical"
-leaf fn 3 "eve.encoding/utf16-units"
-leaf fn 4 "reduce"
+leaf fn 3 "seq"
+leaf fn 4 "transient"
+leaf fn 5 "first"
+leaf fn 6 "vs.core/num-int"
+leaf fn 7 "next"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "conj!"
+leaf fn 13 "vs.core/num-mod"
+leaf fn 14 "persistent!"
+leaf fn 15 "reduce"
+inline eve.encoding/utf16-units
 inline eve.int32/i32
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

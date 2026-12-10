@@ -3,7 +3,7 @@ name eve.atom/jlog-commit!
 source vendor/eve/src/eve/atom.cljc
 span sha256:affb6fff911bb45295c9cb5e4109792af4bff74dc1f27918a8aca4ea5c4aba1a 2119
 module meta meta.wasm sha256:11e8e668d64afe7b750856de04f2ac6660828dba294b42d5f1d90fd445fa9574 1395 kind=0
-module fn fn.wasm sha256:66a090b194b2f0a293c29d12031978750aaaea02daf83e284f1123b41f53d7a5 32792 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:e63f25eab157773a1ce466821b0ec5ef94a5dc71a50273c62ac72c99817bf95d 33870 kind=1 arity=71 rest=1
 leaf meta 0 "eve.atom/jlog-commit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,28 +94,29 @@ leaf fn 61 "\x02:list"
 leaf fn 62 "\x02:leaf"
 leaf fn 63 "\x02:varray"
 leaf fn 64 "\x02:frozen"
-leaf fn 65 "\x02:deftype"
-leaf fn 66 "\x02:opaque"
-leaf fn 67 "eve.tally/drop-one!"
-leaf fn 68 "eve.atom/*flush-timing*"
-leaf fn 69 "eve.atom/jlog-await!"
-leaf fn 70 "vs.core/rt-drop-own"
-leaf fn 71 "vs.core/rt-win-open"
-leaf fn 72 "vs.core/rt-win-q1"
-leaf fn 73 "vs.core/rt-win-q2"
-leaf fn 74 "conj"
-leaf fn 75 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 76 "eve.atom/*flush-log*"
-leaf fn 77 "\x02:at"
-leaf fn 78 "\x02:ms"
-leaf fn 79 "eve.atom/jlog-drop-pending!"
-leaf fn 80 "\x02:pending-drops"
-leaf fn 81 "vs.core/num-uint"
-leaf fn 82 "vs.core/num-long"
+leaf fn 65 "\x02:atom"
+leaf fn 66 "\x02:deftype"
+leaf fn 67 "\x02:opaque"
+leaf fn 68 "eve.tally/drop-one!"
+leaf fn 69 "eve.atom/*flush-timing*"
+leaf fn 70 "eve.atom/jlog-await!"
+leaf fn 71 "vs.core/rt-drop-own"
+leaf fn 72 "vs.core/rt-win-open"
+leaf fn 73 "vs.core/rt-win-q1"
+leaf fn 74 "vs.core/rt-win-q2"
+leaf fn 75 "conj"
+leaf fn 76 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 77 "eve.atom/*flush-log*"
+leaf fn 78 "\x02:at"
+leaf fn 79 "\x02:ms"
+leaf fn 80 "eve.atom/jlog-drop-pending!"
+leaf fn 81 "\x02:pending-drops"
+leaf fn 82 "vs.core/num-uint"
+leaf fn 83 "vs.core/num-long"
 inline eve.atom/now-ms
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.int32/i32
 inline eve.mem/-load-i32
 inline eve.tally/drop-root!
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

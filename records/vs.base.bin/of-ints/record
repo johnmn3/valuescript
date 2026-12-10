@@ -2,12 +2,28 @@ vs-record 1
 name vs.base.bin/of-ints
 source src/vs/base/bin.vs
 span sha256:3e949b90da4220a0a2b982dee5ffe383fe541a943b7297ad99d8de33d062233c 127
-order 1000000
-module fn fn.wasm sha256:57efc88218d2a1349e208c61ea1a2edda9597b9a4affb0646dd2b366c04ad5d9 572 kind=1 arity=65
+module meta meta.wasm sha256:9da5d3e2ca9e2b2e093c93ae9143a20d02b6b5bf2abbc2247c8fb4db54b310a3 822 kind=0
+module fn fn.wasm sha256:7d0ead40277039960adccf5e57b730c7ef90bb86089509a646ebb86851270e9b 572 kind=1 arity=65
+leaf meta 0 "vs.base.bin/of-ints"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01of-ints"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the binary of a sequence of integers, each taken mod 256"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-4b5aa3636c14c0e2"
+leaf fn 2 "clo-b0c047ce7431f245"
 leaf fn 3 "map"
 leaf fn 4 "apply"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -3,7 +3,7 @@ name java.lang.Object/string-hash
 source src/java/lang/Object.vs
 span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
 order 1000000
-module meta meta.wasm sha256:ccdb0c764c93be76f58e27632cb6da13945924e80115d3f48423984952243cdf 2047 kind=0
+module meta meta.wasm sha256:ab15d54c368dfcbf03e6c45c9806930586a527e0d24eb99d93bd40d5ed6b1f3b 2165 kind=0
 module fn fn.wasm sha256:2eaf3af614c7619591bc20e4a7647c23dd41144552f81961dd84bae3bbb226fd 1503 kind=1 arity=65
 leaf meta 0 "java.lang.Class"
 leaf meta 1 "\x02:super"
@@ -39,18 +39,21 @@ leaf meta 30 "isAnnotation"
 leaf meta 31 "isRecord"
 leaf meta 32 "getComponentType"
 leaf meta 33 "clo-972834c7f8bcecf0"
-leaf meta 34 "cast"
-leaf meta 35 "clo-669bda1da7c4a4d7"
-leaf meta 36 "desiredAssertionStatus"
-leaf meta 37 "toString"
-leaf meta 38 "clo-7bd96c7edade5b5f"
-leaf meta 39 "hashCode"
-leaf meta 40 "clo-ccc597d227ae3e8e"
-leaf meta 41 "equals"
-leaf meta 42 "clo-ace59c53e86c727e"
-leaf meta 43 "vs.core/rt-kvmap-own"
-leaf meta 44 "zipmap"
-leaf meta 45 "vs.interop/register-class!"
+leaf meta 34 "getField"
+leaf meta 35 "clo-b23f5605411ed132"
+leaf meta 36 "getDeclaredField"
+leaf meta 37 "cast"
+leaf meta 38 "clo-669bda1da7c4a4d7"
+leaf meta 39 "desiredAssertionStatus"
+leaf meta 40 "toString"
+leaf meta 41 "clo-7bd96c7edade5b5f"
+leaf meta 42 "hashCode"
+leaf meta 43 "clo-ccc597d227ae3e8e"
+leaf meta 44 "equals"
+leaf meta 45 "clo-ace59c53e86c727e"
+leaf meta 46 "vs.core/rt-kvmap-own"
+leaf meta 47 "zipmap"
+leaf meta 48 "vs.interop/register-class!"
 leaf fn 0 "clo-88f4e1a3dbfb5c72"
 leaf fn 1 "identity"
 leaf fn 2 "clo-22d03212a95e082a"
@@ -65,4 +68,4 @@ leaf fn 10 "quot"
 leaf fn 11 "vs.core/split"
 leaf fn 12 "vs.core/prog-h-fold-site"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

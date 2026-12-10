@@ -23,5 +23,6 @@ leaf meta 16 "clo-0526bfb9ababe201"
 leaf meta 17 "vs.core/rt-kvmap-own"
 leaf meta 18 "zipmap"
 leaf meta 19 "vs.interop/register-class!"
+inline vs.interop/class-for
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

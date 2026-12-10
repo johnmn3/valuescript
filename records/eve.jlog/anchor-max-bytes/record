@@ -3,7 +3,7 @@ name eve.jlog/anchor-max-bytes
 source vendor/eve/src/eve/jlog.cljc
 span sha256:5657b659f89334e6979b8d098d89afc9798c2c3eb20c4e2778f5b4e9d104af34 211
 module meta meta.wasm sha256:f9abf6db2554efb6a75a627316244d8181bd77735fb51db599e278c12ca56cce 895 kind=0
-module fn fn.wasm sha256:2680aa21a239e24332d1fa33e4ada00814180dff3dd081fa353c620eb390160a 579 kind=1 arity=65
+module fn fn.wasm sha256:b847acfb21f2f89c178f0a3b433b5b5b60583d9499ea6b34cc838f98f4a72d9c 583 kind=1 arity=65
 leaf meta 0 "eve.jlog/anchor-max-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 2 "eve.jlog/ANCHOR_RIDS_MAX"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.jlog/recovery-prefix
 source vendor/eve/src/eve/jlog.cljc
-span sha256:d7fbad44d594678893d230c42b879e0d4e25a64f714386d4bf6100d421884e3c 842
-module meta meta.wasm sha256:11a17024d3a3d0336b93d4297fde9257e84b499fd65c6d0041705a03dec58b13 962 kind=0
-module fn fn.wasm sha256:9cbf86de9127c3ef2749238578fd06c1c60bcc4e00204663146710a93fc50e8c 1694 kind=1 arity=65
+span sha256:b69d3de53fadaa7dfc039801ea620ad5d5a6be8b1ee6a8c94532f30a88e02c96 1036
+module meta meta.wasm sha256:793930c95c28fc025b391ae76b63a414cd13993b6d0524623dff82deaacd7b84 989 kind=0
+module fn fn.wasm sha256:4c7879b2b4c88a0c1494ec0e0bc225a1e61751fcd803aa08c47fa79ac0ad6be0 1734 kind=1 arity=65
 leaf meta 0 "eve.jlog/recovery-prefix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,14 +13,14 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01recovery-prefix"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "[anchor & records] \xe2\x80\x94 the newest valid ANCHOR in the ring and the records of the consecutive seqs after it (the\x0a   first missing or invalid seq ends it); nil when no ANCHOR survives."
+leaf meta 9 "[anchor & records] \xe2\x80\x94 the newest valid ANCHOR in the ring (read-anchor: a whole run) and the records of the\x0a   consecutive seqs after it (the first missing or invalid seq ends it); nil when no ANCHOR survives."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01log"
 leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-5b9039c819cfe99d"
+leaf fn 0 "clo-3de36d0c07632f0c"
 leaf fn 1 "\x02:n"
 leaf fn 2 "get"
 leaf fn 3 "range"
@@ -31,18 +31,20 @@ leaf fn 7 "\x02:seq"
 leaf fn 8 "identity"
 leaf fn 9 "clo-87cb70bbf2f8a237"
 leaf fn 10 "reduce"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/num-uint"
-leaf fn 13 "vs.core/num-long"
-leaf fn 14 "transient"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "\x02:mask"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "eve.jlog/decode-at"
-leaf fn 19 "conj!"
-leaf fn 20 "persistent!"
-leaf fn 21 "cons"
+leaf fn 11 "\x02:cnt"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "transient"
+leaf fn 16 "vs.core/num-bnot"
+leaf fn 17 "\x02:mask"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "eve.jlog/decode-at"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "conj!"
+leaf fn 22 "persistent!"
+leaf fn 23 "cons"
 inline eve.int32/i32
 inline eve.jlog/read-record
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

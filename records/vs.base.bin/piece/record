@@ -2,9 +2,24 @@ vs-record 1
 name vs.base.bin/piece
 source src/vs/base/bin.vs
 span sha256:37c84e9f23982460d08c676545ce484ac33a769452dee57599d36b2d826fbb13 59
-order 1000000
+module meta meta.wasm sha256:84ad87d0dc04f80c69ba6cde945422a60bcdeb6d2b786f36f3c5b451cb1ccbec 768 kind=0
 module fn fn.wasm sha256:5e5dcbaef39b65a136f232cc4b148abed11c62e49d037737b7c9572e7a09c888 553 kind=1 arity=65
+leaf meta 0 "vs.base.bin/piece"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01piece"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary?"
 leaf fn 1 "vs.core/rt-bin-str"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

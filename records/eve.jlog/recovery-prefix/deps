@@ -7,6 +7,7 @@ cons
 eve.int32/i32
 eve.jlog/K_ANCHOR
 eve.jlog/decode-at
+eve.jlog/read-anchor
 eve.jlog/read-record
 eve.jlog/serial-
 first
@@ -16,8 +17,12 @@ list
 range
 reduce
 seq
+vs.core/num-add
+vs.core/num-band
 vs.core/num-inc
 vs.core/num-pos?
+vs.core/num-shr
+vs.core/num-zero?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

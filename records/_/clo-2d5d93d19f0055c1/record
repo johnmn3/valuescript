@@ -2,7 +2,7 @@ vs-record 1
 name clo-2d5d93d19f0055c1
 source vendor/eve/src/eve/jlog.cljc
 span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
-module clo-2d5d93d19f0055c1 clo-2d5d93d19f0055c1.wasm sha256:6c35cac1be1b4dce8476950454d5ce9befc44cc0ce22229c99d280d1c6834ec5 5497 kind=1 cid=clo-2d5d93d19f0055c1 capc=0 argc=2 arity=66
+module clo-2d5d93d19f0055c1 clo-2d5d93d19f0055c1.wasm sha256:154cb83bba9de50b76da57063dceb61a6f699c57e4d1c1759bee1b617cd272e0 5501 kind=1 cid=clo-2d5d93d19f0055c1 capc=0 argc=2 arity=66
 leaf clo-2d5d93d19f0055c1 0 "\x02:body"
 leaf clo-2d5d93d19f0055c1 1 "get"
 leaf clo-2d5d93d19f0055c1 2 "eve.jlog/K_COMMIT"
@@ -22,4 +22,4 @@ leaf clo-2d5d93d19f0055c1 15 "vs.core/num-neg?"
 leaf clo-2d5d93d19f0055c1 16 "identity"
 leaf clo-2d5d93d19f0055c1 17 "assoc"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

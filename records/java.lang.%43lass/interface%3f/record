@@ -3,13 +3,18 @@ name java.lang.Class/interface?
 source src/java/lang/Class.vs
 span sha256:0f494df69aacca0771aafa874a7acc0f851f2d2ed6117c5686a45c7db5f40dad 154
 order 1000000
-module fn fn.wasm sha256:de99c7e186d2e48e23443ee70120f4960cf92bad6270147f9badc99a011ec255 673 kind=1 arity=65
+module fn fn.wasm sha256:5b631e4099af7cce9af36c763b2bb8b8800208d423ebc3664fee71d029c8ba6d 1257 kind=1 arity=65
 leaf fn 0 "java.lang.Class/interface-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "contains?"
-leaf fn 3 "vs.interop/class-info"
-leaf fn 4 "\x02:interface"
-leaf fn 5 "get"
-leaf fn 6 "true?"
+leaf fn 3 "vs.interop/-builtin"
+leaf fn 4 "deref"
+leaf fn 5 "vs.interop/-read-builtin"
+leaf fn 6 "reset!"
+leaf fn 7 "get"
+leaf fn 8 "vs.interop/registry"
+leaf fn 9 "merge"
+leaf fn 10 "\x02:interface"
+leaf fn 11 "true?"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -3,7 +3,7 @@ name eve.thread.fold/results
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
 module meta meta.wasm sha256:dde98d12c9b5e93291f43ca7be6e598841754b0b0faca8ceabfb006dffe98601 1157 kind=0
-module fn fn.wasm sha256:f5c5ced154b9f7a8fb3ece430025a51be2bfbcdc1f47acafca74a0261212d577 1326 kind=1 arity=67
+module fn fn.wasm sha256:71d46dd426b3051224f0d6d67c6d6ca6022a50d726fe31b9031eab0276e9b44e 1326 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/results"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,7 @@ leaf fn 13 "\x02:more"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "atom"
 leaf fn 16 "clo-7a780435062e3a1c"
-leaf fn 17 "clo-0505bae1c2f3c7b7"
+leaf fn 17 "clo-626db45c71ab1041"
 inline eve.thread.pool/lookahead
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

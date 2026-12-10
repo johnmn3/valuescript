@@ -5,7 +5,7 @@ span sha256:69798664dc5fe6928dae3d85e1d6fb894c8dc8de260329c040baa73c6ea73ae9 115
 module meta meta.wasm sha256:ade8f60983e03f28942a8f9d497d975840e11d0e30d64153b4b6e19780a607cc 1189 kind=0
 module value value.wasm sha256:c632ca1865d03dfac94b1fbe59377332026c473433eae413f8d58870367b2bb5 520 kind=2
 module meta.1 meta.1.wasm sha256:c34dabd1107b30768fa6fdbc781438bea3cde3c6ed81935f48e959eb838aa128 702 kind=0
-module fn fn.wasm sha256:52df580b4b390d763b81e8967482f1680a4e83c13abd87d5c0e3c905d53e2cc5 6219 kind=1 arity=65
+module fn fn.wasm sha256:857c86ca3b3de27815fa2444044f2083b206dcc6b5b94716754bb7a18df5a8c6 4290 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,33 +84,18 @@ leaf fn 41 "eve.jlog/fold-rids"
 leaf fn 42 "\x02:rids"
 leaf fn 43 "merge-with"
 leaf fn 44 "eve.jlog/K_ANCHOR"
-leaf fn 45 "seq"
-leaf fn 46 "eve.jlog/ANCHOR_RIDS_MAX"
+leaf fn 45 "eve.jlog/encode-anchor-body"
+leaf fn 46 "eve.atom/jlog-write!"
 leaf fn 47 "vs.core/num-sub"
-leaf fn 48 "key"
-leaf fn 49 "comp"
-leaf fn 50 "sort-by"
-leaf fn 51 "take"
-leaf fn 52 "alength"
-leaf fn 53 "vs.core/char-count"
-leaf fn 54 "vs.core/num-mul"
-leaf fn 55 "vs.core/num-add"
-leaf fn 56 "eve.jlog/body-writer"
-leaf fn 57 "eve.jlog/RID_TAG"
-leaf fn 58 "vs.core/rt-kvec?"
-leaf fn 59 "first"
-leaf fn 60 "next"
-leaf fn 61 "eve.atom/jlog-write!"
-leaf fn 62 "vs.core/num-pos?"
-leaf fn 63 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 64 "vs.core/rt-ptc-fn"
-leaf fn 65 "apply"
-leaf fn 66 "eve.atom/jlog-drop-pending!"
+leaf fn 48 "vs.core/num-pos?"
+leaf fn 49 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 50 "vs.core/rt-ptc-fn"
+leaf fn 51 "apply"
+leaf fn 52 "eve.atom/jlog-drop-pending!"
 inline eve.atom/jlog-force-domain!
 inline eve.int32/i32
 inline eve.jlog/advance-anchor!
 inline eve.jlog/anchor-seq
-inline eve.jlog/encode-anchor-body
 inline eve.jlog/read-record
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
