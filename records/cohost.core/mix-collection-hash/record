@@ -3,7 +3,7 @@ name cohost.core/mix-collection-hash
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:68d36e32411829bb49371bfb9ae0ee91e81e3e8a9905333576fe581e56c1d377 506
 module meta meta.wasm sha256:bdfd759ff5a43ac1ae18084492504be7efc37cd65800384448876a7eee7ab86c 1138 kind=0
-module fn fn.wasm sha256:ed105979219c5d2369c5098afebdc42097ab025e2e67603cfa488c82abc574ca 539 kind=1 arity=66
+module fn fn.wasm sha256:5ebad63ca5035b32b91b03f64e99570d86a7d28878646762331abe2d7c687ce7 489 kind=1 arity=66
 leaf meta 0 "cohost.core/mix-collection-hash"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,6 +24,5 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Murmur3-mixCollHash"
-leaf fn 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

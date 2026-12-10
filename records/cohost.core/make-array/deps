@@ -1,7 +1,7 @@
+aset-int
 clojure.core/merge
 cohost.core/<
 cohost.core/alength
-cohost.core/aset-int
 cohost.core/cons
 cohost.core/count
 cohost.core/int

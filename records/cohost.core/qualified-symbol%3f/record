@@ -3,7 +3,7 @@ name cohost.core/qualified-symbol?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7b21ae7e2d970b84475cce094a657b3b19d9d5e16e14e46ed5390873e54d0ae1 329
 module meta meta.wasm sha256:7e0f56dd2ac028ce378ed05c578da66c71b9bff4947ee98a44ce357e229be09c 803 kind=0
-module fn fn.wasm sha256:ad702fa167ca030752c98039afa1be929a1dc72e0ef35509d5b235f7aa17a0c1 821 kind=1 arity=65
+module fn fn.wasm sha256:a57b6b0d13a39c9b6fd041667bd849daa4518cd32bd8fba6569d132cc12aa4a2 817 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-symbol?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ inline cohost.core/boolean
 inline cohost.core/namespace
 inline cohost.core/symbol?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

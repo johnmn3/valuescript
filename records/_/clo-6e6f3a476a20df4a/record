@@ -2,7 +2,7 @@ vs-record 1
 name clo-6e6f3a476a20df4a
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
-module clo-6e6f3a476a20df4a clo-6e6f3a476a20df4a.wasm sha256:a36a3a541969258024b87f6e41ee0c3492f7906b668847221ae08c179a59ef56 1059 kind=1 cid=clo-6e6f3a476a20df4a capc=2 argc=2 arity=68
+module clo-6e6f3a476a20df4a clo-6e6f3a476a20df4a.wasm sha256:7f3a61adffaa79539ed61396d4f875b3adb767c1872b48adf38c66da35cbd12d 1055 kind=1 cid=clo-6e6f3a476a20df4a capc=2 argc=2 arity=68
 leaf clo-6e6f3a476a20df4a 0 "\x01clojure.lang.IDeref"
 leaf clo-6e6f3a476a20df4a 1 "cohost.shim/instance-of?"
 leaf clo-6e6f3a476a20df4a 2 "cohost.core/dot$deref"
@@ -12,4 +12,4 @@ leaf clo-6e6f3a476a20df4a 5 "cohost.core/dot$reset"
 leaf clo-6e6f3a476a20df4a 6 "cohost.shim/Numbers-dec"
 leaf clo-6e6f3a476a20df4a 7 "cohost.core/pos?"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

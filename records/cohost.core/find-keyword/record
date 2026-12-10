@@ -3,8 +3,8 @@ name cohost.core/find-keyword
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:08a107bf67b0dc3ac2a28e5a5e463abb59441524299b0fce3a1b629e39b783a3 565
 module meta meta.wasm sha256:20d609e496d1aad741b2a89cb06c0ac3767c1b22abadde1e20e843a0bd70146b 1072 kind=0
-module fn fn.wasm sha256:a57d1f1c715bb94dde646c090ac94c18b1ac53395fa3ce946304e0114a4ea3b9 917 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:8004fc7ff0ca12175a147f24dd5a81386b18cb458e305a12fb8d7b00b1c1fb41 532 kind=1 arity=66
+module fn fn.wasm sha256:c7a02f616d6ff397396cdac5017ff5b02dd75f9cfdc477aa6d74937a5df74402 863 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:cbd0be613c985230362c145702d48b9b761d66016efe7a6418ea581c89b34b02 482 kind=1 arity=66
 leaf meta 0 "cohost.core/find-keyword"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,12 +28,10 @@ leaf fn 0 "\x01clojure.lang.Keyword"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "\x01clojure.lang.Symbol"
 leaf fn 3 "cohost.shim/Keyword-find"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x01java.lang.String"
+leaf fn 4 "\x01java.lang.String"
 leaf fn.1 0 "cohost.shim/Keyword-find"
-leaf fn.1 1 "lookup-value"
 inline cohost.core/keyword?
 inline cohost.core/string?
 inline cohost.core/symbol?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -2,16 +2,16 @@ vs-record 1
 name cohost.core/dot$removeWatch
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dcb5f4c2586c9e205ce5c8a19da6604008eee6519111077a7b1749aa170b7b3d 78
-module value value.wasm sha256:4ef0e2f75509381499bba3f89eb5f9860115b18a2f1920bf331fb3c9986eb337 560 kind=2
+module value value.wasm sha256:8625d3720ea66264425eb19a68b664e05bc7548808a5b2aac18d3a01f685e61b 559 kind=2
 module meta meta.wasm sha256:03c2ea342f9a1605d488bea2abc37df1e7cc4525f77a9bb00e74f0a62c5894b6 492 kind=0
 leaf value 0 "cohost.core/dot$removeWatch"
 leaf value 1 "removeWatch"
 leaf value 2 "cohost.shim/-removeWatch"
-leaf value 3 "make-fn-value"
+leaf value 3 "lookup-value"
 leaf value 4 "cohost.shim/dot"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/dot$removeWatch"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

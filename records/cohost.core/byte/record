@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a404b173cdb3b76bbd185b2290a5d4b41416d3e68173b0b771efd4d0ae532893 333
-module meta meta.wasm sha256:dedbc4a33713b364a54b77375f18c345c93827666237eb6669ed8afd215d0193 856 kind=0
+module meta meta.wasm sha256:f7f68949ca280eeacf5d7af201503d622081d65050988adc4cc951a4034e13b3 856 kind=0
 module fn fn.wasm sha256:92d7062c1598b49c94f33f2c216d79d6fac53d92fa9cecb2326a4be884dc3fbf 445 kind=1 arity=65
 leaf meta 0 "cohost.core/byte"
 leaf meta 1 "vs.core/rt-var-of"
@@ -18,11 +18,11 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to byte"
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-5b355bfab2083170"
+leaf meta 14 "clo-ca3baec2a57cee9d"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-byte"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

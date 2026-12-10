@@ -1,48 +1,16 @@
 vs-record 1
 name vacohost.core/distinct?
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:78bae78406441549d7191ae122b6c096eeb659ec596cbe352cfc6d1ac4b45de8 3788 kind=1 arity=67
+module fn fn.wasm sha256:cd55cabc0864732a314bbab91cfeb87a0d1d9efc5ea7f1d0d5f64d75e41c2844 1196 kind=1 arity=67
 leaf fn 0 "cohost.core/not="
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "seq"
 leaf fn 3 "first"
 leaf fn 4 "next"
-leaf fn 5 "cohost.shim/h-sorted?"
-leaf fn 6 "lookup-value"
-leaf fn 7 "map?"
-leaf fn 8 "\x02:cohost.memory/transient"
-leaf fn 9 "\x02:cohost/kind"
-leaf fn 10 "get"
-leaf fn 11 "identical?"
-leaf fn 12 "\x02:memory/state"
-leaf fn 13 "deref"
-leaf fn 14 "\x02:sealed"
-leaf fn 15 "Transient used after persistent! call"
-leaf fn 16 "\x02:type"
-leaf fn 17 "\x02:cohost.memory/transient-sealed"
-leaf fn 18 "zipmap"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "\x02:memory/scope"
-leaf fn 22 "\x02:closed"
-leaf fn 23 "Transient used outside its scope"
-leaf fn 24 "\x02:cohost.memory/transient-scope-closed"
-leaf fn 25 "cohost.memory/hosting"
-leaf fn 26 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 27 "\x02:cohost.memory/no-hosting"
-leaf fn 28 "\x02:op"
-leaf fn 29 "\x02:ops"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "\x02:contains"
-leaf fn 32 "\x02:root"
-leaf fn 33 "boolean"
-leaf fn 34 "\x02:value?"
-leaf fn 35 "\x02:vector"
-leaf fn 36 "\x02:kind"
-leaf fn 37 "vs.core/num-integer?"
-leaf fn 38 "contains?"
-leaf fn 39 "cohost.core/conj"
+leaf fn 5 "cohost.shim/RT-contains"
+leaf fn 6 "cohost.core/conj"
+leaf fn 7 "lookup-value"
 layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

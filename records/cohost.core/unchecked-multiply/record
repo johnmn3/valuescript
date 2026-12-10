@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-multiply
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:846c3a01a9a4583490846ee7480a46e9e7a258968386835f284d7906496aaa99 415
-module meta meta.wasm sha256:2ea39916c350c2bce9ed758d2c5affd7cf99960f5cdc11d83ddee1df01e275c6 983 kind=0
-module fn fn.wasm sha256:3ab16a668fbdf5f8f54d29483057c63f6305e7cb1e651eca528b7e3254831e53 546 kind=1 arity=66
+module meta meta.wasm sha256:c6c91ba44ef22e9609e4d9784018538cf603bdb18b07f7be9e50da401bb1fa3a 983 kind=0
+module fn fn.wasm sha256:f74218059faf81f422d55f17c0e0a64c3767c3bb349e8c8a4b75c3bcf0f673c2 496 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-multiply"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,12 +19,11 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the product of x and y, both long.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-a9282d05f2f3030f"
+leaf meta 15 "clo-1efae69bf848a90c"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_multiply"
-leaf fn 1 "lookup-value"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

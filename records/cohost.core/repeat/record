@@ -3,8 +3,8 @@ name cohost.core/repeat
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:07a3723d82d5cb9cbe8e1f3e666613de7c17c5beabaec9547d3023cebf2463dd 240
 module meta meta.wasm sha256:967be5c2800610b4897f06ff8ccfee5df6ca53f0c1c8c3485178baa7a4282c4b 860 kind=0
-module fn fn.wasm sha256:076452365e855d690c7abeef7bf155d365b1d99c33d99f05143a540aa5259fe2 504 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e1c609bbe3c679e85474e0279e691973001476e6ff82a0fb9d445ace08512da3 533 kind=1 arity=66
+module fn fn.wasm sha256:c86c00526ab333d35577cb95edff0f1b95ba5da6880db54d3f191b556f3c128c 454 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fb3a17e5a84870aa4e79e1a2907a3381e3099d8253d91d51ae6afcbaf0a2ed84 483 kind=1 arity=66
 leaf meta 0 "cohost.core/repeat"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,6 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Repeat-create"
-leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Repeat-create"
-leaf fn.1 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

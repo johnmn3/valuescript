@@ -1,9 +1,9 @@
 vs-record 1
 name vacohost.core/check-valid-options
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:8e453465346891caf1f1e3b43e27ba9c1bec4e06f790a3172ddba55a694966c5 2113
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:bcc2c79f1554279a9dc4aeeaffbad6cd9f3350b938e9e6be076c544f0028e157 1330 kind=1 arity=66
+module fn fn.wasm sha256:ec7e9bbb61e269bf40670f2881e0fc0e3fb8183c70b4c955a29f3ff496283e5d 1322 kind=1 arity=66
 leaf fn 0 "cohost.core/seq"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/disj"
@@ -16,13 +16,13 @@ leaf fn 8 "cohost.core/hash-set"
 leaf fn 9 "\x01vacohost.core/hash-set"
 leaf fn 10 "cohost.shim/RT-keys"
 leaf fn 11 "cohost.core/apply"
-leaf fn 12 "cohost.shim/new-IllegalArgumentException"
-leaf fn 13 "cohost.core/str"
-leaf fn 14 "Only these options are valid: "
-leaf fn 15 "cohost.core/first"
-leaf fn 16 "cohost.core/map"
-leaf fn 17 "clo-38d2a8b21ceb0de8"
-leaf fn 18 "cohost.core/rest"
+leaf fn 12 "cohost.core/str"
+leaf fn 13 "Only these options are valid: "
+leaf fn 14 "cohost.core/first"
+leaf fn 15 "cohost.core/map"
+leaf fn 16 "clo-38d2a8b21ceb0de8"
+leaf fn 17 "cohost.core/rest"
+leaf fn 18 "cohost.shim/new-IllegalArgumentException"
 leaf fn 19 "throw-error"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

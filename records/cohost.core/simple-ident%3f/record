@@ -3,7 +3,7 @@ name cohost.core/simple-ident?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:be724093de8b35b0e4b601cce2f0ac44c645f485e979370ee0045c9c92730835 256
 module meta meta.wasm sha256:6abd8bf50e38a77789052a02fdc170f4d338c53c7bb62cef4e1edcd11453b97d 809 kind=0
-module fn fn.wasm sha256:d1d4cb2ad3c36faa9e7bfbbf94fb724927e962bae11b5958cb96b8b3ae0dea82 856 kind=1 arity=65
+module fn fn.wasm sha256:90f2dfce6972ad9dc68e6b86c84008aee64897c504068bc84f329ed002f67bfe 852 kind=1 arity=65
 leaf meta 0 "cohost.core/simple-ident?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ inline cohost.core/ident?
 inline cohost.core/namespace
 inline cohost.core/nil?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

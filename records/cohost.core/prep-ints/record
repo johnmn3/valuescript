@@ -3,7 +3,7 @@ name cohost.core/prep-ints
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:70caf0e9b70007247191f53b6c27141a04d6fcd1ce76c186a273a068b002b2d8 746
 module meta meta.wasm sha256:7c47398d79d3cebae97088bb64d180dc33e72d40d20e2d874c442ac6af095e50 1041 kind=0
-module fn fn.wasm sha256:f0fcb0cb82654eb9351a110cd32ed5ab71f078ec556654b1b5032460ead7b372 1709 kind=1 arity=66
+module fn fn.wasm sha256:d6efea3dc0eeabc5d51db69b6218476223bf56855597c10e039fccca1396f631 4687 kind=1 arity=66
 leaf meta 0 "cohost.core/prep-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,16 +35,33 @@ leaf fn 10 "\x01vacohost.core/min"
 leaf fn 11 "cohost.core/-"
 leaf fn 12 "cohost.core/max-switch-table-size"
 leaf fn 13 "cohost.core/<"
-leaf fn 14 "cohost.core/int"
-leaf fn 15 "cohost.core/case-map"
-leaf fn 16 "\x02:compact"
-leaf fn 17 "cohost.core/map"
-leaf fn 18 "cohost.core/maybe-min-hash"
-leaf fn 19 "nth"
-leaf fn 20 "identity"
-leaf fn 21 "cohost.core/zero?"
-leaf fn 22 "\x02:sparse"
-leaf fn 23 "clo-58e69ba51c75d119"
+leaf fn 14 "seq-rest"
+leaf fn 15 "\x01vacohost.core/sorted-map"
+leaf fn 16 "cohost.core/map"
+leaf fn 17 "cohost.core/int"
+leaf fn 18 "cohost.core/vector"
+leaf fn 19 "\x01vacohost.core/vector"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "cohost.core/dot$asTransient"
+leaf fn 22 "cohost.core/first"
+leaf fn 23 "cohost.core/assoc!"
+leaf fn 24 "cohost.core/next"
+leaf fn 25 "cohost.core/dot$persistent"
+leaf fn 26 "\x01clojure.lang.ITransientCollection"
+leaf fn 27 "cohost.shim/check-cast"
+leaf fn 28 "\x01clojure.lang.IEditableCollection"
+leaf fn 29 "cohost.shim/instance-of?"
+leaf fn 30 "cohost.core/conj!"
+leaf fn 31 "cohost.core/reduce1"
+leaf fn 32 "cohost.core/conj"
+leaf fn 33 "identity"
+leaf fn 34 "\x02:compact"
+leaf fn 35 "cohost.core/maybe-min-hash"
+leaf fn 36 "nth"
+leaf fn 37 "cohost.core/zero?"
+leaf fn 38 "\x02:sparse"
+leaf fn 39 "clo-58e69ba51c75d119"
+inline cohost.core/case-map
 inline cohost.core/fits-table?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

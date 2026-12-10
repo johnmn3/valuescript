@@ -3,7 +3,7 @@ name cohost.core/class
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c7e0e950d5a8e2a7079432edb755ce4e40c358865144f429afe239a892085916 151
 module meta meta.wasm sha256:353da64dd9a3422949ff0eb729ddc7056be1471eb7f9f22baa9080fabee5e871 798 kind=0
-module fn fn.wasm sha256:1d1c07d8716881c3a63793e74633b80c88cfadb3353606cb9010481438f1c288 657 kind=1 arity=65
+module fn fn.wasm sha256:1c2f2672ab01dfd69e6fbd381f6b8b916eb7a220cb7c3f8ad0ed564e28bff34a 652 kind=1 arity=65
 leaf meta 0 "cohost.core/class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/dot$getClass"
+leaf fn 1 "cohost.core/dot$getClass"
+leaf fn 2 "lookup-value"
 inline cohost.core/nil?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

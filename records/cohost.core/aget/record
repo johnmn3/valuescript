@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/aget
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
-module meta meta.wasm sha256:997eb23db853cf876be844d24b8c581a205e27f02801f33e2358181654f5aa8c 974 kind=0
-module fn fn.wasm sha256:b6552410ca62d48176cdb4eb2690322af793e5b3d94d08b6f47340d2f42afa69 1365 kind=1 arity=66
+module meta meta.wasm sha256:93704d8a469d8f8ddd216172c809a98aaff952a5b6381bcf5c3e953b1e6cca69 974 kind=0
+module fn fn.wasm sha256:00a46a11a2a6b0ee39cdd501e8b3b7a5d9de4930f8e3bca0f7881daea9faa7e0 804 kind=1 arity=66
 leaf meta 0 "cohost.core/aget"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "list"
 leaf meta 14 "\x02:doc"
 leaf meta 15 "Returns the value at the index/indices. Works on Java arrays of all\x0a  types."
 leaf meta 16 "\x02:inline"
-leaf meta 17 "clo-1c335cb24812c844"
+leaf meta 17 "clo-af6cbd6131f4540f"
 leaf meta 18 "\x02:added"
 leaf meta 19 "1.0"
 leaf meta 20 "merge"
@@ -30,19 +30,8 @@ leaf fn 0 "cohost.core/dot$getComponentType"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/Util-identical"
 leaf fn 3 "cohost.core/dot$getClass"
-leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "nth"
-leaf fn 9 "\x01java.lang.ArrayIndexOutOfBoundsException"
-leaf fn 10 "Index "
-leaf fn 11 " out of bounds for length "
-leaf fn 12 "str"
-leaf fn 13 "cohost.adapter/ex*"
-leaf fn 14 "throw-error"
+leaf fn 4 "cohost.shim/Array-get"
+leaf fn 5 "cohost.shim/Reflector-prepRet"
 inline cohost.core/class
-inline cohost.shim/Array-get
-inline cohost.shim/Reflector-prepRet
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

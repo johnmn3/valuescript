@@ -3,7 +3,7 @@ name cohost.core/qualified-ident?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c25d35253c1f5cd7e7fd3d78fe58db5e4f065614bb7f1677bdb892fbc6a9f0be 338
 module meta meta.wasm sha256:5a854bd6f2047ccd5248278e1c13710f08eb3f80cd7f3c809fb152b722424a59 812 kind=0
-module fn fn.wasm sha256:e2ac8f370c5c684296abd8e6f1ff9af337f636b34674d807d3b39ca3ced2367c 946 kind=1 arity=65
+module fn fn.wasm sha256:bcbdc78f4f36e7c5fe2f135760463320a75a1c82f00505c5ef347cfc8ce37817 942 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-ident?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ inline cohost.core/boolean
 inline cohost.core/ident?
 inline cohost.core/namespace
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

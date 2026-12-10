@@ -3,8 +3,8 @@ name cohost.core/float-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a508931443131d4b7c21c86e8e411425138c8fec3ddac51409136ac80c88bf82 429
 module meta meta.wasm sha256:93a086c57542c4ac8677d73ba438a0637acf3278539e19347cf732b3c4734b89 966 kind=0
-module fn fn.wasm sha256:12c90b33a3390b425aba8d1b60c3f479e463bf5843507c8ac8e3cd4fe8d4f19c 510 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:735ae1ca7b0f07553faf99bf5b192fd688a1eeb7c410e42e94fe9119c8a5352c 539 kind=1 arity=66
+module fn fn.wasm sha256:acdd8e4f029fc0c4f9055ffddddac066eb38c4cbac9c7025448618254007ea74 460 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7eab50d6bd14391ac6105135f1c8369988e45c4c5bb9225859c261386998393c 489 kind=1 arity=66
 leaf meta 0 "cohost.core/float-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,6 @@ leaf meta 19 "1.0"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-float_array"
-leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Numbers-float_array"
-leaf fn.1 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

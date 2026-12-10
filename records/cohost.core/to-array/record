@@ -3,7 +3,7 @@ name cohost.core/to-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:daaa514b608371381af570d29717f194928b4f2589640c8f169fc39661d12d47 268
 module meta meta.wasm sha256:27ab4aa6edbbd494b52f34eaaf3435ed8304817049a34cdf1954c80bb399c5c2 915 kind=0
-module fn fn.wasm sha256:abb8f3ff700761c5a3550e95baf70f2a37b29ce4263cd3717b090b3405f608fa 501 kind=1 arity=65
+module fn fn.wasm sha256:40fb96c44d0f697c561fb52e02035224f423fbae8f3ed80a8d54bb44bc530d53 451 kind=1 arity=65
 leaf meta 0 "cohost.core/to-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,5 @@ leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-toArray"
-leaf fn 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

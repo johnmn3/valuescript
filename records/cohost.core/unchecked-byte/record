@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f54c8fed2eef121b8365c38ede675d5cd7c6a8573a9533a0ff5f945184aae1a2 313
-module meta meta.wasm sha256:cc41524d4a8c108f50d52d630da652a40438110836c77185f03ba6162eedcaeb 915 kind=0
-module fn fn.wasm sha256:5eb7a50ccb4d71ad72d512f52c93afab24bf1fe642b9441d1468362036659921 2220 kind=1 arity=65
+module meta meta.wasm sha256:cbdb062bbdc76ae5d25a001fe69eaddb452499082087d4f82a2e373e513ab47b 915 kind=0
+module fn fn.wasm sha256:8fc87d76e42fca1c72add34e054936ae6cfbb361021fc5a5b76ef73c0f6b20ef 461 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-byte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,28 +18,11 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to byte. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-93a2a7a2ee5f1c06"
+leaf meta 14 "clo-af599d5523f4ba1b"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/h-char?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x01java.lang.ClassCastException"
-leaf fn 3 "class java.lang.Character cannot be cast to class java.lang.Number"
-leaf fn 4 "cohost.adapter/ex*"
-leaf fn 5 "throw-error"
-leaf fn 6 "cohost.shim/h-char-code"
-leaf fn 7 "vs.core/num-integer?"
-leaf fn 8 "cohost.shim/RT-doubleCast"
-leaf fn 9 "cohost.shim/h-nan?"
-leaf fn 10 "vs.core/num-ge"
-leaf fn 11 "vs.core/num-le"
-leaf fn 12 "cohost.shim/RT-longCast"
-leaf fn 13 "vs.core/num-bnot"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.core/num-add"
-inline cohost.shim/RT-uncheckedByteCast
+leaf fn 0 "cohost.shim/RT-uncheckedByteCast"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

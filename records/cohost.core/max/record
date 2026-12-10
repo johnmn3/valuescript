@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:cd180a26ed78b305ef94e700fd82ccc847e04609bf85fbdcb8f16cdf4149a3ed 251
 module meta meta.wasm sha256:287420f50c1b317598ff230e1ef4d6b445395ac23da03975f1d7c1ed427e9e90 875 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:efaf0a82533f377f2723f1060a469ccb43a30014b1cd927a1e14d44ee7805833 1236 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:764d74297077ef9421eaaab8cc72c5bd9e6aaade4b5eaa67a79270eecdf9ab86 481 kind=1 arity=66
 leaf meta 0 "cohost.core/max"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -27,9 +27,6 @@ leaf meta 18 "\x02:inline"
 leaf meta 19 "cohost.core/nary-inline"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn.1 0 "cohost.shim/h-nan?"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/num-gt"
-inline cohost.shim/Numbers-max
+leaf fn.1 0 "cohost.shim/Numbers-max"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

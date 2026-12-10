@@ -3,7 +3,7 @@ name cohost.core/to-array-2d
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8fa61177979289cafddba2a56cb7b4e06bd1956339f4e07734f66067c32f7bec 451
 module meta meta.wasm sha256:77a7609deae4c14478cadc78c3f26f63d4dfc8c6d81418cf819859a1f15d7f23 937 kind=0
-module fn fn.wasm sha256:b6379d65dd7fe3c2277823198826f0e4c424325f4618199cf297413b5efdad2e 1022 kind=1 arity=65
+module fn fn.wasm sha256:0a9f2c83234510b1faf6af0705d528ba218adb7009d914732730828c6fd5621b 1033 kind=1 arity=65
 leaf meta 0 "cohost.core/to-array-2d"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "[Ljava.lang.Object;"
-leaf fn 1 "symbol"
+leaf fn 1 "cohost.shim/Class-forName"
 leaf fn 2 "cohost.core/dot$size"
 leaf fn 3 "lookup-value"
 leaf fn 4 "cohost.core/make-array"
@@ -35,6 +35,5 @@ leaf fn 9 "cohost.shim/Numbers-inc"
 leaf fn 10 "cohost.core/next"
 inline cohost.core/inc
 inline cohost.core/to-array
-inline cohost.shim/Class-forName
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

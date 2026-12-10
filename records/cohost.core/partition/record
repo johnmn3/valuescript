@@ -4,8 +4,8 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:9703185917a8cdcb13cac87abc6571fd3ca7973abb2b1f164663b52f2ee28038 1113
 module meta meta.wasm sha256:59c39b0d5caba08e6f3965df57ad72b6f4b3c18f338e3602c3d67e9e445af214 1201 kind=0
 module fn fn.wasm sha256:f7a6a60c56ba87a207b37b51141eb2fec3afee353af64f41fdb9888cfb49d2b7 481 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:2ebb10d0220e55d9b69c33d4fad76b302b8b0eb702a206dbb7c77ac8baa49f92 671 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:de69d085f248ee9a07034b85121d90771782125ba5e3accf4b48e0b673f72cec 747 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:eeeff9303080d23fdbaacbe6e4d3f72c5b67b136b3e607a82b244a3053c9b115 649 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:75273d53cf81a3c37cae9e36b0ffe6032981204f4e1221870da7b1dbefa5e1ce 725 kind=1 arity=68
 leaf meta 0 "cohost.core/partition"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,9 @@ leaf meta 18 "\x02:static"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/partition"
-leaf fn.1 0 "cohost.shim/new-LazySeq"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "clo-14eac5b23988a847"
-leaf fn.2 0 "cohost.shim/new-LazySeq"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "clo-3fb737cb69c5f9c9"
+leaf fn.1 0 "clo-14eac5b23988a847"
+leaf fn.1 1 "cohost.shim/new-LazySeq"
+leaf fn.2 0 "clo-3fb737cb69c5f9c9"
+leaf fn.2 1 "cohost.shim/new-LazySeq"
 layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

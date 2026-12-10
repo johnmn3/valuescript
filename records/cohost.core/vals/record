@@ -3,7 +3,7 @@ name cohost.core/vals
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ed3931cb8de501ee5877e748f7eae46d432473c8989ab537aeb5b93da7bdbd7a 196
 module meta meta.wasm sha256:fe9c6dc044705b69395d3c7404fba1a75acc161af6d8a2473b92686066df468c 844 kind=0
-module fn fn.wasm sha256:5c0a9f9ffee7a676858a6dde96c5fb72f96d1cd3b47202d1106fcaa4a993d837 498 kind=1 arity=65
+module fn fn.wasm sha256:0569177e59bbb78f26a17d659d34a51fdee610c1c9b5704e5a9fdf3745a64c48 448 kind=1 arity=65
 leaf meta 0 "cohost.core/vals"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,5 @@ leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-vals"
-leaf fn 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

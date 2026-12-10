@@ -1,15 +1,15 @@
 vs-record 1
 name vacohost.core/assoc
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:9be473b9a83c8c5760900f5b2e26f21a578dabdc178e269f7d72be59e017391d 347
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:1355b6293f920bb6cb26f44225bdee31b855b1e1c9543a9b1f2aed1fb02e3dfe 1203 kind=1 arity=68
+module fn fn.wasm sha256:af2e97d862dcce4ddacaea58351b884e1d0ed023080fb0275bca284f1e5c7e38 1195 kind=1 arity=68
 leaf fn 0 "cohost.shim/RT-assoc"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/next"
+leaf fn 1 "cohost.core/next"
+leaf fn 2 "lookup-value"
 leaf fn 3 "cohost.core/first"
-leaf fn 4 "cohost.shim/new-IllegalArgumentException"
-leaf fn 5 "assoc expects even number of arguments after map/vector, found odd number"
+leaf fn 4 "assoc expects even number of arguments after map/vector, found odd number"
+leaf fn 5 "cohost.shim/new-IllegalArgumentException"
 leaf fn 6 "throw-error"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

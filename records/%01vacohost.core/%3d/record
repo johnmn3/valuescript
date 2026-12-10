@@ -1,22 +1,12 @@
 vs-record 1
 name vacohost.core/=
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:daaefc48aad70694e0243e2ec3e7cde73b0b1c28fe66f60eff2174f3da0e980a 209
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:73937e4dbff6f70c0c67d7d21099427e275948b7856a2f382b6db88faabbdc7d 2805 kind=1 arity=67
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.memory/root"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "get"
-leaf fn 4 "identical?"
-leaf fn 5 "cohost.memory/hosting"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "\x02:value?"
-leaf fn 9 "boolean"
-leaf fn 10 "cohost.memory/canonical-form-of"
-leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "cohost.core/next"
-leaf fn 13 "cohost.core/first"
+module fn fn.wasm sha256:f301e67f218775324aceb3c86fe41af55adcce71593fa11148a347dfe5d5ae5a 943 kind=1 arity=67
+leaf fn 0 "cohost.shim/Util-equiv"
+leaf fn 1 "cohost.core/next"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/first"
 layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

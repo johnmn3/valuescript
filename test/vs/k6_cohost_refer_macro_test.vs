@@ -2,10 +2,13 @@
   (:require [clojure.test :refer [deftest is]]
             [cohost.core :refer [sorted-map-by sorted-map atom count deref]]))
 
-;; A core var referred from cohost.core reads as the core's bare name (analyzer.vs cohost-core-unrefer), so a macro's
-;; helper calling it while the macro expands reaches the core's fn. MEASURED before (probe smb, THE SESSION): (atom 7),
-;; (sorted-map 1 :a) and (sorted-map-by >) each threw `E … cohost.core/<name>` from a macro's helper in a namespace
-;; referring cohost.core; usermanager's compojure routes reach instaparse's (sorted-map-by >) that way.
+;; cohost.core's fns called by a macro's helper while the macro expands, in a namespace referring them from cohost.core.
+;; sorted-map-by / sorted-set-by carry a one-argument arity (vendor/cohost-core core.vs) so each has a plain
+;; cohost.core/<name> record: THE SESSION's lazy install pulls in a pending definition a request names, and a
+;; single-arity [x & rest] def had only its private raw row, which it never matched (boot.vs ses_nmatch). MEASURED before
+;; (probe smb, THE SESSION with eve's bundle installed): (sorted-map-by >) from a macro's helper threw
+;; `E … cohost.core/sorted-map-by` while sorted-map, atom, apply and assoc answered; usermanager's compojure routes reach
+;; instaparse's (sorted-map-by >) that way.
 
 (defn helper-sorted [] (count (sorted-map-by > 1 :a 2 :b 3 :c)))
 (defmacro expand-sorted [] (helper-sorted))

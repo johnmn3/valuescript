@@ -1,10 +1,10 @@
 vs-record 1
 name vacohost.core/update-in
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:865cde6e30b29719c97adf2eb0eef2e8a26f0ec4bb226093b3137b452ca0439a 681 kind=1 arity=68
-leaf fn 0 "clo-e19dfe764068a64a"
+module fn fn.wasm sha256:d2e1f2c408f0df51d0dad9b3a6881e1d6454d2935fca9cc4195fe50d2ded66e8 681 kind=1 arity=68
+leaf fn 0 "clo-d5258d99b047a03e"
 leaf fn 1 "apply"
 layout value collection
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

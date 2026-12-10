@@ -3,7 +3,7 @@ name cohost.core/cycle
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fd220b0e6153ef4443aeeaaac4756adce2e4c31e1b5b061971db9cc185d5fcb8 212
 module meta meta.wasm sha256:4c885ccf69cbc1cf2f14532fa3c69580bc23687330a09fae72848ba4139be937 848 kind=0
-module fn fn.wasm sha256:64460f8af0bb6e06ffec7f8159b238224bd5150ff262c3c74f7a649f34a9c3bb 538 kind=1 arity=65
+module fn fn.wasm sha256:075a307d6134e60d489c985dccf66002eba8c6edb15df497a5323fbf71977f49 534 kind=1 arity=65
 leaf meta 0 "cohost.core/cycle"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,8 @@ leaf meta 14 "1.0"
 leaf meta 15 "\x02:static"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Cycle-create"
+leaf fn 0 "cohost.core/seq"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/seq"
+leaf fn 2 "cohost.shim/Cycle-create"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

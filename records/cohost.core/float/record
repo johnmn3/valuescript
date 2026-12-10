@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/float
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:68f600c6444328508691ebf1f96aed45e327bc0c95af2b4d6c69a70b54117157 339
-module meta meta.wasm sha256:d3b6195942bbe3013b0400e5b1c2250dbd899c0944967dff5d7824bb60c69b7d 859 kind=0
+module meta meta.wasm sha256:13a50ee2d3120787dddd8798274e45e877d1579b7836a87390c71d9c8e730d08 859 kind=0
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf meta 0 "cohost.core/float"
 leaf meta 1 "vs.core/rt-var-of"
@@ -18,11 +18,11 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to float"
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-eba9d71a80daff89"
+leaf meta 14 "clo-86cc4c207bb0ef8e"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "float"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

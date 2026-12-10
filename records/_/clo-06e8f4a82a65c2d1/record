@@ -1,0 +1,24 @@
+vs-record 1
+name clo-06e8f4a82a65c2d1
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
+module clo-06e8f4a82a65c2d1 clo-06e8f4a82a65c2d1.wasm sha256:cf9c7a8d93db85877dd7f6b24c110d5beeb8560e1b733a67f947551eea8a8b68 1493 kind=1 cid=clo-06e8f4a82a65c2d1 capc=0 argc=1 arity=65
+leaf clo-06e8f4a82a65c2d1 0 "\x01clojure.lang.IMeta"
+leaf clo-06e8f4a82a65c2d1 1 "cohost.shim/instance-of?"
+leaf clo-06e8f4a82a65c2d1 2 "cohost.core/dot$meta"
+leaf clo-06e8f4a82a65c2d1 3 "lookup-value"
+leaf clo-06e8f4a82a65c2d1 4 "\x02:tag"
+leaf clo-06e8f4a82a65c2d1 5 "get"
+leaf clo-06e8f4a82a65c2d1 6 "\x01clojure.lang.Symbol"
+leaf clo-06e8f4a82a65c2d1 7 "cohost.core/dot$indexOf"
+leaf clo-06e8f4a82a65c2d1 8 "cohost.core/dot$getName"
+leaf clo-06e8f4a82a65c2d1 9 "."
+leaf clo-06e8f4a82a65c2d1 10 "cohost.shim/Util-equiv"
+leaf clo-06e8f4a82a65c2d1 11 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
+leaf clo-06e8f4a82a65c2d1 12 "cohost.shim/Util-equals"
+leaf clo-06e8f4a82a65c2d1 13 "cohost.shim/Compiler_HostExpr-maybeClass"
+leaf clo-06e8f4a82a65c2d1 14 "cohost.shim/Symbol-intern"
+leaf clo-06e8f4a82a65c2d1 15 "cohost.core/assoc"
+leaf clo-06e8f4a82a65c2d1 16 "cohost.core/dot$withMeta"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

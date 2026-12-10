@@ -3,9 +3,9 @@ name cohost.core/concat
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:72c0f70eef3acf5003ef4ac5ba5fe4927e36149d305fc4d6c72cb5d6b4a5caa8 817
 module meta meta.wasm sha256:899b622d970d4681f9c841b498d21970323bbcd4c4dbd7c6f30a59f78210f2b7 919 kind=0
-module fn fn.wasm sha256:6435595970c3551c18521af4ec29ca757685beed06b92f4ddca9258d177c1b22 583 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:7b751c4f7517e2ac2e88b6b07d98f409818bb2c270e15d2b71ed225164c3abf9 591 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:98ce44735d6fc50813f331e41401db3a34dd993b6b691df2c1c798be119a5a81 620 kind=1 arity=66
+module fn fn.wasm sha256:276cffbf90442c4366ea6e3c0ea66a75ccfe22c7910a29860966090faddd4507 533 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:73a4d2d6ddfc176086ea667375733e1df65d4cd76a4bc8bc0f4e9fd1ce8160bb 541 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:28a9e2cbf6f64346ab1806c96d30bdd49e737213f8249d7b4bfa168758edc29c 598 kind=1 arity=66
 leaf meta 0 "cohost.core/concat"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -27,14 +27,11 @@ leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/new-LazySeq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "clo-b754c49fa0ba2bec"
-leaf fn.1 0 "cohost.shim/new-LazySeq"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "clo-c401ac970222b3df"
-leaf fn.2 0 "cohost.shim/new-LazySeq"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "clo-a965ca13119ef6f8"
+leaf fn 0 "clo-b754c49fa0ba2bec"
+leaf fn 1 "cohost.shim/new-LazySeq"
+leaf fn.1 0 "clo-c401ac970222b3df"
+leaf fn.1 1 "cohost.shim/new-LazySeq"
+leaf fn.2 0 "clo-a965ca13119ef6f8"
+leaf fn.2 1 "cohost.shim/new-LazySeq"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

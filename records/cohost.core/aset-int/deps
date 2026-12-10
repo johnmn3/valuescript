@@ -1,7 +1,7 @@
+aset-int
 clojure.core/merge
 cohost.core/aget
 cohost.core/apply
-cohost.core/aset-int
 cohost.core/int
 cohost.shim/Array-setInt
 list

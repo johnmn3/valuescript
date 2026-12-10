@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:9e113233f702fc06e62747d6dacbbf76207fa5d9356f35f81a9be491e791d61a 562
 module meta meta.wasm sha256:9453d4ccc191175f6bfe5feb323e834e8459a4cdd77d42a1bda142ad1d43f546 1097 kind=0
 module fn fn.wasm sha256:0c9f7de452068e55d4b22c01fef129945334df8aabc945d3e12d57e2c93dece8 495 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:3c314c2b371cfa2c01ecda165fff48154d1bf581816a1e70373a5fec72956942 974 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:282c9c177c69bb6edeb32b7cc892c95ed42fcd5496ac709ccc7c4f48f733362c 970 kind=1 arity=66
 leaf meta 0 "cohost.core/sort"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ inline cohost.core/meta
 inline cohost.core/to-array
 inline cohost.core/with-meta
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

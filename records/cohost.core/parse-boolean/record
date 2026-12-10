@@ -3,7 +3,7 @@ name cohost.core/parse-boolean
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3e54e0aaf186567376f698867c6944d0184c2f179d831d3d24bdd2ba35361ccf 349
 module meta meta.wasm sha256:fd98de0a1e344f1dfa1fcc963d754a4587c34aed10bf29fdd73d65c286cc6fb2 822 kind=0
-module fn fn.wasm sha256:45a44136221c05f5e51c5d5ccd48db704d4a188c3eb6161a11f0015ea6e8f64c 1329 kind=1 arity=65
+module fn fn.wasm sha256:ad0dc6705c8b8550a9bea5b74d8caf988b1279d774ed0df7c1bd6fd651f1c8ab 1317 kind=1 arity=65
 leaf meta 0 "cohost.core/parse-boolean"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,16 +26,16 @@ leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "true"
 leaf fn 3 "cohost.core/="
 leaf fn 4 "false"
-leaf fn 5 "cohost.shim/new-IllegalArgumentException"
+leaf fn 5 "cohost.core/str"
 leaf fn 6 "lookup-value"
-leaf fn 7 "cohost.core/str"
-leaf fn 8 "Expected string, got "
-leaf fn 9 "cohost.shim/Util-identical"
-leaf fn 10 "nil"
-leaf fn 11 "cohost.core/dot$getName"
-leaf fn 12 "cohost.core/dot$getClass"
+leaf fn 7 "Expected string, got "
+leaf fn 8 "cohost.shim/Util-identical"
+leaf fn 9 "nil"
+leaf fn 10 "cohost.core/dot$getName"
+leaf fn 11 "cohost.core/dot$getClass"
+leaf fn 12 "cohost.shim/new-IllegalArgumentException"
 leaf fn 13 "throw-error"
 inline cohost.core/parsing-err
 inline cohost.core/string?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

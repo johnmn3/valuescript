@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
 module meta meta.wasm sha256:bf80ce0f285077d2882f7563f249bf3ae49978b16175b0c5fb7c854070d54ab0 991 kind=0
 module fn fn.wasm sha256:370f8deeefb933c0b21d8f91b9da194e671720053ab561454d118c9bcb1f0062 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:eb9b0428b3e8ea4077551b7200408212f112bdd0000ba710544447c85dca6310 634 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:32b982ed5d154d66376f3264c664c8c132398dfc2d2bc214f9cbd9c456950833 612 kind=1 arity=66
 leaf meta 0 "cohost.core/partition-by"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,7 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-869b9cec1c693462"
-leaf fn.1 0 "cohost.shim/new-LazySeq"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "clo-466df6d297de24a5"
+leaf fn.1 0 "clo-656828bf07ea9068"
+leaf fn.1 1 "cohost.shim/new-LazySeq"
 layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

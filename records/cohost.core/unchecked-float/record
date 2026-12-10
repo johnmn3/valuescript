@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-float
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8cfbc37c6c8f30bbc9494e6f3301ea7b52e28de03d744d83ab25744cb5cfdd3d 310
-module meta meta.wasm sha256:157932249540bdef1573d6f6eadc20a788e9ea8d204e827e64179577785f77c6 904 kind=0
+module meta meta.wasm sha256:1b119ea677f99171969b9ac63f24281cd16326b1c7f3b6b2165bbce9a8e84995 904 kind=0
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-float"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -18,11 +18,11 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to float. Subject to rounding."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-81233a8f46ccfe40"
+leaf meta 14 "clo-de881b1d5deae643"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "float"
 layout value
-minter c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

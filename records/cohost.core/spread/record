@@ -3,7 +3,7 @@ name cohost.core/spread
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:796921a8723ffcf321041ec52caecee5d27b88ed6865871086e1f8ef0bd4803e 237
 module meta meta.wasm sha256:7264872d1e5623ada514f8f54cc1da3d22f62a5b4000633fe2e526c1ff520fef 753 kind=0
-module fn fn.wasm sha256:2d0e0fe903dc27b3c6277f39bf7c7bbd7ea9e9c0b5854cbe76bc8cbb7bc92633 1013 kind=1 arity=65
+module fn fn.wasm sha256:e9b9d9f66a0558f04db1ad28a897f7666cef4399b77436e7bed8decd1f29f8ad 1005 kind=1 arity=65
 leaf meta 0 "cohost.core/spread"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,8 @@ leaf meta 12 "\x02:static"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/next"
+leaf fn 1 "cohost.core/next"
+leaf fn 2 "lookup-value"
 leaf fn 3 "cohost.core/seq"
 leaf fn 4 "cohost.core/first"
 leaf fn 5 "\x02:else"
@@ -29,4 +29,4 @@ leaf fn 6 "cohost.core/cons"
 leaf fn 7 "cohost.core/spread"
 inline cohost.core/nil?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

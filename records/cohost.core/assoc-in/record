@@ -3,7 +3,7 @@ name cohost.core/assoc-in
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2727aaecba488c6487685b27e62ee58d0b393cd3d97b59735d5f4275fa6c9624 385
 module meta meta.wasm sha256:c00791cd27eb310a743a40ceacbecf0b66dd877bdf20fa4f41e8be24ce6c6b3b 1035 kind=0
-module fn fn.wasm sha256:f1004f7c5808118a616cefda25f86292f546ff2a70561b285f4e90a7c1b47898 2556 kind=1 arity=67
+module fn fn.wasm sha256:34ba677641b1af19f3570a6644b3868e4bb7e7178df73948531fe869d807a727 741 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc-in"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,32 +29,9 @@ leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "first"
 leaf fn 2 "next"
-leaf fn 3 "cohost.shim/h-sorted?"
-leaf fn 4 "lookup-value"
-leaf fn 5 "map?"
-leaf fn 6 "\x02:cohost.memory/transient"
-leaf fn 7 "\x02:cohost/kind"
-leaf fn 8 "get"
-leaf fn 9 "identical?"
-leaf fn 10 "cohost.memory/t-get"
-leaf fn 11 "cohost.memory/hosting"
-leaf fn 12 "deref"
-leaf fn 13 "\x02:value?"
-leaf fn 14 "boolean"
-leaf fn 15 "\x02:vector"
-leaf fn 16 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 17 "\x02:type"
-leaf fn 18 "\x02:cohost.memory/no-hosting"
-leaf fn 19 "\x02:op"
-leaf fn 20 "\x02:kind"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "ex-info"
-leaf fn 23 "throw-error"
-leaf fn 24 "vs.core/num-integer?"
-leaf fn 25 "\x02:ops"
-leaf fn 26 "\x02:get"
-leaf fn 27 "cohost.core/assoc-in"
-leaf fn 28 "cohost.core/assoc"
+leaf fn 3 "cohost.shim/RT-get"
+leaf fn 4 "cohost.core/assoc-in"
+leaf fn 5 "cohost.core/assoc"
 inline cohost.core/get
 layout value collection
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966

@@ -3,8 +3,8 @@ name cohost.core/read-string
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:06ee45c7c9538130bc4b6b31bd0ef57064cec86dcbac273508bc53266e740319 472
 module meta meta.wasm sha256:f3688031f8e6fdb5080a0b0b01c82e489fc99181f687a9650c89c5d2649b2f1e 1086 kind=0
-module fn fn.wasm sha256:ccd82e6daf9a516ff0774673d891e48e1024b6d0debd75ba3880175242a7c39a 504 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:08890753c8c526bdbaf7deb20517206519c5ecc1e99dcbeb8c27ccae5d2baafc 533 kind=1 arity=66
+module fn fn.wasm sha256:81c2a9fc168abcfe800a4beaacb8071d905cc0f63b2e658df0410e87969434bf 454 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fa59b91018a1cdef20508e7e20b8b56794bd2ace695e10d06efddb28b59c3249 483 kind=1 arity=66
 leaf meta 0 "cohost.core/read-string"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,6 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-readString"
-leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/RT-readString"
-leaf fn.1 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
