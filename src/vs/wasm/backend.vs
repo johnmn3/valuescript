@@ -4314,6 +4314,24 @@
                (call-fi cx unfi (cu/dsl-list1 ls))
                (dcall-form cx (cu/dsl-list1 ls) noff (jw/wu-fi-d1))) host-type)))))
 
+(defn d-emit-str2-long
+  "jw/w5-emit-str2-long (THE STR DOOR'S RAW LONG): (vs.core/rt-str2-door a n), n a local the rung holds as a long —
+   a as a slab offset, then the long into the i64 scratch s0 and its two words raw, the call vs.core/rt-str2-door-l
+   (u.d3); no box for n"
+  [cx node env]
+  (let [noff (jw/wasm-intern-str "vs.core/rt-str2-door-l")]
+    (if (< noff 0)
+      (gap! "w5-emit-str2-long: the rt-str2-door-l leaf")
+      (let [s0 (rung-s cx 0)]
+        (cu/pair (dcall-form cx (cu/dsl-list3 (d-host-operand cx (jw/call-arg node 0) env)
+                                              (cu/dsl-list3 'wasm/do
+                                                            (cu/dsl-list3 'wasm/set! s0
+                                                              (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
+                                                            (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                              (cu/dsl-list2 'wasm/i32-wrap-i64 (cu/dsl-list3 'wasm/shr-u s0 32)))
+                             noff (jw/wu-fi-d3))
+                 host-type)))))
+
 ;; skeleton of jw/w5-emit-uni-call — arms gap until ported (vs/toolchain/dsl-skeleton.py)
 (defn d-emit-uni-call
   [cx node env]
@@ -4326,6 +4344,9 @@
                       (cu/form-concat (cu/dsl-list1 (cu/pair-form (d-emit-as cx (jw/call-fn-node node) env host-type)))
                             (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))))) host-type)
             (gap! "w5-emit-uni-call#0: a fn-value call past 3 args or without u.W (the current frame gaps)"))
+        ;; THE STR DOOR'S RAW LONG (jw/w5-str2-long?): the door's number a rung long, its words raw to rt-str2-door-l
+        (jw/w5-str2-long? node env)
+          (d-emit-str2-long cx node env)
         ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
         (> (jw/w5-kvlit-k node) 0)
           (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]

@@ -96313,6 +96313,54 @@
            (wasm/i32-store b 0 :offset 572)
            (free_sized t n))))
      ;; ── THE LITERAL'S SIDE BLOCK IS THE THREAD'S ── end
+     ;; ── THE STR DOOR'S RAW LONG (P, 2026-12-10) ── appended, so no function index moves.
+     ;; (vs.core/rt-str2-door-l a lo hi): THE STR DOOR AT THE CALL ($pm_str2_door, above) whose number is a long the jit
+     ;; holds unboxed (jit_wasm.vs w5-str2-long?), its two words lo and hi passed raw, so no box is made for the call. A
+     ;; TEXT a ($textp) that is not empty answers $rk_scat_int's one leaf over the long's decimal digits, sign first (a
+     ;; Long's text); any other a answers a, and the site's miss calls prog--str--2 with the long boxed, as before. The
+     ;; digits run over the magnitude unsigned, so Long/MIN_VALUE's is 2^63. The leaf is the caller's scope's, as the
+     ;; door's is; its class word is $rk_scat_int's (THE ASCII CLASS FROM ITS PIECES). MEASURED before (pair
+     ;; 95dacd8c7b9c0544, str-concat, /dev/shm/p-prof/mm/Gsc.folded): of the loop's 1,623 samples, runtime.box-i32 of
+     ;; the counter held 340 — a fresh INT32 box an iteration once the counter passed 65,535, made inside the
+     ;; iteration's scope, which the box memo leaves alone — and the scope's close (r.sc, 620) freed it again
+     (wasm/defn pm_str2_door_l {:export "prog:vs.core/rt-str2-door-l"} [a lo hi]
+       (wasm/let [n 0 neg 0 d 0 stg 0 w 0 u :- :i64 0 t :- :i64 0]
+         (wasm/when (wasm/zero? (textp a)) (wasm/return a))
+         (wasm/set! n (kernel/string_length a))
+         (wasm/when (wasm/zero? n) (wasm/return a))
+         (wasm/set! u (wasm/bit-or (wasm/shl (wasm/i64-extend-i32-u hi) (wasm/i64-const "32"))
+                                   (wasm/i64-extend-i32-u lo)))
+         (wasm/when (wasm/< u (wasm/i64-const "0"))
+           (wasm/set! neg 1)
+           (wasm/set! u (wasm/- (wasm/i64-const "0") u)))
+         (wasm/set! d 1)
+         (wasm/set! t u)
+         (wasm/block e
+           (wasm/loop l
+             (wasm/br-if e (wasm/<u t (wasm/i64-const "10")))
+             (wasm/set! t (wasm/div-u t (wasm/i64-const "10")))
+             (wasm/set! d (wasm/+ d 1))
+             (wasm/br l)))
+         (wasm/set! stg (leaf_new (wasm/+ (wasm/+ n neg) d)))
+         (wasm/set! w (put_str (wasm/+ stg 24) 0 a n))
+         (wasm/when neg
+           (wasm/i32-store8 (wasm/+ (wasm/+ stg 24) w) 45)   ;; "-"
+           (wasm/set! w (wasm/+ w 1)))
+         (wasm/set! w (wasm/+ (wasm/+ (wasm/+ stg 24) w) (wasm/- d 1)))
+         (wasm/block e
+           (wasm/loop l
+             (wasm/i32-store8 w (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u u (wasm/i64-const "10")))))
+             (wasm/set! u (wasm/div-u u (wasm/i64-const "10")))
+             (wasm/br-if e (wasm/= u (wasm/i64-const "0")))
+             (wasm/set! w (wasm/- w 1))
+             (wasm/br l)))
+         (wasm/when (wasm/<=u (wasm/+ (wasm/+ n neg) d) 10216)
+           (wasm/when (six_leafp a)
+             (wasm/when (wasm/= (kernel/ks_atomic_load32 (wasm/+ a 20)) 1)
+               (kernel/ks_atomic_store32 (wasm/+ stg 20) 1)
+               (wasm/return stg))))
+         (leaf_seal (txt1_as stg a))))
+     ;; ── THE STR DOOR'S RAW LONG ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

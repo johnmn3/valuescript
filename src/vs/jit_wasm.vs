@@ -15166,6 +15166,33 @@
       (w6-emit-host-operand-c mb arg env false)           ;; raw offset / 0
       (vs.jit.wasm-builder/wasm-buffer-end mb))))
 
+;; THE STR DOOR'S RAW LONG (P, 2026-12-10): (vs.core/rt-str2-door a n) — THE STR DOOR AT THE CALL (analyzer.vs
+;; sd-str-form, whose operands are always locals) — where n is a local the rung holds as a long: a as a slab offset,
+;; then the long into the i64 scratch s0 and its two words raw, the call vs.core/rt-str2-door-l (program_runtime.vs
+;; $pm_str2_door_l, u.d3), its answer the door's own (the leaf, or a for "no door"). No box is made for n; the site's
+;; miss arm boxes n for prog--str--2 as before. s0 is free here as in w5-emit-box-rung: a's code and n's read finish
+;; before the set, and nothing runs between the set and the two reads. MEASURED before (pair 95dacd8c7b9c0544,
+;; str-concat, /dev/shm/p-prof/mm/Gsc.folded): the T1 rung copy boxed the counter for the door every iteration
+;; (runtime.box-i32 340 of the loop's 1,623 samples), a fresh block past 65,535 that the iteration's scope then freed.
+;; vs.wasm.backend's d-emit-str2-long is the DSL twin
+(defn w5-str2-long? [node env]
+  (and (= (ir-call-argc node) 2)
+       (= (uni-callee-name node) "vs.core/rt-str2-door")
+       (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)
+       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
+(defn w5-emit-str2-long [mb node env]
+  (let [noff (wasm-intern-str "vs.core/rt-str2-door-l")]
+    (if (< noff 0)
+      (emit-gap)
+      (let [s (w5-rung-s mb 0)]
+        (w6-emit-host-operand mb (call-arg node 0) env)                                   ;; a
+        (w5-emit-rung mb (call-arg node 1) env 0xF2)                                      ;; n, an i64
+        (vs.jit.wasm-builder/local-set mb s)
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7)                              ;; lo: i32.wrap_i64
+        (vs.jit.wasm-builder/local-get mb s) (w5-i64-const mb 32) (w5-op mb 0x88) (w5-op mb 0xa7)   ;; hi: shr_u, wrap
+        (w5-emit-dcall mb noff (wu-fi-d3))
+        (w6-mt-host)))))
+
 (defn w5-emit-uni-call [mb node env]
   (let [noff (-wcoff node)
         argc (ir-call-argc node)
@@ -15195,6 +15222,9 @@
           (vs.jit.wasm-builder/wasm-buffer-call mb (+ (wcall-fi mb) argc))         ;; u.W<argc>: base+argc
           (w6-mt-host))
         (emit-gap))                                  ;; >3 args / no u.W import → gap
+      ;; THE STR DOOR'S RAW LONG: the door's number a rung long, its two words raw to vs.core/rt-str2-door-l (above)
+      (w5-str2-long? node env)
+      (w5-emit-str2-long mb node env)
       ;; THE ARGUMENT LITERAL: a short map literal's 2k items as the arguments of vs.core/rt-kvmap-own/<2k> (u.d<2k>)
       (> (w5-kvlit-k node) 0)
       (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node)) (w5-kvlit-k node))
