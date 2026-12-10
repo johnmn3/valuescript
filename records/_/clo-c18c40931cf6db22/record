@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c18c40931cf6db22
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 module clo-c18c40931cf6db22 clo-c18c40931cf6db22.wasm sha256:d9bdd333f35c2223a6f45eb05cfbba6deb769da9f38dacf226afb1d7d06482f4 3993 kind=1 cid=clo-c18c40931cf6db22 capc=0 argc=4 arity=68
 leaf clo-c18c40931cf6db22 0 "seq"
 leaf clo-c18c40931cf6db22 1 "first"
@@ -34,4 +34,4 @@ leaf clo-c18c40931cf6db22 27 "clo-c18c40931cf6db22"
 leaf clo-c18c40931cf6db22 28 "cohost.core/assoc"
 leaf clo-c18c40931cf6db22 29 "cohost.core/apply"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

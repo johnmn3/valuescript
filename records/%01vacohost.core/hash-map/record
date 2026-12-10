@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/hash-map
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:8e453465346891caf1f1e3b43e27ba9c1bec4e06f790a3172ddba55a694966c5 2113
+span sha256:caeeea162501b226818caa4995bf34af193b20981954cadb5684498817b96cc5 263
 order 1000000
 module fn fn.wasm sha256:abf21a78c7104f4de205ba432713efb518a8278576970e554aa44e6d6fd45127 1182 kind=1 arity=65
 leaf fn 0 "\x02:on"
@@ -24,4 +24,4 @@ leaf fn 16 "\x02:map"
 leaf fn 17 "hash-map"
 leaf fn 18 "apply"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

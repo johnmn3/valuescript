@@ -1,7 +1,7 @@
 vs-record 1
 name clo-1614bead661d691a
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 module clo-1614bead661d691a clo-1614bead661d691a.wasm sha256:a36be48dfa655157c2955203de4302371bf821f0ce68e07eb283af4f144da156 1863 kind=1 cid=clo-1614bead661d691a capc=0 argc=3 arity=67
 leaf clo-1614bead661d691a 0 "\x02:>>"
 leaf clo-1614bead661d691a 1 "cohost.core/first"
@@ -27,4 +27,4 @@ leaf clo-1614bead661d691a 20 "vector"
 leaf clo-1614bead661d691a 21 "\x01p__f2134699482_1__auto__"
 leaf clo-1614bead661d691a 22 "apply"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

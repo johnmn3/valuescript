@@ -1,9 +1,0 @@
-vs-record 1
-name clo-7d617a8a7fc12bf7
-source vendor/cohost/src/cohost/sql.cljc
-span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
-module clo-7d617a8a7fc12bf7 clo-7d617a8a7fc12bf7.wasm sha256:c628f16cfbe4d6a13923ec2994b565b45987b0a1714e8c8f153b706f0ff403dd 570 kind=1 cid=clo-7d617a8a7fc12bf7 capc=1 argc=1 arity=66
-leaf clo-7d617a8a7fc12bf7 0 "clo-aad7762395a95b5f"
-leaf clo-7d617a8a7fc12bf7 1 "lazy-seq*"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

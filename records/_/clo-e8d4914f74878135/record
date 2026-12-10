@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e8d4914f74878135
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 module clo-e8d4914f74878135 clo-e8d4914f74878135.wasm sha256:486a093a24dd7013baea627c85e8465d51cf74e3071614bf79bb56884dcdcab4 3987 kind=1 cid=clo-e8d4914f74878135 capc=1 argc=2 arity=67
 leaf clo-e8d4914f74878135 0 "\x01do"
 leaf clo-e8d4914f74878135 1 "list"
@@ -51,4 +51,4 @@ leaf clo-e8d4914f74878135 44 "\x01cohost.core\x00int"
 leaf clo-e8d4914f74878135 45 "\x01cohost.core\x00count"
 leaf clo-e8d4914f74878135 46 "\x01cohost.core\x00first"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

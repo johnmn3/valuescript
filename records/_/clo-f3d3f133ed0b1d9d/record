@@ -6,4 +6,4 @@ module clo-f3d3f133ed0b1d9d clo-f3d3f133ed0b1d9d.wasm sha256:aa63a9434fd5801aa88
 leaf clo-f3d3f133ed0b1d9d 0 "clo-0b0f2e959c5a74f6"
 leaf clo-f3d3f133ed0b1d9d 1 "cohost.core/reduce1"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
