@@ -6,4 +6,4 @@ module clo-15423b4d9df7b6b7 clo-15423b4d9df7b6b7.wasm sha256:9d0c599fde2146ac4a9
 leaf clo-15423b4d9df7b6b7 0 "\x01eve.flat.freeze\x00deliver-flat"
 leaf clo-15423b4d9df7b6b7 1 "requiring-resolve"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
