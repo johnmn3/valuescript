@@ -32,9 +32,17 @@
       (is (= "3.13.18" (get-in p [:runtime :version])))
       (is (= "wasm32-wasip1" (get-in p [:runtime :platform])))
       (is (= "wasmtime" (:engine p)))
-      (is (= ["test/fixtures/build/mini/py/mini_paths.py"
-              "test/fixtures/build/mini/py/mini_util.py"]
+      ;; the proof is a receipt of its run (2026-11-29): its orders name the fixtures where they lived then,
+      ;; test-fixtures/…, before the 2026-12-04 cleanup moved them under test/. The receipt is not rewritten; the test
+      ;; reads what it records and checks that the two files it names are still the fixtures, at their home today.
+      ;; MEASURED before (pair 10ff4acd03427411, the landing's named tests, 2026-12-08 4:30 PM ET): 11 passed, 2 failed —
+      ;; these two asserts expected test/fixtures/… while the receipt says test-fixtures/… (8 occurrences; main
+      ;; 49a4d2467ce holds the same test and receipt)
+      (is (= ["test-fixtures/build/mini/py/mini_paths.py"
+              "test-fixtures/build/mini/py/mini_util.py"]
              (:order-a p)))
-      (is (= ["test/fixtures/build/mini/py/mini_util.py"
-              "test/fixtures/build/mini/py/mini_paths.py"]
-             (:order-b p))))))
+      (is (= ["test-fixtures/build/mini/py/mini_util.py"
+              "test-fixtures/build/mini/py/mini_paths.py"]
+             (:order-b p)))
+      (is (every? (fn [f] (string? (slurp (str "test/fixtures/build/mini/py/" f))))
+                  ["mini_paths.py" "mini_util.py"])))))
