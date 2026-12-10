@@ -1987,6 +1987,13 @@
               (env ctx "VS_EVE_STREAM_USE") (compile-windowed ctx src false)
               (> bytes wb) (compile-windowed ctx src false)
               (core-usable? ctx) (compile-windowed ctx src true)
+              ;; THE MESH LINK WITHOUT A CORE: the in-process compile below (the builder's own `compile link`) writes no
+              ;; record stream, so no mesh link can follow it, and run.vs mesh-run then dies (exit 70, "the build's mesh
+              ;; link wrote no threads module"). The windowed compile links over the builder when no core is usable
+              ;; (link-stream → link-builder) and runs the mesh link after it. MEASURED before (pair 95dacd8c7b9c0544
+              ;; copied without its core, 2026-12-09 7:15–7:20 PM ET, /root/work/n3/mesh): `vs run` of a two-line
+              ;; program exited 70 with the core absent; the same pair beside its core ran it (rc 0)
+              (= "1" (env ctx "VS_LINK_MESH")) (compile-windowed ctx src false)
               :else
               (let [r (run-module ctx (builder-argv ctx (fs/dirname src) "compile" nil (:dirs comp) (fs/basename src))
                                   (artifact ctx) (concat ["compile"] (:toks comp) [(fs/basename src)])
