@@ -126,23 +126,6 @@
     (if (= argc 2) "vs.core/rt-text-subs2" "vs.core/rt-text-subs3")
     full))
 
-;; A REFER OF cohost.core READS AS THE CORE'S BARE NAME: under the cohost default core the front writes `(:require
-;; [cohost.core :refer [cons first … atom sorted-map-by …]])` into every namespace it composes, so a refer of a core
-;; var resolves to "cohost.core/<nm>" — clojure.core's var (THE CORE NAMESPACES, f1-core-ns-name?). Its var node keeps
-;; the bare name, as the unreferred core name has it: THE LINK resolves a core fn by its bare name (program-runtime
-;; sv_ccname), and so does THE SESSION's by-name route for a loaded record (program-runtime fn_fi), which carries no row
-;; for "cohost.core/<nm>". nil for such a refer (the bare-name arm below takes it); `referred` itself otherwise.
-;; MEASURED before (probe smb, dev image d73a1de7f5f302a5-43c0fc2e0f6983ce, THE SESSION): in a namespace referring
-;; cohost.core, a macro whose helper called (atom 7), (sorted-map 1 :a) or (sorted-map-by >) threw `E … cohost.core/atom`
-;; / `cohost.core/sorted-map` / `cohost.core/sorted-map-by`; with no refer each answered. usermanager's compojure
-;; compiles a literal route at expansion (prepare-route -> clout route-compile -> instaparse's (sorted-map-by >)):
-;; `E 5 2898 … cohost.core/sorted-map-by`.
-(defn cohost-core-unrefer [nm referred]
-  (if (and (string? referred) (= referred (str "cohost.core/" nm)) (core-var? nm)
-           (not (vs.analyzer-scope/nsc-core-private? nm)))
-    nil
-    referred))
-
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)
@@ -262,7 +245,7 @@
         (let [localObj (scope-local scope nm)]
           (if localObj
             (make-local-node (vs.analyzer-scope/bind-slot localObj) nm)
-            (let [referred (cohost-core-unrefer nm (cljs-reserved-route ns (cljs-string-route ns (vs.analyzer-scope/nsc-resolve ns nm))))]
+            (let [referred (cljs-reserved-route ns (cljs-string-route ns (vs.analyzer-scope/nsc-resolve ns nm)))]
               (if referred
                 (let [r (subs-call-name ns (num-full-name ns (text-full-name ns referred)) argc)]   ;; a referred index-of in chars (UP1 A1; CLJS routes already in `referred`); a referred subs called, its kernel row
                   (make-var-node (__vs-internId r) r))

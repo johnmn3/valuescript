@@ -52,7 +52,6 @@ vs.analyzer/cljs-scope-in-fn?
 vs.analyzer/cljs-spelled
 vs.analyzer/cljs-string-route
 vs.analyzer/cljs-sym
-vs.analyzer/cohost-core-unrefer
 vs.analyzer/core-dyn-applies?
 vs.analyzer/core-dyn-kind
 vs.analyzer/core-dyn-read-form
