@@ -11216,7 +11216,7 @@
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
 (declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test
-         w5-ident-test? w5-emit-ident-test)
+         w5-ident-test? w5-emit-ident-test w5-same-test? w5-emit-same-test)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -11271,6 +11271,9 @@
     ;; P10: (identical? a b) / (= x :kw) of two pure operands — the same word answers inline (THE SAME-WORD TEST, below)
     (w5-ident-test? mb test env)
     (do (w5-emit-ident-test mb test env) :ok)
+    ;; THE DOOR'S SAME WORD: (vs.core/rt-same? r c) of two pure operands is the i32 compare of the two words (below)
+    (w5-same-test? mb test env)
+    (do (w5-emit-same-test mb test env) :ok)
     :else (w5-emit-test-generic mb test env)))
 ;; THE INT EDGE IN A TEST (P3, wave 8, 2026-11-30): (int? x) of a boxed local in test position reads the parameter edge's own
 ;; predicate inline ($i32p, w5-emit-guard-test-one): nil no · below 65536 a raw scalar, yes · an INT32 box inside the slab,
@@ -11431,6 +11434,23 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE DOOR'S SAME WORD (P, 2026-12-10): the analyzer's doors at the call (THE GET DOOR AT THE CALL, THE NTH DOOR AT THE
+;; CALL, the str, conj! and assoc! doors — analyzer.vs gd-get-form and its kin) test a row's answer against its receiver
+;; with (vs.core/rt-same? r c), whose row is program_runtime.vs $pm_same: (box_bool (= a b)) — the same word, nothing else
+;; (no NaN rule, no slab bound: "no door" must read for every c). In test position the two words are compared here: the
+;; operands are two locals or a keyword literal (w5-ident-operand?: boxed host words, re-read freely), each emitted once,
+;; in the call's order, so the flag is the row's own answer without its call, its cached boolean box and that box's
+;; truthiness decode. MEASURED before (pair 95dacd8c7b9c0544, build 1, rows.clj VS_RUNG=why compile disassembled with
+;; wabt's wasm2wat, /dev/shm/p-prof/lk5/rows.wat func 10364 kw-lookup): every iteration of the T1 rung copy called
+;; prog:vs.core/rt-same? and decoded its box through the generic test's nil / slab / two-header-word compare
+;; vs.wasm.backend's d-same-test is the DSL twin
+(defn w5-same-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
+       (w5-uni-env? env)
+       (= (uni-callee-name test) "vs.core/rt-same?")
+       (w5-ident-operand? (call-arg test 0) env) (w5-ident-operand? (call-arg test 1) env)))
+(defn w5-emit-same-test [mb test env]
+  (w5-emit-typed mb (call-arg test 0) env) (w5-emit-typed mb (call-arg test 1) env) (vs.jit.wasm-builder/i32-eq mb))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]
     (cond
@@ -11856,7 +11876,9 @@
 ;;     (w5-emit-ident-test). The scoreboard's kw-eq, `(= k :a)` lowered to identical? (analyzer kw-eq-form), opened and closed a
 ;;     scope every iteration around it: MEASURED (GEOMEAN-LEVERS §3, main after the views) scope open + close 33 % of the row.
 ;; aget-long and aset-long were the same: the iteration scope was 49–53 % of each (§3), the `rem` index already proven (T2).
-(defn w5-sc-ident-call? [node] (and (= (ir-call-argc node) 2) (= (w5-ident-name? node) :ident)))
+;; (vs.core/rt-same? a b) too (THE DOOR'S SAME WORD): $pm_same is box_bool of one compare, the cached box, nothing allocated
+(defn w5-sc-ident-call? [node]
+  (and (= (ir-call-argc node) 2) (or (= (w5-ident-name? node) :ident) (= (uni-callee-name node) "vs.core/rt-same?"))))
 (defn w5-sc-arr-read? [node env] (and (= (w5-rung-op node) 0) (w5-rung-type? (w5-arr-read-mt node env))))
 (declare w5-sc-stmt-pure?)
 (defn w5-sc-pure? [node env]

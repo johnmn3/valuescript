@@ -4416,7 +4416,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
-(declare d-int-edge-test d-eqk-box-test d-ident-test)
+(declare d-int-edge-test d-eqk-box-test d-ident-test d-same-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4440,6 +4440,8 @@
         (d-eqk-box-test cx test env)
       (jw/w5-ident-test? mb test env)
         (d-ident-test cx test env)
+      (jw/w5-same-test? mb test env)
+        (d-same-test cx test env)
       :else
         (d-emit-test-generic cx test env))))
 
@@ -4496,6 +4498,14 @@
                                                             (d-emit-test-generic cx test env))
                                               (d-emit-test-generic cx test env)))
                   (d-emit-test-generic cx test env))))
+
+(defn d-same-test
+  "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands — the two words compared, each
+   emitted once in the call's order; the row's own answer ($pm_same: box_bool of the same compare) without its call"
+  [cx test env]
+  (cu/dsl-list3 'wasm/=
+                (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))
+                (cu/pair-form (d-emit-typed cx (jw/call-arg test 1) env))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)
