@@ -459,7 +459,11 @@
         made (atom #{})
         _ (mkdirs! made (str cache "/cas/sha256"))
         cas (str cache "/cas")
-        pull (fn [h] (if (store-has? cas h) (store-fetch cas h) (let [bs (store-fetch store h)] (store-put! cas bs) bs)))
+        ;; a blob of this machine's CAS was sha256-verified when it was put there (store-put! names it by the hash of
+        ;; what it wrote), so a hit is read, not hashed again (MEASURED 2026-12-11, the lane box: re-hashing the 66
+        ;; jars, the base's 85 MB among them, was ~2.5 s of a no-change hydrate); a jar from the store is verified
+        pull (fn [h] (or (when (store-has? cas h) (read-bytes (blob-path cas h)))
+                         (let [bs (store-fetch store h)] (store-put! cas bs) bs)))
         base-bytes (pull (get-in m [:base :sha256]))
         delta-bytes (mapv (fn [r] (pull (:sha256 r))) (:chain m))
         t1 (now)
@@ -524,11 +528,19 @@
                         0 (drop (or (:through pr) 0) (:chain m)))]
           (println (str "RELEASE native " host ": " n " objects laid into " prebuilt)))))
     (replace-bytes! (str cache "/current") (str dir-name "\n" (:version m) "\n"))
-    (replace-bytes! (str cache "/installed.edn") (rel/render m))
+    ;; installed.edn is the manifest's data — RELEASE.edn without its leading `;;` lines, which is what rel/render
+    ;; writes there (vs.c's notice compares the two byte for byte); copied, not rendered again (render: ~2 s of 558 KB)
+    (replace-bytes! (str cache "/installed.edn")
+                    (let [t (read-bytes (manifest-path tree))]
+                      (loop [t t] (if (str/starts-with? t ";;")
+                                    (let [i (str/index-of t "\n")] (if i (recur (subs t (inc i))) ""))
+                                    t))))
     (println (str "RELEASE hydrate: " (or (:version installed) "none") " -> " (:version m) " · layout " dir-name
                   (if (pos? (:recomputed r 0))
                     (str " · caps re-verified " (:recomputed r) " records")
-                    (str " · caps verified before (" (:checked r) " records)"))
+                    (if (:checked r)
+                      (str " · caps verified before (" (:checked r) " records)")
+                      " · every delta verified before"))
                   " · fetch " (- t1 t0) " ms · verify " (- t2 t1) " ms · layout " (- (now) t2) " ms"))
     0))
 

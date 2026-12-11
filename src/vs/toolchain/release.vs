@@ -659,8 +659,8 @@
    John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: \"The idea of
    delta jars is that it only takes minutes.\" Each run still checks every jar's sha, the chain and the bundle.
    `image?` false: the post-chain image is not folded (:image nil) — hydrate, when this chain's layout is already on disk.
-   `fetched?` true: the caller read every jar through a sha256-verified fetch by the manifest's own shas (hydrate's
-   CAS), so they are not hashed again here.
+   `fetched?` true: the caller read every jar by the manifest's own shas from a sha256-verified source (hydrate: the
+   store, verified at the fetch, or this machine's CAS, verified when the blob was put there), so none is hashed here.
    Returns {:version :image <post-chain entries> :checked n :recomputed <records whose caps this run recomputed>}."
   [{:keys [manifest base-bytes delta-bytes bundle installed progress verified image? fetched?]}]
   (let [m (check-manifest manifest)
@@ -681,22 +681,32 @@
           ;; the base's entries are read only when something needs them: a delta to re-prove, or the image to lay out
           base-memo (atom nil)
           base-ents (fn [] (or @base-memo (reset! base-memo (entries base-bytes))))
-          ds (mapv (fn [bs row] (load-delta bs (when fetched? (:sha256 row)))) delta-bytes (:chain m))
+          nd (count (:chain m))
+          vkey (fn [i] (sha/hex (str (get-in m [:caps :bundle]) " " base " "
+                                     (str/join " " (map :sha256 (take (inc i) (:chain m)))))))
+          seen? (fn [i] (boolean (and verified ((:has? verified) (vkey i)))))
+          all-seen? (and (pos? nd) (every? seen? (range nd)))
+          ;; THE NO-CHANGE HYDRATE: jars fetched by these very shas, a chain of exactly these shas verified before, no
+          ;; image wanted — the jars are not parsed again (MEASURED 2026-12-11, the lane box, 0.9.5.65: 3.7 s of 10 s)
+          quick? (and fetched? all-seen? (false? image?))
+          ds (if quick? [] (mapv (fn [bs row] (load-delta bs (when fetched? (:sha256 row)))) delta-bytes (:chain m)))
           t-chain (System/currentTimeMillis)]
-      (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
-        (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))
-      (check-chain base ds)
+      (when-not quick?
+        (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
+          (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))
+        (check-chain base ds))
       (let [t-caps (System/currentTimeMillis)
             direct (atom {})
-            nd (count ds)
-            vkey (fn [i] (sha/hex (str (get-in m [:caps :bundle]) " " base " "
-                                       (str/join " " (map :sha256 (take (inc i) (:chain m)))))))
-            seen? (fn [i] (boolean (and verified ((:has? verified) (vkey i)))))
             recomputed (atom 0)
             checked
-            (if (and (pos? nd) (every? seen? (range nd)))
+            (cond
+              quick?
+              (do (say (str "RELEASE verify: deltas 1-" nd " verified before under this caps bundle (jars read by their shas, bundle re-checked)"))
+                  nil)
+              all-seen?
               (do (say (str "RELEASE verify: deltas 1-" nd " verified before under this caps bundle (shas, chain, bundle re-checked)"))
                   (reduce + 0 (map (fn [d] (or (get-in d [:im :cap-verdict :checked]) 0)) ds)))
+              :else
             ;; the base's record index, built only on this path: MEASURED 2026-12-11 (the lane box, 0.9.5.65, every delta
             ;; verified before) a hydrate that built it, and the image, with nothing to re-prove spent 44.6 s in verify
             (let [bd0 (entries-by-dir (base-ents))
