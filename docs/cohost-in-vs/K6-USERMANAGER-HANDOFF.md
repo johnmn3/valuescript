@@ -140,6 +140,23 @@ mints clean.
   - Open (not done): the other 120 or so toolchain files that main marks and this branch leaves unmarked
     (/workspace/k6-um-notes/tool-unmarked.txt, with the size of each K6 rewrite). Each needs the same check when it is
     reached.
+- Probe 8b (MEASURED, 4:47–5:02 PM ET, 7ff75cb5d96): the kernel leg passed (vars 39/39), but RECORDS-CHECK read
+  stale 14062. The harvest wrote every corpus record without its `span` line and `deps` file, because THE SESSION
+  emitted no K or Y rows. The cause is on main too: the same harvest of main's core.vs (worktree at 0b3ad8fd4e0, pair
+  53e611a8) also gave 0 K rows. analyzer.vs ses-defn-store (collation landing 47e83b9a1d7) unrolls every bare
+  top-level defn into the defn and its Var store, and boot.vs ses_unit dropped the cache for the rest of the request
+  on any unroll. Every pair since the collation landing (e06e56b2, 53e611a8) therefore harvests spanless records, so
+  no corpus file has been harvestable on main since then. ses-defn-store's own records were minted by the pair
+  before it (8bb8317a), which is why main's records still carry spans. The fix at the producer is 0c3d96317d1: the
+  defn arm keeps the reader form's span, and the store form gets none. It is a kernel change, and the harvest runs
+  on the installed pair, so it bootstraps in two steps. Step 1: with core.vs and analyzer.vs held at main's text
+  (only kernel boot 2 and vars 1 are stale), `vs build --link … --kernel` installs a pair with the fixed session.
+  Step 2: K6's corpus edits are harvested on that pair.
+- Disk (MEASURED 5:15 PM ET): /workspace was 100% full (125 G). This clone is partial (promisor packs). A `git log
+  -S` pickaxe, plus `git checkout -- records` after the harvest, lazily fetched about 8 GB twice (pack-4ed7e424 at
+  17:14, a 7.9 GB tmp_pack). I removed the tmp_pack garbage and pack-97365c39, an 8 GB pack whose 1,203,363 objects
+  are all in pack-4ed7e424 (checked by idx diff). That left 15 G free. Never run pickaxe or full-history blob reads
+  in this clone. Use GIT_NO_LAZY_FETCH=1 when the blobs are already local.
 - Open, by the parent's ruling (not done): the ModC pragma guard (`&& defined(__OPTIMIZE__)`). It re-keys every
   cached module and the packs, and the build no longer needs it.
 

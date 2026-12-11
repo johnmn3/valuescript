@@ -1671,7 +1671,10 @@
             (file/write-file (str k "/kernel.wasm") (file/read-file (if wabt (str w "/kernel.wasm") kw))))
           (if (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
             (do
-              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
+              ;; the runtime leg's driver (scripts/kernel-module-build: `vs compile driver.vs`) is a tool, so TOOL-CORE.
+              ;; MEASURED before (s1, 2026-12-11 5:42-5:58 PM ET, the default core): driver.wasm 27.4 MB, its native build
+              ;; held one cc1 at 8.4 GB RSS (box MemAvailable about 600 MB) and the leg failed "FAILED compiling the driver"
+              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env (merge tool-core {"KERNEL_KEYSTREAM" "1"})} (str w "/runtime-leg.log")))
                 (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
               (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
                 (file/write-file (str w "/runtime.exports") (or (:out x) ""))
