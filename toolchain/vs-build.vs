@@ -265,7 +265,9 @@
    every .vs source of src/vs/toolchain — the build's own rules (the record writer, the check, the bundle, the session)"
   [tree entry minter]
   (let [td (str tree "/src/vs/toolchain")]
-    (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\n"
+    ;; "core=vs": a build tool compiles on the language's core (TOOL-CORE below), so a tool another core compiled is
+    ;; never kept under its key
+    (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\ncore=vs\n"
                   (apply str (map (fn [f] (str f " " (sha-file (str td "/" f)) "\n"))
                                   (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
                                           (mp/list-dir td))))))))
@@ -913,6 +915,14 @@
   []
   (try (= 0 (:exit (host/proc-run ["wat2wasm" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
 
+(def ^:private tool-core
+  "TOOL-CORE: the environment a build tool compiles under. A tool is the language's program (src/vs/main/build.vs
+   vs-tool-src): it compiles on VS_CORE=vs whatever core the caller's programs run on. MEASURED before (2026-12-11
+   12:28-12:53 PM ET, this box, the K6 tree with VS_CORE unset): session-start compiled on the default core was a
+   30.2 MB module whose native build exited 73 (gcc's cc1 OOM-killed on the giant invoke/d1), so the build failed at
+   'session-start did not compile'"
+  {"VS_CORE" "vs"})
+
 (defn- keyed-tool!
   "the tool compiled from entry into out (env: the compile's environment, or nil) unless out is already there under key
    (its out.key) -> the compile's exit code, 0 when kept; the key is written only after a compile that succeeded"
@@ -920,7 +930,7 @@
   (if (and (> (mp/file-size out) 0) (> (mp/file-size (str out ".key")) 0)
            (= key (try (file/read-file (str out ".key")) (catch Exception _ nil))))
     0
-    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] (if env {:cwd tree :env env} {:cwd tree}) log)]
+    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] {:cwd tree :env (merge tool-core env)} log)]
       (when (= rc 0) (file/write-file (str out ".key") key))
       rc)))
 
@@ -1594,7 +1604,7 @@
           ss-key (when (and hv own-ss?) (tool-key tree "toolchain/session-start.vs" minter))
           ss-held (when (and ss-key (exists? (str ss ".key"))) (try (file/read-file (str ss ".key")) (catch Exception e nil)))
           _ (when (and hv (or (not (> (mp/file-size ss) 0)) (and own-ss? (not= ss-key ss-held))))
-              (when (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree} (str w "/ss.log")))
+              (when (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree :env tool-core} (str w "/ss.log")))
                 (fail (str "vs-build: session-start did not compile (" w "/ss.log)")))
               (when own-ss? (file/write-file (str ss ".key") ss-key)))
           hid (when hv (host/proc-spawn hv {:cwd root :in :null :out :file :out-file (str w "/harvest.log") :err :file :err-file (str w "/harvest.err")}))

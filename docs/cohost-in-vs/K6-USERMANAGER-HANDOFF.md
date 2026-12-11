@@ -96,6 +96,13 @@ mints clean.
   `&& defined(__OPTIMIZE__)`. A -O0 giant would then stay at -O0 under gcc too, and an explicit -O1 or -O2 still gets
   the trimmed passes. Open, too: why d1 grew 5x. Linking the cohost family into the build tool, now that its marker is
   reverted, is the likely cause (not verified).
+- Probe 4's result (MEASURED, 11:51 AM–12:15 PM ET): with VS_AOT_STALL_S=0, cc1 was OOM-killed again, twice: once in
+  the batch and once on vs-aot's retry alone. The fix at the producer is 76d2b0d960b. `vs build` compiled
+  toolchain/vs-build.vs on whatever core the caller had (run.vs build-run → edit-compile), whereas every other tool
+  compiles on VS_CORE=vs (build.vs vs-tool-src, "A TOOL IS THE LANGUAGE'S PROGRAM"). The build tool now compiles on the
+  language's core, and "core=vs" joins its key. Probe 5 (MEASURED): the front was rebuilt by trap 1 in 3 m 51 s
+  (12:19–12:23 PM ET); the build tool then compiled in about 5 m 17 s (12:23:41–12:28:58 PM ET), and the stale set was
+  14 records in 3 files.
 
 ## Open (in order)
 
