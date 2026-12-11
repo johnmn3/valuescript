@@ -1,26 +1,32 @@
 == fn
 vs-pos 1 relative
-b0+31 2 2 17 2 52
-b0+37 2 2 12 2 102 and
-b0+123 2 2 62 2 98
-b0+129 2 2 53 2 101 vs.macros/-val-eq
-b0+433 2 2 12 2 102 and
-b0+437 2 2 7 2 103
-b0+598 2 2 3 7 61
-b0+613 2 4 13 4 25 vs.macros/-sym
-b0+623 2 4 5 7 60 vs.macros/-list3
-b0+625 2 5 15 5 26 vs.macros/-sym
-b0+635 2 5 7 7 59 vs.macros/-list3
-b0+637 2 6 17 6 31 vs.macros/-sym
-b0+647 2 6 9 6 51 vs.macros/-list2
-b0+649 2 6 32 6 50
-b0+659 2 6 9 6 51 vs.macros/-list2
-b0+1074 2 5 7 7 59 vs.macros/-list3
-b0+1076 2 7 39 7 50 vs.macros/-sym
-b0+1086 2 7 32 7 51 vs.macros/-acc1
-b0+1098 2 7 21 7 57 vs.macros/-acc-into
-b0+1297 2 7 9 7 58 vs.macros/-make-list
-b0+1694 2 5 7 7 59 vs.macros/-list3
-b0+2115 2 4 5 7 60 vs.macros/-list3
-b0+2536 2 2 3 7 61
-b0+2537 0 0 0 0 0
+b0+39 2 2 17 2 52
+b0+45 2 2 12 2 102 and
+b0+131 2 2 62 2 98
+b0+137 2 2 53 2 101 vs.macros/-val-eq
+b0+441 2 2 12 2 102 and
+b0+445 2 2 7 2 103
+b0+606 2 2 3 8 97
+b0+621 2 4 15 4 40 vs.macros/tmp-sym
+b0+643 2 4 5 8 96
+b0+645 2 5 15 5 27 vs.macros/-sym
+b0+655 2 5 7 8 95 vs.macros/-list3
+b0+657 2 5 39 5 57
+b0+667 2 5 28 5 58 vs.macros/-vec2
+b0+1082 2 5 7 8 95 vs.macros/-list3
+b0+1084 2 6 17 6 28 vs.macros/-sym
+b0+1094 2 6 9 8 94 vs.macros/-list3
+b0+1096 2 7 19 7 33 vs.macros/-sym
+b0+1106 2 7 11 7 38 vs.macros/-list2
+b0+1521 2 6 9 8 94 vs.macros/-list3
+b0+1523 2 8 42 8 54 vs.macros/-sym
+b0+1533 2 8 35 8 86 vs.macros/-vec2
+b0+1535 2 8 62 8 80
+b0+1545 2 8 55 8 85 vs.macros/-vec2
+b0+1960 2 8 35 8 86 vs.macros/-vec2
+b0+2375 2 8 23 8 92
+b0+2381 2 8 11 8 93 vs.macros/-make-list
+b0+2778 2 6 9 8 94 vs.macros/-list3
+b0+3199 2 5 7 8 95 vs.macros/-list3
+b0+3620 2 2 3 8 97
+b0+3621 0 0 0 0 0

@@ -738,14 +738,19 @@
       body)))
 (defn expand-when-first [bindings & body] (when-first-core bindings body))
 
-;; (when-some [x expr] & body) → (let [x expr] (if (some? x) (do & body)))
+;; (when-some [x expr] & body) → (let [when_some__0 expr] (if (some? when_some__0) (let [x when_some__0] & body))) — the
+;; VALUE is tested, then bound, so x may be a destructuring form, as Clojure's (MEASURED before, THE SESSION, dev image
+;; fec2336d…: (defmacro m [& c] (when-some [[a & r] c] …)) tested the vector [a & r] itself and refused
+;; "Unable to resolve symbol: &" — the same defect when-let-core's comment names, left in when-some; eve.db.ds.util's cond+).
+;; when-let-core's shape.
 (defn when-some-core [bindings body]
   (if (not (and (vs.form-runtime/isVector bindings) (-val-eq (vs.form-runtime/formCount bindings) 2)))
     (-throw-err "when-some requires a vector of 2 forms")
-    (-list3 (-sym "let") bindings
-      (-list3 (-sym "if")
-        (-list2 (-sym "some?") (-fnth bindings 0))
-        (-make-list (-acc-into (-acc1 (-sym "do")) body))))))
+    (let [tmp (tmp-sym "when_some__" 0)]
+      (-list3 (-sym "let") (-vec2 tmp (-fnth bindings 1))
+        (-list3 (-sym "if")
+          (-list2 (-sym "some?") tmp)
+          (-make-list (-form-into (-vec2 (-sym "let") (-vec2 (-fnth bindings 0) tmp)) body)))))))
 (defn expand-when-some [bindings & body] (when-some-core bindings body))
 
 ;; (if-not test then else?) — 2-vs-3-arity split mirrors the JS
