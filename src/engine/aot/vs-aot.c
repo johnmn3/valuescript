@@ -928,6 +928,19 @@ static const char *aot_opt(void) {
   const char *o = getenv("VS_AOT_OPT");
   return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
 }
+/* THE ONCE GIANT (John 2026-12-11: a single compile that can't fit under 5 minutes is the bug): a C file the emitter
+ * opens with ModC's ONCE_MARK holds the module's entry alone (its start / _start: the program's top level, run once per
+ * process) and compiles at -O0 — the front's F___start, 109,356 lines on clang.wasm at load ~5: -O2 72 s, -O0 9 s
+ * (2026-12-11, ModC.java ONCE_MARK). The mark is in the text, so the object key (text + recipe) keeps the levels apart. */
+static const char *file_opt(const char *src) {
+  static const char mark[] = "/* VS_AOT_ONCE:";
+  char buf[sizeof mark];
+  FILE *f = fopen(src, "rb");
+  size_t r = f ? fread(buf, 1, sizeof mark - 1, f) : 0;
+  if (f) fclose(f);
+  return r == sizeof mark - 1 && !memcmp(buf, mark, sizeof mark - 1) ? "-O0" : aot_opt();
+}
+#define COMP_FLAGS_AT(o) (char *) (o), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
 #define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if TARGET_APPLE
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
@@ -1310,7 +1323,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       again--;
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[k], 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
       pid[k] = spawn(argv, log, 0);
       tstart[k] = now_ms();
@@ -1328,7 +1341,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
       pid[next] = spawn(argv, log, 0);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }

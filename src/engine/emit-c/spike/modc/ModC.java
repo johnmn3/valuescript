@@ -229,6 +229,26 @@ public final class ModC {
                 + ")\n#endif\n" + body + "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC pop_options\n#endif\n";
     }
 
+    // THE ONCE GIANT (John 2026-12-11: a single compile that can't fit under 5 minutes is the bug): the module's entry —
+    // its start function, or the function exported as _start (the WASI command's main: the program's top level, every
+    // def's init, straight-line) — runs once per process, and as a giant it was the one C file over the cap. MEASURED
+    // (this box, 2026-12-11 12:56-1:02 PM ET, load ~5, clang.wasm cc-wasm-boot, the front's module.big0.c = F___start,
+    // 109,356 lines): -O2 72 s, -O1 52 s, -O2 under '#pragma clang optimize off' 58 s (optnone does not lift the
+    // backend's cost), -O0 9 s; the front's other parts 3 s each (module.n.vs_2emain_2erun.0.c). So its file opens with
+    // ONCE_MARK and vs-aot compiles a file that opens with it at -O0 (vs-aot.c file_opt): the mark is in the text, so
+    // the object cache's key (the text + the recipe) keeps the two apart. GCC's giant policy above stays inside; a hot
+    // giant (invoke/d1) is untouched.
+    static final String ONCE_MARK = "/* VS_AOT_ONCE: the module's entry, run once: compiled at -O0 (vs-aot.c file_opt) */\n";
+
+    boolean once(int idx) {
+        if (m.startSection().isPresent() && (int) m.startSection().get().startIndex() == idx) return true;
+        for (int e = 0; e < m.exportSection().exportCount(); e++) {
+            var ex = m.exportSection().getExport(e);
+            if (ex.exportType() == ExternalType.FUNCTION && "_start".equals(ex.name()) && (int) ex.index() == idx) return true;
+        }
+        return false;
+    }
+
     // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail), <base>.p<k>.c (bodies, balanced by size)
     // and <base>.big<k>.c (one giant function each)
     long write(Path outC) throws IOException {
@@ -359,6 +379,7 @@ public final class ModC {
         for (int f : protos.values()) c.append("VS_HIDDEN ").append(decl(f)).append(";\n");
         c.append('\n');
         for (Body b : sorted) c.append(giant ? wrapBig(b.text) : b.text);
+        if (giant && sorted.size() == 1 && once(sorted.get(0).idx)) c.insert(0, ONCE_MARK);
         Files.write(file, c.toString().getBytes(StandardCharsets.UTF_8));
         files++;
         return c.length();
