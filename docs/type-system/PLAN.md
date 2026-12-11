@@ -66,14 +66,16 @@ What we already have to build on:
 - **A memory model with counts.** THE TALLY (`docs/memory-model.md`): the writer holds what it stores and drops what it
   lets go. Ownership types are a static account of those same holds and drops.
 - **A capability system checked everywhere but the analyzer** (`docs/release-model-PLAN.md` §11, read this session).
-  There is one registry (`src/vs/cap.vs`, 35 WASI 0.2 and `vsx:` names). It is enforced at three points:
+  There is one registry (`src/vs/cap.vs`, 36 WASI 0.2 and `vsx:` names, `cap.vs:14`). It is enforced at three points:
   - a built module's import section is proven against it (`build_proof.vs`);
   - lockfiles and budgets hold each target to its set;
   - an opt-in `check-world!` refuses a missing grant at startup.
   
   That document's own gap list (G1–G9) shows why this is not enough:
-  - records are never proven (G1, G2): a record reaches the host by naming a host-bound Var, so its import proof is
-    always empty;
+  - records are proven only by name, at release cut and hydrate (`src/vs/toolchain/release.vs` `host-names`, reach and
+    verdict, written after the G1/G2 list), and that name table misses `slurp`, `spit`, `sleep`, `Thread/sleep`,
+    `wasi/pread!`, `wasi/fd-ready?`, `mmap/*` and stdout's `rt-write`; `records/vs.wasm.encode/emit%21` names `slurp` and
+    passes. A record's import proof is still empty, and nothing proves a definition while it compiles (U4 §1);
   - the VS leg's inferred set is a fixed baseline "until a VS analyzer tagger is on integration" (G4);
   - `eval`, `resolve` and `ns-resolve` reach any Var by a runtime string (G5);
   - a delta that redefines a Var widens every caller's reach with no re-check (G6);
