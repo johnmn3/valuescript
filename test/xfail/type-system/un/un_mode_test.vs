@@ -17,8 +17,8 @@
    - THE -e ENTRY never serves a line with an option it does not know (vs.c eval_slot), so neither -e slot is
      cross-served; the pack source key needs nothing (packs carry default-mode code only).
    Same source, two modes, two keys: the digest rows below build that directly from vs.toolchain.session.
-   Red today: no verb takes --long-overflow, no session word, no key carries the mode. The digest, provenance,
-   switch-list and eval_slot rows are pins that hold today and must keep holding."
+   Red before the front change of N.2 item 5: no verb took --long-overflow and no key carried the mode. The digest,
+   provenance, switch-list and eval_slot rows are pins that held before it and must keep holding."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.toolchain.session :as ses]))
@@ -79,5 +79,13 @@
   (let [es (region (text "src/engine/aot/vs.c") "static int eval_slot")]
     (is (str/includes? es "if (strcmp(argv[i], \"-q\") && strcmp(argv[i], \"--quiet\")) return -1;"))))
 
+;; The first draft of this row pinned a second leg in scripts/tier3. That file is bash, and no bash is added to the
+;; tree (CLAUDE.md, John 2026-11-23 and 2026-12-08), so tier 3's second run of the suite is the command the maintenance
+;; page names, read by its own summary line (src/vs/main/test.vs writes ` long-overflow=throw` on it); the leg joins
+;; the tier when the tier is ported to .vs (UN §9, N.2 item 5).
 (deftest the-suite-runs-under-both-modes
-  (is (str/includes? (text "scripts/tier3") "--long-overflow throw")))
+  (is (str/includes? (text "docs/maintenance.md") "bin/vs test --long-overflow throw"))
+  (is (str/includes? (text "src/vs/main/test.vs") "\" long-overflow=throw\"")
+      "the throw run's summary line names its mode")
+  (is (str/includes? (text "src/vs/main.vs") "--rebank banks the default mode's suite")
+      "a throw run is never banked as the suite's receipt"))

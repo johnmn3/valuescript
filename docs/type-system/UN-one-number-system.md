@@ -764,6 +764,10 @@ quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordin
   unit's to move.
 - Moving the corpus to the user path puts its untyped arithmetic on row calls; L1's fast paths must land first, or the
   compile price regresses (N.0 b).
+- `test/vs/main_test.vs` is red at main `118cc688a50`, before this unit: `bin/vs test test/vs/main_test.vs` →
+  `WALLED(run: form 1418 vs.main.read/core-publics)` (lines 424 and 426 call a function no source defines), and five
+  more rows fail behind the wall (§9, N.2 items 5 and 6, "Found, not this unit's"). Not fixed here: the front's test of
+  surfaces other lanes own.
 
 ## 9. Ledger
 
@@ -1068,3 +1072,107 @@ overflow" in their overflow sections (4 lines). They are bash probes outside eve
 4. **The exact functions take the general overflow test, not E1's literal window** (`w5-emit-rung-exact` passes no
    literal operand), so the window serves only the throw mode's `num-*x` names. Correct either way; a speed row for
    pair 2 if `add-exact` with a literal operand reads over the JVM.
+
+### N.2 items 5 and 6, 2026-12-11 (4:22 PM – 4:58 PM ET): the front's `--long-overflow` option [packs], and docs/semantics.md
+
+Seven front sources change (`src/vs/main/front.sources` rows: they land with their packs, after L1's pair, as §3 item 5
+sequences it), the board, two docs and one test. No bash, no Python. The pair's five files are untouched: pair 1 is
+still built from `72b1ce67a`.
+
+**The change list.**
+
+`src/vs/main.vs` — the option, parsed on every verb that compiles a user program:
+1. `overflow-spec` (`[nil "--long-overflow MODE" …]`) and `overflow-refusal` (a word that is neither `wrap` nor `throw`
+   exits 2, naming it). On `compile-specs`, `test-specs`, the run / eval arm (`split-file-args`: before the file, as
+   `--max-threads`), `-e`'s parse (after the form) and `bench` (checked before the board compiles). The plan carries
+   `:long-overflow` only when the option was given, so every default plan is the map it was.
+2. `vs test --rebank --long-overflow throw` is refused: the receipt is the default mode's suite.
+3. The front's own children take the mode as a word of their command line: a sixth word of `--test-one`, a second of
+   `--compile-windowed` / `--compile-core` (`throw`, absent for the default).
+
+`src/vs/main/help.vs`: `vs compile`'s block and the closing lines name the option (the two blocks `main_test.vs`
+already lists as the front's own; every other block stays the frozen leg's, byte for byte).
+
+`src/vs/main/run.vs`:
+4. `with-overflow`: the parsed word becomes the context's `:long-overflow "throw"` (absent for `wrap`), on `:compile`
+   `:run` `:eval` `:eval-form` `:test` `:test-one` `:compile-windowed`.
+5. THE INCREMENTAL RUN: the mode joins the records tree's key (`long-overflow throw` in the hashed text; nothing for
+   the default); the harvest session is put in the mode by an `eval` of the directive before the file, its records are
+   written with `--overflow=throw`, and the split reads the tree for its mode.
+
+`src/vs/main/build.vs`:
+6. `ovf-directive`: `(--vs-long-overflow "throw") ` for a throw context, `""` otherwise. `compose` writes it in front
+   of the library part (after a served stream's shapes, which the join drops by count), or as the first piece of the
+   program's own tail when there is no library part; a throw compile always has a prelude. It ends with a space, not
+   a newline, so no prelude line moves and `pre.map` needs no row (a directive-only prelude gets its `<prelude>` row).
+7. `compile-file*`: `:long-overflow "throw"` joins the flags `compile-cache-key` hashes, from the verb's option or the
+   context; absent for the default.
+8. `lib-stream-dir`: `ovf=throw` joins the keyed text (nothing for the default: every stream minted before keeps its
+   key). `lib-stream`: a served stream's prelude gets the directive again, after the shapes.
+9. `vs-tool-src`: a toolchain program is compiled in the default mode whatever the run's.
+
+`src/vs/main/test.vs`: the mode goes to the child fronts as their word (item 3); a throw run's summary line ends
+` long-overflow=throw`; a throw run has no legs (they run their own commands in the default mode).
+
+`src/vs/toolchain/session.vs`: `read-record-header` reads a record's `overflow` line; `partition-set` takes the mode as
+a sixth argument (`"wrap"` for the five-argument call) and a record of the other mode is stale; `harvest-requests`
+takes leading `eval` texts (none for the one-argument call). One more kernel search a record in `collect`
+(`lines-starting` for `overflow `): its cost on the corpus's ~30k records is not measured here; the land step's
+speed gate reads it.
+
+`src/vs/toolchain/records.vs`: `write` takes `--overflow=throw` and `record-text` writes the line `overflow throw`
+before the layout line. A default record has no such line and is byte for byte what it was.
+
+`test/perf/scoreboard/scoreboard.vs` (the board; not a front source): `--long-overflow throw` runs every VS process
+as `vs run --long-overflow throw <file> <n>`, and the receipt's VS line shows the command.
+
+`docs/semantics.md`: a section "Numbers: the wasm instruction's answer, then Clojure's" — the rule, D1–D6 with their
+forms, the Clojure layer, and the overflow mode (its verbs, its reach, its keys, `(vs.core/long-overflow-mode)`, the
+other answer by name). The model section's "a long that overflows by throwing" is restated.
+`docs/maintenance.md`: tier 3's second run of the suite (`bin/vs test --long-overflow throw -j 3`).
+`docs/build.md`: one paragraph, the option on `vs compile` and what it keys.
+
+**Where this differs from §3 item 5 and §2.4a, and why.**
+- **No leg in `scripts/tier3`.** The file is bash and no bash is added (CLAUDE.md; John, 2026-11-23 and 2026-12-08).
+  The second run is the command docs/maintenance.md names, read by its own summary line. `un_mode_test.vs`
+  `the-suite-runs-under-both-modes` pinned the bash file; it is restated to pin the documented command, the summary's
+  mode word and the `--rebank` refusal, with this reason.
+- **The compile cache's default key is not "what it was"**: it never is across a front change (`launcher-id` hashes the
+  front's sources into it). What holds: a default compile's flags, prelude, library-stream key and records-tree key
+  gain nothing, so nothing of the default mode is re-keyed by the mode's existence.
+- §2.4a's launch word is the directive form (N.2, above); the front's part of that design is item 6.
+
+**Not in this list:** THE -e ENTRY and the snapshot (aot/vs.c) need nothing — `eval_slot` answers -1 for any word after
+the form but `-q`, read again here (vs.c:798-808), so `vs -e '<form>' --long-overflow throw` is always the front's.
+
+**Checked here** (this box, the shipped pair `53e611a8919c290b` under the edited front; the front rebuilt itself from
+the seven sources twice, rc 0, 314 s and 178 s):
+- The refusals, each exit 2 with its line: `vs compile --long-overflow bogus p.vs` ("compile: --long-overflow is wrap
+  or throw, not 'bogus'"), `vs run --long-overflow` ("needs a mode (wrap or throw)"), `vs run --long-overflow sideways
+  p.vs`, `vs -e '(+ 1 2 3)' --long-overflow sideways`, `vs bench --long-overflow sideways`, and `vs test --rebank
+  --long-overflow throw` ("test: --rebank banks the default mode's suite — not with --long-overflow throw").
+- The default is what it was: `vs run p.vs` and `vs run --long-overflow wrap p.vs` print `42 42`; `vs -e '(+ 1 2 3)'`
+  prints 6.
+- The directive reaches the compiler's text: `vs run --long-overflow throw ovf.vs` exits 1 with "Unable to resolve
+  symbol: --vs-long-overflow in this context" — the shipped compiler predates the directive, so the throw mode fails
+  loudly here and nowhere runs as the default by accident.
+- `VS_TEST_DIR=<abs>/test/xfail/type-system/un bin/vs test -v un_rows_test un_mode_test`: `un_mode_test.vs` 18 passed,
+  0 failed; `un_rows_test.vs` 41 passed, 0 failed (`VS-TEST: files=2 pass=2 fail=0 walled=0`, 50 s). These are the two
+  files' text pins — the option's words in main.vs / help.vs / test.vs, docs/maintenance.md's command, the board's
+  rows; their rows that run arithmetic are the 27 restated in item 4, which need L1's pair.
+- `bin/vs run test/xfail/type-system/un/un_rows_test.vs` answers a session compile `E 7 0 5 0 0 0 report-pass!`, rc 1,
+  where the suite runner passes the same file: the file is a suite file (it needs the runner's `report-pass!`), not a
+  program. No defect of the option.
+
+**Not checked here:** the throw mode end to end (a throw compile's answers, its records, its library stream, the
+incremental run's tree per mode, the suite under `--long-overflow throw`) — every one needs a compiler that reads the
+directive, which is L1's pair. The seven front sources need their packs and a front seed of the landing commit
+(`toolchain/engine-prebuilt/check-pin.sh`); none is built here.
+
+**Found, not this unit's:** `bin/vs test test/vs/main_test.vs` answers `WALLED(run: form 1418
+vs.main.read/core-publics)` on this branch and, by reading, at main `118cc688a50`: `test/vs/main_test.vs:424,426` call
+`rd/core-publics`, which no source defines at either commit (`git grep core-publics` finds only docs/cohost-in-vs).
+With those two rows cut from a scratch copy the file answers 275 passed, 5 failed, the five in code this branch does
+not touch: the front-only help set lacks `vs bench` (help.vs:51 has the block), the chain of `/src/vs/host.vs`
+(`c/lib-chain`), and three `c/default-libs` rows. Attribution is by reading: the base front was not rebuilt to run it
+(two more rebuilds, 178–314 s each as measured above). §8 carries the line for the coordinator.
