@@ -1,0 +1,15 @@
+# source shapes the shape passes and unit 4 target — git grep -cE over src/vs/**/*.vs and test/**/*.vs, main 73cc31ba0f2,
+# 2026-12-11 ~10:40 AM ET. These are OPPORTUNITIES (the shape appears), not firings.
+\(->>                                            src/vs     13   test    203
+\(transduce                                      src/vs     17   test    120
+\(into \[\] \(comp                               src/vs      2   test     27
+\(sequence                                       src/vs     23   test    147
+\(eduction                                       src/vs     10   test     26
+\(volatile!                                      src/vs     26   test    134
+\(let \[[a-z-]+ \(atom                           src/vs     25   test    742
+\(reduce                                         src/vs    725   test   1432
+\(loop \[                                        src/vs   4139   test   1174
+\(eval                                           src/vs      6   test     45
+\(resolve |\(ns-resolve |\(requiring-resolve     src/vs     30   test     78
+\(alter-var-root                                 src/vs      7   test     30
+\(with-redefs                                    src/vs      8   test     57
