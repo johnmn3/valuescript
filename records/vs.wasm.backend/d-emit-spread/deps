@@ -1,4 +1,6 @@
 <
+=
+>=
 inc
 subs
 true?
@@ -12,6 +14,7 @@ vs.jit-wasm/uni-callee-name
 vs.jit-wasm/w5-spread-off
 vs.jit-wasm/wasm-intern-str
 vs.jit-wasm/wu-fi-d2
+vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core
 vs.macros/when-core
