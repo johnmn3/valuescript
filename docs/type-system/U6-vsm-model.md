@@ -3,8 +3,9 @@
 Written 2026-12-11, 11 AM ET, from valuescript main `6be8cc6d84c`. Reworked the same day after John's rulings, quoted
 in PLAN §7: "Why bash? Why isn't it built into vs? I asked that this be part of the analyzer." · "This is to be built in
 VS. I'm okay with using lean and foreign bits for that check step. But otherwise all of our stuff is built in VS." · On
-number modes: "I think that was an accident and is vestigial. We want one number mode, with compatibility with the
-others." replikativ/ansatz `1611f9a4c1705ad8c74dc96625c74a683ed25a72` (cloned read-only at `/home/user/ext/ansatz`) is
+numbers (PLAN §9 point 8): "No, we're not going to have a language where `{:vs/lang true}` is in some place somewhere.
+We'll never be doing that ever, despite that we're accidentally doing it now. VSv1 was built on JS. We ported it to
+wasm. We want Clojure/JVM number semantics though." replikativ/ansatz `1611f9a4c1705ad8c74dc96625c74a683ed25a72` (cloned read-only at `/home/user/ext/ansatz`) is
 the design reference and nothing more. Every file, line and name below was read this session; what was not is marked
 NOT VERIFIED. No number here is an estimate (rule 19). The baselines unit 0 measures are written "unmeasured: phase 0
 receipt".
@@ -16,7 +17,8 @@ plus what VS has that Clojure does not: the slab block and its holder count, the
 volatile, var) and the host call. Its evaluation answers a value with a **cost vector** (model steps per operation,
 blocks allocated per size class, holds, drops, frees, peak live blocks, materialized scopes) and a **trace** of memory
 and host events. Its claims go one way, as CljM's do: the model may decline to answer, never answer wrong. It models
-**one number mode, Clojure's** (PLAN §9 point 8).
+**Clojure/JVM numbers and nothing else** (PLAN §9 point 8). It has no second mode, no compatibility mode, and no
+refusal reason or tag for the marked model. The marker and the second model leave the compiler in unit N (PLAN §8).
 
 Over VsM the unit states the five theorem groups of PLAN §6 and proves them. Everything is `.vs`, in namespaces the
 analyzer requires (`vs.vsm.*`, §2.1), run by `vs`:
@@ -100,11 +102,13 @@ None of this is fetched, vendored or run on a VS path. One exception: `vs rechec
   (`program_runtime.vs:3105-3112`).
 - **The value kinds.** `src/vs/interop.vs:266-342` `class-name-of` lists every kind a VS value can be. The slab type
   bytes are at `src/vs/core.vs:442-447`. The binary leaf is made at `program_runtime.vs:94698` `bin_new`.
-- **The number models today.** A user namespace gets Clojure's numbers: a ratio for `(/ 1 3)`, and a throw on long
-  overflow. A namespace marked `{:vs/lang true}` gets JavaScript's (`docs/semantics.md:6-20`). All thirteen corpus
-  files carry the marker (corpus list `docs/build.md:171-176`). PLAN §9 point 8 measured 711 tracked files that carry
-  it, and decided on one mode, Clojure's. No new file carries the marker. Transients, atoms and volatiles:
-  `docs/semantics.md:195-216`, `:218-302`, `:304-316`.
+- **Numbers, today and decided.** An unmarked namespace gets Clojure's numbers: a ratio for `(/ 1 3)`, and a throw
+  on long overflow. A namespace marked `{:vs/lang true}` gets JavaScript's, left over from VSv1
+  (`docs/semantics.md:6-20`). All thirteen corpus files carry the marker (corpus list `docs/build.md:171-176`), and
+  PLAN §9 point 8 measured 711 tracked files that carry it. Decided: Clojure/JVM numbers only. Unit N (PLAN §8) moves
+  every marked namespace to them and removes the marker and the second model from the compiler; its done-when is
+  "`git grep ':vs/lang'` finds nothing". Transients, atoms and volatiles: `docs/semantics.md:195-216`, `:218-302`,
+  `:304-316`.
 - **Capabilities.** `src/vs/cap.vs:14` `capabilities`; `src/vs/host.vs:197` `check-world!`. The `:proc` op family is
   `host.vs:940-975` `proc-run` / `proc-spawn` / `proc-wait`, served by the native host only.
 - **Verbs.** `src/vs/main.vs:603-646` maps a verb to a plan. `vs build` is `{:do :build}`, and `vs.main.run/build-run`
@@ -121,14 +125,14 @@ None of this is fetched, vendored or run on a VS path. One exception: `vs rechec
   `sha256:<hex> <length>` of the definition's text. Example: `records/eve.bin/varint-len/record` has source
   `vendor/eve/src/eve/bin.cljc` and a 95-byte span, which is the form at `bin.cljc:172`:
   `(defn- varint-len [n] (loop [n n k 1] (if (< n 0x80) k (recur (bit-shift-right n 7) (inc k)))))`. `eve.bin` carries
-  no marker, so it is in Clojure's number mode.
+  no marker, so its compiled numbers are Clojure's today.
 - **`vs test`** walks `*.vs` and `*.cljs` only (`src/vs/main/test.vs:115-122`). `scripts/known-gaps:62-80` reads the
   `;; gaps:` line of a test.
 
 ## 2. Interfaces
 
 Owner of everything here: unit 6. Every file is `.vs` under `src/vs/vsm/` (namespace `vs.vsm.<name>`) or `toolchain/`.
-No file carries `{:vs/lang true}`.
+No file carries the marker.
 
 ### 2.1 Files the unit adds
 
@@ -222,10 +226,10 @@ Bruijn criterion, the same split ansatz makes (PLAN §2, point 1).
 ### 2.3 The universe and the evaluation relation (surface declarations in `vs.vsm.model`)
 
 Constructor order is append-only for every inductive, as in CljM (`clj_model.clj:33-34`). The surface is ansatz's
-shape, read by `vs.vsm.surface`. There is **no mode**: one number mode, Clojure's.
+shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are Clojure/JVM's.
 
 ```clojure
-;; Strings are lists of code units, the units Clojure's `count` counts (which unit is the one-mode work's, §7 Q4).
+;; Strings are lists of UTF-16 code units, the units the JVM's String.length and so Clojure's `count` count (§7 Q4).
 ;; Doubles are their 64-bit patterns; double arithmetic is modelled op by op (§7 Q5).
 (inductive VsM.V []                                   ; a SLOT: inline, or a reference (memory-model.md:44-47)
   (vnil) (vbool [b Bool]) (vlong [i Int]) (vdouble [bits Nat]) (vchar [c Nat])
@@ -288,15 +292,15 @@ What `VsM.eval` must do, each rule with its source:
 - **Holds and drops.** Storing a reference into a block or a cell is a `hold`. A replaced element or version is a
   `drop`. A count reaching 0 is a `queue` at the current epoch. The flush at a toss frees a queued block whose count is
   still 0 and drops its children (`memory-model.md:209-224`). A `casWon` advances the epoch once.
-- **Numbers, one mode (Clojure's).**
+- **Numbers, Clojure/JVM's only.**
   - A `vlong` result inside the permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) costs nothing.
     Any other long result is charged one `bbox` allocation. This is an upper bound: the memo and the 2^53 cache can
     only answer without allocating.
   - A long overflow is `thrown` `ArithmeticException`.
   - `/` of two longs that does not divide exactly is a Ratio `bexact`.
 
-  The compatibility functions for other hosts' numbers are ordinary ops, each a `VsM.Op` with its own rule. An example
-  is a division that answers a double. Their names are fixed by the one-mode work (PLAN §9 point 8), not by this unit.
+  The JavaScript answers of the marked model (a division that is a double, 32-bit bit operations, `count` in bytes)
+  are in no rule, no op and no tag of VsM.
 - **Allocation classes.** `VsM.layout : B → List Nat` gives the classes a block's build allocates, and `VsM.pathCopy`
   the classes an update allocates. They are read from the kernel's layout code in step 4 and pinned by the differential
   against `vs.memstat/lap!`. NOT VERIFIED here: the exact layouts.
@@ -422,9 +426,10 @@ claim about `eval` at fuel n uses the claim at n − 1.
   - **`translate-def`** finds the definition through its record: `source`, and the text whose sha256 and length equal
     the record's `span`.
   - **Refusal reasons:** CljM's where they mean the same (`:interop` `:regex` `:dispatch` `:unmodelled-fn`,
-    `doc/clojure-model-contract.md:297-321`), plus `:spawn`, plus **`:lang-namespace`**. A definition in a namespace
-    that carries `{:vs/lang true}` is refused by name, because its compiled numbers are JavaScript's and VsM models
-    only Clojure's. Translating it would make a claim the program does not keep.
+    `doc/clojure-model-contract.md:297-321`), plus `:spawn`. There is no reason for the marked model. The translator
+    does not read the marker: every definition is translated with Clojure/JVM numbers. A marked definition's compiled
+    code answers JavaScript's numbers until unit N moves it. So the differential runs over unmarked definitions and its
+    own forms until unit N, and over the corpus's definitions after it (§6).
 - **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
   in-process. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
   :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
@@ -527,7 +532,8 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2).
 6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
    measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
-   is the unit's first measurement (§5).
+   is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions; the
+   rows over the corpus's definitions run after unit N (§6).
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
    green on this step alone.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
@@ -536,22 +542,22 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    (TS-U6.8).
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
     and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
-    probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It is the first corpus file without
-    `{:vs/lang true}` (§7 Q3). Green: the test that the units checking certificates name (units 5 and 7). Each test
-    moves out of `test/xfail/type-system/u6/` into `test/vs/` in the commit that turns it green
-    (`test/xfail/type-system/README.md`).
+    probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It runs after unit N has moved the corpus off the
+    marker; run before it, these would be the only unmarked corpus files (§7 Q3). Green: the test that the units
+    checking certificates name (units 5 and 7). Each test moves out of `test/xfail/type-system/u6/` into `test/vs/`
+    in the commit that turns it green (`test/xfail/type-system/README.md`).
 
 ## 4. The tests (`test/xfail/type-system/u6/`, all `.vs`, red-first)
 
-Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). None carries
-`{:vs/lang true}`.
+Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). None carries the
+marker.
 
 | file | gap ids | deftests: what each asserts | green at |
 | --- | --- | --- | --- |
 | `vsm_kernel_test.vs` | TS-U6.12 | `the-prelude-is-checked` (Nat, List, Eq …, no axioms); `identity-has-its-pi-type`; `beta-delta-iota-are-definitional`; `nat-literals-reduce`; `the-nat-recursor-is-generated`; `a-proof-of-1-plus-1-is-2-by-rfl`; `admit-is-reported-as-sorryax`; NEGATIVE `an-ill-typed-application-is-refused`, `a-non-positive-inductive-is-refused`, `a-nested-inductive-is-refused`, `a-theorem-whose-proof-has-another-type-is-refused`, `large-elimination-from-prop-is-refused`, `a-universe-inconsistency-is-refused` | step 1 |
-| `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-lang-marker`; `no-bash-or-python-for-vsm` (a file in `scripts/`, `toolchain/` or `bin/` named for vsm, prove or recheck is `.vs` or `.pin`); `only-the-recheck-spawns` (no file in `src/vs/vsm/` but `recheck.vs` names `proc-run` or `proc-spawn`) | step 2 |
+| `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-marker`; `no-bash-or-python-for-vsm` (a file in `scripts/`, `toolchain/` or `bin/` named for vsm, prove or recheck is `.vs` or `.pin`); `only-the-recheck-spawns` (no file in `src/vs/vsm/` but `recheck.vs` names `proc-run` or `proc-spawn`) | step 2 |
 | `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws`; `long-division-is-a-ratio`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
-| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); NEGATIVE `a-lang-namespace-def-is-refused-by-name` (`vs.core/smoke-c` → `:lang-namespace`), `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
+| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-is-a-throws-not-a-bug`; `the-verdict-line-is-printed` | step 6 |
 | `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
@@ -566,7 +572,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | measure | baseline | command |
 | --- | --- | --- |
 | theorem groups proved (`axioms-of` empty) | 0 of 5: nothing is stated in the tree (`grep -rl VsM src toolchain scripts` matches only three prebuilt `module.so` binaries under `src/engine/aot/prebuilt/`, no source) | `bin/vs prove` (the `VSM-PROVE:` line) |
-| corpus definitions VsM translates / refuses, by reason | unmeasured: phase 0 receipt. Until the marker moves (PLAN §9 point 8), every corpus definition is refused `:lang-namespace` | `bin/vs prove --census` (`VSM-CENSUS: defs <n> translated <t> refused <reason> <k> …`) |
+| corpus definitions VsM translates / refuses, by reason | unmeasured: phase 0 receipt. Read over the corpus after unit N: before it, a marked definition translates, but its compiled numbers differ from the model's, so the corpus differential waits for unit N | `bin/vs prove --census` (`VSM-CENSUS: defs <n> translated <t> refused <reason> <k> …`) |
 | the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
@@ -578,13 +584,13 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | unit | what crosses | direction |
 | --- | --- | --- |
 | 0 | the VsM census row: the special forms and core ops the corpus reaches, per definition | 0 → 6 (step 0) |
-| 1 | the type table's `:name` vocabulary and the inference rules, as data, one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover. Unit 1's `Arith` class and VsM's numbers are the same one mode | 1 → 6 |
+| 1 | the type table's `:name` vocabulary and the inference rules, as data, one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover. Unit 1's `Arith` class and VsM's numbers are both Clojure/JVM's | 1 → 6 |
 | 3 | the effect labels and the ownership classes with their rules: `VsM.Row`, `VsM.Own`, theorem 2 | 3 → 6 |
 | 4 | the capability labels, the constraint forms, and the ceiling semantics of `eval` and the resolvers: `VsM.evalf`, `VsM.rowOf`, theorem 5. Unit 4's runtime check and `VsM.rowOf` must agree on the differential rows that call `eval` | 4 ↔ 6 |
 | 5 | the fusion law names in a certificate = the `VsM.Rule` constructors; theorem 3's instances are what a certificate cites, checked by `vs.vsm.kernel` from step 10 on | 6 → 5 |
 | 7 | `VsM.Cost`, `VsM.Bound`, `VsM.HasCost`, `VsM.Sched`. Unit 7 fixes the bound's form (AARA's linear potentials) before theorem 4 is proved; its σ meter instantiates `VsM.Sched` | 6 ↔ 7 |
 | 2, 8 | the unbox rule (`VsM.Rule.unbox`) and each retired shape pass's replacement rule are theorem 3 instances | 6 → 2, 8 |
-| the one-mode work (PLAN §9 point 8) | the compatibility functions' names (each a `VsM.Op`), the string unit `count` counts, and the namespaces that drop the marker, after which their definitions stop being refused `:lang-namespace` | → 6 |
+| N | the corpus on Clojure/JVM numbers, with the marker and the second model gone from the compiler (PLAN §8 row N). Before it, a marked definition's compiled code answers JavaScript's numbers, which VsM does not model. So the differential and the census over the corpus's definitions (step 6, §5), the step-10 landing, and the string unit of §7 Q4 all run after unit N | N → 6 |
 
 ## 7. Open questions, each with a recommendation
 
@@ -597,15 +603,15 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    Init, including the `Nat` literal extension keyed on those names. ansatz's export of the Init tier (6,322
    declarations, accepted, `kernel-validation.md:165-170`) shows that the replay takes a self-contained closure.
    **Recommend** settling it in step 1 with a ten-declaration export, before the prelude grows.
-3. **A corpus file without the marker.** Step 10 makes `vs.vsm.kernel` and `vs.vsm.translate` corpus files, and they
-   carry no marker (PLAN §9 point 8: "no new file carries the marker"). Every corpus file carries it today. NOT
-   VERIFIED: that the builder compiles a corpus file in Clojure's number mode, and that a lang-mode caller calls it
-   correctly. **Recommend** checking it on the step-10 probe pair first. If it fails, the fix is in the compiler, since
-   the marker is to go anyway.
-4. **Strings.** VsM's strings are lists of the units Clojure's `count` counts (UTF-16 code units on the JVM). VS's one
-   mode will fix which unit VS counts. **Recommend** following the one-mode work, and until then refusing, as
-   `noclaim`, any string op whose answer depends on the unit (`count`, `subs`, `nth` on a string with code points past
-   U+FFFF).
+3. **Step 10 and unit N.** Step 10 makes `vs.vsm.kernel` and `vs.vsm.translate` corpus files, and they carry no
+   marker. Every corpus file carries it today. **Recommend** landing step 10 after unit N, when no corpus file carries
+   it. If step 10 must land first, then NOT VERIFIED: that the builder compiles an unmarked corpus file, and that a
+   marked caller calls it correctly. That would be checked on the step-10 probe pair before anything else.
+4. **Strings.** VsM's strings are lists of UTF-16 code units, the units the JVM's `String.length`, and so Clojure's
+   `count`, counts. The marked model counts bytes (`docs/semantics.md:6-20`). NOT VERIFIED: what an unmarked VS
+   namespace's `count` counts today for text outside ASCII. **Recommend** that the differential pin it with string rows
+   past U+007F and past U+FFFF. A disagreement there is a compiler defect against the JVM semantics PLAN §9 point 8
+   decided, so it goes to unit N, not into the model.
 5. **Doubles.** A CIC model of IEEE 754 is large. **Recommend** doubles as 64-bit patterns, with each double op a
    `noclaim` until it is defined at the bit level. The claim stays one-way; the census says which double ops the corpus
    reaches.

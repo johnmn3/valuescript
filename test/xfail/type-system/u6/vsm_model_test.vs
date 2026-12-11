@@ -3,7 +3,7 @@
 (ns vsm-model-test
   "U6 steps 3-4 (docs/type-system/U6-vsm-model.md §2.3, §2.6): VsM's universe, heap, cost vector and evaluator, declared
    in .vs (vs.vsm.model), checked by the .vs kernel (vs.vsm.kernel), and run by vs.vsm.run — a call-by-value evaluator
-   of the kernel's own VsM.eval definition, not a second model. ONE number mode, Clojure's (PLAN §9 point 8): a small
+   of the kernel's own VsM.eval definition, not a second model. Clojure/JVM numbers only (PLAN §9 point 8): a small
    long allocates nothing, a long past the permanent box range is charged one box (an upper bound: program_runtime.vs
    cbox_i32 / mk_lng), a long overflow throws, a long division that does not divide is a Ratio. THE TALLY
    (docs/memory-model.md §THE TALLY, L24): a let-bound literal is freed at its fn body's toss and a returned one survives
@@ -46,7 +46,7 @@
     (is (= 16 (count (get-in (run (lng 0)) [:cost :allocs]))) "one count per vs.memstat class")))
 
 (deftest there-is-no-mode
-  ;; one number mode (PLAN §9 point 8): a program carries no mode, and VsM declares no VsM.Mode
+  ;; Clojure/JVM numbers only (PLAN §9 point 8): a program carries no mode, and VsM declares no VsM.Mode
   (let [env (m/env)]
     (is (= ["code" "vars"] (k/fields env "VsM.Prog")))
     (is (thrown? Exception (k/infer env [:const "VsM.Mode" []])))))
@@ -74,7 +74,7 @@
 
 (deftest long-division-is-a-ratio
   (let [r (run (prim :div (lng 1) (lng 2)))]
-    (is (= (/ 1 2) (:value r)) "a Ratio (this test namespace is in Clojure's mode too), never 0.5: the JavaScript answer is a compatibility function's, not a mode")
+    (is (= (/ 1 2) (:value r)) "a Ratio, as on the JVM; never 0.5")
     (is (pos? (allocs r)) "a Ratio is a block (bexact)"))
   (is (= 2 (:value (run (prim :div (lng 4) (lng 2))))) "an exact division is a long"))
 

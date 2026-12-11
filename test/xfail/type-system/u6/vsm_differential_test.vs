@@ -8,7 +8,7 @@
    :model-bug :resource, then the cost verdict (:cost-bug when a measured class count exceeds the model's: the model's
    cost is an upper bound, one-directional as its values are). A row carries the compiled fn and its form, so no eval
    is needed. NEGATIVE: a deliberately wrong model (:mutant) must read model-bug > 0 — a check that cannot fail is no
-   check — and a long overflow, which Clojure's one mode throws, is :throws on both sides, never a bug. Red today:
+   check — and a long overflow, which Clojure/JVM numbers throw, is :throws on both sides, never a bug. Red today:
    src/vs/vsm/ does not exist."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is]]

@@ -112,8 +112,8 @@ What it is not:
   Hindley–Milner-class, which is decidable and close to linear time. The kernel checks; it does not infer.
 - **Not VS's semantics.** CljM models clojure.core on the JVM, refuses mutable state, `try` and `eval`, and builds
   one model function per Clojure function, so it cannot state a theorem over all programs: VsM carries its own heap
-  and program syntax. It models ONE number mode, Clojure's (John, 2026-12-11: "We want one number mode, with
-  compatibility with the others"; §9 point 8). We need the same thing for VS: its values, the tally,
+  and program syntax. It models Clojure/JVM numbers only (John, 2026-12-11: "We want Clojure/JVM number semantics
+  though."; §9 point 8). We need the same thing for VS: its values, the tally,
   scopes and allocation events. That is how Goose works for Go: it translates real Go into a model language inside a
   proof assistant (Coq, Perennial), and proofs are about that model. Ours is **VsM**, built in ansatz's style.
 
@@ -132,14 +132,53 @@ Three layers. Only the first runs on every compile.
                      each rewrite emits a CERTIFICATE naming the rule it used
                          │
                          ▼
-                   L3 VERIFICATION (the landing and periodic tiers, not the launch path)
+                   L3 VERIFICATION (.vs, in the analyzer, run by `vs`; not the launch path)
                      a small .vs CHECKER re-checks every certificate;
                      the rules themselves are theorems over VsM, proved once
-                     in ansatz's kernel and re-checked by Lean 4
+                     by the .vs kernel (vs.vsm.kernel) and re-checked by Lean 4
 ```
 
 The rule throughout: **a fact is a type, a rewrite is a rule with a proof, and a perf claim is a theorem with a
 measured pin.** No pass recognises a shape on its own.
+
+## 3a. One number system, at full speed (unit N)
+
+John, 2026-12-11, verbatim: "Yeah, we need to add a phase to unfuck VS wrt the whole dual number system. We need one
+number system that allows us to go at maximum speed. Now is the time to make a number system that goes a maximum
+velocity." · "We want Clojure/JVM number semantics though." · "No, we're not going to have a language where
+`{:vs/lang true}` is in some place somewhere."
+
+**What exists.** Two number models share the compiler, chosen per namespace (§9 point 8): Clojure's for a user
+namespace, JavaScript's (left over from VSv1's JavaScript base) for one marked `{:vs/lang true}`, which is 711 files,
+the whole compiler among them. The same marker also makes `count` and `subs` count bytes. A number is a wasm local only
+where the rung or an inlined call types it; elsewhere it is a 32-byte block (P3-immediates §1, B1–B10: a long ≥ 65,536
+crossing a call, every return, every fn-value argument, every element read, untyped arithmetic at 775–838 ns an add
+against 1.5 ns typed). B10 is the dual system itself: an integer from a marked namespace's arithmetic is a second
+representation of the same value.
+
+**The semantics: Clojure on the JVM, one model.** `long` is 64-bit and `+ - * inc dec` throw on overflow;
+`unchecked-*` wrap; `+' -' *'` promote to BigInt; `double` is IEEE binary64; integer `/` answers a Ratio unless exact;
+`quot rem mod` truncate as Java's; bit operations are 64-bit; `=` is false across categories (`(= 1 1.0)`), `==`
+compares numerically; `hash` is Clojure's. JVM Clojure 1.12 is the oracle for every answer. Strings count chars, and
+the code that wants bytes calls a byte function by name.
+
+**The speed: a number is a machine word wherever its type is known, and a block only where it is stored.** Under the
+rulings that hold (no tagged word, P3 §3; no persistent layout change, P3 §4):
+- a long is an `i64` local, a double an `f64` local, through loops, lets, calls (typed entries, unit 2), returns and
+  closures (unit 2, B7);
+- checked `+ - *` is the add plus an inline overflow test, with the throw or promotion out of line; nothing calls a
+  runtime function on the fast path, and the JVM's own `addExact` is the cost to meet;
+- comparisons, `quot`/`rem`, bit operations and conversions are single wasm instructions or short inline sequences;
+- a block is built only at the B9 boundary (into a persistent collection, an atom or a record), and read back by the
+  view straight into the consumer's type;
+- the type table (unit 1) is what says a value is a long or a double. Until it lands the rung's own typing serves, so
+  unit N does not wait for it.
+
+**Done bar.** `git grep ':vs/lang'` finds nothing, and the compiler has one number path (`num-ns?`'s marker test,
+`text-chars-ns?` and the two-model section of `docs/semantics.md` are gone). Every number row of the scoreboard is at or
+under the JVM. A new row set, one per operation (checked and unchecked add, mul, `quot`, `/` to Ratio, bit ops, `=` /
+`==`, double math, long ↔ double), runs against the JVM with agreeing answers. The suite passes, and every answer that
+changed because it depended on the old model is named in the landing.
 
 ## 4. L1 — the type system
 
@@ -263,9 +302,10 @@ item 2 and §5.5), and the linear-accumulator half of ZH.
 holder count, the scope, the epoch. Its evaluation relation gives a value and a **cost vector**: σ units (the metering
 schedule, `docs/metering.md`), blocks allocated per size class, holds, drops, and peak live blocks. Claims are one-way,
 as in CljM: the model may decline to answer, never answer wrong. The model is checked against the compiled runtime by
-ansatz's differential method: the model's evaluation against `vs run` on generated inputs, over the corpus tests.
+ansatz's differential method: the model's evaluation against the compiled runtime, in-process, on generated inputs;
+over the corpus's definitions only once unit N has moved them to Clojure's numbers (U6 §3).
 
-**The theorems, proved once in the kernel** (the meta-theory; a few, each re-checked by Lean 4):
+**The theorems, proved once by the `.vs` kernel** (the meta-theory; a few, each re-checked by Lean 4):
 
 1. **Type soundness:** a well-typed program in L1's system does not get stuck. Values crossing `Any` are checked at the
    boundary.
@@ -286,7 +326,8 @@ ansatz's differential method: the model's evaluation against `vs run` on generat
 - Each record carries its typing summary and, for a cost claim, its resource annotation plus the solution of the
   linear program that produced it (AARA infers bounds by solving one). The checker re-checks the typing, and checks the
   linear program's solution by substitution, which is arithmetic and not a search.
-- The checker is `.vs` and small. It is the trust base together with the kernel; the 25k-line analyzer is not.
+- The checker is `.vs` and small. The trust base is the `.vs` kernel (`vs.vsm.kernel`, a small CIC kernel whose terms are Lean's) and the compiled VS
+  runtime it runs on, with Lean 4 as the independent re-check (`vs recheck`, U6); the 25k-line analyzer is not.
 
 **The perf claims a definition can carry:**
 
@@ -344,13 +385,13 @@ hand gate does not move its rows is reported as such and dropped.
 | # | unit | done when | rows it must move (cited baselines) |
 | --- | --- | --- | --- |
 | 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
-| N | **Clojure/JVM numbers everywhere** (§9 point 8): every marked namespace moves to Clojure's numbers, then the second model, `num-ns?`'s marker test and `docs/semantics.md`'s two-model section are removed from the compiler. Measured first: the sites whose answer differs between the two models, by file | `git grep ':vs/lang'` finds nothing; the suite's answers unchanged where a site did not depend on the old model, and changed to Clojure's where it did, each named | none on the board: correctness |
+| N | **One number system, at full speed** (§3a): Clojure/JVM semantics in every namespace, a number a machine word wherever its type is known, checked arithmetic inline, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `f1-purity` (and the dead `purity-infer`). Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's state, built by a constructor, takes the in-place path (the archaeology's miss that remains) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
 | 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
 | 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | the loop floor plus the sink's own cost, from the baseline step 0 re-measures (the first draft's 9–14 µs / 1.2–2.1 KB band is from pair e000a1ff8, 2026-11-05, before F1 fused transduce and `into`; U5 §1). Needs unit 2's unboxing too |
-| 6 | **VsM and the meta-theorems**, in VS, in the analyzer: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by the `.vs` checker under `vs`, and re-checked by Lean 4 | none: correctness |
+| 6 | **VsM and the meta-theorems**, in VS, in the analyzer: type, ownership, rewrite and capability soundness. The differential check, over the corpus after unit N. New corpus files (`vs.vsm.kernel`, `vs.vsm.translate`) mean a landing; the `prove` / `recheck` verbs are front sources and land with packs (U6 §3) | the theorem groups of §6 checked by the `.vs` checker under `vs`, and re-checked by Lean 4 | none: correctness |
 | 7 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
 | 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why. The §1 table is partial: U8 §1.2 holds the full map (29 rows; SBV, the small vector, the cursors, PAR, AGG and the kernel walks included, and F6's DIRECT / C9 / DEFER stay). Loop-carried linearity goes with unit 3, the reduce-site sink with unit 5. No switch today turns off one pass (VS_ZH turns off seven; `build.vs` `guest-env-args` passes neither VS_ZH, VS_SBV, VS_KSR nor VS_PAR to the compiler, and the compile cache does not key on them), so step 1 adds `VS_SHAPE_OFF` | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
 

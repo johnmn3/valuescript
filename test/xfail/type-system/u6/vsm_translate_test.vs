@@ -6,8 +6,8 @@
    (ansatz doc/clojure-model-contract.md 'Refused forms': :mutable-state, :eval, :try-catch), VsM must translate: atoms
    and swap!, eval and try are what VS programs and the corpus do. The answer is in the short form (one vector per
    constructor, its head the constructor's name); vs.vsm.model/term makes the kernel term, which the kernel types as
-   VsM.E. One number mode (PLAN §9 point 8): a definition in a namespace marked {:vs/lang true} is refused by name,
-   :lang-namespace, because its compiled numbers are JavaScript's and VsM claims only Clojure's. A form outside the
+   VsM.E. Numbers are Clojure/JVM's only (PLAN §9 point 8): the translator does not read the namespace marker and has no
+   reason or tag for the marked model; a marked definition translates like any other (unit N removes the marker). A form outside the
    subset is refused BY NAME — a reason keyword and the form — never translated silently and never dropped. Red today:
    src/vs/vsm/ does not exist."
   (:require [clojure.test :refer [deftest is testing]]
@@ -27,7 +27,7 @@
     (is (nil? (:refused r)))
     (is (= :lam (first (:entry (:term r)))))
     (is (contains? (prim-ops (:term r)) :add))
-    (is (not (contains? (:term r) :mode)) "one number mode: a program carries no mode")))
+    (is (not (contains? (:term r) :mode)) "Clojure/JVM numbers only: a program carries no mode")))
 
 (deftest loop-recur-translates
   (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]
@@ -61,12 +61,16 @@
         env (m/env)]
     (is (k/defeq? env [:const "VsM.E" []] (k/infer env (m/term entry))))))
 
-;; ── NEGATIVE: refused by name
-(deftest a-lang-namespace-def-is-refused-by-name
-  ;; vs.core is {:vs/lang true} (core.vs; docs/build.md:171-176); vs.core/smoke-c is core.vs:385, (defn smoke-c [] 42)
+(deftest a-marked-def-carries-no-tag
+  ;; vs.core still carries the marker today (unit N removes it); the translator neither refuses nor tags it.
+  ;; vs.core/smoke-c is core.vs:385, (defn smoke-c [] 42)
   (let [r (tr/translate-def 'vs.core/smoke-c)]
-    (is (nil? (:term r)))
-    (is (= :lang-namespace (get-in r [:refused :reason])))))
+    (is (some? (:term r)))
+    (is (nil? (:refused r)))
+    (is (= "src/vs/core.vs" (:source r)))
+    (is (not-any? #(contains? (:term r) %) [:mode :lang :marker]) "no mode and no tag for the marked model")))
+
+;; ── NEGATIVE: refused by name
 
 (deftest interop-is-refused-by-name
   (let [r (tr/translate-form '(fn [s] (.length s)))]
