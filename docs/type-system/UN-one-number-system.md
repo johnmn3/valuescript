@@ -1,7 +1,7 @@
 # Unit N — one number system, at full speed
 
 Written 2026-12-11, 11:00 AM–12:30 PM ET, from the dev branch head (later than `73cc31ba0f2`; main `0b3ad8fd4e0` plus
-docs). Every file:line below was read at that tree. Where a claim was not checked by reading or running, it says NOT
+docs); revised 12:40–1:30 PM ET at `9353b831bf1` for the layer ruling (wasm, then Clojure, then ClojureScript). Every file:line below was read at that tree. Where a claim was not checked by reading or running, it says NOT
 VERIFIED. No time estimate is given (rule 19).
 
 ## 0. The unit in one paragraph
@@ -9,23 +9,30 @@ VERIFIED. No time estimate is given (rule 19).
 Today two number models share the compiler, chosen by the `ns` form: a namespace whose attr-map carries the marker
 `{:vs/lang true}` gets JavaScript's numbers (VSv1's base: a division is a double, 32-bit bit operations, `=` across
 categories, `count` and `subs` in bytes), and every other namespace gets Clojure's. The compiler itself, the toolchain,
-the shims and the apps are written in the first; user programs run in the second. Unit N makes Clojure on the JVM the
-only model, in every namespace, and makes it fast: a long is an `i64` and a double an `f64` wherever its type is known,
-checked arithmetic is the wasm instruction plus an inline overflow test with the throw out of line, and a block is
-built only where a number is stored (B9). Then it moves all marked files onto that model, file by file, in dependency
-order, and deletes the marker and the second model from the compiler.
+the shims and the apps are written in the first; user programs run in the second. Unit N replaces both with one model,
+in every namespace, decided op by op in John's order: **wasm's instruction where the operation is one, then Clojure's
+(JVM 1.12), then ClojureScript's**. So `+ - * inc dec` on longs wrap (`i64.add/sub/mul`) and throw nothing; overflow
+checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`); `/` keeps Clojure's Ratio; `=`, `hash` and
+printing are Clojure's; strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
+block is built only where a number is stored (B9). After nativization (vs-aot: wasm → C → native) a wrapping add, sub
+or mul is one machine instruction with no branch (§2.2a). Then the unit moves all marked files onto that model, file by
+file, in dependency order, and deletes the marker and the second model from the compiler.
 
-The plan's row (PLAN.md §8), verbatim:
+The plan's row (PLAN.md §8 at `9353b831bf1`), verbatim:
 
-> | N | **One number system, at full speed** (§3a): Clojure/JVM semantics in every namespace, a number a machine word wherever its type is known, checked arithmetic inline, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
+> | N | **One number system, at full speed** (§3a): wasm's number semantics first, then Clojure's, then ClojureScript's, in every namespace; a number a machine word wherever its type is known, `+ - *` the bare instruction, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; the compiler off the marked model (receipt §6: `quot` ×121, `=` ×1,300 slower there today); untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
 
 The rulings that bind the design (John, 2026-12-11, verbatim): "Yeah, we need to add a phase to unfuck VS wrt the whole
 dual number system. We need one number system that allows us to go at maximum speed. Now is the time to make a number
 system that goes a maximum velocity." · "No, we're not going to have a language where `{:vs/lang true}` is in some
 place somewhere. We'll never be doing that ever, despite that we're accidentally doing it now. VSv1 was built on JS. We
-ported it to wasm. We want Clojure/JVM number semantics though." Still in force: no tagged word and no NaN-boxing
-(P3-immediates §3); no persistent layout change (P3 §4); numbers are typed machine words, read by views; a block only
-at the store boundary (B9).
+ported it to wasm. We want Clojure/JVM number semantics though." · and, later the same day, the ruling that orders the
+layers: "To be clear, we'll want to default to the maximum speed that wasm allows, for our number system. We compile
+wasm to native code, so perhaps we want the number system to be most amenable to whatever happens at that nativization
+stage, but in general we'll default to wasm number semantics, then clojure number semantics, then cljs semantics."
+Still in force: no tagged word and no NaN-boxing (P3-immediates §3); no persistent layout change (P3 §4); numbers are
+typed machine words, read by views; a block only at the store boundary (B9). PLAN §9 point 4 is DECIDED by the order:
+`+ - *` keep their operands' type (never a union); integer `/` is the one value-dependent result left.
 
 ## 1. What exists today
 
@@ -99,11 +106,16 @@ at the store boundary (B9).
   and the `unchecked-*-int` family but `unchecked-multiply-int` (op 34); `int` / `short` / `byte` of a long; `quot rem
   mod` with a double operand; `compare` and `hash` of a long. `num-double` itself is also the emitter's double box
   constructor (jit_wasm.vs 4878, 6638, 6992).
-- **The overflow message.** Mode 0 of `l_addsub` / `l_mul` (Clojure's checked ops) raises `nr_ovf`, "integer overflow"
-  (`program_runtime.vs:3701`, 3919, 3930); `nr_lovf` "long overflow" (3703) is mode 3. JVM Clojure 1.12.0 answers
-  "long overflow" for `+ - * inc dec` and negation (§2.1, run this session). Read from source only; `bin/vs -e` did not
-  answer within 20 s here, so it is NOT VERIFIED by execution. Re-derive it at the pin before fixing (CLAUDE.md,
-  "Phantom defects").
+- **The kernel's long modes.** `l_addsub` / `l_mul` (`program_runtime.vs:3911-3935`) take a mode: 0 Clojure's checked
+  `+ - *` (raises `nr_ovf`, "integer overflow", 3701, 3919, 3930), 1 promoting (`+'`), 2 wrapping (`unchecked-*`), 3
+  java.lang.Math's `*Exact` (raises `nr_lovf`, "long overflow", 3703). Mode 3 is what `vs.core/num-addx` / `num-subx` /
+  `num-mulx` / `num-negx` export (`program_runtime.vs:4359-4362`). Under the layer ruling the rows `num-add`, `num-sub`,
+  `num-mul`, `num-inc`, `num-dec` and unary `num-sub` take mode 2 (§2.4), so an untyped `+` answers what a typed one
+  does.
+- **The checked functions already exist, slowly.** `clojure.math/add-exact` … `negate-exact`, `floor-div`, `floor-mod`
+  (`src/clojure/math.vs:47-54`) call `java.lang.Math` (`src/java/lang/Math.vs:61-76`), which calls
+  `java.lang.StrictMath` (`src/java/lang/StrictMath.vs:1264-1269`: a `-longs!` operand check, then `vs.core/num-addx`
+  …). Three frames and a check around one kernel row; no rung arm reads `num-addx` (`w5-rung-opname`, 3532–3565).
 
 ### 1.3 What the marked code relies on
 

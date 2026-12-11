@@ -586,7 +586,7 @@ marker.
 | `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
 
-Two notes. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
+Three notes. The op keywords in `vsm_model_test.vs` (`:add-promoting`, `:shift-left`, `:double->long`, `:equals`, `:num-equals` and the rest) are placeholders until step 0 fixes the `VsM.Op` list. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
 serves `:proc` (§7 Q8). Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
 
 ## 5. The measurements
@@ -608,7 +608,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | unit | what crosses | direction |
 | --- | --- | --- |
 | 0 | the VsM census row: the special forms and core ops the corpus reaches, per definition | 0 → 6 (step 0) |
-| 1 | the type table's `:name` vocabulary and the inference rules, as data, one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover. Unit 1's `Arith` class and VsM's numbers are both Clojure/JVM's | 1 → 6 |
+| 1 | the type table's `:name` vocabulary and the inference rules, as data, one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover. Unit 1's `Arith` class and VsM's numbers both follow PLAN §3a | 1 → 6 |
 | 3 | the effect labels and the ownership classes with their rules: `VsM.Row`, `VsM.Own`, theorem 2 | 3 → 6 |
 | 4 | the capability labels, the constraint forms, and the ceiling semantics of `eval` and the resolvers: `VsM.evalf`, `VsM.rowOf`, theorem 5. Unit 4's runtime check and `VsM.rowOf` must agree on the differential rows that call `eval` | 4 ↔ 6 |
 | 5 | the fusion law names in a certificate = the `VsM.Rule` constructors; theorem 3's instances are what a certificate cites, checked by `vs.vsm.kernel` from step 10 on | 6 → 5 |
@@ -631,11 +631,11 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    marker. Every corpus file carries it today. **Recommend** landing step 10 after unit N, when no corpus file carries
    it. If step 10 must land first, then NOT VERIFIED: that the builder compiles an unmarked corpus file, and that a
    marked caller calls it correctly. That would be checked on the step-10 probe pair before anything else.
-4. **Strings.** VsM's strings are lists of UTF-16 code units, the units the JVM's `String.length`, and so Clojure's
-   `count`, counts. The marked model counts bytes (`docs/semantics.md:6-20`). NOT VERIFIED: what an unmarked VS
+4. **Strings.** VsM's strings are lists of UTF-16 code units. PLAN §3a has `count` count chars, the units the JVM's
+   `String.length` counts; the marked model counts bytes (`docs/semantics.md:6-20`). NOT VERIFIED: what an unmarked VS
    namespace's `count` counts today for text outside ASCII. **Recommend** that the differential pin it with string rows
-   past U+007F and past U+FFFF. A disagreement there is a compiler defect against the JVM semantics PLAN §9 point 8
-   decided, so it goes to unit N, not into the model.
+   past U+007F and past U+FFFF. A disagreement there is a compiler defect against PLAN §3a, so it goes to unit N,
+   not into the model.
 5. **Doubles.** A CIC model of IEEE 754 is large. **Recommend** doubles as 64-bit patterns, with each double op a
    `noclaim` until it is defined at the bit level. The claim stays one-way; the census says which double ops the corpus
    reaches.
@@ -653,3 +653,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 10. **How large the checker is.** The size is unknown until step 1 measures it. The reference is ansatz's 9,339 lines
     of Java (measured), which also hold what the subset leaves out: nested inductives, quotients, and the elaborator's
     support. **Recommend** keeping the kernel to §2.2's subset and putting everything else above it, untrusted.
+11. **`quot` of −2^63 by −1.** PLAN §3a makes `quot` `i64.div_s` and says the divide-by-zero trap surfaces as Clojure's
+    exception. `i64.div_s` also traps on −2^63 / −1, where JVM Clojure answers −2^63 (Java's `Long.MIN_VALUE / -1`).
+    §3a does not say which answer VS gives there. **Recommend** that PLAN §3a decide it. Until then VsM answers
+    `noclaim` for that input, and the differential carries the row so the decision is pinned when it lands.

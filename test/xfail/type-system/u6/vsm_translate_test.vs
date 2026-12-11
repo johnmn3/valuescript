@@ -6,7 +6,7 @@
    (ansatz doc/clojure-model-contract.md 'Refused forms': :mutable-state, :eval, :try-catch), VsM must translate: atoms
    and swap!, eval and try are what VS programs and the corpus do. The answer is in the short form (one vector per
    constructor, its head the constructor's name); vs.vsm.model/term makes the kernel term, which the kernel types as
-   VsM.E. Numbers are Clojure/JVM's only (PLAN §9 point 8): the translator does not read the namespace marker and has no
+   VsM.E. Numbers have one semantics (PLAN §3a): the translator does not read the namespace marker and has no
    reason or tag for the marked model; a marked definition translates like any other (unit N removes the marker). A form outside the
    subset is refused BY NAME — a reason keyword and the form — never translated silently and never dropped. Red today:
    src/vs/vsm/ does not exist."
@@ -27,7 +27,7 @@
     (is (nil? (:refused r)))
     (is (= :lam (first (:entry (:term r)))))
     (is (contains? (prim-ops (:term r)) :add))
-    (is (not (contains? (:term r) :mode)) "Clojure/JVM numbers only: a program carries no mode")))
+    (is (not (contains? (:term r) :mode)) "one number semantics: a program carries no mode")))
 
 (deftest loop-recur-translates
   (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]

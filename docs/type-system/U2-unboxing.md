@@ -330,7 +330,8 @@ fast path that exists for them: a per-file emit of `jit_wasm.vs` / `backend.vs` 
    - Turns green: the `^:unboxed` positive rows of `u2_loop_carry_test.vs`.
    - The refusal test is §7 Q3.
 7. **Answers** across steps 3–5: `u2_answers_test.vs` green, and the whole of `test/vs/` green on the probe pair, with
-   the battery's `RESULT:` line read.
+   the battery's `RESULT:` line read. `long-arithmetic-wraps` needs unit N's §3a ops in the same pair (or an earlier
+   landing). Until then it is red by design, and that is the only u2 row unit 2 alone cannot turn green.
 8. **(P) the probe pair**, then **(L) the landing**. The four rows are measured on the landed pair (§5). The tests move
    from `test/xfail/type-system/u2/` to `test/vs/` in the commit that turns each green (`test/xfail/type-system/README.md`).
    Unit 8 later retires T1's shape premise (`w5-t1-plan`'s "exactly one slab-offset binding") in its own commit.
@@ -343,7 +344,7 @@ fast path that exists for them: a per-file emit of `jit_wasm.vs` / `backend.vs` 
 | `u2_loop_carry_test.vs` | TS-U2.2 TS-U2.3 | Every row checks its answer, and that the 100,000 extra iterations from n = 100,000 to 200,000 (every index past 65,535) grow the allocated blocks by at most 4: <br>- `vec-nth-carry-allocates-nothing-per-iteration`: the prim_rows row verbatim <br>- `a-long-past-i32-stays-an-i64`: elements 3,000,000,000, the sum past i32; today it takes the bail <br>- `two-carries-in-one-loop`: T1's `no-acc` <br>- `a-multiply-mod-carry`: a feed other than `+` / `-`, answer equal to the hand-hinted loop <br>- `a-double-carry-over-any-reads`: answer 5.0E7 exact <br>- `double-add-and-closure-call-stay-free`: the two plan rows, as no-regression pins <br>- `a-double-mid-stream-still-bails-correctly`: 11.5, a Double <br>- `unboxed-claim-holds`: a `^:unboxed` defn answers and grows nothing | 2, 3, 6 |
 | `u2_call_edge_test.vs` | TS-U2.4 TS-U2.5 | Allocation rows: <br>- `a-long-crosses-a-call-edge-unboxed`: a self-recursive callee (not a template) called with every argument past 65,535, growth ≤ 4 <br>- `a-double-crosses-a-call-edge-unboxed`: equal to the same operations written inline <br>- `a-protocol-call-on-a-proven-type`: the protocol-mono row, growth ≤ 4 <br>Generic entry: <br>- `any-call-sites-take-the-generic-entry`: apply, the Var's value, a fn read from a vector, `map`; Ratio 7/2, BigInt 3N, Double 4.5, a Long past i32, nil → NullPointerException, a string → an exception | 4, 5 |
 | `u2_redef_test.vs` | TS-U2.6 | The values are captured at top level in run order, as `redef_test.vs` does: <br>- `a-redefined-callee-retires-its-instance`: a caller compiled while the callee returned longs answers the second def's Doubles (5050 → 7575.0), and a caller written after both answers 7575.0 <br>- `with-redefs-reaches-a-redef-callee`: 5050 / 2475.0 / 5050 <br>- `alter-var-root-reaches-the-caller`: NOT VERIFIED on today's pair for a plain defn, kept because Clojure answers it | 4, 5 |
-| `u2_answers_test.vs` | TS-U2.7 | Clojure's answers, unchanged through typed entries and carries: <br>- `long-overflow-throws` (+ and * in an instance; a long carry past i32) <br>- `unchecked-wraps` <br>- `division-answers-by-value` (3/2, a Long 2, 5N from a carry) <br>- `max-min-answer-the-winning-operand` <br>- `quot-and-category` <br>- `an-integral-double-stays-a-double` <br>- `equality-keeps-categories` (`=` false, `==` true for 1 and 1.0) | 3, 5, 7 |
+| `u2_answers_test.vs` | TS-U2.7 | PLAN §3a's answers, the same through typed entries, carries and the generic path: <br>- `long-arithmetic-wraps`: + and inc past MAX in an instance give MIN; * of 3037000500 by itself in an instance gives -9223372036709301616; a long carry reaching 2^63 gives MIN; no throw <br>- `unchecked-wraps` (the same answers as `+`) <br>- `promotion-is-by-name`: `+'` past MAX gives 9223372036854775808N <br>- `division-answers-by-value` (3/2, a Long 2, 5N from a carry) <br>- `max-min-answer-the-winning-operand` <br>- `quot-and-category` (including `(quot 1 0)` throwing ArithmeticException, the trap surfaced; MIN/-1 not pinned, §7 Q6) <br>- `an-integral-double-stays-a-double` <br>- `equality-keeps-categories` (`=` false, `==` true for 1 and 1.0) | 3, 5, 7 (with unit N's semantics landed) |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
@@ -422,3 +423,8 @@ Commands:
    "Ledgers move with the work"):
    - the counts in PLAN §1 (134 / 59 → 158 / 71 at `73cc31ba0f2`);
    - row 2's baselines (§5 above: met, or at parity since 2026-12-02).
+6. **`quot` / `rem` of `Long/MIN_VALUE` by -1.** Under §3a these are `i64.div_s` / `i64.rem_s`, and wasm traps on
+   MIN/-1. JVM Clojure answers -9223372036854775808 and 0, with no throw (UN §2.1). §3a's order (wasm's answer first)
+   would make this a trap, but §3a names only division by zero as a trap that surfaces. **Recommend** unit N decide it
+   and pin it. The cheapest answer that keeps Clojure's result is a `b == -1` arm in front of `i64.div_s`: one compare,
+   not taken on the hot path. This unit pins nothing for MIN/-1 until then.

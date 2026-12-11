@@ -4,7 +4,7 @@
    2026-12-11 (PLAN §7): 'This is to be built in VS. I'm okay with using lean and foreign bits for that check step. But
    otherwise all of our stuff is built in VS.' So: ansatz is not vendored (it is the design reference; vs recheck
    fetches it by commit into the cache home, never into the tree), src/vs/vsm/ holds only .vs, no VsM file carries
-   the namespace marker (PLAN §9 point 8: Clojure/JVM numbers only), no bash or Python file serves VsM, and only vs.vsm.recheck — the
+   the namespace marker (PLAN §3a: one number semantics), no bash or Python file serves VsM, and only vs.vsm.recheck — the
    one foreign step — spawns a process. Red today: src/vs/vsm/ does not exist, so the listing deftests fail first."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
@@ -36,7 +36,7 @@
 (deftest no-vsm-file-carries-the-marker
   (doseq [n (vsm-files)]
     (testing n
-      (is (not (str/includes? (ns-form-text (str "src/vs/vsm/" n)) ":vs/lang")) "Clojure/JVM numbers only"))))
+      (is (not (str/includes? (ns-form-text (str "src/vs/vsm/" n)) ":vs/lang")) "one number semantics, PLAN §3a"))))
 
 (deftest no-bash-or-python-for-vsm
   ;; CLAUDE.md: "No bash or Python in the pipeline"; the verbs' programs are toolchain/vs-prove.vs, toolchain/vs-recheck.vs

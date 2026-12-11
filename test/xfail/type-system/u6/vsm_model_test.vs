@@ -3,9 +3,9 @@
 (ns vsm-model-test
   "U6 steps 3-4 (docs/type-system/U6-vsm-model.md §2.3, §2.6): VsM's universe, heap, cost vector and evaluator, declared
    in .vs (vs.vsm.model), checked by the .vs kernel (vs.vsm.kernel), and run by vs.vsm.run — a call-by-value evaluator
-   of the kernel's own VsM.eval definition, not a second model. Clojure/JVM numbers only (PLAN §9 point 8): a small
+   of the kernel's own VsM.eval definition, not a second model. The one number semantics of PLAN §3a (wasm's instruction, then Clojure's): a small
    long allocates nothing, a long past the permanent box range is charged one box (an upper bound: program_runtime.vs
-   cbox_i32 / mk_lng), a long overflow throws, a long division that does not divide is a Ratio. THE TALLY
+   cbox_i32 / mk_lng), a long add wraps (i64.add) and throws nothing, quot by zero throws, a long division that does not divide is a Ratio. THE TALLY
    (docs/memory-model.md §THE TALLY, L24): a let-bound literal is freed at its fn body's toss and a returned one survives
    it. A type error is `stuck`, never `done`. NEGATIVE: what the model does not cover answers no claim (`noclaim` /
    `timeout`), never a value. The last deftest pins the runner to the kernel: one closed evaluation, stated as an Eq of
@@ -46,7 +46,7 @@
     (is (= 16 (count (get-in (run (lng 0)) [:cost :allocs]))) "one count per vs.memstat class")))
 
 (deftest there-is-no-mode
-  ;; Clojure/JVM numbers only (PLAN §9 point 8): a program carries no mode, and VsM declares no VsM.Mode
+  ;; one number semantics (PLAN §3a): a program carries no mode, and VsM declares no VsM.Mode
   (let [env (m/env)]
     (is (= ["code" "vars"] (k/fields env "VsM.Prog")))
     (is (thrown? Exception (k/infer env [:const "VsM.Mode" []])))))
@@ -65,18 +65,50 @@
     (is (= 1 (allocs r))))
   (is (= 0 (allocs (run (prim :add (lng -1025) (lng 1))))) "-1024 is in the table"))
 
-(deftest overflow-throws
-  ;; the class is the one the differential check pins against the compiled program (§2.6)
+;; PLAN §3a, op by op: wasm's instruction where there is one, Clojure's where wasm has none
+(deftest overflow-wraps
+  ;; + is i64.add: it wraps, as Clojure's unchecked-add does, and throws nothing
   (let [r (run (prim :add (lng 9223372036854775807) (lng 1)))]
     (is (= :done (:ans r)))
-    (is (str/includes? (str (:thrown r)) "ArithmeticException"))
-    (is (nil? (:value r)))))
+    (is (= -9223372036854775808 (:value r)))
+    (is (nil? (:thrown r))))
+  (is (= 9223372036854775807 (:value (run (prim :sub (lng -9223372036854775808) (lng 1))))))
+  (is (= 0 (:value (run (prim :mul (lng 4294967296) (lng 4294967296))))) "2^32 · 2^32 wraps to 0"))
+
+(deftest quot-by-zero-throws
+  ;; quot is i64.div_s; its divide-by-zero trap surfaces as Clojure's exception
+  (let [r (run (prim :quot (lng 7) (lng 0)))]
+    (is (= :done (:ans r)))
+    (is (str/includes? (str (:thrown r)) "ArithmeticException")))
+  (is (= -3 (:value (run (prim :quot (lng -7) (lng 2))))) "truncates toward zero")
+  (is (= -1 (:value (run (prim :rem (lng -7) (lng 2))))) "rem takes the dividend's sign"))
 
 (deftest long-division-is-a-ratio
+  ;; wasm has no rational division: Clojure's answer
   (let [r (run (prim :div (lng 1) (lng 2)))]
-    (is (= (/ 1 2) (:value r)) "a Ratio, as on the JVM; never 0.5")
+    (is (= (/ 1 2) (:value r)) "a Ratio, never 0.5")
     (is (pos? (allocs r)) "a Ratio is a block (bexact)"))
   (is (= 2 (:value (run (prim :div (lng 4) (lng 2))))) "an exact division is a long"))
+
+(deftest promoting-add-is-a-bigint
+  ;; +' is Clojure's: it promotes past the long range instead of wrapping
+  (let [r (run (prim :add-promoting (lng 9223372036854775807) (lng 1)))]
+    (is (= :done (:ans r)))
+    (is (= "9223372036854775808" (str (:value r))))
+    (is (pos? (allocs r)) "a BigInt is a block (bexact)")))
+
+(deftest shifts-take-the-count-mod-64
+  (is (= 2 (:value (run (prim :shift-left (lng 1) (lng 65))))) "i64.shl: 65 mod 64 is 1"))
+
+(deftest double-to-long-saturates
+  ;; i64.trunc_sat_f64_s, as Java's (long) cast
+  (let [big (prim :mul-double (prim :long->double (lng 9223372036854775807)) (prim :long->double (lng 4)))]
+    (is (= 9223372036854775807 (:value (run (prim :double->long big)))))))
+
+(deftest equality-across-categories-is-false
+  ;; = is Clojure's: false across categories; == is the numeric compare
+  (is (false? (:value (run (prim :equals (lng 1) (prim :long->double (lng 1)))))))
+  (is (true? (:value (run (prim :num-equals (lng 1) (prim :long->double (lng 1))))))))
 
 ;; ── the tally: scopes, holds, drops, the toss
 (def let-count-code

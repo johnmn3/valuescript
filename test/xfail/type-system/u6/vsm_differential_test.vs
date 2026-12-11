@@ -8,7 +8,8 @@
    :model-bug :resource, then the cost verdict (:cost-bug when a measured class count exceeds the model's: the model's
    cost is an upper bound, one-directional as its values are). A row carries the compiled fn and its form, so no eval
    is needed. NEGATIVE: a deliberately wrong model (:mutant) must read model-bug > 0 — a check that cannot fail is no
-   check — and a long overflow, which Clojure/JVM numbers throw, is :throws on both sides, never a bug. Red today:
+   check — and a long overflow wraps on both sides (PLAN §3a: + is i64.add), :agree, never :throws. The wrap rows and
+   the seed rows' wrap edges agree only after unit N: today's compiler throws on long overflow. Red today:
    src/vs/vsm/ does not exist."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is]]
@@ -43,8 +44,8 @@
     (is (every? #(contains? (:tally r) %) [:holds :drops :freed]))))
 
 (deftest the-observer-reports-a-throw-by-class
-  ;; this namespace carries no marker: a long overflow throws (docs/semantics.md:6-20)
-  (let [r (obs/observe (fn [x] (+ x 1)) [9223372036854775807])]
+  ;; quot is i64.div_s; its divide-by-zero trap surfaces as ArithmeticException (PLAN §3a)
+  (let [r (obs/observe (fn [x] (quot x 0)) [7])]
     (is (string? (get-in r [:result :thrown])))
     (is (nil? (get-in r [:result :ok])))))
 
@@ -69,12 +70,18 @@
   (let [c (chk/check-rows (mapv #(assoc % :mutant :add-off-by-one) (take 1 rows)))]
     (is (pos? (:model-bug c)))))
 
-(deftest overflow-is-a-throws-not-a-bug
+(deftest overflow-wraps-on-both-sides
+  ;; green after unit N; and quot of -2^63 by -1 is the open input (U6 §7 Q11): no claim until PLAN §3a decides it
   (let [row {:fn (fn [x] (+ x 1)) :form '(fn [x] (+ x 1)) :params '[[x :long]] :runs 1
              :inputs [[9223372036854775807]] :max-no-claim 0.0}
         c (chk/check-rows [row])]
-    (is (= 1 (:throws c)) "both sides throw ArithmeticException")
-    (is (= 0 (:model-bug c)))))
+    (is (= 1 (:agree c)) "both sides answer -9223372036854775808")
+    (is (= 0 (:throws c)) "nothing throws: checked arithmetic is asked for by name")
+    (is (= 0 (:model-bug c))))
+  (let [row {:fn (fn [x y] (quot x y)) :form '(fn [x y] (quot x y)) :params '[[x :long] [y :long]] :runs 1
+             :inputs [[-9223372036854775808 -1]] :max-no-claim 1.0}
+        c (chk/check-rows [row])]
+    (is (= 1 (:no-claim c)) "the model makes no claim on the input PLAN §3a leaves open")))
 
 (deftest the-verdict-line-is-printed
   (let [l (chk/verdict-line {:rows 3 :agree 50 :throws 2 :no-claim 0 :model-bug 0 :cost-bug 0 :resource 0})]
