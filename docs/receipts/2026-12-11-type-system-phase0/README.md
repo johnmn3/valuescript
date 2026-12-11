@@ -45,7 +45,32 @@ test-suite firing census runs once that trace exists.
 
 ## 3. The scoreboard
 
-SCOREBOARD_SECTION
+`bin/vs bench` (the pack's front), 10:36–10:46 AM ET, tree 898c6c767f93 (main plus docs only; the shipped pair, builder
+53e611a8919c290b), Intel Xeon 2.10 GHz, 4 cores; VS at n = 100,000 × 3, JVM (OpenJDK 21.0.13.1) at n = 1,000,000 × 3.
+All 34 rows agree with the JVM. The full table is in `scoreboard.log`. The rows unit 1–5 aim at:
+
+| row | VS ns | ÷ JVM | unit |
+|---|---|---|---|
+| multimethod-call | 303.0 | ×13.1 | 2 (dispatch on a proven type) |
+| kw-lookup | 82.4 | ×11.1 | 2 |
+| vec-conj | 378.6 | ×10.7 | 3 (in place when owned) |
+| record-field | 50.5 | ×9.7 | 2 |
+| map-assoc | 1,025.6 | ×8.9 | 3 |
+| map-get-int | 176.7 | ×6.4 | 2 |
+| str-concat | 378.7 | ×5.5 | 3 |
+| vec-assoc | 360.9 | ×4.6 | 3 |
+| vec-nth | 41.3 | ×3.6 | 2 |
+| vec-reduce | 12.8 | ×2.1 | 5 |
+| stored-map2 / stored-record / stored-vec2 | 2,732 / 1,780 / 2,088 | ×88 / ×84 / ×72 | 3 (beside the headline) |
+
+Rows at or under the JVM (pins for no regression): double-add ×0.970, closure-call ×0.038, protocol-mono ×0.131,
+lazy-map-reduce ×0.071, and the never-build rows alloc-vec2 / alloc-map2 / record-new at ×0.002.
+
+The 12-07 board (`docs/receipts/scoreboard-2026-12-07.txt`) read vec-nth 99.7 ns and protocol-mono 313 ns; today's
+41.3 and 0.697 are on a different machine and pair, so they set the baseline and are not a delta of this work.
+
+`--out docs/receipts/…/scoreboard.tsv` failed ("No such file or directory", rc 1) after the table printed: the board
+does not resolve a relative `--out` against the caller's directory. Listed in §5.
 
 ## 4. The pipeline rows
 
@@ -53,6 +78,8 @@ PIPELINE_SECTION
 
 ## 5. Defects found while measuring
 
+- **`vs bench --out <relative path>` fails after the run** with "No such file or directory": the path is not resolved
+  against the caller's working directory, so the rows file is lost (the table still prints).
 - **`vs bench --help` runs the bench instead of printing help.** Two attempts piped to `head` had to be stopped.
 - **A box that pulled across a front change kept its old front.** The installed front here was stamped 1552372a (the
   branch before its fast-forward to main), and `vs bench` failed with "unknown verb 'bench'". That is the explicit-upgrade
