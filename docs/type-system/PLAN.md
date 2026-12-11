@@ -149,7 +149,7 @@ velocity." · "We want Clojure/JVM number semantics though." · "No, we're not g
 `{:vs/lang true}` is in some place somewhere."
 
 **What exists.** Two number models share the compiler, chosen per namespace (§9 point 8): Clojure's for a user
-namespace, JavaScript's (left over from VSv1's JavaScript base) for one marked `{:vs/lang true}`, which is 711 files,
+namespace, JavaScript's (left over from VSv1's JavaScript base) for one marked `{:vs/lang true}`, which is 709 source files,
 the whole compiler among them. The same marker also makes `count` and `subs` count bytes. A number is a wasm local only
 where the rung or an inlined call types it; elsewhere it is a 32-byte block (P3-immediates §1, B1–B10: a long ≥ 65,536
 crossing a call, every return, every fn-value argument, every element read, untyped arithmetic at 775–838 ns an add
@@ -174,7 +174,12 @@ rulings that hold (no tagged word, P3 §3; no persistent layout change, P3 §4):
 - the type table (unit 1) is what says a value is a long or a double. Until it lands the rung's own typing serves, so
   unit N does not wait for it.
 
-**Done bar.** `git grep ':vs/lang'` finds nothing, and the compiler has one number path (`num-ns?`'s marker test,
+**The marker decides more than numbers** (UN §1, §7): def metadata (`analyzer.vs:1976`), `declare` (2055,
+`vs-declare-lang`), the arity refusal (2715) and the Java string arms (4966, 5228, 20495–20514). Each gets one rule,
+Clojure's, and the marker goes with all of them.
+
+**Done bar.** No source file carries the marker (`git grep -l ':vs/lang'` finds none outside `docs/type-system/` and
+`docs/receipts/`, which describe the removal), and the compiler has one number path (`num-ns?`'s marker test,
 `text-chars-ns?` and the two-model section of `docs/semantics.md` are gone). Every number row of the scoreboard is at or
 under the JVM. A new row set, one per operation (checked and unchecked add, mul, `quot`, `/` to Ratio, bit ops, `=` /
 `==`, double math, long ↔ double), runs against the JVM with agreeing answers. The suite passes, and every answer that
@@ -385,7 +390,7 @@ hand gate does not move its rows is reported as such and dropped.
 | # | unit | done when | rows it must move (cited baselines) |
 | --- | --- | --- | --- |
 | 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
-| N | **One number system, at full speed** (§3a): Clojure/JVM semantics in every namespace, a number a machine word wherever its type is known, checked arithmetic inline, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
+| N | **One number system, at full speed** (§3a): Clojure/JVM semantics in every namespace, a number a machine word wherever its type is known, checked arithmetic inline, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; the compiler off the marked model (receipt §6: `quot` ×121, `=` ×1,300 slower there today); untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `f1-purity` (and the dead `purity-infer`). Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's state, built by a constructor, takes the in-place path (the archaeology's miss that remains) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
@@ -431,8 +436,9 @@ needs unit 1's representation and units 3 and 5; U7 §4).
    "VSv1 was built on JS. We ported it to wasm. We want Clojure/JVM number semantics though."). Today two models share
    the compiler (`docs/semantics.md` §"Which namespaces get the language's model"): a user namespace gets Clojure's
    numbers, and a namespace marked `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations,
-   `count` in bytes), left over from VSv1's JavaScript base. MEASURED 2026-12-11: 711 tracked files carry the marker
-   (src/vs 213, src/java 184, src/edit 45, bazel/rules_vs 28, src/veil 27, src/clojure 24, src/js 18, tests the rest),
+   `count` in bytes), left over from VSv1's JavaScript base. MEASURED 2026-12-11: 709 `.vs` / `.clj` / `.cljc` /
+   `.cljs` files carry the marker (738 tracked files with docs and scripts; src/vs 213, src/java 184, toolchain 81,
+   src/edit 45, bazel/rules_vs 28, src/veil 27, src/clojure 24, src/js 18, src/goog 10, src/engine 6, tests the rest),
    all thirteen corpus files among them. The marker is not a mode the types describe or a reason they carry: the type
    system knows Clojure's numbers only, and unit N (§8) removes the marker and the second model from the compiler.
 
