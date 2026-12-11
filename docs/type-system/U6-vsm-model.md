@@ -5,8 +5,9 @@ in PLAN §7: "Why bash? Why isn't it built into vs? I asked that this be part of
 VS. I'm okay with using lean and foreign bits for that check step. But otherwise all of our stuff is built in VS." · On
 numbers (PLAN §9 point 8): "No, we're not going to have a language where `{:vs/lang true}` is in some place somewhere.
 We'll never be doing that ever, despite that we're accidentally doing it now. VSv1 was built on JS. We ported it to
-wasm. We want Clojure/JVM number semantics though." replikativ/ansatz `1611f9a4c1705ad8c74dc96625c74a683ed25a72` (cloned read-only at `/home/user/ext/ansatz`) is
-the design reference and nothing more. Every file, line and name below was read this session; what was not is marked
+wasm. We want Clojure/JVM number semantics though." · and, refining it (PLAN §3a, at `9353b831bf1`): "we'll default
+to wasm number semantics, then clojure number semantics, then cljs semantics". replikativ/ansatz
+`1611f9a4c1705ad8c74dc96625c74a683ed25a72` (cloned read-only at `/home/user/ext/ansatz`) is the design reference and nothing more. Every file, line and name below was read this session; what was not is marked
 NOT VERIFIED. No number here is an estimate (rule 19). The baselines unit 0 measures are written "unmeasured: phase 0
 receipt".
 
@@ -17,8 +18,10 @@ plus what VS has that Clojure does not: the slab block and its holder count, the
 volatile, var) and the host call. Its evaluation answers a value with a **cost vector** (model steps per operation,
 blocks allocated per size class, holds, drops, frees, peak live blocks, materialized scopes) and a **trace** of memory
 and host events. Its claims go one way, as CljM's do: the model may decline to answer, never answer wrong. It models
-**Clojure/JVM numbers and nothing else** (PLAN §9 point 8). It has no second mode, no compatibility mode, and no
-refusal reason or tag for the marked model. The marker and the second model leave the compiler in unit N (PLAN §8).
+**the one number semantics of PLAN §3a and nothing else**: wasm's instruction where the operation is one, Clojure's
+where wasm has none, ClojureScript's where neither answers. So `+ - * inc dec` on longs wrap and throw nothing, and
+`/` on integers is a Ratio unless exact. It has no second mode, no compatibility mode, and no refusal reason or tag
+for the marked model. The marker and the second model leave the compiler in unit N (PLAN §8).
 
 Over VsM the unit states the five theorem groups of PLAN §6 and proves them. Everything is `.vs`, in namespaces the
 analyzer requires (`vs.vsm.*`, §2.1), run by `vs`:

@@ -549,7 +549,7 @@ The trace reads only and changes no answer.
 some place somewhere." · "We want Clojure/JVM number semantics though." · "we'll default to wasm number semantics, then
 clojure number semantics, then cljs semantics"; PLAN §3a):
 - The type system has one number model, PLAN §3a's: wasm's instruction where there is one, then Clojure's, then ClojureScript's. `:long :double :ratio :bigint :bigdec`, the `:Num` class
-  and the `:Arith` table (§2.4) mean what they mean on the JVM.
+  and the `:Arith` table (§2.4) mean what PLAN §3a says they mean.
 - The `{:vs/lang true}` marker and its JavaScript-number model are removed by unit N (PLAN §8). The types never describe
   that model and carry no reason for it. No unit 1 file carries the marker.
 - **Order.** Unit 1's syntax, table, prelude and inference (steps 1–4) do not wait for unit N. Typing the corpus (the
