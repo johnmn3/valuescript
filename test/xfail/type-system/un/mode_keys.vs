@@ -1,4 +1,4 @@
-(ns vs.test.un-mode-keys
+(ns un-mode-keys
   "mode-keys <vsroot> <absolute scratch-dir> — THE OVERFLOW MODE IS THE COMMAND LINE'S, AND IT IS A KEY (type-system unit
    N; docs/type-system/UN-one-number-system.md §2.4a; John 2026-12-11: `--long-overflow wrap|throw` is a compile-time
    flag; the coordinator's correction of 2026-12-11: the flag decides the mode, never program text).
