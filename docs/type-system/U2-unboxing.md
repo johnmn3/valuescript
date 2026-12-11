@@ -336,6 +336,66 @@ fast path that exists for them: a per-file emit of `jit_wasm.vs` / `backend.vs` 
    from `test/xfail/type-system/u2/` to `test/vs/` in the commit that turns each green (`test/xfail/type-system/README.md`).
    Unit 8 later retires T1's shape premise (`w5-t1-plan`'s "exactly one slab-offset binding") in its own commit.
 
+### 3.1 Step 1 read against the tree, and the frozen change list (2026-12-11 ET, main `118cc688a50`)
+
+**Unit 1's table is not on main.** `src/vs/analyzer.vs` at `118cc688a50` defines none of `ty-id`, `ty-long?`,
+`ty-double?`, `ty-scalar?`, `ty-in-flight`, `ty-entry-get`, `ty-summary`, `ty-slot-types` (U1 §2.2, §6), and no probe
+pair of unit 1 is landed. Steps 2 and 4–7 wait for it; nothing of theirs is staged.
+
+**Step 1's retirement of `w5-rung-mt-static` is not a substitution.** §2.2 (a) says its callers read `w5-rung-mt` under
+an empty rung env. Read arm for arm (`jit_wasm.vs` 3717 against 3843), the two answer differently on nodes an empty env
+does not neutralize:
+
+| node | `w5-rung-mt-static` | `w5-rung-mt`, empty rung env |
+| --- | --- | --- |
+| a Double literal (`ir-lit-kind` 6) | 0xF3 | -1 (its literal arm answers only `w5-lit-i32?`) |
+| `do` (0x4e444f20) | the body's class | -1 (no arm) |
+| `if` with one arm unclassed | the other arm's class | -1 unless both arms agree (or THE ARM THAT NEVER RETURNS, F3h's served shape, THE STRING EDGE) |
+| `let`, `loop`, interop char code | -1 | `w5-rung-let-mt`, `w5-loop-rung-mt`, 0xF2 for `w5-char-code-at?` |
+| op 0 (`aget`), 32 under F3f, 22–29 under THE BIT DOOR, 35–37, 46/47, 62–64, 69 | -1, or all-long only | the array edge, F3f's long, the bit door, the bit counts, the CAS arms, the division ops, scan16 |
+
+Its only consumer is `w5-rung-test-shape?` (3891), which `w5-rung-scan`'s mode-2 veto reads (3952, 3993): a changed
+answer there changes which frames are rung frames, and so the emitted code of any program with such a test. So the
+retirement is byte-identical only if one of these holds, and neither can be shown without running a builder built from
+the edit:
+
+- (i) `w5-rung-mt` gains the static arms under a marked env (the literal, `do`, the one-arm `if`) and drops the others
+  there: one op table in name, two behaviours by env, every new branch taken only under the mark. Equal by
+  construction, but the gate (§3 step 1) is still the corpus emitted by the probe builder against the shipped pair's;
+- (ii) the differences never reach a test shape in the corpus or the suite: a measurement, the same gate.
+
+The gate needs a builder linked from the edited `jit_wasm.vs`: a probe pair, which the coordinator lands, and the
+unit's one build (rule 22). `scripts/corpus-emit src/vs/jit_wasm.vs` (WHOLE / GAPS) shows only that the edited file
+compiles, not that its output is unchanged. So step 1 is written into the change list below and not staged.
+
+**Step 3's typing suffices on its own** (each carry's class is its init's `w5-rung-mt`, the operands' classes are the
+rung's, no table read), but it has no gate before the probe pair either: `u2_loop_carry_test.vs`'s rows run only on a
+pair built with it. It is in the change list, not staged.
+
+**The change list, frozen for the unit's one probe pair** (§3 step 8), in commit order:
+
+1. **(step 1, now)** `w5-rung-mt-static` retired by (i): a static-env mark in `w5-rung-mt`'s literal, `do` and `if` arms,
+   the env-reading arms answering -1 under it; `w5-rung-test-shape?` reads `(w5-rung-mt n (w5-static-env))`. Gate: the
+   probe builder's corpus emit byte-identical in code to the shipped pair's.
+2. **(step 1, after unit 1)** the ids, predicates and `w6-valtype` through unit 1's names: `w6-mt-long` → `(ty-id ":long")`,
+   `w6-mt-dbl` → `(ty-id ":double")`, `w5-rung-type?` → `ty-scalar?`, every `(= x 0xF2)` / `0xF3` test → `ty-long?` /
+   `ty-double?`, literals as values → `(w6-mt-long)` / `(w6-mt-dbl)`, `w6-valtype` → `(first (ty-in-flight …))`; the twins
+   in `wasm/backend.vs`; `u2_table_census_test.vs`'s `tt/` names → unit 1's. Gate: the same byte identity; census 0.
+3. **(step 2, after unit 1)** `w5-rung-mt`'s IRLocal arm reads `(ty-slot-types name arity)` mapped to the IRFn's slots,
+   before the env and the guard; `w6-valtype` for a typed slot.
+4. **(step 3, now in typing)** THE GUARDED CARRY: `w5-t1-plan` admits k carries (init a rung class, feeds over rung ops
+   with `any` operands not reading another carry); `w5-t1-slot` → `w5-t1-slots` under -7049; `w5-t1-door?` answers the
+   carry's class; `w5-emit-t1-door` unboxes by class (long: `$i32p` then the LONG key; double: the FLOAT64 key, a long
+   operand `f64.convert_i64_s`); the door's feed the bare op (no `w5-emit-long-checked` overflow arm, §2.3, with unit N's
+   emitter); twins `d-t1-door` / `d-emit-t1-loop`. Targets: §5.2.
+5. **(step 4, after unit 1 and PLAN §9 item 5)** THE TYPED ENTRY: `w5-typed-sigs` from `ty-summary`, the instances in
+   `runtime_abi.vs` `def-module-for`, the `typed` / `typed-call` record lines and the `built/` stamp; the kernel port
+   `boot.vs` `u.t<k>` (dsl-port-gate, re-encode, KERNEL-ENCODE-PARITY).
+6. **(step 5)** `w5-typed-sig`, `w5-emit-typed-call`; the protocol call on a proven type (`ty-struct-impl`, this unit's,
+   over unit 1's struct row).
+7. **(step 6)** `^:unboxed`, the emitter's half.
+8. **(step 7)** answers: `u2_answers_test.vs` and `test/vs/` on the probe pair.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |
