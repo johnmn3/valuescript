@@ -1,461 +1,559 @@
 # U6 — VsM and the meta-theorems (`vsm-model`)
 
-Written 2026-12-11 (ET) from valuescript main `73cc31ba0f2` and replikativ/ansatz `1611f9a4c1705ad8c74dc96625c74a683ed25a72`
-(cloned read-only at `/home/user/ext/ansatz`). Every file, line and name below was read this session; what was not is
-marked NOT VERIFIED. No number here is an estimate (rule 19). The baselines unit 0 measures are written "unmeasured:
-phase 0 receipt": `docs/receipts/2026-12-11-type-system-phase0/` exists and is empty at this writing.
+Written 2026-12-11, 11 AM ET, from valuescript main `6be8cc6d84c`. Reworked the same day after John's rulings, quoted
+in PLAN §7: "Why bash? Why isn't it built into vs? I asked that this be part of the analyzer." · "This is to be built in
+VS. I'm okay with using lean and foreign bits for that check step. But otherwise all of our stuff is built in VS." · On
+number modes: "I think that was an accident and is vestigial. We want one number mode, with compatibility with the
+others." replikativ/ansatz `1611f9a4c1705ad8c74dc96625c74a683ed25a72` (cloned read-only at `/home/user/ext/ansatz`) is
+the design reference and nothing more. Every file, line and name below was read this session; what was not is marked
+NOT VERIFIED. No number here is an estimate (rule 19). The baselines unit 0 measures are written "unmeasured: phase 0
+receipt".
 
 ## 0. The unit
 
-VsM is a model of ValueScript inside ansatz's kernel, built the way ansatz models Clojure (CljM), plus what VS has
-that Clojure does not: the slab block and its holder count, the scope, the epoch, the cell (atom, volatile, var) and
-the host call. Its evaluation answers a value together with a **cost vector** (model steps per operation, blocks
-allocated per size class, holds, drops, frees, peak live blocks, materialized scopes) and a **trace** of memory and
-host events. Its claims go one way, as CljM's do: the model may decline to answer, never answer wrong. Over it the
-unit states and proves the five theorem groups of PLAN §6, has the kernel check them, re-checks them in Lean 4, and
-runs the differential check: VsM's evaluation against `vs run` on generated inputs. The unit changes no corpus file,
-no analyzer pass and no kernel port, so no step needs a probe pair or a landing.
+VsM is a model of ValueScript written in `.vs` and checked in `.vs`. It is built the way ansatz models Clojure (CljM),
+plus what VS has that Clojure does not: the slab block and its holder count, the scope, the epoch, the cell (atom,
+volatile, var) and the host call. Its evaluation answers a value with a **cost vector** (model steps per operation,
+blocks allocated per size class, holds, drops, frees, peak live blocks, materialized scopes) and a **trace** of memory
+and host events. Its claims go one way, as CljM's do: the model may decline to answer, never answer wrong. It models
+**one number mode, Clojure's** (PLAN §9 point 8).
+
+Over VsM the unit states the five theorem groups of PLAN §6 and proves them. Everything is `.vs`, in namespaces the
+analyzer requires (`vs.vsm.*`, §2.1), run by `vs`:
+
+- the model, the translator, the typing and cost judgments, the theorem statements, the proof terms;
+- **the proof checker**, a small kernel for a subset of the Calculus of Inductive Constructions (§2.2).
+
+The unit also runs the differential check: VsM's evaluation against the compiled program on generated inputs.
+
+There is one foreign step, the independent re-check. The verb `vs recheck` exports the proof terms to Lean 4's format,
+fetches the pinned Lean toolchain, and runs Lean's kernel over the export. With `--ansatz` it also runs ansatz's kernel
+as a second checker (§2.7). Nothing else is foreign. Nothing is vendored, no `.clj` file and no JVM program is on any VS
+path, and no bash or Python is added.
 
 The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
 
-> | 6 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by ansatz and by Lean 4 | none: correctness |
+> | 6 | **VsM and the meta-theorems, in VS, in the analyzer**: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by the `.vs` checker under `vs`, and re-checked by Lean 4 | none: correctness |
 
 ## 1. What exists today
 
-### 1.1 In ansatz (`/home/user/ext/ansatz`, commit `1611f9a`)
+### 1.1 The design reference: ansatz (`/home/user/ext/ansatz`, commit `1611f9a`)
 
-- **CljM's universe.** `src/ansatz/clj_model.clj:37-54`, `ctors`: 16 constructors in an append-only order (`vnil`
-  `vbool` `vlong` `vdouble` `vchar` `vstr` `vkw` `vsym` `vcons` `ventry` `vlist` `vlseq` `vvec` `vmap` `vset`
-  `vment`). `doc/clojure-semantics.md` says "15"; the code has 16 (`vment`, the map entry, was appended).
-- **How a model is written.** As generated `a/defn ^:lean` forms, evaluated by `install-model!`
-  (`clj_model.clj:195-202` `model-forms`, `:425-431` `install-model!`). Every op has type `V → … → Option V`; `none` is
-  no claim (`clj_model.clj:1-24`, the ns docstring).
-- **Recursion on fuel.** `CljM.fix1` … `CljM.fix8`: structural recursion on a `Nat` fuel, `none` when it runs out
-  (`clj_model.clj:365-405`); adequacy is `CljM.fix<k>.induct` (`src/ansatz/clj_model/recursion.clj:1-25`).
-- **The translator.** `src/ansatz/clj_model/translate.clj:1-39`: Clojure source → one Lean function per Clojure
-  function (a shallow embedding), A-normal form, `Option.bind` per call, refusals as
-  `{:kind :clj/refused :reason r :form f}`. Refused: interop, mutable state, `try`, `eval`, protocols, regexes, side
-  effects (`doc/clojure-model-contract.md:297-321`, "Refused forms").
-- **The differential check.** `src/ansatz/clj_check.clj:629-639` `model-verdict` (`:agree` `:throws` `:no-claim`
-  `:model-bug` `:resource`), `:706` `check-model!`; generated inputs at `:546` `random-edn`, `:601` `gen-edn-inputs`.
-- **The surface.** `src/ansatz/core.clj:4044` `inductive` (`:in Prop` for a predicate, `:indices` for a family; Prop
-  inductives are used in `test/ansatz/examples_test.clj:687-693`), `:3724` `defn`, `:3965-3970` `theorem` (`[name params
-  prop & tactics]`), `:3256` `prove-theorem`. Statements use `(forall [x T, …] P)`, `(=> A B)`, `And`, `Not`,
-  `(Exists (fn [x :- T] P))` (`test/ansatz/elab_expected_type_test.clj:47`).
-- **How an unproved theorem is marked.** The tactic `(sorry)` (or `(admit)`, or the term `sorry`) closes a goal with
-  Lean's `sorryAx` (`core.clj:1329-1332`) and prints `warning: declaration uses \`sorry\`: <name>`
-  (`core.clj:1769-1775` `warn-if-uses-sorry!`). `sorryAx` then appears under `:axioms :other` of the trust report
-  (`src/ansatz/clj_model/proof.clj:446-470`, `standard-axioms` = `propext` `Quot.sound` `Classical.choice`), and in the
-  `:axioms` of a Lean export (`test/ansatz/tactic/sorry_test.clj:52-55`). A theorem is proved exactly when its trust
-  report's `:other` is empty.
-- **The Lean 4 re-check.** `src/ansatz/export/writer.clj:396-403` `write-closure!` writes a constant's closure as
-  lean4export NDJSON and returns `:axioms` and `:non-safe`; `tools/lean-replay` (Lean `v4.33.1`, its `lean-toolchain`)
-  replays it in Lean's kernel (`doc/kernel-validation.md:122-170`).
-- **The kernel.** Java, `src-java/` (9,339 lines of `.java`, `wc -l` this session); built by `clj -T:build javac`
-  into `classes/` (`build.clj:22-28`), which `deps.edn` puts on the classpath (`:paths ["src" "classes" "resources"]`).
-  Runtime deps from Maven: Clojure 1.12.0, data.json, persistent-sorted-set 0.5.144, boring 0.1.27, konserve 0.9.398,
-  hasch 0.4.104, core.cache 1.1.234 (`deps.edn:3-22`). Tests: `clj -M:test` (cognitect test-runner, `deps.edn:57-65`).
-  Licence Apache-2.0 (`LICENSE`, `NOTICE`); `modules/clj-core` is EPL-1.0 and is not needed.
+None of this is fetched, vendored or run on a VS path. One exception: `vs recheck --ansatz` (§2.7).
+
+- **The kernel.** A Lean 4 CIC kernel in Java: 9,339 lines of `.java` in `src-java/` (`wc -l` this session); PLAN §2
+  cites 8,960 for `src-java/ansatz/kernel`. It is the reference for each rule the `.vs` kernel implements: universe
+  levels, definitional equality, inductive declarations and the recursors generated for them.
+- **CljM's universe.** `src/ansatz/clj_model.clj:37-54`, `ctors`: 16 constructors in an append-only order
+  (`clj_model.clj:33-34`). Every op has type `V → … → Option V`, and `none` means no claim (`clj_model.clj:1-24`).
+  Recursion is structural on a `Nat` fuel, `CljM.fix1` … `fix8` (`clj_model.clj:365-405`).
+- **The translator.** `src/ansatz/clj_model/translate.clj:1-39`. It is a shallow embedding: one Lean function per
+  Clojure function. Its refusals have the form `{:kind :clj/refused :reason r :form f}`. The refused forms are listed
+  in `doc/clojure-model-contract.md:297-321`: interop, mutable state, `try`, `eval`, protocols, regexes.
+- **The differential check.** `src/ansatz/clj_check.clj:629-639` `model-verdict`, whose verdicts are `:agree`
+  `:throws` `:no-claim` `:model-bug` `:resource`. Inputs are generated at `:546` `random-edn` and `:601`
+  `gen-edn-inputs`.
+- **How an unproved theorem is marked.** The tactic `(sorry)` closes a goal with Lean's axiom `sorryAx`
+  (`src/ansatz/core.clj:1329-1332`). It warns `declaration uses \`sorry\`` (`core.clj:1769-1775`). The trust report
+  lists `sorryAx` under `:axioms :other` (`src/ansatz/clj_model/proof.clj:446-470`). `standard-axioms` there is
+  `propext` `Quot.sound` `Classical.choice`.
+- **The Lean 4 re-check.** `src/ansatz/export/writer.clj:396-403` `write-closure!` writes a closure of constants as a
+  lean4export NDJSON file, format 3.1.0. `tools/lean-replay` replays it in Lean's kernel and prints `Accepted N
+  declarations.`; it stops at the first rejection and names it (`doc/kernel-validation.md:122-170`). Its pins:
+  `tools/lean-replay/lean-toolchain` is `leanprover/lean4:v4.33.1`, and `lake-manifest.json` pins lean4export at
+  `15f6055e299ad5b89345e533cc2192f4cc00f659`. Lean's replay requires that each inductive's recursors in the file equal
+  the ones Lean's kernel generates (`kernel-validation.md:140-144`). ansatz also replays NDJSON in its own kernel:
+  `src/ansatz/export/replay.clj:249` `replay-file`.
 
 ### 1.2 In valuescript
 
-- **THE TALLY**, the events VsM models (`docs/memory-model.md:204-325`): the writer holds what it stores and drops
-  what it lets go; a count reaching zero only queues the block under the epoch; the flush frees it only while its count
-  is still zero, then drops its children; a lost CAS frees its own log; every fn body and loop iteration is a scope, a
-  let opens none (L24, `:234-240`); a scope's toss frees what it logged and no holder took; no scope open is the run's
-  scope (RUN-KEPT, `:279-284`). The kernel's entries: `src/vs/kernel/wasm/tally.vs:1665` `tally_hold`, `:1891`
-  `tally_retire`, `:1922` `tally_drop`, `:1946` `tally_store`, `:2001` `tally_permanent`, `:3019` `tally_atom_cas`,
-  `:3184` `tally_scope_open`, `:3710` `tally_release`, `:3964` `tally_scope_toss`, `:4126` `tally_scope_close`. A scope
-  materializes its record and log only when something is logged (`tally.vs:3196-3199` `tl_scope_mat_cur`).
-- **The model's points 1–6** (`docs/memory-model.md:42-75`): values are trees of blocks, an update path-copies; a
-  small value lives inline in its slot, anything else is its own block (point 1); a won CAS advances the epoch exactly
-  once (point 3); a free forgets the blob (point 6).
-- **The cost schedule σ** (`docs/metering.md:14-24`): S0 per wasm operator, S1 variable operators (rate 0 in v1), S2
-  per call and frame, S3 host imports (uncalibrated). σ is defined over **wasm operators**, not source forms; σ v1
-  equals wasmtime 45 fuel (`metering.md:196-210`). `src/vs/meter/schedule.vs:241` `cost`, `:254` `frame-bytes`. The
-  injector `vs.toolchain.meter` that would meter a run is **not in the tree** (grep finds the name only in
-  `src/vs/meter/schedule.vs` and `docs/metering.md`), so no instrument here measures a run's σ counter today.
-- **The memory instruments.** `src/vs/memstat.vs:34` `class-count` 16; `:126-137` `lap!` (allocations and frees per
-  class 0–14 since the last lap, then class 15's grown / shrunk bytes); `:139-147` `lap-bytes`; `:90-105` `tally`
-  (`:counters` = holds drops zeros taken freed overflow unheld lost-attempt-frees unknown-kinds made-counted forgotten
-  flush-rounds 0 queue-entries). There is no peak-live counter (`classes` reports live blocks now, `:57-65`).
-- **Number boxes.** A long in i32 range is boxed by `cbox_i32` (`src/vs/kernel/wasm/program_runtime.vs:21809-21816`):
-  values in [-1024, 65535] past the small range come from a permanent wide table, others through a per-thread memo that
-  may allocate; outside i32 range `mk_lng` uses a cache up to 2^53 or a fresh LONG box (`program_runtime.vs:3105-3112`).
-  So whether a long result allocates is decided by its value and by memo state.
-- **The value kinds.** `src/vs/interop.vs:266-342` `class-name-of` enumerates every kind a VS value can be: nil, var,
-  namespace, tuple, reduced, typed host value (ex-info, deftype map), struct, map (sorted, delay, array map, hash map),
-  boolean, BigInt, Ratio, BigDecimal, Long / Double, keyword, symbol, char, string, Java array, map entry, vector, set
-  (sorted, hash), cons, list, lazy seq, fn, regex, ref, agent, atom, volatile. The slab type bytes: `src/vs/core.vs:442-447`
-  (0xED map, 0x16 array map, 0x12 vector, 0xEE set, 0x13 list, 0x1A struct, ≥ 0x40 deftype). The binary leaf:
-  `program_runtime.vs:94698` `bin_new`.
-- **The two semantic models.** A user namespace gets Clojure's numbers (ratio for `(/ 1 3)`, a long overflow throws);
-  a namespace marked `{:vs/lang true}` keeps JavaScript's (a division is a double, `count` / `subs` in bytes, 32-bit bit
-  operations) (`docs/semantics.md:6-20`). **All thirteen corpus files are language namespaces** (each `ns` form carries
-  `{:vs/lang true}`: `reader.vs`, `ir.vs:53`, `analyzer_scope.vs`, `macros.vs:65`, `analyzer.vs`, `core.vs`,
-  `jit/wasm_numtype.vs:51`, `jit/wasm_builder.vs`, `jit_wasm.vs`, `jit/runtime_abi.vs`, `compiler_utils.vs`,
-  `wasm/backend.vs:44`, `wasm/encode.vs`; corpus list `docs/build.md:171-176`). Transients, atoms, volatiles:
-  `docs/semantics.md:195-216`, `:218-302`, `:304-316` (`vswap!` is a CAS swap).
-- **Capabilities.** `src/vs/cap.vs:14` `capabilities` (name → descriptor); `src/vs/host.vs:197` `check-world!`;
-  `host.vs:956-975` `proc-run` / `proc-spawn` / `proc-wait` (the `:proc` op family, native host only).
-- **Vendoring.** `deps.edn:44-52`: `:cohost/vendor-tool` and the `eve/eve` entry (`:git/url`, `:git/sha`, `:dest`,
-  `:paths`, `:version`); `vendor/eve/PIN` (header: `lib`, `repo`, `commit`, `version`, then one git blob id per file);
-  the procedure `docs/build.md:208-226`, run by `scripts/vendor.py` (Python, an existing tool; CLAUDE.md: the bash and
-  Python in `scripts/` are being removed and none is added).
-- **Precedents for a JVM leg in the tree.** `src/hosts/jvm/deps.edn` (a Clojure 1.12.0 JVM host with Maven deps);
-  `test/eve-kernel/jvm_ref.clj` and `test/xfail/eve-migration/differential/{record.vs,replay.clj}` (a `.vs` program
-  records, a `.clj` program replays and diffs). `scripts/known-gaps:62-80` counts `_test.clj` files under `test/xfail/`;
-  `vs test` walks only `*.vs` and `*.cljs` (`src/vs/main/test.vs:115-122`).
-- **Records.** `records/<ns>/<name>/record` carries `name`, `source`, `span` (e.g. `records/vs.core/-atom%3f/record`),
-  which locate a definition's source for the translator.
-- **The tier runners.** `docs/maintenance.md:16-22` (tier 2: `scripts/gate-battery`, `scripts/host-smoke`; tier 3:
-  `scripts/tier3`), all bash; `:131-141` "Kept outside the tiers, run when their leg changes" lists `.vs` checks run on
-  demand. `toolchain/pins.tsv:20`: `javac >= 21`.
+- **THE TALLY**, the events VsM models (`docs/memory-model.md:204-325`):
+  - the writer holds what it stores and drops what it lets go;
+  - a count reaching zero only queues the block under the epoch;
+  - the flush frees a block only while its count is still zero, then drops its children;
+  - a lost CAS frees its own log;
+  - every fn body and loop iteration is a scope, and a `let` opens none (L24, `:234-240`);
+  - a scope's toss frees what it logged and no holder took;
+  - when no scope is open, the run's scope keeps what it reads (RUN-KEPT, `:279-284`).
+
+  The kernel's entries are all in `src/vs/kernel/wasm/tally.vs`: `:1665` `tally_hold`, `:1891` `tally_retire`, `:1922`
+  `tally_drop`, `:1946` `tally_store`, `:2001` `tally_permanent`, `:3019` `tally_atom_cas`, `:3184` `tally_scope_open`,
+  `:3710` `tally_release`, `:3964` `tally_scope_toss`, `:4126` `tally_scope_close`. A scope materializes its record and
+  log only when something is logged (`tally.vs:3196-3199` `tl_scope_mat_cur`).
+- **The model's points 1–6** (`docs/memory-model.md:42-75`). Values are trees of blocks, and an update path-copies. A
+  small value lives inline in its slot; anything else is its own block (point 1). A won CAS advances the epoch exactly
+  once (point 3). A free forgets the blob (point 6).
+- **The cost schedule σ** (`docs/metering.md:14-24`): S0 per wasm operator, S1 for variable operators (rate 0 in v1), S2
+  per call and frame, S3 for host imports (uncalibrated). σ is defined over **wasm operators**, not source forms, and
+  σ v1 equals wasmtime 45 fuel (`metering.md:196-210`). See `src/vs/meter/schedule.vs:241` `cost` and `:254`
+  `frame-bytes`. The injector `vs.toolchain.meter` is **not in the tree** (PLAN §6; U7 §9 builds it).
+- **The memory instruments** (`src/vs/memstat.vs`):
+  - `:34` `class-count` is 16;
+  - `:126-137` `lap!` reports allocations and frees per class 0–14 since the last lap, then class 15's grown and shrunk
+    bytes;
+  - `:139-147` `lap-bytes`;
+  - `:90-105` `tally` reports the counters holds, drops, zeros, taken, freed and others;
+  - there is no peak-live counter: `classes` reports the blocks live now (`:57-65`).
+- **Number boxes.** A long in i32 range is boxed by `cbox_i32` (`src/vs/kernel/wasm/program_runtime.vs:21809-21816`).
+  Values in [-1024, 65535] past the small range come from a permanent wide table; the others go through a per-thread
+  memo that may allocate. Outside i32 range, `mk_lng` uses a cache up to 2^53 or makes a fresh LONG box
+  (`program_runtime.vs:3105-3112`).
+- **The value kinds.** `src/vs/interop.vs:266-342` `class-name-of` lists every kind a VS value can be. The slab type
+  bytes are at `src/vs/core.vs:442-447`. The binary leaf is made at `program_runtime.vs:94698` `bin_new`.
+- **The number models today.** A user namespace gets Clojure's numbers: a ratio for `(/ 1 3)`, and a throw on long
+  overflow. A namespace marked `{:vs/lang true}` gets JavaScript's (`docs/semantics.md:6-20`). All thirteen corpus
+  files carry the marker (corpus list `docs/build.md:171-176`). PLAN §9 point 8 measured 711 tracked files that carry
+  it, and decided on one mode, Clojure's. No new file carries the marker. Transients, atoms and volatiles:
+  `docs/semantics.md:195-216`, `:218-302`, `:304-316`.
+- **Capabilities.** `src/vs/cap.vs:14` `capabilities`; `src/vs/host.vs:197` `check-world!`. The `:proc` op family is
+  `host.vs:940-975` `proc-run` / `proc-spawn` / `proc-wait`, served by the native host only.
+- **Verbs.** `src/vs/main.vs:603-646` maps a verb to a plan. `vs build` is `{:do :build}`, and `vs.main.run/build-run`
+  (`src/vs/main/run.vs:875-895`) compiles `toolchain/vs-build.vs` once per key. It runs that program on the native
+  launcher with the bridge on, because "the build spawns its sessions … through vs.host's proc family, which `vs run`
+  does not serve" (its docstring). A pin file for a tool a verb fetches: `toolchain/release.pin`, read by `vs release` /
+  `vs hydrate` (`run.vs:942-1100`). `main.vs`, `main/run.vs` and `main/help.vs` are front sources
+  (`src/vs/main/front.sources`), so a new verb moves main only with its packs and a current front seed (CLAUDE.md).
+- **The analyzer.** `src/vs/analyzer.vs` is a corpus file: `(ns vs.analyzer {:vs/lang true})` at `:27`. Its entries are
+  `:16363` `vs-analyze` and `:16431` `vs-analyze-all`. A change to the analyzer needs a probe pair, because the
+  session's own compile does not reach a redefined analyzer fn (`docs/escape-analysis-ARCHAEOLOGY.md:52-61`, "Notes
+  from building on it"). It reaches users through a landing (`docs/procedure.md` §1, §3).
+- **Records.** `records/<ns>/<name>/record` carries `name`, `source` and `span`. The `span` is
+  `sha256:<hex> <length>` of the definition's text. Example: `records/eve.bin/varint-len/record` has source
+  `vendor/eve/src/eve/bin.cljc` and a 95-byte span, which is the form at `bin.cljc:172`:
+  `(defn- varint-len [n] (loop [n n k 1] (if (< n 0x80) k (recur (bit-shift-right n 7) (inc k)))))`. `eve.bin` carries
+  no marker, so it is in Clojure's number mode.
+- **`vs test`** walks `*.vs` and `*.cljs` only (`src/vs/main/test.vs:115-122`). `scripts/known-gaps:62-80` reads the
+  `;; gaps:` line of a test.
 
 ## 2. Interfaces
 
-Owner of everything here: unit 6. Kernel names are in the `VsM.` namespace of the ansatz environment; Clojure
-namespaces are under `src/vsm/src/vsm/`; `.vs` tooling is under `src/vs/toolchain/` and `toolchain/`.
+Owner of everything here: unit 6. Every file is `.vs` under `src/vs/vsm/` (namespace `vs.vsm.<name>`) or `toolchain/`.
+No file carries `{:vs/lang true}`.
 
 ### 2.1 Files the unit adds
 
-| path | what | language |
-| --- | --- | --- |
-| `vendor/ansatz/` + `vendor/ansatz/PIN` | ansatz at `1611f9a…`: `src`, `src-java`, `resources`, `tools/lean-replay`, `deps.edn`, `build.clj`, `LICENSE`, `NOTICE` | upstream |
-| `deps.edn` `:cohost/vendor` | `replikativ/ansatz {:git/url "https://github.com/replikativ/ansatz" :git/sha "1611f9a4c1705ad8c74dc96625c74a683ed25a72" :dest "vendor/ansatz" :paths ["src" "src-java" "resources" "tools/lean-replay" "deps.edn" "build.clj" "LICENSE" "NOTICE"]}` | EDN |
-| `.gitignore` | `vendor/ansatz/classes/` (javac output, never tracked) | — |
-| `src/vsm/deps.edn` | `{:paths ["src"] :deps {replikativ/ansatz {:local/root "../../vendor/ansatz"}}}`, aliases `:test` (test-runner over `../../test/xfail/type-system/u6`, later `../../test/vsm`), `:check` (`-m vsm.differential`), `:export` (`-m vsm.export`) | EDN |
-| `src/vsm/src/vsm/model.clj` | the universe, heap, cost, events, syntax, program, grant (§2.2); `install!` | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/eval.clj` | `VsM.eval`, its op helpers, `VsM.evalClosed`, `VsM.answerOf`, `VsM.observe`; `run` (compiled runtime over EDN terms, §2.4) | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/typing.clj` | the judgments of §2.3 | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/theorems.clj` | the five groups (§2.5) and their proofs; `install!`; `rule-constructors` (the `VsM.Rule` constructor names, in order) | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/terms.clj` | EDN term → kernel term (`edn->E`, `edn->V`) and → surface form (`edn->form`), mechanical, no semantics | Clojure |
-| `src/vsm/src/vsm/differential.clj` | the JVM side of the check (§2.6) | Clojure |
-| `src/vsm/src/vsm/export.clj` | `write-closure!` of the theorem closure for `tools/lean-replay` | Clojure |
-| `src/vsm/rows.edn` | the differential rows (§2.6) | EDN |
-| `src/vs/toolchain/vsm_translate.vs` | `vs.toolchain.vsm-translate`: VS source → VsM term EDN, with named refusals | `.vs` |
-| `src/vs/toolchain/vsm_observe.vs` | `vs.toolchain.vsm-observe`: `observe` runs one call and reports value, allocations, tally counters | `.vs` |
-| `src/vs/toolchain/vsm_check.vs` | `vs.toolchain.vsm-check`: `check-rows`, `verdict-line`, `scope-allowance`, `census` | `.vs` |
-| `toolchain/vsm-check.vs` | the driver script over `vs.toolchain.vsm-check` (as `toolchain/check-build-twice.vs` is over `vs.toolchain.build-twice`): rows → observer runs → JVM checker → one verdict line | `.vs` |
+| path | namespace | what | trusted? |
+| --- | --- | --- | --- |
+| `src/vs/vsm/kernel.vs` | `vs.vsm.kernel` | the checker (§2.2): levels, terms, environments, type inference, definitional equality, inductive declarations with their recursors. Its interface: `empty-env` `add-decl` `infer` `whnf` `defeq?` `axioms-of`, and the readers `ctors` (an inductive's constructor names, in order), `mutual-group` (the names declared with it) and `fields` (a structure's field names) | **yes: the trust base** |
+| `src/vs/vsm/prelude.vs` | `vs.vsm.prelude` | the base declarations, each with Lean's own name and shape: `Nat` `Bool` `List` `Option` `Prod` `Eq` `True` `False` `And` `Or` `Not` `Iff` `Exists` `Int`, written as kernel terms and checked by the kernel; `env` answers the checked environment | checked |
+| `src/vs/vsm/surface.vs` | `vs.vsm.surface` | an elaborator from an ansatz-shaped surface (`inductive` `structure` `mutual` `defn` `theorem`) to kernel declarations; `elab-type` elaborates one statement in an environment | no: its output is checked |
+| `src/vs/vsm/tactic.vs` | `vs.vsm.tactic` | tactics that build proof terms: `intro` `apply` `exact` `cases` `induction` `rfl` `rw` `simp-only` `decide` `admit`; `prove [env name statement tactics]` answers `{:env …}` or `{:error …}` from the kernel's `add-decl` | no: its output is checked |
+| `src/vs/vsm/model.vs` | `vs.vsm.model` | VsM's universe, heap, cost, events, syntax, program, grant (§2.3), and `VsM.eval`, all as surface declarations. `env` answers the checked environment; `term` turns the short form (§2.6) into a kernel term; `datum` turns a VS value into a kernel term of type `VsM.D` | checked |
+| `src/vs/vsm/run.vs` | `vs.vsm.run` | a call-by-value evaluator of closed kernel terms, with native naturals and integers. `run` evaluates `VsM.eval` itself from the environment, not a second hand-written model. It takes `{:prog {:code {n <short>} :vars {} :entry <short>} :grant {:caps […] :constraints […]} :host {"<cap>/<op>" <value>} :fuel n}` and answers `{:ans :done\|:timeout\|:noclaim\|:stuck :value v :thrown <class> :class <class> :why <string> :cost {:ops […] :allocs [16] :holds :drops :frees :live :peak :scopes} :trace [{:ev :host :cap … :op … :args […]} …]}` | no: pinned by `rfl` agreement (§4) |
+| `src/vs/vsm/typing.vs` | `vs.vsm.typing` | the judgments of §2.4, as surface declarations | checked |
+| `src/vs/vsm/theorems.vs` | `vs.vsm.theorems` | the five groups (§2.5) and their proof scripts; `env` (everything checked), `theorem-names` | checked |
+| `src/vs/vsm/translate.vs` | `vs.vsm.translate` | an analyzed form, or a definition named by its record → a VsM program term, or a refusal by name (§2.6) | no: tested by the differential |
+| `src/vs/vsm/observe.vs` | `vs.vsm.observe` | `observe` runs one call in-process and reports its value, allocations per class and tally counters | no |
+| `src/vs/vsm/check.vs` | `vs.vsm.check` | the differential (§2.6): `check-rows`, `verdict-line`, `scope-allowance`, `census` | no |
+| `src/vs/vsm/export.vs` | `vs.vsm.export` | kernel environment → lean4export NDJSON 3.1.0, and the reader back (§2.7) | see §2.8 |
+| `src/vs/vsm/recheck.vs` | `vs.vsm.recheck` | reads `toolchain/recheck.pin`, fetches, runs the foreign checkers, parses their verdicts (§2.7) | no |
+| `toolchain/vs-prove.vs` | — | `vs prove`'s program: check the theorems, print `VSM-PROVE:`; `--diff <rows>` runs the differential and prints `VSM-DIFF:`; `--census` prints `VSM-CENSUS:` | — |
+| `toolchain/vs-recheck.vs` | — | `vs recheck`'s program: export, fetch, run Lean (and with `--ansatz`, ansatz), print `VSM-RECHECK:` | — |
+| `toolchain/recheck.pin` | — | the foreign pins (§2.7) | — |
+| `src/vs/main.vs`, `src/vs/main/run.vs`, `src/vs/main/help.vs` | — | the verbs `prove` and `recheck`, dispatched as `build` is (`{:do :prove}` / `{:do :recheck}`, compiled once per key, run on the native launcher with the bridge on); their usage lines | — |
 
-None of these is a corpus file (`docs/build.md:171-176`) or a kernel port, so all of them move on the fast loop or
-outside the compiler entirely.
+**In the analyzer.** The analyzer requires `vs.vsm.kernel` and `vs.vsm.translate`. That makes them corpus files, with
+the namespaces they require. This is the last step (§3 step 10): a probe pair, then a landing. Until then the `vs.vsm.*`
+namespaces are ordinary library namespaces, built on the fast loop and run by `vs test`, `vs prove` and `vs recheck`.
+This is how a compile comes to check what it claims (PLAN §7): the checker that proves the meta-theorems is the one the
+compiler calls. The certificates a compile checks are units 5 and 7's.
 
-### 2.2 The universe and the evaluation relation (in ansatz's surface syntax)
+### 2.2 The checker: a CIC subset, and why not LCF
 
-Constructor order is append-only for every inductive below, as CljM's is (`clj_model.clj:33-34`).
+**Recommendation: a small CIC kernel, Lean-compatible in its terms, in `.vs`.** The alternative was an LCF kernel: an
+abstract theorem type whose only constructors are the inference rules of a higher-order logic. The reasons for CIC:
+
+1. **The Lean re-check checks the same object.** Kernel terms are Lean's terms, so the export is a serialization and
+   Lean's kernel checks exactly what ours checked. An LCF kernel keeps no proof object. Reaching Lean would need either
+   a translation from HOL derivations into Lean terms, a large untrusted component between the two checks, or a second
+   proof written for Lean, which would no longer be a re-check.
+2. **The theorems are about inductive data and inductive predicates.** `VsM.E`, `VsM.Ans` and `VsM.HasType` are
+   inductive types and families. CIC declares them directly, with a recursor the kernel generates and checks. A HOL
+   kernel needs an inductive-definitions package built on fixed points: more code above the kernel, and its
+   derivations grow with each definition.
+3. **Closed computations are proved by conversion.** `VsM.eval` on a closed term reduces in the kernel, so a test of
+   one evaluation is `rfl` (§4 `the-kernel-agrees-with-the-runner`). In LCF the same fact is a chain of rewrite steps.
+4. **There is a working reference for every rule.** ansatz's kernel implements the same rules, and Lean checks the
+   result independently. A `.vs` CIC kernel can be compared rule by rule against both.
+
+The cost of choosing CIC is that definitional equality, universe levels and recursor generation are larger than an
+LCF core. The subset keeps them small:
+
+- **Levels:** `zero` `succ` `max` `imax` `param`, with Lean's normalization and `≤` check.
+- **Terms**, the `.vs` data the whole unit passes around:
+  - `[:bvar i]` — a bound variable by de Bruijn index;
+  - `[:sort l]`;
+  - `[:const name levels]`;
+  - `[:app f a]`;
+  - `[:lam name type body]` and `[:pi name type body]`, with Lean's binder info (default, implicit, inst-implicit,
+    strict-implicit) as a fifth element;
+  - `[:let name type value body]`;
+  - `[:nat n]`, a natural literal.
+
+  Free variables exist only inside the checker, as locals it makes while it checks. There are no metavariables, and
+  `mdata` and `proj` are not used. Structures are one-constructor inductives whose projections are definitions by their
+  recursor.
+- **Declarations:** `axiom`, `def`, `theorem`, and `inductive`: one type, or a mutual block, with parameters and
+  indices. The kernel generates each recursor and its reduction rules as Lean's kernel does, checks strict positivity
+  and the universe constraints, and restricts large elimination out of `Prop`. **Nested inductives are refused**: VsM
+  writes a list of terms as a mutual `Es` beside `E` (§2.3). This avoids Lean's nested-to-mutual translation and its
+  auxiliary recursors (`kernel-validation.md:148-149`). There are no quotients.
+- **Reduction:** β, δ (unfolding definitions, not theorems), ι (recursor on constructor), ζ (`let`), η for functions,
+  and the `Nat` literal extension for `Nat.add` `Nat.sub` `Nat.mul` `Nat.div` `Nat.mod` `Nat.beq` `Nat.ble`, which Lean's
+  kernel also has. This is needed so that `VsM.eval`'s fuel and `rfl` tests on numbers do not unfold unary naturals.
+- **Interface:**
+  - `(vs.vsm.kernel/empty-env)`;
+  - `(add-decl env decl)` answers `{:env env'}` or `{:error {:reason <keyword> :decl <name> :detail <string>}}`;
+  - `(infer env term)`, `(whnf env term)`, `(defeq? env a b)`;
+  - `(axioms-of env name)` answers the set of axiom names the declaration depends on, transitively.
+
+  A declaration is a map:
+  - `{:kind :axiom :name "…" :levels ["u" …] :type T}`;
+  - `{:kind :def … :type T :value v}`;
+  - `{:kind :theorem … :type T :value p}`;
+  - `{:kind :inductive :levels […] :params n :types [{:name :type :ctors [{:name :type}]}]}`.
+- **An unproved theorem** is closed by the tactic `(admit)`, which uses the axiom `sorryAx` (Lean's name, so a Lean
+  export shows it too). **A theorem is proved exactly when `axioms-of` is empty.** The prelude declares no axioms;
+  `propext` and `Classical.choice` are added, with Lean's exact types, only if a proof needs them.
+
+The tactics and the surface elaborator are outside the trust base: the kernel checks what they produce. This is the de
+Bruijn criterion, the same split ansatz makes (PLAN §2, point 1).
+
+### 2.3 The universe and the evaluation relation (surface declarations in `vs.vsm.model`)
+
+Constructor order is append-only for every inductive, as in CljM (`clj_model.clj:33-34`). The surface is ansatz's
+shape, read by `vs.vsm.surface`. There is **no mode**: one number mode, Clojure's.
 
 ```clojure
-(a/inductive VsM.Mode [] (user) (lang))          ; docs/semantics.md:6-20 — the corpus is all `lang`
+;; Strings are lists of code units, the units Clojure's `count` counts (which unit is the one-mode work's, §7 Q4).
+;; Doubles are their 64-bit patterns; double arithmetic is modelled op by op (§7 Q5).
+(inductive VsM.V []                                   ; a SLOT: inline, or a reference (memory-model.md:44-47)
+  (vnil) (vbool [b Bool]) (vlong [i Int]) (vdouble [bits Nat]) (vchar [c Nat])
+  (vkw [s (List Nat)]) (vsym [s (List Nat)]) (vref [l Nat]))   ; keywords, symbols: interned, RUN-KEPT (memory-model.md:262-266)
 
-;; A SLOT: what a variable, a collection element or a cell holds. Inline, or a reference to a block
-;; (docs/memory-model.md:44-47, model point 1). Keywords and symbols are interned and RUN-KEPT
-;; (memory-model.md:262-266), so they are modelled inline.
-(a/inductive VsM.V []
-  (vnil) (vbool [b Bool]) (vlong [i Int]) (vdouble [f Float]) (vchar [c Char])
-  (vkw [s String]) (vsym [s String]) (vref [l Nat]))
+(inductive VsM.B []                                   ; a BLOCK's content, one constructor per kind (interop.vs:266-342)
+  (bstr [s (List Nat)]) (bbin [bytes (List Nat)]) (bbox [v VsM.V])
+  (bexact [kind Nat] [n Int] [d Int])                 ; BigInt 0 · Ratio 1 · BigDecimal 2
+  (bvec [items (List VsM.V)]) (bmap [array Bool] [entries (List (Prod VsM.V VsM.V))])
+  (bset [items (List VsM.V)]) (blist [items (List VsM.V)]) (bcons [h VsM.V] [t VsM.V]) (bentry [k VsM.V] [v VsM.V])
+  (blazy [thunk (Option (Prod Nat (List VsM.V)))] [v VsM.V]) (bfn [code Nat] [caps (List VsM.V)])
+  (bcell [kind Nat] [v VsM.V])                        ; atom 0 · volatile 1 · var 2
+  (btrans [kind Nat] [live Bool] [items (List VsM.V)]) (bstruct [type (List Nat)] [fields (List VsM.V)])
+  (breduced [v VsM.V]))
 
-;; A BLOCK's content, one constructor per kind of interop.vs:266-342 that the subset needs.
-(a/inductive VsM.B []
-  (bstr [s String])                                   ; STRING_LEAF
-  (bbin [bytes (List Nat)])                           ; binary leaf (program_runtime.vs bin_new)
-  (bbox [v VsM.V])                                    ; a number box: a long / double not inline (cbox_i32, mk_lng)
-  (bexact [kind Nat] [n Int] [d Int])                 ; BigInt 0 · Ratio 1 · BigDecimal 2 (n unscaled, d scale)
-  (bvec [items (List VsM.V)])                         ; 0x12 vector, and the tuple (one struct block)
-  (bmap [array Bool] [entries (List (Prod VsM.V VsM.V))]) ; 0x16 array map (insertion order) · 0xED HAMT
-  (bset [items (List VsM.V)])                         ; 0xEE
-  (blist [items (List VsM.V)])                        ; 0x13
-  (bcons [h VsM.V] [t VsM.V])                         ; Cons
-  (bentry [k VsM.V] [v VsM.V])                        ; MapEntry
-  (blazy [thunk (Option (Prod Nat (List VsM.V)))] [v VsM.V]) ; unrealized: code + captures; realized: v
-  (bfn [code Nat] [caps (List VsM.V)])                ; a closure
-  (bcell [kind Nat] [v VsM.V])                        ; atom 0 · volatile 1 · var 2 (semantics.md: every place is an atom)
-  (btrans [kind Nat] [live Bool] [items (List VsM.V)]); transient vector 0 · map 1 · set 2; live=false after persistent!
-  (bstruct [type String] [fields (List VsM.V)])       ; deftype / defrecord / ex-info
-  (breduced [v VsM.V]))                               ; Reduced
+(inductive VsM.St [] (live) (queued [epoch Nat]) (freed))
+(structure VsM.Cell [] (blk VsM.B) (cls Nat) (holders Nat) (st VsM.St) (kept Bool))      ; kept = RUN-KEPT
+(structure VsM.Heap [] (cells (List (Prod Nat VsM.Cell))) (next Nat) (epoch Nat) (scopes (List (List Nat))))
+(structure VsM.Cost [] (ops (List Nat)) (allocs (List Nat)) (holds Nat) (drops Nat) (frees Nat)
+                       (live Nat) (peak Nat) (scopes Nat))
+(inductive VsM.Ev []
+  (alloc [l Nat] [cls Nat]) (hold [l Nat]) (drop [l Nat]) (queue [l Nat] [epoch Nat]) (free [l Nat] [count Nat])
+  (scopeOpen [d Nat]) (scopeClose [d Nat]) (casWon [l Nat] [epoch Nat])
+  (host [cap (List Nat)] [op (List Nat)] [args (List VsM.D)])  ; VsM.D: a location-free value (VsM.observe)
+  (evalIn [ceiling (List (List Nat))]))
+(inductive VsM.R [] (ok [v VsM.V]) (thrown [v VsM.V]))
+(structure VsM.Out [] (r VsM.R) (heap VsM.Heap) (cost VsM.Cost) (trace (List VsM.Ev)))
+(inductive VsM.Ans []
+  (timeout [tr (List VsM.Ev)]) (noclaim [why (List Nat)] [tr (List VsM.Ev)])
+  (stuck [cls (List Nat)] [tr (List VsM.Ev)]) (done [o VsM.Out]))
+(inductive VsM.Op [] …)       ; primitive operations, append-only; the initial set is unit 0's census (§3 step 0)
 
-(a/inductive VsM.St [] (live) (queued [epoch Nat]) (freed))
-(a/structure VsM.Cell [] (blk VsM.B) (cls Nat) (holders Nat) (st VsM.St) (kept Bool)) ; kept = RUN-KEPT
-(a/structure VsM.Heap []
-  (cells (List (Prod Nat VsM.Cell)))   ; location → cell
-  (next Nat) (epoch Nat)
-  (scopes (List (List Nat))))           ; the scope stack, innermost first; each a log of locations
+;; The syntax: a DEEP embedding with de Bruijn locals. E and Es are one mutual block: the kernel refuses nested inductives.
+(mutual
+  (inductive VsM.E []
+    (lit [v VsM.V]) (loc [i Nat]) (glob [name (List Nat)])
+    (let1 [e VsM.E] [body VsM.E]) (if1 [c VsM.E] [t VsM.E] [f VsM.E]) (seq2 [a VsM.E] [b VsM.E])
+    (lam [code Nat] [arity Nat] [caps (List Nat)]) (app [f VsM.E] [args VsM.Es]) (prim [op VsM.Op] [args VsM.Es])
+    (loop1 [inits VsM.Es] [body VsM.E]) (recur1 [args VsM.Es])
+    (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
+    (host [cap (List Nat)] [op (List Nat)] [args VsM.Es]) (evalf [form VsM.E]) (resolve [name VsM.E])
+    (cast [t Nat] [e VsM.E]))                          ; the checked `Any` boundary (PLAN §6 theorem 1)
+  (inductive VsM.Es [] (enil) (econs [e VsM.E] [rest VsM.Es])))
 
-;; The cost vector. `ops` counts model steps per VsM.Op index (the time component, §7 Q6);
-;; `allocs` is blocks per size class 0..15 (vs.memstat class-count).
-(a/structure VsM.Cost []
-  (ops (List Nat)) (allocs (List Nat)) (holds Nat) (drops Nat) (frees Nat)
-  (live Nat) (peak Nat) (scopes Nat))
+(structure VsM.Prog [] (code (List (Prod Nat VsM.E))) (vars (List (Prod (List Nat) VsM.V))))
+(inductive VsM.Constraint [] (pathPrefix [cap (List Nat)] [prefix (List Nat)]) (hostIn [cap (List Nat)] [hosts (List (List Nat))]))
+(structure VsM.Grant [] (caps (List (List Nat))) (constraints (List VsM.Constraint)))   ; names from vs.cap/capabilities
+(structure VsM.Host [] (answer (pi [cap (List Nat)] [op (List Nat)] [args (List VsM.D)] (Option VsM.D))))
+(structure VsM.Sched [] (weights (List Nat)))           ; σ̂ per VsM.Op (§7 Q6)
 
-(a/inductive VsM.Ev []
-  (alloc [l Nat] [cls Nat]) (hold [l Nat]) (drop [l Nat]) (queue [l Nat] [epoch Nat])
-  (free [l Nat] [count Nat]) (scopeOpen [d Nat]) (scopeClose [d Nat]) (casWon [l Nat] [epoch Nat])
-  (host [cap String] [op String] [args (List CljM.V)])   ; theorem 5's events
-  (evalIn [ceiling (List String)]))                       ; an eval / load-string / resolve under a ceiling
-
-(a/inductive VsM.R [] (ok [v VsM.V]) (thrown [v VsM.V]))
-(a/structure VsM.Out [] (r VsM.R) (heap VsM.Heap) (cost VsM.Cost) (trace (List VsM.Ev)))
-
-;; The answer. `done` is a claim; the other three are not, except that `stuck` is what theorem 1 rules out.
-(a/inductive VsM.Ans []
-  (timeout [tr (List VsM.Ev)])                 ; fuel ran out: no claim
-  (noclaim [why String] [tr (List VsM.Ev)])    ; not modelled (an op, spawn, a host oracle with no answer)
-  (stuck [cls String] [tr (List VsM.Ev)])      ; a runtime type error: VS throws `cls` (ClassCastException …)
-  (done [o VsM.Out]))
-
-(a/inductive VsM.Op [] …)  ; primitive operations, append-only; the initial set is the phase-0 census's VsM row (§3 step 0)
-
-;; The syntax: a DEEP embedding, de Bruijn locals (§7 Q1 says why not CljM's shallow one).
-(a/inductive VsM.E []
-  (lit [v VsM.V]) (loc [i Nat]) (glob [name String])
-  (let1 [e VsM.E] [body VsM.E]) (if1 [c VsM.E] [t VsM.E] [f VsM.E]) (seq2 [a VsM.E] [b VsM.E])
-  (lam [code Nat] [arity Nat] [caps (List Nat)]) (app [f VsM.E] [args (List VsM.E)])
-  (prim [op VsM.Op] [args (List VsM.E)])
-  (loop1 [inits (List VsM.E)] [body VsM.E]) (recur1 [args (List VsM.E)])
-  (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
-  (host [cap String] [op String] [args (List VsM.E)])
-  (evalf [form VsM.E]) (resolve [name VsM.E])
-  (cast [t Nat] [e VsM.E]))                     ; the checked `Any` boundary (PLAN §6 theorem 1); t indexes VsM.Ty
-
-(a/structure VsM.Prog [] (mode VsM.Mode) (code (List (Prod Nat VsM.E))) (vars (List (Prod String VsM.V))))
-(a/inductive VsM.Constraint [] (pathPrefix [cap String] [prefix String]) (hostIn [cap String] [hosts (List String)]))
-(a/structure VsM.Grant [] (caps (List String)) (constraints (List VsM.Constraint)))  ; names from vs.cap/capabilities
-(a/structure VsM.Host [] (answer (=> String String (List CljM.V) (Option CljM.V))))   ; the host oracle
-(a/structure VsM.Sched [] (weights (List Nat)))                                     ; σ̂ per VsM.Op (§7 Q6)
-
-;; The evaluator: structural on the fuel n, as CljM.fix<k> (clj_model.clj:365-405).
-;; VsM.eval : VsM.Prog → VsM.Grant → VsM.Host → VsM.Sched → Nat → (List VsM.V) → VsM.E → VsM.Heap → VsM.Ans
+;; VsM.eval : Prog → Grant → Host → Sched → Nat → List V → E → Heap → Ans, structural on the fuel (as CljM.fix<k>)
 ```
 
 What `VsM.eval` must do, each rule with its source:
 
-- **Scopes.** `app` of a closure and each `loop1` iteration push a scope and pop it with the value (L24,
-  `memory-model.md:234-240`); `let1` pushes none. A scope's log records what was allocated in it; the pop keeps the
-  value into the parent and frees each logged block no holder took (the toss). A materialized scope adds 1 to
-  `Cost.scopes` (`tally.vs:3196-3199`). With the scope stack empty the run's scope keeps what it reads (RUN-KEPT).
-- **Holds and drops.** A store of a reference into a block or a cell is a `hold` (count + 1); a replaced element or
-  version is a `drop`; a count reaching 0 is `queue` at the current epoch; the flush at a toss frees a queued block whose
-  count is still 0 and then drops its children (`memory-model.md:209-224`). A `casWon` advances the epoch once.
-- **Numbers.** `vlong` results inside the permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) cost
-  nothing; any other long result is charged one `bbox` allocation (an upper bound: the memo and the 2^53 cache can only
-  answer without allocating). `user` mode: long overflow is `thrown` ArithmeticException, `/` of longs is a Ratio
-  `bexact` when it does not divide. `lang` mode: `/` is a double (`semantics.md:6-20`).
-- **Allocation classes.** `VsM.layout : VsM.B → List Nat` gives the classes a block's build allocates (a vector of n
-  items is more than one block in the kernel: a root, its trie and its tail), and `VsM.pathCopy` the classes an update
-  allocates. Each is read from the kernel's layout code (vec.vs, hamt.vs) in step 3 and pinned by the differential
-  check against `vs.memstat/lap!`. NOT VERIFIED here: the exact layouts; this spec names the functions only.
-- **Host calls.** `host cap op args` appends `(VsM.Ev.host cap op deep-args)` to the trace and answers what the
-  oracle `VsM.Host.answer` answers; no answer is `noclaim`. The evaluator does **not** check the grant: theorem 5 is
-  that well-typed programs never leave it.
-- **`eval`, `load-string`, the resolvers.** `evalf` decodes the form value with `VsM.formToE`, appends
-  `(VsM.Ev.evalIn ceiling)`, computes `VsM.rowOf` of the decoded term (an executable mirror of unit 4's runtime check)
-  and, when the row is within the ceiling in force, evaluates it under that ceiling; otherwise it throws the refusal
-  by name (PLAN §4.1, §9 point 6). `resolve` answers a Var only when its published row is within the ceiling.
-- **Deep values.** `VsM.observe : VsM.Heap → VsM.V → Option CljM.V` reads a slot as a location-free value in CljM's
-  universe (so CljM's `cljv->edn` / `strict=` compare it); a fn, a cell or an unrealized lazy seq answers `none`.
-  `VsM.Obs` is (result as `Option CljM.V`, thrown?, the host events) of an answer.
-- **Out of the model in this unit** (answer `noclaim` with a reason): `future` / `spawn` / `pmap` (concurrency), sorted
-  collections, regexes, Java interop, protocols and multimethods — unless the phase-0 census puts one in the corpus's
-  subset, in which case step 0 adds it to the change list before step 3 starts.
+- **Scopes.** An `app` of a closure and each `loop1` iteration push a scope, and pop it with the value (L24,
+  `memory-model.md:234-240`). A `let1` pushes none. The pop keeps the value into the parent and frees each logged block
+  that no holder took (the toss). A materialized scope adds 1 to `Cost.scopes` (`tally.vs:3196-3199`). With the scope
+  stack empty, the run's scope keeps what it reads (RUN-KEPT).
+- **Holds and drops.** Storing a reference into a block or a cell is a `hold`. A replaced element or version is a
+  `drop`. A count reaching 0 is a `queue` at the current epoch. The flush at a toss frees a queued block whose count is
+  still 0 and drops its children (`memory-model.md:209-224`). A `casWon` advances the epoch once.
+- **Numbers, one mode (Clojure's).**
+  - A `vlong` result inside the permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) costs nothing.
+    Any other long result is charged one `bbox` allocation. This is an upper bound: the memo and the 2^53 cache can
+    only answer without allocating.
+  - A long overflow is `thrown` `ArithmeticException`.
+  - `/` of two longs that does not divide exactly is a Ratio `bexact`.
 
-### 2.3 The judgments the theorems speak of (`vsm.typing`)
+  The compatibility functions for other hosts' numbers are ordinary ops, each a `VsM.Op` with its own rule. An example
+  is a division that answers a double. Their names are fixed by the one-mode work (PLAN §9 point 8), not by this unit.
+- **Allocation classes.** `VsM.layout : B → List Nat` gives the classes a block's build allocates, and `VsM.pathCopy`
+  the classes an update allocates. They are read from the kernel's layout code in step 4 and pinned by the differential
+  against `vs.memstat/lap!`. NOT VERIFIED here: the exact layouts.
+- **Host calls.** `host cap op args` appends `(VsM.Ev.host cap op deep-args)` to the trace and answers what the oracle
+  answers. No answer is `noclaim`. The evaluator does **not** check the grant: theorem 5 is that well-typed programs
+  never leave it.
+- **`eval`, `load-string`, the resolvers.** `evalf` decodes the form value with `VsM.formToE` and appends
+  `(VsM.Ev.evalIn ceiling)`. It then computes `VsM.rowOf` of the decoded term, an executable mirror of unit 4's
+  runtime check. When that row is within the ceiling in force, it evaluates the term under that ceiling; otherwise it
+  throws the refusal by name (PLAN §4.1, §9 point 6). `resolve` answers a Var only when its published row is within
+  the ceiling.
+- **Deep values.** `VsM.observe : Heap → V → Option D` reads a slot as a location-free value; `VsM.D` is CljM's shape
+  (nil, bool, long, double, char, string, keyword, symbol, list, vector, map, set). A fn, a cell or an unrealized lazy
+  seq answers `none`.
+- **Outside the model in this unit** (the answer is `noclaim` with a reason): `future` / `spawn` / `pmap`, sorted
+  collections, regexes, Java interop, protocols and multimethods. If unit 0's census puts one of these in the corpus's
+  subset, step 0 adds it to the change list.
 
-```clojure
-(a/inductive VsM.Own [] (owned) (borrowed) (shared))        ; PLAN §4: ESC's LOCAL / READ-SINK / SHARED as types
-(a/structure VsM.Row [] (alloc Bool) (reads Bool) (writes Bool) (throws Bool) (io Bool) (spawns Bool)
-                        (caps (List String)))                ; PLAN §4 effect rows + §4.1 capability labels
-(a/inductive VsM.Ty []                                       ; P3 §5.2's :name set + PLAN §4's class / row types
-  (tlong) (tdouble) (tbool) (tchar) (tkw) (tnil) (trun) (tnilOr [t VsM.Ty]) (tunion [a VsM.Ty] [b VsM.Ty])
-  (ttuple [ts (List VsM.Ty)]) (tnamed [fields (List (Prod String VsM.Ty))]) (tstruct [name String] [fields (List VsM.Ty)])
-  (tvec [t VsM.Ty]) (tmap [k VsM.Ty] [v VsM.Ty]) (tset [t VsM.Ty]) (tseq [t VsM.Ty])
-  (tfn [args (List VsM.Ty)] [eff VsM.Row] [ret VsM.Ty]) (tcell [t VsM.Ty]) (tany))
-;; VsM.Ctx := List (Prod VsM.Ty VsM.Own)
-```
+### 2.4 The judgments (`vs.vsm.typing`)
+
+`VsM.Own` = owned | borrowed | shared (PLAN §4). `VsM.Row` holds booleans `alloc` `reads` `writes` `throws` `io`
+`spawns` and the capability names `caps` (PLAN §4, §4.1). `VsM.Ty` and `VsM.Tys` are one mutual block. `VsM.Ty` has
+P3 §5.2's `:name` set (`docs/wave8-perf/P3-immediates.md:117`: long double boolean char keyword nil-or union tuple
+named struct run any) plus PLAN §4's `tvec` `tmap` `tset` `tseq` `tfn` `tcell`. `VsM.Ctx` is `List (Prod Ty Own)`.
 
 | name | type | meaning |
 | --- | --- | --- |
-| `VsM.ProgOk` | `VsM.Prog → Prop` | every code entry and var is typed |
-| `VsM.HasType` | `Prog → Ctx → E → Ty → Row → Prop` | the declarative mirror of units 1 and 3's rules (inductive, `:in Prop`) |
-| `VsM.ValTy` / `VsM.EnvTy` | `Heap → V → Ty → Prop` / `Heap → List V → Ctx → Prop` | a slot / an environment has a type in a heap |
+| `VsM.ProgOk` | `Prog → Prop` | every code entry and var is typed |
+| `VsM.HasType` | `Prog → Ctx → E → Ty → Row → Prop` | the declarative mirror of units 1 and 3's rules, an inductive family in `Prop` |
+| `VsM.ValTy`, `VsM.EnvTy` | `Heap → V → Ty → Prop`, `Heap → List V → Ctx → Prop` | a slot, an environment has a type in a heap |
 | `VsM.HeapOk` | `Heap → Prop` | every live cell's content is typed; no live block references a freed one |
 | `VsM.OutTy` | `Out → Ty → Row → Prop` | `ok v` with `ValTy`, or `thrown` only if the row throws |
-| `VsM.TallyInv` | `Heap → Prop` | each live block's `holders` equals its counted holders (blocks, cells, scopes); a queued block has 0 |
-| `VsM.NoFreeWhileHeld` | `List Ev → Prop` | every `free l c` has `c = 0` and no later event names `l` before a new `alloc l` |
-| `VsM.Balanced` | `Heap → Out → Prop` | every block live in the output heap and not in the input heap is reachable from the result, a var or a cell |
-| `VsM.RowWithin` / `VsM.TraceWithin` | `Row → Grant → Prop` / `Grant → List Ev → Prop` | caps ⊆ grant; every `host` event's cap is granted and meets its constraints; every `evalIn` ceiling ⊆ the grant |
-| `VsM.Bound`, `VsM.Bound.at` | structure; `Bound → Sched → List Nat → Cost` | an AARA-style bound per component as a function of input sizes (unit 7 fixes its form) |
+| `VsM.TallyInv` | `Heap → Prop` | each live block's `holders` equals its counted holders; a queued block has 0 |
+| `VsM.NoFreeWhileHeld` | `List Ev → Prop` | every `free l c` has `c = 0`, and no later event names `l` before a new `alloc l` |
+| `VsM.Balanced` | `Heap → Out → Prop` | a block live in the output heap and not in the input is reachable from the result, a var or a cell |
+| `VsM.RowWithin`, `VsM.TraceWithin` | `Row → Grant → Prop`, `Grant → List Ev → Prop` | caps ⊆ the grant; every `host` event's cap is granted and meets its constraints; every `evalIn` ceiling ⊆ the grant |
+| `VsM.Bound`, `VsM.Bound.at` | structure; `Bound → Sched → List Nat → Cost` | a bound per component as a function of input sizes (unit 7 fixes its form) |
 | `VsM.HasCost` | `Prog → Ctx → E → Bound → Prop` | the resource judgment |
-| `VsM.sizes`, `VsM.CostLe` | `Heap → List V → List Nat`; `Cost → Cost → Prop` | input sizes; componentwise ≤ |
+| `VsM.sizes`, `VsM.CostLe` | `Heap → List V → List Nat`, `Cost → Cost → Prop` | input sizes; componentwise ≤ |
 | `VsM.Rule`, `VsM.RuleApplies`, `VsM.applyRule` | inductive `(unbox) (neverBuild) (reuse) (fuseMapMap) (fuseMapFilter) (fuseCat) (fuseTake) (intoSink)`; `Prog → Ctx → Rule → E → Prop`; `Rule → E → E` | the rewrites of PLAN §5–6 |
-| `VsM.Equiv` | `Prog → Ctx → E → E → Prop` | for every typed environment, heap, grant, oracle and schedule: whenever one side answers `done`, the other answers `done` at some fuel with the same `VsM.Obs`, and neither is `stuck` |
+| `VsM.Equiv` | `Prog → Ctx → E → E → Prop` | for every typed environment, heap, grant, oracle and schedule: when one side answers `done`, the other answers `done` at some fuel with the same observation, and neither is `stuck` |
 
-### 2.4 The term encoding (between the `.vs` translator and the JVM)
+### 2.5 The five theorem groups (statements; the proofs are the unit's work)
 
-One EDN vector per constructor, keyword head = constructor name: `[:lit [:vlong 1]]`, `[:loc 0]`,
-`[:prim :add [[:loc 0] [:lit [:vlong 1]]]]`, `[:lam 7 1 [0]]`, `[:host "wasi:cli/environment" "get" [...]]`. A program
-is `{:mode :user|:lang :code {7 <term> …} :vars {"ns/name" <slot> …} :entry <term>}`. `vsm.terms/edn->E` decodes one
-into a kernel term and `vsm.terms/edn->form` into the surface form a statement can quote. `vsm.eval/run` takes
-`{:prog … :grant {:caps [...] :constraints [...]} :host {"<cap>/<op>" <edn answer> …} :fuel n}` and answers
-`{:ans :done|:timeout|:noclaim|:stuck :value <edn> :thrown <class> :class <class, for :stuck> :why <string, for
-:noclaim> :cost {:ops [...] :allocs [16 numbers] :holds :drops :frees :live :peak :scopes} :trace [{:ev :host :cap
-"…" :op "…" :args [...]} {:ev :alloc :l n :cls c} …]}`. `VsM.evalClosed : VsM.Mode → Nat → VsM.E → VsM.Ans` is
-`VsM.eval` with the empty program, grant, oracle and heap and the unit schedule; `VsM.answerOf : VsM.Ans → Option
-CljM.V` is the observed `ok` value of a `done` answer, `none` otherwise. Together they let a test state a closed
-evaluation as a kernel equation and close it by `rfl`.
-
-The translator: `vs.toolchain.vsm-translate/translate-form [form opts]` and `translate-def [qualified-symbol]` answer
-`{:term <program> :source "<path>"}` or `{:refused {:reason <keyword> :form <form>}}`, exactly one of the two; the
-reasons are CljM's where they mean the same (`:interop` `:regex` `:dispatch` `:unmodelled-fn` …,
-`doc/clojure-model-contract.md:297-321`) plus `:spawn`.
-
-### 2.5 The five theorem groups (statements; proofs are the unit's work)
-
-Until proved, each is written with the tactic `(sorry)`; ansatz then warns and lists `sorryAx` in the trust report's
-`:axioms :other` (§1.1). The tests (§4) restate each statement and close it with `(exact VsM.<name>)`, so a statement
-cannot be weakened without the test going red, and require `:other` empty.
+Each is a surface `theorem` form in `vs.vsm.theorems`. Until proved, its script ends `(admit)`. The tests (§4) rebuild
+each statement, compare it with `defeq?` to the type of the declaration the checker accepted, and require `axioms-of`
+to be empty. So a statement cannot be weakened without a test going red.
 
 ```clojure
 ;; 1. Type soundness: a well-typed program is never stuck, and what it answers has its type.
-(a/theorem VsM.type_sound
+(theorem VsM.type_sound
   [p :- VsM.Prog, g :- VsM.Grant, h :- VsM.Host, s :- VsM.Sched, n :- Nat, G :- VsM.Ctx, e :- VsM.E,
    t :- VsM.Ty, r :- VsM.Row, env :- (List VsM.V), H :- VsM.Heap,
    hp :- (VsM.ProgOk p), ht :- (VsM.HasType p G e t r), he :- (VsM.EnvTy H env G), hh :- (VsM.HeapOk H)]
-  (And (forall [c String, tr (List VsM.Ev)] (Not (= (VsM.eval p g h s n env e H) (VsM.Ans.stuck c tr))))
-       (forall [o VsM.Out] (=> (= (VsM.eval p g h s n env e H) (VsM.Ans.done o)) (VsM.OutTy o t r))))
-  (sorry))
+  (And (forall [c (List Nat), tr (List VsM.Ev)] (Not (Eq (VsM.eval p g h s n env e H) (VsM.Ans.stuck c tr))))
+       (forall [o VsM.Out] (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o)) (VsM.OutTy o t r))))
+  (admit))
 
 ;; 2. Ownership soundness: the tally's invariant is kept, nothing is freed while held, nothing leaks;
 ;;    and an owned value updated in place is not observable (the reuse rule's instance).
-(a/theorem VsM.ownership_sound
+(theorem VsM.ownership_sound
   [p :- VsM.Prog, g :- VsM.Grant, h :- VsM.Host, s :- VsM.Sched, n :- Nat, G :- VsM.Ctx, e :- VsM.E,
    t :- VsM.Ty, r :- VsM.Row, env :- (List VsM.V), H :- VsM.Heap,
    hp :- (VsM.ProgOk p), ht :- (VsM.HasType p G e t r), he :- (VsM.EnvTy H env G), hh :- (VsM.HeapOk H),
    hi :- (VsM.TallyInv H)]
   (forall [o VsM.Out]
-    (=> (= (VsM.eval p g h s n env e H) (VsM.Ans.done o))
-        (And (VsM.TallyInv (VsM.Out.heap o))
-             (And (VsM.NoFreeWhileHeld (VsM.Out.trace o)) (VsM.Balanced H o)))))
-  (sorry))
+    (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
+        (And (VsM.TallyInv (VsM.Out.heap o)) (And (VsM.NoFreeWhileHeld (VsM.Out.trace o)) (VsM.Balanced H o)))))
+  (admit))
 
-(a/theorem VsM.owned_update_unobservable
-  [p :- VsM.Prog, G :- VsM.Ctx, e :- VsM.E,
-   hp :- (VsM.ProgOk p), ha :- (VsM.RuleApplies p G VsM.Rule.reuse e)]
+(theorem VsM.owned_update_unobservable
+  [p :- VsM.Prog, G :- VsM.Ctx, e :- VsM.E, hp :- (VsM.ProgOk p), ha :- (VsM.RuleApplies p G VsM.Rule.reuse e)]
   (VsM.Equiv p G e (VsM.applyRule VsM.Rule.reuse e))
-  (sorry))
+  (admit))
 
 ;; 3. Rewrite soundness: every rule, where it applies, keeps the program's meaning.
-(a/theorem VsM.rewrite_sound
-  [p :- VsM.Prog, G :- VsM.Ctx, q :- VsM.Rule, e :- VsM.E,
-   hp :- (VsM.ProgOk p), ha :- (VsM.RuleApplies p G q e)]
+(theorem VsM.rewrite_sound
+  [p :- VsM.Prog, G :- VsM.Ctx, q :- VsM.Rule, e :- VsM.E, hp :- (VsM.ProgOk p), ha :- (VsM.RuleApplies p G q e)]
   (VsM.Equiv p G e (VsM.applyRule q e))
-  (sorry))
+  (admit))
 
 ;; 4. Cost soundness: an L1 cost annotation bounds the cost vector of every run, for every schedule.
-(a/theorem VsM.cost_sound
+(theorem VsM.cost_sound
   [p :- VsM.Prog, g :- VsM.Grant, h :- VsM.Host, s :- VsM.Sched, n :- Nat, G :- VsM.Ctx, e :- VsM.E,
    t :- VsM.Ty, r :- VsM.Row, b :- VsM.Bound, env :- (List VsM.V), H :- VsM.Heap,
    hp :- (VsM.ProgOk p), ht :- (VsM.HasType p G e t r), hc :- (VsM.HasCost p G e b),
    he :- (VsM.EnvTy H env G), hh :- (VsM.HeapOk H)]
   (forall [o VsM.Out]
-    (=> (= (VsM.eval p g h s n env e H) (VsM.Ans.done o))
+    (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
         (VsM.CostLe (VsM.Out.cost o) (VsM.Bound.at b s (VsM.sizes H env)))))
-  (sorry))
+  (admit))
 
-;; 5. Capability safety: whatever the run's end (done, thrown, out of fuel), its trace stays inside the grant,
+;; 5. Capability safety: however the run ends (done, thrown, out of fuel), its trace stays inside the grant,
 ;;    through eval and by-name resolution included.
-(a/theorem VsM.capability_safe
+(theorem VsM.capability_safe
   [p :- VsM.Prog, g :- VsM.Grant, h :- VsM.Host, s :- VsM.Sched, n :- Nat, G :- VsM.Ctx, e :- VsM.E,
    t :- VsM.Ty, r :- VsM.Row, env :- (List VsM.V), H :- VsM.Heap,
    hp :- (VsM.ProgOk p), ht :- (VsM.HasType p G e t r), hw :- (VsM.RowWithin r g),
    he :- (VsM.EnvTy H env G), hh :- (VsM.HeapOk H)]
   (VsM.TraceWithin g (VsM.Ans.trace (VsM.eval p g h s n env e H)))
-  (sorry))
+  (admit))
 ```
 
-`VsM.Ans.trace` answers `tr` of `timeout` / `noclaim` / `stuck` and `(VsM.Out.trace o)` of `done o`, so theorem 5
-covers a run that never finishes. Cost soundness is stated for every `VsM.Sched`, so a measured σ̂ table instantiates
-it without re-proving (§7 Q6).
+`VsM.Ans.trace` answers the `tr` of `timeout`, `noclaim` and `stuck`, and the `Out.trace` of `done`, so theorem 5
+covers a run that never finishes. Theorem 4 is stated for every `VsM.Sched`, so a measured σ̂ table instantiates it
+without re-proving it (§7 Q6). The proofs follow the definitional-interpreter method: induction on the fuel, where a
+claim about `eval` at fuel n uses the claim at n − 1.
 
-### 2.6 The differential check
+### 2.6 The translator and the differential check
 
-- **Rows** (`src/vsm/rows.edn`), one per definition or form: `{:def "vs.core/smoke-c" :params [] :runs 1
-  :max-no-claim 0.0}` names a corpus definition; `{:form (fn [x y] (+ x y)) :params [[x :long] [y :long]] :runs 40
-  :max-no-claim 0.0}` carries its own source. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus
-  VS's: longs at the box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53), strings past 10,216 bytes
-  (`semantics.md:234`). `:mutant <keyword>` selects a deliberately wrong model (below).
-- **The VS side.** `vs.toolchain.vsm-observe/observe [f args]` takes a fn value or a fully qualified symbol and an
-  argument vector, laps `vs.memstat/lap!` around the call, and answers `{:result {:ok <edn>} | {:thrown "<class>"
-  :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. The driver writes one
-  small program per row (`(ns vsm-obs (:require [<ns>] [vs.toolchain.vsm-observe :as o])) (prn (o/observe '<def>
-  <args>))`, or the row's form in place of the symbol) and runs it with `bin/vs run`, one process a row (as
-  `test/xfail/eve-migration/differential/record.vs` runs one row a process). `vs.toolchain.vsm-check/scope-allowance`
-  measures the 16 class counts one materialized scope allocates (a fn body that logs one block, lapped, minus the
-  block). The translator `vs.toolchain.vsm-translate/translate-def` reads the def's source span from its record
-  (`records/<ns>/<name>/record`, `source` and `span`) and emits its term (§2.4); `translate-form` takes a form.
-- **The JVM side.** `vsm.differential/check-row` evaluates the translated program on the same arguments with
-  `vsm.eval/run` and classifies each call as ansatz does (`clj_check.clj:629-639`): `:agree` (`done ok`, equal under
-  CljM's `strict=` after `VsM.observe`), `:throws` (model `thrown`, VS throws the same class), `:no-claim`
-  (`timeout` / `noclaim`), `:model-bug` (anything else, including `stuck` where VS answered), `:resource`. Then the
-  cost verdict: `:cost-bug` when a measured class count exceeds the model's (`lap!` classes 0–14 against `Cost.allocs`
-  plus the measured per-scope allowance of §5) — the cost claim is one-directional too, an upper bound. Holds and drops
-  are reported, not gated, until step 5's first measurement shows how the kernel's counters line up with the model's.
-- **The driver.** `vs.toolchain.vsm-check/check-rows [rows]` runs every row (observer under `bin/vs run`, the JVM side
-  through `vs.host/proc-run` [`clojure` `-M:check` …] with `:cwd "src/vsm"`) and answers `{:rows :agree :throws
-  :no-claim :model-bug :cost-bug :resource :model-bugs [...] :cost-bugs [...] :over-no-claim [...]}`; `verdict-line`
-  renders it; `toolchain/vsm-check.vs <rows.edn>` prints that line:
-  `VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>`; exit 0 iff
-  `model-bug` and `cost-bug` are 0, `agree` > 0 and every row is within its `:max-no-claim`. `:mutant` on a row runs a
-  deliberately wrong model (e.g. `:add-off-by-one`), which must read `model-bug > 0`: the check can fail.
+- **The translator.** `(vs.vsm.translate/translate-form form)` and `(translate-def 'ns/name)` answer exactly one of
+  `{:term <program> :source "<path>"}` and `{:refused {:reason <keyword> :form <form>}}`.
+  - **Terms** are the kernel's data (§2.2): a program is `{:code {7 <E term> …} :vars {"ns/name" <V term> …} :entry
+    <E term>}`, each a closed kernel term of type `VsM.E` / `VsM.V`.
+  - **Input.** It translates the analyzer's node for the form (`vs.analyzer/vs-analyze`, `analyzer.vs:16363`), before
+    the optimization passes, so the forms it sees are the ones the compiler compiles. NOT VERIFIED: that a program
+    under `vs test` can call `vs-analyze` before step 10 puts the translator in the corpus. If it cannot, steps 3–5 read
+    the form with VS's reader and `clojure.walk/macroexpand-all` (`core.vs:16633`, served by the compiler's hook at
+    `:16610`), and step 10 switches to the node.
+  - **`translate-def`** finds the definition through its record: `source`, and the text whose sha256 and length equal
+    the record's `span`.
+  - **Refusal reasons:** CljM's where they mean the same (`:interop` `:regex` `:dispatch` `:unmodelled-fn`,
+    `doc/clojure-model-contract.md:297-321`), plus `:spawn`, plus **`:lang-namespace`**. A definition in a namespace
+    that carries `{:vs/lang true}` is refused by name, because its compiled numbers are JavaScript's and VsM models
+    only Clojure's. Translating it would make a claim the program does not keep.
+- **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
+  in-process. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
+  :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
+  `vs` process: no process per row and no `:proc`.
+- **Rows.** A row is `{:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}`,
+  which carries the compiled fn and its form, so no `eval` is needed. Alternatively `{:def "ns/name" …}` names a
+  recorded definition. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus VS's: longs at the
+  box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53) and at overflow (2^63 − 1), and strings past 10,216 bytes
+  (`semantics.md:234`). `:mutant <keyword>` selects a deliberately wrong model.
+- **The verdicts.** `(vs.vsm.check/check-rows rows)` classifies each call as ansatz does (`clj_check.clj:629-639`):
+  - `:agree`: `done ok`, and `VsM.observe` equals the observed value;
+  - `:throws`: the model says `thrown`, and VS throws the same class;
+  - `:no-claim`: `timeout` or `noclaim`;
+  - `:model-bug`: anything else, including `stuck` where VS answered;
+  - `:resource`.
+
+  Then the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`) exceeds the model's
+  `Cost.allocs` plus the measured per-scope allowance. The cost claim is an upper bound, one-directional as the values
+  are. Holds and drops are reported, not gated, until step 5's first measurement shows how the kernel's counters line
+  up with the model's.
+- **The output.** `verdict-line` renders
+  `VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>`. The check passes iff
+  `model-bug` and `cost-bug` are 0, `agree` > 0, and every row is within its `:max-no-claim`. `vs prove --diff
+  <rows.edn>` prints that line and exits 0 iff it passes. `scope-allowance` measures the 16 class counts one
+  materialized scope allocates: a fn body that logs one block, lapped, minus the block.
+
+### 2.7 The one foreign step: `vs recheck`
+
+`vs recheck [--ansatz] [--keep <dir>]` is dispatched as `vs build` is. It compiles `toolchain/vs-recheck.vs` once per
+key and runs it on the native launcher with the bridge on, because it spawns processes through `vs.host/proc-run`,
+which `vs run` does not serve (`run.vs:875-881`). It runs in this order:
+
+1. **Export.** `vs.vsm.export/write-ndjson!` writes the closure of the five groups' constants as lean4export NDJSON
+   3.1.0, the format ansatz's writer and Lean's replay share (`kernel-validation.md:124-127`). It answers
+   `{:declarations n :axioms #{…}}`. It then reads the file back with `vs.vsm.export/read-ndjson` and refuses to go on
+   unless the environment it reads is the kernel's, declaration for declaration (ansatz's writer has the same
+   fixed-point test, `kernel-validation.md:153-154`).
+2. **Fetch, by the pins in `toolchain/recheck.pin`.** The file is written by the verb's `pin` word, never by hand, as
+   `toolchain/release.pin` is. It has these lines:
+   - `lean v4.33.1 <commit of the tag>`, with one `lean-archive <host> <sha256>` line per host;
+   - `lean-replay 1611f9a4c1705ad8c74dc96625c74a683ed25a72 tools/lean-replay`: ansatz's commit and the directory
+     whose Lake project is built;
+   - `lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659`, the rev `lake-manifest.json` pins.
+
+   The verb fetches the Lean release archive for the host, checks its sha256 (`vs.toolchain.sha256`) and unpacks it.
+   It fetches ansatz at the pinned commit with `git`, and checks out only `tools/lean-replay`; with `--ansatz` it also
+   checks out `src`, `src-java`, `resources`, `deps.edn` and `build.clj`. Everything goes into the cache home
+   (`<cache home>/vs/recheck/<commit>/`), never into the source tree. It then runs `lake build` in `tools/lean-replay`,
+   which fetches lean4export at its pinned rev. NOT VERIFIED: the archive names and their sha256s per host, the
+   tag's commit, and whether an unpacking step other than the host's `tar` is needed.
+3. **Lean's kernel.** `lean-replay <export>` must exit 0 and print `Accepted <n> declarations.`, where `<n>` is the
+   export's count.
+4. **ansatz's kernel, with `--ansatz`.** `ansatz.export.replay/replay-file` (`replay.clj:249`) is run over the same
+   export through the Clojure CLI. This leg needs a JDK and the Clojure CLI on the box. It is optional and never runs
+   by default.
+5. **The line.** `VSM-RECHECK: declarations <n> axioms <list> lean accepted <n'> ansatz <accepted n'' | skipped>`. The
+   verb exits 0 iff every checker that ran accepted every declaration and `axioms` holds no `sorryAx`.
+
+Lean, lake, git, tar and, with `--ansatz`, the JVM run only inside this verb. They are on no other VS path. No bash or
+Python runs any of it, nothing is vendored, and no tier runner gains a line.
+
+### 2.8 The trust base
+
+What a proved theorem rests on:
+
+1. **`vs.vsm.kernel`**, the `.vs` CIC checker (§2.2).
+2. **The VS compiler and runtime that run it.** The checker is compiled VS code, so the shipped pair and the kernel
+   modules are in the base as well.
+3. **The statements**, read by a person. The theorem tests rebuild each statement from its parts, so a change to one
+   is a visible diff.
+
+The independent re-check covers 1 and 2. Lean's kernel, an implementation that shares no code with VS, accepts the
+same terms. Optionally ansatz's kernel, a third implementation, accepts them too. The re-check depends on the export
+(§2.7 step 1). The export is a serialization with a read-back check, but that read-back runs in VS. A defect in the
+writer that the reader mirrors could make Lean check something other than what the kernel checked. That defect would
+have to keep every declaration well-typed in Lean, and the statements Lean sees can be printed from the export and read.
+**Not in the base:** the surface elaborator, the tactics, the call-by-value runner (pinned against the kernel by `rfl`
+tests), the translator and the observer (tested by the differential, which is a test, not a proof), and the 25k-line
+analyzer (PLAN §6).
 
 ## 3. The work, in dependency order
 
-No step changes the corpus, `analyzer.vs` or a kernel port, so **no step needs a probe pair or a landing**. Steps 2,
-3, 6, 7, 8 run on the JVM only; steps 4 and 5 are `.vs` tooling outside the corpus, on the fast loop.
+Steps 0–9 add library namespaces outside the corpus and are built on the fast loop. Step 2's verbs change front sources
+and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe pair, then a landing.
 
-0. **Freeze the subset.** Read the phase-0 receipt's VsM row (`docs/receipts/2026-12-11-type-system-phase0/`; not yet
-   written): the special forms and core operations the corpus's definitions reach. Write the initial `VsM.Op` list and
-   any kind §2.2 put out of the model that the census puts in, as this unit's change list (rule 22). No test.
-1. **Vendor ansatz.** The `deps.edn` `:cohost/vendor` entry (§2.1), `python3 scripts/vendor.py sync` (the existing
-   mechanism, `docs/build.md:208-226`), `vendor/ansatz/PIN`, the `.gitignore` line. `python3 scripts/vendor.py check`
-   reads OK. Green: `vsm_vendor_test.vs` (TS-U6.11).
-2. **The universe.** `src/vsm/deps.edn`, `vsm.model` with §2.2's inductives and structures and `install!` (as
-   `install-model!`, `clj_model.clj:425-431`; it also runs `ansatz.clj-model/install-model!` for `CljM.V`). Green:
-   `vsm_model_test.clj` `the-universe-is-installed` (TS-U6.1).
-3. **The evaluator.** `vsm.eval`: `VsM.eval` and the ops of step 0, scopes, the tally's events, cells and CAS, host
-   events, `evalf` / `resolve`, the layout functions read from the kernel, `run`. Green: the rest of
-   `vsm_model_test.clj` (TS-U6.1).
-4. **The translator.** `src/vs/toolchain/vsm_translate.vs`, with VS's own reader and macro expansion (§7 Q3). Green:
-   `vsm_translate_test.vs` (TS-U6.2).
-5. **The differential check.** `src/vs/toolchain/vsm_observe.vs`, `toolchain/vsm-check.vs`, `vsm.terms`,
-   `vsm.differential`, `src/vsm/rows.edn`. First measure: the per-scope allowance (the allocations a materialized
-   scope makes, by `lap!` around an empty-bodied scope that logs one block). Green: `vsm_differential_test.vs`
-   (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line is the unit's first measurement (§5).
-6. **The judgments.** `vsm.typing` (§2.3), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
-   green alone; the theorem tests need step 7.
-7. **The proofs**, one group at a time, each its own commit: theorem 1 (by induction on the fuel, the definitional
-   interpreter method: a proof about `eval` at fuel n uses the claim at n − 1), then 2, then 5, then 3 rule by rule,
-   then 4 once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.clj`, one deftest per group (TS-U6.3 … TS-U6.7).
-8. **The Lean 4 re-check.** `vsm.export` writes the closure of the five groups; `tools/lean-replay` (vendored) answers
-   `Accepted N declarations.` Green: `vsm_theorems_test.clj` `lean-4-replays-the-closure` (TS-U6.8).
-9. **The ledgers.** `docs/maintenance.md:131-141` gains `toolchain/vsm-check.vs` and the `src/vsm` kernel check
-   (`cd src/vsm && clojure -M:test`) under "Kept outside the tiers, run when their leg changes" (the leg: `src/vsm/`,
-   `vendor/ansatz/`, `src/vs/kernel/wasm/tally.vs`, the layout code); `PLAN.md` §7 is corrected in the same commit
-   (§7 Q7). Each test moves out of `test/xfail/type-system/u6/` in the commit that turns it green: `.vs` to `test/vs/`,
-   `.clj` to `test/vsm/` (`vs test` does not read `.clj`, `src/vs/main/test.vs:115-122`).
+0. **Freeze the subset.** Read unit 0's census row for VsM (`docs/receipts/2026-12-11-type-system-phase0/`): the
+   special forms and core operations the corpus's definitions reach. Write the initial `VsM.Op` list, and any kind §2.3
+   left out of the model that the census puts in, as this unit's change list (rule 22).
+1. **The checker.** `vs.vsm.kernel` and `vs.vsm.prelude`. Green: `vsm_kernel_test.vs` (TS-U6.12).
+2. **The verbs' frames.** `prove` and `recheck` in `main.vs` / `run.vs` / `help.vs`, `toolchain/vs-prove.vs`,
+   `toolchain/vs-recheck.vs`, and `toolchain/recheck.pin` written by `vs recheck pin`. These land through the pack
+   builder with a current front seed (CLAUDE.md, "Main moves only with its packs"). Green: `vsm_vendor_test.vs`
+   (TS-U6.11), and `vsm_recheck_test.vs` `the-pin-names-the-commits`.
+3. **The surface, the tactics and the universe.** `vs.vsm.surface`, `vs.vsm.tactic`, `vs.vsm.model`'s declarations.
+   Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1).
+4. **The evaluator.** `VsM.eval` and the step-0 ops, with scopes, the tally's events, cells and CAS, host events,
+   `evalf` / `resolve`, and the layout functions read from the kernel's code. Then `vs.vsm.run`. Green: the rest of
+   `vsm_model_test.vs` (TS-U6.1).
+5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2).
+6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
+   measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
+   is the unit's first measurement (§5).
+7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
+   green on this step alone.
+8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
+   once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
+9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
+   (TS-U6.8).
+10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
+    and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
+    probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It is the first corpus file without
+    `{:vs/lang true}` (§7 Q3). Green: the test that the units checking certificates name (units 5 and 7). Each test
+    moves out of `test/xfail/type-system/u6/` into `test/vs/` in the commit that turns it green
+    (`test/xfail/type-system/README.md`).
 
-## 4. The tests (`test/xfail/type-system/u6/`)
+## 4. The tests (`test/xfail/type-system/u6/`, all `.vs`, red-first)
+
+Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). None carries
+`{:vs/lang true}`.
 
 | file | gap ids | deftests: what each asserts | green at |
 | --- | --- | --- | --- |
-| `vsm_vendor_test.vs` | TS-U6.11 | `ansatz-is-pinned-in-deps-edn` (the `:cohost/vendor` entry, sha, `:dest`); `the-pin-names-the-commit` (`vendor/ansatz/PIN` `lib` / `repo` / `commit`); `it-is-apache-2` (LICENSE); `the-kernel-and-lean-replay-are-vendored` (`src-java/ansatz/kernel`, `tools/lean-replay/Main.lean`); NEGATIVE `the-epl-module-is-not-vendored` (`modules/` absent), `the-class-files-are-ignored` (`.gitignore`) | step 1 |
-| `vsm_model_test.clj` | TS-U6.1 | `the-universe-is-installed` (constants, 8 slot and 16 block constructors); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws-in-user-mode`; `division-follows-the-mode` (user Ratio, lang 0.5); `a-dropped-literal-is-freed-at-its-scopes-toss` (live 0, frees = allocs, holds = drops, a materialized scope); `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the `:spawn` op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-compiled-evaluator` (a closed evaluation stated as a kernel equation over `VsM.evalClosed` and `VsM.answerOf`, closed by `(rfl)`) | steps 2–3 |
-| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate` (CljM refuses `:mutable-state`; VsM must not); `eval-translates-to-evalf` (CljM refuses `:eval`); `try-translates`; `a-lang-namespace-translates-in-lang-mode` (`vs.core/-atom?`: exactly one of term and refusal); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` (every refusal has a reason keyword and the form); `a-corpus-def-translates-from-its-record` (`vs.core/smoke-c`, core.vs:385, its record's `source`, lang mode) | step 4 |
-| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows` (agree > 0, model-bug 0, cost-bug 0); NEGATIVE `a-mutant-model-is-caught` (model-bug > 0); `the-verdict-line-is-printed` | step 5 |
-| `vsm_theorems_test.clj` | TS-U6.3 … TS-U6.8 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement restated, closed by `(exact VsM.<name>)`, the trust report's `:other` empty; `the-closure-exports-with-standard-axioms-only` (`write-closure!` `:axioms` ⊆ `standard-axioms`, `:non-safe` empty); `lean-4-replays-the-closure` (`tools/lean-replay` exit 0, `Accepted`) | steps 7–8 |
+| `vsm_kernel_test.vs` | TS-U6.12 | `the-prelude-is-checked` (Nat, List, Eq …, no axioms); `identity-has-its-pi-type`; `beta-delta-iota-are-definitional`; `nat-literals-reduce`; `the-nat-recursor-is-generated`; `a-proof-of-1-plus-1-is-2-by-rfl`; `admit-is-reported-as-sorryax`; NEGATIVE `an-ill-typed-application-is-refused`, `a-non-positive-inductive-is-refused`, `a-nested-inductive-is-refused`, `a-theorem-whose-proof-has-another-type-is-refused`, `large-elimination-from-prop-is-refused`, `a-universe-inconsistency-is-refused` | step 1 |
+| `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-lang-marker`; `no-bash-or-python-for-vsm` (`scripts/` and `toolchain/` name no `vsm` file other than `.vs`); `the-analyzer-path-requires-no-foreign-code` (no `vs.vsm.*` namespace requires `vs.host`'s proc family except `vs.vsm.recheck`) | step 2 |
+| `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws`; `long-division-is-a-ratio`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
+| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); NEGATIVE `a-lang-namespace-def-is-refused-by-name` (`vs.core/smoke-c` → `:lang-namespace`), `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
+| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-is-a-throws-not-a-bug`; `the-verdict-line-is-printed` | step 6 |
+| `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty | step 8 |
+| `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
 
-The `.clj` files run with `cd src/vsm && clojure -M:test`; the `.vs` files with
-`bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). Both kinds carry `;; gaps:` in
-their first 15 lines, which `scripts/known-gaps` reads for `_test.clj` as for `_test.vs` (`scripts/known-gaps:73`).
+Two notes. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
+serves `:proc` (§7 Q8). Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
 
 ## 5. The measurements
 
@@ -463,79 +561,61 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 
 | measure | baseline | command |
 | --- | --- | --- |
-| theorem groups proved (trust report `:other` empty) | 0 of 5: none is stated in the tree (grep `VsM.` finds nothing outside `docs/type-system/`) | `cd src/vsm && clojure -M:test -n vsm-theorems-test` |
-| the corpus definitions VsM translates / refuses, by reason | unmeasured: phase 0 receipt | `bin/vs run toolchain/vsm-check.vs --census` (prints `VSM-CENSUS: defs <n> translated <t> refused <reason> <k> …`) |
-| the differential verdicts | unmeasured: step 5 is the first run | `bin/vs run toolchain/vsm-check.vs src/vsm/rows.edn` (the `VSM-DIFF:` line) |
-| the per-scope allowance (allocations of a materialized scope) | unmeasured: step 5 | `vsm_differential_test.vs` prints it as `VSM-SCOPE-ALLOWANCE: <classes>` |
-| the price of the kernel check and of the differential run | unmeasured; each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two commands above, timed, alone |
-| Lean 4 re-check | unmeasured: step 8 | `vendor/ansatz/tools/lean-replay/.lake/build/bin/lean-replay <closure.ndjson>` after `lake build` there |
+| theorem groups proved (`axioms-of` empty) | 0 of 5: nothing is stated in the tree (`grep -rl VsM src toolchain scripts` matches only three prebuilt `module.so` binaries under `src/engine/aot/prebuilt/`, no source) | `bin/vs prove` (the `VSM-PROVE:` line) |
+| corpus definitions VsM translates / refuses, by reason | unmeasured: phase 0 receipt. Until the marker moves (PLAN §9 point 8), every corpus definition is refused `:lang-namespace` | `bin/vs prove --census` (`VSM-CENSUS: defs <n> translated <t> refused <reason> <k> …`) |
+| the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
+| the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
+| the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
+| Lean's verdict | unmeasured: step 9 | `bin/vs recheck` (`VSM-RECHECK:`) |
+| the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
 
 | unit | what crosses | direction |
 | --- | --- | --- |
-| 0 | the VsM row of the phase-0 census: the special forms and core ops the corpus reaches, per definition (`docs/receipts/2026-12-11-type-system-phase0/`) | 0 → 6 (step 0) |
-| 1 | the type table's `:name` vocabulary (P3 §5.2: long double boolean char keyword nil-or union tuple named struct run any) and the inference rules, as data: one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover | 1 → 6 |
-| 3 | the effect labels (pure, allocates, reads / writes a cell, throws, I/O, spawns) and the ownership classes (owned, borrowed, shared) with their rules; `VsM.Row`, `VsM.Own` and theorem 2 | 3 → 6 |
-| 4 | the capability labels (`vs.cap/capabilities` keys), the constraint forms, the ceiling semantics of `eval` and the resolvers; `VsM.evalf`, `VsM.rowOf`, theorem 5. Unit 4's runtime check and `VsM.rowOf` must agree on the differential rows that call `eval` | 4 ↔ 6 |
-| 5 | the fusion law names in a certificate (`map∘map`, `map` then `filter`, `cat`, `take`, `into` as sink) = `VsM.Rule` constructors; theorem 3's instances are what a certificate cites | 6 → 5 |
-| 7 | `VsM.Cost`, `VsM.Bound`, `VsM.HasCost`, `VsM.Sched`: unit 7's checker reads a certificate as a claim about these; theorem 4 is what makes it a guarantee. Unit 7 fixes the bound's form (AARA's linear potentials) before theorem 4 is proved | 6 ↔ 7 |
-| 2, 8 | the unbox rule (`VsM.Rule.unbox`) and every retired shape pass's replacement rule are theorem 3 instances | 6 → 2, 8 |
-
-Units 6 and 7 start beside unit 1 (PLAN §8): steps 0–5 need only unit 0's census.
+| 0 | the VsM census row: the special forms and core ops the corpus reaches, per definition | 0 → 6 (step 0) |
+| 1 | the type table's `:name` vocabulary and the inference rules, as data, one row per rule naming its premises. `VsM.Ty` and `VsM.HasType` mirror them; a rule unit 1 uses with no `VsM.HasType` constructor is a gap theorem 1 does not cover. Unit 1's `Arith` class and VsM's numbers are the same one mode | 1 → 6 |
+| 3 | the effect labels and the ownership classes with their rules: `VsM.Row`, `VsM.Own`, theorem 2 | 3 → 6 |
+| 4 | the capability labels, the constraint forms, and the ceiling semantics of `eval` and the resolvers: `VsM.evalf`, `VsM.rowOf`, theorem 5. Unit 4's runtime check and `VsM.rowOf` must agree on the differential rows that call `eval` | 4 ↔ 6 |
+| 5 | the fusion law names in a certificate = the `VsM.Rule` constructors; theorem 3's instances are what a certificate cites, checked by `vs.vsm.kernel` from step 10 on | 6 → 5 |
+| 7 | `VsM.Cost`, `VsM.Bound`, `VsM.HasCost`, `VsM.Sched`. Unit 7 fixes the bound's form (AARA's linear potentials) before theorem 4 is proved; its σ meter instantiates `VsM.Sched` | 6 ↔ 7 |
+| 2, 8 | the unbox rule (`VsM.Rule.unbox`) and each retired shape pass's replacement rule are theorem 3 instances | 6 → 2, 8 |
+| the one-mode work (PLAN §9 point 8) | the compatibility functions' names (each a `VsM.Op`), the string unit `count` counts, and the namespaces that drop the marker, after which their definitions stop being refused `:lang-namespace` | → 6 |
 
 ## 7. Open questions, each with a recommendation
 
-1. **Deep or shallow embedding?** CljM is shallow: one Lean function per Clojure function (`translate.clj:1-39`). Its
-   theorems are about one function. The five groups quantify over every program and every rewrite, which needs
-   syntax as data. **Recommend deep** (`VsM.E`, `VsM.eval`), with the per-definition translation as data in that
-   syntax; the differential check then tests the translator and the evaluator together, as ansatz's tests its
-   translation.
-2. **The observable universe.** **Recommend `VsM.observe` into `CljM.V`**: its codecs and `strict=` exist
-   (`clj_model.clj:21-24`), and a value VS and the JVM print alike compares the same way. A VS-only observable (a
-   double in `lang` mode printed as JavaScript prints it) is the first place this may not fit; the differential check
-   will say.
-3. **Where the translator runs.** On the JVM it would read VS source with Clojure's reader and expand Clojure's
-   macros, which are not VS's (`macros.vs`). **Recommend `.vs`**, with VS's reader and `clojure.walk/macroexpand-all`
-   (`core.vs:16633`, served by the runtime compiler's hook, `core.vs:16610`). NOT VERIFIED: whether a program under
-   `bin/vs run` reaches `macroexpand-all`; if not, the fallback is the analyzer's IR before its optimization passes.
-4. **Where the model sources live.** **Recommend `src/vsm/`** (under `src/`, which holds "the language and everything
-   that runs it"; no new top-level folder), with `src/vsm/deps.edn` as `src/hosts/jvm/deps.edn` is.
-5. **The language of the model files, and what the operator would accept.** **Recommend ansatz's Clojure surface on
-   the JVM** (`.clj` namespaces of `a/inductive` / `a/defn` / `a/theorem` forms). Why: they are proof-assistant input,
-   checked by the kernel — the counterpart of a `.lean` file, not product code and not pipeline tooling. Writing VsM in
-   `.vs` and emitting ansatz forms would put an untrusted translation between what is written and what the kernel
-   checks, and VS cannot host ansatz's elaborator. Everything that is tooling stays `.vs` (translator, observer,
-   driver); no bash or Python is added (the one Python use, `scripts/vendor.py`, is the existing vendoring tool; if its
-   `.vs` replacement lands first, use that). What the operator would have to accept:
-   - `.clj` proof sources in the tree (`src/vsm/`) and `.clj` tests (`test/xfail/type-system/u6/`, then `test/vsm/`);
-   - a JVM with the Clojure CLI and ansatz's Maven deps (§1.1) on the box that runs this leg — the JDK is already
-     required at tier 2 (`docs/maintenance.md:21`), the Clojure CLI and the Maven downloads are new to this leg;
-   - ansatz's Java kernel (9,339 lines) as part of the trust base for these theorems, re-checked by Lean 4;
-   - a Lean 4 toolchain (`leanprover/lean4:v4.33.1`, `tools/lean-replay/lean-toolchain`) via elan / lake for the
-     re-check only;
-   - ~11 MB of vendored upstream (`src` 4.1 MB, `src-java` 468 KB, `resources` 6.4 MB, `du -sh` this session), the
-     6 MB of which is the bundled Lean Init tier `resources/ansatz/init-medium.ndjson.gz`.
+1. **Deep or shallow embedding?** CljM is shallow (`translate.clj:1-39`), so its theorems are about one function. The
+   five groups quantify over every program and every rewrite, which needs syntax as data. **Recommend deep** (`VsM.E`,
+   `VsM.eval`). The per-definition translation is then data in that syntax, and the differential tests the translator
+   and the evaluator together.
+2. **The prelude in Lean's replay.** The export carries its own `Nat`, `List`, `Eq` and the rest, with Lean's names and
+   shapes. NOT VERIFIED: that `lean-replay` starts from an empty environment and accepts a prelude that is not Lean's
+   Init, including the `Nat` literal extension keyed on those names. ansatz's export of the Init tier (6,322
+   declarations, accepted, `kernel-validation.md:165-170`) shows that the replay takes a self-contained closure.
+   **Recommend** settling it in step 1 with a ten-declaration export, before the prelude grows.
+3. **A corpus file without the marker.** Step 10 makes `vs.vsm.kernel` and `vs.vsm.translate` corpus files, and they
+   carry no marker (PLAN §9 point 8: "no new file carries the marker"). Every corpus file carries it today. NOT
+   VERIFIED: that the builder compiles a corpus file in Clojure's number mode, and that a lang-mode caller calls it
+   correctly. **Recommend** checking it on the step-10 probe pair first. If it fails, the fix is in the compiler, since
+   the marker is to go anyway.
+4. **Strings.** VsM's strings are lists of the units Clojure's `count` counts (UTF-16 code units on the JVM). VS's one
+   mode will fix which unit VS counts. **Recommend** following the one-mode work, and until then refusing, as
+   `noclaim`, any string op whose answer depends on the unit (`count`, `subs`, `nth` on a string with code points past
+   U+FFFF).
+5. **Doubles.** A CIC model of IEEE 754 is large. **Recommend** doubles as 64-bit patterns, with each double op a
+   `noclaim` until it is defined at the bit level. The claim stays one-way; the census says which double ops the corpus
+   reaches.
 6. **The time component.** σ is defined per wasm operator (`metering.md:14-24`) and no instrument in the tree meters a
-   run. **Recommend**: VsM counts model steps per `VsM.Op` (`Cost.ops`); theorem 4 is stated for every schedule
-   `VsM.Sched` (σ̂ per op), so a measured σ̂ instantiates it later; the components gated by the differential check now
-   are the ones `vs.memstat` measures (blocks per class). A size-dependent op (a `conj` that path-copies) needs σ̂ as
-   a function of size, not a constant: that is part of the same later calibration.
-7. **Where it runs.** PLAN §7 says tiers 2 and 3. Their runners are bash (`scripts/gate-battery`, `scripts/tier3`),
-   and CLAUDE.md forbids adding bash. **Recommend** the "Kept outside the tiers, run when their leg changes" list
-   (`docs/maintenance.md:131-141`), with `toolchain/vsm-check.vs` as the leg's `.vs` runner, and correct PLAN §7 in the
-   commit that lists it.
-8. **Concurrency.** `future`, `spawn`, `pmap` and the mesh are `noclaim` in this unit. **Recommend** keeping them out
-   until a later unit; theorem 2 then covers single-threaded runs only, which must be said wherever it is cited.
-9. **Peak live.** `vs.memstat` has no high-water counter (`memstat.vs:57-65` reports live now). Adding one is a kernel
-   port change (a probe pair and a landing). **Recommend** not adding it in this unit: `Cost.peak` is proved about
-   and not gated until an instrument exists.
-10. **Lean versions.** The bundled Init tier is Lean 4.36.0 (ansatz `CLAUDE.md`, "Quick Tests") and `tools/lean-replay`
-    pins `v4.33.1`. NOT VERIFIED that a closure over the 4.36.0 Init replays on 4.33.1; step 8 settles it first, and
-    a mismatch is fixed by the replay's pin, upstream.
-11. **Running processes from `.vs`.** The driver starts `bin/vs run` and `clojure` through `vs.host/proc-run`, which
-    only the native host serves (`host.vs:940-963`: "Throws `no host serves op family :proc` where no host runs
-    programs"). NOT VERIFIED: that `bin/vs test` and `bin/vs run` on this box serve `:proc`. **Recommend** checking it
-    first in step 5; if they do not, the driver runs only as `toolchain/vsm-check.vs` under the native host, and
-    `vsm_differential_test.vs`'s `the-check-agrees-on-the-seed-rows` reads that script's `VSM-DIFF:` line instead of
-    calling `check-rows` in-process.
+   run. **Recommend**: VsM counts model steps per `VsM.Op` (`Cost.ops`), and theorem 4 is stated for every `VsM.Sched`,
+   so unit 7's σ̂ instantiates it later. The components the differential gates now are the ones `vs.memstat` measures
+   (blocks per class).
+7. **Concurrency.** `future`, `spawn`, `pmap` and the mesh are `noclaim`. **Recommend** keeping them out until a later
+   unit. Theorem 2 then covers single-threaded runs only, which must be said wherever it is cited.
+8. **`:proc` under `vs test`.** `run.vs:875-881` says `vs run` does not serve the proc family; what `vs test` serves is
+   NOT VERIFIED. **Recommend**: only `vsm_recheck_test.vs` `lean-accepts-the-export` spawns. If `vs test` does not serve
+   `:proc`, that deftest reads a `VSM-RECHECK:` line from a log that `bin/vs recheck` wrote, instead of spawning it.
+9. **Peak live.** `vs.memstat` has no high-water counter (`memstat.vs:57-65`), and adding one is a kernel port change.
+   **Recommend** not adding it in this unit: `Cost.peak` is proved about, and not gated until an instrument exists.
+10. **How large the checker is.** The size is unknown until step 1 measures it. The reference is ansatz's 9,339 lines
+    of Java (measured), which also hold what the subset leaves out: nested inductives, quotients, and the elaborator's
+    support. **Recommend** keeping the kernel to §2.2's subset and putting everything else above it, untrusted.

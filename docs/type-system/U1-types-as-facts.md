@@ -161,7 +161,6 @@ Why ::= :eval | :apply-unknown | :multimethod | :macro | :set! | :call-any | :un
       | :recursive-type | :ambiguous
       | [:with-redefs "ns/v"] | [:dynamic "ns/v"] | [:no-summary "ns/v"] | [:interop "member"]
       | [:open-protocol "ns/P"] | [:arity "ns/f" n] | [:no-instance :Class "T-text"] | [:refused "message"]
-      | [:lang-model "name"]                   ; an operation of a {:vs/lang true} namespace (§2.9)
 S   ::= T | [:all [V…] [Q…] T]                ; a scheme: quantified variables, predicates, body
 Q   ::= [:Num T] | [:Counted T] | [:Seqable T T] | [:Reducible T T] | [:Associative T T T]
       | [:Arith Op T T T] | [:Join T T T] | [:Conj T T T]
@@ -301,7 +300,7 @@ record and no analyzable source:
   literal constructors `vs.core/rt-lng-bits` (`:long`) and `vs.core/rt-dbl-bits` (`:double`);
 - the runtime leaves the corpus's calls reach (`values-equal`, `less-than`, `greater-or-equal`, `js-nth`, `form-count`,
   …; phase 0's `census-bare-leaves-top400.txt`). A leaf whose answer is a boolean, a collection or a string is typed as
-  such. A leaf that answers a number under the marked namespaces' model is `[:any [:lang-model "<name>"]]` (§2.9);
+  such. Leaves are typed under Clojure's numbers only (§2.9);
 - the special callees: `eval`, `load-string`, `apply`, `with-redefs-fn`.
 
 Entries are declared, not inferred. Unit 6 checks them. Examples, in the grammar of §2.1:
@@ -443,7 +442,7 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
 
 | op | type, and the constraints it adds |
 | --- | --- |
-| `literal` | by kind: null `:nil`, true / false `:boolean`, int `:long`, bigint `:bigint`, float `:double`, string `:string`, kw `:keyword`, char `:char`, regex `:regex`; empty → the empty collection's constructor; other → `[:any [:refused "literal"]]`. In a user namespace a wide integer or a float token is not a literal node but a call to `vs.core/rt-lng-bits` / `rt-dbl-bits` (`num-literal-node` 357–367), typed `:long` / `:double` by the prelude. In a marked namespace a wide-int literal is `[:any [:lang-model "wide-int"]]` (B10's second representation, §2.9) |
+| `literal` | by kind: null `:nil`, true / false `:boolean`, int `:long`, bigint `:bigint`, float `:double`, string `:string`, kw `:keyword`, char `:char`, regex `:regex`; empty → the empty collection's constructor; other → `[:any [:refused "literal"]]`. In a user namespace a wide integer or a float token is not a literal node but a call to `vs.core/rt-lng-bits` / `rt-dbl-bits` (`num-literal-node` 357–367), typed `:long` / `:double` by the prelude. |
 | `local` | Γ(slot) |
 | `var` | a member of the current SCC: its monomorphic variable. A session or installed definition: a fresh `[:Call name …]` at a call head, or its instantiated scheme in value position. The prelude: an instantiated scheme. A `^:dynamic` def: `[:any [:dynamic name]]`. Else `[:any [:no-summary name]]` |
 | `var-ref` | `:var` |
@@ -543,32 +542,20 @@ The pass ids and their hook points:
 
 The trace reads only and changes no answer.
 
-### 2.9 One number model, and the analyzer's own marker
+### 2.9 One number semantics, and the marker that is removed
 
-**The rule** (PLAN §9 point 8, John 2026-12-11: "I think that was an accident and is vestigial. We want one number
-mode, with compatibility with the others."):
-- The type system has one number model, Clojure's. `:long :double :ratio :bigint :bigdec`, the `:Num` class and the
-  `:Arith` table (§2.4) mean what they mean in a user namespace.
-- The other hosts' answers are reached by explicit compatibility functions, not by a namespace mode. A compatibility
-  function is an ordinary definition and gets an ordinary type (for example `[:fn [[:long :long] :double]]` for a
-  JavaScript-style division).
-- No unit 1 file carries the marker: no new namespace, no test, no fixture.
+**The rule** (PLAN §9 point 8; John, 2026-12-11: "No, we're not going to have a language where `{:vs/lang true}` is in
+some place somewhere." · "We want Clojure/JVM number semantics though."):
+- The type system has one number model, Clojure's on the JVM. `:long :double :ratio :bigint :bigdec`, the `:Num` class
+  and the `:Arith` table (§2.4) mean what they mean on the JVM.
+- The `{:vs/lang true}` marker and its JavaScript-number model are removed by unit N (PLAN §8). The types never describe
+  that model and carry no reason for it. No unit 1 file carries the marker.
+- **Order.** Unit 1's syntax, table, prelude and inference (steps 1–4) do not wait for unit N. Typing the corpus (the
+  census, step 6's coverage, the done bar) runs once unit N has moved the corpus off the marker; until then a corpus
+  site whose answer depends on the old model is not typed at all, and the census reports it as not yet typed, not as
+  Any.
 
-**What exists today, described and not modelled.** A marked namespace's number operations (§1: `num-ns?` false,
-`num-core-name` routing nothing but the predicates) answer under JavaScript's model. The types do not describe that
-model. Inference types such a site as `[:any [:lang-model "<name>"]]`:
-- a call, in a namespace where `(num-ns? nsc)` is false, whose head `num-name` (analyzer.vs:20307) would route in a user
-  namespace;
-- a wide-int literal there (B10);
-- a string's element when `seq` or `nth` runs over a string there, since that is bytes, not chars
-  (`docs/semantics.md`). `count` is `:long` under either model and needs no reason.
-
-Everything else in a marked namespace is typed as in a user namespace: collections, keyword rows, nil narrowing, the
-number predicates, small integer and float literals (a value's class is the same under both models). The
-`[:lang-model …]` count on the `types` census (§5) is the measured site list that moving the namespaces off the marker
-starts from. That move is PLAN §9 point 8's own work and is not part of unit 1.
-
-**The constraint this puts on building unit 1.** `src/vs/analyzer.vs` is itself a marked namespace:
+**The constraint this puts on building unit 1, until unit N lands.** `src/vs/analyzer.vs` is itself a marked namespace:
 `(ns vs.analyzer {:vs/lang true})`, analyzer.vs:27. So is `src/vs/toolchain/records.vs` (records.vs:18). Unit 1's code is
 compiled under the model it does not describe. Concretely:
 - The `ty-` and `pass-` code uses only number operations whose answer is the same under both models: integer `+ - *`
@@ -642,7 +629,7 @@ carrying all of them. Step 8 is the landing. The change list is frozen before st
 | `u1_infer_test.vs` | TS-U1.4–TS-U1.8 | inferred types, in the one number model (Clojure's): arithmetic (literal, mixed, a `Num`-class scheme and its two instantiations, a wide literal times 2 is `:long`); value-dependent `/` (`[:or :long :ratio]` from longs, `:double` from a double) and `max` (`[:or :double :long]`); collections (a tuple literal, `conj` widening to a vector, `count` as a `Counted` scheme and at a tuple); rows (`:Get` on a parameter, at a map that has the key, at one that lacks it → `:nil`, `assoc` adding a double field, `dissoc`); nil narrowing (`if-let` over `get`, `when-let` of an absent key → `:nil`, `nil?` with the three ground calls); multi-arity (the 1-arity instantiating the 2-arity, both answers precise); variadic (`[[t0 & t1] :long]` and its call); recursion (a mutual SCC `od?` / `ev?` across a `declare`, and self-recursive `fact`) | 4, 7 |
 | `u1_any_reasons_test.vs` | TS-U1.9 | `eval` → `:eval`; `apply` over a parameter → `:apply-unknown`, while `apply +` over a literal vector stays `:long`; `with-redefs` → `[:with-redefs "t/base"]`; a declared, never-defined callee → `[:no-summary "t/later"]`; `+` of a string → `[:no-instance :Num ":string"]`; a protocol method → `[:open-protocol "t/Shape"]`; a multimethod; a `^:dynamic` read; a macro; every fixture definition got a summary (inference never refuses) | 4, 7 |
 | `u1_record_line_test.vs` | TS-U1.10 | `type-line`'s exact text; `read-record` answers `:type`, nil without the line, and the other keys unchanged; the type line is inside `record-digest`, and `minter` / `layout` stay outside it; an `F` row line splits into name and text; an unknown version reads as no type | 6 |
-| `u1_corpus_census_test.vs` | TS-U1.11 | every record whose source is one of the thirteen corpus files has exactly one `type 1` line; every line is canonical (`ty-canon` is the identity); no written line holds a `[:Call` predicate; every Any reason head is from §2.1's closed list, `[:lang-model` included; no closure, rest-arm or kernel-port record has a type line | 8 |
+| `u1_corpus_census_test.vs` | TS-U1.11 | every record whose source is one of the thirteen corpus files has exactly one `type 1` line; every line is canonical (`ty-canon` is the identity); no written line holds a `[:Call` predicate; every Any reason head is from §2.1's closed list; no closure, rest-arm or kernel-port record has a type line | 8 |
 | `u1_facts_only_test.vs` | TS-U1.12 | inference reads and never writes (`ty-anode-shape` of each analyzed root is equal before and after `ty-infer-root!`); `ty-arm!` off → `ty-infer-root!` answers 0 and stores nothing; the same source inferred twice gives byte-equal texts; independent definitions in another order give the same texts (determinism). The pair-level byte identity is §5's command, not a VS test | 4, 5, 7 |
 
 Negative cases pinned:
@@ -665,7 +652,7 @@ measure:
 | session pages at `dump` | the eve family mint reached 31,921 of 32,768 pages (boot.vs:16967–16970, MEASURED 2026-12-10 there) | the `D` row's pages field of `vs build eve-mint …` (`docs/procedure.md` §1 step 5), both arms. A mint that traps is a red for step 7, not a footnote |
 | bundle bytes | unmeasured: phase 0 receipt | the `RECORDS-BUNDLE:` line, both arms |
 | the first `vs -e` | ≤ 50 ms, no build (CLAUDE.md, "A fresh install's first `vs -e`") | the CLAUDE.md measure on a fresh clone with an empty cache. Inference is disarmed outside THE SESSION (§2.3 `ty-arm!`), so this must not move |
-| coverage | 7,652 corpus definition records (MEASURED this session, §1); typed / Any split unmeasured: phase 0 receipt | the records tool's `types` verb over `records`: the `RECORDS-TYPES:` line and its `-WHY` lines. The reason counts are the work list PLAN §4 names ("the reason list is the work list"). The `[:lang-model …]` count is the measured site list for PLAN §9 point 8's move off the marker (§2.9) |
+| coverage | 7,652 corpus definition records (MEASURED this session, §1); typed / Any split unmeasured: phase 0 receipt | the records tool's `types` verb over `records`: the `RECORDS-TYPES:` line and its `-WHY` lines. The reason counts are the work list PLAN §4 names ("the reason list is the work list"). |
 | byte identity (the done bar) | — | mint the corpus files twice with the probe pair, into two copies, `VS_TYPES=0` and default: `vs build mint <vs-tree> <cwd> <work-a> <out-a> --builder <probe.wasm> universe`, and the same into `<out-b>`. Then (1) every record's text with its `type` lines removed is equal in the two trees; (2) every `*.wasm` module file is equal (`cmp`); (3) the pair linked from each tree is equal (`cmp`). NOT VERIFIED: that `VS_TYPES` reaches the session under `vs-aot --host --inherit-env` (session-start.vs's docstring says the environment is passed through), and the `vs build` option that links from a records root other than the checkout's |
 
 Why (3) is worth running when (2) holds: inference allocates in the slab during a compile. If any emitter decision
@@ -740,10 +727,8 @@ compares `.-name` strings and never calls `__vs-internId`.
    The first unit that reads them (unit 2) can add it, behind its own test.
 7. **Eve and other non-corpus records** get type lines when re-minted with the landed pair (the same session path). The
    done bar counts corpus records only. **Recommend** reporting their coverage on the `types` line without gating on it.
-8. **Do `[:lang-model …]` sites count against the done bar?** Every corpus file is marked (§1), so many corpus
-   definitions will carry the reason until PLAN §9 point 8's work moves them. **Recommend** that they count as "Any with
-   a reason", as row 1 states, so unit 1 does not wait on that work. Unit 1 must not type them under the JavaScript model
-   to look complete: that would be the second mode point 8 removes.
+8. ~~Do `[:lang-model …]` sites count against the done bar?~~ ANSWERED (John, 2026-12-11; §2.9): there is no such
+   reason. The marker is removed by unit N, and the corpus is typed after it.
 
 ## 8. Discrepancies found while reading (for the coordinator)
 

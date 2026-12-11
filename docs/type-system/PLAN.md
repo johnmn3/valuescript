@@ -344,6 +344,7 @@ hand gate does not move its rows is reported as such and dropped.
 | # | unit | done when | rows it must move (cited baselines) |
 | --- | --- | --- | --- |
 | 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
+| N | **Clojure/JVM numbers everywhere** (§9 point 8): every marked namespace moves to Clojure's numbers, then the second model, `num-ns?`'s marker test and `docs/semantics.md`'s two-model section are removed from the compiler. Measured first: the sites whose answer differs between the two models, by file | `git grep ':vs/lang'` finds nothing; the suite's answers unchanged where a site did not depend on the old model, and changed to Clojure's where it did, each named | none on the board: correctness |
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `f1-purity` (and the dead `purity-infer`). Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's state, built by a constructor, takes the in-place path (the archaeology's miss that remains) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
@@ -355,7 +356,8 @@ hand gate does not move its rows is reported as such and dropped.
 
 Units 1–5 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
 analyzer's own compile (archaeology, "Notes from building on it", VERIFIED 2026-12-06). So each unit's change list is
-frozen before its probe pair is linked (rule 22). Unit 4 needs unit 3's effect rows. Units 6 and 7 can start beside
+frozen before its probe pair is linked (rule 22). Unit 4 needs unit 3's effect rows. Unit 1 types the corpus only once unit N has moved it off the marker; unit 1's
+syntax, table, prelude and inference steps do not wait for it. Units 6 and 7 can start beside
 unit 1: VsM's value universe and cost vector do not depend on the inference (for unit 7, steps 1–4 only: its inference
 needs unit 1's representation and units 3 and 5; U7 §4).
 
@@ -382,15 +384,16 @@ needs unit 1's representation and units 3 and 5; U7 §4).
    and existing programs keep compiling. A library declares its ceiling in its caps file (`docs/release-model-PLAN.md`
    §11.3's per-library caps), and that becomes the compile-time check G4 lacks.
 
-8. **One number mode.** DECIDED (John, 2026-12-11: "I think that was an accident and is vestigial. We want one number
-   mode, with compatibility with the others."). Today two models share the compiler (`docs/semantics.md` §"Which
-   namespaces get the language's model"): a user namespace gets Clojure's numbers, and a namespace marked
-   `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations, `count` in bytes). MEASURED
-   2026-12-11: 711 tracked files carry the marker (src/vs 213, src/java 184, src/edit 45, bazel/rules_vs 28, src/veil
-   27, src/clojure 24, src/js 18, tests the rest). The type system has one number model, Clojure's; the other hosts'
-   answers are reached by explicit compatibility functions, not by a namespace mode. Moving the marked namespaces off
-   the marker is work of its own, measured site by site before it is sized (rule 19); unit 1's `Arith` class and
-   unit 6's model are written for the one mode from the start, and no new file carries the marker.
+8. **One number semantics: Clojure's, on the JVM. The `{:vs/lang true}` marker is removed, everywhere.** DECIDED
+   (John, 2026-12-11, verbatim: "That was an accident." · "No, we're not going to have a language where `{:vs/lang
+   true}` is in some place somewhere. We'll never be doing that ever, despite that we're accidentally doing it now." ·
+   "VSv1 was built on JS. We ported it to wasm. We want Clojure/JVM number semantics though."). Today two models share
+   the compiler (`docs/semantics.md` §"Which namespaces get the language's model"): a user namespace gets Clojure's
+   numbers, and a namespace marked `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations,
+   `count` in bytes), left over from VSv1's JavaScript base. MEASURED 2026-12-11: 711 tracked files carry the marker
+   (src/vs 213, src/java 184, src/edit 45, bazel/rules_vs 28, src/veil 27, src/clojure 24, src/js 18, tests the rest),
+   all thirteen corpus files among them. The marker is not a mode the types describe or a reason they carry: the type
+   system knows Clojure's numbers only, and unit N (§8) removes the marker and the second model from the compiler.
 
 ## 10. Prior art, by name
 

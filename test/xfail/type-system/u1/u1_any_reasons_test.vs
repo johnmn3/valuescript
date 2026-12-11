@@ -10,8 +10,6 @@
    - a declared callee with no definition;
    - a class with no instance (+ of a string);
    - an open protocol, a multimethod, a dynamic var and a macro.
-   The [:lang-model ...] reason (a marked (language) namespace's number operation, spec §2.9) is not pinned here, because
-   no test may carry the marker. u1_corpus_census_test.vs admits it over the corpus, which is marked.
    Red today: vs.analyzer/ty-infer-src does not exist (grep -c '(defn ty-' src/vs/analyzer.vs is 0)."
   (:require [clojure.test :refer [deftest is]]
             [vs.analyzer :as an]))
