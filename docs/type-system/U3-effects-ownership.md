@@ -26,16 +26,17 @@ is compared with F1's gate, `f1-purity`, not with `vs.macros/inferPurity`, which
 §9); its deftest is `the-gates-answers-are-reproduced`. And the intrinsic roster starts with twelve rows (§3 step 2).
 The effect row's and the summary's names are unchanged.
 
-**Amended 2026-12-11, 6:40 PM ET** (branch `ts/unit-3`, source only: the coordinator's 6:20 PM ET order holds `vs
-build` until main carries `4329607cdf1`): the intrinsic roster has 43 rows, not twelve. The 31 new rows are the
-builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`), the symbol constructors, the string leaves that
-answer a block, `js-nth` / `polymorphic-nth` / `js-length` and the list / vector / set tests, each declared from the
-kernel body its row names (`eo-intrinsic-class`'s comment, analyzer.vs). `eo-intrinsic-call` is gone: a rostered leaf
-is read by `eo-class-call`, the same code a core fn of that class takes, and a bare call is read through its own
-namespace's spelling (`eo-bare-class`). The section is analyzer.vs:7550-9524. This commit's eight new assertions of
-`the-intrinsic-roster` are written from the class rules and are not yet run: the session check and the re-measured
-scan follow in the next commit, and until then §3 step 2's "twelve rows" text and §5's cost table describe
-`9b96dad98`. The effect row's and the summary's names are unchanged.
+**Amended 2026-12-11, 6:40–6:55 PM ET** (branch `ts/unit-3`, source only: the coordinator's 6:20 PM ET order holds
+`vs build` until main carries `4329607cdf1`): the intrinsic roster has 43 rows, not twelve (§3 step 2). The 31 new
+rows are the builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`), the symbol constructors, the string
+leaves that answer a block, `js-nth` / `polymorphic-nth` / `js-length` and the list / vector / set tests, each
+declared from the kernel body its row names (receipt §14 has the table). `eo-intrinsic-call` is gone: a rostered leaf
+is read by `eo-class-call`, the code a core fn of that class takes, and a bare call is read through its own
+namespace's spelling (`eo-bare-class`). The section is analyzer.vs:7550-9524, so a line this spec cites past :7549
+now sits 1,975 lines lower. `the-intrinsic-roster` has 13 assertions; the three files' 175 pass in the dev-image
+session (receipt §14). §5's cost table is re-measured, and the cost question §5 left open is answered: in the
+session 77% of the edited analyzer.vs's wall was the byte compare's stand-in. The effect row's and the summary's
+names are unchanged.
 
 ## 0. The unit
 
@@ -287,8 +288,10 @@ why. The u3 test compares the projection with F1's gate (§2.1). No call from ma
 - **Callees.** A local call head is `any` plus a latent index when the local is a parameter. A name of this compile
   reads its summary from `eo-table` (the definition before the caller; a later one, a `^:dynamic` or `^:redef` var, a
   var holding a value, and a name a `with-redefs` of the namespace marks are `any`). `clojure.core` is read by class
-  (`eo-core-class`: 20 classes over 252 names), then by the intrinsic roster, then by F1's roster
-  (`f1-core-verdict`); `clojure.string/` and `vs.core/` names by `f1-qverdict`. Everything else is `any`.
+  (`eo-core-class`: 20 classes over 252 names), then by the intrinsic roster (`eo-bare-class`: the bare name's own
+  row, an intern leaf, else the row of its namespace's spelling, `vs.analyzer/make-list` for a bare `make-list` in
+  analyzer.vs), then by F1's roster (`f1-core-verdict`); a qualified name with no summary by the intrinsic roster,
+  then `clojure.string/` and `vs.core/` names by `f1-qverdict`. Everything else is `any`.
 - **A fresh table per source.** `eo-infer-source` and `eo-binding-classes` empty `eo-table` for their run and put the
   caller's back, and an `(ns name …)` form opens its namespace, so a summary never depends on what an earlier source
   noted.
@@ -368,27 +371,51 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    `latent-rows-instantiate-at-the-call`, `unknown-callees-are-any`, `a-frame-local-cell-is-masked`,
    `multi-arity-rows-are-per-arity`, `the-intrinsic-roster`.
 
-   **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9504; every deftest named here passes with the section loaded into
-   the dev-image session, receipt §10; under `vs test` they stay red until a pair is linked from records that carry
-   the section). Two parts wait, each for a stated reason:
+   **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9524; every deftest named here passes with the section loaded into
+   the dev-image session, receipt §10 and §14; under `vs test` they stay red until a pair is linked from records that
+   carry the section). Two parts wait, each for a stated reason:
    - **The call from `vs-def-core`** is not installed. It has no reader before step 4; it is the analyzer's own
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has twelve rows** (`eo-intrinsic-class`): the FORM and string leaves whose own row in
-     `src/vs/intern.vs` states what they read and answer — `form-count`, `form-list?`, `form-vector?`, `form-map?`,
-     `reader-symbol?`, `reader-keyword?`, `analyzer-string?`, `string-length`, `string-starts-with?` (read their
-     arguments, answer a scalar), `form-nth` (an element of argument 0), and the macro expander's spellings
-     `vs.form-runtime/formCount` / `formNth`, which `program_runtime.vs`'s ground rows bind to the same two bodies.
-     Measured over analyzer.vs (receipt §11): unknown calls 18,260 → 10,586, rows holding `any` 1,435 → 1,311 of
-     1,519, rows projecting "pure" 78 → 181. The rest of the census is the roster's open rows, most frequent first:
-     the form builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`, `accumulator-1…5`,
-     `reader-symbol`), the string leaves that answer a block (`reader-symbol-name`, `reader-symbol-ns`,
-     `substring-from`), and core.vs's `rt-*` / `num-*` / `prog-h-*` members (1,030 distinct names there, none
-     rostered: core.vs's rows hold `any` in 2,730 of 2,837). A builder's row says who holds the accumulator and
-     whether the answer is its only holder, which has to be read from the kernel port; none is declared from its
-     name. The roster is read only where a compiler file's own definitions are summarized — the pair's table of
-     corpus summaries, step 5 — so no user program's row waits on it.
+   - **The intrinsic roster has 43 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each was read
+     from). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
+     (`eo-core-class`'s numbers, and the same code as a core fn of the class):
+     - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
+       `form-vector?`, `form-map?`, `reader-symbol?`, `reader-keyword?`, `analyzer-string?`, `string-length`,
+       `string-starts-with?`, `vs.form-runtime/formCount`, `isList` / `isVector` of `vs.reader-host/` and
+       `vs.form-runtime/`, `vs.reader-host/isSet`, `vs.analyzer/form-set?`;
+     - 2, answers a part of its first argument — `form-nth`, `js-nth`, `polymorphic-nth`,
+       `vs.form-runtime/formNth`, `vs.reader/aget-slab`;
+     - 4, updates its first argument and stores the others in it, as `conj!` and `persistent!` do —
+       `reader-accum-push` (of `vs.analyzer/`, `vs.reader/`, `vs.ir/`, and `vs.kernel-collections/reader_accum_push`),
+       `make-list` / `make-vector` (of `vs.analyzer/`, `vs.reader/`, and `vs.form-runtime/makeList` / `makeVector`);
+     - 6, builds a new block from reads, as `str` and `name` do — `reader-accum-new` (the same four spellings),
+       `vs.analyzer/reader-symbol`, `vs.reader/reader-symbol`, `vs.reader-host/sym`, `reader-symbol-name`,
+       `reader-symbol-ns`, `substring-from`.
+
+     Measured over analyzer.vs at `33b8180c6` (receipt §11 and §14), no roster → twelve rows → 43: calls read as an
+     unknown callee 18,260 → 10,586 → 4,460; entries holding `any` 1,435 → 1,311 → 1,019 of 1,519; entries
+     projecting "pure" 78 → 181 → 444. macros.vs, twelve → 43: unknown calls 848 → 175, `any` 607 → 435 of 633.
+     What is left, and why it is not a roster row:
+     - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
+       `accumulator-concat`, `wit-name`, `wit-kind` (:21255-21277), `vs-analyze` (:18338). The eight accumulator
+       names are 1,695 of the 4,460. §2.1 reads a forward reference as `any` whatever the records hold, and that
+       rule stands: these rows move only when the definitions sit above their callers, which is a corpus edit and a
+       landing, not this unit's.
+     - names of a required namespace (`nsc-name`, `nsc-defs-has?`): read from records by step 5's transport.
+     - reader.vs's cursor leaves, bound by ground rows as the builders are (`cursor-pos`, `cursor-peek-byte`,
+       `cursor-advance-byte`, `cursor-slice`, `reader-error!`: 234 of its 417) and core.vs's `rt-*` / `num-*` /
+       `prog-h-*` members (1,030 distinct names, 13,902 calls, none rostered: core.vs's entries hold `any` in 2,730
+       of 2,837). These are open rows; each is declared from its kernel port when it is, never from its name (a
+       cursor leaf moves its reader's position, and `reader-error!` throws).
+     - a qualified rostered spelling passed as a fn value (`(mapv vs.reader-host/sym xs)`) is still read as an
+       unknown fn: `eo-call-unk` reads a bare name through `eo-core-call`, and so through the roster, but a
+       qualified name with no summary only through `eo-var-verdict`.
+
+     The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus
+     summaries, step 5 — so no user program's row waits on it.
 3. **Ownership summaries and classes.** `:own` in `eo-note-def!`; `eo-binding-classes`, `own-of`, `param-use`; the
    fixed point per recursive group. Files: analyzer.vs. Green: `u3_ownership_test.vs` (all deftests: they read
    summaries and classes and run the fns for Clojure's answers, which hold before and after).
@@ -475,7 +502,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
-| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: five leaf callers' lines exactly | steps 2, 4, 5 |
+| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: thirteen leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, and a builder pushed and sealed in one frame | steps 2, 4, 5 |
 | `u3_ownership_test.vs` | TS-U3.3 TS-U3.6 | `param-modes-and-results`: borrowed / consumed / shared and fresh / reuse / alias / scalar on eight small defns; `a-recursive-group-reaches-a-fixed-point`; `binding-classes`: `:local` (a cell), `:read-sink` (a literal read, a map passed to a borrowing user callee), and the negatives `:shared` — captured by a closure, stored in an atom, passed to an unseen (declared, later defined) callee, returned, handed to a future, passed to a `^:dynamic` callee; `a-returned-binding-makes-a-fresh-result`; `own-of-and-param-use` (unit 5's contracts); `every-fn-answers-clojures` | step 3 |
 | `u3_in_place_test.vs` | TS-U3.4 TS-U3.7 | `an-owned-conj-chain-allocates-once`: a loop seeded by a `:fresh` user call allocates no more blocks than the hand transient floor (+4); `an-fbip-helper-updates-in-place`: a `[:reuse 0]` helper carried in a loop, the same bound; `a-shared-seed-stays-persistent`: the seed read after the loop is unchanged and the loop allocates more than the floor; `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version`: `vs.memstat` laps, ≤ 64 B kept an iteration (lu_frees_test's bound, its rows' reason); `a-dropped-pairs-element-survives` | steps 6, 7 |
 | `u3_cell_map_test.vs` | TS-U3.5 TS-U3.6 TS-U3.9 | `modi-shape-answers-clojures` (all shapes, all negatives); `the-modi-state-is-local`: `eo-binding-classes` gives F `:local` in the constructor-built, helper-threaded shape; `the-modi-shape-leaves-the-heap`: its 10,000 steps allocate under half of the captured twin's; `helpers-past-escs-reach`: a helper with loop / recur, a six-deep chain, a recursive helper, each under half its captured twin; `the-frame-local-rows-hold`: q-vol and the cell map `< 100` allocations for 10,000 writes (escape_analysis_test's own pins, kept); `shared-state-keeps-its-cells`: captured, stored, unseen callee — each allocates more than the local shape (a catch that reads F is pinned by its answer); `a-redefined-helper-runs-as-written`: under with-redefs of a helper, the rewritten site answers what its never-rewritten twin answers (whether with-redefs reaches a directly linked call is the ABI's question, analyzer.vs:23193-23194) | steps 8, 9 |
@@ -531,24 +558,36 @@ tree this checkout reaches, so its rows are cited beside the rebuilt ones, not c
 | which lets of modi.vs ESC refuses | `VS_ESC_TRACE` does not reach the compiler under `bin/vs` (receipt §7); read from the source instead: modi's state is `(assoc (new-fn …) :writes …)`, no map literal, so it is never a candidate | the trace is taken on the probe pair if the switch is passed by then |
 | compile cost of the inference, as compiled code | the section is in no pair; the only run is the session's (below) | the probe pair, with the `vs-def-core` call in place |
 
-**The inference's cost, measured in the dev-image session** (2026-12-11, 4:34–4:41 PM ET, receipt §11; the section
-loaded as session code, which is compiled with THE INLINER off, so these are session costs and compare only with one
-another). Every top-level definition of a compiler file noted in file order, no analysis, the table emptied before
-each file, the twelve-row roster in:
+**The inference's cost, measured in the dev-image session** (2026-12-11, 6:35–6:46 PM ET, receipt §14; §11 holds
+the same pass with the twelve-row roster). The section runs there as session code, which is compiled with THE
+INLINER off, so these are session costs and compare only with one another. Every top-level definition of a compiler
+file noted in file order, no analysis, the table emptied before each file, the 43-row roster in:
 
-| file (tree `33b8180c6`) | definitions | entries | wall | slowest definition | rows holding `any` | rows projecting "pure" |
+| file | definitions | entries | wall | slowest definition | entries holding `any` | entries projecting "pure" |
 | --- | --- | --- | --- | --- | --- | --- |
-| `reader.vs` | 123 | 115 | 1.08 s | `vs-cond-read-select` 75 ms | 83 | 18 |
-| `macros.vs` | 633 | 633 | 10.8 s | `expand-by-name` 370 ms | 607 | 25 |
-| `analyzer.vs` | 1,599 | 1,519 | 40.5 s | `vs-analyze` 4.2 s | 1,311 | 181 |
-| `core.vs` | 2,840 | 2,837 | 22.3 s | `prog-h-xfc-sum` 200 ms | 2,730 | 106 |
-| `analyzer.vs` with the section in it | 1,808 | 1,698 | 122.0 s | `vs-analyze` 4.3 s | 1,392 | 234 |
+| `reader.vs` | 123 | 115 | 1.08 s | `vs-cond-read-select` 76 ms | 77 | 24 |
+| `macros.vs` | 633 | 633 | 12.0 s | `expand-by-name` 397 ms | 435 | 197 |
+| `analyzer.vs` at `33b8180c6` | 1,599 | 1,519 | 41.0 s | `vs-analyze` 4.2 s | 1,019 | 444 |
+| `core.vs` | 2,840 | 2,837 | 21.6 s | `prog-h-xfc-sum` 194 ms | 2,730 | 106 |
+| `analyzer.vs` with the section in it (`0426dcbbfeb`) | 1,809 | 1,699 | 120.5 s | `vs-analyze` 4.1 s | 1,089 | 507 |
 
-No definition trapped or ran out of the session. The section's own 209 definitions added 81.5 s; their rows carry
-many `g:` cell entries (the frame's atoms), each ordered through a byte compare that in the session is a stand-in
-far slower than the reader's cursor, and how much of the 81.5 s is the stand-in was not measured (receipt §11).
-What these rows say about the compiler's own files: nearly every row holds `any`, because the bodies call kernel
-leaves the roster does not name yet (§3 step 2). A user program's rows do not depend on them.
+No definition trapped or ran out of the session. **Most of that wall is a session stand-in, not the inference.**
+A row's cells are kept in byte order by a compare that reads bytes through the reader's cursor, which
+session-compiled code cannot call, so the session run puts an ASCII-table scan in its place (receipt §10). With the
+compare redefined in the session to answer false and the walk's steps counted (receipt §14):
+
+| file | walk steps | wall, stand-in compare | wall, compare off | compares |
+| --- | --- | --- | --- | --- |
+| `analyzer.vs` at `33b8180c6` | 118,348 | 41.6 s | 23.9 s | not counted |
+| `analyzer.vs` with the section in it | 129,857 | 120.5 s | 27.1 s | at most 29,505 |
+
+The stand-in is 43% of the old file's wall and 77% of the edited file's; every count of the first table is the same
+with the compare off. Compare off, the section's own 210 definitions add 3.2 s, 15 ms a definition, the same as the
+rest of the file, and the walk is 0.21 ms a step. None of this is a price: the section has not run as compiled
+code, and that is measured on the probe pair with the `vs-def-core` call in place. What these rows say about the
+compiler's own files: with the builders rostered, about a third of analyzer.vs's entries (500 of 1,519) and of
+macros.vs's (198 of 633) do not hold `any`, against 84 and 15 with no roster; what still does is named in §3
+step 2. A user program's rows do not depend on them.
 
 What the hand gates rule out and in (receipt §3): THE STATE VECTOR as first specified costs 1,618,080 blocks and
 132 µs a step, 18 and 9 times the shape as written; spreading the cells as parameters (59,729 blocks with owned

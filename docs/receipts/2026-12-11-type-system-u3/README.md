@@ -394,10 +394,124 @@ run (it publishes to a store outside `ts/unit-3`).
 **Not done in steps 2 and 3, by decision (spec §3 says why for each):**
 
 - the call of `eo-note-def!` from `vs-def-core` (the probe pair's change list, with step 4);
-- the intrinsic roster past its twelve rows (the open rows are §11's census);
+- the intrinsic roster past its twelve rows (the open rows are §11's census) — taken to 43 rows since, §14;
 - `own-of`'s last-use answer and the `^:pure` / `^:impure` marks (steps 6 and 4);
 - the summary transport into a record (step 5's second half: unit 1's).
 
 **Tools used that are not product.** The session was driven by scratch scripts kept outside the tree (framing the
 requests, reading the rows, rewriting `clojure.test` forms). Nothing of them is in the commit; the requests they
 sent are in `session-final.txt`.
+
+# Step 2, continued — the roster at 43 rows
+
+2026-12-11, 6:24–6:50 PM ET. Tree: `ts/unit-3` at `0426dcbbfeb` (main `118cc688a50` below it). Source only: the
+coordinator's message of ~6:20 PM ET holds `vs build` until main carries `4329607cdf1`
+(`git merge-base --is-ancestor 4329607cdf1 origin/main` → rc 128, "Not a valid object name", 6:29 PM ET), so no
+record was harvested and none is committed. Tools as in §9–§13: the dev image under `vs-embed-native` (THE SESSION).
+Every row was run in this session.
+
+## 14. The 31 new rows, their bases, and what they move
+
+**What each row was declared from** (`eo-intrinsic-class`, analyzer.vs; a class is `eo-core-class`'s number):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1, reads its arguments, a scalar out | `js-length`, `scope-form-count` | intern.vs:347, :188 ("== formCount"); ground rows program_runtime.vs:96632-96633 → `$fc` (:1837, a builder's length, a form's count, a vector's count) |
+| 1 | `vs.reader-host/isList`, `vs.form-runtime/isList`, `vs.reader-host/isVector`, `vs.form-runtime/isVector`, `vs.reader-host/isSet`, `vs.analyzer/form-set?` | ground rows :96647-96651, :96660 → `$isls` / `$isvc` / `$isst` (:5505-5512): a type-key test |
+| 2, a part of its first argument | `js-nth`, `polymorphic-nth`, `vs.reader/aget-slab` | intern.vs:190, :189 ("== formNth"); ground rows :96776, :96806 → `$jn` (:1925, a builder's or a vector's element) and `$fnth` (:1873) |
+| 4, its first argument updated, the others stored in it | `reader-accum-push` as `vs.analyzer/`, `vs.reader/`, `vs.ir/` and `vs.kernel-collections/reader_accum_push` | exports :22018-22025 → `$accpush` (:20770): "the LINEAR push … the handle is rewritten in place and answered"; a sealed form gets a new builder, a kernel vector the persistent conj |
+| 4 | `make-list` / `make-vector` as `vs.analyzer/`, `vs.reader/`, and `vs.form-runtime/makeList` / `makeVector` | ground rows :96625-96626, :96659, :96686-96688 → `$ml` / `$mv` (:1992-1995) → `form_from_vec` (:1953): a builder is sealed (`acc_seal` :20814, its data block itself when it is full, else a copy), a form of the same type key is answered as it is, any other operand's slots are copied into a new block |
+| 6, a new block built from reads | `reader-accum-new` under the same four spellings | exports :22018-22024 → `$accnew` (:20759), "an empty builder" |
+| 6 | `vs.analyzer/reader-symbol`, `vs.reader/reader-symbol`, `vs.reader-host/sym` | ground rows :96691, :96799-96800 → `$sym1` (:9870) / `$sym2` (:2017): the name's and the namespace's bytes copied into a new marker string |
+| 6 | `reader-symbol-name`, `reader-symbol-ns`, `substring-from` | intern.vs:306, :312, :225 → `runtime_sym_name` / `runtime_sym_ns` / `runtime_subs` (runtime.vs:1764, :1785, :1731): "pure reads … + string_create leaf alloc", or nil |
+
+Classes 4 and 6 are the ones `conj!` / `persistent!` and `str` / `name` already carry in `eo-core-class`; a rostered
+leaf now runs the same code as a core fn of its class (`eo-class-call`; `eo-intrinsic-call` is removed). The builder
+rows are qualified because the kernel binds them per namespace (a bare `make-list` is `vs.analyzer/make-list` in
+analyzer.vs and `vs.reader/make-list` in reader.vs, and nothing in a user's namespace), so a bare call head no core
+fn has is read first as an intern leaf and then through its own namespace's spelling (`eo-bare-class`). The roster
+is the fallback: a spelling with a definition summarized in the compile's table is read from its summary first
+(`eo-user-call`). No `.vs` file defines a rostered `vs.analyzer/`, `vs.reader/` or `vs.reader-host/` spelling
+(`grep -n '^(defn-\? \(make-list\|make-vector\|reader-accum-new\|…\) ' src/vs/*.vs src/vs/*/*.vs`: no hit in
+those namespaces). `form_runtime.vs:229-235` and `kernel_collections.vs:4018-4019` do define the `vs.form-runtime/`
+and `vs.kernel-collections/` spellings, as one-line wrappers (`formNth` is `form-nth`, `formCount` is `form-count`,
+`isList` is `list-form?`, `makeList` is `produceList`, `reader_accum_push` is `accumulator-push`); the rows for them
+are declared from the ground rows and exports above, and which of the two a call on the pair reaches was not
+checked here.
+
+**The session check** (`session-roster43.txt` §1–§2; one fresh session, 6:35:45–6:44:02 PM ET, rc 0, 497 s; the
+section exactly as in the tree, lines 7550–9524, 213 forms, plus §10's shims):
+
+- effect rows 11 deftests / 136 assertions (14, 5, 6, 8, 6, 2, 38, 4, 36, 4, 13), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **175 passed, 0 failed**. modi's four lines are §10's, unchanged.
+- `the-intrinsic-roster`'s eight new assertions were written from the class rules before the run (commit
+  `0426dcbbfeb` says so) and all eight held as written:
+
+  | definition | lines |
+  |---|---|
+  | `(defn len [a] (js-length a))` | `effect 1 -` · `own 1 b -> scalar` |
+  | `(defn at [a i] (js-nth a i))` | `effect 2 -` · `own 2 b,b -> alias:0.*` |
+  | `(defn nm-of [s] (reader-symbol-name s))` | `effect 1 alloc` · `own 1 b -> fresh` |
+  | `(defn mk [n] (vs.reader-host/sym n nil))` | `effect 1 alloc` · `own 1 b -> fresh` |
+  | `(defn acc0 [] (vs.analyzer/reader-accum-new))` | `effect 0 alloc` · `own 0 - -> fresh` |
+  | `(defn push [a x] (vs.analyzer/reader-accum-push a x))` | `effect 2 alloc` · `own 2 c,c -> reuse:0` |
+  | `(defn seal [a] (vs.analyzer/make-list a))` | `effect 1 alloc` · `own 1 c -> reuse:0` |
+  | `pair`: a new builder, pushed twice, sealed | `effect 2 alloc` · `own 2 c,c -> fresh` |
+
+- **One E row, my probe's fault** (request 305): `eo-infer-source` over `(ns vs.analyzer) (defn … (make-list a))`
+  threw `Unable to resolve symbol: make-list in this context`. `eo-infer-source` analyzes each form, and the analyzer
+  does not resolve the bare leaf in a scope it is handed by name. So a bare row cannot be pinned through
+  `eo-infer-source`; the deftest pins the qualified spellings, and the bare path is what the scans below run (they
+  note each definition without analyzing it).
+
+**The scans** (same session; the table emptied before each file; namespaces are the files' own, since a qualified
+row holds for its spelling; "12" is §11's clean pass, "43" this run):
+
+| file | definitions | arity entries | entries holding `any`, 12 → 43 | of them `any` alone with a shared result | entries projecting "pure" | calls read as an unknown callee | wall |
+|---|---|---|---|---|---|---|---|
+| `reader.vs` | 123 | 115 | 83 → 77 | 24 → 16 | 18 → 24 | 544 → 417 | 1.08 s |
+| `macros.vs` | 633 | 633 | 607 → 435 | 276 → 23 | 25 → 197 | 848 → 175 | 12.0 s |
+| `analyzer.vs` at `33b8180c6` | 1,599 | 1,519 | 1,311 → 1,019 | 395 → 78 | 181 → 444 | 10,586 → 4,460 | 41.0 s |
+| `core.vs` | 2,840 | 2,837 | 2,730 → 2,730 | 1,024 → 1,024 | 106 → 106 | 13,902 → 13,902 | 21.6 s |
+| `analyzer.vs`, this tree (the section in it) | 1,809 | 1,699 | 1,089 | 81 | 507 | 4,566 | 120.5 s |
+
+From no roster at all (§11's "off"), analyzer.vs: unknown calls 18,260 → 4,460, entries holding `any` 1,435 → 1,019
+of 1,519, entries projecting "pure" 78 → 444. The 13 names rostered here were 6,158 calls of §11's census, and the
+unknown calls fell by 6,126 (more of a body is walked once fewer of its calls stop the reading).
+
+**What is still unknown, analyzer.vs** (4,460 calls over 624 names): `accumulator-2` 518 · `accumulator-3` 418 ·
+`accumulator-4` 244 · `accumulator-push` 217 · `accumulator-1` 212 · `vs-analyze` 144 · `wit-name` 139 · `nsc-name`
+108 · `nsc-defs-has?` 79 · `__vs-jsConcat` 67 · `wit-kind` 60. Most of these are not leaves. `accumulator-1…7`,
+`accumulator-push`, `accumulator-concat`, `wit-name` and `wit-kind` are analyzer.vs's own definitions at
+:21255-21277 (this tree), below most of their call sites (446 of `accumulator-2`'s 547 sit above :21256, all 194
+of `accumulator-push`'s above :21273), and `vs-analyze` (:18338) is called from above it too. The eight
+accumulator names among the census's first thirty are 1,695 of the 4,460. Spec §2.1 reads a forward reference as
+`any` whatever the records hold, so that a record's summary never depends on build history; under that rule these
+stay `any` while the definitions sit below their callers. `nsc-*` are `vs.analyzer-scope`'s, a namespace the file
+requires: read from records once step 5's transport exists.
+reader.vs (417 over 91): the cursor leaves, `cursor-pos` 62 · `cursor-peek-byte` 55 · `cursor-advance-byte` 54 ·
+`reader-error!` 41 · `cursor-slice` 22. macros.vs (175 over 77): its own `-f1-recur` 13, `shape-walk` 10 and below.
+core.vs is unchanged: none of its `rt-*` / `num-*` / `prog-h-*` members is rostered.
+
+**Where the session's time goes** (requests 332–338 of the first session and the second session,
+`session-roster43.txt` §3–§4, 6:44:41–6:45:42 PM ET, rc 0, 61 s). §11 left open how much of the cost is the byte
+compare, which in the session is §10's ASCII-table stand-in. Measured by redefining `eo-str<?` in the session to
+answer false (a row's cells then stay in order of arrival; every count below is unchanged by it) and `eo-step!` to
+count:
+
+| file | walk steps | wall, compare as the stand-in | wall, compare off | compares |
+|---|---|---|---|---|
+| `analyzer.vs` at `33b8180c6` (1,599 definitions) | 118,348 | 41.6 s | 23.9 s | not counted |
+| `analyzer.vs`, this tree (1,809 definitions) | 129,857 | 120.5 s | 27.1 s | 29,505 |
+
+So the stand-in is 43% of the old file's wall and 77% of the edited file's. The section's own 210 definitions add
+3.2 s with the compare off (27.1 − 23.9), 15 ms a definition, the same as the rest of the file; the 79.5 s they add
+with it on is the stand-in ordering their `g:` cells (their slowest, `eo-user-call`, 2.3 s with 94 steps in its
+last walk; with the compare off the slowest definition of the file is `ua-block`, 0.6 s, 842 steps). The 93 s
+between the two walls went to at most 29,505 compares, 3.2 ms or more each, in the stand-in: the count was taken
+with the compare answering false, where an insert passes every cell already there. The product's compare reads a
+byte of each string through `cursor-peek-byte` where the stand-in scans a 95-entry table by `subs`. Compare off, the walk is 0.21 ms a step as session code (THE INLINER off). None
+of these is a price: the section has not run as compiled code, and that measurement is the probe pair's.
+
+**Tier 1** on this tree: `TIER1: GREEN` in the pre-commit hook of `0426dcbbfeb` (6:38 PM ET).
+
