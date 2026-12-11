@@ -318,7 +318,8 @@ entry and no session definition.
 
 - `:Arith`, from P3 §5.1 (measured there on the JVM and VS). It is written for Clojure's numbers only. There is no
   second table for the marked namespaces (PLAN §9 point 8; §2.9):
-  - `+ - * inc dec neg` of `:long :long` is `:long`; long overflow throws, so the type is stable.
+  - `+ - * inc dec neg` of `:long :long` is `:long`: they are the wasm `i64` instructions and wrap (PLAN §3a), so the
+    type is stable; a named checked function throws instead.
   - Any `:double` operand gives `:double`.
   - `:ratio` with `:ratio` or `:long` gives `[:or :bigint :ratio]`.
   - `:div` of `:long :long` is `[:or :long :ratio]`.
@@ -545,8 +546,9 @@ The trace reads only and changes no answer.
 ### 2.9 One number semantics, and the marker that is removed
 
 **The rule** (PLAN §9 point 8; John, 2026-12-11: "No, we're not going to have a language where `{:vs/lang true}` is in
-some place somewhere." · "We want Clojure/JVM number semantics though."):
-- The type system has one number model, Clojure's on the JVM. `:long :double :ratio :bigint :bigdec`, the `:Num` class
+some place somewhere." · "We want Clojure/JVM number semantics though." · "we'll default to wasm number semantics, then
+clojure number semantics, then cljs semantics"; PLAN §3a):
+- The type system has one number model, PLAN §3a's: wasm's instruction where there is one, then Clojure's, then ClojureScript's. `:long :double :ratio :bigint :bigdec`, the `:Num` class
   and the `:Arith` table (§2.4) mean what they mean on the JVM.
 - The `{:vs/lang true}` marker and its JavaScript-number model are removed by unit N (PLAN §8). The types never describe
   that model and carry no reason for it. No unit 1 file carries the marker.
