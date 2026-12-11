@@ -64,6 +64,22 @@ What we already have to build on:
   execution semantics (the finite-wasm style), with per-operator, per-call and per-host-import charges.
 - **A memory model with counts.** THE TALLY (`docs/memory-model.md`): the writer holds what it stores and drops what it
   lets go. Ownership types are a static account of those same holds and drops.
+- **A capability system checked everywhere but the analyzer** (`docs/release-model-PLAN.md` §11, read this session).
+  There is one registry (`src/vs/cap.vs`, 35 WASI 0.2 and `vsx:` names). It is enforced at three points:
+  - a built module's import section is proven against it (`build_proof.vs`);
+  - lockfiles and budgets hold each target to its set;
+  - an opt-in `check-world!` refuses a missing grant at startup.
+  
+  That document's own gap list (G1–G9) shows why this is not enough:
+  - records are never proven (G1, G2): a record reaches the host by naming a host-bound Var, so its import proof is
+    always empty;
+  - the VS leg's inferred set is a fixed baseline "until a VS analyzer tagger is on integration" (G4);
+  - `eval`, `resolve` and `ns-resolve` reach any Var by a runtime string (G5);
+  - a delta that redefines a Var widens every caller's reach with no re-check (G6);
+  - a dependency's set is trusted as a leaf fact (G8);
+  - the runtime grant is opt-in (G9).
+  
+  Every one of these is an effect the analyzer does not track.
 
 ## 2. What ansatz gives us, and what it does not
 
@@ -101,8 +117,8 @@ Three layers. Only the first runs on every compile.
 
 ```
   source forms ──► L1 INFERENCE (.vs, in the analyzer, every compile)
-                     types · effects · ownership · cost bounds, per definition,
-                     stored in its record beside its code
+                     types · effects and capabilities · ownership · cost bounds,
+                     per definition, stored in its record beside its code
                          │
                          ▼
                    L2 TYPE-DIRECTED OPTIMIZATION (.vs, the analyzer and emitter)
@@ -135,6 +151,59 @@ principal type for every definition. Plain HM does not fit Clojure, so it is ext
 | effect rows | pure / allocates / reads a cell / writes a cell / throws / does I/O / spawns. Replaces `purity-infer`, and it is what makes a fusion legal | Koka |
 | ownership: owned / borrowed / shared | ESC's LOCAL / READ-SINK / SHARED become types. An owned value used once is updated in place: transients with no `transient` call, ZH in general. A borrowed parameter costs no hold or drop. Drops land at last use (L21, in general). This is a static account of the tally's holds and drops | Perceus and FBIP (Koka: precise reference counting with reuse); Clean's uniqueness types |
 | resource annotations | cost bounds per definition, in σ units and in allocated blocks per size class (§6) | AARA / RaML (Hoffmann) |
+
+### 4.1 Capabilities and constraints are effects, and they flow through `eval`
+
+John, 2026-12-11: "our capabilities system needs to be integrated into the analyzer's compile time checks, as
+capabilities and constraints should flow through eval."
+
+**Capabilities are effect labels.** Every name in `vs.cap/capabilities` is a label in the effect row. A host-bound Var
+(`System/getenv`, `wasi/path-read`, a `vs.host` op family) has its label in its declared type, taken from the
+registry. Inference propagates labels through the call graph like any other effect, so every definition's summary
+names the capabilities it can reach. Consequences:
+
+- It is the VS analyzer tagger the build has waited for (G4). A library's inferred set is the union of its
+  definitions' rows, not the fixed baseline, so a pure library is pure.
+- Records are proven (G1, G2). A record's capability row is in its summary, and the provenance rule keeps the summary
+  valid for exactly as long as the code it describes.
+- A delta cannot widen silently (G6). A redefinition whose row is not within the Var's published row is refused. One
+  that is within it needs no re-check of the callers.
+- A dependency's set is re-checked, not trusted (G8). Its jar carries per-definition certificates that the checker
+  re-checks.
+
+**Constraints are the same mechanism.** The type of a capability can carry a constraint as a refinement: a filesystem
+root under a path prefix, a network grant limited to named hosts, a clock without wall time. These are the capability plan's
+attenuation wrappers ("a later library", `docs/bazel-plan/cap-p1/PHASE1-STATUS.md`), made types. Performance claims (§6) are constraints of the
+same kind: `^:no-alloc`, an allocation bound, a σ budget. A definition, namespace or library can declare a ceiling. A
+body whose inferred row exceeds its ceiling is a compile error that names the capability or constraint, and where it
+was reached.
+
+**Through `eval` and dynamic reach** (G5). `eval`, `load-string`, `resolve`, `ns-resolve`, `requiring-resolve`,
+`find-var`, `intern` and `alter-var-root` are where static knowledge ends. The rule is that **the ceiling of the call
+site travels with the call**:
+
+- Statically, `eval` has the type `Form → ⟨ceiling⟩ Any`: it is effect-polymorphic in its caller's ceiling. A call of
+  `eval` adds `vsx:eval` and the caller's ceiling to the caller's row, and nothing wider.
+- At run time the ceiling is a value passed with the call. `eval` runs only in a program built with the runtime compiler
+  (`src/vs/repl/session.vs`: "static artifacts don't eval; REPL artifacts do"), and that compiler infers the evaluated
+  form's row with the same inference before running it. A form whose row exceeds the ceiling is refused by name,
+  before it runs. The same holds for its constraints: an `eval` inside a `^:no-alloc` definition can only run a
+  form that is itself proved not to allocate.
+- A Var resolved by a string answers only if its published row is within the ceiling. This uses the summary in the
+  record the Var was loaded from. Otherwise it refuses by name.
+- `alter-var-root` and session redefinitions are held to the Var's published row, as deltas are.
+- So `eval` cannot give code more authority than the code that called it. Authority narrows through every `eval`,
+  and never widens.
+
+**The runtime grant becomes mandatory** (G9). A program's root ceiling is its grant. The image checks the grant
+against the program's inferred row at startup, before `main`: the check `check-world!` makes today when a program
+calls it. The embedder still only moves bytes. The check is the image's own, in `.vs`, which keeps the operator's rule
+of 2026-11-09 that the embedder stays minimal.
+
+**Capability values.** The capability plan's object-capability half (the `Roots` record, the carriers whose
+constructors are private) meets ownership here: a capability value stored into a global atom, or captured by a closure
+that escapes, is ambient authority. Ownership types see the escape. The rule: a carrier can be passed and attenuated,
+but stored only where its type says.
 
 **Whole-program, at by-form cost.** The call graph is already in the records (§1). Inference runs per strongly
 connected group of definitions. Each definition's result goes into its record, valid under the record's existing
@@ -199,6 +268,10 @@ ansatz's differential method: the model's evaluation against `vs run` on generat
    in VsM.
 4. **Cost soundness:** the bound an L1 cost annotation gives is an upper bound on the cost vector VsM's evaluation
    produces.
+5. **Capability safety:** every host call a well-typed program makes, through `eval` and by-name resolution
+   included, carries a label in its definition's row, and the row is within the ceiling in force at the call. A
+   constraint on a capability (a path prefix, a host set) holds at every use. In VsM, host calls are trace events,
+   and the theorem is that the trace stays inside the grant.
 
 **The certificates, checked on every landing** (the per-definition part, cheap):
 
@@ -257,15 +330,16 @@ hand gate does not move its rows is reported as such and dropped.
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | vec-nth 720 → 131–158 ns, protocol call 1,345 → 440 (GEOMEAN-LEVERS §0 hand gates); double-add ×14.8, closure-call ×137 (PLAN §0.1) |
 | 3 | **Effects and ownership.** The effect rows replace `purity-infer`. Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's map of volatiles and the cell-holding-a-collection case fire (the archaeology's two misses) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
-| 4 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
-| 5 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite soundness. The differential check over the corpus tests | the four theorem groups (§6) checked by ansatz and by Lean 4 | none: correctness |
-| 6 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
-| 7 | **Retire the shape passes** that units 2–4 subsume, one commit each, saying why | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
+| 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
+| 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
+| 6 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by ansatz and by Lean 4 | none: correctness |
+| 7 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
+| 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
 
-Units 1–4 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
+Units 1–5 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
 analyzer's own compile (archaeology, "Notes from building on it", VERIFIED 2026-12-06). So each unit's change list is
-frozen before its probe pair is linked (rule 22). Units 5 and 6 can start beside unit 1: VsM's value universe and cost
-vector do not depend on the inference.
+frozen before its probe pair is linked (rule 22). Unit 4 needs unit 3's effect rows. Units 6 and 7 can start beside
+unit 1: VsM's value universe and cost vector do not depend on the inference.
 
 ## 9. Open points, with a recommendation each
 
@@ -283,6 +357,12 @@ vector do not depend on the inference.
    that a redefinition reaches every caller holds through the generic entry. Note the developer image does not keep
    it today for calls of four to eight arguments (`boot.vs` `lk_dredef`'s "D10-19 F2" guard; John, 2026-12-11:
    "Sounds like a bug"). That fix is a prerequisite here, not part of this plan.
+6. **An `eval` over its ceiling: refuse the form, or throw at the first host call?** Recommend refusing before it
+   runs. The capability example already refuses by name before anything runs (`docs/examples/caps`), and a form that
+   ran halfway has already had effects.
+7. **Code with no declared ceiling:** recommend that its ceiling be the program's grant, so nothing narrows by default
+   and existing programs keep compiling. A library declares its ceiling in its caps file (`docs/release-model-PLAN.md`
+   §11.3's per-library caps), and that becomes the compile-time check G4 lacks.
 
 ## 10. Prior art, by name
 
