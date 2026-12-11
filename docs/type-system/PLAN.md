@@ -1,0 +1,299 @@
+# Static types, fused pipelines and verified performance — the scoping plan
+
+Scoped 2026-12-11, 10–11 AM ET, from valuescript main `0b3ad8fd4e0` and replikativ/ansatz `1611f9a` (cloned at
+`/home/user/ext/ansatz`). Every number below is either measured this session (named so) or cited with its source
+document. No time estimates are given: none has a basis yet (rule 19); §8 names what to measure first.
+
+## 0. The ask (John, 2026-12-11, verbatim)
+
+> "We want the analyzer to be able to do whole form and whole program analysis, to know when we can escape things, and
+> prevent allocation and reclamation. We need a better way. We need to add a better type system to our analyzer that
+> allows us to statically determine at compile time everything about the program."
+>
+> "Scope out a plan to build automatic, hindly-milner automation of type flows, to automatically create transducer
+> pipelines that allocate only on the sink value being targeted, without all the intermediate allocations. Similar to
+> goose-lang, but using clojure idioms."
+>
+> "And, all of our other perf efforts, they can also lean into this formal verification system. So, we'll formally
+> verify not just correctness but perf."
+
+## 1. Where we are (read from the tree this session)
+
+**The analyzer proves things by matching shapes.** `src/vs/analyzer.vs` is 23,597 lines (`analyzer_scope.vs` 1,464
+more). Its performance passes each carry their own idea of what a value is and where it can go, and each recognises
+one shape:
+
+| pass | what it proves | by matching |
+| --- | --- | --- |
+| ZH, OWNED LOOP ACCUMULATOR | an accumulator is owned and linear → transient | a reduce / loop seeded with an empty literal |
+| zh-sp, THE LAZY SPINE | a lazy chain is consumed once → release as it goes | a terminal walk over a pipeline |
+| F6 LIN, C9, DIRECT, DEFER | a reduction is linear / splittable | the fold walk's arms |
+| KSR | keyed state is scalars | a literal init + a step template |
+| L21 last-use (A1–A3, C2–C4) | a binding's last use; a defn returns fresh values | per-binding use lists |
+| THE IN-FRAME VIEW, THE VIEW IN FLIGHT | a literal / record read only → never built | a let whose uses are reads |
+| THE UNSHARED ATOM, THE COUNTED RANGE | a cell / range is frame-local → locals | `(let [a (atom …)] …)`, `(range …)` |
+| ESC (2026-12-06) | LOCAL / READ-SINK / SHARED | a let plus seen-callee inlining to depth 4 |
+| `purity-infer` (`macros.vs`) | a form has no effects | the form's head names |
+| the rung (`jit_wasm.vs`) | a slot is a long or a double | class codes 0xF2 / 0xF3 (134 lines there, 59 in `wasm/backend.vs`) |
+
+Why this stalls, from the ledgers:
+
+- **A shape one step away falls off.** modi's state is volatiles inside a map passed to helpers; no pass sees it
+  (`docs/escape-analysis-ARCHAEOLOGY.md`, row 14: "a WHOLE-FORM escape classifier … interprocedural summaries for
+  user defns … NEVER BUILT"). A cell that holds a collection stays persistent after ESC removes the cell, because ZH
+  does not take the shape ESC writes (same document, "NOT FIRING").
+- **The passes do not compose.** Each re-derives what the others know. The wave-8 plan saw it and specified one
+  shared type table (`docs/wave8-perf/P3-immediates.md` §5, "U1 — THE TYPE TABLE"). It is "Not built past this page",
+  and four other units wait on it (`docs/wave8-perf/PLAN.md` §0.1).
+- **Nothing proves a rewrite keeps the program's meaning** except the tests that pin it.
+
+What it costs, cited:
+
+- A two-stage pipeline over a million elements: 9–14 µs and 1.2–2.1 KB allocated per element, against a 1 ns,
+  zero-allocation loop (`docs/transducers-from-the-ground-up.md` §0 item 3).
+- The perf scoreboard: native ×17.2 against the JVM, target ×0.81 (`docs/perf-research/GEOMEAN-LEVERS.md` §0). Compiled
+  typed loops are already ×0.6–×1.0. What is slow is boxed numbers, the scope and tally on every trip, generic paths,
+  and building values nobody keeps (same document, "Three facts").
+
+What we already have to build on:
+
+- **Every record lists what it calls.** MEASURED: `records/` holds 19,247 record files, with 140,341 caller → callee
+  edges between them (`leaf fn` and `inline` lines). That is the whole-program call graph, and the by-form build
+  already recompiles a caller when a definition it was built against changes.
+- **A formal cost model exists.** `docs/metering.md`: the cost schedule σ, written as an amendment to WebAssembly's
+  execution semantics (the finite-wasm style), with per-operator, per-call and per-host-import charges.
+- **A memory model with counts.** THE TALLY (`docs/memory-model.md`): the writer holds what it stores and drops what it
+  lets go. Ownership types are a static account of those same holds and drops.
+
+## 2. What ansatz gives us, and what it does not
+
+MEASURED, ansatz `1611f9a`: Apache-2.0. A Lean 4 kernel (the Calculus of Inductive Constructions) in Java, 8,960 lines
+(`src-java/ansatz/kernel`). Proofs it checks can be exported in Lean's format and re-checked by Lean 4's own kernel. It
+checks Mathlib (739k declarations).
+
+What it has that we take:
+
+1. **A trusted checker.** A small kernel accepts or rejects a proof; everything else, the elaborators and tactics
+   included, is outside the trust base. Ours needs the same: the analyzer is 25k lines and may be wrong; the checker
+   must be small.
+2. **A model of Clojure, `CljM`** (`src/ansatz/clj_model/`, 3,895 lines; `doc/clojure-semantics.md`). Every Clojure
+   value is one inductive type with 15 constructors. Every operation has type `V → … → Option V`, and its claims go
+   one way: `some v` claims clojure.core returns `v`; `none` claims nothing. A model may miss answers but never invent
+   one. Recursion runs on fuel. Interop, mutation and `eval` are refused with a named reason.
+3. **The trust ladder and the differential check.** A function is translated from its source into the model. Then
+   the compiled runtime is checked against the model's evaluation on generated inputs, to catch a translation that is
+   well typed but unfaithful. Then properties are proved for all inputs. Then they are re-checked in Lean 4.
+4. **Proof automation that exists**: `omega` (linear arithmetic), `simp`, `grind`, and termination measures guessed
+   automatically.
+
+What it is not:
+
+- **Not an inference engine for a compiler.** Full dependent typing cannot infer types in general, and it costs far
+  too much for a fast loop whose edit is priced at 0.556 s (`toolchain/prices.tsv`, `t-edit`). Inference must be
+  Hindley–Milner-class, which is decidable and close to linear time. The kernel checks; it does not infer.
+- **Not VS's semantics.** CljM models clojure.core on the JVM. We need the same thing for VS: its values, the tally,
+  scopes and allocation events. That is how Goose works for Go: it translates real Go into a model language inside a
+  proof assistant (Coq, Perennial), and proofs are about that model. Ours is **VsM**, built in ansatz's style.
+
+## 3. The design in one page
+
+Three layers. Only the first runs on every compile.
+
+```
+  source forms ──► L1 INFERENCE (.vs, in the analyzer, every compile)
+                     types · effects · ownership · cost bounds, per definition,
+                     stored in its record beside its code
+                         │
+                         ▼
+                   L2 TYPE-DIRECTED OPTIMIZATION (.vs, the analyzer and emitter)
+                     unboxing · never-build · in-place reuse · fused pipelines
+                     each rewrite emits a CERTIFICATE naming the rule it used
+                         │
+                         ▼
+                   L3 VERIFICATION (the landing and periodic tiers, not the launch path)
+                     a small .vs CHECKER re-checks every certificate;
+                     the rules themselves are theorems over VsM, proved once
+                     in ansatz's kernel and re-checked by Lean 4
+```
+
+The rule throughout: **a fact is a type, a rewrite is a rule with a proof, and a perf claim is a theorem with a
+measured pin.** No pass recognises a shape on its own.
+
+## 4. L1 — the type system
+
+Hindley–Milner (Damas–Milner, Algorithm W) is the core: types inferred with no annotations, let-polymorphism, and a
+principal type for every definition. Plain HM does not fit Clojure, so it is extended along known, decidable lines
+(HM(X), Odersky–Sulzmann–Wehr). Each extension says which Clojure idiom it serves.
+
+| extension | Clojure idiom it types | prior art |
+| --- | --- | --- |
+| type classes, resolved at compile time | `+ count seq first conj reduce` across longs, doubles, vectors, maps, strings, ranges: a class per protocol (`Num`, `Seqable`, `Reducible`, `Counted`, `Associative`), the instance picked statically, so the call is direct | qualified types (Mark Jones) |
+| row polymorphism | keyword maps and records: `(:x p)` works on any map with an `:x` field. Rows make a literal map a named tuple (the wave-8 U1 table's `named`), and `assoc` / `dissoc` extend or remove a row | Rémy; Leijen's scoped labels |
+| occurrence typing | nil-punning: in `(if x A B)`, `x` is not nil in `A`; `(when-let [y (f)] …)`; `(seq xs)` as a test | Typed Clojure (Bonnaire-Sergeant): the Clojure prior art |
+| small unions with a tag | T-or-nil, and the value-dependent results P3 §5.1 measured: integer `/` is `Long ∪ Ratio`, `max` of a long and a double is `Long ∪ Double` | Julia's small unions |
+| `Any`, the gradual boundary | whatever cannot be typed: `eval`, a var redefined in the session, `apply` over an unknown seq, a protocol extended later, multimethods. `Any` is never an error. A value crosses into `Any` boxed, once (Julia's rule 5: "a box only at `Any`") | gradual typing |
+| effect rows | pure / allocates / reads a cell / writes a cell / throws / does I/O / spawns. Replaces `purity-infer`, and it is what makes a fusion legal | Koka |
+| ownership: owned / borrowed / shared | ESC's LOCAL / READ-SINK / SHARED become types. An owned value used once is updated in place: transients with no `transient` call, ZH in general. A borrowed parameter costs no hold or drop. Drops land at last use (L21, in general). This is a static account of the tally's holds and drops | Perceus and FBIP (Koka: precise reference counting with reuse); Clean's uniqueness types |
+| resource annotations | cost bounds per definition, in σ units and in allocated blocks per size class (§6) | AARA / RaML (Hoffmann) |
+
+**Whole-program, at by-form cost.** The call graph is already in the records (§1). Inference runs per strongly
+connected group of definitions. Each definition's result goes into its record, valid under the record's existing
+provenance rule (its source span, its dependencies, its layout family, its minter): type scheme, effect row, ownership
+of parameters and result, and cost bound. A caller reads its callees' summaries instead of inlining them to depth 4.
+An edit re-infers the edited group and whatever depended on it, which is the set the by-form build already
+recompiles. No whole-program pass is run on every compile.
+
+**Specialization, keyed by definition.** Where a call site proves concrete types, it calls an instance of the callee
+compiled for those types (Julia's rule 3, `PLAN.md` §0.1). An instance is keyed by the definition's content plus the
+type arguments, never by the expression text (CLAUDE.md, "Compiled code is keyed by definition"). Every other call
+takes the generic entry.
+
+**Never refuse a program.** Clojure programs must keep compiling. Inference falls back to `Any` with a recorded
+reason; the reason list is the work list. An opt-in `^:static` on a namespace turns `Any` into a compile error, for
+code that wants the guarantee.
+
+## 5. L2 — fused pipelines that allocate only at the sink
+
+The target: `(into [] (comp (map f) (filter p)) xs)`, `(->> xs (map f) (filter p) (reduce +))`, `(transduce …)`,
+`(sequence …)` consumed once, and a lazy chain read by one terminal in the same form all compile to **one loop**:
+
+- **The source** is read by a cursor for its representation: a vector's leaves, a range as a counter, a map's entries
+  in place (today each is first copied into a vector of MapEntries, 11–19 KB per entry: transducers doc §0 item 3), a
+  string's characters, a flat value's columns. The source type picks the cursor at compile time.
+- **The stages** are inlined, with no reducing-fn calls. The step functions are known at compile time: the type of
+  `(map f)` carries `f`'s identity, the defunctionalized form. Element values stay in wasm locals with their own types
+  (L1 unboxing), and `reduced` is a tag in a local.
+- **The sink is the only allocation.** A scalar terminal (`reduce +`, `count`, `some`) allocates nothing. `into []`
+  builds its result once, in place: it is owned, so it is a transient with no call to `transient`, preallocated when
+  the source is `Counted` and every stage keeps the count (`map` does). `into {}` and `frequencies` build their one map.
+  A sink whose consumer only reads it may not be built at all (the in-frame view).
+- **When fusion is legal** is read from the types, not the shapes: every stage's effect row is pure, or its effects
+  are ones that fusion cannot reorder. Pure stages are what make Clojure's observable 32-element chunking unobservable.
+  Early termination is preserved by `reduced`. A lazy seq that escapes stays lazy, as a cached view over a cursor and a
+  transducer run (the transducers doc's recommendation, its §0 item 4).
+- **Why it is the same as the program written**: each fusion law (`map` ∘ `map`, `map` then `filter`, `cat`, `take`
+  with early termination, `into` as a sink) is a theorem over VsM, proved once (§6). Each fused pipeline's certificate
+  is the list of laws applied, with their instantiations. The checker replays the list.
+- **Its perf claim**: for a fused pipeline, allocations(pipeline, n) = allocations(sink, n). Zero intermediate
+  allocation is stated, proved from the cost semantics, and pinned by a measured allocation count (§6).
+
+This subsumes zh-sp, the `->>` rewrite (which checks the steps' head names, not their purity: transducers doc §0
+item 2 and §5.5), and the linear-accumulator half of ZH.
+
+## 6. L3 — verifying correctness and performance
+
+**VsM, the model.** A VS value universe in ansatz's style, plus what VS has that Clojure does not: the slab block, its
+holder count, the scope, the epoch. Its evaluation relation gives a value and a **cost vector**: σ units (the metering
+schedule, `docs/metering.md`), blocks allocated per size class, holds, drops, and peak live blocks. Claims are one-way,
+as in CljM: the model may decline to answer, never answer wrong. The model is checked against the compiled runtime by
+ansatz's differential method: the model's evaluation against `vs run` on generated inputs, over the corpus tests.
+
+**The theorems, proved once in the kernel** (the meta-theory; a few, each re-checked by Lean 4):
+
+1. **Type soundness:** a well-typed program in L1's system does not get stuck. Values crossing `Any` are checked at the
+   boundary.
+2. **Ownership soundness:** an owned value updated in place is not observable by anyone else. The holds and drops the
+   types place balance: nothing leaks, nothing is freed while held. This is the tally's invariant, stated as a theorem
+   for the first time.
+3. **Rewrite soundness:** each optimization rule (unbox, never-build, reuse, each fusion law) preserves the meaning
+   in VsM.
+4. **Cost soundness:** the bound an L1 cost annotation gives is an upper bound on the cost vector VsM's evaluation
+   produces.
+
+**The certificates, checked on every landing** (the per-definition part, cheap):
+
+- Each record carries its typing summary and, for a cost claim, its resource annotation plus the solution of the
+  linear program that produced it (AARA infers bounds by solving one). The checker re-checks the typing, and checks the
+  linear program's solution by substitution, which is arithmetic and not a search.
+- The checker is `.vs` and small. It is the trust base together with the kernel; the 25k-line analyzer is not.
+
+**The perf claims a definition can carry:**
+
+| claim | meaning | today's evidence it is needed |
+| --- | --- | --- |
+| `^:no-alloc` | allocates no block | the loop floor is 1 ns at zero allocation; pipelines pay 1.2–2.1 KB per element |
+| `^{:alloc (<= (* 2 n))}` | a bound on blocks allocated, n the input's count | the `vec-conj` / `vec-assoc` rows (×124, ×466) |
+| sink-only | a pipeline allocates only its sink | §5 |
+| `^:unboxed` | no number on this path is a block | T1, the first lever by measured share (GEOMEAN-LEVERS §0) |
+| balanced | everything allocated and not escaping is freed by scope close | the tally; L21; the retention the transducers doc measured but could not attribute (151 B per element, its §0 item 3) |
+
+**Every claim has a measured pin.** The allocation counters the escape tests already use, and a metered σ count,
+are run on the same definition. A measurement over the proved bound is a soundness bug in the model or the checker,
+and it fails the gate.
+
+**The other perf work leans in.** Each wave-8 lever is restated as a typed rule with a proof obligation and a claim,
+instead of a shape match:
+
+- T1 is the unboxing rule.
+- T2 is a scope whose ownership summary holds nothing, and so costs nothing.
+- T5 is equality on `Long`.
+- The family paths P2–P10 are instances chosen by type.
+- ESC, ZH, L21 and the views are ownership.
+- The unshared atom is a cell whose effect row stays in its frame.
+
+As each lever moves onto types, its shape pass is retired in a commit that says why, and its tests stay as pins.
+
+## 7. Where each piece runs, and the language rules it keeps
+
+- **Inference, optimization and the checker are `.vs`**, in the compiler. Product code and tooling are `.vs` (CLAUDE.md,
+  "The CLI is the artifact"). Nothing is added to the user's launch path: the first `vs -e` stays at ≤ 50 ms with no
+  build (CLAUDE.md), and inference runs where compiling already runs.
+- **The kernel is ansatz's, on the JVM**, in the landing and periodic tiers only (`docs/maintenance.md` tiers 2 and 3).
+  Java is a language this toolchain already ships (the module compiler). Its proofs export to Lean 4 for an
+  independent re-check. Porting the 8,960-line kernel to `.vs` is a later option. It matches the operator's 2026-11-09
+  direction that the whole runtime be formally specifiable, but nothing here waits on it.
+- **ansatz is vendored, not forked**: Apache-2.0, under `vendor/`, pinned by commit as eve is.
+- **The memory model is not touched.** Ownership types describe the tally's holds and drops. They add no reclamation
+  beside it: no scan, no collector, no arena (rule 12; `docs/memory-model.md`).
+
+## 8. The units, in dependency order
+
+Each unit starts by measuring its rows (rule 18) and states its expected delta from a measured hand gate. A unit whose
+hand gate does not move its rows is reported as such and dropped.
+
+| # | unit | done when | rows it must move (cited baselines) |
+| --- | --- | --- | --- |
+| 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
+| 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
+| 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | vec-nth 720 → 131–158 ns, protocol call 1,345 → 440 (GEOMEAN-LEVERS §0 hand gates); double-add ×14.8, closure-call ×137 (PLAN §0.1) |
+| 3 | **Effects and ownership.** The effect rows replace `purity-infer`. Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's map of volatiles and the cell-holding-a-collection case fire (the archaeology's two misses) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
+| 4 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
+| 5 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite soundness. The differential check over the corpus tests | the four theorem groups (§6) checked by ansatz and by Lean 4 | none: correctness |
+| 6 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
+| 7 | **Retire the shape passes** that units 2–4 subsume, one commit each, saying why | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
+
+Units 1–4 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
+analyzer's own compile (archaeology, "Notes from building on it", VERIFIED 2026-12-06). So each unit's change list is
+frozen before its probe pair is linked (rule 22). Units 5 and 6 can start beside unit 1: VsM's value universe and cost
+vector do not depend on the inference.
+
+## 9. Open points, with a recommendation each
+
+1. **Ownership by reference counting with reuse (Perceus) or by regions (Tofte–Talpin)?** Recommend Perceus. It is the
+   tally's own model, counts written by the holder. Regions would bring scoped lifetimes that the memory model forbids
+   as arenas.
+2. **Kernel on the JVM now, or ported to `.vs` first?** Recommend the JVM now, in the verification tiers only; port
+   when the checker is stable. Nothing on the user's path depends on it.
+3. **`^:static` namespaces, where `Any` is an error:** recommend yes, opt-in, for the corpus first. The compiler is the
+   first consumer that wants every guarantee.
+4. **Value-dependent results** (integer `/`, the overflow throw): keep Clojure's answers. Type them as tagged unions,
+   never change a result to make a type simpler.
+5. **The dynamic edges** (`:redef` in the session, `with-redefs`, protocols extended later): these call the generic
+   entry and retire instances with their definition, as the by-form build already recompiles callers. The ABI's rule
+   that a redefinition reaches every caller holds through the generic entry. Note the developer image does not keep
+   it today for calls of four to eight arguments (`boot.vs` `lk_dredef`'s "D10-19 F2" guard; John, 2026-12-11:
+   "Sounds like a bug"). That fix is a prerequisite here, not part of this plan.
+
+## 10. Prior art, by name
+
+- Hindley–Milner and Algorithm W (Damas–Milner); HM(X) (Odersky, Sulzmann, Wehr); qualified types (Jones); row
+  polymorphism (Rémy; Leijen).
+- Typed Clojure and its occurrence typing (Bonnaire-Sergeant).
+- Julia's type-specialized compilation, the model PLAN §0.1 adopted.
+- Stream fusion (Coutts, Leshchinskiy, Stewart); shortcut fusion (foldr/build; Gill, Launchbury, Peyton Jones);
+  Hickey on transducers as the bottom layer (the transducers doc §1.2).
+- Perceus and FBIP (Reinking, Xie, de Moura, Leijen; Lorenzen, Leijen); Clean's uniqueness types; region inference
+  (Tofte, Talpin).
+- Automatic amortized resource analysis and RaML (Hoffmann et al.).
+- Goose and Perennial: Go translated into a model in Coq (Chajed et al.).
+- finite-wasm, the cost-semantics form `docs/metering.md` follows; ansatz and Lean 4 (§2).
