@@ -16329,7 +16329,8 @@
                    ;; it (leg!intern) — the record's code needs the value; `dump` writes the block back as the same marked leaf
                    ;; ($lk_note's 'kwlf' / 'chlf'). Every other leaf (a name, a string, 0x03's escaped string) as it stands
                    (wasm/set! lf 0)
-                   (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load ss :offset 1504) 0) (wasm/>u ll 1))
+                   ;; ... and under exec too (disp-1210): its inst runs the bundle as well (below)
+                   (wasm/when (wasm/bit-and (wasm/not= (wasm/bit-or (wasm/i32-load ss :offset 1504) (wasm/i32-load ss :offset 1500)) 0) (wasm/>u ll 1))
                      (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u lp) 2) (wasm/= (wasm/i32-load8-u lp) 4))
                        (wasm/set! lf (program/leg!intern lp ll))))
                    (wasm/when (wasm/zero? lf) (wasm/set! lf (kernel/string_intern lp ll)))
@@ -16665,7 +16666,11 @@
                    ;; vendored) is loaded into the running image as a macro's load is — its forms run in the bundle's order, the
                    ;; fn definitions they reach held (ses_exec's lazy install) — so its defmacros publish their Vars and every
                    ;; later request expands them with nothing of the library compiled
-                   (wasm/when (wasm/i32-load ss :offset 1504)
+                   ;; ... and under exec (ss+1500, disp-1210): a program run in the session ("session lazy exec") needs the
+                   ;; library's defmacros published as much as a compile does. MEASURED before (2026-12-11, dev image
+                   ;; 8bb8317a73e4a3e6-2c7e567be2607253): (meta (var eve.deftype/deftype)) read {:ns :name} under exec, so
+                   ;; (edt/deftype Foo [^:int32 a]) compiled as a call -> E "Unable to resolve symbol: Foo"; under macros it expanded
+                   (wasm/when (wasm/bit-or (wasm/i32-load ss :offset 1504) (wasm/i32-load ss :offset 1500))
                      (ses_exm stg ss 1)
                      (ses_exec stg ss id r)
                      (ses_exm stg ss 0))))
