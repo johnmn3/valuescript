@@ -8,6 +8,12 @@
                                       (refused when any record names an unknown host function); before the first base
      check <tree>                     <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
                                       (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK
+     caps-edit <tree> <edits.edn> <by> <why>
+                                      a reviewed caps change: <edits.edn> is {library {:add #{cap…} :remove #{cap…}
+                                      :dynamic bool}}; each named caps file is rewritten (its comment lines kept) and
+                                      RELEASE.edn's :caps and :cap-changes move with it, one row per library, :by and
+                                      :why as given. Refused, with nothing written: caps files that are not the bundle
+                                      RELEASE.edn pins, an edit row that does nothing, a blank <by> or <why>
      put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
      base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
                                       against the caps bundle, put, and RELEASE.edn written (refused when one exists)
@@ -196,6 +202,35 @@
       (throw (ex-info "REFUSED: release/caps/ does not match RELEASE.edn :caps (a caps change needs a cut with a :cap-changes row)" {})))
     (println (str "RELEASE-CHECK: OK " (:version m) " · base " (rel/sha16 (get-in m [:base :sha256])) " · chain "
                   (count (:chain m)) " · caps libraries " (count bundle)))
+    0))
+
+(defn- read-bundle-files
+  "{lib [path head map]} of <tree>/release/caps/*.caps.edn: each file's path, its leading comment lines and its map"
+  [tree]
+  (let [dir (str tree "/release/caps")]
+    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
+                              (let [p (str dir "/" nm) t (must-read p)
+                                    head (take-while (fn [l] (str/starts-with? l ";")) (str/split-lines t))
+                                    m (read-string t)]
+                                [(:library m) [p (str/join (map (fn [l] (str l "\n")) head)) m]])))
+                   (or (list-dir dir) [])))))
+
+(defn- caps-edit! [tree edits-file by why]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info (str "REFUSED: no " (manifest-path tree)) {}))))
+        files (read-bundle-files tree)
+        old (rel/check-bundle! (into {} (map (fn [[lib [_ _ x]]] [lib x]) files)))
+        edits (read-string (must-read edits-file))
+        _ (when-not (and (map? edits) (seq edits)) (throw (ex-info (str "REFUSED: " edits-file " is not a map of library -> edit") {})))
+        new (rel/edit-bundle old edits)
+        ;; every refusal is thrown before the first write: with-cap-changes checks the bundle being left is the pinned one
+        m2 (rel/check-manifest (rel/with-cap-changes m old new by why))]
+    (doseq [lib (sort (keys edits))]
+      (let [[p head _] (get files lib)] (write-bytes! p (str head (rel/render (get new lib))))))
+    (write-manifest! tree m2)
+    (println (str "RELEASE caps-edit " (:version m2) ": " (count edits) " libraries · capabilities added "
+                  (reduce + (map (fn [e] (count (:add e))) (vals edits))) " removed " (reduce + (map (fn [e] (count (:remove e))) (vals edits)))
+                  " · bundle " (rel/sha16 (get-in m [:caps :bundle])) " -> " (rel/sha16 (get-in m2 [:caps :bundle]))
+                  " · :cap-changes rows " (count (:cap-changes m2))))
     0))
 
 (defn- base! [tree version store]
@@ -603,6 +638,7 @@
       (and (= v "census") (= 2 (count r))) (apply census! r)
       (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
       (and (= v "check") (= 1 (count r))) (check! (r 0))
+      (and (= v "caps-edit") (= 4 (count r))) (apply caps-edit! r)
       (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
@@ -617,7 +653,7 @@
       (and (= v "delta-modules") (= 4 (count r))) (apply delta-modules! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       (and (= v "pair") (= 2 (count r))) (apply pair! r)
-      :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
+      :else (do (println "usage: release census|check|caps-edit|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
                   (catch Exception e (println (str "RELEASE FAIL: " (ex-message e))) 1)))

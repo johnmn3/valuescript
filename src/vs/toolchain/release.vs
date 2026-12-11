@@ -545,15 +545,83 @@
     m))
 
 (defn cap-change-refusals
-  "libraries whose caps entry sha differs between the installed manifest `old` and `new` with no :cap-changes row of
-   `new` for that library :to the new sha (PLAN §11.3: a caps.edn may not move silently)"
+  "libraries whose caps entry sha differs between the installed manifest `old` and `new` with no :cap-changes rows of
+   `new` that lead, for that library, from the installed sha to the new one (PLAN §11.3: a caps.edn may not move
+   silently). The rows are followed through every move in between: a machine that skipped a release whose caps moved
+   holds the sha two moves back, and one row :from it :to the newest does not exist."
   [old new]
   (let [o (get-in old [:caps :libs] {}) n (get-in new [:caps :libs] {})
-        rows (:cap-changes new)]
+        rows (:cap-changes new)
+        led? (fn [lib from to]
+               (loop [todo [from] seen #{}]
+                 (cond (empty? todo) false
+                       (= (peek todo) to) true
+                       (contains? seen (peek todo)) (recur (pop todo) seen)
+                       :else (let [s (peek todo)]
+                               (recur (into (pop todo) (map :to (filter (fn [r] (and (= (:library r) lib) (= (:from r) s))) rows)))
+                                      (conj seen s))))))]
     (vec (for [[lib s] n
-               :when (and (contains? o lib) (not= s (get o lib))
-                          (not (some (fn [r] (and (= (:library r) lib) (= (:to r) s) (= (:from r) (get o lib)))) rows)))]
+               :when (and (contains? o lib) (not= s (get o lib)) (not (led? lib (get o lib) s)))]
            lib))))
+
+;; ── a caps change: the reviewed edit and its rows (PLAN §11.3; docs/procedure.md "Caps changes") ───────────────────
+;; A library's caps entry moves only by an edit someone reviewed, and the manifest says so: one :cap-changes row per
+;; library moved. Until type-system unit 4 nothing wrote that row (`grep cap-changes` found the check and no writer),
+;; so no caps file could move and still hydrate.
+
+(defn edit-bundle
+  "bundle with `edits` applied: {library {:add #{cap…} :remove #{cap…} :dynamic bool}}, each key optional. An edits
+   map is a reviewed list, so a row that does nothing is a stale row and is refused by name: a library the bundle
+   does not hold, a capability outside the registry, an :add the entry already has, a :remove it does not have, a
+   :dynamic it already is, or an entry with none of the three."
+  [bundle edits]
+  (let [bad (fn [lib msg] (fail :release/cap-change (str "caps edit " lib ": " msg) {:library lib}))]
+    (reduce (fn [b [lib e]]
+              (let [m (get b lib)]
+                (when (nil? m) (bad lib "no such library in the caps bundle"))
+                (when-not (and (map? e) (seq e) (every? (fn [k] (contains? #{:add :remove :dynamic} k)) (keys e)))
+                  (bad lib (str (pr-str e) " is not a map of :add, :remove, :dynamic")))
+                (doseq [c (concat (:add e) (:remove e))]
+                  (when-not (contains? cap/capabilities c) (bad lib (str c " is not a registry capability (vs.cap/capabilities)"))))
+                (doseq [c (:add e)] (when (contains? (:caps m) c) (bad lib (str "already has " c))))
+                (doseq [c (:remove e)] (when-not (contains? (:caps m) c) (bad lib (str "does not have " c))))
+                (when (and (contains? e :dynamic) (= (:dynamic e) (:dynamic m))) (bad lib (str ":dynamic is already " (:dynamic m))))
+                (let [caps (reduce disj (into (:caps m) (:add e)) (:remove e))
+                      m2 (assoc m :caps caps :dynamic (if (contains? e :dynamic) (:dynamic e) (:dynamic m)))]
+                  (when (= m2 m) (bad lib "the edit changes nothing"))
+                  (assoc b lib m2))))
+            bundle edits)))
+
+(defn cap-change-rows
+  "the :cap-changes rows that record a move from bundle `old` to bundle `new`: one per library whose entry differs,
+   {:at :library :from <the old entry's sha; nil for a new library> :to <the new entry's sha> :added #{cap…}
+   :removed #{cap…} :by :why}, in library order. Refused: a blank :by or :why (the row says who reviewed the edit and
+   why), and a library `new` no longer holds (the records it owned would be owned by none)."
+  [old new at by why]
+  (when (or (str/blank? (str by)) (str/blank? (str why)))
+    (fail :release/cap-change "a caps change names who reviewed it and why (:by and :why are blank)" {}))
+  (doseq [lib (sort (keys old))]
+    (when-not (contains? new lib) (fail :release/cap-change (str "caps change: library " lib " is gone from the bundle") {:library lib})))
+  (let [o-shas (lib-shas old) n-shas (lib-shas new)]
+    (vec (for [lib (sort (keys new)) :when (not= (get o-shas lib) (get n-shas lib))]
+           (let [oc (or (:caps (get old lib)) #{}) nc (:caps (get new lib))]
+             {:at at :library lib :from (get o-shas lib) :to (get n-shas lib)
+              :added (set (remove (fn [c] (contains? oc c)) nc)) :removed (set (remove (fn [c] (contains? nc c)) oc))
+              :by by :why why})))))
+
+(defn with-cap-changes
+  "manifest m moved from caps bundle `old` to `new`: :caps re-shaed and the move's rows appended to :cap-changes
+   (append-only), :at m's version. `old` must be the bundle m pins, so every row's :from is the sha an installed
+   manifest holds and cap-change-refusals finds its way from it."
+  [m old new by why]
+  (when-not (= (bundle-sha old) (get-in m [:caps :bundle]))
+    (fail :release/cap-change (str "caps change: the bundle being left (" (sha16 (bundle-sha old)) ") is not the one RELEASE.edn pins ("
+                                   (sha16 (str (get-in m [:caps :bundle]))) ")") {}))
+  (check-bundle! new)
+  (let [rows (cap-change-rows old new (:version m) by why)]
+    (when (empty? rows) (fail :release/cap-change "caps change: no library's caps entry moved" {}))
+    (-> m (assoc :caps {:bundle (bundle-sha new) :libs (lib-shas new)})
+        (assoc :cap-changes (into (vec (:cap-changes m)) rows)))))
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 

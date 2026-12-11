@@ -502,6 +502,14 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    `a-port-the-derivation-cannot-read-whole-is-refused`, `only-the-declared-ports-import-wasi-or-call-back`); in
    `test/vs/release_test.vs` `cap-refused-at-cut`: each name the old table missed is refused by name and path, an
    unmapped strict name is refused, a pure row is cut. Not corpus, not a front source.
+   The table reads more than the caps files say. Measured over this tree's records, 96 libraries reach standard
+   output, standard error, `wasi:io/poll` or the monotonic clock outside their caps file
+   (`docs/receipts/2026-12-11-type-system-u4-step1/`), so with this step's check a cut and a fresh hydrate refuse
+   the tree's own records: the step lands together with a caps move, never alone. The move's writer is this step's
+   too. `release caps-edit <tree> <edits.edn> <by> <why>` (`toolchain/release.vs`; `rel/edit-bundle`,
+   `rel/with-cap-changes`) rewrites the named caps files and appends the `:cap-changes` rows a hydrate asks for;
+   no verb wrote those rows before. `rel/cap-change-refusals` now follows a chain of rows, so a machine several
+   moves behind is led through each one. Green: `release_test.vs` `a-caps-change-is-an-edit-and-its-rows`.
 2. **Ceiling algebra (FRONT).** In `cap.vs`: `*ceiling*`, `top`, `ceiling`, `narrow`, `within?`, `grant->ceiling`,
    `admit-path!`. Green: `u4_constraints_test.vs` `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`.
 3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed

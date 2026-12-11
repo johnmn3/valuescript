@@ -1,0 +1,96 @@
+# Type-system unit 4, step 1 — the records tree under the one host-name table
+
+Measured 2026-12-11, 6:26–6:36 PM ET, on branch `ts/unit-4` at `3a17d0cc2` (main `118cc688a` plus step 1), in the
+lane's cloud container. Step 1 moved the release cap check (`vs.toolchain.release/direct-caps`) onto
+`vs.toolchain.caps`, the table derived from the kernel ports (`docs/type-system/U4-capabilities.md` §2.2). This receipt
+is what that table says about the tree's own records, against the caps bundle the pinned release names
+(`release/caps`, 175 files; `release/RELEASE.edn` 0.9.5.65).
+
+## The command
+
+From the tree's root (`vs run` preopens the working directory at `/`):
+
+```
+bin/vs run docs/receipts/2026-12-11-type-system-u4-step1/caps_census.vs
+```
+
+`caps_census.vs` reads `records/**` and `release/caps/*.caps.edn`, computes every record's reach with
+`rel/direct-caps` and `rel/reach` (the functions the cut and the hydrate use), and prints, per namespace, each
+capability outside its library's caps file with the first record and path that reaches it. Its output is `census.txt`.
+Wall 9m30s, of which read 22.5 s, direct caps 64.4 s, reach 14.4 s; the rest is the compile and the script's own
+summing. A commit's tier-1 run overlapped it, so these are not prices.
+
+## What it found
+
+| | |
+| --- | --- |
+| files under `records/` | 113,810 |
+| records | 19,432 |
+| records refused as naming an unknown host-bound name | 0 |
+| namespaces whose records reach a capability outside their library's caps | 99 |
+| of those, namespaces owned by a library | 96 (96 libraries) |
+| namespaces owned by no library (no caps file names them) | 4: `eve.crypto-io`, `eve.xxh3`, `java.util.zip.CRC32`, `vs.base.bin` |
+| libraries marked not `:dynamic` that name a dynamic Var reach | 0 |
+
+The 96 libraries, by what they lack:
+
+| lacking | libraries | records reaching it |
+| --- | --- | --- |
+| `wasi:cli/stdout`, `wasi:cli/stderr` | 96 | 5,006 |
+| `wasi:io/poll` | 96 | 5,005 |
+| `wasi:clocks/monotonic-clock` | 93 | 3,377 |
+
+`vs.core`'s own caps file is one of them: it lists neither stdout nor stderr, with `println` in it.
+
+Every one of these reaches was in the tree before step 1 and passed unchecked. The names that carry them
+(`census.txt`, `DIRECT`): `vs.core/rt-write` (50 records name it; stdout, stderr and `wasi:io/streams`),
+`Thread/sleep` (25 records; the monotonic clock and `wasi:io/poll`), and `sleep`, `vs.core/rt-write-line`,
+`vs.core/println-cap`, `vs.core/num-rand`, `vs.core/rt-nano-time`. They spread through `vs.core`'s plumbing: a
+record that calls `deref` reaches `prog-h-future-deref -> prog-h-vfuture-force -> task-loop! -> Thread/sleep`, and
+`task-loop! -> task-fire! -> task-run! -> vs.core/rt-write` (`census.txt`, the `java.lang.Math` rows). The reach is
+by name over the callee closure, as the release proof computes it; it does not tell an atom's `deref` from a
+future's.
+
+`slurp` (9 records), `spit` (1) and `vs.analyzer/rt-slurp` (4) widen no library: every library that names one already
+lists the filesystem.
+
+The four unowned namespaces are not step 1's: no caps file named them before it either
+(`toolchain/release.vs` `cut-each!` refuses a record whose namespace has no library).
+
+## What it means for a landing
+
+With step 1's `release.vs` and today's caps bundle, the cap proof refuses the tree's own records, so step 1 cannot
+reach main alone:
+
+- a cut refuses the first over-caps record in a delta's reverse closure (`rel/verdict`);
+- a hydrate recomputes each delta's verdict and refuses the same way, on every machine that has not verified that
+  chain before (`rel/verify-release`). `vs upgrade` runs it.
+
+The fix is at the producer, the caps files: `widenings.edn` holds the 96 edits (381 capabilities), written from
+`census.txt`'s `WIDENINGS` section, one row per library. The four unowned namespaces need a caps file each, which is
+a separate decision (which library owns them).
+
+Until this step nothing wrote the `:cap-changes` row a caps move needs: `rel/cap-change-refusals` checked for one and
+no verb produced it, so no caps file could move and still hydrate. Step 1 adds the writer:
+
+```
+release caps-edit <tree> <edits.edn> <by> <why>
+```
+
+It rewrites each named caps file, re-shas `RELEASE.edn`'s `:caps`, and appends one `:cap-changes` row per library
+with what was added and removed, who reviewed it and why. It refuses, writing nothing, when the caps files are not the
+bundle the manifest pins, when an edit row does nothing (a stale row), or when `<by>` or `<why>` is blank.
+
+What is measured of it: the library functions (`rel/edit-bundle`, `rel/cap-change-rows`, `rel/with-cap-changes`, and
+`rel/cap-change-refusals` following a chain of rows) and their test, `a-caps-change-is-an-edit-and-its-rows` —
+`bin/vs test test/vs/release_test.vs test/vs/u4_labels_test.vs` printed `VS-TEST: files=2 pass=2 fail=0 walled=0`
+(4m09s, 6:40 PM ET). The tool verb's own file reads and writes, over a copy of `release/` with `widenings.edn`: NOT
+yet measured at this commit; the run is the next entry of this receipt.
+
+Two costs the coordinator should weigh before choosing when to run it:
+
+- The verified-delta memo is keyed by the bundle's sha (`rel/verify-release`, `vkey`). A caps move at 0.9.5.65 makes
+  every machine re-verify all 65 deltas at its next hydrate. The code's own note measured 333 s for five deltas on
+  2026-12-09. A refreeze empties the chain, so the move costs nothing there.
+- `RELEASE.edn` is rewritten by every cut on main. The move belongs in the landing, not on this branch; this branch
+  leaves `release/` untouched.
