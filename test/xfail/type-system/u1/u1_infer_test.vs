@@ -4,7 +4,10 @@
   "Unit 1 of docs/type-system/PLAN.md (docs/type-system/U1-types-as-facts.md §2.3, §2.4, §2.7; step 4): HM inference with
    classes, rows, occurrence typing and small unions, one summary per definition. The fixture is a user namespace, so a
    call to + reaches vs.core/num-add (analyzer.vs:20339 num-core-name), whose prelude scheme is an Arith predicate.
-   The rules each test pins:
+   The types have one number model, Clojure's (PLAN §9 point 8). The fixture is a plain user namespace, and no test
+   carries the language-namespace marker. The rules each test pins:
+   - a wide integer literal is a long (a user namespace compiles it as a call to vs.core/rt-lng-bits,
+     analyzer.vs:357-367), and a long product stays a long;
    - value-dependent results are unions, from P3 §5.1's table: (/ long long) is Long or Ratio, max of long and double is
      Long or Double;
    - a keyword map is a row: a missing key reads :nil, as Clojure reads it;
@@ -22,6 +25,7 @@
        "(defn mixed [] (+ 1 2.5))\n"
        "(defn add [a b] (+ a b))\n"
        "(defn use-add [] [(add 1 2) (add 1 2.5)])\n"
+       "(defn wide [] (* 4294967296 2))\n"
        ;; value-dependent results
        "(defn dv [] (/ 6 4))\n"
        "(defn dvd [] (/ 6 4.0))\n"
@@ -67,7 +71,8 @@
   (is (= "[:fn [[] :long]]" (ty "three")))
   (is (= "[:fn [[] :double]]" (ty "mixed")))
   (is (= "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]" (ty "add")))  ;; a Num-class scheme
-  (is (= "[:fn [[] [:tuple :long :double]]]" (ty "use-add"))))                         ;; two instantiations
+  (is (= "[:fn [[] [:tuple :long :double]]]" (ty "use-add")))                          ;; two instantiations
+  (is (= "[:fn [[] :long]]" (ty "wide"))))                                             ;; 64-bit, not a JS double
 
 (deftest value-dependent-results-are-unions
   (is (= "[:fn [[] [:or :long :ratio]]]" (ty "dv")))     ;; (/ 6 4) is 3/2, (/ 6 3) is 2
@@ -116,5 +121,5 @@
   (is (= "[:fn [[] :long]]" (ty "use-fact"))))
 
 (deftest every-definition-has-a-summary
-  (is (= 32 (count @types)))      ;; the declare names ev?, which its defn then defines
+  (is (= 33 (count @types)))      ;; the declare names ev?, which its defn then defines
   (is (every? (fn [[_ s]] (= s (an/ty-canon s))) @types)))

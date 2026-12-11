@@ -4,7 +4,9 @@
   "Unit 1 of docs/type-system/PLAN.md (docs/type-system/U1-types-as-facts.md §3 step 8): the done bar's first half. Every
    corpus definition has a type, or Any with a reason. A record whose source is one of the thirteen corpus files
    (docs/build.md:171) carries exactly one `type 1` line. Every line is canonical and closed (no session-internal :Call
-   predicate), and every Any reason is from the closed list. Closure records (clo-), rest arms (\\x01va) and kernel-port
+   predicate), and every Any reason is from the closed list. All thirteen corpus files are marked (language) namespaces
+   today. Their number operations answer under the JavaScript-number model, which the one type model (Clojure's, PLAN §9
+   point 8) does not describe, so they read [:any [:lang-model ...]] (spec §2.9). That counts as Any with a reason. Closure records (clo-), rest arms (\\x01va) and kernel-port
    records carry none. MEASURED 2026-12-11: 7,652 corpus definition records in records/.
    Red today: no record has a type line (grep -rl '^type 1 ' records finds none)."
   (:require [clojure.test :refer [deftest is]]
@@ -20,7 +22,7 @@
 (def reasons
   #{":eval" ":apply-unknown" ":multimethod" ":macro" ":set!" ":call-any" ":union-width" ":loop-widen"
     ":recursive-type" ":ambiguous" "[:with-redefs" "[:dynamic" "[:no-summary" "[:interop" "[:open-protocol"
-    "[:arity" "[:no-instance" "[:refused"})
+    "[:arity" "[:no-instance" "[:refused" "[:lang-model"})
 
 (defn- type-lines [text] (filter #(str/starts-with? % "type ") (str/split-lines text)))
 

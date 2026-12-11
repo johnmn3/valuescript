@@ -47,9 +47,17 @@ of unit 1"). It is step 1 below.
     empty other.
   - The node layouts are in jit_wasm.vs: var `[id name]` (15035), local `[slot name]` (15045), def `[name nameId …]`
     (15005), and the binding / param records `[slot name init rest]` (15079–15110).
-- Which names a call reaches is decided before the node is built:
-  - `num-core-name` (20339) routes a user namespace's `+` to `vs.core/num-add` and the rest of the tower.
-  - `num-ns?` (20338) is false for a `{:vs/lang true}` namespace, which compiles numbers its own way (P3 §1 row B10).
+- Which names a call reaches is decided before the node is built. **Today two number models share the compiler**
+  (`docs/semantics.md` §"Which namespaces get the language's model"): a user namespace gets Clojure's numbers, and a
+  namespace marked `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations). The routing:
+  - `num-core-name` (20339–20343) routes a user namespace's `+` to `vs.core/num-add` and the rest of the tower
+    (`num-name` 20307, `num-arith-name` 20272).
+  - `num-ns?` (20338) is false for a marked namespace. There a number operation keeps the language's own name and
+    model; only the number predicates (`num-predicate-name`, 20320) route in both.
+  - `num-literal-node` (357–367): in a user namespace, an integer token past i32 becomes a call to
+    `vs.core/rt-lng-bits`, a float token a call to `vs.core/rt-dbl-bits`, and a token past a long a BIGINT
+    (`rt-litkind`, program_runtime.vs:3496–3497). In a marked namespace every number token compiles as itself (P3 §1
+    row B10: a second integer representation).
 - **The type hints that exist today** are conversions, not types:
   - `primitive RETURN hints` (2492) and `primitive PARAMETER hints` (2536) wrap a body in `unchecked-long` / `long`
     casts.
@@ -111,6 +119,10 @@ thirteen corpus files (`docs/build.md:171–173`): 7,652 definition records. By 
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2,840 | 1,599 | 1,333 | 633 | 295 | 177 | 170 | 164 | 134 | 123 | 103 | 49 | 32 |
 
+All thirteen corpus files carry `{:vs/lang true}` (MEASURED this session: `grep -c -m1 'vs/lang true'` answers 1 for
+each). So today every corpus definition's number operations follow the JavaScript-number model, and §2.9 says what the
+types say about them. PLAN §9 point 8 measured 711 tracked files with the marker in all.
+
 The whole tree has 19,432 records. The kernel ports' records (`program_runtime.vs` 3,250, `boot.vs` 490) are not
 corpus. They are the callees with no analyzable source, and their types come from the prelude (§2.4). Phase 0's census of
 the most-called runtime leaves (`census-bare-leaves-top400.txt`: `values-equal` 3,299, `lookup-value` 2,408, `str` 1,359,
@@ -128,11 +140,11 @@ headed `;; ══ THE TYPE FACTS (type-system U1)`, with every name prefixed `ty
 ### 2.1 The type syntax (EDN, canonical text)
 
 Types cross every boundary (the record line, the rows, the bundle, the tests) as **canonical text**. Inside the
-analyzer they are plain vectors, strings and integers. Every public `ty-` function takes and answers text or numbers,
-never keywords. The reason: `vs.analyzer` is a `{:vs/lang true}` namespace, which compiles some literals unlike a user
-namespace does (P3 §1 row B10, `num-literal-node`). Strings, vectors, numbers and nil are known to cross that boundary
-in tests (`test/vs/source_loc_test.vs` compares `vs.ir` / `vs.reader` answers with user literals). Keywords are NOT
-VERIFIED to cross it.
+analyzer they are plain vectors, strings and integers. Every public `ty-` function takes and answers text or numbers
+that fit i32, never keywords. This is a build constraint, not a second model (§2.9): the `ty-` code is compiled inside
+a marked namespace, and its callers (the tests, unit 2's emitter) may be user namespaces. Strings, vectors, small
+integers and nil are known to cross that boundary in tests (`test/vs/source_loc_test.vs` compares `vs.ir` /
+`vs.reader` answers with user literals). Keywords are NOT VERIFIED to cross it.
 
 ```
 T   ::= G | V | C | F | U | A | :none
@@ -149,6 +161,7 @@ Why ::= :eval | :apply-unknown | :multimethod | :macro | :set! | :call-any | :un
       | :recursive-type | :ambiguous
       | [:with-redefs "ns/v"] | [:dynamic "ns/v"] | [:no-summary "ns/v"] | [:interop "member"]
       | [:open-protocol "ns/P"] | [:arity "ns/f" n] | [:no-instance :Class "T-text"] | [:refused "message"]
+      | [:lang-model "name"]                   ; an operation of a {:vs/lang true} namespace (§2.9)
 S   ::= T | [:all [V…] [Q…] T]                ; a scheme: quantified variables, predicates, body
 Q   ::= [:Num T] | [:Counted T] | [:Seqable T T] | [:Reducible T T] | [:Associative T T T]
       | [:Arith Op T T T] | [:Join T T T] | [:Conj T T T]
@@ -284,9 +297,11 @@ as `ns-registry`'s does. The probe pair checks it (§3 step 7).
 use, into a map keyed by the analyzed var node's `.-name` exactly as the node holds it. It types the names that have no
 record and no analyzable source:
 - the kernel ports' exports (e.g. `vs.core/rt-vcount`, `program_runtime.vs:30751`);
-- the user namespace's tower names (`vs.core/num-add`, … from `num-core-name`);
-- the language namespace's bare leaves (`values-equal`, `less-than`, `greater-or-equal`, `js-nth`, `form-count`, …;
-  phase 0's `census-bare-leaves-top400.txt`);
+- the tower names a user namespace's number operations reach (`vs.core/num-add`, … from `num-core-name`), and the
+  literal constructors `vs.core/rt-lng-bits` (`:long`) and `vs.core/rt-dbl-bits` (`:double`);
+- the runtime leaves the corpus's calls reach (`values-equal`, `less-than`, `greater-or-equal`, `js-nth`, `form-count`,
+  …; phase 0's `census-bare-leaves-top400.txt`). A leaf whose answer is a boolean, a collection or a string is typed as
+  such. A leaf that answers a number under the marked namespaces' model is `[:any [:lang-model "<name>"]]` (§2.9);
 - the special callees: `eval`, `load-string`, `apply`, `with-redefs-fn`.
 
 Entries are declared, not inferred. Unit 6 checks them. Examples, in the grammar of §2.1:
@@ -302,7 +317,8 @@ entry and no session definition.
 
 **Instance tables** (`ty-instances`), one per predicate, as text rows. The first rows:
 
-- `:Arith`, from P3 §5.1 (measured there on the JVM and VS):
+- `:Arith`, from P3 §5.1 (measured there on the JVM and VS). It is written for Clojure's numbers only. There is no
+  second table for the marked namespaces (PLAN §9 point 8; §2.9):
   - `+ - * inc dec neg` of `:long :long` is `:long`; long overflow throws, so the type is stable.
   - Any `:double` operand gives `:double`.
   - `:ratio` with `:ratio` or `:long` gives `[:or :bigint :ratio]`.
@@ -315,7 +331,7 @@ entry and no session definition.
 - `:Seqable t e`:
   - `[:vec e]`, `[:list e]`, `[:seq e]`, `[:lazy e]`, `[:set e]` and `[:range e]` give `e`;
   - `[:map k v]` gives `[:tuple k v]`, and so does a `:named` (key `:keyword`);
-  - `:string` gives `:char`, and `:nil` gives `:none`.
+  - `:string` gives `:char` (Clojure's chars; in a marked namespace see §2.9), and `:nil` gives `:none`.
 - `:Conj`: `[:vec e] x → [:vec e⊔x]`; `[:tuple …] x → [:vec …⊔x]`; `[:list e] x → [:list e⊔x]`; `:nil x → [:list x]`;
   `[:set e]`; `[:map k v] [:tuple k' v'] → [:map k⊔k' v⊔v']`.
 - `:Get m key r`:
@@ -427,7 +443,7 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
 
 | op | type, and the constraints it adds |
 | --- | --- |
-| `literal` | by kind: null `:nil`, true / false `:boolean`, int / wide-int `:long`, bigint `:bigint`, float `:double`, string `:string`, kw `:keyword`, char `:char`, regex `:regex`; empty → the empty collection's constructor; other → `[:any [:refused "literal"]]` |
+| `literal` | by kind: null `:nil`, true / false `:boolean`, int `:long`, bigint `:bigint`, float `:double`, string `:string`, kw `:keyword`, char `:char`, regex `:regex`; empty → the empty collection's constructor; other → `[:any [:refused "literal"]]`. In a user namespace a wide integer or a float token is not a literal node but a call to `vs.core/rt-lng-bits` / `rt-dbl-bits` (`num-literal-node` 357–367), typed `:long` / `:double` by the prelude. In a marked namespace a wide-int literal is `[:any [:lang-model "wide-int"]]` (B10's second representation, §2.9) |
 | `local` | Γ(slot) |
 | `var` | a member of the current SCC: its monomorphic variable. A session or installed definition: a fresh `[:Call name …]` at a call head, or its instantiated scheme in value position. The prelude: an instantiated scheme. A `^:dynamic` def: `[:any [:dynamic name]]`. Else `[:any [:no-summary name]]` |
 | `var-ref` | `:var` |
@@ -527,6 +543,44 @@ The pass ids and their hook points:
 
 The trace reads only and changes no answer.
 
+### 2.9 One number model, and the analyzer's own marker
+
+**The rule** (PLAN §9 point 8, John 2026-12-11: "I think that was an accident and is vestigial. We want one number
+mode, with compatibility with the others."):
+- The type system has one number model, Clojure's. `:long :double :ratio :bigint :bigdec`, the `:Num` class and the
+  `:Arith` table (§2.4) mean what they mean in a user namespace.
+- The other hosts' answers are reached by explicit compatibility functions, not by a namespace mode. A compatibility
+  function is an ordinary definition and gets an ordinary type (for example `[:fn [[:long :long] :double]]` for a
+  JavaScript-style division).
+- No unit 1 file carries the marker: no new namespace, no test, no fixture.
+
+**What exists today, described and not modelled.** A marked namespace's number operations (§1: `num-ns?` false,
+`num-core-name` routing nothing but the predicates) answer under JavaScript's model. The types do not describe that
+model. Inference types such a site as `[:any [:lang-model "<name>"]]`:
+- a call, in a namespace where `(num-ns? nsc)` is false, whose head `num-name` (analyzer.vs:20307) would route in a user
+  namespace;
+- a wide-int literal there (B10);
+- a string's element when `seq` or `nth` runs over a string there, since that is bytes, not chars
+  (`docs/semantics.md`). `count` is `:long` under either model and needs no reason.
+
+Everything else in a marked namespace is typed as in a user namespace: collections, keyword rows, nil narrowing, the
+number predicates, small integer and float literals (a value's class is the same under both models). The
+`[:lang-model …]` count on the `types` census (§5) is the measured site list that moving the namespaces off the marker
+starts from. That move is PLAN §9 point 8's own work and is not part of unit 1.
+
+**The constraint this puts on building unit 1.** `src/vs/analyzer.vs` is itself a marked namespace:
+`(ns vs.analyzer {:vs/lang true})`, analyzer.vs:27. So is `src/vs/toolchain/records.vs` (records.vs:18). Unit 1's code is
+compiled under the model it does not describe. Concretely:
+- The `ty-` and `pass-` code uses only number operations whose answer is the same under both models: integer `+ - *`
+  on small values, comparisons, `quot`, `count`. It uses no `/`, no bit operation past 32 bits and no integer past i32.
+  The ids (≤ 0x109), widths, offsets and valtype bytes all fit i32.
+- Text is compared and sorted **bytewise**, which is what a marked namespace's `count`, `subs` and `compare` see. That
+  is why the canonical order of §2.1 is bytewise.
+- The public functions take and answer text and small integers only (§2.1), so a user-namespace caller (every u1 test)
+  reads the same values the analyzer wrote.
+- Moving `vs.analyzer` off the marker is not a step of unit 1. If the analyzer moves under point 8's work first, these
+  limits relax and nothing in the type grammar changes.
+
 ## 3. The work, in dependency order
 
 Rule 22 applies. Steps 1–6 are edits, each unit-checked on the fast path where one exists. Step 7 is the one probe pair,
@@ -585,10 +639,10 @@ carrying all of them. Step 8 is the landing. The change list is frozen before st
 | --- | --- | --- | --- |
 | `u1_pass_trace_test.vs` | TS-U1.1 | `the-unshared-cell-fires` (q-vol's shape, `escape_analysis_test.vs`, records an `esc` firing); `a-plain-defn-fires-nothing`; `disarmed-records-nothing`; `the-trace-changes-no-answer` (the same node shape armed and disarmed) | 1, 7 |
 | `u1_type_table_test.vs` | TS-U1.2 TS-U1.3 | canonical text (sorted unions and keys, flattening, renaming, strings); garbage reads nil and never throws; round trip; the rung's codes kept and the new ids clear of 0xF0–0xF4; in-flight valtypes (scalars, nil-or, a shared union slot, tuple, named, a run, any); flat layouts and the nil-or tag; joins (equal, long ⊔ double, nil ⊔ T, :none, collections covariant, tuple lengths, the union cap, Any absorbs) | 2, 7 |
-| `u1_infer_test.vs` | TS-U1.4–TS-U1.8 | inferred types: arithmetic (literal, mixed, a `Num`-class scheme and its two instantiations); value-dependent `/` (`[:or :long :ratio]` from longs, `:double` from a double) and `max` (`[:or :double :long]`); collections (a tuple literal, `conj` widening to a vector, `count` as a `Counted` scheme and at a tuple); rows (`:Get` on a parameter, at a map that has the key, at one that lacks it → `:nil`, `assoc` adding a double field, `dissoc`); nil narrowing (`if-let` over `get`, `when-let` of an absent key → `:nil`, `nil?` with the three ground calls); multi-arity (the 1-arity instantiating the 2-arity, both answers precise); variadic (`[[t0 & t1] :long]` and its call); recursion (a mutual SCC `od?` / `ev?` across a `declare`, and self-recursive `fact`) | 4, 7 |
+| `u1_infer_test.vs` | TS-U1.4–TS-U1.8 | inferred types, in the one number model (Clojure's): arithmetic (literal, mixed, a `Num`-class scheme and its two instantiations, a wide literal times 2 is `:long`); value-dependent `/` (`[:or :long :ratio]` from longs, `:double` from a double) and `max` (`[:or :double :long]`); collections (a tuple literal, `conj` widening to a vector, `count` as a `Counted` scheme and at a tuple); rows (`:Get` on a parameter, at a map that has the key, at one that lacks it → `:nil`, `assoc` adding a double field, `dissoc`); nil narrowing (`if-let` over `get`, `when-let` of an absent key → `:nil`, `nil?` with the three ground calls); multi-arity (the 1-arity instantiating the 2-arity, both answers precise); variadic (`[[t0 & t1] :long]` and its call); recursion (a mutual SCC `od?` / `ev?` across a `declare`, and self-recursive `fact`) | 4, 7 |
 | `u1_any_reasons_test.vs` | TS-U1.9 | `eval` → `:eval`; `apply` over a parameter → `:apply-unknown`, while `apply +` over a literal vector stays `:long`; `with-redefs` → `[:with-redefs "t/base"]`; a declared, never-defined callee → `[:no-summary "t/later"]`; `+` of a string → `[:no-instance :Num ":string"]`; a protocol method → `[:open-protocol "t/Shape"]`; a multimethod; a `^:dynamic` read; a macro; every fixture definition got a summary (inference never refuses) | 4, 7 |
 | `u1_record_line_test.vs` | TS-U1.10 | `type-line`'s exact text; `read-record` answers `:type`, nil without the line, and the other keys unchanged; the type line is inside `record-digest`, and `minter` / `layout` stay outside it; an `F` row line splits into name and text; an unknown version reads as no type | 6 |
-| `u1_corpus_census_test.vs` | TS-U1.11 | every record whose source is one of the thirteen corpus files has exactly one `type 1` line; every line is canonical (`ty-canon` is the identity); no written line holds a `[:Call` predicate; every Any reason head is from §2.1's closed list; no closure, rest-arm or kernel-port record has a type line | 8 |
+| `u1_corpus_census_test.vs` | TS-U1.11 | every record whose source is one of the thirteen corpus files has exactly one `type 1` line; every line is canonical (`ty-canon` is the identity); no written line holds a `[:Call` predicate; every Any reason head is from §2.1's closed list, `[:lang-model` included; no closure, rest-arm or kernel-port record has a type line | 8 |
 | `u1_facts_only_test.vs` | TS-U1.12 | inference reads and never writes (`ty-anode-shape` of each analyzed root is equal before and after `ty-infer-root!`); `ty-arm!` off → `ty-infer-root!` answers 0 and stores nothing; the same source inferred twice gives byte-equal texts; independent definitions in another order give the same texts (determinism). The pair-level byte identity is §5's command, not a VS test | 4, 5, 7 |
 
 Negative cases pinned:
@@ -611,7 +665,7 @@ measure:
 | session pages at `dump` | the eve family mint reached 31,921 of 32,768 pages (boot.vs:16967–16970, MEASURED 2026-12-10 there) | the `D` row's pages field of `vs build eve-mint …` (`docs/procedure.md` §1 step 5), both arms. A mint that traps is a red for step 7, not a footnote |
 | bundle bytes | unmeasured: phase 0 receipt | the `RECORDS-BUNDLE:` line, both arms |
 | the first `vs -e` | ≤ 50 ms, no build (CLAUDE.md, "A fresh install's first `vs -e`") | the CLAUDE.md measure on a fresh clone with an empty cache. Inference is disarmed outside THE SESSION (§2.3 `ty-arm!`), so this must not move |
-| coverage | 7,652 corpus definition records (MEASURED this session, §1); typed / Any split unmeasured: phase 0 receipt | the records tool's `types` verb over `records`: the `RECORDS-TYPES:` line and its `-WHY` lines. The reason counts are the work list PLAN §4 names ("the reason list is the work list") |
+| coverage | 7,652 corpus definition records (MEASURED this session, §1); typed / Any split unmeasured: phase 0 receipt | the records tool's `types` verb over `records`: the `RECORDS-TYPES:` line and its `-WHY` lines. The reason counts are the work list PLAN §4 names ("the reason list is the work list"). The `[:lang-model …]` count is the measured site list for PLAN §9 point 8's move off the marker (§2.9) |
 | byte identity (the done bar) | — | mint the corpus files twice with the probe pair, into two copies, `VS_TYPES=0` and default: `vs build mint <vs-tree> <cwd> <work-a> <out-a> --builder <probe.wasm> universe`, and the same into `<out-b>`. Then (1) every record's text with its `type` lines removed is equal in the two trees; (2) every `*.wasm` module file is equal (`cmp`); (3) the pair linked from each tree is equal (`cmp`). NOT VERIFIED: that `VS_TYPES` reaches the session under `vs-aot --host --inherit-env` (session-start.vs's docstring says the environment is passed through), and the `vs build` option that links from a records root other than the checkout's |
 
 Why (3) is worth running when (2) holds: inference allocates in the slab during a compile. If any emitter decision
@@ -652,7 +706,7 @@ compares `.-name` strings and never calls `__vs-internId`.
     analyzed nodes, not forms (§7 Q4).
 - **Unit 1 → unit 6:** `ty-rules`, the rules as data (premises, conclusion, id), and §2.1's vocabulary
   (`U6-vsm-model.md` row 1 of its dependency table). The ground-call `:none` rule and the ambiguity rule are named
-  obligations.
+  obligations. The `:Arith` rules are Clojure's model only (§2.9), which is the one model unit 6 writes (PLAN §9 point 8).
 - **Unit 1 → unit 7:** each binding's table entry (`ty-entry-get … "in-flight"`). No typed core is recorded, and unit
   7's step 5 adds its CIR emission itself, as its spec already allows.
 - **Unit 1 → unit 8:** the pass-firing trace is the before / after instrument for each retirement.
@@ -686,6 +740,10 @@ compares `.-name` strings and never calls `__vs-internId`.
    The first unit that reads them (unit 2) can add it, behind its own test.
 7. **Eve and other non-corpus records** get type lines when re-minted with the landed pair (the same session path). The
    done bar counts corpus records only. **Recommend** reporting their coverage on the `types` line without gating on it.
+8. **Do `[:lang-model …]` sites count against the done bar?** Every corpus file is marked (§1), so many corpus
+   definitions will carry the reason until PLAN §9 point 8's work moves them. **Recommend** that they count as "Any with
+   a reason", as row 1 states, so unit 1 does not wait on that work. Unit 1 must not type them under the JavaScript model
+   to look complete: that would be the second mode point 8 removes.
 
 ## 8. Discrepancies found while reading (for the coordinator)
 
