@@ -175,6 +175,14 @@ to wasm number semantics, then clojure number semantics, then cljs semantics." T
 - **Where neither answers, ClojureScript's.**
 - **Overflow-checked arithmetic is asked for by name**, never the default: the checked forms (Java's `addExact`
   family) are named functions, and `+'` promotes.
+- **The overflow mode is a compile-time option** (John, 2026-12-11: "Let's make this a compile time flag option, so we
+  can test the perf, later down the road, of both options."). `--long-overflow wrap` (the default) emits `+ - * inc dec`
+  on longs as the bare instruction; `--long-overflow throw` emits the add with its overflow test and throws
+  `ArithmeticException` "long overflow" as the JVM does. It is a compile option, never an environment switch the
+  guest may not see (U8 §1 measured `VS_ZH`, `VS_SBV`, `VS_KSR`, `VS_PAR` never reaching the compiler; `build.vs`
+  `guest-env-args`). The mode is part of every compiled definition's key, so code built under one mode is never
+  served under the other (CLAUDE.md, "Compiled code is keyed by definition"); a program, its records and its packs
+  carry one mode. The per-operation rows and the scoreboard run under both, side by side.
 
 This is the answer that costs least after nativization: vs-aot turns each module into C and then native code
 (`src/engine/aot/vs-aot.c`), where a wrapping add, sub or mul is one machine instruction with no branch, and a
@@ -196,7 +204,8 @@ rulings that hold (no tagged word, P3 §3; no persistent layout change, P3 §4):
 `vs-declare-lang`), the arity refusal (2715) and the Java string arms (4966, 5228, 20495–20514). Each gets one rule,
 Clojure's, and the marker goes with all of them.
 
-**Done bar.** The per-operation rows answer as §3a's order says (wasm's instruction where there is one, JVM Clojure
+**Done bar.** Both overflow modes compile, are keyed apart, and are measured on the per-operation rows and the
+scoreboard. The per-operation rows answer as §3a's order says (wasm's instruction where there is one, JVM Clojure
 1.12's otherwise), and no source file carries the marker (`git grep -l ':vs/lang'` finds none outside `docs/type-system/` and
 `docs/receipts/`, which describe the removal), and the compiler has one number path (`num-ns?`'s marker test,
 `text-chars-ns?` and the two-model section of `docs/semantics.md` are gone). Every number row of the scoreboard is at or
