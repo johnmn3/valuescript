@@ -1444,7 +1444,7 @@
                (wasm/i32-store L n :offset 376)
                (wasm/return (wasm/i32-load r :offset 8))))
            (wasm/when (wasm/<u n 100)
-             (wasm/set! a (lk_alloc L (wasm/+ ol 8)))
+             (wasm/set! a (lk_alloc L (wasm/+ ol 16)))   ;; "<S>/<n>": put_dec writes its 12-byte scratch at a+ol+1 (st_arity sizes l+16)
              (wasm/memory-copy a op ol)
              (wasm/i32-store8 (wasm/+ a ol) 47)   ;; '/'
              (wasm/set! e (put_dec (wasm/+ (wasm/+ a ol) 1) n))
@@ -3544,7 +3544,7 @@
              (wasm/i32-store L n :offset 376)
              (wasm/return (wasm/i32-load r :offset 8))))
          (wasm/when (wasm/<u n 100)
-           (wasm/set! a (lk_alloc L (wasm/+ sl 8)))
+           (wasm/set! a (lk_alloc L (wasm/+ sl 16)))   ;; "<S>/<n>": put_dec writes its 12-byte scratch at a+sl+1 (st_arity sizes l+16)
            (wasm/memory-copy a sp sl)
            (wasm/i32-store8 (wasm/+ a sl) 47)   ;; '/'
            (wasm/set! e (put_dec (wasm/+ (wasm/+ a sl) 1) n))
