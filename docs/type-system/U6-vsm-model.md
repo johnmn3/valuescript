@@ -107,10 +107,16 @@ None of this is fetched, vendored or run on a VS path. One exception: `vs rechec
   bytes are at `src/vs/core.vs:442-447`. The binary leaf is made at `program_runtime.vs:94698` `bin_new`.
 - **Numbers, today and decided.** An unmarked namespace gets Clojure's numbers: a ratio for `(/ 1 3)`, and a throw
   on long overflow. A namespace marked `{:vs/lang true}` gets JavaScript's, left over from VSv1
-  (`docs/semantics.md:6-20`). All thirteen corpus files carry the marker (corpus list `docs/build.md:171-176`), and
-  PLAN §9 point 8 measured 711 tracked files that carry it. Decided: Clojure/JVM numbers only. Unit N (PLAN §8) moves
-  every marked namespace to them and removes the marker and the second model from the compiler; its done-when is
-  "`git grep ':vs/lang'` finds nothing". Transients, atoms and volatiles: `docs/semantics.md:195-216`, `:218-302`,
+  (`docs/semantics.md:6-20`). All thirteen corpus files carry the marker (corpus list `docs/build.md:171-176`); PLAN
+  §3a counts 709 source files. Decided (PLAN §3a): one semantics, op by op. Where the operation is one wasm
+  instruction, that instruction's answer: `+ - * inc dec` on longs are `i64.add/sub/mul` and wrap; `quot` / `rem` are
+  `i64.div_s` / `i64.rem_s`, and the division-by-zero trap surfaces as Clojure's exception; bit operations and shifts
+  are the `i64` ones, with the shift count mod 64; double → long is `i64.trunc_sat_f64_s`. Where wasm has no answer,
+  Clojure's: `/` gives a Ratio unless exact, `+' -' *'` promote to BigInt, `=` is false across categories and `==` is
+  numeric, and `hash` and printing are Clojure's. Where neither answers, ClojureScript's. Overflow-checked arithmetic
+  exists only by name (the `addExact` family). So the change reaches unmarked namespaces too: today their long
+  overflow throws, and after unit N it wraps. Unit N (PLAN §8) makes every namespace answer this way and removes the
+  marker and the second model from the compiler. Transients, atoms and volatiles: `docs/semantics.md:195-216`, `:218-302`,
   `:304-316`.
 - **Capabilities.** `src/vs/cap.vs:14` `capabilities`; `src/vs/host.vs:197` `check-world!`. The `:proc` op family is
   `host.vs:940-975` `proc-run` / `proc-spawn` / `proc-wait`, served by the native host only.
@@ -128,7 +134,7 @@ None of this is fetched, vendored or run on a VS path. One exception: `vs rechec
   `sha256:<hex> <length>` of the definition's text. Example: `records/eve.bin/varint-len/record` has source
   `vendor/eve/src/eve/bin.cljc` and a 95-byte span, which is the form at `bin.cljc:172`:
   `(defn- varint-len [n] (loop [n n k 1] (if (< n 0x80) k (recur (bit-shift-right n 7) (inc k)))))`. `eve.bin` carries
-  no marker, so its compiled numbers are Clojure's today.
+  no marker, so its compiled numbers are Clojure's today (a long overflow throws; after unit N it wraps, PLAN §3a).
 - **`vs test`** walks `*.vs` and `*.cljs` only (`src/vs/main/test.vs:115-122`). `scripts/known-gaps:62-80` reads the
   `;; gaps:` line of a test.
 
@@ -229,10 +235,10 @@ Bruijn criterion, the same split ansatz makes (PLAN §2, point 1).
 ### 2.3 The universe and the evaluation relation (surface declarations in `vs.vsm.model`)
 
 Constructor order is append-only for every inductive, as in CljM (`clj_model.clj:33-34`). The surface is ansatz's
-shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are Clojure/JVM's.
+shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a's.
 
 ```clojure
-;; Strings are lists of UTF-16 code units, the units the JVM's String.length and so Clojure's `count` count (§7 Q4).
+;; Strings are lists of UTF-16 code units: PLAN §3a has `count` count chars, as the JVM's String.length does (§7 Q4).
 ;; Doubles are their 64-bit patterns; double arithmetic is modelled op by op (§7 Q5).
 (inductive VsM.V []                                   ; a SLOT: inline, or a reference (memory-model.md:44-47)
   (vnil) (vbool [b Bool]) (vlong [i Int]) (vdouble [bits Nat]) (vchar [c Nat])
@@ -295,12 +301,25 @@ What `VsM.eval` must do, each rule with its source:
 - **Holds and drops.** Storing a reference into a block or a cell is a `hold`. A replaced element or version is a
   `drop`. A count reaching 0 is a `queue` at the current epoch. The flush at a toss frees a queued block whose count is
   still 0 and drops its children (`memory-model.md:209-224`). A `casWon` advances the epoch once.
-- **Numbers, Clojure/JVM's only.**
+- **Numbers: the one semantics of PLAN §3a, op by op.** A `vlong` holds an `Int` in [-2^63, 2^63), and `VsM.wrap64`
+  maps an `Int` into that range mod 2^64.
+  - `+ - * inc dec` on longs (`i64.add` / `i64.sub` / `i64.mul`) answer `VsM.wrap64` of the exact result and throw
+    nothing: 2^63 − 1 plus 1 is −2^63.
+  - `quot` / `rem` are `i64.div_s` / `i64.rem_s`, truncating toward zero. A zero divisor is `thrown`
+    `ArithmeticException`, which is the trap surfacing as Clojure's exception.
+  - Bit operations are the `i64` ones; a shift takes its count mod 64.
+  - `==`, `<` and the other comparisons are the `i64` / `f64` compares. `=` across categories is false: `(= 1 1.0)`.
+  - Long → double is `f64.convert_i64_s`. Double → long is `i64.trunc_sat_f64_s`: it saturates, and NaN gives 0.
+  - **Where wasm has no instruction, Clojure's answer.** `/` of two longs that does not divide exactly is a Ratio
+    `bexact`. `+' -' *'` promote to a BigInt `bexact` on overflow. `hash` and printing are Clojure's.
+  - Checked arithmetic is an op of its own name (the `addExact` family, whose names PLAN §3a leaves open), and throws
+    `ArithmeticException` on overflow. No other op checks.
   - A `vlong` result inside the permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) costs nothing.
-    Any other long result is charged one `bbox` allocation. This is an upper bound: the memo and the 2^53 cache can
-    only answer without allocating.
-  - A long overflow is `thrown` `ArithmeticException`.
-  - `/` of two longs that does not divide exactly is a Ratio `bexact`.
+    Any other long result, a wrapped one included, is charged one `bbox` allocation. This is an upper bound: the memo
+    and the 2^53 cache can only answer without allocating.
+
+  `quot` of −2^63 by −1 is open: `i64.div_s` traps there, while JVM Clojure answers −2^63, and PLAN §3a names only the
+  divide-by-zero trap. VsM answers `noclaim` for that one input until PLAN §3a decides it (§7 Q11).
 
   The JavaScript answers of the marked model (a division that is a double, 32-bit bit operations, `count` in bytes)
   are in no rule, no op and no tag of VsM.
@@ -430,9 +449,10 @@ claim about `eval` at fuel n uses the claim at n − 1.
     the record's `span`.
   - **Refusal reasons:** CljM's where they mean the same (`:interop` `:regex` `:dispatch` `:unmodelled-fn`,
     `doc/clojure-model-contract.md:297-321`), plus `:spawn`. There is no reason for the marked model. The translator
-    does not read the marker: every definition is translated with Clojure/JVM numbers. A marked definition's compiled
-    code answers JavaScript's numbers until unit N moves it. So the differential runs over unmarked definitions and its
-    own forms until unit N, and over the corpus's definitions after it (§6).
+    does not read the marker: every definition is translated with PLAN §3a's numbers. A marked definition's compiled
+    code answers JavaScript's numbers until unit N moves it, and an unmarked definition's long overflow throws today
+    where PLAN §3a wraps. So before unit N the differential agrees only on rows that stay off the wrap edges; the rows
+    at the wrap and the corpus's definitions agree after unit N (§6).
 - **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
   in-process. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
   :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
@@ -440,7 +460,7 @@ claim about `eval` at fuel n uses the claim at n − 1.
 - **Rows.** A row is `{:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}`,
   which carries the compiled fn and its form, so no `eval` is needed. Alternatively `{:def "ns/name" …}` names a
   recorded definition. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus VS's: longs at the
-  box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53) and at overflow (2^63 − 1), and strings past 10,216 bytes
+  box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53) and at the wrap (2^63 − 1, −2^63), divisors 0 and −1, and strings past 10,216 bytes
   (`semantics.md:234`). `:inputs [[…] …]` gives fixed argument vectors in place of generated ones. `:mutant
   <keyword>` selects a deliberately wrong model.
 - **The verdicts.** `(vs.vsm.check/check-rows rows)` classifies each call as ansatz does (`clj_check.clj:629-639`):
@@ -535,8 +555,9 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2).
 6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
    measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
-   is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions; the
-   rows over the corpus's definitions run after unit N (§6).
+   is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions. The
+   rows at the wrap edges and over the corpus's definitions agree only after unit N, because today's compiler throws
+   on long overflow and the corpus answers JavaScript's numbers (§6).
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
    green on this step alone.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
@@ -559,9 +580,9 @@ marker.
 | --- | --- | --- | --- |
 | `vsm_kernel_test.vs` | TS-U6.12 | `the-prelude-is-checked` (Nat, List, Eq …, no axioms); `identity-has-its-pi-type`; `beta-delta-iota-are-definitional`; `nat-literals-reduce`; `the-nat-recursor-is-generated`; `a-proof-of-1-plus-1-is-2-by-rfl`; `admit-is-reported-as-sorryax`; NEGATIVE `an-ill-typed-application-is-refused`, `a-non-positive-inductive-is-refused`, `a-nested-inductive-is-refused`, `a-theorem-whose-proof-has-another-type-is-refused`, `large-elimination-from-prop-is-refused`, `a-universe-inconsistency-is-refused` | step 1 |
 | `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-marker`; `no-bash-or-python-for-vsm` (a file in `scripts/`, `toolchain/` or `bin/` named for vsm, prove or recheck is `.vs` or `.pin`); `only-the-recheck-spawns` (no file in `src/vs/vsm/` but `recheck.vs` names `proc-run` or `proc-spawn`) | step 2 |
-| `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws`; `long-division-is-a-ratio`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
+| `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-wraps` (2^63 − 1 plus 1 is −2^63, `done`, nothing thrown); `quot-by-zero-throws` (`ArithmeticException`, the `i64.div_s` trap); `long-division-is-a-ratio`; `promoting-add-is-a-bigint` (`+'`); `shifts-take-the-count-mod-64`; `double-to-long-saturates`; `equality-across-categories-is-false`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
 | `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
-| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-is-a-throws-not-a-bug`; `the-verdict-line-is-printed` | step 6 |
+| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
 
@@ -593,7 +614,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | 5 | the fusion law names in a certificate = the `VsM.Rule` constructors; theorem 3's instances are what a certificate cites, checked by `vs.vsm.kernel` from step 10 on | 6 → 5 |
 | 7 | `VsM.Cost`, `VsM.Bound`, `VsM.HasCost`, `VsM.Sched`. Unit 7 fixes the bound's form (AARA's linear potentials) before theorem 4 is proved; its σ meter instantiates `VsM.Sched` | 6 ↔ 7 |
 | 2, 8 | the unbox rule (`VsM.Rule.unbox`) and each retired shape pass's replacement rule are theorem 3 instances | 6 → 2, 8 |
-| N | the corpus on Clojure/JVM numbers, with the marker and the second model gone from the compiler (PLAN §8 row N). Before it, a marked definition's compiled code answers JavaScript's numbers, which VsM does not model. So the differential and the census over the corpus's definitions (step 6, §5), the step-10 landing, and the string unit of §7 Q4 all run after unit N | N → 6 |
+| N | every namespace answering PLAN §3a's numbers, with the marker and the second model gone from the compiler (PLAN §8 row N). Before it, a marked definition's compiled code answers JavaScript's numbers, and an unmarked one throws on long overflow where §3a wraps; VsM models neither. So the differential's rows at the wrap edges, the differential and census over the corpus's definitions (step 6, §5), and the step-10 landing all wait for unit N | N → 6 |
 
 ## 7. Open questions, each with a recommendation
 

@@ -19,7 +19,8 @@ sites that the table makes provable:
 - a protocol call whose receiver's type the table proves to be a type with an inline impl (wave-8 U3,
   `docs/wave8-perf/P4b-call-views.md` §6 (a)).
 
-Every other call takes the generic entry, and Clojure's answers do not change.
+Every other call takes the generic entry. Every path, typed or generic, answers by PLAN §3a's number semantics (§2.3
+below): wasm's instruction where there is one, so `+ - * inc dec` on longs wrap; then Clojure's.
 
 The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
 
@@ -77,8 +78,14 @@ is in this unit's done bar (§7 Q4).
     THE BAIL ENTRY (`w5-emit-loop-at2`, 12499).
   - `w5-emit-t1-door` (12862) tests x with `w5-emit-guard-test-one` (7164: `$i32p`, a raw scalar below 65,536 or an
     INT32 box). It unboxes with `w5-emit-unbox-q` (7088) and bails on anything else.
+  - The door's add is `w5-emit-long-checked` (5419, called at the end of `w5-emit-t1-door`). That function is
+    `i64.add` / `sub` / `mul` plus an overflow flag (`w5-emit-ovf-flag`). On overflow it boxes both operands
+    (`w5-emit-box-local` with 0xF2, twice) and calls the node's own row by name, which throws. Every checked long op
+    in the rung goes through it (11 mentions in `jit_wasm.vs`); its twin is `d-long-checked` (backend.vs 843). Under
+    PLAN §3a this overflow path goes (§2.3).
   - The DSL twins are `d-t1-door` (backend.vs 2750) and `d-emit-t1-loop` (2773).
-  - The answers are pinned by `test/vs/t1_raw_carry_test.vs`.
+  - The answers are pinned by `test/vs/t1_raw_carry_test.vs`. Its `a-long-overflow-throws` (four rows) pins the
+    pre-§3a answer and becomes wrong under §3a (§2.3).
 - **What T1 does not cover:**
   - A **Double** carry: the door answers only long (`w5-t1-door?` 3630 compares with 0xF2).
   - A **Long past i32**: the door's test is `$i32p` only, so such a value takes the bail ("correct and slower", the T1
@@ -242,6 +249,44 @@ LINK):
   `w5-emit-as-boxed` over a scalar id, and the T1 bail entry.
 - The checked certificate is unit 7's.
 
+### 2.3 The number semantics this unit emits (PLAN §3a, John 2026-12-11)
+
+John's ruling, verbatim: "we'll default to wasm number semantics, then clojure number semantics, then cljs semantics".
+PLAN §3a (commit `9353b831bf1`) applies it op by op:
+
+- `+ - * inc dec` on longs are the bare `i64.add` / `i64.sub` / `i64.mul`. They wrap, as `unchecked-*` do, and throw
+  nothing.
+- `quot` / `rem` are `i64.div_s` / `i64.rem_s`. A trap (division by zero) surfaces as Clojure's exception.
+- `/` keeps Clojure's Ratio. `=` and `==` are Clojure's.
+- Checked arithmetic exists only by name, and `+'` promotes.
+
+Unit N owns the op sequences (`docs/type-system/UN-one-number-system.md` §2.2). This unit calls the one emitter it
+leaves, and adds no arithmetic of its own.
+
+**What the guarded carry and the typed entries no longer need:**
+
+- **T1's door loses its overflow path.** `w5-emit-t1-door` ends in `w5-emit-long-checked`, whose overflow arm boxes the
+  carry and x and calls the node's row so that the row throws (§1.2). Under §3a that arm is gone: the door's feed is the
+  bare instruction. Two `w5-emit-box-local … 0xF2` calls, and their twins in `d-long-checked`, disappear with it, which
+  also shrinks step 1's census.
+- **What stays:**
+  - The **type** guard: `$i32p` / the LONG key / the FLOAT64 key on an `any` operand.
+  - The bail entry, for an operand that is not the carry's type (a Double into a long carry, a Ratio, a BigInt, nil).
+  - `w5-t1-feed-ok?`'s `(>= (-wcoff f) 0)` test (12752): it is the bail's call of the node's row, not only the
+    overflow path's.
+  - So the guard is about type only. No carry tests for overflow.
+- **Typed entries carry no overflow slow path.** An instance's `+ - *` are bare instructions. Its `(tag, payload)` result
+  (§2.2 (c)) exists only for a rebound Var, never for overflow. The `^:unboxed` claim's list of box sites (§2.2 (e))
+  loses the checked op's overflow boxes: there are none left to report.
+- **The range proof F3r** (`w5-rng-within?`, which today only drops the overflow flag, 5413–5418) has nothing left to
+  drop for `+ - *` in a carry or an instance. Unit N decides its retirement; this unit does not depend on it.
+- **`quot` / `rem` of `Long/MIN_VALUE` by -1:** `i64.div_s` traps, while JVM Clojure answers `-9223372036854775808` and
+  0 (UN §2.1's table, row "at the edge"). §3a names only division by zero as the trap that surfaces. This unit does not
+  pin MIN/-1 (§7 Q6).
+- **Existing pins that §3a makes wrong** (not this unit's files; listed so the landing names them, per §3a's done bar):
+  `test/vs/t1_raw_carry_test.vs` `a-long-overflow-throws` (four rows); UN's own `checked-overflow-throws` and
+  `overflow-still-throws-on-the-fast-path` rows, if UN has not yet been revised.
+
 **Flags:** none new. `VS_T1` (bit 2048) keeps its meaning, now over the generalized carry. `VS_RUNG=why` gains
 `TYPED-OFF <frame> <callee> <why>` lines beside `T1-OFF` (12807).
 
@@ -270,7 +315,9 @@ fast path that exists for them: a per-file emit of `jit_wasm.vs` / `backend.vs` 
 3. **THE GUARDED CARRY** (§2.2 (b)): the multi-carry plan, the double door, the LONG arm of the long unbox, and the
    twins in `backend.vs`.
    - Turns green: `u2_loop_carry_test.vs` whole.
-   - `test/vs/t1_raw_carry_test.vs` must stay green unchanged.
+   - `test/vs/t1_raw_carry_test.vs` must stay green, except `a-long-overflow-throws`, which §3a rewrites to the wrapped
+     answers in unit N's landing (§2.3).
+   - The door emits the bare op that unit N's emitter gives (§2.3): no overflow arm.
 4. **THE TYPED ENTRY** (§2.2 (c)): `w5-typed-sigs`, the instance frames in `def-module-for`, the `typed` /
    `typed-call` record lines and the `built/` stamp.
    - **Kernel port:** THE LINK's `u.t<k>` members in `boot.vs`, gated by `scripts/dsl-port-gate`, re-encoded, and
