@@ -380,6 +380,25 @@ static long emit_heap_mb(void) {
   }
   return emit_heap_used = n;
 }
+/* THE HEAP SCALES WITH THE MODULE (disp-1210, 2026-12-11): the floor above is the Batch C kernel's (19.4 MB: 2,217 MB
+ * peak at the 2048 MB floor, ~110 MB of heap a module MB). A whole program linked over the pair is larger — eve.db.ds's
+ * dsrepro.threads.wasm, 45,133,804 B — and at half of MemAvailable (2977 MB on the box, 10:43 AM ET) the emitter ran out of
+ * heap, rc 72, every run; -Xmx5000m emitted it in 31 s. So without VS_AOT_EMIT_HEAP_MB the heap is at least 110 MB a
+ * module MB (the ceiling yields to it), never above 3/4 of MemAvailable when that is known. */
+#define EMIT_HEAP_MB_PER_MODULE_MB 110
+static long emit_heap_for(const char *wasm) {
+  long n = emit_heap_mb(), a;
+  const char *v = getenv("VS_AOT_EMIT_HEAP_MB");
+  struct stat st;
+  if ((v && *v) || stat(wasm, &st) != 0) return n;
+  long need = (long) ((st.st_size + (1L << 20) - 1) >> 20) * EMIT_HEAP_MB_PER_MODULE_MB;
+  if (need > n) {
+    a = mem_available_mb();
+    if (a > 0 && need > a * 3 / 4) need = a * 3 / 4 > n ? a * 3 / 4 : n;
+    n = need;
+  }
+  return emit_heap_used = n;
+}
 static int log_has(const char *log, const char *pat) { /* the file at log holds pat */
   FILE *f = fopen(log, "rb");
   size_t m = 0, n = strlen(pat);
@@ -652,7 +671,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   if (ok) {
     const char *java = getenv("JAVA");
     char cp[9000], out[4500], xmx[32];
-    long heap = emit_heap_mb();
+    long heap = emit_heap_for(wasm);
     snprintf(xmx, sizeof xmx, "-Xmx%ldm", heap);
     snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
