@@ -126,7 +126,17 @@ mints clean.
     the bundle by records.vs: it had keyed only toolchain/records.py, so the fixed writer kept serving the cached
     bad bundle. Verified: the harvest goes past `inst 1` and compiles modules.
   - The census: K6 unmarked toolchain/vs-build.vs without converting its byte-oriented body (subs over byte spans).
-    5d7fbc5d28d gives it back its marker, as main has it.
+    5d7fbc5d28d gave it back its marker, but 089bbaba4bc superseded that. The file stays unmarked and cuts byte
+    strings with .slice and .-length (34 subs sites, 20 counts). Probe 7's "18,081 stale records in 178 files" was
+    not the marker: my manual harvest tests (hv-e, hv-f, hv-g), run with --root .work/layout (whose vs links to the
+    tree), wrote into the tree's records. I restored them to HEAD: checkout of 9,005 changed and 4,962 deleted
+    files, and a clean of the 529 files the harvest added. A harvest test never points --root at the tree again.
+  - The box freeze (MEASURED 2:12–4:28 PM ET): probe 8's top process was killed (rc 137), but its children kept
+    compiling: 37 cc1 at about 340 MB each, vs-load and the harvest's wasmtime, about 13 GB in all, for 2 h 15 m.
+    f7a69cb1e97 bounds it at the producer (vs-aot.c): a build's compile count is capped by available memory for
+    every compiler (512 MB per host cc1), and all compiles on the box share cores() flock'd slots under
+    <cache>/.cc-slots. Probes now run under setsid, and stragglers are checked (`pgrep -f k6-um-xdg`) before and
+    after each one.
   - Open (not done): the other 120 or so toolchain files that main marks and this branch leaves unmarked
     (/workspace/k6-um-notes/tool-unmarked.txt, with the size of each K6 rewrite). Each needs the same check when it is
     reached.
