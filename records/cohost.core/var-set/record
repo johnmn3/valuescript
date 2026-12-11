@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/var-set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4cb64805d07d12e987f1c5fcec210ee21a35b77dad9e3adc967ca007655911c8 202
-module meta meta.wasm sha256:1adbdf553e3503a097d34dc7af71b10950a167283488edb52a2708097b5c7df8 870 kind=0
+module meta meta.wasm sha256:04fe1f35d2d21eab8b2d47dba747eda47b1a37c12f98d0d039078c7225e415dc 892 kind=0
 module fn fn.wasm sha256:a7644c2fdeb1d6f62c1213070a7dba89fc0ff7d486ed68dc11b12d281550c230 533 kind=1 arity=66
 leaf meta 0 "cohost.core/var-set"
 leaf meta 1 "vs.core/rt-var-of"
@@ -15,15 +15,16 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
 leaf meta 10 "\x01val"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Sets the value in the var object to val. The var must be\x0a thread-locally bound."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.0"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Sets the value in the var object to val. The var must be\x0a thread-locally bound."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$set"
 leaf fn 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

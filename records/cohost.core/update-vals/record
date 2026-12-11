@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/update-vals
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27c4700c90679ad52bf6eecf78fb18611dbbf208466c14b275ecd3fdd6aafc6f 434
-module meta meta.wasm sha256:36efbe9c47d9766520c5d6b312ab2ad2e41ba33940aa17c55098bfcdf7e94531 938 kind=0
-module fn fn.wasm sha256:5380f27f47264b1dbf4120df3a3bfdfba96a97584bad5a2f2d248bb8385005c1 3120 kind=1 arity=66
+module meta meta.wasm sha256:9af751285214e0465a9af4dc077c32971bf19a5a5c7e5e07836f1c0fb2075532 960 kind=0
+module fn fn.wasm sha256:dd00fffe5efeb4dc61243e056c3c9f64648c4d282893d28adc8c4a60f0508ed8 1241 kind=1 arity=66
 leaf meta 0 "cohost.core/update-vals"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,55 +15,27 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01m"
 leaf meta 10 "\x01f"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "m f => {k (f v) ...}\x0a\x0a  Given a map m and a function f of 1-argument, returns a new map where the keys of m\x0a  are mapped to result of applying f to the corresponding values of m."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.11"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "m f => {k (f v) ...}\x0a\x0a  Given a map m and a function f of 1-argument, returns a new map where the keys of m\x0a  are mapped to result of applying f to the corresponding values of m."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.11"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-56dae8ac67219a37"
 leaf fn 1 "\x01clojure.lang.IEditableCollection"
 leaf fn 2 "cohost.shim/instance-of?"
 leaf fn 3 "cohost.core/dot$asTransient"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "cohost.shim/-kvreduce"
+leaf fn 6 "cohost.shim/protocols-kv-reduce"
 leaf fn 7 "cohost.core/dot$persistent"
 leaf fn 8 "\x01clojure.lang.ITransientCollection"
-leaf fn 9 "\x01java.lang.ClassCastException"
-leaf fn 10 "class "
-leaf fn 11 "cohost.shim/class-of"
-leaf fn 12 " cannot be cast to class "
-leaf fn 13 "symbol?"
-leaf fn 14 "cohost.shim/canon-cache"
-leaf fn 15 "deref"
-leaf fn 16 "cohost.shim/absent"
-leaf fn 17 "get"
-leaf fn 18 "identical?"
-leaf fn 19 "cohost.shim/short-name"
-leaf fn 20 "contains?"
-leaf fn 21 "cohost.shim/short-name-extra"
-leaf fn 22 "name"
-leaf fn 23 "vs.core/char-count"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "."
-leaf fn 27 "nth"
-leaf fn 28 "str"
-leaf fn 29 "vs.core/num-equals"
-leaf fn 30 "java.lang."
-leaf fn 31 "symbol"
-leaf fn 32 "vs.core/rt-win-open"
-leaf fn 33 "vs.core/rt-win-q1"
-leaf fn 34 "vs.core/rt-win-q2"
-leaf fn 35 "assoc"
-leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 37 "cohost.adapter/ex*"
-leaf fn 38 "throw-error"
-leaf fn 39 "\x01clojure.lang.IMeta"
-leaf fn 40 "cohost.core/dot$meta"
-leaf fn 41 "cohost.core/dot$withMeta"
+leaf fn 9 "cohost.shim/check-cast"
+leaf fn 10 "\x01clojure.lang.IMeta"
+leaf fn 11 "cohost.core/dot$meta"
+leaf fn 12 "cohost.core/dot$withMeta"
 inline cohost.core/is$clojure_lang_IEditableCollection
 inline cohost.core/meta
 inline cohost.core/persistent!
@@ -71,4 +43,4 @@ inline cohost.core/reduce-kv
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/keep-indexed
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a1dc8a70034415fe54f2c361f9a665c1ed348f024a73e7285038b7400ac85c73 1237
-module meta meta.wasm sha256:bed244d05124c26fece7cbe6761ed55b34f041a95112d547ac6bb8098fa9ffcf 1031 kind=0
+module meta meta.wasm sha256:59a7781762799b62fad7a05990d81893a4125cc203ff893d5a1faf2bcd4c6b6e 1053 kind=0
 module fn fn.wasm sha256:af33df70fb08696917fb2f20945abb8a49c314d262e183c0fcfad04cd8c3c621 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1f58ce81aac20df68e6bcb8c3df57b710cb50499e7f8333b7c18904a65374346 591 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9ae36c40df149eaaac00eefb3836fcb58c44819371c1c51b25476e6813dee05e 591 kind=1 arity=66
 leaf meta 0 "cohost.core/keep-indexed"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,16 +15,17 @@ leaf meta 6 "\x01keep-indexed"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01f"
-leaf meta 10 "\x01coll"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Returns a lazy sequence of the non-nil results of (f index item). Note,\x0a  this means false return values will be included.  f must be free of\x0a  side-effects.  Returns a stateful transducer when no collection is\x0a  provided."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.2"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a lazy sequence of the non-nil results of (f index item). Note,\x0a  this means false return values will be included.  f must be free of\x0a  side-effects.  Returns a stateful transducer when no collection is\x0a  provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-6e703853a5f156e8"
-leaf fn.1 0 "clo-ed876de5547b7442"
+leaf fn.1 0 "clo-948380a7fd2d5087"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

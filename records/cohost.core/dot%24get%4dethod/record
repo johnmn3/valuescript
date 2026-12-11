@@ -2,16 +2,16 @@ vs-record 1
 name cohost.core/dot$getMethod
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:57620de64eedefeea164ede8a1c3fb350f07a53d57bf0763001c9e79266da086 72
-module value value.wasm sha256:c73872eebdc928fae1c1c8b825159b975ac3a71f060c3cc3914d49be989034e1 554 kind=2
+module value value.wasm sha256:b684e11349f868428748b505b0177f18ad84fca3ae2f6ab5bfb2ed1c8b4678d4 553 kind=2
 module meta meta.wasm sha256:1ea4794567aa24274d1225d01be85eb354a5ca8af309dc904ecd8e0af55e1b5b 490 kind=0
 leaf value 0 "cohost.core/dot$getMethod"
 leaf value 1 "getMethod"
 leaf value 2 "cohost.shim/-getMethod"
-leaf value 3 "make-fn-value"
+leaf value 3 "lookup-value"
 leaf value 4 "cohost.shim/dot"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/dot$getMethod"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

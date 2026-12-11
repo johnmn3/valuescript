@@ -2,16 +2,16 @@ vs-record 1
 name cohost.core/dot$sym
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:28d3382812476e5bf68686af20bf29798601a475c8e38c7a8956a5f7dff178af 54
-module value value.wasm sha256:aff7676d9c1b28c3c3fb61e09152ed33a39ac9a3774346b852b078de2457781d 536 kind=2
+module value value.wasm sha256:fb1d6dcf0dc99c89e36bbae559aa1b2cfe7e6fc851b3f6898fc88cc5d35ee3cc 535 kind=2
 module meta meta.wasm sha256:c8623328be6aea031f8db16ab1559a96f8147036879f1705d58c3900d17158d3 484 kind=0
 leaf value 0 "cohost.core/dot$sym"
 leaf value 1 "sym"
 leaf value 2 "cohost.shim/-sym"
-leaf value 3 "make-fn-value"
+leaf value 3 "lookup-value"
 leaf value 4 "cohost.shim/dot"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/dot$sym"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

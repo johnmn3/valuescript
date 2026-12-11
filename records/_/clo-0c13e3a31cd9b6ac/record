@@ -2,9 +2,8 @@ vs-record 1
 name clo-0c13e3a31cd9b6ac
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e5be4656da6baa6c52d257640abf806a8db21d6e682aa3d75627d5fc036703d2 1406
-module clo-0c13e3a31cd9b6ac clo-0c13e3a31cd9b6ac.wasm sha256:cc20afaf117d53f66390d72a53cf54d8e0f63bc311e5867374fa4ef7f4dae3a3 1074 kind=1 cid=clo-0c13e3a31cd9b6ac capc=3 argc=1 arity=68
-leaf clo-0c13e3a31cd9b6ac 0 "vs.core/num-bnot"
-leaf clo-0c13e3a31cd9b6ac 1 "vs.core/rt-lng-bits"
-leaf clo-0c13e3a31cd9b6ac 2 "cohost.core/bit-and"
+module clo-0c13e3a31cd9b6ac clo-0c13e3a31cd9b6ac.wasm sha256:f9c6c0319b833075751c9b80e6392b9d4d9c7484108c1b981095d99db301a913 670 kind=1 cid=clo-0c13e3a31cd9b6ac capc=3 argc=1 arity=68
+leaf clo-0c13e3a31cd9b6ac 0 "cohost.shim/Numbers-shiftRight"
+leaf clo-0c13e3a31cd9b6ac 1 "cohost.core/bit-and"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

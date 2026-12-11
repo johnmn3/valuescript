@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/drop
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
-module meta meta.wasm sha256:11c16d98bce076a4167be5438771f1c3b60b1e1ef5bae75d35f534226e061fa7 933 kind=0
+module meta meta.wasm sha256:c69a6c7b44ce5a436184b1695a97f90f285a6fb93ee2b1e2075f503e2bde693c 955 kind=0
 module fn fn.wasm sha256:b05d08c5d1f62ce498a239014e10afa0909615dfe2102b813f8011ee62f763ba 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:5beab0bd6eab61dbd11f7032486c4152d1060eac5fa23fc495ce7fb10b002b97 1653 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:274306dc909329aea4b9c821b7229a4c19d594a0f99516b3d0c02fa8a3768939 1645 kind=1 arity=66
 leaf meta 0 "cohost.core/drop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,15 +15,16 @@ leaf meta 6 "\x01drop"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
-leaf meta 10 "\x01coll"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Returns a laziness-preserving sequence of all but the first n items in coll.\x0a  Returns a stateful transducer when no collection is provided."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.0"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a laziness-preserving sequence of all but the first n items in coll.\x0a  Returns a stateful transducer when no collection is provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c1daf3671a48b12d"
 leaf fn.1 0 "\x01clojure.lang.IDrop"
 leaf fn.1 1 "cohost.shim/instance-of?"
@@ -39,9 +40,9 @@ leaf fn.1 10 "cohost.core/seq"
 leaf fn.1 11 "list"
 leaf fn.1 12 "clo-d39f1189cd5ecdb2"
 leaf fn.1 13 "identity"
-leaf fn.1 14 "cohost.shim/new-LazySeq"
-leaf fn.1 15 "clo-f28194b144a4479a"
+leaf fn.1 14 "clo-f28194b144a4479a"
+leaf fn.1 15 "cohost.shim/new-LazySeq"
 inline cohost.core/int?
 inline cohost.core/is$clojure_lang_IDrop
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -3,7 +3,7 @@ name cohost.core/clojure-version
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7a7bc035717b638c4d43e253f39cd485db7d46c8d6b380e05d367ab8796ed23a 577
 module meta meta.wasm sha256:e2ac08b28aa0c32fd47f43a26403d3963c98fe503ecbd9c2213e47dc213f86c9 788 kind=0
-module fn fn.wasm sha256:70108f0da98fa06075366fcad381b831fa21b577b9fc3754854ead05027e2e9b 1252 kind=1 arity=64
+module fn fn.wasm sha256:dce448127995841d98bc869ead60c39f99717c5883b576b0725b4eca474d36e1 1896 kind=1 arity=64
 leaf meta 0 "cohost.core/clojure-version"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,17 +24,19 @@ leaf fn 0 "cohost.core/str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/*clojure-version*"
 leaf fn 3 "\x02:major"
-leaf fn 4 "get"
-leaf fn 5 "identity"
-leaf fn 6 "\x02:minor"
-leaf fn 7 "\x02:incremental"
-leaf fn 8 "."
-leaf fn 9 "\x02:qualifier"
-leaf fn 10 "cohost.core/pos?"
-leaf fn 11 "cohost.core/count"
-leaf fn 12 "-"
-leaf fn 13 "\x02:interim"
-leaf fn 14 "-SNAPSHOT"
-leaf fn 15 "apply"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/rt-same?"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identity"
+leaf fn 8 "\x02:minor"
+leaf fn 9 "\x02:incremental"
+leaf fn 10 "."
+leaf fn 11 "\x02:qualifier"
+leaf fn 12 "cohost.core/pos?"
+leaf fn 13 "cohost.core/count"
+leaf fn 14 "-"
+leaf fn 15 "\x02:interim"
+leaf fn 16 "-SNAPSHOT"
+leaf fn 17 "apply"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

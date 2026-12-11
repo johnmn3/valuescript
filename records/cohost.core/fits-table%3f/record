@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/fits-table?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2b1d0dd8dd54ab571b95f595436c479aedb6337191e80f9c795f84f26d3a38c0 272
-module meta meta.wasm sha256:7452ddb7f008a62a33fb3712f36d53ef1f7aa06f13c3c1220c75f969249949d4 860 kind=0
+module meta meta.wasm sha256:718cef90171d54e4596d2d9878c64dbff50244e2d39a76b468bfaebefe0340b9 884 kind=0
 module fn fn.wasm sha256:5c4ef7d5434fa393cab5e5df68138a84dcfb52b0ba1b6ff5761b614a33bd565f 952 kind=1 arity=65
 leaf meta 0 "cohost.core/fits-table?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -15,11 +15,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:private"
 leaf meta 9 "\x02:arglists"
 leaf meta 10 "\x01ints"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Returns true if the collection of ints can fit within the\x0a  max-table-switch-size, false otherwise."
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns true if the collection of ints can fit within the\x0a  max-table-switch-size, false otherwise."
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/max"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vacohost.core/max"
@@ -35,4 +36,4 @@ leaf fn 11 "cohost.core/-"
 leaf fn 12 "cohost.core/max-switch-table-size"
 leaf fn 13 "cohost.core/<"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

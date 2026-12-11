@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/dedupe
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:50676084319e2924c44359f525ad8f81c165c319e65f4f6b26fbddfe410f5571 440
-module meta meta.wasm sha256:3acbebc7f7082be21f7f6eccabc03f43d8affbc50e48c074b91f9287f14a3f73 860 kind=0
+module meta meta.wasm sha256:25634da7e3e14c7c44a892219b4006753ecf00c77d7d961a6bdbc1fc7cf8a720 884 kind=0
 module fn fn.wasm sha256:e7e9ef92ba30b7ead4a4bcff51884f04e8779b71cc30dbf445467b31855d729e 528 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:43c7ae3426367cc01eafbf9dc3a40d1b6a902384b1bb9b033327996a2af8b661 477 kind=1 arity=65
 leaf meta 0 "cohost.core/dedupe"
@@ -15,15 +15,16 @@ leaf meta 6 "\x01dedupe"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns a lazy sequence removing consecutive duplicates in coll.\x0a  Returns a transducer when no collection is provided."
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.7"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a lazy sequence removing consecutive duplicates in coll.\x0a  Returns a transducer when no collection is provided."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.7"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-8a5b5c2226baa163"
 leaf fn.1 0 "cohost.core/dedupe"
 leaf fn.1 1 "cohost.core/sequence"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/seq?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6c8705273b5b9d76db1e4ec9f99d4c6caad3404386e3c532298429cd95f3f51f 158
-module meta meta.wasm sha256:6a983e0ef88fa779886b232ad00036b8dd0040cc44e8131432c9288cbc099d3c 803 kind=0
+module meta meta.wasm sha256:a55939ef7e3bc978a9ca6e110806d44d020e81a62e6068e8408d898eb6903120 827 kind=0
 module fn fn.wasm sha256:57316e013fe334e14c3e3a29e5279094ce6381ff597316d666c05b950203ba4e 479 kind=1 arity=65
 leaf meta 0 "cohost.core/seq?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -14,16 +14,17 @@ leaf meta 6 "\x01seq?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Return true if x implements ISeq"
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.0"
-leaf meta 15 "\x02:static"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x implements ISeq"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.ISeq"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/is$clojure_lang_ISeq
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

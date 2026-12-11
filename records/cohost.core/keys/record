@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6d470f4f1827460e6c2df0b937a35ba4f38ac8afa93bd48f9f552981ad47c9c6 194
-module meta meta.wasm sha256:a2f6c3a195daef00d8db6f2408b24a98cf0e2522592330abe731d1f7f55bcb04 842 kind=0
-module fn fn.wasm sha256:6603774a9c20b8a6ef8d2b4b6c2bc332682126c5e27c41b8d4ff350a28173d33 498 kind=1 arity=65
+module meta meta.wasm sha256:8bcc1a074678c42b220c1cee159bc0ae4ad66146b65c918a0e7bc33ef00c0878 866 kind=0
+module fn fn.wasm sha256:715ba83bf158c82cc2128be633a244b0c94bffd505c8a43cb7889334208580a3 448 kind=1 arity=65
 leaf meta 0 "cohost.core/keys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,15 +14,15 @@ leaf meta 6 "\x01keys"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01map"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns a sequence of the map's keys, in the same order as (seq map)."
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.0"
-leaf meta 15 "\x02:static"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a sequence of the map's keys, in the same order as (seq map)."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-keys"
-leaf fn 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

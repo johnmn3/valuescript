@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/instance?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dd6ab888797d827c2506072176681b3eafbc01e1f7020da93c2be2434d1a3643 192
-module meta meta.wasm sha256:b6a349c674f9be2c8c12663039db6cb934b522d3e91b88d4c8dcd47da2b67d7c 838 kind=0
+module meta meta.wasm sha256:ddcc961f83be0cd2f4c563bcec3e84103ecd7b3daca42afe76d45979dcf50f17 860 kind=0
 module fn fn.wasm sha256:78e27175fa55369b866eb8a173c26b11882931dbff8399d8a4c2f909047e02f4 540 kind=1 arity=66
 leaf meta 0 "cohost.core/instance?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -15,14 +15,15 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01c"
 leaf meta 10 "\x01x"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Evaluates x and tests if it is an instance of the class\x0a    c. Returns true or false"
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.0"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Evaluates x and tests if it is an instance of the class\x0a    c. Returns true or false"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$isInstance"
 leaf fn 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

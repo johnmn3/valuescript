@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/>
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dfb8732763f446c406a13a385d4f9b1140334bf13d17a9e77c1ccaf9f67820b0 465
-module meta meta.wasm sha256:8d87ce62bc4d877eae2597ea60747719b433193026ae0169bf6120ad965b77cb 973 kind=0
+module meta meta.wasm sha256:0029f39d921a10c6a9928a40d9af956192c2edf063183c45d87979590e5c7390 989 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0ea55bc0d14f7b7a7dd9369e6d146b0f961352e9a33ee8ae1ea01ec21388f864 530 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c1306c8871b39fb84d36eae2636e62a56c2adc779000c8f35369864e862f80d6 480 kind=1 arity=66
 leaf meta 0 "cohost.core/>"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,19 +15,19 @@ leaf meta 6 "\x01>"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "\x01y"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01more"
-leaf meta 13 "list"
-leaf meta 14 "\x02:doc"
-leaf meta 15 "Returns non-nil if nums are in monotonically decreasing order,\x0a  otherwise false."
-leaf meta 16 "\x02:inline"
-leaf meta 17 "clo-b8892fd9bbf81b8e"
-leaf meta 18 "\x02:added"
-leaf meta 19 "1.0"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Returns non-nil if nums are in monotonically decreasing order,\x0a  otherwise false."
+leaf meta 17 "\x02:inline"
+leaf meta 18 "clo-ef09f3af04b80a0f"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.shim/Numbers-gt"
-leaf fn.1 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

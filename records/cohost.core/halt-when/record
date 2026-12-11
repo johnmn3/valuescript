@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/halt-when
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:af592683251972e847314646e047d3832ce782f91fdbfd0ef7a5035d696fbb75 971
-module meta meta.wasm sha256:bdf32aea151abc46e723cd014a9f70bf2ca54549d08431d3919050abe94bf96e 1260 kind=0
+module meta meta.wasm sha256:e6d92fd48922ecfda3c2fbc7842e4973a09fc0d51e9291a26b70863e571667cb 1282 kind=0
 module fn fn.wasm sha256:9bb0ed462dab4947d0814981e697dae4b62444e99beff95703536a1ce5568c6b 468 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:59e97917a0483dadf244671a7008bd5b4e9774c70b82e23abc8c955734bde93e 579 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c1d5e285ca8073ab71df0d03b03dce183821aa493ad8e7b73b9eb5dad2379595 579 kind=1 arity=66
 leaf meta 0 "cohost.core/halt-when"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,15 +15,16 @@ leaf meta 6 "\x01halt-when"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01pred"
-leaf meta 10 "\x01retf"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Returns a transducer that ends transduction when pred returns true\x0a  for an input. When retf is supplied it must be a fn of 2 arguments -\x0a  it will be passed the (completed) result so far and the input that\x0a  triggered the predicate, and its return value (if it does not throw\x0a  an exception) will be the return value of the transducer. If retf\x0a  is not supplied, the input that triggered the predicate will be\x0a  returned. If the predicate never returns true the transduction is\x0a  unaffected."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.9"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01retf"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a transducer that ends transduction when pred returns true\x0a  for an input. When retf is supplied it must be a fn of 2 arguments -\x0a  it will be passed the (completed) result so far and the input that\x0a  triggered the predicate, and its return value (if it does not throw\x0a  an exception) will be the return value of the transducer. If retf\x0a  is not supplied, the input that triggered the predicate will be\x0a  returned. If the predicate never returns true the transduction is\x0a  unaffected."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.9"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/halt-when"
-leaf fn.1 0 "clo-6e7e6c3bfeb599f7"
+leaf fn.1 0 "clo-f6d2c4577de4ad0e"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

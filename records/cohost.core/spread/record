@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/spread
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:796921a8723ffcf321041ec52caecee5d27b88ed6865871086e1f8ef0bd4803e 237
-module meta meta.wasm sha256:7264872d1e5623ada514f8f54cc1da3d22f62a5b4000633fe2e526c1ff520fef 753 kind=0
-module fn fn.wasm sha256:2d0e0fe903dc27b3c6277f39bf7c7bbd7ea9e9c0b5854cbe76bc8cbb7bc92633 1013 kind=1 arity=65
+module meta meta.wasm sha256:e5667deb9f96f28549ccc813ac4cb10e1b80a4761710a0429e006291deef4095 777 kind=0
+module fn fn.wasm sha256:e9b9d9f66a0558f04db1ad28a897f7666cef4399b77436e7bed8decd1f29f8ad 1005 kind=1 arity=65
 leaf meta 0 "cohost.core/spread"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,14 +14,15 @@ leaf meta 6 "\x01spread"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01arglist"
-leaf meta 10 "list"
-leaf meta 11 "\x02:private"
-leaf meta 12 "\x02:static"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:private"
+leaf meta 13 "\x02:static"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.core/next"
+leaf fn 1 "cohost.core/next"
+leaf fn 2 "lookup-value"
 leaf fn 3 "cohost.core/seq"
 leaf fn 4 "cohost.core/first"
 leaf fn 5 "\x02:else"
@@ -29,4 +30,4 @@ leaf fn 6 "cohost.core/cons"
 leaf fn 7 "cohost.core/spread"
 inline cohost.core/nil?
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

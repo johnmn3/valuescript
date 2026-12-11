@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/int-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0e5c20faf3a75cd095325d6dcb01c74f54b889ab904ec762184971f275a61ac7 417
-module meta meta.wasm sha256:35abdb07a937edf6d75ba9dfe9107f11adf219441744554388916b8dd2b6b6ea 960 kind=0
-module fn fn.wasm sha256:b199420a8993869402d2d53e42ca76f09dcaab54bde15ba17ee70868d8d101bb 508 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:359a7c8b4441e11c6bc849513e5bc4ca0f7b51084c4cf4a003196aac138a18e8 537 kind=1 arity=66
+module meta meta.wasm sha256:cd5adca4d75c1e20eb6c58e6aef85e96dda59175b0ee399e100a1e0132c4d52b 982 kind=0
+module fn fn.wasm sha256:7107574517fbe5c30facb5c8cea7a932f669bfaf1a250197b07924913ccbffd4 458 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:512dc3df4f8720b6aa32a81d661585b19de532363876530f76f652196370056a 487 kind=1 arity=66
 leaf meta 0 "cohost.core/int-array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,21 +15,20 @@ leaf meta 6 "\x01int-array"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01size-or-seq"
-leaf meta 10 "\x01size"
-leaf meta 11 "\x01init-val-or-seq"
-leaf meta 12 "list"
-leaf meta 13 "\x02:doc"
-leaf meta 14 "Creates an array of ints"
-leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-7dbbc63ebc7d5ac4"
-leaf meta 17 "make-variadic-fn"
-leaf meta 18 "\x02:added"
-leaf meta 19 "1.0"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01size"
+leaf meta 12 "\x01init-val-or-seq"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Creates an array of ints"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-7dbbc63ebc7d5ac4"
+leaf meta 18 "make-variadic-fn"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-int_array"
-leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Numbers-int_array"
-leaf fn.1 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

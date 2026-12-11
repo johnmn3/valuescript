@@ -2,7 +2,7 @@ vs-record 1
 name vacohost.core/printf
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d7b96e4e3e6fdd767654c7ad275fe11a46a34862f23a3fce18d4246d357ea37c 185
-module meta meta.wasm sha256:ae2903a20c7458ffd32c80d9a9a160f9c9f322a17baafc33ed91fcd8a8520be0 842 kind=0
+module meta meta.wasm sha256:dc4608113816f1f74f0db0570f044c56ef418133b225f3a978b98fd0e4e362e2 862 kind=0
 leaf meta 0 "cohost.core/printf"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,13 +15,14 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01fmt"
 leaf meta 10 "\x01&"
 leaf meta 11 "\x01args"
-leaf meta 12 "list"
-leaf meta 13 "\x02:doc"
-leaf meta 14 "Prints formatted output, as per format"
-leaf meta 15 "\x02:added"
-leaf meta 16 "1.0"
-leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Prints formatted output, as per format"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -1,11 +1,10 @@
 vs-record 1
 name vacohost.core/interleave
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
-module fn fn.wasm sha256:685d18d6175e11b2726b4fc806edded02e2e9ca2ae098832153a8dfd97195739 671 kind=1 arity=67
-leaf fn 0 "cohost.shim/new-LazySeq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "clo-0080d001e760cc56"
+module fn fn.wasm sha256:153651b283365427c98640779c56860e3411fd06e02c5dd08d71c2ed58594f61 649 kind=1 arity=67
+leaf fn 0 "clo-0080d001e760cc56"
+leaf fn 1 "cohost.shim/new-LazySeq"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

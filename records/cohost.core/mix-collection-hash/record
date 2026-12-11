@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/mix-collection-hash
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:68d36e32411829bb49371bfb9ae0ee91e81e3e8a9905333576fe581e56c1d377 506
-module meta meta.wasm sha256:bdfd759ff5a43ac1ae18084492504be7efc37cd65800384448876a7eee7ab86c 1138 kind=0
-module fn fn.wasm sha256:ed105979219c5d2369c5098afebdc42097ab025e2e67603cfa488c82abc574ca 539 kind=1 arity=66
+module meta meta.wasm sha256:6f4f7e12a2d9a5ed99524e9ecee90c34d0d1492a6683f96ba7fae442322456c2 1160 kind=0
+module fn fn.wasm sha256:5ebad63ca5035b32b91b03f64e99570d86a7d28878646762331abe2d7c687ce7 489 kind=1 arity=66
 leaf meta 0 "cohost.core/mix-collection-hash"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,15 +15,15 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01hash-basis"
 leaf meta 10 "\x01count"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Mix final collection hash for ordered or unordered collections.\x0a   hash-basis is the combined collection hash, count is the number\x0a   of elements included in the basis. Note this is the hash code\x0a   consistent with =, different from .hashCode.\x0a   See http://clojure.org/data_structures#hash for full algorithms."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.6"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Mix final collection hash for ordered or unordered collections.\x0a   hash-basis is the combined collection hash, count is the number\x0a   of elements included in the basis. Note this is the hash code\x0a   consistent with =, different from .hashCode.\x0a   See http://clojure.org/data_structures#hash for full algorithms."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.6"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Murmur3-mixCollHash"
-leaf fn 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

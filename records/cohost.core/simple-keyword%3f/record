@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/simple-keyword?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:14b2775470358a6579aaa23bcfb28d217f46d5739e64bb352370da27739e434c 250
-module meta meta.wasm sha256:6a3da068d440e172fe68c54c9b76f1290c032717a6ef81799751a32d730ed80b 803 kind=0
-module fn fn.wasm sha256:3efa46923af5dd0d299f72c5fb12aaa65c45452a766d193af01c1044f29a622a 732 kind=1 arity=65
+module meta meta.wasm sha256:48a2ac35485d239adecdd71c2ef271a9e11c2aa06ee413538c00913839e770f3 827 kind=0
+module fn fn.wasm sha256:9fbec7d3a9129bce505d8e9f1f9ce594bcc4f131bd082215d691bd445464e736 728 kind=1 arity=65
 leaf meta 0 "cohost.core/simple-keyword?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,13 +14,14 @@ leaf meta 6 "\x01simple-keyword?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Return true if x is a keyword without a namespace"
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.9"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a keyword without a namespace"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Keyword"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/dot$getNamespace"
@@ -30,4 +31,4 @@ inline cohost.core/keyword?
 inline cohost.core/namespace
 inline cohost.core/nil?
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

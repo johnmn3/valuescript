@@ -2,41 +2,9 @@ vs-record 1
 name clo-7a00d34363d0e08f
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1a5f1f2d577aaa874a8bc001df2ec7c8aefa14021c88bb5c932de4599f851ad 872
-module clo-7a00d34363d0e08f clo-7a00d34363d0e08f.wasm sha256:66036f4101b30bc5132d136766be4a22889b436e9e953fd27199431d56205b0e 3260 kind=1 cid=clo-7a00d34363d0e08f capc=1 argc=1 arity=66
-leaf clo-7a00d34363d0e08f 0 "cohost.shim/h-sorted?"
-leaf clo-7a00d34363d0e08f 1 "lookup-value"
-leaf clo-7a00d34363d0e08f 2 "map?"
-leaf clo-7a00d34363d0e08f 3 "\x02:cohost.memory/transient"
-leaf clo-7a00d34363d0e08f 4 "\x02:cohost/kind"
-leaf clo-7a00d34363d0e08f 5 "get"
-leaf clo-7a00d34363d0e08f 6 "identical?"
-leaf clo-7a00d34363d0e08f 7 "\x02:memory/state"
-leaf clo-7a00d34363d0e08f 8 "deref"
-leaf clo-7a00d34363d0e08f 9 "\x02:sealed"
-leaf clo-7a00d34363d0e08f 10 "Transient used after persistent! call"
-leaf clo-7a00d34363d0e08f 11 "\x02:type"
-leaf clo-7a00d34363d0e08f 12 "\x02:cohost.memory/transient-sealed"
-leaf clo-7a00d34363d0e08f 13 "zipmap"
-leaf clo-7a00d34363d0e08f 14 "ex-info"
-leaf clo-7a00d34363d0e08f 15 "throw-error"
-leaf clo-7a00d34363d0e08f 16 "\x02:memory/scope"
-leaf clo-7a00d34363d0e08f 17 "\x02:closed"
-leaf clo-7a00d34363d0e08f 18 "Transient used outside its scope"
-leaf clo-7a00d34363d0e08f 19 "\x02:cohost.memory/transient-scope-closed"
-leaf clo-7a00d34363d0e08f 20 "cohost.memory/hosting"
-leaf clo-7a00d34363d0e08f 21 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf clo-7a00d34363d0e08f 22 "\x02:cohost.memory/no-hosting"
-leaf clo-7a00d34363d0e08f 23 "\x02:op"
-leaf clo-7a00d34363d0e08f 24 "\x02:ops"
-leaf clo-7a00d34363d0e08f 25 "vs.core/rt-kvmap-own"
-leaf clo-7a00d34363d0e08f 26 "\x02:find"
-leaf clo-7a00d34363d0e08f 27 "\x02:root"
-leaf clo-7a00d34363d0e08f 28 "\x02:value?"
-leaf clo-7a00d34363d0e08f 29 "boolean"
-leaf clo-7a00d34363d0e08f 30 "\x02:vector"
-leaf clo-7a00d34363d0e08f 31 "\x02:kind"
-leaf clo-7a00d34363d0e08f 32 "vs.core/num-integer?"
-leaf clo-7a00d34363d0e08f 33 "find"
-leaf clo-7a00d34363d0e08f 34 "cohost.core/dot$getValue"
+module clo-7a00d34363d0e08f clo-7a00d34363d0e08f.wasm sha256:e1d72f0c9aaeb720d505ab3084e5005f6b73065e0dcb939d287aab2235953bf7 669 kind=1 cid=clo-7a00d34363d0e08f capc=1 argc=1 arity=66
+leaf clo-7a00d34363d0e08f 0 "cohost.shim/RT-find"
+leaf clo-7a00d34363d0e08f 1 "cohost.core/dot$getValue"
+leaf clo-7a00d34363d0e08f 2 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

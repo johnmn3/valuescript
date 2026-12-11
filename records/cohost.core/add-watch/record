@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/add-watch
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7d0726226b4039b1ec5de320ca9eec4faadfb4dbf49d71a55fd51f122f7961fe 1022
-module meta meta.wasm sha256:5c2558c93bd239d7e1ab00f5deedd0a2b130a944a38ad91f588ae01f7b093dee 1665 kind=0
+module meta meta.wasm sha256:215038e03962dc797d42dbbb60b199ba00b79fe5c75e0b3e5ddf4342c8e3aa95 1685 kind=0
 module fn fn.wasm sha256:d9e523f4acdaace9af0b4de1b89b32cd79040345f1166229786c9a4f3c5b0b33 575 kind=1 arity=67
 leaf meta 0 "cohost.core/add-watch"
 leaf meta 1 "vs.core/rt-var-of"
@@ -16,15 +16,16 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01reference"
 leaf meta 10 "\x01key"
 leaf meta 11 "\x01fn"
-leaf meta 12 "list"
-leaf meta 13 "\x02:doc"
-leaf meta 14 "Adds a watch function to an agent/atom/var/ref reference. The watch\x0a  fn must be a fn of 4 args: a key, the reference, its old-state, its\x0a  new-state. Whenever the reference's state might have been changed,\x0a  any registered watches will have their functions called. The watch fn\x0a  will be called synchronously, on the agent's thread if an agent,\x0a  before any pending sends if agent or ref. Note that an atom's or\x0a  ref's state may have changed again prior to the fn call, so use\x0a  old/new-state rather than derefing the reference. Note also that watch\x0a  fns may be called from multiple threads simultaneously. Var watchers\x0a  are triggered only by root binding changes, not thread-local\x0a  set!s. Keys must be unique per reference, and can be used to remove\x0a  the watch with remove-watch, but are otherwise considered opaque by\x0a  the watch mechanism."
-leaf meta 15 "\x02:added"
-leaf meta 16 "1.0"
-leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Adds a watch function to an agent/atom/var/ref reference. The watch\x0a  fn must be a fn of 4 args: a key, the reference, its old-state, its\x0a  new-state. Whenever the reference's state might have been changed,\x0a  any registered watches will have their functions called. The watch fn\x0a  will be called synchronously, on the agent's thread if an agent,\x0a  before any pending sends if agent or ref. Note that an atom's or\x0a  ref's state may have changed again prior to the fn call, so use\x0a  old/new-state rather than derefing the reference. Note also that watch\x0a  fns may be called from multiple threads simultaneously. Var watchers\x0a  are triggered only by root binding changes, not thread-local\x0a  set!s. Keys must be unique per reference, and can be used to remove\x0a  the watch with remove-watch, but are otherwise considered opaque by\x0a  the watch mechanism."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$addWatch"
 leaf fn 1 "lookup-value"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/tagged-literal
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:29784ebe444220f42360d90b50253db46baeb3bf96c6d6c26e53ebd99b05b508 250
-module meta meta.wasm sha256:23b2c917fbccc4b561d6d359388d581d4167189d021a5e91043f360865e53af3 852 kind=0
+module meta meta.wasm sha256:4c44f9ccb952cb58fd7cbf55d56b1cc8e216cab6c07504b25cdc78316212bae1 874 kind=0
 module fn fn.wasm sha256:a525e38675492494bcf6583e353eccbcfff4a6bf255e411f4fa65fdfe4bfaa5f 472 kind=1 arity=66
 leaf meta 0 "cohost.core/tagged-literal"
 leaf meta 1 "vs.core/rt-var-of"
@@ -15,13 +15,14 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01tag"
 leaf meta 10 "\x01form"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Construct a data representation of a tagged literal from a\x0a  tag symbol and a form."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.7"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Construct a data representation of a tagged literal from a\x0a  tag symbol and a form."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.7"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "tagged-literal"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

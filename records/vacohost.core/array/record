@@ -2,7 +2,7 @@ vs-record 1
 name vacohost.core/array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:1873a027f8a6d85cfa5752fe6d7d9d6b120f14fde1132f6d5ac6d62dfd525617 107
-module meta meta.wasm sha256:05a5d13b2143948fcb46fcf4bec45e7f46979e7c50dd5e092980a595a4b085f6 734 kind=0
+module meta meta.wasm sha256:b8076c88693fb1552fc608423f98b4e5741942fa719685fa185106fdd5fcde4f 756 kind=0
 leaf meta 0 "cohost.core/array"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,9 +15,10 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "\x02:arglists"
 leaf meta 10 "\x01&"
 leaf meta 11 "\x01items"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline cohost.core/into-array
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

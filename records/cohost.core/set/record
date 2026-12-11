@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0a19de99663b4f7583f4cfdc549ae60b5ce127d4afe89680534279d8e6b30cdc 330
-module meta meta.wasm sha256:ac2be34cb1f104279be57c8c966feb822aff9572254006f26bcf10fed581de2d 819 kind=0
-module fn fn.wasm sha256:fa7cfbaee2837158323dd8b4e3525ed7b0404323641716ef64af8b1a539c10c3 4335 kind=1 arity=65
+module meta meta.wasm sha256:e608c91515d0bc75d228e16394c545fb9dfb7127ce78c145bec6ff5bb4226eb0 843 kind=0
+module fn fn.wasm sha256:97304c9a86943a1bfa0f5923817826681aad314c3ad7cd5a25ce59718b502ab6 1186 kind=1 arity=65
 leaf meta 0 "cohost.core/set"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,14 +14,15 @@ leaf meta 6 "\x01set"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns a set of the distinct elements of coll."
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.0"
-leaf meta 15 "\x02:static"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a set of the distinct elements of coll."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IPersistentSet"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/dot$withMeta"
@@ -34,41 +35,12 @@ leaf fn 8 "vs.core/rt-setof-own"
 leaf fn 9 "cohost.core/dot$asTransient"
 leaf fn 10 "cohost.core/dot$persistent"
 leaf fn 11 "\x01clojure.lang.ITransientCollection"
-leaf fn 12 "\x01java.lang.ClassCastException"
-leaf fn 13 "class "
-leaf fn 14 "cohost.shim/class-of"
-leaf fn 15 " cannot be cast to class "
-leaf fn 16 "symbol?"
-leaf fn 17 "cohost.shim/canon-cache"
-leaf fn 18 "deref"
-leaf fn 19 "cohost.shim/absent"
-leaf fn 20 "get"
-leaf fn 21 "identical?"
-leaf fn 22 "cohost.shim/short-name"
-leaf fn 23 "contains?"
-leaf fn 24 "cohost.shim/short-name-extra"
-leaf fn 25 "name"
-leaf fn 26 "vs.core/char-count"
-leaf fn 27 "vs.core/rt-lng-bits"
-leaf fn 28 "vs.core/num-dec"
-leaf fn 29 "."
-leaf fn 30 "nth"
-leaf fn 31 "str"
-leaf fn 32 "vs.core/num-equals"
-leaf fn 33 "java.lang."
-leaf fn 34 "symbol"
-leaf fn 35 "vs.core/rt-win-open"
-leaf fn 36 "vs.core/rt-win-q1"
-leaf fn 37 "vs.core/rt-win-q2"
-leaf fn 38 "assoc"
-leaf fn 39 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 40 "cohost.adapter/ex*"
-leaf fn 41 "throw-error"
-leaf fn 42 "cohost.core/reduce1"
+leaf fn 12 "cohost.shim/check-cast"
+leaf fn 13 "cohost.core/reduce1"
 inline cohost.core/is$clojure_lang_IReduceInit
 inline cohost.core/persistent!
 inline cohost.core/set?
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

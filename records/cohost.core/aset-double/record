@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/aset-double
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9c2190007f6190b626773f17fb9c5507c2fe7f43dd0e0f8e669896687f407ed7 647
-module meta meta.wasm sha256:e12ae0343b682846df0d0e2e2233b309fe7fd104984ee117041769301a64abdb 907 kind=0
-module fn fn.wasm sha256:c0738e1a2fa4192be86eeb12b322af518129e9d594036d3d110ee4d185d5a11c 591 kind=1 arity=67
+module meta meta.wasm sha256:661926c6cce2e78aac2097d72f8430a5953fd573e90e80bb03e5079fd7b1690f 919 kind=0
+module fn fn.wasm sha256:4ed82ef0ff869e69e81a914e4d11e881fee0e61ec4e5193eed054c2d0a9b006b 541 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-double"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,15 +20,15 @@ leaf meta 12 "\x02:arglists"
 leaf meta 13 "\x01array"
 leaf meta 14 "\x01idx"
 leaf meta 15 "\x01val"
-leaf meta 16 "\x01idx2"
-leaf meta 17 "\x01&"
-leaf meta 18 "\x01idxv"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Array-setDouble"
-leaf fn 1 "lookup-value"
-leaf fn 2 "double"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x01idx2"
+leaf meta 18 "\x01&"
+leaf meta 19 "\x01idxv"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "double"
+leaf fn 1 "cohost.shim/Array-setDouble"
 inline cohost.core/double
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/realized?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c67f1ac7298892602973035dfdcf596035c5365d8d07505e919c8665744a1d8e 169
-module meta meta.wasm sha256:cc77c85ac4450b44d6bc8890dc8fed711fcc83bde3cda64b9c611d19f9738d41 796 kind=0
-module fn fn.wasm sha256:15c3788553784e6cb2385aec5bd15764909d91ea48c25b4eab1e140a1f761d68 502 kind=1 arity=65
+module meta meta.wasm sha256:a98d7e69ffb30215f0e5355e43cec237585bb7bc9ee534e60c2f4728dcb4639d 820 kind=0
+module fn fn.wasm sha256:0746a5f234b2b6d7f38ddfced779e79c169cabb879e390cfe04ba98dd6bf6d3d 452 kind=1 arity=65
 leaf meta 0 "cohost.core/realized?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,14 +14,14 @@ leaf meta 6 "\x01realized?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Tests if a delay, future, or promise has been realized"
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.4"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Tests if a delay, future, or promise has been realized"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.4"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/-isRealized"
-leaf fn 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

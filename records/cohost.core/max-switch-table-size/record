@@ -2,14 +2,13 @@ vs-record 1
 name cohost.core/max-switch-table-size
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3289b247846687f37e8e82f0c246555fa71678d80f6b9dbc87ecd42815ad5fc0 77
-module value value.wasm sha256:cb6f7dfe7b1dc73175166ee283dcd403919b35a3d2ffdcb1543773b1fc762850 800 kind=2
+module value value.wasm sha256:cfafec4f5f4243cdb624b1ff5f1ff43c0e001217f6c936c835694bade8128951 571 kind=2
 module meta meta.wasm sha256:289f9ddbf90386378972f25a43301e9072e46f9e810536dcac099bfd0c40ea36 714 kind=0
 leaf value 0 "cohost.core/max-switch-table-size"
 leaf value 1 "cohost.core/max-mask-bits"
 leaf value 2 "lookup-value"
-leaf value 3 "vs.core/num-bnot"
-leaf value 4 "vs.core/rt-lng-bits"
-leaf value 5 "vs.core/rt-def-set!"
+leaf value 3 "cohost.shim/Numbers-shiftLeft"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/max-switch-table-size"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,4 +23,4 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline cohost.core/bit-shift-left
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/tree-seq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c0e54de4efe08bd918919ee1173eccb5d6ee6eda2a45ae3d74c251661af87def 663
-module meta meta.wasm sha256:d669290dd1424b6851e03dc7dbf044560e5e679387a72cf1ee6233ff203fd83c 1181 kind=0
-module fn fn.wasm sha256:65b929579538d11cd5212d015a3fb616ea5266eeaaf52e7ae1fb2712ea295c95 624 kind=1 arity=67
+module meta meta.wasm sha256:9ab1b62944ec9b565de04ce1513dc4fb184d2f9608b1d185ec955d7f9d4b1e02 1201 kind=0
+module fn fn.wasm sha256:7d0cebdb61b510565048741671296f47d38717903ed70707c10f712e2f6b2ff4 624 kind=1 arity=67
 leaf meta 0 "cohost.core/tree-seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -16,14 +16,15 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01branch?"
 leaf meta 10 "\x01children"
 leaf meta 11 "\x01root"
-leaf meta 12 "list"
-leaf meta 13 "\x02:doc"
-leaf meta 14 "Returns a lazy sequence of the nodes in a tree, via a depth-first walk.\x0a   branch? must be a fn of one arg that returns true if passed a node\x0a   that can have children (but may not).  children must be a fn of one\x0a   arg that returns a sequence of the children. Will only be called on\x0a   nodes for which branch? returns true. Root is the root node of the\x0a  tree."
-leaf meta 15 "\x02:added"
-leaf meta 16 "1.0"
-leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-1e2c6ba5deb2f148"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a lazy sequence of the nodes in a tree, via a depth-first walk.\x0a   branch? must be a fn of one arg that returns true if passed a node\x0a   that can have children (but may not).  children must be a fn of one\x0a   arg that returns a sequence of the children. Will only be called on\x0a   nodes for which branch? returns true. Root is the root node of the\x0a  tree."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-27a2f133b2fb1d85"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

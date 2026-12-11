@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/test
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:22319dfe879d56573101ac768cd2a8bd5c3b0a07920dc3b724c0f9d3bc125b7c 240
-module meta meta.wasm sha256:216254308af7ef0c02448a7af2bdf2a948d3b248e928b547776e93065b648d4a 833 kind=0
-module fn fn.wasm sha256:56859d22bff57b1535eace1f71788d23d6d6ebd22265d2d37dd55fe85d649414 821 kind=1 arity=65
+module meta meta.wasm sha256:4804402f8bf1a31ab85d089d396dc24d8ba80385e9d0bb31373444c618122dcc 857 kind=0
+module fn fn.wasm sha256:2f2130d0292620272a5425d709d979f3055f6273dbedeff13465c5fe0f801a73 892 kind=1 arity=65
 leaf meta 0 "cohost.core/test"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,21 +14,23 @@ leaf meta 6 "\x01test"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01v"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "test [v] finds fn at key :test in var metadata and calls it,\x0a  presuming failure will throw exception"
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.0"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "test [v] finds fn at key :test in var metadata and calls it,\x0a  presuming failure will throw exception"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IMeta"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/dot$meta"
 leaf fn 3 "lookup-value"
 leaf fn 4 "\x02:test"
-leaf fn 5 "get"
-leaf fn 6 "\x02:ok"
-leaf fn 7 "\x02:no-test"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "\x02:ok"
+leaf fn 8 "\x02:no-test"
 inline cohost.core/meta
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

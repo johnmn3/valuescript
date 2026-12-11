@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/nthrest
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:747b3d40b8a3d18f6a9efc7a34ef099e07b59bac207aaa063bb014a923acdf77 589
-module meta meta.wasm sha256:29f29164fcc5e6eb5b97d2e63b6c8a0e34844d1bc1042f772676fe8e78c7fc77 839 kind=0
-module fn fn.wasm sha256:978d3fd3c7e41b17e32b270f7fbbdd8f651cfb34dd5a83e7d914c28460e66647 1871 kind=1 arity=66
+module meta meta.wasm sha256:24715076789927968f96d751ffce0a95719d027229f5a049538c8b60c073996a 861 kind=0
+module fn fn.wasm sha256:3a75cfddc487c9c93eac273f633a812c6887fbcb6acadbc82016c54ed5580d99 1863 kind=1 arity=66
 leaf meta 0 "cohost.core/nthrest"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,14 +15,15 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01coll"
 leaf meta 10 "\x01n"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Returns the nth rest of coll, coll when n is 0."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.3"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns the nth rest of coll, coll when n is 0."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.3"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/pos?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01clojure.lang.IDrop"
@@ -42,4 +43,4 @@ inline cohost.core/dec
 inline cohost.core/int?
 inline cohost.core/is$clojure_lang_IDrop
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

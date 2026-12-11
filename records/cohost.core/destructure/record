@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/destructure
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
-module meta meta.wasm sha256:c71c85725b1dbf994a9a0573f517c2a31080ba8265fc79b88b872116a50500cc 698 kind=0
-module fn fn.wasm sha256:ecfd37f7fb8841a18ecec164378cebd91668e0b094d88ee5a3199ea1779d8d0d 944 kind=1 arity=65
+module meta meta.wasm sha256:695887eea9e5adb85b241b1e09e493c3dcec73e5dd731eb50eb2ddeb47dba915 722 kind=0
+module fn fn.wasm sha256:1faa48f01f4638688b3ccc1cfe2fb39ddc05eaba74847cd104c98d7fe3afb235 944 kind=1 arity=65
 leaf meta 0 "cohost.core/destructure"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,11 +14,12 @@ leaf meta 6 "\x01destructure"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01bindings"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/partition"
-leaf fn 1 "clo-2bd5727d549cd760"
+leaf fn 1 "clo-d2ab21dcb2a870a8"
 leaf fn 2 "identity"
 leaf fn 3 "clo-9fee1efd40673c18"
 leaf fn 4 "cohost.core/symbol?"
@@ -29,4 +30,4 @@ leaf fn 8 "cohost.core/first"
 leaf fn 9 "cohost.core/every?"
 leaf fn 10 "cohost.core/reduce1"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

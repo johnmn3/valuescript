@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/replicate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:13bc760f2b6a5bf45ff731cc0ed3814b8e24023c8b4bcbf75884894b0230a48d 194
-module meta meta.wasm sha256:f6dacac47ebf01d73e196cf12753480ff38e6596ee0509d0caae15901fb0bef1 854 kind=0
-module fn fn.wasm sha256:e3a69907478948bc07a3c4e7988d0c74d24addf30325d369e2fc54508df0d8b5 569 kind=1 arity=66
+module meta meta.wasm sha256:c7c764a5ba59a1791586b5a651ef5d8c56d58fffe4cc2efa19323fe08de48185 876 kind=0
+module fn fn.wasm sha256:72b1f4b8c545c7872f696b9a3697d5582082e18f3fdd152263adc32d61c47c9c 565 kind=1 arity=66
 leaf meta 0 "cohost.core/replicate"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,18 +15,19 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01n"
 leaf meta 10 "\x01x"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "DEPRECATED: Use 'repeat' instead.\x0a   Returns a lazy seq of n xs."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.0"
-leaf meta 16 "\x02:deprecated"
-leaf meta 17 "1.3"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "DEPRECATED: Use 'repeat' instead.\x0a   Returns a lazy seq of n xs."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:deprecated"
+leaf meta 18 "1.3"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/take"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/Repeat-create"
 inline cohost.core/repeat
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

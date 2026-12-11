@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/hash
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dc96ac1f2f898228ec573c90e4e522375b7f1117bc95886cf839907fab98bb24 300
-module meta meta.wasm sha256:944e8265891c4bf2c12bcd32e1733bb423693400ba3ea73bb47e133cd8124d35 947 kind=0
-module fn fn.wasm sha256:2895876635f0c5e4e87b393cb247c6d0acc2f25748edd50a65cb92a85392bf5f 1095 kind=1 arity=65
+module meta meta.wasm sha256:447f03e0e9ddb0c1d867640d656dc5b8ecec052b0ad4adfd17d12efb5caccd1d 971 kind=0
+module fn fn.wasm sha256:58d73cc11b2c655fb78e691c28a200e04d4de8a0caad322f1ecfd100b863fe6e 452 kind=1 arity=65
 leaf meta 0 "cohost.core/hash"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,26 +14,15 @@ leaf meta 6 "\x01hash"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns the hash code of its argument. Note this is the hash code\x0a  consistent with =, and thus is different than .hashCode for Integer,\x0a  Short, Byte and Clojure collections."
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.0"
-leaf meta 15 "\x02:static"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.memory/root"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "get"
-leaf fn 4 "identical?"
-leaf fn 5 "cohost.memory/hosting"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "\x02:value?"
-leaf fn 9 "boolean"
-leaf fn 10 "cohost.memory/canonical-form-of"
-leaf fn 11 "hash"
-inline cohost.shim/Util-hasheq
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the hash code of its argument. Note this is the hash code\x0a  consistent with =, and thus is different than .hashCode for Integer,\x0a  Short, Byte and Clojure collections."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Util-hasheq"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

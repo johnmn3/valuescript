@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-negate
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6643859817edbbd25409cb70a3e3867c467ee8cfc25fa4ff6da6592d26b9e474 364
-module meta meta.wasm sha256:abc7e427baa50bd57f1bdfe7710443368a84772fedcbee98a5c5d2c461c76c3f 959 kind=0
-module fn fn.wasm sha256:abbe69fc70830850c00ffacb45d275cc5cb43e337d0b2749c9633b441392a4ba 514 kind=1 arity=65
+module meta meta.wasm sha256:607d503c32c1825b3e1b01e3d6381a4283765e27a30fcb22289cf35ecc67c0b4 983 kind=0
+module fn fn.wasm sha256:2fa1240875162fa88b492af45d50833ba8b56f1ec9926d169b735e827da354e6 464 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-negate"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,16 +14,16 @@ leaf meta 6 "\x01unchecked-negate"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns the negation of x, a long.\x0a  Note - uses a primitive operator subject to overflow."
-leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-d92380b1bd649b0a"
-leaf meta 15 "\x02:added"
-leaf meta 16 "1.0"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the negation of x, a long.\x0a  Note - uses a primitive operator subject to overflow."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-d6e3cd24463d4681"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_minus"
-leaf fn 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

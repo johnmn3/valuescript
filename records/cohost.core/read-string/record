@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/read-string
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:06ee45c7c9538130bc4b6b31bd0ef57064cec86dcbac273508bc53266e740319 472
-module meta meta.wasm sha256:f3688031f8e6fdb5080a0b0b01c82e489fc99181f687a9650c89c5d2649b2f1e 1086 kind=0
-module fn fn.wasm sha256:ccd82e6daf9a516ff0774673d891e48e1024b6d0debd75ba3880175242a7c39a 504 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:08890753c8c526bdbaf7deb20517206519c5ecc1e99dcbeb8c27ccae5d2baafc 533 kind=1 arity=66
+module meta meta.wasm sha256:7458ac5082b02db3592147f88a7ae01819e56245969b4d45c00c902ee3c65ffc 1108 kind=0
+module fn fn.wasm sha256:81c2a9fc168abcfe800a4beaacb8071d905cc0f63b2e658df0410e87969434bf 454 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fa59b91018a1cdef20508e7e20b8b56794bd2ace695e10d06efddb28b59c3249 483 kind=1 arity=66
 leaf meta 0 "cohost.core/read-string"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -15,18 +15,17 @@ leaf meta 6 "\x01read-string"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01s"
-leaf meta 10 "\x01opts"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Reads one object from the string s. Optionally include reader\x0a  options, as specified in read.\x0a\x0a  Note that read-string can execute code (controlled by *read-eval*),\x0a  and as such should be used only with trusted sources.\x0a\x0a  For data structure interop use clojure.edn/read-string"
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.0"
-leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Reads one object from the string s. Optionally include reader\x0a  options, as specified in read.\x0a\x0a  Note that read-string can execute code (controlled by *read-eval*),\x0a  and as such should be used only with trusted sources.\x0a\x0a  For data structure interop use clojure.edn/read-string"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-readString"
-leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/RT-readString"
-leaf fn.1 1 "lookup-value"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/qualified-ident?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c25d35253c1f5cd7e7fd3d78fe58db5e4f065614bb7f1677bdb892fbc6a9f0be 338
-module meta meta.wasm sha256:5a854bd6f2047ccd5248278e1c13710f08eb3f80cd7f3c809fb152b722424a59 812 kind=0
-module fn fn.wasm sha256:e2ac8f370c5c684296abd8e6f1ff9af337f636b34674d807d3b39ca3ced2367c 946 kind=1 arity=65
+module meta meta.wasm sha256:6c0207aaffb2ffc96c196f6f4cd27cf38a30e4daf00b2616f99fa9b5d7a1dc72 836 kind=0
+module fn fn.wasm sha256:bcbdc78f4f36e7c5fe2f135760463320a75a1c82f00505c5ef347cfc8ce37817 942 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-ident?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,13 +14,14 @@ leaf meta 6 "\x01qualified-ident?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01x"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Return true if x is a symbol or keyword with a namespace"
-leaf meta 13 "\x02:added"
-leaf meta 14 "1.9"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a symbol or keyword with a namespace"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Keyword"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "\x01clojure.lang.Symbol"
@@ -31,4 +32,4 @@ inline cohost.core/boolean
 inline cohost.core/ident?
 inline cohost.core/namespace
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

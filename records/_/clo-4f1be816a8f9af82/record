@@ -2,7 +2,7 @@ vs-record 1
 name clo-4f1be816a8f9af82
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:76c1d348e7caea787e974515f5e4ce1384be91e37c9a8a94cba19f3f02191159 1121
-module clo-4f1be816a8f9af82 clo-4f1be816a8f9af82.wasm sha256:faa942a3aa4f7565996992717d2b93871f2b8e2e1e027b0e2921c654abfb13f7 2327 kind=1 cid=clo-4f1be816a8f9af82 capc=3 argc=0 arity=67
+module clo-4f1be816a8f9af82 clo-4f1be816a8f9af82.wasm sha256:703a35013523d37a1a1e3cd2afd0c907eff83861b18fa129ccadd1499224ac8e 2319 kind=1 cid=clo-4f1be816a8f9af82 capc=3 argc=0 arity=67
 leaf clo-4f1be816a8f9af82 0 "cohost.core/seq"
 leaf clo-4f1be816a8f9af82 1 "lookup-value"
 leaf clo-4f1be816a8f9af82 2 "cohost.core/into"
@@ -25,4 +25,4 @@ leaf clo-4f1be816a8f9af82 18 "identity"
 leaf clo-4f1be816a8f9af82 19 "list"
 leaf clo-4f1be816a8f9af82 20 "cohost.core/partitionv"
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

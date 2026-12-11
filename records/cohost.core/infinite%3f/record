@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/infinite?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
-module meta meta.wasm sha256:6c4d193d9ea9a39ac322d59ed0701c7494aca05eaaa089ff03b40753b5e1f997 919 kind=0
-module fn fn.wasm sha256:384b0eb5ad1637adec2c7db57307c79ba50648e341b01259eb3153bea8739ba7 532 kind=1 arity=65
+module meta meta.wasm sha256:748fdf08b5f42dcbb2f26f352e2a138fc786a935f617a4479a6672c454754550 943 kind=0
+module fn fn.wasm sha256:f7ff26228ff484fc5581a88dc0e33271461a2cdd48a2b912d79b4cc848693751 458 kind=1 arity=65
 leaf meta 0 "cohost.core/infinite?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,18 +14,16 @@ leaf meta 6 "\x01infinite?"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01num"
-leaf meta 10 "list"
-leaf meta 11 "\x02:doc"
-leaf meta 12 "Returns true if num is negative or positive infinity, else false"
-leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-c1936c698ea64d11"
-leaf meta 15 "\x02:added"
-leaf meta 16 "1.11"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/h-infinite?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.shim/nn"
-inline cohost.shim/Double-isInfinite
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns true if num is negative or positive infinity, else false"
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-2e82a15b966f0298"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.11"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Double-isInfinite"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

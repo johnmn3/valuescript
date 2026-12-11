@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/aset-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9022056f3c678ca1bf81160ca8db20fade7291563fbbe6c7ae59a0732c5a6c53 641
-module meta meta.wasm sha256:62fc52b1b8438d8369dd9c14fa981936635036b0329eedc2dc7c4e87174266d6 904 kind=0
-module fn fn.wasm sha256:f13a374168dd500a0720804172f311b46d272c6f71a8c2b18fa8a4f68ef9ae47 601 kind=1 arity=67
+module meta meta.wasm sha256:be0a5bf0dc3518092ebde8911e7a5a4704710ccf5478c942ab916db6e506d26b 916 kind=0
+module fn fn.wasm sha256:8c3e219e6c174cfaa023557349a6ba415e4e8bb1beac4f592481ab6534ba648a 551 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-short"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,15 +20,15 @@ leaf meta 12 "\x02:arglists"
 leaf meta 13 "\x01array"
 leaf meta 14 "\x01idx"
 leaf meta 15 "\x01val"
-leaf meta 16 "\x01idx2"
-leaf meta 17 "\x01&"
-leaf meta 18 "\x01idxv"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.shim/Array-setShort"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-short"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x01idx2"
+leaf meta 18 "\x01&"
+leaf meta 19 "\x01idxv"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-short"
+leaf fn 1 "cohost.shim/Array-setShort"
 inline cohost.core/short
 layout value collection
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

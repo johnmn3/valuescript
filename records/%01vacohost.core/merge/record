@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/merge
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:fc441bb514a776842588a7502ad7b39479f2af70a2bba7982c36b475af950b96 221
+span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
 order 1000000
 module fn fn.wasm sha256:c0837ace5d098010d7988c1fe644a28357afb92ef69c3c4b49d4ad35f87fcd6c 748 kind=1 arity=65
 leaf fn 0 "cohost.core/identity"
@@ -10,4 +10,4 @@ leaf fn 2 "cohost.core/some"
 leaf fn 3 "clo-fbf601de2d6229dd"
 leaf fn 4 "cohost.core/reduce1"
 layout value
-minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

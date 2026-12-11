@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/reader-conditional
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:60083dc0151cda32ad9bb8b4095da51508b178fbea20f7daf29d516697424829 300
-module meta meta.wasm sha256:3a95711a2cf315e17da3c58638e72c4b005fa80d1a4997ba051e9e5c418c8526 890 kind=0
+module meta meta.wasm sha256:5f66ec9278e4112d3167c0a901828f17ae4baa4ad52bf8c0c109c7ec4453667c 912 kind=0
 module fn fn.wasm sha256:4632ff423d0fe8112377b67000c1d2449b2c458654f3d25c0a8aec976e7d8afc 476 kind=1 arity=66
 leaf meta 0 "cohost.core/reader-conditional"
 leaf meta 1 "vs.core/rt-var-of"
@@ -15,13 +15,14 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
 leaf meta 9 "\x01form"
 leaf meta 10 "\x01splicing?"
-leaf meta 11 "list"
-leaf meta 12 "\x02:doc"
-leaf meta 13 "Construct a data representation of a reader conditional.\x0a  If true, splicing? indicates read-cond-splicing."
-leaf meta 14 "\x02:added"
-leaf meta 15 "1.7"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Construct a data representation of a reader conditional.\x0a  If true, splicing? indicates read-cond-splicing."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.7"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "reader-conditional"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

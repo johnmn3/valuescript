@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/normalize-slurp-opts
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fde21836a0eedc547f533145c85abd4d9f427eb70a50cac4bc49f0fd7b0c803e 239
-module meta meta.wasm sha256:337e91ef47ff9e1477c2c9717e46240a74d08f52ad596230f9b8dce9b4408d3c 754 kind=0
-module fn fn.wasm sha256:b20e942773fbe61f1e47ff72c43267d5c3d19408dd4502e539f4f36e287a2b74 805 kind=1 arity=65
+module meta meta.wasm sha256:585547314bf6046d2d8ba2dc20ff3a27d9929e89b592938d61bcbd0bd6e9093f 778 kind=0
+module fn fn.wasm sha256:06957fe7448a3652736e24734e5047c617b2ab5431b3ab177354780d8f7cb7d0 827 kind=1 arity=65
 leaf meta 0 "cohost.core/normalize-slurp-opts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -15,9 +15,10 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:private"
 leaf meta 9 "\x02:arglists"
 leaf meta 10 "\x01opts"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01java.lang.String"
@@ -26,6 +27,7 @@ leaf fn 4 "WARNING: (slurp f enc) is deprecated, use (slurp f :encoding enc)."
 leaf fn 5 "println"
 leaf fn 6 "identity"
 leaf fn 7 "\x02:encoding"
+leaf fn 8 "vs.core/rt-vec-lit"
 inline cohost.core/string?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626
