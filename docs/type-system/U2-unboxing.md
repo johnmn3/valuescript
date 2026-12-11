@@ -396,6 +396,28 @@ pair built with it. It is in the change list, not staged.
 7. **(step 6)** `^:unboxed`, the emitter's half.
 8. **(step 7)** answers: `u2_answers_test.vs` and `test/vs/` on the probe pair.
 
+**Status of the change list (2026-12-11, 7:05 PM ET, branch `ts/unit-2`):**
+
+- item 1 written (`816e7ec169`): `w5-rung-mt-static` gone; THE STATIC MARK (`w5-static-key` -7050, `w5-static-env`,
+  `w5-static?`) in `w5-rung-mt`, `w5-rung-call-mt`, `w5-rung-bit-mt`; `w5-rung-test-shape?` reads `(w5-rung-mt x se)`.
+  Forms edited: `w5-static-key`, `w5-static-env`, `w5-static?` (new), `w5-rung-bit-mt`, `w5-rung-call-mt`, `w5-rung-mt`,
+  `w5-rung-test-shape?`, `w5-rung-mt-static` (removed). Its proof is the pair's harvest: no other record changes.
+- item 4, first part written (`4b8e855c5e`): THE LONG ARM of T1's door (`w5-emit-long-test`, `w5-emit-f64-at16` new,
+  `w5-emit-t1-door` edited; twins `d-long-test` new, `d-t1-door` edited). Not written: the k-carry plan, the Double door
+  and feeds other than `+` / `-`. They change the frame's T1 locals (one i64 carry and one i32 bail a frame today, key
+  -7048, declared by both framers through `wuni-local-bytes`) and need the next pair.
+- the loop-bound edge (§5.1): producer named, red test added; the fix is not written (it touches the rung's scope
+  decision as well as its typing: the same next pair).
+- items 2, 3, 5–8 not written. U1 §6 is ambiguous for the two names step 2 and step 5 need:
+  - `ty-slot-types name arity` (U1 line 268, §6 line 678): "one text per slot of that arity's frame", of "the last root
+    inferred". It does not say whether its slot index is the analyzer's or the emitted IRFn's after stage 4's link
+    posture (an arity split, a hoisted letfn, boxed captures), nor how an IRFn names its definition. Step 2's IRLocal
+    arm reads `ir-local-slot`.
+  - `tt/struct-impl` (§6 line 680, "Unit 2 adds it over unit 1's struct row"): the struct row (§2.2, id 0x108) lists the
+    fields' in-flight types; no field of `ty-entry-get` ("id" … "eq") holds a type's inline impls.
+  Steps 4–7 also need `ty-summary`'s text grammar (`ty-read`), which §2.1 gives; they wait for step 2's slot answer
+  because a typed entry's params are its frame's slots.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |
