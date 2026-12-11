@@ -31,7 +31,11 @@
    (vs.toolchain.records) — pmint2.py's / pmint.py's argv, cwd, stdin and outputs; `mint --partition` runs plan2's
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
-   Solution code (rule 16): every computation here is the language's own."
+   Solution code (rule 16): every computation here is the language's own.
+   THE MARKER STAYS (K6, 2026-12-11): this body is byte-oriented (mp/index-of offsets into subs, count of byte strings),
+   as main wrote it; unmarked, count and subs are characters. MEASURED before: the kernel census cut vars.vs's defn
+   spans with subs and refused \"begin 69381, end 71431, length 70958\"."
+  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
