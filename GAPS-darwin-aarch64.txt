@@ -1,2 +1,3 @@
-GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
-GAP: cross-built on Linux (clang.wasm AArch64, ld64.lld, the zig-derived macOS sysroot John approved 2026-12-08); not yet run on a Mac
+darwin-aarch64 GAPS (pack of 01c11e11b7b, key 6148a451a5376ef7):
+- cross-built on Linux; not yet run on a Mac (no fresh-clone gate on this host).
+- inspect not packed (as linux-x86_64).
