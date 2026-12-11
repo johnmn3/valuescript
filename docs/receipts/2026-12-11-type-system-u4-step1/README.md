@@ -104,8 +104,10 @@ Exits 0, 0, 1. Wall 2m40s (with the tool's compile), 24 s, 24 s. After the refus
 96 caps files differing from the tree's, 96 rows in `:cap-changes`.
 
 That run's writer left each rewritten file one blank line shorter than `bootstrap-caps` writes it. The writer now ends
-a file as the bootstrap does, so an edit's diff is its map line. The re-run with that one-line change is NOT yet
-measured at this commit; it is this receipt's next entry.
+a file as the bootstrap does (`9c8e2c1ce`). The same edit and check re-run with it, 6:50–6:51 PM ET, on a fresh copy:
+the same two lines, the same bundle sha `81016beb23abe14b` (the sha is of the maps, not the files' bytes), exits 0 and
+0, wall 37 s and 24 s. Against the tree's `release/caps`: 96 files differ, each by its map line alone (one line out,
+one line in); 79 files do not differ.
 
 Two costs the coordinator should weigh before choosing when to run it:
 
