@@ -1,0 +1,53 @@
+# The three u3 test files' step 2/3/5 deftests, run in a fresh dev-image session. 2026-12-11, 4:31-4:34 PM ET: rc=0 wall=185s.
+# Tree: ts/unit-3 at 33b8180c6 plus the working changes this commit carries. Image: src/vs/kernel/wasm/valuescript-dev.wasm.
+# Command (301 framed `eval` requests on stdin, one per top-level form):
+#   src/engine/aot/out/vs-embed-native --exec-load abi --dir <empty dir>::/ src/vs/kernel/wasm/valuescript-dev.wasm session exec lazy session.vs
+# No E row, no X row, no trapped part in the run's output.
+
+## 1. setup requests (each line one eval; `ns X` is (in-ns 'X))
+ns vs.core
+raw (declare task-now)
+ns vs.reader
+raw (declare read-string read-string-all make-reader cursor-peek-byte)
+ns vs.analyzer-scope
+raw (declare nsc-new sc-new nsc-name nsc-defs-has? nsc-add-def!)
+ns vs.macros
+raw (declare add-binding-locals builtin-macro-form? inferPurity -sym -make-list)
+ns vs.reader-host
+raw (defn sym [n ns] (vs.macros/-sym n))
+raw (ns vs.analyzer {:vs/lang true})
+raw (declare f1-purity f1-arg-purity reader-accum-new reader-accum-push rt-slurp reader-symbol-meta-form reader-form-meta-form accumulator-1 accumulator-2 f1-core-head? f1-qname f1-core-verdict f1-qverdict f1-meta-rebind? f1-locals0 f1-acc-from lu-mentions? mx-macro-for-head lookup-macro fn-form? vs-analyze)
+raw (defn make-list [acc] (vs.macros/-make-list acc))
+
+## 2. the section: src/vs/analyzer.vs lines 7550-9504 as committed, one eval per top-level form (212 forms)
+
+## 3. session shims, sent after the section (they replace two of its definitions for this run only):
+#    vs.reader/make-reader and cursor-peek-byte are ground-served, and a session-compiled fn cannot call them
+#    (their rows are trip stubs), so the byte compare reads an ASCII table here.
+(def eo-shim-ascii " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~")
+(defn eo-bytes [s] s)
+(defn eo-byte [rd i] (if (< i (string-length rd)) (let [c (subs rd i (+ i 1))] (loop [k 0] (if (< k 95) (if (= (subs eo-shim-ascii k (+ k 1)) c) (+ k 32) (recur (+ k 1))) 127))) -1))
+
+## 4. the tests: each file with clojure.test's deftest / is / testing rewritten to plain defns that count
+#    (deftest -> defn, (is (= a b)) -> a counted equality, testing -> do), then one eval per deftest:
+#    (do (<deftest>) (tsh-report "<deftest>")). The assertions are the files' own, unchanged.
+
+representative-rows: 14 passed, 0 failed []
+cells-through-params-and-vars: 5 passed, 0 failed []
+latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+unknown-callees-are-any: 8 passed, 0 failed []
+a-frame-local-cell-is-masked: 6 passed, 0 failed []
+multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+the-gates-answers-are-reproduced: 38 passed, 0 failed []
+the-deliberate-differences: 4 passed, 0 failed []
+summary-lines-round-trip: 36 passed, 0 failed []
+the-line-text-is-fixed: 4 passed, 0 failed []
+the-intrinsic-roster: 5 passed, 0 failed []
+param-modes-and-results: 8 passed, 0 failed []
+a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+binding-classes: 9 passed, 0 failed []
+a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+own-of-and-param-use: 5 passed, 0 failed []
+every-fn-answers-clojures: 6 passed, 0 failed []
+the-modi-state-is-local: 9 passed, 0 failed []
+["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]

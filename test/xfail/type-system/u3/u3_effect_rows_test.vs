@@ -3,11 +3,15 @@
 (ns ts-u3-effect-rows-test
   "Unit 3 (docs/type-system/U3-effects-ownership.md §2.1, §2.5): every definition's effect row — its labels over
    alloc / read-cell / write-cell / throw / io / spawn / any, the cells it reaches through a parameter or a var, the
-   parameters it calls — inferred from the source, masked for a cell its own frame owns, projected onto purity-infer's
-   three answers, and written as two record lines that read back to the same summary. Red today: the U3 section of
-   analyzer.vs (eo-infer-source, eo-summary, eo-purity, eo-purity-of-form, eo-lines, eo-parse-lines) does not exist;
-   the only purity facts are vs.macros/purity-infer's head names and F1's per-compile verdicts."
+   parameters it calls — inferred from the source, masked for a cell its own frame owns, projected onto the purity
+   gate's three answers (F1's f1-purity), and written as two record lines that read back to the same summary. Red
+   today: the shipped pair was linked before the U3 section of analyzer.vs existed (eo-infer-source, eo-summary,
+   eo-purity, eo-purity-of-form, eo-lines, eo-parse-lines), so `vs test` resolves none of them; every deftest here
+   passes with the section loaded into the dev-image session (docs/receipts/2026-12-11-type-system-u3 §10) and the
+   file goes green on the first pair linked from records that carry the section. The purity gate still reads F1's
+   roster and per-compile verdicts (vs.macros/purity-infer has no caller); F1 reading the projection is step 4."
   (:require [vs.analyzer :as an]
+            [vs.analyzer-scope :as sc]
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]))
 
@@ -96,16 +100,23 @@
   (is (= "pure" (an/eo-purity (:effect (an/eo-summary-arity sums "u3.eff/ma" 1)))))
   (is (= "impure" (an/eo-purity (:effect (an/eo-summary-arity sums "u3.eff/ma" 2))))))
 
-;; ── purity-infer's answers (vs.macros/inferPurity, macros.vs:8849): each row is first checked against inferPurity
-;; itself, so a table row that stops being purity-infer's answer fails here, not silently
+;; ── the purity gate's answers. REWRITTEN 2026-12-11 (unit 3, step 2). The skeleton checked each row against
+;; vs.macros/inferPurity first. That fn has no caller in src/ and does not run on wasm: a user program that calls it
+;; traps on the shipped pair 53e611a8919c290b (`unreachable`; frames program/flen, leg:host.property-get,
+;; vs.macros/-obj, readFusionFlags, purity-infer, inferPurity — docs/receipts/2026-12-11-type-system-u3 §9), so the
+;; skeleton could not go green on any pair. The purity facts this tree runs on are F1's gate (analyzer.vs f1-purity:
+;; a form in value position), and the effect rows replace that gate. So each row is first checked against f1-purity
+;; itself: a row that stops being the gate's answer fails here, not silently. The rows are the skeleton's, less the
+;; reduce row (the gate's answer for it is "unknown": it is a deliberate difference, below) and with a mapv row.
 (defn- rd-form [s] (vs.reader/read-string s nil))
+(defn- gate [f] (an/f1-purity f (an/f1-locals0) (sc/nsc-new nil)))
 
 (def purity-table
   [["(+ 1 2)" "pure"]
    ["(conj [] 1)" "pure"]
    ["(str \"a\" 1)" "pure"]
    ["(let [x 1] (* x x))" "pure"]
-   ["(reduce + 0 (range 10))" "pure"]
+   ["(mapv inc [1 2])" "pure"]
    ["(map inc [1 2])" "pure"]
    ["(fn [x] (inc x))" "pure"]
    ["(quote (println 1))" "pure"]
@@ -118,23 +129,25 @@
    ["(fn [x] (println x))" "impure"]
    ["(if (pos? 1) :a (vswap! v inc))" "impure"]
    ["(deref a)" "unknown"]
-   ["(foo 1)" "unknown"]])
+   ["(foo 1)" "unknown"]
+   ["(fn [g] (g 1))" "unknown"]])
 
-(deftest purity-infer-answers-are-reproduced
+(deftest the-gates-answers-are-reproduced
   (doseq [[s want] purity-table]
     (let [f (rd-form s)]
       (testing s
-        (is (= want (vs.macros/inferPurity f nil)) "the row is purity-infer's own answer")
+        (is (= want (gate f)) "the row is f1-purity's own answer")
         (is (= want (an/eo-purity-of-form f)))))))
 
-;; the two places the row answers otherwise, on purpose (U3 §2.1): a local call head may hold any fn (F1's own note,
-;; analyzer.vs:6979-6983), and a cell the frame owns is masked
+;; the two places the row answers otherwise, on purpose (U3 §2.1). The gate judges every argument of a fn-calling
+;; core fn as a fn it calls, so a reduce over data reads unknown on its init and its collection (F1's own note above
+;; f1-tl-coll-purity); the row reads the data as data. And a cell the frame owns is masked.
 (deftest the-deliberate-differences
-  (let [f (rd-form "(fn [g] (g 1))")]
-    (is (= "pure" (vs.macros/inferPurity f nil)) "purity-infer takes a local head as pure")
-    (is (= "unknown" (an/eo-purity-of-form f))))
+  (let [f (rd-form "(reduce + 0 (range 10))")]
+    (is (= "unknown" (gate f)) "the gate reads 0 and (range 10) as fns reduce calls")
+    (is (= "pure" (an/eo-purity-of-form f))))
   (let [f (rd-form "(let [v (volatile! 0)] (vswap! v inc) @v)")]
-    (is (= "impure" (vs.macros/inferPurity f nil)))
+    (is (= "impure" (gate f)))
     (is (= "pure" (an/eo-purity-of-form f)))))
 
 ;; ── the record lines (U3 §2.5)
@@ -156,3 +169,23 @@
   ;; x is stored into an atom: shared; the answer is the atom's new version, which the atom keeps: shared
   (is (= ["effect 1 alloc,write-cell w:g:u3.eff/log" "own 1 s -> shared"]
          (an/eo-lines (an/eo-summary sums "u3.eff/note!")))))
+
+;; the intrinsic roster (spec §3 step 2): a kernel leaf a compiler file calls by name has no definition to read, so its
+;; row is declared by hand (analyzer.vs eo-intrinsic-class; the basis of each is its intern.vs row). A form's count and
+;; its type tests read their argument and answer a scalar; form-nth answers an element of its argument; the macro
+;; expander's qualified spellings (vs.form-runtime/formCount, formNth) are the same bodies.
+(def leaf-sums
+  (an/eo-infer-source
+   (str "(ns u3.leaf)\n"
+        "(defn n-of [f] (form-count f))\n"
+        "(defn head [f] (form-nth f 0))\n"
+        "(defn sym-len [x] (if (reader-symbol? x) (string-length x) 0))\n"
+        "(defn q-of [f] (vs.form-runtime/formCount f))\n"
+        "(defn q-at [f i] (vs.form-runtime/formNth f i))\n")))
+
+(deftest the-intrinsic-roster
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/n-of"))))
+  (is (= ["effect 1 -" "own 1 b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/head"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sym-len"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/q-of"))))
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/q-at")))))

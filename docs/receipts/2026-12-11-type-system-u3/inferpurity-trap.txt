@@ -1,0 +1,25 @@
+# bin/vs run pi.vs on the shipped pair (builder 53e611a8919c290b), 2026-12-11 4:04:56 PM ET. The program:
+#   (ns pi-probe)
+#   (println "PI" (vs.macros/inferPurity (vs.reader/read-string "(+ 1 2)" nil) nil)
+#            (vs.macros/inferPurity (vs.reader/read-string "(println 1)" nil) nil)
+#            (vs.macros/inferPurity (vs.reader/read-string "(fn [g] (g 1))" nil) nil))
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+wasm backtrace:
+    0: 0x3ed1f - <wasm function 2337>
+    1: 0x5dc85 - <wasm function 5340>
+    2: 0xcce4f - <wasm function 7042>
+    3: 0xd20ac - <wasm function 7824>
+    4: 0x10028e - <wasm function 8150>
+    5: 0x1012a2 - <wasm function 8152>
+    6: 0x243a71 - <wasm function 21054>
+    7: 0x2d7582 - <wasm function 21061>
+vs: the trap's frames in the source:
+  0: - · program/flen
+  1: - · leg:host.property-get
+  2: - · vs.macros/-obj
+  3: - · vs.macros/readFusionFlags
+  4: - · vs.macros/purity-infer
+  5: - · vs.macros/inferPurity
+  6: pi.vs:2:1 · form1
+  7: - · vs_run
+rc=134 16:04:56 ET

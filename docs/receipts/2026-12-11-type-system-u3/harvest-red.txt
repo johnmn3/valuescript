@@ -1,0 +1,92 @@
+# bin/vs build (the harvest, docs/procedure.md §1 step 5) on ts/unit-3 = 33b8180c6 + the U3 section. 2026-12-11, 4:42:21-4:53:31 PM ET.
+# Shipped pair: builder 53e611a8919c290b. 4 cores. Nothing else was running.
+
+$ bin/vs build
+VS-BUILD stale set: 209 records in 1 files (04:43:14 PM ET)
+  corpus src/vs/analyzer.vs 209
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (04:43:15 PM ET)
+HARVEST: src/vs/analyzer.vs · minter 53e611a8919c290b · stale 1808 doubled 0
+VS-BUILD RECORDS-CHECK: definitions 19641 · stale 1808 · doubled 0 · layout value 1378 (04:53:31 PM ET)
+rc=1 wall=670s 16:53:31 ET
+
+# what it left in records/ (git status --short records/ | awk '{print $1}' | sort | uniq -c):
+    209 ??
+   9947 D
+   3204 M
+
+# the 209 untracked paths are the section's definitions, one record directory each (every eo-* name, row-of, own-of,
+# param-use); the harvest session's output has 0 E rows, 0 X rows and no trapped part. One of them:
+
+$ cat "records/vs.analyzer/eo-str%3c%3f/record"
+vs-record 1
+name vs.analyzer/eo-str<?
+source src/vs/analyzer.vs
+module fn fn.wasm sha256:0dfdeb0d4d6d094e6127410933d014ee7e5675adebb155de46c725fd444effd3 853 kind=1
+leaf fn 0 "vs.reader/make-reader"
+leaf fn 1 "vs.reader/cursor-peek-byte"
+leaf fn 2 "less-than"
+inline vs.analyzer/eo-byte
+inline vs.analyzer/eo-bytes
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626
+
+# an untouched definition, before (HEAD) and after the harvest: the module is byte-equal, the provenance is gone.
+
+$ git diff -- records/vs.analyzer/f1-qname/record
+@@ -1,7 +1,6 @@
+ vs-record 1
+ name vs.analyzer/f1-qname
+ source src/vs/analyzer.vs
+-span sha256:829c1e1f9ce7fc35849de756ad49a5d93929c89f3250d2f8d22ce479c00dbe2d 591
+ module fn fn.wasm sha256:0de6dc42a6b4401151ab5a8eb2a4af52433d4a54c0ae7e9d4ce7af5bc6bdfb7b 2367 kind=1
+ leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+ leaf fn 1 "vs.analyzer-scope/nsc-name"
+@@ -25,4 +24,4 @@ leaf fn 18 "clojure.string"
+ inline vs.analyzer/f1-core-qnorm
+ inline vs.analyzer/f1-stock-ns
+ layout value
+-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
++minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626
+
+$ git status --short records/vs.analyzer/f1-qname/
+ D records/vs.analyzer/f1-qname/built/vs.analyzer%2ff1-core-qnorm@db16028aa457
+ D records/vs.analyzer/f1-qname/built/vs.analyzer%2ff1-stock-ns@ad71e39833b0
+ D records/vs.analyzer/f1-qname/built/vs.analyzer-scope%2fnsc-core-referred%3f@8b97df701038
+ D records/vs.analyzer/f1-qname/built/vs.analyzer-scope%2fnsc-defs-has%3f@cceec0bfc8e8
+ D records/vs.analyzer/f1-qname/built/vs.analyzer-scope%2fnsc-name@b051168e2de3
+ D records/vs.analyzer/f1-qname/built/vs.analyzer-scope%2fnsc-resolve-alias@b411dd7544c7
+ D records/vs.analyzer/f1-qname/built/vs.analyzer-scope%2fnsc-resolve-refer@f88bbdcb21a5
+ D records/vs.analyzer/f1-qname/built/vs.macros%2fdefn-core@2dc7e9be7bd0
+ D records/vs.analyzer/f1-qname/deps
+ M records/vs.analyzer/f1-qname/pos
+ M records/vs.analyzer/f1-qname/record
+
+$ git diff -- records/vs.analyzer/f1-qname/pos | head -12
+diff --git a/records/vs.analyzer/f1-qname/pos b/records/vs.analyzer/f1-qname/pos
+index c6ed4bbc6..d5853dd45 100644
+--- a/records/vs.analyzer/f1-qname/pos
++++ b/records/vs.analyzer/f1-qname/pos
+@@ -1,38 +1,38 @@
+ == fn
+ vs-pos 1 relative
+-b0+11 2 2 12 2 34
+-b0+34 2 2 3 15 43
+-b0+36 2 3 12 3 32
+-b0+59 2 2 3 15 43
+-b0+61 2 4 9 4 18
+
+# the 1,599 record files of analyzer.vs's existing definitions, HEAD against the harvest's rewrite
+# (git diff -U0 -- 'records/vs.analyzer/*/record'): 1,590 keep their module line (the shipped pair emits the same
+# bytes); 9 change it, each gaining one leaf. None of the nine is a form this commit touches.
+#   record | its minter at HEAD | the leaf the rewrite adds
+#   records/vs.analyzer/agg-note-def%21/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/cvw-shape/record | 8bb8317a73e4a3e6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/cvw-sub-let/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/lit-typed-fields/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/rv-ctor/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/rv-sub-let/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/sc-loop-site/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/tc-loop-site/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+#   records/vs.analyzer/vs-synth-variant-canon-fn/record | fcd4192b7ff4b5b6 | "vs.core/rt-vec-lit"
+
+# records/ was then restored: git checkout -- records/ && git clean -fdq records/

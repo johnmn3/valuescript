@@ -16,6 +16,16 @@ not rows to move. Step 6 has no red row: its two deftests pass on the shipped pa
 result yet", not `:fresh` (the fixed point the u3 test pins needs it). The effect row's and the summary's names are
 unchanged.
 
+**Amended 2026-12-11, 3:50–5:00 PM ET, with steps 2 and 3's source** (branch `ts/unit-3`): the U3 section is in
+`src/vs/analyzer.vs` at lines 7550–9504, after F1's gate. Every analyzer.vs line this spec cites past :7549 was read
+before the section went in and now sits 1,955 lines lower. §2.6 says how the section reads a body, §3 steps 2 to 5
+say what is in the source and what waits, §5 has the inference's measured cost, and receipt §9 to §13 hold the runs.
+Three things changed from the text as first written. `eo-note-def!` is not yet called from `vs-def-core`: the call
+joins the probe pair's change list with step 4 (§3 step 2 says why). The purity table of `u3_effect_rows_test.vs`
+is compared with F1's gate, `f1-purity`, not with `vs.macros/inferPurity`, which traps on the shipped pair (receipt
+§9); its deftest is `the-gates-answers-are-reproduced`. And the intrinsic roster starts with twelve rows (§3 step 2).
+The effect row's and the summary's names are unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -165,16 +175,20 @@ file instead.
 **Purity projection** (`eo-purity [effect] → "pure" | "impure" | "unknown"`): "impure" when the labels meet
 `#{:write-cell :throw :io :spawn}` or any unit-4 capability label; else "unknown" when they hold `:any` or
 `:read-cell`, or `:latent` is non-empty; else "pure". `^:pure` / `^:impure` marks (`readFusionFlags`, macros.vs:8838)
-override as they do today. `eo-purity-of-form [form]` answers `inferPurity`'s convention: for a fn literal, the row of
-calling it; for any other form, the row of evaluating it, free symbols unknown.
+override as they do today (NOT YET READ by the section: no client reads the projection of a marked definition before
+step 4, which adds it). `eo-purity-of-form [form]` answers the gate's convention (`f1-purity`'s, and `inferPurity`'s):
+for a fn literal, the row of calling it; for any other form, the row of evaluating it, free symbols unknown.
 
-**Deliberate differences from `purity-infer`**, each pinned: a local call head is "unknown", not "pure" (F1's own note,
-analyzer.vs:6979-6983); a frame-local cell's writes are masked, so `(let [v (volatile! 0)] (vswap! v inc) @v)` is
-"pure" where `purity-infer` says "impure"; a call of a user defn with a summary is decided, where `purity-infer` says
-"unknown". Against F1's verdicts the projection is meant to agree wherever F1 decides: F1 already answers "unknown" for a
-local head and reads a user defn's verdict by name. The one place masking can differ is a step fn that creates and
-writes its own cell, which F1 calls impure and the projection pure; whether any fused site's step does so is NOT
-VERIFIED, and step 4 re-runs `fold_fusion_test.vs` and `canonical_form_test.vs` to pin it.
+**Deliberate differences from the gate** (`f1-purity`, measured row by row in the dev-image session 2026-12-11,
+receipt §9), each pinned by `the-deliberate-differences`: a frame-local cell's writes are masked, so
+`(let [v (volatile! 0)] (vswap! v inc) @v)` is "pure" where the gate says "impure"; and `(reduce + 0 (range 10))` is
+"pure" where the gate says "unknown" (F1 does not read `reduce`'s fn argument; the row instantiates it). On the other
+seventeen rows of the test's table the projection equals the gate, the local call head included: F1 already answers
+"unknown" for `(fn [g] (g 1))`. The one place masking can differ at a fused site is a step fn that creates and writes
+its own cell, which F1 calls impure and the projection pure; whether any fused site's step does so is NOT VERIFIED,
+and step 4 re-runs `fold_fusion_test.vs` and `canonical_form_test.vs` to pin it. `vs.macros/purity-infer` is no
+reference: `inferPurity` called from a user program traps on the shipped pair (`wasm trap: unreachable` in
+`vs.macros/readFusionFlags`, receipt §9), so the spec's first comparison could never have run.
 
 ### 2.2 The ownership summary
 
@@ -234,7 +248,9 @@ set of `form` (for a fn literal, of calling it), `:latent` folded to `:any`. `en
 | --- | --- | --- |
 | `eo-on?` | `VS_OWN=0` turns every U3 rewrite off (the passes run exactly as today); unset or other, on | read once, as `zh-on?` :12351 |
 | `eo-trace!` | `VS_OWN_TRACE=1` prints each summary, class and refusal with its reason | as `esc-trace!` :5926 |
-| `eo-note-def!` [form ns] | infers the def's summary (one per arity), stores it in this compile's table `eo-table` (an atom, newest last, the `f1-verdicts` idiom), and hands it to unit 1's record channel | called beside `lu-note-def!` at :1917, which every def reaches — corpus namespaces too, where `auto-walk-eligible?` (and so `f1-note-def!` at :16258) does not run |
+| `eo-note-def!` [qualified name-sym dmeta init ns] | infers the def's summary (one per arity), stores it in this compile's table `eo-table` (an atom, newest last, the `f1-verdicts` idiom); handing it to unit 1's record channel is step 5. The arguments are the ones `vs-def-core` has in hand where it calls `lu-note-def!` | to be called beside `lu-note-def!` at :1917, which every def reaches — corpus namespaces too, where `auto-walk-eligible?` (and so `f1-note-def!`) does not run. NOT CALLED YET: the call is on the probe pair's change list (§3 step 2) |
+| `eo-note-top!` [form ns] | notes a `(defn …)` / `(defn- …)` / `(def …)` from its source form: what `eo-infer-source` calls after analyzing each form | test surface |
+| `eo-intrinsic-class` [name] | the intrinsic roster (§3 step 2): a kernel leaf's class, 0 for a leaf with no row | read where a callee has no definition and no core class |
 | `eo-summary-of` [qname argc] | this compile's table; then the loaded-record summary (unit 1's reader); then the pair's corpus table (unit 1); else `nil` (= unknown) | — |
 | `eo-infer-source` [src] | reads and analyzes a source string in a fresh compile and answers `{qname [summary …]}`, each summary `{:arity n :rest bool :effect … :own …}` | test surface; drives `vs.reader/read-string-all` and `vs-analyze` as `test/vs/source_loc_test.vs` does |
 | `eo-summary` [sums qname] / `eo-summary-arity` [sums qname n] | the one fixed arity's summary / arity n's | test surface |
@@ -246,8 +262,45 @@ set of `form` (for a fn literal, of calling it), `:latent` folded to `:any`. `en
 
 "The effect rows replace `purity-infer`" is done at its live consumer: F1's gate is the only reader of purity on this
 tree (`purity-infer` / `inferPurity` have no caller in `src/` but their own recursion, VERIFIED by grep), so F1 reads
-the projection and `vs.macros/purity-infer` is left as it is — the u3 test compares against it — until unit 8 deletes
-it in a commit that says why. No call from macros.vs into the analyzer is added (macros.vs is compiled first).
+the projection (step 4) and `vs.macros/purity-infer` is left as it is until unit 8 deletes it in a commit that says
+why. The u3 test compares the projection with F1's gate (§2.1). No call from macros.vs into the analyzer is added
+(macros.vs is compiled first).
+
+### 2.6 How the section reads a body (as built, 2026-12-11)
+
+- **No analysis, no expansion.** The inference walks the source form. `->` and `->>` are read as the nested calls they
+  write; the structural heads (`let`, `loop`, `if`, `cond`, `case`, `try`, `doseq`, `for`, `future`, `lazy-seq`, …,
+  `eo-struct?`) each have their own rule; any other macro — a user macro or a core macro with no rule — is `any`, and
+  every name of the frame it mentions escapes. An expansion's gensyms are the compile's own, so a summary read through
+  one would depend on the compile.
+- **Callees.** A local call head is `any` plus a latent index when the local is a parameter. A name of this compile
+  reads its summary from `eo-table` (the definition before the caller; a later one, a `^:dynamic` or `^:redef` var, a
+  var holding a value, and a name a `with-redefs` of the namespace marks are `any`). `clojure.core` is read by class
+  (`eo-core-class`: 20 classes over 252 names), then by the intrinsic roster, then by F1's roster
+  (`f1-core-verdict`); `clojure.string/` and `vs.core/` names by `f1-qverdict`. Everything else is `any`.
+- **A fresh table per source.** `eo-infer-source` and `eo-binding-classes` empty `eo-table` for their run and put the
+  caller's back, and an `(ns name …)` form opens its namespace, so a summary never depends on what an earlier source
+  noted.
+- **Recursion and loops.** A self call reads the definition's current entries and the arities are re-inferred until
+  they repeat (at most 8 rounds, then the unknown callee's summary); a loop body is re-walked until its carried values
+  repeat (at most 5 turns); each arity has a budget of 40,000 walk steps, past which it gets the unknown callee's
+  summary. Mutual recursion across definitions is read in file order, so the first of a group sees the others as
+  forward references (`any`); unit 1's call-graph order (§6) is what lifts that.
+- **Views hold their argument.** `seq`, `rest`, `vals`, `subvec`, `take` … answer a new block that holds the argument
+  (class 3), so a binding read only through a view is still `:read-sink` and one whose view is returned is not.
+- **A constructor-built state is `:local` and its cell labels stay.** In the modi shape the state comes from a
+  constructor's `:fresh` result, so the frame owns it (`:local`, `own 1 c -> fresh`), but the row keeps `read-cell` and
+  `write-cell` with no target (`effect 1 alloc,read-cell,write-cell`): the cells were made in the callee's frame, and
+  masking is only for a cell the frame itself made. THE CONSTRUCTOR SEEN (step 8) is what brings them into the frame.
+- **Not yet read:** liveness, and the marks. `own-of` answers `:owned` for a fresh value and `:borrowed` for a
+  binding of the frame; §2.3's "the last use of a `:local` / `:read-sink` binding is `:owned`" needs L21's last-use
+  facts, which step 6 joins, and until then such a use answers `:borrowed` (the weaker answer: a client copies where
+  it could have taken). The `^:pure` / `^:impure` marks are read by no part of the section (§2.1).
+- **Bytes.** `cell` entries are sorted by bytes through the reader's cursor (`vs.reader/make-reader`,
+  `cursor-peek-byte`, as `wm-cursor` does): no host string method is called (THE LINK's DROP_HC rule).
+- **State.** The frame's state is plain atoms reset per frame, the `f1-verdicts` idiom: the analyzer runs on one
+  thread at compile time (`f1-mode`'s note). Nothing here allocates outside the writer's rules, frees, counts or
+  scans.
 
 ### 2.5 The record lines
 
@@ -302,17 +355,45 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    `rt-typed-t` / `rt-struct-*`); masking for `:local` cells (needs step 3's classes). Files: analyzer.vs.
    Green: `u3_effect_rows_test.vs` deftests `representative-rows`, `cells-through-params-and-vars`,
    `latent-rows-instantiate-at-the-call`, `unknown-callees-are-any`, `a-frame-local-cell-is-masked`,
-   `multi-arity-rows-are-per-arity`.
+   `multi-arity-rows-are-per-arity`, `the-intrinsic-roster`.
+
+   **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9504; every deftest named here passes with the section loaded into
+   the dev-image session, receipt §10; under `vs test` they stay red until a pair is linked from records that carry
+   the section). Two parts wait, each for a stated reason:
+   - **The call from `vs-def-core`** is not installed. It has no reader before step 4; it is the analyzer's own
+     compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
+     (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
+     change list with step 4's readers, where its cost is measured on compiled code before it is kept.
+   - **The intrinsic roster has twelve rows** (`eo-intrinsic-class`): the FORM and string leaves whose own row in
+     `src/vs/intern.vs` states what they read and answer — `form-count`, `form-list?`, `form-vector?`, `form-map?`,
+     `reader-symbol?`, `reader-keyword?`, `analyzer-string?`, `string-length`, `string-starts-with?` (read their
+     arguments, answer a scalar), `form-nth` (an element of argument 0), and the macro expander's spellings
+     `vs.form-runtime/formCount` / `formNth`, which `program_runtime.vs`'s ground rows bind to the same two bodies.
+     Measured over analyzer.vs (receipt §11): unknown calls 18,260 → 10,586, rows holding `any` 1,435 → 1,311 of
+     1,519, rows projecting "pure" 78 → 181. The rest of the census is the roster's open rows, most frequent first:
+     the form builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`, `accumulator-1…5`,
+     `reader-symbol`), the string leaves that answer a block (`reader-symbol-name`, `reader-symbol-ns`,
+     `substring-from`), and core.vs's `rt-*` / `num-*` / `prog-h-*` members (1,030 distinct names there, none
+     rostered: core.vs's rows hold `any` in 2,730 of 2,837). A builder's row says who holds the accumulator and
+     whether the answer is its only holder, which has to be read from the kernel port; none is declared from its
+     name. The roster is read only where a compiler file's own definitions are summarized — the pair's table of
+     corpus summaries, step 5 — so no user program's row waits on it.
 3. **Ownership summaries and classes.** `:own` in `eo-note-def!`; `eo-binding-classes`, `own-of`, `param-use`; the
    fixed point per recursive group. Files: analyzer.vs. Green: `u3_ownership_test.vs` (all deftests: they read
    summaries and classes and run the fns for Clojure's answers, which hold before and after).
+
+   **IN THE SOURCE 2026-12-11** (the same section; the six deftests pass in the dev-image session, 30 assertions,
+   and `u3_cell_map_test.vs` `the-modi-state-is-local` passes there too, 9 assertions: receipt §10). The fixed point
+   is per definition (a self call); a group of mutually recursive definitions is read in file order until unit 1's
+   walk orders it (§2.6).
 4. **Purity clients** (probe pair). `f1-qverdict` / `f1-core-verdict` read the projection (§2.4);
    `vs.macros/purity-infer` is not changed (§2.4). Files: analyzer.vs. Green: `u3_effect_rows_test.vs`
-   `purity-infer-answers-are-reproduced` and `the-deliberate-differences` (they call the projection directly, so they
-   go green with step 2); the probe pair's part is F1's sites, pinned by `fold_fusion_test.vs` and
-   `canonical_form_test.vs` answering as before.
+   `the-gates-answers-are-reproduced` and `the-deliberate-differences` (they call the projection directly, so they
+   pass with step 2: 38 and 4 assertions in the session, receipt §10); the probe pair's part is the call of
+   `eo-note-def!` from `vs-def-core` (step 2), the `^:pure` / `^:impure` marks read by the projection, and F1's
+   sites, pinned by `fold_fusion_test.vs` and `canonical_form_test.vs` answering as before.
 5. **Record storage.** `eo-lines` / `eo-parse-lines` (fast loop; green: `summary-lines-round-trip`,
-   `the-line-text-is-fixed`). The transport — the session dump row that carries a definition's summary lines from
+   `the-line-text-is-fixed`; IN THE SOURCE 2026-12-11, 36 and 4 assertions pass in the session, receipt §10). The transport — the session dump row that carries a definition's summary lines from
    the analyzer to `units-of` (records.vs:1557) and `record-text` (:1886), the reader that serves a loaded record's
    summary to `eo-summary-of`, and the pair's table of corpus summaries for a user compile — is unit 1's (§6); unit 3
    adds its two lines to whatever unit 1 carries. If unit 1 lands without a transport, this step adds it: a kernel
@@ -383,13 +464,13 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
-| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `purity-infer-answers-are-reproduced`: an 18-form table, each row asserting `inferPurity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the local call head and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly | steps 2, 4, 5 |
+| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: five leaf callers' lines exactly | steps 2, 4, 5 |
 | `u3_ownership_test.vs` | TS-U3.3 TS-U3.6 | `param-modes-and-results`: borrowed / consumed / shared and fresh / reuse / alias / scalar on eight small defns; `a-recursive-group-reaches-a-fixed-point`; `binding-classes`: `:local` (a cell), `:read-sink` (a literal read, a map passed to a borrowing user callee), and the negatives `:shared` — captured by a closure, stored in an atom, passed to an unseen (declared, later defined) callee, returned, handed to a future, passed to a `^:dynamic` callee; `a-returned-binding-makes-a-fresh-result`; `own-of-and-param-use` (unit 5's contracts); `every-fn-answers-clojures` | step 3 |
 | `u3_in_place_test.vs` | TS-U3.4 TS-U3.7 | `an-owned-conj-chain-allocates-once`: a loop seeded by a `:fresh` user call allocates no more blocks than the hand transient floor (+4); `an-fbip-helper-updates-in-place`: a `[:reuse 0]` helper carried in a loop, the same bound; `a-shared-seed-stays-persistent`: the seed read after the loop is unchanged and the loop allocates more than the floor; `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version`: `vs.memstat` laps, ≤ 64 B kept an iteration (lu_frees_test's bound, its rows' reason); `a-dropped-pairs-element-survives` | steps 6, 7 |
 | `u3_cell_map_test.vs` | TS-U3.5 TS-U3.6 TS-U3.9 | `modi-shape-answers-clojures` (all shapes, all negatives); `the-modi-state-is-local`: `eo-binding-classes` gives F `:local` in the constructor-built, helper-threaded shape; `the-modi-shape-leaves-the-heap`: its 10,000 steps allocate under half of the captured twin's; `helpers-past-escs-reach`: a helper with loop / recur, a six-deep chain, a recursive helper, each under half its captured twin; `the-frame-local-rows-hold`: q-vol and the cell map `< 100` allocations for 10,000 writes (escape_analysis_test's own pins, kept); `shared-state-keeps-its-cells`: captured, stored, unseen callee — each allocates more than the local shape (a catch that reads F is pinned by its answer); `a-redefined-helper-runs-as-written`: under with-redefs of a helper, the rewritten site answers what its never-rewritten twin answers (whether with-redefs reaches a directly linked call is the ABI's question, analyzer.vs:23193-23194) | steps 8, 9 |
 
-Each file's `ns` docstring says why it is red today: the functions of §2.4 do not exist, and the analyzer reads no
-summaries. The allocation pins use the instruments the escape tests use (`vs.core/start-alloc-tracking` /
+Each file's `ns` docstring says why it is red today: the shipped pair was linked before the U3 section existed, so
+`vs test` resolves none of §2.4's functions, and the analyzer reads no summaries. The allocation pins use the instruments the escape tests use (`vs.core/start-alloc-tracking` /
 `stop-alloc-tracking`, core.vs:1333) and lu_frees_test's (`vs.memstat/lap!` / `lap-bytes`, memstat.vs:126, :139).
 Relative pins ("under half the captured twin's", "no more than the transient floor + 4") are used where no measured
 absolute number exists; the `< 100` pins are copied from `escape_analysis_test.vs`.
@@ -437,7 +518,26 @@ tree this checkout reaches, so its rows are cited beside the rebuilt ones, not c
 | --- | --- | --- |
 | whole modi over a 300-program slice | the archaeology's `core/list-vs.txt` is not in this tree, and a wall row compares only on one box | step 10, before and after in one session, outputs byte-identical |
 | which lets of modi.vs ESC refuses | `VS_ESC_TRACE` does not reach the compiler under `bin/vs` (receipt §7); read from the source instead: modi's state is `(assoc (new-fn …) :writes …)`, no map literal, so it is never a candidate | the trace is taken on the probe pair if the switch is passed by then |
-| compile cost of the inference | nothing to measure before the section exists | steps 2 and 3, per form on the fast loop, beside `t-edit` 0.556 s (`toolchain/prices.tsv:34`) |
+| compile cost of the inference, as compiled code | the section is in no pair; the only run is the session's (below) | the probe pair, with the `vs-def-core` call in place |
+
+**The inference's cost, measured in the dev-image session** (2026-12-11, 4:34–4:41 PM ET, receipt §11; the section
+loaded as session code, which is compiled with THE INLINER off, so these are session costs and compare only with one
+another). Every top-level definition of a compiler file noted in file order, no analysis, the table emptied before
+each file, the twelve-row roster in:
+
+| file (tree `33b8180c6`) | definitions | entries | wall | slowest definition | rows holding `any` | rows projecting "pure" |
+| --- | --- | --- | --- | --- | --- | --- |
+| `reader.vs` | 123 | 115 | 1.08 s | `vs-cond-read-select` 75 ms | 83 | 18 |
+| `macros.vs` | 633 | 633 | 10.8 s | `expand-by-name` 370 ms | 607 | 25 |
+| `analyzer.vs` | 1,599 | 1,519 | 40.5 s | `vs-analyze` 4.2 s | 1,311 | 181 |
+| `core.vs` | 2,840 | 2,837 | 22.3 s | `prog-h-xfc-sum` 200 ms | 2,730 | 106 |
+| `analyzer.vs` with the section in it | 1,808 | 1,698 | 122.0 s | `vs-analyze` 4.3 s | 1,392 | 234 |
+
+No definition trapped or ran out of the session. The section's own 209 definitions added 81.5 s; their rows carry
+many `g:` cell entries (the frame's atoms), each ordered through a byte compare that in the session is a stand-in
+far slower than the reader's cursor, and how much of the 81.5 s is the stand-in was not measured (receipt §11).
+What these rows say about the compiler's own files: nearly every row holds `any`, because the bodies call kernel
+leaves the roster does not name yet (§3 step 2). A user program's rows do not depend on them.
 
 What the hand gates rule out and in (receipt §3): THE STATE VECTOR as first specified costs 1,618,080 blocks and
 132 µs a step, 18 and 9 times the shape as written; spreading the cells as parameters (59,729 blocks with owned

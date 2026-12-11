@@ -1,0 +1,30 @@
+# The inference over the compiler's own files, in the dev-image session (valuescript-dev.wasm; the files are tree 33b8180c6's,
+# copied into the session's directory at its start). 2026-12-11, 4:14-4:31 PM ET. The section was loaded as session code
+# (THE INLINER off). Each top-level (defn / defn- / def) is noted in file order with eo-note-top!, no analysis.
+# SCAN <ns> forms= top-level forms, defs= definitions noted, fns= of them with arities, entries= arity entries,
+#   any= entries whose labels hold `any`, top= entries that are `any` alone with a shared result, pure= entries projecting
+#   "pure", ms= wall for the file, slowest= the definition that took longest.
+# UNK = the calls read as an unknown callee, by name, most frequent first (M: a macro with no rule).
+
+## before the intrinsic roster
+SCAN scan.reader forms=127 defs=123 fns=115 entries=115 any=83 top=24 pure=18 ms=1082 slowest=scan.reader/vs-cond-read-select:79ms
+SCAN scan.reader forms=127 defs=123 fns=115 entries=115 any=83 top=21 pure=18 ms=1160 slowest=scan.reader/vs-cond-read-select:81ms
+UNK total=600 distinct=102 cursor-pos×62 cursor-peek-byte×55 cursor-advance-byte×54 reader-accum-push×50 reader-error!×41 reader-symbol×23 cursor-slice×22 form-nth×21 reader-accum-new×20 form-count×17 make-list×14 reader-symbol?×13 reader-keyword×12 reader-symbol-name×12 rt-char-of-code×9 skip-sentinel?×8 reader-keyword?×8 reader-array?×8 cursor-advance×7 eof-sentinel?×6 cursor-at-end?×6 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 make-vector×4 reader-symbol-ns×4 prog-h-throwable×4 int-max×4 splice-wrap×4 cursor-peek×3 eof-error!×3 bigint-literal×3 js-nan?×3 rt-int-token×3 js-string?×3 make-reader×2 splice-marker?×2 splice-unwrap×2 vs-read-meta×
+SCAN scan.macros forms=645 defs=633 fns=630 entries=633 any=618 top=282 pure=14 ms=11239 slowest=scan.macros/expand-by-name:356ms
+UNK total=1619 distinct=93 formCount×474 reader-symbol?×217 reader-symbol-name×196 isList×142 isVector×121 sym×101 reader-symbol-ns×80 reader-keyword?×37 form-map?×29 analyzer-string?×23 -f1-recur×13 reader_accum_push×11 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 aget×6 isSet×6 Object.is×4 reader_accum_new×4 isNumberForm×4 -make-map×4 rt-reader-meta-form×4 -val-eq×3 keyword×3 Number.isFinite×3 runtime-atom×3 is-transducible?×3 auto-walk-form×3 -f1-subst×3 -f1-body×3 getenv×3 rt-int32?×3 makeMap×2 Math.abs×2 kw-named?×2 __vs-attachMeta×2 builtin-macro-name?×2 for-emit-bind×2 rt-extcid-own×2 rt-str-hash32×2 -group-refusal×2 -f
+SCAN scan.analyzer forms=1661 defs=1599 fns=1519 entries=1519 any=1435 top=465 pure=78 ms=45627 slowest=scan.analyzer/vs-analyze:4660ms
+UNK total=18260 distinct=647 form-nth×4138 form-count×1573 reader-accum-push×1119 make-list×925 make-vector×798 reader-symbol-name×769 reader-accum-new×740 reader-symbol?×734 accumulator-2×510 form-list?×482 reader-symbol×454 form-vector?×419 accumulator-3×406 sym×377 reader-symbol-ns×337 js-nth×245 accumulator-4×232 accumulator-push×217 accumulator-1×210 form-map?×191 vs-analyze×144 wit-name×139 reader-keyword?×135 form-set?×121 nsc-name×108 nsc-defs-has?×79 string-starts-with?×75 js-length×71 __vs-jsConcat×65 polymorphic-nth×64 wit-kind×60 substring-from×50 add-binding-locals×47 accumulator-5×43 mx=×40 string-length×37 __vs-internId×34 make-var-node×32
+SCAN scan.core forms=3196 defs=2840 fns=2833 entries=2837 any=2730 top=1024 pure=106 ms=26152 slowest=scan.core/prog-h-xfc-sum:204ms
+UNK total=13902 distinct=1030 rt-nil×1183 rt-nil?×928 rt-seqat×791 rt-scat×729 rt-accpush×388 rt-passoc×282 num-add×250 prog-h-throwable×202 rt-vcount×188 rt-accnew×178 rt-ssub×165 rt-call1×162 rt-strlen×149 rt-hof-at×146 rt-map?×142 rt-map0×136 __vs-strConcat×133 rt-vconj×132 num-equals×131 rt-var-find×120 aget×115 rt-truthy?×114 rt-call2×111 rt-vec0×97 i32×95 num-long×90 rt-str-byte?×85 rt-kstat-at×82 rt-struct-get×79 alength×77 num-mul×77 rt-seqkind×76 rt-hof-len×75 rt-var-set!×75 rt-seqn×74 frame-slot-offset×72 rt-accvec×70 rt-str?×69 rt-num×66 rt-str-find×66 rt-num?×63 kr.runtime_deref×61 rt-str1×58 num-lt×57 rt-text?×54 num-band×54 rt-mksym
+
+## with the twelve-row intrinsic roster (analyzer, macros, reader, core)
+SCAN scan.an forms=1661 defs=1599 fns=1519 entries=1519 any=1311 top=395 pure=181 ms=36562 slowest=scan.an/vs-analyze:3128ms
+UNK total=10586 distinct=637 reader-accum-push×1142 make-list×932 make-vector×837 reader-symbol-name×773 reader-accum-new×748 accumulator-2×515 reader-symbol×453 accumulator-3×411 sym×385 reader-symbol-ns×337 js-nth×245 accumulator-4×241 accumulator-push×217 accumulator-1×210 vs-analyze×144 wit-name×139 form-set?×121 nsc-name×108 nsc-defs-has?×79 js-length×71 __vs-jsConcat×65 polymorphic-nth×64 wit-kind×60 substring-from×50 add-binding-locals×47 accumulator-5×43 mx=×41 __vs-internId×34 make-var-node×32 form-vec×31
+SCAN scan.mx forms=645 defs=633 fns=630 entries=633 any=607 top=276 pure=25 ms=12395 slowest=scan.mx/expand-by-name:380ms
+SCAN scan.rd forms=127 defs=123 fns=115 entries=115 any=83 top=24 pure=18 ms=1169 slowest=scan.rd/vs-cond-read-select:75ms
+SCAN scan.core forms=3196 defs=2840 fns=2833 entries=2837 any=2730 top=1024 pure=106 ms=30440 slowest=scan.core/prog-h-xfc-sum:269ms
+UNK total=13902 distinct=1030 rt-nil×1183 rt-nil?×928 rt-seqat×791 rt-scat×729 rt-accpush×388 rt-passoc×282 num-add×250 prog-h-throwable×202 rt-vcount×188 rt-accnew×178 rt-ssub×165 rt-call1×162 rt-strlen×149 rt-hof-at×146 rt-map?×142 rt-map0×136 __vs-strConcat×133 rt-vconj×132 num-equals×131 rt-var-find×120 aget×115 rt-truthy?×114 rt-call2×111 rt-vec0×97 i32×95 num-long×90 rt-str-byte?×85 rt-kstat-at×82 rt-struct-get×79 alength×77 num-mul×77 rt-seqkind×76 rt-hof-len×75 rt-var-set!×75 rt-seqn×74 frame-slot-offset×72 rt-accvec×70 rt-str?×69 rt-num×66 rt-str-find×66
+
+## the edited analyzer.vs (the U3 section in it), roster in
+SCAN scan.an2 forms=1873 defs=1808 fns=1698 entries=1698 any=1392 top=401 pure=234 ms=98256 slowest=scan.an2/vs-analyze:3191ms
+AT 1872 lu-literal-form

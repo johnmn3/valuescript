@@ -190,3 +190,214 @@ build3 10002 allocs 33941 against the transient floor 346
 The measured baselines and the expected deltas are written into U3 §5 in the same commit as this receipt, and step 8
 changes from THE STATE VECTOR to THE OWNED CELL (finding 3 and 5 above). Step 6 is marked as having no red row. The
 effect row's names do not change.
+
+---
+
+# Steps 2 and 3 — the effect rows and the ownership summaries in the source
+
+2026-12-11, 3:50–5:00 PM ET. Tree: `ts/unit-3` at `33b8180c6` plus this commit's changes (main `118cc688a50` below it). Tools: the dev image
+`src/vs/kernel/wasm/valuescript-dev.wasm` under `src/engine/aot/out/vs-embed-native` (THE SESSION), and the shipped
+pair (builder `53e611a8919c290b`) under `bin/vs`. Every row below was run in this session ("verified here") unless it
+says "cited".
+
+## 9. The purity reference: `inferPurity` traps, so the gate is the reference
+
+The red test compared the projection with `vs.macros/inferPurity`. Called from a user program on the shipped pair it
+traps (`inferpurity-trap.txt`, 4:04:56 PM ET):
+
+```
+$ bin/vs run pi.vs        # (println "PI" (vs.macros/inferPurity (vs.reader/read-string "(+ 1 2)" nil) nil) …)
+vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed
+  0: program/flen  1: leg:host.property-get  2: vs.macros/-obj  3: vs.macros/readFusionFlags
+  4: vs.macros/purity-infer  5: vs.macros/inferPurity  6: pi.vs:2:1 · form1                      rc=134
+```
+
+It traps in the dev-image session too (`unreachable`, the same call). `purity-infer` has no caller in `src/` but its
+own recursion, so nothing ever ran it on wasm. The live gate is F1's `f1-purity`, so the table was measured against
+it, a form a row, in the session (`f1-gate-rows.txt`): `(f1-purity form (f1-locals0) (nsc-new nil))` beside
+`(eo-purity-of-form form)`.
+
+| | forms | gate | projection |
+|---|---|---|---|
+| agree, pure | `(+ 1 2)` `(conj [] 1)` `(str "a" 1)` `(let [x 1] (* x x))` `(map inc [1 2])` `(mapv inc [1 2])` `(fn [x] (inc x))` `(quote (println 1))` | pure | pure |
+| agree, impure | `(swap! a inc)` `(println 1)` `(do (prn 1) 2)` `(throw (ex-info "x" {}))` `(map println [1 2])` `(rand)` `(fn [x] (println x))` `(if (pos? 1) :a (vswap! v inc))` | impure | impure |
+| agree, unknown | `(deref a)` `(foo 1)` `(fn [g] (g 1))` | unknown | unknown |
+| differ | `(reduce + 0 (range 10))`, `(reduce + 0 [1 2])` | unknown | pure |
+| differ | `(let [v (volatile! 0)] (vswap! v inc) @v)` | impure | pure |
+
+The two differences are deliberate (spec §2.1): the row instantiates `reduce`'s fn argument where F1 does not read
+it, and a cell the frame made and never let out is masked. The test's table is the nineteen agreeing rows;
+`the-deliberate-differences` pins the other two. The deftest `purity-infer-answers-are-reproduced` is rewritten as
+`the-gates-answers-are-reproduced`, with this reason in the file.
+
+## 10. The deftests, in the dev-image session
+
+The shipped pair does not carry the section, so `bin/vs test` cannot resolve its names; the section was loaded into
+the dev image form by form, and each test file run there with `clojure.test`'s three macros rewritten to counting
+defns (the assertions unchanged). The last run is a fresh session over the section exactly as committed
+(`src/vs/analyzer.vs` lines 7550–9504, 212 forms), 4:31–4:34 PM ET, rc 0, 185 s, no E row, no X row, no trapped
+part (`session-final.txt` has the command, the setup requests, the shims and the rows):
+
+| file | deftest | passed | failed |
+|---|---|---|---|
+| `u3_effect_rows_test.vs` | `representative-rows` | 14 | 0 |
+| | `cells-through-params-and-vars` | 5 | 0 |
+| | `latent-rows-instantiate-at-the-call` | 6 | 0 |
+| | `unknown-callees-are-any` | 8 | 0 |
+| | `a-frame-local-cell-is-masked` | 6 | 0 |
+| | `multi-arity-rows-are-per-arity` | 2 | 0 |
+| | `the-gates-answers-are-reproduced` | 38 | 0 |
+| | `the-deliberate-differences` | 4 | 0 |
+| | `summary-lines-round-trip` | 36 | 0 |
+| | `the-line-text-is-fixed` | 4 | 0 |
+| | `the-intrinsic-roster` | 5 | 0 |
+| `u3_ownership_test.vs` | `param-modes-and-results` | 8 | 0 |
+| | `a-recursive-group-reaches-a-fixed-point` | 1 | 0 |
+| | `binding-classes` | 9 | 0 |
+| | `a-returned-binding-makes-a-fresh-result` | 1 | 0 |
+| | `own-of-and-param-use` | 5 | 0 |
+| | `every-fn-answers-clojures` | 6 | 0 |
+| `u3_cell_map_test.vs` | `the-modi-state-is-local` | 9 | 0 |
+
+167 assertions, 0 failed. The other deftests of `u3_cell_map_test.vs` and all of `u3_in_place_test.vs` measure what
+the analyzer emits (steps 6 to 9) and were not run here; their state is §6's.
+
+The modi shape's lines, from the same run (the test's own source, `modi-src`):
+
+```
+u3.cm/step        effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk
+                  own 2 b,s -> alias:0.code.@
+u3.cm/modi-shape  effect 1 alloc,read-cell,write-cell          own 1 c -> fresh
+u3.cm/new-st      effect 1 alloc                               own 1 c -> fresh
+u3.cm/grew        effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth      own 1 b -> shared
+```
+
+`step` borrows the state and names every cell it reads and writes through it; the constructor answers a fresh map;
+the frame that calls the constructor owns the state (`F` is `:local`). Those three facts are what THE OWNED CELL
+(step 8) reads.
+
+**What the session could not exercise, and how it was stood in for.** A session-compiled fn cannot call a
+ground-served member: its name's row is a trip stub (`make-list` trapped, `vs.reader-host/sym` and
+`vs.reader/make-reader` threw or trapped out of bounds). Three idioms of the section are the analyzer's own and call
+such members; in the session each ran through a stand-in, and in a linked compiler each binds to the ground row
+analyzer.vs's other callers already use:
+
+| the section's idiom | where | the session's stand-in |
+|---|---|---|
+| `(make-list acc)` | `eo-call-unk`, `eo-thread`: a call form built to be walked | `(vs.macros/-make-list acc)` |
+| `(vs.reader-host/sym name nil)` | the same two | `(vs.macros/-sym name)` |
+| `(vs.reader/make-reader s nil)` / `(vs.reader/cursor-peek-byte rd i)` | `eo-str<?`: the byte order of `cell` entries (`wm-cursor`'s idiom, analyzer.vs `wm-leb`) | an ASCII table read with `subs` |
+
+So the byte compare through the reader's cursor has not run. Its contract is the one `wm-leb` relies on (−1 past the
+end, `<` and `-` on the raw byte); the first `vs test` on a pair that carries the section is its first run.
+
+Mistakes on the way, each mine: a driver script edited while it ran (one run's output lost), two session runs
+started at once, a namespace form ignored by the source run (every name came out `user/…`), the table kept across
+source runs (a forward reference read an earlier run's summary), a cell's own root re-homed onto "escaped" (`emit!`
+read `s,s`). Each was fixed at its producer and the run repeated; none is in the committed section.
+
+## 11. The inference over the compiler's own files
+
+`scan-rows.txt` (the first pass, 4:14–4:31 PM ET) and `scan-clean.txt` (the clean pass, below). Every top-level
+definition of a file is noted in file order, with no analysis, as `vs-def-core`'s call would note it. The section
+runs as session code, which is compiled with THE INLINER off, so a wall here compares only with another wall here.
+
+**The clean pass** (one fresh session, 4:34–4:41 PM ET, rc 0, 394 s, no E row, no trapped part): the table is
+emptied before each file; "off" is the section with `eo-intrinsic-class` redefined in the session to answer 0, "on"
+is the section as committed (the twelve-row roster).
+
+| file (tree `33b8180c6`) | definitions | arity entries | entries holding `any`, off → on | entries projecting "pure", off → on | calls read as an unknown callee, off → on | wall, on | slowest definition, on |
+|---|---|---|---|---|---|---|---|
+| `reader.vs` | 123 | 115 | 83 → 83 | 18 → 18 | 605 → 544 | 1.08 s | `vs-cond-read-select` 75 ms |
+| `macros.vs` | 633 | 633 | 618 → 607 | 14 → 25 | 1,619 → 848 | 10.8 s | `expand-by-name` 370 ms |
+| `analyzer.vs` | 1,599 | 1,519 | 1,435 → 1,311 | 78 → 181 | 18,260 → 10,586 | 40.5 s | `vs-analyze` 4.2 s |
+| `core.vs` | 2,840 | 2,837 | 2,730 → 2,730 | 106 → 106 | 13,902 → 13,902 | 22.3 s | `prog-h-xfc-sum` 200 ms |
+| `analyzer.vs` as edited (the section in it) | 1,808 | 1,698 | 1,392 | 234 | 10,753 | 122.0 s | `vs-analyze` 4.3 s |
+
+What the rows say:
+
+1. **No definition of the four files trapped the walk or ran past the session.** 5,195 definitions before the edit,
+   5,404 with the section's own.
+2. **The compiler's own rows are nearly all `any`.** Its bodies call kernel leaves by name. The twelve roster rows
+   take 42% of analyzer.vs's unknown calls (18,260 → 10,586) and move 124 of its entries off `any`; they move nothing
+   in core.vs, whose leaves are `rt-*` / `num-*` / `prog-h-*` (1,030 distinct names, none rostered). The census
+   after the roster, analyzer.vs, most frequent first: `reader-accum-push` 1,142 · `make-list` 932 · `make-vector`
+   837 · `reader-symbol-name` 773 · `reader-accum-new` 748 · `accumulator-2` 515 · `reader-symbol` 453 ·
+   `accumulator-3` 411 · `sym` 385 · `reader-symbol-ns` 337 · `js-nth` 245 · `accumulator-4` 241. core.vs:
+   `rt-nil` 1,183 · `rt-nil?` 928 · `rt-seqat` 791 · `rt-scat` 729 · `rt-accpush` 388 · `rt-passoc` 282 ·
+   `num-add` 250 · `prog-h-throwable` 202 · `rt-vcount` 188 · `rt-accnew` 178. These are the roster's open rows.
+3. **Cost.** analyzer.vs's 1,599 definitions took 40.5 s as session code, 25 ms a definition; `vs-analyze` alone
+   4.2 s. The section's own 209 definitions added 81.5 s (122.0 − 40.5). They write the frame's atoms, so their
+   rows carry many `g:` cell entries, and each entry is put in byte order through the compare that, in the session,
+   is the ASCII-table stand-in (§10): a 95-step scan a byte. How much of the 81.5 s is the stand-in was not
+   measured. No figure here is a price: the section has never run as compiled code.
+4. **The same file twice gives the same row** (`reader.vs`, both `on` rows equal).
+
+**A correction to the first pass** (`scan-rows.txt`). Its helper kept the table across scans and re-used a namespace
+name, and it puts a `declare`d name in the namespace without noting it, so in a second scan of the same name a
+forward call read the first scan's summary: `reader.vs` read `top=21` once and `top=24` otherwise. That is the scan
+helper's defect (session-only code), not the section's: `eo-infer-source` and `eo-binding-classes` empty the table
+for their run, and the call from `vs-def-core` will note a `(declare x)` as a boundary. The clean pass empties the
+table per file; its rows equal the first pass's first-use rows, and the first pass's numbers are not used in the
+spec.
+
+## 12. Tier 1, the plan, the records
+
+| what | command | result |
+|---|---|---|
+| tier 1, the section in the tree | `bash scripts/check-tier1` | `TIER1: GREEN`, 21 checks, rc 0 (4:26 PM ET with the section in; again 4:56 PM ET on the tree as committed) |
+| the stale set | `bin/vs build --plan` | `VS-BUILD stale set: 209 records in 1 files` / `corpus src/vs/analyzer.vs 209`, rc 0, 57 s, 4:42:13 PM ET: the section's 209 definitions and no other record |
+| the harvest | `bin/vs build` | rc 1, 11 min 10 s, ended 4:53:31 PM ET: `HARVEST: src/vs/analyzer.vs · minter 53e611a8919c290b · stale 1808 doubled 0`, `VS-BUILD RECORDS-CHECK: definitions 19641 · stale 1808 · doubled 0` (`harvest-red.txt`). `records/` restored afterwards; no record is in this commit |
+
+The compiler lints (`check-compiler-lints`: arity, keyword identity, capture by symbol), `check-member-arity`,
+`check-core-roster` and `check-mesh-hooks` are among tier 1's 21 checks and pass with the section in.
+
+**What the harvest showed** (`harvest-red.txt`), verified here on a fresh `.work/vs-build`:
+
+- **The section compiles under the shipped pair's builder.** The harvest session compiled all of analyzer.vs and
+  left 209 new record directories, one for each definition of the section (179 `kind=1` fns, 30 `kind=2` defs), with
+  0 E rows, 0 X rows and no trapped part. `eo-str<?`'s record names `vs.reader/make-reader` and
+  `vs.reader/cursor-peek-byte` as its leaves, and no record carries a host-method leaf (THE LINK's DROP_HC rule).
+- **The harvest cannot leave a clean tree at this pin, for any lane.** It rewrote all 1,808 records of the file, not
+  the 209 stale ones, and wrote each without its `span` line, its `deps` file and its `built/` stamps, with
+  file-absolute `pos` rows, and with the shipped pair as minter and no `cutoff=`; the records check then reads all
+  1,808 stale. For an untouched definition (`f1-qname`) the module is byte-equal to the committed one — the output is
+  reproduced, the provenance is not written. Why the harvest writes records in this shape is not known; nothing in
+  this commit's files produces a record. Unit N's lane reports the same shape for core.vs on the same tree (cited:
+  `origin/ts/unit-n`, `docs/receipts/2026-12-11-unit-n-baselines/README.md`: 10 min 16 s, exit 1, 2,840 records
+  "unverified").
+- **Nine untouched definitions are emitted differently by the shipped pair** than by the builder their records name
+  (`agg-note-def!`, `cvw-shape`, `cvw-sub-let`, `lit-typed-fields`, `rv-ctor`, `rv-sub-let`, `sc-loop-site`,
+  `tc-loop-site`, `vs-synth-variant-canon-fn`): each module gains one leaf, `vs.core/rt-vec-lit`. The other 1,590
+  modules are byte-equal. The cause is not known and it is not this commit's: none of the nine is touched.
+
+So this commit carries source, tests, spec and receipts, and no record. The 209 records are the next clean
+harvest's or the landing's re-mint to write (`docs/procedure.md` §1 step 5); `bin/vs release cut` / `push` was not
+run (it publishes to a store outside `ts/unit-3`).
+
+## 13. Not done, and blocked
+
+**Blocked, each with its command:**
+
+- **The u3 files under `vs test`.** `VS_TEST_DIR=test/xfail/type-system/u3 bin/vs test -v u3_effect_rows` →
+  `WALLED(run: form 196 vs.analyzer/eo-infer-source)`, `unresolved callees: 158 in 1 file(s)`,
+  `VS-TEST: files=1 pass=0 fail=0 walled=1`, rc 1, 40 s, 4:56:10 PM ET (`u3-effect-rows-red.txt`). The shipped pair's
+  analyzer has no `eo-*` member, so the file's first call of one trips. It turns green on the first pair linked from
+  records that carry the section, and no earlier. (`bin/vs test test/xfail/type-system/u3/u3_effect_rows_test.vs`,
+  the form `test/xfail/type-system/README.md` gives, matches no file: `VS-TEST: files=0 … (no .vs test file matched
+  under …/test)`, rc 1.)
+- **The harvest.** `bin/vs build` → rc 1, `stale 1808` (§12). Blocks: the 209 records, and so any pair linked from
+  this branch's records tree carrying the section.
+- **Steps 4, 6, 7, 8, 9** (the analyzer's own passes reading summaries): they are the analyzer's own compile, which
+  THE SESSION does not reach, so they wait for the probe pair, which waits for unit 1's.
+
+**Not done in steps 2 and 3, by decision (spec §3 says why for each):**
+
+- the call of `eo-note-def!` from `vs-def-core` (the probe pair's change list, with step 4);
+- the intrinsic roster past its twelve rows (the open rows are §11's census);
+- `own-of`'s last-use answer and the `^:pure` / `^:impure` marks (steps 6 and 4);
+- the summary transport into a record (step 5's second half: unit 1's).
+
+**Tools used that are not product.** The session was driven by scratch scripts kept outside the tree (framing the
+requests, reading the rows, rewriting `clojure.test` forms). Nothing of them is in the commit; the requests they
+sent are in `session-final.txt`.
