@@ -60,23 +60,23 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-collate 01c11e11b7b (the collation of the open branches over main 1552372af6b;
- * K6 deferred to its own landing; pair e06e56b24ed2f91d; key 6148a451a5376ef7), built by build-and-pack.sh on the lane
- * box 2026-12-10 9:31-10:36 PM ET (3934 s from a cold pack store). Fresh-clone gate: every path but detranspile (69, not
- * ported to the native front; main's gate skipped it with no wasm2wat); snapshot -e 13-15 ms, nothing compiled. Fresh
- * install: the first -e 16 ms, no build; a repeat definition is reused (fib 26 43-86 ms after fib 25). GAPS: inspect not
- * packed; a first new definition by -e compiles its C (51 s here, 330 s on main's pack). johnmn3/valuescript
- * r8-artifacts/engine-native 86361d2834a. No .zst: the .gz is three parts, its joined digest re-read from GitHub. */
-#define ENGINE_PREBUILT_PIN_COMMIT "86361d2834a3b1a5ec862338de7ed8d1cea23b9e"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/86361d2834a3b1a5ec862338de7ed8d1cea23b9e"
+/* linux-x86_64: the pack of disp-1207/c-collate 8763bdc575e (the arity row's allocation fix landed over the collation:
+ * pair 53e611a8919c290b, core cf866ccfc73f4e3a, kernel 9a8f580b; key a062e266160ea234), built by build-and-pack.sh on
+ * the lane box 2026-12-11 (1459 s over the last pack's store). Fresh-clone gate: the same rows as 01c11e11b7b's pack —
+ * every path but detranspile (69, not ported to the native front) and inspect (skipped: atom.broker not checked out);
+ * snapshot -e 13-14 ms, nothing compiled. GAPS: inspect not packed; a first new definition by -e compiles its C.
+ * johnmn3/valuescript r8-artifacts/engine-native ed734ea89eb. No .zst: the .gz is three parts, its joined digest re-read
+ * from GitHub. */
+#define ENGINE_PREBUILT_PIN_COMMIT "ed734ea89eb277a575ea5b9ad283dd23cd729cc2"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ed734ea89eb277a575ea5b9ad283dd23cd729cc2"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "f5e2c39a70570699ffb420d8d8878084695b1acb7397233fd3263856198e81a2"
+#define ENGINE_PREBUILT_GZ_SHA256 "80036072af88e213e451e06e1b9bcac1b8e97a352c02a08370708629936b19f8"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "fda2e71eda33047dab967375f7b0e36bdc27b14924ced749d6eb25d082abbbbd" /* raw tar 1,023,078,400 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "6148a451a5376ef7"
+#define ENGINE_PREBUILT_SHA256 "f838ddb5d68b2e8ec6bd7ab72300667c9a8f0abda9b402dd83e55c0a9b9782ad" /* raw tar 1,044,848,640 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "a062e266160ea234"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
