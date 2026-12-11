@@ -103,6 +103,20 @@ mints clean.
   language's core, and "core=vs" joins its key. Probe 5 (MEASURED): the front was rebuilt by trap 1 in 3 m 51 s
   (12:19–12:23 PM ET); the build tool then compiled in about 5 m 17 s (12:23:41–12:28:58 PM ET), and the stale set was
   14 records in 3 files.
+- Probe 5 then failed at 12:53 PM ET, "session-start did not compile": the same giant, now in session-start (30.2 MB on
+  the default core). 94a03832fb5 and 8f247eedf87 send every tool that vs-build compiles through TOOL-CORE (VS_CORE=vs).
+  That covers session-start, kernel-encode, wat-port in both legs, kernel-records, the kernel-wasm leg's tools, tool!
+  and speed-probe, and "core=vs" joins tool-key. The front's own tools in run.vs (edit, inspect, repl) are not on this
+  path and were not changed. Probe 6 (MEASURED, 12:56–1:08 PM ET, 94a03832fb5): the build tool compiled (about 5.7 min),
+  and session-start compiled to 9.0 MB in about 3.5 min (it was 30.2 MB). The build then failed at both legs:
+  - corpus: the harvest session dies at its first request, `inst 1 bundle.vsrb` (2,804,226 B; 1,653 records, 565
+    templates), with "memory fault at wasm address 0x3110000 in linear memory of size 0x3110000" in the pair image
+    53e611a8 (src/vs/kernel/wasm/valuescript.wasm, main's committed pair), rc 134. It reproduces in about 10 s, with
+    or without VS_CORE=vs, and for analyzer.vs or core.vs alone:
+    `src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ .work/vs-build/session-start.wasm --root $PWD/.work/layout --work <w> harvest $PWD/.work/layout/vs/src/vs/core.vs=src/vs/core.vs`.
+    Not diagnosed. Next step: the same harvest against main's records, to tell whether this branch's records (the
+    re-minted cohost family and the resolve edits) or the bundle/inst path is the producer.
+  - kernel: "kernel-census: begin 69381, end 71431, length 70958" for vars.vs (census-vars.log). Not diagnosed.
 
 ## Open (in order)
 
