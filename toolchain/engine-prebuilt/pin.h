@@ -60,23 +60,21 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-collate 8763bdc575e (the arity row's allocation fix landed over the collation:
- * pair 53e611a8919c290b, core cf866ccfc73f4e3a, kernel 9a8f580b; key a062e266160ea234), built by build-and-pack.sh on
- * the lane box 2026-12-11 (1459 s over the last pack's store). Fresh-clone gate: the same rows as 01c11e11b7b's pack —
- * every path but detranspile (69, not ported to the native front) and inspect (skipped: atom.broker not checked out);
- * snapshot -e 13-14 ms, nothing compiled. GAPS: inspect not packed; a first new definition by -e compiles its C.
- * johnmn3/valuescript r8-artifacts/engine-native ed734ea89eb. No .zst: the .gz is three parts, its joined digest re-read
- * from GitHub. */
-#define ENGINE_PREBUILT_PIN_COMMIT "ed734ea89eb277a575ea5b9ad283dd23cd729cc2"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ed734ea89eb277a575ea5b9ad283dd23cd729cc2"
+/* linux-x86_64: the pack of disp-1207/c-hydrate 5e1d0195a2f (key 16b48fbb319ef17d) — the release tool of the fast
+ * no-change hydrate (toolchain/release.pin 4c54820257557a8d). build-and-pack.sh on the lane box, 1081 s. Fresh-clone gate:
+ * the same rows as the previous pack (detranspile exit 69, not ported; inspect skipped); snap -e 19-29 ms, compiled=no.
+ * johnmn3/valuescript r8-artifacts/engine-native 5d68275b841. No .zst: the .gz is three parts, its joined digest re-read
+ * from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "5d68275b8412ece451c05cb2998465ea49dc1d4d"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/5d68275b8412ece451c05cb2998465ea49dc1d4d"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "80036072af88e213e451e06e1b9bcac1b8e97a352c02a08370708629936b19f8"
+#define ENGINE_PREBUILT_GZ_SHA256 "7b159a0f8a0858f2584e2805ae204082fa21d8658b3dd69651f92cb048e5d1d6"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "f838ddb5d68b2e8ec6bd7ab72300667c9a8f0abda9b402dd83e55c0a9b9782ad" /* raw tar 1,044,848,640 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "a062e266160ea234"
+#define ENGINE_PREBUILT_SHA256 "08e0683a65aecfcb0d844a36258bea771c4615e8b279fd59b056281741a20745" /* raw tar 1,029,703,680 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "16b48fbb319ef17d"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
