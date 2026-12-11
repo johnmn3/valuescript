@@ -1444,6 +1444,19 @@ The front [packs] (`src/vs/main/build.vs`, `run.vs`, `test.vs`; `src/vs/toolchai
   edits emit and assemble; neither has executed.
 - Not run: the analyzer and front edits. The dev image's kernel has no `__vs-long-overflow-throw?` row, so a dev
   session cannot answer the new `ovf-throw?`; the pair is its first execution.
+- On the shipped pair `53e611a8919c290b` with this branch's front (rebuilt by the launcher), 6:48–6:52 PM ET:
+  - `bin/vs compile test/xfail/type-system/un/mode_keys.vs -o <scratch>/mode_keys.wasm`: rc 0, 5,469,877 B. Its first
+    compile stopped at `X 2 0 4305 No such namespace: System` (rc 75): the file was in a `vs.` namespace, which
+    resolves no Java name without the marker. Renamed `un-mode-keys` (`fd278b482`). The program has not been run: on
+    the shipped pair the word is ignored and the form is an unresolved symbol, so its rows mean nothing there.
+  - `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test -v un_mode_test`: `FAIL un_mode_test.vs (31 passed, 4
+    failed)`. The verb prints no row detail; four failures is the count of the rows that ask the shipped analyzer to
+    refuse the form (it answers an unresolved symbol, not the flag), and it is not read row by row.
+- **CORRECTION of every command line above that reads `bin/vs test test/xfail/type-system/un/<file>`** (pair 1's,
+  pair 2's and this entry's "What the pair must show"). MEASURED 6:48 PM ET: that command answers `VS-TEST: files=0
+  pass=0 fail=0 walled=0 (no .vs test file matched under <tree>/test)`, rc 1 — `test/xfail` is outside the default
+  suite (`test/.vs-test-fixtures`). The command is `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test [-v]
+  [--long-overflow throw] <name>`. `test/vs/pscr_agg_test.vs` is in the suite: `bin/vs test pscr_agg_test`.
 
 **Not covered, named** (read in the sources, not run):
 - A `^{:vs/repl true}` program's own `eval` at run time compiles in the default mode whatever the program was
@@ -1472,7 +1485,7 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
 `main/help.vs`, `toolchain/session.vs`, `toolchain/records.vs`.
 
 **What the pair must show** (run on it, in this order, each alone):
-1. `bin/vs test test/xfail/type-system/un/un_doors_test.vs`, `… un_table_mode_test.vs`, `… un_semantics_test.vs`,
-   `… un_mode_test.vs`, each again with `--long-overflow throw`; `bin/vs test test/vs/pscr_agg_test.vs`.
+1. `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test <name>` for `un_doors_test`, `un_table_mode_test`,
+   `un_semantics_test`, `un_mode_test`, each again with `--long-overflow throw`; `bin/vs test pscr_agg_test`.
 2. `mode_keys.vs` (its two commands are in its header).
 3. `bin/vs bench test/perf/scoreboard/num_rows.clj`, against N.0's board, the gap to the JVM first.
