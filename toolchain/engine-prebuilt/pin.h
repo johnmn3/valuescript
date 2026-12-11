@@ -8,24 +8,24 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of disp-1207/c-collate 01c11e11b7b (key 6148a451a5376ef7), the same sources as linux-x86_64's,
+/* darwin-aarch64: the pack of disp-1207/c-collate 8763bdc575e (key a062e266160ea234), the same sources as linux-x86_64's,
  * CROSS-BUILT ON LINUX — no Mac and no CI (John 2026-12-08: build the Mac engine from the wasm toolchain). The programs by
- * build.c's cross mode, the 36 modules and 2498 tier-up objects by `vs-aot --cross-pack` over the Linux pack's module C,
- * compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through cc-wasm-boot and linked by ld64.lld (ad-hoc signed)
- * against the macOS headers and libSystem stubs zig ships, used as files only (John 2026-12-08: "Yes"). Every module.so
- * and .o is Mach-O arm64; every module and object key equals the Linux pack's. GAPS: not yet run on a Mac; inspect not
- * packed. johnmn3/valuescript r8-artifacts/engine-native 85400cda180. No .zst: the .gz is three parts, its joined digest
- * re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "85400cda1808318e54176233a770f438aeb6418e"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/85400cda1808318e54176233a770f438aeb6418e"
+ * build.c's cross mode (the engine unchanged since 01c11e11b7b), the 37 modules and 2498 tier-up objects by `vs-aot
+ * --cross-pack` over the Linux pack's module C, compiled by clang.wasm AArch64 (r8-artifacts/llvm-wasm) through
+ * cc-wasm-boot and linked by ld64.lld (ad-hoc signed) against the macOS headers and libSystem stubs zig ships, used as
+ * files only (John 2026-12-08: "Yes"). Every module.so and .o is Mach-O arm64; every module and object key equals the
+ * Linux pack's. GAPS: not yet run on a Mac; inspect not packed. johnmn3/valuescript r8-artifacts/engine-native
+ * cd9c44ef581. No .zst: the .gz is three parts, its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "cd9c44ef581e36b08e431c1e3a070cf6a797c4fa"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cd9c44ef581e36b08e431c1e3a070cf6a797c4fa"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "6c7233ad5a42315dae1e22fb87496bb7f58a29b4140de72ed18f754462da1c30"
+#define ENGINE_PREBUILT_GZ_SHA256 "638e1ddcd3eb5e0d78db46846fb05f98075438a6800f517b3d58a12232d70c1a"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "ff79690304eba069ea29ae3c9d4a83737baa1f6a660f418dc8ed81a6f56c2052" /* raw tar 960,460,800 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "6148a451a5376ef7"
+#define ENGINE_PREBUILT_SHA256 "8211369a2bd50b04d01bb89f2b8d863cb69dbb5a938ec1744606328e393f7374" /* raw tar 981,084,160 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "a062e266160ea234"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
