@@ -13,6 +13,9 @@ it builds inference that gives every definition a type:
   checks, and small tagged unions.
 - `Any` with a recorded reason for anything it cannot type.
 
+The types describe **one number model, Clojure's** (PLAN §9 point 8, decided 2026-12-11). The `{:vs/lang true}` JavaScript-number
+model exists today and is described here as a fact about the tree (§1, §2.9). It is not a second mode the types carry.
+
 Inference runs inside the analyzer, per root form, in THE SESSION. Each definition's summary is written into its record
 as one `type` line, inside the record's digest, so the provenance rule covers it. Nothing reads the facts yet. The
 correctness bar is that the pair built with the facts is byte-identical in code to the pair built without them.
