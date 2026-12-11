@@ -60,23 +60,23 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of disp-1207/c-first-run 91864228676 (B's units 10 and 11, b-u1011 67248cebc8a, merged over
- * main 79d285b4195; unit 10 changes the engine: vs-load.c, vs-bridge.h, vs-term.h; key bf6cdbaedc46f784), built by
- * build-and-pack.sh on the lane box 2026-12-08 5:22-5:36 PM ET (857 s; 39 modules; the engine programs rebuilt from
- * these sources). Fresh-install check: THE PREPARE once on the first -e (33.4 s, no module compiled), then -e 17-19 ms
- * and REPL 35 ms; fib 25 by -e tiers up from the pack's objects and runs native at 25 ms. GAPS: inspect not packed.
- * johnmn3/valuescript r8-artifacts/engine-native e0cc8547972. No .zst: the .gz is three parts, its joined digest re-read
- * from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "7b073f22d1129806e818de4f64ab709a07f324be"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/7b073f22d1129806e818de4f64ab709a07f324be"
+/* linux-x86_64: the pack of disp-1207/c-collate 01c11e11b7b (the collation of the open branches over main 1552372af6b;
+ * K6 deferred to its own landing; pair e06e56b24ed2f91d; key 6148a451a5376ef7), built by build-and-pack.sh on the lane
+ * box 2026-12-10 9:31-10:36 PM ET (3934 s from a cold pack store). Fresh-clone gate: every path but detranspile (69, not
+ * ported to the native front; main's gate skipped it with no wasm2wat); snapshot -e 13-15 ms, nothing compiled. Fresh
+ * install: the first -e 16 ms, no build; a repeat definition is reused (fib 26 43-86 ms after fib 25). GAPS: inspect not
+ * packed; a first new definition by -e compiles its C (51 s here, 330 s on main's pack). johnmn3/valuescript
+ * r8-artifacts/engine-native 86361d2834a. No .zst: the .gz is three parts, its joined digest re-read from GitHub. */
+#define ENGINE_PREBUILT_PIN_COMMIT "86361d2834a3b1a5ec862338de7ed8d1cea23b9e"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/86361d2834a3b1a5ec862338de7ed8d1cea23b9e"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "10b20479993c2df4455485c262243a09563edc251a18cedf979dc34f9caca871"
+#define ENGINE_PREBUILT_GZ_SHA256 "f5e2c39a70570699ffb420d8d8878084695b1acb7397233fd3263856198e81a2"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "f719eb3bbbcc85c50b5cfc6ed814267a44c42bb01899477fb7ac0f85e47c22dc" /* raw tar 983,746,560 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "bb1d6d8872a9e4ae"
+#define ENGINE_PREBUILT_SHA256 "fda2e71eda33047dab967375f7b0e36bdc27b14924ced749d6eb25d082abbbbd" /* raw tar 1,023,078,400 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "6148a451a5376ef7"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
