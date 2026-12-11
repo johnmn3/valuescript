@@ -1127,33 +1127,80 @@ static void recipe_hash(char out[65]) {
   );
   sha_str(line, out);
 }
+/* MemAvailable in MB (Linux), half of hw.memsize (macOS), 0 when unknown */
+static long mem_avail_mb(void) {
+  long mb = 0;
+#if defined(__APPLE__)
+  { int64_t m = 0; size_t L = sizeof m; if (sysctlbyname("hw.memsize", &m, &L, 0, 0) == 0) mb = (long) (m >> 21); }
+#elif !defined(_WIN32)
+  FILE *mi = fopen("/proc/meminfo", "r");
+  if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { mb = kb >> 10; break; } fclose(mi); }
+#endif
+  return mb;
+}
+/* one compile's memory, MB: the wasm compiler ~384 (precompiled .cwasm, mapped and shared: 81-170 MB a file, ~0.5 GB
+ * JIT-cached); a host cc1 ~512. MEASURED (2026-12-11 ~2:12-4:28 PM ET, this 8-core 16 GB box): 37 cc1 at once, ~340 MB
+ * each (one build's 8 per vs-aot, times the several vs-aot builds the K6 probe's harvest, kernel leg and their
+ * sessions ran side by side), ~13 GB with vs-load and a harvest's wasmtime: the box stopped answering for 2 h 15 m */
+static long job_mb(void) {
+  const char *c = cc_name(), *b = strrchr(c, '/');
+  b = b ? b + 1 : c;
+  return (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) ? 384 : 512;
+}
+static long cores(void) {
+  long n = sysconf(_SC_NPROCESSORS_ONLN);
+  return n < 1 ? 1 : n;
+}
 static int jobs_default(void) {
   const char *v = getenv("VS_AOT_JOBS");
   long n = v && *v ? strtol(v, 0, 10) : 0;
   if (n > 0) return (int) n;
-  n = sysconf(_SC_NPROCESSORS_ONLN);
-  if (n < 1) n = 1;
-  /* the wasm compiler's memory: JIT-cached it took ~0.5 GB a compile (MEASURED 2026-12-01: 8 at once on a busy 16 GB box
-   * drew the OOM killer at 06:11 and 06:14 ET); precompiled (cc-wasm-boot's .cwasm, mapped and shared) 81 MB for a
-   * typical front file, 170 MB for the largest. So: every core, but no more than one per 384 MB available (Linux:
-   * MemAvailable; macOS: half of hw.memsize) — the first run's 1,336-file front took 611 s at a fixed 4 */
+  n = cores();
+  /* every core, but no more than one compile per job_mb() of available memory (the first run's 1,336-file front took
+   * 611 s at a fixed 4); memory unknown: 4 for the wasm compiler, every core for a host cc, as before */
   {
-    const char *c = cc_name(), *b = strrchr(c, '/');
-    b = b ? b + 1 : c;
-    if (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) {
-      long mb = 0;
-#if defined(__APPLE__)
-      { int64_t m = 0; size_t L = sizeof m; if (sysctlbyname("hw.memsize", &m, &L, 0, 0) == 0) mb = (long) (m >> 21); }
-#else
-      FILE *mi = fopen("/proc/meminfo", "r");
-      if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { mb = kb >> 10; break; } fclose(mi); }
-#endif
-      if (mb > 0) { long m = mb / 384; if (m < 1) m = 1; if (n > m) n = m; }
-      else if (n > 4) n = 4;
-    }
+    long mb = mem_avail_mb();
+    if (mb > 0) { long m = mb / job_mb(); if (m < 1) m = 1; if (n > m) n = m; }
+    else if (n > 4 && job_mb() == 384) n = 4;
   }
   return (int) n;
 }
+/* THE BOX'S COMPILE SLOTS: jobs_default bounds one build, but a build spawns sessions that run their own builds side by
+ * side, each with its own bound (the 37 cc1 above). A compile holds one of cores() slot files under <cache>/.cc-slots,
+ * flock'd (the lock dies with the process that holds it, so a killed build frees its slots), so every vs-aot on the box
+ * shares cores() compiles at once; a new compile beside running ones also waits for job_mb() of available memory.
+ * VS_AOT_JOBS set: the caller's own count, no slots. */
+#ifndef _WIN32
+#include <sys/file.h>
+static int slot_take(int block) {
+  static char dir[4200];
+  static int ready = -1;
+  if (ready < 0) {
+    const char *v = getenv("VS_AOT_JOBS");
+    char c[4096];
+    if (v && *v) { ready = 0; return -2; }
+    cache_dir(c, sizeof c);
+    snprintf(dir, sizeof dir, "%s/.cc-slots", c);
+    mkdirs(dir);
+    ready = 1;
+  }
+  if (!ready) return -2;
+  long n = cores();
+  for (;;) {
+    for (long i = 0; i < n; i++) {
+      char p[4300];
+      snprintf(p, sizeof p, "%s/slot-%ld", dir, i);
+      int fd = open(p, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+      if (fd < 0) return -2; /* no slot files: unbounded, as before */
+      if (flock(fd, LOCK_EX | LOCK_NB) == 0) return fd;
+      close(fd);
+    }
+    if (!block) return -1;
+    usleep(200000);
+  }
+}
+static void slot_give(int fd) { if (fd >= 0) close(fd); }
+#endif
 static char **list_c(const char *dir, int *count) {
   char **v = 0;
   int n = 0, cap = 0;
@@ -1220,6 +1267,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   pid_t *pid;
   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
   double *tstart, lastdone;
+  int *slot;
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -1232,8 +1280,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   pid = calloc(n, sizeof *pid);
   retried = calloc(n, 1);
   tstart = calloc(n, sizeof *tstart);
+  slot = malloc(n * sizeof *slot);
+  if (slot) for (int i = 0; i < n; i++) slot[i] = -2;
   lastdone = now_ms();
-  if (!objs || !fin || !pid || !retried || !tstart) die(71, "memory", "out of memory");
+  if (!objs || !fin || !pid || !retried || !tstart || !slot) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
@@ -1313,6 +1363,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[k], 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
+#ifndef _WIN32
+      slot[k] = slot_take(1);
+#endif
       pid[k] = spawn(argv, log, 0);
       tstart[k] = now_ms();
       if (pid[k] < 0) { bad = k; break; }
@@ -1323,6 +1376,14 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       size_t len = strlen(srcs[next]) - 2;
       size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
       if (objs[next]) { next++; continue; } /* from the object cache */
+#ifndef _WIN32
+      { /* a box slot, and beside running compiles the memory for one more; none running: wait for a slot */
+        long mb = running > 0 ? mem_avail_mb() : 0;
+        if (running > 0 && mb > 0 && mb < job_mb()) break;
+        slot[next] = slot_take(running == 0);
+        if (slot[next] == -1) break;
+      }
+#endif
       objs[next] = malloc(m);
       if (!objs[next]) die(71, "memory", "out of memory");
       if (fin[next]) snprintf(objs[next], m, "%s.tmp.%ld", fin[next], (long) getpid());
@@ -1368,6 +1429,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
+#ifndef _WIN32
+        slot_give(slot[k]);
+        slot[k] = -2;
+#endif
         if (WIFEXITED(st) && WEXITSTATUS(st) == 0) progress(++ndone, n - hits, t0);
         int killed = WIFSIGNALED(st);
         if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
