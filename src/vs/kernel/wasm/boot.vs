@@ -15207,7 +15207,7 @@
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
-                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0
+                  nsp 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0 ssh 0 ssi 0 sri 0
                   udo 0 sl 0 sj 0 sk 0]
          (wasm/set! tr (ses_now ss))
          (wasm/drop (program/srcbegin name 0 src 0))
@@ -15289,7 +15289,18 @@
                  (wasm/set! sk (wasm/- (program/uzp1 (program/fc un)) pnf))   ;; forms inserted, less the one replaced
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
-                 (wasm/set! nsp -1)
+                 ;; THE DEFN'S VAR KEEPS THE CACHE (analyzer.vs ses-defn-store, the one unroll of two forms that is no
+                 ;; `do`): its first form is the reader form's own definition, `(clojure.core/defn f …)`, so it keeps that
+                 ;; form's span; the store form after it has none; every later form's reader index is one less per such
+                 ;; store (ssh: the stores before the last, ssi: the last store's index + 1, sri: the form's reader index).
+                 ;; MEASURED before (2026-12-11 ~5:10 PM ET, the corpus harvest of src/vs/core.vs, main 0b3ad8fd4e0 and the
+                 ;; K6 branch alike): no K row at all — the first bare defn set nsp -1 and the request compiled without the
+                 ;; cache, so every harvested record lost its `span` and `deps` and RECORDS-CHECK read 14,062 unverified
+                 (wasm/if (wasm/bit-and (wasm/zero? udo) (wasm/= sk 1))
+                   (wasm/do
+                     (wasm/when ssi (wasm/set! ssh (wasm/+ ssh 1)))
+                     (wasm/set! ssi (wasm/+ pfi 2)))
+                   (wasm/set! nsp -1))
                  (wasm/when (wasm/zero? udo)
                    (wasm/set! sl (program/accnew))
                    (wasm/set! sj pfi)
@@ -15312,14 +15323,15 @@
              (wasm/set! hd 0)
              (wasm/set! nerr0 nerr)
              (wasm/when (wasm/zero? dcl) (wasm/set! hd (ses_defhead ss pf)))
-             (wasm/when (wasm/= nsp pnf)
+             (wasm/set! sri (wasm/- (wasm/- pfi ssh) (wasm/if (wasm/bit-and (wasm/not= ssi 0) (wasm/>= pfi ssi)) 1 0)))
+             (wasm/when (wasm/bit-and (wasm/> nsp 0) (wasm/bit-and (wasm/not= (wasm/+ pfi 1) ssi) (wasm/< sri nsp)))
                (wasm/when hd
                  (wasm/set! ck   ;; " sd ns/name"
                    (ses_key stg ss 543453984 (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404))
                      (runtime/runtime_sym_name (wasm/i32-load ss :offset 1440))))
                  (wasm/set! ce
-                   (ses_hit ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
-                     (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) ck))
+                   (ses_hit ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl sri 3))))
+                     (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl sri 3)))) ck))
                  (wasm/when ce
                    ;; a C-answered def binds its name in the namespace as stage 2 would have (vs.analyzer/ns-add-def): a
                    ;; later form naming it bare resolves (U4.4-S3 step 4, MEASURED: after `load analyzer.vs` answered 905 C
@@ -15477,8 +15489,8 @@
              ;; a cacheable form compiled whole keeps its entry (a defmacro's too: its def's generation bumped above, so
              ;; exactly the entries that name it as a macro edge miss)
              (wasm/when (wasm/bit-and (wasm/not= ck 0) (wasm/= nerr nerr0))
-               (ses_put stg ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
-                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) ck rec0 (wasm/- (ses_nrec stg) rec0) deps
+               (ses_put stg ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl sri 3))))
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl sri 3)))) ck rec0 (wasm/- (ses_nrec stg) rec0) deps
                  (program/gapname (program/fnth pir 0))))
              ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
              ;; request expands in the same request's later forms. Under `exec` (ss+1500: exec and not `units`), an `eval`
