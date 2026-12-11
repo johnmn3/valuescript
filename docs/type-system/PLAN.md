@@ -182,7 +182,11 @@ to wasm number semantics, then clojure number semantics, then cljs semantics." T
   guest may not see (U8 §1 measured `VS_ZH`, `VS_SBV`, `VS_KSR`, `VS_PAR` never reaching the compiler; `build.vs`
   `guest-env-args`). The mode is part of every compiled definition's key, so code built under one mode is never
   served under the other (CLAUDE.md, "Compiled code is keyed by definition"); a program, its records and its packs
-  carry one mode. The per-operation rows and the scoreboard run under both, side by side.
+  carry one mode. The per-operation rows and the scoreboard run under both, side by side. The mode reaches the program's own
+  code; the shipped core is compiled once, in the default mode, so under `throw` a core function's own arithmetic still
+  wraps (UN §7 Q7). The comparison therefore measures the program's arithmetic; a `throw` core is a second build per
+  host, made only if that comparison calls for it. Casts (`long`, `int`, `short`, `byte`) take the wasm instruction's
+  answer, wrap or saturate, by this order (UN §7 Q5).
 
 This is the answer that costs least after nativization: vs-aot turns each module into C and then native code
 (`src/engine/aot/vs-aot.c`), where a wrapping add, sub or mul is one machine instruction with no branch, and a

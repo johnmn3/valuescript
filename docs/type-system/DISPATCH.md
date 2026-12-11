@@ -9,7 +9,7 @@ push their work to their own branch, with the change list frozen before any prob
 
 | unit | spec | tests | can start now | waits on | done bar (the spec's own) | needs |
 |---|---|---|---|---|---|---|
-| N — one number system | `UN-one-number-system.md` | `un/` | yes, all of it | — | no source file carries the marker; one number path; every number row at or under the JVM; the per-op rows agree with the JVM | landing L1 (fast paths), landing L2 (corpus moved, marker removed); front sources with packs |
+| N — one number system (wasm, then Clojure, then CLJS; `--long-overflow wrap\|throw`) | `UN-one-number-system.md` | `un/` | yes, all of it | — | no source file carries the marker; one number path; every number row at or under the JVM; the per-op rows agree with the JVM | landing L1 (fast paths), landing L2 (corpus moved, marker removed); front sources with packs |
 | 1 — types as facts | `U1-types-as-facts.md` | `u1/` | steps 1–5 (trace, syntax, table, prelude, inference) | N, for typing the corpus (steps 6–8) | every corpus definition has a type or Any with a reason, in its record | probe pair; landing with packs (records, front sources) |
 | 2 — unboxing from types | `U2-unboxing.md` | `u2/` | step 0 (fresh hand gates) | 1 (the table) | the rung reads the table; no 0xF2 / 0xF3 test outside it; targets restated at step 0 | probe pair; kernel port (`u.t<k>`); landing |
 | 3 — effects and ownership | `U3-effects-ownership.md` | `u3/` | step 1 (measure) | 1 | effect rows replace `f1-purity`; modi's state takes the in-place path | probe pair; landing |

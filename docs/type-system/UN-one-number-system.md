@@ -1,7 +1,7 @@
 # Unit N — one number system, at full speed
 
 Written 2026-12-11, 11:00 AM–12:30 PM ET, from the dev branch head (later than `73cc31ba0f2`; main `0b3ad8fd4e0` plus
-docs); revised 12:40–1:30 PM ET at `9353b831bf1` for the layer ruling (wasm, then Clojure, then ClojureScript). Every file:line below was read at that tree. Where a claim was not checked by reading or running, it says NOT
+docs); revised 12:40–1:30 PM ET at `9353b831bf1` for the layer ruling (wasm, then Clojure, then ClojureScript), and 1:50–2:30 PM ET for the overflow mode as a compile option (§2.4a). Every file:line below was read at that tree. Where a claim was not checked by reading or running, it says NOT
 VERIFIED. No time estimate is given (rule 19).
 
 ## 0. The unit in one paragraph
@@ -12,7 +12,7 @@ categories, `count` and `subs` in bytes), and every other namespace gets Clojure
 the shims and the apps are written in the first; user programs run in the second. Unit N replaces both with one model,
 in every namespace, decided op by op in John's order: **wasm's instruction where the operation is one, then Clojure's
 (JVM 1.12), then ClojureScript's**. So `+ - * inc dec` on longs wrap (`i64.add/sub/mul`) and throw nothing; overflow
-checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`); `/` keeps Clojure's Ratio; `=`, `hash` and
+checking is asked for by name (`clojure.math/add-exact`, `Math/addExact`), or for a whole program by the compile option `--long-overflow throw` (§2.4a); `/` keeps Clojure's Ratio; `=`, `hash` and
 printing are Clojure's; strings count chars. A long is an `i64` and a double an `f64` wherever its type is known, and a
 block is built only where a number is stored (B9). After nativization (vs-aot: wasm → C → native) a wrapping add, sub
 or mul is one machine instruction with no branch (§2.2a). Then the unit moves all marked files onto that model, file by
@@ -32,7 +32,7 @@ wasm to native code, so perhaps we want the number system to be most amenable to
 stage, but in general we'll default to wasm number semantics, then clojure number semantics, then cljs semantics."
 Still in force: no tagged word and no NaN-boxing (P3-immediates §3); no persistent layout change (P3 §4); numbers are
 typed machine words, read by views; a block only at the store boundary (B9). PLAN §9 point 4 is DECIDED by the order:
-`+ - *` keep their operands' type (never a union); integer `/` is the one value-dependent result left.
+`+ - *` keep their operands' type (never a union); integer `/` is the one value-dependent result left. And (John, 2026-12-11): "Let's make this a compile time flag option, so we can test the perf, later down the road, of both options." PLAN §3a: `--long-overflow wrap` (the default, the bare instruction) | `--long-overflow throw` (the inline overflow test, ArithmeticException "long overflow" as the JVM); a compile option, never an environment switch; part of every compiled definition's key.
 
 ## 1. What exists today
 
@@ -195,7 +195,8 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
 
 **The deliberate differences from the JVM**, each named in the landing (§3 N.6):
 - **D1** `+ - * inc dec` and unary `-` on longs wrap; the JVM throws "long overflow". A program that wants the throw
-  calls the checked function by name (§2.3).
+  calls the checked function by name (§2.3), or is compiled with `--long-overflow throw` (§2.4a), under which D1 is no
+  difference: the JVM's throw, the JVM's message.
 - **D2** a double divided by zero is IEEE's answer in every form; the JVM throws when the operands are boxed.
 - **D3** `long` of an out-of-range double saturates; the JVM throws.
 - **D4** `int` of an out-of-range long wraps, of an out-of-range double saturates; the JVM throws "integer overflow".
@@ -215,7 +216,7 @@ does not return, so a call of one is followed by `unreachable`.
 
 | op | wasm the emitter writes | today | change |
 | --- | --- | --- | --- |
-| `(+ a b)` `(- a b)` `(* a b)` | `a b i64.add` / `i64.sub` / `i64.mul` — nothing else | `w5-emit-long-checked` 5419 (op, then `w5-emit-ovf-flag`, then an arm that boxes both operands and calls the row); F3r (`w5-range-safe-env?`, 5407) drops the flag when intervals allow | ops 1–3 emit as ops 6–8 (the `unchecked-*` arms) do. The overflow arm, E1's window test and F3r's consult leave `+ - *`; they serve the checked functions only |
+| `(+ a b)` `(- a b)` `(* a b)` | `a b i64.add` / `i64.sub` / `i64.mul` — nothing else | `w5-emit-long-checked` 5419 (op, then `w5-emit-ovf-flag`, then an arm that boxes both operands and calls the row); F3r (`w5-range-safe-env?`, 5407) drops the flag when intervals allow | ops 1–3 emit as ops 6–8 (the `unchecked-*` arms) do. Under `--long-overflow wrap` the overflow arm, E1's window test and F3r's consult leave `+ - *` and serve the checked functions; under `throw` they stay (§2.4a, the two sequences) |
 | `(inc a)` `(dec a)` `(- a)` | `a i64.const 1 i64.add` · `i64.sub` · `i64.const 0 a i64.sub` | `w5-emit-long-checked` sargc 1; `w5-emit-rung-neg` | bare, as ops 9–10 |
 | T1's carry | the same bare op | T1's door adds through `w5-emit-long-checked` (twin `d-long-checked`, backend.vs:843) | drops the overflow arm with it |
 | checked by name: `num-addx` `num-subx` `num-mulx` `num-negx` (§2.3) | `a b i64.add local.tee r  a r i64.xor  b r i64.xor  i64.and  i64.const 0 i64.lt_s  if call $lovf unreachable end  local.get r`; sub's flag `((a^b)&(a^r)) < 0`; mul behind E1's window test, then the exact test; F3r drops the flag where it can | no rung arm: three shim frames and a row (§1.2) | new rung ops reading `w5-emit-ovf-flag` / `w5-emit-mul-fits`, the slow arm a call of `$lovf` with no operands |
@@ -322,6 +323,72 @@ is now the same as the plain operator's.
   `$div0` is called by every inline integer division's zero arm; `$lovf` and `$iovf` only by the named checked
   functions' inline arms.
 - **Mode 0** (`nr_ovf` "integer overflow" on `+ - *`) then has no caller; it is deleted in the same edit.
+
+### 2.4a The overflow mode, a compile option (owner: this unit; PLAN §3a; John, 2026-12-11)
+
+`--long-overflow wrap` (the default) and `--long-overflow throw` choose what `+ - * inc dec` and unary `-` on longs do
+in the program being compiled. Everything else in §2.1 is the same in both modes: `quot` of MIN by -1 is MIN (the
+`b == -1` arm; the JVM does not throw there either), a division by zero throws, the casts of D3–D5 wrap and saturate
+(§7 Q5), the checked functions throw, `unchecked-*` wrap. D1 is the only row the mode changes: under `throw` it is not a
+difference from the JVM.
+
+**Where it is parsed.** The front's verb specs in `src/vs/main.vs` (a front source: [packs]): `compile-specs` (290),
+`test-specs` (354), the run and eval arm (`file-verb`, 611; its loop at 245-257 reads `--max-threads` and `--workers`
+the same way), `-e`'s parse (280-286, today `quiet-spec` only) and the `bench` verb (629-632, which hands its args to
+`vs.main.run` bench-run) each gain `[nil "--long-overflow MODE" "wrap (the default) or throw"]`; any other word is
+refused as an unknown value. `help.vs` (`vs compile …` at 26) names it on each verb. The parsed value goes into the
+verb's opts as `:long-overflow` (`"wrap"` when absent), and from there into the compile's `flags` map
+(`compile-file*`, build.vs:2186: `{:smap … :debug … :validate …}`).
+
+**How it reaches the compiler.** Not through `guest-env-args` (build.vs:250-260) or `guest-switches` (262-265): those
+are `System/getenv` reads, the path U8 §1 measured not reaching the compiler, and PLAN §3a rules the mode out of it. A
+compile runs as THE SESSION (`compile-session`, build.vs:1671: `<embedder> --exec-load abi … <image> session lazy macros
+<stem>.vs`), whose launch words are read by boot.vs's word table (boot.vs:14351-14356: `lazy` bit 1, `flushgate` 2,
+`handover` 4, `logstage` 8, `derive` 16). The mode is one more launch word, `ovfthrow` (bit 32), absent for `wrap`; the
+front adds it to the session's words for a `throw` compile (`compile-session`, `run-incremental`'s session, run.vs:100-
+140, and the test verb's). The analyzer reads the bit once into the compile context the emitter already receives
+(beside the dialect, `cljs-lowering?`), so every form of one session compiles under one mode; the emitter tests it in
+the op arms below. A session never changes mode. NOT VERIFIED: how the corpus reads a session word today (the five
+bits above are read by the kernel); N.2 reads that first, and if no path exists the bit is read through the same
+kernel accessor the `derive` bit uses.
+
+**The two sequences per op** (operands `i64` locals `a`, `b`; F3r and E1 drop the test wherever they prove the range):
+
+| op | `wrap` (default) | `throw` |
+| --- | --- | --- |
+| `(+ a b)` | `a b i64.add` | `a b i64.add local.tee r  a r i64.xor  b r i64.xor  i64.and  i64.const 0 i64.lt_s  if call $lovf unreachable end  local.get r` |
+| `(- a b)` | `a b i64.sub` | the same with `((a ^ b) & (a ^ r)) < 0` |
+| `(* a b)` | `a b i64.mul` | E1's window test (`w5-emit-mul-fits`), else `i64.mul` and the exact test (`r / b == a`, `b != 0`, not `a == -1 && b == MIN`), the slow arm `call $lovf` |
+| `(inc a)` `(dec a)` | `a i64.const 1 i64.add` · `i64.sub` | `a i64.const MAX i64.eq if call $lovf unreachable end` then the add (`MIN` for dec) |
+| `(- a)` | `i64.const 0 a i64.sub` | `a i64.const MIN i64.eq if call $lovf unreachable end` then the sub |
+| an untyped operand (the row arm) | `num-add` / `num-sub` / `num-mul` rows (kernel mode 2) | `num-addx` / `num-subx` / `num-mulx` / `num-negx` rows (kernel mode 3, "long overflow"; program_runtime.vs:4359-4362) |
+| `+ - * inc dec` as a value (`reduce +`, `apply`, a fn value) | `clojure.core/+` … as linked | the analyzer resolves the var to a checked twin: new `vs.core/checked-+`, `checked--`, `checked-*`, `checked-inc`, `checked-dec` (variadic as the originals, folding the `x` rows) |
+| T1's carry, unit 2's guarded carries | the bare op | the `throw` column |
+
+So the emitter keeps one checked emitter (today's `w5-emit-long-checked` flag arm, rewired to `call $lovf` with no
+operands boxed) and serves both the `throw` mode and the named checked functions (§2.2) from it; the `wrap` arm is
+ops 6–10's.
+
+**Its reach, named.** The mode governs the program's own forms and the arithmetic functions it passes as values. The
+corpus, the shims and the kernel are compiled once, in the default mode, and the packs carry them so (CLAUDE.md "Main
+moves only with its packs"): arithmetic inside a library function a program calls (`range`'s step, `count`'s sum) wraps
+in both modes. A shim library composed in front of a program (`c/lib-chain`) is the program's and compiles in its mode.
+
+**The keys it joins** (code built under one mode is never served under the other):
+
+| key | function | change |
+| --- | --- | --- |
+| the compile cache | `compile-cache-key` (build.vs:2066-2095), "flags " (pr-str flags) | `flags` gains `:long-overflow`; nothing else |
+| the library stream | `lib-stream-dir` (build.vs:1121-1128), keyed by `lib-v1`, the builder, the guest switches and the library bytes | the mode joins the keyed text (`ovf=throw`) |
+| THE INCREMENTAL RUN's records tree | `run-incremental` (run.vs:100-118): `key (.slice (ses/sha (str img "\n" (fs/stat-sig img))) 0 16)` → `<cache>/vs/run-records/<key>/…` | the mode joins the hashed text, so a `throw` program's records live in their own tree |
+| a definition's record | the `record` file; `record-digest` (src/vs/toolchain/session.vs:232; its twin src/vs/toolchain/records.vs:216) leaves out only the provenance lines `layout ` `minter ` `order ` (`provenance`, session.vs:220; records.vs:197) | a `throw` record carries the line `overflow throw` (a `wrap` record none, so every record of the corpus stays byte-identical, L2's gate); it is not a provenance line, so it is inside `record-digest`, and every `stamp-digest` (session.vs:257) over it differs: a caller stamped against one mode's record is stale against the other's. The session's partition (`partition-set`) marks a record of the other mode stale |
+| THE -e ENTRY and the evaluator snapshot | `eval_slot` (src/engine/aot/vs.c:796-830, `vs-e-v1`) and the snapshot key (vs.c:1437, `vs-e-snap-v2`) | none needed: `eval_slot` answers -1 for any word after the form but `-q` / `--quiet` (vs.c:812-815), and for a line not led by `-e`, so a `--long-overflow` line never reaches either slot and the front compiles it. When the `vs-e-v1` text key is replaced by definition keys (CLAUDE.md "keyed by definition"), those are the records above, which carry the mode |
+| the pack source key | `check-pin.sh --key` (toolchain/engine-prebuilt/check-pin.sh:2-12: the tracked files' hash) | none: packs hold only default-mode code, and the default is tracked source (`src/vs/main.vs`'s spec), inside the key |
+| the session image | `session-image-id` (build.vs:1529) | none: the image is the compiler, the same in both modes; the mode is the session's launch word |
+
+**Asking the mode in a program.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the compile's mode, as a
+constant the emitter folds. The semantics test reads it to pin each mode's answer in one file (§4), and a benchmark
+prints it beside its rows.
 
 ### 2.5 The census (owner: this unit; new `toolchain/num-census.vs`, a `.vs` tool, no bash, no Python)
 
@@ -451,9 +518,10 @@ names of §2.1's CLJS layer and record which VS serves. Turns no test green; it 
    `Math/*Exact` to them (§2.3) and `==` to `vs.core/num-equiv`.
 3. The kernel port (§2.4): the `num-add/sub/mul/inc/dec/neg` rows to mode 2, the cast rows to wrap or saturate,
    `rt-div0` `rt-lovf` `rt-iovf` exported, mode 0 deleted.
-4. The tests whose answers the table changes, restated to the new answer in the same commit, each with a line saying
+4. The tests whose answers the table changes, restated in the same commit to pin BOTH modes' answers (each row reads `(vs.core/long-overflow-mode)`: the
+   wrapped long under `:wrap`, the "long overflow" throw under `:throw`), each with a line saying
    why (the ruling of 2026-12-11), none weakened or skipped: `test/vs/t1_raw_carry_test.vs` `a-long-overflow-throws-as-plus-does`
-   (4 rows, line 68: `vec-sum` / `vec-diff` past MAX answer the wrapped long; the T1 door's checked arm is the change),
+   (4 rows, line 68: `vec-sum` / `vec-diff` past MAX answer the wrapped long under `:wrap` and still throw under `:throw`; the T1 door's checked arm moves to the `throw` column),
    and every row of the tests `git grep -il -E 'overflow|ArithmeticException'` names whose form is `+ - * inc dec`, unary
    `-` or a cast of §2.1's D1–D5 (candidates, counted 1:45 PM ET: `jit_long_rung_test` 8 lines, `jit_long_rung_param_test`
    8, `rung_checked_multiply_test` 47, `rung_range_test` 18, `pkt_a2_numbers_test` 10, `pkt_b3_bodies_test` 4,
@@ -462,13 +530,19 @@ names of §2.1's CLJS layer and record which VS serves. Turns no test green; it 
    `wide_literal_test`, `door_tuple_test` 1 each; the xfail probes `test/xfail/jit-backend/probe-long-rung*.sh` and
    `test/xfail/eve-migration/calls/cross_ns_inline_test.vs`). A row that pins a division by zero or a checked function
    keeps its throw. The rung tests that pin the checked emitter's shape (`rung_checked_multiply_test`, `rung_range_test`)
-   are restated against the checked functions, which now own that emitter. Which rows of each change is NOT VERIFIED
+   keep their shape under `:throw`, and gain the same rows over the checked functions, which share that emitter. Which rows of each change is NOT VERIFIED
    until the commit reads them; the list is the commit message's "answers that changed".
-5. docs/semantics.md's number sections restated as §2.1 with D1–D6 named.
+5. The overflow mode (§2.4a): the `--long-overflow` spec on the verbs of `src/vs/main.vs` and `help.vs` [packs: these
+   two front sources go to a branch and land with their packs, after L1's pair]; the `ovfthrow` session word in
+   boot.vs; the analyzer's mode field and the emitter's `throw` column; `vs.core/checked-+` `checked--` `checked-*`
+   `checked-inc` `checked-dec` and `long-overflow-mode`; the keys of §2.4a's table (`compile-cache-key`,
+   `lib-stream-dir`, `run-incremental`, the record's `overflow throw` line and `partition-set`'s test). The test
+   runner and `vs bench` pass the option through, and tier 3 (`scripts/tier3`) runs the suite once per mode.
+6. docs/semantics.md's number sections restated as §2.1 with D1–D6 named, and the mode documented.
 
 L1 lands before the corpus moves, so the corpus inherits the fast paths and its compile price does not regress
-(N.0 b). Green: `un_semantics_test.vs` (the wasm and Clojure layers), `un_alloc_test.vs` (loop, untyped, checked,
-negative cases), unit 2's `long-arithmetic-wraps` and unit 6's `overflow-wraps*` rows on the compiler's side; the §2.7
+(N.0 b). Green: `un_semantics_test.vs` (the wasm and Clojure layers, under each mode), `un_mode_test.vs`,
+`un_alloc_test.vs` (loop, untyped, checked, negative cases, each mode), unit 2's `long-arithmetic-wraps` and unit 6's `overflow-wraps*` rows on the compiler's side; the §2.7
 rows at or under the JVM (§5).
 
 **N.3 The census run** [fast]. `toolchain/num-census.vs` over all 708 marked `.vs` files and the 1 `.clj`, per file.
@@ -525,7 +599,7 @@ build-twice; the land step's SPEED-GATE (`prices.tsv` `land` row's receipt, rati
 and `t-edit` at or under N.0's baseline; the first `vs -e '(+ 1 2 3)'` on a fresh clone at 50 ms or less with no build
 (CLAUDE.md); tier 3's suite.
 
-**N.7 Re-measure** [fast]. `bin/vs bench` and the §2.7 rows on L2's pair; the side-by-side of receipt §6 re-run (now
+**N.7 Re-measure** [fast]. `bin/vs bench` and the §2.7 rows on L2's pair, under each mode side by side; the side-by-side of receipt §6 re-run (now
 one column). The done bar's "every answer that changed" list is L1's commit's (the table) plus L2's (the marked files).
 
 Why two landings and not one (rule 22 names its reason): L2's gate is "no user program's records change", and L1's
@@ -538,11 +612,17 @@ No file carries the marker; the text is built at run time where a test must name
 
 | file | gap | deftests | green at |
 | --- | --- | --- | --- |
-| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-wraps` (D1; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-clojures` · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-clojures` · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
 | `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
 | `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
-| `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `the-fast-path-wraps-and-the-checked-path-throws` · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
-| `un_rows_test.vs` | TS-UN.7 | `the-row-file-names-every-operation` (§2.7's 17 names in `num_rows.clj`) | N.0 |
+| `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
+| `un_rows_test.vs` | TS-UN.7 | `the-row-file-names-every-operation` (§2.7's 17 names in `num_rows.clj`) · `the-row-file-prints-its-mode` · `bench-and-test-take-the-mode` (the `--long-overflow` spec on `compile`, `test`, `run`, `-e`, `bench` in `src/vs/main.vs` and `help.vs`) | N.0 |
+| `un_mode_test.vs` | TS-UN.9 | `the-mode-is-a-compile-option-not-a-switch` (no `VS_*` overflow name in `guest-env-args` / `guest-switches`; the spec in `src/vs/main.vs`) · `the-compile-key-carries-the-mode` (`compile-cache-key`'s flags) · `the-library-stream-key-carries-it` · `the-incremental-run-key-carries-it` · `a-throw-record-differs-in-its-digest` (two record texts, the same but for `overflow throw`, give two `vs.toolchain.session/record-digest`s; the line is not in `provenance`) · `a-record-of-the-other-mode-is-stale` (`partition-set` source) · `the-e-entry-never-serves-an-option` (vs.c `eval_slot` accepts only `-q` after the form) · `the-session-word-exists` (boot.vs `ovfthrow`) | N.2 |
+
+**Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
+--long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
+answer, so neither run skips a row. Today the option does not exist, so the throw run is the same as the plain one
+and the `:throw` arms are unreached (the rows read the mode in a `try` that answers `:wrap` while the name is unresolved).
 
 **Why `.git/index`.** The test runner has no process family (`vs.host`'s `:proc` is served to `vs bench`'s compiled
 program, not to `bin/vs test`), so it cannot run `git ls-files`. A committed list would go stale the moment a file is
@@ -563,6 +643,7 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
 | untyped `(+ acc x)` | 775–838 ns (P3 §3, `p3-dbl-tag-shipped.txt`) | toward 1.5 ns as units 1–2 type it; the guarded unbox's own number: unmeasured: phase 0 receipt | `add-boxed` row of §2.7 |
 | `add-long` vs `add-exact` vs `add-unchecked` | unmeasured: phase 0 receipt | `add-long` = `add-unchecked` (one instruction); `add-exact` ≤ the JVM's `Math/addExact` row | §2.7 rows |
 | §2.7's 17 rows | unmeasured: phase 0 receipt | each ≤ ×1.0, answers agree | `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` |
+| the same 17 rows and `bin/vs bench`'s board, `--long-overflow throw` | unmeasured: phase 0 receipt | side by side with `wrap` (PLAN §3a: "the per-operation rows and the scoreboard run under both"); `throw`'s `add-long` against the JVM's `long-add` | the same commands with `--long-overflow throw` |
 | native code of the fast ops | not read (no disassembly this session) | `+ - *` one instruction, no branch, in the vs-aot output of the `add-long` loop | `objdump -d` of the row program's vs-aot module (§2.2a) |
 | compile price | `harvest-form` 22.3 s, `t-edit` 0.556 s (`toolchain/prices.tsv`) | not above, after N.6 | the rows' own receipts' commands (`docs/psa-fast-loop.md:34`; the u22 fast-loop receipt) |
 | first `vs -e` | ≤ 50 ms, no build (CLAUDE.md) | unchanged | a fresh clone, an empty cache, `bin/vs -e '(+ 1 2 3)'` |
@@ -574,7 +655,7 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
   a long or a double until the table lands (PLAN §3a).
 - **Unit 1 consumes from unit N:** (a) the semantics table §2.1 as its `:Arith` instance table (U1 §2.4) — they must
   agree row for row, and §2.1's oracle rows are the instance table's test data. Under the layer ruling, `(+ :long
-  :long)` is `:long` with no throw effect; `quot` / `rem` / `/` / `mod` of longs carry a "Divide by zero" effect; the
+  :long)` is `:long` with no throw effect under `--long-overflow wrap` and a "long overflow" effect under `throw` (§2.4a: the mode is in the compile context unit 1's checker reads); `quot` / `rem` / `/` / `mod` of longs carry a "Divide by zero" effect; the
   checked functions carry "long overflow"; the casts of D3–D5 carry none. (b) The prelude names this unit adds:
   `vs.core/byte-count` `byte-subs` `byte-index-of` `byte-last-index-of` (`:string … → :long` / `:string`), `num-intx`,
   the stubs `rt-lovf` `rt-iovf` `rt-div0` (`→ :none`, effect throws), and `==` routed to `vs.core/num-equiv`; (c) N.6's
@@ -618,6 +699,12 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
 6. **Hash of a long inline** (§2.2 last row). **Recommend:** only if `map-get-int` (×6.4, receipt §3) shows the row
    call as its cost; otherwise not in L1's change list.
 
+7. **The mode's reach into the shipped library** (§2.4a "Its reach"). Under `throw`, arithmetic inside a core function
+   a program calls still wraps, where the JVM's `clojure.core` throws (its own `+` is checked). **Recommend:** keep the
+   library compiled once (a second corpus build per mode would double the packs, the records and the landing; CLAUDE.md
+   ties main to its packs); name the limit in docs/semantics.md. If the perf comparison John asked for needs the
+   library in `throw` too, that is a second pack per host, priced before it is built.
+
 Decided, no longer open: a double divided by zero is IEEE's answer everywhere (D2, by the layer ruling; the old Q5);
 quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordinator 2026-12-11).
 
@@ -642,5 +729,10 @@ quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordin
   functions rather than disappearing.
 - `src/vs/main/read.vs:10-13` (MEASURED 2026-11-23) contradicts docs/semantics.md §Strings on `.substring` / `.indexOf`
   in a marked namespace.
+- PLAN §3a's "never an environment switch" is the rule the current switches break: `guest-env-args` and
+  `guest-switches` (build.vs:250-265) list 24 and 26 `VS_*` names the guest reads with `System/getenv`; U8 §1 (per
+  PLAN §3a) measured `VS_ZH`, `VS_SBV`, `VS_KSR`, `VS_PAR` never reaching the compiler, and build.vs:252-254 records
+  `VS_T1` not reaching it before it was listed. The mode rides the session's launch words instead (§2.4a); the switches are not this
+  unit's to move.
 - Moving the corpus to the user path puts its untyped arithmetic on row calls; L1's fast paths must land first, or the
   compile price regresses (N.0 b).
