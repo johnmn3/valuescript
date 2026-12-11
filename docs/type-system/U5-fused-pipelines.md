@@ -104,7 +104,7 @@ One site is one map. It is the analyzer's working value **and** the certificate'
 ```clojure
 {:vs/pipeline 1
  :site    3                            ;; f1-sites' number in its top-level form (analyzer.vs f1-emit :8382)
- :ctx     :reduce                      ;; :reduce :reduce2 :transduce :into :count :first :some :every :view-reduce :run
+ :ctx     :into                        ;; :reduce :reduce2 :transduce :into :count :first :some :every :view-reduce :run
  :source  {:form xs :cursor :vec :type (Vec Long) :counted :static}
           ;; :cursor  :vec :range :map-kv :str :list :lines :gen :seq :dispatch
           ;; :counted :static | :run-time | false
@@ -113,10 +113,10 @@ One site is one map. It is the analyzer's working value **and** the certificate'
           ;; :kind  :map :filter :remove :keep :mapcat :take :take-while :take-nth :map-indexed
           ;; :fn    a qualified symbol, (fn …) as written, or :local
  :sink    {:kind :vector :rf clojure.core/conj! :init [] :owned true :prealloc :none :completion false}
-          ;; :kind     :scalar :vector :set :map :none (a read-only consumer, §2.5)
+          ;; :kind     :scalar :vector :set :map :none (a read-only consumer, §2.6)
           ;; :prealloc :source-count | :if-counted | :none
- :exit    :tag                         ;; :none | :tag (reduced is a local) | :frame (an RDCD frame tested per call)
- :legal   {:context :chunked :rule :silent-stages}
+ :exit    :none                        ;; :none | :tag (reduced is a local) | :frame (an RDCD frame tested per call)
+ :legal   {:context :element :rule :element-context}
           ;; :context :element (transduce, into/3, eduction reduced, run!) | :chunked (a lazy chain, sequence)
           ;; :rule    :element-context | :silent-stages | :throwing-stages-silent-rf
  :laws    [[:law/cursor {:kind :vec}]

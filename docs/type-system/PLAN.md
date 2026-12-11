@@ -227,7 +227,8 @@ The target: `(into [] (comp (map f) (filter p)) xs)`, `(->> xs (map f) (filter p
 `(sequence …)` consumed once, and a lazy chain read by one terminal in the same form all compile to **one loop**:
 
 - **The source** is read by a cursor for its representation: a vector's leaves, a range as a counter, a map's entries
-  in place (today each is first copied into a vector of MapEntries, 11–19 KB per entry: transducers doc §0 item 3), a
+  in place (`reduce` / `reduce-kv` already walk the kernel cursor, `core.vs:7507-7513`; the cursor's mode 1 still
+  builds one MapEntry a step, and the other consumers still copy: U5 §1), a
   string's characters, a flat value's columns. The source type picks the cursor at compile time.
 - **The stages** are inlined, with no reducing-fn calls. The step functions are known at compile time: the type of
   `(map f)` carries `f`'s identity, the defunctionalized form. Element values stay in wasm locals with their own types
@@ -243,7 +244,8 @@ The target: `(into [] (comp (map f) (filter p)) xs)`, `(->> xs (map f) (filter p
 - **Why it is the same as the program written**: each fusion law (`map` ∘ `map`, `map` then `filter`, `cat`, `take`
   with early termination, `into` as a sink) is a theorem over VsM, proved once (§6). Each fused pipeline's certificate
   is the list of laws applied, with their instantiations. The checker replays the list.
-- **Its perf claim**: for a fused pipeline, allocations(pipeline, n) = allocations(sink, n). Zero intermediate
+- **Its perf claim**: for a fused pipeline, allocations(pipeline, n) = allocations(sink, n) + the stage fns' own
+  allocations (a `mapcat` or `partition-all` stage builds values in its own body; U5 §4). Zero intermediate
   allocation is stated, proved from the cost semantics, and pinned by a measured allocation count (§6).
 
 This subsumes zh-sp, the `->>` rewrite (which checks the steps' head names, not their purity: transducers doc §0
@@ -331,7 +333,7 @@ hand gate does not move its rows is reported as such and dropped.
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `purity-infer`. Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's map of volatiles and the cell-holding-a-collection case fire (the archaeology's two misses) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
 | 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
-| 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
+| 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | the loop floor plus the sink's own cost, from the baseline step 0 re-measures (the first draft's 9–14 µs / 1.2–2.1 KB band is from pair e000a1ff8, 2026-11-05, before F1 fused transduce and `into`; U5 §1). Needs unit 2's unboxing too |
 | 6 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by ansatz and by Lean 4 | none: correctness |
 | 7 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
 | 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |

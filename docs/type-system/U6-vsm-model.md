@@ -62,7 +62,7 @@ The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
 - **THE TALLY**, the events VsM models (`docs/memory-model.md:204-325`): the writer holds what it stores and drops
   what it lets go; a count reaching zero only queues the block under the epoch; the flush frees it only while its count
   is still zero, then drops its children; a lost CAS frees its own log; every fn body and loop iteration is a scope, a
-  let opens none (L24, `:247-253`); a scope's toss frees what it logged and no holder took; no scope open is the run's
+  let opens none (L24, `:234-240`); a scope's toss frees what it logged and no holder took; no scope open is the run's
   scope (RUN-KEPT, `:279-284`). The kernel's entries: `src/vs/kernel/wasm/tally.vs:1665` `tally_hold`, `:1891`
   `tally_retire`, `:1922` `tally_drop`, `:1946` `tally_store`, `:2001` `tally_permanent`, `:3019` `tally_atom_cas`,
   `:3184` `tally_scope_open`, `:3710` `tally_release`, `:3964` `tally_scope_toss`, `:4126` `tally_scope_close`. A scope
@@ -229,7 +229,7 @@ Constructor order is append-only for every inductive below, as CljM's is (`clj_m
 What `VsM.eval` must do, each rule with its source:
 
 - **Scopes.** `app` of a closure and each `loop1` iteration push a scope and pop it with the value (L24,
-  `memory-model.md:247-253`); `let1` pushes none. A scope's log records what was allocated in it; the pop keeps the
+  `memory-model.md:234-240`); `let1` pushes none. A scope's log records what was allocated in it; the pop keeps the
   value into the parent and frees each logged block no holder took (the toss). A materialized scope adds 1 to
   `Cost.scopes` (`tally.vs:3196-3199`). With the scope stack empty the run's scope keeps what it reads (RUN-KEPT).
 - **Holds and drops.** A store of a reference into a block or a cell is a `hold` (count + 1); a replaced element or
