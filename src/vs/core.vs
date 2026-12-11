@@ -2532,6 +2532,15 @@
                 (rt-accpush o piece)
                 (recur (+ i 1) (+ i 1)))))))))
 
+;; THE DEFAULT CORE'S NAMES (K6; clojure.core IS cohost.core, K6-SCOPE.md §1): a var of cohost.core — the core a
+;; program on the default surface refers — prints as Clojure names it, #'clojure.core/<name>; any other var as
+;; rt-var-text writes it. MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (str #'map) printed
+;; #'cohost.core/map.
+(defn prog-h-var-text [v]
+  (let [t (rt-var-text v) n (rt-strlen t)]
+    (if (if (> n 14) (= (rt-ssub t 0 14) "#'cohost.core/") false)
+      (rt-scat "#'clojure.core/" (rt-ssub t 14 n))
+      t)))
 (defn print-scalar
   "Print a non-Ref scalar: nil→\"nil\"; a keyword (its own value class, UP1
    A1) its text `:ns/name`; a char (likewise its own class) as the reader reads
@@ -2549,7 +2558,7 @@
       (if (rt-char? x)
       (rt-ch-pr x)
       (if (rt-var? x)
-      (rt-var-text x)
+      (prog-h-var-text x)
       (if (rt-ns? x)
       (rt-ns-text x)
       ;; an exact number (UP1 A2) as Clojure's printer writes it: 1N, 1/2, 0.5M
@@ -12843,7 +12852,11 @@
         k (rt-str-find nm "/" 0)]
     (if (rt-nil? k)
       ["clojure.core" nm]
-      (if (= k 0) ["clojure.core" nm] [(rt-ssub nm 0 k) (rt-ssub nm (+ k 1) (rt-strlen nm))]))))
+      (if (= k 0)
+        ["clojure.core" nm]
+        (let [s (rt-ssub nm 0 k)]
+          ;; cohost.core's var under Clojure's name (prog-h-var-text): clojure.core IS cohost.core
+          [(if (= s "cohost.core") "clojure.core" s) (rt-ssub nm (+ k 1) (rt-strlen nm))])))))
 ;; Var's public fields ns and sym — nil for a with-local-vars var, which has neither (Clojure's Var.create)
 (defn prog-h-var-local? [v] (not (= 0 (prog--bit-and--2 (rt-var-flags v) 16))))
 (defn prog-h-var-ns [v] (if (prog-h-var-local? v) (rt-nil) (rt-ns-of (rt-seqat (prog-h-var-split v) 1 0))))
@@ -13169,9 +13182,16 @@
   (let [h (rt-var-find " vs-svc-arm")]
     (if (rt-nil? h) v (rt-call1 h qn))))
 (defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v) v) v))
+;; clojure.core's var of n: on the default core (cohost.core loaded: clojure.core IS cohost.core, K6-SCOPE.md §1) the
+;; cohost.core var a surface namespace refers by that name — so (resolve 'clojure.core/map) is (resolve 'map) — but
+;; for VS's macros, which stay the language's (PLAN.md K6); else the language's core var. MEASURED before (2026-12-11
+;; 9:46 AM ET, the default core, p1.vs): (identical? (resolve 'map) (resolve 'clojure.core/map)) was false.
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
-    (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+    (let [cv (if (if (prog-h-core-macro? n) false (prog-h-ns-known? "cohost.core")) (prog-h-ns-own "cohost.core" n) (rt-nil))]
+      (if (rt-nil? cv)
+        (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+        cv))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
