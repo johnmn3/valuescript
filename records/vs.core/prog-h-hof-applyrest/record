@@ -1,24 +1,26 @@
 vs-record 1
 name vs.core/prog-h-hof-applyrest
 source src/vs/core.vs
-span sha256:de9138916bc9e9987dd9e6c1661eac32f3e484b73da1f41d4a491d5d81b01f28 238
-module fn fn.wasm sha256:d2555f7f59f3fe124bd179bbbd26efd14ed9ce104858096239a56326b21fbb1c 1345 kind=1
-leaf fn 0 "binary"
+span sha256:e572806142f9e6a339069832b6d7784f7120ff0821a377350f7eebfe3811f865 295
+module fn fn.wasm sha256:d17e5af478ab603d78ac42d9d9716146fc97cd910fa36b4cdcedc25420608f32 1486 kind=1
+leaf fn 0 "apply"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-accvec"
-leaf fn 3 "vs.core/prog--binary--&"
-leaf fn 4 "distinct?"
-leaf fn 5 "vs.core/prog--seq"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/rt-setof"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog--first"
-leaf fn 10 "vs.core/prog--contains?--2"
-leaf fn 11 "vs.core/prog--next"
-leaf fn 12 "vs.core/rt-set-assoc"
-leaf fn 13 "format"
-leaf fn 14 "vs.core/prog--format--&"
-leaf fn 15 "vs.core/rt-calln"
+leaf fn 3 "vs.core/prog--apply--&"
+leaf fn 4 "binary"
+leaf fn 5 "vs.core/prog--binary--&"
+leaf fn 6 "distinct?"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-setof"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/prog--first"
+leaf fn 12 "vs.core/prog--contains?--2"
+leaf fn 13 "vs.core/prog--next"
+leaf fn 14 "vs.core/rt-set-assoc"
+leaf fn 15 "format"
+leaf fn 16 "vs.core/prog--format--&"
+leaf fn 17 "vs.core/rt-calln"
 inline vs.core/prog--distinct?--&
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

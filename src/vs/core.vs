@@ -8758,13 +8758,20 @@
 ;; `(let [f distinct?] (f 1 2 3 4))`, `(apply distinct? [1 2 3 4 5])` threw "Wrong number of args (n) passed to a fn"
 ;; while the direct `(binary 1 2 3 4 5)` answered 5 — rt-calln gates a core fn value out of the packed call
 ;; (program_runtime.vs $calln) and nothing named these
-(declare prog--binary--& prog--format--&)
+(declare prog--binary--& prog--format--& prog--apply--&)
+;; apply ITSELF as the fn (disp-1210): THE SESSION emits a call of seven or more args as
+;; (apply (make-fn-value "<name>") argvec) (wasm/backend.vs d-emit-spread), so (apply list 1 2 3 4 5 6 7 8 xs) in a
+;; session-compiled defn reached here as apply's fn value over ten args and rt-calln threw "Wrong number of args (10)":
+;; apply's only arm past seven is its spread row. MEASURED before (dev image 8bb8317a73e4a3e6-eed29d8b): ap3.clj
+;; (defn f [] (apply list 1 2 3 4 5 6 7 8 ys)) -> RUN-TRIP ArityException (10); the same form at top level answered
 (defn prog-h-hof-applyrest [f nm o]
+  (if (= nm "apply")
+    (prog--apply--& (rt-accvec o))
   (if (= nm "binary")
     (prog--binary--& (rt-accvec o))
     (if (= nm "distinct?")
       (prog--distinct?--& (rt-accvec o))
-      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o)))))
+      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o))))))
 ;; f over the four or more args a builder holds: `concat` LAZY (A4: Clojure's apply-concat over them, prog-h-lzapplycat —
 ;; before, every part was copied into one builder at the call), `str` in one pass, `vector` as one, any other fn through
 ;; the runtime's spread (rt-calln: a rest-param or multi-arity fn by its own rule, a closure or program fn of 4-8
