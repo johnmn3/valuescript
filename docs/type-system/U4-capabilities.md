@@ -178,7 +178,11 @@ So the kernel's labels are **derived**, not hand-listed. Hand-listing misses mor
 (def kernel-labels …)            ;; the committed result, src/vs/types/kernel_labels.edn
 (def kernel-label-overrides      ;; declared narrowings the derivation cannot see, each with its reason; stale = fail
   {"vs.core/rt-write" [#{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"}
-                       "writes fd 1, or 2 when *out* is *err* (program_runtime.vs:34032, :34048)"]})
+                       "writes fd 1, or 2 when *out* is *err* (program_runtime.vs:34032, :34048)"]
+   "wasi/path-read"   [#{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+                       "its fd_read is on the fd its own path_open returned: a file, never stdin (:25152)"]
+   ;; … the same for slurp, spit and every wasi/path-* row whose fd comes from its own path_open
+   })
 (def host-vars
   "host-bound name -> #{labels}: kernel-labels with the overrides applied, plus the names served above the kernel.
    The ONLY table: release.vs's host-names (:226) and js-effects (:244) move here, and release.vs requires this
@@ -352,7 +356,8 @@ Further compile-time rules:
 (defn admit-form! [nsc node where] …)   ;; (form-row nsc node) within *ceiling* (and its constraints), else throws
 (defn admit-var! [v where] …)           ;; a Var's published row within *ceiling*, else throws
 (defn admit-store! [v row where] …)     ;; row within v's published row, else throws (redefinition / delta rule)
-(def checks (atom 0))                   ;; the number of admit-form! runs (the cost instrument, §5)
+(def checks (atom {:n 0 :ns 0}))        ;; admit-form! runs and their summed nanoseconds (the cost instrument, §5);
+                                        ;; an atom in the slab, updated by swap! from any thread (rule 11)
 ```
 
 - **The runtime compiler.** In `session.vs` `eval1` (`:950`), between `vs-analyze` (`:982`) and `ev/ev` (`:985`),
@@ -392,13 +397,16 @@ Further compile-time rules:
 
 ### 2.9 The mandatory startup check (G9)
 
-`vs.host.roots/start!` [row grant], `.vs`, in `roots.vs` (which requires only `vs.cap`):
+`vs.host.roots/check-start` [row grant served-ops] → the ceiling `c`, pure, steps 1–3 below.
+`vs.host.roots/start!` [row grant] reads the announcement (`VS_HOST_OPS`), calls `check-start`, then does step 4. Both
+are `.vs`, in `roots.vs` (which requires only `vs.cap`):
 1. `c` = `(vs.cap/grant->ceiling grant)`, or `vs.cap/top` when the program declares no grant.
 2. When a grant is declared and the row is not within it, throw `"program requires <family> (<cap>) — grant holds …"`
    with `:code "missing-grant"`, the `check-world!` shape (`roots.vs:204`). The compile has already refused this case
    statically. This repeats it for an artifact built by another compiler.
-3. When the host announced `VS_HOST_OPS`, every family the row needs must be announced (the `check-announced!` rule,
-   `host.vs:223`, with `cap->host-family` moved from `host.vs:160` into `roots.vs`).
+3. When the host announced `VS_HOST_OPS`, every family the row needs must be announced, else `:code
+   "missing-family"` (the `check-announced!` rule, `host.vs:223`, with `cap->host-family` moved from `host.vs:160`
+   into `roots.vs`).
 4. `(alter-var-root #'vs.cap/*ceiling* (constantly c))`, once, before any thread exists.
 
 The compile of the entry namespace emits `(vs.host.roots/start! '<row> '<grant-or-nil>)` as its first top-level form.
@@ -424,8 +432,10 @@ when the program asks for them. `start!` builds none, so a program with no grant
   skipping `records` (`toolchain/check-caps-drift.vs:59`).
 - **Deltas (G6).** `cut-delta` (`release.vs:508`) checks each touched record's new row against that Var's published
   row, the base image's `caps` line. If it is within, only the touched records are checked. If it is wider, the cut
-  is refused unless the delta carries a `:cap-change` row naming the Var. Then the whole `reverse-closure` is
-  re-checked, as today. A session `:redef` in the dev image follows the same rule, with the re-check (§7 Q1).
+  is refused unless the delta carries a `:cap-change` row naming the Var: `cut-delta`'s argument map gains
+  `:cap-changes #{record-name …}`, written into the delta's `:image` beside `:owner-grants`. Then the whole
+  `reverse-closure` is re-checked, as today. Refusal: `CAP REFUSED: the delta for <lib> redefines <record>, widening
+  its published row #{…} by <cap>; a :cap-change row is required`. A session `:redef` in the dev image follows the same rule, with the re-check (§7 Q1).
 - **Dependencies (G8).** `vs.types.caps/check-jar!` [jar-bytes budget] → `{:reach {record #{…}} :caps #{…}}`
   recomputes each record's row from the jar's record modules, in the **untrusted** mode. It takes the direct labels
   from every host-named leaf (a string constant spelled like a host name counts: over-approximate, never under). Any
@@ -492,11 +502,20 @@ All are under `test/xfail/type-system/u4/`. Gap ids `TS-U4.1`–`TS-U4.11`.
 | file | gaps | deftests (what each asserts) | green at step |
 | --- | --- | --- | --- |
 | `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
-| `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `the-namespace-ceiling-holds` · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time` · `every-program-starts-with-the-grant-check` (`entry-prelude`) · `start-refuses-before-the-first-form` | 4, 7, 10, 11 |
+| `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `a-fn-literal-ceiling-holds` · `the-namespace-ceiling-holds` (a definition narrows its ns, never widens) · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time`: the example under its declared grant compiles; a definition that calls `vs.cap/send-request` is refused naming `wasi:http/outgoing-handler` and `grant of caps.main`; a `check-world!` call on a literal set is data and still compiles · `every-program-starts-with-the-grant-check` (the prelude form, the row and the grant) · `start-refuses-before-the-first-form` (`check-start`'s ceiling and its `missing-grant` / `missing-family` refusals; `start!` leaves the root unchanged when it refuses) | 4, 7, 10, 11 |
 | `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
-| `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `alter-var-root-cannot-widen` · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
+| `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
 | `u4_dependency_test.vs` | TS-U4.8 (G8) | `a-jar-whose-caps-edn-understates-is-refused` · `a-jar-whose-record-lines-lie-is-refused` · `an-honest-jar-is-accepted-and-its-reach-recomputed` · `a-dependency-over-the-consumer-budget-is-refused` | 10 |
 | `u4_constraints_test.vs` (REPL mode) | TS-U4.9 (path prefix), TS-U4.10 (no-alloc) | `narrow-only-narrows` · `grant-ceiling-matches-the-minted-roots` · `a-literal-path-outside-is-a-compile-error` · `a-path-outside-the-prefix-is-refused-at-the-call` (including `..`) · `a-path-inside-the-prefix-runs` · `no-alloc-eval`: a non-allocating form runs, an allocating one is refused | 2, 4, 8 |
+
+Every test is a positive or a negative pin of the done bar. G1: `a-record-whose-caps-line-lies-is-refused`,
+`a-record-without-a-caps-line-is-stale`. G2: `every-kernel-host-export-has-a-label`,
+`slurp-and-thread-sleep-are-reach`. G4: `the-library-caps-file-is-the-ceiling`. G5: `an-eval-over-its-ceiling-is-refused-before-it-runs`,
+`by-name-reach-is-held-to-the-ceiling`. G6: `alter-var-root-cannot-widen`, `a-widening-delta-is-refused-without-a-cap-change`.
+G8: `a-jar-whose-caps-edn-understates-is-refused`. G9: `every-program-starts-with-the-grant-check`,
+`start-refuses-before-the-first-form`. The example: `the-caps-example-is-refused-at-compile-time`. Positives: an eval
+within its ceiling runs (`an-eval-within-its-ceiling-runs`), and a narrower ceiling narrows (`a-narrower-ceiling-narrows`,
+`nested-eval-narrows-again`). Constraints: a path-prefix attenuation (TS-U4.9), and an eval inside `^:no-alloc` (TS-U4.10).
 
 ## 5. The measurements
 

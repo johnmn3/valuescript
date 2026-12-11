@@ -59,6 +59,9 @@
   (testing "println's writer reaches stdout through the kernel, and a known fd is not the filesystem"
     (is (contains? (caps/label-of "vs.core/rt-write") "wasi:cli/stdout"))
     (is (not (contains? (caps/label-of "vs.core/rt-write") "wasi:filesystem/types"))))
+  (testing "a read through a path the row opened itself is the filesystem, not stdin (a declared override)"
+    (is (= #{"wasi:filesystem/types" "wasi:filesystem/preopens"} (caps/label-of "slurp")))
+    (is (= #{"wasi:filesystem/types" "wasi:filesystem/preopens"} (caps/label-of "wasi/path-read"))))
   (testing "the derivation, not a hand list, gives the host-prefixed rows"
     (is (= #{"wasi:cli/environment"} (get caps/kernel-labels "System/getenv")))
     (is (contains? (get caps/kernel-labels "wasi/path-read") "wasi:filesystem/types")))

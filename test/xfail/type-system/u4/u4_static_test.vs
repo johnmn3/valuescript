@@ -155,8 +155,10 @@
       (is (has-sub (ex-message e) "program requires"))
       (is (= "missing-grant" (:code (ex-data e))))
       (is (= "wasi:http/outgoing-handler" (:capability (ex-data e))))))
-  (testing "a host that announced its ops must serve every family the row needs"
-    (is (= "not-served" (:code (ex-data (thrown #(roots/check-start #{"wasi:keyvalue/store"} nil #{:timer})))))))
+  (testing "a host that announced its ops must serve every family the row needs (check-announced!'s rule, host.vs:223)"
+    (is (= "missing-family" (:code (ex-data (thrown #(roots/check-start #{"wasi:keyvalue/store"} nil #{:timer})))))))
+  (testing "no grant and no announcement: the ceiling is the whole registry"
+    (is (= cap/top (roots/check-start #{"wasi:cli/environment"} nil #{}))))
   (testing "start! refuses before it sets the root ceiling: the ceiling in force is unchanged"
     (let [before cap/*ceiling*]
       (is (thrown #(roots/start! #{"wasi:http/outgoing-handler"} {:clock :system})))

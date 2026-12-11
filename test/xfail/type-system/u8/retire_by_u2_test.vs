@@ -30,6 +30,14 @@
       (is (not (str/includes? jit-src (str "\"" s "\""))) "jit_wasm.vs reads no per-rule switch")
       (is (not (str/includes? build-src (str "\"" s "\""))) "the front forwards no per-rule switch"))))
 
+;; U2-unboxing.md §3 step 8 and §6 "This unit → unit 8": T1's shape premise and the body scan are unit 8's to retire.
+;; jit_wasm.vs:3960 w5-body-rung-frame? (the body-scan heuristic, U2 §2.2: "whether or not … fires"), :3843
+;; w5-rung-mt-static (U2 retires it itself), :12796 w5-t1-plan's premise "exactly one binding a slab offset"
+(deftest ts-u8-1-the-rung-reads-the-table-not-a-shape
+  (is (not (str/includes? jit-src "(defn w5-body-rung-frame? ")) "the body scan is gone: the table types a slot")
+  (is (not (str/includes? jit-src "(defn w5-rung-mt-static ")) "one op table, not two (U2 §2.2)")
+  (is (not (str/includes? jit-src "exactly one binding a slab offset")) "T1's one-accumulator premise is gone"))
+
 (deftest ts-u8-1-the-small-vector-lowering-is-off
   (is (off? analyzer-src "(defn tuple-lit? " "tuple") "THE SMALL VECTOR (analyzer.vs tuple-lit?)")
   (is (not (str/includes? analyzer-src "(System/getenv \"VS_TUPLE\")")) "VS_TUPLE=force / lit are read nowhere"))
