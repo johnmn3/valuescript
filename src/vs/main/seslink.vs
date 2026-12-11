@@ -86,6 +86,12 @@
       (fail "KERNEL_KEYSTREAM=1 over a plaintext runtime.wasm (no ks_lowered export)"))
     (say (str "KERNEL_KEYSTREAM=1 · kernel.wasm sha " (.slice ((:sha ops) (str vsroot "/src/vs/kernel/wasm/kernel.wasm")) 0 16)))
     ;; ── THE TEMPLATE, built from records (bake-cut) ──
+    ;; RESUMABLE (John 2026-12-11, every step under 5 minutes): a link run killed past a phase resumes from the work dir's
+    ;; phase marks (link! keys the work dir by the image key, so the same records resume the same link); a phase without
+    ;; its mark is redone whole. template.built names the template's sha: kept when the file still has it.
+    (if (and (:resume ops) (fs/file? (str lw "/template.wasm")) (fs/file? (str lw "/template.symtab"))
+             (= (str/trim (or (fs/read-text (str lw "/template.built")) "")) ((:sha ops) (str lw "/template.wasm"))))
+      (say (str "TEMPLATE: resumed from this link's work dir — sha " (.slice ((:sha ops) (str lw "/template.wasm")) 0 16)))
     (let [tb (now)
           bc ".work/bake-cut"
           trel (str ".work/byform-link/" (fs/basename (fs/dirname lw)))
@@ -113,14 +119,21 @@
       (seal! (str lw "/template.wasm"))
       (fs/write-file (str lw "/template.built") (str ((:sha ops) (str lw "/template.wasm")) "\n"))
       (say (str "TEMPLATE: built from records by this link — " (fs/size (str lw "/template.wasm")) " B sha "
-                (.slice ((:sha ops) (str lw "/template.wasm")) 0 16) " in " (quot (- (now) tb) 1000) "s")))
+                (.slice ((:sha ops) (str lw "/template.wasm")) 0 16) " in " (quot (- (now) tb) 1000) "s"))))
     ;; ── the rounds: dropdel → pairlink → seal → dropdel --verify ──
     (let [tpl (str lw "/template.wasm")
           dropdel (tool "dropdel" (str vsroot "/toolchain/dropdel.vs"))
           mods (filter (fn [nm] (and (str/starts-with? nm "m") (str/ends-with? nm ".wasm"))) (or (fs/list-names stream) []))]
       (say (str "stream: " (count mods) " modules"))
-      (fs/unlink (str stream "/dropdel-keep.txt"))
+      (if (and (:resume ops) (fs/file? (str lw "/rounds.done")))
+        (say "link rounds: resumed (rounds.done)")
+      (do
+      (when-not (and (:resume ops) (fs/file? (str lw "/round.1.sealed"))) (fs/unlink (str stream "/dropdel-keep.txt")))
       (loop [round 1]
+        (if (and (:resume ops) (fs/file? (str lw "/round." round ".sealed")) (fs/file? (str stream "/all.symtab"))
+                 (= (str/trim (or (fs/read-text (str lw "/round." round ".sealed")) "")) ((:sha ops) (str stream "/all.wasm"))))
+          (say (str "link round " round ": pairlink + seal resumed"))
+        (do
         (doseq [x ["dropdel.txt" "all.wasm" "all.symtab" "all.names"]] (fs/unlink (str stream "/" x)))
         (let [d (run dirall dropdel [tpl stream root] {:in :null :out :capture :err :capture})]
           (fs/append-file logf (str (:out d) (:err d)))
@@ -135,19 +148,25 @@
           (when-not (and (= 0 (:exit p)) (fs/size (str stream "/all.wasm")) (pos? (fs/size (str stream "/all.wasm"))))
             (fail (str "pairlink rc=" (:exit p) " round " round " (" stream "/err.txt)")))
           (seal! (str stream "/all.wasm"))
+          (fs/write-file (str lw "/round." round ".sealed") (str ((:sha ops) (str stream "/all.wasm")) "\n")))))
+        (let [tpl-sha ((:sha ops) tpl)]
           (let [v (run dirall dropdel ["--verify" tpl (str stream "/all.wasm") stream ((:sha ops) tpl) ((:sha ops) (str stream "/all.wasm"))]
                        {:in :null :out :capture :err :capture})
                 verdict (:exit v)]
             (fs/append-file logf (str (:out v) (:err v)))
-            (say (str "link round " round ": pairlink " (or (first (filter (fn [l] (str/starts-with? l "L ")) lz)) "")
+            (say (str "link round " round ": pairlink " (or (first (filter (fn [l] (str/starts-with? l "L ")) (lines (or (fs/read-text (str stream "/err.txt")) "")))) "")
                       " · verify rc=" verdict))
-            (cond (= verdict 0) nil
+            (cond (= verdict 0) (fs/write-file (str lw "/rounds.done") (str tpl-sha "\n"))
                   (and (= verdict 3) (< round 3)) (recur (inc round))
-                  :else (fail (str "dropdel verify rc=" verdict " round " round)))))))
+                  :else (fail (str "dropdel verify rc=" verdict " round " round)))))))))
     (doseq [x ["wasm" "symtab" "names" "rec"]]
       (when-not (fs/copy-file (str stream "/all." x) (str lw "/byform." x)) (fail (str "no all." x))))
     ;; ── VALID ──
-    ((:valid ops) (str lw "/byform.wasm"))
+    (let [bs ((:sha ops) (str lw "/byform.wasm"))]
+      (if (and (:resume ops) (= (str/trim (or (fs/read-text (str lw "/valid.done")) "")) bs))
+        (say "byform VALID: resumed (valid.done)")
+        (do ((:valid ops) (str lw "/byform.wasm"))
+            (fs/write-file (str lw "/valid.done") (str bs "\n")))))
     (say (str "byform VALID: " (fs/size (str lw "/byform.wasm")) " B sha " (.slice ((:sha ops) (str lw "/byform.wasm")) 0 16)))
     ;; ── the unresolved-callees read and THE ARM CHECK ──
     (let [un (tool "unresolved" (str vsroot "/toolchain/unresolved.vs"))
@@ -178,7 +197,9 @@
         now (or (:now ops) (fn [] 0))
         t0 (now)
         root (str vsroot "/.work/dev-image")
-        w (do (fs/mkdirs root) (fs/temp-dir root "work"))
+        ;; keyed by the image key (the cache dir's name: pair sha · records id), so a capped run's rerun resumes the
+        ;; same link (link-stream!'s phase marks) instead of starting over
+        w (let [k (str root "/work-" (fs/basename c))] (fs/mkdirs k) k)
         stream (str w "/stream")
         lw (str w "/link")
         logf (str lw "/byform-link.log")
@@ -192,10 +213,13 @@
         (when-not (= 0 (:exit l)) (fail (str "the link layout " root "/vs: " (:err l)))))
       (log! (str "vs: linking the macro image for this builder, once (a :redef link of the tree's records, in-process): " c))
       ;; ── the stream from the records tree (records.py linkstream) ──
-      (let [o (with-out-str (records/linkstream vsroot (str vsroot "/records") stream stream))]
-        (fs/write-file (str w "/link.out") o)
-        (fs/append-file logf (str (str/trimr o) "\n")))
-      (link-stream! ops vsroot root lw stream "redef")
+      (if (fs/file? (str w "/stream.done"))
+        (fs/append-file logf "stream: resumed (stream.done)\n")
+        (let [o (with-out-str (records/linkstream vsroot (str vsroot "/records") stream stream))]
+          (fs/write-file (str w "/link.out") o)
+          (fs/append-file logf (str (str/trimr o) "\n"))
+          (fs/write-file (str w "/stream.done") "1\n")))
+      (link-stream! (assoc ops :resume true) vsroot root lw stream "redef")
       ;; ── into the cache, whole ──
       (let [tmp (str c "." (fs/unique))]
         (fs/mkdirs (fs/dirname c))
