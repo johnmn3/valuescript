@@ -71,6 +71,17 @@ env VS_HOST_CC=1 VS_CORE=vs bin/vs build eve-mint "$PWD" /tmp/list.txt "$PWD/rec
 
 Commit `records/` after it prints `RECORDS-CHECK: … stale 0`.
 
+## 2026-12-11 (cohost / Grok Bot): where the lane stands
+
+Branch `grok/k6-um-1211` (from hopeful-fermat, main 0b3ad8fd4e0 merged — a fast-forward: main already contained it — and
+the six deferral commits reverted). Box state for the recipe on this box: app at /workspace/um (d85f20d, um_run.vs
+copied), 61 jars unzipped under /workspace/um-deps/roots (roots.txt), maven from apt; logs in /workspace/k6-um-logs; the
+heavy-job lock is /workspace/bigjob.lock (no /home/user on this box). Found and fixed this session: see PLAN.md §4's
+2026-12-11 line. Learned: the build tool compiled on the default core is a 29.6 MB module whose native build is 4,551 C
+files (474 MB); under a box overload cc1 was OOM-killed (probe2, exit 73) — not a source defect. A whole-family eve-mint
+on main's dev image died silently at cohost.io form 118 (rc 74, request 632 of 2912; mint2 log) — open; core.vs alone
+mints clean.
+
 ## Open (in order)
 
 1. Run usermanager. Fix each stop at its producer: cohost (`vendor/cohost`, then re-mint), VS's core or the shims.

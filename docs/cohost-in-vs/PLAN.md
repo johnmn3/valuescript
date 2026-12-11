@@ -129,3 +129,13 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   `<name>` or `<ns>/<name>`, never as the `va<ns>/<name>` the V rows print for these vars, so the record stayed in a
   later request's form group under another unit's name. Fixed c1a358661ad; the family re-minted over the K3 session
   (6a007aae650): definitions 23,003 (+50) · stale 0 · doubled 0.
+- 2026-12-11 (cohost / Grok Bot, branch `grok/k6-um-1211`) — K6 re-applied over main 0b3ad8fd4e0 (73e1854caf5: the
+  deferral's six commits reverted; 440 of 458 non-record files equal hopeful-fermat, 18 carry main's later changes).
+  Fixed at their producers: resolve's fn-valued vars mint no closure in the core (c3b595f5257: the minter is the
+  analyzer's, installed as THE SERVICE ARM's fn); src/vs/base/bin.vs keeps the marker; cohost.core re-minted
+  (057b3c44c5c: a952af5241e had dropped its 48 rest-arm fn records, so the build tool composed on the default core and
+  its link left cohost.core/update-in & co. unresolved — measured, probe1 9:53–10:21 AM ET); the naming
+  (420bfd0cc27: `#'clojure.core/map`, one var for `map` and `clojure.core/map`). Measured on the default core before
+  the naming fix (9:46 AM ET): `(str #'map)` = `#'cohost.core/map`, the two resolves different vars. A program's
+  first `vs run` (p1.vs, the K6 front just built): 6 m 53 s; the same file again: 1 m 53 s (no run cache hit) —
+  owed: the 1-second bar. Not yet measured: the walk with the new records, the 14 tests, usermanager.
