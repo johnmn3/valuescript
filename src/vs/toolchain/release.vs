@@ -425,7 +425,10 @@
 
 (defn delta-rows [text] (vec (map (fn [l] (str/split l #" ")) (lines text))))
 
-(defn load-delta [bs] (let [ents (entries bs)] {:sha (sha/hex bs) :ents ents :im (jar-image ents) :bytes bs}))
+(defn load-delta
+  "a delta jar's bytes -> {:sha :ents :im :bytes}; `sha` (optional) its sha256 when the caller has just verified it"
+  [bs & [sha]]
+  (let [ents (entries bs)] {:sha (or sha (sha/hex bs)) :ents ents :im (jar-image ents) :bytes bs}))
 
 (defn check-chain
   "refuse a broken or colliding chain over base sha; returns {record version-token} after the stack"
@@ -656,13 +659,15 @@
    John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: \"The idea of
    delta jars is that it only takes minutes.\" Each run still checks every jar's sha, the chain and the bundle.
    `image?` false: the post-chain image is not folded (:image nil) — hydrate, when this chain's layout is already on disk.
+   `fetched?` true: the caller read every jar through a sha256-verified fetch by the manifest's own shas (hydrate's
+   CAS), so they are not hashed again here.
    Returns {:version :image <post-chain entries> :checked n :recomputed <records whose caps this run recomputed>}."
-  [{:keys [manifest base-bytes delta-bytes bundle installed progress verified image?]}]
+  [{:keys [manifest base-bytes delta-bytes bundle installed progress verified image? fetched?]}]
   (let [m (check-manifest manifest)
         bad (fn [kind msg] (fail kind (str "RELEASE REFUSED " (:version m) ": " msg) {}))
         say (fn [line] (when progress (progress line)))
         base (get-in m [:base :sha256])]
-    (when-not (= base (sha/hex base-bytes)) (bad :release/sha (str "base jar sha256 " (sha16 (sha/hex base-bytes)) " is not the pinned " (sha16 base))))
+    (when-not (or fetched? (= base (sha/hex base-bytes))) (bad :release/sha (str "base jar sha256 " (sha16 (sha/hex base-bytes)) " is not the pinned " (sha16 base))))
     (when-not (= (count delta-bytes) (count (:chain m))) (bad :release/sha (str (count delta-bytes) " delta jars for " (count (:chain m)) " chain rows")))
     (check-bundle! bundle)
     (when-not (= (bundle-sha bundle) (get-in m [:caps :bundle]))
@@ -676,7 +681,7 @@
           ;; the base's entries are read only when something needs them: a delta to re-prove, or the image to lay out
           base-memo (atom nil)
           base-ents (fn [] (or @base-memo (reset! base-memo (entries base-bytes))))
-          ds (mapv load-delta delta-bytes)
+          ds (mapv (fn [bs row] (load-delta bs (when fetched? (:sha256 row)))) delta-bytes (:chain m))
           t-chain (System/currentTimeMillis)]
       (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
         (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))

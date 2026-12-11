@@ -59,6 +59,15 @@
 
 (defn- parent [p] (subs p 0 (str/last-index-of p "/")))
 
+(defn- replace-bytes!
+  "p's content becomes s through p.tmp and a rename — only when it differs: vs.c keys the -e and REPL snapshots by
+   delta.forms's mtime, so a hydrate that changes nothing must leave it untouched (a rewrite made the next launch's
+   snapshot miss)"
+  [p s]
+  (when-not (= s (read-bytes p))
+    (write-bytes! (str p ".tmp") s)
+    (wasi/path-rename (str p ".tmp") p)))
+
 (defn- stat-type [p] (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
 
 (defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
@@ -466,7 +475,7 @@
         r (rel/verify-release {:manifest m :base-bytes base-bytes :delta-bytes delta-bytes
                                :bundle (rel/check-bundle! (read-bundle tree)) :installed installed
                                :progress (fn [line] (println line) (flush))
-                               :image? (not laid?)
+                               :image? (not laid?) :fetched? true
                                :verified {:has? (fn [k] (= "ok\n" (read-bytes (str vdir "/" k))))
                                           :put! (fn [k] (mkdirs! made vdir) (write-bytes! (str vdir "/" k) "ok\n"))}})
         t2 (now)]
@@ -491,14 +500,12 @@
                                      (into (vec (remove (fn [[k _]] (contains? ks k)) acc)) rs)))
                        [] late)
           text (apply str (map (fn [[_ row]] (str dir "/" row "\n")) rows))]
-      (write-bytes! (str cache "/delta.manifest.tmp") text)
-      (wasi/path-rename (str cache "/delta.manifest.tmp") (str cache "/delta.manifest"))
-      (write-bytes! (str cache "/delta.pair") (str (if pr (:sha256 pr) "") "\n"))
+      (replace-bytes! (str cache "/delta.manifest") text)
+      (replace-bytes! (str cache "/delta.pair") (str (if pr (:sha256 pr) "") "\n"))
       (println (str "RELEASE delta rows: " (count rows) " (deltas after the pair: " (count late) ")"))
       ;; the same definitions as source for the -e and REPL evaluators (delta-forms; vs.c keys their snapshots by it)
       (let [[ft n miss] (delta-forms tree late)]
-        (write-bytes! (str cache "/delta.forms.tmp") ft)
-        (wasi/path-rename (str cache "/delta.forms.tmp") (str cache "/delta.forms"))
+        (replace-bytes! (str cache "/delta.forms") ft)
         (println (str "RELEASE delta forms: " n " definitions for the evaluators"
                       (if (pos? miss) (str ", " miss " not found in this tree's sources (the evaluators answer their old bodies)") ""))))
       ;; this host's objects of every delta after the pair, laid into <prebuilt>/<key>/<host>/module.so: a launch loads
@@ -516,9 +523,8 @@
                             n))
                         0 (drop (or (:through pr) 0) (:chain m)))]
           (println (str "RELEASE native " host ": " n " objects laid into " prebuilt)))))
-    (write-bytes! (str cache "/current.tmp") (str dir-name "\n" (:version m) "\n"))
-    (wasi/path-rename (str cache "/current.tmp") (str cache "/current"))
-    (write-bytes! (str cache "/installed.edn") (rel/render m))
+    (replace-bytes! (str cache "/current") (str dir-name "\n" (:version m) "\n"))
+    (replace-bytes! (str cache "/installed.edn") (rel/render m))
     (println (str "RELEASE hydrate: " (or (:version installed) "none") " -> " (:version m) " · layout " dir-name
                   (if (pos? (:recomputed r 0))
                     (str " · caps re-verified " (:recomputed r) " records")
