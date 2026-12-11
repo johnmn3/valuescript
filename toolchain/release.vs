@@ -481,7 +481,8 @@
     ;; paths into the layout; a launch over :pair's sha loads them over the pair. No :pair: none (nothing is known to
     ;; be newer than the pair).
     (let [pr (:pair m)
-          late (if pr (drop (or (:through pr) 0) (map rel/load-delta delta-bytes)) [])
+          ;; only the deltas after the pair are loaded (dropped first: loading one hashes and parses its jar)
+          late (if pr (mapv rel/load-delta (drop (or (:through pr) 0) delta-bytes)) [])
           rec-of (fn [row] (let [e (subs row 0 (or (str/index-of row " ") (count row)))]
                              (subs e 0 (or (str/last-index-of e "/") (count e)))))
           ;; a delta's rows replace every earlier row of the records it wrote (a record may have several modules)
