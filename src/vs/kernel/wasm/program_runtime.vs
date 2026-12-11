@@ -3953,6 +3953,27 @@
          (bd_mc (wasm/if (wasm/= op 2) (bd_mul (bd_of a) (bd_of b)) (bd_addsub (bd_of a) (bd_of b) op)))))
      ;; a ÷ b — Clojure's Numbers.divide: an exact zero divisor throws "Divide by zero"; a Double operand divides as IEEE
      ;; ((/ 1.0 0) is ##Inf, the primitive path the corpus pins); Longs give a Long or the reduced RATIO
+     ;; rat_small (type-system unit N, pair 2): the reduced RATIO x/y of two longs — y past 1, the sign on x, neither
+     ;; Long.MIN_VALUE — built in ONE block, in the layout $ratl (the reader's ratio literal, above) writes and
+     ;; kernel/rat_make answers: the 'rato' key, the content length @+16, then [-]digits NUL digits. MEASURED before
+     ;; (N.0, pair 53e611a8919c290b, perfc.num-rows div-ratio, `(/ i 3)`): rat_make over two bign_of_i64 blocks —
+     ;; three blocks and the BIGINT reduction for two longs already reduced — 1,770 ns an operation against the JVM's 16.6.
+     ;; MEASURED 2026-12-11 on that pair: (= 1/3 (/ 1 3)), (= -7/3 (/ 7 -3)), their hashes and set membership agree,
+     ;; so the two layouts are one.
+     (wasm/defn- rat_small [x :- :i64 y :- :i64]
+       (wasm/let [nneg 0 nm :- :i64 0 nlen 0 dlen 0 blk 0 d 0]
+         (wasm/set! nneg (wasm/< x 0N))
+         (wasm/set! nm (i64_abs x))
+         (wasm/set! nlen (i64_dec_len nm))
+         (wasm/set! dlen (i64_dec_len y))
+         (wasm/set! blk (lit_bytes 1918989423 (wasm/+ (wasm/+ (wasm/+ nneg nlen) 1) dlen)))
+         (wasm/set! d (wasm/+ blk 24))
+         (wasm/when nneg (wasm/i32-store8 d 45) (wasm/set! d (wasm/+ d 1)))
+         (write_i64_dec d nlen nm)
+         (wasm/set! d (wasm/+ d nlen))
+         (wasm/i32-store8 d 0)
+         (write_i64_dec (wasm/+ d 1) dlen y)
+         blk))
      (wasm/defn- n_div [a b]
        (wasm/let [c 0 x :- :i64 0 y :- :i64 0 g :- :i64 0]
          (wasm/set! c (ncat2 a b))
@@ -3963,12 +3984,15 @@
            (wasm/set! y (lng_v b))
            (wasm/when (wasm/bit-or (wasm/= x (wasm/i64-const "0x8000000000000000")) (wasm/= y (wasm/i64-const "0x8000000000000000")))
              (wasm/return (bi_small (rat_make (bign_of_i64 x) (bign_of_i64 y)))))
+           ;; pair 2: an exact quotient is the Long, before the gcd (y is not 0 — thrown above — and neither side is
+           ;; Long.MIN_VALUE, so the remainder and the quotient are plain i64 instructions; y -1 divides everything)
+           (wasm/when (wasm/= (wasm/rem x y) 0N) (wasm/return (mk_lng (wasm/div x y))))
            (wasm/set! g (i64_gcd x y))
            (wasm/set! x (wasm/div x g))
            (wasm/set! y (wasm/div y g))
            (wasm/when (wasm/< y 0N) (wasm/set! x (wasm/- 0N x)) (wasm/set! y (wasm/- 0N y)))
            (wasm/when (wasm/= y 1N) (wasm/return (mk_lng x)))
-           (wasm/return (rat_make (bign_of_i64 x) (bign_of_i64 y))))
+           (wasm/return (rat_small x y)))
          (wasm/when (wasm/<= c 2) (wasm/return (rat_op a b 3)))
          (bd_div (bd_of a) (bd_of b))))
      ;; a against b over the tower: -1, 0, 1, or 2 when either is NaN (unordered) — a non-number thrown
@@ -93203,7 +93227,12 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; one field's combiner (C-8 spec byte): 0 min, 1 checked +, 2 max,
-     ;; 3 unchecked-add, 4 bit-or, 5 bit-and; checked + traps on overflow
+     ;; 3 unchecked-add, 4 bit-or, 5 bit-and. The checked + past the long range THROWS ArithmeticException "long
+     ;; overflow" (nr_lovf, the num-addx rows' own; type-system unit N, pair 2) — it trapped before, which ended the
+     ;; instance where the generic merge throws a catchable exception: absorb!'s second pass reaches this arm
+     ;; (pscr_merge_staged), the step rows never do (pscr_merge_staged_chk answers deopt first). Byte 1 is written only
+     ;; under `--long-overflow throw` now (macros.vs -agg-open-call: by default a field's `+` / `inc` / `dec` is byte
+     ;; 3, the wrapping add, which is what the generic step's `+` answers there).
      (wasm/defn- pscr_combine {:return :i64} [op :- :i32 old :- :i64 inn :- :i64]
        (wasm/let [r :- :i64 0]
          (wasm/when (wasm/= op 0)
@@ -93212,7 +93241,7 @@
            (wasm/return r))
          (wasm/when (wasm/= op 1)
            (wasm/set! r (wasm/+ old inn))
-           (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (wasm/unreachable))
+           (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor old r) (wasm/bit-xor inn r)) 0N) (nr_lovf) (wasm/unreachable))
            (wasm/return r))
          (wasm/when (wasm/= op 2)
            (wasm/set! r old)
@@ -93414,7 +93443,8 @@
      ;; D17 (step 5a): the checked merge — pscr_merge_staged with the checked-+ arm taken inline: an overflow
      ;; answers 1 and stores NOTHING (the merged fields live only in FBUF until doccommit, so a caller that
      ;; answers deopt here has stored nothing and the generic step redoes the row and throws its catchable
-     ;; exception, where pscr_combine's op-1 arm traps). Every other op goes through pscr_combine as before.
+     ;; exception; pscr_combine's op-1 arm raises the same one since unit N's pair 2, it trapped before). Every other
+     ;; op goes through pscr_combine as before.
      (wasm/defn- pscr_merge_staged_chk [B]
        (wasm/let [nf :- :i32 0 fbuf :- :i32 0 obuf :- :i32 0 i :- :i32 0
                   op :- :i32 0 spec :- :i64 0 old :- :i64 0 inn :- :i64 0 r :- :i64 0]

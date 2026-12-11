@@ -1065,6 +1065,11 @@ overflow" in their overflow sections (4 lines). They are bash probes outside eve
    2: the recognizer picks byte 3 (the wrapping combiner, `unchecked-add`'s today) for `+` / `inc` / `dec` under
    wrap, and the merge's overflow arm deopts instead of trapping under throw. macros.vs cannot read the analyzer's
    atom today; the mode has to be readable from there.
+   **CORRECTION, 2026-12-11 (pair 2's entry, "Checked here"): the headline is wrong.** No recognised site reaches the
+   table's merge: `-agg-admit` (macros.vs) answers `:p2-unwired` for every site that is not P1, so a merge is never
+   lowered and `absorb!` has no caller. What discriminated it: the merge's overflow run on the shipped pair answered
+   the catchable "integer overflow" (the generic merge's), and `VS_F5_TRACE=1 bin/vs compile` over the same shapes
+   names `add-row tier 1` alone. "Read, not run" was the tell. The arm is real only for a call of the row by name.
 2. **`unchecked-*-int`'s operand casts now wrap** (the JVM throws on an operand past the int range). It follows from
    D4 and is written into §2.1 D4 with this entry.
 3. **`aset-int` / `aset-short` / `aset-byte` follow the cast** (clojure.core defines them over `(int val)` …), while
@@ -1176,3 +1181,167 @@ With those two rows cut from a scratch copy the file answers 275 passed, 5 faile
 not touch: the front-only help set lacks `vs bench` (help.vs:51 has the block), the chain of `/src/vs/host.vs`
 (`c/lib-chain`), and three `c/default-libs` rows. Attribution is by reading: the base front was not rebuilt to run it
 (two more rebuilds, 178–314 s each as measured above). §8 carries the line for the coordinator.
+
+### N.2 pair 2, 2026-12-11 (finished 6:01 PM ET; begun beside items 5 and 6, start not clocked): the doors, the table's add by mode, the long division — written, NOT BUILT
+
+Four files on top of pair 1 (`72b1ce67a`), cumulative: a pair built from this commit carries pair 1's five files and
+these. `src/vs/macros.vs` is the one file pair 1 did not touch. **Nothing here has run**: this box builds no pair (N.0
+b), so the emitter, macro and kernel edits below are read, balanced and loaded in a dev session ("Checked here"), and
+the kernel port assembled; their first execution is the coordinator's pair. Pair 1's own "Not in this list" said the
+guarded unbox "is not something to write without a pair to run it on": it is written here against pair 1 so that one
+build can carry both (rule 22), and that sentence is the risk it carries — if pair 1 is already building, read pair 1
+first and build this second.
+
+**What it is for** (the rows pair 1 does not move; N.0's numbers, pair `53e611a8919c290b`, ns an operation, VS / JVM):
+`add-boxed` 331 / 9.0, `dbl-boxed` 650 / 4.5, `eq-boxed` 404 / 10.5, `div-ratio` 1,770 / 16.6. And the fold table's
+`+`, which is the kernel's checked add in both modes today: once a long `+` wraps by default, a row whose sum wraps
+would leave the table for the generic step — the same answer, off the fast path for the rest of the chunk.
+
+**The change list.**
+
+`src/vs/jit_wasm.vs`, each with its twin in `src/vs/wasm/backend.vs`:
+1. **The number boxes read in place.** `w5-emit-lngbox-test` / `d-lngbox-test`: an i32 that is not a Long in i32 is a
+   Long the door reads without a call — inside the slab, the FLOAT64 key, and the LONG mark, or no `UPA2` mark and a
+   double in [-2^53, 2^53) that is integral and not -0.0. `w5-emit-f64box-test` / `d-f64box-test`: a FLOAT64 block that
+   is not a BIGF, whose double @+16 is its `(double x)`. The words are the ones the tower's `$nkind` / `$lng_v` read; no
+   tag, no layout change. The Long test is narrower than the tower's (an unmarked integral double from 2^53 to 2^63 is
+   a Long there): a miss takes the row.
+2. **THE DOUBLE DOOR.** Typing: `w5-rung-dd-fold-mt` (called by `w5-rung-fold-mt` after T1's door) — a `+ - *` fold
+   whose accumulator is already a rung Double takes an operand the rung does not class; the first operand may be the
+   unclassed one when the second is a Double; a long accumulator meeting one stays unclassed. `w5-rung-call-mt` op 76:
+   a Double `/` takes one unclassed operand. Emission: `w5-emit-rung-dbl-door` / `d-rung-dbl-door` from
+   `w5-emit-fold-step`, `w5-emit-rung-fold`, `w5-emit-rung-ddiv` (`d-rung-fold`, `d-rung-ddiv`): the operand boxed
+   into the derived i32 scratch; a Long in i32 unboxed and converted; else, unless the FLOAT64 block is read in place,
+   `vs.core/num-double` by name over the box; then the double @+16.
+3. **T1's door reads a boxed Long.** `w5-emit-t1-door` / `d-t1-door`: between the Long-in-i32 arm and the bail, a Long
+   box read in place (item 1) feeds the carry, so a vector of Longs past the int range stays in the rung copy.
+4. **THE EQ DOOR.** `w5-rung-test?` ops 15 / 16 admit `=` / `not=` of a rung long and an unclassed operand, either
+   order. `w5-emit-rung-eq-door` / `d-rung-eq-door` (from `w5-emit-rung-cmp` / `d-rung-cmp`): both operands evaluated
+   in their order, then set; a Long in i32 or a Long box read in place compared as an i64; anything else the node's own
+   row over the two boxes in operand order, read through `u.tr`.
+5. **The scope is kept.** `w5-sc-door-call?`: a call typed through THE DOUBLE DOOR or THE EQ DOOR is not pure for the
+   iteration-scope proof (`w5-sc-pure?`), because the door's other arm is a row call over boxes (a BigInt's double, the
+   `=` row's boxed long) and an elided scope would log one block an iteration into the enclosing scope. The iteration
+   keeps the scope it had before the call was typed. `w5-why-impure` names it `door:<callee>`. T1's door is not this
+   (its other arm leaves the loop).
+
+One rule over items 2 and 4: **a door's operand is a box** (`w5-door-operand?`, asked by `w5-rung-dd-fold-mt`,
+`w5-rung-call-mt` op 76 and `w5-rung-test?` ops 15 / 16). A door is admitted for an operand the rung does not class
+AND the walk types a slab offset (`w5-value-mt` answers `w6-mt-host`). A raw scalar the walk typed itself — a test's
+boolean, a count — keeps the path it had at `433bd7cf3`. The first draft admitted on the rung's verdict alone; such an
+operand would reach the door's `w5-emit-as-boxed` raw, which gaps the frame where no boxer is in reach (`w5-coerce`'s
+0x7f → offset arms need the uni flag or the host-call ABI). That is read from the source, not measured.
+`un_doors_test.vs` `a-doors-operand-is-a-box` pins seven raw rows; they pass on the shipped pair and must after.
+
+`src/vs/macros.vs`:
+6. **The table's `+` follows the site's mode.** `-agg-wrap-ops`, `-agg-mode-word`, `-agg-open-call`: a field the
+   recognizer read as `+` / `inc` / `dec` is the kernel's checked add (byte 1) under the throw mode and its wrapping
+   add (byte 3) by default; the two packed words are chosen where the table opens, by `(= (vs.core/long-overflow-mode)
+   :throw)`, which the analyzer answers for the site's namespace. A table with no `+` field expands as it did.
+
+`src/vs/kernel/wasm/program_runtime.vs` (a kernel port):
+7. `pscr_combine` op 1: an overflow raises ArithmeticException "long overflow" (`nr_lovf`, the `num-addx` rows' own)
+   in place of `unreachable`. The arm is `absorb!`'s (its second pass, `pscr_merge_staged`; the step rows test the
+   overflow first and deopt). No recognised site calls `absorb!` today — `-agg-admit` answers `:p2-unwired`, and the
+   `__aggmerge` it would expand to names two rows the kernel does not export (`promote`, `deopt`) — so the arm is
+   reached by a call of the row by name, and there it is MEASURED ("Checked here"): the instance ends inside a `try`.
+   It is in this pair because item 8 re-encodes the file anyway and the throw mode's byte has to throw wherever it is
+   read; it is no program's bug today.
+8. `n_div`, two longs: an exact quotient answers the Long before the gcd (`rem` then `div`; zero and
+   `Long/MIN_VALUE` are handled above it); any other quotient is `rat_small` — the reduced Ratio written in one block,
+   in the layout the reader's ratio literal writes (`$ratl`), where `rat_make` over two `bign_of_i64` blocks made three
+   blocks and ran the BigInt reduction for two longs already reduced. An operand `Long/MIN_VALUE` keeps `rat_make`.
+
+**Answers that change.** None by design in a program's own unmarked code: a door hands the row whatever it does not
+read in place, and under the default mode the table's wrapping add is the answer the generic step's `+` gives (item
+6 changes where an overflowing row is summed, not its sum). Two edges, named:
+- A namespace still carrying `{:vs/lang true}` answers `:wrap` to the mode query, so its table's sum past the long
+  range wraps where tier 1 deopted to the marked `+`'s double. Tier 2's inline store was already `lngv` of that
+  double. The marker leaves in N.6.
+- THE DOUBLE DOOR raises a non-number's exception from `num-double`'s row, not the op's: both call `nr_notnum x`
+  (read: `n_dbl`, `ncat2`), so the class and message are one; `un_doors_test.vs` pins the equality.
+Everything else is the row's answer by construction: a door's in-place arms read a Long or a Double, and every other
+operand is handed to the row. `test/xfail/type-system/un/un_doors_test.vs` holds that, shape by shape against the
+function-value form, with the JVM's numbers beside it.
+
+**New red tests** (`test/xfail/type-system/un/`): `un_doors_test.vs` (the three doors over a Long in and past the int
+range, past 2^53, the ends, 3.0, -0.0, NaN, a BigInt, a Ratio, a BigDecimal, nil and non-numbers; the long division's
+quotients, Ratios, signs, hashes and the zero) and `un_table_mode_test.vs` (the table's step and the merge of two
+chunks overflowing under each mode, the next fold clean). The first also holds seven rows whose operand is a raw
+scalar (`a-doors-operand-is-a-box`), which no door may take. The second is red for pair 1's reasons (the mode query, the
+wrapping `+`); for pair 2 it is the pin that item 6 moves no answer, and its merge rows run the generic merge, since
+no merge is lowered.
+
+**Checked here** (pair `53e611a8919c290b` and its dev image; the logs are on the box under `.work/n2/`, not tracked).
+- Brackets balance in the four sources and the three tests. Tier 1 GREEN on the tree (`scripts/check-tier1`,
+  `check-dsl-backend-reuse` among it).
+- The kernel port emits and assembles: `scripts/dsl-port-gate program-runtime` → `DSL-PORT program-runtime EMITTED
+  1426887 B … exports=1360 declared=903 … defns=3251/3251 … DSL-PORT: 1/1 emitted` (pair 1: 1,426,743 B, 3,250).
+- All 25 changed emitter forms and twins load in one dev session, each compiled by the image's own compiler, each
+  framed and encoded by the UNI frame with no gap (`VS_UNI_FRAME=why`: `frame` → `framed` → `encoded` for every root,
+  no `UNI-GAP`). The order matters and is the one a load check needs: the new emission forms and twins, the scope
+  forms, the typing forms last, so no form is compiled by a compiler already running half of this list.
+- The typing forms then run in the session's compiler. A trace line in `w5-door-operand?` shows every operand it was
+  asked about classed -1 by the rung and typed 0xF0 by the walk (an IRLocal, an IRCall); a trace line in `d-rung-cmp`
+  shows `(= x 5)` of a boxed x arriving as op 15 with classes -1 and 0xF2, which is the eq door's case.
+- The three macro forms load and expand: `-agg-wrap-ops` turns each byte 1 into 3; `-agg-mode-word` is `(if
+  (clojure.core/= (vs.core/long-overflow-mode) :throw) 16908544 50463488)` for word 0 and 0 for word 1;
+  `-agg-open-call` carries that `if` for a table with a `+` field and the plain word 512 for one without.
+- The new tests on the shipped pair, in a scratch copy with `mode` fixed `:wrap` (as written both are WALLED there:
+  the pair has no `vs.core/long-overflow-mode`): `un_doors_test.vs` 768 passed, 2 failed — the two long-feed
+  overflow rows, "integer overflow" from the shipped pair's throwing `+`, which pair 1 turns;
+  `un_table_mode_test.vs` 5 passed, 3 failed — the step's, the four-wrap and the merge's sums, the same message.
+- Item 7's arm, by name: a scratch program calling `vs.ThreadUnsafePscr/absorb!` with the checked word over a sum past
+  the long range ends the instance inside a `try` (`wasm trap: wasm 'unreachable' instruction executed`, rc 134); with
+  the wrapping word it answers the wrapped sum.
+
+**CORRECTION (2026-12-11): what the session probes did and did not show.** Two things were written down while this
+pair was checked and neither stands; both are re-derived here so nobody works them as defects.
+- "The doors' emitted code ran in a session and answered right." It did not run. A form the session compiles cannot
+  call these four-argument members of the image by name: `(d-emit-as-boxed nil nil nil host-type)`, `(d-emit-rung
+  nil nil nil 0xF2)` and `(d-coerce nil 7 0x7f 0x7f)` each answer "Wrong number of args (4) passed to a fn", the last
+  also through `apply` and as a function value. One- and three-argument backend members answer, and so do
+  `vs.compiler-utils/dsl-list4` and `dsl-list6` with four and six arguments, so pair 1's sentence ("an image member
+  of four or more arguments") is too wide as written; the cause is not known. A step log in a reloaded
+  `d-rung-eq-door` stops at its first such call. The probes' right answers came from frames that took no door.
+- "The load check found a defect: a function reading `(ir-type-key node)` compiles to a stub that throws its own
+  name." That was the session's state, not this pair's code. The image's `d-rung-test` holds the old `d-rung-cmp`
+  inlined; with the new typing forms live that old body is handed `(= x L)` of an unclassed x and emits `wasm/>=`
+  over two types (`UNI-GAP vs.wasm.encode: wasm/>=: operand types disagree`), and with the twins' callers reloaded
+  as well the walk stops at the four-argument call instead. Either way the UNI frame gaps and the function is a
+  stub. A build compiles every form together, so neither state exists there. The discriminators: the `UNI-GAP` line;
+  no trace line from the reloaded `d-rung-cmp` until its callers were reloaded; the step log.
+- A session's `in-ns` does not carry `{:vs/lang true}`: a form evaluated in `vs.jit-wasm` is compiled as unmarked
+  code, its `=` the `vs.core/num-equals` row. That is why the emitter's own `(= tn …)` met a door in the session; in a
+  build the corpus is marked until N.6 and its `=` is not that row.
+The rule "a door's operand is a box" was written during that chase. It is kept for the reason given under the change
+list, which does not rest on the retracted reading.
+
+**Not checked, and why.** No door's emitted code has run, from either emitter: this box builds no pair (N.0 b) and a
+session cannot execute a reloaded emission form (the CORRECTION above). The kernel rows (`rat_small`, `n_div`'s
+exact arm, `pscr_combine` op 1) are assembled, not executed. The macro edit has not expanded inside a build. The pair
+is the first execution of items 1–8, and the first place the two emitters' forms for a door can be compared
+(`toolchain/dsl-backend-parity`).
+
+**What the pair must show** (the commands):
+- `bin/vs test test/xfail/type-system/un/un_doors_test.vs` and `… un_table_mode_test.vs`, each also with
+  `--long-overflow throw`; `bin/vs test test/vs/pscr_agg_test.vs` (its overflow rows were restated in item 4).
+- `bin/vs bench test/perf/scoreboard/num_rows.clj`: `add-boxed`, `dbl-boxed`, `eq-boxed`, `div-ratio` are the rows
+  whose emitted form or row changes. **Expected, with its basis:** the three boxed rows lose their per-trip row call
+  over two boxes and, for `add-boxed`, the fall to the boxed loop copy; what stays in each trip is the `nth` row call
+  and the iteration scope it forces. A scope alone was measured at 25.2–25.8 ns an iteration (jit_wasm.vs, THE ARM
+  THAT NEVER RUNS, pair `6ef27a1a`, char-scan), which is above the JVM's 9.0 / 4.5 / 10.5. So these three rows are
+  expected to fall and NOT to reach the bar on this pair; by how much is unknown until the board runs. The next cut is
+  `nth` of a vector at a long index read inline, with the scope's proof — it is not in this pair, and it should be
+  sized from this pair's numbers.
+- `div-ratio`: the row makes a Ratio two trips in three. After item 8 that is one block and two decimal writes in
+  place of three blocks and a BigInt reduction; the number is unknown until it runs, and it is not expected to reach
+  16.6 ns. See the blocker below.
+
+**Blocked: `div-ratio` at or under the JVM.** A Ratio is a block of decimal text (`[-]digits NUL digits`), the
+representation every reader of it shares (`=`, `hash`, the printer, the tower's arithmetic). The JVM's is two
+BigIntegers. Reaching 16.6 ns needs either a second, binary representation of a small Ratio — a persistent layout
+change, which the ruling excludes ("no tagged word, no persistent layout change") — or a compiler arm that answers
+`(integer? (/ a b))` without making the Ratio, which serves the benchmark's spelling and no program's. Neither is
+written. Recommendation: keep the text Ratio, take item 8's gain, and report `div-ratio` as the one number row above
+the JVM with its measured gap — or John rules that a small Ratio may have a binary form.
