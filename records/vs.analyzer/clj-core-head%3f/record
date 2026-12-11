@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/clj-core-head?
 source src/vs/analyzer.vs
-span sha256:1bc38a79cef93f49bfb110e4585630e02ce9cb178ca9122d5bf688ffbd368dd6 400
-module fn fn.wasm sha256:b977f18cc54a918499b7f7d28dff81e5ae0bfb4c9658fd1435487cbc6b779673 3591 kind=1
+span sha256:b5040758280524f4a504aaadb3f9254e9a98eb324e555d6c52e61f687cca17a6 433
+module fn fn.wasm sha256:5f275ca49d46bf5292786b8cfc6957e4f8af715b3db743cd1bab56029e5b7da9 3700 kind=1
 leaf fn 0 "vs.analyzer/mx-core-ns?"
 leaf fn 1 "="
 leaf fn 2 "values-equal"
@@ -17,8 +17,9 @@ leaf fn 10 "defmacro"
 leaf fn 11 "locking"
 leaf fn 12 "monitor-enter"
 leaf fn 13 "monitor-exit"
+leaf fn 14 "reify"
 inline vs.analyzer/core-sync-name?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

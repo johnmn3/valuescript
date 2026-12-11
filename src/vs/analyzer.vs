@@ -6686,7 +6686,8 @@
        (mx-core-ns? (reader-symbol-ns head) ns)
        (let [nm (reader-symbol-name head)]
          (and (not (or (= nm "=") (= nm "not=") (= nm "<") (= nm "<=") (= nm ">") (= nm ">=")))
-              (or (special-form-name? nm) (not (nil? (lookup-macro nm))) (= nm "defmacro") (core-sync-name? nm))))))
+              (or (special-form-name? nm) (not (nil? (lookup-macro nm))) (= nm "defmacro") (core-sync-name? nm)
+                  (= nm "reify"))))))   ;; (clojure.core/reify ...): what a syntax-quote writes for reify; its bare head is java-reify-form?'s
 
 ;; ══ THE WHOLE-PROGRAM HOOK (L11 C3) ═══════════════════════════════════════════════════════════════════════════════
 ;; VSv1 ran every top-level form of a program through `autoWalkForm` before it analyzed it (analyzer.js:3295-3303@1b37d45e,
@@ -20901,7 +20902,7 @@
   (and (reader-symbol? head) (not (nil? (reader-symbol-ns head)))
        (cljs-core-alias? ns (reader-symbol-ns head))
        (let [nm (reader-symbol-name head)]
-         (or (special-form-name? nm) (not (nil? (lookup-macro nm)))))))
+         (or (special-form-name? nm) (not (nil? (lookup-macro nm))) (= nm "reify")))))
 (defn cljs-bare-head [form]
   (make-list (__vs-jsConcat (reader-accum-push (reader-accum-new) (reader-symbol (reader-symbol-name (form-nth form 0))))
                             (form-slice form 1))))
