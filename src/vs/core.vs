@@ -13156,22 +13156,26 @@
 ;; MEASURED before (probe t10, the cohost default core, THE SESSION under `vs run`): inside a defmacro's body
 ;; `(__vs-session-exec?)` read false — the `exec` posture's mark is not a `vs run` compile's — so `(resolve
 ;; 'clojure.string/capitalize)` kept clo0 and camel-snake-kebab's defconversion threw `E 1 4 2 … clojure.string/capitalize`.
-(defn prog-h-svc-arm! [] (rt-var-set! " vs-svc-arm" true))
-(defn prog-h-svc-arm? [] (true? (rt-var-find " vs-svc-arm")))
-(declare __vs-session-exec?)
-(defn prog-h-name-var [qn]
-  (let [v (rt-var-of qn)]
-    (if (not (or (true? (__vs-session-exec?)) (prog-h-svc-arm?)))
-      v
-      (if (rt-nil? (rt-var-get v)) v (rt-var-of-fnv qn (rt-clo-mk1 qn qn))))))
-(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v)) v))
+;; THE MINT STAYS THE COMPILER'S (K6 landing, 2026-12-11): the var that derefs to the fn its name reads as is minted from a
+;; name computed at run time (rt-var-of, rt-clo-mk1: closures/clo-new with an unknown cid), and the core's walk keeps every
+;; chain arm for such a mint — MEASURED before (the collation landing, 2026-12-10, 8ad2f105ad6): byform-land refused the
+;; core, "the core verb's walk took a coarse fallback: E 1817 40128 34006177 0", its path prog-h-ns-own -> prog-h-name-var ->
+;; rt-var-of-fnv -> clo-new. So the core mints nothing here: the minter is THE SERVICE ARM'S fn, which the compiler that
+;; loaded a user macro installs (vs.analyzer/mx-name-var, set by mx-call-loaded through prog-h-svc-arm!); the core only
+;; calls the fn the registry Var holds, as it calls " vs-at-exit" and " vs-task-sleep". With none installed (a program on
+;; a `:direct` image) the var is the registry's, as before K6.
+(defn prog-h-svc-arm! [f] (rt-var-set! " vs-svc-arm" f))
+(defn prog-h-name-var [qn v]
+  (let [h (rt-var-find " vs-svc-arm")]
+    (if (rt-nil? h) v (rt-call1 h qn))))
+(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v) v) v))
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
     (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn)))
+          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn (rt-var-named qn))))
         (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped

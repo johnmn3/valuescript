@@ -22472,11 +22472,19 @@
 ;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
 ;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
 ;; field was immutable and its set! lost
+;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var, K6): in a compiler that loaded a user macro — THE SESSION, whose dev
+;; image's chain carries the service arm — the var of the qualified name qn derefs to the loaded reader's fn value by
+;; name, clo1(qn, qn), which the service arm applies through `DIRECT/redef-<k>`; a var whose deref is nil keeps
+;; rt-var-of's (rt-var-of-fnv sets MAYBE-FN). The mint lives here, in the compiler, so the core's walk meets no clo-new of
+;; a computed name (core.vs THE MINT STAYS THE COMPILER'S).
+(defn mx-name-var [qn]
+  (let [v (vs.core/rt-var-of qn)]
+    (if (vs.core/rt-nil? (vs.core/rt-var-get v)) v (vs.core/rt-var-of-fnv qn (vs.core/rt-clo-mk1 qn qn)))))
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
-        _ (vs.core/prog-h-svc-arm!)   ;; THE SERVICE ARM'S MARK (core.vs prog-h-name-var): this process is THE SESSION
+        _ (vs.core/prog-h-svc-arm! mx-name-var)   ;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var): this process is THE SESSION
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
