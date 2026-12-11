@@ -405,6 +405,7 @@ pair built with it. It is in the change list, not staged.
 | `u2_call_edge_test.vs` | TS-U2.4 TS-U2.5 | Allocation rows: <br>- `a-long-crosses-a-call-edge-unboxed`: a self-recursive callee (not a template) called with every argument past 65,535, growth ≤ 4 <br>- `a-double-crosses-a-call-edge-unboxed`: equal to the same operations written inline <br>- `a-protocol-call-on-a-proven-type`: the protocol-mono row, growth ≤ 4 <br>Generic entry: <br>- `any-call-sites-take-the-generic-entry`: apply, the Var's value, a fn read from a vector, `map`; Ratio 7/2, BigInt 3N, Double 4.5, a Long past i32, nil → NullPointerException, a string → an exception | 4, 5 |
 | `u2_redef_test.vs` | TS-U2.6 | The values are captured at top level in run order, as `redef_test.vs` does: <br>- `a-redefined-callee-retires-its-instance`: a caller compiled while the callee returned longs answers the second def's Doubles (5050 → 7575.0), and a caller written after both answers 7575.0 <br>- `with-redefs-reaches-a-redef-callee`: 5050 / 2475.0 / 5050 <br>- `alter-var-root-reaches-the-caller`: NOT VERIFIED on today's pair for a plain defn, kept because Clojure answers it | 4, 5 |
 | `u2_answers_test.vs` | TS-U2.7 | PLAN §3a's answers, the same through typed entries, carries and the generic path: <br>- `long-arithmetic-wraps`: + and inc past MAX in an instance give MIN; * of 3037000500 by itself in an instance gives -9223372036709301616; a long carry reaching 2^63 gives MIN; no throw <br>- `unchecked-wraps` (the same answers as `+`) <br>- `promotion-is-by-name`: `+'` past MAX gives 9223372036854775808N <br>- `division-answers-by-value` (3/2, a Long 2, 5N from a carry) <br>- `max-min-answer-the-winning-operand` <br>- `quot-and-category` (including `(quot 1 0)` throwing ArithmeticException, the trap surfaced; MIN/-1 not pinned, §7 Q6) <br>- `an-integral-double-stays-a-double` <br>- `equality-keeps-categories` (`=` false, `==` true for 1 and 1.0) | 3, 5, 7 (with unit N's semantics landed) |
+| `u2_loop_bound_test.vs` | TS-U2.8 | a typed loop whose bound is a let-bound local from a read, from `parse-long`, or an inlined callee's parameter: answer and grown ≤ 4; a non-long bound still answers | the loop-bound edge (§5.1) |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
@@ -480,8 +481,29 @@ protocol-mono call-edge row already passes (0 blocks, 0.51 ns).
 (inc i) (+ acc (+ i 2))) acc))` costs 80–158 ns and grows 100,001 blocks for 100,000 extra iterations; the same defn called
 with the literal `100000` costs 0.35 ns, and through `(fn [k] (f k))` it grows 1 block but still costs 83 ns
 (one probe process). prim_rows.clj's own comment names the same family for `Long/parseLong`; the gate
-programs therefore hold `n` as a literal, as the u2 tests do. Reported for the coordinator; P3 B10's producer
-(`Number.vs` `join64`, a marked namespace) is the likely one, NOT VERIFIED.
+programs therefore hold `n` as a literal, as the u2 tests do. **Re-derived (2026-12-11, 6:40–7:00 PM ET; receipt `docs/receipts/2026-12-11-u2-step0/loop-bound.txt`): not `join64`.**
+`parse-long` answers an INT32 box from the box cache for 100000 (`program_runtime.vs` `f870` → `mk_lng` → `cbox_i32`), the
+same representation THE PARAMETER EDGE accepts. The boxing follows where the bound lives, not what it is:
+
+| cut (n = 100,000, one process) | 32-B blocks | ns an iteration |
+| --- | --- | --- |
+| `(f 100000)`, f's own frame | 4 | 0.34 |
+| `(f p)`, p from parse-long, inside a thunk | 4 | 0.51 |
+| a `^:redef` f (no template), `(fr p)` | 4 | 0.52 |
+| f's body written in the caller with `(let [n p] …)` | 95,905 | 157.7 |
+| the same with `(let [n (long p)] …)` | 4 | 0.53 |
+
+The cause, from the emitter's own trace (`VS_RUNG=why bin/vs compile --debug` of `(let [n (first p)] (loop …))`):
+`SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt`. The loop's test `(< i n)` has an operand the rung does not
+class (a let-bound local, not a parameter, so `w5-guard-params` never tests it), so `w5-rung-test?` is false, the test
+is emitted as the generic `vs.core/num-lt` row, the row is impure, the loop opens its iteration's scope, and its numbers such as `i` and
+`acc` are boxed for it (which of the two each block is was not traced). THE INLINER makes the same shape out of `(f (parse-long
+s))` inside a let: the template binds the parameter to the argument as a local. The block counts per class are
+in the receipt (class 3, the 32-B number box, carries all of it). **The producer is the emitter** (`jit_wasm.vs`: the
+rung's typing of a loop-invariant local; twin `backend.vs`), not a kernel row and not unit N's arithmetic doors. The fix
+is THE PARAMETER EDGE extended to a let-bound local read by a rung loop's tests: test it once where it is bound
+(`w5-emit-long-test`), carry it as an i64, and take the loop's boxed copy otherwise. It is not in this pair (§3.1).
+Red test: `test/xfail/type-system/u2/u2_loop_bound_test.vs` (TS-U2.8): 5 pass / 3 fail on main's pair (every `grown` row).
 
 ### 5.2 The expected delta, restated from §5.1 (written before any code edit)
 

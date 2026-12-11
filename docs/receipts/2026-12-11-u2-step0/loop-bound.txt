@@ -1,0 +1,55 @@
+== lb3.clj
+(ns lb3 (:require [vs.memstat :as m]))
+(defn f [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc)))
+(defn ^:redef fr [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc)))
+(defn b3 [l] (nth l 3))
+(defn t [nm thunk] (m/lap!) (let [t0 (System/nanoTime) r (thunk) t1 (System/nanoTime) l (m/lap!)] (println nm r "blk32" (b3 l) "ns/it" (/ (double (- t1 t0)) 100000))))
+(defn -main [& _]
+  (let [p (parse-long "100000")]
+    (t "f-lit" #(f 100000))
+    (t "f-parse" #(f p))
+    (t "fr-parse" #(fr p))
+    (t "inline-by-hand-untyped-n" #(let [n p] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc))))
+    (t "inline-by-hand-long-n" #(let [n (long p)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc))))))
+(-main)
+== lb.clj
+(ns lb (:require [vs.memstat :as m]))
+(defn f [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc)))
+(defn via [g n] (g n))
+(defn lap [] (let [l (m/lap!)] [(subvec l 0 15) (subvec l 16 31)]))
+(defn -main [& _]
+  (let [p (parse-long "100000") q (parse-long "200000")]
+    (m/lap!)
+    (println "direct-lit" (f 100000) (lap))
+    (println "direct-parse" (f p) (lap))
+    (println "via-lit" (via f 100000) (lap))
+    (println "via-parse" (via f p) (lap))
+    (println "via-parse2" (via f q) (lap))
+    (println "class" (class p) (= p 100000) (identical? p 100000))))
+(-main)
+
+== run of lb.clj (per-class allocs / frees, classes 0-14)
+direct-lit 5000150000 [[0 0 0 2 2 2 0 4 0 0 0 0 0 0 0] [0 0 0 0 2 2 0 0 0 0 0 0 0 0 0]]
+direct-parse 5000150000 [[0 0 0 95970 330 59 0 36 2 2 1 0 5 0 0] [0 0 0 34526 221 46 0 16 0 0 0 0 0 0 0]]
+via-lit 5000150000 [[0 0 0 56 180 29 3 12 0 0 1 0 1 0 0] [0 0 0 54 71 24 2 4 0 0 0 0 0 0 0]]
+via-parse 5000150000 [[0 0 0 34521 180 31 0 12 0 0 1 0 1 0 0] [0 0 0 34520 71 25 0 4 0 0 0 0 0 0 0]]
+via-parse2 20000300000 [[0 0 0 134521 180 31 0 12 0 0 1 0 1 0 0] [0 0 0 134520 71 25 0 4 0 0 0 0 0 0 0]]
+class java.lang.Long true true
+
+== run of lb3.clj
+f-lit 5000150000 blk32 4 ns/it 0.44291
+f-parse 5000150000 blk32 4 ns/it 0.56519
+fr-parse 5000150000 blk32 4 ns/it 0.57433
+inline-by-hand-untyped-n 5000150000 blk32 95905 ns/it 174.71567
+inline-by-hand-long-n 5000150000 blk32 4 ns/it 0.5544
+
+== VS_RUNG=why bin/vs compile --debug lb4.vs
+(ns lb4)
+(defn g [p] (let [n (inc (dec p))] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc))))
+(defn h [p] (let [n (first p)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (+ i 2))) acc))))
+(println (g 100000) (h [100000]))
+4
+4
+4
+4116
+SCOPE-OPEN fn/1 loop first-impure=call:vs.core/num-lt
