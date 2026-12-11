@@ -1,0 +1,11 @@
+Fri Dec 11 14:58:52 EST 2026
+ 19:58:52 up 39 min,  0 user,  load average: 1.19, 1.18, 1.24
+U3ROW q-loop-helper allocs@10000 67141 wall@300000 2689 ms 8963 ns/op ans 600000
+U3ROW H-loop-helper(owned-cell) allocs@10000 10899 wall@300000 751 ms 2506 ns/op ans 600000
+U3ROW q-deep allocs@10000 30609 wall@300000 1373 ms 4577 ns/op ans 300000
+U3ROW H-deep(owned-cell) allocs@10000 425 wall@300000 379 ms 1265 ns/op ans 300000
+U3ROW q-rec allocs@10000 71233 wall@300000 2650 ms 8834 ns/op ans 600000
+U3ROW H-rec(owned-cell) allocs@10000 10674 wall@300000 688 ms 2295 ns/op ans 600000
+U3ROWS done past
+rc=0
+Fri Dec 11 15:03:02 EST 2026

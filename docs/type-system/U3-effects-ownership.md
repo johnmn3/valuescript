@@ -7,6 +7,15 @@ eab63e12d4e` succeeds, so ESC's remediation G1–G3 is in the shipped pair (VERI
 (`docs/type-system/U1-types-as-facts.md`) was not present when this was written; §6 names exactly what this unit
 needs from it.
 
+**Amended 2026-12-11, 2:30–3:15 PM ET, on main `118cc688a50`, before any source edit** (step 1): §5 now holds the rows
+measured on the shipped pair and the expected delta of each, from `docs/receipts/2026-12-11-type-system-u3/`. Four
+things changed with them. Step 8's THE STATE VECTOR is replaced by THE OWNED CELL: written by hand as specified, the
+state vector allocates 18 times what modi's shape allocates today (receipt §3). The frame-local rows v1 / v7 / mb7 and
+the scoreboard's vec-conj / map-assoc / vec-assoc are already in place on the shipped pair, so they are rows to hold,
+not rows to move. Step 6 has no red row: its two deftests pass on the shipped pair. And §2.2's bottom result is "no
+result yet", not `:fresh` (the fixed point the u3 test pins needs it). The effect row's and the summary's names are
+unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -19,8 +28,8 @@ of THE TALLY's holds and drops (Perceus / FBIP, PLAN §9 point 1): ESC's LOCAL /
 classes, ZH's linearity becomes "an owned value consumed once", L21's last-use reads become "passed to a borrowed
 parameter". The shape passes stay and become clients (they consult the summaries where they used to stop); unit 8
 retires them. The new rewrite the unit adds is the interprocedural one the archaeology names as never built (row 14):
-a map of cells that only its own frame and borrowing callees touch is threaded through those callees as one owned
-state vector, so its cells are locals and its collections are owned accumulators.
+a map of cells that only its own frame and borrowing callees touch keeps its cells, and each cell whose every write
+is a linear update owns its collection, so the frame and every borrowing callee update it in place (THE OWNED CELL).
 
 The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
 
@@ -35,7 +44,9 @@ constructor call, `F (assoc (new-fn M idx ty locs) :writes …)` (modi.vs:939, `
 let (THE CELL MAP requires a map literal, `(if (form-map? v)` at analyzer.vs:6583). It is threaded through the 34
 helpers whose parameter vector starts `[F` (grep of modi.vs) and a `step` of 194 lines (modi.vs:731-924), which THE
 SEEN CALLEE cannot inline (depth < 4 at analyzer.vs:6520; no recur in the callee's body, :6464). So the done bar here is: **the modi shape — state from a constructor, threaded through helpers and a large
-step fn — classes LOCAL and its cells and their collections leave the heap**, with the frame-local cases kept.
+step fn — classes LOCAL and its cells' collections are updated in place** (the plan's "takes the in-place path"), with
+the frame-local cases kept. The cells themselves leave the heap only where ESC's own inlining reaches every helper;
+§5 gives the measured row for each case.
 
 ## 1. What exists today
 
@@ -187,9 +198,13 @@ VERIFIED, and step 4 re-runs `fold_fusion_test.vs` and `canonical_form_test.vs` 
   for a cell's content, `"*"` for an element); `:scalar` (a number, boolean, nil, keyword, char — from unit 1's type,
   or a literal); `:shared` (anything else). Joining two paths' results: `[:alias i []]` and `[:reuse i]` join to
   `[:reuse i]` (unchanged is the trivial update); any other two different results join to `:shared`.
-- A recursive group is solved by fixed point from the optimistic bottom (`:borrowed`, `:fresh`, empty row) upward;
-  each lattice is finite (`:borrowed < :consumed < :shared`; result to `:shared`; labels a finite set over the
-  definition's names), so the iteration ends.
+- A recursive group is solved by fixed point from the optimistic bottom (`:borrowed`, no result yet, empty row)
+  upward; each lattice is finite (`:borrowed < :consumed < :shared`; result to `:shared`; labels a finite set over the
+  definition's names), so the iteration ends. "No result yet" is the join's identity: a call of a definition whose
+  summary is still the bottom contributes nothing to its caller's result (it has not returned on any path read so
+  far). `:fresh` cannot be the bottom: `:fresh` joined with `[:alias 0 []]` is `:shared`, and `put-all`
+  (`u3_ownership_test.vs`) would never reach the `[:reuse 0]` its test pins. A definition that never returns (every
+  path throws or recurs) is written `shared`.
 - Unknown callee (§2.1 `:any`): every argument `:shared`, the call's result `:shared`.
 
 ### 2.3 Binding classes (ESC's classes, from ownership)
@@ -227,7 +242,7 @@ set of `form` (for a fn literal, of calling it), `:latent` folded to `:any`. `en
 | `eo-purity`, `eo-purity-of-form` | §2.1 | F1: `f1-qverdict` :7127 answers `(eo-purity …)` of a user callee's summary when `f1-verdict-find` has none; `f1-core-verdict` :7096 answers the corpus summary's projection when there is one, the roster otherwise |
 | `eo-lines` [summary] / `eo-parse-lines` [lines] | the record text of §2.5 and back | unit 1's channel |
 | `eo-binding-classes`, `row-of`, `own-of`, `param-use` | §2.3 | ESC, ZH, L21, unit 5 |
-| `eo-walk-top` [form ns] | the root-form rewrites of §3 step 8 (THE CONSTRUCTOR SEEN, THE STATE VECTOR) | `auto-walk-analyze` :16324: `ow (if (eo-on?) (eo-walk-top f5 ns) f5)` between F5 and ZH, its instance defs pushed onto `zh-helpers` so `zh-splice` puts them in front of the root form |
+| `eo-walk-top` [form ns] | the root-form rewrites of §3 step 8 (THE CONSTRUCTOR SEEN, THE OWNED CELL) | `auto-walk-analyze` :16324: `ow (if (eo-on?) (eo-walk-top f5 ns) f5)` between F5 and ZH, its instance defs pushed onto `zh-helpers` so `zh-splice` puts them in front of the root form |
 
 "The effect rows replace `purity-infer`" is done at its live consumer: F1's gate is the only reader of purity on this
 tree (`purity-infer` / `inferPurity` have no caller in `src/` but their own recursion, VERIFIED by grep), so F1 reads
@@ -307,8 +322,10 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    is a READ (u = 1), for corpus callees always and for user callees outside THE SESSION (open question 2);
    `lu-fresh-name?` :23226 also answers true for a callee whose summary result is `:fresh`; A2's supersession
    (`lu-sup-op?`) also takes a call whose summary result is `[:reuse i]` at the loop local's position. `lu-noret` and
-   `lu-fresh` stay as the fallback under `VS_OWN=0`. Green: `u3_in_place_test.vs`
-   `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version`; regression: `lu_noret_test.vs`.
+   `lu-fresh` stay as the fallback under `VS_OWN=0`. **This step has no red row** (measured 2026-12-11, receipt §6):
+   `u3_in_place_test.vs` `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version` pass on
+   the shipped pair, since the tally already balances both. They are this step's regression pins, with
+   `lu_noret_test.vs`; the step is done when L21 reads summaries where it reads `lu-noret` notes and the pins hold.
 7. **ZH as a client** (probe pair). `zh-init-ok?` :12341 admits a seed that is a call whose summary result is `:fresh`
    (THE OWNED LOOP ACCUMULATOR and the reduce seed); `zh-read-ok?` :12404 admits the accumulator at a `:borrowed`
    position of a summarized callee; `zh-lin` :12655 admits `(h … acc …)` at a `[:reuse i]` position as a linear update,
@@ -316,33 +333,45 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    `zh-guard` :12451 on h's var. Green: `u3_in_place_test.vs` `an-owned-conj-chain-allocates-once`,
    `an-fbip-helper-updates-in-place`, `a-shared-seed-stays-persistent`.
 8. **ESC as a client, interprocedural** (probe pair). Two root-form rewrites in `eo-walk-top`, both before ESC reads
-   the let, so ESC's existing machinery (THE CELL MAP, THE UNSHARED CELL, THE CARRIED LOOP, `esc-zh-loop`) does the
-   rest:
+   the let. ESC then reads the rewritten let as it reads any other; the hand gates H7, H-deep, H-loop-helper and H-rec
+   (receipt §3) are that composition measured, since each is the rewritten source compiled by the shipped pair:
    - **THE CONSTRUCTOR SEEN.** A let binding `F (h a…)` or `F (assoc (h a…) :k e …)`, h a unit defn of this namespace
      (`agg-defs`, one arity, not dynamic / macro / twice defined / `--vs-redef`) whose body is a map literal and whose
      summary result is `:fresh`, becomes the literal with h's params bound by a let in front (and the `assoc`'s
      keyword pairs merged in, evaluated in Clojure's order: h's arguments, then h's body, then the assoc's values —
      the let binds each in that order). modi's `new-fn` (modi.vs:472) qualifies.
-   - **THE STATE VECTOR.** In a let whose binding F is a map literal of cells and values and whose class is `:local`,
-     a call `(h a… F b…)` that ESC would not inline, h a unit defn whose summary has F's position `:borrowed`, whose
-     cell effects through that position name only keys of F's literal, and whose result is not an alias of F or of
-     one of F's cells, is rewritten to a call of the instance `h__own<k>` (emitted once per namespace per key
-     (h, F's key set), the `zh-caps-emitted` dedupe of `zh-cap!` :12430; keyed by definition, never by expression):
-     `(defn h__own<k> [a… st b…] (let [F {:k0 (volatile! (nth st 0)) … :v (nth st j) …}] (let [r BODY] (assoc st
-     0 @(:k0 F) … n r))))` — st a vector of F's values in key order, cells' contents in their slots, slot n the
-     return value. At the call site the cells are read into a fresh `st`, the call answers st', its slots are written
-     back with `vreset!` statements and slot n is the call's value: every mention of F there is a key read or a cell
-     write, which THE CELL MAP and THE UNSHARED CELL already take. st is consumed and returned (`[:reuse]`), so where
-     the caller's loop carries it ZH makes it a transient (step 7) and steady-state calls allocate nothing for it.
-     The instance's own body is rewritten by the same passes when the spliced def is analyzed, so its callees get
-     their own instances (recursion closes through the memo key). The site is guarded by `zh-guard` on every
-     callee var it made an instance of; the fallback is the let as written.
+   - **THE OWNED CELL** (replaces THE STATE VECTOR, 2026-12-11: receipt §3 rows H2 and H6). In a let whose binding F
+     is a map literal of cells and values and whose class is `:local`, a cell key k is OWNED when its init is a cell
+     over an empty collection literal or a `:fresh` value, and every effect on it — in the let's own body and in every
+     callee F reaches at a `:borrowed` position, found from the callees' effect rows (`r:p<i>.k` / `w:p<i>.k`) — is
+     one of: (a) a linear update, `(vswap! (:k F) op a…)` with op one of ZH's update set (`conj` `pop` `assoc`
+     `dissoc` `disj`, `zh-lin` :12655) or a fn literal whose body is a linear update of its parameter; (b) a borrow
+     read, `(count | nth | get | peek | contains? @(:k F) …)`; (c) the let's own final read `@(:k F)`, after which no
+     write of k runs. Then k's cell holds a transient: its init becomes `(volatile! (transient INIT))`, each (a)
+     becomes `(vreset! c (op! @c a…))`, each (b) stays (a transient answers `count` / `nth` / `get`; `peek` is
+     written `(nth t (dec (count t)))`), and (c) becomes `(persistent! @(:k F))`. The state stays the map of cells
+     the program builds; no cell is added or removed.
+     Each callee h that touches an owned key gets an instance `h__own<n>` with the same parameters and the same
+     statements in the same order, emitted once per namespace per (h, the owned keys it touches) — the
+     `zh-caps-emitted` dedupe of `zh-cap!` :12430; keyed by definition, never by expression — and the calls in the
+     let's body and in the instances name the instances. An instance's own callees get theirs the same way
+     (recursion closes through the memo key). A helper whose result is an owned cell's content
+     (`[:alias i [k "@"]]`, e.g. `emit`'s `vswap!`) gets an instance only if every call of it is a statement or
+     itself such a tail; else k is not owned. The decision is per key: a key with any other use (its cell passed
+     bare, an escaping read before the last write, a `vreset!` of a value that is not such an update, a callee whose
+     row has cell effects without targets or `:any`) keeps its cell as written, and the other keys are still owned.
+     The site is guarded by `zh-guard` on every callee var it made an instance of; the fallback is the let as
+     written. ESC then reads the rewritten let as it reads any other: where its own inlining reaches every helper the
+     cells become locals carrying transients (the hand floor, H1), and where it does not they stay cells (H6).
+     Ownership here is the static account of one fact the tally already holds — the cell is the collection's only
+     holder — and it adds no free, no count and no scan: a transient's blocks are allocated and dropped by the same
+     writer rules as before.
    Refusals (the let stays as written, as ESC's do): F under a try whose catch / finally names F (ESC's THE TRY,
    :6647-6662, `esc-clause?` at :6655); F captured, stored, returned, sent to a thread, or at a `:shared` position; a callee whose source this
    compile does not hold. Green: `u3_cell_map_test.vs` (all deftests); regression: `escape_analysis_test.vs`,
    `unshared_atom_test.vs`.
 9. **Redefinition** (probe pair, with step 8). A summary consumed at a site is guarded where the site copies a body
-   (ZH, ESC, THE STATE VECTOR: `zh-guard`); L21 and F1 read user summaries only outside THE SESSION (open question 2).
+   (ZH, ESC, THE OWNED CELL: `zh-guard`); L21 and F1 read user summaries only outside THE SESSION (open question 2).
    Green: `u3_cell_map_test.vs` `a-redefined-helper-runs-as-written`.
 10. **Probe pair, then measure** (rule 22: its change list is steps 4, 6, 7, 8, 9, written before the link). Run the
     u3 tests and every pin of §1 on the probe pair with `VS_OWN` unset and with `VS_OWN=0`; take §5's rows. A row that
@@ -367,16 +396,54 @@ absolute number exists; the `< 100` pins are copied from `escape_analysis_test.v
 
 ## 5. The measurements
 
-| row | baseline (cited) | measures it | expected |
-| --- | --- | --- | --- |
-| q-vol, 2 M writes, wall | 9.94 s base → 1.84 s ESC probe pair (archaeology, "Results on the probe pair", 2026-12-06 6–7 PM ET, pair a5d029d199) | the archaeology's probe is not in this tree: unmeasured: phase 0 receipt | hold (ESC already in the shipped pair, VERIFIED ancestry above); a regression under `VS_OWN` unset fails the unit |
-| cell map, two scalar volatiles, 2 M writes, wall | 17.48 → 0.81 s (same) | unmeasured: phase 0 receipt | hold |
-| q-vol / q-cellmap-direct allocations, 10,000 writes | 9,871 → 9 and 9,653 → 14 (archaeology, same section) | `bin/vs test test/vs/escape_analysis_test.vs` (pins `< 100`) | hold |
-| v1, v7 (a cell holding a collection, 1 M) | v1 15.4 → 12.6 s, v7 13.2 → 11.3 s (archaeology, "NOT FIRING / NO GAIN") | unmeasured: phase 0 receipt (probe not in tree) | move: the frame-local form now fires through `esc-zh-loop`; the row is re-measured, not claimed |
-| mb7 modi, ns/op | 11,852 / 12,595 → 11,833 / 16,066 (archaeology, two rounds) | unmeasured: phase 0 receipt | move: THE CONSTRUCTOR SEEN + THE STATE VECTOR are what reach modi's real shape |
-| whole modi, 300-program slice of core/list-vs.txt | base 45.9 / 39.4 / 27.9 / 29.9 s (archaeology) | unmeasured: phase 0 receipt (runner NOT VERIFIED in this tree) | move, outputs byte-identical (`diff -r`, as the archaeology ran it) |
-| museum c16 atom_counter / atom_map_accum / atom_vec_conj, allocs per unit | 8.34 / 48.36 / 10.95 at size s, 9.43 / 49.53 / 11.66 at m (`test/perf/museum/results.tsv:290-295`, builder f7a16406d0478f27, 2026-11-30, before ESC) | `test/perf/museum/run.sh <tree> --only 'atom_' --sizes "s m" --fg` | re-measured on the shipped pair first (phase 0), then on the probe pair |
-| compile cost of the inference | `t-edit` 0.556 s (`toolchain/prices.tsv:34`) | `toolchain/fast-loop <dev-image.wasm>` with the U3 section loaded, beside the same without | reported; no bar is set here (unit 1 sets the inference's) |
+Baselines taken 2026-12-11, 2:30–3:05 PM ET, on the shipped pair (builder `53e611a8919c290b`, tree `118cc688a50`,
+4 cores), before any source edit: `docs/receipts/2026-12-11-type-system-u3/` holds the probe (`u3_rows.vs`), its logs
+and the reading of each row. "blocks" is the blocks allocated over 10,000 operations (`vs.core/start-alloc-tracking`);
+it does not depend on load. A wall figure is one run on this box and compares only with a run on the same box. Every
+expected value names its basis: a **hand gate** (the form the rewrite emits, written by hand and measured in the same
+run), a **floor** row, or the **test's pin** where no hand gate exists. The archaeology's own probe files are in no
+tree this checkout reaches, so its rows are cited beside the rebuilt ones, not compared with them.
+
+**Rows to hold** (already in place on the shipped pair):
+
+| row | measured | cited (archaeology / museum) | expected | pinned by |
+| --- | --- | --- | --- | --- |
+| q-vol, a scalar volatile | 8 blocks; 2 M writes under 1 ms | 9,871 → 9 blocks; 9.94 → 1.84 s | hold, `< 100` blocks | `escape_analysis_test.vs`; `u3_cell_map_test.vs` `the-frame-local-rows-hold` |
+| q-cellmap, two scalar volatiles in a map | 12 blocks; 8 ns a write | 9,653 → 14 blocks; 17.48 → 0.81 s | hold, `< 100` blocks | the same |
+| v1 / v7, a volatile holding a vector | 345 / 343 blocks; 351 / 350 ns a push | 15.4 → 12.6 s, 13.2 → 11.3 s, "NOT FIRING" | hold: the transient floor is 343 blocks, so `esc-zh-loop` already builds both in place | receipt row |
+| mb7, a cell map written through one helper | 345 blocks; 154 ns a push | 11,852 / 12,595 → 11,833 / 16,066 ns/op | hold | receipt row |
+| scoreboard vec-conj / map-assoc / vec-assoc | 343 / 11,679 / 51 blocks; 346 / 998 / 409 ns | phase 0 receipt §3 | **delta 0**: each equals its hand transient floor (343 / 11,343 / 51 blocks; 380 / 794 / 406 ns) | receipt §5 |
+| scoreboard str-concat, stored-map2 / -record / -vec2 | not re-measured | phase 0 receipt §3 | **delta 0** from this unit: the string is unit 5's to not build, and a stored value must be built and stored | — |
+| museum c16 atom_counter / atom_map_accum / atom_vec_conj, blocks a unit | 0.0002 / 9.87 / 1.03 at s, 0.00002 / 9.99 / 1.02 at m | 8.34 / 48.36 / 10.95 and 9.43 / 49.53 / 11.66 (`results.tsv:290-295`, before ESC) | hold: the cell is already gone; no delta claimed | receipt §6, taken again on the probe pair |
+| a pair dropped through a user callee; a map superseded through a user helper, bytes kept an iteration | both `≤ 64` (the two deftests pass today) | — | hold | `u3_in_place_test.vs` `drops-balance-through-a-user-callee`, `a-user-supersession-keeps-one-version` |
+
+**Rows to move:**
+
+| row | measured (blocks · ns an op) | expected (blocks · ns an op) | basis | pinned by |
+| --- | --- | --- | --- | --- |
+| modi's shape: a constructor's map of cells, helpers, a step (10,000 steps) | 88,424 and 93,864 · 14,500; captured twin 87,643 · 14,490 | about 13,050 · 4,900 to 5,700 | hand gates H6b (13,043 · 4,930) and H6 (13,045 · 5,728): THE OWNED CELL | `the-modi-shape-leaves-the-heap`: under half the captured twin |
+| a helper holding a loop | 61,233 and 67,141 · 8,963; twin 61,432 | about 10,900 · 2,500 | hand gate H-loop-helper (10,899 · 2,506) | `helpers-past-escs-reach`: under half the twin |
+| a chain six deep | 30,805 and 30,609 · 4,577; twin 30,684 | about 425 · 1,270 | hand gate H-deep (425 · 1,265) | the same |
+| a recursive helper | 71,305 and 71,233 · 8,834; twin 71,236 | about 10,700 · 2,300 | hand gate H-rec (10,674 · 2,295) | the same |
+| build: a loop seeded by a `:fresh` user call | 40,600 · 3,844 | 343 to 347 · about 320 to 340 | floor(transient) 343 · 317; ZH's literal seed 343 · 338 | `an-owned-conj-chain-allocates-once` (its own floor reads 6,250: receipt §6) |
+| build3: the update through a `[:reuse 0]` helper | 34,402 · 3,377 | 343 to 347 · about 280 | hand gate build3-hand (343 · 279) | `an-fbip-helper-updates-in-place` |
+| vec-conj through a user fn | 30,600 · 3,412 | 343 · about 350 | the scoreboard's own row (343 · 346) | receipt row |
+| map-assoc through a user fn | 85,297 · 9,149 | about 11,700 · about 1,000 | the scoreboard's own row (11,679 · 998) | receipt row |
+| a map superseded through a user helper, blocks | 77,833 · 4,569 | about 10,100 · about 680 | the same update written in the loop (10,080 · 682) | receipt row |
+
+**Not measured now:**
+
+| row | why | when |
+| --- | --- | --- |
+| whole modi over a 300-program slice | the archaeology's `core/list-vs.txt` is not in this tree, and a wall row compares only on one box | step 10, before and after in one session, outputs byte-identical |
+| which lets of modi.vs ESC refuses | `VS_ESC_TRACE` does not reach the compiler under `bin/vs` (receipt §7); read from the source instead: modi's state is `(assoc (new-fn …) :writes …)`, no map literal, so it is never a candidate | the trace is taken on the probe pair if the switch is passed by then |
+| compile cost of the inference | nothing to measure before the section exists | steps 2 and 3, per form on the fast loop, beside `t-edit` 0.556 s (`toolchain/prices.tsv:34`) |
+
+What the hand gates rule out and in (receipt §3): THE STATE VECTOR as first specified costs 1,618,080 blocks and
+132 µs a step, 18 and 9 times the shape as written; spreading the cells as parameters (59,729 blocks with owned
+contents) does not pass the test's pin; ESC taking the literal after THE CONSTRUCTOR SEEN alone raises the blocks 29%
+(120,990). Only the owned cell passes. The distance it leaves to the hand-inlined floor (3,022 blocks, 1.1 µs a step)
+is the cells and the calls themselves.
 
 No time estimate is given for any step (rule 19).
 
@@ -394,16 +461,16 @@ No time estimate is given for any step (rule 19).
 - **Unit 3 → unit 5.** `row-of`, `own-of`, `param-use` with unit 5's contracts (`U5-fused-pipelines.md` §2.1); the
   silent row is `#{:alloc}` or `#{}`; a `:fresh` sink seed is `:owned`.
 - **Unit 3 → unit 6.** The meaning of `:borrowed` / `:consumed` / `:shared`, of `[:reuse i]`, and of masking, as
-  definitions for ownership soundness (PLAN §6 theorem 2); THE STATE VECTOR and THE CONSTRUCTOR SEEN as rewrite rules
+  definitions for ownership soundness (PLAN §6 theorem 2); THE OWNED CELL and THE CONSTRUCTOR SEEN as rewrite rules
   for theorem 3.
 - **Unit 3 → unit 7.** `:alloc` and the ownership summary feed the allocation bounds and the "balanced" claim.
 - **Unit 3 → unit 8.** ESC's refusal walk, THE SEEN CALLEE's depth-4 inlining, ZH's `zh-read-ok?` / `zh-init-ok?`
   shapes, L21's `lu-noret` / `lu-fresh` tables and `purity-infer`'s roster walk are what unit 8 retires once the
   ownership rewrites carry their pins.
 - **Outside the plan.** PLAN §9 point 5's `lk_dredef` fix: a session fn of four or more arguments has no row and its
-  redefinition reaches no caller (`docs/dynamic-link-abi.md` §3, the `u.d0-8` row). THE STATE VECTOR keeps each
-  instance's arity equal to its definition's (F's slot becomes st's), so it adds no call past three arguments that the
-  source did not have.
+  redefinition reaches no caller (`docs/dynamic-link-abi.md` §3, the `u.d0-8` row). THE OWNED CELL keeps each
+  instance's parameters equal to its definition's, so it adds no call past three arguments that the source did not
+  have.
 
 ## 7. Open questions
 
@@ -415,15 +482,15 @@ No time estimate is given for any step (rule 19).
    copy a body and carry `zh-guard`; L21's drops and F1's verdicts read user summaries only in a whole-program compile
    (`vs run`, `vs build`), where the provenance rule recompiles callers when a summary changes. Revisit when the
    session re-frames dependents.
-3. **THE STATE VECTOR's cost when the caller does not carry st in a loop.** Then st is one fresh block per call,
-   dropped at its last use (L21 A1). Recommend measuring it on the hand gate (step 1's modi census) before choosing
-   between the vector and spreading the slots as parameters; the vector is the default because it keeps arities
-   unchanged (§6, outside the plan).
+3. **THE STATE VECTOR's cost when the caller does not carry st in a loop.** ANSWERED 2026-12-11 by the hand gate
+   (receipt §3): 1,618,080 blocks and 132 µs a step against 88,424 and 14.5 µs as written. Nothing in the rewrite
+   carries st in a loop, so ZH never makes it a transient; spreading the slots as parameters (H3 / H4) answers tuples
+   and does not pass the test's pin either. Step 8 is THE OWNED CELL.
 4. **`^:pure` / `^:impure` marks.** Recommend honouring them in the projection as today (trusted), and recording an
    inferred row that contradicts a `^:pure` mark in `VS_OWN_TRACE`; units 4 and 7 make declared marks checked
    ceilings.
 5. **`:read-cell` of a cell the frame does not own.** Recommend "unknown" in the projection (both existing inferences
    answer so for `deref`), and unit 5's rule 3 already admits it for the reducing fn.
-6. **A cell's collection held across a non-loop call.** THE STATE VECTOR makes the content a value; ZH makes it a
-   transient only where a loop carries it. Recommend no further rewrite here: a straight-line chain of helper calls is
-   FBIP through `[:reuse]` (step 7) already.
+6. **A cell's collection held across a non-loop call.** THE OWNED CELL makes it a transient for as long as the cell is
+   owned, loop or no loop; the let's final read seals it. A read that lets the collection escape before the last
+   write refuses the key (step 8), so no transient is ever seen outside the frame and its instances.

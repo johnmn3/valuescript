@@ -1,0 +1,43 @@
+Fri Dec 11 14:38:38 EST 2026
+4
+ 19:38:38 up 18 min,  0 user,  load average: 0.57, 1.52, 1.19
+U3ROW q-vol allocs@10000 8 wall@2000000 0 ms 0 ns/op ans 1999999000000
+U3ROW r-vol(captured) allocs@10000 15774 wall@2000000 3292 ms 1646 ns/op ans 1999999000000
+U3ROW q-cellmap allocs@10000 12 wall@2000000 17 ms 8 ns/op ans [1999999000000 2000000]
+U3ROW v1(carried-loop,coll) allocs@10000 345 wall@1000000 351 ms 351 ns/op ans 1000000
+U3ROW v7(dotimes,coll) allocs@10000 343 wall@1000000 350 ms 350 ns/op ans 1000000
+U3ROW r-v7(captured) allocs@10000 30610 wall@1000000 4412 ms 4412 ns/op ans 1000000
+U3ROW mb7(cell-map,helper) allocs@10000 345 wall@1000000 154 ms 154 ns/op ans 1000000
+U3ROW modi-shape(constructor) allocs@10000 88424 wall@300000 4351 ms 14505 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-captured allocs@10000 87643 wall@300000 4347 ms 14490 ns/op ans [300000 100002 100000 300000]
+U3ROW modi-literal allocs@10000 87646 wall@300000 4382 ms 14608 ns/op ans [300000 100002 100000 300000]
+U3ROW H1-floor allocs@10000 3022 wall@300000 341 ms 1136 ns/op ans [300000 100002 100000 300000]
+U3ROW H1-persistent allocs@10000 53996 wall@300000 1743 ms 5810 ns/op ans [300000 100002 100000 300000]
+U3ROW H2-state-vector allocs@10000 1618080 wall@300000 39634 ms 132113 ns/op ans [300000 100002 100000 300000]
+U3ROW H3-spread allocs@10000 144294 wall@300000 3589 ms 11963 ns/op ans [300000 100002 100000 300000]
+U3ROW H4-spread-owned allocs@10000 59729 wall@300000 1151 ms 3837 ns/op ans [300000 100002 100000 300000]
+U3ROW H5-one-answer allocs@10000 3026 wall@300000 432 ms 1442 ns/op ans [300000 100002 100000 300000]
+U3ROW H6-owned-cell allocs@10000 13045 wall@300000 1718 ms 5728 ns/op ans [300000 100002 100000 300000]
+U3ROW H7-owned-cell-literal allocs@10000 13038 wall@300000 1778 ms 5929 ns/op ans [300000 100002 100000 300000]
+U3ROW q-loop-helper allocs@10000 61233 wall@300000 2708 ms 9028 ns/op ans 600000
+U3ROW r-loop-helper allocs@10000 61432 wall@300000 2700 ms 9003 ns/op ans [600000 true]
+U3ROW q-deep allocs@10000 30805 wall@300000 1337 ms 4457 ns/op ans 300000
+U3ROW r-deep allocs@10000 30684 wall@300000 1346 ms 4489 ns/op ans [300000 true]
+U3ROW q-rec allocs@10000 71305 wall@300000 2557 ms 8524 ns/op ans 600000
+U3ROW r-rec allocs@10000 71236 wall@300000 2618 ms 8727 ns/op ans [600000 true]
+U3ROW floor(transient) allocs@10000 343 wall@1000000 317 ms 317 ns/op ans 1000000
+U3ROW lit-seed(ZH) allocs@10000 343 wall@1000000 338 ms 338 ns/op ans 1000000
+U3ROW build(fresh-call-seed) allocs@10000 40600 wall@1000000 3844 ms 3844 ns/op ans 1000000
+U3ROW build3(fbip-helper) allocs@10002 34402 wall@999999 3377 ms 3377 ns/op ans 999999
+U3ROW build3-hand allocs@10002 343 wall@999999 279 ms 279 ns/op ans 999999
+U3ROW supersede-user allocs@10000 77833 wall@1000000 4569 ms 4569 ns/op ans 40
+U3ROW supersede-core allocs@10000 10080 wall@1000000 682 ms 682 ns/op ans 40
+U3ROW drop-user allocs@10000 20007 wall@1000000 823 ms 823 ns/op ans 5000000
+U3ROW drop-core allocs@10000 30007 wall@1000000 1233 ms 1233 ns/op ans 5000000
+U3ROWS done all
+
+real	4m26.752s
+user	5m43.257s
+sys	0m22.024s
+rc=0
+Fri Dec 11 14:43:04 EST 2026
