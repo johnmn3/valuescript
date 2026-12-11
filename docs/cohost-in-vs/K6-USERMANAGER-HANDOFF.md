@@ -82,6 +82,21 @@ files (474 MB); under a box overload cc1 was OOM-killed (probe2, exit 73) — no
 on main's dev image died silently at cohost.io form 118 (rc 74, request 632 of 2912; mint2 log) — open; core.vs alone
 mints clean.
 
+- The build tool's native compile, probes 2 and 3 (MEASURED, this box, 2026-12-11): exit 73 both times, at the same
+  file. The tool's module (aot ee0aab93…) has five giants. module.big2.c is F_invoke/d1, at 690,692 lines (18.3 MB of
+  C); the other dispatchers, d0, d2 and d3, are 64k–75k lines, and _start is 299k. ModC.java's own measurement of
+  invoke/d1 was 134,780 lines, so d1 is now about 5x that. vs-aot compiles a giant at -O0 (file_opt). But under host gcc
+  (VS_HOST_CC=1), ModC.wrapBig's `#pragma GCC optimize ("O1", "no-tree-dominator-opts", "no-tree-pta")` overrides the
+  command line, so the giant really compiles at O1. clang and cc-wasm-boot never see the pragma: that is where vs-aot's
+  -O0 measurements came from. Probe 2 (11:19 AM ET): cc1 was OOM-killed under load 74 (cc.log reads "Killed signal
+  terminated program cc1"). Probe 3 (11:26–11:45 AM ET): cc1 reached 7.5 GB RSS and was thrashing at about 35% CPU. It
+  ran past VS_AOT_STALL_S (default 900 s), was stopped, and left an empty cc.log. Probe 4 (from 11:51 AM ET) runs with
+  VS_AOT_STALL_S=0 to measure whether the O1 compile finishes. Proposed producer fix, needing a decision because it
+  changes ModC.java and so the toolchain id, every module key and the packs: guard the pragma with
+  `&& defined(__OPTIMIZE__)`. A -O0 giant would then stay at -O0 under gcc too, and an explicit -O1 or -O2 still gets
+  the trimmed passes. Open, too: why d1 grew 5x. Linking the cohost family into the build tool, now that its marker is
+  reverted, is the likely cause (not verified).
+
 ## Open (in order)
 
 1. Run usermanager. Fix each stop at its producer: cohost (`vendor/cohost`, then re-mint), VS's core or the shims.
