@@ -1436,10 +1436,12 @@ The front [packs] (`src/vs/main/build.vs`, `run.vs`, `test.vs`; `src/vs/toolchai
 **Checked here** (nothing of the correction has run on a pair):
 - Tier 1 GREEN on the working tree, 6:43 PM ET (`scripts/check-tier1`, rc 0).
 - Brackets balance in the nine edited and new files.
-- `scripts/dsl-port-gate boot program-runtime` was launched at 6:40 PM ET and had not reported when this entry was
-  committed: it runs `bin/vs`, and the launcher first rebuilds the front, whose sources this change edits ("the
-  front's sources changed; rebuilding it"). Its result is the next entry. Until it reports, the two kernel edits are
-  read, not assembled.
+- `scripts/dsl-port-gate boot program-runtime`, launched 6:40 PM ET, reported at 6:47 PM ET (after commit
+  `515e062ac`, which says it had not): `DSL-PORT: 2/2 emitted`, rc 0. `boot` EMITTED 173,827 B (492/492 defns,
+  sha256 5b657c31…); `program-runtime` EMITTED 1,426,947 B, exports 1,361, declared 904 (one more of each than pair
+  2's 1,360 / 903: the new row), 3,252/3,252 defns, generated CURRENT, sha256 83599b1a…. Its driver compiled in 356 s:
+  the gate runs `bin/vs`, and the launcher first rebuilt the front, whose sources this change edits. So both kernel
+  edits emit and assemble; neither has executed.
 - Not run: the analyzer and front edits. The dev image's kernel has no `__vs-long-overflow-throw?` row, so a dev
   session cannot answer the new `ovf-throw?`; the pair is its first execution.
 
