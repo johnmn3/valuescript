@@ -273,8 +273,11 @@ leaks — open question 3.
 
 Steps 1–8 are one change list to `analyzer.vs` and `macros.vs`, frozen before one probe pair (rule 22;
 `docs/procedure.md` §1; THE SESSION does not reach the analyzer's own compile, `docs/escape-analysis-ARCHAEOLOGY.md`
-"Notes from building on it"). Each step names the test it turns green **on that probe pair**. The landing follows the
-probe pair. Step 9 is a separate kernel landing and is optional.
+"Notes from building on it"). A step marked *Probe pair* reaches the compiler only through it; each step names the
+test it turns green **on that probe pair**. A step whose test stays red there is a named producer defect, fixed before
+the landing, not a second build planned in advance (rule 22). The landing follows the probe pair. Step 9 is a separate
+kernel landing and is optional. Step 0 (`VS_PIPE` unset) reads F1's current rows because `VS_PIPE` does not exist
+until step 1; after the probe pair, `VS_PIPE=0` reproduces them.
 
 0. **Measure** (no code). Run the restored benches `test/perf/pipelines/xf_bench.vs`, `xf_bench2.vs`, `xf_bench3.vs`
    (the coordinator restores them from `ebbdac9e7:bench/xf/`) on the current pair, with `VS_PIPE` unset (= F1 today)
@@ -287,19 +290,24 @@ probe pair. Step 9 is a separate kernel landing and is optional.
    *Probe pair.*
 2. **Legality from effect rows** (§2.5): `pl-legal` over U3's `row-of`, in place of `f1-step-pure?` on the U5 path;
    the `auto>>` grouping (`transducify-thread`, macros.vs:2792) asks the same rule through a predicate the analyzer
-   passes. Green: `u5_legality_test.vs` all four deftests; `u5_certificate_test.vs` impure-stages. *Probe pair.*
+   passes. Green: `u5_legality_test.vs` an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves,
+   a-threaded-chain-with-an-impure-stage-realizes-a-chunk; `u5_certificate_test.vs` impure-stages. *Probe pair.*
 3. **One arm per cursor** (§2.4, §2.9): `pl-spec`'s cursor element; `auto-walk-fold` emits the one arm; `(range …)`
    and `(iterate f x)` written in the site build no carrier. Green: `u5_early_exit_test.vs`
    early-exit-costs-what-it-reads; `u5_sink_only_test.vs` scalar-sinks-allocate-nothing-an-element. *Probe pair.*
 4. **The sinks** (§2.6): owned builder, `rt-acc-sized`, the set / map sinks, the read-only consumer. Green:
-   `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation, a-set-sink, a-read-once-sink-is-never-built.
+   `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation, a-set-sink-builds-one-set,
+   a-read-once-sink-is-never-built.
    *Probe pair.*
 5. **The map cursor, step 5a** (§2.10): `:law/entry-elide` over U3's `param-use`. Green: `u5_map_entries_test.vs`.
    *Probe pair.*
 6. **`reduced` as a tag** (§2.7): `pl-exit`, the emitter's tail rewrite. Green: `u5_certificate_test.vs`
    reduced-is-a-tag-for-a-literal-rf; `u5_early_exit_test.vs` a-literal-rf-stops-without-a-frame. *Probe pair.*
-7. **Laziness**: a source `:shared` by U3 (returned, stored, captured, read twice) is refused `:shared-source`; the
-   chain is the library's, untouched. Green: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy. *Probe pair.*
+7. **Laziness**: a let-bound chain whose one use is one terminal in the same form is a site (U3's `own-of` answers
+   `:owned`; PLAN §5 "a lazy chain read by one terminal in the same form"); a source `:shared` by U3 (returned, stored,
+   captured, read twice) is refused `:shared-source` and the chain is the library's, untouched. Green:
+   `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy; `u5_certificate_test.vs` an-escaping-source-is-refused.
+   *Probe pair.*
 8. **Certificates into records**: the `pipeline` record line through U1's channel. Green: unit 7's record check
    (TS-U5.6), not a VS test. *Landing* (the records of every fused definition change).
 9. **Optional kernel landing, step 5b** (§2.10), only on step 0's / step 5's measurement.
