@@ -4,6 +4,10 @@ Skeleton written 2026-12-11, afternoon ET, from valuescript main `73cc31ba0f2` (
 Every file, line and name below was read in this tree. "NOT VERIFIED" marks what was not. No time estimate is given
 (rule 19). The tests are `test/xfail/type-system/u4/*_test.vs`.
 
+**Status (branch `ts/unit-4`, 2026-12-11 evening ET).** Step 1 (the table) is implemented; §2.1, §2.2 and §3 below
+say what was built and where it differs from this skeleton. Step 2 is next on the branch. Steps 3–12 wait for units 1
+and 3 on main.
+
 ## 0. The unit
 
 Unit 4 makes the capability registry part of the type system. Every capability name in `vs.cap/capabilities` becomes a
@@ -148,12 +152,16 @@ Owner of everything in this section: unit 4, unless marked.
 
 ### 2.1 Where the code lives
 
-- `src/vs/types/caps.vs`, namespace `vs.types.caps`: labels, rows, ceilings, the static check, the runtime admit
-  checks. The static check runs inside the compile, so this namespace is analyzer code. If unit 1 places the type pass
-  in a new corpus file, this file is added to the corpus beside it, as a landing (the corpus list in `docs/build.md`
-  changes in the same commit). If unit 1 keeps the pass in `analyzer.vs`, these functions go there with a `caps-`
-  prefix. NOT VERIFIED: unit 1's spec was not in the tree when this was written. The tests name `vs.types.caps`.
-- `src/vs/cap.vs`: the ceiling Var and pure ceiling algebra (no host access, as the namespace's docstring requires).
+- `src/vs/toolchain/caps.vs`, namespace `vs.toolchain.caps` (step 1, built): the one host-name table, its derivation
+  from the kernel ports and the declared lists the derivation re-checks. Pure data and text. It is a toolchain
+  namespace beside its first consumer, `vs.toolchain.release`; it is not corpus and not a front source.
+- `src/vs/analyzer.vs`, functions under a `caps-` prefix (steps 3–7): rows, the static check, the admit checks. Unit
+  1's spec settles this (`U1-types-as-facts.md` §6: the pass is in `analyzer.vs`, each unit adds functions under its
+  own prefix), so **no `vs.types.caps` namespace exists**. Where this document still writes `vs.types.caps/<name>` for
+  a step 3–12 function, read `vs.analyzer/caps-<name>`; the `test/xfail` files that still require `vs.types.caps` are
+  rewritten at the step that turns them green.
+- `src/vs/cap.vs` (step 2): the ceiling Var and pure ceiling algebra (no host access, as the namespace's
+  docstring requires).
 - `src/vs/host/roots.vs`: the startup entry.
 - `src/vs/repl/session.vs`: the runtime compiler's admit check.
 - `src/vs/core.vs`: the resolver and redefinition checks.
@@ -161,62 +169,93 @@ Owner of everything in this section: unit 4, unless marked.
 
 ### 2.2 Labels: the one host-Var table
 
-The kernel is where every WASI call is made. MEASURED: `wasi_snapshot_preview1` appears in `boot.vs` (121 lines) and
-`program_runtime.vs` (75 lines), and in no other kernel port except one comment each in `alloc.vs` and `kernel.vs`.
-So the kernel's labels are **derived**, not hand-listed. Hand-listing misses more than the host-prefixed names:
-`println`'s path to stdout runs through `prog:vs.core/rt-write` (`program_runtime.vs:34032`) and `rt-write-line`
-(`:34048`), which no name table covers.
+The kernel is where every WASI call is made. MEASURED: `wasi_snapshot_preview1` is imported by `boot.vs` (14 imports)
+and `program_runtime.vs` (21), and by no other port under `src/vs/kernel/wasm` (`test/vs/u4_labels_test.vs`
+`only-the-declared-ports-import-wasi-or-call-back` reads every port). So the kernel's labels are **derived**, not
+hand-listed. Hand-listing misses more than the host-prefixed names: `println`'s path to stdout runs through
+`prog:vs.core/rt-write` and `rt-write-line`, which no name table covered.
+
+Built, in `vs.toolchain.caps` (`src/vs/toolchain/caps.vs`):
 
 ```clojure
-;; vs.types.caps
-(defn derive-kernel-labels
-  "{export-name #{labels}} from the kernel port sources (program_runtime.vs, boot.vs): for every `wasm/defn` with an
-   {:export \"prog:<name>…\"}, the wasi_snapshot_preview1 imports its body reaches through wasm/defn calls, through
-   build_proof.vs:36 preview1-caps. An fd_write / fd_read whose fd is a known constant (0 stdin, 1 stdout, 2 stderr;
-   every wasm/set! of the local is a literal) maps to that stream only, not preview1-caps' whole set"
-  [runtime-src boot-src] …)
-(def kernel-labels …)            ;; the committed result, src/vs/types/kernel_labels.edn
-(def kernel-label-overrides      ;; declared narrowings the derivation cannot see, each with its reason; stale = fail
-  {"vs.core/rt-write" [#{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"}
-                       "writes fd 1, or 2 when *out* is *err* (program_runtime.vs:34032, :34048)"]
-   "wasi/path-read"   [#{"wasi:filesystem/types" "wasi:filesystem/preopens"}
-                       "its fd_read is on the fd its own path_open returned: a file, never stdin (:25152)"]
-   ;; … the same for slurp, spit and every wasi/path-* row whose fd comes from its own path_open
-   })
-(def host-vars
-  "host-bound name -> #{labels}: kernel-labels with the overrides applied, plus the names served above the kernel.
-   The ONLY table: release.vs's host-names (:226) and js-effects (:244) move here, and release.vs requires this
-   namespace."
-  …)
-(def js-effects …)               ;; release.vs:244, moved unchanged (js/ arms the JS-ARMS roster serves, by prefix)
-(def pure-exports
-  "host-prefixed prog: exports that reach no WASI import, each with its reason (js/Number, js/isNaN, …). A declared
-   list: it names exactly what exists and fails when an entry goes stale (CLAUDE.md, \"Gates are plain checks\")"
-  {…})
+(defn derive-kernel [runtime-src boot-src] …)
+;; -> {:labels {name #{labels}}          every prog: export and ground-row name that reaches a label
+;;     :names {name #{labels}}           by-name arms: the NAME carries the label ("*command-line-args*")
+;;     :prefixes {prefix #{labels}}      by-name arms under a prefix ("js/process.env.")
+;;     :by-name-rows #{export names}     the rows that can read a name as a value (lookup-value, rt-ptc-*)
+;;     :exports #{…} :ground #{…}}       every prog: export name, every ground-row name
+(defn derive-kernel-labels [runtime-src boot-src] …)   ;; (:labels (derive-kernel …))
+(def kernel-labels …) (def kernel-name-labels …) (def kernel-prefix-name-labels …) (def kernel-by-name-rows …)
+;;   the committed result: the BEGIN/END KERNEL-TABLE block of caps.vs, written by `table-text`
+(defn table-problems [derived] …)  ;; [] when the committed tables and every declared list hold against a derivation
+(def host-vars …)                  ;; kernel-labels with the overrides applied + kernel-name-labels: THE table
+(def js-effects …) (defn js-caps [nm] …)       ;; moved unchanged from release.vs
+(def pure-exports {name why})                  ;; host-prefixed rows that reach no host
+(def kernel-label-overrides {name [#{dropped labels} why]})
 (def constraint-labels #{:alloc :vs/raw-memory :vs/by-name})
-(def host-prefixes ["System/" "Thread/" "wasi/" "js/" "mmap/"])   ;; a name under one, in no table: REFUSED
-
-(defn label-of [nm] …)             ;; -> #{labels} | nil (pure); throws :caps/unknown-host-name for an unmapped prefixed name
+(def host-prefixes ["System/" "Thread/" "wasi/" "js/" "mmap/"])
+(def open-prefixes {"js/" why})                ;; a js/ name in no table is not refused (see below)
+(defn unknown-host-name? [nm] …)   ;; under a strict prefix and in no table
+(defn label-of [nm] …)             ;; -> #{labels} | nil; throws :caps/unknown-host-name for an unknown strict name
 (defn protocol-labels [] …)        ;; {"vs.cap/get-environment" #{"wasi:cli/environment"} …} from vs.cap/protocols
-(defn frame-labels [family-kw] …)  ;; build-proof frame-caps; a non-literal family -> the union of every family's caps
+(defn frame-labels [family] …)     ;; build-proof frame-caps; nil (not a literal) -> the union of every family's caps
 ```
 
-Expected results, which the tests pin: `System/getenv` → `wasi:cli/environment` (`environ_get`), `System/exit` →
-`wasi:cli/exit`, `slurp`/`spit`/`wasi/path-*`/`wasi/pread!` → the filesystem, `sleep`/`Thread/sleep` → a clock
-(`psleep`, `program_runtime.vs:24669`). `kernel_labels.edn` is checked against `derive-kernel-labels` wherever
-`scripts/dsl-port-gate` runs: a kernel port reaches an artifact only through a landing, so that is where the table can
-go stale.
+**The derivation.** It reads `program_runtime.vs`'s module region as text, comments cut (exact while the region
+holds no backslash and no string runs past its line: both are checked, and a port that breaks either is refused,
+`:caps/unread-port`). The call graph is every symbol in head position of a `wasm/defn` body that names another
+`wasm/defn`; an import is called by its `module/fn` spelling or its `:as` alias. The label of a WASI call is
+`build_proof.vs` `preview1-caps` of its import, refined when its first argument is a known constant (`refined-calls`:
+fd 1 → stdout, fd 2 → stderr, fd 0 → stdin, clock id 0 → the wall clock, 1 → the monotonic clock). A local is a known
+constant when exactly one `wasm/let` declares it, it is no parameter, and every `wasm/set!` of it stores an integer
+literal; its initial value counts unless the let's body assigns it, as a statement of its own, before any other
+statement names it (`const-values`). A row is the union over the functions its `prog:` exports name, plus the targets
+of its ground rows (`ground-rows`, the second surface a name is served on: `["u.f1" "slurp" "slurp1" …]`). MEASURED
+2026-12-11: 3,249 defns, 766 export names, 405 ground-row names; 30 names reach a registry label, 25 `mmap/` names
+carry `:vs/raw-memory`; 12.9 s for the derivation in a compiled program.
 
-- `mmap/*` (25 exports) are loads and stores into a window that the embedder maps. They reach no WASI interface.
-  Recommendation (§7 Q3): they get the constraint label `:vs/raw-memory`, not a registry name. `pure-exports` does
-  not list them.
-- Protocol methods: a call of `vs.cap/<method>` (or a method of a protocol extended with a `:capability` in
-  `vs.cap/protocols`) carries that capability. The method's implementations are not consulted.
+**What the call graph cannot see is declared**, each entry with its reason and a shape the derivation re-checks. An
+entry the port no longer matches throws `:caps/stale`, so no list outlives its evidence (CLAUDE.md, "Gates are plain
+checks"):
+
+| list | entries | what is re-checked |
+| --- | --- | --- |
+| `kernel-own` — host calls that are the image's own, cut from every row | `slab_full`, `deref_wedged` (fatal reports), `eek_issue` (the slab key ring's `random_get`) | it returns nothing (`{:return :none}`); a fatal report's only host call is `fd_write` on the literal 2 and it ends in `wasm/unreachable`; `eek_issue` calls only the imports named; none of their other callees reaches a label |
+| `kernel-own-edges` | `pscr_promote_core → getenv` (the switch `VS_STAB_VEC`) | the call exists, and its arguments hold no name but the literal builders |
+| `kernel-unwinds` — a throw the driver answers with a host call | `exit_unwind` → `leg!trip` → `proc_exit` | the function throws; the answerer returns nothing and calls the import |
+| `kernel-by-name` — arms of the by-name value read | `var_or_fnval`: `js/process.env.` → `getenv`, `*command-line-args*` → `pargv` | the calls exist; with them cut the function reaches no host, so an undeclared arm fails the derivation |
+| `kernel-modules` — what a call into each imported module can reach | `kernel`, `runtime`, `closures`, `env` (nothing), `vars` (its three callbacks), `bake` (a call of a value) | every imported module is classified and every classified module is imported; the test reads each port's `program/` imports |
+| `kernel-prefix-labels` | `mmap/` → `:vs/raw-memory` | the kernel exports something under the prefix |
+| `kernel-label-overrides` — labels a row derives through a shared helper but cannot use | `slurp`, `wasi/path-read`, `vs.analyzer/rt-slurp` (no stdin), `spit`, `wasi/path-write` (no stdio), `sleep`, `Thread/sleep` (no wall clock) | the row still derives every dropped label |
+| `pure-exports` | `js/Number`, `js/isNaN`, `js/parseFloat`, `js/parseInt`, `js/kr.atom_peek`, `wasi/close` | the kernel exports the name and it derives no label |
+
+Three of these are judgment calls the coordinator should see (§7 Q9–Q11): the image's own host use is not a program's
+reach; `rand` derives the monotonic clock (its seed), not a randomness capability; and the rows that read a name as a
+value (`kernel-by-name-rows`) carry no label of their own.
+
+**Freshness.** `test/vs/u4_labels_test.vs` `the-kernel-table-is-derived` holds the committed block equal to the
+derivation and `table-problems` empty. A kernel port reaches an artifact only through a landing, and the suite is the
+landing's check (tier 3), so that is where a stale table is caught. `bin/vs run toolchain/caps-table.vs write`
+regenerates the block in place (`check` and `print` are its other verbs). This skeleton wired the check "next to
+`scripts/dsl-port-gate`"; that gate is bash, and none is added (CLAUDE.md, "No bash or Python in the pipeline").
+
+**The prefixes.** `System/`, `Thread/`, `wasi/` and `mmap/` are strict: a name under one that no table holds is
+refused. `js/` is open, and stays as `release.vs` had it: a `js/` name reaches a host only through a kernel row (derived)
+or an arm the analyzer lowers (`js-effects`), the analyzer refuses a `js/` name outside its JS-ARMS roster in a user
+namespace, and the records' leaf tables hold `js/` string constants beside names (`"js/"`, `"js/$"`, vs.analyzer's
+own), which a strict rule would refuse. It becomes strict at step 3, when `caps-direct` lines tell a name from a
+string constant.
+
+- `mmap/*` (25 exports) are loads and stores into a window that the embedder maps. They reach no WASI interface. They
+  carry the constraint label `:vs/raw-memory` (§7 Q3), not a registry name, and `pure-exports` does not list them.
+  The release verdict does not read constraint labels today (no library caps file can exclude one until step 4).
+- Protocol methods: a call of `vs.cap/<method>` carries its protocol's `:capability` (`vs.cap/protocols`), and a
+  facet's `:facet-methods` carry the facet's capability beside it. The method's implementations are not consulted.
 - `vs.host` frame ops: `(op! [:fetch …])` carries `frame-caps["fetch"]`. When the first element is not a literal
   keyword, the call carries every family's caps (`vsx:host` included).
-- Pinned by `u4_labels_test.vs`: the set of host-prefixed `prog:` exports read from `program_runtime.vs` equals
-  `(set (keys host-vars))` ∪ the prefixed names in `pure-exports`, with neither table holding a name the kernel does
-  not export.
+- Pinned by `test/vs/u4_labels_test.vs`: the set of host-prefixed `prog:` exports read from `program_runtime.vs`
+  equals `(set (keys host-vars))` ∪ the prefixed names in `pure-exports`, with neither table holding a name the kernel
+  does not export.
 
 ### 2.3 Rows
 
@@ -452,13 +491,17 @@ only through a probe pair (`docs/procedure.md` §1, step 7; THE SESSION does not
 row (`cap.vs`, `host/roots.vs`, `host.vs`). They go to a branch and land with their packs. Following rule 22, every
 PROBE step's edit is written and unit-tested on the fast path first, and one probe pair carries steps 3–7 together.
 
-1. **The table.** Add `vs.types.caps` with `derive-kernel-labels`, `src/vs/types/kernel_labels.edn` (its committed
-   output), `kernel-label-overrides`, `host-vars`, `js-effects`, `pure-exports`, `constraint-labels`,
-   `host-prefixes`, `label-of`, `protocol-labels` and `frame-labels`. Move `release.vs`'s `host-names`/`js-effects`
-   users onto it, and delete the copies there (that alone closes the silent passes of §1.3 at release time). Wire the
-   freshness check of `kernel_labels.edn` next to `scripts/dsl-port-gate`. Green: `u4_labels_test.vs`
-   `every-kernel-host-export-has-a-label`, `the-kernel-table-is-derived`, `labels-come-from-the-registry`. (Not
-   corpus until step 3 places it.)
+1. **The table (BUILT).** `vs.toolchain.caps` (`src/vs/toolchain/caps.vs`): `derive-kernel` and its committed
+   result (the KERNEL-TABLE block of the same file, not a separate `.edn`: one file to read, and the test holds the
+   two equal), the declared lists of §2.2, `host-vars`, `js-effects`, `pure-exports`, `constraint-labels`,
+   `host-prefixes`, `label-of`, `unknown-host-name?`, `protocol-labels` and `frame-labels`. `release.vs`
+   `direct-caps` reads `label-of`; its own `host-names`, `host-prefixes`, `js-effects` and `js-caps` are deleted, and
+   a name under a strict prefix that no table holds is refused at the cut (`:release/cap-unknown`), where it passed.
+   Green, in `test/vs/u4_labels_test.vs`: `every-kernel-host-export-has-a-label`, `the-kernel-table-is-derived`,
+   `labels-come-from-the-registry`, and three this step added (`a-constant-is-refined-only-when-it-is-known`,
+   `a-port-the-derivation-cannot-read-whole-is-refused`, `only-the-declared-ports-import-wasi-or-call-back`); in
+   `test/vs/release_test.vs` `cap-refused-at-cut`: each name the old table missed is refused by name and path, an
+   unmapped strict name is refused, a pure row is cut. Not corpus, not a front source.
 2. **Ceiling algebra (FRONT).** In `cap.vs`: `*ceiling*`, `top`, `ceiling`, `narrow`, `within?`, `grant->ceiling`,
    `admit-path!`. Green: `u4_constraints_test.vs` `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`.
 3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed
@@ -497,11 +540,13 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 
 ## 4. The tests
 
-All are under `test/xfail/type-system/u4/`. Gap ids `TS-U4.1`–`TS-U4.11`.
+Red tests are under `test/xfail/type-system/u4/`; a deftest moves to `test/vs/`, under the same file name, in the
+commit that turns it green (step 1 moved its own: `test/vs/u4_labels_test.vs`).
+Gap ids `TS-U4.1`–`TS-U4.11`.
 
 | file | gaps | deftests (what each asserts) | green at step |
 | --- | --- | --- | --- |
-| `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
+| `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · (added at step 1) `a-constant-is-refined-only-when-it-is-known`, `a-port-the-derivation-cannot-read-whole-is-refused`, `only-the-declared-ports-import-wasi-or-call-back` · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
 | `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `a-fn-literal-ceiling-holds` · `the-namespace-ceiling-holds` (a definition narrows its ns, never widens) · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time`: the example under its declared grant compiles; a definition that calls `vs.cap/send-request` is refused naming `wasi:http/outgoing-handler` and `grant of caps.main`; a `check-world!` call on a literal set is data and still compiles · `every-program-starts-with-the-grant-check` (the prelude form, the row and the grant) · `start-refuses-before-the-first-form` (`check-start`'s ceiling and its `missing-grant` / `missing-family` refusals; `start!` leaves the root unchanged when it refuses) | 4, 7, 10, 11 |
 | `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
 | `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
@@ -575,3 +620,25 @@ PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added
    Vars an explicit `:vs/ceiling` so they pass on their declared row.
 8. **Capability values stored where they escape** (PLAN §4.1, "Capability values"). This is not in this unit's done
    bar. Recommendation: unit 3's ownership types carry it, with a test added there when carriers get a type.
+9. **The image's own host use (found at step 1).** Three kernel functions call a host for the image, not for the
+   program: `slab_full` and `deref_wedged` write a fatal report to fd 2 and trap, and `eek_issue` draws the slab key
+   ring's bytes from `random_get`. Counted as reach, every allocating row would carry `wasi:cli/stderr` and every
+   row that mints a key `wasi:random/random`, and no library could declare less. Built: `kernel-own` cuts them from
+   every row, each entry with its reason and a shape the derivation re-checks (§2.2). The same rule cuts
+   `pscr_promote_core`'s read of the switch `VS_STAB_VEC`. Recommendation: keep; a ruling that a fault report is
+   reach would be one deleted entry per function, and the table and every caps file would then be regenerated.
+10. **`rand` reaches a clock, not randomness (found at step 1).** `vs.core/num-rand` derives
+    `wasi:clocks/monotonic-clock`: its generator is seeded from `clock_time_get` and never calls `random_get`. The
+    table says what the kernel does, so a library that calls `rand` needs the monotonic clock in its caps and no
+    `wasi:random/*` name. Recommendation: keep the derived label (the table is a measurement). Whether `rand`
+    should draw from `wasi:random/insecure` instead is a kernel change, outside this unit.
+11. **The rows that read a name as a value (found at step 1).** `lookup-value`, `lookup-value/L` and
+    `vs.core/rt-ptc-call1`–`3`/`rt-ptc-fn` reach `var_or_fnval`, whose by-name arms answer `*command-line-args*` and
+    `js/process.env.<NAME>` from the host. The label belongs to the NAME (`kernel-name-labels`,
+    `kernel-prefix-name-labels`), since a record that names `*command-line-args*` carries it as a leaf, and those rows
+    carry none. MEASURED: 3,983 records name one of the six rows, so labelling the rows, or counting them as dynamic
+    reach at release, would mark most of the tree. The hole this leaves until step 6: a name BUILT at run time and
+    read through one of these rows (`(resolve (symbol (str "*command-line" "-args*")))`) is seen by no name table.
+    Recommendation: step 6's `admit-var!` covers the by-name value read as it covers the resolvers (the six rows are
+    `kernel-by-name-rows`, so the step has its list), and step 3 gives a definition that calls one with a non-literal
+    name the `:vs/by-name` constraint label.

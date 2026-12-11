@@ -28,6 +28,7 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.caps :as caps]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.wasm :as wasm]
             [vs.cap :as cap]))
@@ -220,46 +221,12 @@
     (if (seq rows) (str (str/join "\n" rows) "\n") "")))
 
 ;; ── the capability table for host-bound names (PLAN §11.3)───────────────────────────────────────────────────────────
-
-(def fs #{"wasi:filesystem/types" "wasi:filesystem/preopens"})
-
-(def host-names
-  "a host-bound Var name a record may name -> the registry capabilities it reaches. A name under a host prefix
-   (System/ wasi/ js/) that is not a key here is UNKNOWN and refused, never passed."
-  {"System/getenv" #{"wasi:cli/environment"}
-   "System/getProperty" #{"wasi:cli/environment"}
-   "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
-   "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
-   "System/exit" #{"wasi:cli/exit"}
-   "wasi/path-read" fs "wasi/path-write" fs "wasi/path-filestat" fs "wasi/path-readdir" fs
-   "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
-   "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs
-   "wasi/fd-read" (conj fs "wasi:io/streams" "wasi:cli/stdin")
-   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")
-   "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
-   "wasi/walk-entries" fs "wasi/update-tree" fs})
-
-(def host-prefixes ["System/" "wasi/"])
-
-(def js-effects
-  "js/ names (by prefix) that reach a capability. Every other js/ name is a runtime-served pure arm: the analyzer
-   refuses a js/ name outside its JS-ARMS roster (src/vs/analyzer_scope.vs; scripts/check-js-roster, tier 1), so the
-   record proof takes the roster's gate as given and maps only the effectful arms here (census 2026-12-06: the 127
-   js/ names the records spell are Array/typed-array/Number/Math/Error arms, kr.* runtime rows and js/Date)."
-  [["js/Date" #{"wasi:clocks/wall-clock"}]
-   ["js/performance" #{"wasi:clocks/monotonic-clock"}]
-   ["js/setTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/setInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/clearTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/clearInterval" #{"wasi:clocks/monotonic-clock"}]
-   ["js/queueMicrotask" #{"wasi:io/poll"}]
-   ["js/process.exit" #{"wasi:cli/exit"}] ["js/process.env" #{"wasi:cli/environment"}]
-   ["js/Math.random" #{"wasi:random/random"}] ["js/crypto" #{"wasi:random/random"}]
-   ["js/console" #{"wasi:cli/stdout" "wasi:cli/stderr"}]
-   ["js/fetch" #{"wasi:http/outgoing-handler" "wasi:http/types"}]])
-
-(defn js-caps
-  "the caps a js/ name reaches (#{} for a pure arm)"
-  [n]
-  (or (some (fn [[p cs]] (when (str/starts-with? n p) cs)) js-effects) #{}))
+;; THE table is vs.toolchain.caps (type-system unit 4, step 1): `caps/label-of` answers a name's labels from the rows
+;; derived from the kernel ports, the js/ arms and the vs.cap protocol methods, and `caps/unknown-host-name?` is true
+;; for a name under a strict host prefix (System/ Thread/ wasi/ mmap/) that no table holds: UNKNOWN, refused, never
+;; passed. The hand lists that stood here (host-names, host-prefixes ["System/" "wasi/"], js-effects) missed slurp,
+;; spit, sleep, Thread/sleep, wasi/pread!, wasi/fd-ready?, every mmap/ name and stdout through vs.core/rt-write, and
+;; named seven the kernel does not export; a record naming one of the missed names passed unchecked.
 
 (def dynamic-names
   "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"
@@ -288,24 +255,23 @@
             #{} (:imports m))))
 
 (defn direct-caps
-  "{:caps #{…} :via {cap name} :dynamic? bool} of one record from its leaves, deps and module imports"
+  "{:caps #{…} :cons #{…} :via {cap name} :dynamic? bool} of one record from its leaves, deps and module imports.
+   :caps holds the registry capabilities, :cons the constraint labels (vs.toolchain.caps/constraint-labels: a ceiling
+   may exclude them; no library caps file does today, so the verdict does not read them)"
   [rec-name r]
   (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
         hit (reduce (fn [acc n]
-                      (cond
-                        (contains? host-names n)
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (get host-names n))
-                        (str/starts-with? n "js/")
-                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
-                                acc (js-caps n))
-                        (some (fn [p] (str/starts-with? n p)) host-prefixes)
+                      (if (caps/unknown-host-name? n)
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
                                                         ", which the host-name table does not map (unknown = refused)")
                               {:record rec-name :name n})
-                        (contains? dynamic-names n) (assoc acc :dynamic? true :dynamic-name n)
-                        :else acc))
-                    {:caps #{} :via {} :dynamic? false} names)
+                        (let [acc (reduce (fn [a c]
+                                            (if (string? c)
+                                              (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n)))))
+                                              (update a :cons conj c)))
+                                          acc (caps/label-of n))]
+                          (if (contains? dynamic-names n) (assoc acc :dynamic? true :dynamic-name n) acc))))
+                    {:caps #{} :cons #{} :via {} :dynamic? false} names)
         mods (reduce (fn [a [f bs]] (into a (module-caps rec-name f bs))) #{} (:modules r))]
     (-> hit
         (update :caps into mods)

@@ -110,6 +110,25 @@
     (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Date.now"] []) [(row "fixture.pure/g" "base")])))
                  "reaches wasi:clocks/wall-clock"))
     (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Array.isArray"] []) [(row "fixture.pure/g" "base")]))))
+  (testing "the names the hand table missed (type-system unit 4, step 1; vs.toolchain.caps): each is a reach, refused for fixture/pure"
+    ;; MEASURED before (main 118cc688a50): release.vs's host-names had none of these and its strict prefixes were
+    ;; System/ and wasi/ only, so each of these deltas was CUT, its record's reach #{}
+    (doseq [[leaf capn] [["slurp" "wasi:filesystem/preopens"] ["spit" "wasi:filesystem/preopens"]
+                         ["Thread/sleep" "wasi:clocks/monotonic-clock"] ["sleep" "wasi:clocks/monotonic-clock"]
+                         ["wasi/pread!" "wasi:filesystem/types"] ["wasi/fd-ready?" "wasi:clocks/monotonic-clock"]
+                         ["vs.core/rt-write" "wasi:cli/stderr"] ["*command-line-args*" "wasi:cli/environment"]
+                         ["vs.cap/get-environment" "wasi:cli/environment"]]]
+      (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" [leaf] []) [(row "fixture.pure/g" "base")])))]
+        (is (has-sub m (str "reaches " capn " outside its caps")) leaf)
+        (is (has-sub m (str "fixture.pure/f -> fixture.pure/g -> " leaf)) leaf))))
+  (testing "a name under Thread/ or mmap/, or a wasi/ name the kernel does not export, is unknown: refused, never passed"
+    (doseq [leaf ["Thread/interrupt" "mmap/unmap!" "wasi/fd-write" "wasi/ensure-dir"]]
+      (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" [leaf] []) [(row "fixture.pure/g" "base")])))
+                   (str "names host-bound " leaf ", which the host-name table does not map (unknown = refused)"))
+          leaf)))
+  (testing "an mmap/ row the kernel exports is raw memory: a constraint label, no registry capability, so it is cut; so is a declared-pure row"
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["mmap/i32"] []) [(row "fixture.pure/g" "base")])))
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["wasi/close"] []) [(row "fixture.pure/g" "base")]))))
   (testing "a delta within its caps is accepted and carries its verdict"
     (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
 

@@ -1,85 +1,25 @@
 ;; vs-test-timeout: 300
-;; gaps: TS-U4.1 TS-U4.2
+;; gaps: TS-U4.2
 (ns u4-labels-test
-  "Unit 4 (docs/type-system/U4-capabilities.md §2.2, §2.3, §2.10) — capability labels and rows in records.
-   TS-U4.1 (release-model G2): every host export of the kernel (src/vs/kernel/wasm/program_runtime.vs `prog:` rows) has
-   a label in ONE table, vs.types.caps/host-vars, or is declared pure with a reason. A protocol method of vs.cap and a
-   vs.host frame op carry their registry labels, and a string constant spelled like a host name is not a reach.
+  "Unit 4 (docs/type-system/U4-capabilities.md §2.2, §2.3, §2.10) — capability rows in records.
+   TS-U4.1 (the host-name table) turned green at step 1 and moved to test/vs/u4_labels_test.vs; its three deftests left
+   this file in that commit. What stays is red until step 3 (unit 3's effect rows, unit 1's summary table):
+   a definition reaches what the host names, protocol methods and frame ops it calls reach, and a string constant
+   spelled like a host name is not a reach.
    TS-U4.2 (G1): a definition's row is written into its record inside the digest that dependents' stamps name, and
    the records check refuses a record whose caps line is missing or does not recompute.
-   Red today: vs.types.caps does not exist. release.vs's name table (:226 host-names, :242 host-prefixes) has no
-   slurp, spit, sleep, Thread/sleep, wasi/pread!, wasi/fd-ready? or mmap/ names, so those pass silently, and no record
-   carries a caps line."
+   Red today: the compile-side entry (`caps-compile-check`, analyzer.vs, U1 §6's caps- prefix; spelled
+   vs.toolchain.caps/compile-check here until step 3 places it) does not exist, and no record carries a caps line."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
-            [vs.types.caps :as caps]
+            [vs.toolchain.caps :as caps]
             [vs.toolchain.release :as rel]
             [vs.toolchain.records :as records]))
 
 (defn- thrown-msg [f] (try (f) nil (catch Exception e (ex-message e))))
 (defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
 (defn- slurp-try [p] (try (slurp p) (catch Exception e (slurp (str "/" p)))))
-
-;; ── TS-U4.1: the table covers the kernel ─────────────────────────────────────────────────────────────────────────────
-
-(def runtime-src (slurp-try "src/vs/kernel/wasm/program_runtime.vs"))
-
-(def exported-all
-  "every prog: export name, an arity suffix dropped (the vs.core/rt-* rows carry none)"
-  (into #{} (map (fn [[_ nm]] (if-let [m (re-matches #"(.+)/[0-9]+" nm)] (second m) nm))
-                 (re-seq #"\{:export \"prog:([^\"]+)\"" runtime-src))))
-
-(def exported
-  "the export names outside the vs. and clojure. namespaces"
-  (into #{} (remove (fn [nm] (or (str/starts-with? nm "vs.") (str/starts-with? nm "clojure."))) exported-all)))
-
-(defn- prefixed? [nm] (some (fn [p] (str/starts-with? nm p)) caps/host-prefixes))
-
-(deftest every-kernel-host-export-has-a-label
-  (testing "the scan found the kernel's host rows (a guard on the scan itself)"
-    (is (contains? exported "System/getenv"))
-    (is (contains? exported "wasi/path-read"))
-    (is (contains? exported "mmap/reserve!")))
-  (testing "every host-prefixed export is labelled or declared pure: exactly one of the two"
-    (doseq [nm (filter prefixed? exported)]
-      (is (not= (contains? caps/host-vars nm) (contains? caps/pure-exports nm)) nm)))
-  (testing "the bare host rows are labelled (release.vs's table misses them)"
-    (doseq [nm ["slurp" "spit" "sleep" "Thread/sleep" "wasi/pread!" "wasi/fd-ready?"]]
-      (is (contains? caps/host-vars nm) nm)))
-  (testing "no entry names what the kernel does not export: a declared list fails when it goes stale"
-    (doseq [nm (concat (keys caps/kernel-labels) (keys caps/pure-exports))]
-      (is (contains? exported-all nm) (str nm " is not a prog: export of program_runtime.vs")))))
-
-(def boot-src (slurp-try "src/vs/kernel/wasm/boot.vs"))
-
-(deftest the-kernel-table-is-derived
-  (testing "the committed table is what the kernel ports' WASI calls derive (stale = red)"
-    (is (= caps/kernel-labels (caps/derive-kernel-labels runtime-src boot-src))))
-  (testing "println's writer reaches stdout through the kernel, and a known fd is not the filesystem"
-    (is (contains? (caps/label-of "vs.core/rt-write") "wasi:cli/stdout"))
-    (is (not (contains? (caps/label-of "vs.core/rt-write") "wasi:filesystem/types"))))
-  (testing "a read through a path the row opened itself is the filesystem, not stdin (a declared override)"
-    (is (= #{"wasi:filesystem/types" "wasi:filesystem/preopens"} (caps/label-of "slurp")))
-    (is (= #{"wasi:filesystem/types" "wasi:filesystem/preopens"} (caps/label-of "wasi/path-read"))))
-  (testing "the derivation, not a hand list, gives the host-prefixed rows"
-    (is (= #{"wasi:cli/environment"} (get caps/kernel-labels "System/getenv")))
-    (is (contains? (get caps/kernel-labels "wasi/path-read") "wasi:filesystem/types")))
-  (testing "every override names a live export"
-    (doseq [nm (keys caps/kernel-label-overrides)]
-      (is (has-sub runtime-src (str "{:export \"prog:" nm)) nm))))
-
-(deftest labels-come-from-the-registry
-  (testing "every label is a registry name or a declared constraint label"
-    (doseq [[nm ls] caps/host-vars l ls]
-      (is (or (contains? cap/capabilities l) (contains? caps/constraint-labels l)) (str nm " -> " l))))
-  (is (= #{"wasi:cli/environment"} (caps/label-of "System/getenv")))
-  (is (= #{"wasi:cli/exit"} (caps/label-of "System/exit")))
-  (is (nil? (caps/label-of "map")))
-  (testing "an unmapped name under a host prefix is refused, never passed"
-    (is (has-sub (thrown-msg #(caps/label-of "System/loadLibrary")) "System/loadLibrary"))
-    (is (has-sub (thrown-msg #(caps/label-of "Thread/interrupt")) "Thread/interrupt"))
-    (is (has-sub (thrown-msg #(caps/label-of "mmap/unmap!")) "mmap/unmap!"))))
 
 ;; ── rows, through the compile ────────────────────────────────────────────────────────────────────────────────────────
 
