@@ -1,4 +1,4 @@
-engine-prebuilt gate  pass=31 fail=0 skip=2
+engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  version  exit 0
   PASS  help  exit 0
   PASS  help-h  exit 0
@@ -17,7 +17,7 @@ engine-prebuilt gate  pass=31 fail=0 skip=2
   PASS  repl-M-r  exit 0
   PASS  repl-tty  exit 0
   PASS  src  exit 0
-  SKIP  detranspile  wasm2wat (wabt) not on PATH (dependency)
+  FAIL  detranspile  exit 69 (expected 0)
   PASS  dwarf  exit 0
   PASS  dist-tool  exit 2
   PASS  test-help  exit 0
