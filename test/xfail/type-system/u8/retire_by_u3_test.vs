@@ -36,7 +36,7 @@
   (let [r (g)] [r (reduce + 0 (map :allocs (vs.core/stop-alloc-tracking)))]))
 
 ;; ── TS-U8.2 cells: ESC and THE UNSHARED ATOM ────────────────────────────────────────────────────────────────────────
-;; escape_analysis_test.vs:17, :23, :21, :29, :44, :32, :26
+;; escape_analysis_test.vs:15 (q-vol), :20 (q-cellmap-direct), :22 (q-vdot), :27 (q-mb7), :60 (r-captured), :29 (r-vcaptured), :58 (r-future), :64 (r-unseen-callee)
 (defn q-vol [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) @v))
 (defn q-cellmap-direct [n] (let [S {:sum (volatile! 0) :cnt (volatile! 0)}] (dotimes [i n] (vswap! (:sum S) + i) (vswap! (:cnt S) inc)) [@(:sum S) @(get S :cnt)]))
 (defn q-vdot [n] (let [v (volatile! [])] (dotimes [i n] (vswap! v conj i)) (count @v)))
@@ -55,7 +55,7 @@
   (is (off? analyzer-src "(defn esc-sra-let " "esc") "ESC (analyzer.vs ESC, esc-sra-let)")
   (is (off? analyzer-src "(defn ua-let-form1 " "ua") "THE UNSHARED ATOM (analyzer.vs ua-let-form1)"))
 
-;; escape_analysis_test.vs:94-97 and unshared_atom_test.vs:331-339: a frame-local cell writes no block
+;; escape_analysis_test.vs:95-97 and unshared_atom_test.vs:331-339: a frame-local cell writes no block
 (deftest ts-u8-2-a-frame-local-cell-builds-nothing-a-write
   (is (off? analyzer-src "(defn esc-sra-let " "esc"))
   (is (off? analyzer-src "(defn ua-let-form1 " "ua"))
@@ -64,13 +64,13 @@
   (let [[r n] (allocs #(q-counter 10000))] (is (= [4995000 5000] r)) (is (< n 100) (str "q-counter allocs " n)))
   (let [[r n] (allocs #(q-dotimes 10000))] (is (= 49995000 r)) (is (< n 100) (str "q-dotimes allocs " n))))
 
-;; escape_analysis_test.vs:104-109: a collection cell is owned, and so updated in place — modi's shape (q-mb7) included
+;; escape_analysis_test.vs:107-111: a collection cell is owned, and so updated in place — modi's shape (q-mb7) included
 (deftest ts-u8-2-a-collection-cell-is-owned
   (is (off? analyzer-src "(defn esc-sra-let " "esc"))
   (let [[r n] (allocs #(q-vdot 10000))] (is (= 10000 r)) (is (< n 20000) (str "q-vdot 10000 allocs " n)))
   (let [[r n] (allocs #(q-mb7 10000))] (is (= 10000 r)) (is (< n 20000) (str "q-mb7 10000 allocs " n))))
 
-;; NEGATIVE (escape_analysis_test.vs:98-103, :110-114 and its cases table): a cell another thread, a closure or an
+;; NEGATIVE (escape_analysis_test.vs:99-103, :112-116 and its cases table): a cell another thread, a closure or an
 ;; unseen callee can reach keeps its cell, its compare-and-set and its writes' blocks
 (deftest ts-u8-2-a-shared-cell-stays-a-cell
   (is (off? analyzer-src "(defn esc-sra-let " "esc"))
@@ -135,7 +135,7 @@
 ;; sbv_static_binding_vecs_test.vs:13's shape as a loop; the twin is SBV's slot loop
 (defn fib-loop [n] (loop [[a b] [0 1] k n] (if (zero? k) a (recur [b (+ a b)] (dec k)))))
 (defn fib-loop-twin [n] (loop [a 0 b 1 k n] (if (zero? k) a (recur b (+ a b) (dec k)))))
-;; view_type_test.vs:11, :18 · view_carried_test.vs:19-21 · view_door_test.vs:112 (the in-frame view) and :117 (NEGATIVE)
+;; view_type_test.vs:10, :18 · view_carried_test.vs:19-21 · view_door_test.vs:117 (the in-frame view) and :125 (NEGATIVE)
 (defrecord R [a b])
 (defn mk [i] (R. i 2))
 (defn sum-new [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b (R. i 2)))) acc)))
@@ -144,7 +144,7 @@
 (defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn sum-let [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (let [r {:a i :b 2}] (+ acc (+ (:a r) (:b r))))) acc)))
 (defn keep-mk [n] (loop [i 0 k nil] (if (< i n) (recur (inc i) (mk i)) k)))
-;; view_method_test.vs:10, :12 (THE VIEW'S METHODS)
+;; view_method_test.vs:10, :12, :14 (THE VIEW'S METHODS)
 (defprotocol P (pm [this x]))
 (deftype T1 [k] P (pm [_ x] (+ x k)))
 (defn sum-pm [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (let [t (T1. 3)] (+ acc (pm t i)))) acc)))
@@ -164,12 +164,12 @@
   (let [[r a] (allocs #(fib-loop 80)) [rt at] (allocs #(fib-loop-twin 80))]
     (is (= r rt 23416728348467685))
     (is (<= a at) (str "fib-loop " a " twin " at)))
-  ;; view_type_test.vs:66 and view_carried_test.vs:101-103: under 20 allocations for 1,000
+  ;; view_type_test.vs:65-67 and view_carried_test.vs:101-103: under 20 allocations for 1,000
   (let [[r a] (allocs #(sum-new 1000))] (is (= 2000 r)) (is (< a 20) (str "sum-new allocs " a)))
   (let [[r a] (allocs #(alloc-vec2 1000))] (is (= 1997 r)) (is (< a 20) (str "alloc-vec2 allocs " a)))
   (let [[r a] (allocs #(alloc-map2 1000))] (is (= 1997 r)) (is (< a 20) (str "alloc-map2 allocs " a)))
   (let [[r a] (allocs #(record-new 1000))] (is (= 1997 r)) (is (< a 20) (str "record-new allocs " a)))
-  ;; view_door_test.vs:142: under 100 for 1,000
+  ;; view_door_test.vs:142-150: under 100 for 1,000
   (let [[r a] (allocs #(sum-let 1000))] (is (= 501500 r)) (is (< a 100) (str "sum-let allocs " a)))
   ;; view_method_test.vs:113: a method of a value built in the frame, under 20 for 1,000
   (let [[r a] (allocs #(sum-pm 1000))] (is (= 502500 r)) (is (< a 20) (str "sum-pm allocs " a))))
@@ -182,14 +182,14 @@
     (is (> a 1000) (str "keep-mk allocs " a))))
 
 ;; ── TS-U8.5 drops at last use: L21 ──────────────────────────────────────────────────────────────────────────────────
-;; test/xfail/vs-temporaries/lu_frees_test.vs:18's shape; the twin is L21 A1's rewrite (analyzer.vs 23195-23202), the
+;; test/xfail/vs-temporaries/lu_frees_test.vs:20's shape (let-literal); the twin is L21 A1's rewrite (analyzer.vs 23195-23203), the
 ;; drop written where the let's body is done with the value
 (def n 2000)
 (def x (byte-array 3))
 (defn let-literal [] (loop [i 0 s 0] (if (< i n) (let [v [x i]] (recur (inc i) (+ s (count v)))) s)))
 (defn let-literal-twin [] (loop [i 0 s 0] (if (< i n) (let [v [x i] c (count v)] (vs.core/rt-drop-own v) (recur (inc i) (+ s c))) s)))
 (defn- kept-per-op [lap] (let [[a f] (m/lap-bytes lap)] (quot (- a f) n)))
-;; supersede_carry_scope_test.vs:28, :32 (the carry scope's pin: a supersede inside a carried loop frees nothing)
+;; supersede_carry_scope_test.vs:28, :32, :49 (the carry scope's pin: a supersede inside a carried loop frees nothing)
 (defn- mode2-frees [] (frame-slot-int 0 169))
 (defn- gather [xs] (loop [i 0 v []] (if (= i (count xs)) v (recur (inc i) (conj v (nth xs i))))))
 
@@ -206,7 +206,7 @@
         kt (kept-per-op (m/lap!))]
     (is (<= k kt) (str "let-literal keeps " k " B an op, the twin " kt))))
 
-;; NEGATIVE: the drop takes the literal's own nodes, never its elements (lu_frees_test.vs:51-57); a carried
+;; NEGATIVE: the drop takes the literal's own nodes, never its elements (lu_frees_test.vs:53); a carried
 ;; accumulator's superseded version is its holder's (supersede_carry_scope_test.vs: zero mode-2 frees)
 (deftest ts-u8-5-a-drop-frees-nothing-a-holder-counts
   (is (off? analyzer-src "(defn lu-let-form " "lu"))

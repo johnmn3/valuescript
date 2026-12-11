@@ -141,7 +141,15 @@ file instead.
   indices are instantiated with the arguments' latent rows (a fn literal's body row, a var's summary row, `:any` for
   anything else). `(mapv inc xs)` is `#{:alloc}`; `(mapv f xs)` with f a parameter puts f's index in `:latent`.
 - The row is of the source as written: an allocation a rewrite later removes still reads `:alloc` here (unit 7's
-  claims are about the rewritten code).
+  claims are about the rewritten code). `:alloc` means the program builds a block: a collection, a closure, a cell, a
+  string, a record, a lazy seq. A number's box is not counted: whether a number is boxed is unit 2's representation
+  choice, and both existing inferences call arithmetic pure.
+- A lazy result's deferred effects are charged where it is built: `(map println xs)` carries `:io` though nothing
+  prints until it is realized. That is conservative, and it is `purity-infer`'s answer.
+- **Which summaries a caller reads.** Only those of definitions that precede the caller in its file, or that live in
+  a namespace its file requires (their records), or the corpus. A forward reference (`declare` then a later `defn`)
+  is `:any`, whatever the session or the records tree happens to hold, so a record's summary never depends on build
+  history (CLAUDE.md, "build-twice"; F1's same rule for a self call, analyzer.vs:7511-7513).
 
 **Purity projection** (`eo-purity [effect] → "pure" | "impure" | "unknown"`): "impure" when the labels meet
 `#{:write-cell :throw :io :spawn}` or any unit-4 capability label; else "unknown" when they hold `:any` or
@@ -169,14 +177,16 @@ VERIFIED, and step 4 re-runs `fold_fusion_test.vs` and `canonical_form_test.vs` 
   (`[:alias i path]` with a non-empty path): the argument's own top block stays the caller's.
 - `:consumed` — the argument, whole, may flow into the result (returned, stored in a value the callee returns, or
   updated by path copy or in place into the result) and nowhere else.
-- `:shared` — it may reach anything else: an atom, a var, a collection the callee does not return, a closure or lazy
+- `:shared` — it may reach anything else: a cell (an atom, a volatile, a var — a value written into a cell is
+  shared even when the cell is reached from a borrowed parameter), a collection the callee does not return, a closure or lazy
   body (`zh-capture-head?`'s list, analyzer.vs:12385-12397, is the capture set), another thread, a thrown exception's
   data, an unknown callee, a rest param.
 - Result: `:fresh` (a block no one else holds: a literal, a constructor, a fresh callee's result); `[:reuse i]`
   (param i updated — unique exactly when the argument was; FBIP: an owned argument may be updated in place);
   `[:alias i path]` (param i or a part of it, unchanged; path elements are keywords for `(:k x)` / `(get x :k)`, `"@"`
   for a cell's content, `"*"` for an element); `:scalar` (a number, boolean, nil, keyword, char — from unit 1's type,
-  or a literal); `:shared` (anything else).
+  or a literal); `:shared` (anything else). Joining two paths' results: `[:alias i []]` and `[:reuse i]` join to
+  `[:reuse i]` (unchanged is the trivial update); any other two different results join to `:shared`.
 - A recursive group is solved by fixed point from the optimistic bottom (`:borrowed`, `:fresh`, empty row) upward;
   each lattice is finite (`:borrowed < :consumed < :shared`; result to `:shared`; labels a finite set over the
   definition's names), so the iteration ends.
@@ -245,7 +255,7 @@ Examples (from the u3 tests): `(defn emit! [F x] (vswap! (:code F) conj x))` →
 
 ```
 effect 2 alloc,write-cell w:p0.code
-own 2 b,c -> alias:0.code.@
+own 2 b,s -> alias:0.code.@
 ```
 
 `(defn hof [f xs] (mapv f xs))` → `effect 2 alloc latent=0` / `own 2 b,b -> fresh`.

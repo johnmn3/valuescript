@@ -25,10 +25,14 @@
 
 (def runtime-src (slurp-try "src/vs/kernel/wasm/program_runtime.vs"))
 
+(def exported-all
+  "every prog: export name, an arity suffix dropped (the vs.core/rt-* rows carry none)"
+  (into #{} (map (fn [[_ nm]] (if-let [m (re-matches #"(.+)/[0-9]+" nm)] (second m) nm))
+                 (re-seq #"\{:export \"prog:([^\"]+)\"" runtime-src))))
+
 (def exported
-  "every prog: export name outside the vs. and clojure. namespaces, its arity dropped"
-  (into #{} (keep (fn [[_ nm]] (when-not (or (str/starts-with? nm "vs.") (str/starts-with? nm "clojure.")) nm))
-                  (re-seq #"\{:export \"prog:([^\"]+)/[0-9]+\"" runtime-src))))
+  "the export names outside the vs. and clojure. namespaces"
+  (into #{} (remove (fn [nm] (or (str/starts-with? nm "vs.") (str/starts-with? nm "clojure."))) exported-all)))
 
 (defn- prefixed? [nm] (some (fn [p] (str/starts-with? nm p)) caps/host-prefixes))
 
@@ -44,8 +48,23 @@
     (doseq [nm ["slurp" "spit" "sleep" "Thread/sleep" "wasi/pread!" "wasi/fd-ready?"]]
       (is (contains? caps/host-vars nm) nm)))
   (testing "no entry names what the kernel does not export: a declared list fails when it goes stale"
-    (doseq [nm (concat (keys caps/host-vars) (keys caps/pure-exports))]
-      (is (contains? exported nm) (str nm " is not a prog: export of program_runtime.vs")))))
+    (doseq [nm (concat (keys caps/kernel-labels) (keys caps/pure-exports))]
+      (is (contains? exported-all nm) (str nm " is not a prog: export of program_runtime.vs")))))
+
+(def boot-src (slurp-try "src/vs/kernel/wasm/boot.vs"))
+
+(deftest the-kernel-table-is-derived
+  (testing "the committed table is what the kernel ports' WASI calls derive (stale = red)"
+    (is (= caps/kernel-labels (caps/derive-kernel-labels runtime-src boot-src))))
+  (testing "println's writer reaches stdout through the kernel, and a known fd is not the filesystem"
+    (is (contains? (caps/label-of "vs.core/rt-write") "wasi:cli/stdout"))
+    (is (not (contains? (caps/label-of "vs.core/rt-write") "wasi:filesystem/types"))))
+  (testing "the derivation, not a hand list, gives the host-prefixed rows"
+    (is (= #{"wasi:cli/environment"} (get caps/kernel-labels "System/getenv")))
+    (is (contains? (get caps/kernel-labels "wasi/path-read") "wasi:filesystem/types")))
+  (testing "every override names a live export"
+    (doseq [nm (keys caps/kernel-label-overrides)]
+      (is (has-sub runtime-src (str "{:export \"prog:" nm)) nm))))
 
 (deftest labels-come-from-the-registry
   (testing "every label is a registry name or a declared constraint label"

@@ -8,8 +8,8 @@
    VS_T1) become typed rules that are always on, since unit 2's done bar has the rung read the table. The pins keep
    their answers and bounds: jit_long_rung_test.vs's loops under its 1,000-block bound, rung_loop_test.vs's answers,
    small_vector_tuple_test.vs's vector contract.
-   Red today: the switches and tuple-lit? are in the tree (jit_wasm.vs 2182-2189, analyzer.vs 476-536,
-   src/vs/main/build.vs 258-265)."
+   Red today: the switches and tuple-lit? are in the tree (jit_wasm.vs 2182-2189, analyzer.vs 469-536,
+   src/vs/main/build.vs 251-265)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]))
 
@@ -34,12 +34,12 @@
   (is (off? analyzer-src "(defn tuple-lit? " "tuple") "THE SMALL VECTOR (analyzer.vs tuple-lit?)")
   (is (not (str/includes? analyzer-src "(System/getenv \"VS_TUPLE\")")) "VS_TUPLE=force / lit are read nowhere"))
 
-;; jit_long_rung_test.vs:28-33 P1, P3, P6 and its alloc-bound (:44): a provably-Long / Double loop allocates its
+;; jit_long_rung_test.vs:24-29 P1, P3, P6 and its alloc-bound (:39): a provably-Long / Double loop allocates its
 ;; result's box, not one a step
 (defn- p1 [] (loop [i 0 acc 0] (if (< i 200000) (recur (inc i) (+ acc i)) acc)))
 (defn- p3 [] (loop [i 0 a 1 b 2 c 3 d 4 acc 0] (if (< i 200000) (recur (inc i) a b c d (+ acc (+ a b c d))) acc)))
 (defn- p6 [] (loop [i 0 acc 0.0] (if (< i 200000) (recur (inc i) (+ acc 0.5)) acc)))
-;; rung_loop_test.vs:8-23: an inner loop as a long, its throw no exit; a loop of mixed exits stays boxed
+;; rung_loop_test.vs:8-26 (skip-strings, mixed): an inner loop as a long, its throw no exit; a loop of mixed exits stays boxed
 (defn skip-strings [s]
   (let [n (count s)]
     (loop [j 0 k 0]

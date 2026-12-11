@@ -126,16 +126,17 @@ namespaces are under `src/vsm/src/vsm/`; `.vs` tooling is under `src/vs/toolchai
 | `.gitignore` | `vendor/ansatz/classes/` (javac output, never tracked) | — |
 | `src/vsm/deps.edn` | `{:paths ["src"] :deps {replikativ/ansatz {:local/root "../../vendor/ansatz"}}}`, aliases `:test` (test-runner over `../../test/xfail/type-system/u6`, later `../../test/vsm`), `:check` (`-m vsm.differential`), `:export` (`-m vsm.export`) | EDN |
 | `src/vsm/src/vsm/model.clj` | the universe, heap, cost, events, syntax, program, grant (§2.2); `install!` | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/eval.clj` | `VsM.eval` and its op helpers; `run` (compiled runtime over EDN terms, §2.4) | Clojure (ansatz forms) |
+| `src/vsm/src/vsm/eval.clj` | `VsM.eval`, its op helpers, `VsM.evalClosed`, `VsM.answerOf`, `VsM.observe`; `run` (compiled runtime over EDN terms, §2.4) | Clojure (ansatz forms) |
 | `src/vsm/src/vsm/typing.clj` | the judgments of §2.3 | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/theorems.clj` | the five groups (§2.5) and their proofs | Clojure (ansatz forms) |
-| `src/vsm/src/vsm/terms.clj` | EDN term → kernel term decoding (`edn->E`, `edn->V`), mechanical, no semantics | Clojure |
+| `src/vsm/src/vsm/theorems.clj` | the five groups (§2.5) and their proofs; `install!`; `rule-constructors` (the `VsM.Rule` constructor names, in order) | Clojure (ansatz forms) |
+| `src/vsm/src/vsm/terms.clj` | EDN term → kernel term (`edn->E`, `edn->V`) and → surface form (`edn->form`), mechanical, no semantics | Clojure |
 | `src/vsm/src/vsm/differential.clj` | the JVM side of the check (§2.6) | Clojure |
 | `src/vsm/src/vsm/export.clj` | `write-closure!` of the theorem closure for `tools/lean-replay` | Clojure |
 | `src/vsm/rows.edn` | the differential rows (§2.6) | EDN |
 | `src/vs/toolchain/vsm_translate.vs` | `vs.toolchain.vsm-translate`: VS source → VsM term EDN, with named refusals | `.vs` |
-| `src/vs/toolchain/vsm_observe.vs` | `vs.toolchain.vsm-observe`: run one call and report value, allocations, tally counters | `.vs` |
-| `toolchain/vsm-check.vs` | the driver: rows → observer runs → JVM checker → one verdict line | `.vs` |
+| `src/vs/toolchain/vsm_observe.vs` | `vs.toolchain.vsm-observe`: `observe` runs one call and reports value, allocations, tally counters | `.vs` |
+| `src/vs/toolchain/vsm_check.vs` | `vs.toolchain.vsm-check`: `check-rows`, `verdict-line`, `scope-allowance`, `census` | `.vs` |
+| `toolchain/vsm-check.vs` | the driver script over `vs.toolchain.vsm-check` (as `toolchain/check-build-twice.vs` is over `vs.toolchain.build-twice`): rows → observer runs → JVM checker → one verdict line | `.vs` |
 
 None of these is a corpus file (`docs/build.md:171-176`) or a kernel port, so all of them move on the fast loop or
 outside the compiler entirely.
@@ -293,9 +294,19 @@ What `VsM.eval` must do, each rule with its source:
 One EDN vector per constructor, keyword head = constructor name: `[:lit [:vlong 1]]`, `[:loc 0]`,
 `[:prim :add [[:loc 0] [:lit [:vlong 1]]]]`, `[:lam 7 1 [0]]`, `[:host "wasi:cli/environment" "get" [...]]`. A program
 is `{:mode :user|:lang :code {7 <term> …} :vars {"ns/name" <slot> …} :entry <term>}`. `vsm.terms/edn->E` decodes one
-into a kernel term; `vsm.eval/run` takes `{:prog … :grant {:caps [...]} :host {…} :fuel n}` and answers
-`{:ans :done|:timeout|:noclaim|:stuck :value <edn> :thrown <class> :cost {:ops [...] :allocs [16 numbers] :holds :drops
-:frees :live :peak :scopes} :trace [...]}`.
+into a kernel term and `vsm.terms/edn->form` into the surface form a statement can quote. `vsm.eval/run` takes
+`{:prog … :grant {:caps [...] :constraints [...]} :host {"<cap>/<op>" <edn answer> …} :fuel n}` and answers
+`{:ans :done|:timeout|:noclaim|:stuck :value <edn> :thrown <class> :class <class, for :stuck> :why <string, for
+:noclaim> :cost {:ops [...] :allocs [16 numbers] :holds :drops :frees :live :peak :scopes} :trace [{:ev :host :cap
+"…" :op "…" :args [...]} {:ev :alloc :l n :cls c} …]}`. `VsM.evalClosed : VsM.Mode → Nat → VsM.E → VsM.Ans` is
+`VsM.eval` with the empty program, grant, oracle and heap and the unit schedule; `VsM.answerOf : VsM.Ans → Option
+CljM.V` is the observed `ok` value of a `done` answer, `none` otherwise. Together they let a test state a closed
+evaluation as a kernel equation and close it by `rfl`.
+
+The translator: `vs.toolchain.vsm-translate/translate-form [form opts]` and `translate-def [qualified-symbol]` answer
+`{:term <program> :source "<path>"}` or `{:refused {:reason <keyword> :form <form>}}`, exactly one of the two; the
+reasons are CljM's where they mean the same (`:interop` `:regex` `:dispatch` `:unmodelled-fn` …,
+`doc/clojure-model-contract.md:297-321`) plus `:spawn`.
 
 ### 2.5 The five theorem groups (statements; proofs are the unit's work)
 
@@ -367,14 +378,19 @@ it without re-proving (§7 Q6).
 
 ### 2.6 The differential check
 
-- **Rows** (`src/vsm/rows.edn`), one per definition: `{:def "vs.core/vs-count" :params [[coll :vec-long]] :runs 40
-  :max-no-claim 0.0}`. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus VS's: longs at the
-  box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53), strings past 10,216 bytes (`semantics.md:234`).
-- **The VS side.** `vs.toolchain.vsm-observe/observe` takes a fully qualified def name and an argument vector, laps
-  `vs.memstat/lap!` around the call, and answers `{:result {:ok <edn>} | {:thrown "<class>" :message "…"} :allocs [16
-  numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. The driver writes one small program per row
-  (`(ns vsm-obs (:require [<ns>] [vs.toolchain.vsm-observe :as o])) (prn (o/observe '<def> <args>))`) and runs it with
-  `bin/vs run`. The translator `vs.toolchain.vsm-translate/translate-def` reads the def's source span from its record
+- **Rows** (`src/vsm/rows.edn`), one per definition or form: `{:def "vs.core/smoke-c" :params [] :runs 1
+  :max-no-claim 0.0}` names a corpus definition; `{:form (fn [x y] (+ x y)) :params [[x :long] [y :long]] :runs 40
+  :max-no-claim 0.0}` carries its own source. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus
+  VS's: longs at the box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53), strings past 10,216 bytes
+  (`semantics.md:234`). `:mutant <keyword>` selects a deliberately wrong model (below).
+- **The VS side.** `vs.toolchain.vsm-observe/observe [f args]` takes a fn value or a fully qualified symbol and an
+  argument vector, laps `vs.memstat/lap!` around the call, and answers `{:result {:ok <edn>} | {:thrown "<class>"
+  :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. The driver writes one
+  small program per row (`(ns vsm-obs (:require [<ns>] [vs.toolchain.vsm-observe :as o])) (prn (o/observe '<def>
+  <args>))`, or the row's form in place of the symbol) and runs it with `bin/vs run`, one process a row (as
+  `test/xfail/eve-migration/differential/record.vs` runs one row a process). `vs.toolchain.vsm-check/scope-allowance`
+  measures the 16 class counts one materialized scope allocates (a fn body that logs one block, lapped, minus the
+  block). The translator `vs.toolchain.vsm-translate/translate-def` reads the def's source span from its record
   (`records/<ns>/<name>/record`, `source` and `span`) and emits its term (§2.4); `translate-form` takes a form.
 - **The JVM side.** `vsm.differential/check-row` evaluates the translated program on the same arguments with
   `vsm.eval/run` and classifies each call as ansatz does (`clj_check.clj:629-639`): `:agree` (`done ok`, equal under
@@ -383,8 +399,10 @@ it without re-proving (§7 Q6).
   cost verdict: `:cost-bug` when a measured class count exceeds the model's (`lap!` classes 0–14 against `Cost.allocs`
   plus the measured per-scope allowance of §5) — the cost claim is one-directional too, an upper bound. Holds and drops
   are reported, not gated, until step 5's first measurement shows how the kernel's counters line up with the model's.
-- **The driver.** `toolchain/vsm-check.vs` runs every row (observer under `bin/vs run`, the JVM side through
-  `vs.host/proc-run` [`clojure` `-M:check` …] in `src/vsm`), and prints one line:
+- **The driver.** `vs.toolchain.vsm-check/check-rows [rows]` runs every row (observer under `bin/vs run`, the JVM side
+  through `vs.host/proc-run` [`clojure` `-M:check` …] with `:cwd "src/vsm"`) and answers `{:rows :agree :throws
+  :no-claim :model-bug :cost-bug :resource :model-bugs [...] :cost-bugs [...] :over-no-claim [...]}`; `verdict-line`
+  renders it; `toolchain/vsm-check.vs <rows.edn>` prints that line:
   `VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>`; exit 0 iff
   `model-bug` and `cost-bug` are 0, `agree` > 0 and every row is within its `:max-no-claim`. `:mutant` on a row runs a
   deliberately wrong model (e.g. `:add-off-by-one`), which must read `model-bug > 0`: the check can fail.
@@ -430,10 +448,10 @@ No step changes the corpus, `analyzer.vs` or a kernel port, so **no step needs a
 | file | gap ids | deftests: what each asserts | green at |
 | --- | --- | --- | --- |
 | `vsm_vendor_test.vs` | TS-U6.11 | `ansatz-is-pinned-in-deps-edn` (the `:cohost/vendor` entry, sha, `:dest`); `the-pin-names-the-commit` (`vendor/ansatz/PIN` `lib` / `repo` / `commit`); `it-is-apache-2` (LICENSE); `the-kernel-and-lean-replay-are-vendored` (`src-java/ansatz/kernel`, `tools/lean-replay/Main.lean`); NEGATIVE `the-epl-module-is-not-vendored` (`modules/` absent), `the-class-files-are-ignored` (`.gitignore`) | step 1 |
-| `vsm_model_test.clj` | TS-U6.1 | `the-universe-is-installed` (constants, 8 slot and 16 block constructors); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws-in-user-mode`; `division-follows-the-mode` (user Ratio, lang 0.5); `a-dropped-literal-is-freed-at-its-scopes-toss` (live 0, frees = allocs, TallyInv-style holders); `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (`future`), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-compiled-evaluator` (`(decide)` on a closed term) | steps 2–3 |
-| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate` (CljM refuses `:mutable-state`; VsM must not); `eval-translates-to-evalf` (CljM refuses `:eval`); `try-translates`; `a-lang-namespace-translates-in-lang-mode`; NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` (every refusal has a reason keyword and the form); `a-corpus-def-translates-from-its-record` | step 4 |
-| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-check-agrees-on-the-seed-rows` (agree > 0, model-bug 0, cost-bug 0); NEGATIVE `a-mutant-model-is-caught` (model-bug > 0); `the-verdict-line-is-printed` | step 5 |
-| `vsm_theorems_test.clj` | TS-U6.3 … TS-U6.8 | one deftest per group: the statement restated, closed by `(exact VsM.<name>)`, the trust report's `:other` empty; `the-closure-exports-with-standard-axioms-only` (`write-closure!` `:axioms` ⊆ `standard-axioms`, `:non-safe` empty); `lean-4-replays-the-closure` (`tools/lean-replay` exit 0, `Accepted`) | steps 7–8 |
+| `vsm_model_test.clj` | TS-U6.1 | `the-universe-is-installed` (constants, 8 slot and 16 block constructors); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws-in-user-mode`; `division-follows-the-mode` (user Ratio, lang 0.5); `a-dropped-literal-is-freed-at-its-scopes-toss` (live 0, frees = allocs, holds = drops, a materialized scope); `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the `:spawn` op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-compiled-evaluator` (a closed evaluation stated as a kernel equation over `VsM.evalClosed` and `VsM.answerOf`, closed by `(rfl)`) | steps 2–3 |
+| `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate` (CljM refuses `:mutable-state`; VsM must not); `eval-translates-to-evalf` (CljM refuses `:eval`); `try-translates`; `a-lang-namespace-translates-in-lang-mode` (`vs.core/-atom?`: exactly one of term and refusal); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` (every refusal has a reason keyword and the form); `a-corpus-def-translates-from-its-record` (`vs.core/smoke-c`, core.vs:385, its record's `source`, lang mode) | step 4 |
+| `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows` (agree > 0, model-bug 0, cost-bug 0); NEGATIVE `a-mutant-model-is-caught` (model-bug > 0); `the-verdict-line-is-printed` | step 5 |
+| `vsm_theorems_test.clj` | TS-U6.3 … TS-U6.8 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement restated, closed by `(exact VsM.<name>)`, the trust report's `:other` empty; `the-closure-exports-with-standard-axioms-only` (`write-closure!` `:axioms` ⊆ `standard-axioms`, `:non-safe` empty); `lean-4-replays-the-closure` (`tools/lean-replay` exit 0, `Accepted`) | steps 7–8 |
 
 The `.clj` files run with `cd src/vsm && clojure -M:test`; the `.vs` files with
 `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). Both kinds carry `;; gaps:` in
@@ -515,3 +533,9 @@ Units 6 and 7 start beside unit 1 (PLAN §8): steps 0–5 need only unit 0's cen
 10. **Lean versions.** The bundled Init tier is Lean 4.36.0 (ansatz `CLAUDE.md`, "Quick Tests") and `tools/lean-replay`
     pins `v4.33.1`. NOT VERIFIED that a closure over the 4.36.0 Init replays on 4.33.1; step 8 settles it first, and
     a mismatch is fixed by the replay's pin, upstream.
+11. **Running processes from `.vs`.** The driver starts `bin/vs run` and `clojure` through `vs.host/proc-run`, which
+    only the native host serves (`host.vs:940-963`: "Throws `no host serves op family :proc` where no host runs
+    programs"). NOT VERIFIED: that `bin/vs test` and `bin/vs run` on this box serve `:proc`. **Recommend** checking it
+    first in step 5; if they do not, the driver runs only as `toolchain/vsm-check.vs` under the native host, and
+    `vsm_differential_test.vs`'s `the-check-agrees-on-the-seed-rows` reads that script's `VSM-DIFF:` line instead of
+    calling `check-rows` in-process.

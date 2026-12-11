@@ -75,7 +75,7 @@
 ;; THE FUSED REDUCE-MAP (reduce_map_fused_test.vs:7)
 (defn sum-inc [acc v] (reduce + acc (map inc v)))
 (defn sum-inc-twin [acc v] (reduce (fn [a x] (+ a (inc x))) acc v))
-;; zh-sp (zh_bare_source_test.vs:28's count over a pipeline): the count sink, the twin a counting walk
+;; zh-sp (zh_bare_source_test.vs:26's count over a pipeline): the count sink, the twin a counting walk
 (defn count-pipe [v] (count (filter even? (map inc v))))
 (defn count-pipe-twin [v] (reduce (fn [k x] (if (even? (inc x)) (inc k) k)) 0 v))
 ;; ZH's reduce site (analyzer.vs 12318-): an empty-literal seed with a linear step is its transient twin
@@ -84,7 +84,7 @@
 ;; F6 LIN (linear_accumulator_test.vs): a reduce-kv whose fn literal threads its map linearly through get
 (defn kv-totals [src] (reduce-kv (fn [m k v] (assoc m (mod k 13) (+ (get m (mod k 13) 0) v))) {} src))
 (defn kv-totals-twin [src] (persistent! (reduce-kv (fn [m k v] (assoc! m (mod k 13) (+ (get m (mod k 13) 0) v))) (transient {}) src)))
-;; NEGATIVE (zh_with_redefs_test.vs:6-9, :34-39): a named step redefined after the site was compiled is the one called
+;; NEGATIVE (zh_with_redefs_test.vs:6-9, :36-40): a named step redefined after the site was compiled is the one called
 (defn add-kv [m [k v]] (assoc m k (+ (get m k 0) v)))
 (defn sum-pairs [pairs] (reduce add-kv {} pairs))
 
@@ -135,13 +135,13 @@
     (is (= 6 (transduce (comp (map inc) (take 3)) + 0 (range)))))
   (testing "a lazy seq that escapes stays lazy"
     (is (= [1 2 3] (let [s (map inc (range))] (vec (take 3 s))))))
-  (testing "the init is the caller's, never written; an unwritten init is the very object (linear_accumulator_test.vs:65-83)"
+  (testing "the init is the caller's, never written; an unwritten init is the very object (linear_accumulator_test.vs:66-83)"
     (let [m {:a 1} r (reduce (fn [a x] (assoc a x x)) m [:b :c])]
       (is (= {:a 1} m))
       (is (= {:a 1 :b :b :c :c} r)))
     (let [m {:a 1}]
       (is (identical? m (reduce (fn [a x] (if (neg? x) (assoc a x x) a)) m [1 2 3])))))
-  (testing "the init's metadata rides the answer (linear_accumulator_test.vs:62-64)"
+  (testing "the init's metadata rides the answer (linear_accumulator_test.vs:63)"
     (is (= {:tag 1} (meta (reduce-kv (fn [m k v] (assoc m k v)) (with-meta {} {:tag 1}) {:x 1 :y 2}))))))
 
 ;; NEGATIVE: the user-facing auto>> / auto-ns macros keep their walk (macros.vs auto-walk-form, expand-auto-ns); only the

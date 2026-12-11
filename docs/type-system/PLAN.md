@@ -107,7 +107,9 @@ What it is not:
 - **Not an inference engine for a compiler.** Full dependent typing cannot infer types in general, and it costs far
   too much for a fast loop whose edit is priced at 0.556 s (`toolchain/prices.tsv`, `t-edit`). Inference must be
   Hindley–Milner-class, which is decidable and close to linear time. The kernel checks; it does not infer.
-- **Not VS's semantics.** CljM models clojure.core on the JVM. We need the same thing for VS: its values, the tally,
+- **Not VS's semantics.** CljM models clojure.core on the JVM, refuses mutable state, `try` and `eval`, and builds
+  one model function per Clojure function, so it cannot state a theorem over all programs: VsM carries its own heap
+  and program syntax, and both number modes (the corpus is `{:vs/lang true}`, JavaScript numbers; U6 §1). We need the same thing for VS: its values, the tally,
   scopes and allocation events. That is how Goose works for Go: it translates real Go into a model language inside a
   proof assistant (Coq, Perennial), and proofs are about that model. Ours is **VsM**, built in ansatz's style.
 
@@ -314,7 +316,8 @@ As each lever moves onto types, its shape pass is retired in a commit that says 
 - **Inference, optimization and the checker are `.vs`**, in the compiler. Product code and tooling are `.vs` (CLAUDE.md,
   "The CLI is the artifact"). Nothing is added to the user's launch path: the first `vs -e` stays at ≤ 50 ms with no
   build (CLAUDE.md), and inference runs where compiling already runs.
-- **The kernel is ansatz's, on the JVM**, in the landing and periodic tiers only (`docs/maintenance.md` tiers 2 and 3).
+- **The kernel is ansatz's, on the JVM**, kept outside the tiers and run when its leg changes (`docs/maintenance.md` "Kept outside the tiers": the tier 2 and 3
+  runners are bash, which gets no new lines; U6 §7).
   Java is a language this toolchain already ships (the module compiler). Its proofs export to Lean 4 for an
   independent re-check. Porting the 8,960-line kernel to `.vs` is a later option. It matches the operator's 2026-11-09
   direction that the whole runtime be formally specifiable, but nothing here waits on it.
