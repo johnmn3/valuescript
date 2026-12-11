@@ -220,6 +220,14 @@
         e (loop [i n] (if (and (> i a) (ws? (.charCodeAt t (dec i)))) (recur (dec i)) i))]
     (subs t a e)))
 
+(defn- ns-name-of "the name in an (ns name ...) form's text, or nil"
+  [nsf]
+  (let [t (strip nsf) n (count t)
+        ws? (fn [c] (or (= c 32) (<= 9 c 13)))
+        b (loop [i 3] (if (and (< i n) (ws? (.charCodeAt t i))) (recur (inc i)) i))
+        e (loop [i b] (if (and (< i n) (let [c (.charCodeAt t i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
+    (when (> e b) (subs t b e))))
+
 (defn- harvest [c specs]
   (when (empty? specs) (usage))
   (let [eve (set (remove (fn [l] (= l "")) (map strip (s/split-on (slurp (s/join (:vsdir c) "toolchain/eve-closure.txt")) 10))))
@@ -240,8 +248,21 @@
                           (do (err "HARVEST-CLOSURE: " src " added (a definition there was built against one that recompiles)")
                               (conj specs (str (s/join (:vsdir c) src) "=" src)))))
                       (vec specs) closure-files)
+        ;; THE INSTALL BUNDLE COVERS THE FILES BEING HARVESTED (John 2026-12-11: a harvest of two stale records replayed all of
+        ;; analyzer.vs, over 5 minutes; a step that cannot fit is the bug). partition! above is the startup set's alone (--ns
+        ;; vs.core): its fresh set never held a corpus file's definitions, so loading analyzer.vs compiled every one of its
+        ;; 1,582 forms. Installed records answer C rows when their source loads (boot.vs THE INSTALL: "a later load of their
+        ;; source answers C rows"), so the partition runs over the startup set AND the files' own namespaces: the whole file
+        ;; still loads (every definition registered), only the stale forms compile. VS_HARVEST_STARTUP_ONLY=1: the old bundle.
+        nss (let [v (mapv (fn [sp] (let [[path _] (spec-parts sp)
+                                         nf (s/ns-form (s/split-forms-text (s/universal-newlines (slurp path))))]
+                                     (when nf (ns-name-of nf))))
+                          specs)]
+              (when (and (every? some? v) (let [e (System/getenv "VS_HARVEST_STARTUP_ONLY")] (not (and e (not= e "")))))
+                (vec (distinct v))))
+        bp (if (seq nss) (s/partition-set (:records c) (:vsdir c) (vec (distinct (concat (:ns c) nss))) (:cache c) true) p)
         t1 (now)
-        [bundle _] (bundle! c p)
+        [bundle _] (bundle! c bp)
         bundle-ms (- (now) t1)
         work (or (:work c) (s/join (s/join (:cache c) "work") (str "work-" (now))))
         _ (s/mkdirs! work)
