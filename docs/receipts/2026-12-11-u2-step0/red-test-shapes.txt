@@ -1,0 +1,41 @@
+start 17:58:59 load 50.82
+== VS run 1
+GATE vec-nth-big 300000000000000 med 359.46958 min 348.26285 grown 100001
+GATE vec-nth-big-L 300000000000000 med 242.82519 min 232.10909 grown 100000
+GATE two-carries [49950000 -49950000] med 592.11049 min 580.81869 grown 200001
+GATE two-carries-L [49950000 -49950000] med 46.29133 min 44.12192 grown 1
+GATE mulmod-any 922918 med 579.87492 min 573.99053 grown 298732
+GATE mulmod-hinted 922918 med 26.94792 min 25.60075 grown 1
+GATE dsum 5.0E7 med 339.02111 min 331.75229 grown 100001
+GATE dsum-D 5.0E7 med 397.58855 min 394.70711 grown 100001
+GATE call-step 5000150000 med 304.73788 min 297.60629 grown 300000
+GATE call-step-I 5000150000 med 0.54689 min 0.54614 grown 1
+GATE call-dstep 499.9999999999712 med 1149.32811 min 1143.73698 grown 700001
+GATE inline-dstep 499.9999999999712 med 1.75517 min 1.75439 grown 1
+== VS run 2
+GATE vec-nth-big 300000000000000 med 369.83865 min 356.64536 grown 100001
+GATE vec-nth-big-L 300000000000000 med 256.03531 min 245.38466 grown 100000
+GATE two-carries [49950000 -49950000] med 590.4759 min 581.58016 grown 200001
+GATE two-carries-L [49950000 -49950000] med 47.42212 min 46.02788 grown 1
+GATE mulmod-any 922918 med 566.1967 min 562.46309 grown 298732
+GATE mulmod-hinted 922918 med 27.79098 min 26.81745 grown 1
+GATE dsum 5.0E7 med 360.12292 min 349.1387 grown 100001
+GATE dsum-D 5.0E7 med 447.01616 min 442.07746 grown 100001
+GATE call-step 5000150000 med 334.14978 min 326.8212 grown 300000
+GATE call-step-I 5000150000 med 0.54857 min 0.5467 grown 1
+GATE call-dstep 499.9999999999712 med 1224.50152 min 1196.24603 grown 700001
+GATE inline-dstep 499.9999999999712 med 2.00575 min 1.97155 grown 1
+== VS run 3
+GATE vec-nth-big 300000000000000 med 354.80068 min 347.11712 grown 100001
+GATE vec-nth-big-L 300000000000000 med 249.95183 min 245.18067 grown 100000
+GATE two-carries [49950000 -49950000] med 603.99871 min 576.71827 grown 200001
+GATE two-carries-L [49950000 -49950000] med 51.57597 min 47.99766 grown 1
+GATE mulmod-any 922918 med 550.80068 min 545.51234 grown 298732
+GATE mulmod-hinted 922918 med 26.03105 min 24.54155 grown 1
+GATE dsum 5.0E7 med 366.35116 min 362.28963 grown 100001
+GATE dsum-D 5.0E7 med 421.90515 min 416.33276 grown 100001
+GATE call-step 5000150000 med 310.32625 min 308.11575 grown 300000
+GATE call-step-I 5000150000 med 0.56188 min 0.56131 grown 1
+GATE call-dstep 499.9999999999712 med 1206.23769 min 1199.05426 grown 700001
+GATE inline-dstep 499.9999999999712 med 2.00595 min 2.00514 grown 1
+end 18:00:35 load 16.96

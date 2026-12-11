@@ -370,6 +370,78 @@ under the JVM since 2026-12-02. So those four numbers cannot be this unit's expe
 
 double-add and closure-call stay as no-regression pins (in `u2_loop_carry_test.vs`).
 
+### 5.1 Step 0, measured (2026-12-11 ET; tree main `118cc688a50`, the pack's pinned engine, `bin/vs run`)
+
+The receipt is `docs/receipts/2026-12-11-u2-step0/`: the logs as printed, and the gate programs
+(`test/perf/levers/u2_gates.clj`, `u2_gates2.clj`, `u2_gates3.clj`, `u2_alloc.clj`). VS at n = 100,000, the row's
+median of five timed runs after five warm ones (prim_rows' `row*`), then the median of three processes; JVM (OpenJDK 21)
+at n = 1,000,000. Box: 8-core Xeon, shared with other agents' builds (load 4–7 for the board rows, 17–50 for the
+call-edge rows); every comparison below is between two rows of the same process.
+
+**The board rows.** "`-L`": the unclassed read held to a long by hand, `(+ acc (long …))`, the fact a typed carry door
+or a typed entry gives the loop. "`-D`": protocol-mono with the impl's body called directly over the field read once
+(a proven receiver, P4b §6 (a)). "`-F`": `(.-a r)` for `(:a r)`. "`-H`": the dispatch by hand (GEOMEAN-LEVERS §6
+mm-by-hand). blocks/op: `u2_alloc.clj`, the run of 2n less the run of n, over n.
+
+| row | VS ns | hand gate | gate ns | blocks/op (row, gate) | JVM ns (row) |
+| --- | --- | --- | --- | --- | --- |
+| vec-nth | 29.2 | -L | 29.8 | 0, 0 | 6.97 |
+| protocol-mono | 0.509 | -L / -D | 0.510 / 0.505 | 0, 0 | 14.1 |
+| double-add | 0.505 | — (typed already) | — | 0 | 0.506 |
+| closure-call | 0.514 | -L | 0.516 | 0, 0 | 13.4 |
+| multimethod-call | 138.7 | -L / -H | 129.4 / 182.2 | 0, 0 | 17.5 |
+| kw-lookup | 63.5 | -L | 63.5 | 0, 0 | 6.51 |
+| record-field | 38.0 | -L / -F | 35.6 / 59.2 | 0, 0 | 11.0 |
+| map-get-int | 133.9 | -L | 125.9 | 0, 0 | 20.0 |
+
+All answers agree with the JVM. **No board row allocates per operation today** (T1 and the earlier levers removed every
+box on these shapes), and **no hand gate moves a row** beyond the spread between runs (≤ 10 %); the proven-type gates
+written in source (`-F`, `-H`) are slower, because `.-a` and `methods` take generic paths of their own. What is left
+on vec-nth, kw-lookup, record-field, map-get-int and multimethod-call is the read or the dispatch itself, not a box.
+
+**The u2 red tests' shapes** (`u2_gates3.clj`; "grown": blocks for the extra 100,000 iterations, the tests' instrument;
+the tests' bar is ≤ 4):
+
+| shape (test) | VS ns | grown | hand gate | gate ns | gate grown |
+| --- | --- | --- | --- | --- | --- |
+| vec-nth over Longs past i32 (`a-long-past-i32-stays-an-i64`) | 359.5 | 100,001 | `(long (nth …))` | 250.0 | 100,000 |
+| two carries (`two-carries-in-one-loop`) | 592.1 | 200,001 | both reads `(long …)` | 47.4 | 1 |
+| multiply-mod carry (`a-multiply-mod-carry`) | 566.2 | 298,732 | `mulmod-hinted` | 27.0 | 1 |
+| Double carry over `any` reads (`a-double-carry-over-any-reads`) | 360.1 | 100,001 | `(double (nth …))` | 421.9 | 100,001 |
+| a long across a call edge (`a-long-crosses-a-call-edge-unboxed`) | 310.3 | 300,000 | the callee inlined by hand | 0.55 | 1 |
+| a Double across a call edge (`a-double-crosses-a-call-edge-unboxed`) | 1,206.2 | 700,001 | `inline-dstep` | 2.01 | 1 |
+
+The red tests on this tree: `u2_loop_carry_test.vs` 19 pass / 4 fail (the `grown` bars of vec-nth over `vbig`,
+two-carries, mulmod-any, dsum); `u2_call_edge_test.vs` 17 pass / 2 fail (`grown call-step`, `grown call-dstep`). The
+protocol-mono call-edge row already passes (0 blocks, 0.51 ns).
+
+**Found while measuring (a defect, not this unit's to fix here):** the loop bound passed as a fn-value argument. With
+`n` from `(parse-long "100000")` and the defn called through a fn value (`(g n)`), `(loop [i 0 acc 0] (if (< i n) (recur
+(inc i) (+ acc (+ i 2))) acc))` costs 80–158 ns and grows 100,001 blocks for 100,000 extra iterations; the same defn called
+with the literal `100000` costs 0.35 ns, and through `(fn [k] (f k))` it grows 1 block but still costs 83 ns
+(one probe process). prim_rows.clj's own comment names the same family for `Long/parseLong`; the gate
+programs therefore hold `n` as a literal, as the u2 tests do. Reported for the coordinator; P3 B10's producer
+(`Number.vs` `join64`, a marked namespace) is the likely one, NOT VERIFIED.
+
+### 5.2 The expected delta, restated from §5.1 (written before any code edit)
+
+- **The eight board rows: no expected delta from this unit.** Each is at 0 blocks an operation and its hand gate does not
+  move it, so by the PLAN §8 preamble they are reported and dropped as rows this unit moves. They stay as no-regression
+  pins: after the landing each row within 10 % of §5.1's VS ns, and 0 blocks an operation. (The remaining cost is the
+  read and dispatch paths: unit 1's struct rows plus a field-offset read, or unit 3 / 5's work; no source-level hand
+  gate here shows a delta for them.)
+- **The targets this unit is held to** are the red tests' shapes, each to its hand gate:
+  - two carries: grown ≤ 4 (from 200,001), ns ≤ 1.2 × 47.4 = 57 (from 592);
+  - multiply-mod carry: grown ≤ 4 (from 298,732), ns ≤ 1.2 × 27.0 = 32 (from 566);
+  - a long across a call edge: grown ≤ 4 (from 300,000). ns: the inlined gate (0.55) is a floor, not a target, since a
+    typed entry keeps the call; the target is set by the step-4 instance's own hand gate, unmeasured until then;
+  - a Double across a call edge: grown ≤ 4 (from 700,001); ns as above (floor 2.01, from 1,206);
+  - a Long past i32 at the carry and a Double carry over `any` reads: grown ≤ 4 (from 100,001 each). No source hand
+    gate reaches either (`(long …)` and `(double …)` still box every iteration), so there is no measured ns target;
+    the LONG arm and the FLOAT64 key of §2.2 (b) are what remove the box, and their ns is measured at the probe pair.
+- The 1.2 × allowance is the spread between processes in §5.1 (up to 1.09 on one row) rounded up; it has no other basis.
+
+
 Commands:
 
 - the board, every row: `bin/vs bench --runs 3 --out <work>/rows.tsv` (`src/vs/main/help.vs:51`; what
