@@ -1,14 +1,23 @@
 vs-record 1
 name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
-span sha256:97fbb606c96dc0447b1a2ecb02e999b8723a13da6d67664899a36b20fee6d982 110
-module fn fn.wasm sha256:4bf477a7a7acdd7bd5b6d5f40ca752ca2331afb53022b7d85f4a5bda3ee96ddc 2079 kind=1
+span sha256:e0c9557c098056ab7bbeb78e740d9e9c4ae665fd7a9dba346341c3565f097169 164
+module fn fn.wasm sha256:e934c44cfaa22bb64a5c94c1bcaf513f20611422d48a2552f1d134ffa06da2c6 2844 kind=1
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.macros/builtin-macro-name?"
 leaf fn 2 "syntax-quote"
 leaf fn 3 "values-equal"
 leaf fn 4 "vs.analyzer/sq-core-macro?"
+leaf fn 5 "print-method"
+leaf fn 6 "print-method-mfn"
+leaf fn 7 "print-dup"
+leaf fn 8 "print-dup-mfn"
+leaf fn 9 "default-data-readers"
+leaf fn 10 "default-data-readers-map"
+leaf fn 11 "Inst"
+leaf fn 12 "inst-protocol"
+inline vs.analyzer/core-value-fn
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 layout value collection
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

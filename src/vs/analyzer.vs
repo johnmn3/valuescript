@@ -22412,7 +22412,12 @@
       (= n "while") (= n "memfn") (= n "..") (= n "with-redefs") (= n "with-bindings") (= n "with-in-str")
       (= n "refer-clojure") (= n "import") (= n "gen-class") (= n "defstruct") (= n "definline") (= n "unquote")
       (= n "unquote-splicing")))
-(defn sq-core? [n] (or (core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
+;; clojure.core's VALUES (core-value-fn: print-method, print-dup, default-data-readers, Inst) are core names too: a template
+;; `print-method qualifies to clojure.core/print-method, as Compiler.resolveSymbol does. MEASURED before (disp-1210, THE
+;; SESSION): (defmacro q [] (list 'quote `print-method)) in ns sq1 -> sq1/print-method, so eve.deftype-proto.sio's
+;; (defmethod print-method T ...) template threw "defmethod: not a multimethod" (eve.dataset's edt/deftype)
+(defn sq-core? [n] (or (core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)
+                       (not (nil? (core-value-fn n)))))
 (defn sq-split-qualified [q]                      ;; "a.b/c" -> the symbol a.b/c
   (let [i (str-last-slash q)]
     (if (> i 0) (vs.reader-host/sym (substring-from q (+ i 1)) (subs q 0 i)) (vs.reader-host/sym q nil))))

@@ -1,5 +1,6 @@
 nil?
 not
+vs.analyzer/core-value-fn
 vs.analyzer/core-var?
 vs.analyzer/lookup-macro
 vs.analyzer/special-form-name?
