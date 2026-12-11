@@ -562,6 +562,18 @@
                            :else [])))
                  names))))
 
+(defn- quoted-segments
+  "Every string s with \"s\" in the file p's text — the pieces between two consecutive double quotes (one line each:
+   a name never spans one) — the set live-files' cands asks for a method name, kept in the context's memo. THE COMPOSE'S
+   SLOW STEP (John 2026-12-11, a step over 5 minutes is the bug): live-files matched a regex alternation of the method
+   names over every class-tree source (~360 files, ~3 MB) once per java-libs call; eve.db.ds's compose (35 libraries)
+   spent 126 s of 135 s in \"java-libs of the libs\" (VS_COMPOSE_TRACE, 2026-12-11 1:23 PM ET). The pieces are split
+   once per file and context, and a call looks its names up."
+  [ctx p]
+  (c/memo ctx [:quoted-segments p]
+          (fn [] (let [parts (str/split (text ctx p) #"\"" -1)]
+                   (set (filter (fn [x] (not (str/includes? x "\n"))) (butlast (rest parts))))))))
+
 (defn- ns-name-line
   "The namespace a file's first `(ns NAME` line names (sed's `s/^[ \\t]*(ns[ \\t]\\{1,\\}\\([^ \\t()]*\\).*/\\1/p`), or nil."
   [src]
@@ -605,8 +617,7 @@
                      (when (seq ms)
                        (let [trees (fs/glob-dirs (:pwd ctx) root "")
                              trees (remove (fn [d] (= "vs" (fs/basename d))) trees)
-                             pat (re-pattern (str "\"(" (str/join "|" (map (fn [m] (str/replace m "$" "\\$")) ms)) ")\""))
-                             cands (sort (filter (fn [f] (and (not (seen? f)) (re-find pat (text ctx f))))
+                             cands (sort (filter (fn [f] (and (not (seen? f)) (let [q (quoted-segments ctx f)] (some (fn [m] (contains? q m)) ms))))
                                                  (mapcat (fn [d] (vs-files-under ctx d)) trees)))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)
