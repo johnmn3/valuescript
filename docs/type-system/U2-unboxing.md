@@ -1,0 +1,377 @@
+# Unit 2 — unboxing from types (T1, and wave-8 U1–U3)
+
+Skeleton spec, 2026-12-11 (ET), written at valuescript main `73cc31ba0f2` on branch `claude/brave-babbage-fnyrq0`. Every
+file:line below was read at that commit. Nothing here was built or run; no number below is new: each is cited. Tests:
+`test/xfail/type-system/u2/`.
+
+## 0. The unit
+
+The rung (`src/vs/jit_wasm.vs`'s unboxed long / Double typing, and its DSL twin `src/vs/wasm/backend.vs`) stops deriving
+its own two classes and reads unit 1's type table instead. Then, with the table's facts in hand, it closes the boxing
+sites that the table makes provable:
+
+- a long or a Double carried by a loop whose feed has an operand of type `any` (T1, generalized: every carry, both
+  scalar types, and a Long past i32);
+- a long or a Double crossing a call edge to a definition whose summary proves the signature. The edge is a **typed
+  entry**: an instance of the callee, compiled in the callee's own record and keyed by that definition's content plus
+  the type arguments (PLAN §4, "Specialization, keyed by definition"; CLAUDE.md, "Compiled code is keyed by
+  definition, never by expression");
+- a protocol call whose receiver's type the table proves to be a type with an inline impl (wave-8 U3,
+  `docs/wave8-perf/P4b-call-views.md` §6 (a)).
+
+Every other call takes the generic entry, and Clojure's answers do not change.
+
+The plan's row, verbatim (`docs/type-system/PLAN.md` §8):
+
+> | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | vec-nth 720 → 131–158 ns, protocol call 1,345 → 440 (GEOMEAN-LEVERS §0 hand gates); double-add ×14.8, closure-call ×137 (PLAN §0.1) |
+
+## 1. What exists today
+
+### 1.1 The rung's two class codes (re-counted at `73cc31ba0f2`; the plan's count is stale)
+
+PLAN.md §1 says "134 lines there, 59 in `wasm/backend.vs`", copied from P3-immediates.md §5.2, which was measured on an
+earlier tree. Re-counted here with `grep -nE '0x[Ff][23]\b'`:
+
+| file | lines | code lines (text before `;;`) | comment-only lines | occurrences | defns that hold one |
+| --- | --- | --- | --- | --- | --- |
+| `src/vs/jit_wasm.vs` (19,579 lines) | **158** | 147 | 11 | 201 (160 × 0xF2, 41 × 0xF3) | 79 |
+| `src/vs/wasm/backend.vs` (4,582 lines) | **71** | 70 | 1 | 87 (71 × 0xF2, 16 × 0xF3) | 35 |
+
+No other `.vs` file under `src/vs` uses them as class codes. `src/vs/toolchain/seal.vs:99` has a byte `0xf2` in a hash
+constant, and `src/vs/kernel/wasm/runtime.vs:3378` has one in a comment; neither is a class code.
+
+Where the codes are defined and read:
+
+- `jit_wasm.vs:3414–3432`: THE UNBOXED RUNG's header. "The two codes — 0xF2 long (wasm i64, w6-valtype 0x7e) and 0xF3
+  dbl … — live only in a binding's env type and in w5-rung-mt."
+- `jit_wasm.vs:3433–3435`: `w6-mt-long`, `w6-mt-dbl`, `w5-rung-type?`.
+- `jit_wasm.vs:3717` `w5-rung-mt`: the class of a node. It is the one typing predicate ("ONE predicate for typing and
+  emission", 3583), and it answers only inside a rung frame (`w5-rung-frame?`, set where `w5-body-rung-frame?`, 3960,
+  holds). Its arms:
+  - an IRLocal reads the env type, or a guarded parameter (3722–3727);
+  - an IRCall goes to `w5-rung-call-mt` (3645), the op table;
+  - an IRIf goes to `w5-rung-if-mt` (3686);
+  - a let goes to `w5-rung-let-mt` (3782);
+  - a loop goes to `w5-loop-rung-mt` (3755).
+- `jit_wasm.vs:3843` `w5-rung-mt-static`: a second, env-free copy of the op table (17 of the file's lines).
+- `jit_wasm.vs:3638` `w5-rung-fold-mt`: the class of `+ - *`. `jit_wasm.vs:3206` `w5-loop-mts`: a loop's joined
+  binding types. `jit_wasm.vs:3785` `w5-init-mt`: the rung class, else the older lattice `w5-value-mt` (2681).
+- `jit_wasm.vs:15694` `w6-valtype`: 0xF2 → `0x7e`, 0xF3 → `0x7c`.
+- `wasm/backend.vs` does not type anything itself. It calls `jw/w5-rung-mt` (26 call sites, e.g. 871, 874, 891, 900)
+  and only compares the answers. Its class-code lines are emission arms (`d-rung-fold` 7, `d-mmap-store` 4, …) and
+  `d-box-local` (794).
+
+A second lattice sits beside the rung: `w6-mt-host` 0xF0 (13060), `w6-mt-host-f64` 0xF1 (13075), and the wasm
+valtypes 0x7f / 0x7c. A third is `src/vs/jit/wasm_numtype.vs` (485 lines, `{:int32 :float64 :mixed :unknown}`). Neither
+is in this unit's done bar (§7 Q4).
+
+### 1.2 How a long is boxed at a loop carry today, and T1 as built
+
+- **T1 is built and on by default** (`jit_wasm.vs:2185–2190` `w5-f3-read-mask`: `VS_T1` bit 2048, "default on,
+  2026-12-03"; `w5-t1?` 2204). GEOMEAN-LEVERS §4.1 ("not yet built") predates it. Its pieces:
+  - `w5-t1-plan` (12812) admits a loop when exactly one binding is a slab offset and every other is a rung long or
+    Double; the one is the accumulator.
+  - The accumulator's only feeds are `(+ acc x)`, `(+ x acc)` or `(- acc x)` (`w5-t1-x-idx` 3622, `w5-t1-feed-ok?`
+    12752, `w5-t1-tail-ok?` 12764).
+  - `w5-emit-t1-loop` (12887) emits the loop twice: the rung copy, with the accumulator an i64, then the boxed copy as
+    THE BAIL ENTRY (`w5-emit-loop-at2`, 12499).
+  - `w5-emit-t1-door` (12862) tests x with `w5-emit-guard-test-one` (7164: `$i32p`, a raw scalar below 65,536 or an
+    INT32 box). It unboxes with `w5-emit-unbox-q` (7088) and bails on anything else.
+  - The DSL twins are `d-t1-door` (backend.vs 2750) and `d-emit-t1-loop` (2773).
+  - The answers are pinned by `test/vs/t1_raw_carry_test.vs`.
+- **What T1 does not cover:**
+  - A **Double** carry: the door answers only long (`w5-t1-door?` 3630 compares with 0xF2).
+  - A **Long past i32**: the door's test is `$i32p` only, so such a value takes the bail ("correct and slower", the T1
+    header, `jit_wasm.vs:12689–12711`, at 12707).
+  - **Two or more** boxed carries in one loop: the plan answers `no-acc`.
+  - A feed other than `+` / `-`.
+  - **Call edges**: B1, B7 and B8 in P3-immediates.md §1.
+- **Measured T1 verdict** (`docs/receipts/2026-12-03-levers/VERDICTS.md:57`): with `VS_T1=1` against `VS_T1=0` on the full
+  composition pair `08eb915035051988`, the geomean was ×1.00 native and ×1.12 wasmtime. Likely-slower rows:
+  map-get-int native ×0.82, vec-nth native ×0.86.
+- **How a value is boxed:**
+  - A rung value leaving the rung is boxed by `w5-emit-box-local` (4876): `r.bi` when it fits in i32, else
+    `vs.core/rt-lng-bits` over two words; a Double goes through `r.bf` and `vs.core/num-double`.
+  - A value in a boxed context is emitted by `w5-emit-as-boxed` (4835).
+  - The parameter edge (`w5-guard-params` 4213; the long test at 7164) tests a parameter once, at the frame's entry, and
+    picks one of two whole bodies (GEOMEAN-LEVERS §4.1, "the existing guarded frame tests ONCE at entry").
+
+### 1.3 Call edges, inlining, redefinition
+
+- **No typed entry exists.** `def-module-for` (`src/vs/jit/runtime_abi.vs:152`) frames a defn as one module with one
+  `$entry` (`def-functypes`, 140). A call's arguments and its result are uniform i32 handles. The only crossing without
+  a box is THE INLINER, which runs in the kernel pre-pass:
+  - `il_root` (`src/vs/kernel/wasm/program_runtime.vs:16500`) stores a template for a fixed-arity defn of at most 8
+    params, of at most 256 nodes in a program namespace and 64 in a `vs.` one (16549–16553);
+  - never for a `^:dynamic` / `^:redef` def (`defvarp`, 16531, D9-41);
+  - never in THE SESSION (16567–16572: "a REPL calls the NEWEST definition");
+  - and a template that an earlier unit stored for the same name is dropped (16508–16511).
+  - The template edge on the caller's record is `il_note` (15994), which becomes the record's `inline` lines.
+- **Redefinition reaches callers through the Var.** THE LINK writes the name-last `u.d0`–`u.d8` members (`boot.vs`
+  `lk_dredef`, 12366; `docs/dynamic-link-abi.md` §3). PLAN §9 item 5 says that "the developer image does not keep it
+  today for calls of four to eight arguments" (the "D10-19 F2" guard), and calls that fix a prerequisite of this plan.
+- **A name defined twice in one unit has no template**, and every call after the second def answers the second
+  (`test/vs/jit_redef_reads_test.vs`; `test/xfail/jit-backend/redef_test.vs`, the JVM-measured rows).
+- **THE SESSION never recompiles a caller**: "their calls reach the new definition through its Var"
+  (`docs/procedure.md` §1 step 3).
+- **THE IN-FRAME VIEW** (`dvw_*`, `program_runtime.vs` 18863–19005; `dvw_agg` 18961) is U2 of wave 8. It is built, and it
+  is out of this unit's scope except as a consumer of the table (§6).
+
+### 1.4 The instruments
+
+- `vs.memstat/lap!` (`src/vs/memstat.vs:126`) answers the blocks allocated and freed per size class since the last lap.
+  `lap-bytes` (139) sums them in bytes.
+- The difference-of-two-runs method, which cancels fixed costs, is `test/vs/d2_stream_alloc_test.vs`'s `per-line`.
+- The rows are `test/perf/scoreboard/prim_rows.clj`, and the table is `bin/vs bench` (`src/vs/main/help.vs:51`).
+
+## 2. Interfaces
+
+### 2.1 What this unit consumes from unit 1 (ASSUMED: `docs/type-system/U1-types-as-facts.md` did not exist when this was written)
+
+If unit 1's spec names these differently, unit 1's names win. The reconciling commit edits this section and the
+`(:require … [vs.type-table :as tt])` line of the five u2 tests, and nothing else.
+
+The table must live in a **corpus file**. `jit_wasm.vs` and `backend.vs` are corpus files (`docs/build.md:171–173`), and
+the compiler is compiled from the corpus alone. So a table outside the thirteen corpus files cannot be required by the
+rung.
+
+| assumed name | answers | P3 §5.2 field |
+| --- | --- | --- |
+| `(tt/id :long)` / `(tt/id :double)` / `(tt/id :any)` | the table id. The long and double ids keep 0xF2 and 0xF3 ("so today's rung reads the table unchanged") | `:id` |
+| `(tt/long? t)` `(tt/double? t)` `(tt/scalar? t)` | the predicates. `scalar?` is today's `w5-rung-type?` | — |
+| `(tt/in-flight t)` | `[0x7e]`, `[0x7c]`, `[0x7f]` (any) | `:in-flight` |
+| `(tt/unbox t)` | the unbox recipe from `any`: `:long` is raw / INT32 / LONG, `:double` is the FLOAT64 key | `:unbox` |
+| `(tt/join a b)` | the join of P3 §5.2 "Joins" | — |
+| `(tt/summary name)` | `{:params [t…] :result t :reason nil-or-string}` for a top-level definition, read from its record's summary line; nil when none | per-definition summary (PLAN §4.1, "Whole-program, at by-form cost") |
+| `(tt/slot-type f slot)` | the type unit 1 inferred for a param or a let / loop binding slot of the IRFn `f` being emitted; `(tt/id :any)` when none | per-frame facts |
+| `(tt/struct-impl type-id proto method)` | the impl fn's name when the type has an inline impl (not `extend`-ed later), else nil | the table's `struct` row |
+
+### 2.2 What this unit adds
+
+All of it is in the corpus (`jit_wasm.vs`, `backend.vs`, `runtime_abi.vs`), plus one kernel port for THE LINK.
+
+**(a) The rung reads the table** (owner: this unit; `jit_wasm.vs`, and `backend.vs` for the twins):
+
+- `w6-mt-long` / `w6-mt-dbl` (3433–3434) answer `(tt/id :long)` / `(tt/id :double)`. `w5-rung-type?` (3435) becomes
+  `(tt/scalar? t)`.
+- Every `(= x 0xF2)` becomes `(tt/long? x)`, and every `0xF3` test becomes `tt/double?`. Every literal used as a value
+  becomes `(w6-mt-long)` / `(w6-mt-dbl)`. That is 147 + 70 code lines.
+- Docstrings that spell a code (e.g. `d-box-local`, backend.vs 795) are reworded to name the type.
+- `w6-valtype` (15694) reads `(first (tt/in-flight b))` for a scalar id.
+- `w5-rung-mt`'s IRLocal arm (3722–3727) reads `(tt/slot-type f slot)` before the env and the guard. A slot that unit 1
+  types long or double is a rung local, whether or not the body-scan heuristic `w5-body-rung-frame?` (3960) fires.
+- `w5-rung-call-mt` (3645) gains one arm, THE TYPED CALL: a direct call of a defn whose `(tt/summary name)` result is
+  scalar, from a site where `w5-typed-sig` (below) proves every argument, answers the summary's result id.
+- `w5-rung-mt-static` (3843) is retired. Its callers read `w5-rung-mt` under an empty rung env (one op table, not two).
+
+**(b) THE GUARDED CARRY** (T1 generalized; `jit_wasm.vs`, twins in `backend.vs`):
+
+- `w5-t1-plan` (12812) admits any number of carries, each of whose init is a scalar id. Each feed is
+  `(op c x₁ … xₖ)` where `op` is a rung op of the table (`w5-rung-call-mt`'s ops, not only `+` / `-`), every operand is
+  scalar or `any`, and no operand reads another carry's slot. The carry's id is the init's.
+- `w5-t1-door?` (3630) answers the carry's id, long or double.
+- `w5-emit-t1-door` (12862) unboxes each `any` operand by `(tt/unbox id)`:
+  - long: the `$i32p` test (7164) and then the LONG block's key, so a Long past i32 stays raw;
+  - double: the FLOAT64 key. A long operand of a double carry is converted (`f64.convert_i64_s`, the rung's category
+    rule).
+- Anything else takes the existing bail entry (`w5-emit-loop-at2`, 12499). It is unchanged, and so is its answer.
+- New env key: none. The carries' slots are listed under the existing `-7049` key as a vector, so `w5-t1-slot` (3615)
+  becomes `w5-t1-slots`.
+
+**(c) THE TYPED ENTRY** (owner: this unit; `runtime_abi.vs` `def-module-for`, `jit_wasm.vs` framing, `boot.vs` THE
+LINK):
+
+- **Which definitions get one.** A defn gets typed entries only when all of these hold:
+  - it is top-level, of fixed arity, with at most 8 params, and not variadic;
+  - it is not `defvarp` (not `^:dynamic` / `^:redef`);
+  - it is defined once in its unit;
+  - it is not compiled in THE SESSION;
+  - its summary has a scalar result, or a param whose type is scalar or a `Num` class variable.
+- **The instances.** `def-module-for` emits, beside `$entry`, one wasm function per signature in
+  `(w5-typed-sigs summary)`:
+  - the summary's concrete scalar params, as they are;
+  - every `Num`-variable param instantiated to long in one instance and to double in another;
+  - so at most two instances per definition (§7 Q1).
+  - Each instance takes its params at their in-flight valtypes.
+- **The result** is the table's union with `any`, as `(i32 tag, payload)`. Tag 0 means the payload is the scalar. Tag 1
+  means the payload's low word is an `any` handle. This is P3 §5.2's `:tag` for `union`, and it is what lets a Var
+  rebound at run time answer a non-scalar without a wrong answer (§7 Q2).
+- **The record lines** (the record format of `records/<ns>/<name>/record`; the callee's record, so the instance is keyed
+  by the definition's own provenance: span, dependencies, layout family, minter):
+
+  ```
+  typed 0 long,long>long fn$t0
+  typed 1 double,double>double fn$t1
+  ```
+
+  The format is `typed <k> <param-ids,…>'>'<result-id> <export>`, with ids spelled by the table's `:name`.
+- **The caller's record** gains, per typed call it makes:
+
+  ```
+  typed-call vs.user/step long,long>long
+  ```
+
+  It also gets a `built/` stamp over the callee's summary line, the way an `inline` line has one over a template. So
+  when the callee's span, and therefore its summary, changes, the records check marks the caller stale, and `vs build`
+  recompiles it (`docs/procedure.md` §1 step 5, "every caller built against an edited form recompiles with it").
+- **THE LINK** (a kernel port: `boot.vs`) writes a typed member per used signature, `u.t<k>`, next to `u.d<n>`:
+  - `(a0 … an-1, name) → (tag, payload)`;
+  - the Var's value is the defn the instance belongs to → call the instance;
+  - otherwise box the args, `apply-value-n`, and answer `(1, handle)`.
+  - This is the Var route `lk_dredef` already takes for `u.d0`–`u.d3`. A redefinition published through the Var
+    reaches every caller.
+
+**(d) The typed call site** (`jit_wasm.vs`):
+
+- `w5-typed-sig node env` answers the call's signature when every argument's `w5-rung-mt` is a scalar id matching an
+  instance, else nil.
+- `w5-emit-typed-call` emits the arguments raw and calls `u.t<k>`. Then:
+  - in a rung context, tag 0 continues raw, and tag 1 takes the node's own row over the boxed operands (the door's slow
+    path) or the loop's bail;
+  - in a boxed context, the payload is boxed by `w5-emit-box-local`, once.
+- Every other call takes `u.d<n>`, exactly as today.
+- A protocol call `(m t a…)` whose receiver's `(tt/slot-type …)` is a struct with `(tt/struct-impl …)` is emitted as a
+  direct call of that impl, through its typed entry or its template (P4b §6 (a), "a protocol method on a type the frame
+  proves"). NOT VERIFIED here: how a deftype's inline method is compiled, as a named defn per method or not. Step 5
+  reads it first.
+
+**(e) The `^:unboxed` claim** (PLAN §6), the emitter's half:
+
+- On a defn whose meta carries `:unboxed`, any box site the emitter writes in its frames is a compile error naming the
+  definition and the node: `^:unboxed vs.user/f: a long is boxed at <what>`. The box sites are `w5-emit-box-local`,
+  `w5-emit-as-boxed` over a scalar id, and the T1 bail entry.
+- The checked certificate is unit 7's.
+
+**Flags:** none new. `VS_T1` (bit 2048) keeps its meaning, now over the generalized carry. `VS_RUNG=why` gains
+`TYPED-OFF <frame> <callee> <why>` lines beside `T1-OFF` (12807).
+
+## 3. The work, in dependency order
+
+Every step below edits a corpus file or a kernel port, so **none is on the fast loop**. An emitter rule is "anything
+other code is compiled _from_" (`docs/procedure.md` §1 step 3), and the analyzer and kernel cannot be reached by THE
+SESSION either (`docs/escape-analysis-ARCHAEOLOGY.md` "Notes from building on it"). By rule 22 the whole change list is
+frozen first and carried by **one probe pair** (P), then one landing (L). Steps 1–7 are each written and gated on the
+fast path that exists for them: a per-file emit of `jit_wasm.vs` / `backend.vs` (`scripts/corpus-emit <file>`,
+`docs/build.md:283`) and `scripts/dsl-port-gate` for the kernel port. They are then built together.
+
+0. **Measure first** (rule 18). Read phase 0's receipt (`docs/receipts/2026-12-11-type-system-phase0/`) for the four
+   plan rows, and for protocol-bi, record-field, kw-lookup and map-get-int. Then measure the two hand gates of §5 on the
+   same pair. Write the expected delta of each row into this file before step 1. A row whose hand gate does not move is
+   reported and dropped (PLAN §8 preamble). No test.
+1. **The table read, byte-identical** (needs unit 1's table in a corpus file).
+   - Apply §2.2 (a)'s mechanical part: the ids, predicates and `w6-valtype` through `tt`, and `w5-rung-mt-static`
+     retired.
+   - Gate: per-file emit of `jit_wasm.vs` and `backend.vs`, and the corpus emitted by the probe builder
+     byte-identical to the shipped pair's in code. Unit 1's own bar is that the facts change no byte.
+   - Turns green: `u2_table_census_test.vs`.
+2. **Slot facts into `w5-rung-mt`** (the IRLocal arm and `w6-valtype`).
+   - A frame unit 1 types gets rung locals with no `num-*` body scan.
+   - Turns green: the two-carry and multiply rows of `u2_loop_carry_test.vs`, with step 3.
+3. **THE GUARDED CARRY** (§2.2 (b)): the multi-carry plan, the double door, the LONG arm of the long unbox, and the
+   twins in `backend.vs`.
+   - Turns green: `u2_loop_carry_test.vs` whole.
+   - `test/vs/t1_raw_carry_test.vs` must stay green unchanged.
+4. **THE TYPED ENTRY** (§2.2 (c)): `w5-typed-sigs`, the instance frames in `def-module-for`, the `typed` /
+   `typed-call` record lines and the `built/` stamp.
+   - **Kernel port:** THE LINK's `u.t<k>` members in `boot.vs`, gated by `scripts/dsl-port-gate`, re-encoded, and
+     KERNEL-ENCODE-PARITY.
+   - Prerequisite: PLAN §9 item 5's D10-19 F2 fix (a redefinition reaching 4–8-argument callers), or typed entries
+     limited to ≤ 3 params until it lands.
+5. **The typed call site and the protocol call** (§2.2 (d)).
+   - Turns green: `u2_call_edge_test.vs` and `u2_redef_test.vs`.
+6. **`^:unboxed`** (§2.2 (e)).
+   - Turns green: the `^:unboxed` positive rows of `u2_loop_carry_test.vs`.
+   - The refusal test is §7 Q3.
+7. **Answers** across steps 3–5: `u2_answers_test.vs` green, and the whole of `test/vs/` green on the probe pair, with
+   the battery's `RESULT:` line read.
+8. **(P) the probe pair**, then **(L) the landing**. The four rows are measured on the landed pair (§5). The tests move
+   from `test/xfail/type-system/u2/` to `test/vs/` in the commit that turns each green (`test/xfail/type-system/README.md`).
+   Unit 8 later retires T1's shape premise (`w5-t1-plan`'s "exactly one slab-offset binding") in its own commit.
+
+## 4. The tests (`test/xfail/type-system/u2/`)
+
+| file | gaps | deftests and what each asserts | green at |
+| --- | --- | --- | --- |
+| `u2_table_census_test.vs` | TS-U2.1 | `the-class-codes-live-only-in-the-table`: 0 code lines in `jit_wasm.vs` and `wasm/backend.vs` that name 0xF2 / 0xF3 (text before `;;`, docstrings included) · `the-table-keeps-the-rung-codes`: `(tt/id :long)` 0xF2, `(tt/id :double)` 0xF3, `tt/scalar?` true for both and false for `any`, in-flight `[0x7e]` / `[0x7c]` | 1 |
+| `u2_loop_carry_test.vs` | TS-U2.2 TS-U2.3 | Every row checks its answer, and that the 100,000 extra iterations from n = 100,000 to 200,000 (every index past 65,535) grow the allocated blocks by at most 4: <br>- `vec-nth-carry-allocates-nothing-per-iteration`: the prim_rows row verbatim <br>- `a-long-past-i32-stays-an-i64`: elements 3,000,000,000, the sum past i32; today it takes the bail <br>- `two-carries-in-one-loop`: T1's `no-acc` <br>- `a-multiply-mod-carry`: a feed other than `+` / `-`, answer equal to the hand-hinted loop <br>- `a-double-carry-over-any-reads`: answer 5.0E7 exact <br>- `double-add-and-closure-call-stay-free`: the two plan rows, as no-regression pins <br>- `a-double-mid-stream-still-bails-correctly`: 11.5, a Double <br>- `unboxed-claim-holds`: a `^:unboxed` defn answers and grows nothing | 2, 3, 6 |
+| `u2_call_edge_test.vs` | TS-U2.4 TS-U2.5 | Allocation rows: <br>- `a-long-crosses-a-call-edge-unboxed`: a self-recursive callee (not a template) called with every argument past 65,535, growth ≤ 4 <br>- `a-double-crosses-a-call-edge-unboxed`: equal to the same operations written inline <br>- `a-protocol-call-on-a-proven-type`: the protocol-mono row, growth ≤ 4 <br>Generic entry: <br>- `any-call-sites-take-the-generic-entry`: apply, the Var's value, a fn read from a vector, `map`; Ratio 7/2, BigInt 3N, Double 4.5, a Long past i32, nil → NullPointerException, a string → an exception | 4, 5 |
+| `u2_redef_test.vs` | TS-U2.6 | The values are captured at top level in run order, as `redef_test.vs` does: <br>- `a-redefined-callee-retires-its-instance`: a caller compiled while the callee returned longs answers the second def's Doubles (5050 → 7575.0), and a caller written after both answers 7575.0 <br>- `with-redefs-reaches-a-redef-callee`: 5050 / 2475.0 / 5050 <br>- `alter-var-root-reaches-the-caller`: NOT VERIFIED on today's pair for a plain defn, kept because Clojure answers it | 4, 5 |
+| `u2_answers_test.vs` | TS-U2.7 | Clojure's answers, unchanged through typed entries and carries: <br>- `long-overflow-throws` (+ and * in an instance; a long carry past i32) <br>- `unchecked-wraps` <br>- `division-answers-by-value` (3/2, a Long 2, 5N from a carry) <br>- `max-min-answer-the-winning-operand` <br>- `quot-and-category` <br>- `an-integral-double-stays-a-double` <br>- `equality-keeps-categories` (`=` false, `==` true for 1 and 1.0) | 3, 5, 7 |
+
+Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
+body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
+`wasm-objdump -d` (P4b §3's method) before trusting the allocation rows.
+
+## 5. The measurements
+
+| row (prim_rows.clj name) | cited baseline in the plan | later citation | now |
+| --- | --- | --- | --- |
+| `vec-nth` | 720 ns native → hand gates 131 (`nth-acc-long`) – 158 (`nth-acc-small`) (GEOMEAN-LEVERS §0, §6) | 99.7 ns native ×11.4, 108.9 ns wasmtime (`docs/receipts/scoreboard-2026-12-07.txt:85`) | unmeasured: phase 0 receipt |
+| `protocol-mono` | 1,345 ns native → 440 (`proto-result-unused`, GEOMEAN-LEVERS §6) | 313.0 ns native ×96.5 (`scoreboard-2026-12-07.txt:74`); hand instance 1.57–3.27 ns, 0 frees, against 2,258–3,005 (P4b §6 (d), shipped pair f7a16406) | unmeasured: phase 0 receipt |
+| `double-add` | 12.0 ns / ×14.8 (wave-8 PLAN §0.1, U1 row, 2026-11-30) | 0.617 ns ×0.988 (GEOMEAN-LEVERS §2); 0.519 ns ×0.978 (`scoreboard-2026-12-07.txt:92`) | unmeasured: phase 0 receipt |
+| `closure-call` | 889 ns / ×137 (wave-8 PLAN §0.1) | 0.539 ns ×0.028 (GEOMEAN-LEVERS §2); 0.538 ns ×0.037 (`scoreboard-2026-12-07.txt:98`) | unmeasured: phase 0 receipt |
+| also on the T1 list (`test/perf/levers/t1.clj` header) | `protocol-bi`, `record-field`, `kw-lookup`, `map-get-int` | `scoreboard-2026-12-07.txt` 76, 79, 81, 78 | unmeasured: phase 0 receipt |
+
+**The plan's row deltas are already met or are not this unit's.** On 2026-12-07, vec-nth (99.7 ns) and protocol-mono
+(313 ns) were already below the plan's hand-gate targets (131–158 and 440). double-add and closure-call have been at or
+under the JVM since 2026-12-02. So those four numbers cannot be this unit's expected delta. Step 0 restates it from:
+
+- a fresh hand gate on the current pair, for protocol-mono / protocol-bi: the instance by hand, the shape of P4b §6 (d);
+- and the allocation per operation that remains on each T1 row. P3 §1.1 measured 1.686 blocks an op for protocol-mono on
+  2026-11-30; the number on today's pair is unmeasured (phase 0 receipt).
+
+double-add and closure-call stay as no-regression pins (in `u2_loop_carry_test.vs`).
+
+Commands:
+
+- the board, every row: `bin/vs bench --runs 3 --out <work>/rows.tsv` (`src/vs/main/help.vs:51`; what
+  `docs/receipts/scoreboard-2026-12-07.txt` ran by hand). Heavy job: alone, in the background, with a log.
+- one process, the four rows: `bin/vs run test/perf/scoreboard/prim_rows.clj 100000 | grep -E '^ROW (vec-nth|protocol-mono|double-add|closure-call) '`
+- the allocation pins: `bin/vs test test/xfail/type-system/u2/u2_loop_carry_test.vs` and `…/u2_call_edge_test.vs`.
+- which loops and calls the rung refuses: `VS_RUNG=why bin/vs compile test/perf/scoreboard/prim_rows.clj` (the
+  `T1-OFF` lines, 12807, and the new `TYPED-OFF` lines).
+
+## 6. Dependencies
+
+- **Unit 1 → this unit:**
+  - the table namespace in a corpus file (§2.1);
+  - the per-definition summary, as a record line and through `tt/summary`, with each param's and the result's id or
+    `Num` class variable;
+  - the per-frame slot types (`tt/slot-type`);
+  - struct rows with inline-impl lookup (`tt/struct-impl`).
+  - Unit 1's bar that the facts change no byte is this unit's step 1 bar too.
+- **This unit → unit 3:** nothing required. Unit 3's ownership may later let a typed entry take a borrowed handle
+  param with no hold. Not here.
+- **This unit → unit 5 (fusion):** the guarded carry and the table's `:unbox` are how a fused stage keeps an element in
+  a typed local (PLAN §5, "Element values stay in wasm locals with their own types (L1 unboxing)").
+- **This unit → unit 6:** the unbox rule (a box placed only at `any`, the bail preserving the answer) is a rewrite
+  whose soundness unit 6 proves (PLAN §6 theorem 3). Unit 6 also needs the `(tag, payload)` result convention.
+- **This unit → unit 7:** the `^:unboxed` emitter half (§2.2 (e)); unit 7 adds the certificate and the scoreboard
+  claims.
+- **This unit → unit 8:** T1's shape premise and the `w5-body-rung-frame?` body scan, which unit 8 retires.
+- **Prerequisite outside the plan:** PLAN §9 item 5 (D10-19 F2, `boot.vs` `lk_dredef`).
+
+## 7. Open questions, each with a recommendation
+
+1. **How many instances per definition?** Instances can be compiled only at the callee (a caller has no callee IR past
+   the template limit), so the signature set must come from the callee's own summary. **Recommend** the summary's
+   concrete scalars, plus the two lockstep instantiations (all long, all double) of its `Num` variables: at most two
+   instances per definition. Mixed signatures (long, double) take the generic entry. Revisit if step 0's hand gates show
+   that a mixed signature matters on a row.
+2. **The typed result: a bare scalar, or `(tag, payload)`?** A Var can be rebound at run time (`alter-var-root`,
+   `with-redefs` on a `^:redef` var). A bare scalar result then has no correct answer when the new fn returns a
+   non-number. **Recommend** `(tag, payload)`: one compare per call, and tag 1 rides the door's existing slow path. It is
+   P3 §5.2's union representation, not a third integer representation: the payload is the in-flight scalar or an
+   existing handle, never a tagged word (the wave-8 refusal of a tagged-immediate handle, PLAN §0, holds).
+3. **How is `^:unboxed`'s refusal pinned?** A refusal is a compile event, and a VS test file that holds one does not
+   compile. `test/xfail/jit-backend/compile_refusals_test.vs` drives the reader and analyzer for analyzer refusals, but
+   box sites are known only in the emitter, after the kernel builds the IR. **Recommend** pinning the refusal in unit 7's
+   checker tests, and here only the positive half. NOT VERIFIED whether a test program can drive the emitter.
+4. **The other two numeric lattices** (`w6-mt-host` / 0x7f / 0x7c, and `wasm_numtype.vs`'s `{:int32 :float64 …}`) are
+   the same kind of private notion that PLAN §1 objects to. **Recommend** keeping them out of this unit's done bar (it
+   names 0xF2 / 0xF3 only), and naming them in unit 8's retirement list, so that no pass types numbers outside the
+   table once unit 8 lands.
+5. **Should the plan's row text be corrected?** **Recommend** yes, in the commit that lands step 0's numbers (rule 13,
+   "Ledgers move with the work"):
+   - the counts in PLAN §1 (134 / 59 → 158 / 71 at `73cc31ba0f2`);
+   - row 2's baselines (§5 above: met, or at parity since 2026-12-02).
