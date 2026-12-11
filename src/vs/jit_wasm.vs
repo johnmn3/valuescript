@@ -3436,6 +3436,15 @@
 (defn w5-rung-key [] -7040)                       ;; clear of the -999 / -7000 / -7020..-7023 / -7030 / -71xx keys and the marker bases
 (defn w5-rung-frame? [env] (= (w5-env-get env (w5-rung-key)) 1))
 (defn w5-rung-env [env] (w5-env-put env (w5-rung-key) 1))
+;; THE STATIC MARK (U2 step 1, docs/type-system/U2-unboxing.md §3.1): a rung env whose only other key is this one types a node
+;; whose typing never reads a local (literals, memory-arm reads, field reads, num-op nests over those). It is how
+;; w5-rung-test-shape? asks w5-rung-mt, the one op table; the env-free copy w5-rung-mt-static is retired. Under the mark
+;; every arm that reads a local, a guard, a let / loop env or a frame-scoped door (THE ARRAY EDGE, THE BIT DOOR, F3f, the
+;; bit counts, the division ops, scan16, the CAS arms, THE STRING EDGE, THE CHAR CODE) answers -1, and the literal,
+;; Double-literal call, `do` and one-arm `if` arms answer as the static copy did, so every test shape is typed as before
+(defn w5-static-key [] -7050)
+(defn w5-static-env [] (w5-env-put (w5-rung-env (w5-env-empty)) (w5-static-key) 1))
+(defn w5-static? [env] (= (w5-env-get env (w5-static-key)) 1))
 
 ;; ── THE PARAMETER EDGE (L12 round 9, C4-1b) ────────────────────────────────────────────────────────────────────────────────────
 ;; The rung keeps a PROVABLY long value unboxed; a parameter is never provable (its argument arrives boxed, from any caller). A parameter the
@@ -3599,7 +3608,7 @@
       true)))
 (defn w5-rung-bit-mt [node n env]
   (let [r (w5-rung-long-n node n env)]
-    (if (and (< r 0) (w5-f3i?) (w5-rung-bit-door-ok-n node n env)) 0xF2 r)))
+    (if (and (< r 0) (not (w5-static? env)) (w5-f3i?) (w5-rung-bit-door-ok-n node n env)) 0xF2 r)))
 ;; ── T1, THE RAW ACCUMULATOR CARRY — typing (lever T1, docs/perf-research/GEOMEAN-LEVERS.md §4.1; on unless VS_T1=0, w5-t1?) ──────────
 ;; Two env keys. -7048: the frame's two T1 locals, (- -2 off) — the i64 carry at numbox+off, the i32 bail value at numbox+off+1
 ;; (reserved by -wuni-local-bytes-from, set by wuni-param-env: w5-t1-frame-env). -7049: inside a T1 loop's rung copy only,
@@ -3645,6 +3654,9 @@
 (defn w5-rung-call-mt [node env]
   (let [op (w5-rung-op node) argc (ir-call-argc node)]
     (cond
+      ;; THE STATIC MARK: the arms the static copy never typed
+      (and (w5-static? env)
+           (or (= op 0) (and (>= op 35) (<= op 37)) (= op 46) (= op 47) (and (>= op 62) (<= op 64)) (= op 69))) -1
       (= op 0) (w5-arr-read-mt node env)   ;; THE ARRAY EDGE: (aget P i) of an i64 / f64 array parameter, a long index
       (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
       (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)           ;; (vs.core/rt-lng-bits hi lo) of two i32 literals: a Long constant past i32
@@ -3656,7 +3668,7 @@
       (= op 29) (if (= argc 1) (w5-rung-bit-mt node 1 env) -1)
       (or (= op 32) (= op 33)) (if (= argc 1)                                    ;; THE INT CASTS IN THE RUNG: a long
                                  (let [r (w5-rung-long-n node 1 env)]
-                                   (if (and (< r 0) (= op 32) (w5-f3f?)) 0xF2 r))   ;; F3f: (long x) of a boxed / Double x, THE LONG BINDING EDGE
+                                   (if (and (< r 0) (= op 32) (w5-f3f?) (not (w5-static? env))) 0xF2 r))   ;; F3f: (long x) of a boxed / Double x, THE LONG BINDING EDGE
                                  -1)
       (= op 34) (if (= argc 2) (w5-rung-long-n node 2 env) -1)                  ;; ... and two
       (and (>= op 35) (<= op 37)) (if (= argc 1) (w5-rung-long-n node 1 env) -1)   ;; THE BIT COUNTS IN THE RUNG: a long
@@ -3716,20 +3728,26 @@
     false))
 (defn w5-rung-mt [node env]
   (if (w5-rung-frame? env)
-    (let [tn (ir-type-key node)]
+    (let [tn (ir-type-key node) st (w5-static? env)]   ;; st: THE STATIC MARK (w5-static-key)
       (cond
-        (= tn 0x4e4c4954) (if (w5-lit-i32? node) 0xF2 -1)
+        (= tn 0x4e4c4954) (if (w5-lit-i32? node) 0xF2 (if (and st (= (ir-lit-kind node) 6)) 0xF3 -1))
         (= tn 0x4e4c4f43)
         (let [slot (ir-local-slot node)]
-          (if (< slot 0)
+          (if (or st (< slot 0))
             -1
             (let [et (w5-env-get env slot)]
               (if (w5-rung-type? et) et (if (w5-guard-param? env slot) 0xF2 -1)))))
-        (= tn 0x4e43414c) (w5-rung-call-mt node env)
-        (= tn 0x4e494620) (if (w5-charcode-dispatch-str? node env) 0xF2 (w5-rung-if-mt node env))   ;; THE STRING EDGE's dispatch
-        (= tn 0x4e4c4554) (w5-rung-let-mt node env)
-        (= tn 0x4e494e54) (if (w5-char-code-at? node) 0xF2 -1)   ;; THE CHAR CODE IN THE RUNG: a Long always
-        (= tn 0x4e4c5020) (w5-loop-rung-mt node env)              ;; THE LOOP IN THE RUNG
+        (= tn 0x4e43414c) (if (and st (w5-dbl-lit? node)) 0xF3 (w5-rung-call-mt node env))
+        (= tn 0x4e494620) (if st
+                            (if (nil? (ir-if-else node))   ;; the static `if`: one unclassed arm takes the other's class
+                              -1
+                              (let [a (w5-rung-mt (ir-if-then node) env) b (w5-rung-mt (ir-if-else node) env)]
+                                (if (= a -1) b (if (= b -1) a (if (= a b) a -1)))))
+                            (if (w5-charcode-dispatch-str? node env) 0xF2 (w5-rung-if-mt node env)))   ;; THE STRING EDGE's dispatch
+        (= tn 0x4e4c4554) (if st -1 (w5-rung-let-mt node env))
+        (= tn 0x4e494e54) (if (and (not st) (w5-char-code-at? node)) 0xF2 -1)   ;; THE CHAR CODE IN THE RUNG: a Long always
+        (= tn 0x4e4c5020) (if st -1 (w5-loop-rung-mt node env))              ;; THE LOOP IN THE RUNG
+        (= tn 0x4e444f20) (if st (let [b (ir-body node)] (if (nil? b) -1 (w5-rung-mt b env))) -1)   ;; `do`: the static copy's arm
         :else -1))
     -1))
 ;; ── THE LOOP IN THE RUNG (L24 R6, L3) ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -3832,55 +3850,8 @@
         :else false))
     false))
 
-;; ── the env-free projection of w5-rung-mt, and the test shape it types ──
-;; w5-rung-mt-static answers the rung class of a node whose typing never reads
-;; a local: literals, memory-arm reads, field reads, and num-op nests over
-;; those. A local (or a let, whose body typing needs the let's env) answers -1
-;; — not provable here. It mirrors w5-rung-mt / w5-rung-call-mt arm for arm
-;; over that fragment, with w5-rung-long-n's all-long check and
-;; w5-rung-fold-mt's dbl-wins fold spelled over static classes; the CAS/add
-;; arms (46/47, gated on w5-rung-simple?) answer -1, conservatively.
-(defn w5-rung-mt-static [node]
-  (let [tn (ir-type-key node)]
-    (cond
-      (= tn 0x4e4c4954) (if (w5-lit-i32? node) 0xF2 (if (= (ir-lit-kind node) 6) 0xF3 -1))
-      (= tn 0x4e43414c) (if (w5-dbl-lit? node) 0xF3
-                          (let [op (w5-rung-op node) argc (ir-call-argc node)]
-                            (cond
-                              (= op 0) -1
-                              (= op 30) (if (w5-dbl-lit? node) 0xF3 -1)
-                              (= op 31) (if (w5-dbl-lit? node) 0xF2 -1)
-                              (and (>= op 1) (<= op 3))
-                              (if (>= argc 1)
-                                (loop [i 0 cls 0xF2]
-                                  (if (>= i argc)
-                                    cls
-                                    (let [a (w5-rung-mt-static (call-arg node i))]
-                                      (if (= a -1) -1 (recur (+ i 1) (if (= a 0xF3) 0xF3 cls))))))
-                                -1)
-                              (or (= op 4) (= op 5)) (if (= argc 1) (w5-rung-mt-static (call-arg node 0)) -1)
-                              ;; the long-n rows (unsigned / bit / cast ops): every checked arg must be a
-                              ;; static long, the answer is a long (mirrors w5-rung-long-n)
-                              (and (>= op 6) (<= op 8)) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
-                              (or (= op 9) (= op 10)) (if (and (= argc 1) (= (w5-rung-mt-static (call-arg node 0)) 0xF2)) 0xF2 -1)
-                              (and (>= op 22) (<= op 28)) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
-                              (= op 29) (if (and (= argc 1) (= (w5-rung-mt-static (call-arg node 0)) 0xF2)) 0xF2 -1)
-                              (or (= op 32) (= op 33)) (if (and (= argc 1) (= (w5-rung-mt-static (call-arg node 0)) 0xF2)) 0xF2 -1)
-                              (= op 34) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
-                              (and (>= op 40) (<= op 45)) (if (= argc 1) 0xF2 -1)
-                              (or (= op 60) (= op 61)) (if (w5-field-int32? node) 0xF2 -1)
-                              ;; F3d's min / max (the two-long arm of w5-rung-call-mt) and F3h's count, kept in agreement
-                              (or (= op 65) (= op 66)) (if (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2)) 0xF2 -1)
-                              (= op 67) (if (= argc 1) 0xF2 -1)
-                              (= op 68) (if (= argc 1) 0xF2 -1)
-                              :else -1)))
-      (= tn 0x4e494620) (if (nil? (ir-if-else node))
-                          -1
-                          (let [a (w5-rung-mt-static (ir-if-then node)) b (w5-rung-mt-static (ir-if-else node))]
-                            (if (= a -1) b (if (= b -1) a (if (= a b) a -1)))))
-      (= tn 0x4e444f20) (let [b (ir-body node)] (if (nil? b) -1 (w5-rung-mt-static b)))
-      :else -1)))
-
+;; ── the test shape, typed by w5-rung-mt under THE STATIC MARK (w5-static-env) ──
+;; The env-free copy of the op table (w5-rung-mt-static) is retired (U2 step 1): its arms are w5-rung-mt's under the mark.
 ;; the frame-free half of w5-rung-test?: a test-op call (ops 11..21) whose
 ;; operands are statically rung-typed. w5-rung-scan's mode-2 veto consults it:
 ;; a veto-listed intrinsic (=, not=, zero?, ...) over provably rung operands IS
@@ -3890,18 +3861,18 @@
 ;; w5-rung-frame? — never fired there; the 1BRC parse fn has the same shape).
 (defn w5-rung-test-shape? [node]
   (and (= (ir-type-key node) 0x4e43414c)
-       (let [op (w5-rung-op node) argc (ir-call-argc node)]
+       (let [op (w5-rung-op node) argc (ir-call-argc node) se (w5-static-env)]
          (cond
-           (and (>= op 11) (<= op 14)) (and (= argc 2) (>= (w5-rung-mt-static (call-arg node 0)) 0) (>= (w5-rung-mt-static (call-arg node 1)) 0))
-           (or (= op 15) (= op 16)) (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2))
-           (and (>= op 17) (<= op 19)) (and (= argc 1) (>= (w5-rung-mt-static (call-arg node 0)) 0))
-           (or (= op 20) (= op 21)) (and (= argc 1) (= (w5-rung-mt-static (call-arg node 0)) 0xF2))
+           (and (>= op 11) (<= op 14)) (and (= argc 2) (>= (w5-rung-mt (call-arg node 0) se) 0) (>= (w5-rung-mt (call-arg node 1) se) 0))
+           (or (= op 15) (= op 16)) (and (= argc 2) (= (w5-rung-mt (call-arg node 0) se) 0xF2) (= (w5-rung-mt (call-arg node 1) se) 0xF2))
+           (and (>= op 17) (<= op 19)) (and (= argc 1) (>= (w5-rung-mt (call-arg node 0) se) 0))
+           (or (= op 20) (= op 21)) (and (= argc 1) (= (w5-rung-mt (call-arg node 0) se) 0xF2))
            ;; a user-level = / not= whose fn field names the generic equality var
            ;; (its core name is "=" / "not="; the num-equals routing happens at
            ;; emit, so w5-rung-op does not see ops 15/16 on such a node) — the
            ;; same static-long operand shape as the 15/16 arm
            (or (= (call-core-name node) "=") (= (call-core-name node) "not="))
-           (and (= argc 2) (= (w5-rung-mt-static (call-arg node 0)) 0xF2) (= (w5-rung-mt-static (call-arg node 1)) 0xF2))
+           (and (= argc 2) (= (w5-rung-mt (call-arg node 0) se) 0xF2) (= (w5-rung-mt (call-arg node 1) se) 0xF2))
            :else false))))
 
 ;; a vs.core/num-* op (1..29, 32..34) — what makes a frame a rung frame (w5-rung-scan mode 1) and what consumes its operands
