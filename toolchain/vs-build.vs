@@ -683,17 +683,31 @@
         _ (doseq [s starts]
             (file/write-file (at (str d "/chunk" s ".vs")) (str "[" (apply str (interpose "\n" (subvec texts s (min n (+ s chunk))))) "]")))
         k1 (if (= mode "k1") ["k1"] [])
-        one (fn [s] (run enc (into [(str d "/context") (str d "/chunk" s ".vs") (str s)] k1)
-                         {:out :file :out-file (at (str d "/run" s ".out")) :err :file :err-file (at (str d "/run" s ".err"))}))
+        ;; THE CENSUS BY THE DEFN (disp-1210, 2026-12-11): a chunk's K/R lines are kept in <d>/kr-cache/<key>, the key the
+        ;; sha of the encoder module, the context, the mode, the chunk's index and its text, written as each chunk is
+        ;; reaped -- so an edit of one defn re-encodes that chunk alone, and a census stopped part way (a time cap) keeps
+        ;; what it finished. MEASURED before: the boot port's census ran one process a defn over EVERY defn on any edit of
+        ;; boot.vs (a two-line gate fix, 3 stale records), and the harvest did not end inside 5 minutes on 4 jobs.
+        ckey0 (str (sha-file (at enc)) " " (sha-file (at (str d "/context"))) " " mode)
+        kc (str d "/kr-cache")
+        _ (mkdirs! (at kc))
+        ck (fn [s] (str kc "/" (sha/hex (str ckey0 " " s "\n" (file/read-file (at (str d "/chunk" s ".vs"))))) ".kr"))
+        cached (fn [s] (let [f (at (ck s))] (when (> (mp/file-size f) 0) (file/read-file f))))
+        one (fn [s] (if (cached s)
+                      nil
+                      (run enc (into [(str d "/context") (str d "/chunk" s ".vs") (str s)] k1)
+                           {:out :file :out-file (at (str d "/run" s ".out")) :err :file :err-file (at (str d "/run" s ".err"))})))
         reap (fn [[s id]]
-               (let [r (host/proc-wait id)
-                     o (try (file/read-file (at (str d "/run" s ".out"))) (catch Exception e ""))
-                     e (try (file/read-file (at (str d "/run" s ".err"))) (catch Exception e ""))]
-                 (mp/delete! (at (str d "/run" s ".out"))) (mp/delete! (at (str d "/run" s ".err")))
-                 (if (= 0 (:exit r))
-                   (kr-lines o)
-                   (let [f (str "kernel-census: defns " s ".. rc " (:exit r) ": " (tail-bytes e 300))]
-                     (err! f) (str f "\n")))))
+               (if (nil? id)
+                 (cached s)
+                 (let [r (host/proc-wait id)
+                       o (try (file/read-file (at (str d "/run" s ".out"))) (catch Exception e ""))
+                       e (try (file/read-file (at (str d "/run" s ".err"))) (catch Exception e ""))]
+                   (mp/delete! (at (str d "/run" s ".out"))) (mp/delete! (at (str d "/run" s ".err")))
+                   (if (= 0 (:exit r))
+                     (let [kr (kr-lines o)] (when (not= kr "") (file/write-file (at (ck s)) kr)) kr)
+                     (let [f (str "kernel-census: defns " s ".. rc " (:exit r) ": " (tail-bytes e 300))]
+                       (err! f) (str f "\n"))))))
         ;; THE CHUNKS SIDE BY SIDE: `jobs` at a time, each its own process over its own input; reaped in chunk
         ;; order, by id (the corpus harvest is this process's child too: never wait on whichever ends first)
         done (loop [todo starts live [] done []]
