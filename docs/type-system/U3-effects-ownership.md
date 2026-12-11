@@ -26,7 +26,7 @@ is compared with F1's gate, `f1-purity`, not with `vs.macros/inferPurity`, which
 §9); its deftest is `the-gates-answers-are-reproduced`. And the intrinsic roster starts with twelve rows (§3 step 2).
 The effect row's and the summary's names are unchanged.
 
-**Amended 2026-12-11, 6:40–6:55 PM ET** (branch `ts/unit-3`, source only: the coordinator's 6:20 PM ET order holds
+**Amended 2026-12-11, 6:40–6:50 PM ET** (branch `ts/unit-3`, source only: the coordinator's 6:20 PM ET order holds
 `vs build` until main carries `4329607cdf1`): the intrinsic roster has 43 rows, not twelve (§3 step 2). The 31 new
 rows are the builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`), the symbol constructors, the string
 leaves that answer a block, `js-nth` / `polymorphic-nth` / `js-length` and the list / vector / set tests, each
@@ -38,12 +38,12 @@ session (receipt §14). §5's cost table is re-measured, and the cost question �
 session 77% of the edited analyzer.vs's wall was the byte compare's stand-in. The effect row's and the summary's
 names are unchanged.
 
-**Amended 2026-12-11, 6:55 PM ET** (source only, as above): two additions to step 2. A rostered qualified leaf
+**Amended 2026-12-11, 6:50–7:00 PM ET** (source only, as above): two additions to step 2. A rostered qualified leaf
 passed as a fn value (`(mapv vs.form-runtime/formCount fs)`) is read by its row (`eo-call-unk`), as a bare one
 already was; and the bare spelling is pinned by a deftest of its own, `a-bare-leaf-reads-its-namespaces-row`, which
 notes a definition in `vs.analyzer` through `eo-note-top!` and reads it back through `eo-summary-of`. The section is
-analyzer.vs:7550-9530, so a line this spec cites past :7549 now sits 1,981 lines lower. Both are written from the
-rules and not yet run in the session when this is committed; the run's result is the next commit.
+analyzer.vs:7550-9530, so a line this spec cites past :7549 now sits 1,981 lines lower. With them the three test
+files' 181 assertions pass in the dev-image session (receipt §15), and the scans of §5 read the same.
 
 ## 0. The unit
 
@@ -379,7 +379,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    `multi-arity-rows-are-per-arity`, `the-intrinsic-roster`.
 
    **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9530; every deftest named here passes with the section loaded into
-   the dev-image session, receipt §10 and §14; under `vs test` they stay red until a pair is linked from records that
+   the dev-image session, receipt §10, §14 and §15; under `vs test` they stay red until a pair is linked from records that
    carry the section). Two parts wait, each for a stated reason:
    - **The call from `vs-def-core`** is not installed. It has no reader before step 4; it is the analyzer's own
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured

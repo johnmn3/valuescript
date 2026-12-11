@@ -515,3 +515,36 @@ of these is a price: the section has not run as compiled code, and that measurem
 
 **Tier 1** on this tree: `TIER1: GREEN` in the pre-commit hook of `0426dcbbfeb` (6:38 PM ET).
 
+## 15. Two additions, checked the same way
+
+2026-12-11, 6:50–7:00 PM ET. Tree: `ts/unit-3` at `71f273ba0` (source and test committed before the run, and its
+message says so; it gives the run's start as 6:52 PM ET, which was 6:51:01).
+
+- **A rostered qualified leaf passed as a fn value reads its row.** §14's write-up found that `eo-call-unk` read a
+  bare leaf through `eo-core-call`, and so through the roster, but a qualified spelling with no summary only through
+  `eo-var-verdict`. It now reads the roster first. Pin: `(defn counts [fs] (mapv vs.form-runtime/formCount fs))` →
+  `effect 1 alloc` · `own 1 b -> fresh`.
+- **The bare spelling has a deftest**, `a-bare-leaf-reads-its-namespaces-row`: a definition noted in a scope named
+  `vs.analyzer` through `eo-note-top!` (no analysis, as `vs-def-core`'s call will note it) whose body is
+  `(make-vector (reader-accum-push (reader-accum-push (reader-accum-new) x) y))` reads `effect 2 alloc` ·
+  `own 2 c,c -> fresh`; the same bare `make-vector` noted in `u3.elsewhere` holds `any` with its parameter shared.
+  The deftest puts `eo-table` back as it found it.
+
+**The run** (`session-roster43.txt` §5–§6; one fresh session, 6:51:01–6:57:05 PM ET, rc 0, 364 s, no E row, no X
+row; the section exactly as committed, lines 7550–9530, 213 forms, plus §10's shims): effect rows 12 deftests / 142
+assertions (14, 5, 6, 8, 6, 2, 38, 4, 36, 4, 14, 5), ownership 6 / 30, the cell map's 9 — **181 passed, 0 failed**.
+Both additions held as written. `TABLE-NIL true`: the table after the bare-leaf deftest is the one before it.
+
+**The scans again, same session:** every count of §14's table is unchanged for `reader.vs`, `macros.vs`,
+`analyzer.vs` at `33b8180c6` and `core.vs` (entries holding `any` 77 / 435 / 1,019 / 2,730; unknown calls 417 / 175
+/ 4,460 / 13,902). So the fn-value reading moves no row of the compiler's own files; what it has is its pin. This
+tree's analyzer.vs: 1,809 definitions, 1,089 entries holding `any`, 507 projecting "pure", 4,568 unknown calls (2
+more than §14's: `eo-call-unk`'s new branch itself calls `accumulator-2`, a forward reference), 120.6 s with the
+stand-in compare.
+
+**Tier 1:** `TIER1: GREEN` in the pre-commit hook of `71f273ba0`.
+
+**Held, unchanged:** `bin/vs build`. `git fetch origin main` at 6:49 PM ET: `origin/main` = `118cc688a50`;
+`git merge-base --is-ancestor 4329607cdf1 origin/main` → rc 128 (`Not a valid object name`). No record is in any
+commit of this branch.
+
