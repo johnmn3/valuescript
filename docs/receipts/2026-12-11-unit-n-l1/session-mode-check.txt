@@ -1,0 +1,287 @@
+# the throw mode's core.vs and analyzer.vs forms in a dev session: request, then log
+## request (n2/n2c.req)
+(in-ns 'vs.core)
+----
+(declare long-overflow-mode long-overflow-mode--throw num-addx num-decx num-foldx num-incx num-mulx num-negx num-subx prog--str--2 prog--vs-core--num-addx--& prog--vs-core--num-addx--0 prog--vs-core--num-addx--1 prog--vs-core--num-addx--3 prog--vs-core--num-mulx--& prog--vs-core--num-mulx--0 prog--vs-core--num-mulx--1 prog--vs-core--num-mulx--3 prog--vs-core--num-subx--& prog--vs-core--num-subx--1 prog--vs-core--num-subx--3 prog-h-cast-number rt-seqat rt-vcount)
+----
+(defn num-foldx [v k]
+  (let [n (rt-vcount v)]
+    (if (< n 2)
+      (if (= n 0)
+        (if (= k 2) 1 (if (= k 0) 0 (throw (prog--str--2 "Wrong number of args (0) passed to: " "-"))))
+        (let [a (rt-seqat v 1 0)] (if (= k 1) (num-negx a) (prog-h-cast-number a))))
+      (loop [i 1 acc (rt-seqat v 1 0)]
+        (if (< i n)
+          (let [b (rt-seqat v 1 i)]
+            (recur (+ i 1) (if (= k 0) (num-addx acc b) (if (= k 1) (num-subx acc b) (num-mulx acc b)))))
+          acc)))))
+----
+(defn prog--vs-core--num-addx--0 [] 0)
+----
+(defn prog--vs-core--num-addx--1 [a] (prog-h-cast-number a))
+----
+(defn prog--vs-core--num-addx--3 [a b c] (num-addx (num-addx a b) c))
+----
+(defn prog--vs-core--num-addx--& [v] (num-foldx v 0))
+----
+(defn prog--vs-core--num-subx--1 [a] (num-negx a))
+----
+(defn prog--vs-core--num-subx--3 [a b c] (num-subx (num-subx a b) c))
+----
+(defn prog--vs-core--num-subx--& [v] (num-foldx v 1))
+----
+(defn prog--vs-core--num-mulx--0 [] 1)
+----
+(defn prog--vs-core--num-mulx--1 [a] (prog-h-cast-number a))
+----
+(defn prog--vs-core--num-mulx--3 [a b c] (num-mulx (num-mulx a b) c))
+----
+(defn prog--vs-core--num-mulx--& [v] (num-foldx v 2))
+----
+(defn num-incx [a] (num-addx a 1))
+----
+(defn num-decx [a] (num-subx a 1))
+----
+(defn long-overflow-mode [] :wrap)
+----
+(defn long-overflow-mode--throw [] :throw)
+----
+(in-ns 'vs.analyzer)
+----
+(declare long-overflow-throw num-core-name num-full-name num-name num-ns? num-ovf-name num-predicate-name ovf-directive! ovf-directive?)
+----
+(def long-overflow-throw (atom false))
+----
+(defn ovf-directive? [head]
+  (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name head) "--vs-long-overflow")))
+----
+(defn ovf-directive! [form]
+  (reset! long-overflow-throw (= (form-nth form 1) "throw"))
+  (make-literal-node nil))
+----
+(defn num-ovf-name [t]
+  (if (if t (deref long-overflow-throw) false)
+    (cond (= t "vs.core/num-add") "vs.core/num-addx"
+          (= t "vs.core/num-sub") "vs.core/num-subx"
+          (= t "vs.core/num-mul") "vs.core/num-mulx"
+          (= t "vs.core/num-inc") "vs.core/num-incx"
+          (= t "vs.core/num-dec") "vs.core/num-decx"
+          :else t)
+    t))
+----
+(defn num-core-name [ns nm]
+  (if (not (vs.analyzer-scope/nsc-defs-has? ns nm))
+    (let [p (num-predicate-name nm)]
+      (if p p (if (num-ns? ns) (num-ovf-name (num-name nm)) nil)))
+    nil))
+----
+(defn num-full-name [ns full]
+  (if (num-ns? ns)
+    (cond
+      (string-starts-with? full "clojure.core/")
+      (let [t (num-ovf-name (num-name (substring-from full 13)))]
+        (if t t full))
+      (string-starts-with? full "vs.core/")
+      (let [b (substring-from full 8)]
+        (if (num-name b)
+          b
+          ;; (vs.core/long-overflow-mode): the compile's mode, asked by a program — :wrap, and under the throw mode
+          ;; the twin that answers :throw (core.vs)
+          (if (if (= b "long-overflow-mode") (deref long-overflow-throw) false) "vs.core/long-overflow-mode--throw" full)))
+      :else full)
+    (if (string-starts-with? full "clojure.core/")
+      (let [p (num-predicate-name (substring-from full 13))]
+        (if p p full))
+      full)))
+----
+(in-ns 'user)
+----
+(pr-str [(vs.core/num-foldx [1 2 3] 0) (vs.core/num-foldx [10 2 3] 1) (vs.core/num-foldx [2 3 4] 2) (vs.core/num-foldx [] 0) (vs.core/num-foldx [] 2) (vs.core/num-foldx [5] 1) (vs.core/num-foldx [1.5 2] 0) (vs.core/prog--vs-core--num-addx--3 1 2 3) (vs.core/prog--vs-core--num-subx--1 5) (vs.core/prog--vs-core--num-mulx--3 2 3 4) (vs.core/num-incx 41) (vs.core/num-decx 43) (vs.core/long-overflow-mode) (vs.core/long-overflow-mode--throw)])
+----
+(pr-str [(try (vs.core/num-foldx [9223372036854775807 1] 0) (catch :default e (ex-message e))) (try (vs.core/num-incx 9223372036854775807) (catch :default e (ex-message e))) (try (vs.core/prog--vs-core--num-subx--1 -9223372036854775808) (catch :default e (ex-message e))) (try (vs.core/num-foldx [4294967296 4294967296] 2) (catch :default e (ex-message e))) (try (vs.core/num-foldx [] 1) (catch :default e (str e)))])
+----
+(pr-str [(vs.analyzer/num-ovf-name "vs.core/num-add") (vs.analyzer/num-ovf-name nil) (deref vs.analyzer/long-overflow-throw)])
+----
+(defn w0 [x] [(+ x (first [1])) (- x) (inc x) (* x 2) (vs.core/long-overflow-mode)])
+----
+(pr-str (try (w0 9223372036854775807) (catch :default e (ex-message e))))
+----
+(do (reset! vs.analyzer/long-overflow-throw true) (pr-str [(vs.analyzer/num-core-name (vs.analyzer-scope/nsc-new nil) "+") (vs.analyzer/num-full-name (vs.analyzer-scope/nsc-new nil) "clojure.core/inc") (vs.analyzer/num-full-name (vs.analyzer-scope/nsc-new nil) "vs.core/long-overflow-mode") (vs.analyzer/num-full-name (vs.analyzer-scope/nsc-new nil) "vs.core/byte")]))
+----
+(pr-str [(vs.analyzer/num-ovf-name "vs.core/num-add") (vs.analyzer/num-ovf-name "vs.core/num-sub") (vs.analyzer/num-ovf-name "vs.core/num-mul") (vs.analyzer/num-ovf-name "vs.core/num-inc") (vs.analyzer/num-ovf-name "vs.core/num-dec") (vs.analyzer/num-ovf-name "vs.core/num-div") (deref vs.analyzer/long-overflow-throw)])
+----
+(defn t1 [x] (+ x (first [1])))
+----
+(defn t2 [x] (- x))
+----
+(defn t3 [x] (inc x))
+----
+(defn t4 [x] (* x 2))
+----
+(defn t5 [x] (dec x))
+----
+(defn t6 [] (vs.core/long-overflow-mode))
+----
+(pr-str [(t1 5) (t3 5) (t4 5) (t5 5) (t6) (t1 1.5) (try (t1 9223372036854775807) (catch :default e (ex-message e))) (try (t3 9223372036854775807) (catch :default e (ex-message e))) (try (t4 9223372036854775807) (catch :default e (ex-message e))) (try (t5 -9223372036854775808) (catch :default e (ex-message e))) (unchecked-add 9223372036854775807 1) (quot -9223372036854775808 -1) (reduce + [1 2 3])])
+----
+(pr-str (try (reduce + [9223372036854775807 1]) (catch :default e (ex-message e))))
+----
+(pr-str (try (t2 5) (catch :default e (ex-message e))))
+----
+(do (reset! vs.analyzer/long-overflow-throw false) (pr-str [(vs.analyzer/num-core-name (vs.analyzer-scope/nsc-new nil) "+") (vs.analyzer/num-full-name (vs.analyzer-scope/nsc-new nil) "vs.core/long-overflow-mode")]))
+----
+(defn w1 [x] (+ x (first [1])))
+----
+(pr-str [(deref vs.analyzer/long-overflow-throw) (try (w1 9223372036854775807) (catch :default e (ex-message e)))])
+
+## log
+REQ: (in-ns 'vs.core) 
+  R: -
+  (262 ms)
+REQ: (declare long-overflow-mode long-overflow-mode--throw num-addx num-decx num-foldx num-incx num-mulx num-negx n
+  (70 ms)
+REQ: (defn num-foldx [v k]   (let [n (rt-vcount v)]     (if (< n 2)       (if (= n 0)         (if (= k 2) 1 (if (= 
+  R: -
+  (328 ms)
+REQ: (defn prog--vs-core--num-addx--0 [] 0) 
+  R: -
+  (47 ms)
+REQ: (defn prog--vs-core--num-addx--1 [a] (prog-h-cast-number a)) 
+  R: -
+  (48 ms)
+REQ: (defn prog--vs-core--num-addx--3 [a b c] (num-addx (num-addx a b) c)) 
+  R: -
+  (55 ms)
+REQ: (defn prog--vs-core--num-addx--& [v] (num-foldx v 0)) 
+  R: -
+  (46 ms)
+REQ: (defn prog--vs-core--num-subx--1 [a] (num-negx a)) 
+  R: -
+  (47 ms)
+REQ: (defn prog--vs-core--num-subx--3 [a b c] (num-subx (num-subx a b) c)) 
+  R: -
+  (55 ms)
+REQ: (defn prog--vs-core--num-subx--& [v] (num-foldx v 1)) 
+  R: -
+  (45 ms)
+REQ: (defn prog--vs-core--num-mulx--0 [] 1) 
+  R: -
+  (42 ms)
+REQ: (defn prog--vs-core--num-mulx--1 [a] (prog-h-cast-number a)) 
+  R: -
+  (46 ms)
+REQ: (defn prog--vs-core--num-mulx--3 [a b c] (num-mulx (num-mulx a b) c)) 
+  R: -
+  (53 ms)
+REQ: (defn prog--vs-core--num-mulx--& [v] (num-foldx v 2)) 
+  R: -
+  (46 ms)
+REQ: (defn num-incx [a] (num-addx a 1)) 
+  R: -
+  (49 ms)
+REQ: (defn num-decx [a] (num-subx a 1)) 
+  R: -
+  (48 ms)
+REQ: (defn long-overflow-mode [] :wrap) 
+  R: -
+  (43 ms)
+REQ: (defn long-overflow-mode--throw [] :throw) 
+  R: -
+  (42 ms)
+REQ: (in-ns 'vs.analyzer) 
+  R: -
+  (12 ms)
+REQ: (declare long-overflow-throw num-core-name num-full-name num-name num-ns? num-ovf-name num-predicate-name ovf-
+  (27 ms)
+REQ: (def long-overflow-throw (atom false)) 
+  R: -
+  (20 ms)
+REQ: (defn ovf-directive? [head]   (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (= (reader-symbol-name
+  R: -
+  (70 ms)
+REQ: (defn ovf-directive! [form]   (reset! long-overflow-throw (= (form-nth form 1) "throw"))   (make-literal-node 
+  R: -
+  (59 ms)
+REQ: (defn num-ovf-name [t]   (if (if t (deref long-overflow-throw) false)     (cond (= t "vs.core/num-add") "vs.co
+  R: -
+  (95 ms)
+REQ: (defn num-core-name [ns nm]   (if (not (vs.analyzer-scope/nsc-defs-has? ns nm))     (let [p (num-predicate-nam
+  R: -
+  (74 ms)
+REQ: (defn num-full-name [ns full]   (if (num-ns? ns)     (cond       (string-starts-with? full "clojure.core/")   
+  R: -
+  (120 ms)
+REQ: (in-ns 'user) 
+  R: -
+  (17 ms)
+REQ: (pr-str [(vs.core/num-foldx [1 2 3] 0) (vs.core/num-foldx [10 2 3] 1) (vs.core/num-foldx [2 3 4] 2) (vs.core/n
+  R: [6 5 24 0 1 -5 3.5 6 -5 24 42 42 :wrap :throw]
+  (60 ms)
+REQ: (pr-str [(try (vs.core/num-foldx [9223372036854775807 1] 0) (catch :default e (ex-message e))) (try (vs.core/n
+  R: ["long overflow" "long overflow" "long overflow" "long overflow" "Wrong number of args (0) passed to: -"]
+  (142 ms)
+REQ: (pr-str [(vs.analyzer/num-ovf-name "vs.core/num-add") (vs.analyzer/num-ovf-name nil) (deref vs.analyzer/long-o
+  R: ["vs.core/num-add" nil false]
+  (18 ms)
+REQ: (defn w0 [x] [(+ x (first [1])) (- x) (inc x) (* x 2) (vs.core/long-overflow-mode)]) 
+  R: -
+  (79 ms)
+REQ: (pr-str (try (w0 9223372036854775807) (catch :default e (ex-message e)))) 
+  R: "integer overflow"
+  (33 ms)
+REQ: (do (reset! vs.analyzer/long-overflow-throw true) (pr-str [(vs.analyzer/num-core-name (vs.analyzer-scope/nsc-n
+  R: ["vs.core/num-addx" "vs.core/num-incx" "vs.core/long-overflow-mode--throw" "byte"]
+  (53 ms)
+REQ: (pr-str [(vs.analyzer/num-ovf-name "vs.core/num-add") (vs.analyzer/num-ovf-name "vs.core/num-sub") (vs.analyze
+  R: ["vs.core/num-addx" "vs.core/num-subx" "vs.core/num-mulx" "vs.core/num-incx" "vs.core/num-decx" "vs.core/num-div" true]
+  (30 ms)
+REQ: (defn t1 [x] (+ x (first [1]))) 
+  R: -
+  (64 ms)
+REQ: (defn t2 [x] (- x)) 
+  R: -
+  (61 ms)
+REQ: (defn t3 [x] (inc x)) 
+  R: -
+  (59 ms)
+REQ: (defn t4 [x] (* x 2)) 
+  R: -
+  (60 ms)
+REQ: (defn t5 [x] (dec x)) 
+  R: -
+  (59 ms)
+REQ: (defn t6 [] (vs.core/long-overflow-mode)) 
+  R: -
+  (61 ms)
+REQ: (pr-str [(t1 5) (t3 5) (t4 5) (t5 5) (t6) (t1 1.5) (try (t1 9223372036854775807) (catch :default e (ex-message
+  R: [6 6 10 4 :throw 2.5 "long overflow" "long overflow" "long overflow" "long overflow" -9223372036854775808 -9223372036854775808 6]
+  (3368 ms)
+REQ: (pr-str (try (reduce + [9223372036854775807 1]) (catch :default e (ex-message e)))) 
+  R: "long overflow"
+  (1081 ms)
+REQ: (pr-str (try (t2 5) (catch :default e (ex-message e)))) 
+  E: 136 5 0 0 0 vs.core/num-subx
+  (792 ms)
+REQ: (do (reset! vs.analyzer/long-overflow-throw false) (pr-str [(vs.analyzer/num-core-name (vs.analyzer-scope/nsc-
+  R: ["vs.core/num-add" "vs.core/long-overflow-mode"]
+  (45 ms)
+REQ: (defn w1 [x] (+ x (first [1]))) 
+  R: -
+  (825 ms)
+REQ: (pr-str [(deref vs.analyzer/long-overflow-throw) (try (w1 9223372036854775807) (catch :default e (ex-message e
+  R: [false "integer overflow"]
+  (579 ms)
+vs-embed-native: record 147 477 B 00b2e00a1cd8 cache-hit emit 0 us cc 0 us dlopen 40 us
+vs-embed-native: record 145 685 B d06a1869c6cd cache-hit emit 0 us cc 0 us dlopen 29 us
+vs-embed-native: records 148: 148 from the cache, 0 built at load, 0 interpreted (0 promoted, 0 functions swapped; tier native, promote at 1000)
+
+real	0m9.514s
+user	0m0.365s
+sys	0m0.102s
+rc=0
+
+## the vs.-namespace guard (n2/an3all.req's check block, then its answer)
+(spit "an3.txt" (pr-str (let [u (vs.analyzer-scope/nsc-new nil) v (vs.analyzer-scope/nsc-new "vs.lib.x") f (fn [] [(vs.analyzer/num-core-name u "+") (vs.analyzer/num-core-name u "dec") (vs.analyzer/num-full-name u "clojure.core/*") (vs.analyzer/num-full-name u "vs.core/long-overflow-mode") (vs.analyzer/num-core-name u "/") (vs.analyzer/num-core-name v "+") (vs.analyzer/num-full-name v "clojure.core/inc") (vs.analyzer/num-full-name v "vs.core/long-overflow-mode")])] [(f) (do (reset! vs.analyzer/long-overflow-throw true) (f)) (do (reset! vs.analyzer/long-overflow-throw false) (f))])))
+
+rc=0
+[["vs.core/num-add" "vs.core/num-dec" "vs.core/num-mul" "vs.core/long-overflow-mode" "vs.core/num-div" "vs.core/num-add" "vs.core/num-inc" "vs.core/long-overflow-mode"] ["vs.core/num-addx" "vs.core/num-decx" "vs.core/num-mulx" "vs.core/long-overflow-mode--throw" "vs.core/num-div" "vs.core/num-add" "vs.core/num-inc" "vs.core/long-overflow-mode"] ["vs.core/num-add" "vs.core/num-dec" "vs.core/num-mul" "vs.core/long-overflow-mode" "vs.core/num-div" "vs.core/num-add" "vs.core/num-inc" "vs.core/long-overflow-mode"]]

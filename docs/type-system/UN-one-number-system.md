@@ -158,7 +158,7 @@ differs, and each difference is named D1–D6 below.
 | compares | `<` `>` `<=` `>=` of longs, of doubles, mixed | as the JVM | `i64.lt_s` … `f64.lt` … (a long converted) | — |
 | doubles | `+ - * /` of doubles, a long operand converted | IEEE binary64 | `f64.add` … `f64.div` | — |
 | | `(/ x 0)`, x the boxed double 0.0 · `(/ -1.0 0.0)` | ##NaN · ##-Inf | `f64.div` | ArithmeticException "Divide by zero" for the boxed operand; ##-Inf for the primitive one (D2) |
-| | `(max 1.0 ##NaN)` · `(max -0.0 0.0)` · `(min -0.0 0.0)` | ##NaN · 0.0 · 0.0 | `f64.max` / `f64.min` | — |
+| | `(max 1.0 ##NaN)` · `(max -0.0 0.0)` · `(min -0.0 0.0)` | ##NaN · 0.0 · -0.0 | `f64.max` / `f64.min` | `(min -0.0 0.0)`: 0.0 for the boxed operand, -0.0 for the primitive one (corrected at N.2: the cell read 0.0, the boxed JVM's answer, where `f64.min`'s is -0.0, as `un_semantics_test.vs` pins) |
 | conversions | `(double 9007199254740993)` | 9.007199254740992E15 | `f64.convert_i64_s` | — |
 | | `(long 1.9)` · `(long -1.9)` · `(long ##NaN)` | 1 · -1 · 0 | `i64.trunc_sat_f64_s` | — |
 | | `(long 1e19)` | 9223372036854775807 | `i64.trunc_sat_f64_s` | IllegalArgumentException "Value out of range for long: 1.0E19" (D3) |
@@ -209,6 +209,10 @@ Code that wants bytes calls a byte function by name (§2.3). Nothing else in the
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
 
 ### 2.2 The fast path, op by op (owner: this unit; `jit_wasm.vs`, twins in `backend.vs`)
+
+**AS BUILT (N.2, §9):** the slow arms call the node's own callee over boxed operands, not `$div0` / `$lovf` / `$iovf`;
+the exact functions and `==` / `double` are read by their resolved names (ops 70–78), not routed by the analyzer. The
+cells below that the first probe pair does not carry are listed in §9 N.2 "Not in this list".
 
 Operands typed long (`i64` locals `a`, `b`) or double (`f64` locals `x`, `y`). "Today" names the function that writes it;
 "change" is this unit's edit. `$div0`, `$lovf`, `$iovf` are the kernel exports of §2.4; each raises its exception and
@@ -276,6 +280,9 @@ call; under D1 only the named checked functions pay it.
 
 ### 2.3 New core vocabulary and the checked functions (owner: this unit; `src/vs/core.vs`, `analyzer.vs`)
 
+**AS BUILT (N.2, §9):** no analyzer route for the exact functions and no `vs.core/num-intx`; the rung types the
+resolved names over proven longs and every other operand takes the shims as today.
+
 **The byte functions** the compiler and the toolchain call by name, once their namespaces read chars:
 
 ```
@@ -313,6 +320,9 @@ is now the same as the plain operator's.
 
 ### 2.4 The kernel changes (owner: this unit; `src/vs/kernel/wasm/program_runtime.vs`, a kernel port)
 
+**AS BUILT (N.2, §9):** the rows and mode 0 as below; no `rt-div0` / `rt-lovf` / `rt-iovf` export (no slow arm calls
+one); `n_maxmin` answers `f64.max` / `f64.min` on a tie of two Doubles.
+
 - **The rows answer the table**, so an untyped operand answers what a typed one does: `num-add/2`, `num-sub/2`,
   `num-mul/2`, `num-inc/1`, `num-dec/1` (`fa3add` … `fa3dec`, 4299-4310) call `n_arith` with mode 2 (wrap), not 0;
   `num-sub/1` (`fa3neg`, 4315) `n_neg` mode 2. `num-int/1` (`fa3int`, 4334) wraps a long and saturates a double;
@@ -339,6 +349,10 @@ the same way), `-e`'s parse (280-286, today `quiet-spec` only) and the `bench` v
 refused as an unknown value. `help.vs` (`vs compile …` at 26) names it on each verb. The parsed value goes into the
 verb's opts as `:long-overflow` (`"wrap"` when absent), and from there into the compile's `flags` map
 (`compile-file*`, build.vs:2186: `{:smap … :debug … :validate …}`).
+
+**AS BUILT (N.2, §9): the mode reaches the compiler as a directive form, `(--vs-long-overflow "throw")`, that the front
+writes first in the composed text (the dialect's mechanism), not as the launch word described next; the throw mode's
+operators are `vs.core/num-addx` … `num-decx` in both positions, not `checked-+` …; `long-overflow-mode` is a call.**
 
 **How it reaches the compiler.** Not through `guest-env-args` (build.vs:250-260) or `guest-switches` (262-265): those
 are `System/getenv` reads, the path U8 §1 measured not reaching the compiler, and PLAN §3a rules the mode out of it. A
@@ -851,3 +865,143 @@ link does. The test turns green on the pair that lands these records.
 **For the coordinator's landing:** the records of the eight definitions (this box's `vs build` does not bank them,
 N.0 b), the release delta, and a `toolchain/core-set.tsv` row for each name once the compiler or the toolchain calls
 it (N.4–N.6; until then they sit in the lib module, as `clojure.string/last-index-of` does today).
+
+### N.2, 2026-12-11 (3:16 PM – 4:06 PM ET): L1's probe pair, the change list frozen
+
+Receipt: `docs/receipts/2026-12-11-unit-n-l1/`. Branch `ts/unit-n`. **No pair was built here** (N.0 b: this box's
+`vs build` banks no records), so nothing below is measured on the new emitter; what was checked, and how, is named
+under "Checked here".
+
+**Read first, from the shipped emitter's own output** (`shipped-emitter-*.txt`: the dev image's `vs.wasm.backend`
+driven over each row's body):
+- `+ inc *` of proven longs are the checked sequence everywhere, a loop counter under a literal bound included.
+- **A defect in the shipped pair:** unary minus's overflow arm boxes the constant 0, not x, into the one-operand row
+  (`w5-emit-rung-neg` passed `sargc 1`, which boxes `s0`; the operands are `(0, x)`). `(- x)` of `Long/MIN_VALUE` in a
+  typed frame calls `(num-sub 0)`, which answers 0 and does not throw, and runs into the `unreachable` behind it.
+  Read from the emitted form, not run. Fixed in both emitters (`sargc 3`: the row takes `s1`).
+- `bits-64`: the three-operand `bit-xor` leaves the rung (`u/d3`, a scope an iteration); the same step written as two
+  nested calls is typed. `eqeq-mixed`, `dbl-math`, `long->double`, `double->long`: `==`, `/`, `double` and `long` of a
+  Double are row calls over boxes. `quot-long`: typed already, with `r/so` / `r/sc` around it every iteration.
+
+**The change list** (everything the pair carries; five files).
+
+`src/vs/kernel/wasm/program_runtime.vs` (a kernel port; `scripts/dsl-port-gate program-runtime` GREEN, 1,426,743 B):
+1. Rows `num-add/2` `num-sub/2` `num-mul/2` `num-inc/1` `num-dec/1` call `n_arith` mode 2 (wrap) and `num-sub/1`
+   `n_neg` mode 2. Mode 0 ("integer overflow" on `+ - *`) is deleted from `l_addsub`, `l_mul` and `n_neg`; its four
+   internal callers (`n_qr`'s ratio arm, `n_mod`, `n_abs`, `rk_swap_add2`) moved to mode 2.
+2. `n_icast` (`num-long` `num-int` `num-short` `num-byte`): a Long wraps to the width; a Double saturates
+   (`trunc_sat`, NaN 0) and then wraps to the width; BigInt, Ratio and BigDecimal keep Clojure's range throws.
+3. `n_maxmin`: two Doubles that tie answer `f64.max`'s / `f64.min`'s operand (`(min -0.0 0.0)` is -0.0). §2.1's table
+   said 0.0 there, which is the boxed JVM's answer and not the instruction's; the row is corrected below. MEASURED on
+   the shipped pair (`bin/vs -e`, 4:07 PM ET): `[(min -0.0 0.0) (max -0.0 0.0) (min 0.0 -0.0) (max 0.0 -0.0)]` is
+   `[0.0 0.0 -0.0 -0.0]` (a tie answers the second operand); this item makes it `[-0.0 0.0 -0.0 0.0]`.
+
+`src/vs/analyzer.vs`:
+4. THE OVERFLOW MODE: `long-overflow-throw` (an atom), `ovf-directive?` / `ovf-directive!` (the form
+   `(--vs-long-overflow "throw")`, read beside the dialect directive in `vs-analyze`), `ovf-throw?` (never in a `vs.`
+   namespace), `num-ovf-name`. Under the mode `num-core-name` and `num-full-name` route `+ - * inc dec` to
+   `vs.core/num-addx` `num-subx` `num-mulx` `num-incx` `num-decx`, in call position and as values, and
+   `vs.core/long-overflow-mode` to `vs.core/long-overflow-mode--throw`.
+
+`src/vs/core.vs`:
+5. `num-foldx`, the `prog--vs-core--num-addx--0/--1/--3/--&`, `num-subx--1/--3/--&`, `num-mulx--0/--1/--3/--&`
+   arities over the kernel's `/2` rows, `num-incx`, `num-decx`, `long-overflow-mode` (`:wrap`),
+   `long-overflow-mode--throw` (`:throw`), two `;;@arity` rows.
+
+`src/vs/jit_wasm.vs` and its twins in `src/vs/wasm/backend.vs`:
+6. **Wrap by default.** `w5-range-safe-env?` answers true for every node whose callee is not one of the five `num-*x`
+   names (`w5-ovf-checked?`), so ops 1–5 and unary minus emit the bare `i64.add` / `sub` / `mul`. T1's door asks the
+   same question (`w5-emit-t1-door`, `d-t1-door`). The checked sequence, E1's window and F3r's proof stay, and serve
+   the throw mode's names and the exact functions.
+7. **The exact functions**, ops 70–75: `clojure.math/add-exact` … `negate-exact` and `java.lang.Math/addExact` …
+   `negateExact` by their resolved names, typed for proven longs only (`w5-emit-rung-exact`, `d-rung-exact`).
+8. **Unary minus's slow arm** (the defect above): `w5-emit-long-checked` / `d-long-checked` `sargc 3`.
+9. **N-ary `bit-and` `bit-or` `bit-xor`**: typed at two or more operands, emitted as the left fold.
+10. **THE DOUBLE EDGE**: op 76 `/` with a Double operand (`f64.div`, a long operand converted); op 77 `(double x)`
+    (`f64.convert_i64_s`; the names `double` and `vs.core/num-double`); op 78 `(== a b)` as a test (`i64.eq`, or
+    `f64.eq` over both as f64), with its two boolean-boxing consults (`w5-nilbool-node?`, `w6nb-call-hit?`).
+11. **Casts**: `(long x)` of a rung Double is `i64.trunc_sat_f64_s` (op 32; K8's raw-then-boxed admits it);
+    `vs.core/num-ulong` joins op 32 and `vs.core/num-int` op 33 (a long operand: its low 32 bits sign-extended).
+12. **Purity** (`w5-sc-numeric-call?`): ops 76–78 are numeric calls; so is `rem` / `quot` / `mod` of two proven longs
+    with a variable divisor (`w5-sc-div-call?`), whose one cold arm is a call that never returns. T2 kept that scope
+    ("it can throw") six days before P ruled such an arm pure (THE CALL THAT NEVER RETURNS, 2026-12-08); the checked
+    `+`'s overflow arm has run under an elided scope the same way since F3. This is the change with the least
+    precedent in the list: if a zero divisor in a scope-free loop misbehaves on the pair, it is this line.
+13. K8 (`w5-rung-boxed-op?`) admits op 76.
+14. **`unchecked-multiply-int`'s typed arm** (op 34; `w5-emit-rung-int-long`, `d-rung-int-long`): `i32.mul` of the two
+    operands' low words, sign-extended, and nothing else. The shipped arm tested both operands against the int range
+    and, past it, called the row for its cast's throw and then `unreachable`. Item 2 makes that cast wrap, so the row
+    would have returned and the frame trapped. Found on the last pass by reading every `drop` + `unreachable` site
+    against items 1–2 (five in `jit_wasm.vs`: the checked sequence, this one, the zero divisor, two no-return calls).
+
+`src/vs/core.vs`, the library's own casts:
+15. `prog-h-long-cast`, called by `prog-h-int-cast` in place of `(num-long x)`. An int PARAMETER's cast (`subvec`,
+    `drop` of a vector, …: `prog-h-int-cast`'s seven callers) keeps Clojure's refusal of a Double past the long range,
+    which the `num-long` row gave it until item 2. The test runs only for a Double. Pinned already by
+    `test/vs/pkt_b3_bodies_test.vs` `subvec-int-casts` and `test/vs/pkt_b3_fixes_test.vs`
+    `drop-a-vector-past-the-int-range`, which therefore do not change answer.
+
+Named, not changed: the kernel's MMAP operand casts (`mm_a`, `mm_v`) go through `n_icast 64`, so a Double address or
+value past the long range saturates where it threw. A non-number is refused as before.
+
+**Where this differs from §2, and why** (the sections above are marked AS BUILT where they changed):
+- §2.3 / §2.4a named new operators `vs.core/checked-+` … for the throw mode's value position. Built: the kernel's
+  existing `num-addx` `num-subx` `num-mulx` rows gain the other arities in core.vs and are the throw mode's operators in
+  both positions. One set of names, no new operator, and the rung reads them as ops 1–5 (the same emitter).
+- §2.3 routed `clojure.math/*-exact` and `Math/*Exact` in the analyzer and added `vs.core/num-intx`. Built: the rung
+  reads the resolved names (as it reads `java.lang.Long/bitCount`), so an untyped operand takes the shims exactly as
+  today and no shadowing rule is needed. `Math/toIntExact` is not typed (StrictMath.vs's compare and throw stands).
+- §2.2 / §2.4 exported `rt-div0` `rt-lovf` `rt-iovf` for the slow arms. Built: each slow arm calls the node's own
+  callee over boxed operands, as every existing slow arm does. No new kernel export, no ABI row.
+- §2.2 routed `==` to a rung-visible `vs.core/num-equiv`. Built: the rung reads the bare name `==` (and `double`).
+  Ops 76–78 are typed only in a frame something else made a rung frame (they are not `w5-rung-num-op?`): a frame
+  whose only numeric call is `==` or `double` stays as it is, so no marked corpus frame changes class before N.6.
+- **§2.4a carried the mode as a session launch word, `ovfthrow`.** Built: the front writes the directive form first in
+  the text it composes, the mechanism the CLJS dialect already uses (`(--vs-dialect …)`, analyzer.vs
+  `dialect-directive!`). Reasons: no boot.vs change and no second kernel module in the pair; a compile reads its mode
+  from the text its key is computed over; a resident session compiles programs of either mode. What it costs: a
+  session that compiled a `throw` program keeps the mode until a directive says otherwise, so the guard is `ovf-throw?`
+  (no `vs.` namespace is ever routed) and the front writes the directive on every `throw` compile. `un_mode_test.vs`
+  `the-session-word-exists` pins `"ovfthrow"` in boot.vs: that row is restated with the front change (it pins the
+  directive in analyzer.vs instead), with this paragraph as its reason. **This is the one design point changed
+  against a written test; if the coordinator rules for the launch word, the cost is a boot.vs word, a kernel Var and
+  a row, and the analyzer's atom read becomes that row.**
+- `(vs.core/long-overflow-mode)` is a call of a one-keyword function, not a constant the emitter folds.
+
+**Checked here.** Tier 1 GREEN on the tree. The kernel port emits and assembles. The core.vs and analyzer.vs forms
+load in a dev session and answer (`session-mode-check.txt`): the folds, the five throws ("long overflow"), the
+routing under and after the mode, session-compiled functions throwing on `+ inc * dec`, a `vs.` namespace never
+routed. Every changed emitter form loads in a dev session, and the op table answers the new names
+(`emitter-load-check.txt`). Item 15 answers in a dev session as its two tests pin (`library-cast-check.txt`; on the
+dev image's old kernel, so it shows the helper's own refusal and message, not the saturating row behind it).
+
+**Not checked, and why.** The emitter edits have not run: a form compiled by the session cannot call an image member
+of four or more arguments by name (measured: "Wrong number of args (4) passed to a fn"), and every emitter form does.
+The kernel rows were assembled, not executed. So the pair is the first execution of items 1–3 and 6–14.
+
+**What the pair must show** (the commands; the board's numbers are unknown until they run):
+- `bin/vs test test/xfail/type-system/un/un_semantics_test.vs`: every deftest but the ones named under "Not in this
+  list". The throw mode before the front change: a program whose first form is `(--vs-long-overflow "throw")`.
+- `bin/vs bench test/perf/scoreboard/num_rows.clj`: the rows whose emitted form changes are `add-long` `mul-long`
+  `rem-mod` (bare ops), `add-exact` (the checked sequence in place of three shim frames), `bits-64` (typed),
+  `eqeq-mixed` `dbl-math` `long->double` `double->long` (typed, no box, no scope), `quot-long` (no scope).
+  `mul-unchecked` (×3.6) is already the bare `i64.mul`; nothing here changes it and its cause is not known.
+- The tests of §3 N.2 item 4 change answers on this pair (the old throw "integer overflow" is gone); they are restated
+  on this branch before the landing, not before the probe.
+- A record compiled by the old emitter must not link against the new kernel: its checked sequence calls a row that
+  now returns, then `unreachable`. Every cache is keyed by the builder, so this needs nothing but is named.
+
+**Not in this list** (§3 N.2's list minus the above; each is unwritten, not staged):
+- The guarded unbox for untyped operands: `add-boxed` ×36.9, `dbl-boxed` ×146, `eq-boxed` ×38.5 do not move on this
+  pair. T1's door unboxes a Long in i32 and leaves the loop for anything else; the rows' longs are past i32 and their
+  doubles are FLOAT64 blocks. It is an extension of T1's two-copy loop, and it is not something to write without a
+  pair to run it on.
+- `/` of two longs and the kernel's small-Ratio path: `div-ratio` ×106 does not move.
+- `=` of a long and a Double as the constant, `short` `byte` `abs` `bit-set/clear/flip/test`, `unchecked-*-int`,
+  `+'`, Double `max` / `min`, `quot` / `rem` of Doubles as typed arms: each still answers through its row, correctly.
+- The front's `--long-overflow` option, its keys, the record's `overflow throw` line and tier 3's second run
+  ([packs]: after this pair, as §3 item 5 sequences it), the restated tests (item 4) and docs/semantics.md (item 6).
+
+So this pair is not the whole of L1: a second pair carries the guarded unbox and the long `/`, written against this
+one. That is two builds where §3 planned one; the reason is named above (the first cannot be run here before it is
+built), and it is charged to this lane.
