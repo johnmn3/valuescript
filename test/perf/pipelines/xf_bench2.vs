@@ -5,6 +5,11 @@
 ;;   vs compile test/perf/pipelines/xf_bench2.vs -o xf_bench2.wasm
 ;;   wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ xf_bench2.wasm
 ;;
+;; RE-MEASURED 2026-12-11 5:49-6:00 PM ET on the shipped pair of main 118cc688a50 (`bin/vs run`, 4 cores), with the
+;; sink-alone rows added for type-system unit 5: the rows are docs/receipts/2026-12-11-type-system-phase0/README.md §7
+;; and u5-step0-rows.txt, the bar and the expected delta per row docs/type-system/U5-fused-pipelines.md §5.1. The block
+;; below is the 2026-11-05 measurement the transducers doc cites; it is history, not this pair's numbers.
+;;
 ;; MEASURED 2026-11-05 2:05-2:08 PM ET, pair e000a1ff8, wasmtime 45.0.1, 4 cores, 15 GB, no mesh host; compile 7.1 s warm:
 ;;   SIZE 100000
 ;;   ROW loop-fnval n=100000 result=2500000000 ms=87 alloc=11195040 freed=11066464 kept=128576 pages=785
@@ -57,6 +62,14 @@
 ;; what into [] costs when built with a transient
 (defn v-into-transient [n]
   (count (persistent! (transduce (comp (filter even?) (map inc)) conj! (transient []) (range n)))))
+;; THE SINK ALONE, as a transient (type-system unit 5, docs/type-system/U5-fused-pipelines.md §5): into-transient's
+;; outputs conj!'d into one transient and sealed once — no source carrier, no stage engine, no reducing-fn call. What
+;; the transient spelling of the vector sink costs by itself; xf_bench.vs's `sink-alone` is the builder spelling.
+(defn v-sink-alone-transient [n]
+  (loop [i 0 t (transient [])]
+    (if (< i n)
+      (recur (inc i) (if (even? i) (conj! t (inc i)) t))
+      (count (persistent! t)))))
 ;; a user transducer (a fn of rf) through the same pipeline: the fn-transducer protocol
 (defn v-transduce-user-xf [n]
   (transduce (comp (filter even?) (fn [rf] (fn ([] (rf)) ([a] (rf a)) ([a x] (rf a (inc x)))))) + 0 (range n)))
@@ -70,6 +83,7 @@
   (measure "count-lazy" n v-count-lazy)
   (measure "transduce-fn" n v-transduce-fn)
   (measure "into-transient" n v-into-transient)
+  (measure "sink-alone-transient" n v-sink-alone-transient)
   (measure "transduce-user-xf" n v-transduce-user-xf))
 
 (m/lap!)

@@ -1400,6 +1400,17 @@
 ;; auto-par-fuse escape valve + diagnostic
 (defn expand-no-fuse [e] e)
 
+;; pipeline-explain -- type-system unit 5's certificate reader (docs/type-system/U5-fused-pipelines.md §2.2, §2.3):
+;; (pipeline-explain FORM) answers, quoted, the vector of the pipeline descriptions of every site in FORM, in walk
+;; order, as the fused fold's walk plans them at that position; FORM is never evaluated. THE WALK answers it
+;; (analyzer.vs pl-explain, called from f1-walk: the form is replaced before any macro is expanded). This expander is
+;; what is left where no walk reached the form — a compiler namespace, a namespace that opted out of the walk, VS_F1=0
+;; or VS_PIPE=0, a form the walk does not enter (an `is`, a user macro's argument): one refusal that says so. Its
+;; argument is not read and not evaluated.
+(defn expand-pipeline-explain [e]
+  (-list2 (-sym "quote")
+          (-vec1 (-make-map (-vec4 (vs.reader-host/keyword "pipeline" "vs") 1 (-kw "refused") (-kw "not-walked"))))))
+
 ;; auto-explain -- the fusor's Diagnostic band (GAP-AP-15; L06 C6). VSv1's
 ;; contract (a8f515179^:src/vs/macros.js:2402-2411: "return the rewritten
 ;; form as data. Walks the body once, then quotes the result"): (auto-explain
@@ -3059,7 +3070,8 @@
         head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
     ;; a quoted form, and a `(no-fuse …)` one — the escape valve (docs/test-plans/reader-analyzer-test-plan.md T1.2;
     ;; `expand-no-fuse` is the identity) — are not entered: nothing under them is rewritten (L11 C3)
-    (if (or (-val-eq head-name "quote") (-val-eq head-name "no-fuse") (-val-eq head-name "syntax-quote"))
+    (if (or (-val-eq head-name "quote") (-val-eq head-name "no-fuse") (-val-eq head-name "syntax-quote")
+            (-val-eq head-name "pipeline-explain"))
       form
       (if (-val-eq head-name "->>")
         (if (< n 2)
@@ -3285,6 +3297,9 @@
         ps
         nil))
     nil))
+;; -f1-beta as a question the analyzer asks (analyzer.vs pl-laws: a pipeline's description lists :law/beta exactly where
+;; this emitter inlines a fn literal)
+(defn f1-beta? [g arity] (not (nil? (-f1-beta g arity))))
 ;; [p0 a0 p1 a1 …]
 (defn- -f1-pairs [ps args]
   (let [n (vs.form-runtime/formCount ps)]
@@ -3887,6 +3902,72 @@
                             (-f1-head cx (-f1-body cx 0 i acc (-list3 (-sym "+") i st)) (-f1-exit cx acc))
                             (-f1-exit cx acc))))))
 
+;; ── THE KNOWN CURSOR (type-system unit 5, step 3: docs/type-system/U5-fused-pipelines.md §2.4, §2.9) ──
+;; Past F1's ten elements the spec carries: [10] the source's cursor, a string; [11] the sink (false until the unit's
+;; step 4); [12] the exit ("none" / "frame"; step 6 reads it); [13] the cursor's parts, a vector form. A site whose
+;; cursor the analyzer knows (analyzer.vs pl-cursor) is ONE arm with no door in front of it. "dispatch", or a spec of
+;; ten elements, is the door chain of auto-walk-fold, unchanged.
+;;
+;; "range": clojure.core's (range), (range E), (range A E) or (range A E S) written in the site.
+;; parts = [A E S dir ka ke ar]: dir "up1" (the step is 1), "up" (a literal S > 1), "down" (a literal S < 0) or "inf"
+;; ((range): no end); ka / ke "lit" where the part is a Long literal, written in place (no evaluation), else "form":
+;; the part is bound once where X was (ra, then re: Clojure's argument order) and tested at run time; ar the written
+;; arity, "0" to "3". The counter loop runs when every bound part is an int — (int? …), then (long …), so lo, en and
+;; the counter are rung longs (THE RANGE ARM IN THE RUNG above; a bound read from a let temp that is not spelled
+;; (long …) boxes the counter every step: analyzer.vs THE BOUND IN PLACE). Its elements are A, A + S, … below (above)
+;; E — (range A E S)'s for Long parts, in order — and no carrier, chunk cell or seq is built. The counter cannot
+;; overflow: with the step 1, i < en so i + 1 <= en; a written S is admitted only with A, E and S Long literals that
+;; fit i32 (the analyzer's test). Any other part value (a Double, a Ratio, a BigInt, not a number) takes arm 3 over
+;; (clojure.core/range ra re), built then from the values already evaluated: today's elements and today's exceptions.
+(defn- -f1-armr [cx parts ra re init]
+  (let [k (-fnth cx 3) lo (-f1-t "lo" k) en (-f1-t "en" k) i (-f1-t "i" k) acc (-f1-t "acc" k)
+        a (-fnth parts 0) e (-fnth parts 1) s (-fnth parts 2) dir (-fnth parts 3)
+        inf (-val-eq dir "inf")
+        a-lit (-val-eq (-fnth parts 4) "lit")
+        e-lit (if inf true (-val-eq (-fnth parts 5) "lit"))
+        all-lit (if a-lit e-lit false)
+        lo-f (if a-lit a lo)
+        en-f (if e-lit e en)
+        nxt (if (-val-eq dir "up") (-list3 (-sym "+") i s) (if (-val-eq dir "down") (-list3 (-sym "+") i s) (-list2 (-sym "inc") i)))
+        step (-f1-head cx (-f1-body cx 0 i acc nxt) (-f1-exit cx acc))
+        lp (-list3 (-sym "loop") (-f1-lb cx i lo-f acc init)
+                   (if inf
+                     step
+                     (-list4 (-sym "if")
+                             (if (-val-eq dir "down") (-list3 (-sym ">") i en-f) (-list3 (-sym "<") i en-f))
+                             step
+                             (-f1-exit cx acc))))]
+    (if all-lit
+      lp
+      (let [b0 (if a-lit (-acc0) (-acc-push (-acc-push (-acc0) lo) (-list2 (-sym "long") ra)))
+            lb (-make-vector (if e-lit b0 (-acc-push (-acc-push b0 en) (-list2 (-sym "long") re))))
+            ta (-list2 (-core-sym "int?") ra)
+            te (-list2 (-core-sym "int?") re)
+            ints (if a-lit te (if e-lit ta (-list4 (-sym "if") ta te false)))
+            rng (if (-val-eq (-fnth parts 6) "1")
+                  (-list2 (-core-sym "range") re)
+                  (-list3 (-core-sym "range") (if a-lit a ra) (if e-lit e re)))]
+        (-list4 (-sym "if") ints (-list3 (-sym "let") lb lp) (-f1-arm3 cx rng init))))))
+;; "gen": clojure.core's (iterate G X0) written in the site, no mapcat step. parts = [G X0]. The element is a loop
+;; local: xp holds the element read last (X0 before any), and the next is (G xp), computed when the loop reads it —
+;; under the take guard of the loop's head, so G runs exactly as often as Clojure's Iterate runs it ("(f x) is called
+;; when the element after x is read, not before": n elements read are n - 1 calls). go is 0 until the first element is
+;; read: a trailing state of the loop, carried as the literal 1 by every recur (cx's seventh and eighth elements, THE
+;; COUNTED STEPS' own channel — no counted step addresses a trailing slot). No carrier and no seq cell is built. G is
+;; written in place when it is a symbol or a keyword, inlined when it is a beta-reducible literal of one parameter
+;; (BETA), else bound once before X0 where X was; X0 a number literal in place, else bound once.
+(defn- -f1-armg [cx gcal gbeta x0 init]
+  (let [k (-fnth cx 3) xp (-f1-t "xp" k) x (-f1-t "x" k) acc (-f1-t "acc" k) go (-f1-t "go" k)
+        sts0 (-f1-sts cx)
+        cxg (-make-vector (-acc-push (-acc-push (-acc6 (-fnth cx 0) (-fnth cx 1) (-fnth cx 2) k
+                                                         (if (> (vs.form-runtime/formCount cx) 4) (-fnth cx 4) nil)
+                                                         (-f1-flag cx))
+                                                 (-make-vector (-acc-push (-acc-into (-acc0) sts0) go)))
+                                      (-make-vector (-acc-push (-acc-into (-acc0) sts0) 1))))
+        pull (-list4 (-sym "if") (-list3 (-sym "=") go 0) xp (-f1-apply gcal gbeta (-vec1 xp)))]
+    (-list3 (-sym "loop") (-f1-lb cxg xp x0 acc init)
+            (-f1-head cxg (-list3 (-sym "let") (-vec2 x pull) (-f1-body cxg 0 x acc x)) (-f1-exit cxg acc)))))
+
 ;; (mmap/u8 (+ base off)) — the leaf's byte at off
 (defn- -f1-byte-at [base off] (-list2 (vs.reader-host/sym "u8" "mmap") (-list3 (-sym "+") base off)))
 ;; ARM 1's defn: (defn <helper> [lr acc0 fp…] …), lr the line door's parts [leaf lo hi lim] (vs.core/prog-h-line-parts: a
@@ -3925,18 +4006,20 @@
 ;; the site's let bindings in Clojure's order of evaluation (ORDER above): tb holds [temp form] or false per fn
 (defn- -f1-put [tb acc j]
   (let [p (-fnth tb j)] (if (vs.form-runtime/isVector p) (-acc-push (-acc-push acc (-fnth p 0)) (-fnth p 1)) acc)))
-(defn- -f1-bindings [mode tb init-t init s-t x]
+;; src: the source's own bindings, a vector form [temp form …] evaluated where X is (last, in both orders) — the door
+;; chain's [s X]; a known cursor's parts (THE KNOWN CURSOR below), none when every part stands in place
+(defn- -f1-bindings [mode tb init-t init src]
   (let [n (vs.form-runtime/formCount tb)
         ;; a number literal INIT stands in place (THE LITERAL SEED IN PLACE): no binding
         put-init (fn [acc] (if (number? init) acc (-acc-push (-acc-push acc init-t) init)))]
     (-make-vector
       (if (-val-eq mode "transduce")
         (let [a1 (loop [j 1 acc (-acc0)] (if (< j n) (recur (+ j 1) (-f1-put tb acc j)) acc))]
-          (-acc-push (-acc-push (put-init (-f1-put tb a1 0)) s-t) x))
+          (-acc-into (put-init (-f1-put tb a1 0)) src))
         ;; reduce: F, INIT, the steps outermost first (the last an element meets first), X
         (let [a1 (put-init (-f1-put tb (-acc0) 0))
               a2 (loop [j (- n 1) acc a1] (if (> j 0) (recur (- j 1) (-f1-put tb acc j)) acc))]
-          (-acc-push (-acc-push a2 s-t) x))))))
+          (-acc-into a2 src))))))
 ;; B1 (W3 corpus half, Landing B): the source spellings arm (a) admits. A seed spelled (split-lines s) —
 ;; clojure.string's split-lines, bare or through its str / clojure.string qualifier — is passed to the site as
 ;; (line-chunk-of s): core's door answers ONE line chunk over a leaf and split-lines itself for a rope, "" or a
@@ -3991,25 +4074,58 @@
         site-cx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 0)) (-fnth views 1)) k) nil)
                                                     (if two (-f1-t "h" k) nil))
                                          sts))
-        arms (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
-                     (-f1-arm2 site-cx s-t init-t)
-                     (-list3 (-sym "let") (-vec2 rp-t (-list2 (vs.reader-host/sym "rt-range-parts" "vs.core") s-t))
-                             (-list4 (-sym "if") rp-t
-                                     (-f1-armc site-cx rp-t init-t)
-                                     (-f1-arm3 site-cx s-t init-t))))
-        has-helper (if (or two (> (vs.form-runtime/formCount sts) 0)) false (reader-symbol? helper))
+        ;; THE KNOWN CURSOR (above -f1-armr): the spec's elements past F1's ten, read only when all four are there
+        known (> (vs.form-runtime/formCount spec) 13)
+        cursor (if known (-fnth spec 10) "dispatch")
+        parts (if known (-fnth spec 13) false)
+        rng? (-val-eq cursor "range")
+        gen? (-val-eq cursor "gen")
+        ra-t (-f1-t "ra" k)
+        re-t (-f1-t "re" k)
+        gg-t (-f1-t "gg" k)
+        gx-t (-f1-t "gx" k)
+        gg (if gen? (-fnth parts 0) nil)
+        gsym? (if gen? (or (reader-symbol? gg) (reader-keyword? gg)) false)
+        gbeta (if gen? (if gsym? false (not (nil? (-f1-beta gg 1)))) false)
+        gtemp? (if gen? (if gsym? false (not gbeta)) false)
+        gx0 (if gen? (-fnth parts 1) nil)
+        ;; the source's own bindings, made where X was: the door chain's [s X]; a range's bound parts, A before E; an
+        ;; iterate's G (unless written in place or inlined) before its X0 (unless a number literal)
+        src (cond
+              rng? (let [b0 (if (-val-eq (-fnth parts 4) "lit") (-acc0) (-acc2 ra-t (-fnth parts 0)))]
+                     (-make-vector (if (or (-val-eq (-fnth parts 3) "inf") (-val-eq (-fnth parts 5) "lit"))
+                                     b0
+                                     (-acc-push (-acc-push b0 re-t) (-fnth parts 1)))))
+              gen? (let [b0 (if gtemp? (-acc2 gg-t gg) (-acc0))]
+                     (-make-vector (if (number? gx0) b0 (-acc-push (-acc-push b0 gx-t) gx0))))
+              :else (-vec2 s-t (-f1-source x)))
+        ;; the door chain, F1's site: built only for a source the analyzer does not know
+        arms (if (or rng? gen?)
+               false
+               (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
+                       (-f1-arm2 site-cx s-t init-t)
+                       (-list3 (-sym "let") (-vec2 rp-t (-list2 (vs.reader-host/sym "rt-range-parts" "vs.core") s-t))
+                               (-list4 (-sym "if") rp-t
+                                       (-f1-armc site-cx rp-t init-t)
+                                       (-f1-arm3 site-cx s-t init-t)))))
+        has-helper (if (or two (> (vs.form-runtime/formCount sts) 0) rng? gen?) false (reader-symbol? helper))
         lp-t (-f1-t "lp" k)
-        fold (if has-helper
+        fold (cond
+               rng? (-f1-armr site-cx parts ra-t re-t init-t)
+               gen? (-f1-armg site-cx (if gtemp? gg-t gg) gbeta (if (number? gx0) gx0 gx-t) init-t)
+               has-helper
                (-list3 (-sym "let") (-vec2 lp-t (-list2 (vs.reader-host/sym "prog-h-line-parts" "vs.core") s-t))
                        (-list4 (-sym "if") lp-t
                                (-make-list (-acc-into (-acc3 helper lp-t init-t) (-fnth views 5)))
                                arms))
-               arms)
+               :else arms)
         r-t (-f1-t "r" k)
         body (if (-val-eq mode "transduce")
                (-list3 (-sym "let") (-vec2 r-t fold) (-f1-apply (-fnth (-fnth views 0) 0) false (-vec1 r-t)))
                fold)
-        site (-list3 (-sym "let") (-f1-bindings mode (-fnth views 2) init-t init s-t (-f1-source x)) body)
+        binds (-f1-bindings mode (-fnth views 2) init-t init src)
+        ;; a known cursor whose parts all stand in place, a literal INIT and no fn temp: nothing to bind, the loop alone
+        site (if (= (vs.form-runtime/formCount binds) 0) body (-list3 (-sym "let") binds body))
         exps (if bodies (-f1-expansions bodies (vs.form-runtime/formCount kinds)) nil)
         hcx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 3))
                                                      (-make-vector (loop [j 0 acc (-acc0)] (if (< j n) (recur (+ j 1) (-acc-push acc false)) acc)))) k)
@@ -8279,7 +8395,7 @@
 
 (defn- -agg-skip-head? [hn]
   (or (-val-eq hn "quote") (-val-eq hn "no-fuse") (-val-eq hn "syntax-quote")
-      (-val-eq hn "comment") (-val-eq hn "auto-explain") (-val-eq hn "is")
+      (-val-eq hn "comment") (-val-eq hn "auto-explain") (-val-eq hn "pipeline-explain") (-val-eq hn "is")
       (-val-eq hn "are") (-val-eq hn "assert")))
 
 ;; try a candidate site at `node` (the persistent! form when wrapped, else the
@@ -9067,7 +9183,7 @@
           form
           (let [head (-fnth form 0)
                 head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
-            (if (-val-eq head-name "no-fuse")
+            (if (or (-val-eq head-name "no-fuse") (-val-eq head-name "pipeline-explain"))
               form
               (if (-val-eq head-name "auto-explain")
                 (if (< (vs.form-runtime/formCount form) 2)
@@ -9181,6 +9297,7 @@
       (-val-eq name "async")           (async-core (-fnth a 0) (-tail-of a 1))
       (-val-eq name "no-fuse")         (expand-no-fuse (-fnth a 0))
       (-val-eq name "auto-explain")    (expand-auto-explain (-fnth a 0))
+      (-val-eq name "pipeline-explain") (expand-pipeline-explain (-fnth a 0))
       (-val-eq name "comment")         nil
       (-val-eq name "for")             (expand-for (-fnth a 0) (-fnth a 1))
       (-val-eq name "doseq")           (doseq-core (-fnth a 0) (-tail-of a 1))
@@ -9269,7 +9386,7 @@
      ["auto-explain" "comment" "for" "doseq" "defmulti" "defmethod" "defrecord" "extend-protocol" "in" "future"
       "spawn" "pmap" "pmap-sync" "with-out-str"])
      ["with-precision" "+>" "+>>" "x>" "x>>" "=>" "=>>" "auto>>" "auto>" "auto-walk" "auto-defn"
-      "auto-ns" "deftest"])
+      "auto-ns" "deftest" "pipeline-explain"])
      ["testing" "is" "are" "when-var-exists" "with-open" "while" "clojure.template/do-template"
       "clojure.repl/doc" "clojure.repl/dir" "clojure.repl/source" "clojure.pprint/with-pprint-dispatch"
       "clojure.pprint/pp" "clojure.pprint/formatter" "clojure.pprint/formatter-out"])
@@ -9310,6 +9427,7 @@
     (-val-eq name "with-in-str") true            (-val-eq name "time") true
     (-val-eq name "async") true                  (-val-eq name "no-fuse") true
     (-val-eq name "auto-explain") true           (-val-eq name "comment") true
+    (-val-eq name "pipeline-explain") true
     (-val-eq name "for") true                    (-val-eq name "doseq") true
     (-val-eq name "defmulti") true               (-val-eq name "defmethod") true
     (-val-eq name "defrecord") true              (-val-eq name "extend-protocol") true
@@ -9391,6 +9509,7 @@
     (-val-eq name "async")               "vs.macros/async-core"
     (-val-eq name "no-fuse")             "vs.macros/expand-no-fuse"
     (-val-eq name "auto-explain")        "vs.macros/expand-auto-explain"
+    (-val-eq name "pipeline-explain")    "vs.macros/expand-pipeline-explain"
     (-val-eq name "comment")             "vs.macros/expand-by-name"
     (-val-eq name "for")                 "vs.macros/expand-for"
     (-val-eq name "doseq")               "vs.macros/doseq-core"

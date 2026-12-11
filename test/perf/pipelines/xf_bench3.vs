@@ -7,6 +7,11 @@
 ;;   vs compile test/perf/pipelines/xf_bench3.vs -o xf_bench3.wasm
 ;;   wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ xf_bench3.wasm
 ;;
+;; RE-MEASURED 2026-12-11 5:49-6:00 PM ET on the shipped pair of main 118cc688a50 (`bin/vs run`, 4 cores), with the
+;; sink-alone rows added for type-system unit 5: the rows are docs/receipts/2026-12-11-type-system-phase0/README.md §7
+;; and u5-step0-rows.txt, the bar and the expected delta per row docs/type-system/U5-fused-pipelines.md §5.1. The block
+;; below is the 2026-11-05 measurement the transducers doc cites; it is history, not this pair's numbers.
+;;
 ;; MEASURED 2026-11-05 2:38-2:42 PM ET, pair e000a1ff8, wasmtime 45.0.1, 4 cores, 15 GB, no mesh host; compile 9.9 s warm:
 ;;   SIZE 100000 (map, string, early termination, buffering, user lazy-seq)
 ;;   ROW map-reduce-kv n=100000 result=4999950000 ms=7378 alloc=1372194752 freed=1210591392 kept=161603360 pages=16145
@@ -68,10 +73,35 @@
 ;; a user lazy-seq recursion, the shape of lazy_seq_test.vs's lz-nats
 (defn lz-nats [i] (lazy-seq (cons i (lz-nats (inc i)))))
 
+;; THE FLOOR AND THE SINK ALONE over a vector source (type-system unit 5's bar for the vec-* rows,
+;; docs/type-system/U5-fused-pipelines.md §2.6 and §5). `vec-loop`: the vector walked by index, xf's outputs summed —
+;; the cursor and nothing else. `vec-sink-alone`: the same walk, xf's outputs pushed into one builder and sealed once —
+;; no stage, no reducing fn; grown, or (`-sized`) given the output count up front. The element is read (long (nth v i)),
+;; the hand-typed chain. On this pair the hand walk is NOT the floor of a vector source: MEASURED 2026-12-11 5:54 and
+;; 5:59 PM ET, main 118cc688a50, n = 10^6 — vec-loop as (nth v i) 372 ms and 60,849,312 B; as (long (nth v i)) 206 ms
+;; and 29,906,016 B; the fused vec-transduce of the same fold (F1's arm 2, THE LONG LOOP) 12 ms and 81,552 B. So
+;; vec-sink-alone carries the hand walk's 28.3 MB over xf_bench.vs's sink-alone (96,494,272 B against 68,151,984 B for
+;; the same 500,000 outputs): read a vector row's allocation bar from xf_bench.vs's sink-alone, its time bar from here.
+(defn vec-loop [v]
+  (let [k (count v)]
+    (loop [i 0 acc 0]
+      (if (< i k)
+        (recur (inc i) (let [x (long (nth v i))] (if (even? x) (+ acc (inc x)) acc)))
+        acc))))
+(defn vec-sink-alone [v sized?]
+  (let [k (count v)]
+    (loop [i 0 b (if sized? (vs.core/rt-acc-sized (quot (inc k) 2)) (vs.core/rt-accnew))]
+      (if (< i k)
+        (recur (inc i) (let [x (long (nth v i))] (if (even? x) (vs.core/rt-accpush b (inc x)) b)))
+        (count (vs.core/rt-accvec b))))))
+
 (defn run-size [n]
   (println (str "SIZE " n))
   (let [v (vec (range n))]
     ;; a vector source
+    (measure "vec-loop" n (fn [_] (vec-loop v)))
+    (measure "vec-sink-alone" n (fn [_] (vec-sink-alone v false)))
+    (measure "vec-sink-alone-sized" n (fn [_] (vec-sink-alone v true)))
     (measure "vec-reduce-plain" n (fn [_] (reduce + 0 v)))
     (measure "vec-lazy" n (fn [_] (reduce + 0 (map inc (filter even? v)))))
     (measure "vec-transduce" n (fn [_] (transduce xf + 0 v)))
@@ -116,6 +146,9 @@
   (let [n 1000000
         v (vec (range n))]
     (println (str "SIZE " n))
+    (measure "vec-loop" n (fn [_] (vec-loop v)))
+    (measure "vec-sink-alone" n (fn [_] (vec-sink-alone v false)))
+    (measure "vec-sink-alone-sized" n (fn [_] (vec-sink-alone v true)))
     (measure "vec-reduce-plain" n (fn [_] (reduce + 0 v)))
     (measure "vec-lazy" n (fn [_] (reduce + 0 (map inc (filter even? v)))))
     (measure "vec-transduce" n (fn [_] (transduce xf + 0 v)))

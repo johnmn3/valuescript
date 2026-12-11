@@ -137,3 +137,96 @@ committed, so no tracked file carries the marker). 10^7 iterations a row after a
 
 The answers agree except one: the marked model prints add-dbl's `5000000.0` as `5000000`. The compiler and the
 toolchain are written in the marked model (all thirteen corpus files), so the compiler runs on the slow column.
+
+## 7. Unit 5, step 0 — the sink alone, the red tests, the hand shapes
+
+Step 0 of `docs/type-system/U5-fused-pipelines.md` §3, measured Fri 2026-12-11, 5:49–6:14 PM ET, on the shipped pair of
+main `118cc688a50` (linux-x86_64, 4 cores; §4 above is main `73cc31ba0f2` on another box: the bytes agree, the times
+do not, so read a delta inside one table). The raw rows of every command are `u5-step0-rows.txt`; the expected delta
+per row is the spec's §5.1.
+
+**The sink alone** — new rows in `test/perf/pipelines/xf_bench{,2,3}.vs`: the outputs of the `into-xf` row pushed
+into one builder (or one transient) and sealed once, with no source carrier, no stage and no reducing fn. n = 10^6,
+500,000 outputs:
+
+| row | ms | bytes allocated | is |
+|---|---|---|---|
+| `loop` | 0 | 3,104 | the floor of a scalar sink |
+| `sink-alone` | 182 | 68,151,984 | the vector sink, grown (136 B an output) |
+| `sink-alone-sized` | 161 | 66,574,400 | the vector sink, sized up front (133 B an output) |
+| `sink-alone-transient` | 186 | 68,152,560 | the same as a transient |
+| `vec-loop` | 206 | 29,906,016 | a vector walked by hand, `(long (nth v i))` |
+| `vec-sink-alone` / `-sized` | 393 / 374 | 96,494,272 / 96,477,280 | that walk into the builder |
+
+A hand walk of a vector is not the floor of a vector source on this pair: `vec-transduce`, the fused fold of the same
+elements, runs in 12 ms and 81,552 B. So a vector row's allocation bar is `sink-alone`'s and `vec-sink-alone` is only
+its time bar. Sizing the builder saves 1,577,584 B of 68.2 MB (2.3 %) and 21 ms.
+
+**The pipeline rows at main `118cc688a50`**, n = 10^6 unless noted (`bin/vs run` of each bench, one after another):
+
+| row | ms | bytes | row | ms | bytes |
+|---|---|---|---|---|---|
+| `transduce` | 1 | 5,664 | `reduce-range` | 1,248 | 281,680 |
+| `eduction` | 1 | 5,792 | `reduce-eager-vec` | 824 | 148,242,896 |
+| `sequence` | 1 | 5,696 | `count-sequence` | 2,431 | 208,884,592 |
+| `thread-last` | 1 | 5,952 | `count-lazy` | 7 | 85,392 |
+| `lazy-nested` | 2 | 5,952 | `transduce-fn` | 329 | 30,954,368 |
+| `into-xf` | 232 | 68,155,216 | `into-transient` | 224 | 68,155,216 |
+| `filterv-mapv` | 775 | 154,409,120 | `transduce-user-xf` | 1,171 | 92,730,368 |
+| `vec-lazy` (xf_bench) | 2,217 | 261,487,808 | `vec-into-xf` | 896 | 68,156,304 |
+| `thread-last-nofuse` | 3,490 | 336,336,320 | `vec-sequence-twice` | 2,343 | 162,805,664 |
+| `seq-walk` | 2,741 | 278,530,912 | `vec-reduce-plain` | 17 | 286,480 |
+| `hold-head` | 3,736 | 352,333,056 | `vec-lazy` (xf_bench3) | 15 | 79,856 |
+| `iterate-take-xf` | 1,528 | 61,897,696 | `mapcat-xf` | 1 | 5,504 |
+| `iterate-take-lazy` | 19,937 | 2,459,799,072 | `partition-all-lazy` / `-xf` | 3,483 / 1,522 | 510,763,040 / 196,847,168 |
+| `map-reduce-kv` (10^5) | 75 | 11,519,808 | `str-lazy-count` (10^5) | 171 | 15,047,216 |
+| `map-reduce-entries` (10^5) | 208 | 127,340,480 | `str-transduce-count` (10^5) | 268 | 19,774,464 |
+| `map-transduce-vals` (10^5) | 1,167 | 625,129,120 | `cat-xf` (10^5) | 616 | 157,733,248 |
+| `map-lazy-vals` (10^5) | 1,090 | 625,119,264 | `lz-nats-take-reduce` (10^5) | 2,285 | 261,399,296 |
+
+`into-xf` is already within 3,232 B of `sink-alone` (and `into-transient` within 2,656 B of `sink-alone-transient`):
+F1's `into` allocates its sink and a constant. The early-exit rows over a 10^8 range (`take10-*`, `first-filter-*`)
+are 0 ms and 5,408–5,792 B.
+
+**The red tests before any unit 5 code**: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v`, 6:01 PM ET, wall
+281 s, exit 1, `VS-TEST: files=5 pass=0 fail=4 walled=1`:
+
+| file | result |
+|---|---|
+| `u5_certificate_test.vs` | walled: compile rc 75, `Unable to resolve symbol: pipeline-explain in this context` |
+| `u5_early_exit_test.vs` | 8 passed, 8 failed |
+| `u5_legality_test.vs` | 119 passed, 2 failed |
+| `u5_map_entries_test.vs` | 8 passed, 4 failed |
+| `u5_sink_only_test.vs` | 18 passed, 11 failed |
+
+**The hand shapes** — `u5-hand-shapes.vs`: each early-exit site of `u5_early_exit_test.vs` and four bench sites as
+written (`e-`, `w-`), beside the loop unit 5's step 3 emits for it, written by hand (`h-`); every pair answers the
+same. Allocation counts are blocks for one call (`vs.core/start-alloc-tracking`).
+
+| site, as written | allocations (as written) | the counter loop by hand |
+|---|---|---|
+| `(transduce (comp (map inc) (take 5)) + 0 (range n))`, n = 10^4 / 10^8 | 26 / 30 | 7 / 7 |
+| `(reduce + 0 (take-while #(< % 10) (map inc (range n))))`, 10^4 / 10^8 | 25 / 30 | 7 / 7 |
+| `(reduce (fn [a x] (if (> x 40) (reduced a) (+ a x))) 0 (map inc (range n)))`, 10^4 / 10^8 | 31 / 36 | 12 / 12 |
+| `(first (filter #(> % 1000) (map inc (range n))))`, 10^4 / 10^7 | 31 / 36 | 12 / 12 |
+| `(transduce (comp (map inc) (take n)) + 0 (iterate inc 0))`, n = 5 / 50 | 55 / 52 | 7 / 7 |
+| `(reduce + 0 (filter even? (map inc (range n))))`, n = 10^6 | 39, 1 ms | 9, 0 ms |
+| `(reduce + 0 (range n))`, n = 10^6 | 702, 1,673 ms | 9, 0 ms |
+| `(transduce (take n) + 0 (iterate inc 0))`, n = 10^6 | 1,934,145, 1,411 ms | 9, 0 ms |
+| `(reduce + 0 (take n (iterate inc 0)))`, n = 10^5 | 3,703,071, 1,796 ms | the loop of the row above |
+
+The 7, 9 and 12 do not grow with n: they are each call's constant, not examined further (the two sites whose reducing
+fn stops by `reduced` cost 5 more than the others; the spec's step 6 is where the reduced frame goes). One trap the hand
+shapes found: a take bound read from a `let` temp boxes the loop's counter every element (`h-iter-xf`, 934,474
+allocations and 177 ms at n = 10^6), while the same loop with the bound read in place allocates 9. The emitter writes
+a bound that is a symbol in place and binds any other bound form to a temp (`macros.vs` `auto-walk-fold`, the `views`
+loop), so `(take (f n))` over a counter still boxes; the range arm spells its own bounds `(long …)` for this reason.
+
+**A defect found while checking** (not fixed here): `scripts/corpus-emit <file>` reads `DIED` for every corpus file
+that holds a `declare`. On the unedited `jit/wasm_numtype.vs` at main `118cc688a50`, 6:40 PM ET:
+`scripts/corpus-emit jit/wasm_numtype.vs` → `DIED forms=50/51 … died in emit at form 1 (declare infer-call, line 57)
+(rc 0 with 1 forms unreported)`, exit 1; the compile itself ended rc 0 with a `V` row for each of the other 50 forms.
+The compile verb writes no `V` row for a `declare`, and the tool's rule is one `V` row a form read. Which of the two
+is wrong is the builder's contract to say, so it is left for the coordinator: either the verb writes the row (a
+corpus change, a landing) or the tool stops counting a `declare`. Until then a per-file check is read from its counts
+(forms emitted = forms read − the file's `declare`s, `x=0`, `gaps=0`), not from its verdict word.

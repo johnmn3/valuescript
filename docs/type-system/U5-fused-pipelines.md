@@ -375,6 +375,60 @@ VS_PIPE=0 vs compile test/perf/pipelines/xf_bench.vs -o "$SCRATCH/xf_bench_f1.wa
 jobs run alone"). The compile-time cost of the planner: the `t-edit` price row of `toolchain/prices.tsv` re-read on the
 probe pair against the shipped pair, unmeasured: phase 0 receipt.
 
+### 5.1 Step 0, measured, and the expected delta per row
+
+Measured Fri 2026-12-11, 5:49–6:14 PM ET, on the shipped pair of main `118cc688a50` (linux-x86_64, 4 cores); the
+tables and the raw rows are `docs/receipts/2026-12-11-type-system-phase0/README.md` §7 and `u5-step0-rows.txt`. Every
+"today" below is from that run, n = 10^6 unless noted. An expected delta is stated only with its basis: the bar of
+this section (bytes: `sink-alone` of the same outputs, 0 an element for a scalar sink; time: ≤ `loop` + `sink-alone`)
+applied to the measured row, or a hand shape — the loop the step emits, written by hand and measured in the same
+receipt. Where neither exists the cell says so.
+
+The bars measured: `loop` 0 ms / 3,104 B; `sink-alone` 182 ms / 68,151,984 B (500,000 outputs, 136 B an output);
+`sink-alone-sized` 161 ms / 66,574,400 B; `sink-alone-transient` 186 ms / 68,152,560 B; `map-reduce-kv`, the map
+cursor alone, 75 ms / 11,519,808 B at n = 10^5 (115 B an entry).
+
+| row | today, ms / bytes | expected after its step | basis | step |
+| --- | --- | --- | --- | --- |
+| `iterate-take-lazy` | 19,937 / 2,459,799,072 | 0 B an element; the row's time at the loop's | hand shape `h-iter-xf-inplace`: 0 ms and 9 allocations a call at n = 10^6 | 3, in this change list |
+| `iterate-take-xf` | 1,528 / 61,897,696 | the same loop | the same hand shape | 3, in this change list |
+| `reduce-range` | 1,248 / 281,680 | 0 ms; the call's constant | hand shape `h-reduce-range`: 702 allocations and 1,673 ms as written, 9 and 0 ms as the counter loop | 3, in this change list |
+| `transduce`, `eduction`, `sequence`, `thread-last`, `lazy-nested` | 1–2 / 5,664–5,952 | already 0 B an element; the call's constant falls | hand shape `h-sum`: 39 allocations a call as written, 9 as the counter loop | 3, in this change list |
+| `take10-*`, `first-filter-*` (10^8 range) | 0 / 5,408–5,792 | unchanged in bytes an element; the same constant fall | hand shapes `h-take-xf`, `h-first`: 26–36 allocations a call as written, 7 and 12 by hand, the same over 10^4 and 10^8 | 3, in this change list |
+| `into-xf` | 232 / 68,155,216 | ≤ 68,151,984 B (−3,232 B) and ≤ 182 ms (−50 ms); 0 B an element where the read-once rule takes the `count` around it | the bar; §2.6 | 4 |
+| `into-transient` | 224 / 68,155,216 | ≤ 68,152,560 B (−2,656 B) and ≤ 186 ms (−38 ms) | the bar | 4 |
+| `filterv-mapv` | 775 / 154,409,120 | ≤ 68,151,984 B (−86,257,136 B, −55.9 %) and ≤ 182 ms (−593 ms) | the bar; the inner vector must be owned (U3 `own-of`) | 4 |
+| `vec-lazy` (xf_bench: `count` of `vec` of a chain) | 2,217 / 261,487,808 | ≤ 68,151,984 B (−193,335,824 B, −73.9 %) and ≤ 182 ms (−2,035 ms) | the bar | 4 |
+| `reduce-eager-vec` | 824 / 148,242,896 | not named by §5's lists; 0 B an element if step 4's read-once rule covers a reduce over an owned `mapv` | no measurement of mine | 4, if claimed |
+| `count-sequence` | 2,431 / 208,884,592 | 0 B an element (a scalar sink), the row at `count-lazy`'s 7 ms / 85,392 B | `count-lazy`, the same fold spelled as a chain, measured in the same run | 4 (the `count` sink over a `sequence` view; no type needed) |
+| `transduce-fn` | 329 / 30,954,368 | 0 B an element, the row at `transduce`'s 1 ms / 5,664 B | `transduce`, the same fold with `+`, same run | 6 (a multi-arity literal rf inlined) |
+| `vec-into-xf` | 896 / 68,156,304 | bytes already under `sink-alone`'s; ≤ 393 ms (`vec-sink-alone`, −503 ms) | the bar; `xf` is a var, so the site needs U1's type of `(comp (map f) …)` | 4, with U1 |
+| `vec-lazy` (xf_bench3), `vec-transduce`, `vec-reduce-plain` | 12–17 / 79,856–286,480 | already 0 B an element | — | — |
+| `map-reduce-entries` (10^5) | 208 / 127,340,480 | ≤ 11,519,808 B (−115,820,672 B, −91.0 %), ≤ 75 ms | the bar: `map-reduce-kv` | 5 |
+| `map-transduce-vals` (10^5) | 1,167 / 625,129,120 | ≤ 11,519,808 B (−613,609,312 B, −98.2 %), ≤ 75 ms | the same | 5 |
+| `map-lazy-vals` (10^5) | 1,090 / 625,119,264 | ≤ 11,519,808 B (−613,599,456 B, −98.2 %), ≤ 75 ms | the same | 5 |
+| `str-lazy-count` (10^5) | 171 / 15,047,216 | 0 B an element beyond the string cursor's own | unknown until a string-cursor floor row exists: none is in the benches | 3, with U1 |
+| `str-transduce-count` (10^5) | 268 / 19,774,464 | not claimed: its rf is a `completing` call, not a literal or a known reducer | — | — |
+| `hold-head`, `vec-sequence-twice` | 3,736 / 352,333,056 · 2,343 / 162,805,664 | 0: a chain read twice is `:shared` and stays the library's | §5 | — |
+| `thread-last-nofuse` | 3,490 / 336,336,320 | 0: the author wrote `no-fuse` | — | — |
+| `seq-walk`, `lz-nats-take-reduce`, `cat-xf`, `transduce-user-xf`, `partition-all-*`, `juxt-*` | see the receipt | 0: not sites U5 reads (§5; open question 2) | — | — |
+
+Two rows move that §5 above lists as not claimed or not at all. `iterate-take-lazy` is a chain read by one `reduce` in
+the same form over an `(iterate f x)` written in the site, which step 3 names; it was the largest row of the
+receipt's gap table. `reduce-range` was listed as claimed and is a step-less reduce, which F1 left to core's `reduce`.
+
+**The red tests, and what steps 1 and 3 of this change list are expected to turn on the probe pair** (before any unit
+5 code: `VS-TEST: files=5 pass=0 fail=4 walled=1`, the receipt's §7). None of this is run until the probe pair exists:
+the analyzer cannot be driven from a program (§3), so each line is a reading of the code against the test.
+
+| file | before | expected on a probe pair of steps 1 and 3 alone |
+| --- | --- | --- |
+| `u5_certificate_test.vs` | walled: `Unable to resolve symbol: pipeline-explain` | compiles. `impure-stages` green; `the-ir-names…` green for the range site, red for `:cursor :vec`, `:map-kv`, `:law/owned-sink`, `:law/prealloc`, `:law/entry-elide` (U1, steps 4 and 5); `any-source-dispatches` red on `:prealloc :if-counted` (step 4); the last two deftests red (steps 6 and 7) |
+| `u5_early_exit_test.vs` | 8 passed, 8 failed | `early-exit-costs-what-it-reads` green (every site is a range or an iterate written in the site); `a-literal-rf-stops-without-a-frame` red (step 6) |
+| `u5_sink_only_test.vs` | 18 passed, 11 failed | unchanged: every source is a defn parameter, so its cursor is `:dispatch` until U1 |
+| `u5_map_entries_test.vs` | 8 passed, 4 failed | unchanged (step 5) |
+| `u5_legality_test.vs` | 119 passed, 2 failed | unchanged (steps 2 and 7); `fused-answers-equal-the-unfused` must stay green over its range inputs |
+
 ## 6. Dependencies
 
 - **Unit 1** (types): `ty-of` at a walk position, per §2.1 and §2.4; the type of `(map f)` carrying `f`'s identity; the
@@ -413,3 +467,71 @@ probe pair against the shipped pair, unmeasured: phase 0 receipt.
    keyed by definition") takes the owned sink.
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
+
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`)
+
+What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
+below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
+on the shipped pair of main `118cc688a50`: both files compile, every form (`scripts/corpus-emit macros.vs`, 6:27 PM
+ET, 227 s: 638 of 649 forms emitted, rc 0, no trip, no gap; `scripts/corpus-emit analyzer.vs`, 6:32 PM ET, 259 s:
+1,646 of 1,707; the forms with no row are each file's `declare`s, 11 and 61, which is why the tool's own verdict line
+reads `DIED … rc 0 with N forms unreported`), and tier 1 is green (`scripts/check-tier1`, 21 checks). The loops the
+emitter writes were measured as hand shapes (§5.1); the tests they should turn are the second table of §5.1.
+
+**Step 0.** The rows `sink-alone`, `sink-alone-sized` (`xf_bench.vs`), `sink-alone-transient` (`xf_bench2.vs`),
+`vec-loop`, `vec-sink-alone`, `vec-sink-alone-sized` (`xf_bench3.vs`); the measurement and the expected delta per row
+are §5.1 and the receipt's §7.
+
+**Step 1, the description and `pipeline-explain`.**
+
+- `(pipeline-explain FORM)` is answered by the walk (`analyzer.vs` `pl-explain`, the first arm of `f1-walk`): FORM is
+  walked in explain mode, where a site is recorded (`pl-note!`, `pl-ir`) instead of lowered and a candidate a gate
+  refused is recorded with the gate's note (`pl-off!`, `pl-note-off!`). The builtin macro of the same name
+  (`macros.vs` `expand-pipeline-explain`) is what an unwalked form answers: `[{:vs/pipeline 1 :refused :not-walked}]`.
+- **The description says what is emitted at this commit, not what the unit will emit.** So until their steps land:
+  `:sink :prealloc` is `:none` (step 4 sizes the builder; `any-source-dispatches` asserts `:if-counted`), no
+  `:law/owned-sink` / `:law/prealloc`, `:exit` is `:frame` for every reducing fn that is not a never-reduced core
+  reducer (step 6's `:tag`), no `:shared-source` refusal (step 7), `:cursor` is `:range`, `:gen` or `:dispatch` only
+  (`:vec`, `:map-kv` need U1's type of a local), and there is no `:source :type` or stage `:row` (U1, U3).
+- Keys beyond §2.2: `:legal :by` names the verdict that stood in for the effect row (`:f1-purity`, or `:context` for
+  an element context); `:par true` marks a site PAR lowers to its run-time choice between this pipeline and the
+  ordered engine; a sink the walk does not know is `:kind :rf` with the fn under `:rf` (the two-arity reduce's `:init`
+  is `:first-element`); a `take` / `take-nth` stage carries its bound under `:n`. `:site` numbers the sites of the
+  explained form from 1 in walk order. F6's producer, where it accepts a site F1 offers it, is not reported.
+- Refusals recorded: `:impure-stage` with `:stage` (counted in the order an element meets the stages),
+  `:unknown-step`, `:shadowed-head`, `:not-walked`. A plain `(into [] CHAIN)` is a chunked context although the site
+  it becomes is a transduce.
+- Names: §2.3's `pl-plan` is `pl-ir` + `pl-note!`; `pl-cursor` takes `[x ks locals ns]` (the walk's locals and
+  namespace are the environment it has until U1's table; `ks` because an iterate under a `mapcat` step is `dispatch`).
+  The section sits in two parts, each above its first user (the corpus defines before use): the switch, the explain
+  state and the cursor after `f1-why-mode`; the description above `f1-walk`. `VS_PIPE=0` turns the planner off: every
+  site is lowered as F1 lowers it and `pipeline-explain` answers `:not-walked`.
+
+**Step 3, the sources that need no type table.**
+
+- The spec vector grows by four past F1's ten only for a known cursor: `[10]` the cursor (`"range"` / `"gen"`), `[11]`
+  the sink (`false` until step 4), `[12]` the exit (`"none"` / `"frame"`), `[13]` the cursor's parts. A `dispatch` site
+  hands the emitter F1's ten elements, so its bytes are unchanged.
+- **`(range)`, `(range E)`, `(range A E)`** written in the site: one counter loop, no door chain, no carrier
+  (`macros.vs` `-f1-armr`). A part that is a Long literal stands in place; any other part is bound once where X was
+  (A before E) and tested at run time: the counter loop runs when each bound part is an int, spelled `(long …)` so the
+  counter stays unboxed; any other value (a Double, a BigInt, not a number) takes the seq walk over
+  `(clojure.core/range a e)` built from the values already evaluated — today's elements and today's exceptions.
+  **`(range A E S)`** only when A, E and S are Long literals within ±10^9 and S is not 0; any other three-argument
+  range is `dispatch`.
+- **`(iterate g x)`** written in the site, with no `mapcat` step: one loop whose element is a local (`-f1-armg`); the
+  next element is `(g x)` computed when the loop reads it, under the take guard, so `g` runs exactly as often and in
+  the same order against the stage fns and the reducing fn as Clojure's `Iterate` runs it (n elements read are n − 1
+  calls). A chain with a `take` / `take-while` step over a written iterate is now a site (F1's plain-source gate
+  refused it).
+- **A step-less `(reduce F INIT (range …))`** with F one of core's never-reduced numeric reducers is a site (the
+  counter loop with F in it). Unverified until the probe pair: whether C9, which runs before F1, takes the form first.
+- **PAR.** Three sites the ordered engine no longer takes while the planner is on: a reducing fn literal that mentions
+  `reduced` (the walk's own `first` / `some` sinks included — the engine runs the whole chain over a slice before F
+  sees its first output, §2.7), a written iterate, and a bare `(range)`. For a written `(range E)` / `(range A E)` seed
+  the parts are bound instead of the carrier; the sequential arm is the counter loop, and the carrier is built only on
+  the way into the engine, behind the same three questions as before (not a worker, more than one processor, more
+  than MIN elements).
+- Not done in this change list, though no type is needed: `(count (sequence xf xs))` as a sink (row
+  `count-sequence`), a multi-arity literal reducing fn inlined (row `transduce-fn`), `cat` read as `mapcat identity`
+  (open question 2), a take bound that is a call written unboxed (the receipt's §7, last paragraph).

@@ -1,0 +1,170 @@
+# Unit 5, step 0 — the raw rows behind README.md §7. linux-x86_64, 4 cores, the shipped pair of main 118cc688a50,
+# Fri 2026-12-11 ET. One section a command; each ends with its EXIT line.
+
+## bin/vs run test/perf/pipelines/xf_bench.vs
+START xf_bench 2026-12-11 17:49:55 ET
+SIZE 10000
+ROW loop n=10000 result=25000000 ms=0 alloc=68544 freed=512 kept=68032 pages=32768
+ROW sink-alone n=10000 result=5000 ms=1 alloc=681472 freed=520448 kept=161024 pages=32768
+ROW sink-alone-sized n=10000 result=5000 ms=0 alloc=563000 freed=520448 kept=42552 pages=32768
+ROW transduce n=10000 result=25000000 ms=0 alloc=5376 freed=65832 kept=-60456 pages=32768
+ROW into-xf n=10000 result=5000 ms=1 alloc=579744 freed=1984 kept=577760 pages=32768
+ROW filterv-mapv n=10000 result=5000 ms=7 alloc=1452160 freed=1504 kept=1450656 pages=32768
+ROW eduction n=10000 result=25000000 ms=0 alloc=5504 freed=1344 kept=4160 pages=32768
+ROW sequence n=10000 result=25000000 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW thread-last n=10000 result=25000000 ms=0 alloc=5664 freed=1536 kept=4128 pages=32768
+ROW thread-last-nofuse n=10000 result=25000000 ms=31 alloc=2388528 freed=1928352 kept=460176 pages=32768
+ROW lazy-nested n=10000 result=25000000 ms=0 alloc=5664 freed=1536 kept=4128 pages=32768
+ROW seq-walk n=10000 result=10000 ms=30 alloc=1768288 freed=1581984 kept=186304 pages=32768
+ROW vec-lazy n=10000 result=5000 ms=24 alloc=1836224 freed=1109184 kept=727040 pages=32768
+ROW hold-head n=10000 result=50000000 ms=46 alloc=2490848 freed=2495472 kept=-4624 pages=32768
+ROW iterate-take-xf n=10000 result=49995000 ms=17 alloc=321856 freed=1049184 kept=-727328 pages=32768
+ROW iterate-take-lazy n=10000 result=49995000 ms=221 alloc=23993376 freed=24319936 kept=-326560 pages=32768
+SIZE 100000
+ROW loop n=100000 result=2500000000 ms=0 alloc=3008 freed=512 kept=2496 pages=32768
+ROW sink-alone n=100000 result=50000 ms=19 alloc=7537664 freed=5167616 kept=2370048 pages=32768
+ROW sink-alone-sized n=100000 result=50000 ms=10 alloc=6121688 freed=5167680 kept=954008 pages=32768
+ROW transduce n=100000 result=2500000000 ms=0 alloc=5568 freed=1376 kept=4192 pages=32768
+ROW into-xf n=100000 result=50000 ms=27 alloc=6515936 freed=2176 kept=6513760 pages=32768
+ROW filterv-mapv n=100000 result=50000 ms=73 alloc=17611872 freed=1760 kept=17610112 pages=32768
+ROW eduction n=100000 result=2500000000 ms=0 alloc=5696 freed=775744 kept=-770048 pages=32768
+ROW sequence n=100000 result=2500000000 ms=0 alloc=5792 freed=1568 kept=4224 pages=32768
+ROW thread-last n=100000 result=2500000000 ms=0 alloc=6048 freed=1824 kept=4224 pages=32768
+ROW thread-last-nofuse n=100000 result=2500000000 ms=361 alloc=28051088 freed=22008608 kept=6042480 pages=32768
+ROW lazy-nested n=100000 result=2500000000 ms=0 alloc=6048 freed=1824 kept=4224 pages=32768
+ROW seq-walk n=100000 result=100000 ms=234 alloc=22817360 freed=13031104 kept=9786256 pages=32768
+ROW vec-lazy n=100000 result=50000 ms=164 alloc=22549440 freed=10449888 kept=12099552 pages=32768
+ROW hold-head n=100000 result=5000000000 ms=338 alloc=28861280 freed=25893904 kept=2967376 pages=32768
+ROW iterate-take-xf n=100000 result=4999950000 ms=147 alloc=4297696 freed=9165056 kept=-4867360 pages=32768
+ROW iterate-take-lazy n=100000 result=4999950000 ms=2100 alloc=242199072 freed=242539456 kept=-340384 pages=32768
+SIZE 1000000
+ROW loop n=1000000 result=250000000000 ms=0 alloc=3104 freed=576 kept=2528 pages=32768
+ROW sink-alone n=1000000 result=500000 ms=182 alloc=68151984 freed=51620416 kept=16531568 pages=32768
+ROW sink-alone-sized n=1000000 result=500000 ms=161 alloc=66574400 freed=51620448 kept=14953952 pages=32768
+ROW transduce n=1000000 result=250000000000 ms=1 alloc=5664 freed=1440 kept=4224 pages=32768
+ROW into-xf n=1000000 result=500000 ms=232 alloc=68155216 freed=2176 kept=68153040 pages=32768
+ROW filterv-mapv n=1000000 result=500000 ms=775 alloc=154409120 freed=1728 kept=154407392 pages=32768
+ROW eduction n=1000000 result=250000000000 ms=1 alloc=5792 freed=1568 kept=4224 pages=32768
+ROW sequence n=1000000 result=250000000000 ms=1 alloc=5696 freed=1504 kept=4192 pages=32768
+ROW thread-last n=1000000 result=250000000000 ms=1 alloc=5952 freed=1760 kept=4192 pages=32768
+ROW thread-last-nofuse n=1000000 result=250000000000 ms=3490 alloc=336336320 freed=265020544 kept=71315776 pages=32768
+ROW lazy-nested n=1000000 result=250000000000 ms=2 alloc=5952 freed=1760 kept=4192 pages=32768
+ROW seq-walk n=1000000 result=1000000 ms=2741 alloc=278530912 freed=146698496 kept=131832416 pages=32768
+ROW vec-lazy n=1000000 result=500000 ms=2217 alloc=261487808 freed=122029696 kept=139458112 pages=32768
+ROW hold-head n=1000000 result=500000000000 ms=3736 alloc=352333056 freed=267590880 kept=84742176 pages=32768
+ROW iterate-take-xf n=1000000 result=499999500000 ms=1528 alloc=61897696 freed=117169600 kept=-55271904 pages=32768
+ROW iterate-take-lazy n=1000000 result=499999500000 ms=19937 alloc=2459799072 freed=2460137664 kept=-338592 pages=32768
+DONE
+EXIT 0 wall 107 s END 17:51:42 ET
+
+## bin/vs run test/perf/pipelines/xf_bench2.vs
+START xf_bench2 2026-12-11 17:51:42 ET
+SIZE 100000
+ROW loop-fnval n=100000 result=2500000000 ms=22 alloc=3198208 freed=2214752 kept=983456 pages=32768
+ROW reduce-range n=100000 result=4999950000 ms=106 alloc=2262416 freed=351648 kept=1910768 pages=32768
+ROW reduce-eager-vec n=100000 result=2500000000 ms=69 alloc=16925696 freed=2080 kept=16923616 pages=32768
+ROW count-sequence n=100000 result=50000 ms=245 alloc=17821440 freed=27806000 kept=-9984560 pages=32768
+ROW count-lazy n=100000 result=50000 ms=2 alloc=84592 freed=1115040 kept=-1030448 pages=32768
+ROW transduce-fn n=100000 result=2500000000 ms=30 alloc=2154368 freed=2449632 kept=-295264 pages=32768
+ROW into-transient n=100000 result=50000 ms=18 alloc=6515936 freed=2176 kept=6513760 pages=32768
+ROW sink-alone-transient n=100000 result=50000 ms=14 alloc=5739072 freed=1216 kept=5737856 pages=32768
+ROW transduce-user-xf n=100000 result=2500000000 ms=116 alloc=6330272 freed=13103008 kept=-6772736 pages=32768
+SIZE 1000000
+ROW loop-fnval n=1000000 result=250000000000 ms=297 alloc=30946496 freed=35978272 kept=-5031776 pages=32768
+ROW reduce-range n=1000000 result=499999500000 ms=1248 alloc=281680 freed=366528 kept=-84848 pages=32768
+ROW reduce-eager-vec n=1000000 result=250000000000 ms=824 alloc=148242896 freed=466112 kept=147776784 pages=32768
+ROW count-sequence n=1000000 result=500000 ms=2431 alloc=208884592 freed=248378784 kept=-39494192 pages=32768
+ROW count-lazy n=1000000 result=500000 ms=7 alloc=85392 freed=1982928 kept=-1897536 pages=32768
+ROW transduce-fn n=1000000 result=250000000000 ms=329 alloc=30954368 freed=31265616 kept=-311248 pages=32768
+ROW into-transient n=1000000 result=500000 ms=224 alloc=68155216 freed=2176 kept=68153040 pages=32768
+ROW sink-alone-transient n=1000000 result=500000 ms=186 alloc=68152560 freed=1216 kept=68151344 pages=32768
+ROW transduce-user-xf n=1000000 result=250000000000 ms=1171 alloc=92730368 freed=198199472 kept=-105469104 pages=32768
+DONE
+EXIT 0 wall 60 s END 17:52:42 ET
+
+## bin/vs run test/perf/pipelines/xf_bench3.vs
+START xf_bench3 2026-12-11 17:58:13 ET
+SIZE 100000 (map, string, early termination, buffering, user lazy-seq)
+ROW map-reduce-kv n=100000 result=4999950000 ms=75 alloc=11519808 freed=7739616 kept=3780192 pages=32768
+ROW map-reduce-entries n=100000 result=4999950000 ms=208 alloc=127340480 freed=123738464 kept=3602016 pages=32768
+ROW map-transduce-vals n=100000 result=4999950000 ms=1167 alloc=625129120 freed=628965216 kept=-3836096 pages=32768
+ROW map-lazy-vals n=100000 result=4999950000 ms=1090 alloc=625119264 freed=624828896 kept=290368 pages=32768
+ROW str-lazy-count n=100000 result=100000 ms=171 alloc=15047216 freed=9940672 kept=5106544 pages=32768
+ROW str-transduce-count n=100000 result=100000 ms=268 alloc=19774464 freed=25568960 kept=-5794496 pages=32768
+ROW take10-lazy n=100000000 result=45 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW take10-xf n=100000000 result=45 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW first-filter-lazy n=100000000 result=101 ms=0 alloc=5792 freed=1482768 kept=-1476976 pages=32768
+ROW first-filter-xf n=100000000 result=101 ms=0 alloc=5408 freed=1280 kept=4128 pages=32768
+ROW juxt-first-sequence-mapcat n=100000 result=0 ms=0 alloc=17312 freed=7552 kept=9760 pages=32768
+ROW juxt-first-lazy-mapcat n=100000 result=0 ms=18 alloc=1932944 freed=576896 kept=1356048 pages=32768
+ROW lz-nats-take-reduce n=10000 result=49995000 ms=220 alloc=25913632 freed=27028304 kept=-1114672 pages=32768
+ROW lz-nats-take-reduce n=100000 result=4999950000 ms=2285 alloc=261399296 freed=261720032 kept=-320736 pages=32768
+SIZE 100000
+ROW vec-loop n=100000 result=2500000000 ms=11 alloc=1106016 freed=1103456 kept=2560 pages=32768
+ROW vec-sink-alone n=100000 result=50000 ms=22 alloc=6841440 freed=6270528 kept=570912 pages=32768
+ROW vec-sink-alone-sized n=100000 result=50000 ms=23 alloc=7224440 freed=6270464 kept=953976 pages=32768
+ROW vec-reduce-plain n=100000 result=4999950000 ms=2 alloc=1463016 freed=47680 kept=1415336 pages=32768
+ROW vec-lazy n=100000 result=2500000000 ms=4 alloc=80272 freed=385088 kept=-304816 pages=32768
+ROW vec-transduce n=100000 result=2500000000 ms=3 alloc=82384 freed=385968 kept=-303584 pages=32768
+ROW vec-into-xf n=100000 result=50000 ms=92 alloc=6516896 freed=1888 kept=6515008 pages=32768
+ROW vec-sequence-twice n=100000 result=5000000000 ms=234 alloc=15204640 freed=19984352 kept=-4779712 pages=32768
+ROW mapcat-lazy n=100000 result=9999900000 ms=0 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW mapcat-xf n=100000 result=9999900000 ms=0 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW cat-xf n=100000 result=9999900000 ms=616 alloc=157733248 freed=159571424 kept=-1838176 pages=32768
+ROW partition-all-lazy n=100000 result=100000 ms=324 alloc=48049520 freed=42872384 kept=5177136 pages=32768
+ROW partition-all-xf n=100000 result=100000 ms=126 alloc=17634624 freed=18344352 kept=-709728 pages=32768
+SIZE 1000000
+ROW vec-loop n=1000000 result=250000000000 ms=206 alloc=29906016 freed=29903456 kept=2560 pages=32768
+ROW vec-sink-alone n=1000000 result=500000 ms=393 alloc=96494272 freed=81523328 kept=14970944 pages=32768
+ROW vec-sink-alone-sized n=1000000 result=500000 ms=374 alloc=96477280 freed=81523296 kept=14953984 pages=32768
+ROW vec-reduce-plain n=1000000 result=499999500000 ms=17 alloc=286480 freed=40224 kept=246256 pages=32768
+ROW vec-lazy n=1000000 result=250000000000 ms=15 alloc=79856 freed=372512 kept=-292656 pages=32768
+ROW vec-transduce n=1000000 result=250000000000 ms=12 alloc=81552 freed=385424 kept=-303872 pages=32768
+ROW vec-into-xf n=1000000 result=500000 ms=896 alloc=68156304 freed=2016 kept=68154288 pages=32768
+ROW vec-sequence-twice n=1000000 result=500000000000 ms=2343 alloc=162805664 freed=184095920 kept=-21290256 pages=32768
+ROW mapcat-xf n=1000000 result=999999000000 ms=1 alloc=5504 freed=1312 kept=4192 pages=32768
+ROW partition-all-lazy n=1000000 result=1000000 ms=3483 alloc=510763040 freed=479313248 kept=31449792 pages=32768
+ROW partition-all-xf n=1000000 result=1000000 ms=1522 alloc=196847168 freed=191594688 kept=5252480 pages=32768
+DONE
+EXIT 0 wall 104 s END 17:59:57 ET
+
+## VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v   (the red tests, before any unit 5 code)
+START 18:01:23 ET
+  WALLED(compile rc 75: X 2 0 801 Unable to resolve symbol: pipeline-explain in this context) u5_certificate_test.vs
+  FAIL    u5_early_exit_test.vs  (8 passed, 8 failed)
+  FAIL    u5_legality_test.vs  (119 passed, 2 failed)
+  FAIL    u5_map_entries_test.vs  (8 passed, 4 failed)
+  FAIL    u5_sink_only_test.vs  (18 passed, 11 failed)
+VS-TEST: files=5 pass=0 fail=4 walled=1
+EXIT 1 wall 281 s
+
+## bin/vs run docs/receipts/2026-12-11-type-system-phase0/u5-hand-shapes.vs
+START 18:11:44 ET
+CORES 4
+ROW e-take-xf r 15 15 allocs 26 30
+ROW h-take-xf r 15 15 allocs 7 7
+ROW e-take-chain r 15 15 allocs 25 30
+ROW e-take-while r 45 45 allocs 25 30
+ROW h-take-while r 45 45 allocs 7 7
+ROW h-first r 1001 1001 allocs 12 12
+ROW h-reduced r 820 820 allocs 12 12
+ROW e-reduced r 820 820 allocs 31 36
+ROW e-iterate r 15 1275 allocs 55 52
+ROW h-iterate r 15 1275 allocs 7 7
+ROWT e-first n 10000 r 1001 ms 0 allocs 31
+ROWT e-some n 10000 r 11 ms 0 allocs 31
+ROWT e-first n 10000000 r 1001 ms 0 allocs 36
+ROWT e-some n 10000000 r 11 ms 0 allocs 36
+ROWT h-first n 10000000 r 1001 ms 0 allocs 12
+ROWT w-sum n 1000000 r 250000500000 ms 1 allocs 39
+ROWT h-sum n 1000000 r 250000500000 ms 0 allocs 9
+ROWT w-sum n 4000 r 4002000 ms 0 allocs 33
+ROWT h-sum n 4000 r 4002000 ms 0 allocs 8
+ROWT w-reduce-range n 1000000 r 499999500000 ms 1673 allocs 702
+ROWT h-reduce-range n 1000000 r 499999500000 ms 0 allocs 9
+ROWT w-iter-xf n 1000000 r 499999500000 ms 1411 allocs 1934145
+ROWT h-iter-xf n 1000000 r 499999500000 ms 177 allocs 934474
+ROWT h-iter-xf-inplace n 1000000 r 499999500000 ms 0 allocs 9
+ROWT w-iter-lazy n 100000 r 4999950000 ms 1796 allocs 3703071
+ROWT h-iterate n 1000000 r 500000500000 ms 177 allocs 934474
+EXIT 0 wall 173 s
