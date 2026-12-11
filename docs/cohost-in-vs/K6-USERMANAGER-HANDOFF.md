@@ -117,6 +117,21 @@ mints clean.
     Not diagnosed. Next step: the same harvest against main's records, to tell whether this branch's records (the
     re-minted cohost family and the resolve edits) or the bundle/inst path is the producer.
   - kernel: "kernel-census: begin 69381, end 71431, length 70958" for vars.vs (census-vars.log). Not diagnosed.
+- Both diagnosed (MEASURED 1:07–1:44 PM ET). Unmarked, `count` and `subs` work in characters: `(count "a—b")` gives 3,
+  `(.-length "a—b")` gives 5, under VS_CORE=vs and unset alike.
+  - The harvest: the K6 rewrite of records.vs left `(count span)`, `(count nm)` and `(count dep)` in the bundle's
+    tags 8 and 9. A span holding a "—" was announced short, and the install read past the bundle. Main's records
+    failed the same way with this session-start (worktree /workspace/k6-um-mainwt at 0b3ad8fd4e0; bundle 5,289,892 B),
+    so the defect is the writer, not this branch's records. Fixed by a1f122ea2d4, which also makes session-start key
+    the bundle by records.vs: it had keyed only toolchain/records.py, so the fixed writer kept serving the cached
+    bad bundle. Verified: the harvest goes past `inst 1` and compiles modules.
+  - The census: K6 unmarked toolchain/vs-build.vs without converting its byte-oriented body (subs over byte spans).
+    5d7fbc5d28d gives it back its marker, as main has it.
+  - Open (not done): the other 120 or so toolchain files that main marks and this branch leaves unmarked
+    (/workspace/k6-um-notes/tool-unmarked.txt, with the size of each K6 rewrite). Each needs the same check when it is
+    reached.
+- Open, by the parent's ruling (not done): the ModC pragma guard (`&& defined(__OPTIMIZE__)`). It re-keys every
+  cached module and the packs, and the build no longer needs it.
 
 ## Open (in order)
 
