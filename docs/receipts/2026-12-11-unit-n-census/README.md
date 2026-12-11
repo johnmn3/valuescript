@@ -21,10 +21,10 @@ src/engine/aot/out/vs-aot --host --inherit-env --dir $PWD::/ $PWD/.work/census/n
 `bin/vs run toolchain/num-census.vs …` answers the same rows (checked on `src/vs/cst.vs`: the two TSVs are
 byte-equal) but compiles the tool on every run, 1 min 13 s here; the compiled module reads `src/vs/cst.vs` in 1.0 s.
 
-The run: 2:46 PM – 2:50 PM ET (`sweep.log`; its last line reads `DONE 02:50:32 PM ET`), 38 runs of the tool, every
+The run: 2:46 PM – 2:50 PM ET (`sweep.txt`; its last line reads `DONE 02:50:32 PM ET`), 38 runs of the tool, every
 one exit 0, no file unread; the tool's wall clock summed over the runs is 279.1 s, 70.4 s of it
 `src/vs/kernel/wasm/program_runtime.vs` (6.96 MB) and 17.0 s `src/vs/analyzer.vs` (1.48 MB). The driver that looped
-over the homes was a scratch shell loop, not kept: each of its runs is the command above, and `sweep.log` names each.
+over the homes was a scratch shell loop, not kept: each of its runs is the command above, and `sweep.txt` names each.
 
 ## 2. The files here
 
@@ -33,7 +33,7 @@ over the homes was a scratch shell loop, not kept: each of its runs is the comma
 - `<home>.counts.tsv`: `<file> <class> <count>`, the classes with a site only.
 - `totals.tsv`: `<home> <files> <sites> <div> <bits> <toint32> <wide> <ovf> <eq> <class> <print> <text> <byte> <hint>
   <declare> <hash>`.
-- `sweep.log`: the run's own lines, one `RUN` a tool invocation with its wall clock and the tool's summary.
+- `sweep.txt`: the run's own lines, one `RUN` a tool invocation with its wall clock and the tool's summary.
 
 ## 3. The counts
 

@@ -19,7 +19,7 @@ bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows --out 
 ```
 
 VS at n = 100,000 and the JVM at n = 1,000,000, 3 fresh processes a side after one untimed run, the median with its
-low and high (`num-rows-board.log`, `num-rows-board.tsv`). Every answer agrees (17 of 17). `MODE` printed
+low and high (`num-rows-board.txt`, `num-rows-board.tsv`). Every answer agrees (17 of 17). `MODE` printed
 `checked-pre-L1` on VS (no `vs.core/long-overflow-mode` yet) and `jvm` on the JVM.
 
 | row | VS ns | JVM ns | VS ÷ JVM | what the row runs on today (read from the emitter, not from a compile dump) |
@@ -46,7 +46,7 @@ Geomean VS ÷ JVM ×18.9. Five rows are at or under the JVM today; twelve are ov
 has no arm on the rung and calls a kernel row over boxed operands. Those ten are UN §2.2's "change" cells: step N.2.
 
 **Two row bodies differ from the spec's text**, each because the spec's body cannot be a row (both measured on the
-JVM, `num-rows-jvm-n100000-first.log` is the run before the second fix):
+JVM, `num-rows-jvm-n100000-first.txt` is the run before the second fix):
 
 - `bits-64`: UN §2.7 shifts `acc` right by 3. That recurrence has period 32 and answers 0 at n = 100,000 and at
   n = 1,000,000, so an emitter that computed nothing would agree. The file shifts by 1: 589140992 at n = 100,000,
@@ -56,17 +56,17 @@ JVM, `num-rows-jvm-n100000-first.log` is the run before the second fix):
 
 **The file as committed.** After the board ran, the row file was put through the fleet formatter (`cljfmt fix`) and
 given two reasoned kondo suppressions (its `ns` name, the `vs.core` call), which the pre-commit lint requires; no row
-body changed. Run again on VS at n = 1,000 (3:08 PM ET, `num-rows-vs-n1000-as-committed.log`, 1 min 7 s): all 17
-answers equal the earlier n = 1,000 run's, and the JVM's at n = 1,000 (`num-rows-jvm-n1000-as-committed.log`).
+body changed. Run again on VS at n = 1,000 (3:08 PM ET, `num-rows-vs-n1000-as-committed.txt`, 1 min 7 s): all 17
+answers equal the earlier n = 1,000 run's, and the JVM's at n = 1,000 (`num-rows-jvm-n1000-as-committed.txt`).
 
-**An exploratory run at n = 1,000** on VS (`num-rows-vs-n1000.log`, one process, 2:22 PM ET) gave the same picture
+**An exploratory run at n = 1,000** on VS (`num-rows-vs-n1000.txt`, one process, 2:22 PM ET) gave the same picture
 before the board ran; it is kept only because it is the first run of the file.
 
 ## 2. The two models side by side (N.0 a)
 
 The phase-0 receipt's program (`docs/receipts/2026-12-11-type-system-phase0/numbers_bench.vs`, six rows, 10^7
 iterations after a 1,000-iteration warm-up) run twice with `bin/vs run` on this box, 2:35 PM and 2:36 PM ET, one run
-each (`two-models.log`): as written (a user namespace), and a copy outside the tree whose `ns` form carries the
+each (`two-models.txt`): as written (a user namespace), and a copy outside the tree whose `ns` form carries the
 marker (not committed, so no new file carries it).
 
 | row | one model (user namespace) | marked model | ratio | phase-0 receipt §6 (another box) |
@@ -88,7 +88,7 @@ the compiler takes to compile a form, so these are the figures the move must not
 the tree and builder above.
 
 **An edit (`t-edit`).** `toolchain/fast-loop` over the landing's dev image `57f9a2af668a8459`, the native embedder
-(`VS_EMBED=src/engine/aot/out/vs-embed-native`), 2:51 PM ET, 41.1 s for the whole receipt (`fast-loop.log`):
+(`VS_EMBED=src/engine/aot/out/vs-embed-native`), 2:51 PM ET, 41.1 s for the whole receipt (`fast-loop.txt`):
 
 ```
 FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN (2026-12-11 02:52:04 PM ET)
@@ -112,7 +112,7 @@ speed reaches:
 | `defmacro` | 381 375 378 117 | 655 665 658 124 |
 
 **The records check and a corpus form's harvest.** `bin/vs build --plan` on the clean tree: `VS-BUILD stale set: 0
-records in 0 files`, 52.9 s wall, exit 0 (`build-plan.log`).
+records in 0 files`, 52.9 s wall, exit 0 (`build-plan.txt`).
 
 The harvest of one edited corpus form (`harvest-form`, 22.3 s in `toolchain/prices.tsv`) is **RED on this box and so
 not measured**. The command, with `src/vs/core.vs:10091` edited from `(>= (+ i 1) …)` to `(>= (+ 1 i) …)`
@@ -120,8 +120,8 @@ not measured**. The command, with `src/vs/core.vs:10091` edited from `(>= (+ i 1
 
     bin/vs build
 
-2:53:17–3:03:33 PM ET, 10 min 16 s wall, exit 1 (`build-harvest.log`; the harvest's own lines without their 8,514
-per-record rows are `build-harvest-summary.log`):
+2:53:17–3:03:33 PM ET, 10 min 16 s wall, exit 1 (`build-harvest.txt`; the harvest's own lines without their 8,514
+per-record rows are `build-harvest-summary.txt`):
 
     VS-BUILD stale set: 1 records in 1 files (02:54:09 PM ET)
       corpus src/vs/core.vs 1
@@ -155,7 +155,7 @@ receipt: `docs/receipts/2026-12-11-unit-n-census/`.
 ## 5. The ClojureScript layer (N.0 d)
 
 UN §2.1's third layer names five functions `cljs.core` has and `clojure.core` does not. ClojureScript 1.11.132 on
-Node 22 (`clojure -M -m cljs.main -re node cljs-oracle.cljs`, 2:15 PM ET; `cljs-oracle.cljs`, `cljs-oracle.log`):
+Node 22 (`clojure -M -m cljs.main -re node cljs-oracle.cljs`, 2:15 PM ET; `cljs-oracle.cljs`, `cljs-oracle.txt`):
 
 | name | forms | ClojureScript answers |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Node 22 (`clojure -M -m cljs.main -re node cljs-oracle.cljs`, 2:15 PM ET; `cljs-
 | `bit-count` | `(bit-count 0)` · `(bit-count 255)` · `(bit-count -1)` · `(bit-count 4294967295)` | 0 · 8 · 32 · 32 |
 
 **What VS serves today.** In a user namespace, none of the five: each `bin/vs -e '(<name> …)'` answers `Unable to
-resolve symbol: <name> in this context` (`cljs-names-vs.log`, 2:20 PM ET). Under the CLJS dialect
+resolve symbol: <name> in this context` (`cljs-names-vs.txt`, 2:20 PM ET). Under the CLJS dialect
 (`--vs-dialect "cljs"`) the analyzer rewrites two of them (`src/vs/analyzer.vs:20910` `js-mod` to `rem`, `:20914`
 `bit-shift-right-zero-fill` to `vs.cljs/ushr`); `imul` exists only as the `js/Math.imul` shim
 (`src/js/Math.vs:34`) and as private helpers (`src/vs/base/atom.vs:137`, `src/clojure/lang/Murmur3.vs:18`);
@@ -184,14 +184,14 @@ the five names into `clojure.core`'s vocabulary is not decided by this receipt.
 
 1. **The red tests' `mode` helper cannot run on today's pair.** `un_semantics_test.vs` and `un_alloc_test.vs` read the
    mode with `(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))`, and UN §4 says the `try` "answers `:wrap`
-   while the name is unresolved". Measured (`mode-helper-trip.log`, which holds the program and its output, 2:05 PM ET): the call is
+   while the name is unresolved". Measured (`mode-helper-trip.txt`, which holds the program and its output, 2:05 PM ET): the call is
    `RUN-TRIP form 404 vs.core/long-overflow-mode` and the process exits 1; no `catch` sees it. So those two files
    cannot run at all before L1, and `num_rows.clj` reads the mode behind `(resolve 'vs.core/long-overflow-mode)`,
-   which answers nil today without a trip (`vs-today-probe.log`, the program and its output). Consequence for N.2: the name must be a
+   which answers nil today without a trip (`vs-today-probe.txt`, the program and its output). Consequence for N.2: the name must be a
    var a program can `resolve`, not only a call the emitter folds.
 2. **`(find-ns 'vs.core)` is false in a program on VS** (same probe), while `(find-ns 'clojure.core)` is true. The row
    file tells the JVM from VS by `(System/getProperty "java.vm.name")`, which is `"ValueScript"` on VS.
-3. **Today's throws, as a program sees them** (`vs-today-probe.log`): `(+ MAX 1)` "integer overflow" (D6's old
+3. **Today's throws, as a program sees them** (`vs-today-probe.txt`): `(+ MAX 1)` "integer overflow" (D6's old
    message), `(clojure.math/add-exact MAX 1)` "long overflow", `(int 2147483648)` "integer overflow",
    `(long 1e19)` "Value out of range for long: 1.0E19".
 4. **UN §2.4a cites the wrong table for the session's launch words.** `boot.vs:14351-14356` (`lazy`, `flushgate`,
@@ -204,7 +204,7 @@ the five names into `clojure.core`'s vocabulary is not decided by this receipt.
    follows the first path.
 5. **`toolchain/fast-loop` assumes the clone is named `vs`.** Its line 32 sets `VS="$REPO/vs"` with `REPO` two levels
    above the script, so in a clone named `valuescript` it sources `/…/vs/toolchain/git-layout`, which is not there.
-   `toolchain/byform-link:17` has the same line. Run through a link named `vs` beside the checkout, `toolchain/fast-loop` is GREEN here (`fast-loop.log`, §3).
-6. **The first `vs bench` on a box compiles the board tool** (about 3 min here, `num-rows-board.log`), and a new
+   `toolchain/byform-link:17` has the same line. Run through a link named `vs` beside the checkout, `toolchain/fast-loop` is GREEN here (`fast-loop.txt`, §3).
+6. **The first `vs bench` on a box compiles the board tool** (about 3 min here, `num-rows-board.txt`), and a new
    program's first `vs run` took 1 min 1 s to 2 min 11 s (compile, then the native build). Neither is inside a timed
    row; both are inside a session's wall clock.

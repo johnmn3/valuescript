@@ -1,0 +1,16 @@
+;; the program, as run (bin/vs run <this text as a .clj file>); its output follows the line of dashes
+(ns p.m1)
+(defn mode [] (try (vs.core/long-overflow-mode) (catch Exception _ :wrap)))
+(println "find-ns" (boolean (find-ns 'vs.core)))
+(println "mode" (mode))
+(println "jv" (System/getProperty "java.version"))
+(println "addexact" (try (clojure.math/add-exact 9223372036854775807 1) (catch ArithmeticException e (.getMessage e))))
+(println "plus" (try (+ (first [9223372036854775807]) 1) (catch ArithmeticException e (.getMessage e))))
+----------------------------------------
+find-ns false
+RUN-TRIP form 404 vs.core/long-overflow-mode
+
+real	2m10.564s
+user	5m31.668s
+sys	0m10.652s
+rc=1

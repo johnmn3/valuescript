@@ -1,0 +1,66 @@
+fast-loop: 2026-12-11 02:51:23 PM ET · dev image 57f9a2af668a8459 · tree 118cc688a
+WARM vs-prim-size answer 4 want 4
+T-EDIT vs-prim-size 1 compile 43 load 293 total 354 answer 1 want 1 OK
+T-EDIT vs-prim-size 2 compile 44 load 290 total 352 answer 2 want 2 OK
+T-EDIT vs-prim-size 3 compile 42 load 289 total 349 answer 3 want 3 OK
+T-EDIT vs-prim-size 4 compile 44 load 304 total 366 answer 6 want 6 OK
+T-EDIT vs-prim-size 5 compile 45 load 289 total 354 answer 7 want 7 OK
+T-EDIT vs-prim-size 6 compile 43 load 1 total 62 answer 4 want 4 OK
+WARM lu-mentions? answer true want true
+T-EDIT lu-mentions? 1 compile 70 load 329 total 476 answer false want false OK
+T-EDIT lu-mentions? 2 compile 73 load 1 total 157 answer true want true OK
+T-EDIT lu-mentions? 3 compile 70 load 342 total 492 answer false want false OK
+T-EDIT lu-mentions? 4 compile 74 load 1 total 155 answer true want true OK
+WARM pathlast answer false want false
+T-EDIT pathlast 1 compile 46 load 292 total 365 answer true want true OK
+T-EDIT pathlast 2 compile 49 load 1 total 78 answer false want false OK
+T-EDIT pathlast 3 compile 46 load 298 total 372 answer true want true OK
+T-EDIT pathlast 4 compile 45 load 1 total 73 answer false want false OK
+PENDING-NOW-GREEN lazy-image-reach answer :redefined want :redefined
+WARM resolve-in answer #'clojure.core/inc want #'clojure.core/inc
+T-EDIT resolve-in 1 compile 56 load 208 total 274 answer :redefined want :redefined OK
+T-EDIT resolve-in 2 compile 112 load 2 total 364 answer #'clojure.core/inc want #'clojure.core/inc OK
+WARM reader-octal answer false want false
+T-EDIT reader-octal 1 compile 45 load 280 total 346 answer true want true OK
+T-EDIT reader-octal 2 compile 44 load 1 total 65 answer false want false OK
+WARM str-vector answer [1]5[2] want [1]5[2]
+T-EDIT str-vector 1 compile 64 load 477 total 551 answer [1 1]5[2 2] want [1 1]5[2 2] OK
+T-EDIT str-vector 2 compile 59 load 236 total 305 answer [1]5[2] want [1]5[2] OK
+WARM multi-arity answer [:one 1][:three 1 2 3] want [:one 1][:three 1 2 3]
+T-EDIT multi-arity 1 compile 85 load 468 total 568 answer [:one 1][:three 3 2 1] want [:one 1][:three 3 2 1] OK
+T-EDIT multi-arity 2 compile 85 load 248 total 348 answer [:one 1][:three 1 2 3] want [:one 1][:three 1 2 3] OK
+WARM value-def answer [1 2] want [1 2]
+T-EDIT value-def 1 compile 23 load 234 total 263 answer [3] want [3] OK
+T-EDIT value-def 2 compile 22 load 0 total 28 answer [1 2] want [1 2] OK
+WARM value-atom answer 4 want 4
+T-EDIT value-atom 1 compile 62 load 480 total 583 answer 12 want 12 OK
+T-EDIT value-atom 2 compile 62 load 240 total 342 answer 4 want 4 OK
+WARM defmacro answer 2 true want 2 true
+T-EDIT defmacro 1 compile 381 load 269 total 655 answer 0 true want 0 true OK
+T-EDIT defmacro 2 compile 375 load 283 total 665 answer 42 true want 42 true OK
+T-EDIT defmacro 3 compile 378 load 274 total 658 answer 10 true want 10 true OK
+T-EDIT defmacro 4 compile 117 load 0 total 124 answer 2 true want 2 true OK
+PENDING-NOW-GREEN var-apply answer 6 want 6
+T-EDIT kernel-file-edit 1 total 562 answer 7 want 7 OK
+PENDING-NOW-GREEN kernel-file-edit answer 7 want 7 · D 121 1 290075 267778 71 557926 kecall
+PENDING-NOW-GREEN session-closure answer 5 want 5
+PENDING-NOW-GREEN session-closure-arg answer 15 want 15
+PENDING-NOW-GREEN session-closure-capture answer 10 want 10
+PENDING-NOW-GREEN session-try-thunk answer 2 want 2
+PENDING-NOW-GREEN by-name-4 answer abcd want abcd
+PENDING-NOW-GREEN by-name-8 answer 4 want 4
+PENDING-NOW-GREEN session-fn-4 answer [1 2 3 4] want [1 2 3 4]
+PENDING-NOW-GREEN session-fn-9 answer 45 want 45
+PENDING-NOW-GREEN session-fn-value-4 answer 24 want 24
+PENDING-NOW-GREEN ns-load-mark answer fast-loop-r5 want fast-loop-r5
+PENDING-NOW-GREEN in-ns-load-mark answer fast-loop-r5b want fast-loop-r5b
+PENDING-NOW-GREEN renamed-read-string answer 12 want 12
+PENDING-NOW-GREEN renamed-subs answer bc want bc
+PENDING-NOW-GREEN renamed-add-3 answer 6 want 6
+PENDING-NOW-GREEN core-carried-union answer 3 want 3
+FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN (2026-12-11 02:52:04 PM ET)
+
+real	0m41.086s
+user	0m48.671s
+sys	0m8.378s
+rc=0

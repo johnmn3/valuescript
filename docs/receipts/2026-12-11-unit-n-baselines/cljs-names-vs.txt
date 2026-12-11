@@ -1,0 +1,24 @@
+== (imul 65536 65536)
+X 2 0 737 Unable to resolve symbol: imul in this context
+rc=0
+== (int-rotate-left 1 31)
+X 2 0 737 Unable to resolve symbol: int-rotate-left in this context
+rc=0
+== (bit-shift-right-zero-fill -1 1)
+X 2 0 737 Unable to resolve symbol: bit-shift-right-zero-fill in this context
+rc=0
+== (js-mod -7 2)
+X 2 0 737 Unable to resolve symbol: js-mod in this context
+rc=0
+== (bit-count 255)
+X 2 0 737 Unable to resolve symbol: bit-count in this context
+rc=0
+== (Long/bitCount 255)
+Terminated
+rc=143
+== (Integer/rotateLeft 1 31)
+Terminated
+rc=143
+== (unchecked-multiply-int 65536 65536)
+0
+rc=0

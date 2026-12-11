@@ -1,0 +1,12 @@
+RECORDS-BUNDLE: /root/.cache/vs-session/bundle-d118bd92a702ad583c70e9a3adadee8b5a7bdc72602b0d4c2681b31c737a1f35-t.vsrb.tmp-1797019016546 3193339 B · records 1874 · leaves 12295 · entries 1806 · templates 622
+RECORDS-WRITE: units 2840 · records changed 2840 · diverged 0
+RECORDS-STAMPS: 42079 stamps over 19432 definitions
+RECORDS-CHECK-KERNEL: 3884 kernel-port records · layout kernel · minter 7c781f158d7e89af 82 8bb8317a73e4a3e6 3290 e06e56b24ed2f91d 490 f04a6068f4169ec9 22
+RECORDS-CHECK: definitions 19432 · stale 2840 · doubled 0 · layout value 13619 collection 2099 none 1929 · untagged 0 · unpriced 0 · minter fcd4192b7ff4b5b6 12708 (shown equivalent per file: 220fc409133a1236 8bb8317a73e4a3e6)
+HARVEST: src/vs/core.vs · minter 53e611a8919c290b · stale 2840 doubled 0
+START {"fresh": 1806, "stale": 1025, "builtin": 9, "partition_s": 3.759, "bundle_s": 12.785}
+RECORDS-CHANGED lines: 2840
+RECORDS-STALE lines: 2840
+RECORDS-SKIPPED lines: 2834
+first RECORDS-STALE line:
+RECORDS-STALE vs.core/-atom-check!: minted by 53e611a8919c290b, unverified: no record of src/vs/core.vs shows it reproducing the output of the tree's builder of record fcd4192b7ff4b5b6 (a copied or fresh-root record)

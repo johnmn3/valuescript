@@ -5,7 +5,7 @@
 
 ## 1. What a marked namespace calls today
 
-The spec left this NOT VERIFIED. `marked-probe.log` holds the program (a namespace carrying the marker, seven one-line
+The spec left this NOT VERIFIED. `marked-probe.txt` holds the program (a namespace carrying the marker, seven one-line
 functions) and its run; `marked-probe-calls.txt` is `wasm-objdump -d` of the seven functions in the compiled module
 (`bin/vs compile --debug`), calls only:
 
@@ -31,7 +31,7 @@ depend on what this file's own `subs` means once the corpus loses the marker (N.
 
 ## 3. Checked in the dev image's session
 
-`session-requests.txt` (the requests, blocks separated by `----`) and `session.log` (each request and its row). The
+`session-requests.txt` (the requests, blocks separated by `----`) and `session.txt` (each request and its row). The
 eight definitions load (after a `declare` of the siblings they name, as `toolchain/fast-loop` sends), and called from
 `user` the bodies answer the marked namespace's answers of §1, case for case:
 

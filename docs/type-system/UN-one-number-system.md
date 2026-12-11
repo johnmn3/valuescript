@@ -769,12 +769,12 @@ n-ary bit op into binary ones. `mul-unchecked` and `quot-long` have rung arms to
 
 **(b) The compile price.** Three measurements, all on this box.
 - An edit (`t-edit`): `toolchain/fast-loop` over the dev image `57f9a2af668a8459`, 2:51:23–2:52:04 PM ET, 41.1 s wall:
-  `FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN` (`fast-loop.log`). The
+  `FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN` (`fast-loop.txt`). The
   ledger's row is 0.556 s. The compile column alone is 22–112 ms for a defn and 375–381 ms for a `defmacro`.
 - The records check on the clean tree: `bin/vs build --plan` → `stale set: 0 records in 0 files`, 52.9 s wall.
 - A corpus form's harvest (`harvest-form`, 22.3 s in the ledger): **RED here, not measured.** One form of `core.vs`
   edited (`prog-h-coll-pathlast?`, `(+ i 1)` → `(+ 1 i)`), then `bin/vs build`: 10 min 16 s wall, exit 1
-  (`build-harvest.log`, `build-harvest-summary.log`). The plan read 1 stale record in 1 file. The harvest then wrote
+  (`build-harvest.txt`, `build-harvest-summary.txt`). The plan read 1 stale record in 1 file. The harvest then wrote
   all 2,840 of `core.vs`'s records under the tree's pair (`RECORDS-WRITE: units 2840 · records changed 2840 · diverged
   0`, minter `53e611a8919c290b`), and the check read every one stale: `minted by 53e611a8919c290b, unverified: no
   record of src/vs/core.vs shows it reproducing the output of the tree's builder of record fcd4192b7ff4b5b6`. The one
@@ -796,7 +796,7 @@ and `.clj` sources, 2:46–2:50 PM ET (38 runs, all exit 0, 279.1 s summed): **1
 census sizes N.3's reading, and the rows are in `docs/receipts/2026-12-11-unit-n-census/` by home. The kernel ports'
 bodies are one quoted form each and are not walked (their sites are the 140 in the forms around them).
 
-**(d) The ClojureScript layer.** ClojureScript 1.11.132 on Node answered the five names (`cljs-oracle.log`); VS serves
+**(d) The ClojureScript layer.** ClojureScript 1.11.132 on Node answered the five names (`cljs-oracle.txt`); VS serves
 none of them in a user namespace today (`imul`, `int-rotate-left`, `bit-count`: "Unable to resolve symbol"; `js-mod`
 and `bit-shift-right-zero-fill` only under the CLJS dialect, analyzer.vs:20910/20914). The oracle's answers are the
 rows a later step pins when it serves them; no step of this unit's done bar needs them served.
@@ -806,7 +806,7 @@ rows a later step pins when it serves them; no step of this unit's done bar need
   sides, which measures nothing. `dbl-math` multiplies `(- 0.25 x)`: the first draft's `(- x 0.25)` diverges to ##Inf
   within the first trips.
 - §4: `(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))` does not answer `:wrap` before L1. An unresolved
-  var is a RUN-TRIP at the form (exit 1), which no `catch` sees (`mode-helper-trip.log`). So L1 must define
+  var is a RUN-TRIP at the form (exit 1), which no `catch` sees (`mode-helper-trip.txt`). So L1 must define
   `vs.core/long-overflow-mode` as a var that resolves, and the red tests that read it stay unrunnable, not red, until
   then. The scoreboard program asks `(resolve 'vs.core/long-overflow-mode)` first.
 - §2.4a: the session's launch words are not the table at `boot.vs:14351-14356` (that is the `VS_U1_OFF` mask). They are
@@ -816,7 +816,7 @@ rows a later step pins when it serves them; no step of this unit's done bar need
 **Found, for N.2's change list.**
 - §2.1 prints `(min -0.0 0.0)` as 0.0; `f64.min` and `Math.min` answer -0.0, and `un_semantics_test.vs` wants "-0.0".
   The table's cell is the typo; N.2 corrects it with the arm.
-- Today's messages, run here (`vs-today-probe.log`): `(+ Long/MAX_VALUE 1)` "integer overflow"; `add-exact` "long
+- Today's messages, run here (`vs-today-probe.txt`): `(+ Long/MAX_VALUE 1)` "integer overflow"; `add-exact` "long
   overflow"; `(int 2147483648)` "integer overflow"; `(long 1e19)` "Value out of range for long: 1.0E19".
 - `(find-ns 'vs.core)` is false on VS, so a program cannot test for the namespace; `resolve` of the var is the test.
 - A `vs.`-prefixed namespace gets no Java lowering (`java-lowering?`, analyzer.vs:20142): `Math/floor` in

@@ -1,0 +1,61 @@
+;; the marked-namespace probe: the program, then (after the dashes) bin/vs run's output and the compile's; pair 53e611a8919c290b
+(ns n1.marked {:vs/lang true}
+  (:require [clojure.string :as str]))
+(defn f-count [s] (count s))
+(defn f-subs2 [s b] (subs s b))
+(defn f-subs3 [s b e] (subs s b e))
+(defn f-idx [s x] (str/index-of s x))
+(defn f-idx3 [s x f] (str/index-of s x f))
+(defn f-lidx [s x] (str/last-index-of s x))
+(defn f-lidx3 [s x f] (str/last-index-of s x f))
+(println (f-count "héllo") (f-subs2 "héllo" 3) (f-subs3 "héllo" 1 3) (f-idx "héllo" "l") (f-idx3 "héllo" "l" 4)
+         (f-lidx "héllo" "l") (f-lidx3 "héllo" "l" 3))
+(println (pr-str [(f-subs3 "héllo" 2 99) (f-subs2 "héllo" 99) (f-idx "héllo" "z") (f-subs3 "héllo" 3 1) (f-count "")]))
+(println (pr-str [(f-subs3 "héllo" -2 3) (f-subs2 "héllo" -1) (f-idx3 "héllo" "l" -5) (f-lidx3 "héllo" "l" 99) (f-lidx3 "héllo" "l" -1) (f-idx "héllo" \l) (f-count "é")]))
+(println "DONE")
+----------------------------------------
+20:10:32
+6 llo é 3 4 4 3
+["�llo" "" nil "é" 0]
+["hé" "héllo" 3 4 nil 3 2]
+DONE
+
+real	0m30.222s
+user	1m3.708s
+sys	0m3.987s
+run rc=0
+12
+12
+12
+4574
+V 0 409 753
+V 1 339 769
+V 2 341 769
+V 3 343 769
+V 4 341 769
+V 5 343 769
+V 6 341 769
+V 7 343 769
+V 8 500 769
+V 9 443 769
+V 10 489 769
+V 11 342 769
+S 0 0 0 0
+E 722 15127 0 0
+Z 6160 2478428 4101 10261
+I 1009 1587 1717 12619
+B 974 1512 65 35205
+L 2099473 23 5 23
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:clojure.string/last-index-of)
+
+real	0m24.940s
+user	1m20.638s
+sys	0m4.244s
+compile rc=0
+total 2484
+drwxr-xr-x 2 root root    4096 Dec 11 20:11 .
+drwxr-xr-x 8 root root    4096 Dec 11 20:10 ..
+-rw-r--r-- 1 root root  223238 Dec 11 20:11 marked.names
+-rw-r--r-- 1 root root     834 Dec 11 20:10 marked.vs
+-rw-r--r-- 1 root root 2300603 Dec 11 20:11 marked.wasm
+-rw-r--r-- 1 root root     576 Dec 11 20:11 probe.log

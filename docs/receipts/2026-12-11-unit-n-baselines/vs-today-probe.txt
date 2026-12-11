@@ -1,0 +1,28 @@
+;; the program, as run (bin/vs run <this text as a .clj file>); its output follows the line of dashes
+(ns p.m2)
+(println "resolve-mode" (pr-str (resolve 'vs.core/long-overflow-mode)))
+(println "resolve-count" (pr-str (resolve 'clojure.core/count)))
+(println "vmname" (pr-str (System/getProperty "java.vm.name")))
+(println "cljver" (pr-str (try *clojure-version* (catch Exception _ :none))))
+(println "find-ns-cc" (pr-str (boolean (find-ns 'clojure.core))))
+(println "addexact" (try (clojure.math/add-exact 9223372036854775807 1) (catch ArithmeticException e (.getMessage e))))
+(println "plus" (try (+ (first [9223372036854775807]) 1) (catch ArithmeticException e (.getMessage e))))
+(println "int" (try (int (first [2147483648])) (catch Exception e (.getMessage e))))
+(println "long" (try (long (first [1e19])) (catch Exception e (.getMessage e))))
+(println "imul" (try (pr-str (resolve 'imul)) (catch Exception e (.getMessage e))))
+----------------------------------------
+resolve-mode nil
+resolve-count #'clojure.core/count
+vmname "ValueScript"
+cljver {:major 1, :minor 12, :incremental 0, :qualifier nil}
+find-ns-cc true
+addexact long overflow
+plus integer overflow
+int integer overflow
+long Value out of range for long: 1.0E19
+imul nil
+
+real	1m0.811s
+user	1m33.732s
+sys	0m2.573s
+rc=0
