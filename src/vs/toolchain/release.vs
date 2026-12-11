@@ -655,8 +655,9 @@
    this caps bundle (key: sha256 of the bundle sha, the base sha and the delta shas through it) is not recomputed —
    John 2026-12-09, after an upgrade spent 333 s re-verifying five deltas it had verified the day before: \"The idea of
    delta jars is that it only takes minutes.\" Each run still checks every jar's sha, the chain and the bundle.
-   Returns {:version :image <post-chain entries> :checked n}."
-  [{:keys [manifest base-bytes delta-bytes bundle installed progress verified]}]
+   `image?` false: the post-chain image is not folded (:image nil) — hydrate, when this chain's layout is already on disk.
+   Returns {:version :image <post-chain entries> :checked n :recomputed <records whose caps this run recomputed>}."
+  [{:keys [manifest base-bytes delta-bytes bundle installed progress verified image?]}]
   (let [m (check-manifest manifest)
         bad (fn [kind msg] (fail kind (str "RELEASE REFUSED " (:version m) ": " msg) {}))
         say (fn [line] (when progress (progress line)))
@@ -671,23 +672,31 @@
     (when installed
       (let [silent (cap-change-refusals installed m)]
         (when (seq silent) (bad :release/caps-moved (str "caps of " (str/join ", " silent) " changed with no :cap-changes row")))))
-    (let [base-ents (entries base-bytes)
-          ds (mapv load-delta delta-bytes)]
+    (let [t-sha (System/currentTimeMillis)
+          ;; the base's entries are read only when something needs them: a delta to re-prove, or the image to lay out
+          base-memo (atom nil)
+          base-ents (fn [] (or @base-memo (reset! base-memo (entries base-bytes))))
+          ds (mapv load-delta delta-bytes)
+          t-chain (System/currentTimeMillis)]
       (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
         (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))
       (check-chain base ds)
-      (let [bd0 (entries-by-dir base-ents)
-            recs0 (into {} (keep (fn [[d files]] (dir-record d files)) bd0))
-            nod0 (into {} (map (fn [[n r]] [(:dir r) n]) recs0))
+      (let [t-caps (System/currentTimeMillis)
             direct (atom {})
             nd (count ds)
             vkey (fn [i] (sha/hex (str (get-in m [:caps :bundle]) " " base " "
                                        (str/join " " (map :sha256 (take (inc i) (:chain m)))))))
             seen? (fn [i] (boolean (and verified ((:has? verified) (vkey i)))))
+            recomputed (atom 0)
             checked
             (if (and (pos? nd) (every? seen? (range nd)))
               (do (say (str "RELEASE verify: deltas 1-" nd " verified before under this caps bundle (shas, chain, bundle re-checked)"))
                   (reduce + 0 (map (fn [d] (or (get-in d [:im :cap-verdict :checked]) 0)) ds)))
+            ;; the base's record index, built only on this path: MEASURED 2026-12-11 (the lane box, 0.9.5.65, every delta
+            ;; verified before) a hydrate that built it, and the image, with nothing to re-prove spent 44.6 s in verify
+            (let [bd0 (entries-by-dir (base-ents))
+                  recs0 (into {} (keep (fn [[d files]] (dir-record d files)) bd0))
+                  nod0 (into {} (map (fn [[n r]] [(:dir r) n]) recs0))]
             (loop [i 0 bd bd0 recs recs0 nod nod0 acc 0]
               (if (< i nd)
                 (let [t0 (System/currentTimeMillis)
@@ -705,8 +714,15 @@
                       (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
                         (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
                       (when verified ((:put! verified) (vkey i)))
+                      (swap! recomputed + (:checked v))
                       (say (str "RELEASE verify: delta " (inc i) "/" nd " · caps re-verified " (:checked v) " records · "
                                 (- (System/currentTimeMillis) t0) " ms"))
                       (recur (inc i) bd recs nod (+ acc (:checked v))))))
-                acc)))]
-        {:version (:version m) :image (fold base-ents ds) :checked checked}))))
+                acc))))
+            t-image (System/currentTimeMillis)
+            ;; the post-chain image only when the caller lays it out (hydrate: no layout directory for this chain yet)
+            image (when-not (false? image?) (fold (base-ents) ds))
+            t-end (System/currentTimeMillis)]
+        (say (str "RELEASE verify: jars " (- t-chain t-sha) " ms · chain " (- t-caps t-chain) " ms · caps " (- t-image t-caps)
+                  " ms · image " (if image (str (- t-end t-image) " ms") "not needed")))
+        {:version (:version m) :image image :checked checked :recomputed @recomputed}))))

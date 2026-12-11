@@ -458,16 +458,19 @@
             (println (str "RELEASE verify: " (count (:chain m)) " deltas over base " (get-in m [:base :version] (:version m))
                           " (a delta verified before on this machine is not recomputed)")) (flush))
         vdir (str cache "/verified")
+        head (if (seq (:chain m)) (:sha256 (last (:chain m))) (get-in m [:base :sha256]))
+        dir-name (str (rel/sha16 (get-in m [:base :sha256])) "-" (rel/sha16 head))
+        dir (str cache "/layout/" dir-name)
+        ;; this chain's layout already on disk: verify folds no image (the layout is named by the chain's shas)
+        laid? (boolean (stat-type (str dir "/.complete")))
         r (rel/verify-release {:manifest m :base-bytes base-bytes :delta-bytes delta-bytes
                                :bundle (rel/check-bundle! (read-bundle tree)) :installed installed
                                :progress (fn [line] (println line) (flush))
+                               :image? (not laid?)
                                :verified {:has? (fn [k] (= "ok\n" (read-bytes (str vdir "/" k))))
                                           :put! (fn [k] (mkdirs! made vdir) (write-bytes! (str vdir "/" k) "ok\n"))}})
-        t2 (now)
-        head (if (seq (:chain m)) (:sha256 (last (:chain m))) (get-in m [:base :sha256]))
-        dir-name (str (rel/sha16 (get-in m [:base :sha256])) "-" (rel/sha16 head))
-        dir (str cache "/layout/" dir-name)]
-    (when-not (stat-type (str dir "/.complete"))
+        t2 (now)]
+    (when-not laid?
       (let [tmp (str dir ".tmp")]
         (doseq [[nm bs] (:image r)]
           (let [f (str tmp "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs)))
@@ -515,8 +518,11 @@
     (write-bytes! (str cache "/current.tmp") (str dir-name "\n" (:version m) "\n"))
     (wasi/path-rename (str cache "/current.tmp") (str cache "/current"))
     (write-bytes! (str cache "/installed.edn") (rel/render m))
-    (println (str "RELEASE hydrate: " (or (:version installed) "none") " -> " (:version m) " · layout " dir-name " · caps re-verified "
-                  (:checked r) " records · fetch " (- t1 t0) " ms · verify " (- t2 t1) " ms · layout " (- (now) t2) " ms"))
+    (println (str "RELEASE hydrate: " (or (:version installed) "none") " -> " (:version m) " · layout " dir-name
+                  (if (pos? (:recomputed r 0))
+                    (str " · caps re-verified " (:recomputed r) " records")
+                    (str " · caps verified before (" (:checked r) " records)"))
+                  " · fetch " (- t1 t0) " ms · verify " (- t2 t1) " ms · layout " (- (now) t2) " ms"))
     0))
 
 (defn- status! [tree cache]
