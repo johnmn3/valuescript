@@ -165,7 +165,9 @@ to wasm number semantics, then clojure number semantics, then cljs semantics." T
   (IEEE binary64, as the JVM). `quot` / `rem` are `i64.div_s` / `i64.rem_s`; bit operations and shifts are the `i64`
   ones (the shift count taken mod 64, as Java). Comparisons are the `i64` / `f64` compares. Long ↔ double conversion is
   `f64.convert_i64_s` and the saturating `i64.trunc_sat_f64_s` (Java's `(long)` cast saturates the same way). Where the
-  instruction traps (`i64.div_s` by zero), the trap surfaces as Clojure's exception.
+  instruction traps (`i64.div_s` by zero), the trap surfaces as Clojure's exception. The one other trap,
+  `Long/MIN_VALUE` `quot` -1, answers as the JVM does (MIN, and `rem` 0): a `b == -1` compare before `i64.div_s`, one
+  predictable branch (U2 §7 Q6, U6 §7 Q11, UN).
 - **Where wasm has no answer, Clojure's** (JVM Clojure 1.12 the oracle): `/` on integers answers a Ratio unless exact
   (wasm has no rational division; `quot` is the integer one); `+' -' *'` promote to BigInt; Ratio, BigInt and BigDecimal;
   `=` is false across categories (`(= 1 1.0)`), `==` numeric; `compare`, `hash` and printing are Clojure's. Strings count
