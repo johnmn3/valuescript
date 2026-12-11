@@ -348,9 +348,12 @@ compile runs as THE SESSION (`compile-session`, build.vs:1671: `<embedder> --exe
 front adds it to the session's words for a `throw` compile (`compile-session`, `run-incremental`'s session, run.vs:100-
 140, and the test verb's). The analyzer reads the bit once into the compile context the emitter already receives
 (beside the dialect, `cljs-lowering?`), so every form of one session compiles under one mode; the emitter tests it in
-the op arms below. A session never changes mode. NOT VERIFIED: how the corpus reads a session word today (the five
-bits above are read by the kernel); N.2 reads that first, and if no path exists the bit is read through the same
-kernel accessor the `derive` bit uses.
+the op arms below. A session never changes mode. READ at N.0 (§9): the table cited above is not the session's.
+`boot.vs:14351-14356` stages the tokens of the `VS_U1_OFF` environment mask (`u1_bit`, 14283-14288). The session
+verb's own words (`units` `exec` `lazy` `print` `macros` `library` `census`) are compared inline at
+`boot.vs:16740-16764`, and a word reaches the corpus as a kernel Var and a row: `exec` sets the Var `01 "ils"`
+(16802-16808) and the corpus asks `(__vs-session-exec?)` (`program_runtime.vs:29150`). `ovfthrow` is one more word
+there, with its own Var and row; the bit numbers above do not apply.
 
 **The two sequences per op** (operands `i64` locals `a`, `b`; F3r and E1 drop the test wherever they prove the range):
 
@@ -472,16 +475,20 @@ the JVM's, so no row overflows a long under `+ - *` (where the JVM would throw a
 (defn quot-long [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (quot 9000000000000 i))) acc)))
 (defn rem-mod [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (+ acc (rem (- i) 7) (mod (- i) 7))) acc)))
 (defn div-ratio [n] (loop [i 1 acc 0] (if (< i n) (recur (inc i) (if (integer? (/ i 3)) (inc acc) acc)) acc)))
-(defn bits-64 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-xor acc (bit-shift-left i 40) (unsigned-bit-shift-right acc 3))) acc)))
+(defn bits-64 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-xor acc (bit-shift-left i 40) (unsigned-bit-shift-right acc 1))) acc)))
 (defn eq-long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (bit-and i 1023) 512) (inc acc) acc)) acc)))
 (defn eqeq-mixed [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (== (bit-and i 1023) 512.0) (inc acc) acc)) acc)))
-(defn dbl-math [n] (loop [i 0 x 1.0] (if (< i n) (recur (inc i) (+ (/ x 1.0000001) (* 0.5 (- x 0.25)))) x)))
+(defn dbl-math [n] (loop [i 0 x 1.0] (if (< i n) (recur (inc i) (+ (/ x 1.0000001) (* 0.5 (- 0.25 x)))) x)))
 (defn long->double [n] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (double i))) x)))
 (defn double->long [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (long (* i 0.75)))) acc)))
 (defn add-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 (defn dbl-boxed [n dv] (loop [i 0 x 0.0] (if (< i n) (recur (inc i) (+ x (* 0.5 (nth dv (rem i 1000))))) x)))
 (defn eq-boxed [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (nth v (rem i 1000)) 4294967807) (inc acc) acc)) acc)))
 ```
+
+Two bodies above are not the first draft's (N.0, §9): `bits-64` shifted right by 3, a recurrence of period 32 that
+answers 0 at n = 100,000 and 1,000,000, and `dbl-math` subtracted `(- x 0.25)`, which is `##Inf` from about trip 1,750.
+Each was run on the JVM before it was changed.
 
 Rows: `add-long add-exact add-unchecked mul-long mul-unchecked quot-long rem-mod div-ratio bits-64 eq-long eqeq-mixed
 dbl-math long->double double->long add-boxed dbl-boxed eq-boxed` (17). `add-long` and `add-unchecked` must emit the same
@@ -621,8 +628,10 @@ No file carries the marker; the text is built at run time where a test must name
 
 **Both modes.** `un_semantics_test.vs` and `un_alloc_test.vs` run twice: `bin/vs test <file>` and `bin/vs test
 --long-overflow throw <file>`; each row that the mode changes reads `(vs.core/long-overflow-mode)` and pins that mode's
-answer, so neither run skips a row. Today the option does not exist, so the throw run is the same as the plain one
-and the `:throw` arms are unreached (the rows read the mode in a `try` that answers `:wrap` while the name is unresolved).
+answer, so neither run skips a row. Today the option does not exist. MEASURED at N.0 (§9, 2:05 PM ET): the rows'
+`(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))` does not answer `:wrap` on today's pair; the unresolved
+name is `RUN-TRIP form 404 vs.core/long-overflow-mode` and the process exits 1, so these two files cannot run before
+L1. `(resolve 'vs.core/long-overflow-mode)` answers nil without a trip, which is how `num_rows.clj` reads the mode.
 
 **Why `.git/index`.** The test runner has no process family (`vs.host`'s `:proc` is served to `vs bench`'s compiled
 program, not to `bin/vs test`), so it cannot run `git ls-files`. A committed list would go stale the moment a file is
@@ -736,3 +745,83 @@ quot / rem of MIN by -1 answer MIN and 0 through a `b == -1` arm (§2.1, coordin
   unit's to move.
 - Moving the corpus to the user path puts its untyped arithmetic on row calls; L1's fast paths must land first, or the
   compile price regresses (N.0 b).
+
+## 9. Ledger
+
+One entry a step, newest last. Times are ET. A probe pair's or a landing's full change list is written here before it
+is built (rule 22), and the branch handed to the coordinator with it.
+
+### N.0, measured 2026-12-11 (2:29 PM – 3:07 PM ET)
+
+Tree `118cc688a505` (main), builder `53e611a8919c290b`, this box (4 cores, 15 GB). Receipts:
+`docs/receipts/2026-12-11-unit-n-baselines/` and `docs/receipts/2026-12-11-unit-n-census/`. N.0 turns no test green.
+
+**(a) The rows.** `test/perf/scoreboard/num_rows.clj` (`perfc.num-rows`, 17 rows) through `bin/vs bench`: the answers
+agree on all 17; the geometric mean of VS ÷ JVM is ×18.9. Under the JVM today (ratio under 1): `add-long` ×0.63,
+`add-unchecked` ×0.015, `mul-long` ×0.20, `rem-mod` ×0.27, `eq-long` ×1.0. Over it, largest first: `bits-64` ×2389,
+`add-exact` ×1658, `long->double` ×1069, `dbl-math` ×304, `eqeq-mixed` ×287, `dbl-boxed` ×146, `double->long` ×110,
+`div-ratio` ×106, `eq-boxed` ×38.5, `add-boxed` ×36.9, `mul-unchecked` ×3.6, `quot-long` ×3.1. Every row over ×30
+names an op with no rung arm (§1.2's list), read from the op table and not from a profile; `bits-64` is there because
+its `bit-xor` has three operands and the rung types a bit op at two (`w5-rung-call-mt`, ops 22–28), so N.2 nests an
+n-ary bit op into binary ones. `mul-unchecked` and `quot-long` have rung arms today (ops 8 and 63), so their ×3.6 and
+×3.1 are the emitted sequence's, and the done bar needs that sequence itself to win. The two models side by side (10^7 trips, ms; user ns / marked ns): add-long 3 / 33 · mul-long
+1 / 32 · add-dbl 6 / 33 · div-int 34 / 3,949 · eq-num 2 / 2,482 · bits 2 / 34.
+
+**(b) The compile price.** Three measurements, all on this box.
+- An edit (`t-edit`): `toolchain/fast-loop` over the dev image `57f9a2af668a8459`, 2:51:23–2:52:04 PM ET, 41.1 s wall:
+  `FAST-LOOP: 30/30 right · T-edit max 665 ms · 30 under 1000 ms · 0 traps/X rows -> GREEN` (`fast-loop.log`). The
+  ledger's row is 0.556 s. The compile column alone is 22–112 ms for a defn and 375–381 ms for a `defmacro`.
+- The records check on the clean tree: `bin/vs build --plan` → `stale set: 0 records in 0 files`, 52.9 s wall.
+- A corpus form's harvest (`harvest-form`, 22.3 s in the ledger): **RED here, not measured.** One form of `core.vs`
+  edited (`prog-h-coll-pathlast?`, `(+ i 1)` → `(+ 1 i)`), then `bin/vs build`: 10 min 16 s wall, exit 1
+  (`build-harvest.log`, `build-harvest-summary.log`). The plan read 1 stale record in 1 file. The harvest then wrote
+  all 2,840 of `core.vs`'s records under the tree's pair (`RECORDS-WRITE: units 2840 · records changed 2840 · diverged
+  0`, minter `53e611a8919c290b`), and the check read every one stale: `minted by 53e611a8919c290b, unverified: no
+  record of src/vs/core.vs shows it reproducing the output of the tree's builder of record fcd4192b7ff4b5b6`. The one
+  rewritten record read (`vs.core/-atom?`) differs from the committed one by its minter, a dropped `span` line and
+  `pos` rows that went from form-relative to file line numbers; its `fn.wasm` digest is the same. Provenance: tree
+  `118cc688a505` plus that one-line edit; the first build on this box (no `.work/vs-build`, no session cache before
+  it), so the wall also holds the harvest tool's compile, the records bundle and the pair's precompile. Not run a
+  second time (a 10-minute job that fails the same way). The tree is restored (`git checkout`, `git clean` of
+  `records/`). **Blocked for this lane:** records for a corpus edit cannot be banked from this box with `vs build`;
+  a corpus edit goes on the branch as source, is checked in the dev image's session, and its records are the
+  coordinator's landing's.
+
+**(c) The census.** `toolchain/num-census.vs`, compiled once and run under `vs-aot --host` over the 711 marked `.vs`
+and `.clj` sources, 2:46–2:50 PM ET (38 runs, all exit 0, 279.1 s summed): **18,303 sites** — `text` 14,139 · `bits`
+1,558 · `class` 930 · `declare` 623 · `byte` 284 · `toint32` 202 · `div` 182 · `wide` 172 · `print` 139 · `eq` 28 ·
+`hash` 27 · `ovf` 19 · `hint` 0. The thirteen corpus files hold 2,039 of them (`text` 688, `declare` 621, `bits` 443,
+`class` 125, `toint32` 99, `wide` 29, `div` 22, `print` 11, `byte` 1); `src/vs` outside the corpus 7,899; `toolchain`
+2,849; `src/java` 1,964; `src/edit` 1,150. A site is a place the two models can differ, not a place they do: the
+census sizes N.3's reading, and the rows are in `docs/receipts/2026-12-11-unit-n-census/` by home. The kernel ports'
+bodies are one quoted form each and are not walked (their sites are the 140 in the forms around them).
+
+**(d) The ClojureScript layer.** ClojureScript 1.11.132 on Node answered the five names (`cljs-oracle.log`); VS serves
+none of them in a user namespace today (`imul`, `int-rotate-left`, `bit-count`: "Unable to resolve symbol"; `js-mod`
+and `bit-shift-right-zero-fill` only under the CLJS dialect, analyzer.vs:20910/20914). The oracle's answers are the
+rows a later step pins when it serves them; no step of this unit's done bar needs them served.
+
+**Corrections N.0 made to this spec** (each in place, marked "N.0"):
+- §2.7 `bits-64` shifts right by 1: the first draft's shift by 3 has period 32 in the row's loop and answers 0 on both
+  sides, which measures nothing. `dbl-math` multiplies `(- 0.25 x)`: the first draft's `(- x 0.25)` diverges to ##Inf
+  within the first trips.
+- §4: `(try (vs.core/long-overflow-mode) (catch Exception _ :wrap))` does not answer `:wrap` before L1. An unresolved
+  var is a RUN-TRIP at the form (exit 1), which no `catch` sees (`mode-helper-trip.log`). So L1 must define
+  `vs.core/long-overflow-mode` as a var that resolves, and the red tests that read it stay unrunnable, not red, until
+  then. The scoreboard program asks `(resolve 'vs.core/long-overflow-mode)` first.
+- §2.4a: the session's launch words are not the table at `boot.vs:14351-14356` (that is the `VS_U1_OFF` mask). They are
+  compared inline at `boot.vs:16740-16764`; a word reaches the corpus as a kernel Var and a row
+  (`(__vs-session-exec?)`). `ovfthrow` is added there.
+
+**Found, for N.2's change list.**
+- §2.1 prints `(min -0.0 0.0)` as 0.0; `f64.min` and `Math.min` answer -0.0, and `un_semantics_test.vs` wants "-0.0".
+  The table's cell is the typo; N.2 corrects it with the arm.
+- Today's messages, run here (`vs-today-probe.log`): `(+ Long/MAX_VALUE 1)` "integer overflow"; `add-exact` "long
+  overflow"; `(int 2147483648)` "integer overflow"; `(long 1e19)` "Value out of range for long: 1.0E19".
+- `(find-ns 'vs.core)` is false on VS, so a program cannot test for the namespace; `resolve` of the var is the test.
+- A `vs.`-prefixed namespace gets no Java lowering (`java-lowering?`, analyzer.vs:20142): `Math/floor` in
+  `vs.tool.num-census` was "No such namespace: Math". The census tool's namespace is `num-census`.
+- `vs run` of a program with requires compiles whole on every run (1 min 13 s for the census tool); a tool that runs
+  many times is compiled once (`vs compile -o`) and run under `vs-aot --host`.
+- `toolchain/fast-loop:32` and `toolchain/byform-link:17` set `VS="$REPO/vs"`: they assume the clone's directory is
+  named `vs`. Run here through a link of that name, the loop is GREEN (above).

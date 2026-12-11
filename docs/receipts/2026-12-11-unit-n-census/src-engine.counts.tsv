@@ -1,0 +1,8 @@
+src/engine/aot/test/vs-module/vs_module_test.vs	print	1
+src/engine/aot/test/vs-module/vs_module_test.vs	text	14
+src/engine/endive-jit-teavm/launch/ejt-slice.vs	text	13
+src/engine/endive-jit-teavm/test/fixtures.vs	text	25
+src/engine/endive-jit-teavm/test/nojdk_test.vs	print	2
+src/engine/endive-jit-teavm/test/nojdk_test.vs	text	32
+src/engine/endive-jit-teavm/test/track_b_test.vs	print	4
+src/engine/endive-jit-teavm/test/track_b_test.vs	text	44

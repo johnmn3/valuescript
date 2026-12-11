@@ -1,0 +1,3 @@
+test/kernels/probe/vs/eve_kernel_test/probe_collator.vs	52	text	get	(get by-name x)
+test/kernels/probe/vs/eve_kernel_test/probe_collator.vs	54	text	get	(get by-name s)
+test/kernels/probe/vs/eve_kernel_test/probe_collator.vs	55	text	get	(get by-name x)

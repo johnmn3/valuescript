@@ -1,0 +1,5 @@
+(println "imul" (pr-str [(imul 65536 65536) (imul 2147483647 2) (imul -5 12) (imul 1103515245 12345)]))
+(println "int-rotate-left" (pr-str [(int-rotate-left 1 31) (int-rotate-left -2147483648 1) (int-rotate-left 305419896 8)]))
+(println "bit-shift-right-zero-fill" (pr-str [(bit-shift-right-zero-fill -1 1) (bit-shift-right-zero-fill -1 28) (bit-shift-right-zero-fill 16 2)]))
+(println "js-mod" (pr-str [(js-mod -7 2) (js-mod 7 -2) (js-mod 7.5 2)]))
+(println "bit-count" (pr-str [(bit-count 0) (bit-count 255) (bit-count -1) (bit-count 4294967295)]))

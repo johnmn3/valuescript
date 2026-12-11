@@ -1,0 +1,8 @@
+test/vs-e-new/new-expr.vs	20	text	str/trim	(str/trim r)
+test/vs-e-new/new-expr.vs	34	text	str/starts-with?	(str/starts-with? scratch "/")
+test/vs-e-new/new-expr.vs	40	print	str	(str (+ 3 a))
+test/vs-e-new/new-expr.vs	41	print	str	(str (+ 3 b))
+test/vs-e-new/new-expr.vs	42	print	str	(str "(do (defn sq" c " [x] (* x x)) (sq" c " " (mod c 1000) "))")
+test/vs-e-new/new-expr.vs	42	print	str	(str (* (mod c 1000) (mod c 1000)))
+test/vs-e-new/new-expr.vs	58	text	nth	(nth s (quot (count s) 2))
+test/vs-e-new/new-expr.vs	58	text	count	(count s)
