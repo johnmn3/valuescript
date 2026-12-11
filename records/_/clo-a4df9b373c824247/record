@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a4df9b373c824247
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:22a2dbd79bd7fbdb16d52bf8fc04767eef844730899efe061765ff27957c2aa6 790
+module clo-a4df9b373c824247 clo-a4df9b373c824247.wasm sha256:dc91e6686610bce63de39c3cab9b34e09c107ac36fd6d420936283f73e93bd3a 1184 kind=1 cid=clo-a4df9b373c824247 capc=3 argc=1 arity=68
+leaf clo-a4df9b373c824247 0 "seq?"
+leaf clo-a4df9b373c824247 1 "seq-to-map-for-destructuring"
+leaf clo-a4df9b373c824247 2 "\x02:protocol"
+leaf clo-a4df9b373c824247 3 "vs.core/rt-get-door"
+leaf clo-a4df9b373c824247 4 "vs.core/rt-same?"
+leaf clo-a4df9b373c824247 5 "vs.core/prog--get--2"
+leaf clo-a4df9b373c824247 6 "\x02:methods"
+leaf clo-a4df9b373c824247 7 "clo-064846a11b9e194d"
+leaf clo-a4df9b373c824247 8 "map"
+leaf clo-a4df9b373c824247 9 "cons"
+layout value collection
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-064846a11b9e194d
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:22a2dbd79bd7fbdb16d52bf8fc04767eef844730899efe061765ff27957c2aa6 790
+module clo-064846a11b9e194d clo-064846a11b9e194d.wasm sha256:5bfc40f3f524a6792ec0e1acde48c95e869b614538c35dc655e865aeded3a1be 1317 kind=1 cid=clo-064846a11b9e194d capc=3 argc=1 arity=68
+leaf clo-064846a11b9e194d 0 "seq?"
+leaf clo-064846a11b9e194d 1 "seq-to-map-for-destructuring"
+leaf clo-064846a11b9e194d 2 "\x02:name"
+leaf clo-064846a11b9e194d 3 "vs.core/rt-get-door"
+leaf clo-064846a11b9e194d 4 "vs.core/rt-same?"
+leaf clo-064846a11b9e194d 5 "vs.core/prog--get--2"
+leaf clo-064846a11b9e194d 6 "\x02:args"
+leaf clo-064846a11b9e194d 7 "\x02:body"
+leaf clo-064846a11b9e194d 8 "first"
+leaf clo-064846a11b9e194d 9 "eve.deftype-proto/jvm-transform-extend-method-body"
+leaf clo-064846a11b9e194d 10 "\x01do"
+leaf clo-064846a11b9e194d 11 "cons"
+leaf clo-064846a11b9e194d 12 "list"
+layout value collection
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

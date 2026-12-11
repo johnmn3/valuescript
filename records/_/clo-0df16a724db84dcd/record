@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0df16a724db84dcd
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-0df16a724db84dcd clo-0df16a724db84dcd.wasm sha256:f91aa4b875b57bf1b3c1cb7843ec9e1de8288ec2c12ff4564194bb0b2e5c002b 551 kind=1 cid=clo-0df16a724db84dcd capc=0 argc=1 arity=65
+leaf clo-0df16a724db84dcd 0 "clo-ca10398ec445e39e"
+leaf clo-0df16a724db84dcd 1 "remove"
+leaf clo-0df16a724db84dcd 2 "vec"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

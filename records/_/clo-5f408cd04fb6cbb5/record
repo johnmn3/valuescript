@@ -1,0 +1,14 @@
+vs-record 1
+name clo-5f408cd04fb6cbb5
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-5f408cd04fb6cbb5 clo-5f408cd04fb6cbb5.wasm sha256:7abe51507d8b01a8de6025988813f21bc04cf6e7b3129b29f888c0f267f906cd 844 kind=1 cid=clo-5f408cd04fb6cbb5 capc=0 argc=1 arity=65
+leaf clo-5f408cd04fb6cbb5 0 "\x01IPrintWithWriter"
+leaf clo-5f408cd04fb6cbb5 1 "\x02:protocol"
+leaf clo-5f408cd04fb6cbb5 2 "vs.core/rt-get-door"
+leaf clo-5f408cd04fb6cbb5 3 "vs.core/rt-same?"
+leaf clo-5f408cd04fb6cbb5 4 "vs.core/prog--get--2"
+leaf clo-5f408cd04fb6cbb5 5 "eve.deftype-proto.vocab/strip-cljs-core"
+leaf clo-5f408cd04fb6cbb5 6 "vs.core/num-equals"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

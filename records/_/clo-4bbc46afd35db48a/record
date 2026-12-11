@@ -1,0 +1,13 @@
+vs-record 1
+name clo-4bbc46afd35db48a
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b888df4ab57926dc67b730c456330d0fc39a0c900de824cdaeb25575d1f61125 83
+module clo-4bbc46afd35db48a clo-4bbc46afd35db48a.wasm sha256:2babb9287e69f8fe47a1055d2dff3411cf0f5902fd1c9c8efc0150131c1b721f 714 kind=1 cid=clo-4bbc46afd35db48a capc=0 argc=1 arity=65
+leaf clo-4bbc46afd35db48a 0 "\x01eve.core\x00IPrintWithWriter"
+leaf clo-4bbc46afd35db48a 1 "\x02:protocol"
+leaf clo-4bbc46afd35db48a 2 "vs.core/rt-get-door"
+leaf clo-4bbc46afd35db48a 3 "vs.core/rt-same?"
+leaf clo-4bbc46afd35db48a 4 "vs.core/prog--get--2"
+leaf clo-4bbc46afd35db48a 5 "vs.core/num-equals"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

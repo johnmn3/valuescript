@@ -2,18 +2,9 @@ vs-record 1
 name clo-cc5fd07422128ef8
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
-module clo-cc5fd07422128ef8 clo-cc5fd07422128ef8.wasm sha256:ad1b639ec4e93032b3695e751deeebd15a26d9e19c4edcfb9118b00f2495b0b3 872 kind=1 cid=clo-cc5fd07422128ef8 capc=0 argc=1 arity=65
+module clo-cc5fd07422128ef8 clo-cc5fd07422128ef8.wasm sha256:a773bc157d7b4476108ea67976ed16b9aad03ae4fd42eb27b423f906cdfb1a68 551 kind=1 cid=clo-cc5fd07422128ef8 capc=0 argc=1 arity=65
 leaf clo-cc5fd07422128ef8 0 "\x02:unsynchronized-mutable"
 leaf clo-cc5fd07422128ef8 1 "zipmap"
-leaf clo-cc5fd07422128ef8 2 "identity"
-leaf clo-cc5fd07422128ef8 3 "\x02:name"
-leaf clo-cc5fd07422128ef8 4 "get"
-leaf clo-cc5fd07422128ef8 5 "symbol"
-leaf clo-cc5fd07422128ef8 6 "\x02:host"
-leaf clo-cc5fd07422128ef8 7 "\x02:type-class"
-leaf clo-cc5fd07422128ef8 8 "identical?"
-leaf clo-cc5fd07422128ef8 9 "\x02:mutable"
-leaf clo-cc5fd07422128ef8 10 "\x02:mutability"
-leaf clo-cc5fd07422128ef8 11 "with-meta"
+leaf clo-cc5fd07422128ef8 2 "eve.deftype-proto.vocab/instance-field-sym"
 layout value
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

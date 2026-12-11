@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f39c0d2d9f0cfb87
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-f39c0d2d9f0cfb87 clo-f39c0d2d9f0cfb87.wasm sha256:5825bded8ae65d3808249bb501a561906665af0f6b9effeec050806fa889b079 1179 kind=1 cid=clo-f39c0d2d9f0cfb87 capc=0 argc=1 arity=65
+leaf clo-f39c0d2d9f0cfb87 0 "\x02:derive"
+leaf clo-f39c0d2d9f0cfb87 1 "vs.core/rt-get-door"
+leaf clo-f39c0d2d9f0cfb87 2 "vs.core/rt-same?"
+leaf clo-f39c0d2d9f0cfb87 3 "vs.core/prog--get--2"
+leaf clo-f39c0d2d9f0cfb87 4 "\x01src__"
+leaf clo-f39c0d2d9f0cfb87 5 "list"
+leaf clo-f39c0d2d9f0cfb87 6 "eve.deftype-proto.vocab/cached?"
+leaf clo-f39c0d2d9f0cfb87 7 "\x01eve.flat.source\x00-field"
+leaf clo-f39c0d2d9f0cfb87 8 "\x02:name"
+leaf clo-f39c0d2d9f0cfb87 9 "keyword"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

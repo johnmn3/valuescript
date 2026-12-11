@@ -1,0 +1,35 @@
+vs-record 1
+name clo-06a0f89be4b49450
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:3ed12183472cfd3d2cb399252bdcc0c57b151321985388f5ffae87596f8c569c 250
+module clo-06a0f89be4b49450 clo-06a0f89be4b49450.wasm sha256:912bc9af72544d04030daf1120a5932b612800d179680ca2719774f881d15ea4 2840 kind=1 cid=clo-06a0f89be4b49450 capc=1 argc=1 arity=66
+leaf clo-06a0f89be4b49450 0 "\x02:name"
+leaf clo-06a0f89be4b49450 1 "vs.core/rt-get-door"
+leaf clo-06a0f89be4b49450 2 "vs.core/rt-same?"
+leaf clo-06a0f89be4b49450 3 "vs.core/prog--get--2"
+leaf clo-06a0f89be4b49450 4 "symbol"
+leaf clo-06a0f89be4b49450 5 "identity"
+leaf clo-06a0f89be4b49450 6 "\x02:type-class"
+leaf clo-06a0f89be4b49450 7 "\x02:primitive"
+leaf clo-06a0f89be4b49450 8 "vs.core/num-equals"
+leaf clo-06a0f89be4b49450 9 "\x02:offset"
+leaf clo-06a0f89be4b49450 10 "eve.deftype-proto/jvm-read-fn-for-type"
+leaf clo-06a0f89be4b49450 11 "\x02:eve-type"
+leaf clo-06a0f89be4b49450 12 "\x01let"
+leaf clo-06a0f89be4b49450 13 "\x01off__eve"
+leaf clo-06a0f89be4b49450 14 "\x01when"
+leaf clo-06a0f89be4b49450 15 "\x01not="
+leaf clo-06a0f89be4b49450 16 "list"
+leaf clo-06a0f89be4b49450 17 "\x02:type-hint"
+leaf clo-06a0f89be4b49450 18 "name"
+leaf clo-06a0f89be4b49450 19 "__from-slab"
+leaf clo-06a0f89be4b49450 20 "str"
+leaf clo-06a0f89be4b49450 21 "\x01sio__"
+leaf clo-06a0f89be4b49450 22 "\x02:serialized"
+leaf clo-06a0f89be4b49450 23 "\x01eve.deftype.slab-runtime\x00slab-read-serialized"
+leaf clo-06a0f89be4b49450 24 "java.lang.IllegalArgumentException"
+leaf clo-06a0f89be4b49450 25 "No matching clause: "
+leaf clo-06a0f89be4b49450 26 "vs.core/prog-h-throwable"
+leaf clo-06a0f89be4b49450 27 "throw-error"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-5d38d3ffc928421c
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-5d38d3ffc928421c clo-5d38d3ffc928421c.wasm sha256:9823e9a1b71e30284471cdab758ba317e5819a985c65d166821c6203e1b751df 722 kind=1 cid=clo-5d38d3ffc928421c capc=0 argc=1 arity=65
+leaf clo-5d38d3ffc928421c 0 "\x01Object"
+leaf clo-5d38d3ffc928421c 1 "\x01java.lang.Object"
+leaf clo-5d38d3ffc928421c 2 "set"
+leaf clo-5d38d3ffc928421c 3 "\x02:protocol"
+leaf clo-5d38d3ffc928421c 4 "vs.core/rt-get-door"
+leaf clo-5d38d3ffc928421c 5 "vs.core/rt-same?"
+leaf clo-5d38d3ffc928421c 6 "vs.core/prog--get--2"
+leaf clo-5d38d3ffc928421c 7 "contains?"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

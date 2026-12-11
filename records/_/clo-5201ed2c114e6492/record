@@ -1,0 +1,20 @@
+vs-record 1
+name clo-5201ed2c114e6492
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-5201ed2c114e6492 clo-5201ed2c114e6492.wasm sha256:db908f6ab88897abf5d160a87f0b586363ce4fb316bfd73df13753bd5f70acc8 1028 kind=1 cid=clo-5201ed2c114e6492 capc=0 argc=1 arity=65
+leaf clo-5201ed2c114e6492 0 "seq?"
+leaf clo-5201ed2c114e6492 1 "seq-to-map-for-destructuring"
+leaf clo-5201ed2c114e6492 2 "\x02:protocol"
+leaf clo-5201ed2c114e6492 3 "vs.core/rt-get-door"
+leaf clo-5201ed2c114e6492 4 "vs.core/rt-same?"
+leaf clo-5201ed2c114e6492 5 "vs.core/prog--get--2"
+leaf clo-5201ed2c114e6492 6 "eve.types/eve-core-protocols"
+leaf clo-5201ed2c114e6492 7 "lookup-value"
+leaf clo-5201ed2c114e6492 8 "contains?"
+leaf clo-5201ed2c114e6492 9 "eve.core"
+leaf clo-5201ed2c114e6492 10 "name"
+leaf clo-5201ed2c114e6492 11 "symbol"
+leaf clo-5201ed2c114e6492 12 "assoc"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

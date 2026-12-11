@@ -2,7 +2,6 @@ clojure.core/merge
 eve.deftype-proto.vocab/host-field
 eve.deftype-proto.vocab/jvm-field-renames
 eve.deftype-proto.vocab/rename-syms
-get
 list
 map
 mapv
@@ -11,9 +10,12 @@ meta
 select-keys
 seq
 update
+vs.core/prog--get--3
 vs.core/prog-h-def-meta!
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-same?
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-auto-thread-first

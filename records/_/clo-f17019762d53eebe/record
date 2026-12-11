@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f17019762d53eebe
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-f17019762d53eebe clo-f17019762d53eebe.wasm sha256:c49c9a9f5cb89a9fd316bb1847d93b5c9d8a6aee85e588fb9298bbf214d23e7a 709 kind=1 cid=clo-f17019762d53eebe capc=1 argc=1 arity=66
+leaf clo-f17019762d53eebe 0 "\x02:protocol"
+leaf clo-f17019762d53eebe 1 "vs.core/rt-get-door"
+leaf clo-f17019762d53eebe 2 "vs.core/rt-same?"
+leaf clo-f17019762d53eebe 3 "vs.core/prog--get--2"
+leaf clo-f17019762d53eebe 4 "vs.core/num-equals"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

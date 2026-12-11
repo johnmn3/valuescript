@@ -1,0 +1,26 @@
+vs-record 1
+name clo-466eb8cf7fbf8de2
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-466eb8cf7fbf8de2 clo-466eb8cf7fbf8de2.wasm sha256:78a3835ad606e0acbd525002e1ce83cddd62795784fa6fd33367306bb8432004 1871 kind=1 cid=clo-466eb8cf7fbf8de2 capc=0 argc=1 arity=65
+leaf clo-466eb8cf7fbf8de2 0 "\x02:protocol"
+leaf clo-466eb8cf7fbf8de2 1 "vs.core/rt-get-door"
+leaf clo-466eb8cf7fbf8de2 2 "vs.core/rt-same?"
+leaf clo-466eb8cf7fbf8de2 3 "vs.core/prog--get--2"
+leaf clo-466eb8cf7fbf8de2 4 "eve.deftype-proto.vocab/interface-sym?"
+leaf clo-466eb8cf7fbf8de2 5 "clo-5201ed2c114e6492"
+leaf clo-466eb8cf7fbf8de2 6 "eve.deftype-proto.vocab/cljs-translate-protocol"
+leaf clo-466eb8cf7fbf8de2 7 "keep"
+leaf clo-466eb8cf7fbf8de2 8 "eve.types/vs-core-interfaces"
+leaf clo-466eb8cf7fbf8de2 9 "lookup-value"
+leaf clo-466eb8cf7fbf8de2 10 "contains?"
+leaf clo-466eb8cf7fbf8de2 11 "concat"
+leaf clo-466eb8cf7fbf8de2 12 "eve.deftype-proto.vocab/cljs-protocol?"
+leaf clo-466eb8cf7fbf8de2 13 "eve.deftype-proto.vocab/strip-cljs-core"
+leaf clo-466eb8cf7fbf8de2 14 "eve.types/eve-core-protocols"
+leaf clo-466eb8cf7fbf8de2 15 "eve.core"
+leaf clo-466eb8cf7fbf8de2 16 "name"
+leaf clo-466eb8cf7fbf8de2 17 "symbol"
+leaf clo-466eb8cf7fbf8de2 18 "assoc"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

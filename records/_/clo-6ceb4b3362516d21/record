@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6ceb4b3362516d21
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-6ceb4b3362516d21 clo-6ceb4b3362516d21.wasm sha256:b9df907d57c10bd871307730bf1a357e2131198bb8b94a1a8bf65e21edb35c5c 666 kind=1 cid=clo-6ceb4b3362516d21 capc=0 argc=1 arity=65
+leaf clo-6ceb4b3362516d21 0 "\x02:name"
+leaf clo-6ceb4b3362516d21 1 "vs.core/rt-get-door"
+leaf clo-6ceb4b3362516d21 2 "vs.core/rt-same?"
+leaf clo-6ceb4b3362516d21 3 "vs.core/prog--get--2"
+leaf clo-6ceb4b3362516d21 4 "identity"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

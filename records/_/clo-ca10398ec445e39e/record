@@ -1,0 +1,17 @@
+vs-record 1
+name clo-ca10398ec445e39e
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-ca10398ec445e39e clo-ca10398ec445e39e.wasm sha256:0dc43fbd1ab127c1a08726efb7c258988114377f52234b478d1b2179b1f8a244 957 kind=1 cid=clo-ca10398ec445e39e capc=0 argc=1 arity=65
+leaf clo-ca10398ec445e39e 0 "\x01toString"
+leaf clo-ca10398ec445e39e 1 "\x02:name"
+leaf clo-ca10398ec445e39e 2 "vs.core/rt-get-door"
+leaf clo-ca10398ec445e39e 3 "vs.core/rt-same?"
+leaf clo-ca10398ec445e39e 4 "vs.core/prog--get--2"
+leaf clo-ca10398ec445e39e 5 "vs.core/num-equals"
+leaf clo-ca10398ec445e39e 6 "\x01pr-str"
+leaf clo-ca10398ec445e39e 7 "\x01this"
+leaf clo-ca10398ec445e39e 8 "list"
+leaf clo-ca10398ec445e39e 9 "\x02:body"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
