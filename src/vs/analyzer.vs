@@ -126,27 +126,12 @@
     (if (= argc 2) "vs.core/rt-text-subs2" "vs.core/rt-text-subs3")
     full))
 
-;; THE DEFAULT CORE'S NAMES (K6; the parfuse decision: clojure.core IS cohost.core — K6-SCOPE.md §1). A namespace on the
-;; default core's surface refers cohost.core's public functions (vs.main.compose core-surface-text), so its bare `map`
-;; is cohost.core's; there `clojure.core/map` names that same var, as Clojure's spelling of it: the qualified
-;; name -> the refer's target "cohost.core/<nm>", else nil (no surface, no refer, or the namespace refers another's).
-;; MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (resolve 'clojure.core/map) was a different var
-;; from (resolve 'map).
-(defn surface-core-target [ns sNs nm]
-  (if (and (not (nil? ns)) (not (nil? sNs))
-           (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "clojure.core"))
-    (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
-      (if (and (not (nil? r)) (= r (str "cohost.core/" nm))) r nil))
-    nil))
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)
         argc @call-head-argc                                    ;; 2 or 3: this symbol heads such a call (subs-call-name)
         _ac (if (= argc -1) nil (reset! call-head-argc -1))]    ;; taken here: every nested analysis reads -1
     (cond
-      ;; clojure.core/<nm> on the default core's surface: the referred cohost.core var (surface-core-target)
-      (not (nil? (surface-core-target ns sNs nm)))
-        (vs-analyze-symbol (vs.reader-host/sym nm "cohost.core") scope ns opts)
       ;; a `js/` name: the CLJS lowering's in a ClojureScript namespace (CLJS INTEROP, end of file); in a user namespace
       ;; one the artifact serves (vs.analyzer-scope/js-arm?, the JS-ARMS roster) or refused here, as Clojure refuses a
       ;; symbol nothing binds — bare or a call head, `(js/Uint8Array. 4)` too (L15 C1, C3; MEASURED before: `js/console`
@@ -1668,8 +1653,6 @@
   (let [v-ns (reader-symbol-ns var-sym)
         v-name (reader-symbol-name var-sym)]
     (cond
-      (and v-ns (not (nil? (surface-core-target ns v-ns v-name))))
-      (surface-core-target ns v-ns v-name)
       v-ns
       (let [resolved (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns)]
         (if (and (or (= resolved "clojure.core") (= resolved "cljs.core")) (or (core-var? v-name) (core-macro-var-name? v-name)))
@@ -22489,19 +22472,10 @@
 ;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
 ;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
 ;; field was immutable and its set! lost
-;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var, K6): in a compiler that loaded a user macro — THE SESSION, whose dev
-;; image's chain carries the service arm — the var of the qualified name qn derefs to the loaded reader's fn value by
-;; name, clo1(qn, qn), which the service arm applies through `DIRECT/redef-<k>`; a var whose deref is nil keeps
-;; rt-var-of's (rt-var-of-fnv sets MAYBE-FN). The mint lives here, in the compiler, so the core's walk meets no clo-new of
-;; a computed name (core.vs THE MINT STAYS THE COMPILER'S).
-(defn mx-name-var [qn]
-  (let [v (vs.core/rt-var-of qn)]
-    (if (vs.core/rt-nil? (vs.core/rt-var-get v)) v (vs.core/rt-var-of-fnv qn (vs.core/rt-clo-mk1 qn qn)))))
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
-        _ (vs.core/prog-h-svc-arm! mx-name-var)   ;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var): this process is THE SESSION
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
@@ -22701,9 +22675,6 @@
 (defn sq-qualify [n ns]                           ;; an unqualified name, as Compiler.resolveSymbol resolves it
   (cond
     (vs.analyzer-scope/nsc-defs-has? ns n) (vs.reader-host/sym n (vs.analyzer-scope/nsc-name ns))
-    ;; a cohost.core refer (the default core's surface) qualifies as Clojure spells it, clojure.core/<n>, which
-    ;; surface-core-target reads back as the same var
-    (= (vs.analyzer-scope/nsc-resolve-refer ns n) (str "cohost.core/" n)) (vs.reader-host/sym n "clojure.core")
     (not (nil? (vs.analyzer-scope/nsc-resolve-refer ns n))) (sq-split-qualified (vs.analyzer-scope/nsc-resolve-refer ns n))
     (and (sq-core? n) (vs.analyzer-scope/nsc-core-referred? ns n)) (vs.reader-host/sym n "clojure.core")
     :else (let [cls (java-class-symbol ns n)]
