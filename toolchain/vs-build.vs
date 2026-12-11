@@ -260,6 +260,15 @@
 
 (defn- sha-file [p] (sha/hex (file/read-file p)))
 
+(def ^:private tool-core
+  "TOOL-CORE: the environment every tool this build compiles runs its compile under (session-start, kernel-encode,
+   wat-port in both legs, kernel-records, the kernel-wasm leg's tools, tool!, speed-probe). A tool is the language's program (src/vs/main/build.vs
+   vs-tool-src): it compiles on VS_CORE=vs whatever core the caller's programs run on. MEASURED before (2026-12-11
+   12:28-12:53 PM ET, this box, the K6 tree with VS_CORE unset): session-start compiled on the default core was a
+   30.2 MB module whose native build exited 73 (gcc's cc1 OOM-killed on the giant invoke/d1), so the build failed at
+   'session-start did not compile'"
+  {"VS_CORE" "vs"})
+
 (defn- tool-key
   "the key a build tool compiled into the work dir stands under: the builder that compiled it, its entry source and
    every .vs source of src/vs/toolchain — the build's own rules (the record writer, the check, the bundle, the session)"
@@ -769,8 +778,8 @@
 
       (and (not (> (mp/file-size (at (str d "/wat-port.wasm"))) 0))
            (not= 0 (run-log! [(str tree "/bin/vs") "compile" "src/vs/kernel/wasm/wat-port.vs" "-o" (at (str d "/wat-port.wasm"))]
-                             {:cwd tree :env {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
-                                              "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")}}
+                             {:cwd tree :env (merge tool-core {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
+                                                              "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")})}
                              (at (str d "/compile-wat-port.log")))))
       [1 (str "kernel-census: wat-port.vs did not compile (" (at (str d "/compile-wat-port.log")) ")")]
 
@@ -915,14 +924,6 @@
   []
   (try (= 0 (:exit (host/proc-run ["wat2wasm" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
 
-(def ^:private tool-core
-  "TOOL-CORE: the environment a build tool compiles under. A tool is the language's program (src/vs/main/build.vs
-   vs-tool-src): it compiles on VS_CORE=vs whatever core the caller's programs run on. MEASURED before (2026-12-11
-   12:28-12:53 PM ET, this box, the K6 tree with VS_CORE unset): session-start compiled on the default core was a
-   30.2 MB module whose native build exited 73 (gcc's cc1 OOM-killed on the giant invoke/d1), so the build failed at
-   'session-start did not compile'"
-  {"VS_CORE" "vs"})
-
 (defn- keyed-tool!
   "the tool compiled from entry into out (env: the compile's environment, or nil) unless out is already there under key
    (its out.key) -> the compile's exit code, 0 when kept; the key is written only after a compile that succeeded"
@@ -1009,7 +1010,7 @@
                       ;; 2026-12-08, vs.toolchain.records/kernel-records' 8, direct and by apply); the tool compiles whole
                       [rrc rtext] (when (= prc 0)
                                     (let [krw (str w "/kernel-records.wasm")]
-                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree} (str w "/kr.log")))
+                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree :env tool-core} (str w "/kr.log")))
                                         [1 (str "kernel-records.vs did not compile (" w "/kr.log)")]
                                         (let [r (host/proc-run [aot "--host" "--env" (str "PWD=" tree) "--env" (str "VS_DIR=" tree) "--dir" "/::/" krw
                                                                 port ns d (str d "/encode.out") minter "records"]
@@ -1085,7 +1086,7 @@
   (let [d ".work/vs-build-kw" at (fn [p] (str tree "/" p))
         out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
         fail (fn [s] (say! s) [1 (mp/buf-str out)])
-        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree} (at (str d "/compile-" wasm ".log"))))
+        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree :env tool-core} (at (str d "/compile-" wasm ".log"))))
                               nil
                               (str src " did not compile (" (at (str d "/compile-" wasm ".log")) ")")))
         run (fn [args] (host/proc-run (into [aot "--host" "--dir" (str tree "::/")] args) {:cwd tree :in :null :out :capture :err :capture}))]
@@ -1220,7 +1221,7 @@
   (let [wasm (str tools "/" t ".wasm")]
     (if (> (mp/file-size wasm) 0)
       wasm
-      (when (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" wasm] {:cwd tree} (str logs "/compile-" t ".log")))
+      (when (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" wasm] {:cwd tree :env tool-core} (str logs "/compile-" t ".log")))
         wasm))))
 
 (defn byform-link!
@@ -1450,8 +1451,8 @@
                            (let [p (str w "/probe-" who ".wasm")]
                              (mp/delete! p)
                              (outside! (fn [] (run-log! [(str tree "/bin/vs") "compile" "toolchain/speed-probe.vs" "-o" p]
-                                                        {:cwd tree :env {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
-                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")}}
+                                                        {:cwd tree :env (merge tool-core {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
+                                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")})}
                                                         (str w "/compile-" who ".log"))))
                              (when (not (> (mp/file-size p) 0)) (unmeasured (str "the " who " pair cannot compile the probe (speed/compile-" who ".log)")))
                              (native! p)
