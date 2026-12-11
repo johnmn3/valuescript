@@ -4055,11 +4055,14 @@
   [cx node env vc vj d1]
   (let [argc (jw/ir-call-argc node)
         soff (jw/w5-spread-off node argc)
-        vec-from (fn [k] (loop [i k v (call-fi cx vc (cu/dsl-list0))]
-                           (if (< i argc)
-                             (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
-                             v)))
-        cn (jw/uni-callee-name node)]
+        cn (jw/uni-callee-name node)
+        wide-apply? (and (true? (__vs-session-exec?))
+                         (or (= cn "apply") (= cn "clojure.core/apply") (= cn "vs.core/apply"))
+                         (>= argc 2))
+        vecf (loop [i (if wide-apply? 1 0) v (call-fi cx vc (cu/dsl-list0))]
+               (if (< i argc)
+                 (recur (inc i) (call-fi cx vj (cu/dsl-list2 v (d-host-operand cx (jw/call-arg node i) env))))
+                 v))]
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
     (if (true? (__vs-session-exec?))
       (let [noff (jw/wasm-intern-str cn)
@@ -4068,7 +4071,7 @@
             d2 (jw/wu-fi-d2)]
         (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
           (gap! "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"))
-        (if (and (or (= cn "apply") (= cn "clojure.core/apply") (= cn "vs.core/apply")) (>= argc 2))
+        (if wide-apply?
           ;; a wide APPLY (disp-1210): (apply f a1 … an xs) is (apply f (list* a1 … an xs)) — the general shape below made it
           ;; (apply (make-fn-value "apply") [f a1 … xs]), apply's fn value over n+2 args, which the runtime's value call
           ;; refuses past apply's fixed rows. MEASURED before (dev image 8bb8317a73e4a3e6-eed29d8b): in a session-compiled
@@ -4077,12 +4080,12 @@
           ;; takes the general shape, whose value call list* serves at any count.
           (let [lso (jw/wasm-intern-str "list*")
                 f0 (d-host-operand cx (jw/call-arg node 0) env)
-                sq (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern lso)) mfv d1) (vec-from 1)) aoff d2)]
+                sq (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern lso)) mfv d1) vecf) aoff d2)]
             (when (< lso 0) (gap! "w5-emit-spread: no name list* (the current frame gaps)"))
             (cu/pair (dcall-form cx (cu/dsl-list2 f0 sq) aoff d2) host-type))
-          (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) (vec-from 0)) aoff d2)
+          (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) vecf) aoff d2)
                    host-type)))
-      (cu/pair (dcall-form cx (cu/dsl-list1 (vec-from 0)) soff d1) host-type))))
+      (cu/pair (dcall-form cx (cu/dsl-list1 vecf) soff d1) host-type))))
 
 (defn d-emit-jsobj-fold
   "w5-emit-jsobj-fold: a wide js-obj — an odd count evaluates every operand and ends in (js-obj <last>); an even
