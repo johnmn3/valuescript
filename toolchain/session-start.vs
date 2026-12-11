@@ -133,7 +133,11 @@
    its key, else built by vs.toolchain.records bundle into <out>.tmp-<ms> (its RECORDS-BUNDLE line on stdout, as
    records.py's) and renamed into place"
   [c p]
-  (let [tool-sha (s/sha (slurp (s/join (:vsdir c) "toolchain/records.py")))
+  (let [;; THE WRITER'S BYTES key the bundle: records.vs builds it (vs.toolchain.records/bundle), not records.py, so
+        ;; both join the key. MEASURED before (2026-12-11 1:32 PM ET, this box): records.vs's byte-length fix to the
+        ;; bundle changed no key, and the harvest kept installing the cached bundle the old writer built
+        tool-sha (s/sha (str (slurp (s/join (:vsdir c) "toolchain/records.py")) "\n"
+                             (slurp (s/join (:vsdir c) "src/vs/toolchain/records.vs"))))
         templates? (s/builder-templates? (:builder c))
         out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p)) templates?)]
     (if (s/exists? out)

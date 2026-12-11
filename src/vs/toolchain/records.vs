@@ -1100,14 +1100,19 @@
                      ;; (records.py cmd_bundle: installed with no entry, the session recompiled it in every harvest)
                      dtext (read-bytes (join-path d "deps"))
                      span (when (some? (:span r)) (source-span r))
+                     ;; BYTE LENGTHS (.-length), as the record's other fields: a span, a name or a dep is a byte string, and
+                     ;; count of a string, unmarked, is its characters. MEASURED before (2026-12-11 1:07 PM ET, this box):
+                     ;; (count "a—b") 3, (.-length "a—b") 5, and every harvest session died at `inst 1 bundle.vsrb`,
+                     ;; "memory fault at wasm address 0x3110000 in linear memory of size 0x3110000": a tag-8 span with
+                     ;; a "—" was announced short, so the install read past the bundle (main's records failed the same way)
                      [parts nent ntpl]
                      (if (nil? span)
                        [parts nent ntpl]
                        (let [deps (if (some? dtext) (text-lines dtext) []) nm (entry-name r span)
-                             parts (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
-                                                       (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))]
+                             parts (into parts (concat [(b/uleb 8) (b/uleb (.-length nm)) nm (b/uleb (.-length span)) span (b/uleb (count mods)) (b/uleb (count deps))]
+                                                       (mapcat (fn [x] [(b/uleb (.-length x)) x]) deps)))]
                          (if (contains? tset (:name r))
-                           [(into parts [(b/uleb 9) (b/uleb (count nm)) nm]) (inc nent) (inc ntpl)]
+                           [(into parts [(b/uleb 9) (b/uleb (.-length nm)) nm]) (inc nent) (inc ntpl)]
                            [parts (inc nent) ntpl])))]
                  [parts (+ nrec (count mods)) (+ nleaf (reduce + (map (fn [[_ _ lv _]] (count lv)) mods))) nent ntpl lf]))))
          [["VSRB" (b/byte-str 1)] 0 0 0 0 []]
