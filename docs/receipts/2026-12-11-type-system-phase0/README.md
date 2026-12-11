@@ -74,7 +74,37 @@ does not resolve a relative `--out` against the caller's directory. Listed in §
 
 ## 4. The pipeline rows
 
-PIPELINE_SECTION
+`bin/vs run test/perf/pipelines/xf_bench{,2,3}.vs`, one after another, 10:47–10:54 AM ET, same tree and box as §3;
+one run per row (`ms` wall, `alloc` bytes the run allocated; the full rows are in `pipelines.log`). These are the
+rows unit 5 is graded on: a fused pipeline's allocation should be its sink's (plus what its stage fns build).
+
+**Already fused today** (F1, and the never-build paths): `loop`, `transduce`, `eduction`, `sequence`, `thread-last`,
+`lazy-nested`, `mapcat-xf` and `take10` / `first-filter` run at 0–2 ms and about 5.5 KB at n = 10^6 (whole run).
+
+**The gap, n = 10^6 unless noted:**
+
+| row | ms | bytes allocated | what the sink needs |
+|---|---|---|---|
+| `iterate-take-lazy` | 32,965 | 2,459,799,072 | a number |
+| `iterate-take-xf` | 2,374 | 61,897,696 | a number |
+| `hold-head` | 5,115 | 352,333,056 | a number |
+| `thread-last-nofuse` | 5,023 | 336,336,320 | a number |
+| `seq-walk` | 3,920 | 278,530,912 | a number |
+| `vec-lazy` (xf_bench) | 2,995 | 261,487,808 | a 500,000-element vector |
+| `filterv-mapv` | 1,038 | 152,858,672 | a 500,000-element vector |
+| `into-xf` | 420 | 68,155,216 | a 500,000-element vector |
+| `reduce-eager-vec` | 1,030 | 148,242,896 | a number |
+| `count-sequence` | 3,240 | 208,884,592 | a number |
+| `partition-all-lazy` / `-xf` | 5,131 / 2,111 | 510,763,040 / 196,847,168 | 10^6 small vectors (stage-built) |
+| `map-transduce-vals` (n = 10^5) | 1,627 | 625,129,120 | a number |
+| `map-reduce-entries` (n = 10^5) | 249 | 127,340,480 | a number |
+| `map-reduce-kv` (n = 10^5) | 103 | 11,519,808 | a number |
+| `cat-xf` (n = 10^5) | 842 | 157,733,248 | a number |
+| `lz-nats-take-reduce` (n = 10^5) | 2,949 | 261,399,296 | a number |
+
+So the cases F1 already fuses are at the floor, and the rest allocate between about 60 and 6,300 bytes per element (`iterate-take-lazy` 2,460) for a
+sink that is often a number. The map rows show the entry path (`map-transduce-vals`, 6.25 KB an entry) against the
+cursor (`map-reduce-kv`, 115 B an entry).
 
 ## 5. Defects found while measuring
 

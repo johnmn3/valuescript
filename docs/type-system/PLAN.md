@@ -33,7 +33,7 @@ one shape:
 | THE IN-FRAME VIEW, THE VIEW IN FLIGHT | a literal / record read only → never built | a let whose uses are reads |
 | THE UNSHARED ATOM, THE COUNTED RANGE | a cell / range is frame-local → locals | `(let [a (atom …)] …)`, `(range …)` |
 | ESC (2026-12-06) | LOCAL / READ-SINK / SHARED | a let plus seen-callee inlining to depth 4 |
-| `f1-purity` (`analyzer.vs:7346`; `purity-infer` in `macros.vs` is called by nothing but itself, U3 §1) | a form has no effects | the form's head names |
+| `f1-purity` (`analyzer.vs:7346`; `purity-infer`, defined at `analyzer.vs:8837` and named in `macros.vs:86`, is called by nothing but itself, U3 §1, U1 §1) | a form has no effects | the form's head names |
 | the rung (`jit_wasm.vs`) | a slot is a long or a double | class codes 0xF2 / 0xF3 (158 lines there, 71 in `wasm/backend.vs`, re-counted at 73cc31ba0f2; U2 §1.1) |
 
 Why this stalls, from the ledgers:
@@ -58,7 +58,7 @@ What it costs, cited:
 
 What we already have to build on:
 
-- **Every record lists what it calls.** MEASURED: `records/` holds 19,247 record files, with 140,341 caller → callee
+- **Every record lists what it calls.** MEASURED: `records/` holds 19,432 record files, with 142,761 caller → callee
   edges between them (`leaf fn` and `inline` lines). That is the whole-program call graph, and the by-form build
   already recompiles a caller when a definition it was built against changes.
 - **A formal cost model exists.** `docs/metering.md`: the cost schedule σ, written as an amendment to WebAssembly's
@@ -112,7 +112,8 @@ What it is not:
   Hindley–Milner-class, which is decidable and close to linear time. The kernel checks; it does not infer.
 - **Not VS's semantics.** CljM models clojure.core on the JVM, refuses mutable state, `try` and `eval`, and builds
   one model function per Clojure function, so it cannot state a theorem over all programs: VsM carries its own heap
-  and program syntax, and both number modes (the corpus is `{:vs/lang true}`, JavaScript numbers; U6 §1). We need the same thing for VS: its values, the tally,
+  and program syntax. It models ONE number mode, Clojure's (John, 2026-12-11: "We want one number mode, with
+  compatibility with the others"; §9 point 8). We need the same thing for VS: its values, the tally,
   scopes and allocation events. That is how Goose works for Go: it translates real Go into a model language inside a
   proof assistant (Coq, Perennial), and proofs are about that model. Ours is **VsM**, built in ansatz's style.
 
@@ -319,12 +320,19 @@ As each lever moves onto types, its shape pass is retired in a commit that says 
 - **Inference, optimization and the checker are `.vs`**, in the compiler. Product code and tooling are `.vs` (CLAUDE.md,
   "The CLI is the artifact"). Nothing is added to the user's launch path: the first `vs -e` stays at ≤ 50 ms with no
   build (CLAUDE.md), and inference runs where compiling already runs.
-- **The kernel is ansatz's, on the JVM**, kept outside the tiers and run when its leg changes (`docs/maintenance.md` "Kept outside the tiers": the tier 2 and 3
-  runners are bash, which gets no new lines; U6 §7).
-  Java is a language this toolchain already ships (the module compiler). Its proofs export to Lean 4 for an
-  independent re-check. Porting the 8,960-line kernel to `.vs` is a later option. It matches the operator's 2026-11-09
-  direction that the whole runtime be formally specifiable, but nothing here waits on it.
-- **ansatz is vendored, not forked**: Apache-2.0, under `vendor/`, pinned by commit as eve is.
+- **L3 is built in VS, inside the analyzer** (John, 2026-12-11: "Why isn't it built into vs? I asked that this be
+  part of the analyzer." · "This is to be built in VS. I'm okay with using lean and foreign bits for that check step.
+  But otherwise all of our stuff is built in VS."). VsM, the translator from analyzed forms into VsM, the typing and
+  cost judgments, the theorem statements, the proof terms and the proof checker that the compiler runs are `.vs`, in
+  the analyzer, run by `vs` itself (a compile checks what it claims; a `vs` verb checks the meta-theorems). ansatz
+  is the design reference: its CIC kernel's rules, CljM's shape, the differential method. Its Java kernel is not on
+  any VS path, and nothing of L3 is a `.clj` file or a JVM program.
+- **The one foreign step is the independent re-check**: the proof terms export to Lean 4, and `lean` (with ansatz's
+  kernel as a second checker if wanted) re-checks them. That step is a `vs` verb that writes the export and runs the
+  pinned checker; it is the only place Lean or Java runs. No bash and no Python runs any of it, and no tier runner
+  gains a line.
+- **ansatz and Lean are pinned by commit**, fetched by the VS re-check verb itself; ansatz is Apache-2.0. Nothing is
+  vendored through `scripts/vendor.py`.
 - **The memory model is not touched.** Ownership types describe the tally's holds and drops. They add no reclamation
   beside it: no scan, no collector, no arena (rule 12; `docs/memory-model.md`).
 
@@ -341,7 +349,7 @@ hand gate does not move its rows is reported as such and dropped.
 | 3 | **Effects and ownership.** The effect rows replace `f1-purity` (and the dead `purity-infer`). Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's state, built by a constructor, takes the in-place path (the archaeology's miss that remains) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
 | 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
 | 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | the loop floor plus the sink's own cost, from the baseline step 0 re-measures (the first draft's 9–14 µs / 1.2–2.1 KB band is from pair e000a1ff8, 2026-11-05, before F1 fused transduce and `into`; U5 §1). Needs unit 2's unboxing too |
-| 6 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by ansatz and by Lean 4 | none: correctness |
+| 6 | **VsM and the meta-theorems**, in VS, in the analyzer: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by the `.vs` checker under `vs`, and re-checked by Lean 4 | none: correctness |
 | 7 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
 | 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why. The §1 table is partial: U8 §1.2 holds the full map (29 rows; SBV, the small vector, the cursors, PAR, AGG and the kernel walks included, and F6's DIRECT / C9 / DEFER stay). Loop-carried linearity goes with unit 3, the reduce-site sink with unit 5. No switch today turns off one pass (VS_ZH turns off seven; `build.vs` `guest-env-args` passes neither VS_ZH, VS_SBV, VS_KSR nor VS_PAR to the compiler, and the compile cache does not key on them), so step 1 adds `VS_SHAPE_OFF` | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
 
@@ -356,8 +364,8 @@ needs unit 1's representation and units 3 and 5; U7 §4).
 1. **Ownership by reference counting with reuse (Perceus) or by regions (Tofte–Talpin)?** Recommend Perceus. It is the
    tally's own model, counts written by the holder. Regions would bring scoped lifetimes that the memory model forbids
    as arenas.
-2. **Kernel on the JVM now, or ported to `.vs` first?** Recommend the JVM now, in the verification tiers only; port
-   when the checker is stable. Nothing on the user's path depends on it.
+2. **Kernel on the JVM now, or ported to `.vs` first?** DECIDED (John, 2026-12-11, quoted in §7): the checker is
+   `.vs`, in the analyzer; Lean 4 (and ansatz's kernel) only re-check the exported proofs.
 3. **`^:static` namespaces, where `Any` is an error:** recommend yes, opt-in, for the corpus first. The compiler is the
    first consumer that wants every guarantee.
 4. **Value-dependent results** (integer `/`, the overflow throw): keep Clojure's answers. Type them as tagged unions,
@@ -373,6 +381,16 @@ needs unit 1's representation and units 3 and 5; U7 §4).
 7. **Code with no declared ceiling:** recommend that its ceiling be the program's grant, so nothing narrows by default
    and existing programs keep compiling. A library declares its ceiling in its caps file (`docs/release-model-PLAN.md`
    §11.3's per-library caps), and that becomes the compile-time check G4 lacks.
+
+8. **One number mode.** DECIDED (John, 2026-12-11: "I think that was an accident and is vestigial. We want one number
+   mode, with compatibility with the others."). Today two models share the compiler (`docs/semantics.md` §"Which
+   namespaces get the language's model"): a user namespace gets Clojure's numbers, and a namespace marked
+   `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations, `count` in bytes). MEASURED
+   2026-12-11: 711 tracked files carry the marker (src/vs 213, src/java 184, src/edit 45, bazel/rules_vs 28, src/veil
+   27, src/clojure 24, src/js 18, tests the rest). The type system has one number model, Clojure's; the other hosts'
+   answers are reached by explicit compatibility functions, not by a namespace mode. Moving the marked namespaces off
+   the marker is work of its own, measured site by site before it is sized (rule 19); unit 1's `Arith` class and
+   unit 6's model are written for the one mode from the start, and no new file carries the marker.
 
 ## 10. Prior art, by name
 
