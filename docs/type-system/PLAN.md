@@ -112,8 +112,8 @@ What it is not:
   Hindley–Milner-class, which is decidable and close to linear time. The kernel checks; it does not infer.
 - **Not VS's semantics.** CljM models clojure.core on the JVM, refuses mutable state, `try` and `eval`, and builds
   one model function per Clojure function, so it cannot state a theorem over all programs: VsM carries its own heap
-  and program syntax. It models Clojure/JVM numbers only (John, 2026-12-11: "We want Clojure/JVM number semantics
-  though."; §9 point 8). We need the same thing for VS: its values, the tally,
+  and program syntax. It models the one number semantics of §3a only (wasm's instruction where there is one, then Clojure's,
+  then ClojureScript's; John, 2026-12-11; §9 point 8). We need the same thing for VS: its values, the tally,
   scopes and allocation events. That is how Goose works for Go: it translates real Go into a model language inside a
   proof assistant (Coq, Perennial), and proofs are about that model. Ours is **VsM**, built in ansatz's style.
 
@@ -156,18 +156,34 @@ crossing a call, every return, every fn-value argument, every element read, unty
 against 1.5 ns typed). B10 is the dual system itself: an integer from a marked namespace's arithmetic is a second
 representation of the same value.
 
-**The semantics: Clojure on the JVM, one model.** `long` is 64-bit and `+ - * inc dec` throw on overflow;
-`unchecked-*` wrap; `+' -' *'` promote to BigInt; `double` is IEEE binary64; integer `/` answers a Ratio unless exact;
-`quot rem mod` truncate as Java's; bit operations are 64-bit; `=` is false across categories (`(= 1 1.0)`), `==`
-compares numerically; `hash` is Clojure's. JVM Clojure 1.12 is the oracle for every answer. Strings count chars, and
-the code that wants bytes calls a byte function by name.
+**The semantics: wasm first, then Clojure, then ClojureScript.** John, 2026-12-11, verbatim: "To be clear, we'll want
+to default to the maximum speed that wasm allows, for our number system. We compile wasm to native code, so perhaps we
+want the number system to be most amenable to whatever happens at that nativization stage, but in general we'll default
+to wasm number semantics, then clojure number semantics, then cljs semantics." The rule, applied op by op:
+- **Where the operation is one wasm instruction, its answer is that instruction's.** `+ - * inc dec` on longs are
+  `i64.add` / `i64.sub` / `i64.mul`: they wrap, as Clojure's `unchecked-*` do, and throw nothing. Doubles are `f64`
+  (IEEE binary64, as the JVM). `quot` / `rem` are `i64.div_s` / `i64.rem_s`; bit operations and shifts are the `i64`
+  ones (the shift count taken mod 64, as Java). Comparisons are the `i64` / `f64` compares. Long ↔ double conversion is
+  `f64.convert_i64_s` and the saturating `i64.trunc_sat_f64_s` (Java's `(long)` cast saturates the same way). Where the
+  instruction traps (`i64.div_s` by zero), the trap surfaces as Clojure's exception.
+- **Where wasm has no answer, Clojure's** (JVM Clojure 1.12 the oracle): `/` on integers answers a Ratio unless exact
+  (wasm has no rational division; `quot` is the integer one); `+' -' *'` promote to BigInt; Ratio, BigInt and BigDecimal;
+  `=` is false across categories (`(= 1 1.0)`), `==` numeric; `compare`, `hash` and printing are Clojure's. Strings count
+  chars, and code that wants bytes calls a byte function by name.
+- **Where neither answers, ClojureScript's.**
+- **Overflow-checked arithmetic is asked for by name**, never the default: the checked forms (Java's `addExact`
+  family) are named functions, and `+'` promotes.
+
+This is the answer that costs least after nativization: vs-aot turns each module into C and then native code
+(`src/engine/aot/vs-aot.c`), where a wrapping add, sub or mul is one machine instruction with no branch, and a
+comparison or shift is one more. An overflow test would add a branch and an out-of-line throw to every operation.
 
 **The speed: a number is a machine word wherever its type is known, and a block only where it is stored.** Under the
 rulings that hold (no tagged word, P3 §3; no persistent layout change, P3 §4):
 - a long is an `i64` local, a double an `f64` local, through loops, lets, calls (typed entries, unit 2), returns and
   closures (unit 2, B7);
-- checked `+ - *` is the add plus an inline overflow test, with the throw or promotion out of line; nothing calls a
-  runtime function on the fast path, and the JVM's own `addExact` is the cost to meet;
+- `+ - *` are the bare wasm instruction, one machine instruction after nativization; nothing calls a runtime function on
+  the fast path, and nothing tests for overflow unless the program names a checked function;
 - comparisons, `quot`/`rem`, bit operations and conversions are single wasm instructions or short inline sequences;
 - a block is built only at the B9 boundary (into a persistent collection, an atom or a record), and read back by the
   view straight into the consumer's type;
@@ -178,7 +194,8 @@ rulings that hold (no tagged word, P3 §3; no persistent layout change, P3 §4):
 `vs-declare-lang`), the arity refusal (2715) and the Java string arms (4966, 5228, 20495–20514). Each gets one rule,
 Clojure's, and the marker goes with all of them.
 
-**Done bar.** No source file carries the marker (`git grep -l ':vs/lang'` finds none outside `docs/type-system/` and
+**Done bar.** The per-operation rows answer as §3a's order says (wasm's instruction where there is one, JVM Clojure
+1.12's otherwise), and no source file carries the marker (`git grep -l ':vs/lang'` finds none outside `docs/type-system/` and
 `docs/receipts/`, which describe the removal), and the compiler has one number path (`num-ns?`'s marker test,
 `text-chars-ns?` and the two-model section of `docs/semantics.md` are gone). Every number row of the scoreboard is at or
 under the JVM. A new row set, one per operation (checked and unchecked add, mul, `quot`, `/` to Ratio, bit ops, `=` /
@@ -390,7 +407,7 @@ hand gate does not move its rows is reported as such and dropped.
 | # | unit | done when | rows it must move (cited baselines) |
 | --- | --- | --- | --- |
 | 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
-| N | **One number system, at full speed** (§3a): Clojure/JVM semantics in every namespace, a number a machine word wherever its type is known, checked arithmetic inline, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; the compiler off the marked model (receipt §6: `quot` ×121, `=` ×1,300 slower there today); untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
+| N | **One number system, at full speed** (§3a): wasm's number semantics first, then Clojure's, then ClojureScript's, in every namespace; a number a machine word wherever its type is known, `+ - *` the bare instruction, then the marker and the second model removed. Measured first: per-operation rows under both models and the JVM, and the sites whose answer differs between the models, file by file | §3a's done bar | the number rows at or under the JVM; the compiler off the marked model (receipt §6: `quot` ×121, `=` ×1,300 slower there today); untyped `(+ acc x)` from 775–838 ns toward the typed 1.5 ns as units 1–2 type it |
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
 | 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `f1-purity` (and the dead `purity-infer`). Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's state, built by a constructor, takes the in-place path (the archaeology's miss that remains) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
@@ -416,8 +433,9 @@ needs unit 1's representation and units 3 and 5; U7 §4).
    `.vs`, in the analyzer; Lean 4 (and ansatz's kernel) only re-check the exported proofs.
 3. **`^:static` namespaces, where `Any` is an error:** recommend yes, opt-in, for the corpus first. The compiler is the
    first consumer that wants every guarantee.
-4. **Value-dependent results** (integer `/`, the overflow throw): keep Clojure's answers. Type them as tagged unions,
-   never change a result to make a type simpler.
+4. **Value-dependent results.** DECIDED by §3a's order (John, 2026-12-11): `+ - *` wrap as wasm does, so their result
+   type is the operands' type and never a union. Integer `/` keeps Clojure's Ratio (wasm has none) and is the one
+   value-dependent result left: typed as a tagged union, never changed to make a type simpler.
 5. **The dynamic edges** (`:redef` in the session, `with-redefs`, protocols extended later): these call the generic
    entry and retire instances with their definition, as the by-form build already recompiles callers. The ABI's rule
    that a redefinition reaches every caller holds through the generic entry. Note the developer image does not keep
@@ -430,17 +448,19 @@ needs unit 1's representation and units 3 and 5; U7 §4).
    and existing programs keep compiling. A library declares its ceiling in its caps file (`docs/release-model-PLAN.md`
    §11.3's per-library caps), and that becomes the compile-time check G4 lacks.
 
-8. **One number semantics: Clojure's, on the JVM. The `{:vs/lang true}` marker is removed, everywhere.** DECIDED
+8. **One number semantics, in §3a's order (wasm, then Clojure, then ClojureScript). The `{:vs/lang true}` marker is
+   removed, everywhere.** DECIDED
    (John, 2026-12-11, verbatim: "That was an accident." · "No, we're not going to have a language where `{:vs/lang
    true}` is in some place somewhere. We'll never be doing that ever, despite that we're accidentally doing it now." ·
-   "VSv1 was built on JS. We ported it to wasm. We want Clojure/JVM number semantics though."). Today two models share
+   "VSv1 was built on JS. We ported it to wasm. We want Clojure/JVM number semantics though." · later the same day:
+   "we'll default to wasm number semantics, then clojure number semantics, then cljs semantics"). Today two models share
    the compiler (`docs/semantics.md` §"Which namespaces get the language's model"): a user namespace gets Clojure's
    numbers, and a namespace marked `{:vs/lang true}` gets JavaScript's (a division is a double, 32-bit bit operations,
    `count` in bytes), left over from VSv1's JavaScript base. MEASURED 2026-12-11: 709 `.vs` / `.clj` / `.cljc` /
    `.cljs` files carry the marker (738 tracked files with docs and scripts; src/vs 213, src/java 184, toolchain 81,
    src/edit 45, bazel/rules_vs 28, src/veil 27, src/clojure 24, src/js 18, src/goog 10, src/engine 6, tests the rest),
    all thirteen corpus files among them. The marker is not a mode the types describe or a reason they carry: the type
-   system knows Clojure's numbers only, and unit N (§8) removes the marker and the second model from the compiler.
+   system knows the one semantics of §3a only, and unit N (§8) removes the marker and the second model from the compiler.
 
 ## 10. Prior art, by name
 
