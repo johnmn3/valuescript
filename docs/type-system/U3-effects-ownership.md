@@ -38,6 +38,13 @@ session (receipt §14). §5's cost table is re-measured, and the cost question �
 session 77% of the edited analyzer.vs's wall was the byte compare's stand-in. The effect row's and the summary's
 names are unchanged.
 
+**Amended 2026-12-11, 6:55 PM ET** (source only, as above): two additions to step 2. A rostered qualified leaf
+passed as a fn value (`(mapv vs.form-runtime/formCount fs)`) is read by its row (`eo-call-unk`), as a bare one
+already was; and the bare spelling is pinned by a deftest of its own, `a-bare-leaf-reads-its-namespaces-row`, which
+notes a definition in `vs.analyzer` through `eo-note-top!` and reads it back through `eo-summary-of`. The section is
+analyzer.vs:7550-9530, so a line this spec cites past :7549 now sits 1,981 lines lower. Both are written from the
+rules and not yet run in the session when this is committed; the run's result is the next commit.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -371,7 +378,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
    `latent-rows-instantiate-at-the-call`, `unknown-callees-are-any`, `a-frame-local-cell-is-masked`,
    `multi-arity-rows-are-per-arity`, `the-intrinsic-roster`.
 
-   **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9524; every deftest named here passes with the section loaded into
+   **IN THE SOURCE 2026-12-11** (analyzer.vs:7550-9530; every deftest named here passes with the section loaded into
    the dev-image session, receipt §10 and §14; under `vs test` they stay red until a pair is linked from records that
    carry the section). Two parts wait, each for a stated reason:
    - **The call from `vs-def-core`** is not installed. It has no reader before step 4; it is the analyzer's own
@@ -400,7 +407,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      projecting "pure" 78 → 181 → 444. macros.vs, twelve → 43: unknown calls 848 → 175, `any` 607 → 435 of 633.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
-       `accumulator-concat`, `wit-name`, `wit-kind` (:21255-21277), `vs-analyze` (:18338). The eight accumulator
+       `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
        names are 1,695 of the 4,460. §2.1 reads a forward reference as `any` whatever the records hold, and that
        rule stands: these rows move only when the definitions sit above their callers, which is a corpus edit and a
        landing, not this unit's.
@@ -410,9 +417,6 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        `prog-h-*` members (1,030 distinct names, 13,902 calls, none rostered: core.vs's entries hold `any` in 2,730
        of 2,837). These are open rows; each is declared from its kernel port when it is, never from its name (a
        cursor leaf moves its reader's position, and `reader-error!` throws).
-     - a qualified rostered spelling passed as a fn value (`(mapv vs.reader-host/sym xs)`) is still read as an
-       unknown fn: `eo-call-unk` reads a bare name through `eo-core-call`, and so through the roster, but a
-       qualified name with no summary only through `eo-var-verdict`.
 
      The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus
      summaries, step 5 — so no user program's row waits on it.
@@ -502,7 +506,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
-| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: thirteen leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, and a builder pushed and sealed in one frame | steps 2, 4, 5 |
+| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: fourteen leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, a builder pushed and sealed in one frame, a leaf handed to `mapv`; `a-bare-leaf-reads-its-namespaces-row`: a bare `make-vector` noted in `vs.analyzer` reads `vs.analyzer/make-vector`'s row, and in another namespace is `any` | steps 2, 4, 5 |
 | `u3_ownership_test.vs` | TS-U3.3 TS-U3.6 | `param-modes-and-results`: borrowed / consumed / shared and fresh / reuse / alias / scalar on eight small defns; `a-recursive-group-reaches-a-fixed-point`; `binding-classes`: `:local` (a cell), `:read-sink` (a literal read, a map passed to a borrowing user callee), and the negatives `:shared` — captured by a closure, stored in an atom, passed to an unseen (declared, later defined) callee, returned, handed to a future, passed to a `^:dynamic` callee; `a-returned-binding-makes-a-fresh-result`; `own-of-and-param-use` (unit 5's contracts); `every-fn-answers-clojures` | step 3 |
 | `u3_in_place_test.vs` | TS-U3.4 TS-U3.7 | `an-owned-conj-chain-allocates-once`: a loop seeded by a `:fresh` user call allocates no more blocks than the hand transient floor (+4); `an-fbip-helper-updates-in-place`: a `[:reuse 0]` helper carried in a loop, the same bound; `a-shared-seed-stays-persistent`: the seed read after the loop is unchanged and the loop allocates more than the floor; `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version`: `vs.memstat` laps, ≤ 64 B kept an iteration (lu_frees_test's bound, its rows' reason); `a-dropped-pairs-element-survives` | steps 6, 7 |
 | `u3_cell_map_test.vs` | TS-U3.5 TS-U3.6 TS-U3.9 | `modi-shape-answers-clojures` (all shapes, all negatives); `the-modi-state-is-local`: `eo-binding-classes` gives F `:local` in the constructor-built, helper-threaded shape; `the-modi-shape-leaves-the-heap`: its 10,000 steps allocate under half of the captured twin's; `helpers-past-escs-reach`: a helper with loop / recur, a six-deep chain, a recursive helper, each under half its captured twin; `the-frame-local-rows-hold`: q-vol and the cell map `< 100` allocations for 10,000 writes (escape_analysis_test's own pins, kept); `shared-state-keeps-its-cells`: captured, stored, unseen callee — each allocates more than the local shape (a catch that reads F is pinned by its answer); `a-redefined-helper-runs-as-written`: under with-redefs of a helper, the rewritten site answers what its never-rewritten twin answers (whether with-redefs reaches a directly linked call is the ABI's question, analyzer.vs:23193-23194) | steps 8, 9 |

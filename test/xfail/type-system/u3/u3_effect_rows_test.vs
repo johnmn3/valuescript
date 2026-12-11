@@ -193,7 +193,8 @@
         "(defn seal [a] (vs.analyzer/make-list a))\n"
         "(defn pair [x y]\n"
         "  (vs.analyzer/make-list\n"
-        "    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) x) y)))\n")))
+        "    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) x) y)))\n"
+        "(defn counts [fs] (mapv vs.form-runtime/formCount fs))\n")))
 
 (deftest the-intrinsic-roster
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/n-of"))))
@@ -209,4 +210,28 @@
   (is (= ["effect 2 alloc" "own 2 c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/push"))))
   (is (= ["effect 1 alloc" "own 1 c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/seal"))))
   ;; the analyzer's own idiom: a builder the frame made, pushed and sealed, is a new form that holds x and y
-  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pair")))))
+  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pair"))))
+  ;; a rostered leaf handed to mapv as a fn value is read by its row: each form is read, the counts are a new vector
+  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/counts")))))
+
+;; the bare spelling, as the compiler's own files write it: the kernel binds a builder per namespace, so a bare
+;; make-vector in vs.analyzer is vs.analyzer/make-vector, and in a namespace the kernel binds nothing for it is an
+;; unknown callee. eo-infer-source analyzes each form, and the analyzer resolves no bare builder in a scope handed to it
+;; by name, so the definitions are noted as vs-def-core's call will note them: from their source, in their namespace.
+;; The two names are this test's own, and the table is put back as it was.
+(deftest a-bare-leaf-reads-its-namespaces-row
+  (let [rd (fn [s] (vs.reader/read-string s nil))
+        saved (deref an/eo-table)
+        q (an/eo-note-top!
+           (rd "(defn eo--t-pair [x y] (make-vector (reader-accum-push (reader-accum-push (reader-accum-new) x) y)))")
+           (sc/nsc-new "vs.analyzer"))
+        o (an/eo-note-top! (rd "(defn eo--t-pair [a] (make-vector a))") (sc/nsc-new "u3.elsewhere"))
+        mine (an/eo-summary-of q 2)
+        other (an/eo-summary-of o 1)]
+    (reset! an/eo-table saved)
+    (is (= "vs.analyzer/eo--t-pair" q))
+    (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines mine)))
+    ;; NEGATIVE
+    (is (= "u3.elsewhere/eo--t-pair" o))
+    (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/make-vector")
+    (is (= [:shared] (:params (:own other))))))

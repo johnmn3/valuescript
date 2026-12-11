@@ -8541,9 +8541,15 @@
       :else
         (let [es (eo-entries-of q)]
           (if (= (count es) 0)
-            (if (= (eo-var-verdict q) "pure")
-              (let [s (eo-site-root! 3)] (eo-label! 1) (eo-hold! a s) (eo-of s))
-              (do (eo-label! 64) (eo-escape! a) eo-unknown))
+            (cond
+              ;; a qualified spelling of a kernel leaf: its class's rule, as a core fn's above
+              (not (= (eo-intrinsic-class q) 0))
+                (let [s (vs.reader-host/sym "eo--all" nil)]
+                  (eo-class-call (make-list (reader-accum-push (accumulator-2 h s) s)) q (eo-intrinsic-class q)
+                                 (conj (conj env "eo--all") a)))
+              (= (eo-var-verdict q) "pure")
+                (let [s (eo-site-root! 3)] (eo-label! 1) (eo-hold! a s) (eo-of s))
+              :else (do (eo-label! 64) (eo-escape! a) eo-unknown))
             (eo-apply-all es a))))))
 (defn eo-user-call [f q env]
   (let [argc (- (form-count f) 1)]
