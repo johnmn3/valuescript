@@ -91,7 +91,10 @@ In `vs-def-core` (`analyzer.vs:1877`), beside `_pv` (:1901), and in `vs-def` (:1
 - No claim: never refused. No bound → the certificate is a `cost none` certificate.
 - A declared claim the certificate does not prove (no bound, or `holds?` false) is a compile error:
   `(ex-info "vs.cost: <qualified> does not prove its claim <claim>: <why>" {:vs.cost/refused {:def q :claim c :why w :node n}})`,
-  `w` ∈ `:no-bound :exceeds :recursion :any :no-sigma-counter`, `n` the CIR node where the bound was lost.
+  `w` ∈ `:no-bound :exceeds :recursion :any :no-sigma-counter`, `n` the CIR node where the bound was lost. The tests
+  compile a claimed definition through `eval` and read this ex-data from what it throws; that a compile error under
+  `eval` reaches the caller as the thrown ex-info is NOT VERIFIED (the tests also `slurp` repository paths, which
+  assumes `vs test` runs from the repository root: NOT VERIFIED).
 - `cir` is unit 1's typed core of the definition, converted by `(vs.cost.infer/cir-of typed-def)` (§2.3). `callee-sigs`
   maps a callee's qualified name to its bound, read from its record's `cost bound` line or from the session's own
   certificates.
@@ -151,9 +154,10 @@ returns it. No general LP solver is needed while that holds; the checker never s
 
 ```
 (vs.cost.infer/constraints cir axioms callee-sigs) ; -> {:vars ["c.1" "p.1" …] :rows [{:rule :R7 :node 1 :lhs "p.1" :rhs [...]} …]}
-                                                    ;    or {:none :recursion :node n}
+                                                    ;    or {:none :recursion :node n}; axioms nil = vs.cost.axioms/rows
 (vs.cost.infer/solve lp)                            ; -> {"c.1" lf, "p.1" lf, …}
-(vs.cost.infer/certificate cir opts)                ; -> certificate text; opts {:axioms :callees :claims}
+(vs.cost.infer/certificate cir opts)                ; -> certificate text; opts {:axioms :callees :claims}, each optional
+(vs.cost.infer/parse-certificate text)              ; -> {:cir :lp {"c.1" lf …} :bound lf :kept lf :claims […] :none […]}
 ```
 
 A linear form at an API surface is `{:const r :coef {"n" r}}`, `r` an exact rational written `[num den]`
@@ -198,7 +202,8 @@ definition (no record) carries the same text, lines joined by `\n`, as its var's
 ### 2.7 The checker and the pin harness
 
 ```
-(vs.cost.check/check text)        ; -> {:ok true :bound lf :kept lf-or-nil :claims [...]}
+(vs.cost.check/check text)        ; -> {:ok true :bound lf :kept lf-or-nil :sigma lf-or-nil :claims [...]}
+                                  ;    a `cost none` certificate checks: {:ok true :none [reason node]}
                                   ;    | {:ok false :refused [{:why w :rule r :node n :var v :lhs x :rhs y} …]}
                                   ;    w ∈ :axioms :cir-order :missing-var :negative :constraint :bound :claim :syntax
 (vs.cost.check/check-record raw)  ; the same over a record file's bytes (its cost lines); a record with none -> {:ok true :none :absent}
@@ -228,6 +233,7 @@ arithmetic and a line parser; ansatz's kernel, the other trusted piece, is 8,960
 (vs.cost.pin/pin! cert f args)              ; -> {:ok bool :measured m :bound b :claims [...]}; sizes from args by param name
 (vs.cost.pin/assert-pin! cert f args)       ; throws {:vs.cost/pin-exceeded {:def :measured :bound :claim}} when not ok
 (vs.cost.pin/pin-balanced! cert f small large) ; kept(large) − kept(small) ≤ 0 when the kept bound is constant
+(vs.cost.pin/pin-sigma! cert f args)        ; step 9: the σ count of the call against `cost bound sigma`
 ```
 
 A pin fails when `blocks > bound` at the arguments' sizes; for `no-alloc` also when `c15-grown > 0`; for `unboxed`
@@ -284,6 +290,19 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
 
 ## 4. The tests (`test/xfail/type-system/u7/`)
 
+Gap ids (each file's `;; gaps:` line):
+
+| id | gap |
+| --- | --- |
+| TS-U7.1 | claims are read from a definition's name; a declared claim the certificate does not prove is refused by name |
+| TS-U7.2 | linear AARA inference writes a certificate (CIR, LP solution, bound) per definition |
+| TS-U7.3 | the checker re-derives the LP and refuses a tampered certificate |
+| TS-U7.4 | the pin harness measures each claim, and a measurement over the bound fails |
+| TS-U7.5 | an undeclared definition with no bound compiles, with a `cost none` certificate |
+| TS-U7.6 | every scoreboard row carries a checked claim and its pin agrees (the done bar) |
+| TS-U7.7 | records carry certificates in their digest; gate 22 re-checks every record |
+| TS-U7.8 | the σ resource: a bound and its pin (no counter exists) |
+
 | file | deftest | asserts | green at |
 | --- | --- | --- | --- |
 | `u7_no_alloc_test.vs` | `an-empty-lap-reads-zero` | `measure` of a no-op reads 0 blocks, 0 class-15 bytes | 2 |
@@ -291,7 +310,7 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
 | | `a-no-alloc-loop-is-measured-at-zero` | a `^:no-alloc` counted loop: checks; pins at n = 0, 1,000, 100,000 (past 65,535) measure 0 | 5 |
 | | `a-no-alloc-claim-on-an-allocating-defn-is-refused` | `eval` of a `^:no-alloc` conj loop throws `:vs.cost/refused` with `:claim :no-alloc`, `:why :exceeds` | 5 |
 | `u7_conj_loop_bound_test.vs` | `a-conj-loop-gets-a-linear-bound` | the bound's only term is `n`, its coefficient > 0; an R7 potential `p.N` exists; `solve` of `constraints` equals the certificate's `lp` | 5 |
-| | `a-declared-bound-is-checked-against-the-inferred-one` | `holds?` true for the bound raised by 1 on each term, false for `n`'s coefficient lowered | 3 |
+| | `a-declared-bound-is-checked-against-the-inferred-one` | `holds?` true for the bound raised by 1 on each term, false for `n`'s coefficient lowered, false for `[:no-alloc]`, false against no bound | 5 |
 | | `the-pin-agrees-with-the-bound` | pins at n = 0, 1,000, 100,000 ok; the measurement grows with n | 5 |
 | `u7_tampered_cert_test.vs` | `an-untouched-certificate-checks` | a hand-written CIR's certificate checks | 4 |
 | | `a-lowered-loop-potential-is-refused` | `p.N` set to 0 and the bound rewritten to match: refused `:constraint` at R7 | 4 |
@@ -309,7 +328,8 @@ copies of the rows in `test/vs/u7_scoreboard_claims_test.vs` (moved there from
 | `u7_scoreboard_claims_test.vs` | `every-row-carries-a-checked-claim` | each of the 34 copies: a claim, a certificate that checks and proves it | 8 |
 | | `every-rows-pin-agrees` | each row's pins at n = 1,000 and 10,000 | 8 |
 | | `the-copies-are-the-boards-rows` | each copy's line equals its line in `prim_rows.clj` | 8 |
-| `u7_sigma_test.vs` | `a-sigma-bound-is-certified-and-pinned` | `long-add`'s σ bound checks and the σ count is under it | 9 |
+| `u7_sigma_test.vs` | `a-sigma-bound-is-certified-and-pinned` | `long-add`'s σ bound checks, grows with n, and the σ count is under it at n = 1,000 and 100,000 | 9 |
+| | `a-sigma-claim-compiles-once-the-counter-exists` | a `^{:sigma …}` equal to the certificate's own bound rounded up compiles | 9 |
 
 ## 5. The measurements
 

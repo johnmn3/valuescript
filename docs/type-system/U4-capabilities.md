@@ -161,38 +161,51 @@ Owner of everything in this section: unit 4, unless marked.
 
 ### 2.2 Labels: the one host-Var table
 
+The kernel is where every WASI call is made. MEASURED: `wasi_snapshot_preview1` appears in `boot.vs` (121 lines) and
+`program_runtime.vs` (75 lines), and in no other kernel port except one comment each in `alloc.vs` and `kernel.vs`.
+So the kernel's labels are **derived**, not hand-listed. Hand-listing misses more than the host-prefixed names:
+`println`'s path to stdout runs through `prog:vs.core/rt-write` (`program_runtime.vs:34032`) and `rt-write-line`
+(`:34048`), which no name table covers.
+
 ```clojure
 ;; vs.types.caps
+(defn derive-kernel-labels
+  "{export-name #{labels}} from the kernel port sources (program_runtime.vs, boot.vs): for every `wasm/defn` with an
+   {:export \"prog:<name>…\"}, the wasi_snapshot_preview1 imports its body reaches through wasm/defn calls, through
+   build_proof.vs:36 preview1-caps. An fd_write / fd_read whose fd is a known constant (0 stdin, 1 stdout, 2 stderr;
+   every wasm/set! of the local is a literal) maps to that stream only, not preview1-caps' whole set"
+  [runtime-src boot-src] …)
+(def kernel-labels …)            ;; the committed result, src/vs/types/kernel_labels.edn
+(def kernel-label-overrides      ;; declared narrowings the derivation cannot see, each with its reason; stale = fail
+  {"vs.core/rt-write" [#{"wasi:cli/stdout" "wasi:cli/stderr" "wasi:io/streams"}
+                       "writes fd 1, or 2 when *out* is *err* (program_runtime.vs:34032, :34048)"]})
 (def host-vars
-  "host-bound name -> #{registry names}. The ONLY table: release.vs's host-names (:226) and js-effects (:244) move here
-   and release.vs requires this namespace."
-  {"System/getenv" #{"wasi:cli/environment"}
-   "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
-   "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
-   "System/exit" #{"wasi:cli/exit"}
-   "Thread/sleep" #{"wasi:clocks/monotonic-clock" "wasi:io/poll"}
-   "sleep" #{"wasi:clocks/monotonic-clock" "wasi:io/poll"}
-   "slurp" #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
-   "spit" #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
-   "wasi/path-read" fs … ;; every one of the 16 wasi/ exports, as release.vs:234-240 maps its names
-   "wasi/fd-ready?" #{"wasi:io/poll" "wasi:io/streams"}
-   "wasi/pread!" fs
-   "js/process.exit" #{"wasi:cli/exit"}})
-
+  "host-bound name -> #{labels}: kernel-labels with the overrides applied, plus the names served above the kernel.
+   The ONLY table: release.vs's host-names (:226) and js-effects (:244) move here, and release.vs requires this
+   namespace."
+  …)
+(def js-effects …)               ;; release.vs:244, moved unchanged (js/ arms the JS-ARMS roster serves, by prefix)
 (def pure-exports
-  "kernel prog: exports outside vs./clojure. that reach no capability, each with its reason (a declared list: it names
-   exactly what exists and fails when an entry goes stale — CLAUDE.md, \"Gates are plain checks\")"
-  {"js/Number" "a number conversion" "js/isNaN" "a number test" … "hash" "computation" …})
+  "host-prefixed prog: exports that reach no WASI import, each with its reason (js/Number, js/isNaN, …). A declared
+   list: it names exactly what exists and fails when an entry goes stale (CLAUDE.md, \"Gates are plain checks\")"
+  {…})
+(def constraint-labels #{:alloc :vs/raw-memory :vs/by-name})
+(def host-prefixes ["System/" "Thread/" "wasi/" "js/" "mmap/"])   ;; a name under one, in no table: REFUSED
 
-(def host-prefixes ["System/" "Thread/" "wasi/" "js/" "mmap/"])   ;; a name under one, in neither table: REFUSED
-
-(defn label-of [nm] …)             ;; -> #{caps} | nil (pure) ; throws :caps/unknown-host-name for an unmapped prefixed name
+(defn label-of [nm] …)             ;; -> #{labels} | nil (pure); throws :caps/unknown-host-name for an unmapped prefixed name
 (defn protocol-labels [] …)        ;; {"vs.cap/get-environment" #{"wasi:cli/environment"} …} from vs.cap/protocols
 (defn frame-labels [family-kw] …)  ;; build-proof frame-caps; a non-literal family -> the union of every family's caps
 ```
 
+Expected results, which the tests pin: `System/getenv` → `wasi:cli/environment` (`environ_get`), `System/exit` →
+`wasi:cli/exit`, `slurp`/`spit`/`wasi/path-*`/`wasi/pread!` → the filesystem, `sleep`/`Thread/sleep` → a clock
+(`psleep`, `program_runtime.vs:24669`). `kernel_labels.edn` is checked against `derive-kernel-labels` wherever
+`scripts/dsl-port-gate` runs: a kernel port reaches an artifact only through a landing, so that is where the table can
+go stale.
+
 - `mmap/*` (25 exports) are loads and stores into a window that the embedder maps. They reach no WASI interface.
-  Recommendation (§7 Q3): they get the constraint label `:vs/raw-memory`, not a registry name.
+  Recommendation (§7 Q3): they get the constraint label `:vs/raw-memory`, not a registry name. `pure-exports` does
+  not list them.
 - Protocol methods: a call of `vs.cap/<method>` (or a method of a protocol extended with a `:capability` in
   `vs.cap/protocols`) carries that capability. The method's implementations are not consulted.
 - `vs.host` frame ops: `(op! [:fetch …])` carries `frame-caps["fetch"]`. When the first element is not a literal
@@ -221,13 +234,18 @@ every summary. The path kept for each capability is the first one found, as `rel
 
 ```
 caps wasi:cli/environment wasi:clocks/wall-clock
+caps-direct wasi:clocks/wall-clock System/currentTimeMillis
 caps-path wasi:cli/environment fixture.pure/f fixture.pure/g System/getenv
 caps-path wasi:clocks/wall-clock fixture.pure/f System/currentTimeMillis
 cons alloc
 ceiling {"wasi:cli/environment" true}
 ```
 
-`caps` is always written, empty when the row is empty (`caps`). `ceiling` is written only for a declared ceiling.
+`caps` is always written, empty when the row is empty (`caps`). `caps-direct <label> <host-name>` names each label
+the definition's own code reaches by a call, so not through a callee. The compiler writes it because the record
+cannot tell it apart: the leaf table mixes names with string constants (§1.3; `records.vs:275` `leaf-table` groups
+leaves by module role, and MEASURED over `records/vs.core` and `records/vs.analyzer` every role is `fn`, `fn.1`,
+`value` or a `clo-` module). `ceiling` is written only for a declared ceiling.
 These lines **must not** be provenance lines: `src/vs/toolchain/records.vs:197` `provenance ["layout " "minter "
 "order "]` lists what `record-digest` (`:216`) leaves out. They stay inside the digest, so a changed row moves every
 dependent's stamp even when the code bytes did not change. Without that, a cutoff (`docs/procedure.md` §1.3: "A
@@ -394,20 +412,25 @@ when the program asks for them. `start!` builds none, so a program with no grant
 - **Per-library ceiling (G4).** `vs-lib new` (`toolchain/vs-lib.vs:112`, `:117`) writes the library's inferred row
   (`caps/ns-row`), not `vs-baseline`. `vs-baseline` (`:81`) is deleted in the same commit. The library's caps file is
   its ceiling at compile time (§2.4).
-- **Records (G1, G2).** `vs.types.caps/check-rows!` [recs bundle] recomputes every record's row from its own direct
-  labels and its callees' `caps` lines over the image, and refuses: a record with no `caps` line (`STALE: … has no
-  caps line`); a `caps` line that differs from the recomputation (`CAP REFUSED: record … claims caps #{…} but reaches
-  …; path …`); a row outside its library's `:caps`. The records check (`vs.toolchain.records` check, run by `vs
+- **Records (G1, G2).** `vs.types.caps/check-rows!` [recs bundle] → `{:ok true :checked n}` recomputes every
+  record's row as the union of its `caps-direct` labels and its callees' `caps` lines (callees from `deps`, as
+  `release.vs` `resolve-callee` reads them) over the image. It refuses: a record with no `caps` line
+  (`STALE: record … has no caps line`); a `caps-direct` line whose host name is not among the record's leaves (a
+  claim the code does not import); a `caps` line that differs from the recomputation (`CAP REFUSED: record … claims
+  caps #{…} but reaches …; path …`); a row outside its library's `:caps` (`release.vs:402`'s message). In this
+  trusted-tree mode a leaf that spells a host name with no `caps-direct` line is read as a string constant. That
+  holds because the tree's records are minted by the tree's builder of record (`docs/procedure.md` §1.3). The records check (`vs.toolchain.records` check, run by `vs
   build`) and `release.vs` `verdict` (`:402`) call it. `check-caps-drift`'s records mode calls it in place of
   skipping `records` (`toolchain/check-caps-drift.vs:59`).
 - **Deltas (G6).** `cut-delta` (`release.vs:508`) checks each touched record's new row against that Var's published
   row, the base image's `caps` line. If it is within, only the touched records are checked. If it is wider, the cut
   is refused unless the delta carries a `:cap-change` row naming the Var. Then the whole `reverse-closure` is
   re-checked, as today. A session `:redef` in the dev image follows the same rule, with the re-check (§7 Q1).
-- **Dependencies (G8).** `vs.types.caps/check-jar!` [jar-bytes budget] recomputes each record's row from the jar's
-  record modules. It takes the direct labels from the modules' import sections: the `l.<name>` imports through
-  `host-vars`, and any other import through `build_proof.vs:138` `classify-import`. It takes the calls from those
-  same `l.` imports, never from the jar's own `caps` lines or `META-INF/vs/caps.edn`. It refuses a jar whose
+- **Dependencies (G8).** `vs.types.caps/check-jar!` [jar-bytes budget] → `{:reach {record #{…}} :caps #{…}}`
+  recomputes each record's row from the jar's record modules, in the **untrusted** mode. It takes the direct labels
+  from every host-named leaf (a string constant spelled like a host name counts: over-approximate, never under). Any
+  import outside the record ABI's modules goes through `build_proof.vs:138` `classify-import`. It takes the calls from
+  the `deps`/leaves, never from the jar's own `caps` lines or `META-INF/vs/caps.edn`. It refuses a jar whose
   `caps.edn` or `caps` lines disagree with the recomputation, naming the record and capability. It also refuses a row
   outside the consumer's budget. `build_model.vs:465` `jar-leaf` calls it and stops trusting `:caps` as a leaf fact.
 
@@ -419,10 +442,13 @@ only through a probe pair (`docs/procedure.md` §1, step 7; THE SESSION does not
 row (`cap.vs`, `host/roots.vs`, `host.vs`). They go to a branch and land with their packs. Following rule 22, every
 PROBE step's edit is written and unit-tested on the fast path first, and one probe pair carries steps 3–7 together.
 
-1. **The table.** Add `vs.types.caps` with `host-vars`, `pure-exports`, `host-prefixes`, `label-of`,
-   `protocol-labels` and `frame-labels`. Move `release.vs`'s `host-names`/`js-effects` users onto it, and delete the
-   copies there. Green: `u4_labels_test.vs` `every-kernel-host-export-has-a-label`,
-   `labels-come-from-the-registry`. (Not corpus until step 3 places it.)
+1. **The table.** Add `vs.types.caps` with `derive-kernel-labels`, `src/vs/types/kernel_labels.edn` (its committed
+   output), `kernel-label-overrides`, `host-vars`, `js-effects`, `pure-exports`, `constraint-labels`,
+   `host-prefixes`, `label-of`, `protocol-labels` and `frame-labels`. Move `release.vs`'s `host-names`/`js-effects`
+   users onto it, and delete the copies there (that alone closes the silent passes of §1.3 at release time). Wire the
+   freshness check of `kernel_labels.edn` next to `scripts/dsl-port-gate`. Green: `u4_labels_test.vs`
+   `every-kernel-host-export-has-a-label`, `the-kernel-table-is-derived`, `labels-come-from-the-registry`. (Not
+   corpus until step 3 places it.)
 2. **Ceiling algebra (FRONT).** In `cap.vs`: `*ceiling*`, `top`, `ceiling`, `narrow`, `within?`, `grant->ceiling`,
    `admit-path!`. Green: `u4_constraints_test.vs` `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`.
 3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed
@@ -465,7 +491,7 @@ All are under `test/xfail/type-system/u4/`. Gap ids `TS-U4.1`–`TS-U4.11`.
 
 | file | gaps | deftests (what each asserts) | green at step |
 | --- | --- | --- | --- |
-| `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
+| `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
 | `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `the-namespace-ceiling-holds` · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time` · `every-program-starts-with-the-grant-check` (`entry-prelude`) · `start-refuses-before-the-first-form` | 4, 7, 10, 11 |
 | `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
 | `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `alter-var-root-cannot-widen` · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |

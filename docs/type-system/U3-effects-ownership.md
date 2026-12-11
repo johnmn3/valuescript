@@ -32,9 +32,9 @@ ESC's carried loop to ZH, and `test/vs/escape_analysis_test.vs` pins `q-vdot`, `
 allocations for 10,000 conj (`a-collection-cell-is-a-transient`, `a-let-exit-is-local`). What still misses is modi as
 it is written (`src/engine/emit-c/modc-vs/modi.vs`, namespace `modvs.modi`): its per-function state is built by a
 constructor call, `F (assoc (new-fn M idx ty locs) :writes …)` (modi.vs:939, `new-fn` at :472), not a map literal in the
-let (ESC's THE CELL MAP requires a literal, analyzer.vs:6586-6593), and it is threaded through ~40 helpers and a
-`step` of ~200 lines (modi.vs:731) that THE SEEN CALLEE cannot inline (depth 4, analyzer.vs:6522; no recur in the body,
-:6464). So the done bar here is: **the modi shape — state from a constructor, threaded through helpers and a large
+let (THE CELL MAP requires a map literal, `(if (form-map? v)` at analyzer.vs:6583). It is threaded through the 34
+helpers whose parameter vector starts `[F` (grep of modi.vs) and a `step` of 194 lines (modi.vs:731-924), which THE
+SEEN CALLEE cannot inline (depth < 4 at analyzer.vs:6520; no recur in the callee's body, :6464). So the done bar here is: **the modi shape — state from a constructor, threaded through helpers and a large
 step fn — classes LOCAL and its cells and their collections leave the heap**, with the frame-local cases kept.
 
 ## 1. What exists today
@@ -152,10 +152,10 @@ calling it; for any other form, the row of evaluating it, free symbols unknown.
 **Deliberate differences from `purity-infer`**, each pinned: a local call head is "unknown", not "pure" (F1's own note,
 analyzer.vs:6979-6983); a frame-local cell's writes are masked, so `(let [v (volatile! 0)] (vswap! v inc) @v)` is
 "pure" where `purity-infer` says "impure"; a call of a user defn with a summary is decided, where `purity-infer` says
-"unknown". Against F1's verdicts the projection agrees exactly (F1 already refuses local heads and reads no masking;
-masking only turns F1's "impure" into "pure" for a cell the frame owns, which F1 never sees inside a step fn because a
-step fn's own `volatile!` is refused by `zh-capture-head?`-style checks — NOT VERIFIED for every gate; step 4's test
-re-runs `fold_fusion_test.vs` to pin it).
+"unknown". Against F1's verdicts the projection is meant to agree wherever F1 decides: F1 already answers "unknown" for a
+local head and reads a user defn's verdict by name. The one place masking can differ is a step fn that creates and
+writes its own cell, which F1 calls impure and the projection pure; whether any fused site's step does so is NOT
+VERIFIED, and step 4 re-runs `fold_fusion_test.vs` and `canonical_form_test.vs` to pin it.
 
 ### 2.2 The ownership summary
 
@@ -309,7 +309,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      a call `(h a… F b…)` that ESC would not inline, h a unit defn whose summary has F's position `:borrowed`, whose
      cell effects through that position name only keys of F's literal, and whose result is not an alias of F or of
      one of F's cells, is rewritten to a call of the instance `h__own<k>` (emitted once per namespace per key
-     (h, F's key set), the `zh-caps-emitted` idiom :12436-12445; keyed by definition, never by expression):
+     (h, F's key set), the `zh-caps-emitted` dedupe of `zh-cap!` :12430; keyed by definition, never by expression):
      `(defn h__own<k> [a… st b…] (let [F {:k0 (volatile! (nth st 0)) … :v (nth st j) …}] (let [r BODY] (assoc st
      0 @(:k0 F) … n r))))` — st a vector of F's values in key order, cells' contents in their slots, slot n the
      return value. At the call site the cells are read into a fresh `st`, the call answers st', its slots are written
@@ -320,7 +320,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      their own instances (recursion closes through the memo key). The site is guarded by `zh-guard` on every
      callee var it made an instance of; the fallback is the let as written.
    Refusals (the let stays as written, as ESC's do): F under a try whose catch / finally names F (ESC's THE TRY,
-   :6647-6662); F captured, stored, returned, sent to a thread, or at a `:shared` position; a callee whose source this
+   :6647-6662, `esc-clause?` at :6655); F captured, stored, returned, sent to a thread, or at a `:shared` position; a callee whose source this
    compile does not hold. Green: `u3_cell_map_test.vs` (all deftests); regression: `escape_analysis_test.vs`,
    `unshared_atom_test.vs`.
 9. **Redefinition** (probe pair, with step 8). A summary consumed at a site is guarded where the site copies a body

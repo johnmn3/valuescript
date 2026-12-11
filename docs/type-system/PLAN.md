@@ -287,13 +287,14 @@ ansatz's differential method: the model's evaluation against `vs run` on generat
 | claim | meaning | today's evidence it is needed |
 | --- | --- | --- |
 | `^:no-alloc` | allocates no block | the loop floor is 1 ns at zero allocation; pipelines pay 1.2–2.1 KB per element |
-| `^{:alloc (<= (* 2 n))}` | a bound on blocks allocated, n the input's count | the `vec-conj` / `vec-assoc` rows (×124, ×466) |
+| `^{:alloc '(<= (* 2 n))}` | a bound on blocks allocated, n the input's count (quoted: a name's metadata is evaluated, `analyzer.vs:1965`) | the `vec-conj` / `vec-assoc` rows (×124, ×466) |
 | sink-only | a pipeline allocates only its sink | §5 |
 | `^:unboxed` | no number on this path is a block | T1, the first lever by measured share (GEOMEAN-LEVERS §0) |
 | balanced | everything allocated and not escaping is freed by scope close | the tally; L21; the retention the transducers doc measured but could not attribute (151 B per element, its §0 item 3) |
 
 **Every claim has a measured pin.** The allocation counters the escape tests already use, and a metered σ count,
-are run on the same definition. A measurement over the proved bound is a soundness bug in the model or the checker,
+are run on the same definition. (The σ meter, `vs.toolchain.meter`, is named but not in this tree and no host reads
+wasmtime fuel: U7 §9 builds it. memstat counts class 15 in bytes only, so its bound is in bytes: U7 §2.) A measurement over the proved bound is a soundness bug in the model or the checker,
 and it fails the gate.
 
 **The other perf work leans in.** Each wave-8 lever is restated as a typed rule with a proof obligation and a claim,
@@ -341,7 +342,8 @@ hand gate does not move its rows is reported as such and dropped.
 Units 1–5 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
 analyzer's own compile (archaeology, "Notes from building on it", VERIFIED 2026-12-06). So each unit's change list is
 frozen before its probe pair is linked (rule 22). Unit 4 needs unit 3's effect rows. Units 6 and 7 can start beside
-unit 1: VsM's value universe and cost vector do not depend on the inference.
+unit 1: VsM's value universe and cost vector do not depend on the inference (for unit 7, steps 1–4 only: its inference
+needs unit 1's representation and units 3 and 5; U7 §4).
 
 ## 9. Open points, with a recommendation each
 
