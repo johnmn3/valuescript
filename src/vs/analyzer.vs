@@ -7572,7 +7572,7 @@
 ;; frame. Internal values are ints, strings and vectors of them; keywords, sets and maps appear only in what the
 ;; public functions answer (eo-summary's shape, §2.1 / §2.2).
 ;; lu-mentions? is L21's (defined below, with the last-use pass)
-(declare eo-walk eo-body eo-call eo-core-call eo-closure! eo-inline-fn eo-struct eo-hof-call lu-mentions?)
+(declare eo-walk eo-body eo-call eo-core-call eo-class-call eo-closure! eo-inline-fn eo-struct eo-hof-call lu-mentions?)
 
 ;; VS_OWN=0 turns every U3 rewrite off (the passes run as before); read once a process, as zh-on?
 (def eo-mode (atom 0))
@@ -8167,16 +8167,42 @@
 ;; as clojure.core's, F1's SYMBOL CHECK) or by a qualified spelling no definition has, declared by hand with the
 ;; class each carries (eo-core-class's numbers). A row's basis is the leaf's own row in intern.vs, whose comment
 ;; states what the leaf reads and answers, and for a qualified spelling the ground row of program_runtime.vs that
-;; binds it to the same body. 1 — reads its arguments, answers a scalar: a type-key test, a count, a length.
-;; 2 — answers a part of argument 0: a form's element. A leaf with no row is unknown (`any`); the builders
-;; (reader-accum-*, make-list, make-vector, accumulator-N) and the string leaves that answer a block have none yet.
+;; binds it to the same body (or, for the builder pair, the kernel's `prog:` export of that spelling). A bare row
+;; is an intern.vs leaf, the same body in every namespace; a qualified row holds for that spelling alone, so a bare
+;; call is read through its own namespace's spelling (eo-bare-class).
+;; 1 — reads its arguments, answers a scalar: a type-key test, a count, a length ($fc, $isls, $isvc, $isst).
+;; 2 — answers a part of its first argument: a form's or a builder's element ($fnth, $jn).
+;; 4 — an update of its first argument that stores the others in it: $accpush writes the builder handle in place and
+;;     answers it (a sealed form or a kernel vector gets a new block); $ml / $mv seal a builder into its own data
+;;     block, answer a form of the same type key as it is, and copy any other operand's slots into a new block.
+;; 6 — a new block built from reads of its arguments: $accnew's empty builder, $sym1 / $sym2's marker string,
+;;     runtime_sym_name / runtime_sym_ns / runtime_subs's string_create leaf.
+;; A leaf with no row is unknown (`any`).
 (defn eo-intrinsic-class [nm]
   (cond
-    (or (= nm "form-count") (= nm "vs.form-runtime/formCount") (= nm "form-list?") (= nm "form-vector?")
-        (= nm "form-map?") (= nm "reader-symbol?") (= nm "reader-keyword?") (= nm "analyzer-string?")
-        (= nm "string-length") (= nm "string-starts-with?")) 1
-    (or (= nm "form-nth") (= nm "vs.form-runtime/formNth")) 2
+    (or (= nm "form-count") (= nm "scope-form-count") (= nm "js-length") (= nm "vs.form-runtime/formCount")
+        (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
+        (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
+        (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")) 1
+    (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
+        (= nm "vs.reader/aget-slab")) 2
+    (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
+        (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
+        (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
+        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")) 4
+    (or (= nm "vs.analyzer/reader-accum-new") (= nm "vs.reader/reader-accum-new") (= nm "vs.ir/reader-accum-new")
+        (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
+        (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
+        (= nm "reader-symbol-ns") (= nm "substring-from")) 6
     :else 0))
+;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
+(defn eo-bare-class [nm]
+  (let [c (eo-intrinsic-class nm)
+        ns (deref eo-ns)]
+    (if (= c 0)
+      (if (nil? ns) 0 (eo-intrinsic-class (str (vs.analyzer-scope/nsc-name ns) "/" nm)))
+      c)))
 
 ;; ── values of arguments ──
 (defn eo-fn-lit? [x env]
@@ -8519,15 +8545,6 @@
               (let [s (eo-site-root! 3)] (eo-label! 1) (eo-hold! a s) (eo-of s))
               (do (eo-label! 64) (eo-escape! a) eo-unknown))
             (eo-apply-all es a))))))
-;; a call of a kernel leaf the intrinsic roster names, by its class
-(defn eo-intrinsic-call [f c env]
-  (if (= c 1)
-    (do (eo-args-read f 1 env) eo-scalar)
-    (if (< (form-count f) 2)
-      eo-scalar
-      (let [v0 (eo-walk (form-nth f 1) env)]
-        (eo-args-read f 2 env)
-        (eo-ext v0 "*")))))
 (defn eo-user-call [f q env]
   (let [argc (- (form-count f) 1)]
     (cond
@@ -8541,7 +8558,8 @@
         (let [e (eo-sum-find q argc)]
           (if (nil? e)
             (cond
-              (not (= (eo-intrinsic-class q) 0)) (eo-intrinsic-call f (eo-intrinsic-class q) env)
+              ;; a qualified spelling of a kernel leaf, by the intrinsic roster
+              (not (= (eo-intrinsic-class q) 0)) (eo-class-call f q (eo-intrinsic-class q) env)
               (= (eo-var-verdict q) "pure")
                 (let [s (eo-site-root! 3)
                       vs (eo-vals f 1 env)]
@@ -8697,9 +8715,9 @@
             (recur (+ i 1)))
         nil))
     res))
-(defn eo-core-call [f nm env]
-  (let [c (eo-core-class nm)
-        n (form-count f)]
+;; a call by class (eo-core-class's numbers): nm a core fn's name, or a kernel leaf's with its roster class
+(defn eo-class-call [f nm c env]
+  (let [n (form-count f)]
     (cond
       (= c 1) (do (eo-args-read f 1 env) eo-scalar)
       (= c 2)
@@ -8779,8 +8797,6 @@
             eo-scalar))
       ;; a core macro this walk has no reading of
       (if (nil? (lookup-macro nm)) false (vs.macros/builtin-macro-form? nm f)) (eo-opaque f env)
-      ;; a bare name of no core fn: a kernel leaf, by the intrinsic roster
-      (not (= (eo-intrinsic-class nm) 0)) (eo-intrinsic-call f (eo-intrinsic-class nm) env)
       :else
         (let [vd (f1-core-verdict nm)]
           (cond
@@ -8792,6 +8808,10 @@
                 (eo-of s))
             (= vd "impure") (do (eo-label! 16) (eo-args-escape f 1 env) eo-unknown)
             :else (eo-unknown-call f env))))))
+;; a bare name of no core fn is a kernel leaf, by the intrinsic roster
+(defn eo-core-call [f nm env]
+  (let [c (eo-core-class nm)]
+    (eo-class-call f nm (if (= c 0) (eo-bare-class nm) c) env)))
 
 ;; ── the structural heads ──
 (defn eo-let-binds [b env]   ;; each init sees the names bound before it

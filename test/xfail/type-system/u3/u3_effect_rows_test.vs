@@ -171,9 +171,11 @@
          (an/eo-lines (an/eo-summary sums "u3.eff/note!")))))
 
 ;; the intrinsic roster (spec §3 step 2): a kernel leaf a compiler file calls by name has no definition to read, so its
-;; row is declared by hand (analyzer.vs eo-intrinsic-class; the basis of each is its intern.vs row). A form's count and
-;; its type tests read their argument and answer a scalar; form-nth answers an element of its argument; the macro
-;; expander's qualified spellings (vs.form-runtime/formCount, formNth) are the same bodies.
+;; row is declared by hand (analyzer.vs eo-intrinsic-class; the basis of each is its intern.vs row or the kernel body
+;; its ground row binds). A form's count and its type tests read their argument and answer a scalar; form-nth answers
+;; an element of its argument; the macro expander's qualified spellings (vs.form-runtime/formCount, formNth) are the
+;; same bodies. The builders: reader-accum-new answers a new builder, reader-accum-push is conj! (the handle updated,
+;; the element stored in it), make-list seals its argument as persistent! does, and a symbol's name is a new string.
 (def leaf-sums
   (an/eo-infer-source
    (str "(ns u3.leaf)\n"
@@ -181,11 +183,30 @@
         "(defn head [f] (form-nth f 0))\n"
         "(defn sym-len [x] (if (reader-symbol? x) (string-length x) 0))\n"
         "(defn q-of [f] (vs.form-runtime/formCount f))\n"
-        "(defn q-at [f i] (vs.form-runtime/formNth f i))\n")))
+        "(defn q-at [f i] (vs.form-runtime/formNth f i))\n"
+        "(defn len [a] (js-length a))\n"
+        "(defn at [a i] (js-nth a i))\n"
+        "(defn nm-of [s] (reader-symbol-name s))\n"
+        "(defn mk [n] (vs.reader-host/sym n nil))\n"
+        "(defn acc0 [] (vs.analyzer/reader-accum-new))\n"
+        "(defn push [a x] (vs.analyzer/reader-accum-push a x))\n"
+        "(defn seal [a] (vs.analyzer/make-list a))\n"
+        "(defn pair [x y]\n"
+        "  (vs.analyzer/make-list\n"
+        "    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) x) y)))\n")))
 
 (deftest the-intrinsic-roster
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/n-of"))))
   (is (= ["effect 1 -" "own 1 b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/head"))))
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sym-len"))))
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/q-of"))))
-  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/q-at")))))
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/q-at"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/len"))))
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/at"))))
+  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nm-of"))))
+  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mk"))))
+  (is (= ["effect 0 alloc" "own 0 - -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/acc0"))))
+  (is (= ["effect 2 alloc" "own 2 c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/push"))))
+  (is (= ["effect 1 alloc" "own 1 c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/seal"))))
+  ;; the analyzer's own idiom: a builder the frame made, pushed and sealed, is a new form that holds x and y
+  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pair")))))

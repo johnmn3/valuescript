@@ -26,6 +26,17 @@ is compared with F1's gate, `f1-purity`, not with `vs.macros/inferPurity`, which
 §9); its deftest is `the-gates-answers-are-reproduced`. And the intrinsic roster starts with twelve rows (§3 step 2).
 The effect row's and the summary's names are unchanged.
 
+**Amended 2026-12-11, 6:40 PM ET** (branch `ts/unit-3`, source only: the coordinator's 6:20 PM ET order holds `vs
+build` until main carries `4329607cdf1`): the intrinsic roster has 43 rows, not twelve. The 31 new rows are the
+builders (`reader-accum-new` / `-push`, `make-list`, `make-vector`), the symbol constructors, the string leaves that
+answer a block, `js-nth` / `polymorphic-nth` / `js-length` and the list / vector / set tests, each declared from the
+kernel body its row names (`eo-intrinsic-class`'s comment, analyzer.vs). `eo-intrinsic-call` is gone: a rostered leaf
+is read by `eo-class-call`, the same code a core fn of that class takes, and a bare call is read through its own
+namespace's spelling (`eo-bare-class`). The section is analyzer.vs:7550-9524. This commit's eight new assertions of
+`the-intrinsic-roster` are written from the class rules and are not yet run: the session check and the re-measured
+scan follow in the next commit, and until then §3 step 2's "twelve rows" text and §5's cost table describe
+`9b96dad98`. The effect row's and the summary's names are unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
