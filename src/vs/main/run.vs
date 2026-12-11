@@ -886,8 +886,16 @@
     (b/check-env* ctx)
     (if (not (fs/file? src))
       (die (str "build: the build's program is absent: " src) 3)
-      (let [wasm (edit-compile ctx src "vs-build" "vs: compiling the build (toolchain/vs-build.vs)"
-                               (str "build: the build did not compile (" src ")"))
+      (let [;; THE BUILD IS THE LANGUAGE'S PROGRAM, as a tool is (build.vs vs-tool-src): it compiles on the language's
+            ;; core (VS_CORE=vs), whatever core the programs it builds run on. Its sessions still get the caller's
+            ;; environment (proc-run below). "core=vs" joins the key (edit-compile's extra-texts), so a build tool
+            ;; compiled on the default core is never served for it. MEASURED before (2026-12-11 ET, this box, the K6
+            ;; tree with the markers reverted, VS_CORE unset): the default core's vs-build was a 29.6 MB module with 4,551
+            ;; C files, and its giant invoke/d1 was 690,692 lines of C. Under gcc's O1 pragma (ModC wrapBig), cc1 was
+            ;; OOM-killed in probes 2 and 4, and in probe 3 it ran past VS_AOT_STALL_S at 7.5 GB, so every
+            ;; `vs build` exited 73.
+            wasm (edit-compile (c/with-env ctx "VS_CORE" "vs") src "vs-build" "vs: compiling the build (toolchain/vs-build.vs)"
+                               (str "build: the build did not compile (" src ")") ["core=vs"])
             words (vec args)
             words (if (or (empty? words) (str/starts-with? (first words) "-"))
                     (into ["build" root] words)
