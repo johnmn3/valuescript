@@ -118,3 +118,22 @@ cursor (`map-reduce-kv`, 115 B an entry).
   even though the pack's front would serve with no compile. Moving the old front aside installed the pack's front at
   once ("the front is this engine pack's own"). The fix belongs to the launcher: adopt the pack's front over a stale
   cached one when the pack's front matches the tree.
+
+## 6. The two number models, side by side
+
+`numbers_bench.vs` (in this folder) run twice with `bin/vs run`, 4:10 PM ET, same tree and box: once as written (a user
+namespace, Clojure's numbers), once with the marker added to its `ns` form (the second model; that copy is not
+committed, so no tracked file carries the marker). 10^7 iterations a row after a 1,000-iteration warm-up, one run each
+(`numbers.log`):
+
+| row | Clojure model | marked model | ratio |
+|---|---|---|---|
+| add-long | 4 ms (0.4 ns an op) | 54 ms | ×13.5 |
+| mul-long | 1 ms | 58 ms | ×58 |
+| add-dbl | 8 ms | 55 ms | ×6.9 |
+| div-int (`quot`) | 51 ms | 6,154 ms (615 ns an op) | ×121 |
+| eq-num (`=`) | 3 ms | 3,901 ms (390 ns an op) | ×1,300 |
+| bits | 2 ms | 57 ms | ×28.5 |
+
+The answers agree except one: the marked model prints add-dbl's `5000000.0` as `5000000`. The compiler and the
+toolchain are written in the marked model (all thirteen corpus files), so the compiler runs on the slow column.
