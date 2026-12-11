@@ -79,8 +79,8 @@
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
    harvest session refused a form (the run session then compiles the file whole and reports it). Under
-   `--long-overflow throw` (the context's :long-overflow) the harvest session is put in the mode first — the directive
-   evaluated before the file (build.vs ovf-directive) — and each record written says so (`overflow throw`)"
+   `--long-overflow throw` (the context's :long-overflow) the harvest session is launched in the mode — the word
+   `ovfthrow` among its launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
   [ctx img key lay rec logical nsf p]
   (let [w (str (fs/dirname rec) "/work")]
     (fs/rm-rf w)
@@ -88,15 +88,15 @@
     (try
       (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img)}))
       (fs/copy-file (str lay "/" logical) (str w "/" logical))
-      (let [ovf (b/ovf-directive ctx)
-            [stream mapping reqs] (ses/harvest-requests [[logical nsf logical]] (if (= ovf "") [] [ovf]))
-            r (inc-session! ctx img w ["macros" "library"] stream)
+      (let [ovf (b/ovf-words ctx)
+            [stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            r (inc-session! ctx img w (into ["macros" "library"] ovf) stream)
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
               (with-out-str (records/write lay w (str w "/harvest.rows") rec
-                                           (cond-> (conj mapping (str "--minter=" key)) (not= ovf "") (conj "--overflow=throw"))
+                                           (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
                                            nil))
               (with-out-str (records/stamps lay rec))
               true)))
@@ -118,7 +118,7 @@
             nsf0 (ses/ns-form forms)
             nsn (or (inc-ns-name nsf0) "user")
             nsf (or nsf0 "(ns user)")
-            ;; THE OVERFLOW MODE (build.vs ovf-directive): a `--long-overflow throw` program's records live in a tree
+            ;; THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's records live in a tree
             ;; of their own (the mode joins the key's hashed text; nothing for the default, so its key is what it
             ;; was). A session serves an installed record by its form's span, whatever mode compiled it, so the two
             ;; modes' records must never share a tree; partition-set also reads each record's own `overflow` line
@@ -941,7 +941,7 @@
 
 (defn- with-overflow
   "ctx with THE OVERFLOW MODE of the parsed `--long-overflow MODE` (vs.main overflow-spec): :long-overflow \"throw\" for
-   throw, absent for wrap and for no option — what build.vs's compose, keys and compile read (ovf-directive)"
+   throw, absent for wrap and for no option — what build.vs's launches, keys and compile read (ovf-words)"
   [ctx m]
   (if (= m "throw") (assoc ctx :long-overflow "throw") (dissoc ctx :long-overflow)))
 

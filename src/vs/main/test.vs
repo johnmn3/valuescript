@@ -255,7 +255,7 @@
                   ;; (one with its rows and link written and no `done`, one in its session run with no rows), and a landing
                   ;; stopped at its disk line before its link
                   ;; THE OVERFLOW MODE (`vs test --long-overflow throw`: the context's :long-overflow, build.vs
-                  ;; ovf-directive) goes to the child as a word after the file — the command line, never the environment
+                  ;; ovf-words) goes to the child as a word after the file — the command line, never the environment
                   (let [r (bounded ctx ctmo (front-argv ctx (into [(if (or served (> bytes wb)) "--compile-windowed" "--compile-core") src]
                                                                 (when (= "throw" (:long-overflow ctx)) ["throw"])))
                                    {:env (assoc (child-env ctx) "TMPDIR" t)})]
@@ -263,7 +263,7 @@
                   :else
                   (let [_ (b/native-build! ctx (b/artifact ctx))
                         r (bounded ctx ctmo (concat [(b/aot ctx)] (b/builder-argv ctx t "compile" nil (:dirs comp) base)
-                                                    [(b/artifact ctx) "compile"] (:toks comp) [base])
+                                                    [(b/artifact ctx) "compile"] (b/ovf-words ctx) (:toks comp) [base])
                                    {})
                         pol (atom "")
                         rc (b/unres-policy (assoc ctx :sink-out pol :sink-err pol) (or (:err r) "") (:exit r)

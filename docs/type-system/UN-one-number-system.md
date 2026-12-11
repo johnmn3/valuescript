@@ -355,9 +355,14 @@ refused as an unknown value. `help.vs` (`vs compile …` at 26) names it on each
 verb's opts as `:long-overflow` (`"wrap"` when absent), and from there into the compile's `flags` map
 (`compile-file*`, build.vs:2186: `{:smap … :debug … :validate …}`).
 
-**AS BUILT (N.2, §9): the mode reaches the compiler as a directive form, `(--vs-long-overflow "throw")`, that the front
-writes first in the composed text (the dialect's mechanism), not as the launch word described next; the throw mode's
-operators are `vs.core/num-addx` … `num-decx` in both positions, not `checked-+` …; `long-overflow-mode` is a call.**
+**AS BUILT (N.2, §9; corrected 2026-12-11, "N.2 correction: the flag decides the mode"): the mode reaches the
+compiler as the launch word described next, `ovfthrow`: a word of the builder's `compile` and `session` command lines
+(`build.vs` `ovf-words`), marked once for the process by boot.vs (`ovf_word_p`, `ovf_mark`: the Var `01 "ovf"`) and
+answered to the analyzer by program-runtime's row `prog:__vs-long-overflow-throw?` (`ovf-throw?`). Pair 1 was first
+written with a directive form instead, `(--vs-long-overflow "throw")`, obeyed wherever the analyzer met it; that is a
+per-file semantics marker and was removed before any pair was built. The form is now a compile error naming the flag.
+The throw mode's operators are `vs.core/num-addx` … `num-decx` in both positions, not `checked-+` …;
+`long-overflow-mode` is a call.**
 
 **How it reaches the compiler.** Not through `guest-env-args` (build.vs:250-260) or `guest-switches` (262-265): those
 are `System/getenv` reads, the path U8 §1 measured not reaching the compiler, and PLAN §3a rules the mode out of it. A
@@ -407,6 +412,7 @@ in both modes. A shim library composed in front of a program (`c/lib-chain`) is 
 | THE -e ENTRY and the evaluator snapshot | `eval_slot` (src/engine/aot/vs.c:796-830, `vs-e-v1`) and the snapshot key (vs.c:1437, `vs-e-snap-v2`) | none needed: `eval_slot` answers -1 for any word after the form but `-q` / `--quiet` (vs.c:812-815), and for a line not led by `-e`, so a `--long-overflow` line never reaches either slot and the front compiles it. When the `vs-e-v1` text key is replaced by definition keys (CLAUDE.md "keyed by definition"), those are the records above, which carry the mode |
 | the pack source key | `check-pin.sh --key` (toolchain/engine-prebuilt/check-pin.sh:2-12: the tracked files' hash) | none: packs hold only default-mode code, and the default is tracked source (`src/vs/main.vs`'s spec), inside the key |
 | the session image | `session-image-id` (build.vs:1529) | none: the image is the compiler, the same in both modes; the mode is the session's launch word |
+| THE SESSION's per-definition cache | boot.vs `ses_key` / `ses_hit` (entries `" sd "`, generations `" sg "`; in the session's memory, gone with its process) | none: the launch word is read once, before the first form, and no request moves it, so every entry of one session is of one mode. A second mode is a second process with its own cache |
 
 **Asking the mode in a program.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the compile's mode, as a
 constant the emitter folds. The semantics test reads it to pin each mode's answer in one file (§4), and a benchmark
@@ -906,7 +912,8 @@ driven over each row's body):
    `[0.0 0.0 -0.0 -0.0]` (a tie answers the second operand); this item makes it `[-0.0 0.0 -0.0 0.0]`.
 
 `src/vs/analyzer.vs`:
-4. THE OVERFLOW MODE: `long-overflow-throw` (an atom), `ovf-directive?` / `ovf-directive!` (the form
+4. (The atom and the directive of this item are SUPERSEDED: "N.2 correction", below. The routing stands.)
+   THE OVERFLOW MODE: `long-overflow-throw` (an atom), `ovf-directive?` / `ovf-directive!` (the form
    `(--vs-long-overflow "throw")`, read beside the dialect directive in `vs-analyze`), `ovf-throw?` (never in a `vs.`
    namespace), `num-ovf-name`. Under the mode `num-core-name` and `num-full-name` route `+ - * inc dec` to
    `vs.core/num-addx` `num-subx` `num-mulx` `num-incx` `num-decx`, in call position and as values, and
@@ -965,6 +972,9 @@ value past the long range saturates where it threw. A non-number is refused as b
 - §2.2 routed `==` to a rung-visible `vs.core/num-equiv`. Built: the rung reads the bare name `==` (and `double`).
   Ops 76–78 are typed only in a frame something else made a rung frame (they are not `w5-rung-num-op?`): a frame
   whose only numeric call is `==` or `double` stays as it is, so no marked corpus frame changes class before N.6.
+- **SUPERSEDED 2026-12-11 by "N.2 correction: the flag decides the mode" (below): the launch word was built, and the
+  directive described in this bullet was removed before any pair was built. The bullet stands as the record of why it
+  was first written the other way.**
 - **§2.4a carried the mode as a session launch word, `ovfthrow`.** Built: the front writes the directive form first in
   the text it composes, the mechanism the CLJS dialect already uses (`(--vs-dialect …)`, analyzer.vs
   `dialect-directive!`). Reasons: no boot.vs change and no second kernel module in the pair; a compile reads its mode
@@ -1079,6 +1089,11 @@ overflow" in their overflow sections (4 lines). They are bash probes outside eve
    pair 2 if `add-exact` with a literal operand reads over the JVM.
 
 ### N.2 items 5 and 6, 2026-12-11 (4:22 PM – 4:58 PM ET): the front's `--long-overflow` option [packs], and docs/semantics.md
+
+**SUPERSEDED IN PART (2026-12-11, "N.2 correction", below):** wherever this section says the front writes a directive
+form (items 5, 6 and 8, the `harvest-requests` sentence, and "a throw compile always has a prelude"), read the launch
+word `ovfthrow` instead: the front writes no form, and the analyzer refuses one. The option's parse, the children's
+words, the keys and the record's line stand as written.
 
 Seven front sources change (`src/vs/main/front.sources` rows: they land with their packs, after L1's pair, as §3 item 5
 sequences it), the board, two docs and one test. No bash, no Python. The pair's five files are untouched: pair 1 is
@@ -1345,3 +1360,117 @@ change, which the ruling excludes ("no tagged word, no persistent layout change"
 `(integer? (/ a b))` without making the Ratio, which serves the benchmark's spelling and no program's. Neither is
 written. Recommendation: keep the text Ratio, take item 8's gain, and report `div-ratio` as the one number row above
 the JVM with its measured gap — or John rules that a small Ratio may have a binary form.
+
+**Ruled (the coordinator, 2026-12-11 ~6:20 PM ET): `div-ratio` keeps the text Ratio.** No persistent layout change
+(PLAN §3a). This pair's gain is banked and the gap reported. `add-boxed`, `dbl-boxed`, `eq-boxed`: the measured gap is
+reported with its named cause, the `nth` call and its iteration scope.
+
+### N.2 correction, 2026-12-11 (6:24 PM – 6:45 PM ET): the flag decides the mode, never program text; ONE pair, its change list frozen
+
+**The correction (the coordinator, ~6:20 PM ET, on John's ruling of a compile-time flag).** As written in pair 1, the
+analyzer obeyed `(--vs-long-overflow "throw")` wherever it met the form, so any source file could compile itself in
+throw mode: a per-file semantics marker, the shape of `{:vs/lang true}`. Three ways were offered: (a) honor the form
+only as the first form of the text the front composes, an error anywhere else; (b) the mode in every compiled
+definition's key, the session's per-definition cache included, with no session-wide atom standing in for a key; (c)
+if (a) and (b) are not airtight through the directive, the spec's launch word.
+
+**Chosen: (c), the launch word `ovfthrow`. Why (a) and (b) are not airtight through a directive** (read in the
+sources, 6:24–6:40 PM ET; nothing here was run):
+- *Position proves nothing.* A default compile has no composed text in front of the user's file (`compose`: no
+  prelude without libraries, data or shapes), so the user's first form IS the first form of the text, and a file that
+  begins with the directive would be obeyed. The other drivers of the compiler hand it raw text with no front in
+  between: the session's `eval` and `load` requests (THE INCREMENTAL RUN's harvest, `vs build`'s harvest, the dev
+  loop), and the `-e` evaluator. The analyzer cannot tell the front's form from a program's.
+- *The session's cache is keyed in boot.vs.* `ses_key` / `ses_hit` serve a definition by its source bytes and its
+  dependencies' generations. To key it by a mode an atom in the analyzer holds, boot.vs must be told the mode — so the
+  reason pair 1 gave for the directive (no boot.vs change) is gone either way.
+- With the word, both hold by construction: the mode is read from the command line once, before the first form, and
+  nothing a program or a request says can move it; one process has one mode, so every entry of its cache is of that
+  mode, and a second mode is a second process.
+
+**The change list of the correction** (added to pair 1's and pair 2's; nothing of theirs is withdrawn but the
+directive).
+
+`src/vs/kernel/wasm/boot.vs` (a kernel port; the pair's second):
+1. `ovf_word_p [stg]`: is `ovfthrow` a word of the command line before its last element. `ovf_mark`: the Var
+   `01 "ovf"` set to 1 (`vars/vr-set`, a content-keyed name leaf, as `ses_exm`'s). Called in two places, each right
+   after `boot-init` and before a form is read: the `session` verb (every word of `session [units] [exec] [lazy]
+   [macros] [library] …` may sit beside it) and the `compile` verb (`compile [pair w<S>:<C>] ovfthrow [link <t>]
+   [test <pre>] <file>`). No other verb compiles a program's text; `pairlink` links records.
+
+`src/vs/kernel/wasm/program_runtime.vs` (pair 1's port, one row more):
+2. `ovf_throwq`, exported `prog:__vs-long-overflow-throw?`: true when the Var is set. A registry read, no mint.
+
+`src/vs/analyzer.vs`:
+3. `ovf-throw?` asks the row (never for a `vs.` namespace; the namespace test is first, so the corpus's own compile
+   never calls it). The atom `long-overflow-throw` and `ovf-directive!` are deleted: the analyzer holds no mode.
+4. `(--vs-long-overflow …)` is a compile error wherever `vs-analyze` meets it (`ovf-refuse!`): "--vs-long-overflow is
+   not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run,
+   eval, -e, compile, test and bench), never a program's text".
+
+The front [packs] (`src/vs/main/build.vs`, `run.vs`, `test.vs`; `src/vs/toolchain/session.vs`):
+5. `ovf-directive` is gone; `ovf-words` answers `["ovfthrow"]` for a throw context and `[]` otherwise, and is spliced
+   into every builder command line that compiles a program: THE SESSION's (`session lazy macros ovfthrow <stem>.vs`,
+   which THE INCREMENTAL RUN's compile also is), a window's (`compile pair w<S>:<C> ovfthrow …`), the whole compile's
+   (`compile ovfthrow link …`), the test verb's own compile, and the harvest session of THE INCREMENTAL RUN (`session
+   macros library ovfthrow session.vs`). `compose` writes nothing for the mode: a throw compile's composed text and
+   prelude are the default's, byte for byte. `lib-stream` no longer re-adds a form to a served prelude.
+6. The keys are what they were: `compile-file*`'s flags (`:long-overflow "throw"`), `lib-stream-dir`'s `ovf=throw`,
+   the records tree's key and each record's `overflow throw` line, `partition-set`'s mode. The composed prelude no
+   longer differs by mode, so the compile cache's key differs by the flags alone.
+7. `ses/harvest-requests` is main's again (its `pre` argument carried only the directive).
+
+`docs/semantics.md`: "It is the command line's, and nothing else's", in place of the sentence that named the form.
+
+**New red tests** (`test/xfail/type-system/un/`):
+- `un_mode_test.vs`, restated (the third statement of its row; the header says why): `the-mode-is-a-launch-word-of-
+  the-compile` (the word in boot.vs at both verbs, the row, the analyzer's ask, `ovf-words` at each launch) and
+  `no-program-text-sets-the-mode` (no atom and no directive in the analyzer, no form written by the front, and the
+  analyzer run in the test's own process refusing the form first, as `wrap`, nested in a `do` and in a `defn`).
+- `mode_keys.vs`, a program (a test's host runs no child process; `test/vs-e-new/new-expr.vs` is its model): the same
+  `(defn f [x] (+ x 1))` asked at Long/MAX_VALUE by `bin/vs run` in wrap, throw, wrap, throw — two answers, each
+  mode's second run served from its own entry — then the file's records trees counted (2, one a mode); `-e` in wrap,
+  throw, wrap; and the form refused first in a file, in a definition, under the flag, and in a `-e` line. It prints
+  `MODE-KEYS: PASS n/n`.
+
+**Checked here** (nothing of the correction has run on a pair):
+- Tier 1 GREEN on the working tree, 6:43 PM ET (`scripts/check-tier1`, rc 0).
+- Brackets balance in the nine edited and new files.
+- `scripts/dsl-port-gate boot program-runtime` was launched at 6:40 PM ET and had not reported when this entry was
+  committed: it runs `bin/vs`, and the launcher first rebuilds the front, whose sources this change edits ("the
+  front's sources changed; rebuilding it"). Its result is the next entry. Until it reports, the two kernel edits are
+  read, not assembled.
+- Not run: the analyzer and front edits. The dev image's kernel has no `__vs-long-overflow-throw?` row, so a dev
+  session cannot answer the new `ovf-throw?`; the pair is its first execution.
+
+**Not covered, named** (read in the sources, not run):
+- A `^{:vs/repl true}` program's own `eval` at run time compiles in the default mode whatever the program was
+  compiled under: the run process is not launched with the word. It is the reach §2.4a already states for everything
+  not compiled with the program (the corpus, the REPL engine), and it is not changed here.
+- The reach of a library depends on how it arrives. A library composed in front of a program compiles in the
+  program's mode (§2.4a, and THE LIBRARY STREAM is keyed by it). eve's stream and the Java prelude's are served from
+  records minted once, in the default mode, and `served-ctx` / `eve-stream-decide` read no mode (build.vs has no
+  `long-overflow` outside `ovf-words`, `lib-stream-dir` and `compile-file*`), so under `throw` their namespaces wrap
+  when served and would throw if the same sources were composed (`VS_EVE_STREAM=0`). §2.4a's sentence "the corpus,
+  the shims and the kernel are compiled once, in the default mode" covers the shims and not eve by name. Pair 1 had
+  the same reach; the launch word does not change it. For the coordinator: a rule by namespace (the closure's
+  sources never routed, as `vs.` is) would make the two arrivals agree; it is not in this pair.
+
+**THE ONE PROBE PAIR (rule 22): its change list, frozen.** Built once, by this lane, with `bin/vs build --link <work>`
+on `ts/unit-n` merged with main once main carries `4329607cdf1` (the harvest fix; before it the build reproduces N.0
+b's red). It carries, and nothing else:
+- pair 1: "N.2 … L1's probe pair" items 1–15 (kernel rows, the analyzer's routing, core.vs, the emitter's bare ops
+  and typed arms, the library casts), with item 4's atom and directive replaced by items 1–4 above;
+- "N.2 item 4" (the restated tests) and "N.2 items 5 and 6" (the front's option, its keys, docs/semantics.md), with
+  the front's directive replaced by items 5–7 above;
+- pair 2: "N.2 pair 2" items 1–8 and the rule "a door's operand is a box";
+- the correction: items 1–7 above.
+Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.vs`, `core.vs`, `jit_wasm.vs`,
+`wasm/backend.vs`, `macros.vs`. Front and toolchain sources: `main.vs`, `main/build.vs`, `main/run.vs`, `main/test.vs`,
+`main/help.vs`, `toolchain/session.vs`, `toolchain/records.vs`.
+
+**What the pair must show** (run on it, in this order, each alone):
+1. `bin/vs test test/xfail/type-system/un/un_doors_test.vs`, `… un_table_mode_test.vs`, `… un_semantics_test.vs`,
+   `… un_mode_test.vs`, each again with `--long-overflow throw`; `bin/vs test test/vs/pscr_agg_test.vs`.
+2. `mode_keys.vs` (its two commands are in its header).
+3. `bin/vs bench test/perf/scoreboard/num_rows.clj`, against N.0's board, the gap to the JVM first.

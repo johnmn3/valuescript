@@ -208,10 +208,13 @@ section changes with the mode: the casts wrap and saturate, a division by zero t
 - **Its reach.** The mode is the compiled program's: its own namespaces and the libraries composed in front of it.
   The language's own namespaces (`vs.…`) and the core the program links are compiled once, in the default mode, so
   arithmetic inside a core function the program calls (`range`'s step, `count`'s sum) wraps in both modes.
-- **It is never an environment variable**, and code compiled under one mode is never served under the other: the mode
-  is in the text the compiler reads (the front writes `(--vs-long-overflow "throw")` first), in the compile cache's
-  key, the library stream's, the records tree `vs run` keeps a program's definitions in, and in each record of a
-  `throw` compile (a line `overflow throw`).
+- **It is the command line's, and nothing else's.** Never an environment variable, and never the program's text: no
+  form, no ns metadata and no file can put itself in a mode. The front hands `throw` to the compiler as a word of its
+  command line (`ovfthrow`), read once before the first form, so one compile is in one mode from its first form to its
+  last. The form an early build read for this, `(--vs-long-overflow "throw")`, is a compile error that names the flag.
+- **Code compiled under one mode is never served under the other**: the mode is in the compile cache's key, the
+  library stream's, the records tree `vs run` keeps a program's definitions in, and in each record of a `throw`
+  compile (a line `overflow throw`).
 - **Asking.** `(vs.core/long-overflow-mode)` answers `:wrap` or `:throw`, the mode the calling program was compiled
   under. A test reads it to pin both answers in one file.
 - **The other answer, by name.** A program compiled to wrap gets the throw from a checked function

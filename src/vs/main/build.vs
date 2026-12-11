@@ -508,22 +508,24 @@
                       (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]
     (boolean (or (has file) (some has (c/lib-chain ctx file))))))
 
-;; THE OVERFLOW MODE IN THE COMPOSED TEXT (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a; PLAN §3a,
-;; John 2026-12-11). `--long-overflow throw` reaches the compile as the context's :long-overflow "throw" (vs.main.run
-;; sets it from the parsed verb; absent for the default), and reaches the compiler in the text it compiles: the
-;; directive form below, written in front of the libraries and the program (compose), read by the analyzer beside the
-;; dialect's (analyzer.vs ovf-directive!). Not an environment variable: guest-env-args and guest-switches carry no mode.
-;; It ends with a space, not a newline, so no line of the prelude moves and its piece map (pre.map) stands as it is.
-;; A default compile writes nothing: its composed text and prelude are byte for byte what the front wrote before the
-;; option, and none of its keys gains a mode term (the compile cache key still moves with the front itself, launcher-id).
-;; What is keyed by the mode: the composed prelude (it holds the directive: compile-cache-key hashes it), the
-;; compile's flags (compile-file*), THE LIBRARY STREAM (lib-stream-dir; a served stream's prelude gets the directive
-;; again, lib-stream) and THE INCREMENTAL RUN's records tree (run.vs). The toolchain's own programs are compiled
-;; in the default mode whatever the run's (vs-tool-src).
-(defn ovf-directive
-  "the text that puts the compile of what follows it in the context's overflow mode: \"\" for the default"
+;; THE OVERFLOW MODE IS A WORD OF THE COMPILE'S COMMAND LINE (type-system unit N; docs/type-system/UN-one-number-system.md
+;; §2.4a; PLAN §3a, John 2026-12-11: a compile-time flag). `--long-overflow throw` reaches the compile as the context's
+;; :long-overflow "throw" (vs.main.run sets it from the parsed verb; absent for the default), and reaches the compiler
+;; as the launch word `ovfthrow` of the builder's `compile` and `session` command lines (ovf-words, below: every launch
+;; that compiles a program takes it), which boot.vs marks once for the process and the analyzer asks for (ovf-throw?).
+;; Not an environment variable (guest-env-args and guest-switches carry no mode) and NEVER the program's text: as first
+;; built (N.2 pair 1) the front wrote a form, (--vs-long-overflow "throw"), in front of the composed text and the
+;; analyzer obeyed that form wherever it stood, so any source file could compile itself in throw mode — a per-file
+;; semantics marker, ruled never to exist. The analyzer now refuses the form, and the front writes none.
+;; A default compile's command line, composed text and prelude are byte for byte what they were, and none of its keys
+;; gains a mode term. What is keyed by the mode: the compile's flags (compile-file*: compile-cache-key hashes them),
+;; THE LIBRARY STREAM (lib-stream-dir) and THE INCREMENTAL RUN's records tree and records (run.vs). The toolchain's own
+;; programs are compiled in the default mode whatever the run's (vs-tool-src).
+(defn ovf-words
+  "THE OVERFLOW MODE's launch words for a builder command line that compiles in the context's mode: [\"ovfthrow\"]
+   for throw, [] for the default"
   [ctx]
-  (if (= "throw" (:long-overflow ctx)) "(--vs-long-overflow \"throw\") " ""))
+  (if (= "throw" (:long-overflow ctx)) ["ovfthrow"] []))
 
 (defn compose
   "compose_argv for `compile` over the file (absolute): the libraries compiled in front of it, in order, and the
@@ -599,23 +601,15 @@
                  (str u "/shapes.vs")))
          nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "") shp) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
-         base (tr "sources" {:libs libs :sources sources})
-         ;; THE OVERFLOW MODE's directive (ovf-directive, above): "" for the default
-         ovf (ovf-directive ctx)]
+         base (tr "sources" {:libs libs :sources sources})]
      (cond
-       (or (seq libs) (not= data "") shp (not= ovf ""))
+       (or (seq libs) (not= data "") shp)
        (let [lib0 (concat (when names-test [(or (c/read-source ctx ctest) "")])
                           (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
                                            (or (c/read-source ctx l) "") "\n"])
                                   libs))
-             ;; the directive after the served shapes (the join drops exactly their forms from the first run) and in
-             ;; front of the library part, which it belongs to (THE LIBRARY STREAM's bytes and key); with no library
-             ;; part it is the first piece of the program's own tail
-             lpieces (concat (when shp [(or (fs/read-text shp) "")])
-                             (when (and (not= ovf "") (seq lib0)) [ovf])
-                             lib0)
+             lpieces (concat (when shp [(or (fs/read-text shp) "")]) lib0)
              pieces (concat lpieces
-                            (when (and (not= ovf "") (empty? lib0)) [ovf])
                             (when (not= data "") [(str data "\n")])
                             (when rstart [(str rstart "\n")])
                             (when nsuser ["(ns user)\n"])
@@ -629,8 +623,7 @@
                                                              (inc (fs/newlines (or (c/read-source ctx l) "")))])
                                                     libs))]
                     (if (empty? ps)
-                      ;; the directive as the tail's first piece (no library part) is a <prelude> line too
-                      (str/join (if (or (not= data "") rstart nsuser (and (not= ovf "") (empty? lib0))) (conj out (str n "\t<prelude>\n")) out))
+                      (str/join (if (or (not= data "") rstart nsuser) (conj out (str n "\t<prelude>\n")) out))
                       (let [[label k] (first ps)] (recur (+ n k) (conj out (str n "\t" label "\n")) (rest ps)))))]
          (when write?
            (fs/mkdirs d)
@@ -986,7 +979,7 @@
         out
         (do (fs/mkdirs cache)
             (let [tmp (str cache "/" name "-" key ".building.wasm")
-                  ;; a tool is the toolchain's, compiled in the default overflow mode whatever the run's (ovf-directive)
+                  ;; a tool is the toolchain's, compiled in the default overflow mode whatever the run's (ovf-words)
                   r (compile-file (assoc-in (dissoc ctx :long-overflow) [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
               ;; the names move with the module: vs-aot keys a module with <stem>.names beside it on both (its cache law,
               ;; "names:<sha256>"), so the compile's validation built the named key, and a tool left without its names
@@ -1153,7 +1146,7 @@
        (.slice (sha256-hex (str "lib-v1\n" (sha-line ctx (artifact ctx))
                                 (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
                                 (sha256-hex (.slice pre-text 0 b)) "  -\n"
-                                ;; THE OVERFLOW MODE (ovf-directive): a throw compile's libraries are another stream.
+                                ;; THE OVERFLOW MODE (ovf-words): a throw compile's libraries are another stream.
                                 ;; Nothing for the default, so every stream minted before the mode keeps its key
                                 (if (= "throw" (:long-overflow ctx)) "ovf=throw\n" "")))
                0 24)))
@@ -1229,9 +1222,7 @@
         (if-not (lib-stream-ready? d)
           {:mode :mint :dir d :bytes b}
           (let [spd (or (fs/temp-dir (tmpdir ctx) "vs-libserved") (die "compile: no scratch directory for the served prelude" 1))
-                ;; the directive (ovf-directive) is in the library part the stream serves, so the served prelude
-                ;; writes it again, after the shapes: the program's own tail and the program compile in the mode
-                text (str (or (fs/read-text (str d "/shapes.vs")) "") (ovf-directive ctx) (.slice pre-text b (.-length pre-text)))
+                text (str (or (fs/read-text (str d "/shapes.vs")) "") (.slice pre-text b (.-length pre-text)))
                 _ (fs/write-file (str spd "/pre.vs") (if (= text "") "(ns user)\n" text))
                 pdir (fs/dirname pre)
                 ls {:mode :serve :dir d :bytes b :spd spd
@@ -1748,7 +1739,7 @@
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
         r (session-rows! (vec (concat (embedder-argv ctx) ["--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
-                                      [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
+                                      [(path ctx img) "session" "lazy" "macros"] (ovf-words ctx) [(str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))
@@ -1820,7 +1811,7 @@
                   (native-build! ctx (artifact ctx))
                   (h/proc-spawn (vec (concat [(aot ctx)] (builder-argv ctx wd "compile" nil (:dirs comp) base)
                                              [(artifact ctx) "compile" "pair" (str "w" s ":" cnt)]
-                                             (drop 2 (:toks comp)) [base]))
+                                             (ovf-words ctx) (drop 2 (:toks comp)) [base]))
                                 {:out :file :out-file (str wd "/out.txt") :err :file :err-file (str wd "/err.txt") :in :null})))]
     (loop [todo (reverse wins) running {}]
       (cond
@@ -2067,7 +2058,7 @@
               (= "1" (env ctx "VS_LINK_MESH")) (compile-windowed ctx src false)
               :else
               (let [r (run-module ctx (builder-argv ctx (fs/dirname src) "compile" nil (:dirs comp) (fs/basename src))
-                                  (artifact ctx) (concat ["compile"] (:toks comp) [(fs/basename src)])
+                                  (artifact ctx) (concat ["compile"] (ovf-words ctx) (:toks comp) [(fs/basename src)])
                                   {:out (if (:sink-out ctx) :capture :inherit) :err :capture :in :null})
                     _ (when (:sink-out ctx) (out! ctx (:out r)))
                     stem (str (fs/dirname src) "/" (fs/stem (fs/basename src)))]
@@ -2217,7 +2208,7 @@
         stem (fs/stem base)
         dest (if (:out opts) (path ctx (:out opts)) (str dir "/" stem ".wasm"))
         names (str (if (str/ends-with? dest ".wasm") (.slice dest 0 (- (.-length dest) 5)) dest) ".names")
-        ;; THE OVERFLOW MODE (ovf-directive): `vs compile --long-overflow throw` (the verb's option) or the run's own
+        ;; THE OVERFLOW MODE (ovf-words): `vs compile --long-overflow throw` (the verb's option) or the run's own
         ;; (the context's). It is one of the flags the cache key hashes, only when it is throw: a default compile's
         ;; flags gain nothing (its key moves only with what it always moved with, the front's own sources among them)
         ovf (when (= "throw" (or (:long-overflow opts) (:long-overflow ctx))) "throw")

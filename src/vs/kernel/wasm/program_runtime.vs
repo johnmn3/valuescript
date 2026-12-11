@@ -29191,6 +29191,14 @@
          (wasm/when (vars/vr-find-str (mklit 1936484609 0 4)) (wasm/return 1))
          (wasm/set! e (vars/vr-find-str (mklit 1836606721 0 4)))
          (wasm/bit-and (wasm/not= e 0) (wasm/= (runtime/runtime_unbox_i32 e) 1))))
+     ;; `__vs-long-overflow-throw?` [] — is this process compiling in THE OVERFLOW MODE `throw` (type-system unit N; UN
+     ;; §2.4a; John 2026-12-11, a compile-time flag)? boot.vs sets the Var 01 "ovf" from the launch word `ovfthrow` of its
+     ;; `compile` and `session` verbs (ovf_mark) and from nothing else, so the answer is the command line's and the same
+     ;; for every form of the process: no source form, no request and no environment variable moves it. The analyzer asks
+     ;; it (analyzer.vs ovf-throw?, per routed `+ - * inc dec` of a namespace outside `vs.`); THE LINK binds the call by
+     ;; its `__vs` tail, as ses_execq's above. The registry's own read, no mint: a miss is false, the default mode, wrap.
+     (wasm/defn ovf_throwq {:export "prog:__vs-long-overflow-throw?"} []
+       (box_bool (wasm/not= (vars/vr-find-str (mklit 1719037697 0 4)) 0)))
      ;; THE MEMBER BY NAME (model-migration U2.3 producers 5 and 7; ABI §3): the function the running image's symbol table
      ;; (root cell 65508, a generation's own: vs/docs/abi.md) names for string $name's text S at $n args, in THE LINK's own
      ;; order for a program's call ($st_resolve, a program link: a loaded record is program code over the pair):

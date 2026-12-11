@@ -672,23 +672,16 @@
    1), per file `eval` of its ns form and `load` of its base name (the load's id maps its records:
    `<id>=<logical>:<base>`), then `dump`; requests the [op id] of each, in order. The re-presented stale forms
    session-start.py would send between inst and the first file are none: every stale file is harvested (its closure is
-   added to the specs) and a harvested file is never re-presented. `pre`: texts each sent as an `eval` after the
-   install and before the first file (THE OVERFLOW MODE's directive for a `--long-overflow throw` program's harvest:
-   vs.main.run inc-harvest!), their ids before the files'; none for the one-argument call"
-  ([files] (harvest-requests files []))
-  ([files pre]
-  (loop [fs files
-         rid (+ 2 (count pre))
-         out (into [(request "inst" 1 "bundle.vsrb")] (map-indexed (fn [i t] (request "eval" (+ 2 i) t)) pre))
-         mapping []
-         reqs (into [["inst" 1]] (map-indexed (fn [i _] ["eval" (+ 2 i)]) pre))]
+   added to the specs) and a harvested file is never re-presented"
+  [files]
+  (loop [fs files rid 2 out [(request "inst" 1 "bundle.vsrb")] mapping [] reqs [["inst" 1]]]
     (if (empty? fs)
       [(b/join-bytes (conj out (request "dump" rid ""))) mapping (conj reqs ["dump" rid])]
       (let [[base ns logical] (first fs)]
         (recur (rest fs) (+ rid 2)
                (conj out (request "eval" rid ns) (request "load" (inc rid) base))
                (conj mapping (str (inc rid) "=" logical ":" base))
-               (conj reqs ["eval" rid] ["load" (inc rid)])))))))
+               (conj reqs ["eval" rid] ["load" (inc rid)]))))))
 
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)
