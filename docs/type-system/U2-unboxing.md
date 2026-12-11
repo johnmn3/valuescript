@@ -129,7 +129,7 @@ is in this unit's done bar (§7 Q4).
 ### 2.1 What this unit consumes from unit 1 (ASSUMED: `docs/type-system/U1-types-as-facts.md` did not exist when this was written)
 
 If unit 1's spec names these differently, unit 1's names win. The reconciling commit edits this section and the
-`(:require … [vs.type-table :as tt])` line of the five u2 tests, and nothing else.
+`tt/` names in `u2_table_census_test.vs` (the only u2 test that requires `vs.type-table`), and nothing else.
 
 The table must live in a **corpus file**. `jit_wasm.vs` and `backend.vs` are corpus files (`docs/build.md:171–173`), and
 the compiler is compiled from the corpus alone. So a table outside the thirteen corpus files cannot be required by the

@@ -34,7 +34,7 @@ one shape:
 | THE UNSHARED ATOM, THE COUNTED RANGE | a cell / range is frame-local → locals | `(let [a (atom …)] …)`, `(range …)` |
 | ESC (2026-12-06) | LOCAL / READ-SINK / SHARED | a let plus seen-callee inlining to depth 4 |
 | `purity-infer` (`macros.vs`) | a form has no effects | the form's head names |
-| the rung (`jit_wasm.vs`) | a slot is a long or a double | class codes 0xF2 / 0xF3 (134 lines there, 59 in `wasm/backend.vs`) |
+| the rung (`jit_wasm.vs`) | a slot is a long or a double | class codes 0xF2 / 0xF3 (158 lines there, 71 in `wasm/backend.vs`, re-counted at 73cc31ba0f2; U2 §1.1) |
 
 Why this stalls, from the ledgers:
 
@@ -328,7 +328,7 @@ hand gate does not move its rows is reported as such and dropped.
 | --- | --- | --- | --- |
 | 0 | **Measure.** The scoreboard rows and the pipeline rows on the current pair. A census of which shape passes fire on the corpus and on the test suite. The VsM subset the corpus needs (the cost of the model is unknown until this census) | the census is a receipt under `docs/receipts/` | none: it sets the baselines |
 | 1 | **Types as facts.** The U1 type table (P3 §5.2's shape) and HM with classes, rows, occurrence typing, unions and `Any`, over every definition. Summaries are written into records. Nothing reads them yet | every corpus definition has a type, or `Any` with a reason. The pair built with the facts is byte-identical in code to the pair without them | none, by design: correctness only. Measure the compile-time cost against `t-edit` |
-| 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | vec-nth 720 → 131–158 ns, protocol call 1,345 → 440 (GEOMEAN-LEVERS §0 hand gates); double-add ×14.8, closure-call ×137 (PLAN §0.1) |
+| 2 | **Unboxing from types** (T1, and wave-8 U1–U3) | the rung reads the table, and no 0xF2 / 0xF3 test remains outside it | restated at step 0 from fresh hand gates. The first draft's figures (vec-nth 720 → 131–158 ns, protocol call 1,345 → 440, double-add ×14.8, closure-call ×137) were already met by 2026-12-07: vec-nth 99.7 ns, protocol-mono 313 ns, double-add ×0.978, closure-call ×0.037 (`docs/receipts/scoreboard-2026-12-07.txt`). T1 is built and on by default (`jit_wasm.vs:2189`). U2 §0 |
 | 3 | **Effects and ownership.** The effect rows replace `purity-infer`. Ownership replaces ESC's classes, ZH's linearity and L21's last uses, interprocedurally, from summaries | modi's map of volatiles and the cell-holding-a-collection case fire (the archaeology's two misses) | q-vol 9.94 → 1.84 s, cell map 17.48 → 0.81 s (archaeology, probe-pair hand results); `v1` / `mb7` modi rows, which did not move |
 | 4 | **Capabilities and constraints, through `eval`** (§4.1). The registry's names as effect labels. Rows in record summaries. Declared ceilings. The ceiling passed with `eval`, `load-string` and the by-name resolvers, and checked by the runtime compiler. Redefinitions and deltas held to the published row. The startup grant check made the image's own | the release-model gap list's G1, G2, G4, G5, G6, G8 and G9 (`docs/release-model-PLAN.md` §11.2) each closed by a test that refuses the case by name; `docs/examples/caps` refused at compile time, not only at startup | none: a security property. Measure the runtime compiler's added cost per `eval` |
 | 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | 9–14 µs and 1.2–2.1 KB per element → the loop floor plus the sink's own cost |
