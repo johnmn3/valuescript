@@ -409,8 +409,11 @@ claim about `eval` at fuel n uses the claim at n − 1.
 
 - **The translator.** `(vs.vsm.translate/translate-form form)` and `(translate-def 'ns/name)` answer exactly one of
   `{:term <program> :source "<path>"}` and `{:refused {:reason <keyword> :form <form>}}`.
-  - **Terms** are the kernel's data (§2.2): a program is `{:code {7 <E term> …} :vars {"ns/name" <V term> …} :entry
-    <E term>}`, each a closed kernel term of type `VsM.E` / `VsM.V`.
+  - **Terms** are in the **short form**: one vector per VsM constructor, its head the constructor's name, as in
+    `[:lit [:vlong 1]]`, `[:loc 0]`, `[:prim :add [[:loc 0] [:lit [:vlong 1]]]]`, `[:lam 7 1 [0]]`. A program is
+    `{:code {7 <E> …} :vars {"ns/name" <V> …} :entry <E>}`. `vs.vsm.model/term` turns a short form into the kernel
+    term, which the kernel types as `VsM.E` or `VsM.V`; the short form is a notation, not a second encoding beside the
+    kernel's.
   - **Input.** It translates the analyzer's node for the form (`vs.analyzer/vs-analyze`, `analyzer.vs:16363`), before
     the optimization passes, so the forms it sees are the ones the compiler compiles. NOT VERIFIED: that a program
     under `vs test` can call `vs-analyze` before step 10 puts the translator in the corpus. If it cannot, steps 3–5 read
@@ -430,7 +433,8 @@ claim about `eval` at fuel n uses the claim at n − 1.
   which carries the compiled fn and its form, so no `eval` is needed. Alternatively `{:def "ns/name" …}` names a
   recorded definition. The kinds and edge values follow ansatz's (`clj_check.clj:546-617`), plus VS's: longs at the
   box-range edges (-1025, -1024, 65535, 65536, 2^31, 2^53) and at overflow (2^63 − 1), and strings past 10,216 bytes
-  (`semantics.md:234`). `:mutant <keyword>` selects a deliberately wrong model.
+  (`semantics.md:234`). `:inputs [[…] …]` gives fixed argument vectors in place of generated ones. `:mutant
+  <keyword>` selects a deliberately wrong model.
 - **The verdicts.** `(vs.vsm.check/check-rows rows)` classifies each call as ansatz does (`clj_check.clj:629-639`):
   - `:agree`: `done ok`, and `VsM.observe` equals the observed value;
   - `:throws`: the model says `thrown`, and VS throws the same class;
@@ -545,11 +549,11 @@ Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-s
 | file | gap ids | deftests: what each asserts | green at |
 | --- | --- | --- | --- |
 | `vsm_kernel_test.vs` | TS-U6.12 | `the-prelude-is-checked` (Nat, List, Eq …, no axioms); `identity-has-its-pi-type`; `beta-delta-iota-are-definitional`; `nat-literals-reduce`; `the-nat-recursor-is-generated`; `a-proof-of-1-plus-1-is-2-by-rfl`; `admit-is-reported-as-sorryax`; NEGATIVE `an-ill-typed-application-is-refused`, `a-non-positive-inductive-is-refused`, `a-nested-inductive-is-refused`, `a-theorem-whose-proof-has-another-type-is-refused`, `large-elimination-from-prop-is-refused`, `a-universe-inconsistency-is-refused` | step 1 |
-| `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-lang-marker`; `no-bash-or-python-for-vsm` (`scripts/` and `toolchain/` name no `vsm` file other than `.vs`); `the-analyzer-path-requires-no-foreign-code` (no `vs.vsm.*` namespace requires `vs.host`'s proc family except `vs.vsm.recheck`) | step 2 |
+| `vsm_vendor_test.vs` | TS-U6.11 | NEGATIVE, nothing of L3 is vendored or foreign: `ansatz-is-not-vendored` (`vendor/ansatz` absent, no ansatz entry in `deps.edn`); `no-clj-or-jvm-source-in-vsm` (`src/vs/vsm/` holds only `.vs`; `src/vsm/` absent); `no-vsm-file-carries-the-lang-marker`; `no-bash-or-python-for-vsm` (a file in `scripts/`, `toolchain/` or `bin/` named for vsm, prove or recheck is `.vs` or `.pin`); `only-the-recheck-spawns` (no file in `src/vs/vsm/` but `recheck.vs` names `proc-run` or `proc-spawn`) | step 2 |
 | `vsm_model_test.vs` | TS-U6.1 | `the-universe-is-checked` (constants, 8 slot and 16 block constructors, `E`/`Es` mutual); `a-small-long-add-allocates-nothing`; `a-long-past-the-box-range-is-charged-one-box`; `overflow-throws`; `long-division-is-a-ratio`; `there-is-no-mode` (`VsM.Prog` has no mode field); `a-dropped-literal-is-freed-at-its-scopes-toss`; `a-returned-literal-survives-the-toss`; `a-type-error-is-stuck-not-done`; NEGATIVE `unmodelled-is-noclaim-never-done` (the spawn op), `out-of-fuel-is-timeout`; `a-host-call-is-a-trace-event`; `the-kernel-agrees-with-the-runner` (a closed evaluation stated as an `Eq` of kernel terms, proved by `rfl` and accepted by the checker) | steps 3–4 |
 | `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); NEGATIVE `a-lang-namespace-def-is-refused-by-name` (`vs.core/smoke-c` → `:lang-namespace`), `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class`; `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-is-a-throws-not-a-bug`; `the-verdict-line-is-printed` | step 6 |
-| `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty | step 8 |
+| `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
 
 Two notes. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`

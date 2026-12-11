@@ -23,12 +23,13 @@
 (defn- refused [env decl] (get-in (k/add-decl env decl) [:error :reason]))
 
 (deftest the-prelude-is-checked
-  (let [env (pre/env)]
-    (doseq [n ["Nat" "Nat.zero" "Nat.succ" "Nat.rec" "Bool" "List" "List.rec" "Option" "Prod" "Eq" "Eq.refl" "Eq.rec"
-               "True" "False" "And" "Or" "Not" "Iff" "Exists" "Int"]]
-      (is (some? (k/infer env [:const n (if (#{"List" "List.rec" "Option" "Prod" "Eq" "Eq.refl" "Eq.rec" "Exists"} n)
-                                         [[:succ zero]] [])]))
-          n))
+  ;; each name with its count of universe parameters, as Lean 4 declares it (List.rec.{u_1, u}, Eq.rec.{u, u_1}, …)
+  (let [env (pre/env)
+        ps [[:param "u"] [:param "v"]]]
+    (doseq [[n lv] {"Nat" 0 "Nat.zero" 0 "Nat.succ" 0 "Nat.rec" 1 "Bool" 0 "List" 1 "List.rec" 2 "Option" 1 "Prod" 2
+                    "Eq" 1 "Eq.refl" 1 "Eq.rec" 2 "True" 0 "False" 0 "And" 0 "Or" 0 "Not" 0 "Iff" 0 "Exists" 1
+                    "Int" 0}]
+      (is (some? (k/infer env [:const n (vec (take lv ps))])) n))
     (is (every? empty? (map #(k/axioms-of env %) ["Nat.rec" "Eq.rec" "And" "Exists"])) "the prelude declares no axiom")))
 
 (deftest identity-has-its-pi-type
@@ -65,7 +66,10 @@
 
 (deftest admit-is-reported-as-sorryax
   ;; an unproved theorem is visible: axioms-of names sorryAx (Lean's name, so a Lean export shows it too)
-  (let [env (pre/env)
+  ;; the axiom is what the tactic (admit) adds, with Lean's type: sorryAx.{u} (α : Sort u) (synthetic : Bool) : α
+  (let [env (added (pre/env) {:kind :axiom :name "sorryAx" :levels ["u"]
+                              :type [:pi "α" [:sort [:param "u"]] [:pi "synthetic" [:const "Bool" []] [:bvar 1] :default]
+                                     :default]})
         stmt (eq-nat [:nat 1] [:nat 2])
         sorry (app* [:const "sorryAx" [zero]] stmt [:const "Bool.false" []])
         env2 (added env {:kind :theorem :name "bogus" :levels [] :type stmt :value sorry})]
