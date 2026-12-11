@@ -10,8 +10,9 @@ A test moves to `test/vs/` under the same file name, in the commit that turns it
 implementation shows to be wrong is rewritten in the commit that says why, never weakened to pass (CLAUDE.md, "Gates
 are plain checks").
 
-Run one file with the test-dir override, for example:
+Run a unit's tests with the test-dir override (`test/xfail` is outside the default suite, so a path given as a
+pattern alone finds nothing; patterns are ERE over the path, `-v` names each test), for example:
 
 ```
-bin/vs test test/xfail/type-system/u1/u1_type_table_test.vs
+VS_TEST_DIR=test/xfail/type-system/u1 bin/vs test -v u1_type_table
 ```
