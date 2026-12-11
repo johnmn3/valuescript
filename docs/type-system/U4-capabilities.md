@@ -4,9 +4,9 @@ Skeleton written 2026-12-11, afternoon ET, from valuescript main `73cc31ba0f2` (
 Every file, line and name below was read in this tree. "NOT VERIFIED" marks what was not. No time estimate is given
 (rule 19). The tests are `test/xfail/type-system/u4/*_test.vs`.
 
-**Status (branch `ts/unit-4`, 2026-12-11 evening ET).** Step 1 (the table) is implemented; §2.1, §2.2 and §3 below
-say what was built and where it differs from this skeleton. Step 2 is next on the branch. Steps 3–12 wait for units 1
-and 3 on main.
+**Status (branch `ts/unit-4`, 2026-12-11 evening ET).** Step 1 (the table) and step 2 (the ceiling algebra) are
+implemented; §2.1, §2.2 and §3 below say what was built and where it differs from this skeleton. Steps 3–12 wait for
+units 1 and 3 on main.
 
 ## 0. The unit
 
@@ -160,7 +160,7 @@ Owner of everything in this section: unit 4, unless marked.
   own prefix), so **no `vs.types.caps` namespace exists**. Where this document still writes `vs.types.caps/<name>` for
   a step 3–12 function, read `vs.analyzer/caps-<name>`; the `test/xfail` files that still require `vs.types.caps` are
   rewritten at the step that turns them green.
-- `src/vs/cap.vs` (step 2): the ceiling Var and pure ceiling algebra (no host access, as the namespace's
+- `src/vs/cap.vs` (step 2, built): the ceiling Var and pure ceiling algebra (no host access, as the namespace's
   docstring requires).
 - `src/vs/host/roots.vs`: the startup entry.
 - `src/vs/repl/session.vs`: the runtime compiler's admit check.
@@ -318,14 +318,34 @@ a known constraint key; anything else is a compile error.
 | program grant | `(ns ^{:vs/grant {:clock :system :stdio true :dirs {…}}} main.ns …)`: a grant map in `roots-from-grant`'s shape (`roots.vs:54`) | the entry namespace's compile; the startup check |
 
 ```clojure
-;; vs.cap (pure: no host access)
+;; vs.cap (pure: no host access) — built at step 2
+(def constraint-keys {:vs/no-alloc :alloc})    ;; ceiling keys that are not capabilities -> the row label each forbids
 (def ^:dynamic ^:vs/host-bound *ceiling* nil)  ;; the ceiling in force; its root is set once by start! (§2.7)
-(def top …)                    ;; every registry name -> true: the ceiling of a program with no grant
-(defn ceiling [x] …)           ;; a set or map literal -> the normal map; throws on an unknown key
+(def top …)                    ;; every registry name -> true: the ceiling of code under no declared ceiling
+(defn ceiling [x] …)           ;; a set or map literal -> the normal map; throws, naming it, on an unknown key or a value that is no refinement
 (defn narrow [a b] …)          ;; the meet: keys in both; :under = the prefixes of one that lie under a prefix of the other; :hosts ∩; constraints ∪
-(defn within? [row c] …)       ;; every cap of row is a key of c, and row's constraint labels are allowed by c
-(defn grant->ceiling [grant] …) ;; pure; equals (granted-caps (roots-from-grant grant)), with :dirs -> {:under [guest paths]}
+(defn within? [row c] …)       ;; every cap of row is a key of c, and row carries no label a constraint of c forbids
+(defn grant->ceiling [grant] [grant family] …)  ;; pure; its keys equal (granted-caps (roots-from-grant grant family)); :dirs -> {:under [guest paths]}
+(defn normal-path [p] …)       ;; an absolute path with `.`, `..` and empty segments resolved (text only)
+(defn path-admitted? [c p] …)  ;; c holds the filesystem and p lies under one of its :under prefixes, when it has any
+(defn admit-path! [p mode] [p mode call] …)     ;; §2.8's guard: p, or a refusal, against *ceiling*
 ```
+
+The normal form: a capability's value is `true` or a map of `:under` (a vector of normal paths, none under another,
+sorted) and `:hosts` (a set of names); a constraint key is present only when set. `narrow`, `within?` and the guards
+read normal forms only, so two ceilings that admit the same things are `=`.
+
+**No ceiling is not the widest ceiling.** `*ceiling*` is `nil` until the startup check sets it (§2.9). `narrow` with a
+`nil` side throws `CAP REFUSED: no ceiling in force (the startup check did not run)`, `within?` answers false for it,
+and `admit-path!` refuses under it. Code under no declared ceiling passes `top`, never `nil`. This skeleton left the
+case unsaid; treating `nil` as `top` would make "the check did not run" read as "everything is granted" (G9's shape).
+
+`grant->ceiling` repeats `roots-from-grant`'s rule for which fields a grant mints (`roots.vs:54`), since `vs.cap`
+cannot require `vs.host.roots` (the require runs the other way). `test/vs/u4_constraints_test.vs`
+`every-grant-field-gives-what-its-roots-hold` holds the two equal for each grant field alone, all together and none,
+in both carrier families: a field added to one and not the other fails there. The families differ, and the ceiling
+follows the Roots: under `:frame` a grant's `:env` mints nothing, `:random` gives `wasi:random/random` only, and
+`:stdio` gives the three streams without `wasi:cli/exit` or the terminal interfaces.
 
 The **lexical ceiling** of a site is `narrow` of every declaration that encloses it: fn literal, definition, namespace,
 library, program grant. An absent level does not narrow (§9 point 7: code with no declared ceiling runs under the grant).
@@ -510,8 +530,20 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    `rel/with-cap-changes`) rewrites the named caps files and appends the `:cap-changes` rows a hydrate asks for;
    no verb wrote those rows before. `rel/cap-change-refusals` now follows a chain of rows, so a machine several
    moves behind is led through each one. Green: `release_test.vs` `a-caps-change-is-an-edit-and-its-rows`.
-2. **Ceiling algebra (FRONT).** In `cap.vs`: `*ceiling*`, `top`, `ceiling`, `narrow`, `within?`, `grant->ceiling`,
-   `admit-path!`. Green: `u4_constraints_test.vs` `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`.
+2. **Ceiling algebra (FRONT; BUILT on the branch).** In `cap.vs`: `constraint-keys`, `*ceiling*`, `top`, `ceiling`,
+   `narrow`, `within?`, `grant->ceiling`, `normal-path`, `path-admitted?`, `admit-path!` (§2.4). `cap.vs` is a row of
+   `src/vs/main/front.sources`, so this step reaches main only with a front seed and packs (the coordinator's). Green,
+   in `test/vs/u4_constraints_test.vs`: `narrow-only-narrows`, `grant-ceiling-matches-the-minted-roots`, and four
+   this step added (`every-grant-field-gives-what-its-roots-hold`, `the-ceiling-normal-form`,
+   `the-meet-on-refinements`, `the-path-guard`).
+   The step also fixes `*roots*`' own root value. Its `def` had a docstring and no init, and a three-element `def`
+   takes its third element as the value (`analyzer.vs` reads a docstring only from a four-element form), so the root
+   was the docstring: measured 2026-12-11 6:52 PM ET on `9c8e2c1ce`,
+   `bin/vs -e "(require 'vs.cap) (prn [:roots-is-string (string? vs.cap/*roots*) :roots-nil (nil? vs.cap/*roots*)])"`
+   printed `[:roots-is-string true :roots-nil false]`. `vs.host/startup!` with no grant takes `(or r cap/*roots*)` as
+   Roots when it is not nil, so it ran `check-world!` over a string where it was written to run `check-announced!`;
+   the tests that read `*roots*` call `(roots/bind-roots! nil)` first, which hid it. The def now ends in `nil`, and
+   `nothing-is-in-force-until-the-host-says-so` pins both Vars' values at load.
 3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed
    unit 3's row. `row`/`ns-row`/`form-row`. The `caps`/`caps-path`/`cons`/`ceiling` record lines. The Var metadata
    `:vs/caps`/`:vs/ceiling` at `def`. Green: `u4_labels_test.vs` `rows-are-in-records`,
@@ -549,7 +581,7 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 ## 4. The tests
 
 Red tests are under `test/xfail/type-system/u4/`; a deftest moves to `test/vs/`, under the same file name, in the
-commit that turns it green (step 1 moved its own: `test/vs/u4_labels_test.vs`).
+commit that turns it green (steps 1 and 2 moved theirs: `test/vs/u4_labels_test.vs`, `test/vs/u4_constraints_test.vs`).
 Gap ids `TS-U4.1`–`TS-U4.11`.
 
 | file | gaps | deftests (what each asserts) | green at step |
@@ -559,7 +591,7 @@ Gap ids `TS-U4.1`–`TS-U4.11`.
 | `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
 | `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
 | `u4_dependency_test.vs` | TS-U4.8 (G8) | `a-jar-whose-caps-edn-understates-is-refused` · `a-jar-whose-record-lines-lie-is-refused` · `an-honest-jar-is-accepted-and-its-reach-recomputed` · `a-dependency-over-the-consumer-budget-is-refused` | 10 |
-| `u4_constraints_test.vs` (REPL mode) | TS-U4.9 (path prefix), TS-U4.10 (no-alloc) | `narrow-only-narrows` · `grant-ceiling-matches-the-minted-roots` · `a-literal-path-outside-is-a-compile-error` · `a-path-outside-the-prefix-is-refused-at-the-call` (including `..`) · `a-path-inside-the-prefix-runs` · `no-alloc-eval`: a non-allocating form runs, an allocating one is refused | 2, 4, 8 |
+| `u4_constraints_test.vs` (REPL mode) | TS-U4.9 (path prefix), TS-U4.10 (no-alloc) | `narrow-only-narrows` · `grant-ceiling-matches-the-minted-roots` · (added at step 2) `every-grant-field-gives-what-its-roots-hold`, `the-ceiling-normal-form`, `the-meet-on-refinements`, `the-path-guard` · `a-literal-path-outside-is-a-compile-error` · `a-path-outside-the-prefix-is-refused-at-the-call` (including `..`) · `a-path-inside-the-prefix-runs` · `no-alloc-eval`: a non-allocating form runs, an allocating one is refused | 2, 4, 8 |
 
 Every test is a positive or a negative pin of the done bar. G1: `a-record-whose-caps-line-lies-is-refused`,
 `a-record-without-a-caps-line-is-stale`. G2: `every-kernel-host-export-has-a-label`,
