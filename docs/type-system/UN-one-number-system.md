@@ -825,3 +825,29 @@ rows a later step pins when it serves them; no step of this unit's done bar need
   many times is compiled once (`vs compile -o`) and run under `vs-aot --host`.
 - `toolchain/fast-loop:32` and `toolchain/byform-link:17` set `VS="$REPO/vs"`: they assume the clone's directory is
   named `vs`. Run here through a link of that name, the loop is GREEN (above).
+
+### N.1, 2026-12-11 (3:10 PM – 3:16 PM ET)
+
+Receipt: `docs/receipts/2026-12-11-unit-n-vocabulary/`.
+
+**What a marked namespace calls** (§2.3's NOT VERIFIED, read from the compiled module of a marked probe): `(count s)`
+is `vs.core/prog--count--1`; `(subs s b)` and `(subs s b e)` are the kernel's `sub1` and `sub2` (`$sub_clamped`:
+below 0 reads 0, past the end reads the end, begin past end swaps); `clojure.string/index-of` and `last-index-of` are
+`prog--clojure-string--index-of` / `--last-index-of` and their `--3` bodies.
+
+**Written** (`src/vs/core.vs`, after `char-last-index-of`): `byte-count`, `prog--vs-core--byte-subs--2` / `--3`,
+`byte-index-of` and its `--3`, `byte-last-index-of` and its `--3`, `prog-h-byte-clamp`, the `;;@arity` row.
+`byte-subs` spells the clamp over `rt-strlen` and `rt-ssub` and does not call this file's own `subs`, whose meaning
+N.6 changes.
+
+**Checked** in the dev image's session (`57f9a2af668a8459`): the eight definitions load, and their bodies answer the
+marked namespace's answers on the probe's 20 cases over `"héllo"` (clamps, the swap, a slice through a character, nil for no
+match, a char needle), while a user namespace's `count` and `subs` still answer 5 and "él".
+
+**Not green yet, and why.** `un_semantics_test.vs` `byte-functions-read-bytes` calls `vs.core/byte-subs` by name at
+two arities; the session does not serve a by-name call at a per-arity body (`E … vs.core/byte-subs`), the program
+link does. The test turns green on the pair that lands these records.
+
+**For the coordinator's landing:** the records of the eight definitions (this box's `vs build` does not bank them,
+N.0 b), the release delta, and a `toolchain/core-set.tsv` row for each name once the compiler or the toolchain calls
+it (N.4–N.6; until then they sit in the lib module, as `clojure.string/last-index-of` does today).

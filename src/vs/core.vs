@@ -13759,6 +13759,28 @@
 (defn prog-h-cs-cidx [s r] (if (rt-nil? r) r (rt-str-cidx s r)))   ;; a byte index found in s, counted in chars
 (defn char-index-of [s x] (prog-h-cs-cidx s (prog--clojure-string--index-of s x)))
 (defn char-last-index-of [s x] (prog-h-cs-cidx s (prog--clojure-string--last-index-of s x)))
+;; THE BYTE FUNCTIONS (type-system unit N, step N.1; docs/type-system/UN-one-number-system.md §2.3): a string read in
+;; UTF-8 BYTES, by name, in every namespace — what the compiler and the toolchain (the wasm encoder's lengths, source
+;; offsets, the binary ABI) mean by `count` `subs` `index-of` `last-index-of`, kept under its own name so those
+;; namespaces can read chars like every other. Each answers what a namespace of the language's own model reaches for
+;; the plain name — MEASURED 2026-12-11 on pair 53e611a8919c290b, a marked namespace's compiled calls (wasm-objdump
+;; -d): (count s) is prog--count--1, (subs s b) / (subs s b e) the kernel's sub1 / sub2 ($sub_clamped: an index below
+;; 0 reads 0, one past the end reads the end, begin past end swaps), clojure.string/index-of / last-index-of the byte
+;; rows above and their --3 bodies. byte-subs spells sub1 / sub2's clamp over the rt- rows, which no routing of this
+;; file's own `subs` can change: (byte-subs "héllo" 1 3) "é" · (byte-subs "héllo" 3 1) "é" · (byte-subs "héllo" -2 3)
+;; "hé" · (byte-subs "héllo" 99) "". A slice through a character keeps its bytes, as sub2's does.
+;;@arity vs.core/byte-count 1 vs.core/byte-subs 2,3 vs.core/byte-index-of 2,3 vs.core/byte-last-index-of 2,3
+(defn byte-count [s] (if (rt-str? s) (rt-strlen s) (prog--count--1 s)))
+(defn prog-h-byte-clamp [n i] (if (< i 0) 0 (if (> i n) n i)))
+(defn prog--vs-core--byte-subs--2 [s b]
+  (let [n (rt-strlen s)] (rt-ssub s (prog-h-byte-clamp n b) n)))
+(defn prog--vs-core--byte-subs--3 [s b e]
+  (let [n (rt-strlen s) a (prog-h-byte-clamp n b) z (prog-h-byte-clamp n e)]
+    (if (> a z) (rt-ssub s z a) (rt-ssub s a z))))
+(defn byte-index-of [s x] (prog--clojure-string--index-of s x))
+(defn prog--vs-core--byte-index-of--3 [s x from] (prog--clojure-string--index-of--3 s x from))
+(defn byte-last-index-of [s x] (prog--clojure-string--last-index-of s x))
+(defn prog--vs-core--byte-last-index-of--3 [s x from] (prog--clojure-string--last-index-of--3 s x from))
 ;; `index-of` s x from in CHARS (the CLJSJ collation): the 3-arity body of the routed name vs.core/char-index-of —
 ;; its `;;@arity` row above declares 2,3 — which a program link reads at 3 args as it reads char-subs's (boot.wat
 ;; $st_pfind, step (0b)); `from` counts chars (a negative from reads from 0), the answer too. MEASURED before: CLJSJ
