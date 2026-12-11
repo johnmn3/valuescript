@@ -19,7 +19,7 @@ document. No time estimates are given: none has a basis yet (rule 19); §8 names
 
 ## 1. Where we are (read from the tree this session)
 
-**The analyzer proves things by matching shapes.** `src/vs/analyzer.vs` is 23,597 lines (`analyzer_scope.vs` 1,464
+**The analyzer proves things by matching shapes.** `src/vs/analyzer.vs` is 23,850 lines (`analyzer_scope.vs` 1,464
 more). Its performance passes each carry their own idea of what a value is and where it can go, and each recognises
 one shape:
 
@@ -343,7 +343,7 @@ hand gate does not move its rows is reported as such and dropped.
 | 5 | **Fused pipelines** (§5) | the pipeline table of the transducers doc re-measured | the loop floor plus the sink's own cost, from the baseline step 0 re-measures (the first draft's 9–14 µs / 1.2–2.1 KB band is from pair e000a1ff8, 2026-11-05, before F1 fused transduce and `into`; U5 §1). Needs unit 2's unboxing too |
 | 6 | **VsM and the meta-theorems** in ansatz: type, ownership, rewrite and capability soundness. The differential check over the corpus tests | the theorem groups of §6 checked by ansatz and by Lean 4 | none: correctness |
 | 7 | **Cost types and certificates.** AARA bounds, the checker, the claims of §6 on the scoreboard rows | every scoreboard row's definition carries a checked claim and its pin agrees | the claims make the board's numbers guarantees |
-| 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
+| 8 | **Retire the shape passes** that units 2, 3 and 5 subsume, one commit each, saying why. The §1 table is partial: U8 §1.2 holds the full map (29 rows; SBV, the small vector, the cursors, PAR, AGG and the kernel walks included, and F6's DIRECT / C9 / DEFER stay). Loop-carried linearity goes with unit 3, the reduce-site sink with unit 5. No switch today turns off one pass (VS_ZH turns off seven; `build.vs` `guest-env-args` passes neither VS_ZH, VS_SBV, VS_KSR nor VS_PAR to the compiler, and the compile cache does not key on them), so step 1 adds `VS_SHAPE_OFF` | `analyzer.vs` no longer holds the retired passes; their tests pass on the typed rules | none: the board must not move |
 
 Units 1–5 are compiler work through the fast loop. Analyzer rewrites need a probe pair: THE SESSION does not reach the
 analyzer's own compile (archaeology, "Notes from building on it", VERIFIED 2026-12-06). So each unit's change list is

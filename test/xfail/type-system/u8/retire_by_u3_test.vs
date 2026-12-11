@@ -182,12 +182,12 @@
     (is (> a 1000) (str "keep-mk allocs " a))))
 
 ;; ── TS-U8.5 drops at last use: L21 ──────────────────────────────────────────────────────────────────────────────────
-;; test/xfail/vs-temporaries/lu_frees_test.vs:20's shape (let-literal); the twin is L21 A1's rewrite (analyzer.vs 23195-23203), the
-;; drop written where the let's body is done with the value
+;; test/xfail/vs-temporaries/lu_frees_test.vs:20's shape (let-literal) and its bound, at most 64 B kept an op (:26-29). No
+;; hand twin: L21 A1's rewrite (analyzer.vs 23195-23203) calls vs.core/rt-drop-own, a row the emitter names, and
+;; whether a user namespace can call it is NOT VERIFIED (an unresolved name would stop this whole file compiling)
 (def n 2000)
 (def x (byte-array 3))
 (defn let-literal [] (loop [i 0 s 0] (if (< i n) (let [v [x i]] (recur (inc i) (+ s (count v)))) s)))
-(defn let-literal-twin [] (loop [i 0 s 0] (if (< i n) (let [v [x i] c (count v)] (vs.core/rt-drop-own v) (recur (inc i) (+ s c))) s)))
 (defn- kept-per-op [lap] (let [[a f] (m/lap-bytes lap)] (quot (- a f) n)))
 ;; supersede_carry_scope_test.vs:28, :32, :49 (the carry scope's pin: a supersede inside a carried loop frees nothing)
 (defn- mode2-frees [] (frame-slot-int 0 169))
@@ -200,11 +200,8 @@
   (is (off? analyzer-src "(defn lu-let-form " "lu"))
   (m/lap!)
   (is (= (* 2 n) (let-literal)))
-  (let [k (kept-per-op (m/lap!))
-        _ (m/lap!)
-        _ (is (= (* 2 n) (let-literal-twin)))
-        kt (kept-per-op (m/lap!))]
-    (is (<= k kt) (str "let-literal keeps " k " B an op, the twin " kt))))
+  (let [k (kept-per-op (m/lap!))]
+    (is (<= k 64) (str "let-literal keeps " k " B an op"))))
 
 ;; NEGATIVE: the drop takes the literal's own nodes, never its elements (lu_frees_test.vs:53); a carried
 ;; accumulator's superseded version is its holder's (supersede_carry_scope_test.vs: zero mode-2 frees)
