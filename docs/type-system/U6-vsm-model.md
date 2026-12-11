@@ -269,7 +269,7 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
 (inductive VsM.Ans []
   (timeout [tr (List VsM.Ev)]) (noclaim [why (List Nat)] [tr (List VsM.Ev)])
   (stuck [cls (List Nat)] [tr (List VsM.Ev)]) (done [o VsM.Out]))
-(inductive VsM.Op [] …)       ; primitive operations, append-only; the initial set is unit 0's census (§3 step 0)
+(inductive VsM.Op [] …)       ; primitive operations, append-only; the 113 of "The op list" below (§3 step 0)
 
 ;; The syntax: a DEEP embedding with de Bruijn locals. E and Es are one mutual block: the kernel refuses nested inductives.
 (mutual
@@ -318,8 +318,9 @@ What `VsM.eval` must do, each rule with its source:
     Any other long result, a wrapped one included, is charged one `bbox` allocation. This is an upper bound: the memo
     and the 2^53 cache can only answer without allocating.
 
-  `quot` of −2^63 by −1 is open: `i64.div_s` traps there, while JVM Clojure answers −2^63, and PLAN §3a names only the
-  divide-by-zero trap. VsM answers `noclaim` for that one input until PLAN §3a decides it (§7 Q11).
+  `quot` of −2^63 by −1 answers −2^63, the JVM's answer and the wrapping `(- a)`'s: `i64.div_s` traps there, so the
+  emitter answers `0 - a` on a `b == -1` arm (decided, `UN-one-number-system.md` §2.1, the "`quot` at the edge" row;
+  §7 Q11). `rem` and `mod` of −2^63 by −1 answer 0.
 
   The JavaScript answers of the marked model (a division that is a double, 32-bit bit operations, `count` in bytes)
   are in no rule, no op and no tag of VsM.
@@ -340,6 +341,52 @@ What `VsM.eval` must do, each rule with its source:
 - **Outside the model in this unit** (the answer is `noclaim` with a reason): `future` / `spawn` / `pmap`, sorted
   collections, regexes, Java interop, protocols and multimethods. If unit 0's census puts one of these in the corpus's
   subset, step 0 adds it to the change list.
+
+#### The op list (step 0, frozen 2026-12-11)
+
+`VsM.Op`'s constructors, in order, append-only. They are the runtime leaves and `vs.core` entries unit 0's census puts
+in the corpus (`docs/receipts/2026-12-11-type-system-phase0/`: `census-core-public-callees.txt`,
+`census-bare-leaves-top400.txt`) that work on the kinds §2.3 models. A core function that is `.vs` code over these
+(`reduce`, `map`, `into`, `merge`, `update`, `empty?`, `some?`, `not`, …) is no op: the translator reads its
+definition. An op takes its arguments evaluated, left to right; an n-ary Clojure call (`(+ a b c)`, `(< a b c)`) is
+folded to binary ops by the translator. The keyword is the op's name in the short form (§2.6) and in the tests.
+
+| family | constructors, in order (keyword · Clojure's name where it differs) |
+| --- | --- |
+| numbers, PLAN §3a (30) | `add` (`:add` · `+`), `sub` (`-`), `mul` (`*`), `inc`, `dec`, `neg` (unary `-`), `quot`, `rem`, `mod`, `div` (`/`), `addPromoting` (`:add-promoting` · `+'`), `subPromoting` (`-'`), `mulPromoting` (`*'`), `incPromoting` (`inc'`), `decPromoting` (`dec'`), `lt` (`<`), `le` (`<=`), `gt` (`>`), `ge` (`>=`), `numEquals` (`:num-equals` · `==`), `bitAnd` (`:bit-and`), `bitOr`, `bitXor`, `bitNot`, `bitAndNot`, `bitShiftLeft`, `bitShiftRight`, `unsignedBitShiftRight`, `long`, `double` |
+| equality and order (4) | `equals` (`:equals` · `=`), `identical` (`:identical?`), `compare`, `hash` |
+| kind tests (16) | `nilP` (`:nil?`), `booleanP`, `numberP`, `integerP`, `doubleP`, `ratioP`, `stringP`, `charP`, `keywordP`, `symbolP`, `vectorP`, `mapP`, `setP`, `listP`, `seqP`, `fnP` (each `:<name>?`) |
+| collections (26) | `vector`, `hashMap` (`:hash-map`), `hashSet`, `list`, `cons`, `conj`, `assoc`, `dissoc`, `disj`, `get`, `nth`, `count`, `contains` (`:contains?`), `find`, `key`, `val`, `first`, `rest`, `next`, `seq`, `vec`, `peek`, `pop`, `subvec`, `keys`, `vals` |
+| strings and names (8) | `str`, `subs`, `name`, `namespace`, `keyword`, `symbol`, `char`, `prStr` (`:pr-str`) |
+| cells (9) | `atom`, `deref`, `reset` (`reset!`), `swap` (`swap!`), `compareAndSet` (`:compare-and-set` · `compare-and-set!`), `volatile` (`volatile!`), `vreset` (`vreset!`), `reduced`, `reducedP` (`:reduced?`) |
+| transients (5) | `transient`, `persistent` (`persistent!`), `conjT` (`:conj!`), `assocT` (`:assoc!`), `disjT` (`:disj!`) |
+| calls and laziness (4) | `apply`, `lazySeq` (`:lazy-seq`), `delay`, `force` |
+| exceptions (4) | `exInfo` (`:ex-info`), `exData`, `exMessage`, `exCause` |
+| bytes (4) | `byteArray` (`:byte-array`), `alength`, `aget`, `aset` (over `bbin`) |
+| metadata (2) | `meta`, `withMeta` (`:with-meta`) |
+| outside the model (1) | `spawn` (`future`, `thread-future`, `pmap`, the mesh) |
+
+`swap`, `apply`, `force` and the ops that realize a lazy seq (`seq`, `first`, `rest`, `next`, `count`, …) call a
+closure, so `VsM.eval` gives each op the application at one less fuel. An op with no rule yet answers `noclaim` with
+its own name, never a value; `vs prove --census` prints how many of the 113 have a rule (`ops <n> ruled <k>`).
+
+**The change list** (rule 22): what the census puts in the corpus's subset that §2.3 above leaves out, and what this
+unit does with each. Every one is a named `noclaim` or a named translator refusal, so the census counts it.
+
+| the census row | in this unit |
+| --- | --- |
+| `.` (210 records), `new` (10), host method leaves (`lastIndexOf`, `charCodeAt`, `toString`, …) | refused `:interop` (§2.3, "Outside the model") |
+| `meta` (50), `with-meta` (23), `reset-meta!`, `alter-meta!` | `VsM.B` has no metadata field: `meta` and `withMeta` are ops and answer `noclaim "meta"`; a field is an append to `VsM.B`, decided when the differential counts these |
+| `byte-array` (139), `alength` (175), `aget` (309), `aset` (170) | byte arrays are `bbin`, written in place by `aset`. Every other array (`int-array`, `double-array`, `object-array`, the marked model's `js-nth` 999) has no block kind: `noclaim "array"` |
+| `var` (49), `binding` (15), `set!` (14), `with-redefs`, `alter-var-root` | `(var x)` is the var's `bcell`; dynamic binding and assignment are refused `:dynamic-var` |
+| `try` / `catch` (26), `finally` (36), `throw` (42) | `try1` and `throw1`; a `finally` is written into both arms by the translator |
+| `case` (25), `cond`, `and`, `or`, `when` | nested `if1` over `equals`, after macroexpansion |
+| `letfn` (17) | refused `:letfn`: closures that name each other need a cyclic capture |
+| a `fn` of several arities or with `&` (`make-variadic-fn` 18) | `lam` has one arity: refused `:multi-arity` |
+| `quote` (86) and literal collections, strings | RUN-KEPT cells of the run's initial heap (memory-model.md, compile data), named by `lit (vref l)`; they cost the run nothing |
+| `defrecord` (10), `deftype`, `reify`, protocols, multimethods, sorted collections, regexes, `format`, `read-string` | `noclaim` or refused by name (§2.3, "Outside the model") |
+| `future` (12), `thread-future`, `pmap`, `agent` | the op `spawn`: `noclaim "spawn"`; refused `:spawn` |
+| doubles (`double` 19, `NaN?` 103, `Infinity`, `parse-double`) | `add sub mul div`, the compares, `long` and `double` are IEEE 754 binary64 on the bit pattern, round-to-nearest-even; printing a double (`str`, `pr-str`) is `noclaim "print-double"`; every other double function is outside (§7 Q5) |
 
 ### 2.4 The judgments (`vs.vsm.typing`)
 
@@ -541,8 +588,13 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 
 0. **Freeze the subset.** Read unit 0's census row for VsM (`docs/receipts/2026-12-11-type-system-phase0/`): the
    special forms and core operations the corpus's definitions reach. Write the initial `VsM.Op` list, and any kind §2.3
-   left out of the model that the census puts in, as this unit's change list (rule 22).
-1. **The checker.** `vs.vsm.kernel` and `vs.vsm.prelude`. Green: `vsm_kernel_test.vs` (TS-U6.12).
+   left out of the model that the census puts in, as this unit's change list (rule 22). **Done 2026-12-11**: §2.3,
+   "The op list" (113 constructors) and its change list.
+1. **The checker.** `vs.vsm.kernel` and `vs.vsm.prelude`. Green: `vsm_kernel_test.vs` (TS-U6.12). **Done 2026-12-11**:
+   `test/vs/vsm_kernel_test.vs` 40 passed, and `test/vs/vsm_kernel_lean_test.vs` 71 passed, which pins what Lean's replay
+   compares: each recursor's level names, K flag and type, the iota rules, K, proof irrelevance and the Nat extension.
+   The kernel has no eta for structures, so it refuses some terms Lean accepts. Whether Lean accepts every
+   declaration it accepts is what step 9's replay measures.
 2. **The verbs' frames.** `prove` and `recheck` in `main.vs` / `run.vs` / `help.vs`, `toolchain/vs-prove.vs`,
    `toolchain/vs-recheck.vs`, and `toolchain/recheck.pin` written by `vs recheck pin`. These land through the pack
    builder with a current front seed (CLAUDE.md, "Main moves only with its packs"). Green: `vsm_vendor_test.vs`
@@ -586,7 +638,11 @@ marker.
 | `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
 | `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
 
-Three notes. The op keywords in `vsm_model_test.vs` (`:add-promoting`, `:shift-left`, `:double->long`, `:equals`, `:num-equals` and the rest) are placeholders until step 0 fixes the `VsM.Op` list. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
+Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
+op list"). Four of them named no op of the list and are rewritten to it: `:shift-left` is `:bit-shift-left` (the
+translate test already says `:bit-shift-right`), and `:long->double`, `:double->long`, `:mul-double` are `:double`,
+`:long` and `:mul`: Clojure's `double`, `long` and `*`, which are the `f64.convert_i64_s`, `i64.trunc_sat_f64_s` and
+`f64.mul` of the test's comments on those arguments. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
 serves `:proc` (§7 Q8). Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
 
 ## 5. The measurements
@@ -638,7 +694,8 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    not into the model.
 5. **Doubles.** A CIC model of IEEE 754 is large. **Recommend** doubles as 64-bit patterns, with each double op a
    `noclaim` until it is defined at the bit level. The claim stays one-way; the census says which double ops the corpus
-   reaches.
+   reaches. **Step 0** (§2.3, the change list): `add sub mul div`, the compares, `long` and `double` are defined at the
+   bit level; printing a double and every other double function stay `noclaim`.
 6. **The time component.** σ is defined per wasm operator (`metering.md:14-24`) and no instrument in the tree meters a
    run. **Recommend**: VsM counts model steps per `VsM.Op` (`Cost.ops`), and theorem 4 is stated for every `VsM.Sched`,
    so unit 7's σ̂ instantiates it later. The components the differential gates now are the ones `vs.memstat` measures
@@ -655,5 +712,6 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
     support. **Recommend** keeping the kernel to §2.2's subset and putting everything else above it, untrusted.
 11. **`quot` of −2^63 by −1.** PLAN §3a makes `quot` `i64.div_s` and says the divide-by-zero trap surfaces as Clojure's
     exception. `i64.div_s` also traps on −2^63 / −1, where JVM Clojure answers −2^63 (Java's `Long.MIN_VALUE / -1`).
-    §3a does not say which answer VS gives there. **Recommend** that PLAN §3a decide it. Until then VsM answers
-    `noclaim` for that input, and the differential carries the row so the decision is pinned when it lands.
+    §3a does not say which answer VS gives there. **Decided** (coordinator, 2026-12-11, `UN-one-number-system.md`
+    §2.1): −2^63, by a `b == -1` arm before the instruction. VsM answers −2^63 (§2.3), and the differential's row for
+    that input expects agreement, no longer `noclaim`.

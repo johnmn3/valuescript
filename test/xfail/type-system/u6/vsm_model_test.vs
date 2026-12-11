@@ -98,17 +98,17 @@
     (is (pos? (allocs r)) "a BigInt is a block (bexact)")))
 
 (deftest shifts-take-the-count-mod-64
-  (is (= 2 (:value (run (prim :shift-left (lng 1) (lng 65))))) "i64.shl: 65 mod 64 is 1"))
+  (is (= 2 (:value (run (prim :bit-shift-left (lng 1) (lng 65))))) "i64.shl: 65 mod 64 is 1"))
 
 (deftest double-to-long-saturates
   ;; i64.trunc_sat_f64_s, as Java's (long) cast
-  (let [big (prim :mul-double (prim :long->double (lng 9223372036854775807)) (prim :long->double (lng 4)))]
-    (is (= 9223372036854775807 (:value (run (prim :double->long big)))))))
+  (let [big (prim :mul (prim :double (lng 9223372036854775807)) (prim :double (lng 4)))]
+    (is (= 9223372036854775807 (:value (run (prim :long big)))))))
 
 (deftest equality-across-categories-is-false
   ;; = is Clojure's: false across categories; == is the numeric compare
-  (is (false? (:value (run (prim :equals (lng 1) (prim :long->double (lng 1)))))))
-  (is (true? (:value (run (prim :num-equals (lng 1) (prim :long->double (lng 1))))))))
+  (is (false? (:value (run (prim :equals (lng 1) (prim :double (lng 1)))))))
+  (is (true? (:value (run (prim :num-equals (lng 1) (prim :double (lng 1))))))))
 
 ;; ── the tally: scopes, holds, drops, the toss
 (def let-count-code
