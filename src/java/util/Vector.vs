@@ -2,7 +2,7 @@
   "java.util.Vector — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): java.util.AbstractList's List methods (a mutable
    vector in an atom; one thread, so synchronization is moot) plus the legacy names — addElement, elementAt,
    firstElement / lastElement (NoSuchElementException when empty), removeElement(At), insertElementAt,
-   setElementAt, removeAllElements, elements (an Enumeration), capacity. java.util.Stack extends it." {:vs/lang true}
+   setElementAt, removeAllElements, elements (an Enumeration), capacity. java.util.Stack extends it."
   (:require [vs.interop :as i]
             [java.util.AbstractList :as al]
             [java.util.Enumeration :as en]

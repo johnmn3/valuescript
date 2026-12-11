@@ -12,7 +12,6 @@
    with endive's own WASI (vs.host.endive-point/run-point: its grant check against the map, its tier-2 JIT cache) and
    answers {exit stdout stderr cache machine module_digest key}. No wasm is executed in-guest: the engine is endive.
    A host that does not serve the endive family refuses at request! (`no host serves op family :endive`)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [java.io.File :as jf]
             [vs.host :as host]

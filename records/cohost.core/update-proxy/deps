@@ -1,0 +1,3 @@
+clojure.core/update-proxy
+vs.core/prog-h-def-var!
+vs.core/rt-var-of

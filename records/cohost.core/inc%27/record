@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/inc'
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f802207700e82ee0fad2d8df87b854aa6a477b6383b77997212598195e05e61f 326
+module meta meta.wasm sha256:5aed2956f0f9775194538d9ca71d48f54bc3e3fca145833c5151335fa78ecd33 926 kind=0
+module fn fn.wasm sha256:877a99c045f273fd288b42fad72506bb9883809f2b21b9c3de6f24ed072cd68e 445 kind=1 arity=65
+leaf meta 0 "cohost.core/inc'"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inc'"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Returns a number one greater than num. Supports arbitrary precision.\x0a  See also: inc"
+leaf meta 13 "\x02:inline"
+leaf meta 14 "clo-fe4e2ac032576118"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-incp"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

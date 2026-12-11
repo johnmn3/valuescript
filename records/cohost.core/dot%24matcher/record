@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$matcher
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:426b2bdae3d617a72b3aba478bf46af1709e2ec17650ea818049ddb3ca89fe63 66
+module value value.wasm sha256:aeba1ec4f145f892140eabc1622f63a458db6bf1138ddd7d0eb514ffbb5f8120 548 kind=2
+module meta meta.wasm sha256:53b3f03e28200a8f3f1b5eb752ffa4a348ae6f755508dc1990b7cb946f8b67b4 488 kind=0
+leaf value 0 "cohost.core/dot$matcher"
+leaf value 1 "matcher"
+leaf value 2 "cohost.shim/-matcher"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$matcher"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

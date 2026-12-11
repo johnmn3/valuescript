@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.core/deref
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5932994c8816b12c52c2c7f4831c39d467e7c4ab4b2ac17f145064459ce8e4e1 1031
+module meta meta.wasm sha256:272608186f23988a4ad195da0ee02c7aecc0e12b67a6f295bc4e4e83c1ca82ae 1495 kind=0
+module fn fn.wasm sha256:11241322f59e8b167d6532726964b9b3bb30a48ebcb52f948daddb41fa659408 695 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b8883c91c7829b82b29e8cff56226b5530667b9bd305f629a3771e22e20e508c 769 kind=1 arity=67
+leaf meta 0 "cohost.core/deref"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ref"
+leaf meta 10 "\x01timeout-ms"
+leaf meta 11 "\x01timeout-val"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Also reader macro: @ref/@agent/@var/@atom/@delay/@future/@promise. Within a transaction,\x0a  returns the in-transaction-value of ref, else returns the\x0a  most-recently-committed value of ref. When applied to a var, agent\x0a  or atom, returns its current state. When applied to a delay, forces\x0a  it if not already forced. When applied to a future, will block if\x0a  computation not complete. When applied to a promise, will block\x0a  until a value is delivered.  The variant taking a timeout can be\x0a  used for blocking references (futures and promises), and will return\x0a  timeout-val if the timeout (in milliseconds) is reached before a\x0a  value is available. See also - realized?."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IDeref"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/dot$deref"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/dot$get"
+leaf fn.1 0 "\x01clojure.lang.IBlockingDeref"
+leaf fn.1 1 "cohost.shim/instance-of?"
+leaf fn.1 2 "cohost.core/dot$deref"
+leaf fn.1 3 "lookup-value"
+leaf fn.1 4 "cohost.core/deref-future"
+inline cohost.core/deref-future
+inline cohost.core/is$clojure_lang_IBlockingDeref
+inline cohost.core/is$clojure_lang_IDeref
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

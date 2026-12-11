@@ -1,0 +1,15 @@
+cohost.shim/-indexOf
+cohost.shim/h-index-of
+cohost.shim/needle
+cohost.shim/nn
+first
+keep-indexed
+string?
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-max
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/or-core
+vs.macros/when-core

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-50ad013be072e00b
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+module clo-50ad013be072e00b clo-50ad013be072e00b.wasm sha256:8cc62fc1a4d09ddd0f32e3912c3a1cd64f2b4a5ddddcacfa785402214798d046 643 kind=1 cid=clo-50ad013be072e00b capc=1 argc=1 arity=66
+leaf clo-50ad013be072e00b 0 "\x01if"
+leaf clo-50ad013be072e00b 1 "list"
+leaf clo-50ad013be072e00b 2 "\x01cohost.core\x00nil?"
+leaf clo-50ad013be072e00b 3 "concat"
+leaf clo-50ad013be072e00b 4 "seq"
+leaf clo-50ad013be072e00b 5 "\x01cohost.core\x00->"
+layout value
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

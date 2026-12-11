@@ -1,0 +1,11 @@
+clojure.core/merge
+cohost.shim/Numbers-addP
+list
+vs.core/num-equals
+vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

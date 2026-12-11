@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/partition-by
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module meta meta.wasm sha256:bf80ce0f285077d2882f7563f249bf3ae49978b16175b0c5fb7c854070d54ab0 991 kind=0
+module fn fn.wasm sha256:370f8deeefb933c0b21d8f91b9da194e671720053ab561454d118c9bcb1f0062 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:eb9b0428b3e8ea4077551b7200408212f112bdd0000ba710544447c85dca6310 634 kind=1 arity=66
+leaf meta 0 "cohost.core/partition-by"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01partition-by"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Applies f to each value in coll, splitting it each time f returns a\x0a   new value.  Returns a lazy seq of partitions.  Returns a stateful\x0a   transducer when no collection is provided."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.2"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-869b9cec1c693462"
+leaf fn.1 0 "cohost.shim/new-LazySeq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "clo-466df6d297de24a5"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

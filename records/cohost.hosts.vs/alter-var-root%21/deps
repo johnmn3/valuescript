@@ -1,0 +1,14 @@
+alter-var-root
+clojure.core/merge
+cohost.hosts.vs/stamped
+cohost.hosts.vs/var-qname
+list
+nil?
+not
+vs.analyzer/mx-lookup
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-not-core

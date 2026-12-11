@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/unsigned-bit-shift-right
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a0afced9876c811a70112b7e7149eb713a2c6e9cfba321ad7f2854177d41f44c 392
+module meta meta.wasm sha256:7c00288751685cee3b99a84cb616ddda6dbd03e41456a9c5e134e4b20654f7ff 938 kind=0
+module fn fn.wasm sha256:6bed680f674b758cfe2fc1d347a66602a86948c8cfe4fc7869ce85f86c6f7ab1 885 kind=1 arity=66
+leaf meta 0 "cohost.core/unsigned-bit-shift-right"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unsigned-bit-shift-right"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01n"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Bitwise shift right, without sign-extension."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-37d6a2fe36c78d3b"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.6"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

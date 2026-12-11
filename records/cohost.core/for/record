@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/for
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
+order 1000000
+module fn fn.wasm sha256:448cc78e515ffaab2aac2710b0fdd0387e32cdbebbb3c753b012d5c53d6ccb7f 2103 kind=1 arity=68
+leaf fn 0 "\x01clojure.lang.IPersistentVector"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.shim/new-IllegalArgumentException"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/str"
+leaf fn 5 "cohost.core/first"
+leaf fn 6 " requires "
+leaf fn 7 "a vector for its binding"
+leaf fn 8 " in "
+leaf fn 9 "cohost.core/*ns*"
+leaf fn 10 ":"
+leaf fn 11 "\x01clojure.lang.IMeta"
+leaf fn 12 "cohost.core/dot$meta"
+leaf fn 13 "\x02:line"
+leaf fn 14 "get"
+leaf fn 15 "apply"
+leaf fn 16 "throw-error"
+leaf fn 17 "cohost.core/even?"
+leaf fn 18 "cohost.core/count"
+leaf fn 19 "an even number of forms in binding vector"
+leaf fn 20 "clo-346920f869f60879"
+leaf fn 21 "clo-2aa34307f867545e"
+leaf fn 22 "make-variadic-fn"
+leaf fn 23 "identity"
+leaf fn 24 "clo-ae5486ef18722a82"
+leaf fn 25 "\x01clojure.core\x00let"
+leaf fn 26 "list"
+leaf fn 27 "vector"
+leaf fn 28 "\x01iter__f878374602_4__auto__"
+leaf fn 29 "concat"
+leaf fn 30 "seq"
+leaf fn 31 "cohost.core/next"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

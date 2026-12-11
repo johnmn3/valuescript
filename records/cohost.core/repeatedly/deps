@@ -1,0 +1,10 @@
+clojure.core/merge
+cohost.core/cons
+cohost.core/repeatedly
+cohost.core/take
+cohost.shim/new-LazySeq
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

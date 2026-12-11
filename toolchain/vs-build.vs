@@ -32,7 +32,6 @@
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
    Solution code (rule 16): every computation here is the language's own."
-  {:vs/lang true}
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
@@ -1509,7 +1508,7 @@
    valuescript-dev.wasm + .symtab + .key (<pair sha16>-<HEAD:records id16>) in k and into this box's cache dir
    (~/.cache/vs-hosts/dev-image/<key>/byform.*), so neither a later compile nor eve-mint links it again -> true when
    shipped. Refused while the records tree has uncommitted changes: the key names HEAD's records, not the worktree's."
-  [tree root w link k]
+  [tree root w link k stream]
   (let [rid (let [o (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :null})) "")]
               (.slice o 0 (min 16 (.-length o))))
         dirty (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
@@ -1517,7 +1516,7 @@
         d (str link "/dev")]
     (cond (not= dirty "")
           (do (say "dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image") false)
-          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d (str link "/stream")]
+          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d stream]
                             {:cwd root :env {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"}}
                             (str w "/dev-link.log")))
           (do (say "dev image link FAILED (" w "/dev-link.log)") false)
@@ -1562,7 +1561,7 @@
                                   true)
                               (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
                 (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
-              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm")) 0 1))))
+              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm") (str dl "/stream")) 0 1))))
         ;; getconf, not nproc: macOS has no nproc, and a missing program is a thrown host error, not an empty :out
         ;; (engine-prebuilt run 46799489589, darwin-aarch64: `vs build --plan` -> "proc: nproc: No such file or directory")
         jobs (or jobs (trimmed (or (try (:out (host/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture})) (catch Exception _ nil)) "4")))
@@ -1670,7 +1669,8 @@
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
           (mkdirs! link)
-          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
+          ;; the pair's stream is the corpus alone; THE SESSION's dev image links the cohost family too (records.vs, K6)
+          (when (not (try (let [t (with-out-str (records/linkstream-pair tree (str tree "/records") (str link "/stream") (str link "/stream")))]
                             (file/write-file (str w "/linkstream.log") t) true)
                           (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
             (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
@@ -1694,7 +1694,11 @@
                " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
           (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
-          (when (not (dev-image! tree root w link k)) (System/exit 1))
+          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream-dev") (str link "/stream-dev")))]
+                            (file/write-file (str w "/linkstream-dev.log") t) true)
+                          (catch Exception e (file/write-file (str w "/linkstream-dev.log") (str (ex-message e) "\n")) false)))
+            (say "linkstream (dev image) FAILED (" w "/linkstream-dev.log)") (System/exit 1))
+          (when (not (dev-image! tree root w link k (str link "/stream-dev"))) (System/exit 1))
           (when (nil? tests) (System/exit 0))
           (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
                     {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))

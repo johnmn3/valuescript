@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/vreset!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b544d5ba54f0293b11c90cb7dfe738d07b09b3318fdd6ae526562a0f587e8ede 220
+module meta meta.wasm sha256:58a8c88139a5ab2aabdfde7fabbbfe37a833695f51e1e6f2ddb802131353f3a5 850 kind=0
+module fn fn.wasm sha256:da03d8c84a018ae32be3fa72a1593b0c9879f4dbeaf9d51aad2b2bade1f82d18 535 kind=1 arity=66
+leaf meta 0 "cohost.core/vreset!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vreset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vol"
+leaf meta 10 "\x01newval"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Sets the value of volatile to newval without regard for the\x0a   current value. Returns newval."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.7"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$reset"
+leaf fn 1 "lookup-value"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

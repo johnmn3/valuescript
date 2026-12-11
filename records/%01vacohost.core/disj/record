@@ -1,0 +1,12 @@
+vs-record 1
+name vacohost.core/disj
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:d26135b5d03b6d20c87c3657af052e2c3449d790ff1653e47b48b0efe0b26a0c 911 kind=1 arity=67
+leaf fn 0 "cohost.core/disj"
+leaf fn 1 "cohost.core/first"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/next"
+layout value collection
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

@@ -1,0 +1,15 @@
+clojure.core/merge
+cohost.core/empty?
+cohost.core/first
+cohost.core/map
+cohost.core/remove
+cohost.core/seq
+cohost.core/seq?
+cohost.core/str
+cohost.core/vector?
+cohost.shim/new-IllegalArgumentException
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

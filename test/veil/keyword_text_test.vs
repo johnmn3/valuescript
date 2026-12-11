@@ -2,7 +2,7 @@
   "A document whose text starts with `:`. The runtime carries a :-led string as a keyword — (string? \":a\") is
    false (vs/term/SCOPE-DECISIONS.md, defects found on the way) — so a state made from such text must not take it
    for a veil.text document: create-state and create-configured-state tell a document by its shape, not by
-   string?. `vs edit` on an EDN file (its first byte `:`) opens through exactly this path." {:vs/lang true}
+   string?. `vs edit` on an EDN file (its first byte `:`) opens through exactly this path."
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.state :as st]

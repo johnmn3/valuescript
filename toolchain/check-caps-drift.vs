@@ -22,8 +22,7 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ check-caps-drift.wasm <args>
    Exit 0 GREEN · 1 RED · 2 usage."
-  {:vs/lang true}
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.sha256 :as sha]))
@@ -36,7 +35,7 @@
 
 (defn- stat-type [p] (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
 
-(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- list-dir
   "the names in the directory p (without . and ..), or nil (build-proof.vs's reader)"
@@ -45,14 +44,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (count r)
+        (let [n (.-length r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
+                              (let [nm (.slice r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -77,7 +76,7 @@
                             :else acc))))
                 acc names)))))
 
-(defn- read-edn [p] (let [t (read-bytes p)] (when t (read-string t))))
+(defn- read-edn [p] (let [t (read-bytes p)] (when t (vs.core/read-string t))))
 
 (defn- norm
   "a/b/../c -> a/c (a manifest's module path joined to its root)"

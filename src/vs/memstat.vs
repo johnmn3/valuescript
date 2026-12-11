@@ -28,7 +28,7 @@
    between events sees which bank grows and which one fills.
 
    `json` writes a snapshot (maps, vectors, numbers, strings, keywords) as one JSON text, for a host that collects a
-   line per event." {:vs/lang true}
+   line per event."
   (:require [clojure.string :as str]))
 
 (def class-count 16)

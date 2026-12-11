@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fbf601de2d6229dd
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fc441bb514a776842588a7502ad7b39479f2af70a2bba7982c36b475af950b96 221
+module clo-fbf601de2d6229dd clo-fbf601de2d6229dd.wasm sha256:fc45d6d937c52ced3dd78d18a0271e83a60cf1374d371212894a0ed9669ef2a7 670 kind=1 cid=clo-fbf601de2d6229dd capc=0 argc=2 arity=66
+leaf clo-fbf601de2d6229dd 0 "cohost.core/conj"
+leaf clo-fbf601de2d6229dd 1 "lookup-value"
+leaf clo-fbf601de2d6229dd 2 "vs.core/rt-kvmap-own"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

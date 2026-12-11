@@ -1,4 +1,4 @@
-(ns veil.search-test {:vs/lang true}
+(ns veil.search-test
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.search :as s]

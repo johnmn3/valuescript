@@ -1,0 +1,8 @@
+cohost.memory/eve-backed?
+cohost.memory/lookup-contains?
+cohost.memory/t-contains?
+cohost.shim/transient-value?
+contains?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

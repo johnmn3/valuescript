@@ -1,0 +1,10 @@
+vs-record 1
+name clo-71b7b05408d904e5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:622cabebfeffe07ead26ad133ad21b0c0a4f7673da76a72f289624ff0c80b811 1974
+module clo-71b7b05408d904e5 clo-71b7b05408d904e5.wasm sha256:df4bb7657ce3882abfb348db9a25458121fcfa6225b34b2bdd99b279b1ae3980 964 kind=1 cid=clo-71b7b05408d904e5 capc=2 argc=1 arity=67
+leaf clo-71b7b05408d904e5 0 "vs.core/num-bnot"
+leaf clo-71b7b05408d904e5 1 "vs.core/rt-lng-bits"
+leaf clo-71b7b05408d904e5 2 "cohost.core/bit-and"
+layout value collection
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

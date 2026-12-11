@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/ensure-reduced
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4cbd15a3815bdec84d92c070b8d7481179e65664f3f1fafc385314929230d526 186
+module meta meta.wasm sha256:f45527b7a0cf73b42fabf442e1a08d94acc5bb89827ad69c41dc80551445cc04 814 kind=0
+module fn fn.wasm sha256:c3a1d133a6224216afdade803ff71db785df096e4a1592536044edc04f06c96c 609 kind=1 arity=65
+leaf meta 0 "cohost.core/ensure-reduced"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ensure-reduced"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "If x is already reduced?, returns it, else returns (reduced x)"
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.7"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "reduced?"
+leaf fn 1 "cohost.shim/new-Reduced"
+leaf fn 2 "lookup-value"
+inline cohost.core/reduced
+inline cohost.core/reduced?
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

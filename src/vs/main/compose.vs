@@ -67,10 +67,14 @@
 (defn file? [ctx p] (fs/file? (path ctx p)))
 (defn directory? [ctx p] (fs/directory? (path ctx p)))
 
+(declare core-surface-text core-surface-key)
+
 (defn read-source
-  "The bytes of the file at `p`, or nil."
+  "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
+   into its namespace (core-surface-text)."
   [ctx p]
-  (fs/read-text (path ctx p)))
+  (when-let [t (fs/read-text (path ctx p))]
+    (core-surface-text ctx p t)))
 
 (defn libs-dir
   "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
@@ -119,9 +123,14 @@
   "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
    vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
   [ctx ns]
-  (memo ctx [:core-serves ns]
-        (fn [] (let [t (:table ctx)]
-                 (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))))
+  ;; kept only when the table is in hand: an answer without it (false) memoized under the run's memo stood for every
+  ;; later, tabled, compose. MEASURED before (K6, 2026-12-08 ~9:20 PM ET): compile-file decided THE SERVED STREAM
+  ;; on an untabled context, `clojure.string` was memoized unserved, resolved to Clojure's distribution under
+  ;; vendor/cohost/, and the front's compile linked eve's whole stream — a 49 MB front whose start tripped form 9137
+  (if-let [t (:table ctx)]
+    (memo ctx [:core-serves ns]
+          (fn [] (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))
+    false))
 
 (defn eve-stream-has-ns?
   "eve_stream_has_ns: is the compile in hand served by THE SERVED STREAM (VS_EVE_STREAM_USE names its directory) and
@@ -262,7 +271,7 @@
                 a (path ctx file)
                 kf (requires-kept-file ctx a)
                 sig (when kf (fs/stat-sig a))
-                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl))
+                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (core-surface-key ctx)))
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
                 (let [src (or (read-source ctx file) "")
@@ -326,7 +335,7 @@
 (defn cohost-vs-roots
   "cohost's roots, absolute, in order: the emitted core's src (<vsroot>/vendor/cohost-core/src: cohost.core as cohost's
    codemod rewrote stock core.clj on VS, cohost-boot's emit) and the vendored cohost's (<vsroot>/vendor/cohost/src, the
-   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
+   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; docs/cohost-in-vs/PLAN.md K2);
    [] without them."
   [ctx]
   ;; kept in the memo: read-dialect asks it of every library a compile reads (the key a vector, lib-roots* below)
@@ -334,6 +343,167 @@
         (fn [] (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
                           :when (directory? ctx d)]
                       (fs/cd-pwd (:pwd ctx) d))))))
+
+
+;; ── THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
+;; Every program, its libraries and the tools `vs` compiles run on cohost's core.clj: a source on the surface has
+;; cohost.core's public functions referred into its namespace, so a bare `map`, `reduce`, `str` is stock core.clj's
+;; (vendor/cohost-core, compiled from its records: the served stream). VS keeps its macros and special forms (the
+;; compiler's vocabulary; their expansions spell clojure.core/…) and the analyzer reads cohost.core as clojure.core
+;; where it fuses (analyzer.vs f1-core-ns-name?: valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/LOG.md, "clojure.core is cohost.core").
+;; All of vs is on it (operator, 2026-12-05: "All of `vs` will use the core.clj surface"): every program, library and
+;; tool the front composes, the front itself and `vs -e`. Off it: the families and what they are built from (vendor/eve,
+;; vendor/cohost, vendor/cohost-core, the served closure list) — cohost.core cannot refer itself — ClojureScript files,
+;; and every source under VS_CORE=vs (VS's own core, the opt-out).
+
+(def core-surface-marker "#_:vs/default-core")
+
+;; core.clj names cohost's emitted core leaves out (cohost.policy: their bodies are clojure.lang Java) that the language
+;; serves from a shim namespace: referred, beside cohost.core's publics, into a surface source whose text names one and
+;; keeps no own. Only where named, so no other program's chain carries the shim.
+(def core-language-refers [["enumeration-seq" "vs.java-seqs"]])
+
+;; THE SURFACE KEPT: a surface file's own names and ns form span (vs.main.read/own-names, ns-form-span) and cohost.core's
+;; publics (core-publics) outlive the process in <cache>/vs/surf/<the path, escaped>, reused while the file's stat
+;; signature and the front that read it are the same — THE REQUIRES KEPT's rule, for the surface. MEASURED before
+;; (2026-12-05 8:15-8:43 PM ET, linux-x86_64, 4 cores; gdb samples of the compile's one busy thread): usermanager's
+;; compile spent its serial ~28 minutes in core-surface-text → own-names / ns-form-span → strip-noise, read-forms,
+;; blank-noise — every top-level form of every library on the surface (Clojure's core.clj, ring, selmer, instaparse …)
+;; read char by char on every compile, and the 23,000-line emitted core read for its publics once more. Kept for any
+;; absolute source but a scratch copy (VS_PROGRAM_COPY, anything under TMPDIR: a new path every run), with a cache home
+;; the environment names and a front the launcher named (VS_FRONT); otherwise read, as before.
+(defn- surface-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))]
+    (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT") (str/starts-with? a "/")
+               (not (fs/under? a (fs/strip-one-slash (or (env ctx "TMPDIR") "/tmp"))))
+               (not= a (env ctx "VS_PROGRAM_COPY")))
+      (str home "/vs/surf/" (str/replace a #"/" "%")))))
+
+(defn- surface-kept
+  "The kept lines under `head` in `text` (the lines after the head), or nil when `text` is not headed so."
+  [text head]
+  (when text
+    (let [ls (rd/source-lines text)]
+      (when (and (>= (count ls) 1) (= head (nth ls 0))) (vec (rest ls))))))
+
+(defn- surface-keep!
+  "`ls` (strings, none empty, none holding a line break) kept under `head` in the file `kf`, through a rename."
+  [kf head ls]
+  (when (every? (fn [x] (and (string? x) (not= x "") (not (re-find #"[\n\r]" x)))) ls)
+    (let [tmp (str kf "." (fs/unique))]
+      (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/")))
+                 (fs/write-file tmp (str head "\n" (str/join (map (fn [x] (str x "\n")) ls)))))
+        (when-not (fs/rename tmp kf) (fs/unlink tmp))))))
+
+(defn- surface-of
+  "{:own :only :span} of the surface file `p` whose text is `t` (rd/own-names, rd/ns-form-span), kept (THE SURFACE
+   KEPT) and once a context. Kept as lines: the span (`s e`, or `-`), the count of :only's names (or `-` for none),
+   :only's names, then the own names."
+  [ctx p t]
+  (let [a (path ctx p)
+        sig (fs/stat-sig a)]
+    (memo ctx [:surface-of a sig]
+          (fn []
+            (let [kf (when sig (surface-kept-file ctx a))
+                  head (when kf (str "vs-surf-v1 " (front-sig ctx) " " sig))
+                  ls (when head (surface-kept (fs/read-text kf) head))
+                  n (when (>= (count ls) 2) (if (= "-" (nth ls 1)) 0 (parse-long (nth ls 1))))
+                  kept (when (and n (<= 0 n) (<= (+ 2 n) (count ls)))
+                         (let [sp (nth ls 0)
+                               se (when (not= "-" sp) (mapv parse-long (str/split sp #" ")))]
+                           (when (or (nil? se) (and (= 2 (count se)) (every? some? se)))
+                             {:span se
+                              :only (when (not= "-" (nth ls 1)) (set (subvec ls 2 (+ 2 n))))
+                              :own (set (subvec ls (+ 2 n)))})))]
+              (or kept
+                  (let [{:keys [own only]} (rd/own-names t)
+                        span (rd/ns-form-span t)
+                        ans {:own own :only only :span span}]
+                    (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                                      (if only (str (count only)) "-")]
+                                                     (seq only) (seq own))))
+                    ans)))))))
+
+(defn core-surface-on?
+  "THE DEFAULT CORE is on: VS_CORE is not `vs` and the emitted core is in the tree."
+  [ctx]
+  (and (not= "vs" (env ctx "VS_CORE"))
+       (memo ctx [:cohost-core-file (:vsroot ctx)]
+             (fn [] (fs/file? (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))))))
+
+(defn core-surface-key
+  "The surface's part of a cache key: \"\" off, else the emitted core's size and time (its publics are its function)."
+  [ctx]
+  (if (core-surface-on? ctx)
+    (memo ctx [:core-surface-key (:vsroot ctx)]
+          (fn [] (str " core=" (or (fs/stat-sig (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "-"))))
+    ""))
+
+(defn core-surface-names
+  "cohost.core's public functions and vars (vs.main.read/core-publics of the emitted core), read once per context."
+  [ctx]
+  (memo ctx [:core-surface-names (:vsroot ctx)]
+        (fn []
+          (let [a (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")
+                sig (fs/stat-sig a)
+                kf (when sig (when-let [f (surface-kept-file ctx a)] (str f ".pub")))
+                head (when kf (str "vs-pub-v1 " (front-sig ctx) " " sig))
+                kept (when head (surface-kept (fs/read-text kf) head))]
+            (if (seq kept)
+              kept
+              (let [names (rd/core-publics (or (fs/read-text a) ""))]
+                (when (and head (= sig (fs/stat-sig a))) (surface-keep! kf head names))   ; unchanged while read: keep it
+                names))))))
+
+(defn- served-closure
+  "The served closure list's sources (toolchain/eve-closure.txt, then the cohost family's toolchain/cohost-closure.txt:
+   vs.toolchain.records/served-order), absolute, as a set."
+  [ctx]
+  (memo ctx [:served-closure (:vsroot ctx)]
+        (fn [] (set (keep (fn [l] (let [l (str/trim l)] (when (and (not= l "") (not (str/starts-with? l "#"))) (str (:vsroot ctx) "/" l))))
+                          (str/split (str (or (fs/read-text (str (:vsroot ctx) "/toolchain/eve-closure.txt")) "") "\n"
+                                          (or (fs/read-text (str (:vsroot ctx) "/toolchain/cohost-closure.txt")) "")) #"\n"))))))
+
+(defn core-surface?
+  "Is the file `p` on THE DEFAULT CORE's surface (see above)."
+  [ctx p]
+  (let [f (program-source ctx (fs/abs-file (:pwd ctx) p))
+        v (:vsroot ctx)
+        under (fn [d] (str/starts-with? f (str v "/" d)))]
+    (and (core-surface-on? ctx)
+         (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
+         (not (under "vendor/eve/"))
+         (or (not (under "vendor/cohost/")) (under "vendor/cohost/resources/")) (not (under "vendor/cohost-core/"))
+         ;; the language's own tree (<vsroot>/src: THE JAVA PRELUDE's files, vs.main.java/java-libs, and the compiler's)
+         ;; is off it: the prelude is composed in front of a program's libraries, cohost's family among them, so a prelude
+         ;; file that referred cohost.core called it before its forms ran. MEASURED before (K6, usermanager's compile on
+         ;; the cohost-in dev image, 2026-12-08): java.io.CharArrayReader's register-class! threw `cohost.core/assoc`
+         ;; (E 5 2234). The front (src/vs/main, src/vs/toolchain: K6 Stage 2) keeps its reading.
+         (or (not (under "src/")) (under "src/vs/main/") (under "src/vs/toolchain/"))
+         (not (contains? (served-closure ctx) f)))))
+
+(defn core-surface-text
+  "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
+   — but the names the source keeps for itself (vs.main.read/own-names: its :refer-clojure :exclude, its other refers,
+   its own defs; under :refer-clojure :only, only those) — by one (:require …) clause written before the ns form's
+   closing bracket, or, with no ns form, by an (ns user (:require …)) ahead of the first line's text: the form
+   vs.main.build writes ahead of a no-ns file (nsuser) and, unlike a top-level require, one the analyzer's ns-loaded?
+   gate does not meet (cohost.core is served from its family's records, so a top-level (require 'cohost.core) raised
+   'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
+   number. A text that carries the clause already, or a source off the surface, is `t`."
+  [ctx p t]
+  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
+    t
+    (let [{:keys [own only span]} (surface-of ctx p t)
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
+          names (filter keep? (core-surface-names ctx))
+          lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang))]
+      (if-let [[_ end] span]
+        (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
+        (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
+          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))
 
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
@@ -371,11 +541,21 @@
 
 (declare lib-roots*)
 
+(defn clojure-dist-roots
+  "Clojure's distribution beside core.clj (<vsroot>/vendor/cohost/resources/cohost/clojure-1.12.0, cohost upstream's
+   resources): the root of the namespaces the core does not serve — clojure.core.protocols, clojure.walk, clojure.pprint
+   … — read from Clojure's own sources, last of the roots so a namespace VS or cohost serves is never shadowed, and on
+   THE DEFAULT CORE's surface like any library. [] without it. MEASURED before (2026-12-05 11:44 AM ET): usermanager's
+   load stopped at \"no source for namespace clojure.core.protocols (required by auto_flatten_seq.clj)\", rc 75."
+  [ctx]
+  (let [d (str (:vsroot ctx) "/vendor/cohost/resources/cohost/clojure-1.12.0")]
+    (if (directory? ctx d) [(fs/cd-pwd (:pwd ctx) d)] [])))
+
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots), then cohost's
-   (cohost-vs-roots)."
+   (cohost-vs-roots), then Clojure's distribution (clojure-dist-roots)."
   [ctx]
   ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
   ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
@@ -399,7 +579,8 @@
                  (root-dirs ctx "VS_CLJS_ROOTS")
                  (root-dirs ctx "VS_LIB_ROOTS")
                  (eve-vs-roots ctx)
-                 (cohost-vs-roots ctx)))))
+                 (cohost-vs-roots ctx)
+                 (clojure-dist-roots ctx)))))
 
 (defn with-roots
   "The context with lib_roots computed once (lib-path reads it)."
@@ -476,6 +657,12 @@
                     (art-has-ns? ctx ns) acc
                     (eve-stream-has-ns? ctx ns) acc
                     (and (= dl "clj") (core-serves-ns? ctx ns)) acc
+                    ;; a namespace the core serves is never read from Clojure's distribution (clojure-dist-roots, the
+                    ;; roots' last), whatever the requirer's dialect. MEASURED before (K6, the front rebuilt from this
+                    ;; tree, 2026-12-08): src/vs/main's `clojure.string` resolved to the distribution's string.clj, under
+                    ;; vendor/cohost/, so served-stream-reached? served the front's compile from eve's whole stream — a
+                    ;; 49 MB front whose start tripped form 9133 (ArityException)
+                    (and (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx)) (core-serves-ns? ctx ns)) acc
                     (contains? seen p) acc
                     :else (let [[seen out] (chain-step ctx p [(conj seen p) out])]
                             [seen (conj out p)])))))
