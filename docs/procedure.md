@@ -125,8 +125,14 @@ run by `toolchain/release.vs`. Blobs live in the store mirrored to `r8-artifacts
    (the engine pack, then the records release) or `bin/vs hydrate` moves. A refused hydrate moves nothing: wrong
    sha, broken chain, caps bundle or lib sha mismatch, a recomputed verdict red, or a caps move without a
    `:cap-changes` row.
-8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, recorded as a `:cap-changes` row at the next
-   cut. Narrowing is always allowed. The 175 bootstrapped files are the base's census, grandfathered.
+8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, written by `toolchain/release.vs`'s
+   `caps-edit <tree> <edits.edn> <by> <why>`: it rewrites the named files, re-pins `RELEASE.edn`'s `:caps`, and appends
+   one `:cap-changes` row per library moved, naming what was added and removed, who reviewed it and why. A stale edit
+   row or a blank `<by>` or `<why>` is refused and nothing is written. A hydrate refuses a caps move the rows do not
+   lead to, one row after another from the installed manifest's sha. Narrowing is always allowed, and is recorded the
+   same way. The move changes the bundle's sha, so every machine verifies the whole chain again at its next hydrate:
+   run it at a refreeze where there is a choice. The 175 bootstrapped files are the base's census, grandfathered.
+   (Until 2026-12-11 no verb wrote the row; `docs/receipts/2026-12-11-type-system-u4-step1/`.)
 
 What still needs a landing (§3): a kernel port, the shipped pair, the seeds, a change the loader cannot route through a
 Var. After a landing, the next records base is a refreeze.

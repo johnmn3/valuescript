@@ -225,7 +225,8 @@
         ;; every refusal is thrown before the first write: with-cap-changes checks the bundle being left is the pinned one
         m2 (rel/check-manifest (rel/with-cap-changes m old new by why))]
     (doseq [lib (sort (keys edits))]
-      (let [[p head _] (get files lib)] (write-bytes! p (str head (rel/render (get new lib))))))
+      ;; the layout `bootstrap-caps` writes: the comment lines, the map, one blank line — so an edit's diff is its map line
+      (let [[p head _] (get files lib)] (write-bytes! p (str head (rel/render (get new lib)) "\n"))))
     (write-manifest! tree m2)
     (println (str "RELEASE caps-edit " (:version m2) ": " (count edits) " libraries · capabilities added "
                   (reduce + (map (fn [e] (count (:add e))) (vals edits))) " removed " (reduce + (map (fn [e] (count (:remove e))) (vals edits)))

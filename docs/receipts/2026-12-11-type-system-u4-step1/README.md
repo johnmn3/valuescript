@@ -81,11 +81,31 @@ It rewrites each named caps file, re-shas `RELEASE.edn`'s `:caps`, and appends o
 with what was added and removed, who reviewed it and why. It refuses, writing nothing, when the caps files are not the
 bundle the manifest pins, when an edit row does nothing (a stale row), or when `<by>` or `<why>` is blank.
 
-What is measured of it: the library functions (`rel/edit-bundle`, `rel/cap-change-rows`, `rel/with-cap-changes`, and
-`rel/cap-change-refusals` following a chain of rows) and their test, `a-caps-change-is-an-edit-and-its-rows` —
+What is measured of it. The library functions (`rel/edit-bundle`, `rel/cap-change-rows`, `rel/with-cap-changes`, and
+`rel/cap-change-refusals` following a chain of rows) and their test, `a-caps-change-is-an-edit-and-its-rows`:
 `bin/vs test test/vs/release_test.vs test/vs/u4_labels_test.vs` printed `VS-TEST: files=2 pass=2 fail=0 walled=0`
-(4m09s, 6:40 PM ET). The tool verb's own file reads and writes, over a copy of `release/` with `widenings.edn`: NOT
-yet measured at this commit; the run is the next entry of this receipt.
+(4m09s, 6:40 PM ET).
+
+The tool verb, run 6:44–6:49 PM ET over a scratch copy of `release/` with `widenings.edn` beside it, from the copy's
+root (`vs run` preopens the working directory at `/`, so the tree is `/.`):
+
+```
+bin/vs run toolchain/release.vs caps-edit /. /widenings.edn "ts/unit-4 lane" "<why>"
+RELEASE caps-edit 0.9.5.65: 96 libraries · capabilities added 381 removed 0 · bundle 7e6f048234e56d36 -> 81016beb23abe14b · :cap-changes rows 96
+
+bin/vs run toolchain/release.vs check /.
+RELEASE-CHECK: OK 0.9.5.65 · base 503c5facaf94d0e8 · chain 65 · caps libraries 175
+
+bin/vs run toolchain/release.vs caps-edit /. /widenings.edn "ts/unit-4 lane" "again"
+RELEASE FAIL: caps edit eve.obj.impl: already has wasi:cli/stdout
+```
+
+Exits 0, 0, 1. Wall 2m40s (with the tool's compile), 24 s, 24 s. After the refused third run the copy was unchanged:
+96 caps files differing from the tree's, 96 rows in `:cap-changes`.
+
+That run's writer left each rewritten file one blank line shorter than `bootstrap-caps` writes it. The writer now ends
+a file as the bootstrap does, so an edit's diff is its map line. The re-run with that one-line change is NOT yet
+measured at this commit; it is this receipt's next entry.
 
 Two costs the coordinator should weigh before choosing when to run it:
 
