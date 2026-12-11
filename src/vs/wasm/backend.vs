@@ -1051,6 +1051,33 @@
                                             (cu/dsl-list4 'wasm/i64-load t :offset 24)
                                             (cu/dsl-list2 'wasm/i64-trunc-sat-f64-s (cu/dsl-list4 'wasm/f64-load t :offset 16))))))
 
+(defn d-long-test
+  "w5-emit-long-test: THE LONG TEST (U2 step 3) — i32 1 when the handle in local t is a Long in any representation (eve_core.vs
+   ec_nkind = 0: a raw scalar, an INT32 box, a LONG box by its mark, an unmarked FLOAT64 integral, not 0.0, in range), else 0;
+   the loads run only inside the slab"
+  [t]
+  (let [f (cu/dsl-list4 'wasm/f64-load t :offset 16)]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list2 'wasm/zero? t)
+                  0
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (int-form 65536))
+                                1
+                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (slab-end))
+                                              0
+                                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -791621423)
+                                                            1
+                                                            (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load t) -151587082)
+                                                                          0
+                                                                          (cu/dsl-list6 'wasm/if :- :i32
+                                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 8) (int-form 843141205))
+                                                                                        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load t :offset 12) (int-form 543649388))
+                                                                                        (cu/dsl-list3 'wasm/bit-and
+                                                                                                      (cu/dsl-list3 'wasm/bit-and
+                                                                                                                    (cu/dsl-list3 'wasm/= f (cu/dsl-list2 'wasm/f64-trunc f))
+                                                                                                                    (cu/dsl-list3 'wasm/not= f (cu/dsl-list2 'wasm/f64-const "0")))
+                                                                                                      (cu/dsl-list3 'wasm/bit-and
+                                                                                                                    (cu/dsl-list3 'wasm/>= f (cu/dsl-list2 'wasm/f64-const "-9223372036854775808"))
+                                                                                                                    (cu/dsl-list3 'wasm/< f (cu/dsl-list2 'wasm/f64-const "9223372036854775808")))))))))))))
+
 (defn d-rung-mmap
   "w5-emit-rung-mmap: a memory arm at a rung target (jit_wasm.vs THE MEMORY ARMS INLINE) — a long address wrapped; any other evaluated
    boxed into the derived i32 scratch, read in place when a raw scalar (not nil) or an INT32 box inside the slab, else the arm called by
@@ -2749,7 +2776,7 @@
 
 (defn d-t1-door
   "w5-emit-t1-door: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
-   i32 ($i32p) unboxed in place, anything else the node's own row over the boxed carry and t, its answer held (the frame's
+   any representation (d-long-test, THE LONG ARM) read as its long, anything else the node's own row over the boxed carry and t, its answer held (the frame's
    hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
   [cx node env op]
   (let [mb (cx-mb cx)
@@ -2765,8 +2792,8 @@
       (d-long-checked cx node op lc
                       (cu/dsl-list3 'wasm/do
                                     (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot env))) env host-type)))
-                                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
-                                                  (d-unbox-q t)
+                                    (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
+                                                  (d-lng-of t)
                                                   (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
                       2 -1 0))))
 

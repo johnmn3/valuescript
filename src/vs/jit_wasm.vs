@@ -5808,6 +5808,54 @@
   (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; THE LONG TEST (U2 step 3, the long carry's unbox): i32 1 when the handle in local t is a Long in any representation
+;; (eve_core.vs ec_nkind = 0: a raw scalar, an INT32 box, a LONG box by its mark, an unmarked FLOAT64 whose value is integral and
+;; in range), else 0. Conservative where it may be: an unmarked FLOAT64 of 0.0 answers 0 (ec_nkind reads -0.0 as a Double), and
+;; a 0 only sends the caller to its bail, whose answer is the boxed row's. The loads run only inside the slab. Its value is then
+;; w5-emit-lng-of's. vs.wasm.backend's d-long-test is its DSL twin
+(defn w5-emit-f64-at16 [mb t] (vs.jit.wasm-builder/local-get mb t) (w5-op mb 0x2b) (w5-op mb 3) (w5-op mb 16))
+(defn w5-emit-long-test [mb t]
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-eqz mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 1)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t)
+  (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+  (vs.jit.wasm-builder/i32-ge-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const mb -791621423) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 1)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const mb -151587082) (vs.jit.wasm-builder/i32-ne mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  ;; a FLOAT64: the LONG mark (its two words) yes, the DOUBLE mark no, unmarked by its value
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 8)
+  (vs.jit.wasm-builder/i32-const-int mb 843141205) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 12)
+  (vs.jit.wasm-builder/i32-const-int mb 543649388) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (w5-emit-f64-at16 mb t) (w5-emit-f64-at16 mb t) (w5-op mb 0x9d) (w5-op mb 0x61)                       ;; integral
+  (w5-emit-f64-at16 mb t) (vs.jit.wasm-builder/f64-const mb 0.0) (w5-op mb 0x62) (vs.jit.wasm-builder/i32-and mb)   ;; not 0.0
+  (w5-emit-f64-at16 mb t) (vs.jit.wasm-builder/f64-const mb -9223372036854775808.0) (w5-op mb 0x66) (vs.jit.wasm-builder/i32-and mb)
+  (w5-emit-f64-at16 mb t) (vs.jit.wasm-builder/f64-const mb 9223372036854775808.0) (w5-op mb 0x63) (vs.jit.wasm-builder/i32-and mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
 (defn w5-emit-rung-mmap [mb node env op]
   (let [a (call-arg node 0)]
     (if (= (w5-rung-mt a env) 0xF2)
@@ -12674,8 +12722,9 @@
 ;;     <the boxed copy, THE BAIL ENTRY>   ;; the loop as it always was, entered with its locals set (w5-emit-loop-at2)
 ;;   end
 ;; The x a door saw first as a non-Long-in-i32 sends the loop to its boxed copy for the rest of its iterations — the answer
-;; is the boxed loop's, the iteration where it changed included. A Long past i32 takes that path too (the fast test is
-;; $i32p only); it is correct and slower. The loop's outer type stays w6-mt-host and no code outside the loop changes.
+;; is the boxed loop's, the iteration where it changed included. A Long past i32 stays raw (THE LONG ARM, U2 step 3: the door's
+;; test is w5-emit-long-test, ec_nkind's Long, and its value w5-emit-lng-of's); before it, the fast test was $i32p only and such
+;; a Long took the bail. The loop's outer type stays w6-mt-host and no code outside the loop changes.
 ;; The remap: the accumulator's slot s reads and writes the carry local while the rung copy is emitted (windex / local-windex
 ;; honor mb._slotRemap), restored after — over the guarded frame's own remap where there is one. The frame's typing of s
 ;; (w5-collect-pairs, w5-guard-pairs) is unchanged: the boxed copy's s is the slot's own i32 local, as before; the carry and
@@ -12841,9 +12890,9 @@
         (vs.jit.wasm-builder/local-get mb carry)
         (w5-emit-as-boxed mb (call-arg node (w5-t1-x-idx node (w5-t1-slot env))) env (w6-mt-host))
         (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-guard-test-one mb t)
+        (w5-emit-long-test mb t)              ;; THE LONG ARM (U2 step 3): a Long in any representation, a Long past i32 included
         (vs.jit.wasm-builder/if-result mb 0x7e)
-        (w5-emit-unbox-q mb t)
+        (w5-emit-lng-of mb t)
         (vs.jit.wasm-builder/wasm-buffer-else mb)
         (w5-emit-box-local mb carry 0xF2)
         (vs.jit.wasm-builder/local-get mb t)
