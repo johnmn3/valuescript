@@ -28,8 +28,11 @@
 (deftest c1-equals-is-numbers-equal
   (is (false? (= 1 1.0))))
 
-(deftest c1-multiply-overflow-throws
-  (is (thrown? ArithmeticException (* 4294967296 4294967296))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the product wraps (2^64 is 0),
+;; the wasm instruction's answer, and throws "long overflow" only under --long-overflow throw. Before: ArithmeticException
+(deftest c1-multiply-overflow-by-mode
+  (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" 0)
+         (try (* 4294967296 4294967296) (catch ArithmeticException e (ex-message e))))))
 
 (deftest c1-str-of-a-double
   (is (= "1.0" (str 1.0))))

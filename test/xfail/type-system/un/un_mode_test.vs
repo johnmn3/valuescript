@@ -5,8 +5,12 @@
    test the perf, later down the road, of both options.\"; docs/type-system/UN-one-number-system.md §2.4a): the
    overflow mode is a compile option, never an environment switch, and it is part of every key a compiled definition is
    served by, so code built under one mode is never served under the other.
-   - It is parsed by the front (src/vs/main.vs) and rides THE SESSION's launch words (boot.vs `ovfthrow`), not
-     guest-env-args / guest-switches (build.vs), the System/getenv path U8 §1 measured not reaching the compiler.
+   - It is parsed by the front (src/vs/main.vs) and reaches the compiler in the text it compiles: the front writes the
+     directive form (--vs-long-overflow \"throw\") first, and the analyzer reads it beside the dialect directive
+     (analyzer.vs ovf-directive!). Not guest-env-args / guest-switches (build.vs), the System/getenv path U8 §1 measured
+     not reaching the compiler. (AS BUILT, UN §9 N.2: the first draft of this file pinned a session launch word,
+     boot.vs `ovfthrow`; the directive needs no boot.vs change, and a compile reads its mode from the text its key is
+     computed over. The row below was restated with that paragraph as its reason.)
    - The keys: compile-file*'s flags (compile-cache-key hashes them), lib-stream-dir's keyed text, run-incremental's
      records-tree key, and the record itself: a throw record carries the line `overflow throw`, which is not a
      provenance line, so record-digest — and every stamp over it — differs; partition-set marks the other mode stale.
@@ -39,9 +43,10 @@
     (is (not (str/includes? (str/lower-case (region build "(defn guest-env-args")) "overflow")))
     (is (not (str/includes? (str/lower-case (region build "(def guest-switches")) "overflow")))))
 
-(deftest the-session-word-exists
-  (is (str/includes? (text "src/vs/kernel/wasm/boot.vs") "\"ovfthrow\"")
-      "boot.vs's launch-word table names the mode, as it names lazy, flushgate, handover, logstage, derive"))
+(deftest the-mode-reaches-the-compiler-in-its-text
+  (is (str/includes? (text "src/vs/analyzer.vs") "\"--vs-long-overflow\"")
+      "the analyzer reads the directive form, as it reads the dialect's")
+  (is (str/includes? build "(--vs-long-overflow ") "the front writes it first in the text of a throw compile"))
 
 (deftest the-compile-key-carries-the-mode
   (let [cf (region build "(defn- compile-file*")]

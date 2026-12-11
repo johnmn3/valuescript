@@ -54,8 +54,12 @@
     (is (nil? (seq (int-array 0)))))
   (let [a (int-array 2)] (aset-int a 0 5.5) (is (= [5 0] (vec a))))
   (is (= 1.5 (aset-long (long-array 1) 0 1.5)))
-  (is (thrown? ArithmeticException (aset-int (int-array 1) 0 3000000000)))
-  (is (thrown? IllegalArgumentException (aset-byte (byte-array 2) 0 300)))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D4, D5; John's ruling, 2026-12-11): aset-int and
+  ;; aset-byte store (int v) and (byte v), as clojure.core defines them, and those casts wrap a long to the width
+  ;; (i32.wrap_i64, i64.extend8_s). Before: ArithmeticException "integer overflow" and IllegalArgumentException "Value
+  ;; out of range for byte: 300", as the JVM's
+  (let [a (int-array 1)] (aset-int a 0 3000000000) (is (= [-1294967296] (vec a))))
+  (let [a (byte-array 2)] (aset-byte a 0 300) (is (= [44 0] (vec a))))
   (is (thrown? ArrayIndexOutOfBoundsException (aset (byte-array 2) 5 (byte 1))))
   (is (= "Index -1 out of bounds for length 2" (try (aget (object-array 2) -1) (catch ArrayIndexOutOfBoundsException e (ex-message e))))))
 

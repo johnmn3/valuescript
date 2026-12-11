@@ -241,10 +241,12 @@
     (is (= 9223372036854775808N (+ 9223372036854775807N 1)) "BigInt + does not overflow")
     (is (= -1N (- 0N 1)))
     (is (= 3N (quot 7N 2))))
-  (testing "Long arithmetic throws on overflow instead of wrapping or promoting"
-    (let [e (caught (fn [] (+ 9223372036854775807 1)))]
-      (is (not= :returned e) "it threw")
-      (is (re-find #"integer overflow" (str (ex-message e))))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the sum
+  ;; wraps, the wasm instruction's answer, and never promotes; under --long-overflow throw it throws "long overflow".
+  ;; Before: ArithmeticException "integer overflow" in every program
+  (testing "Long arithmetic wraps on overflow (it never promotes), or throws under --long-overflow throw"
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" -9223372036854775808)
+           (try (+ 9223372036854775807 1) (catch ArithmeticException e (ex-message e))))))
   (testing "explicit coercions"
     (is (= 42N (bigint 42)))
     (is (= 42 (long 42N)))

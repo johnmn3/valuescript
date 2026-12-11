@@ -3,7 +3,8 @@
 ;; `(get m k)`, `(:a r)`, a protocol method, `@a`. Today such an accumulator is boxed every iteration; T1 keeps it a raw
 ;; long behind a run-time guard and leaves to the boxed loop when the operand is not a long. Whatever the emitter does,
 ;; the answers are Clojure's: a sum of longs is a Long (past 65,535 and past i32 alike), a Double operand anywhere makes
-;; the sum a Double from there on, a BigInt operand a BigInt, a long overflow throws ArithmeticException as `+` does, and
+;; the sum a Double from there on, a BigInt operand a BigInt, a long overflow answers as `+` does (it wraps, or throws
+;; "long overflow" under --long-overflow throw: type-system unit N), and
 ;; a nil operand throws NullPointerException as `(+ 1 nil)` does. The shapes are the bench rows' own
 ;; (bench/perfc/prof_rows.clj vec-nth, map-get-int, kw-lookup, record-field, protocol-mono, protocol-bi).
 (ns t1-raw-carry-test
@@ -65,11 +66,17 @@
 (deftest a-bigint-makes-the-sum-a-bigint
   (is (= 15N (vec-sum [1 2 3N 4 5] 5))))
 
-(deftest a-long-overflow-throws-as-plus-does
-  (is (thrown? ArithmeticException (vec-sum [9223372036854775807 1] 2)))
-  (is (thrown? ArithmeticException (vec-sum [1 9223372036854775807] 2)))
-  (is (thrown? ArithmeticException (vec-diff [2 9223372036854775807] 2)))
-  (is (thrown? ArithmeticException (vec-sum [4611686018427387904 4611686018427387904] 2))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): `+ - * inc
+;; dec` and unary minus on longs WRAP by default, the wasm instruction's answer, and throw ArithmeticException "long
+;; overflow" (the JVM's message) only in a program compiled with --long-overflow throw. Each row below pins both: d1 is
+;; the wrapped long under :wrap and the message under :throw. Before unit N every such row threw "integer overflow"
+(defn- d1 [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))
+(defn- omsg [f] (try (f) (catch ArithmeticException e (ex-message e))))
+(deftest a-long-overflow-answers-as-plus-does
+  (is (= (d1 -9223372036854775808) (omsg #(vec-sum [9223372036854775807 1] 2))))
+  (is (= (d1 -9223372036854775808) (omsg #(vec-sum [1 9223372036854775807] 2))))
+  (is (= (d1 9223372036854775807) (omsg #(vec-diff [2 9223372036854775807] 2))) "0 - 2 - MAX wraps to MAX")
+  (is (= (d1 -9223372036854775808) (omsg #(vec-sum [4611686018427387904 4611686018427387904] 2)))))
 
 (deftest nil-throws-as-before
   (is (thrown? NullPointerException (vec-sum [1 nil 3] 3)))

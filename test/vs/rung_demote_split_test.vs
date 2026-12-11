@@ -66,8 +66,12 @@
   (is (= 15000000024 (shared 5000000000 6)) "a Long past i32 through the boxed binding")
   (is (= 31.5 (shared 2.5 6)) "a Double through the boxed binding")
   (is (= 39 (shared 5N 6)) "a BigInt through the boxed binding")
-  (is (thrown? ArithmeticException (split 9223372036854775000 6)))
-  (is (thrown? ArithmeticException (shared 9223372036854775000 6)) "the checked + throws in both")
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): 3p + 24 past the range wraps, the
+  ;; wasm instruction's answer, and throws "long overflow" only under --long-overflow throw. Before: ArithmeticException
+  (let [want (if (= :throw (vs.core/long-overflow-mode)) "long overflow" 9223372036854773408)
+        omsg (fn [f] (try (f) (catch ArithmeticException e (ex-message e))))]
+    (is (= want (omsg #(split 9223372036854775000 6))))
+    (is (= want (omsg #(shared 9223372036854775000 6))) "the + answers the same in both"))
   (is (= 27670116110564325024N (shared-promote 9223372036854775000 6)) "+' promotes in both"))
 
 ;; ── sequential lets in one body: the second binding must not see the first's slot ───────────────────

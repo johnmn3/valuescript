@@ -325,21 +325,16 @@
 
 (deftest short-cast
   (is (= [1 1 -1 97] [(short 1) (short 1.9) (short -1.9) (short \a)]))
-  ;; a double is range-checked before it truncates (the call's shortCast(double)). (short ##NaN) is not pinned here:
-  ;; since the A5+A2 collation a direct call is A2's num-short row (analyzer.vs num-arith-name), which answers 0 where
-  ;; the JVM's direct call refuses — BODIES-REPORT.md names it
-  (is (= [:iae :iae]
-         [(try (short -32768.5) (catch IllegalArgumentException _ :iae) (catch Throwable _ :other))
-          (try (short 32767.5) (catch IllegalArgumentException _ :iae) (catch Throwable _ :other))]))
-  ;; the refused value as Double.toString spells it: a fraction of 10^7 or more in scientific notation
-  (is (= "Value out of range for short: 1.50000005E7"
-         (try (short 15000000.5) (catch IllegalArgumentException e (ex-message e)) (catch Throwable _ :other))))
-  (is (= [:iae :iae] [(try (short 32768) (catch IllegalArgumentException _ :iae)) (try (short -32769) (catch IllegalArgumentException _ :iae))]))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D5; John's ruling, 2026-12-11): a direct call is
+  ;; the num-short row, and it answers the wasm instructions' — a Double truncates toward zero saturating
+  ;; (i32.trunc_sat_f64_s, NaN 0), then the low 16 bits sign-extended (i64.extend16_s), as a long's are. Before: each
+  ;; of these six refused with IllegalArgumentException "Value out of range for short: <x>", as the JVM's direct call
+  (is (= [-32768 32767 0] [(short -32768.5) (short 32767.5) (short ##NaN)]))
+  (is (= -7744 (short 15000000.5)) "15000000's low 16 bits")
+  (is (= [-32768 32767] [(short 32768) (short -32769)]))
   (is (= 32767 (short 32767)))
-  ;; through a value the call is this work's body — RT.shortCast(Object): RT.longCast first (NaN 0, a fraction
-  ;; truncated), then the range
-  (is (= [0 :iae 7] [(first (map short [##NaN])) (try (first (map short [32768.0])) (catch IllegalArgumentException _ :iae) (catch Throwable _ :other))
-                     (first (map short [7.9]))])))
+  ;; through a value the cast is the same row, so the same answers (unit N: before, 32768.0 refused)
+  (is (= [0 -32768 7] [(first (map short [##NaN])) (first (map short [32768.0])) (first (map short [7.9]))])))
 
 (deftest tagged-literal-value
   (is (= (tagged-literal 'x [1 2]) (tagged-literal 'x [1 2])))

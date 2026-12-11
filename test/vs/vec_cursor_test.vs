@@ -62,8 +62,11 @@
   (testing "a non-number in the middle is the language's error"
     (is (thrown? Exception (sum (vec (concat (range 5) [:a] (range 5 10))))))
     (is (thrown? Exception (sum (assoc (vec (range 100000)) 70000 nil)))))
-  (testing "a sum past Long/MAX_VALUE throws as the serial reduce; a partial past 2^62 answers the serial value"
-    (is (thrown? Exception (sum (assoc (vec (repeat 100000 0)) 50 9223372036854775807 51 1))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the sum wraps, the wasm
+  ;; instruction's answer, and throws "long overflow" only under --long-overflow throw. Before: an exception always
+  (testing "a sum past Long/MAX_VALUE answers as the serial reduce (wrapped, or the throw under :throw); a partial past 2^62 answers the serial value"
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" -9223372036854775808)
+           (try (sum (assoc (vec (repeat 100000 0)) 50 9223372036854775807 51 1)) (catch ArithmeticException e (ex-message e)))))
     (is (= 9223372036854775800 (sum (assoc (vec (repeat 100000 0)) 10 -10 60000 9223372036854775800 90000 10))))
     (is (= 6442450941 (sum (vec (repeat 3 2147483647)))))
     (is (= 214748364700000 (sum (vec (repeat 100000 2147483647)))))))

@@ -71,8 +71,13 @@
   (is (thrown? Exception (sum {:a 1})))
   (is (thrown? Exception (sum-from :k [1])))
   (is (thrown? Exception (sum [1 nil])))
-  (is (thrown? ArithmeticException (sum [9223372036854775807 1])))
-  (is (thrown? ArithmeticException (prod (list 9223372036854775807 2)))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): a long + or * past the range
+  ;; wraps, the wasm instruction's answer, and throws "long overflow" only under --long-overflow throw. Before:
+  ;; ArithmeticException in every program
+  (let [d1 (fn [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))
+        omsg (fn [f] (try (f) (catch ArithmeticException e (ex-message e))))]
+    (is (= (d1 -9223372036854775808) (omsg #(sum [9223372036854775807 1]))))
+    (is (= (d1 -2) (omsg #(prod (list 9223372036854775807 2)))))))
 
 (deftest any-other-shape-answers-as-written
   (is (= 15 (sum-flipped [1 2 3 4 5])))

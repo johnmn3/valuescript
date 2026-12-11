@@ -68,10 +68,14 @@
     (is (= (pr-str (split 5N 6)) (pr-str (shared 5N 6))))
     (is (= 39 (shared 5N 6)) "5 + 4 + 3 + 27")))
 
-(deftest past-long-max-the-shared-slot-throws-or-promotes-as-the-split-frame
-  (testing "the checked + throws in both"
-    (is (thrown? ArithmeticException (split 9223372036854775000 6)))
-    (is (thrown? ArithmeticException (shared 9223372036854775000 6))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): 3p + 24 past the range wraps, the
+;; wasm instruction's answer, and throws "long overflow" only under --long-overflow throw. Before: ArithmeticException
+(deftest past-long-max-the-shared-slot-answers-or-promotes-as-the-split-frame
+  (testing "the + answers the same in both: wrapped, or the throw under :throw"
+    (let [want (if (= :throw (vs.core/long-overflow-mode)) "long overflow" 9223372036854773408)
+          omsg (fn [f] (try (f) (catch ArithmeticException e (ex-message e))))]
+      (is (= want (omsg #(split 9223372036854775000 6))))
+      (is (= want (omsg #(shared 9223372036854775000 6))))))
   (testing "+' promotes in both, to the same BigInt"
     (is (= (pr-str (split-promote 9223372036854775000 6)) (pr-str (shared-promote 9223372036854775000 6))))
     (is (= 27670116110564325024N (shared-promote 9223372036854775000 6)) "3p - 3 + 27")))

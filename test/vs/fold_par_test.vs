@@ -275,11 +275,15 @@
     (js/kr.par_reset)
     (is (= 4999950000 (reduce ^{:combiner +} + 0 (range 100000))))
     (is (pos? (+ (js/kr.par_spawned) (js/kr.par_serial)))))
-  (testing "the overflow pairs: regrouping must not change which overflow
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): a long sum wraps, the wasm
+  ;; instruction's answer, and a wrapped sum is the same under any grouping (1 + MAX - 1 is MAX); under --long-overflow
+  ;; throw the serial fold throws at 1 + MAX, and the regrouped fold must too. Before: :threw in every program
+  (testing "the overflow pairs: regrouping must not change the answer, nor which overflow
   throws — both orders answer as the serial fold answers"
-    (let [caught (fn [thunk] (try (thunk) (catch :default e :threw)))]
-      (is (= :threw (caught #(reduce + 0 [1 9223372036854775807 -1]))))
-      (is (= :threw (caught #(reduce ^{:combiner +} + 0 [1 9223372036854775807 -1]))))
+    (let [caught (fn [thunk] (try (thunk) (catch :default e :threw)))
+          want (if (= :throw (vs.core/long-overflow-mode)) :threw 9223372036854775807)]
+      (is (= want (caught #(reduce + 0 [1 9223372036854775807 -1]))))
+      (is (= want (caught #(reduce ^{:combiner +} + 0 [1 9223372036854775807 -1]))))
       (is (= 9223372036854775807 (reduce ^{:combiner +} + 0 [-1 9223372036854775807 1])))))
   (testing "Double + is refused: the regrouped answer would differ, so the
   serial form runs and its rounding is the answer"

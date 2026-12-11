@@ -12,8 +12,8 @@
    slab blocks over 200,000 iterations (a fresh box per `inc` through the tower otherwise: hundreds of thousands); (2) VALUES, the
    guard the change is held to: every row below is JVM Clojure 1.12.0's answer (JDK 21, measured 2026-10-15 by
    test/xfail/jit-backend/probe-long-rung-param.sh --jvm over the same shapes, the same file), a long, a Double, a BigInt, a Ratio,
-   a Long past i32, a non-number, nil. The overflow MESSAGE is the tower's (\"integer overflow\"; the JVM's is \"long overflow\"):
-   the class matches, as in jit_long_rung_test.vs.
+   a Long past i32, a non-number, nil. But for a long overflow: it wraps, or under --long-overflow throw throws the JVM's
+   \"long overflow\" (type-system unit N, 2026-12-11), as in jit_long_rung_test.vs.
 
    THE INLINER (program_runtime.vs, sim-fixes-2 D1) copies a small defn of the caller's namespace into the caller (its params let-bound to
    the call's arguments), so a direct call of `scale` from a row runs the row's copy, not `scale`'s own frame. A shape whose own frame must
@@ -178,10 +178,16 @@
   (is (thrown? NullPointerException (thr-down-nil)))
   (is (thrown? ClassCastException (thr-down-str))))
 
-(deftest an-overflow-throws-from-a-long-argument
-  (is (thrown? ArithmeticException (ov-scale)))
-  (is (thrown? ArithmeticException (ov-add3)))
-  (is (thrown? ArithmeticException (ov-add3-b)))
-  (is (thrown? ArithmeticException (ov-let-scale)))
-  (is (thrown? ArithmeticException (ov-let-add)))
-  (is (thrown? ArithmeticException (ov-let-mul))))
+;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): `+ - * inc
+;; dec` and unary minus on longs WRAP by default, the wasm instruction's answer, and throw ArithmeticException "long
+;; overflow" (the JVM's message) only in a program compiled with --long-overflow throw. Each row below pins both: d1 is
+;; the wrapped long under :wrap and the message under :throw. Before unit N every such row threw "integer overflow"
+(defn- d1 [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))
+(defn- omsg [f] (try (f) (catch ArithmeticException e (ex-message e))))
+(deftest an-overflow-from-a-long-argument-answers-by-mode
+  (is (= (d1 [-4611686018427387904]) (omsg #(ov-scale))) "(* 2^62 3)")
+  (is (= (d1 [-9223372036854775805]) (omsg #(ov-add3))) "(+ MAX 1 3)")
+  (is (= (d1 [-9223372036854775805]) (omsg #(ov-add3-b))) "(+ 1 MAX 3)")
+  (is (= (d1 [-4611686018427387903]) (omsg #(ov-let-scale))) "(+ (* 2^62 3) 1)")
+  (is (= (d1 [6]) (omsg #(ov-let-add))) "(* (+ MAX 1 3) 2)")
+  (is (= (d1 [-9223372036854775802]) (omsg #(ov-let-mul))) "(* (+ 2^62 0 3) 2)"))

@@ -219,13 +219,16 @@
          (perm-fold sample-lines))
       "the fused fold answers the generic spelling's map"))
 
-;; an overflowing operand inside try: checked + throws, and the fold's
-;; frame is closed by the finally — a later fold is unaffected, and the
-;; overflowing row never lands
+;; an overflowing operand: the site answers as the generic step does. Type-system unit N (John's ruling, 2026-12-11;
+;; docs/type-system/UN-one-number-system.md §2.1 D1): a long `+` wraps, so the row lands with the wrapped sum; under
+;; --long-overflow throw the + throws "long overflow", the fold's frame is closed by the finally and the row never
+;; lands. Either way a later fold is unaffected. Before: ArithmeticException in every program
+(defn- ovf-fold []
+  (try (fold-chunk ["oslo;9223372036854775807" "oslo;1"]) (catch ArithmeticException e (ex-message e))))
+(defn- ovf-want []
+  (if (= :throw (vs.core/long-overflow-mode)) "long overflow" {"oslo" [1 -9223372036854775808 9223372036854775807 2]}))
 (deftest overflow-inside-try
-  (is (thrown? ArithmeticException
-               (fold-chunk ["oslo;9223372036854775807" "oslo;1"]))
-      "checked + overflows exactly as the generic step does")
+  (is (= (ovf-want) (ovf-fold)) "+ overflows exactly as the generic step does")
   (is (= {"oslo" [-2 12 9 3] "bergen" [3 10 7 2] "troms" [0 0 0 1]}
          (fold-chunk sample-lines))
       "after the throw the next fold runs clean (the frame was closed)"))
@@ -312,9 +315,7 @@
   ;; the bindings with no store done. The throw aborts the fold and the
   ;; frame closes; these rows pin that no half-updated entry leaks into
   ;; the next fold over the same keys, on either tier.
-  (is (thrown? ArithmeticException
-               (fold-chunk ["oslo;9223372036854775807" "oslo;1"]))
-      "checked + overflows exactly as the generic step does, at the tier-2-shaped site too")
+  (is (= (ovf-want) (ovf-fold)) "+ overflows exactly as the generic step does, at the tier-2-shaped site too")
   (is (= {"oslo" [5 5 5 1]} (fold-chunk ["oslo;5"]))
       "the next fold over the same key starts from no entry, not a half-updated one")
   (is (= {"oslo" [-2 12 9 3] "bergen" [3 10 7 2] "troms" [0 0 0 1]}

@@ -180,15 +180,18 @@
 
 (deftest ns8-routing-assertion
   (testing "user-ns + routes through vs.core/num-add (tower), missing the backend inline arms"
-    ;; The routed target is the checked tower:
+    ;; The routed target is the tower's row. type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11):
+    ;; the num-add row wraps at 64 bits in every program; a user-ns + is that row, or under --long-overflow throw the
+    ;; num-addx row, which throws "long overflow". Before: both threw ArithmeticException ("integer overflow")
     (is (= 3 (vs.core/num-add 1 2)))
-    (is (thrown? ArithmeticException (vs.core/num-add 9223372036854775807 1)))
-    ;; User-ns + behaves identically -- same values, same checked overflow.
-    ;; A hit on the backend's raw i32.add inline arm would WRAP, not throw
-    ;; (w5-emit-arith emits unchecked i32.add; jit_wasm.vs:4348).
+    (is (= -9223372036854775808 (vs.core/num-add 9223372036854775807 1)))
+    ;; User-ns + behaves identically -- same values, the 64-bit wrap. A hit on the backend's raw i32.add inline arm
+    ;; would wrap at 32 bits (w5-emit-arith emits unchecked i32.add; jit_wasm.vs:4348).
     (is (= 3 (+ 1 2)))
     (is (= (vs.core/num-add 100 200) (+ 100 200)))
-    (is (thrown? ArithmeticException (+ 9223372036854775807 1))))
+    (is (= 4294967296 (+ 2147483648 2147483648)) "no 32-bit wrap")
+    (is (= (if (= :throw (vs.core/long-overflow-mode)) "long overflow" -9223372036854775808)
+           (try (+ 9223372036854775807 1) (catch ArithmeticException e (ex-message e))))))
   ;; Mechanism (documented, verified at the WAT level during test authoring):
   ;; analyzer.vs num-arith-name (:6772) rewrites clojure.core/+ to
   ;; vs.core/num-add for user namespaces (num-full-name); the JIT/AOT inline

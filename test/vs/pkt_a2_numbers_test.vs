@@ -163,11 +163,15 @@
     (is (= "5/6" (pr-str (+ 1/2 1/3))))
     (is (= "1/6" (pr-str (* 1/2 1/3))))
     (is (= "0.75" (str (+ 1/2 0.25)))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): + - * inc dec
+  ;; and unary minus on longs wrap, the wasm instruction's answer; a program compiled with --long-overflow throw throws
+  ;; the JVM's "long overflow". Before: "integer overflow" in every program
   (testing "a long past its range"
-    (is (= "integer overflow" (try (+ Long/MAX_VALUE 1) (catch ArithmeticException e (.getMessage e)))))
-    (is (= "integer overflow" (try (* 3037000500 3037000500) (catch ArithmeticException e (.getMessage e)))))
-    (is (= "integer overflow" (try (inc Long/MAX_VALUE) (catch ArithmeticException e (.getMessage e)))))
-    (is (= "integer overflow" (try (- Long/MIN_VALUE) (catch ArithmeticException e (.getMessage e)))))
+    (let [d1 (fn [wrapped] (if (= :throw (vs.core/long-overflow-mode)) "long overflow" wrapped))]
+      (is (= (d1 -9223372036854775808) (try (+ Long/MAX_VALUE 1) (catch ArithmeticException e (.getMessage e)))))
+      (is (= (d1 -9223372036709301616) (try (* 3037000500 3037000500) (catch ArithmeticException e (.getMessage e)))))
+      (is (= (d1 -9223372036854775808) (try (inc Long/MAX_VALUE) (catch ArithmeticException e (.getMessage e)))))
+      (is (= (d1 -9223372036854775808) (try (- Long/MIN_VALUE) (catch ArithmeticException e (.getMessage e))))))
     (is (= "9223372036854775808N" (pr-str (+' Long/MAX_VALUE 1))))
     (is (= "9223372036854775808N" (pr-str (inc' Long/MAX_VALUE))))
     (is (= "85070591730234615847396907784232501249N" (pr-str (*' Long/MAX_VALUE Long/MAX_VALUE))))
@@ -213,9 +217,10 @@
 
 (deftest casts-and-constructors
   (is (= ["1" "3" "127" "97"] [(str (long 1.5)) (str (int 3.7)) (str (byte 127)) (str (long \a))]))
-  (is (= "Value out of range for byte: 128" (try (byte 128) (catch IllegalArgumentException e (.getMessage e)))))
-  (is (= "integer overflow" (try (int 2147483648) (catch ArithmeticException e (.getMessage e)))))
-  (is (= "Value out of range for int: 2.5E9" (try (int 2.5e9) (catch IllegalArgumentException e (.getMessage e)))))
+  ;; unit N (UN §2.1 D4, D5): a cast answers the wasm instruction's — a long wraps to the width (i32.wrap_i64,
+  ;; i64.extend8_s), a Double saturates (i32.trunc_sat_f64_s). Before: (byte 128) "Value out of range for byte: 128",
+  ;; (int 2147483648) "integer overflow", (int 2.5e9) "Value out of range for int: 2.5E9", as the JVM's
+  (is (= [-128 -2147483648 2147483647] [(byte 128) (int 2147483648) (int 2.5e9)]))
   (is (= ["-56" "-25536" "-1294967296" "9223372036854775807" "0"]
          [(str (unchecked-byte 200)) (str (unchecked-short 40000)) (str (unchecked-int 3000000000))
           (str (unchecked-long 1e300)) (str (unchecked-long ##NaN))]))

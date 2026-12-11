@@ -200,8 +200,13 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
 - **D2** a double divided by zero is IEEE's answer in every form; the JVM throws when the operands are boxed.
 - **D3** `long` of an out-of-range double saturates; the JVM throws.
 - **D4** `int` of an out-of-range long wraps, of an out-of-range double saturates; the JVM throws "integer overflow".
-  `Math/toIntExact` throws.
-- **D5** `short` and `byte` wrap; the JVM throws "Value out of range".
+  `Math/toIntExact` throws. The same cast is the operand cast of `unchecked-add-int` … `unchecked-remainder-int`
+  (`(unchecked-multiply-int 0x1ffffffff 2)` is -2: the operand's low 32 bits; the JVM throws) and the stored value of
+  `aset-int`, which clojure.core defines as `(int val)` (N.2 item 4, §9). A library function's own int PARAMETER
+  (`subvec`, `drop` of a vector, `nth`) keeps Clojure's refusal: no cast was written there.
+- **D5** `short` and `byte` wrap; the JVM throws "Value out of range". A Double operand truncates saturating first
+  (`i32.trunc_sat_f64_s`), then wraps: `(short 15000000.5)` is -7744. `aset-short` and `aset-byte` store the same
+  cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
 
@@ -1005,3 +1010,61 @@ The kernel rows were assembled, not executed. So the pair is the first execution
 So this pair is not the whole of L1: a second pair carries the guarded unbox and the long `/`, written against this
 one. That is two builds where §3 planned one; the reason is named above (the first cannot be run here before it is
 built), and it is charged to this lane.
+
+### N.2 item 4, 2026-12-11 (4:07 PM – 4:21 PM ET): the tests whose answers the table changes, restated
+
+27 test files, no new file, none skipped or weakened: each restated row pins BOTH modes (the wrapped long under
+`:wrap`, "long overflow" under `:throw`, chosen by `(vs.core/long-overflow-mode)`), or the cast's new answer, with a
+comment naming this unit, the ruling of 2026-12-11 and what the row pinned before. Where a row existed to hold the
+checked sequence's slow arm (`rung_checked_multiply_test.vs`, `rung_range_test.vs`), an exact twin over
+`java.lang.Math/multiplyExact` / `addExact` / … is added beside it, so the arm is still exercised in both modes.
+**None of them has run**: `vs.core/long-overflow-mode` does not resolve on the shipped pair, so they are red there by
+construction and are read on L1's pair. Every file is bracket-balanced (checked); the generated rows' wrapped values
+were computed and re-checked against two's-complement arithmetic.
+
+**Answers that changed** (before: `ArithmeticException` "integer overflow" in every program, unless said):
+- D1, `+ - * inc dec` past the long range (the wrapped value by default, "long overflow" under the mode):
+  `t1_raw_carry_test` (4 rows), `jit_long_rung_test` (9), `jit_long_rung_param_test` (6), `rung_checked_multiply_test`
+  (44, plus 39 exact twins), `rung_range_test` (15, plus 6 exact twins), `pkt_a2_numbers_test` (4),
+  `numerics_strings_test`, `numerics_strings_bench` (a user `+`; `vs.core/num-add` written directly wraps in both
+  modes), `jit_perf_gate_test`, `core_census_renames_test`, `ns_marker_clojure_prefix_test`,
+  `ns_marker_js_prefix_test`, `rung_door_long_test` (2), `rung_demote_split_test`, `rung_undemote_test`,
+  `seq_fold_test` (2), `c9_long_loop_test`, `vec_cursor_test`, `auto_par_scan_test` (`reduce +`), `fold_par_test`
+  (`[1 MAX -1]` folds to MAX under wrap), `collate_compiler_wat_test`, `pscr_agg_test` (2: the fused sum),
+  `l07_c1_stmt_swap_known_fn_test` (`(swap! b + 1)` at MAX stores MIN; under the mode it throws and the atom keeps
+  MAX).
+- D3, `(long 1e30)` saturates: `rung_door_long_test` (`(door-sum [1e30 0] 1)` is `Long/MAX_VALUE`; before: "Value out
+  of range for long").
+- D4, `int` wraps a long and saturates a Double: `pkt_a2_numbers_test` (`(int 2147483648)` -2147483648, `(int 2.5e9)`
+  2147483647), `fin_u7_arrays_test` (`aset-int` of 3000000000 stores -1294967296),
+  `test/xfail/eve-migration/calls/cross_ns_inline_test` (`(unchecked-multiply-int 0x1ffffffff 2)` is -2).
+- D5, `short` / `byte` wrap: `pkt_a2_numbers_test` (`(byte 128)` -128), `pkt_b3_bodies_test` `short-cast` (-32768.5 →
+  -32768, 32767.5 → 32767, NaN → 0, 15000000.5 → -7744, 32768 → -32768, -32769 → 32767; before: "Value out of range
+  for short"), `fin_u7_arrays_test` (`aset-byte` of 300 stores 44).
+- `un_mode_test.vs` `the-session-word-exists` is restated as `the-mode-reaches-the-compiler-in-its-text` (the
+  directive in analyzer.vs and in the front's compose): the design point named under "Where this differs", still the
+  coordinator's to rule.
+
+**Read and left as they are** (their answers do not change): `pkt_b3_bodies_test` `subvec-int-casts` and
+`pkt_b3_fixes_test` (an int PARAMETER's refusal, item 15), `pkt_a6a_math_test` `exact-family` (the exact functions
+throw "long overflow" in both modes; `toIntExact` "integer overflow"), `door_tuple_test` (a BigInt at `^long`).
+
+**Not restated, named:** `test/xfail/jit-backend/probe-long-rung.sh` and `probe-long-rung-param.sh` pin "integer
+overflow" in their overflow sections (4 lines). They are bash probes outside every suite; their rows are the two
+`.vs` tests above. No bash is edited or added; they read red on the pair until they are removed with the rest.
+
+**Found while restating** (none is in pair 1; each is charged to pair 2 or to the table):
+1. **The fused aggregation's table merge traps on a long overflow, in both modes, today.** macros.vs's recognizer
+   maps a `+` combiner to PSCR byte 1 ("checked +"). The row step (`pscr_merge_staged_chk`) answers 1 on overflow and
+   the fold falls back to the generic step, which is right in both modes and slow at that row. The table-merge path
+   (`pscr_merge_staged` → `pscr_combine` op 1, program_runtime.vs) is `unreachable` on overflow. Read, not run. Pair
+   2: the recognizer picks byte 3 (the wrapping combiner, `unchecked-add`'s today) for `+` / `inc` / `dec` under
+   wrap, and the merge's overflow arm deopts instead of trapping under throw. macros.vs cannot read the analyzer's
+   atom today; the mode has to be readable from there.
+2. **`unchecked-*-int`'s operand casts now wrap** (the JVM throws on an operand past the int range). It follows from
+   D4 and is written into §2.1 D4 with this entry.
+3. **`aset-int` / `aset-short` / `aset-byte` follow the cast** (clojure.core defines them over `(int val)` …), while
+   an int parameter of `subvec` / `drop` / `nth` keeps Clojure's refusal (no cast is written there). §2.1 D4 / D5.
+4. **The exact functions take the general overflow test, not E1's literal window** (`w5-emit-rung-exact` passes no
+   literal operand), so the window serves only the throw mode's `num-*x` names. Correct either way; a speed row for
+   pair 2 if `add-exact` with a literal operand reads over the JVM.

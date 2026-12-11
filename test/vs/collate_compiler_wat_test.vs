@@ -65,7 +65,13 @@
 (deftest syntax-quoted-arithmetic-is-the-towers
   (is (= 5/6 (cw-add 1/2 1/3)))
   (is (= 3 (cw-add (id 1) (id 2))))
-  (is (= "java.lang.ArithmeticException" (thrown #(cw-add (id 9223372036854775807) 1)))))
+  ;; type-system unit N (docs/type-system/UN-one-number-system.md §2.1 D1, §2.4a; John's ruling, 2026-12-11): the routed + wraps, and throws
+  ;; only under --long-overflow throw — the syntax-quoted + follows the mode exactly as a bare + does. Before:
+  ;; ArithmeticException in every program
+  (is (= (if (= :throw (vs.core/long-overflow-mode)) "java.lang.ArithmeticException" :no-throw)
+         (thrown #(cw-add (id 9223372036854775807) 1))))
+  (is (= (try (+ (id 9223372036854775807) 1) (catch ArithmeticException _ :threw))
+         (try (cw-add (id 9223372036854775807) 1) (catch ArithmeticException _ :threw)))))
 
 ;; A5 × D3 (vs-quote): the quoted datum keeps its reader metadata, and a backtick inside it is its expansion
 (deftest a-quoted-datum-keeps-its-meta-and-its-backtick-expands
