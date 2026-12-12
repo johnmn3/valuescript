@@ -229,7 +229,7 @@ the point estimate (`frame-create` and `frame-count` read 27, not 34; other name
 amendment's and the seventh's headers said 11:59 and 11:31 PM, misread; their commits are 11:53:22 and 11:30:28 PM.)
 The section is analyzer.vs:7550-9721.
 
-**Amended 2026-12-12, 12:12 AM ET, before the source edit** (step 2; source only): a ninth batch, 16 rows, so the
+**Amended 2026-12-12, 12:11 AM ET, before the source edit** (step 2; source only): a ninth batch, 16 rows, so the
 roster has 211. Each is a name the corpus calls bare and no corpus file defines: an intern-table leaf (intern.vs's
 rows; analyzer.vs names them "a runtime leaf of the intern table") or one of the emitter's heap-class tests
 (jit_wasm.vs `w5-intrinsic-callee?`, :19318). Each is keyed bare and declared from its lowering in backend.vs. Class
@@ -244,10 +244,11 @@ bytes followed by b's bytes", runtime.vs:1571-1580). Expected before the run, fr
 core.vs (`ref-instance?` read 24; `js-array?` 3 and `quote-not-object?` 4 text calls at 1.12 a call, about 8) falls by
 about 32, from 3,992 to about 3,960, and by no less than 24. reader.vs (`skip-sentinel?` 8, `reader-array?` 8,
 `eof-sentinel?` 6; `js-string?` 3, `js-nan?` 2, `splice-marker?` 2 text calls at that file's 22/14 = 1.57 a call,
-about 11) falls by about 33, from 151 to about 118, and by no less than 22. analyzer.vs has 69 text calls
-(`polymorphic-count` 25, `js-string?` 21, `string-ends-with?` 10, `string-concat-3` 7, `js-array?` 3, `object-or-form?`
-3), none in r16's top 12 (the twelfth read 47); at 1.0–1.6 a call it falls by 69 to 110, from 4,428 to between 4,318
-and 4,359. macros.vs calls none: 166, unchanged. `cons-instance?`, `lazy-seq-instance?` and `quote-array?` have no
+about 11) falls by about 33, from 151 to about 118, and by no less than 22. The analyzer.vs the scans read (the
+copy every run since §20 has read, fixed for comparability; the tree's has 69) has 65 text calls (`polymorphic-count`
+25, `js-string?` 18, `string-ends-with?` 9, `string-concat-3` 7, `js-array?` 3, `object-or-form?` 3), none in r16's
+top 12 (the twelfth read 47); at 1.0–1.6 a call it falls by 65 to 104, from 4,428 to between 4,324 and 4,363
+(corrected before the run, 12:13 AM: the first count, 69, was of the tree's copy). macros.vs calls none: 166, unchanged. `cons-instance?`, `lazy-seq-instance?` and `quote-array?` have no
 corpus call, so no scan moves for them. Each of the 16 names counts 0 after. The run counts each file's batch names
 under the 195-row roster first, then under the 211-row one. Four new pins (60): `ref-instance?`, `polymorphic-count`
 and `eof-sentinel?` of a parameter (`effect 1 -` · `own 1 b -> scalar`), and `string-concat-3` of three
