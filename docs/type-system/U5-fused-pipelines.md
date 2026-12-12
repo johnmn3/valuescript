@@ -898,7 +898,7 @@ landing.
   compile time, is a measurement for the probe pair, not an estimate made here.
 - Green: unit 7's record check (TS-U5.6), not a VS test.
 
-**The probe pair's change list (rule 22), frozen 2026-12-11 11:35 PM ET at `ts/unit-5` `c0a9a26ee`.** One link carries
+**The probe pair's change list (rule 22), frozen 2026-12-11 11:30 PM ET at `ts/unit-5` `c0a9a26ee`.** One link carries
 all of it. The build is `vs build --link <work>` (procedure.md §1 step 7): the harvest of the stale set by the current
 dev image and its records check, the kernel ports' re-encode, the linkstream and one link. Nothing below is built yet.
 
@@ -925,7 +925,7 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
     `src/vs/toolchain`. So an edit of `records.vs` recompiles `session-start.wasm` (vs-build.vs 264–272, 1590–1600).
     The coordinator read this, and it is confirmed here by reading, not running. The probe log shows the recompile as
     `<work>/ss.log`.
-  - Corrected 2026-12-11 11:55 PM ET. This list first said only `VS_UPGRADE=1` brings it in, from the front's own
+  - Corrected 2026-12-11 11:49 PM ET. This list first said only `VS_UPGRADE=1` brings it in, from the front's own
     launch rule (aot/vs.c 2814–2825). That rule is the front's; the build compiles its own session tool.
 - **Where the `Q` rows come from, and what that leaves out of this build.**
   - Only a session running the new `boot.vs` writes `Q` rows: `pl-rows-arm!` / `pl-rows-take` and tag 81.
