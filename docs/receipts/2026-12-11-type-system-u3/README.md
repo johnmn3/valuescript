@@ -1151,3 +1151,70 @@ analyzer.vs:7550-9688 with no old `eo-bind`):
 - The four scans equal §23's exactly (the SCAN and UNK rows, timings aside): core.vs 4,666 unknown calls, `any` 2,431,
   "pure" 386; reader.vs 151, macros.vs 170, analyzer.vs 4,429; the cell map's four summary lines unchanged. A
   binding's value changes no callee's resolution, as the amendment expected.
+
+## 25. A seventh batch: 35 rows, and three names the "Not rows" list had wrong
+
+Source only, as §17 to §23. The spec's 11:31 PM ET amendment (`dae4ed0a7`) held the expected delta before the source
+edit; the rows and pins are `4a6473e52`. Each row names the kernel body it was declared from (program_runtime.vs at
+`4a6473e52`; an export `{:export "prog:vs.core/<name>"}`, or a ground row `["u.f<n>" "<name>" "<fn>"]`):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `rt-vec-in?` :33609, `rt-finite?` :30155, `rt-bool?` :30148, `rt-float?` :30142, `rt-int32?` :30139, `rt-mfn?` :31670, `rt-regex?` :33624, `rt-ns?` :92062, `rt-xf?` :30214, `rt-seqview?` :29914, `rt-map-entry?` :91915, `rt-bin?` :94745, `rt-long?` :91841, `rt-cons?` :92098, `rt-vfn?` :30285, `rt-tuple?` :91839, `rt-array-map?` :91910, `rt-same?` :95596 | `box_bool` of a read: an index below `vec_count`; `$isfin_raw` (a negative handle traps: partiality); a tag word at +0 (`$rgxp`, `$nspp`, `$binp`, `$vfnp`, `$fobjp` + 'mfn '); `$seqp`, `$mentp`, `$lngp`, `$cons_listp`, `$tupp`, `$aord_live` (header fields read); identity |
+| 1 | `rt-ch-code` :30087, `rt-bin-len` :94763, `rt-xf-kind` :30218, `rt-trunc-div` :29892, `rt-str-find-last` :33580, `rt-isint?` :30153, `rt-fc` :33592 | a word read boxed by `cbox_i32` (a value of another kind is refused: a trap or the cast's exception, partiality); `$cpnum` of the truncated quotient; `$cs_find_last`'s index; `$isint` (a BOOL); `$fc`, the body `scope-form-count`'s ground row binds |
+| 1 | `type-byte` (bare), `vs.core/alength` | ground rows :96679 → `$k7tb` (:9518 → `$k7tb0` :9501, a type byte read) and :96634 → `$alen` (:8989 → `$len_any` :8944: a builder's, a form's, a string's or a vector's count; a value with none is refused with `count`'s exception) |
+| 2 | `vs.core/aget`, `rt-fnth` :33593, `rt-xf-arg` :30219, `rt-ns-name` :92064 | ground row :96807 → `$aget1` (:12193: an element of a builder, a form or a kernel vector, nil past the end); `$fnth` (`form-nth`'s body); the descriptor's argument slot (+20); the namespace's name slot (+24) |
+| 3 | `rt-map-entry` :91914 | `$ment`: a new two-element vector, k and v pushed into it |
+| 6 | `rt-sorted-map0` :23647, `rt-sorted-set0` :23652 | `$khm0`, a new empty map, its flag byte (+325) set |
+| 16 | `rt-volatile-new` :31514 | `$katom_mint`, header written, the slot holds v (`tally_hold`), as `rt-atom-new`'s `$katom` |
+
+**A correction to the spec's "Not rows".** It said `aget` / `alength` were host and emitter spellings with no `prog:`
+export, and `type-byte` had none. True of the export, but each has a ground row, and §20 named the ground rows as the
+discriminator (`grep -n '\["u\.[a-z0-9]*" "aget" ' program_runtime.vs`). Searched the same way: `i32`, `i64`,
+`frame-slot-offset`, `frame-count` and `line-view?` have no ground row, so they stay as the spec lists them. A
+program's `aget` is not the ground row: core.vs's `prog--aget--2` (:10028) reads it through `rt-aget-door`, a map's
+`-c2-get3` and an AIOOBE check. So `aget` and `alength` are keyed `vs.core/` (a bare call in `vs.core` reaches them
+through `eo-bare-class`), not bare. `type-byte` is an intern-table leaf (intern.vs:381; analyzer.vs `"a runtime leaf of
+the intern table"`) and is keyed bare, as `form-count` is.
+
+Left out, each for its body: `rt-set-assoc`, `rt-map-dissoc`, `rt-coll-map-has?` (`$scanon` orders a sorted root by
+its comparator, which may be a program fn); `rt-hm-get3` (its sorted and keyword legs, not read through); `rt-vpop` (`$pg_vec_pop`, a `$pm_enter`
+retry loop, not read through); `rt-byte` (`$mklit` makes a 1-byte text leaf; what `byte` answers there is not read); `rt-str-hash32`
+(`$str_flat`, not read); `rt-dbl-bits` (`$dbl_cache`, a cache this vocabulary has no name for); `rt-setof` (`$setof`
+over a seqable, not read for a lazy argument); `rt-clo?` (`closures/clo-is`, not read).
+
+**The session check** (`session-roster187.txt`; one fresh session, 11:40:49–11:49:08 PM ET, rc 0, 499 s, no native
+compile; the section exactly as in the tree, lines 7550–9711). A first attempt (11:32:38–11:40:33 PM ET, 475 s) is
+void: the scratch request file dropped its header's `(defn make-list …)` line, three section forms did not load, and
+the rest failed after them. A scratch-driver error, not the product's; charged here as 475 s lost.
+
+- effect rows 13 deftests / 184 assertions (the roster's 53), ownership 6 / 35, the cell map's 9: **228 passed, 0
+  failed**, no E row, as expected. The five pins held as written: `(vs.core/aget a i)` is `effect 2 -` · `own 2 b,b
+  -> alias:0.*`; `rt-map-entry` `effect 2 alloc` · `own 2 c,c -> fresh`; `rt-volatile-new` `effect 1 alloc` · `own 1
+  c -> fresh`; `rt-sorted-map0` `effect 0 alloc` · `own 0 - -> fresh`; a bare `(type-byte x)` in `u3.leaf` `effect 1
+  -` · `own 1 b -> scalar`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 152 → 187 rows | 4,666 → **4,202** | 933 → 898 | 2,431 → **2,395** of 2,837 | 386 → **419** |
+| macros.vs | 170 → **166** | 72 → 70 | 435 | 197 |
+| analyzer.vs | 4,429 → **4,428** | 619 → 618 | 1,006 | 446 |
+| reader.vs | 151, unchanged | 78 | 54 | 24 |
+
+- **The names, counted exactly** (`eo-unk-count`, before → after): all 35 read 0 after. Before: `aget` 123, `alength`
+  84, `type-byte` 44, `rt-vec-in?` 18, `rt-str-find-last` 11, `rt-bool?` 11, `rt-xf-arg` 10, `rt-ns-name` 10, and 27
+  more with 1 to 9 each (`session-roster187.txt` §2): 464 in all. The fall is exactly 464, so no other name moved.
+- **Against the expectation, core.vs fell by more than expected** (about 446): by 464, so the expectation was low by
+  18. The premise for excluding five names was wrong. `rt-int32?`, `rt-ns?`, `rt-bin?`, `rt-array-map?` and `rt-fc`
+  are the first names of their `declare`s, so the scan driver registers them and calls resolve to `vs.core/<name>`.
+  The spec assumed, from §23's `rt-struct-alloc-t`, that such calls read 0. They read 24: `eo-var-verdict`
+  (analyzer.vs) answers through `f1-qverdict`, which says "pure" for four `vs.core/` names only (`rt-typed-t`,
+  `rt-struct-alloc-t`, `rt-struct-set-mut`, `rt-struct-get`). Without a verdict the call is unknown. The other 27
+  `rt-` names read 189 for 169 text calls (1.12 a call, against §17's 1.156).
+- **macros.vs and analyzer.vs moved by a few calls, as expected**, though by names the expectation did not name:
+  macros.vs calls `vs.core/rt-int32?` three times and `vs.core/rt-ch-code` once (:6121-6122, :6741, :6743), and
+  analyzer.vs calls `vs.core/rt-ch-code` once (:15941). Their `aget` (macros.vs 6) is keyed `vs.macros/`, so it is
+  unchanged, as expected.
+- The scan's "top" column fell 466 → 444.

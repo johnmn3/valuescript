@@ -198,7 +198,13 @@ Expected before the run, from r13's scan (`aget` 123, `alength` 84, `type-byte` 
 after. Entries holding `any` fall (2,431 now); reader.vs, macros.vs and analyzer.vs change by a few calls at most
 (macros.vs reads `aget` 6 times, keyed bare there, so unchanged). Five new pins in `the-intrinsic-roster` (53): an
 element (`alias:0.*`), a map entry and a volatile (new blocks holding their arguments), an empty sorted map
-(`effect 0 alloc`), and the bare `type-byte` (a scalar). 228 assertions pass.
+(`effect 0 alloc`), and the bare `type-byte` (a scalar). 228 assertions pass. Measured (11:40:49–11:49:08 PM ET,
+499 s; receipt §25): core.vs 4,666 → 4,202, a fall of 464, exactly the 35 names' readings before. That is inside the
+band and 18 above the point estimate: the five first names of `declare`s read 24, not 0, since `f1-qverdict` answers
+"pure" for four `vs.core/` names only and these are not among them. `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs
+170 → 166 and analyzer.vs 4,429 → 4,428 (`vs.core/rt-int32?` and `vs.core/rt-ch-code` calls there); reader.vs
+unchanged; 228 passed, 0 failed. A first attempt was void (a scratch request file missing a line; 475 s lost). The
+section is analyzer.vs:7550-9711.
 
 ## 0. The unit
 
@@ -546,9 +552,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 152 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 187 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the last 5). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the last 35). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -626,15 +632,24 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      field, the struct answered) reads as F1's gate reads it: the frame's own block, its writes masked, its fields
      consumed into a fresh result.
 
+     A seventh batch (receipt §25): 1 — the `box_bool` tests `rt-vec-in?`, `rt-finite?`, `rt-bool?`, `rt-float?`,
+     `rt-int32?`, `rt-mfn?`, `rt-regex?`, `rt-ns?`, `rt-xf?`, `rt-seqview?`, `rt-map-entry?`, `rt-bin?`, `rt-long?`,
+     `rt-cons?`, `rt-vfn?`, `rt-tuple?`, `rt-array-map?`, `rt-same?`, `rt-isint?`; the readers `rt-ch-code`,
+     `rt-bin-len`, `rt-xf-kind`, `rt-trunc-div`, `rt-str-find-last`, `rt-fc`; the bare intern-table leaf `type-byte`
+     (its ground row binds `$k7tb`) and `vs.core/alength` (`$alen`, a count, refused as `count`'s) · 2 —
+     `vs.core/aget` (`$aget1`, an element, nil past the end), `rt-fnth`, `rt-xf-arg`, `rt-ns-name` · 3 —
+     `rt-map-entry` (a new entry holding k and v) · 6 — `rt-sorted-map0`, `rt-sorted-set0` · 16 — `rt-volatile-new`.
+     `aget` and `alength` are keyed `vs.core/`: a program's `aget` is core.vs's `prog--aget--2`, not the ground row.
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
      vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
-     first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` are host and emitter spellings with no
-     `prog:` export (this said `__vs-strConcat` too until §20: it has no export, but a ground row binds it);
-     `__vs-jsConcat` is analyzer.vs's own `defn` below its callers (a forward reference); `type-byte`, `line-view?`,
-     `i64` and the `frame-*` slot leaves have no `prog:` export; `rt-epoch-unpin` leaves the thread's reader pin, a
+     first use (a forward reference, `any` by §2.1); `i32`, `i64`, `line-view?` and the `frame-*` slot leaves are host
+     and emitter spellings with no `prog:` export and no ground row (this said `__vs-strConcat` too until §20, and
+     `aget`, `alength` and `type-byte` until §25: each has no export, but a ground row binds it); `__vs-jsConcat` is
+     analyzer.vs's own `defn` below its callers (a forward reference); `rt-epoch-unpin` leaves the thread's reader pin, a
      cell this vocabulary has no name for; `prog-h-class-name`, `prog-h-iface-method` and `prog-h-tuple?` are core.vs
      `defn`s called mostly above their definitions (forward references); `rt-atom-meta-get` reads an atom's metadata
      map, a part of the atom no class reads (class 12's `@` is its value).
@@ -649,7 +664,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54. core.vs,
      105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291. core.vs, 112 → 147 (receipt
      §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
-     core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386.
+     core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386. core.vs, 152 → 187
+     (receipt §25): 4,666 → 4,202, `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs 170 → 166; analyzer.vs 4,429 →
+     4,428.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
