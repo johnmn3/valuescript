@@ -207,6 +207,9 @@
         "(defn av [b] (vs.core/rt-accvec b))\n"
         "(defn sym2 [n m] (vs.core/rt-mksym2 n m))\n"
         "(defn c0 [f] (vs.core/rt-call0 f))\n"
+        "(defn sc [a b] (vs.core/__vs-strConcat a b))\n"
+        "(defn from [c i] (vs.core/rt-seq-from c 1 i))\n"
+        "(defn atm [v] (vs.core/rt-atom-new v))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -249,6 +252,11 @@
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/av"))))
   (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sym2"))))
   (is (= #{0} (:latent (:effect (an/eo-summary-arity leaf-sums "u3.leaf/c0" 1)))))
+  ;; the third batch: the bridge's concatenation is a new string, a seq from an index holds what it views (as `drop`
+  ;; does), and a new atom holds its value (as `atom` does)
+  (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc"))))
+  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/from"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/atm"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

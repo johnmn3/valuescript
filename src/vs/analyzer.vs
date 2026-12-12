@@ -8193,6 +8193,10 @@
 ;;     (box_bool), rt-seqkind / rt-seqn / rt-hof-len (cbox_i32), rt-str-find ($rt_str_find: an index or nil) ·
 ;;     3 — rt-accvec ($accvec: a new kernel vector of the builder's items) · 6 — rt-mksym2 ($mksym2: a marker
 ;;     string) · 17 — rt-call0 ($pcall0).
+;; The third batch: 1 — rt-sym? / rt-set? / rt-kw? (box_bool), num-ge ($pcmpf), rt-char-of-code ($ch_of_cp: a char,
+;;     read as `char` is) · 3 — rt-seq-from ($seq_from: a view of the collection, or a copy of its items) · 6 —
+;;     __vs-strConcat (its ground row binds $scat, rt-scat's body), rt-list0 ($pg_list_create) · 16 — rt-atom-new
+;;     ($katom: a new atom holding its argument, as `atom`).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8226,8 +8230,9 @@
     (or (= nm "vs.core/num-sub") (= nm "vs.core/num-mul") (= nm "vs.core/num-lt") (= nm "vs.core/num-band")
         (= nm "vs.core/rt-floor-div") (= nm "vs.core/rt-num") (= nm "vs.core/rt-num?") (= nm "vs.core/rt-str?")
         (= nm "vs.core/rt-text?") (= nm "vs.core/rt-lazy?") (= nm "vs.core/rt-seqkind") (= nm "vs.core/rt-seqn")
-        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find")) 1
-    (= nm "vs.core/rt-accvec") 3
+        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find") (= nm "vs.core/rt-sym?") (= nm "vs.core/rt-set?")
+        (= nm "vs.core/rt-kw?") (= nm "vs.core/num-ge") (= nm "vs.core/rt-char-of-code")) 1
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
         (= nm "vs.core/rt-struct-get")) 2
@@ -8241,7 +8246,8 @@
         (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
         (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
-        (= nm "vs.core/rt-mksym2")) 6
+        (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")) 6
+    (= nm "vs.core/rt-atom-new") 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     (= nm "vs.reader/make-reader") 16
     (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23

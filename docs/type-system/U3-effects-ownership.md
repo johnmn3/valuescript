@@ -91,6 +91,17 @@ PM ET): 7,284 → 6,228, a fall of 1,056 (the 17 names' 1,052 and a net 4 elsewh
 2,554 of 2,837, "pure" 203 → 267; the other three files unchanged; the three test files' 203 assertions pass. The
 section is analyzer.vs:7550-9602, so a line this spec cites past :7549 now sits 2,053 lines lower.
 
+**Amended 2026-12-11, 10:00 PM ET** (source only; no harvest; main `7624616a919` merged as `f3e87b710`): a third
+batch, 9 rows, so the roster has 105 (§3 step 2). The order slipped once: the rows and their pins were written a few
+minutes before this paragraph, but before any run. Expected before the run, from receipt §19's after list (core.vs
+read as `vs.core`, 6,228 unknown calls): the 9 names account for 460 of them (`__vs-strConcat` 133, `rt-sym?` 46,
+`rt-set?` 43, `num-ge` 43, `rt-atom-new` 41, `rt-seq-from` 40, `rt-char-of-code` 39, `rt-kw?` 38, `rt-list0` 37), so
+about 5,768 remain, net of what the new readings walk. reader.vs's 160 falls by its 9 `vs.core/rt-char-of-code`
+calls to about 151. macros.vs (172) and analyzer.vs (4,438) name none of the 9 in their printed lists, which the
+session cuts at the smallest count shown (3 and 47), so they move by at most what sits below the cut. Two names of
+the list are left out: `rt-struct-set-mut` (39) and `rt-acc-set` (42) write a field of their first argument in place
+and store a value there, a reading no class has (§3 step 2).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -431,8 +442,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 96 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
-     first 43 was read from, §17 the next 24, §18 the next 12, §19 the last 17). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+   - **The intrinsic roster has 105 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+     first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the last 9). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -477,13 +488,25 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `rt-seqn`, `rt-hof-len`, `rt-str-find`; 3 — `rt-accvec` (a new vector of the builder's items, which holds
      them); 6 — `rt-mksym2`; 17 — `rt-call0`.
 
+     A third batch (receipt §20): 1 — `rt-sym?`, `rt-set?`, `rt-kw?` (`$box_bool`), `num-ge` (`$pcmpf`, as
+     `num-lt`), `rt-char-of-code` (`$ch_of_cp`: a char, read as `char` is; a cast refused is partiality); 3 —
+     `rt-seq-from` (`$seq_from`: the seq itself from 0, else a view of it or a copy of its items, read as `seq` and
+     `drop` are); 6 — `__vs-strConcat` (no `prog:` export, but its ground row binds `$scat`, `rt-scat`'s body: a new
+     string from the two arguments' texts; a class it cannot render traps, which is partiality), `rt-list0`
+     (`$pg_list_create`); 16 — `rt-atom-new` (`$katom`: a new atom holding its argument, as `atom`). Left out:
+     `rt-struct-set-mut` (`$sst_put`) and `rt-acc-set` write a field of their first argument in place and store a
+     value there; class 4 reads an update that answers a new or reused block, and no class reads a field written in
+     place, so they stay unknown until one does.
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
      vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
-     first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` / `__vs-strConcat` are host and
-     emitter spellings with no `prog:` export.
+     first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` are host and emitter spellings with no
+     `prog:` export (this said `__vs-strConcat` too until §20: it has no export, but a ground row binds it);
+     `__vs-jsConcat` is analyzer.vs's own `defn` below its callers (a forward reference); `type-byte`, `line-view?`,
+     `i64` and the `frame-*` slot leaves have no `prog:` export.
 
      Measured over analyzer.vs at `33b8180c6` (receipt §11 and §14), no roster → twelve rows → 43: calls read as an
      unknown callee 18,260 → 10,586 → 4,460; entries holding `any` 1,435 → 1,311 → 1,019 of 1,519; entries
@@ -593,7 +616,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
 
 | file | gaps | deftests (what each asserts) | green at |
 | --- | --- | --- | --- |
-| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: twenty leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, a builder pushed and sealed in one frame, a leaf handed to `mapv`, and core.vs's kernel rows (a constant, a test, a sum, an item, an assoc, a concatenation) — and a call through `vs.core/rt-call1`'s `:latent` `#{0}` with no `:any`; `a-bare-leaf-reads-its-namespaces-row`: a bare `make-vector` noted in `vs.analyzer` reads `vs.analyzer/make-vector`'s row, and in another namespace is `any`; `a-bare-core-leaf-reads-vs-cores-row`: the same for a bare `rt-passoc` in `vs.core` | steps 2, 4, 5 |
+| `u3_effect_rows_test.vs` | TS-U3.1 TS-U3.2 TS-U3.8 | `representative-rows`: the label sets of arithmetic, `conj`, `println`, `throw`, `future`, a cell read / write through a param; `cells-through-params-and-vars`: `[:w [:p 0 :code]]`, `[:w [:g "u3.eff/counter"]]`; `latent-rows-instantiate-at-the-call`: `(mapv f xs)` latent `#{0}`, `(mapv inc xs)` `#{:alloc}`, a pure user defn's caller is pure; `unknown-callees-are-any`: a forward reference, a `^:dynamic` and a `^:redef` callee, a local call head; `a-frame-local-cell-is-masked`: q-vol's row has no cell label; `multi-arity-rows-are-per-arity`; `the-gates-answers-are-reproduced` (rewritten 2026-12-11 from `purity-infer-answers-are-reproduced`: `inferPurity` traps on the shipped pair, receipt §9): a 19-form table, each row asserting `f1-purity`'s own answer and the projection's equality to it; `the-deliberate-differences`: the reduce over a range and the masked cell; `summary-lines-round-trip`; `the-line-text-is-fixed`: emit!'s two lines exactly; `the-intrinsic-roster`: twenty leaf callers' lines exactly — readers, an element, a new string, a new builder, a push, a seal, a builder pushed and sealed in one frame, a leaf handed to `mapv`, and core.vs's kernel rows (a constant, a test, a sum, an item, an assoc, a concatenation, the bridge's concatenation, a seq from an index, a new atom) — and a call through `vs.core/rt-call1`'s `:latent` `#{0}` with no `:any`; `a-bare-leaf-reads-its-namespaces-row`: a bare `make-vector` noted in `vs.analyzer` reads `vs.analyzer/make-vector`'s row, and in another namespace is `any`; `a-bare-core-leaf-reads-vs-cores-row`: the same for a bare `rt-passoc` in `vs.core` | steps 2, 4, 5 |
 | `u3_ownership_test.vs` | TS-U3.3 TS-U3.6 | `param-modes-and-results`: borrowed / consumed / shared and fresh / reuse / alias / scalar on eight small defns; `a-recursive-group-reaches-a-fixed-point`; `binding-classes`: `:local` (a cell), `:read-sink` (a literal read, a map passed to a borrowing user callee), and the negatives `:shared` — captured by a closure, stored in an atom, passed to an unseen (declared, later defined) callee, returned, handed to a future, passed to a `^:dynamic` callee; `a-returned-binding-makes-a-fresh-result`; `own-of-and-param-use` (unit 5's contracts); `every-fn-answers-clojures` | step 3 |
 | `u3_in_place_test.vs` | TS-U3.4 TS-U3.7 | `an-owned-conj-chain-allocates-once`: a loop seeded by a `:fresh` user call allocates no more blocks than the hand transient floor (+4); `an-fbip-helper-updates-in-place`: a `[:reuse 0]` helper carried in a loop, the same bound; `a-shared-seed-stays-persistent`: the seed read after the loop is unchanged and the loop allocates more than the floor; `drops-balance-through-a-user-callee` and `a-user-supersession-keeps-one-version`: `vs.memstat` laps, ≤ 64 B kept an iteration (lu_frees_test's bound, its rows' reason); `a-dropped-pairs-element-survives` | steps 6, 7 |
 | `u3_cell_map_test.vs` | TS-U3.5 TS-U3.6 TS-U3.9 | `modi-shape-answers-clojures` (all shapes, all negatives); `the-modi-state-is-local`: `eo-binding-classes` gives F `:local` in the constructor-built, helper-threaded shape; `the-modi-shape-leaves-the-heap`: its 10,000 steps allocate under half of the captured twin's; `helpers-past-escs-reach`: a helper with loop / recur, a six-deep chain, a recursive helper, each under half its captured twin; `the-frame-local-rows-hold`: q-vol and the cell map `< 100` allocations for 10,000 writes (escape_analysis_test's own pins, kept); `shared-state-keeps-its-cells`: captured, stored, unseen callee — each allocates more than the local shape (a catch that reads F is pinned by its answer); `a-redefined-helper-runs-as-written`: under with-redefs of a helper, the rewritten site answers what its never-rewritten twin answers (whether with-redefs reaches a directly linked call is the ABI's question, analyzer.vs:23193-23194) | steps 8, 9 |
