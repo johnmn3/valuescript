@@ -802,6 +802,20 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions. The
    rows at the wrap edges and over the corpus's definitions agree only after unit N, because today's compiler throws
    on long overflow and the corpus answers JavaScript's numbers (§6).
+   **The seed rows, 2026-12-12**, `bin/vs run test/xfail/type-system/u6/vsm_differential_test.vs` on this box, each
+   line read off its own run:
+   - Before the fixes below, the line was agree 119, no-claim 40, cost-bug 19.
+   - 1:58-2:04 AM ET, with the observer reading its arguments before its first lap (§2.6) and the translator writing
+     `dotimes` (step 5): `VSM-DIFF: rows 7 agree 139 throws 0 no-claim 20 model-bug 1 cost-bug 6 resource 0`.
+   - 2:16-2:21 AM ET, with the carry (`(cast 4 loop)`, §2.3): cost-bug 0. The six had been `eve.bin/varint-len` past
+     i32.
+   - 2:26-2:32 AM ET, with the map rules (§2.3 Maps): `VSM-DIFF: rows 7 agree 159 throws 0 no-claim 0 model-bug 1
+     cost-bug 0 resource 0`; 18 passed, 3 failed. The three failures are unit N's. `(+ 65536 Long/MAX)` throws
+     `ArithmeticException` on the machine and wraps in the model (the model-bug), and `overflow-wraps` fails for the
+     same reason.
+   The model's key hash was checked first, 2:24-2:26 AM ET, against the kernel's own `rt-xxh3-128!` over the same
+   canonical bytes: 18 keys of 3 to 16 bytes, equal byte for byte. `vsm_model_test`'s `a-keys-hash-is-the-kernels`
+   pins it.
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
    green on this step alone. **Begun 2026-12-11** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
    group 1 (`VsM.Own`, `VsM.Row`, the `VsM.Ty`/`VsM.Tys` mutual block with P3 §5.2's names and PLAN §4's collections,
@@ -1024,10 +1038,10 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | --- | --- | --- |
 | theorem groups proved (`axioms-of` empty) | 0 of 5: nothing is stated in the tree (`grep -rl VsM src toolchain scripts` matches only three prebuilt `module.so` binaries under `src/engine/aot/prebuilt/`, no source) | `bin/vs prove` (the `VSM-PROVE:` line) |
 | corpus definitions VsM translates / refuses, by reason | unmeasured: phase 0 receipt. Read over the corpus after unit N: before it, a marked definition translates, but its compiled numbers differ from the model's, so the corpus differential waits for unit N | `bin/vs prove --census` (`VSM-CENSUS: defs <n> translated <t> refused <reason> <k> …`) |
-| the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
-| the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
+| the differential verdicts | the seed rows, 2026-12-12 2:32 AM ET: `rows 7 agree 159 throws 0 no-claim 0 model-bug 1 cost-bug 0 resource 0`. The model-bug is the wrap row, which waits on unit N (step 6) | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
+| the per-scope allowance | `VSM-SCOPE-ALLOWANCE: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0`, 2026-12-12 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | 873 of 873 declarations accepted (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 1053 of 1053 declarations accepted, no axiom, exit 0 (2026-12-12, at `ced4a8e6d`). Before: 873 of 873 (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
