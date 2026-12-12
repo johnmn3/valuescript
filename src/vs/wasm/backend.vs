@@ -2772,7 +2772,10 @@
         ;; T1 (jw/w5-emit-recur): a recur of a T1 loop's rung copy leaves for the bail landing when the door set the bail value
         ts (jw/w5-t1-slot env)
         rels (if (and (>= ts 0) (jw/w5-hold-in? slots ts))
-               (cu/form-conj rels (cu/dsl-list3 'wasm/br-if 't1-bail (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1))))
+               (cu/form-conj rels (cu/dsl-list3 'wasm/br-if 't1-bail
+                                                (if (= (jw/w5-t1-k env) 2)   ;; THE K-CARRY: either carry's bail value leaves
+                                                  (cu/dsl-list3 'wasm/bit-or (lsym (jw/w5-t1-bx-j mb env 0)) (lsym (jw/w5-t1-bx-j mb env 1)))
+                                                  (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1)))))
                rels)]
     (if (= (cu/form-count rels) 0)
       (cu/dsl-list2 'wasm/br lbl)
@@ -2800,10 +2803,10 @@
   "w5-emit-t1-door-d: THE DOUBLE DOOR's arm — the f64 carry, then x boxed into t; a Long (d-long-test) read as its long and
    converted, a Double (d-dbl-test) read as its f64, anything else the node's own row over the boxed carry and t, its answer held
    into the bail local and 0.0 in x's place; then f64.add / f64.sub (d-dbl-op)"
-  [cx node env op]
+  [cx node env op j]
   (let [mb (cx-mb cx)
-        lc (lsym (jw/w5-t1-carry mb env))
-        lbx (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1))
+        lc (lsym (jw/w5-t1-carry-j mb env j))
+        lbx (lsym (jw/w5-t1-bx-j mb env j))
         t (lsym (jw/w5-mmap-scratch mb))
         noff (jw/-wcoff node)]
     (when (< noff 0) (gap! "w5-emit-t1-door: the callee leaf"))
@@ -2811,7 +2814,7 @@
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-dbl-op op lc
                          (cu/dsl-list3 'wasm/do
-                                       (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot env))) env host-type)))
+                                       (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env host-type)))
                                        (cu/dsl-list6 'wasm/if :- :f64 (d-long-test t)
                                                      (cu/dsl-list2 'wasm/f64-convert-i64 (d-lng-of t))
                                                      (cu/dsl-list6 'wasm/if :- :f64 (d-dbl-test t)
@@ -2822,11 +2825,10 @@
   "w5-emit-t1-door-l: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
    any representation (d-long-test, THE LONG ARM) read as its long, anything else the node's own row over the boxed carry and t, its answer held (the frame's
    hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
-  [cx node env op]
+  [cx node env op j]
   (let [mb (cx-mb cx)
-        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
-        lc (lsym carry)
-        lbx (lsym (+ carry 1))
+        lc (lsym (jw/w5-t1-carry-j mb env j))
+        lbx (lsym (jw/w5-t1-bx-j mb env j))
         ti (jw/w5-mmap-scratch mb)
         t (lsym ti)
         noff (jw/-wcoff node)]
@@ -2835,7 +2837,7 @@
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-long-checked cx node op lc
                       (cu/dsl-list3 'wasm/do
-                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot env))) env host-type)))
+                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env host-type)))
                                     (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
                                                   (d-lng-of t)
                                                   (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
@@ -2844,7 +2846,8 @@
 (defn d-t1-door
   "w5-emit-t1-door: the Double door under jw/w5-t1-dbl? (d-t1-door-d), else the long door (d-t1-door-l)"
   [cx node env op]
-  (if (jw/w5-t1-dbl? env) (d-t1-door-d cx node env op) (d-t1-door-l cx node env op)))
+  (let [j (jw/w5-t1-door-j node env)]
+    (if (jw/w5-t1-dbl-j? env j) (d-t1-door-d cx node env op j) (d-t1-door-l cx node env op j))))
 
 (defn d-emit-t1-loop
   "w5-emit-t1-loop: `(block :- :i32 (block t1-bail (set! bail 0) <the rung copy> (br out)) <the boxed copy, THE BAIL ENTRY>)`
@@ -2855,17 +2858,33 @@
    a rung copy, and a landing is outside its bail block"
   [cx node env a]
   (let [mb (cx-mb cx)
-        s (jw/-vnth (jw/w5-loop-slots node) a)
-        e1 (if (jw/w5-t1-plan-dbl? node env a) (jw/w5-t1-env-d env s) (jw/w5-t1-env env s))   ;; THE DOUBLE DOOR: the f64 carry
-        carry (jw/w5-t1-carry mb e1)
-        bx (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1)
+        slots (jw/w5-loop-slots node)
+        as (jw/w5-t1-host-idxs (jw/w5-loop-mts node env) (jw/nbinds node))
+        k (jw/-vcount as)
+        e1 (jw/w5-t1-plan-env node env as)   ;; THE DOUBLE DOOR / THE K-CARRY: each carry at its own type
+        s (jw/-vnth slots a)
+        s1 (if (= k 2) (jw/-vnth slots (jw/-vnth as 1)) -1)
+        bx (jw/w5-t1-bx-j mb env 0)
         out (cu/fresh-label "T")
-        tok (jw/w5-t1-remap-on mb s carry)
+        tok (jw/w5-t1-remap-on mb s (jw/w5-t1-carry-j mb e1 0))
+        tok1 (if (= k 2) (jw/w5-t1-remap-on mb s1 (jw/w5-t1-carry-j mb e1 1)) -1)
         rung (cu/pair-form (d-emit-loop-at1 cx node e1 host-type))
+        _ (when (= k 2) (jw/w5-t1-remap-off mb s1 tok1))
         _ (jw/w5-t1-remap-off mb s tok)
-        land (cu/pair-form (d-emit-loop-at2 cx node env host-type bx a))]
+        zero (if (= k 2)
+               (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! (lsym bx) 0) (cu/dsl-list3 'wasm/set! (lsym (jw/w5-t1-bx-j mb env 1)) 0))
+               (cu/dsl-list3 'wasm/set! (lsym bx) 0))
+        fix (fn [j] (let [lb (lsym (jw/w5-t1-bx-j mb env j))]
+                      (cu/dsl-list3 'wasm/when (cu/dsl-list2 'wasm/zero? lb)
+                                    (cu/dsl-list3 'wasm/set! lb (d-box-local cx (lsym (jw/w5-t1-carry-j mb e1 j)) (jw/w5-t1-carry-mt-j e1 j))))))
+        land (cu/pair-form (d-emit-loop-at2 cx node env host-type bx a))
+        land (if (= k 2)
+               (cu/dsl-list5 'wasm/do (fix 0) (fix 1)
+                             (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb s1)) (lsym (jw/w5-t1-bx-j mb env 1)))
+                             land)
+               land)]
     (cu/pair (cu/dsl-list6 'wasm/block out :- :i32
-                           (cu/dsl-list5 'wasm/block 't1-bail (cu/dsl-list3 'wasm/set! (lsym bx) 0) rung (cu/dsl-list2 'wasm/br out))
+                           (cu/dsl-list5 'wasm/block 't1-bail zero rung (cu/dsl-list2 'wasm/br out))
                            land)
              host-type)))
 
