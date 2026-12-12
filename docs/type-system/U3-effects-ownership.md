@@ -399,6 +399,10 @@ and 5 each for `char-code-at-0`, `rt-fobj-jxt`: 95. core.vs falls by about 95, f
 less than 85. The other three files call none of them: unchanged. Four new pins (77), each that the leaf reads as the
 core fn named: `rt-coll-map-has?` as `contains?`, `rt-coll-map-dissoc` as `dissoc`, `rt-nano-time` as `rand`,
 `rt-calln` as `apply` (the two definitions' summary lines equal). 252 assertions pass.
+Measured (r23, 2:10:06–2:18:12 AM ET, 486 s; receipt §31): core.vs 3,397 → 3,302, the 95 named calls exactly, `any`
+2,332 → 2,302, "pure" 476 → 505; reader.vs and analyzer.vs unchanged. macros.vs 140 → 139: "the other three files
+call none of them" was wrong by one call. I counted bare spellings only, and macros.vs:2097 calls
+`(vs.core/rt-extcid-core)`. 252 passed, 0 failed; each pinned pair reads alike, and none reads as an unknown callee.
 
 ## 0. The unit
 
@@ -746,9 +750,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 266 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 281 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the next 16, §28 the next 31, §29 the next 15, §30 the last 9). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the next 16, §28 the next 31, §29 the next 15, §30 the next 9, §31 the last 15). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -864,6 +868,18 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `vs.form-runtime/isNumberForm`; 2 — `aget`, bare: an intern.vs leaf whose ground row binds the bare spelling (a
      bare name no namespace defines resolves through `clojure.core/`, and the `vs.core/aget` row met it only in
      `vs.core`); 6 — `vs.reader-host/keyword` (a new keyword block, nothing interned).
+     A thirteenth batch (receipt §31): 15 `vs.core/` leaves from r22's ranks 31–130. 1 — `num-cast`, `num-bxor`,
+     `num-bandn`, `rt-extcid-core`, `rt-persisted?`, `char-code-at-0`, `rt-coll-map-has?`; 3 — `rt-map-keys`,
+     `rt-array-zipmap`, `rt-hash-zipmap`, `rt-fobj-jxt`; 4 — `rt-coll-map-dissoc`; 6 — `rt-scatn`; 7 —
+     `rt-nano-time` (as `rand`); 17 — `rt-calln` (as `apply`).
+
+     **A comparison is a read** (receipt §31). A sorted root's lookup (`scanon`, `skey`) calls the root's
+     comparator, which can be a program fn. A leaf on that path is read as the core fn it matches — `contains?`,
+     `get`, `assoc`, `dissoc` — as the core class table reads them (F1's verdicts). The rows that do so are
+     `rt-map-has?`, `__vs-amContains`, `rt-hm-get3`, `hash-map-get-arm`, `rt-passoc`, `rt-set-assoc`, `rt-map-assoc`,
+     `rt-map-dissoc`, `rt-coll-map-has?` and `rt-coll-map-dissoc`. No row carries a comparator's effects. The rule
+     below that a body that can run program code is not a row is about a value's own code a leaf runs: printing it,
+     realizing it, a hook called by name.
 
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
@@ -898,7 +914,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      3,592, `any` 2,381 → 2,338, "pure" 432 → 474; macros.vs 166 → 165. 242 → 257 (receipt §29): core.vs 3,592 →
      3,417, `any` 2,338 → 2,333, "pure" 474 → 476. 257 → 266 (receipt §30): core.vs 3,417 → 3,397, `any` 2,333 →
      2,332; macros.vs 165 → 140, `any` 434 → 202, "pure" 198 → 394; analyzer.vs 4,358 → 4,349, `any` 997 → 996,
-     "pure" 455 → 456.
+     "pure" 455 → 456. 266 → 281 (receipt §31): core.vs 3,397 → 3,302, `any` 2,332 → 2,302, "pure" 476 → 505;
+     macros.vs 140 → 139.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
@@ -909,12 +926,12 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      - reader.vs's names past its cursor leaves (160 calls, 79 names: `reader-keyword`, `rt-char-of-code`,
        `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`; §27 made rows of `skip-sentinel?`, `reader-array?`,
        `eof-sentinel?`, `js-string?`, `js-nan?` and `splice-marker?`, and 121 calls are left), and core.vs's names past the roster's
-       (r22, at 266 rows: 840 distinct names, 3,397 calls; core.vs's entries hold `any` in 2,332 of 2,837). None of
+       (r23, at 281 rows: 825 distinct names, 3,302 calls; core.vs's entries hold `any` in 2,302 of 2,837). None of
        the 30 most read is an open row: each is a not-row above, a forward reference (`prog-h-throwable`,
        `flat-map?`, `prog-h-reduced?`, `prog-h-cast-error`, `prog--str--2`, `-c2-get3`, `-c2-assoc3`, `-c2-nth2`,
        `vs-pr-str`, `line-view?`, …), a tally op, the var table (`rt-var-put-absent!`), a host stub (`cons-cell`), a
-       name with no body (`cons-rest`) or a caught call (`rt-try0`). r22 also lists ranks 31–130
-       (`session-roster266.txt`); those are read one by one, as the earlier batches were. These are open rows; each is declared from its kernel port
+       name with no body (`cons-rest`) or a caught call (`rt-try0`). r23 lists ranks 31–130 at 281 rows
+       (`session-roster281.txt`); §29–§31 read most of them, and what is left there is read one by one. These are open rows; each is declared from its kernel port
        when it is, never from its name (the cursor leaves were: a name says nothing of the cell they move).
 
      The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus

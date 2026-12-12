@@ -1547,3 +1547,84 @@ compile; the section exactly as in the tree, lines 7550–9803):
   (macros.vs:354-363) is written over `js/Object.is`, `js/Number.isNaN`, `js/Number.isFinite` and `js/Math.abs`.
   `-val-eq` calls it, and 938 lines of macros.vs call `-val-eq`. So one unknown head in that leaf made every caller
   of `-val-eq` `any`.
+
+## 31. A thirteenth batch: 15 vs.core leaves, and the rule that a comparison is a read
+
+Source only, as §17 to §30. The spec's 2:00 AM ET amendment (`48a6c5962`) held the expected delta and the rule before
+the source edit; the rows and the pins are `9f94e3848`. The names are r22's ranks 31–130, each read in
+program_runtime.vs.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `num-cast` | `fa3cast` (:4319): its argument, or a not-a-number error | a number |
+| 1 | `num-bxor`, `num-bandn` | `n_bitop` (:4700-4701) | `num-band` (a row) |
+| 1 | `rt-extcid-core`, `rt-persisted?` | :33346 a constant; :30652 a flag bit of a map | a scalar |
+| 1 | `char-code-at-0` | ground row `cc0` (:96664): a char code | a number |
+| 1 | `rt-coll-map-has?` | :30501, through `scanon` | `contains?` |
+| 3 | `rt-map-keys` | `k7keys` (:30472) | `keys` |
+| 3 | `rt-array-zipmap`, `rt-hash-zipmap` | `zipmap_o` (:91908-91909) | `zipmap` |
+| 3 | `rt-fobj-jxt` | :30276, a new block holding its argument | a new block holding its args |
+| 4 | `rt-coll-map-dissoc` | :30488, through `scanon` | `dissoc` |
+| 6 | `rt-scatn` | :33517, a new string of its arguments' text (`coerce_str`, :9082, takes strings, nil, numbers and booleans and traps on anything else) | `__vs-strConcat` (a row) |
+| 7 | `rt-nano-time` | :24932, a clock read | `rand` |
+| 17 | `rt-calln` | `calln` (:26442): its first argument called with the items of its second | `apply` |
+
+**The rule that a comparison is a read.** I found it reading `rt-coll-map-has?`. A sorted root's lookup goes through
+`scanon` (:23344) or `skey` (:23422), whose index descent calls the root's comparator (`sidx_lookup` → `ucmp` →
+`pcall2`, :23318). That comparator can be a program fn. Eight rows already read a leaf on that path as a read:
+- `rt-map-has?` and `__vs-amContains` (`k7kp`, :10254);
+- `hash-map-get-arm` (`k7hmget` → `k7_hmget`, :10417, :10400);
+- `rt-hm-get3` (`pm_hm_get3`, :30547, through `skey`);
+- `rt-passoc` (`passoc`, :25407);
+- `rt-set-assoc`, `rt-map-assoc`, `rt-map-dissoc` (:30000, :30013, :31580).
+
+The core class table reads `compare` and `contains?` (1), `get` (2), `assoc` and `dissoc` (4) the same way: F1's
+verdicts, which `the-gates-answers-are-reproduced` holds. The spec had said only that a body that can run program code
+is not a row, which those rows did not follow. It now says what they do: a comparator a sorted root holds is read as
+`compare` is, and the program-code rule is about a value's own code a leaf runs — printing it, realizing it, a hook
+called by name. No row carries a comparator's effects. The 2:14 AM ET check-in told the coordinator, since unit 4
+reads these rows.
+
+**Not rows, read:**
+- `rt-trap` (:29901): a trap, it never returns, and no class says that.
+- `rt-txn`, `rt-txn!` (:92206-92207): the thread's transaction cell.
+- `rt-win-fresh?` (:31565): the store window's clock stamp.
+- `rt-u1-lazy-off` (:31647): a global word.
+- `rt-var-name` (:92228): a var's own word, as `rt-var-flags`.
+- `rt-bin-of` (:94748): its argument or a new block, as `rt-bytes`.
+- `rt-first-char` (:23639): a scalar after a rope's copy, an allocation no class pairs with a scalar.
+- `rt-sorted-by` (:91923): it builds the index by calling its comparator argument now.
+- `js/Error.`, `js/TypeError.`: no ground row; the emitter rewrites the constructor (core.vs:1150), unread here.
+- `js/Array.of`, `host-lazy-realize`, `conj-slab-arm`: `.unresolved-callees` rows.
+- core.vs's own `defn`s among the ranks: forward references.
+
+**The session check** (`session-roster281.txt`; one fresh session, 2:10:06–2:18:12 AM ET, rc 0, 486 s, no native
+compile; the section exactly as in the tree, lines 7550–9825):
+
+- effect rows 13 deftests / 208 assertions (the roster's 77), ownership 6 / 35, the cell map's 9: **252 passed, 0
+  failed**, no E row. Each new pin compares a leaf's summary lines with the core fn's, and each pair reads:
+  - `rt-coll-map-has?` and `contains?`: `effect 2 -` · `own 2 b,b -> scalar`;
+  - `rt-coll-map-dissoc` and `dissoc`: `effect 2 alloc` · `own 2 c,c -> reuse:0`;
+  - `rt-nano-time` and `rand`: `effect 0 io` · `own 0 - -> scalar`;
+  - `rt-calln` and `apply`: `effect 2 - latent=0` · `own 2 b,b -> shared`.
+
+  None is the unknown callee's line.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 266 → 281 rows | 3,397 → **3,302** | 840 → 825 | 2,332 → **2,302** of 2,837 | 476 → **505** | 357 → 331 |
+| macros.vs as `vs.macros` | 140 → **139** | 60 → 59 | 202 → **201** of 633 | 394 → **395** | 7 → 6 |
+| reader.vs, analyzer.vs (no call of any of them) | 121, 4,349: unchanged | 72, 610 | 52, 996 | 26, 456 | 4, 69 |
+
+- **The names, counted exactly in core.vs** (`eo-unk-count`, under the 266-row roster, then the 281-row one):
+  `rt-coll-map-has?` 12, `rt-map-keys` 7, `rt-extcid-core` 6, `num-cast` 6, `num-bxor` 6, `num-bandn` 6, `rt-calln` 6,
+  `rt-array-zipmap` 6, `rt-hash-zipmap` 6, `rt-coll-map-dissoc` 6, `rt-nano-time` 6, `rt-scatn` 6, `rt-persisted?` 6,
+  `char-code-at-0` 5, `rt-fobj-jxt` 5: 95 → 0.
+- **Against the expectation:**
+  - core.vs fell by 95, exactly the point estimate (no less than 85 expected); the other names moved 0 net.
+  - macros.vs fell by 1 where I said it would not move: the expectation was low by 1. I counted calls by their bare
+    spelling only, and macros.vs:2097 calls `(vs.core/rt-extcid-core)` qualified. That one call is the fall (59
+    distinct names from 60; the 14 names shown are unchanged).
+  - reader.vs and analyzer.vs are unchanged, as expected (I re-checked their text for qualified spellings: none).
