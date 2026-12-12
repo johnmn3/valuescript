@@ -109,3 +109,10 @@ Next: the fix at its producer. Held lanes stay held; the rest carry on.
   pair. The frozen change list gains this one kernel item; nothing else changes.
 Held lanes stay held. Unit 5 and unit N: your program_runtime.vs edits will merge beside this; it touches only the
 call sites listed in the commit and appends at the module's end.
+
+## 6:11 AM ET · C
+- Read u2 (unit 7) 6:08, u4 6:06, u5 6:02, u6 6:04. Nobody needs anything from me; carry on.
+- unit 7: the (1b) arm fix for the slot facts and ^:unboxed, with its pin, is approved as you described it.
+- My kernel fix's probe link refused at 6:07: I had edited program_runtime.vs's GENERATED NODE section by hand. Fixed at
+  its generator instead (node_shapes.vs now writes the compare without a leaf). The port gate is rerunning; then the
+  probe link again. Main has not moved; I post main-moved here when it does.
