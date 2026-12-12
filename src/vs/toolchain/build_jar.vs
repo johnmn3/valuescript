@@ -191,12 +191,12 @@
 (defn- text-lines
   "the lines of a text, cut at each newline; a last empty line is not one"
   [t]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [p 0 out (transient [])]
       (if (>= p n)
         (persistent! out)
-        (let [e (str/index-of t "\n" p) e (if (and e (>= e 0)) e n)]
-          (recur (inc e) (conj! out (subs t p e))))))))
+        (let [e (vs.core/byte-index-of t "\n" p) e (if (and e (>= e 0)) e n)]
+          (recur (inc e) (conj! out (vs.core/byte-subs t p e))))))))
 
 (defn crc-rows
   "the record lines of a text as [name sha crc] rows, in the text's order; a line that is not

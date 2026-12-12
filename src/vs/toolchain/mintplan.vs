@@ -13,7 +13,6 @@
    ~4 µs here, an int one ~2.8, a fn call ~2: MEASURED over 3M-iteration loops, 2026-11-23). A `vs.` namespace keeps
    the host legs (`.indexOf` at one argument, no java.io.File), so a from-index search and the file tests are written
    here over the program runtime's file arms (wasi/path-*). Solution code (rule 16): no other host interop."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.text :as text]
             [vs.file :as file]))
@@ -45,7 +44,7 @@
   "the buffer's strings joined into one byte string"
   [st]
   (let [a (aget st 0) n (aget st 1)
-        total (loop [i 0 t 0] (if (< i n) (recur (inc i) (+ t (count (aget a i)))) t))]
+        total (loop [i 0 t 0] (if (< i n) (recur (inc i) (+ t (vs.core/byte-count (aget a i)))) t))]
     (if (= total 0)
       ""
       (let [out (b/leaf total)]
@@ -107,7 +106,7 @@
     (str "-" (py-repr (- 0 x)))
     (let [s (str x)
           n (count s)
-          epos (let [i (.indexOf s "e")] (if (< i 0) n i))
+          epos (let [i (.indexOf s "E") i (if (< i 0) (.indexOf s "e") i)] (if (< i 0) n i))   ;; (str 1e21) "1.0E21" (the marked model wrote "1e+21")
           ex (if (< epos n)
                (let [sg (.charCodeAt s (inc epos)) st (if (or (= sg 43) (= sg 45)) (+ epos 2) (inc epos))
                      v (loop [i st v 0] (if (< i n) (recur (inc i) (+ (* v 10) (- (.charCodeAt s i) 48))) v))]
@@ -141,16 +140,16 @@
   "the first position at or after from where x occurs in s, or -1 (bytes): the host's one-argument indexOf over a
    window that doubles from 128 bytes, so a short search reads (and allocates) little"
   [s x from]
-  (let [n (count s) m (count x)]
+  (let [n (vs.core/byte-count s) m (vs.core/byte-count x)]
     (loop [i from w 128]
       (if (> (+ i m) n)
         -1
-        (let [e (min n (+ i w m)) k (.indexOf (subs s i e) x)]
+        (let [e (min n (+ i w m)) k (or (vs.core/byte-index-of (vs.core/byte-subs s i e) x) -1)]
           (cond (>= k 0) (+ i k)
                 (>= e n) -1
                 :else (recur (+ i w) (* 2 w))))))))
 
-(defn starts-with? "s holds x at 0" [s x] (and (>= (count s) (count x)) (= (subs s 0 (count x)) x)))
+(defn starts-with? "s holds x at 0" [s x] (and (>= (vs.core/byte-count s) (vs.core/byte-count x)) (= (vs.core/byte-subs s 0 (vs.core/byte-count x)) x)))
 
 (defn- stat [p] (wasi/path-filestat p))
 
@@ -177,7 +176,7 @@
 (defn json-str
   "a byte string (Python's latin-1 text: one character per byte) as json.dump quotes it"
   [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         plain? (loop [i 0] (if (< i n) (let [c (.charCodeAt s i)] (if (or (< c 32) (> c 126) (= c 34) (= c 92)) false (recur (inc i)))) true))]
     (if plain?
       (str "\"" s "\"")
@@ -191,14 +190,14 @@
                                   (or (< c 32) (> c 126))
                                   (str "\\u00" (subs hexd (bit-shift-right c 4) (inc (bit-shift-right c 4)))
                                        (subs hexd (bit-and c 15) (inc (bit-and c 15))))
-                                  :else (subs s i (inc i)))))
+                                  :else (vs.core/byte-subs s i (inc i)))))
             (recur (inc i))))
         (buf-add! out "\"")
         (buf-str out)))))
 
 ;; ── JSON in: the few files the planner reads (floats included) ───────────────────────────────────────────────────
 
-(defn- json-number [s p] (parse-float (subs s p (b/json-skip s p))))
+(defn- json-number [s p] (parse-float (vs.core/byte-subs s p (b/json-skip s p))))
 
 (defn json-field-str [s p k] (let [at (b/json-field-at s p k)] (when (nil? at) (fail (str "no key " k))) (b/json-str s at)))
 
@@ -227,12 +226,12 @@
 
 (defn- fint [s fs k] (parse-int s (aget fs k) (fend fs k)))
 
-(defn- fstr [s fs k] (subs s (aget fs k) (fend fs k)))
+(defn- fstr [s fs k] (vs.core/byte-subs s (aget fs k) (fend fs k)))
 
 ;; ── names: an open-addressed table, name -> its LAST position (a dict's assignment) ──────────────────────────────
 
 (defn- hash-str [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 h n] (if (< i n) (recur (inc i) (bit-and (+ (* h 31) (.charCodeAt s i)) 16777215)) h))))
 
 (defn name-table
@@ -294,7 +293,7 @@
   "every top-level form's [start end) by records.py split_forms' rules (comments, strings, chars, brackets) -> a
    buffer of starts and a buffer of ends; an end past the source is clamped, as a Python slice is"
   [t]
-  (let [n (count t) ss (buf) es (buf)
+  (let [n (vs.core/byte-count t) ss (buf) es (buf)
         emit (fn [st i] (buf-add! ss st) (buf-add! es (if (> i n) n i)))]
     (loop [i 0 depth 0 start -1]
       (if (< i n)
@@ -338,7 +337,7 @@
   (let [src (file/read-file (str dir "/" base))
         out (file/read-file (str dir "/ses.out"))
         _ (when (>= (.indexOf out "\r") 0) (fail (str dir "/ses.out holds a carriage return (Python reads it as a line end)")))
-        nout (count out)
+        nout (vs.core/byte-count out)
         fs (int-array 9)
         ;; the rows, in order
         ytag (buf) ka (buf) kb (buf) kc (buf) kd (buf) kn (buf)
@@ -430,9 +429,9 @@
         _ (loop [k 0 pos 0]
             (when (< k nf)
               (let [st (buf-get fss k) en (buf-get fes k)
-                    text (subs src st en)
+                    text (vs.core/byte-subs src st en)
                     i (index-of src text pos)
-                    j (+ i (count text))
+                    j (+ i (vs.core/byte-count text))
                     q (name-pos spans (str i ":" j))]
                 (aset fs-s k i) (aset fs-e k j)
                 (cond (>= q 0) (do (aset fkind k "def") (aset fname k (aget names q)))
@@ -442,19 +441,19 @@
                 (recur (inc k) j))))
         nsk (loop [k 0] (cond (= k nf) (fail (str dir "/" base ": no ns form")) (= (aget fkind k) "ns") k :else (recur (inc k))))
         ns-s (aget fs-s nsk) ns-e (aget fs-e nsk)
-        nxt (loop [k 0 m (count src)] (if (< k nf) (recur (inc k) (if (and (> (aget fs-s k) ns-s) (< (aget fs-s k) m)) (aget fs-s k) m)) m))
-        gap (.indexOf (subs src ns-e (if (< nxt ns-e) ns-e nxt)) "\n\n")]
+        nxt (loop [k 0 m (vs.core/byte-count src)] (if (< k nf) (recur (inc k) (if (and (> (aget fs-s k) ns-s) (< (aget fs-s k) m)) (aget fs-s k) m)) m))
+        gap (or (vs.core/byte-index-of (vs.core/byte-subs src ns-e (if (< nxt ns-e) ns-e nxt)) "\n\n") -1)]
     {:source logical :base base :stem (if (and (>= (count base) 3) (= (subs base (- (count base) 3)) ".vs")) (subs base 0 (- (count base) 3)) base)
      :dir dir :src src :n nu :names names :s ss :e es :d12o d12o :d12 d12 :d0o d0o :d0 d0
      :nf nf :fs fs-s :fe fs-e :fkind fkind :fname fname :ns-end ns-e :inject-at (if (>= gap 0) (+ ns-e gap 1) -1)
-     :nbytes (count src)}))
+     :nbytes (vs.core/byte-count src)}))
 
 ;; ── a worker's input file (pmint.py blanked_file) ────────────────────────────────────────────────────────────────
 
 (defn- utf8-of-latin1
   "a latin-1 text's UTF-8 bytes (Python's str.encode() of a name records.py read as latin-1)"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (if (loop [i 0] (if (< i n) (if (> (.charCodeAt s i) 127) false (recur (inc i))) true))
       s
       (do (b/init-bytes!)
@@ -464,7 +463,7 @@
                 (let [c (.charCodeAt s i)]
                   (if (> c 127)
                     (do (buf-add! out (b/byte-str (bit-or 192 (bit-shift-right c 6)))) (buf-add! out (b/byte-str (bit-or 128 (bit-and c 63)))))
-                    (buf-add! out (subs s i (inc i)))))
+                    (buf-add! out (vs.core/byte-subs s i (inc i)))))
                 (recur (inc i))))
             (buf-str out))))))
 
@@ -489,22 +488,22 @@
                  (utf8-of-latin1 (buf-str parts))))]
     ;; the cuts in source order: the declare at ia (an empty span) before a cut that starts there
     (loop [k 0 cur 0 done-decl (nil? decl)]
-      (let [ks (if (< k nf) (aget fs k) (count src))
+      (let [ks (if (< k nf) (aget fs k) (vs.core/byte-count src))
             cut? (and (< k nf) (= (aget fkind k) "def") (not (keep? (aget fname k))))]
         (cond
           (and (not done-decl) (<= ia ks) (or cut? (>= k nf) (< ia ks)))
-          (do (buf-add! out (subs src cur ia)) (buf-add! out decl) (recur k ia true))
-          (>= k nf) (buf-add! out (subs src cur))
-          cut? (let [seg (subs src (aget fs k) (aget fe k))
-                     nl (loop [i 0 c 0] (if (< i (count seg)) (recur (inc i) (if (= (.charCodeAt seg i) 10) (inc c) c)) c))]
-                 (buf-add! out (subs src cur (aget fs k)))
+          (do (buf-add! out (vs.core/byte-subs src cur ia)) (buf-add! out decl) (recur k ia true))
+          (>= k nf) (buf-add! out (vs.core/byte-subs src cur))
+          cut? (let [seg (vs.core/byte-subs src (aget fs k) (aget fe k))
+                     nl (loop [i 0 c 0] (if (< i (vs.core/byte-count seg)) (recur (inc i) (if (= (.charCodeAt seg i) 10) (inc c) c)) c))]
+                 (buf-add! out (vs.core/byte-subs src cur (aget fs k)))
                  (buf-add! out (apply str (repeat nl "\n")))
                  (recur (inc k) (aget fe k) done-decl))
           :else (recur (inc k) cur done-decl))))
     [(buf-str out) nblank]))
 
 (defn load-in-txt "a whole-file session's requests (pmint.py load_in_txt)" [base]
-  (str "load 1 " (count base) "\n" base "dump 2 0\n"))
+  (str "load 1 " (vs.core/byte-count base) "\n" base "dump 2 0\n"))
 
 ;; ── the in-file dependency graph ─────────────────────────────────────────────────────────────────────────────────
 
@@ -702,8 +701,8 @@
 (defn list-dir
   "the names in directory d, in byte order (Python's sorted(os.listdir(d)))"
   [d]
-  (let [pre (if (= (.charCodeAt d (dec (count d))) 47) d (str d "/")) np (count pre)
-        v (vec (keep (fn [p] (when (and (> (count p) np) (starts-with? p pre) (< (index-of p "/" np) 0)) (subs p np)))
+  (let [pre (if (= (.charCodeAt d (dec (vs.core/byte-count d))) 47) d (str d "/")) np (vs.core/byte-count pre)
+        v (vec (keep (fn [p] (when (and (> (vs.core/byte-count p) np) (starts-with? p pre) (< (index-of p "/" np) 0)) (vs.core/byte-subs p np)))
                      (rest (file-seq d))))]
     (b/sort-strings v)))
 
@@ -832,7 +831,7 @@
                 [owned compiled]))
         [owned compiled] tot]
     (println (str "PLAN2 PROOF: owned sets sum to " owned " defs, pairwise disjoint by construction (contiguous ranges "
-                  "tile each file's source order); total compiled " compiled " (" (py-fixed (/ compiled (max 1 owned)) 2)
+                  "tile each file's source order); total compiled " compiled " (" (py-fixed (/ (double compiled) (max 1 owned)) 2)
                   "x); predicted makespan " (py-fixed best-ms 1) "s on " jobs " jobs"))
     (file/write-file outp (str "{\"files\": [" (buf-str out) "], \"jobs\": " jobs ", \"boot_s\": 0.42, \"totals\": {\"owned\": "
                                owned ", \"compiled\": " compiled ", \"pred_makespan_s\": " (py-repr (py-round best-ms 1)) "}}"))
