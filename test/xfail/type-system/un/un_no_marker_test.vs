@@ -12,7 +12,7 @@
    index version fails by name rather than be guessed at. The marker's text is built at run time, so this file does not
    carry it.
    Red: 738 tracked files carried the text (git grep -l, 2026-12-11 11:16 AM ET); 133 at ts/unit-n-n4 763d46b3d
-   (2026-12-12 3:12 AM ET), seven of them the declared exemptions below."
+   (2026-12-12 3:11 AM ET), seven of them the declared exemptions below."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]))
 
