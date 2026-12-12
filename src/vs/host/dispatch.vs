@@ -11,7 +11,6 @@
    calls the vs.host/* implementations. An unknown op, or a family the
    host does not serve, fails loudly — the same shape as
    vs.host/require-family! (`no host serves op family :x`)."
-  {:vs/lang true}
   (:require [vs.cap :as cap]
             [vs.host :as host]))
 

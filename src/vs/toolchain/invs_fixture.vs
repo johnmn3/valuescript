@@ -7,16 +7,15 @@
                  build-proof maps to wasi:sockets/tcp + wasi:sockets/udp: outside mini.core's caps.edn
    The jars are //src/mini:mini.core packed by vs.toolchain.build-jar/pack-jar (claude/bazel-w7-jar-caps)
    from the miniature lockfile; packing is deterministic, so a jar's sha256 is its identity."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-jar :as jar]))
 
 (b/init-bytes!)
 
 (defn- bs [ints] (b/bytes-of-ints ints))
-(defn- nm [s] (b/join-bytes [(b/uleb (count s)) s]))
+(defn- nm [s] (b/join-bytes [(b/uleb (vs.core/byte-count s)) s]))
 (defn- vec-of [items] (b/join-bytes (cons (b/uleb (count items)) items)))
-(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (count content)) content]))
+(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (vs.core/byte-count content)) content]))
 
 (defn module
   "a core module: {:types [[nparams nresults] …] (i32 only) :imports [[module name typeidx] …]
@@ -31,7 +30,7 @@
         cd (vec-of (mapv (fn [f]
                            (let [body (b/join-bytes [(if (= 0 (:locals f)) (bs [0]) (bs [1 (:locals f) 0x7f]))
                                                      (:code f)])]
-                             (b/join-bytes [(b/uleb (count body)) body])))
+                             (b/join-bytes [(b/uleb (vs.core/byte-count body)) body])))
                          funcs))
         da (when (seq data)
              (vec-of (mapv (fn [[off d]] (b/join-bytes [(bs [0 0x41]) (b/sleb off) (bs [0x0b]) (nm d)])) data)))]

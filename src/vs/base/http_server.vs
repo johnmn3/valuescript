@@ -13,7 +13,7 @@
    request map        {:request-method :get … :uri \"/x\" :query-string \"a=1\" :headers {\"host\" …} (names lower
                       case) :body \"…\" (UTF-8 text) :body-b64 \"…\" (base64 text of the bytes — present only when the body is not UTF-8 text,
                       then :body is \"\") :remote-addr …  :host/id <the request's id>}
-   response map       {:status 200 :headers {\"content-type\" \"text/plain\"} :body \"…\"}  (or :body-b64 for bytes)" {:vs/lang true}
+   response map       {:status 200 :headers {\"content-type\" \"text/plain\"} :body \"…\"}  (or :body-b64 for bytes)"
   (:require [vs.host :as host]))
 
 (defn handle-one
