@@ -595,7 +595,7 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
      coordinator measured on the shipped pair at 7:02 AM ET (`ts/mailbox` out/u4.md): an ordinary program that
      builds a 34-entry map by assoc prints 34, and `(assoc [1 2 3] 1 :x)` prints `[1 :x 3]`. The trap is only in
      code linked into the builder as members, and the front is a program.
-   - `-c2-assoc3` is the coordinator's next unit after the re-stamp landing (L1).
+   - `-c2-assoc3` is unit 7's (out/all.md 8:29 AM ET), in the landing after the re-stamp landing (8:52 AM ET).
    - So step 3's change list starts from a tree that carries `-c2-assoc3`. If that fix has not landed when units 1
      and 3 do, step 3 rebuilds those maps another way first.
    - Step 3's probe pair runs the step 2 tests as member code. That is the check that closes this.
@@ -666,7 +666,7 @@ is a symbol and prints `#'pure-b`):
 - `src/vs/repl/*.vs` has no records. A REPL-mode program compiles it from source, and so does the packed `vs -e`
   evaluator (`toolchain/eval-any.vs`).
 - It is in the pack source key (`toolchain/engine-prebuilt/check-pin.sh` `src_key`), so it needs packs at the landing
-  after L1. No pair.
+  after the re-stamp landing (the coordinator's name; "L1" is unit N's, out/all.md 8:50 AM ET). No pair.
 
 1. `src/vs/repl/eval.vs`:
    - `c-var-row`'s `-var-rows` arm and `c-var-row-var` pass the row name (`(.-name f)`) to `var-row-value`.
