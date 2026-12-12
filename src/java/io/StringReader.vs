@@ -1,7 +1,7 @@
 (ns java.io.StringReader
   "java.io.StringReader — a reader over a string (UP1 A6b; the JDK's StringReader): ready is always true, mark is
    supported (its limit ignored) and reset returns to the mark or to the start, skip moves forward or, when
-   negative, back. State: the string, a byte cursor, the mark." {:vs/lang true}
+   negative, back. State: the string, a byte cursor, the mark."
   (:require [vs.interop :as i]
             [java.io.Reader :as r]))
 
@@ -12,12 +12,12 @@
     (if (< b 128)
       [b 1]
       (let [w (min (- n k) (cond (< b 192) 1 (< b 224) 2 (< b 240) 3 :else 4))]
-        (if (< b 192) [65533 1] [(int (subs s k (+ k w))) w])))))
+        (if (< b 192) [65533 1] [(vs.core/rt-char-code (vs.core/byte-subs s k (+ k w))) w])))))
 
 (defn -read-from
   "up to `n` code points of the string `s` from byte `k`: [code-points next-byte], nil when `k` is at its end"
   [s k n]
-  (let [len (count s)]
+  (let [len (vs.core/byte-count s)]
     (if (>= k len)
       nil
       (loop [k k out []]
@@ -40,7 +40,7 @@
    -z worktree, 2026-11-24): a file reader over CRLF text — lane D2's -of-text hands a text with a \\r to a
    BufferedReader over this class — allocated 227,332 B a readLine through -readChars' code points"
   [this n]
-  (let [s (open-state this) st (get s :s) len (count st) k (get s :pos)]
+  (let [s (open-state this) st (get s :s) len (vs.core/byte-count st) k (get s :pos)]
     (if (>= k len)
       nil
       (let [e (min len (+ k (max n 4)))
@@ -66,7 +66,7 @@
                      (let [s (open-state this)] (swap! (r/-st this) assoc :mark (get s :pos)) nil))
    "reset"         (fn [this] (let [s (open-state this)] (swap! (r/-st this) assoc :pos (get s :mark)) nil))
    "skip"          (fn [this n]
-                     (let [s (open-state this) st (get s :s) len (count st)]
+                     (let [s (open-state this) st (get s :s) len (vs.core/byte-count st)]
                        (if (>= (get s :pos) len)
                          0
                          (loop [k (get s :pos) m 0]

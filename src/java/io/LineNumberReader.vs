@@ -2,7 +2,7 @@
   "java.io.LineNumberReader — a BufferedReader that counts lines (UP1 A6b; JDK 21's): read() answers \\r, \\n and
    \\r\\n each as one \\n; the line number grows at each terminator and at an unterminated last line's end; mark and
    reset carry it. State: BufferedReader's keys and :ln :lslf (its own skipLF) :prev (0 none, 1 char, 2 eol, 3 eof)
-   :mln :mlslf :mprev." {:vs/lang true}
+   :mln :mlslf :mprev."
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.BufferedReader :as br]))

@@ -9,7 +9,7 @@
    (.indexOf, subs) instead of one code point at a time. A UTF-8 chunk whose bytes are all below 0x80 (the leaf's own
    index word: vs.core/char-count classifies it once, natively, 8 bytes a step; vs.core/rt-text-ascii-base reads it)
    IS its text, handed out as read; any other chunk goes through the decoder above, so malformed input is replaced
-   exactly as -readChars replaces it." {:vs/lang true}
+   exactly as -readChars replaces it."
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.InputStream :as is]
@@ -36,7 +36,7 @@
                             :buf (cs/-code-points (first (cs/-decode-part (get s :cs) (get s :pending) true))))))
           (let [all (bytes (get s :pending) bs)
                 [txt k] (cs/-decode-part (get s :cs) all false)]
-            (recur (assoc s :pending (subs all k) :buf (into (get s :buf) (cs/-code-points txt))))))))))
+            (recur (assoc s :pending (vs.core/byte-subs all k) :buf (into (get s :buf) (cs/-code-points txt))))))))))
 
 (defn -read-chars [this n]
   (let [st (r/-st this)]
@@ -52,7 +52,7 @@
   "are all the bytes of `bs` below 0x80 — answered from the leaf's index word, which only a leaf past 10,216 bytes
    carries (a smaller one answers false: the decoder reads it)"
   [bs]
-  (if (> (count bs) 10216)
+  (if (> (vs.core/byte-count bs) 10216)
     (do (vs.core/char-count bs) (not= 0 (vs.core/rt-text-ascii-base bs)))
     false))
 
@@ -78,7 +78,7 @@
             :else
               (let [all (bytes (get s :pending) bs)
                     [txt k] (cs/-decode-part (get s :cs) all false)]
-                (reset! st (assoc s :pending (subs all k)))
+                (reset! st (assoc s :pending (vs.core/byte-subs all k)))
                 txt))))))
 
 (defn -ready [this]

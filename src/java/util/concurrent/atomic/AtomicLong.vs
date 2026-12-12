@@ -3,15 +3,15 @@
    {:vs-type \"java.util.concurrent.atomic.AtomicLong\" :value <atom>}, so every alias sees each update (one thread:
    every compare-and-set that matches wins). An update fn is a ValueScript fn (Clojure 1.12 takes a fn for a
    functional interface) or a shim with applyAsLong. Arithmetic wraps at Long's range as the JDK's does (a value past
-   2^53 is the nearest double: no 64-bit long, packet A2). This file's -methods also builds AtomicInteger's." {:vs/lang true}
+   2^53 is the nearest double: no 64-bit long, packet A2). This file's -methods also builds AtomicInteger's."
   (:require [vs.interop :as i]))
 
 (defn -wrap64
-  "a long's two's-complement wrap of a sum or difference (the value past 2^63 folded back)"
+  "a long's two's-complement value of a result: the update fns add with unchecked-add, which wraps as the JDK's
+   AtomicLong does under either --long-overflow mode, so a long is itself; another number is cast as (long) casts it.
+   (Until unit N a sum was a double and this folded the value past 2^63 back.)"
   [x]
-  (cond (>= x 9223372036854775808) (- x 18446744073709551616)
-        (< x -9223372036854775808) (+ x 18446744073709551616)
-        :else x))
+  (unchecked-long x))
 
 (defn -apply1 [f x sam] (if (fn? f) (f x) (i/invoke f sam x)))
 (defn -apply2 [f x y sam] (if (fn? f) (f x y) (i/invoke f sam x y)))
@@ -41,22 +41,22 @@
      "weakCompareAndSetAcquire" (fn [this e u] (cas this e u))
      "weakCompareAndSetRelease" (fn [this e u] (cas this e u))
      "compareAndExchange" (fn [this e u] (let [w (deref (cell this))] (cas this e u) w))
-     "getAndIncrement"  (fn [this] (first (upd this (fn [x] (+ x 1)))))
-     "getAndDecrement"  (fn [this] (first (upd this (fn [x] (- x 1)))))
-     "getAndAdd"        (fn [this d] (first (upd this (fn [x] (+ x d)))))
-     "incrementAndGet"  (fn [this] (second (upd this (fn [x] (+ x 1)))))
-     "decrementAndGet"  (fn [this] (second (upd this (fn [x] (- x 1)))))
-     "addAndGet"        (fn [this d] (second (upd this (fn [x] (+ x d)))))
+     "getAndIncrement"  (fn [this] (first (upd this (fn [x] (unchecked-add x 1)))))
+     "getAndDecrement"  (fn [this] (first (upd this (fn [x] (unchecked-subtract x 1)))))
+     "getAndAdd"        (fn [this d] (first (upd this (fn [x] (unchecked-add x d)))))
+     "incrementAndGet"  (fn [this] (second (upd this (fn [x] (unchecked-add x 1)))))
+     "decrementAndGet"  (fn [this] (second (upd this (fn [x] (unchecked-subtract x 1)))))
+     "addAndGet"        (fn [this d] (second (upd this (fn [x] (unchecked-add x d)))))
      "getAndUpdate"     (fn [this f] (first (upd this (fn [x] (-apply1 f x sam1)))))
      "updateAndGet"     (fn [this f] (second (upd this (fn [x] (-apply1 f x sam1)))))
      "getAndAccumulate" (fn [this y f] (first (upd this (fn [x] (-apply2 f x y sam2)))))
      "accumulateAndGet" (fn [this y f] (second (upd this (fn [x] (-apply2 f x y sam2)))))
-     "intValue"         (fn [this] (let [v (deref (cell this)) m (mod (+ v 2147483648) 4294967296)] (- m 2147483648)))
+     "intValue"         (fn [this] (unchecked-int (deref (cell this))))
      "longValue"        (fn [this] (deref (cell this)))
-     "doubleValue"      (fn [this] (deref (cell this)))
-     "floatValue"       (fn [this] (deref (cell this)))
-     "shortValue"       (fn [this] (let [v (deref (cell this)) m (mod (+ v 32768) 65536)] (- m 32768)))
-     "byteValue"        (fn [this] (let [v (deref (cell this)) m (mod (+ v 128) 256)] (- m 128)))
+     "doubleValue"      (fn [this] (double (deref (cell this))))
+     "floatValue"       (fn [this] (double (deref (cell this))))
+     "shortValue"       (fn [this] (unchecked-short (deref (cell this))))
+     "byteValue"        (fn [this] (unchecked-byte (deref (cell this))))
      "toString"         (fn [this] (str (deref (cell this))))}))
 
 (i/register-class! "java.util.concurrent.atomic.AtomicLong"
