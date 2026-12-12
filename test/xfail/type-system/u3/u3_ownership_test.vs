@@ -80,6 +80,13 @@
     (is (= :borrowed-read (an/param-use (rd "(fn [e] (+ (key e) (val e)))") 0)))
     (is (= :escapes (an/param-use (rd "(fn [e] (reset! u3.own/reg e))") 0)))
     (is (= :escapes (an/param-use (rd "(fn [e] (fn [] e))") 0)))
+    ;; u5's report (11:05 PM ET): a destructured name is a part of the argument, so returning it borrows; the
+    ;; pattern's own :as name is the argument itself and a vector pattern's rest a view that holds it, so either escapes
+    (is (= :borrowed-read (an/param-use (rd "(fn [[k x]] x)") 0)))
+    (is (= :borrowed-read (an/param-use (rd "(fn [{:keys [a]}] a)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [[k x :as all]] all)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [{:keys [a] :as m}] m)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [[k & r]] r)") 0)))
     (is (= :owned (an/own-of (rd "[1 2 3]") {:locals [] :ns nil :classes {}})) "a literal is fresh")
     (is (= :shared (an/own-of (rd "m") {:locals ["m"] :ns nil :classes {"m" :shared}}))
         "a read of a shared binding")))

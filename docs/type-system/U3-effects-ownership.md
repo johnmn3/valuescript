@@ -428,6 +428,12 @@ why. The u3 test compares the projection with F1's gate (§2.1). No call from ma
   forward references (`any`); unit 1's call-graph order (§6) is what lifts that.
 - **Views hold their argument.** `seq`, `rest`, `vals`, `subvec`, `take` … answer a new block that holds the argument
   (class 3), so a binding read only through a view is still `:read-sink` and one whose view is returned is not.
+- **A destructured name is a part.** A name a vector or map pattern binds is a part of the value (`eo-bind`): its
+  return borrows the argument, so `(fn [[k x]] x)` is `:borrowed-read` for unit 5. Two names are the value whole:
+  the pattern's own `:as` name (`eo-pat-as`) is the value itself, and a vector pattern's `& name` (`eo-pat-rest`) is a
+  view that holds it, as `nthnext`'s is. A nested pattern's `:as` is a part (it names an element). Until 2026-12-11
+  11:10 PM ET every destructured name was read as both, so a returned part consumed its argument (u5's report via C,
+  receipt §24).
 - **A constructor-built state is `:local` and its cell labels stay.** In the modi shape the state comes from a
   constructor's `:fresh` result, so the frame owns it (`:local`, `own 1 c -> fresh`), but the row keeps `read-cell` and
   `write-cell` with no target (`effect 1 alloc,read-cell,write-cell`): the cells were made in the callee's frame, and

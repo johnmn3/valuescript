@@ -8077,17 +8077,53 @@
         nm))
     "?"))
 ;; env with the names of the binding pattern pat bound to v; rec?: a let / loop binding, noted for its class
+;; the name a destructuring pattern's own `:as` binds — the value itself — nil when it has none. A vector pattern's
+;; elements are read in order; a map pattern's as its key / value pairs, so a symbol key is never taken for one
+(defn eo-pat-as [pat]
+  (let [n (form-count pat)
+        step (if (form-map? pat) 2 1)]
+    (loop [i 0]
+      (if (< (+ i 1) n)
+        (let [k (form-nth pat i)
+              x (form-nth pat (+ i 1))]
+          (if (if (reader-keyword? k) (if (= (name k) "as") (reader-symbol? x) false) false)
+            (reader-symbol-name x)
+            (recur (+ i step))))
+        nil))))
+;; the name a vector pattern's `& name` binds — the rest, a view that holds the value (as `nthnext`'s, class 3) — nil
+;; when it has none
+(defn eo-pat-rest [pat]
+  (if (form-vector? pat)
+    (let [n (form-count pat)]
+      (loop [i 0]
+        (if (< (+ i 1) n)
+          (let [a (form-nth pat i)
+                x (form-nth pat (+ i 1))]
+            (if (if (reader-symbol? a) (if (= (reader-symbol-name a) "&") (reader-symbol? x) false) false)
+              (reader-symbol-name x)
+              (recur (+ i 1))))
+          nil)))
+    nil))
 (defn eo-bind [env pat v rec?]
   (cond
     (reader-symbol? pat)
       (do (if rec? (reset! eo-binds (conj (conj (deref eo-binds) (reader-symbol-name pat)) v)) nil)
           (conj (conj env (reader-symbol-name pat)) v))
     (or (form-vector? pat) (form-map? pat))
-      ;; a destructured name is the value (:as) or a part of it: both, so a use of either reaches the root
+      ;; a destructured name is a part of the value (§2.2); the pattern's own `:as` name is the value itself, and a
+      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's 11:05 PM ET
+      ;; report every name was both, so `(fn [[k x]] x)` read its parameter as returned whole — consumed, not borrowed.)
       (let [names (vs.macros/add-binding-locals pat (f1-locals0))
-            pv (eo-join v (eo-ext v "?"))
+            as (eo-pat-as pat)
+            rst (eo-pat-rest pat)
+            part (eo-ext v "?")
+            both (eo-join v part)
             n (form-count names)]
-        (loop [i 0 e env] (if (< i n) (recur (+ i 1) (conj (conj e (form-nth names i)) pv)) e)))
+        (loop [i 0 e env]
+          (if (< i n)
+            (let [nm (form-nth names i)]
+              (recur (+ i 1) (conj (conj e nm) (cond (= nm as) v (= nm rst) both :else part))))
+            e)))
     :else env))
 (defn eo-step! []   ;; one walk step; false when the definition's budget is spent
   (let [k (deref eo-fuel)]
