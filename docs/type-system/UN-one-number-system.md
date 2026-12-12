@@ -1824,3 +1824,25 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   - The recorded inputs the 3:02 AM ET ruling keeps under a declared exemption: the two `toolchain/fixtures/linktools`
     sources and the five `bazel/rules_vs` evidence copies.
   - No kernel port, emit-path file or test kernel still carries the marker.
+- **The grader, MEASURED: one model, and it runs** (3:48 – 3:51 AM ET). `python3 test/eve-kernel/kernel_values.py
+  src/vs/kernel/wasm/kernel.wasm test/eve-kernel/ke2/values.cases test/eve-kernel/ke2/values.expected --vs
+  <main's checkout>/bin/vs` (pair 95a011ef) printed:
+  - kernel `=`: 68/82 as the JVM, 0 differ, 14 unanswered (no bigint, decimal or ratio kind);
+  - kernel hash: 0/164, no entry point;
+  - language `=`: 82/82;
+  - language hash: 0/164, 164 differ;
+  - intern: 0/4 one value.
+
+  It exits 1. The kernel's columns are KE-2's open bars, which the script's header names. The language hash column is
+  the next bullet.
+- **Found: the spec's hash row does not hold today, and no step of L1 moves it.** §2.1's row and `un_semantics_test.vs`
+  `hash-is-clojures` want the JVM's Murmur3 (`(hash 1)` 1392991556), and §4 says the Clojure-layer rows "hold today in
+  a user namespace". They don't. MEASURED on 95a011ef, `vs -e '[(hash 1) (hash 1N) (hash 1.0) (hash
+  9223372036854775807) (hash -1)]'` gives `[-1774424801 -1774424801 346363421 1205562860 -1325173453]`.
+  - The language hashes by eve's scheme on purpose. `core.vs:22348-22350`: "`hash` is eve's scheme since Merkle Phase 2
+    (program_runtime.vs $hash_raw: xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits), not
+    clojure.lang.Murmur3 … (stream 8, 2026-11-23; operator: "Yes, eve hashes")".
+  - The scheme is consistent with `=` as the JVM's is: `(hash 1)` equals `(hash 1N)`, and `(hash 1.0)` differs.
+  - Recommendation, for the coordinator: keep eve's hash under the standing ruling. Name it in §2.1 as a deliberate
+    difference from the JVM. Restate `hash-is-clojures` to pin what both schemes promise, `(= (hash 1) (hash 1N))` and
+    `(not= (hash 1) (hash 1.0))`, with eve's values for the five cases. The test file is unchanged until that is ruled.
