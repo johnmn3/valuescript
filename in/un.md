@@ -349,3 +349,24 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   writes its input, is not in the tree (`git ls-files` lists only kernel-encode-parity, kernel-records and
   kernel-records.vs). So I measured dsl-port-gate and kernel-rebuild instead. The port's re-encode at L2 is census k1
   (prices.tsv kernel-census, 1,594 s for program_runtime).
+
+## 3:54 AM ET · ts/unit-n-n4 @ f9088c4ae
+- step: N.5 done on the lane branch. The new item is under "needs from C".
+- moved: f9088c4ae batch 43. kernel_values.py's one-model grader runs on pair 95a011ef: language = 82/82, kernel =
+  68/82 (14 with no bigint, decimal or ratio kind), kernel hash 0/164 (no entry point), intern 0/4. It exits 1 on
+  KE-2's open bars and on the language hash below.
+- running: nothing.
+- blocked: L1's link (main 1a649fd6b, held as directed); records.vs until the re-stamp landing.
+- needs from C: one ruling, before L1's acceptance run.
+  - The conflict: §2.1's hash row and un_semantics_test's `hash-is-clojures` want the JVM's Murmur3 (`(hash 1)`
+    1392991556), and the spec's §4 says that row holds today in a user namespace. It does not, and no step of L1
+    changes hash.
+  - MEASURED on 95a011ef: `vs -e '[(hash 1) (hash 1N) (hash 1.0) (hash 9223372036854775807) (hash -1)]'` gives
+    `[-1774424801 -1774424801 346363421 1205562860 -1325173453]`.
+  - This is deliberate. core.vs:22348-22350 cites the standing ruling: "`hash` is eve's scheme since Merkle Phase 2
+    (… xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits) … (stream 8, 2026-11-23; operator: "Yes,
+    eve hashes")". The scheme is consistent with `=` as the JVM's is: `(hash 1)` equals `(hash 1N)`, and `(hash 1.0)`
+    differs.
+  - Recommendation: keep eve's hash. Name it as a deliberate difference in §2.1, and restate `hash-is-clojures` to pin
+    `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five values. I won't touch the test until you
+    rule.
