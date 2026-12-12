@@ -4216,8 +4216,30 @@
     (if (nil? g) (w5-guard-try-env fn e1) g)))
 ;; both masks; when the string bits' typing collides (a char code long in one let, a box in a sibling that reuses its slot — MEASURED,
 ;; .work/l24/loopx/e3.vs: the frame fell to unguarded, 6,334 -> 9,971 ms), the long parameters alone, as before the string edge
-(defn w5-guard-install [fn e]
-  (let [mask (w5-guard-params fn) smask (w5-guard-sparams fn) arrs (w5-guard-aparams fn mask smask)
+;; ── THE SLOT FACTS (type-system U2 step 2; U1 §6 tt/slot-type: (ty-slot-types name arity)) ─────────────────────────────────────
+;; A parameter whose slot unit 1 types :long is guarded (THE PARAMETER EDGE) without the body scan's heuristic: its bit joins
+;; w5-guard-params' mask in w5-guard-install (passed by -wuni-param-env-build, which takes it for every frame env it builds), so the frame tests it once at entry and the rung body reads it raw; any other
+;; argument runs the boxed body, so a fact that is wrong costs speed, never an answer. vs.analyzer requires this namespace (the
+;; reverse would cycle), so the analyzer installs the read (w5-ty-slot-install!: vs.analyzer/ty-long-slot-mask over
+;; ty-slot-types, ty-id and ty-long?) and this namespace calls it. The IRFn is mapped to (definition name, arity) as C ruled
+;; (2026-12-11 10:45 PM ET): def-module-for names the def it frames (w5-ty-def-set!, its nameId: the interned qualified name)
+;; and the first frame env built after that — the def's own fn, whose env its code-begin builds before the body is walked —
+;; takes the name and clears it, so a lifted closure framed later reads no name: Any. The arity is the param count, -1 for the
+;; variadic arm; the slot index is the parameter's position. A frame with a fn-level recur, or more than 8 params, gets no bit
+;; (as w5-guard-params).
+(def w5-ty-slot-fn (atom nil))
+(defn w5-ty-slot-install! [f] (reset! w5-ty-slot-fn f) true)
+(def w5-ty-def-nid (atom 0))
+(defn w5-ty-def-set! [nid] (reset! w5-ty-def-nid (if (nil? nid) 0 nid)) nil)
+(defn w5-ty-long-mask [fn]
+  (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
+    (reset! w5-ty-def-nid 0)
+    (if (or (nil? f) (<= nid 0) (= n 0) (> n 8) (contains-recur fn))
+      0
+      (bit-and (f (-u5-strget nid) (if (ir-variadic? fn) -1 n)) (- (w5-guard-bit n) 1)))))
+(defn w5-guard-install [fn e tm]                    ;; tm: THE SLOT FACTS' long-parameter bits (w5-ty-long-mask, U2 step 2)
+  (let [mask (bit-or (w5-guard-params fn) tm)
+        smask (w5-guard-sparams fn) arrs (w5-guard-aparams fn mask smask)
         dbl (if (> arrs 0) (w5-dbl-lit-scan (ir-body fn)) false)
         amask (if dbl 0 arrs) dmask (if dbl arrs 0)]
     (when (and (w5-rung-why?) (= mask 0) (= smask 0) (contains-recur fn))   ;; VS_RUNG=why: no parameter is guarded under a fn-level recur
@@ -15683,7 +15705,8 @@
     ;; collision the single pass misses (the large synth-*-fn bodies); a body with no
     ;; cascade stabilizes in one pass → byte-identical to the old single-pass result.
     (let [e3 (w5-demote-env (if rung? (w5-rung-env e2) e2) (ir-body fn))]
-      (if rung? (w5-guard-install fn e3) e3))))
+      (let [tm (w5-ty-long-mask fn)]   ;; taken by every frame env built (THE SLOT FACTS: the def's name reaches its own fn only)
+        (if rung? (w5-guard-install fn e3 tm) e3)))))
 ;; T1 (on unless VS_T1=0): a rung frame's two T1 locals, the i64 carry and the i32 bail value, are the LAST two it declares
 ;; (-wuni-local-bytes-from, t1?): numbox+off and numbox+off+1, off = 5 (the numbox's i32 and the three i64 rung scratches
 ;; past it) + the guarded parameters' aliases + the arg-hold scratch + the scope handles + the scan16 v128 when there is

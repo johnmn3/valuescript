@@ -462,6 +462,24 @@ It is `"[]"` for a type with no inline impls, and nil for a name no deftype / de
 `ty-struct-impls`, `ty-impl-triples`, `ty-struct-impls-note!` and `ty-struct-impls-get` (new), plus `vs-deftype` and
 `ty-entry-get` (edited), all in `src/vs/analyzer.vs`. Unbuilt (one build per unit).
 
+**Step 2, THE SLOT FACTS (written 2026-12-12, about 12:05 AM ET, unbuilt; U1 §6 `tt/slot-type` = `(ty-slot-types name arity)`, per C's
+10:45 PM ET ruling).** A parameter whose slot unit 1 types `:long` is guarded by THE PARAMETER EDGE without the body scan:
+its bit joins `w5-guard-params`' mask, the frame tests it once at entry, and any other argument runs the boxed body (a
+wrong fact costs speed, never an answer). The forms:
+- `src/vs/analyzer.vs`: `ty-long-slot-mask` and `ty-slot-hook` (new). Bit p is set when slot p of `ty-slot-types` is a long
+  (`ty-long?` of `ty-id`). The def installs it into vs.jit-wasm, because vs.analyzer requires jit_wasm, so jit_wasm can't
+  call vs.analyzer.
+- `src/vs/jit_wasm.vs`: `w5-ty-slot-fn`, `w5-ty-slot-install!`, `w5-ty-def-nid`, `w5-ty-def-set!` and `w5-ty-long-mask` (new);
+  `w5-guard-install` (takes `tm`) and `-wuni-param-env-build` (takes the mask for every frame env it builds) are edited.
+- `src/vs/jit/runtime_abi.vs`: `def-module-for` names its def (`w5-ty-def-set!` with the def's nameId, the interned
+  qualified name, analyzer.vs `vs-def`) when its init is an IRFn.
+
+The IRFn → (definition name, arity) map: the first frame env built after `def-module-for` names a def takes the name and clears
+it. That env is the def's own fn's, which its code-begin builds before the body is walked, so a lifted closure framed later reads
+no name and is Any. The arity is the param count, -1 for the variadic arm. A fn-level recur or more than 8 params gets no bit.
+Today `ty-slot-types` answers nil for every name (unit 1's contract), so the mask is 0 and the step changes no emitted byte.
+The "first env built" premise is the one thing a probe pair has to show; see the per-step report.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |

@@ -25443,3 +25443,17 @@
   (:text (get @ty-env name)))
 (defn ty-slot-types [name arity]   ;; §2.3/§6: one text per slot of that arity's frame, or nil; arity is the param count, -1 for the variadic arm (units 2 and 5 read this)
   (get (get @ty-frames name) arity))
+
+;; ── U2 step 2 (tt/slot-type, U1 §6): the emitter's read of a frame's slot facts, installed into vs.jit-wasm (which cannot
+;; require this namespace). Bit p is set when slot p of (ty-slot-types name arity) is a long (ty-long? of its ty-id); 0 when
+;; the frame has no facts (nil reads as Any). Only the first 8 slots: THE PARAMETER EDGE's mask width
+(defn ty-long-slot-mask [name arity]
+  (let [ts (ty-slot-types name arity)]
+    (if (nil? ts)
+      0
+      (let [k (count ts)]
+        (loop [p 0 m 0 b 1]
+          (if (if (< p k) (< p 8) false)
+            (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))
+            m))))))
+(def ty-slot-hook (vs.jit-wasm/w5-ty-slot-install! ty-long-slot-mask))
