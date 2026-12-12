@@ -1100,6 +1100,28 @@
 
 ;; ── linkstream: THE BUILDER LINK's stream from the tree alone ───────────────────────────────────────────────────
 
+(defn typed-stream-entry
+  "THE LINK's input (vs.toolchain.stream tag 12): definition nm's `typed <k> <sig> <export>` lines, read from its record
+   text raw, as `12 · namelen · name · n · (k · siglen · sig · explen · export)*` after the record's own entries; nil when
+   it has none. THE LINK binds a typed-call by its callee's name and signature to the instance this names (U2 §2.2 (c);
+   C, out/u2.md 2026-12-12 3:45 AM ET). A typed line not of three fields throws"
+  [nm raw]
+  (let [n (count raw)
+        rows (loop [p 0 out []]
+               (if (>= p n)
+                 out
+                 (let [e (line-end raw p n)]
+                   (recur (inc e)
+                          (if (at? raw p "typed ")
+                            (let [l (subs raw (+ p 6) e) i (index-of-byte l 32 0) j (if (< i 0) -1 (index-of-byte l 32 (inc i)))]
+                              (when (or (< i 1) (<= j (inc i)) (>= (index-of-byte l 32 (inc j)) 0) (= (inc j) (count l)))
+                                (die 1 (cat* "records: a typed line not of three fields in " nm ": typed " l)))
+                              (conj out [(subs l 0 i) (subs l (inc i) j) (subs l (inc j) (count l))]))
+                            out)))))]
+    (when (seq rows)
+      (b/join-bytes (concat [(b/uleb 12) (b/uleb (count nm)) nm (b/uleb (count rows))]
+                            (mapcat (fn [[k s x]] [(b/uleb (parse-int k)) (b/uleb (count s)) s (b/uleb (count x)) x]) rows))))))
+
 (def ^:private corpus-order
   ["src/vs/reader.vs" "src/vs/ir.vs" "src/vs/analyzer_scope.vs" "src/vs/macros.vs" "src/vs/analyzer.vs" "src/vs/core.vs"
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
@@ -1121,7 +1143,7 @@
                   (let [r (read-record raw) s (:source r)]
                     (if (contains? kernel-links (:link r))
                       [by so (assoc kern s (inc (get kern s 0)))]
-                      [(update by s (fn [v] (conj (or v []) [d r]))) (if (contains? by s) so (conj so s)) kern])))
+                      [(update by s (fn [v] (conj (or v []) [d (assoc r :raw raw)]))) (if (contains? by s) so (conj so s)) kern])))
                 [{} [] {}] entries)]
     (when (seq kern)
       (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
@@ -1149,22 +1171,26 @@
                            [rec k clos unmatched]
                            (reduce
                             (fn [[rec k clos unmatched] [form [d r]]]
-                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))]
-                                (reduce
-                                 (fn [[rec k clos unmatched] m]
-                                   (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
-                                         mod (first (session-form canon (count (leaves-of r (get m "role")))))
-                                         lv (leaves-of r (get m "role"))
-                                         nm (mod-name m r)]
-                                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
-                                     [(conj rec (b/join-bytes
-                                                 (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                                         (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
-                                                         [(b/uleb (count mod))])))
-                                      (inc k)
-                                      (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
-                                      unmatched]))
-                                 [rec k clos unmatched] (:mods r))))
+                              (let [unmatched (if (contains? order (dig r)) unmatched (conj unmatched (:name r)))
+                                    [rec k clos unmatched]
+                                    (reduce
+                                     (fn [[rec k clos unmatched] m]
+                                       (let [canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
+                                             mod (first (session-form canon (count (leaves-of r (get m "role")))))
+                                             lv (leaves-of r (get m "role"))
+                                             nm (mod-name m r)]
+                                         (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
+                                         [(conj rec (b/join-bytes
+                                                     (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
+                                                             (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
+                                                             [(b/uleb (count mod))])))
+                                          (inc k)
+                                          (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
+                                          unmatched]))
+                                     [rec k clos unmatched] (:mods r))
+                                    ;; THE TYPED ENTRY (U2 §2.2 (c)): the record's typed lines after its modules, a tag-12 entry
+                                    te (typed-stream-entry (:name r) (:raw r))]
+                                [(if (some? te) (conj rec te) rec) k clos unmatched]))
                             [[] k [] unmatched] (map-indexed vector defs))
                            tail (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
                                                       (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
@@ -1281,6 +1307,9 @@
                                    (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
                                    (or mac (some macro-leaf? lv))])
                                 [parts k clos false] (record-modules d r))
+                        ;; THE TYPED ENTRY (U2 §2.2 (c)): the record's typed lines after its modules, as linkstream writes them
+                        te (typed-stream-entry (:name r) (:raw r))
+                        parts (if (some? te) (conj parts te) parts)
                         nm (:name r)
                         macros (if (and mac (not (contains-bytes? nm "/__form")))
                                  (let [v (if (rest-arm? nm) (subs nm 3) nm)

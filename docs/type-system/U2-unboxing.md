@@ -224,12 +224,33 @@ LINK):
   It also gets a `built/` stamp over the callee's summary line, the way an `inline` line has one over a template. So
   when the callee's span, and therefore its summary, changes, the records check marks the caller stale, and `vs build`
   recompiles it (`docs/procedure.md` §1 step 5, "every caller built against an edited form recompiles with it").
-- **THE LINK** (a kernel port: `boot.vs`) writes a typed member per used signature, `u.t<k>`, next to `u.d<n>`:
-  - `(a0 … an-1, name) → (tag, payload)`;
-  - the Var's value is the defn the instance belongs to → call the instance;
-  - otherwise box the args, `apply-value-n`, and answer `(1, handle)`.
-  - This is the Var route `lk_dredef` already takes for `u.d0`–`u.d3`. A redefinition published through the Var
-    reaches every caller.
+- **THE LINK** (a kernel port: `boot.vs`, THE TYPED CALLS) ties a typed call to its callee's instance by the callee's
+  name and the signature, never by the callee's instance number (C's ruling, ts/mailbox `out/u2.md` 2026-12-12 3:45 AM
+  ET). The two k's are different numbers: `typed <i> …` is the callee's own instance index; `u.t<k>` is the link's.
+  - The caller's import names the signature: module `u`, field `t:<sig>`, the signature compact — a letter per param
+    (`l` long, `d` double, `a` any), `>`, the result's letter: `long,long>long` is `u.t:ll>l`. The compact form keeps
+    the leg key within the embedders' 31 bytes (`vs-embed-native.c` `leg_t`), which the long form of four doubles
+    passes. The record lines keep the long form; THE LINK converts a `typed` line's signature to compare.
+  - `u.t<k>`: k is the signature's index in the link's table — one row per distinct signature a typed-call import of
+    the link names, as `u.d<n>` is one member per arity. The member takes `(a0 … an-1, name)`, name last, and answers
+    `(tag, payload)`.
+  - The callee's instance is found by signature: the link stream carries each record's `typed` lines (tag 12, after
+    the record's modules: `vs.toolchain.stream`); THE LINK takes the callee's line whose signature equals the call's
+    and binds its export `fn$t<i>`.
+  - A stream site binds as a `u.d<n>` site does: `call <the instance>` in a `:direct` link; in a `:redef` link, or for
+    a `^:dynamic` / `^:redef` callee, an adapter — the Var's value, when it holds a fn, applied over the boxed args
+    (`apply-value-n`) and answered `(1, handle)`; otherwise the instance. This is the Var route `lk_dredef` takes for
+    `u.d0`–`u.d3`.
+  - The member `u.t<k>`, which a loaded record's import binds through the leg row `u.t:<sig>`: the same Var route,
+    then one arm per instance of signature k (the callee's name, by `leafeq`), then the image's `u.d<n>` member over
+    the boxed args. A redefinition published through the Var reaches every caller.
+  - A `typed-call` whose callee is a definition of the link's stream with no `typed` line of that signature is refused,
+    exit 84, naming caller, callee and signature: both sides come from one `w5-typed-sigs` over one summary, and the
+    stamp over the summary line makes the caller stale when it moves, so a mismatch is a defect, never a fallback.
+    THE DELTA refuses every typed site the same way: under `exec`, `ty-typed-sigs` answers none, so a typed site there
+    came from outside the session (C, `out/u2.md` 4:52 AM ET). A callee the stream does not define (a definition of the
+    template), or one a pair override replaces, takes the image's call of the name, boxed. Exit 86: an import whose
+    type is not its signature's, or an instance whose type is not its line's.
 
 **(d) The typed call site** (`jit_wasm.vs`):
 
@@ -519,6 +540,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_redef_f2_test.vs` | TS-U2.9 | D10-19 F2: a plain and a `^:redef` callee defined twice, with-redefs, alter-var-root, each at 3-8 params, read by a caller compiled before the change. 2 of 4 fail on pair `95a011ef` (defined twice at 8). | the probe pair, after the F2 fix |
 | `u2_unboxed_claim_test.vs` | TS-U2.10 | the `^:unboxed` claim's positive half: a claimed defn with no box site answers as without the meta, and the claim rides the var meta | green on the current pair |
 | `u2_protocol_call_test.vs` | TS-U2.11 | the answers a protocol call on a struct receiver keeps: own impl, two structs one method, an extend-type after the deftype, a redefined deftype's newest impl | green on the current pair (the arm is dropped) |
+| `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
