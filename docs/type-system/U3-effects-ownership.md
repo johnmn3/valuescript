@@ -363,6 +363,43 @@ calls, the other names 0 net. macros.vs's entries holding `any` 434 → 202 of 6
 `-strict-eq` is written over four of these `js/` heads, and 938 of its lines call `-val-eq`, which calls it. 248
 passed, 0 failed.
 
+**Amended 2026-12-12, 2:00 AM ET, before the source edit** (step 2; source only): a thirteenth batch, 15 `vs.core/` rows from
+r22's ranks 31–130, so the roster has 281, and a rule the rows already followed, written down. **The rule: a comparison
+is a read.** A sorted root's lookup goes through `scanon` (program_runtime.vs:23344), whose index descent calls the
+root's comparator (`ucmp` → `pcall2`, :23318), which can be a program fn. The core class table reads every such
+lookup as a read — `compare` and `contains?` class 1, `get` 2, `assoc`, `dissoc` and `conj` 4: F1's verdicts, which
+`the-gates-answers-are-reproduced` holds — and eight roster rows already read their leaves so: `rt-map-has?` and
+`__vs-amContains` (`k7kp`, :10254), `hash-map-get-arm` (`k7hmget` → `k7_hmget`, :10417, :10400), `rt-hm-get3`
+(`pm_hm_get3`, :30547: a sorted root's key through `skey`, :23422, the same descent), `rt-passoc` (`passoc`, :25407),
+`rt-set-assoc`, `rt-map-assoc`, `rt-map-dissoc` (:30000, :30013, :31580). But the spec said only that a body
+that can run program code is not a row (`rt-str1`, `rt-write`, `rt-items`, `rt-lzv`, `rt-afn`). I found the comparator
+path reading this batch's bodies. The rule now says what the rows do: a comparator a sorted root holds is read as
+`compare` is, and the program-code rule is about a value's own code a leaf runs — printing it, realizing it, a hook
+called by name. A comparator's effects are not in any row; a consumer that needs them (unit 4's capabilities) reads
+this line. The rows: 1 — `num-cast` (`fa3cast`, :4319: its argument, or a not-a-number error), `num-bxor`,
+`num-bandn` (`n_bitop`, :4700-4701, as `num-band`), `rt-extcid-core` (:33346, a constant), `rt-persisted?` (:30652,
+a flag bit of a map), `char-code-at-0` (ground row `cc0`, :96664, a char code), `rt-coll-map-has?` (:30501, as
+`contains?`, by the rule above); 3 — `rt-map-keys` (`k7keys`, :30472, as `keys`), `rt-array-zipmap`,
+`rt-hash-zipmap` (`zipmap_o`, :91908-91909, as `zipmap`), `rt-fobj-jxt` (:30276, a new block holding its argument);
+4 — `rt-coll-map-dissoc` (:30488, as `dissoc`); 6 — `rt-scatn` (:33517, a new string of its arguments' text:
+`coerce_str` takes strings, nil, numbers and booleans and traps on anything else, so it runs no program code, as
+`__vs-strConcat`); 7 — `rt-nano-time` (:24932, a clock read, as `rand`); 17 — `rt-calln` (`calln`, :26442: it calls
+its first argument with the items of its second, as `apply`). Not rows, read: `rt-trap` (:29901, a trap: it never
+returns, and no class says that); `rt-txn`, `rt-txn!` (:92206-92207, the thread's transaction cell, a cell this
+vocabulary cannot name); `rt-win-fresh?` (:31565, the store window's clock stamp); `rt-u1-lazy-off` (:31647, a global
+word); `rt-var-name` (:92228, a var's own word, as `rt-var-flags`); `rt-bin-of` (:94748, its argument or a new block,
+as `rt-bytes`); `rt-first-char` (:23639, a scalar after a rope's copy, an allocation no class pairs with a scalar);
+`rt-sorted-by` (:91923, it builds the index by calling its comparator argument now, a higher-order call no class
+here reads); `js/Error.`, `js/TypeError.` (no ground row: the emitter rewrites the constructor, core.vs:1150, and that
+rewrite is not read here); `js/Array.of`, `host-lazy-realize`, `conj-slab-arm` (`.unresolved-callees` rows); and
+core.vs's own `defn`s among the ranks (forward references). Expected before the run, from r22's counts in the same
+scan: `rt-coll-map-has?` 12, `rt-map-keys` 7, and 6 each for `rt-extcid-core`, `num-cast`, `num-bxor`, `num-bandn`,
+`rt-calln`, `rt-array-zipmap`, `rt-hash-zipmap`, `rt-coll-map-dissoc`, `rt-nano-time`, `rt-scatn`, `rt-persisted?`,
+and 5 each for `char-code-at-0`, `rt-fobj-jxt`: 95. core.vs falls by about 95, from 3,397 to about 3,302, and by no
+less than 85. The other three files call none of them: unchanged. Four new pins (77), each that the leaf reads as the
+core fn named: `rt-coll-map-has?` as `contains?`, `rt-coll-map-dissoc` as `dissoc`, `rt-nano-time` as `rand`,
+`rt-calln` as `apply` (the two definitions' summary lines equal). 252 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
