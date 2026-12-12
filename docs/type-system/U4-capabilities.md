@@ -165,8 +165,8 @@ Owner of everything in this section: unit 4, unless marked.
   and their callers are the toolchain (`vs.toolchain.records`, `vs.toolchain.release`, `build_model.vs`).
 - The runtime admit checks that `core.vs` rows call (`admit-var!` in the resolvers, `admit-store!` in the stores, step
   6) cannot be `analyzer.vs` functions. The analyzer calls core, and `core.vs` calls nothing in `vs.analyzer`
-  (MEASURED 2026-12-11 on `a3891e614`: no `vs.analyzer/` call in `core.vs`, two mentions in comments). Step 6 places
-  them in `core.vs` or below it (§7 Q12).
+  (MEASURED 2026-12-11 on `a3891e614`: no `vs.analyzer/` call in `core.vs`, two mentions in comments). Step 6 writes
+  them in `core.vs`, beside the resolvers and stores they guard (§7 Q12, decided).
 - `src/vs/cap.vs` (step 2, built): the ceiling Var and pure ceiling algebra (no host access, as the namespace's
   docstring requires).
 - `src/vs/host/roots.vs`: the startup entry.
@@ -429,7 +429,7 @@ Further compile-time rules:
                                            ;; throws
 (def caps-checks (atom {:n 0 :ns 0}))      ;; caps-admit-form! runs and their summed nanoseconds (the cost instrument,
                                            ;; §5); an atom in the slab, updated by swap! from any thread (rule 11)
-;; core.vs or below it (§2.1, §7 Q12), step 6
+;; core.vs, beside the rows that call them (§2.1, §7 Q12, decided), step 6
 (defn admit-var! [v where] …)           ;; a Var's published row within *ceiling*, else throws
 (defn admit-store! [v row where] …)     ;; row within v's published row, else throws (redefinition / delta rule)
 ```
@@ -705,7 +705,7 @@ PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added
     Recommendation: step 6's `admit-var!` covers the by-name value read as it covers the resolvers (the six rows are
     `kernel-by-name-rows`, so the step has its list), and step 3 gives a definition that calls one with a non-literal
     name the `:vs/by-name` constraint label.
-12. **Where the runtime admit checks live (found writing against U1 §6, 2026-12-11).** U1 §6 puts unit 4's functions
+12. **Where the runtime admit checks live (found writing against U1 §6, 2026-12-11; DECIDED).** U1 §6 puts unit 4's functions
     in `analyzer.vs` under `caps-`. That holds for the compile-side ones and for `caps-admit-form!`, which
     `session.vs` calls and which sits above the analyzer. It cannot hold for `admit-var!` and `admit-store!`: the rows
     that call them (the resolvers, `prog-h-var-swap!`, `var-set`, `prog-h-var-intern`) are `core.vs`'s, and
@@ -714,3 +714,5 @@ PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added
     functions beside the rows they guard. They read `vs.cap/*ceiling*` through the Var table directly, never
     through a resolver, since a resolver would re-enter the check. NOT VERIFIED: how a `core.vs` row reads the root
     of a Var in a front-source namespace. Step 6 measures that first, before it writes either check.
+    DECIDED, the coordinator, 2026-12-11 10:45 PM ET (`ts/mailbox` out/u4.md): "agreed — write them there", in
+    `core.vs` beside the resolvers, not in the analyzer.
