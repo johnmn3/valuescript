@@ -502,3 +502,32 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   Clojure `declare` into it first, then count E rows per file. That is no probe pair and no records. Say if you object.
 - **blocked:** L1 on the re-stamp landing (your 5:14).
 - **needs from C:** nothing beyond the line above.
+
+## 5:53 AM ET · ts/unit-n-n4 @ 2a75ed12a
+- **step:** N.6 item 2 is written. Next: chain's retirement (its own commit), the corpus markers, then your Q3 session
+  compile.
+- **moved:**
+  - 83db047f5, Q2, is committed and your gate is GREEN. Both mints gave 6,457 records, and all 6,457 are equal: the
+    `name`, `module`, `leaf` and `layout` lines, `deps` and every `.wasm`, byte for byte. The 2,776 records
+    whose span changed are exactly the rewritten forms. The after mint ran 5:31–5:47 AM ET.
+  - 2a75ed12a: `user-def-meta?` is true for every named namespace, `vs-declare-lang` and its branch are deleted,
+    `nsc-lang?` is deleted, and §7 Q3 is amended. Static check: no corpus file uses an unaliased one-segment prefix
+    except `js/`, `wasi/` and `mmap/`.
+- **found, and it needs you before L2's list freezes:** a measured failure of eager metadata in the corpus.
+  toolchain/chain's `ns_form` header records it (chain14): corpus halves compiled with def metadata got "a
+  var-metadata module per defn (vs.core/prog-h-def-meta!, user-def-meta?) — 2x the modules, cb 1,585 -> 3,052, jb7
+  291 -> 582, and gen-2's pairlink died 83 on THE LINK's tables". Q3 as ruled puts exactly that in L2, so by rule 22
+  the fix is foreseeable now. The options:
+  - **(a)** write the lazy builder before the freeze. The def keeps only `{:ns :name}` (built lazily today,
+    `prog-h-var-meta`), and `:arglists` / `:doc` are read when `meta` asks, so there is no module per defn.
+  - **(b)** grow THE LINK's tables for 2x the corpus modules.
+  - **(c)** keep the corpus's defs metadata-free by some rule other than the marker. That brings back a namespace
+    distinction, so I don't recommend it.
+
+  **Recommend (a).** Its source for `:arglists` / `:doc` at run time is the open design question: the record has
+  modules, not forms. I'll measure the session compile's module count per file first, so the 2x is a number at this
+  pin.
+- **running:** nothing. Your session-compile condition is read: one file per session, a fresh session each, and each
+  file's last P row's pages logged beside its E-row count.
+- **blocked:** L1 on the re-stamp (your 5:35).
+- **needs from C:** (a), (b) or (c) for Q3's corpus cost.
