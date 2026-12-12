@@ -64,6 +64,17 @@ it counted only the 23 names in the printed top 30 (`rt-call3` was the 24th); en
 2,837, projecting "pure" 106 → 203; the three test files' 192 assertions pass. The section is analyzer.vs:7550-9551,
 so a line this spec cites past :7549 now sits 2,002 lines lower.
 
+**Amended 2026-12-11, 9:30 PM ET** (source only; no harvest): reader.vs's cursor leaves join the roster, which has
+79 rows (§3 step 2). The cursor's position, line and column are moved in place (`runtime_cursor_advance`: "MUTATES
+pos/line/col IN PLACE"), which is §2.1's "a `^:mutable` field's `set!`": a cursor leaf reads or writes the cell its
+first argument is. Five readings join `eo-class-call` for them (intrinsic rows only: 23–26, the cell read or moved
+with a scalar or a new block out; 27, an error built and thrown), and `make-reader` is class 16, a cell, so a reader
+a frame makes and keeps masks its moves (§2.1). Expected before the run, from §14's reader.vs scan (417 unknown
+calls; its top 14 printed): the calls fall by at least 247, the seven of these names it prints (`cursor-pos` 62,
+`cursor-peek-byte` 55, `cursor-advance-byte` 54, `reader-error!` 41, `cursor-slice` 22, `cursor-advance` 7,
+`cursor-at-end?` 6), plus the unprinted calls of the other five; the entries those calls made `any` become impure
+(a cell read or write), not pure, so "pure" is not expected to rise with them. Measured: §3 step 2.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -404,8 +415,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 67 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
-     first 43 was read from, §17 the other 24). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+   - **The intrinsic roster has 79 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+     first 43 was read from, §17 the next 24, §18 the last 12). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -433,7 +444,20 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        reading hands the fn each argument or a part of it, which holds what the call hands it, so the fn's row
        instantiates there (`:latent` for a parameter) instead of `any`.
 
-     Not rows, and why: `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
+     reader.vs calls its cursor leaves by bare name; each `vs.reader/` row is the leaf its ground row binds. The
+     cursor's position, line and column are moved in place, so the cursor is a cell of its first argument, and five
+     readings that exist for these rows alone sit in `eo-class-call`:
+     - 16 — `make-reader` (a new cursor holding its input: a cell the frame made, masked while it stays there);
+     - 23 — `cursor-pos`, `cursor-peek-byte`, `cursor-at-end?`: the cell read, a scalar out;
+     - 24 — `cursor-advance-byte`: the cell moved (a write, as `swap!` is), the byte out;
+     - 25 — `cursor-peek`, `cursor-loc`: the cell read, a new string or `[line col]` out;
+     - 26 — `cursor-advance`: the cell moved, a new one-character string out;
+     - 27 — `reader-error!`, `eof-error!`, `eof-error-after-hash!`: an ex-info built from the message and the
+       reader's line and column, thrown (`:alloc`, `:throw`, the reader read, the message kept by the thrown value);
+     - 6 — `cursor-slice`: a new string of the input's bytes.
+
+     Not rows, and why: `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
+     vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
      first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` / `__vs-strConcat` are host and
      emitter spellings with no `prog:` export.

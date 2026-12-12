@@ -8188,9 +8188,22 @@
 ;; 6 — rt-accnew ($accnew) · rt-map0 ($khm0) · rt-vec0 ($vec_create) · rt-scat ($scat) · rt-ssub ($ssub): a new block.
 ;; 17 — rt-call1 / rt-call2 / rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
 ;;     reading (each argument or a part of it) holds the call's arguments.
+;; reader.vs calls its cursor leaves by bare name; each `vs.reader/` row is the leaf its ground row binds
+;; (program_runtime.vs's cursor ops over runtime.vs's runtime_cursor_*). The cursor's position, line and column are
+;; written in place ("MUTATES pos/line/col IN PLACE", runtime_cursor_advance), so the cursor is read as a cell:
+;; 16 — make-reader ($mkr → runtime_make_reader: a new cursor that holds its input).
+;; 23 — cursor-pos ($cpos), cursor-peek-byte ($cpb1 / $cpb2), cursor-at-end? ($cae): the cell read, a scalar out.
+;; 24 — cursor-advance-byte ($cab): the cell moved, the byte (a scalar) out.
+;; 25 — cursor-peek ($cpk), cursor-loc ($cloc): the cell read, a new string / [line col] out.
+;; 26 — cursor-advance ($cadv): the cell moved, a new 1-char string out.
+;; 27 — reader-error! ($rerr), eof-error! ($reof), eof-error-after-hash! ($reofh): $rdr_throw builds an ex-info from
+;;      the message and the reader's line and column, and throws it.
+;; 6 — cursor-slice ($csl): a new string of the input's bytes (the input field is set when the cursor is made and
+;;     no cursor op stores it).
 ;; Not rows: rt-var-find (the var table, a cell this vocabulary cannot name), num-equals (its date arm calls the
 ;; " vs-jequiv" hook, a callee this walk cannot read), prog-h-throwable (a core.vs defn after its first use: a forward
-;; reference, `any` by §2.1).
+;; reference, `any` by §2.1), make-reader-all ($mkra also empties the reader's symbol-meta table, slot 456: a cell
+;; this vocabulary cannot name).
 ;; A leaf with no row is unknown (`any`).
 (defn eo-intrinsic-class [nm]
   (cond
@@ -8214,8 +8227,14 @@
         (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
         (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
         (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
-        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub")) 6
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")) 6
     (or (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
+    (= nm "vs.reader/make-reader") 16
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
+    (= nm "vs.reader/cursor-advance-byte") 24
+    (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
+    (= nm "vs.reader/cursor-advance") 26
+    (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
     :else 0))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
 (defn eo-bare-class [nm]
@@ -8814,6 +8833,24 @@
           (let [data (eo-vals f 2 env)]
             (if (= nm "trampoline") (eo-label! 64) nil)   ;; it calls what its fn answers, again and again
             (eo-fnarg! (form-nth f 1) (eo-all-of data) env -1)))
+      ;; the reader's cursor (intrinsic rows only): its position, line and column are fields a leaf reads (23, 25) or
+      ;; moves in place (24, 26; read and written, as swap! is read) — a `^:mutable` field's read or set! of the cell
+      ;; its first argument is. 23 / 24 answer a scalar, 25 / 26 a new block; the other arguments are read.
+      (or (= c 23) (= c 24) (= c 25) (= c 26))
+        (let [r (if (< c 25) -1 (eo-site-root! 1))
+              v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-args-read f 2 env)
+          (eo-cell! v (if (or (= c 24) (= c 26)) "w" "r"))
+          (if (< r 0) eo-scalar (do (eo-label! 1) (eo-of r))))
+      ;; 27: an error the leaf builds and throws — the reader (its first argument) read for its line and column, the
+      ;; others kept by the thrown value; it answers nothing, as `throw` does
+      (= c 27)
+        (let [v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-cell! v "r")
+          (eo-label! 1)
+          (eo-label! 8)
+          (eo-args-escape f 2 env)
+          eo-none)
       (= c 18)
         (if (< n 4)
           (eo-unknown-call f env)

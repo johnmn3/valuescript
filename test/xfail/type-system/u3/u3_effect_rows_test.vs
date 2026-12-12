@@ -202,7 +202,14 @@
         "(defn sat [v i] (vs.core/rt-seqat v 1 i))\n"
         "(defn put [m k v] (vs.core/rt-passoc m k v))\n"
         "(defn cat2 [a b] (vs.core/rt-scat a b))\n"
-        "(defn call1 [f a] (vs.core/rt-call1 f a))\n")))
+        "(defn call1 [f a] (vs.core/rt-call1 f a))\n"
+        ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
+        "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
+        "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
+        "(defn ch [r] (vs.reader/cursor-advance r))\n"
+        "(defn cut [r a b] (vs.reader/cursor-slice r a b))\n"
+        "(defn bad [r m] (vs.reader/reader-error! r m))\n"
+        "(defn first-byte [s] (let [r (vs.reader/make-reader s nil)] (vs.reader/cursor-peek-byte r)))\n")))
 
 (deftest the-intrinsic-roster
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/n-of"))))
@@ -231,7 +238,16 @@
   (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/put"))))
   (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cat2"))))
   (is (= #{0} (:latent (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2)))))
-  (is (not (contains? (:labels (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2))) :any))))
+  (is (not (contains? (:labels (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2))) :any)))
+  ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
+  ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
+  (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
+  (is (= ["effect 1 write-cell w:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/step"))))
+  (is (= ["effect 1 alloc,write-cell w:p0" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ch"))))
+  (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cut"))))
+  (is (= "effect 2 alloc,read-cell,throw r:p0" (first (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/bad")))))
+  (is (= [:borrowed :shared] (:params (:own (an/eo-summary leaf-sums "u3.leaf/bad")))))
+  (is (= ["effect 1 alloc" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/first-byte")))))
 
 ;; the bare spelling, as the compiler's own files write it: the kernel binds a builder per namespace, so a bare
 ;; make-vector in vs.analyzer is vs.analyzer/make-vector, and in a namespace the kernel binds nothing for it is an
