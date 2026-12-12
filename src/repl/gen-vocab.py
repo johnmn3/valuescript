@@ -488,7 +488,7 @@ def main():
         "   Clojure's arities (vs/repl/gen-vocab.py says why). %d names: the analyzer's core-name roster + the symbol"
         % len(names),
         '   table\'s override names + the rows the analyzer\'s rewrites call + the analyzer\'s char and num rows + the',
-        '   members of the namespaces the core carries." {:vs/lang true}',
+        '   members of the namespaces the core carries."',
         "  (:require [clojure.string] [clojure.set] [clojure.walk] [clojure.edn] [vs.interop]))",
         "",
         "(def fns",
