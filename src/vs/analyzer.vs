@@ -8350,6 +8350,14 @@
 ;;     Not rows: rt-get-door (its third argument can be the answer, and class 2 joins a default only by name),
 ;;     rt-seal-eq and rt-str-all (not read through), rt-meta-carry, rt-untyped, rt-atom-meta, rt-thread-base,
 ;;     the allocator's state, the var table, the binding stack, rt-try3, rt-reduce-str/-list, rt-map-reduce-kv.
+;; The seventeenth batch, from r26's ranks 270-419: 1 — num-equiv, num-ushr, num-rem (as ==,
+;;     unsigned-bit-shift-right, rem), set-count (k7cnt), vector-has-index-arm (k7vhi), rt-struct-index,
+;;     rt-type-word, the five rt-extcid constants, rt-mnum?, rt-bin-ubyte (no row writes a binary in place) · 2 —
+;;     rt-root-meta (a root's metadata), rt-get-door (a get whose third argument is the answer on a miss: class 2
+;;     joins it, as for get) · 3 — __vs-amValsArm (k7vals, as vals), rt-zipmap (as zipmap) · 4 —
+;;     rt-transient-dissoc (as dissoc!) · 6 — rt-xnum-pr, rt-mnum-pr, rt-ch-pr (fresh text), rt-re-pattern.
+;;     Not rows: rt-map-find (a fresh entry that can hold its key; core find reads class 2 with step ? by name),
+;;     rt-stored-key, rt-acc-pop! (writes the builder, answers a slot), rt-hash-unordered (pitems), println-cap.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8461,6 +8469,16 @@
     (= nm "vs.core/rt-text-subs3") 6
     (= nm "vs.core/num-rand") 7
     (= nm "vs.core/rt-stream-kind") 12
+    (or (= nm "vs.core/num-equiv") (= nm "vs.core/num-ushr") (= nm "vs.core/num-rem") (= nm "vs.core/set-count")
+        (= nm "vs.core/vector-has-index-arm") (= nm "vs.core/rt-struct-index") (= nm "vs.core/rt-type-word")
+        (= nm "vs.core/rt-extcid-version") (= nm "vs.core/rt-extcid-inner-off")
+        (= nm "vs.core/rt-extcid-version-off") (= nm "vs.core/rt-extcid-flags-off")
+        (= nm "vs.core/rt-extcid-f-active") (= nm "vs.core/rt-mnum?") (= nm "vs.core/rt-bin-ubyte")) 1
+    (or (= nm "vs.core/rt-root-meta") (= nm "vs.core/rt-get-door")) 2
+    (or (= nm "vs.core/__vs-amValsArm") (= nm "vs.core/rt-zipmap")) 3
+    (= nm "vs.core/rt-transient-dissoc") 4
+    (or (= nm "vs.core/rt-xnum-pr") (= nm "vs.core/rt-mnum-pr") (= nm "vs.core/rt-ch-pr")
+        (= nm "vs.core/rt-re-pattern")) 6
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
@@ -9032,7 +9050,7 @@
                 step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
                            (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
                            :else "*")
-                ;; (get m k default) / (nth v i default), and the roster's three 3-operand leaves that answer their
+                ;; (get m k default) / (nth v i default), and the roster's four 3-operand leaves that answer their
                 ;; not-found argument on a miss: the default may be the answer
                 dflt (loop [i 2 d eo-none]
                        (if (< i n)
@@ -9040,7 +9058,7 @@
                            (recur (+ i 1) (if (if (= i 3)
                                                   (or (= nm "get") (= nm "nth") (= nm "get-in")
                                                       (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
-                                                      (= nm "vs.core/hash-map-get-arm"))
+                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door"))
                                                   false)
                                             (eo-join d v) d)))
                          d))]
