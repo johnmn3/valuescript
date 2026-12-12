@@ -138,3 +138,36 @@ blocked: no.
 needs from C: nothing now. A note for N.5: toolchain/eve-kernel.vs:528 writes `(ns … {:vs/lang true})` into the
   modules it generates (src/vs/kernel/wasm/eve_hamt_util.vs, test/kernels/{codec,xxh3}/…/eve_*.vs). That line moves
   with their regeneration in N.5, not alone, so the generator and its outputs stay equal.
+
+## 2:06 AM ET · ts/unit-n-n4 @ 337ea8660 (ts/unit-n @ fe9c73c89, unchanged)
+step: N.4.3, the src/java shims. Every commit is written, NOT VERIFIED (it needs L1's pair); tier 1 GREEN on each.
+moved: since 1:49, eleven java batches pushed: 4b7f13158, 53bcf0d9a, f40ccca19, ae3d79abe, 331205133, 4609728e6,
+  033788e5e, 5d2f57119, 4b49a3eb4, d8c04ae23, 337ea8660. src/java marked files: 13 left of the group, plus the CJK group.
+  - Defects fixed (each answers wrong unmarked, found by reading):
+    - `(= x 0)` on a double is false for 0.0 under Clojure `=`: Double, Float, DriverManager getBoolean, Random's
+      -log and nextGaussian. Now `==` or `zero?`.
+    - `/` on two longs is a Ratio: Random nextDouble / nextFloat / -pow2, Double's limb and exponent arithmetic,
+      Float's exponent. Now `quot` or double division.
+    - A marked bit op is 32-bit; unmarked it is 64-bit: UUID.hashCode answered the unsigned word, Object's string
+      hash. Now `unchecked-int`.
+    - Adds that wrap in the JDK would throw under `--long-overflow throw`: AtomicLong's update fns and int casts,
+      Long.sum / abs / hashCode, Random nextLong and its uniquifier, TimeUnit (now the JDK's cvt, bound taken before
+      the multiply). Now `unchecked-*`.
+    - The marked `(int "x")` (a one-char string's code) refuses unmarked: StringReader, Character. Now
+      `vs.core/rt-char-code`.
+    - Byte sizes and offsets that went through count, subs or index-of are now the byte functions: the java.io
+      streams, URLEncoder and URLDecoder, Files.copy, String's ASCII fast path.
+  - Named answer changes (each in its commit message):
+    - `(str 5.0)` prints "5.0": String.valueOf, the atomics' toString.
+    - 1 and 1.0 are not `=`: AtomicReference CAS, Optional.equals, Predicate.isEqual, AbstractMap keys.
+    - chars, not bytes: PrintWriter.append(csq,s,e), StringJoiner.length, Path.hashCode, and Matcher's
+      start / end / region (for non-ASCII input these now equal the JDK's).
+    - Random: nextLong is the JDK's exact long; StrictMath -log 1.0 is 0.0 and -sqrt 4.0 is 2.0.
+      test/vs/pkt_a6c_random_test.vs's two expected vectors move to 0.0 and 2.0 in the same commit.
+    - UUID.timestamp is exact (60 bits); it was a double.
+running: nothing.
+blocked: no. Holding L1's link until main carries the re-stamp landing, as you said.
+needs from C: nothing now. A risk to name: the census `eq` class counts `=` only beside a float literal or a division,
+  so it misses `(= d 0)` over a double variable. Measured: 841 `=`-against-an-integer-literal sites in the 115 moved
+  files that do float arithmetic. Most compare longs. I review each file by hand as I move it; L1's tests must catch
+  the rest.
