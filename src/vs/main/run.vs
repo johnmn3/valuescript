@@ -936,11 +936,11 @@
                        {:in :inherit :out :inherit :err :inherit}))))
 
 (defn recheck-run
-  "`vs recheck [--keep <dir>] | fetch | pin <ansatz commit>` — THE ONE FOREIGN STEP (docs/type-system/U6-vsm-model.md
+  "`vs recheck [--ansatz] [--keep <dir>] | fetch | pin <ansatz commit>` — THE ONE FOREIGN STEP (docs/type-system/U6-vsm-model.md
    §2.7): toolchain/vs-recheck.vs compiled once (vs-tool), then run on the native launcher with the bridge on and `/`
-   preopened — it spawns git, curl, unzip, lake and Lean's replay through vs.host's proc family, which `vs run` does
-   not serve. Its first word the tree, then the words as written. The tool's exit code: 0 iff Lean's kernel accepted
-   every exported declaration."
+   preopened — it spawns git, curl, unzip, lake and Lean's replay (with --ansatz also javac and the Clojure CLI)
+   through vs.host's proc family, which `vs run` does not serve. Its first word the tree, then the words as written.
+   The tool's exit code: 0 iff every checker that ran accepted every exported declaration."
   [ctx args]
   (b/check-env* ctx)
   (let [tool (or (b/vs-tool ctx "vs-recheck") (die "recheck: the tool toolchain/vs-recheck.vs did not compile" 1))]

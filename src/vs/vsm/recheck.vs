@@ -2,7 +2,7 @@
   "vs.vsm.recheck — THE ONE FOREIGN STEP of VsM (docs/type-system/U6-vsm-model.md §2.7): the pins of the foreign
    checkers, their fetch into the cache home, and their runs. John, 2026-12-11: 'I'm okay with using lean and foreign
    bits for that check step. But otherwise all of our stuff is built in VS.' So git, curl, unzip, sha256sum, lake and
-   lean run here and on no other VS path, and this is the only VsM namespace that spawns a process
+   lean, and with --ansatz find, javac and clojure, run here and on no other VS path, and this is the only VsM namespace that spawns a process
    (test/vs/vsm_vendor_test.vs only-the-recheck-spawns).
 
    THE PINS — toolchain/recheck.pin, written by `vs recheck pin`, never by hand:
@@ -15,7 +15,11 @@
    needs zstd, which this box does not have, and unzip is there.
 
    THE CACHE — <cache home>/vs/recheck/<ansatz commit>/: the archive, the unpacked toolchain lean-<version>-<host>/,
-   and ansatz/ (a checkout of the pinned commit holding <dir> alone). Nothing is written into the source tree."
+   and ansatz/ (a checkout of the pinned commit holding <dir>; with --ansatz also ansatz-paths and classes/, its Java
+   kernel compiled). Nothing is written into the source tree.
+
+   ANSATZ'S KERNEL (--ansatz) — the second, optional re-check: replikativ/ansatz's own Java TypeChecker over the same
+   export, by ansatz.export.replay/replay-file under the host's Clojure CLI (ansatz-build!, ansatz-replay!)."
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.fs :as fs]))
@@ -236,3 +240,54 @@
         out (str (:out r) (:err r))
         n (second (re-find #"Accepted (\d+) declarations\." out))]
     {:exit (:exit r) :accepted (when (some? n) (parse-long n)) :out out}))
+
+;; ── ansatz's kernel (`vs recheck --ansatz`) ──────────────────────────────────────────────────────────────────────────
+
+(def ansatz-paths
+  "what of the pinned commit ansatz's own kernel runs from: its Clojure sources, its Java kernel, its resources and
+   deps.edn"
+  ["src" "src-java" "resources" "deps.edn"])
+
+(defn ansatz-build!
+  "replikativ/ansatz at the pinned commit with its Java kernel compiled into <checkout>/classes, which deps.edn's
+   :paths name; the checkout's path. javac is the JDK's, run as build.clj's `javac` task runs it (-source 11 -target
+   11), against `clojure -Spath`: deps.edn's dependencies, from Maven Central and Clojars. build.clj's :build alias is
+   not used, since it also names a git dependency that would be fetched from a second repository. The resolution
+   downloads one file at a time (-Sthreads 1): MEASURED 2026-12-11, Maven Central answered the parallel default 429
+   Too Many Requests twice, and the serial resolution fetched all 71 files in 7.6 s. Kept: a second call compiles
+   nothing. java and clojure are the host's, as git and curl are."
+  [fetched commit]
+  (let [a (ansatz-checkout! (:dir fetched) commit (into [replay-dir] ansatz-paths))
+        stamp (str a "/classes/.vs-built")]
+    (when-not (= commit (str/trim (str (fs/read-text stamp))))
+      (let [cp (str/trim (str (:out (step! "clojure -Spath" ["clojure" "-Sthreads" "1" "-Spath"] {:cwd a}))))
+            srcs (vec (remove str/blank? (str/split-lines (str (:out (step! "the Java sources"
+                                                                            ["find" "src-java" "-name" "*.java"]
+                                                                            {:cwd a}))))))
+            args (str a "/javac.args")]
+        (note! "compiling ansatz's Java kernel, " (count srcs) " files")
+        (fs/mkdirs (str a "/classes"))
+        (when-not (fs/write-file args (str (str/join "\n" srcs) "\n")) (fail! "cannot write " args))
+        (step! "javac" ["javac" "-source" "11" "-target" "11" "-d" "classes" "-cp" cp (str "@" args)] {:cwd a})
+        (when-not (fs/write-file stamp commit) (fail! "cannot write " stamp))))
+    a))
+
+(defn ansatz-replay!
+  "ansatz's kernel (ansatz.export.replay/replay-file, its Java TypeChecker) over the lean4export file at `export`, run
+   in the checkout `a` by the Clojure CLI: {:exit n :ok n :errors n :total n | nil :out text}. The replay prints its
+   own `Done: {…}`; the counts are read from the line the form prints after it, and the exit is 0 iff no declaration
+   was refused and at least one was taken"
+  [a export]
+  (let [form (str "(require 'ansatz.export.replay)"
+                  "(let [s (:stats (ansatz.export.replay/replay-file " (pr-str export) "))]"
+                  "(println \"ANSATZ-STATS\" (:ok s) (:errors s) (:total s))"
+                  "(shutdown-agents)"
+                  "(System/exit (if (and (zero? (:errors s)) (pos? (:ok s))) 0 1)))")
+        r (sh ["clojure" "-Sthreads" "1" "-M" "-e" form] {:cwd a})
+        out (str (:out r) (:err r))
+        m (re-find #"ANSATZ-STATS (\d+) (\d+) (\d+)" out)]
+    {:exit (:exit r)
+     :ok (when (some? m) (parse-long (nth m 1)))
+     :errors (when (some? m) (parse-long (nth m 2)))
+     :total (when (some? m) (parse-long (nth m 3)))
+     :out out}))

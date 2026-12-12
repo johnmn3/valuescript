@@ -588,8 +588,8 @@ which `vs run` does not serve (`run.vs:875-881`). It runs in this order:
    and unpacks it with `unzip`. The hash is the host's own `sha256sum` (else `shasum -a 256`): the linux archive is
    896,280,645 bytes, past what one wasm memory holds, so `vs.toolchain.sha256`, which hashes a value in memory, is
    not used. It fetches ansatz at the pinned commit with `git` (a shallow fetch of that one commit), and checks out
-   only `tools/lean-replay`; with `--ansatz` it also checks out `src`, `src-java`, `resources`, `deps.edn` and
-   `build.clj`. Everything goes into the cache home (`<cache home>/vs/recheck/<commit>/`), never into the source tree.
+   only `tools/lean-replay`; with `--ansatz` it also checks out `src`, `src-java`, `resources` and `deps.edn`.
+   Everything goes into the cache home (`<cache home>/vs/recheck/<commit>/`), never into the source tree.
    It then runs `lake build` in `tools/lean-replay`, which fetches lean4export at its pinned rev. MEASURED 2026-12-11
    (step 2): the tag `v4.33.1` is commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, which the unpacked `lean
    --version` also prints; the four hosts' archives are `linux`, `linux_aarch64`, `darwin` and `darwin_aarch64`, their
@@ -600,7 +600,14 @@ which `vs run` does not serve (`run.vs:875-881`). It runs in this order:
    export's count.
 4. **ansatz's kernel, with `--ansatz`.** `ansatz.export.replay/replay-file` (`replay.clj:249`) is run over the same
    export through the Clojure CLI. This leg needs a JDK and the Clojure CLI on the box. It is optional and never runs
-   by default.
+   by default. `vs.vsm.recheck/ansatz-build!` compiles ansatz's Java kernel (`src-java`, 22 files) once into the
+   checkout's `classes/`, which `deps.edn`'s `:paths` name: the JDK's `javac -source 11 -target 11`, as `build.clj`'s
+   `javac` task runs it, against `clojure -Spath`. `build.clj`'s `:build` alias is not used, because it also names a
+   git dependency on a second repository. Both Clojure CLI runs download one file at a time (`-Sthreads 1`): MEASURED
+   2026-12-11, Maven Central answered the parallel default `429 Too Many Requests` twice (a single request answered
+   200), and the serial resolution fetched all 71 files in 7.6 s. `ansatz-replay!` runs `clojure -M -e` with a form
+   that calls `replay-file` and prints `ANSATZ-STATS <ok> <errors> <total>`; ansatz accepts when errors is 0 and ok is
+   the export's count.
 5. **The line.** `VSM-RECHECK: declarations <n> axioms <list> lean accepted <n'> ansatz <accepted n'' | skipped>`. The
    verb exits 0 iff every checker that ran accepted every declaration and `axioms` holds no `sorryAx`.
 
@@ -785,8 +792,18 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    is inferred, not read. `bin/vs recheck` runs on this branch today: it printed the same line, with export `3c5cda9d…`.
    The committed front seed does not carry the verb (`grep -c recheck src/vs/main/front.names` prints 0), so the
    launcher ran a front built from the branch's `run.vs`. Main gets the verbs only with the coordinator's front seed and
-   packs (step 2). `--ansatz` is not written yet: the verb takes `--keep`, `fetch` and `pin`. A JDK and the Clojure CLI
-   are on this box (`/usr/bin/java`, `/usr/local/bin/clojure`).
+   packs (step 2).
+   **`--ansatz` written 2026-12-11** (§2.7 step 4): `vs.vsm.recheck/ansatz-build!` and `ansatz-replay!`, the flag in
+   `toolchain/vs-recheck.vs` (in any order with `--keep`), the line's `ansatz accepted <n>`. MEASURED 10:06-10:14 PM
+   ET, the tree of this commit, on this box (`/usr/bin/java` 21.0.13, `/usr/local/bin/clojure` 1.12.0.1530):
+   `bin/vs recheck --ansatz --keep <dir>` printed `VSM-RECHECK: declarations 873 axioms sorryAx lean accepted 873
+   ansatz accepted 873 export 241ef687…5284b`, exit 1 for `sorryAx` alone. It took 7 min 46 s, with the front's
+   rebuild (this commit changes `help.vs` and `run.vs`), the recheck tool's compile and the first build of ansatz's
+   Java kernel (`compiling ansatz's Java kernel, 22 files`). The digest is the kept export's `sha256sum`, and the one
+   the group 3 chain printed: the same environment. By hand first, over that export: `javac` 1.4 s, then ansatz's
+   `replay-file` printed `Done: {:ok 873, :errors 0, :total 873, :elapsed-ms 197}`. `bin/vs recheck --bogus` prints
+   the usage and exits 2. `vsm_recheck_test`, which reads the logged line, then: 857 passed, 3 failed, as before
+   (`sorryAx`).
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
     and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
     probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It runs after unit N has moved the corpus off the

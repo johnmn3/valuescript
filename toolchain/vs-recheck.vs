@@ -1,15 +1,19 @@
 (ns vs-recheck
   "vs-recheck — `vs recheck`'s program, THE ONE FOREIGN STEP (docs/type-system/U6-vsm-model.md §2.7): Lean 4's own
    kernel re-checks what vs.vsm.kernel accepted.
-     vs recheck [--keep <dir>]     exports the closure of what `vs prove` checks as lean4export NDJSON (vs.vsm.export),
+     vs recheck [--ansatz] [--keep <dir>]
+                                   exports the closure of what `vs prove` checks as lean4export NDJSON (vs.vsm.export),
                                    fetches the pinned Lean toolchain and replikativ/ansatz's tools/lean-replay by
                                    commit into the cache home (toolchain/recheck.pin; nothing enters the tree), builds
-                                   the tool with lake, and runs Lean's kernel over the export. Prints
-                                     VSM-RECHECK: declarations <n> axioms <names | none> lean accepted <n'> ansatz skipped export <sha256>
+                                   the tool with lake, and runs Lean's kernel over the export. With --ansatz, ansatz's
+                                   own Java kernel replays the same export too (vs.vsm.recheck/ansatz-build!,
+                                   ansatz-replay!; it needs a JDK and the Clojure CLI). Prints
+                                     VSM-RECHECK: declarations <n> axioms <names | none> lean accepted <n'> ansatz <accepted <n''> | skipped> export <sha256>
                                    and writes that line to build/vsm/recheck.log (gitignored), where `vs test` reads it:
                                    a test's module is run without the bridge, so it cannot spawn this verb (§7 Q8),
                                    and the export's sha256 binds the line to the export the tree's kernel writes now.
-                                   Exit 0 iff Lean accepted every exported declaration and no axiom is sorryAx.
+                                   Exit 0 iff every checker that ran accepted every exported declaration and no axiom
+                                   is sorryAx.
                                    --keep <dir> leaves the export at <dir>/vsm.ndjson.
      vs recheck fetch              fetches and builds the pinned checkers, exporting nothing
      vs recheck pin <ansatz commit> [--hosts h1,h2,…]
@@ -31,7 +35,7 @@
 (defn- cache-home [] (or (System/getenv "XDG_CACHE_HOME") (str (or (System/getenv "HOME") "") "/.cache")))
 
 (defn- usage! []
-  (errln "usage: vs recheck [--keep <dir>] | vs recheck fetch | vs recheck pin <ansatz commit> [--hosts h1,h2,…]")
+  (errln "usage: vs recheck [--ansatz] [--keep <dir>] | vs recheck fetch | vs recheck pin <ansatz commit> [--hosts h1,h2,…]")
   2)
 
 (defn- pin! [root words]
@@ -54,14 +58,20 @@
 ;; where `vs test` reads the last run's line (vsm_recheck_test.vs lean-accepts-the-export)
 (def log-file "build/vsm/recheck.log")
 
-(defn- recheck-lean! [root f r path keep]
+(defn- recheck-lean! [root f r path keep ansatz-dir]
   (let [axioms (vec (sort (:axioms r)))
         sha (crypto/sha256-hex (fs/read-text path))
         l (rc/lean-replay! f path)
-        ok? (and (= 0 (:exit l)) (= (:accepted l) (:declarations r)) (not (contains? (:axioms r) "sorryAx")))
+        ;; ansatz's kernel, when asked for: nil otherwise
+        an (when (some? ansatz-dir) (rc/ansatz-replay! ansatz-dir path))
+        an-ok? (or (nil? an) (and (= 0 (:exit an)) (= 0 (:errors an)) (= (:ok an) (:declarations r))))
+        ok? (and (= 0 (:exit l)) (= (:accepted l) (:declarations r)) an-ok? (not (contains? (:axioms r) "sorryAx")))
         line (str "VSM-RECHECK: declarations " (:declarations r) " axioms " (if (empty? axioms) "none" (str/join "," axioms))
-                  " lean accepted " (or (:accepted l) 0) " ansatz skipped export " sha)]
+                  " lean accepted " (or (:accepted l) 0)
+                  (if (nil? an) " ansatz skipped" (str " ansatz accepted " (or (:ok an) 0)))
+                  " export " sha)]
     (when-not (= 0 (:exit l)) (errln "recheck: Lean refused the export (exit " (:exit l) "):\n" (:out l)))
+    (when-not an-ok? (errln "recheck: ansatz's kernel refused the export (exit " (:exit an) "):\n" (:out an)))
     (println line)
     (fs/mkdirs (str root "/build/vsm"))
     (when-not (fs/write-file (str root "/" log-file) (str line "\n"))
@@ -69,7 +79,7 @@
     (when-not keep (fs/unlink path))
     (if ok? 0 1)))
 
-(defn- recheck! [root keep]
+(defn- recheck! [root {:keys [keep ansatz?]}]
   (let [env (thms/env)
         ;; everything the kernel accepted: the theorems' closure and the model around them
         roots (k/decl-names env)
@@ -85,17 +95,25 @@
                  ", read " (:read same) (if (seq (:differ same)) (str ", types differ: " (str/join " " (take 10 (:differ same)))) ""))
           (when-not keep (fs/unlink path))
           1)
-      (recheck-lean! root f r path keep))))
+      ;; ansatz's kernel is built before either checker runs, so a failed build refuses the run, named
+      (recheck-lean! root f r path keep (when ansatz? (rc/ansatz-build! f (:commit (:lean-replay pin))))))))
+
+(defn- flags
+  "the words of a recheck run as {:keep <dir> | nil :ansatz? bool}, in any order; nil when a word is not one of them"
+  [words]
+  (loop [ws (seq words) m {:keep nil :ansatz? false}]
+    (cond (nil? ws) m
+          (= "--ansatz" (first ws)) (recur (next ws) (assoc m :ansatz? true))
+          (and (= "--keep" (first ws)) (some? (second ws))) (recur (nnext ws) (assoc m :keep (second ws)))
+          :else nil)))
 
 (defn- run [args]
   (let [[root & words] args]
     (try
       (cond (nil? root) (usage!)
-            (empty? words) (recheck! root nil)
             (= "pin" (first words)) (pin! root (rest words))
-            (and (= ["fetch"] (vec words))) (fetch! root)
-            (and (= 2 (count words)) (= "--keep" (first words))) (recheck! root (second words))
-            :else (usage!))
+            (= ["fetch"] (vec words)) (fetch! root)
+            :else (let [fl (flags words)] (if (nil? fl) (usage!) (recheck! root fl))))
       (catch :default e
         (errln (ex-message e))
         1))))
