@@ -1760,3 +1760,54 @@ with no native compile. The section was exactly as in the tree, lines 7550–985
 - So a row can lower the count of a name it does not name, by shortening a loop's fixed point. This is §32's walk
   effect, the other way round. An expectation for named calls is a floor, not an exact figure, when a call it removes
   feeds a loop's values.
+
+## 34. A sixteenth batch: 21 vs.core leaves
+
+This step changed source only, as §17 to §33 did. The spec's 3:09 AM ET amendment (`f70d2c2cf`) held the expected delta
+before the source edit. The rows and the pins are `f6f0cbd68`. The names come from r25's ranks 150–299.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `hash-map-count`, `__vs-amCount` | ground row `k7cnt` | `count` |
+| 1 | `hash-map-has-arm`, `set-has-arm` | ground row `k7kp` (a comparison is a read, §31) | `contains?`, `__vs-amContains`'s row |
+| 1 | `num-int`, `num-double`, `num-zero?`, `num-neg?`, `num-quot` | the `prog:vs.core/num-…/n` exports, :4322–4342 | `int`, `double`, `zero?`, `neg?`, `quot` |
+| 1 | `rt-class-block-size`, `rt-xnum?`, `rt-ratio?`, `rt-bigdec?`, `rt-vecform?`, `rt-state-acc-has?`, `rt-xf-argn` | a fixed table, a number's kind, a builder test and length, a field boxed | `rt-acc?`, `rt-text-count` |
+| 1 | `rt-kw-of`, `rt-kw-find` | :30049–30056, the canonical keyword of a text, made or found | `keyword` (class 1 in the core table) |
+| 6 | `rt-text-subs3` | `str_csub` | `subs` |
+| 7 | `num-rand` | :4727 | `rand` |
+| 12 | `rt-stream-kind` | :92190, the word at offset 24, which is `rt-stream-ref`'s slot 0 | a cell read |
+
+**Not rows, read.** The spec's 3:09 AM amendment lists them with reasons. The three to note:
+- `rt-get-door` (:95562): its third argument can be the answer, and class 2 joins a default only for the names
+  `eo-class-call` lists. Making it a row is an edit of `eo-class-call`, not of the roster.
+- `rt-seal-eq` and `rt-str-all`: I have not read their bodies through.
+
+**The session check** (`session-roster318.txt`). It ran in one fresh session, 3:10:43–3:31:38 AM ET, rc 0, 1,255 s,
+with no native compile. The section was exactly as in the tree, lines 7550–9870.
+- The wall clock was 427 s longer than r25's 828 s for the same request shape, and no other job of mine was running. I
+  don't know why.
+- The tests: **263 passed, 0 failed**, with no E row.
+  - effect rows: 13 deftests, 219 assertions (the roster's 88);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+- The pinned pairs read alike:
+  - `hash-map-count` and `count`: `effect 1 -` · `own 1 b -> scalar`;
+  - `num-quot` and `quot`: `effect 2 -` · `own 2 b,b -> scalar`;
+  - `rt-kw-of` and `keyword`: `effect 1 -` · `own 1 b -> scalar`;
+  - `num-rand` and `rand`: `effect 0 io` · `own 0 - -> scalar`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 297 → 318 rows | 3,233 → **3,179** | 809 → 788 | 2,299 → **2,281** of 2,837 | 506 → 521 | 326 → 315 |
+| reader.vs as `vs.reader` | 121 → **119** | 72 → 70 | 52 → 52 | 26 → 26 | 4 → 4 |
+| macros.vs as `vs.macros` (no spelling of any of them) | 137: unchanged | 58 | 201 | 395 | 6 |
+| analyzer.vs as `vs.analyzer` (the scanned copy; none) | 4,348: unchanged | 609 | 996 | 456 | 69 |
+
+- **Against the expectation:** every file moved as expected.
+  - core.vs fell by 54, the floor, and no other name moved.
+  - reader.vs fell by 2, its two `ratio-integral` calls.
+  - macros.vs and analyzer.vs did not move.
+- This batch moved `any` the most of any batch since §28 (18 entries). Its rows are scalar reads that many core fns
+  call directly.
