@@ -984,9 +984,16 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
   2. The parallel policy, measured on the pair as the operator ruled:
      `VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs`
      (§8 above, "The instrument").
-  3. The cost of describing every site, now that step 8 does it on every compile: the harvest's compile time of
-     `analyzer.vs` against the coordinator's 9:57 PM ET whole-file harvest on 3282935ca5c's pair. Measured, not
-     estimated.
+  3. The cost of describing every site, now that step 8 does it on every compile. It is measured as an A/B with the
+     switch named, and the switch is the builder. Run a one-file harvest of `analyzer.vs` alone into a scratch root
+     through session-start (`harvest <path>=<logical>`): once with `--builder` the current pair (95a011ef,
+     `src/vs/kernel/wasm/valuescript.wasm`) and once with `--builder <work>/link/byform.wasm`. Same box, nothing else
+     running, walls compared. Measured, not estimated.
+     - Corrected 2026-12-12 5:20 AM ET. This line first compared "the harvest's compile time of `analyzer.vs`" with
+       the coordinator's 9:57 PM ET whole-file harvest (413 s, out/u5.md 5:14 AM ET). Neither measures step 8: a
+       harvest compiles with its `--builder`, which defaults to the current pair (session-start.vs 35). So the link's
+       own harvest runs main's analyzer over this branch's source, and the 9:57 harvest ran 3282935ca5c's. Read from
+       the probe-only variant's build log (`HARVEST: … minter 95a011effe3a3f6b`).
   4. The certificate lines, end to end: session-start's harvest of ONE fused file into a scratch records root, with
      `--builder <work>/link/byform.wasm` (session-start.vs 35). It reads back the file's records'
      `pipeline` lines (`vs.toolchain.records/pipeline-lines`). This is the done bar's "each fused site writes its
