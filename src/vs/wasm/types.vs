@@ -178,8 +178,12 @@
         ;; and true for integers (3) and integer-valued floats (3.0).
         ;; By this point tagged floats are ruled out, so integer? = false
         ;; implies a non-integer float literal.
+        ;; An integral VALUE is an integer literal here, 1.0 and 0.0 too: the marked model's (integer? 1.0) answered
+        ;; true, and encode.vs lit-type and transpile.vs parse-typed-const read an integral float the same way (i32
+        ;; without a hint). Unmarked, (integer? 1.0) is false (MEASURED, pair 95a011effe3a3f6b), so the value is tested
+        ;; explicitly (spec §2.6: `integer?` by value -> an explicit test); a NaN or an infinity is no integer.
         (number? form)
-        (if (integer? form)
+        (if (or (integer? form) (== form (long form)))
           (or (:hint ctx) :i32)
           (or (:hint ctx) :f64))
 
