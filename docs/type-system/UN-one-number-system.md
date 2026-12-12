@@ -1707,6 +1707,15 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     numbers are integers by contract.
   - Correction: this entry's header first read "from 3:15 AM ET", a time written without a clock. The clock read
     3:09 AM ET at batch 37's push, and the git commit times above are the measure.
-- Measured: 134 tracked files spell the marker after batch 38 (137 after batch 37).
-- Left in N.4.7: `toolchain/records.vs` (after the re-stamp landing, which changes it) and bake.vs's own review.
-  `main/compose.vs`'s `lang-ns-src?` is N.6.
+- Batch 39: `toolchain/bake.vs` leaves the marker. It is not a front source, but its `;; ── bytes` section is bytes.vs
+  copied byte for byte (batch 37).
+  - The rest of the file is byte-oriented throughout: wasm modules as byte strings, read with `.charCodeAt`,
+    `.indexOf` and `.lastIndexOf`. Every `subs` is `vs.core/byte-subs`. Every `count` whose argument can be a string
+    is `vs.core/byte-count`, which falls through to `count` for anything that is not a string (`core.vs:13812`), so a
+    site read wrong either way still answers right. That includes the data segments' and interned blocks' lengths,
+    `(count (second s))`. Plain `count` is kept for the named collections.
+  - No answer changes. The only bit ops outside the section are the FNV-1a-64 limbs, kept under 2^26, so 64-bit and
+    32-bit words answer alike. Every char literal is below 128. There is no `/`, no bare `(byte n)` and no cast.
+- Measured: 134 tracked files spell the marker after batch 38 (137 after batch 37), 133 after batch 39.
+- Left in N.4.7: `toolchain/records.vs` (after the re-stamp landing, which changes it). `main/compose.vs`'s
+  `lang-ns-src?` is N.6.
