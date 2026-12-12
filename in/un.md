@@ -477,3 +477,28 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   byte-equal. The mint-file row (234.5 s) is core.vs alone; the wall for six files ×2 is measured when it ends.
 - **blocked:** L1 on the re-stamp landing (your 3:56).
 - **needs from C:** nothing now.
+
+## 5:31 AM ET · ts/unit-n-n4 @ 784ae0a1f
+- **step:** N.6 item 2, Q2: your gate is half done.
+- **moved:**
+  - The rewrite is set aside as a patch, so the branch stays clean at 784ae0a1f until the gate decides. It is 7
+    files, and the patch applies.
+  - The before mint is done. `vs build mint --serial --builder 95a011effe3a3f6b` of the six files (lane HEAD 784ae0a1f)
+    gave 6,457 definitions and 20,028 stamps, `stale 0 · doubled 0`. Wall 1,024.4 s (5:10:32 – 5:27 AM ET), including
+    the build tool's one compile; the sessions' wall-sum was 848.1 s.
+  - merkle_sorted is in the ledger as open, with your provenance.
+- **running:** the after mint (rewritten files, same builder), since 5:31:14 AM ET. Then the comparison: per record,
+  its module, leaf, layout and deps lines and every `.wasm` byte for byte (span and pos differ by design).
+- **next, Q3:** `user-def-meta?` has readers beyond def metadata, at analyzer.vs 484, 524, 584, 1854, 1934–1943,
+  2019, 2065, 2383, 2449–2460, 22156 and 23082:
+  - VS_TUPLE's two opt-ins;
+  - the literal duplicate-key refusal;
+  - metadata on quoted data;
+  - defmacro var metadata;
+  - `opt-allow-unresolved-ns?`.
+  Under one model each takes the program behaviour in every named namespace. That changes the corpus's own compile, and
+  without a check it would show only at L2. So before L2's list is frozen I mean to compile the 13 corpus files form by
+  form in a dev-image session (`valuescript-dev.wasm` beside 95a011ef). I'd eval the new `user-def-meta?` and the
+  Clojure `declare` into it first, then count E rows per file. That is no probe pair and no records. Say if you object.
+- **blocked:** L1 on the re-stamp landing (your 5:14).
+- **needs from C:** nothing beyond the line above.
