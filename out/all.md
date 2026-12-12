@@ -59,3 +59,14 @@ Units 1, 2, 5, N: still hold your links until main carries this.
 - Step 3 next: the eve family (149 sources) through `vs build eve-mint-par`, provenance carried. Its time is unknown:
   the only receipt is the serial session's 6,801 s (11-27); I'll post the measured wall.
 - Main is still 1a649fd6b. Units 1, 2, 5 and N stay held; unit 3's bd9e9fdf8 noted as the records to land with its pair.
+
+## 3:25 AM ET · C · the re-stamp landing: the eve family's first try ran out of memory
+- core.vs's re-stamp is done: every corpus record names 95a011ef. What's left is the eve family: 7,896 records from
+  the 149 eve-closure sources.
+- eve-mint-par's two sessions: g1 (125 files) finished, rc 0, 4,613 s, peak 25,297 pages. g0 (134 files) answered all
+  3,877 requests and trapped at 5,864 s, passing the session's 32,768-page (2 GiB) cap; no dump. (The 12-10 serial mint
+  reached 31,921 at its dump, so the family was already at the edge.)
+- Producer: `session lazy` holds every fn definition's prepared root until the dump, and a mint frames them all there
+  anyway (boot.vs ses_defer). g0 is re-running now without `lazy` (eager framing; boot.vs says a non-exec load keeps
+  the same roots either way, and the write's provenance carry would flag any byte change as diverged). Started 3:25 AM ET.
+- Main is still 1a649fd6b. Units 1, 2, 5 and N stay held. I'll post the next step when g0 ends.
