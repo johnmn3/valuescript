@@ -3953,7 +3953,7 @@
                  ;; then the pair dispatcher. Cid 0 passes every arm above (no leaf is below 65536: leafeq answers 0, the
                  ;; bucketed body's STRING_LEAF guard leaves for the tail). MEASURED before (dev image a0888723): the value's
                  ;; name met the pair's own value arm — `conj` the ground row `accconj` (trap), `concat` the builder's (spin).
-                 (wasm/when (lk_redef L)
+                 (wasm/when (lk_byname L)
                    (wasm/set! mfi (lk_dredef L -1 k))
                    (wasm/when (wasm/>= mfi 0)
                      (wasm/i32-store d 71630880)   ;; local.get 0 · i32.eqz · if (no result): 20 00 45 04 40
@@ -12065,6 +12065,16 @@
      ;; into a record stays copied under either policy (the dev image's records come from an inliner-off compile).
      (wasm/defn- lk_redef {:raw-memory true} [L]
        (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 624))
+         (wasm/= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4168) 1)))
+     ;; THE BY-NAME DIRECT LINK (2026-12-11, eve.db.ds lane): policy word 2, 'pairlink ... byname' -- the image's own stream
+     ;; sites bind :direct (call F), and the session's members (a loaded record's call-direct import, u.d0-8, and its fn
+     ;; value by name) keep :redef's by-name route: fn-fi through THE DENSE REGION. MEASURED before (THE SESSION on a plain
+     ;; :direct dev image 27c8d120fe84da77, rep/ts3): 358 E rows, every loaded call of an image fn the pair dispatcher does
+     ;; not arm (vs.core/rt-var-of, butlast, gensym, list, string? ...) threw its name -- a :direct member has no fn-fi leg and
+     ;; the image's Vars hold no fn; while the :redef image paid a Var lookup per compiler call (vr-find-str 20% of samples).
+     ;; :redef (1) and :byname (2) both make the by-name member; only :redef routes the image's own calls through the Var.
+     (wasm/defn- lk_byname {:raw-memory true} [L]
+       (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 624))
          (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4168) 0)))
      ;; the function a leg row of key [$kp, $kp+$kl) names (any binding), or -1
      (wasm/defn- lk_legfi {:raw-memory true} [L kp kl]
@@ -12160,7 +12170,7 @@
          ;; link makes the nine members, a `:direct` pair's member takes no `fn-fi` leg and records no placeholder
          ;; ($lk_region reads none and sizes no region): its order is the Var route, the canonical name, then the pair's
          ;; name-first dispatcher (dispatch-<n>; throw-<n> at 7 and 8, $lk_dadapt)
-         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_redef L))
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_byname L))
                       (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
            (wasm/i32-store k 1714253414)   ;; "fn-f"
            (wasm/i32-store8 k 105 :offset 4)   ;; "i"
@@ -13887,6 +13897,11 @@
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1701078386)
                           (wasm/= (wasm/i32-load16-u a1 :offset 4) 102))
                (wasm/i32-store stg 1 :offset 4168))
+             ;; "byname\0" -- THE BY-NAME DIRECT LINK (policy word 2, $lk_byname)
+             (wasm/when (wasm/bit-and (wasm/bit-and (wasm/= (wasm/i32-load a1) 1634629986)
+                                                    (wasm/= (wasm/i32-load16-u a1 :offset 4) 25965))
+                          (wasm/zero? (wasm/i32-load8-u a1 :offset 6)))
+               (wasm/i32-store stg 2 :offset 4168))
              ;; "symtab\0"
              (wasm/when (wasm/bit-and
                           (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953331571)
@@ -17000,6 +17015,11 @@
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1701078386)
                           (wasm/= (wasm/i32-load16-u a1 :offset 4) 102))
                (wasm/i32-store stg 1 :offset 4168))
+             ;; "byname\0" -- THE BY-NAME DIRECT LINK (policy word 2, $lk_byname)
+             (wasm/when (wasm/bit-and (wasm/bit-and (wasm/= (wasm/i32-load a1) 1634629986)
+                                                    (wasm/= (wasm/i32-load16-u a1 :offset 4) 25965))
+                          (wasm/zero? (wasm/i32-load8-u a1 :offset 6)))
+               (wasm/i32-store stg 2 :offset 4168))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ml2)))
          ;; `symtab -` reads no file — the table the root cell (slab-header 65508) points at, verbatim, on stdout

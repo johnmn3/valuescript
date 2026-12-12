@@ -140,7 +140,7 @@
           (when-not (and (= 0 (:exit d)) (fs/file? (str stream "/dropdel.txt"))) (fail (str "dropdel round " round))))
         (let [tp (now)
               p (run ["--dir" (str stream "::/") "--dir" (str lw "::/vs1")] tpl
-                     (-> ["pairlink" "template.wasm"] (into (if (= policy "redef") ["redef"] [])) (into ["drop" "dropdel.txt" "all.rec"]))
+                     (-> ["pairlink" "template.wasm"] (into (case policy "redef" ["redef"] "byname" ["byname"] [])) (into ["drop" "dropdel.txt" "all.rec"]))
                      {:cwd stream :in :null :out :file :out-file (str stream "/out.txt") :err :file :err-file (str stream "/err.txt")})
               err (or (fs/read-text (str stream "/err.txt")) "")
               lz (filter (fn [l] (re-find #"^(L|D|Z) " l)) (lines err))]
@@ -227,7 +227,7 @@
           (fs/append-file logf (str (str/trimr o) "\n"))
           (fs/write-file (str w "/stream.done") "1\n")))
       ;; :policy "direct" (build.vs THE DIRECT DEV IMAGE): the same records under the probe pair's policy
-      (link-stream! (assoc ops :resume true) vsroot root lw stream (if (= (:policy ops) "direct") "direct" "redef"))
+      (link-stream! (assoc ops :resume true) vsroot root lw stream (if (= (:policy ops) "direct") "byname" "redef"))
       ;; ── into the cache, whole ──
       (let [tmp (str c "." (fs/unique))]
         (fs/mkdirs (fs/dirname c))
