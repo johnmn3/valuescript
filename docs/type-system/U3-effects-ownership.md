@@ -206,6 +206,24 @@ band and 18 above the point estimate: the five first names of `declare`s read 24
 unchanged; 228 passed, 0 failed. A first attempt was void (a scratch request file missing a line; 475 s lost). The
 section is analyzer.vs:7550-9711.
 
+**Amended 2026-12-11, 11:59 PM ET, before the source edit** (step 2; source only): an eighth batch, the slab frame
+family, 8 rows, so the roster has 195. They are compiler intrinsics with no `prog:` export: the emitter lowers them in
+place in any namespace (backend.vs:4407-4445; jit_wasm.vs `w5-intrinsic-callee?`), and `frame-create` reaches `$fcre`.
+So the lowering is the body each row is declared from, and each is keyed bare. A frame's slots are written after it
+is built: core.vs:1460-1487 overwrites a lazy seq's thunk slots in place. So a slot is a cell, not a part, unlike a
+struct field, which only a generated constructor writes. The classes: 12 — `frame-slot-offset`, `frame-slot-string`
+(the cell read, its content out, as `deref`); 23 — `frame-slot-int` (the cell read, a scalar out); 28 —
+`frame-set-slot-int`, `-offset`, `-string` (a slot written in place, the value stored, the frame answered); 6 —
+`frame-create` (`$fcre`: a new block, its header written and every slot nil); 1 — `frame-count` (the header's count).
+Expected before the run, from r15's scan (`frame-slot-offset` 79, `frame-set-slot-int` 39, `frame-slot-int` 38,
+`frame-set-slot-offset` 37) and `frame-create` / `frame-count`'s 30 text calls at r15's 1.12 a call: core.vs's
+unknown calls fall by about 227, from 4,202 to about 3,975, and by no less than 200; each of the 8 names counts 0
+after. The other three files call none of them (0 text calls each), so they do not move. Entries holding `any` fall;
+entries projecting "pure" move little, since a slot read of a parameter is now a cell read (`r:p0`), not `any`. Three
+new pins (56): a slot read through a parameter (`effect 2 read-cell r:p0` · `own 2 b,b -> alias:0.@`), a slot write
+through one (`effect 3 write-cell w:p0` · `own 3 c,b,s -> alias:0`), and a frame the leaf builds, writes and answers
+(its write masked, as the constructor pin's: `effect 1 alloc` · `own 1 c -> fresh`). 231 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
