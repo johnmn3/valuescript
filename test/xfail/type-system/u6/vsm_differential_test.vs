@@ -67,7 +67,8 @@
     (is (pos? (:agree c)))
     (is (= 0 (:model-bug c)) (pr-str (:model-bugs c)))
     (is (= 0 (:cost-bug c)) (pr-str (:cost-bugs c)))
-    (is (empty? (:over-no-claim c)) "every row within its :max-no-claim")))
+    (is (empty? (:over-no-claim c)) (str "every row within its :max-no-claim; the no-claims by reason: "
+                                         (pr-str (:no-claims c))))))
 
 (deftest a-mutant-model-is-caught
   (let [c (chk/check-rows (mapv #(assoc % :mutant :add-off-by-one) (take 1 rows)))]
