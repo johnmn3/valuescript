@@ -4,7 +4,7 @@
 ;; frame proves instead of dispatching. Each row names what a statically bound impl would get wrong: a struct's inline
 ;; impl, a second struct with its own impl of the same method, an extend-type that adds a method after the deftype, a
 ;; deftype redefined with a new impl (the newest definition answers), and a receiver whose static type is unknown.
-;; Clojure's answers. The arm itself is not written (step 5's receipt: an inline impl compiles to an anonymous fn in the
+;; Clojure's answers (the redefined type is its own, Cube, so the other rows read the first Sq). The arm itself is not written (step 5's receipt: an inline impl compiles to an anonymous fn in the
 ;; protocol's table, macros.vs expand-extend-type-leg*, so there is no named impl to call directly).
 (ns u2-protocol-call-test
   (:require [clojure.test :refer [deftest is]]))
@@ -17,10 +17,11 @@
 (extend-type Sq Named (label [s] (str "sq" (area s))))
 
 (defn sum-areas [xs] (loop [xs xs acc 0] (if (seq xs) (recur (rest xs) (+ acc (area (first xs)))) acc)))
-(defn sq-area [^long n] (area (Sq. n)))
-(def before (sq-area 3))
-(deftype Sq [^long w] Area (area [_] (+ w w)) (scale [_ k] (Sq. (+ w k))))
-(def after (sq-area 3))
+(deftype Cube [^long w] Area (area [_] (* 6 w w)) (scale [_ k] (Cube. (* w k))))
+(defn cube-area [^long n] (area (Cube. n)))
+(def before (cube-area 3))
+(deftype Cube [^long w] Area (area [_] (+ w w)) (scale [_ k] (Cube. (+ w k))))
+(def after (cube-area 3))
 
 (deftest a-struct-receiver-answers-its-own-impl
   (is (= 16 (area (Sq. 4))))
@@ -34,4 +35,4 @@
   (is (= "sq9" (label (->Sq 3)))))
 
 (deftest a-redefined-deftype-answers-the-newest-impl
-  (is (= [9 6] [before after])))
+  (is (= [54 6] [before after])))
