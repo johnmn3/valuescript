@@ -755,8 +755,14 @@ gates (`f1-step-pure?` is at 10011), and its caller is at 10045, so no `declare`
   infers the root it walks, so that root's frame facts (`ty-slot-types`) are not there yet and the last root's are
   another form's (unit 1 §7 Q4). So `u5_certificate_test.vs` c-vec's `:cursor :vec` and c-vec-map's
   `:prealloc :source-count` (both read a let-bound local) stay red until that ordering is settled; the allocation
-  rows do not depend on it. `ty-summary` is declared, not defined: it is unit 1's §2.3 and on no branch yet. Only the
-  description calls it (`pl-ir`, explain mode); the emission calls no unit 1 function.
+  rows do not depend on it.
+  - `ty-summary` is unit 1's. Its contract has been on this branch since ts/unit-1 `66bb369b9` was merged,
+    2026-12-11 11:27 PM ET, on the coordinator's 11:40 note. It is defined at analyzer.vs 28749, after the `declare`
+    at 10832, so the declare publishes nothing over it.
+  - It answers nil for every name until unit 1's step 4 fills `ty-env`. nil reads as no type, so the run-time
+    `counted?` test decides.
+  - Only the description calls it (`pl-ir`). Since step 8 that includes every real compile, not only explain mode.
+    The emission calls no unit 1 function.
 - THE SINK READ ONCE (`pl-sink-source`, in F1's reader chain before `f1-sink`): `(count (into [] XF X))` is read as
   `(reduce (fn [a x] (inc a)) 0 (eduction XF X))`; a nest of `mapv` / `filterv` over one collection as one
   `(into [] (comp …) X)`, only when both fns are silent (rule 2: the nest runs the inner fn over every element before
