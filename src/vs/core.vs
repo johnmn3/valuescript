@@ -13188,7 +13188,16 @@
 ;; 9:46 AM ET, the default core, p1.vs): (identical? (resolve 'map) (resolve 'clojure.core/map)) was false.
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
-    (let [cv (if (if (prog-h-core-macro? n) false (prog-h-ns-known? "cohost.core")) (prog-h-ns-own "cohost.core" n) (rt-nil))]
+    ;; only a name cohost.core has DEFINED (its def interned it, prog-h-def-var!): before cohost.core loads, clojure.core
+    ;; is the language's, which is what the host adapter cohost.hosts.vs names when it roots and resolves the core's vars
+    ;; (root-core-vars!, resolve-core: `(ns-resolve 'clojure.core …)`) for the shim that cohost.core is built on.
+    ;; MEASURED before (s2, 2026-12-11 9:53 PM ET, the dev image's seal): `RUN-TRIP form 1018
+    ;; cohost.shim/PersistentTreeSet-create` — the shim's (host-fn 'sorted-set) got cohost.core/sorted-set, a doc-known
+    ;; name not yet defined, which calls PersistentTreeSet-create itself
+    (let [cv (if (prog-h-core-macro? n)
+               (rt-nil)
+               (let [v (-c2-get3 (prog-h-ns-get "cohost.core" "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
+                 (if (rt-nil? v) (rt-nil) (prog-h-var-minted v))))]
       (if (rt-nil? cv)
         (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
         cv))
