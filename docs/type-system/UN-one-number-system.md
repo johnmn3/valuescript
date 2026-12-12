@@ -2389,3 +2389,9 @@ read when asked, now in the def's own module.
 - **Correction, 6:51 AM ET:** this entry first went out (95659e979) with three times that were not read from the
   clock: "6:55" for its end, "6:52" for the `vs -e` measurement and "6:50" for the grep. The clock read 6:49 before
   the measurement and 6:50 after the commit. The times above are now the clock's.
+- **lu_noret_test, the carry without declares** (entry 6:53 AM ET): `VS_ENGINE=wasmtime bin/vs test
+  test/vs/lu_noret_test.vs` on ts/unit-n-n4 839f3a963, builder 95a011ef, 6:52:06–6:53:31 AM ET:
+  `WALLED(compile rc 1: X 2 0 1889 No such namespace: System)`. The test requires vs.reader, vs.analyzer and
+  vs.analyzer-scope, whose carried sources no longer have the marker (4ec92293a). So the compile meets Q-N1's
+  refusal, and 95a011ef's analyzer lacks the fix (0c6c7df05, for L1). Whether the carry without declares resolves
+  `vs.analyzer/make-vector` is still NOT MEASURED. It is re-measured on the first pair that carries Q-N1.
