@@ -686,7 +686,17 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    rewritten, with the reason beside each: a capture-free closure is a 24 B block (the skeleton had 0 B), and
    `Option`'s universe argument is written `Option.{0}`. The layouts other than a box (32 B) and a closure
    (24 B + 4 B a capture) are a first reading of the kernel's code, and the differential of step 6 is what pins them.
-5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2).
+5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2). **Done 2026-12-12** on
+   `ts/unit-6`: `test/vs/vsm_translate_test.vs` 28 passed, 0 failed (`bin/vs test -v vsm_translate_test`, 1 min 53 s
+   with the compile). Until step 10 the translator reads the FORM with VS's reader, not the analyzer's node, and
+   takes a macro apart with `macroexpand-1`. A recorded definition is found by its record: `source`, then the text
+   from the start of a line that opens a form naming the definition, `len` characters long, whose sha256 is the
+   span's (`eve.bin/varint-len` is a 95-character span of `vendor/eve/src/eve/bin.cljc`). A definition it reaches by
+   name is translated once into the program's `vars`; a fn's value is compile data (`bfn`). Refused by name: `:interop`,
+   `:spawn`, `:letfn`, `:dynamic-var`, `:dispatch`, `:regex`, `:multi-arity`, `:catch-class`, `:nested-def`,
+   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:unreadable`. Observed, cause not found: a probe program that
+   required `vs.crypto` printed nothing in 7 minutes (`timeout 420 bin/vs run <probe>`, exit 124, twice); with
+   `vs.toolchain.sha256` in its place the same probe answered in 1 min 47 s with the compile.
 6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
    measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
    is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions. The
