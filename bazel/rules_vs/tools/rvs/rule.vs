@@ -5,7 +5,7 @@
 
    opts: {:prefix <dir the target's :srcs are under> :bin <output root> :tool <worker.vs path> :pin <tree_sha.txt>
           :proot <project root, optional>}"
-  {:vs/lang true}
+ 
   (:require [rvs.targets :as t]))
 
 (defn args

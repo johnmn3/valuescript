@@ -2,7 +2,7 @@
   "encoding_probe.vs — the spec stand-in's canonical EDN (rvs.spec-keys/canon) against W1-B's real one
    (vs.toolchain.build-keys/canonical-edn) on the fixture's key-input shape and on encoding edges. One row per
    value: same | DIFF, with both encodings on a DIFF. Run from rules_vs/tools' parent so both namespaces resolve."
-  {:vs/lang true}
+ 
   (:require [vs.toolchain.build-keys :as bk]
             [rvs.spec-keys :as k]))
 

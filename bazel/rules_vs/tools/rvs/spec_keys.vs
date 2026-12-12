@@ -7,7 +7,7 @@
 
    The prep-era Q1-Q8 stand-in choices (DESIGN.md §6) are SUPERSEDED (2026-11-29, Wave 3): the VS-leg input maps
    below are converged on engine B as landed on integration @9f2bdd2a (see the block comment above vs-leg-key-input)."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [vs.toolchain.sha256 :as h]))
 

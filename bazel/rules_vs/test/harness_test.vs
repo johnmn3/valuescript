@@ -2,7 +2,7 @@
 (ns rvs.harness-test
   "rvs.harness — the three-way key-equality harness: verdicts, the PROVEN rule, and reading engine A's outputs and
    {:source :keys} tables. New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.test :refer [deftest is testing]]
             [rvs.harness :as h]
             [rvs.targets :as t]))

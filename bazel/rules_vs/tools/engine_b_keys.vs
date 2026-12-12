@@ -4,7 +4,7 @@
    a fresh tier-2 CAS at <cas-dir>) over the project, then writes the engine's OWN action-log keys — full 64-hex, read
    from the engine graph's :log, never recomputed here — as {:source :engine-b :keys {<build-gen label> <key>}}.
    Nothing in this file builds a key-input map: that is the point of the column. New namespace: no records (W0-B)."
-  {:vs/lang true}
+ 
   (:require [vs.toolchain.build-keys :as bk]
             [vs.toolchain.repl-build :as rb]))
 

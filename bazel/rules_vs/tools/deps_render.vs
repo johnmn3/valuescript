@@ -1,7 +1,7 @@
 (ns rvs.deps-render
   "deps_render.vs <basis.edn> <cli-version> <out-dir> <cwd-abs> — the @deps bridge's renderer CLI over rvs.deps: writes
    maven.lock.edn, deps_lock.json and deps.BUILD.bazel into <out-dir>, byte-stable (rvs.deps has the formats)."
-  {:vs/lang true}
+ 
   (:require [rvs.deps :as d]
             [rvs.spec-keys :as k]))
 

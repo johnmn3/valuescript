@@ -4,7 +4,7 @@
    :spec is computed here (rvs.spec-keys, the converged engine-B shape); other sources are READ, never computed:
    <dir> = <dir>/<pkg>/<name>.vs.key.edn per target (engine A's own outputs); <file.edn> = {:source :keys {label key}}.
    The three-way PROOF needs engine-a, engine-b and generator all present and every target :equal."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [rvs.spec-keys :as k]
             [rvs.targets :as t]))

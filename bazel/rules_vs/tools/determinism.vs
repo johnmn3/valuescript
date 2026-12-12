@@ -6,7 +6,7 @@
      the cross-process step: tables emitted by separate `run` processes (other bases, other orders) must be
      byte-identical. Prints both digests and any differing entries. Exit 0 iff identical.
    The vs_library determinism proof (IMPL-PLAN §4.1, §4.3). New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.string :as str]
             [rvs.determinism :as d]
             [rvs.rule :as rule]

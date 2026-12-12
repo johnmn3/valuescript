@@ -10,7 +10,7 @@
 
    Layer 1 is planning truth and errs WIDE: inferred ⊇ proven is the drift rule's requirement (§3.6), so a name
    that MIGHT reach a capability (a required namespace, a shadowable clojure.core name) is tagged."
-  {:vs/lang true})
+ )
 
 (def ns-table
   "a namespace or Java/JS class prefix -> caps. A key ending in \".\" matches every name under it (\"java.io.\"

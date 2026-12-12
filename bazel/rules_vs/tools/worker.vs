@@ -11,7 +11,7 @@
    multiplex protocol permits). Without --persistent_worker it runs ONE action from its arguments (a @flagfile
    is expanded), Bazel's non-worker fallback. Every response's output names this process's instance stamp and its
    request count, so reuse is visible from the responses as well as from the pid."
-  {:vs/lang true}
+ 
   (:require [vs.cljs.json :as json]
             [rvs.action :as act]))
 

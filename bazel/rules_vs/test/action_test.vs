@@ -3,7 +3,7 @@
   "rvs.action (the worker's action) driven by rvs.rule (defs.bzl's argument construction, emulated): the miniature's
    three VS-leg actions, their five outputs, the worker protocol step, sandboxDir, and the refusals. Outputs go
    under scratch-w3c/rvs-test/ in the working directory (the test's preopen). New namespace: no records."
-  {:vs/lang true}
+ 
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.cljs.json :as json]
