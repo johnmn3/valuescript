@@ -227,6 +227,9 @@
         "(defn vol [v] (vs.core/rt-volatile-new v))\n"
         "(defn smap [] (vs.core/rt-sorted-map0))\n"
         "(defn tb [x] (type-byte x))\n"
+        "(defn fso [fr i] (frame-slot-offset fr i))\n"
+        "(defn fss [fr i v] (frame-set-slot-offset fr i v))\n"
+        "(defn fmk [a] (let [b (frame-create 1 2)] (frame-set-slot-offset b 0 a) b))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -301,6 +304,12 @@
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vol"))))
   (is (= ["effect 0 alloc" "own 0 - -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/smap"))))
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/tb"))))
+  ;; the eighth batch, the slab frame family: a slot is a cell (a lazy seq's thunk slot is overwritten in place), so a
+  ;; slot read through a parameter is a cell read and a slot write a cell write; a frame the leaf builds, writes and
+  ;; answers reads as the constructor above does
+  (is (= ["effect 2 read-cell r:p0" "own 2 b,b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fso"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 c,b,s -> alias:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fss"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fmk"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

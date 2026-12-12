@@ -8264,6 +8264,13 @@
 ;;     holding k and v) · 6 — rt-sorted-map0 / rt-sorted-set0 ($khm0, its flag byte set) · 16 — rt-volatile-new (a new
 ;;     volatile whose slot holds its argument, as rt-atom-new). aget and alength are keyed vs.core/: a program's aget is
 ;;     core.vs's prog--aget--2, not the ground row.
+;; The eighth batch, the slab frame family: compiler intrinsics the emitter lowers in place in every namespace
+;;     (backend.vs's frame arms; jit_wasm.vs w5-intrinsic-callee?), so keyed bare. A frame's slots are written after it
+;;     is built (core.vs's lazy seqs overwrite their thunk slots), so a slot is a cell: 12 — frame-slot-offset,
+;;     frame-slot-string (an i32-load of the slot: the cell read, its content out) · 23 — frame-slot-int (the same, a
+;;     raw number out) · 28 — frame-set-slot-int / -offset / -string (an i32-store into the slot, the value held by the
+;;     frame-store rule, the frame answered) · 6 — frame-create ($fcre: a new block, its header written, every slot nil)
+;;     · 1 — frame-count (the header's count @+16).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8291,7 +8298,7 @@
         (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
         (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
         (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
-        (= nm "type-byte")) 1
+        (= nm "type-byte") (= nm "frame-count")) 1
     (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
         (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
         (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
@@ -8335,17 +8342,20 @@
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
         (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
-        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")) 6
-    (= nm "vs.core/rt-atom-peek") 12
+        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")
+        (= nm "frame-create")) 6
+    (or (= nm "vs.core/rt-atom-peek") (= nm "frame-slot-offset") (= nm "frame-slot-string")) 12
     (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     (= nm "vs.reader/make-reader") 16
-    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")
+        (= nm "frame-slot-int")) 23
     (= nm "vs.reader/cursor-advance-byte") 24
     (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
     (= nm "vs.reader/cursor-advance") 26
     (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
-    (= nm "vs.core/rt-struct-set-mut") 28
+    (or (= nm "vs.core/rt-struct-set-mut") (= nm "frame-set-slot-int") (= nm "frame-set-slot-offset")
+        (= nm "frame-set-slot-string")) 28
     (= nm "vs.core/rt-acc-set") 29
     :else 0))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
