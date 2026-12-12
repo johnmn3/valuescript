@@ -1933,3 +1933,67 @@ with no native compile. The section was exactly as in the tree, lines 7550–990
 - **Against the expectation:** core.vs fell by 12, the floor (the 12 named calls), and no other name moved. The other
   files have no call to the batch's names, as expected.
 - **The roster's end.** The slices ran from rank 520 to the end of the list, rank 752. One batch is left, from them.
+
+## 37. The nineteenth batch, the roster's last: 25 vs.core leaves, and a fix that did not reach core.vs
+
+This step changed source and one table. The spec's 4:50 AM ET amendment (`57998df48`) held the expected delta before
+the source edit. The rows, the fix and the pins are `7c9b846ac`. The names come from r28's ranks 520–752, the end of
+its list.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `num-bigint`, `num-byte`, `num-ubyte`, `num-ushort`, `num-uint`, `num-ulong`, `num-numerator`, `num-denominator`, `num-mod` | the `prog:vs.core/num-…` exports (:4324–4348) | `bigint`, `mod` |
+| 1 | `rt-litkind`, `rt-f32`, `rt-kwblk?`, `rt-form?`, `rt-stream?`, `rt-mix-coll-hash`, `rt-hash-combine`, `rt-extcid-sha-off`, `rt-xlit` | :3500, :25317, :33594, :33598, :92189, :91902, :91904, :33351, :3064 | — |
+| 1 | `rt-sorted-compare`, `rt-sorted-seek` | :91926, :91931, the root's comparator: a comparison is a read (§31) | — |
+| 1 | `rt-kw-text`, `rt-pint` | :33597, :33627 | `keyword`, `parse-long` |
+| 2 | `rt-bigf-bign` | :3510, a load from its argument | a part |
+| 6 | `rt-bin-str`, `rt-rgxl` | :94760, :33625, new text | `str`, `re-pattern` |
+
+**The session check** (`session-roster378.txt`). It ran in one fresh session, 4:53:04–5:01:51 AM ET, rc 0, 527 s,
+with no native compile. The section was exactly as in the tree, lines 7550–9917.
+- The tests: **274 passed, 0 failed**, with no E row, as expected.
+  - effect rows: 13 deftests, 230 assertions (the roster's 99);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+- The pinned pairs read alike, r28's failure included:
+  - `rt-fobj-cst` and `constantly`: `effect 1 alloc` · `own 1 s -> fresh`;
+  - `num-mod` and `mod`: `effect 2 -` · `own 2 b,b -> scalar`;
+  - `rt-pint` and `parse-long`, `rt-kw-text` and `keyword`: `effect 1 -` · `own 1 b -> scalar`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 353 → 378 rows | 3,133 → **3,108** | 753 → 728 | 2,266 → **2,259** of 2,837 | 535 → 541 | 307 → 301 |
+| macros.vs as `vs.macros` | 136 → **135** | 57 → 56 | 201 → **194** | 395 → 402 | 6 → 5 |
+| analyzer.vs as `vs.analyzer` (the scanned copy) | 4,347 → **4,344** | 608 → 606 | 996 → 996 | 456 → 456 | 69 → 68 |
+| reader.vs as `vs.reader` | 119 → **118** | 70 → 69 | 52 → 52 | 26 → 26 | 4 → 4 |
+
+- **Against the expectation:** every file fell by exactly its floor: core.vs by 25, macros.vs by 1, analyzer.vs by 3,
+  reader.vs by 1.
+  - macros.vs's one call (`vs.core/rt-litkind` in `f6-long-lit`) took 7 entries out of `any` and made 7 more
+    project "pure". I read that as the row reaching `f6-long-lit`'s callers too; I did not list the 7 entries.
+
+**The fix did not reach core.vs.** After each core.vs scan the check printed `vs.core/prog--constantly--1`'s summary
+(core.vs:9376, `(rt-fobj-cst x)`). Under both rosters it reads `effect 1 alloc latent=0` · `own 1 c -> fresh`, r28's
+wrong reading. The first scan, under the 353-row roster with the fixed table, also has r28's counts exactly (`any`
+2,266, "pure" 535, "top" 307).
+
+The cause, read in the source:
+- core.vs calls its leaves by bare name. A bare name with no definition reads as `clojure.core/…` (`f1-qname`), so
+  the call goes to `eo-core-call` with the bare name.
+- `eo-core-call` takes the class from `eo-bare-class`, which falls back to this namespace's spelling
+  (`vs.core/rt-fobj-cst`, class 11). But it hands `eo-class-call` the bare name, `rt-fobj-cst`.
+- `eo-hof-fn-at?` names the qualified spelling, so the bare name falls to its `:else`.
+- The pin passed because `fc` spells the leaf `vs.core/rt-fobj-cst`.
+
+The same gap hides a second defect, found by reading `eo-class-call`'s other name tests:
+- The class-2 join of a default argument names five qualified spellings: `vector-nth-arm`, `rt-hm-get3`,
+  `hash-map-get-arm`, `rt-get-door` and `__vs-setGetArm`.
+- core.vs calls all five bare: 10, 12, 6, 2 and 1 call sites, by grep (not all of them with three operands).
+- So no core.vs call of them has had the join: a miss's default is not among the answers its caller's row says.
+- No other name test in `eo-class-call`, `eo-hof-call`, `eo-hof-fn-at?` or `eo-hof-kind` names a leaf. The rest
+  (`get`, `nth`, `get-in`, `find`, `ex-data`, `ex-message`, `trampoline`) are core fns, which never take this path.
+
+The fix is at the producer: `eo-core-call` hands on the spelling it read the class from. It is §38's, with its pins
+and its expected delta written in the spec first.
