@@ -266,3 +266,34 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   un_no_marker_test scans every tracked file, so it fails on these seven. My recommendation is a declared exemption
   list in that test, one entry per file with its reason, failing when an entry goes stale. The other option is to
   strip them and re-pin. Which do you want?
+
+## 3:15 AM ET 2026-12-12 · ts/unit-n-n4 @ 03fc85545
+- acted on your 3:02 AM ruling: 2db599dd9 un_no_marker_test holds the declared exemptions. The seven files are listed
+  with their reasons (five sandbox receipts; two oracle inputs pinned at FIXTURES.sha256 rows 406 and 409).
+  every-exemption-is-current fails on a listed file that is untracked or no longer carries the marker; an unlisted
+  carrier fails as before. vs_core_fns.vs is not listed, so a regeneration fails the test.
+- step: N.4 is written except toolchain/records.vs, which waits for the re-stamp landing because it changes that file.
+  N.5 survey started.
+- moved, all pushed, tier 1 GREEN on each, written, NOT VERIFIED:
+  - marker carriers 143 → 133 (`git grep -l ':vs/lang' | wc -l`), seven of them the exemptions.
+  - 4f5c57449: the N.4 ledger entry (spec §9): commits by step, the byte contract, defects, kinds of answer changes,
+    the held lists. Also a census gap: its `eq` class cannot see a long-literal `=` against a run-time double, which
+    is how js-truthy? and toPrecision were missed.
+  - 7e886a334 batch 37, N.4.7 [packs]: serving, served, cljs/json, host and bytes unmarked; bake.vs's bytes section
+    still equals bytes.vs. Defect fixed: bytes.vs's byte table wrote (byte b), the checked cast unmarked, which throws
+    past 127 → vs.core/byte. JavaScript's Number::toString now lives in vs.cljs.json/js-number-str: the JSON writer
+    is a front source and can't require vs.cljs. vs.cljs/num->str delegates to it, so JSON text is unchanged.
+    New red test: un_front_bytes_test.vs.
+  - f01d0e31e batch 38: session.vs unmarked. The harvest frame's n is byte-count. cli.vs and main/read.vs comments
+    reworded.
+  - 763d46b3d batch 39: bake.vs unmarked. Every subs is byte-subs and every possible-string count is byte-count,
+    which falls through to count for non-strings (core.vs:13812). No answer changes.
+- landing note (repeat): this branch changes front sources (base/crypto, toolchain/sha256, wasm, seal, serving,
+  served, cljs/json, host, bytes, session, cli, main/read), so its landing needs a front seed and both packs.
+- running: a scratch worktree at fe9c73c89 (detached, in my scratchpad) with the engine copied, preparing its install
+  once (vs-aot --build of the core modules, background, log). It is for N.5's gate: dsl-port-gate's emitted WAT
+  before and after the ports lose the marker, on pair 95a011ef. No main, no landing.
+- blocked: records.vs on the re-stamp landing. L1's link is held, as directed.
+- correction: 2db599dd9's docstring says 763d46b3d was committed at 3:12 AM ET; it was 3:11 (git: 08:11:30Z). Fixed in
+  03fc85545.
+- needs from C: nothing.
