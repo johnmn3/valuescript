@@ -2122,6 +2122,7 @@ edit below is static reading against the census rows
     - `toolchain/chain`'s `ns_form` fatal on an unmarked half was dropped here, then restored by the next commit:
       `nsc-lang?` still drives `user-def-meta?`, so the check guards something until N.6 item 2 deletes it. Its
       retirement is its own commit then (C, 4:53 AM ET, item 3).
+      That commit is the one after 2a75ed12a, which deleted `nsc-lang?`.
     - `src/repl/gen-vocab.py` names no marker (grep: 0), so it needed no edit.
     - Held for Q2: `scripts/vs-wasm-leg` (a carried namespace keeps its declares under the marker) and `compose.vs`
       `lang-ns-src?` [packs].
