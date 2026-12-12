@@ -310,16 +310,17 @@ slices before F stops (about a second); not split, one element.
   `q/p.vs` and neither copy of the bench. Why a whole compile does not read the switch is not established here.
   Unit 8 reads it as the `--env` list the front hands the builder (`build.vs` `guest-env-args`, which does not name
   `VS_PAR`: U8 §1.1 and test TS-U8.10, "NOT VERIFIED by a run" there); C, E and F are the runs that show it.
-- What follows for unit 5. `VS_PIPE=0` (the spec's §2.3 A/B switch) is read as `VS_PAR` is, and the three pipeline
-  benches require `vs.memstat`. So on the probe pair `VS_PIPE=0 bin/vs run test/perf/pipelines/xf_bench.vs` is not
-  an A/B until the switch reaches a whole compile: by unit 8's reading, a front change that names `VS_PIPE` in
-  `guest-env-args` and `guest-switches` (its step 0 makes that change for `VS_PAR` and its kin). Until then a row's
-  before and after are two pairs on one box: this receipt's rows from the shipped pair, and the probe pair's. The
-  spec's §5 says so now. And the instrument below sets no switch.
-- Neither B nor the whole-compile case is fixed on this branch. `run.vs` and `build.vs` are front sources — a change
-  needs a front seed and packs, which the coordinator lands — and the two lists are unit 8's step 0. What a
-  definition's key must carry is PLAN §3a's rule ("code built under one mode is never served under the other"),
-  which B breaks for every switch that changes emitted code.
+- **These are the coordinator's front defect (c).** Coordinator, 2026-12-11, verbatim: "The front defects you found
+  are the coordinator's, recorded with your commands: (a) the incremental run initializing a `def` before an earlier
+  top-level form, (b) a top-level `let` printed twice, (c) VS_PAR=0 reaching the compile in 1 of 5 runs, with `vs
+  compile` writing identical modules with and without it. (c) means the switch is not in the compile key. Don't work
+  around them. For before/after comparisons, use whole compiles with the switch named, and say so in the receipt." So
+  (c) is neither fixed nor worked around on this branch. Unit 5's before and after rows are whole compiles with the
+  switch named: the three pipeline benches require `vs.memstat`, so `VS_PIPE=0 bin/vs run
+  test/perf/pipelines/xf_bench.vs` and `VS_PIPE=0 vs compile test/perf/pipelines/xf_bench.vs -o …` are whole compiles
+  (the spec's §5 has the lines). Each A/B also compares its two modules with `cmp`, and a byte-equal pair is reported
+  as a comparison that measured nothing; row F is such a pair. The instrument below needs no switch: it holds both
+  policies in one compile.
 
 **What four workers give a full pass on this pair, by stage** (found while building the instrument below; the
 shipped pair, 4 cores, 2026-12-11 8:21–8:31 PM ET, one run at a time). One thread is a site over a list, which the
@@ -409,14 +410,14 @@ n = 8,000, ms:
 - A `VS_PAR=0` run of a copy of the first version, taken first as the one-thread arm, read as the split does (row E
   above): that is why the `-one` rows exist.
 
-**Found on the way, not unit 5's, not fixed here** (the front: `src/vs/main/run.vs` is a front source, so a change
-needs a front seed and packs, which the coordinator lands; and neither is root-caused here).
+**The coordinator's front defects (a) and (b)**, recorded with these commands (the ruling is quoted above, under
+(c)); neither is root-caused or worked around here.
 
-- **THE INCREMENTAL RUN runs a `def` before an earlier top-level form.** `d.vs` is `(ns dbl) (println "A top-level
+- **(a) THE INCREMENTAL RUN runs a `def` before an earlier top-level form.** `d.vs` is `(ns dbl) (println "A top-level
   println") (def y (do (println "B inside a def") 2)) (let [x 1] (println "C inside a let" x)) (defn f [] (println
   "D inside a called fn")) (f)`. `bin/vs run d.vs` printed B, A, C, D, twice in a row (8:29 PM ET);
   `VS_RUN_SESSION=0 bin/vs run d.vs`, the whole compile, printed A, B, C, D (8:35 PM ET). Clojure prints A first.
-- **One incremental run printed a top-level `let`'s output twice.** `c.vs` (no library; a top-level `(println
+- **(b) One incremental run printed a top-level `let`'s output twice.** `c.vs` (no library; a top-level `(println
   "START")`, then a `let` that prints `SEEDS` and seven timed rows): `bin/vs run --max-threads 4 c.vs` printed the
   `let`'s eight lines at the end of the compile, without `START` and with other timings (the boxed stage over 4,000
   elements 46 ms on one thread, where the run after read 4,255), then `START` and the eight lines again. `d.vs`, whose

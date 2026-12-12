@@ -389,15 +389,14 @@ VS_PIPE=0 vs compile test/perf/pipelines/xf_bench.vs -o "$SCRATCH/xf_bench_f1.wa
 jobs run alone"). The compile-time cost of the planner: the `t-edit` price row of `toolchain/prices.tsv` re-read on the
 probe pair against the shipped pair, unmeasured: phase 0 receipt.
 
-**`VS_PIPE=0` is not an A/B on this front yet** (MEASURED 2026-12-11; the phase 0 receipt's §7 has the six rows). The
-compiler reads the switch with `System/getenv`, as it reads `VS_PAR`. On the shipped pair `VS_PAR=0` was read by one
-run in five: the first `vs run` of a file with no library in front of it, at a path with no records. A second run of
-the same file reuses the first run's definitions; a whole compile did not read it; `vs compile` wrote byte-equal
-modules with and without it. The three benches require `vs.memstat`, so each is a whole compile. So until the switch
-reaches a whole compile, the `VS_PIPE=0` lines above measure nothing, and a row's before and after are two pairs on
-one box: the shipped pair's rows (§5.1, step 0) and the probe pair's. By unit 8's reading (U8 §1.1, §2.1) what it
-takes is a front change that names the switch in `build.vs` `guest-env-args` and `guest-switches`; its step 0 makes
-that change for `VS_PAR` and its kin, and it needs a front seed and packs. `VS_PIPE` belongs in the same two lists.
+**Before and after are whole compiles with the switch named** (coordinator, 2026-12-11, verbatim: "For before/after
+comparisons, use whole compiles with the switch named, and say so in the receipt."). The lines above are those: each
+bench requires `vs.memstat`, so each `vs run` and `vs compile` of it is a whole compile, and the after line names
+`VS_PIPE=0`. What the switch does not do yet is the coordinator's front defect (c) (the phase 0 receipt's §7): on the
+shipped pair `VS_PAR=0` reached the compile in one run of five, and `vs compile` wrote byte-equal modules with and
+without it; the switch is not in the compile key. It is not worked around here. So each A/B also compares its two
+modules (`cmp "$SCRATCH/xf_bench.wasm" "$SCRATCH/xf_bench_f1.wasm"`), and the receipt reports a byte-equal pair as a
+comparison that measured nothing, with that line.
 
 ### 5.1 Step 0, measured, and the expected delta per row
 
