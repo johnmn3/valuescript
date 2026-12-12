@@ -1898,3 +1898,53 @@ edit below is static reading against the census rows
     position (`w5-value-mt`, the `w5-rung-type?` arm), so each store would box and take the custody leg.
   - Recommendation: one emitter arm in both twins. `frame-set-slot-int` of a rung long lowers to `i32.wrap_i64` and a
     plain store, as wasm's instruction would. This goes in L2's change list beside item 3. Not written yet.
+- **Batch 46:**
+  - `analyzer.vs`:
+    - 43 `subs` across 40 lines are `vs.core/byte-subs`. Each one's index is a `string-length`, a byte scan
+      (`vs-str-index`, `str-last-slash`, `-last-dot`, `cursor-peek-byte`), a wasm byte offset, or a cut the old model
+      made in bytes.
+    - `long-string-node` cuts a literal in bytes because the link's leaf bound is in bytes. Its `string-literal-node`
+      and its debug message's length use `vs.core/byte-count`.
+    - `quot` replaces the two `(bit-or (/ a b) 0)` there and `ksr-rewrite-loop-site`'s `(/ (form-count bv) 2)`.
+      Under the old model, an odd binding vector gave `nb` 1.5, and `(* nb 2)` equalled the count. Under Clojure, `(* 3/2
+      2)` is 3, so the evenness check never fired in either model. With `quot` it does: the rewrite refuses an odd
+      vector, and the loop's own analysis reports it.
+    - Four cuts stay `subs`: each is guarded by a length test and cuts after an ASCII prefix (lines 3689, 4208, 8165,
+      13939).
+  - `jit_wasm.vs`:
+    - 32 ToInt32 sites: `(int x)` for a long or an index form.
+    - The two that may read nil (`symref-const-i32`, `-u37-hash-intern-field`) read nil as 0, as `bit-or` did.
+    - `-u41-no-init?` compares the kind field to 1 directly.
+    - The two env keys that are an IR node's ADDRESS (`w5-ah` at lines 19871 and 19885) use `vs.core/rt-addr`: the word
+      as a number, which is what `(bit-or node 0)` read under the marker. Under Clojure, `bit-or` of a block throws.
+    - 14 string sites are `byte-count` / `byte-subs`. `w7i-tail-after-slash` cuts at a `.lastIndexOf`, a host leg that
+      counts bytes. `-u5-strip-dot` (`(subs nm 0 2)`) and the `js/` / `Heap` tests (`(subs cn 0 3)`, `(subs js 0 4)`)
+      cut with no length guard: the old `subs` clamped an end past the string (`$sub_clamped`), Clojure's throws, and
+      `byte-subs` keeps the clamp.
+  - `reader.vs`: the same unguarded cut in `vs-hex-token?` and `vs-hex-bigint`.
+- **No edit needed, by reading:**
+  - The F3r range proof (`w5-rng-*`) keeps every bound in [-2^61, 2^61] and gates `*` to operands inside 2^31. So no
+    bound computation can wrap as a long.
+  - The `rt-lng-bits` interval (line 5139) becomes exact past 2^53, a precision fix to name at the landing.
+  - The closure CID (`-cid-byte`, FNV-1a-64 in 16-bit limbs) keeps every intermediate below 2^31. Each byte it takes
+    is masked by 255, so a 64-bit unsigned shift of a negative word gives the same byte.
+  - `wasm_numtype.vs` needs no item-1 edit: its rows are vector `nth` and double literals. It is LIVE
+    (`expr-machine-type`, `jit_wasm.vs:19605`), and a CLJS-dialect namespace keeps the intrinsic `+`
+    (`num-ns?` is `(not (cljs-lowering? ns))`). So item 3 cannot delete it as unreachable without a measurement.
+- **MEASURED: `str` of a double differs by the model of the namespace that wrote the literal** (pair 95a011ef,
+  09:18:26 – 09:18:59 UTC). Run with `vs run`, two namespaces in one program; library roots set to the probe directory:
+
+  | expression | `{:vs/lang true}` namespace | unmarked namespace |
+  | --- | --- | --- |
+  | `(str 5.0)` | `"5"` | `"5.0"` |
+  | `(str 1e10)` | `"10000000000"` | `"1.0E10"` |
+  | `(str 1e21)` | `"1e+21"` | `"1.0E21"` |
+  | `(pr-str 5.0)` | `"5"` | `"5.0"` |
+
+  `(str 1.5)`, `(str 5)`, `(str -0.0)` and `(str 0.1)` are equal in both.
+  - `str` is not routed by the number model (`num-name` has no `str` row). The difference is the literal: a marked
+    namespace compiles `5.0` as an f64, which boxes as the integer 5.
+  - The reader marks a double it reads (`tagFloat`), so data from user source prints the same in both models. That
+    covers `vs-form-to-string` (hashed into a form's gensym tag, `mx-gensym-form!`) and the closure CID's `(str w)` of
+    a quoted number.
+  - The census's 11 `print` rows all print longs. No corpus site found prints a double the corpus computed.

@@ -859,12 +859,12 @@
 ;; 255N), read here past the hex path's own frame (vs-read-number boxes its integer by its return). MEASURED before (UP1
 ;; finish, bake 16): (read-string "0xFFN") threw "Invalid number: 0xFFN", the N left unread (c5728, green at BASE)
 (defn vs-hex-token? [s]
-  (let [t (if (or (= (subs s 0 1) "-") (= (subs s 0 1) "+")) (subs s 1) s)]
+  (let [t (if (or (= (vs.core/byte-subs s 0 1) "-") (= (vs.core/byte-subs s 0 1) "+")) (vs.core/byte-subs s 1) s)]
     (and (> (count t) 2) (= (subs t 0 1) "0") (or (= (subs t 1 2) "x") (= (subs t 1 2) "X")))))
 ;; the N token's integer is folded from the token's own digits — `n`, the value the hex path read, is a double past 2^53 and `(str n)` of it
 ;; is not the digits (MEASURED before: 0xffffffffffffffffN read 18446744073709552000N, 128 bits wide and past trapped in bigint-literal)
 (defn vs-hex-bigint [tok]
-  (let [c0  (subs tok 0 1)
+  (let [c0  (vs.core/byte-subs tok 0 1)
         neg (= c0 "-")
         i   (if (or neg (= c0 "+")) 3 2)
         dec (vs-radix-decimal (subs tok i) 16)]

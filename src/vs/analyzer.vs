@@ -432,15 +432,15 @@
   (let [n (- b a)
         c (long-str-chunk)]
     (if (<= n c)
-      (make-literal-node (subs s a b))
-      (let [pieces (bit-or (/ (+ n (- c 1)) c) 0)
-            m (+ a (* (bit-or (/ (+ pieces 1) 2) 0) c))]
+      (make-literal-node (vs.core/byte-subs s a b))
+      (let [pieces (quot (+ n (- c 1)) c)
+            m (+ a (* (quot (+ pieces 1) 2) c))]
         (make-call-node (make-var-node (__vs-internId "vs.core/rt-scat") "vs.core/rt-scat")
                         (form-vec (reader-accum-push (reader-accum-push (reader-accum-new)
                                                                         (long-string-node s a m))
                                                      (long-string-node s m b))))))))
 (defn string-literal-node [form]
-  (let [n (count form)]
+  (let [n (vs.core/byte-count form)]
     (if (> n (long-str-chunk))
       (long-string-node form 0 n)
       (make-literal-node form))))
@@ -3660,7 +3660,7 @@
               ln (string-length hn)
               tn (if (= hn "new")
                    (let [t (form-nth f 1)] (if (rv-usym? t) (reader-symbol-name t) nil))
-                   (if (if (> ln 1) (string-ends-with? hn ".") false) (subs hn 0 (- ln 1)) nil))
+                   (if (if (> ln 1) (string-ends-with? hn ".") false) (vs.core/byte-subs hn 0 (- ln 1)) nil))
               from (if (= hn "new") 2 1)]
           (if (nil? tn)
             nil
@@ -3926,7 +3926,7 @@
 (defn rvm-tname [cf from]
   (if (= from 2)
     (reader-symbol-name (form-nth cf 1))
-    (let [hn (reader-symbol-name (form-nth cf 0))] (subs hn 0 (- (string-length hn) 1)))))
+    (let [hn (reader-symbol-name (form-nth cf 0))] (vs.core/byte-subs hn 0 (- (string-length hn) 1)))))
 ;; a mention of the name anywhere in x but as the head of a list
 (defn rvm-bare? [x nm]
   (cond
@@ -4491,18 +4491,18 @@
 ;; before, (extend-protocol P fqx.a.Box …) keyed "box" (c6043)
 (defn dotted-type-key [n]
   (let [k (string-length n)
-        i (loop [j (- k 1)] (if (< j 1) -1 (if (= (subs n j (+ j 1)) ".") j (recur (- j 1)))))]
+        i (loop [j (- k 1)] (if (< j 1) -1 (if (= (vs.core/byte-subs n j (+ j 1)) ".") j (recur (- j 1)))))]
     (if (< i 1)
       nil
-      (let [pkg (subs n 0 i)]
+      (let [pkg (vs.core/byte-subs n 0 i)]
         (if (or (string-starts-with? pkg "java") (string-starts-with? pkg "clojure.lang") (string-starts-with? pkg "js"))
           nil
-          (str (underscores-to-dashes pkg) "/" (subs n (+ i 1) k)))))))
+          (str (underscores-to-dashes pkg) "/" (vs.core/byte-subs n (+ i 1) k)))))))
 (defn underscores-to-dashes [s]
   (let [n (string-length s)]
     (loop [i 0 out ""]
       (if (< i n)
-        (let [c (subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "_") "-" c))))
+        (let [c (vs.core/byte-subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "_") "-" c))))
         out))))
 
 (defn vs-extend-type [form scope ns opts]
@@ -4603,7 +4603,7 @@
   (let [nm (reader-symbol-name head)
         n  (string-length nm)]
     (if (and (> n 1) (string-ends-with? nm ".") (not (string-starts-with? nm ".")))
-      (leg-class (reader-symbol-ns head) (subs nm 0 (- n 1)) ns)
+      (leg-class (reader-symbol-ns head) (vs.core/byte-subs nm 0 (- n 1)) ns)
       nil)))
 (defn leg-new [cname form start scope ns opts]
   (let [arg? (> (form-count form) start)]
@@ -10657,7 +10657,7 @@
           (if (rd-reads? f nm false)
             (let [lf (rd-read-leaf f nm)
                   s (pr-str lf)]
-              (str "form " i "/" n " LEAF " (if (> (count s) 400) (subs s 0 400) s) (rd-sym-desc lf)))
+              (str "form " i "/" n " LEAF " (if (> (vs.core/byte-count s) 400) (vs.core/byte-subs s 0 400) s) (rd-sym-desc lf)))
             (recur (+ i 1))))
         "none"))))
 ;; may any earlier root form of this compile read nm, or look a name up from data
@@ -15949,7 +15949,7 @@
 ;; state binding, or a read-walked position refuses)
 (defn ksr-rewrite-loop-site [form ns ordinal locals]
   (let [bv (form-nth form 1)
-        nb (if (form-vector? bv) (/ (form-count bv) 2) 0)
+        nb (if (form-vector? bv) (quot (form-count bv) 2) 0)
         body (if (= (form-count form) 3) (form-nth form 2) nil)]
     (if (or (< nb 1)
             (not (= (* nb 2) (form-count bv)))
@@ -18101,7 +18101,7 @@
                         k (bind-entry-key ent)
                         key-name (if (reader-symbol? k) (reader-symbol-name k) (js-to-string k))
                         dot-idx (vs-str-index key-name ".")
-                        alias-part (if (< dot-idx 0) nil (subs key-name 0 dot-idx))]
+                        alias-part (if (< dot-idx 0) nil (vs.core/byte-subs key-name 0 dot-idx))]
                     (when (and (>= dot-idx 0)
                                (not (and (vs.analyzer-scope/nsmod-alias wm) (not (= alias-part (vs.analyzer-scope/nsmod-alias wm))))))
                       (let [export-name (substring-from key-name (+ dot-idx 1))]
@@ -18273,7 +18273,7 @@
                   q (+ a (form-nth rl 0))
                   ri (wm-leb rd (+ q 1))]
               (recur (+ i 1) (form-nth ri 1)
-                     (reader-accum-push acc (accumulator-3 (subs s a q) (vs.reader/cursor-peek-byte rd q) (form-nth ri 0)))))
+                     (reader-accum-push acc (accumulator-3 (vs.core/byte-subs s a q) (vs.reader/cursor-peek-byte rd q) (form-nth ri 0)))))
             acc))))))
 ;; the \0asm header (and the version word after it)
 (defn wm-magic? [rd]
@@ -18333,7 +18333,7 @@
     (loop [i 1 out ""]
       (if (>= i n)
         out
-        (let [c (subs b i (+ i 1))]
+        (let [c (vs.core/byte-subs b i (+ i 1))]
           (recur (+ i 1) (if (= c "|") (if (< (+ i 1) n) (str out " ") out) (str out c))))))))
 
 ;; vs-foreign-defn (next) calls these three before their defns — declared for the at-form rule
@@ -18361,7 +18361,7 @@
         (let [b (vs.reader/cursor-peek-byte rd i)
               ok (or (and (>= b 97) (<= b 122)) (and (>= b 65) (<= b 90)) (and (>= b 48) (<= b 57))
                      (= b 45) (= b 95) (= b 33) (= b 63) (= b 42) (= b 43) (= b 60) (= b 62) (= b 61))]
-          (recur (+ i 1) (str out (if ok (subs nm i (+ i 1)) "_"))))
+          (recur (+ i 1) (str out (if ok (vs.core/byte-subs nm i (+ i 1)) "_"))))
         out))))
 ;; the foreign name of export nm: `wasm:<path>/<nm>`, or `wasm:<path>//<nm>` when nm holds a '/' (THE LINK reads the
 ;; path to the first `//`, boot.vs $lk_fres)
@@ -18458,7 +18458,7 @@
               key-name (if (reader-symbol? k) (vs-sym-text k) (vs-form-to-string k))
               dot (vs-str-index key-name ".")
               nm (if (< dot 0) key-name (substring-from key-name (+ dot 1)))
-              ap (if (< dot 0) nil (subs key-name 0 dot))
+              ap (if (< dot 0) nil (vs.core/byte-subs key-name 0 dot))
               sig (wm-sig types ftypes exports nm)
               d (vs-bind-sig-types (bind-entry-sig ent))]
           (when (and alias ap (not (= ap alias)))
@@ -18607,7 +18607,7 @@
 ;; interface's function, the package pkg `<ns>:<pkg>@<ver>`), else without the version — or nil
 (defn vs-wit-export-name [pkg iface nm exports]
   (let [at (if (nil? pkg) -1 (vs-str-index pkg "@"))
-        base (if (< at 0) pkg (subs pkg 0 at))
+        base (if (< at 0) pkg (vs.core/byte-subs pkg 0 at))
         full (if (or (nil? pkg) (< at 0)) nil (str base "/" (wit-name iface) "@" (substring-from pkg (+ at 1)) "#" nm))
         bare (if (nil? pkg) nil (str base "/" (wit-name iface) "#" nm))]
     (cond (not (nil? (wm-export-of exports nm 0))) nm
@@ -19431,7 +19431,7 @@
               (recur (+ i 2) line (+ col 2) (reader-accum-push toks (accumulator-4 "arrow" "->" line col)))
             (wit-punct? c)
               (recur (+ i 1) line (+ col 1)
-                     (reader-accum-push toks (accumulator-4 "punct" (subs src i (+ i 1)) line col)))
+                     (reader-accum-push toks (accumulator-4 "punct" (vs.core/byte-subs src i (+ i 1)) line col)))
             (= c 34)
               (let [s (wit-read-string src i line col)]
                 (recur (form-nth s 0) (form-nth s 1) (form-nth s 2)
@@ -19439,14 +19439,14 @@
             (wit-digit? c)
               (let [j (wit-run-end src i true)]
                 (recur j line (+ col (- j i))
-                       (reader-accum-push toks (accumulator-4 "number" (subs src i j) line col))))
+                       (reader-accum-push toks (accumulator-4 "number" (vs.core/byte-subs src i j) line col))))
             (wit-alpha? c)
               (let [j (wit-run-end src i false)]
                 (recur j line (+ col (- j i))
-                       (reader-accum-push toks (accumulator-4 "ident" (subs src i j) line col))))
+                       (reader-accum-push toks (accumulator-4 "ident" (vs.core/byte-subs src i j) line col))))
             :else
               (vs-compile-error! (str "WIT parse error at " fnm ":" line ":" col
-                                  ": unexpected character '" (subs src i (+ i 1)) "'"))))))))
+                                  ": unexpected character '" (vs.core/byte-subs src i (+ i 1)) "'"))))))))
 
 ;; ── the WIT parser: every parse fn takes the token vector + position and
 ;;    returns [node pos'] ──
@@ -19924,13 +19924,13 @@
   (let [n (string-length s) up "ABCDEFGHIJKLMNOPQRSTUVWXYZ" lo "abcdefghijklmnopqrstuvwxyz"]
     (loop [i 0 out ""]
       (if (< i n)
-        (let [c (subs s i (+ i 1))
-              k (loop [j 0] (if (< j 26) (if (= (subs up j (+ j 1)) c) j (recur (+ j 1))) -1))]
-          (recur (+ i 1) (str out (if (< k 0) c (subs lo k (+ k 1))))))
+        (let [c (vs.core/byte-subs s i (+ i 1))
+              k (loop [j 0] (if (< j 26) (if (= (vs.core/byte-subs up j (+ j 1)) c) j (recur (+ j 1))) -1))]
+          (recur (+ i 1) (str out (if (< k 0) c (vs.core/byte-subs lo k (+ k 1))))))
         out))))
 (defn type-short-name [n]                         ;; java.lang.Long -> Long
   (let [k (string-length n)]
-    (loop [i (- k 1)] (if (< i 1) n (if (= (subs n i (+ i 1)) ".") (subs n (+ i 1) k) (recur (- i 1)))))))
+    (loop [i (- k 1)] (if (< i 1) n (if (= (vs.core/byte-subs n i (+ i 1)) ".") (vs.core/byte-subs n (+ i 1) k) (recur (- i 1)))))))
 (defn js-type-key [ts-name0]
   (let [ts-name (type-short-name ts-name0)]
     (cond
@@ -20491,7 +20491,7 @@
 ;; (MEASURED: `(identical? String String)` false). The registry keys by qname, the class's last dot its slash: a.b.T → "a.b/T"
 (defn class-value-node [fqcn scope ns opts]
   (let [i (vs.analyzer-scope/-last-dot fqcn)
-        q (if (> i 0) (string-concat-3 (subs fqcn 0 i) "/" (subs fqcn (+ i 1))) fqcn)]
+        q (if (> i 0) (string-concat-3 (vs.core/byte-subs fqcn 0 i) "/" (vs.core/byte-subs fqcn (+ i 1))) fqcn)]
     (make-call-node (make-var-node (__vs-internId "vs.core/prog-h-type-object") "vs.core/prog-h-type-object")
                     (form-vec (reader-accum-push (reader-accum-new) (vs-analyze q scope ns opts))))))
 
@@ -20590,7 +20590,7 @@
         n  (string-length nm)]
     (if (and (> n 1) (string-ends-with? nm ".") (not (string-starts-with? nm "."))
              (nil? (reader-symbol-ns head)) (java-lowering? ns))
-      (vs.analyzer-scope/class-name-for ns (subs nm 0 (- n 1)))
+      (vs.analyzer-scope/class-name-for ns (vs.core/byte-subs nm 0 (- n 1)))
       nil)))
 
 ;; (import spec …) as a form: the specs recorded for this ns, the value nil — unless a local or a def of this ns is
@@ -20616,7 +20616,7 @@
   (let [n (string-length s)]
     (loop [i 0 out ""]
       (if (< i n)
-        (let [c (subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "-") "_" c))))
+        (let [c (vs.core/byte-subs s i (+ i 1))] (recur (+ i 1) (str out (if (= c "-") "_" c))))
         out))))
 (defn java-definterface! [form ns]
   (let [nm (reader-symbol-name (form-nth form 1))]
@@ -20896,8 +20896,8 @@
 (defn cljs-dots [s]
   (let [n (string-length s)]
     (loop [i 0 from 0 out []]
-      (cond (= i n) (conj out (subs s from n))
-            (= (subs s i (+ i 1)) ".") (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
+      (cond (= i n) (conj out (vs.core/byte-subs s from n))
+            (= (vs.core/byte-subs s i (+ i 1)) ".") (recur (+ i 1) (+ i 1) (conj out (vs.core/byte-subs s from i)))
             :else (recur (+ i 1) from out)))))
 
 ;; is nm "a.b…" whose first segment a is a local of scope (every segment non-empty) — ClojureScript's dotted read off a
@@ -20986,7 +20986,7 @@
     (cond
       jp
         (if (and (> (string-length jp) 1) (string-ends-with? jp "."))
-          (let [segs (cljs-dots (subs jp 0 (- (string-length jp) 1)))]
+          (let [segs (cljs-dots (vs.core/byte-subs jp 0 (- (string-length jp) 1)))]
             (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
                                       (form-slice form 1))))
           (let [segs (cljs-dots jp)
@@ -21006,7 +21006,7 @@
       (and (string-starts-with? hn "goog.") (nil? (scope-local scope hn)))
         (if (string-ends-with? hn ".")
           (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct")
-                                                   (make-list (accumulator-2 (cljs-sym "global") (subs hn 0 (- (string-length hn) 1)))))
+                                                   (make-list (accumulator-2 (cljs-sym "global") (vs.core/byte-subs hn 0 (- (string-length hn) 1)))))
                                     (form-slice form 1)))
           (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "call-global") hn) (form-slice form 1))))
       :else nil)))
@@ -21366,12 +21366,12 @@
   (let [n (string-length full)]
     (loop [i 1]
       (cond (>= i n) -1
-            (= (subs full i (+ i 1)) "/") i
+            (= (vs.core/byte-subs full i (+ i 1)) "/") i
             :else (recur (+ i 1))))))
 (defn cljs-reserved-route [ns full]
   (if (and (not (nil? full)) (cljs-lowering? ns))
     (let [i (cljs-slash-at full)]
-      (if (and (> i 0) (cljs-reserved-in? (subs full 0 i) (substring-from full (+ i 1))))
+      (if (and (> i 0) (cljs-reserved-in? (vs.core/byte-subs full 0 i) (substring-from full (+ i 1))))
         (str full "--cljs")
         full))
     full))
@@ -22096,7 +22096,7 @@
   (let [i (str-last-slash qname)]
     (if (< i 1)
       nil
-      (let [nsn (subs qname 0 i)]
+      (let [nsn (vs.core/byte-subs qname 0 i)]
         (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
           nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
           ;; the namespace's own map (a user namespace's interns, a carried library's publics), else the var registry
@@ -22105,7 +22105,7 @@
           ;; requiring cljs-thread.core — future, spawn, in — failed its compile, `the macro cljs-thread.core/future is
           ;; not loaded`; a two-file repro, (ns aa.lang {:vs/lang true}) (defmacro twice …), the same E row, gone with
           ;; this fallback loaded into the running image
-          (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil)]
+          (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (vs.core/byte-subs qname (+ i 1))) nil)]
             (cond (not (nil? v)) v
                   (nil? (vs.core/rt-var-find qname)) nil
                   :else (vs.core/rt-var-named qname))))))))
@@ -22150,7 +22150,7 @@
       (nil? v) (if (nil? (mx-lookup q)) nil (make-list (accumulator-2 q q)))
       (mx-var-flag? v :macro)
         (if (and (mx-var-flag? v :private)
-                 (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
+                 (not (= (vs.core/byte-subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (make-list (accumulator-2 q q)))
       ;; a defmacro of a language namespace ({:vs/lang true}): its Var carries no metadata (user-def-meta?), so no
@@ -22711,7 +22711,7 @@
 (defn sq-core? [n] (or (core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
 (defn sq-split-qualified [q]                      ;; "a.b/c" -> the symbol a.b/c
   (let [i (str-last-slash q)]
-    (if (> i 0) (vs.reader-host/sym (substring-from q (+ i 1)) (subs q 0 i)) (vs.reader-host/sym q nil))))
+    (if (> i 0) (vs.reader-host/sym (substring-from q (+ i 1)) (vs.core/byte-subs q 0 i)) (vs.reader-host/sym q nil))))
 (defn sq-dotted? [n]                              ;; a.b.C — a dot past the first char
   (let [k (string-length n)]
     (loop [i 1] (if (< i k) (if (string-starts-with? (substring-from n i) ".") true (recur (+ i 1))) false))))
@@ -22726,7 +22726,7 @@
   (let [k (form-count gs)
         hit (loop [i 0] (if (< i k) (if (= (form-nth gs i) n) (form-nth gs (+ i 1)) (recur (+ i 2))) nil))]
     (if (nil? hit)
-      (let [s (vs.reader-host/sym (str (subs n 0 (- (string-length n) 1)) "__" (mx-next-n) "__auto__") nil)]
+      (let [s (vs.reader-host/sym (str (vs.core/byte-subs n 0 (- (string-length n) 1)) "__" (mx-next-n) "__auto__") nil)]
         (reader-accum-push (reader-accum-push gs n) s)
         s)
       hit)))
@@ -22740,7 +22740,7 @@
       (and (not (nil? scope)) (not (nil? (scope-local scope n)))) sym
       (string-starts-with? n ".") sym
       (and (> k 1) (string-ends-with? n "."))
-        (let [c (subs n 0 (- k 1)) cls (java-class-symbol ns c)]
+        (let [c (vs.core/byte-subs n 0 (- k 1)) cls (java-class-symbol ns c)]
           (vs.reader-host/sym (str (if (nil? cls) (reader-symbol-name (sq-qualify c ns)) cls) ".") nil))
       (sq-dotted? n) sym
       :else (sq-qualify n ns))))
@@ -23081,7 +23081,7 @@
 ;; (an output stream on a file URL), green at BASE, went red
 (defn opt-allow-unresolved-ns? [ns] (user-def-meta? ns))
 (defn str-has-dot? [s]
-  (let [n (string-length s)] (loop [i 0] (if (< i n) (if (= (subs s i (+ i 1)) ".") true (recur (+ i 1))) false))))
+  (let [n (string-length s)] (loop [i 0] (if (< i n) (if (= (vs.core/byte-subs s i (+ i 1)) ".") true (recur (+ i 1))) false))))
 (defn ns-loaded? [nm]
   (or (= nm "clojure.core") (= nm "user") (not (nil? (vs.analyzer-scope/carried-publics nm)))
       (string-starts-with? nm "vs.") (string-starts-with? nm "java.") (string-starts-with? nm "javax.")
@@ -23096,7 +23096,7 @@
         p (loop [i 0 out ""]
             (if (>= i n)
               out
-              (let [c (subs nm i (+ i 1))]
+              (let [c (vs.core/byte-subs nm i (+ i 1))]
                 (recur (+ i 1) (str out (cond (= c ".") "/" (= c "-") "_" :else c))))))]
     (ns-op-throw "java.io.FileNotFoundException" (str "Could not locate " p "__init.class, " p ".clj or " p ".cljc on classpath."))))
 ;; the raise an alias a -> nm meets in ns, or nil (none yet, or the same namespace already); at the top level the alias
