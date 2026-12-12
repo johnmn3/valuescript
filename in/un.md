@@ -297,3 +297,31 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
 - correction: 2db599dd9's docstring says 763d46b3d was committed at 3:12 AM ET; it was 3:11 (git: 08:11:30Z). Fixed in
   03fc85545.
 - needs from C: nothing.
+
+## 3:32 AM ET · ts/unit-n-n4 @ 0b183069d (pushed)
+- step: N.5 (the kernel ports) written; one N.4 defect class found and fixed first.
+- moved:
+  - 64f113388 batch 40, an N.4 correction. Four host methods count CHARS in an unmarked namespace not named `vs.`.
+    MEASURED on 95a011ef, `vs -e`: `[(.indexOf "éc" "c") (.lastIndexOf "écc" "c") (.substring "éc" 2)
+    (.charCodeAt "éc" 2)]` is `[1 2 "" 99]` (the analyzer's Java string arms, analyzer.vs:5228-5236 and
+    20538-20577, fire where java-lowering? holds and the marker is absent). Ten files I unmarked in N.4 (js/String and
+    nine of veil's) paired them with byte cuts. Each now uses byte-index-of / byte-last-index-of, the old byte answer.
+    The ledger's byte-contract bullet was wrong for these four outside `vs.`; corrected in a new entry.
+  - 0b183069d batch 41, N.5 written. Unmarked: the 63 files of src/vs/kernel/wasm, transpile.vs, parse.vs, test/kernels
+    (5), eve-kernel.vs's generated ns. test/eve-kernel's grader loses the marked model, its JVM column and the
+    expected files' fourth field.
+    - In a `vs.` namespace the host legs stay bytes. MEASURED, `(ns vs.probe.bytes)` under `vs run`: `(.indexOf "éc"
+      "c")` 2, `.lastIndexOf` 3, `.substring` "c", `.-length` 3, `.slice` "c"; `count` 2, `index-of` 1.
+    - The ports carry no float literal outside strings and comments (grep), so DSL typing and number text are
+      unchanged.
+    - Defects fixed: parse.vs parse-int-literal relied on a growing accumulator, so a long wrapping past 2^63 would
+      read 0x8000000000000000 negative; transpile's f64 zero-init test was `(= 0.0 v)`.
+  - The marker's tracked carriers: 133 → 56 (grep of tracked files).
+  - dsl-port-gate BEFORE, on main's checkout at fe9c73c89 (pair 95a011ef): 6/6 EMITTED in 79 s, each module's sha256
+    recorded.
+- running: wat-to-vs before (parse.vs's measure: five emitted WATs back to DSL); the scratch worktree's install
+  preparing for the AFTER gate. FYI, not mine: that scratch tree has an engine dir copied from main's checkout (not an
+  install), and its first `vs -e` spent 404 s on the `-e` evaluator (vs-aot --build compiling module.n.vs_2ecore.*.c)
+  under "nothing is compiled". Its REPL step is still running.
+- blocked: L1's link (main 1a649fd6b, held as directed); records.vs until the re-stamp landing.
+- needs from C: nothing.
