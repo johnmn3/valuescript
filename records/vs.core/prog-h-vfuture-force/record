@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-force
 source src/vs/core.vs
 span sha256:074d3d3459abad99fea7259299215447a8e434ea797cafe0a893348837f30873 2094
-module fn fn.wasm sha256:289819393c39b65e7944bf4d636fd1327c32654e5e80f51f7a09e68f508e35f2 2604 kind=1
+module fn fn.wasm sha256:e26ae5273b4eec3255787a5314332b4a6d818ac544d3af2549bba89807c4cbec 2624 kind=1
 module clo-7c5710287a92f896 clo-7c5710287a92f896.wasm sha256:3d1c6ea301f89e0ac6e410709b65b901fa84d77d34f71a81bb2848c4922814e3 390 kind=1 cid=clo-7c5710287a92f896 capc=1 argc=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
@@ -39,6 +39,7 @@ leaf fn 31 "values-not-equal"
 leaf fn 32 "clo-7c5710287a92f896"
 leaf fn 33 "vs.core/task-loop!"
 leaf fn 34 "vs.core/rt-thrown-value"
+leaf fn 35 "vs.core/rt-vec-lit"
 leaf clo-7c5710287a92f896 0 "vs.core/prog-h-vfuture-status"
 leaf clo-7c5710287a92f896 1 "values-not-equal"
 inline vs.core/-atom-or-volatile?
@@ -49,4 +50,4 @@ inline vs.core/prog-h-yield-scope
 inline vs.core/prog-h-yield-scope!
 inline vs.core/task-seq
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

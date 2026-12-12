@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-items
 source src/vs/core.vs
 span sha256:865b7baf7610f03e1ad5caa5e95b958b902faa4d33ed169835d52ca5b48a9f48 665
-module fn fn.wasm sha256:5a9209d49c967b5b0fa9725e08cdb9f387472fa7e3edb18672eca521b0546181 1959 kind=1
+module fn fn.wasm sha256:ad78b954826124e34eae299399611516d9c00947abdf96c32f2545340096b858 1975 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-nil?"
@@ -21,7 +21,8 @@ leaf fn 14 ""
 leaf fn 15 "vs.core/rt-str?"
 leaf fn 16 " "
 leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 "vs.core/prog--next"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "vs.core/prog--next"
 inline vs.core/prog-h-pp-block
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

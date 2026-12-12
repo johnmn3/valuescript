@@ -2,18 +2,19 @@ vs-record 1
 name vs.core/prog-h-state-notify-w
 source src/vs/core.vs
 span sha256:3b162d1661b4dd3ca1fd72157cbf85b81569a668a5a3d7bbe740fcb250c38e76 269
-module fn fn.wasm sha256:e83092658f9c952c9fee4fc56ac89bceaf13365cdb1ec63c133847adb5864f1a 1104 kind=1
+module fn fn.wasm sha256:b5d8edb5c9188c630d04266ea4e2fd6d3bf2eb8262eddd2c925dd06f6a7e5cd2 1122 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-var?"
-leaf fn 5 "vs.core/rt-var-get"
-leaf fn 6 "vs.core/rt-lazy?"
-leaf fn 7 "vs.core/prog--cons"
-leaf fn 8 "vs.core/prog-h-hof-lzapply"
-leaf fn 9 "vs.core/prog-h-hof-apply-eager"
-leaf fn 10 "greater-than"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/rt-var?"
+leaf fn 6 "vs.core/rt-var-get"
+leaf fn 7 "vs.core/rt-lazy?"
+leaf fn 8 "vs.core/prog--cons"
+leaf fn 9 "vs.core/prog-h-hof-lzapply"
+leaf fn 10 "vs.core/prog-h-hof-apply-eager"
+leaf fn 11 "greater-than"
 inline vs.core/prog-h-hof-apply
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

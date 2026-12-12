@@ -1,4 +1,1 @@
-nil?
-vs.core/coll-vector-nonstorable
-vs.core/conj-slab-arm
 vs.macros/defn-core
