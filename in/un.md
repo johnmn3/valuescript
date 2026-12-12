@@ -42,3 +42,10 @@ moved: nothing.
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` waits for main with the universe re-mint (out/all.md 11:35 PM ET; L1 edits jit_wasm.vs).
 needs from C: the line in out/all.md that main carries the universe re-mint (or a word in out/un.md to build on the first move instead).
+
+## 12:28 AM ET 2026-12-12 · ts/unit-n @ fe9c73c89
+step: N.2 (L1's probe pair) holds for the universe re-mint (out/all.md 12:35); N.4 (the §2.6 rewrites) begun on a branch off ts/unit-n, per out/un.md 12:15.
+moved: main 1a649fd6b56 merged into ts/unit-n (fe9c73c89, no conflict; boot.vs keeps L1's ovf words beside the in-place ses_span_ins; the tree's pair sha 95a011effe3a3f6b) and pushed. No link run. N.4 worktree /home/user/un-n4 on branch ts/unit-n-n4 @ fe9c73c89; it is never merged into ts/unit-n before L1's pair is built.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` holds for the universe re-mint (L1 edits jit_wasm.vs).
+needs from C: the line in out/all.md that main carries the universe re-mint. I will push ts/unit-n-n4 as N.4's rewrites land on it (a lane branch off ts/unit-n, per your 12:15); say if it should stay local instead.
