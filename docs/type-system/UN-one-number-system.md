@@ -2395,3 +2395,161 @@ read when asked, now in the def's own module.
   vs.analyzer-scope, whose carried sources no longer have the marker (4ec92293a). So the compile meets Q-N1's
   refusal, and 95a011ef's analyzer lacks the fix (0c6c7df05, for L1). Whether the carry without declares resolves
   `vs.analyzer/make-vector` is still NOT MEASURED. It is re-measured on the first pair that carries Q-N1.
+
+### The lazy def-metadata builder written (A, B, D, E), its gate tool, and L2's change list, 2026-12-12 (7:02 – 8:13 AM ET)
+
+**The coordinator's rulings** (out/un.md, verbatim):
+- 7:02 AM ET:
+  - "The design (6:51): yes. The metadata is a leaf in the def's own module, read when asked: in band, no side
+    record. Rule A's four conditions as written. The private name 0x01 "mt" + name, as the "va" precedent."
+  - "E's kernel row (an rt-* that answers a member's value for a name, or nil) goes on L2's list by name."
+  - "Gate form (2): yes. Every other unit's record byte-identical; each def root's fn.wasm byte-identical once $meta,
+    its leaf and its export are removed. The removal is a .vs tool, no Python or bash."
+  - "Declares (3): a declared name stays eager. Clojure's watch on a declared var sees the def. Report how many defs
+    stay eager by rule A's fourth condition, counted from the mint's records, not grep."
+  - "On my defect list, not L2's: vs -e '(defn f [] 1)' prints #object[fn]; Clojure prints #'user/f."
+- 7:46 AM ET:
+  - "D/E: (a), register at load. It changes no table format (docs/abi.md) and no session install, and costs one call
+    and one registry write per lazy def against a whole module per def today."
+  - "Condition: the probe pair measures it. Report the load cost (the front's start and a core-heavy program's start,
+    on the probe pair against main) beside the module count and compile wall. If the load cost is measurable, say so
+    with the number and we look at (b) then."
+  - "Rule A's narrowing (numbers, symbols other than :tag, sets, chars, regexes stay eager): yes. Read back must equal
+    what was written."
+
+**A and B, the compiler half (e0a8649b4, 7:33 AM ET; tier 1 green; NOT RUN).** The commit message has the rows. Two
+refinements of the design, both narrower than it (the second is the narrowing C approved at 7:46):
+- A root is a standing top-level `def` / `defn` / `defn-` form, marked by ses-top-unroll (THE SESSION's top-level
+  unroll) and taken once by vs-def-core. A compile outside THE SESSION marks nothing, so its defs stay eager. A def
+  inside a macro's expansion that is not one of those three forms (defonce, defmulti, defrecord …) stays eager.
+- Constant metadata is strings, keywords, booleans, nil, a symbol or form under a quote, and :tag's symbol. A number,
+  a char, a regex and a set keep the statement (the printer does not print them back yet), and so does an unquoted
+  symbol other than true / false / nil.
+- B: every def root's module takes `$meta () -> i32`, exported, whose body is `global.get` of one more leaf, the
+  printed metadata.
+
+**D and E, the run-time half (19cea2973, 8:03 AM ET; tier 1 green; NOT RUN).** C's (a):
+- **D, the link** (boot.vs, a kernel port). lk_prog's export walk reads `$meta` beside `$entry`. A def's module (its
+  def word, or a value def's store leaf) that exports `$meta` gets one more entry, run as a value def's store is:
+  `key · call $meta · call d.s · drop` (d.s is vr-set). The key is the new `$lk_mtkey`'s: 0x01 "mt" + the def's name,
+  written in the link's own allocation and interned with `kernel/string_intern` (boot.vs:109), as THE INSTALL interns
+  a bundle's leaves; lk_note puts it in the K-list. One arm serves every link: a program's, a pair's and THE
+  SESSION's delta (`$lk_delta`'s driver runs the same entries; read 7:58 AM ET).
+- **E, the core.** program_runtime.vs (a kernel port) gains `rtmetadefkey`, export `prog:vs.core/rt-meta-defkey`:
+  01 "mt" + x, built from its own literal (`mklit 7630081 0 3`), as rt-meta-strkey's is, since a core.vs literal
+  that starts with byte 01 reads as a symbol. **This is the kernel row C's 7:02 ruling puts on L2's list by name.**
+  The lookup itself is an existing row: `vs.core/rt-var-find` (f1165, `vars/vr-find-str`) answers a registry value
+  for a name, or nil; core.vs already uses it for private keys (" vs-at-exit", " vs-task-micro"). core.vs
+  prog-h-var-meta, when the var has no metadata, reads `(rt-var-find (rt-meta-defkey "<ns>/<name>"))`; on a hit it
+  reads the text with prog-h-misc-read1 and merges it over {:ns :name}, before the doc table and the CAS, as the
+  eager statement merged.
+- rt-meta-strkey (f1167) keys string metadata as 0x01 "mt:" + text. A namespace name never begins with ':', so
+  0x01 "mt" + ns/name never equals one of its keys.
+- THE LAZY INSTALL keeps a session fn def pending until a request's leaves name it (`ses_nmatch`), so a session def's
+  text is stored when the def is installed; `(meta #'f)` names `f` and installs it first. Read, not measured.
+- **The REPL re-def, read and not measured.** The analyzer's `ns-registry` atom (analyzer_scope.vs:231) is never reset,
+  and THE SESSION reads its load namespace's context from it. So a re-def in a later request sees the earlier def,
+  stays eager by rule A's fourth condition, and resets metadata and watches as Clojure does. The probe pair measures
+  it, one request each: `(defn f "a" [] 1)` · `(:doc (meta #'f))` · `(defn f "b" [] 2)` · `(:doc (meta #'f))`.
+
+**The gate tool, `toolchain/meta-strip-compare.vs`** (C's gate form (2); 04576d45e, ab09d9157, 677704c96). It walks two
+records trees, `<eager> <lazy>`, root / ns / def:
+- A record that is lazy in the second tree (no `meta` module where the first has one) must: match the first record's
+  lines once the meta lines and the new leaf line are dropped; have a fn.wasm byte-identical to the first's once the
+  strip removes `$meta`'s body, its function and export entries, its leaf's global import when no other body reads it,
+  and its type when no other function uses it; have the same files less meta.wasm, every other file identical; and
+  name no new dep (each dropped dep is counted).
+- Every other record must be identical file for file; it prints `STAYED-EAGER <ns>/<def>` and its meta module's
+  keyword leaves.
+- `RESULT PASS|FAIL records N lazy N stayed-eager N differ N deps-dropped N`; exit 0 PASS, 1 FAIL, 2 a usage or input
+  refusal. The roots are read from the guest root (the working directory): an absolute host path outside it reads as
+  no directory (MEASURED 7:48 AM ET).
+- `scripts/check-symbol-fence` lists it as a record-module reader (tier 1 refused it without the entry).
+
+**Its tests** (pair 95a011ef, `bin/vs run`, each alone in the background with a log). The tool is unmarked, so on
+95a011ef it meets Q-N1 (RUN-TRIP "No such namespace: System"); the tests ran a scratch copy with the marker added and
+nothing else changed. The trees are copies of the unmarked records mint above (1,079 records), plus one hand-made
+record, `zz.test/synth`, whose `$meta` uses a type no other function uses:
+- `eager eager`: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0, 127 s
+  (7:49 AM ET).
+- The lazy tree: `vs.wasm.encode/binop%3f` made lazy by hand (its fn.wasm rebuilt through `wasm2wat` / `wat2wasm
+  --enable-all`, a byte-identical round trip, with `$meta` and its `{:private true}` leaf added; its record's meta
+  lines, meta.wasm and four meta deps removed), and `zz.test/synth` likewise.
+- **A trip, and its re-derivation.** The first version's strip called `vs.core/byte-subs` and `vs.core/byte-count`,
+  and the run stopped with `RUN-TRIP form 460 vs.core/byte-subs` (a debug copy: `form 449 vs.core/byte-count` at the
+  first call; MEASURED 7:56 AM ET). Re-derived at 8:10 AM ET, it is no defect: the byte functions are N.1's
+  (9f7892f39, on L1's list), origin/main 1a649fd6b's core.vs defines neither, and main's vs.toolchain.bytes calls
+  neither, so pair 95a011ef has no such names. (The 7:56 reading, "the same calls run inside library namespaces", was
+  wrong: those namespaces are served as main compiled them, without the calls.) The tool must run on a pair before L1
+  as well as after it, so the strip now writes the module as pieces, ranges of the input and encoded LEBs, with
+  `b/leaf` and `b/put8`, and reads bytes with `.charCodeAt`.
+- `eager lazy`, the rewritten strip: `RESULT PASS records 1080 lazy 2 stayed-eager 1078 differ 0 deps-dropped 5`, rc 0,
+  201 s (ended 8:05:42 AM ET). The five dropped deps: binop%3f's `vs.core/prog-h-def-meta!`, `rt-kvmap-own`, `rt-ns-of`,
+  `rt-var-of-fn`; synth's `rt-var-of-fn`.
+- `eager neg` (the lazy tree with one byte appended to `vs.wasm.encode/b%21/pos`):
+  `meta-strip-compare: DIFFER vs.wasm.encode/b%21 pos differs` and
+  `RESULT FAIL records 1080 lazy 2 stayed-eager 1078 differ 1 deps-dropped 5`, rc 1, 147 s (ended 8:08 AM ET): the
+  one changed file and nothing else.
+- `eager eager`, the rewritten strip: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0,
+  136 s (ended 8:10:26 AM ET).
+
+- These STAYED-EAGER counts are of a hand-made tree over the eager mint, so they are not rule A's count. That count is
+  read from the lazy mint, which needs L2's builder.
+
+**L2's change list (rule 22), frozen for the coordinator's one probe pair.** `ts/unit-n-n4` at 677704c96 against L1's
+base `fe9c73c89`: 748 files, +14,231 / −12,881 lines (`git diff --shortstat fe9c73c89..677704c96`). It carries,
+and nothing else:
+1. **N.4, the non-corpus sources leave the marker** (6817a53d5 … 64f113388, batches of N.4.1–N.4.7 with their
+   corrections; "written, NOT VERIFIED" in each title): 82 `src/vs` libraries outside the corpus, the kernel,
+   the toolchain and the front; 53 `src/vs/toolchain` sources and the `toolchain/` tools; 236 shims under `src/java`,
+   `src/js`, `src/goog`, `src/clojure`, `src/cljs`; 72 files of `src/edit` and `src/veil`; 25 of `bazel/rules_vs`;
+   `src/engine`, `vendor`; tests and fixtures. bab9e174e (check-compiler-lints reads a qualified prog row).
+2. **N.5, the kernel ports** (0b183069d, 2915ab15f, f9088c4ae): 49 `src/vs/kernel/wasm/*.vs` files, the five
+   assembled ports among them (boot.vs, slab_io.vs, vars.vs, program_runtime.vs, closures.vs), and 10 files under
+   `test/kernels` and `test/eve-kernel`. N.5's own edit kept every port's emitted WAT byte-identical (2915ab15f);
+   batch 47 (item 3) and D and E (item 8) then add rows to program_runtime.vs and boot.vs.
+3. **N.6, the corpus** (118a03808, 01442b67f, af6cd26de, 440db51da, 8edce7d1b, 30c868cd2, 11401fc25): all thirteen
+   corpus files rewritten by §2.6; the analyzer's marker readers; eve's hash as §2.1's D7; the emitter's
+   `frame-set-slot-int` arm for a rung long (30c868cd2, the row C put on L2's list).
+4. **N.6 items 4–6** (a4c25f5a8): the scripts, the docs, the tests.
+5. **N.6 item 2** (83db047f5 Q2, 2a75ed12a): link-served names spelled qualified and their declares deleted; Clojure's
+   declare; `nsc-lang?` deleted; def metadata in every namespace.
+6. **The marker dropped** (df52a21a7 toolchain/chain's check retired; 4ec92293a the thirteen ns forms and their two
+   carriers). 784ae0a1f's restore is superseded by df52a21a7.
+7. **Q-N1** (0c6c7df05): already in L1 as `1dcc8bef54c` on the landing branch.
+8. **The lazy def-metadata builder**: A and B (e0a8649b4), D and E (19cea2973), with the kernel row
+   `prog:vs.core/rt-meta-defkey` (program_runtime.vs `rtmetadefkey`).
+9. **The gate tool** (04576d45e, ab09d9157, 677704c96) and its symbol-fence entry.
+
+Kernel ports in it: the five assembled ports and 44 more kernel `.vs` files. Corpus files: all thirteen. Front sources:
+13 `src/vs/main/front.sources` rows change (`src/vs/cli.vs`, `src/vs/host.vs`, `src/vs/base/crypto.vs`,
+`src/vs/cljs/json.vs`, `src/vs/main/compose.vs`, `src/vs/main/read.vs`, and `src/vs/toolchain/` `bytes.vs`, `seal.vs`,
+`served.vs`, `serving.vs`, `session.vs`, `sha256.vs`, `wasm.vs`), so the front seed and the packs are the pack
+builder's, at L2's landing. No pack, seed, tag or main push is on this branch.
+
+**What the pair must show** (each alone, in this order):
+1. The gate, C's form (2): the suite's user programs minted under L1's pair and under L2's, then `bin/vs run
+   toolchain/meta-strip-compare.vs <L1 tree> <L2 tree>` from the directory holding both: `RESULT PASS`.
+2. The corpus mint under L2's builder: modules and compile wall per file against the marked baseline (the Q3 table),
+   and the count of defs that stay eager by rule A's fourth condition, read from that mint's records (C, 7:02).
+3. The load cost (C, 7:46): the front's start and a core-heavy program's start, on the probe pair against main.
+4. The REPL re-def above, and a watch added to a declared var seeing the def.
+5. The un tests (`test/xfail/type-system/un/`), `lu_noret_test`, and the `un_java_arms` pin.
+6. §3 N.6's landing gates: the fixed point and build-twice; the land step's SPEED-GATE; `harvest-form` and `t-edit`
+   at or under N.0's baseline; the first `vs -e '(+ 1 2 3)'` on a fresh clone at 50 ms or less with no build; the
+   `println` link size (no growth); c0343; tier 3's suite.
+
+Nothing in items 1–8 has run on a pair; what runs is the gate tool (above) and the port gate (below). No size of the
+pair's build is quoted here (rule 19).
+
+**The port gate on D and E** (`scripts/dsl-port-gate boot program-runtime`, scratch worktree at fe9c73c89 carrying
+N.5's batch 41 and 19cea2973's boot.vs and program_runtime.vs): `DSL-PORT: 2/2 emitted`, rc 0,
+8:10:40 – 8:12:59 AM ET. Each module's DSL emitted, assembled by wabt and exported at least its declared names:
+- `DSL-PORT boot EMITTED 174796 B … exports=4 declared=2 … defns=495/495 … secs=15` (N.5's run, 2915ab15f: 174,274 B,
+  494/494). The one new defn is D's `$lk_mtkey`.
+- `DSL-PORT program-runtime EMITTED 1427261 B … exports=1368 declared=911 … defns=3259/3259 … generated=CURRENT
+  secs=121` (N.5's run: 1,426,947 B, 1,361 / 904, 3,252/3,252). The seven new defns are batch 47's six (`rt-js-add`,
+  `-sub`, `-mul`, `-div`, `-neg`, `rt-byte-replace`, 440db51da) and E's `rt-meta-defkey`. So this is also the first
+  emit of batch 47's program_runtime.vs rows.
+- What the gate does not show: that the emitted code does what it is meant to. That needs the probe pair.
+
