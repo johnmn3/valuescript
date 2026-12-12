@@ -15760,8 +15760,17 @@
           ;; EXCEPT a value the emitter KNOWS is a raw number (its static machine type, w5-value-mt, is i32: bitwise /
           ;; compare / frame-slot-int results, i32 locals): a word with no custody, stored plain — no leg call per word,
           ;; and a number that equals a live block's offset does not hold that block (U1.1)
-          (if (and (= cname "frame-set-slot-int") (= (w5-value-mt (call-arg node 2) env) 0x7f))
+          ;; A RUNG LONG too (type-system unit N, L2): `(int x)` of a long is a long in the one model (ops 32 and 33 type it
+          ;; 0xF2), so the corpus's `(frame-set-slot-int d i (int n))` hands the store an i64 the rung keeps unboxed. Its
+          ;; low word is the slot's int, the JVM's `(int n)` for an n in range (`i32.wrap_i64`), stored plain with no leg
+          ;; call. A number has no custody, so this is the 0x7f arm's case (coordinator ruling, 2026-12-12 4:28 AM ET)
+          (cond
+            (and (= cname "frame-set-slot-int") (= (w5-value-mt (call-arg node 2) env) 0x7f))
             (w5-emit-as mb (call-arg node 2) env 0x7f)                          ;; [abs, addr, n]
+            (and (= cname "frame-set-slot-int") (= (w5-rung-mt (call-arg node 2) env) 0xF2))
+            (do (w5-emit-as mb (call-arg node 2) env 0xF2)                      ;; [abs, addr, n:i64]
+                (w5-op mb 0xa7))                                                ;; [abs, addr, n]  i32.wrap_i64
+            :else
             (do
               (vs.jit.wasm-builder/local-get mb th)                             ;; [abs, addr, abs]
               ;; the old value goes as 0: the store holds new and never lets old go. A frame's slot may hold a value the

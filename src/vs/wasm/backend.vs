@@ -4541,12 +4541,16 @@
             ;; value may be a block (the -acc-* element stores) and keeps r.ss
             (let [th (lsym (+ (jw/w5-sc-base mb env) (jw/w5-sc-depth env) (jw/w5-sc-need (jw/call-arg node 1))))
                   held (cu/dsl-list3 'wasm/local-tee th (d-w6-emit-host-operand-unboxed cx (jw/call-arg node 0) env))
-                  raw? (and (= cname "frame-set-slot-int") (= (jw/w5-value-mt (jw/call-arg node 2) env) 0x7f))]
+                  raw? (and (= cname "frame-set-slot-int") (= (jw/w5-value-mt (jw/call-arg node 2) env) 0x7f))
+                  ;; a RUNG LONG too (jit_wasm.vs's arm, type-system unit N): its low word, i32.wrap_i64, stored plain
+                  rlong? (and (= cname "frame-set-slot-int") (not raw?) (= (jw/w5-rung-mt (jw/call-arg node 2) env) 0xF2))]
               (cu/pair (cu/dsl-list3 'wasm/+ held
                      (cu/dsl-list3 'wasm/do
                            (cu/dsl-list3 'wasm/i32-store (d-w6z-emit-frame-slot-addr cx node env th)
-                                 (if raw?
-                                   (cu/pair-form (d-emit-as cx (jw/call-arg node 2) env 0x7f))
+                                 (cond
+                                   raw? (cu/pair-form (d-emit-as cx (jw/call-arg node 2) env 0x7f))
+                                   rlong? (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx (jw/call-arg node 2) env 0xF2))
+                                   :else
                                    (call-fi cx (jw/w5-sc-fi-store env)
                                             (cu/dsl-list3 th 0   ;; old as 0: the store never lets old go (jit_wasm.vs's arm)
                                                           (if (= cname "frame-set-slot-int")   ;; the int setter too (jit_wasm.vs's arm)

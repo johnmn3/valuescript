@@ -2077,3 +2077,25 @@ edit below is static reading against the census rows
   lazily. Asked of the coordinator at 5:00 AM ET. **Recommendation:** every namespace takes the eager path, with
   c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is new work and is priced before it is written.
   How much metadata the corpus's defs would carry on that path is not measured.
+
+### N.6 item 3, 2026-12-12 (4:48 AM ET): the frame store of a rung long, written on `ts/unit-n-n4`, NOT BUILT
+
+- **Batch 49** (`jit_wasm.vs`, its twin in `wasm/backend.vs`). This is on L2's change list by the coordinator's ruling
+  (2026-12-12 4:28 AM ET). In the one model `(int x)` of a long is a long, which ops 32 and 33 type 0xF2. So the corpus's
+  `(frame-set-slot-int d i (int n))` hands the store an i64 that the rung keeps unboxed. `w5-value-mt` reads that
+  value as host (jit_wasm.vs 2701), so it took the store through the tally leg `r.ss`, with the value boxed and then
+  unboxed.
+  - The scope-frame arm now has three cases:
+    - a value whose static type is i32 is stored plain, as before;
+    - a value with `(w5-rung-mt v env)` = 0xF2 is emitted as the rung's i64, then `i32.wrap_i64` (0xa7), then stored
+      plain;
+    - anything else goes through `r.ss`, as before.
+
+    A number has no custody, so the second case is the first case's. The DSL twin gains `rlong?` beside `raw?`. It
+    tests only when `raw?` is false, and its arm is `(wasm/i32-wrap-i64 <d-emit-rung … 0xF2>)`.
+  - The frame without a scope (the `do` arm, and the twin's second `let`) is unchanged. It reads the operand through
+    `w6-emit-host-operand-unboxed`, which boxes a rung long and unboxes it again. That is still the right int, but
+    slower.
+  - Checked by reading only: `w5-rung-mt` (3793), `w5-emit-as` (4917) and `w5-op` (4946) are defined above the arm.
+    `d-emit-rung` takes `[cx node env target]` and returns a form, not a pair (backend.vs 788, 1702). Nothing runs
+    until L2's probe pair.
