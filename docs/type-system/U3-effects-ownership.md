@@ -185,6 +185,21 @@ already went through the fixed `eo-bind` without reaching a keyword in a pattern
 422 s; receipt §24): as expected on every line — `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` `:borrowed-read`, the
 three others `:escapes`; 223 passed, 0 failed; the four scans equal §23's. The section is analyzer.vs:7550-9688.
 
+**Amended 2026-12-11, 11:31 PM ET, before the source edit** (step 2; source only): a seventh batch of 35 rows, so the
+roster has 187 (§3 step 2), each declared from the kernel body its export or ground row names (receipt §25). It
+corrects this spec's "Not rows": `aget`, `alength` and `type-byte` were called spellings with no `prog:` export, but
+ground rows bind them (`"aget"` → `$aget1`, `"alength"` → `$alen`, `"type-byte"` → `$k7tb`), the discriminator §20
+used for `__vs-strConcat`. `aget` and `alength` are keyed `vs.core/`, since a program's `aget` is core.vs's
+`prog--aget--2`, not the ground row; `type-byte` is an intern-table leaf and is keyed bare, as `form-count` is.
+Expected before the run, from r13's scan (`aget` 123, `alength` 84, `type-byte` 44 readings) and the other 32 names'
+169 text calls at §17's 1.156 readings a call, excluding the five whose calls read 0 already (`rt-int32?`, `rt-ns?`,
+`rt-bin?`, `rt-array-map?`, `rt-fc`, the first names of their `declare`s, §23): core.vs's unknown calls fall by about
+446, from 4,666 to about 4,220, and by no less than 400 (batch 3's other names rose); each of the 35 names counts 0
+after. Entries holding `any` fall (2,431 now); reader.vs, macros.vs and analyzer.vs change by a few calls at most
+(macros.vs reads `aget` 6 times, keyed bare there, so unchanged). Five new pins in `the-intrinsic-roster` (53): an
+element (`alias:0.*`), a map entry and a volatile (new blocks holding their arguments), an empty sorted map
+(`effect 0 alloc`), and the bare `type-byte` (a scalar). 228 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
