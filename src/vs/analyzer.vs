@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -56,14 +56,13 @@
 ;;     make-form-vector loop-budget reader-symbol-meta host-throw-error js-number?
 ;;     host-js-obj: the landed builder binds their call sites to name-throwing stubs
 ;;     (TRIP!vs.analyzer/* in its names file) — dead port-era helpers whose arms never
-;;     run. Declaring them keeps exactly that behavior under the at-form rule.
+;;     run. Since type-system unit N (Q2) none of them is declared: each use spells it
+;;     `vs.analyzer/<name>`, which keeps exactly that behavior.
 (declare ns-libs-form ns-form-lib-names ns-form-use-ops)
 ;; THE OVERFLOW MODE (end of file): the directive's refusal, and program-runtime's row `prog:__vs-long-overflow-throw?`
-;; (boot.vs's launch word `ovfthrow`) — declared so the form compiles; THE LINK binds the call by its `__vs` tail, as
+;; (boot.vs's launch word `ovfthrow`) — bare with no declare: THE LINK binds the call by its `__vs` tail, as
 ;; vs.wasm.backend's `__vs-session-exec?`
 (declare ovf-directive? ovf-refuse!)
-(declare __vs-long-overflow-throw?)
-(declare reader-accum-new reader-accum-push rt-loc-link rt-loc-macro rt-loc-unplace rt-macro-edge rt-slurp reader-symbol-meta-form reader-form-meta-form host-map-has map-set obj-keys make-list reader-symbol core-var? make-vector set-property make-form-vector loop-budget reader-symbol-meta host-throw-error js-number? host-js-obj)
 ;; INTEROP-2's foreign-module and WIT helpers, merged onto main after the Branch A migration's census-zero: used before
 ;; their defns by vs-foreign-* / vs-wit-* (census4 over HEAD 281b20e73: 8 names, 12 sites, every other corpus file
 ;; fwd=0). The at-form rule refused them — every analyzer.vs window of a chain over 281b20e73 by the committed builder
@@ -177,7 +176,7 @@
         (let [segs (cljs-dots nm)]
           (vs-analyze (loop [i 1 acc (vs.reader-host/sym (nth segs 0) nil)]
                         (if (< i (count segs))
-                          (recur (+ i 1) (make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
+                          (recur (+ i 1) (vs.analyzer/make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
                           acc))
                       scope ns opts))
 
@@ -190,11 +189,11 @@
       ;; each in a program that vs.core makes on the first read (core-value-fn) — unless the namespace defines the name
       (and (or (nil? sNs) (= sNs "clojure.core")) (not (nil? (core-value-fn nm))) (nil? (scope-local scope nm))
            (core-dyn-applies? sNs nm ns))
-        (vs-analyze (make-list (accumulator-1 (vs.reader-host/sym (core-value-fn nm) "vs.core"))) scope ns opts)
+        (vs-analyze (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym (core-value-fn nm) "vs.core"))) scope ns opts)
 
       ;; Rec/create of a record of this ns: its map->Rec (Clojure's record class's static create, c5774)
       (and sNs (= nm "create") (vs.analyzer-scope/nsc-defs-has? ns (str sNs "--vs-new")))
-        (vs-analyze (reader-symbol (str "map->" sNs)) scope ns opts)
+        (vs-analyze (vs.analyzer/reader-symbol (str "map->" sNs)) scope ns opts)
       ;; an alias the namespace has not made (a one-segment name that is no namespace, class or type it knows): Clojure's
       ;; "No such namespace: <a>". Inside a fn body it is refused HERE, at analysis: the body compiles once, with the
       ;; aliases standing as they are when the defn is analyzed — its own require makes none at compile time
@@ -244,7 +243,7 @@
       (and (cljs-lowering? ns) (cljs-cell-local scope nm))
         (vs-analyze (cljs-cell-read nm) scope ns opts)               ;; a ^:mutable field, read through its cell
       (and (not sNs) (cljs-lowering? ns) (string-starts-with? nm "goog.") (nil? (scope-local scope nm)))
-        (vs-analyze (make-list (accumulator-2 (cljs-sym "global") nm)) scope ns opts)   ;; goog.math.Long: its class
+        (vs-analyze (vs.analyzer/make-list (accumulator-2 (cljs-sym "global") nm)) scope ns opts)   ;; goog.math.Long: its class
 
       :else
         (let [localObj (scope-local scope nm)]
@@ -270,7 +269,7 @@
                     ;; namespace that only excludes them — `Unable to resolve symbol: get` (the chat broker, eve_disk_test),
                     ;; `seq` (test_check_test). A name the namespace defines is its own, as #37 and Clojure have it; F1's rule
                     ;; for special names (special-head-replaced?) is the same posture.
-                    (if (and (core-var? nm) (not (java-dotted-class? ns nm))
+                    (if (and (vs.analyzer/core-var? nm) (not (java-dotted-class? ns nm))
                              (not (vs.analyzer-scope/nsc-core-private? nm))
                              (or (vs.analyzer-scope/nsc-core-referred? ns nm)
                                  (not (vs.analyzer-scope/nsc-defs-has? ns (cljs-spelled ns nm)))))
@@ -368,7 +367,7 @@
       :else
       (let [f (if (= k 1) "vs.core/rt-dbl-bits" "vs.core/rt-lng-bits")]
         (make-call-node (make-var-node (__vs-internId f) f)
-                        (form-vec (reader-accum-push (reader-accum-push (reader-accum-new)
+                        (form-vec (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new)
                                                                         (make-literal-node (vs.core/rt-litbits-hi form)))
                                                      (make-literal-node (vs.core/rt-litbits-lo form)))))))))
 
@@ -406,13 +405,13 @@
   (cond
     (not (auto-kw-has? x)) x
     (auto-kw? x) (resolve-auto-kw x ns)
-    (form-list? x) (make-list (auto-kw-acc x ns))
-    (form-vector? x) (make-vector (auto-kw-acc x ns))
+    (form-list? x) (vs.analyzer/make-list (auto-kw-acc x ns))
+    (form-vector? x) (vs.analyzer/make-vector (auto-kw-acc x ns))
     (form-map? x) (reader-map (auto-kw-acc x ns))
     :else (vs.reader-host/makeSet (auto-kw-acc x ns))))
 (defn auto-kw-acc [x ns]
   (let [n (form-count x)]
-    (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (auto-kw-normalize (form-nth x i) ns))) a))))
+    (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (auto-kw-normalize (form-nth x i) ns))) a))))
 ;; ── long string literals (script-defects, defect 1) ──────────────
 ;; A string literal reaches the emitted program as a STRING_LEAF constant that THE LINK relocates ($lk_leafp,
 ;; kernel/wasm/boot.vs): a leaf of more than 4,096 bytes is no K-list leaf, so its constant stays a raw compile-heap address and
@@ -437,7 +436,7 @@
       (let [pieces (quot (+ n (- c 1)) c)
             m (+ a (* (quot (+ pieces 1) 2) c))]
         (make-call-node (make-var-node (__vs-internId "vs.core/rt-scat") "vs.core/rt-scat")
-                        (form-vec (reader-accum-push (reader-accum-push (reader-accum-new)
+                        (form-vec (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new)
                                                                         (long-string-node s a m))
                                                      (long-string-node s m b))))))))
 (defn string-literal-node [form]
@@ -483,7 +482,7 @@
   (and (= (System/getenv "VS_TUPLE") "force")
        (not @tuple-force-skip)
        (user-def-meta? ns)
-       (nil? (reader-form-meta-form form))
+       (nil? (vs.analyzer/reader-form-meta-form form))
        (< 0 (form-count form))
        (<= (form-count form) 127)))
 
@@ -523,7 +522,7 @@
   (and (= (System/getenv "VS_TUPLE") "lit")
        (not @tuple-force-skip)
        (user-def-meta? ns)
-       (nil? (reader-form-meta-form form))
+       (nil? (vs.analyzer/reader-form-meta-form form))
        (< 0 (form-count form))
        (<= (form-count form) 6)
        (let [n (form-count form)]
@@ -537,25 +536,25 @@
         acc (accumulator-1 (vs.reader-host/sym (str "prog-h-tuple-lit" n) "vs.core"))]
     (loop [i 0]
       (if (< i n)
-        (do (reader-accum-push acc (form-nth form i)) (recur (+ i 1)))
-        (make-list acc)))))
+        (do (vs.analyzer/reader-accum-push acc (form-nth form i)) (recur (+ i 1)))
+        (vs.analyzer/make-list acc)))))
 
 (defn vs-analyze-vector [form scope ns opts]
   (if (if (tuple-force? form ns) false (tuple-lit? form ns))
     (vs-analyze (tuple-lit-form form) scope ns opts)
   (if (tuple-force? form ns)
     (do (reset! tuple-force-skip true)
-        (let [node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-force-tuple" "vs.core") form)) scope ns opts)]
+        (let [node (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-force-tuple" "vs.core") form)) scope ns opts)]
           (reset! tuple-force-skip false)
           node))
     (let [n (form-count form)
-        items (reader-accum-new)
+        items (vs.analyzer/reader-accum-new)
         t @rtail]
     (reset! rtail false)   ;; a literal's items are no recur tail
     (loop [i 0]
       (if (< i n)
         (do
-          (reader-accum-push items (vs-analyze-child (form-nth form i) scope ns opts i))
+          (vs.analyzer/reader-accum-push items (vs-analyze-child (form-nth form i) scope ns opts i))
           (recur (+ i 1)))
         (do (reset! rtail t)
         ;; wrap the children accumulator in `form-vec` (as
@@ -594,15 +593,15 @@
       dn)))
 (defn vs-analyze-map0 [form scope ns opts]
   (let [n (form-count form)
-        kacc (reader-accum-new)
-        vacc (reader-accum-new)
+        kacc (vs.analyzer/reader-accum-new)
+        vacc (vs.analyzer/reader-accum-new)
         t @rtail]
     (reset! rtail false)   ;; a literal's items are no recur tail
     (loop [i 0]
       (if (< i n)
         (do
-          (reader-accum-push kacc (vs-analyze-child (form-nth form i) scope ns opts i))
-          (reader-accum-push vacc (vs-analyze-child (form-nth form (+ i 1)) scope ns opts (+ i 1)))
+          (vs.analyzer/reader-accum-push kacc (vs-analyze-child (form-nth form i) scope ns opts i))
+          (vs.analyzer/reader-accum-push vacc (vs-analyze-child (form-nth form (+ i 1)) scope ns opts (+ i 1)))
           (recur (+ i 2)))
         ;; wrap BOTH children accumulators in `form-vec` (as
         ;; vs-analyze-vector does) so nodeMap gets two slab FORM_VEC offsets
@@ -617,13 +616,13 @@
       dn)))
 (defn vs-analyze-set0 [form scope ns opts]
   (let [n (form-count form)
-        items (reader-accum-new)
+        items (vs.analyzer/reader-accum-new)
         t @rtail]
     (reset! rtail false)   ;; a literal's items are no recur tail
     (loop [i 0]
       (if (< i n)
         (do
-          (reader-accum-push items (vs-analyze-child (form-nth form i) scope ns opts i))
+          (vs.analyzer/reader-accum-push items (vs-analyze-child (form-nth form i) scope ns opts i))
           (recur (+ i 1)))
         ;; see vs-analyze-vector — wrap items in `form-vec` so the
         ;; make-set-node operand is a slab FORM_VEC (native ANODE_SET arm).
@@ -638,12 +637,12 @@
 ;;
 (defn vs-with-loc [node loc opts]
   (when (and node loc)
-    (rt-loc-link node loc))
+    (vs.analyzer/rt-loc-link node loc))
   (when (and node opts)
     (let [sp (opt-struct-path opts)]
-      (when sp (set-property node "structPath" sp)))
+      (when sp (vs.analyzer/set-property node "structPath" sp)))
     (let [dn (opt-def-name opts)]
-      (when dn (set-property node "defName" dn))))
+      (when dn (vs.analyzer/set-property node "defName" dn))))
   node)
 
 ;; ══ REGION 2 — control & sequencing ═════════════════════════════
@@ -689,7 +688,7 @@
           (if (= sNs "clojure.core") true (if (= sNs "vs.core") true (= sNs "cljs.core")))
           (if (local-head? "swap!" scope)
             false
-            (if (vs.analyzer-scope/nsc-resolve ns "swap!") false (core-var? "swap!")))))
+            (if (vs.analyzer-scope/nsc-resolve ns "swap!") false (vs.analyzer/core-var? "swap!")))))
       false)
     false))
 
@@ -700,14 +699,14 @@
         acc (accumulator-4 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-stmt2"
                                                  (if (= n 4) "prog-h-state-swap-stmt3" "prog-h-state-swap-stmt4"))
                                                "vs.core")
-                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-open" "vs.core")))
-                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q1" "vs.core")))
-                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core"))))]
+                           (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "rt-win-open" "vs.core")))
+                           (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "rt-win-q1" "vs.core")))
+                           (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core"))))]
     (loop [i 1]
       (if (< i n)
-        (do (reader-accum-push acc (form-nth form i))
+        (do (vs.analyzer/reader-accum-push acc (form-nth form i))
             (recur (+ i 1)))
-        (make-list acc)))))
+        (vs.analyzer/make-list acc)))))
 
 ;; a let / loop binding vector that binds no `swap!`: every target a plain symbol, none of that name (a destructuring
 ;; target is not read through: its tail is left alone)
@@ -726,14 +725,14 @@
 ;; the list form with its elements from `lo` on passed through vs-stmt-form; nil when none changed
 (defn stmt-rebuild [form lo scope ns]
   (let [n (form-count form)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (loop [j 0 changed false]
       (if (< j n)
         (let [f (form-nth form j)
               g (if (< j lo) nil (vs-stmt-form f scope ns))]
-          (reader-accum-push acc (if (nil? g) f g))
+          (vs.analyzer/reader-accum-push acc (if (nil? g) f g))
           (recur (+ j 1) (if (nil? g) changed true)))
-        (if changed (make-list acc) nil)))))
+        (if changed (vs.analyzer/make-list acc) nil)))))
 
 ;; a `when` / `when-not` the analyzer would expand as the built-in macro (the vs-analyze-macro-call order: no user
 ;; macro of the name, no local of it)
@@ -784,7 +783,7 @@
 ;; a statement, so it goes through vs-stmt first
 (defn vs-analyze-stmts [coll scope ns opts startidx usechildopts]
   (let [n (polymorphic-count coll)
-        acc (reader-accum-new)
+        acc (vs.analyzer/reader-accum-new)
         t @rtail]
     (loop [i startidx]
       (if (< i n)
@@ -792,7 +791,7 @@
               f (polymorphic-nth coll i)
               _ (reset! rtail (if (< i (- n 1)) false t))   ;; a statement is no recur tail; the last form is the do's
               child (vs-analyze (if (< i (- n 1)) (lu-stmt-form (vs-stmt f scope ns) ns scope) f) scope ns co)]   ;; EM7 C2
-          (reader-accum-push acc child)
+          (vs.analyzer/reader-accum-push acc child)
           (recur (+ i 1)))
         (do (reset! rtail t) (form-vec acc))))))
 
@@ -860,7 +859,7 @@
               ;; nodes are slab blocks, so acc collects all-offset and the
               ;; mkFormVec at the mkLet/mkLoop call site builds a slab FORM_VEC
               ;; the parent's 'bindings' slot stores raw.
-              (reader-accum-push acc (make-binding-node slot bname init)))
+              (vs.analyzer/reader-accum-push acc (make-binding-node slot bname init)))
             ;; destructuring binding: expand to flat (sym expr) pairs;
             ;; re-analyze each expr, bind each sym in order. expand-destructure
             ;; is the SAME path fn-param destructuring rides (vs-fn-arity), so
@@ -878,7 +877,7 @@
                         dinit (vs-analyze (js-nth pair 1) scope nsc (vs-child-opts opts 1))
                         dname (reader-symbol-name (js-nth pair 0))
                         dslot (scope-bind scope dname btype)]
-                    (reader-accum-push acc (make-binding-node dslot dname dinit))
+                    (vs.analyzer/reader-accum-push acc (make-binding-node dslot dname dinit))
                     (recur (+ j 1)))))))
           (recur (+ i 2)))
         nil))))
@@ -899,7 +898,7 @@
               ;; nodes are slab blocks, so acc collects all-offset and the
               ;; mkFormVec at the mkFnNode call site builds a slab FORM_VEC.
               ;;
-              (reader-accum-push acc (make-slot-name-node slot pname))))
+              (vs.analyzer/reader-accum-push acc (make-slot-name-node slot pname))))
           (recur (+ j 1)))
         nil))))
 
@@ -995,8 +994,8 @@
             (let [r (sbv-flat p e (str pre "_" i) t b)]
               (recur (+ i 1) (js-nth r 0) (js-nth r 1)))
             (recur (+ i 1)
-                   (if (< i m) (reader-accum-push (reader-accum-push t g) e) t)
-                   (if (< i n) (reader-accum-push (reader-accum-push b p) (if (< i m) g nil)) b))))
+                   (if (< i m) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push t g) e) t)
+                   (if (< i n) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b p) (if (< i m) g nil)) b))))
         (accumulator-2 t b)))))
 (defn sbv-let-hit? [bv]
   (if (sbv-on?)
@@ -1010,26 +1009,26 @@
   (let [bv (form-nth form 1) n (form-count bv)]
     (if (sbv-let-hit? bv)
       (let [k (mx-next-n)]
-        (loop [i 0 out (reader-accum-new)]
+        (loop [i 0 out (vs.analyzer/reader-accum-new)]
           (if (< i n)
             (let [p (form-nth bv i) e (form-nth bv (+ i 1))]
               (if (and (sbv-pat? p) (form-vector? e))
-                (let [r (sbv-flat p e (str "sbv__" k "_" i) out (reader-accum-new))
-                      bs (make-vector (js-nth r 1))]
+                (let [r (sbv-flat p e (str "sbv__" k "_" i) out (vs.analyzer/reader-accum-new))
+                      bs (vs.analyzer/make-vector (js-nth r 1))]
                   (recur (+ i 2) (mx-acc-onto (js-nth r 0) bs 0 (form-count bs))))
-                (recur (+ i 2) (reader-accum-push (reader-accum-push out p) e))))
-            (make-list (mx-acc-onto (accumulator-2 (form-nth form 0) (make-vector out)) form 2 (form-count form))))))
+                (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push out p) e))))
+            (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (form-nth form 0) (vs.analyzer/make-vector out)) form 2 (form-count form))))))
       nil)))
 ;; ---- the loop: plan = per binding pair its pattern's width, or -1 for a pair kept as it was ----
 (declare sbv-loop-plan0)
 (defn sbv-loop-plan [bv]
   (if (sbv-on?) (sbv-loop-plan0 bv) nil))
 (defn sbv-loop-plan0 [bv]
-  (loop [i 0 a (reader-accum-new) hit false]
+  (loop [i 0 a (vs.analyzer/reader-accum-new) hit false]
     (if (< (+ i 1) (form-count bv))
       (let [u (and (sbv-pat? (form-nth bv i)) (form-vector? (form-nth bv (+ i 1))))]
-        (recur (+ i 2) (reader-accum-push a (if u (form-count (form-nth bv i)) -1)) (or hit u)))
-      (if hit (make-vector a) nil))))
+        (recur (+ i 2) (vs.analyzer/reader-accum-push a (if u (form-count (form-nth bv i)) -1)) (or hit u)))
+      (if hit (vs.analyzer/make-vector a) nil))))
 ;; (recur …) with each planned argument a literal no longer than its pattern, spread into its slots (nil-padded); nil
 ;; when an argument is no such literal or the arity is not the loop's
 (defn sbv-recur [x plan]
@@ -1037,22 +1036,22 @@
     (loop [i 0 a (accumulator-1 (form-nth x 0))]
       (if (< i (form-count plan))
         (let [w (form-nth plan i) e (form-nth x (+ i 1))]
-          (cond (< w 0) (recur (+ i 1) (reader-accum-push a e))
+          (cond (< w 0) (recur (+ i 1) (vs.analyzer/reader-accum-push a e))
                 (and (form-vector? e) (<= (form-count e) w))
-                  (recur (+ i 1) (loop [j 0 a2 a] (if (< j w) (recur (+ j 1) (reader-accum-push a2 (if (< j (form-count e)) (form-nth e j) nil))) a2)))
+                  (recur (+ i 1) (loop [j 0 a2 a] (if (< j w) (recur (+ j 1) (vs.analyzer/reader-accum-push a2 (if (< j (form-count e)) (form-nth e j) nil))) a2)))
                 :else nil))
-        (accumulator-1 (make-list a))))
+        (accumulator-1 (vs.analyzer/make-list a))))
     nil))
 (declare sbv-tail)
 ;; x with its elements at from, from+step, … (< stop) read as tails; [x'] or nil
 (defn sbv-tail-each [x from step stop plan scope nsc]
-  (loop [i 0 a (reader-accum-new)]
+  (loop [i 0 a (vs.analyzer/reader-accum-new)]
     (if (< i (form-count x))
       (if (and (>= i from) (< i stop) (= 0 (bit-and (- i from) (- step 1))))
         (let [r (sbv-tail (form-nth x i) plan scope nsc)]
-          (if (nil? r) nil (recur (+ i 1) (reader-accum-push a (js-nth r 0)))))
-        (recur (+ i 1) (reader-accum-push a (form-nth x i))))
-      (accumulator-1 (make-list a)))))
+          (if (nil? r) nil (recur (+ i 1) (vs.analyzer/reader-accum-push a (js-nth r 0)))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth x i))))
+      (accumulator-1 (vs.analyzer/make-list a)))))
 (defn sbv-own-recur-head? [nm]
   (or (= nm "loop") (= nm "loop*") (= nm "fn") (= nm "fn*") (= nm "quote")))
 (defn sbv-last-head? [nm]
@@ -1092,29 +1091,29 @@
     (if (nil? lastr)
       nil
       (let [k (mx-next-n)]
-        (loop [i 0 q 0 outer (reader-accum-new) lb (reader-accum-new) inner (reader-accum-new)]
+        (loop [i 0 q 0 outer (vs.analyzer/reader-accum-new) lb (vs.analyzer/reader-accum-new) inner (vs.analyzer/reader-accum-new)]
           (if (< i (form-count bv))
             (let [b (form-nth bv i) v (form-nth bv (+ i 1)) w (form-nth plan q) pre (str "sbv__" k "_" i)]
               (if (< w 0)
                 (let [g (if (reader-symbol? b) b (vs.reader-host/sym pre nil))
-                      o (reader-accum-push (reader-accum-push outer g) v)]
-                  (recur (+ i 2) (+ q 1) (if (reader-symbol? b) o (reader-accum-push (reader-accum-push o b) g))
-                         (reader-accum-push (reader-accum-push lb g) g) (reader-accum-push (reader-accum-push inner b) g)))
+                      o (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push outer g) v)]
+                  (recur (+ i 2) (+ q 1) (if (reader-symbol? b) o (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push o b) g))
+                         (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push lb g) g) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push inner b) g)))
                 (let [m (form-count v)
                       o1 (loop [j 0 o outer]       ;; the literal's elements in order: slots, then extras (still evaluated)
                            (if (< j (if (> m w) m w))
-                             (recur (+ j 1) (reader-accum-push (reader-accum-push o (vs.reader-host/sym (str pre "_" j) nil)) (if (< j m) (form-nth v j) nil)))
+                             (recur (+ j 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push o (vs.reader-host/sym (str pre "_" j) nil)) (if (< j m) (form-nth v j) nil)))
                              o))
                       r (loop [j 0 o o1 l lb n2 inner]
                           (if (< j w)
                             (let [s (vs.reader-host/sym (str pre "_" j) nil) p (form-nth b j)]
-                              (recur (+ j 1) (reader-accum-push (reader-accum-push o p) s) (reader-accum-push (reader-accum-push l s) s)
-                                     (reader-accum-push (reader-accum-push n2 p) s)))
+                              (recur (+ j 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push o p) s) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push l s) s)
+                                     (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push n2 p) s)))
                             (accumulator-3 o l n2)))]
                   (recur (+ i 2) (+ q 1) (js-nth r 0) (js-nth r 1) (js-nth r 2)))))
-            (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector outer)
-              (make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (make-vector lb)
-                (make-list (reader-accum-push (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil) (make-vector inner)) form 2 (- nf 1))
+            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector outer)
+              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (vs.analyzer/make-vector lb)
+                (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector inner)) form 2 (- nf 1))
                                               (js-nth lastr 0)))))))))))))
 
 ;; ---- SBV for a fn's self-recur: (fn [[a b] x] … (recur [p q] y)) → (fn [g x] (let [[t0 t1] g] (loop [[a b] [t0 t1] x x]
@@ -1126,7 +1125,7 @@
     (loop [i 0 hit false]
       (if (< i (form-count ps))
         (let [p (form-nth ps i)]
-          (cond (reader-symbol? p) (if (or (= (reader-symbol-name p) "&") (not (nil? (reader-symbol-meta p)))) false (recur (+ i 1) hit))
+          (cond (reader-symbol? p) (if (or (= (reader-symbol-name p) "&") (not (nil? (vs.analyzer/reader-symbol-meta p)))) false (recur (+ i 1) hit))
                 (sbv-pat? p) (recur (+ i 1) true)
                 :else false))
         hit))
@@ -1138,24 +1137,24 @@
              (not (and (> (- n from) 1) (form-map? (form-nth x from))))
              (loop [i from] (if (< i n) (if (iife-sym-in? (form-nth x i) "recur") true (recur (+ i 1))) false)))
       (let [k (mx-next-n)
-            r (loop [i 0 nps (reader-accum-new) ent (reader-accum-new) lb (reader-accum-new)]
+            r (loop [i 0 nps (vs.analyzer/reader-accum-new) ent (vs.analyzer/reader-accum-new) lb (vs.analyzer/reader-accum-new)]
                 (if (< i (form-count ps))
                   (let [p (form-nth ps i)]
                     (if (reader-symbol? p)
-                      (recur (+ i 1) (reader-accum-push nps p) ent (reader-accum-push (reader-accum-push lb p) p))
+                      (recur (+ i 1) (vs.analyzer/reader-accum-push nps p) ent (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push lb p) p))
                       (let [g (vs.reader-host/sym (str "sbvp__" k "_" i) nil)
-                            ts (loop [j 0 a (reader-accum-new)]
-                                 (if (< j (form-count p)) (recur (+ j 1) (reader-accum-push a (vs.reader-host/sym (str "sbvp__" k "_" i "_" j) nil))) a))
-                            tv (make-vector ts)]
-                        (recur (+ i 1) (reader-accum-push nps g) (reader-accum-push (reader-accum-push ent tv) g)
-                               (reader-accum-push (reader-accum-push lb p) tv)))))
+                            ts (loop [j 0 a (vs.analyzer/reader-accum-new)]
+                                 (if (< j (form-count p)) (recur (+ j 1) (vs.analyzer/reader-accum-push a (vs.reader-host/sym (str "sbvp__" k "_" i "_" j) nil))) a))
+                            tv (vs.analyzer/make-vector ts)]
+                        (recur (+ i 1) (vs.analyzer/reader-accum-push nps g) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push ent tv) g)
+                               (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push lb p) tv)))))
                   (accumulator-3 nps ent lb)))
-            lf (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "loop" nil) (make-vector (js-nth r 2))) x from n))
+            lf (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "loop" nil) (vs.analyzer/make-vector (js-nth r 2))) x from n))
             sl (sbv-loop-form lf scope nsc)]
         (if (nil? sl)
           nil
-          (accumulator-2 (make-vector (js-nth r 0))
-                         (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (js-nth r 1)) sl)))))
+          (accumulator-2 (vs.analyzer/make-vector (js-nth r 0))
+                         (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector (js-nth r 1)) sl)))))
       nil)))
 ;; the fn with its self-recurring arities on slots; nil when none is
 (declare sbv-fn-form0)
@@ -1169,14 +1168,14 @@
       (form-vector? h)
         (let [r (sbv-arity h form (+ i0 1) scope nsc)]
           (if (nil? r) nil
-            (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (reader-accum-new) form 0 i0) (js-nth r 0)) (js-nth r 1)))))
+            (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 i0) (js-nth r 0)) (js-nth r 1)))))
       (form-list? h)
-        (loop [i i0 a (mx-acc-onto (reader-accum-new) form 0 i0) hit false]
+        (loop [i i0 a (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 i0) hit false]
           (if (< i n)
             (let [ar (form-nth form i)
                   r (if (and (form-list? ar) (> (form-count ar) 0) (form-vector? (form-nth ar 0))) (sbv-arity (form-nth ar 0) ar 1 scope nsc) nil)]
-              (recur (+ i 1) (reader-accum-push a (if (nil? r) ar (make-list (accumulator-2 (js-nth r 0) (js-nth r 1))))) (or hit (not (nil? r)))))
-            (if hit (make-list a) nil)))
+              (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (nil? r) ar (vs.analyzer/make-list (accumulator-2 (js-nth r 0) (js-nth r 1))))) (or hit (not (nil? r)))))
+            (if hit (vs.analyzer/make-list a) nil)))
       :else nil)))
 ;; ---- SBV for a reduce accumulator: (reduce (fn [[a b] x] … [p q]) [i j] c), every tail of the step a literal of the
 ;; init's width, is a slot loop when c is a vector at run time — (nth c k) over k, the accumulator on slots, the vector
@@ -1197,13 +1196,13 @@
 (declare sbv-wrap)
 ;; x with its elements at from, from+step, … (< stop) read as wrapped tails; [x'] or nil
 (defn sbv-wrap-each [x from step stop w kk scope nsc]
-  (loop [i 0 a (reader-accum-new)]
+  (loop [i 0 a (vs.analyzer/reader-accum-new)]
     (if (< i (form-count x))
       (if (and (>= i from) (< i stop) (= 0 (bit-and (- i from) (- step 1))))
         (let [r (sbv-wrap (form-nth x i) w kk scope nsc)]
-          (if (nil? r) nil (recur (+ i 1) (reader-accum-push a (js-nth r 0)))))
-        (recur (+ i 1) (reader-accum-push a (form-nth x i))))
-      (accumulator-1 (make-list a)))))
+          (if (nil? r) nil (recur (+ i 1) (vs.analyzer/reader-accum-push a (js-nth r 0)))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth x i))))
+      (accumulator-1 (vs.analyzer/make-list a)))))
 ;; a cond whose last test is a keyword or true answers on every path
 (defn sbv-cond-total? [x]
   (let [n (form-count x)]
@@ -1214,8 +1213,8 @@
   (cond
     (form-vector? x)
       (if (= (form-count x) w)
-        (accumulator-1 (make-list (accumulator-3 (vs.reader-host/sym "recur" nil) x
-                                                 (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") kk)))))
+        (accumulator-1 (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "recur" nil) x
+                                                 (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") kk)))))
         nil)
     (form-list? x)
       (let [n (form-count x)
@@ -1238,7 +1237,7 @@
     :else nil))
 (defn sbv-sym [k s] (vs.reader-host/sym (str "sbvr__" k "_" s) nil))
 (defn sbv-syms [k s w]
-  (loop [j 0 a (reader-accum-new)] (if (< j w) (recur (+ j 1) (reader-accum-push a (sbv-sym k (str s j)))) a)))
+  (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j w) (recur (+ j 1) (vs.analyzer/reader-accum-push a (sbv-sym k (str s j)))) a)))
 ;; the reduce as a vector slot loop beside the reduce; nil when not exact
 (defn sbv-reduce-form [form scope nsc]
   (if (and (sbv-on?) (= (form-count form) 4) (sbv-core-fn-head? (form-nth form 0) "reduce" scope nsc))
@@ -1259,29 +1258,29 @@
               wr (sbv-wrap (form-nth f (- nf 1)) w kk scope nsc)]
           (if (nil? wr)
             nil
-            (let [ts (make-vector (sbv-syms k "t" w))
-                  gs (make-vector (sbv-syms k "g" w))
-                  outer (loop [j 0 a (reader-accum-new)]
-                          (if (< j w) (recur (+ j 1) (reader-accum-push (reader-accum-push a (form-nth ts j)) (form-nth init j)))
-                              (reader-accum-push (reader-accum-push a cc) c)))
-                  body (make-list (reader-accum-push
+            (let [ts (vs.analyzer/make-vector (sbv-syms k "t" w))
+                  gs (vs.analyzer/make-vector (sbv-syms k "g" w))
+                  outer (loop [j 0 a (vs.analyzer/reader-accum-new)]
+                          (if (< j w) (recur (+ j 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth ts j)) (form-nth init j)))
+                              (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a cc) c)))
+                  body (vs.analyzer/make-list (vs.analyzer/reader-accum-push
                                     (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil)
-                                                                (make-vector (accumulator-4 (form-nth ps 0) gs (form-nth ps 1)
-                                                                                            (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") cc kk)))))
+                                                                (vs.analyzer/make-vector (accumulator-4 (form-nth ps 0) gs (form-nth ps 1)
+                                                                                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") cc kk)))))
                                                  f 2 (- nf 1))
                                     (js-nth wr 0)))
-                  lp (make-list (accumulator-3 (vs.reader-host/sym "loop" nil) (make-vector (accumulator-4 gs ts kk 0))
-                                  (make-list (accumulator-4 (vs.reader-host/sym "if" nil)
-                                                            (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") kk nn))
+                  lp (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "loop" nil) (vs.analyzer/make-vector (accumulator-4 gs ts kk 0))
+                                  (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "if" nil)
+                                                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") kk nn))
                                                             body gs))))
-                  fb (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") f
-                                               (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "vector" "clojure.core")) ts 0 w))
+                  fb (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") f
+                                               (vs.analyzer/make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "vector" "clojure.core")) ts 0 w))
                                                cc))]
-              (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector outer)
-                           (make-list (accumulator-4 (vs.reader-host/sym "if" nil)
-                                                     (make-list (accumulator-2 (vs.reader-host/sym "vector?" "clojure.core") cc))
-                                                     (make-list (accumulator-3 (vs.reader-host/sym "let" nil)
-                                                                               (make-vector (accumulator-2 nn (make-list (accumulator-2 (vs.reader-host/sym "count" "clojure.core") cc))))
+              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" nil) (vs.analyzer/make-vector outer)
+                           (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "if" nil)
+                                                     (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "vector?" "clojure.core") cc))
+                                                     (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" nil)
+                                                                               (vs.analyzer/make-vector (accumulator-2 nn (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "count" "clojure.core") cc))))
                                                                                lp))
                                                      fb)))))))
         nil))
@@ -1308,13 +1307,13 @@
       (vs-let-core lf scope nsc opts)   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
     (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)))
       (let [letscope (scope-child scope)
-            acc (reader-accum-new)]
+            acc (vs.analyzer/reader-accum-new)]
         (vs-let-bind! bindings letscope nsc opts acc "let")
         ;; wrap the binding accumulator in mkFormVec (as vs-analyze-vector
         ;; wraps items) so mkLet's 'bindings' slot gets a slab FORM_VEC offset
         ;; raw. When the children are binding OBJECTS (AST nodes not slab
         ;; blocks), mkFormVec hands back the plain array; see form-vec.
-        (make-let-node (make-form-vector acc) (vs-body form letscope nsc opts 2 true)))
+        (make-let-node (vs.analyzer/make-form-vector acc) (vs-body form letscope nsc opts 2 true)))
       nil)))))
 
 ;; let* and fn* are Clojure's primitives: a binding or a param that is no symbol is refused (destructuring is let's and
@@ -1342,11 +1341,11 @@
       (not (nil? cv)) (vs-analyze cv scope nsc opts)
       (simple-bindings bindings)
       (let [loopscope (scope-loop-child scope)
-            acc (reader-accum-new)]
+            acc (vs.analyzer/reader-accum-new)]
         (vs-let-bind! bindings loopscope nsc opts acc "loop")
         ;; same mkFormVec wrap as vs-let (mkLoop 'bindings' slot); see
         ;; form-vec for the binding-OBJECT case.
-        (make-loop-node (make-form-vector acc)
+        (make-loop-node (vs.analyzer/make-form-vector acc)
                         (let [t @rtail
                               ra @recur-arity
                               _ (reset! rtail true)   ;; a loop's body is its recur's tail
@@ -1356,7 +1355,7 @@
                           (reset! rtail t)
                           (reset! recur-arity ra)
                           b)
-                        (loop-budget form)))
+                        (vs.analyzer/loop-budget form)))
       (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))
            (reader-symbol? (form-nth form 0)) (= (reader-symbol-name (form-nth form 0)) "loop"))
         (vs-analyze (let [sf (sbv-loop-form form scope nsc)]        ;; SBV: literal-vector pairs on slots, recurs spread
@@ -1372,19 +1371,19 @@
   (let [bv (form-nth form 1)
         n (form-count bv)
         k (mx-next-n)]
-    (loop [i 0 outer (reader-accum-new) lb (reader-accum-new) inner (reader-accum-new)]
+    (loop [i 0 outer (vs.analyzer/reader-accum-new) lb (vs.analyzer/reader-accum-new) inner (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [b (form-nth bv i)
               v (form-nth bv (+ i 1))
               g (if (reader-symbol? b) b (vs.reader-host/sym (str "loop__" k "_" i) nil))
-              o (reader-accum-push (reader-accum-push outer g) v)]
+              o (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push outer g) v)]
           (recur (+ i 2)
-                 (if (reader-symbol? b) o (reader-accum-push (reader-accum-push o b) g))
-                 (reader-accum-push (reader-accum-push lb g) g)
-                 (reader-accum-push (reader-accum-push inner b) g)))
-        (make-list (accumulator-3 (reader-symbol "let") (make-vector outer)
-          (make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (make-vector lb)
-            (make-list (mx-acc-onto (accumulator-2 (reader-symbol "let") (make-vector inner)) form 2 (form-count form)))))))))))
+                 (if (reader-symbol? b) o (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push o b) g))
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push lb g) g)
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push inner b) g)))
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector outer)
+          (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "loop*" nil) (vs.analyzer/make-vector lb)
+            (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector inner)) form 2 (form-count form)))))))))))
 
 (defn vs-loop* [form scope nsc opts]
   (vs-loop form scope nsc opts))
@@ -1454,19 +1453,19 @@
             ;; the slot-name records go onto an accumulator; as ANODE_BINDING
             ;; offsets, mkFormVec builds a slab FORM_VEC the mkLetfn arm pushes
             ;; RAW.
-            bindings (reader-accum-new)
+            bindings (vs.analyzer/reader-accum-new)
             nspecs (polymorphic-count specs)]
         (loop [i 0]
           (if (< i nspecs)
             (let [spec (polymorphic-nth specs i)
                   nm (reader-symbol-name (polymorphic-nth spec 0))
                   slot (scope-bind letfnscope nm "letfn")]
-              (reader-accum-push bindings (make-slot-name-node slot nm))
+              (vs.analyzer/reader-accum-push bindings (make-slot-name-node slot nm))
               (recur (+ i 1)))
             nil))
         (let [fnstart (vs.analyzer-scope/sc-next-slot letfnscope)
-              fnscopes (loop [i 0 acc (reader-accum-new)]
-                         (if (< i nspecs) (recur (+ i 1) (reader-accum-push acc (scope-fn-child letfnscope fnstart))) acc))]
+              fnscopes (loop [i 0 acc (vs.analyzer/reader-accum-new)]
+                         (if (< i nspecs) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (scope-fn-child letfnscope fnstart))) acc))]
           (loop [i 0]
             (if (< i nspecs)
               (let [spec (polymorphic-nth specs i)
@@ -1474,7 +1473,7 @@
                     fnscope (form-nth fnscopes i)
                     ;; the params accumulator (vs-fn-params!) is
                     ;; mkFormVec-wrapped so the mkFnNode arm pushes params RAW.
-                    params (reader-accum-new)]
+                    params (vs.analyzer/reader-accum-new)]
                 (vs-fn-params! fnscope paramvec params)
                 ;; setInit is offset-aware (in-place anodeBindingSetInit): (nth bindings i) is an
                 ;; ANODE_BINDING offset, the mkFnNode result an ANODE_FN offset — the init
@@ -1487,7 +1486,7 @@
                 ;; (arr[i]).
                 (set-init (js-nth bindings i)
                               ;; see form-vec for the binding/param-OBJECT case.
-                              (make-fn-node (make-form-vector params)
+                              (make-fn-node (vs.analyzer/make-form-vector params)
                                              (vs-body spec fnscope nsc opts 2 false)))
                 (recur (+ i 1)))
               nil))
@@ -1496,7 +1495,7 @@
           ;; See form-vec for the binding-OBJECT case.
           (if (letfn-captures-outer? fnscopes lo fnstart)
             false
-            (make-letfn-node (make-form-vector bindings) (vs-body form letfnscope nsc opts 2 false)))))
+            (make-letfn-node (vs.analyzer/make-form-vector bindings) (vs-body form letfnscope nsc opts 2 false)))))
       nil)))
 
 ;; ---- recur ---------------------------------------------------------
@@ -1596,8 +1595,8 @@
 (defn vs-set-host! [form scope ns opts]
   (let [target (form-nth form 1)]
     (if (and (reader-symbol? target) (nil? (scope-local scope (reader-symbol-name target))))
-      (vs-analyze (make-list (accumulator-3 (reader-symbol "var-set")
-                                            (make-list (accumulator-2 (reader-symbol "var") target))
+      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "var-set")
+                                            (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") target))
                                             (form-nth form 2)))
                   scope ns opts)
       (vs-set-host-place! form scope ns opts))))
@@ -1627,13 +1626,13 @@
 ;; (let [o__ t v__ v] (if (vs.core/prog-h-fieldable? o__) (vs.core/prog-h-field-set! o__ :f "f" v__) (vs.core/prog-h-set-prop! o__ "f" v__)))
 (defn native-field-set-form [target v]
   (let [k (substring-from (reader-symbol-name (form-nth target 0)) 2)
-        o (reader-symbol "o__") x (reader-symbol "v__")]
-    (make-list (accumulator-3 (reader-symbol "let")
-                              (make-vector (accumulator-4 o (form-nth target 1) x v))
-                              (make-list (accumulator-4 (reader-symbol "if")
-                                                        (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") o))
-                                                        (make-list (accumulator-5 (vs.reader-host/sym "prog-h-field-set!" "vs.core") o (reader-keyword k) k x))
-                                                        (make-list (accumulator-4 (vs.reader-host/sym "prog-h-set-prop!" "vs.core") o k x))))))))
+        o (vs.analyzer/reader-symbol "o__") x (vs.analyzer/reader-symbol "v__")]
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                              (vs.analyzer/make-vector (accumulator-4 o (form-nth target 1) x v))
+                              (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                        (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") o))
+                                                        (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "prog-h-field-set!" "vs.core") o (reader-keyword k) k x))
+                                                        (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "prog-h-set-prop!" "vs.core") o k x))))))))
 
 ;; ── var ──────────────────────────────────────────────────────────
 ;; (var sym) / #'sym → a VAR, a runtime value (UP1 A5, the operator's 2026-10-04 ruling: Vars are runtime values):
@@ -1661,14 +1660,14 @@
     (cond
       v-ns
       (let [resolved (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns)]
-        (if (and (or (= resolved "clojure.core") (= resolved "cljs.core")) (or (core-var? v-name) (core-macro-var-name? v-name)))
+        (if (and (or (= resolved "clojure.core") (= resolved "cljs.core")) (or (vs.analyzer/core-var? v-name) (core-macro-var-name? v-name)))
           v-name
           (str resolved "/" v-name)))
       ns
       (let [referred (vs.analyzer-scope/nsc-resolve ns v-name)]
         (cond
           referred referred
-          (core-var? v-name) v-name
+          (vs.analyzer/core-var? v-name) v-name
           (and (core-macro-var-name? v-name) (not (vs.analyzer-scope/nsc-defs-has? ns v-name))) v-name
           :else (let [nm (vs.analyzer-scope/nsc-name ns)]
                   (if nm (str nm "/" v-name) v-name))))
@@ -1706,27 +1705,27 @@
 ;; qualified-type-key keyed every eve type `eve.deftype.registry/<T>` (its derived type id, its name hash) for the
 ;; JVM's `<the type's ns>/<T>`. The ns argument is unused now and kept for the callers.
 (defn core-dyn-ns-form [ns]
-  (make-list (accumulator-2 (vs.reader-host/sym "rt-ns-cur" "vs.core")
-                            (make-list (accumulator-1 (vs.reader-host/sym "prog-h-load-ns" "vs.core"))))))
+  (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-ns-cur" "vs.core")
+                            (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "prog-h-load-ns" "vs.core"))))))
 (defn core-dyn-root-form [k ns]
   (cond
     (= k 1) nil
     (= k 2) false
     (= k 3) true
-    (= k 4) (make-list (accumulator-1 (reader-symbol "hash-map")))
+    (= k 4) (vs.analyzer/make-list (accumulator-1 (vs.analyzer/reader-symbol "hash-map")))
     (= k 5) "classes"
     (= k 6) "NO_SOURCE_PATH"
     (= k 7) "NO_SOURCE_FILE"
-    (= k 9) (make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 1))
-    (= k 10) (make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 2))
-    (= k 11) (make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 4))
-    (= k 12) (make-list (accumulator-1 (vs.reader-host/sym "prog-h-loaded-libs" "vs.core")))
-    (= k 13) (make-list (accumulator-1 (vs.reader-host/sym "prog-h-clojure-version" "vs.core")))
+    (= k 9) (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 1))
+    (= k 10) (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 2))
+    (= k 11) (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-stream-std" "vs.core") 4))
+    (= k 12) (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "prog-h-loaded-libs" "vs.core")))
+    (= k 13) (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "prog-h-clojure-version" "vs.core")))
     :else (core-dyn-ns-form ns)))
 (defn core-dyn-read-form [nm k ns]
   (if (= k 8)
     (core-dyn-ns-form ns)
-    (make-list (accumulator-3 (vs.reader-host/sym "rt-dyn" "vs.core") nm (core-dyn-root-form k ns)))))
+    (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-dyn" "vs.core") nm (core-dyn-root-form k ns)))))
 ;; THE CORE VALUES (UP1 D5): clojure.core's vars a program reads whose value is one object in the program, made by
 ;; vs.core on the first read — the vs.core fn of no args a bare (or clojure.core/) name reads as, else nil.
 ;; print-method and print-dup are the printer's multimethods (core.vs THE PRINT MULTIMETHODS: defmethod adds to the
@@ -1769,17 +1768,17 @@
       ;; a core dynamic var: its var carries its root (rt-var-of-root). *print-namespace-maps*'s also installs the
       ;; printer's lift (core.vs prog-h-lift-install!): every way a program can bind or set the var names it here, so a
       ;; program that never does links none of it (UP1 D5)
-      (let [v (make-list (accumulator-3 (vs.reader-host/sym "rt-var-of-root" "vs.core") (reader-symbol-name var-sym)
+      (let [v (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-var-of-root" "vs.core") (reader-symbol-name var-sym)
                                         (core-dyn-root-form k ns)))]
         (vs-analyze (if (= (reader-symbol-name var-sym) "*print-namespace-maps*")
-                      (make-list (accumulator-3 (reader-symbol "do")
-                                                (make-list (accumulator-1 (vs.reader-host/sym "prog-h-lift-install!" "vs.core")))
+                      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do")
+                                                (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "prog-h-lift-install!" "vs.core")))
                                                 v))
                       v)
                     scope ns opts))
       (if (core-protocol-sym? var-sym scope ns)
         ;; clojure.core's protocol: the core var of its bare name, whose registry row is the protocol's value
-        (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "rt-var-of" "vs.core") (reader-symbol-name var-sym)))
+        (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-var-of" "vs.core") (reader-symbol-name var-sym)))
                     scope ns opts)
         (vs-var-of form scope ns opts)))))
 ;; the name a core fn's var takes its fn value from, where the namespace reads the fn under another: UP1 A2's tower and
@@ -1789,7 +1788,7 @@
 (defn var-routed-name [var-sym ns]
   (let [v-ns (reader-symbol-ns var-sym)
         nm (reader-symbol-name var-sym)]
-    (if (and ns (core-var? nm)
+    (if (and ns (vs.analyzer/core-var? nm)
              (if v-ns
                (= (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns) "clojure.core")
                (not (vs.analyzer-scope/nsc-defs-has? ns nm))))
@@ -1804,13 +1803,13 @@
       (let [v-name (reader-symbol-name var-sym)
             fn-def? (and (nil? (reader-symbol-ns var-sym))
                          (not (nil? ns))
-                         (not (core-var? v-name))
+                         (not (vs.analyzer/core-var? v-name))
                          (vs.analyzer-scope/nsc-defs-has? ns v-name)
                          (not (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" v-name))))
             routed (var-routed-name var-sym ns)]
         (vs-analyze (if routed
-                      (make-list (accumulator-3 (vs.reader-host/sym "rt-var-of-as" "vs.core") (var-read-name var-sym ns) routed))
-                      (make-list (accumulator-2 (vs.reader-host/sym (if fn-def? "rt-var-of-fn" "rt-var-of") "vs.core")
+                      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-var-of-as" "vs.core") (var-read-name var-sym ns) routed))
+                      (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (if fn-def? "rt-var-of-fn" "rt-var-of") "vs.core")
                                                 (var-read-name var-sym ns))))
                     scope ns opts)))))
 
@@ -1851,19 +1850,19 @@
 (defn def-local-form [form ns dmeta]
   (let [nsym (form-nth form 1)
         i (def-local-init-idx form)
-        v (make-list (accumulator-2 (reader-symbol "var") nsym))
+        v (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") nsym))
         vm (if (user-def-meta? ns) (def-var-meta-form nsym (if (= i 3) (form-nth form 2) nil) ns dmeta false) nil)
-        avr (make-list (accumulator-3 (reader-symbol "alter-var-root") v
-                                      (make-list (accumulator-3 (reader-symbol "fn")
-                                                                (make-vector (accumulator-1 (reader-symbol "_")))
+        avr (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "alter-var-root") v
+                                      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                                (vs.analyzer/make-vector (accumulator-1 (vs.analyzer/reader-symbol "_")))
                                                                 (form-nth form i)))))]
-    (make-list
+    (vs.analyzer/make-list
       (if vm
-        (accumulator-4 (reader-symbol "do") avr
-                       (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
-                                                 (make-list (accumulator-2 (reader-symbol "var") nsym)) vm))
+        (accumulator-4 (vs.analyzer/reader-symbol "do") avr
+                       (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
+                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") nsym)) vm))
                        v)
-        (accumulator-3 (reader-symbol "do") avr v)))))
+        (accumulator-3 (vs.analyzer/reader-symbol "do") avr v)))))
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
     (let [nsym (form-nth form 1)
@@ -1871,7 +1870,7 @@
           pk @def-meta-kind
           dmeta (if (= pk "defn") @def-meta-form nil)
           _p (if (= pk "defn") (do (reset! def-meta-kind nil) (reset! def-meta-form nil)) nil)
-          _pv (if (or (meta-form-private? (reader-symbol-meta-form nsym)) (meta-form-private? dmeta))
+          _pv (if (or (meta-form-private? (vs.analyzer/reader-symbol-meta-form nsym)) (meta-form-private? dmeta))
                 (vs.analyzer-scope/nsc-mark-private! ns name)
                 nil)]
       (ns-add-def ns name)
@@ -1904,7 +1903,7 @@
             ;; a ^:private name or a {:private true} attr map marks the def beside its name, so a
             ;; cross-namespace reference can be refused (register #36; defn- marks its own in
             ;; vs-analyze-expansion)
-            _pv (if (or (meta-form-private? (reader-symbol-meta-form name-sym)) (meta-form-private? dmeta))
+            _pv (if (or (meta-form-private? (vs.analyzer/reader-symbol-meta-form name-sym)) (meta-form-private? dmeta))
                   (vs.analyzer-scope/nsc-mark-private! ns name)
                   nil)
             _ld (mx-def-loads-now! qualified name-sym dmeta)   ;; a def that makes or unmakes a macro loads before the next form
@@ -1933,12 +1932,12 @@
                    ;; `(nil? ec/value->eve-bytes)` answered true while a call of it answered (vs.core/rt-var-root: the
                    ;; var's row, else its fn value, else nil)
                    (if (user-def-meta? ns)
-                     (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym (if declared? "rt-var-root" "prog-h-def-unbound") "vs.core")
-                                                           (make-list (accumulator-2 (reader-symbol "var") name-sym))))
+                     (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (if declared? "rt-var-root" "prog-h-def-unbound") "vs.core")
+                                                           (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))))
                                  scope ns (vs-child-opts def-opts init-idx))
                      (make-literal-node nil)))
             _dj (reset! def-init-fn false)
-            meta (__vs-defMeta (reader-symbol-meta name-sym) docstring)
+            meta (__vs-defMeta (vs.analyzer/reader-symbol-meta name-sym) docstring)
             dnode (make-def-node qualified name-id init meta)
             vm (if (user-def-meta? ns) (def-var-meta-form name-sym docstring ns dmeta declared?) nil)]
         (if (not (user-def-meta? ns))
@@ -1955,15 +1954,15 @@
           ;; (fn [form env x] …))` loaded its metadata statement alone — the Var said :macro, its fn stayed pending, and
           ;; `(m4 1)` stopped `E … vb.main/m4`.
           (make-do-node
-            (form-vec (reader-accum-push
-                        (let [a (reader-accum-push (reader-accum-new) dnode)]
-                          (if _ld (reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
+            (form-vec (vs.analyzer/reader-accum-push
+                        (let [a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) dnode)]
+                          (if _ld (vs.analyzer/reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
                         (vs-analyze (if vm
-                                      (make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
-                                                                (make-list (accumulator-2 (reader-symbol "var") name-sym))
+                                      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
+                                                                (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))
                                                                 vm))
-                                      (make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
-                                                                (make-list (accumulator-2 (reader-symbol "var") name-sym)))))
+                                      (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
+                                                                (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym)))))
                                     scope ns opts1)))))))))
 
 ;; ── THE VAR'S METADATA FROM ITS DEF (UP1 A5, the operator's 2026-10-04 ruling: docstrings and :arglists on
@@ -2020,7 +2019,7 @@
         k (if (user-def-meta? ns) "defn" nil)
         _ (reset! def-meta-kind k)
         _ (reset! def-meta-form (if k
-                                  (make-list (accumulator-3 (vs.reader-host/sym "merge" "clojure.core")
+                                  (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "merge" "clojure.core")
                                                             (defn-meta-form form false) (kw-map-form "macro" true)))
                                   nil))
         ;; (do (def name (fn name …)) name (var name)): the def, then a read of the macro's fn by its name — the use THE SESSION's leaf
@@ -2029,8 +2028,8 @@
         ;; stays pending (THE DEFERRED EMIT), and a macro's callers are the compiler, never such a site. MEASURED (dev image
         ;; 9b9a2273, U2.5): without the read every later (apply (deref (var m)) …) trapped `text=user/m`; with it, `(inc 1)`.
         ;; The var last, Clojure's defmacro value (`#'user/m4`, MEASURED: the read before it still reaches the def)
-        r (vs-analyze (make-list (accumulator-4 (reader-symbol "do") (mx-defmacro! form ns) (form-nth form 1)
-                                                (make-list (accumulator-2 (reader-symbol "var") (form-nth form 1)))))
+        r (vs-analyze (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "do") (mx-defmacro! form ns) (form-nth form 1)
+                                                (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") (form-nth form 1)))))
                       scope ns opts)]
     (reset! def-meta-kind pk)
     (reset! def-meta-form pf)
@@ -2057,7 +2056,7 @@
               (__vs-internId (str nsn "/" name)))
             nil)
           (recur (+ i 1)))
-        (make-do-node (form-vec (reader-accum-new)))))))
+        (make-do-node (form-vec (vs.analyzer/reader-accum-new)))))))
 (defn vs-analyze-expansion [bn form scope ns opts hn]
   (if (and (= bn "declare") ns (vs.analyzer-scope/nsc-lang? ns))
     (vs-declare-lang form ns)
@@ -2071,7 +2070,7 @@
           _pm (if (and (= bn "defn-") ns)
                 (vs.analyzer-scope/nsc-mark-private! ns (reader-symbol-name (form-nth form 1)))
                 nil)
-          r (vs-analyze (rt-loc-macro (apply-macro bn form) form hn) scope ns opts)]
+          r (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro bn form) form hn) scope ns opts)]
       (reset! def-meta-kind pk)
       (reset! def-meta-form pf)
       r)))
@@ -2081,7 +2080,7 @@
 (defn arglist-sig [v]
   (if (and (form-vector? v) (> (form-count v) 1) (reader-symbol? (form-nth v 0))
            (= (reader-symbol-name (form-nth v 0)) "&form"))
-    (make-vector (form-slice v 2))
+    (vs.analyzer/make-vector (form-slice v 2))
     v))
 
 ;; a defmulti's own metadata expression from its SOURCE form: (defmulti name doc? attr? dispatch-fn …) →
@@ -2094,10 +2093,10 @@
         i1 (if doc 3 2)
         attr (if (and (> n i1) (form-map? (form-nth form i1))) (form-nth form i1) nil)]
     (if (or doc attr)
-      (let [p0 (reader-accum-push (reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
-            p1 (if doc (reader-accum-push p0 (kw-map-form "doc" doc)) p0)
-            p2 (if attr (reader-accum-push p1 attr) p1)]
-        (make-list p2))
+      (let [p0 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
+            p1 (if doc (vs.analyzer/reader-accum-push p0 (kw-map-form "doc" doc)) p0)
+            p2 (if attr (vs.analyzer/reader-accum-push p1 attr) p1)]
+        (vs.analyzer/make-list p2))
       nil)))
 
 ;; a defn's own metadata expression from its SOURCE form: (defn name doc? attr? [params] body…) or
@@ -2114,22 +2113,22 @@
         iend (if trail (- n 1) n)
         sigs (if single?
                (accumulator-1 (arglist-sig (form-nth form i2)))
-               (loop [i i2 acc (reader-accum-new)]
+               (loop [i i2 acc (vs.analyzer/reader-accum-new)]
                  (if (< i iend)
                    (recur (+ i 1)
                           (let [ar (form-nth form i)]
                             (if (and (form-list? ar) (> (form-count ar) 0))
-                              (reader-accum-push acc (arglist-sig (form-nth ar 0)))
+                              (vs.analyzer/reader-accum-push acc (arglist-sig (form-nth ar 0)))
                               acc)))
                    acc)))
-        p0 (reader-accum-push (reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
-        p1 (if private? (reader-accum-push p0 (kw-map-form "private" true)) p0)
-        p2 (reader-accum-push p1 (kw-map-form "arglists"
-                                              (make-list (accumulator-2 (reader-symbol "quote") (make-list sigs)))))
-        p3 (if doc (reader-accum-push p2 (kw-map-form "doc" doc)) p2)
-        p4 (if lead (reader-accum-push p3 lead) p3)
-        p5 (if trail (reader-accum-push p4 trail) p4)]
-    (make-list p5)))
+        p0 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
+        p1 (if private? (vs.analyzer/reader-accum-push p0 (kw-map-form "private" true)) p0)
+        p2 (vs.analyzer/reader-accum-push p1 (kw-map-form "arglists"
+                                              (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (vs.analyzer/make-list sigs)))))
+        p3 (if doc (vs.analyzer/reader-accum-push p2 (kw-map-form "doc" doc)) p2)
+        p4 (if lead (vs.analyzer/reader-accum-push p3 lead) p3)
+        p5 (if trail (vs.analyzer/reader-accum-push p4 trail) p4)]
+    (vs.analyzer/make-list p5)))
 
 ;; the var's metadata expression of a def, or nil when the def gives none of its own: {:ns :name}, then the name's
 ;; metadata as read, the docstring's :doc, declare's :declared, a defn's own, each winning over the one before (a def
@@ -2155,37 +2154,37 @@
           false))
     :else false))
 (defn def-var-meta-form [name-sym docstring ns dmeta declared?]
-  (let [raw (reader-symbol-meta-form name-sym)]   ;; the name's meta FORM as read (program-runtime.wat $symmf)
+  (let [raw (vs.analyzer/reader-symbol-meta-form name-sym)]   ;; the name's meta FORM as read (program-runtime.wat $symmf)
     (if (and (nil? raw) (nil? docstring) (nil? dmeta) (not declared?))
       nil
-      (let [p0 (reader-accum-push (reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
-            p1 (reader-accum-push p0 (reader-map
+      (let [p0 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "merge" "clojure.core"))
+            p1 (vs.analyzer/reader-accum-push p0 (reader-map
                                        (accumulator-4
                                          (reader-keyword "ns")
-                                         (make-list (accumulator-2 (vs.reader-host/sym "rt-ns-of" "vs.core")
+                                         (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-ns-of" "vs.core")
                                                                    (vs.analyzer-scope/nsc-name ns)))
                                          (reader-keyword "name")
-                                         (make-list (accumulator-2 (reader-symbol "quote")
-                                                                   (reader-symbol (reader-symbol-name name-sym)))))))
-            p2 (if raw (reader-accum-push p1 (meta-tag-quoted raw)) p1)
-            p3 (if docstring (reader-accum-push p2 (kw-map-form "doc" docstring)) p2)
-            p4 (if declared? (reader-accum-push p3 (kw-map-form "declared" true)) p3)
-            p5 (if dmeta (reader-accum-push p4 dmeta) p4)]
-        (make-list p5)))))
+                                         (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote")
+                                                                   (vs.analyzer/reader-symbol (reader-symbol-name name-sym)))))))
+            p2 (if raw (vs.analyzer/reader-accum-push p1 (meta-tag-quoted raw)) p1)
+            p3 (if docstring (vs.analyzer/reader-accum-push p2 (kw-map-form "doc" docstring)) p2)
+            p4 (if declared? (vs.analyzer/reader-accum-push p3 (kw-map-form "declared" true)) p3)
+            p5 (if dmeta (vs.analyzer/reader-accum-push p4 dmeta) p4)]
+        (vs.analyzer/make-list p5)))))
 
 ;; a def name's metadata form with a :tag symbol quoted: Clojure evaluates a tag to its class, and a tag this analyzer
 ;; resolves to nothing (^long's long is a fn here, ^js, a class it does not know) would refuse a def that compiled
 ;; before — the tag is kept as its symbol
 (defn meta-tag-quoted [m]
   (let [n (form-count m)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< (+ i 1) n)
         (let [k (form-nth m i)
               v (form-nth m (+ i 1))]
           (recur (+ i 2)
-                 (reader-accum-push (reader-accum-push acc k)
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc k)
                                     (if (and (reader-keyword? k) (= (.-name k) "tag") (reader-symbol? v))
-                                      (make-list (accumulator-2 (reader-symbol "quote") v))
+                                      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") v))
                                       v))))
         (reader-map acc)))))
 
@@ -2206,29 +2205,29 @@
           (not (nil? (java-core-name ns nm)))
           (not (nil? (text-core-name ns nm)))
           (not (nil? (num-core-name ns nm)))
-          (and (core-var? nm)
+          (and (vs.analyzer/core-var? nm)
                (not (vs.analyzer-scope/nsc-core-private? nm))
                (vs.analyzer-scope/nsc-core-referred? ns nm))
           (not (nil? (java-class-symbol ns nm))))
       (let [t (vs.analyzer-scope/nsc-resolve-alias ns sns)
             tns (if t t sns)
             c (vs.analyzer-scope/nsc-registered tns)]
-        (or (and (= tns "clojure.core") (core-var? nm))
+        (or (and (= tns "clojure.core") (vs.analyzer/core-var? nm))
             (and c (vs.analyzer-scope/nsc-defs-has? c nm)))))))
 
 ;; a collection literal's metadata form: every value evaluated, as Clojure's compiler evaluates it — a :tag symbol too,
 ;; when it resolves (tag-sym-resolves?); one that resolves to nothing is quoted, as meta-tag-quoted quotes a def's
 (defn literal-meta-form [m ns]
   (let [n (form-count m)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< (+ i 1) n)
         (let [k (form-nth m i)
               v (form-nth m (+ i 1))]
           (recur (+ i 2)
-                 (reader-accum-push (reader-accum-push acc k)
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc k)
                                     (if (and (reader-keyword? k) (= (.-name k) "tag") (reader-symbol? v)
                                              (not (tag-sym-resolves? ns v)))
-                                      (make-list (accumulator-2 (reader-symbol "quote") v))
+                                      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") v))
                                       v))))
         (reader-map acc)))))
 
@@ -2247,7 +2246,7 @@
          lit-elem-ok? lit-typed-build lit-typed-form)
 
 (defn lit-typed-form [form ns]
-  (let [m (reader-form-meta-form form)
+  (let [m (vs.analyzer/reader-form-meta-form form)
         tag (if (nil? m) nil (lit-tag-sym m))]
     (if (nil? tag)
       nil
@@ -2285,28 +2284,28 @@
                 (recur (+ i 1)
                        (str acc "|" (form-nth names i) ":" (form-nth codes i)))
                 acc))
-        shape (make-list (accumulator-4 (vs.reader-host/sym "rt-shape-register"
+        shape (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "rt-shape-register"
                                                             "vs.core") sig names
                                         codes))
-        sv (reader-symbol "s__")
-        alloc (make-list (accumulator-5 (vs.reader-host/sym "rt-struct-alloc-t"
+        sv (vs.analyzer/reader-symbol "s__")
+        alloc (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "rt-struct-alloc-t"
                                                             "vs.core") shape 0
                                         lid 64))
         n (form-count form)]
-    (make-list (loop [i 0
-                      acc (reader-accum-push (reader-accum-push (reader-accum-new)
-                                                                (reader-symbol "let"))
-                                             (make-vector (accumulator-2 sv
+    (vs.analyzer/make-list (loop [i 0
+                      acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new)
+                                                                (vs.analyzer/reader-symbol "let"))
+                                             (vs.analyzer/make-vector (accumulator-2 sv
                                                                          alloc)))]
                  (if (< i n)
                    (recur (+ i 1)
-                          (reader-accum-push acc
-                                             (make-list (accumulator-4 (vs.reader-host/sym
+                          (vs.analyzer/reader-accum-push acc
+                                             (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym
                                                                          "rt-struct-set-mut"
                                                                          "vs.core")
                                                                        sv i
                                                                        (form-nth form i)))))
-                   (reader-accum-push acc sv))))))
+                   (vs.analyzer/reader-accum-push acc sv))))))
 
 (defn lit-elem-ok? [c e]
   (cond
@@ -2332,19 +2331,19 @@
               (if (= (form-nth e 3) tns)
                 (let [lid (form-nth e 1)
                       run (loop [j i
-                                 names (reader-accum-new)
-                                 codes (reader-accum-new)]
+                                 names (vs.analyzer/reader-accum-new)
+                                 codes (vs.analyzer/reader-accum-new)]
                             (if (< j n)
                               (let [e2 (form-nth cur j)]
                                 (if (and (= (form-nth e2 3) tns)
                                          (= (form-nth e2 1) lid))
                                   (let [ak (form-nth e2 2)]
                                     (recur (+ j 1)
-                                           (reader-accum-push names
+                                           (vs.analyzer/reader-accum-push names
                                                               (form-nth e2 0))
-                                           (reader-accum-push codes (bit-and ak 7))))
-                                  [(make-vector names) (make-vector codes) j]))
-                              [(make-vector names) (make-vector codes) j]))
+                                           (vs.analyzer/reader-accum-push codes (bit-and ak 7))))
+                                  [(vs.analyzer/make-vector names) (vs.analyzer/make-vector codes) j]))
+                              [(vs.analyzer/make-vector names) (vs.analyzer/make-vector codes) j]))
                       names (js-nth run 0)
                       codes (js-nth run 1)]
                   (if (= (vs-kw-text (form-nth (vs.macros/-leg-layout qname names (lit-hints-of codes)) 0))
@@ -2365,11 +2364,11 @@
 (defn lit-hints-of [codes]
   (let [n (form-count codes)]
     (loop [i 0
-           acc (reader-accum-new)]
+           acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (recur (+ i 1)
-               (reader-accum-push acc (lit-hint-of-code (form-nth codes i))))
-        (make-vector acc)))))
+               (vs.analyzer/reader-accum-push acc (lit-hint-of-code (form-nth codes i))))
+        (vs.analyzer/make-vector acc)))))
 
 (defn lit-hint-of-code [c]
   (cond
@@ -2382,7 +2381,7 @@
 (defn lit-meta-wrap [form ns]
   (if (and (or (form-vector? form) (form-map? form) (form-set? form))
            (user-def-meta? ns))
-    (let [m (reader-form-meta-form form)]
+    (let [m (vs.analyzer/reader-form-meta-form form)]
       (if (nil? m)
         nil
         (if @lit-meta-skip
@@ -2395,10 +2394,10 @@
             (if (nil? tf)
               (do
                 (reset! lit-meta-skip true)
-                (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
+                (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta"
                                                               "clojure.core")
                                           form (literal-meta-form m ns))))
-              (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
+              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta"
                                                             "clojure.core")
                                         tf (literal-meta-form m ns))))))))
     nil))
@@ -2418,8 +2417,8 @@
 (defn quote-meta-coll? [x] (or (form-vector? x) (form-map? x) (form-set? x) (form-list? x)))
 (defn quote-meta-own? [x]
   (if (reader-symbol? x)
-    (not (nil? (reader-symbol-meta-form x)))
-    (if (quote-meta-coll? x) (not (nil? (reader-form-meta-form x))) false)))
+    (not (nil? (vs.analyzer/reader-symbol-meta-form x)))
+    (if (quote-meta-coll? x) (not (nil? (vs.analyzer/reader-form-meta-form x))) false)))
 (defn quote-meta-nested? [x]
   (if (quote-meta-coll? x)
     (let [n (form-count x)]
@@ -2432,42 +2431,42 @@
 (defn quote-meta-build [x]
   (if (quote-meta-nested? x)
     (let [n (form-count x)
-          items (loop [i 0 a (reader-accum-new)]
+          items (loop [i 0 a (vs.analyzer/reader-accum-new)]
                   (if (< i n)
-                    (recur (+ i 1) (reader-accum-push a (quote-meta-build (form-nth x i))))
+                    (recur (+ i 1) (vs.analyzer/reader-accum-push a (quote-meta-build (form-nth x i))))
                     a))
-          c (cond (form-vector? x) (make-vector items)
+          c (cond (form-vector? x) (vs.analyzer/make-vector items)
                   (form-map? x) (reader-map items)
                   (form-set? x) (vs.reader-host/makeSet items)
-                  :else (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) items)))
-          m (reader-form-meta-form x)]
+                  :else (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym "list" "clojure.core")) items)))
+          m (vs.analyzer/reader-form-meta-form x)]
       (if (nil? m)
         c
-        (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core") c
-                                  (make-list (accumulator-2 (reader-symbol "quote") m))))))
-    (make-list (accumulator-2 (reader-symbol "quote") x))))
+        (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core") c
+                                  (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") m))))))
+    (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") x))))
 (defn quote-meta-wrap [datum ns]
   (if (and (quote-meta-coll? datum) (user-def-meta? ns) (quote-meta-nested? datum))
     (quote-meta-build datum)
-  (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (reader-symbol-meta-form datum))))
+  (if (and (reader-symbol? datum) (user-def-meta? ns) (not (nil? (vs.analyzer/reader-symbol-meta-form datum))))
     ;; a quoted SYMBOL read with metadata keeps it too (UP1 finish unit 10), the occurrence's own (the reader's table
     ;; keys it by the symbol block, above). MEASURED before (570ba338): (meta (quote ^:foo bar)) nil (c2985 c6150)
     (if @quote-meta-skip
       (do (reset! quote-meta-skip false) nil)
       (do (reset! quote-meta-skip true)
-          (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
-                                    (make-list (accumulator-2 (reader-symbol "quote") datum))
-                                    (make-list (accumulator-2 (reader-symbol "quote") (reader-symbol-meta-form datum)))))))
+          (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
+                                    (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") datum))
+                                    (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (vs.analyzer/reader-symbol-meta-form datum)))))))
   (if (and (or (form-vector? datum) (form-map? datum) (form-set? datum) (form-list? datum)) (user-def-meta? ns))
-    (let [m (reader-form-meta-form datum)]
+    (let [m (vs.analyzer/reader-form-meta-form datum)]
       (if (nil? m)
         nil
         (if @quote-meta-skip
           (do (reset! quote-meta-skip false) nil)
           (do (reset! quote-meta-skip true)
-              (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
-                                        (make-list (accumulator-2 (reader-symbol "quote") datum))
-                                        (make-list (accumulator-2 (reader-symbol "quote") m))))))))
+              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
+                                        (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") datum))
+                                        (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") m))))))))
     nil))))
 
 ;; ── calls of VALUE defs ────────────────────────────────────────────
@@ -2490,9 +2489,9 @@
        (nil? (scope-local scope (reader-symbol-name head)))
        (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" (reader-symbol-name head)))))
 (defn value-call-form [head form]
-  (make-list (accumulator-3 (reader-symbol "let")
-                            (make-vector (accumulator-2 (reader-symbol "callee__v") head))
-                            (make-list (__vs-jsConcat (reader-accum-push (reader-accum-new) (reader-symbol "callee__v"))
+  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "callee__v") head))
+                            (vs.analyzer/make-list (__vs-jsConcat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "callee__v"))
                                                       (form-slice form 1))))))
 
 ;; ── primitive RETURN hints (UP1 A2 slice 6) ─────────────────────
@@ -2523,20 +2522,20 @@
       (if a
         a
         (if fn-sym
-          (let [sm (reader-symbol-meta fn-sym)]
+          (let [sm (vs.analyzer/reader-symbol-meta fn-sym)]
             (if sm (num-hint-conv (vs.analyzer-scope/meta-get sm "tag")) nil))
           nil)))
     nil))
 (defn num-ret-body [conv names eff]
-  (let [binds (reader-accum-new)]
+  (let [binds (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i (js-length names))
-        (accumulator-push binds (reader-symbol (js-nth names i)))
-        (accumulator-push binds (reader-symbol (js-nth names i)))
+        (accumulator-push binds (vs.analyzer/reader-symbol (js-nth names i)))
+        (accumulator-push binds (vs.analyzer/reader-symbol (js-nth names i)))
         (recur (+ i 1))))
     (accumulator-1
-      (make-list (accumulator-2 (reader-symbol conv)
-                                (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "loop") (make-vector binds))
+      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol conv)
+                                (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "loop") (vs.analyzer/make-vector binds))
                                                           eff)))))))
 
 ;; ── primitive PARAMETER hints (UP1 param-hint unit) ─────────────
@@ -2553,7 +2552,7 @@
     (cond (= nm "long") "long" (= nm "double") "double" :else nil)))
 (defn num-param-conv [p ns]
   (if (num-ns? ns)
-    (let [m (reader-symbol-meta p)]
+    (let [m (vs.analyzer/reader-symbol-meta p)]
       (if m (num-param-hint-conv (vs.analyzer-scope/meta-get m "tag")) nil))
     nil))
 ;; the arity body wrapped so each hinted param converts at entry: num-ret-body's self-binding loop shape, with
@@ -2564,16 +2563,16 @@
         (cond (>= i (js-length convs)) false
               (js-nth convs i) true
               :else (recur (+ i 1))))
-    (let [binds (reader-accum-new)]
+    (let [binds (vs.analyzer/reader-accum-new)]
       (loop [i 0]
         (when (< i (js-length names))
           (let [c (js-nth convs i)
-                nm (reader-symbol (js-nth names i))]
+                nm (vs.analyzer/reader-symbol (js-nth names i))]
             (accumulator-push binds nm)
-            (accumulator-push binds (if c (make-list (accumulator-2 (reader-symbol c) nm)) nm)))
+            (accumulator-push binds (if c (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol c) nm)) nm)))
           (recur (+ i 1))))
       (accumulator-1
-        (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "loop") (make-vector binds))
+        (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "loop") (vs.analyzer/make-vector binds))
                                   eff))))
     eff))
 
@@ -2602,10 +2601,10 @@
         ;; mkFnArity call) builds a slab FORM_VEC the mkFnArity 'bindings'
         ;; slot stores raw. destruct stays a plain JS array — it feeds
         ;; expand-destructure, a DIFFERENT path.
-        params (reader-accum-new)
-        destruct (reader-accum-new)
-        names (reader-accum-new)   ;; each param's bound name, in order (a return hint's loop — UP1 A2 slice 6)
-        pconvs (reader-accum-new)   ;; each param's primitive PARAMETER hint conversion ("long"/"double") or nil, in order with names
+        params (vs.analyzer/reader-accum-new)
+        destruct (vs.analyzer/reader-accum-new)
+        names (vs.analyzer/reader-accum-new)   ;; each param's bound name, in order (a return hint's loop — UP1 A2 slice 6)
+        pconvs (vs.analyzer/reader-accum-new)   ;; each param's primitive PARAMETER hint conversion ("long"/"double") or nil, in order with names
         variadic
         (do
           (when (and fn-name (not (nil? self-slot)))
@@ -2621,36 +2620,36 @@
                       (and rest-param (reader-symbol? rest-param))
                       (let [rp-name (reader-symbol-name rest-param)
                             slot (scope-bind-rest fn-scope rp-name)]
-                        (reader-accum-push names rp-name)
-                        (reader-accum-push pconvs nil)
-                        (reader-accum-push params (make-param-rest-node slot rp-name)))
+                        (vs.analyzer/reader-accum-push names rp-name)
+                        (vs.analyzer/reader-accum-push pconvs nil)
+                        (vs.analyzer/reader-accum-push params (make-param-rest-node slot rp-name)))
                       rest-param
                       (let [tmp (str "rest__" i)
                             slot (scope-bind-rest fn-scope tmp)
-                            tmp-sym (reader-symbol tmp)
+                            tmp-sym (vs.analyzer/reader-symbol tmp)
                             source (if (form-map? rest-param)
                                      (rest-map-source tmp-sym)
                                      tmp-sym)]
-                        (reader-accum-push names tmp)
-                        (reader-accum-push pconvs nil)
-                        (reader-accum-push params (make-param-rest-node slot tmp))
+                        (vs.analyzer/reader-accum-push names tmp)
+                        (vs.analyzer/reader-accum-push pconvs nil)
+                        (vs.analyzer/reader-accum-push params (make-param-rest-node slot tmp))
                         (accumulator-push-all destruct (expand-destructure rest-param source)))
                       :else nil)
                     true)
                   (reader-symbol? p)
                   (let [p-name (reader-symbol-name p)
                         slot (scope-bind-param fn-scope p-name)]
-                    (reader-accum-push names p-name)
-                    (reader-accum-push pconvs (num-param-conv p ns))
-                    (reader-accum-push params (make-param-node slot p-name))
+                    (vs.analyzer/reader-accum-push names p-name)
+                    (vs.analyzer/reader-accum-push pconvs (num-param-conv p ns))
+                    (vs.analyzer/reader-accum-push params (make-param-node slot p-name))
                     (recur (inc i)))
                   :else
                   (let [tmp (str "p__" i)
                         slot (scope-bind-param fn-scope tmp)]
-                    (reader-accum-push names tmp)
-                    (reader-accum-push pconvs nil)
-                    (reader-accum-push params (make-param-node slot tmp))
-                    (accumulator-push-all destruct (expand-destructure p (reader-symbol tmp)))
+                    (vs.analyzer/reader-accum-push names tmp)
+                    (vs.analyzer/reader-accum-push pconvs nil)
+                    (vs.analyzer/reader-accum-push params (make-param-node slot tmp))
+                    (accumulator-push-all destruct (expand-destructure p (vs.analyzer/reader-symbol tmp)))
                     (recur (inc i))))))))
         eff0 (effective-body destruct body-forms)
         conv (num-ret-conv param-vec fn-sym ns)
@@ -2688,7 +2687,7 @@
     ;; 'i32-children' reader accepts a number or an array, so a JS-array closedOver reads the
     ;; same; a CAPTURING fn's slots reach the wasm arm intact (none are dropped to 0).
     ;; See form-vec for the binding/param-OBJECT case.
-    (make-fn-arity-node (make-form-vector params) body variadic (form-vec (scope-closed-over fn-scope)))))
+    (make-fn-arity-node (vs.analyzer/make-form-vector params) body variadic (form-vec (scope-closed-over fn-scope)))))
 
 ;; ── fn arity-shape pre-validation (multi-arity) ──────────────────
 ;; Pure, side-effect-free: lets vs-fn return nil BEFORE binding any
@@ -2806,26 +2805,26 @@
 (defn named-dispatch-form [form]
   (let [nm (reader-symbol-name (form-nth form 1))
         n (form-count form)
-        anon (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "fn")) (form-slice form 2)))]
+        anon (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "fn")) (form-slice form 2)))]
     (if (not (loop [i 2] (if (< i n) (if (form-mentions? (form-nth form i) nm) true (recur (+ i 1))) false)))
       anon
-      (let [cell (reader-symbol (str nm "--vs-self"))
-            args (reader-symbol "args--vs-self")]
-        (make-list
+      (let [cell (vs.analyzer/reader-symbol (str nm "--vs-self"))
+            args (vs.analyzer/reader-symbol "args--vs-self")]
+        (vs.analyzer/make-list
           (accumulator-1
-            (make-list
-              (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new))
-                (make-list
-                  (accumulator-3 (reader-symbol "let")
-                                 (make-vector
-                                   (accumulator-4 cell (make-list (accumulator-2 (reader-symbol "volatile!") false))
+            (vs.analyzer/make-list
+              (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                (vs.analyzer/make-list
+                  (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                 (vs.analyzer/make-vector
+                                   (accumulator-4 cell (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "volatile!") false))
                                                   (form-nth form 1)
-                                                  (make-list (accumulator-3 (reader-symbol "fn")
-                                                                            (make-vector (accumulator-2 (reader-symbol "&") args))
-                                                                            (make-list (accumulator-3 (reader-symbol "apply")
-                                                                                                      (make-list (accumulator-2 (reader-symbol "deref") cell))
+                                                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "&") args))
+                                                                            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "apply")
+                                                                                                      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "deref") cell))
                                                                                                       args))))))
-                                 (make-list (accumulator-3 (reader-symbol "vreset!") cell anon))))))))))))
+                                 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "vreset!") cell anon))))))))))))
 
 (defn vs-fn-core [form scope ns opts]
   (let [named (reader-symbol? (form-nth form 1))
@@ -2841,12 +2840,12 @@
               ;; `form-vec` builds a slab FORM block the mkFnMulti arm pushes
               ;; RAW into ANODE_FN.arities.
               ;;
-              arities (reader-accum-new)]
+              arities (vs.analyzer/reader-accum-new)]
           (loop [i idx]
             (if (>= i (form-count form))
               (make-fn-multi-node fn-name (form-vec arities) self-slot)
               (let [arity (form-nth form i)]
-                (reader-accum-push arities (vs-fn-arity (form-nth arity 0)
+                (vs.analyzer/reader-accum-push arities (vs-fn-arity (form-nth arity 0)
                                                      (form-slice arity 1)
                                                      scope ns opts fn-sym self-slot))
                 (recur (inc i))))))
@@ -2925,15 +2924,15 @@
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
     (let [n (form-count x)] (loop [i 0] (if (< i n) (if (quote-built-num? (form-nth x i) ns) true (recur (+ i 1))) false)))
     :else false))
-(defn quote-of [x] (make-list (accumulator-2 (vs.reader-host/sym "quote" nil) x)))
+(defn quote-of [x] (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "quote" nil) x)))
 (defn quote-els [x a]   ;; each element of x quoted, onto the accumulator a
-  (let [n (form-count x)] (loop [i 0 a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (quote-of (form-nth x i)))) a))))
+  (let [n (form-count x)] (loop [i 0 a a] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (quote-of (form-nth x i)))) a))))
 (defn quote-built [x]   ;; the collection x as the form that builds it, each element quoted
   (cond
-    (form-vector? x) (make-vector (quote-els x (reader-accum-new)))
-    (form-map? x) (make-list (quote-els x (accumulator-1 (vs.reader-host/sym (if (> (form-count x) 16) "hash-map" "array-map") "clojure.core"))))
-    (form-set? x) (make-list (quote-els x (accumulator-1 (vs.reader-host/sym "hash-set" "clojure.core"))))
-    :else (make-list (quote-els x (accumulator-1 (vs.reader-host/sym "list" "clojure.core"))))))
+    (form-vector? x) (vs.analyzer/make-vector (quote-els x (vs.analyzer/reader-accum-new)))
+    (form-map? x) (vs.analyzer/make-list (quote-els x (accumulator-1 (vs.reader-host/sym (if (> (form-count x) 16) "hash-map" "array-map") "clojure.core"))))
+    (form-set? x) (vs.analyzer/make-list (quote-els x (accumulator-1 (vs.reader-host/sym "hash-set" "clojure.core"))))
+    :else (vs.analyzer/make-list (quote-els x (accumulator-1 (vs.reader-host/sym "list" "clojure.core"))))))
 (defn vs-quote [form scope ns opts]
   (let [raw (form-nth form 1)
         qm (quote-meta-wrap raw ns)]
@@ -2950,7 +2949,7 @@
 ;; syntax-quote — (syntax-quote inner) → the code that builds inner (sq-expand, SYNTAX-QUOTE at the end of this file),
 ;; analyzed in place. Always non-nil.
 (defn vs-syntax-quote [form scope ns opts]
-  (vs-analyze (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns opts))
+  (vs-analyze (sq-expand (form-nth form 1) scope ns (vs.analyzer/reader-accum-new)) scope ns opts))
 
 ;; macro-expansion entry: for an unqualified-symbol head, resolve a
 ;; macro — user macros (current-ns macros, then :refer'd macros) applied
@@ -3040,7 +3039,7 @@
 ;; named a macro it expanded (`grep -l "vs.macros/" vs/records/vs.core/*/deps` -> 0 of 2,572)
 (defn apply-macro [nm form]
   (do
-    (rt-macro-edge (vs.macros/builtin-expander nm))
+    (vs.analyzer/rt-macro-edge (vs.macros/builtin-expander nm))
     (vs.macros/expand-by-name nm form)))
 
 ;; A LOCAL shadows a macro, or a macro-like head, of its name — Clojure's rule (sim-fixes-2 F3): `(let [ns (fn …)]
@@ -3113,11 +3112,11 @@
         ;; the user macro's expansion takes THE BREADCRUMB too (rt-loc-macro, below): the UP1 D2 × source-map collation —
         ;; D2's expansion path predates the source maps, which wrap every other expansion
         (and um (not (local-head? head-name scope)))
-        (vs-analyze (rt-loc-macro (mx-expand um (auto-kw-normalize form ns)
+        (vs-analyze (vs.analyzer/rt-loc-macro (mx-expand um (auto-kw-normalize form ns)
                                              scope ns) form head-name) scope ns
                     opts)
         (not (nil? cq))
-        (vs-analyze (rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
+        (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
         (nil? head-name) nil
         :else
         (let [m1 (ns-macro-get ns head-name)
@@ -3141,7 +3140,7 @@
           (if user-fn
             (if (local-head? head-name scope)
               nil
-              (vs-analyze (rt-loc-macro (__vs-applyMacro user-fn
+              (vs-analyze (vs.analyzer/rt-loc-macro (__vs-applyMacro user-fn
                                                          (auto-kw-normalize form
                                                                             ns))
                                         form head-name) scope ns opts))
@@ -3172,7 +3171,7 @@
                               (do
                                 (if (reader-symbol? (form-nth b i))
                                   (mark-redef-vars! ns
-                                                    (make-list (accumulator-2 (reader-symbol
+                                                    (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol
                                                                                 "var")
                                                                               (form-nth
                                                                                 b
@@ -3182,7 +3181,7 @@
                               nil)))
                         nil)
                       ;; a case's constants are data the macro reads: their ::k resolved first (UP1 finish unit 4)
-                      (vs-analyze (rt-loc-macro (apply-macro bn
+                      (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro bn
                                                              (if (= head-name
                                                                     "case")
                                                                (auto-kw-normalize form ns)
@@ -3267,11 +3266,11 @@
                                     (let [libs (ns-op-lib-names (form-nth form i))
                                           ok (loop [j 0] (if (>= j (count libs)) true (if (ns-loaded? (nth libs j)) (recur (+ j 1)) false)))]
                                       (if ok (recur (+ i 1)) false))))
-              a (reader-accum-push (reader-accum-new) (reader-symbol "do"))
+              a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "do"))
               a (if present
-                  (loop [i 1 a a] (if (>= i k) a (recur (+ i 1) (reader-accum-push a (form-nth form i)))))
-                  (loop [i 3 a a] (if (>= i (form-count c)) a (recur (+ i 1) (reader-accum-push a (form-nth c i))))))]
-          (make-list a))
+                  (loop [i 1 a a] (if (>= i k) a (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth form i)))))
+                  (loop [i 3 a a] (if (>= i (form-count c)) a (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth c i))))))]
+          (vs.analyzer/make-list a))
         nil))))
 (defn vs-try [form scope ns opts]
   (let [m (try-refusal form scope ns)
@@ -3284,8 +3283,8 @@
 (defn vs-try-core [form scope ns opts]
   (if (try-check! form)
     (vs-analyze (try-dispatch-form form scope ns) scope ns opts)
-    (let [body    (reader-accum-new)
-          catches (reader-accum-new)
+    (let [body    (vs.analyzer/reader-accum-new)
+          catches (vs.analyzer/reader-accum-new)
           n       (form-count form)
           ;; the body, the catches and the finally are analyzed in TRY scopes: a recur in them whose loop or fn lies
           ;; beyond the try is refused with Clojure's message (recur-validate; UP1 A3) — the body's "Cannot recur
@@ -3314,7 +3313,7 @@
                     ;; push the catch node onto the offset-preserving
                     ;; accumulator (a decoding array push would mix a JS
                     ;; object into the children list). See the vs-try header.
-                    (reader-accum-push catches
+                    (vs.analyzer/reader-accum-push catches
                       (make-catch-node cType bindName bindSlot (do-wrap cBody)))
                     (recur (inc i) fin))
 
@@ -3322,9 +3321,9 @@
                   (recur (inc i) (do-wrap (analyze-tail f 1 (vs.analyzer-scope/sc-try-child scope 3) ns opts)))
 
                   :else
-                  (do (reader-accum-push body (vs-analyze f scope ns opts))
+                  (do (vs.analyzer/reader-accum-push body (vs-analyze f scope ns opts))
                       (recur (inc i) fin))))
-              (do (reader-accum-push body (vs-analyze f scope ns opts))
+              (do (vs.analyzer/reader-accum-push body (vs-analyze f scope ns opts))
                   (recur (inc i) fin)))))))))
 
 ;; (new C args*) → {op:'new', class, args}. class is the qualified-or-bare
@@ -3357,10 +3356,10 @@
         ;; HANDLE here would cross tv instead.
         ;;
         n         (form-count form)
-        args      (reader-accum-new)]
+        args      (vs.analyzer/reader-accum-new)]
     (loop [i 2]
       (if (< i n)
-        (do (reader-accum-push args (vs-analyze (form-nth form i) scope ns opts))
+        (do (vs.analyzer/reader-accum-push args (vs-analyze (form-nth form i) scope ns opts))
             (recur (+ i 1)))
         (make-new-node className (form-vec args))))))
 
@@ -3382,7 +3381,7 @@
 (defn parse-ns-form [form]
   (let [ctx (vs.analyzer-scope/parse-ns-form form)]
     (if (nil? ctx)
-      (host-throw-error "Expected (ns ...) form")
+      (vs.analyzer/host-throw-error "Expected (ns ...) form")
       ctx)))
 
 ;; A `:require` spec that names a JavaScript module — a string head `["my-npm-pkg" :as p]`, `^:js`, `^{:npm/version …}` —
@@ -3433,7 +3432,7 @@
 (defn vs-case [form scope ns opts]
   (let [expr    (vs-analyze (form-nth form 1) scope ns opts)
         n       (form-count form)
-        clauses (reader-accum-new)]
+        clauses (vs.analyzer/reader-accum-new)]
     (loop [i 2 dflt nil]
       (if (>= i n)
         (case-build expr clauses (if dflt dflt (make-literal-node nil)))
@@ -3441,7 +3440,7 @@
           (recur n (vs-analyze (form-nth form i) scope ns opts))
           (let [testVal (vs-analyze (form-nth form i) scope ns opts)
                 then    (vs-analyze (form-nth form (inc i)) scope ns opts)]
-            (reader-accum-push clauses (clause-pair testVal then))
+            (vs.analyzer/reader-accum-push clauses (clause-pair testVal then))
             (recur (+ i 2) dflt)))))))
 
 ;; ══ REGION 6 — types & protocols on the native target ════════════
@@ -3461,8 +3460,8 @@
 (def view-methods (atom nil))
 (defn rvm-note! [reg e]
   (let [cur (deref reg)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! reg (make-list (reader-accum-push a0 e)))
+        a0 (if (nil? cur) (vs.analyzer/reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! reg (vs.analyzer/make-list (vs.analyzer/reader-accum-push a0 e)))
     nil))
 ;; the newest entry of reg for (nm, nsn): its third element — else nil
 (defn rvm-find [reg nm nsn]
@@ -3477,12 +3476,12 @@
 ;; a defprotocol form's method names, in order (a vector form of strings)
 (defn rvm-proto-names [form]
   (let [n (form-count form)]
-    (make-vector (loop [i 2 a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 2 a (vs.analyzer/reader-accum-new)]
                    (if (< i n)
                      (let [x (form-nth form i)]
                        (recur (+ i 1)
                               (if (if (form-list? x) (if (> (form-count x) 0) (reader-symbol? (form-nth x 0)) false) false)
-                                (reader-accum-push a (reader-symbol-name (form-nth x 0)))
+                                (vs.analyzer/reader-accum-push a (reader-symbol-name (form-nth x 0)))
                                 a)))
                      a)))))
 
@@ -3495,7 +3494,7 @@
     (if (not (reader-symbol? name-sym))
       nil
       (let [proto-name (reader-symbol-name name-sym)]
-        (rvm-note! view-protos (make-list (accumulator-3 proto-name (vs.analyzer-scope/nsc-name ns) (rvm-proto-names form))))
+        (rvm-note! view-protos (vs.analyzer/make-list (accumulator-3 proto-name (vs.analyzer-scope/nsc-name ns) (rvm-proto-names form))))
         (vs-analyze (vs.macros/expand-defprotocol-leg (str (vs.analyzer-scope/nsc-name ns) "/" proto-name) proto-name form)
                     scope ns opts)))))
 
@@ -3508,10 +3507,10 @@
 ;; reader-symbol-meta / vs.analyzer-scope/meta-get, the same rep num-ret-conv reads "tag" from.
 (defn native-mutable-fields [field-vec]
   (let [n (form-count field-vec)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [f (form-nth field-vec i)
-              m (if (reader-symbol? f) (reader-symbol-meta f) nil)]
+              m (if (reader-symbol? f) (vs.analyzer/reader-symbol-meta f) nil)]
           (recur (+ i 1)
                  ;; Clojure's two spellings (the deftype docstring: "fields can be qualified with the metadata
                  ;; :volatile-mutable true or :unsynchronized-mutable true, at which point (set! afield aval) will be
@@ -3519,9 +3518,9 @@
                  (if (and m (or (vs.analyzer-scope/meta-get m "mutable")
                                 (vs.analyzer-scope/meta-get m "volatile-mutable")
                                 (vs.analyzer-scope/meta-get m "unsynchronized-mutable")))
-                   (reader-accum-push acc (reader-symbol-name f))
+                   (vs.analyzer/reader-accum-push acc (reader-symbol-name f))
                    acc)))
-        (make-vector acc)))))
+        (vs.analyzer/make-vector acc)))))
 
 ;; the layout hint of each field of a deftype field vector — "int32" | "float64" | "boolean" | "ref" | "" — as a vector of
 ;; strings, one per symbol field (the order macros.vs -leg-field-names reads): VSv1's fixed-layout field types
@@ -3529,10 +3528,10 @@
 (defn native-field-hints [field-vec]
   (let [n (form-count field-vec)]
     (loop [i 0
-           acc (reader-accum-new)]
+           acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [f (form-nth field-vec i)
-              m (if (reader-symbol? f) (reader-symbol-meta f) nil)
+              m (if (reader-symbol? f) (vs.analyzer/reader-symbol-meta f) nil)
               tag (if m (vs.analyzer-scope/meta-get m "tag") nil)
               tn (cond
                    (reader-symbol? tag) (reader-symbol-name tag)
@@ -3540,7 +3539,7 @@
                    :else nil)]
           (recur (+ i 1)
                  (if (reader-symbol? f)
-                   (reader-accum-push acc
+                   (vs.analyzer/reader-accum-push acc
                                       (cond
                                         (= tn "long") "int64"
                                         (= tn "double") "float64"
@@ -3561,7 +3560,7 @@
                                         "ref" :else
                                         ""))
                    acc)))
-        (make-vector acc)))))
+        (vs.analyzer/make-vector acc)))))
 
 ;; ── L20 (HOT-2): THE FIELD TABLE ──
 ;; Every field of every struct deftype this compile has analyzed (macros.vs -leg-slab?: a native deftype with no ^:mutable
@@ -3572,22 +3571,22 @@
 (def leg-fields (atom nil))
 (defn leg-field-names [field-vec]
   (let [n (form-count field-vec)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [f (form-nth field-vec i)]
-          (recur (+ i 1) (if (reader-symbol? f) (reader-accum-push acc (reader-symbol-name f)) acc)))
-        (make-vector acc)))))
+          (recur (+ i 1) (if (reader-symbol? f) (vs.analyzer/reader-accum-push acc (reader-symbol-name f)) acc)))
+        (vs.analyzer/make-vector acc)))))
 (defn leg-fields-add! [nsn qname names hints]
   (let [lay (vs.macros/-leg-layout qname names hints)
         lid (form-nth lay 0)
         aks (form-nth lay 1)
         n (form-count names)
         cur (deref leg-fields)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+        a0 (if (nil? cur) (vs.analyzer/reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
     (reset! leg-fields
-      (make-list (loop [i 0 a a0]
+      (vs.analyzer/make-list (loop [i 0 a a0]
                    (if (< i n)
-                     (recur (+ i 1) (reader-accum-push a (make-list (accumulator-4 (form-nth names i) lid (form-nth aks i) nsn))))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-4 (form-nth names i) lid (form-nth aks i) nsn))))
                      a))))
     nil))
 ;; the layouts of field k among ns nsn's struct types, newest first, at most two distinct: a vector form [lid ak …], nil
@@ -3595,12 +3594,12 @@
   (let [cur (deref leg-fields)]
     (if (nil? cur)
       nil
-      (loop [i (- (form-count cur) 1) acc (reader-accum-new) m 0 l1 nil]
+      (loop [i (- (form-count cur) 1) acc (vs.analyzer/reader-accum-new) m 0 l1 nil]
         (if (or (< i 0) (= m 2))
-          (if (= m 0) nil (make-vector acc))
+          (if (= m 0) nil (vs.analyzer/make-vector acc))
           (let [e (form-nth cur i)]
             (if (and (= (form-nth e 0) k) (= (form-nth e 3) nsn) (not (= (form-nth e 1) l1)))
-              (recur (- i 1) (reader-accum-push (reader-accum-push acc (form-nth e 1)) (form-nth e 2)) (+ m 1) (form-nth e 1))
+              (recur (- i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (form-nth e 1)) (form-nth e 2)) (+ m 1) (form-nth e 1))
               (recur (- i 1) acc m l1))))))))
 
 ;; ── THE VIEW, IN FLIGHT (deftype's third output; docs/wave8-perf/PLAN.md §0.1 U4, binary-native.md §5.2) ──────────────
@@ -3622,8 +3621,8 @@
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]
   (let [cur (deref view-types)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! view-types (make-list (reader-accum-push a0 (make-list (accumulator-3 tname nsn names)))))
+        a0 (if (nil? cur) (vs.analyzer/reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! view-types (vs.analyzer/make-list (vs.analyzer/reader-accum-push a0 (vs.analyzer/make-list (accumulator-3 tname nsn names)))))
     nil))
 ;; the fields of type tname of namespace nsn, by its newest definition: a vector form of names (none: not served), or nil
 (defn view-type-fields [tname nsn]
@@ -3703,13 +3702,13 @@
 ;; the fields' locals: vw--<tag>--<field>
 (defn rv-temps [tag names]
   (let [n (form-count names)]
-    (make-vector (loop [i 0 a (reader-accum-new)]
-                   (if (< i n) (recur (+ i 1) (reader-accum-push a (vs.reader-host/sym (str "vw--" tag "--" (form-nth names i)) nil))) a)))))
+    (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                   (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.reader-host/sym (str "vw--" tag "--" (form-nth names i)) nil))) a)))))
 ;; the locals bound to the constructor's arguments, in order, pushed on acc
 (defn rv-binds [acc temps cf from]
   (let [n (form-count temps)]
     (loop [i 0 a acc]
-      (if (< i n) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth temps i)) (form-nth cf (+ from i)))) a))))
+      (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth temps i)) (form-nth cf (+ from i)))) a))))
 (defn rv-direct-form [form scope ns]
   (let [rd (rv-read form scope)]
     (if (nil? rd)
@@ -3723,40 +3722,40 @@
             (if (< i 0)
               nil
               (let [temps (rv-temps "t" names)]
-                (make-list (accumulator-3 (reader-symbol "let")
-                                          (make-vector (rv-binds (reader-accum-new) temps cf (js-nth c 1)))
+                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                          (vs.analyzer/make-vector (rv-binds (vs.analyzer/reader-accum-new) temps cf (js-nth c 1)))
                                           (form-nth temps i)))))))))))
 (declare rv-sub)
 ;; THE VIEW METHODS (below) are read by rv-sub-let and rv-form before their definitions.
 (declare rvm-tname rvm-usable rvm-ext rvm-hit rvm-call rvm-if-hit? rvm-if-call)
 (defn rv-sub-from [f from r names temps scope ns]
   (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)]
+    (loop [i 0 a (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push a (if (< i from) (form-nth f i) (rv-sub (form-nth f i) r names temps scope ns))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (< i from) (form-nth f i) (rv-sub (form-nth f i) r names temps scope ns))))
         a))))
 ;; a let / loop: its inits in order and its body, until a binding takes the name
 (defn rv-sub-let [f r names temps scope ns]
   (let [bv (form-nth f 1)
         nb (form-count bv)
-        res (loop [i 0 a (reader-accum-new) live true]
+        res (loop [i 0 a (vs.analyzer/reader-accum-new) live true]
               (if (< (+ i 1) nb)
                 (let [b (form-nth bv i)
                       init (form-nth bv (+ i 1))]
                   (recur (+ i 2)
-                         (reader-accum-push (reader-accum-push a b) (if live (rv-sub init r names temps scope ns) init))
+                         (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a b) (if live (rv-sub init r names temps scope ns) init))
                          (if live (not (form-mentions? b r)) false)))
                 [a live]))
         n (form-count f)]
-    (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth f 0)) (make-vector (js-nth res 0)))]
+    (vs.analyzer/make-list (loop [i 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth f 0)) (vs.analyzer/make-vector (js-nth res 0)))]
                  (if (< i n)
-                   (recur (+ i 1) (reader-accum-push a (if (js-nth res 1) (rv-sub (form-nth f i) r names temps scope ns) (form-nth f i))))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (js-nth res 1) (rv-sub (form-nth f i) r names temps scope ns) (form-nth f i))))
                    a)))))
 ;; f with every read of a field of r this pass reads replaced by the field's local
 (defn rv-sub [f r names temps scope ns]
   (if (form-mentions? f r)
     (cond
-      (form-vector? f) (make-vector (rv-sub-from f 0 r names temps scope ns))
+      (form-vector? f) (vs.analyzer/make-vector (rv-sub-from f 0 r names temps scope ns))
       (form-list? f)
       (let [rd (rv-read f scope)
             hit (if (nil? rd)
@@ -3767,7 +3766,7 @@
                 h (if (> n 0) (form-nth f 0) nil)]
             (cond
               (nil? h) f
-              (reader-keyword? h) (make-list (rv-sub-from f 1 r names temps scope ns))
+              (reader-keyword? h) (vs.analyzer/make-list (rv-sub-from f 1 r names temps scope ns))
               (rv-usym? h)
               (let [hn (reader-symbol-name h)]
                 (cond
@@ -3776,16 +3775,16 @@
                   ;; … and (m (if c x y) a …), x or y the view, is the call in each arm
                   (rvm-if-hit? f h r names scope ns) (rvm-if-call f r names temps scope ns)
                   (= hn r) f
-                  (local-head? hn scope) (make-list (rv-sub-from f 1 r names temps scope ns))
+                  (local-head? hn scope) (vs.analyzer/make-list (rv-sub-from f 1 r names temps scope ns))
                   (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
                   (rv-sub-let f r names temps scope ns)
                   (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
                       (= hn "or") (= hn "cond"))
-                  (make-list (rv-sub-from f 1 r names temps scope ns))
+                  (vs.analyzer/make-list (rv-sub-from f 1 r names temps scope ns))
                   (lu-macro? h ns scope) f
                   (special-form-name? hn) f
-                  :else (make-list (rv-sub-from f 1 r names temps scope ns))))
-              (reader-symbol? h) (if (lu-macro? h ns scope) f (make-list (rv-sub-from f 1 r names temps scope ns)))
+                  :else (vs.analyzer/make-list (rv-sub-from f 1 r names temps scope ns))))
+              (reader-symbol? h) (if (lu-macro? h ns scope) f (vs.analyzer/make-list (rv-sub-from f 1 r names temps scope ns)))
               :else f))
           (form-nth temps hit)))
       :else f)
@@ -3808,27 +3807,27 @@
             names (js-nth c 0)
             temps (rv-temps r names)
             ;; the bindings after r's, and the body, as one inner let read by rv-sub-let
-            rest-bv (make-vector (loop [i (+ j 2) a (reader-accum-new)] (if (< i nb) (recur (+ i 1) (reader-accum-push a (form-nth bv i))) a)))
+            rest-bv (vs.analyzer/make-vector (loop [i (+ j 2) a (vs.analyzer/reader-accum-new)] (if (< i nb) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth bv i))) a)))
             n (form-count form)
-            inner0 (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let")) rest-bv)]
-                                (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth form i))) a)))
+            inner0 (vs.analyzer/make-list (loop [i 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "let")) rest-bv)]
+                                (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth form i))) a)))
             ;; THE VIEW'S METHODS: the type's inline methods this let serves — their keys after the fields' names, their
             ;; entries after the fields' locals (rvm-call reads a method's params and body there)
             ms (rvm-usable (rvm-find view-methods (rvm-tname cf (js-nth c 1)) (vs.analyzer-scope/nsc-name ns)) names scope bv j inner0)
             names2 (rvm-ext names ms true)
             temps2 (rvm-ext temps ms false)
             inner (rv-sub-let inner0 r names2 temps2 scope ns)
-            pre (loop [i 0 a (reader-accum-new)] (if (< i j) (recur (+ i 1) (reader-accum-push a (form-nth bv i))) a))
+            pre (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i j) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth bv i))) a))
             b1 (rv-binds pre temps cf (js-nth c 1))
             ;; r itself, built from the locals, only where something still names it
             b2 (if (rv-any-mentions? inner 1 r)
-                 (reader-accum-push (reader-accum-push b1 rs)
-                                    (make-list (loop [i 0
-                                                      a (loop [q 0 a0 (reader-accum-new)]
-                                                          (if (< q (js-nth c 1)) (recur (+ q 1) (reader-accum-push a0 (form-nth cf q))) a0))]
-                                                 (if (< i (form-count temps)) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a))))
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b1 rs)
+                                    (vs.analyzer/make-list (loop [i 0
+                                                      a (loop [q 0 a0 (vs.analyzer/reader-accum-new)]
+                                                          (if (< q (js-nth c 1)) (recur (+ q 1) (vs.analyzer/reader-accum-push a0 (form-nth cf q))) a0))]
+                                                 (if (< i (form-count temps)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth temps i))) a))))
                  b1)]
-        (make-list (accumulator-3 (reader-symbol "let") (make-vector b2) inner))))))
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector b2) inner))))))
 ;; the pass's door: nil, or the form to analyze in form's place
 (defn rv-form [form head scope ns]
   (if (nil? (deref view-types))
@@ -3906,9 +3905,9 @@
                       (recur (+ q 1)))
                     false))
               nil
-              (make-list (accumulator-4 (str "#" m "/" (- np 1))
-                                        (make-vector (loop [q 1 a (reader-accum-new)] (if (< q np) (recur (+ q 1) (reader-accum-push a (form-nth pv q))) a)))
-                                        (make-list (loop [q 2 a (reader-accum-new)] (if (< q nx) (recur (+ q 1) (reader-accum-push a (form-nth x q))) a)))
+              (vs.analyzer/make-list (accumulator-4 (str "#" m "/" (- np 1))
+                                        (vs.analyzer/make-vector (loop [q 1 a (vs.analyzer/reader-accum-new)] (if (< q np) (recur (+ q 1) (vs.analyzer/reader-accum-push a (form-nth pv q))) a)))
+                                        (vs.analyzer/make-list (loop [q 2 a (vs.analyzer/reader-accum-new)] (if (< q nx) (recur (+ q 1) (vs.analyzer/reader-accum-push a (form-nth x q))) a)))
                                         m))))
           nil)
         nil))
@@ -3916,14 +3915,14 @@
 ;; the entries of a deftype / defrecord form's inline methods (a list form; vs-deftype notes it in view-methods)
 (defn rvm-type-methods [form nsn]
   (let [n (form-count form)]
-    (loop [i 3 proto nil a (reader-accum-new)]
+    (loop [i 3 proto nil a (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [x (form-nth form i)]
           (cond
             (reader-symbol? x) (recur (+ i 1) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) a)
-            (form-list? x) (recur (+ i 1) proto (let [e (rvm-method x proto nsn)] (if (nil? e) a (reader-accum-push a e))))
+            (form-list? x) (recur (+ i 1) proto (let [e (rvm-method x proto nsn)] (if (nil? e) a (vs.analyzer/reader-accum-push a e))))
             :else (recur (+ i 1) proto a)))
-        (make-list a)))))
+        (vs.analyzer/make-list a)))))
 ;; the type's name in its constructor form cf ((T. …) from 1, (new T …) from 2)
 (defn rvm-tname [cf from]
   (if (= from 2)
@@ -3980,9 +3979,9 @@
 ;; a method name the let's inits and body (inner0) mention only as a call's head
 (defn rvm-usable [all names scope bv j inner0]
   (if (nil? all)
-    (make-list (reader-accum-new))
+    (vs.analyzer/make-list (vs.analyzer/reader-accum-new))
     (let [n (form-count all)]
-      (make-list (loop [i 0 a (reader-accum-new)]
+      (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                    (if (< i n)
                      (let [e (form-nth all i)
                            dup (loop [q 0 c 0] (if (< q n) (recur (+ q 1) (if (= (form-nth (form-nth all q) 0) (form-nth e 0)) (+ c 1) c)) c))]
@@ -3990,7 +3989,7 @@
                               (if (if (= dup 1)
                                     (if (rvm-bare? inner0 (form-nth e 3)) false (not (rvm-clash? (form-nth e 2) (form-nth e 1) names scope bv j inner0)))
                                     false)
-                                (reader-accum-push a e)
+                                (vs.analyzer/reader-accum-push a e)
                                 a)))
                      a))))))
 ;; xs (the fields' names, or their locals) followed by one element a method of ms: its key (keys? true), or its entry
@@ -3998,9 +3997,9 @@
 (defn rvm-ext [xs ms keys?]
   (let [n (form-count xs)
         k (form-count ms)]
-    (make-vector (loop [i 0 a (loop [q 0 a0 (reader-accum-new)] (if (< q n) (recur (+ q 1) (reader-accum-push a0 (form-nth xs q))) a0))]
+    (vs.analyzer/make-vector (loop [i 0 a (loop [q 0 a0 (vs.analyzer/reader-accum-new)] (if (< q n) (recur (+ q 1) (vs.analyzer/reader-accum-push a0 (form-nth xs q))) a0))]
                    (if (< i k)
-                     (recur (+ i 1) (reader-accum-push a (if keys? (form-nth (form-nth ms i) 0) (form-nth ms i))))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (if keys? (form-nth (form-nth ms i) 0) (form-nth ms i))))
                      a)))))
 ;; (let [f vw--r--f …] body …): the method e's body over the view — the fields it mentions that no param takes, bound
 ;; to the view's locals (names: the fields' names, then the methods' keys, each "#…"; temps beside them)
@@ -4009,16 +4008,16 @@
         body (form-nth e 2)
         nn (form-count names)
         nb (form-count body)
-        fb (loop [i 0 a (reader-accum-new)]
+        fb (loop [i 0 a (vs.analyzer/reader-accum-new)]
              (if (< i nn)
                (let [nm (form-nth names i)]
                  (recur (+ i 1)
                         (if (if (string-starts-with? nm "#") false (if (rvm-param? params nm) false (form-mentions? body nm)))
-                          (reader-accum-push (reader-accum-push a (vs.reader-host/sym nm nil)) (form-nth temps i))
+                          (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (vs.reader-host/sym nm nil)) (form-nth temps i))
                           a)))
                a))]
-    (make-list (loop [i 0 a (accumulator-2 (reader-symbol "let") (make-vector fb))]
-                 (if (< i nb) (recur (+ i 1) (reader-accum-push a (form-nth body i))) a)))))
+    (vs.analyzer/make-list (loop [i 0 a (accumulator-2 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector fb))]
+                 (if (< i nb) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth body i))) a)))))
 ;; the local an argument of a call on r is bound to: vwa--<r>--<i>
 (defn rvm-arg [r i] (vs.reader-host/sym (str "vwa--" r "--" i) nil))
 ;; f, a call (m r a …) of a method the view serves by its bare name: the index of its key among names — else -1
@@ -4042,18 +4041,18 @@
         body (rvm-body e names temps)]
     (cond
       (= np 0) body
-      (= np 1) (make-list (accumulator-3 (reader-symbol "let")
-                                         (make-vector (accumulator-2 (form-nth params 0) (rv-sub (form-nth f 2) r names temps scope ns)))
+      (= np 1) (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                         (vs.analyzer/make-vector (accumulator-2 (form-nth params 0) (rv-sub (form-nth f 2) r names temps scope ns)))
                                          body))
       :else
-      (let [av (loop [i 0 a (reader-accum-new)]
+      (let [av (loop [i 0 a (vs.analyzer/reader-accum-new)]
                  (if (< i np)
-                   (recur (+ i 1) (reader-accum-push (reader-accum-push a (rvm-arg r i)) (rv-sub (form-nth f (+ i 2)) r names temps scope ns)))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (rvm-arg r i)) (rv-sub (form-nth f (+ i 2)) r names temps scope ns)))
                    a))
-            pv (loop [i 0 a (reader-accum-new)]
-                 (if (< i np) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth params i)) (rvm-arg r i))) a))]
-        (make-list (accumulator-3 (reader-symbol "let") (make-vector av)
-                                  (make-list (accumulator-3 (reader-symbol "let") (make-vector pv) body))))))))
+            pv (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                 (if (< i np) (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth params i)) (rvm-arg r i))) a))]
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector av)
+                                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector pv) body))))))))
 ;; f, a call (m (if c x y) a …) of a method the view serves by its bare name, x and y bare names and one of them the view
 (defn rvm-if-hit? [f h r names scope ns]
   (let [n (form-count f)]
@@ -4077,7 +4076,7 @@
 ;; one arm's call (m x vwa--<r>--0 …), read as rv-sub reads any call: the view's is its method's body
 (defn rvm-if-arm [f x r names temps scope ns]
   (let [n (form-count f)]
-    (rv-sub (make-list (loop [i 2 a (accumulator-2 (form-nth f 0) x)] (if (< i n) (recur (+ i 1) (reader-accum-push a (rvm-arg r (- i 2)))) a)))
+    (rv-sub (vs.analyzer/make-list (loop [i 2 a (accumulator-2 (form-nth f 0) x)] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (rvm-arg r (- i 2)))) a)))
             r names temps scope ns)))
 ;; (let [vwc--<r> c vwa--<r>--<i> a …] (if vwc--<r> (m x vwa…) (m y vwa…))): c, then the arguments, evaluated once and in
 ;; the order written
@@ -4087,10 +4086,10 @@
         cs (vs.reader-host/sym (str "vwc--" r) nil)
         bv (loop [i 2 a (accumulator-2 cs (rv-sub (form-nth t 1) r names temps scope ns))]
              (if (< i n)
-               (recur (+ i 1) (reader-accum-push (reader-accum-push a (rvm-arg r (- i 2))) (rv-sub (form-nth f i) r names temps scope ns)))
+               (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (rvm-arg r (- i 2))) (rv-sub (form-nth f i) r names temps scope ns)))
                a))]
-    (make-list (accumulator-3 (reader-symbol "let") (make-vector bv)
-                              (make-list (accumulator-4 (reader-symbol "if") cs
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector bv)
+                              (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") cs
                                                         (rvm-if-arm f (form-nth t 2) r names temps scope ns)
                                                         (rvm-if-arm f (form-nth t 3) r names temps scope ns)))))))
 ;; ── THE VIEW, CARRIED (P, 2026-12-07) ─────────────────────────────────────────────────────────────────────────────
@@ -4133,10 +4132,10 @@
 ;; a map literal's keys as texts, in order — nil unless every key is a plain keyword
 (defn cvw-map-names [f]
   (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)]
+    (loop [i 0 a (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (let [k (form-nth f i)] (if (cvw-ukw? k) (recur (+ i 2) (reader-accum-push a (vs-kw-text k))) nil))
-        (make-vector a)))))
+        (let [k (form-nth f i)] (if (cvw-ukw? k) (recur (+ i 2) (vs.analyzer/reader-accum-push a (vs-kw-text k))) nil))
+        (vs.analyzer/make-vector a)))))
 ;; the constructor's spelling before its arguments ("T." / "new T"), which two forms of one shape share
 (defn cvw-ctor-key [f from]
   (loop [i 0 s ""] (if (< i from) (recur (+ i 1) (str s " " (vs-form-to-string (form-nth f i)))) s)))
@@ -4180,12 +4179,12 @@
 (defn cvw-build [bf sh temps]
   (let [kind (js-nth sh 0) w (js-nth sh 3)]
     (cond
-      (= kind 0) (make-vector (loop [i 0 a (reader-accum-new)] (if (< i w) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a)))
-      (= kind 1) (reader-map (loop [i 0 a (reader-accum-new)]
-                               (if (< i w) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth bf (+ i i))) (form-nth temps i))) a)))
-      :else (make-list (loop [i 0
-                              a (loop [q 0 a0 (reader-accum-new)] (if (< q (js-nth sh 2)) (recur (+ q 1) (reader-accum-push a0 (form-nth bf q))) a0))]
-                         (if (< i w) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a))))))
+      (= kind 0) (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i w) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth temps i))) a)))
+      (= kind 1) (reader-map (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                               (if (< i w) (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bf (+ i i))) (form-nth temps i))) a)))
+      :else (vs.analyzer/make-list (loop [i 0
+                              a (loop [q 0 a0 (vs.analyzer/reader-accum-new)] (if (< q (js-nth sh 2)) (recur (+ q 1) (vs.analyzer/reader-accum-push a0 (form-nth bf q))) a0))]
+                         (if (< i w) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth temps i))) a))))))
 ;; f, a read of one element of r that the slots serve: the element's index — else -1
 (defn cvw-hit [f r sh scope ns]
   (let [n (form-count f)
@@ -4215,9 +4214,9 @@
 (declare cvw-sub)
 (defn cvw-sub-from [f from r sh temps scope ns]
   (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)]
+    (loop [i 0 a (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push a (if (< i from) (form-nth f i) (cvw-sub (form-nth f i) r sh temps scope ns))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (< i from) (form-nth f i) (cvw-sub (form-nth f i) r sh temps scope ns))))
         a))))
 ;; a let / loop: its inits in order and its body, until a binding takes the name (rv-sub-let's walk); a binding that
 ;; takes a reader's name (nth first second peek get) is not read at all — the mention stays and the loop is kept
@@ -4226,24 +4225,24 @@
         nb (form-count bv)]
     (if (loop [i 0] (if (< i nb) (if (cvw-reader-name? (form-nth bv i)) true (recur (+ i 2))) false))
       f
-      (let [res (loop [i 0 a (reader-accum-new) live true]
+      (let [res (loop [i 0 a (vs.analyzer/reader-accum-new) live true]
                   (if (< (+ i 1) nb)
                     (let [b (form-nth bv i)
                           init (form-nth bv (+ i 1))]
                       (recur (+ i 2)
-                             (reader-accum-push (reader-accum-push a b) (if live (cvw-sub init r sh temps scope ns) init))
+                             (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a b) (if live (cvw-sub init r sh temps scope ns) init))
                              (if live (not (form-mentions? b r)) false)))
                     [a live]))
             n (form-count f)]
-        (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth f 0)) (make-vector (js-nth res 0)))]
+        (vs.analyzer/make-list (loop [i 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth f 0)) (vs.analyzer/make-vector (js-nth res 0)))]
                      (if (< i n)
-                       (recur (+ i 1) (reader-accum-push a (if (js-nth res 1) (cvw-sub (form-nth f i) r sh temps scope ns) (form-nth f i))))
+                       (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (js-nth res 1) (cvw-sub (form-nth f i) r sh temps scope ns) (form-nth f i))))
                        a)))))))
 ;; f with every read of an element of r this pass reads replaced by the element's slot (rv-sub's positions)
 (defn cvw-sub [f r sh temps scope ns]
   (if (form-mentions? f r)
     (cond
-      (form-vector? f) (make-vector (cvw-sub-from f 0 r sh temps scope ns))
+      (form-vector? f) (vs.analyzer/make-vector (cvw-sub-from f 0 r sh temps scope ns))
       (form-list? f)
       (let [hit (cvw-hit f r sh scope ns)]
         (if (< hit 0)
@@ -4251,22 +4250,22 @@
                 h (if (> n 0) (form-nth f 0) nil)]
             (cond
               (nil? h) f
-              (reader-keyword? h) (make-list (cvw-sub-from f 1 r sh temps scope ns))
+              (reader-keyword? h) (vs.analyzer/make-list (cvw-sub-from f 1 r sh temps scope ns))
               (rv-usym? h)
               (let [hn (reader-symbol-name h)]
                 (cond
                   (= hn r) f
                   (or (= hn ".") (= hn "..")) f
-                  (local-head? hn scope) (make-list (cvw-sub-from f 1 r sh temps scope ns))
+                  (local-head? hn scope) (vs.analyzer/make-list (cvw-sub-from f 1 r sh temps scope ns))
                   (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
                   (cvw-sub-let f r sh temps scope ns)
                   (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
                       (= hn "or") (= hn "cond"))
-                  (make-list (cvw-sub-from f 1 r sh temps scope ns))
+                  (vs.analyzer/make-list (cvw-sub-from f 1 r sh temps scope ns))
                   (lu-macro? h ns scope) f
                   (special-form-name? hn) f
-                  :else (make-list (cvw-sub-from f 1 r sh temps scope ns))))
-              (reader-symbol? h) (if (lu-macro? h ns scope) f (make-list (cvw-sub-from f 1 r sh temps scope ns)))
+                  :else (vs.analyzer/make-list (cvw-sub-from f 1 r sh temps scope ns))))
+              (reader-symbol? h) (if (lu-macro? h ns scope) f (vs.analyzer/make-list (cvw-sub-from f 1 r sh temps scope ns)))
               :else f))
           (form-nth temps hit)))
       :else f)
@@ -4281,12 +4280,12 @@
         nil
         (let [w (js-nth sh 3) n (form-count x)]
           (accumulator-1
-            (make-list (loop [i 0 a (reader-accum-new)]
+            (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                          (if (< i n)
                            (recur (+ i 1)
                                   (if (= i (+ q 1))
-                                    (loop [e 0 a2 a] (if (< e w) (recur (+ e 1) (reader-accum-push a2 (cvw-elem g s2 e))) a2))
-                                    (reader-accum-push a (form-nth x i))))
+                                    (loop [e 0 a2 a] (if (< e w) (recur (+ e 1) (vs.analyzer/reader-accum-push a2 (cvw-elem g s2 e))) a2))
+                                    (vs.analyzer/reader-accum-push a (form-nth x i))))
                            a)))))))
     nil))
 (declare cvw-tail)
@@ -4295,13 +4294,13 @@
 ;; member here passes the eight fixed parameters a compiler member may take (scripts/check-member-arity; sc-rw's cx)
 ;; x with its elements at from, from+step, … (< stop) read as tails; [x'] or nil (sbv-tail-each's walk)
 (defn cvw-tail-each [x from step stop cx]
-  (loop [i 0 a (reader-accum-new)]
+  (loop [i 0 a (vs.analyzer/reader-accum-new)]
     (if (< i (form-count x))
       (if (and (>= i from) (< i stop) (= 0 (bit-and (- i from) (- step 1))))
         (let [t (cvw-tail (form-nth x i) cx)]
-          (if (nil? t) nil (recur (+ i 1) (reader-accum-push a (js-nth t 0)))))
-        (recur (+ i 1) (reader-accum-push a (form-nth x i))))
-      (accumulator-1 (make-list a)))))
+          (if (nil? t) nil (recur (+ i 1) (vs.analyzer/reader-accum-push a (js-nth t 0)))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth x i))))
+      (accumulator-1 (vs.analyzer/make-list a)))))
 ;; a tail of the loop (sbv-tail's reading): its recurs spread over the slots, the name alone built from them; [x'] or
 ;; nil — a user macro, a recur inside a form not read, or a binder on the way that takes the name
 (defn cvw-tail [x cx]
@@ -4338,7 +4337,7 @@
 ;; the binding at index j of bv is a candidate: a plain name with no hint, bound once, its init a shape
 (defn cvw-cand? [bv j ns]
   (let [b (form-nth bv j)]
-    (if (if (rv-usym? b) (nil? (reader-symbol-meta b)) false)
+    (if (if (rv-usym? b) (nil? (vs.analyzer/reader-symbol-meta b)) false)
       (if (loop [i 0] (if (< i (form-count bv)) (if (if (= i j) false (form-mentions? (form-nth bv i) (reader-symbol-name b))) false (recur (+ i 2))) true))
         (not (nil? (cvw-shape (form-nth bv (+ j 1)) ns)))
         false)
@@ -4352,29 +4351,29 @@
         nb2 (form-count bv)
         nf (form-count form)
         k (mx-next-n)
-        temps (make-vector (loop [i 0 a (reader-accum-new)]
-                             (if (< i w) (recur (+ i 1) (reader-accum-push a (vs.reader-host/sym (str "cvw__" k "_" i) nil))) a)))
+        temps (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                             (if (< i w) (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.reader-host/sym (str "cvw__" k "_" i) nil))) a)))
         q (loop [i 0 c 0] (if (< i j) (recur (+ i 2) (+ c 1)) c))
         nb (loop [i 0 c 0] (if (< i nb2) (recur (+ i 2) (+ c 1)) c))
         lastr (cvw-tail (form-nth form (- nf 1)) [q nb sh r bf temps ns scope])]
     (if (nil? lastr)
       nil
-      (let [nbv (make-vector
-                  (loop [i 0 a (reader-accum-new)]
+      (let [nbv (vs.analyzer/make-vector
+                  (loop [i 0 a (vs.analyzer/reader-accum-new)]
                     (if (< i nb2)
                       (cond
-                        (< i j) (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (form-nth bv (+ i 1))))
+                        (< i j) (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv i)) (form-nth bv (+ i 1))))
                         (= i j) (recur (+ i 2) (loop [e 0 a2 a]
                                                  (if (< e w)
-                                                   (recur (+ e 1) (reader-accum-push (reader-accum-push a2 (form-nth temps e)) (cvw-elem bf sh e)))
+                                                   (recur (+ e 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a2 (form-nth temps e)) (cvw-elem bf sh e)))
                                                    a2)))
-                        :else (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i))
+                        :else (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv i))
                                                                 (cvw-sub (form-nth bv (+ i 1)) r sh temps scope ns))))
                       a)))
-            out (make-list (loop [i 2 a (accumulator-2 (form-nth form 0) nbv)]
+            out (vs.analyzer/make-list (loop [i 2 a (accumulator-2 (form-nth form 0) nbv)]
                              (if (< i nf)
                                (recur (+ i 1)
-                                      (reader-accum-push a (cvw-sub (if (= i (- nf 1)) (js-nth lastr 0) (form-nth form i)) r sh temps scope ns)))
+                                      (vs.analyzer/reader-accum-push a (cvw-sub (if (= i (- nf 1)) (js-nth lastr 0) (form-nth form i)) r sh temps scope ns)))
                                a)))
             left (if (loop [i (+ (+ j w) (+ w 1))] (if (< i (form-count nbv)) (if (form-mentions? (form-nth nbv i) r) true (recur (+ i 2))) false))
                    true
@@ -4423,7 +4422,7 @@
             ;; ^:mutable fields are held in cells too (G3)
             (let [kind (deftype-kind ns type-name)
                   ;; a defrecord's fields keep value semantics: only a deftype's ^:mutable fields become cells
-                  mut (if (= kind 2) (native-mutable-fields field-vec) (make-vector (reader-accum-new)))]
+                  mut (if (= kind 2) (native-mutable-fields field-vec) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))]
               ;; note them for the analyzer's cell rules (native-cell-local)
               (loop [j 0]
                 (when (< j (form-count mut))
@@ -4431,7 +4430,7 @@
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
               (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
-                              (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
+                              (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
               (let [node
               (if (and (cljs-lowering? ns) (cljs-type-form? form ns))
                 (do
@@ -4447,7 +4446,7 @@
                 (do (vs.analyzer-scope/nsc-add-def! ns "--vs-java")
                     (when (and (= kind 2) (= (form-count mut) 0))
                       (leg-fields-add! (vs.analyzer-scope/nsc-name ns) (str (vs.analyzer-scope/nsc-name ns) "/" type-name)
-                                       (leg-field-names field-vec) (make-vector (reader-accum-new))))
+                                       (leg-field-names field-vec) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
                     (vs-analyze (java-deftype-form form type-name ns mut) scope ns opts))
                 (do
                   (when (and (= kind 2) (= (form-count mut) 0))
@@ -4459,10 +4458,10 @@
                 ;; THE VIEW'S METHODS: the type's inline methods, noted AFTER its own expansion is analyzed (the
                 ;; extend-type inside it notes the type as extended, vs-extend-type) — none when the view does not serve it
                 (rvm-note! view-methods
-                           (make-list (accumulator-3 type-name (vs.analyzer-scope/nsc-name ns)
+                           (vs.analyzer/make-list (accumulator-3 type-name (vs.analyzer-scope/nsc-name ns)
                                                      (if (view-type-ok? form field-vec mut ns)
                                                        (rvm-type-methods form (vs.analyzer-scope/nsc-name ns))
-                                                       (make-list (reader-accum-new))))))
+                                                       (vs.analyzer/make-list (vs.analyzer/reader-accum-new))))))
                 node))))))))
 
 ;; ── extend-type ─────────────────────────────────────────────────
@@ -4485,7 +4484,7 @@
         ;; CLJS: a var of this ns holding a class (cljs-ajax's (extend-type xmlhttprequest AjaxImpl …), the var bound to
         ;; goog/global.XMLHttpRequest) keys its impls by that class's key, read at run time
         (and (cljs-lowering? ns) (vs.analyzer-scope/nsc-defs-has? ns ts-name))
-          (make-list (accumulator-2 (cljs-sym "class-key") type-spec))
+          (vs.analyzer/make-list (accumulator-2 (cljs-sym "class-key") type-spec))
         :else (let [d (dotted-type-key ts-name)] (if (nil? d) (leg-builtin-key (js-type-key ts-name)) d))))
     (if (nil? type-spec) "nil" "default")))
 ;; a program's record / deftype named by its class, a.b.T → its key "a.b/T" (the namespace demunged, _ to -), as its
@@ -4514,7 +4513,7 @@
   ;; longer served (a deftype's own expansion comes through here first; vs-deftype notes its methods after)
   (let [t (js-nth form 1)]
     (if (reader-symbol? t)
-      (rvm-note! view-methods (make-list (accumulator-3 (reader-symbol-name t) (vs.analyzer-scope/nsc-name ns) (make-list (reader-accum-new)))))
+      (rvm-note! view-methods (vs.analyzer/make-list (accumulator-3 (reader-symbol-name t) (vs.analyzer-scope/nsc-name ns) (vs.analyzer/make-list (vs.analyzer/reader-accum-new)))))
       nil))
   (vs-analyze (vs.macros/expand-extend-type-leg* (leg-type-key (js-nth form 1) ns) form
                                                  (fn [p] (core-protocol-sym? p scope ns)))
@@ -4616,16 +4615,16 @@
         (vs-compile-error! "js/Date. takes 0 or 1 argument: a Date is its epoch millis")
       (and (= cname "js/Date") (not arg?))
         (make-call-node (make-var-node (__vs-internId "System/currentTimeMillis") "System/currentTimeMillis")
-                     (form-vec (reader-accum-new)))
+                     (form-vec (vs.analyzer/reader-accum-new)))
       (= cname "js/Date") (vs-analyze (vs.macros/expand-js-date-leg (form-nth form start)) scope ns opts)
       (= cname "js/URL") (vs-analyze (vs.macros/expand-js-url-leg (form-nth form start)) scope ns opts)
       :else
         (vs-analyze
           (if (= cname "js/Error")
-            (make-list (accumulator-3 (reader-symbol "ex-info")
+            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "ex-info")
                                      (if arg? (form-nth form start) "")
-                                     (make-list (accumulator-1 (reader-symbol "hash-map")))))
-            (make-list (__vs-jsConcat (accumulator-1 (reader-symbol (str cname (leg-new-suffix cname form start ns))))
+                                     (vs.analyzer/make-list (accumulator-1 (vs.analyzer/reader-symbol "hash-map")))))
+            (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol (str cname (leg-new-suffix cname form start ns))))
                                       (form-slice form start))))
           scope ns opts))))
 ;; a record's constructor of its fields, __meta and __extmap (Clojure's 2 + n-ary one, c6301) is its own one-arity defn,
@@ -4663,13 +4662,13 @@
     ;; through the instance rule below, which keeps its interop arm)
     (and (not (= k "__extmap")) (not (= k "__meta"))
          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-nativemut/" k)))
-      (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-field-get" "vs.core") tform (reader-keyword k)))
+      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-field-get" "vs.core") tform (reader-keyword k)))
                   scope ns opts)
     ;; a record's __extmap (its keys past the declared fields, nil when none) and __meta (UP1 finish unit 5, c6303)
     (= k "__extmap")
-      (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-rec-extmap" "vs.core") tform)) scope ns opts)
+      (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-rec-extmap" "vs.core") tform)) scope ns opts)
     (= k "__meta")
-      (vs-analyze (make-list (accumulator-2 (reader-symbol "meta") tform)) scope ns opts)
+      (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "meta") tform)) scope ns opts)
     ;; L20 (HOT-2): a field of a struct deftype of this ns (THE FIELD TABLE): read in place against its layouts, `get`'s
     ;; answer for any other value (the arm below's)
     (and (not (host-get-served? k)) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
@@ -4677,8 +4676,8 @@
       (let [c (leg-field-cands k (vs.analyzer-scope/nsc-name ns))]
         (vs-analyze
           (if (= (form-count c) 2)
-            (make-list (accumulator-5 (vs.reader-host/sym "rt-field" "vs.core") tform (form-nth c 0) (form-nth c 1) (reader-keyword k)))
-            (make-list (accumulator-7 (vs.reader-host/sym "rt-field2" "vs.core") tform (form-nth c 0) (form-nth c 1)
+            (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "rt-field" "vs.core") tform (form-nth c 0) (form-nth c 1) (reader-keyword k)))
+            (vs.analyzer/make-list (accumulator-7 (vs.reader-host/sym "rt-field2" "vs.core") tform (form-nth c 0) (form-nth c 1)
                                       (form-nth c 2) (form-nth c 3) (reader-keyword k))))
           scope ns opts))
     ;; a var's member surface (UP1 host-surface, c0307 c0308): a var's public fields are ns and sym. "ns" is a
@@ -4689,12 +4688,12 @@
     ;; has today, arm for arm. A compound target is bound once first (the :else arm's shape), so the guard
     ;; never evaluates it twice.
     (and (or (= k "ns") (not (host-get-served? k))) (not (reader-symbol? tform)))
-      (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
-                                            (make-vector (accumulator-2 (reader-symbol "o__") tform))
-                                            (make-list (accumulator-2 (reader-symbol (str ".-" k)) (reader-symbol "o__")))))
+      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "o__") tform))
+                                            (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol (str ".-" k)) (vs.analyzer/reader-symbol "o__")))))
                   scope ns opts)
     (and (or (= k "ns") (not (host-get-served? k))) (reader-symbol? tform))
-      (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "rt-var?" "vs.core") tform)) scope ns opts)
+      (make-if-node (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-var?" "vs.core") tform)) scope ns opts)
                     (if (or (= k "ns") (= k "sym"))
                       (make-call-node (make-var-node (__vs-internId "get") "get")
                                       (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
@@ -4707,8 +4706,8 @@
                                       (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
                                                                (make-literal-node (reader-keyword k)))))
                       (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
-                        (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
-                                      (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
+                        (make-if-node (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
+                                      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
                                       (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))
                         (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))))
     (not (host-get-served? k))
@@ -4722,13 +4721,13 @@
       ;; or as a fixed-layout struct block's fields (L11 C12: rt-map? or a block of the struct genus, type-byte 26)
       ;; the FIELD, never `get` (vs.core/prog-h-dot-get): a deftype implementing ILookup answers get through its valAt —
       ;; MEASURED before (2026-11-18, the matrix): (.-v w) of such a vector deftype answered nil
-      (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
-                 (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
+      (make-if-node (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
+                 (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
                  (make-interop-prop-node k (vs-analyze-child tform scope ns opts 1)))
     :else
-      (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
-                                           (make-vector (accumulator-2 (reader-symbol "o__") tform))
-                                           (make-list (accumulator-2 (reader-symbol (str ".-" k)) (reader-symbol "o__")))))
+      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                           (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "o__") tform))
+                                           (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol (str ".-" k)) (vs.analyzer/reader-symbol "o__")))))
                   scope ns opts)))
 
 ;; A wide call of four variadic core fns, nested into the widths a linked program serves. A linked
@@ -4774,23 +4773,23 @@
       ;; (prog-h-sr-nokv k2))`: every argument evaluates once, left to
       ;; right, then Clojure's IllegalArgumentException is thrown naming
       ;; the dangling key's value (register #34).
-      (make-list
-        (loop [i 0 acc (reader-accum-new)]
+      (vs.analyzer/make-list
+        (loop [i 0 acc (vs.analyzer/reader-accum-new)]
           (if (< i (form-count form))
             (recur (+ i 1)
-                   (reader-accum-push acc
-                     (cond (= i 0) (reader-symbol "do")
+                   (vs.analyzer/reader-accum-push acc
+                     (cond (= i 0) (vs.analyzer/reader-symbol "do")
                            (= i (- (form-count form) 1))
-                             (make-list (accumulator-2 (vs.reader-host/sym "prog-h-sr-nokv" "vs.core")
+                             (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-sr-nokv" "vs.core")
                                                       (form-nth form i)))
                            :else (form-nth form i))))
             acc)))
-      (let [inner (loop [i 0 acc (reader-accum-new)]
-                    (if (< i cut) (recur (+ i 1) (reader-accum-push acc (form-nth form i))) acc))]
-        (make-list (__vs-jsConcat (accumulator-2 (cond (= nm "hash-map") (reader-symbol "assoc")
-                                                      (= nm "vector") (reader-symbol "conj")
+      (let [inner (loop [i 0 acc (vs.analyzer/reader-accum-new)]
+                    (if (< i cut) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth form i))) acc))]
+        (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cond (= nm "hash-map") (vs.analyzer/reader-symbol "assoc")
+                                                      (= nm "vector") (vs.analyzer/reader-symbol "conj")
                                                       :else head)
-                                                (make-list inner))
+                                                (vs.analyzer/make-list inner))
                                       (form-slice form cut)))))))
 
 ;; vs-analyze-list-tail — the list tail after special forms and macros:
@@ -4832,10 +4831,10 @@
 (def agg-mark-epochs (atom nil))
 ;; a vector form with x appended (agg-shifts' copy discipline, shared by the barrier's records)
 (defn agg-vec-append [cur x]
-  (make-vector (reader-accum-push (loop [i 0
-                                         a (reader-accum-new)]
+  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (loop [i 0
+                                         a (vs.analyzer/reader-accum-new)]
                                     (if (< i (if (nil? cur) 0 (form-count cur)))
-                                      (recur (+ i 1) (reader-accum-push a (form-nth cur i)))
+                                      (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth cur i)))
                                       a))
                                   x)))
 (defn agg-shift-note! [ns nm]
@@ -4843,10 +4842,10 @@
         d (deref agg-defs)
         n (if (nil? cur) 0 (form-count cur))]
     (reset! agg-shifts
-            (make-vector (reader-accum-push (loop [i 0
-                                                   a (reader-accum-new)]
-                                              (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth cur i))) a))
-                                            (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+            (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (loop [i 0
+                                                   a (vs.analyzer/reader-accum-new)]
+                                              (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth cur i))) a))
+                                            (vs.analyzer/make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
                                                                         (if (nil? d) 0 (form-count d)))))))
     nil))
 ;; a top-level require / use / refer that changed the namespace's refers (before: its nsc-refers-text as the op began)
@@ -4865,11 +4864,11 @@
   (cond
     (reader-symbol? x)
       (let [sn (reader-symbol-ns x)
-            mf (reader-symbol-meta-form x)]
+            mf (vs.analyzer/reader-symbol-meta-form x)]
         (str (if (nil? mf) "" (str "^" (agg-census-text mf) " "))
              (if sn (str sn "/" (reader-symbol-name x)) (reader-symbol-name x))))
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
-      (let [mf (reader-form-meta-form x)
+      (let [mf (vs.analyzer/reader-form-meta-form x)
             pre (if (nil? mf) "" (str "^" (agg-census-text mf) " "))
             open (cond (form-list? x) "(" (form-vector? x) "[" (form-map? x) "{" :else "#{")
             close (cond (form-vector? x) "]" (form-list? x) ")" :else "}")
@@ -4901,15 +4900,15 @@
               (reset! agg-mark-epoch (+ (deref agg-mark-epoch) 1))
               (reset! agg-mark-epochs
                       (agg-vec-append (deref agg-mark-epochs)
-                                      (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+                                      (vs.analyzer/make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
                                                                   (deref agg-mark-epoch)))))
               (vs.analyzer-scope/nsc-add-def! ns k))))
     (or (form-list? x) (form-map? x) (form-vector? x))
       (let [n (form-count x)] (loop [i 0] (if (< i n) (do (mark-redef-vars! ns (form-nth x i)) (recur (+ i 1))) nil)))
     :else nil))
 (defn redef-call-form [head form]
-  (make-list (__vs-jsConcat (accumulator-1 (make-list (accumulator-2 (vs.reader-host/sym "var-get" "clojure.core")
-                                                                     (make-list (accumulator-2 (reader-symbol "var") head)))))
+  (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "var-get" "clojure.core")
+                                                                     (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") head)))))
                             (form-slice form 1))))
 ;; THE RESOLVED CORE VAR'S ROOT (var_resolve_root): (resolve 'inc), (ns-resolve 'clojure.core 'inc), (find-var
 ;; 'clojure.core/inc) answer the var a core name reads as, and its root IS the fn, as in Clojure. The resolution path
@@ -4928,18 +4927,18 @@
     (let [h (form-nth x 0) s (form-nth x 1)]
       (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (if (= (reader-symbol-name h) "quote") (reader-symbol? s) false) false) false)
         (let [q (reader-symbol-ns s) nm (reader-symbol-name s)]
-          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false) nm nil))
+          (if (if (or (nil? q) (= q "clojure.core")) (vs.analyzer/core-var? nm) false) nm nil))
         nil))
     nil))
 (defn rv-pins [form]   ;; the (var clojure.core/<name>) pins of form's quoted core-name operands, nil when none
   (let [n (form-count form)]
-    (loop [i 1 a (reader-accum-new) k 0]
+    (loop [i 1 a (vs.analyzer/reader-accum-new) k 0]
       (if (< i n)
         (let [nm (rv-core-quoted (form-nth form i))]
           (if (nil? nm)
             (recur (+ i 1) a k)
             (recur (+ i 1)
-                   (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") (vs.reader-host/sym nm "clojure.core"))))
+                   (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") (vs.reader-host/sym nm "clojure.core"))))
                    (+ k 1))))
         (if (= k 0) nil a)))))
 (defn rv-head? [head scope ns]
@@ -4950,8 +4949,8 @@
         false))
     false))
 (defn rv-pinned-form [head form pins]
-  (make-list (reader-accum-push (__vs-jsConcat (accumulator-1 (reader-symbol "do")) pins)
-                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
+  (vs.analyzer/make-list (vs.analyzer/reader-accum-push (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "do")) pins)
+                                (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
                                                           (form-slice form 1))))))
 ;; ── THE GET DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
 ;; A program namespace's (get c k), (get c k d), (:k c), (:k c d) and (nth v i) take their first step at the site. Core's
@@ -4982,27 +4981,27 @@
     (if (sbv-core-fn-head? head "nth" scope ns) (gd-site? ns) false)
     false))
 ;; the operand's name at the site: itself when read where used, else the local nm
-(defn gd-opd [x nm direct?] (if direct? x (if (gd-lit? x) x (reader-symbol nm))))
-(defn gd-bind [acc x nm] (if (gd-lit? x) acc (reader-accum-push (reader-accum-push acc (reader-symbol nm)) x)))
+(defn gd-opd [x nm direct?] (if direct? x (if (gd-lit? x) x (vs.analyzer/reader-symbol nm))))
+(defn gd-bind [acc x nm] (if (gd-lit? x) acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (vs.analyzer/reader-symbol nm)) x)))
 (defn gd-let [binds body]
-  (make-list (accumulator-3 (reader-symbol "let") (make-vector binds) body)))
+  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector binds) body)))
 ;; (get c k) · (get c k d) — and (:k c) · (:k c d), whose keyword is k
 (defn gd-get-form [c k d three?]
   (let [direct? (if (gd-plain? c) (if (gd-plain? k) (if three? (gd-plain? d) true) false) false)
         n (mx-next-n)
         cn (str "c__gd" n) kn (str "k__gd" n) dn (str "d__gd" n)
         cs (gd-opd c cn direct?) ks (gd-opd k kn direct?) ds (if three? (gd-opd d dn direct?) nil)
-        r (reader-symbol (str "r__gd" n))
+        r (vs.analyzer/reader-symbol (str "r__gd" n))
         miss (if three?
-               (make-list (accumulator-4 (vs.reader-host/sym "prog--get--3" "vs.core") cs ks ds))
-               (make-list (accumulator-3 (vs.reader-host/sym "prog--get--2" "vs.core") cs ks)))
-        body (gd-let (accumulator-2 r (make-list (accumulator-4 (vs.reader-host/sym "rt-get-door" "vs.core") cs ks ds)))
-                     (make-list (accumulator-4 (reader-symbol "if")
-                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r cs))
+               (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "prog--get--3" "vs.core") cs ks ds))
+               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog--get--2" "vs.core") cs ks)))
+        body (gd-let (accumulator-2 r (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "rt-get-door" "vs.core") cs ks ds)))
+                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r cs))
                                                miss r)))]
     (if direct?
       body
-      (gd-let (let [b (gd-bind (gd-bind (reader-accum-new) c cn) k kn)] (if three? (gd-bind b d dn) b)) body))))
+      (gd-let (let [b (gd-bind (gd-bind (vs.analyzer/reader-accum-new) c cn) k kn)] (if three? (gd-bind b d dn) b)) body))))
 ;; ── THE STR DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
 ;; A program namespace's (str a b) asks one kernel row at the site: rt-str2-door (program_runtime $pm_str2_door) answers
 ;; core.vs prog--str--2's first arm itself — a text a and a number b, rt-scat-int's one leaf — and for every other pair it
@@ -5026,17 +5025,17 @@
 (defn sd-str-form [a b]
   (let [direct? (if (reader-symbol? a) (reader-symbol? b) false)
         n (mx-next-n)
-        as (if direct? a (reader-symbol (str "a__sd" n)))
-        bs (if direct? b (reader-symbol (str "b__sd" n)))
-        r (reader-symbol (str "r__sd" n))
-        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-str2-door" "vs.core") as bs)))
-                     (make-list (accumulator-4 (reader-symbol "if")
-                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
-                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--str--2" "vs.core") as bs))
+        as (if direct? a (vs.analyzer/reader-symbol (str "a__sd" n)))
+        bs (if direct? b (vs.analyzer/reader-symbol (str "b__sd" n)))
+        r (vs.analyzer/reader-symbol (str "r__sd" n))
+        body (gd-let (accumulator-2 r (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-str2-door" "vs.core") as bs)))
+                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog--str--2" "vs.core") as bs))
                                                r)))]
     (if direct?
       body
-      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) bs) b)
+      (gd-let (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) as) a) bs) b)
               body))))
 ;; (nth v i): rt-nth-door answers a kernel VEC at a number index ($k7nthv, which both of prog--nth--2's VEC arms reach);
 ;; every other pair it answers v, and prog--nth--2 decides it
@@ -5045,13 +5044,13 @@
         n (mx-next-n)
         vn (str "v__gd" n) in (str "i__gd" n)
         vo (gd-opd v vn direct?) io (gd-opd i in direct?)
-        r (reader-symbol (str "r__gd" n))
-        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-nth-door" "vs.core") vo io)))
-                     (make-list (accumulator-4 (reader-symbol "if")
-                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r vo))
-                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--nth--2" "vs.core") vo io))
+        r (vs.analyzer/reader-symbol (str "r__gd" n))
+        body (gd-let (accumulator-2 r (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-nth-door" "vs.core") vo io)))
+                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r vo))
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog--nth--2" "vs.core") vo io))
                                                r)))]
-    (if direct? body (gd-let (gd-bind (gd-bind (reader-accum-new) v vn) i in) body))))
+    (if direct? body (gd-let (gd-bind (gd-bind (vs.analyzer/reader-accum-new) v vn) i in) body))))
 ;; ── THE TRANSIENT WRITE DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────
 ;; A program namespace's (conj! t x) and (assoc! t k v) — the owned loop accumulator's rewrite (zh-*, below) writes every
 ;; linear (conj a x) / (assoc a k v) of a loop over an empty literal as these, clojure.core-qualified — ask one kernel row at
@@ -5079,20 +5078,20 @@
         n (mx-next-n)
         tn (str "t__td" n) kn (str "k__td" n) xn (str "x__td" n)
         ts (gd-opd t tn direct?) ks (if assoc? (gd-opd k kn direct?) nil) xs (gd-opd x xn direct?)
-        r (reader-symbol (str "r__td" n))
+        r (vs.analyzer/reader-symbol (str "r__td" n))
         door (if assoc?
-               (make-list (accumulator-4 (vs.reader-host/sym "rt-assoc-door" "vs.core") ts ks xs))
-               (make-list (accumulator-3 (vs.reader-host/sym "rt-conj-door" "vs.core") ts xs)))
+               (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "rt-assoc-door" "vs.core") ts ks xs))
+               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-conj-door" "vs.core") ts xs)))
         miss (if assoc?
-               (make-list (accumulator-4 (vs.reader-host/sym "prog--assoc!--3" "vs.core") ts ks xs))
-               (make-list (accumulator-3 (vs.reader-host/sym "prog--conj!--2" "vs.core") ts xs)))
+               (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "prog--assoc!--3" "vs.core") ts ks xs))
+               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog--conj!--2" "vs.core") ts xs)))
         body (gd-let (accumulator-2 r door)
-                     (make-list (accumulator-4 (reader-symbol "if")
-                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r ts))
+                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r ts))
                                                r miss)))]
     (if direct?
       body
-      (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
+      (gd-let (let [b (gd-bind (vs.analyzer/reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
 ;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ───────────────────────────────────────────────────────────────────────
 ;; A program namespace's (reset! a v) asks one kernel row at the site: rt-reset-door (program_runtime $pm_reset_door) runs
 ;; core.vs prog--reset!--2's direct arm itself — an atom or volatile with no meta atom: pin, write, gated flush, the mark
@@ -5109,17 +5108,17 @@
 (defn rd-reset-form [a v]
   (let [direct? (if (reader-symbol? a) (reader-symbol? v) false)
         n (mx-next-n)
-        as (if direct? a (reader-symbol (str "a__rd" n)))
-        vn (if direct? v (reader-symbol (str "v__rd" n)))
-        r (reader-symbol (str "r__rd" n))
-        body (gd-let (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym "rt-reset-door" "vs.core") as vn)))
-                     (make-list (accumulator-4 (reader-symbol "if")
-                                               (make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
-                                               (make-list (accumulator-3 (vs.reader-host/sym "prog--reset!--2" "vs.core") as vn))
+        as (if direct? a (vs.analyzer/reader-symbol (str "a__rd" n)))
+        vn (if direct? v (vs.analyzer/reader-symbol (str "v__rd" n)))
+        r (vs.analyzer/reader-symbol (str "r__rd" n))
+        body (gd-let (accumulator-2 r (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-reset-door" "vs.core") as vn)))
+                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-same?" "vs.core") r as))
+                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog--reset!--2" "vs.core") as vn))
                                                r)))]
     (if direct?
       body
-      (gd-let (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) as) a) vn) v)
+      (gd-let (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) as) a) vn) v)
               body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
@@ -5167,7 +5166,7 @@
     (java-dot-form? head form scope)                             ;; (. target member args…) · (. target (member args…))
       (vs-analyze (java-dot-form form scope ns) scope ns opts)
     (qualified-method-head? head form)                           ;; (C/.m x args…), Clojure 1.12's qualified method
-      (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (reader-symbol (reader-symbol-name head))) (form-slice form 1)))
+      (vs-analyze (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol (reader-symbol-name head))) (form-slice form 1)))
                   scope ns opts)
     (sd-str-call? head form scope ns)                            ;; (str a b): THE STR DOOR AT THE CALL
       (vs-analyze (sd-str-form (form-nth form 1) (form-nth form 2)) scope ns opts)
@@ -5199,17 +5198,17 @@
       ;; keyword call of an instance is `get`, which answers what the map holds
       (if (and (= (form-count form) 2)
                (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-nativemut/" (vs-kw-text head))))
-        (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-field-get" "vs.core") (form-nth form 1) head)) scope ns opts)
+        (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-field-get" "vs.core") (form-nth form 1) head)) scope ns opts)
         (if (if (or (= (form-count form) 2) (= (form-count form) 3)) (gd-site? ns) false)
           ;; THE GET DOOR AT THE CALL (above vs-analyze-list-tail): the keyword's get, its door asked here
           (vs-analyze (gd-get-form (form-nth form 1) (resolve-auto-kw head ns)
                                    (if (= (form-count form) 3) (form-nth form 2) nil) (= (form-count form) 3))
                       scope ns opts)
         (let [target (vs-analyze-child (form-nth form 1) scope ns opts 1)
-              args (reader-accum-push (reader-accum-push (reader-accum-new) target)
+              args (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) target)
                                    (make-literal-node (resolve-auto-kw head ns)))
               args (if (> (form-count form) 2)
-                     (reader-accum-push args (vs-analyze-child (form-nth form 2) scope ns opts 2))
+                     (vs.analyzer/reader-accum-push args (vs-analyze-child (form-nth form 2) scope ns opts 2))
                      args)]
           (make-call-node (make-var-node (__vs-internId "get") "get") (form-vec args)))))
     (and (reader-symbol? head) (not (reader-symbol-ns head))
@@ -5291,7 +5290,7 @@
   ;; and tests OBSERVE this message. A plain primitive call throws a real
   ;; Error carrying the form-head name on every target.
   ;;
-  (host-throw-error (str "vs-analyze: unsupported form "
+  (vs.analyzer/host-throw-error (str "vs-analyze: unsupported form "
                          (let [h (if (form-list? form) (form-nth form 0) form)]
                            (if (reader-symbol? h) (reader-symbol-name h) "?"))
                          " (the analyzer has no rule for this form yet)")))
@@ -5387,18 +5386,18 @@
 (defn effective-body [destruct-bindings body-forms]
   (if (= (js-length destruct-bindings) 0)
     body-forms
-    (let [flat (reader-accum-new)]
+    (let [flat (vs.analyzer/reader-accum-new)]
       (loop [i 0]
         (when (< i (js-length destruct-bindings))
           (let [pair (js-nth destruct-bindings i)]
             (accumulator-push flat (js-nth pair 0))
             (accumulator-push flat (js-nth pair 1)))
           (recur (+ i 1))))
-      (let [bind-vec (make-vector flat)
+      (let [bind-vec (vs.analyzer/make-vector flat)
             let-body (if (= (js-length body-forms) 1)
                        (js-nth body-forms 0)
-                       (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "do")) body-forms)))]
-        (accumulator-1 (make-list (accumulator-3 (reader-symbol "let*") bind-vec let-body)))))))
+                       (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "do")) body-forms)))]
+        (accumulator-1 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let*") bind-vec let-body)))))))
 
 ;; THE ANALYZER'S OWN CORE CALLS ARE QUALIFIED (M0, 2026-10-25): the destructuring, field-read and layout rewrites below
 ;; write clojure.core/get · seq · first · next · nth · seq? · assoc, as Clojure's destructure writes clojure.core/get, so a
@@ -5485,17 +5484,17 @@
                 qns (if (nil? key-ns) kns key-ns)   ;; the key's own ns wins, else the :ns/keys ns (CLJSJ)
                 getExpr (cond
                           (= kind "keys")
-                            (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp
+                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp
                                                       (if (nil? qns) (reader-keyword nm) (reader-keyword nm qns))))
                           (= kind "strs")
-                            (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp nm))
+                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp nm))
                           :else
-                            (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp
-                                                      (make-list (accumulator-2 (reader-symbol "quote")
-                                                                                (if (nil? qns) (reader-symbol nm)
+                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp
+                                                      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote")
+                                                                                (if (nil? qns) (vs.analyzer/reader-symbol nm)
                                                                                     (vs.reader-host/sym nm qns)))))))]
             (recur (+ j 1)
-                   (__vs-jsConcat out (accumulator-1 (accumulator-2 (reader-symbol nm) getExpr)))))
+                   (__vs-jsConcat out (accumulator-1 (accumulator-2 (vs.analyzer/reader-symbol nm) getExpr)))))
           out)))
     pairs))
 
@@ -5514,7 +5513,7 @@
 ;; (JS findIndex) with [defName (let [orSym oldExpr] (if (nil? orSym) defVal orSym))].
 (defn ed-replace [pairs defName defVal orSym]
   (let [n (js-length pairs)]
-    (loop [j 0 out (reader-accum-new) done false]
+    (loop [j 0 out (vs.analyzer/reader-accum-new) done false]
       (if (< j n)
         (let [pair (js-nth pairs j)
               s    (js-nth pair 0)]
@@ -5524,10 +5523,10 @@
                   ;; key is there, and a key present with nil keeps nil; any other source keeps the nil test
                   wrapped (if (and (form-list? oldExpr) (= (form-count oldExpr) 3) (reader-symbol? (form-nth oldExpr 0))
                                    (= (reader-symbol-name (form-nth oldExpr 0)) "get"))
-                            (make-list (accumulator-4 (vs.reader-host/sym "get" "clojure.core") (form-nth oldExpr 1) (form-nth oldExpr 2) defVal))
-                            (make-list (accumulator-3 (reader-symbol "let*") (make-vector (accumulator-2 orSym oldExpr)) (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-2 (reader-symbol "nil?") orSym)) defVal orSym)))))]
+                            (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "get" "clojure.core") (form-nth oldExpr 1) (form-nth oldExpr 2) defVal))
+                            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let*") (vs.analyzer/make-vector (accumulator-2 orSym oldExpr)) (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "nil?") orSym)) defVal orSym)))))]
               (recur (+ j 1)
-                     (__vs-jsConcat out (accumulator-1 (accumulator-2 (reader-symbol defName) wrapped)))
+                     (__vs-jsConcat out (accumulator-1 (accumulator-2 (vs.analyzer/reader-symbol defName) wrapped)))
                      true))
             (recur (+ j 1) (__vs-jsConcat out (accumulator-1 pair)) done)))
         out))))
@@ -5545,7 +5544,7 @@
                 defVal  (polymorphic-nth v (+ j 1))]
             (if (ed-has? ps defName)
               (recur (+ j 2)
-                     (ed-replace ps defName defVal (reader-symbol (str "or__" c)))
+                     (ed-replace ps defName defVal (vs.analyzer/reader-symbol (str "or__" c)))
                      (+ c 1))
               (recur (+ j 2) ps c)))
           (accumulator-2 ps c))))
@@ -5566,12 +5565,12 @@
           (if (and (reader-symbol? b) (= (reader-symbol-name b) "&")) true (recur (+ i 1))))
         false))))
 (defn ed-seq-walk [binding expr ctr]
-  (let [tmp (reader-symbol (str "vec__" ctr))
-        sq0 (reader-symbol (str "seq__" ctr))
+  (let [tmp (vs.analyzer/reader-symbol (str "vec__" ctr))
+        sq0 (vs.analyzer/reader-symbol (str "seq__" ctr))
         len (polymorphic-count binding)]
     (loop [i 0
            pairs (__vs-jsConcat (accumulator-1 (accumulator-2 tmp expr))
-                                (accumulator-1 (accumulator-2 sq0 (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp)))))
+                                (accumulator-1 (accumulator-2 sq0 (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp)))))
            sq sq0
            c (+ ctr 1)]
       (if (< i len)
@@ -5587,17 +5586,17 @@
               (let [r (ed-go (polymorphic-nth binding (+ i 1)) tmp c)]
                 (recur (+ i 2) (__vs-jsConcat pairs (js-nth r 0)) sq (js-nth r 1)))
             :else
-              (let [f (reader-symbol (str "first__" c))
-                    nsq (reader-symbol (str "seq__" c))
-                    p2 (__vs-jsConcat pairs (accumulator-2 (accumulator-2 f (make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq)))
-                                                           (accumulator-2 nsq (make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq)))))
+              (let [f (vs.analyzer/reader-symbol (str "first__" c))
+                    nsq (vs.analyzer/reader-symbol (str "seq__" c))
+                    p2 (__vs-jsConcat pairs (accumulator-2 (accumulator-2 f (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq)))
+                                                           (accumulator-2 nsq (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq)))))
                     r (ed-go b f (+ c 1))]
                 (recur (+ i 1) (__vs-jsConcat p2 (js-nth r 0)) nsq (js-nth r 1)))))
         (accumulator-2 pairs c)))))
 (defn ed-seq [binding expr ctr]
   (if (ed-has-amp? binding) (ed-seq-walk binding expr ctr) (ed-seq-nth binding expr ctr)))
 (defn ed-seq-nth [binding expr ctr]
-  (let [tmp (reader-symbol (str "vec__" ctr))
+  (let [tmp (vs.analyzer/reader-symbol (str "vec__" ctr))
         len (polymorphic-count binding)]
     (loop [i 0 idx 0
            pairs (accumulator-1 (accumulator-2 tmp expr))
@@ -5608,8 +5607,8 @@
             (and (reader-symbol? b) (= (reader-symbol-name b) "&"))
               (let [restSym (polymorphic-nth binding (+ i 1))
                     st (if restSym
-                         (let [restExpr (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
-                                                                  (make-list (accumulator-3 (reader-symbol "drop") idx tmp))))
+                         (let [restExpr (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
+                                                                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "drop") idx tmp))))
                                r (ed-go restSym restExpr c)]
                            (accumulator-2 (__vs-jsConcat pairs (js-nth r 0)) (js-nth r 1)))
                          (accumulator-2 pairs c))
@@ -5626,7 +5625,7 @@
                 (recur (+ i 2) idx
                        (__vs-jsConcat pairs (js-nth r 0)) (js-nth r 1)))
             :else
-              (let [nthExpr (make-list (accumulator-4 (vs.reader-host/sym "nth" "clojure.core") tmp idx nil))
+              (let [nthExpr (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "nth" "clojure.core") tmp idx nil))
                     r (ed-go b nthExpr c)]
                 (recur (+ i 1) (+ idx 1)
                        (__vs-jsConcat pairs (js-nth r 0)) (js-nth r 1)))))
@@ -5635,15 +5634,15 @@
 ;; map destructure — tmp=map__<ctr>, then :keys/:strs/:syms/:as/:or/default.
 ;; Returns (jsArr pairs nextCtr).
 (defn ed-map [binding expr ctr]
-  (let [tmp (reader-symbol (str "map__" ctr))
+  (let [tmp (vs.analyzer/reader-symbol (str "map__" ctr))
         len (polymorphic-count binding)]
     (loop [i 0
            ;; a seq bound by a map pattern is read as a map, as Clojure 1.11's destructure reads it:
            ;; (if (seq? m) (seq-to-map-for-destructuring m) m) — UP1 finish unit 6
            pairs (__vs-jsConcat (accumulator-1 (accumulator-2 tmp expr))
                                 (accumulator-1 (accumulator-2 tmp
-                                  (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-2 (vs.reader-host/sym "seq?" "clojure.core") tmp))
-                                                            (make-list (accumulator-2 (vs.reader-host/sym "seq-to-map-for-destructuring" "clojure.core") tmp))
+                                  (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq?" "clojure.core") tmp))
+                                                            (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq-to-map-for-destructuring" "clojure.core") tmp))
                                                             tmp)))))
            c (+ ctr 1)]
       (if (< i len)
@@ -5669,7 +5668,7 @@
             ;; (MEASURED on the compiled path: test/src-editing/weird.vs's destructure-all trapped).
             ;;
             :else
-              (let [getExpr (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp v))
+              (let [getExpr (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tmp v))
                     r (ed-go k getExpr c)]
                 (recur (+ i 2)
                        (__vs-jsConcat pairs (js-nth r 0)) (js-nth r 1)))))
@@ -5747,10 +5746,10 @@
   (let [m (.-_meta ps)]
     (if m (if (num-hint-conv (vs.analyzer-scope/meta-get m "tag")) true false) false)))
 (defn iife-bindings [form ps n]                 ;; the let's binding vector: p0 a0 p1 a1 …
-  (make-vector
-    (loop [i 0 acc (reader-accum-new)]
+  (vs.analyzer/make-vector
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push (reader-accum-push acc (form-nth ps i)) (form-nth form (+ i 1))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (form-nth ps i)) (form-nth form (+ i 1))))
         acc))))
 (defn iife-let-form [form scope]                ;; the let form for the call `form`, or nil when its head is not an exact IIFE
   (let [fh (form-nth form 0)]
@@ -5766,7 +5765,7 @@
                  (not (iife-ret-hint? ps))
                  (iife-args-clear? form ps)
                  (iife-body-clear? fh))
-          (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let"))
+          (vs.analyzer/make-list (mx-acc-onto (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "let"))
                                                      (iife-bindings form ps n))
                                   fh 2 (form-count fh)))
           nil))
@@ -5810,7 +5809,7 @@
              (ls-core-name? "line-seq" scope ns)))
       false)
     false))
-(defn ls-source [x] (make-list (accumulator-2 (vs.reader-host/sym "line-source" "vs.interop") (form-nth x 1))))
+(defn ls-source [x] (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "line-source" "vs.interop") (form-nth x 1))))
 (defn line-src-form [form uname scope ns]
   (if (if uname (java-lowering? ns) false)
     (let [n (form-count form)
@@ -5819,15 +5818,15 @@
         (and (or (and (= uname "reduce") (or (= n 3) (= n 4))) (and (= uname "transduce") (or (= n 4) (= n 5)))
                  (and (= uname "into") (= n 4)) (and (= uname "run!") (= n 3)))
              (ls-lines-arg? lst scope ns) (ls-core-name? uname scope ns))
-        (make-list (accumulator-push (mx-acc-onto (reader-accum-new) form 0 (- n 1)) (ls-source lst)))
+        (vs.analyzer/make-list (accumulator-push (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 (- n 1)) (ls-source lst)))
         (and (= uname "into") (= n 3) (ls-lines-arg? lst scope ns) (ls-core-name? "into" scope ns))
-        (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") (vs.reader-host/sym "conj" "clojure.core")
+        (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") (vs.reader-host/sym "conj" "clojure.core")
                                   (form-nth form 1) (ls-source lst)))
         (and (= uname "doseq") (>= n 3) (form-vector? (form-nth form 1)) (= (form-count (form-nth form 1)) 2)
              (ls-lines-arg? (form-nth (form-nth form 1) 1) scope ns) (ls-core-name? "doseq" scope ns))
-        (make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
-                                  (make-list (mx-acc-onto (accumulator-2 (reader-symbol "fn")
-                                                                         (make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
+        (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
+                                  (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (vs.analyzer/reader-symbol "fn")
+                                                                         (vs.analyzer/make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
                                                           form 2 n))
                                   (ls-source (form-nth (form-nth form 1) 1))))
         :else nil))
@@ -5875,26 +5874,26 @@
                   e (if ed ce (vs.reader-host/sym "e--vs-dq" nil))
                   s (if sd (form-nth c 1) (vs.reader-host/sym "s--vs-dq" nil))
                   x (vs.reader-host/sym "x--vs-dq" nil)
-                  bind (make-vector (accumulator-2 (form-nth bv 0) x))
+                  bind (vs.analyzer/make-vector (accumulator-2 (form-nth bv 0) x))
                   ;; one binding: the body as written; more: the doseq of the rest around it
                   body (if (= nb 2)
-                         (make-list (mx-acc-onto (accumulator-2 (reader-symbol "let") bind) form 2 n))
-                         (make-list (accumulator-3 (reader-symbol "let") bind
-                                                   (make-list (mx-acc-onto (accumulator-2 (form-nth form 0)
-                                                                                          (make-vector (mx-acc-onto (reader-accum-new) bv 2 nb)))
+                         (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (vs.analyzer/reader-symbol "let") bind) form 2 n))
+                         (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bind
+                                                   (vs.analyzer/make-list (mx-acc-onto (accumulator-2 (form-nth form 0)
+                                                                                          (vs.analyzer/make-vector (mx-acc-onto (vs.analyzer/reader-accum-new) bv 2 nb)))
                                                                            form 2 n)))))
-                  lp (make-list (accumulator-3 (reader-symbol "loop")
-                                               (make-vector (accumulator-2 x (if (= nc 2) 0 s)))
-                                               (make-list (accumulator-4 (reader-symbol "when")
-                                                                         (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
+                  lp (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop")
+                                               (vs.analyzer/make-vector (accumulator-2 x (if (= nc 2) 0 s)))
+                                               (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "when")
+                                                                         (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
                                                                          body
-                                                                         (make-list (accumulator-2 (reader-symbol "recur")
-                                                                                                   (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1))))))))]
+                                                                         (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "recur")
+                                                                                                   (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1))))))))]
               (let [sb (if (= nc 3) (not sd) false)]   ;; the bindings left to make: s unless in place, then e unless in place
                 (if (if sb false ed)
                   lp
-                  (make-list (accumulator-3 (reader-symbol "let")
-                                            (make-vector (if sb
+                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                            (vs.analyzer/make-vector (if sb
                                                            (if ed (accumulator-2 s (form-nth c 1)) (accumulator-4 s (form-nth c 1) e ce))
                                                            (accumulator-2 e ce)))
                                             lp)))))
@@ -5934,7 +5933,7 @@
 (defn ua-refuse! [why] (esc-trace! (str "refuse " why)) (reset! ua-bad true))
 (def ua-vols (atom nil))   ;; ESC: the tracked names bound by (volatile! INIT) — vswap! / vreset! write those, swap! / reset! the rest
 (defn ua-sym [nm] (vs.reader-host/sym nm nil))
-(defn ua-vols-now [] (let [v (deref ua-vols)] (if (nil? v) (reader-accum-new) v)))
+(defn ua-vols-now [] (let [v (deref ua-vols)] (if (nil? v) (vs.analyzer/reader-accum-new) v)))
 (defn ua-names-has? [names nm]
   (let [n (js-length names)] (loop [i 0] (if (< i n) (if (= (js-nth names i) nm) true (recur (+ i 1))) false))))
 (defn ua-mentions? [f names]
@@ -6005,8 +6004,8 @@
         (not (nil? d)) (ua-sym d)
         (form-vector? f)
         (let [n (form-count f)]
-          (make-vector (loop [i 0 a (reader-accum-new)]
-                         (if (< i n) (recur (+ i 1) (reader-accum-push a (ua-read (form-nth f i) names scope ns))) a))))
+          (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                         (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (ua-read (form-nth f i) names scope ns))) a))))
         (form-list? f)
         (let [n (form-count f)
               h (if (> n 0) (form-nth f 0) nil)
@@ -6029,8 +6028,8 @@
                            (not (special-form-name? (reader-symbol-name h)))))))
                    :else false)]
           (if ok
-            (make-list (loop [i 1 a (reader-accum-push (reader-accum-new) h)]
-                         (if (< i n) (recur (+ i 1) (reader-accum-push a (ua-read (form-nth f i) names scope ns))) a)))
+            (vs.analyzer/make-list (loop [i 1 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h)]
+                         (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (ua-read (form-nth f i) names scope ns))) a)))
             (do (ua-refuse! (str "r1 " (ua-hn f))) f)))
         :else (do (ua-refuse! "r2") f)))
     f))
@@ -6048,55 +6047,55 @@
 ;; the tracked atoms the forms f[from, to) write, in names' order
 (defn ua-mods [f from to names]
   (let [n (js-length names)]
-    (loop [i 0 a (reader-accum-new)]
+    (loop [i 0 a (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [nm (js-nth names i)
               w (loop [j from] (if (< j to) (if (ua-writes? (form-nth f j) nm) true (recur (+ j 1))) false))]
-          (recur (+ i 1) (if w (reader-accum-push a nm) a)))
+          (recur (+ i 1) (if w (vs.analyzer/reader-accum-push a nm) a)))
         a))))
 (defn ua-union [a b names]
   (let [n (js-length names)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [nm (js-nth names i)]
-          (recur (+ i 1) (if (if (ua-names-has? a nm) true (ua-names-has? b nm)) (reader-accum-push acc nm) acc)))
+          (recur (+ i 1) (if (if (ua-names-has? a nm) true (ua-names-has? b nm)) (vs.analyzer/reader-accum-push acc nm) acc)))
         acc))))
 ;; what the written atoms hold, as ONE form: the one name, or a vector of them
 (defn ua-tuple [mods]
   (if (= (js-length mods) 1)
     (ua-sym (js-nth mods 0))
-    (make-vector (loop [i 0 a (reader-accum-new)]
-                   (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (ua-sym (js-nth mods i)))) a)))))
+    (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                   (if (< i (js-length mods)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (ua-sym (js-nth mods i)))) a)))))
 ;; (let [<the written atoms rebound from V, a form of ua-tuple's shape>] rest); pre: the bindings before them (an accum)
 (defn ua-rebind [pre mods v rest]
   (let [t (ua-sym "t--vs-ua")
         bs (if (= (js-length mods) 1)
-             (reader-accum-push (reader-accum-push pre (ua-sym (js-nth mods 0))) v)
-             (loop [i 0 a (reader-accum-push (reader-accum-push pre t) v)]
+             (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push pre (ua-sym (js-nth mods 0))) v)
+             (loop [i 0 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push pre t) v)]
                (if (< i (js-length mods))
-                 (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i)))
-                                                  (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") t i))))
+                 (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (ua-sym (js-nth mods i)))
+                                                  (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") t i))))
                  a)))]
-    (make-list (accumulator-3 (reader-symbol "let") (make-vector bs) rest))))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector bs) rest))))
 ;; (do a b), or b alone when a has no effect (nil, a boolean, a number, a string, a keyword): an empty case default or a
 ;; cond's `:else nil` answered as (do nil v). MEASURED 2026-12-07 (pair 56f7c0ffdc5638d1, 9,999 iterations): the case
 ;; loop ESC writes for q-case allocated 8,519 with a (do nil v) default arm and 9 with v there
 (defn ua-do2 [a b]
   (if (if (nil? a) true (if (= a true) true (if (= a false) true (if (number? a) true (if (js-string? a) (not (reader-symbol? a)) (reader-keyword? a))))))
     b
-    (make-list (accumulator-3 (reader-symbol "do") a b))))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do") a b))))
 ;; (recur STEP… m1 m2 …): steps an accumulator of the walk's own recur arguments, pushed onto and returned as the form
 (defn ua-cell-init? [v]   ;; (atom INIT) or (volatile! INIT), one argument
   (let [h (ua-hn v)] (if (if (= h "atom") true (= h "volatile!")) (= (form-count v) 2) false)))
 (defn ua-recur [steps mods]
-  (make-list (loop [i 0 a steps]
-               (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (ua-sym (js-nth mods i)))) a))))
+  (vs.analyzer/make-list (loop [i 0 a steps]
+               (if (< i (js-length mods)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (ua-sym (js-nth mods i)))) a))))
 ;; [WALK-BINDINGS… m1 m1 m2 m2 …]: a loop's bindings — pre, an accumulator of the walk's own variables and inits — then
 ;; the written atoms from their current values
 (defn ua-loop-binds [pre mods]
-  (make-vector (loop [i 0 a pre]
+  (vs.analyzer/make-vector (loop [i 0 a pre]
                  (if (< i (js-length mods))
-                   (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
                    a))))
 (declare ua-block esc-syms-in esc-zh-loop ua-carry-loop ua-ltail ua-exit esc-clause?)
 ;; one result r of a CASE STATEMENT (ua-block, ESC): a block answering tv. A top-level fn, never a closure inside ua-block:
@@ -6105,7 +6104,7 @@
 ;; user let binding a cell failed `X 2 0 753 vs.core/cons-cell`, and a direct (vs.analyzer/ua-block …) call tripped at
 ;; ua-block; its record gained the leaves nth / identity. Main's ua-block (no closure) answered the same call.
 (defn ua-case-arm [r names tv scope ns]
-  (ua-block (make-list (accumulator-2 (reader-symbol "do") r)) 1 2 names tv true scope ns))
+  (ua-block (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "do") r)) 1 2 names tv true scope ns))
 ;; a COND STATEMENT's pairs from j as nested if statements, the last pair an if with no else (no trailing (cond), which a
 ;; block would keep as a statement); nil past the last pair. MEASURED 2026-12-07 (pair 56f7c0ffdc5638d1): a cond statement
 ;; in a dotimes refused `r1 cond` (q-cond 6,261 allocations for 9,999 iterations, a hand loop-local 9)
@@ -6118,8 +6117,8 @@
       (form-nth st (+ j 1))
     (let [r (esc-cond-if st (+ j 2) n)]
       (if (nil? r)
-        (make-list (accumulator-3 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1))))
-        (make-list (accumulator-4 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1)) r)))))
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "if") (form-nth st j) (form-nth st (+ j 1))))
+        (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (form-nth st j) (form-nth st (+ j 1)) r)))))
     nil))
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
@@ -6127,12 +6126,12 @@
         t2 (ua-read (form-nth st ti) names scope ns)
         mods (ua-union (ua-mods st ta tb names) (ua-mods st ea eb names) names)]
     (if (= (js-length mods) 0)
-      (ua-do2 (make-list (accumulator-4 (reader-symbol "if") t2
+      (ua-do2 (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") t2
                                         (ua-block st ta tb names nil true scope ns)
                                         (ua-block st ea eb names nil true scope ns)))
               rest)
-      (ua-rebind (reader-accum-new) mods
-                 (make-list (accumulator-4 (reader-symbol "if") t2
+      (ua-rebind (vs.analyzer/reader-accum-new) mods
+                 (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") t2
                                            (ua-block st ta tb names (ua-tuple mods) true scope ns)
                                            (ua-block st ea eb names (ua-tuple mods) true scope ns)))
                  rest))))
@@ -6161,44 +6160,44 @@
             pl (vs.reader-host/sym "+" "clojure.core")
             kv (vs.reader-host/sym "rt-kvec?" "vs.core")
             ct (vs.reader-host/sym "count" "clojure.core")
-            seq? (make-list (accumulator-3 lt ix 0))
-            if3 (fn [t a b] (make-list (accumulator-4 (reader-symbol "if") t a b)))
-            init (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 c0 (ua-read c names scope ns)))
-                                           (if3 (make-list (accumulator-2 kv c0))
-                                                (if3 (make-list (accumulator-3 lt 0 (make-list (accumulator-2 ct c0)))) c0 nil)
-                                                (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") c0)))))
-            pre (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) sq) init)
-                                                                                           ix) (if3 (make-list (accumulator-2 kv sq)) 0 -1))
-                                                      cn) (if3 seq? 0 (make-list (accumulator-2 ct sq))))
-            steps (reader-accum-push
-                    (reader-accum-push
-                      (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "recur"))
+            seq? (vs.analyzer/make-list (accumulator-3 lt ix 0))
+            if3 (fn [t a b] (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") t a b)))
+            init (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 c0 (ua-read c names scope ns)))
+                                           (if3 (vs.analyzer/make-list (accumulator-2 kv c0))
+                                                (if3 (vs.analyzer/make-list (accumulator-3 lt 0 (vs.analyzer/make-list (accumulator-2 ct c0)))) c0 nil)
+                                                (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") c0)))))
+            pre (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) sq) init)
+                                                                                           ix) (if3 (vs.analyzer/make-list (accumulator-2 kv sq)) 0 -1))
+                                                      cn) (if3 seq? 0 (vs.analyzer/make-list (accumulator-2 ct sq))))
+            steps (vs.analyzer/reader-accum-push
+                    (vs.analyzer/reader-accum-push
+                      (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "recur"))
                                          (if3 seq?
-                                              (make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq))
-                                              (if3 (make-list (accumulator-3 lt (make-list (accumulator-3 pl ix 1)) cn)) sq nil)))
-                      (if3 seq? -1 (make-list (accumulator-3 pl ix 1))))
+                                              (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq))
+                                              (if3 (vs.analyzer/make-list (accumulator-3 lt (vs.analyzer/make-list (accumulator-3 pl ix 1)) cn)) sq nil)))
+                      (if3 seq? -1 (vs.analyzer/make-list (accumulator-3 pl ix 1))))
                     cn)]
-        (ua-rebind (reader-accum-new) mods
-                   (make-list (accumulator-3 (reader-symbol "loop")
+        (ua-rebind (vs.analyzer/reader-accum-new) mods
+                   (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop")
                                              (ua-loop-binds pre mods)
                                              (if3 sq
-                                                  (make-list (accumulator-3 (reader-symbol "let")
-                                                                            (make-vector (accumulator-2 b (if3 seq?
-                                                                                                               (make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq))
-                                                                                                               (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") sq ix)))))
+                                                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                                            (vs.analyzer/make-vector (accumulator-2 b (if3 seq?
+                                                                                                               (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq))
+                                                                                                               (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") sq ix)))))
                                                                             (ua-block st 2 n names (ua-recur steps mods) true scope ns)))
                                                   (ua-tuple mods))))
                    rest))
-      (ua-rebind (if cd (reader-accum-new) (reader-accum-push (reader-accum-push (reader-accum-new) e) cb)) mods
-                 (esc-zh-loop (make-list (accumulator-3 (reader-symbol "loop")
-                                           (ua-loop-binds (reader-accum-push (reader-accum-push (reader-accum-new) x) 0) mods)
-                                           (make-list (accumulator-4 (reader-symbol "if")
-                                                                     (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
-                                                                     (make-list (accumulator-3 (reader-symbol "let")
-                                                                                               (make-vector (accumulator-2 b x))
+      (ua-rebind (if cd (vs.analyzer/reader-accum-new) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) e) cb)) mods
+                 (esc-zh-loop (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop")
+                                           (ua-loop-binds (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) x) 0) mods)
+                                           (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                     (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
+                                                                     (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                                                               (vs.analyzer/make-vector (accumulator-2 b x))
                                                                                                (ua-block st 2 n names
-                                                                                                         (ua-recur (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "recur"))
-                                                                                                                                      (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1)))
+                                                                                                         (ua-recur (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "recur"))
+                                                                                                                                      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1)))
                                                                                                                    mods)
                                                                                                          true scope ns)))
                                                                      (ua-tuple mods))))) mods scope ns)
@@ -6222,80 +6221,80 @@
                          false)]
           (cond
             (if (nil? tgt) false (if (= hn "swap!") true (= hn "vswap!")))
-            (ua-rebind (reader-accum-new) (reader-accum-push (reader-accum-new) tgt)
-                       (make-list (loop [j 3 a (reader-accum-push (reader-accum-push (reader-accum-new) (ua-read (form-nth st 2) names scope ns))
+            (ua-rebind (vs.analyzer/reader-accum-new) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) tgt)
+                       (vs.analyzer/make-list (loop [j 3 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (ua-read (form-nth st 2) names scope ns))
                                                                   (ua-sym tgt))]
-                                    (if (< j n) (recur (+ j 1) (reader-accum-push a (ua-read (form-nth st j) names scope ns))) a)))
+                                    (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (ua-read (form-nth st j) names scope ns))) a)))
                        (ua-block f (+ i 1) to names exit hyg scope ns))
             (if (nil? tgt) false (if (if (= hn "reset!") true (= hn "vreset!")) (= n 3) false))
-            (ua-rebind (reader-accum-new) (reader-accum-push (reader-accum-new) tgt)
+            (ua-rebind (vs.analyzer/reader-accum-new) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) tgt)
                        (ua-read (form-nth st 2) names scope ns)
                        (ua-block f (+ i 1) to names exit hyg scope ns))
             (= hn "do")
             (ua-block st 1 n names (ua-block f (+ i 1) to names exit hyg scope ns) (if last? hyg false) scope ns)
             (if (= hn "when") (> n 2) false)
-            (ua-cond st (make-vector (accumulator-5 1 2 n n n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (vs.analyzer/make-vector (accumulator-5 1 2 n n n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "when-not") (> n 2) false)
-            (ua-cond st (make-vector (accumulator-5 1 n n 2 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (vs.analyzer/make-vector (accumulator-5 1 n n 2 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "if") (if (= n 3) true (= n 4)) false)
-            (ua-cond st (make-vector (accumulator-5 1 2 3 3 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (vs.analyzer/make-vector (accumulator-5 1 2 3 3 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "if-not") (if (= n 3) true (= n 4)) false)
-            (ua-cond st (make-vector (accumulator-5 1 3 n 2 3)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (vs.analyzer/make-vector (accumulator-5 1 3 n 2 3)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (if (= hn "doseq") true (= hn "dotimes")) (if one-bind (> n 2) false) false)
             (let [mods (ua-mods st 2 n names)
                   rest (ua-block f (+ i 1) to names exit hyg scope ns)]
               (if (= (js-length mods) 0)
                 ;; it only reads them: the statement as written, its reads the locals
-                (ua-do2 (make-list (accumulator-3 (form-nth st 0)
-                                                  (make-vector (accumulator-2 (form-nth bv 0) (ua-read (form-nth bv 1) names scope ns)))
+                (ua-do2 (vs.analyzer/make-list (accumulator-3 (form-nth st 0)
+                                                  (vs.analyzer/make-vector (accumulator-2 (form-nth bv 0) (ua-read (form-nth bv 1) names scope ns)))
                                                   (ua-block st 2 n names nil true scope ns)))
                         rest)
                 (ua-loop st rest mods names scope ns)))
             (if (= hn "let") (if (if (nil? bv) false (form-vector? bv)) (esc-even? (form-count bv)) false) false)
             (let [nb (form-count bv)
                   mods (ua-mods st 2 n names)
-                  bv2 (make-vector (loop [j 0 a (reader-accum-new)]
+                  bv2 (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)]
                                      (if (< j nb)
                                        (do (if (ua-mentions? (form-nth bv j) names) (ua-refuse! "r3") nil)
-                                           (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth bv j))
+                                           (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv j))
                                                                              (ua-read (form-nth bv (+ j 1)) names scope ns))))
                                        a)))]
               (if (= (js-length mods) 0)
-                (ua-do2 (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names nil true scope ns)))
+                (ua-do2 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bv2 (ua-block st 2 n names nil true scope ns)))
                         (ua-block f (+ i 1) to names exit hyg scope ns))
                 (if (if last? hyg false)
-                  (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names exit true scope ns)))
+                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bv2 (ua-block st 2 n names exit true scope ns)))
                   ;; ESC: a writing let statement with statements after it (the seen callee's inlined body is one): the
                   ;; rest moves into its body when the rest names none of its binders, else it is refused as before
                   (let [rest (ua-block f (+ i 1) to names exit hyg scope ns)
-                        bs (loop [j 0 a (reader-accum-new)] (if (< j nb) (recur (+ j 2) (esc-syms-in (form-nth bv j) a)) a))]
+                        bs (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j nb) (recur (+ j 2) (esc-syms-in (form-nth bv j) a)) a))]
                     (if (ua-mentions? rest bs)
                       (do (ua-refuse! "r4") st)
-                      (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names rest true scope ns))))))))
+                      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bv2 (ua-block st 2 n names rest true scope ns))))))))
             ;; ESC — A COND STATEMENT: (cond t e …) as nested if statements (esc-cond-if), which the if arm above takes
             (if (= hn "cond") (if (> n 2) (if (not (esc-even? n)) (ls-core-name? "cond" scope ns) false) false) false)
-            (ua-block (make-list (accumulator-2 (reader-symbol "do") (esc-cond-if st 1 n))) 1 2 names
+            (ua-block (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "do") (esc-cond-if st 1 n))) 1 2 names
                       (ua-block f (+ i 1) to names exit hyg scope ns) (if last? hyg false) scope ns)
             ;; ESC — A LOOP STATEMENT: (loop […] …) that writes cells, statements after it: the loop carries them and
             ;; every non-recur tail answers their tuple, which the rest is rebound from
             (if (= hn "loop") (> (js-length (ua-mods st 2 n names)) 0) false)
             (let [mods (ua-mods st 2 n names)]
-              (ua-rebind (reader-accum-new) mods (ua-carry-loop st names (ua-tuple mods) scope ns)
+              (ua-rebind (vs.analyzer/reader-accum-new) mods (ua-carry-loop st names (ua-tuple mods) scope ns)
                          (ua-block f (+ i 1) to names exit hyg scope ns)))
             ;; ESC — A CASE STATEMENT: (case e t r … [d]) — e read, each result a block answering the written cells'
             ;; tuple (as ua-cond's arms); a case that only reads them is rewritten arm by arm, answering nil
             (if (= hn "case") (if (> n 2) (ls-core-name? "case" scope ns) false) false)
             (let [mods (ua-mods st 2 n names)
                   tv (if (= (js-length mods) 0) nil (ua-tuple mods))
-                  cs (make-list (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth st 0)) (ua-read (form-nth st 1) names scope ns))]
+                  cs (vs.analyzer/make-list (loop [j 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth st 0)) (ua-read (form-nth st 1) names scope ns))]
                                   (if (< j n)
                                     (if (< (+ j 1) n)
                                       (do (if (ua-mentions? (form-nth st j) names) (ua-refuse! "r17") nil)
-                                          (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth st j)) (ua-case-arm (form-nth st (+ j 1)) names tv scope ns))))
-                                      (reader-accum-push a (ua-case-arm (form-nth st j) names tv scope ns)))
+                                          (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth st j)) (ua-case-arm (form-nth st (+ j 1)) names tv scope ns))))
+                                      (vs.analyzer/reader-accum-push a (ua-case-arm (form-nth st j) names tv scope ns)))
                                     a)))
                   rest (ua-block f (+ i 1) to names exit hyg scope ns)]
-              (if (nil? tv) (ua-do2 cs rest) (ua-rebind (reader-accum-new) mods cs rest)))
+              (if (nil? tv) (ua-do2 cs rest) (ua-rebind (vs.analyzer/reader-accum-new) mods cs rest)))
             :else
             (ua-do2 (ua-read st names scope ns) (ua-block f (+ i 1) to names exit hyg scope ns))))
         (ua-do2 st (ua-block f (+ i 1) to names exit hyg scope ns))))
@@ -6317,45 +6316,45 @@
         bv (if (> n 1) (form-nth x 1) nil)]
     (cond
       (= hn "recur")
-      (ua-recur (loop [j 1 a (reader-accum-push (reader-accum-new) (form-nth x 0))]
-                  (if (< j n) (recur (+ j 1) (reader-accum-push a (ua-read (form-nth x j) names scope ns))) a))
+      (ua-recur (loop [j 1 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth x 0))]
+                  (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (ua-read (form-nth x j) names scope ns))) a))
                 mods)
       (if (if (= hn "if") true (= hn "if-not")) (if (= n 3) true (= n 4)) false)
       (let [a (ua-ltail (form-nth x 2) names mods tv scope ns)
             b (if (= n 4) (ua-ltail (form-nth x 3) names mods tv scope ns) tv)]
-        (make-list (accumulator-4 (reader-symbol "if") (ua-read (form-nth x 1) names scope ns)
+        (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (ua-read (form-nth x 1) names scope ns)
                                   (if (= hn "if") a b) (if (= hn "if") b a))))
       (if (if (= hn "when") true (= hn "when-not")) (> n 2) false)
       (let [body (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods tv scope ns) true scope ns)]
-        (make-list (accumulator-4 (reader-symbol "if") (ua-read (form-nth x 1) names scope ns)
+        (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (ua-read (form-nth x 1) names scope ns)
                                   (if (= hn "when") body tv) (if (= hn "when") tv body))))
       (if (= hn "do") (> n 1) false)
       (ua-block x 1 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods tv scope ns) true scope ns)
       (if (= hn "let") (if (> n 2) (if (form-vector? bv) (esc-even? (form-count bv)) false) false) false)
       (let [nb (form-count bv)
-            bv2 (make-vector (loop [j 0 a (reader-accum-new)]
+            bv2 (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)]
                                (if (< j nb)
                                  (do (if (ua-mentions? (form-nth bv j) names) (ua-refuse! "r5") nil)
-                                     (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth bv j))
+                                     (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv j))
                                                                        (ua-read (form-nth bv (+ j 1)) names scope ns))))
                                  a)))]
-        (make-list (accumulator-3 (reader-symbol "let") bv2
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bv2
                                   (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods tv scope ns) true scope ns))))
       (= hn "loop") (ua-carry-loop x names tv scope ns)
       ;; ESC: (case e t r … [d]) — e read, each result a tail; no default stays none (case throws, as written)
       (if (= hn "case") (if (> n 2) (ls-core-name? "case" scope ns) false) false)
-      (make-list (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth x 0)) (ua-read (form-nth x 1) names scope ns))]
+      (vs.analyzer/make-list (loop [j 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth x 0)) (ua-read (form-nth x 1) names scope ns))]
                    (if (< j n)
                      (if (< (+ j 1) n)
                        (do (if (ua-mentions? (form-nth x j) names) (ua-refuse! "r15") nil)
-                           (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth x j)) (ua-ltail (form-nth x (+ j 1)) names mods tv scope ns))))
-                       (reader-accum-push a (ua-ltail (form-nth x j) names mods tv scope ns)))
+                           (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth x j)) (ua-ltail (form-nth x (+ j 1)) names mods tv scope ns))))
+                       (vs.analyzer/reader-accum-push a (ua-ltail (form-nth x j) names mods tv scope ns)))
                      a)))
       (if (= hn "cond") (if (not (esc-even? n)) (ls-core-name? "cond" scope ns) false) false)   ;; (cond t e …) as nested ifs
       (if (= n 1)
         tv
-        (ua-ltail (make-list (accumulator-4 (reader-symbol "if") (form-nth x 1) (form-nth x 2)
-                                            (make-list (mx-acc-onto (reader-accum-push (reader-accum-new) (form-nth x 0)) x 3 n))))
+        (ua-ltail (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (form-nth x 1) (form-nth x 2)
+                                            (vs.analyzer/make-list (mx-acc-onto (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth x 0)) x 3 n))))
                   names mods tv scope ns))
       (ua-recur-in? x) (do (ua-refuse! (str "r6 " hn)) x)
       :else (if (nil? tv) (ua-read x names scope ns) (ua-do2 (ua-read x names scope ns) tv)))))
@@ -6368,17 +6367,17 @@
     (if (if (> n 2) (if (form-vector? bv) (esc-even? (form-count bv)) false) false)
       (let [nb (form-count bv)
             mods (ua-mods x 2 n names)
-            pre (loop [j 0 a (reader-accum-new)]
+            pre (loop [j 0 a (vs.analyzer/reader-accum-new)]
                   (if (< j nb)
                     (do (if (ua-mentions? (form-nth bv j) names) (ua-refuse! "r7") nil)
-                        (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth bv j))
+                        (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv j))
                                                           (ua-read (form-nth bv (+ j 1)) names scope ns))))
                     a))]
         (esc-trace! (str "carried loop, writes " (js-length mods) (if (nil? tv) ", the frame's value" ", a statement")))
         ;; the head is the bare `loop` (the let qualified only when ls-core-name? "loop" holds): a compile hands a statement
         ;; loop over core-qualified, and ZH took the same loop bare (a direct call: "owned accumulator in place") but not as
         ;; handed (MEASURED 2026-12-07, pair ae1f48cfdbd2cc1d: q-loop-stmt "zh loop: not linear", 51,192 allocations)
-        (esc-zh-loop (make-list (accumulator-3 (reader-symbol "loop") (ua-loop-binds pre mods)
+        (esc-zh-loop (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop") (ua-loop-binds pre mods)
                                                (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods tv scope ns) true scope ns)))
                      mods scope ns))
       (do (ua-refuse! "r8") x))))
@@ -6405,7 +6404,7 @@
 ;;   (lu-fresh's note: a with-redefs does not reach a compiled caller), so the copy holds at run time as ZH's NAME__zh does.
 (declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half
          zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars zh-hoist-lets)
-(defn esc-l [acc] (make-list acc))
+(defn esc-l [acc] (vs.analyzer/make-list acc))
 (defn esc-sym-is? [x nm] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
 ;; every symbol name in a binding position of x (let / loop / fn params / doseq … vectors, destructuring included), onto acc
 (defn esc-binders [x acc]
@@ -6425,7 +6424,7 @@
                   (if (< j n)
                     (let [k (form-nth x j)]
                       (recur (+ j 1) (cond (form-vector? k) (esc-syms-in k a)
-                                           (reader-symbol? k) (reader-accum-push a (reader-symbol-name k))
+                                           (reader-symbol? k) (vs.analyzer/reader-accum-push a (reader-symbol-name k))
                                            (if (form-list? k) (if (> (form-count k) 0) (form-vector? (form-nth k 0)) false) false)
                                            (esc-syms-in (form-nth k 0) a)
                                            :else a)))
@@ -6435,22 +6434,22 @@
     acc))
 (defn esc-syms-in [x acc]   ;; every unqualified symbol name inside x, onto acc
   (cond
-    (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (reader-accum-push acc (reader-symbol-name x)) acc)
+    (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (vs.analyzer/reader-accum-push acc (reader-symbol-name x)) acc)
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
     (let [n (form-count x)] (loop [j 0 a acc] (if (< j n) (recur (+ j 1) (esc-syms-in (form-nth x j) a)) a)))
     :else acc))
 (defn esc-subst [x from to]   ;; x with every unqualified symbol `from` (a name) replaced by the form `to`
   (cond
     (reader-symbol? x) (if (esc-sym-is? x from) to x)
-    (form-list? x) (let [n (form-count x)] (esc-l (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-subst (form-nth x j) from to))) a))))
-    (form-vector? x) (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-subst (form-nth x j) from to))) a))))
+    (form-list? x) (let [n (form-count x)] (esc-l (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-subst (form-nth x j) from to))) a))))
+    (form-vector? x) (let [n (form-count x)] (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-subst (form-nth x j) from to))) a))))
     :else x))
 (def esc-n (atom 0))
 (defn esc-fresh [stem] (do (reset! esc-n (+ (deref esc-n) 1)) (ua-sym (str stem "--vs-esc" (deref esc-n)))))
 ;; THE SEEN CALLEE: the call x = (h a…) inlined, or nil. lets: the enclosing let form (its binders the call site's locals)
 (defn esc-inline-call [x hn c lets scope ns]
   (let [d (deref agg-defs)
-        e (if (or (nil? d) (local-head? hn scope) (ua-names-has? (esc-binders lets (reader-accum-new)) hn)
+        e (if (or (nil? d) (local-head? hn scope) (ua-names-has? (esc-binders lets (vs.analyzer/reader-accum-new)) hn)
                   (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
             nil
             (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))
@@ -6470,16 +6469,16 @@
     (if (if (= np (- (form-count x) 1))
           (if (ua-recur-in? body) false (not (form-mentions? body hn)))
           false)
-      (let [pnames (loop [j 0 a (reader-accum-new) ok true]
+      (let [pnames (loop [j 0 a (vs.analyzer/reader-accum-new) ok true]
                      (if (< j np)
                        (let [p (form-nth ps j)]
                          (if (if (reader-symbol? p) (if (nil? (reader-symbol-ns p)) (not (= (reader-symbol-name p) "&")) false) false)
-                           (recur (+ j 1) (reader-accum-push a (reader-symbol-name p)) ok)
+                           (recur (+ j 1) (vs.analyzer/reader-accum-push a (reader-symbol-name p)) ok)
                            (recur (+ j 1) a false)))
                        (if ok a nil)))
-            bnd (if (nil? pnames) nil (esc-binders body (reader-accum-new)))
-            site (if (nil? pnames) nil (esc-binders lets (reader-accum-new)))
-            free (if (nil? pnames) nil (esc-syms-in body (reader-accum-new)))
+            bnd (if (nil? pnames) nil (esc-binders body (vs.analyzer/reader-accum-new)))
+            site (if (nil? pnames) nil (esc-binders lets (vs.analyzer/reader-accum-new)))
+            free (if (nil? pnames) nil (esc-syms-in body (vs.analyzer/reader-accum-new)))
             hyg (if (nil? pnames)
                   false
                   ;; a param named as the candidate is that param (the body's other mentions of c are refused)
@@ -6494,17 +6493,17 @@
                            true))))]
         (if hyg
           ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name
-          (loop [j 0 b body gs (reader-accum-new)]
+          (loop [j 0 b body gs (vs.analyzer/reader-accum-new)]
             (if (< j np)
               (let [g (esc-fresh (js-nth pnames j))]
-                (recur (+ j 1) (esc-subst b (js-nth pnames j) g) (reader-accum-push gs g)))
-              (loop [j 0 b b binds (reader-accum-new)]
+                (recur (+ j 1) (esc-subst b (js-nth pnames j) g) (vs.analyzer/reader-accum-push gs g)))
+              (loop [j 0 b b binds (vs.analyzer/reader-accum-new)]
                 (if (< j np)
                   (let [a (form-nth x (+ j 1)) g (js-nth gs j)]
                     (if (esc-sym-is? a c)
                       (recur (+ j 1) (esc-subst b (reader-symbol-name g) a) binds)
-                      (recur (+ j 1) b (reader-accum-push (reader-accum-push binds g) a))))
-                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b)))))))
+                      (recur (+ j 1) b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push binds g) a))))
+                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector binds) b)))))))
           (do (if (esc-trace?) (esc-trace! (str "inline " hn ": not hygienic")) nil) nil)))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
@@ -6529,10 +6528,10 @@
                      false)
               il (if cand (esc-inline-call x hn c lets scope ns) nil)]
           (if (nil? il)
-            (esc-l (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-inline (form-nth x j) c lets scope ns depth))) a)))
+            (esc-l (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-inline (form-nth x j) c lets scope ns depth))) a)))
             (esc-inline il c lets scope ns (+ depth 1))))))
     (if (form-vector? x)
-      (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-inline (form-nth x j) c lets scope ns depth))) a))))
+      (let [n (form-count x)] (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-inline (form-nth x j) c lets scope ns depth))) a))))
       x)))   ;; a map / set literal is not entered: a call there that receives c leaves c bare, and the let is refused
 ;; a value the cell map may hold: a literal, a local (no candidate), a keyword read of a local, a cell over one of those
 (defn esc-simple? [v]
@@ -6567,8 +6566,8 @@
         (>= ix 0) (form-nth locs ix)
         (= ix -1) (do (ua-refuse! "r10") x)
         (if (= (ua-hn x) "quote") true (= (ua-hn x) "syntax-quote")) (do (if (form-mentions? x c) (ua-refuse! "r11") nil) x)
-        :else (esc-l (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a)))))
-    (form-vector? x) (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a))))
+        :else (esc-l (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a)))))
+    (form-vector? x) (let [n (form-count x)] (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-sra-rw (form-nth x j) c m locs))) a))))
     (or (form-map? x) (form-set? x)) (do (if (form-mentions? x c) (ua-refuse! "r12") nil) x)
     :else x))
 ;; THE CELL MAP over the let `form`: the rewritten let, or nil when no binding qualifies
@@ -6602,18 +6601,18 @@
                 (let [_ (reset! ua-bad false)
                       m v
                       ne (zh-half (form-count m))
-                      locs (make-vector (loop [j 0 a (reader-accum-new)] (if (< j ne) (recur (+ j 1) (reader-accum-push a (esc-fresh c))) a)))
+                      locs (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j ne) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-fresh c))) a)))
                       cn (form-count cur)
                       ;; the forms after the binding: later inits, then the body — inlined, then rewritten
-                      bv2 (loop [j 0 a (reader-accum-new)]
+                      bv2 (loop [j 0 a (vs.analyzer/reader-accum-new)]
                             (if (< j cnb)
                               (if (= j ci)
-                                (recur (+ j 2) (loop [k 0 a a] (if (< k ne) (recur (+ k 1) (reader-accum-push (reader-accum-push a (form-nth locs k)) (form-nth m (+ (+ k k) 1)))) a)))
-                                (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth cbv j))
+                                (recur (+ j 2) (loop [k 0 a a] (if (< k ne) (recur (+ k 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth locs k)) (form-nth m (+ (+ k k) 1)))) a)))
+                                (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth cbv j))
                                                                   (if (> j ci) (esc-sra-rw (esc-inline (form-nth cbv (+ j 1)) c cur scope ns 0) c m locs) (form-nth cbv (+ j 1))))))
                               a))
-                      body (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth cur 0)) (make-vector bv2))]
-                             (if (< j cn) (recur (+ j 1) (reader-accum-push a (esc-sra-rw (esc-inline (form-nth cur j) c cur scope ns 0) c m locs))) a))]
+                      body (loop [j 2 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth cur 0)) (vs.analyzer/make-vector bv2))]
+                             (if (< j cn) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-sra-rw (esc-inline (form-nth cur j) c cur scope ns 0) c m locs))) a))]
                   (if (deref ua-bad)
                     (recur (+ i 2) off cur hit)
                     (recur (+ i 2) (+ off (- (+ ne ne) 2)) (esc-l body) true)))
@@ -6637,15 +6636,15 @@
 (defn esc-zh-loop [lp mods scope ns]
   (if (if (zh-on?) (if (> (js-length mods) 0) (not (esc-zh-shadowed? scope)) false) false)
     (let [h0 (deref zh-helpers) c0 (deref zh-caps-emitted) n0 (deref zh-n) v0 (deref zh-site-vars)
-          _ (reset! zh-hoist-lets (reader-accum-new))
-          z (zh-loop-site lp (make-vector (loop [i 0 a (reader-accum-new)]
-                                            (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (js-nth mods i))) a)))
+          _ (reset! zh-hoist-lets (vs.analyzer/reader-accum-new))
+          z (zh-loop-site lp (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                                            (if (< i (js-length mods)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (js-nth mods i))) a)))
                           ns)
           hl (deref zh-hoist-lets)
           _ (reset! zh-hoist-lets nil)]
       (if (if (nil? z) false (= (if (nil? h0) 0 (form-count h0)) (let [h1 (deref zh-helpers)] (if (nil? h1) 0 (form-count h1)))))
         (do (esc-trace! "zh loop: owned accumulator in place")
-            (if (> (js-length hl) 0) (make-list (accumulator-3 (reader-symbol "let") (make-vector hl) z)) z))
+            (if (> (js-length hl) 0) (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector hl) z)) z))
         (do (esc-trace! (if (nil? z) "zh loop: not linear, as written" "zh loop: needs a helper, as written"))
             (if (esc-trace?) (esc-trace! (str "zh loop handed " (pr-str lp))) nil)
             (reset! zh-helpers h0) (reset! zh-caps-emitted c0) (reset! zh-n n0) (reset! zh-site-vars v0) lp)))
@@ -6663,14 +6662,14 @@
           clean (loop [i c] (if (< i n) (if (ua-mentions? (form-nth x i) names) false (recur (+ i 1))) true))]
       (if (if clean (> c 1) false)
         (do (esc-trace! "try: the frame's value")
-            (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth x 0))
+            (vs.analyzer/make-list (mx-acc-onto (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth x 0))
                                                        (ua-block x 1 (- c 1) names (ua-exit (form-nth x (- c 1)) names scope ns) false scope ns))
                                     x c n)))
         (do (ua-refuse! "r16 try") x)))
     ;; ESC — ANY OTHER EXIT is a tail with no cells carried (ua-ltail, tv nil: a non-recur tail is read): a let / if / when
     ;; / do / case / cond as the frame's value is walked, where ua-read refused it as a special form (MEASURED 2026-12-07,
     ;; pair ae1f48cfdbd2cc1d: a cell map whose rewrite ends in a let refused `r1 let`)
-    (ua-mentions? x names) (ua-ltail x names (reader-accum-new) nil scope ns)
+    (ua-mentions? x names) (ua-ltail x names (vs.analyzer/reader-accum-new) nil scope ns)
     :else x))
 (defn ua-let-form [form uname scope ns]
   (let [sra (esc-sra-let form uname scope ns)]   ;; ESC: a map of cells only its keys read is its cells (below)
@@ -6708,24 +6707,24 @@
   (cond
     (esc-h8-wrap? x)
     (let [bv (form-nth x 1) nb (form-count bv) n (form-count x)
-          fs (loop [j 2 a (reader-accum-new)]
+          fs (loop [j 2 a (vs.analyzer/reader-accum-new)]
                (if (< j n)
-                 (recur (+ j 1) (reader-accum-push a (esc-unh8 (loop [i 0 f (form-nth x j)]
+                 (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-unh8 (loop [i 0 f (form-nth x j)]
                                                                  (if (< i nb)
                                                                    (recur (+ i 2) (esc-subst f (reader-symbol-name (form-nth bv i)) (form-nth bv (+ i 1))))
                                                                    f)))))
                  a))]
       (if (= n 3)
         (js-nth fs 0)
-        (esc-l (loop [j 0 a (accumulator-1 (reader-symbol "do"))]
-                 (if (< j (js-length fs)) (recur (+ j 1) (reader-accum-push a (js-nth fs j))) a)))))
+        (esc-l (loop [j 0 a (accumulator-1 (vs.analyzer/reader-symbol "do"))]
+                 (if (< j (js-length fs)) (recur (+ j 1) (vs.analyzer/reader-accum-push a (js-nth fs j))) a)))))
     (form-list? x)
     (let [hn (ua-hn x) n (form-count x)]
       (if (if (= hn "quote") true (= hn "syntax-quote"))
         x
-        (esc-l (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-unh8 (form-nth x j)))) a)))))
+        (esc-l (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-unh8 (form-nth x j)))) a)))))
     (form-vector? x)
-    (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-unh8 (form-nth x j)))) a))))
+    (let [n (form-count x)] (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (esc-unh8 (form-nth x j)))) a))))
     :else x))
 (defn ua-let-form1 [form uname scope ns]
   (if (if (= uname "let") (java-lowering? ns) false)
@@ -6734,7 +6733,7 @@
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
       (if (if (> nb 0) (esc-even? nb) false)
-        (let [names (loop [i 0 a (reader-accum-new)]
+        (let [names (loop [i 0 a (vs.analyzer/reader-accum-new)]
                       (if (< i nb)
                         (let [s (form-nth bv i)
                               v (form-nth bv (+ i 1))]
@@ -6742,14 +6741,14 @@
                                  (if (if (reader-symbol? s)
                                        (if (nil? (reader-symbol-ns s)) (ua-cell-init? v) false)
                                        false)
-                                   (reader-accum-push a (reader-symbol-name s))
+                                   (vs.analyzer/reader-accum-push a (reader-symbol-name s))
                                    a)))
                         a))
-              vols (loop [i 0 a (reader-accum-new)]
+              vols (loop [i 0 a (vs.analyzer/reader-accum-new)]
                      (if (< i nb)
                        (let [s (form-nth bv i) v (form-nth bv (+ i 1))]
                          (recur (+ i 2) (if (if (reader-symbol? s) (if (nil? (reader-symbol-ns s)) (if (ua-cell-init? v) (= (ua-hn v) "volatile!") false) false) false)
-                                          (reader-accum-push a (reader-symbol-name s))
+                                          (vs.analyzer/reader-accum-push a (reader-symbol-name s))
                                           a)))
                        a))]
           (if (if (> (js-length names) 0)
@@ -6764,8 +6763,8 @@
               (reset! ua-bad false)
               (reset! ua-vols vols)
               (let [form (esc-unh8 form)   ;; T8's wrappers undone in the let ESC reads (esc-unh8, above)
-                    bv2 (make-vector
-                          (loop [i 0 a (reader-accum-new) seen (reader-accum-new)]
+                    bv2 (vs.analyzer/make-vector
+                          (loop [i 0 a (vs.analyzer/reader-accum-new) seen (vs.analyzer/reader-accum-new)]
                             (if (< i nb)
                               (let [s (form-nth bv i)
                                     v (form-nth bv (+ i 1))
@@ -6774,16 +6773,16 @@
                                   (do (if (if (ua-names-has? seen (reader-symbol-name s)) true (ua-mentions? (form-nth v 1) names))
                                         (ua-refuse! "r13")
                                         nil)
-                                      (recur (+ i 2) (reader-accum-push (reader-accum-push a s) (form-nth v 1))
-                                             (reader-accum-push seen (reader-symbol-name s))))
+                                      (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a s) (form-nth v 1))
+                                             (vs.analyzer/reader-accum-push seen (reader-symbol-name s))))
                                   (do (if (if (ua-mentions? s names) true (ua-mentions? v names)) (ua-refuse! "r14") nil)
-                                      (recur (+ i 2) (reader-accum-push (reader-accum-push a s) v) seen))))
+                                      (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a s) v) seen))))
                               a)))
                     body (ua-block form 2 (- n 1) names (ua-exit (form-nth form (- n 1)) names scope ns) false scope ns)]
                 (if (deref ua-bad)
                   (do (esc-trace! (str "let refused, names " (js-length names) ", last " (ua-hn (form-nth form (- n 1))))) nil)
                   (do (esc-trace! (str "let rewritten, names " (js-length names) ", last " (ua-hn (form-nth form (- n 1)))))
-                      (make-list (accumulator-3 (reader-symbol "let") bv2 body))))))
+                      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") bv2 body))))))
             nil))
         nil))
     nil))
@@ -6848,12 +6847,12 @@
           fw (vs-analyze fw scope ns opts)  ;; (wasm/call …), (.m alias …), (wasm/deflayout …), (wasm/read …) (THE FOREIGN MODULES)
           qm (vs-analyze (mx-expand qm form scope ns) scope ns opts)  ;; (alias/m …), (ns/m …): a user macro (UP1 D2)
           cq
-          (vs-analyze (rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
+          (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
           (clj-core-head? head ns)
           (core-head-form form scope ns opts)  ;; (clojure.core/let …), (clojure.core/when …) (UP1 D3)
           (clj-test-head? head ns)             ;; (clojure.test/is …), (t/deftest …): clojure.test's macro
           (let [nm (reader-symbol-name head)]
-            (vs-analyze (rt-loc-macro (apply-macro nm (cljs-bare-head form)) form nm) scope ns opts))
+            (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro nm (cljs-bare-head form)) form nm) scope ns opts))
           (threading-dots? form)
           (vs-analyze (dots-form form scope ns) scope ns opts)
           (and uname (special-form-name? uname) (special-head-replaced? uname head ns))
@@ -7010,9 +7009,9 @@
 (def f1-helpers (atom nil))
 (def f1-sites (atom 0))
 (defn f1-acc-from [f from to]   ;; elements [from, to) of a form, as an accumulator
-  (loop [i from a (reader-accum-new)]
-    (if (< i to) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a)))
-(defn f1-locals0 [] (make-vector (reader-accum-new)))
+  (loop [i from a (vs.analyzer/reader-accum-new)]
+    (if (< i to) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth f i))) a)))
+(defn f1-locals0 [] (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
 (defn f1-local? [locals nm]
   (let [n (form-count locals)]
     (loop [i 0] (if (< i n) (if (= (form-nth locals i) nm) true (recur (+ i 1))) false))))
@@ -7124,8 +7123,8 @@
     (if (if (nil? old) false (or (= old v) (= old "unknown")))
       nil
       (let [cur (deref f1-verdicts)
-            a (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
-        (reset! f1-verdicts (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "unknown"))))))
+            a (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
+        (reset! f1-verdicts (vs.analyzer/make-list (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 q (if (nil? old) v "unknown"))))))
         nil))))
 ;; the verdict for CALLING the var named q
 ;; RACE-NK FLAT U4b: vs.core/rt-typed-t — a record's or a deftype's map with its type mark, the body of the T--vs-new a
@@ -7230,15 +7229,15 @@
                   (if (f1-core-head? h (reader-symbol-name h) (f1-locals0) ns)
                     (if (reader-symbol? (form-nth x 1)) (= (reader-symbol-name (form-nth x 1)) acc) false)
                     false))]
-        (make-list (loop [i 0 a (reader-accum-new)]
+        (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                      (if (< i n)
-                       (recur (+ i 1) (reader-accum-push a (if (if hit (= i 0) false)
+                       (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (if hit (= i 0) false)
                                                              (vs.reader-host/sym m "clojure.core")
                                                              (f1-tl-rewrite (form-nth x i) acc ns))))
                        a))))
     (form-vector? x)
-      (make-vector (loop [i 0 a (reader-accum-new)]
-                     (if (< i (form-count x)) (recur (+ i 1) (reader-accum-push a (f1-tl-rewrite (form-nth x i) acc ns))) a)))
+      (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                     (if (< i (form-count x)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (f1-tl-rewrite (form-nth x i) acc ns))) a)))
     :else x))
 ;; the verdict for RF called as a transient-local fold's step: RF a bare name of a unit defn of ONE arity [acc x] and
 ;; one body (not dynamic, not a macro, no local of the name, no with-redefs of it), its body read through f1-tl-rewrite
@@ -7256,7 +7255,7 @@
                         (f6-row-defn-parts (form-nth e 1))))
               ps (if (nil? parts) nil (form-nth parts 0))]
           (if (if (nil? ps) false (if (= (form-count ps) 2) (reader-symbol? (form-nth ps 0)) false))
-            (f1-fn-purity (make-list (accumulator-3 (vs.reader-host/sym "fn" "clojure.core") ps
+            (f1-fn-purity (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "fn" "clojure.core") ps
                                                     (f1-tl-rewrite (form-nth parts 1) (reader-symbol-name (form-nth ps 0)) ns)))
                           1 locals ns)
             "unknown"))))
@@ -7458,8 +7457,8 @@
     (if (if (nil? old) false (or (= old v) (= old "heavy")))
       nil
       (let [cur (deref par-lights)
-            a (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
-        (reset! par-lights (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "heavy"))))))
+            a (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
+        (reset! par-lights (vs.analyzer/make-list (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 q (if (nil? old) v "heavy"))))))
         nil))))
 (defn par-light-core? [nm]
   (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "quot") (= nm "rem") (= nm "mod") (= nm "inc") (= nm "dec")
@@ -7538,7 +7537,7 @@
                       attr (cond (form-map? a2) a2
                                  (if (and (js-string? a2) (not (reader-symbol? a2))) (if (> n 3) (form-map? (form-nth form 3)) false) false) (form-nth form 3)
                                  :else nil)
-                      rebind (or (f1-meta-rebind? (reader-symbol-meta-form nmf))
+                      rebind (or (f1-meta-rebind? (vs.analyzer/reader-symbol-meta-form nmf))
                                  (if (or (= hn "defn") (= hn "defn-")) (f1-meta-rebind? attr) false))]
                   (cond
                     (or (= hn "defn") (= hn "defn-"))
@@ -7567,8 +7566,8 @@
         (let [s (form-nth form i)]
           (recur (+ i 1)
                  (if (form-list? s)
-                   (make-list (reader-accum-push (f1-acc-from s 0 (form-count s)) acc))
-                   (make-list (reader-accum-push (reader-accum-push (reader-accum-new) s) acc)))))
+                   (vs.analyzer/make-list (vs.analyzer/reader-accum-push (f1-acc-from s 0 (form-count s)) acc))
+                   (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) s) acc)))))
         acc))))
 (defn f1-thread-form? [f locals ns]
   (if (if (form-list? f) (> (form-count f) 1) false)
@@ -7715,7 +7714,7 @@
 ;; the vector form v reversed
 (defn f1-rev [v]
   (let [n (form-count v)]
-    (make-vector (loop [i (- n 1) a (reader-accum-new)] (if (< i 0) a (recur (- i 1) (reader-accum-push a (form-nth v i))))))))
+    (vs.analyzer/make-vector (loop [i (- n 1) a (vs.analyzer/reader-accum-new)] (if (< i 0) a (recur (- i 1) (vs.analyzer/reader-accum-push a (form-nth v i))))))))
 ;; TATWD U3 (lane D3): a transducer form's steps [kinds fns] in the order an element meets them — one step (… f) of
 ;; map / filter / remove / keep, or (comp step…) of them, every head clojure.core's — else nil (the transduce arm's own
 ;; reading of its XF)
@@ -7724,19 +7723,19 @@
     (if (nil? one)
       (if (if (form-list? xf) (if (> (form-count xf) 1) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
         (let [nx (form-count xf)]
-          (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+          (loop [i 1 ks (vs.analyzer/reader-accum-new) gs (vs.analyzer/reader-accum-new)]
             (if (< i nx)
               (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                 (if (nil? kd)
                   nil
-                  (recur (+ i 1) (reader-accum-push ks kd) (reader-accum-push gs (form-nth (form-nth xf i) 1)))))
-              (make-vector (accumulator-2 (make-vector ks) (make-vector gs))))))
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push ks kd) (vs.analyzer/reader-accum-push gs (form-nth (form-nth xf i) 1)))))
+              (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector ks) (vs.analyzer/make-vector gs))))))
         nil)
-      (make-vector (accumulator-2 (make-vector (accumulator-1 one)) (make-vector (accumulator-1 (form-nth xf 1))))))))
+      (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 one)) (vs.analyzer/make-vector (accumulator-1 (form-nth xf 1))))))))
 ;; accumulator a with every element of the form v pushed onto it, in order
 (defn f1-acc-into [a v]
   (let [n (form-count v)]
-    (loop [i 0 a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth v i))) a))))
+    (loop [i 0 a a] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth v i))) a))))
 ;; is c (eduction XF… X) or (sequence XF X), spelled through clojure.core's names
 (defn f1-view-call? [c locals ns]
   (if (form-list? c)
@@ -7760,7 +7759,7 @@
   (let [c (form-nth f 3)
         nc (form-count c)
         sq (= (reader-symbol-name (form-nth c 0)) "sequence")
-        parts (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+        parts (loop [i 1 ks (vs.analyzer/reader-accum-new) gs (vs.analyzer/reader-accum-new)]
                 (if (< i (- nc 1))
                   (let [p (f1-xf-steps (form-nth c i) locals ns)]
                     (if (nil? p)
@@ -7768,7 +7767,7 @@
                       (recur (+ i 1)
                              (f1-acc-into ks (form-nth p 0))
                              (f1-acc-into gs (form-nth p 1)))))
-                  (make-vector (accumulator-2 (make-vector ks) (make-vector gs)))))]
+                  (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector ks) (vs.analyzer/make-vector gs)))))]
     (if (nil? parts)
       (do (f1-why-xs-off! (form-nth c 1) locals ns) nil)
       (let [gs (form-nth parts 1)
@@ -7783,7 +7782,7 @@
             ;; eduction shape (THE FOLD ROUTE), and an unqualified + kept arm 2's long loop (P3) off it. MEASURED before
             ;; (shipped pair fa6ad04c, one thread, a 1,000-long vector): (reduce + 0 (map inc v)) 1,222 ns and 1.64 allocations
             ;; an element; the same site with VS_F6=0, which never takes this shape, 173 / 0.007
-            (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
+            (vs.analyzer/make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
             (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad))) nil)))))))
 ;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
 ;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
@@ -7795,16 +7794,16 @@
     (let [h (form-nth f 0)
           t (form-nth f 1)]
       (if (if (reader-symbol? h) (= (reader-symbol-name h) "into") false)
-        (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+        (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (vs.analyzer/reader-form-meta-form t)) false) false)
           (if (f1-core-head? h "into" locals ns)
             (if (nil? (f1-xf-steps (form-nth f 2) locals ns))
               nil
-              (make-list (accumulator-2
+              (vs.analyzer/make-list (accumulator-2
                            (vs.reader-host/sym "persistent!" "clojure.core")
-                           (make-list (accumulator-5 (vs.reader-host/sym "transduce" "clojure.core")
+                           (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "transduce" "clojure.core")
                                                      (form-nth f 2)
                                                      (vs.reader-host/sym "conj!" "clojure.core")
-                                                     (make-list (accumulator-2 (vs.reader-host/sym "transient" "clojure.core") t))
+                                                     (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "transient" "clojure.core") t))
                                                      (form-nth f 3))))))
             nil)
           nil)
@@ -7828,7 +7827,7 @@
                      (let [ks (form-nth p 0) gs (form-nth p 1) m (form-count ks)]
                        (loop [j 0 a acc]
                          (if (< j m)
-                           (recur (+ j 1) (make-list (accumulator-3 (vs.reader-host/sym (form-nth ks j) "clojure.core")
+                           (recur (+ j 1) (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym (form-nth ks j) "clojure.core")
                                                                     (form-nth gs j) a)))
                            a))))))
           acc)))
@@ -7884,25 +7883,25 @@
       (f1-view-site f locals ns)
       (if (= n 4) (f1-core-head? h "reduce" locals ns) false)
       (let [ch (loop [c (form-nth f 3)
-                      ks (reader-accum-new)
-                      gs (reader-accum-new)
+                      ks (vs.analyzer/reader-accum-new)
+                      gs (vs.analyzer/reader-accum-new)
                       m 0]
                  (let [c (if (f1-any-thread-form? c locals ns)
                            (f1-thread-last-expand c)
                            c)
                        kd (f1-step-kind-x c 3 locals ns)]
                    (if (nil? kd)
-                     (make-vector (accumulator-4 (make-vector ks)
-                                                 (make-vector gs) c m))
-                     (recur (form-nth c 2) (reader-accum-push ks kd)
-                            (reader-accum-push gs (form-nth c 1)) (+ m 1)))))
+                     (vs.analyzer/make-vector (accumulator-4 (vs.analyzer/make-vector ks)
+                                                 (vs.analyzer/make-vector gs) c m))
+                     (recur (form-nth c 2) (vs.analyzer/reader-accum-push ks kd)
+                            (vs.analyzer/reader-accum-push gs (form-nth c 1)) (+ m 1)))))
             gs (form-nth ch 1)
             m (form-nth ch 3)]
         (if (= m 0)
           ;; the step-less reduce: an F1 site only under c9-inner (C9's rerun), for a numeric reducer F
           (let [F (f1-nored-f (form-nth f 1) locals ns)]
             (if (f1-c9-stepless-f? F)
-              (make-vector (accumulator-6 "reduce" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new))
+              (vs.analyzer/make-vector (accumulator-6 "reduce" F (form-nth f 2) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                                           (form-nth ch 2)))
               nil))
           (let [bad (loop [i 0]
@@ -7915,7 +7914,7 @@
                           i)
                         nil))]
             (if (nil? bad)
-              (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2)
+              (vs.analyzer/make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2)
                                           (f1-rev (form-nth ch 0)) (f1-rev gs)
                                           (form-nth ch 2)))
               (do
@@ -7932,28 +7931,28 @@
                        false)
                    (let [nx (form-count xf)]
                      (loop [i 1
-                            ks (reader-accum-new)
-                            gs (reader-accum-new)]
+                            ks (vs.analyzer/reader-accum-new)
+                            gs (vs.analyzer/reader-accum-new)]
                        (if (< i nx)
                          (let [kd (f1-step-kind-x (form-nth xf i) 2 locals ns)]
                            (if (nil? kd)
                              (do
                                (f1-why-step-off! (form-nth xf i) locals ns)
                                nil)
-                             (recur (+ i 1) (reader-accum-push ks kd)
-                                    (reader-accum-push gs
+                             (recur (+ i 1) (vs.analyzer/reader-accum-push ks kd)
+                                    (vs.analyzer/reader-accum-push gs
                                                        (form-nth (form-nth xf i)
                                                                  1)))))
-                         (make-vector (accumulator-2 (make-vector ks)
-                                                     (make-vector gs))))))
+                         (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector ks)
+                                                     (vs.analyzer/make-vector gs))))))
                    nil)
-                 (make-vector (accumulator-2 (make-vector (accumulator-1 one))
-                                             (make-vector (accumulator-1 (form-nth xf 1))))))]
+                 (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 one))
+                                             (vs.analyzer/make-vector (accumulator-1 (form-nth xf 1))))))]
         (if (nil? xs)
           (do
             (f1-why-xs-off! xf locals ns)
             nil)
-          (make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
+          (vs.analyzer/make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
                                       (form-nth xs 0) (form-nth xs 1)
                                       (form-nth f 4)))))
       :else nil)))
@@ -8049,11 +8048,11 @@
 ;; f's elements walked: an accumulator of all of f, or nil when none changed (so an unchanged form keeps its locations)
 (defn f1-walk-kids [f locals ns top]
   (let [n (form-count f)]
-    (loop [i 0 changed false acc (reader-accum-new)]
+    (loop [i 0 changed false acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [x (form-nth f i)
               w (f1-walk x locals ns top)]
-          (recur (+ i 1) (if (nil? w) changed true) (reader-accum-push acc (if (nil? w) x w))))
+          (recur (+ i 1) (if (nil? w) changed true) (vs.analyzer/reader-accum-push acc (if (nil? w) x w))))
         (if changed acc nil)))))
 ;; x walked, x itself when unchanged
 (defn f1-walk-or [x locals ns top]
@@ -8130,7 +8129,7 @@
           (let [p (form-nth (form-nth form 2) 0)]
             (if (or (not (reader-symbol? p))
                     (= (reader-symbol-name p) "&")
-                    (not (nil? (reader-symbol-meta-form p))))
+                    (not (nil? (vs.analyzer/reader-symbol-meta-form p))))
               false
               (loop [i 3 t 0]
                 (if (< i n)
@@ -8215,7 +8214,7 @@
 (defn f6-pa-cap! [rf ns]
   (let [capname (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name rf) "__f6cap")
         seen (if (nil? (deref f6-pa-emitted))
-               (make-vector (reader-accum-new))
+               (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                (deref f6-pa-emitted))
         has (loop [j 0]
               (if (< j (form-count seen))
@@ -8231,13 +8230,13 @@
                   ;; same-file references resolve only against defs the session
                   ;; has already compiled); f1-acc-from (K 233) rebuilds the
                   ;; accum from seen's elements instead — same vector result.
-                  (make-vector (reader-accum-push
+                  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push
                                  (f1-acc-from seen 0 (form-count seen)) capname)))
           (let [cur (deref f1-helpers)
                 a (if (nil? cur)
-                    (reader-accum-push (reader-accum-new) (reader-symbol "do"))
+                    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "do"))
                     (f1-acc-from cur 0 (form-count cur)))]
-            (reset! f1-helpers (make-list (reader-accum-push a (vs.macros/f6-cap-defn rf)))))
+            (reset! f1-helpers (vs.analyzer/make-list (vs.analyzer/reader-accum-push a (vs.macros/f6-cap-defn rf)))))
           nil))))
 
 ;; ── F6 ROUTE U — a hinted site whose combiner is a USER merge fn (HINTS, 2026-11-14) ──
@@ -8266,10 +8265,10 @@
 ;; producer offer and then the F1 lowering, byte-for-byte. AT MOST 7 FIXED PARAMS throughout
 ;; (macros.vs -agg-extract-3): f6-route-u packs the site into its SPEC, as f1-emit hands it over.
 
-(defn f6u-l2 [a b] (make-list (accumulator-2 a b)))
-(defn f6u-l3 [a b c] (make-list (accumulator-3 a b c)))
-(defn f6u-l4 [a b c d] (make-list (accumulator-4 a b c d)))
-(defn f6u-l6 [a b c d e f] (make-list (accumulator-6 a b c d e f)))
+(defn f6u-l2 [a b] (vs.analyzer/make-list (accumulator-2 a b)))
+(defn f6u-l3 [a b c] (vs.analyzer/make-list (accumulator-3 a b c)))
+(defn f6u-l4 [a b c d] (vs.analyzer/make-list (accumulator-4 a b c d)))
+(defn f6u-l6 [a b c d e f] (vs.analyzer/make-list (accumulator-6 a b c d e f)))
 
 (defn f6u-def-ent [qname]
   ;; the agg-defs entry [qname form flags] of a qualified name, or nil
@@ -8321,12 +8320,12 @@
           (let [xf (vs.macros/f6-xf-spell (form-nth spec 3) (form-nth spec 4))]
             (if (or (nil? xf) (= xf "refuse"))
               nil
-              (let [c (reader-symbol "c--vs-u")
+              (let [c (vs.analyzer/reader-symbol "c--vs-u")
                     step (if (= xf "none")
                            c
                            (f6u-l3 (vs.reader-host/sym "sequence" "clojure.core") xf c))
-                    slice-fn (f6u-l3 (reader-symbol "fn")
-                                     (make-vector (accumulator-1 c))
+                    slice-fn (f6u-l3 (vs.analyzer/reader-symbol "fn")
+                                     (vs.analyzer/make-vector (accumulator-1 c))
                                      (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core")
                                              (f6u-l4 (vs.reader-host/sym "reduce" "clojure.core")
                                                      f init step)))]
@@ -8338,8 +8337,8 @@
                                 hint slice-fn
                                 (f6u-l3 (vs.reader-host/sym "prog-h-fold-slices-of" "vs.core") nil x)
                                 (form-nth init 1)
-                                (f6u-l3 (reader-symbol "fn")
-                                        (make-vector (reader-accum-new))
+                                (f6u-l3 (vs.analyzer/reader-symbol "fn")
+                                        (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                                         (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core") orig))))))))))))
 
 ;; THE CAPTURE THAT BOXES (perf-B 2026-11-27): does the form g mention a name the site's locals bind (over-approximated: a
@@ -8375,17 +8374,17 @@
         init (if two 0 (f1-walk-or (form-nth site 2) locals ns top))
         fns0 (form-nth site 4)
         nf (form-count fns0)
-        fns (make-vector (loop [i 0 a (reader-accum-new)] (if (< i nf) (recur (+ i 1) (reader-accum-push a (f1-walk-or (form-nth fns0 i) locals ns top))) a)))
+        fns (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i nf) (recur (+ i 1) (vs.analyzer/reader-accum-push a (f1-walk-or (form-nth fns0 i) locals ns top))) a)))
         x (f1-walk-or (form-nth site 5) locals ns top)
-        direct (make-vector (loop [i 0 a (reader-accum-push (reader-accum-new) (f1-direct? f locals ns))]
-                              (if (< i nf) (recur (+ i 1) (reader-accum-push a (f1-direct? (form-nth fns i) locals ns))) a)))
+        direct (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (f1-direct? f locals ns))]
+                              (if (< i nf) (recur (+ i 1) (vs.analyzer/reader-accum-push a (f1-direct? (form-nth fns i) locals ns))) a)))
         ;; B3: each fn's defn form from the agg defs table, F first then the steps, parallel to
         ;; direct — the bodies vector the spec's ninth element carries to vs.macros (false where
         ;; a body may not be taken: not direct, not the site's own namespace's, flagged, misshapen
         ;; or past THE INLINER's size budget, f1-step-body).
-        bodies (make-vector (loop [i 0 a (reader-accum-new)]
+        bodies (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
                               (if (<= i nf)
-                                (recur (+ i 1) (reader-accum-push a (f1-step-body (if (= i 0) f (form-nth fns (- i 1))) (form-nth direct i) ns)))
+                                (recur (+ i 1) (vs.analyzer/reader-accum-push a (f1-step-body (if (= i 0) f (form-nth fns (- i 1))) (form-nth direct i) ns)))
                                 a)))
         k (+ (deref f1-sites) 1)
         _ (reset! f1-sites k)
@@ -8398,7 +8397,7 @@
                                        false))))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
-        spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
+        spec (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
         ;; F6 P-A (W8 §4.2): the site is offered to the producer before the F1 lowering; a
         ;; refusal (nil) leaves the lowering byte-for-byte. No offer when arm 1's helper is
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
@@ -8416,8 +8415,8 @@
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
-                                          (make-vector (accumulator-6 mode f init (form-nth site 3) fns x))
-                                          (reader-form-meta-form orig))
+                                          (vs.analyzer/make-vector (accumulator-6 mode f init (form-nth site 3) fns x))
+                                          (vs.analyzer/reader-form-meta-form orig))
                     u))
                 nil)
         uhint (let [h (if (reader-symbol? f) (vs.macros/f6-hint f) nil)]
@@ -8427,7 +8426,7 @@
                                    nil))
         r (if (nil? fused)
             (vs.macros/auto-walk-fold spec)
-            (make-vector (accumulator-2 (if (reader-symbol? f)
+            (vs.analyzer/make-vector (accumulator-2 (if (reader-symbol? f)
                                           (vs.macros/f6-identity-wrap (if (nil? uhint) (vs.macros/f6-descriptor f) (vs.macros/f6-descriptor-u f uhint)) fused orig)
                                           fused)
                                         false)))
@@ -8435,9 +8434,9 @@
     (if (form-list? hdef)
       (let [cur (deref f1-helpers)
             a (if (nil? cur)
-                (reader-accum-push (reader-accum-new) (reader-symbol "do"))
+                (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "do"))
                 (f1-acc-from cur 0 (form-count cur)))]
-        (reset! f1-helpers (make-list (reader-accum-push a hdef))))
+        (reset! f1-helpers (vs.analyzer/make-list (vs.analyzer/reader-accum-push a hdef))))
       nil)
     (form-nth r 0)))
 ;; f walked: the rewritten form, nil when nothing in it changed. Not entered: a quoted / no-fuse / ns form
@@ -8461,13 +8460,13 @@
   (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "transduce" locals ns) false)
     (let [F (form-nth f 2)
           sym? (reader-symbol? F)
-          fb (if sym? F (reader-symbol "f__vs-f1t"))
+          fb (if sym? F (vs.analyzer/reader-symbol "f__vs-f1t"))
           ;; THE IDENTITY IN PLACE (perf-B 2026-11-27): clojure.core's + / * of nothing is 0 / 1 — the literal, so the site
           ;; seeds its accumulator in place (THE LITERAL SEED IN PLACE) instead of from a (F) call's box. MEASURED before
           ;; (pair 19778dc7, n = 100,000): (transduce xf + coll) 670 ns / 0.97 allocations an element, (transduce xf + 0 coll) 14 / 0
           ident (if sym? (cond (f1-core-head? F "+" locals ns) 0 (f1-core-head? F "*" locals ns) 1 :else nil) nil)
-          inner (make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (if (nil? ident) (make-list (accumulator-1 fb)) ident) (form-nth f 3)))
-          g (if sym? inner (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 fb F)) inner)))]
+          inner (vs.analyzer/make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (if (nil? ident) (vs.analyzer/make-list (accumulator-1 fb)) ident) (form-nth f 3)))
+          g (if sym? inner (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 fb F)) inner)))]
       (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))
     nil))
 ;; THE PLAIN INTO (perf-B 2026-11-26): (into [] CHAIN) — CHAIN map / filter / remove / keep steps, a ->> or an x>> of them,
@@ -8481,21 +8480,21 @@
     (let [t (form-nth f 1)
           c0 (form-nth f 2)
           c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
-      (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
-        (let [ch (loop [c c ks (reader-accum-new) gs (reader-accum-new) m 0]
+      (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (vs.analyzer/reader-form-meta-form t)) false) false)
+        (let [ch (loop [c c ks (vs.analyzer/reader-accum-new) gs (vs.analyzer/reader-accum-new) m 0]
                    (let [kd (f1-step-kind-x c 3 locals ns)]
                      (if (nil? kd)
-                       (make-vector (accumulator-4 (make-vector ks) (make-vector gs) c m))
-                       (recur (form-nth c 2) (reader-accum-push ks (form-nth c 0)) (reader-accum-push gs (form-nth c 1)) (+ m 1)))))
+                       (vs.analyzer/make-vector (accumulator-4 (vs.analyzer/make-vector ks) (vs.analyzer/make-vector gs) c m))
+                       (recur (form-nth c 2) (vs.analyzer/reader-accum-push ks (form-nth c 0)) (vs.analyzer/reader-accum-push gs (form-nth c 1)) (+ m 1)))))
               heads (form-nth ch 0) gs (form-nth ch 1) x (form-nth ch 2) m (form-nth ch 3)]
           (if (= m 0)
             nil
             (if (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) false) true))
-              (let [xf (make-list (loop [i (- m 1) acc (accumulator-1 (vs.reader-host/sym "comp" "clojure.core"))]
+              (let [xf (vs.analyzer/make-list (loop [i (- m 1) acc (accumulator-1 (vs.reader-host/sym "comp" "clojure.core"))]
                                     (if (>= i 0)
-                                      (recur (- i 1) (reader-accum-push acc (make-list (accumulator-2 (form-nth heads i) (form-nth gs i)))))
+                                      (recur (- i 1) (vs.analyzer/reader-accum-push acc (vs.analyzer/make-list (accumulator-2 (form-nth heads i) (form-nth gs i)))))
                                       acc)))
-                    g (make-list (accumulator-4 (form-nth f 0) t xf x))]
+                    g (vs.analyzer/make-list (accumulator-4 (form-nth f 0) t xf x))]
                 (if (nil? (f1-into-form g locals ns)) nil g))
               nil)))
         nil))
@@ -8524,38 +8523,38 @@
     (let [h (form-nth f 0)
           n (form-count f)
           rsym (vs.reader-host/sym "reduce" "clojure.core")
-          fnsym (reader-symbol "fn")
+          fnsym (vs.analyzer/reader-symbol "fn")
           a (vs.reader-host/sym "a__vs-f1s" nil)
           x (vs.reader-host/sym "x__vs-f1s" nil)
           r (vs.reader-host/sym "r__vs-f1s" nil)
           site-ok? (fn [g] (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false))]
       (cond
         (if (= n 2) (if (f1-core-head? h "count" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
-        (let [g (make-list (accumulator-4 rsym
-                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
-                                                                    (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+        (let [g (vs.analyzer/make-list (accumulator-4 rsym
+                                          (vs.analyzer/make-list (accumulator-3 fnsym (vs.analyzer/make-vector (accumulator-2 a x))
+                                                                    (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
                                           0 (form-nth f 1)))]
           (if (site-ok? g) g nil))
         (if (= n 2) (if (f1-core-head? h "first" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
-        (let [g (make-list (accumulator-4 rsym
-                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
-                                                                    (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") x))))
+        (let [g (vs.analyzer/make-list (accumulator-4 rsym
+                                          (vs.analyzer/make-list (accumulator-3 fnsym (vs.analyzer/make-vector (accumulator-2 a x))
+                                                                    (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") x))))
                                           nil (form-nth f 1)))]
           (if (site-ok? g) g nil))
         (if (= n 3) (if (f1-core-head? h "some" locals ns) (f1-chain-arg? (form-nth f 2) locals ns) false) false)
         (let [P (form-nth f 1)
               bind? (not (or (reader-symbol? P) (f1-fn-lit-form? P)))
               pv (if bind? (vs.reader-host/sym "p__vs-f1s" nil) P)
-              g (make-list (accumulator-4 rsym
-                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
-                                                                    (make-list (accumulator-3 (reader-symbol "let")
-                                                                                              (make-vector (accumulator-2 r (make-list (accumulator-2 pv x))))
-                                                                                              (make-list (accumulator-4 (reader-symbol "if") r
-                                                                                                                        (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") r))
+              g (vs.analyzer/make-list (accumulator-4 rsym
+                                          (vs.analyzer/make-list (accumulator-3 fnsym (vs.analyzer/make-vector (accumulator-2 a x))
+                                                                    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                                                              (vs.analyzer/make-vector (accumulator-2 r (vs.analyzer/make-list (accumulator-2 pv x))))
+                                                                                              (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") r
+                                                                                                                        (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") r))
                                                                                                                         nil))))))
                                           nil (form-nth f 2)))]
           (if (site-ok? g)
-            (if bind? (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 pv P)) g)) g)
+            (if bind? (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 pv P)) g)) g)
             nil))
         :else nil))
     nil))
@@ -8572,24 +8571,24 @@
               a (vs.reader-host/sym "a__vs-f1r" nil)
               x (vs.reader-host/sym "x__vs-f1r" nil)
               r (vs.reader-host/sym "r__vs-f1r" nil)
-              idq (fn [p q] (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") p q)))
-              wrap (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
-                                             (make-list (accumulator-4 (reader-symbol "if") (idq a u) x
-                                                                       (make-list (accumulator-3 fb a x))))))
-              inner (make-list (accumulator-4 (form-nth f 0) wrap u c0))
-              body (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 r inner))
-                                             (make-list (accumulator-4 (reader-symbol "if") (idq r u)
-                                                                       (make-list (accumulator-1 fb)) r))))
-              seed (make-list (accumulator-1 (vs.reader-host/sym "rt-accnew" "vs.core")))
-              binds (if sym? (make-vector (accumulator-2 u seed)) (make-vector (accumulator-4 fb F u seed)))
-              g (make-list (accumulator-3 (reader-symbol "let") binds body))]
+              idq (fn [p q] (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") p q)))
+              wrap (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 a x))
+                                             (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (idq a u) x
+                                                                       (vs.analyzer/make-list (accumulator-3 fb a x))))))
+              inner (vs.analyzer/make-list (accumulator-4 (form-nth f 0) wrap u c0))
+              body (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 r inner))
+                                             (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (idq r u)
+                                                                       (vs.analyzer/make-list (accumulator-1 fb)) r))))
+              seed (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "rt-accnew" "vs.core")))
+              binds (if sym? (vs.analyzer/make-vector (accumulator-2 u seed)) (vs.analyzer/make-vector (accumulator-4 fb F u seed)))
+              g (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") binds body))]
           (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false)
             (if (f1-view-call? c0 locals ns)
               g
               ;; THE FIRST-ELEMENT FLAG (macros.vs -f1-flag): the site over the marker INIT vs.f1/first--mark, which f1-emit
               ;; reads as mode "reduce2" — the loop seeds its accumulator from the first element under a flag. A symbol, read
               ;; by name and namespace: a marker that ever escaped F1 is an unresolved name, a compile error, never a value
-              (make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/sym "first--mark" "vs.f1") c0)))
+              (vs.analyzer/make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/sym "first--mark" "vs.f1") c0)))
             nil))))
     nil))
 ;; is x the two-arity reduce's marker INIT (f1-reduce2). MEASURED, pair 12bd41cc: a keyword marker compared with = against
@@ -8631,10 +8630,10 @@
 (defn par-s [nm] (vs.reader-host/sym nm nil))
 (defn par-c [nm] (vs.reader-host/sym nm "clojure.core"))
 (defn par-v [nm] (vs.reader-host/sym nm "vs.core"))
-(defn par-l2 [a b] (make-list (accumulator-2 a b)))
-(defn par-l3 [a b c] (make-list (accumulator-3 a b c)))
-(defn par-l4 [a b c d] (make-list (accumulator-4 a b c d)))
-(defn par-l6 [a b c d e f] (make-list (accumulator-6 a b c d e f)))
+(defn par-l2 [a b] (vs.analyzer/make-list (accumulator-2 a b)))
+(defn par-l3 [a b c] (vs.analyzer/make-list (accumulator-3 a b c)))
+(defn par-l4 [a b c d] (vs.analyzer/make-list (accumulator-4 a b c d)))
+(defn par-l6 [a b c d e f] (vs.analyzer/make-list (accumulator-6 a b c d e f)))
 (defn par-t [nm k] (par-s (str "par__" nm k)))
 ;; does x name a var outside clojure.* (a program defn): the element is heavy enough for one-element slices
 (defn par-heavy? [x locals ns]
@@ -8662,7 +8661,7 @@
   (if (par-partition? x locals ns)
     (let [pn (par-t "pn" k) pv (par-t "pv" k)]
       (par-l3 (par-s "let")
-              (make-vector (accumulator-4 pn (f1-walk-or (form-nth x 1) locals ns top)
+              (vs.analyzer/make-vector (accumulator-4 pn (f1-walk-or (form-nth x 1) locals ns top)
                                           pv (f1-walk-or (form-nth x 2) locals ns top)))
               (par-l4 (par-s "if")
                       (par-l4 (par-s "if") (par-l2 (par-v "prog-h-fold-counted?") pv) (par-l2 (par-c "pos-int?") pn) nil)
@@ -8670,7 +8669,7 @@
                       (par-l3 (par-c "partition-all") pn pv))))
     (f1-walk-or x locals ns top)))
 (defn par-locals [locals a b c d]
-  (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push
     (f1-acc-from locals 0 (form-count locals)) a) b) c) d)))
 ;; F1's lowering of an inner site, never wrapped by PAR
 (defn par-inner-emit [site locals ns top orig]
@@ -8710,9 +8709,9 @@
     false))
 ;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
 (defn par-go [ps mn]
-  (par-l4 (par-s "if") (make-list (accumulator-1 (par-v "prog-h-worker?")))
+  (par-l4 (par-s "if") (vs.analyzer/make-list (accumulator-1 (par-v "prog-h-worker?")))
           nil
-          (par-l4 (par-s "if") (par-l3 (par-s "<") (make-list (accumulator-1 (par-v "prog--available-processors--0"))) 2)
+          (par-l4 (par-s "if") (par-l3 (par-s "<") (vs.analyzer/make-list (accumulator-1 (par-v "prog--available-processors--0"))) 2)
                   nil
                   (par-l4 (par-s "if") (par-l2 (par-v "prog-h-fold-counted?") ps)
                           (par-l3 (par-s "<") mn (par-l2 (par-c "count") ps))
@@ -8722,8 +8721,8 @@
   (let [pn (par-t "sn" k) pw (par-t "sw" k)]
     (par-l3 (par-v "split") ps
             (par-l3 (par-s "let")
-                    (make-vector (accumulator-4 pn (par-l2 (par-c "count") ps)
-                                                pw (par-l3 (par-c "*") 4 (make-list (accumulator-1 (par-v "prog--available-processors--0"))))))
+                    (vs.analyzer/make-vector (accumulator-4 pn (par-l2 (par-c "count") ps)
+                                                pw (par-l3 (par-c "*") 4 (vs.analyzer/make-list (accumulator-1 (par-v "prog--available-processors--0"))))))
                     (par-l4 (par-s "if") (par-l3 (par-s "<") pn 65)
                             1
                             (par-l3 (par-c "quot") (par-l3 (par-s "+") pn (par-l3 (par-c "-") pw 1)) pw))))))
@@ -8731,12 +8730,12 @@
 ;; unwraps it and stops)
 (defn par-rf [fx k]
   (let [pa (par-t "a" k) pp (par-t "p" k) pn (par-t "n" k) pj (par-t "j" k) pb (par-t "b" k) pr (par-t "r" k)]
-    (par-l3 (par-s "fn") (make-vector (accumulator-2 pa pp))
-            (par-l3 (par-s "let") (make-vector (accumulator-2 pn (par-l2 (par-c "count") pp)))
-                    (par-l3 (par-s "loop") (make-vector (accumulator-4 pj 0 pb pa))
+    (par-l3 (par-s "fn") (vs.analyzer/make-vector (accumulator-2 pa pp))
+            (par-l3 (par-s "let") (vs.analyzer/make-vector (accumulator-2 pn (par-l2 (par-c "count") pp)))
+                    (par-l3 (par-s "loop") (vs.analyzer/make-vector (accumulator-4 pj 0 pb pa))
                             (par-l4 (par-s "if") (par-l3 (par-s "<") pj pn)
                                     (par-l3 (par-s "let")
-                                            (make-vector (accumulator-2 pr (par-l3 fx pb (par-l3 (par-c "nth") pp pj))))
+                                            (vs.analyzer/make-vector (accumulator-2 pr (par-l3 fx pb (par-l3 (par-c "nth") pp pj))))
                                             (par-l4 (par-s "if") (par-l2 (par-c "reduced?") pr)
                                                     pr
                                                     (par-l3 (par-s "recur") (par-l2 (par-s "inc") pj) pr)))
@@ -8790,35 +8789,35 @@
         seq-init (if two init0 (if (number? init0) init0 pi))
         fseq (if (if two false (if (= mode "reduce") (par-fn-lit? f0) false)) f0 fx)
         seq-orig (par-l4 (par-c "reduce") fseq seq-init (par-chain kinds fns ps))
-        seq-site (make-vector (accumulator-6 "reduce" fseq seq-init kinds fns ps))
+        seq-site (vs.analyzer/make-vector (accumulator-6 "reduce" fseq seq-init kinds fns ps))
         seq-form (par-inner-emit seq-site l2 ns top seq-orig)
-        tv (par-l2 (par-c "transient") (make-vector (reader-accum-new)))
+        tv (par-l2 (par-c "transient") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
         sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
-        sl-site (make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
+        sl-site (vs.analyzer/make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
         sl-form (par-inner-emit sl-site l3 ns top sl-orig)
-        init-x (if two (make-list (accumulator-1 (par-v "rt-accnew"))) (f1-walk-or (form-nth site 2) locals ns top))
-        binds (let [a (if fsym? (reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))
-                    b (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                        (reader-accum-push (reader-accum-push a pi) init-x)
+        init-x (if two (vs.analyzer/make-list (accumulator-1 (par-v "rt-accnew"))) (f1-walk-or (form-nth site 2) locals ns top))
+        binds (let [a (if fsym? (vs.analyzer/reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))
+                    b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push
+                        (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a pi) init-x)
                         ps) seed)
-                        pq) (par-l3 (par-s "fn") (make-vector (reader-accum-new)) seq-form))]
-                (make-vector
+                        pq) (par-l3 (par-s "fn") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) seq-form))]
+                (vs.analyzer/make-vector
                   (if two
-                    (reader-accum-push (reader-accum-push b pw)
-                      (par-l3 (par-s "fn") (make-vector (accumulator-2 pwa pwx))
+                    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b pw)
+                      (par-l3 (par-s "fn") (vs.analyzer/make-vector (accumulator-2 pwa pwx))
                               (par-l4 (par-s "if") (par-l3 (par-c "identical?") pwa pi) pwx (par-l3 fx pwa pwx))))
                     b)))
         engine0 (par-l6 (par-v "prog-h-fold-site")
                         (par-rf (if two pw fx) k)
-                        (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
+                        (par-l3 (par-s "fn") (vs.analyzer/make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
                         (par-slices ps k)
                         pi
                         pq)
         engine (if two
-                 (par-l3 (par-s "let") (make-vector (accumulator-2 pz engine0))
-                         (par-l4 (par-s "if") (par-l3 (par-c "identical?") pz pi) (make-list (accumulator-1 fx)) pz))
+                 (par-l3 (par-s "let") (vs.analyzer/make-vector (accumulator-2 pz engine0))
+                         (par-l4 (par-s "if") (par-l3 (par-c "identical?") pz pi) (vs.analyzer/make-list (accumulator-1 fx)) pz))
                  engine0)
-        body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095)) engine (make-list (accumulator-1 pq)))
+        body (par-l4 (par-s "if") (par-go ps (if heavy 1 4095)) engine (vs.analyzer/make-list (accumulator-1 pq)))
         out (par-l3 (par-s "let") binds (if (= mode "transduce") (par-l2 fx body) body))]
     (par-trace! (str "site " k " in " top ": " mode " over " (form-count kinds) " fused step(s), "
                      (if heavy "heavy (MIN 1)" "core-only (MIN 4095)")
@@ -8866,7 +8865,7 @@
               (let [w (f1-walk fi locals ns top)]
                 (if (nil? w)
                   (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                    (if (nil? acc) nil (make-list acc)))
+                    (if (nil? acc) nil (vs.analyzer/make-list acc)))
                   w))
             (if (f1-thread-form? f locals ns)
               ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
@@ -8882,11 +8881,11 @@
                     nil
                     (f1-walk e locals ns top)))
                 (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                  (if (nil? acc) nil (make-list acc))))))
+                  (if (nil? acc) nil (vs.analyzer/make-list acc))))))
             (par-or-emit site locals ns top f)))))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
-      (if (nil? acc) nil (make-vector acc)))
+      (if (nil? acc) nil (vs.analyzer/make-vector acc)))
     :else nil))
 ;; the top-level form with every site rewritten, arm 1's defns before it: (do h… form); the form itself when no site
 ;; qualified. The defns are top-level forms: a top-level do is unrolled (boot.vs e4_emit), so each is its own def root.
@@ -8900,7 +8899,7 @@
         w2 (if (nil? w) form w)
         hs (deref f1-helpers)]
     (reset! f1-helpers nil)
-    (if (nil? hs) w2 (make-list (reader-accum-push (f1-acc-from hs 0 (form-count hs)) w2)))))
+    (if (nil? hs) w2 (vs.analyzer/make-list (vs.analyzer/reader-accum-push (f1-acc-from hs 0 (form-count hs)) w2)))))
 ;; agg-analyzer-draft.vs — L-AGG's analyzer.vs glue, drafted for insertion via
 ;; vs src! (each defn inserted whole, after f1-walk-top, before
 ;; auto-walk-eligible?). NOT a loadable file: analyzer idiom, context-bound.
@@ -8998,7 +8997,7 @@
 ;; params vector (reader-form-meta-form; macros.vs has no form-meta reader -- its half of B2 is the exact spine
 ;; count plus the name symbol's meta, -agg-splice-spine-ok?). For (def g (fn ...)) the params vector is the fn's.
 (defn agg-spine-meta? [form]
-  (if (not (nil? (reader-form-meta-form form)))
+  (if (not (nil? (vs.analyzer/reader-form-meta-form form)))
     true
     (let [n (form-count form)
           pv (loop [i 1]
@@ -9019,20 +9018,20 @@
                           nil)))
                     nil))
                 pv)]
-      (if (nil? pv2) false (not (nil? (reader-form-meta-form pv2)))))))
+      (if (nil? pv2) false (not (nil? (vs.analyzer/reader-form-meta-form pv2)))))))
 
 (defn agg-flags [hn nmf attr form ns]
-  (let [a (reader-accum-new)
-        a1 (if (or (f1-meta-rebind? (reader-symbol-meta-form nmf))
+  (let [a (vs.analyzer/reader-accum-new)
+        a1 (if (or (f1-meta-rebind? (vs.analyzer/reader-symbol-meta-form nmf))
                    (if (or (= hn "defn") (= hn "defn-") (= hn "defmacro"))
                      (f1-meta-rebind? attr)
                      false))
-             (reader-accum-push a :dynamic)
+             (vs.analyzer/reader-accum-push a :dynamic)
              a)
-        a2 (if (= hn "defmacro") (reader-accum-push a1 :macro) a1)
-        a3 (if (agg-prim-hint? form ns) (reader-accum-push a2 :prim-hint) a2)   ;; a call of it converts (above)
-        a4 (if (agg-spine-meta? form) (reader-accum-push a3 :spine-meta) a3)]   ;; O6.2 B2: meta on the def form / params vector
-    (make-vector a4)))
+        a2 (if (= hn "defmacro") (vs.analyzer/reader-accum-push a1 :macro) a1)
+        a3 (if (agg-prim-hint? form ns) (vs.analyzer/reader-accum-push a2 :prim-hint) a2)   ;; a call of it converts (above)
+        a4 (if (agg-spine-meta? form) (vs.analyzer/reader-accum-push a3 :spine-meta) a3)]   ;; O6.2 B2: meta on the def form / params vector
+    (vs.analyzer/make-vector a4)))
 
 ;; THE DEFN'S OWN EXPANSION. Every defn is noted twice by design (f1-verdict!'s note): as the defn, then as the
 ;; (def name (fn name …)) its expansion analyzes at the root scope. agg-note-def! must keep the defn's entry for that
@@ -9107,11 +9106,11 @@
                 (cond
                   (nil? old)
                   (do (reset! agg-defs
-                          (make-vector (reader-accum-push (if (nil? cur)
-                                                            (reader-accum-new)
+                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur)
+                                                            (vs.analyzer/reader-accum-new)
                                                             (f1-acc-from cur 0
                                                                          (form-count cur)))
-                                                          (make-vector (accumulator-5 q form
+                                                          (vs.analyzer/make-vector (accumulator-5 q form
                                                                          (agg-flags hn
                                                                            nmf
                                                                            attr
@@ -9121,7 +9120,7 @@
                                                                          (agg-census-text form))))))
                       (reset! agg-def-epochs
                               (agg-vec-append (deref agg-def-epochs)
-                                              (make-vector (accumulator-2 q (deref agg-mark-epoch))))))
+                                              (vs.analyzer/make-vector (accumulator-2 q (deref agg-mark-epoch))))))
                   ;; THE WALK'S OWN REWRITE IS NOT A SECOND DEFINITION (2026-11-14; f1-note-def!'s rule, f1-walk-q): the
                   ;; rewritten form of the def the walk is rewriting — and that form's def expansion — is analyzed again
                   ;; while the walk is busy and reaches here as a root-scope form with another text than its source's.
@@ -9135,18 +9134,18 @@
                   (agg-defn-expansion? (form-nth old 1) form) nil
                   :else
                   (reset! agg-defs
-                          (make-vector (loop [i 0
-                                              a (reader-accum-new)]
+                          (vs.analyzer/make-vector (loop [i 0
+                                              a (vs.analyzer/reader-accum-new)]
                                          (if (< i (form-count cur))
                                            (recur (+ i 1)
-                                                  (reader-accum-push a
+                                                  (vs.analyzer/reader-accum-push a
                                                                      (if
                                                                        (= (form-nth
                                                                             (form-nth
                                                                               cur
                                                                               i)
                                                                             0) q)
-                                                                       (make-vector
+                                                                       (vs.analyzer/make-vector
                                                                          (accumulator-4 q
                                                                            nil
                                                                            [:twice-defined]
@@ -9215,7 +9214,7 @@
           (if (< i n)
             (recur (+ i 2)
                    (if (reader-symbol? (form-nth b i))
-                     (agg-vec-append a (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth b i))) ridx depth nil :binder)))
+                     (agg-vec-append a (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth b i))) ridx depth nil :binder)))
                      a))
             a)))
     (or (form-map? b) (form-list? b))
@@ -9227,7 +9226,7 @@
               (recur (+ i 1)
                      (if (nil? vn)
                        a
-                       (agg-vec-append a (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" vn) ridx depth nil :binder))))))
+                       (agg-vec-append a (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" vn) ridx depth nil :binder))))))
             a)))
     :else acc))
 (defn agg-census-walk [x ns ridx depth acc]
@@ -9250,18 +9249,18 @@
                            (if (< i n)
                              (recur (+ i 1)
                                     (if (reader-symbol? (form-nth x i))
-                                      (agg-vec-append a (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x i))) ridx depth (agg-census-text x) :def)))
+                                      (agg-vec-append a (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x i))) ridx depth (agg-census-text x) :def)))
                                       a))
                              a))
                          (if (if (> n 1) (reader-symbol? (form-nth x 1)) false)
-                           (agg-vec-append acc (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1))) ridx depth (agg-census-text x) :def)))
+                           (agg-vec-append acc (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1))) ridx depth (agg-census-text x) :def)))
                            acc))
                      (agg-census-shift-like? hn)
-                       (agg-vec-append acc (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/") ridx depth nil :shift)))
+                       (agg-vec-append acc (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/") ridx depth nil :shift)))
                      (if (if (reader-symbol? h) (nil? (reader-symbol-ns h)) false)
                        (not (nil? (mx-macro-for-head h ns)))
                        false)
-                       (agg-vec-append acc (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/") ridx depth nil :macro)))
+                       (agg-vec-append acc (vs.analyzer/make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/") ridx depth nil :macro)))
                      :else acc)
                 a2 (if (or (= hn "with-redefs") (= hn "with-redefs-fn"))
                      (if (> n 1) (agg-census-binders (form-nth x 1) ns ridx depth a1) a1)
@@ -9289,7 +9288,7 @@
     (if (> (form-count form) 2)
       (let [nmf (form-nth form 1)]
         (if (reader-symbol? nmf)
-          (let [e (f6-direct-def-ent (if (nil? (deref agg-defs)) (make-vector (reader-accum-new)) (deref agg-defs))
+          (let [e (f6-direct-def-ent (if (nil? (deref agg-defs)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (deref agg-defs))
                                      (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf)))]
             (if (nil? e) false (if (nil? (form-nth e 1)) false (agg-defn-expansion? (form-nth e 1) form))))
           false))
@@ -9298,22 +9297,22 @@
 (defn agg-census-root! [form ns]
   (let [ridx (deref agg-root-count)
         walked (if (agg-census-expansion? form ns)
-                 (make-vector (reader-accum-new))
-                 (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new))))
+                 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                 (agg-census-walk form ns ridx 0 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
         cur (deref agg-census)
         n (form-count walked)]
     (reset! agg-census
             (loop [i 0
-                   a (if (nil? cur) (make-vector (reader-accum-new)) cur)]
+                   a (if (nil? cur) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) cur)]
               (if (< i n) (recur (+ i 1) (agg-vec-append a (form-nth walked i))) a)))
     (reset! agg-root-count (+ ridx 1))
     nil))
 ;; the census handed to the walk (macros.vs agg-walk-form's sixth argument): [entries def-epochs mark-epochs
 ;; current-epoch site-root-idx] -- epochs ride with the census, per design SS3.6
 (defn agg-census-pack []
-  (make-vector (accumulator-5 (if (nil? (deref agg-census)) (make-vector (reader-accum-new)) (deref agg-census))
-                              (if (nil? (deref agg-def-epochs)) (make-vector (reader-accum-new)) (deref agg-def-epochs))
-                              (if (nil? (deref agg-mark-epochs)) (make-vector (reader-accum-new)) (deref agg-mark-epochs))
+  (vs.analyzer/make-vector (accumulator-5 (if (nil? (deref agg-census)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (deref agg-census))
+                              (if (nil? (deref agg-def-epochs)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (deref agg-def-epochs))
+                              (if (nil? (deref agg-mark-epochs)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (deref agg-mark-epochs))
                               (deref agg-mark-epoch)
                               (- (deref agg-root-count) 1))))
 
@@ -9359,7 +9358,7 @@
                        (not (nil? (mx-macro-for-head h ns)))
                        false)
                      false)
-                 (reader-accum-push acc (reader-symbol-name h))
+                 (vs.analyzer/reader-accum-push acc (reader-symbol-name h))
                  acc)]
       (loop [i 0
              a acc1]
@@ -9379,7 +9378,7 @@
 ;; each must mean clojure.core's / the special form at the site, as with
 ;; f1-emit-names-ok?
 (defn agg-macro-heads [form ns]
-  (make-vector (agg-macro-heads-into form ns (reader-accum-new))))
+  (vs.analyzer/make-vector (agg-macro-heads-into form ns (vs.analyzer/reader-accum-new))))
 
 (defn agg-emit-names-ok? [locals ns]
   (and (f1-bare-ok? "let" locals ns) (f1-bare-ok? "loop" locals ns)
@@ -9410,10 +9409,10 @@
   (let [na (form-count a)
         nb (form-count b)
         acc (f1-acc-from a 0 na)]
-    (make-vector (loop [i 0
+    (vs.analyzer/make-vector (loop [i 0
                         ac acc]
                    (if (< i nb)
-                     (recur (+ i 1) (reader-accum-push ac (form-nth b i)))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push ac (form-nth b i)))
                      ac)))))
 
 ;; [fresh-defs fresh-names] of defs whose name is not in seen
@@ -9423,8 +9422,8 @@
 (defn agg-fresh-defs [defs seen nsq]
   (let [n (form-count defs)]
     (loop [i 0
-           a (reader-accum-new)
-           names (reader-accum-new)]
+           a (vs.analyzer/reader-accum-new)
+           names (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [d (form-nth defs i)
               nm (str nsq (reader-symbol-name (form-nth d 1)))
@@ -9434,8 +9433,8 @@
                       false))]
           (if has
             (recur (+ i 1) a names)
-            (recur (+ i 1) (reader-accum-push a d) (reader-accum-push names nm))))
-        (make-vector (accumulator-2 (make-vector a) (make-vector names)))))))
+            (recur (+ i 1) (vs.analyzer/reader-accum-push a d) (vs.analyzer/reader-accum-push names nm))))
+        (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector a) (vs.analyzer/make-vector names)))))))
 
 ;; ── F6 S1 glue (pair-3 collation, adapter α) ──
 ;; Inside agg-walk-top's result handling (PAIR3-PREP-REPORT §2.2 (i)):
@@ -9459,11 +9458,11 @@
         assembled
         (let [capname (str nsq (reader-symbol-name rf) "__f6cap")
               seenP (if (nil? (deref f6-pa-emitted))
-                      (make-vector (reader-accum-new))
+                      (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                       (deref f6-pa-emitted))
               seen (agg-join-defs
                      (if (nil? (deref f6-emitted))
-                       (make-vector (reader-accum-new))
+                       (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                        (deref f6-emitted))
                      seenP)
               has (loop [j 0]
@@ -9479,17 +9478,17 @@
             (do (reset! f6-emitted
                         (agg-join-defs
                           seen
-                          (make-vector (reader-accum-push
-                                         (reader-accum-new) capname))))
+                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push
+                                         (vs.analyzer/reader-accum-new) capname))))
                 (reset! f6-pa-emitted
                         (agg-join-defs
                           seenP
-                          (make-vector (reader-accum-push
-                                         (reader-accum-new) capname))))
-                (make-list (reader-accum-push
-                             (reader-accum-push
-                               (reader-accum-push (reader-accum-new)
-                                                  (reader-symbol "do"))
+                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push
+                                         (vs.analyzer/reader-accum-new) capname))))
+                (vs.analyzer/make-list (vs.analyzer/reader-accum-push
+                             (vs.analyzer/reader-accum-push
+                               (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new)
+                                                  (vs.analyzer/reader-symbol "do"))
                                (vs.macros/f6-cap-defn rf))
                              wrapped)))))))))
 
@@ -9526,13 +9525,13 @@
 ;; every stage's: each splice in it is refused and keeps today's call form (the fix review, 2026-11-10)
 (defn agg-walk-shifts [form ns]
   (let [s0 (deref agg-shifts)
-        s (if (nil? s0) (make-vector (reader-accum-new)) s0)]
+        s (if (nil? s0) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) s0)]
     (if (if (f1-on?) false (agg-has-redefs? form))
       (let [n (form-count s)]
-        (make-vector (reader-accum-push (loop [i 0
-                                               a (reader-accum-new)]
-                                          (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth s i))) a))
-                                        (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/") 2147483647)))))
+        (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (loop [i 0
+                                               a (vs.analyzer/reader-accum-new)]
+                                          (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth s i))) a))
+                                        (vs.analyzer/make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/") 2147483647)))))
       s)))
 ;; F6 P-B (W8 §4.2): the first unfused rt-reduce-headed subform of a walked form, offered
 ;; to vs.macros/f6-walk-top; on acceptance it is substituted and f6-s1-top proceeds on the
@@ -9564,14 +9563,14 @@
     (deref done) x
     (identical? x target) (do (reset! done true) replacement)
     (form-list? x)
-    (make-list (loop [i 0 a (reader-accum-new)]
+    (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                  (if (< i (form-count x))
-                   (recur (+ i 1) (reader-accum-push a (f6-subst-go (form-nth x i) target replacement done)))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (f6-subst-go (form-nth x i) target replacement done)))
                    a)))
     (form-vector? x)
-    (make-vector (loop [i 0 a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count x))
-                     (recur (+ i 1) (reader-accum-push a (f6-subst-go (form-nth x i) target replacement done)))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (f6-subst-go (form-nth x i) target replacement done)))
                      a)))
     :else x))
 
@@ -9631,14 +9630,14 @@
              (not (nil? (vs.macros/f6-hint (form-nth form 1)))))
         (let [out (vs.macros/f6-source-reduce-fused form)] (if (nil? out) form out))
         :else
-        (make-list (loop [i 0 a (reader-accum-new)]
+        (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                      (if (< i (form-count form))
-                       (recur (+ i 1) (reader-accum-push a (f6-subst-hinted-all (form-nth form i))))
+                       (recur (+ i 1) (vs.analyzer/reader-accum-push a (f6-subst-hinted-all (form-nth form i))))
                        a)))))
     (form-vector? form)
-    (make-vector (loop [i 0 a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count form))
-                     (recur (+ i 1) (reader-accum-push a (f6-subst-hinted-all (form-nth form i))))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (f6-subst-hinted-all (form-nth form i))))
                      a)))
     :else form))
 
@@ -9686,10 +9685,10 @@
 
 (def f6-walk-ns (atom nil))
 
-(defn f6-direct-l2 [a b] (make-list (accumulator-2 a b)))
-(defn f6-direct-l3 [a b c] (make-list (accumulator-3 a b c)))
-(defn f6-direct-l4 [a b c d] (make-list (accumulator-4 a b c d)))
-(defn f6-direct-l6 [a b c d e f] (make-list (accumulator-6 a b c d e f)))
+(defn f6-direct-l2 [a b] (vs.analyzer/make-list (accumulator-2 a b)))
+(defn f6-direct-l3 [a b c] (vs.analyzer/make-list (accumulator-3 a b c)))
+(defn f6-direct-l4 [a b c d] (vs.analyzer/make-list (accumulator-4 a b c d)))
+(defn f6-direct-l6 [a b c d e f] (vs.analyzer/make-list (accumulator-6 a b c d e f)))
 (defn f6-direct-sym [nm] (vs.reader-host/sym nm nil))
 (defn f6-direct-core [nm] (vs.reader-host/sym nm "vs.core"))
 
@@ -9697,7 +9696,7 @@
   ;; every symbol name inside a binder form (a params vector, a let
   ;; binding name), destructuring included; literals skipped
   (cond
-    (reader-symbol? x) (reader-accum-push acc (reader-symbol-name x))
+    (reader-symbol? x) (vs.analyzer/reader-accum-push acc (reader-symbol-name x))
     (form-vector? x) (loop [i 0 a acc]
                        (if (< i (form-count x)) (recur (+ i 1) (f6-direct-syms (form-nth x i) a)) a))
     (form-list? x) (loop [i 0 a acc]
@@ -9717,19 +9716,19 @@
   (if (and (form-list? x) (> (form-count x) 0))
     (let [h (form-nth x 0)]
       (if (reader-symbol? h)
-        (make-vector (accumulator-2 (reader-symbol-name h)
+        (vs.analyzer/make-vector (accumulator-2 (reader-symbol-name h)
                                     (let [n (reader-symbol-ns h)]
                                       (or (nil? n) (f1-core-ns-name? n)))))
-        (make-vector (accumulator-2 nil false))))
-    (make-vector (accumulator-2 nil false))))
+        (vs.analyzer/make-vector (accumulator-2 nil false))))
+    (vs.analyzer/make-vector (accumulator-2 nil false))))
 
 (defn f6-direct-pushv [a v]
   (let [old (deref a)]
-    (reset! a (make-vector (reader-accum-push (f1-acc-from old 0 (form-count old)) v)))))
+    (reset! a (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (f1-acc-from old 0 (form-count old)) v)))))
 
 ;; cx with another bound
 (defn f6-direct-cx [bound cx]
-  (make-vector (accumulator-6 bound (form-nth cx 1) (form-nth cx 2) (form-nth cx 3) (form-nth cx 4) (form-nth cx 5))))
+  (vs.analyzer/make-vector (accumulator-6 bound (form-nth cx 1) (form-nth cx 2) (form-nth cx 3) (form-nth cx 4) (form-nth cx 5))))
 
 ;; does x's head name clojure.core's nm here — THE SYMBOL CHECK (f1-core-head?: no local, no def of this namespace,
 ;; referred from clojure.core, no user macro of the name)
@@ -9834,17 +9833,17 @@
 ;; iteration by design.
 
 (defn f6-apar-l1 [a]
-  (make-list (reader-accum-push (reader-accum-new) a)))
+  (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) a)))
 
 (defn f6-apar-v3 [a b c]
-  (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) a) b) c)))
+  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) a) b) c)))
 
 (defn f6-apar-drop-last [x]
   ;; x minus its last element, as a list: a nested stage call
   ;; (map f coll) spells its transducer as (map f)
-  (make-list (loop [i 0 a (reader-accum-new)]
+  (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                (if (< i (- (form-count x) 1))
-                 (recur (+ i 1) (reader-accum-push a (form-nth x i)))
+                 (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth x i)))
                  a))))
 
 (defn f6-apar-stage? [step bound]
@@ -9863,13 +9862,13 @@
 
 (defn f6-apar-thread-steps [x from to bound]
   ;; the spelled, judged steps of thread elements from..to, or nil
-  (loop [i from a (reader-accum-new)]
+  (loop [i from a (vs.analyzer/reader-accum-new)]
     (if (< i to)
       (let [s (f6-apar-spell (form-nth x i))]
         (if (f6-apar-stage? s bound)
-          (recur (+ i 1) (reader-accum-push a s))
+          (recur (+ i 1) (vs.analyzer/reader-accum-push a s))
           nil))
-      (make-vector a))))
+      (vs.analyzer/make-vector a))))
 
 (defn f6-apar-unroll [x bound]
   ;; [seed steps terminal] — terminal is [rf init has-init] for a
@@ -9877,7 +9876,7 @@
   ;; forms in data-flow order. A form that is no chain at all
   ;; answers [x [] nil]: itself as a zero-step seed.
   (if (not (form-list? x))
-    (f6-apar-v3 x (make-vector (reader-accum-new)) nil)
+    (f6-apar-v3 x (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) nil)
     (let [hd (f6-direct-head x)
           hn (form-nth hd 0)
           n (form-count x)]
@@ -9915,14 +9914,14 @@
           (if (or (nil? inner) (not (nil? (form-nth inner 2))))
             nil
             (f6-apar-v3 (form-nth inner 0)
-                        (make-vector (reader-accum-push (f1-acc-from (form-nth inner 1) 0 (form-count (form-nth inner 1)))
+                        (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (f1-acc-from (form-nth inner 1) 0 (form-count (form-nth inner 1)))
                                                         (f6-apar-drop-last x)))
                         nil)))
-        :else (f6-apar-v3 x (make-vector (reader-accum-new)) nil)))))
+        :else (f6-apar-v3 x (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) nil)))))
 
 (defn f6-direct-extend-fn [x bound]
   ;; bound + every param name of a fn / defn form, all arities
-  (make-vector
+  (vs.analyzer/make-vector
     (loop [i 0 a (f1-acc-from bound 0 (form-count bound))]
       (if (< i (form-count x))
         (let [e (form-nth x i)]
@@ -9937,13 +9936,13 @@
 (defn f6-apar-binder-binds? [x hn nm]
   (cond
     (or (= hn "fn") (= hn "fn*") (= hn "defn") (= hn "defn-"))
-    (f6-direct-bound? (f6-direct-extend-fn x (make-vector (reader-accum-new))) nm)
+    (f6-direct-bound? (f6-direct-extend-fn x (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) nm)
     (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "binding"))
     (let [bv (form-nth x 1)]
       (if (form-vector? bv)
         (loop [j 0]
           (if (< j (form-count bv))
-            (if (f6-direct-bound? (make-vector (f6-direct-syms (form-nth bv j) (reader-accum-new))) nm)
+            (if (f6-direct-bound? (vs.analyzer/make-vector (f6-direct-syms (form-nth bv j) (vs.analyzer/reader-accum-new))) nm)
               true
               (recur (+ j 2)))
             false))
@@ -9980,13 +9979,13 @@
 (declare f6-apar-subst)
 
 (defn f6-apar-subst-children [x nm rhs vec?]
-  (loop [i 0 a (reader-accum-new) done false]
+  (loop [i 0 a (vs.analyzer/reader-accum-new) done false]
     (if (< i (form-count x))
       (if done
-        (recur (+ i 1) (reader-accum-push a (form-nth x i)) true)
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth x i)) true)
         (let [r (f6-apar-subst (form-nth x i) nm rhs)]
-          (recur (+ i 1) (reader-accum-push a (form-nth r 0)) (= (form-nth r 1) 1))))
-      (make-vector (accumulator-2 (if vec? (make-vector a) (make-list a)) (if done 1 0))))))
+          (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth r 0)) (= (form-nth r 1) 1))))
+      (vs.analyzer/make-vector (accumulator-2 (if vec? (vs.analyzer/make-vector a) (vs.analyzer/make-list a)) (if done 1 0))))))
 
 ;; is rhs spelled (split-lines T), T a bare symbol: the lines of a text (f6-apar-lines?, below, judges the head)
 (defn f6-apar-lines-form? [rhs]
@@ -10014,39 +10013,39 @@
           hn (form-nth hd 0)
           n (form-count x)]
       (cond
-        (= hn "quote") (make-vector (accumulator-2 x 0))
+        (= hn "quote") (vs.analyzer/make-vector (accumulator-2 x 0))
         (and (= n 3) (= hn "partition-all") (form-nth hd 1) (f6-apar-lines-form? rhs)
              (reader-symbol? (form-nth x 2))
              (= (reader-symbol-name (form-nth x 2)) nm)
              (nil? (reader-symbol-ns (form-nth x 2))))
-        (make-vector (accumulator-2 (f6-direct-l3 (form-nth x 0) (form-nth x 1) rhs) 1))
+        (vs.analyzer/make-vector (accumulator-2 (f6-direct-l3 (form-nth x 0) (form-nth x 1) rhs) 1))
         (and (> n 1) (reader-symbol? (form-nth x (- n 1)))
              (= (reader-symbol-name (form-nth x (- n 1))) nm)
              (nil? (reader-symbol-ns (form-nth x (- n 1))))
              (or (= hn "reduce") (= hn "transduce")
                  (= (vs.macros/f6-stage-recipe (f6-apar-drop-last x)) :stateless)))
-        (make-vector (accumulator-2 (make-list (loop [i 0 a (reader-accum-new)]
+        (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                                                  (if (< i n)
-                                                   (recur (+ i 1) (reader-accum-push a (if (= i (- n 1)) rhs (form-nth x i))))
+                                                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i (- n 1)) rhs (form-nth x i))))
                                                    a)))
                                     1))
         (and (or (= hn "->>") (= hn "->")) (> n 1)
              (reader-symbol? (form-nth x 1))
              (= (reader-symbol-name (form-nth x 1)) nm)
              (nil? (reader-symbol-ns (form-nth x 1))))
-        (make-vector (accumulator-2 (make-list (loop [i 0 a (reader-accum-new)]
+        (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                                                  (if (< i n)
-                                                   (recur (+ i 1) (reader-accum-push a (if (= i 1) rhs (form-nth x i))))
+                                                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i 1) rhs (form-nth x i))))
                                                    a)))
                                     1))
         (or (= hn "fn") (= hn "fn*") (= hn "defn") (= hn "defn-") (= hn "let") (= hn "let*") (= hn "loop") (= hn "binding"))
-        (make-vector (accumulator-2 x 0))
+        (vs.analyzer/make-vector (accumulator-2 x 0))
         :else (f6-apar-subst-children x nm rhs false)))
     (form-vector? x) (f6-apar-subst-children x nm rhs true)
-    :else (make-vector (accumulator-2 x 0))))
+    :else (vs.analyzer/make-vector (accumulator-2 x 0))))
 
 (defn f6-apar-extend-one [bound nm-form]
-  (make-vector (f6-direct-syms nm-form (f1-acc-from bound 0 (form-count bound)))))
+  (vs.analyzer/make-vector (f6-direct-syms nm-form (f1-acc-from bound 0 (form-count bound)))))
 
 ;; is the binding's value a pure pipeline at this point: it unrolls to one stage or more, and F1's gate reads the
 ;; whole of it — the seed's evaluation included — pure
@@ -10069,7 +10068,7 @@
     (if (nil? ns)
       false
       (if (f6-apar-lines-form? rhs)
-        (if (nil? (f6-direct-split-lines-arg rhs (make-vector (accumulator-6 bound nil nil nil nil ns))))
+        (if (nil? (f6-direct-split-lines-arg rhs (vs.analyzer/make-vector (accumulator-6 bound nil nil nil nil ns))))
           false
           (= (f1-purity rhs bound ns) "pure"))
         false))))
@@ -10091,49 +10090,49 @@
                 tnm (if (f6-apar-lines-form? rhs) (reader-symbol-name (form-nth rhs 1)) nm)
                 rebinds (loop [k (+ j 2)]
                           (if (< k (form-count bv))
-                            (let [bs (make-vector (f6-direct-syms (form-nth bv k) (reader-accum-new)))]
+                            (let [bs (vs.analyzer/make-vector (f6-direct-syms (form-nth bv k) (vs.analyzer/reader-accum-new)))]
                               (if (if (f6-direct-bound? bs nm) true (f6-direct-bound? bs tnm))
                                 true
                                 (recur (+ k 2))))
                             false))
-                rest (loop [k (+ j 2) a (reader-accum-new)]
+                rest (loop [k (+ j 2) a (vs.analyzer/reader-accum-new)]
                        (if (< (+ k 1) (form-count bv))
-                         (recur (+ k 2) (reader-accum-push a (form-nth bv (+ k 1))))
+                         (recur (+ k 2) (vs.analyzer/reader-accum-push a (form-nth bv (+ k 1))))
                          (loop [m 0 a2 a]
                            (if (< m (form-count body))
-                             (recur (+ m 1) (reader-accum-push a2 (form-nth body m)))
-                             (make-vector a2)))))
+                             (recur (+ m 1) (vs.analyzer/reader-accum-push a2 (form-nth body m)))
+                             (vs.analyzer/make-vector a2)))))
                 uses (loop [m 0 s 0]
                        (if (< m (form-count rest))
                          (let [uu (f6-apar-uses (form-nth rest m) nm)]
                            (if (< uu 0) -1 (recur (+ m 1) (+ s uu))))
                          s))]
             (if (and (not rebinds) (= uses 1))
-              (let [sub (loop [m 0 a (reader-accum-new) done false]
+              (let [sub (loop [m 0 a (vs.analyzer/reader-accum-new) done false]
                           (if (< m (form-count rest))
                             (if done
-                              (recur (+ m 1) (reader-accum-push a (form-nth rest m)) true)
+                              (recur (+ m 1) (vs.analyzer/reader-accum-push a (form-nth rest m)) true)
                               (let [r (f6-apar-subst (form-nth rest m) nm rhs)]
-                                (recur (+ m 1) (reader-accum-push a (form-nth r 0)) (= (form-nth r 1) 1))))
-                            (make-vector (accumulator-2 (make-vector a) done))))]
+                                (recur (+ m 1) (vs.analyzer/reader-accum-push a (form-nth r 0)) (= (form-nth r 1) 1))))
+                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector a) done))))]
                 (if (form-nth sub 1)
                   (let [all (form-nth sub 0)
                         pj (bit-shift-right j 1)   ;; j / 2 (j is a binding vector's even index). Not `quot`: a compiler member cannot call it by name — MEASURED, probe pair R1: twin_let's merge tripped `X 2 0 1937 quot`
                         n-later (- (form-count all) (form-count body))
-                        bv2 (make-vector
-                              (loop [p 0 a (reader-accum-new)]
+                        bv2 (vs.analyzer/make-vector
+                              (loop [p 0 a (vs.analyzer/reader-accum-new)]
                                 (if (< (+ (* p 2) 1) (form-count bv))
                                   (if (= p pj)
                                     (recur (+ p 1) a)
                                     (let [init2 (if (< p pj)
                                                   (form-nth bv (+ (* p 2) 1))
                                                   (form-nth all (- p (+ pj 1))))]
-                                      (recur (+ p 1) (reader-accum-push (reader-accum-push a (form-nth bv (* p 2))) init2))))
+                                      (recur (+ p 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv (* p 2))) init2))))
                                   a)))
-                        body2 (make-vector
-                                (loop [m 0 a (reader-accum-new)]
+                        body2 (vs.analyzer/make-vector
+                                (loop [m 0 a (vs.analyzer/reader-accum-new)]
                                   (if (< m (form-count body))
-                                    (recur (+ m 1) (reader-accum-push a (form-nth all (+ n-later m))))
+                                    (recur (+ m 1) (vs.analyzer/reader-accum-push a (form-nth all (+ n-later m))))
                                     a)))]
                     (f6-apar-v3 bv2 body2 true))
                   (recur (+ j 2) (f6-apar-extend-one bacc nm-form))))
@@ -10154,12 +10153,12 @@
   (if (if (or (f6-direct-head? x "let" cx) (f6-direct-head? x "let*" cx)) (> (form-count x) 2) false)
     (let [bv (form-nth x 1)]
       (if (form-vector? bv)
-        (let [body (make-vector (f1-acc-from x 2 (form-count x)))
+        (let [body (vs.analyzer/make-vector (f1-acc-from x 2 (form-count x)))
               m (f6-apar-merge-all bv body (form-nth cx 0))]
           (if (form-nth m 2)
-            (make-list (loop [i 0 a (accumulator-2 (form-nth x 0) (form-nth m 0))]
+            (vs.analyzer/make-list (loop [i 0 a (accumulator-2 (form-nth x 0) (form-nth m 0))]
                          (if (< i (form-count (form-nth m 1)))
-                           (recur (+ i 1) (reader-accum-push a (form-nth (form-nth m 1) i)))
+                           (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth (form-nth m 1) i)))
                            a)))
             nil))
         nil))
@@ -10237,7 +10236,7 @@
                                    (let [u (f6-apar-uses (form-nth form k) nm)]
                                      (if (< u 0) -1 (recur (+ k 1) (+ s u))))
                                    s))
-                          locals (make-vector (accumulator-1 nm))]
+                          locals (vs.analyzer/make-vector (accumulator-1 nm))]
                       (if (= uses 1)
                         (loop [k (+ i 1)]
                           (if (< k n)
@@ -10257,7 +10256,7 @@
         init (if (nil? d) nil (f6-direct-def-init d))
         t (if (nil? init)
             nil
-            (f6-direct-split-lines-arg init (f6-direct-cx (make-vector (reader-accum-new)) cx)))]
+            (f6-direct-split-lines-arg init (f6-direct-cx (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) cx)))]
     (if (nil? t)
       nil
       (if (nil? (f6-direct-unit-def t cx))
@@ -10333,7 +10332,7 @@
                   (form-nth (form-nth site 3) 1)
                   slices
                   (form-nth site 2)
-                  (f6-direct-l3 fn-sym (make-vector (reader-accum-new)) orig))))
+                  (f6-direct-l3 fn-sym (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) orig))))
 
 ;; ARM A' IS THE SITE'S PATH WHEREVER ITS TESTS HOLD — no switch (2026-11-24; VS_F6_LINES is deleted). It was off by
 ;; measurement from 2026-11-14 for two costs on the caller, both producer defects, both fixed in core.vs rather than
@@ -10427,11 +10426,11 @@
   (if (f6-row-core-head? f "fn" "fn*")
     (let [n (form-count f)]
       (if (if (= n 3) (form-vector? (form-nth f 1)) false)
-        (make-vector (accumulator-2 (form-nth f 1) (form-nth f 2)))
+        (vs.analyzer/make-vector (accumulator-2 (form-nth f 1) (form-nth f 2)))
         (if (= n 2)
           (let [ar (form-nth f 1)]
             (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
-              (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+              (vs.analyzer/make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
               nil))
           nil)))
     nil))
@@ -10448,11 +10447,11 @@
                       (if (or (form-map? a) (if (js-string? a) (not (reader-symbol? a)) false)) (recur (+ k 1)) k))
                     k))]
           (if (if (= n (+ i 2)) (form-vector? (form-nth form i)) false)
-            (make-vector (accumulator-2 (form-nth form i) (form-nth form (+ i 1))))
+            (vs.analyzer/make-vector (accumulator-2 (form-nth form i) (form-nth form (+ i 1))))
             (if (= n (+ i 1))
               (let [ar (form-nth form i)]
                 (if (if (form-list? ar) (if (= (form-count ar) 2) (form-vector? (form-nth ar 0)) false) false)
-                  (make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
+                  (vs.analyzer/make-vector (accumulator-2 (form-nth ar 0) (form-nth ar 1)))
                   nil))
               nil)))
         (if (if (= hn "def") (= n 3) false)
@@ -10679,22 +10678,22 @@
 ;; ── the record ──
 (defn rd-vars-vec []
   (let [v (deref rd-vars)]
-    (if (nil? v) (make-vector (reader-accum-new)) v)))
+    (if (nil? v) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) v)))
 
 ;; [name kind ns-name] joins the record (an entry of the same name and namespace is replaced); kind "text" | "lines"
 (declare rd-record-e!)
-(defn rd-record! [nm kind nsn] (rd-record-e! nm nsn (make-vector (accumulator-3 nm kind nsn))))
+(defn rd-record! [nm kind nsn] (rd-record-e! nm nsn (vs.analyzer/make-vector (accumulator-3 nm kind nsn))))
 (defn rd-record-e! [nm nsn entry]
   (let [old (rd-vars-vec)
         n (form-count old)]
     (reset! rd-vars
-            (make-vector
-              (reader-accum-push
-                (loop [i 0 a (reader-accum-new)]
+            (vs.analyzer/make-vector
+              (vs.analyzer/reader-accum-push
+                (loop [i 0 a (vs.analyzer/reader-accum-new)]
                   (if (< i n)
                     (let [e (form-nth old i)]
                       (recur (+ i 1)
-                             (if (if (= (form-nth e 0) nm) (= (form-nth e 2) nsn) false) a (reader-accum-push a e))))
+                             (if (if (= (form-nth e 0) nm) (= (form-nth e 2) nsn) false) a (vs.analyzer/reader-accum-push a e))))
                     a))
                 entry)))
     nil))
@@ -10718,7 +10717,7 @@
     (f6-direct-l3 (f6-direct-sym "alter-var-root")
                   (f6-direct-l2 (f6-direct-sym "var") (vs.reader-host/sym nm nsn))
                   (f6-direct-l3 (f6-direct-sym "fn")
-                                (make-vector (accumulator-1 x))
+                                (vs.analyzer/make-vector (accumulator-1 x))
                                 (f6-direct-l4 if-sym
                                               (f6-direct-l2 (f6-direct-core "deferred-text?") x)
                                               (f6-direct-l2 (f6-direct-core "materialise-text!") x)
@@ -10735,7 +10734,7 @@
           t (form-nth form 1)]
       (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) "def") false) false)
         (if (if (reader-symbol? t) (nil? (reader-symbol-ns t)) false)
-          (not (f1-meta-rebind? (reader-symbol-meta-form t)))
+          (not (f1-meta-rebind? (vs.analyzer/reader-symbol-meta-form t)))
           false)
         false))
     false))
@@ -10792,11 +10791,11 @@
 
 (defn rd-cx [ns]
   (let [d (deref agg-defs)]
-    (make-vector (accumulator-6 (make-vector (reader-accum-new))
-                                (if (nil? d) (make-vector (reader-accum-new)) d)
+    (vs.analyzer/make-vector (accumulator-6 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                                (if (nil? d) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) d)
                                 (str (vs.analyzer-scope/nsc-name ns) "/")
-                                (make-vector (reader-accum-new))
-                                (make-vector (reader-accum-new))
+                                (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                                (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                                 ns))))
 
 ;; is form (def L (clojure.string/split-lines T)), T the bare symbol named tnm and named nowhere else in the form, L
@@ -10933,15 +10932,15 @@
   (if (rd-em-has? x ns)
     (let [n (form-count x)
           k (if (form-list? x) (rd-em-consumer x ns) -1)
-          a (loop [i 0 a (reader-accum-new)]
+          a (loop [i 0 a (vs.analyzer/reader-accum-new)]
               (if (< i n)
                 (let [e (form-nth x i)
                       e2 (if (if (= i k) (rd-em-map? e ns) false)
                            (f6-direct-l3 (f6-direct-sym "mapv") (rd-em-walk (form-nth e 1) ns) (rd-em-walk (form-nth e 2) ns))
                            (rd-em-walk e ns))]
-                  (recur (+ i 1) (reader-accum-push a e2)))
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push a e2)))
                 a))]
-      (if (form-list? x) (make-list a) (make-vector a)))
+      (if (form-list? x) (vs.analyzer/make-list a) (vs.analyzer/make-vector a)))
     x))
 ;; the root form with every site rewritten, nil when it has none (or the scope rule leaves it as written)
 (defn rd-eager-root [form ns]
@@ -11053,7 +11052,7 @@
                :else em)]
     (if (= nf 0)
       base
-      (let [fa2 (loop [i 0 a (reader-accum-push (reader-accum-new) (f6-direct-sym "do"))]
+      (let [fa2 (loop [i 0 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (f6-direct-sym "do"))]
                   (if (< i nv)
                     (let [e (form-nth vars i)]
                       (recur (+ i 1)
@@ -11061,10 +11060,10 @@
                                a
                                (if (if dyn true (rd-reads? form (form-nth e 0) false))
                                  (do (rd-trace! (str "force " (form-nth e 2) "/" (form-nth e 0) " before a form that may read it"))
-                                     (reader-accum-push a (rd-force-form (form-nth e 0) (form-nth e 2))))
+                                     (vs.analyzer/reader-accum-push a (rd-force-form (form-nth e 0) (form-nth e 2))))
                                  a))))
                     a))]
-        (make-list (reader-accum-push fa2 (if (nil? base) form base)))))))
+        (vs.analyzer/make-list (vs.analyzer/reader-accum-push fa2 (if (nil? base) form base)))))))
 
 ;; THE HOOK (vs-analyze's arm, ahead of the whole-program walk): a root-scope form of a program unit, once — the
 ;; rewrite is analyzed under rd-busy, so its own children (analyzed at the same root scope) are not asked again
@@ -11161,7 +11160,7 @@
       (let [tt (f6-direct-sym "t__f6")
             orig (f6-direct-orig site n (f6-direct-l2 (form-nth src 0) tt))]
         (f6-direct-l3 let-sym
-                      (make-vector (accumulator-6 n nform tt ti
+                      (vs.analyzer/make-vector (accumulator-6 n nform tt ti
                                                   cs (f6-direct-l3 (f6-direct-core "prog-h-fold-line-chunks") tt n)))
                       (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig) orig)))
     (if line?
@@ -11178,10 +11177,10 @@
         (if dsrc
           (do (reset! rd-walk-held (reader-symbol-name src))
               (f6-direct-cap-raw! src cx)
-              (f6-direct-caps! (make-vector (accumulator-2 t cfn)) cx))
-          (f6-direct-caps! (make-vector (accumulator-3 src t cfn)) cx))
+              (f6-direct-caps! (vs.analyzer/make-vector (accumulator-2 t cfn)) cx))
+          (f6-direct-caps! (vs.analyzer/make-vector (accumulator-3 src t cfn)) cx))
         (f6-direct-l3 let-sym
-                      (make-vector (accumulator-4 n nform
+                      (vs.analyzer/make-vector (accumulator-4 n nform
                                                   cs (f6-direct-l4 if-sym (if dsrc (f6-direct-ident-raw src) (f6-direct-ident src))
                                                                    (f6-direct-l4 if-sym (f6-direct-ident t)
                                                                                  (f6-direct-l4 if-sym (f6-direct-ident cfn)
@@ -11196,7 +11195,7 @@
       (let [orig (f6-direct-orig site n s)
             nsn (vs.analyzer-scope/nsc-name (form-nth cx 5))
             a (f6-direct-l3 let-sym
-                            (make-vector (accumulator-4 n nform s src))
+                            (vs.analyzer/make-vector (accumulator-4 n nform s src))
                             (f6-direct-l4 if-sym (f6-direct-l2 (f6-direct-core "prog-h-fold-counted?") s)
                                           (f6-direct-engine site (f6-direct-l3 (form-nth input 0) n s) orig)
                                           orig))]
@@ -11285,7 +11284,7 @@
 ;; pure or names `reduced`
 (defn f6-c9-chain [src cx]
   (loop [s0 src
-         acc (reader-accum-new)]
+         acc (vs.analyzer/reader-accum-new)]
     (let [v (f1-view-chain s0 (form-nth cx 0) (form-nth cx 5))   ;; an eduction / sequence of steps read as its chain
           s (if (nil? v) s0 v)
           kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
@@ -11297,23 +11296,23 @@
         ;; lazy mapcat), before THE INNER WALK 75,814 / 80.9
         (if (not (nil? (f1-step-kind-x s 3 (form-nth cx 0) (form-nth cx 5))))
           nil
-        (let [stages (make-vector acc)
+        (let [stages (vs.analyzer/make-vector acc)
               n (form-count stages)
-              xs (loop [i (- n 1) a (reader-accum-new)]
+              xs (loop [i (- n 1) a (vs.analyzer/reader-accum-new)]
                    (if (< i 0)
                      a
-                     (recur (- i 1) (reader-accum-push a (make-list (accumulator-2 (vs.reader-host/sym (reader-symbol-name (form-nth (form-nth stages i) 0)) "clojure.core")
+                     (recur (- i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (reader-symbol-name (form-nth (form-nth stages i) 0)) "clojure.core")
                                                                                    (form-nth (form-nth stages i) 1)))))))
-              xv (make-vector xs)]
-          (make-vector (accumulator-3 s stages
+              xv (vs.analyzer/make-vector xs)]
+          (vs.analyzer/make-vector (accumulator-3 s stages
                                       (cond (= n 0) nil
                                             (= n 1) (form-nth xv 0)
-                                            :else (make-list (loop [j 0 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
-                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a))))))))
+                                            :else (vs.analyzer/make-list (loop [j 0 a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
+                                                               (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (form-nth xv j))) a))))))))
         (if (if (f1-step-pure? (form-nth s 1) (form-nth cx 0) (form-nth cx 5))
               (not (vs.macros/f6-reduced-scan (form-nth s 1) 0))
               false)
-          (recur (form-nth s 2) (reader-accum-push acc s))
+          (recur (form-nth s 2) (vs.analyzer/reader-accum-push acc s))
           nil)))))
 ;; the chain rebuilt over the symbol b in place of its base, the stages as written
 (defn f6-c9-rebuild [stages b]
@@ -11322,22 +11321,22 @@
     (if (< i 0)
       acc
       (let [st (form-nth stages i)]
-        (recur (- i 1) (make-list (accumulator-3 (form-nth st 0) (form-nth st 1) acc)))))))
+        (recur (- i 1) (vs.analyzer/make-list (accumulator-3 (form-nth st 0) (form-nth st 1) acc)))))))
 (defn f6-c9-walked [x cx]
   (let [w (f6-direct-walk x cx)] (if (nil? w) x w)))
 ;; (if (< v hi) (if (< lo v) body deopt) deopt)
 (declare f6-c9-hi f6-c9-lo)
 (defn f6-c9-inb [v b deopt body]
   (let [lt (vs.reader-host/sym "<" "clojure.core")]
-    (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt v (f6-c9-hi b)))
-                              (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt (f6-c9-lo b) v)) body deopt))
+    (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-3 lt v (f6-c9-hi b)))
+                              (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-3 lt (f6-c9-lo b) v)) body deopt))
                               deopt))))
 ;; the bound written in place at each use — (clojure.core/bit-shift-left 1 b) and its negation, a fresh form each time:
 ;; the program's shift is 64-bit and a rung op over two int literals. MEASURED (pair cb292644, pb/fuse/st2.vs, n =
 ;; 100,000): the step compared against a let-bound bound, even (let [hi 1000000000] …), 227 ns and 0.50 allocations an
 ;; element (a local bound outside F1's site reached its loop boxed); against (bit-shift-left 1 62) in place 16.5 / 0
-(defn f6-c9-hi [b] (make-list (accumulator-3 (vs.reader-host/sym "bit-shift-left" "clojure.core") 1 b)))
-(defn f6-c9-lo [b] (make-list (accumulator-3 (vs.reader-host/sym "-" "clojure.core") 0 (f6-c9-hi b))))
+(defn f6-c9-hi [b] (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "bit-shift-left" "clojure.core") 1 b)))
+(defn f6-c9-lo [b] (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "-" "clojure.core") 0 (f6-c9-hi b))))
 ;; THE FUSED SLICE (perf-B 2026-11-27; core.vs prog-h-c9-site-s): for a checked + / * site (code 1 / 2), the slice's
 ;; reduction as source — (fn [s] (clojure.core/reduce STEP SEED <the stages as written over s>)) — so F1's walk, which runs
 ;; after F6's, claims it as a fused site (F1's range arm runs a range slice by arithmetic in the rung) instead of the
@@ -11352,7 +11351,7 @@
   (cond
     (reader-symbol? g)
     (if (if (nil? (reader-symbol-ns g)) (f1-local? locals (reader-symbol-name g)) false)
-      (reader-accum-push acc (reader-symbol-name g))
+      (vs.analyzer/reader-accum-push acc (reader-symbol-name g))
       acc)
     (or (form-list? g) (form-vector? g))
     (let [n (form-count g)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (f6-c9-locals-of (form-nth g i) locals a)) a)))
@@ -11405,16 +11404,16 @@
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           ev (vs.reader-host/sym "env--vs-c9s" nil)
           ne (form-count env)
-          binds (loop [j 0 a (reader-accum-new)]
+          binds (loop [j 0 a (vs.analyzer/reader-accum-new)]
                   (if (< j ne)
-                    (recur (+ j 1) (reader-accum-push (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil))
-                                                      (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") ev j))))
+                    (recur (+ j 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (vs.reader-host/sym (form-nth env j) nil))
+                                                      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") ev j))))
                     a))
           a (vs.reader-host/sym "a--vs-c9s" nil)
           x (vs.reader-host/sym "x--vs-c9s" nil)
           r (vs.reader-host/sym "r--vs-c9s" nil)
           b (if (= code 2) 31 62)
-          deopt (make-list (accumulator-1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core")))
+          deopt (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core")))
           none (vs.reader-host/keyword "none" "vs.fold")
           step (cond
                  ;; THE OTHER FAMILIES' FUSED SLICE (perf-B 2026-11-27): count (code 8) counts; an associative rf (code 0:
@@ -11423,33 +11422,33 @@
                  ;; does). MEASURED before (pair 2482f2f4, pb/fuse/pc.vs, `vs run --workers 4`, n = 2,000,000): (count (filter
                  ;; …)) 2,480–2,607 ns an element, (reduce max 0 (map …)) 2,292–2,328, against 14–16 at one worker
                  (= code 8)
-                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
-                                           (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 a x))
+                                           (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
                  (if (= code 0) (not (nil? ident)) false)
-                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
-                                           (make-list (accumulator-4 (reader-symbol "if")
-                                                                     (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
-                                                                     (make-list (accumulator-3 (nth ident 0) a x))
+                 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 a x))
+                                           (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                     (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
+                                                                     (vs.analyzer/make-list (accumulator-3 (nth ident 0) a x))
                                                                      deopt))))
                  (= code 0)
-                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
-                                           (make-list (accumulator-4 (reader-symbol "if")
-                                                                     (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") a none))
+                 (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 a x))
+                                           (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                     (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") a none))
                                                                      x
-                                                                     (make-list (accumulator-3 rf a x))))))
+                                                                     (vs.analyzer/make-list (accumulator-3 rf a x))))))
                  :else
-                 (make-list
-                 (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
-                                (make-list (accumulator-4 (reader-symbol "if")
-                                                          (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
-                                                          (f6-c9-inb x b deopt (make-list (accumulator-3 (reader-symbol "let")
-                                                                                           (make-vector (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
+                 (vs.analyzer/make-list
+                 (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 a x))
+                                (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                          (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
+                                                          (f6-c9-inb x b deopt (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                                                           (vs.analyzer/make-vector (accumulator-2 r (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
                                                                                            (f6-c9-inb r b deopt r))))
                                                           deopt)))))]
       ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
-      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
-                                (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
-                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 s ev))
+                                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector binds)
+                                                          (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
                                                                                     (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
                                                                                     (f6-c9-rebuild (form-nth ch 1) s))))))))
     nil))
@@ -11464,15 +11463,15 @@
         rf0 (if (reader-symbol? rf) (vs.reader-host/sym (reader-symbol-name rf) (reader-symbol-ns rf)) rf)
         src (f6-c9-rebuild (form-nth ch 1) b)
         redo0 (cond
-               (= code 6) (make-list (accumulator-2 head src))
-               (= code 7) (make-list (accumulator-3 head rf0 src))
-               (= code 8) (make-list (accumulator-2 head src))
-               (nil? init) (make-list (accumulator-3 head rf0 src))
+               (= code 6) (vs.analyzer/make-list (accumulator-2 head src))
+               (= code 7) (vs.analyzer/make-list (accumulator-3 head rf0 src))
+               (= code 8) (vs.analyzer/make-list (accumulator-2 head src))
+               (nil? init) (vs.analyzer/make-list (accumulator-3 head rf0 src))
                ;; THE LITERAL SEED IN THE RERUN (perf-B 2026-11-27): a number INIT is written into REDO itself, so F1's site
                ;; over the rerun seeds its accumulator in place (macros.vs THE LITERAL SEED IN PLACE) — through the let temp i
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
-               :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
+               :else (vs.analyzer/make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         ;; C9'S RERUN IS F1'S LOOP (f6-c9-walk-f1): the reduce codes 0-5 of a stage-less chain; frequencies, group-by, count
         ;; and a chain with stages (F1's own walk of the top form takes those) keep REDO as written
         redo1 (if (if (< code 6) (= (form-count (form-nth ch 1)) 0) false) (f6-c9-walk-f1 redo0 cx) nil)
@@ -11482,38 +11481,38 @@
         ;; against the shipped pair's 318 — so the rerun asks the source at run time and is the written form otherwise
         redo (if (nil? redo1)
                redo0
-               (make-list (accumulator-4 (reader-symbol "if")
-                                         (make-list (accumulator-2 (vs.reader-host/sym "prog-h-c9-loop-src?" "vs.core") b))
+               (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                         (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-c9-loop-src?" "vs.core") b))
                                          redo1 redo0)))
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
-        env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
+        env (vs.analyzer/make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (vs.analyzer/reader-accum-new))))
         sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
         call (if (nil? sl)
-               (make-list (reader-accum-push
+               (vs.analyzer/make-list (vs.analyzer/reader-accum-push
                             (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
                                            (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
                                            (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
-                            (make-list (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new)) redo))))
+                            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) redo))))
                ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (core.vs prog-h-c9-site-e): the slice takes the locals
                ;; as ENV, the transducer is not built when the stages read a local (its closures would capture them), and
                ;; the written form runs inline on :vs.fold/rerun — nothing the site makes closes over a local of the frame
-               (make-list (accumulator-3 (reader-symbol "let")
-                                         (make-vector (accumulator-2 rv
-                                                                     (make-list (reader-accum-push
-                                                                                  (reader-accum-push
+               (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                         (vs.analyzer/make-vector (accumulator-2 rv
+                                                                     (vs.analyzer/make-list (vs.analyzer/reader-accum-push
+                                                                                  (vs.analyzer/reader-accum-push
                                                                                     (accumulator-6 (vs.reader-host/sym "prog-h-c9-site-e" "vs.core") code
                                                                                                    (if (nil? rf) nil (f6-c9-walked rf cx))
                                                                                                    (if (> (form-count env) 0) nil (form-nth ch 2))
                                                                                                    (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
                                                                                     sl)
-                                                                                  (make-vector (loop [j 0 a (reader-accum-new)]
+                                                                                  (vs.analyzer/make-vector (loop [j 0 a (vs.analyzer/reader-accum-new)]
                                                                                                  (if (< j (form-count env))
-                                                                                                   (recur (+ j 1) (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil)))
+                                                                                                   (recur (+ j 1) (vs.analyzer/reader-accum-push a (vs.reader-host/sym (form-nth env j) nil)))
                                                                                                    a)))))))
-                                         (make-list (accumulator-4 (reader-symbol "if")
-                                                                   (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rv rk))
+                                         (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                   (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rv rk))
                                                                    redo rv)))))]
     ;; THE STAGE-LESS + SITE ASKS CORE FIRST (perf-C 2026-12-01): code 1 with no stages has nothing of the program's to
     ;; fuse, so before anything else is built the site is one call — (vs.core/prog-h-c9-vsum INIT b): the sum of a kernel
@@ -11522,15 +11521,15 @@
     ;; is no small Long, a partial past ±2^62) — and then the site below runs as it did
     (let [body (if (if (= code 1) (= (form-count (form-nth ch 1)) 0) false)
                  (let [rs (vs.reader-host/sym "rs--vs-c9" nil)]
-                   (make-list (accumulator-3 (reader-symbol "let")
-                                             (make-vector (accumulator-2 rs (make-list (accumulator-3 (vs.reader-host/sym "prog-h-c9-vsum" "vs.core")
+                   (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                             (vs.analyzer/make-vector (accumulator-2 rs (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-c9-vsum" "vs.core")
                                                                                                       (if (nil? init) 0 i) b))))
-                                             (make-list (accumulator-4 (reader-symbol "if")
-                                                                       (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs rk))
+                                             (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                       (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs rk))
                                                                        call rs)))))
                  call)]
-      (make-list (accumulator-3 (reader-symbol "let")
-                                (make-vector (if (nil? init)
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                (vs.analyzer/make-vector (if (nil? init)
                                                (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
                                                (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
                                 body)))))
@@ -11556,10 +11555,10 @@
   (let [n (form-count site)]
     (if (and (or (= n 4) (and (= n 3) (or (= code 1) (= code 2))))
              (not (nil? (form-nth ch 2))))
-      (make-list (accumulator-4 (form-nth site 0)
+      (vs.analyzer/make-list (accumulator-4 (form-nth site 0)
                                 rf
                                 (if (= n 4) init (if (= code 1) 0 1))
-                                (make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core")
+                                (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core")
                                                           (form-nth ch 2)
                                                           (form-nth ch 0)))))
       nil)))
@@ -11623,11 +11622,11 @@
         (if (nil? ops)
           ed
           (let [rs (vs.reader-host/sym "rs--vs-c9" nil)]
-            (make-list (accumulator-3 (reader-symbol "let")
-                                      (make-vector (accumulator-2 rs (make-list (accumulator-5 (vs.reader-host/sym "prog-h-c9-xsum" "vs.core")
+            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                      (vs.analyzer/make-vector (accumulator-2 rs (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "prog-h-c9-xsum" "vs.core")
                                                                                                (if (nil? init) 0 init) b ops n))))
-                                      (make-list (accumulator-4 (reader-symbol "if")
-                                                                (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs
+                                      (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rs
                                                                                           (vs.reader-host/keyword "rerun" "vs.fold")))
                                                                 ed rs)))))))
       ed)))
@@ -11650,8 +11649,8 @@
 (defn f6-c9-heads [x]
   (loop [c (form-nth x (- (form-count x) 1)) a (accumulator-1 (form-nth x 0))]
     (if (f6-c9-guard-head? c)
-      (recur (form-nth c (- (form-count c) 1)) (reader-accum-push a (form-nth c 0)))
-      (make-vector a))))
+      (recur (form-nth c (- (form-count c) 1)) (vs.analyzer/reader-accum-push a (form-nth c 0)))
+      (vs.analyzer/make-vector a))))
 (defn f6-c9-site [x cx]
   (let [r (f6-c9-site* x cx)]
     (if (nil? r)
@@ -11705,8 +11704,8 @@
             nil)]
     (if (nil? t)
       (let [bd (form-nth cx 0)
-            a (f6-direct-kids x (f6-direct-cx (make-vector (reader-accum-push (f1-acc-from bd 0 (form-count bd)) " c9-off")) cx))]
-        (if (nil? a) nil (make-list a)))
+            a (f6-direct-kids x (f6-direct-cx (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (f1-acc-from bd 0 (form-count bd)) " c9-off")) cx))]
+        (if (nil? a) nil (vs.analyzer/make-list a)))
       t)))
 
 ;; ── F6 LIN — THE LINEAR ACCUMULATOR (2026-11-24; core.vs THE LINEAR ACCUMULATOR is its run-time half) ──────────────
@@ -11819,8 +11818,8 @@
           (let [a (f6-lin-tail (form-nth x (- n 1)) acc cx)]
             (if (nil? a)
               nil
-              (make-list (reader-accum-push (loop [i 0 ac (reader-accum-new)]
-                                              (if (< i (- n 1)) (recur (+ i 1) (reader-accum-push ac (form-nth x i))) ac))
+              (vs.analyzer/make-list (vs.analyzer/reader-accum-push (loop [i 0 ac (vs.analyzer/reader-accum-new)]
+                                              (if (< i (- n 1)) (recur (+ i 1) (vs.analyzer/reader-accum-push ac (form-nth x i))) ac))
                                             a))))
           nil)
         :else nil))
@@ -11836,7 +11835,7 @@
         wi (f6-direct-walk (form-nth x 2) cx)
         wc (f6-direct-walk (form-nth x 3) cx)]
     (f6-direct-l3 (f6-direct-sym "let")
-                  (make-vector (accumulator-4 i (if (nil? wi) (form-nth x 2) wi) c (if (nil? wc) (form-nth x 3) wc)))
+                  (vs.analyzer/make-vector (accumulator-4 i (if (nil? wi) (form-nth x 2) wi) c (if (nil? wc) (form-nth x 3) wc)))
                   (f6-direct-l4 (f6-direct-sym "if")
                                 (f6-direct-l2 (f6-direct-core "prog-h-lin-asis?") i)
                                 (f6-direct-l4 head f i c)
@@ -11871,11 +11870,11 @@
 (defn f6-direct-kids [x cx]
   (let [cx2 (if (form-list? x) (f6-direct-cx (f1-form-locals x (form-nth cx 0)) cx) cx)
         n (form-count x)]
-    (loop [i 0 changed false a (reader-accum-new)]
+    (loop [i 0 changed false a (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [e (form-nth x i)
               w (f6-direct-walk e cx2)]
-          (recur (+ i 1) (if (nil? w) changed true) (reader-accum-push a (if (nil? w) e w))))
+          (recur (+ i 1) (if (nil? w) changed true) (vs.analyzer/reader-accum-push a (if (nil? w) e w))))
         (if changed a nil)))))
 
 ;; x walked: the rewritten form, nil when nothing in it changed
@@ -11899,31 +11898,31 @@
             (let [m (f6-direct-let x cx)]
               (if (nil? m)
                 (let [a (f6-direct-kids x cx)]
-                  (if (nil? a) nil (make-list a)))
+                  (if (nil? a) nil (vs.analyzer/make-list a)))
                 (let [w (f6-direct-walk m cx)]
                   (if (nil? w) m w))))
             :else em))))
     (form-vector? x)
     (let [a (f6-direct-kids x cx)]
-      (if (nil? a) nil (make-vector a)))
+      (if (nil? a) nil (vs.analyzer/make-vector a)))
     :else nil))
 
 (defn f6-direct-top [form w ns]
   ;; [walked-form cap-defns] — cap defns join agg-walk-top's
   ;; fresh-defs assembly beside the walk's own helpers and caps
   (if (not (vs.macros/f6-on?))
-    (make-vector (accumulator-2 w (make-vector (reader-accum-new))))
-    (let [caps (atom (make-vector (reader-accum-new)))
-          cnames (atom (make-vector (reader-accum-new)))
+    (vs.analyzer/make-vector (accumulator-2 w (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
+    (let [caps (atom (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
+          cnames (atom (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
           d (deref agg-defs)
           _ (reset! f6-walk-ns ns)
-          cx (make-vector (accumulator-6 (make-vector (reader-accum-new))
-                                         (if (nil? d) (make-vector (reader-accum-new)) d)
+          cx (vs.analyzer/make-vector (accumulator-6 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                                         (if (nil? d) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) d)
                                          (str (vs.analyzer-scope/nsc-name ns) "/")
                                          caps cnames ns))
           w2 (f6-direct-walk w cx)]
       (reset! f6-walk-ns nil)
-      (make-vector (accumulator-2 (if (nil? w2) w w2) (deref caps))))))
+      (vs.analyzer/make-vector (accumulator-2 (if (nil? w2) w w2) (deref caps))))))
 
 (defn agg-walk-top [form ns]
   (if (agg-emit-names-ok? (f1-locals0) ns)
@@ -11935,7 +11934,7 @@
           wd (f6-direct-top form w ns)
           w2 (f6-pb-subst form (form-nth wd 0))
           seen0 (if (nil? (deref agg-emitted))
-                  (make-vector (reader-accum-new))
+                  (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
                   (deref agg-emitted))
           fr (agg-fresh-defs (agg-join-defs (agg-join-defs (form-nth r 1) (form-nth r 2)) (form-nth wd 1)) seen0
                              (str (vs.analyzer-scope/nsc-name ns) "/"))
@@ -11945,12 +11944,12 @@
       (f6-s1-top form w2
                  (if (= (form-count fresh) 0)
                    w2
-                   (make-list (reader-accum-push (loop [i 0
-                                                        a (reader-accum-push (reader-accum-new)
-                                                                             (reader-symbol "do"))]
+                   (vs.analyzer/make-list (vs.analyzer/reader-accum-push (loop [i 0
+                                                        a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new)
+                                                                             (vs.analyzer/reader-symbol "do"))]
                                                    (if (< i (form-count fresh))
                                                      (recur (+ i 1)
-                                                            (reader-accum-push a
+                                                            (vs.analyzer/reader-accum-push a
                                                                                (form-nth fresh
                                                                                          i)))
                                                      a)) w2)))
@@ -12000,10 +11999,10 @@
 (def f6-fwd-chains (atom nil))
 (defn f6-fwd-forms-put! [q init]
   (reset! f6-fwd-forms
-          (make-list (reader-accum-push (if (nil? (deref f6-fwd-forms))
-                                          (reader-accum-new)
+          (vs.analyzer/make-list (vs.analyzer/reader-accum-push (if (nil? (deref f6-fwd-forms))
+                                          (vs.analyzer/reader-accum-new)
                                           (f1-acc-from (deref f6-fwd-forms) 0 (form-count (deref f6-fwd-forms))))
-                                        (make-vector (accumulator-2 q init)))))
+                                        (vs.analyzer/make-vector (accumulator-2 q init)))))
   nil)
 (defn f6-fwd-forms-get [q]
   (let [cur (deref f6-fwd-forms)]
@@ -12068,15 +12067,15 @@
                   (if (and (= (form-nth e 0) q) (= (form-nth e 1) kind)) i (recur (+ i 1))))
                 nil))]
     (reset! f6-fwd-table
-            (make-list
-              (loop [i 0 a (reader-accum-new)]
+            (vs.analyzer/make-list
+              (loop [i 0 a (vs.analyzer/reader-accum-new)]
                 (if (< i n)
                   (let [e (form-nth cur i)]
                     (recur (+ i 1)
-                           (reader-accum-push a (if (= i hit)
-                                                  (make-vector (accumulator-3 (form-nth e 0) (form-nth e 1) (+ (form-nth e 2) 1)))
+                           (vs.analyzer/reader-accum-push a (if (= i hit)
+                                                  (vs.analyzer/make-vector (accumulator-3 (form-nth e 0) (form-nth e 1) (+ (form-nth e 2) 1)))
                                                   e))))
-                  (if (nil? hit) (reader-accum-push a (make-vector (accumulator-3 q kind 1))) a)))))
+                  (if (nil? hit) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-3 q kind 1))) a)))))
     nil))
 (defn f6-fwd-def? [q]
   (> (+ (f6-fwd-count q "def") (f6-fwd-count q "defn")) 0))
@@ -12086,9 +12085,9 @@
       nil
       (let [n (form-count cur)]
         (reset! f6-fwd-verdicts
-                (make-list (loop [i 0 a (reader-accum-new)]
+                (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                              (if (< i n)
-                               (recur (+ i 1) (if (= (form-nth cur i) q) a (reader-accum-push a (form-nth cur i))))
+                               (recur (+ i 1) (if (= (form-nth cur i) q) a (vs.analyzer/reader-accum-push a (form-nth cur i))))
                                a))))
         nil)))
   ;; A1: a struck name also drops its recorded init form and any chain pair naming it.
@@ -12097,9 +12096,9 @@
       nil
       (let [n (form-count forms)]
         (reset! f6-fwd-forms
-                (make-list (loop [i 0 a (reader-accum-new)]
+                (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                              (if (< i n)
-                               (recur (+ i 1) (if (= (form-nth (form-nth forms i) 0) q) a (reader-accum-push a (form-nth forms i))))
+                               (recur (+ i 1) (if (= (form-nth (form-nth forms i) 0) q) a (vs.analyzer/reader-accum-push a (form-nth forms i))))
                                a))))
         nil)))
   (let [chains (deref f6-fwd-chains)]
@@ -12107,9 +12106,9 @@
       nil
       (let [n (form-count chains)]
         (reset! f6-fwd-chains
-                (make-list (loop [i 0 a (reader-accum-new)]
+                (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                              (if (< i n)
-                               (recur (+ i 1) (if (or (= (form-nth (form-nth chains i) 0) q) (= (form-nth (form-nth chains i) 1) q)) a (reader-accum-push a (form-nth chains i))))
+                               (recur (+ i 1) (if (or (= (form-nth (form-nth chains i) 0) q) (= (form-nth (form-nth chains i) 1) q)) a (vs.analyzer/reader-accum-push a (form-nth chains i))))
                                a))))
         nil))))
 (defn f6-fwd-discharge! []
@@ -12129,8 +12128,8 @@
                          (> (f6-fwd-count q "fold") 0)
                          (= (f6-fwd-count q "read") (f6-fwd-count q "fold")))
                   (do (reset! f6-fwd-verdicts
-                              (make-list (reader-accum-push (if (nil? (deref f6-fwd-verdicts))
-                                                              (reader-accum-new)
+                              (vs.analyzer/make-list (vs.analyzer/reader-accum-push (if (nil? (deref f6-fwd-verdicts))
+                                                              (vs.analyzer/reader-accum-new)
                                                               (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))))
                                                              q)))
                       (if (= (f6-fwd-read) 3) (println "F6-FWD" q) nil))
@@ -12175,12 +12174,12 @@
                              (f6-fwd-head-name? tinit "slurp")
                              (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (f1-core-ns-name? (reader-symbol-ns th))) false)))
                       (do (reset! f6-fwd-verdicts
-                                  (make-list (reader-accum-push (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))) tq)))
+                                  (vs.analyzer/make-list (vs.analyzer/reader-accum-push (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))) tq)))
                           (reset! f6-fwd-chains
-                                  (make-list (reader-accum-push (if (nil? (deref f6-fwd-chains))
-                                                                  (reader-accum-new)
+                                  (vs.analyzer/make-list (vs.analyzer/reader-accum-push (if (nil? (deref f6-fwd-chains))
+                                                                  (vs.analyzer/reader-accum-new)
                                                                   (f1-acc-from (deref f6-fwd-chains) 0 (form-count (deref f6-fwd-chains))))
-                                                                (make-vector (accumulator-2 q tq)))))
+                                                                (vs.analyzer/make-vector (accumulator-2 q tq)))))
                           (if (= (f6-fwd-read) 3) (println "F6-FWD" tq) nil))
                       nil))
                   nil)
@@ -12271,7 +12270,7 @@
                 (if (and (= hdn "def") (>= (form-count form) 3))
                   (f6-fwd-forms-put! q (form-nth form 2))
                   nil)
-                (if (f1-meta-rebind? (reader-symbol-meta-form (form-nth form 1)))
+                (if (f1-meta-rebind? (vs.analyzer/reader-symbol-meta-form (form-nth form 1)))
                   (f6-fwd-bump! q "rebind")
                   nil)
                 ;; the defined name (element 1) is a declaration, not a read; the rest is walked
@@ -12369,10 +12368,10 @@
 (def zh-caps-emitted (atom nil))
 (def zh-site-vars (atom nil))
 (defn zh-sym [nm] (vs.reader-host/sym nm "clojure.core"))
-(defn zh-l [acc] (make-list acc))
+(defn zh-l [acc] (vs.analyzer/make-list acc))
 (defn zh-onto [a f from]   ;; elements [from, end) of form f pushed onto the accumulator a
   (let [n (form-count f)]
-    (loop [i from a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a))))
+    (loop [i from a a] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth f i))) a))))
 (defn zh-is? [x a]
   (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) a) false) false))
 (defn zh-mentions? [x a]
@@ -12422,7 +12421,7 @@
 (declare zh-lin zh-step)
 (defn zh-push-helper! [h]
   (let [cur (deref zh-helpers)]
-    (reset! zh-helpers (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
+    (reset! zh-helpers (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
 (defn zh-cap-sym-name [s]
   (let [nm (reader-symbol-name s)]
     (if (nil? (reader-symbol-ns s)) (str nm "__zhcap") (str "zhcap_c_" nm))))
@@ -12434,7 +12433,7 @@
               (loop [i 0] (if (< i (form-count cur)) (if (= (zh-cap-sym-name (form-nth cur i)) cn) true (recur (+ i 1))) false)))]
     (if has
       nil
-      (reset! zh-site-vars (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s))))))
+      (reset! zh-site-vars (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur) (vs.analyzer/reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s))))))
 (defn zh-cap! [s ns]
   (let [cn (zh-cap-sym-name s)
         capname (str (vs.analyzer-scope/nsc-name ns) "/" cn)
@@ -12445,7 +12444,7 @@
     (if has
       nil
       (do (reset! zh-caps-emitted
-                  (make-vector (reader-accum-push (if (nil? seen) (reader-accum-new) (f1-acc-from seen 0 (form-count seen))) capname)))
+                  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? seen) (vs.analyzer/reader-accum-new) (f1-acc-from seen 0 (form-count seen))) capname)))
           (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil)
                                                 (vs.reader-host/sym cn nil)
                                                 (zh-l (accumulator-2 (zh-sym "deref")
@@ -12508,7 +12507,7 @@
             (let [k (+ (deref zh-n) 1)
                   _ (reset! zh-n k)
                   hs (vs.reader-host/sym (str "zh__h" k) nil)]
-              (reset! zh-hoist-lets (reader-accum-push (reader-accum-push (deref zh-hoist-lets) hs) f))
+              (reset! zh-hoist-lets (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (deref zh-hoist-lets) hs) f))
               hs)
           (let [k (+ (deref zh-n) 1)
                 _ (reset! zh-n k)
@@ -12568,7 +12567,7 @@
             ts (vs.reader-host/sym (str "zh__t" k) nil)
             ks (vs.reader-host/sym (str "zh__k" k) nil)
             call (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) (zh-l (accumulator-3 (zh-sym "get") ts ks))) x 4))]
-        (zh-l (accumulator-3 (zh-sym "let") (make-vector (accumulator-4 ts t2 ks (form-nth x 2)))
+        (zh-l (accumulator-3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-4 ts t2 ks (form-nth x 2)))
                              (zh-l (accumulator-4 (zh-sym "assoc!") ts ks call))))))))
 ;; (assoc-in T [k ks…] v) / (update-in T [k ks…] f args…) — clojure.core's own definitions, the outer level in place:
 ;; (let [t T! k' k] (assoc! t k' INNER)), INNER (assoc-in (get t k') [ks…] v) / (update-in (get t k') [ks…] f args…),
@@ -12587,9 +12586,9 @@
                 inner (if (= (form-count p) 1)
                         (if upd (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) cur) x 4)) (form-nth x 3))
                         (zh-l (zh-onto (accumulator-3 (zh-sym (if upd "update-in" "assoc-in")) cur
-                                                      (make-vector (zh-onto (reader-accum-new) p 1)))
+                                                      (vs.analyzer/make-vector (zh-onto (vs.analyzer/reader-accum-new) p 1)))
                                        x 3)))]
-            (zh-l (accumulator-3 (zh-sym "let") (make-vector (accumulator-4 ts t2 ks (form-nth p 0)))
+            (zh-l (accumulator-3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-4 ts t2 ks (form-nth p 0)))
                                  (zh-l (accumulator-4 (zh-sym "assoc!") ts ks inner)))))))
       nil)))
 ;; body forms [from, end) of x: every one but the last a read, the last linear — the accumulator onto acc, nil when not
@@ -12598,8 +12597,8 @@
     (if (< from n)
       (loop [i from acc acc]
         (if (< i (- n 1))
-          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (reader-accum-push acc (form-nth x i))) nil)
-          (let [l (zh-lin (form-nth x i) a locals ns)] (if (nil? l) nil (reader-accum-push acc l)))))
+          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth x i))) nil)
+          (let [l (zh-lin (form-nth x i) a locals ns)] (if (nil? l) nil (vs.analyzer/reader-accum-push acc l)))))
       nil)))
 (defn zh-lin-if [x a locals ns]
   (if (if (= (form-count x) 4) (zh-read-ok? (form-nth x 1) a locals ns) false)
@@ -12622,18 +12621,18 @@
   (let [bv (if (> (form-count x) 2) (form-nth x 1) nil)]
     (if (if (nil? bv) false (form-vector? bv))
       (let [nb (form-count bv)]
-        (loop [i 0 out (reader-accum-new) l locals]
+        (loop [i 0 out (vs.analyzer/reader-accum-new) l locals]
           (if (< (+ i 1) nb)
             (let [b (form-nth bv i)
                   init (form-nth bv (+ i 1))]
               (if (zh-is? b a)
                 (let [i2 (zh-lin init a l ns)]
-                  (if (nil? i2) nil (recur (+ i 2) (reader-accum-push (reader-accum-push out b) i2) l)))
+                  (if (nil? i2) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push out b) i2) l)))
                 (if (if (zh-binds? b a) false (zh-read-ok? init a l ns))
-                  (recur (+ i 2) (reader-accum-push (reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
+                  (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
                   nil)))
             (if (= i nb)
-              (let [acc (zh-lin-body (accumulator-2 (form-nth x 0) (make-vector out)) x 2 a l ns)]
+              (let [acc (zh-lin-body (accumulator-2 (form-nth x 0) (vs.analyzer/make-vector out)) x 2 a l ns)]
                 (if (nil? acc) nil (zh-l acc)))
               nil))))
       nil)))
@@ -12644,7 +12643,7 @@
         (if (< i n)
           (if (zh-read-ok? (form-nth x i) a locals ns)
             (let [v (zh-lin (form-nth x (+ i 1)) a locals ns)]
-              (if (nil? v) nil (recur (+ i 2) (reader-accum-push (reader-accum-push acc (form-nth x i)) v))))
+              (if (nil? v) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (form-nth x i)) v))))
             nil)
           (zh-l acc)))
       nil)))
@@ -12755,7 +12754,7 @@
     (zh-is? x a) (zh-l (accumulator-2 (zh-sym "persistent!") x))
     (not (zh-mentions? x a)) x
     :else (zh-l (accumulator-3 (zh-sym "let")
-                               (make-vector (accumulator-2 (vs.reader-host/sym a nil)
+                               (vs.analyzer/make-vector (accumulator-2 (vs.reader-host/sym a nil)
                                                            (zh-l (accumulator-2 (zh-sym "persistent!") (vs.reader-host/sym a nil)))))
                                x))))
 ;; (recur arg…) of a loop of nb bindings, a at position j
@@ -12767,7 +12766,7 @@
               y2 (cond (= i j) (zh-lin y a locals ns)
                        (< i j) (if (zh-read-ok? y a locals ns) y nil)
                        :else (if (zh-mentions? y a) nil y))]
-          (if (nil? y2) nil (recur (+ i 1) (reader-accum-push acc y2))))
+          (if (nil? y2) nil (recur (+ i 1) (vs.analyzer/reader-accum-push acc y2))))
         (zh-l acc)))
     nil))
 ;; body forms [from, end) of x: reads, then the tail
@@ -12776,8 +12775,8 @@
     (if (< from n)
       (loop [i from acc acc]
         (if (< i (- n 1))
-          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (reader-accum-push acc (form-nth x i))) nil)
-          (let [l (zh-tail (form-nth x i) a j nb locals ns)] (if (nil? l) nil (reader-accum-push acc l)))))
+          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth x i))) nil)
+          (let [l (zh-tail (form-nth x i) a j nb locals ns)] (if (nil? l) nil (vs.analyzer/reader-accum-push acc l)))))
       nil)))
 (defn zh-tail-if [x a j nb locals ns]
   (if (if (= (form-count x) 4) (zh-read-ok? (form-nth x 1) a locals ns) false)
@@ -12800,17 +12799,17 @@
       (let [nv (form-count bv)]
         ;; a binding of the accumulator's own name to a linear update of it (ESC's carried cell: (let [a (conj a x)] …
         ;; (recur … a …))) is the update in place — the new value is the one owned from there on, as zh-lin-let's
-        (loop [i 0 out (reader-accum-new) l locals]
+        (loop [i 0 out (vs.analyzer/reader-accum-new) l locals]
           (if (< (+ i 1) nv)
             (let [b (form-nth bv i) init (form-nth bv (+ i 1))]
               (if (zh-is? b a)
                 (let [i2 (zh-lin init a l ns)]
-                  (if (nil? i2) nil (recur (+ i 2) (reader-accum-push (reader-accum-push out b) i2) l)))
+                  (if (nil? i2) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push out b) i2) l)))
                 (if (if (zh-binds? b a) false (zh-read-ok? init a l ns))
-                  (recur (+ i 2) (reader-accum-push (reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
+                  (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
                   nil)))
             (if (= i nv)
-              (let [acc (zh-tail-body (accumulator-2 (form-nth x 0) (make-vector out)) x 2 a j nb l ns)] (if (nil? acc) nil (zh-l acc)))
+              (let [acc (zh-tail-body (accumulator-2 (form-nth x 0) (vs.analyzer/make-vector out)) x 2 a j nb l ns)] (if (nil? acc) nil (zh-l acc)))
               nil))))
       nil)))
 (defn zh-tail-cond [x a j nb locals ns]
@@ -12820,7 +12819,7 @@
         (if (< i n)
           (if (zh-read-ok? (form-nth x i) a locals ns)
             (let [v (zh-tail (form-nth x (+ i 1)) a j nb locals ns)]
-              (if (nil? v) nil (recur (+ i 2) (reader-accum-push (reader-accum-push acc (form-nth x i)) v))))
+              (if (nil? v) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (form-nth x i)) v))))
             nil)
           (zh-l acc)))
       nil)))
@@ -12857,17 +12856,17 @@
                          false))
                   prev-vars (deref zh-site-vars)
                   _ (if ok (reset! zh-site-vars nil) nil)
-                  body (if ok (zh-tail-body (reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
+                  body (if ok (zh-tail-body (vs.analyzer/reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
                   svars (if ok (deref zh-site-vars) nil)
                   _ (if ok (reset! zh-site-vars prev-vars) nil)]
               (if (nil? body)
                 (recur (+ p 2))
-                (let [nbv (loop [q 0 acc (reader-accum-new)]
+                (let [nbv (loop [q 0 acc (vs.analyzer/reader-accum-new)]
                             (if (< q nv)
-                              (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                              (recur (+ q 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (form-nth bv q))
                                                                 (if (= q p) (zh-l (accumulator-2 (zh-sym "transient") (form-nth bv (+ q 1))))
                                                                     (form-nth bv (+ q 1)))))
-                              (make-vector acc)))
+                              (vs.analyzer/make-vector acc)))
                       fast (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0))
                       init (form-nth bv (+ p 1))
                       fast2 (if (nil? svars) fast (zh-guard svars fast f ns))]
@@ -12881,11 +12880,11 @@
 (declare zh-walk)
 (defn zh-walk-kids [f locals ns]   ;; f's kids walked, as an accumulator; nil when none changed
   (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new) ch false]
+    (loop [i 0 a (vs.analyzer/reader-accum-new) ch false]
       (if (< i n)
         (let [x (form-nth f i)
               w (zh-walk x locals ns)]
-          (recur (+ i 1) (reader-accum-push a (if (nil? w) x w)) (if (nil? w) ch true)))
+          (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (nil? w) x w)) (if (nil? w) ch true)))
         (if ch a nil)))))
 ;; (reduce F INIT C) / (reduce-kv F INIT C), INIT an empty collection literal and F linear in its accumulator:
 ;; (persistent! (reduce F! (transient INIT) C)), C walked; nil otherwise
@@ -12993,8 +12992,8 @@
 (defn zh-sp-l2 [a b] (zh-l (accumulator-2 a b)))
 (defn zh-sp-l3 [a b c] (zh-l (accumulator-3 a b c)))
 (defn zh-sp-l4 [a b c d] (zh-l (accumulator-4 a b c d)))
-(defn zh-sp-l5 [a b c d e] (zh-l (reader-accum-push (accumulator-4 a b c d) e)))
-(defn zh-sp-l6 [a b c d e f] (zh-l (reader-accum-push (reader-accum-push (accumulator-4 a b c d) e) f)))
+(defn zh-sp-l5 [a b c d e] (zh-l (vs.analyzer/reader-accum-push (accumulator-4 a b c d) e)))
+(defn zh-sp-l6 [a b c d e f] (zh-l (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-4 a b c d) e) f)))
 (defn zh-sp-seq [s] (zh-sp-l2 (zh-sym "seq") s))
 (defn zh-sp-relc [s] (zh-sp-l2 (zh-sp-h "rel") s))
 (defn zh-sp-first [c] (zh-sp-l2 (zh-sym "first") c))
@@ -13003,50 +13002,50 @@
 (defn zh-sp-lazy [b] (zh-sp-l2 (zh-sp-u "lazy-seq") b))
 (defn zh-sp-def-rel []
   (let [lz (zh-sp-u "lz")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "rel") (make-vector (accumulator-1 lz))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "rel") (vs.analyzer/make-vector (accumulator-1 lz))
               (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 (zh-sp-vsq "lazy-seq?") lz)
                         (zh-sp-l3 (zh-sym "reset!") (zh-sp-l3 (zh-sp-vsq "frame-slot-offset") lz 2) nil)))))
 (defn zh-sp-def-take []
   (let [n (zh-sp-u "n") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take") (make-vector (accumulator-2 n s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take") (vs.analyzer/make-vector (accumulator-2 n s))
       (zh-sp-lazy
         (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 (zh-sym "pos?") n)
-          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+          (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
             (zh-sp-l3 (zh-sp-u "when") c
-              (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+              (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                 (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                           (zh-sp-cons v (zh-sp-l3 (zh-sp-h "take") (zh-sp-l2 (zh-sym "dec") n) t)))))))))))
 (defn zh-sp-def-take-while []
   (let [p (zh-sp-u "p") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take-while") (make-vector (accumulator-2 p s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take-while") (vs.analyzer/make-vector (accumulator-2 p s))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
           (zh-sp-l3 (zh-sp-u "when") c
-            (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+            (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
               (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                         (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 p v)
                                   (zh-sp-cons v (zh-sp-l3 (zh-sp-h "take-while") p t)))))))))))
 (defn zh-sp-def-drop []
   (let [n (zh-sp-u "n") s (zh-sp-u "s") c (zh-sp-u "c") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "drop") (make-vector (accumulator-2 n s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "drop") (vs.analyzer/make-vector (accumulator-2 n s))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 n n s s))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 n n s s))
           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "pos?") n)
-                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                    (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
                               (zh-sp-l4 (zh-sp-u "if") c
-                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest c)))
+                                        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 t (zh-sp-rest c)))
                                                   (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                             (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "dec") n) t)))
                                         nil))
                     s))))))
 (defn zh-sp-def-filter []
   (let [p (zh-sp-u "p") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "filter") (make-vector (accumulator-2 p s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "filter") (vs.analyzer/make-vector (accumulator-2 p s))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 s s))
-          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-2 s s))
+          (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
             (zh-sp-l4 (zh-sp-u "if") c
-                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                      (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                 (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 p v)
                                                     (zh-sp-cons v (zh-sp-l3 (zh-sp-h "filter") p t))
@@ -13054,11 +13053,11 @@
                       nil)))))))
 (defn zh-sp-def-map []
   (let [f (zh-sp-u "f") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "map") (make-vector (accumulator-2 f s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "map") (vs.analyzer/make-vector (accumulator-2 f s))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
           (zh-sp-l3 (zh-sp-u "when") c
-            (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+            (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
               (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                         (zh-sp-cons (zh-sp-l2 f v) (zh-sp-l3 (zh-sp-h "map") f t))))))))))
 ;; mapcat is one self-recursive helper, not two: a defn inside the splice may only reference names defined
@@ -13067,17 +13066,17 @@
 (defn zh-sp-def-mc []
   (let [f (zh-sp-u "f") s (zh-sp-u "s") inner (zh-sp-u "inner") c (zh-sp-u "c") v (zh-sp-u "v")
         w (zh-sp-u "w") x (zh-sp-u "x") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "mc") (make-vector (accumulator-3 f s inner))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "mc") (vs.analyzer/make-vector (accumulator-3 f s inner))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 s s inner inner))
-          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq inner)))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 s s inner inner))
+          (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq inner)))
             (zh-sp-l4 (zh-sp-u "if") c
-                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) w (zh-sp-rest c)))
+                      (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) w (zh-sp-rest c)))
                                 (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc inner)
                                           (zh-sp-cons v (zh-sp-l4 (zh-sp-h "mc") f s w))))
-                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                      (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
                                 (zh-sp-l4 (zh-sp-u "if") c
-                                          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 x (zh-sp-first c) t (zh-sp-rest c)))
+                                          (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 x (zh-sp-first c) t (zh-sp-rest c)))
                                                     (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                               (zh-sp-l3 (zh-sp-u "recur") t (zh-sp-l2 f x))))
                                           nil)))))))))
@@ -13085,14 +13084,14 @@
   (let [n (zh-sp-u "n") st (zh-sp-u "st") skip (zh-sp-u "skip") buf (zh-sp-u "buf") s (zh-sp-u "s")
         c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
     (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "part")
-              (make-vector (reader-accum-push (accumulator-4 n st skip buf) s))
+              (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (accumulator-4 n st skip buf) s))
       (zh-sp-lazy
         (zh-sp-l3 (zh-sp-u "loop")
-                  (make-vector (reader-accum-push (reader-accum-push (accumulator-4 skip skip buf buf) s) s))
+                  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-4 skip skip buf buf) s) s))
           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "pos?") skip)
-                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                    (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
                               (zh-sp-l4 (zh-sp-u "if") c
-                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest c)))
+                                        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 t (zh-sp-rest c)))
                                                   (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                             (zh-sp-l4 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "dec") skip) buf t)))
                                         nil))
@@ -13102,9 +13101,9 @@
                                                     (zh-sp-l3 (zh-sym "max") 0 (zh-sp-l3 (zh-sym "-") st n))
                                                     (zh-sp-l3 (zh-sym "subvec") buf (zh-sp-l3 (zh-sym "min") st n))
                                                     s))
-                              (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                              (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
                                         (zh-sp-l4 (zh-sp-u "if") c
-                                                  (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                                  (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                                             (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                                       (zh-sp-l4 (zh-sp-u "recur") skip (zh-sp-l3 (zh-sym "conj") buf v) t)))
                                                   ;; partition drops an incomplete last window; do not splice leftover items
@@ -13112,42 +13111,42 @@
                                                   nil)))))))))
 (defn zh-sp-def-interleave []
   (let [ss (zh-sp-u "ss") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "interleave") (make-vector (accumulator-1 ss))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "interleave") (vs.analyzer/make-vector (accumulator-1 ss))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 ss ss))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-2 ss ss))
           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") ss)
                     nil
                     (zh-sp-l3 (zh-sp-u "let")
-                              (make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
+                              (vs.analyzer/make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
                               (zh-sp-l4 (zh-sp-u "if") c
-                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                                   (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                             (zh-sp-cons v (zh-sp-l2 (zh-sp-h "interleave")
                                                                                     (zh-sp-l3 (zh-sym "conj") (zh-sp-l3 (zh-sym "subvec") ss 1) t)))))
                                         (zh-sp-l2 (zh-sp-u "recur") (zh-sp-l3 (zh-sym "subvec") ss 1))))))))))
 (defn zh-sp-def-concat []
   (let [ss (zh-sp-u "ss") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "concat") (make-vector (accumulator-1 ss))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "concat") (vs.analyzer/make-vector (accumulator-1 ss))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 ss ss))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-2 ss ss))
           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") ss)
                     nil
                     (zh-sp-l3 (zh-sp-u "let")
-                              (make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
+                              (vs.analyzer/make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
                               (zh-sp-l4 (zh-sp-u "if") c
-                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                                   (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                                             (zh-sp-cons v (zh-sp-l2 (zh-sp-h "concat")
                                                                                     (zh-sp-l4 (zh-sym "assoc") ss 0 t)))))
                                         (zh-sp-l2 (zh-sp-u "recur") (zh-sp-l3 (zh-sym "subvec") ss 1))))))))))
 (defn zh-sp-def-distinct []
   (let [seen (zh-sp-u "seen") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "distinct") (make-vector (accumulator-2 seen s))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "distinct") (vs.analyzer/make-vector (accumulator-2 seen s))
       (zh-sp-lazy
-        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 seen seen s s))
-          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+        (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 seen seen s s))
+          (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 c (zh-sp-seq s)))
             (zh-sp-l4 (zh-sp-u "if") c
-                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                      (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
                                 (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "contains?") seen v)
                                                     (zh-sp-l3 (zh-sp-u "recur") seen t)
@@ -13156,12 +13155,12 @@
 (defn zh-sp-def-reduce []
   (let [f (zh-sp-u "f") init (zh-sp-u "init") s (zh-sp-u "s") c (zh-sp-u "c") acc (zh-sp-u "acc")
         node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t") acc2 (zh-sp-u "acc2")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce") (make-vector (accumulator-3 f init s))
-      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s acc init))
-        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce") (vs.analyzer/make-vector (accumulator-3 f init s))
+      (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 c s acc init))
+        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 node (zh-sp-seq c)))
           (zh-sp-l4 (zh-sp-u "if") node
                     (zh-sp-l3 (zh-sp-u "let")
-                              (make-vector (reader-accum-push (reader-accum-push (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)) acc2) (zh-sp-l3 f acc v)))
+                              (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)) acc2) (zh-sp-l3 f acc v)))
                               (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
                                         (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "reduced?") acc2)
                                                   (zh-sp-l2 (zh-sym "deref") acc2)
@@ -13169,30 +13168,30 @@
                     acc))))))
 (defn zh-sp-def-reduce1 []
   (let [f (zh-sp-u "f") s (zh-sp-u "s") node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce1") (make-vector (accumulator-2 f s))
-      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq s)))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce1") (vs.analyzer/make-vector (accumulator-2 f s))
+      (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 node (zh-sp-seq s)))
         (zh-sp-l4 (zh-sp-u "if") node
-                  (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
+                  (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
                             (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
                                       (zh-sp-l4 (zh-sp-h "reduce") f v t)))
                   (zh-sp-l1 f))))))
 (defn zh-sp-def-count []
   (let [s (zh-sp-u "s") c (zh-sp-u "c") i (zh-sp-u "i") node (zh-sp-u "node") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "count") (make-vector (accumulator-1 s))
-      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s i 0))
-        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "count") (vs.analyzer/make-vector (accumulator-1 s))
+      (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 c s i 0))
+        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 node (zh-sp-seq c)))
           (zh-sp-l4 (zh-sp-u "if") node
-                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest node)))
+                    (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 t (zh-sp-rest node)))
                               (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
                                         (zh-sp-l3 (zh-sp-u "recur") t (zh-sp-l2 (zh-sym "inc") i))))
                     i))))))
 (defn zh-sp-def-last []
   (let [s (zh-sp-u "s") c (zh-sp-u "c") acc (zh-sp-u "acc") node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t")]
-    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "last") (make-vector (accumulator-1 s))
-      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s acc nil))
-        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "last") (vs.analyzer/make-vector (accumulator-1 s))
+      (zh-sp-l3 (zh-sp-u "loop") (vs.analyzer/make-vector (accumulator-4 c s acc nil))
+        (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-2 node (zh-sp-seq c)))
           (zh-sp-l4 (zh-sp-u "if") node
-                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
+                    (zh-sp-l3 (zh-sp-u "let") (vs.analyzer/make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
                               (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
                                         (zh-sp-l3 (zh-sp-u "recur") t v)))
                     acc))))))
@@ -13256,15 +13255,15 @@
         nil
         (cond
           (zh-sp-comb-multi? hn)
-            (let [srcs (loop [i 1 acc (reader-accum-new)]
+            (let [srcs (loop [i 1 acc (vs.analyzer/reader-accum-new)]
                          (if (< i n)
                            (let [s2 (zh-sp-pipe-or-src (form-nth x i) locals ns)]
-                             (if (nil? s2) nil (recur (+ i 1) (reader-accum-push acc s2))))
+                             (if (nil? s2) nil (recur (+ i 1) (vs.analyzer/reader-accum-push acc s2))))
                            acc))]
               (if (nil? srcs)
                 nil
                 (do (zh-sp-use! kind ns) (zh-push-var! h)
-                    (zh-sp-l2 (zh-sp-h kind) (make-vector srcs)))))
+                    (zh-sp-l2 (zh-sp-h kind) (vs.analyzer/make-vector srcs)))))
           (= hn "partition")
             (if (or (= n 3) (= n 4))
               (let [src (zh-sp-pipe-or-src (form-nth x (dec n)) locals ns)]
@@ -13272,8 +13271,8 @@
                   nil
                   (do (zh-sp-use! kind ns) (zh-push-var! h)
                       (if (= n 3)
-                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 1) locals ns) 0 (make-vector (reader-accum-new)) src)
-                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 2) locals ns) 0 (make-vector (reader-accum-new)) src)))))
+                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 1) locals ns) 0 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) src)
+                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 2) locals ns) 0 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) src)))))
               nil)
           (= hn "distinct")
             (if (= n 2)
@@ -13328,7 +13327,7 @@
     (let [h (form-nth x 0) n (form-count x)]
       (if (if (reader-symbol? h) (zh-sp-guarded? h vars) false)
         (zh-l (loop [i 1 acc (accumulator-1 (zh-l (accumulator-2 (zh-sym "deref") (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) h)))))]
-                (if (< i n) (recur (+ i 1) (reader-accum-push acc (zh-sp-fallback (form-nth x i) vars))) acc)))
+                (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (zh-sp-fallback (form-nth x i) vars))) acc)))
         x))
     x))
 ;; a source with no lazy spine: a literal, or a core (range n …) / (vec …) / (vector …) / (list …) call. A reduce over one
@@ -13416,20 +13415,20 @@
 (declare zh-has?)
 (defn zh-body-lit-wrap [f]
   (let [n (form-count f)]
-    (loop [i 1 out (reader-accum-push (reader-accum-new) (form-nth f 0)) seen-params false wrapped false]
+    (loop [i 1 out (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth f 0)) seen-params false wrapped false]
       (if (< i n)
         (let [x (form-nth f i)]
           (cond (and (not seen-params) (form-vector? x))
-                  (recur (+ i 1) (reader-accum-push out x) true wrapped)
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push out x) true wrapped)
                 (and (not seen-params) (form-list? x) (> (form-count x) 0) (form-vector? (form-nth x 0)))
                   (let [w (zh-body-lit-wrap x)]
-                    (recur (+ i 1) (reader-accum-push out w) false (or wrapped (not (= w x)))))
+                    (recur (+ i 1) (vs.analyzer/reader-accum-push out w) false (or wrapped (not (= w x)))))
                 (not seen-params)
-                  (recur (+ i 1) (reader-accum-push out x) false wrapped)
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push out x) false wrapped)
                 (and (or (form-vector? x) (form-map? x)) (zh-has? x))
-                  (recur (+ i 1) (reader-accum-push out (zh-l (accumulator-2 (vs.reader-host/sym "do" nil) x))) true true)
-                :else (recur (+ i 1) (reader-accum-push out x) true wrapped)))
-        (if wrapped (make-list out) f)))))
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push out (zh-l (accumulator-2 (vs.reader-host/sym "do" nil) x))) true true)
+                :else (recur (+ i 1) (vs.analyzer/reader-accum-push out x) true wrapped)))
+        (if wrapped (vs.analyzer/make-list out) f)))))
 ;; THE SEQ CURSOR (P5 seq-loop-cursor, 2026-12-03; GEOMEAN-LEVERS §4.2 P5): a loop that walks a seq of X by hand,
 ;;   (loop [s (seq X) a init] (if s (recur (next s) (+ a (first s))) a))
 ;; where the loop's s is read ONLY as an `if` / `when` test, as `(first s)` and as `(next s)` in its own recur slot,
@@ -13503,20 +13502,20 @@
 ;; fixed parameters a compiler member may take (vs/scripts/check-member-arity), and no loop counter here is named k
 (defn sc-rw-onto [acc x from cx locals ns]
   (let [c (form-count x)]
-    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (reader-accum-push acc (sc-rw (form-nth x q) cx locals ns))) acc))))
+    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (vs.analyzer/reader-accum-push acc (sc-rw (form-nth x q) cx locals ns))) acc))))
 ;; x rewritten (sc-ok? holds of it): (first a) → (nth G I nil) (I only grows from 0, so past the count it is nil, as
 ;; (first nil) — a first outside the test reads past the end), a test of a → (< I N), (next a) in the recur slot → (inc I)
 (defn sc-rw [x cx locals ns]
   (let [a (nth cx 0) j (nth cx 1) g (nth cx 2) n (nth cx 3) i (nth cx 4) k (nth cx 5)]
     (cond
       (reader-symbol? x) x
-      (form-vector? x) (make-vector (sc-rw-onto (reader-accum-new) x 0 cx locals ns))
+      (form-vector? x) (vs.analyzer/make-vector (sc-rw-onto (vs.analyzer/reader-accum-new) x 0 cx locals ns))
       (not (form-list? x)) x
       (= (form-count x) 0) x
       (sc-recur? x) (let [c (form-count x)]
                       (zh-l (loop [q 1 acc (accumulator-1 (form-nth x 0))]
                               (if (< q c)
-                                (recur (+ q 1) (reader-accum-push acc (if (= q (+ j 1)) (zh-sp-l2 (zh-sym "inc") i) (sc-rw (form-nth x q) cx locals ns))))
+                                (recur (+ q 1) (vs.analyzer/reader-accum-push acc (if (= q (+ j 1)) (zh-sp-l2 (zh-sym "inc") i) (sc-rw (form-nth x q) cx locals ns))))
                                 acc))))
       (sc-first? x a locals ns) (if (nil? k)
                                     (zh-sp-l4 (zh-sym "nth") g i nil)
@@ -13524,7 +13523,7 @@
       (sc-test? x a locals ns) (zh-l (sc-rw-onto (accumulator-2 (form-nth x 0) (zh-sp-l3 (zh-sym "<") i n)) x 2 cx locals ns))
       (sc-plain-head? x locals ns) (zh-l (sc-rw-onto (accumulator-1 (form-nth x 0)) x 1 cx locals ns))
       (zh-capture-head? x ns) x
-      :else (zh-l (sc-rw-onto (reader-accum-new) x 0 cx locals ns)))))
+      :else (zh-l (sc-rw-onto (vs.analyzer/reader-accum-new) x 0 cx locals ns)))))
 ;; the inits before s's (at p): plain symbols bound to a symbol or a scalar, none of them named in X
 (defn sc-pre-ok? [bv p x]
   (loop [q 0]
@@ -13541,10 +13540,10 @@
     (loop [q (+ p 2)] (if (< q nv) (if (zh-mentions? (form-nth bv q) a) false (if (zh-mentions? (form-nth bv (+ q 1)) a) false (recur (+ q 2)))) true))))
 (defn sc-bv [bv p nm init]
   (let [nv (form-count bv)]
-    (loop [q 0 acc (reader-accum-new)]
+    (loop [q 0 acc (vs.analyzer/reader-accum-new)]
       (if (< q nv)
-        (recur (+ q 2) (reader-accum-push (reader-accum-push acc (if (= q p) nm (form-nth bv q))) (if (= q p) init (form-nth bv (+ q 1)))))
-        (make-vector acc)))))
+        (recur (+ q 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (if (= q p) nm (form-nth bv q))) (if (= q p) init (form-nth bv (+ q 1)))))
+        (vs.analyzer/make-vector acc)))))
 ;; THE SEQ CURSOR'S FOLD (P, 2026-12-07; transducers-from-the-ground-up §5.2 "every source reduces itself"): the walk whose
 ;; whole body is the sum
 ;;   (loop [s (seq X) a INIT] (if s (recur (next s) (+ a (first s))) a))
@@ -13597,7 +13596,7 @@
     inner
     (let [r (zh-sp-u (str a "__scr"))]
       (zh-sp-l3 (zh-sym "let")
-                (make-vector (accumulator-2 r (zh-sp-l3 (zh-sp-vsq "prog-h-c9-vsum") (form-nth bv (+ fq 1)) g)))
+                (vs.analyzer/make-vector (accumulator-2 r (zh-sp-l3 (zh-sp-vsq "prog-h-c9-vsum") (form-nth bv (+ fq 1)) g)))
                 (zh-sp-l4 (zh-sp-u "if")
                           (zh-sp-l3 (zh-sym "identical?") r (vs.reader-host/keyword "rerun" "vs.fold"))
                           inner
@@ -13634,14 +13633,14 @@
                   ;; builder (rt-lix, the walk $papply's arms take), then read by index (rt-seqat over the builder's
                   ;; kind) — one builder for the walk where each `next` made a list root; a read past the count is nil,
                   ;; as (first nil)
-                  (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 g x))
+                  (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-2 g x))
                     (sc-fold-ask fq bv a g
                             (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") g)
-                                      (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "count") g))) fast)
+                                      (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "count") g))) fast)
                                       (zh-sp-l4 (zh-sp-u "if")
                                                 (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sp-vsq "rt-kroot?") g) (zh-sp-l2 (zh-sp-vsq "rt-klist?") g) false)
                                                 (zh-sp-l3 (zh-sym "let")
-                                                          (make-vector (reader-accum-push (reader-accum-push (accumulator-4 n (zh-sp-l2 (zh-sym "count") g) lb (zh-sp-l2 (zh-sp-vsq "rt-lix") g))
+                                                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-4 n (zh-sp-l2 (zh-sym "count") g) lb (zh-sp-l2 (zh-sp-vsq "rt-lix") g))
                                                                                                              lk) (zh-sp-l2 (zh-sp-vsq "rt-seqkind") lb)))
                                                           lfast)
                                                 slow)))))
@@ -13777,9 +13776,9 @@
         miss (zh-sp-l3 (vs.reader-host/sym "prog-h-text-miss!" "vs.core") (zh-sp-u s) ti)
         txt (zh-sp-l3 (zh-sym "nth") (zh-sp-u s) ti)
         other (zh-sp-l2 (zh-sym "long") (if (nil? ch) (zh-sp-l2 head txt) (zh-sp-l2 (zh-sp-vsq "rt-ch-code") txt)))
-        code (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 ti idx))
+        code (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-2 ti idx))
                        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") ti)
-                                 (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 tl (zh-sp-l2 (zh-sym "long") ti)))
+                                 (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector (accumulator-2 tl (zh-sp-l2 (zh-sym "long") ti)))
                                            (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") tl n)
                                                      (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") -1 tl) rd miss)
                                                      miss))
@@ -13788,13 +13787,13 @@
 (declare tc-rw)
 (defn tc-rw-onto [acc x from cx locals ns]
   (let [c (form-count x)]
-    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (reader-accum-push acc (tc-rw (form-nth x q) cx locals ns))) acc))))
+    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (vs.analyzer/reader-accum-push acc (tc-rw (form-nth x q) cx locals ns))) acc))))
 ;; x on the cursor (tc-ok? holds of it)
 (defn tc-rw [x cx locals ns]
   (let [s (nth cx 0)]
     (cond
       (reader-symbol? x) x
-      (form-vector? x) (make-vector (tc-rw-onto (reader-accum-new) x 0 cx locals ns))
+      (form-vector? x) (vs.analyzer/make-vector (tc-rw-onto (vs.analyzer/reader-accum-new) x 0 cx locals ns))
       (not (form-list? x)) x
       (= (form-count x) 0) x
       (tc-len? x s locals ns) (nth cx 2)
@@ -13804,7 +13803,7 @@
         (if (nil? m)
           (let [c (tc-code x s locals ns)]
             (if (nil? c)
-              (zh-l (tc-rw-onto (reader-accum-new) x 0 cx locals ns))
+              (zh-l (tc-rw-onto (vs.analyzer/reader-accum-new) x 0 cx locals ns))
               (tc-read (tc-rw (nth c 0) cx locals ns) cx (form-nth x 0) nil)))
           (tc-read (tc-rw (nth m 0) cx locals ns) cx nil (nth m 1)))))))
 ;; a loop the cursor made, or left as written: what zh-walk gives a loop no earlier site took — H8's hoist, else its
@@ -13813,7 +13812,7 @@
 (defn tc-rest [lp locals ns]
   (let [h (h8-loop-site lp locals ns)]
     (if (nil? h)
-      (let [acc (zh-walk-kids lp (f1-form-locals lp locals) ns)] (if (nil? acc) lp (make-list acc)))
+      (let [acc (zh-walk-kids lp (f1-form-locals lp locals) ns)] (if (nil? acc) lp (vs.analyzer/make-list acc)))
       h)))
 (defn tc-loop-site [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
@@ -13831,10 +13830,10 @@
                 lf (vs.macros/add-binding-locals n (vs.macros/add-binding-locals b locals))
                 fast (tc-rest (zh-l (tc-rw-onto (accumulator-1 (form-nth f 0)) f 1 [s b n] l2 ns)) lf ns)]
             (zh-sp-l3 (zh-sym "let")
-                      (make-vector (accumulator-2 b (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-ascii-base") (zh-sp-u s)))))
+                      (vs.analyzer/make-vector (accumulator-2 b (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-ascii-base") (zh-sp-u s)))))
                       (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") 0 b)
                                 (zh-sp-l3 (zh-sym "let")
-                                          (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-count") (zh-sp-u s)))))
+                                          (vs.analyzer/make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "rt-text-count") (zh-sp-u s)))))
                                           fast)
                                 (tc-rest f locals ns))))
           nil))
@@ -13873,10 +13872,10 @@
               ;; 108b46f9caca0f1a: (with-redefs [map (fn [f c] (orig (comp f f) c))] (sum-inc 0 [1 2 3])) answered 9,
               ;; Clojure's answer 12 — reduce_map_fused_test)
               redef (zh-sp-l4 (rm-by-var (form-nth f 0)) rf ri (zh-sp-l3 (rm-by-var (form-nth c 0)) rm rv))
-              guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map"))) fast redef ns)
-              binds (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+              guarded (zh-guard (vs.analyzer/make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map"))) fast redef ns)
+              binds (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push
                       (accumulator-4 rf (form-nth f 1) ri (form-nth f 2)) rm) (form-nth c 1)) rv) (form-nth c 2))]
-          (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))
+          (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector binds) guarded))
         nil))
     nil))
 ;; THE HOISTED CORE READ (T8 hoist, 2026-12-03; GEOMEAN-LEVERS §4.1 T8): a clojure.core fn named as a VALUE inside a loop's
@@ -13925,7 +13924,7 @@
 (defn h8-vec-names [x acc]   ;; every symbol name inside a vector of x, onto acc (a vector form of strings)
   (cond
     (form-vector? x) (let [n (form-count x)]
-                       (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (let [e (form-nth x i)] (if (reader-symbol? e) (reader-accum-push a (reader-symbol-name e)) (h8-vec-names e a)))) a)))
+                       (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (let [e (form-nth x i)] (if (reader-symbol? e) (vs.analyzer/reader-accum-push a (reader-symbol-name e)) (h8-vec-names e a)))) a)))
     (or (form-list? x) (form-map? x) (form-set? x))
       (let [n (form-count x)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (h8-vec-names (form-nth x i) a)) a)))
     :else acc))
@@ -13940,7 +13939,7 @@
       (if (or (= nm "nil") (= nm "true") (= nm "false") (= nm "&") (= nm "recur")
               (if (> (count nm) 1) (= (subs nm 0 1) "*") false))
         false
-        (if (core-var? nm) (f1-core-head? x nm locals ns) false)))
+        (if (vs.analyzer/core-var? nm) (f1-core-head? x nm locals ns) false)))
     false))
 ;; the reducing fn of (reduce F …) stays as written: the vector sum's site (C9, prog-h-c9-vsum) knows F by its name, and
 ;; the guard's arm that runs read `+` from its local and took core's generic walk. MEASURED (pair 108b46f9caca0f1a,
@@ -13969,7 +13968,7 @@
                        (if (< i n)
                          (let [e (form-nth x i)]
                            (recur (+ i 1) (if (h8-cand? e locals ns)
-                                            (if (if (h8-kept? x i) true (h8-has? (make-vector a) (reader-symbol-name e))) a (reader-accum-push a (reader-symbol-name e)))
+                                            (if (if (h8-kept? x i) true (h8-has? (vs.analyzer/make-vector a) (reader-symbol-name e))) a (vs.analyzer/reader-accum-push a (reader-symbol-name e)))
                                             (h8-collect e a locals ns))))
                          (let [h (if (> n 0) (form-nth x 0) nil)]
                            (if (if (nil? h) false (not (reader-symbol? h))) (h8-collect h a locals ns) a)))))
@@ -13983,14 +13982,14 @@
     (form-list? x) (let [n (form-count x)]
                      (if (= n 0)
                        x
-                       (make-list (loop [i 1 a (accumulator-1 (let [h (form-nth x 0)] (if (reader-symbol? h) h (h8-sub h names locals ns))))]
+                       (vs.analyzer/make-list (loop [i 1 a (accumulator-1 (let [h (form-nth x 0)] (if (reader-symbol? h) h (h8-sub h names locals ns))))]
                                     (if (< i n)
                                       (let [e (form-nth x i)]
-                                        (recur (+ i 1) (reader-accum-push a (if (if (h8-cand? e locals ns) (if (h8-kept? x i) false (h8-has? names (reader-symbol-name e))) false)
+                                        (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (if (h8-cand? e locals ns) (if (h8-kept? x i) false (h8-has? names (reader-symbol-name e))) false)
                                                                               (h8-local (reader-symbol-name e))
                                                                               (h8-sub e names locals ns)))))
                                       a)))))
-    (form-vector? x) (make-vector (let [n (form-count x)] (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (h8-sub (form-nth x i) names locals ns))) a))))
+    (form-vector? x) (vs.analyzer/make-vector (let [n (form-count x)] (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (h8-sub (form-nth x i) names locals ns))) a))))
     :else x))
 (defn h8-loop-site [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
@@ -14000,32 +13999,32 @@
             refused (loop [i 2] (if (< i n) (if (h8-refused? (form-nth f i)) true (recur (+ i 1))) false))]
         (if refused
           nil
-          (let [vnames (make-vector (loop [i 2 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-vec-names (form-nth f i) a)) a)))
-                cands (make-vector (loop [i 2 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-collect (form-nth f i) a l2 ns)) a)))
-                names (make-vector (let [c (form-count cands)]
-                                     (loop [i 0 a (reader-accum-new)]
+          (let [vnames (vs.analyzer/make-vector (loop [i 2 a (vs.analyzer/reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-vec-names (form-nth f i) a)) a)))
+                cands (vs.analyzer/make-vector (loop [i 2 a (vs.analyzer/reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-collect (form-nth f i) a l2 ns)) a)))
+                names (vs.analyzer/make-vector (let [c (form-count cands)]
+                                     (loop [i 0 a (vs.analyzer/reader-accum-new)]
                                        (if (< i c)
-                                         (recur (+ i 1) (let [nm (form-nth cands i)] (if (h8-has? vnames nm) a (reader-accum-push a nm))))
+                                         (recur (+ i 1) (let [nm (form-nth cands i)] (if (h8-has? vnames nm) a (vs.analyzer/reader-accum-push a nm))))
                                          a))))]
             (if (= (form-count names) 0)
               nil
               (let [body (loop [i 2 a (accumulator-2 (form-nth f 0) bv)]
-                           (if (< i n) (recur (+ i 1) (reader-accum-push a (h8-sub (form-nth f i) names l2 ns))) a))
-                    l2f (make-list body)
+                           (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (h8-sub (form-nth f i) names l2 ns))) a))
+                    l2f (vs.analyzer/make-list body)
                     ;; the kids are walked with each <name>__h8 a local, as it is inside the let this site wraps them in
                     ;; (walked without, a nested site reads the name as no local: clojure_string_test WALLED `run: form 13
                     ;; str__h8` on pair 108b46f9caca0f1a)
                     lh (let [c (form-count names)]
                          (loop [i 0 l locals] (if (< i c) (recur (+ i 1) (vs.macros/add-binding-locals (h8-local (form-nth names i)) l)) l)))
                     kids (zh-walk-kids l2f (f1-form-locals l2f lh) ns)
-                    lp (if (nil? kids) l2f (make-list kids))
+                    lp (if (nil? kids) l2f (vs.analyzer/make-list kids))
                     binds (let [c (form-count names)]
-                            (loop [i 0 a (reader-accum-new)]
+                            (loop [i 0 a (vs.analyzer/reader-accum-new)]
                               (if (< i c)
-                                (recur (+ i 1) (reader-accum-push (reader-accum-push a (h8-local (form-nth names i)))
+                                (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (h8-local (form-nth names i)))
                                                                   (zh-sym (form-nth names i))))
                                 a)))]
-                (zh-sp-l3 (zh-sym "let") (make-vector binds) lp))))))
+                (zh-sp-l3 (zh-sym "let") (vs.analyzer/make-vector binds) lp))))))
       nil)))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]
@@ -14046,10 +14045,10 @@
           nil
           (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2)] (if (nil? z3) (h8-loop-site f locals ns) z3)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
-              (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
+              (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (vs.analyzer/make-list acc)))
               s))))
     (form-vector? f)
-      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (make-vector acc)))
+      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (vs.analyzer/make-vector acc)))
     :else nil))
 (defn zh-has? [form]
   (if (form-list? form)
@@ -14071,7 +14070,7 @@
   (reset! zh-top (f1-top-name form))
   (let [w (zh-walk form (f1-locals0) ns)] (if (nil? w) form w)))
 (defn zh-splice [hs form]
-  (if (nil? hs) form (make-list (reader-accum-push (zh-onto (accumulator-1 (vs.reader-host/sym "do" nil)) hs 0) form))))
+  (if (nil? hs) form (vs.analyzer/make-list (vs.analyzer/reader-accum-push (zh-onto (accumulator-1 (vs.reader-host/sym "do" nil)) hs 0) form))))
 ;; ── KSR · KEYED-STATE SCALAR REPLACEMENT (specs/keyed-state/PROGRESS.md) ─────────────
 ;; A loop/reduce whose state is a map with a statically known key set — a literal-map
 ;; init, its step a named same-namespace fn used at the site — is rewritten so the state
@@ -14155,14 +14154,14 @@
   (let [fv (if (> (form-count form) 2) (form-nth form 2) nil)]
     (if (form-vector? fv)
       (let [fields (loop [i 0
-                          a (reader-accum-new)
+                          a (vs.analyzer/reader-accum-new)
                           bad false]
                      (if (< i (form-count fv))
                        (let [f (form-nth fv i)]
                          (if (reader-symbol? f)
-                           (recur (+ i 1) (reader-accum-push a (reader-keyword (reader-symbol-name f))) bad)
+                           (recur (+ i 1) (vs.analyzer/reader-accum-push a (reader-keyword (reader-symbol-name f))) bad)
                            (recur (+ i 1) a true)))
-                       (if bad nil (make-vector a))))]
+                       (if bad nil (vs.analyzer/make-vector a))))]
         (if (nil? fields)
           nil
           (let [q (ksr-qname ns nm)
@@ -14172,20 +14171,20 @@
             (cond
               (nil? old)
               (reset! ksr-recs
-                      (make-vector (reader-accum-push (if (nil? cur)
-                                                        (reader-accum-new)
+                      (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur)
+                                                        (vs.analyzer/reader-accum-new)
                                                         (f1-acc-from cur 0 (form-count cur)))
-                                                      (make-vector (accumulator-3 q cq fields)))))
+                                                      (vs.analyzer/make-vector (accumulator-3 q cq fields)))))
               (mx= (form-nth old 2) fields) nil
               :else
               (reset! ksr-recs
-                      (make-vector (loop [i 0
-                                          a (reader-accum-new)]
+                      (vs.analyzer/make-vector (loop [i 0
+                                          a (vs.analyzer/reader-accum-new)]
                                      (if (< i (form-count cur))
                                        (recur (+ i 1)
-                                              (reader-accum-push a
+                                              (vs.analyzer/reader-accum-push a
                                                                  (if (= (form-nth (form-nth cur i) 0) q)
-                                                                   (make-vector (accumulator-3 q cq nil))
+                                                                   (vs.analyzer/make-vector (accumulator-3 q cq nil))
                                                                    (form-nth cur i))))
                                        a))))))))
       nil)))
@@ -14218,10 +14217,10 @@
                 (cond
                   (nil? old)
                   (reset! ksr-defs
-                          (make-vector (reader-accum-push (if (nil? cur)
-                                                            (reader-accum-new)
+                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? cur)
+                                                            (vs.analyzer/reader-accum-new)
                                                             (f1-acc-from cur 0 (form-count cur)))
-                                                          (make-vector (accumulator-3 q form (make-vector (reader-accum-new)))))))
+                                                          (vs.analyzer/make-vector (accumulator-3 q form (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))))))
                   ;; the walk's own rewrite of this def, re-analyzed while the walk is
                   ;; busy, is not a second definition (agg-note-def!'s rule)
                   (if (deref auto-walk-busy) true false) nil
@@ -14239,13 +14238,13 @@
                       false)) nil
                   :else
                   (reset! ksr-defs
-                          (make-vector (loop [i 0
-                                              a (reader-accum-new)]
+                          (vs.analyzer/make-vector (loop [i 0
+                                              a (vs.analyzer/reader-accum-new)]
                                          (if (< i (form-count cur))
                                            (recur (+ i 1)
-                                                  (reader-accum-push a
+                                                  (vs.analyzer/reader-accum-push a
                                                                      (if (= (form-nth (form-nth cur i) 0) q)
-                                                                       (make-vector (accumulator-3 q nil (make-vector (accumulator-1 :twice-defined))))
+                                                                       (vs.analyzer/make-vector (accumulator-3 q nil (vs.analyzer/make-vector (accumulator-1 :twice-defined))))
                                                                        (form-nth cur i))))
                                            a))))))
               nil)))
@@ -14283,12 +14282,12 @@
   (loop [i 0
          a acc]
     (if (< i (form-count v))
-      (recur (+ i 1) (reader-accum-push a (form-nth v i)))
+      (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth v i)))
       a)))
 
 ;; a form vector with x appended (the registry idiom: rebuild through an accumulator)
 (defn ksr-vec-push [v x]
-  (make-vector (reader-accum-push (f1-acc-from v 0 (form-count v)) x)))
+  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (f1-acc-from v 0 (form-count v)) x)))
 
 (defn ksr-vec-has? [v x]
   (loop [i 0]
@@ -14307,8 +14306,8 @@
       (if (ksr-sym-named? (form-nth v i) nm) true (recur (+ i 1)))
       false)))
 
-(defn ksr-list2 [a b] (make-list (accumulator-2 a b)))
-(defn ksr-list3 [a b c] (make-list (accumulator-3 a b c)))
+(defn ksr-list2 [a b] (vs.analyzer/make-list (accumulator-2 a b)))
+(defn ksr-list3 [a b c] (vs.analyzer/make-list (accumulator-3 a b c)))
 
 ;; does form contain a symbol named nm anywhere (quote included — the conservative
 ;; direction for the capture scans that use this)?
@@ -14328,27 +14327,27 @@
 ;; and are not collected (a name bound only there does not exist)
 (defn ksr-bound-syms [bf]
   (cond
-    (reader-symbol? bf) (make-vector (accumulator-1 bf))
+    (reader-symbol? bf) (vs.analyzer/make-vector (accumulator-1 bf))
     (form-vector? bf)
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0
+                        a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count bf))
                      (recur (+ i 1) (ksr-acc-cat a (ksr-bound-syms (form-nth bf i))))
                      a)))
     (form-map? bf)
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0
+                        a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count bf))
                      (let [k (form-nth bf i)
                            v (form-nth bf (+ i 1))]
                        (recur (+ i 2)
                               (cond
-                                (reader-symbol? k) (reader-accum-push a k)
-                                (and (reader-keyword? k) (= (name k) "as")) (reader-accum-push a v)
+                                (reader-symbol? k) (vs.analyzer/reader-accum-push a k)
+                                (and (reader-keyword? k) (= (name k) "as")) (vs.analyzer/reader-accum-push a v)
                                 (and (reader-keyword? k) (or (= (name k) "keys") (= (name k) "strs") (= (name k) "syms"))) (ksr-acc-cat a v)
                                 :else a)))
                      a)))
-    :else (make-vector (reader-accum-new))))
+    :else (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
 ;; ── the step template ────────────────────────────────────────────────────────────────
 ;; a noted defn form → [name-sym params body-vec] when it is a plain single-arity
@@ -14362,7 +14361,7 @@
         (let [x (form-nth form i)]
           (cond
             (form-vector? x)
-            (make-vector (accumulator-3 nm x (make-vector (f1-acc-from form (+ i 1) n))))
+            (vs.analyzer/make-vector (accumulator-3 nm x (vs.analyzer/make-vector (f1-acc-from form (+ i 1) n))))
             (or (js-string? x) (form-map? x)) (recur (+ i 1))
             :else nil))
         nil))))
@@ -14398,10 +14397,10 @@
                         nil
                         (cond
                           (reader-symbol? p0)
-                          (make-vector (accumulator-4 p0 p1 (make-vector (reader-accum-new)) body))
+                          (vs.analyzer/make-vector (accumulator-4 p0 p1 (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) body))
                           (form-map? p0)
                           (let [kl (loop [i 0
-                                          names (reader-accum-new)
+                                          names (vs.analyzer/reader-accum-new)
                                           as nil
                                           bad false]
                                      (if (< i (form-count p0))
@@ -14411,19 +14410,19 @@
                                            (and (reader-keyword? k) (= (name k) "keys")) (recur (+ i 2) (ksr-acc-cat names v) as bad)
                                            (and (reader-keyword? k) (= (name k) "as")) (recur (+ i 2) names v bad)
                                            :else (recur (+ i 2) names as true)))
-                                       (make-vector (accumulator-3 (make-vector names) as bad))))]
+                                       (vs.analyzer/make-vector (accumulator-3 (vs.analyzer/make-vector names) as bad))))]
                             (if (or (form-nth kl 2) (nil? (form-nth kl 1)))
                               nil
                               (let [names (form-nth kl 0)]
-                                (make-vector (accumulator-4 (form-nth kl 1)
+                                (vs.analyzer/make-vector (accumulator-4 (form-nth kl 1)
                                                             p1
-                                                            (make-vector (loop [j 0
-                                                                                a (reader-accum-new)]
+                                                            (vs.analyzer/make-vector (loop [j 0
+                                                                                a (vs.analyzer/reader-accum-new)]
                                                                            (if (< j (form-count names))
                                                                              (recur (+ j 1)
-                                                                                    (reader-accum-push a
-                                                                                                       (make-vector (accumulator-2 (form-nth names j)
-                                                                                                                                   (make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names j)))))))))
+                                                                                    (vs.analyzer/reader-accum-push a
+                                                                                                       (vs.analyzer/make-vector (accumulator-2 (form-nth names j)
+                                                                                                                                   (vs.analyzer/make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names j)))))))))
                                                                              a)))
                                                             body)))))
                           :else nil)))))))))))))
@@ -14460,27 +14459,27 @@
 (defn ksr-init-slots [init]
   (if (not (form-map? init))
     nil
-    (loop [work (make-vector (accumulator-1 (make-vector (accumulator-3 init (make-vector (reader-accum-new)) 0))))
-           a (reader-accum-new)
+    (loop [work (vs.analyzer/make-vector (accumulator-1 (vs.analyzer/make-vector (accumulator-3 init (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) 0))))
+           a (vs.analyzer/reader-accum-new)
            bad false]
       (if (= (form-count work) 0)
-        (if bad nil (make-vector a))
+        (if bad nil (vs.analyzer/make-vector a))
         (let [top (form-nth work 0)
               m (form-nth top 0)
               prefix (form-nth top 1)
               i (form-nth top 2)
-              rest-work (make-vector (f1-acc-from work 1 (form-count work)))]
+              rest-work (vs.analyzer/make-vector (f1-acc-from work 1 (form-count work)))]
           (if (>= i (form-count m))
             (recur rest-work a bad)
             (let [k (form-nth m i)
                   v (form-nth m (+ i 1))
-                  advanced (ksr-vec-push rest-work (make-vector (accumulator-3 m prefix (+ i 2))))]
+                  advanced (ksr-vec-push rest-work (vs.analyzer/make-vector (accumulator-3 m prefix (+ i 2))))]
               (if (not (if (reader-keyword? k) (nil? (vs.reader/keyword-ns k)) false))
                 (recur advanced a true)
                 (let [path (ksr-vec-push prefix k)]
                   (if (form-map? v)
-                    (recur (ksr-vec-push advanced (make-vector (accumulator-3 v path 0))) a bad)
-                    (recur advanced (reader-accum-push a (make-vector (accumulator-2 path v))) bad)))))))))))
+                    (recur (ksr-vec-push advanced (vs.analyzer/make-vector (accumulator-3 v path 0))) a bad)
+                    (recur advanced (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 path v))) bad)))))))))))
 
 
 ;; ── the slot table ───────────────────────────────────────────────────────────────────
@@ -14528,7 +14527,7 @@
 ;; the slot symbol for a path at a site: ksr$<site>$<key>$<key>… — the init parse
 ;; refused qualified keys, so plain concatenation of the keys' names is safe
 (defn ksr-slot-sym [site path]
-  (reader-symbol (loop [i 0
+  (vs.analyzer/reader-symbol (loop [i 0
                         s (str "ksr$" site)]
                    (if (< i (form-count path))
                      (recur (+ i 1) (str s "$" (.-name (form-nth path i))))
@@ -14555,7 +14554,7 @@
 (defn ksr-temp! []
   (let [n (+ (deref ksr-temps) 1)]
     (reset! ksr-temps n)
-    (reader-symbol (str "ksr$t" n))))
+    (vs.analyzer/reader-symbol (str "ksr$t" n))))
 
 (defn ksr-keylocal-path [ctx sym]
   (let [kl (form-nth ctx 1)
@@ -14579,22 +14578,22 @@
         found))))
 
 (defn ksr-ctx-bind [ctx bf init]
-  (make-vector (loop [i 0
-                      a (reader-accum-new)]
+  (vs.analyzer/make-vector (loop [i 0
+                      a (vs.analyzer/reader-accum-new)]
                  (if (< i 6)
-                   (recur (+ i 1) (reader-accum-push a (if (= i 2)
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i 2)
                                                          (if (reader-symbol? bf)
-                                                           (ksr-vec-push (form-nth ctx 2) (make-vector (accumulator-2 bf init)))
+                                                           (ksr-vec-push (form-nth ctx 2) (vs.analyzer/make-vector (accumulator-2 bf init)))
                                                            (form-nth ctx 2))
                                                          (form-nth ctx i))))
                    a))))
 
 ;; the entry chain: every slot's own symbol
 (defn ksr-entry-chain [slots]
-  (make-vector (loop [i 0
-                      a (reader-accum-new)]
+  (vs.analyzer/make-vector (loop [i 0
+                      a (vs.analyzer/reader-accum-new)]
                  (if (< i (form-count slots))
-                   (recur (+ i 1) (reader-accum-push a (form-nth (form-nth slots i) 2)))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth (form-nth slots i) 2)))
                    a))))
 
 ;; the entry read of a path: the slot symbol when path is a slot; a materialized
@@ -14613,7 +14612,7 @@
 (defn ksr-materialize [slots chain prefix]
   (let [plen (form-count prefix)
         keys (loop [i 0
-                    a (reader-accum-new)]
+                    a (vs.analyzer/reader-accum-new)]
                (if (< i (form-count slots))
                  (let [p (form-nth (form-nth slots i) 0)]
                    (if (if (< plen (form-count p))
@@ -14628,17 +14627,17 @@
                                                   (if (mx= (form-nth a j) k) true (recur (+ j 1)))
                                                   false))
                                           a
-                                          (reader-accum-push a k))))
+                                          (vs.analyzer/reader-accum-push a k))))
                      (recur (+ i 1) a)))
                  a))]
     (reader-map (loop [i 0
-                       a (reader-accum-new)]
+                       a (vs.analyzer/reader-accum-new)]
                   (if (< i (form-count keys))
                     (let [k (form-nth keys i)
                           p2 (ksr-vec-push prefix k)
                           idx (ksr-slot-idx slots p2)]
                       (recur (+ i 1)
-                             (reader-accum-push (reader-accum-push a k)
+                             (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a k)
                                                 (if (>= idx 0)
                                                   (form-nth chain idx)
                                                   (ksr-materialize slots chain p2)))))
@@ -14676,7 +14675,7 @@
 ;; with a final :else whose every arm proves; a symbol bound in env (depth-bound)
 (defn ksr-value-set [form ctx depth]
   (cond
-    (reader-keyword? form) (make-vector (accumulator-1 form))
+    (reader-keyword? form) (vs.analyzer/make-vector (accumulator-1 form))
     (reader-symbol? form)
     (if (< depth 4)
       (let [bf (ksr-env-form ctx form)]
@@ -14691,7 +14690,7 @@
                 b (ksr-value-set (form-nth form 3) ctx depth)]
             (if (or (nil? a) (nil? b))
               nil
-              (make-vector (loop [i 0
+              (vs.analyzer/make-vector (loop [i 0
                                   acc (f1-acc-from a 0 (form-count a))]
                              (if (< i (form-count b))
                                (recur (+ i 1) (if (loop [j 0]
@@ -14699,21 +14698,21 @@
                                                            (if (mx= (form-nth a j) (form-nth b i)) true (recur (+ j 1)))
                                                            false))
                                                  acc
-                                                 (reader-accum-push acc (form-nth b i))))
+                                                 (vs.analyzer/reader-accum-push acc (form-nth b i))))
                                acc)))))
           nil)
         (ksr-sym-named? h "cond")
         (let [n (form-count form)]
           (if (if (if (>= n 3) (= 0 (bit-and (- n 1) 1)) false) (and (reader-keyword? (form-nth form (- n 2))) (= (name (form-nth form (- n 2))) "else")) false)
             (loop [i 2
-                   acc (reader-accum-new)
+                   acc (vs.analyzer/reader-accum-new)
                    bad false]
               (if (< i n)
                 (let [s (ksr-value-set (form-nth form i) ctx depth)]
                   (if (nil? s)
                     (recur (+ i 2) acc true)
                     (recur (+ i 2) (ksr-acc-cat acc s) bad)))
-                (if bad nil (make-vector acc))))
+                (if bad nil (vs.analyzer/make-vector acc))))
             nil))
         :else nil))
     :else nil))
@@ -14739,31 +14738,31 @@
                  (cond
                    (= hn "assoc")
                    (loop [i 2
-                          a (reader-accum-new)]
+                          a (vs.analyzer/reader-accum-new)]
                      (if (< i n)
-                       (recur (+ i 2) (reader-accum-push a (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth form i))) (form-nth form (+ i 1))))))
+                       (recur (+ i 2) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 (form-nth form i))) (form-nth form (+ i 1))))))
                        a))
                    (= hn "assoc-in")
-                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (form-nth form 2) (form-nth form 3))))
+                   (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/make-vector (accumulator-2 (form-nth form 2) (form-nth form 3))))
                    (= hn "update")
-                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth form 2))) :nonliteral)))
+                   (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 (form-nth form 2))) :nonliteral)))
                    :else
-                   (reader-accum-push (reader-accum-new) (make-vector (accumulator-2 (form-nth form 2) :nonliteral))))
-                 (reader-accum-new))]
+                   (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/make-vector (accumulator-2 (form-nth form 2) :nonliteral))))
+                 (vs.analyzer/reader-accum-new))]
       (if (or (= hn "quote") (= hn "syntax-quote"))
-        (make-vector (reader-accum-new))
-        (make-vector (loop [i 0
+        (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+        (vs.analyzer/make-vector (loop [i 0
                             a self]
                        (if (< i n)
                          (recur (+ i 1) (ksr-acc-cat a (ksr-collect-writes (form-nth form i) rootname)))
                          a)))))
     (or (form-vector? form) (form-map? form) (form-set? form))
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0
+                        a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count form))
                      (recur (+ i 1) (ksr-acc-cat a (ksr-collect-writes (form-nth form i) rootname)))
                      a)))
-    :else (make-vector (reader-accum-new))))
+    :else (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
 ;; every symbol bound anywhere in a body (let / loop bindings, fn params, catch
 ;; names), quote skipped — the no-shadowing scan of ksr-rewrite-site
@@ -14773,81 +14772,81 @@
     (let [h (if (> (form-count form) 0) (form-nth form 0) nil)
           hn (if (reader-symbol? h) (reader-symbol-name h) "")]
       (cond
-        (or (= hn "quote") (= hn "syntax-quote")) (make-vector (reader-accum-new))
+        (or (= hn "quote") (= hn "syntax-quote")) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
         (or (= hn "let") (= hn "loop"))
         (let [bv (form-nth form 1)]
-          (make-vector (loop [i 0
-                              a (reader-accum-new)]
+          (vs.analyzer/make-vector (loop [i 0
+                              a (vs.analyzer/reader-accum-new)]
                          (if (< i (form-count form))
                            (recur (+ i 1) (ksr-acc-cat a (if (= i 1)
-                                                           (make-vector (loop [j 0
-                                                                               b (reader-accum-new)]
+                                                           (vs.analyzer/make-vector (loop [j 0
+                                                                               b (vs.analyzer/reader-accum-new)]
                                                                           (if (< j (form-count bv))
                                                                             (recur (+ j 2) (ksr-acc-cat b (ksr-bound-syms (form-nth bv j))))
                                                                             b)))
                                                            (ksr-all-bound (form-nth form i)))))
                            a))))
         (= hn "fn")
-        (make-vector (loop [i 0
-                            a (reader-accum-new)]
+        (vs.analyzer/make-vector (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i (form-count form))
                          (recur (+ i 1) (ksr-acc-cat a (if (form-vector? (form-nth form i))
                                                          (ksr-bound-syms (form-nth form i))
                                                          (ksr-all-bound (form-nth form i)))))
                          a)))
         (= hn "catch")
-        (make-vector (loop [i 0
-                            a (reader-accum-new)]
+        (vs.analyzer/make-vector (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i (form-count form))
                          (recur (+ i 1) (ksr-acc-cat a (if (= i 2)
-                                                         (make-vector (accumulator-1 (form-nth form i)))
+                                                         (vs.analyzer/make-vector (accumulator-1 (form-nth form i)))
                                                          (ksr-all-bound (form-nth form i)))))
                          a)))
         (or (= hn "defn") (= hn "defn-") (= hn "def"))
-        (make-vector (loop [i 0
-                            a (reader-accum-new)]
+        (vs.analyzer/make-vector (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i (form-count form))
                          (recur (+ i 1) (ksr-acc-cat a (cond
-                                                         (= i 1) (make-vector (accumulator-1 (form-nth form i)))
+                                                         (= i 1) (vs.analyzer/make-vector (accumulator-1 (form-nth form i)))
                                                          (form-vector? (form-nth form i)) (ksr-bound-syms (form-nth form i))
                                                          :else (ksr-all-bound (form-nth form i)))))
                          a)))
         (= hn "letfn")
         (let [bv (form-nth form 1)]
-          (make-vector (loop [i 0
-                              a (reader-accum-new)]
+          (vs.analyzer/make-vector (loop [i 0
+                              a (vs.analyzer/reader-accum-new)]
                          (if (< i (form-count form))
                            (recur (+ i 1) (ksr-acc-cat a (if (= i 1)
-                                                           (make-vector (loop [j 0
-                                                                               b (reader-accum-new)]
+                                                           (vs.analyzer/make-vector (loop [j 0
+                                                                               b (vs.analyzer/reader-accum-new)]
                                                                           (if (< j (form-count bv))
                                                                             (let [bd (form-nth bv j)]
-                                                                              (recur (+ j 1) (ksr-acc-cat (ksr-acc-cat b (make-vector (accumulator-1 (form-nth bd 0))))
-                                                                                                          (if (form-vector? (form-nth bd 1)) (ksr-bound-syms (form-nth bd 1)) (make-vector (reader-accum-new))))))
+                                                                              (recur (+ j 1) (ksr-acc-cat (ksr-acc-cat b (vs.analyzer/make-vector (accumulator-1 (form-nth bd 0))))
+                                                                                                          (if (form-vector? (form-nth bd 1)) (ksr-bound-syms (form-nth bd 1)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))))
                                                                             b)))
                                                            (ksr-all-bound (form-nth form i)))))
                            a))))
         (form-vector? h)
-        (make-vector (loop [i 0
-                            a (reader-accum-new)]
+        (vs.analyzer/make-vector (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i (form-count form))
                          (recur (+ i 1) (ksr-acc-cat a (if (= i 0)
                                                          (ksr-bound-syms (form-nth form i))
                                                          (ksr-all-bound (form-nth form i)))))
                          a)))
         :else
-        (make-vector (loop [i 0
-                            a (reader-accum-new)]
+        (vs.analyzer/make-vector (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i (form-count form))
                          (recur (+ i 1) (ksr-acc-cat a (ksr-all-bound (form-nth form i))))
                          a)))))
     (or (form-vector? form) (form-map? form) (form-set? form))
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0
+                        a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count form))
                      (recur (+ i 1) (ksr-acc-cat a (ksr-all-bound (form-nth form i))))
                      a)))
-    :else (make-vector (reader-accum-new))))
+    :else (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
 
 ;; ── the value compiler ───────────────────────────────────────────────────────────────
@@ -14863,7 +14862,7 @@
 
 (defn ksr-val-call [form ctx]
   (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
-    (if (nil? els) nil (make-list els))))
+    (if (nil? els) nil (vs.analyzer/make-list els))))
 
 (defn ksr-val-thread [form ctx last?]
   (let [n (form-count form)]
@@ -14878,26 +14877,26 @@
             (if (< i n)
               (let [st (form-nth form i)
                     st' (cond
-                          (reader-symbol? st) (make-list (accumulator-2 st cur))
+                          (reader-symbol? st) (vs.analyzer/make-list (accumulator-2 st cur))
                           (form-list? st)
                           (let [args (ksr-val-seq (f1-acc-from st 1 (form-count st)) ctx)]
                             (if (nil? args)
                               nil
                               (if last?
-                                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (form-nth st 0)) (ksr-vec-push args cur)))
-                                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth st 0)) cur) args)))))
+                                (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth st 0)) (ksr-vec-push args cur)))
+                                (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth st 0)) cur) args)))))
                           :else nil)]
                 (recur (+ i 1) (if (nil? st') cur st') (or bad (nil? st'))))
               (if bad nil cur))))))))
 
 (defn ksr-val-seq [forms ctx]
   (loop [i 0
-         a (reader-accum-new)
+         a (vs.analyzer/reader-accum-new)
          bad false]
     (if (< i (form-count forms))
       (let [v (ksr-val (form-nth forms i) ctx)]
-        (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))
-      (if bad nil (make-vector a)))))
+        (recur (+ i 1) (if (nil? v) a (vs.analyzer/reader-accum-push a v)) (or bad (nil? v))))
+      (if bad nil (vs.analyzer/make-vector a)))))
 
 (defn ksr-val [form ctx]
   (cond
@@ -14913,7 +14912,7 @@
         form))
     (form-vector? form)
     (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
-      (if (nil? els) nil (make-vector els)))
+      (if (nil? els) nil (vs.analyzer/make-vector els)))
     (form-map? form)
     (let [els (ksr-val-seq (f1-acc-from form 0 (form-count form)) ctx)]
       (if (nil? els) nil (reader-map (f1-acc-from els 0 (form-count els)))))
@@ -14926,7 +14925,7 @@
         (nil? h) nil
         (reader-keyword? h)
         (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
-          (if (<= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 h))) nil)
+          (if (<= n 3) (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 h))) nil)
           (ksr-val-call form ctx))
         (form-list? h) (ksr-val-call form ctx)
         (not (reader-symbol? h)) nil
@@ -14937,11 +14936,11 @@
             (= hn "syntax-quote") nil
             (= hn rootname)
             (if (if (>= n 2) (reader-keyword? (form-nth form 1)) false)
-              (if (<= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 1)))) nil)
+              (if (<= n 3) (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 (form-nth form 1)))) nil)
               nil)
             (= hn "get")
             (if (if (if (>= n 3) (ksr-sym-named? (form-nth form 1) rootname) false) (reader-keyword? (form-nth form 2)) false)
-              (if (<= n 4) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2)))) nil)
+              (if (<= n 4) (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 (form-nth form 2)))) nil)
               (ksr-val-call form ctx))
             (= hn "get-in")
             (if (if (>= n 3) (ksr-sym-named? (form-nth form 1) rootname) false)
@@ -14957,15 +14956,15 @@
             (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false) nil (ksr-val-call form ctx))
             (= hn "->")
             (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
-              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (reader-accum-new))]
-                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (make-vector (reader-accum-new)))))
+              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (vs.analyzer/reader-accum-new))]
+                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))))
               (ksr-val-thread form ctx false))
             (= hn "->>")
             (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false) nil (ksr-val-thread form ctx true))
             (= hn "cond->")
             (if (if (> n 1) (ksr-sym-named? (form-nth form 1) rootname) false)
-              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (reader-accum-new))]
-                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (make-vector (reader-accum-new)))))
+              (let [r (ksr-state form ctx (ksr-entry-chain (form-nth ctx 3)) (vs.analyzer/reader-accum-new))]
+                (if (nil? r) nil (ksr-materialize (form-nth ctx 3) (form-nth r 1) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))))
               nil)
             (= hn "cond->>") nil
             (= hn "if")
@@ -14976,36 +14975,36 @@
                 (if (or (nil? t') (nil? a') (nil? b'))
                   nil
                   (if (= n 4)
-                    (make-list (accumulator-4 h t' a' b'))
-                    (make-list (accumulator-3 h t' a')))))
+                    (vs.analyzer/make-list (accumulator-4 h t' a' b'))
+                    (vs.analyzer/make-list (accumulator-3 h t' a')))))
               nil)
             (or (= hn "when") (= hn "when-not"))
             (let [t' (ksr-val (form-nth form 1) ctx)
                   b' (ksr-val-seq (f1-acc-from form 2 n) ctx)]
               (if (or (nil? t') (nil? b'))
                 nil
-                (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) h) t') b'))))
+                (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h) t') b'))))
             (= hn "do")
             (let [b' (ksr-val-seq (f1-acc-from form 1 n) ctx)]
-              (if (nil? b') nil (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) h) b'))))
+              (if (nil? b') nil (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h) b'))))
             (or (= hn "let") (= hn "loop"))
             (let [bv (form-nth form 1)]
               (if (form-vector? bv)
                 (let [r (loop [i 0
                                cctx ctx
-                               bacc (reader-accum-new)
+                               bacc (vs.analyzer/reader-accum-new)
                                bad false]
                           (if (< i (form-count bv))
                             (let [init' (ksr-val (form-nth bv (+ i 1)) cctx)]
                               (recur (+ i 2)
                                      (ksr-ctx-bind cctx (form-nth bv i) (form-nth bv (+ i 1)))
-                                     (if (nil? init') bacc (reader-accum-push (reader-accum-push bacc (form-nth bv i)) init'))
+                                     (if (nil? init') bacc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push bacc (form-nth bv i)) init'))
                                      (or bad (nil? init'))))
-                            (make-vector (accumulator-3 cctx bacc bad))))
+                            (vs.analyzer/make-vector (accumulator-3 cctx bacc bad))))
                       body' (ksr-val-seq (f1-acc-from form 2 n) (form-nth r 0))]
                   (if (or (form-nth r 2) (nil? body'))
                     nil
-                    (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) h) (make-vector (form-nth r 1))) body'))))
+                    (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h) (vs.analyzer/make-vector (form-nth r 1))) body'))))
                 nil))
             (= hn "fn")
             (let [i0 (if (reader-symbol? (form-nth form 1)) 2 1)]
@@ -15015,7 +15014,7 @@
                 (let [b' (ksr-val-seq (f1-acc-from form (+ i0 1) n) ctx)]
                   (if (nil? b')
                     nil
-                    (make-list (ksr-acc-cat (f1-acc-from form 0 (+ i0 1)) b'))))
+                    (vs.analyzer/make-list (ksr-acc-cat (f1-acc-from form 0 (+ i0 1)) b'))))
                 (form-list? (form-nth form i0))
                 (loop [i i0
                        a (f1-acc-from form 0 i0)
@@ -15024,38 +15023,38 @@
                     (let [ar (form-nth form i)]
                       (if (if (form-list? ar) (> (form-count ar) 0) false)
                         (let [b' (ksr-val-seq (f1-acc-from ar 1 (form-count ar)) ctx)]
-                          (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (form-nth ar 0)) b')))) (or bad (nil? b'))))
+                          (recur (+ i 1) (if (nil? b') a (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth ar 0)) b')))) (or bad (nil? b'))))
                         (recur (+ i 1) a true)))
-                    (if bad nil (make-list a))))
+                    (if bad nil (vs.analyzer/make-list a))))
                 :else nil))
             (= hn "case")
             (let [d' (ksr-val (form-nth form 1) ctx)]
               (if (nil? d')
                 nil
                 (loop [i 2
-                       a (reader-accum-push (reader-accum-push (reader-accum-new) h) d')
+                       a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h) d')
                        bad false]
                   (if (< i n)
                     (if (and (= i (- n 1)) (= 1 (bit-and (- n 2) 1)))
                       (let [v (ksr-val (form-nth form i) ctx)]
-                        (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))
+                        (recur (+ i 1) (if (nil? v) a (vs.analyzer/reader-accum-push a v)) (or bad (nil? v))))
                       (let [v (ksr-val (form-nth form (+ i 1)) ctx)]
-                        (recur (+ i 2) (if (nil? v) a (reader-accum-push (reader-accum-push a (form-nth form i)) v)) (or bad (nil? v)))))
-                    (if bad nil (make-list a))))))
+                        (recur (+ i 2) (if (nil? v) a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth form i)) v)) (or bad (nil? v)))))
+                    (if bad nil (vs.analyzer/make-list a))))))
             (= hn "cond")
             (if (= 0 (bit-and (- n 1) 1))
               (loop [i 1
-                     a (reader-accum-push (reader-accum-new) h)
+                     a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h)
                      bad false]
                 (if (< i n)
                   (let [t' (ksr-val (form-nth form i) ctx)
                         v' (ksr-val (form-nth form (+ i 1)) ctx)]
-                    (recur (+ i 2) (if (or (nil? t') (nil? v')) a (reader-accum-push (reader-accum-push a t') v')) (or bad (nil? t') (nil? v'))))
-                  (if bad nil (make-list a))))
+                    (recur (+ i 2) (if (or (nil? t') (nil? v')) a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a t') v')) (or bad (nil? t') (nil? v'))))
+                  (if bad nil (vs.analyzer/make-list a))))
               nil)
             (= hn "try")
             (loop [i 1
-                   a (reader-accum-push (reader-accum-new) h)
+                   a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) h)
                    bad false]
               (if (< i n)
                 (let [el (form-nth form i)
@@ -15064,17 +15063,17 @@
                   (cond
                     (= ehn "catch")
                     (let [b' (ksr-val-seq (f1-acc-from el 3 (form-count el)) ctx)]
-                      (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) eh) (form-nth el 1)) (form-nth el 2)) b')))) (or bad (nil? b'))))
+                      (recur (+ i 1) (if (nil? b') a (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) eh) (form-nth el 1)) (form-nth el 2)) b')))) (or bad (nil? b'))))
                     (= ehn "finally")
                     (let [b' (ksr-val-seq (f1-acc-from el 1 (form-count el)) ctx)]
-                      (recur (+ i 1) (if (nil? b') a (reader-accum-push a (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) eh) b')))) (or bad (nil? b'))))
+                      (recur (+ i 1) (if (nil? b') a (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) eh) b')))) (or bad (nil? b'))))
                     :else
                     (let [v (ksr-val el ctx)]
-                      (recur (+ i 1) (if (nil? v) a (reader-accum-push a v)) (or bad (nil? v))))))
-                (if bad nil (make-list a))))
+                      (recur (+ i 1) (if (nil? v) a (vs.analyzer/reader-accum-push a v)) (or bad (nil? v))))))
+                (if bad nil (vs.analyzer/make-list a))))
             (= hn "throw")
             (let [v (ksr-val (form-nth form 1) ctx)]
-              (if (nil? v) nil (make-list (accumulator-2 h v))))
+              (if (nil? v) nil (vs.analyzer/make-list (accumulator-2 h v))))
             (or (= hn "var") (= hn "def") (= hn "defn") (= hn "defn-") (= hn "ns") (= hn "declare") (= hn "letfn")) nil
             :else (ksr-val-call form ctx)))))
     :else form))
@@ -15088,17 +15087,17 @@
 ;; is why those must pass ksr-duplicable?.
 
 (defn ksr-chain-put [chain idx v]
-  (make-vector (loop [i 0
-                      a (reader-accum-new)]
+  (vs.analyzer/make-vector (loop [i 0
+                      a (vs.analyzer/reader-accum-new)]
                  (if (< i (form-count chain))
-                   (recur (+ i 1) (reader-accum-push a (if (= i idx) v (form-nth chain i))))
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i idx) v (form-nth chain i))))
                    a))))
 
 (defn ksr-maybe-temp [bindings form]
   (if (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
     (let [t (ksr-temp!)]
-      (make-vector (accumulator-2 (reader-accum-push (reader-accum-push bindings t) form) t)))
-    (make-vector (accumulator-2 bindings form))))
+      (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push bindings t) form) t)))
+    (vs.analyzer/make-vector (accumulator-2 bindings form))))
 
 (defn ksr-count-under [slots path]
   (loop [i 0
@@ -15135,22 +15134,22 @@
             nil
             (if (< varpos 0)
               (if (>= (ksr-slot-idx slots pv) 0)
-                (make-vector (accumulator-2 (make-vector (accumulator-1 pv)) nil))
+                (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 pv)) nil))
                 nil)
               (let [vs (ksr-value-set (form-nth pv varpos) ctx 0)]
                 (if (nil? vs)
                   nil
                   (loop [j 0
-                         a (reader-accum-new)
+                         a (vs.analyzer/reader-accum-new)
                          bd false]
                     (if (< j (form-count vs))
-                      (let [cand (make-vector (loop [k 0
-                                                     b (reader-accum-new)]
+                      (let [cand (vs.analyzer/make-vector (loop [k 0
+                                                     b (vs.analyzer/reader-accum-new)]
                                                 (if (< k (form-count pv))
-                                                  (recur (+ k 1) (reader-accum-push b (if (= k varpos) (form-nth vs j) (form-nth pv k))))
+                                                  (recur (+ k 1) (vs.analyzer/reader-accum-push b (if (= k varpos) (form-nth vs j) (form-nth pv k))))
                                                   b)))]
-                        (recur (+ j 1) (reader-accum-push a cand) (or bd (< (ksr-slot-idx slots cand) 0))))
-                      (if bd nil (make-vector (accumulator-2 (make-vector a) (form-nth pv varpos))))))))))))
+                        (recur (+ j 1) (vs.analyzer/reader-accum-push a cand) (or bd (< (ksr-slot-idx slots cand) 0))))
+                      (if bd nil (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector a) (form-nth pv varpos))))))))))))
       nil)))
 
 ;; assoc's pairs (a flat form vector of k v k v …) applied to a chain
@@ -15165,7 +15164,7 @@
         (let [k (form-nth pairs i)
               v (form-nth pairs (+ i 1))]
           (if (reader-keyword? k)
-            (let [path (make-vector (accumulator-1 k))
+            (let [path (vs.analyzer/make-vector (accumulator-1 k))
                   idx (ksr-slot-idx slots path)]
               (cond
                 (>= idx 0)
@@ -15188,19 +15187,19 @@
                   (recur (+ i 2) ch true))
                 :else (recur (+ i 2) ch true)))
             (recur (+ i 2) ch true)))
-        (if bd nil (make-vector (accumulator-2 bindings ch))))))))
+        (if bd nil (vs.analyzer/make-vector (accumulator-2 bindings ch))))))))
 
 ;; update at a single keyword (a leaf slot)
 (defn ksr-apply-update [k f args ctx chain bindings]
   (let [slots (form-nth ctx 3)
-        idx (if (reader-keyword? k) (ksr-slot-idx slots (make-vector (accumulator-1 k))) -1)]
+        idx (if (reader-keyword? k) (ksr-slot-idx slots (vs.analyzer/make-vector (accumulator-1 k))) -1)]
     (if (< idx 0)
       nil
       (let [f' (ksr-val f ctx)
             args' (ksr-val-seq args ctx)]
         (if (or (nil? f') (nil? args'))
           nil
-          (make-vector (accumulator-2 bindings (ksr-chain-put chain idx (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f') (form-nth chain idx)) args'))))))))))
+          (vs.analyzer/make-vector (accumulator-2 bindings (ksr-chain-put chain idx (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) f') (form-nth chain idx)) args'))))))))))
 
 ;; assoc-in at a resolved path
 (defn ksr-apply-assoc-in [pv v ctx chain bindings]
@@ -15213,16 +15212,16 @@
         (if (nil? v')
           nil
           (if (nil? varsym)
-            (make-vector (accumulator-2 bindings (ksr-chain-put chain (ksr-slot-idx (form-nth ctx 3) (form-nth cands 0)) v')))
+            (vs.analyzer/make-vector (accumulator-2 bindings (ksr-chain-put chain (ksr-slot-idx (form-nth ctx 3) (form-nth cands 0)) v')))
             (let [tb (ksr-maybe-temp bindings v')
                   b2 (form-nth tb 0)
                   v2 (form-nth tb 1)]
-              (make-vector (accumulator-2 b2 (loop [j 0
+              (vs.analyzer/make-vector (accumulator-2 b2 (loop [j 0
                                                     ch chain]
                                                (if (< j (form-count cands))
                                                  (let [cand (form-nth cands j)
                                                        idx (ksr-slot-idx (form-nth ctx 3) cand)]
-                                                   (recur (+ j 1) (ksr-chain-put ch idx (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) v2 (form-nth ch idx))))))
+                                                   (recur (+ j 1) (ksr-chain-put ch idx (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) v2 (form-nth ch idx))))))
                                                  ch)))))))))))
 
 ;; update-in at a resolved path
@@ -15238,26 +15237,26 @@
           nil
           (if (nil? varsym)
             (let [idx (ksr-slot-idx (form-nth ctx 3) (form-nth cands 0))]
-              (make-vector (accumulator-2 bindings (ksr-chain-put chain idx (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f') (form-nth chain idx)) args'))))))
+              (vs.analyzer/make-vector (accumulator-2 bindings (ksr-chain-put chain idx (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) f') (form-nth chain idx)) args'))))))
             (let [tb (ksr-maybe-temp bindings f')
                   b1 (form-nth tb 0)
                   f2 (form-nth tb 1)
                   tb2 (loop [j 0
                              b b1
-                             a2 (reader-accum-new)]
+                             a2 (vs.analyzer/reader-accum-new)]
                         (if (< j (form-count args'))
                           (let [t (ksr-maybe-temp b (form-nth args' j))]
-                            (recur (+ j 1) (form-nth t 0) (reader-accum-push a2 (form-nth t 1))))
-                          (make-vector (accumulator-2 b (make-vector a2)))))
+                            (recur (+ j 1) (form-nth t 0) (vs.analyzer/reader-accum-push a2 (form-nth t 1))))
+                          (vs.analyzer/make-vector (accumulator-2 b (vs.analyzer/make-vector a2)))))
                   b2 (form-nth tb2 0)
                   args2 (form-nth tb2 1)]
-              (make-vector (accumulator-2 b2 (loop [j 0
+              (vs.analyzer/make-vector (accumulator-2 b2 (loop [j 0
                                                     ch chain]
                                                (if (< j (form-count cands))
                                                  (let [cand (form-nth cands j)
                                                        idx (ksr-slot-idx (form-nth ctx 3) cand)
-                                                       nv (make-list (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) f2) (form-nth ch idx)) args2))]
-                                                   (recur (+ j 1) (ksr-chain-put ch idx (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) nv (form-nth ch idx))))))
+                                                       nv (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) f2) (form-nth ch idx)) args2))]
+                                                   (recur (+ j 1) (ksr-chain-put ch idx (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "=") varsym (form-nth cand (- (form-count cand) 1)))) nv (form-nth ch idx))))))
                                                  ch)))))))))))
 
 ;; one -> / cond-> step applied to a chain (the target is the chain itself)
@@ -15283,8 +15282,8 @@
         v (form-nth (form-nth r 1) p)]
     (if (= (form-count rb) (form-count base))
       v
-      (make-list (accumulator-3 (reader-symbol "let")
-                                (make-vector (f1-acc-from (make-vector rb) (form-count base) (form-count rb)))
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                (vs.analyzer/make-vector (f1-acc-from (vs.analyzer/make-vector rb) (form-count base) (form-count rb)))
                                 v)))))
 
 
@@ -15306,7 +15305,7 @@
             (if (nil? v)
               (recur (+ i 1) b true)
               (let [t (ksr-temp!)]
-                (recur (+ i 1) (reader-accum-push (reader-accum-push b t) v) bad))))
+                (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b t) v) bad))))
           (if bad nil (ksr-state (form-nth forms (- n 1)) ctx chain b)))))))
 
 ;; the no-default case proof: the discriminant is a slot read of path; the
@@ -15328,12 +15327,12 @@
       (let [path (form-nth (form-nth slots idx) 0)
             initv (form-nth (form-nth slots idx) 1)
             cs (loop [i 0
-                      a (reader-accum-new)
+                      a (vs.analyzer/reader-accum-new)
                       bad false]
                  (if (< i (form-count arms))
                    (let [c (form-nth (form-nth arms i) 0)]
-                     (recur (+ i 1) (if (reader-keyword? c) (reader-accum-push a (.-name c)) a) (or bad (not (reader-keyword? c)))))
-                   (make-vector (accumulator-2 a bad))))
+                     (recur (+ i 1) (if (reader-keyword? c) (vs.analyzer/reader-accum-push a (.-name c)) a) (or bad (not (reader-keyword? c)))))
+                   (vs.analyzer/make-vector (accumulator-2 a bad))))
             cnames (form-nth cs 0)
             writes (form-nth ctx 4)]
         (if (or (form-nth cs 1) (not (reader-keyword? initv)) (not (ksr-str-in? cnames (.-name initv))))
@@ -15366,7 +15365,7 @@
   (let [rootname (reader-symbol-name (form-nth ctx 0))]
     (cond
       (reader-symbol? form)
-      (if (ksr-sym-named? form rootname) (make-vector (accumulator-2 bindings chain)) nil)
+      (if (ksr-sym-named? form rootname) (vs.analyzer/make-vector (accumulator-2 bindings chain)) nil)
       (form-list? form)
       (let [n (form-count form)
             h (if (> n 0) (form-nth form 0) nil)
@@ -15395,7 +15394,7 @@
                 (if (< i n)
                   (let [r (ksr-state-step (form-nth form i) ctx ch b)]
                     (if (nil? r) (recur (+ i 1) b ch true) (recur (+ i 1) (form-nth r 0) (form-nth r 1) bad)))
-                  (if bad nil (make-vector (accumulator-2 b ch)))))))
+                  (if bad nil (vs.analyzer/make-vector (accumulator-2 b ch)))))))
           (= hn "cond->")
           (let [t (ksr-state (form-nth form 1) ctx chain bindings)]
             (if (nil? t)
@@ -15411,15 +15410,15 @@
                       (recur (+ i 2) b ch true)
                       (recur (+ i 2)
                              b
-                             (make-vector (loop [p 0
-                                                 a (reader-accum-new)]
+                             (vs.analyzer/make-vector (loop [p 0
+                                                 a (vs.analyzer/reader-accum-new)]
                                             (if (< p (form-count ch))
-                                              (recur (+ p 1) (reader-accum-push a (if (mx= (form-nth (form-nth r 1) p) (form-nth ch p))
+                                              (recur (+ p 1) (vs.analyzer/reader-accum-push a (if (mx= (form-nth (form-nth r 1) p) (form-nth ch p))
                                                                                      (form-nth ch p)
-                                                                                     (make-list (accumulator-4 (reader-symbol "if") test' (form-nth (form-nth r 1) p) (form-nth ch p))))))
+                                                                                     (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") test' (form-nth (form-nth r 1) p) (form-nth ch p))))))
                                               a)))
                              bad)))
-                  (if bad nil (make-vector (accumulator-2 b ch)))))))
+                  (if bad nil (vs.analyzer/make-vector (accumulator-2 b ch)))))))
           ;; arm agreement on a slot means the arms assign it the same value,
           ;; not that it keeps its entry value: the merged element is the
           ;; agreed arm value (the case merge follows the same rule)
@@ -15427,15 +15426,15 @@
           (if (or (= n 3) (= n 4))
             (let [test' (ksr-val (form-nth form 1) ctx)
                   rt (if (nil? test') nil (ksr-state (form-nth form 2) ctx chain bindings))
-                  re (if (= n 4) (if (nil? test') nil (ksr-state (form-nth form 3) ctx chain bindings)) (make-vector (accumulator-2 bindings chain)))]
+                  re (if (= n 4) (if (nil? test') nil (ksr-state (form-nth form 3) ctx chain bindings)) (vs.analyzer/make-vector (accumulator-2 bindings chain)))]
               (if (or (nil? test') (nil? rt) (nil? re) (not (ksr-duplicable? test')))
                 nil
-                (make-vector (accumulator-2 bindings (make-vector (loop [p 0
-                                                                         a (reader-accum-new)]
+                (vs.analyzer/make-vector (accumulator-2 bindings (vs.analyzer/make-vector (loop [p 0
+                                                                         a (vs.analyzer/reader-accum-new)]
                                                                     (if (< p (form-count chain))
-                                                                      (recur (+ p 1) (reader-accum-push a (if (mx= (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))
+                                                                      (recur (+ p 1) (vs.analyzer/reader-accum-push a (if (mx= (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))
                                                                                                             (ksr-arm-val rt bindings p)
-                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))))))
+                                                                                                            (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") test' (ksr-arm-val rt bindings p) (ksr-arm-val re bindings p))))))
                                                                       a)))))))
             nil)
           (or (= hn "when") (= hn "when-not"))
@@ -15443,40 +15442,40 @@
                 r (if (nil? test') nil (ksr-state-seq (f1-acc-from form 2 n) ctx chain bindings))]
             (if (or (nil? test') (nil? r) (not (ksr-duplicable? test')))
               nil
-              (make-vector (accumulator-2 bindings (make-vector (loop [p 0
-                                                                       a (reader-accum-new)]
+              (vs.analyzer/make-vector (accumulator-2 bindings (vs.analyzer/make-vector (loop [p 0
+                                                                       a (vs.analyzer/reader-accum-new)]
                                                                   (if (< p (form-count chain))
-                                                                    (recur (+ p 1) (reader-accum-push a (if (mx= (ksr-arm-val r bindings p) (form-nth chain p))
+                                                                    (recur (+ p 1) (vs.analyzer/reader-accum-push a (if (mx= (ksr-arm-val r bindings p) (form-nth chain p))
                                                                                                           (form-nth chain p)
                                                                                                           (if (= hn "when")
-                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (ksr-arm-val r bindings p) (form-nth chain p)))
-                                                                                                            (make-list (accumulator-4 (reader-symbol "if") test' (form-nth chain p) (ksr-arm-val r bindings p)))))))
+                                                                                                            (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") test' (ksr-arm-val r bindings p) (form-nth chain p)))
+                                                                                                            (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") test' (form-nth chain p) (ksr-arm-val r bindings p)))))))
                                                                     a)))))))
           (= hn "cond")
           (if (if (>= n 5) (and (reader-keyword? (form-nth form (- n 2))) (= (name (form-nth form (- n 2))) "else")) false)
             (let [arms (loop [i 1
-                              a (reader-accum-new)
+                              a (vs.analyzer/reader-accum-new)
                               bad false]
                          (if (< i n)
                            (let [else? (and (reader-keyword? (form-nth form i)) (= (name (form-nth form i)) "else"))
                                  t' (if else? (reader-keyword "else") (ksr-val (form-nth form i) ctx))
                                  r (if (nil? t') nil (ksr-state (form-nth form (+ i 1)) ctx chain bindings))]
-                             (recur (+ i 2) (if (nil? r) a (reader-accum-push a (make-vector (accumulator-2 t' r)))) (or bad (nil? t') (nil? r) (if else? false (not (ksr-duplicable? t'))))))
-                           (make-vector (accumulator-2 a bad))))]
+                             (recur (+ i 2) (if (nil? r) a (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 t' r)))) (or bad (nil? t') (nil? r) (if else? false (not (ksr-duplicable? t'))))))
+                           (vs.analyzer/make-vector (accumulator-2 a bad))))]
               (if (form-nth arms 1)
                 nil
-                (make-vector (accumulator-2 bindings (make-vector (loop [p 0
-                                                                         a (reader-accum-new)]
+                (vs.analyzer/make-vector (accumulator-2 bindings (vs.analyzer/make-vector (loop [p 0
+                                                                         a (vs.analyzer/reader-accum-new)]
                                                                     (if (< p (form-count chain))
-                                                                      (recur (+ p 1) (reader-accum-push a (if (loop [q 0]
+                                                                      (recur (+ p 1) (vs.analyzer/reader-accum-push a (if (loop [q 0]
                                                                                                                      (if (< q (form-count (form-nth arms 0)))
                                                                                                                        (if (mx= (ksr-arm-val (form-nth (form-nth (form-nth arms 0) q) 1) bindings p) (form-nth chain p)) (recur (+ q 1)) false)
                                                                                                                        true))
                                                                                                             (form-nth chain p)
-                                                                                                            (make-list (loop [q 0
-                                                                                                                              b (reader-accum-push (reader-accum-new) (reader-symbol "cond"))]
+                                                                                                            (vs.analyzer/make-list (loop [q 0
+                                                                                                                              b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "cond"))]
                                                                                                                          (if (< q (form-count (form-nth arms 0)))
-                                                                                                                           (recur (+ q 1) (reader-accum-push (reader-accum-push b (form-nth (form-nth (form-nth arms 0) q) 0)) (ksr-arm-val (form-nth (form-nth (form-nth arms 0) q) 1) bindings p)))
+                                                                                                                           (recur (+ q 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b (form-nth (form-nth (form-nth arms 0) q) 0)) (ksr-arm-val (form-nth (form-nth (form-nth arms 0) q) 1) bindings p)))
                                                                                                                            b))))))
                                                                       a)))))))
             nil)
@@ -15484,30 +15483,30 @@
           (let [d' (ksr-val (form-nth form 1) ctx)
                 has-def (= 1 (bit-and (- n 2) 1))
                 arms (loop [i 3
-                            a (reader-accum-new)
+                            a (vs.analyzer/reader-accum-new)
                             bad false]
                        (if (< i (if has-def (- n 1) n))
                          (let [c (form-nth form (- i 1))
                                r (ksr-state (form-nth form i) ctx chain bindings)]
-                           (recur (+ i 2) (if (nil? r) a (reader-accum-push a (make-vector (accumulator-2 c r)))) (or bad (nil? r) (form-list? c) (form-vector? c) (form-map? c) (form-set? c))))
-                         (make-vector (accumulator-2 a bad))))
-                rdef (if has-def (ksr-state (form-nth form (- n 1)) ctx chain bindings) (make-vector (accumulator-2 bindings chain)))
+                           (recur (+ i 2) (if (nil? r) a (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 c r)))) (or bad (nil? r) (form-list? c) (form-vector? c) (form-map? c) (form-set? c))))
+                         (vs.analyzer/make-vector (accumulator-2 a bad))))
+                rdef (if has-def (ksr-state (form-nth form (- n 1)) ctx chain bindings) (vs.analyzer/make-vector (accumulator-2 bindings chain)))
                 armv (form-nth arms 0)]
             (if (or (nil? d') (nil? rdef) (form-nth arms 1) (not (ksr-duplicable? d')) (if has-def false (not (ksr-case-proof d' armv ctx))))
               nil
-              (make-vector (accumulator-2 bindings (make-vector (loop [p 0
-                                                                       a (reader-accum-new)]
+              (vs.analyzer/make-vector (accumulator-2 bindings (vs.analyzer/make-vector (loop [p 0
+                                                                       a (vs.analyzer/reader-accum-new)]
                                                                   (if (< p (form-count chain))
-                                                                    (recur (+ p 1) (reader-accum-push a (if (loop [q 0]
+                                                                    (recur (+ p 1) (vs.analyzer/reader-accum-push a (if (loop [q 0]
                                                                                                                    (if (< q (form-count armv))
                                                                                                                      (if (mx= (ksr-arm-val (form-nth (form-nth armv q) 1) bindings p) (ksr-arm-val rdef bindings p)) (recur (+ q 1)) false)
                                                                                                                      true))
                                                                                                           (ksr-arm-val rdef bindings p)
-                                                                                                          (make-list (loop [q 0
-                                                                                                                            b (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "case")) d')]
+                                                                                                          (vs.analyzer/make-list (loop [q 0
+                                                                                                                            b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "case")) d')]
                                                                                                                        (if (< q (form-count armv))
-                                                                                                                         (recur (+ q 1) (reader-accum-push (reader-accum-push b (form-nth (form-nth armv q) 0)) (ksr-arm-val (form-nth (form-nth armv q) 1) bindings p)))
-                                                                                                                         (if has-def (reader-accum-push b (ksr-arm-val rdef bindings p)) b)))))))
+                                                                                                                         (recur (+ q 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b (form-nth (form-nth armv q) 0)) (ksr-arm-val (form-nth (form-nth armv q) 1) bindings p)))
+                                                                                                                         (if has-def (vs.analyzer/reader-accum-push b (ksr-arm-val rdef bindings p)) b)))))))
                                                                     a)))))))
           (= hn "let")
           (let [bv (form-nth form 1)]
@@ -15520,9 +15519,9 @@
                           (let [init' (ksr-val (form-nth bv (+ i 1)) cctx)]
                             (recur (+ i 2)
                                    (ksr-ctx-bind cctx (form-nth bv i) (form-nth bv (+ i 1)))
-                                   (if (nil? init') b (reader-accum-push (reader-accum-push b (form-nth bv i)) init'))
+                                   (if (nil? init') b (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b (form-nth bv i)) init'))
                                    (or bad (nil? init'))))
-                          (make-vector (accumulator-3 cctx b bad))))]
+                          (vs.analyzer/make-vector (accumulator-3 cctx b bad))))]
                 (if (form-nth r 2) nil (ksr-state-seq (f1-acc-from form 2 n) (form-nth r 0) chain (form-nth r 1))))
               nil))
           (= hn "do") (ksr-state-seq (f1-acc-from form 1 n) ctx chain bindings)
@@ -15539,7 +15538,7 @@
             (let [args (ksr-val-seq (f1-acc-from form 1 n) ctx)]
               (if (nil? args)
                 nil
-                (make-vector (accumulator-2 bindings args))))
+                (vs.analyzer/make-vector (accumulator-2 bindings args))))
             nil)
           :else nil))
       :else nil)))
@@ -15547,7 +15546,7 @@
 ;; every symbol occurring in a form, quote skipped
 (defn ksr-all-syms [form]
   (cond
-    (reader-symbol? form) (make-vector (accumulator-1 form))
+    (reader-symbol? form) (vs.analyzer/make-vector (accumulator-1 form))
     (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
     (if (if (form-list? form)
           (if (> (form-count form) 0)
@@ -15555,22 +15554,22 @@
               (if (reader-symbol? h) (let [hn (reader-symbol-name h)] (or (= hn "quote") (= hn "syntax-quote"))) false))
             false)
           false)
-      (make-vector (reader-accum-new))
-      (make-vector (loop [i 0
-                          a (reader-accum-new)]
+      (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+      (vs.analyzer/make-vector (loop [i 0
+                          a (vs.analyzer/reader-accum-new)]
                      (if (< i (form-count form))
                        (recur (+ i 1) (ksr-acc-cat a (ksr-all-syms (form-nth form i))))
                        a))))
-    :else (make-vector (reader-accum-new))))
+    :else (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
 ;; special-form head names: a site local sharing one of these names is not a
 ;; capture (the body occurrence is the special form, not a var reference)
 (def ksr-head-names
-  (make-vector (loop [i 0
-                      a (reader-accum-new)
+  (vs.analyzer/make-vector (loop [i 0
+                      a (vs.analyzer/reader-accum-new)
                       hs ["let" "loop" "fn" "if" "do" "case" "cond" "when" "when-not" "->" "->>" "cond->" "cond->>" "quote" "syntax-quote" "try" "catch" "finally" "throw" "recur" "var" "new" "set!" "def" "defn" "defn-" "ns" "declare" "letfn"]]
                  (if (< i (count hs))
-                   (recur (+ i 1) (reader-accum-push a (reader-symbol (nth hs i))) hs)
+                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/reader-symbol (nth hs i))) hs)
                    a))))
 
 (def ksr-sites (atom 0))
@@ -15594,16 +15593,16 @@
                 slots0 (ksr-init-slots init)]
             (if (or (nil? slots0) (= (form-count slots0) 0) (ksr-slots-dup? slots0))
               nil
-              (let [slots (make-vector (loop [i 0
-                                              a (reader-accum-new)]
+              (let [slots (vs.analyzer/make-vector (loop [i 0
+                                              a (vs.analyzer/reader-accum-new)]
                                          (if (< i (form-count slots0))
-                                           (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                           (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
                                            a)))
-                    xs (reader-symbol (str "ksr$xs$" ordinal))
-                    gens (ksr-vec-push (make-vector (loop [i 0
-                                                          a (reader-accum-new)]
+                    xs (vs.analyzer/reader-symbol (str "ksr$xs$" ordinal))
+                    gens (ksr-vec-push (vs.analyzer/make-vector (loop [i 0
+                                                          a (vs.analyzer/reader-accum-new)]
                                                       (if (< i (form-count slots))
-                                                        (recur (+ i 1) (reader-accum-push a (form-nth (form-nth slots i) 2)))
+                                                        (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth (form-nth slots i) 2)))
                                                         a)))
                                        xs)
                     keys-ok (let [ko (loop [i 0]
@@ -15637,29 +15636,29 @@
                                  false))]
                 (if (or (not keys-ok) shadow-bad free-bad (ksr-form-has-sym? body gens) (ksr-form-has-sym? form gens))
                   nil
-                  (let [ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) root) keylocals) (make-vector (reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) nil))
-                        r (ksr-state-seq body ctx (ksr-entry-chain slots) (reader-accum-new))]
+                  (let [ctx (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) root) keylocals) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) nil))
+                        r (ksr-state-seq body ctx (ksr-entry-chain slots) (vs.analyzer/reader-accum-new))]
                     (if (nil? r)
                       nil
-                      (let [bindvec (make-vector (form-nth r 0))
+                      (let [bindvec (vs.analyzer/make-vector (form-nth r 0))
                             chain' (form-nth r 1)
-                            loopbinds (make-vector (loop [i 0
-                                                          a (reader-accum-new)]
+                            loopbinds (vs.analyzer/make-vector (loop [i 0
+                                                          a (vs.analyzer/reader-accum-new)]
                                                      (if (< i (form-count slots))
-                                                       (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
-                                                       (reader-accum-push (reader-accum-push a xs) (make-list (accumulator-2 (reader-symbol "seq") coll))))))
-                            recurargs (make-vector (loop [i 0
-                                                          a (reader-accum-new)]
+                                                       (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
+                                                       (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a xs) (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "seq") coll))))))
+                            recurargs (vs.analyzer/make-vector (loop [i 0
+                                                          a (vs.analyzer/reader-accum-new)]
                                                      (if (< i (form-count chain'))
-                                                       (recur (+ i 1) (reader-accum-push a (form-nth chain' i)))
-                                                       (reader-accum-push a (make-list (accumulator-2 (reader-symbol "next") xs))))))
-                            inner (make-list (accumulator-3 (reader-symbol "let")
-                                                            (make-vector (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) elem) (make-list (accumulator-2 (reader-symbol "first") xs))) bindvec))
-                                                            (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (reader-symbol "recur")) recurargs))))
-                            result (ksr-materialize slots (ksr-entry-chain slots) (make-vector (reader-accum-new)))]
-                        (make-list (accumulator-3 (reader-symbol "loop")
+                                                       (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth chain' i)))
+                                                       (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "next") xs))))))
+                            inner (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                            (vs.analyzer/make-vector (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) elem) (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "first") xs))) bindvec))
+                                                            (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "recur")) recurargs))))
+                            result (ksr-materialize slots (ksr-entry-chain slots) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))]
+                        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop")
                                                   loopbinds
-                                                  (make-list (accumulator-4 (reader-symbol "if") xs inner result)))))))))))))
+                                                  (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") xs inner result)))))))))))))
       nil)))
 
 ;; ── step (2): the loop site ──────────────────────────────────────────────────
@@ -15735,10 +15734,10 @@
                         elem (form-nth tpl 1)
                         keylocals (form-nth tpl 2)
                         body (form-nth tpl 3)
-                        slots0 (make-vector (loop [i 0
-                                                   a (reader-accum-new)]
+                        slots0 (vs.analyzer/make-vector (loop [i 0
+                                                   a (vs.analyzer/reader-accum-new)]
                                               (if (< i (form-count fields))
-                                                (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-2 (make-vector (accumulator-1 (form-nth fields i))) (form-nth init (+ i 1))))))
+                                                (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (accumulator-1 (form-nth fields i))) (form-nth init (+ i 1))))))
                                                 a)))
                         init-ok (loop [i 1]
                                   (if (< i (form-count init))
@@ -15746,12 +15745,12 @@
                                     true))]
                     (if (or (not init-ok) (ksr-slots-dup? slots0))
                       nil
-                      (let [slots (make-vector (loop [i 0
-                                                      a (reader-accum-new)]
+                      (let [slots (vs.analyzer/make-vector (loop [i 0
+                                                      a (vs.analyzer/reader-accum-new)]
                                                  (if (< i (form-count slots0))
-                                                   (recur (+ i 1) (reader-accum-push a (make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                                   (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (accumulator-3 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
                                                    a)))
-                            xs (reader-symbol (str "ksr$xs$" ordinal))
+                            xs (vs.analyzer/reader-symbol (str "ksr$xs$" ordinal))
                             bound (ksr-all-bound body)
                             shadow-bad (or (ksr-vec-has-sym? bound (reader-symbol-name root))
                                            (ksr-vec-has-sym? bound (reader-symbol-name elem))
@@ -15779,30 +15778,30 @@
                                              (ksr-form-has-sym? form (reader-symbol-name xs)))))]
                         (if (or shadow-bad free-bad gens-bad)
                           nil
-                          (let [rec-info (make-vector (accumulator-2 head fields))
-                                ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) root) keylocals) (make-vector (reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) rec-info))
-                                r (ksr-state-seq body ctx (ksr-entry-chain slots) (reader-accum-new))]
+                          (let [rec-info (vs.analyzer/make-vector (accumulator-2 head fields))
+                                ctx (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) root) keylocals) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) slots) (ksr-collect-writes body (reader-symbol-name root))) rec-info))
+                                r (ksr-state-seq body ctx (ksr-entry-chain slots) (vs.analyzer/reader-accum-new))]
                             (if (nil? r)
                               nil
-                              (let [bindvec (make-vector (form-nth r 0))
+                              (let [bindvec (vs.analyzer/make-vector (form-nth r 0))
                                     chain' (form-nth r 1)
-                                    loopbinds (make-vector (loop [i 0
-                                                                  a (reader-accum-new)]
+                                    loopbinds (vs.analyzer/make-vector (loop [i 0
+                                                                  a (vs.analyzer/reader-accum-new)]
                                                              (if (< i (form-count slots))
-                                                               (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
-                                                               (reader-accum-push (reader-accum-push a xs) (make-list (accumulator-2 (reader-symbol "seq") coll))))))
-                                    recurargs (make-vector (loop [i 0
-                                                                  a (reader-accum-new)]
+                                                               (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth (form-nth slots i) 2)) (form-nth (form-nth slots i) 1)))
+                                                               (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a xs) (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "seq") coll))))))
+                                    recurargs (vs.analyzer/make-vector (loop [i 0
+                                                                  a (vs.analyzer/reader-accum-new)]
                                                              (if (< i (form-count chain'))
-                                                               (recur (+ i 1) (reader-accum-push a (form-nth chain' i)))
-                                                               (reader-accum-push a (make-list (accumulator-2 (reader-symbol "next") xs))))))
-                                    inner (make-list (accumulator-3 (reader-symbol "let")
-                                                                    (make-vector (ksr-acc-cat (reader-accum-push (reader-accum-push (reader-accum-new) elem) (make-list (accumulator-2 (reader-symbol "first") xs))) bindvec))
-                                                                    (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) (reader-symbol "recur")) recurargs))))
-                                    result (make-list (ksr-acc-cat (reader-accum-push (reader-accum-new) head) (ksr-entry-chain slots)))]
-                                (make-list (accumulator-3 (reader-symbol "loop")
+                                                               (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth chain' i)))
+                                                               (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "next") xs))))))
+                                    inner (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                                    (vs.analyzer/make-vector (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) elem) (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "first") xs))) bindvec))
+                                                                    (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "recur")) recurargs))))
+                                    result (vs.analyzer/make-list (ksr-acc-cat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) head) (ksr-entry-chain slots)))]
+                                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "loop")
                                                           loopbinds
-                                                          (make-list (accumulator-4 (reader-symbol "if") xs inner result)))))))))))))))
+                                                          (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") xs inner result)))))))))))))))
           nil))
       nil)))
 
@@ -15823,26 +15822,26 @@
 ;; element-wise exit walk of a list form; nil when any element refuses
 (defn ksr-exit-list [form root slots]
   (let [r (loop [i 0
-                 a (reader-accum-new)
+                 a (vs.analyzer/reader-accum-new)
                  bad false]
             (if (< i (form-count form))
               (let [x (ksr-exit-form (form-nth form i) root slots)]
-                (recur (+ i 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad)))
-              (make-vector (accumulator-2 a bad))))]
-    (if (form-nth r 1) nil (make-list (form-nth r 0)))))
+                (recur (+ i 1) (if (nil? x) a (vs.analyzer/reader-accum-push a x)) (if (nil? x) true bad)))
+              (vs.analyzer/make-vector (accumulator-2 a bad))))]
+    (if (form-nth r 1) nil (vs.analyzer/make-list (form-nth r 0)))))
 
 ;; element-wise exit walk of a vector or map form; nil when any element refuses
 (defn ksr-exit-coll [form root slots vec?]
   (let [r (loop [i 0
-                 a (reader-accum-new)
+                 a (vs.analyzer/reader-accum-new)
                  bad false]
             (if (< i (form-count form))
               (let [x (ksr-exit-form (form-nth form i) root slots)]
-                (recur (+ i 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad)))
-              (make-vector (accumulator-2 a bad))))]
+                (recur (+ i 1) (if (nil? x) a (vs.analyzer/reader-accum-push a x)) (if (nil? x) true bad)))
+              (vs.analyzer/make-vector (accumulator-2 a bad))))]
     (if (form-nth r 1)
       nil
-      (if vec? (make-vector (form-nth r 0)) (reader-map (form-nth r 0))))))
+      (if vec? (vs.analyzer/make-vector (form-nth r 0)) (reader-map (form-nth r 0))))))
 
 ;; a value form read against the loop state. nil (refuse) on: a keyword / get
 ;; read whose key is not a literal keyword or whose arity the read cannot
@@ -15850,9 +15849,9 @@
 ;; set, a let / loop binding the state name, the state called as a fn on a
 ;; non-keyword
 (defn ksr-exit-form [form root slots]
-  (let [ctx (make-vector (reader-accum-push (accumulator-3 root (make-vector (reader-accum-new)) (make-vector (reader-accum-new))) slots))]
+  (let [ctx (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (accumulator-3 root (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) slots))]
     (cond
-      (mx= form root) (ksr-materialize slots (ksr-entry-chain slots) (make-vector (reader-accum-new)))
+      (mx= form root) (ksr-materialize slots (ksr-entry-chain slots) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
       (reader-symbol? form) form
       (form-list? form)
       (let [n (form-count form)
@@ -15861,18 +15860,18 @@
         (cond
           (and (reader-keyword? h) (>= n 2) (mx= (form-nth form 1) root))
           (cond
-            (= n 2) (ksr-entry-read ctx (make-vector (accumulator-1 h)))
-            (= n 3) (let [r (ksr-entry-read ctx (make-vector (accumulator-1 h)))]
+            (= n 2) (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 h)))
+            (= n 3) (let [r (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 h)))]
                       (if (nil? r) (ksr-exit-form (form-nth form 2) root slots) r))
             :else nil)
           (mx= h root)
           (if (and (= n 2) (reader-keyword? (form-nth form 1)))
-            (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 1))))
+            (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 (form-nth form 1))))
             nil)
           (and (= hn "get") (>= n 3) (mx= (form-nth form 1) root) (reader-keyword? (form-nth form 2)))
           (cond
-            (= n 3) (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2))))
-            (= n 4) (let [r (ksr-entry-read ctx (make-vector (accumulator-1 (form-nth form 2))))]
+            (= n 3) (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 (form-nth form 2))))
+            (= n 4) (let [r (ksr-entry-read ctx (vs.analyzer/make-vector (accumulator-1 (form-nth form 2))))]
                       (if (nil? r) (ksr-exit-form (form-nth form 3) root slots) r))
             :else nil)
           (or (= hn "quote") (= hn "syntax-quote") (= hn "comment") (= hn "fn") (= hn "fn*")) nil
@@ -15901,10 +15900,10 @@
                 (let [p0 (form-nth params 0)]
                   (cond
                     (reader-symbol? p0)
-                    (make-vector (reader-accum-push (accumulator-3 p0 nil (make-vector (reader-accum-new))) body))
+                    (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (accumulator-3 p0 nil (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) body))
                     (form-map? p0)
                     (let [kl (loop [j 0
-                                    names (reader-accum-new)
+                                    names (vs.analyzer/reader-accum-new)
                                     as nil
                                     bad false]
                                (if (< j (form-count p0))
@@ -15914,19 +15913,19 @@
                                      (and (reader-keyword? k) (= (name k) "keys")) (recur (+ j 2) (ksr-acc-cat names v) as bad)
                                      (and (reader-keyword? k) (= (name k) "as")) (recur (+ j 2) names v bad)
                                      :else (recur (+ j 2) names as true)))
-                                 (make-vector (accumulator-3 (make-vector names) as bad))))]
+                                 (vs.analyzer/make-vector (accumulator-3 (vs.analyzer/make-vector names) as bad))))]
                       (if (or (form-nth kl 2) (nil? (form-nth kl 1)))
                         nil
                         (let [names (form-nth kl 0)]
-                          (make-vector (reader-accum-push (accumulator-3 (form-nth kl 1)
+                          (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (accumulator-3 (form-nth kl 1)
                                                                          nil
-                                                                         (make-vector (loop [q 0
-                                                                                             a (reader-accum-new)]
+                                                                         (vs.analyzer/make-vector (loop [q 0
+                                                                                             a (vs.analyzer/reader-accum-new)]
                                                                                         (if (< q (form-count names))
                                                                                           (recur (+ q 1)
-                                                                                                 (reader-accum-push a
-                                                                                                                    (make-vector (accumulator-2 (form-nth names q)
-                                                                                                                                                (make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names q)))))))))
+                                                                                                 (vs.analyzer/reader-accum-push a
+                                                                                                                    (vs.analyzer/make-vector (accumulator-2 (form-nth names q)
+                                                                                                                                                (vs.analyzer/make-vector (accumulator-1 (reader-keyword (reader-symbol-name (form-nth names q)))))))))
                                                                                           a))))
                                                            body)))))
                     :else nil))
@@ -16000,10 +15999,10 @@
                         keylocals (form-nth tpl 2)
                         tbody (form-nth tpl 3)
                         rootname (reader-symbol-name root)
-                        slots (make-vector (loop [i 0
-                                                  a (reader-accum-new)]
+                        slots (vs.analyzer/make-vector (loop [i 0
+                                                  a (vs.analyzer/reader-accum-new)]
                                              (if (< i (form-count slots0))
-                                               (recur (+ i 1) (reader-accum-push a (make-vector (reader-accum-push (accumulator-2 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1)) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
+                                               (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (accumulator-2 (form-nth (form-nth slots0 i) 0) (form-nth (form-nth slots0 i) 1)) (ksr-slot-sym ordinal (form-nth (form-nth slots0 i) 0))))))
                                                a)))
                         keys-ok (loop [i 0]
                                   (if (< i (form-count keylocals))
@@ -16013,10 +16012,10 @@
                                         false))
                                     true))
                         bound (ksr-all-bound tbody)
-                        slocals (make-vector (loop [j 0
+                        slocals (vs.analyzer/make-vector (loop [j 0
                                                     a (f1-acc-from locals 0 (form-count locals))]
                                                (if (< j nb)
-                                                 (recur (+ j 1) (reader-accum-push a (form-nth bv (* j 2))))
+                                                 (recur (+ j 1) (vs.analyzer/reader-accum-push a (form-nth bv (* j 2))))
                                                  a)))
                         ;; the body may bind a keylocal name (ksr-val resolves the
                         ;; shadowed name through ctx env to the generated binding);
@@ -16063,65 +16062,65 @@
                             gens-bad)
                       nil
                       (let [writes (ksr-collect-writes tbody rootname)
-                            ctx (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-3 root keylocals (make-vector (reader-accum-new))) slots) writes) nil))
-                            r (ksr-state-seq tbody ctx (ksr-entry-chain slots) (reader-accum-new))]
+                            ctx (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-3 root keylocals (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))) slots) writes) nil))
+                            r (ksr-state-seq tbody ctx (ksr-entry-chain slots) (vs.analyzer/reader-accum-new))]
                         (if (nil? r)
                           nil
                           (let [test2 (ksr-exit-form (form-nth body 1) state-sym slots)
-                                else2 (if (= (form-count body) 4) (ksr-exit-form (form-nth body 3) state-sym slots) (reader-symbol "nil"))
-                                extra2 (if (nil? elem) (reader-symbol "nil") (ksr-exit-form (form-nth ra 2) state-sym slots))
+                                else2 (if (= (form-count body) 4) (ksr-exit-form (form-nth body 3) state-sym slots) (vs.analyzer/reader-symbol "nil"))
+                                extra2 (if (nil? elem) (vs.analyzer/reader-symbol "nil") (ksr-exit-form (form-nth ra 2) state-sym slots))
                                 argws (let [rr (loop [j 0
-                                                      a (reader-accum-new)
+                                                      a (vs.analyzer/reader-accum-new)
                                                       bad false]
                                                  (if (< j nb)
                                                    (if (= j si)
-                                                     (recur (+ j 1) (reader-accum-push a state-sym) bad)
+                                                     (recur (+ j 1) (vs.analyzer/reader-accum-push a state-sym) bad)
                                                      (let [x (ksr-exit-form (form-nth then (+ j 1)) state-sym slots)]
-                                                       (recur (+ j 1) (if (nil? x) a (reader-accum-push a x)) (if (nil? x) true bad))))
-                                                   (make-vector (accumulator-2 a bad))))]
-                                        (make-vector (accumulator-2 (make-vector (form-nth rr 0)) (form-nth rr 1))))]
+                                                       (recur (+ j 1) (if (nil? x) a (vs.analyzer/reader-accum-push a x)) (if (nil? x) true bad))))
+                                                   (vs.analyzer/make-vector (accumulator-2 a bad))))]
+                                        (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector (form-nth rr 0)) (form-nth rr 1))))]
                             (if (or (nil? test2)
                                     (if (= (form-count body) 4) (nil? else2) false)
                                     (if (nil? elem) false (nil? extra2))
                                     (form-nth argws 1))
                               nil
-                              (let [newbv (make-vector (loop [j 0
-                                                              a (reader-accum-new)]
+                              (let [newbv (vs.analyzer/make-vector (loop [j 0
+                                                              a (vs.analyzer/reader-accum-new)]
                                                          (if (< j nb)
                                                            (recur (+ j 1)
                                                                   (if (= j si)
                                                                     (loop [q 0
                                                                            a2 a]
                                                                       (if (< q (form-count slots))
-                                                                        (recur (+ q 1) (reader-accum-push (reader-accum-push a2 (form-nth (form-nth slots q) 2)) (form-nth (form-nth slots q) 1)))
+                                                                        (recur (+ q 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a2 (form-nth (form-nth slots q) 2)) (form-nth (form-nth slots q) 1)))
                                                                         a2))
-                                                                    (reader-accum-push (reader-accum-push a (form-nth bv (* j 2))) (form-nth bv (+ (* j 2) 1)))))
+                                                                    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv (* j 2))) (form-nth bv (+ (* j 2) 1)))))
                                                            a)))
-                                    letbv (make-vector (ksr-acc-cat (if (nil? elem)
-                                                                      (reader-accum-new)
-                                                                      (reader-accum-push (reader-accum-push (reader-accum-new) elem) extra2))
-                                                                    (make-vector (form-nth r 0))))
-                                    recur2 (make-list (loop [j 0
-                                                             a (reader-accum-push (reader-accum-new) (form-nth then 0))]
+                                    letbv (vs.analyzer/make-vector (ksr-acc-cat (if (nil? elem)
+                                                                      (vs.analyzer/reader-accum-new)
+                                                                      (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) elem) extra2))
+                                                                    (vs.analyzer/make-vector (form-nth r 0))))
+                                    recur2 (vs.analyzer/make-list (loop [j 0
+                                                             a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth then 0))]
                                                         (if (< j nb)
                                                           (recur (+ j 1)
                                                                  (if (= j si)
                                                                    (ksr-acc-cat a (form-nth r 1))
-                                                                   (reader-accum-push a (form-nth (form-nth argws 0) j))))
+                                                                   (vs.analyzer/reader-accum-push a (form-nth (form-nth argws 0) j))))
                                                           a)))
-                                    let2 (make-list (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let")) letbv) recur2))
-                                    if2 (make-list (let [a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth body 0)) test2)
-                                                         a2 (reader-accum-push a let2)]
+                                    let2 (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "let")) letbv) recur2))
+                                    if2 (vs.analyzer/make-list (let [a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth body 0)) test2)
+                                                         a2 (vs.analyzer/reader-accum-push a let2)]
                                                      (if (= (form-count body) 4)
-                                                       (reader-accum-push a2 else2)
+                                                       (vs.analyzer/reader-accum-push a2 else2)
                                                        a2)))]
-                                (make-list (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth form 0)) newbv) if2))))))))))))))))))
+                                (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (form-nth form 0)) newbv) if2))))))))))))))))))
 
 (defn ksr-walk-generic [form ns locals redefs]
-  (make-list (loop [i 0
-                    a (reader-accum-new)]
+  (vs.analyzer/make-list (loop [i 0
+                    a (vs.analyzer/reader-accum-new)]
                (if (< i (form-count form))
-                 (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                 (recur (+ i 1) (vs.analyzer/reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
                  a))))
 
 ;; the walk: children first, then a reduce site is attempted. locals / redefs
@@ -16142,29 +16141,29 @@
             form
             (let [parts (ksr-defn-parts form)
                   plocals (if (nil? parts) locals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals)) (ksr-bound-syms (form-nth parts 0))))]
-              (make-list (loop [i 0
-                                a (reader-accum-new)]
+              (vs.analyzer/make-list (loop [i 0
+                                a (vs.analyzer/reader-accum-new)]
                            (if (< i n)
-                             (recur (+ i 1) (reader-accum-push a (if (< i 2) (form-nth form i) (ksr-walk (form-nth form i) ns plocals redefs))))
+                             (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (< i 2) (form-nth form i) (ksr-walk (form-nth form i) ns plocals redefs))))
                              a))))))
         (or (= hn "let") (= hn "loop"))
         (let [bv (form-nth form 1)]
           (if (form-vector? bv)
-            (let [walked-bv (make-vector (loop [i 0
-                                                a (reader-accum-new)]
+            (let [walked-bv (vs.analyzer/make-vector (loop [i 0
+                                                a (vs.analyzer/reader-accum-new)]
                                            (if (< i (form-count bv))
-                                             (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
+                                             (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
                                              a)))
                   blocals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals))
                                        (loop [i 0
-                                              a (reader-accum-new)]
+                                              a (vs.analyzer/reader-accum-new)]
                                          (if (< i (form-count bv))
                                            (recur (+ i 2) (ksr-acc-cat a (ksr-bound-syms (form-nth bv i))))
                                            a)))]
-              (let [walked (make-list (loop [i 0
-                                             a (reader-accum-new)]
+              (let [walked (vs.analyzer/make-list (loop [i 0
+                                             a (vs.analyzer/reader-accum-new)]
                                         (if (< i n)
-                                          (recur (+ i 1) (reader-accum-push a (cond
+                                          (recur (+ i 1) (vs.analyzer/reader-accum-push a (cond
                                                                                 (= i 1) walked-bv
                                                                                 (< i 1) (form-nth form i)
                                                                                 :else (ksr-walk (form-nth form i) ns blocals redefs))))
@@ -16179,40 +16178,40 @@
         (= hn "fn")
         (let [flocals (ksr-acc-cat (f1-acc-from locals 0 (form-count locals))
                                    (loop [i 0
-                                          a (reader-accum-new)]
+                                          a (vs.analyzer/reader-accum-new)]
                                      (if (< i n)
-                                       (recur (+ i 1) (ksr-acc-cat a (if (form-vector? (form-nth form i)) (ksr-bound-syms (form-nth form i)) (make-vector (reader-accum-new)))))
+                                       (recur (+ i 1) (ksr-acc-cat a (if (form-vector? (form-nth form i)) (ksr-bound-syms (form-nth form i)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))))
                                        a)))]
-          (make-list (loop [i 0
-                            a (reader-accum-new)]
+          (vs.analyzer/make-list (loop [i 0
+                            a (vs.analyzer/reader-accum-new)]
                        (if (< i n)
-                         (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns flocals redefs)))
+                         (recur (+ i 1) (vs.analyzer/reader-accum-push a (ksr-walk (form-nth form i) ns flocals redefs)))
                          a))))
         (= hn "with-redefs")
         (let [bv (form-nth form 1)]
           (if (form-vector? bv)
             (let [rdefs2 (ksr-acc-cat (f1-acc-from redefs 0 (form-count redefs))
                                       (loop [i 0
-                                             a (reader-accum-new)]
+                                             a (vs.analyzer/reader-accum-new)]
                                         (if (< i (form-count bv))
-                                          (recur (+ i 2) (if (reader-symbol? (form-nth bv i)) (reader-accum-push a (form-nth bv i)) a))
+                                          (recur (+ i 2) (if (reader-symbol? (form-nth bv i)) (vs.analyzer/reader-accum-push a (form-nth bv i)) a))
                                           a)))
-                  walked-bv (make-vector (loop [i 0
-                                                a (reader-accum-new)]
+                  walked-bv (vs.analyzer/make-vector (loop [i 0
+                                                a (vs.analyzer/reader-accum-new)]
                                            (if (< i (form-count bv))
-                                             (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
+                                             (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth bv i)) (ksr-walk (form-nth bv (+ i 1)) ns locals redefs)))
                                              a)))]
-              (make-list (loop [i 0
-                                a (reader-accum-new)]
+              (vs.analyzer/make-list (loop [i 0
+                                a (vs.analyzer/reader-accum-new)]
                            (if (< i n)
-                             (recur (+ i 1) (reader-accum-push a (if (= i 1) walked-bv (ksr-walk (form-nth form i) ns locals rdefs2))))
+                             (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i 1) walked-bv (ksr-walk (form-nth form i) ns locals rdefs2))))
                              a))))
             (ksr-walk-generic form ns locals redefs)))
         (and (= hn "reduce") (= n 4))
-        (let [walked (make-list (loop [i 0
-                                       a (reader-accum-new)]
+        (let [walked (vs.analyzer/make-list (loop [i 0
+                                       a (vs.analyzer/reader-accum-new)]
                                   (if (< i n)
-                                    (recur (+ i 1) (reader-accum-push a (if (= i 0) (form-nth form i) (ksr-walk (form-nth form i) ns locals redefs))))
+                                    (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (= i 0) (form-nth form i) (ksr-walk (form-nth form i) ns locals redefs))))
                                     a)))
               step (form-nth walked 1)
               ord (deref ksr-sites)
@@ -16232,23 +16231,23 @@
             walked))
         :else (ksr-walk-generic form ns locals redefs)))
     (form-vector? form)
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
+    (vs.analyzer/make-vector (loop [i 0
+                        a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count form))
-                     (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
                      a)))
     (form-map? form)
     (reader-map (loop [i 0
-                       a (reader-accum-new)]
+                       a (vs.analyzer/reader-accum-new)]
                   (if (< i (form-count form))
-                    (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                    (recur (+ i 1) (vs.analyzer/reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
                     a)))
     :else form))
 
 (defn ksr-walk-top [form ns]
   (reset! ksr-sites 0)
   (reset! ksr-temps 0)
-  (ksr-walk form ns (make-vector (reader-accum-new)) (make-vector (reader-accum-new))))
+  (ksr-walk form ns (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)) (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))))
 
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
@@ -16317,7 +16316,7 @@
                 (loop [i 0]
                   (if (< i nb)
                     (do (if (reader-symbol? (form-nth b i))
-                          (mark-redef-vars! ns (make-list (accumulator-2 (reader-symbol "var") (form-nth b i))))
+                          (mark-redef-vars! ns (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") (form-nth b i))))
                           nil)
                         (recur (+ i 2)))
                     nil)))
@@ -16423,12 +16422,12 @@
 ;; polymorphic-count) rides primitives.
 (defn vs-analyze-children [coll scope ns opts startidx usechildopts]
   (let [n (polymorphic-count coll)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (loop [i startidx]
       (if (< i n)
         (let [co (if usechildopts (vs-child-opts opts i) opts)
               child (vs-analyze (polymorphic-nth coll i) scope ns co)]
-          (reader-accum-push acc child)
+          (vs.analyzer/reader-accum-push acc child)
           (recur (+ i 1)))
         (form-vec acc)))))
 
@@ -16438,13 +16437,13 @@
 ;; a fn arity's body (vs-fn-arity, its one caller): every form but the last is a statement (vs-stmt)
 (defn vs-analyze-all [forms scope ns opts]
   (let [n (polymorphic-count forms)
-        acc (reader-accum-new)
+        acc (vs.analyzer/reader-accum-new)
         t @rtail]
     (loop [i 0]
       (if (< i n)
         (let [f (polymorphic-nth forms i)]
           (reset! rtail (if (< i (- n 1)) false t))   ;; a statement is no recur tail
-          (reader-accum-push acc (vs-analyze (if (< i (- n 1)) (vs-stmt f scope ns) f) scope ns opts))
+          (vs.analyzer/reader-accum-push acc (vs-analyze (if (< i (- n 1)) (vs-stmt f scope ns) f) scope ns opts))
           (recur (+ i 1)))
         (do (reset! rtail t) (form-vec acc))))))
 
@@ -16559,7 +16558,7 @@
 ;; primitive params → (defn NAME [a0 …] (wasm-call INST "NAME" a0 …))
 (defn vs-synth-primitive-fn [mk-list mk-vec sym-fn f inst-getter]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0]
             (when (< i nparams)
               (accumulator-push params (sym-fn (str "a" i)))
@@ -16605,7 +16604,7 @@
 ;; reader-map builder: pairs is a JS array of [stringKey value] pairs;
 ;; the key is keyword-ified, the value passed through.
 (defn vs-kw-map [mk-list mk-vec pairs]
-  (let [flat (reader-accum-new)
+  (let [flat (vs.analyzer/reader-accum-new)
         n (form-count pairs)]
     (loop [i 0]
       (when (< i n)
@@ -16618,7 +16617,7 @@
 ;; option<P> result, primitive params: scratch out-ptr, disc 0 => nil.
 (defn vs-synth-option-prim-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem") out-ptr (sym-fn "_outPtr")
         u (sym-fn "_") disc (sym-fn "_disc")
@@ -16643,7 +16642,7 @@
 ;; result<P,Q> primitive: disc 1 => ok read; else (throw (ex-info …)).
 (defn vs-synth-result-prim-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem") out-ptr (sym-fn "_outPtr")
         u (sym-fn "_") disc (sym-fn "_disc")
@@ -16678,7 +16677,7 @@
 ;; tuple<P,…> result, primitive items lifted to a vector (natural align).
 (defn vs-synth-tuple-prim-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem") out-ptr (sym-fn "_outPtr") u (sym-fn "_")
         call-form (mk-list (__vs-jsConcat (accumulator-3 (sym-fn "wasm-call") inst (wit-name f))
@@ -16686,7 +16685,7 @@
         binds (mk-vec (accumulator-concat (accumulator-7 inst inst-getter mem (mk-list (accumulator-2 (sym-fn "wasm-memory-of") inst)) out-ptr 1024 u) (accumulator-1 call-form)))
         items (wit-items shape)
         nitems (form-count items)
-        field-reads (reader-accum-new)
+        field-reads (vs.analyzer/reader-accum-new)
         _2 (loop [i 0 off 0]
              (when (< i nitems)
                (let [tname (form-nth items i)
@@ -16756,8 +16755,8 @@
 ;; kw-prim: lower each param (kw/enum/flags->i32), wasm-call, lift the result.
 (defn vs-synth-kw-prim-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
-        lowered (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
+        lowered (vs.analyzer/reader-accum-new)
         _ (loop [i 0]
             (when (< i nparams)
               (accumulator-push params (sym-fn (str "a" i)))
@@ -16765,7 +16764,7 @@
               (recur (+ i 1))))
         inst (sym-fn "_inst") ret (sym-fn "_ret")
         param-specs (wit-param-specs shape)
-        let-bindings (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
         _2 (do (accumulator-push let-bindings inst) (accumulator-push let-bindings inst-getter))
         _3 (loop [i 0]
              (when (< i nparams)
@@ -16782,12 +16781,12 @@
 ;; ── type classifiers (return plain {kind …} descriptors) + helpers ──
 (defn vs-type-defs-by-name [iface]
   (let [types (if (nil? iface) nil (wit-types iface))]
-    (if (nil? types) (reader-accum-new) types)))
+    (if (nil? types) (vs.analyzer/reader-accum-new) types)))
 
 (defn vs-record-layout [td]
   (let [fields-arr (wit-fields td)
         nf (form-count fields-arr)
-        out-fields (reader-accum-new)]
+        out-fields (vs.analyzer/reader-accum-new)]
     (loop [i 0 off 0]
       (if (< i nf)
         (let [fld (form-nth fields-arr i)
@@ -16874,7 +16873,7 @@
            (accumulator-every? (wit-items t) (fn [it] (vs-is-wit-primitive it))))
         (let [items (wit-items t)
               nitems (form-count items)
-              fields (reader-accum-new)]
+              fields (vs.analyzer/reader-accum-new)]
           (loop [i 0 off 0]
             (if (< i nitems)
               (let [it (form-nth items i)
@@ -16888,7 +16887,7 @@
 
 (defn vs-bind-sig-arity [sig]
   (cond
-    (js-number? sig) sig
+    (vs.analyzer/js-number? sig) sig
     (or (not sig) (not (js-array? sig))) 0
     :else (let [n (form-count sig)]
             (loop [i 0]
@@ -17068,11 +17067,11 @@
 ;; produces the synthesized fn form node-for-node.
 (defn vs-synth-option-canon-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem")
-        let-bindings (reader-accum-new)
-        call-args (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
+        call-args (vs.analyzer/reader-accum-new)
         param-specs (wit-param-specs shape)
         _2 (do (accumulator-push let-bindings inst) (accumulator-push let-bindings inst-getter)
                (accumulator-push let-bindings mem)
@@ -17132,11 +17131,11 @@
 ;; padded between slots), tuple result lifted to a vector.
 (defn vs-synth-tuple-canon-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem")
-        let-bindings (reader-accum-new)
-        call-args (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
+        call-args (vs.analyzer/reader-accum-new)
         param-specs (wit-param-specs shape)
         _2 (do (accumulator-push let-bindings inst) (accumulator-push let-bindings inst-getter)
                (accumulator-push let-bindings mem)
@@ -17182,7 +17181,7 @@
                                                           (accumulator-3 (sym-fn "wasm-call") inst (wit-name f)) call-args))))
                   fields (wit-fields (wit-layout rs))
                   nfields (form-count fields)
-                  field-reads (reader-accum-new)]
+                  field-reads (vs.analyzer/reader-accum-new)]
               (loop [j 0]
                 (when (< j nfields)
                   (let [fld (form-nth fields j)
@@ -17206,11 +17205,11 @@
 ;; to scratch at natural offsets; record result lifted to a {:field …} map.
 (defn vs-synth-record-prim-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem")
-        let-bindings (reader-accum-new)
-        call-args (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
+        call-args (vs.analyzer/reader-accum-new)
         param-specs (wit-param-specs shape)
         _2 (do (accumulator-push let-bindings inst) (accumulator-push let-bindings inst-getter)
                (accumulator-push let-bindings mem)
@@ -17255,7 +17254,7 @@
                                                           (accumulator-3 (sym-fn "wasm-call") inst (wit-name f)) call-args))))
                   fields (wit-fields (wit-layout rs))
                   nfields (form-count fields)
-                  map-pairs (reader-accum-new)]
+                  map-pairs (vs.analyzer/reader-accum-new)]
               (loop [j 0]
                 (when (< j nfields)
                   (let [fld (form-nth fields j)
@@ -17277,11 +17276,11 @@
 
 (defn vs-synth-result-canon-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem")
-        let-bindings (reader-accum-new)
-        call-args (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
+        call-args (vs.analyzer/reader-accum-new)
         param-specs (wit-param-specs shape)
         nth0 (fn [v] (mk-list (accumulator-3 (sym-fn "nth") v 0)))
         is-err-expr (fn [v] (mk-list (accumulator-3 (sym-fn "and") (mk-list (accumulator-2 (sym-fn "vector?") v)) (mk-list (accumulator-3 (sym-fn "=") (nth0 v) (vs-kw ":err"))))))
@@ -17358,7 +17357,7 @@
 ;; (void => [:tag], prim => [:tag v], string => [:tag (decode …)]).
 (defn vs-synth-variant-result-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem") out-ptr (sym-fn "_outPtr") u (sym-fn "_") disc (sym-fn "_disc")
         let-bindings (mk-vec (accumulator-concat (accumulator-7 inst inst-getter mem (mk-list (accumulator-2 (sym-fn "wasm-memory-of") inst)) out-ptr 1024 u) (accumulator-3 (mk-list (__vs-jsConcat (accumulator-3 (sym-fn "wasm-call") inst (wit-name f))
@@ -17482,11 +17481,11 @@
 ;; vector. Prim params pass straight through.
 (defn vs-synth-variant-canon-fn [mk-list mk-vec sym-fn f inst-getter shape]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0] (when (< i nparams) (accumulator-push params (sym-fn (str "a" i))) (recur (+ i 1))))
         inst (sym-fn "_inst") mem (sym-fn "_mem")
-        let-bindings (reader-accum-new)
-        call-args (reader-accum-new)
+        let-bindings (vs.analyzer/reader-accum-new)
+        call-args (vs.analyzer/reader-accum-new)
         param-specs (wit-param-specs shape)
         _2 (do (accumulator-push let-bindings inst) (accumulator-push let-bindings inst-getter)
                (accumulator-push let-bindings mem)
@@ -17545,15 +17544,15 @@
 (defn vs-synth-type-companions [mk-list mk-vec sym-fn t]
   (if (or (not (= (wit-kind t) "record"))
           (not (accumulator-every? (wit-fields t) (fn [fld] (vs-is-wit-primitive (wit-type fld))))))
-    (reader-accum-new)
+    (vs.analyzer/reader-accum-new)
     (let [fields (wit-fields t)
           nfields (accumulator-count fields)
-          out (reader-accum-new)
-          field-syms (reader-accum-new)
+          out (vs.analyzer/reader-accum-new)
+          field-syms (vs.analyzer/reader-accum-new)
           _ (loop [i 0] (when (< i nfields)
                           (accumulator-push field-syms (sym-fn (wit-name (js-nth fields i))))
                           (recur (+ i 1))))
-          ctor-pairs (reader-accum-new)
+          ctor-pairs (vs.analyzer/reader-accum-new)
           _2 (loop [i 0] (when (< i nfields)
                            (accumulator-push ctor-pairs (accumulator-2 (str ":" (wit-name (js-nth fields i))) (js-nth field-syms i)))
                            (recur (+ i 1))))
@@ -17562,7 +17561,7 @@
           _3 (accumulator-push out (accumulator-3 "companion" mk-name
                               (mk-list (accumulator-4 (sym-fn "defn") (sym-fn mk-name) (mk-vec field-syms) ctor-map))))
           arg (sym-fn "_m")
-          checks (reader-accum-new)
+          checks (vs.analyzer/reader-accum-new)
           _4 (accumulator-push checks (mk-list (accumulator-2 (sym-fn "map?") arg)))
           _5 (loop [i 0] (when (< i nfields)
                            (accumulator-push checks (mk-list (accumulator-3 (sym-fn "contains?") arg (vs-kw (str ":" (wit-name (js-nth fields i)))))))
@@ -17576,7 +17575,7 @@
 ;; vs-syntax-quote-expand: the code that builds a syntax-quote template — sq-expand (SYNTAX-QUOTE, at the end of this
 ;; file), with a fresh auto-gensym table per template.
 (defn vs-syntax-quote-expand [form scope ns opts]
-  (sq-expand form scope ns (reader-accum-new)))
+  (sq-expand form scope ns (vs.analyzer/reader-accum-new)))
 
 ;; vs-form-to-string — formToString: a reader form rendered back to text, native over the
 ;; form predicates — a symbol and a keyword before a string (on this leg both are tagged
@@ -17609,7 +17608,7 @@
 ;; vs-bind-map-entries — _bindMapEntries: reader map (flat [k v …]) or a
 ;; plain object → [{key sig} …]; _type/_meta keys skipped.
 (defn vs-bind-map-entries [bind-map]
-  (let [out (reader-accum-new)]
+  (let [out (vs.analyzer/reader-accum-new)]
     (cond
       (or (not bind-map) (not (object-or-form? bind-map))) out
       (js-array? bind-map)
@@ -17620,13 +17619,13 @@
                   (recur (+ i 2)))
               out)))
       :else
-        (let [ks (obj-keys bind-map)
+        (let [ks (vs.analyzer/obj-keys bind-map)
               n (accumulator-count ks)]
           (loop [i 0]
             (if (< i n)
               (let [k (js-nth ks i)]
                 (when (and (not (= k "_type")) (not (= k "_meta")))
-                  (accumulator-push out (accumulator-3 "bind-entry" (reader-symbol k) (__vs-objGet bind-map k))))
+                  (accumulator-push out (accumulator-3 "bind-entry" (vs.analyzer/reader-symbol k) (__vs-objGet bind-map k))))
                 (recur (+ i 1)))
               out))))))
 
@@ -17649,10 +17648,10 @@
   (if (and form (object-or-form? form))
     (let [m (.-_meta form)]
       (if (and m (not (nil? (get m :line))))
-        (host-js-obj "line" (get m :line) "col" (get m :col) "endLine" (get m :endLine) "endCol" (get m :endCol))
+        (vs.analyzer/host-js-obj "line" (get m :line) "col" (get m :col) "endLine" (get m :endLine) "endCol" (get m :endCol))
         (let [sm (.-meta form)]
           (if (and sm (not (nil? (get sm :line))))
-            (host-js-obj "line" (get sm :line) "col" (get sm :col))
+            (vs.analyzer/host-js-obj "line" (get sm :line) "col" (get sm :col))
             nil))))
     nil))
 
@@ -17672,8 +17671,8 @@
 
 (defn vs-attach-struct-path [node opts]
   (when (and node opts)
-    (when (.-_structPath opts) (set-property node "structPath" (.-_structPath opts)))
-    (when (.-_defName opts) (set-property node "defName" (.-_defName opts))))
+    (when (.-_structPath opts) (vs.analyzer/set-property node "structPath" (.-_structPath opts)))
+    (when (.-_defName opts) (vs.analyzer/set-property node "defName" (.-_defName opts))))
   node)
 
 ;; expandTemplate / expandSyntaxQuote — the defmacro template engine.
@@ -17701,7 +17700,7 @@
       ;; back the unbranded handle.
       ;;
       (let [result (accumulator-map template (fn [item] (vs-expand-template item bindings)))]
-        (set-property result "_type" (.-_type template)))))
+        (vs.analyzer/set-property result "_type" (.-_type template)))))
 
 (defn vs-expand-syntax-quote [form bindings]
   (cond
@@ -17714,7 +17713,7 @@
           (if (and (reader-symbol? inner) (template-bindings-has? bindings (reader-symbol-name inner)))
             (template-bindings-get bindings (reader-symbol-name inner))
             inner))
-        (let [result (reader-accum-new)
+        (let [result (vs.analyzer/reader-accum-new)
               n (form-count form)]
           (loop [i 0]
             (when (< i n)
@@ -17730,7 +17729,7 @@
                       (accumulator-push result val)))
                   (accumulator-push result (vs-expand-syntax-quote item bindings))))
               (recur (+ i 1))))
-          (set-property result "_type" (.-_type form))
+          (vs.analyzer/set-property result "_type" (.-_type form))
           result))
     :else form))
 
@@ -17774,9 +17773,9 @@
   ;; arrives verbatim.
   ;;
   (let [n (vs.analyzer-scope/sc-closed-over-count scope)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push acc (vs.analyzer-scope/sc-closed-over-at scope i)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs.analyzer-scope/sc-closed-over-at scope i)))
         acc))))
 
 ;; scope-local — lookup, then keep it only when it is a LOCAL.
@@ -18033,12 +18032,12 @@
 ;; accumulators at its boundary, which is what makes the accumulator the
 ;; one representation valid on every target.
 (defn __vs-jsConcat [a b]
-  (loop [i 0 acc (reader-accum-new)]
+  (loop [i 0 acc (vs.analyzer/reader-accum-new)]
     (if (< i (form-count a))
-      (recur (+ i 1) (reader-accum-push acc (form-nth a i)))
+      (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth a i)))
       (loop [j 0 acc2 acc]
         (if (< j (form-count b))
-          (recur (+ j 1) (reader-accum-push acc2 (form-nth b j)))
+          (recur (+ j 1) (vs.analyzer/reader-accum-push acc2 (form-nth b j)))
           acc2)))))
 
 ;; ── arr-find: not defined here ──
@@ -18086,7 +18085,7 @@
 ;; `:bind` synthesize nothing. The form ctors are not read (the synthesizers' uniform
 ;; arity); `vs-bind-map-entries` / `vs-bind-sig-arity` are the REGION 8 leaves.
 (defn vs-synthesize-wasm-bindings [mk-list mk-vec sym-fn ns]
-  (let [out (reader-accum-new)
+  (let [out (vs.analyzer/reader-accum-new)
         mods (vs.analyzer-scope/nsc-wasm-modules ns)
         nmods (vs.analyzer-scope/nsmod-count mods)]
     (loop [mi 0]
@@ -18153,7 +18152,7 @@
 ;; `(throw (js/Error. "<ns>/<fn>: unsupported WIT signature shape (…)"))`.
 (defn vs-synth-unsupported-stub [mk-list mk-vec sym-fn f shape wm]
   (let [nparams (form-count (wit-params f))
-        params (reader-accum-new)
+        params (vs.analyzer/reader-accum-new)
         _ (loop [i 0]
             (when (< i nparams)
               (accumulator-push params (sym-fn (str "a" i)))
@@ -18189,7 +18188,7 @@
 
 ;; the module's bytes (one char per byte: slurp is byte-faithful), or a compile error naming the clause
 (defn vs-foreign-bytes [what wm path]
-  (let [s (rt-slurp path)]
+  (let [s (vs.analyzer/rt-slurp path)]
     (if (nil? s)
       (vs-compile-error! (str what " " (vs.analyzer-scope/nsmod-ns wm) " — cannot read \"" path
                               "\" (looked from the source's directory and the working directory)"))
@@ -18230,52 +18229,52 @@
   (cond (= b 127) "i32" (= b 126) "i64" (= b 125) "f32" (= b 124) "f64" :else "?"))
 ;; [types end] of the n value types at p
 (defn wm-valtypes [rd p n]
-  (loop [i 0 acc (reader-accum-new)]
+  (loop [i 0 acc (vs.analyzer/reader-accum-new)]
     (if (< i n)
-      (recur (+ i 1) (reader-accum-push acc (wm-valtype (vs.reader/cursor-peek-byte rd (+ p i)))))
+      (recur (+ i 1) (vs.analyzer/reader-accum-push acc (wm-valtype (vs.reader/cursor-peek-byte rd (+ p i)))))
       (accumulator-2 acc (+ p n)))))
 ;; every functype, [params results]
 (defn wm-types [s]
   (let [rd (wm-cursor s)
         sec (wm-section rd 1)]
     (if (nil? sec)
-      (reader-accum-new)
+      (vs.analyzer/reader-accum-new)
       (let [n (wm-count rd 1)]
-        (loop [i 0 p (wm-first rd sec) acc (reader-accum-new)]
+        (loop [i 0 p (wm-first rd sec) acc (vs.analyzer/reader-accum-new)]
           (if (< i n)
             (let [rp (wm-leb rd (+ p 1))
                   ps (wm-valtypes rd (form-nth rp 1) (form-nth rp 0))
                   rr (wm-leb rd (form-nth ps 1))
                   rs (wm-valtypes rd (form-nth rr 1) (form-nth rr 0))]
-              (recur (+ i 1) (form-nth rs 1) (reader-accum-push acc (accumulator-2 (form-nth ps 0) (form-nth rs 0)))))
+              (recur (+ i 1) (form-nth rs 1) (vs.analyzer/reader-accum-push acc (accumulator-2 (form-nth ps 0) (form-nth rs 0)))))
             acc))))))
 ;; every defined function's type index
 (defn wm-ftypes [s]
   (let [rd (wm-cursor s)
         sec (wm-section rd 3)]
     (if (nil? sec)
-      (reader-accum-new)
+      (vs.analyzer/reader-accum-new)
       (let [n (wm-count rd 3)]
-        (loop [i 0 p (wm-first rd sec) acc (reader-accum-new)]
+        (loop [i 0 p (wm-first rd sec) acc (vs.analyzer/reader-accum-new)]
           (if (< i n)
             (let [r (wm-leb rd p)]
-              (recur (+ i 1) (form-nth r 1) (reader-accum-push acc (form-nth r 0))))
+              (recur (+ i 1) (form-nth r 1) (vs.analyzer/reader-accum-push acc (form-nth r 0))))
             acc))))))
 ;; every export, [name kind index] (kind 0 function · 1 table · 2 memory · 3 global)
 (defn wm-exports [s]
   (let [rd (wm-cursor s)
         sec (wm-section rd 7)]
     (if (nil? sec)
-      (reader-accum-new)
+      (vs.analyzer/reader-accum-new)
       (let [n (wm-count rd 7)]
-        (loop [i 0 p (wm-first rd sec) acc (reader-accum-new)]
+        (loop [i 0 p (wm-first rd sec) acc (vs.analyzer/reader-accum-new)]
           (if (< i n)
             (let [rl (wm-leb rd p)
                   a (form-nth rl 1)
                   q (+ a (form-nth rl 0))
                   ri (wm-leb rd (+ q 1))]
               (recur (+ i 1) (form-nth ri 1)
-                     (reader-accum-push acc (accumulator-3 (vs.core/byte-subs s a q) (vs.reader/cursor-peek-byte rd q) (form-nth ri 0)))))
+                     (vs.analyzer/reader-accum-push acc (accumulator-3 (vs.core/byte-subs s a q) (vs.reader/cursor-peek-byte rd q) (form-nth ri 0)))))
             acc))))))
 ;; the \0asm header (and the version word after it)
 (defn wm-magic? [rd]
@@ -18313,10 +18312,10 @@
     (if (nil? e) nil (form-nth types (form-nth ftypes (form-nth e 2))))))
 (defn wm-export-names [exports kind]
   (let [n (form-count exports)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [e (form-nth exports i)]
-          (recur (+ i 1) (if (= (form-nth e 1) kind) (reader-accum-push acc (form-nth e 0)) acc)))
+          (recur (+ i 1) (if (= (form-nth e 1) kind) (vs.analyzer/reader-accum-push acc (form-nth e 0)) acc)))
         acc))))
 (defn vs-join-names [names sep]
   (let [n (form-count names)]
@@ -18343,16 +18342,16 @@
 (declare vs-foreign-leaf vs-foreign-body vs-foreign-safe-name)
 ;; `(defn wasm$<nm> [a0 … a<n-1>] (wasm:<path>/<nm> a0 …))`
 (defn vs-foreign-defn [path nm n init]
-  (let [params (reader-accum-new)
-        call (reader-accum-new)]
+  (let [params (vs.analyzer/reader-accum-new)
+        call (vs.analyzer/reader-accum-new)]
     (accumulator-push call (vs-foreign-leaf path nm))
     (loop [i 0]
       (when (< i n)
-        (accumulator-push params (reader-symbol (str "a" i)))
-        (accumulator-push call (reader-symbol (str "a" i)))
+        (accumulator-push params (vs.analyzer/reader-symbol (str "a" i)))
+        (accumulator-push call (vs.analyzer/reader-symbol (str "a" i)))
         (recur (+ i 1))))
-    (make-list (accumulator-4 (reader-symbol "defn") (reader-symbol (str "wasm$" (vs-foreign-safe-name nm))) (make-vector params)
-                              (vs-foreign-body (make-list call) init)))))
+    (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs.analyzer/reader-symbol (str "wasm$" (vs-foreign-safe-name nm))) (vs.analyzer/make-vector params)
+                              (vs-foreign-body (vs.analyzer/make-list call) init)))))
 ;; the name a binding carries: the export's, each byte a symbol cannot hold (anything but a letter, a digit and
 ;; - _ ! ? * + < > =) made `_` — wit-bindgen's `vs:shapes/api@0.1.0#upper` is bound as `wasm$vs_shapes_api_0_1_0_upper`
 (defn vs-foreign-safe-name [nm]
@@ -18372,7 +18371,7 @@
 ;; a binding's body: the call, after `(wasm$$init!)` when the module is a reactor (init)
 (defn vs-foreign-body [call init]
   (if init
-    (make-list (accumulator-3 (reader-symbol "do") (make-list (accumulator-1 (reader-symbol "wasm$$init!"))) call))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do") (vs.analyzer/make-list (accumulator-1 (vs.analyzer/reader-symbol "wasm$$init!"))) call))
     call))
 ;; a reactor's `_initialize` (emscripten, tinygo, the Go toolchain's c-shared), run once before the first call through
 ;; any binding: `(def wasm$$inited (atom false))` `(defn wasm$$init! [] (when-not (deref wasm$$inited) (reset! wasm$$inited
@@ -18380,14 +18379,14 @@
 (defn vs-foreign-init [path exports forms]
   (if (nil? (wm-export-of exports "_initialize" 0))
     false
-    (let [st (reader-symbol "wasm$$inited")]
-      (accumulator-push forms (make-list (accumulator-3 (reader-symbol "def") st
-                                           (make-list (accumulator-2 (reader-symbol "atom") false)))))
-      (accumulator-push forms (make-list (accumulator-4 (reader-symbol "defn") (reader-symbol "wasm$$init!") (make-vector (reader-accum-new))
-                                           (make-list (accumulator-4 (reader-symbol "when-not")
-                                                        (make-list (accumulator-2 (reader-symbol "deref") st))
-                                                        (make-list (accumulator-3 (reader-symbol "reset!") st true))
-                                                        (make-list (accumulator-1 (vs-foreign-leaf path "_initialize"))))))))
+    (let [st (vs.analyzer/reader-symbol "wasm$$inited")]
+      (accumulator-push forms (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") st
+                                           (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "atom") false)))))
+      (accumulator-push forms (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs.analyzer/reader-symbol "wasm$$init!") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new))
+                                           (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "when-not")
+                                                        (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "deref") st))
+                                                        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "reset!") st true))
+                                                        (vs.analyzer/make-list (accumulator-1 (vs-foreign-leaf path "_initialize"))))))))
       true)))
 ;; the exported globals' getters (pushed onto forms) and the memory marker, onto the bound string
 (defn vs-foreign-tail [bound path exports forms]
@@ -18413,14 +18412,14 @@
 (defn vs-bind-sig-types [sig]
   (let [n (if (form-vector? sig) (form-count sig) 0)
         k (vs-bind-sig-arity sig)]
-    (loop [i 0 ps (reader-accum-new) rs (reader-accum-new)]
+    (loop [i 0 ps (vs.analyzer/reader-accum-new) rs (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [t (vs-bind-type-name (form-nth sig i))]
           (cond
             (= i k) (recur (+ i 1) ps rs)
-            (< i k) (recur (+ i 1) (reader-accum-push ps t) rs)
+            (< i k) (recur (+ i 1) (vs.analyzer/reader-accum-push ps t) rs)
             (or (= t "none") (= t "void")) (recur (+ i 1) ps rs)
-            :else (recur (+ i 1) ps (reader-accum-push rs t))))
+            :else (recur (+ i 1) ps (vs.analyzer/reader-accum-push rs t))))
         (accumulator-2 ps rs)))))
 (defn vs-sig-text [ps rs]
   (str "[" (vs-join-names ps " ") (if (> (form-count ps) 0) " " "") "-> "
@@ -18452,7 +18451,7 @@
         alias (vs.analyzer-scope/nsmod-alias wm)
         entries (vs-bind-map-entries (vs.analyzer-scope/nsmod-bind wm))
         n (form-count entries)
-        out (reader-accum-new)]
+        out (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (if (< i n)
         (let [ent (form-nth entries i)
@@ -18496,7 +18495,7 @@
                   (vs-bind-validate wm types ftypes exports)
                   (wm-export-names exports 0))
           n (form-count names)
-          forms (reader-accum-new)
+          forms (vs.analyzer/reader-accum-new)
           init (vs-foreign-init path exports forms)]
       (loop [i 0 bound "|"]
         (if (< i n)
@@ -18532,9 +18531,9 @@
     :else true))
 (defn vs-foreign-lower-items [x start path]
   (let [n (form-count x)]
-    (loop [i start acc (reader-accum-new)]
+    (loop [i start acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push acc (vs-foreign-lower (form-nth x i) path)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs-foreign-lower (form-nth x i) path)))
         acc))))
 (defn vs-foreign-lower-list [x path]
   (let [n (form-count x)
@@ -18542,48 +18541,48 @@
         hn (if (and (not (nil? h)) (reader-symbol? h) (nil? (reader-symbol-ns h))) (reader-symbol-name h) nil)
         op (if (nil? hn) nil (vs-mem-op hn))]
     (cond
-      (nil? hn) (make-list (vs-foreign-lower-items x 0 path))
+      (nil? hn) (vs.analyzer/make-list (vs-foreign-lower-items x 0 path))
       (= hn "wasm-call")
-        (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (form-nth x 2) (str "wasm:" path)))
+        (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (form-nth x 2) (str "wasm:" path)))
                                        (vs-foreign-lower-items x 3 path)))
       (or (= hn "wasm-memory-of") (= hn "wasm-get-instance") (= hn "wasm-get-instance-with-memory")) nil
-      op (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (str "@" op) (str "wasm:" path)))
+      op (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (str "@" op) (str "wasm:" path)))
                                         (vs-foreign-lower-items x 2 path)))
-      :else (make-list (vs-foreign-lower-items x 0 path)))))
+      :else (vs.analyzer/make-list (vs-foreign-lower-items x 0 path)))))
 (defn vs-foreign-lower [x path]
   (cond
     (form-list? x) (vs-foreign-lower-list x path)
-    (form-vector? x) (make-vector (vs-foreign-lower-items x 0 path))
+    (form-vector? x) (vs.analyzer/make-vector (vs-foreign-lower-items x 0 path))
     (form-map? x) (reader-map (vs-foreign-lower-items x 0 path))
     :else x))
 ;; a binding whose shape needs a runtime this leg does not have: its call throws, naming why
 (defn vs-wit-stub [f path]
-  (make-list (accumulator-4 (form-nth f 0) (form-nth f 1) (form-nth f 2)
-               (make-list (accumulator-2 (reader-symbol "throw")
-                            (make-list (accumulator-3 (reader-symbol "ex-info")
+  (vs.analyzer/make-list (accumulator-4 (form-nth f 0) (form-nth f 1) (form-nth f 2)
+               (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "throw")
+                            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "ex-info")
                                          (str (reader-symbol-name (form-nth f 1)) ": this WIT signature marshals strings or"
                                               " lists through " path "'s memory (W6), which the wasm leg does not do")
-                                         (reader-map (reader-accum-new)))))))))
+                                         (reader-map (vs.analyzer/reader-accum-new)))))))))
 (defn vs-wit-lower-defn [f path]
   (if (vs-foreign-supported? f) (vs-foreign-lower f path) (vs-wit-stub f path)))
 ;; (defn wasm$<name> …) of (defn <name> …)
 (defn vs-foreign-rename [f]
   (let [n (form-count f)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (accumulator-push acc (form-nth f 0))
-    (accumulator-push acc (reader-symbol (str "wasm$" (reader-symbol-name (form-nth f 1)))))
+    (accumulator-push acc (vs.analyzer/reader-symbol (str "wasm$" (reader-symbol-name (form-nth f 1)))))
     (loop [i 2]
       (when (< i n)
         (accumulator-push acc (form-nth f i))
         (recur (+ i 1))))
-    (make-list acc)))
+    (vs.analyzer/make-list acc)))
 ;; the interface's companion forms in the Node driver's order (its entry retired 2026-10-19): the type companions, then
 ;; `ok` / `err` when a param is a result — each lowered and renamed as a binding (vs-wit-module-forms)
 (defn vs-wit-companion-forms [iface]
-  (let [mk-list (fn [a] (make-list a))
-        mk-vec (fn [a] (make-vector a))
-        sym-fn (fn [nm] (reader-symbol nm))
-        out (reader-accum-new)
+  (let [mk-list (fn [a] (vs.analyzer/make-list a))
+        mk-vec (fn [a] (vs.analyzer/make-vector a))
+        sym-fn (fn [nm] (vs.analyzer/reader-symbol nm))
+        out (vs.analyzer/reader-accum-new)
         types (wit-types iface)
         ntypes (if (nil? types) 0 (form-count types))
         fns (wit-functions iface)]
@@ -18598,12 +18597,12 @@
         (recur (+ ti 1))))
     (when (accumulator-some? fns (fn [f] (accumulator-some? (wit-params f)
                                                             (fn [p] (let [t (wit-type p)] (and t (= (wit-kind t) "result")))))))
-      (let [x (reader-symbol "x")
-            e (reader-symbol "e")]
-        (accumulator-push out (make-list (accumulator-4 (reader-symbol "defn") (reader-symbol "ok") (make-vector (accumulator-1 x))
-                                                        (make-vector (accumulator-2 (vs-kw ":ok") x)))))
-        (accumulator-push out (make-list (accumulator-4 (reader-symbol "defn") (reader-symbol "err") (make-vector (accumulator-1 e))
-                                                        (make-vector (accumulator-2 (vs-kw ":err") e)))))))
+      (let [x (vs.analyzer/reader-symbol "x")
+            e (vs.analyzer/reader-symbol "e")]
+        (accumulator-push out (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs.analyzer/reader-symbol "ok") (vs.analyzer/make-vector (accumulator-1 x))
+                                                        (vs.analyzer/make-vector (accumulator-2 (vs-kw ":ok") x)))))
+        (accumulator-push out (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs.analyzer/reader-symbol "err") (vs.analyzer/make-vector (accumulator-1 e))
+                                                        (vs.analyzer/make-vector (accumulator-2 (vs-kw ":err") e)))))))
     out))
 ;; the core export of WIT function nm: `nm`, else `<ns>:<pkg>/<iface>@<ver>#nm` (wit-bindgen's name for an exported
 ;; interface's function, the package pkg `<ns>:<pkg>@<ver>`), else without the version — or nil
@@ -18640,43 +18639,43 @@
 ;; resource) is a compile error.
 (defn vs-wit-types-data [ts iface mns]
   (let [n (form-count ts)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i n)
         (accumulator-push acc (vs-wit-type-data (form-nth ts i) iface mns))
         (recur (+ i 1))))
-    (make-vector acc)))
+    (vs.analyzer/make-vector acc)))
 (defn vs-wit-names-data [xs]
   (let [n (form-count xs)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i n)
         (accumulator-push acc (vs-kw (str ":" (form-nth xs i))))
         (recur (+ i 1))))
-    (make-vector acc)))
+    (vs.analyzer/make-vector acc)))
 (defn vs-wit-named-data [d nm iface mns]
   (let [k (if (nil? d) nil (wit-kind d))]
     (cond
       (nil? d) (vs-compile-error! (str ":require-wit " mns " — the type " nm " is not defined in interface " (wit-name iface)
                                        " (a `use`d type or a resource is not supported)"))
       (= k "record")
-        (let [fs (wit-fields d) n (form-count fs) acc (reader-accum-new)]
+        (let [fs (wit-fields d) n (form-count fs) acc (vs.analyzer/reader-accum-new)]
           (loop [i 0]
             (when (< i n)
-              (accumulator-push acc (make-vector (accumulator-2 (vs-kw (str ":" (wit-name (form-nth fs i))))
+              (accumulator-push acc (vs.analyzer/make-vector (accumulator-2 (vs-kw (str ":" (wit-name (form-nth fs i))))
                                                                 (vs-wit-type-data (wit-type (form-nth fs i)) iface mns))))
               (recur (+ i 1))))
-          (make-vector (accumulator-2 (vs-kw ":record") (make-vector acc))))
+          (vs.analyzer/make-vector (accumulator-2 (vs-kw ":record") (vs.analyzer/make-vector acc))))
       (= k "variant")
-        (let [cs (wit-cases d) n (form-count cs) acc (reader-accum-new)]
+        (let [cs (wit-cases d) n (form-count cs) acc (vs.analyzer/reader-accum-new)]
           (loop [i 0]
             (when (< i n)
-              (accumulator-push acc (make-vector (accumulator-2 (vs-kw (str ":" (wit-name (form-nth cs i))))
+              (accumulator-push acc (vs.analyzer/make-vector (accumulator-2 (vs-kw (str ":" (wit-name (form-nth cs i))))
                                                                 (vs-wit-type-data (wit-type (form-nth cs i)) iface mns))))
               (recur (+ i 1))))
-          (make-vector (accumulator-2 (vs-kw ":variant") (make-vector acc))))
-      (= k "enum") (make-vector (accumulator-2 (vs-kw ":enum") (vs-wit-names-data (wit-members d))))
-      (= k "flags") (make-vector (accumulator-2 (vs-kw ":flags") (vs-wit-names-data (wit-members d))))
+          (vs.analyzer/make-vector (accumulator-2 (vs-kw ":variant") (vs.analyzer/make-vector acc))))
+      (= k "enum") (vs.analyzer/make-vector (accumulator-2 (vs-kw ":enum") (vs-wit-names-data (wit-members d))))
+      (= k "flags") (vs.analyzer/make-vector (accumulator-2 (vs-kw ":flags") (vs-wit-names-data (wit-members d))))
       (= k "alias") (vs-wit-type-data (wit-target d) iface mns)
       :else (vs-compile-error! (str ":require-wit " mns " — the type " nm " is a " k ", which the Canonical ABI here does not lower")))))
 (defn vs-wit-type-data [t iface mns]
@@ -18684,11 +18683,11 @@
     (cond
       (nil? t) nil
       (= k "prim") (vs-kw (str ":" (wit-name t)))
-      (= k "list") (make-vector (accumulator-2 (vs-kw ":list") (vs-wit-type-data (wit-inner t) iface mns)))
-      (= k "option") (make-vector (accumulator-2 (vs-kw ":option") (vs-wit-type-data (wit-inner t) iface mns)))
-      (= k "result") (make-vector (accumulator-3 (vs-kw ":result") (vs-wit-type-data (wit-ok t) iface mns)
+      (= k "list") (vs.analyzer/make-vector (accumulator-2 (vs-kw ":list") (vs-wit-type-data (wit-inner t) iface mns)))
+      (= k "option") (vs.analyzer/make-vector (accumulator-2 (vs-kw ":option") (vs-wit-type-data (wit-inner t) iface mns)))
+      (= k "result") (vs.analyzer/make-vector (accumulator-3 (vs-kw ":result") (vs-wit-type-data (wit-ok t) iface mns)
                                                  (vs-wit-type-data (wit-error-type t) iface mns)))
-      (= k "tuple") (make-vector (accumulator-2 (vs-kw ":tuple") (vs-wit-types-data (wit-items t) iface mns)))
+      (= k "tuple") (vs.analyzer/make-vector (accumulator-2 (vs-kw ":tuple") (vs-wit-types-data (wit-items t) iface mns)))
       (= k "ref") (vs-wit-named-data (wit-type-def iface (wit-name t)) (wit-name t) iface mns)
       :else (vs-compile-error! (str ":require-wit " mns " — the type " (wit-name t)
                                     "<…> is not a WIT type the Canonical ABI here lowers")))))
@@ -18696,51 +18695,51 @@
 (defn vs-wit-fn-data [f iface mns]
   (let [ps (wit-params f)
         n (form-count ps)
-        acc (reader-accum-new)]
+        acc (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i n)
         (accumulator-push acc (vs-wit-type-data (wit-type (form-nth ps i)) iface mns))
         (recur (+ i 1))))
-    (reader-map (accumulator-concat (accumulator-4 (vs-kw ":name") (wit-name f) (vs-kw ":params") (make-vector acc))
+    (reader-map (accumulator-concat (accumulator-4 (vs-kw ":name") (wit-name f) (vs-kw ":params") (vs.analyzer/make-vector acc))
                                     (accumulator-2 (vs-kw ":result") (vs-wit-type-data (wit-result f) iface mns))))))
 ;; (fn [x0 … x<n-1>] (leaf x0 …)) — past eight params `(fn [& xs] (let [[x0 … x<n-1>] xs] (leaf x0 …)))`, as
 ;; vs.wasm.cabi/call-export applies it and an anonymous fn of nine fixed params or more is no target of `apply`
 ;; (MEASURED 2026-10-19 on the committed builder: ArityException at 9 and 12, a defn of 12 applied fine)
 (defn vs-wit-core-fn [path ex n]
-  (let [params (reader-accum-new)
-        call (reader-accum-new)]
+  (let [params (vs.analyzer/reader-accum-new)
+        call (vs.analyzer/reader-accum-new)]
     (accumulator-push call (vs-foreign-leaf path ex))
     (loop [i 0]
       (when (< i n)
-        (accumulator-push params (reader-symbol (str "x" i)))
-        (accumulator-push call (reader-symbol (str "x" i)))
+        (accumulator-push params (vs.analyzer/reader-symbol (str "x" i)))
+        (accumulator-push call (vs.analyzer/reader-symbol (str "x" i)))
         (recur (+ i 1))))
     (if (> n 8)
-      (let [xs (reader-symbol "xs")]
-        (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 (reader-symbol "&") xs))
-                                  (make-list (accumulator-3 (reader-symbol "let")
-                                                            (make-vector (accumulator-2 (make-vector params) xs))
-                                                            (make-list call))))))
-      (make-list (accumulator-3 (reader-symbol "fn") (make-vector params) (vs-foreign-body (make-list call) false))))))
+      (let [xs (vs.analyzer/reader-symbol "xs")]
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "&") xs))
+                                  (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/make-vector params) xs))
+                                                            (vs.analyzer/make-list call))))))
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector params) (vs-foreign-body (vs.analyzer/make-list call) false))))))
 ;; (def wasm$$ops (vs.wasm.cabi/make-ops {:load-u8 (fn [p] (wasm:<path>/@2d p)) … :realloc (fn [a b c d] (… cabi_realloc …))}))
 ;; — the module's memory through THE LINK's accessors, its allocator when it exports `cabi_realloc` (else nil)
 (defn vs-wit-ops-form [path realloc?]
-  (let [p (reader-symbol "p")
-        v (reader-symbol "v")
-        kv (reader-accum-new)
+  (let [p (vs.analyzer/reader-symbol "p")
+        v (vs.analyzer/reader-symbol "v")
+        kv (vs.analyzer/reader-accum-new)
         ld (fn [k op] (accumulator-push kv (vs-kw k))
-                      (accumulator-push kv (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-1 p))
+                      (accumulator-push kv (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-1 p))
                                                                      (vs-acc-call path op (accumulator-1 p))))))
         st (fn [k op] (accumulator-push kv (vs-kw k))
-                      (accumulator-push kv (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 p v))
+                      (accumulator-push kv (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-2 p v))
                                                                      (vs-acc-call path op (accumulator-2 p v))))))]
     (ld ":load-u8" "2d") (ld ":load-s8" "2c") (ld ":load-u16" "2f") (ld ":load-s16" "2e") (ld ":load-i32" "28")
     (ld ":load-f32" "2a") (ld ":load-f64" "2b")
     (st ":store-u8" "3a") (st ":store-u16" "3b") (st ":store-i32" "36") (st ":store-f32" "38") (st ":store-f64" "39")
     (accumulator-push kv (vs-kw ":realloc"))
     (accumulator-push kv (if realloc? (vs-wit-core-fn path "cabi_realloc" 4) nil))
-    (make-list (accumulator-3 (reader-symbol "def") (reader-symbol "wasm$$ops")
-                 (make-list (accumulator-2 (vs.reader-host/sym "make-ops" "vs.wasm.cabi") (reader-map kv)))))))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") (vs.analyzer/reader-symbol "wasm$$ops")
+                 (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "make-ops" "vs.wasm.cabi") (reader-map kv)))))))
 ;; one WIT function's binding: `(defn wasm$<name> [a0 …] (vs.wasm.cabi/call-export wasm$$ops '<its data> <core fn>
 ;; <post-return fn or nil> [a0 …]))` — the core fn calls the export (vs-wit-export-name) with its core arity (the module's
 ;; own type), the post-return fn the export's `cabi_post_` when the module exports one
@@ -18751,19 +18750,19 @@
         post (str "cabi_post_" ex)
         psig (sig-of post)
         n (form-count (wit-params f))
-        params (reader-accum-new)]
+        params (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i n)
-        (accumulator-push params (reader-symbol (str "a" i)))
+        (accumulator-push params (vs.analyzer/reader-symbol (str "a" i)))
         (recur (+ i 1))))
-    (make-list (accumulator-4 (reader-symbol "defn") (reader-symbol (str "wasm$" nm)) (make-vector params)
+    (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs.analyzer/reader-symbol (str "wasm$" nm)) (vs.analyzer/make-vector params)
                  (vs-foreign-body
-                   (make-list (accumulator-concat
-                                (accumulator-4 (vs.reader-host/sym "call-export" "vs.wasm.cabi") (reader-symbol "wasm$$ops")
-                                               (make-list (accumulator-2 (reader-symbol "quote") (fdata f)))
+                   (vs.analyzer/make-list (accumulator-concat
+                                (accumulator-4 (vs.reader-host/sym "call-export" "vs.wasm.cabi") (vs.analyzer/reader-symbol "wasm$$ops")
+                                               (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (fdata f)))
                                                (vs-wit-core-fn path ex np))
                                 (accumulator-2 (if (nil? psig) nil (vs-wit-core-fn path post (form-count (form-nth psig 0))))
-                                               (make-vector params))))
+                                               (vs.analyzer/make-vector params))))
                    init)))))
 ;; ── W7: one :require-wit module's binding forms → [forms bound] ──
 ;; the reactor's init (vs-foreign-init), the ops, the companions (each lowered and renamed), one binding per WIT
@@ -18786,7 +18785,7 @@
             ftypes (wm-ftypes s)
             exports (wm-exports s)
             pkg (wit-package ast)
-            forms (reader-accum-new)
+            forms (vs.analyzer/reader-accum-new)
             init (vs-foreign-init path exports forms)
             raw (vs-wit-companion-forms iface)
             nraw (form-count raw)
@@ -18830,7 +18829,7 @@
     nil))
 ;; [ns-node binding-node…]
 (defn vs-foreign-nodes [node ctx scope opts]
-  (let [acc (reader-accum-new)
+  (let [acc (vs.analyzer/reader-accum-new)
         wms (vs.analyzer-scope/nsc-wasm-modules ctx)
         tms (vs.analyzer-scope/nsc-wit-modules ctx)
         nw (vs.analyzer-scope/nsmod-count wms)
@@ -18904,18 +18903,18 @@
   (let [sn (reader-symbol-ns l)]
     (if sn
       (vs.reader-host/sym (str (reader-symbol-name l) suffix) sn)
-      (reader-symbol (str (reader-symbol-name l) suffix)))))
+      (vs.analyzer/reader-symbol (str (reader-symbol-name l) suffix)))))
 (defn vs-form-tail [form start]
   (let [n (form-count form)]
-    (loop [i start acc (reader-accum-new)]
-      (if (< i n) (recur (+ i 1) (reader-accum-push acc (form-nth form i))) acc))))
+    (loop [i start acc (vs.analyzer/reader-accum-new)]
+      (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth form i))) acc))))
 ;; (.m alias a…) → (alias/m a…) when alias names a foreign module of ns and is no local; else nil
 (defn vs-foreign-dot [form uname scope ns]
   (let [t (form-nth form 1)]
     (if (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (not (scope-local scope (reader-symbol-name t))))
       (let [tns (vs.analyzer-scope/nsc-resolve-alias ns (reader-symbol-name t))]
         (if (and (not (nil? tns)) (not (nil? (vs-foreign-mod ns tns))))
-          (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (substring-from uname 1) (reader-symbol-name t)))
+          (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (substring-from uname 1) (reader-symbol-name t)))
                                          (vs-form-tail form 2)))
           nil))
       nil)))
@@ -18931,14 +18930,14 @@
           n (form-count form)]
       (cond
         (nil? op) nil
-        (and (= op "call") (> n 1)) (make-list (vs-form-tail form 1))
+        (and (= op "call") (> n 1)) (vs.analyzer/make-list (vs-form-tail form 1))
         (= op "deflayout") (vs-deflayout-form form ns)
         (and (= op "read") (= n 3))
-          (make-list (accumulator-2 (vs-suffix-sym (form-nth form 2) "-read") (form-nth form 1)))
+          (vs.analyzer/make-list (accumulator-2 (vs-suffix-sym (form-nth form 2) "-read") (form-nth form 1)))
         (and (= op "read-field") (= n 4))
-          (make-list (accumulator-3 (vs-suffix-sym (form-nth form 2) "-read-field") (form-nth form 1) (form-nth form 3)))
+          (vs.analyzer/make-list (accumulator-3 (vs-suffix-sym (form-nth form 2) "-read-field") (form-nth form 1) (form-nth form 3)))
         (and (= op "write") (= n 4))
-          (make-list (accumulator-3 (vs-suffix-sym (form-nth form 2) "-write!") (form-nth form 1) (form-nth form 3)))
+          (vs.analyzer/make-list (accumulator-3 (vs-suffix-sym (form-nth form 2) "-write!") (form-nth form 1) (form-nth form 3)))
         :else nil))))
 
 ;; ── W8 deflayout ──
@@ -18971,7 +18970,7 @@
   (let [n (form-count fs)
         nested (and (> n 0) (form-vector? (form-nth fs 0)))
         step (if nested 1 2)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [fname (vs-kw-text (if nested (form-nth (form-nth fs i) 0) (form-nth fs i)))
               t (vs-kw-text (if nested (form-nth (form-nth fs i) 1) (form-nth fs (+ i 1))))
@@ -18981,17 +18980,17 @@
           (when (= sz 0)
             (vs-compile-error! (str "deflayout " lname " — field :" fname " has type :" t
                                     " (supported: :u8 :s8 :u16 :s16 :u32 :s32 :i32 :f32 :f64 :bool :ptr)")))
-          (recur (+ i step) (reader-accum-push acc (accumulator-5 fname t sz (if fa fa (if packed 1 sz)) fo))))
+          (recur (+ i step) (vs.analyzer/reader-accum-push acc (accumulator-5 fname t sz (if fa fa (if packed 1 sz)) fo))))
         acc))))
 ;; [fields-with-offsets size]: each [name type size align offset]
 (defn vs-lay-place [lname fields lalign want]
   (let [n (form-count fields)]
-    (loop [i 0 cur 0 mx 1 acc (reader-accum-new)]
+    (loop [i 0 cur 0 mx 1 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [f (form-nth fields i)
               off (if (nil? (form-nth f 4)) (align-up cur (form-nth f 3)) (form-nth f 4))]
           (recur (+ i 1) (if (> (+ off (form-nth f 2)) cur) (+ off (form-nth f 2)) cur) (if (> (form-nth f 3) mx) (form-nth f 3) mx)
-                 (reader-accum-push acc (accumulator-5 (form-nth f 0) (form-nth f 1) (form-nth f 2) (form-nth f 3) off))))
+                 (vs.analyzer/reader-accum-push acc (accumulator-5 (form-nth f 0) (form-nth f 1) (form-nth f 2) (form-nth f 3) off))))
         (let [size (align-up cur (if lalign lalign mx))]
           (vs-lay-overlap lname acc)
           (when (and want (not (= want size)))
@@ -19011,10 +19010,10 @@
         (recur (+ i 1))))))
 ;; the accessor `wasm:<path>/@<op>` applied to args
 (defn vs-acc-call [path op args]
-  (make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (str "@" op) (str "wasm:" path))) args)))
+  (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.reader-host/sym (str "@" op) (str "wasm:" path))) args)))
 (defn vs-lay-read [path f p]
   (let [t (form-nth f 1)
-        addr (make-list (accumulator-3 (reader-symbol "+") p (form-nth f 4)))]
+        addr (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "+") p (form-nth f 4)))]
     (cond
       (= t "u8") (vs-acc-call path "2d" (accumulator-1 addr))
       (= t "s8") (vs-acc-call path "2c" (accumulator-1 addr))
@@ -19022,20 +19021,20 @@
       (= t "s16") (vs-acc-call path "2e" (accumulator-1 addr))
       (= t "f32") (vs-acc-call path "2a" (accumulator-1 addr))
       (= t "f64") (vs-acc-call path "2b" (accumulator-1 addr))
-      (= t "bool") (make-list (accumulator-2 (reader-symbol "not")
-                                (make-list (accumulator-3 (reader-symbol "=") 0 (vs-acc-call path "2d" (accumulator-1 addr))))))
+      (= t "bool") (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "not")
+                                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "=") 0 (vs-acc-call path "2d" (accumulator-1 addr))))))
       (or (= t "u32") (= t "ptr"))
-        (let [v (reader-symbol "v")]
-          (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 v (vs-acc-call path "28" (accumulator-1 addr))))
-                       (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 (reader-symbol "<") v 0))
-                                    (make-list (accumulator-3 (reader-symbol "+") v 4294967296)) v)))))
+        (let [v (vs.analyzer/reader-symbol "v")]
+          (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 v (vs-acc-call path "28" (accumulator-1 addr))))
+                       (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "<") v 0))
+                                    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "+") v 4294967296)) v)))))
       :else (vs-acc-call path "28" (accumulator-1 addr)))))
 (defn vs-lay-write [path f p v]
   (let [t (form-nth f 1)
-        addr (make-list (accumulator-3 (reader-symbol "+") p (form-nth f 4)))]
+        addr (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "+") p (form-nth f 4)))]
     (cond
       (or (= t "u8") (= t "s8")) (vs-acc-call path "3a" (accumulator-2 addr v))
-      (= t "bool") (vs-acc-call path "3a" (accumulator-2 addr (make-list (accumulator-4 (reader-symbol "if") v 1 0))))
+      (= t "bool") (vs-acc-call path "3a" (accumulator-2 addr (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") v 1 0))))
       (or (= t "u16") (= t "s16")) (vs-acc-call path "3b" (accumulator-2 addr v))
       (= t "f32") (vs-acc-call path "38" (accumulator-2 addr v))
       (= t "f64") (vs-acc-call path "39" (accumulator-2 addr v))
@@ -19060,38 +19059,38 @@
         fields (form-nth placed 0)
         n (form-count fields)
         path (vs-lay-path lname (vs-opt-get form 3 "memory") ns)
-        p (reader-symbol "p") k (reader-symbol "k") m (reader-symbol "m")
-        out (reader-accum-new)
-        descs (reader-accum-new)
-        rd (reader-accum-new)
-        wr (reader-accum-new)]
-    (loop [i 0 rmap (reader-map (reader-accum-new))]
+        p (vs.analyzer/reader-symbol "p") k (vs.analyzer/reader-symbol "k") m (vs.analyzer/reader-symbol "m")
+        out (vs.analyzer/reader-accum-new)
+        descs (vs.analyzer/reader-accum-new)
+        rd (vs.analyzer/reader-accum-new)
+        wr (vs.analyzer/reader-accum-new)]
+    (loop [i 0 rmap (reader-map (vs.analyzer/reader-accum-new))]
       (if (< i n)
         (let [f (form-nth fields i)
               kw (vs-kw (str ":" (form-nth f 0)))]
           (accumulator-push descs (reader-map (accumulator-concat (accumulator-4 (vs-kw ":name") kw (vs-kw ":type") (vs-kw (str ":" (form-nth f 1))))
                                                                   (accumulator-4 (vs-kw ":offset") (form-nth f 4) (vs-kw ":size") (form-nth f 2)))))
-          (accumulator-push rd (make-list (accumulator-3 (reader-symbol "=") k kw)))
+          (accumulator-push rd (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "=") k kw)))
           (accumulator-push rd (vs-lay-read path f p))
-          (accumulator-push wr (make-list (accumulator-3 (reader-symbol "when") (make-list (accumulator-3 (reader-symbol "contains?") m kw))
-                                                         (vs-lay-write path f p (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") m kw))))))
-          (recur (+ i 1) (make-list (accumulator-4 (vs.reader-host/sym "assoc" "clojure.core") rmap kw (vs-lay-read path f p)))))
+          (accumulator-push wr (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "when") (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "contains?") m kw))
+                                                         (vs-lay-write path f p (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") m kw))))))
+          (recur (+ i 1) (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "assoc" "clojure.core") rmap kw (vs-lay-read path f p)))))
         (do
           (accumulator-push rd (vs-kw ":else"))
-          (accumulator-push rd (make-list (accumulator-2 (reader-symbol "throw")
-                                            (make-list (accumulator-3 (reader-symbol "ex-info")
-                                                         (make-list (accumulator-3 (reader-symbol "str") (str lname ": no field ") k))
+          (accumulator-push rd (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "throw")
+                                            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "ex-info")
+                                                         (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "str") (str lname ": no field ") k))
                                                          (reader-map (accumulator-2 (vs-kw ":field") k)))))))
           (accumulator-push wr nil)
-          (accumulator-push out (reader-symbol "do"))
-          (accumulator-push out (make-list (accumulator-3 (reader-symbol "def") (vs-suffix-sym lsym "-size") (form-nth placed 1))))
-          (accumulator-push out (make-list (accumulator-3 (reader-symbol "def") (vs-suffix-sym lsym "-fields") (make-vector descs))))
-          (accumulator-push out (make-list (accumulator-4 (reader-symbol "defn") (vs-suffix-sym lsym "-read") (make-vector (accumulator-1 p)) rmap)))
-          (accumulator-push out (make-list (accumulator-4 (reader-symbol "defn") (vs-suffix-sym lsym "-read-field") (make-vector (accumulator-2 p k))
-                                                          (make-list (accumulator-concat (accumulator-1 (reader-symbol "cond")) rd)))))
-          (accumulator-push out (make-list (accumulator-4 (reader-symbol "defn") (vs-suffix-sym lsym "-write!") (make-vector (accumulator-2 p m))
-                                                          (make-list (accumulator-concat (accumulator-1 (reader-symbol "do")) wr)))))
-          (make-list out))))))
+          (accumulator-push out (vs.analyzer/reader-symbol "do"))
+          (accumulator-push out (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") (vs-suffix-sym lsym "-size") (form-nth placed 1))))
+          (accumulator-push out (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") (vs-suffix-sym lsym "-fields") (vs.analyzer/make-vector descs))))
+          (accumulator-push out (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs-suffix-sym lsym "-read") (vs.analyzer/make-vector (accumulator-1 p)) rmap)))
+          (accumulator-push out (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs-suffix-sym lsym "-read-field") (vs.analyzer/make-vector (accumulator-2 p k))
+                                                          (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.analyzer/reader-symbol "cond")) rd)))))
+          (accumulator-push out (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "defn") (vs-suffix-sym lsym "-write!") (vs.analyzer/make-vector (accumulator-2 p m))
+                                                          (vs.analyzer/make-list (accumulator-concat (accumulator-1 (vs.analyzer/reader-symbol "do")) wr)))))
+          (vs.analyzer/make-list out))))))
 ;; ══ end THE FOREIGN MODULES ══════════════════════════════════════════════════════════════════════════
 
 ;; ── vs-build-single-arity ───────────────────────────────────────────
@@ -19109,7 +19108,7 @@
   (if (or (not (form-vector? params)) (= (js-length body-forms) 0))
     nil
     (let [np (form-count params)
-          param-names (reader-accum-new)
+          param-names (vs.analyzer/reader-accum-new)
           rest-param (loop [i 0]
                        (if (>= i np)
                          nil
@@ -19150,19 +19149,19 @@
         ;; consumes.
         bindings (if (nil? rest-param)
                    fixed-bound
-                   (let [rest-arr (loop [i nfixed acc (reader-accum-new)]
+                   (let [rest-arr (loop [i nfixed acc (vs.analyzer/reader-accum-new)]
                                     (if (< i nargs)
                                       (recur (+ i 1) (accumulator-push acc (js-nth argv i)))
                                       acc))]
                      (template-bindings-put fixed-bound rest-param
-                                   (make-list (form-slice rest-arr 0)))))]
+                                   (vs.analyzer/make-list (form-slice rest-arr 0)))))]
     (vs-expand-template (arity-shape-body shape) bindings)))
 
 ;; rest-seq → JS array. `(vec args)` is NOT a JS array, and `js-slice` needs
 ;; one; `count`/`nth` over the rest seq is the shape both probes measured green.
 (defn accumulator-from-args [args]
   (let [n (count args)
-        a (reader-accum-new)]
+        a (vs.analyzer/reader-accum-new)]
     (loop [i 0]
       (when (< i n)
         (accumulator-push a (nth args i))
@@ -19173,7 +19172,7 @@
   (let [shape (single-arity-shape params body-forms)]
     (if (nil? shape)
       nil
-      (host-js-obj "fixed" (arity-shape-fixed-count shape)
+      (vs.analyzer/host-js-obj "fixed" (arity-shape-fixed-count shape)
                   "hasRest" (if (arity-shape-rest-param shape) true false)
                   "expander" (fn [& args] (expand-with-shape shape (accumulator-from-args args)))))))
 
@@ -19188,7 +19187,7 @@
         first-f (js-nth form idx)]
     (if (and (form-list? first-f) (> (form-count first-f) 0)
              (form-vector? (form-nth first-f 0)))
-      (let [arities (reader-accum-new)]
+      (let [arities (vs.analyzer/reader-accum-new)]
         (loop [a idx]
           (when (< a n)
             (let [ar (js-nth form a)]
@@ -19238,11 +19237,11 @@
 ;; purity-cache-name records a provisional 'pure' for a name the cache
 ;; does not hold yet; an explicit ^:impure on the name always wins.
 (defn purity-cache-name [cache name-sym]
-  (let [meta (reader-symbol-meta name-sym)
+  (let [meta (vs.analyzer/reader-symbol-meta name-sym)
         nm (reader-symbol-name name-sym)]
     (if (and meta (.-impure meta))
-      (map-set cache nm "impure")
-      (when (not (host-map-has cache nm)) (map-set cache nm "pure")))
+      (vs.analyzer/map-set cache nm "impure")
+      (when (not (vs.analyzer/host-map-has cache nm)) (vs.analyzer/map-set cache nm "pure")))
     nil))
 
 ;; true for a (fn …) / (fn* …) form.
@@ -19255,10 +19254,10 @@
 ;; a ^:pure / ^:impure name records that verdict in the cache and answers
 ;; true; any other name answers false.
 (defn purity-meta-verdict [cache name-sym]
-  (let [meta (reader-symbol-meta name-sym)]
+  (let [meta (vs.analyzer/reader-symbol-meta name-sym)]
     (cond
-      (and meta (.-pure meta))   (do (map-set cache (reader-symbol-name name-sym) "pure") true)
-      (and meta (.-impure meta)) (do (map-set cache (reader-symbol-name name-sym) "impure") true)
+      (and meta (.-pure meta))   (do (vs.analyzer/map-set cache (reader-symbol-name name-sym) "pure") true)
+      (and meta (.-impure meta)) (do (vs.analyzer/map-set cache (reader-symbol-name name-sym) "impure") true)
       :else false)))
 
 ;; ── module counts ───────────────────────────────────────────────────
@@ -19285,25 +19284,25 @@
 ;; okType@1 paramSpecs@1 why@1 package@1 · type@2 fields@2 members@2 cases@2
 ;; params@2 target@2 err@2 errType@2 resultSpec@2 form@2 interfaces@2 types@2
 ;; args@2 payload@2 layout@2 · result@3 offset@3 functions@3 totalSize@3 · size@4.
-(defn accumulator-1 [a] (reader-accum-push (reader-accum-new) a))
-(defn accumulator-2 [a b] (reader-accum-push (accumulator-1 a) b))
-(defn accumulator-3 [a b c] (reader-accum-push (accumulator-2 a b) c))
-(defn accumulator-4 [a b c d] (reader-accum-push (accumulator-3 a b c) d))
-(defn accumulator-5 [a b c d e] (reader-accum-push (accumulator-4 a b c d) e))
-(defn accumulator-6 [a b c d e f] (reader-accum-push (accumulator-5 a b c d e) f))
-(defn accumulator-7 [a b c d e f g] (reader-accum-push (accumulator-6 a b c d e f) g))
+(defn accumulator-1 [a] (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) a))
+(defn accumulator-2 [a b] (vs.analyzer/reader-accum-push (accumulator-1 a) b))
+(defn accumulator-3 [a b c] (vs.analyzer/reader-accum-push (accumulator-2 a b) c))
+(defn accumulator-4 [a b c d] (vs.analyzer/reader-accum-push (accumulator-3 a b c) d))
+(defn accumulator-5 [a b c d e] (vs.analyzer/reader-accum-push (accumulator-4 a b c d) e))
+(defn accumulator-6 [a b c d e f] (vs.analyzer/reader-accum-push (accumulator-5 a b c d e) f))
+(defn accumulator-7 [a b c d e f g] (vs.analyzer/reader-accum-push (accumulator-6 a b c d e f) g))
 (defn accumulator-count [a] (if (nil? a) 0 (form-count a)))
 (defn accumulator-concat [a b]
   (let [na (accumulator-count a)
         nb (accumulator-count b)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i na)
-        (recur (+ i 1) (reader-accum-push acc (form-nth a i)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth a i)))
         (loop [j 0 acc2 acc]
           (if (< j nb)
-            (recur (+ j 1) (reader-accum-push acc2 (form-nth b j)))
+            (recur (+ j 1) (vs.analyzer/reader-accum-push acc2 (form-nth b j)))
             acc2))))))
-(defn accumulator-push [acc x] (reader-accum-push acc x))
+(defn accumulator-push [acc x] (vs.analyzer/reader-accum-push acc x))
 
 (defn wit-kind [r] (form-nth r 0))
 (defn wit-kind? [r k] (if (nil? r) false (= (form-nth r 0) k)))
@@ -19415,9 +19414,9 @@
   (let [n (string-length src)
         rd (wm-cursor src)
         fnm (wit-file-name filename)]
-    (loop [i 0 line 1 col 1 toks (reader-accum-new)]
+    (loop [i 0 line 1 col 1 toks (vs.analyzer/reader-accum-new)]
       (if (>= i n)
-        (reader-accum-push toks (accumulator-4 "eof" "" line col))
+        (vs.analyzer/reader-accum-push toks (accumulator-4 "eof" "" line col))
         (let [c (vs.reader/cursor-peek-byte rd i)]
           (cond
             (wit-whitespace? c)
@@ -19430,22 +19429,22 @@
               (let [s (wit-skip-block src i line col)]
                 (recur (form-nth s 0) (form-nth s 1) (form-nth s 2) toks))
             (and (= c 45) (< (+ i 1) n) (= (vs.reader/cursor-peek-byte rd (+ i 1)) 62))
-              (recur (+ i 2) line (+ col 2) (reader-accum-push toks (accumulator-4 "arrow" "->" line col)))
+              (recur (+ i 2) line (+ col 2) (vs.analyzer/reader-accum-push toks (accumulator-4 "arrow" "->" line col)))
             (wit-punct? c)
               (recur (+ i 1) line (+ col 1)
-                     (reader-accum-push toks (accumulator-4 "punct" (vs.core/byte-subs src i (+ i 1)) line col)))
+                     (vs.analyzer/reader-accum-push toks (accumulator-4 "punct" (vs.core/byte-subs src i (+ i 1)) line col)))
             (= c 34)
               (let [s (wit-read-string src i line col)]
                 (recur (form-nth s 0) (form-nth s 1) (form-nth s 2)
-                       (reader-accum-push toks (accumulator-4 "string" (form-nth s 3) line col))))
+                       (vs.analyzer/reader-accum-push toks (accumulator-4 "string" (form-nth s 3) line col))))
             (wit-digit? c)
               (let [j (wit-run-end src i true)]
                 (recur j line (+ col (- j i))
-                       (reader-accum-push toks (accumulator-4 "number" (vs.core/byte-subs src i j) line col))))
+                       (vs.analyzer/reader-accum-push toks (accumulator-4 "number" (vs.core/byte-subs src i j) line col))))
             (wit-alpha? c)
               (let [j (wit-run-end src i false)]
                 (recur j line (+ col (- j i))
-                       (reader-accum-push toks (accumulator-4 "ident" (vs.core/byte-subs src i j) line col))))
+                       (vs.analyzer/reader-accum-push toks (accumulator-4 "ident" (vs.core/byte-subs src i j) line col))))
             :else
               (vs-compile-error! (str "WIT parse error at " fnm ":" line ":" col
                                   ": unexpected character '" (vs.core/byte-subs src i (+ i 1)) "'"))))))))
@@ -19502,12 +19501,12 @@
 ;; the comma list inside < … > (an `_` argument is nil) → [args pos]
 (defn wit-parse-type-args [toks pos fnm]
   (if (wit-at? toks pos "punct" ">")
-    (wit-parse-result (reader-accum-new) pos)
+    (wit-parse-result (vs.analyzer/reader-accum-new) pos)
     (let [p0 (wit-parse-type-or-underscore toks pos fnm)]
       (loop [pos (wit-parse-pos p0) args (accumulator-1 (wit-parse-node p0))]
         (if (wit-at? toks pos "punct" ",")
           (let [p (wit-parse-type-or-underscore toks (+ pos 1) fnm)]
-            (recur (wit-parse-pos p) (reader-accum-push args (wit-parse-node p))))
+            (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push args (wit-parse-node p))))
           (wit-parse-result args pos))))))
 (defn wit-parse-type-or-underscore [toks pos fnm]
   (if (wit-at? toks pos "ident" "_")
@@ -19517,19 +19516,19 @@
 (defn wit-parse-record [toks pos fnm]
   (let [name (wit-token-text (wit-token toks pos))
         pos1 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" "{" fnm)]
-    (loop [pos pos1 fields (reader-accum-new)]
+    (loop [pos pos1 fields (vs.analyzer/reader-accum-new)]
       (if (or (wit-at? toks pos "punct" "}") (wit-at? toks pos "eof" nil))
         (wit-parse-result (accumulator-3 "record" name fields) (wit-expect toks pos "punct" "}" fnm))
         (let [fname (wit-token-text (wit-token toks pos))
               pos2 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" ":" fnm)
               tp (wit-parse-type toks pos2 fnm)
               pos3 (wit-match toks (wit-parse-pos tp) "punct" ",")]
-          (recur pos3 (reader-accum-push fields (accumulator-3 "field" fname (wit-parse-node tp)))))))))
+          (recur pos3 (vs.analyzer/reader-accum-push fields (accumulator-3 "field" fname (wit-parse-node tp)))))))))
 ;; variant NAME { case(T), case, … } → [[variant name cases] pos]
 (defn wit-parse-variant [toks pos fnm]
   (let [name (wit-token-text (wit-token toks pos))
         pos1 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" "{" fnm)]
-    (loop [pos pos1 cases (reader-accum-new)]
+    (loop [pos pos1 cases (vs.analyzer/reader-accum-new)]
       (if (or (wit-at? toks pos "punct" "}") (wit-at? toks pos "eof" nil))
         (wit-parse-result (accumulator-3 "variant" name cases) (wit-expect toks pos "punct" "}" fnm))
         (let [cname (wit-token-text (wit-token toks pos))
@@ -19538,19 +19537,19 @@
             (let [tp (wit-parse-type toks (+ pos2 1) fnm)
                   pos3 (wit-expect toks (wit-parse-pos tp) "punct" ")" fnm)
                   pos4 (wit-match toks pos3 "punct" ",")]
-              (recur pos4 (reader-accum-push cases (accumulator-3 "case" cname (wit-parse-node tp)))))
+              (recur pos4 (vs.analyzer/reader-accum-push cases (accumulator-3 "case" cname (wit-parse-node tp)))))
             (let [pos4 (wit-match toks pos2 "punct" ",")]
-              (recur pos4 (reader-accum-push cases (accumulator-3 "case" cname nil))))))))))
+              (recur pos4 (vs.analyzer/reader-accum-push cases (accumulator-3 "case" cname nil))))))))))
 ;; enum / flags NAME { a, b, … } → [[kind name members] pos]
 (defn wit-parse-members [toks pos fnm kind]
   (let [name (wit-token-text (wit-token toks pos))
         pos1 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" "{" fnm)]
-    (loop [pos pos1 members (reader-accum-new)]
+    (loop [pos pos1 members (vs.analyzer/reader-accum-new)]
       (if (or (wit-at? toks pos "punct" "}") (wit-at? toks pos "eof" nil))
         (wit-parse-result (accumulator-3 kind name members) (wit-expect toks pos "punct" "}" fnm))
         (let [m (wit-token-text (wit-token toks pos))
               pos2 (wit-match toks (wit-expect toks pos "ident" nil fnm) "punct" ",")]
-          (recur pos2 (reader-accum-push members m)))))))
+          (recur pos2 (vs.analyzer/reader-accum-push members m)))))))
 ;; type NAME = T; → [[alias name target] pos]
 (defn wit-parse-alias [toks pos fnm]
   (let [name (wit-token-text (wit-token toks pos))
@@ -19565,14 +19564,14 @@
                                                                          "punct" ":" fnm)
                                                         "ident" "func" fnm)
                             "punct" "(" fnm)
-        pp (loop [pos pos1 params (reader-accum-new)]
+        pp (loop [pos pos1 params (vs.analyzer/reader-accum-new)]
              (if (or (wit-at? toks pos "punct" ")") (wit-at? toks pos "eof" nil))
                (wit-parse-result params pos)
                (let [pname (wit-token-text (wit-token toks pos))
                      pos2 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" ":" fnm)
                      tp (wit-parse-type toks pos2 fnm)
                      pos3 (wit-match toks (wit-parse-pos tp) "punct" ",")]
-                 (recur pos3 (reader-accum-push params (accumulator-3 "param" pname (wit-parse-node tp)))))))
+                 (recur pos3 (vs.analyzer/reader-accum-push params (accumulator-3 "param" pname (wit-parse-node tp)))))))
         pos2 (wit-expect toks (wit-parse-pos pp) "punct" ")" fnm)
         rp (if (wit-at? toks pos2 "arrow" nil)
              (wit-parse-type toks (+ pos2 1) fnm)
@@ -19583,7 +19582,7 @@
 (defn wit-parse-interface [toks pos fnm]
   (let [name (wit-token-text (wit-token toks pos))
         pos1 (wit-expect toks (wit-expect toks pos "ident" nil fnm) "punct" "{" fnm)]
-    (loop [pos pos1 types (reader-accum-new) functions (reader-accum-new)]
+    (loop [pos pos1 types (vs.analyzer/reader-accum-new) functions (vs.analyzer/reader-accum-new)]
       (if (or (wit-at? toks pos "punct" "}") (wit-at? toks pos "eof" nil))
         (wit-parse-result (accumulator-4 "iface" name types functions) (wit-expect toks pos "punct" "}" fnm))
         (let [t (wit-token toks pos)]
@@ -19592,17 +19591,17 @@
             (let [w (wit-token-text t)]
               (cond
                 (= w "record")  (let [p (wit-parse-record toks (+ pos 1) fnm)]
-                                  (recur (wit-parse-pos p) (reader-accum-push types (wit-parse-node p)) functions))
+                                  (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push types (wit-parse-node p)) functions))
                 (= w "variant") (let [p (wit-parse-variant toks (+ pos 1) fnm)]
-                                  (recur (wit-parse-pos p) (reader-accum-push types (wit-parse-node p)) functions))
+                                  (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push types (wit-parse-node p)) functions))
                 (= w "enum")    (let [p (wit-parse-members toks (+ pos 1) fnm "enum")]
-                                  (recur (wit-parse-pos p) (reader-accum-push types (wit-parse-node p)) functions))
+                                  (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push types (wit-parse-node p)) functions))
                 (= w "flags")   (let [p (wit-parse-members toks (+ pos 1) fnm "flags")]
-                                  (recur (wit-parse-pos p) (reader-accum-push types (wit-parse-node p)) functions))
+                                  (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push types (wit-parse-node p)) functions))
                 (= w "type")    (let [p (wit-parse-alias toks (+ pos 1) fnm)]
-                                  (recur (wit-parse-pos p) (reader-accum-push types (wit-parse-node p)) functions))
+                                  (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push types (wit-parse-node p)) functions))
                 :else           (let [p (wit-parse-function toks pos fnm)]
-                                  (recur (wit-parse-pos p) types (reader-accum-push functions (wit-parse-node p))))))))))))
+                                  (recur (wit-parse-pos p) types (vs.analyzer/reader-accum-push functions (wit-parse-node p))))))))))))
 ;; package ns:name@maj.min.patch → [text pos]
 (defn wit-parse-package-ref [toks pos]
   (loop [pos pos s ""]
@@ -19635,13 +19634,13 @@
                (let [p (wit-parse-package-ref toks 1)]
                  (wit-parse-result (wit-parse-node p) (wit-match toks (wit-parse-pos p) "punct" ";")))
                (wit-parse-result nil 0))]
-    (loop [pos (wit-parse-pos pkgp) ifaces (reader-accum-new)]
+    (loop [pos (wit-parse-pos pkgp) ifaces (vs.analyzer/reader-accum-new)]
       (if (wit-at? toks pos "eof" nil)
         (accumulator-3 "ast" (wit-parse-node pkgp) ifaces)
         (cond
           (wit-at? toks pos "ident" "interface")
             (let [p (wit-parse-interface toks (+ pos 1) fnm)]
-              (recur (wit-parse-pos p) (reader-accum-push ifaces (wit-parse-node p))))
+              (recur (wit-parse-pos p) (vs.analyzer/reader-accum-push ifaces (wit-parse-node p))))
           (wit-at? toks pos "ident" "use")
             (let [p2 (loop [p (+ pos 1)]
                        (if (or (wit-at? toks p "eof" nil) (wit-at? toks p "punct" ";")) p (recur (+ p 1))))]
@@ -19659,7 +19658,7 @@
 ;; the .wit text, read at compile time by rt-slurp (THE FOREIGN MODULES); before, through
 ;; node:fs (`js/globalThis`), a trap row on the wasm leg (revive-2026-10-04.md row 11)
 (defn vs-wit-read-file [path ns]
-  (let [s (rt-slurp path)]
+  (let [s (vs.analyzer/rt-slurp path)]
     (if (nil? s)
       (vs-compile-error! (str ":require-wit " ns " — failed to read " path
                               " (looked from the source's directory and the working directory)"))
@@ -19687,9 +19686,9 @@
 ;; JS array is minted.
 (defn accumulator-map [a f]
   (let [n (accumulator-count a)]
-    (loop [i 0 out (reader-accum-new)]
+    (loop [i 0 out (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push out (f (form-nth a i))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push out (f (form-nth a i))))
         out))))
 (defn accumulator-every? [a f]
   (let [n (accumulator-count a)]
@@ -19735,7 +19734,7 @@
   (let [n (accumulator-count items)]
     (loop [i 0 out acc]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push out (form-nth items i)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push out (form-nth items i)))
         out))))
 
 ;; the bind-entry record [bind-entry key sig] — `vs-bind-map-entries`' element.
@@ -19764,8 +19763,8 @@
 ;; lowers a loop-exit literal to correctly (a `false` literal in that
 ;; position is lowered wrongly).
 ;;
-(defn template-bindings-new [] (reader-accum-new))
-(defn template-bindings-put [b k v] (reader-accum-push (reader-accum-push b k) v))
+(defn template-bindings-new [] (vs.analyzer/reader-accum-new))
+(defn template-bindings-put [b k v] (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push b k) v))
 (defn template-bindings-index [b k]
   (let [n (accumulator-count b)]
     (loop [i 0]
@@ -19787,9 +19786,9 @@
 ;; result is the accumulator every consumer of both names already resolves.
 (defn form-slice [f i]
   (let [n (accumulator-count f)]
-    (loop [k i acc (reader-accum-new)]
+    (loop [k i acc (vs.analyzer/reader-accum-new)]
       (if (< k n)
-        (recur (+ k 1) (reader-accum-push acc (form-nth f k)))
+        (recur (+ k 1) (vs.analyzer/reader-accum-push acc (form-nth f k)))
         acc))))
 
 ;; ── analyze-tail + do-wrap, over a typed discriminant ──
@@ -19800,9 +19799,9 @@
 ;; accumulator: `do-wrap` below, and `form-vec`.
 (defn analyze-tail [list-form start scope ns opts]
   (let [n (accumulator-count list-form)]
-    (loop [i start acc (reader-accum-new)]
+    (loop [i start acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push acc (vs-analyze (form-nth list-form i) scope ns opts)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs-analyze (form-nth list-form i) scope ns opts)))
         acc))))
 
 ;; `do-wrap` — a body list → one node:
@@ -19826,7 +19825,7 @@
 ;; `(try … (catch :default e A B))` with a multi-form catch body, while
 ;; single-form, `let`, and explicit-`do` bodies passed).
 (defn do-wrap [a]
-  (if (js-number? a)
+  (if (vs.analyzer/js-number? a)
     (if (< a 0)
       (if (= 1 (accumulator-count a)) (form-nth a 0) (make-do-node (form-vec a)))
       (make-do-node a))
@@ -19895,9 +19894,9 @@
 ;; args nil. MEASURED before: (apply hash-map rest) — (f {:a 7}) "No value supplied for key: {:a 7}" (c0084 c0795–c0803
 ;; c4435)
 (defn rest-map-source [tmp-sym]
-  (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp-sym))
-                            (make-list (accumulator-2 (vs.reader-host/sym "seq-to-map-for-destructuring" "clojure.core")
-                                                      (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp-sym))))
+  (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp-sym))
+                            (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq-to-map-for-destructuring" "clojure.core")
+                                                      (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") tmp-sym))))
                             nil)))
 
 ;; ── js-type-key ──
@@ -20106,7 +20105,7 @@
           (str "reserved name: " nm " is a special form; choose another name")
         (or (string-starts-with? nm "vs--") (string-starts-with? nm "__vs"))
           (str "reserved name: " nm " is a runtime internal (the vs-- and __vs prefixes are the runtime's); choose another name")
-        (and (vs.jit-wasm/w5-intrinsic-callee? nm) (not (core-var? nm)) (not (= nm "js-obj")))
+        (and (vs.jit-wasm/w5-intrinsic-callee? nm) (not (vs.analyzer/core-var? nm)) (not (= nm "js-obj")))
           (str "reserved name: " nm " is a runtime internal (it implements an emitter intrinsic); choose another name")
         :else nil))))
 
@@ -20120,7 +20119,7 @@
             (and (special-name-excluded? nsCtx nm) (nil? (reserved-runtime-name nm))
                  (not (vs.jit-wasm/w5-intrinsic-callee? nm))))
       nil
-      (host-throw-error m))))
+      (vs.analyzer/host-throw-error m))))
 
 ;; `(defmacro name …)`: user macros are not compiled (the head reaches the call path), so its name never reaches
 ;; ns-add-def — a reserved name is refused here, before the arguments are analyzed
@@ -20428,10 +20427,10 @@
            (not (vs.analyzer-scope/nsc-defs-has? ns nm))))
     false))
 (defn kw-eq-form [head form]
-  (let [t (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") (form-nth form 1) (form-nth form 2)))]
+  (let [t (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") (form-nth form 1) (form-nth form 2)))]
     (if (= (reader-symbol-name head) "=")
       t
-      (make-list (accumulator-2 (vs.reader-host/sym "not" "clojure.core") t)))))
+      (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "not" "clojure.core") t)))))
 (defn java-io-call? [head form scope ns]
   (if (and (reader-symbol? head) (nil? (reader-symbol-ns head)) (java-lowering? ns))
     (let [nm (reader-symbol-name head)
@@ -20454,23 +20453,23 @@
 (defn java-io-form [head form]
   (let [nm     (reader-symbol-name head)
         n      (form-count form)
-        f      (reader-symbol "java-io-f__")
-        c      (reader-symbol "java-io-c__")
+        f      (vs.analyzer/reader-symbol "java-io-f__")
+        c      (vs.analyzer/reader-symbol "java-io-c__")
         target (vs.reader-host/sym (if (= nm "slurp") "-slurp" "-spit") "vs.interop")
         lead   (if (= nm "slurp") 2 3)]
     (if (= n lead)
-      (make-list (accumulator-3 (reader-symbol "let")
-                                (make-vector (if (= nm "slurp")
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                (vs.analyzer/make-vector (if (= nm "slurp")
                                                (accumulator-2 f (form-nth form 1))
                                                (accumulator-4 f (form-nth form 1) c (form-nth form 2))))
-                                (make-list (accumulator-4 (reader-symbol "if")
-                                                          (make-list (accumulator-2 (reader-symbol "string?") f))
-                                                          (make-list (if (= nm "slurp") (accumulator-2 (rd-slurp-head head) f) (accumulator-3 head f c)))
-                                                          (make-list (if (= nm "slurp") (accumulator-2 target f) (accumulator-3 target f c)))))))
-      (make-list (__vs-jsConcat (if (= nm "slurp")
+                                (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                          (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "string?") f))
+                                                          (vs.analyzer/make-list (if (= nm "slurp") (accumulator-2 (rd-slurp-head head) f) (accumulator-3 head f c)))
+                                                          (vs.analyzer/make-list (if (= nm "slurp") (accumulator-2 target f) (accumulator-3 target f c)))))))
+      (vs.analyzer/make-list (__vs-jsConcat (if (= nm "slurp")
                                   (accumulator-2 target (form-nth form 1))
                                   (accumulator-3 target (form-nth form 1) (form-nth form 2)))
-                                (accumulator-1 (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "hash-map"))
+                                (accumulator-1 (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "hash-map"))
                                                                          (form-slice form lead)))))))))
 
 ;; a bare name nothing else binds, naming a class (an import, a dotted a.b.C, a default import) → its fqcn; nil outside
@@ -20494,23 +20493,23 @@
   (let [i (vs.analyzer-scope/-last-dot fqcn)
         q (if (> i 0) (string-concat-3 (vs.core/byte-subs fqcn 0 i) "/" (vs.core/byte-subs fqcn (+ i 1))) fqcn)]
     (make-call-node (make-var-node (__vs-internId "vs.core/prog-h-type-object") "vs.core/prog-h-type-object")
-                    (form-vec (reader-accum-push (reader-accum-new) (vs-analyze q scope ns opts))))))
+                    (form-vec (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze q scope ns opts))))))
 
 ;; (fname lead form[start] …) as a call node — `lead` an analyzed node, the rest of `form` from `start` analyzed here
 (defn java-call-node [fname lead form start scope ns opts]
   (let [n (form-count form)]
-    (loop [i start acc (reader-accum-push (reader-accum-new) lead)]
+    (loop [i start acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) lead)]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push acc (vs-analyze-child (form-nth form i) scope ns opts i)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs-analyze-child (form-nth form i) scope ns opts i)))
         (make-call-node (make-var-node (__vs-internId fname) fname) (form-vec acc))))))
 
 ;; (.m x a …) → (vs.interop/invoke x "m" a …)
 (defn java-invoke-node [m form scope ns opts]
   (let [n (form-count form)]
-    (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child (form-nth form 1) scope ns opts 1))
+    (loop [i 2 acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze-child (form-nth form 1) scope ns opts 1))
                                       (vs-analyze m scope ns opts))]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push acc (vs-analyze-child (form-nth form i) scope ns opts i)))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs-analyze-child (form-nth form i) scope ns opts i)))
         (make-call-node (make-var-node (__vs-internId "vs.interop/invoke") "vs.interop/invoke") (form-vec acc))))))
 
 ;; (.m x a …) of a served m → (if (if (map? x) (get x :vs-type) false) (vs.interop/invoke x "m" a …) (.m x a …)): a shim
@@ -20524,24 +20523,24 @@
   (let [t (form-nth form 1)]
     (if (reader-symbol? t)
       (make-if-node
-        (vs-analyze (make-list (accumulator-4 (reader-symbol "if")
-                                              (make-list (accumulator-2 (vs.reader-host/sym "rt-map?" "vs.core") t))   ;; a deftype instance too
-                                              (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") t (reader-keyword "vs-type")))
-                                              (if (= m "get") (make-list (accumulator-2 (vs.reader-host/sym "rt-var?" "vs.core") t)) false)))
+        (vs-analyze (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                              (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-map?" "vs.core") t))   ;; a deftype instance too
+                                              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") t (reader-keyword "vs-type")))
+                                              (if (= m "get") (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-var?" "vs.core") t)) false)))
                     scope ns opts)
         (java-invoke-node m form scope ns opts)
         (cond
           (vs.analyzer-scope/host-coll-method? m)
           (make-if-node
-            (vs-analyze (make-list (accumulator-2 (reader-symbol "coll?") t)) scope ns opts)
-            (vs-analyze (make-list (__vs-jsConcat (accumulator-2 (reader-symbol m) t) (form-slice form 2))) scope ns opts)
+            (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "coll?") t)) scope ns opts)
+            (vs-analyze (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol m) t) (form-slice form 2))) scope ns opts)
             (java-invoke-node m form scope ns opts))
           (and (= m "charAt") (= (form-count form) 3))
           ;; a String's charAt is a CHAR (UP1 A1 — Clojure's `(.charAt s i)` is a Character): the char at index i as
           ;; core `nth` reads a string (out of range throws, as Java's charAt does); the host leg answers a one-byte
           ;; string, which the language's own `vs.` namespaces keep (no lowering there)
           (make-call-node (make-var-node (__vs-internId "nth") "nth")
-                          (form-vec (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
+                          (form-vec (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                        (vs-analyze-child (form-nth form 2) scope ns opts 2))))
           (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)))
           ;; a String's substring is the JDK's (UP1 host-surface, c6283): char indexes, and a bounds fault throws
@@ -20550,9 +20549,9 @@
           ;; byte rows (program_runtime.vs's A1 settlement); a user namespace's dot form is Clojure's.
           (make-call-node (make-var-node (__vs-internId "vs.core/char-subs") "vs.core/char-subs")
                           (form-vec (if (= (form-count form) 3)
-                                      (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
+                                      (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                          (vs-analyze-child (form-nth form 2) scope ns opts 2))
-                                      (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
+                                      (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                              (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (vs-analyze-child (form-nth form 3) scope ns opts 3)))))
           (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3))
@@ -20570,18 +20569,18 @@
             ;; IDXOF (box 2026-11-15): the receiver test calls the string? ROW (vs.core/prog--string?--1, the same idiom
             ;; as the DEFER arm's vs.core/prog--slurp--1) — the qualified symbol vs.core/string? names a var no compiled
             ;; program binds, so the test trapped (idiomatic_fold's RUN-TRIP 'vs.core/string?')
-            (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog--string?--1" "vs.core") t)) scope ns opts)
+            (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog--string?--1" "vs.core") t)) scope ns opts)
             (make-call-node (make-var-node (__vs-internId (if (= m "indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                                            (if (= m "indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
-                            (form-vec (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
+                            (form-vec (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                            (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (make-literal-node (if (= m "indexOf") 0 2147483647)))))
             (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true)))
           :else
           (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true))))
-      (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
-                                            (make-vector (accumulator-2 (reader-symbol "java-o__") t))
-                                            (make-list (__vs-jsConcat (accumulator-2 (form-nth form 0) (reader-symbol "java-o__"))
+      (vs-analyze (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                                            (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "java-o__") t))
+                                            (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (form-nth form 0) (vs.analyzer/reader-symbol "java-o__"))
                                                                       (form-slice form 2)))))
                   scope ns opts))))
 
@@ -20636,17 +20635,17 @@
         s1 (if (nil? c)
              nil
              (if (form-list? f1)
-               (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name (form-nth f1 0)) c))
+               (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name (form-nth f1 0)) c))
                                          (form-slice f1 1)))
-               (make-list (accumulator-1 (vs.reader-host/sym (reader-symbol-name f1) c)))))]
+               (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym (reader-symbol-name f1) c)))))]
     (loop [i (if (nil? c) 2 3) acc (if (nil? c) x s1)]
       (if (< i n)
         (let [f (form-nth form i)]
           (recur (+ i 1)
                  (if (form-list? f)
-                   (make-list (__vs-jsConcat (accumulator-2 (reader-symbol (str "." (reader-symbol-name (form-nth f 0)))) acc)
+                   (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol (str "." (reader-symbol-name (form-nth f 0)))) acc)
                                              (form-slice f 1)))
-                   (make-list (accumulator-2 (reader-symbol (str "." (reader-symbol-name f))) acc)))))
+                   (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol (str "." (reader-symbol-name f))) acc)))))
         acc))))
 
 ;; ══ JAVA METHOD BLOCKS — deftype / defrecord / reify (UP1 A6d unit 3, test/up1-conformance/A6-CONTRACT.md §5) ══════
@@ -20671,22 +20670,22 @@
 (defn java-type-part [form start ns what]
   (let [n  (form-count form)
         i0 (loop [i start] (if (and (< (+ i 1) n) (reader-keyword? (form-nth form i))) (recur (+ i 2)) i))]
-    (loop [i i0 java nil acc (reader-accum-new) any false]
+    (loop [i i0 java nil acc (vs.analyzer/reader-accum-new) any false]
       (if (>= i n)
-        (if (= what 3) any (make-vector acc))
+        (if (= what 3) any (vs.analyzer/make-vector acc))
         (let [x (form-nth form i)]
           (cond
             (reader-symbol? x)
               (let [c (java-block-class x ns)]
                 (recur (+ i 1) c
-                       (cond (= what 0) (if c acc (reader-accum-push acc x))
-                             (= what 1) (if (and c (not (= c "java.lang.Object"))) (reader-accum-push acc c) acc)
+                       (cond (= what 0) (if c acc (vs.analyzer/reader-accum-push acc x))
+                             (= what 1) (if (and c (not (= c "java.lang.Object"))) (vs.analyzer/reader-accum-push acc c) acc)
                              :else acc)
                        (or any (not (nil? c)))))
             (form-list? x)
               (recur (+ i 1) java
-                     (cond (= what 0) (if java acc (reader-accum-push acc x))
-                           (= what 2) (reader-accum-push acc x)
+                     (cond (= what 0) (if java acc (vs.analyzer/reader-accum-push acc x))
+                           (= what 2) (vs.analyzer/reader-accum-push acc x)
                            :else acc)
                      any)
             :else (recur (+ i 1) java acc any)))))))
@@ -20704,7 +20703,7 @@
   (and (form-list? s) (> (form-count s) 1) (reader-symbol? (form-nth s 0)) (form-vector? (form-nth s 1))))
 (defn ovl-key [s] (str (reader-symbol-name (form-nth s 0)) "/" (form-count (form-nth s 1))))
 (defn ovl-prim-pred [p]
-  (let [m (if (reader-symbol? p) (reader-symbol-meta p) nil)
+  (let [m (if (reader-symbol? p) (vs.analyzer/reader-symbol-meta p) nil)
         t (if m (vs.analyzer-scope/meta-get m "tag") nil)
         nm (cond (reader-symbol? t) (reader-symbol-name t) (js-string? t) t :else nil)]
     (cond (nil? nm) nil
@@ -20715,61 +20714,61 @@
 ;; the spec's test over the merged params ps: (and (number? ovl__1) …) of its primitive-hinted params, nil when none
 (defn ovl-test [s ps]
   (let [pv (form-nth s 1) n (form-count pv)]
-    (loop [i 0 acc (reader-accum-new) k 0]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new) k 0]
       (if (< i n)
         (let [pr (ovl-prim-pred (form-nth pv i))]
           (if (nil? pr)
             (recur (+ i 1) acc k)
-            (recur (+ i 1) (reader-accum-push acc (make-list (accumulator-2 (reader-symbol pr) (form-nth ps i)))) (+ k 1))))
+            (recur (+ i 1) (vs.analyzer/reader-accum-push acc (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol pr) (form-nth ps i)))) (+ k 1))))
         (cond (= k 0) nil
               (= k 1) (form-nth acc 0)
-              :else (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "and")) acc)))))))
+              :else (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "and")) acc)))))))
 (defn ovl-branch [s ps]
   (let [pv (form-nth s 1) n (form-count pv)
-        bv (loop [i 0 a (reader-accum-new)]
-             (if (< i n) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth pv i)) (form-nth ps i))) (make-vector a)))]
-    (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "let") bv) (form-slice s 2)))))
+        bv (loop [i 0 a (vs.analyzer/reader-accum-new)]
+             (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth pv i)) (form-nth ps i))) (vs.analyzer/make-vector a)))]
+    (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "let") bv) (form-slice s 2)))))
 (defn ovl-merge [grp]
   (let [s0 (form-nth grp 0)
         n (form-count grp)
         np (form-count (form-nth s0 1))
-        ps (loop [i 0 a (reader-accum-new)] (if (< i np) (recur (+ i 1) (reader-accum-push a (reader-symbol (str "ovl__" i)))) (make-vector a)))
+        ps (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i np) (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/reader-symbol (str "ovl__" i)))) (vs.analyzer/make-vector a)))
         dflt (loop [i 0] (cond (>= i n) (- n 1) (nil? (ovl-test (form-nth grp i) ps)) i :else (recur (+ i 1))))
         body (loop [i (- n 1) acc (ovl-branch (form-nth grp dflt) ps)]
                (if (< i 0)
                  acc
                  (let [t (if (= i dflt) nil (ovl-test (form-nth grp i) ps))]
-                   (recur (- i 1) (if (nil? t) acc (make-list (accumulator-4 (reader-symbol "if") t (ovl-branch (form-nth grp i) ps) acc)))))))]
-    (make-list (accumulator-3 (form-nth s0 0) ps body))))
+                   (recur (- i 1) (if (nil? t) acc (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") t (ovl-branch (form-nth grp i) ps) acc)))))))]
+    (vs.analyzer/make-list (accumulator-3 (form-nth s0 0) ps body))))
 ;; the method specs (a vector form) with each name-and-arity group of two or more merged, at its first spec's place
 (defn java-merge-overloads [specs]
   (let [n (form-count specs)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (>= i n)
-        (make-vector acc)
+        (vs.analyzer/make-vector acc)
         (let [s (form-nth specs i)]
           (if (not (ovl-simple? s))
-            (recur (+ i 1) (reader-accum-push acc s))
+            (recur (+ i 1) (vs.analyzer/reader-accum-push acc s))
             (let [k (ovl-key s)
                   seen (loop [j 0] (cond (>= j i) false
                                          (let [t (form-nth specs j)] (and (ovl-simple? t) (= (ovl-key t) k))) true
                                          :else (recur (+ j 1))))]
               (if seen
                 (recur (+ i 1) acc)
-                (let [grp (loop [j i g (reader-accum-new)]
+                (let [grp (loop [j i g (vs.analyzer/reader-accum-new)]
                             (if (>= j n)
-                              (make-vector g)
+                              (vs.analyzer/make-vector g)
                               (let [t (form-nth specs j)]
-                                (recur (+ j 1) (if (and (ovl-simple? t) (= (ovl-key t) k)) (reader-accum-push g t) g)))))]
-                  (recur (+ i 1) (reader-accum-push acc (if (= (form-count grp) 1) s (ovl-merge grp)))))))))))))
+                                (recur (+ j 1) (if (and (ovl-simple? t) (= (ovl-key t) k)) (vs.analyzer/reader-accum-push g t) g)))))]
+                  (recur (+ i 1) (vs.analyzer/reader-accum-push acc (if (= (form-count grp) 1) s (ovl-merge grp)))))))))))))
 
 ;; (deftype T [f …] …) with a Java block → (do <the deftype of its protocol blocks> (vs.interop/register-class! …))
 (defn java-deftype-form [form type-name ns mut]
   (let [nsn   (vs.analyzer-scope/nsc-name ns)
         kind  (deftype-kind ns type-name)
-        pform (make-list (__vs-jsConcat (accumulator-3 (form-nth form 0) (form-nth form 1) (form-nth form 2))
+        pform (vs.analyzer/make-list (__vs-jsConcat (accumulator-3 (form-nth form 0) (form-nth form 1) (form-nth form 2))
                                         (form-slice (java-type-part form 3 ns 0) 0)))]
-    (make-list (accumulator-3 (reader-symbol "do")
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do")
                               (vs.macros/expand-deftype-leg-k (str nsn "/" type-name) type-name pform mut kind)
                               (vs.macros/expand-java-type-leg (str nsn "." type-name) (java-type-part form 3 ns 1)
                                                               (form-nth form 2) (java-merge-overloads (java-type-part form 3 ns 2)) mut)))))
@@ -20823,9 +20822,9 @@
               (java-class-symbol ns (reader-symbol-name t))
               nil)]
     (cond
-      (not (nil? cls)) (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym mn cls)) args))
-      (string-starts-with? mn "-") (make-list (accumulator-2 (reader-symbol (str "." mn)) t))
-      :else (make-list (__vs-jsConcat (accumulator-2 (reader-symbol (str "." mn)) t) args)))))
+      (not (nil? cls)) (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym mn cls)) args))
+      (string-starts-with? mn "-") (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol (str "." mn)) t))
+      :else (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol (str "." mn)) t) args)))))
 
 ;; (locking x body…) · (monitor-enter x) · (monitor-exit x) — a bare name no local, def or refer of this ns names, with an
 ;; operand. One thread: the monitor is the object's identity and nothing contends for it, so `locking` is its body
@@ -20840,14 +20839,14 @@
               (nil? (scope-local scope n)) (nil? (vs.analyzer-scope/nsc-resolve ns n))))))
 (defn java-sync-form [head form]
   (if (and (= (reader-symbol-name head) "locking") (> (form-count form) 2))
-    (make-list (accumulator-3 (reader-symbol "let")
-                              (make-vector (accumulator-2 (reader-symbol "lockee__") (form-nth form 1)))
-                              (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "try"))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                              (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "lockee__") (form-nth form 1)))
+                              (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "try"))
                                                         (__vs-jsConcat (form-slice form 2)
-                                                                       (accumulator-1 (make-list (accumulator-2 (reader-symbol "finally") false))))))))
-    (make-list (accumulator-3 (reader-symbol "let")
-                              (make-vector (accumulator-2 (reader-symbol "lockee__") (form-nth form 1)))
-                              (make-list (accumulator-3 (reader-symbol "if") false false))))))
+                                                                       (accumulator-1 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "finally") false))))))))
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let")
+                              (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "lockee__") (form-nth form 1)))
+                              (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "if") false false))))))
 
 ;; ══ CLJS INTEROP — the lowering (CLJSJ, docs/cljs-compat/design.md §6) ═════════════════════════════════════════════
 ;; ClojureScript's host spellings lower to the vs.cljs runtime (src/vs/cljs.vs: a library the launcher compiles in front
@@ -20915,14 +20914,14 @@
 
 ;; the form that reads the first k of segs: (vs.cljs/global "X"), then a get-prop per further segment
 (defn cljs-path-form [segs k]
-  (loop [i 1 acc (make-list (accumulator-2 (cljs-sym "global") (nth segs 0)))]
+  (loop [i 1 acc (vs.analyzer/make-list (accumulator-2 (cljs-sym "global") (nth segs 0)))]
     (if (< i k)
-      (recur (+ i 1) (make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
+      (recur (+ i 1) (vs.analyzer/make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
       acc)))
 
 (defn cljs-strings-vector [segs]
-  (loop [i 0 acc (reader-accum-new)]
-    (if (< i (count segs)) (recur (+ i 1) (reader-accum-push acc (nth segs i))) (make-vector acc))))
+  (loop [i 0 acc (vs.analyzer/reader-accum-new)]
+    (if (< i (count segs)) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (nth segs i))) (vs.analyzer/make-vector acc))))
 
 ;; js/X.a.b in value position
 (defn cljs-js-symbol [nm scope ns opts]
@@ -20988,28 +20987,28 @@
       jp
         (if (and (> (string-length jp) 1) (string-ends-with? jp "."))
           (let [segs (cljs-dots (vs.core/byte-subs jp 0 (- (string-length jp) 1)))]
-            (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
+            (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
                                       (form-slice form 1))))
           (let [segs (cljs-dots jp)
                 k    (count segs)]
             (if (= k 1)
-              (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "call-global") jp) (form-slice form 1)))
-              (make-list (__vs-jsConcat (accumulator-3 (cljs-sym "invoke") (cljs-path-form segs (- k 1)) (nth segs (- k 1)))
+              (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "call-global") jp) (form-slice form 1)))
+              (vs.analyzer/make-list (__vs-jsConcat (accumulator-3 (cljs-sym "invoke") (cljs-path-form segs (- k 1)) (nth segs (- k 1)))
                                         (form-slice form 1))))))
       (or (not (nil? hns)) (< n 2)) nil
       (and (string-starts-with? hn ".-") (> (string-length hn) 2))
-        (make-list (accumulator-3 (cljs-sym "get-prop") (form-nth form 1) (substring-from hn 2)))
+        (vs.analyzer/make-list (accumulator-3 (cljs-sym "get-prop") (form-nth form 1) (substring-from hn 2)))
       (and (string-starts-with? hn ".") (> (string-length hn) 1) (not (= hn "..")))
         (if (and (= n 2) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" (substring-from hn 1))))
-          (make-list (accumulator-3 (cljs-sym "get-prop") (form-nth form 1) (substring-from hn 1)))
-          (make-list (__vs-jsConcat (accumulator-3 (cljs-sym "invoke") (form-nth form 1) (substring-from hn 1))
+          (vs.analyzer/make-list (accumulator-3 (cljs-sym "get-prop") (form-nth form 1) (substring-from hn 1)))
+          (vs.analyzer/make-list (__vs-jsConcat (accumulator-3 (cljs-sym "invoke") (form-nth form 1) (substring-from hn 1))
                                     (form-slice form 2))))
       (and (string-starts-with? hn "goog.") (nil? (scope-local scope hn)))
         (if (string-ends-with? hn ".")
-          (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct")
-                                                   (make-list (accumulator-2 (cljs-sym "global") (vs.core/byte-subs hn 0 (- (string-length hn) 1)))))
+          (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct")
+                                                   (vs.analyzer/make-list (accumulator-2 (cljs-sym "global") (vs.core/byte-subs hn 0 (- (string-length hn) 1)))))
                                     (form-slice form 1)))
-          (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "call-global") hn) (form-slice form 1))))
+          (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "call-global") hn) (form-slice form 1))))
       :else nil)))
 
 ;; (exists? js/a.b) -> (vs.cljs/exists-path? ["a" "b"]); (new C a …) -> (vs.cljs/construct C' a …) for a C that is no
@@ -21020,7 +21019,7 @@
 (defn cljs-special-form [uname form scope ns]
   (cond
     (and (= uname "defmacro") (nil? (scope-local scope "defmacro")))
-      (make-list (accumulator-3 (reader-symbol "if") false false))
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "if") false false))
     ;; ClojureScript has no char type — a character is a one-character string — while a string's elements are chars
     ;; on this runtime (UP1 A1): (= a b) / (not= a b) take a char as the string of its text (vs.cljs/equiv*). Two
     ;; operands only: three or more expand to a chain of two-operand = (macros.vs compare-core), each routed here, and
@@ -21028,46 +21027,46 @@
     ;; secretary's (= "/" (first uri)) answered false, so every dispatch! read "//users/42" and matched no route (5 of
     ;; secretary_test's 11 failed)
     (and (or (= uname "=") (= uname "not=")) (= (form-count form) 3) (nil? (scope-local scope uname)))
-      (make-list (accumulator-3 (cljs-sym (if (= uname "=") "equiv*" "not-equiv*"))
+      (vs.analyzer/make-list (accumulator-3 (cljs-sym (if (= uname "=") "equiv*" "not-equiv*"))
                                 (form-nth form 1) (form-nth form 2)))
     (and (= uname "for") (= (form-count form) 3) (form-vector? (form-nth form 1)) (nil? (scope-local scope "for")))
       (cljs-for-expand (cljs-for-groups (form-nth form 1)) 0 (form-nth form 2))   ;; lazy, as ClojureScript's
     (and (or (= uname "satisfies?") (= uname "implements?")) (= (form-count form) 3) (nil? (scope-local scope uname)))
       (let [p (form-nth form 1)]
         (cond (cljs-host-block? p ns)
-                (make-list (accumulator-3 (cljs-sym "core-satisfies?") (cljs-protocol-name p) (form-nth form 2)))
+                (vs.analyzer/make-list (accumulator-3 (cljs-sym "core-satisfies?") (cljs-protocol-name p) (form-nth form 2)))
               (and (reader-symbol? p) (not (nil? (reader-symbol-ns p))))
-                (make-list (accumulator-2 (vs.reader-host/sym (str (reader-symbol-name p) "--vs-sat?") (reader-symbol-ns p))
+                (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (str (reader-symbol-name p) "--vs-sat?") (reader-symbol-ns p))
                                           (form-nth form 2)))
               :else nil))
     (and (= uname "exists?") (= (form-count form) 2) (reader-symbol? (form-nth form 1))
          (= (reader-symbol-ns (form-nth form 1)) "js") (nil? (scope-local scope "exists?")))
-      (make-list (accumulator-2 (cljs-sym "exists-path?") (cljs-strings-vector (cljs-dots (reader-symbol-name (form-nth form 1))))))
+      (vs.analyzer/make-list (accumulator-2 (cljs-sym "exists-path?") (cljs-strings-vector (cljs-dots (reader-symbol-name (form-nth form 1))))))
     (and (= uname "exists?") (= (form-count form) 2) (reader-symbol? (form-nth form 1))
          (cljs-goog-global? (reader-symbol-ns (form-nth form 1)) (reader-symbol-name (form-nth form 1)))
          (nil? (scope-local scope "exists?")))
-      (make-list (accumulator-2 (cljs-sym "exists-path?")
+      (vs.analyzer/make-list (accumulator-2 (cljs-sym "exists-path?")
                                 (cljs-strings-vector (cljs-dots (substring-from (reader-symbol-name (form-nth form 1)) 7)))))
     (and (= uname "exists?") (= (form-count form) 2) (nil? (scope-local scope "exists?")))
       ;; any other form — a local, a var, a goog.X value, (.-composedPath e): is it there (not nil, ClojureScript's
       ;; typeof x !== "undefined")
-      (make-list (accumulator-2 (reader-symbol "some?") (form-nth form 1)))
+      (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "some?") (form-nth form 1)))
     (and (= uname "new") (> (form-count form) 1) (nil? (scope-local scope "new")))
       (let [c (form-nth form 1)]
         (cond
           (and (reader-symbol? c) (= (reader-symbol-ns c) "js"))
             (let [segs (cljs-dots (reader-symbol-name c))]
-              (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
+              (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
                                         (form-slice form 2))))
           (and (reader-symbol? c) (nil? (reader-symbol-ns c)) (string-starts-with? (reader-symbol-name c) "js/"))
             ;; a symbol NAMED js/Error with no namespace: what macros.vs's case / condp write for their no-match throw
             (let [segs (cljs-dots (substring-from (reader-symbol-name c) 3))]
-              (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
+              (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") (cljs-path-form segs (count segs)))
                                         (form-slice form 2))))
           (and (reader-symbol? c) (nil? (reader-symbol-ns c))
                (vs.analyzer-scope/nsc-defs-has? ns (str (reader-symbol-name c) "--vs-new")))
             nil
-          :else (make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") c) (form-slice form 2)))))
+          :else (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (cljs-sym "construct") c) (form-slice form 2)))))
     :else nil))
 
 ;; (set! target v) in the CLJS dialect: a property, a js/ global or path, an aget, a ^:mutable field of the deftype whose
@@ -21081,14 +21080,14 @@
       ;; 562cf3d's (set! root -textContent "") refused, `Unable to resolve symbol: -textContent in this context`
       (and (= (form-count form) 4) (reader-symbol? v) (nil? (reader-symbol-ns v))
            (string-starts-with? (reader-symbol-name v) "-") (> (string-length (reader-symbol-name v)) 1))
-        (make-list (accumulator-4 (cljs-sym "set-prop!") t (substring-from (reader-symbol-name v) 1) (form-nth form 3)))
+        (vs.analyzer/make-list (accumulator-4 (cljs-sym "set-prop!") t (substring-from (reader-symbol-name v) 1) (form-nth form 3)))
       (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (cljs-cell-local scope (reader-symbol-name t)))
-        (make-list (accumulator-3 (cljs-sym "cell-set!") (reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
+        (vs.analyzer/make-list (accumulator-3 (cljs-sym "cell-set!") (vs.analyzer/reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
       (and (reader-symbol? t) (not (= (reader-symbol-ns t) "js")) (nil? (scope-local scope (reader-symbol-name t))))
-        (make-list (accumulator-3 (cljs-sym "set-var!") (cljs-var-name t ns) v))   ;; a var: the registry's value
+        (vs.analyzer/make-list (accumulator-3 (cljs-sym "set-var!") (cljs-var-name t ns) v))   ;; a var: the registry's value
       (and (form-list? t) (reader-symbol? (form-nth t 0)) (nil? (reader-symbol-ns (form-nth t 0)))
            (string-starts-with? (reader-symbol-name (form-nth t 0)) ".-"))
-        (make-list (accumulator-4 (cljs-sym "set-prop!") (form-nth t 1) (substring-from (reader-symbol-name (form-nth t 0)) 2) v))
+        (vs.analyzer/make-list (accumulator-4 (cljs-sym "set-prop!") (form-nth t 1) (substring-from (reader-symbol-name (form-nth t 0)) 2) v))
       ;; (set! (.. x -a -b) v): the last step's property of the rest of the chain
       (and (form-list? t) (> (form-count t) 2) (reader-symbol? (form-nth t 0)) (nil? (reader-symbol-ns (form-nth t 0)))
            (= (reader-symbol-name (form-nth t 0)) "..")
@@ -21097,19 +21096,19 @@
         (let [k (form-count t)
               inner (if (= k 3)
                       (form-nth t 1)
-                      (make-list (loop [i 0 acc (reader-accum-new)]
-                                   (if (< i (- k 1)) (recur (+ i 1) (reader-accum-push acc (form-nth t i))) acc))))]
-          (make-list (accumulator-4 (cljs-sym "set-prop!") inner
+                      (vs.analyzer/make-list (loop [i 0 acc (vs.analyzer/reader-accum-new)]
+                                   (if (< i (- k 1)) (recur (+ i 1) (vs.analyzer/reader-accum-push acc (form-nth t i))) acc))))]
+          (vs.analyzer/make-list (accumulator-4 (cljs-sym "set-prop!") inner
                                     (substring-from (reader-symbol-name (form-nth t (- k 1))) 1) v)))
       (and (form-list? t) (reader-symbol? (form-nth t 0)) (nil? (reader-symbol-ns (form-nth t 0)))
            (= (reader-symbol-name (form-nth t 0)) "aget") (= (form-count t) 3))
-        (make-list (accumulator-4 (cljs-sym "js-aset") (form-nth t 1) (form-nth t 2) v))
+        (vs.analyzer/make-list (accumulator-4 (cljs-sym "js-aset") (form-nth t 1) (form-nth t 2) v))
       (and (reader-symbol? t) (= (reader-symbol-ns t) "js"))
         (let [segs (cljs-dots (reader-symbol-name t))
               k    (count segs)]
           (if (= k 1)
-            (make-list (accumulator-3 (cljs-sym "set-global!") (nth segs 0) v))
-            (make-list (accumulator-4 (cljs-sym "set-prop!") (cljs-path-form segs (- k 1)) (nth segs (- k 1)) v))))
+            (vs.analyzer/make-list (accumulator-3 (cljs-sym "set-global!") (nth segs 0) v))
+            (vs.analyzer/make-list (accumulator-4 (cljs-sym "set-prop!") (cljs-path-form segs (- k 1)) (nth segs (- k 1)) v))))
       :else nil)))
 
 ;; extend-type / extend-protocol in the CLJS dialect: a class of cljs.core — cljs.core/PersistentVector, cljs.core.Keyword
@@ -21153,7 +21152,7 @@
 ;; cljs.core/x of a name the core serves (or the CLJS lowering routes to vs.cljs): the core's x — never a def of this
 ;; ns of the same name (test.check's rose-tree defines its own seq and filter and calls core/seq)
 (defn cljs-core-ns-sym? [ns sNs nm]
-  (and (cljs-core-alias? ns sNs) (or (not (nil? (cljs-core-name ns nm))) (core-var? nm))))
+  (and (cljs-core-alias? ns sNs) (or (not (nil? (cljs-core-name ns nm))) (vs.analyzer/core-var? nm))))
 (defn cljs-core-var-node [ns nm]
   (let [cv (cljs-core-name ns nm)
         v  (if cv cv nm)]
@@ -21167,7 +21166,7 @@
        (let [nm (reader-symbol-name head)]
          (or (special-form-name? nm) (not (nil? (lookup-macro nm)))))))
 (defn cljs-bare-head [form]
-  (make-list (__vs-jsConcat (reader-accum-push (reader-accum-new) (reader-symbol (reader-symbol-name (form-nth form 0))))
+  (vs.analyzer/make-list (__vs-jsConcat (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol (reader-symbol-name (form-nth form 0))))
                             (form-slice form 1))))
 
 ;; goog/global.X (cljs-ajax's goog/global.XMLHttpRequest): goog.global is the global object, so its property X is js/X
@@ -21187,7 +21186,7 @@
 (defn cljs-cell-local [scope nm]
   (if (nil? (scope-local scope nm)) (scope-local scope (str nm "--vs-cell")) nil))
 (defn cljs-cell-read [nm]
-  (make-list (accumulator-2 (cljs-sym "cell-get") (reader-symbol (str nm "--vs-cell")))))
+  (vs.analyzer/make-list (accumulator-2 (cljs-sym "cell-get") (vs.analyzer/reader-symbol (str nm "--vs-cell")))))
 
 ;; ── native ^:mutable fields (G3): vs-deftype notes them as --vs-nativemut/<f> in the ns; a method body binds the
 ;; CELL as <f>--vs-cell (macros.vs -leg-field-arity*, the cell a vs.core/volatile!); a bare f no local shadows
@@ -21199,14 +21198,14 @@
     (scope-local scope (str nm "--vs-cell"))
     nil))
 (defn native-cell-read [nm]
-  (make-list (accumulator-2 (vs.reader-host/sym "prog-h-cell-get" "vs.core") (reader-symbol (str nm "--vs-cell")))))
+  (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-cell-get" "vs.core") (vs.analyzer/reader-symbol (str nm "--vs-cell")))))
 (defn native-cell-set-form [form scope ns]
   (let [t (form-nth form 1)
         v (form-nth form 2)]
     (if (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (native-cell-local ns scope (reader-symbol-name t)))
       ;; prog-h-cell-put! answers the new value: (set! f v) answers v, as the CLJS cell-set! does
-      (make-list (accumulator-3 (vs.reader-host/sym "prog-h-cell-put!" "vs.core")
-                               (reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
+      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-cell-put!" "vs.core")
+                               (vs.analyzer/reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
       nil)))
 
 ;; ── HOST BLOCKS: a deftype's or reify's Object block, or a cljs.core protocol's (macros.vs, CLJS HOST BLOCKS) ──
@@ -21246,19 +21245,19 @@
 (defn cljs-type-part [form start ns what]
   (let [n  (form-count form)
         i0 (loop [i start] (if (and (< (+ i 1) n) (reader-keyword? (form-nth form i))) (recur (+ i 2)) i))]
-    (loop [i i0 host false acc (reader-accum-new) any false]
+    (loop [i i0 host false acc (vs.analyzer/reader-accum-new) any false]
       (if (>= i n)
-        (if (= what 3) any (make-vector acc))
+        (if (= what 3) any (vs.analyzer/make-vector acc))
         (let [x (form-nth form i)]
           (cond
             (reader-symbol? x)
               (let [h (cljs-host-block? x ns)]
-                (recur (+ i 1) h (if (and (= what 0) (not h)) (reader-accum-push acc x) acc) (or any h)))
+                (recur (+ i 1) h (if (and (= what 0) (not h)) (vs.analyzer/reader-accum-push acc x) acc) (or any h)))
             (form-list? x)
               (recur (+ i 1) host
-                     (cond (= what 0) (if host acc (reader-accum-push acc x))
-                           (= what 2) (if host (reader-accum-push acc x) acc)
-                           (= what 4) (reader-accum-push acc x)
+                     (cond (= what 0) (if host acc (vs.analyzer/reader-accum-push acc x))
+                           (= what 2) (if host (vs.analyzer/reader-accum-push acc x) acc)
+                           (= what 4) (vs.analyzer/reader-accum-push acc x)
                            :else acc)
                      any)
             :else (recur (+ i 1) host acc any)))))))
@@ -21287,14 +21286,14 @@
   (let [fields (form-nth form 2)
         n (form-count fields)
         m (form-count form)]
-    (loop [i 0 acc (reader-accum-new)]
+    (loop [i 0 acc (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [f (form-nth fields i)
               set? (and (reader-symbol? f)
                         (loop [k 3] (if (< k m) (if (cljs-sets? (form-nth form k) (reader-symbol-name f)) true (recur (+ k 1)))
                                         false)))]
-          (recur (+ i 1) (if set? (reader-accum-push acc (reader-symbol-name f)) acc)))
-        (make-vector acc)))))
+          (recur (+ i 1) (if set? (vs.analyzer/reader-accum-push acc (reader-symbol-name f)) acc)))
+        (vs.analyzer/make-vector acc)))))
 
 ;; (deftype T [f …] …) the CLJS dialect takes: a field a method sets, or a host block
 (defn cljs-type-form? [form ns]
@@ -21304,7 +21303,7 @@
 ;; fields in cells) and its host blocks registered on <ns>.<T> with vs.cljs
 (defn cljs-deftype-form [form type-name ns]
   (let [nsn   (vs.analyzer-scope/nsc-name ns)
-        pform (make-list (__vs-jsConcat (accumulator-3 (form-nth form 0) (form-nth form 1) (form-nth form 2))
+        pform (vs.analyzer/make-list (__vs-jsConcat (accumulator-3 (form-nth form 0) (form-nth form 1) (form-nth form 2))
                                         (form-slice (cljs-type-part form 3 ns 0) 0)))]
     (vs.macros/expand-cljs-deftype-leg (str nsn "/" type-name) type-name (str nsn "." type-name)
                                        pform (cljs-type-part form 3 ns 2) (cljs-mutable-fields form))))
@@ -21397,26 +21396,26 @@
 ;;   (let [f--vs-lf (volatile! false) … f (fn [& args--vs-lf] (apply (deref f--vs-lf) args--vs-lf)) …
 ;;         _ (vreset! f--vs-lf (fn f [a] …)) …] body …)
 (defn cljs-letfn-fn [spec]
-  (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "fn") (form-nth spec 0)) (form-slice spec 1))))
-(defn cljs-letfn-cell [spec] (reader-symbol (str (reader-symbol-name (form-nth spec 0)) "--vs-lf")))
+  (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "fn") (form-nth spec 0)) (form-slice spec 1))))
+(defn cljs-letfn-cell [spec] (vs.analyzer/reader-symbol (str (reader-symbol-name (form-nth spec 0)) "--vs-lf")))
 (defn cljs-letfn-bindings [specs]
   (let [k (form-count specs)
-        args (reader-symbol "args--vs-lf")
-        a1 (loop [i 0 acc (reader-accum-new)]
+        args (vs.analyzer/reader-symbol "args--vs-lf")
+        a1 (loop [i 0 acc (vs.analyzer/reader-accum-new)]
              (if (< i k)
-               (recur (+ i 1) (reader-accum-push (reader-accum-push acc (cljs-letfn-cell (form-nth specs i)))
-                                                 (make-list (accumulator-2 (reader-symbol "volatile!") false))))
+               (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (cljs-letfn-cell (form-nth specs i)))
+                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "volatile!") false))))
                acc))
         a2 (loop [i 0 acc a1]
              (if (< i k)
                (let [spec (form-nth specs i)]
                  (recur (+ i 1)
-                        (reader-accum-push
-                          (reader-accum-push acc (form-nth spec 0))
-                          (make-list (accumulator-3 (reader-symbol "fn")
-                                                    (make-vector (accumulator-2 (reader-symbol "&") args))
-                                                    (make-list (accumulator-3 (reader-symbol "apply")
-                                                                              (make-list (accumulator-2 (reader-symbol "deref")
+                        (vs.analyzer/reader-accum-push
+                          (vs.analyzer/reader-accum-push acc (form-nth spec 0))
+                          (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                    (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "&") args))
+                                                    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "apply")
+                                                                              (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "deref")
                                                                                                         (cljs-letfn-cell spec)))
                                                                               args)))))))
                acc))]
@@ -21424,16 +21423,16 @@
       (if (< i k)
         (let [spec (form-nth specs i)]
           (recur (+ i 1)
-                 (reader-accum-push (reader-accum-push acc (reader-symbol "_"))
-                                    (make-list (accumulator-3 (reader-symbol "vreset!") (cljs-letfn-cell spec)
+                 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc (vs.analyzer/reader-symbol "_"))
+                                    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "vreset!") (cljs-letfn-cell spec)
                                                               (cljs-letfn-fn spec))))))
         acc))))
 (defn cljs-letfn-form [form]
   (let [specs (form-nth form 1)
         bvec (if (= (form-count specs) 1)
-               (make-vector (accumulator-2 (form-nth (form-nth specs 0) 0) (cljs-letfn-fn (form-nth specs 0))))
-               (make-vector (cljs-letfn-bindings specs)))]
-    (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "let*") bvec) (form-slice form 2)))))
+               (vs.analyzer/make-vector (accumulator-2 (form-nth (form-nth specs 0) 0) (cljs-letfn-fn (form-nth specs 0))))
+               (vs.analyzer/make-vector (cljs-letfn-bindings specs)))]
+    (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "let*") bvec) (form-slice form 2)))))
 
 ;; ── a def inside a let, in the CLJS dialect (test.check: (core/let [log2 (Math/log 2)] (defn ^:private
 ;; random-pseudofactoring …)) — the emitter places no def inside a let: MEASURED, vs.jit-wasm/emit-gap). Each def is
@@ -21460,30 +21459,30 @@
             :else (form-nth d 2))
       (let [i (if (and (> n 3) (string-form? (form-nth d 2))) 3 2)
             i (if (and (> n (+ i 1)) (form-map? (form-nth d i))) (+ i 1) i)]
-        (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "fn") (form-nth d 1)) (form-slice d i)))))))
+        (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "fn") (form-nth d 1)) (form-slice d i)))))))
 (defn cljs-let-defs-form [form ns]
   (let [n (form-count form)
-        decls (loop [i 2 acc (reader-accum-push (reader-accum-new) (reader-symbol "do"))]
+        decls (loop [i 2 acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "do"))]
                 (if (< i n)
                   (let [x (form-nth form i)]
                     (recur (+ i 1)
                            (if (nil? (cljs-def-kind ns x))
                              acc
-                             (reader-accum-push acc (make-list (accumulator-3 (reader-symbol "def") (form-nth x 1) nil))))))
+                             (vs.analyzer/reader-accum-push acc (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") (form-nth x 1) nil))))))
                   acc))
-        body (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (vs.reader-host/sym "let" "cljs.core")) (form-nth form 1))]
+        body (loop [i 2 acc (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.reader-host/sym "let" "cljs.core")) (form-nth form 1))]
                (if (< i n)
                  (let [x (form-nth form i)
                        kind (cljs-def-kind ns x)]
                    (recur (+ i 1)
-                          (reader-accum-push acc
+                          (vs.analyzer/reader-accum-push acc
                             (if (nil? kind)
                               x
-                              (make-list (accumulator-3 (cljs-sym "set-var!")
+                              (vs.analyzer/make-list (accumulator-3 (cljs-sym "set-var!")
                                                         (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1)))
                                                         (cljs-def-value kind x)))))))
                  acc))]
-    (make-list (reader-accum-push decls (make-list body)))))
+    (vs.analyzer/make-list (vs.analyzer/reader-accum-push decls (vs.analyzer/make-list body)))))
 
 ;; ── a multi-arity fn with a variadic arity, in the CLJS dialect: one variadic arity that picks the arity by count.
 ;; MEASURED on main's builder, the VS dialect too: (defn m ([a] [:one a]) ([a b] [:two a b]) ([a b & more] [:var a b
@@ -21515,42 +21514,42 @@
   "one arity as a loop of its params over the args: a param bound to its arg, a destructured one to a temp the let
    inside destructures, the rest one to (seq (drop k args)) — through (apply hash-map …) when it is a map"
   [pv body args]
-  (let [binds (reader-accum-new)
-        pairs (reader-accum-new)]
+  (let [binds (vs.analyzer/reader-accum-new)
+        pairs (vs.analyzer/reader-accum-new)]
     (loop [i 0 k 0]
       (if (< i (form-count pv))
         (let [p (form-nth pv i)]
           (if (and (reader-symbol? p) (= (reader-symbol-name p) "&"))
             (let [rp (form-nth pv (+ i 1))
-                  restv (make-list (accumulator-2 (cljs-core-sym "seq")
-                                                  (make-list (accumulator-3 (cljs-core-sym "drop") k args))))]
+                  restv (vs.analyzer/make-list (accumulator-2 (cljs-core-sym "seq")
+                                                  (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "drop") k args))))]
               (if (reader-symbol? rp)
-                (do (reader-accum-push binds rp) (reader-accum-push binds restv))
-                (let [tmp (reader-symbol "rest--vs-ar")]
-                  (reader-accum-push binds tmp)
-                  (reader-accum-push binds restv)
-                  (reader-accum-push pairs rp)
-                  (reader-accum-push pairs (if (form-map? rp)
-                                             (make-list (accumulator-3 (cljs-core-sym "apply") (cljs-core-sym "hash-map") tmp))
+                (do (vs.analyzer/reader-accum-push binds rp) (vs.analyzer/reader-accum-push binds restv))
+                (let [tmp (vs.analyzer/reader-symbol "rest--vs-ar")]
+                  (vs.analyzer/reader-accum-push binds tmp)
+                  (vs.analyzer/reader-accum-push binds restv)
+                  (vs.analyzer/reader-accum-push pairs rp)
+                  (vs.analyzer/reader-accum-push pairs (if (form-map? rp)
+                                             (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "apply") (cljs-core-sym "hash-map") tmp))
                                              tmp))))
               (recur (form-count pv) k))
-            (let [argv (make-list (accumulator-3 (cljs-core-sym "nth") args k))]
+            (let [argv (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "nth") args k))]
               (if (reader-symbol? p)
-                (do (reader-accum-push binds p) (reader-accum-push binds argv))
-                (let [tmp (reader-symbol (str "p--vs-ar" i))]
-                  (reader-accum-push binds tmp)
-                  (reader-accum-push binds argv)
-                  (reader-accum-push pairs p)
-                  (reader-accum-push pairs tmp)))
+                (do (vs.analyzer/reader-accum-push binds p) (vs.analyzer/reader-accum-push binds argv))
+                (let [tmp (vs.analyzer/reader-symbol (str "p--vs-ar" i))]
+                  (vs.analyzer/reader-accum-push binds tmp)
+                  (vs.analyzer/reader-accum-push binds argv)
+                  (vs.analyzer/reader-accum-push pairs p)
+                  (vs.analyzer/reader-accum-push pairs tmp)))
               (recur (+ i 1) (+ k 1)))))
         nil))
     (if (= (accumulator-count binds) 0)
-      (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "do")) body))      ;; no params: the body
-      (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "loop") (make-vector binds))
+      (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "do")) body))      ;; no params: the body
+      (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "loop") (vs.analyzer/make-vector binds))
                                 (if (= (accumulator-count pairs) 0)
                                   body
-                                  (accumulator-1 (make-list (__vs-jsConcat (accumulator-2 (vs.reader-host/sym "let" "cljs.core")
-                                                                                          (make-vector pairs))
+                                  (accumulator-1 (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.reader-host/sym "let" "cljs.core")
+                                                                                          (vs.analyzer/make-vector pairs))
                                                                            body)))))))))
 (defn cljs-multi-variadic?
   "a fn of two arities or more, one of them variadic"
@@ -21568,15 +21567,15 @@
 (defn cljs-multi-variadic-form [form]
   (let [named (reader-symbol? (form-nth form 1))
         idx (if named 2 1)
-        args (reader-symbol "args--vs-ar")
-        n (reader-symbol "n--vs-ar")
-        err (make-list (accumulator-2 (reader-symbol "throw")
-                                      (make-list (accumulator-3 (cljs-core-sym "ex-info")
-                                                                (make-list (accumulator-4 (cljs-core-sym "str")
+        args (vs.analyzer/reader-symbol "args--vs-ar")
+        n (vs.analyzer/reader-symbol "n--vs-ar")
+        err (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "throw")
+                                      (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "ex-info")
+                                                                (vs.analyzer/make-list (accumulator-4 (cljs-core-sym "str")
                                                                                           "Wrong number of args (" n
                                                                                           (str ") passed to "
                                                                                                (if named (reader-symbol-name (form-nth form 1)) "fn"))))
-                                                                (make-list (accumulator-1 (cljs-core-sym "hash-map")))))))
+                                                                (vs.analyzer/make-list (accumulator-1 (cljs-core-sym "hash-map")))))))
         ;; the variadic arity innermost, the fixed ones around it in their order
         inner (loop [i idx out err]
                 (if (< i (form-count form))
@@ -21584,8 +21583,8 @@
                         pv (form-nth a 0)]
                     (if (cljs-params-variadic? pv)
                       (recur (+ i 1)
-                             (make-list (accumulator-4 (reader-symbol "if")
-                                                       (make-list (accumulator-3 (cljs-core-sym ">=") n (cljs-required-count pv)))
+                             (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                       (vs.analyzer/make-list (accumulator-3 (cljs-core-sym ">=") n (cljs-required-count pv)))
                                                        (cljs-arity-loop pv (form-slice a 1) args)
                                                        out)))
                       (recur (+ i 1) out)))
@@ -21597,18 +21596,18 @@
                        (if (cljs-params-variadic? pv)
                          (recur (- i 1) out)
                          (recur (- i 1)
-                                (make-list (accumulator-4 (reader-symbol "if")
-                                                          (make-list (accumulator-3 (cljs-core-sym "=") n (form-count pv)))
+                                (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                          (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "=") n (form-count pv)))
                                                           (cljs-arity-loop pv (form-slice a 1) args)
                                                           out)))))
                      out))
-        body (make-list (accumulator-3 (reader-symbol "let*")
-                                       (make-vector (accumulator-2 n (make-list (accumulator-2 (cljs-core-sym "count") args))))
+        body (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let*")
+                                       (vs.analyzer/make-vector (accumulator-2 n (vs.analyzer/make-list (accumulator-2 (cljs-core-sym "count") args))))
                                        dispatch))
-        params (make-vector (accumulator-2 (reader-symbol "&") args))]
-    (make-list (if named
-                 (accumulator-4 (reader-symbol "fn") (form-nth form 1) params body)
-                 (accumulator-3 (reader-symbol "fn") params body)))))
+        params (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "&") args))]
+    (vs.analyzer/make-list (if named
+                 (accumulator-4 (vs.analyzer/reader-symbol "fn") (form-nth form 1) params body)
+                 (accumulator-3 (vs.analyzer/reader-symbol "fn") params body)))))
 
 ;; ── for in the CLJS dialect: lazy, as ClojureScript's. The core's for accumulates every item (macros.vs expand-for), so
 ;; a for over an infinite or a deep lazy structure never ends (test.check's permutations is a for over a rose's
@@ -21620,15 +21619,15 @@
 (defn cljs-seq-sym [nm] (vs.reader-host/sym nm "vs.cljs.seq"))
 ;; the binding vector as groups [binding coll mods], mods the group's [kw-name expr] pairs in order
 (defn cljs-for-groups [bv]
-  (let [groups (reader-accum-new)]
+  (let [groups (vs.analyzer/reader-accum-new)]
     (loop [i 0 cur nil]
       (if (< (+ i 1) (form-count bv))
         (let [x (form-nth bv i)]
           (if (reader-keyword? x)
-            (do (if (nil? cur) nil (reader-accum-push (js-nth cur 2) (accumulator-2 (name x) (form-nth bv (+ i 1)))))
+            (do (if (nil? cur) nil (vs.analyzer/reader-accum-push (js-nth cur 2) (accumulator-2 (name x) (form-nth bv (+ i 1)))))
                 (recur (+ i 2) cur))
-            (let [g (accumulator-3 x (form-nth bv (+ i 1)) (reader-accum-new))]
-              (reader-accum-push groups g)
+            (let [g (accumulator-3 x (form-nth bv (+ i 1)) (vs.analyzer/reader-accum-new))]
+              (vs.analyzer/reader-accum-push groups g)
               (recur (+ i 2) g))))
         groups))))
 ;; inner under the group's modifiers from j on (a :while is the collection's: cljs-for-coll)
@@ -21638,36 +21637,36 @@
     (let [m (js-nth mods j)
           k (js-nth m 0)
           more (cljs-for-wrap mods (+ j 1) inner)]
-      (cond (= k "let") (make-list (accumulator-3 (vs.reader-host/sym "let" "cljs.core") (js-nth m 1) more))
-            (= k "when") (make-list (accumulator-4 (reader-symbol "if") (js-nth m 1) more (make-list (reader-accum-new))))
+      (cond (= k "let") (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" "cljs.core") (js-nth m 1) more))
+            (= k "when") (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (js-nth m 1) more (vs.analyzer/make-list (vs.analyzer/reader-accum-new))))
             :else more))))
 ;; the :while at j as take-while's predicate: (fn [b] <the :let and :when before it> test), a :when that fails true
 (defn cljs-for-pred [b mods j]
   (loop [k (- j 1) body (js-nth (js-nth mods j) 1)]
     (if (< k 0)
-      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-1 b)) body))
+      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-1 b)) body))
       (let [m (js-nth mods k)
             kk (js-nth m 0)]
         (recur (- k 1)
-               (cond (= kk "let") (make-list (accumulator-3 (vs.reader-host/sym "let" "cljs.core") (js-nth m 1) body))
-                     (= kk "when") (make-list (accumulator-4 (reader-symbol "if") (js-nth m 1) body true))
+               (cond (= kk "let") (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "let" "cljs.core") (js-nth m 1) body))
+                     (= kk "when") (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (js-nth m 1) body true))
                      :else body))))))
 (defn cljs-for-coll [b mods c]
   (loop [j 0 c c]
     (if (< j (js-length mods))
       (recur (+ j 1)
              (if (= (js-nth (js-nth mods j) 0) "while")
-               (make-list (accumulator-3 (cljs-seq-sym "take-while*") (cljs-for-pred b mods j) c))
+               (vs.analyzer/make-list (accumulator-3 (cljs-seq-sym "take-while*") (cljs-for-pred b mods j) c))
                c))
       c)))
 (defn cljs-for-expand [groups gi body]
   (if (>= gi (js-length groups))
-    (make-vector (accumulator-1 body))
+    (vs.analyzer/make-vector (accumulator-1 body))
     (let [g (js-nth groups gi)
           b (js-nth g 0)
           mods (js-nth g 2)]
-      (make-list (accumulator-3 (cljs-seq-sym "mapcat*")
-                                (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-1 b))
+      (vs.analyzer/make-list (accumulator-3 (cljs-seq-sym "mapcat*")
+                                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn") (vs.analyzer/make-vector (accumulator-1 b))
                                                           (cljs-for-wrap mods 0 (cljs-for-expand groups (+ gi 1) body))))
                                 (cljs-for-coll b mods (js-nth g 1)))))))
 
@@ -21695,22 +21694,22 @@
     (let [idx (if (reader-symbol? (form-nth form 1)) 2 1)
           pv (form-nth form idx)]
       (and (form-vector? pv) (= (form-count pv) 8) (not (cljs-params-variadic? pv))
-           (not (cljs-has-recur? (make-list (form-slice form (+ idx 1)))))))))
+           (not (cljs-has-recur? (vs.analyzer/make-list (form-slice form (+ idx 1)))))))))
 (defn cljs-wide8-form [form]
   (let [named (reader-symbol? (form-nth form 1))
         idx (if named 2 1)
         pv (form-nth form idx)
-        r (reader-symbol "r--vs-w")
-        params (make-vector (reader-accum-push (reader-accum-push (accumulator-6 (form-nth pv 0) (form-nth pv 1) (form-nth pv 2)
+        r (vs.analyzer/reader-symbol "r--vs-w")
+        params (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (accumulator-6 (form-nth pv 0) (form-nth pv 1) (form-nth pv 2)
                                                                                   (form-nth pv 3) (form-nth pv 4) (form-nth pv 5))
-                                                                  (reader-symbol "&"))
+                                                                  (vs.analyzer/reader-symbol "&"))
                                                r))
-        binds (make-vector (accumulator-4 (form-nth pv 6) (make-list (accumulator-3 (cljs-core-sym "nth") r 0))
-                                          (form-nth pv 7) (make-list (accumulator-3 (cljs-core-sym "nth") r 1))))
-        body (make-list (__vs-jsConcat (accumulator-2 (vs.reader-host/sym "let" "cljs.core") binds) (form-slice form (+ idx 1))))]
-    (make-list (if named
-                 (accumulator-4 (reader-symbol "fn") (form-nth form 1) params body)
-                 (accumulator-3 (reader-symbol "fn") params body)))))
+        binds (vs.analyzer/make-vector (accumulator-4 (form-nth pv 6) (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "nth") r 0))
+                                          (form-nth pv 7) (vs.analyzer/make-list (accumulator-3 (cljs-core-sym "nth") r 1))))
+        body (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.reader-host/sym "let" "cljs.core") binds) (form-slice form (+ idx 1))))]
+    (vs.analyzer/make-list (if named
+                 (accumulator-4 (vs.analyzer/reader-symbol "fn") (form-nth form 1) params body)
+                 (accumulator-3 (vs.analyzer/reader-symbol "fn") params body)))))
 
 ;; ── a named variadic fn inside another fn, in the CLJS dialect: its name through a cell. MEASURED on main's builder:
 ;; one that closes over a local traps at run time — (defn g [a] (let [h (fn hh [xs & more] (conj xs a))] (h [1]))) —
@@ -21749,20 +21748,20 @@
        (cljs-scope-in-fn? scope)))
 (defn cljs-self-cell-form [form]
   (let [nm (reader-symbol-name (form-nth form 1))
-        cell (reader-symbol (str nm "--vs-self"))
-        args (reader-symbol "args--vs-self")]
-    (make-list
-      (accumulator-3 (reader-symbol "let*")
-                     (make-vector
-                       (accumulator-4 cell (make-list (accumulator-2 (reader-symbol "volatile!") false))
+        cell (vs.analyzer/reader-symbol (str nm "--vs-self"))
+        args (vs.analyzer/reader-symbol "args--vs-self")]
+    (vs.analyzer/make-list
+      (accumulator-3 (vs.analyzer/reader-symbol "let*")
+                     (vs.analyzer/make-vector
+                       (accumulator-4 cell (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "volatile!") false))
                                       (form-nth form 1)
-                                      (make-list (accumulator-3 (reader-symbol "fn")
-                                                                (make-vector (accumulator-2 (reader-symbol "&") args))
-                                                                (make-list (accumulator-3 (reader-symbol "apply")
-                                                                                          (make-list (accumulator-2 (reader-symbol "deref") cell))
+                                      (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                                (vs.analyzer/make-vector (accumulator-2 (vs.analyzer/reader-symbol "&") args))
+                                                                (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "apply")
+                                                                                          (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "deref") cell))
                                                                                           args))))))
-                     (make-list (accumulator-3 (reader-symbol "vreset!") cell
-                                               (make-list (__vs-jsConcat (accumulator-1 (reader-symbol "fn"))
+                     (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "vreset!") cell
+                                               (vs.analyzer/make-list (__vs-jsConcat (accumulator-1 (vs.analyzer/reader-symbol "fn"))
                                                                          (form-slice form 2)))))))))
 ;; ══ TRY / CATCH — catch by class and by predicate (UP1 A3, the exception model) ═══════════════════════════════════
 ;; The try runtime (program-runtime.wat $sv_trythrow → core.vs `try-runtime`) serves ONE handler, the try's first catch,
@@ -21891,7 +21890,7 @@
     :else (let [nm (reader-symbol-name t)]
             (or (not (nil? (scope-local scope nm)))
                 (not (nil? (vs.analyzer-scope/nsc-resolve ns nm)))
-                (core-var? nm)))))
+                (vs.analyzer/core-var? nm)))))
 
 ;; one catch clause's test of the thrown value `ev`, a form
 (defn catch-test-form [c ev scope ns]
@@ -21899,8 +21898,8 @@
         cls (if (reader-symbol? t) (catch-class-name t ns) nil)]
     (cond
       (try-default-catch? c) true
-      (not (nil? cls)) (make-list (accumulator-3 (vs.reader-host/sym "prog-h-catch?" "vs.core") cls ev))
-      (catch-predicate? t scope ns) (make-list (accumulator-2 t ev))
+      (not (nil? cls)) (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-catch?" "vs.core") cls ev))
+      (catch-predicate? t scope ns) (vs.analyzer/make-list (accumulator-2 t ev))
       :else (vs-compile-error! (str "Unable to resolve classname: " (try-show t))))))
 
 ;; the clause's binding: a bare symbol, else a refusal
@@ -21915,8 +21914,8 @@
 ;; names the first malformed clause, as Clojure's does
 (defn try-dispatch-form [form scope ns]
   (let [n  (form-count form)
-        ev (reader-symbol "e__vsx")]
-    (loop [i 1 body (accumulator-1 (form-nth form 0)) tests (reader-accum-new) handlers (reader-accum-new) fin nil]
+        ev (vs.analyzer/reader-symbol "e__vsx")]
+    (loop [i 1 body (accumulator-1 (form-nth form 0)) tests (vs.analyzer/reader-accum-new) handlers (vs.analyzer/reader-accum-new) fin nil]
       (if (< i n)
         (let [f (form-nth form i)
               op (try-op f)]
@@ -21925,19 +21924,19 @@
             (= op "catch")
               (let [test (catch-test-form f ev scope ns)
                     bind (catch-binding f)]
-                (recur (+ i 1) body (reader-accum-push tests test)
-                       (reader-accum-push handlers
-                         (make-list (__vs-jsConcat (accumulator-2 (reader-symbol "let*") (make-vector (accumulator-2 bind ev)))
+                (recur (+ i 1) body (vs.analyzer/reader-accum-push tests test)
+                       (vs.analyzer/reader-accum-push handlers
+                         (vs.analyzer/make-list (__vs-jsConcat (accumulator-2 (vs.analyzer/reader-symbol "let*") (vs.analyzer/make-vector (accumulator-2 bind ev)))
                                                    (form-slice f 3))))
                        fin))
-            :else (recur (+ i 1) (reader-accum-push body f) tests handlers fin)))
+            :else (recur (+ i 1) (vs.analyzer/reader-accum-push body f) tests handlers fin)))
         (let [dispatch (loop [j (- (accumulator-count tests) 1)
-                              acc (make-list (accumulator-2 (reader-symbol "throw") ev))]
+                              acc (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "throw") ev))]
                          (if (< j 0)
                            acc
-                           (recur (- j 1) (make-list (accumulator-4 (reader-symbol "if") (form-nth tests j) (form-nth handlers j) acc)))))
-              all (reader-accum-push body (make-list (accumulator-4 (reader-symbol "catch") (reader-keyword "default") ev dispatch)))]
-          (make-list (if (nil? fin) all (reader-accum-push all fin))))))))
+                           (recur (- j 1) (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if") (form-nth tests j) (form-nth handlers j) acc)))))
+              all (vs.analyzer/reader-accum-push body (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "catch") (reader-keyword "default") ev dispatch)))]
+          (vs.analyzer/make-list (if (nil? fin) all (vs.analyzer/reader-accum-push all fin))))))))
 
 ;; does a try form carry a catch or a finally clause (try-op) — Clojure parses such a try's body in tail position
 ;; (a recur there is "Cannot recur across try"), a bare try's body as an expression ("Can only recur from tail
@@ -21984,12 +21983,12 @@
 
 ;; ── forms ──
 (defn mx-acc-from [f from to]                     ;; elements [from, to) of a form, as an accumulator
-  (loop [i from a (reader-accum-new)]
-    (if (< i to) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a)))
+  (loop [i from a (vs.analyzer/reader-accum-new)]
+    (if (< i to) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth f i))) a)))
 (defn mx-acc-onto [a f from to]                   ;; elements [from, to) of a form pushed onto the accumulator a
   (loop [i from a a]
-    (if (< i to) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a)))
-(defn mx-list-from [f from] (make-list (mx-acc-from f from (form-count f))))
+    (if (< i to) (recur (+ i 1) (vs.analyzer/reader-accum-push a (form-nth f i))) a)))
+(defn mx-list-from [f from] (vs.analyzer/make-list (mx-acc-from f from (form-count f))))
 (defn mx-string? [x]
   (and (string-form? x) (not (reader-symbol? x)) (not (reader-keyword? x)) (not (vs.core/rt-char? x))))
 (defn mx-seq-form? [x] (or (form-list? x) (form-vector? x)))
@@ -22034,8 +22033,8 @@
     (or (fn? a) (fn? b)) false
     :else (= a b)))
 
-(defn mx-args1 [x] (make-list (accumulator-1 x)))
-(defn mx-args2 [x y] (make-list (accumulator-2 x y)))
+(defn mx-args1 [x] (vs.analyzer/make-list (accumulator-1 x)))
+(defn mx-args2 [x y] (vs.analyzer/make-list (accumulator-2 x y)))
 
 ;; names a syntax-quote template's def forms interned (sq-intern!): Clojure's syntax-quote
 ;; interns a template def's name as the template is processed, so the var exists — unbound —
@@ -22054,8 +22053,8 @@
   (if (mx-interned? qname)
     nil
     (do (reset! mx-interned-names
-                (make-list (reader-accum-push (if (nil? (deref mx-interned-names))
-                                                (reader-accum-new)
+                (vs.analyzer/make-list (vs.analyzer/reader-accum-push (if (nil? (deref mx-interned-names))
+                                                (vs.analyzer/reader-accum-new)
                                                 (mx-acc-from (deref mx-interned-names) 0 (form-count (deref mx-interned-names))))
                                               qname)))
         nil)))
@@ -22079,9 +22078,9 @@
   (if (special-form-name? (substring-from qname (+ (str-last-slash qname) 1))) (reset! mx-special-macro? true) nil)
   (let [cur (deref mx-table)
         a (if (nil? cur)
-            (reader-accum-new)
+            (vs.analyzer/reader-accum-new)
             (mx-acc-from cur 0 (form-count cur)))]
-    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname arities))))
+    (reset! mx-table (vs.analyzer/make-list (vs.analyzer/reader-accum-push a (mx-args2 qname arities))))
     nil))
 ;; ── THE MACRO IS THE VAR (Clojure's Compiler.isMacro, 1.12.0 :7427-7442; the macro lane, 2026-11-17) ──
 ;; A call's head is a macro when the Var it resolves to says so: its metadata's :macro (Var.isMacro) — the flag
@@ -22138,7 +22137,7 @@
 ;; (specs/macro/sem/var1.vs · var2.vs, dev image d0c716d0): neither def loaded — the first left the name a macro for the
 ;; rest of the compile, the second's call compiled as a fn call of one argument.
 (defn mx-def-loads-now! [qualified name-sym dmeta]
-  (if (or (meta-form-macro? (reader-symbol-meta-form name-sym))
+  (if (or (meta-form-macro? (vs.analyzer/reader-symbol-meta-form name-sym))
           (meta-form-macro? dmeta)
           (let [v (mx-var-of qualified)] (if (nil? v) false (mx-var-flag? v :macro))))
     (reset! ses-saw-defmacro true)
@@ -22148,18 +22147,18 @@
 (defn mx-macro-ref [q ns]
   (let [v (mx-var-of q)]
     (cond
-      (nil? v) (if (nil? (mx-lookup q)) nil (make-list (accumulator-2 q q)))
+      (nil? v) (if (nil? (mx-lookup q)) nil (vs.analyzer/make-list (accumulator-2 q q)))
       (mx-var-flag? v :macro)
         (if (and (mx-var-flag? v :private)
                  (not (= (vs.core/byte-subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
-          (make-list (accumulator-2 q q)))
+          (vs.analyzer/make-list (accumulator-2 q q)))
       ;; a defmacro of a language namespace (a marked one): its Var carries no metadata (user-def-meta?), so no
       ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
       ;; 2026-11-25): a marked (ns aa.lang), (defmacro spawn …) referred and called expanded the core's spawn
       ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
       ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
-      (not (nil? (mx-lookup q))) (make-list (accumulator-2 q q))
+      (not (nil? (mx-lookup q))) (vs.analyzer/make-list (accumulator-2 q q))
       :else nil)))
 ;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
 ;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
@@ -22187,14 +22186,14 @@
 ;; params…] body…) …))` — the fn a var of a macro holds, &form and &env leading its params, and no other arity.
 (defn mx-arities-of [x from]                      ;; (fn … [params] body…) / (fn … ([params] body…) …) → (params body) pairs
   (cond
-    (>= from (form-count x)) (make-list (reader-accum-new))
+    (>= from (form-count x)) (vs.analyzer/make-list (vs.analyzer/reader-accum-new))
     (form-vector? (form-nth x from)) (mx-args1 (mx-args2 (form-nth x from) (mx-list-from x (+ from 1))))
     :else
-      (make-list (loop [i from a (reader-accum-new)]
+      (vs.analyzer/make-list (loop [i from a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count x))
                      (let [ar (form-nth x i)]
                        (recur (+ i 1) (if (and (form-list? ar) (> (form-count ar) 0) (form-vector? (form-nth ar 0)))
-                                        (reader-accum-push a (mx-args2 (form-nth ar 0) (mx-list-from ar 1)))
+                                        (vs.analyzer/reader-accum-push a (mx-args2 (form-nth ar 0) (mx-list-from ar 1)))
                                         a)))
                      a)))))
 (defn mx-defmacro-arities [form ns]
@@ -22202,22 +22201,22 @@
         i1 (if (and (> n 2) (js-string? (form-nth form 2))) 3 2)
         i2 (if (and (> n i1) (form-map? (form-nth form i1))) (+ i1 1) i1)
         raw (mx-arities-of form i2)]
-    (make-list (loop [i 0 a (reader-accum-new)]
+    (vs.analyzer/make-list (loop [i 0 a (vs.analyzer/reader-accum-new)]
                  (if (< i (form-count raw))
                    (let [ar (form-nth raw i)]
-                     (recur (+ i 1) (reader-accum-push a (mx-args2 (form-nth ar 0) (sq-normalize (form-nth ar 1) ns)))))
+                     (recur (+ i 1) (vs.analyzer/reader-accum-push a (mx-args2 (form-nth ar 0) (sq-normalize (form-nth ar 1) ns)))))
                    a)))))
 (defn mx-defmacro! [form ns]
   (let [nm (form-nth form 1)
         arities (mx-defmacro-arities form ns)]
     (mx-register! (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nm)) arities)
-    (make-list (accumulator-3 (reader-symbol "def") nm
-      (make-list (loop [i 0 a (accumulator-2 (reader-symbol "fn") nm)]
+    (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "def") nm
+      (vs.analyzer/make-list (loop [i 0 a (accumulator-2 (vs.analyzer/reader-symbol "fn") nm)]
                    (if (< i (form-count arities))
                      (let [ar (form-nth arities i) ps (form-nth ar 0)]
                        (recur (+ i 1)
-                              (reader-accum-push a (make-list (mx-acc-onto (accumulator-1
-                                                     (make-vector (mx-acc-onto (accumulator-2 (vs.reader-host/sym "&form" nil) (vs.reader-host/sym "&env" nil))
+                              (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (mx-acc-onto (accumulator-1
+                                                     (vs.analyzer/make-vector (mx-acc-onto (accumulator-2 (vs.reader-host/sym "&form" nil) (vs.reader-host/sym "&env" nil))
                                                                                ps 0 (form-count ps))))
                                                    (form-nth ar 1) 0 (form-count (form-nth ar 1)))))))
                      a)))))))
@@ -22236,10 +22235,10 @@
         n (if (nil? names) 0 (vs.analyzer-scope/sc-names-count names))]
     (if (= n 0)
       nil
-      (reader-map (loop [i 0 a (reader-accum-new)]
+      (reader-map (loop [i 0 a (vs.analyzer/reader-accum-new)]
                     (if (< i n)
                       (let [s (vs.reader-host/sym (vs.analyzer-scope/sc-names-at names i) nil)]
-                        (recur (+ i 1) (reader-accum-push (reader-accum-push a s) (kw-map-form "name" s))))
+                        (recur (+ i 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a s) (kw-map-form "name" s))))
                       a))))))
 ;; a value def's init head that only makes a cell or a collection: cheap, and what a macro's registry is made of
 (defn ses-def-cell-head? [h]
@@ -22426,10 +22425,10 @@
              (reader-symbol? nm) (nil? (reader-symbol-ns nm)))
       (let [nsn (vs.analyzer-scope/nsc-name ns)
             n (reader-symbol-name nm)]
-        (make-list
+        (vs.analyzer/make-list
           (accumulator-2
-            (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym hn "clojure.core")) form 1 (form-count form)))
-            (make-list (accumulator-3 (vs.reader-host/sym "rt-var-set!" "vs.core") (str nsn "/" n)
+            (vs.analyzer/make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym hn "clojure.core")) form 1 (form-count form)))
+            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-var-set!" "vs.core") (str nsn "/" n)
                                       (vs.reader-host/sym n nsn))))))
       nil)))
 (defn ses-top-forms [form scope ns]
@@ -22440,11 +22439,11 @@
           hs (reader-symbol-ns h)]
       (cond
         (and (= hn "do") (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core")))
-          (make-list (mx-acc-from form 1 (form-count form)))
+          (vs.analyzer/make-list (mx-acc-from form 1 (form-count form)))
         (and (nil? hs) (or (= hn "defn") (= hn "defn-")))
           (ses-defn-store form h hn ns)
         (not (nil? (mx-macro-for-head h ns)))
-          (make-list (accumulator-1 (rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
+          (vs.analyzer/make-list (accumulator-1 (vs.analyzer/rt-loc-macro (mx-expand (mx-macro-for-head h ns) (auto-kw-normalize form ns) scope ns)
                                                   form hn)))
         :else nil))
     nil))
@@ -22460,11 +22459,11 @@
         acc
         (let [n (form-count acc)
               k (form-count repl)]
-          (loop [j 0 a (reader-accum-new)]
+          (loop [j 0 a (vs.analyzer/reader-accum-new)]
             (cond
-              (< j i) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
-              (= j i) (recur (+ j 1) (loop [m 0 a a] (if (< m k) (recur (+ m 1) (reader-accum-push a (form-nth repl m))) a)))
-              (< j n) (recur (+ j 1) (reader-accum-push a (form-nth acc j)))
+              (< j i) (recur (+ j 1) (vs.analyzer/reader-accum-push a (form-nth acc j)))
+              (= j i) (recur (+ j 1) (loop [m 0 a a] (if (< m k) (recur (+ m 1) (vs.analyzer/reader-accum-push a (form-nth repl m))) a)))
+              (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (form-nth acc j)))
               :else a)))))))
 
 ;; ── THE MACRO THROUGH ITS VAR (U2.5, G3 ONE COMPILER) ──
@@ -22485,7 +22484,7 @@
 (defn mx-expand [um form scope ns]
   (let [ref (mx-macro-ref-for-head (form-nth form 0) ns)
         q (if (nil? ref) nil (form-nth ref 0))
-        _e (if (nil? q) nil (rt-macro-edge q))  ;; THE MACRO EDGE: the user macro's own def (apply-macro, above)
+        _e (if (nil? q) nil (vs.analyzer/rt-macro-edge q))  ;; THE MACRO EDGE: the user macro's own def (apply-macro, above)
         f (if (sq-has? form) (sq-normalize form ns) form)
         lf (if (nil? q) nil (mx-var-fn q))
         ar (if (nil? q) nil (mx-lookup q))
@@ -22524,7 +22523,7 @@
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
     ;; caller's rt-loc-macro places the expansion at the macro call, naming the macro (the breadcrumb)
-    (if (= 0 (form-count acc)) nil (rt-loc-unplace (form-nth acc 0)))))
+    (if (= 0 (form-count acc)) nil (vs.analyzer/rt-loc-unplace (form-nth acc 0)))))
 
 ;; an (atom <literal>) init — bare, or the thunk defonce wraps it in, (vs.core/prog-h-defonce (var n) (fn [] (atom …)))
 ;; (macros.vs expand-defonce) — as that atom form, else nil: MACRO-TIME STATE's captured cell
@@ -22537,7 +22536,7 @@
 ;; this lane's first gen-2): (macroexpand-1 '(defmacro mm [a] a)) answered the form itself.
 (defn mx-defmacro-arity [d]                        ;; ([params] body…) -> ([&form &env params…] body…)
   (let [ps (form-nth d 0)]
-    (make-list (mx-acc-onto (accumulator-1 (make-vector (mx-acc-onto (accumulator-2 (vs.reader-host/sym "&form" nil)
+    (vs.analyzer/make-list (mx-acc-onto (accumulator-1 (vs.analyzer/make-vector (mx-acc-onto (accumulator-2 (vs.reader-host/sym "&form" nil)
                                                                                     (vs.reader-host/sym "&env" nil))
                                                                      ps 0 (form-count ps))))
                             d 1 (form-count d)))))
@@ -22548,16 +22547,16 @@
         head (mx-acc-onto (accumulator-1 (vs.reader-host/sym "defn" "clojure.core")) f 1 b)
         decl (cond
                (>= b n) head
-               (form-vector? (form-nth f b)) (reader-accum-push head (mx-defmacro-arity (mx-list-from f b)))
+               (form-vector? (form-nth f b)) (vs.analyzer/reader-accum-push head (mx-defmacro-arity (mx-list-from f b)))
                :else (loop [i b a head]
                        (cond (>= i n) a
-                             (form-map? (form-nth f i)) (reader-accum-push a (form-nth f i))
-                             :else (recur (+ i 1) (reader-accum-push a (mx-defmacro-arity (form-nth f i)))))))
-        v (make-list (accumulator-2 (reader-symbol "var") nm))]
-    (make-list (accumulator-4 (reader-symbol "do")
-                              (make-list decl)
-                              (make-list (accumulator-3 (vs.reader-host/sym "." nil) v
-                                                        (make-list (accumulator-1 (vs.reader-host/sym "setMacro" nil)))))
+                             (form-map? (form-nth f i)) (vs.analyzer/reader-accum-push a (form-nth f i))
+                             :else (recur (+ i 1) (vs.analyzer/reader-accum-push a (mx-defmacro-arity (form-nth f i)))))))
+        v (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") nm))]
+    (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "do")
+                              (vs.analyzer/make-list decl)
+                              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "." nil) v
+                                                        (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "setMacro" nil)))))
                               v))))
 ;; (definline name pre… [args] expr) as Clojure's definline defines it (UP1 D2): (defn name pre… [args] body), body
 ;; the value of expr with each arg bound to its own symbol — the template instantiated over the params, by the macro
@@ -22573,7 +22572,7 @@
         (if (nil? body)
           (vs-compile-error! (str "definline " (reader-symbol-name (form-nth form 1)) ": its template must be a syntax-quote"
                                   " over its params — the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"))
-          (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (accumulator-1 (reader-symbol "defn"))
+          (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-1 (vs.analyzer/reader-symbol "defn"))
                                                                         form 1 i)
                                                            args)
                                         (form-nth body 0))))))))
@@ -22588,13 +22587,13 @@
   (and (reader-symbol? x) (= (reader-symbol-name x) nm)
        (or (nil? (reader-symbol-ns x)) (= (reader-symbol-ns x) "clojure.core"))))
 (defn mx-dl-items [x ps from]                     ;; the folded values of x's elements from `from`, an accumulator, else nil
-  (loop [j from a (reader-accum-new)]
+  (loop [j from a (vs.analyzer/reader-accum-new)]
     (if (< j (form-count x))
       (let [v (mx-dl-fold (form-nth x j) ps)]
-        (if (nil? v) nil (recur (+ j 1) (reader-accum-push a (form-nth v 0)))))
+        (if (nil? v) nil (recur (+ j 1) (vs.analyzer/reader-accum-push a (form-nth v 0)))))
       a)))
 (defn mx-dl-spread [x ps from]                    ;; concat's args: each folds to a seq form, their elements in order
-  (loop [j from a (reader-accum-new)]
+  (loop [j from a (vs.analyzer/reader-accum-new)]
     (if (< j (form-count x))
       (let [v (mx-dl-fold (form-nth x j) ps)
             c (if (nil? v) nil (form-nth v 0))]
@@ -22609,11 +22608,11 @@
     (not (form-list? x)) (mx-args1 x)                                     ;; a literal
     (= 0 (form-count x)) (mx-args1 x)
     (mx-sym-named? (form-nth x 0) "quote") (mx-args1 (form-nth x 1))
-    (mx-dl-core? (form-nth x 0) "list") (let [a (mx-dl-items x ps 1)] (if (nil? a) nil (mx-args1 (make-list a))))
+    (mx-dl-core? (form-nth x 0) "list") (let [a (mx-dl-items x ps 1)] (if (nil? a) nil (mx-args1 (vs.analyzer/make-list a))))
     (mx-dl-core? (form-nth x 0) "seq") (mx-dl-fold (form-nth x 1) ps)
-    (mx-dl-core? (form-nth x 0) "concat") (let [a (mx-dl-spread x ps 1)] (if (nil? a) nil (mx-args1 (make-list a))))
+    (mx-dl-core? (form-nth x 0) "concat") (let [a (mx-dl-spread x ps 1)] (if (nil? a) nil (mx-args1 (vs.analyzer/make-list a))))
     (mx-dl-core? (form-nth x 0) "vec")
-      (let [v (mx-dl-fold (form-nth x 1) ps)] (if (nil? v) nil (mx-args1 (make-vector (mx-acc-from (form-nth v 0) 0 (form-count (form-nth v 0)))))))
+      (let [v (mx-dl-fold (form-nth x 1) ps)] (if (nil? v) nil (mx-args1 (vs.analyzer/make-vector (mx-acc-from (form-nth v 0) 0 (form-count (form-nth v 0)))))))
     (mx-dl-core? (form-nth x 0) "set")
       (let [v (mx-dl-fold (form-nth x 1) ps)] (if (nil? v) nil (mx-args1 (vs.reader-host/makeSet (mx-acc-from (form-nth v 0) 0 (form-count (form-nth v 0)))))))
     (and (mx-dl-core? (form-nth x 0) "apply") (mx-dl-core? (form-nth x 1) "hash-map"))
@@ -22655,7 +22654,7 @@
             (if (and (not (nil? dk)) (form-list? r) (> (form-count r) 2) (mx-sym-named? (form-nth r 0) "def")
                      (reader-symbol? (form-nth r 1)))
               (mx-fold-defn-named x r (= dk "defn-"))
-              (make-list (accumulator-2 (reader-symbol "quote") r))))
+              (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") r))))
           nil))
       nil)))
 ;; a quoted (defn …) / (defn- …) folded: Clojure's defn expansion names its def with the defn's metadata — :arglists
@@ -22677,14 +22676,14 @@
   (let [mf (defn-meta-form x private?)   ;; (clojure.core/merge {:arglists (quote …)} …): each map quoted, as data
         qm (loop [i 1 a (accumulator-1 (vs.reader-host/sym "merge" "clojure.core"))]
              (if (< i (form-count mf))
-               (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (reader-symbol "quote") (form-nth mf i)))))
+               (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (form-nth mf i)))))
                a))]
-    (make-list (accumulator-4 (vs.reader-host/sym "list*" "clojure.core")
-                              (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 0)))
-                              (make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
-                                                        (make-list (accumulator-2 (reader-symbol "quote") (form-nth r 1)))
-                                                        (make-list qm)))
-                              (make-list (accumulator-2 (reader-symbol "quote") (mx-list-from r 2)))))))
+    (vs.analyzer/make-list (accumulator-4 (vs.reader-host/sym "list*" "clojure.core")
+                              (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (form-nth r 0)))
+                              (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "with-meta" "clojure.core")
+                                                        (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (form-nth r 1)))
+                                                        (vs.analyzer/make-list qm)))
+                              (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (mx-list-from r 2)))))))
 
 ;; ══ SYNTAX-QUOTE, as Clojure's reader expands it (UP1 D3) ════════════════════════════════════════════════════════
 ;; `x expands to the form that builds x: a symbol to (quote <resolved>) — a special form or & bare, foo# a gensym shared
@@ -22709,7 +22708,7 @@
       (= n "while") (= n "memfn") (= n "..") (= n "with-redefs") (= n "with-bindings") (= n "with-in-str")
       (= n "refer-clojure") (= n "import") (= n "gen-class") (= n "defstruct") (= n "definline") (= n "unquote")
       (= n "unquote-splicing")))
-(defn sq-core? [n] (or (core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
+(defn sq-core? [n] (or (vs.analyzer/core-var? n) (not (nil? (lookup-macro n))) (special-form-name? n) (sq-core-macro? n)))
 (defn sq-split-qualified [q]                      ;; "a.b/c" -> the symbol a.b/c
   (let [i (str-last-slash q)]
     (if (> i 0) (vs.reader-host/sym (substring-from q (+ i 1)) (vs.core/byte-subs q 0 i)) (vs.reader-host/sym q nil))))
@@ -22728,7 +22727,7 @@
         hit (loop [i 0] (if (< i k) (if (= (form-nth gs i) n) (form-nth gs (+ i 1)) (recur (+ i 2))) nil))]
     (if (nil? hit)
       (let [s (vs.reader-host/sym (str (vs.core/byte-subs n 0 (- (string-length n) 1)) "__" (mx-next-n) "__auto__") nil)]
-        (reader-accum-push (reader-accum-push gs n) s)
+        (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push gs n) s)
         s)
       hit)))
 (defn sq-symbol [sym scope ns gs]
@@ -22754,16 +22753,16 @@
 (defn sq-nested? [x] (sq-marker? x "syntax-quote"))
 (defn sq-parts [f scope ns gs]                    ;; Clojure's sqExpandList: (list <x>) per element, a splice its form
   (let [n (form-count f)]
-    (loop [i 0 a (reader-accum-new)]
+    (loop [i 0 a (vs.analyzer/reader-accum-new)]
       (if (< i n)
         (let [x (form-nth f i)]
-          (recur (+ i 1) (reader-accum-push a (if (sq-splice? x)
+          (recur (+ i 1) (vs.analyzer/reader-accum-push a (if (sq-splice? x)
                                                   (form-nth x 1)
-                                                  (make-list (accumulator-2 (vs.reader-host/sym "list" "clojure.core") (sq-expand x scope ns gs)))))))
+                                                  (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "list" "clojure.core") (sq-expand x scope ns gs)))))))
         a))))
 (defn sq-concat [f scope ns gs]                   ;; (seq (concat part…)): LispReader.syntaxQuote's own form
-  (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
-    (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "concat" "clojure.core")) (make-list (sq-parts f scope ns gs)) 0 (form-count f))))))
+  (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core")
+    (vs.analyzer/make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "concat" "clojure.core")) (vs.analyzer/make-list (sq-parts f scope ns gs)) 0 (form-count f))))))
 ;; a syntax-quote template's def names, interned as the template is processed
 ;; (sq-intern!, called from sq-expand): Clojure's syntax-quote interns the name
 ;; of a def form inside the template, so the var exists — unbound — when the
@@ -22790,8 +22789,8 @@
       (cond
     (sq-unquote? form) (form-nth form 1)
     (sq-splice? form) (mx-err "splice not in list")
-    (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (reader-accum-new)) scope ns gs)
-    (reader-symbol? form) (make-list (accumulator-2 (reader-symbol "quote") (sq-symbol form scope ns gs)))
+    (sq-nested? form) (sq-expand (sq-expand (form-nth form 1) scope ns (vs.analyzer/reader-accum-new)) scope ns gs)
+    (reader-symbol? form) (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") (sq-symbol form scope ns gs)))
     ;; THE COLLECTIONS, AS CLOJURE'S READER WRITES THEM (LispReader.SyntaxQuoteReader.syntaxQuote, 1.12.0 :1089-1117; the
     ;; macro lane, 2026-11-17): a list is `(seq (concat part…))` — every element its own `(list x)` part, a splice its
     ;; form (sqExpandList) — and never a `(list …)` call, so its value is a seq as Clojure's is; a vector `(apply vector
@@ -22801,16 +22800,16 @@
     ;; spliceless list `(list …)`, a vector `(vec …)`, a set `(set (list …))`, a map a map literal.
     (form-list? form)
       (if (= 0 (form-count form))
-        (make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
+        (vs.analyzer/make-list (accumulator-1 (vs.reader-host/sym "list" "clojure.core")))
         (sq-concat form scope ns gs))
     (form-vector? form)
-      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "vector" "clojure.core") (sq-concat form scope ns gs)))
+      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "vector" "clojure.core") (sq-concat form scope ns gs)))
     (form-set? form)
-      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-set" "clojure.core") (sq-concat form scope ns gs)))
+      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-set" "clojure.core") (sq-concat form scope ns gs)))
     (form-map? form)
-      (make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
+      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "apply" "clojure.core") (vs.reader-host/sym "hash-map" "clojure.core") (sq-concat form scope ns gs)))
     (or (string-form? form) (keyword-form? form) (__vs-isNumberForm form) (vs.core/rt-char? form)) form
-    :else (make-list (accumulator-2 (reader-symbol "quote") form)))))
+    :else (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") form)))))
 ;; does x hold a syntax-quote anywhere (so sq-normalize has something to expand)
 (defn sq-has? [x]
   (cond
@@ -22823,14 +22822,14 @@
 (defn sq-normalize [x ns]
   (cond
     (not (sq-has? x)) x
-    (sq-nested? x) (sq-expand (form-nth x 1) nil ns (reader-accum-new))
-    (form-list? x) (make-list (sq-normalize-acc x ns))
-    (form-vector? x) (make-vector (sq-normalize-acc x ns))
+    (sq-nested? x) (sq-expand (form-nth x 1) nil ns (vs.analyzer/reader-accum-new))
+    (form-list? x) (vs.analyzer/make-list (sq-normalize-acc x ns))
+    (form-vector? x) (vs.analyzer/make-vector (sq-normalize-acc x ns))
     (form-map? x) (reader-map (sq-normalize-acc x ns))
     :else (vs.reader-host/makeSet (sq-normalize-acc x ns))))
 (defn sq-normalize-acc [x ns]
   (let [n (form-count x)]
-    (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (sq-normalize (form-nth x i) ns))) a))))
+    (loop [i 0 a (vs.analyzer/reader-accum-new)] (if (< i n) (recur (+ i 1) (vs.analyzer/reader-accum-push a (sq-normalize (form-nth x i) ns))) a))))
 
 ;; ── TOP-LEVEL require · use · refer · alias · in-ns (UP1 C2; the operator's ruling of 2026-10-06: top-level require
 ;; fully, in every artifact) ──
@@ -22874,7 +22873,7 @@
 (defn ns-load-form [nm ctx]
   (if (string-starts-with? nm "vs.")
     nil
-    (make-list (accumulator-6 (vs.reader-host/sym "prog-h-ns-load!" "vs.core") nm   ;; six items: the head and prog-h-ns-load!'s five args (f572563f2 wrote accumulator-5 — "Wrong number of args (6)" on every ns form; binding-door lane, 2026-10-24)
+    (vs.analyzer/make-list (accumulator-6 (vs.reader-host/sym "prog-h-ns-load!" "vs.core") nm   ;; six items: the head and prog-h-ns-load!'s five args (f572563f2 wrote accumulator-5 — "Wrong number of args (6)" on every ns form; binding-door lane, 2026-10-24)
                               (if (nil? ctx) "" (vs.analyzer-scope/nsc-aliases-text ctx))
                               (if (nil? ctx) "" (vs.analyzer-scope/nsc-excludes-text ctx))
                               (if (nil? ctx) "" (vs.analyzer-scope/nsc-refers-text ctx))
@@ -22924,7 +22923,7 @@
 ;; top-level require / use (or an ns form's clause) loaded, so find-ns / the-ns answer them
 ;; (UP1 ns-reflection unit: c2331)
 (defn ns-libs-form [names]
-  (make-list (accumulator-2 (vs.reader-host/sym "prog-h-ns-load-libs!" "vs.core")
+  (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-ns-load-libs!" "vs.core")
                             (loop [i 0 out ""]
                               (if (< i (count names))
                                 (recur (+ i 1) (str out (if (= out "") "" " ") (nth names i)))
@@ -22988,7 +22987,7 @@
                   :else nil)]
     (if (or (nil? tgt) (= tgt "clojure.core") (not (nil? (vs.analyzer-scope/carried-publics tgt))))
       nil
-      (make-list (accumulator-5 (vs.reader-host/sym "prog-h-use!" "vs.core") cur tgt
+      (vs.analyzer/make-list (accumulator-5 (vs.reader-host/sym "prog-h-use!" "vs.core") cur tgt
                                 (if (form-vector? spec) (ns-names-text (vs.analyzer-scope/spec-opt spec "only")) "")
                                 (if (form-vector? spec) (ns-names-text (vs.analyzer-scope/spec-opt spec "exclude")) ""))))))
 
@@ -23035,7 +23034,7 @@
                    nil)]
           (if (reader-symbol? q1)
             (let [nm (vs.analyzer-scope/ns-qual-name q1)]
-              (make-list (accumulator-3 (reader-symbol "do")
+              (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do")
                                         (ns-load-form nm
                                                       (vs.analyzer-scope/nsc-registered nm))
                                         f)))
@@ -23046,15 +23045,15 @@
         (or (= op "require") (= op "use") (= op "refer"))
         (let [libs (if (= op "refer") [] (ns-op-lib-names form))]
           (if (= 0 (count libs))
-            (make-list (accumulator-3 (reader-symbol "do") f
+            (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do") f
                                       (ns-load-form (vs.analyzer-scope/nsc-name ns)
                                                     ns)))
-            (make-list (accumulator-4 (reader-symbol "do") f
+            (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "do") f
                                       (ns-load-form (vs.analyzer-scope/nsc-name ns)
                                                     ns)
                                       (ns-libs-form libs)))))
         (= op "alias")
-        (make-list (accumulator-3 (reader-symbol "do") f
+        (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "do") f
                                   (ns-load-form (vs.analyzer-scope/nsc-name ns)
                                                 ns)))
         :else f))))
@@ -23089,8 +23088,8 @@
       (not (nil? (vs.analyzer-scope/nsc-registered nm)))))
 ;; (throw (vs.core/prog-h-throwable "<class>" "<message>")) — a raise of the JDK's class (UP1 A3's model)
 (defn ns-op-throw [cls msg]
-  (make-list (accumulator-2 (reader-symbol "throw")
-                            (make-list (accumulator-3 (vs.reader-host/sym "prog-h-throwable" "vs.core") cls msg)))))
+  (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "throw")
+                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-throwable" "vs.core") cls msg)))))
 ;; the raise a namespace with no source meets: its classpath name a/b_c for a.b-c, the name Clojure's loader looks for
 (defn ns-op-unlocated [nm]
   (let [n (string-length nm)
@@ -23188,10 +23187,10 @@
         q1 (if (> n 1) (vs.analyzer-scope/quoted-form (form-nth form 1)) nil)]
     (cond
       (= op "in-ns")
-        (make-list (accumulator-2 (vs.reader-host/sym "prog-h-in-ns" "vs.core")
+        (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-in-ns" "vs.core")
                                   (if (and (= n 2) (reader-symbol? q1))
                                     (vs.analyzer-scope/ns-qual-name q1)
-                                    (make-list (accumulator-2 (vs.reader-host/sym "name" "clojure.core")
+                                    (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "name" "clojure.core")
                                                               (if (> n 1) (form-nth form 1) nil))))))
       (= op "alias")
         (let [lib (if (> n 2) (vs.analyzer-scope/quoted-form (form-nth form 2)) nil)]
@@ -23281,8 +23280,8 @@
                 (= e nq) false
                 :else (recur (- i 1))))))))))
 (defn lu-add-fresh! [s]
-  (if (nil? @lu-fresh) (reset! lu-fresh (reader-accum-new)) nil)
-  (reader-accum-push @lu-fresh s)
+  (if (nil? @lu-fresh) (reset! lu-fresh (vs.analyzer/reader-accum-new)) nil)
+  (vs.analyzer/reader-accum-push @lu-fresh s)
   nil)
 
 (defn lu-max [a b] (if (> a b) a b))
@@ -23454,8 +23453,8 @@
                 :else (recur (- j 1))))))))))
 
 (defn lu-noret-push! [e]
-  (if (nil? @lu-noret) (reset! lu-noret (reader-accum-new)) nil)
-  (reader-accum-push @lu-noret e)
+  (if (nil? @lu-noret) (reset! lu-noret (vs.analyzer/reader-accum-new)) nil)
+  (vs.analyzer/reader-accum-push @lu-noret e)
   nil)
 
 ;; the notes of one fixed arity: params vector pv, its body f[from…] (the last form its tail)
@@ -23658,14 +23657,14 @@
   (let [n (js-length xs)]
     (loop [i 0 a a]
       (if (< i n)
-        (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (vs.reader-host/sym "rt-drop-own" "vs.core") (lu-sym (js-nth xs i))))))
+        (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-drop-own" "vs.core") (lu-sym (js-nth xs i))))))
         a))))
 ;; (do (rt-drop-own x) … v): v reads no dropped name (a constant, nil, another local)
-(defn lu-then [xs v] (make-list (reader-accum-push (lu-drops-onto (accumulator-1 (lu-sym "do")) xs) v)))
+(defn lu-then [xs v] (vs.analyzer/make-list (vs.analyzer/reader-accum-push (lu-drops-onto (accumulator-1 (lu-sym "do")) xs) v)))
 ;; (let* [lu__retK v] (rt-drop-own x) … lu__retK): v is evaluated before the drops
 (defn lu-after [v xs k]
   (let [g (lu-sym (str "lu__ret" k))]
-    (make-list (reader-accum-push (lu-drops-onto (accumulator-2 (lu-sym "let*") (make-vector (accumulator-2 g v))) xs) g))))
+    (vs.analyzer/make-list (vs.analyzer/reader-accum-push (lu-drops-onto (accumulator-2 (lu-sym "let*") (vs.analyzer/make-vector (accumulator-2 g v))) xs) g))))
 ;; a binding vector whose targets bind none of xs
 (defn lu-binds-any? [bv xs]
   (let [n (form-count bv)]
@@ -23678,17 +23677,17 @@
     (if (= k 0)
       (lu-then xs f)
       (let [base (mx-next-n)
-            r (loop [j 1 bs (reader-accum-new) args (accumulator-1 (form-nth f 0))]
+            r (loop [j 1 bs (vs.analyzer/reader-accum-new) args (accumulator-1 (form-nth f 0))]
                 (if (< j n)
                   (if (<= j k)
                     (let [t (lu-sym (str "lu__a" base "_" j))]
-                      (recur (+ j 1) (reader-accum-push (reader-accum-push bs t) (form-nth f j)) (reader-accum-push args t)))
-                    (recur (+ j 1) bs (reader-accum-push args (form-nth f j))))
+                      (recur (+ j 1) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push bs t) (form-nth f j)) (vs.analyzer/reader-accum-push args t)))
+                    (recur (+ j 1) bs (vs.analyzer/reader-accum-push args (form-nth f j))))
                   (accumulator-2 bs args)))]
-        (make-list (reader-accum-push (lu-drops-onto (accumulator-2 (lu-sym "let*") (make-vector (js-nth r 0))) xs)
-                                      (make-list (js-nth r 1))))))))
+        (vs.analyzer/make-list (vs.analyzer/reader-accum-push (lu-drops-onto (accumulator-2 (lu-sym "let*") (vs.analyzer/make-vector (js-nth r 0))) xs)
+                                      (vs.analyzer/make-list (js-nth r 1))))))))
 ;; (head … last) with last replaced by l
-(defn lu-with-last [f l] (make-list (reader-accum-push (mx-acc-onto (reader-accum-new) f 0 (- (form-count f) 1)) l)))
+(defn lu-with-last [f l] (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (vs.analyzer/reader-accum-new) f 0 (- (form-count f) 1)) l)))
 ;; f, a tail of a body that holds its loop's recur, with the drops of xs at each of its own tails; nil when a tail
 ;; cannot be read (the drop is then not made: leak over use-after-free)
 (defn lu-push [f xs ns scope]
@@ -23705,30 +23704,30 @@
             nil
             (let [a (lu-push (form-nth f 2) xs ns scope)
                   b (lu-push (if (> n 3) (form-nth f 3) nil) xs ns scope)]
-              (if (or (nil? a) (nil? b)) nil (make-list (accumulator-4 (form-nth f 0) (form-nth f 1) a b)))))
+              (if (or (nil? a) (nil? b)) nil (vs.analyzer/make-list (accumulator-4 (form-nth f 0) (form-nth f 1) a b)))))
         (or (= hn "when") (= hn "when-not"))
           (if (< n 3)
             nil
             (let [l (lu-push (form-nth f (- n 1)) xs ns scope)]
               (if (nil? l)
                 nil
-                (let [body (make-list (reader-accum-push (mx-acc-onto (accumulator-1 (lu-sym "do")) f 2 (- n 1)) l))
+                (let [body (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-1 (lu-sym "do")) f 2 (- n 1)) l))
                       none (lu-then xs nil)]
                   (if (= hn "when")
-                    (make-list (accumulator-4 (lu-sym "if") (form-nth f 1) body none))
-                    (make-list (accumulator-4 (lu-sym "if") (form-nth f 1) none body)))))))
+                    (vs.analyzer/make-list (accumulator-4 (lu-sym "if") (form-nth f 1) body none))
+                    (vs.analyzer/make-list (accumulator-4 (lu-sym "if") (form-nth f 1) none body)))))))
         (= hn "cond")
           (if (= 1 (bit-and (- n 1) 1))
             nil
             (let [r (loop [j 1 a (accumulator-1 (form-nth f 0))]
                       (if (< j n)
                         (let [e (lu-push (form-nth f (+ j 1)) xs ns scope)]
-                          (if (nil? e) nil (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth f j)) e))))
+                          (if (nil? e) nil (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth f j)) e))))
                         a))]
               (cond
                 (nil? r) nil
-                (let [t (form-nth f (- n 2))] (or (reader-keyword? t) (= t true))) (make-list r)
-                :else (make-list (reader-accum-push (reader-accum-push r true) (lu-then xs nil))))))
+                (let [t (form-nth f (- n 2))] (or (reader-keyword? t) (= t true))) (vs.analyzer/make-list r)
+                :else (vs.analyzer/make-list (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push r true) (lu-then xs nil))))))
         (= hn "case")
           (if (< n 3)
             nil
@@ -23737,12 +23736,12 @@
                   r (loop [j 2 a (accumulator-2 (form-nth f 0) (form-nth f 1))]
                       (if (< j end)
                         (let [e (lu-push (form-nth f (+ j 1)) xs ns scope)]
-                          (if (nil? e) nil (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth f j)) e))))
+                          (if (nil? e) nil (recur (+ j 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth f j)) e))))
                         a))]
               (cond
                 (nil? r) nil
-                dflt (let [d (lu-push (form-nth f (- n 1)) xs ns scope)] (if (nil? d) nil (make-list (reader-accum-push r d))))
-                :else (make-list r))))
+                dflt (let [d (lu-push (form-nth f (- n 1)) xs ns scope)] (if (nil? d) nil (vs.analyzer/make-list (vs.analyzer/reader-accum-push r d))))
+                :else (vs.analyzer/make-list r))))
         (or (= hn "let") (= hn "let*"))
           (let [bv (if (> n 1) (form-nth f 1) nil)]
             (if (or (< n 3) (not (form-vector? bv)) (lu-binds-any? bv xs))
@@ -23754,7 +23753,7 @@
               nil
               (let [a (lu-push (form-nth f 2) xs ns scope)
                     b (lu-push (if (> n 3) (form-nth f 3) nil) xs ns scope)]
-                (if (or (nil? a) (nil? b)) nil (make-list (accumulator-4 (form-nth f 0) bv a b))))))
+                (if (or (nil? a) (nil? b)) nil (vs.analyzer/make-list (accumulator-4 (form-nth f 0) bv a b))))))
         (or (= hn "when-let") (= hn "when-some"))
           (let [bv (if (> n 1) (form-nth f 1) nil)]
             (if (or (< n 3) (not (form-vector? bv)) (lu-binds-any? bv xs))
@@ -23762,8 +23761,8 @@
               (let [l (lu-push (form-nth f (- n 1)) xs ns scope)]
                 (if (nil? l)
                   nil
-                  (make-list (accumulator-4 (lu-sym (if (= hn "when-let") "if-let" "if-some")) bv
-                                            (make-list (reader-accum-push (mx-acc-onto (accumulator-1 (lu-sym "do")) f 2 (- n 1)) l))
+                  (vs.analyzer/make-list (accumulator-4 (lu-sym (if (= hn "when-let") "if-let" "if-some")) bv
+                                            (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-1 (lu-sym "do")) f 2 (- n 1)) l))
                                             (lu-then xs nil)))))))
         :else nil))))
 
@@ -23787,26 +23786,26 @@
       nil
       ;; expand plain destructuring vectors over a fresh init into a named temp + nth reads
       (let [k (mx-next-n)
-            nb (loop [i 0 acc (reader-accum-new)]
+            nb (loop [i 0 acc (vs.analyzer/reader-accum-new)]
                  (if (< (+ i 1) bn)
                    (let [t (form-nth bv i) v (form-nth bv (+ i 1))]
                      (if (and (lu-plain-vec? t) (lu-fresh-at? bv i ns scope))
                        (let [tmp (lu-sym (str "lu__d" k "_" i))
-                             a2 (reader-accum-push (reader-accum-push acc tmp) v)
+                             a2 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc tmp) v)
                              m (form-count t)]
                          (recur (+ i 2)
                                 (loop [j 0 a a2]
                                   (if (< j m)
                                     (recur (+ j 1)
-                                           (reader-accum-push (reader-accum-push a (form-nth t j))
-                                                              (make-list (reader-accum-push (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") tmp j) nil))))
+                                           (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth t j))
+                                                              (vs.analyzer/make-list (vs.analyzer/reader-accum-push (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") tmp j) nil))))
                                     a))))
-                       (recur (+ i 2) (reader-accum-push (reader-accum-push acc t) v))))
+                       (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc t) v))))
                    acc))
             nbn (js-length nb)
             ;; the bindings to drop: fresh, every later use a read, the name not bound again
             _e (reset! lu-encl form)
-            drops (loop [i 0 d (reader-accum-new)]
+            drops (loop [i 0 d (vs.analyzer/reader-accum-new)]
                     (if (< (+ i 1) nbn)
                       (let [t (js-nth nb i) v (js-nth nb (+ i 1))]
                         (if (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (lu-fresh-form? v ns scope)
@@ -23817,7 +23816,7 @@
                                           (recur (+ j 2) (lu-max u (if (lu-x? (js-nth nb j) x) 2 (lu-use (js-nth nb (+ j 1)) x ns scope false nil))))
                                           u))
                                 body (lu-use-from form 2 x ns scope nil)]
-                            (recur (+ i 2) (if (< (lu-max later body) 2) (reader-accum-push d x) d)))
+                            (recur (+ i 2) (if (< (lu-max later body) 2) (vs.analyzer/reader-accum-push d x) d)))
                           (recur (+ i 2) d)))
                       d))
             _e2 (reset! lu-encl nil)]
@@ -23825,12 +23824,12 @@
           nil
           (let [tail (if (lu-body-has-recur? form 2)
                        (lu-push (form-nth form (- n 1)) drops ns scope)
-                       (lu-after (make-list (mx-acc-onto (accumulator-1 (lu-sym "do")) form 2 n)) drops k))]
+                       (lu-after (vs.analyzer/make-list (mx-acc-onto (accumulator-1 (lu-sym "do")) form 2 n)) drops k))]
             (cond
               (nil? tail) nil
               (lu-body-has-recur? form 2)
-                (make-list (reader-accum-push (mx-acc-onto (accumulator-2 (form-nth form 0) (make-vector nb)) form 2 (- n 1)) tail))
-              :else (make-list (accumulator-3 (form-nth form 0) (make-vector nb) tail)))))))))
+                (vs.analyzer/make-list (vs.analyzer/reader-accum-push (mx-acc-onto (accumulator-2 (form-nth form 0) (vs.analyzer/make-vector nb)) form 2 (- n 1)) tail))
+              :else (vs.analyzer/make-list (accumulator-3 (form-nth form 0) (vs.analyzer/make-vector nb) tail)))))))))
 
 ;; ── A2: the loop rewrite — nil when nothing is superseded ──
 (defn lu-rw-recur [f ps xs]   ;; ps / xs: accumulators of the positions and their names
@@ -23846,18 +23845,18 @@
             (let [arg (form-nth f j)
                   w (loop [k 0] (if (< k (js-length ps)) (if (= (js-nth ps k) (- j 1)) k (recur (+ k 1))) -1))]
               (recur (+ j 1)
-                     (reader-accum-push a (if (and (>= w 0) (form-list? arg) (> (form-count arg) 1) (lu-hn arg) (lu-sup-op? (lu-hn arg)))
-                                            (make-list (accumulator-3 (vs.reader-host/sym "rt-supersede" "vs.core") (lu-sym (js-nth xs w)) arg))
+                     (vs.analyzer/reader-accum-push a (if (and (>= w 0) (form-list? arg) (> (form-count arg) 1) (lu-hn arg) (lu-sup-op? (lu-hn arg)))
+                                            (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "rt-supersede" "vs.core") (lu-sym (js-nth xs w)) arg))
                                             arg))))
-            (make-list a)))
-        (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (lu-rw-recur (form-nth f j) ps xs))) (make-list a)))))))
+            (vs.analyzer/make-list a)))
+        (loop [j 0 a (vs.analyzer/reader-accum-new)] (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (lu-rw-recur (form-nth f j) ps xs))) (vs.analyzer/make-list a)))))))
 (defn lu-loop-form [form ns scope]
   (let [bv (form-nth form 1)
         bn (form-count bv)
         n (form-count form)]
     (if (not (lu-body-has-recur? form 2))
       nil
-      (let [r (loop [i 0 p 0 ps (reader-accum-new) xs (reader-accum-new)]   ;; p: the pair's position (i / 2, counted: the corpus has no quot)
+      (let [r (loop [i 0 p 0 ps (vs.analyzer/reader-accum-new) xs (vs.analyzer/reader-accum-new)]   ;; p: the pair's position (i / 2, counted: the corpus has no quot)
                 (if (< (+ i 1) bn)
                   (let [t (form-nth bv i) v (form-nth bv (+ i 1))]
                     (if (and (reader-symbol? t) (lu-fresh-at? bv i ns scope))
@@ -23868,7 +23867,7 @@
                                       u))
                             body (loop [j 2 u 0] (if (< j n) (recur (+ j 1) (lu-max u (lu-use (form-nth form j) x ns scope (= j (- n 1)) p))) u))]
                         (if (< (lu-max later body) 2)
-                          (recur (+ i 2) (+ p 1) (reader-accum-push ps p) (reader-accum-push xs x))
+                          (recur (+ i 2) (+ p 1) (vs.analyzer/reader-accum-push ps p) (vs.analyzer/reader-accum-push xs x))
                           (recur (+ i 2) (+ p 1) ps xs)))
                       (recur (+ i 2) (+ p 1) ps xs)))
                   (accumulator-2 ps xs)))
@@ -23876,12 +23875,12 @@
         (if (= (js-length ps) 0)
           nil
           (loop [j 2 a (accumulator-2 (form-nth form 0) bv)]
-            (if (< j n) (recur (+ j 1) (reader-accum-push a (lu-rw-recur (form-nth form j) ps xs))) (make-list a))))))))
+            (if (< j n) (recur (+ j 1) (vs.analyzer/reader-accum-push a (lu-rw-recur (form-nth form j) ps xs))) (vs.analyzer/make-list a))))))))
 
 ;; ── C2: a statement whose value is fresh is dropped where it is made ──
 (defn lu-stmt-form [f ns scope]
   (if (lu-fresh-form? f ns scope)
-    (make-list (accumulator-2 (vs.reader-host/sym "rt-drop-own" "vs.core") f))
+    (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "rt-drop-own" "vs.core") f))
     f))
 
 ;; ── C3: a map / set literal built at run time, through the row that owns its input vector — nil for a literal of
@@ -23889,6 +23888,6 @@
 (defn lu-literal-form [form set?]
   (if (lu-live-lit? form)
     (let [n (form-count form)]
-      (make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
-                                (if (= n 0) nil (make-vector (mx-acc-onto (reader-accum-new) form 0 n))))))
+      (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
+                                (if (= n 0) nil (vs.analyzer/make-vector (mx-acc-onto (vs.analyzer/reader-accum-new) form 0 n))))))
     nil))

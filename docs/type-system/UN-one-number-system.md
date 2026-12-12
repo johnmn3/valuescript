@@ -718,9 +718,15 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
    model, not a dialect.
 2. **`declare` in the corpus.** A marked ns's `declare` makes no var (`vs-declare-lang`, analyzer.vs 2031-2041: 2,606
    names declared in the corpus; 488 of core.vs's name rows the link serves without a def; with vars, `(println "hi")`
-   linked 498,417 B against 291,695 B). **Recommend:** keep Clojure's `declare` everywhere; the analyzer resolves a
-   link-served name from the link's own registry (the `;;@arity` rows) with no declare, and those 488 declares are
-   deleted from core.vs in N.6. The `println` link size is the gate (no growth).
+   linked 498,417 B against 291,695 B). **Ruled** (C, 2026-12-12 4:53 AM ET, option (a) of §N.6 item 2): keep
+   Clojure's `declare` everywhere. A name the link serves with no def (a ground row, a kernel export, a HOST arm, a
+   name-throwing stub) is spelled qualified, `<ns>/<name>`, at each use: the qualified arm makes the var node the
+   declare made, with no declare and no kernel change. A `__vs` name stays bare: `unresolved-served?` serves it by its
+   tail. The declares go in the same commit as their sites: 595 names (core.vs 555, analyzer.vs 25, jit_wasm.vs 6,
+   analyzer_scope.vs 4, backend.vs 3, runtime_abi.vs 2) and 13,350 sites spelled. The first draft resolved them "from
+   the link's own registry (the `;;@arity` rows)": measured, 0 of core's 555 are `;;@arity` rows, and analysis cannot
+   query the registry. The rewrite's gate: every rewritten form compiles to the same module bytes. The `println` link
+   size is L2's gate (no growth).
 3. **Def metadata** (`user-def-meta?`, analyzer.vs 1962-1979): a marked ns's defs carry none, because a program that
    linked a shim namespace paid for each (c0343 124 → 248 ms). **Recommend:** every def gets Clojure's metadata, built
    lazily from the record when `meta` asks for it (`core.vs`'s `meta` already builds `{:ns :name}` from the name, per
@@ -2151,3 +2157,54 @@ edit below is static reading against the census rows
     runtime_abi and wasm_builder. These are forward declares (`comm -12` of the declare and def sets). Under Clojure's
     `declare` each one makes a var that its def then binds. What they add to the `println` link is L2's gate to
     measure; it is not measured here.
+
+### N.6 item 2, Q2, 2026-12-12 (5:02 – 5:50 AM ET): the link-served names spelled qualified, on `ts/unit-n-n4`
+
+- **C's answers (4:53 AM ET).**
+  - Q2: option (a). Its gate: every rewritten form compiles to the same module bytes. Each declare is deleted in the
+    same commit as its sites, and §7 Q2's "the link's own registry" sentence is amended in that commit.
+  - Q3: eager for every namespace, with c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is part of
+    L2.
+  - Item 3: check-member-arity's list fix goes with its measurement, and chain's marker fatal is retired in its own
+    commit. Batch 50 had been pushed (5:02) before I read this and folded the fatal's drop; 784ae0a1f restores the
+    fatal (see above).
+- **The two restated files still running at batch 50** (pair 95a011ef): `attestation_test` `VS-TEST: files=1 pass=1
+  fail=0 walled=0`, rc=0 (it ended 5:04:51 AM ET); `merkle_sorted_test` below.
+- **`merkle_sorted_test`, open** (C, 5:14: not batch 50's).
+  - Provenance: pair 95a011effe3a3f6b (the main checkout's `bin/vs test`).
+  - Restated (ts/unit-n-n4 a4c25f5a8): rc=124 at the run's 400 s bound, 4:57 – 5:04 AM ET.
+  - Unchanged marked (ts/unit-n fe9c73c89): rc=124 at 300 s, 5:05 – 5:10 AM ET.
+  - Its own header asks 120 s. The cause is not measured.
+- **The rewrite.** Each name a file declares and never defines is a name the link serves: a ground row, a kernel
+  export, a HOST arm, or a name-throwing stub. It is now spelled `<ns>/<name>` at every use, and its declare is gone.
+  - Counted by the file's top-level `declare` and def-like forms:
+
+    | file | names deleted from its declares | sites spelled | names used |
+    | --- | ---: | ---: | ---: |
+    | core.vs | 555 | 9,817 | 498 |
+    | analyzer.vs | 25 | 3,351 | 23 |
+    | jit_wasm.vs | 6 | 174 | 6 |
+    | analyzer_scope.vs | 4 | 4 | 4 |
+    | backend.vs | 3 | 3 | 1 |
+    | runtime_abi.vs | 2 | 1 | 1 |
+    | **total** | **595** | **13,350** | |
+
+  - The tool was a scratch token scanner, an editing tool kept out of the tree. It rewrites a bare token outside
+    strings, comments, char literals and the ns form. It leaves quoted data alone and reports it: 0 sites were inside a
+    quote or a syntax-quote. A `__vs` name stays bare (`unresolved-served?` serves it by its tail, the var node the
+    declare made): `__vs-long-overflow-throw?`, `__vs-session-exec?` ×2, `__vs-lit-intern`.
+  - Why the node is the same: a declared bare name resolves at `nsc-resolve` (the namespace's def → `<ns>/<name>`).
+    The qualified name takes the qualified arm (analyzer.vs 215–239; `java-static-name` answers plain `<ns>/<name>` in a
+    `vs.` namespace). Both go through `num-full-name`, `text-full-name` and `subs-call-name` on the same string.
+  - Comments that described the deleted declares now say the names are spelled qualified: core.vs's header and its
+    head comment, analyzer.vs ×2, analyzer_scope.vs, jit_wasm.vs, runtime_abi.vs and backend.vs ×3.
+- **The gate** (`vs build mint --serial --builder 95a011effe3a3f6b`, the six files at 784ae0a1f, then rewritten):
+  - Before: 6,457 definitions and 20,028 stamps, check `stale 0 · doubled 0`. Wall 1,024.4 s (5:10:32 AM ET on), which
+    includes the build tool's one compile; the sessions' wall-sum was 848.1 s.
+  - After: 5:31:14 – 5:47:26 AM ET, 6,457 definitions. Its check reads `stale 2,776`, each line "its span matches no
+    form of the current source": the check reads the tree, which still held the unrewritten source. They are exactly
+    the 2,776 records whose `span` line changed, i.e. the rewritten forms.
+  - **The comparison:** 6,457 records on each side, 6,457 equal, 0 differ, 0 missing, 0 extra. Equal means the
+    `name`, `module`, `leaf` and `layout` lines, the `deps` file and every `.wasm` are byte for byte the same. So every
+    one of the 2,776 rewritten forms compiles to the same module bytes. GREEN.
+

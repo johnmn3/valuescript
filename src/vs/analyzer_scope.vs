@@ -47,7 +47,7 @@
 ;; file. These four are ground leg rows (ground.json: reader-symbol-meta u.f1 $symm,
 ;; scope-frame-abs u.f1 $sfabs, ns-context-abs u.f1 $ncabs, frame-create-form u.f2
 ;; $fcre): the var exists, its definition is the template ground's, not this file's.
-(declare reader-symbol-meta scope-frame-abs ns-context-abs frame-create-form)
+;; Since type-system unit N (Q2) none of them is declared: each use spells it `vs.analyzer-scope/<name>`.
 
 (defn vs-scope-smoke [] 257)
 
@@ -172,7 +172,7 @@
         (let [spec (form-nth clause i)]
           (when (form-vector? spec)
             (let [head     (form-nth spec 0)
-                  meta     (if (reader-symbol? head) (reader-symbol-meta head) nil)
+                  meta     (if (reader-symbol? head) (vs.analyzer-scope/reader-symbol-meta head) nil)
                   ns       (sym-or-str head)
                   is-js    (or (string-literal? head)
                                (if meta (meta-get meta "js") nil))
@@ -905,10 +905,10 @@
 
 ;; resolve — handle or offset → validated abs; a non-scope WALLS loudly.
 (defn -sf [s]
-  (let [a (scope-frame-abs s)]
+  (let [a (vs.analyzer-scope/scope-frame-abs s)]
     (if (< a 0) (throw (ex-info "sc: not a Scope (no SFRAME)" nil)) a)))
 (defn -nx [ns]
-  (let [a (ns-context-abs ns)]
+  (let [a (vs.analyzer-scope/ns-context-abs ns)]
     (if (< a 0) (throw (ex-info "nsc: not an NsContext (no NSCTX)" nil)) a)))
 
 ;; ── SBIND entry readers ─────────────────────────────────────────────────
@@ -1331,7 +1331,7 @@
 ;;
 (defn form-vec-from-acc [acc]
   (let [n (if (nil? acc) 0 (scope-form-count acc))
-        b (frame-create-form 1986356000 n)]
+        b (vs.analyzer-scope/frame-create-form 1986356000 n)]
     (loop [i 0]
       (when (< i n)
         (frame-set-slot-offset b i (form-nth acc i))

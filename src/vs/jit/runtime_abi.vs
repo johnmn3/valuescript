@@ -41,9 +41,7 @@
 ;; Chain-extension declaration (per-form phase 2, gen2 evidence 2026-10-18): mb-set-multi
 ;; has no defn here by design (see the note at its call site) and none anywhere — the
 ;; landed builder binds the call to a name-throwing stub (TRIP!vs.jit.runtime-abi/mb-set-multi).
-;; Declaring it states exactly that; the migration census could not see it because it only
-;; tracked names with a definition later in the file.
-(declare mb-set-multi)
+;; Since type-system unit N (Q2) it is not declared: its use spells it `vs.jit.runtime-abi/mb-set-multi`.
 
 (defn ir-body [node] (vs.jit-wasm/ir-get node "body"))
 (defn param-count [node] (let [p (vs.jit-wasm/ir-get node "params")] (if (nil? p) 0 (vs.jit-wasm/ir-count p))))
@@ -373,7 +371,6 @@
 ;; 4-8-param fn, program-runtime $calln's 'pak ' over clo-invoke1, boot.vs $lk_rowfill); the others trap (`unreachable`).
 ;; They follow $entry (funcidx efi+1 … efi+4). Outside the session no module changes. wmulti (an argc-led $entry) and
 ;; wretclo (an import-free closure pair) carry none: named limits
-(declare __vs-session-exec?)
 (defn- invoke-entries? [arity] (and (<= arity 8) (true? (__vs-session-exec?))))
 ;; the function section: $entry, then the four entries when inv
 (defn- invoke-func-section [mb tidx inv]
@@ -1432,7 +1429,7 @@
                         (vs.jit-wasm/mark-boxfi mb (+ 21 ncond) (+ 22 ncond))))
           ;; multi-arity dispatch state: argc-prepend self-calls + slot→slot+1 remap.
           (wmulti-set-remap mb maxslot)
-          (mb-set-multi mb maxa)
+          (vs.jit.runtime-abi/mb-set-multi mb maxa)
           (vs.jit-wasm/mark-self-funcidx mb entryfi)
           (vs.jit.wasm-builder/header mb)
           (wuni-type-section mb false)

@@ -62,11 +62,9 @@
 ;; before their defs below; the migration census reads zero uncovered forward references.
 (declare
   d-emit-as-boxed d-emit-rung d-emit-call-pred d-emit-call-node d-emit-call-node-idx d-emit-call-meta
-  d-emit-call-w6k d-emit-call-cursor d-emit-call-str d-emit-call-arith d-emit-call-eq d-emit-call-tail
-  ;; rt-pos-link is the template-ground row prog:vs.wasm.backend/rt-pos-link
-  ;; (program_runtime.vs, the source-location table) — declared here like the
-  ;; ground names in the other corpus files (census blind-spot class 1).
-  rt-pos-link)
+  d-emit-call-w6k d-emit-call-cursor d-emit-call-str d-emit-call-arith d-emit-call-eq d-emit-call-tail)
+;; rt-pos-link is the template-ground row prog:vs.wasm.backend/rt-pos-link (program_runtime.vs, the source-location
+;; table): spelled `vs.wasm.backend/rt-pos-link` where it is called, with no declare (type-system unit N, Q2).
 
 (def gap-mode (atom 0))
 
@@ -153,9 +151,8 @@
   [lbl rmt body]
   (cu/dsl-list5 'wasm/loop lbl :- (vt-kw (jw/w6-valtype rmt)) body))
 
-;; program-runtime's `prog:__vs-session-exec?` (ses_open's flag): declared so the form compiles; THE LINK binds the call by
+;; program-runtime's `prog:__vs-session-exec?` (ses_open's flag), bare with no declare: THE LINK binds the call by
 ;; its `__vs` tail (boot.vs §5.3 $st_resolve's override name)
-(declare __vs-session-exec?)
 (defn- invoke-sym "the module-local name of invoke.d<k>" [k]
   (cond (= k 0) 'invoke-d0 (= k 1) 'invoke-d1 (= k 2) 'invoke-d2 :else 'invoke-d3))
 (defn- invoke-export
@@ -549,8 +546,7 @@
       (cu/pair (d-coerce cx form produced target) target))))
 
 ;; program-runtime's `prog:__vs-lit-intern` (model-migration U2.4 K3): a marked literal leaf as a linked `_start`'s leg!intern
-;; makes it. Declared so the form compiles; THE LINK binds it by its `__vs` tail (boot.vs §5.3), as `__vs-session-exec?`
-(declare __vs-lit-intern)
+;; makes it. Bare with no declare: THE LINK binds it by its `__vs` tail (boot.vs §5.3), as `__vs-session-exec?`
 (defn d-interned
   "w1-emit-interned: a string / keyword literal's interned STRING_LEAF offset. Under THE SESSION's exec (no link relocates a
    loaded record's leaves: dynamic-link-abi.md §2) the leaf leg!intern answers for it — the canonical keyword / char of a
@@ -2816,7 +2812,7 @@
   "w5-emit-typed: the VALUE-position typed walk -> [form mt], the form carrying node's source-location record"
   [cx node env]
   (let [r (d-ah-hook cx node env (d-emit-typed-node cx node env))]   ;; THE CALL-ARGUMENT HOLDS (jit_wasm.vs): an argument in flight is held
-    (rt-pos-link (cu/pair-form r) node)
+    (vs.wasm.backend/rt-pos-link (cu/pair-form r) node)
     r))
 
 (defn d-emit-recur
@@ -2964,7 +2960,7 @@
 (defn d-emit-tail
   "w5-emit-tail: d-emit-tail-node's form, carrying node's source-location record (THE POSITION MARKS, above d-emit-typed)"
   [cx node env rmt lbl slots]
-  (rt-pos-link (d-emit-tail-node cx node env rmt lbl slots) node))
+  (vs.wasm.backend/rt-pos-link (d-emit-tail-node cx node env rmt lbl slots) node))
 
 (defn d-emit-call
   "w5-emit-call: the callee's core name and the call arms' chain — a core lazy constructor with a call among its arguments
@@ -4678,7 +4674,7 @@
 ;; d-emit-typed)
 (defn d-emit-test
   [cx test env]
-  (rt-pos-link (d-emit-test-node cx test env) test))
+  (vs.wasm.backend/rt-pos-link (d-emit-test-node cx test env) test))
 
 
 (defn d-emit-test-generic
