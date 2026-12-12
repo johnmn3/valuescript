@@ -32,7 +32,7 @@
 ;; struct_put_i64. The flags byte @+257 is struct_alloc's operand (PLAN.md §2.B 2: a tuple's 0x40 typed, 0x80|n uniform;
 ;; 0 a plain struct).
 
-(ns vs.kernel.wasm.sstruct {:vs/lang true})
+(ns vs.kernel.wasm.sstruct)
 
 (def body
   '[

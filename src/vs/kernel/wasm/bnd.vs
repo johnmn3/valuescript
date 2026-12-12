@@ -19,7 +19,7 @@
 ;; publishes. Every field of a block is written when it is minted (rule 12: no block is assumed zeroed); a block
 ;; emptied by a pop is freed (free_block_off), never kept aside.
 
-(ns vs.kernel.wasm.bnd {:vs/lang true})
+(ns vs.kernel.wasm.bnd)
 
 (def body
   '[

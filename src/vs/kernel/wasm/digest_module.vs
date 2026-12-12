@@ -28,7 +28,7 @@
 ;;
 ;; The memory starts at 1 page (64 KiB) and is not shared (W5 refuses a shared memory).
 
-(ns vs.kernel.wasm.digest_module {:vs/lang true}
+(ns vs.kernel.wasm.digest_module
   (:require [vs.kernel.wasm.sha256 :as sha]
             [vs.kernel.wasm.xxhash :as xx]
             [vs.kernel.wasm.sha512 :as sha512]))

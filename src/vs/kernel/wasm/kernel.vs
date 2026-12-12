@@ -15,7 +15,7 @@
 ;; {alloc, atom, helpers} matches the logical layering: alloc →
 ;; atom → helpers). Later slices append to the require-graph below.
 
-(ns vs.kernel.wasm.kernel {:vs/lang true}
+(ns vs.kernel.wasm.kernel
   (:require [vs.kernel.wasm.alloc   :as a]
             [vs.kernel.wasm.atom    :as at]
             [vs.kernel.wasm.sha256  :as sha]

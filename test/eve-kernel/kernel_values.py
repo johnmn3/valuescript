@@ -9,11 +9,9 @@
             decimal: KE-1 §5, by design) reads "no kind".
   language  the language's own `=` and `hash` (role 1, ARCHITECTURE.md §3; program_runtime.vs eqv_m / hash_raw): the cases
             compiled as ONE program in a user namespace on the shipped CLI (vs/bin/vs) — for collections, the kernel's own
-            collections (C9's native arm); then the scalar cases' `=` in a `{:vs/lang true}` namespace, VS's second model.
-  jvm       Clojure on the JVM (<set>.expected, written by jvm_values.clj): `(= a b)`, `(hash a)`, `(hash b)`, and the
-            language model's `=` where VS's documents define it — two numbers that are each a Long within ±2^53 or a
-            Double compare by value (`==`: semantics.md "a number with a number"; program_runtime.vs eq_raw's numk arm),
-            anything else as `=` — `-` (recorded, not graded) for an exact number or a long past 2^53.
+            collections (C9's native arm). The language has one model (type-system unit N): the marked namespace's
+            second model and its column are gone with the marker.
+  jvm       Clojure on the JVM (<set>.expected, written by jvm_values.clj): `(= a b)`, `(hash a)`, `(hash b)`.
 
 A case is a line of two values, `<a> <b>`, in the EDN subset kernel_codec.py reads plus `1N` `1/2` `1.5M` and the
 generators `#gen/vec N` `#gen/list N` (0 … N-1), `#map/<k> N` `#set/<k> N` (key i is :k<i> for kw, "k<i>" for str, i for
@@ -182,7 +180,7 @@ def kernel_case(line):
         except Exception as e: out["ha"] = out["hb"] = "TRAP " + str(e).splitlines()[0][:100]
     return out
 
-# ── the language arm: one program a model ─────────────────────────────────────────────────────────────────────
+# ── the language arm: the cases as programs ─────────────────────────────────────────────────────────────────────
 def vs_expr(v):
     """a generator as a VS expression building it (None for anything else: lit writes a literal back)"""
     k, d = v
@@ -231,21 +229,21 @@ def intern_src(v):
     return f'(identical? (symbol {chr(34) + ns + chr(34) if ns else "nil"} "{nm}") (symbol {chr(34) + ns + chr(34) if ns else "nil"} "{nm}"))'
 
 WINDOW = int(os.environ.get("KE2_WINDOW", "16"))
-def run_program(lines, model):
-    """the cases as programs in a namespace of the model, WINDOW cases a program, one fresh process each (a program's
+def run_program(lines):
+    """the cases as programs in a user namespace, WINDOW cases a program, one fresh process each (a program's
     temporaries are not reclaimed before it exits: MEASURED, all of colls.cases in one program passes 2 GiB of slab and
     traps), and a window that dies has each case it never printed rerun alone; answers {case index: [tokens]} and
     {case index: why} for a case that dies alone"""
-    ns = "(ns ke2.grading-user)" if model == "user" else "(ns ke2.grading-lang {:vs/lang true})"
+    ns = "(ns ke2.grading-user)"
     def form(i):
         line = lines[i]
-        if line.startswith("intern "): return f"(println {i} {intern_src(line[7:])})" if model == "user" else None
+        if line.startswith("intern "): return f"(println {i} {intern_src(line[7:])})"
         a, b = vs_src_pair(line)
-        return f"(println {i} (= {a} {b}) (hash {a}) (hash {b}))" if model == "user" else f"(println {i} (= {a} {b}))"
+        return f"(println {i} (= {a} {b}) (hash {a}) (hash {b}))"
     def run(idx):
         body = [ns] + [form(i) for i in idx]
         with tempfile.TemporaryDirectory() as d:
-            p = os.path.join(d, f"ke2_grading_{model}.vs")
+            p = os.path.join(d, "ke2_grading_user.vs")
             open(p, "w", encoding="utf-8").write("\n".join(body) + "\n")
             r = subprocess.run([VS, p], capture_output=True, text=True, cwd=d, timeout=600)
         got = {}
@@ -276,13 +274,10 @@ for l in open(expected_path, encoding="utf-8"):
     if " => " in l:
         k, v = l.rstrip("\n").rsplit(" => ", 1); expected[k] = v.split(" ")
 lines = [l.rstrip("\n") for l in open(cases_path, encoding="utf-8") if l.strip() and not l.startswith(";")]
-lang_user, died_user = run_program(lines, "user") if LANG and VS else ({}, {})
-lang_lang, died_lang = run_program(lines, "lang") if LANG and VS else ({}, {})
+lang_user, died_user = run_program(lines) if LANG and VS else ({}, {})
 for i, why in sorted(died_user.items()): lang_user[i] = ["DIED", why]
-for i, why in sorted(died_lang.items()): lang_lang[i] = ["DIED", why]
 
-tally = {k: [0, 0] for k in ("kernel =", "kernel hash", "language =", "language hash", "language {:vs/lang true} =",
-                             "intern: kernel one value")}
+tally = {k: [0, 0] for k in ("kernel =", "kernel hash", "language =", "language hash", "intern: kernel one value")}
 unanswered = {"kernel =": {}, "kernel hash": {}}
 def grade(name, got, want):
     if want == "-": return None
@@ -294,30 +289,28 @@ def grade(name, got, want):
     else: t[1] += 1
     return got == want
 setname = os.path.basename(cases_path).rsplit(".", 1)[0]
-print(f"| case | jvm `=` · hash a · hash b · lang `=` | kernel `=` · hash a · hash b | language `=` · hash a · hash b | language {{:vs/lang true}} `=` |")
-print("|---|---|---|---|---|")
+print(f"| case | jvm `=` · hash a · hash b | kernel `=` · hash a · hash b | language `=` · hash a · hash b |")
+print("|---|---|---|---|")
 for i, line in enumerate(lines):
     want = expected.get(line)
     if want is None:
-        print(f"| `{line[:80]}` | NO EXPECTATION (re-run with --jvm) | | | |"); tally["kernel ="][1] += 1; continue
+        print(f"| `{line[:80]}` | NO EXPECTATION (re-run with --jvm) | | |"); tally["kernel ="][1] += 1; continue
     k = kernel_case(line)
-    lu = lang_user.get(i, ["(missing)"]); ll = lang_lang.get(i, ["(missing)"])
+    lu = lang_user.get(i, ["(missing)"])
     if line.startswith("intern "):
         # the kernel's: two makes of the name are one block (C4's bar). The language's identical? compares keywords and
         # symbols by content (program_runtime.vs f600 / ident_raw), so its answer is printed, not graded.
         ok_k = grade("intern: kernel one value", k["intern"], "true")
-        print(f"| `{line}`{'' if ok_k else ' **DIFF**'} | identical? {want[0]} | one value: {k['intern']} | identical? {(lu or ['?'])[0]} (by content) | |")
+        print(f"| `{line}`{'' if ok_k else ' **DIFF**'} | identical? {want[0]} | one value: {k['intern']} | identical? {(lu or ['?'])[0]} (by content) |")
         continue
-    weq, wha, whb, wlang = want
+    weq, wha, whb = want
     ok = [grade("kernel =", k["eq"], weq), grade("kernel hash", k["ha"], wha), grade("kernel hash", k["hb"], whb)]
     if lang_user:
         lu = lu + ["?"] * (3 - len(lu))
         ok += [grade("language =", lu[0], weq), grade("language hash", lu[1], wha), grade("language hash", lu[2], whb)]
-    if lang_lang:
-        ok.append(grade("language {:vs/lang true} =", (ll or ["?"])[0], wlang))
     flag = "" if all(o is not False for o in ok) else " **DIFF**"
-    print(f"| `{line[:80]}`{flag} | {weq} · {wha} · {whb} · {wlang} | {k['eq']} · {k['ha']} · {k['hb']} "
-          f"| {' · '.join(lu[:3])} | {(ll or ['?'])[0] if lang_lang else ''} |")
+    print(f"| `{line[:80]}`{flag} | {weq} · {wha} · {whb} | {k['eq']} · {k['ha']} · {k['hb']} "
+          f"| {' · '.join(lu[:3])} |")
 print()
 bad = 0
 for name, (g, b) in tally.items():

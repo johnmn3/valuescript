@@ -41,7 +41,7 @@
 ;;                                              zero-padded) — the validation surface for GHASH alone.
 ;;   For encrypt / decrypt: iv, aad, buf and tag must not overlap ctx; tag must not overlap buf.
 
-(ns vs.kernel.wasm.gcm {:vs/lang true})
+(ns vs.kernel.wasm.gcm)
 
 (def body
   '[

@@ -10,7 +10,7 @@
 ;; stand-ins fall behind alloc.vs's calls. enc.vs itself reaches no retire.vs or tally.vs entry since V21 (the EEK pool's
 ;; batches are areas of the key ring's region, not rt_alloc_manual blocks), so retire.vs's stand-in is gone.
 
-(ns vs.kernel.wasm.enc_module {:vs/lang true}
+(ns vs.kernel.wasm.enc_module
   (:require [vs.kernel.wasm.alloc  :as a]
             [vs.kernel.wasm.sha256 :as sha]
             [vs.kernel.wasm.aes    :as aes]

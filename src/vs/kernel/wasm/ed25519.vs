@@ -68,7 +68,7 @@
 ;; Validation (the validation phase, not this file): RFC 8032 §7.1 TEST 1, 2, 3, 1024 and SHA(abc); FIPS 180-4 for
 ;; sha512.vs; negatives — a flipped message / R / S bit, S + L, a y ≥ p public key, an x = 0 / sign-1 public key.
 
-(ns vs.kernel.wasm.ed25519 {:vs/lang true})
+(ns vs.kernel.wasm.ed25519)
 
 ;; ── kernel-build time: the generated bodies ──────────────────────────────────────────────────────────────────────
 

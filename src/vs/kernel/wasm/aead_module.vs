@@ -23,7 +23,7 @@
 ;; aes.vs aes_expand_key / aes_encrypt_block (the FIPS-197 KAT surface) / aes_ctr_xor_iv / aes_ctr_xor /
 ;; aes_keystream_chunk / aes_sbox_ready; sha256.vs sha256 / sha256_stream_*; and aead_grow.
 
-(ns vs.kernel.wasm.aead_module {:vs/lang true}
+(ns vs.kernel.wasm.aead_module
   (:require [vs.kernel.wasm.sha256 :as sha]
             [vs.kernel.wasm.aes :as aes]
             [vs.kernel.wasm.gcm :as gcm]

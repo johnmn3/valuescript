@@ -1,10 +1,7 @@
 ;; jvm_values.clj — the JVM's answers for kernel_values.py (KE-2's run-values / run-colls): Clojure on its reference host,
 ;; one line a case of ke2/values.cases or ke2/colls.cases (two EDN values a line, the generators below as tagged
-;; literals): `<case> => <(= a b)> <(hash a)> <(hash b)> <the language model's =>`, where the language model's `=` is VS's
-;; `{:vs/lang true}` namespace's as its documents define it — two numbers that are each a Long within ±2^53 or a Double
-;; compare by value (`==`: vs/docs/semantics.md, "`=` compares a number with a number"; program_runtime.vs eq_raw's numk
-;; arm), two non-numbers as `=` — and `-` (recorded by kernel_values.py, not graded) for any other pair holding a number
-;; and for every collection pair. A line `intern <name>` answers `(identical? <name made> <name made again>)`.
+;; literals): `<case> => <(= a b)> <(hash a)> <(hash b)>` (the language has one model since type-system unit N, so the
+;; column a marked namespace's `=` once had is gone). A line `intern <name>` answers `(identical? <name made> <name made again>)`.
 ;;   clojure -M vs/test/eve-kernel/jvm_values.clj < vs/test/eve-kernel/ke2/values.cases > vs/test/eve-kernel/ke2/values.expected
 ;; Standalone script (run alone: clojure -M <this file>). The two ignores below cover analyzer artifacts:
 ;; ns-less scripts are analyzed as one shared namespace, so a sibling script's requires read as duplicates
@@ -25,12 +22,6 @@
                       (if (= coll "map")
                           (fn [n] (reduce (fn [m i] (assoc m (k i) i)) {} (order rev? n)))
                           (fn [n] (reduce (fn [s i] (conj s (k i))) #{} (order rev? n)))))])))
-(defn- small? [x] (or (instance? Double x) (and (instance? Long x) (<= -9007199254740992 (long x) 9007199254740992))))
-(defn- lang-eq [a b]
-       (cond (and (number? a) (number? b)) (if (and (small? a) (small? b)) (== a b) "-")
-             (or (number? a) (number? b)) (if (and (or (not (number? a)) (small? a)) (or (not (number? b)) (small? b))) (= a b) "-")
-             (or (coll? a) (coll? b)) "-"
-             :else (= a b)))
 (defn- two [line]   ;; the two values, each its own object: EDN reads ##NaN as one shared Double, so b is re-boxed
        (let [r (java.io.PushbackReader. (java.io.StringReader. line))
              o {:readers readers :eof ::eof}
@@ -46,4 +37,4 @@
                       (if (str/starts-with? line "intern ")
                           (let [s (subs line 7)] (str (identical? (made s) (made s))))
                           (let [[a b] (two line)]
-                               (str (= a b) " " (hash a) " " (hash b) " " (lang-eq a b)))))))
+                               (str (= a b) " " (hash a) " " (hash b)))))))

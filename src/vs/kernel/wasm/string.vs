@@ -21,7 +21,7 @@
 ;; sized class fits (largest class 10240 - 24 = 10216 payload bytes);
 ;; longer strings are built as STRING_ROPEs over leaves.
 
-(ns vs.kernel.wasm.string {:vs/lang true})
+(ns vs.kernel.wasm.string)
 
 (def body
   '[

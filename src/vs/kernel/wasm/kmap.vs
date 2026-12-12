@@ -10,7 +10,7 @@
 ;; private helpers prefixed `km_` for the flat splice namespace.
 ;; vs.kernel-k-twins hands knc these exports.
 
-(ns vs.kernel.wasm.kmap {:vs/lang true})
+(ns vs.kernel.wasm.kmap)
 
 (def body
   '[(wasm/defn- km_alloc_sized [size]

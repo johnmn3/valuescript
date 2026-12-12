@@ -28,7 +28,7 @@
 ;; -> enc_read_gak -> ks_enable, under the boot policy (VS_SLAB_ENCRYPT and
 ;; the network markers).
 
-(ns vs.kernel.wasm.enc {:vs/lang true})
+(ns vs.kernel.wasm.enc)
 
 (def body
   '[

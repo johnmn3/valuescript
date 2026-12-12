@@ -10,7 +10,7 @@
 ;; private helpers prefixed `coll-` for the flat splice namespace.
 ;; vs.kernel-k-twins hands knc these exports.
 
-(ns vs.kernel.wasm.kcoll {:vs/lang true})
+(ns vs.kernel.wasm.kcoll)
 
 (def body
   '[(wasm/defn cnt [root]

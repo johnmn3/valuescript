@@ -56,7 +56,7 @@
 ;;
 ;; Value-parity gates: test/aegis/kw1_poseidon2_parity_test.js, test/aegis/kw2_sponge_parity_test.js.
 
-(ns vs.kernel.wasm.poseidon2 {:vs/lang true}
+(ns vs.kernel.wasm.poseidon2
   (:require [vs.kernel.wasm.poseidon2_consts :as pc]))
 
 ;; ── kernel-build time: the constants-page init, generated from the table (poseidon2_consts.vs) ──

@@ -3,10 +3,10 @@
 ;; toolchain/eve-kernel numbers its own closures), and the xxh3 test set — eve.net.u64 + eve.net.xxh3 compiled INTO the
 ;; kernel by toolchain/eve-kernel (`--set xxh3`, GENERATED beside this file), its dispatch with it. Built by
 ;; scripts/kernel-rebuild with KERNEL_COLLATOR=vs.eve-kernel-test.collator and VS_LIB_ROOTS naming vs/test-kernels/xxh3
-;; (a language name: these are kernel DSL modules, marked {:vs/lang true} — docs/semantics.md). Never shipped: the kernel has its own XXH3-128 (xxhash.vs xxh3_128), and the shipped kernel carries one
+;; (a language name: these are kernel DSL modules). Never shipped: the kernel has its own XXH3-128 (xxhash.vs xxh3_128), and the shipped kernel carries one
 ;; definition of a function.
 
-(ns vs.eve-kernel-test.collator {:vs/lang true}
+(ns vs.eve-kernel-test.collator
   (:require [vs.kernel.wasm.kernel :as kernel]
             [vs.eve-kernel-test.eve-net :as en]))
 

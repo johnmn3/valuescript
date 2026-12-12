@@ -11,7 +11,7 @@
 ;; The .vs file exports `module-form` — a quoted (wasm/module …) DSL form
 ;; ready to hand to `vs.wasm.transpile/vs-to-wat`.
 
-(ns vs.tool.wat-to-vs {:vs/lang true}
+(ns vs.tool.wat-to-vs
   (:require [vs.wasm.parse :as p]
             [clojure.string :as str]))
 

@@ -30,7 +30,7 @@
 ;;
 ;; Spliced LAST into kernel.vs (after numtower.vs), so every existing function and global keeps its index.
 
-(ns vs.kernel.wasm.hmemo {:vs/lang true})
+(ns vs.kernel.wasm.hmemo)
 
 (def body
   '[

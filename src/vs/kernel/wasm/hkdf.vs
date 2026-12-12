@@ -29,7 +29,7 @@
 ;;                                               §2.3's bound; out untouched).
 ;;   No buffer may overlap `work`; out must not overlap the key / prk (expand reads the PRK every block).
 
-(ns vs.kernel.wasm.hkdf {:vs/lang true})
+(ns vs.kernel.wasm.hkdf)
 
 (def body
   '[

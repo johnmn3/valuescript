@@ -29,7 +29,7 @@
 ;; Spliced LAST into kernel.vs (after extcid.vs), so every existing function and global keeps its index; what this file
 ;; adds is added at its end (_ats_band, called from seal_block_attested above it, included).
 
-(ns vs.kernel.wasm.attest {:vs/lang true})
+(ns vs.kernel.wasm.attest)
 
 (def body
   '[

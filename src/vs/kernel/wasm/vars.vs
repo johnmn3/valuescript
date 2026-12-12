@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `vars` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled vars.wat — the gate is
    `scripts/dsl-port-gate vars`. Converted from vars.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 ;; vars.wat — the in-wasm var registry (resolves the h.V import in-module).
 ;;

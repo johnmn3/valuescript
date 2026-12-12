@@ -17,7 +17,7 @@
 ;;     three raise the exception the program sees (program_runtime.vs nx_chk).
 ;; Every symbol here is a program_runtime.vs name or `nt_` prefixed.
 
-(ns vs.kernel.wasm.numtower {:vs/lang true})
+(ns vs.kernel.wasm.numtower)
 
 (def body
   '[

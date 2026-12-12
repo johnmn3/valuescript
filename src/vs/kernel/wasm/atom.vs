@@ -72,7 +72,7 @@
 ;; the type-CID written can do so manually post-alloc.
 ;;
 
-(ns vs.kernel.wasm.atom {:vs/lang true})
+(ns vs.kernel.wasm.atom)
 
 (def body
   '[

@@ -45,7 +45,7 @@
 ;;   alloc/alloc_block — alloc.vs `(alloc_block class_idx) →
 ;;                       block_off | -1 (class oob) | -2 (alloc fail)`.
 
-(ns vs.kernel.wasm.runtime {:vs/lang true})
+(ns vs.kernel.wasm.runtime)
 
 (def body
   '[

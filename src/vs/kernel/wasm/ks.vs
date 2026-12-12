@@ -48,7 +48,7 @@
 ;; · ks_class [ptr] → 0/1 · ks_load8/16/32/64 · ks_load_f64 · ks_load_f32 · ks_store8/16/32/64
 ;; · ks_store_f64 · ks_store_f32 · ks_copy [dst src len] · ks_fill [dst byte len].
 
-(ns vs.kernel.wasm.ks {:vs/lang true})
+(ns vs.kernel.wasm.ks)
 
 (def body
   '[

@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `boot` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled boot.wat — the gate is
    `scripts/dsl-port-gate boot`. Converted from boot.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 
 ;; boot.wat — the in-module `_start` boot driver of valuescript.wasm: argv,
@@ -14202,7 +14202,7 @@
      ;; word `ovfthrow` of this builder's `compile` and `session` command lines (src/vs/main/build.vs ovf-words), and
      ;; nothing else carries it: no environment variable, no request op, no form of the program's text. The first build
      ;; (N.2 pair 1) read the mode from a form, (--vs-long-overflow "throw"), wherever the analyzer met it, so any source
-     ;; file could put itself in throw mode — a per-file semantics marker, the shape of {:vs/lang true}; the analyzer now
+     ;; file could put itself in throw mode — a per-file semantics marker like the retired lang one; the analyzer now
      ;; refuses that form (analyzer.vs ovf-refuse!). The word sets the Var 01 "ovf" (ovf_mark) once, after boot-init and
      ;; before the first form is read; program-runtime's `__vs-long-overflow-throw?` row answers it to the analyzer
      ;; (ovf-throw?). So one process compiles under one mode, and THE SESSION's per-definition cache (ses_hit), which

@@ -32,7 +32,7 @@
 ;;   sha512("abc") → ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a
 ;;                   2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f
 
-(ns vs.kernel.wasm.sha512 {:vs/lang true})
+(ns vs.kernel.wasm.sha512)
 
 ;; K[0..80), FIPS 180-4 §4.2.3, as WAT i64 hex literals
 (def k512

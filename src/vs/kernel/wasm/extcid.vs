@@ -10,7 +10,7 @@
 ;; tag sits at 256). The SLOT is the 64-byte copy of a child's core that a parent holds for each child it references.
 ;; Nothing else lives in this file: body layouts (257, 261, 265, ...) belong to each collection.
 
-(ns vs.kernel.wasm.extcid {:vs/lang true})
+(ns vs.kernel.wasm.extcid)
 
 (def body
   '[;; ── sizes (§2.1, §2.4 C, D) ───────────────────────────────────────────────────────────────────────────────

@@ -23,7 +23,7 @@
    `<output>.ops` exactly as a `fns` fragment of vs-to-wat.vs does; `scripts/kernel-rebuild` routes a
    one-body window that failed there to here, naming the file that defines it.
 
-   Arguments through the WASI arms, files through the first preopen (`slurp` / `spit`). No JavaScript." {:vs/lang true}
+   Arguments through the WASI arms, files through the first preopen (`slurp` / `spit`). No JavaScript."
   (:require [vs.wasm.transpile :as tp]
             [clojure.string :as cs]))
 
@@ -67,4 +67,4 @@
     (spit (str out ".ops") (pr-str (vec (tp/window-runtime-ops built s n))))
     (let [frag (tp/emit-fn-window-str built s n)]
       (spit out frag)
-      (println "wrote" out "(" (count frag) "bytes )"))))
+      (println "wrote" out "(" (.-length frag) "bytes )"))))

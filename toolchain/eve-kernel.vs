@@ -525,7 +525,7 @@
                     (if (seq omits) (str ";; left out: " (str/join ", " (sort omits)) "\n") "")
                     ";; each module's $entry read back by vs.wasm.parse/wat->vs-raw, renamed, its legs and callees named\n"
                     ";; (eve-kernel.vs THE REWRITE). Do not edit: regenerate.\n\n"
-                    "(ns " a6 " {:vs/lang true})\n\n(def body\n  '[\n"
+                    "(ns " a6 ")\n\n(def body\n  '[\n"
                     body
                     (str/join "\n" (map form-text (dispatch-forms (:entries plan))))
                     "\n   ])\n")]

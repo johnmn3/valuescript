@@ -32,7 +32,7 @@
    `--keystream` (L14 C7, operator ruling 2026-10-13) threads transpile's `{:keystream? true}` through
    every mode: the K1 build, whose plain data-memory loads/stores/copies/fills emit ks.vs shim calls
    and which carries the synthesized `ks_lowered` export as its build marker. Absent the flag the
-   emitted text is the plaintext build, byte-identical to before." {:vs/lang true}
+   emitted text is the plaintext build, byte-identical to before."
   (:require [vs.wasm.transpile :as tp]
             [vs.kernel.wasm.kernel :as k]
             [clojure.string :as cs]))
@@ -64,7 +64,7 @@
                 (tp/vs-to-wat k/module-form {:keystream? true})
                 (tp/vs-to-wat k/module-form))]
       (spit out wat)
-      (println "wrote" out "(" (count wat) "bytes )"))
+      (println "wrote" out "(" (.-length wat) "bytes )"))
     (= mode "census")
     ;; <output> census <defns-out>: THE KERNEL'S CENSUS INPUT, for the WAT-free kernel leg (toolchain/vs-build.vs) —
     ;; <output> the module's CONTEXT (every item as it is, every defn cut to its signature: head, name, opts, params;
@@ -107,7 +107,7 @@
           ctx-lossy (keep (fn [[f g]] (when (not= f g) (if (defn? f) (second f) (take 2 f)))) (map vector ctx-items (rest (read-string ctx))))]
       (spit out ctx)
       (spit (nth args 2) (cs/join "\n" lines))
-      (println (str "CENSUS-INPUT: items " (count items) " · defns " (count defs) " · context " (count ctx) " B · lossy "
+      (println (str "CENSUS-INPUT: items " (count items) " · defns " (count defs) " · context " (.-length ctx) " B · lossy "
                     (+ (count lossy) (count ctx-lossy)) " · multi-line " (count nl) " · one memory " mem0 " (dropped " @dropped ")"))
       (doseq [x (concat lossy ctx-lossy)] (println (str "LOSSY " (pr-str x))))
       (when (or (seq lossy) (seq ctx-lossy) (seq nl)) (System/exit 1)))
@@ -116,7 +116,7 @@
     ;; pieces pairwise, re-copying the growing text per item
     (let [txt (str "[" (cs/join " " (map (fn [f] (pr-str (skel-item f))) (rest k/module-form))) "]")]
       (spit out txt)
-      (println "wrote" out "mode= skeleton (" (count txt) "bytes )"))
+      (println "wrote" out "mode= skeleton (" (.-length txt) "bytes )"))
     :else
     (let [light?  (some (fn [a] (= a "--light")) args)
           ks?     (some (fn [a] (= a "--keystream")) args)
@@ -147,4 +147,4 @@
                                           (tp/emit-fn-window-str built s n))
                     :else (throw (ex-info (str "unknown mode: " mode) {:mode mode})))]
       (spit out frag)
-      (println "wrote" out "mode=" mode "(" (count frag) "bytes )"))))
+      (println "wrote" out "mode=" mode "(" (.-length frag) "bytes )"))))

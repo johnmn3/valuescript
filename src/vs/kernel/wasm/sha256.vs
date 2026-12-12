@@ -28,7 +28,7 @@
 ;; uses Poseidon more than SHA-256 in its tight loops; defer
 ;; SIMD until sha256 shows up in a hot-path profile.
 
-(ns vs.kernel.wasm.sha256 {:vs/lang true})
+(ns vs.kernel.wasm.sha256)
 
 (def body
   '[

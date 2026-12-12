@@ -2,7 +2,7 @@
   "The wasm-DSL source of the kernel module `program-runtime` (VS-DSL phase 2): `module-form`, forward-transpiled by
    vs.wasm.transpile and assembled by wabt, is byte-identical to the assembled program-runtime.wat — the gate is
    `scripts/dsl-port-gate program-runtime`. Converted from program-runtime.wat by toolchain/wat-port-gen (vs.wasm.parse/wat->vs-raw,
-   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow." {:vs/lang true})
+   the faithful ingest) with the WAT's comments beside the forms they annotate; the module's own notes follow.")
 
 ;; program-runtime.wat — "program-runtime": the in-module bodies for host legs the reader,
 ;; analyzer, ir and emit stages reach, plus THE PROGRAM LEGS a linked program calls.
