@@ -118,7 +118,7 @@
     (if (nil? entry)
       (js-obj "error" (.concat "render: page " pageCIDHex " not in worker pool"))
       (js-obj "ref" (js/Reflect.construct (.-Ref V)
-                      (js/Array.of (makeBlockAddr entry (bit-or offset 0))))))))
+                      (js/Array.of (makeBlockAddr entry (unchecked-int (long offset)))))))))
 
 (defn- -deref-app-state [V]
   (let [ref (aget -cell "appStateRef")]
@@ -206,7 +206,7 @@
 (defn- -init! [mods msg]
   (let [V (aget mods "V")
         cfg (js/Object.assign (js-obj) (aget msg "slabConfig")
-                              (js-obj "threadId" (bit-or (aget msg "threadId") 0)))]
+                              (js-obj "threadId" (unchecked-int (long (aget msg "threadId")))))]
     (.then ((.-initWorker V) cfg)
            (fn [_]
              ((aget mods "initIR"))

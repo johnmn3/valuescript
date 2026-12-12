@@ -77,7 +77,7 @@
   [hm n]
   (case (:type hm)
     :hm-gap
-    (* (dec n) (/ (:height hm) (max 1 (:lines hm))))
+    (* (dec n) (/ (double (:height hm)) (max 1 (:lines hm))))
 
     :hm-block
     0.0
@@ -100,7 +100,7 @@
   [hm px]
   (case (:type hm)
     :hm-gap
-    (let [per-line (/ (:height hm) (max 1 (:lines hm)))]
+    (let [per-line (/ (double (:height hm)) (max 1 (:lines hm)))]
       (min (:lines hm) (+ 1 (int (/ (max 0 px) (max 0.01 per-line))))))
 
     :hm-block

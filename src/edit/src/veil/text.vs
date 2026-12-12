@@ -198,8 +198,7 @@
       (if (<= (count children) BRANCH)
         (make-node children length lines)
         ;; Group into chunks of ~BRANCH
-        (let [per (int (js/Math.ceil (/ (count children)
-                          (js/Math.ceil (/ (count children) BRANCH)))))
+        (let [per (let [n (count children) k (quot (+ n (dec BRANCH)) BRANCH)] (quot (+ n (dec k)) k))
               chunked
               (loop [i 0 result []]
                 (if (>= i (count children))

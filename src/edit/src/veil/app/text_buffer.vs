@@ -54,7 +54,7 @@
   (let [offs (lineOffsets doc)
         lo   (loop [lo 0 hi (- (.-length offs) 1)]
                (if (< lo hi)
-                 (let [m (js/Math.floor (/ (+ (+ lo hi) 1) 2))]
+                 (let [m (quot (+ lo hi 1) 2)]
                    (if (<= (aget offs m) pos) (recur m hi) (recur lo (- m 1))))
                  lo))]
     (js-obj "line" (+ lo 1) "col" (- pos (aget offs lo)))))

@@ -2179,7 +2179,7 @@
         total-lines (.-length lines)
         ;; Virtual viewport: only render lines near the cursor
         viewport-size 60
-        viewport-start (max 0 (- cursor-line (/ viewport-size 2)))
+        viewport-start (max 0 (- cursor-line (quot viewport-size 2)))
         viewport-end (min total-lines (+ viewport-start viewport-size))
         ;; Bracket matching: if the cursor (or char-before) is on a
         ;; bracket, compute its match and turn the two doc-offsets
@@ -2578,7 +2578,7 @@
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         viewport-size 60
-        view-start (max 1 (- cursor-line (/ viewport-size 2)))
+        view-start (max 1 (- cursor-line (quot viewport-size 2)))
         view-end   (min total (+ view-start viewport-size))
         ;; Per-line kind: :empty :paren :ws :text
         kind-at (fn [i]

@@ -412,7 +412,7 @@
         total-lines (.-length lines)
         ;; Virtual viewport: only render lines near the cursor
         viewport-size 60
-        viewport-start (max 0 (- cursor-line (/ viewport-size 2)))
+        viewport-start (max 0 (- cursor-line (quot viewport-size 2)))
         viewport-end (min total-lines (+ viewport-start viewport-size))]
     [:div {:class "veil-editor-area" :data-testid "editor-area"}
       ;; Gutter
