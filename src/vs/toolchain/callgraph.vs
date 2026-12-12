@@ -6,7 +6,7 @@
    `trampoline` reads whichever applies), `live-arms` (the shadowing rule), `call-graph` (a trampoline counts its live
    arms only), `roots` and `reach`. Malformed input is refused with the reader's ex-info naming the defect. The call
    graph is int arrays: a link's trampolines hold thousands of arms, and every persistent conj / assoc costs kilobytes
-   on the compiled path (vs/toolchain/README.md, \"Memory\"). Solution code (rule 16): no host interop." {:vs/lang true}
+   on the compiled path (vs/toolchain/README.md, \"Memory\"). Solution code (rule 16): no host interop."
   (:require [clojure.string :as str]
             [vs.toolchain.wasm :as wasm]))
 
@@ -21,7 +21,7 @@
     (let [c? (= (.charCodeAt s (+ p 2)) 0x41)
           opnd (if c? [:const (wasm/sleb s (+ p 3))] [:global (wasm/uleb s (+ p 3))])
           q (wasm/leb-end s (+ p 3))]
-      (when (and (<= (+ q 3) (count s))
+      (when (and (<= (+ q 3) (vs.core/byte-count s))
                  (= (.charCodeAt s q) 0x46) (= (.charCodeAt s (+ q 1)) 0x04) (= (.charCodeAt s (+ q 2)) 0x40))
         (loop [q (+ q 3) calls [] ret false thr false remap nil last41 nil]
           (let [op (.charCodeAt s q)]
@@ -150,7 +150,7 @@
   (if (and (< (+ p 3) e) (= (.charCodeAt s p) 0x20) (= (.charCodeAt s (+ p 1)) 0)
            (or (= (.charCodeAt s (+ p 2)) 0x41) (= (.charCodeAt s (+ p 2)) 0x23)))
     (let [c? (= (.charCodeAt s (+ p 2)) 0x41) q (wasm/leb-end s (+ p 3))]
-      (if (and (<= (+ q 3) (count s))
+      (if (and (<= (+ q 3) (vs.core/byte-count s))
                (= (.charCodeAt s q) 0x46) (= (.charCodeAt s (+ q 1)) 0x04) (= (.charCodeAt s (+ q 2)) 0x40))
         (do (aset ab 0 (if c? 0 1)) (aset ab 1 (if c? (wasm/sleb s (+ p 3)) (wasm/uleb s (+ p 3))))
             (loop [q (+ q 3) n (aget ab 4) ret false thr false remap? false remap 0 has41 false last41 0]

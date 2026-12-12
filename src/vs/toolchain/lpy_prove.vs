@@ -15,7 +15,6 @@
        proves only wall-clock; a file fd ≥ 3 does not prove cli stdio).
 
    inferred ⊋ proven is budget headroom, not an error. New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-proof :as proof]))
 

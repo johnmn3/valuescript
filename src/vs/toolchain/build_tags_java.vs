@@ -17,7 +17,6 @@
    imports); check-superset answers gate (c) (inferred ⊇ Layer-2 proven; proven ⊄ inferred is W4-D's drift failure).
 
    Solution code: no host interop; the wasm reader and the registry are the only inputs."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-keys :as bk]
@@ -48,8 +47,8 @@
   (let [m (wasm/parse-imports b) s (:bytes m)]
     (vec (sort (distinct
                 (for [imp (:imports m) :when (= 0 (:kind imp))]
-                  (str (subs s (first (:module imp)) (second (:module imp))) "/"
-                       (subs s (first (:name imp)) (second (:name imp))))))))))
+                  (str (vs.core/byte-subs s (first (:module imp)) (second (:module imp))) "/"
+                       (vs.core/byte-subs s (first (:name imp)) (second (:name imp))))))))))
 
 (defn- split-import
   "\"module/name\" -> [module name] at the LAST slash (a component module name carries its own: wasi:io/streams)"
