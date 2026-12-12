@@ -260,6 +260,39 @@ macros.vs 166, unchanged. The 16 names 131 → 0, and each file's fall is exactl
 moved. `any` 2,386 → 2,381 (core), 54 → 52 (reader), 1,006 → 997 (analyzer); "pure" 427 → 432, 24 → 26, 446 → 455.
 235 passed, 0 failed. (This amendment's header first said 12:12 AM; its commit is 12:11:55 AM.)
 
+**Amended 2026-12-12, 12:53 AM ET, before the source edit** (step 2; source only): a tenth batch, 31 `vs.core/` rows
+read from their kernel bodies, so the roster has 242, and one change to class 2. The names come from r18's ranked
+slices of core.vs's unknown callees (ranks 31–130, 12:46–12:51 AM ET, the tree as at `95e2b29ec`), kept to those
+with no corpus definition and a `prog:` export or ground row in program_runtime.vs; each is classed as the core fn
+of the same shape. Class 1 — `num-gt`, `num-le` (`pcmpf`, as `num-lt`), `num-bor`, `num-shl` (`n_bitop`, as
+`num-band`), `rt-addr` (a number), `rt-int` (as `int`), `rt-state-fcount` (`$fc`, as `rt-fc`), `rt-map-has?` (as
+`contains?`), `rt-blob-off` (a number), `vector-count` (ground row `k7cnt`). Class 2 — `vector-nth-arm` (`k7vnth2` /
+`k7vnth3`: an element, or the not-found argument), `rt-hm-get3` and `hash-map-get-arm` (`k7_hmget`: a value, or `nf`
+on a miss), `rt-clo-name` (a closure's name slot), `rt-aget1` (an element, nil past the end). Class 3 — `rt-xf-new`
+(a new block holding its argument), `rt-vfn` (a new fn object holding its fn), `rt-setof` (as `set`), `rt-vslice` (as
+`subvec`). Class 4 — `rt-map-assoc`, `rt-map-dissoc`, `rt-set-assoc`, `rt-vconj-lin`, `rt-lconj`, `rt-transient` (as
+`assoc`, `dissoc`, `conj`, `transient`). Class 6 — `rt-xf-new-n`, `rt-cs-split`, `rt-byte`, `rt-acc-sized` (new
+blocks from reads). Class 13 — `rt-atom-write!` (`kwrite`: the atom's cell written, the new value held; it answers
+the displaced value, which no call site reads, and class 13's answer is read through the cell). Class 29 —
+`rt-stream-set!` (a slot written under the store rule, the value answered). The class 2 change: its third-argument
+default joins the result for `get`, `nth` and `get-in` alone (analyzer.vs:8913); `vs.core/vector-nth-arm`,
+`vs.core/rt-hm-get3` and `vs.core/hash-map-get-arm` answer their third argument on a miss, so they join it too —
+without that, a row would say the result is only a part of argument 0. Not rows, with the reason: `js/kr.runtime_deref`
+(host interop, `any` by the resolution rule), `cons-cell` (a host stub of `.unresolved-callees`, core.vs:2148), the
+tally's own `rt-atom-mark!`, `rt-atom-retire!`, `rt-kstat-free` and `rt-epoch-pin` (ownership describes the tally's
+holds and drops, it does not restate them), the var table's `rt-var-named`, `rt-var-get`, `rt-var-root`, `rt-dyn`,
+`rt-var-flags` (as `rt-var-find`), `rt-bytes` (it answers an argument or a new string by the other's length),
+`rt-root-with-meta` (no core class for `with-meta` to match), `rt-try0` (a caught call, which class 17 does not
+read), `strict-equal?` and core.vs's other `defn`s below their callers (forward references). Expected before the run,
+from r17's and r18's counts of these names in the same scan: the 31 names read 369 in core.vs, plus `rt-xf-new-n`'s
+(2 text calls, below r18's cut of 6); core.vs falls by about 371, from 3,961 to about 3,590, and by no less than 359
+(§20 and §26 saw other names rise by up to 10). macros.vs calls `rt-addr` twice and `rt-map-assoc` once: 166 to
+about 163. reader.vs and analyzer.vs call none: 121 and 4,358, unchanged. Five new pins (65): `num-gt` (`effect 2 -`
+· `own 2 b,b -> scalar`), `rt-map-assoc` (`effect 3 alloc` · `own 3 c,c,c -> reuse:0`, as `rt-passoc`),
+`rt-stream-set!` (`effect 3 write-cell w:p0` · `own 3 b,b,s -> alias:2`, as `rt-acc-set`), `rt-atom-write!`
+(`effect 2 write-cell w:p0` · `own 2 b,s -> alias:0.@`), and `vector-nth-arm` with a default (`effect 3 -` · `own 3
+b,b,b -> shared`: a part of argument 0 joined with argument 2). 240 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
