@@ -1007,6 +1007,27 @@
          n (count xs)]
      (abstract* (whnf* tc (inst-rev term xs)) pos n 0))))
 
+(defn- norm*
+  "t in normal form: weak head normal form at every level, under binders too"
+  [tc t]
+  (let [w (whnf* tc t)]
+    (case (nth w 0)
+      :app (mk-app (norm* tc (app-fn w)) (mapv (fn [a] (norm* tc a)) (app-args w)))
+      (:lam :pi) (let [x (fresh! tc (nth w 1) (nth w 2) (bi-of w))
+                       ty (norm* tc (nth w 2))
+                       body (norm* tc (inst1 (nth w 3) x))]
+                   [(nth w 0) (nth w 1) ty (abstract* body {(nth x 1) 0} 1 0) (bi-of w)])
+      w)))
+
+(defn norm
+  "term in normal form: weak head normal form at every level, under binders too. NO CHECK USES IT. It serves the
+   tactics (vs.vsm.tactic), and what a tactic builds with it comes back through add-decl like any other term."
+  ([env term] (norm env [] term))
+  ([env ctx term]
+   (let [[tc xs pos] (open-ctx env ctx)
+         n (count xs)]
+     (abstract* (norm* tc (inst-rev term xs)) pos n 0))))
+
 (defn whnf-no-delta
   "term in weak head normal form by beta, zeta and iota alone: no definition is unfolded"
   ([env term] (whnf-no-delta env [] term))

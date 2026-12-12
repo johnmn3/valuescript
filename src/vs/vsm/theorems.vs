@@ -9,7 +9,7 @@
    The environment grows by step (§3): the prelude (step 1), the model (steps 3-4), the judgments (step 7), the
    theorems and their proofs (step 8)."
   (:require [vs.vsm.kernel :as k]
-            [vs.vsm.prelude :as pre]))
+            [vs.vsm.model :as m]))
 
 (def groups
   "PLAN §6's groups, by number, each with the theorems that make it up"
@@ -27,7 +27,7 @@
 (defn env
   "the checked environment: every declaration of it went through vs.vsm.kernel/add-decl"
   []
-  (pre/env))
+  (m/env))
 
 (defn status
   "one theorem in env: {:name :stated? :axioms (a sorted vector) :proved?}"

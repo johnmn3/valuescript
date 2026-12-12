@@ -9,7 +9,7 @@
    (docs/memory-model.md §THE TALLY, L24): a let-bound literal is freed at its fn body's toss and a returned one survives
    it. A type error is `stuck`, never `done`. NEGATIVE: what the model does not cover answers no claim (`noclaim` /
    `timeout`), never a value. The last deftest pins the runner to the kernel: one closed evaluation, stated as an Eq of
-   kernel terms and proved by rfl. Red today: src/vs/vsm/ does not exist."
+   kernel terms and proved by rfl."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.vsm.kernel :as k]
@@ -119,12 +119,20 @@
   {0 (prim :vector (lng 100000) (lng 200000))})
 
 (deftest a-dropped-literal-is-freed-at-its-scopes-toss
-  (let [r (run [:app [:lam 0 0 []] []] {:code let-count-code})
-        c (:cost r)]
+  ;; Rewritten at step 4 (2026-12-11). The skeleton asked that every block of the run be freed, (= allocs frees) and
+  ;; (= 0 live). The fn value the entry applies is a block too (closures.vs clo_new: 24 B and 4 B a capture), built
+  ;; with no scope open, so the run keeps it (RUN-KEPT) and no toss frees it. What the body allocated is the run's
+  ;; count less that of the same call with a body that allocates nothing.
+  (let [base (run [:app [:lam 0 0 []] []] {:code {0 (lng 2)}})
+        r (run [:app [:lam 0 0 []] []] {:code let-count-code})
+        c (:cost r)
+        body-allocs (- (allocs r) (allocs base))]
     (is (= 2 (:value r)))
-    (is (pos? (allocs r)))
-    (is (= (allocs r) (:frees c)) "everything the body allocated and did not return is freed at the toss")
-    (is (= 0 (:live c)))
+    (is (= 1 (allocs base)) "the fn value alone: one block, the run's")
+    (is (= 0 (:scopes (:cost base))) "a body that logs nothing materializes no scope")
+    (is (pos? body-allocs))
+    (is (= body-allocs (:frees c)) "everything the body allocated and did not return is freed at the toss")
+    (is (= (:live (:cost base)) (:live c)) "nothing of the body's is left live")
     (is (= (:holds c) (:drops c)) "the holds the body placed are all dropped")
     (is (<= 1 (:scopes c)) "the fn body's scope materialized: it logged a block")))
 
@@ -170,11 +178,17 @@
 (deftest the-kernel-agrees-with-the-runner
   (let [e (prim :add (lng 1) (lng 2))
         env (m/env)
+        ;; Rewritten at step 4 (2026-12-11): the skeleton wrote Option.{1} VsM.D. Option.{u} takes a Type u and
+        ;; VsM.D is a Type (Type 0), so it is Option.{0} VsM.D; that type is itself a Type, Sort 1, so the Eq is Eq.{1}.
+        ;; The NEGATIVE assertion below pins that the kernel refuses the skeleton's type.
+        zero [:zero]
         one [:succ [:zero]]
         lhs (app* [:const "VsM.answerOf" []] (app* [:const "VsM.evalClosed" []] [:nat 100] (m/term e)))
-        rhs (app* [:const "Option.some" [one]] [:const "VsM.D" []] (m/datum 3))
-        stmt (app* [:const "Eq" [one]] (app* [:const "Option" [one]] [:const "VsM.D" []]) lhs rhs)
+        rhs (app* [:const "Option.some" [zero]] [:const "VsM.D" []] (m/datum 3))
+        stmt (app* [:const "Eq" [one]] (app* [:const "Option" [zero]] [:const "VsM.D" []]) lhs rhs)
         r (tac/prove env "u6.kernel_add_one_two" stmt '[(rfl)])]
     (is (= 3 (:value (run e))))
+    (is (thrown? Exception (k/infer env (app* [:const "Option" [one]] [:const "VsM.D" []])))
+        "NEGATIVE: Option.{1} VsM.D is no type, VsM.D is a Type and not a Type 1")
     (is (nil? (:error r)) (pr-str (:error r)))
     (is (empty? (k/axioms-of (:env r) "u6.kernel_add_one_two")) "proved by conversion, no axiom")))

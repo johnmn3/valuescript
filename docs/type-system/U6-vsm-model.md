@@ -256,13 +256,21 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
 
 (inductive VsM.St [] (live) (queued [epoch Nat]) (freed))
 (structure VsM.Cell [] (blk VsM.B) (cls Nat) (holders Nat) (st VsM.St) (kept Bool))      ; kept = RUN-KEPT
-(structure VsM.Heap [] (cells (List (Prod Nat VsM.Cell))) (next Nat) (epoch Nat) (scopes (List (List Nat))))
+(structure VsM.Scope [] (log (List Nat)) (keeps (List Nat)))   ; an open scope: what it logged, what it keeps
+(structure VsM.Heap [] (cells (List (Prod Nat VsM.Cell))) (next Nat) (epoch Nat) (scopes (List VsM.Scope)))
 (structure VsM.Cost [] (ops (List Nat)) (allocs (List Nat)) (holds Nat) (drops Nat) (frees Nat)
                        (live Nat) (peak Nat) (scopes Nat))
+;; a location-free value: what VsM.observe reads and a host call carries. D and Ds are one mutual block
+(mutual
+  (inductive VsM.D []
+    (dnil) (dbool [b Bool]) (dlong [i Int]) (ddouble [bits Nat]) (dchar [c Nat]) (dstr [s (List Nat)])
+    (dkw [s (List Nat)]) (dsym [s (List Nat)]) (dlist [xs VsM.Ds]) (dvec [xs VsM.Ds]) (dmap [kvs VsM.Ds])
+    (dset [xs VsM.Ds]) (dexact [kind Nat] [n Int] [d Int]))        ; dmap: key then value; dexact: bexact's
+  (inductive VsM.Ds [] (dsnil) (dscons [d VsM.D] [rest VsM.Ds])))
 (inductive VsM.Ev []
   (alloc [l Nat] [cls Nat]) (hold [l Nat]) (drop [l Nat]) (queue [l Nat] [epoch Nat]) (free [l Nat] [count Nat])
   (scopeOpen [d Nat]) (scopeClose [d Nat]) (casWon [l Nat] [epoch Nat])
-  (host [cap (List Nat)] [op (List Nat)] [args (List VsM.D)])  ; VsM.D: a location-free value (VsM.observe)
+  (host [cap (List Nat)] [op (List Nat)] [args VsM.Ds])
   (evalIn [ceiling (List (List Nat))]))
 (inductive VsM.R [] (ok [v VsM.V]) (thrown [v VsM.V]))
 (structure VsM.Out [] (r VsM.R) (heap VsM.Heap) (cost VsM.Cost) (trace (List VsM.Ev)))
@@ -286,11 +294,42 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
 (structure VsM.Prog [] (code (List (Prod Nat VsM.E))) (vars (List (Prod (List Nat) VsM.V))))
 (inductive VsM.Constraint [] (pathPrefix [cap (List Nat)] [prefix (List Nat)]) (hostIn [cap (List Nat)] [hosts (List (List Nat))]))
 (structure VsM.Grant [] (caps (List (List Nat))) (constraints (List VsM.Constraint)))   ; names from vs.cap/capabilities
-(structure VsM.Host [] (answer (pi [cap (List Nat)] [op (List Nat)] [args (List VsM.D)] (Option VsM.D))))
+(structure VsM.Host [] (answer (=> (List Nat) (List Nat) VsM.Ds (Option VsM.D))))
 (structure VsM.Sched [] (weights (List Nat)))           ; σ̂ per VsM.Op (§7 Q6)
 
 ;; VsM.eval : Prog → Grant → Host → Sched → Nat → List V → E → Heap → Ans, structural on the fuel (as CljM.fix<k>)
+
+;; The evaluator inside VsM.eval threads one state and answers one result (step 4):
+(structure VsM.S [] (heap VsM.Heap) (cost VsM.Cost) (trace (List VsM.Ev)))     ; the trace's newest event first
+(inductive VsM.Res []
+  (ok [v VsM.V] [s VsM.S]) (thrown [v VsM.V] [s VsM.S]) (recur [vs (List VsM.V)] [s VsM.S])
+  (timeout [s VsM.S]) (noclaim [why (List Nat)] [s VsM.S]) (stuck [cls (List Nat)] [s VsM.S]))
+(def VsM.EvalFn [] Type (=> (List VsM.V) VsM.E VsM.S VsM.Res))
+;; VsM.ev p g h sc : Nat → EvalFn      by recursion on the fuel: 0 is `timeout`, n+1 is VsM.step over (VsM.ev … n)
+;; VsM.step p g h sc ih env e s        one arm a constructor of VsM.E, each arm a small definition of its own
+;; VsM.prim p ih op vs s               one arm an op of VsM.Op: its rule, or `noclaim` with the op's name
+;; VsM.eval p g h sc n env e H = VsM.Res.toAns (VsM.ev p g h sc n env e (VsM.S.mk H VsM.Cost.zero nil))
 ```
+
+What step 3–4 settled that the block above did not say (2026-12-11):
+
+- **`VsM.D` is declared, with `VsM.Ds`.** The kernel refuses nested inductives, so a `D`'s children are a `Ds`, and a
+  host event and the oracle take a `Ds`. `dexact` is added to CljM's shape: a Ratio and a BigInt are values a program
+  answers (`long-division-is-a-ratio`, `promoting-add-is-a-bigint`).
+- **A scope is a holder.** `VsM.Scope` has the log (what it allocated) and the keeps (what it holds: a value a `deref`
+  handed out, a child scope's value). `Heap.scopes` is a list of them, the innermost first.
+- **Locals.** `loc 0` is the innermost binding. A closure's body runs over its arguments (the last one `loc 0`), then
+  its captures in `caps`' order. A loop's body runs over its bindings (the last one `loc 0`), then the enclosing
+  locals. A `try1` handler runs with the thrown value as `loc 0`.
+- **A loop iteration costs fuel.** `recur1` closes the iteration's scope with the new values and re-enters the loop
+  through the evaluator one fuel lower, so the evaluator stays structural on the fuel.
+- **An exception an op throws** is a `bstruct` whose type is the class name (`"ArithmeticException"`), with no fields.
+  `stuck` carries the class VS throws for the type error (`"ClassCastException"`).
+- **A closure** is a `bfn` block of 24 B and 4 B a capture (`closures.vs` `clo_new`). FIRST READING, to be pinned by the
+  differential: a `lam` builds one each time it is evaluated, a capture-free one included (VS keeps one block a NAME
+  for a fn value read by name, `program_runtime.vs` `$fnval`; that is `glob`'s value, not `lam`'s).
+- **Not ruled yet, each a `noclaim` by name:** `evalf`, `resolve`, a `cast` to a type other than 0 (`Any`), and the ops
+  `vs.vsm.model/ruled-ops` does not list. `VsM.pathCopy` is not declared: `conj` is charged the new block's `layout`.
 
 What `VsM.eval` must do, each rule with its source:
 
@@ -626,10 +665,27 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    front-only; that file was already walled at this pin before the change (`bin/vs test -v 'vs/main_test'`:
    `WALLED(run: form 1414 vs.main.read/core-publics)`), so the usage text is not checked by it here.
 3. **The surface, the tactics and the universe.** `vs.vsm.surface`, `vs.vsm.tactic`, `vs.vsm.model`'s declarations.
-   Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1).
+   Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1). **Done 2026-12-12** on `ts/unit-6`: the model is
+   270 surface declarations, each checked by `vs.vsm.kernel` as it is added (`decls 270 failed 0`, 5.7 s), 642
+   constants with the prelude's; `VsM.V` has 8 constructors, `VsM.B` 16 and `VsM.Op` 113. A proof the tactics build is
+   a term the kernel checks like any other (`OK prove t.add0 #{}`; an `admit` is reported: `OK prove t.sorry
+   #{"sorryAx"}`). Two defects the first run showed were fixed at their producers: the surface read a constructor's
+   field group `[a b T]` as three fields, and `rw`'s motive lifted its body past the wrong binder, which the kernel
+   refused (`type-mismatch: argument ?8 has type (((Eq Nat) ?5) ?7), expected Nat`). The tactics the step-8 proofs
+   need are in and each is probed by a theorem the kernel accepts: `generalize` (with `:eq`), `discriminate` and
+   `injection` (built from the recursor, as Lean's `noConfusion` is), `simp f …` (normal form with only the named
+   definitions unfolded, over `vs.vsm.kernel/norm`, which no check uses), and `whnf :opaque [f …]`. A third defect
+   was fixed: the surface named an arrow's binder `a`, which captured a statement's own `a`.
 4. **The evaluator.** `VsM.eval` and the step-0 ops, with scopes, the tally's events, cells and CAS, host events,
    `evalf` / `resolve`, and the layout functions read from the kernel's code. Then `vs.vsm.run`. Green: the rest of
-   `vsm_model_test.vs` (TS-U6.1).
+   `vsm_model_test.vs` (TS-U6.1). **Done 2026-12-12** on `ts/unit-6`: `test/vs/vsm_model_test.vs` 73 passed, 0 failed
+   (`bin/vs test -v vsm_model_test`, 2 min 5 s with the compile). 64 of the 113 ops have a rule
+   (`vs.vsm.model/ruled-ops`); the other 49, `evalf`, `resolve` and a `cast` to a named type answer `noclaim` with
+   their name. A closed evaluation is a theorem by conversion (`Eq.refl`, 38 ms for the test's program). The runner
+   evaluates by the kernel's own reduction, about 5 ms a loop iteration. Two of the skeleton's assertions were
+   rewritten, with the reason beside each: a capture-free closure is a 24 B block (the skeleton had 0 B), and
+   `Option`'s universe argument is written `Option.{0}`. The layouts other than a box (32 B) and a closure
+   (24 B + 4 B a capture) are a first reading of the kernel's code, and the differential of step 6 is what pins them.
 5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2).
 6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
    measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
