@@ -462,7 +462,7 @@ It is `"[]"` for a type with no inline impls, and nil for a name no deftype / de
 `ty-struct-impls`, `ty-impl-triples`, `ty-struct-impls-note!` and `ty-struct-impls-get` (new), plus `vs-deftype` and
 `ty-entry-get` (edited), all in `src/vs/analyzer.vs`. Unbuilt (one build per unit).
 
-**Step 2, THE SLOT FACTS (written 2026-12-12, about 12:05 AM ET, unbuilt; U1 §6 `tt/slot-type` = `(ty-slot-types name arity)`, per C's
+**Step 2, THE SLOT FACTS (written 2026-12-11, about 11:45 PM ET, unbuilt; U1 §6 `tt/slot-type` = `(ty-slot-types name arity)`, per C's
 10:45 PM ET ruling).** A parameter whose slot unit 1 types `:long` is guarded by THE PARAMETER EDGE without the body scan:
 its bit joins `w5-guard-params`' mask, the frame tests it once at entry, and any other argument runs the boxed body (a
 wrong fact costs speed, never an answer). The forms:
