@@ -239,6 +239,10 @@
         "(defn sts [s i v] (vs.core/rt-stream-set! s i v))\n"
         "(defn aw [a v] (vs.core/rt-atom-write! a v))\n"
         "(defn vn3 [v i d] (vs.core/vector-nth-arm v i d))\n"
+        "(defn dr [a] (js/kr.runtime_deref a))\n"
+        "(defn sp [r p c] (vs.core/rt-strput r p c))\n"
+        "(defn ks [m] (vs.core/__vs-hmKeysArm m))\n"
+        "(defn rth [e] (vs.core/rt-rethrow e))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -334,6 +338,13 @@
   (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sts"))))
   (is (= ["effect 2 write-cell w:p0" "own 2 b,s -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aw"))))
   (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn3"))))
+  ;; the eleventh batch: a js/ head a ground row binds reads its row (an atom's deref, as rt-atom-peek), a buffer
+  ;; written in place with a count out, a map's keys (a new seq, as rt-lix), and a leaf that throws its argument
+  (is (= ["effect 1 read-cell r:p0" "own 1 b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/dr"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 b,b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sp"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ks"))))
+  (is (= "effect 1 throw" (first (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/rth")))))
+  (is (= [:shared] (:params (:own (an/eo-summary leaf-sums "u3.leaf/rth")))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

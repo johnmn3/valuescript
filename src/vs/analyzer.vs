@@ -8293,6 +8293,17 @@
 ;;     rt-atom-mark!, rt-atom-retire!, rt-kstat-free and rt-epoch-pin, the var table's rt-var-named, rt-var-get,
 ;;     rt-var-root, rt-dyn and rt-var-flags, rt-bytes (an argument or a new string), rt-root-with-meta (no core class
 ;;     to match), rt-try0 (a caught call).
+;; The eleventh batch: a js/ head whose spelling a ground row binds (program_runtime.vs) reads its row here, as a
+;;     vs.core/ ground row does (eo-call; every other js/ head stays `any`): 12 — js/kr.runtime_deref (kderef: the
+;;     atom's version read, the open scope keeping it) · 1 — js/kr.runtime_atom_p, js/kr.runtime_volatile_p (a tag
+;;     test), js/kr.runtime_box_i32 (a number); and the rest of r18's ranks 31-130 read: 30 — rt-rethrow (it throws
+;;     its argument, as `throw`) · 24 — rt-strput (c's bytes copied into r's buffer, a count out) · 28 —
+;;     rt-arr-kind!, rt-cons-mark! (a word of the first argument written in place, the argument answered) · 2 —
+;;     list-peek-arm (lpeek, as peek), __vs-amGetArm (k7amget) · 3 — __vs-hmKeysArm, __vs-amKeysArm (k7keys, as
+;;     keys), __vs-setSeqArm, __vs-listSeqArm (a new vector of the items, as seq) · 1 — __vs-amContains (k7kp).
+;;     Not rows: js/kr.runtime_cas_BANG (a cell written, its third argument held, a boolean out: no class has that
+;;     shape), rt-lzv and rt-afn (they realize a lazy seq: program code), rt-ns-of (the intern table),
+;;     rt-str-char-at (a scalar or its third argument).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8362,6 +8373,15 @@
         (= nm "vs.core/rt-acc-sized")) 6
     (= nm "vs.core/rt-atom-write!") 13
     (= nm "vs.core/rt-stream-set!") 29
+    (or (= nm "js/kr.runtime_atom_p") (= nm "js/kr.runtime_volatile_p") (= nm "js/kr.runtime_box_i32")
+        (= nm "vs.core/__vs-amContains")) 1
+    (or (= nm "vs.core/list-peek-arm") (= nm "vs.core/__vs-amGetArm")) 2
+    (or (= nm "vs.core/__vs-hmKeysArm") (= nm "vs.core/__vs-amKeysArm") (= nm "vs.core/__vs-setSeqArm")
+        (= nm "vs.core/__vs-listSeqArm")) 3
+    (= nm "js/kr.runtime_deref") 12
+    (= nm "vs.core/rt-strput") 24
+    (or (= nm "vs.core/rt-arr-kind!") (= nm "vs.core/rt-cons-mark!")) 28
+    (= nm "vs.core/rt-rethrow") 30
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
@@ -9017,6 +9037,8 @@
           (eo-label! 8)
           (eo-args-escape f 2 env)
           eo-none)
+      ;; 30: a leaf that throws its argument — `throw`'s own reading (eo-call's special forms)
+      (= c 30) (do (eo-label! 8) (eo-args-escape f 1 env) eo-none)
       ;; 28 / 29: a slot of the first argument written in place, the third stored there (§2.2: a slot written on an
       ;; argument the callee does not return is a cell reached from it; a value stored in it is the block's when the
       ;; frame built the block, else shared, as `reset!` stores) — 28 answers the first argument, 29 the stored value
@@ -9264,7 +9286,11 @@
       :else
         (let [q (f1-qname h ns)]
           (cond
-            (nil? q) (eo-unknown-call f env)      ;; interop
+            ;; interop — unless a ground row binds the js/ spelling to a kernel leaf: then the roster's row for it
+            (nil? q)
+              (let [jq (if (= sn "js") (str "js/" nm) nil)
+                    jc (if (nil? jq) 0 (eo-intrinsic-class jq))]
+                (if (= jc 0) (eo-unknown-call f env) (eo-class-call f jq jc env)))
             (string-starts-with? q "clojure.core/") (eo-core-call f (substring-from q 13) env)
             :else (eo-user-call f q env))))))
 (defn eo-list [f env]
