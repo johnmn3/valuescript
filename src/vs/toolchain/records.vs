@@ -1352,6 +1352,15 @@
         (let [e (line-end raw p n)]
           (recur (inc e) (if (or (at? raw p "typed ") (at? raw p "typed-call ")) (conj out (subs raw p e)) out)))))))
 
+(defn typed-call-callees
+  "a definition's typed / typed-call lines -> the callees its typed-call lines name, in order"
+  [ls]
+  (reduce (fn [out l]
+            (if (starts? l "typed-call ")
+              (let [i (index-of-byte l 32 11)] (conj out (if (< i 0) (subs l 11 (count l)) (subs l 11 i))))
+              out))
+          [] ls))
+
 (def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X"})
 
 (defn- parse-rows "records.py parse_rows: a session's rows, each split at its first seven spaces" [t]
@@ -2041,9 +2050,13 @@
         (let [wp (join-path d (cat* (:role m) ".wasm"))]
           (when (not= (read-bytes wp) (:canon m)) (write-bytes! wp (:canon m)))))
       (pm :w-write)
-      (let [dp (join-path d "deps")]
-        (if (some? (:deps m0))
-          (write-bytes! dp (py-text (b/join-bytes (mapcat (fn [n] [n "\n"]) (sort-strs (vec (set (map first (:deps m0)))))))))
+      ;; THE TYPED ENTRY (U2 §2.2 (c)): every callee a typed-call line names is a dependency, so the caller's built/ stamp
+      ;; covers the callee's record — whose typed lines and span (its summary's source) sit inside its digest — and the
+      ;; records check marks the caller stale when the callee changes, as an inline line's template does
+      (let [dp (join-path d "deps")
+            tcs (typed-call-callees (or (:typed m0) []))]
+        (if (or (some? (:deps m0)) (seq tcs))
+          (write-bytes! dp (py-text (b/join-bytes (mapcat (fn [n] [n "\n"]) (sort-strs (vec (into (set (map first (or (:deps m0) []))) tcs)))))))
           (when (exists? dp) (wasi/path-unlink-file dp))))
       (let [pt (if (forms-quiet? ctx)
                  ""
