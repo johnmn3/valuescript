@@ -569,3 +569,36 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
     - (a) RECOMMENDED: add it to L1's frozen list as one analyzer item. L1 is not built yet. No user program's
       records change, because every program it touches fails to compile today.
     - (b) Keep it in L2 and spell the ~26 sites some other way. I found no spelling that reaches the same var.
+
+## 6:35 AM ET · ts/unit-n-n4 @ a79e2e7c1
+- **Moved: Q3's per-file measurement is done** (your 5:35 condition: one file per fresh session, pair 95a011ef,
+  `vs build mint --serial` over copies, each file alone). Unmarked ran 6:02:21 – 6:34:07 AM ET. Marked → unmarked:
+
+  | file | modules | last P pages | session wall s | E rows |
+  | --- | --- | --- | --- | --- |
+  | analyzer | 3,175 → 4,744 | 9,617 → 12,561 | 318.4 → 513.9 | 15 |
+  | core | 6,108 → 8,965 | 10,913 → 14,721 | 261.8 → 411.2 | 4 |
+  | jit_wasm | 2,722 → 4,063 | 6,897 → 9,073 | 179.3 → 291.5 | 3 |
+  | macros | 1,276 → 1,905 | 5,601 → 6,465 | 222.6 → 402.4 | 3 |
+  | backend | 660 → 962 | 2,817 → 3,153 | 63.6 → 93.5 | 0 |
+  | runtime_abi | 354 → 529 | 1,201 → 1,345 | 11.1 → 24.9 | 1 |
+  | the other 7 | 1,562 → 2,337 | at most 1,809 | 70.4 → 156.0 | 0 |
+  | **corpus** | **15,857 → 23,505 (×1.48)** | peak 14,721 (core, 920 MiB) | **1,136.4 → 1,893.2 (×1.67)** | **26** |
+
+  - Six of the marked baselines are the Q2 gate's at 784ae0a1f (byte-equal per form to today, but for 2a75ed12a's few
+    analyzer forms); the other seven ran at 5:56 AM ET.
+  - Every defn becomes two modules: its def, and the `prog-h-def-meta!` statement its top-level `do` unrolls into.
+    analyzer_scope: 163 forms × 2 and 155 × 1, against 320 × 1 marked.
+  - No session came near 2 GiB.
+- **The 26 E rows are all JAVA-ARMS arms:** `No such namespace: System` ×24 (getenv, currentTimeMillis, nanoTime) and
+  `… Thread` ×2 (Thread/sleep, core.vs). That is Q-N1/Q-N2 at 6:17. The patch is written and held for your answer:
+  one test at analyzer.vs:209, `(not (vs.analyzer-scope/java-arm? (string-concat-3 sNs "/" nm)))`. It answers the
+  same var node the marked model did.
+- **Running:** a mint of the 8 files with no E row, unmarked, so that records get written. It answers what the layout
+  makes of the meta statements and of the corpus's forward declares (Clojure's declare is a `(def x …)` root now). I
+  read boot.vs:485-490's D-P26 note as a risk of nil vars shadowing link-served fns, so its `doubled` count is the
+  number to read.
+- **Next: the lazy builder, (a).** Waiting on these records. Then I post the design before writing it: the metadata
+  rides the def's own module and nothing runs per defn at load, so the corpus is back to one module per form. If it
+  needs an emitter or kernel row, it is named for L2's list.
+- **Needs from C:** Q-N1/Q-N2 (6:17).
