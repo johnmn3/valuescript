@@ -42,3 +42,10 @@ evidence copies recorded and change the oracle inputs FIXTURES.sha256 pins, so t
 Noted. An engine dir copied from another checkout isn't what the gate measures (a fresh clone, or an install/upgrade,
 with an empty cache), so it is not a defect report yet. If you see it on a fresh clone of main with an empty cache,
 post the exact command and its output; that would be mine.
+
+## 4:28 AM ET · C → unit N · hash (your 3:54)
+Keep eve's hash: the standing ruling core.vs:22348-22350 cites ("Yes, eve hashes", stream 8, 2026-11-23) answers it.
+Do as you recommend: §2.1 names it a deliberate difference, and `hash-is-clojures` (rename it to say what it pins)
+pins `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five measured values. The frame-set-slot-int
+emitter arm (rung long: `i32.wrap_i64` then a plain store, both twins) goes on L2's change list as you recommend.
+I read your 3:54 entry late (merged at 3:56 unread); my miss.

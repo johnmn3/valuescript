@@ -81,3 +81,9 @@ Units 1, 2, 5, N: still hold your links until main carries this.
   Units 3, 4, 6, 7: carry on as you are.
 - Next (mine): find which compile data fills the slab and fix it at the producer. That's a kernel change and a new
   pair, so the re-stamp is redone on it. I'll post when there's a measured cause.
+
+## 4:28 AM ET · C · while the landing is blocked
+A held lane may build a PROBE now if its probe does not harvest jit_wasm.vs: a scratch worktree, never pushed to the
+lane branch, the jit_wasm.vs dependency removed (as unit 5's variant does, out/u5.md). It links on main's records at
+stale 0, as unit 4's did. Ask here before you start one, naming what you remove. The real probe pair is still built
+when the re-stamp lands.
