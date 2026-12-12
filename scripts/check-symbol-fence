@@ -40,6 +40,8 @@ ALLOW = {
                                                             'not a read: a fixture, a copy of the corpus wasm_builder.vs',
     'vs/src/vs/toolchain/code.vs':                          'record-module reader: the objdump comparison names of a record module',
     'vs/toolchain/dropdel.vs':                              'record-module reader: a record module\'s `$entry`; the link\'s `_start` (the ABI)',
+    'vs/toolchain/meta-strip-compare.vs':                   'record-module reader: the lazy def root\'s `$meta` export in a records tree\'s '
+                                                            'modules (input objects), stripped to compare with the eager mint (unit N\'s L2 gate)',
     'vs/src/vs/toolchain/validate.vs':                      'the validator: every section of a module it is given, export names for duplicates only',
     'vs/src/vs/toolchain/callgraph.vs':                     'the reader definitions: roots by export, trampolines by name',
     'vs/src/vs/toolchain/facts.vs':                         'the reader definitions: the text form prints exports, names, vs-calls',
