@@ -5,7 +5,7 @@
    pieces as text and loses bytes; the faithful rows are vs.core/rt-byte (one byte as a string) and vs.core/rt-bytes
    (two byte strings joined). Everything here is built on those two: a balanced join, a byte-string from integers, a
    byte-wise slice, little-endian u32, hex, and a base64 codec whose cost is one small block per byte — not the
-   per-byte vectors the earlier vs.net.coordinator codec paid (near 18 KB of slab per decoded byte)." {:vs/lang true})
+   per-byte vectors the earlier vs.net.coordinator codec paid (near 18 KB of slab per decoded byte).")
 
 (defn byte-string?
   "is x a byte string — a string-shaped leaf, whatever its lead byte types it as: the kernel's string form reads a leaf
