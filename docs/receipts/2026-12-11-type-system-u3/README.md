@@ -1484,3 +1484,66 @@ compile; the section exactly as in the tree, lines 7550–9791):
   - Reading r21's 30 most-read names for the open-rows paragraph, I first wrote `js/Array.isArray` as interop with no
     ground row. It has one (`isarr`, program_runtime.vs:96639), so it is an open row. I corrected that before the
     commit; the twelfth batch takes it.
+
+## 30. A twelfth batch: the corpus's other js/ heads a ground row binds, a bare aget, two macros.vs leaves
+
+Source only, as §17 to §29. The spec's 1:36 AM ET amendment (`0cb67b93c`) held the expected delta before the source
+edit; the rows and the pins are `17ffc159e`. The names came from program_runtime.vs's `js/` ground rows (every one the
+corpus calls, counted in the text) and r21's macros.vs answer.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `js/Array.isArray` | ground row `isarr` (:96639; body :5449): a tag test, 0 or 1 | a boolean |
+| 1 | `js/Number.isFinite`, `js/Number.isNaN` | `isfin`, `isnan` (:9236, :9258): a BOOL box | a boolean |
+| 1 | `js/Object.is` | `k7objis` (:9685): a BOOL box | `identical?` |
+| 1 | `js/Math.trunc`, `js/Math.abs` | `mtrunc`, `mabs` (:9263, :9294): a number, the argument or a new one | `rt-int` (a row) |
+| 1 | `vs.form-runtime/isNumberForm` | ground row `isnumf` (:96753): a tag test | `number?` |
+| 2 | `aget`, bare | an intern.vs leaf (:278, `0x0058`); the ground row binds the bare spelling to `aget1` (:96807): an element, or nil. The emitter reads `aget`, `clojure.core/aget` and `vs.core/aget` as one (jit_wasm.vs:6105) | `vs.core/aget` (a row) |
+| 6 | `vs.reader-host/keyword` | ground row `kw2` (:96763): a new keyword block of the name's bytes, or of the namespace's and the name's; nothing interned | `str`-like |
+
+**Why a bare `aget` read `any`.** A bare name no namespace defines resolves through `clojure.core/` (`f1-qname`,
+analyzer.vs:7057, `nsc-core-referred?`), and `eo-core-call` reads it through `eo-bare-class`: the bare row, else the
+current namespace's spelling. The `vs.core/aget` row met only the second, in `vs.core`. So core.vs's 86 `aget` calls
+read a row and macros.vs's and analyzer.vs's did not.
+
+**Not rows, read:** `vs.core/rt-reader-meta-form` (`rdmf`, :5199, reads the reader's meta table, slot 460, a cell this
+vocabulary cannot name); `vs.reader/keyword-ns` (a reader.vs `defn`: a required namespace's name, step 5's transport);
+`js/kr.runtime_cas_BANG` (as §29).
+
+**The session check** (`session-roster266.txt`; one fresh session, 1:46:16–1:55:17 AM ET, rc 0, 541 s, no native
+compile; the section exactly as in the tree, lines 7550–9803):
+
+- effect rows 13 deftests / 204 assertions (the roster's 73), ownership 6 / 35, the cell map's 9: **248 passed, 0
+  failed**, no E row. The three new pins held as written:
+  - a bare `(aget a i)` in `u3.leaf`: `effect 2 -` · `own 2 b,b -> alias:0.*`;
+  - `(js/Array.isArray x)`: `effect 1 -` · `own 1 b -> scalar`;
+  - `(vs.reader-host/keyword n s)`: `effect 2 alloc` · `own 2 b,b -> fresh`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 257 → 266 rows | 3,417 → **3,397** | 843 → 840 | 2,333 → **2,332** of 2,837 | 476 → 476 | 357 → 357 |
+| macros.vs as `vs.macros` | 165 → **140** | 69 → 60 | 434 → **202** of 633 | 198 → **394** | 22 → 7 |
+| analyzer.vs as `vs.analyzer` (the scanned copy) | 4,358 → **4,349** | 612 → 610 | 997 → **996** of 1,519 | 455 → **456** | 69 → 69 |
+| reader.vs (no call of any of them) | 121: unchanged | 72 | 52 | 26 | 4 |
+
+- **The names, counted exactly** (`eo-unk-count`, under the 257-row roster, then the 266-row one; a head as written,
+  without `js/` or its namespace):
+  - core.vs: `Array.isArray` 18, `Number.isFinite` 1, `Math.trunc` 1: 20 → 0.
+  - macros.vs: `aget` 6, `Object.is` 4, `isNumberForm` 4, `keyword` 3, `Number.isFinite` 3, `Math.abs` 2,
+    `Array.isArray` 1, `Number.isNaN` 1, `Math.trunc` 1: 25 → 0.
+  - analyzer.vs: `keyword` 8, `aget` 1: 9 → 0.
+
+  `kr.runtime_cas_BANG`, kept out, read 10 in core.vs under both.
+- **Against the expectation, every file landed on its point estimate.**
+  - core.vs fell by 20 (expected about 20, no less than 18).
+  - macros.vs fell by 25 (expected about 25, no less than 20).
+  - analyzer.vs fell by 9 (expected about 9; the band was 0 to 9, as r21's answer did not show the names).
+  - reader.vs is unchanged.
+
+  The other names moved by 0 net in every file.
+- **macros.vs's `any` entries halved.** That is read in the source, not measured apart. `-strict-eq`
+  (macros.vs:354-363) is written over `js/Object.is`, `js/Number.isNaN`, `js/Number.isFinite` and `js/Math.abs`.
+  `-val-eq` calls it, and 938 lines of macros.vs call `-val-eq`. So one unknown head in that leaf made every caller
+  of `-val-eq` `any`.
