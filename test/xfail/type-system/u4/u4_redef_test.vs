@@ -7,8 +7,12 @@
    :vs/caps). A store whose value has an unknown row counts as the whole registry. A redefinition within the row is
    accepted and needs no re-check of callers. At a release cut, a delta within the published row checks only the
    records it touches, and a widening delta is refused without a :cap-change row.
-   Red today: callers go through the Var (procedure §1 step 1), and nothing compares a new root with the old one's
-   reach. release.vs cut-delta (:508) re-checks the whole reverse closure, by name, against the library alone."
+   Red today: nothing compares a new root with the old one's reach. release.vs cut-delta (:508) re-checks the whole
+   reverse closure, by name, against the library alone. And an alter-var-root inside eval does not store into a Var
+   the file defined, even for a deref in the same eval form (measured on pair 95a011ef,
+   docs/receipts/2026-12-12-eval-alter-var-root; not unit 4's defect, reported to the coordinator), so
+   a-redefinition-within-the-row-is-accepted also waits on that fix. Its checks read through the Var: a call compiled
+   before an eval unit's store keeps its old body (docs/semantics.md §Redefinition)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.release :as rel]
@@ -46,13 +50,16 @@
       (is (has-sub m "published row #{}"))))
   (testing "a store of an unknown row is refused at the store, at run time"
     (is (has-sub (refusal #(swap-root! #'pure-a env-f)) "u4-redef-test/pure-a")))
-  (testing "nothing was stored: the caller still answers the published body"
-    (is (= 1 (pure-a)))
+  (testing "nothing was stored: the Var's root is still the published body (read through the Var: a call compiled
+            before the store keeps its body either way, docs/receipts/2026-12-12-eval-alter-var-root)"
+    (is (= 1 ((deref #'pure-a))))
     (is (= 1 (caller-a)))))
 
 (deftest a-redefinition-within-the-row-is-accepted
   (is (some? (eval '(alter-var-root #'u4-redef-test/pure-b (constantly (fn [] 2))))))
-  (is (= 2 (pure-b)))
+  (testing "the store reached the Var. Read through the Var: a call compiled before an eval unit's store keeps the
+            old body by the documented limit (docs/semantics.md §Redefinition)"
+    (is (= 2 ((deref #'pure-b)))))
   (testing "the published row did not move"
     (is (nil? (:vs/caps (meta #'pure-b))))))
 

@@ -608,6 +608,13 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 6. **Resolver and store checks (PROBE: core.vs).** `admit-var!` in the resolvers, `admit-store!` in the store rows,
    and the store-site row constants from the analyzer. Green: `u4_eval_test.vs` `by-name-reach-is-held-to-the-ceiling`,
    `u4_redef_test.vs` `alter-var-root-cannot-widen`, `intern-cannot-widen`.
+   - **A store through `eval`.** On pair 95a011ef an `alter-var-root` inside `eval` does not store into a Var the file
+     defined, not even for a deref in the same `eval` form (`docs/receipts/2026-12-12-eval-alter-var-root`, 7:56–8:02
+     AM ET). A Var that `eval` interns is shared. This is not unit 4's defect, and it is reported to the coordinator.
+     - Refusals do not depend on it: a refused store throws first.
+     - `a-redefinition-within-the-row-is-accepted` waits on its fix.
+     - The test's checks read through the Var (`((deref #'v))`), because a call compiled before an `eval` unit's store
+       keeps its old body by the documented limit (`docs/semantics.md` §Redefinition).
 7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `caps-entry-prelude` and its
    emission, `cap->host-family` moved. Green: `u4_static_test.vs` `every-program-starts-with-the-grant-check`,
    `start-refuses-before-the-first-form`.
