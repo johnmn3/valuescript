@@ -3633,6 +3633,15 @@
 (defn w5-t1-off [env] (let [v (w5-env-get env (w5-t1-frame-key))] (if (<= v -2) (- -2 v) -1)))
 (defn w5-t1-slot [env] (let [v (w5-env-get env (w5-t1-slot-key))] (if (<= v -2) (- -2 v) -1)))
 (defn w5-t1-env [env s] (w5-env-put env (w5-t1-slot-key) (- -2 s)))
+;; THE DOUBLE DOOR (type-system U2 step 3, 'each carry takes its own typing'): an accumulator whose rung copy types it a Double
+;; carries in the frame's third T1 local, the f64 at numbox+off+2. -7051, inside that rung copy only, is 1 (w5-t1-env-d); the
+;; door then admits the accumulator at a rung double, and its value is a Double (w5-t1-carry-mt). Without the key the door is
+;; the long door, as before
+(defn w5-t1-dbl-key [] -7051)
+(defn w5-t1-dbl? [env] (= (w5-env-get env (w5-t1-dbl-key)) 1))
+(defn w5-t1-carry-mt [env] (if (w5-t1-dbl? env) (w6-mt-dbl) (w6-mt-long)))
+(defn w5-t1-env-d [env s] (w5-env-put (w5-t1-env env s) (w5-t1-dbl-key) 1))
+(defn w5-t1-carry [mb env] (+ (numbox-scratch mb) (w5-t1-off env) (if (w5-t1-dbl? env) 2 0)))
 ;; THE CALL EDGE, EITHER SIDE (2026-12-03): `(+ x acc)` is the same feed as `(+ acc x)` — `+` of two longs commutes, the
 ;; accumulator is a local read with no effect, so x evaluating first changes nothing a program sees. `-` keeps the accumulator
 ;; first. w5-t1-x-idx: the index of x, the operand that is not the accumulator (1 for `(op acc x)`, 0 for `(+ x acc)`), -1
@@ -3653,14 +3662,14 @@
       (let [xi (w5-t1-x-idx node s)]
         (if (< xi 0)
           false
-          (and (= (w5-rung-mt (call-arg node (- 1 xi)) env) 0xF2) (< (w5-rung-mt (call-arg node xi) env) 0)))))))
+          (and (= (w5-rung-mt (call-arg node (- 1 xi)) env) (w5-t1-carry-mt env)) (< (w5-rung-mt (call-arg node xi) env) 0)))))))
 (defn w5-rung-fold-mt [node argc env]             ;; the left fold's class: dbl once any operand is dbl, -1 when one is not rung
   (let [r (loop [i 0 r 0xF2]
             (if (< i argc)
               (let [c (w5-rung-mt (call-arg node i) env)]
                 (if (< c 0) -1 (recur (inc i) (if (= c 0xF3) 0xF3 r))))
               r))]
-    (if (and (< r 0) (w5-t1-door? node env)) 0xF2 r)))   ;; T1's door: only under a rung copy's -7049
+    (if (and (< r 0) (w5-t1-door? node env)) (w5-t1-carry-mt env) r)))   ;; T1's door: only under a rung copy's -7049 (a Double under -7051)
 (defn w5-rung-call-mt [node env]
   (let [op (w5-rung-op node) argc (ir-call-argc node)]
     (cond
@@ -5919,6 +5928,33 @@
 ;; a 0 only sends the caller to its bail, whose answer is the boxed row's. The loads run only inside the slab. Its value is then
 ;; w5-emit-lng-of's. vs.wasm.backend's d-long-test is its DSL twin
 (defn w5-emit-f64-at16 [mb t] (vs.jit.wasm-builder/local-get mb t) (w5-op mb 0x2b) (w5-op mb 3) (w5-op mb 16))
+;; THE DOUBLE TEST (U2 step 3, the Double door): i32 1 when the handle in local t is a FLOAT64 box inside the slab that is not a
+;; LONG box by its mark (a Double, DBL-marked or not), else 0; the door asks it only after the long test answered 0. Its value is
+;; w5-emit-f64-at16's. vs.wasm.backend's d-dbl-test is its DSL twin
+(defn w5-emit-dbl-test [mb t]
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t)
+  (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+  (vs.jit.wasm-builder/i32-ge-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const mb -151587082) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 8)
+  (vs.jit.wasm-builder/i32-const-int mb 843141205) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 12)
+  (vs.jit.wasm-builder/i32-const-int mb 543649388) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/i32-and mb) (vs.jit.wasm-builder/i32-eqz mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
 (defn w5-emit-long-test [mb t]
   (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-eqz mb)
   (vs.jit.wasm-builder/if-result-i32 mb)
@@ -12938,6 +12974,17 @@
   -1)
 (defn w5-t1-mts-str [mts n]
   (loop [i 0 s ""] (if (< i n) (recur (inc i) (str s (if (= i 0) "" ",") (-vnth mts i))) s)))
+;; the rung copy's types mt1 carry the accumulator a at the carry type ct, every other binding as the boxed copy types it
+(defn w5-t1-carry-ok? [mt1 mts a nb ct]
+  (and (= (-vnth mt1 a) ct)
+       (loop [i 0]
+         (if (< i nb)
+           (if (or (= i a) (= (-vnth mt1 i) (-vnth mts i))) (recur (inc i)) false)
+           true))))
+;; THE DOUBLE DOOR: the plan's accumulator a carries a Double when the long carry does not type (w5-t1-plan admitted one of the two)
+(defn w5-t1-plan-dbl? [node env a]
+  (let [s (-vnth (w5-loop-slots node) a)]
+    (not (w5-t1-carry-ok? (w5-loop-mts node (w5-t1-env env s)) (w5-loop-mts node env) a (nbinds node) (w6-mt-long)))))
 (defn w5-t1-plan [mb node env rt]
   (if (w5-t1?)
     (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0)
@@ -12973,11 +13020,8 @@
               (not (or (< hf 0) (w5-hold-loop-slot? hf (w5-loop-hold-flags node env e2) mts a))) (w5-t1-why env "hold")
               :else
               (let [mt1 (w5-loop-mts node (w5-t1-env env s))]
-                (if (and (= (-vnth mt1 a) 0xF2)
-                         (loop [i 0]
-                           (if (< i nb)
-                             (if (or (= i a) (= (-vnth mt1 i) (-vnth mts i))) (recur (inc i)) false)
-                             true)))
+                (if (or (w5-t1-carry-ok? mt1 mts a nb (w6-mt-long))
+                        (w5-t1-carry-ok? (w5-loop-mts node (w5-t1-env-d env s)) mts a nb (w6-mt-dbl)))
                   a
                   (w5-t1-why env (str "carry mts=" (w5-t1-mts-str mts nb) " mt1=" (w5-t1-mts-str mt1 nb)))))))))
       (w5-t1-why env (str "gate off=" (w5-t1-off env) " slot=" (w5-t1-slot env) " slab=" (if (.-_wbSlab mb) 1 0)
@@ -12988,7 +13032,40 @@
 ;; frame's hold imports; THE BAIL ENTRY's count) into the bail local and a 0 in x's place, so the checked op leaves the carry
 ;; as it was and the recur's `br_if` leaves for the landing. Then the checked long op (w5-emit-long-checked: an overflow boxes
 ;; both operands into the same row, which throws)
-(defn w5-emit-t1-door [mb node env op]
+;; THE DOUBLE DOOR's arm: the f64 carry, then x boxed into t; a Long in any representation (the long test) read as its long and
+;; converted (f64.convert_i64_s), a Double (w5-emit-dbl-test) read as its f64, anything else the node's own row over the boxed
+;; carry and t, its answer held into the bail local and 0.0 in x's place; then f64.add / f64.sub (w5-emit-dbl-op), which cannot
+;; overflow. The Double's value is the same in the boxed copy, so a row's answer and the door's agree
+(defn w5-emit-t1-door-d [mb node env op]
+  (let [carry (w5-t1-carry mb env)
+        bx (+ (numbox-scratch mb) (w5-t1-off env) 1)
+        t (w5-mmap-scratch mb)
+        noff (-wcoff node)]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (vs.jit.wasm-builder/local-get mb carry)
+        (w5-emit-as-boxed mb (call-arg node (w5-t1-x-idx node (w5-t1-slot env))) env (w6-mt-host))
+        (vs.jit.wasm-builder/local-set mb t)
+        (w5-emit-long-test mb t)
+        (vs.jit.wasm-builder/if-result mb 0x7c)
+        (w5-emit-lng-of mb t) (w5-op mb 0xb9)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (w5-emit-dbl-test mb t)
+        (vs.jit.wasm-builder/if-result mb 0x7c)
+        (w5-emit-f64-at16 mb t)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (w5-emit-box-local mb carry (w6-mt-dbl))
+        (vs.jit.wasm-builder/local-get mb t)
+        (w5-emit-dcall mb noff (wu-fi-d2))
+        (when (>= (w5-hold-fi env) 0) (w5-emit-hold mb env))
+        (vs.jit.wasm-builder/local-set mb bx)
+        (vs.jit.wasm-builder/f64-const mb 0.0)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (w5-emit-dbl-op mb op)
+        (w6-mt-dbl)))))
+(defn w5-emit-t1-door-l [mb node env op]
   (let [carry (+ (numbox-scratch mb) (w5-t1-off env))
         bx (+ carry 1)
         t (w5-mmap-scratch mb)
@@ -13012,17 +13089,21 @@
         (vs.jit.wasm-builder/wasm-buffer-end mb)
         (w5-emit-long-checked mb node op 2 -1 0)
         0xF2))))
-;; the T1 loop (the layout above) → w6-mt-host
+(defn w5-emit-t1-door [mb node env op]
+  (if (w5-t1-dbl? env) (w5-emit-t1-door-d mb node env op) (w5-emit-t1-door-l mb node env op)))
+;; the T1 loop (the layout above) → w6-mt-host. A Double accumulator (w5-t1-plan-dbl?) carries in the f64 T1 local under -7051
 (defn w5-emit-t1-loop [mb node env a]
   (let [s (-vnth (w5-loop-slots node) a)
-        carry (+ (numbox-scratch mb) (w5-t1-off env))
-        bx (+ carry 1)]
+        dbl (w5-t1-plan-dbl? node env a)
+        e1 (if dbl (w5-t1-env-d env s) (w5-t1-env env s))
+        carry (w5-t1-carry mb e1)
+        bx (+ (numbox-scratch mb) (w5-t1-off env) 1)]
     (vs.jit.wasm-builder/wasm-buffer-block mb 0x7f)
     (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/local-set mb bx)
     (let [tok (w5-t1-remap-on mb s carry)]
-      (w5-emit-loop-at1 mb node (w5-t1-env env s) (w6-mt-host))
+      (w5-emit-loop-at1 mb node e1 (w6-mt-host))
       (w5-t1-remap-off mb s tok))
     (vs.jit.wasm-builder/wasm-buffer-br mb 1)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
@@ -15781,8 +15862,8 @@
     (let [e3 (w5-demote-env (if rung? (w5-rung-env e2) e2) (ir-body fn))]
       (let [tm (w5-ty-long-mask fn)]   ;; taken by every frame env built (THE SLOT FACTS: the def's name reaches its own fn only)
         (if rung? (w5-guard-install fn e3 tm) e3)))))
-;; T1 (on unless VS_T1=0): a rung frame's two T1 locals, the i64 carry and the i32 bail value, are the LAST two it declares
-;; (-wuni-local-bytes-from, t1?): numbox+off and numbox+off+1, off = 5 (the numbox's i32 and the three i64 rung scratches
+;; T1 (on unless VS_T1=0): a rung frame's three T1 locals, the i64 carry, the i32 bail value and the f64 carry (the Double
+;; door), are the LAST three it declares (-wuni-local-bytes-from, t1?): numbox+off, numbox+off+1 and numbox+off+2, off = 5 (the numbox's i32 and the three i64 rung scratches
 ;; past it) + the guarded parameters' aliases + the arg-hold scratch + the scope handles + the scan16 v128 when there is
 ;; one. The env carries off under key -7048 (w5-t1-off); both framers read it through wuni-local-bytes, and an env without
 ;; the key (the flag off, a frame that is no rung frame) declares nothing more
@@ -15844,7 +15925,7 @@
       ;; appends nothing ⇒ byte-identical (the scanread invariant, same shape).
       ;; T1 (w5-t1-frame-env): the i64 carry, then the i32 bail value, after everything above — no index above moves
       (let [v (if (and rung? (w5-body-scan16? fn)) (-vconj full 0x7b) full)]
-        (if t1? (-vconj (-vconj v 0x7e) 0x7f) v)))))
+        (if t1? (-vconj (-vconj (-vconj v 0x7e) 0x7f) 0x7c) v)))))
 (defn wuni-local-bytes [mb fn]                          ;; memoized pairs ('WBUF' 52/53)
   (let [env (wuni-param-env mb fn)]
     (-wuni-local-bytes-from fn (-w39-body-pairs mb fn env) (w5-rung-frame? env) (w5-guard-count env) (w5-ah-k env) (w5-sc-k env)
