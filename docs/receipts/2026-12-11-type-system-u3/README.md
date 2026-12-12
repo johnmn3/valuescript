@@ -2047,3 +2047,29 @@ hand `eo-class-call` the bare name.
   - interop and host stubs;
   - leaves that write an argument in place in a way no class describes.
 - The 30 most-read names are 1,376 of them (r30, R 248: the sum of its 30 counts).
+
+## 39. The post-roster harvest
+
+The roster is complete at 378 rows (§37), and the bare-spelling fix is checked (§38). This is the one harvest §32
+named, run when the roster batches ended.
+
+**The change list**, written before the build (rule 22). These are the analyzer.vs forms edited since the last
+records (`e3b8b8b4d`, at `d705d4f6e`), each checked by a session run, r24–r30:
+- `eo-intrinsic-class` (batches 14–19);
+- `eo-class-call` (the default join's two added names);
+- `eo-hof-fn-at?` (`rt-fobj-cst`);
+- `eo-core-call`, `eo-bare-class` and the new `eo-bare-name` (§38).
+
+Nothing else was pending.
+
+**The build.** `bin/vs build` ran alone, in the background, with a log, 5:15:06–5:30:32 AM ET (15:26 of wall
+clock), rc 0, on tree `9d583b32c`.
+- `VS-BUILD stale set: 6 records in 1 files` (src/vs/analyzer.vs);
+- `HARVEST: src/vs/analyzer.vs · minter 95a011effe3a3f6b · stale 0`;
+- `VS-BUILD RECORDS-CHECK: definitions 19647 · stale 0 · doubled 0 · layout value 13792 c`.
+
+There is one definition more than at `e3b8b8b4d` (19,646): `eo-bare-name`. Seven `fn.wasm` changed: the six forms
+above, and `eo-call`. The other changed records under `records/vs.analyzer/` are stamps of callers built against the
+edited forms (`eo-call-unk`, `eo-hof-call`, `eo-list`, `eo-update-call`, `eo-user-call`).
+
+**The records to land with unit 3's probe pair** are `6fc9adf12` on ts/unit-3. They replace `e3b8b8b4d`.
