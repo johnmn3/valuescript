@@ -17,8 +17,8 @@
 ;;
 ;; WIDTHS are what the JS twin measured: a string's UTF-16 length (-u16-len
 ;; — a character counts 1, an astral one 2), so a line holding é, — or 😀
-;; breaks where it broke. Byte offsets (.indexOf / .lastIndexOf, the
-;; native index of a string here) only ever locate a newline; the width of
+;; breaks where it broke. Byte offsets (-byte-index / -byte-last-index, the
+;; index .slice and .charCodeAt read) only ever locate a newline; the width of
 ;; the text after it is measured in UTF-16 units again.
 ;;
 ;; MEMOISATION keys format-node's result by NODE IDENTITY and indent, as
@@ -34,7 +34,7 @@
 ;; Thread-safety: the rosters are immutable data +
 ;; pure fns; the memo box is module state set per top-level form — the
 ;; same single-thread contract as the JS body's module-level _fmtMemo.
-(ns vs.vsfmt {:vs/lang true}
+(ns vs.vsfmt
   (:require [vs.cst]))
 
 (defn vec-contains? [xs x]
@@ -178,10 +178,14 @@
         (recur (inc i) (if (= (bit-and b 192) 128) n (if (>= b 240) (+ n 2) (inc n)))))
       n)))
 
-;; Any non-ASCII byte. (Not `count`: in a vs.* namespace a string's count
-;; is its BYTE length — MEASURED, 2026-10-06: (count " — ") is 5 here, 3 in
-;; a program's own namespace.)
+;; Any non-ASCII byte. (-u16-len walks the bytes .-length counts, as the
+;; JS twin's .length did; `count` is a string's characters.)
 (def -non-ascii-re #"[^\x00-\x7F]")
+
+;; The byte offset of x in s, -1 when absent (the JS twin's .indexOf /
+;; .lastIndexOf): the offsets .slice, .charCodeAt and .-length read.
+(defn -byte-index [s x] (or (vs.core/byte-index-of s x) -1))
+(defn -byte-last-index [s x] (or (vs.core/byte-last-index-of s x) -1))
 
 ;; The UTF-16 length of s (the JS twin's .length). An ASCII string's is its
 ;; byte length: no byte walk.
@@ -199,12 +203,12 @@
 
 ;; Width of the LAST line of a string (printWidth over a rendered node).
 (defn -last-line-width [s]
-  (let [ln (.lastIndexOf s "\n")]
+  (let [ln (-byte-last-index s "\n")]
     (if (= ln -1) (-u16-len s) (-u16-span s (+ ln 1) (.-length s)))))
 
 ;; Column after appending `s` at column `col`.
 (defn -advance-col [col s]
-  (let [ln (.lastIndexOf s "\n")]
+  (let [ln (-byte-last-index s "\n")]
     (if (= ln -1) (+ col (-u16-len s)) (-u16-span s (+ ln 1) (.-length s)))))
 
 (defn -to-str [n] (vs.cst/cst-to-string n))
@@ -1184,7 +1188,7 @@
                           first-arg-str (-to-str (aget children
                                                        (- (alength children)
                                                           (if tc 3 1))))
-                          ln (.lastIndexOf first-arg-str "\n")
+                          ln (-byte-last-index first-arg-str "\n")
                           cur-col (if (= ln -1)
                                     (+ eff-cont-indent (-u16-len first-arg-str))
                                     (-u16-span first-arg-str (+ ln 1) (.-length first-arg-str)))
@@ -1280,7 +1284,7 @@
           fla (first-line-args head-name has-docstring has-vector-params)
           unqual-head (if (nil? head-name)
                         nil
-                        (.slice head-name (+ (.lastIndexOf head-name "/") 1)))
+                        (.slice head-name (+ (-byte-last-index head-name "/") 1)))
           is-binding-form (if (binding-form? unqual-head) true false)
           head-str (-to-str (aget forms 0))
           open-str (let [op (vs.cst/cst-open node)] (if (nil? op) "(" op))
@@ -1304,7 +1308,7 @@
                        (if (>= k fln)
                          true
                          (let [s (-to-str (aget first-line-formatted k))
-                               nli (.indexOf s "\n")
+                               nli (-byte-index s "\n")
                                first-line-w (if (= nli -1) (-u16-len s) (-u16-span s 0 nli))]
                            (if (> (+ (+ w 1) first-line-w) soft-limit)
                              false
@@ -1430,7 +1434,7 @@
                         nil)
             unqual-name (if (nil? head-name)
                           nil
-                          (.slice head-name (+ (.lastIndexOf head-name "/") 1)))
+                          (.slice head-name (+ (-byte-last-index head-name "/") 1)))
             is-simple-def (if (nil? unqual-name)
                             false
                             (if (= unqual-name "def")

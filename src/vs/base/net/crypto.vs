@@ -22,7 +22,7 @@
 
    Computation, not a host call (rule 16 arm a): AES, HKDF, HMAC and SHA-256 are written here and in vs.net.s3-sign.
    Speed: AES here runs on persistent vectors — the correctness path (its measured cost is in the L14 ledger); a hot
-   path wants the kernel's aes.vs behind a program-level export." {:vs/lang true}
+   path wants the kernel's aes.vs behind a program-level export."
   (:require [vs.net.s3-sign :as s3]
             [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
