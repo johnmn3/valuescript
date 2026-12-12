@@ -33,7 +33,7 @@
 
    Platform contract (plain JS object handed to init! by the shim):
      cstType/cstRaw/cstLine/cstChildren/cstChildIter   metal-CST access
-     jsToClj                (js) -> eve      boundary conversion" {:vs/lang true}
+     jsToClj                (js) -> eve      boundary conversion"
   (:require [veil.app.tabs :as tabs]
             [veil.app.text-buffer :as tb]))
 

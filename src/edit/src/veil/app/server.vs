@@ -41,7 +41,7 @@
      termWrite       (id, str) -> boolean      raw stdin write (resize)
      termClose       (id) -> nil
      readBodyText    (req) -> Promise<string>
-     origHandler     (req, res) -> any         PeerServer fallback" {:vs/lang true})
+     origHandler     (req, res) -> any         PeerServer fallback")
 
 ;; ── response helpers ───────────────────────────────────────────
 

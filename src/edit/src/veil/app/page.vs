@@ -19,13 +19,13 @@
      Ctrl+Z / Ctrl+Shift+Z (Ctrl+Y) walk the page's per-file history, a typed word or a run of Backspaces one step;
      Tab inserts two spaces; Ctrl+S is the app's \"action/save\", whose effect POSTs /api/save to serve.py.
    veil.app's get-cst-line-tokens — the host lookup the old boot installed into the namespace (CST tokens from the
-   core worker) — is defined below in veil.app: no CST tokens here, so the editor highlights by its own tokenizer." {:vs/lang true}
+   core worker) — is defined below in veil.app: no CST tokens here, so the editor highlights by its own tokenizer."
   (:require [veil.app :as app]
             [vs.replicant :as r]
             [vs.nexus :as nx]
             [vs.memstat :as mem]))
 
-(ns veil.app {:vs/lang true})
+(ns veil.app)
 
 (defn get-cst-line-tokens
   "the CST tokens of line `line-num` of `file-path` for veil.app's editor-line: none on this page (the old boot looked
@@ -33,7 +33,7 @@
   [file-path line-num]
   nil)
 
-(ns veil.app.page {:vs/lang true}
+(ns veil.app.page
   (:require [veil.app :as app]
             [vs.replicant :as r]
             [vs.nexus :as nx]
@@ -154,7 +154,7 @@
 (defn u16->byte
   "the byte offset in s of UTF-16 offset `units` (a character is never cut)"
   [s units]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 k 0]
       (if (>= i n)
         n
@@ -164,7 +164,7 @@
 (defn byte->u16
   "the UTF-16 offset in s of byte offset `bytes`"
   [s bytes]
-  (let [n (min bytes (count s))]
+  (let [n (min bytes (vs.core/byte-count s))]
     (loop [i 0 k 0] (if (< i n) (recur (inc i) (+ k (u16-units (.charCodeAt s i)))) k))))
 
 (defn char-before
@@ -175,7 +175,7 @@
 (defn char-after
   "the offset past the character that starts at pos"
   [doc pos]
-  (let [n (count doc)]
+  (let [n (vs.core/byte-count doc)]
     (loop [p (inc pos)] (if (and (< p n) (= (u16-units (.charCodeAt doc p)) 0)) (recur (inc p)) p))))
 
 (defn line-start
@@ -184,19 +184,19 @@
   (loop [l 1 i 0]
     (if (= l line)
       i
-      (let [j (clojure.string/index-of doc "\n" i)]
-        (if (nil? j) (count doc) (recur (inc l) (inc j)))))))
+      (let [j (vs.core/byte-index-of doc "\n" i)]
+        (if (nil? j) (vs.core/byte-count doc) (recur (inc l) (inc j)))))))
 
 (defn line-end
   "the offset of the end of the line that starts at `start` (before its newline)"
   [doc start]
-  (let [j (clojure.string/index-of doc "\n" start)] (if (nil? j) (count doc) j)))
+  (let [j (vs.core/byte-index-of doc "\n" start)] (if (nil? j) (vs.core/byte-count doc) j)))
 
 (defn line-col
   "[1-based line, column] of offset pos"
   [doc pos]
   (loop [l 1 i 0]
-    (let [j (clojure.string/index-of doc "\n" i)]
+    (let [j (vs.core/byte-index-of doc "\n" i)]
       (if (or (nil? j) (>= j pos)) [l (- pos i)] (recur (inc l) (inc j))))))
 
 (defn text-len
@@ -204,7 +204,7 @@
   [id]
   (let [n (vs.dom/node id)]
     (if (= (get n :kind) :text)
-      (let [t (get n :text)] (if (= t zwsp) 0 (count t)))
+      (let [t (get n :text)] (if (= t zwsp) 0 (vs.core/byte-count t)))
       (reduce (fn [acc c] (+ acc (text-len c))) 0 (get n :children)))))
 
 (defn line-el-of
@@ -253,7 +253,7 @@
         (cond
           (= id cid)
             (let [ws (get (vs.dom/node cid) :children) line (when (< offset (count ws)) (wrapper-line (nth ws offset)))]
-              (if line (line-start doc line) (count doc)))
+              (if line (line-start doc line) (vs.core/byte-count doc)))
           (= (get (vs.dom/node id) :parent) cid)
             (when-let [line (wrapper-line id)]
               (let [start (line-start doc line)] (if (= offset 0) start (line-end doc start))))
@@ -285,13 +285,13 @@
       (loop [ks [lid] consumed 0 last nil]
         (if (empty? ks)
           ;; past the line's last text: its end (before an empty line's zero-width space)
-          (if last (let [t (get (vs.dom/node last) :text)] [last (if (= t zwsp) 0 (byte->u16 t (count t)))]) [lid 0])
+          (if last (let [t (get (vs.dom/node last) :text)] [last (if (= t zwsp) 0 (byte->u16 t (vs.core/byte-count t)))]) [lid 0])
           (let [k (first ks) n (vs.dom/node k)]
             (if (= (get n :kind) :text)
               (let [t (get n :text)]
                 (cond (= t zwsp) (recur (rest ks) consumed k)
-                      (>= (+ consumed (count t)) col) [k (byte->u16 t (- col consumed))]
-                      :else (recur (rest ks) (+ consumed (count t)) k)))
+                      (>= (+ consumed (vs.core/byte-count t)) col) [k (byte->u16 t (- col consumed))]
+                      :else (recur (rest ks) (+ consumed (vs.core/byte-count t)) k)))
               (recur (concat (get n :children) (rest ks)) consumed last))))))))
 
 (def -placed (atom nil))   ; [doc anchor cursor] the DOM selection was last set to or read as
@@ -355,8 +355,8 @@
   ([from to text] (apply-edit! from to text nil))
   ([from to text kind]
    (let [s @state doc (or (get s ":doc") "")
-         nd (str (subs doc 0 from) text (subs doc to))
-         nc (+ from (count text))]
+         nd (str (vs.core/byte-subs doc 0 from) text (vs.core/byte-subs doc to))
+         nc (+ from (vs.core/byte-count text))]
      (when-not (joins-run? kind doc from to text)
        (push-undo! (get s ":file") doc (or (get s ":cursor") 0)))
      (set-doc! nd nc)
@@ -376,13 +376,13 @@
 (defn word-char? [ch] (boolean (re-matches #"[A-Za-z0-9_\-?!*+<>=/.:']" ch)))
 
 (defn word-left [doc pos]
-  (let [p (loop [p pos] (if (and (> p 0) (not (word-char? (subs doc (dec p) p)))) (recur (dec p)) p))]
-    (loop [p p] (if (and (> p 0) (word-char? (subs doc (dec p) p))) (recur (dec p)) p))))
+  (let [p (loop [p pos] (if (and (> p 0) (not (word-char? (vs.core/byte-subs doc (dec p) p)))) (recur (dec p)) p))]
+    (loop [p p] (if (and (> p 0) (word-char? (vs.core/byte-subs doc (dec p) p))) (recur (dec p)) p))))
 
 (defn word-right [doc pos]
-  (let [n (count doc)
-        p (loop [p pos] (if (and (< p n) (not (word-char? (subs doc p (inc p))))) (recur (inc p)) p))]
-    (loop [p p] (if (and (< p n) (word-char? (subs doc p (inc p)))) (recur (inc p)) p))))
+  (let [n (vs.core/byte-count doc)
+        p (loop [p pos] (if (and (< p n) (not (word-char? (vs.core/byte-subs doc p (inc p))))) (recur (inc p)) p))]
+    (loop [p p] (if (and (< p n) (word-char? (vs.core/byte-subs doc p (inc p)))) (recur (inc p)) p))))
 
 (defn clean-text
   "pasted or dropped text as the document holds it: CR LF and a lone CR as LF; no zero-width space (an empty line's,
@@ -398,7 +398,7 @@
    the editor does not take; kind (apply-edit!'s undo runs) is :type, :back or :fwd for a typed character, a
    Backspace, a Delete"
   [input-type data doc a f]
-  (let [lo (min a f) hi (max a f) sel? (not= lo hi) n (count doc)]
+  (let [lo (min a f) hi (max a f) sel? (not= lo hi) n (vs.core/byte-count doc)]
     (cond
       (= input-type "insertText") (when data [lo hi data :type])
       (or (= input-type "insertReplacementText") (= input-type "insertFromPaste") (= input-type "insertFromDrop"))
@@ -485,7 +485,7 @@
                       :dom {:nodes (count @vs.dom/-nodes) :listeners (count @vs.dom/-listeners)
                             :requests (count @vs.dom/-requests) :inbox (count @vs.dom/-inbox)
                             :prevent (count @vs.dom/-prevent)}
-                      :page {:doc (count (or (get s ":doc") "")) :tabs (count (or (get s ":tabs") []))
+                      :page {:doc (vs.core/byte-count (or (get s ":doc") "")) :tabs (count (or (get s ":tabs") []))
                              :history (reduce + 0 (map (fn [h] (+ (count (:undo h)) (count (:redo h)))) (vals @-history)))
                              :replicant-roots (count @r/state) :replicant-memories (count @r/memories)}))]
     (println (str "VEIL-MEM " line))
@@ -508,7 +508,7 @@
                                     ":active-tab" 0))
                ;; the :render watch is gone (see store): render the loaded project explicitly
                (render!)
-               (println "VEIL-READY" file (count content))))))
+               (println "VEIL-READY" file (vs.core/byte-count content))))))
     (.catch (fn [err] (println "VEIL-INIT-FAILED" (str err)))))
 
 (vs.dom/run!)

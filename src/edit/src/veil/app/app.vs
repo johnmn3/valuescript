@@ -4,7 +4,7 @@
    This is the main editor application, following the same pattern as
    valuescript.inspector.app. All view functions return hiccup. Nexus handles
    action dispatch and effects. The vs runtime compiles this and serves
-   it to the browser via PeerServer." {:vs/lang true}
+   it to the browser via PeerServer."
   (:require [vs.replicant :as r]
             [vs.nexus :as nx]
             [veil.app.tabs :as tabs]
@@ -35,8 +35,8 @@
    "action/insert-text"
    (fn [state {:keys [from to text]}]
      (let [doc (or (get state ":doc") "")
-           new-doc (str (subs doc 0 from) text (subs doc to))
-           new-cursor (+ from (count text))
+           new-doc (str (vs.core/byte-subs doc 0 from) text (vs.core/byte-subs doc to))
+           new-cursor (+ from (vs.core/byte-count text))
            dirty (not= new-doc (get state ":original-doc"))]
        [["effect/swap-in" [":doc"] new-doc]
         ["effect/swap-in" [":cursor"] new-cursor]
