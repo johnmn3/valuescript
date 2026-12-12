@@ -15,7 +15,6 @@
    them: a status-0 response {:status 0 :ok? false :error why} when no response came.
 
    request-of and response-of are the two halves around the bridge, pure: what a test checks without a host."
-  {:vs/lang true}
   (:refer-clojure :exclude [get])
   (:require [clojure.string :as str]
             [vs.host :as host]

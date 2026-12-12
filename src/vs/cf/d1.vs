@@ -17,7 +17,6 @@
    or nil; `batch` a vector of {:rows [row …] :changes n :last-id id}, one a statement.
 
    THREAD SAFETY: no module-level mutable state; the binding name lives in the client map `connect` returns."
-  {:vs/lang true}
   (:require [vs.host :as host]))
 
 (defn connect

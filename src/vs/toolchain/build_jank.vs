@@ -17,7 +17,6 @@
    no drift/declared comparison — this namespace composes the comparison over prove-module's rows (each row
    names its module/name and the caps it proves), so the failure can name the import. W4-D owns the drift
    rule wired into packaging."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as bm]
             [vs.toolchain.build-proof :as proof]))

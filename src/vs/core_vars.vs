@@ -81,7 +81,7 @@
 ;;   2. Keep the rows in core_vars.js's order: the section comments sit
 ;;      between the rows they describe.
 
-(ns vs.core-vars {:vs/lang true})
+(ns vs.core-vars)
 
 ;; ── CV-02: the roster, AS DATA ──────────────────────────────────────
 ;;
