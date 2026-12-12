@@ -31475,6 +31475,13 @@
      ;; literal and the joined leaf (a core.vs literal that starts with byte 01 is a symbol, not this string)
      (wasm/defn f1167 {:export "prog:vs.core/rt-meta-strkey"} [x]
        (scat (mklit 980708609 0 4) x))
+     ;; THE LAZY DEF ROOT's key (unit N; the coordinator, 2026-12-12 7:02 and 7:46 AM ET): a def's private name, 01 "mt"
+     ;; + its qualified name x, the key the link's driver stored the def's printed metadata under (boot.vs $lk_mtkey
+     ;; writes the same bytes). core.vs prog-h-var-meta reads it with rt-var-find. Its own literal, as rt-meta-strkey's:
+     ;; a core.vs literal that starts with byte 01 is a symbol. Never equal to an rt-meta-strkey key: a namespace name
+     ;; never starts with ':'
+     (wasm/defn rtmetadefkey {:export "prog:vs.core/rt-meta-defkey"} [x]
+       (scat (mklit 7630081 0 3) x))
      ;; rt-meta-idkey: NO CALLERS REMAIN (D11) — the pm_side_* registry fallback that minted these keys is deleted;
      ;; the export stands for the pair's ABI
      (wasm/defn f1168 {:export "prog:vs.core/rt-meta-idkey"} [x]

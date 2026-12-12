@@ -10538,7 +10538,13 @@
           m
           (let [ns (vs.core/rt-ssub t 2 k)
                 nm (vs.core/rt-ssub-r t (+ k 1) 0)
-                m1 {:ns (vs.core/rt-ns-of ns) :name (vs.core/rt-mksym2 (vs.core/rt-nil) nm)}
+                ;; THE LAZY DEF ROOT (unit N; the coordinator, 2026-12-12 7:02 and 7:46 AM ET): a def that took no
+                ;; metadata statement left its metadata printed, in its own module (`$meta`), which the link's driver
+                ;; stored under the def's private name 01 "mt" + "<ns>/<name>" (boot.vs $lk_mtkey). Read here, merged
+                ;; over {:ns :name} as the statement merged it: read back equals what the statement would have written
+                lz (vs.core/rt-var-find (vs.core/rt-meta-defkey (vs.core/rt-ssub-r t 2 0)))
+                m0 {:ns (vs.core/rt-ns-of ns) :name (vs.core/rt-mksym2 (vs.core/rt-nil) nm)}
+                m1 (if (vs.core/rt-nil? lz) m0 (prog--merge--2 m0 (prog-h-misc-read1 lz)))
                 m2 (prog-h-doc-meta-of ns nm
                      (if (if (= ns "clojure.core") (prog-h-core-macro? nm) false)
                        (vs.core/rt-passoc m1 :macro true)
