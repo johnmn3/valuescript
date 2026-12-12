@@ -4,7 +4,7 @@
    core-language-refers: referred into a source that names one and keeps no own). Not on the served closure, so a
    program that names one compiles this file in front of it; line-seq, the same kind, is vs.interop's (analyzer
    java-core-name). MEASURED before (K6, usermanager-example): `E 5 1873 … Unable to resolve symbol: enumeration-seq in
-   this context` in ring.util.response." {:vs/lang true}
+   this context` in ring.util.response."
   (:require [vs.interop :as i]))
 
 (defn enumeration-seq

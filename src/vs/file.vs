@@ -2,9 +2,9 @@
   "Read and write a program's files: the file capability of a program the artifact compiles and links
    (vs/docs/abi.md).
 
-   A file's contents are a string of its bytes, one character per byte: `count` is the byte count,
-   `(.charCodeAt s i)` is byte i (0-255), `subs` slices bytes and `str` joins them unchanged, so a file read
-   and written back is the same file byte for byte. A path resolves in the program's first preopened
+   A file's contents are a string holding its bytes unchanged: `vs.core/byte-count` is the byte count,
+   `(.charCodeAt s i)` is byte i (0-255), `vs.core/byte-subs` slices bytes and `str` joins them unchanged, so a
+   file read and written back is the same file byte for byte (`count` and `subs` count characters). A path resolves in the program's first preopened
    directory (`wasmtime run --dir <d>::/`), a leading `/` stripped. The arguments a program is run with are
    `*command-line-args*`.
 
@@ -13,10 +13,10 @@
    `write-file: cannot write` one, never a trap. The rest of the file system is Clojure's spelling over the
    program runtime's `wasi/path-*` arms (vs/docs/abi.md §A program's files): `(java.io.File. p)`'s exists, isFile,
    isDirectory, length, list, mkdir, delete, renameTo …, and `(spit p x :append true)` /
-   `(slurp p :encoding \"UTF-8\")`. There is no seeking, network or process spawning here." {:vs/lang true})
+   `(slurp p :encoding \"UTF-8\")`. There is no seeking, network or process spawning here.")
 
 (defn read-file
-  "The bytes of the file at `path`, as a string of one character per byte."
+  "The bytes of the file at `path`, as a string holding them unchanged."
   [path]
   (try (slurp path)
        (catch Exception e
