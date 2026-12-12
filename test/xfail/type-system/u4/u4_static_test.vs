@@ -7,12 +7,12 @@
    toolchain/vs-lib.vs's 12-name vs-baseline. Rebinding a ^:vs/host-bound Var is refused (cap.vs:462's \"Phase 3\").
    TS-U4.4: docs/examples/caps is refused at compile time, not only at startup, once its grant is declared.
    TS-U4.5 (G9): every program starts with the grant check, emitted as the image's own .vs (vs.host.roots/start!).
-   Red today: vs.types.caps and :vs/caps / :vs/grant do not exist. Nothing refuses a capability at compile time, and
+   Red today: vs.analyzer/caps-compile-check and :vs/caps / :vs/grant do not exist. Nothing refuses a capability at compile time, and
    check-world! runs only when a program calls it (roots.vs:204, host.vs:197)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
-            [vs.types.caps :as caps]
+            [vs.analyzer :as an]
             [vs.host.roots :as roots]))
 
 (defn- thrown [f] (try (f) nil (catch Exception e e)))
@@ -28,7 +28,7 @@
   (let [src (str "(ns u4s.a)\n"
                  "(defn g [] (System/getenv \"HOME\"))\n"
                  "(defn ^{:vs/caps #{}} f [] (g))\n")
-        e (thrown #(caps/compile-check src {}))
+        e (thrown #(an/caps-compile-check src {}))
         m (ex-message e)]
     (is (has-sub m "CAP REFUSED: u4s.a/f reaches wasi:cli/environment outside its ceiling"))
     (is (has-sub m "^{:vs/caps"))
@@ -40,34 +40,34 @@
 (deftest a-fn-literal-ceiling-holds
   (let [src (str "(ns u4s.lit)\n"
                  "(def clock ^{:vs/caps #{}} (fn [] (System/nanoTime)))\n")]
-    (is (has-sub (thrown-msg #(caps/compile-check src {})) "wasi:clocks/monotonic-clock"))))
+    (is (has-sub (thrown-msg #(an/caps-compile-check src {})) "wasi:clocks/monotonic-clock"))))
 
 (deftest the-namespace-ceiling-holds
   (let [src (str "(ns ^{:vs/caps #{\"wasi:cli/environment\"}} u4s.b)\n"
                  "(defn ok [] (System/getenv \"HOME\"))\n"
                  "(defn h [] (System/currentTimeMillis))\n")
-        m (thrown-msg #(caps/compile-check src {}))]
+        m (thrown-msg #(an/caps-compile-check src {}))]
     (is (has-sub m "CAP REFUSED: u4s.b/h reaches wasi:clocks/wall-clock outside its ceiling (ns u4s.b)"))
     (is (has-sub m "path u4s.b/h -> System/currentTimeMillis")))
   (testing "a definition may narrow its namespace's ceiling, never widen it"
     (let [src (str "(ns ^{:vs/caps #{}} u4s.c)\n"
                    "(defn ^{:vs/caps #{\"wasi:cli/environment\"}} f [] (System/getenv \"HOME\"))\n")]
-      (is (has-sub (thrown-msg #(caps/compile-check src {})) "CAP REFUSED: u4s.c/f reaches wasi:cli/environment")))))
+      (is (has-sub (thrown-msg #(an/caps-compile-check src {})) "CAP REFUSED: u4s.c/f reaches wasi:cli/environment")))))
 
 (deftest the-library-caps-file-is-the-ceiling
   (testing "G4 by name: fixture/pure's caps file holds #{} and its namespace names System/getenv"
     (let [src (str "(ns fixture.pure)\n"
                    "(defn g [] (System/getenv \"HOME\"))\n"
                    "(defn f [] (g))\n")
-          m (thrown-msg #(caps/compile-check src {:bundle bundle}))]
+          m (thrown-msg #(an/caps-compile-check src {:bundle bundle}))]
       (is (has-sub m "CAP REFUSED: fixture.pure/g reaches wasi:cli/environment outside its ceiling (library fixture/pure"))
       (is (has-sub m "path fixture.pure/g -> System/getenv"))))
   (testing "the same source in fixture/env, whose caps file holds the environment, compiles"
     (let [src (str "(ns fixture.env)\n"
                    "(defn h [] (System/getenv \"HOME\"))\n")]
-      (is (= #{"wasi:cli/environment"} (:caps (get (:rows (caps/compile-check src {:bundle bundle})) "fixture.env/h"))))))
+      (is (= #{"wasi:cli/environment"} (:caps (get (:rows (an/caps-compile-check src {:bundle bundle})) "fixture.env/h"))))))
   (testing "a namespace no library owns is refused when a bundle is given"
-    (is (has-sub (thrown-msg #(caps/compile-check "(ns nobody.owns) (defn f [] 1)\n" {:bundle bundle}))
+    (is (has-sub (thrown-msg #(an/caps-compile-check "(ns nobody.owns) (defn f [] 1)\n" {:bundle bundle}))
                  "nobody.owns"))))
 
 (def vs-baseline
@@ -81,7 +81,7 @@
                  "(defn add [a b] (+ a b))\n"
                  "(defn twice [f x] (f (f x)))\n"
                  "(defn total [xs] (reduce add 0 xs))\n")
-        r (caps/compile-check src {})]
+        r (an/caps-compile-check src {})]
     (is (= #{} (:caps (:ns-row r))))
     (is (not= vs-baseline (:caps (:ns-row r)))))
   (testing "the scaffold no longer writes the baseline"
@@ -92,7 +92,7 @@
                  "(defn ^{:vs/caps #{\"wasi:cli/environment\"}} env [] (System/getenv \"HOME\"))\n"
                  "(defn now [] (System/currentTimeMillis))\n"
                  "(defn both [] [(env) (now)])\n")
-        r (caps/compile-check src {})]
+        r (an/caps-compile-check src {})]
     (is (= #{"wasi:cli/environment" "wasi:clocks/wall-clock"} (:caps (get (:rows r) "u4s.d/both"))))))
 
 (deftest rebinding-a-host-bound-var-is-refused
@@ -100,7 +100,7 @@
                 "(alter-var-root #'vs.cap/*ceiling* (constantly vs.cap/top))"
                 "(alter-var-root #'vs.cap/*roots* (constantly nil))"
                 "(with-redefs [vs.cap/*ceiling* vs.cap/top] 1)"]]
-    (let [m (thrown-msg #(caps/compile-check (str "(ns u4s.e)\n(defn f [] " body ")\n") {}))]
+    (let [m (thrown-msg #(an/caps-compile-check (str "(ns u4s.e)\n(defn f [] " body ")\n") {}))]
       (is (has-sub m "a host-bound Var") body)
       (is (has-sub m "u4s.e/f") body))))
 
@@ -117,33 +117,33 @@
 
 (deftest the-caps-example-is-refused-at-compile-time
   (testing "the example as written compiles under its own grant"
-    (is (map? (caps/compile-check example-src {:entry? true}))))
+    (is (map? (an/caps-compile-check example-src {:entry? true}))))
   (testing "a definition that reaches the HTTP client is a compile error naming the capability, before anything runs"
     (let [src (str (str/replace example-src "[vs.host.roots :as roots]" "[vs.host.roots :as roots] [vs.cap :as cap]")
                    "\n(defn get-page [c req] (cap/send-request c req))\n")
-          m (thrown-msg #(caps/compile-check src {:entry? true}))]
+          m (thrown-msg #(an/caps-compile-check src {:entry? true}))]
       (is (has-sub m "CAP REFUSED: caps.main/get-page reaches wasi:http/outgoing-handler outside its ceiling (grant of caps.main)"))
       (is (has-sub m "path caps.main/get-page -> vs.cap/send-request"))))
   (testing "the README's run-time refusal remains, and is now also the compiler's: a literal required set outside the grant"
     (let [src (str example-src "\n(defn ask [] (roots/check-world! #{\"wasi:sockets/tcp\"} r #{}))\n")]
-      (is (map? (caps/compile-check src {:entry? true}))
+      (is (map? (an/caps-compile-check src {:entry? true}))
           "check-world! takes data: asking is not reaching, so this still compiles"))))
 
 ;; ── TS-U4.5: the startup check is every program's own (G9) ───────────────────────────────────────────────────────────
 
 (deftest every-program-starts-with-the-grant-check
   (testing "no grant declared: the program's row and nil"
-    (let [r (caps/compile-check "(ns u4s.main)\n(println (System/getenv \"HOME\"))\n" {:entry? true})
+    (let [r (an/caps-compile-check "(ns u4s.main)\n(println (System/getenv \"HOME\"))\n" {:entry? true})
           p (:prelude r)]
       (is (= 'vs.host.roots/start! (first p)))
       (is (= (list 'quote (:caps (:ns-row r))) (second p)))
       (is (contains? (:caps (:ns-row r)) "wasi:cli/environment"))
       (is (= (list 'quote nil) (nth p 2)))))
   (testing "a declared grant is carried as written"
-    (let [r (caps/compile-check "(ns ^{:vs/grant {:clock :system}} u4s.main2)\n(System/currentTimeMillis)\n" {:entry? true})]
+    (let [r (an/caps-compile-check "(ns ^{:vs/grant {:clock :system}} u4s.main2)\n(System/currentTimeMillis)\n" {:entry? true})]
       (is (= (list 'quote {:clock :system}) (nth (:prelude r) 2)))))
   (testing "a program over its declared grant does not compile at all"
-    (is (has-sub (thrown-msg #(caps/compile-check "(ns ^{:vs/grant {:clock :system}} u4s.main3)\n(System/getenv \"HOME\")\n"
+    (is (has-sub (thrown-msg #(an/caps-compile-check "(ns ^{:vs/grant {:clock :system}} u4s.main3)\n(System/getenv \"HOME\")\n"
                                                   {:entry? true}))
                  "wasi:cli/environment"))))
 

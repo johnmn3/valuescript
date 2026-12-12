@@ -2,7 +2,7 @@
 ;; gaps: TS-U4.8
 (ns u4-dependency-test
   "Unit 4 (docs/type-system/U4-capabilities.md §2.10) — a dependency's capability set is recomputed, not trusted
-   (PLAN.md §4.1; release-model G8). TS-U4.8: vs.types.caps/check-jar! recomputes every record's row from the jar's
+   (PLAN.md §4.1; release-model G8). TS-U4.8: vs.toolchain.caps/check-jar! recomputes every record's row from the jar's
    own records in the untrusted mode. A leaf spelling a host name counts, so it over-approximates and never
    under-approximates. It refuses a jar whose META-INF/vs/caps.edn or caps lines understate that reach, naming the
    record and the capability, and it holds the recomputed reach to the consumer's budget.
@@ -10,7 +10,7 @@
    (test/vs/jar_consumer_caps_test.vs:3-6), so a jar claiming {:vs #{}} is believed."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
-            [vs.types.caps :as caps]
+            [vs.toolchain.caps :as caps]
             [vs.toolchain.build-jar :as jar]))
 
 (defn- thrown-msg [f] (try (f) nil (catch Exception e (ex-message e))))

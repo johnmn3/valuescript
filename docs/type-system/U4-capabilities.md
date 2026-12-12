@@ -155,11 +155,18 @@ Owner of everything in this section: unit 4, unless marked.
 - `src/vs/toolchain/caps.vs`, namespace `vs.toolchain.caps` (step 1, built): the one host-name table, its derivation
   from the kernel ports and the declared lists the derivation re-checks. Pure data and text. It is a toolchain
   namespace beside its first consumer, `vs.toolchain.release`; it is not corpus and not a front source.
-- `src/vs/analyzer.vs`, functions under a `caps-` prefix (steps 3–7): rows, the static check, the admit checks. Unit
-  1's spec settles this (`U1-types-as-facts.md` §6: the pass is in `analyzer.vs`, each unit adds functions under its
-  own prefix), so **no `vs.types.caps` namespace exists**. Where this document still writes `vs.types.caps/<name>` for
-  a step 3–12 function, read `vs.analyzer/caps-<name>`; the `test/xfail` files that still require `vs.types.caps` are
-  rewritten at the step that turns them green.
+- `src/vs/analyzer.vs`, functions under a `caps-` prefix (steps 3–7): the rows (`caps-row`, `caps-ns-row`,
+  `caps-form-row`), the static check (`caps-check-def!`, `caps-compile-check`, `caps-entry-prelude`) and the eval
+  check (`caps-admit-form!`, `caps-checks`). `U1-types-as-facts.md` §6 settles this: "Unit 4's functions go in
+  `analyzer.vs` with a `caps-` prefix". They read unit 1's `(ty-summary name)` and run in `ty-close!`'s SCC order.
+  **No `vs.types.caps` namespace exists**, and neither this document nor the `test/xfail` files name one.
+- The record-side checks and the record text (steps 3, 9, 10) are toolchain code in `vs.toolchain.caps`, beside the
+  table they read: `record-lines`, `check-rows!` and `check-jar!`. They read records and jars, never the compiler,
+  and their callers are the toolchain (`vs.toolchain.records`, `vs.toolchain.release`, `build_model.vs`).
+- The runtime admit checks that `core.vs` rows call (`admit-var!` in the resolvers, `admit-store!` in the stores, step
+  6) cannot be `analyzer.vs` functions. The analyzer calls core, and `core.vs` calls nothing in `vs.analyzer`
+  (MEASURED 2026-12-11 on `a3891e614`: no `vs.analyzer/` call in `core.vs`, two mentions in comments). Step 6 places
+  them in `core.vs` or below it (§7 Q12).
 - `src/vs/cap.vs` (step 2, built): the ceiling Var and pure ceiling algebra (no host access, as the namespace's
   docstring requires).
 - `src/vs/host/roots.vs`: the startup entry.
@@ -264,16 +271,19 @@ A row is `{:caps #{registry names} :path {cap [qname … host-name]} :cons #{con
 and `:vs/by-name` (the definition names a by-name resolver).
 
 ```clojure
-(defn row [nsc qname] …)       ;; the row of a definition compiled in this NsContext (unit 1's summary table)
-(defn ns-row [nsc ns-name] …)  ;; the union of a namespace's definitions' rows
-(defn form-row [nsc node] …)   ;; the row of one analyzed node: its direct labels ∪ its callees' PUBLISHED rows
+;; vs.analyzer
+(defn caps-row [nsc qname] …)       ;; the row of a definition compiled in this NsContext (beside (ty-summary qname))
+(defn caps-ns-row [nsc ns-name] …)  ;; the union of a namespace's definitions' rows
+(defn caps-form-row [nsc node] …)   ;; the row of one analyzed node: its direct labels ∪ its callees' PUBLISHED rows
 ```
 
 Inference is unit 3's effect inference. Its label sources are §2.2's tables, the callees' published rows (§2.6), and
 `vsx:eval` for `eval`/`load-string`/`load-file`. A row is a fixed point per strongly connected group, as unit 1 runs
 every summary. The path kept for each capability is the first one found, as `release.vs:358` `reach` keeps it.
 
-**Record lines** (in the record file, after unit 1's summary lines):
+**Record lines.** They go in the record file after unit 1's `type` line. `U1-types-as-facts.md` §2.6: "Units 3, 4
+and 7 add their own lines … after this one. Each unit owns its line." `vs.toolchain.caps/record-lines` [row] answers
+the text, and `record-text` writes it:
 
 ```
 caps wasi:cli/environment wasi:clocks/wall-clock
@@ -352,7 +362,7 @@ library, program grant. An absent level does not narrow (§9 point 7: code with 
 
 ### 2.5 The compile-time check and its refusal message
 
-`vs.types.caps/check-def!` runs after unit 3 has inferred a definition's row and before its record is written. It
+`vs.analyzer/caps-check-def!` runs after unit 3 has inferred a definition's row and before its record is written. It
 refuses when `(not (vs.cap/within? row lexical-ceiling))`:
 
 ```
@@ -414,16 +424,18 @@ Further compile-time rules:
 ### 2.8 The runtime checks
 
 ```clojure
-;; vs.types.caps
-(defn admit-form! [nsc node where] …)   ;; (form-row nsc node) within *ceiling* (and its constraints), else throws
+;; vs.analyzer
+(defn caps-admit-form! [nsc node where] …) ;; (caps-form-row nsc node) within *ceiling* (and its constraints), else
+                                           ;; throws
+(def caps-checks (atom {:n 0 :ns 0}))      ;; caps-admit-form! runs and their summed nanoseconds (the cost instrument,
+                                           ;; §5); an atom in the slab, updated by swap! from any thread (rule 11)
+;; core.vs or below it (§2.1, §7 Q12), step 6
 (defn admit-var! [v where] …)           ;; a Var's published row within *ceiling*, else throws
 (defn admit-store! [v row where] …)     ;; row within v's published row, else throws (redefinition / delta rule)
-(def checks (atom {:n 0 :ns 0}))        ;; admit-form! runs and their summed nanoseconds (the cost instrument, §5);
-                                        ;; an atom in the slab, updated by swap! from any thread (rule 11)
 ```
 
 - **The runtime compiler.** In `session.vs` `eval1` (`:950`), between `vs-analyze` (`:982`) and `ev/ev` (`:985`),
-  and in `eval-form` between `:738` and `:741`: `(caps/admit-form! (nsc-for ns) node "eval")`. Refused before the
+  and in `eval-form` between `:738` and `:741`: `(an/caps-admit-form! (nsc-for ns) node "eval")`. Refused before the
   node runs, raised through `raise! :analyze` (`session.vs:929`) as a `clojure.lang.Compiler$CompilerException` whose
   message is the `CAP REFUSED: eval …` text. A text given to `load-string` or `load-file` is checked form by form,
   each before it runs, as Clojure's `load` evaluates forms (§7 Q2). `eval1` splits a top-level `do` or a user
@@ -432,7 +444,7 @@ Further compile-time rules:
   any part. A whole-form analysis that fails or meets an unknown callee is treated as `top` and refused under a
   narrowed ceiling (§7 Q2). Under `top` there is no whole-form step. `runtime-compiler`'s arity does not change:
   it reads `*ceiling*`.
-- **The test entry.** `(vs.types.caps/compile-check src opts)` analyses every form of the text `src` as `vs compile`
+- **The test entry.** `(vs.analyzer/caps-compile-check src opts)` analyses every form of the text `src` as `vs compile`
   does, runs the row inference and the ceiling checks, and returns `{:rows {qname row} :ns-row row :prelude form}`.
   On a refusal it throws the §2.5 text. `opts` is `{:bundle <caps bundle as release.vs reads it> :entry? bool}`. The
   static tests call it, so they do not depend on how unit 1 sequences the pass.
@@ -453,7 +465,7 @@ Further compile-time rules:
   refuses a path that leaves every `:under` prefix: `CONSTRAINT REFUSED: wasi/path-read of "/etc/passwd" is outside
   :under ["/tmp/u4"] (ceiling of u4c/rd)`. It reads `*ceiling*`; with no refinement in force it does nothing further.
   It cannot see symlinks (§7 Q5).
-- **`^:no-alloc` through eval.** Under a ceiling carrying `:vs/no-alloc`, `admit-form!` refuses a form whose row
+- **`^:no-alloc` through eval.** Under a ceiling carrying `:vs/no-alloc`, `caps-admit-form!` refuses a form whose row
   carries unit 3's allocation label: `CONSTRAINT REFUSED: eval in u4c/f allocates under ^:no-alloc; at (vector 1 2)`.
   The runtime compiler's own work (read, analyze) is outside the claim (§7 Q4).
 
@@ -472,7 +484,7 @@ are `.vs`, in `roots.vs` (which requires only `vs.cap`):
 4. `(alter-var-root #'vs.cap/*ceiling* (constantly c))`, once, before any thread exists.
 
 The compile of the entry namespace emits `(vs.host.roots/start! '<row> '<grant-or-nil>)` as its first top-level form.
-`vs.types.caps/entry-prelude [nsc entry-ns]` returns that form, so a test can read it. The REPL's `install!`
+`vs.analyzer/caps-entry-prelude [nsc entry-ns]` returns that form, so a test can read it. The REPL's `install!`
 (`session.vs:433`) calls `start!` with the REPL program's own row and grant. Roots and carriers are still minted only
 when the program asks for them. `start!` builds none, so a program with no grant adds one `System/getenv` and one
 `alter-var-root` at startup. CLAUDE.md's first-`vs -e` gate (≤ 50 ms, no build) must hold (§5).
@@ -480,9 +492,9 @@ when the program asks for them. `start!` builds none, so a program with no grant
 ### 2.10 Libraries, deltas, dependencies
 
 - **Per-library ceiling (G4).** `vs-lib new` (`toolchain/vs-lib.vs:112`, `:117`) writes the library's inferred row
-  (`caps/ns-row`), not `vs-baseline`. `vs-baseline` (`:81`) is deleted in the same commit. The library's caps file is
+  (`vs.analyzer/caps-ns-row`), not `vs-baseline`. `vs-baseline` (`:81`) is deleted in the same commit. The library's caps file is
   its ceiling at compile time (§2.4).
-- **Records (G1, G2).** `vs.types.caps/check-rows!` [recs bundle] → `{:ok true :checked n}` recomputes every
+- **Records (G1, G2).** `vs.toolchain.caps/check-rows!` [recs bundle] → `{:ok true :checked n}` recomputes every
   record's row as the union of its `caps-direct` labels and its callees' `caps` lines (callees from `deps`, as
   `release.vs` `resolve-callee` reads them) over the image. It refuses: a record with no `caps` line
   (`STALE: record … has no caps line`); a `caps-direct` line whose host name is not among the record's leaves (a
@@ -498,7 +510,7 @@ when the program asks for them. `start!` builds none, so a program with no grant
   `:cap-changes #{record-name …}`, written into the delta's `:image` beside `:owner-grants`. Then the whole
   `reverse-closure` is re-checked, as today. Refusal: `CAP REFUSED: the delta for <lib> redefines <record>, widening
   its published row #{…} by <cap>; a :cap-change row is required`. A session `:redef` in the dev image follows the same rule, with the re-check (§7 Q1).
-- **Dependencies (G8).** `vs.types.caps/check-jar!` [jar-bytes budget] → `{:reach {record #{…}} :caps #{…}}`
+- **Dependencies (G8).** `vs.toolchain.caps/check-jar!` [jar-bytes budget] → `{:reach {record #{…}} :caps #{…}}`
   recomputes each record's row from the jar's record modules, in the **untrusted** mode. It takes the direct labels
   from every host-named leaf (a string constant spelled like a host name counts: over-approximate, never under). Any
   import outside the record ABI's modules goes through `build_proof.vs:138` `classify-import`. It takes the calls from
@@ -547,12 +559,13 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    Roots when it is not nil, so it ran `check-world!` over a string where it was written to run `check-announced!`;
    the tests that read `*roots*` call `(roots/bind-roots! nil)` first, which hid it. The def now ends in `nil`, and
    `nothing-is-in-force-until-the-host-says-so` pins both Vars' values at load.
-3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's summary table).** Label sources feed
-   unit 3's row. `row`/`ns-row`/`form-row`. The `caps`/`caps-path`/`cons`/`ceiling` record lines. The Var metadata
+3. **Rows in the compile (PROBE; needs unit 3's effect inference and unit 1's `ty-summary` and `ty-close!`).** Label
+   sources feed unit 3's row. `caps-row`/`caps-ns-row`/`caps-form-row`. The `caps`/`caps-direct`/`caps-path`/`cons`/
+   `ceiling` record lines (`vs.toolchain.caps/record-lines`). The Var metadata
    `:vs/caps`/`:vs/ceiling` at `def`. Green: `u4_labels_test.vs` `rows-are-in-records`,
    `a-protocol-method-and-a-frame-op-carry-their-labels`, `slurp-and-thread-sleep-are-reach`.
 4. **Declared ceilings and the static check (PROBE).** `:vs/caps` on defn/def/fn/ns, library caps files and
-   `:vs/grant` read by the compile. `check-def!` and the refusal text. Refuse rebinding of host-bound Vars. Check
+   `:vs/grant` read by the compile. `caps-check-def!` and the refusal text. Refuse rebinding of host-bound Vars. Check
    literal paths. Green: `u4_static_test.vs` (all), `u4_constraints_test.vs` `a-literal-path-outside-is-a-compile-error`.
 5. **Narrowing frames and eval sites (PROBE).** §2.7's emitted `binding`. Green: in `u4_eval_test.vs`,
    `a-narrower-ceiling-narrows`, `nested-eval-narrows-again`, `a-future-carries-its-ceiling`,
@@ -560,10 +573,10 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 6. **Resolver and store checks (PROBE: core.vs).** `admit-var!` in the resolvers, `admit-store!` in the store rows,
    and the store-site row constants from the analyzer. Green: `u4_eval_test.vs` `by-name-reach-is-held-to-the-ceiling`,
    `u4_redef_test.vs` `alter-var-root-cannot-widen`, `intern-cannot-widen`.
-7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `entry-prelude` and its
+7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `caps-entry-prelude` and its
    emission, `cap->host-family` moved. Green: `u4_static_test.vs` `every-program-starts-with-the-grant-check`,
    `start-refuses-before-the-first-form`.
-8. **The runtime compiler (`session.vs`).** `admit-form!` in `eval1` and `eval-form`. `install!` calls `start!`.
+8. **The runtime compiler (`session.vs`).** `caps-admit-form!` in `eval1` and `eval-form`. `install!` calls `start!`.
    Constraint checks (`:vs/no-alloc`). Green: `u4_eval_test.vs` `an-eval-within-its-ceiling-runs`,
    `an-eval-over-its-ceiling-is-refused-before-it-runs`, `load-string-and-load-file-are-checked-per-form`,
    `the-check-reads-summaries-once-per-eval`; `u4_redef_test.vs` `a-session-redefinition-is-held-to-the-published-row`;
@@ -611,15 +624,17 @@ PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added
 
 | measure | baseline | command |
 | --- | --- | --- |
-| added cost per `eval` (the `admit-form!` share of one `eval`, and the check count) | unmeasured: phase 0 receipt (`docs/receipts/2026-12-11-type-system-phase0/`). The comment at `core.vs:17513–17517` gives a cited reference point: `(eval '(zz 3))` 3 ms in the cohost boot program, MEASURED 2026-11-23 | `bin/vs test test/xfail/type-system/u4/u4_eval_test.vs` (the `EVAL-CEILING-COST:` line) |
+| added cost per `eval` (the `caps-admit-form!` share of one `eval`, and the check count) | unmeasured: phase 0 receipt (`docs/receipts/2026-12-11-type-system-phase0/`). The comment at `core.vs:17513–17517` gives a cited reference point: `(eval '(zz 3))` 3 ms in the cohost boot program, MEASURED 2026-11-23 | `bin/vs test test/xfail/type-system/u4/u4_eval_test.vs` (the `EVAL-CEILING-COST:` line) |
 | compile-time cost of the row and ceiling check per definition | unit 1 owns the row against `t-edit` 0.556 s (`toolchain/prices.tsv:34`); unit 4's increment is unmeasured: phase 0 receipt | the fast loop's `t-edit` measurement as `prices.tsv:34` records it, with and without the check |
 | first `vs -e` on a fresh clone and an empty cache (must stay ≤ 50 ms, no build) | CLAUDE.md gate, pinned by `test/vs/eval_snap_pages_test.vs` | `vs -e '(+ 1 2 3)'` on a fresh clone, as CLAUDE.md states it |
 | the host-name census (sanity, not a target) | `docs/receipts/2026-12-11-type-system-phase0/census-host-names.txt` | the receipt's own command |
 
 ## 6. Dependencies
 
-- **Unit 1** gives the summary table and the record summary block. Unit 4 needs `(summary nsc qname)` and the
-  per-SCC schedule. Unit 4 adds the `caps`, `caps-path`, `cons` and `ceiling` lines to the block, inside the digest.
+- **Unit 1** gives the summary table and the record's `type` line (`U1-types-as-facts.md` §2.3, §2.6, §6). Unit 4
+  needs `(ty-summary name)` and the SCC order `ty-close!` re-solves in. Its functions are `vs.analyzer/caps-…` (§2.1).
+  Unit 4 adds the `caps`, `caps-direct`, `caps-path`, `cons` and `ceiling` lines after the `type` line, inside
+  `record-digest` and never in `provenance` (records.vs:197), as unit 1 does for its own line.
 - **Unit 3** gives effect rows, which unit 4 extends with registry labels. Unit 4 needs: a hook where a call's labels
   are added (a host name, a protocol method, a frame op, `eval`); the latent effect of a fn type (store-site rows,
   §2.8); and the allocation label (`:alloc` here) for `^:no-alloc`. It also needs `purity-infer`'s replacement to treat
@@ -685,3 +700,12 @@ PLAN §8 row 4: "none: a security property. Measure the runtime compiler's added
     Recommendation: step 6's `admit-var!` covers the by-name value read as it covers the resolvers (the six rows are
     `kernel-by-name-rows`, so the step has its list), and step 3 gives a definition that calls one with a non-literal
     name the `:vs/by-name` constraint label.
+12. **Where the runtime admit checks live (found writing against U1 §6, 2026-12-11).** U1 §6 puts unit 4's functions
+    in `analyzer.vs` under `caps-`. That holds for the compile-side ones and for `caps-admit-form!`, which
+    `session.vs` calls and which sits above the analyzer. It cannot hold for `admit-var!` and `admit-store!`: the rows
+    that call them (the resolvers, `prog-h-var-swap!`, `var-set`, `prog-h-var-intern`) are `core.vs`'s, and
+    `core.vs` calls nothing in `vs.analyzer` (MEASURED on `a3891e614`: no `vs.analyzer/` call in `core.vs`). An
+    analyzer function called from core would be an edge against the corpus order. Recommendation: both are `core.vs`
+    functions beside the rows they guard. They read `vs.cap/*ceiling*` through the Var table directly, never
+    through a resolver, since a resolver would re-enter the check. NOT VERIFIED: how a `core.vs` row reads the root
+    of a Var in a front-source namespace. Step 6 measures that first, before it writes either check.

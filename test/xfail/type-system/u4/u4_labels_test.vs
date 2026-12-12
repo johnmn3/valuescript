@@ -3,15 +3,17 @@
 (ns u4-labels-test
   "Unit 4 (docs/type-system/U4-capabilities.md §2.2, §2.3, §2.10) — capability rows in records.
    TS-U4.1 (the host-name table) turned green at step 1 and moved to test/vs/u4_labels_test.vs; its three deftests left
-   this file in that commit. What stays is red until step 3 (unit 3's effect rows, unit 1's summary table):
+   this file in that commit. What stays is red until step 3 (unit 3's effect rows, unit 1's ty-summary):
    a definition reaches what the host names, protocol methods and frame ops it calls reach, and a string constant
    spelled like a host name is not a reach.
    TS-U4.2 (G1): a definition's row is written into its record inside the digest that dependents' stamps name, and
    the records check refuses a record whose caps line is missing or does not recompute.
-   Red today: the compile-side entry (`caps-compile-check`, analyzer.vs, U1 §6's caps- prefix; spelled
-   vs.toolchain.caps/compile-check here until step 3 places it) does not exist, and no record carries a caps line."
+   Red today: vs.analyzer/caps-compile-check (U1 §6: unit 4's compile functions are analyzer.vs caps- functions) does
+   not exist, nor do vs.toolchain.caps/record-lines and check-rows! (U4-capabilities.md §2.1), and no record carries
+   a caps line."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
+            [vs.analyzer :as an]
             [vs.cap :as cap]
             [vs.toolchain.caps :as caps]
             [vs.toolchain.release :as rel]
@@ -32,7 +34,7 @@
        "(defn s [] \"System/getenv\")\n"
        "(defn plain [x] (inc x))\n"))
 
-(def reach (:rows (caps/compile-check src-reach {})))
+(def reach (:rows (an/caps-compile-check src-reach {})))
 
 (deftest slurp-and-thread-sleep-are-reach
   (is (contains? (:caps (get reach "u4l.reach/rd")) "wasi:filesystem/types"))
@@ -53,7 +55,7 @@
        "(defn kv [k] (host/value! [:kv :get \"\" k]))\n"
        "(defn any-op [op] (host/op! op))\n"))
 
-(def proto (:rows (caps/compile-check src-proto {})))
+(def proto (:rows (an/caps-compile-check src-proto {})))
 
 (deftest a-protocol-method-and-a-frame-op-carry-their-labels
   (testing "a vs.cap protocol method carries its protocol's :capability (vs.cap/protocols), not its implementations'"

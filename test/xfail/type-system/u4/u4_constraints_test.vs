@@ -11,12 +11,12 @@
    The ceiling algebra's own deftests (narrow-only-narrows, grant-ceiling-matches-the-minted-roots) moved to
    test/vs/u4_constraints_test.vs at step 2, with the guard's pure half (vs.cap/admit-path!).
    Red today: no definition reads a :vs/caps ceiling, so no call compiles to the guard and no literal path is
-   checked (steps 4 and 8; `caps/compile-check` is step 4's, and the namespace it is required from is settled there:
-   U4-capabilities.md §2.1), and ^:no-alloc does not exist (no hit in src/vs)."
+   checked (steps 4 and 8; vs.analyzer/caps-compile-check is step 4's, U4-capabilities.md §2.1), and ^:no-alloc does
+   not exist (no hit in src/vs)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
-            [vs.types.caps :as caps]))
+            [vs.analyzer :as an]))
 
 (defn- thrown [f] (try (f) nil (catch Exception e e)))
 (defn- refusal [f] (let [e (thrown f)] (when e (ex-message e))))
@@ -28,11 +28,11 @@
 
 (deftest a-literal-path-outside-is-a-compile-error
   (let [src (fn [p] (str "(ns u4c.lit)\n(defn ^{:vs/caps " (pr-str fs-u4) "} rd [] (slurp " (pr-str p) "))\n"))]
-    (let [m (refusal #(caps/compile-check (src "/etc/hosts") {}))]
+    (let [m (refusal #(an/caps-compile-check (src "/etc/hosts") {}))]
       (is (has-sub m "CONSTRAINT REFUSED"))
       (is (has-sub m "\"/etc/hosts\""))
       (is (has-sub m ":under [\"/tmp/u4\"]")))
-    (is (map? (caps/compile-check (src "/tmp/u4/a.txt") {})))))
+    (is (map? (an/caps-compile-check (src "/tmp/u4/a.txt") {})))))
 
 (defn ^{:vs/caps {"wasi:filesystem/types" {:under ["/tmp/u4"]} "wasi:filesystem/preopens" true}} rd [p] (slurp p))
 
