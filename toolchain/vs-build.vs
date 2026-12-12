@@ -1531,7 +1531,10 @@
     (cond (not= dirty "")
           (do (say "dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image") false)
           (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d stream]
-                            {:cwd root :env {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"}}
+                            ;; its tools (toolchain/bake-cut's wat-port and the rest, `vs compile`d by the script) are tools:
+                            ;; TOOL-CORE. MEASURED before (s1f, 2026-12-11 8:25 PM ET, the default core): "FATAL the template",
+                            ;; wat-port.wasm's native build exited 73
+                            {:cwd root :env (merge tool-core {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"})}
                             (str w "/dev-link.log")))
           (do (say "dev image link FAILED (" w "/dev-link.log)") false)
           :else
@@ -1709,7 +1712,10 @@
             (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
           (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
                " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
-          (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
+          ;; its tool (toolchain/unresolved.vs, compiled by the script's `vs compile`) is a tool: TOOL-CORE. MEASURED before
+          ;; (s1f, 2026-12-11 7:39-8:14 PM ET, the default core): the compile ran 35 minutes and failed, "the native engine's
+          ;; build exited 73"
+          (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree :env tool-core} (str w "/callees.log"))
           (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
           (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream-dev") (str link "/stream-dev")))]
                             (file/write-file (str w "/linkstream-dev.log") t) true)
