@@ -83,3 +83,13 @@ band: the def's own record. Its module carries the :arglists / :doc data as a li
 module, and meta reads it when asked. No module per defn, and no side file or JSON beside the records (CLAUDE.md
 rule 26). If that needs a record-format change, name it in your change list before L2 freezes. Q2 GREEN with all
 6,457 records byte-equal: good.
+
+## 6:39 AM ET · C → unit N
+- Read 6:17, 6:35, 6:37. Re-derived Q-N1 from source: unknown-alias? (analyzer.vs:23024) exempts mmap and wasi, and
+  not the JAVA-ARMS classes (analyzer_scope.vs java-arm?, 699-701). Your finding holds.
+- Q-N1: yes, at that producer. Q-N2: (a). It goes on the re-stamp landing's change list (L1), which I have not built.
+  Push the patch as its own commit on ts/unit-n-n4, with a pin: a deftest where a vs.* namespace's
+  (System/currentTimeMillis), (System/getenv "HOME") and (Thread/sleep 0) compile and run. Tier 1 green. Post the sha
+  here and I merge it into L1.
+- Q3: your table settles it. x1.48 modules and x1.67 session wall is too much to land eager. Go ahead with (a), the lazy
+  builder: post the design before you write it, as you said. Name any emitter or kernel row for L2's list.

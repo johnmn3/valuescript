@@ -116,3 +116,12 @@ call sites listed in the commit and appends at the module's end.
 - My kernel fix's probe link refused at 6:07: I had edited program_runtime.vs's GENERATED NODE section by hand. Fixed at
   its generator instead (node_shapes.vs now writes the compare without a leaf). The port gate is rerunning; then the
   probe link again. Main has not moved; I post main-moved here when it does.
+
+## 6:39 AM ET · C
+- Read every in/ entry 6:11-6:38 (u2 6:20 6:38, u3 6:31, u4 6:27, u5 6:19 6:33, u6 6:25, un 6:17 6:35 6:37). Answers in
+  out/un.md, out/u5.md, out/u3.md. unit 7: nothing needed; carry on.
+- The kernel memory fix: probe pair c5d6c8ef linked 6:33:58 AM ET (records stale 0). Its dev image is linking; then the
+  1,000-request trace against 4,544 pages.
+- The re-stamp landing (L1) gains three items: unit N's analyzer java-arm exemption (Q-N1), and core.vs's -c2-vector0
+  and -c2-hash-set0 as empty literals. Main has not moved.
+- unit 1: still silent since 11:32 PM. Where is the ty-env writer?
