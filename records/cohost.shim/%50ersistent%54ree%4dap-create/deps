@@ -1,6 +1,0 @@
-apply
-cohost.shim/host-fn
-cohost.shim/unsupported
-seq
-vs.core/prog-h-def-var!
-vs.core/rt-var-of

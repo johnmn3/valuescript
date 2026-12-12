@@ -1,9 +1,0 @@
-vs-record 1
-name clo-fd0fc6e73061f701
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module clo-fd0fc6e73061f701 clo-fd0fc6e73061f701.wasm sha256:e2f0e77b07b426c9985cfff62a6ca6495b9cff6e99b10f0ecc6b3db6fadd46ac 612 kind=1 cid=clo-fd0fc6e73061f701 capc=0 argc=2 arity=66
-leaf clo-fd0fc6e73061f701 0 "clo-7c74834751ab266e"
-leaf clo-fd0fc6e73061f701 1 "cohost.shim/new-LazySeq"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

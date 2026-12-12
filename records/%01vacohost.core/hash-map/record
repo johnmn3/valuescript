@@ -1,9 +1,0 @@
-vs-record 1
-name vacohost.core/hash-map
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-order 1000000
-module fn fn.wasm sha256:69cc5ba1e028de0c4143e5dd408f6a63ca4d073970df9dcea28cdb8f71b0d591 465 kind=1 arity=65
-leaf fn 0 "cohost.shim/PersistentHashMap-create"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

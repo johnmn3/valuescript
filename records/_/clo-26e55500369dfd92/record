@@ -1,8 +1,0 @@
-vs-record 1
-name clo-26e55500369dfd92
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
-module clo-26e55500369dfd92 clo-26e55500369dfd92.wasm sha256:5df7c11ec95fdb620082c2abb92ca76ed599f56564b10ebef750caa50418f1f2 822 kind=1 cid=clo-26e55500369dfd92 capc=1 argc=3 arity=68
-leaf clo-26e55500369dfd92 0 "cohost.shim/RT-booleanCast"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

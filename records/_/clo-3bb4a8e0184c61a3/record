@@ -1,8 +1,0 @@
-vs-record 1
-name clo-3bb4a8e0184c61a3
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
-module clo-3bb4a8e0184c61a3 clo-3bb4a8e0184c61a3.wasm sha256:4c5e525db1e52ef0581e8cd3d814a95de6851a7143e542df3efaf5d1dbc17a74 1135 kind=1 cid=clo-3bb4a8e0184c61a3 capc=3 argc=2 arity=69
-leaf clo-3bb4a8e0184c61a3 0 "cohost.shim/RT-booleanCast"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

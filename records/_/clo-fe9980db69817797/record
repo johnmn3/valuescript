@@ -1,8 +1,0 @@
-vs-record 1
-name clo-fe9980db69817797
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
-module clo-fe9980db69817797 clo-fe9980db69817797.wasm sha256:f24e6ad33651fc9f7aa50d6196d03302c4e107d1e8cb5207f35ecb0de8802aa4 449 kind=1 cid=clo-fe9980db69817797 capc=1 argc=0 arity=65
-leaf clo-fe9980db69817797 0 "clo-dfa86d47da68c0a8"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

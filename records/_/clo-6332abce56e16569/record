@@ -1,9 +1,0 @@
-vs-record 1
-name clo-6332abce56e16569
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-6332abce56e16569 clo-6332abce56e16569.wasm sha256:5e2cafc55f5d2b72398f8f17ae5634f53bcbe5622ff102ba245bc4017fd0f1b8 532 kind=1 cid=clo-6332abce56e16569 capc=0 argc=2 arity=66
-leaf clo-6332abce56e16569 0 "cohost.core/conj"
-leaf clo-6332abce56e16569 1 "lookup-value"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

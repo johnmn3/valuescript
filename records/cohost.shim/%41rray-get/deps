@@ -1,8 +1,0 @@
-cohost.shim/aioobe
-nth
-vs.core/char-count
-vs.core/num-le
-vs.core/num-lt
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn
-vs.macros/and-core

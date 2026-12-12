@@ -1,9 +1,0 @@
-cohost.atom/atom-value?
-cohost.atom/set-meta-atom!
-cohost.shim/host-alter-meta!
-cohost.shim/host-fn
-cohost.shim/host-meta
-cohost.shim/meta-map
-constantly
-vs.core/prog-h-def-var!
-vs.core/rt-var-of

@@ -1,8 +1,0 @@
-vs-record 1
-name clo-00f2d308f237b319
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-00f2d308f237b319 clo-00f2d308f237b319.wasm sha256:e235e8bf3d9c4f7277f41a8b903e0d7c781aec7a6ed3a13855f5bb6b85aa228d 454 kind=1 cid=clo-00f2d308f237b319 capc=0 argc=1 arity=65
-leaf clo-00f2d308f237b319 0 "cohost.shim/RT-iter"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

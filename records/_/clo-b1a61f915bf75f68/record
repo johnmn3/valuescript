@@ -1,9 +1,0 @@
-vs-record 1
-name clo-b1a61f915bf75f68
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-b1a61f915bf75f68 clo-b1a61f915bf75f68.wasm sha256:5c68d5eb4415e98f4953696ceffe8111f1445b3156eae3cc5f639f0bc13b7950 591 kind=1 cid=clo-b1a61f915bf75f68 capc=1 argc=1 arity=66
-leaf clo-b1a61f915bf75f68 0 "clo-a1c64150457fc503"
-leaf clo-b1a61f915bf75f68 1 "cohost.core/some"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

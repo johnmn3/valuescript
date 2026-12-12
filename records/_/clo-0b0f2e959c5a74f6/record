@@ -1,9 +1,0 @@
-vs-record 1
-name clo-0b0f2e959c5a74f6
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-0b0f2e959c5a74f6 clo-0b0f2e959c5a74f6.wasm sha256:999c0dcaaf624834f5d5ae0e088421e71dbe336ffd593840eff8a864fca04262 569 kind=1 cid=clo-0b0f2e959c5a74f6 capc=1 argc=2 arity=67
-leaf clo-0b0f2e959c5a74f6 0 "cohost.core/conj"
-leaf clo-0b0f2e959c5a74f6 1 "lookup-value"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

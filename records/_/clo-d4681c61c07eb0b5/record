@@ -1,9 +1,0 @@
-vs-record 1
-name clo-d4681c61c07eb0b5
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-d4681c61c07eb0b5 clo-d4681c61c07eb0b5.wasm sha256:35a7ecc0ce01c3ac328d435abe0982eafe7da191dfc1ad36541e803b620bff0d 633 kind=1 cid=clo-d4681c61c07eb0b5 capc=1 argc=2 arity=67
-leaf clo-d4681c61c07eb0b5 0 "clo-34ce372764b05724"
-leaf clo-d4681c61c07eb0b5 1 "cohost.core/reduce1"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

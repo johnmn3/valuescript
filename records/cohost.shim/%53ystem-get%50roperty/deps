@@ -1,6 +1,0 @@
-cohost.shim/property-defaults
-cohost.shim/system-properties
-deref
-get
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

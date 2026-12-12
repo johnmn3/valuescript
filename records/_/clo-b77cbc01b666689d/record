@@ -1,9 +1,0 @@
-vs-record 1
-name clo-b77cbc01b666689d
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-b77cbc01b666689d clo-b77cbc01b666689d.wasm sha256:8a6631ecb121a97122bd90a572610f64ec16f99d94a1df51fa98979025f3208c 672 kind=1 cid=clo-b77cbc01b666689d capc=3 argc=2 arity=69
-leaf clo-b77cbc01b666689d 0 "cohost.core/conj"
-leaf clo-b77cbc01b666689d 1 "lookup-value"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

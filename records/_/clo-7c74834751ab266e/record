@@ -1,8 +1,0 @@
-vs-record 1
-name clo-7c74834751ab266e
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module clo-7c74834751ab266e clo-7c74834751ab266e.wasm sha256:ccee773cfac2622685787fad142c1ad9da216ed3c892334b113af5019ac8cf3c 581 kind=1 cid=clo-7c74834751ab266e capc=2 argc=0 arity=66
-leaf clo-7c74834751ab266e 0 "clo-f7793ab2bb21c7cc"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-31eb0060e375edf1
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:e5be4656da6baa6c52d257640abf806a8db21d6e682aa3d75627d5fc036703d2 1406
-module clo-31eb0060e375edf1 clo-31eb0060e375edf1.wasm sha256:99bdab31c0737a882972ba980ac3a2fe375bd628b848f4eff98a4ec3ae24b89f 560 kind=1 cid=clo-31eb0060e375edf1 capc=2 argc=1 arity=67
-leaf clo-31eb0060e375edf1 0 "cohost.shim/Numbers-shiftRight"
-leaf clo-31eb0060e375edf1 1 "cohost.core/bit-and"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

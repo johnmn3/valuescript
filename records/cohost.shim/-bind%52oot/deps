@@ -1,7 +1,0 @@
-cohost.adapter/set-var-root!
-cohost.adapter/var-sym
-cohost.atom/publish-var-root!
-cohost.shim/var-ns-sym
-constantly
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

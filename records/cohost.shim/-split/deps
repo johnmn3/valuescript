@@ -1,7 +1,0 @@
-cohost.shim/-split
-cohost.shim/Pattern-compile
-cohost.shim/h-regex?
-cohost.shim/regex-split
-cohost.shim/to-array*
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

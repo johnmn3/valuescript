@@ -1,8 +1,0 @@
-cohost.adapter/ns-name*
-cohost.adapter/var-ns
-cohost.adapter/var-sym
-cohost.shim/h-namespace?
-str
-symbol
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

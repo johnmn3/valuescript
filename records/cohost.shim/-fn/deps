@@ -1,6 +1,0 @@
-cohost.adapter/ex*
-cohost.adapter/var-root
-cohost.shim/cast-message
-ifn?
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

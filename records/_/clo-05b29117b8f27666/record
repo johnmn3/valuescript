@@ -1,9 +1,0 @@
-vs-record 1
-name clo-05b29117b8f27666
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:e2e95aee3e2677f367db24d338c3a7d2909990e08a3af44ce04a1d79769b3165 956
-module clo-05b29117b8f27666 clo-05b29117b8f27666.wasm sha256:a02aacfffac8fcb2ec17c07a1463f2ad55e4dc150184c058c223cce7c5aa5a66 658 kind=1 cid=clo-05b29117b8f27666 capc=4 argc=2 arity=70
-leaf clo-05b29117b8f27666 0 "vs.core/rt-vec-lit"
-leaf clo-05b29117b8f27666 1 "apply"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

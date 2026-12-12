@@ -1,8 +1,0 @@
-vs-record 1
-name clo-09a89ee2c1725e38
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-09a89ee2c1725e38 clo-09a89ee2c1725e38.wasm sha256:8d9cd9bb1edcc1139b3ec61cacabd818fab628a33d17ed598fcc12f78ae868b8 480 kind=1 cid=clo-09a89ee2c1725e38 capc=1 argc=1 arity=66
-leaf clo-09a89ee2c1725e38 0 "cohost.core/some"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

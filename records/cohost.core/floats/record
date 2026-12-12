@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/floats
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:b6336b5c447c2925c0bb20c8ceabfe48710e90aadbbe00138962bf58129fab1a 333
-order 1000000
-module fn fn.wasm sha256:f177c2dd1a251130283f149a5d97f034eaf0e3a6ae4d5ab99716170e467ad196 455 kind=1 arity=65
-leaf fn 0 "cohost.shim/Numbers-floats"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

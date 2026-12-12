@@ -1,7 +1,0 @@
-vs-record 1
-name clo-a1c64150457fc503
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-a1c64150457fc503 clo-a1c64150457fc503.wasm sha256:fc784d67ad56092c66cbe80cbd7ec3e70cbcd94de27a1b955e130770e8bf848b 484 kind=1 cid=clo-a1c64150457fc503 capc=1 argc=1 arity=66
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

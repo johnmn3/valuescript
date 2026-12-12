@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/ints
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:e8d23db90e7fed1cc3f03e8a5e5ce80ffad776e3337c2109045ab1e4d3f62474 319
-order 1000000
-module fn fn.wasm sha256:d0128bfe824b170e57955f85b53f00b6bcc633320c0976f3c7d73e9df0162ea9 453 kind=1 arity=65
-leaf fn 0 "cohost.shim/Numbers-ints"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

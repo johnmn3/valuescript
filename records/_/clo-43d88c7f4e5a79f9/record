@@ -1,8 +1,0 @@
-vs-record 1
-name clo-43d88c7f4e5a79f9
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:8dda8b1582b81ef238d1d558d2a4d97e9599595fe830687103b77814330037c4 551
-module clo-43d88c7f4e5a79f9 clo-43d88c7f4e5a79f9.wasm sha256:2c5150ad0efd48ddac961d1ce508cc7f2bbd540e9b9831d5406e45ee0dab2f66 455 kind=1 cid=clo-43d88c7f4e5a79f9 capc=1 argc=0 arity=65
-leaf clo-43d88c7f4e5a79f9 0 "cohost.shim/Double-valueOf"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

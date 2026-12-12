@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3488adb0526c9234
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-3488adb0526c9234 clo-3488adb0526c9234.wasm sha256:9ff8429a552127e4946ab1484cb0231d873fd708de585a0f2c5bddd3d040bee1 512 kind=1 cid=clo-3488adb0526c9234 capc=0 argc=1 arity=65
-leaf clo-3488adb0526c9234 0 "cohost.core/dot$isBound"
-leaf clo-3488adb0526c9234 1 "lookup-value"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

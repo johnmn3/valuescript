@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/booleans
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:9be473b9a83c8c5760900f5b2e26f21a578dabdc178e269f7d72be59e017391d 347
-order 1000000
-module fn fn.wasm sha256:0a6e89fe09c8cd88571b1434e136e1cb13dada1ef7c30ad032958bb3e0618b51 457 kind=1 arity=65
-leaf fn 0 "cohost.shim/Numbers-booleans"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

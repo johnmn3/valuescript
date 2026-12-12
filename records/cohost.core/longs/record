@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/longs
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:e9a3d2061921d1f24d6527d2956790839e620ef210c31aa7c6fcdb04b01ca97e 326
-order 1000000
-module fn fn.wasm sha256:d2c27c871b8843fb9a8ff195e4276af1cd0b97a36fb82c96daec4802dd937eab 454 kind=1 arity=65
-leaf fn 0 "cohost.shim/Numbers-longs"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

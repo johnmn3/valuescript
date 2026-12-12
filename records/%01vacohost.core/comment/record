@@ -1,8 +1,0 @@
-vs-record 1
-name vacohost.core/comment
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-order 1000000
-module fn fn.wasm sha256:6aea0ee2882be25679387b5480a3ad02778604b0a68561fb3a2c27b7cd5db58d 488 kind=1 arity=67
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

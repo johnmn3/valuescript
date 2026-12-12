@@ -1,9 +1,0 @@
-clojure.core/merge
-cohost.adapter/try-all
-meta
-some?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of
-with-meta

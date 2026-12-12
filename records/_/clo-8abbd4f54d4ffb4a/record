@@ -1,8 +1,0 @@
-vs-record 1
-name clo-8abbd4f54d4ffb4a
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:d3ea9aced4dfb01ea2ab9218efc7922490e99bbf0bcae4e51ec1e94bde2b9995 499
-module clo-8abbd4f54d4ffb4a clo-8abbd4f54d4ffb4a.wasm sha256:be2e6ed53afbe7d316f5f83ae74e283c2d4dc06b0fef6dee86614656314f0894 668 kind=1 cid=clo-8abbd4f54d4ffb4a capc=2 argc=3 arity=69
-leaf clo-8abbd4f54d4ffb4a 0 "cohost.shim/Var-resetThreadBindingFrame"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

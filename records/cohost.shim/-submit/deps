@@ -1,7 +1,0 @@
-cohost.adapter/ex*
-cohost.shim/class-of
-cohost.thread/executor-value?
-cohost.thread/submit-future
-str
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

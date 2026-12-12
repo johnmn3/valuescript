@@ -1,5 +1,0 @@
-cohost.shim/Integer-parseInt
-cohost.shim/RT-intCast
-string?
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

@@ -1,8 +1,0 @@
-vs-record 1
-name clo-349b958877a0a9fb
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-349b958877a0a9fb clo-349b958877a0a9fb.wasm sha256:4d3ad91c08a4cb153b06cf00b917f3ac06913ec4131c208f518b9bcdb00d8cda 440 kind=1 cid=clo-349b958877a0a9fb capc=0 argc=0 arity=64
-leaf clo-349b958877a0a9fb 0 "cohost.shim/Var-popThreadBindings"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

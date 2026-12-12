@@ -1,9 +1,0 @@
-vs-record 1
-name clo-11389eab171eee3a
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
-module clo-11389eab171eee3a clo-11389eab171eee3a.wasm sha256:baf680689b0a6633e4f63dafd70ead508664e3c030bbbfcd55be3a96a8deb129 527 kind=1 cid=clo-11389eab171eee3a capc=2 argc=0 arity=66
-leaf clo-11389eab171eee3a 0 "cohost.thread/drain"
-leaf clo-11389eab171eee3a 1 "lookup-value"
-layout value
-minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584

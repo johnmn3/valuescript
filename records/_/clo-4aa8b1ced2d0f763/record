@@ -1,8 +1,0 @@
-vs-record 1
-name clo-4aa8b1ced2d0f763
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-4aa8b1ced2d0f763 clo-4aa8b1ced2d0f763.wasm sha256:167c5f4bc0734dfc58328b33134aaa15ef7bcab05417164319e89df5f187c875 475 kind=1 cid=clo-4aa8b1ced2d0f763 capc=2 argc=0 arity=66
-leaf clo-4aa8b1ced2d0f763 0 "cohost.core/apply"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

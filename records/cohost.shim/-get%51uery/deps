@@ -1,9 +1,0 @@
-clojure.core/identical?
-cohost.shim/URLDecoder-decode
-cohost.shim/http-locator
-cohost.shim/http-member
-get
-nil?
-vs.core/prog-h-def-var!
-vs.core/rt-var-of
-vs.macros/some-chain

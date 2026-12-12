@@ -1,8 +1,0 @@
-cohost.memory/t-pop
-cohost.shim/h-pop!
-cohost.shim/h-transient?
-cohost.shim/transient-value?
-pop
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn
-vs.macros/cond-core

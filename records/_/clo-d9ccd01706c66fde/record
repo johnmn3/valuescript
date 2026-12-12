@@ -1,7 +1,0 @@
-vs-record 1
-name clo-d9ccd01706c66fde
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:c995428e5c624ba0f55ab02dbc3fecc718abc0c201aed5d2155ff41e540f66f8 75
-module clo-d9ccd01706c66fde clo-d9ccd01706c66fde.wasm sha256:373a1eb377fc33d0a522cfae3b6670d0370bb0492ef9856386ca608c6e7d76e9 407 kind=1 cid=clo-d9ccd01706c66fde capc=0 argc=0 arity=64
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

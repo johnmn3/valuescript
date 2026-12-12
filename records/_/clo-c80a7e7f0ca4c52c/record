@@ -1,8 +1,0 @@
-vs-record 1
-name clo-c80a7e7f0ca4c52c
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:ab18def6014195eb0a2e058555b864f836fd66e7d9165a18aa3f6fb579c4c60a 453
-module clo-c80a7e7f0ca4c52c clo-c80a7e7f0ca4c52c.wasm sha256:47377e16092a73f88cfeb158ee98ccaea125a3fd724ab812fab3473d2101eb12 453 kind=1 cid=clo-c80a7e7f0ca4c52c capc=1 argc=0 arity=65
-leaf clo-c80a7e7f0ca4c52c 0 "cohost.shim/Long-valueOf"
-layout value
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

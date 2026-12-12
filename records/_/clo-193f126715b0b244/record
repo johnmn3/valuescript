@@ -1,8 +1,0 @@
-vs-record 1
-name clo-193f126715b0b244
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:d3ea9aced4dfb01ea2ab9218efc7922490e99bbf0bcae4e51ec1e94bde2b9995 499
-module clo-193f126715b0b244 clo-193f126715b0b244.wasm sha256:78e6c5660043fea8c7b78b285eb1da8632b9fc5c771e39017d3a76e3527245eb 565 kind=1 cid=clo-193f126715b0b244 capc=2 argc=1 arity=67
-leaf clo-193f126715b0b244 0 "cohost.shim/Var-resetThreadBindingFrame"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

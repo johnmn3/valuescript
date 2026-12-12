@@ -1,9 +1,0 @@
-vs-record 1
-name clo-2d7eeb69460fa661
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
-module clo-2d7eeb69460fa661 clo-2d7eeb69460fa661.wasm sha256:5a84162e064e223ba82ede0cf876b08381dc0e820daaa87af4c94c7119bf4a8b 1050 kind=1 cid=clo-2d7eeb69460fa661 capc=4 argc=4 arity=72
-leaf clo-2d7eeb69460fa661 0 "cohost.shim/Util-identical"
-leaf clo-2d7eeb69460fa661 1 "cohost.core/apply"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

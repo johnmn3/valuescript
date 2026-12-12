@@ -1,5 +1,0 @@
-cohost.atom/atom-value?
-cohost.atom/remove-watch-atom!
-cohost.shim/host-remove-watch
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn

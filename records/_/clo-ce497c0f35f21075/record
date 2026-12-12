@@ -1,9 +1,0 @@
-vs-record 1
-name clo-ce497c0f35f21075
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:e2e95aee3e2677f367db24d338c3a7d2909990e08a3af44ce04a1d79769b3165 956
-module clo-ce497c0f35f21075 clo-ce497c0f35f21075.wasm sha256:a02aacfffac8fcb2ec17c07a1463f2ad55e4dc150184c058c223cce7c5aa5a66 658 kind=1 cid=clo-ce497c0f35f21075 capc=3 argc=3 arity=70
-leaf clo-ce497c0f35f21075 0 "vs.core/rt-vec-lit"
-leaf clo-ce497c0f35f21075 1 "apply"
-layout value collection
-minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626

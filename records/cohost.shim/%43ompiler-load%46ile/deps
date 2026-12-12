@@ -1,5 +1,0 @@
-cohost.shim/core-load-reader
-cohost.shim/new-FileReader
-cohost.shim/new-LineNumberingPushbackReader
-vs.core/prog-h-def-var!
-vs.core/rt-var-of-fn
