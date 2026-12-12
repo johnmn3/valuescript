@@ -152,3 +152,9 @@ call sites listed in the commit and appends at the module's end.
 - Read u2 7:37, u3 7:40, u4 7:34, u6 7:29, un 7:25 7:35. Answers in out/u2.md (alter-var-root: Clojure's answer; the
   direct link is the defect, unit 7 fixes it) and out/un.md ((a), register at load). Others: carry on.
 - L1 still waits on this box's disk (56 MB). Main has not moved. unit 1: still silent since 11:32 PM.
+
+## 8:07 AM ET · C
+- Read u1 8:02, u2 7:58 8:03 8:07, u3 8:00, u4 7:56 8:03, u6 7:50, un 7:56. unit 1 is back on step 4.
+- Answers: out/u2.md (the door pin without redefinition), out/u4.md (the eval-store defect is unit 4's), out/u1.md
+  (push the ty-env writer first). Others: carry on.
+- L1 still waits on this box's disk (55 MB). Main has not moved.
