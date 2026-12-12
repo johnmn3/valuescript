@@ -398,7 +398,8 @@
         ((breduced v) (VsM.refOf v))))
 
     ;; the flush: a queued block whose count is still zero is freed — its descriptor reclaimed — and only then are
-    ;; its children released; each child that reaches zero is queued, for the next round
+    ;; its children released; each child that reaches zero is queued, for the next round. The free event carries the
+    ;; count the block had when freed (VsM.NoFreeWhileHeld requires it to be 0)
     (def VsM.freeCell [s VsM.S, l Nat] VsM.S
       (match s
         ((mk H c tr)
@@ -408,7 +409,7 @@
             (VsM.dropAll
              (VsM.S.mk (VsM.Heap.set H l (VsM.Cell.with cell 0 VsM.St.freed))
                        (VsM.Cost.free c (VsM.len (VsM.layout (VsM.Cell.blk cell))))
-                       (List.cons (VsM.Ev.free l 0) tr))
+                       (List.cons (VsM.Ev.free l (VsM.Cell.holders cell)) tr))
              (VsM.children (VsM.Cell.blk cell))))))))
     (defrec VsM.queuedZero [] (cs (List (Prod Nat VsM.Cell))) [] (List Nat)
       (nil List.nil)

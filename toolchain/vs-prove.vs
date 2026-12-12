@@ -6,10 +6,14 @@
                          axioms it rests on. One line a theorem, then
                            VSM-PROVE: declarations <n> groups 5 proved <g> theorems <t> stated <s> proved <p> other-axioms <names | none>
                          Exit 0 iff every group is proved: each theorem stated, accepted, resting on no axiom.
+                         Before it, what the typing judgment the theorems quantify over has a rule for:
+                           VSM-COVERAGE: hastype-rules <n> e-forms <k>/<E's constructors> ops <m>/<VsM.Op's>
+                         A theorem over HasType is exactly as strong as HasType's rules.
    Run by the front (`vs prove …`) on the native launcher: its first word the tree, then the words above.
    Exit 0 proved · 1 not every group is proved, or the environment was refused (named) · 2 usage."
   (:require [clojure.string :as str]
-            [vs.vsm.theorems :as thms]))
+            [vs.vsm.theorems :as thms]
+            [vs.vsm.typing :as typing]))
 
 (defn- usage! []
   (binding [*out* *err*] (println "usage: vs prove"))
@@ -24,6 +28,7 @@
                     (cond (not (:stated? t)) "not stated"
                           (:proved? t) "proved"
                           :else (str "rests on " (str/join " " (:axioms t)))))))
+    (println (typing/coverage-line (typing/coverage env)))
     (println (str "VSM-PROVE: declarations " (:declarations r) " groups " (count (:groups r)) " proved " (:groups-proved r)
                   " theorems " (count (thms/theorem-names)) " stated " (:stated r) " proved " (:proved r)
                   " other-axioms " (if (empty? (:other (:axioms r))) "none" (str/join "," (:other (:axioms r))))))

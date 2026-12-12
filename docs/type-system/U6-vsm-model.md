@@ -703,9 +703,34 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    rows at the wrap edges and over the corpus's definitions agree only after unit N, because today's compiler throws
    on long overflow and the corpus answers JavaScript's numbers (§6).
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
-   green on this step alone.
+   green on this step alone. **Begun 2026-12-12** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
+   group 1 (`VsM.Own`, `VsM.Row`, the `VsM.Ty`/`VsM.Tys` mutual block with P3 §5.2's names and PLAN §4's collections,
+   `VsM.Ctx`, `VsM.ValTy`, `VsM.EnvTy`, `VsM.HeapOk`, `VsM.HeapLe`, `VsM.OutTy`, `VsM.ProgOk`, `VsM.HasType`), checked
+   by the kernel over the model's environment. HasType grows rule by rule, and `vs.vsm.typing/coverage` counts what it
+   covers (the `VSM-COVERAGE` line of `vs prove`). As of this commit: six rules (a literal of a typed kind, a local,
+   `let`, `if`, `do`, and a binary op typed by `VsM.OpTy2`, which holds the long comparisons). `VsM.ValTy` gives a
+   value to the scalar types and `any` only. `VsM.HeapOk` says only that no block sits at or past `next`, which is
+   what these rules use. `VsM.ProgOk` is `True`, since no rule reads the program's code or vars yet. Each is a
+   hypothesis of the theorems, so a stronger one is added in the commit that adds a rule needing it. Group 2's
+   vocabulary (`TallyInv`, `NoFreeWhileHeld`, `Balanced`, `Rule`, `RuleApplies`, `applyRule`, `Equiv`), group 5's
+   (`RowWithin`, `TraceWithin`) and group 4's (`Bound`, `HasCost`, `sizes`, `CostLe`) come with their groups.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
+   **Group 1 done 2026-12-12** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
+   by `vs.vsm.kernel` and rests on no axiom. Its statement is §2.5's, unchanged. The proof is by induction on the fuel:
+   `VsM.sound_ev` proves `VsM.Post` (an `ok` answer has its type and a heap that is `HeapOk` and extends the input's;
+   a `thrown` answer is allowed by the row; `recur` and `stuck` never happen; `timeout` and `noclaim` claim nothing)
+   for every fuel, for every rule of HasType, through 15 lemmas (`VsM.Post.*`, `VsM.EnvTy.lookup`,
+   `VsM.OpTy2.sound`). The other five statements are stated with `(admit)`. `vs prove` printed, after the compile, in
+   21.2 s: `VSM-COVERAGE: hastype-rules 6 e-forms 6/17 ops 5/113 rules-applying 0/8 hascost-rules 0` and
+   `VSM-PROVE: declarations 800 groups 5 proved 1 theorems 6 stated 6 proved 1 other-axioms sorryAx`.
+   `VS_TEST_DIR=test/xfail/type-system/u6 bin/vs test -v vsm_theorems_test`: 9 passed, 5 failed. Every statement is
+   definitionally the test's own, and the five failures are the five unproved theorems' `sorryAx`. VS's `deftest`
+   runs at load (`macros.vs` M08), so the file read nothing at all until every group's vocabulary existed: a name a
+   statement used and the environment lacked walled it (`WALLED(run: form 413 … unknown name VsM.TallyInv)`).
+   The theorem holds for the programs HasType types, and today that is 6 of VsM.E's 17 forms: a literal, a local,
+   `let`, `if`, `do`, and five of the 113 ops (`< <= > >= ==` on longs). Each rule added to HasType extends
+   `VsM.sound_ev` with its case in the same commit.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files

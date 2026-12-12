@@ -1,0 +1,330 @@
+(ns vs.vsm.typing
+  "vs.vsm.typing — the judgments of docs/type-system/U6-vsm-model.md §2.4, as surface declarations (vs.vsm.surface)
+   checked by vs.vsm.kernel over vs.vsm.model's environment.
+
+   The vocabulary is the table's: VsM.Own, VsM.Row, VsM.Ty and VsM.Tys (one mutual block: P3 §5.2's names and PLAN
+   §4's collections), VsM.Ctx, VsM.ValTy, VsM.EnvTy, VsM.HeapOk, VsM.OutTy, VsM.ProgOk and VsM.HasType, the
+   declarative typing judgment, an inductive family in Prop.
+
+   HasType GROWS RULE BY RULE, and every theorem over it is exactly as strong as its rules (`coverage` counts them).
+   Today it has a rule for a literal of a typed kind, a local, let, if and do, and the long comparisons < <= > >= ==
+   (VsM.OpTy2). What a rule needs of the heap and the program grows with it, so today:
+     VsM.ValTy   the scalar kinds and `any`; every other type has no value yet (False)
+     VsM.HeapOk  no cell at or past `next` (the allocator's freshness), the part the rules so far use
+     VsM.ProgOk  True: no rule reads the program's code or vars yet (glob, lam and app have no rule)
+   A stronger HeapOk or ProgOk is a stronger hypothesis, added in the commit that adds the rule needing it.
+
+   Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv, NoFreeWhileHeld, Balanced and
+   the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (Bound, sizes, CostLe,
+   HasCost) and capabilities (RowWithin, TraceWithin). VsM.Bound is a function of the schedule and the input sizes,
+   and VsM.sizes counts a collection's items, until unit 7 fixes both. RuleApplies and HasCost get a constructor per
+   rule with that rule's proof; until then they hold of nothing, and `coverage` says so.
+
+   decls     the declarations, in order
+   env       vs.vsm.model's environment with decls (built once)
+   coverage  {:rules n :forms [E constructors with a rule] :e n :ops [ops with a rule] :op n
+              :rules-applying [VsM.Rule constructors with an instance] :rule n :cost-rules n}"
+  (:require [vs.vsm.kernel :as k]
+            [vs.vsm.model :as m]
+            [vs.vsm.surface :as surf]))
+
+(def decls
+  '[(inductive VsM.Own [] (owned) (borrowed) (shared))
+    (structure VsM.Row [] (alloc Bool) (reads Bool) (writes Bool) (throws Bool) (io Bool) (spawns Bool)
+               (caps (List (List Nat))))
+    (mutual
+     (inductive VsM.Ty []
+       (tlong) (tdouble) (tboolean) (tchar) (tkeyword)
+       (nilOr [t VsM.Ty]) (union [ts VsM.Tys]) (tuple [ts VsM.Tys]) (named [keys (List (List Nat))] [ts VsM.Tys])
+       (struct [name (List Nat)]) (run [t VsM.Ty]) (any)
+       (tvec [t VsM.Ty]) (tmap [k VsM.Ty] [v VsM.Ty]) (tset [t VsM.Ty]) (tseq [t VsM.Ty])
+       (tfn [args VsM.Tys] [ret VsM.Ty] [row VsM.Row]) (tcell [t VsM.Ty]))
+     (inductive VsM.Tys [] (tsnil) (tscons [t VsM.Ty] [rest VsM.Tys])))
+    (def VsM.Ctx [] Type (List (Prod VsM.Ty VsM.Own)))
+
+    (def VsM.HeapLe [H VsM.Heap, H2 VsM.Heap] Prop
+      (forall [l Nat, b VsM.B] (=> (Eq (VsM.blkAt H l) (Option.some b)) (Eq (VsM.blkAt H2 l) (Option.some b)))))
+    (def VsM.HeapOk [H VsM.Heap] Prop
+      (forall [l Nat] (=> (Eq (Nat.ble (VsM.Heap.next H) l) true)
+                          (Eq (VsM.blkAt H l) (the (Option VsM.B) Option.none)))))
+    (def VsM.IsLong [H VsM.Heap, v VsM.V] Prop (exists [i Int] (Eq (VsM.numOf H v) (VsM.Num.long i))))
+    (def VsM.IsDouble [H VsM.Heap, v VsM.V] Prop (exists [x Nat] (Eq (VsM.numOf H v) (VsM.Num.dbl x))))
+    (def VsM.ValTy [H VsM.Heap, v VsM.V, t VsM.Ty] Prop
+      (match t
+        (tlong (VsM.IsLong H v))
+        (tdouble (VsM.IsDouble H v))
+        (tboolean (exists [b Bool] (Eq v (VsM.V.vbool b))))
+        (tchar (exists [c Nat] (Eq v (VsM.V.vchar c))))
+        (tkeyword (exists [k (List Nat)] (Eq v (VsM.V.vkw k))))
+        (any True)
+        (_ False)))
+    (defrec VsM.EnvTy [H VsM.Heap] (env (List VsM.V)) [G (List (Prod VsM.Ty VsM.Own))] Prop
+      (nil (match G (nil True) ((cons b G1) False)))
+      ((cons v rest) (match G (nil False) ((cons b G1) (match b ((mk t o) (And (VsM.ValTy H v t) (rec rest G1))))))))
+    (def VsM.ProgOk [p VsM.Prog] Prop True)
+
+    (inductive VsM.LitTy [] :type (=> VsM.V VsM.Ty Prop)
+      (long [i Int] :to (VsM.LitTy (VsM.V.vlong i) VsM.Ty.tlong))
+      (double [x Nat] :to (VsM.LitTy (VsM.V.vdouble x) VsM.Ty.tdouble))
+      (bool [b Bool] :to (VsM.LitTy (VsM.V.vbool b) VsM.Ty.tboolean))
+      (char [c Nat] :to (VsM.LitTy (VsM.V.vchar c) VsM.Ty.tchar))
+      (kw [k (List Nat)] :to (VsM.LitTy (VsM.V.vkw k) VsM.Ty.tkeyword))
+      (any [v VsM.V] :to (VsM.LitTy v VsM.Ty.any)))
+
+    (inductive VsM.OpTy2 [] :type (=> VsM.Op VsM.Ty VsM.Ty VsM.Ty VsM.Row Prop)
+      (lt [r VsM.Row] :to (VsM.OpTy2 VsM.Op.lt VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r))
+      (le [r VsM.Row] :to (VsM.OpTy2 VsM.Op.le VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r))
+      (gt [r VsM.Row] :to (VsM.OpTy2 VsM.Op.gt VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r))
+      (ge [r VsM.Row] :to (VsM.OpTy2 VsM.Op.ge VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r))
+      (numEquals [r VsM.Row] :to (VsM.OpTy2 VsM.Op.numEquals VsM.Ty.tlong VsM.Ty.tlong VsM.Ty.tboolean r)))
+
+    (inductive VsM.HasType [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Ty VsM.Row Prop)
+      (lit [G VsM.Ctx] [v VsM.V] [t VsM.Ty] [r VsM.Row] [hv (VsM.LitTy v t)]
+           :to (VsM.HasType p G (VsM.E.lit v) t r))
+      (loc [G VsM.Ctx] [i Nat] [t VsM.Ty] [o VsM.Own] [r VsM.Row]
+           [hi (Eq (explicit VsM.nth (Prod VsM.Ty VsM.Own) G i) (Option.some (Prod.mk t o)))]
+           :to (VsM.HasType p G (VsM.E.loc i) t r))
+      (let1 [G VsM.Ctx] [e1 VsM.E] [body VsM.E] [t1 VsM.Ty] [o1 VsM.Own] [t VsM.Ty] [r VsM.Row]
+            [h1 (VsM.HasType p G e1 t1 r)] [h2 (VsM.HasType p (List.cons (Prod.mk t1 o1) G) body t r)]
+            :to (VsM.HasType p G (VsM.E.let1 e1 body) t r))
+      (if1 [G VsM.Ctx] [c VsM.E] [a VsM.E] [b VsM.E] [tc VsM.Ty] [t VsM.Ty] [r VsM.Row]
+           [hc (VsM.HasType p G c tc r)] [ha (VsM.HasType p G a t r)] [hb (VsM.HasType p G b t r)]
+           :to (VsM.HasType p G (VsM.E.if1 c a b) t r))
+      (seq2 [G VsM.Ctx] [a VsM.E] [b VsM.E] [ta VsM.Ty] [t VsM.Ty] [r VsM.Row]
+            [ha (VsM.HasType p G a ta r)] [hb (VsM.HasType p G b t r)]
+            :to (VsM.HasType p G (VsM.E.seq2 a b) t r))
+      (prim2 [G VsM.Ctx] [op VsM.Op] [a VsM.E] [b VsM.E] [ta VsM.Ty] [tb VsM.Ty] [t VsM.Ty] [r VsM.Row]
+             [ho (VsM.OpTy2 op ta tb t r)] [ha (VsM.HasType p G a ta r)] [hb (VsM.HasType p G b tb r)]
+             :to (VsM.HasType p G (VsM.E.prim op (VsM.Es.econs a (VsM.Es.econs b VsM.Es.enil))) t r)))
+
+    (def VsM.OutTy [o VsM.Out, t VsM.Ty, r VsM.Row] Prop
+      (match (VsM.Out.r o)
+        ((ok v) (VsM.ValTy (VsM.Out.heap o) v t))
+        ((thrown v) (Eq (VsM.Row.throws r) true))))
+
+    ;; ── group 2: the tally (memory-model.md THE TALLY) ──────────────────────────────────────────────────────────
+    (defrec VsM.countIn [] (ls (List Nat)) [l Nat] Nat
+      (nil 0)
+      ((cons x t) (if (Nat.beq x l) (Nat.succ (rec t l)) (rec t l))))
+    (defrec VsM.memN [] (ls (List Nat)) [l Nat] Bool
+      (nil false)
+      ((cons x t) (VsM.or (Nat.beq x l) (rec t l))))
+    (defrec VsM.removeN [] (ls (List Nat)) [l Nat] (List Nat)
+      (nil List.nil)
+      ((cons x t) (if (Nat.beq x l) (rec t l) (List.cons x (rec t l)))))
+    ;; the holders a heap counts for l: one per slot of a block not yet freed that references l (a queued block still
+    ;; holds its children until the flush frees it), and one per keep of an open scope
+    (defrec VsM.heldBy [] (cs (List (Prod Nat VsM.Cell))) [l Nat] Nat
+      (nil 0)
+      ((cons c t) (match c
+                    ((mk m cell) (match (VsM.Cell.st cell)
+                                   (freed (rec t l))
+                                   (_ (Nat.add (VsM.countIn (VsM.children (VsM.Cell.blk cell)) l) (rec t l))))))))
+    (defrec VsM.keptBy [] (scs (List VsM.Scope)) [l Nat] Nat
+      (nil 0)
+      ((cons sc t) (Nat.add (VsM.countIn (VsM.Scope.keeps sc) l) (rec t l))))
+    (def VsM.counted [H VsM.Heap, l Nat] Nat
+      (Nat.add (VsM.heldBy (VsM.Heap.cells H) l) (VsM.keptBy (VsM.Heap.scopes H) l)))
+    ;; a live block's holders are its counted holders; a queued block has none and is counted by nothing; nothing
+    ;; counts a freed block
+    (def VsM.TallyInv [H VsM.Heap] Prop
+      (forall [l Nat, c VsM.Cell]
+        (=> (Eq (VsM.Heap.cell H l) (Option.some c))
+            (the Prop
+                 (match (VsM.Cell.st c)
+                   (live (Eq (VsM.Cell.holders c) (VsM.counted H l)))
+                   ((queued ep) (And (Eq (VsM.Cell.holders c) 0) (Eq (VsM.counted H l) 0)))
+                   (freed (Eq (VsM.counted H l) 0)))))))
+    ;; a trace oldest first (as VsM.Res.toAns gives an answer's), with the locations freed and not allocated again: a
+    ;; free finds no holder and names a location not already freed; no hold, drop, queue or won CAS names a freed
+    ;; location before its new alloc
+    (defrec VsM.nfwh [] (tr (List VsM.Ev)) [dead (List Nat)] Bool
+      (nil true)
+      ((cons ev t)
+       (match ev
+         ((alloc l cls) (rec t (VsM.removeN dead l)))
+         ((hold l) (VsM.and (VsM.not (VsM.memN dead l)) (rec t dead)))
+         ((drop l) (VsM.and (VsM.not (VsM.memN dead l)) (rec t dead)))
+         ((queue l ep) (VsM.and (VsM.not (VsM.memN dead l)) (rec t dead)))
+         ((free l c) (VsM.and (Nat.beq c 0) (VsM.and (VsM.not (VsM.memN dead l)) (rec t (List.cons l dead)))))
+         ((casWon l ep) (VsM.and (VsM.not (VsM.memN dead l)) (rec t dead)))
+         (_ (rec t dead)))))
+    (def VsM.NoFreeWhileHeld [tr (List VsM.Ev)] Prop (Eq (VsM.nfwh tr List.nil) true))
+    ;; the roots of a heap: every live cell or var block (bcell), every block the run keeps (RUN-KEPT: allocated with
+    ;; no scope open), every keep of an open scope
+    (def VsM.B.isCell [b VsM.B] Bool (match b ((bcell kind v) true) (_ false)))
+    (defrec VsM.rootCells [] (cs (List (Prod Nat VsM.Cell))) [] (List Nat)
+      (nil List.nil)
+      ((cons c t) (match c
+                    ((mk l cell)
+                     (if (VsM.and (VsM.St.isLive (VsM.Cell.st cell))
+                                  (VsM.or (VsM.Cell.kept cell) (VsM.B.isCell (VsM.Cell.blk cell))))
+                       (List.cons l (rec t))
+                       (rec t))))))
+    (defrec VsM.scopeKeeps [] (scs (List VsM.Scope)) [] (List Nat)
+      (nil List.nil)
+      ((cons sc t) (VsM.append (VsM.Scope.keeps sc) (rec t))))
+    (def VsM.R.refs [r VsM.R] (List Nat) (match r ((ok v) (VsM.refOf v)) ((thrown v) (VsM.refOf v))))
+    (def VsM.Out.roots [o VsM.Out] (List Nat)
+      (VsM.append (VsM.R.refs (VsM.Out.r o))
+                  (VsM.append (VsM.rootCells (VsM.Heap.cells (VsM.Out.heap o)))
+                              (VsM.scopeKeeps (VsM.Heap.scopes (VsM.Out.heap o))))))
+    (inductive VsM.Reach [H VsM.Heap, roots (List Nat)] :type (=> Nat Prop)
+      (root [l Nat] [h (Eq (VsM.memN roots l) true)] :to (VsM.Reach H roots l))
+      (child [m Nat] [b VsM.B] [l Nat] [hm (VsM.Reach H roots m)] [hb (Eq (VsM.blkAt H m) (Option.some b))]
+             [hl (Eq (VsM.memN (VsM.children b) l) true)] :to (VsM.Reach H roots l)))
+    ;; nothing leaks: a block live in the output and absent from the input is reachable from the result or a root
+    (def VsM.Balanced [H VsM.Heap, o VsM.Out] Prop
+      (forall [l Nat, c VsM.Cell]
+        (=> (Eq (VsM.Heap.cell (VsM.Out.heap o) l) (Option.some c))
+            (=> (Eq (VsM.St.isLive (VsM.Cell.st c)) true)
+                (=> (Eq (VsM.Heap.cell H l) (the (Option VsM.Cell) Option.none))
+                    (VsM.Reach (VsM.Out.heap o) (VsM.Out.roots o) l))))))
+
+    ;; ── group 3: the rewrites of PLAN §5-6, and what keeps a program's meaning ──────────────────────────────────
+    (inductive VsM.Rule [] (unbox) (neverBuild) (reuse) (fuseMapMap) (fuseMapFilter) (fuseCat) (fuseTake) (intoSink))
+    ;; where a rule applies: one constructor per rule with an instance, added with that rule's proof
+    (inductive VsM.RuleApplies [p VsM.Prog] :type (=> VsM.Ctx VsM.Rule VsM.E Prop))
+    ;; the rewrite: a rule with no instance in VsM.RuleApplies rewrites nothing
+    (def VsM.applyRule [q VsM.Rule, e VsM.E] VsM.E
+      (match q (unbox e) (neverBuild e) (reuse e) (fuseMapMap e) (fuseMapFilter e) (fuseCat e) (fuseTake e)
+                (intoSink e)))
+    ;; what a run shows: how it ended, the value it answered as location-free data, and the host calls it made
+    (defrec VsM.hostEvs [] (tr (List VsM.Ev)) [] (List VsM.Ev)
+      (nil List.nil)
+      ((cons ev t) (match ev ((host cap op args) (List.cons ev (rec t))) (_ (rec t)))))
+    (def VsM.R.isOk [r VsM.R] Bool (match r ((ok v) true) ((thrown v) false)))
+    (def VsM.R.val [r VsM.R] VsM.V (match r ((ok v) v) ((thrown v) v)))
+    (def VsM.Out.obs [o VsM.Out] (Prod (Prod Bool (Option VsM.D)) (List VsM.Ev))
+      (Prod.mk (Prod.mk (VsM.R.isOk (VsM.Out.r o)) (VsM.observe (VsM.Out.heap o) (VsM.R.val (VsM.Out.r o))))
+               (VsM.hostEvs (VsM.Out.trace o))))
+    ;; for every typed environment, heap, grant, oracle and schedule: an answer on either side is answered by the other
+    ;; at some fuel with the same observation, and neither side is stuck
+    (def VsM.Equiv [p VsM.Prog, G VsM.Ctx, e1 VsM.E, e2 VsM.E] Prop
+      (forall [g VsM.Grant, h VsM.Host, sc VsM.Sched, env (List VsM.V), H VsM.Heap]
+        (=> (VsM.EnvTy H env G)
+            (=> (VsM.HeapOk H)
+                (And (forall [n Nat, o VsM.Out]
+                       (=> (Eq (VsM.eval p g h sc n env e1 H) (VsM.Ans.done o))
+                           (exists [m Nat] (exists [o2 VsM.Out]
+                             (And (Eq (VsM.eval p g h sc m env e2 H) (VsM.Ans.done o2))
+                                  (Eq (VsM.Out.obs o) (VsM.Out.obs o2)))))))
+                     (And (forall [n Nat, o VsM.Out]
+                            (=> (Eq (VsM.eval p g h sc n env e2 H) (VsM.Ans.done o))
+                                (exists [m Nat] (exists [o1 VsM.Out]
+                                  (And (Eq (VsM.eval p g h sc m env e1 H) (VsM.Ans.done o1))
+                                       (Eq (VsM.Out.obs o1) (VsM.Out.obs o)))))))
+                          (forall [n Nat, c (List Nat), tr (List VsM.Ev)]
+                            (And (Not (Eq (VsM.eval p g h sc n env e1 H) (VsM.Ans.stuck c tr)))
+                                 (Not (Eq (VsM.eval p g h sc n env e2 H) (VsM.Ans.stuck c tr)))))))))))
+
+    ;; ── group 4: cost (unit 7 fixes VsM.Bound's form and VsM.sizes) ──────────────────────────────────────────────
+    (structure VsM.Bound [] (at (=> VsM.Sched (List Nat) VsM.Cost)))
+    (def VsM.countB [b VsM.B] Nat
+      (match b
+        ((bstr x) (VsM.len x)) ((bbin x) (VsM.len x)) ((bvec x) (VsM.len x)) ((bmap a x) (VsM.len x))
+        ((bset x) (VsM.len x)) ((blist x) (VsM.len x)) ((btrans k l x) (VsM.len x)) (_ 0)))
+    (def VsM.sizeV [H VsM.Heap, v VsM.V] Nat
+      (match v ((vref l) (match (VsM.blkAt H l) (none 0) ((some b) (VsM.countB b)))) (_ 0)))
+    (defrec VsM.sizes [H VsM.Heap] (env (List VsM.V)) [] (List Nat)
+      (nil List.nil)
+      ((cons v t) (List.cons (VsM.sizeV H v) (rec t))))
+    (defrec VsM.leL [] (xs (List Nat)) [ys (List Nat)] Bool
+      (nil true)
+      ((cons x t) (match ys (nil (VsM.and (Nat.beq x 0) (rec t List.nil))) ((cons y u) (VsM.and (Nat.ble x y) (rec t u))))))
+    (def VsM.costLe [a VsM.Cost, b VsM.Cost] Bool
+      (VsM.and (VsM.leL (VsM.Cost.ops a) (VsM.Cost.ops b))
+       (VsM.and (VsM.leL (VsM.Cost.allocs a) (VsM.Cost.allocs b))
+        (VsM.and (Nat.ble (VsM.Cost.holds a) (VsM.Cost.holds b))
+         (VsM.and (Nat.ble (VsM.Cost.drops a) (VsM.Cost.drops b))
+          (VsM.and (Nat.ble (VsM.Cost.frees a) (VsM.Cost.frees b))
+           (VsM.and (Nat.ble (VsM.Cost.live a) (VsM.Cost.live b))
+            (VsM.and (Nat.ble (VsM.Cost.peak a) (VsM.Cost.peak b)) (Nat.ble (VsM.Cost.scopes a) (VsM.Cost.scopes b))))))))))
+    (def VsM.CostLe [a VsM.Cost, b VsM.Cost] Prop (Eq (VsM.costLe a b) true))
+    ;; the resource judgment: one constructor per rule, added with group 4's proof
+    (inductive VsM.HasCost [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Bound Prop))
+
+    ;; ── group 5: capabilities ─────────────────────────────────────────────────────────────────────────────────
+    (defrec VsM.memL [] (xss (List (List Nat))) [x (List Nat)] Bool
+      (nil false)
+      ((cons y t) (VsM.or (VsM.listEq y x) (rec t x))))
+    (defrec VsM.allIn [] (xs (List (List Nat))) [ys (List (List Nat))] Bool
+      (nil true)
+      ((cons x t) (VsM.and (VsM.memL ys x) (rec t ys))))
+    (defrec VsM.isPrefix [] (pre (List Nat)) [xs (List Nat)] Bool
+      (nil true)
+      ((cons a t) (match xs (nil false) ((cons b u) (VsM.and (Nat.beq a b) (rec t u))))))
+    (def VsM.firstStr [args VsM.Ds] (Option (List Nat))
+      (match args (dsnil Option.none) ((dscons d rest) (match d ((dstr x) (Option.some x)) (_ Option.none)))))
+    ;; a constraint on a capability holds at a use of it: its path is under the prefix, its host is one of the hosts
+    (def VsM.meets1 [c VsM.Constraint, cap (List Nat), args VsM.Ds] Bool
+      (match c
+        ((pathPrefix cap2 prefix)
+         (if (VsM.listEq cap2 cap) (match (VsM.firstStr args) (none false) ((some x) (VsM.isPrefix prefix x))) true))
+        ((hostIn cap2 hosts)
+         (if (VsM.listEq cap2 cap) (match (VsM.firstStr args) (none false) ((some x) (VsM.memL hosts x))) true))))
+    (defrec VsM.meetsAll [] (cs (List VsM.Constraint)) [cap (List Nat), args VsM.Ds] Bool
+      (nil true)
+      ((cons c t) (VsM.and (VsM.meets1 c cap args) (rec t cap args))))
+    (def VsM.evWithin [g VsM.Grant, ev VsM.Ev] Bool
+      (match ev
+        ((host cap op args) (VsM.and (VsM.memL (VsM.Grant.caps g) cap) (VsM.meetsAll (VsM.Grant.constraints g) cap args)))
+        ((evalIn ceiling) (VsM.allIn ceiling (VsM.Grant.caps g)))
+        (_ true)))
+    (defrec VsM.traceWithin [g VsM.Grant] (tr (List VsM.Ev)) [] Bool
+      (nil true)
+      ((cons ev t) (VsM.and (VsM.evWithin g ev) (rec t))))
+    (def VsM.RowWithin [r VsM.Row, g VsM.Grant] Prop (Eq (VsM.allIn (VsM.Row.caps r) (VsM.Grant.caps g)) true))
+    (def VsM.TraceWithin [g VsM.Grant, tr (List VsM.Ev)] Prop (Eq (VsM.traceWithin g tr) true))])
+
+(def ^:private cache (atom nil))
+
+(defn env
+  "vs.vsm.model's environment with the judgments. Throws, naming the first declaration refused"
+  []
+  (or @cache
+      (reset! cache
+              (reduce (fn [env d]
+                        (try (surf/run-decl env d {})
+                             (catch :default e
+                               (throw (ex-info (str "vs.vsm.typing: " (surf/decl-name d) ": " (ex-message e))
+                                               {:decl (str (surf/decl-name d))})))))
+                      (m/env) decls))))
+
+(defn- e-form
+  "the constructor of VsM.E a rule of HasType concludes about (its index after p and G)"
+  [env ctor]
+  (let [t (loop [t (:type (k/decl env ctor))] (if (= :pi (nth t 0)) (recur (nth t 3)) t))
+        e (nth (k/app-args t) 2)
+        f (k/app-fn e)]
+    (when (= :const (nth f 0)) (nth f 1))))
+
+(defn- conclusion-arg
+  "the i-th argument of the conclusion of constructor ctor's type, when it is a constant applied to arguments"
+  [env ctor i]
+  (let [t (loop [t (:type (k/decl env ctor))] (if (= :pi (nth t 0)) (recur (nth t 3)) t))
+        a (nth (k/app-args t) i)
+        f (k/app-fn a)]
+    (when (= :const (nth f 0)) (nth f 1))))
+
+(defn coverage
+  "what the judgments have rules for: HasType's E constructors (out of VsM.E's) and ops (out of VsM.Op's), the
+   rules of VsM.Rule with an instance in VsM.RuleApplies, and HasCost's rules. A theorem over a judgment with no
+   rule holds of nothing, so it is counted here, never read as proved of anything"
+  ([] (coverage (env)))
+  ([env]
+   (let [rules (k/ctors env "VsM.HasType")
+         forms (vec (distinct (keep (fn [c] (e-form env c)) rules)))
+         ops (vec (k/ctors env "VsM.OpTy2"))
+         applies (vec (distinct (keep (fn [c] (conclusion-arg env c 2)) (k/ctors env "VsM.RuleApplies"))))]
+     {:rules (count rules) :forms forms :e (count (k/ctors env "VsM.E"))
+      :ops ops :op (count (k/ctors env "VsM.Op"))
+      :rules-applying applies :rule (count (k/ctors env "VsM.Rule"))
+      :cost-rules (count (k/ctors env "VsM.HasCost"))})))
+
+(defn coverage-line
+  [c]
+  (str "VSM-COVERAGE: hastype-rules " (:rules c) " e-forms " (count (:forms c)) "/" (:e c)
+       " ops " (count (:ops c)) "/" (:op c)
+       " rules-applying " (count (:rules-applying c)) "/" (:rule c)
+       " hascost-rules " (:cost-rules c)))

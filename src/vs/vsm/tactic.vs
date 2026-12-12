@@ -669,13 +669,16 @@
                   (recur ps (k/instantiate (nth t 3) minor) (inc j) (conj minors minor) goals))
                 (let [nf (:fields (k/decl env cname))
                       given (names-of cname)
-                      ;; the binders of the minor premise: the fields, the hypotheses of induction, then the rest
+                      ;; the minor premise as the recursor states it, its motive not yet applied: Π fields ihs, (motive
+                      ;; …). Its binders are exactly the fields and the hypotheses of induction
+                      nfi (loop [t (nth t 2) i 0] (if (= :pi (nth t 0)) (recur (nth t 3) (inc i)) i))
+                      ;; the binders of the minor premise once the motive is applied: those, then the rest. A target
+                      ;; that is itself a function type keeps its own binders
                       [bs body] (loop [t mt i 0 bs []]
-                                  (if (and (= :pi (nth t 0)) (< i (+ nf (count mrest) 1000)))
+                                  (if (and (= :pi (nth t 0)) (< i (+ nfi (count mrest))))
                                     (recur (nth t 3) (inc i) (conj bs [(nth t 1) (nth t 2)]))
                                     [bs t]))
-                      nbs (count bs)
-                      nih (- nbs nf (count mrest))
+                      nih (- nfi nf)
                       short (let [pre (str (:name ia) ".")] (if (str/starts-with? cname pre) (subs cname (count pre)) cname))
                       named (vec (map-indexed
                                   (fn [i [nm ty]]
@@ -697,7 +700,8 @@
 
 (defn- t-elim [ih?]
   (fn [ps g [x & clauses]]
-    (let [by-name (into {} (map (fn [c] [(str (first c)) c]) clauses))
+    (let [;; a clause's head is a constructor's name; `nil` reads as the value nil, and names List.nil
+          by-name (into {} (map (fn [c] [(if (nil? (first c)) "nil" (str (first c))) c]) clauses))
           ia (ind-app ps g (nth (hyp g x) 2))
           full (fn [cname]
                  (let [pre (str (:name ia) ".")]
