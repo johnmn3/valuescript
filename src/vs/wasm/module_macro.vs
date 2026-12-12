@@ -36,7 +36,7 @@
          m/expand-module           ; (wasm/module (defn- f …) …)
                                    ;   → (wasm/module (wasm/defn- f …) …)
          t/vs-to-wat)
-   " {:vs/lang true})
+   ")
 
 ;; ---------------------------------------------------------------------------
 ;; Known-head table
