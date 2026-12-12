@@ -141,6 +141,23 @@ calls before and 0 after. analyzer.vs 4,438 → 4,429 (9, as expected); macros.v
 unchanged. Entries holding `any` 2,530 → 2,436 of 2,837, "pure" 291 → 385; the three test files' 215 assertions
 pass. The section is analyzer.vs:7550-9633, so a line this spec cites past :7549 now sits 2,084 lines lower.
 
+**Amended 2026-12-11, 10:47 PM ET, before the source edit** (source only; no harvest): a sixth batch, 5 rows and two
+readings, so the roster has 152 (§3 step 2). `rt-struct-set-mut` and `rt-acc-set`, left out since §20, write a slot
+of their first argument in place and store their third there. §2.2 counts a slot so written, on an argument the
+callee does not return, as a cell reached from it: a write, with the stored value shared unless the block is one the
+frame built. Two classes read them, with one arm in `eo-class-call`: class 28 answers the first argument
+(`rt-struct-set-mut` answers the struct), class 29 the stored value (`rt-acc-set` answers it). Each is a cell write of
+argument 1 (`eo-cell!` "w") and the value stored there (`eo-store!`, as `reset!` stores). With them come the struct
+allocators `rt-struct-alloc` and `rt-struct-alloc-t` (class 6) and `rt-struct-shape` (class 1). A generated
+constructor, `(let [s (rt-struct-alloc-t …)] (rt-struct-set-mut s 0 f0) … s)`, then reads as F1's gate reads it
+(analyzer.vs:7131-7137, "pure"): an allocation, the writes masked because the struct is the frame's own and is
+answered, the fields consumed into a fresh result. Expected before the run, from receipt §22's after list (4,753): the
+two writes account for 81 (`rt-acc-set` 42, `rt-struct-set-mut` 39); `rt-struct-alloc-t` and `rt-struct-shape` are
+below the cut, with 7 and 6 text calls (about 8 and 7 at §22's 1.156). So the fall is about 96 (at least 94, at most
+145), less what other names rise: core.vs about 4,753 → 4,657. reader.vs, macros.vs and analyzer.vs make no call to
+the five (macros.vs's two mentions are in comments), so they do not move. The effect row's and the summary's names
+are unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -481,9 +498,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 147 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 152 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the last 35). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the last 5). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -536,7 +553,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      (`$pg_list_create`); 16 — `rt-atom-new` (`$katom`: a new atom holding its argument, as `atom`). Left out:
      `rt-struct-set-mut` (`$sst_put`) and `rt-acc-set` write a field of their first argument in place and store a
      value there; class 4 reads an update that answers a new or reused block, and no class reads a field written in
-     place, so they stay unknown until one does.
+     place, so they stay unknown until one does (§20; the sixth batch reads them, classes 28 and 29).
 
      A fourth batch (receipt §21): 1 — `rt-var?` (`$box_bool` of `$varp`), `num-addp` (`$n_arith`, as `num-add`);
      2 — `rt-cell-first`, `rt-cell-rest` (a CONS cell's two slots); 3 — `rt-lix` (`$lix`: its argument itself, or a
@@ -552,6 +569,14 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `rt-count`, `rt-trunc`, `rt-idx`, `rt-nkind`, `rt-typed-kind`, `rt-arr-kind`, `rt-str-byte-at`, `rt-text-count`,
      `rt-char-code` (a refused cast is partiality). 3 — `rt-acclist` (`$plist_acc`: a new list holding the builder's
      items, as `rt-accvec`). 6 — `rt-ssub-r` (`$ssub`, as `rt-ssub`), `rt-jstype` (`$jstype`, as `js-typeof`).
+
+     A sixth batch (receipt §23), with two readings that exist for these rows alone: 1 — `rt-struct-shape`; 6 —
+     `rt-struct-alloc`, `rt-struct-alloc-t` (a new struct, its header written); 28 — `rt-struct-set-mut` (`$sst_put`):
+     a slot of the first argument written in place (a cell write, §2.2), the third argument stored there (the
+     block's when the frame built it, else shared, as `reset!` stores), the first argument answered; 29 —
+     `rt-acc-set`: the same write, the stored value answered. A generated constructor (an allocation, a set per
+     field, the struct answered) reads as F1's gate reads it: the frame's own block, its writes masked, its fields
+     consumed into a fresh result.
 
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the

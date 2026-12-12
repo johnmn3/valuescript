@@ -8210,6 +8210,11 @@
 ;;     rt-char-code (a refused cast is partiality) · 3 — rt-acclist ($plist_acc: a new list holding the builder's
 ;;     items, as rt-accvec) · 6 — rt-ssub-r ($ssub, as rt-ssub), rt-jstype ($jstype, as js-typeof). Not a row:
 ;;     rt-atom-meta-get reads an atom's metadata map, a part of the atom no class reads (class 12's `@` is its value).
+;; The sixth batch: 1 — rt-struct-shape (cbox_i32 of the shape) · 6 — rt-struct-alloc / rt-struct-alloc-t ($sst_alloc /
+;;     $sst_alloc_t: a new struct, its header written) · 28 — rt-struct-set-mut ($sst_put: field i of s written in
+;;     place, v stored there, s answered) · 29 — rt-acc-set (a builder's slot written in place, x stored there, x
+;;     answered; an index past the length is refused: partiality). A generated constructor (alloc, then a set per
+;;     field, then the struct) reads as F1's gate reads it (f1-qverdict): the frame's own block, written and answered.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8254,7 +8259,7 @@
         (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
         (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
         (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
-        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?")) 1
+        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
@@ -8270,7 +8275,8 @@
         (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
-        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype")) 6
+        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
+        (= nm "vs.core/rt-struct-alloc-t")) 6
     (= nm "vs.core/rt-atom-peek") 12
     (= nm "vs.core/rt-atom-new") 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
@@ -8280,6 +8286,8 @@
     (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
     (= nm "vs.reader/cursor-advance") 26
     (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
+    (= nm "vs.core/rt-struct-set-mut") 28
+    (= nm "vs.core/rt-acc-set") 29
     :else 0))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
 (defn eo-bare-class [nm]
@@ -8896,6 +8904,17 @@
           (eo-label! 8)
           (eo-args-escape f 2 env)
           eo-none)
+      ;; 28 / 29: a slot of the first argument written in place, the third stored there (§2.2: a slot written on an
+      ;; argument the callee does not return is a cell reached from it; a value stored in it is the block's when the
+      ;; frame built the block, else shared, as `reset!` stores) — 28 answers the first argument, 29 the stored value
+      (or (= c 28) (= c 29))
+        (let [cv (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)
+              iv (if (< 2 n) (eo-walk (form-nth f 2) env) eo-scalar)
+              nv (if (< 3 n) (eo-walk (form-nth f 3) env) eo-scalar)]
+          (eo-args-escape f 4 env)
+          (eo-cell! cv "w")
+          (eo-store! cv nv -1)
+          (if (= c 28) cv nv))
       (= c 18)
         (if (< n 4)
           (eo-unknown-call f env)

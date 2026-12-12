@@ -219,6 +219,9 @@
         "(defn same [a b] (vs.core/rt-ident? a b))\n"
         "(defn al [b] (vs.core/rt-acclist b))\n"
         "(defn cutr [s a j] (vs.core/rt-ssub-r s a j))\n"
+        "(defn setf [s i v] (vs.core/rt-struct-set-mut s i v))\n"
+        "(defn aset1 [b i x] (vs.core/rt-acc-set b i x))\n"
+        "(defn mk [a b] (let [s (vs.core/rt-struct-alloc-t 7 0 0 0)] (vs.core/rt-struct-set-mut s 0 a) (vs.core/rt-struct-set-mut s 1 b) s))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -279,6 +282,12 @@
   (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/same"))))
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/al"))))
   (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cutr"))))
+  ;; the sixth batch: a struct's field set on a struct the caller holds is a write through the first parameter, the
+  ;; value stored there shared, the struct answered; a builder's slot set the same, the value answered; and a
+  ;; generated constructor's shape, which writes only the block it built and answers it: an allocation, fields consumed
+  (is (= ["effect 3 write-cell w:p0" "own 3 c,b,s -> alias:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/setf"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aset1"))))
+  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mk"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
