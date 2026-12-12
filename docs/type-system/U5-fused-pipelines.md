@@ -925,6 +925,10 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
       legality reads those rows (`pl-stage-rows` → `pl-call-row` → `row-of`). Clean merge; analyzer.vs auto-merged.
       Unit 3's unchecked batch 18 (`ea396dc1b`) is not in it. At the real link this is done again, at whatever unit 3
       commit is checked then.
+    - Re-merged 2026-12-12 6:31 AM ET, before the probe-only variant's second link, by the same ruling: ts/unit-3 at
+      `a7be07d89` (receipt §39; its in/u3.md 5:31 AM ET names it the probe pair's analyzer.vs, with records
+      `6fc9adf12`, checked r30: 276 passed, 0 failed). It brings roster batches 18 and 19 (rows 341 → 378), the class
+      fixes, the bare-spelling fix and those records. Clean merge (`git merge-tree` rc 0); analyzer.vs auto-merged.
   - `src/vs/macros.vs`: steps 3, 4, 5a and 6, the fold emitter's cursor, sink, exit and map-read arms
     (`auto-walk-fold` reads spec elements [10]–[14]).
   - `src/vs/jit_wasm.vs`: unit 1 step 1's rung trace (`f340b3051`, which came in with the unit 1 merge), not unit 5's.

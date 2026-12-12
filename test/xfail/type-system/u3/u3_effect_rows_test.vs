@@ -284,6 +284,20 @@
         "(defn zm0 [ks xs] (zipmap ks xs))\n"
         "(defn td [t k] (vs.core/rt-transient-dissoc t k))\n"
         "(defn td0 [t k] (dissoc! t k))\n"
+        "(defn cmp [a b] (vs.core/rt-compare a b))\n"
+        "(defn cmp0 [a b] (compare a b))\n"
+        "(defn sg [s k d] (vs.core/__vs-setGetArm s k d))\n"
+        "(defn sg0 [s k d] (get s k d))\n"
+        "(defn fc [x] (vs.core/rt-fobj-cst x))\n"
+        "(defn fc0 [x] (constantly x))\n"
+        "(defn np [x] (vs.core/num-pos? x))\n"
+        "(defn np0 [x] (pos? x))\n"
+        "(defn nmd [a b] (vs.core/num-mod a b))\n"
+        "(defn nmd0 [a b] (mod a b))\n"
+        "(defn pl [s] (vs.core/rt-pint s))\n"
+        "(defn pl0 [s] (parse-long s))\n"
+        "(defn kt [k] (vs.core/rt-kw-text k))\n"
+        "(defn kt0 [k] (keyword k))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -411,6 +425,13 @@
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmp0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmp"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sg0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sg"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fc0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fc"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/np0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/np"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nmd0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nmd"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pl0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pl"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kt0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kt"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
@@ -451,9 +472,17 @@
         q (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "vs.core"))
         o (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "u3.elsewhere"))
         mine (an/eo-summary-of q 3)
-        other (an/eo-summary-of o 3)]
+        other (an/eo-summary-of o 3)
+        ;; a bare leaf is read by the spelling its row has: eo-hof-fn-at? and class 2's join of a default name
+        ;; vs.core/rt-fobj-cst and vs.core/rt-get-door, and core.vs calls them bare (receipt §37)
+        qc (an/eo-note-top! (rd "(defn eo--t-cst [x] (rt-fobj-cst x))") (sc/nsc-new "vs.core"))
+        qd (an/eo-note-top! (rd "(defn eo--t-door [m k d] (rt-get-door m k d))") (sc/nsc-new "vs.core"))
+        cst (an/eo-summary-of qc 1)
+        door (an/eo-summary-of qd 3)]
     (reset! an/eo-table saved)
     (is (= "vs.core/eo--t-put" q))
     (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines mine)))
+    (is (= ["effect 1 alloc" "own 1 s -> fresh"] (an/eo-lines cst)))
+    (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines door)))
     ;; NEGATIVE
     (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/rt-passoc")))

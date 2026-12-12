@@ -8399,6 +8399,20 @@
 ;;     rt-transient-dissoc (as dissoc!) · 6 — rt-xnum-pr, rt-mnum-pr, rt-ch-pr (fresh text), rt-re-pattern.
 ;;     Not rows: rt-map-find (a fresh entry that can hold its key; core find reads class 2 with step ? by name),
 ;;     rt-stored-key, rt-acc-pop! (writes the builder, answers a slot), rt-hash-unordered (pitems), println-cap.
+;; The eighteenth batch, from r27's ranks 395-544 (each called once): 1 — host-type-of (k7typeof), rt-int-key?,
+;;     rt-ktag, num-pos? (as pos?), num-float, rt-range-n, rt-compare (as compare), rt-acc-empty?, rt-parse-dbl (as
+;;     parse-double) · 2 — __vs-setGetArm (k7hmget at three operands, its third argument joined, as
+;;     hash-map-get-arm), rt-sorted-cmp (the sorted root's comparator) · 11 — rt-fobj-cst (as constantly).
+;;     Not rows: rt-set-flag, rt-aset-door, rt-seq-mark (each writes its argument in place), rt-apply, rt-vfn-call,
+;;     rt-xf-callable, the math context, the allocator's and the tally's own.
+;; The nineteenth batch, the roster's last, from r28's ranks 520-752 (each called once): 1 — num-bigint (as bigint),
+;;     num-byte, num-ubyte, num-ushort, num-uint, num-ulong, num-numerator, num-denominator, num-mod (as mod),
+;;     rt-litkind, rt-f32, rt-kwblk?, rt-form?, rt-stream?, rt-mix-coll-hash, rt-hash-combine, rt-sorted-compare and
+;;     rt-sorted-seek (the root's comparator: a comparison is a read), rt-kw-text (as keyword), rt-extcid-sha-off,
+;;     rt-xlit, rt-pint (as parse-long) · 2 — rt-bigf-bign (a load from its argument) · 6 — rt-bin-str, rt-rgxl.
+;;     Not rows: the var and namespace tables, rt-try1, the swap helpers and rt-atom-cas-meta!, rt-clo-mk0..4 and
+;;     rt-bfn-new, rt-defer-seal! and rt-strleaf-done (they seal their argument in place), rt-hash-ordered (pitems),
+;;     the regex matcher, the interop, host and mmap spellings, the allocator's and the tally's own.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8520,6 +8534,20 @@
     (= nm "vs.core/rt-transient-dissoc") 4
     (or (= nm "vs.core/rt-xnum-pr") (= nm "vs.core/rt-mnum-pr") (= nm "vs.core/rt-ch-pr")
         (= nm "vs.core/rt-re-pattern")) 6
+    (or (= nm "vs.core/host-type-of") (= nm "vs.core/rt-int-key?") (= nm "vs.core/rt-ktag") (= nm "vs.core/num-pos?")
+        (= nm "vs.core/num-float") (= nm "vs.core/rt-range-n") (= nm "vs.core/rt-compare")
+        (= nm "vs.core/rt-acc-empty?") (= nm "vs.core/rt-parse-dbl")) 1
+    (or (= nm "vs.core/__vs-setGetArm") (= nm "vs.core/rt-sorted-cmp")) 2
+    (= nm "vs.core/rt-fobj-cst") 11
+    (or (= nm "vs.core/num-bigint") (= nm "vs.core/num-byte") (= nm "vs.core/num-ubyte") (= nm "vs.core/num-ushort")
+        (= nm "vs.core/num-uint") (= nm "vs.core/num-ulong") (= nm "vs.core/num-numerator")
+        (= nm "vs.core/num-denominator") (= nm "vs.core/num-mod") (= nm "vs.core/rt-litkind") (= nm "vs.core/rt-f32")
+        (= nm "vs.core/rt-kwblk?") (= nm "vs.core/rt-form?") (= nm "vs.core/rt-stream?")
+        (= nm "vs.core/rt-mix-coll-hash") (= nm "vs.core/rt-hash-combine") (= nm "vs.core/rt-sorted-compare")
+        (= nm "vs.core/rt-sorted-seek") (= nm "vs.core/rt-kw-text") (= nm "vs.core/rt-extcid-sha-off")
+        (= nm "vs.core/rt-xlit") (= nm "vs.core/rt-pint")) 1
+    (= nm "vs.core/rt-bigf-bign") 2
+    (or (= nm "vs.core/rt-bin-str") (= nm "vs.core/rt-rgxl")) 6
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
@@ -8554,13 +8582,20 @@
         (= nm "frame-set-slot-string")) 28
     (= nm "vs.core/rt-acc-set") 29
     :else 0))
+;; the spelling a bare call head no core fn has is read by: the leaf's own, when it has a row (or nothing has one),
+;; else this namespace's spelling of it, when that one has a row. eo-class-call's name tests (eo-hof-fn-at?, class
+;; 2's join of a default) name that spelling, so it is the one handed on (receipt §37).
+(defn eo-bare-name [nm]
+  (let [ns (deref eo-ns)]
+    (if (= (eo-intrinsic-class nm) 0)
+      (if (nil? ns)
+        nm
+        (let [q (str (vs.analyzer-scope/nsc-name ns) "/" nm)]
+          (if (= (eo-intrinsic-class q) 0) nm q)))
+      nm)))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
 (defn eo-bare-class [nm]
-  (let [c (eo-intrinsic-class nm)
-        ns (deref eo-ns)]
-    (if (= c 0)
-      (if (nil? ns) 0 (eo-intrinsic-class (str (vs.analyzer-scope/nsc-name ns) "/" nm)))
-      c)))
+  (eo-intrinsic-class (eo-bare-name nm)))
 
 ;; ── values of arguments ──
 (defn eo-fn-lit? [x env]
@@ -9008,7 +9043,7 @@
     (or (= nm "sequence") (= nm "eduction")) (< i (- n 1))
     (= nm "transduce") (< i 3)
     (or (= nm "partial") (= nm "fnil") (= nm "memoize")) (= i 1)
-    (= nm "constantly") false
+    (or (= nm "constantly") (= nm "vs.core/rt-fobj-cst")) false   ;; a built fn: it holds its argument
     (or (= nm "comp") (= nm "complement") (= nm "juxt") (= nm "every-pred") (= nm "some-fn") (= nm "completing")) true
     :else (= i 1)))
 ;; what a fn-calling core fn answers: 0 a new collection, built now · 1 a lazy seq or a fn: it keeps its fns and its
@@ -9091,7 +9126,7 @@
                 step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
                            (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
                            :else "*")
-                ;; (get m k default) / (nth v i default), and the roster's four 3-operand leaves that answer their
+                ;; (get m k default) / (nth v i default), and the roster's five 3-operand leaves that answer their
                 ;; not-found argument on a miss: the default may be the answer
                 dflt (loop [i 2 d eo-none]
                        (if (< i n)
@@ -9099,7 +9134,8 @@
                            (recur (+ i 1) (if (if (= i 3)
                                                   (or (= nm "get") (= nm "nth") (= nm "get-in")
                                                       (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
-                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door"))
+                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door")
+                                                      (= nm "vs.core/__vs-setGetArm"))
                                                   false)
                                             (eo-join d v) d)))
                          d))]
@@ -9212,7 +9248,9 @@
 ;; a bare name of no core fn is a kernel leaf, by the intrinsic roster
 (defn eo-core-call [f nm env]
   (let [c (eo-core-class nm)]
-    (eo-class-call f nm (if (= c 0) (eo-bare-class nm) c) env)))
+    (if (= c 0)
+      (let [q (eo-bare-name nm)] (eo-class-call f q (eo-intrinsic-class q) env))
+      (eo-class-call f nm c env))))
 
 ;; ── the structural heads ──
 (defn eo-let-binds [b env]   ;; each init sees the names bound before it

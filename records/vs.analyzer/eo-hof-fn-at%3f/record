@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-hof-fn-at?
 source src/vs/analyzer.vs
-span sha256:efa998145ce60a87c85e16aab656364721d7d03b142bddafc6759ae5d1422f97 625
-module fn fn.wasm sha256:9bd62ffca6b26637d9070388b6edfe12e57bdaf020ac940f59acc30ebb553016 2757 kind=1
+span sha256:7f6e2135bd12a959cbf88c091f094d10cf4248bf1ad7953672ef1c01f1ea99e7 698
+module fn fn.wasm sha256:907774f45a421ced9f028ee87686c60e3d3987dbd1ea2ad68ca2df442e1cd8a5 2880 kind=1
 leaf fn 0 "update"
 leaf fn 1 "values-equal"
 leaf fn 2 "update-in"
@@ -17,11 +17,12 @@ leaf fn 10 "partial"
 leaf fn 11 "fnil"
 leaf fn 12 "memoize"
 leaf fn 13 "constantly"
-leaf fn 14 "comp"
-leaf fn 15 "complement"
-leaf fn 16 "juxt"
-leaf fn 17 "every-pred"
-leaf fn 18 "some-fn"
-leaf fn 19 "completing"
+leaf fn 14 "vs.core/rt-fobj-cst"
+leaf fn 15 "comp"
+leaf fn 16 "complement"
+leaf fn 17 "juxt"
+leaf fn 18 "every-pred"
+leaf fn 19 "some-fn"
+leaf fn 20 "completing"
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

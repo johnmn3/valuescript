@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-call
 source src/vs/analyzer.vs
 span sha256:e2838543bd4e70100d93afc2e3ff9857168b0f82d24527dfc75a6015a16f3592 1395
-module fn fn.wasm sha256:0e821fc76440c678e0f77a329c53bbcea0481720fde6e41d1c3afd8eb2923803 5063 kind=1
+module fn fn.wasm sha256:95eb0d666978422f7be20cab3668d7819e1f03e05c70496b7d592f1399805750 5175 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"

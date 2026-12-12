@@ -1,15 +1,16 @@
 vs-record 1
 name vs.analyzer/eo-bare-class
 source src/vs/analyzer.vs
-span sha256:ba92d187f60b0766ec6e91f7488411adca3d82845ec5d22d7fcb564100e50c17 200
-module fn fn.wasm sha256:f236b8e921b10b609cf9e5cc3f7a790b858fe24fd29ebb762edeca0fd4966d1d 770 kind=1
-leaf fn 0 "vs.analyzer/eo-intrinsic-class"
-leaf fn 1 "vs.analyzer/eo-ns"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
+span sha256:b3641e49c5ba7a13ff4e4cfda3762e54c73ebf9e9d71b11c38891123655dafa4 66
+module fn fn.wasm sha256:14b49bc88afa4810cfe58473c3d1dba7125459b7701451553a4580f471287232 868 kind=1
+leaf fn 0 "vs.analyzer/eo-ns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/eo-intrinsic-class"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.analyzer-scope/nsc-name"
 leaf fn 6 "/"
 leaf fn 7 "str"
+inline vs.analyzer/eo-bare-name
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
