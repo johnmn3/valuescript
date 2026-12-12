@@ -491,6 +491,12 @@
    ;; ONE REGISTRY (vs-cohost unit 1): `(var x)` of a def the program's table holds is the program's Var
    ;; (vs.repl.eval program-var) — every var verb below takes a mark as the REPL's, anything else as the runtime's
    "var-get" (fn [x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (var-get x)))
+   ;; a declare's def in a namespace whose defs carry metadata reads its var's root, (vs.core/rt-var-root (var x)), and
+   ;; the f6 capture reads (vs.core/rt-var-get (var x)) (analyzer.vs): over the REPL's var (a mark) they are the
+   ;; session's value, nil while it has none — the kernel rows read a mark's memory as a Var. MEASURED before (eve.db.ds
+   ;; on the eval-any evaluator, 2026-12-12): (declare zz) trapped, out of bounds memory access
+   "rt-var-root" (fn [x] (if (ev/var-mark? x) (vs.core/rt-try-any (fn [] (ev/resolve-var (ev/var-mark-name x)))) (vs.core/rt-var-root x)))
+   "rt-var-get" (fn [x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (vs.core/rt-var-get x)))
    "var?" (fn [x] (if (ev/var-mark? x) true (var? x)))
    ;; `(set! v x)` of a var is (var-set (var v) x) (analyzer.vs, UP1 A5): a setting's set!, else the session's value
    "var-set" (fn [v x] (if (ev/var-mark? v) (ev/set-var-mark! v x) (var-set v x)))
