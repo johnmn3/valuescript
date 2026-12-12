@@ -1067,6 +1067,51 @@
                  ((mk v1 s1) (VsM.retBlock s1 (VsM.B.blist (List.cons v1 items))))))
               (_ (VsM.Res.noclaim "conj" s))))))
         (_ (VsM.Res.noclaim "conj" s))))
+    ;; a vector's transient (semantics.md §Transients): `transient` answers a builder holding the vector's items,
+    ;; `conj!` pushes onto the builder in place (its block rewritten, the same reference answered) and `persistent!`
+    ;; answers one new vector of its items. A vector's builder is not marked: after `persistent!` it stays a builder.
+    ;; Maps' and sets' transients have no rule yet
+    (def VsM.setBlk [s VsM.S, l Nat, b VsM.B] VsM.S
+      (match (VsM.Heap.cell (VsM.S.heap s) l)
+        (none s)
+        ((some cell) (VsM.S.withHeap s (VsM.Heap.set (VsM.S.heap s) l (VsM.Cell.withBlk cell b))))))
+    (def VsM.op.transient [a VsM.V, s VsM.S] VsM.Res
+      (match a
+        ((vref l)
+         (match (VsM.blkAt (VsM.S.heap s) l)
+           (none (VsM.Res.stuck "dangling" s))
+           ((some b)
+            (match b
+              ((bvec items) (VsM.retBlock (VsM.holdAll s (VsM.refsOf items)) (VsM.B.btrans 0 true items)))
+              (_ (VsM.Res.noclaim "transient" s))))))
+        (_ (VsM.Res.noclaim "transient" s))))
+    (def VsM.op.conjT [a VsM.V, v VsM.V, s VsM.S] VsM.Res
+      (match a
+        ((vref l)
+         (match (VsM.blkAt (VsM.S.heap s) l)
+           (none (VsM.Res.stuck "dangling" s))
+           ((some b)
+            (match b
+              ((btrans kind live items)
+               (match kind
+                 (zero (match (VsM.slot s v)
+                         ((mk v1 s1) (VsM.Res.ok a (VsM.setBlk s1 l (VsM.B.btrans 0 live (VsM.append items [v1])))))))
+                 ((succ j) (VsM.Res.noclaim "conjT" s))))
+              (_ (VsM.Res.noclaim "conjT" s))))))
+        (_ (VsM.Res.noclaim "conjT" s))))
+    (def VsM.op.persistent [a VsM.V, s VsM.S] VsM.Res
+      (match a
+        ((vref l)
+         (match (VsM.blkAt (VsM.S.heap s) l)
+           (none (VsM.Res.stuck "dangling" s))
+           ((some b)
+            (match b
+              ((btrans kind live items)
+               (match kind
+                 (zero (VsM.retBlock (VsM.holdAll s (VsM.refsOf items)) (VsM.B.bvec items)))
+                 ((succ j) (VsM.Res.noclaim "persistent" s))))
+              (_ (VsM.Res.noclaim "persistent" s))))))
+        (_ (VsM.Res.noclaim "persistent" s))))
     (def VsM.op.nth [a VsM.V, i VsM.V, s VsM.S] VsM.Res
       (match (VsM.numOf (VsM.S.heap s) i)
         ((long n)
@@ -1449,6 +1494,9 @@
     "vector" (VsM.op.vector vs s)
     "list" (VsM.op.list vs s)
     "conj" (VsM.args2 vs (fun [a VsM.V, b VsM.V] (VsM.op.conj a b s)) (VsM.arity s))
+    "transient" (VsM.args1 vs (fun [a VsM.V] (VsM.op.transient a s)) (VsM.arity s))
+    "conjT" (VsM.args2 vs (fun [a VsM.V, b VsM.V] (VsM.op.conjT a b s)) (VsM.arity s))
+    "persistent" (VsM.args1 vs (fun [a VsM.V] (VsM.op.persistent a s)) (VsM.arity s))
     "nth" (VsM.args2 vs (fun [a VsM.V, b VsM.V] (VsM.op.nth a b s)) (VsM.arity s))
     "count" (VsM.args1 vs (fun [a VsM.V] (VsM.op.count a s)) (VsM.arity s))
     "first" (VsM.args1 vs (fun [a VsM.V] (VsM.op.first a s)) (VsM.arity s))

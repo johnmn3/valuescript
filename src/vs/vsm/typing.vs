@@ -18,9 +18,11 @@
    the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (Bound, sizes, CostLe,
    HasCost) and capabilities (RowWithin, TraceWithin). VsM.Bound is a function of the schedule and the input sizes,
    and VsM.sizes counts a collection's items, until unit 7 fixes both. RuleApplies and HasCost get a constructor per
-   rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has one, never-build
+   rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has two. Never-build
    (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
-   (VsM.rw.neverBuild, with VsM.lenEs, VsM.seqAll and VsM.AllTyped). HasCost has none.
+   (VsM.rw.neverBuild, with VsM.lenEs, VsM.seqAll and VsM.AllTyped). Reuse (PLAN §4): (conj (vector a …) x) over
+   arguments typed with a scalar type, x a literal or a local, is (persistent! (conj! (transient (vector a …)) x))
+   (VsM.rw.reuse, with VsM.AllScalar, VsM.Ty.scalar and VsM.Leaf). HasCost has none.
 
    decls     the declarations, in order
    env       vs.vsm.model's environment with decls (built once)
@@ -211,15 +213,61 @@
                  ((econs y z) e)))))
            (_ e)))
         (_ e)))
+    ;; reuse (PLAN §4, ownership: an owned value used once is updated in place, a transient with no `transient` call):
+    ;; a vector built only to have one item conj'd onto it is owned, so the conj is a push onto its builder —
+    ;; (conj (vector a …) x) is (persistent! (conj! (transient (vector a …)) x)). The arguments are typed with a scalar
+    ;; type (a long, a double, a boolean, a char, a keyword), and x is a literal or a local, typed the same way
+    (def VsM.Ty.scalar [t VsM.Ty] Bool
+      (match t (tlong true) (tdouble true) (tboolean true) (tchar true) (tkeyword true) (_ false)))
+    (defrec VsM.AllScalar [p VsM.Prog, G VsM.Ctx] (es VsM.Es) [] Prop
+      (enil True)
+      ((econs e rest) (And (exists [t VsM.Ty] (exists [r VsM.Row]
+                             (And (Eq (VsM.Ty.scalar t) true) (VsM.HasType p G e t r))))
+                           (rec rest))))
+    (inductive VsM.Leaf [] :type (=> VsM.E Prop)
+      (lit [v VsM.V] :to (VsM.Leaf (VsM.E.lit v)))
+      (loc [i Nat] :to (VsM.Leaf (VsM.E.loc i))))
+    (def VsM.rw.reuse [e VsM.E] VsM.E
+      (match e
+        ((prim op args)
+         (match op
+           (conj
+            (match args
+              (enil e)
+              ((econs a rest)
+               (match rest
+                 (enil e)
+                 ((econs x more)
+                  (match more
+                    (enil (match a
+                            ((prim op2 inner)
+                             (match op2
+                               (vector
+                                (VsM.E.prim VsM.Op.persistent
+                                  (VsM.Es.econs
+                                    (VsM.E.prim VsM.Op.conjT
+                                      (VsM.Es.econs (VsM.E.prim VsM.Op.transient (VsM.Es.econs a VsM.Es.enil))
+                                                    (VsM.Es.econs x VsM.Es.enil)))
+                                    VsM.Es.enil)))
+                               (_ e)))
+                            (_ e)))
+                    ((econs y z) e)))))))
+           (_ e)))
+        (_ e)))
     ;; where a rule applies: one constructor per rule with an instance, added with that rule's proof
     (inductive VsM.RuleApplies [p VsM.Prog] :type (=> VsM.Ctx VsM.Rule VsM.E Prop)
       (neverBuild [G VsM.Ctx] [es VsM.Es] [ht (VsM.AllTyped p G es)]
                   :to (VsM.RuleApplies p G VsM.Rule.neverBuild
-                                       (VsM.E.prim VsM.Op.count (VsM.Es.econs (VsM.E.prim VsM.Op.vector es) VsM.Es.enil)))))
+                                       (VsM.E.prim VsM.Op.count (VsM.Es.econs (VsM.E.prim VsM.Op.vector es) VsM.Es.enil))))
+      (reuse [G VsM.Ctx] [es VsM.Es] [x VsM.E] [t VsM.Ty] [r VsM.Row] [hs (VsM.AllScalar p G es)] [hl (VsM.Leaf x)]
+             [hx (VsM.HasType p G x t r)] [ht (Eq (VsM.Ty.scalar t) true)]
+             :to (VsM.RuleApplies p G VsM.Rule.reuse
+                                  (VsM.E.prim VsM.Op.conj (VsM.Es.econs (VsM.E.prim VsM.Op.vector es)
+                                                                        (VsM.Es.econs x VsM.Es.enil))))))
     ;; the rewrite: a rule with no instance in VsM.RuleApplies rewrites nothing
     (def VsM.applyRule [q VsM.Rule, e VsM.E] VsM.E
-      (match q (unbox e) (neverBuild (VsM.rw.neverBuild e)) (reuse e) (fuseMapMap e) (fuseMapFilter e) (fuseCat e)
-                (fuseTake e) (intoSink e)))
+      (match q (unbox e) (neverBuild (VsM.rw.neverBuild e)) (reuse (VsM.rw.reuse e)) (fuseMapMap e) (fuseMapFilter e)
+                (fuseCat e) (fuseTake e) (intoSink e)))
     ;; what a run shows: how it ended, the value it answered as location-free data, and the host calls it made
     (defrec VsM.hostEvs [] (tr (List VsM.Ev)) [] (List VsM.Ev)
       (nil List.nil)
