@@ -472,9 +472,17 @@
         q (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "vs.core"))
         o (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "u3.elsewhere"))
         mine (an/eo-summary-of q 3)
-        other (an/eo-summary-of o 3)]
+        other (an/eo-summary-of o 3)
+        ;; a bare leaf is read by the spelling its row has: eo-hof-fn-at? and class 2's join of a default name
+        ;; vs.core/rt-fobj-cst and vs.core/rt-get-door, and core.vs calls them bare (receipt §37)
+        qc (an/eo-note-top! (rd "(defn eo--t-cst [x] (rt-fobj-cst x))") (sc/nsc-new "vs.core"))
+        qd (an/eo-note-top! (rd "(defn eo--t-door [m k d] (rt-get-door m k d))") (sc/nsc-new "vs.core"))
+        cst (an/eo-summary-of qc 1)
+        door (an/eo-summary-of qd 3)]
     (reset! an/eo-table saved)
     (is (= "vs.core/eo--t-put" q))
     (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines mine)))
+    (is (= ["effect 1 alloc" "own 1 s -> fresh"] (an/eo-lines cst)))
+    (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines door)))
     ;; NEGATIVE
     (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/rt-passoc")))

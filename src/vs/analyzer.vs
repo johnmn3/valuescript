@@ -8541,13 +8541,20 @@
         (= nm "frame-set-slot-string")) 28
     (= nm "vs.core/rt-acc-set") 29
     :else 0))
+;; the spelling a bare call head no core fn has is read by: the leaf's own, when it has a row (or nothing has one),
+;; else this namespace's spelling of it, when that one has a row. eo-class-call's name tests (eo-hof-fn-at?, class
+;; 2's join of a default) name that spelling, so it is the one handed on (receipt §37).
+(defn eo-bare-name [nm]
+  (let [ns (deref eo-ns)]
+    (if (= (eo-intrinsic-class nm) 0)
+      (if (nil? ns)
+        nm
+        (let [q (str (vs.analyzer-scope/nsc-name ns) "/" nm)]
+          (if (= (eo-intrinsic-class q) 0) nm q)))
+      nm)))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
 (defn eo-bare-class [nm]
-  (let [c (eo-intrinsic-class nm)
-        ns (deref eo-ns)]
-    (if (= c 0)
-      (if (nil? ns) 0 (eo-intrinsic-class (str (vs.analyzer-scope/nsc-name ns) "/" nm)))
-      c)))
+  (eo-intrinsic-class (eo-bare-name nm)))
 
 ;; ── values of arguments ──
 (defn eo-fn-lit? [x env]
@@ -9200,7 +9207,9 @@
 ;; a bare name of no core fn is a kernel leaf, by the intrinsic roster
 (defn eo-core-call [f nm env]
   (let [c (eo-core-class nm)]
-    (eo-class-call f nm (if (= c 0) (eo-bare-class nm) c) env)))
+    (if (= c 0)
+      (let [q (eo-bare-name nm)] (eo-class-call f q (eo-intrinsic-class q) env))
+      (eo-class-call f nm c env))))
 
 ;; ── the structural heads ──
 (defn eo-let-binds [b env]   ;; each init sees the names bound before it
