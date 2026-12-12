@@ -1,6 +1,6 @@
 (ns vs.tool.bake
   "bake — THE LINK STEP's template builder's tool, run by vs/toolchain/bake-cut every link (U4.4 (i)): `assemble <wat-dir>
-   <out.wasm>` the template in one process, the module and its .names. Paths are relative to vs/, preopened as `/`." {:vs/lang true}
+   <out.wasm>` the template in one process, the module and its .names. Paths are relative to vs/, preopened as `/`."
   (:require [vs.toolchain.bake :as bake]
             [vs.file :as file]))
 

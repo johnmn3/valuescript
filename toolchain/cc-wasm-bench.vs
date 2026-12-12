@@ -3,7 +3,6 @@
    (after `before`, a file of one argv a line — each run once before every timed run, untimed: a cold-start reset such
    as removing an output), each through vs.host proc-run with its output to <label>.<i>.log, and prints one TSV line a
    run: label, run, wall ms, exit, load1 (from /proc/loadavg), then min / median / max. No bash, no python."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]))
 

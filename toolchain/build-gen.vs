@@ -5,7 +5,6 @@
    generated from; print the target count. With --check, write nothing: exit 0 when the checked-in
    build/targets.edn is byte-identical to a fresh generation, 1 (and a STALE line) when not.
    An override naming an unseen target is an error, exit 1."
-  {:vs/lang true}
   (:require [vs.toolchain.build-gen :as gen]))
 
 (defn run

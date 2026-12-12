@@ -8,7 +8,7 @@
    --context`: every module item, every defn cut to its signature, which is everything a defn's index space reads),
    <defns> a vector of the texts of the defns <start>, <start>+1, … in full (toolchain/kernel-census writes it from
    `plan --defns`' spans); every port THE FOLD takes (U4.4-S2), none required by name. The encode is
-   vs.toolchain.kencode/census!, a library so THE SESSION can run it over a redefined vs.wasm.encode." {:vs/lang true}
+   vs.toolchain.kencode/census!, a library so THE SESSION can run it over a redefined vs.wasm.encode."
   (:require [vs.toolchain.kencode :as ke]))
 
 (let [args (vec *command-line-args*)]

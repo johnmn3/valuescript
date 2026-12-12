@@ -7,7 +7,7 @@
    <= --p95-ms and every edit < --max-ms. The bar's defaults are the one John accepted on 2026-11-29 at 5:32 PM ET:
    p95 <= 250 ms, every edit < 1000 ms (vs.toolchain.link-latency/bar). The last line:
      check-link-latency: PASS|FAIL · bar p95 <= <ms> ms, every edit < <ms> ms · <right>/<n> right · <b> bad rows · p95 <ms> · max <ms>
-   Exit 0 PASS · 1 FAIL or refused · 2 usage." {:vs/lang true}
+   Exit 0 PASS · 1 FAIL or refused · 2 usage."
   (:require [vs.toolchain.link-latency-run :as run]))
 
 (let [code (try (run/measure (vec *command-line-args*) true)

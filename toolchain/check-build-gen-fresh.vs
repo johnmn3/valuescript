@@ -7,7 +7,6 @@
    fresh generation and no manifest-listed file has gone, FAIL naming each stale path; a root with no
    manifest has no Starlark tree yet and the half reports as not generated. Exit 0 when every half
    that applies passes, 1 otherwise."
-  {:vs/lang true}
   (:require [vs.toolchain.build-gen :as gen]
             [vs.toolchain.build-starlark :as sl]
             [vs.toolchain.session :as session]))
