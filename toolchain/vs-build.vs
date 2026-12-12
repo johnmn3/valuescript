@@ -1218,6 +1218,8 @@
                                 true))
                      :log note!
                      :now (fn [] (System/currentTimeMillis))
+                     ;; VS_LINK_RESUME=1: a link killed past a phase resumes from <work>'s phase marks (seslink RESUMABLE)
+                     :resume (= (System/getenv "VS_LINK_RESUME") "1")
                      :what "the pair"}
                 r (try (seslink/link-stream! ops tree root work stream policy) [0 nil]
                        (catch Exception e [1 (ex-message e)]))]
@@ -1602,10 +1604,15 @@
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
           (mkdirs! link)
-          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
-                            (file/write-file (str w "/linkstream.log") t) true)
-                          (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
-            (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
+          ;; VS_LINK_RESUME=1 with <link>/stream.done: the stream stands (a resumed link reads the same stream)
+          (if (and (= (System/getenv "VS_LINK_RESUME") "1") (exists? (str link "/stream.done")))
+            (say "linkstream: resumed (" link "/stream.done)")
+            (do
+              (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
+                                (file/write-file (str w "/linkstream.log") t) true)
+                              (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
+                (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
+              (file/write-file (str link "/stream.done") "1\n")))
           (mkdirs! (str link "/link"))
           (let [[lrc lt] (try (byform-link! tree root (first host-cmd) (str link "/link") (str link "/stream"))
                               (catch Exception e [1 (str "byform-link: " (ex-message e) "\n")]))]
