@@ -75,3 +75,33 @@ moved: batches 7–16 pushed (99f0330cf … b74e31cb4): 102 files off the marker
 running: none
 blocked: no (L1's pair waits for the re-stamp landing on main)
 needs from C: nothing
+
+## 1:28 AM ET 2026-12-12 · ts/unit-n @ fe9c73c89 (unchanged, held) · ts/unit-n-n4 @ 1910f43ec
+step: N.4.1 (src/vs libraries) closing; N.4.2 (toolchain/*.vs) begun. Every commit "written, NOT VERIFIED",
+  tier 1 GREEN each; they wait for L1's pair, which waits for main to carry the re-stamp landing.
+moved since 1:09 AM:
+- batches 17-23 (src/vs): browser/cdp, base/net/{blobs,pages}, build_tags_py, sourcemap, seal, build_cas,
+  invs_runner, build_engine, build_dispatch, nrepl/server, build_jar, build_starlark, link_latency_run, museum,
+  museum_run, mintplan, toolchain/manifest, toolchain/release, repl/session, repl/eval, src_cmd, replicant.
+- N.4.2 batch 1 (1910f43ec): 17 toolchain tools leave the marker with no other change (bake, build-gen,
+  build-proof-leg, build-starlark, check-action-key-determinism, check-build-gen-fresh, check-link-latency,
+  check-project-paths, cc-wasm-bench, kept, kernel-encode, kernel-onedefn, lazy-probe, link-latency, museum, sha256,
+  validate); every site read: comments or a median quot.
+- Defect fixed that the marker hid: build_jar text-lines called the 3-arg char index-of in a loop, which copies the
+  tail each call (core.vs 13829, rt-text-subs2) -> quadratic; now byte-index-of.
+- CORRECTION of my batch-2 claim ("integer? routes alike" in wasm/types): measured (integer? 1.0) false unmarked /
+  true marked on 95a011ef. infer-numeric now tests an integral value explicitly (20bf8fc05). wasm/parse and
+  wasm/transpile held to N.5 with the kernel ports.
+- Named answer changes (new): REPL (/ 10 4) -> 5/2 (repl/session r-div); replicant renders an integral double "5.0";
+  build_cas stored size is a byte count; invs_runner wrap32 = (int (long v)), the i32 the marked bit-and gave.
+- Landing note: this lane touches four front sources (base/crypto, toolchain/sha256, toolchain/wasm,
+  toolchain/seal), so N.4's landing needs a front seed and both packs.
+running: nothing.
+blocked: src_api.vs (held as a patch, not committed). Its rewrite uses the 3-arg (vs.core/byte-index-of s x from)
+  and tier 1 goes RED: `scripts/check-compiler-lints` -> ARITY 11 (src_api.vs:129 ... 2087). The lint's PROG_ROW
+  (scripts/check-compiler-lints:381, :492) registers prog--<name>--<n> rows and not the mangled
+  prog--vs-core--byte-index-of--3 spelling. The link finds the row (boot.vs st_pfind 1319-1336 mangles the name as it
+  does for char-subs), and the row is on L1 (core.vs 13811-13822 on ts/unit-n). No test covers the 3-arg call.
+needs from C: one decision on that lint gap: (a) the lint learns the mangled spelling (a Python edit, which I may not
+  write), or (b) core.vs on L1 gains an unmangled 3-arity spelling (L1's change list is frozen). Until then src_api
+  stays marked.
