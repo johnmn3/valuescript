@@ -255,12 +255,13 @@
     ;; a collection — reitit's ^{:see-also ["reitit.core/match->path"]}, an :arglists — is its quoted datum (CLJSJ;
     ;; MEASURED before, main's builder too: `(defn ^{:see-also ["a/b"]} f [] 1)` trapped the compiler in the String(v)
     ;; node, program/irlitother, rc 134)
-    ;; a set too — stock core.clj's `:inline-arities #{2 3}` on every :inline defn; MEASURED before (vs-cohost, 2026-11-07):
-    ;; `(defn ^{:x #{2}} w [] 1)` trapped the compiler the same way, rc 134
-    ;; no set arm: VS's compiler has no set-form leaf (intern.vs serves form-list? / form-vector? / form-map? only;
-    ;; `form-set?` resolves nowhere — the landing of 2026-11-07 bound it to a name-throwing stub, callees UNRESOLVED
-    ;; x4). A set literal in a def's metadata is not compiled; the twins drop :inline-arities (docs/vs-cohost STATUS).
-    (or (form-vector? v) (form-list? v) (form-map? v))
+    ;; a set too — stock core.clj's `:inline-arities #{2 3}` on every :inline defn, and type-system unit 4's declared
+    ;; ceiling `^{:vs/caps #{"wasi:cli/stdout"}}` (docs/type-system/U4-capabilities.md §2.4). MEASURED before
+    ;; (vs-cohost, 2026-11-07; again 2026-12-11, test/xfail/type-system/u4/u4_redef_test.vs): `(defn ^{:x #{2}} w [] 1)` trapped the
+    ;; compiler the same way, rc 134, because this arm named form-list? / form-vector? / form-map? and the intern table
+    ;; (intern.vs) has no form-set?. It has quote-array? (0x007a: LIST|VEC|MAP|SET), which vs-encode-quoted-form below
+    ;; already dispatches on, and the kernel's quote tag (qcolltag, coll_tag_byte) writes a set's 's'.
+    (quote-array? v)
                    (__vs-irQuoteFromEncoded (vs-encode-quoted-form (__vs-toJsForm v)))
     :else          (__vs-metaStrNode v)))
 
