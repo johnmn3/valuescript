@@ -492,7 +492,10 @@ below has run: a change to either reaches a compiler only through the probe pair
 on the shipped pair of main `118cc688a50`: both files compile, every form (`scripts/corpus-emit macros.vs`, 6:27 PM
 ET, 227 s: 638 of 649 forms emitted, rc 0, no trip, no gap; `scripts/corpus-emit analyzer.vs`, 6:32 PM ET, 259 s:
 1,646 of 1,707; the forms with no row are each file's `declare`s, 11 and 61, which is why the tool's own verdict line
-reads `DIED … rc 0 with N forms unreported`), and tier 1 is green (`scripts/check-tier1`, 21 checks). The loops the
+reads `DIED … rc 0 with N forms unreported`), and tier 1 is green (`scripts/check-tier1`, 21 checks). With the take
+fix below (commit `2d082d9e1`), the same two checks again: `scripts/corpus-emit macros.vs`, 7:01 PM ET, 201 s, 641 of
+652 forms emitted; `scripts/corpus-emit analyzer.vs`, 7:05 PM ET, 256 s, 1,648 of 1,709; each rc 0, no trip, no gap,
+the forms without a row the same 11 and 61 `declare`s; tier 1 green in that commit's hook. The loops the
 emitter writes were measured as hand shapes (§5.1); the tests they should turn are the second table of §5.1.
 
 **Step 0.** The rows `sink-alone`, `sink-alone-sized` (`xf_bench.vs`), `sink-alone-transient` (`xf_bench2.vs`),
