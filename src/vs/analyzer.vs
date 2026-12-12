@@ -35,6 +35,8 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
+(declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
+(declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
 ;; INTEROP-2 (5108158)'s WIT binding helpers, used above their defs: MEASURED (EM7, 2026-10-19 ET) main 281b20e's
 ;; analyzer.vs did not `compile pair` under main's own builder (`X 2 0 6737 Unable to resolve symbol: vs-foreign-leaf`),
@@ -1297,9 +1299,9 @@
              (sbv-let-form form) nil)   ;; SBV: a literal vector under a vector pattern is never built
         lf (if (and (nil? sf) (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))) (lu-let-form form nsc scope) nil)]
     (if (not (nil? sf))
-      (vs-let-core sf scope nsc opts)
+      (do (pass-fire! "sbv") (vs-let-core sf scope nsc opts))
     (if (not (nil? lf))
-      (vs-let-core lf scope nsc opts)   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
+      (do (pass-fire! "l21") (vs-let-core lf scope nsc opts))   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
     (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)))
       (let [letscope (scope-child scope)
             acc (reader-accum-new)]
@@ -1346,7 +1348,7 @@
                               _ (reset! rtail true)   ;; a loop's body is its recur's tail
                               _ra (reset! recur-arity (accumulator-count acc))
                               lf (lu-loop-form form nsc loopscope)   ;; L21 A2: the recur supersession
-                              b (vs-body (if (nil? lf) form lf) loopscope nsc opts 2 true)]
+                              b (vs-body (if (nil? lf) form (do (pass-fire! "l21") lf)) loopscope nsc opts 2 true)]
                           (reset! rtail t)
                           (reset! recur-arity ra)
                           b)
@@ -6795,6 +6797,42 @@
       (and (or (= t "clojure.test") (= t "cljs.test"))
            (or (= nm "deftest") (= nm "is") (= nm "testing") (= nm "are"))))
     false))
+;; ══ THE PASS-FIRING TRACE (type-system U1 §2.8; phase-0 README §2) ══
+;; (pass-fire! pass) records "<pass> <ns/def>", the def being the root's f1-top-name as
+;; auto-walk-analyze computes it (the f1-walk-q atom), when armed by (pass-trace-arm! true) or by
+;; VS_PASS_TRACE=1, which also prints "VS_PASS_TRACE <pass> <ns/def>" per fire. (pass-trace-take!)
+;; answers the recorded vector and empties it (the rung's entries, recorded in vs.jit-wasm's own
+;; atom — that namespace cannot call this one — are drained and appended). The trace reads only
+;; and changes no answer. Numbers here are small ints only (U1 §2.9's build constraint).
+(def pass-trace-armed (atom false))
+(def pass-trace-env-seen (atom 0))
+(def pass-trace-rec (atom []))
+(defn pass-trace-env? []
+  (let [m (deref pass-trace-env-seen)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_PASS_TRACE") "1")]
+        (reset! pass-trace-env-seen (if b 2 1))
+        b)
+      (= m 2))))
+(defn pass-trace-on? [] (or (deref pass-trace-armed) (pass-trace-env?)))
+(defn pass-trace-arm! [on]
+  (reset! pass-trace-armed (if on true false))
+  (vs.jit-wasm/rung-trace-arm! on)
+  on)
+(defn pass-fire! [pass]
+  (if (pass-trace-on?)
+    (let [q (deref f1-walk-q)
+          s (if (nil? q) pass (str pass " " q))]
+      (reset! pass-trace-rec (conj (deref pass-trace-rec) s))
+      (if (pass-trace-env?) (println (str "VS_PASS_TRACE " s)) nil)
+      nil)
+    nil))
+(defn pass-trace-take! []
+  (let [r (deref pass-trace-rec)
+        jr (vs.jit-wasm/rung-trace-take!)]
+    (reset! pass-trace-rec [])
+    (into r jr)))
+
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -6825,13 +6863,13 @@
             rv (if (if (nil? ls) (nil? ua) false) (rv-form form head scope ns) nil)   ;; THE VIEW, IN FLIGHT: a value built in the frame is its fields
             rd (if (if (nil? ls) (if (nil? ua) (nil? rv) false) false) (rng-doseq-form form uname scope ns) nil)]   ;; THE COUNTED RANGE: a doseq over (range N)
         (cond
-          ls (vs-analyze ls scope ns opts)
-          ua (vs-analyze ua scope ns opts)
-          rv (vs-analyze rv scope ns opts)
-          rd (vs-analyze rd scope ns opts)
+          ls (do (pass-fire! "line-source") (vs-analyze ls scope ns opts))
+          ua (do (pass-fire! "esc") (vs-analyze ua scope ns opts))
+          rv (do (pass-fire! "view-in-flight") (vs-analyze rv scope ns opts))
+          rd (do (pass-fire! "counted-range") (vs-analyze rd scope ns opts))
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
-          iife (vs-analyze iife scope ns opts)
-          sr (vs-analyze sr scope ns opts)
+          iife (do (pass-fire! "iife") (vs-analyze iife scope ns opts))
+          sr (do (pass-fire! "sbv") (vs-analyze sr scope ns opts))
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
           (sq-nested? form) (vs-syntax-quote form scope ns opts)  ;; `x — the reader's (clojure.core/syntax-quote x) (UP1 D3)
           cw (vs-analyze cw scope ns opts)  ;; (new js/X …), (exists? js/x), (defmacro …), (satisfies? IMeta x)
@@ -8687,7 +8725,7 @@
 (defn par-ordered-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
 (defn par-kinds-split? [ks]
   (loop [i 0] (if (< i (form-count ks)) (if (par-ordered-kind? (form-nth ks i)) false (recur (+ i 1))) true)))
-(defn par-site? [site locals ns]
+(defn par-site?-judge [site locals ns]
   (if (if (if (par-on?) (not (deref par-inner)) false) (par-kinds-split? (form-nth site 3)) false)
     (let [fns (form-nth site 4)
           m (form-count fns)]
@@ -8700,6 +8738,11 @@
             (reset! par-wide old)
             r))))
     false))
+;; U1 §2.8: PAR fires when its site judgment approves a split (the F1 walk splits only approved sites)
+(defn par-site? [site locals ns]
+  (let [r (par-site?-judge site locals ns)]
+    (if r (pass-fire! "par") nil)
+    r))
 ;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
 (defn par-go [ps mn]
   (par-l4 (par-s "if") (make-list (accumulator-1 (par-v "prog-h-worker?")))
@@ -16348,6 +16391,10 @@
         _ (reset! zh-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
         f1 (zh-splice zhh f1z)
+        _ (if (not (identical? k0 form)) (pass-fire! "ksr") nil)   ;; U1 §2.8: a whole-form pass fires when its answer is not its input
+        _ (if (not (identical? f5 k0)) (pass-fire! (if f5w "f5" "c9")) nil)
+        _ (if (not (identical? zh f5)) (pass-fire! "zh") nil)
+        _ (if (not (identical? f1z zh)) (pass-fire! "f1") nil)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (reset! auto-walk-busy false)
@@ -16360,14 +16407,14 @@
 ;; tag-prefixed strings) → symbol → list / vector / map / set, each
 ;; wrapped in vs-with-loc. A nil from vs-analyze-symbol (unresolved + not
 ;; allowed) and any non-collection fall-through become vs-unported-throw.
-(defn vs-analyze [form scope ns opts]
+(defn vs-analyze-root [form scope ns opts]
   (let [wm (lit-meta-wrap form ns)
         lit (if wm nil (vs-analyze-literal form scope ns opts))]
     (cond
       wm (vs-analyze wm scope ns opts)
       ;; THE WHOLE-PROGRAM HOOK (above): a top-level form of a program unit, walked once before it is analyzed
       ;; DEFER: a root form that defines, names as its aware reader, or may read a deferred file var
-      (rd-hook? form scope ns opts) (rd-analyze scope ns opts)
+      (rd-hook? form scope ns opts) (do (pass-fire! "defer") (rd-analyze scope ns opts))
       (auto-walk-eligible? form scope ns opts) (auto-walk-analyze form scope ns opts)
       ;; the literal ctor takes no opts, so wrap in vs-with-loc (loc=nil,
       ;; as the symbol arm below) so the def-context structPath/defName ride
@@ -16391,6 +16438,25 @@
         (vs-with-loc (vs-analyze-set form scope ns opts) (__vs-extractLoc form) opts)
       :else
         (vs-unported-throw form))))
+
+;; U1 §2.8: the pass trace names the root being analyzed. auto-walk-analyze sets f1-walk-q for the
+;; roots it walks; a root the walk does not take (a plain analysis, a test's own driver) names
+;; itself here — the same computation (f1-top-name over the root, qualified by the ns's name),
+;; held for the root's analysis only, and never over a name the walk already set. Every other
+;; reader of f1-walk-q is guarded by auto-walk-busy or is itself a trace, so no answer changes.
+(defn vs-analyze [form scope ns opts]
+  (if (if (nil? (deref f1-walk-q))
+        (if (form-list? form) (nil? (vs.analyzer-scope/sc-parent scope)) false)
+        false)
+    (let [tn (f1-top-name form)]
+      (if (nil? tn)
+        (vs-analyze-root form scope ns opts)
+        (do
+          (reset! f1-walk-q (str (vs.analyzer-scope/nsc-name ns) "/" tn))
+          (let [r (vs-analyze-root form scope ns opts)]
+            (reset! f1-walk-q nil)
+            r))))
+    (vs-analyze-root form scope ns opts)))
 
 ;; ── vs-analyze-children / vs-analyze-child / vs-analyze-all ───────────
 ;; The recursion keystone: native .vs fns, so that when they co-reside in
@@ -23848,3 +23914,105 @@
       (make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
                                 (if (= n 0) nil (make-vector (mx-acc-onto (reader-accum-new) form 0 n))))))
     nil))
+
+;; ══ THE TYPE FACTS (type-system U1) ═════════════════════════════════════════════════════════════
+;; Every name in this section is prefixed ty- (U1 §2). Step 1 lands ty-anode-shape here, ahead of
+;; the table and inference (steps 2–4), because u1_pass_trace_test's no-change case calls it.
+;; Build constraint (U1 §2.9): this code is compiled inside a marked namespace — small ints only,
+;; no /, no bit operation past 32 bits, text compared bytewise, public answers are text or
+;; small integers.
+
+(declare ty-anode-shape)
+
+(defn ty-lit-kind [v]
+  ;; a literal node's value as a kind word, with the analyzer's own classifiers (vs.core/rt-litkind
+  ;; for numbers, as num-literal-node reads it: 1 double, 2 long, 3 bigint)
+  (cond
+    (nil? v) "nil"
+    (= v true) "true"
+    (= v false) "false"
+    (number? v) (let [k (vs.core/rt-litkind v)]
+                  (cond (= k 1) "double" (= k 2) "long" (= k 3) "bigint" :else "number"))
+    (string? v) "string"
+    (keyword? v) "keyword"
+    (symbol? v) "symbol"
+    :else "other"))
+
+(defn ty-shape-kids [arr]
+  ;; the shapes of a node-list field (args / items / forms …), space-separated; "" for none
+  (if (nil? arr)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count arr))
+        (recur (+ i 1) (str acc " " (ty-anode-shape (form-nth arr i))))
+        acc))))
+
+(defn ty-shape-bindings [bs]
+  ;; "[<slot> <init shape>]…" for a let / loop / letfn binding list
+  (if (nil? bs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count bs))
+        (let [b0 (form-nth bs i)
+              b (if (js-number? b0) (__vs-anodeViewOf b0) b0)]
+          (recur (+ i 1) (str acc " [" (.-slot b) " " (ty-anode-shape (.-init b)) "]")))
+        acc))))
+
+(defn ty-shape-catches [cs]
+  (if (nil? cs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count cs))
+        (let [c0 (form-nth cs i)
+              c (if (js-number? c0) (__vs-anodeViewOf c0) c0)]
+          (recur (+ i 1) (str acc " " (ty-anode-shape (.-body c)))))
+        acc))))
+
+(defn ty-shape-arities [ars]
+  ;; one "arity[<body shape>]" per arity record of a fn node (an arity is a record, not an op node)
+  (if (nil? ars)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count ars))
+        (let [a0 (form-nth ars i)
+              a (if (js-number? a0) (__vs-anodeViewOf a0) a0)]
+          (recur (+ i 1) (str acc " arity[" (ty-anode-shape (.-body a)) "]")))
+        acc))))
+
+(defn ty-anode-shape [node]
+  ;; an analyzed node as text: the op tree, with names, slots and literal kinds (U1 §2.3).
+  ;; A raw anode offset is read through its view, as vs.ir does. The text is a function of the
+  ;; node's content only — no offsets, no intern ids — so two analyses of one form shape alike.
+  (let [n (if (js-number? node) (__vs-anodeViewOf node) node)]
+    (if (nil? n)
+      "nil"
+      (let [op (.-op n)]
+        (cond
+          (= op "literal") (str "literal:" (ty-lit-kind (.-value n)))
+          (= op "var") (str "var:" (.-name n))
+          (= op "local") (str "local:" (.-slot n))
+          (= op "var-ref") (str "var-ref:" (.-id n))
+          (= op "if") (str "if[" (ty-anode-shape (.-test n)) " " (ty-anode-shape (.-then n)) " " (ty-anode-shape (.-else n)) "]")
+          (= op "throw") (str "throw[" (ty-anode-shape (.-expr n)) "]")
+          (= op "set!") (str "set![" (ty-anode-shape (.-target n)) " " (ty-anode-shape (.-val n)) "]")
+          (= op "js-await") (str "js-await[" (ty-anode-shape (.-expr n)) "]")
+          (= op "do") (str "do[" (ty-shape-kids (.-forms n)) "]")
+          (= op "recur") (str "recur[" (ty-shape-kids (.-args n)) "]")
+          (= op "vector") (str "vector[" (ty-shape-kids (.-items n)) "]")
+          (= op "set") (str "set[" (ty-shape-kids (.-items n)) "]")
+          (= op "call") (str "call[" (ty-anode-shape (.-fn n)) (ty-shape-kids (.-args n)) "]")
+          (= op "map") (str "map[" (ty-shape-kids (.-keys n)) " |" (ty-shape-kids (.-vals n)) "]")
+          (= op "ns") (str "ns:" (.-name n))
+          (= op "js-var") (str "js-var:" (.-name n))
+          (= op "new") (str "new:" (.-class n) "[" (ty-shape-kids (.-args n)) "]")
+          (= op "interop-prop") (str "interop-prop:" (.-prop n) "[" (ty-anode-shape (.-target n)) "]")
+          (= op "interop") (str "interop:" (.-method n) "[" (ty-anode-shape (.-target n)) (ty-shape-kids (.-args n)) "]")
+          (= op "js*") (str "js*[" (ty-shape-kids (.-args n)) "]")
+          (= op "def") (str "def:" (.-name n) "[" (ty-anode-shape (.-init n)) "]")
+          (= op "let") (str "let[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "letfn") (str "letfn[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "loop") (str "loop[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "try") (str "try[" (ty-anode-shape (.-body n)) " catches[" (ty-shape-catches (.-catches n)) "] finally[" (if (.-finally n) (ty-anode-shape (.-finally n)) "") "]")
+          (= op "quote") "quote"
+          (= op "fn") (str "fn[" (ty-shape-arities (.-arities n)) "]")
+          :else (str "op:" op))))))

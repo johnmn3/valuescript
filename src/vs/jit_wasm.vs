@@ -3430,12 +3430,22 @@
 ;; rule (a Double over all) does; a compare of a long with a Double converts both (the tower's ncmp, category 4). A long is boxed at an edge
 ;; by r.bi when it fits i32 else vs.core/rt-lng-bits of two r.bi (the rows the analyzer's own long literals call); a Double by r.bf then
 ;; vs.core/num-double (a DBL-marked box: an unmarked integral FLOAT64 reads as a Long).
+;; ── THE PASS-FIRING TRACE's rung arm (type-system U1 §2.8) ──
+;; w5-rung-env is this namespace's: vs.analyzer cannot be called from here (the analyzer requires
+;; this namespace), so the rung records into its own atom and vs.analyzer's pass-trace-take! drains
+;; it. The entry is "rung" alone: at emission time no definition name is in scope here (the
+;; analyzer's f1-walk-q is reset before stage 3 emits) — named in the U1 step-1 receipt.
+(def rung-trace-armed (atom false))
+(def rung-trace-rec (atom []))
+(defn rung-trace-arm! [on] (reset! rung-trace-armed (if on true false)) on)
+(defn rung-trace-take! [] (let [r (deref rung-trace-rec)] (reset! rung-trace-rec []) r))
+(defn rung-fire! [] (if (deref rung-trace-armed) (reset! rung-trace-rec (conj (deref rung-trace-rec) "rung")) nil))
 (defn w6-mt-long [] 0xF2)
 (defn w6-mt-dbl [] 0xF3)
 (defn w5-rung-type? [t] (or (= t 0xF2) (= t 0xF3)))
 (defn w5-rung-key [] -7040)                       ;; clear of the -999 / -7000 / -7020..-7023 / -7030 / -71xx keys and the marker bases
 (defn w5-rung-frame? [env] (= (w5-env-get env (w5-rung-key)) 1))
-(defn w5-rung-env [env] (w5-env-put env (w5-rung-key) 1))
+(defn w5-rung-env [env] (rung-fire!) (w5-env-put env (w5-rung-key) 1))
 
 ;; ── THE PARAMETER EDGE (L12 round 9, C4-1b) ────────────────────────────────────────────────────────────────────────────────────
 ;; The rung keeps a PROVABLY long value unboxed; a parameter is never provable (its argument arrives boxed, from any caller). A parameter the
