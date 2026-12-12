@@ -1587,3 +1587,93 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   corpus 13 / 2,042 and three `ns_marker_*` tests retired (32). N.4 and N.5 start once L1's pair stands: their
   rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
   pair, and a source edit committed now would ride into the pair's frozen change list.
+
+### N.4, 2026-12-12 (commits 12:34 AM – 3:00 AM ET): the non-corpus files, written on `ts/unit-n-n4`, NOT VERIFIED
+
+- **Where, and why now.** N.3's last line above ("N.4 and N.5 start once L1's pair stands") is superseded by the
+  coordinator's 12:15 AM and 12:30 AM ET rulings (mailbox `out/un.md`). The rewrites are written while the pair waits,
+  on `ts/unit-n-n4`, a lane branch off `ts/unit-n` (`fe9c73c89`), pushed and **not** merged into L1's frozen change
+  list. They are checked on L1's pair the moment it stands. Until then every commit is "written, NOT VERIFIED": the
+  byte functions (`vs.core/byte-count`, `byte-subs`, `byte-index-of`, `byte-last-index-of`, `vs.core/byte`) are N.1
+  vocabulary, and no engine carries them before that pair. Tier 1 is GREEN on every commit.
+- **The measure.** Tracked files that spell `:vs/lang` (`git grep -l ':vs/lang' | wc -l`): **750** at
+  `origin/ts/unit-n` `fe9c73c89`, **143** at `ea6b30f0d`, **142** with this entry (the modc-vs README leaves with
+  it). None added.
+- **The commits, by step** (each message names its files, its defects and its answer changes):
+  - N.4.1 `src/vs` libraries: `6817a53d5` … `f7b7d5387` (batches 1–23), `20bf8fc05` (the correction below),
+    `dfb8640f4` (src_api; a deftest for the 3-arg byte-index-of), `1a5d102bb` `c0a841191` `0a8b63d7a` `ea6b30f0d`
+    (batches 33–36: base/bin, browser-loader, cljs/string, interop, cljs, four comments).
+  - N.4.2 `toolchain/*.vs`: `1910f43ec` … `7d898f0b3` (batches 1–11).
+  - N.4.3 shims (`src/java`, `src/js`, `src/goog`, `src/clojure`, cljs-thread): `4b7f13158` … `5f5efc0db` (batches
+    1–23).
+  - N.4.4 apps (`src/veil`, `src/edit`, `test/veil`): `83777fce7` (prep) … `59b6419a1` (batches 24–29).
+  - N.4.5 `bazel/rules_vs`, `src/engine`, `vendor`, the image-runner spike: `2e73fd3f0` `f8c57e87b` (batches
+    30–31), and this entry's commit for `src/engine/emit-c/modc-vs/README.md`'s prose.
+  - N.4.6 tests and fixtures: `ff01bea36` (batch 32).
+  - The coordinator's lint fix, cherry-picked: `bab9e174e` (= `69d495b8df0`; check-compiler-lints files a qualified
+    prog row under the plain name, as the link binds it).
+- **The byte contract, kept on purpose.** `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.-length`, `.slice`,
+  `.substring`, `.startsWith` and `.trimStart` are host legs that answer bytes in every namespace
+  (`program_runtime.vs:36`). A module that mixes them with `count` / `subs` keeps its unit through the byte functions,
+  never by staying marked. The modules: js/String, js/RegExp, js/globals encode/decode, goog/string format, veil's
+  and edit's text, term_editor, text_render, decoration, search, highlight, markdown, page, image_jar's zip arithmetic,
+  the cljs parsers, the toolchain's wasm and binary readers, and the census's own spans.
+- **Defects found and fixed at their producers** (read from source, none run; every one answers wrong or throws once
+  the namespace is unmarked):
+  - Number.toPrecision looped on 0: an `=` over a double was never true → `zero?`.
+  - Date's floor division made Ratios → long floor division. TimeClip added (NaN past 8.64e15), as ES specifies.
+  - goog/math/Long's `-pow2` wrapped at 2^63 → word arithmetic in masks and `unchecked-int`.
+  - Math.imul/clz32 and Number's radix printing leaned on 32-bit bit ops and double `/` → explicit ToInt32 and
+    doubles.
+  - text_render's bare `(byte 27)` is the checked cast unmarked and throws past 127 → `vs.core/byte`.
+  - heightmap's estimate-height `(* n lh)` is a long → `(double n)`. This is the producer behind view_test's
+    `(= 2000.0 …)`.
+  - interop's `-java-hash` wrapped String.hashCode with `(bit-or … 0)`. Unmarked, bit-or on a long does not wrap, so a
+    long string's hash grew past int → `(unchecked-int (+ (* 31 h) c))` per step, as Murmur3's in batch 20.
+  - vs.cljs: `js-truthy?` of 0.0 was true; `to-str` and Number toString printed `5.0` (silent since batch 20,
+    js/Number); `-uint32` of NaN or an infinity answered NaN. Fixed by the new `num->str` (Number::toString) and
+    ToUint32.
+  - The java shims (N.4.3: batch 9's ten files, Random, Charset and the CJK codecs, URI's scanEscape, StrictMath,
+    SimpleDateFormat's `-letter?`): each defect is listed in its commit.
+- **Answer changes, named** (each commit lists its own; the kinds):
+  - Text measured in characters where the marker measured bytes: cljs.string's index-of, last-index-of, capitalize,
+    trim-newline and split; SimpleDateFormat's pattern and parse positions; display caps (REFUSED excerpts, the
+    cohost-boot log line at 300 chars); input's one-key test; ansi's backspace buffer; the writer's write(x, off, len);
+    a JS string's index and length through vs.cljs.
+  - Numbers as Clojure and the JDK print and compare them: `(str 5.0)` is "5.0" (String.valueOf, `-java-to-string`,
+    hiccup); doubleValue and floatValue answer 5.0; a REPL input's `(/ 10 4)` is 5/2, was 2.5 (repl/session's
+    r-div); `-java-hash` of 1.0 is no longer Long's; Long.toNumber returns a double; Date results pass TimeClip.
+  - JavaScript's `===` where the shims test identity: a new `vs.cljs/strict-eq?` serves Array indexOf, lastIndexOf,
+    includes and goog/array (1 finds 1.0). This withdraws batch 19's "goog/array indexOf changes".
+  - Miniature build keys (Engine B keys are digests of fixture bytes; batch 32): app `a0338f80…3c03`, unused
+    `7a083cd9…e0c1`, core unchanged. Re-derived by a control first (the old sources reproduce the old keys exactly),
+    then regenerated by build-starlark over a src-only root (the old sources give the committed tree byte for byte).
+- **Correction `20bf8fc05`.** Batch 2 (`7db33792d`) dropped wasm/types' marker, saying "integer? routes alike". It does
+  not: the two-model probe on `95a011effe3a3f6b` measured `(integer? 1.0)` false unmarked, true marked. The literal
+  inference now tests `(or (integer? form) (== form (long form)))`. transpile.vs and parse.vs, the rest of the kernel
+  emit path, go with N.5: their text emission is measured by the ports' parity checks.
+- **A gap in the census.** Its `eq` class lists `=` / `not=` with a float-literal operand or over a `/` result
+  (`toolchain/num-census.vs:232`). An `=` of a long literal against a value that is a double at run time is
+  syntactically invisible, so `js-truthy?`'s `(= x 0)` and toPrecision's loop were in no work list; reading found
+  them. N.7's re-measure should not read the census's zero as the absence of such sites.
+- **For the coordinator, not fixable on this branch:**
+  - `vendor/cohost/src/cohost/hosts/vs_core_fns.vs` is GENERATED by atom.broker's
+    `docs/vs-cohost/tools/gen-core-fns.py`, which writes the marker. A regeneration puts it back until that generator
+    changes.
+  - Seven tracked files keep the marker as recorded inputs: the five copies under `bazel/rules_vs/docs/evidence/`
+    (sandbox receipts) and `toolchain/fixtures/linktools/src/declared.vs` and `retyped.vs` (oracle inputs pinned in
+    `FIXTURES.sha256`). `un_no_marker_test` scans every tracked file. Asked at the 3:01 AM ET check-in; the
+    recommendation is a declared exemption list in that test, one entry per file with its reason, failing when an
+    entry goes stale.
+- **Held, by step** (at this entry's commit):
+  - N.4.7 [packs], the front sources: `cljs/json` (its number-str prints with `(str x)` and will need `num->str`),
+    `host`, `cli.vs` (a comment only), `toolchain/{bytes,bake,records,served,serving,session}`. bake.vs moves with
+    bytes.vs, byte for byte.
+  - N.5: `src/vs/kernel/wasm` (63 files), `test/kernels` (5), `test/eve-kernel` (3), `toolchain/eve-kernel.vs:528`
+    (the generator), `wasm/transpile.vs` and `wasm/parse.vs`.
+  - N.6: the corpus; `scripts/vs-wasm-leg`, `check-member-arity`, `check-compiler-lints`, `toolchain/chain`; the three
+    `ns_marker_*` tests; rows whose namespace is the -lang one (merkle_eq's strict zero, merkle_sorted's
+    language-namespace row, attestation's strict-0 rows, compile_refusals' a-language-namespace-is-not-checked and
+    verify.sh's c8-lang-ns probe, retirement-epochs' binding_holds_shape_proof.vs with its emitter and README); the
+    docs (semantics, abi, maintenance, binary-native, chicory-selfhost, wave8-perf, w4d, cohost-in-vs); front.wasm.
+  - Not N.4's: `docs/receipts/` (7) and `docs/type-system/` (5) are outside the test's scope.

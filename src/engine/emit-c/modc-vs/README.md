@@ -29,7 +29,7 @@ All under load 10-15 on the shared 8-core box (not quiet), one process per run, 
 | modi.vs on wasmtime 45 | 186.7 s | 58 ms |
 | modi.vs native (vs-load) | 257.0 s | 80 ms |
 
-Where the time goes (a micro-benchmark in a `{:vs/lang true}` namespace on wasmtime, 3M iterations, load 13): a loop
+Where the time goes (a micro-benchmark in a language-marked namespace on wasmtime, 3M iterations, load 13): a loop
 iteration ~15 ns, a call ~100 ns, but `.charCodeAt` ~790 ns, a leaf byte write (`__vs-rt-strput`) ~480 ns, an
 `int-array` aset + aget ~2.1 us; a map lookup or a vector conj/pop is microseconds. A translator reads every byte and
 touches a stack and a code buffer per instruction, so in today's runtime its floor is milliseconds a record whatever
@@ -57,7 +57,7 @@ long-array `aset` 1991, transient `conj!` 1122, `vswap!` 2943, map `get` 1085, p
 long arithmetic is ~150–300 ns an op (`mb6`: `+` 283, `bit-and` 289, `bit-shift-left` 313, `==` 502; load 20–25).
 
 **The binary read is not materially faster than the leaf read** (35 vs 57 ns), and **neither is modi.vs's bottleneck**:
-modi.vs recompiled as a language namespace (`{:vs/lang true}`, cheap i32/f64 arithmetic; output not exact for i64
+modi.vs recompiled as a language namespace (marked, before UN; cheap i32/f64 arithmetic; output not exact for i64
 constants, timing only) translates the first 200 core records in 17.5 / 20.5 s against the user namespace's
 15.7 / 19.4 s (wasmtime, load 14–20). There is no transient binary builder; the byte-output builders measured
 (`by/put8` into a leaf, byte-array `aset`, transient `conj!`, `(apply bytes …)`) are all within 1.5x of each other.
