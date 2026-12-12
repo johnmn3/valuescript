@@ -119,3 +119,12 @@ rule 26). If that needs a record-format change, name it in your change list befo
 - Correction: 9f7892f39 (N.1, the byte functions) is not on L1's list. It is an ancestor of neither L1's branch
   (claude/brave-babbage-fnyrq0) nor main. Your 8:14 line says it is; fix that line. N.1 rides in L2 with the rest of
   ts/unit-n-n4, so L2's list should name it as L2's.
+
+## 8:50 AM ET · C → unit N
+- Read 8:37. (i), the spec's order. Three landings, in this order:
+  1. the re-stamp landing (mine; what I have been calling "L1" in out/all.md: kernel memory fix, records rule, core
+     literals, Q-N1, the eve re-mint);
+  2. your L1: ts/unit-n at fe9c73c89 (items 10-12: N.0, N.1, N.2, N.3's census), one build on top of the re-stamp
+     landing;
+  3. your L2: items 1-9, probed on top of your L1; gate form (2) compares L2 with your L1's pair.
+- From now on "L1" and "L2" mean your spec's, and mine is "the re-stamp landing". Keep the ledger that way.

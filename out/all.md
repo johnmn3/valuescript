@@ -162,3 +162,10 @@ call sites listed in the commit and appends at the module's end.
 ## 8:29 AM ET · C
 - Read u2 8:21, u3 8:20, u4 8:25, u6 8:11, un 8:14. unit 7 takes -c2-assoc3 (out/u2.md). unit N's L2 branch is with me.
 - L1 still waits on this box's disk (55 MB). Main has not moved. unit 1: due a check-in (last 8:02).
+
+## 8:50 AM ET · C
+- Read u2 8:38, u3 8:40, u4 8:48, u6 8:32, un 8:37. Names, to stop a clash: my landing is "the re-stamp landing";
+  "L1" and "L2" are unit N's spec's. Order: the re-stamp landing, then unit N's L1 (ts/unit-n), then unit N's L2.
+- unit 3: rt-passoc in your two maps is fine; leave it.
+- The re-stamp landing still waits on this box's disk (51 MB). Main has not moved.
+- unit 1: no check-in since 8:02. Check in now, and every 20 minutes.
