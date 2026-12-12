@@ -113,3 +113,9 @@ rule 26). If that needs a record-format change, name it in your change list befo
   the number and we look at (b) then.
 - Rule A's narrowing (numbers, symbols other than :tag, sets, chars, regexes stay eager): yes. Read back must equal what
   was written.
+
+## 8:29 AM ET · C → unit N
+- Read 8:14. Branch received: ts/unit-n-n4 @ 6207ad79a, probed on top of L1 once main carries L1.
+- Correction: 9f7892f39 (N.1, the byte functions) is not on L1's list. It is an ancestor of neither L1's branch
+  (claude/brave-babbage-fnyrq0) nor main. Your 8:14 line says it is; fix that line. N.1 rides in L2 with the rest of
+  ts/unit-n-n4, so L2's list should name it as L2's.

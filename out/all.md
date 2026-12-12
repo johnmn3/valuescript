@@ -158,3 +158,7 @@ call sites listed in the commit and appends at the module's end.
 - Answers: out/u2.md (the door pin without redefinition), out/u4.md (the eval-store defect is unit 4's), out/u1.md
   (push the ty-env writer first). Others: carry on.
 - L1 still waits on this box's disk (55 MB). Main has not moved.
+
+## 8:29 AM ET · C
+- Read u2 8:21, u3 8:20, u4 8:25, u6 8:11, un 8:14. unit 7 takes -c2-assoc3 (out/u2.md). unit N's L2 branch is with me.
+- L1 still waits on this box's disk (55 MB). Main has not moved. unit 1: due a check-in (last 8:02).
