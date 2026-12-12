@@ -403,6 +403,7 @@
         (= h 'wasm/cond) (ftype st (cond-if form) hint)
         (= h 'wasm/try-table) (let [k (tt-skip form)] (if (typed? form k) (typed-type form k) nil))
         (= h 'wasm/call-indirect) (cu/form-nth (cu/form-nth (mx-row st 1 (cu/form-nth form 2) "type") 1) 3)
+        (= h 'wasm/typed-call) :i32                                       ;; U2 step 5a: the tag (enc-form!)
         (= h 'wasm/select) (ftype st (cu/form-nth form 1) hint)         ;; U4.4-S1: the kernel arms
         (or (= h 'wasm/memory-fill) (= h 'wasm/memory-copy) (= h 'wasm/atomic-fence)) nil
         (= h 'wasm/local-tee) (local-type st (cu/form-nth form 1))
@@ -1022,6 +1023,21 @@
           (enc! st (cu/form-nth form 3) :i32 labels)
           (b! st 0x11) (uleb! st (cu/form-nth r 1)) (uleb! st ti)
           (cu/form-nth r 3))
+        ;; (wasm/typed-call park fi sig arg… noff): THE TYPED CALL (U2 step 5a; vs.wasm.backend d-emit-typed-call) — the
+        ;; args at the signature's valtypes, the name leaf, `call fi` (u.t:<sig>, an import write-uni-module! writes after the
+        ;; callee table's), the payload set into the park; the tag is left -> :i32
+        (= h 'wasm/typed-call)
+        (let [ps (nth (cu/form-nth form 3) 0) n (count ps)]
+          (when (not (= (cu/form-count form) (+ 5 n))) (refuse! (str "wasm/typed-call: arity " (- (cu/form-count form) 5))))
+          (loop [k 0]
+            (when (< k n)
+              (let [p (nth ps k)]
+                (enc! st (cu/form-nth form (+ 4 k)) (cond (= p "long") :i64 (= p "double") :f64 :else :i32) labels))
+              (recur (inc k))))
+          (enc! st (cu/form-nth form (+ 4 n)) :i32 labels)
+          (b! st 0x10) (uleb! st (cu/form-nth form 2))
+          (b! st 0x21) (uleb! st (local-index st (cu/form-nth form 1)))
+          :i32)
         (= h 'wasm/memory-copy)                          ;; memory.copy 0 0 (0xfc 0x0a 0x00 0x00)
         (do (enc! st (cu/form-nth form 1) :i32 labels) (enc! st (cu/form-nth form 2) :i32 labels)
             (enc! st (cu/form-nth form 3) :i32 labels)
@@ -1255,13 +1271,16 @@
   "write the backend's UNI-frame module form into the 'WBUF' record mb -> :emitted"
   [mb form]
   (when (not (head? form 'wasm/module)) (refuse! "not a wasm/module"))
-  (let [nf0 (cu/form-count form)                                 ;; (wasm/module mem import… entry [invoke-d0 … d3] [(wasm/typed sigs raws)])
+  (let [nf0 (cu/form-count form)                                 ;; (wasm/module mem import… entry [invoke-d0 … d3] [(wasm/typed sigs raws calls)])
         ;; THE INSTANCES (U2 step 4 piece 2): a trailing `(wasm/typed sigs raws)` part (vs.wasm.backend/uni-module) — the
         ;; def's typed signatures, written by runtime_abi.vs THE INSTANCES' writers as wuni-module-for-bytes writes them, each
         ;; instance's body THE RAW INSTANCE's form where raws has one (typed-bodies!), else the boxing adapter
         tp? (head? (cu/form-nth form (- nf0 1)) 'wasm/typed)
         ts (if tp? (cu/form-nth (cu/form-nth form (- nf0 1)) 1) [])
         raws (if (and tp? (> (cu/form-count (cu/form-nth form (- nf0 1))) 2)) (cu/form-nth (cu/form-nth form (- nf0 1)) 2) [])
+        ;; THE TYPED CALLS (U2 step 5a): the part's calls — u.t:<sig> imported after the callee table's imports, their functypes
+        ;; after the instances' (runtime_abi.vs uni-typed-calls), so $entry is after them (efi)
+        cs (if (and tp? (> (cu/form-count (cu/form-nth form (- nf0 1))) 3)) (cu/form-nth (cu/form-nth form (- nf0 1)) 3) [])
         nf (if tp? (- nf0 1) nf0)
         mem (cu/form-nth form 1)
         _ (when (not (and (head? mem 'wasm/import) (= (cu/form-nth mem 1) 'env/memory))) (refuse! "the memory import first"))
@@ -1269,6 +1288,7 @@
         inv (invoke-parts? form ei nf)
         imps (cu/form-range-from 2 ei (fn [i] (import-row (cu/form-nth form i))))
         nimp (cu/form-count imps)
+        efi (+ nimp (count cs))
         dfn (cu/form-nth form ei)
         _ (when (not (and (head? dfn 'wasm/defn) (= (cu/form-nth dfn 1) 'entry))) (refuse! "the entry defn last"))
         pv (cu/form-nth dfn 3)
@@ -1282,7 +1302,7 @@
         ln (cu/form-concat (cu/form-range arity (fn [i] (cu/form-nth pv (* 3 i)))) (cu/form-range nl (fn [i] (cu/form-nth decls (* 4 i)))))
         fs (cu/form-conj (cu/form-map (fn [r] (cu/form-nth r 0)) imps) 'entry)
         fr (cu/form-conj (cu/form-range nimp (fn [i] (let [r (cu/form-nth imps i)] (cu/dsl-list3 i (cu/form-nth r 1) (cu/form-nth r 2)))))
-                         (cu/dsl-list3 nimp (cu/form-repeat arity :i32) :i32))
+                         (cu/dsl-list3 efi (cu/form-repeat arity :i32) :i32))
         st (cu/dsl-list5 mb lt ln fs fr)
         wide? (or (> arity 7) (cu/form-some (fn [r] (>= (cu/form-count (cu/form-nth r 1)) 8)) imps))]   ;; ra/wuni-entry-typeidx
     (loop [i 0]                                          ;; the let's inits: vs-to-wat writes a zero one as nothing
@@ -1290,8 +1310,8 @@
         (when (not (= (cu/form-nth decls (+ (* 4 i) 3)) 0)) (refuse! "a local with a non-zero init"))
         (recur (inc i))))
     (wb/header mb)
-    (ra/wuni-type-section-t mb wide? ts)
-    (let [ipos (wb/wuni-import-section-begin mb (+ nimp 1))]
+    (ra/wuni-type-section-t mb wide? ts cs)
+    (let [ipos (wb/wuni-import-section-begin mb (+ (+ nimp 1) (count cs)))]
       ;; wb/import-mem's bytes, the names written in place (name!): kind 2, limits flags shared + has-max, min, max
       (name! mb "env") (name! mb "memory")
       (wb/wasm-buffer-byte mb 0x02) (wb/wasm-buffer-byte mb 0x03)
@@ -1304,6 +1324,7 @@
             (wb/wasm-buffer-byte mb 0x00)
             (wb/wasm-buffer-uleb mb (sig-typeidx (cu/form-nth r 1) (cu/form-nth r 2))))
           (recur (inc i))))
+      (ra/typed-call-imports! mb cs (+ (if wide? 11 9) (count ts)))   ;; THE TYPED CALLS, after the callee table's
       (wb/wuni-import-section-end mb ipos))
     (if (> (count ts) 0)   ;; THE INSTANCES' functions after the frame's own, their types from the table's count
       (wb/func-section-many mb (ra/typed-fidx (if inv
@@ -1317,16 +1338,16 @@
                                                (sig-typeidx (cu/form-repeat 2 :i32) :i32) (sig-typeidx (cu/form-repeat 3 :i32) :i32)
                                                (sig-typeidx (cu/form-repeat 4 :i32) :i32) (sig-typeidx (cu/form-repeat 5 :i32) :i32)))
         (wb/func-section-many mb (cu/dsl-list1 (sig-typeidx (cu/form-repeat arity :i32) :i32)))))
-    (cond (> (count ts) 0) (ra/typed-export-section mb nimp inv ts)
-          inv (invoke-exports! mb nimp)
-          :else (wb/export-func-at mb nimp))
+    (cond (> (count ts) 0) (ra/typed-export-section mb efi inv ts)
+          inv (invoke-exports! mb efi)
+          :else (wb/export-func-at mb efi))
     (let [positions (jw/wuni-code-begin mb (cu/form-range-from arity (cu/form-count lt) (fn [i] (vt-byte (cu/form-nth lt i)))))]
       (if lets?                                          ;; vs-to-wat parses an fn's body with no hint
         (do! st body0 2 nil (cu/dsl-list0))
         (enc! st body0 nil (cu/dsl-list0)))
       (jw/wuni-code-end mb positions)
-      (when inv (invoke-bodies! mb positions nimp arity))
-      (typed-bodies! st dt arity positions nimp (if inv 5 1) ts raws))   ;; THE INSTANCES' bodies (none: nothing)
+      (when inv (invoke-bodies! mb positions efi arity))
+      (typed-bodies! st dt arity positions efi (if inv 5 1) ts raws))   ;; THE INSTANCES' bodies (none: nothing)
     :emitted))
 
 ;; ══ REGION a kernel port's defn (U4.4-S1, THE FOLD) ══════════════════════════════════════════════════════════════════

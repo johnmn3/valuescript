@@ -27,3 +27,12 @@
       (jw/w5-frame-def-set! (jw/wasm-intern-str "vs.user/u2-frame-def-g") nil)
       (is (nil? (deref jw/w5-unboxed-def))))
     (jw/w5-unboxed-install! old)))
+
+(def mb0 (atom 0))
+
+(deftest a-frame-naming-its-def-clears-the-typed-calls
+  (testing "THE TYPED CALLS' table a gapped frame left: the next frame's naming clears it (U2 step 5a)"
+    (jw/w5-typed-calls-set! mb0 31 [[["long" "long"] "long"]] "vs.user/caller")
+    (is (some? (jw/w5-typed-calls-of mb0)))
+    (jw/w5-frame-def-set! -1 nil)
+    (is (nil? (jw/w5-typed-calls-of mb0)))))

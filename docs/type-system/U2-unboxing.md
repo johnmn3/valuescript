@@ -334,8 +334,27 @@ LINK):
     `w5-emit-box-local`. An `any` result is the handle either way. The site is noted as a `typed-call` row.
   - The wext frame is not a rung frame (`w5-rung-mt` answers -1 there), so a long or double param matches no
     argument. In that frame today only a signature whose params are all `any` can match. The rung context (tag 0
-    continuing raw) is the uni frame's; its named calls (`w5-emit-uni-call` and `backend.vs`'s twin) keep `u.d<n>`
-    as written.
+    continuing raw) is the uni frame's (below).
+- As written (step 5a, 2026-12-12 7:00-7:30 AM ET), the same site in the uni frame, both routes
+  (`runtime_abi.vs` `wuni-module-for-bytes`; `vs.wasm.backend` `uni-module`, written by `vs.wasm.encode`
+  `write-uni-module!`):
+  - The same pre-scan. `uni-typed-calls` keeps the signatures whose functypes (n + 6 bytes each) fit the one-byte type
+    section beside the table (66 B, or 91 B wide) and the instances' functypes.
+  - One `u.t:<sig>` import each after `r.cy`, at `hfi + 6 + k`; their functypes after the instances'
+    (`typed-call-ft!`, the bytes of `typed-call-functypes`, written in place by `wuni-type-section-t`). `$entry`, its
+    export and the self-call index move by their count. The hold legs keep their indices.
+  - The frame table is set before the body is walked and cleared after the instances, so THE RAW INSTANCE's body
+    calls typed as `$entry` does. The backend's table names the backend's own buffer. The encode route carries the
+    signatures as the third item of the `(wasm/typed sigs raws calls)` part and each site as
+    `(wasm/typed-call park fi sig arg… noff)`; `write-uni-module!` writes the imports after the callee table's, so
+    they never count toward its wide test.
+  - `w5-emit-uni-call` and `d-emit-uni-call` ask `w5-typed-site` after the str door's raw long, before the argument
+    literal. The site answers the handle in every context: a boxed context takes it as is; a rung context reads it as
+    it reads any named call's answer. Tag 0 continuing raw in a rung context is step 5b, which waits on C's ruling on
+    tag 1 there (in/u2.md 6:51 AM ET: the node's own row over the boxed operands would call the callee again).
+  - Every frame that names its def clears the table (`w5-frame-def-set!`). A frame that gaps leaves its table naming
+    its buffer; the scope unwind frees that buffer, and the next try's fresh one can be minted at the same address.
+  - Dormant until unit 1's `ty-env` writer lands (`ty-typed-sigs` answers []): measured by compile checks and pins only.
 - A protocol call `(m t a…)` whose receiver's `(tt/slot-type …)` is a struct with `(tt/struct-impl …)` is emitted as a
   direct call of that impl, through its typed entry or its template (P4b §6 (a), "a protocol method on a type the frame
   proves"). **DROPPED for this unit** (C 2026-12-12 1:20 AM ET; open point 7). Step 5 read it (2026-12-12, about 1:00 AM
@@ -623,9 +642,9 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
 | `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
 | `u2_instances_test.vs` | TS-U2.14 | THE INSTANCES' writers: `the-functypes` — a signature's functype (params at their valtypes) -> (i32, the result's), the bytes they add · `the-function-section` — the frame's own type indices, then one per signature · `the-exports` — `fn$t<k>` after `$entry` and after the row's four entries · `the-instance-body` — the boxing adapter's bytes | step 4 piece 2; red on the shipped pair: walled, its 22 unresolved callees this piece's writers (measured 2026-12-12 5:45 AM ET); green needs a pair carrying them |
-| `u2_frame_def_test.vs` | TS-U2.16 | THE FRAME'S DEF: `a-frame-over-a-def-names-it` — `w5-frame-def-set!` names a def's `^:unboxed` claim (and no slot-facts name or instances for an init that is not a fn literal); a frame over no def (nid -1) clears all three; an unclaimed def has no claim | steps 2/4/6; red until a pair carries it |
+| `u2_frame_def_test.vs` | TS-U2.16 | THE FRAME'S DEF: `a-frame-over-a-def-names-it` — `w5-frame-def-set!` names a def's `^:unboxed` claim (and no slot-facts name or instances for an init that is not a fn literal); a frame over no def (nid -1) clears all three; an unclaimed def has no claim · `a-frame-naming-its-def-clears-the-typed-calls` — the typed calls' table a gapped frame left is cleared (step 5a) | steps 2/4/5a/6; red until a pair carries it |
 | `u2_raw_instance_test.vs` | TS-U2.17 | THE RAW INSTANCE: `the-qualifying-signatures` — `w5-typed-raw-slots` answers a sig's long params' slots when they are exactly the frame's guarded longs, none for an any param the frame guards, an unguarded long, a double param, an unguarded frame or a string edge · `the-watch` — a read of a watched slot is noted, another slot's is not, none without a watch · `the-slots-of-a-frame` — `w5-typed-raw-slots-of` answers the first qualifying sig's slots, none for no qualifying sig or no sig · `a-rewind-drops-the-tail` — `wasm-buffer-rewind` sets the length back and the next byte lands where the dropped one was | step 4; red until a pair carries it |
-| `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none | step 4 1d; red until a pair carries it |
+| `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none · `the-uni-call-functypes` — the same functypes written in place, n + 6 bytes · `the-uni-type-section` — the uni table, then the instances', then the typed calls' functypes · `the-uni-fit` — beside the narrow table's 66 B · `the-uni-imports` — `u.t:<sig>`'s import bytes | step 4 1d, step 5a; red until a pair carries it |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and

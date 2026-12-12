@@ -455,6 +455,45 @@
         (vs.jit.wasm-builder/wasm-buffer-byte mb (typed-vt (nth s 1))))
       (recur (inc k))))
   :ok)
+;; THE TYPED CALLS in the uni frame (U2 step 5a, §2.2 (d)): the functypes of the signatures it calls through u.t:<sig>,
+;; written in place after the instances' (typed-call-functypes' rows as bytes: the params at their valtypes, the name leaf
+;; i32 last, -> (i32 the tag, the result's valtype)), n + 6 bytes a signature; their imports (typed-call-imports!) after
+;; r.cy; the signatures themselves (uni-typed-calls) those that fit the one-byte type section beside the table and the
+;; instances' functypes (typed-call-fit). Both routes write them: wuni-module-for-bytes and vs.wasm.encode/write-uni-module!
+(defn typed-call-ft-size
+  "the bytes the typed-call functypes of sigs add to a type section: n + 6 each"
+  [sigs]
+  (loop [k 0 s 0] (if (< k (count sigs)) (recur (inc k) (+ s (+ 6 (count (nth (nth sigs k) 0))))) s)))
+(defn typed-call-ft!
+  "the typed-call functypes of sigs written in place, typed-call-ft-size bytes"
+  [mb sigs]
+  (loop [k 0]
+    (when (< k (count sigs))
+      (let [s (nth sigs k) ps (nth s 0)]
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0x60)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (count ps) 1))
+        (loop [i 0] (when (< i (count ps)) (vs.jit.wasm-builder/wasm-buffer-byte mb (typed-vt (nth ps i))) (recur (inc i))))
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f)   ;; the name leaf
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 2)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f)   ;; the tag
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (typed-vt (nth s 1))))
+      (recur (inc k))))
+  :ok)
+(defn typed-call-imports!
+  "the u.t:<sig> import of each of sigs, its type index tbase + k (the first typed-call functype's index: the table's count
+   and the instances')"
+  [mb sigs tbase]
+  (loop [k 0]
+    (when (< k (count sigs))
+      (vs.jit.wasm-builder/import-func mb (ra-u) (vs.jit-wasm/w5-typed-call-field (nth sigs k)) (+ tbase k))
+      (recur (inc k))))
+  :ok)
+(defn uni-typed-calls
+  "the signatures the uni frame over irfn imports u.t:<sig> for: the def's own fn's callees' (vs.jit-wasm/w5-typed-call-sigs,
+   [] for any other fn) that fit its type section (wide?: the wide table's 91 content bytes, else 66) beside the instances'
+   functypes of ts"
+  [irfn wide? ts]
+  (typed-call-fit (vs.jit-wasm/w5-typed-call-sigs irfn) (+ (if wide? 91 66) (typed-ft-size ts))))
 (defn typed-fidx
   "the function section's type indices: the frame's own (`own`, any indexed seq), then tbase + k for signature k (tbase:
    the first typed functype's index, the frame's own table's count)"
@@ -1043,11 +1082,12 @@
   (loop [i 0] (when (< i k) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f) (recur (inc i))))
   (vs.jit.wasm-builder/wasm-buffer-byte mb 1)
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f))
-;; wuni-type-section-t: the same, THE INSTANCES' functypes after the table (typed-ft!; ts [] writes the table alone)
-(defn wuni-type-section-t [mb wide? ts]
+;; wuni-type-section-t: the same, THE INSTANCES' functypes after the table (typed-ft!), then THE TYPED CALLS' (U2 step 5a,
+;; typed-call-ft!: the signatures the frame imports u.t:<sig> for, uni-typed-calls); ts and cs [] write the table alone
+(defn wuni-type-section-t [mb wide? ts cs]
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x01)             ;; section id: type
-  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (if wide? 91 66) (typed-ft-size ts)))   ;; content size (1 count byte + the entries)
-  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (if wide? 11 9) (count ts)))  ;; functype count
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (+ (if wide? 91 66) (typed-ft-size ts)) (typed-call-ft-size cs)))   ;; content size (1 count byte + the entries)
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (+ (if wide? 11 9) (count ts)) (count cs)))  ;; functype count
   (-wuni-ft-i32n mb 0)                              ;; 0 ()→i32
   (-wuni-ft-i32n mb 1)                              ;; 1 (i32)→i32
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x60)             ;; 2 (f64)→i32
@@ -1060,8 +1100,9 @@
       (-wuni-ft-i32n mb k)
       (recur (inc k))))
   (typed-ft! mb ts)                                 ;; THE INSTANCES' functypes, from 11 (wide) or 9
+  (typed-call-ft! mb cs)                            ;; THE TYPED CALLS' functypes, after the instances'
   :ok)
-(defn wuni-type-section [mb wide?] (wuni-type-section-t mb wide? []))
+(defn wuni-type-section [mb wide?] (wuni-type-section-t mb wide? [] []))
 
 ;; uni $entry arity → typeidx: the uni frame admits 0-7 params (e.g. ir.vs vs-hash-field has 7), the
 ;; wider ones needing no extra import, just the wider $entry functype above. A named call of up to 6 args
@@ -1173,7 +1214,13 @@
         ;; that arm gaps in this frame (a standalone uni module has no const/fn-table env). Appended LAST
         ;; (after u.d7/d8).
         gv? (vs.jit-wasm/w5-body-has-valsym fn)
-        gvbase (+ w7base (if w7? 2 0))]
+        gvbase (+ w7base (if w7? 2 0))
+        wide? (or w7? (> arity 7))   ;; the wide type table: u.d7/u.d8 imported, or $entry takes 8 or 9 params
+        ;; THE TYPED CALLS (U2 step 5a, §2.2 (d)): the signatures the def's body calls typed, those whose functypes fit the
+        ;; one-byte type section (uni-typed-calls); [] for any other fn. Imported after r.cy, so $entry is the old index +
+        ;; their count (efi); the hold legs keep theirs (hfi = gvbase + gv?)
+        cs (uni-typed-calls fn wide? ts)
+        efi (+ (+ gvbase (if gv? 1 0) 6) (count cs))]
     (if (or (< tidx 0) (not (vs.jit-wasm/w4-params-dense? fn)))
       (vs.jit-wasm/emit-gap)                            ;; arity>9 / non-dense params → gap
       (do
@@ -1190,9 +1237,9 @@
         ;; ALL imports including every conditional block. It MUST match the $entry funcidx at
         ;; export-func-at below: a self-call aimed at an import instead leaves args on the
         ;; stack ("fallthru found N"). Only w5-emit-self-call reads it.
-        (vs.jit-wasm/mark-self-funcidx mb (+ gvbase (if gv? 1 0) 6))   ;; $entry funcidx (after … + call7/8 + h.V + the 2 binding-site holds + the 4 scope legs)
+        (vs.jit-wasm/mark-self-funcidx mb efi)   ;; $entry funcidx (after … + call7/8 + h.V + the 2 binding-site holds + the 4 scope legs + the typed calls)
         (vs.jit.wasm-builder/header mb)
-        (wuni-type-section-t mb (or w7? (> arity 7)) ts)   ;; +2 functypes when u.d7/u.d8 import or $entry takes 8 or 9 params
+        (wuni-type-section-t mb wide? ts cs)   ;; +2 functypes when u.d7/u.d8 import or $entry takes 8 or 9 params; the instances', the typed calls'
         ;; WIDE import framing (5-byte padded-LEB size): the section exceeds the
         ;; 127B single-byte cap. u.d5/u.d6 sit after u.tr and reuse the arity-6/7
         ;; functypes 7/8 the $entry path declares.
@@ -1200,7 +1247,7 @@
         ;; (r.so r.sc r.ss, L24). The legs were added below without this count (gvbase + 3): THE LINK read three imports
         ;; fewer than the section held, so $entry's funcidx named a function past the table and lk_prog's type lookup
         ;; (boot.vs lk_tptr) read garbage — MEASURED 2026-10-24: every VS_UNI_FRAME=bytes compile faulted in _start → link
-        (let [ipos (vs.jit.wasm-builder/wuni-import-section-begin mb (+ gvbase 7 (if gv? 1 0)))]   ;; + r.cy (L24 K7)
+        (let [ipos (vs.jit.wasm-builder/wuni-import-section-begin mb (+ (+ gvbase 7 (if gv? 1 0)) (count cs)))]   ;; + r.cy (L24 K7) + the typed calls
           (vs.jit.wasm-builder/import-mem  mb (ra-env) (ra-memory) 1 32768)
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-bi) 1)   ;; 0 box_i32 (i32)→i32      [host-interop 0-8]
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-bf) 2)   ;; 1 box_f64 (f64)→i32
@@ -1340,13 +1387,16 @@
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-sc) 3)     ;; r.sc (v,s)→v  the form's value kept, s tossed [hfi+3]
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-ss) 4)     ;; r.ss (c,old,new)→new the frame-store rule  [hfi+4]
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-cy) 4)     ;; r.cy (s,j,v)→v      a loop's carry (L24 K7) [hfi+5]
+          (typed-call-imports! mb cs (+ (if wide? 11 9) (count ts)))   ;; THE TYPED CALLS: u.t:<sig> at hfi+6+k, functype after the instances'
           (vs.jit.wasm-builder/wuni-import-section-end mb ipos))
-        (vs.jit.wasm-builder/func-section-many mb (typed-fidx [tidx] (if (or w7? (> arity 7)) 11 9) ts))  ;; $entry : (i32^arity)→i32, then THE INSTANCES
-        (if (> (count ts) 0) (typed-export-section mb (+ gvbase (if gv? 1 0) 6) false ts) (vs.jit.wasm-builder/export-func-at mb (+ gvbase (if gv? 1 0) 6)))  ;; $entry funcidx (after … + rdc + cursor + eq + call7/8 + h.V + the binding-site holds + the scope legs)
+        (vs.jit.wasm-builder/func-section-many mb (typed-fidx [tidx] (if wide? 11 9) ts))  ;; $entry : (i32^arity)→i32, then THE INSTANCES
+        (if (> (count ts) 0) (typed-export-section mb efi false ts) (vs.jit.wasm-builder/export-func-at mb efi))  ;; $entry funcidx (after … + rdc + cursor + eq + call7/8 + h.V + the binding-site holds + the scope legs + the typed calls)
         ;; WIDE code framing (5-byte padded-LEB sizes) so a >127B body emits.
         (vs.jit-wasm/wuni-mark-scan-base mb fn)         ;; scan arm scratch-local base (no-scan body: harmless)
         (vs.jit-wasm/wuni-mark-numbox-scratch mb fn)    ;; numbox f64 scratch index (the LAST declared local)
         (vs.jit-wasm/mark-refslot-nilnorm mb true) ;; nullable-ref slots normalize NIL → 0
+        ;; the frame table the named-call arm reads (vs.jit-wasm/w5-typed-site), cleared after the instances
+        (vs.jit-wasm/w5-typed-calls-set! mb (+ gvbase (if gv? 1 0) 6) cs (vs.jit-wasm/w5-typed-caller fn))
         (let [lbytes (vs.jit-wasm/wuni-local-bytes mb fn)
               positions (vs.jit-wasm/wuni-code-begin mb lbytes)]
           ;; fn-level tail recur (recur to the params, not inside an explicit loop)
@@ -1388,7 +1438,8 @@
                       (do (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host)) false)))]
               (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
               (vs.jit-wasm/wuni-code-end mb positions)
-              (uni-typed-bodies mb [fn fenv0 fenv sc lbytes] rs noted positions (+ gvbase (if gv? 1 0) 6) ts))))
+              (uni-typed-bodies mb [fn fenv0 fenv sc lbytes] rs noted positions efi ts)
+              (vs.jit-wasm/w5-typed-calls-set! nil 0 [] nil))))   ;; the instances walked: no other frame reads the table
         :emitted))))
 
 ;; ── wuni-module-for — the UNI frame, through the IR -> DSL backend ──────────────

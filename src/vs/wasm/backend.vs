@@ -291,7 +291,11 @@
         gv? (or (jw/w5-body-has-valsym irfn) (and cl? (true? (__vs-session-exec?))))
         gvbase (+ w7base (if w7? 2 0))
         hfi (+ gvbase (if gv? 1 0))   ;; r.h (the binding-site hold, jit_wasm.vs THE BINDING-SITE HOLDS); r.l = hfi + 1; then the three scope legs (L24)
-        self (+ hfi 6)]   ;; after the holds and the four scope legs (L24 K7: r.cy)
+        ;; THE INSTANCES (U2 step 4): the def's typed signatures; THE TYPED CALLS (U2 step 5a): those its body calls typed that
+        ;; fit the one-byte type section (ra/uni-typed-calls), imported after r.cy at hfi + 6 + k, so $entry is after them
+        ts (jw/w5-typed-def-sigs irfn)
+        cs (ra/uni-typed-calls irfn (or w7? (> arity 7)) ts)
+        self (+ (+ hfi 6) (count cs))]   ;; after the holds, the four scope legs (L24 K7: r.cy) and the typed calls
     (when (not (and (>= tidx 0) (jw/w4-params-dense? irfn)))
       (gap! "wuni-module-for: arity past 9 or non-dense params (a frame the UNI frame never takes)"))
     (let [mb (wb/wasm-buf-new)]
@@ -316,6 +320,7 @@
       (jw/wuni-mark-scan-base mb irfn)
       (jw/wuni-mark-numbox-scratch mb irfn)
       (jw/mark-refslot-nilnorm mb true)
+      (jw/w5-typed-calls-set! mb (+ hfi 6) cs (jw/w5-typed-caller irfn))   ;; the frame table jw/w5-typed-site reads, cleared after the raws
       (let [a (base-imports)
             a (if mc? (imp+ a "u" "mc" 4) a)
             a (if r1? (imp+ a "u" "r1" 5) a)
@@ -363,9 +368,8 @@
             ps (if (and sc rec?) (jw/w5-fn-cx-positions env0 pslots) (jw/-vempty))
             cxf (and sc rec? (jw/w5-fn-cx? mb env0 (jw/-vcount ps)))
             env (jw/w5-fn-sc-env-for mb env0 sc cxf pslots ps (jw/ir-body irfn))   ;; THE LAZY MARK: d-sc-open below decides alike
-            ;; THE INSTANCES (U2 step 4): the def's typed signatures; THE RAW INSTANCE watches the rung body's walk for the
+            ;; THE INSTANCES (U2 step 4; ts above): THE RAW INSTANCE watches the rung body's walk for the
             ;; guarded longs' slots when a signature qualifies (jw/w5-typed-raw-slots-of), and reuses its parts (gp)
-            ts (jw/w5-typed-def-sigs irfn)
             rs (jw/w5-typed-raw-slots-of env ts)
             gp (if (and (not rec?) (jw/w5-guarded? env)) (d-guarded-parts cx irfn env rs) nil)
             body0 (cond
@@ -400,6 +404,7 @@
                                           (fn [b] (if (> nl 0) (cu/dsl-list3 'wasm/let locals b) b)))]
                        (recur (inc k) (conj v (if (nil? r) 0 r))))
                      v))
+            _ (jw/w5-typed-calls-set! nil 0 [] nil)   ;; the body and the raws walked: no other frame reads the table
             n (cu/form-count imps)
             m (loop [i 0 m (cu/acc+ (cu/acc+ (cu/acc) 'wasm/module) (cu/dsl-list6 'wasm/import 'env/memory :memory 1 32768 :shared))]
                 (if (< i n)
@@ -407,13 +412,14 @@
                     (recur (inc i) (cu/acc+ m (cu/dsl-list5 'wasm/import (isym r) (cu/form-nth t 0) :- (cu/form-nth t 1)))))
                   m))]
         ;; THE INSTANCES (U2 step 4 piece 2; runtime_abi.vs THE INSTANCES): the def's typed signatures as a trailing
-        ;; `(wasm/typed sigs raws)` part, which vs.wasm.encode/write-uni-module! writes through the byte frame's own writers
-        ;; (the functypes, functions, exports and bodies wuni-module-for-bytes writes), each instance's body THE RAW
-        ;; INSTANCE's form where raws has one, else the boxing adapter; none for any other fn
+        ;; `(wasm/typed sigs raws calls)` part, which vs.wasm.encode/write-uni-module! writes through the byte frame's own
+        ;; writers (the functypes, functions, exports and bodies wuni-module-for-bytes writes), each instance's body THE RAW
+        ;; INSTANCE's form where raws has one, else the boxing adapter; calls THE TYPED CALLS' signatures (U2 step 5a), their
+        ;; imports and functypes after the instances'; none for a fn with neither
         (let [a (invoke-defns (cu/acc+ m (cu/dsl-list5 'wasm/defn 'entry {:export "$entry" :return :i32} params
                                                        (if (> nl 0) (cu/dsl-list3 'wasm/let locals body) body)))
                               arity)]
-          (cu/acc-list (if (> (count ts) 0) (cu/acc+ a (cu/dsl-list3 'wasm/typed ts raws)) a)))))))
+          (cu/acc-list (if (or (> (count ts) 0) (> (count cs) 0)) (cu/acc+ a (cu/dsl-list4 'wasm/typed ts raws cs)) a)))))))
 
 
 ;; ══ REGION constants ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -4550,6 +4556,29 @@
                              noff (jw/wu-fi-d3))
                  host-type)))))
 
+(defn d-emit-typed-call
+  "jw/w5-emit-typed-call (THE TYPED CALL, U2 step 5a, §2.2 (d)): u.t:<sig> at import fi over the arguments raw at the
+   signature's valtypes (a long / double param's argument d-emit-rung at its class, an any param's a slab offset) and the
+   name leaf last — `(wasm/typed-call l<p> fi sig arg… noff)`, which vs.wasm.encode writes as the arguments, `call fi` and
+   the payload set into the park l<p> (jw/w5-typed-park), the tag left on the stack; then tag 1 the payload's low word (the
+   handle), tag 0 the scalar boxed once (d-box-local, under the ^:unboxed claim's refusal); an any result the handle
+   whatever the tag. The site noted as its record's typed-call row -> [form mt]"
+  [cx node env sig fi noff]
+  (let [mb (cx-mb cx) ps (nth sig 0) r (nth sig 1) lp (lsym (jw/w5-typed-park mb env sig))
+        args (cu/form-range (count ps)
+                            (fn [i] (let [t (nth ps i) a (jw/call-arg node i)]
+                                      (cond (= t "long") (d-emit-rung cx a env 0xF2)
+                                            (= t "double") (d-emit-rung cx a env 0xF3)
+                                            :else (d-host-operand cx a env)))))
+        tc (cu/dsl-list* 'wasm/typed-call (cu/form-concat (cu/dsl-list3 lp fi sig) (cu/form-conj args noff)))
+        form (if (or (= r "long") (= r "double"))
+               (cu/dsl-list6 'wasm/if :- :i32 tc
+                             (cu/dsl-list2 'wasm/i32-wrap-i64 (if (= r "double") (cu/dsl-list2 'wasm/i64-reinterpret-f64 lp) lp))
+                             (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
+               (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
+    (jw/w5-typed-call-note! (nth (jw/w5-typed-calls-of mb) 3) (jw/uni-callee-name node) sig)
+    (cu/pair form host-type)))
+
 ;; skeleton of jw/w5-emit-uni-call — arms gap until ported (vs/toolchain/dsl-skeleton.py)
 (defn d-emit-uni-call
   [cx node env]
@@ -4565,6 +4594,9 @@
         ;; THE STR DOOR'S RAW LONG (jw/w5-str2-long?): the door's number a rung long, its words raw to rt-str2-door-l
         (jw/w5-str2-long? node env)
           (d-emit-str2-long cx node env)
+        ;; THE TYPED CALL (jw/w5-typed-site, U2 step 5a): a callee instance the arguments match, its signature imported
+        (some? (jw/w5-typed-site mb node env))
+          (let [ts (jw/w5-typed-site mb node env)] (d-emit-typed-call cx node env (nth ts 0) (nth ts 1) noff))
         ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
         (> (jw/w5-kvlit-k node) 0)
           (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]

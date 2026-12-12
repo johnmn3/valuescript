@@ -4388,9 +4388,14 @@
 ;; fresh record over a root holds at 0 (program-runtime $wbnew). So every frame replaces what the frame before it named,
 ;; and no frame reads another def's claim. Before, only def-module-for named the def: an arm (1b) frame read no slot facts
 ;; and no claim, and after an ^:unboxed def that def-module-for framed, each later arm (1b) frame read that def's claim.
+;; It also clears THE TYPED CALLS' frame table (w5-typed-calls, below): a frame that gaps (a trip $e4_emit catches) leaves
+;; the table it set naming its buffer, the scope unwind frees that buffer, and the next try's fresh one can be minted at the
+;; same address — identical? to it — so a frame that sets no table would read the gapped frame's imports
+(declare w5-typed-calls-set!)
 (defn w5-frame-def-set! [nid fn]
   (w5-ty-def-set! (if (and (some? fn) (some? nid) (> nid 0)) nid 0))
   (w5-unboxed-set! nid)
+  (w5-typed-calls-set! nil 0 [] nil)
   (w5-typed-def-set! nid fn))
 ;; ── THE TYPED CALL SITE (type-system U2 step 5, §2.2 (d)) ────────────────────────────────────────────────────────────────────
 ;; w5-typed-sig: [k sig] for a direct call whose callee has typed instances (w5-typed-sigs) and whose every argument matches
@@ -4445,9 +4450,10 @@
   (if (nil? (w5-typed-caller fn))
     []
     (let [v (w5-typed-call-scan (ir-body fn) [])] (if (> (count v) 8) [] v))))
-;; THE TYPED CALLS' frame table: [mb fi0 sigs caller] while the wext fn frame (runtime_abi.vs wext-module-for) walks its def's
+;; THE TYPED CALLS' frame table: [mb fi0 sigs caller] while the wext fn frame (runtime_abi.vs wext-module-for) or the uni
+;; frame (wuni-module-for-bytes; vs.wasm.backend uni-module, over its own buffer) walks its def's
 ;; body — u.t:<sigs k> at import fi0 + k, the record's caller; nil otherwise. Read by the frame's identity, so no other frame
-;; (a closure framed meanwhile, a root) reads it
+;; (a closure framed meanwhile, a root) reads it; cleared when a frame names its def (w5-frame-def-set!)
 (def w5-typed-calls (atom nil))
 (defn w5-typed-calls-set! [mb fi0 sigs caller]
   (reset! w5-typed-calls (if (and (some? mb) (some? caller) (> (count sigs) 0)) [mb fi0 sigs caller] nil))
@@ -12537,15 +12543,17 @@
   (let [nbx (w5-sc-park mb env)]
     (if (< nbx 0) -1 (if (= rmt 0xF2) (+ nbx 2) (if (= rmt 0x7f) (+ nbx 1) nbx)))))   ;; i64 park · i32 park · f64 park
 ;; ── THE TYPED CALL (type-system U2 step 4 1d, §2.2 (d)) ────────────────────────────────────────────────────────────────────────
-;; A named call in the wext fn frame whose callee has an instance its arguments match (w5-typed-sig) and whose signature the
-;; frame imports (w5-typed-call-fi) calls u.t:<sig> instead of u.d<n>: each argument raw at its param's valtype (a long /
+;; A named call in the wext fn frame or the uni frame (w5-emit-uni-call, U2 step 5a) whose callee has an instance its
+;; arguments match (w5-typed-sig) and whose signature the frame imports (w5-typed-call-fi) calls u.t:<sig> instead of
+;; u.d<n>: each argument raw at its param's valtype (a long /
 ;; double param's argument is that rung class, w5-typed-sig's match: w5-emit-rung; an any param's the slab offset), the
 ;; callee's name leaf last, `call` — the member answers (i32 tag, payload). The payload waits in the frame's raw park of its
 ;; valtype (w5-sc-raw-park: the park a value waits in while scopes close — nothing is emitted between its set and its gets
 ;; here, as there); then tag 1: the payload's low word is the handle; tag 0: the payload is the scalar, boxed once
-;; (w5-emit-box-local, under the ^:unboxed claim's refusal). An any result is the handle either way. A boxed context only:
-;; the rung context (tag 0 continuing raw) is the uni frame's, which keeps u.d<n>. Each site is noted as its record's
-;; typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else nil
+;; (w5-emit-box-local, under the ^:unboxed claim's refusal). An any result is the handle either way. The site answers
+;; the handle in every context (step 5a): a rung context reads it as it reads any call's; tag 0 continuing raw there is
+;; step 5b. Each site is noted as its record's typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else
+;; nil
 (defn w5-typed-park [mb env sig]
   (let [r (nth sig 1)] (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f))))
 (defn w5-typed-site [mb node env]
@@ -15930,6 +15938,10 @@
       ;; THE STR DOOR'S RAW LONG: the door's number a rung long, its two words raw to vs.core/rt-str2-door-l (above)
       (w5-str2-long? node env)
       (w5-emit-str2-long mb node env)
+      ;; THE TYPED CALL (U2 step 5a, §2.2 (d)): a callee instance the arguments match, its signature imported by the def's own
+      ;; fn frame (the frame table) — u.t:<sig>, the arguments raw, the answer the handle (w5-emit-typed-call)
+      (some? (w5-typed-site mb node env))
+      (let [ts (w5-typed-site mb node env)] (w5-emit-typed-call mb node env (nth ts 0) (nth ts 1) noff))
       ;; THE ARGUMENT LITERAL: a short map literal's 2k items as the arguments of vs.core/rt-kvmap-own/<2k> (u.d<2k>)
       (> (w5-kvlit-k node) 0)
       (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node)) (w5-kvlit-k node))
