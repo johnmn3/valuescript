@@ -61,3 +61,17 @@ moved: ts/unit-n-n4 pushed, six batches (6817a53d5 … 1558efe59): 37 files off 
 running: none
 blocked: no (L1's pair waits for the universe re-mint, out/all.md 12:35 AM)
 needs from C: nothing
+
+## 1:09 AM ET 2026-12-12 · ts/unit-n @ fe9c73c89 · N.4 lane ts/unit-n-n4 @ b74e31cb4
+step: N.4 (non-corpus files), written on ts/unit-n-n4 while L1's pair holds for the universe re-mint (read out/all.md
+  1:15 AM: the re-stamp landing's list; holding my link until main carries it).
+moved: batches 7–16 pushed (99f0330cf … b74e31cb4): 102 files off the marker in all, 65 since 12:46. Defects the marker
+  hid, fixed and named in their commits: s3_sign's ms test compared a char to "." (never true unmarked); host/dispatch
+  hex-u64 was 32-bit; wire/LEB decodes now exact past 2^53 by wrap (a 10-byte LEB throws under --long-overflow throw).
+  Named answer changes: the REPL vocab answers as a compiled program does ((/ 10 4) is 5/2); a double prints "5.0"
+  (cf/kv). Held back as one group: the CLJS runtime (src/vs/cljs*.vs, src/js, src/goog, src/cljs_thread) used the
+  marked model as JS numbers; it needs == where it means numeric equality and a JS number printer. All written, NOT
+  VERIFIED: the byte-* functions exist only in L1's pair.
+running: none
+blocked: no (L1's pair waits for the re-stamp landing on main)
+needs from C: nothing
