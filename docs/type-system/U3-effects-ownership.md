@@ -300,6 +300,37 @@ never unknown); reader.vs and analyzer.vs unchanged. `any` 2,381 → 2,338 and "
 change. The pin was corrected (`05317b7af`) and the tests re-run alone (r20, 1:03:48–1:05:55 AM ET): 240 passed, 0
 failed.
 
+**Amended 2026-12-12, 1:21 AM ET, before the source edit** (step 2; source only): an eleventh batch, 15 rows, so the
+roster has 257, with two changes beside the rows. It corrects my 1:18 AM check-in, which said core.vs's roster was at
+its end with only leaves of about 7 calls left: that understated what remained. r18's ranks 31–130 still held leaves I
+had skipped unread, with 10 to 17 readings, and a 61-reading name I had put out of reach. (1) `eo-call` reads a `js/`
+head whose name has no Clojure resolution as interop, `any` (analyzer.vs:9268). program_runtime.vs's ground rows bind
+some `js/kr.*` names to kernel leaves by name, the discriminator §25 used for `vs.core/` names. So a `js/` head whose
+spelling has a roster row reads that row; every other `js/` head stays `any`. The rows: 12 — `js/kr.runtime_deref`
+(ground row `kderef`: the atom's version read and kept by the open scope, `deref`'s reading); 1 —
+`js/kr.runtime_atom_p`, `js/kr.runtime_volatile_p` (`katomp` / `kvolp`: a tag test), `js/kr.runtime_box_i32`
+(`kboxi`: a number). `js/kr.runtime_cas_BANG` (`kcas`: the cell written, its third argument held, a boolean answered)
+has no class of that shape and stays out. (2) A class 30 for a leaf that throws its argument: the code `throw`'s own
+arm runs (analyzer.vs:9191: the throw label, the argument escapes, no answer); `vs.core/rt-rethrow` (`(wasm/throw f1gap
+e)`). The other rows: 24 — `vs.core/rt-strput` (`rt_strput`: `c`'s bytes copied into `r`'s buffer, a count
+answered); 28 — `vs.core/rt-arr-kind!`, `vs.core/rt-cons-mark!` (a word of the first argument written in place, the
+argument answered); 2 — `vs.core/list-peek-arm` (`lpeek`, as `peek`), `vs.core/__vs-amGetArm` (`k7amget`: a value or
+nil); 3 — `vs.core/__vs-hmKeysArm`, `vs.core/__vs-amKeysArm` (`k7keys`, as `keys`), `vs.core/__vs-setSeqArm`,
+`vs.core/__vs-listSeqArm` (`setseq` / `listseq`: a new vector of the items, as `seq`); 1 — `vs.core/__vs-amContains`
+(`k7kp`, as `contains?`). Not rows, read: `rt-lzv` (realizes a lazy seq's head: program code, as `rt-items`),
+`rt-ns-of` (interns into the intern table, a cell this vocabulary cannot name), `rt-afn` (`$pitems`, as `rt-items`),
+`rt-str-char-at` (a scalar or its third argument: no class answers that), `cons-rest`, `conj-slab-arm`, `u8`,
+`path-read`, `close`, `ir-type-key` (no body in the tree; the first two are `.unresolved-callees` rows), and core.vs's
+own `defn`s among ranks 31–130 (`line-view-vec`, `coll-node?`, `flat-map->map`, `-atom?`, … : forward references).
+Expected before the run, from r18's and r19's counts in the same scans: `kr.runtime_deref` 61, `__vs-amGetArm` 16,
+`rt-rethrow` 17, `rt-arr-kind!` 11, `rt-strput` 10, `__vs-hmKeysArm` 10, `__vs-setSeqArm` 9, `__vs-amKeysArm` 8,
+`__vs-amContains` 8, `rt-cons-mark!` 7, `__vs-listSeqArm` 7, `list-peek-arm` 6, and the three small `js/kr` names'
+4 text calls at about 1.0 a call: core.vs falls by about 174, from 3,592 to about 3,418, and by no less than 160 (r18's
+counts were read under the 211-row roster). The other three files call none of them: unchanged. Four new pins (69):
+`js/kr.runtime_deref` of a parameter (`effect 1 read-cell r:p0` · `own 1 b -> alias:0.@`, as `rt-atom-peek`'s);
+`rt-strput` (`effect 3 write-cell w:p0` · `own 3 b,b,b -> scalar`); `__vs-hmKeysArm` (`effect 1 alloc` · `own 1 c ->
+fresh`, as `rt-lix`'s); `rt-rethrow` (its effect line `effect 1 throw`, its parameter `:shared`). 245 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
