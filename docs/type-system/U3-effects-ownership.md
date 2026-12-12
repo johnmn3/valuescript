@@ -48,8 +48,9 @@ files' 181 assertions pass in the dev-image session (receipt §15), and the scan
 **Amended 2026-12-11, 8:55 PM ET**: the coordinator's harvest fix is merged into `ts/unit-3` (56be4a53352, pair
 f4717ea8c7e38ecb), and the harvest of the section's 210 records is red for a reason outside this unit: on that pair
 the harvest session runs out of its 2 GiB slab partway through `analyzer.vs`, and main's own `analyzer.vs` with one
-form touched fails the same way (receipt §16). No record of the section is committed; §3 step 2's status is otherwise
-unchanged.
+form touched fails the same way (receipt §16). The cause is boot.vs's (`ses_span_ins` claims a 1 MiB region at
+every bare defn); the coordinator's fix 9b5183930c2 lands in a pair, and this branch does not harvest analyzer.vs
+until it has. No record of the section is committed; §3 step 2's status is otherwise unchanged.
 
 ## 0. The unit
 

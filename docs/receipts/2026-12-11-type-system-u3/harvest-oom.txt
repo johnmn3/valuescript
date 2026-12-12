@@ -66,3 +66,18 @@ vs: this tree pins a newer records release than the installed one; `vs upgrade` 
 vs: preparing this install (once per install or upgrade; nothing is compiled)
 vs:   1/2 `vs -e` evaluator ... done (58 s)
 vs:   2/2 `vs` REPL start ... vs:   2/2 `vs` REPL start ... (cut off by the restart)
+
+## run 3, again: 8:55:24 PM ET — stopped at 9:00 PM ET by the coordinator's order, as its harvest began (the cause found:
+## ses_span_ins + ses_leaf's 1 MiB region a bare defn; receipt §16)
+start 20:55:24 ET
+118cc688a50
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/2 `vs -e` evaluator ... done (11 s)
+vs:   2/2 `vs` REPL start ... done (117 s)
+vs-aot: building module vs-build-5eb84b8ec1916c5a.wasm 70703d12a77b (key f57662a9818c) ahead of time
+vs-aot: emitted the universal C in 14013 ms
+vs-aot: vs-build-5eb84b8ec1916c5a.wasm: 1374 C files for linux-x86_64: 1333 from the object cache (0 from the pack), 41 to compile, 4 at a time
+vs-aot: vs-build-5eb84b8ec1916c5a.wasm: compiled in 30796 ms, linked in 3693 ms
+VS-BUILD stale set: 1 records in 1 files (09:00:02 PM ET)
+  corpus src/vs/analyzer.vs 1
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (09:00:03 PM ET)

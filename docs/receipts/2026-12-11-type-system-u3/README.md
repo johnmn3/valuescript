@@ -579,7 +579,7 @@ forms 947–1329) cost 9.44 pages a form, the rest of the file 9.91.
 | 4:42 PM ET (§12) | `ts/unit-3` before the merge | 53e611a8919c290b | with the section | every definition compiled; red only for the spanless records (the defect ef85e5f0046 fixes) |
 | 8:12 PM ET | `ts/unit-3` at 56be4a53352 | f4717ea8c7e38ecb | with the section | out of the slab at form 2,984 (line 21,909 of 25,831, 85%), 32,689 pages; 22,784 kept between forms |
 | 8:27 PM ET | a worktree at 73bbd6d735a, one comment added inside `ascii-lower` | f4717ea8c7e38ecb | main's, no section | out of the slab at form 2,979 (`mx-dl-fold`, line 22,562 of 23,851, 95%), 32,753 pages, rc 70 and no message; 22,960 kept between forms |
-| 8:47 PM ET | a worktree at 118cc688a50, the identical input | 53e611a8919c290b | main's, no section | **lost**: the container restarted during the launcher's install preparation, before the harvest began |
+| 8:47 PM ET | a worktree at 118cc688a50, the identical input | 53e611a8919c290b | main's, no section | **lost**: the container restarted during the launcher's install preparation, before the harvest began; run again at 8:55 PM ET and stopped at 9:00 PM ET, as its harvest began, by the coordinator's order (the cause was found; below) |
 
 TREE: 4329607cdf1 is an ancestor of the merge (`git merge-base --is-ancestor`, rc 0). TOOLS: the session image both
 failing runs ran is `/root/.cache/vs-session/images/f4717ea8c7e38ecb…-45.0.1-83166ba31-x86_64.cwasm` (run 1's trap
@@ -588,14 +588,24 @@ RECONCILE: main's own analyzer.vs, which this unit never touched, fails the same
 edit of analyzer.vs fails to harvest on pair f4717ea8c7e38ecb**; the section only moves the failure earlier in the
 file. On the previous pair the edited file (with the section) harvested every definition (§12), so the difference
 lives in the pair change of 73bbd6d735a (ef85e5f0046's boot.vs, and the pair rebuilt with it) until proven otherwise.
-How close the previous pair came to the ceiling is not known: its run's rows were not kept, and the run that was to
-measure it (row four) was lost.
 
-**What the memory is not** (static reads of ef85e5f0046 and boot.vs, not measured): `ses_span_ins` allocates a new
-span table at each bare defn and forgets the old one, but over this file that is at most ~600 pages (a table of
-~1,900 entries of 8 bytes, copied ~1,800 times); `ses_put` (boot.vs:15168) keeps a copy of the form's source span
-and a 20 + 8·deps byte entry, a few KB a form. Neither comes near the ~7.6 pages (~490 KB) a form leaves behind.
-What does was not identified here.
+**The cause — and a correction of this section as first committed (130738bdf).** That text said `ses_span_ins`
+could account for "at most ~600 pages" and that the cause was not identified. The error ran low, by a factor of about
+38: it counted the span tables' bytes, not what each one claims. The coordinator found the cause (2026-12-11 ~9:00 PM
+ET), and it is that function: on pair f4717ea8c7e38ecb, ef85e5f0046's `ses_span_ins` copies the request's span table
+into a fresh `ses_leaf` at every bare defn, and `ses_leaf` (boot.vs:14528-14542) serves a leaf of more than 10,240
+bytes from a new coalescing page — `kernel/alloc_coalesc_page`, a 1 MiB, 16-page region — each time. analyzer.vs's
+table is ~1,900 spans of 8 bytes, over that threshold, so every bare defn claims a region and the old one is
+forgotten. Checked against this section's own rows: the memory kept between forms is exactly 1,424 such regions in
+run 1 (22,784 pages) and 1,435 in run 2 (22,960); main's analyzer.vs has 1,519 bare defns
+(`grep -c '^(defn \|^(defn- '`); and run 2's silent exit, rc 70, is `ses_leaf`'s own `(die 70)` when no page is
+left. The previous pair harvested the whole file only because its cache was off after the file's first defn (the
+defect ef85e5f0046 fixes: the replaced line set `nsp` to -1, so no span was ever inserted), and so it wrote spanless
+records. The fix, by the coordinator: an in-place insert, the table allocated once a request — 9b5183930c2 (cited from
+the coordinator's message; not on `claude/brave-babbage-fnyrq0`, still at 73bbd6d735a, when fetched here at 9:02 PM
+ET). The coordinator builds its pair, proves it on a whole-file harvest of analyzer.vs and lands it; until then this
+branch does not harvest analyzer.vs. `ses_put`'s entries (boot.vs:15168, the form's source span and a 20 + 8·deps byte
+entry) stay as read: a few KB a form.
 
 **The first launch after the merge** (the coordinator: "report how long it took"): in this checkout the first
 command on the new pair, `bin/vs build --plan`, took 673 s against 57 s for the same command on the previous pair
@@ -606,5 +616,6 @@ tree pins a newer records release than the installed one; vs upgrade moves up` a
 **Blocked, with the command:** `bin/vs build` on `ts/unit-3` at 56be4a53352 → `VS-BUILD FAILED (kernel rc 0 · corpus rc
 1)`, harvest `session ended during load 3 (rc=134)`, `out of memory: no memory left in the slab`. It blocks the
 section's 210 records and so any probe pair from this branch. The session is boot.vs's, inside the pair, so a fix
-there ships in a pair, which is the coordinator's to land; this branch carries no record.
+there ships in a pair, which is the coordinator's to land (9b5183930c2, above); this branch carries no record and
+does not harvest analyzer.vs until the coordinator says that pair is landed. The merge 56be4a53352 stays.
 
