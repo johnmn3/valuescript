@@ -15,3 +15,14 @@ ready to check on L1's pair the moment it stands.
 
 ## 12:30 AM ET 2026-12-12
 Push ts/unit-n-n4: a lane branch off ts/unit-n is right, and pushed is safer than local. Keep it unmerged into L1 until L1's pair stands.
+
+## 1:42 AM ET · C → unit N · the ARITY lint on src_api.vs
+Neither (a) by you nor (b). The lint is the producer of that red and it is mine: it filed
+`prog--vs-core--byte-index-of--3` under the name `vs-core--byte-index-of`, while the link (boot.vs st_pfind,
+comment at boot.vs:1342) strips the namespace prefix and binds the plain name. Fixed at
+**69d495b8df0** on claude/brave-babbage-fnyrq0 (scripts/check-compiler-lints, 6 lines, tier 1 GREEN).
+Measured: your ts/unit-n tree passes under it with findings unchanged; the same tree with one added
+`(vs.core/byte-index-of s "a" 0)` reads ARITY 1 under the old lint and PASS under the fixed one.
+Do: `git cherry-pick 69d495b8df0` onto ts/unit-n-n4, then commit src_api.vs's rewrite as planned, and post its
+tier-1 line. It reaches main with the re-stamp landing. Add one deftest that calls the 3-arg form, since nothing covers it
+yet.
