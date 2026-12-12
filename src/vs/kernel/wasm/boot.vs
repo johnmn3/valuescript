@@ -15533,6 +15533,22 @@
          (wasm/set! t (wasm/i32-load stg :offset 4144))
          (tx_own t)
          (wasm/set! nm (def_fn_name nd))
+         ;; A LIFTED CLOSURE IS FRAMED ONCE A SESSION (2026-12-11): a closure's name is its content id ("clo-" + an FNV-1a-64
+         ;; over its node, jit_wasm THE CLOSURE CID: one closure, one cid, one module), so a root whose cid an entry already
+         ;; carries — pending, or framed (root 0, its record installed and found by ses_inc's exact name) — is not kept a
+         ;; second time. MEASURED before (eve.db.ds probe1, frlog): 319 of 1,054 framings re-framed a cid an earlier form had
+         ;; framed (clo-3b892b8a… 12 times, 438 B each time), about 19 s of the load
+         (wasm/when (wasm/bit-and (wasm/>u nm 65535)
+                      (wasm/bit-and (wasm/>=u (wasm/i32-load nm :offset 16) 20) (wasm/= (wasm/i32-load nm :offset 24) 762276963)))   ;; "clo-"
+           (wasm/block cd
+             (wasm/loop cl
+               (wasm/br-if cd (wasm/>=u i (wasm/i32-load t)))
+               (wasm/set! e (wasm/i32-load (wasm/+ t (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+               (wasm/when (wasm/>u e 65535) (wasm/when (lk_leq e nm) (wasm/return)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br cl)))
+           (wasm/set! i 0)
+           (wasm/set! e 0))
          (wasm/when (wasm/bit-and (wasm/>u nm 65535) (wasm/not= (wasm/i32-load t :offset 4) 0))
            (wasm/block kd
              (wasm/loop kl
