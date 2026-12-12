@@ -210,6 +210,16 @@ LINK):
     def with signatures is not admitted there and takes the uni frame. wmulti never has one (`ty-typed-sigs` answers
     none for a multi-arity fn), and a multi-arity def with signatures traps, named. A module with no signature is the
     bytes it was.
+  - Which def a frame frames (`jit_wasm.vs` `w5-typed-def-set!`): `def-module-for` names every def it frames, and the
+    uni frame names the def from its 'WBUF' slot 49 (`wuni-module-for`). The second is needed because under `link`,
+    `session` and `pair` a fn def's first frame is boot.vs's arm (1b), the uni frame over the def's fn, which does not
+    go through `def-module-for` (read 2026-12-12, boot.vs 676-698; `def-module-for` is arm (3), reached when (1b)
+    gaps). Both arms stamp slot 49 with the def's nameId.
+  - Only a def whose init is a `(fn …)` form has signatures (C, `out/u2.md` 2026-12-12 5:35 AM ET). That is the fact
+    its frames are chosen by: such an init analyzes to an `'NFN '` node, which `def-module-for` frames with its
+    instances and arm (1b) takes (`def_fn_name`). `vs.analyzer` notes it per def (`ty-fn-init-names`, beside
+    `ty-def-counts`), and `ty-typed-sigs` answers none for any other init. So a callee's instances and a caller's
+    typed-calls come from one fact. A def whose init is not one, yet has signatures, is a defect, thrown by name.
   - The instance's body is, for now, the BOXING ADAPTER (`jit_wasm.vs` `w5-emit-typed-instance`): each param boxed at
     its valtype, `call $entry`, the handle answered as tag 1. It gives `$entry`'s answers in every frame, so every
     signature a summary names has its instance and a typed call never meets a refusal for a frame's reason. The raw
@@ -275,6 +285,23 @@ LINK):
     path) or the loop's bail;
   - in a boxed context, the payload is boxed by `w5-emit-box-local`, once.
 - Every other call takes `u.d<n>`, exactly as today.
+- As written (step 4 1d), the boxed context in the wext fn frame (`runtime_abi.vs` `wext-module-for`, the frame
+  `def-module-for` gives a plain fixed-arity fn):
+  - Before the body is walked, a pre-scan (`w5-typed-call-sigs`) collects, without duplicates, every signature of
+    every named callee's instances. It runs only for the def's own fn.
+  - The frame imports `u.t:<sig>` for each signature after its hold legs, its functype after the instances'
+    (`typed-call-functypes`: the params, the name leaf last, → `(i32, payload)`). `$entry` moves by their count.
+  - Only the signatures whose functypes fit the frame's one-byte type section are imported (`typed-call-fit`; the
+    table is 91 B, each signature adds n + 6). A call of a signature that does not fit takes `u.d<n>`.
+  - The named-call arm asks `w5-typed-site`: the frame's table (`w5-typed-calls`, keyed by the frame, cleared after
+    the body), then `w5-typed-sig`, then the park of the result's valtype.
+  - `w5-emit-typed-call` emits each argument raw at its param's valtype (an `any` param's as its slab offset), then
+    the name leaf, then `call`. The payload waits in the frame's raw park. Tag 1: its low word is the handle. Tag 0:
+    `w5-emit-box-local`. An `any` result is the handle either way. The site is noted as a `typed-call` row.
+  - The wext frame is not a rung frame (`w5-rung-mt` answers -1 there), so a long or double param matches no
+    argument. In that frame today only a signature whose params are all `any` can match. The rung context (tag 0
+    continuing raw) is the uni frame's; its named calls (`w5-emit-uni-call` and `backend.vs`'s twin) keep `u.d<n>`
+    as written.
 - A protocol call `(m t a…)` whose receiver's `(tt/slot-type …)` is a struct with `(tt/struct-impl …)` is emitted as a
   direct call of that impl, through its typed entry or its template (P4b §6 (a), "a protocol method on a type the frame
   proves"). **DROPPED for this unit** (C 2026-12-12 1:20 AM ET; open point 7). Step 5 read it (2026-12-12, about 1:00 AM
@@ -557,6 +584,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
 | `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
 | `u2_instances_test.vs` | TS-U2.14 | THE INSTANCES' writers: `the-functypes` — a signature's functype (params at their valtypes) -> (i32, the result's), the bytes they add · `the-function-section` — the frame's own type indices, then one per signature · `the-exports` — `fn$t<k>` after `$entry` and after the row's four entries · `the-instance-body` — the boxing adapter's bytes | step 4 piece 2; red on the shipped pair: walled, its 22 unresolved callees this piece's writers (measured 2026-12-12 5:45 AM ET); green needs a pair carrying them |
+| `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none | step 4 1d; red until a pair carries it |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and

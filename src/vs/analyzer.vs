@@ -1861,6 +1861,7 @@
                        v)
         (accumulator-3 (reader-symbol "do") avr v)))))
 (declare ty-unboxed-note!)   ;; THE ^:unboxed CLAIM (U2 step 6), defined with the type rows below
+(declare ty-fn-init-note!)   ;; THE TYPED ENTRY's fn-literal fact (U2 step 4), defined with the type rows below
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
     (let [nsym (form-nth form 1)
@@ -1920,6 +1921,7 @@
             ;; flag from the real block.
             _lu (if (> len init-idx) (lu-note-def! qualified (form-nth form init-idx) ns scope) nil)   ;; L21 A3: the fresh bit
             _di (reset! def-init-fn (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; a (fn …) init keeps its name
+            _fi (ty-fn-init-note! qualified (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; THE TYPED ENTRY (U2 step 4)
             init (if (> len init-idx)
                    (vs-analyze (form-nth form init-idx) scope ns
                                (vs-child-opts def-opts init-idx))
@@ -3675,6 +3677,15 @@
 ;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
 (def ty-def-counts (atom {}))
 (def ty-rebind-names (atom #{}))
+;; and only when its init is a `(fn …)` form, the fact its frames are chosen by: a fn def's init analyzes to an 'NFN ' node,
+;; which def-module-for frames with its instances and boot.vs's arm (1b) frames as the uni frame over the fn (def_fn_name),
+;; while a def of any other init gets no instance. ty-typed-sigs reads this set, so a callee's instances and a caller's
+;; typed-calls come from one fact (C, ts/mailbox out/u2.md 2026-12-12 5:35 AM ET); a def whose init is not a fn literal and
+;; that has signatures anyway is a defect, trapped by name (vs.jit-wasm/w5-typed-def-set!)
+(def ty-fn-init-names (atom #{}))
+(defn ty-fn-init-note! [qn fn?]
+  (if fn? (swap! ty-fn-init-names conj qn) (swap! ty-fn-init-names disj qn))
+  nil)
 (declare f1-meta-rebind?)
 (defn ty-unboxed-note! [qn smf dmeta]
   (swap! ty-def-counts assoc qn (+ (get (deref ty-def-counts) qn 0) 1))
@@ -25505,6 +25516,7 @@
         ;; 01 "ils" Var (boot.vs ses_open), the condition THE INLINER refuses on — not the minting session, not ses_flavor
         out-of-session (not (vs.wasm.backend/__vs-session-exec?))]
     (if (or (not out-of-session)
+            (not (contains? (deref ty-fn-init-names) qn))   ;; the init a `(fn …)` form (ty-fn-init-note!)
             (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
             (> (get (deref ty-def-counts) qn 0) 1) (contains? (deref ty-rebind-names) qn))
       []

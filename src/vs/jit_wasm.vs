@@ -4308,34 +4308,43 @@
   (when (some? (deref w5-typed-rows))
     (swap! w5-typed-rows conj (str caller " typed-call " callee " " (w5-typed-sig-text sig))))
   nil)
-;; THE INSTANCES' DEF (U2 step 4 piece 2, §2.2 (c)): [fn qn sigs] for the def def-module-for frames — set per def
-;; (w5-typed-def-set!, nil for an init that is not a fn literal or a def with no signature) and read by the frame
-;; builders by the fn's identity (w5-typed-def-sigs), so a root or a fn framed after the def never reads its signatures.
-;; At most two signatures, each of the fn's own param count, at most eight (vs.analyzer/ty-typed-sigs; §7 Q1): another
-;; shape is a defect, thrown and named, never an instance silently dropped — a caller's typed-call of it would be refused
-;; at the link (exit 84)
+;; THE INSTANCES' DEF (U2 step 4 piece 2, §2.2 (c)): [fn qn sigs] for the fn def a frame is framing — set per def
+;; (w5-typed-def-set!: by def-module-for for every def, and by the uni frame from its 'WBUF' slot 49 `_selfNameOff`, which
+;; def-module-for and boot.vs's arm (1b) — the uni frame over a fn def's fn, the first frame a fn def takes under `link`,
+;; `session` and `pair` — stamp with the def's nameId; nil for an init that is not a fn literal and for a frame that names no
+;; def) and read by the frame builders by the fn's identity (w5-typed-def-sigs, w5-typed-caller), so a root or a fn framed
+;; after the def never reads it. At most two signatures, each of the fn's own param count, at most eight
+;; (vs.analyzer/ty-typed-sigs; §7 Q1): another shape is a defect, thrown and named, never an instance silently dropped — a
+;; caller's typed-call of it would be refused at the link (exit 84). So is a def whose init is not a fn literal that has
+;; signatures: ty-typed-sigs answers none for one (vs.analyzer/ty-fn-init-names), so its callers make no typed-call
 (def w5-typed-def (atom nil))
 (defn w5-typed-def-set! [nid fn]
-  (let [qn (if (and (some? fn) (some? nid) (> nid 0)) (-u5-strget nid) nil)
+  (let [qn (if (and (some? nid) (> nid 0)) (-u5-strget nid) nil)
         sigs (if (some? qn) (w5-typed-sigs qn) [])
         n (if (some? fn) (param-count fn) 0)]
+    (when (and (nil? fn) (> (count sigs) 0))
+      (throw (ex-info (str "typed entries of " qn ": its init is not a fn literal") {:def qn :sigs sigs})))
     (when (or (> (count sigs) 2)
               (loop [k 0]
                 (if (< k (count sigs))
                   (if (or (not= (count (nth (nth sigs k) 0)) n) (> n 8)) true (recur (+ k 1)))
                   false)))
       (throw (ex-info (str "typed entries of " qn ": " (count sigs) " signatures of a fn of " n " params") {:def qn :sigs sigs})))
-    (reset! w5-typed-def (if (> (count sigs) 0) [fn qn sigs] nil))
+    (reset! w5-typed-def (if (and (some? fn) (some? qn)) [fn qn sigs] nil))
     nil))
 (defn w5-typed-def-sigs [fn]
   (let [d (deref w5-typed-def)]
     (if (and (some? d) (identical? (nth d 0) fn)) (nth d 2) [])))
 (defn w5-typed-def-qn [] (let [d (deref w5-typed-def)] (if (nil? d) nil (nth d 1))))
+(defn w5-typed-caller [fn]   ;; the def's qualified name when fn is the def's own fn, else nil
+  (let [d (deref w5-typed-def)]
+    (if (and (some? d) (identical? (nth d 0) fn)) (nth d 1) nil)))
 ;; ── THE TYPED CALL SITE (type-system U2 step 5, §2.2 (d)) ────────────────────────────────────────────────────────────────────
 ;; w5-typed-sig: [k sig] for a direct call whose callee has typed instances (w5-typed-sigs) and whose every argument matches
 ;; instance k: a "long" / "double" param takes an argument whose w5-rung-mt is that scalar, an "any" param takes anything;
-;; else nil, and the call takes u.d<n> as today. w5-emit-typed-call (the raw arguments, u.t<k>, the tag split) is not
-;; written: THE LINK's u.t<k> member and the instance frames do not exist yet (step 4's receipt), so no site may call one.
+;; else nil, and the call takes u.d<n> as today. w5-emit-typed-call (after w5-sc-raw-park, the park it answers in) emits
+;; the site; THE TYPED CALLS' frame table (w5-typed-calls) says which frame may, and at which import.
+(declare w5-typed-site w5-emit-typed-call)
 (defn w5-typed-arg-name [mt] (cond (= mt (w6-mt-long)) "long" (= mt (w6-mt-dbl)) "double" :else nil))
 (defn w5-typed-sig [node env]
   (if (not= (ir-type-key node) 0x4e43414c)
@@ -4356,6 +4365,47 @@
                   [k s]
                   (recur (+ k 1))))
               nil)))))))
+;; THE TYPED CALLS' import (U2 step 4 1d, §2.2 (c) THE LINK): module `u`, field `t:<sig>` with the signature compact — a
+;; letter per param (l long, d double, a any), `>`, the result's letter: [["long" "long"] "long"] is "t:ll>l", as bytes
+(defn w5-typed-letter [id] (cond (= id "long") 0x6c (= id "double") 0x64 :else 0x61))
+(defn w5-typed-call-field [sig]
+  (let [ps (nth sig 0)
+        v (loop [i 0 v [0x74 0x3a]] (if (< i (count ps)) (recur (+ i 1) (conj v (w5-typed-letter (nth ps i)))) v))]
+    (conj (conj v 0x3e) (w5-typed-letter (nth sig 1)))))
+(defn w5-typed-sig-in? [v s]
+  (let [t (w5-typed-sig-text s)]
+    (loop [i 0] (if (< i (count v)) (if (= (w5-typed-sig-text (nth v i)) t) true (recur (+ i 1))) false))))
+;; THE TYPED CALLS' pre-scan: every signature of every named callee's typed instances in node, distinct, in walk order.
+;; The frame imports one u.t:<sig> per signature before its body is walked; w5-typed-sig answers only one of them
+(defn w5-typed-call-scan [node acc]
+  (let [a (if (= (ir-type-key node) 0x4e43414c)
+            (let [nm (uni-callee-name node)
+                  sigs (if (nil? nm) [] (w5-typed-sigs nm))]
+              (loop [k 0 a acc]
+                (if (< k (count sigs)) (recur (+ k 1) (if (w5-typed-sig-in? a (nth sigs k)) a (conj a (nth sigs k)))) a)))
+            acc)
+        n (ir-count node)]
+    (loop [i 0 a a] (if (< i n) (recur (+ i 1) (w5-typed-call-scan (ir-nth node i) a)) a))))
+;; the signatures a def's own fn frame imports: none for any other fn (w5-typed-caller), and none past eight — the frame's
+;; one-byte export indices; such a body's calls take u.d<n>, as every call of another frame does
+(defn w5-typed-call-sigs [fn]
+  (if (nil? (w5-typed-caller fn))
+    []
+    (let [v (w5-typed-call-scan (ir-body fn) [])] (if (> (count v) 8) [] v))))
+;; THE TYPED CALLS' frame table: [mb fi0 sigs caller] while the wext fn frame (runtime_abi.vs wext-module-for) walks its def's
+;; body — u.t:<sigs k> at import fi0 + k, the record's caller; nil otherwise. Read by the frame's identity, so no other frame
+;; (a closure framed meanwhile, a root) reads it
+(def w5-typed-calls (atom nil))
+(defn w5-typed-calls-set! [mb fi0 sigs caller]
+  (reset! w5-typed-calls (if (and (some? mb) (some? caller) (> (count sigs) 0)) [mb fi0 sigs caller] nil))
+  nil)
+(defn w5-typed-calls-of [mb] (let [t (deref w5-typed-calls)] (if (and (some? t) (identical? (nth t 0) mb)) t nil)))
+(defn w5-typed-call-fi [mb sig]   ;; the frame's import of sig, -1 when it has none
+  (let [t (w5-typed-calls-of mb)]
+    (if (nil? t)
+      -1
+      (let [v (nth t 2) s (w5-typed-sig-text sig)]
+        (loop [i 0] (if (< i (count v)) (if (= (w5-typed-sig-text (nth v i)) s) (+ (nth t 1) i) (recur (+ i 1))) -1))))))
 (defn w5-ty-long-mask [fn]
   (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
     (reset! w5-ty-def-nid 0)
@@ -11413,9 +11463,13 @@
                           (vs.jit.wasm-builder/wasm-buffer-call mb (wext-fi-applyval1))
                           (w6-mt-host))
                       :else (emit-gap))
-                    (let [kv (w5-kvlit-k node)]                 ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
-                      (if (> kv 0)
+                    (let [ts (w5-typed-site mb node env)        ;; THE TYPED CALL (U2 step 4 1d): u.t:<sig>, when typed
+                          kv (if (nil? ts) (w5-kvlit-k node) 0)] ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
+                      (cond
+                        (some? ts) (w5-emit-typed-call mb node env (nth ts 0) (nth ts 1) noff)
+                        (> kv 0)
                         (w5-emit-kvlit mb node env noff (wext-d-funcidx (* 2 kv)) kv)
+                        :else
                         (do
                           (loop [i 0]                           ;; each operand as a slab offset
                             (when (< i argc)
@@ -12424,6 +12478,49 @@
 (defn w5-sc-raw-park [mb env rmt]                   ;; the local a raw value waits in, or -1
   (let [nbx (w5-sc-park mb env)]
     (if (< nbx 0) -1 (if (= rmt 0xF2) (+ nbx 2) (if (= rmt 0x7f) (+ nbx 1) nbx)))))   ;; i64 park · i32 park · f64 park
+;; ── THE TYPED CALL (type-system U2 step 4 1d, §2.2 (d)) ────────────────────────────────────────────────────────────────────────
+;; A named call in the wext fn frame whose callee has an instance its arguments match (w5-typed-sig) and whose signature the
+;; frame imports (w5-typed-call-fi) calls u.t:<sig> instead of u.d<n>: each argument raw at its param's valtype (a long /
+;; double param's argument is that rung class, w5-typed-sig's match: w5-emit-rung; an any param's the slab offset), the
+;; callee's name leaf last, `call` — the member answers (i32 tag, payload). The payload waits in the frame's raw park of its
+;; valtype (w5-sc-raw-park: the park a value waits in while scopes close — nothing is emitted between its set and its gets
+;; here, as there); then tag 1: the payload's low word is the handle; tag 0: the payload is the scalar, boxed once
+;; (w5-emit-box-local, under the ^:unboxed claim's refusal). An any result is the handle either way. A boxed context only:
+;; the rung context (tag 0 continuing raw) is the uni frame's, which keeps u.d<n>. Each site is noted as its record's
+;; typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else nil
+(defn w5-typed-park [mb env sig]
+  (let [r (nth sig 1)] (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f))))
+(defn w5-typed-site [mb node env]
+  (if (nil? (w5-typed-calls-of mb))
+    nil
+    (let [m (w5-typed-sig node env)]
+      (if (nil? m)
+        nil
+        (let [s (nth m 1) fi (w5-typed-call-fi mb s)]
+          (if (and (>= fi 0) (>= (w5-typed-park mb env s) 0)) [s fi] nil))))))
+(defn w5-emit-typed-call [mb node env sig fi noff]
+  (let [ps (nth sig 0) r (nth sig 1) p (w5-typed-park mb env sig)]
+    (loop [i 0]
+      (when (< i (count ps))
+        (let [t (nth ps i)]
+          (cond (= t "long") (w5-emit-rung mb (call-arg node i) env 0xF2)
+                (= t "double") (w5-emit-rung mb (call-arg node i) env 0xF3)
+                :else (w6-emit-host-operand mb (call-arg node i) env)))
+        (recur (+ i 1))))
+    (w5-emit-dcall mb noff fi)                               ;; the name last, then u.t:<sig> → (tag, payload)
+    (vs.jit.wasm-builder/local-set mb p)                     ;; the payload parked, the tag on top
+    (if (or (= r "long") (= r "double"))
+      (do (vs.jit.wasm-builder/if-result-i32 mb)             ;; tag 1: the payload's low word is the handle
+          (vs.jit.wasm-builder/local-get mb p)
+          (when (= r "double") (w5-op mb 0xbd))              ;; i64.reinterpret_f64
+          (w5-op mb 0xa7)                                    ;; i32.wrap_i64
+          (vs.jit.wasm-builder/wasm-buffer-else mb)          ;; tag 0: the scalar, boxed once
+          (w5-emit-box-local mb p (if (= r "long") (w6-mt-long) (w6-mt-dbl)))
+          (vs.jit.wasm-builder/wasm-buffer-end mb))
+      (do (vs.jit.wasm-builder/wasm-buffer-drop mb)          ;; an any result: the handle, whatever the tag
+          (vs.jit.wasm-builder/local-get mb p)))
+    (w5-typed-call-note! (nth (w5-typed-calls-of mb) 3) (uni-callee-name node) sig)
+    (w6-mt-host)))
 (defn w5-emit-sc-close-all [mb env from to rmt]       ;; the value (type rmt) on the stack passes through each close
   (when (> from to)
     (if (w5-sc-raw-mt? rmt)
