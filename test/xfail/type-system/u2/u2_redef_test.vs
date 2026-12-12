@@ -12,8 +12,10 @@
    Retirement across builds (the caller's typed-call line and its built/ stamp over the callee's summary) is the records
    check's (docs/procedure.md §1.3), not a VS test.
    Values are captured at top level in the order the forms run and asserted after, as redef_test.vs does.
-   Red today: alter-var-root on a plain defn reaching an already-compiled caller is NOT VERIFIED on today's pair; the
-   other two rows pin answers that the typed entry must not break, and may already pass."
+   Red today, MEASURED on the shipped pair 95a011ef, 2026-12-12 7:32-7:33 AM ET (`bin/vs run` of this file, alone): 8
+   passed, 2 failed, both alter-var-root-reaches-the-caller's: a-after is 5050, a Long. The generic path links a call
+   of a plain defn directly, so alter-var-root does not reach an already-compiled caller; the typed member's Var route
+   does. The other two deftests pass: they pin answers that the typed entry must not break."
   (:require [clojure.test :refer [deftest is]]))
 
 ;; ── a name defined twice in one unit
