@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4 and 6 written, unbuilt
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a and 6 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -768,3 +768,40 @@ before F1's gates (its section opens at its line 7550, `f1-step-pure?` is at 970
 - Should turn, on the probe pair: `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation,
   a-set-sink-builds-one-set, a-read-once-sink-is-never-built; and `u5_certificate_test.vs` any-source-dispatches
   (`:if-counted`).
+
+**Step 5a, the map read in place (§2.10): written 2026-12-12, unbuilt** (the same instruction as step 6's). No kernel
+change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 94382), which mints no MapEntry.
+
+- THE MAP READ IN PLACE, the analyzer's half (`analyzer.vs`, above `f1-emit`): `pl-kv?` marks a site when, under the
+  planner, its cursor is "dispatch", it is not the two-arity reduce, every stage is map, keep, filter, remove or
+  take-while, core's `key` `val` `first` `second` `nth` are core's at the site, and every fn that reads the element
+  while it is still an entry (`pl-kv-readers`: the stages up to and including the first map or keep, else every
+  stage and F) is core's `key` / `val` / `first` / `second`, or a fn literal whose entry parameter unit 3's
+  `param-use` answers `:borrowed-read` (F only as a literal). The mark is the spec's `[14]`, and a dispatch site
+  that has it takes the long spec.
+- THE STEP-LESS MAP READ (`pl-stepless-kv?`, in `f1-site0`'s step-less branch): `(reduce F INIT m)`, F a
+  two-parameter literal that reads its element `:borrowed-read`, is a site under the planner. `f1-emit` marks it
+  `"lib"` unless C9 or the range counter admitted it, and its other branch is core's `(reduce F INIT s)`, with no
+  arm 1, so a source that is not a plain hash map is reduced as it was.
+- The emitter's half (`vs.macros`, THE MAP READ IN PLACE, above B3; `auto-walk-fold`): one more arm at the head of the
+  door chain, `(if (vs.core/prog-h-kv-map? s) (vs.core/rt-map-reduce-kv (fn [acc k v] BODY) INIT s 0) …)`. In BODY,
+  `key` / `first` read k, `val` / `second` read v, `(fn [[a b]] …)` becomes `(let [a k b v] …)`, and `(fn [e] …)`
+  whose every use of e is `(key e)` `(val e)` `(first e)` `(second e)` `(nth e 0)` `(nth e 1)` has those reads
+  replaced. A literal it cannot rewrite gives no arm: e under a binding form, e passed on whole, e in a map or set
+  literal, or a parameter or binding of its own named `key` `val` `first` `second` or `nth` (`-f1-kv-shadows?`).
+  Filter, remove and take-while pass the entry on. The first map or keep makes it a value, and from there the body
+  is `-f1-body`'s step: a skip answers acc, a stop answers `(reduced acc)`, and F's answer is the new acc. The kernel's
+  walk stops on a reduced answer and unwraps it. F's beta flag is read as `-f1-body` reads it: the owned sink pushes
+  with `rt-accpush` or keeps `conj!`, and the tag inlines F.
+- The test is a run-time one, so the emission needs no type. A sorted or array map (`prog-h-kv-map?` false) takes
+  the door chain, which still mints a MapEntry per element.
+- The description: `:cursor :map-kv` (`:counted :static`) where the source's type is a map and the mark holds. It
+  reads `ty-summary` for a var, as step 4 does, so c-map (`m` let-bound) stays red until unit 1 §7 Q4 is settled.
+  Laws: one `:law/entry-elide` for each reader of the entry, with premise `[:borrowed-read g i]` for a literal and
+  `[:core-read g]` for core's read fn.
+- Unresolved on this branch until unit 3 lands: `param-use` (U3's, at 9525 of `c532949d3`, before `f1-step-pure?`; no
+  `declare`, since a `declare` after the defn would publish nil over it).
+- Should turn on the probe pair: `u5_map_entries_test.vs` m-destr, m-val, m-key-filter and m-step (no MapEntry). The
+  m-into-entries negative is left as written: `identity` is no reader, so it gets no mark and no arm. Also
+  `u5_certificate_test.vs` c-map's `:law/entry-elide`, but not its `:map-kv`, which needs the type (above).
+

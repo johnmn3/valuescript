@@ -3465,6 +3465,163 @@
 (defn f1-tag? [g]
   (not (nil? (-f1-tag-step g (-sym "a") (-sym "x") (fn [t] (-vec1 t)) (fn [t] (-vec1 t))))))
 
+;; ── THE MAP READ IN PLACE (type-system unit 5, step 5a; docs/type-system/U5-fused-pipelines.md §2.10) ──
+;; A site the analyzer marks (the spec's [14], analyzer.vs pl-kv?: every fn that reads the element while it is still a
+;; map's entry is core's key / val / first / second, or a fn literal whose entry parameter unit 3's param-use answers
+;; :borrowed-read) gets one more arm at the head of its door chain: for a plain hash map (vs.core/prog-h-kv-map?) the
+;; kernel's cursor walks it, (vs.core/rt-map-reduce-kv (fn [acc k v] BODY) INIT s 0) — mode 0, reduce-kv's, which
+;; mints no MapEntry (program_runtime.vs rt_map_reduce_kv) — and BODY reads the entry from k and v:
+;;   key / first → k · val / second → v · (fn [[a b]] …) → (let [a k b v] …) · (fn [e] …) whose every use of e is
+;;   (key e) (val e) (first e) (second e) (nth e 0) (nth e 1) → those reads replaced by k and v, nothing else changed
+;; filter / remove / take-while stages pass the entry on; the first map or keep stage makes the element a value, and
+;; the stages after it are -f1-body's, written as a step: a skip answers acc, a stop (reduced acc), F's answer the new
+;; acc (the kernel's walk ends on a reduced one, unwrapping it). A fn the arm cannot read this way (a binding form that
+;; mentions e, e passed on whole, a map or set literal holding e) gives no arm: the door chain as before. No counted
+;; step, no mapcat, no two-arity reduce reach here (the analyzer's test). Never run: written for the probe pair.
+(defn- -f1-sym-is? [x e] (and (reader-symbol? x) (nil? (reader-symbol-ns x)) (-val-eq (reader-symbol-name x) e)))
+(defn- -f1-plain-sym? [x] (and (reader-symbol? x) (nil? (reader-symbol-ns x)) (not (-val-eq (reader-symbol-name x) "&"))))
+;; does f name the symbol e anywhere
+(defn- -f1-mentions-sym? [f e]
+  (cond
+    (reader-symbol? f) (-f1-sym-is? f e)
+    (-coll-form? f)
+      (let [n (vs.form-runtime/formCount f)]
+        (loop [i 0] (if (< i n) (if (-f1-mentions-sym? (-fnth f i) e) true (recur (+ i 1))) false)))
+    :else false))
+;; f a read of the entry e this arm answers from k and v: "k", "v", or nil
+(defn- -f1-kv-read [f e]
+  (if (and (vs.form-runtime/isList f) (> (vs.form-runtime/formCount f) 1) (reader-symbol? (-fnth f 0)))
+    (let [n (vs.form-runtime/formCount f) h (-fnth f 0) hs (reader-symbol-ns h) hn (reader-symbol-name h)]
+      (if (and (or (nil? hs) (-val-eq hs "clojure.core")) (-f1-sym-is? (-fnth f 1) e))
+        (cond
+          (and (= n 2) (or (-val-eq hn "key") (-val-eq hn "first"))) "k"
+          (and (= n 2) (or (-val-eq hn "val") (-val-eq hn "second"))) "v"
+          (and (= n 3) (-val-eq hn "nth") (= (-fnth f 2) 0)) "k"
+          (and (= n 3) (-val-eq hn "nth") (= (-fnth f 2) 1)) "v"
+          :else nil)
+        nil))
+    nil))
+;; the heads whose forms bind names: e under one is not rewritten (a form of these that mentions e refuses the arm)
+(defn- -f1-binder-head? [h]
+  (and (reader-symbol? h) (nil? (reader-symbol-ns h))
+       (let [hn (reader-symbol-name h)]
+         (or (-val-eq hn "fn") (-val-eq hn "fn*") (-val-eq hn "let") (-val-eq hn "loop") (-val-eq hn "letfn")
+             (-val-eq hn "binding") (-val-eq hn "for") (-val-eq hn "doseq") (-val-eq hn "dotimes") (-val-eq hn "if-let")
+             (-val-eq hn "when-let") (-val-eq hn "if-some") (-val-eq hn "when-some") (-val-eq hn "quote")))))
+;; is every use of e in f a read -f1-kv-read answers
+(defn- -f1-kv-ok? [f e]
+  (cond
+    (reader-symbol? f) (not (-f1-sym-is? f e))
+    (vs.form-runtime/isList f)
+      (if (nil? (-f1-kv-read f e))
+        (let [n (vs.form-runtime/formCount f)]
+          (if (and (> n 0) (-f1-binder-head? (-fnth f 0)))
+            (not (-f1-mentions-sym? f e))
+            (loop [i 0] (if (< i n) (if (-f1-kv-ok? (-fnth f i) e) (recur (+ i 1)) false) true))))
+        true)
+    (vs.form-runtime/isVector f)
+      (let [n (vs.form-runtime/formCount f)]
+        (loop [i 0] (if (< i n) (if (-f1-kv-ok? (-fnth f i) e) (recur (+ i 1)) false) true)))
+    (-coll-form? f) (not (-f1-mentions-sym? f e))
+    :else true))
+;; f with each read of e replaced by K or V (f passed -f1-kv-ok?)
+(defn- -f1-kv-sub [f e K V]
+  (cond
+    (not (-f1-mentions-sym? f e)) f
+    (vs.form-runtime/isList f)
+      (let [r (-f1-kv-read f e)]
+        (cond
+          (-val-eq r "k") K
+          (-val-eq r "v") V
+          :else (let [n (vs.form-runtime/formCount f)]
+                  (-make-list (loop [i 0 a (-acc0)] (if (< i n) (recur (+ i 1) (-acc-push a (-f1-kv-sub (-fnth f i) e K V))) a))))))
+    (vs.form-runtime/isVector f)
+      (let [n (vs.form-runtime/formCount f)]
+        (-make-vector (loop [i 0 a (-acc0)] (if (< i n) (recur (+ i 1) (-acc-push a (-f1-kv-sub (-fnth f i) e K V))) a))))
+    :else f))
+;; does a binding target of pre (a vector form [target init …]), or p, name one of the reads' heads: under it (key e)
+;; is no read of the entry — (fn [val e] (val e)) calls its accumulator
+(defn- -f1-kv-shadows? [pre p]
+  (let [n (vs.form-runtime/formCount pre)
+        hit (fn [b] (or (-f1-mentions-sym? b "key") (-f1-mentions-sym? b "val") (-f1-mentions-sym? b "first")
+                        (-f1-mentions-sym? b "second") (-f1-mentions-sym? b "nth")))]
+    (if (hit p) true (loop [i 0] (if (< i n) (if (hit (-fnth pre i)) true (recur (+ i 2))) false)))))
+;; the fn literal g's body (its forms from index 2) with its entry parameter p read from K and V, behind the bindings
+;; pre (a vector form): (let [pre… a K b V] body…) for p = [a b], (let [pre…] body'…) for p a symbol, else nil
+(defn- -f1-kv-call [g p K V pre]
+  (let [n (vs.form-runtime/formCount g)]
+    (cond
+      (and (vs.form-runtime/isVector p) (= (vs.form-runtime/formCount p) 2) (-f1-plain-sym? (-fnth p 0)) (-f1-plain-sym? (-fnth p 1)))
+        (-make-list (-acc-onto (-acc2 (-sym "let")
+                                      (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-into (-acc0) pre) (-fnth p 0)) K) (-fnth p 1)) V)))
+                               g 2))
+      (and (-f1-plain-sym? p)
+           (not (-f1-kv-shadows? pre p))
+           (loop [i 2] (if (< i n) (if (-f1-kv-ok? (-fnth g i) (reader-symbol-name p)) (recur (+ i 1)) false) true)))
+        (-make-list (loop [i 2 a (-acc2 (-sym "let") pre)]
+                      (if (< i n) (recur (+ i 1) (-acc-push a (-f1-kv-sub (-fnth g i) (reader-symbol-name p) K V))) a)))
+      :else nil)))
+;; a stage fn g applied to the entry (K, V), or nil
+(defn- -f1-kv-apply [g K V]
+  (if (reader-symbol? g)
+    (let [hs (reader-symbol-ns g) hn (reader-symbol-name g)]
+      (if (or (nil? hs) (-val-eq hs "clojure.core"))
+        (cond (or (-val-eq hn "key") (-val-eq hn "first")) K
+              (or (-val-eq hn "val") (-val-eq hn "second")) V
+              :else nil)
+        nil))
+    (let [ps (-f1-beta g 1)]
+      (if (nil? ps) nil (-f1-kv-call g (-fnth ps 0) K V (-vec0))))))
+;; the callback's body for the stages from j; the element is the entry (kk, kv) while entry? holds, else y. kc, the
+;; arm's fixed parts: [kinds allf callees betas ka kk kv k]
+(defn- -f1-kv-body [kc j entry? y]
+  (let [kinds (-fnth kc 0) allf (-fnth kc 1) callees (-fnth kc 2) betas (-fnth kc 3)
+        ka (-fnth kc 4) kk (-fnth kc 5) kv (-fnth kc 6) k (-fnth kc 7)]
+    (if (< j (vs.form-runtime/formCount kinds))
+      (let [kind (-fnth kinds j)
+            app (if entry?
+                  (-f1-kv-apply (-fnth allf (+ j 1)) kk kv)
+                  (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec1 y)))
+            yj (-f1-tj "ky" k j)
+            on (fn [e? y2] (-f1-kv-body kc (+ j 1) e? y2))]
+        (if (nil? app)
+          nil
+          (cond
+            (-val-eq kind "map")
+              (let [r (on false yj)] (if (nil? r) nil (-list3 (-sym "let") (-vec2 yj app) r)))
+            (-val-eq kind "keep")
+              (let [r (on false yj)]
+                (if (nil? r) nil (-list3 (-sym "let") (-vec2 yj app) (-list4 (-sym "if") (-list2 (-core-sym "nil?") yj) ka r))))
+            (-val-eq kind "filter") (let [r (on entry? y)] (if (nil? r) nil (-list4 (-sym "if") app r ka)))
+            (-val-eq kind "remove") (let [r (on entry? y)] (if (nil? r) nil (-list4 (-sym "if") app ka r)))
+            (-val-eq kind "take-while")
+              (let [r (on entry? y)] (if (nil? r) nil (-list4 (-sym "if") app r (-list2 (-core-sym "reduced") ka))))
+            :else nil)))
+      (if entry?
+        (let [ps (-f1-beta (-fnth allf 0) 2)]
+          (if (nil? ps) nil (-f1-kv-call (-fnth allf 0) (-fnth ps 1) kk kv (-vec2 (-fnth ps 0) ka))))
+        ;; F's beta flag as -f1-body reads it: the owned sink's push or conj!, the tag's F inlined (its (reduced e) is
+        ;; the walk's own stop, which unwraps it), else F as the site has it
+        (let [f0 (-fnth callees 0) b0 (-fnth betas 0)]
+          (cond
+            (-val-eq b0 "push") (-list3 (vs.reader-host/sym "rt-accpush" "vs.core") ka y)
+            (-val-eq b0 "sink") (-f1-apply f0 false (-vec2 ka y))
+            (-val-eq b0 "tag") (-f1-apply f0 true (-vec2 ka y))
+            :else (-f1-apply f0 b0 (-vec2 ka y))))))))
+;; the arm: (vs.core/rt-map-reduce-kv (fn [ka kk kv] BODY) INIT s 0), or nil
+(defn- -f1-kv-arm [kinds allf callees betas k init-t s-t]
+  (let [ka (-f1-t "kacc" k) kk (-f1-t "kk" k) kv (-f1-t "kv" k)
+        kc (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 kinds) allf)
+                                                                                             callees) betas) ka) kk) kv) k))
+        body (-f1-kv-body kc 0 true nil)]
+    (if (nil? body)
+      nil
+      (-make-list (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (vs.reader-host/sym "rt-map-reduce-kv" "vs.core"))
+                                                             (-list3 (-sym "fn") (-vec3 ka kk kv) body))
+                                                   init-t)
+                                        s-t)
+                             0)))))
+
 ;; ── B3 (W3 corpus half, Landing B): site-inlining of arm 1's step chain ──
 ;; The analyzer threads each direct step's defn form into the spec's ninth element (the bodies
 ;; vector, from the agg defs table — the threading B-PREP priced: without it the bodies never
@@ -4320,8 +4477,13 @@
               gen? (let [b0 (if gtemp? (-acc2 gg-t gg) (-acc0))]
                      (-make-vector (if (number? gx0) b0 (-acc-push (-acc-push b0 gx-t) gx0))))
               :else (-vec2 s-t (-f1-source x)))
+        ;; THE MAP READ IN PLACE (above -f1-sym-is?): the spec's [14]; nil when the arm cannot be written
+        kv-mark (if (> (vs.form-runtime/formCount spec) 14) (-fnth spec 14) false)
+        kv-arm (if (or (-val-eq kv-mark true) (-val-eq kv-mark "lib"))
+                 (if (or rng? gen? two) nil (-f1-kv-arm kinds allf (-fnth views 0) betas k init-t s-t))
+                 nil)
         ;; the door chain, F1's site: built only for a source the analyzer does not know
-        arms (if (or rng? gen?)
+        arms0 (if (or rng? gen?)
                false
                (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
                        (-f1-arm2 site-cx s-t init-t)
@@ -4329,7 +4491,15 @@
                                (-list4 (-sym "if") rp-t
                                        (-f1-armc site-cx rp-t init-t)
                                        (-f1-arm3 site-cx s-t init-t)))))
-        has-helper (if (or two (> (vs.form-runtime/formCount sts) 0) rng? gen?) false (reader-symbol? helper))
+        ;; "lib" (analyzer.vs pl-stepless-kv?: a step-less reduce the map read alone made a site): any other source is
+        ;; core's (reduce F INIT s), as it was before; so is the whole site when the arm could not be written (no arm 1)
+        lib? (-val-eq kv-mark "lib")
+        lib (if lib? (-list4 (-core-sym "reduce") (-fnth (-fnth views 0) 0) init-t s-t) nil)
+        arms (cond
+               (nil? kv-arm) (if lib? lib arms0)
+               :else (-list4 (-sym "if") (-list2 (vs.reader-host/sym "prog-h-kv-map?" "vs.core") s-t) kv-arm
+                             (if lib? lib arms0)))
+        has-helper (if (or two (> (vs.form-runtime/formCount sts) 0) rng? gen? lib?) false (reader-symbol? helper))
         lp-t (-f1-t "lp" k)
         fold (cond
                rng? (-f1-armr site-cx parts ra-t re-t init-t)

@@ -8139,6 +8139,17 @@
 ;; is F such a reducer over a source the counter arm reads (pl-range-parts), the planner on
 (defn pl-stepless? [F x locals ns]
   (if (pl-on?) (if (pl-nored? F) (not (nil? (pl-range-parts x locals ns))) false) false))
+;; THE STEP-LESS MAP READ (unit 5, step 5; pl-kv? below): (reduce F INIT m), F a two-parameter fn literal that reads its
+;; element as an entry (param-use: :borrowed-read), the planner on. A site for the map arm alone: f1-emit marks it
+;; "lib", and the emitter's other branch is core's (reduce F INIT s), so a source that is not a plain hash map is reduced
+;; as it was
+(declare f1-fn-lit-form? pl-kv-reads-core? pl-kv-reader?)
+(defn pl-stepless-kv? [F locals ns]
+  (if (pl-on?)
+    (if (f1-fn-lit-form? F)
+      (if (vs.macros/f1-beta? F 2) (if (pl-kv-reads-core? locals ns) (pl-kv-reader? F 1 locals ns) false) false)
+      false)
+    false))
 (defn f1-site0 [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
@@ -8185,7 +8196,7 @@
           ;; of main 118cc688a, 4 cores, n = 10^6) (reduce + 0 (range n)) 1,673 ms and 702 allocations; the counter loop
           ;; by hand 0 ms and 9
           (let [F (f1-nored-f (form-nth f 1) locals ns)]
-            (if (if (f1-c9-stepless-f? F) true (pl-stepless? F (form-nth ch 2) locals ns))
+            (if (if (f1-c9-stepless-f? F) true (if (pl-stepless? F (form-nth ch 2) locals ns) true (pl-stepless-kv? F locals ns)))
               (make-vector (accumulator-6 "reduce" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new))
                                           (form-nth ch 2)))
               nil))
@@ -8670,7 +8681,7 @@
         cap? (fn [g] (if (lit? g) (f1-mentions-local? g locals) false))
         n (form-count fns)]
     (if (cap? f) true (loop [i 0] (if (< i n) (if (cap? (form-nth fns i)) true (recur (+ i 1))) false)))))
-(declare f1-first-mark? pl-into-target ty-summary ty-read)
+(declare f1-first-mark? pl-into-target ty-summary ty-read f1-fn-lit-form?)
 ;; THE SOURCE'S TYPE (unit 1 §6 → unit 5: "a type per analyzed node position, through ty-slot-types and the solved
 ;; frame of the last root"). The walk runs before the analyzer infers the root it walks, so that root's frame facts
 ;; are not there yet and the last root's are another form's (unit 1 §7 Q4: unit 1 types analyzed nodes, not forms).
@@ -8728,6 +8739,52 @@
         (= t "vector") (if (pl-keeps-count? (form-nth site 3)) "vector-sized" "vector")
         :else t))
     false))
+;; THE MAP READ IN PLACE (unit 5, step 5; §2.10; the emitter's half is vs.macros -f1-kv-arm): the spec's [14]. While a
+;; site's element is a map's entry — up to and including its first map or keep stage, or to F when it has none — every
+;; fn that reads it is core's key / val / first / second, or a fn literal whose entry parameter unit 3's param-use
+;; answers :borrowed-read (it reads the entry and keeps no part of it whole). Such a site gets one more arm: for a plain
+;; hash map, tested at run time (vs.core/prog-h-kv-map?), the kernel's (k, v) cursor, and no MapEntry. The emitter
+;; still refuses a literal it cannot rewrite (a read under a binding form, the entry passed on whole), and any other
+;; source takes the door chain as before, so the mark needs no type. The planner on; the dispatch cursor; no counted
+;; step, no mapcat, no two-arity reduce (the arm has no counter, no inner walk and no flag); core's read fns are core's
+;; at the site.
+(defn pl-kv-kind? [kd]
+  (or (= kd "map") (= kd "keep") (= kd "filter") (= kd "remove") (= kd "take-while")))
+(defn pl-kv-reads-core? [locals ns]
+  (and (f1-core-head? (reader-symbol "key") "key" locals ns) (f1-core-head? (reader-symbol "val") "val" locals ns)
+       (f1-core-head? (reader-symbol "first") "first" locals ns) (f1-core-head? (reader-symbol "second") "second" locals ns)
+       (f1-core-head? (reader-symbol "nth") "nth" locals ns)))
+;; g reads the entry it is handed as parameter i: a read fn of core's, or a fn literal param-use clears
+(defn pl-kv-reader? [g i locals ns]
+  (cond
+    (reader-symbol? g) (if (= i 0)
+                         (or (f1-core-head? g "key" locals ns) (f1-core-head? g "val" locals ns)
+                             (f1-core-head? g "first" locals ns) (f1-core-head? g "second" locals ns))
+                         false)
+    (f1-fn-lit-form? g) (= (param-use g i) :borrowed-read)
+    :else false))
+;; the fns that read the element while it is an entry, as [g i] (a stage fn's parameter 0, F's 1), in the order an
+;; element meets them: the stages up to and including the first map or keep, else every stage and F
+(defn pl-kv-readers [site]
+  (let [ks (form-nth site 3) gs (form-nth site 4) n (form-count ks)]
+    (loop [i 0 out []]
+      (if (< i n)
+        (let [out2 (conj out [(form-nth gs i) 0])]
+          (if (or (= (form-nth ks i) "map") (= (form-nth ks i) "keep")) out2 (recur (+ i 1) out2)))
+        (conj out [(form-nth site 1) 1])))))
+(defn pl-kv? [site two cur locals ns]
+  (if (if (pl-on?) (if two false (if (= cur "dispatch") (pl-kv-reads-core? locals ns) false)) false)
+    (let [ks (form-nth site 3) n (form-count ks)]
+      (if (loop [i 0] (if (< i n) (if (pl-kv-kind? (form-nth ks i)) (recur (+ i 1)) false) true))
+        (let [rs (pl-kv-readers site)]
+          (loop [j 0]
+            (if (< j (count rs))
+              (let [g (nth (nth rs j) 0) i (nth (nth rs j) 1)]
+                ;; F reads the entry only as a literal the emitter inlines (core's key is no reducing fn)
+                (if (if (= i 1) (f1-fn-lit-form? g) true) (if (pl-kv-reader? g i locals ns) (recur (+ j 1)) false) false))
+              true)))
+        false))
+    false))
 (defn f1-emit [site locals ns top orig]
   (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
         mode (if two "reduce2" (form-nth site 0))
@@ -8780,14 +8837,24 @@
         helper (if (= cur "dispatch") helper0 false)
         spec0 (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
         ;; past F1's ten: [10] the cursor, [11] the sink (pl-sink-kind), [12] the exit (pl-exit: "none", "tag" or
-        ;; "frame"), [13] the cursor's parts. A "dispatch" site with no sink and an exit that is not "tag" keeps F1's
-        ;; ten, so its bytes are what they were; vs.macros reads [11] and [12] only past the thirteenth element
+        ;; "frame"), [13] the cursor's parts, [14] the map read in place (pl-kv?: true, "lib" or false). A "dispatch"
+        ;; site with no sink, no map read and an exit that is not "tag" keeps F1's ten, so its bytes are what they
+        ;; were; vs.macros reads [11] and [12] only past the thirteenth element, [14] only past the fourteenth
         ex (pl-exit f)
         sk (pl-sink-kind site)
-        spec (if (if (= cur "dispatch") (if (= ex "tag") false (= sk false)) false)
+        kv0 (pl-kv? site two cur locals ns)
+        ;; a step-less site the map read alone admitted (pl-stepless-kv?): "lib", core's reduce for any other source
+        kv (if kv0
+             (if (= (form-count (form-nth site 3)) 0)
+               (if (if (f1-c9-stepless-f? (form-nth site 1)) true (pl-stepless? (form-nth site 1) (form-nth site 5) locals ns))
+                 true
+                 "lib")
+               true)
+             false)
+        spec (if (if (= cur "dispatch") (if (= ex "tag") false (if (= sk false) (= kv false) false)) false)
                spec0
-               (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                              (f1-acc-from spec0 0 10) cur) sk) ex) cparts)))
+               (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                              (f1-acc-from spec0 0 10) cur) sk) ex) cparts) kv)))
         ;; F6 P-A (W8 §4.2): the site is offered to the producer before the F1 lowering; a
         ;; refusal (nil) leaves the lowering byte-for-byte. No offer when arm 1's helper is
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
@@ -9545,8 +9612,22 @@
         a6 (if (vs.macros/f1-beta? F 2) (reader-accum-push a5 (pl-law1 "beta" "rf" true)) a5)
         ;; REDUCED-TAG (step 6): applied where the exit is "tag" and F names reduced — a literal with no reduced
         ;; call is a "tag" exit by its untested tails alone, and no (reduced e) was rewritten
-        a7 (if (if (= (pl-exit F) "tag") (pl-mentions-reduced? F) false) (reader-accum-push a6 (pl-law0 "reduced-tag")) a6)]
-    (make-vector (reader-accum-push a7 (pl-law1 "cursor" "kind" (pl-k cur))))))
+        a7 (if (if (= (pl-exit F) "tag") (pl-mentions-reduced? F) false) (reader-accum-push a6 (pl-law0 "reduced-tag")) a6)
+        ;; ENTRY-ELIDE (step 5, pl-kv?): one law a reader of the entry, its premise unit 3's answer for a literal
+        ;; ([:borrowed-read g i]) or core's read fn ([:core-read g])
+        a8 (if (pl-kv? site (f1-first-mark? (form-nth site 2)) (if (= cur "map-kv") "dispatch" cur) locals ns)
+             (let [rs (pl-kv-readers site)]
+               (loop [j 0 a a7]
+                 (if (< j (count rs))
+                   (let [g (nth (nth rs j) 0) i (nth (nth rs j) 1)]
+                     (recur (+ j 1)
+                            (reader-accum-push a (pl-law1 "entry-elide" "premise"
+                                                          (if (reader-symbol? g)
+                                                            (make-vector (accumulator-2 (pl-k "core-read") g))
+                                                            (make-vector (accumulator-3 (pl-k "borrowed-read") (pl-fn-form g locals ns) i)))))))
+                   a)))
+             a7)]
+    (make-vector (reader-accum-push a8 (pl-law1 "cursor" "kind" (pl-k cur))))))
 ;; ss: the site is pl-sink-source's reading of a sink read once (:law/sink-source)
 (defn pl-ir [site f k locals ns threaded chunk ss]
   (let [mode (form-nth site 0) F (form-nth site 1) init (form-nth site 2) ks (form-nth site 3) fns (form-nth site 4)
@@ -9559,11 +9640,20 @@
         cur0 (pl-cursor x ks locals ns)
         ;; under PAR the sequential arm reads a counter only for (range E) / (range A E) (par-emit); any other seed is
         ;; bound and reaches the loop through the door chain
-        cur (if par
-              (if (if (= cur0 "range") (= (form-nth rp 3) "up1") false) "range" "dispatch")
-              cur0)
+        cur1 (if par
+               (if (if (= cur0 "range") (= (form-nth rp 3) "up1") false) "range" "dispatch")
+               cur0)
+        ;; THE MAP READ IN PLACE (pl-kv?): :map-kv where the source's type is a map (a var's summary; a local's waits
+        ;; on unit 1 §7 Q4, as for :vec) and the site's readers of the entry allow the arm. The emission does not wait
+        ;; on the type: its arm is tested at run time
+        cur (if (if par false (= cur1 "dispatch"))
+              (if (= (pl-source-head x locals ns) ":map")
+                (if (pl-kv? site (f1-first-mark? init) cur1 locals ns) "map-kv" cur1)
+                cur1)
+              cur1)
         counted (cond
                   (= cur "range") (if (= (form-nth rp 3) "inf") false (pl-k "static"))
+                  (= cur "map-kv") (pl-k "static")
                   (= cur "gen") false
                   :else (pl-k "run-time"))
         source (reader-map (accumulator-6 (pl-k "form") x (pl-k "cursor") (pl-k cur) (pl-k "counted") counted))
