@@ -388,9 +388,14 @@
                   (let [r (cu/form-nth imps i) t (uni-type (cu/form-nth r 2))]
                     (recur (inc i) (cu/acc+ m (cu/dsl-list5 'wasm/import (isym r) (cu/form-nth t 0) :- (cu/form-nth t 1)))))
                   m))]
-        (cu/acc-list (invoke-defns (cu/acc+ m (cu/dsl-list5 'wasm/defn 'entry {:export "$entry" :return :i32} params
-                                                            (if (> nl 0) (cu/dsl-list3 'wasm/let locals body) body)))
-                                   arity))))))
+        ;; THE INSTANCES (U2 step 4 piece 2; runtime_abi.vs THE INSTANCES): the def's typed signatures as a trailing
+        ;; `(wasm/typed sigs)` part, which vs.wasm.encode/write-uni-module! writes through the byte frame's own writers
+        ;; (the functypes, functions, exports and bodies wuni-module-for-bytes writes); none for any other fn
+        (let [ts (jw/w5-typed-def-sigs irfn)
+              a (invoke-defns (cu/acc+ m (cu/dsl-list5 'wasm/defn 'entry {:export "$entry" :return :i32} params
+                                                       (if (> nl 0) (cu/dsl-list3 'wasm/let locals body) body)))
+                              arity)]
+          (cu/acc-list (if (> (count ts) 0) (cu/acc+ a (cu/dsl-list2 'wasm/typed ts)) a)))))))
 
 
 ;; ══ REGION constants ═════════════════════════════════════════════════════════════════════════════════════════════

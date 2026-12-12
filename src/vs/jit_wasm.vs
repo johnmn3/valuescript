@@ -4308,6 +4308,29 @@
   (when (some? (deref w5-typed-rows))
     (swap! w5-typed-rows conj (str caller " typed-call " callee " " (w5-typed-sig-text sig))))
   nil)
+;; THE INSTANCES' DEF (U2 step 4 piece 2, §2.2 (c)): [fn qn sigs] for the def def-module-for frames — set per def
+;; (w5-typed-def-set!, nil for an init that is not a fn literal or a def with no signature) and read by the frame
+;; builders by the fn's identity (w5-typed-def-sigs), so a root or a fn framed after the def never reads its signatures.
+;; At most two signatures, each of the fn's own param count, at most eight (vs.analyzer/ty-typed-sigs; §7 Q1): another
+;; shape is a defect, thrown and named, never an instance silently dropped — a caller's typed-call of it would be refused
+;; at the link (exit 84)
+(def w5-typed-def (atom nil))
+(defn w5-typed-def-set! [nid fn]
+  (let [qn (if (and (some? fn) (some? nid) (> nid 0)) (-u5-strget nid) nil)
+        sigs (if (some? qn) (w5-typed-sigs qn) [])
+        n (if (some? fn) (param-count fn) 0)]
+    (when (or (> (count sigs) 2)
+              (loop [k 0]
+                (if (< k (count sigs))
+                  (if (or (not= (count (nth (nth sigs k) 0)) n) (> n 8)) true (recur (+ k 1)))
+                  false)))
+      (throw (ex-info (str "typed entries of " qn ": " (count sigs) " signatures of a fn of " n " params") {:def qn :sigs sigs})))
+    (reset! w5-typed-def (if (> (count sigs) 0) [fn qn sigs] nil))
+    nil))
+(defn w5-typed-def-sigs [fn]
+  (let [d (deref w5-typed-def)]
+    (if (and (some? d) (identical? (nth d 0) fn)) (nth d 2) [])))
+(defn w5-typed-def-qn [] (let [d (deref w5-typed-def)] (if (nil? d) nil (nth d 1))))
 ;; ── THE TYPED CALL SITE (type-system U2 step 5, §2.2 (d)) ────────────────────────────────────────────────────────────────────
 ;; w5-typed-sig: [k sig] for a direct call whose callee has typed instances (w5-typed-sigs) and whose every argument matches
 ;; instance k: a "long" / "double" param takes an argument whose w5-rung-mt is that scalar, an "any" param takes anything;
@@ -4979,8 +5002,7 @@
 
 ;; the value of local w (type et: 0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips through i32, else
 ;; vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. No scratch: the local is re-read.
-(defn w5-emit-box-local [mb w et]
-  (w5-unboxed-refuse! (if (= et (w6-mt-dbl)) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))   ;; U2 step 6
+(defn w5-emit-box-local-raw [mb w et]   ;; the box itself; w5-emit-box-local is it under the ^:unboxed claim's refusal
   (if (= et 0xF3)
     (let [noff (wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
@@ -5003,6 +5025,38 @@
             (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-i32))
             (w5-emit-dcall mb noff (wu-fi-d2))
             (vs.jit.wasm-builder/wasm-buffer-end mb))))))
+(defn w5-emit-box-local [mb w et]
+  (w5-unboxed-refuse! (if (= et (w6-mt-dbl)) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))   ;; U2 step 6
+  (w5-emit-box-local-raw mb w et))
+
+;; THE INSTANCE'S BODY (U2 step 4 piece 2, §2.2 (c); vs.jit.runtime-abi THE INSTANCES writes its code entry after the
+;; frame's own): instance `sig` ([[param ids] result id]) of the def whose $entry is efi, as the BOXING ADAPTER —
+;; `i32.const 1` (the tag), each param boxed at its valtype (w5-emit-box-local-raw: a long r.bi, or vs.core/rt-lng-bits past
+;; i32; a double r.bf then vs.core/num-double; an any as it is), `call $entry`, its handle the payload (a long's
+;; i64.extend_i32_u, a double's f64.reinterpret_i64 of that). So it answers what $entry answers, tag 1, in every frame that
+;; imports r.bi / r.bf at 0 / 1 and u.d1 / u.d2 at 10 / 11 (wext, wxc, uni). Not under the ^:unboxed claim's refusal: the
+;; adapter is the entry's, not the body's. The raw rung body (tag 0 for a scalar) is a later step. The entry: a 5-byte size,
+;; no locals
+(defn w5-emit-typed-instance [mb sig efi]
+  (let [ps (nth sig 0) r (nth sig 1) n (count ps)
+        sp (vs.jit.wasm-builder/wasm-buffer-length mb)]
+    (vs.jit.wasm-builder/wasm-buffer-uleb5-ph mb)
+    (let [bs (vs.jit.wasm-builder/wasm-buffer-length mb)]
+      (vs.jit.wasm-builder/wasm-buffer-byte mb 0)   ;; no locals
+      (vs.jit.wasm-builder/i32-const mb 1)   ;; the tag
+      (loop [j 0]
+        (when (< j n)
+          (let [p (nth ps j)]
+            (cond (= p "long") (w5-emit-box-local-raw mb j 0xF2)
+                  (= p "double") (w5-emit-box-local-raw mb j 0xF3)
+                  :else (vs.jit.wasm-builder/local-get mb j)))
+          (recur (+ j 1))))
+      (vs.jit.wasm-builder/wasm-buffer-call mb efi)
+      (when (not= r "any") (w5-op mb 0xad))   ;; i64.extend_i32_u
+      (when (= r "double") (w5-op mb 0xbf))   ;; f64.reinterpret_i64
+      (vs.jit.wasm-builder/wasm-buffer-end mb)
+      (vs.jit.wasm-builder/patch-uleb5 mb sp (- (vs.jit.wasm-builder/wasm-buffer-length mb) bs))
+      :ok)))
 
 ;; THE CHECKED MULTIPLY WITHOUT THE DIVISION (perf-1brc-emitter E1). A product cannot overflow when its operands lie in windows
 ;; whose bit widths sum to at most 63: a step whose operand — or, at the first step, whose accumulator — is an i32 literal c asks

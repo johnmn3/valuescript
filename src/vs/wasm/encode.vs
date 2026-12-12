@@ -1208,7 +1208,12 @@
   "write the backend's UNI-frame module form into the 'WBUF' record mb -> :emitted"
   [mb form]
   (when (not (head? form 'wasm/module)) (refuse! "not a wasm/module"))
-  (let [nf (cu/form-count form)                                  ;; (wasm/module mem import… entry [invoke-d0 … d3])
+  (let [nf0 (cu/form-count form)                                 ;; (wasm/module mem import… entry [invoke-d0 … d3] [(wasm/typed sigs)])
+        ;; THE INSTANCES (U2 step 4 piece 2): a trailing `(wasm/typed sigs)` part (vs.wasm.backend/uni-module) — the def's
+        ;; typed signatures, written by runtime_abi.vs THE INSTANCES' writers as wuni-module-for-bytes writes them
+        tp? (head? (cu/form-nth form (- nf0 1)) 'wasm/typed)
+        ts (if tp? (cu/form-nth (cu/form-nth form (- nf0 1)) 1) [])
+        nf (if tp? (- nf0 1) nf0)
         mem (cu/form-nth form 1)
         _ (when (not (and (head? mem 'wasm/import) (= (cu/form-nth mem 1) 'env/memory))) (refuse! "the memory import first"))
         ei (entry-pos form nf)
@@ -1235,7 +1240,7 @@
         (when (not (= (cu/form-nth decls (+ (* 4 i) 3)) 0)) (refuse! "a local with a non-zero init"))
         (recur (inc i))))
     (wb/header mb)
-    (ra/wuni-type-section mb wide?)
+    (ra/wuni-type-section-t mb wide? ts)
     (let [ipos (wb/wuni-import-section-begin mb (+ nimp 1))]
       ;; wb/import-mem's bytes, the names written in place (name!): kind 2, limits flags shared + has-max, min, max
       (name! mb "env") (name! mb "memory")
@@ -1250,18 +1255,28 @@
             (wb/wasm-buffer-uleb mb (sig-typeidx (cu/form-nth r 1) (cu/form-nth r 2))))
           (recur (inc i))))
       (wb/wuni-import-section-end mb ipos))
-    (if inv
-      (wb/func-section-many mb (cu/dsl-list5 (sig-typeidx (cu/form-repeat arity :i32) :i32)
-                                             (sig-typeidx (cu/form-repeat 2 :i32) :i32) (sig-typeidx (cu/form-repeat 3 :i32) :i32)
-                                             (sig-typeidx (cu/form-repeat 4 :i32) :i32) (sig-typeidx (cu/form-repeat 5 :i32) :i32)))
-      (wb/func-section-many mb (cu/dsl-list1 (sig-typeidx (cu/form-repeat arity :i32) :i32))))
-    (if inv (invoke-exports! mb nimp) (wb/export-func-at mb nimp))
+    (if (> (count ts) 0)   ;; THE INSTANCES' functions after the frame's own, their types from the table's count
+      (wb/func-section-many mb (ra/typed-fidx (if inv
+                                                (cu/dsl-list5 (sig-typeidx (cu/form-repeat arity :i32) :i32)
+                                                              (sig-typeidx (cu/form-repeat 2 :i32) :i32) (sig-typeidx (cu/form-repeat 3 :i32) :i32)
+                                                              (sig-typeidx (cu/form-repeat 4 :i32) :i32) (sig-typeidx (cu/form-repeat 5 :i32) :i32))
+                                                (cu/dsl-list1 (sig-typeidx (cu/form-repeat arity :i32) :i32)))
+                                              (if wide? 11 9) ts))
+      (if inv
+        (wb/func-section-many mb (cu/dsl-list5 (sig-typeidx (cu/form-repeat arity :i32) :i32)
+                                               (sig-typeidx (cu/form-repeat 2 :i32) :i32) (sig-typeidx (cu/form-repeat 3 :i32) :i32)
+                                               (sig-typeidx (cu/form-repeat 4 :i32) :i32) (sig-typeidx (cu/form-repeat 5 :i32) :i32)))
+        (wb/func-section-many mb (cu/dsl-list1 (sig-typeidx (cu/form-repeat arity :i32) :i32)))))
+    (cond (> (count ts) 0) (ra/typed-export-section mb nimp inv ts)
+          inv (invoke-exports! mb nimp)
+          :else (wb/export-func-at mb nimp))
     (let [positions (jw/wuni-code-begin mb (cu/form-range-from arity (cu/form-count lt) (fn [i] (vt-byte (cu/form-nth lt i)))))]
       (if lets?                                          ;; vs-to-wat parses an fn's body with no hint
         (do! st body0 2 nil (cu/dsl-list0))
         (enc! st body0 nil (cu/dsl-list0)))
       (jw/wuni-code-end mb positions)
-      (when inv (invoke-bodies! mb positions nimp arity)))
+      (when inv (invoke-bodies! mb positions nimp arity))
+      (ra/typed-bodies mb positions nimp (if inv 5 1) ts))   ;; THE INSTANCES' bodies (none: nothing)
     :emitted))
 
 ;; ══ REGION a kernel port's defn (U4.4-S1, THE FOLD) ══════════════════════════════════════════════════════════════════

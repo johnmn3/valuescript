@@ -203,6 +203,18 @@ LINK):
   - every `Num`-variable param instantiated to long in one instance and to double in another;
   - so at most two instances per definition (§7 Q1).
   - Each instance takes its params at their in-flight valtypes.
+  - As written (step 4 piece 2, `runtime_abi.vs` THE INSTANCES): every frame that can take a def with signatures
+    writes them through one set of writers, after its own functions — wext, wxc, the uni frame's bytes and its DSL
+    route (`backend.vs` `uni-module` carries them as a trailing `(wasm/typed sigs)` part; `encode.vs`
+    `write-uni-module!` writes it with the same writers). Each is exported `fn$t<k>`. wretclo imports no boxer, so a
+    def with signatures is not admitted there and takes the uni frame. wmulti never has one (`ty-typed-sigs` answers
+    none for a multi-arity fn), and a multi-arity def with signatures traps, named. A module with no signature is the
+    bytes it was.
+  - The instance's body is, for now, the BOXING ADAPTER (`jit_wasm.vs` `w5-emit-typed-instance`): each param boxed at
+    its valtype, `call $entry`, the handle answered as tag 1. It gives `$entry`'s answers in every frame, so every
+    signature a summary names has its instance and a typed call never meets a refusal for a frame's reason. The raw
+    rung body, answering tag 0, is a later step, wext first. The adapter is not under the `^:unboxed` claim's
+    refusal: it is the entry's, not the body's (`w5-emit-box-local-raw`).
 - **The result** is the table's union with `any`, as `(i32 tag, payload)`. Tag 0 means the payload is the scalar. Tag 1
   means the payload's low word is an `any` handle. This is P3 §5.2's `:tag` for `union`, and it is what lets a Var
   rebound at run time answer a non-scalar without a wrong answer (§7 Q2).
@@ -544,6 +556,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_protocol_call_test.vs` | TS-U2.11 | the answers a protocol call on a struct receiver keeps: own impl, two structs one method, an extend-type after the deftype, a redefined deftype's newest impl | green on the current pair (the arm is dropped) |
 | `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
 | `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
+| `u2_instances_test.vs` | TS-U2.14 | THE INSTANCES' writers: `the-functypes` — a signature's functype (params at their valtypes) -> (i32, the result's), the bytes they add · `the-function-section` — the frame's own type indices, then one per signature · `the-exports` — `fn$t<k>` after `$entry` and after the row's four entries · `the-instance-body` — the boxing adapter's bytes | step 4 piece 2; red on the shipped pair: walled, its 22 unresolved callees this piece's writers (measured 2026-12-12 5:45 AM ET); green needs a pair carrying them |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and

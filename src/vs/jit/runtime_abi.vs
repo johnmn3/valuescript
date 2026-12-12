@@ -166,6 +166,10 @@
     (vs.jit-wasm/w5-ty-def-set! (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false) (vs.jit-wasm/def-name-id node) 0))
     ;; THE ^:unboxed CLAIM (U2 step 6): the def this module frames, for the emitter's box sites (w5-unboxed-refuse!)
     (vs.jit-wasm/w5-unboxed-set! (vs.jit-wasm/def-name-id node))
+    ;; THE INSTANCES (U2 step 4 piece 2): the def's typed signatures, read by its fn's frame (w5-typed-def-sigs); nil state
+    ;; for an init that is not a fn literal, so no other module reads them
+    (vs.jit-wasm/w5-typed-def-set! (vs.jit-wasm/def-name-id node)
+                                   (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false) init nil))
     (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)  ;; 'NFN ': the fn IS the module
       ;; Routing an 'NFN ' init. A gap here is a trap (there is no try-the-next-frame
       ;; fallback), so the route is decided up front from the fn's shape: an
@@ -176,7 +180,11 @@
       ;; module.
       ;;
       (if (vs.jit-wasm/ir-params-nil? init)
-        (vs.jit.runtime-abi/wmulti-module-for mb init)  ;; arity-dispatch → the multi frame
+        ;; arity-dispatch → the multi frame; it writes no instance (vs.analyzer/ty-typed-sigs answers none for a
+        ;; multi-arity fn), so signatures here are a defect: a trap naming itself, never a module missing its instances
+        (if (> (count (vs.jit-wasm/w5-typed-def-sigs init)) 0)
+          (vs.jit-wasm/emit-gap)
+          (vs.jit.runtime-abi/wmulti-module-for mb init))
         ;; A fixed-arity fn whose BODY is a returned closure `(fn …)` — the wretclo
         ;; frame, under its own admission (exactly one capture, a param, oarity 1–4,
         ;; dense params). wretclo's $clo is (i32)→i32 over the lone capture in an
@@ -189,7 +197,10 @@
                    (= (vs.jit-wasm/ir-type-key (ir-body inner)) 0x4e4c4f43)  ;; a capture-return body ('NLOC')
                    (= (vs.jit-wasm/closed-count inner) 1) (>= oarity 1)
                    (<= oarity 4) (< (vs.jit-wasm/closed-at inner 0) oarity)
-                   (vs.jit-wasm/w4-params-dense? init)))
+                   (vs.jit-wasm/w4-params-dense? init)
+                   ;; THE INSTANCES: wretclo imports no boxer, so a def with a typed signature (a scalar param: its
+                   ;; result is a fn) takes the uni frame, which builds the closure and writes the instances
+                   (= (count (vs.jit-wasm/w5-typed-def-sigs init)) 0)))
           (vs.jit.runtime-abi/wretclo-module-for mb init)
           ;; A body carrying one of the five uni-only host-HOF shapes —
           ;; (map-array arr (fn …)) / an interop .map with a named sibling / a prop-eq
@@ -380,11 +391,110 @@
 (declare __vs-session-exec?)
 (defn- invoke-entries? [arity] (and (<= arity 8) (true? (__vs-session-exec?))))
 ;; the function section: $entry, then the four entries when inv
-(defn- invoke-func-section [mb tidx inv]
-  (vs.jit.wasm-builder/func-section-many mb (if inv [tidx 3 4 5 6] [tidx])))
+;; ── THE INSTANCES (type-system U2 step 4 piece 2, docs/type-system/U2-unboxing.md §2.2 (c)) ──────────────────────────
+;; A def whose summary names typed signatures (vs.jit-wasm/w5-typed-def-sigs: at most two, each of the fn's param count,
+;; at most eight) gets, beside $entry, one function per signature k, exported `fn$t<k>`: (the params at their valtypes) ->
+;; (i32 the tag, the result's valtype), its body vs.jit-wasm/w5-emit-typed-instance. Every frame a def with signatures can
+;; take writes them through these writers, after its own: the functypes after its type table, the functions after its own
+;; (the row's four entries too, when it has them), the exports after its own, the bodies after its own with the code
+;; section's count and size re-patched — wext, wxc, the uni frame's bytes and its DSL route (vs.wasm.backend/uni-module
+;; carries them as a trailing `(wasm/typed sigs)` part, vs.wasm.encode/write-uni-module! writes it here). A module with no
+;; signature is the bytes it was. wretclo (import-free: no boxer) and wmulti (vs.analyzer/ty-typed-sigs answers none for
+;; a multi-arity fn) never frame a def with one (def-module-for). Every size stays one byte: two functypes add at most
+;; 2 x 13 B to the widest table's 91; the exports at most 8 + 8 B to 58
+(defn typed-vt [id] (cond (= id "long") 0x7e (= id "double") 0x7c :else 0x7f))
+(defn typed-functypes
+  "the type table `base` with one functype per signature of `sigs` after it: [[the params' valtypes] [0x7f the result's]]"
+  [base sigs]
+  (loop [k 0 acc base]
+    (if (< k (count sigs))
+      (let [s (nth sigs k) ps (nth s 0)]
+        (recur (inc k) (conj acc [(loop [i 0 v []] (if (< i (count ps)) (recur (inc i) (conj v (typed-vt (nth ps i)))) v))
+                                  [0x7f (typed-vt (nth s 1))]])))
+      acc)))
+(defn typed-ft-size
+  "the bytes the signatures' functypes add to a type section: 0x60 · n · the n params · 2 · 0x7f · the result"
+  [sigs]
+  (loop [k 0 s 0] (if (< k (count sigs)) (recur (inc k) (+ s (+ 5 (count (nth (nth sigs k) 0))))) s)))
+(defn typed-ft!
+  "the signatures' functypes written in place, typed-ft-size bytes"
+  [mb sigs]
+  (loop [k 0]
+    (when (< k (count sigs))
+      (let [s (nth sigs k) ps (nth s 0)]
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0x60)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (count ps))
+        (loop [i 0] (when (< i (count ps)) (vs.jit.wasm-builder/wasm-buffer-byte mb (typed-vt (nth ps i))) (recur (inc i))))
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 2)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (typed-vt (nth s 1))))
+      (recur (inc k))))
+  :ok)
+(defn typed-fidx
+  "the function section's type indices: the frame's own (`own`, any indexed seq), then tbase + k for signature k (tbase:
+   the first typed functype's index, the frame's own table's count)"
+  [own tbase sigs]
+  (let [v (loop [i 0 v []] (if (< i (count own)) (recur (inc i) (conj v (nth own i))) v))]
+    (loop [k 0 v v] (if (< k (count sigs)) (recur (inc k) (conj v (+ tbase k))) v))))
+(defn typed-export-section
+  "the export section with the instances: \"$entry\" at efi, \"invoke.d0\" … \"invoke.d3\" at efi+1 … efi+4 when inv,
+   then \"fn$t<k>\" at the next — one-byte indices (the frames' $entry sits below 120); content 1 + 9 (+ 48) + 8 a sig"
+  [mb efi inv sigs]
+  (let [n (count sigs) t0 (+ efi (if inv 5 1))]
+    (when (> (+ t0 n) 127) (vs.jit-wasm/emit-gap))
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x07)                       ;; section id: export
+    (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (+ 10 (if inv 48 0)) (* 8 n)))   ;; content size
+    (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (+ 1 (if inv 4 0)) n))   ;; the exports
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 6)
+    (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x24 0x65 0x6e 0x74 0x72 0x79])   ;; "$entry"
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-byte mb efi)
+    (when inv
+      (loop [k 0]
+        (when (<= k 3)
+          (vs.jit.wasm-builder/wasm-buffer-byte mb 9)
+          (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x69 0x6e 0x76 0x6f 0x6b 0x65 0x2e 0x64])   ;; "invoke.d"
+          (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 48 k))
+          (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
+          (vs.jit.wasm-builder/wasm-buffer-byte mb (+ efi (+ k 1)))
+          (recur (inc k)))))
+    (loop [k 0]
+      (when (< k n)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 5)
+        (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x66 0x6e 0x24 0x74])   ;; "fn$t"
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (+ 48 k))
+        (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
+        (vs.jit.wasm-builder/wasm-buffer-byte mb (+ t0 k))
+        (recur (inc k))))
+    :ok))
+(defn typed-bodies
+  "the instances' code entries after the frame's own `nown` (vs.jit-wasm/w5-emit-typed-instance over $entry efi), the code
+   section's count byte (positions 1) rewritten to nown + the signatures and its 5-byte size (positions 0) re-patched;
+   each instance noted as the record's typed row (vs.jit-wasm/w5-typed-note!). No signature: nothing"
+  [mb positions efi nown sigs]
+  (when (> (count sigs) 0)
+    (loop [k 0]
+      (when (< k (count sigs))
+        (vs.jit-wasm/w5-emit-typed-instance mb (nth sigs k) efi)
+        (vs.jit-wasm/w5-typed-note! (vs.jit-wasm/w5-typed-def-qn) k (nth sigs k) (str "fn$t" k))
+        (recur (inc k))))
+    (vs.jit.wasm-builder/wasm-buffer-patch-byte mb (vs.jit-wasm/-vnth positions 1) (+ nown (count sigs)))
+    (vs.jit.wasm-builder/patch-uleb5 mb (vs.jit-wasm/-vnth positions 0)
+      (- (vs.jit.wasm-builder/wasm-buffer-length mb) (vs.jit-wasm/-vnth positions 1))))
+  :ok)
+
+;; the function section: $entry's type, the row's four entries' when inv, then the instances' (THE INSTANCES: the wext
+;; type table's 11 functypes before theirs)
+(defn- invoke-func-section [mb tidx inv ts]
+  (vs.jit.wasm-builder/func-section-many mb (typed-fidx (if inv [tidx 3 4 5 6] [tidx]) 11 ts)))
 ;; the export section: "$entry" at efi, then "invoke.d0" … "invoke.d3" at efi+1 … efi+4 when inv (efi < 124: the
-;; frames' $entry sits at 23 … 47) — content 1 + 9 + 4 x 12 = 58 B
-(defn- invoke-export-section [mb efi inv]
+;; frames' $entry sits at 23 … 47) — content 1 + 9 + 4 x 12 = 58 B; with instances, typed-export-section
+(declare invoke-export-section-own)
+(defn- invoke-export-section [mb efi inv ts]
+  (if (> (count ts) 0)
+   (typed-export-section mb efi inv ts)
+   (invoke-export-section-own mb efi inv)))
+(defn- invoke-export-section-own [mb efi inv]
   (if inv
     (do
       (vs.jit.wasm-builder/wasm-buffer-byte mb 0x07)          ;; section id: export
@@ -498,16 +608,16 @@
 
 (declare wext-frame-open-x)
 (defn wext-frame-open-ex [mb nb tidx ds]   ;; ds = also import def_store (d.s, (i32,i32)->i32 = T3) after the boxers
-  (wext-frame-open-x mb nb tidx ds false false))
+  (wext-frame-open-x mb nb tidx ds false false []))
 ;; sc: the fn frame opens scopes (L24) — the six hold legs instead of the region-only pair; $entry moves by 4 more.
 ;; inv: the fn frame's row entries follow $entry (invoke-entries?)
-(defn wext-frame-open-x [mb nb tidx ds sc inv]
+(defn wext-frame-open-x [mb nb tidx ds sc inv ts]   ;; ts: THE INSTANCES' signatures ([] but for a def's fn)
   (vs.jit-wasm/mark-host-abi mb)            ;; interop/new/string-lit arms
   (vs.jit-wasm/mark-host-call-abi mb)       ;; external-call/heq arms + scalar→offset coerce
   (when nb (vs.jit-wasm/mark-boolbox mb))   ;; enable w5-emit-as's canonical nil/bool box arm
   (vs.jit-wasm/mark-self-funcidx mb (+ (if nb 25 23) (if ds 1 0) (frame-hold-legs sc)))  ;; self-recursion → call $entry (23, or 25 after the +2 box imports; +1 def_store, + the hold legs)
   (vs.jit.wasm-builder/header mb)
-  (vs.jit.wasm-builder/type-section-many mb (wext-functypes))
+  (vs.jit.wasm-builder/type-section-many mb (typed-functypes (wext-functypes) ts))
   ;; WIDE import section (5-byte size): 22 func imports exceeds the 127 B
   ;; single-byte cap. u.d4..d8 (funcidx 16-20) use functypes T6-T10.
   (let [ipos (vs.jit.wasm-builder/import-section-begin-wide mb (+ (if nb 26 24) (if ds 1 0) (frame-hold-legs sc)))]
@@ -546,8 +656,8 @@
       (vs.jit.wasm-builder/import-func mb (def-name-bytes) (def-store-bytes) 3))   ;; 25 (nb) / 23: def_store (nameId,val)→val
     (import-hold-legs mb sc)                                  ;; H.. r.h / r.l (T1 / T3), or the six scoped legs
     (vs.jit.wasm-builder/import-section-end-wide mb ipos))
-  (invoke-func-section mb tidx inv)  ;; $entry : (i32^arity)→i32 (+ the row's four entries)
-  (invoke-export-section mb (+ (if nb 25 23) (if ds 1 0) (frame-hold-legs sc)) inv)  ;; $entry funcidx = 23, or 25 after the +2 box imports (+1 after def_store, + the hold legs)
+  (invoke-func-section mb tidx inv ts)  ;; $entry : (i32^arity)→i32 (+ the row's four entries)
+  (invoke-export-section mb (+ (if nb 25 23) (if ds 1 0) (frame-hold-legs sc)) inv ts)  ;; $entry funcidx = 23, or 25 after the +2 box imports (+1 after def_store, + the hold legs)
   nil)
 ;; r.h's funcidx in a wext frame: the first import after the boxers and def_store
 (defn wext-hold-fi [nb ds] (+ (if nb 25 23) (if ds 1 0)))
@@ -581,7 +691,8 @@
         ;; nil/bool boxers r.bn/r.bb (funcidx 23/24) → $entry shifts 23→25. A body
         ;; WITHOUT one imports neither (the box arm never fires).
         nb    (body-has-nilbool? fn)
-        inv   (invoke-entries? arity)]   ;; the row's entries (U2.3 producer 6)
+        inv   (invoke-entries? arity)   ;; the row's entries (U2.3 producer 6)
+        ts    (vs.jit-wasm/w5-typed-def-sigs fn)]   ;; THE INSTANCES: the def's signatures, [] for any other fn
     ;; A fn-level recur whose counter is NOT a provable integer (a stepped
     ;; param not used as an array index — a possible FLOAT accumulator) would be
     ;; i32-forced and TRUNCATED → gap rather than emit a wrong module.
@@ -589,7 +700,7 @@
             (and (vs.jit-wasm/contains-recur fn) (not (vs.jit-wasm/w5-fn-recur-safe? fn))))
       (vs.jit-wasm/emit-gap)                            ;; arity>8 / non-dense / unsafe recur counter → gap
       (do
-        (wext-frame-open-x mb nb tidx false true inv)   ;; L24: the fn frame opens scopes — the six hold legs at hfi
+        (wext-frame-open-x mb nb tidx false true inv ts)   ;; L24: the fn frame opens scopes — the six hold legs at hfi
         ;; WIDE code framing (5-byte sizes): the reader/scope spine has bodies
         ;; well over 127 B; the single-byte size path would gap the whole module.
         (vs.jit-wasm/wext-mark-scan-base mb fn)         ;; scan arm scratch-local base (no-scan body: harmless)
@@ -631,7 +742,8 @@
             (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host)))
           (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
           (vs.jit-wasm/code-end-wide mb positions)
-          (when inv (invoke-bodies mb positions (+ (if nb 25 23) (frame-hold-legs true)) arity)))
+          (when inv (invoke-bodies mb positions (+ (if nb 25 23) (frame-hold-legs true)) arity))
+          (typed-bodies mb positions (+ (if nb 25 23) (frame-hold-legs true)) (if inv 5 1) ts))
         :emitted))))
 
 ;; ── wext-root-module-for — wext for a NON-DEF ROOT ──────────────────────────────
@@ -687,7 +799,8 @@
         ;; L24: the frame opens scopes (the six hold legs at 39 / 41) unless its body has a fn-level recur — this frame
         ;; never wraps one in a loop, and such a body keeps the region-only pair and its layout exactly
         scf   (not (vs.jit-wasm/contains-recur fn))
-        inv   (invoke-entries? arity)]   ;; the row's entries (U2.3 producer 6)
+        inv   (invoke-entries? arity)   ;; the row's entries (U2.3 producer 6)
+        ts    (vs.jit-wasm/w5-typed-def-sigs fn)]   ;; THE INSTANCES: the def's signatures, [] for any other fn
     (if (or (< tidx 0) (not (vs.jit-wasm/w4-params-dense? fn))
             (and (not (vs.jit-wasm/body-has-coll fn))         ;; a COLLECTION-building body, OR …
                  (not (vs.jit-wasm/body-has-big-call fn))))    ;; … a body with a wide host call (past u.d8: the spread) — else wext serves it
@@ -701,7 +814,7 @@
         (vs.jit-wasm/set-coll-base mb 23)          ;; coll ABI APPENDED at funcidx 23-30
         (vs.jit-wasm/set-reader-base mb 31)        ;; kernel readers APPENDED at funcidx 31-37 (count/first/nth/get/conj/assoc/seq)
         (vs.jit.wasm-builder/header mb)
-        (vs.jit.wasm-builder/type-section-many mb (wext-functypes))
+        (vs.jit.wasm-builder/type-section-many mb (typed-functypes (wext-functypes) ts))
         (let [ipos (vs.jit.wasm-builder/import-section-begin-wide mb (+ (if nb 42 40) (frame-hold-legs scf)))]  ;; mem + 23 host + 8 coll + 7 readers + applyArr (+ 2 boxers) + the hold legs
           (vs.jit.wasm-builder/import-mem  mb (ra-env) (ra-memory) 1 32768)
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-bi) 1)   ;; 0 box_i32
@@ -748,8 +861,8 @@
             (vs.jit.wasm-builder/import-func mb (ra-r) (ra-bb) 1))  ;; 40 boxBool (i32)→off  [nb]
           (import-hold-legs mb scf)                                 ;; 39 / 41 .. r.h / r.l, or the six scoped legs
           (vs.jit.wasm-builder/import-section-end-wide mb ipos))
-        (invoke-func-section mb tidx inv)  ;; $entry : (i32^arity)→i32 (+ the row's four entries)
-        (invoke-export-section mb (+ (if nb 41 39) (frame-hold-legs scf)) inv)   ;; $entry funcidx = 39, or 41 after the boxers; + the hold legs
+        (invoke-func-section mb tidx inv ts)  ;; $entry : (i32^arity)→i32 (+ the row's four entries)
+        (invoke-export-section mb (+ (if nb 41 39) (frame-hold-legs scf)) inv ts)   ;; $entry funcidx = 39, or 41 after the boxers; + the hold legs
         ;; L24 THE SCOPE PER FORM, as wext-module-for: the scope block after the locals, the fn body's scope around the body
         (let [hfi   (if nb 41 39)
               lb    (vs.jit-wasm/wext-local-bytes mb fn)
@@ -764,7 +877,8 @@
           (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host))
           (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
           (vs.jit-wasm/code-end-wide mb positions)
-          (when inv (invoke-bodies mb positions (+ (if nb 41 39) (frame-hold-legs scf)) arity)))
+          (when inv (invoke-bodies mb positions (+ (if nb 41 39) (frame-hold-legs scf)) arity))
+          (typed-bodies mb positions (+ (if nb 41 39) (frame-hold-legs scf)) (if inv 5 1) ts))
         :emitted))))
 
 ;; The wasm_builder.vs byte-store ops under this namespace's names.
@@ -868,10 +982,11 @@
   (loop [i 0] (when (< i k) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f) (recur (inc i))))
   (vs.jit.wasm-builder/wasm-buffer-byte mb 1)
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f))
-(defn wuni-type-section [mb wide?]
+;; wuni-type-section-t: the same, THE INSTANCES' functypes after the table (typed-ft!; ts [] writes the table alone)
+(defn wuni-type-section-t [mb wide? ts]
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x01)             ;; section id: type
-  (vs.jit.wasm-builder/wasm-buffer-byte mb (if wide? 91 66)) ;; content size (1 count byte + the entries)
-  (vs.jit.wasm-builder/wasm-buffer-byte mb (if wide? 11 9))  ;; functype count
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (if wide? 91 66) (typed-ft-size ts)))   ;; content size (1 count byte + the entries)
+  (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (if wide? 11 9) (count ts)))  ;; functype count
   (-wuni-ft-i32n mb 0)                              ;; 0 ()→i32
   (-wuni-ft-i32n mb 1)                              ;; 1 (i32)→i32
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x60)             ;; 2 (f64)→i32
@@ -883,7 +998,9 @@
     (when (<= k (if wide? 9 7))
       (-wuni-ft-i32n mb k)
       (recur (inc k))))
+  (typed-ft! mb ts)                                 ;; THE INSTANCES' functypes, from 11 (wide) or 9
   :ok)
+(defn wuni-type-section [mb wide?] (wuni-type-section-t mb wide? []))
 
 ;; uni $entry arity → typeidx: the uni frame admits 0-7 params (e.g. ir.vs vs-hash-field has 7), the
 ;; wider ones needing no extra import, just the wider $entry functype above. A named call of up to 6 args
@@ -902,6 +1019,7 @@
 
 (defn wuni-module-for-bytes [mb fn]
   (let [arity (param-count fn)
+        ts    (vs.jit-wasm/w5-typed-def-sigs fn)   ;; THE INSTANCES: the def's signatures, [] for any other fn
         tidx  (wuni-entry-typeidx arity)
         mc?   (body-has-mapcap? fn)   ;; body has a CAPTURING .map (kind 3) → import u.mc (CONDITIONAL)
         r1?   (body-has-reduce? fn)   ;; body has a composed reduce → import u.r1 (CONDITIONAL)
@@ -1013,7 +1131,7 @@
         ;; stack ("fallthru found N"). Only w5-emit-self-call reads it.
         (vs.jit-wasm/mark-self-funcidx mb (+ gvbase (if gv? 1 0) 6))   ;; $entry funcidx (after … + call7/8 + h.V + the 2 binding-site holds + the 4 scope legs)
         (vs.jit.wasm-builder/header mb)
-        (wuni-type-section mb (or w7? (> arity 7)))   ;; +2 functypes when u.d7/u.d8 import or $entry takes 8 or 9 params
+        (wuni-type-section-t mb (or w7? (> arity 7)) ts)   ;; +2 functypes when u.d7/u.d8 import or $entry takes 8 or 9 params
         ;; WIDE import framing (5-byte padded-LEB size): the section exceeds the
         ;; 127B single-byte cap. u.d5/u.d6 sit after u.tr and reuse the arity-6/7
         ;; functypes 7/8 the $entry path declares.
@@ -1162,8 +1280,8 @@
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-ss) 4)     ;; r.ss (c,old,new)→new the frame-store rule  [hfi+4]
           (vs.jit.wasm-builder/import-func mb (ra-r) (ra-cy) 4)     ;; r.cy (s,j,v)→v      a loop's carry (L24 K7) [hfi+5]
           (vs.jit.wasm-builder/wuni-import-section-end mb ipos))
-        (vs.jit.wasm-builder/func-section-many mb [tidx])  ;; $entry : (i32^arity)→i32
-        (vs.jit.wasm-builder/export-func-at mb (+ gvbase (if gv? 1 0) 6))  ;; $entry funcidx (after … + rdc + cursor + eq + call7/8 + h.V + the binding-site holds + the scope legs)
+        (vs.jit.wasm-builder/func-section-many mb (typed-fidx [tidx] (if (or w7? (> arity 7)) 11 9) ts))  ;; $entry : (i32^arity)→i32, then THE INSTANCES
+        (if (> (count ts) 0) (typed-export-section mb (+ gvbase (if gv? 1 0) 6) false ts) (vs.jit.wasm-builder/export-func-at mb (+ gvbase (if gv? 1 0) 6)))  ;; $entry funcidx (after … + rdc + cursor + eq + call7/8 + h.V + the binding-site holds + the scope legs)
         ;; WIDE code framing (5-byte padded-LEB sizes) so a >127B body emits.
         (vs.jit-wasm/wuni-mark-scan-base mb fn)         ;; scan arm scratch-local base (no-scan body: harmless)
         (vs.jit-wasm/wuni-mark-numbox-scratch mb fn)    ;; numbox f64 scratch index (the LAST declared local)
@@ -1201,7 +1319,8 @@
                 (vs.jit-wasm/w5-emit-guarded mb fn fenv)
                 (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host))))
             (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host))))
-          (vs.jit-wasm/wuni-code-end mb positions))
+          (vs.jit-wasm/wuni-code-end mb positions)
+          (typed-bodies mb positions (+ gvbase (if gv? 1 0) 6) 1 ts))
         :emitted))))
 
 ;; ── wuni-module-for — the UNI frame, through the IR -> DSL backend ──────────────
