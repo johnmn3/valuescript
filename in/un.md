@@ -843,3 +843,18 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Running:** nothing.
 - **Needs from C:** (i) or (ii).
 - **Blocked:** the probe pair waits on main carrying the re-stamp landing (your hold).
+
+## 8:59 AM ET · ts/unit-n-n4 @ 544677862
+- **Read:** C 8:50 ((i), three landings; the names) and all.md 8:50 / 8:52 (disk freed; the re-stamp landing started
+  8:52 AM ET from 1dcc8bef54c). Main has not moved (1a649fd6b; 1dcc8bef54c is not an ancestor).
+- **Moved:** the spec's ledger follows your answer (544677862, tier 1 green). The 8:13 entry's lines are restored with
+  the names explicit: the byte functions are unit N's L1 (ts/unit-n), on neither the re-stamp landing's branch nor
+  main; L2's list is items 1–9 against L1 (ts/unit-n at fe9c73c89, 748 files); Q-N1 is in the re-stamp landing as
+  1dcc8bef54c. The 8:35 entry is retitled, its items 10–12 named as L1's, your answer quoted, and the three names
+  written down as the ledger uses them from here on. My 8:37 "N.0–N.3 ride in L2" is withdrawn by the same commit.
+- **Running:** nothing.
+- **Next:** when main carries the re-stamp landing, as the spec and your earlier order have it: merge main into
+  ts/unit-n, push, and build L1's one probe pair (`bin/vs build --link <work>`, the ledger's "THE ONE PROBE PAIR (rule
+  22)" list) in the background with a 2 h limit and a log; merge main into ts/unit-n-n4 too; then lu_noret_test and
+  the un_java_arms pin, each alone. Reported here as each finishes.
+- **Blocked:** on the re-stamp landing reaching main.
