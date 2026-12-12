@@ -8332,6 +8332,16 @@
 ;;     Not rows: rt-store! (the store window's global counter), rt-acc-cat (pcat walks through pitems, which can
 ;;     realize a lazy seq), rt-try2 (a caught call, as rt-try0), rt-atom-cas-id! (a CAS, as js/kr.runtime_cas_BANG),
 ;;     rt-atom-meta-set! (the atom's metadata), rt-typed (a root copied with new metadata, as rt-root-with-meta).
+;; The fifteenth batch, from r24's ranks 130-179: 1 — list-count (ground row k7cnt, as count), rt-form-tag?,
+;;     rt-form-in? (a form's tag byte and count read) · 2 — vector-nth2 (ground row k7nthv, as nth) · 3 —
+;;     __vs-hmValsArm (ground row k7vals: a fresh vector of the values, as vals), rt-seq-from-raw (as rt-seq-from) ·
+;;     5 — rt-mfn-new (a new 'mfn ' block holding its arguments) · 6 — rt-kw-str (a fresh string of the keyword's
+;;     text, as name), rt-text-subs2 (as subs), rt-strleaf (a fresh leaf) · 7 — rt-thread-id (the host's thread id).
+;;     Not rows: rt-read-mark (the thread's read mark), rt-var-root!, rt-var-flags-swap! (the var table),
+;;     rt-thread-base! (the thread's base), rt-sort (its fns are arguments 2 and 3, and eo-hof-fn-at? reads a core
+;;     fn's fn positions by its name), am-dissoc-arm (no body), mmap/ spellings (as i32).
+;;     A comparator, a key's -equiv and its -hash are assumed pure (Clojure's contract; the type system does not check
+;;     it): a lookup that calls one is a read, and unit 4 charges a comparator where it is handed to the root.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8428,6 +8438,12 @@
     (= nm "vs.core/rt-map-vals") 3
     (= nm "vs.core/rt-transient-assoc") 4
     (= nm "vs.core/rt-stream-ref") 12
+    (or (= nm "vs.core/list-count") (= nm "vs.core/rt-form-tag?") (= nm "vs.core/rt-form-in?")) 1
+    (= nm "vs.core/vector-nth2") 2
+    (or (= nm "vs.core/__vs-hmValsArm") (= nm "vs.core/rt-seq-from-raw")) 3
+    (= nm "vs.core/rt-mfn-new") 5
+    (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
+    (= nm "vs.core/rt-thread-id") 7
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
