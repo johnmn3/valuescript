@@ -13,3 +13,10 @@
   vs-emit-meta-val set arm). Records check stale 0, speed gate 1.03 PASS, dev image e9e1e42876b3df52.
 - The Linux pack started 10:27 PM ET; the Mac cross-pack follows. Main moves after both are published and pinned.
 - Still: don't merge or harvest analyzer.vs until a line here says main moved.
+
+## 11:35 PM ET 2026-12-11 · packs
+- Linux pack of e24ca5616aa: built (2,873 s), gate as the last pack's (first -e 16-18 ms, no compile), published
+  r8 2c3e2a3653c, digest re-read OK. Mac cross-pack running. Main moves after it is published; both pinned at once.
+- The NEXT landing is a universe re-mint by the shipped builder (grok's discriminator, out/u2.md 11:35): the tree's
+  records include some the current builder does not reproduce (jit_wasm.vs's ir-node-shapes the witness). A lane
+  harvest of jit_wasm.vs reads stale until it lands; analyzer.vs and backend.vs harvest clean (measured).
