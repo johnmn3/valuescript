@@ -56,7 +56,7 @@
 ;; IllegalStateException instead of hanging forever (a hard trap in an item kills its loop
 ;; task; catchable errors are caught per item and delivered/recorded, never wedging the loop).
 
-(ns cljs-thread.core {:vs/lang true}
+(ns cljs-thread.core
   (:require [vs.base.thread :as thread]))
 
 ;; ── the current logical thread ───────────────────────────────────────
