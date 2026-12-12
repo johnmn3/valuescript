@@ -1,0 +1,3 @@
+RECORDS-STALE vs.wasm.backend/vt-kw: minted by f4717ea8c7e38ecb, which diverged from the tree's builder of record fcd4192b7ff4b5b6 (shown by vs.jit-wasm/ir-node-shapes: same span and dependencies, different output) — re-mint it with the builder of record
+RECORDS-CHECK-KERNEL: 3886 kernel-port records · layout kernel · minter 53e611a8919c290b 492 7c781f158d7e89af 82 8bb8317a73e4a3e6 3290 f04a6068f4169ec9 22
+RECORDS-CHECK: definitions 19448 · stale 116 · doubled 0 · layout value 13628 collection 2099 none 1934 · untagged 0 · unpriced 0 · minter fcd4192b7ff4b5b6 15446 (shown equivalent per file: 220fc409133a1236 8bb8317a73e4a3e6) · diverged 772121dabcafbc4d/fcd4192b7ff4b5b6 f4717ea8c7e38ecb/fcd4192b7ff4b5b6

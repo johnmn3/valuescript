@@ -1,0 +1,9 @@
+QUEUED 21:59:22
+LOCKED 21:59:22
+VS-BUILD stale set: 24 records in 2 files (10:00:43 PM ET)
+  corpus src/vs/jit_wasm.vs 20
+  corpus src/vs/wasm/backend.vs 4
+VS-BUILD kernel ports and corpus harvest side by side (jobs 8) (10:00:43 PM ET)
+HARVEST: src/vs/jit_wasm.vs src/vs/wasm/backend.vs · minter f4717ea8c7e38ecb · stale 116 doubled 0
+VS-BUILD RECORDS-CHECK: definitions 19448 · stale 116 · doubled 0 · layout value 13628 (10:07:05 PM ET)
+EXIT=1 22:07:06 elapsed=464s

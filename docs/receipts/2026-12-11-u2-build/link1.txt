@@ -1,0 +1,11 @@
+QUEUED 20:34:48
+LOCKED 20:49:56
+vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
+VS-BUILD stale set: 227 records in 2 files (08:59:11 PM ET)
+  corpus src/vs/jit_wasm.vs 20
+  corpus src/vs/wasm/backend.vs 207
+VS-BUILD kernel ports and corpus harvest side by side (jobs 8) (08:59:12 PM ET)
+HARVEST: REFUSED · 1 E rows (a mint requires 0) · rows /workspace/ts-unit2/.work/vs-build/harvest/harvest.rows
+vs-build: harvest (/workspace/ts-unit2/.work/vs-build/harvest.log)
+VS-BUILD FAILED (kernel rc 0 · corpus rc 1) (09:05:07 PM ET)
+EXIT=1 21:05:07 elapsed=911s
