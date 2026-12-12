@@ -917,18 +917,23 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
   - `src/vs/jit_wasm.vs`: unit 1 step 1's rung trace (`f340b3051`, which came in with the unit 1 merge), not unit 5's.
 - **In the pair: the kernel port.** `src/vs/kernel/wasm/boot.vs`, step 8's `pl-rows-arm!` / `pl-rows-take` and the `Q`
   rows. The build's kernel leg re-encodes it whole.
-- **Not in the pair, and why.**
+- **The record writer, and the front seed.**
   - `src/vs/toolchain/records.vs` (step 8's records half) is a front source (`src/vs/main/front.sources` line 20).
-    On a clean tree whose front sources differ from the installed front's, a launch runs the installed front and
-    compiles nothing ("running the installed front (no compile)"). Only `VS_UPGRADE=1` / `bin/vs upgrade` rebuilds
-    it (aot/vs.c 2814–2825, UPGRADES ARE EXPLICIT; read, not run). The installed front's `row-tags` has no `"Q"`, so
-    it drops `Q` rows.
-  - `Q` rows come only from a session running the new `boot.vs` and `pl-rows-arm!`. The harvest that links the probe
-    pair runs on the current dev image, so no record it writes has a `pipeline` line, whichever front writes it.
-  - So the certificate lines first appear in a build whose session image is this pair and whose front is rebuilt
-    from this tree. That build is the landing's re-mint by the new builder. Unit 7's record check (TS-U5.6) reads them
-    there. A lane check before the landing would be `VS_UPGRADE=1` and a harvest of one fused file with this pair's
-    dev image; that is not on this list.
+    The landing therefore carries a new front seed and packs. Those are the coordinator's, out/u5.md 11:50 PM ET.
+  - The probe build does not depend on the front for it. Its harvest runs `session-start.wasm`, which the build
+    compiles into its work dir under `tool-key`: the builder, the entry, and the sha of every `.vs` in
+    `src/vs/toolchain`. So an edit of `records.vs` recompiles `session-start.wasm` (vs-build.vs 264–272, 1590–1600).
+    The coordinator read this, and it is confirmed here by reading, not running. The probe log shows the recompile as
+    `<work>/ss.log`.
+  - Corrected 2026-12-11 11:55 PM ET. This list first said only `VS_UPGRADE=1` brings it in, from the front's own
+    launch rule (aot/vs.c 2814–2825). That rule is the front's; the build compiles its own session tool.
+- **Where the `Q` rows come from, and what that leaves out of this build.**
+  - Only a session running the new `boot.vs` writes `Q` rows: `pl-rows-arm!` / `pl-rows-take` and tag 81.
+  - The harvest that links the probe pair compiles with `--builder`, which defaults to the tree's CURRENT pair,
+    `src/vs/kernel/wasm/valuescript.wasm` (session-start.vs 35, 103). Its `boot.vs` has no `Q` rows, so no record
+    this build writes has a `pipeline` line, though its writer would keep them. Read, not run.
+  - So the certificate lines first appear in a session whose builder is this pair. The landing's re-mint by the new
+    builder is one; consumer 4 below is the lane's one-file check of it.
 - **Blocker named before the build** (the coordinator, out/all.md 11:35 PM ET: "A lane harvest of jit_wasm.vs reads
   stale until it lands"). This branch carries a `jit_wasm.vs` change, so its harvest includes that file. `vs build`
   refuses to link past `stale 0 · doubled 0`. So this pair links after main moves AND after the universe re-mint by
@@ -947,6 +952,10 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
   3. The cost of describing every site, now that step 8 does it on every compile: the harvest's compile time of
      `analyzer.vs` against the coordinator's 9:57 PM ET whole-file harvest on 3282935ca5c's pair. Measured, not
      estimated.
+  4. The certificate lines, end to end: session-start's harvest of ONE fused file into a scratch records root, with
+     `--builder` this probe pair's `valuescript.wasm` (session-start.vs 35). It reads back the file's records'
+     `pipeline` lines (`vs.toolchain.records/pipeline-lines`). This is the done bar's "each fused site writes its
+     certificate" seen before the landing. Unit 7's record check (TS-U5.6) stays the gate.
 - **A change found after the build starts** waits for the next build unless the build is stopped and restarted
   carrying it (rule 22).
 
