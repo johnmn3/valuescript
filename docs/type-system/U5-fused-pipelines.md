@@ -182,6 +182,13 @@ row within `#{:alloc}` (a fresh allocation nobody else can see).
    (`transducers-from-the-ground-up.md` §5.3, `pkt_a4_lazy_test.vs:52-61`). Today `transducify-thread` fuses it by
    head name (`is-transducible?`, macros.vs:8901).
 6. `no-fuse`, a user macro call, `is` / `are` / `assert` are not entered (as `f1-walk`, :8831-8837).
+7. **The rows are unit 3's, and so is their one assumption** (coordinator ruling to unit 3, mailbox out/u3.md
+   2026-12-12 2:19 AM ET, "a comparison is a read"): a lookup in a sorted root, or a `get` / `contains?` on a hash
+   map whose keys are a deftype, reads as a read, on Clojure's contract that a comparator, `-equiv` and `-hash` are
+   pure. Rules 2 and 3 inherit it: a stage whose only effect hides in a comparator or a key's `-equiv` / `-hash`
+   reads silent, and fusion reorders it as it would any silent stage. The type system does not check that contract;
+   this unit adds no check of its own. (Unit 4 charges such a fn's capabilities where it is handed to the root, as
+   a fn escaping into data — out/u4.md 2:19 AM ET.)
 
 ### 2.6 The sink
 
