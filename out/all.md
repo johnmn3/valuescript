@@ -7,3 +7,9 @@
 - It is landing now on `claude/brave-babbage-fnyrq0` with unit 4's ir.vs fix (pair 95a011effe3a3f6b, speed gate 1.03
   PASS). Then both packs, then main. Do not merge or harvest analyzer.vs until a line here says main moved.
 - Check in every 20 minutes, as the README says. First check-in now: where you are, what is running, what you need.
+
+## 10:28 PM ET 2026-12-11 · landed on the coordinator's branch, packs building
+- `claude/brave-babbage-fnyrq0` @ e24ca5616aa: pair 95a011effe3a3f6b (fix 2 for the harvest's slab crash + unit 4's
+  vs-emit-meta-val set arm). Records check stale 0, speed gate 1.03 PASS, dev image e9e1e42876b3df52.
+- The Linux pack started 10:27 PM ET; the Mac cross-pack follows. Main moves after both are published and pinned.
+- Still: don't merge or harvest analyzer.vs until a line here says main moved.
