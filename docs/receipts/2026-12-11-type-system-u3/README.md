@@ -913,3 +913,52 @@ compile; the section exactly as in the tree, lines 7550–9608, 213 forms, plus 
 - the var table: `rt-var-find` 120, `rt-var-set!` 75;
 - the two in-place writes left out above: `rt-acc-set` 42, `rt-struct-set-mut` 39;
 - below those, names of 41 calls or fewer (`prog-h-class-name` 41, `rt-cell-rest` 37, `rt-atom-peek` 36, …).
+
+## 21. A fourth batch of core.vs's kernel rows: 7 more, what they move
+
+Source only, as §17 to §20. The next names of §20's after list (core.vs read as `vs.core`), each from the body its
+spelling is bound to (program_runtime.vs). The spec's 10:21 PM ET amendment held the expected delta before the source
+edit.
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `rt-var?` | :91370 → `box_bool` of `$varp` :26785 (a word test of the block) |
+| 1 | `num-addp` | `num-addp/2` :4303 → `$n_arith`, as `num-add` (§17) |
+| 2 | `rt-cell-first`, `rt-cell-rest` | :29959, :29960: a CONS cell's two slots, `i32.load` at +24 / +28 |
+| 3 | `rt-lix` | :29967 → `$lix` :23741: its argument itself when it is not a kernel list, else a new builder holding the list's items by reference; read as `rt-seq-from` (§20) |
+| 6 | `js-typeof` | no `prog:` export: the ground row `["u.f1" "vs.core/js-typeof" "jstype"]` (:96642) binds `$jstype` :9164, which answers a new string in every arm (`$lit6` :5235 allocates; "function" by `$mklit`); a negative handle traps (partiality) |
+| 12 | `rt-atom-peek` | :31475: `$katom_ref`, then the atom's current value handed out under a read epoch (`retire_begin_read` / `tally_handout_strict` / `retire_end_read`, retried until the hand-out holds); read as `deref` |
+
+Not rows: `rt-epoch-unpin` (:31364, `rk_ep_unpin`: leaves the thread's pin and ends its read epoch, a cell this
+vocabulary has no name for); `prog-h-class-name`, `prog-h-iface-method`, `prog-h-tuple?` are core.vs `defn`s (:16574,
+:15300, :18052) with 34, 28 and 26 of their text calls above the definition (forward references, `any` by §2.1).
+
+The rows and pins are in `131978e9f` (pushed before this check, its message saying so); this section and
+`session-roster112.txt` are the check.
+
+**The session check** (`session-roster112.txt`; one fresh session, 10:22:10–10:30:43 PM ET, rc 0, 513 s, no native
+compile; the section exactly as in the tree, lines 7550–9616, 213 forms, plus §10's shims):
+
+- effect rows 13 deftests / 172 assertions (the roster's 41), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **211 passed, 0 failed**, no E row.
+- the five new assertions were written before the run and held as written: `(vs.core/num-addp a b)` is `effect 2 -`
+  · `own 2 b,b -> scalar`; `(vs.core/rt-cell-rest c)` is `effect 1 -` · `own 1 b -> alias:0.*`; `(vs.core/rt-lix
+  it)` is `effect 1 alloc` · `own 1 c -> fresh`; `(vs.core/js-typeof x)` is `effect 1 alloc` · `own 1 b -> fresh`;
+  `(vs.core/rt-atom-peek a)` is `effect 1 read-cell r:p0` · `own 1 b -> alias:0.@`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 105 → 112 rows | 5,806 → **5,575** | 978 → 971 | 2,537 → **2,530** of 2,837 | 284 → **291** |
+| reader.vs, macros.vs, analyzer.vs (§20's) | 151, 172, 4,438: unchanged | 78, 74, 621 | 54, 435, 1,006 | 24, 197, 446 |
+
+- **Against the expectation** ("about 5,566 to 5,600", a fall of 208 to 240 less what other names rise): core.vs fell
+  by 231, inside the band. All 7 names left the list (distinct 978 → 971). The six printed ones account for 208. The
+  other 23 are `rt-cell-first`'s calls, net of the rises. `rt-cell-first` is below §20's printed cut (at most 32), and
+  the only printed rise is `frame-slot-offset` 77 → 78.
+- The scan's "top" column fell 552 → 530.
+
+**Where core.vs stands.** The printed top 30 of the 5,575 left is the names §20 lists, which are excluded with their
+reasons or left out. Below those come names of 32 calls or fewer: `flat-map?` 32, `rt-atom-meta-get` 32, `rt-ident?` 31,
+`num-subp` 31, `num-mulp` 31, `num-shr` 31, ….

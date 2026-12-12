@@ -118,7 +118,10 @@ most 32 more. The fall is therefore about 208 to 240, less what other names rise
 and analyzer.vs (4,438) name none of the 7 in their printed lists; each moves by at most what sits below its cut. Not
 rows: `rt-epoch-unpin` (33) leaves the thread's reader pin, a cell this vocabulary has no name for; `prog-h-class-name`
 (41), `prog-h-iface-method` (33) and `prog-h-tuple?` (32) are core.vs `defn`s, most of whose calls stand above their
-definitions (34, 28 and 26 by a text count; forward references, §2.1).
+definitions (34, 28 and 26 by a text count; forward references, §2.1). Measured in the dev-image session (receipt
+§21, 10:22:10–10:30:43 PM ET): 5,806 → 5,575, a fall of 231, inside the band; all 7 names left the list; the other
+three files unchanged; entries holding `any` 2,537 → 2,530 of 2,837, "pure" 284 → 291; the three test files' 211
+assertions pass. The section is analyzer.vs:7550-9616, so a line this spec cites past :7549 now sits 2,067 lines lower.
 
 ## 0. The unit
 
@@ -541,7 +544,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      of 2,837, "pure" 106 → 203; the other three files move by two calls at most (macros.vs 175 → 173). reader.vs,
      67 → 79 (receipt §18): unknown calls 417 → 160, `any` 77 → 57 of 115; analyzer.vs 4,460 → 4,438. core.vs,
      79 → 96 (receipt §19): 7,284 → 6,228, `any` 2,622 → 2,554, "pure" 203 → 267. core.vs, 96 → 105 (receipt
-     §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54.
+     §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54. core.vs,
+     105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
