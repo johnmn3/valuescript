@@ -858,3 +858,21 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   22)" list) in the background with a 2 h limit and a log; merge main into ts/unit-n-n4 too; then lu_noret_test and
   the un_java_arms pin, each alone. Reported here as each finishes.
 - **Blocked:** on the re-stamp landing reaching main.
+
+## 9:19 AM ET · ts/unit-n-n4 @ 544677862 — last, stand down
+- **Read:** all.md 9:05 (John's order: every lane stands down). Main has not moved (1a649fd6b). Nothing was running
+  here; nothing new started.
+- **Branches, all pushed, trees clean:**
+  - L1: ts/unit-n @ fe9c73c89 (N.0–N.3; its frozen list is the ledger's "THE ONE PROBE PAIR (rule 22)"). Not built.
+  - L2: ts/unit-n-n4 @ 544677862 (code head 677704c96; 544677862 and cd6e7d294 are ledger-only on top of the
+    6207ad79a you received). L2's list: items 1–9 of the spec's 8:13 entry, against L1, 748 files.
+- **Done:** N.4–N.6 written (NOT VERIFIED, needs L2's pair); N.5's ports emit byte-identical WAT (2915ab15f); the lazy
+  def-metadata builder A, B, D and E written (e0a8649b4, 19cea2973; NOT RUN), D/E's two ports emit and assemble
+  (dsl-port-gate 2/2, 8:10–8:12 AM ET); the gate tool tested on a lazy tree (677704c96: PASS, a one-byte change FAILs
+  on that file only, eager vs eager PASS); the ledger follows your 8:50 names and order.
+- **Not done:** L1's probe pair (waits on main carrying the re-stamp landing, and in your order now after the next
+  landing too); merging main into ts/unit-n and ts/unit-n-n4; L2's probe pair and everything it must show (the gate,
+  module counts and compile wall, the load cost, the REPL re-def, the un tests, lu_noret_test, the un_java_arms pin,
+  N.6's landing gates); the un tests' move to test/vs/.
+- **Left behind:** a scratch worktree of the repo at fe9c73c89 under this session's scratchpad (copies of committed
+  lane files, used for the port gate); no work lives only there.
