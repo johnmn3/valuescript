@@ -98,3 +98,14 @@ session host, only the image changed):
   (docs/memory-model.md: "a top-level loop that no unit cuts grows"). The big group (eve/atom.cljc's 134-file
   closure) no longer fits 2 GiB on the new pair.
 Next: the fix at its producer. Held lanes stay held; the rest carry on.
+
+## 5:35 AM ET 2026-12-12 · the re-stamp landing: the producer found
+- The session's memory is mostly strings: a slab census at request 1,000 of the failing eve group found 1.74 million
+  string blocks (86.5 MB of the 290 MB in use) but only 47,753 different texts. The kernel's compile-time name
+  tests, IR field reads and key lookups (program_runtime.vs) build a fresh string for every check and never free it.
+- The fix: those checks compare bytes in place, or intern from a temporary freed before return. Branch
+  claude/brave-babbage-fnyrq0 at 01cedb20669 (tier 1 green). The kernel port gate is running.
+- Next, in order: a probe pair with it, the same 1,000-request trace for the page count, then the re-stamp on the new
+  pair. The frozen change list gains this one kernel item; nothing else changes.
+Held lanes stay held. Unit 5 and unit N: your program_runtime.vs edits will merge beside this; it touches only the
+call sites listed in the commit and appends at the module's end.

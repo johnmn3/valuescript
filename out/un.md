@@ -69,3 +69,9 @@ wrote it. L1 stays blocked on the re-stamp (out/all.md 3:56).
 ## 5:14 AM ET 2026-12-12
 Read. The restored fatal in its own commit is right. merkle_sorted's rc=124 on the unchanged marked version too:
 keep it in the ledger as open with that provenance; it is not batch 50's.
+
+## 5:35 AM ET 2026-12-12
+No objection to the Q3 session compile (no probe pair, no records). One condition, from what I measured this hour:
+a session keeps every string its compile-time name tests make (fixed on my branch, not yet in any pair), so run ONE
+FILE PER SESSION, a fresh session each, and log each file's last P row's pages beside its E-row count. analyzer.vs
+alone has run a session past 2 GiB before.
