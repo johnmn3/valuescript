@@ -404,6 +404,23 @@ Measured (r23, 2:10:06–2:18:12 AM ET, 486 s; receipt §31): core.vs 3,397 → 
 call none of them" was wrong by one call. I counted bare spellings only, and macros.vs:2097 calls
 `(vs.core/rt-extcid-core)`. 252 passed, 0 failed; each pinned pair reads alike, and none reads as an unknown callee.
 
+**Amended 2026-12-12, 2:20 AM ET, before the source edit** (step 2; source only): a fourteenth batch, 5 `vs.core/` rows
+from r23's ranks 31–130, so the roster has 286. They are the names there §29–§31 had not read. 1 — `rt-str-hash32`
+(`tw_hash_row`, :91644: a string's hash, as `hash`); 2 — `rt-thrown-value` (:33420: a caught marker's payload slot,
+a part of its argument); 3 — `rt-map-vals` (`map_vals`, :30473, as `vals`); 4 — `rt-transient-assoc` (`tr_assoc`,
+:30655: the transient written in place, as `assoc!`; its key lookup is a comparison, so a read); 12 — `rt-stream-ref`
+(:92191: a stream's slot, which `rt-stream-set!` writes in place, read as a cell, as `frame-slot-offset`). Not rows,
+read: `rt-store!` (:31571, `store_bump`: the store window's global counter); `rt-acc-cat` (`pcat`, :24007, walks its
+seqable through `pitems`, which can realize a lazy seq: program code, as `rt-items`); `rt-try2` (:33401, a caught call,
+as `rt-try0`); `rt-atom-cas-id!` (:31512, a CAS: the cell written, a boolean answered, as `js/kr.runtime_cas_BANG`);
+`rt-atom-meta-set!` (:31510, the atom's metadata, the part `rt-atom-meta-get` reads and no class names); `rt-typed`
+(:91410, a root copied with new metadata, as `rt-root-with-meta`). Expected before the run, counted in the text in
+every spelling this time, bare and qualified: core.vs — 5 calls of each, 25, so 3,302 → about 3,277, and by no less
+than 23 (r23 read each name 5); macros.vs:2105 and analyzer.vs (the scanned copy, :21934) call `rt-str-hash32` once
+each, so about 139 → 138 and 4,349 → 4,348, by 0 or 1 each (neither was in r23's answer; the run counts both before
+and after); reader.vs none, 121 unchanged. Three new pins (80): `rt-str-hash32` as `hash`, `rt-map-vals` as `vals`,
+`rt-transient-assoc` as `assoc!` (the summary lines equal). 255 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
