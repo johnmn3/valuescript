@@ -14054,8 +14054,14 @@
      ;; and $rd_mark): each def's BODY is lifted under a private per-site name and the def at its place becomes `(def name <private
      ;; ref>)`, set when that form runs; every call of the name goes through the var ($rd_mark), so no template is stored for it (the
      ;; inliner never sees a body of the name) and no direct call binds to a def. A name defined once keeps the direct call and the inliner.
-     ;; Not lifted, so keeping the first-def resolution: a def with a fixed arm of eight or more params (its call through the var has no
-     ;; frame: `NCAL` at eight arguments) and a name one unit defines as a fn and as a value. Keys are per process, as every mark here.
+     ;; Not lifted, so keeping the first-def resolution: a def with a WIDE fixed arm (nine or more params, or exactly eight whose body
+     ;; mints a closure: $wide_def re-frames it six-plus-rest under its private wa: leaf) and a name one unit defines as a fn and as a
+     ;; value. Keys are per process, as every mark here. D10-19 F2 (type-system U2, C 2026-12-12 1:20 AM ET): an arm of EXACTLY eight
+     ;; whose body mints no closure keeps its frame ($ma_wide, $wide_def), so it is lifted as 3-7 are — before, $rp_wide excluded every
+     ;; arm of eight or more, and a name defined twice at eight params linked every call to its first def (MEASURED 2026-12-12, pair
+     ;; 95a011effe3a3f6b: u2_redef_f2_test.vs [8 8] for [8 8000]; the compiled module held q8/q8 and q8/q8.1, no \x01hb lift, where
+     ;; q7's two defs were \x01hbq8/q7#… each). Its call through the var packs eight args ($sv_callv's apply), which the value's packed
+     ;; arm serves at its count ($lk_pkarm, counts 4 … 8: a program def of the private name, framed).
      (wasm/defn- rs_key [nm]
        (scat (mklit 980644353 0 4) nm))
      (wasm/defn- rp_key [nm]
@@ -14074,11 +14080,16 @@
      ;; a mark's value v (0: no mark): set by the current unit
      (wasm/defn- us_is [v]
        (wasm/if v (wasm/= (runtime/runtime_unbox_i32 v) (us_now)) 0))
-     ;; does fn $f (an IRFn) have a fixed arm of eight or more params, single-arity or in its arms list?
+     ;; is a fixed arm of $pc params over body $b WIDE ($ma_wide's rule): nine or more, or exactly eight whose body mints a closure
+     (wasm/defn- rp_wide_n [pc b]
+       (wasm/when (wasm/> pc 8) (wasm/return 1))
+       (wasm/when (wasm/< pc 8) (wasm/return 0))
+       (wasm/not= (has_fn b) 0))
+     ;; does fn $f (an IRFn) have a WIDE fixed arm ($rp_wide_n), single-arity or in its arms list?
      (wasm/defn- rp_wide [f]
        (wasm/let [ps 0 ars 0 n 0 i 0 a 0]
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
-         (wasm/when (irlist_p ps) (wasm/return (wasm/>= (wasm/i32-load (wasm/+ ps 16)) 8)))
+         (wasm/when (irlist_p ps) (wasm/return (rp_wide_n (wasm/i32-load (wasm/+ ps 16)) (wasm/i32-load (wasm/+ f 28)))))
          (wasm/set! ars (wasm/i32-load (wasm/+ f 28)))
          (wasm/when (wasm/zero? (irlist_p ars)) (wasm/return 0))
          (wasm/set! n (wasm/i32-load (wasm/+ ars 16)))
@@ -14089,7 +14100,7 @@
              (wasm/when (pw_ok a)
                (wasm/set! ps (wasm/i32-load (wasm/+ a 24)))
                (wasm/when (irlist_p ps)
-                 (wasm/when (wasm/>= (wasm/i32-load (wasm/+ ps 16)) 8) (wasm/return 1))))
+                 (wasm/when (rp_wide_n (wasm/i32-load (wasm/+ ps 16)) (wasm/i32-load (wasm/+ a 28))) (wasm/return 1))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))

@@ -480,6 +480,17 @@ no name and is Any. The arity is the param count, -1 for the variadic arm. A fn-
 Today `ty-slot-types` answers nil for every name (unit 1's contract), so the mask is 0 and the step changes no emitted byte.
 The "first env built" premise is the one thing a probe pair has to show; see the per-step report.
 
+**D10-19 F2, the redefinition at eight params (written 2026-12-12, about 1:35 AM ET, unbuilt; C's ruling 1:20 AM ET: the
+fix site is the defined-twice path's 8-param case in program_runtime.vs, a kernel port; it lands with step 4 or before).**
+A name defined twice is marked rp: by `$rp_count` and each def's body is lifted under a private name (`$hb_lift`), so every
+call goes through the var. `$rp_name` refused any fn with a fixed arm of eight or more params (`$rp_wide`), so at exactly eight
+both defs kept the public name and every call linked to the first. Measured on pair `95a011effe3a3f6b`: the compiled module
+held `q8/q8` and `q8/q8.1`, and q7's two defs were each `hbq8/q7#…`. The fix: `$rp_wide` now uses `$ma_wide`'s rule
+(`$rp_wide_n`, new). Nine or more params stay excluded, and so does exactly eight with a body that mints a closure (both are
+re-framed six-plus-rest). An arm of exactly eight with no closure is lifted, as 3-7 are. Forms, all in
+`src/vs/kernel/wasm/program_runtime.vs`: `rp_wide_n` (new) and `rp_wide` (edited), plus the comment above `rs_key`.
+Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |
