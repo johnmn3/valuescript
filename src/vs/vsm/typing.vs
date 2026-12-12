@@ -18,7 +18,9 @@
    the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (Bound, sizes, CostLe,
    HasCost) and capabilities (RowWithin, TraceWithin). VsM.Bound is a function of the schedule and the input sizes,
    and VsM.sizes counts a collection's items, until unit 7 fixes both. RuleApplies and HasCost get a constructor per
-   rule with that rule's proof; until then they hold of nothing, and `coverage` says so.
+   rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has one, never-build
+   (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
+   (VsM.rw.neverBuild, with VsM.lenEs, VsM.seqAll and VsM.AllTyped). HasCost has none.
 
    decls     the declarations, in order
    env       vs.vsm.model's environment with decls (built once)
@@ -183,12 +185,41 @@
 
     ;; ── group 3: the rewrites of PLAN §5-6, and what keeps a program's meaning ──────────────────────────────────
     (inductive VsM.Rule [] (unbox) (neverBuild) (reuse) (fuseMapMap) (fuseMapFilter) (fuseCat) (fuseTake) (intoSink))
+    ;; the arguments' count, the arguments in sequence before k, and every argument typed in G
+    (defrec VsM.lenEs [] (es VsM.Es) [] Nat (enil 0) ((econs e rest) (Nat.succ (rec rest))))
+    (defrec VsM.seqAll [] (es VsM.Es) [k VsM.E] VsM.E (enil k) ((econs e rest) (VsM.E.seq2 e (rec rest k))))
+    (defrec VsM.AllTyped [p VsM.Prog, G VsM.Ctx] (es VsM.Es) [] Prop
+      (enil True)
+      ((econs e rest) (And (exists [t VsM.Ty] (exists [r VsM.Row] (VsM.HasType p G e t r))) (rec rest))))
+    ;; never-build (PLAN §5): a vector built only to be counted is never built. (count (vector a …)) is its arguments in
+    ;; order, then their count
+    (def VsM.rw.neverBuild [e VsM.E] VsM.E
+      (match e
+        ((prim op args)
+         (match op
+           (count
+            (match args
+              (enil e)
+              ((econs x rest)
+               (match rest
+                 (enil (match x
+                         ((prim op2 inner)
+                          (match op2
+                            (vector (VsM.seqAll inner (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs inner))))))
+                            (_ e)))
+                         (_ e)))
+                 ((econs y z) e)))))
+           (_ e)))
+        (_ e)))
     ;; where a rule applies: one constructor per rule with an instance, added with that rule's proof
-    (inductive VsM.RuleApplies [p VsM.Prog] :type (=> VsM.Ctx VsM.Rule VsM.E Prop))
+    (inductive VsM.RuleApplies [p VsM.Prog] :type (=> VsM.Ctx VsM.Rule VsM.E Prop)
+      (neverBuild [G VsM.Ctx] [es VsM.Es] [ht (VsM.AllTyped p G es)]
+                  :to (VsM.RuleApplies p G VsM.Rule.neverBuild
+                                       (VsM.E.prim VsM.Op.count (VsM.Es.econs (VsM.E.prim VsM.Op.vector es) VsM.Es.enil)))))
     ;; the rewrite: a rule with no instance in VsM.RuleApplies rewrites nothing
     (def VsM.applyRule [q VsM.Rule, e VsM.E] VsM.E
-      (match q (unbox e) (neverBuild e) (reuse e) (fuseMapMap e) (fuseMapFilter e) (fuseCat e) (fuseTake e)
-                (intoSink e)))
+      (match q (unbox e) (neverBuild (VsM.rw.neverBuild e)) (reuse e) (fuseMapMap e) (fuseMapFilter e) (fuseCat e)
+                (fuseTake e) (intoSink e)))
     ;; what a run shows: how it ended, the value it answered as location-free data, and the host calls it made
     (defrec VsM.hostEvs [] (tr (List VsM.Ev)) [] (List VsM.Ev)
       (nil List.nil)

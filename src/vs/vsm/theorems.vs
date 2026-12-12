@@ -18,8 +18,14 @@
               state an evaluation is given and the state it ends in, whatever it answers (timeout included). No rule
               of HasType yet allocates, holds, drops or calls the host, so Keeps is the heap and the trace unchanged;
               a rule that does widens Keeps to what it does, and proves it, in the commit that adds it
-   VsM.owned_update_unobservable, VsM.rewrite_sound and VsM.cost_sound are stated: VsM.RuleApplies and VsM.HasCost
-   have no rule yet, so a proof now would be of nothing."
+     group 3  VsM.rewrite_sound, over VsM.RuleApplies as it stands: one rule, never-build, by VsM.nb.sound. Both sides
+              evaluate the arguments alike (VsM.evArgs); the source then builds the vector and counts it, the target
+              answers the count as a literal, so an answer on either side is the other's (the same outcome, the same
+              observed value, the same host calls: building allocates and holds, and neither is a host event), and
+              typed arguments leave neither side stuck. The fuel each side needs is named from VsM.ev_mono: an
+              evaluation that finished answers the same with more fuel
+   VsM.owned_update_unobservable and VsM.cost_sound are stated: VsM.RuleApplies has no reuse rule and VsM.HasCost no
+   rule yet, so a proof now would be of nothing."
   (:require [vs.vsm.kernel :as k]
             [vs.vsm.surface :as surf]
             [vs.vsm.tactic :as tac]
@@ -633,14 +639,1007 @@
         (noclaim [why s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))
         (stuck [cls s1] (cases s1 (mk [H1 c1 tr1] (cases hk (intro [hH htr] (simp VsM.S.trace VsM.Res.state :at htr) (subst htr) (rfl))))))))
 
+    ;; ── group 3: fuel, then the never-build rule ─────────────────────────────────────────────────────────────────────────
+    ;; fuel: an evaluation that finished answers the same with more fuel
+    (def VsM.Res.fin [r VsM.Res] Bool (match r ((timeout s) false) (_ true)))
+    (def VsM.ResL.fin [r VsM.ResL] Bool (match r ((ok vs s) true) ((stop r1) (VsM.Res.fin r1))))
+    ;; ih2 extends ih: wherever ih finishes, ih2 answers what it answers
+    (def VsM.EvalFn.le [ih VsM.EvalFn, ih2 VsM.EvalFn] Prop
+      (forall [env (List VsM.V), e VsM.E, s VsM.S]
+        (=> (Eq (VsM.Res.fin (ih env e s)) true) (Eq (ih2 env e s) (ih env e s)))))
+
+    (theorem VsM.Res.bind_mono [r VsM.Res, r2 VsM.Res, k (=> VsM.V VsM.S VsM.Res), k2 (=> VsM.V VsM.S VsM.Res),
+                                hr (=> (Eq (VsM.Res.fin r) true) (Eq r2 r)),
+                                hk (forall [v VsM.V, s1 VsM.S]
+                                     (=> (Eq (VsM.Res.fin (k v s1)) true) (Eq (k2 v s1) (k v s1)))),
+                                hf (Eq (VsM.Res.fin (VsM.Res.bind r k)) true)]
+      (Eq (VsM.Res.bind r2 k2) (VsM.Res.bind r k))
+      (cases r
+        (ok [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx)) (exact (hk v s1 hf)))
+        (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (recur [vs s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (timeout [s1] (discriminate hf))
+        (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))
+
+    (theorem VsM.ResL.bind_mono [r VsM.ResL, r2 VsM.ResL, k (=> (List VsM.V) VsM.S VsM.Res),
+                                 k2 (=> (List VsM.V) VsM.S VsM.Res),
+                                 hr (=> (Eq (VsM.ResL.fin r) true) (Eq r2 r)),
+                                 hk (forall [vs (List VsM.V), s1 VsM.S]
+                                      (=> (Eq (VsM.Res.fin (k vs s1)) true) (Eq (k2 vs s1) (k vs s1)))),
+                                 hf (Eq (VsM.Res.fin (VsM.ResL.bind r k)) true)]
+      (Eq (VsM.ResL.bind r2 k2) (VsM.ResL.bind r k))
+      (cases r
+        (ok [vs s1] (have hx (Eq (VsM.ResL.fin (VsM.ResL.ok vs s1)) true) (rfl)) (rw (hr hx)) (exact (hk vs s1 hf)))
+        (stop [r1] (have hx (Eq (VsM.ResL.fin (VsM.ResL.stop r1)) true) (exact hf)) (rw (hr hx)) (try (rfl)))))
+
+    (theorem VsM.Res.close_mono [r VsM.Res, r2 VsM.Res, hr (=> (Eq (VsM.Res.fin r) true) (Eq r2 r)),
+                                 hf (Eq (VsM.Res.fin (VsM.Res.close r)) true)]
+      (Eq (VsM.Res.close r2) (VsM.Res.close r))
+      (cases r
+        (ok [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (recur [vs s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (timeout [s1] (discriminate hf))
+        (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))
+
+    ;; one step of VsM.evArgs over e's answer r, the rest's evaluation k waiting for the state r leaves (VsM.evArgs's
+    ;; econs arm, verbatim)
+    (def VsM.argsStep [r VsM.Res, k (=> VsM.S VsM.ResL)] VsM.ResL
+      (match r
+        ((ok v s1) (match (k s1)
+                     ((ok vs s2) (VsM.ResL.ok (List.cons v vs) s2))
+                     ((stop r1) (VsM.ResL.stop r1))))
+        ((thrown v s1) (VsM.ResL.stop (VsM.Res.thrown v s1)))
+        ((recur vs s1) (VsM.ResL.stop (VsM.Res.recur vs s1)))
+        ((timeout s1) (VsM.ResL.stop (VsM.Res.timeout s1)))
+        ((noclaim why s1) (VsM.ResL.stop (VsM.Res.noclaim why s1)))
+        ((stuck cls s1) (VsM.ResL.stop (VsM.Res.stuck cls s1)))))
+
+    (theorem VsM.evArgs_mono [ih VsM.EvalFn, ih2 VsM.EvalFn, hle (VsM.EvalFn.le ih ih2), env (List VsM.V), es VsM.Es]
+      (forall [s VsM.S]
+        (=> (Eq (VsM.ResL.fin (VsM.evArgs ih env es s)) true) (Eq (VsM.evArgs ih2 env es s) (VsM.evArgs ih env es s))))
+      (induction es
+        (enil (intro s hf) (rfl))
+        (econs [e rest ihe ihr]
+          (intro s hf)
+          (have hf2 (Eq (VsM.ResL.fin (VsM.argsStep (ih env e s) (fun [s1 VsM.S] (VsM.evArgs ih env rest s1)))) true)
+            (exact hf))
+          (change (Eq (VsM.argsStep (ih2 env e s) (fun [s1 VsM.S] (VsM.evArgs ih2 env rest s1)))
+                      (VsM.argsStep (ih env e s) (fun [s1 VsM.S] (VsM.evArgs ih env rest s1)))))
+          (have hr (=> (Eq (VsM.Res.fin (ih env e s)) true) (Eq (ih2 env e s) (ih env e s))) (exact (hle env e s)))
+          (clear hf)
+          (revert hf2)
+          (generalize (ih2 env e s) r2) (generalize (ih env e s) r)
+          (intro hf2 hr)
+          (cases r
+            (ok [v s1]
+              (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx))
+              (simp VsM.argsStep) (simp VsM.argsStep :at hf2)
+              (have hrest (=> (Eq (VsM.ResL.fin (VsM.evArgs ih env rest s1)) true)
+                              (Eq (VsM.evArgs ih2 env rest s1) (VsM.evArgs ih env rest s1)))
+                (exact (ihr s1)))
+              (revert hf2)
+              (generalize (VsM.evArgs ih2 env rest s1) q2) (generalize (VsM.evArgs ih env rest s1) q)
+              (intro hf2 hr hx hrest)
+              (cases q
+                (ok [vs s2] (have hy (Eq (VsM.ResL.fin (VsM.ResL.ok vs s2)) true) (rfl)) (rw (hrest hy)) (try (rfl)))
+                (stop [r1] (have hy (Eq (VsM.ResL.fin (VsM.ResL.stop r1)) true) (exact hf2)) (rw (hrest hy)) (try (rfl)))))
+            (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (recur [vs s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (timeout [s1] (discriminate hf2))
+            (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))))
+
+    (theorem VsM.apply_mono [p VsM.Prog, ih VsM.EvalFn, ih2 VsM.EvalFn, hle (VsM.EvalFn.le ih ih2), f VsM.V,
+                             args (List VsM.V), s VsM.S, hf (Eq (VsM.Res.fin (VsM.apply p ih f args s)) true)]
+      (Eq (VsM.apply p ih2 f args s) (VsM.apply p ih f args s))
+      (cases f
+        (vref [l]
+          (simp VsM.apply :at hf) (simp VsM.apply)
+          (revert hf) (generalize (VsM.blkAt (VsM.S.heap s) l) ob) (intro hf)
+          (cases ob
+            (none (rfl))
+            (some [b]
+              (cases b
+                (bfn [code caps]
+                  (simp :at hf) (simp)
+                  (revert hf) (generalize (VsM.codeAt (VsM.Prog.code p) code) oc) (intro hf)
+                  (cases oc
+                    (none (rfl))
+                    (some [body]
+                      (simp :at hf) (simp)
+                      (exact (VsM.Res.close_mono (ih (VsM.revAppend args caps) body (VsM.pushScope s))
+                                                 (ih2 (VsM.revAppend args caps) body (VsM.pushScope s))
+                                                 (hle (VsM.revAppend args caps) body (VsM.pushScope s)) hf))))))
+              (all (rfl))))))
+      (all (rfl)))
+
+    (theorem VsM.prim_mono [p VsM.Prog, ih VsM.EvalFn, ih2 VsM.EvalFn, hle (VsM.EvalFn.le ih ih2), op VsM.Op,
+                            vs (List VsM.V), s VsM.S, hf (Eq (VsM.Res.fin (VsM.prim p ih op vs s)) true)]
+      (Eq (VsM.prim p ih2 op vs s) (VsM.prim p ih op vs s))
+      (cases op
+        (swap
+          (simp VsM.prim :at hf) (simp VsM.prim)
+          (cases vs
+            (nil (rfl))
+            (cons [a t]
+              (cases t
+                (nil (rfl))
+                (cons [f more]
+                  (simp :at hf) (simp)
+                  (revert hf) (generalize (VsM.cellOf (VsM.S.heap s) a) oq) (intro hf)
+                  (cases oq
+                    (none (rfl))
+                    (some [q]
+                      (cases q (mk [l kv]
+                        (cases kv (mk [kind old]
+                          (simp :at hf) (simp)
+                          (have hr (=> (Eq (VsM.Res.fin (VsM.apply p ih f (List.cons old more) s)) true)
+                                       (Eq (VsM.apply p ih2 f (List.cons old more) s) (VsM.apply p ih f (List.cons old more) s)))
+                            (intro hx) (exact (VsM.apply_mono p ih ih2 hle f (List.cons old more) s hx)))
+                          (have hk (forall [v VsM.V, s1 VsM.S]
+                                     (=> (Eq (VsM.Res.fin (VsM.op.reset a v s1)) true)
+                                         (Eq (VsM.op.reset a v s1) (VsM.op.reset a v s1))))
+                            (intro v s1 hy) (rfl))
+                          (exact (VsM.Res.bind_mono (VsM.apply p ih f (List.cons old more) s)
+                                                    (VsM.apply p ih2 f (List.cons old more) s)
+                                                    (fun [v VsM.V, s1 VsM.S] (VsM.op.reset a v s1))
+                                                    (fun [v VsM.V, s1 VsM.S] (VsM.op.reset a v s1))
+                                                    hr hk hf)))))))))))))
+        (apply
+          (simp VsM.prim :at hf) (simp VsM.prim)
+          (cases vs
+            (nil (rfl))
+            (cons [f t]
+              (cases t
+                (nil (rfl))
+                (cons [xs more]
+                  (cases more
+                    (cons [y z] (rfl))
+                    (nil
+                      (simp :at hf) (simp)
+                      (cases xs
+                        (vnil (exact (VsM.apply_mono p ih ih2 hle f List.nil s hf)))
+                        (vref [l]
+                          (simp :at hf) (simp)
+                          (revert hf) (generalize (VsM.blkAt (VsM.S.heap s) l) ob) (intro hf)
+                          (cases ob
+                            (none (rfl))
+                            (some [b]
+                              (simp :at hf) (simp)
+                              (revert hf) (generalize (VsM.seqItems b) oi) (intro hf)
+                              (cases oi
+                                (none (rfl))
+                                (some [items] (exact (VsM.apply_mono p ih ih2 hle f items s hf))))))))
+                      (all (rfl))))))))))
+      (all (rfl)))
+
+    (theorem VsM.evLoop_mono [ih VsM.EvalFn, ih2 VsM.EvalFn, hle (VsM.EvalFn.le ih ih2), env (List VsM.V), body VsM.E,
+                              vs (List VsM.V), s VsM.S, hf (Eq (VsM.Res.fin (VsM.evLoop ih env body vs s)) true)]
+      (Eq (VsM.evLoop ih2 env body vs s) (VsM.evLoop ih env body vs s))
+      (simp VsM.evLoop :at hf) (simp VsM.evLoop)
+      (have hr (=> (Eq (VsM.Res.fin (ih (VsM.revAppend vs env) body (VsM.pushScope s))) true)
+                   (Eq (ih2 (VsM.revAppend vs env) body (VsM.pushScope s)) (ih (VsM.revAppend vs env) body (VsM.pushScope s))))
+        (exact (hle (VsM.revAppend vs env) body (VsM.pushScope s))))
+      (revert hf)
+      (generalize (ih2 (VsM.revAppend vs env) body (VsM.pushScope s)) r2)
+      (generalize (ih (VsM.revAppend vs env) body (VsM.pushScope s)) r)
+      (intro hf hr)
+      (cases r
+        (ok [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (recur [vs1 s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs1 s1)) true) (rfl)) (rw (hr hx))
+                        (exact (hle env (VsM.E.loop1 (VsM.lits vs1) body) (VsM.closeScopeL s1 vs1) hf)))
+        (timeout [s1] (discriminate hf))
+        (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))
+
+    (theorem VsM.evTry_mono [ih VsM.EvalFn, ih2 VsM.EvalFn, hle (VsM.EvalFn.le ih ih2), env (List VsM.V), body VsM.E,
+                             handler VsM.E, s VsM.S, hf (Eq (VsM.Res.fin (VsM.evTry ih env body handler s)) true)]
+      (Eq (VsM.evTry ih2 env body handler s) (VsM.evTry ih env body handler s))
+      (simp VsM.evTry :at hf) (simp VsM.evTry)
+      (have hr (=> (Eq (VsM.Res.fin (ih env body s)) true) (Eq (ih2 env body s) (ih env body s))) (exact (hle env body s)))
+      (revert hf)
+      (generalize (ih2 env body s) r2) (generalize (ih env body s) r)
+      (intro hf hr)
+      (cases r
+        (ok [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx))
+                       (exact (hle (List.cons v env) handler s1 hf)))
+        (recur [vs1 s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs1 s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (timeout [s1] (discriminate hf))
+        (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+        (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))
+
+    (theorem VsM.step_mono [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, ih VsM.EvalFn, ih2 VsM.EvalFn,
+                            hle (VsM.EvalFn.le ih ih2), env (List VsM.V), e VsM.E, s VsM.S,
+                            hf (Eq (VsM.Res.fin (VsM.step p g h sc ih env e s)) true)]
+      (Eq (VsM.step p g h sc ih2 env e s) (VsM.step p g h sc ih env e s))
+      (cases e
+        (let1 [e1 body]
+          (have hk (forall [v VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (ih (List.cons v env) body s1)) true)
+                         (Eq (ih2 (List.cons v env) body s1) (ih (List.cons v env) body s1))))
+            (intro v s1 hx) (exact (hle (List.cons v env) body s1 hx)))
+          (exact (VsM.Res.bind_mono (ih env e1 s) (ih2 env e1 s)
+                    (fun [v VsM.V, s1 VsM.S] (ih (List.cons v env) body s1))
+                    (fun [v VsM.V, s1 VsM.S] (ih2 (List.cons v env) body s1))
+                    (hle env e1 s) hk hf)))
+        (if1 [c a b]
+          (have hk (forall [v VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (if (VsM.truthy v) (ih env a s1) (ih env b s1))) true)
+                         (Eq (if (VsM.truthy v) (ih2 env a s1) (ih2 env b s1)) (if (VsM.truthy v) (ih env a s1) (ih env b s1)))))
+            (intro v s1 hx) (revert hx) (generalize (VsM.truthy v) tv) (intro hx)
+            (cases tv (false (exact (hle env b s1 hx))) (true (exact (hle env a s1 hx)))))
+          (exact (VsM.Res.bind_mono (ih env c s) (ih2 env c s)
+                    (fun [v VsM.V, s1 VsM.S] (if (VsM.truthy v) (ih env a s1) (ih env b s1)))
+                    (fun [v VsM.V, s1 VsM.S] (if (VsM.truthy v) (ih2 env a s1) (ih2 env b s1)))
+                    (hle env c s) hk hf)))
+        (seq2 [a b]
+          (have hk (forall [v VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (ih env b s1)) true) (Eq (ih2 env b s1) (ih env b s1))))
+            (intro v s1 hx) (exact (hle env b s1 hx)))
+          (exact (VsM.Res.bind_mono (ih env a s) (ih2 env a s)
+                    (fun [v VsM.V, s1 VsM.S] (ih env b s1)) (fun [v VsM.V, s1 VsM.S] (ih2 env b s1))
+                    (hle env a s) hk hf)))
+        (app [f args]
+          (have hk (forall [fv VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.ResL.bind (VsM.evArgs ih env args s1)
+                                                         (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih fv vs s2)))) true)
+                         (Eq (VsM.ResL.bind (VsM.evArgs ih2 env args s1)
+                                            (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih2 fv vs s2)))
+                             (VsM.ResL.bind (VsM.evArgs ih env args s1)
+                                            (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih fv vs s2))))))
+            (intro fv s1 hx)
+            (have hk2 (forall [vs (List VsM.V), s2 VsM.S]
+                        (=> (Eq (VsM.Res.fin (VsM.apply p ih fv vs s2)) true)
+                            (Eq (VsM.apply p ih2 fv vs s2) (VsM.apply p ih fv vs s2))))
+              (intro vs s2 hy) (exact (VsM.apply_mono p ih ih2 hle fv vs s2 hy)))
+            (exact (VsM.ResL.bind_mono (VsM.evArgs ih env args s1) (VsM.evArgs ih2 env args s1)
+                      (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih fv vs s2))
+                      (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih2 fv vs s2))
+                      (VsM.evArgs_mono ih ih2 hle env args s1) hk2 hx)))
+          (exact (VsM.Res.bind_mono (ih env f s) (ih2 env f s)
+                    (fun [fv VsM.V, s1 VsM.S]
+                      (VsM.ResL.bind (VsM.evArgs ih env args s1) (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih fv vs s2))))
+                    (fun [fv VsM.V, s1 VsM.S]
+                      (VsM.ResL.bind (VsM.evArgs ih2 env args s1) (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih2 fv vs s2))))
+                    (hle env f s) hk hf)))
+        (prim [op args]
+          (have hk (forall [vs (List VsM.V), s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.prim p ih op vs (VsM.S.tick s1 op))) true)
+                         (Eq (VsM.prim p ih2 op vs (VsM.S.tick s1 op)) (VsM.prim p ih op vs (VsM.S.tick s1 op)))))
+            (intro vs s1 hx) (exact (VsM.prim_mono p ih ih2 hle op vs (VsM.S.tick s1 op) hx)))
+          (exact (VsM.ResL.bind_mono (VsM.evArgs ih env args s) (VsM.evArgs ih2 env args s)
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.prim p ih op vs (VsM.S.tick s1 op)))
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.prim p ih2 op vs (VsM.S.tick s1 op)))
+                    (VsM.evArgs_mono ih ih2 hle env args s) hk hf)))
+        (loop1 [inits body]
+          (have hk (forall [vs (List VsM.V), s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.evLoop ih env body vs s1)) true)
+                         (Eq (VsM.evLoop ih2 env body vs s1) (VsM.evLoop ih env body vs s1))))
+            (intro vs s1 hx) (exact (VsM.evLoop_mono ih ih2 hle env body vs s1 hx)))
+          (exact (VsM.ResL.bind_mono (VsM.evArgs ih env inits s) (VsM.evArgs ih2 env inits s)
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.evLoop ih env body vs s1))
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.evLoop ih2 env body vs s1))
+                    (VsM.evArgs_mono ih ih2 hle env inits s) hk hf)))
+        (recur1 [args]
+          (have hk (forall [vs (List VsM.V), s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (Eq (VsM.Res.recur vs s1) (VsM.Res.recur vs s1))))
+            (intro vs s1 hx) (rfl))
+          (exact (VsM.ResL.bind_mono (VsM.evArgs ih env args s) (VsM.evArgs ih2 env args s)
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.recur vs s1))
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.recur vs s1))
+                    (VsM.evArgs_mono ih ih2 hle env args s) hk hf)))
+        (throw1 [e1]
+          (have hk (forall [v VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (Eq (VsM.Res.thrown v s1) (VsM.Res.thrown v s1))))
+            (intro v s1 hx) (rfl))
+          (exact (VsM.Res.bind_mono (ih env e1 s) (ih2 env e1 s)
+                    (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1)) (fun [v VsM.V, s1 VsM.S] (VsM.Res.thrown v s1))
+                    (hle env e1 s) hk hf)))
+        (try1 [body handler] (exact (VsM.evTry_mono ih ih2 hle env body handler s hf)))
+        (host [cap op args]
+          (have hk (forall [vs (List VsM.V), s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.evHost h cap op vs s1)) true)
+                         (Eq (VsM.evHost h cap op vs s1) (VsM.evHost h cap op vs s1))))
+            (intro vs s1 hx) (rfl))
+          (exact (VsM.ResL.bind_mono (VsM.evArgs ih env args s) (VsM.evArgs ih2 env args s)
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.evHost h cap op vs s1))
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.evHost h cap op vs s1))
+                    (VsM.evArgs_mono ih ih2 hle env args s) hk hf)))
+        (cast [t e1]
+          (have hk (forall [v VsM.V, s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.evCast t v s1)) true) (Eq (VsM.evCast t v s1) (VsM.evCast t v s1))))
+            (intro v s1 hx) (rfl))
+          (exact (VsM.Res.bind_mono (ih env e1 s) (ih2 env e1 s)
+                    (fun [v VsM.V, s1 VsM.S] (VsM.evCast t v s1)) (fun [v VsM.V, s1 VsM.S] (VsM.evCast t v s1))
+                    (hle env e1 s) hk hf))))
+      (all (rfl)))
+
+    ;; the evaluator at fuel n+1 extends the evaluator at fuel n
+    (theorem VsM.ev_mono [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat]
+      (VsM.EvalFn.le (VsM.ev p g h sc n) (VsM.ev p g h sc (Nat.succ n)))
+      (induction n
+        (zero (intro env e s hf) (discriminate hf))
+        (succ [j ih] (intro env e s hf)
+          (exact (VsM.step_mono p g h sc (VsM.ev p g h sc j) (VsM.ev p g h sc (Nat.succ j)) ih env e s hf)))))
+
+    (theorem VsM.EvalFn.le.trans [a VsM.EvalFn, b VsM.EvalFn, c VsM.EvalFn, hab (VsM.EvalFn.le a b), hbc (VsM.EvalFn.le b c)]
+      (VsM.EvalFn.le a c)
+      (intro env e s hf)
+      (have h1 (Eq (b env e s) (a env e s)) (exact (hab env e s hf)))
+      (have h2 (Eq (VsM.Res.fin (b env e s)) true) (rw h1) (exact hf))
+      (rw (hbc env e s h2)) (exact h1))
+
+    ;; more fuel answers what less fuel finished with
+    (theorem VsM.ev_mono_add [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, j Nat, d Nat]
+      (VsM.EvalFn.le (VsM.ev p g h sc j) (VsM.ev p g h sc (Nat.add j d)))
+      (induction d
+        (zero (intro env e s hf) (rfl))
+        (succ [d1 ih]
+          (exact (VsM.EvalFn.le.trans (VsM.ev p g h sc j) (VsM.ev p g h sc (Nat.add j d1))
+                                      (VsM.ev p g h sc (Nat.add j (Nat.succ d1)))
+                                      ih (VsM.ev_mono p g h sc (Nat.add j d1)))))))
+
+    ;; group 3, the never-build rule: (count (vector a …)) is equivalent to its arguments in order, then their count
+
+    ;; ── small facts ────────────────────────────────────────────────────────────────────────────────────────────────────
+    (def VsM.pS [q (Prod VsM.V VsM.S)] VsM.S (match q ((mk v s) s)))
+    (def VsM.qS [q (Prod (List VsM.V) VsM.S)] VsM.S (match q ((mk vs s) s)))
+    (def VsM.qV [q (Prod (List VsM.V) VsM.S)] (List VsM.V) (match q ((mk vs s) vs)))
+    (def VsM.aS [q (Prod Nat VsM.S)] VsM.S (match q ((mk l s) s)))
+    (def VsM.aL [q (Prod Nat VsM.S)] Nat (match q ((mk l s) l)))
+    (def VsM.Res.okB [r VsM.Res] Bool (match r ((ok v s) true) (_ false)))
+    (def VsM.Res.sane [r VsM.Res] Bool (match r ((recur vs s) false) ((stuck cls s) false) (_ true)))
+    (def VsM.ResL.sane [r VsM.ResL] Bool (match r ((ok vs s) true) ((stop r1) (VsM.Res.sane r1))))
+    ;; s2 made no host call that s had not made: what it added to the trace is not a host event
+    (def VsM.Quiet [s VsM.S, s2 VsM.S] Prop (Eq (VsM.hostEvs (VsM.S.trace s2)) (VsM.hostEvs (VsM.S.trace s))))
+
+    (theorem VsM.beq_refl [n Nat] (Eq (Nat.beq n n) true)
+      (induction n (zero (rfl)) (succ [k ih] (exact ih))))
+
+    (theorem VsM.EvalFn.le.refl [ih VsM.EvalFn] (VsM.EvalFn.le ih ih)
+      (intro env e s hf) (rfl))
+
+    (theorem VsM.heap_tick [s VsM.S, o VsM.Op] (Eq (VsM.S.heap (VsM.S.tick s o)) (VsM.S.heap s))
+      (cases s (mk [H c tr] (rfl))))
+
+    (theorem VsM.obs_long [H VsM.Heap, i Int] (Eq (VsM.observe H (VsM.V.vlong i)) (Option.some (VsM.D.dlong i)))
+      (rfl))
+
+    (theorem VsM.Res.done_fin [r VsM.Res, o VsM.Out, h (Eq (VsM.Res.toAns r) (VsM.Ans.done o))] (Eq (VsM.Res.fin r) true)
+      (cases r (timeout [s] (discriminate h)))
+      (all (rfl)))
+
+    (theorem VsM.Res.stuck_fin [r VsM.Res, c (List Nat), tr (List VsM.Ev), h (Eq (VsM.Res.toAns r) (VsM.Ans.stuck c tr))]
+      (Eq (VsM.Res.fin r) true)
+      (cases r (timeout [s] (discriminate h)))
+      (all (rfl)))
+
+    ;; a fresh block is at its location
+    (theorem VsM.alloc_at [s VsM.S, b VsM.B]
+      (Eq (VsM.blkAt (VsM.S.heap (VsM.aS (VsM.alloc s b))) (VsM.aL (VsM.alloc s b))) (Option.some b))
+      (cases s (mk [H c tr]
+        (cases H (mk [cells next epoch scopes]
+          (simp VsM.alloc VsM.aS VsM.aL VsM.S.heap VsM.blkAt VsM.Heap.cell VsM.Heap.cells VsM.cellAt)
+          (rw (VsM.beq_refl next)) (try (rfl)))))))
+
+    ;; ── the trace: allocation, holds and ticks add no host event ──────────────────────────────────────────────────────
+    (theorem VsM.Quiet.refl [s VsM.S] (VsM.Quiet s s) (rfl))
+
+    (theorem VsM.Quiet.trans [a VsM.S, b VsM.S, c VsM.S, hab (VsM.Quiet a b), hbc (VsM.Quiet b c)] (VsM.Quiet a c)
+      (simp VsM.Quiet :at hab) (simp VsM.Quiet :at hbc) (simp VsM.Quiet)
+      (rw hbc) (exact hab))
+
+    (theorem VsM.Quiet.tick [s VsM.S, o VsM.Op] (VsM.Quiet s (VsM.S.tick s o))
+      (cases s (mk [H c tr] (rfl))))
+
+    (theorem VsM.Quiet.alloc [s VsM.S, b VsM.B] (VsM.Quiet s (VsM.aS (VsM.alloc s b)))
+      (cases s (mk [H c tr] (cases H (mk [cells next epoch scopes] (rfl))))))
+
+    (theorem VsM.Quiet.hold [s VsM.S, l Nat] (VsM.Quiet s (VsM.hold s l))
+      (cases s (mk [H c tr]
+        (simp VsM.Quiet VsM.hold)
+        (generalize (VsM.Heap.cell H l) oc)
+        (cases oc (none (rfl)) (some [cell] (rfl))))))
+
+    (theorem VsM.Quiet.allocHold [s VsM.S, b VsM.B]
+      (VsM.Quiet s (match (VsM.alloc s b) ((mk l s1) (VsM.hold s1 l))))
+      (have qa (VsM.Quiet s (VsM.aS (VsM.alloc s b))) (exact (VsM.Quiet.alloc s b)))
+      (revert qa) (generalize (VsM.alloc s b) a) (intro qa)
+      (cases a (mk [l s1] (exact (VsM.Quiet.trans s s1 (VsM.hold s1 l) qa (VsM.Quiet.hold s1 l))))))
+
+    (theorem VsM.Quiet.slot [s VsM.S, v VsM.V] (VsM.Quiet s (VsM.pS (VsM.slot s v)))
+      (cases v
+        (vlong [i]
+          (simp VsM.slot VsM.pS)
+          (generalize (VsM.inBox i) bx)
+          (cases bx
+            (true (exact (VsM.Quiet.refl s)))
+            (false
+              (have qa (VsM.Quiet s (VsM.aS (VsM.alloc s (VsM.B.bbox (VsM.V.vlong i)))))
+                (exact (VsM.Quiet.alloc s (VsM.B.bbox (VsM.V.vlong i)))))
+              (revert qa) (generalize (VsM.alloc s (VsM.B.bbox (VsM.V.vlong i))) a) (intro qa)
+              (cases a (mk [l s1] (exact (VsM.Quiet.trans s s1 (VsM.hold s1 l) qa (VsM.Quiet.hold s1 l))))))))
+        (vdouble [bits]
+          (simp VsM.slot VsM.pS)
+          (have qa (VsM.Quiet s (VsM.aS (VsM.alloc s (VsM.B.bbox (VsM.V.vdouble bits)))))
+            (exact (VsM.Quiet.alloc s (VsM.B.bbox (VsM.V.vdouble bits)))))
+          (revert qa) (generalize (VsM.alloc s (VsM.B.bbox (VsM.V.vdouble bits))) a) (intro qa)
+          (cases a (mk [l s1] (exact (VsM.Quiet.trans s s1 (VsM.hold s1 l) qa (VsM.Quiet.hold s1 l))))))
+        (vref [l] (exact (VsM.Quiet.hold s l)))
+        ;; vkw and vsym name their field s: named here, so s stays the state
+        (vkw [x] (exact (VsM.Quiet.refl s)))
+        (vsym [x] (exact (VsM.Quiet.refl s))))
+      (all (exact (VsM.Quiet.refl s))))
+
+    ;; slots' cons arm, its recursion folded
+    (def VsM.slotsStep [q (Prod VsM.V VsM.S), k (=> VsM.S (Prod (List VsM.V) VsM.S))] (Prod (List VsM.V) VsM.S)
+      (match q ((mk v1 s1) (match (k s1) ((mk vs1 s2) (Prod.mk (List.cons v1 vs1) s2))))))
+
+    (theorem VsM.Quiet.slots [vs (List VsM.V)] (forall [s VsM.S] (VsM.Quiet s (VsM.qS (VsM.slots vs s))))
+      (induction vs
+        (nil (intro s) (exact (VsM.Quiet.refl s)))
+        (cons [v t ih] (intro s)
+          (change (VsM.Quiet s (VsM.qS (VsM.slotsStep (VsM.slot s v) (fun [s1 VsM.S] (VsM.slots t s1))))))
+          (have q1 (VsM.Quiet s (VsM.pS (VsM.slot s v))) (exact (VsM.Quiet.slot s v)))
+          (revert q1) (generalize (VsM.slot s v) a) (intro q1)
+          (cases a (mk [v1 s1]
+            (simp VsM.slotsStep)
+            (have q2 (VsM.Quiet s1 (VsM.qS (VsM.slots t s1))) (exact (ih s1)))
+            (revert q2) (generalize (VsM.slots t s1) b) (intro q2)
+            (cases b (mk [vs1 s2] (exact (VsM.Quiet.trans s s1 s2 q1 q2)))))))))
+
+    (theorem VsM.len_slots [vs (List VsM.V)] (forall [s VsM.S] (Eq (VsM.len (VsM.qV (VsM.slots vs s))) (VsM.len vs)))
+      (induction vs
+        (nil (intro s) (rfl))
+        (cons [v t ih] (intro s)
+          (change (Eq (VsM.len (VsM.qV (VsM.slotsStep (VsM.slot s v) (fun [s1 VsM.S] (VsM.slots t s1))))) (Nat.succ (VsM.len t))))
+          (generalize (VsM.slot s v) a)
+          (cases a (mk [v1 s1]
+            (simp VsM.slotsStep)
+            (have q2 (Eq (VsM.len (VsM.qV (VsM.slots t s1))) (VsM.len t)) (exact (ih s1)))
+            (revert q2) (generalize (VsM.slots t s1) b) (intro q2)
+            (cases b (mk [vs1 s2]
+              (change (Eq (Nat.succ (VsM.len vs1)) (Nat.succ (VsM.len t))))
+              (simp VsM.qV :at q2)
+              (rw q2))))))))
+
+    (theorem VsM.hostEvs_revAppend [tr (List VsM.Ev)]
+      (forall [acc (List VsM.Ev)]
+        (Eq (VsM.hostEvs (VsM.revAppend tr acc)) (VsM.revAppend (VsM.hostEvs tr) (VsM.hostEvs acc))))
+      (induction tr
+        (nil (intro acc) (rfl))
+        (cons [x t ih] (intro acc)
+          (change (Eq (VsM.hostEvs (VsM.revAppend t (List.cons x acc)))
+                      (VsM.revAppend (VsM.hostEvs (List.cons x t)) (VsM.hostEvs acc))))
+          (rw (ih (List.cons x acc)))
+          (cases x (host [cap op args] (rfl)))
+          (all (rfl)))))
+
+    (theorem VsM.Quiet.rev [s VsM.S, s2 VsM.S, hq (VsM.Quiet s s2)]
+      (Eq (VsM.hostEvs (VsM.rev (VsM.S.trace s2))) (VsM.hostEvs (VsM.rev (VsM.S.trace s))))
+      (simp VsM.Quiet :at hq)
+      (change (Eq (VsM.hostEvs (VsM.revAppend (VsM.S.trace s2) (the (List VsM.Ev) List.nil)))
+                  (VsM.hostEvs (VsM.revAppend (VsM.S.trace s) (the (List VsM.Ev) List.nil)))))
+      (rw (VsM.hostEvs_revAppend (VsM.S.trace s2) (the (List VsM.Ev) List.nil)))
+      (rw (VsM.hostEvs_revAppend (VsM.S.trace s) (the (List VsM.Ev) List.nil)))
+      (rw hq) (try (rfl)))
+
+    ;; ── the two ops: a vector is built and readable; its count is its length ─────────────────────────────────────────
+    (theorem VsM.vector_ok [vs (List VsM.V), s VsM.S]
+      (exists [l Nat] (exists [s2 VsM.S] (exists [items (List VsM.V)]
+        (And (Eq (VsM.op.vector vs s) (VsM.Res.ok (VsM.V.vref l) s2))
+          (And (Eq (VsM.blkAt (VsM.S.heap s2) l) (Option.some (VsM.B.bvec items)))
+            (And (Eq (VsM.len items) (VsM.len vs)) (VsM.Quiet s s2)))))))
+      (have hq (VsM.Quiet s (VsM.qS (VsM.slots vs s))) (exact (VsM.Quiet.slots vs s)))
+      (have hl (Eq (VsM.len (VsM.qV (VsM.slots vs s))) (VsM.len vs)) (exact (VsM.len_slots vs s)))
+      (simp VsM.op.vector VsM.retBlock VsM.mkBlock VsM.Res.ofProd)
+      (revert hq) (generalize (VsM.slots vs s) q) (intro hq hl)
+      (cases q (mk [vs1 s1]
+        (simp VsM.qS :at hq) (simp VsM.qV :at hl) (simp)
+        (have ha (Eq (VsM.blkAt (VsM.S.heap (VsM.aS (VsM.alloc s1 (VsM.B.bvec vs1)))) (VsM.aL (VsM.alloc s1 (VsM.B.bvec vs1))))
+                     (Option.some (VsM.B.bvec vs1)))
+          (exact (VsM.alloc_at s1 (VsM.B.bvec vs1))))
+        (have hqa (VsM.Quiet s1 (VsM.aS (VsM.alloc s1 (VsM.B.bvec vs1)))) (exact (VsM.Quiet.alloc s1 (VsM.B.bvec vs1))))
+        (revert ha) (generalize (VsM.alloc s1 (VsM.B.bvec vs1)) a) (intro ha hqa)
+        (cases a (mk [l s2]
+          (simp VsM.aS VsM.aL :at ha) (simp VsM.aS :at hqa)
+          (exists l) (exists s2) (exists vs1)
+          (constructor)
+          (next (rfl))
+          (next (constructor)
+            (next (exact ha))
+            (next (constructor)
+              (next (exact hl))
+              (next (exact (VsM.Quiet.trans s s1 s2 hq hqa))))))))))
+
+    (theorem VsM.count_vec [l Nat, s3 VsM.S, items (List VsM.V),
+                            hb (Eq (VsM.blkAt (VsM.S.heap s3) l) (Option.some (VsM.B.bvec items)))]
+      (exists [v VsM.V] (exists [s4 VsM.S]
+        (And (Eq (VsM.op.count (VsM.V.vref l) s3) (VsM.Res.ok v s4))
+          (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len items)))))
+               (VsM.Quiet s3 s4)))))
+      (simp VsM.op.count)
+      (rw hb)
+      (simp VsM.retLong VsM.mkLong VsM.mkBlock VsM.Res.ofProd)
+      (generalize (VsM.inBox (Int.ofNat (VsM.len items))) bx)
+      (cases bx
+        (true
+          (exists (VsM.V.vlong (Int.ofNat (VsM.len items)))) (exists s3)
+          (constructor) (next (rfl))
+          (next (constructor) (next (rfl)) (next (exact (VsM.Quiet.refl s3)))))
+        (false
+          (have ha (Eq (VsM.blkAt (VsM.S.heap (VsM.aS (VsM.alloc s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items)))))))
+                                  (VsM.aL (VsM.alloc s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items)))))))
+                       (Option.some (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items))))))
+            (exact (VsM.alloc_at s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items)))))))
+          (have hqa (VsM.Quiet s3 (VsM.aS (VsM.alloc s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items)))))))
+            (exact (VsM.Quiet.alloc s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items)))))))
+          (revert ha) (generalize (VsM.alloc s3 (VsM.B.bbox (VsM.V.vlong (Int.ofNat (VsM.len items))))) a) (intro ha hqa)
+          (cases a (mk [l2 s4]
+            (simp VsM.aS VsM.aL :at ha) (simp VsM.aS :at hqa)
+            (exists (VsM.V.vref l2)) (exists s4)
+            (constructor) (next (rfl))
+            (next (constructor)
+              (next (simp VsM.observe VsM.observeN) (rw ha) (try (rfl)))
+              (next (exact hqa))))))))
+
+    ;; ── the arguments ───────────────────────────────────────────────────────────────────────────────────────────────
+    (theorem VsM.evArgs_stop_notok [ih VsM.EvalFn, env (List VsM.V), es VsM.Es]
+      (forall [s VsM.S, r VsM.Res] (=> (Eq (VsM.evArgs ih env es s) (VsM.ResL.stop r)) (Eq (VsM.Res.okB r) false)))
+      (induction es
+        (enil (intro s r h) (discriminate h))
+        (econs [e rest ihe ihr]
+          (intro s r h)
+          (have h2 (Eq (VsM.argsStep (ih env e s) (fun [s1 VsM.S] (VsM.evArgs ih env rest s1))) (VsM.ResL.stop r)) (exact h))
+          (clear h)
+          (revert h2) (generalize (ih env e s) x) (intro h2)
+          (cases x
+            (ok [v s1]
+              (simp VsM.argsStep :at h2)
+              (revert h2) (generalize (VsM.evArgs ih env rest s1) q :eq hq) (intro h2)
+              (cases q
+                (ok [vs s2] (discriminate h2))
+                (stop [r1] (injection h2 he) (rw (<- he)) (exact (ihr s1 r1 hq)))))
+            (thrown [v s1] (injection h2 he) (rw (<- he)) (try (rfl)))
+            (recur [vs s1] (injection h2 he) (rw (<- he)) (try (rfl)))
+            (timeout [s1] (injection h2 he) (rw (<- he)) (try (rfl)))
+            (noclaim [why s1] (injection h2 he) (rw (<- he)) (try (rfl)))
+            (stuck [cls s1] (injection h2 he) (rw (<- he)) (try (rfl)))))))
+
+    (theorem VsM.evArgs_ok_len [ih VsM.EvalFn, env (List VsM.V), es VsM.Es]
+      (forall [s VsM.S, vs (List VsM.V), s2 VsM.S]
+        (=> (Eq (VsM.evArgs ih env es s) (VsM.ResL.ok vs s2)) (Eq (VsM.len vs) (VsM.lenEs es))))
+      (induction es
+        (enil (intro s vs s2 h) (injection h hv hs) (rw (<- hv)) (try (rfl)))
+        (econs [e rest ihe ihr]
+          (intro s vs s2 h)
+          (have h2 (Eq (VsM.argsStep (ih env e s) (fun [s1 VsM.S] (VsM.evArgs ih env rest s1))) (VsM.ResL.ok vs s2)) (exact h))
+          (clear h)
+          (revert h2) (generalize (ih env e s) x) (intro h2)
+          (cases x
+            (ok [v s1]
+              (simp VsM.argsStep :at h2)
+              (revert h2) (generalize (VsM.evArgs ih env rest s1) q :eq hq) (intro h2)
+              (cases q
+                (ok [vs1 s3]
+                  (injection h2 hv hs) (rw (<- hv))
+                  (change (Eq (Nat.succ (VsM.len vs1)) (Nat.succ (VsM.lenEs rest))))
+                  (rw (ihr s1 vs1 s3 hq)) (try (rfl)))
+                (stop [r1] (discriminate h2)))))
+          (all (discriminate h2)))))
+
+    ;; typed arguments are never stuck and never a stray recur
+    (theorem VsM.typed_sane [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, hp (VsM.ProgOk p), n Nat, G VsM.Ctx,
+                             env (List VsM.V), es VsM.Es]
+      (forall [s VsM.S]
+        (=> (VsM.AllTyped p G es) (VsM.EnvTy (VsM.S.heap s) env G) (VsM.HeapOk (VsM.S.heap s))
+            (Eq (VsM.ResL.sane (VsM.evArgs (VsM.ev p g h sc n) env es s)) true)))
+      (induction es
+        (enil (intro s ht he hh) (rfl))
+        (econs [e rest ihe ihr]
+          (intro s ht he hh)
+          (cases ht (intro [hx hrest]
+            (cases hx (intro [t hx2]
+              (cases hx2 (intro [r het]
+                (have hpost (VsM.Post t r (VsM.S.heap s) (VsM.ev p g h sc n env e s))
+                  (exact (VsM.sound_ev p g h sc hp n G e t r env s het he hh)))
+                (change (Eq (VsM.ResL.sane (VsM.argsStep (VsM.ev p g h sc n env e s)
+                                                         (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc n) env rest s1)))) true))
+                (revert hpost) (generalize (VsM.ev p g h sc n env e s) x) (intro hpost)
+                (cases x
+                  (ok [v s1]
+                    (cases hpost (intro [hv hpr]
+                      (cases hpr (intro [hok hl]
+                        (have hs1 (Eq (VsM.ResL.sane (VsM.evArgs (VsM.ev p g h sc n) env rest s1)) true)
+                          (exact (ihr s1 hrest (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hl env G he) hok)))
+                        (simp VsM.argsStep)
+                        (revert hs1) (generalize (VsM.evArgs (VsM.ev p g h sc n) env rest s1) q) (intro hs1)
+                        (cases q (ok [vs s2] (rfl)) (stop [r1] (exact hs1))))))))
+                  (recur [vs s1] (exfalso) (exact hpost))
+                  (stuck [cls s1] (exfalso) (exact hpost)))
+                (all (rfl)))))))))))
+
+    ;; ── the source: count of the vector, over the arguments' evaluation R ──────────────────────────────────────────
+    (def VsM.nb.src [es VsM.Es] VsM.E
+      (VsM.E.prim VsM.Op.count (VsM.Es.econs (VsM.E.prim VsM.Op.vector es) VsM.Es.enil)))
+    (def VsM.nb.srcF [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, R VsM.ResL] VsM.Res
+      (VsM.ResL.bind
+        (VsM.argsStep (VsM.ResL.bind R (fun [vs (List VsM.V), s1 VsM.S]
+                                         (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs (VsM.S.tick s1 VsM.Op.vector))))
+                      (fun [s1 VsM.S] (VsM.ResL.ok (the (List VsM.V) List.nil) s1)))
+        (fun [vs (List VsM.V), s1 VsM.S]
+          (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.count vs (VsM.S.tick s1 VsM.Op.count)))))
+
+    (theorem VsM.nb.src_eq [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, env (List VsM.V), es VsM.Es, s VsM.S]
+      (Eq (VsM.ev p g h sc (Nat.succ (Nat.succ n)) env (VsM.nb.src es) s)
+          (VsM.nb.srcF p g h sc n (VsM.evArgs (VsM.ev p g h sc n) env es s)))
+      (rfl))
+
+    (theorem VsM.nb.srcF_ok [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, vs (List VsM.V), s VsM.S]
+      (exists [v VsM.V] (exists [s4 VsM.S]
+        (And (Eq (VsM.nb.srcF p g h sc n (VsM.ResL.ok vs s)) (VsM.Res.ok v s4))
+          (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len vs)))))
+               (VsM.Quiet s s4)))))
+      (have hv0 (exists [l Nat] (exists [s2 VsM.S] (exists [items (List VsM.V)]
+              (And (Eq (VsM.op.vector vs (VsM.S.tick s VsM.Op.vector)) (VsM.Res.ok (VsM.V.vref l) s2))
+                (And (Eq (VsM.blkAt (VsM.S.heap s2) l) (Option.some (VsM.B.bvec items)))
+                  (And (Eq (VsM.len items) (VsM.len vs)) (VsM.Quiet (VsM.S.tick s VsM.Op.vector) s2)))))))
+        (exact (VsM.vector_ok vs (VsM.S.tick s VsM.Op.vector))))
+      (cases hv0 (intro [l h1]
+        (cases h1 (intro [s2 h2]
+          (cases h2 (intro [items h3]
+            (cases h3 (intro [hv h4]
+              (cases h4 (intro [hb h5]
+                (cases h5 (intro [hlen hq]
+                  (have hb2 (Eq (VsM.blkAt (VsM.S.heap (VsM.S.tick s2 VsM.Op.count)) l) (Option.some (VsM.B.bvec items)))
+                    (rw (VsM.heap_tick s2 VsM.Op.count)) (exact hb))
+                  (have hc0 (exists [v VsM.V] (exists [s4 VsM.S]
+                          (And (Eq (VsM.op.count (VsM.V.vref l) (VsM.S.tick s2 VsM.Op.count)) (VsM.Res.ok v s4))
+                            (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len items)))))
+                                 (VsM.Quiet (VsM.S.tick s2 VsM.Op.count) s4)))))
+                    (exact (VsM.count_vec l (VsM.S.tick s2 VsM.Op.count) items hb2)))
+                  (cases hc0 (intro [v k1]
+                    (cases k1 (intro [s4 k2]
+                      (cases k2 (intro [hc k3]
+                        (cases k3 (intro [hobs hq2]
+                          (exists v) (exists s4)
+                          (constructor)
+                          (next (simp VsM.nb.srcF VsM.ResL.bind VsM.argsStep VsM.prim)
+                                (rw hv) (simp VsM.args1) (rw hc) (try (rfl)))
+                          (next (constructor)
+                            (next (rw hobs) (rw hlen) (try (rfl)))
+                            (next (exact (VsM.Quiet.trans s (VsM.S.tick s2 VsM.Op.count) s4
+                                           (VsM.Quiet.trans s s2 (VsM.S.tick s2 VsM.Op.count)
+                                             (VsM.Quiet.trans s (VsM.S.tick s VsM.Op.vector) s2 (VsM.Quiet.tick s VsM.Op.vector) hq)
+                                             (VsM.Quiet.tick s2 VsM.Op.count))
+                                           hq2)))))))))))))))))))))))))
+
+    (theorem VsM.nb.srcF_stop [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, r VsM.Res,
+                               hok (Eq (VsM.Res.okB r) false)]
+      (Eq (VsM.nb.srcF p g h sc n (VsM.ResL.stop r)) r)
+      (cases r (ok [v s] (discriminate hok)))
+      (all (rfl)))
+
+    ;; ── the target: the arguments in sequence, then the literal ────────────────────────────────────────────────────
+    ;; with fuel to spare, the sequence answers what the arguments' evaluation R answers, then the literal
+    (theorem VsM.nb.chain_up [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, env (List VsM.V), c VsM.V, n Nat, m Nat,
+                              hle (VsM.EvalFn.le (VsM.ev p g h sc n) (VsM.ev p g h sc m)), es VsM.Es]
+      (forall [s VsM.S]
+        (=> (Eq (VsM.ResL.fin (VsM.evArgs (VsM.ev p g h sc n) env es s)) true)
+            (Eq (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs es)) env (VsM.seqAll es (VsM.E.lit c)) s)
+                (VsM.ResL.bind (VsM.evArgs (VsM.ev p g h sc n) env es s) (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.ok c s1))))))
+      (induction es
+        (enil (intro s hf) (rfl))
+        (econs [e rest ihe ihr]
+          (intro s hf)
+          (have hle2 (VsM.EvalFn.le (VsM.ev p g h sc n) (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest))))
+            (exact (VsM.EvalFn.le.trans (VsM.ev p g h sc n) (VsM.ev p g h sc m)
+                     (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest))) hle
+                     (VsM.EvalFn.le.trans (VsM.ev p g h sc m) (VsM.ev p g h sc (Nat.succ m))
+                       (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)))
+                       (VsM.ev_mono p g h sc m) (VsM.ev_mono_add p g h sc (Nat.succ m) (VsM.lenEs rest))))))
+          (have hf2 (Eq (VsM.ResL.fin (VsM.argsStep (VsM.ev p g h sc n env e s)
+                                                    (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc n) env rest s1)))) true)
+            (exact hf))
+          (change (Eq (VsM.Res.bind (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)) env e s)
+                                    (fun [v VsM.V, s1 VsM.S]
+                                      (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)) env (VsM.seqAll rest (VsM.E.lit c)) s1)))
+                      (VsM.ResL.bind (VsM.argsStep (VsM.ev p g h sc n env e s)
+                                                   (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc n) env rest s1)))
+                                     (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.ok c s1)))))
+          (have hr (=> (Eq (VsM.Res.fin (VsM.ev p g h sc n env e s)) true)
+                       (Eq (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)) env e s) (VsM.ev p g h sc n env e s)))
+            (exact (hle2 env e s)))
+          (clear hf)
+          (revert hf2)
+          (generalize (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)) env e s) r2)
+          (generalize (VsM.ev p g h sc n env e s) r)
+          (intro hf2 hr)
+          (cases r
+            (ok [v s1]
+              (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx))
+              (simp VsM.Res.bind VsM.argsStep) (simp VsM.argsStep :at hf2)
+              (have hih (=> (Eq (VsM.ResL.fin (VsM.evArgs (VsM.ev p g h sc n) env rest s1)) true)
+                            (Eq (VsM.ev p g h sc (Nat.add (Nat.succ m) (VsM.lenEs rest)) env (VsM.seqAll rest (VsM.E.lit c)) s1)
+                                (VsM.ResL.bind (VsM.evArgs (VsM.ev p g h sc n) env rest s1)
+                                               (fun [vs (List VsM.V), s2 VsM.S] (VsM.Res.ok c s2)))))
+                (exact (ihr s1)))
+              (revert hf2) (generalize (VsM.evArgs (VsM.ev p g h sc n) env rest s1) q) (intro hf2 hr hx hih)
+              (cases q
+                (ok [vs s2] (have hy (Eq (VsM.ResL.fin (VsM.ResL.ok vs s2)) true) (rfl)) (exact (hih hy)))
+                (stop [r1] (exact (hih hf2)))))
+            (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (recur [vs s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (timeout [s1] (discriminate hf2))
+            (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+            (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))))
+
+    ;; whenever the sequence finishes, it answers what the arguments' evaluation at any larger fuel answers, then the literal
+    (theorem VsM.nb.chain_down [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, env (List VsM.V), c VsM.V, n0 Nat,
+                                es VsM.Es]
+      (forall [s VsM.S, N Nat]
+        (=> (VsM.EvalFn.le (VsM.ev p g h sc N) (VsM.ev p g h sc n0))
+            (Eq (VsM.Res.fin (VsM.ev p g h sc N env (VsM.seqAll es (VsM.E.lit c)) s)) true)
+            (Eq (VsM.ev p g h sc N env (VsM.seqAll es (VsM.E.lit c)) s)
+                (VsM.ResL.bind (VsM.evArgs (VsM.ev p g h sc n0) env es s) (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.ok c s1))))))
+      (induction es
+        (enil (intro s N hle hf) (cases N (zero (discriminate hf)) (succ [N1] (rfl))))
+        (econs [e rest ihe ihr]
+          (intro s N hle hf)
+          (cases N
+            (zero (discriminate hf))
+            (succ [N1]
+              (have hle1 (VsM.EvalFn.le (VsM.ev p g h sc N1) (VsM.ev p g h sc n0))
+                (exact (VsM.EvalFn.le.trans (VsM.ev p g h sc N1) (VsM.ev p g h sc (Nat.succ N1)) (VsM.ev p g h sc n0)
+                         (VsM.ev_mono p g h sc N1) hle)))
+              (have hf2 (Eq (VsM.Res.fin (VsM.Res.bind (VsM.ev p g h sc N1 env e s)
+                                                       (fun [v VsM.V, s1 VsM.S]
+                                                         (VsM.ev p g h sc N1 env (VsM.seqAll rest (VsM.E.lit c)) s1)))) true)
+                (exact hf))
+              (change (Eq (VsM.Res.bind (VsM.ev p g h sc N1 env e s)
+                                        (fun [v VsM.V, s1 VsM.S] (VsM.ev p g h sc N1 env (VsM.seqAll rest (VsM.E.lit c)) s1)))
+                          (VsM.ResL.bind (VsM.argsStep (VsM.ev p g h sc n0 env e s)
+                                                       (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc n0) env rest s1)))
+                                         (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.ok c s1)))))
+              (have hr (=> (Eq (VsM.Res.fin (VsM.ev p g h sc N1 env e s)) true)
+                           (Eq (VsM.ev p g h sc n0 env e s) (VsM.ev p g h sc N1 env e s)))
+                (exact (hle1 env e s)))
+              (clear hf)
+              (revert hf2)
+              (generalize (VsM.ev p g h sc n0 env e s) r0)
+              (generalize (VsM.ev p g h sc N1 env e s) r)
+              (intro hf2 hr)
+              (cases r
+                (ok [v s1]
+                  (have hx (Eq (VsM.Res.fin (VsM.Res.ok v s1)) true) (rfl)) (rw (hr hx))
+                  (simp VsM.Res.bind VsM.argsStep) (simp VsM.Res.bind :at hf2)
+                  (have hih (Eq (VsM.ev p g h sc N1 env (VsM.seqAll rest (VsM.E.lit c)) s1)
+                                (VsM.ResL.bind (VsM.evArgs (VsM.ev p g h sc n0) env rest s1)
+                                               (fun [vs (List VsM.V), s2 VsM.S] (VsM.Res.ok c s2))))
+                    (exact (ihr s1 N1 hle1 hf2)))
+                  (rw hih)
+                  (generalize (VsM.evArgs (VsM.ev p g h sc n0) env rest s1) q)
+                  (cases q (ok [vs s2] (rfl)) (stop [r1] (rfl))))
+                (thrown [v s1] (have hx (Eq (VsM.Res.fin (VsM.Res.thrown v s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+                (recur [vs s1] (have hx (Eq (VsM.Res.fin (VsM.Res.recur vs s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+                (timeout [s1] (discriminate hf2))
+                (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
+                (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx))
+                                (try (rfl)))))))))
+
+    ;; group 3: the never-build rule keeps the program's meaning, and with it rewrite soundness for every rule that applies
+    (theorem VsM.nb.sound [p VsM.Prog, G VsM.Ctx, es VsM.Es, hp (VsM.ProgOk p), ht (VsM.AllTyped p G es)]
+      (VsM.Equiv p G (VsM.nb.src es) (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es))))))
+      (intro g h sc env H he hh)
+      (constructor)
+      ;; an answer of the source is the target's, at more fuel
+      (next
+        (intro n o heq)
+        (simp VsM.eval :at heq)
+        (cases n
+          (zero (discriminate heq))
+          (succ [n1]
+            (cases n1
+              (zero (discriminate heq))
+              (succ [n]
+                (rw (VsM.nb.src_eq p g h sc n env es (VsM.S.mk H VsM.Cost.zero List.nil)) :at heq)
+                (have hok0 (forall [r VsM.Res]
+                             (=> (Eq (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) (VsM.ResL.stop r))
+                                 (Eq (VsM.Res.okB r) false)))
+                  (intro r hr)
+                  (exact (VsM.evArgs_stop_notok (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil) r hr)))
+                (have hlen (forall [vs (List VsM.V), s1 VsM.S]
+                             (=> (Eq (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) (VsM.ResL.ok vs s1))
+                                 (Eq (VsM.len vs) (VsM.lenEs es))))
+                  (intro vs s1 hr)
+                  (exact (VsM.evArgs_ok_len (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil) vs s1 hr)))
+                (have hup (=> (Eq (VsM.ResL.fin (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil))) true)
+                              (Eq (VsM.ev p g h sc (Nat.add (Nat.succ n) (VsM.lenEs es)) env
+                                          (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))))
+                                          (VsM.S.mk H VsM.Cost.zero List.nil))
+                                  (VsM.ResL.bind (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil))
+                                                 (fun [vs (List VsM.V), s1 VsM.S]
+                                                   (VsM.Res.ok (VsM.V.vlong (Int.ofNat (VsM.lenEs es))) s1)))))
+                  (exact (VsM.nb.chain_up p g h sc env (VsM.V.vlong (Int.ofNat (VsM.lenEs es))) n n
+                            (VsM.EvalFn.le.refl (VsM.ev p g h sc n)) es (VsM.S.mk H VsM.Cost.zero List.nil))))
+                (revert heq)
+                (generalize (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) R)
+                (intro heq hok0 hlen hup)
+                (cases R
+                  (ok [vs s1]
+                    (have hrefl (Eq (VsM.ResL.ok vs s1) (VsM.ResL.ok vs s1)) (rfl))
+                    (have hs0 (exists [v VsM.V] (exists [s4 VsM.S]
+                            (And (Eq (VsM.nb.srcF p g h sc n (VsM.ResL.ok vs s1)) (VsM.Res.ok v s4))
+                              (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len vs)))))
+                                   (VsM.Quiet s1 s4)))))
+                      (exact (VsM.nb.srcF_ok p g h sc n vs s1)))
+                    (cases hs0 (intro [v k1]
+                      (cases k1 (intro [s4 k2]
+                        (cases k2 (intro [hv k3]
+                          (cases k3 (intro [hobs hq]
+                            (rw hv :at heq)
+                            (simp VsM.Res.toAns :at heq)
+                            (injection heq ho) (rw (<- ho))
+                            (have hy (Eq (VsM.ResL.fin (VsM.ResL.ok vs s1)) true) (rfl))
+                            (exists (Nat.add (Nat.succ n) (VsM.lenEs es)))
+                            (exists (VsM.Out.mk (VsM.R.ok (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))) (VsM.S.heap s1) (VsM.S.cost s1)
+                                                (VsM.rev (VsM.S.trace s1))))
+                            (constructor)
+                            (next (simp VsM.eval) (rw (hup hy)) (try (rfl)))
+                            (next (simp VsM.Out.obs VsM.R.isOk VsM.R.val VsM.Out.r VsM.Out.heap VsM.Out.trace)
+                                  (rw hobs) (rw (hlen vs s1 hrefl))
+                                  (rw (VsM.obs_long (VsM.S.heap s1) (Int.ofNat (VsM.lenEs es))))
+                                  (rw (VsM.Quiet.rev s1 s4 hq)) (try (rfl))))))))))))
+                  (stop [r1]
+                    (have hok (Eq (VsM.Res.okB r1) false)
+                      (have hrefl (Eq (VsM.ResL.stop r1) (VsM.ResL.stop r1)) (rfl))
+                      (exact (hok0 r1 hrefl)))
+                    (rw (VsM.nb.srcF_stop p g h sc n r1 hok) :at heq)
+                    (cases r1
+                      (ok [v s1] (discriminate hok))
+                      (thrown [v s1]
+                        (have hy (Eq (VsM.ResL.fin (VsM.ResL.stop (VsM.Res.thrown v s1))) true) (rfl))
+                        (exists (Nat.add (Nat.succ n) (VsM.lenEs es))) (exists o)
+                        (constructor)
+                        (next (simp VsM.eval) (rw (hup hy)) (exact heq))
+                        (next (rfl))))
+                    (all (discriminate heq)))))))))
+      (next
+        (constructor)
+        ;; an answer of the target is the source's, at more fuel
+        (next
+          (intro n o heq)
+          (simp VsM.eval :at heq)
+          (have hf (Eq (VsM.Res.fin (VsM.ev p g h sc n env (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))))
+                                            (VsM.S.mk H VsM.Cost.zero List.nil))) true)
+            (exact (VsM.Res.done_fin (VsM.ev p g h sc n env (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))))
+                                             (VsM.S.mk H VsM.Cost.zero List.nil)) o heq)))
+          (rw (VsM.nb.chain_down p g h sc env (VsM.V.vlong (Int.ofNat (VsM.lenEs es))) n es (VsM.S.mk H VsM.Cost.zero List.nil) n
+                                 (VsM.EvalFn.le.refl (VsM.ev p g h sc n)) hf) :at heq) (clear hf)
+          (have hok0 (forall [r VsM.Res]
+                       (=> (Eq (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) (VsM.ResL.stop r))
+                           (Eq (VsM.Res.okB r) false)))
+            (intro r hr)
+            (exact (VsM.evArgs_stop_notok (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil) r hr)))
+          (have hlen (forall [vs (List VsM.V), s1 VsM.S]
+                       (=> (Eq (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) (VsM.ResL.ok vs s1))
+                           (Eq (VsM.len vs) (VsM.lenEs es))))
+            (intro vs s1 hr)
+            (exact (VsM.evArgs_ok_len (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil) vs s1 hr)))
+          (have hsrc (Eq (VsM.ev p g h sc (Nat.succ (Nat.succ n)) env (VsM.nb.src es) (VsM.S.mk H VsM.Cost.zero List.nil))
+                         (VsM.nb.srcF p g h sc n (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil))))
+            (exact (VsM.nb.src_eq p g h sc n env es (VsM.S.mk H VsM.Cost.zero List.nil))))
+          (revert heq)
+          (generalize (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) R)
+          (intro heq hok0 hlen hsrc)
+          (cases R
+            (ok [vs s1]
+              (have hrefl (Eq (VsM.ResL.ok vs s1) (VsM.ResL.ok vs s1)) (rfl))
+              (simp VsM.ResL.bind VsM.Res.toAns :at heq) (injection heq ho) (rw (<- ho))
+              (have hs0 (exists [v VsM.V] (exists [s4 VsM.S]
+                      (And (Eq (VsM.nb.srcF p g h sc n (VsM.ResL.ok vs s1)) (VsM.Res.ok v s4))
+                        (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len vs)))))
+                             (VsM.Quiet s1 s4)))))
+                (exact (VsM.nb.srcF_ok p g h sc n vs s1)))
+              (cases hs0 (intro [v k1]
+                (cases k1 (intro [s4 k2]
+                  (cases k2 (intro [hv k3]
+                    (cases k3 (intro [hobs hq]
+                      (exists (Nat.succ (Nat.succ n)))
+                      (exists (VsM.Out.mk (VsM.R.ok v) (VsM.S.heap s4) (VsM.S.cost s4) (VsM.rev (VsM.S.trace s4))))
+                      (constructor)
+                      (next (simp VsM.eval) (rw hsrc) (rw hv) (try (rfl)))
+                      (next (simp VsM.Out.obs VsM.R.isOk VsM.R.val VsM.Out.r VsM.Out.heap VsM.Out.trace)
+                            (rw hobs) (rw (hlen vs s1 hrefl))
+                            (rw (VsM.obs_long (VsM.S.heap s1) (Int.ofNat (VsM.lenEs es))))
+                            (rw (VsM.Quiet.rev s1 s4 hq)) (try (rfl))))))))))))
+            (stop [r1]
+              (have hok (Eq (VsM.Res.okB r1) false)
+                (have hrefl (Eq (VsM.ResL.stop r1) (VsM.ResL.stop r1)) (rfl))
+                (exact (hok0 r1 hrefl)))
+              (exists (Nat.succ (Nat.succ n))) (exists o)
+              (constructor)
+              (next (simp VsM.eval) (rw hsrc) (rw (VsM.nb.srcF_stop p g h sc n r1 hok)) (exact heq))
+              (next (rfl)))))
+        ;; neither side is stuck
+        (next
+          (intro n cls tr)
+          (constructor)
+          (next
+            (intro hs) (simp VsM.eval :at hs)
+            (cases n
+              (zero (discriminate hs))
+              (succ [n1]
+                (cases n1
+                  (zero (discriminate hs))
+                  (succ [n]
+                    (rw (VsM.nb.src_eq p g h sc n env es (VsM.S.mk H VsM.Cost.zero List.nil)) :at hs)
+                    (have hsane (Eq (VsM.ResL.sane (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil))) true)
+                      (exact (VsM.typed_sane p g h sc hp n G env es (VsM.S.mk H VsM.Cost.zero List.nil) ht he hh)))
+                    (have hok0 (forall [r VsM.Res]
+                                 (=> (Eq (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) (VsM.ResL.stop r))
+                                     (Eq (VsM.Res.okB r) false)))
+                      (intro r hr)
+                      (exact (VsM.evArgs_stop_notok (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil) r hr)))
+                    (revert hs)
+                    (generalize (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) R)
+                    (intro hs hsane hok0)
+                    (cases R
+                      (ok [vs s1]
+                        (have hs0 (exists [v VsM.V] (exists [s4 VsM.S]
+                                (And (Eq (VsM.nb.srcF p g h sc n (VsM.ResL.ok vs s1)) (VsM.Res.ok v s4))
+                                  (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len vs)))))
+                                       (VsM.Quiet s1 s4)))))
+                          (exact (VsM.nb.srcF_ok p g h sc n vs s1)))
+                        (cases hs0 (intro [v k1]
+                          (cases k1 (intro [s4 k2]
+                            (cases k2 (intro [hv k3]
+                              (rw hv :at hs) (discriminate hs))))))))
+                      (stop [r1]
+                        (have hok (Eq (VsM.Res.okB r1) false)
+                          (have hrefl (Eq (VsM.ResL.stop r1) (VsM.ResL.stop r1)) (rfl))
+                          (exact (hok0 r1 hrefl)))
+                        (rw (VsM.nb.srcF_stop p g h sc n r1 hok) :at hs)
+                        (cases r1
+                          (recur [vs s1] (discriminate hsane))
+                          (stuck [c s1] (discriminate hsane)))
+                        (all (discriminate hs)))))))))
+          (next
+            (intro hs) (simp VsM.eval :at hs)
+            (have hf (Eq (VsM.Res.fin (VsM.ev p g h sc n env (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))))
+                                              (VsM.S.mk H VsM.Cost.zero List.nil))) true)
+              (exact (VsM.Res.stuck_fin (VsM.ev p g h sc n env (VsM.seqAll es (VsM.E.lit (VsM.V.vlong (Int.ofNat (VsM.lenEs es)))))
+                                                (VsM.S.mk H VsM.Cost.zero List.nil)) cls tr hs)))
+            (rw (VsM.nb.chain_down p g h sc env (VsM.V.vlong (Int.ofNat (VsM.lenEs es))) n es (VsM.S.mk H VsM.Cost.zero List.nil) n
+                                   (VsM.EvalFn.le.refl (VsM.ev p g h sc n)) hf) :at hs) (clear hf)
+            (have hsane (Eq (VsM.ResL.sane (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil))) true)
+              (exact (VsM.typed_sane p g h sc hp n G env es (VsM.S.mk H VsM.Cost.zero List.nil) ht he hh)))
+            (revert hs)
+            (generalize (VsM.evArgs (VsM.ev p g h sc n) env es (VsM.S.mk H VsM.Cost.zero List.nil)) R)
+            (intro hs hsane)
+            (cases R
+              (ok [vs s1] (discriminate hs))
+              (stop [r1]
+                (cases r1
+                  (recur [vs s1] (discriminate hsane))
+                  (stuck [c s1] (discriminate hsane)))
+                (all (discriminate hs))))))))
+
+    ;; ── theorem 3 ────────────────────────────────────────────────────────────────────────────────────────────────────────
+    (theorem VsM.rewrite_sound
+      [p VsM.Prog, G VsM.Ctx, q VsM.Rule, e VsM.E, hp (VsM.ProgOk p), ha (VsM.RuleApplies p G q e)]
+      (VsM.Equiv p G e (VsM.applyRule q e))
+      (cases ha (neverBuild [G es ht] (exact (VsM.nb.sound p G es hp ht)))))
+
     ;; ── stated (§2.5): each script ends (admit) until its proof lands ──────────────────────────────────────────────────
     (theorem VsM.owned_update_unobservable
       [p VsM.Prog, G VsM.Ctx, e VsM.E, hp (VsM.ProgOk p), ha (VsM.RuleApplies p G VsM.Rule.reuse e)]
       (VsM.Equiv p G e (VsM.applyRule VsM.Rule.reuse e))
-      (admit))
-    (theorem VsM.rewrite_sound
-      [p VsM.Prog, G VsM.Ctx, q VsM.Rule, e VsM.E, hp (VsM.ProgOk p), ha (VsM.RuleApplies p G q e)]
-      (VsM.Equiv p G e (VsM.applyRule q e))
       (admit))
     (theorem VsM.cost_sound
       [p VsM.Prog, g VsM.Grant, h VsM.Host, s VsM.Sched, n Nat, G VsM.Ctx, e VsM.E, t VsM.Ty, r VsM.Row, b VsM.Bound,

@@ -6,7 +6,7 @@
    the kernel's environment declaration for declaration, fetches the pinned Lean toolchain and ansatz's
    tools/lean-replay by commit (toolchain/recheck.pin) into the cache home, and runs Lean's kernel over the export —
    an implementation that shares no code with VS. NEGATIVE: an export holding sorryAx fails the verb. A test's module
-   runs without the bridge (§7 Q8, measured 2026-12-12), so Lean's verdict is read from the line the verb's last run
+   runs without the bridge (§7 Q8, measured 2026-12-11), so Lean's verdict is read from the line the verb's last run
    wrote to build/vsm/recheck.log, bound by the export's sha256 to the export this tree's kernel writes now."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
@@ -59,7 +59,7 @@
 
 ;; ── Lean's kernel (green at step 9). `vs test` starts a test's module without the bridge: test-one (src/vs/main/test.vs)
 ;; runs it with no `--host`, and vs-load.c announces VS_HOST_OPS (proc, net, fetch, timer, sql) only under `--host`. So
-;; this deftest cannot spawn `bin/vs recheck` (§7 Q8; MEASURED 2026-12-12 9:07 PM ET: the skeleton's h/proc-run walled the
+;; this deftest cannot spawn `bin/vs recheck` (§7 Q8; MEASURED 2026-12-11 9:07 PM ET: the skeleton's h/proc-run walled the
 ;; file, `WALLED(run: form 953 … no host serves op family :proc)`). As §7 Q8 recommends, it reads the VSM-RECHECK: line
 ;; the verb's last run wrote to build/vsm/recheck.log; the line names the sha256 of the export Lean read, and this
 ;; deftest writes the export the tree's kernel gives now (the verb's roots: every declaration) and requires the same

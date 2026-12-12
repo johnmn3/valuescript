@@ -665,7 +665,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    front-only; that file was already walled at this pin before the change (`bin/vs test -v 'vs/main_test'`:
    `WALLED(run: form 1414 vs.main.read/core-publics)`), so the usage text is not checked by it here.
 3. **The surface, the tactics and the universe.** `vs.vsm.surface`, `vs.vsm.tactic`, `vs.vsm.model`'s declarations.
-   Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1). **Done 2026-12-12** on `ts/unit-6`: the model is
+   Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1). **Done 2026-12-11** on `ts/unit-6`: the model is
    270 surface declarations, each checked by `vs.vsm.kernel` as it is added (`decls 270 failed 0`, 5.7 s), 642
    constants with the prelude's; `VsM.V` has 8 constructors, `VsM.B` 16 and `VsM.Op` 113. A proof the tactics build is
    a term the kernel checks like any other (`OK prove t.add0 #{}`; an `admit` is reported: `OK prove t.sorry
@@ -678,7 +678,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    was fixed: the surface named an arrow's binder `a`, which captured a statement's own `a`.
 4. **The evaluator.** `VsM.eval` and the step-0 ops, with scopes, the tally's events, cells and CAS, host events,
    `evalf` / `resolve`, and the layout functions read from the kernel's code. Then `vs.vsm.run`. Green: the rest of
-   `vsm_model_test.vs` (TS-U6.1). **Done 2026-12-12** on `ts/unit-6`: `test/vs/vsm_model_test.vs` 73 passed, 0 failed
+   `vsm_model_test.vs` (TS-U6.1). **Done 2026-12-11** on `ts/unit-6`: `test/vs/vsm_model_test.vs` 73 passed, 0 failed
    (`bin/vs test -v vsm_model_test`, 2 min 5 s with the compile). 64 of the 113 ops have a rule
    (`vs.vsm.model/ruled-ops`); the other 49, `evalf`, `resolve` and a `cast` to a named type answer `noclaim` with
    their name. A closed evaluation is a theorem by conversion (`Eq.refl`, 38 ms for the test's program). The runner
@@ -686,7 +686,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    rewritten, with the reason beside each: a capture-free closure is a 24 B block (the skeleton had 0 B), and
    `Option`'s universe argument is written `Option.{0}`. The layouts other than a box (32 B) and a closure
    (24 B + 4 B a capture) are a first reading of the kernel's code, and the differential of step 6 is what pins them.
-5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2). **Done 2026-12-12** on
+5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2). **Done 2026-12-11** on
    `ts/unit-6`: `test/vs/vsm_translate_test.vs` 28 passed, 0 failed (`bin/vs test -v vsm_translate_test`, 1 min 53 s
    with the compile). Until step 10 the translator reads the FORM with VS's reader, not the analyzer's node, and
    takes a macro apart with `macroexpand-1`. A recorded definition is found by its record: `source`, then the text
@@ -703,7 +703,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    rows at the wrap edges and over the corpus's definitions agree only after unit N, because today's compiler throws
    on long overflow and the corpus answers JavaScript's numbers (§6).
 7. **The judgments.** `vs.vsm.typing` (§2.4), with the vocabularies units 1, 3, 4, 5 and 7 hand over (§6). No test turns
-   green on this step alone. **Begun 2026-12-12** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
+   green on this step alone. **Begun 2026-12-11** on `ts/unit-6`: `vs.vsm.typing` declares §2.4's vocabulary for
    group 1 (`VsM.Own`, `VsM.Row`, the `VsM.Ty`/`VsM.Tys` mutual block with P3 §5.2's names and PLAN §4's collections,
    `VsM.Ctx`, `VsM.ValTy`, `VsM.EnvTy`, `VsM.HeapOk`, `VsM.HeapLe`, `VsM.OutTy`, `VsM.ProgOk`, `VsM.HasType`), checked
    by the kernel over the model's environment. HasType grows rule by rule, and `vs.vsm.typing/coverage` counts what it
@@ -716,7 +716,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    (`RowWithin`, `TraceWithin`) and group 4's (`Bound`, `HasCost`, `sizes`, `CostLe`) come with their groups.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
-   **Group 1 done 2026-12-12** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
+   **Group 1 done 2026-12-11** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
    by `vs.vsm.kernel` and rests on no axiom. Its statement is §2.5's, unchanged. The proof is by induction on the fuel:
    `VsM.sound_ev` proves `VsM.Post` (an `ok` answer has its type and a heap that is `HeapOk` and extends the input's;
    a `thrown` answer is allowed by the row; `recur` and `stuck` never happen; `timeout` and `noclaim` claim nothing)
@@ -731,7 +731,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    The theorem holds for the programs HasType types, and today that is 6 of VsM.E's 17 forms: a literal, a local,
    `let`, `if`, `do`, and five of the 113 ops (`< <= > >= ==` on longs). Each rule added to HasType extends
    `VsM.sound_ev` with its case in the same commit.
-   **`VsM.ownership_sound` (group 2) and group 5 done 2026-12-12** on `ts/unit-6`, over the same HasType: both are
+   **`VsM.ownership_sound` (group 2) and group 5 done 2026-12-11** on `ts/unit-6`, over the same HasType: both are
    accepted and rest on no axiom, their statements §2.5's. Both follow from `VsM.keeps_ev`, by induction on the fuel:
    the relation `VsM.Keeps` between the state an evaluation is given and the state it ends in, whatever it answers,
    timeout included, which theorem 5 needs. No rule of HasType yet allocates, holds, drops or calls the host, so
@@ -744,13 +744,32 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    `sorryAx`). Lean 4's kernel re-checked the same environment, proofs included: the recheck program, compiled and run
    on the native launcher as at step 2, printed `VSM-RECHECK: declarations 811 axioms sorryAx lean accepted 811 ansatz
    skipped` in 43.6 s, exit 1 because `sorryAx` is still among the axioms.
+   **Group 3, `VsM.rewrite_sound`, done 2026-12-11** on `ts/unit-6`, over `VsM.RuleApplies` as it stands: one rule,
+   never-build (PLAN §5), so `rules-applying 1/8`. `VsM.RuleApplies.neverBuild` holds of `(count (vector a …))`
+   whose arguments are each typed in G (`VsM.AllTyped`), and `VsM.applyRule` rewrites it by `VsM.rw.neverBuild` to
+   the arguments in sequence, then their count as a literal (`VsM.seqAll`, `VsM.lenEs`). The proof, `VsM.nb.sound`:
+   both sides evaluate the arguments alike (`VsM.evArgs`, call its answer R). The source then builds the vector and
+   counts it; the target answers the count. Building allocates and holds, and neither is a host event, so the
+   observations agree (`VsM.Quiet`, `VsM.vector_ok`, `VsM.count_vec`). Typed arguments are never stuck and never a
+   stray `recur` (`VsM.typed_sane`, from group 1's `VsM.sound_ev`), so neither side is stuck. The fuel each side
+   needs is named from fuel monotonicity: an evaluation that finished answers the same with more fuel
+   (`VsM.ev_mono`, by induction through `VsM.step_mono` and the eight `…_mono` lemmas of its arms). The source's answer at fuel n+2 is the
+   target's at n+1+len(es) (`VsM.nb.chain_up`), and the target's at any fuel N is the source's at N+2
+   (`VsM.nb.chain_down`). `VsM.rewrite_sound` takes `RuleApplies` apart: one case, never-build, closed by
+   `VsM.nb.sound`. A rule added to `RuleApplies` adds its case in the same commit.
+   Checked 2026-12-11 9:46 PM ET by a scratch driver that runs the same declarations through `vs.vsm.surface/run-decl`
+   with the tactics, as `vs.vsm.theorems/env` does: the judgments and groups 1 and 3, 136 declarations, none refused;
+   `VsM.nb.sound` in 23.8 s and `VsM.rewrite_sound` in 0.2 s, both on no axiom; 139 s in all. Five script slips were
+   fixed first, none a gap in the proof: an extra closing parenthesis, a field named `s` hiding the state in a catch-all case, `cases` given a term
+   (it takes a hypothesis: the term is bound with `have` first), `revert h` taking the hypotheses after h along
+   (`rw … :at h` instead), and `subst` on a variable older than its value's (`rw (<- ho)` instead).
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
-   Begun 2026-12-12. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel
+   Begun 2026-12-11. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel
    declarations, and `same-env?` compares the file with the kernel's environment, declaration for declaration (types by
    `k/aeq?`). `vs recheck` refuses to call Lean unless the two agree ("the export does not read back to the kernel's
    environment …", exit 1). Its `VSM-RECHECK:` line names the export's sha256 (`export <hex>`), and the verb writes the
-   line to `build/vsm/recheck.log` (gitignored) for `vs test` to read (§7 Q8). MEASURED 2026-12-12 9:15 PM ET, the
+   line to `build/vsm/recheck.log` (gitignored) for `vs test` to read (§7 Q8). MEASURED 2026-12-11 9:15 PM ET, the
    recheck program on the native launcher as at step 2: `VSM-RECHECK: declarations 811 axioms sorryAx lean accepted
    811 ansatz skipped export 3c5cda9d…c7db8a` in 50.8 s, exit 1 (`sorryAx` is still an axiom). The digest is the file's:
    `sha256sum` of the kept export prints the same 64 hex digits. `vsm_recheck_test`: 796 passed, 3 failed, 2 min 41 s.
@@ -788,7 +807,7 @@ op list"). Four of them named no op of the list and are rewritten to it: `:shift
 translate test already says `:bit-shift-right`), and `:long->double`, `:double->long`, `:mul-double` are `:double`,
 `:long` and `:mul`: Clojure's `double`, `long` and `*`, which are the `f64.convert_i64_s`, `i64.trunc_sat_f64_s` and
 `f64.mul` of the test's comments on those arguments. `lean-accepts-the-export` spawned `bin/vs recheck` through `vs.host/proc-run`; `vs test` does not serve `:proc` (§7 Q8,
-measured 2026-12-12), so it reads the verb's logged line, bound to the export by its sha256. Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
+measured 2026-12-11), so it reads the verb's logged line, bound to the export by its sha256. Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
 
 ## 5. The measurements
 
@@ -801,7 +820,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | 811 of 811 declarations accepted (2026-12-12, 50.8 s; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 811 of 811 declarations accepted (2026-12-11, 50.8 s; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
@@ -853,7 +872,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 8. **`:proc` under `vs test`.** `run.vs:875-881` says `vs run` does not serve the proc family; what `vs test` serves is
    NOT VERIFIED. **Recommend**: only `vsm_recheck_test.vs` `lean-accepts-the-export` spawns. If `vs test` does not serve
    `:proc`, that deftest reads a `VSM-RECHECK:` line from a log that `bin/vs recheck` wrote, instead of spawning it.
-   **Answered (measured 2026-12-12 9:07 PM ET): it does not.** `test-one` (`src/vs/main/test.vs`) runs a test's module
+   **Answered (measured 2026-12-11 9:07 PM ET): it does not.** `test-one` (`src/vs/main/test.vs`) runs a test's module
    with no `--host`, and vs-load.c sets `VS_HOST_OPS=proc,net,fetch,timer,sql` only under `--host`; the skeleton's
    `h/proc-run` walled the file (`WALLED(run: form 953 … no host serves op family :proc)`), and no file in `test/vs`
    spawns. As recommended, the deftest reads the line the verb writes to `build/vsm/recheck.log` (gitignored); the line
