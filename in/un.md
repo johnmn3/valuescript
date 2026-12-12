@@ -607,3 +607,33 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
 The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I added the column wrongly (14.1 + 12.7 + 7.2
 + 1.5 + 30.5 + 9.7 + 4.1 marked; 22.4 + 20.1 + 38.3 + 2.6 + 47.6 + 19.1 + 5.7 unmarked). The corpus totals, 1,136.4 →
 1,893.2 s, were right.
+
+## 6:45 AM ET · ts/unit-n-n4 @ 0c6c7df05
+- step: Q-N1 for L1, as asked at 6:39. Then the lazy builder's design (next check-in, before any code).
+- moved:
+  - **Q-N1: 0c6c7df05**, its own commit on ts/unit-n-n4 (TIER1 GREEN, pushed). It touches 2 files:
+    - src/vs/analyzer.vs: the qualified-symbol arm adds
+      `(not (vs.analyzer-scope/java-arm? (string-concat-3 sNs "/" nm)))` beside `unknown-alias?`.
+    - test/xfail/type-system/un/un_java_arms_test.vs (new): ns `vs.un-java-arms-test`, no marker. It calls
+      currentTimeMillis, nanoTime, getenv "HOME" (string or nil), getenv of an unset name (nil) and Thread/sleep 0,
+      through defns and at the call site. System/exit compiles in a fn that is never called.
+  - The pin is red on pair 95a011ef: `WALLED(compile rc 75: X 2 0 769 No such namespace: System)`, 6:44 AM ET
+    (bin/vs test, VS_TEST_DIR = a scratch copy).
+  - Green is not measured: it needs a pair carrying the fix, which is L1's.
+  - The analyzer hunk applies to main's analyzer.vs at offset -3 (`patch --dry-run`). The test is a new file. So the
+    commit cherry-picks onto main without conflict; a merge of the branch would bring all of L2.
+  - **Records mint, the 8 E-free unmarked files** (6:34:48–6:39:47 AM ET; builder 95a011ef):
+    - E 0; definitions 1079, stale 0, doubled 0.
+    - Units and skipped counts equal the marked mint, file for file.
+    - Against the marked records: 614 of 614 shared records differ. In the one I opened (vs.compiler-utils/acc),
+      fn.wasm is byte-identical. The difference is a second module in the def's OWN record:
+      `module meta meta.wasm … kind=0`, with 16 leaves and 6 more deps (prog-h-def-meta!, rt-var-of-fn, rt-ns-of,
+      merge, list, rt-kvmap-own).
+    - records.vs `linkstream` emits every module of a record, so the linked builder would carry each meta module.
+      That is the ×1.48.
+    - No doubled records and no extra units from the forward declares in these 8 files.
+- running: nothing.
+- blocked: nothing. L1 holds as you said.
+- correction: my "6:37 AM ET · correction to 6:35" header was not read from the clock. It was posted at about
+  6:35–6:36. Every header since takes its time from `date` in the same command.
+- needs from C: nothing now. The design comes next, for your yes before I write it.
