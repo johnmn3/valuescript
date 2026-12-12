@@ -1,0 +1,147 @@
+;; vs-test-timeout: 300
+(ns u7-axiom-pins-test
+  "Unit 7 (docs/type-system/U7-cost-certificates.md §2.5, §3 step 1): every row of vs.cost.axioms/rows is MEASURED
+   here, by the deftest its :pin names. A row is read from the code its :why cites; this file is where that reading
+   meets the running kernel. A pin that measures more than its row is a wrong row: the row is corrected, never the
+   pin.
+
+   Every pin is a DIFFERENCE, because a window also holds what the runtime allocates once for it (vs.cost.pin: the
+   scope's log chunk and keep block). A collection row is measured as one more call (pin/marginal: three calls less
+   two), over the sizes where the kernel's path changes (a tail with room, a full tail, the trie's first, second and
+   third level). A raw row is measured as a loop of the op that answers a boolean, at n and 2n trips: n more ops
+   allocate what the row says, none — from 1,000 trips and from 70,000, past 65,535, where a long in a handle would
+   be a block a trip.
+
+   A row's :kept is read from the code and NOT measured here: the live census cannot tell one call's blocks from
+   none (vs.cost.pin/resolution)."
+  (:require [vs.cost.axioms :as axioms]
+            [vs.cost.pin :as pin]
+            [clojure.string :as str]
+            [clojure.test :refer [deftest is]]))
+
+(defn mk [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) v)))
+(defn conj1 [v x] (conj v x))
+(defn conj-sum [v a b] (conj v (+ a b)))        ;; the element is a number made here: boxed to be stored
+(defn count1 [v] (count v))
+
+;; a tail with room (1, 33, 1057, 32801), a full tail (32), a full tail under one, two and three trie levels (1056,
+;; 32800), the last room in a leaf (31, 1055, 32799), and the empty vector
+(def sizes [0 1 31 32 33 1055 1056 1057 32799 32800 32801])
+(def vectors (mapv mk sizes))
+
+(defn- under?
+  "one more call is within the row: its blocks, and its class-15 bytes where the row bounds them"
+  [row m]
+  (and (<= (:blocks m) (:blocks row))
+       (or (nil? (:c15 row)) (<= (:c15-grown m) (:c15 row)))))
+
+(deftest vector-empty
+  (let [row (axioms/row "vector" [])
+        m (pin/marginal (fn [] []))]
+    (is (under? row m) (pr-str m))
+    (is (= 1 (:blocks m)) "the root: the measurement sees it")))
+
+(deftest conj-any-raw
+  (let [row (axioms/row "conj" ["any" "raw"])
+        ms (mapv (fn [v] (pin/marginal (fn [] (conj-sum v 100000 (count v))))) vectors)]
+    (doseq [m ms] (is (under? row m) (pr-str m)))
+    (is (every? (fn [m] (pos? (:blocks m))) ms) "a conj allocates: the measurement sees it")
+    (is (= (mapv inc sizes) (mapv (fn [v] (count (conj-sum v 100000 (count v)))) vectors)))))
+
+(deftest conj-any-box
+  (let [row (axioms/row "conj" ["any" "box"])
+        x (nth [123456789] 0)]                    ;; a number already in a handle
+    (doseq [v vectors]
+      (let [m (pin/marginal (fn [] (conj1 v x)))]
+        (is (under? row m) (pr-str m))
+        (is (pos? (:blocks m)))))))
+
+(deftest conj-any-any
+  (let [row (axioms/row "conj" ["any" "any"])]
+    (doseq [v vectors x [:k "a string" [1 2 3] nil]]
+      (let [m (pin/marginal (fn [] (conj1 v x)))]
+        (is (under? row m) (pr-str m))))))
+
+(deftest count-any
+  (let [row (axioms/row "count" ["any"])]
+    (doseq [v vectors]
+      (let [m (pin/marginal (fn [] (count1 v)))]
+        (is (under? row m) (pr-str m))
+        (is (= 0 (:blocks m)))))))
+
+(deftest fn-closure
+  (let [row (axioms/row "fn" [])
+        k 70000]
+    (doseq [m [(pin/marginal (fn [] (fn [x] x)))
+               (pin/marginal (fn [] (fn [x] (+ x k))))
+               (pin/marginal (fn [] (fn [x y] [x y k sizes vectors])))]]
+      (is (under? row m) (pr-str m)))))
+
+;; ── the raw rows: a loop of the op, n trips ──────────────────────────────────────────────────────────────────────
+;; Each loop answers a boolean, so its result is no block at any n: a long past 65,535 or under -1,024 returned
+;; through a fn value is boxed, one block that is the call boundary's and not the op's (MEASURED 2026-12-11: the same
+;; dec loop answering its long read 0 blocks at 1,000 trips and 1 at 2,000).
+(defn lt-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (< a i) (inc a) a)) (< a 0))))
+(defn gt-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (> i a) (inc a) a)) (< a 0))))
+(defn le-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (<= a i) (inc a) a)) (< a 0))))
+(defn ge-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (if (>= i a) (inc a) a)) (< a 0))))
+(defn add-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a i)) (< a 0))))
+(defn sub-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (- a i)) (< a 0))))
+(defn mul-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (* i 3)) (< a 0))))
+(defn inc-loop [n] (loop [i 0] (if (< i n) (recur (inc i)) (< i 0))))
+(defn dec-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (dec a)) (< a 0))))
+(defn quot-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (quot i 3)) (< a 0))))
+(defn rem-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (rem i 7)) (< a 0))))
+(defn bit-and-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-and i 255)) (< a 0))))
+(defn bit-or-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-or a i)) (< a 0))))
+(defn bit-xor-loop [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (bit-xor a i)) (< a 0))))
+
+(defn- more
+  "what n more trips of the loop allocate: the measurement at 2n trips less the one at n, {:blocks :c15}. Both trip
+   counts are in their handles before any window. What a call of the loop pays once is in both and cancels (MEASURED
+   2026-12-11: called this way, `(f n)` from a closure, the `+` loop read 0 blocks at 140,000 trips; through
+   `apply` it read 4, which are apply's)"
+  [f n]
+  (let [n2 (nth [(* 2 n)] 0)
+        a (pin/measure (fn [] (f n)))
+        b (pin/measure (fn [] (f n2)))]
+    {:blocks (- (:blocks b) (:blocks a)) :c15 (+ (:c15-grown a) (:c15-grown b))}))
+
+(defn- raw-pin
+  "n more trips of the loop allocate what n calls of the row may (nothing): from 1,000 to 2,000 trips, and from
+   70,000 to 140,000, past 65,535, where a long in a handle would be a block a trip"
+  [row f]
+  (doseq [n [1000 70000]]
+    (let [d (more f n)]
+      (is (<= (:blocks d) (* n (:blocks row))) (str n " more trips: " (pr-str d)))
+      (is (<= (:c15 d) (:c15 row)) (str n " trips: " (pr-str d))))))
+
+(deftest lt-raw (raw-pin (axioms/row "<" ["raw" "raw"]) lt-loop))
+(deftest gt-raw (raw-pin (axioms/row ">" ["raw" "raw"]) gt-loop))
+(deftest le-raw (raw-pin (axioms/row "<=" ["raw" "raw"]) le-loop))
+(deftest ge-raw (raw-pin (axioms/row ">=" ["raw" "raw"]) ge-loop))
+(deftest add-raw (raw-pin (axioms/row "+" ["raw" "raw"]) add-loop))
+(deftest sub-raw (raw-pin (axioms/row "-" ["raw" "raw"]) sub-loop))
+(deftest mul-raw (raw-pin (axioms/row "*" ["raw" "raw"]) mul-loop))
+(deftest inc-raw (raw-pin (axioms/row "inc" ["raw"]) inc-loop))
+(deftest dec-raw (raw-pin (axioms/row "dec" ["raw"]) dec-loop))
+(deftest quot-raw (raw-pin (axioms/row "quot" ["raw" "raw"]) quot-loop))
+(deftest rem-raw (raw-pin (axioms/row "rem" ["raw" "raw"]) rem-loop))
+(deftest bit-and-raw (raw-pin (axioms/row "bit-and" ["raw" "raw"]) bit-and-loop))
+(deftest bit-or-raw (raw-pin (axioms/row "bit-or" ["raw" "raw"]) bit-or-loop))
+(deftest bit-xor-raw (raw-pin (axioms/row "bit-xor" ["raw" "raw"]) bit-xor-loop))
+
+;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
+(def pinned
+  ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
+   "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
+   "bit-and-raw" "bit-or-raw" "bit-xor-raw"])
+
+(deftest every-row-is-pinned-here
+  (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))
+         (set (map (fn [nm] (str "u7_axiom_pins_test/" nm)) pinned))))
+  (is (= (count axioms/rows) (count pinned)) "one pin a row")
+  ;; and each name is a deftest of this file, as its source reads
+  (let [me (slurp "test/vs/u7_axiom_pins_test.vs")]
+    (doseq [nm pinned]
+      (is (or (str/includes? me (str "\n(deftest " nm " ")) (str/includes? me (str "\n(deftest " nm "\n"))) nm))))
