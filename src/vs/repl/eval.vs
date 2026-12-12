@@ -293,8 +293,16 @@
               (= :p (nth r 0)) [true (program-value (nth r 1))]
               :else [true (nth r 1)]))))
 
+;; the session's loader of a qualified name's namespace from source (session.vs sets it): (fn [nm]) -> true when it
+;; loaded the namespace nm names. A compiled program's analyzer lowers `Integer/MIN_VALUE` to java.lang.Integer/MIN_VALUE
+;; and the build compiles src/java/lang/Integer.vs with it; the evaluator loads that namespace at the first read.
+;; MEASURED without (eve.db.ds from source on the eval-any evaluator, 2026-12-12): eve.flat.chunk's
+;; (def I32-MIN Integer/MIN_VALUE) stopped Unable to resolve symbol: java.lang.Integer/MIN_VALUE
+(def ns-loader (atom nil))
+
 (defn resolve-var [nm]
-  (let [r (resolve-name nm)]
+  (let [r (resolve-name nm)
+        r (if (or r (nil? @ns-loader) (not (@ns-loader nm))) r (resolve-name nm))]
     (if r
       (nth r 1)
       (throw (ex-info (str "Unable to resolve symbol: " nm " in this context") {:vs.repl/unresolved nm})))))

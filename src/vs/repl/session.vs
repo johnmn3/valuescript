@@ -426,7 +426,7 @@
   ([m k v] (assoc m k v))
   ([m k v & kvs] (loop [m (assoc m k v) kvs kvs] (if (next kvs) (recur (assoc m (first kvs) (second kvs)) (nnext kvs)) m))))
 
-(declare -overrides runtime-compiler)
+(declare -overrides runtime-compiler load-owner!)
 
 (declare install-deltas!)
 
@@ -439,6 +439,7 @@
   ;; a call site compiles to a single-arity wrapper only for names the REPL does not override
   (reset! ev/vocab-arity (reduce (fn [m k] (dissoc m k)) vocab/by-arity (keys (-overrides))))
   (vs.core/rt-var-set! " vs-repl" runtime-compiler)
+  (reset! ev/ns-loader load-owner!)
   (install-deltas!)
   nil)
 
@@ -455,6 +456,16 @@
   c)
 
 (defn- r-construct [c & args] (ensure-class! c) (vs.interop/construct* c (vec args)))
+
+(defn- load-owner!
+  "ev/ns-loader: the namespace of a qualified name nm, loaded from source when it is not loaded and the classpath has
+   it (java.lang.Integer for java.lang.Integer/MIN_VALUE) — true when it loaded"
+  [nm]
+  (let [i (str/last-index-of nm "/")
+        n (when (and i (pos? i)) (subs nm 0 i))]
+    (if (and n (not (builtin-ns? n)) (not (contains? @loaded n)) (find-source n))
+      (do (load-ns! n) true)
+      false)))
 
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
@@ -724,6 +735,21 @@
 
 (declare read-forms form-text)
 
+;; VS_REPL_RAW_ERRORS=1 (a developer's switch, off by default): a failed form's result also carries the failure as
+;; raised — the trip's name or the thrown value's message, before err-text rewords it (an analyzer refusal of an
+;; unsupported form reads as "Unable to resolve symbol: <head>") — and the form (its data, as read), its first 800
+;; characters printed
+(defn- with-raw [res stage r f]
+  (if (contains? #{"1" "2"} (System/getenv "VS_REPL_RAW_ERRORS"))
+    (let [v (vs.core/rt-thrown-value r)
+          raw (if (vs.core/rt-trip? r) (str "trip " v) (str "throw " (let [m (ex-message v)] (if (string? m) m (str v)))))
+          ft (let [t (vs.core/rt-try-any (fn [] (pr-str f)))] (if (string? t) t "?"))]
+      (assoc res :error (str (:error res) "
+  RAW(" (name stage) "): " raw
+                             "
+  FORM: " (if (> (count ft) 800) (str (subs ft 0 800) " …") ft))))
+    res))
+
 (defn eval-form
   "one reader form -> a result map"
   [f]
@@ -756,12 +782,30 @@
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
               :else
               (let [node (vs.core/rt-try-any
-                           (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+                           (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))
+                    ;; VS_REPL_RAW_ERRORS=2 (a developer's probe): a refused analysis is tried once more and, if that one
+                    ;; succeeds, the run goes on with it, the first refusal written to stderr — how many forms a transient
+                    ;; analyzer failure hits
+                    node (if (and (caught? node) (= "2" (System/getenv "VS_REPL_RAW_ERRORS")))
+                           (let [again (vs.core/rt-try-any
+                                         (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+                             (if (caught? again)
+                               node
+                               (do (binding [*out* *err*]
+                                     (println "TRANSIENT-ANALYZE" (ev/current-ns) (:error (failed :analyze node))
+                                              "FORM" (let [t (pr-str v)] (subs t 0 (min 160 (count t))))))
+                                   again)))
+                           node)]
                 (if (caught? node)
-                  (failed :analyze node)
+                  (let [res (with-raw (failed :analyze node) :analyze node v)]
+                    (if (= "1" (System/getenv "VS_REPL_RAW_ERRORS"))
+                      (let [again (vs.core/rt-try-any
+                                    (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+                        (assoc res :error (str (:error res) "\n  RE-ANALYZED: " (if (caught? again) "fails again" "succeeds"))))
+                      res))
                   (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
                     (if (caught? r)
-                      (failed :eval r)
+                      (with-raw (failed :eval r) :eval r v)
                       (do (capture-meta! v)
                           (unroot-declared! v)
                           (set-result! r)

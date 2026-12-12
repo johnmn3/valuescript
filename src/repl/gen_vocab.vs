@@ -574,6 +574,19 @@
 
 (defn- excluded? [n] (or (contains? excluded n) (some #(str/starts-with? n %) excluded-prefixes)))
 
+(defn- macro-core-rows
+  "{name arglists} for the bare core names macros.vs writes into an expansion ((-sym \"defmethod-add\") …) that core.vs
+   serves as member rows prog--<name>--<n> and the vocabulary does not carry yet (not in known): their arities the rows'.
+   MEASURED without (eve.db.ds from source on the eval-any evaluator, 2026-12-12): eve.flat.chunk's
+   (defmethod print-method FlatList …) stopped Unable to resolve symbol: defmethod-add"
+  [known]
+  (let [core (slurp-src core-path)
+        arities (reduce (fn [m [_ n k]] (update m n (fnil conj #{}) k)) {}
+                        (re-seq #"\n\(defn prog--([^\s]+?)--(\d+|&) " core))]
+    (into {} (for [n (sort (set (map second (re-seq #"\(-sym \"([^\"/ ]+)\"\)" (slurp-src "src/vs/macros.vs")))))
+                   :when (and (not (contains? known n)) (contains? arities n) (re-matches #"[a-z].*" n))]
+               [n (vec (for [k (sort (get arities n))] (if (= k "&") ["&" "more"] (params (parse-long k)))))]))))
+
 (defn- vocabulary
   "{:names :als :doc :later :refresh}: the names the vocabulary carries, their wrappers' arglists and doc's, the roster
    names left out until the artifact carries them, and the names whose arglists a refresh reads (names-only?: just :refresh,
@@ -613,11 +626,15 @@
         als (merge als (into {} (filter #(contains? als (key %)) vs-arglists)))
         missing (remove #(contains? als %) (concat names served-names))
         _ (when (and (not names-only?) (seq missing)) (die (str "no arglists row for " (str/join ", " missing) " (re-run with --arglists)")))
+        ;; a name babashka has no arglists for (a VS name: binary, binary?, slurp-bytes …) takes its declared arity set,
+        ;; core.vs's ;;@arity row, when it has one. MEASURED without (eve.db.ds from source on the eval-any evaluator,
+        ;; 2026-12-12): loading eve.flat.chunk stopped Unable to resolve symbol: binary — eve.flat-io's chunk calls it
+        decls (arity-decls)
+        als (reduce (fn [m n] (if (and (nil? (get m n)) (seq (get decls n))) (assoc m n (get decls n)) m)) als names)
         names (filter #(or (some? (get als %)) (contains? kept-values %)) names)
         als (merge als analyzer-emitted)
         mm (merge (library-rows) (mmap-rows))
         als (merge als (apply dissoc mm (keys analyzer-emitted)))
-        decls (arity-decls)
         undeclared (remove #(contains? decls %) (keys rws))
         _ (when (and (not names-only?) (seq undeclared)) (die (str "no ;;@arity row in " core-path " for " (str/join ", " undeclared))))
         ;; a row's wrapper arms are its declared arity set; doc shows the Clojure name's arglists where it serves one
@@ -635,8 +652,10 @@
         er (if names-only? {} (emitted-rows known))
         _ (reset! qualified (set (keys er)))
         als (merge als er)
+        mc (if names-only? {} (macro-core-rows (into known (keys er))))
+        als (merge als mc)
         names (sort (-> (set names) (into (keys analyzer-emitted)) (into (keys mm)) (into (keys rws)) (into cm)
-                        (into (keys er))))]
+                        (into (keys er)) (into (keys mc))))]
     {:names names :als als :doc doc :later later :refresh refresh}))
 
 (defn- write-vocab []
