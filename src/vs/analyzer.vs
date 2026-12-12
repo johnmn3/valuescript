@@ -25394,3 +25394,16 @@
    [":Dissoc" "[:map t0 t1]" "t2" "[:map t0 t1]"]
    [":Dissoc" "[:sorted-map t0 t1]" "t2" "[:sorted-map t0 t1]"]
    [":Dissoc" ":nil" "t0" ":nil"]])
+
+;; ── §2.3: the session environment — the contracts first (the coordinator's
+;; order, 2026-12-11 11:05 PM ET): units 2, 4 and 5 build against ty-summary
+;; and ty-slot-types now, so their §6 signatures land before step 4's
+;; inference fills them. The env holds no summary and no root has been
+;; inferred, so both answer nil for every name — nil reads as Any (§2),
+;; which is a correct answer. Steps 4–5 fill them in place.
+(def ty-env (atom {}))   ;; §2.3: name → {:text <solution> :cs <constraint set> :src :session|:installed}
+(def ty-frames (atom {}))   ;; name → {arity → [one text per slot]}: the frame facts of the last root inferred
+(defn ty-summary [name]   ;; §2.3/§6: the env's current text for a qualified name, or nil (units 2 and 4 read this)
+  (:text (get @ty-env name)))
+(defn ty-slot-types [name arity]   ;; §2.3/§6: one text per slot of that arity's frame, or nil; arity is the param count, -1 for the variadic arm (units 2 and 5 read this)
+  (get (get @ty-frames name) arity))
