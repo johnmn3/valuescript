@@ -230,3 +230,41 @@ The compile verb writes no `V` row for a `declare`, and the tool's rule is one `
 is wrong is the builder's contract to say, so it is left for the coordinator: either the verb writes the row (a
 corpus change, a landing) or the tool stops counting a `declare`. Until then a per-file check is read from its counts
 (forms emitted = forms read − the file's `declare`s, `x=0`, `gaps=0`), not from its verdict word.
+
+**The tests added with steps 1 and 3**, on the same shipped pair (raw rows: `u5-step0-rows.txt`):
+
+| file | command, time | result before any unit 5 code |
+|---|---|---|
+| `u5_sources_test.vs`, `u5_sources_certificate_test.vs` | `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_sources`, 6:50 PM ET, wall 103 s, exit 1 | `u5_sources_test.vs` 222 passed, 2 failed; `u5_sources_certificate_test.vs` walled (`X 2 0 801 Unable to resolve symbol: pipeline-explain in this context`); `VS-TEST: files=2 pass=0 fail=1 walled=1` |
+| `u5_take_count_test.vs` | `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_take_count`, 7:00 PM ET, wall 36 s, exit 1 | 23 passed, 16 failed; `VS-TEST: files=1 pass=0 fail=1 walled=0` |
+
+`vs test -v` prints no assertion, so the values were read with `bin/vs run u5-take-probe.vs` (6:52 PM ET, wall 98 s,
+exit 0). The two failures of `u5_sources_test.vs` are its cost rows: `(reduce + 0 (range n))` allocates 757 blocks
+for n = 1,000 and 704 for 3,000,000, and `(reduce + 0 (take n (iterate inc 0)))` 214 for n = 5 and 1,788 for 50.
+`(transduce (comp (map inc) (take n)) + 0 (iterate inc 0))` allocates 52 for both. `g`'s call counts and the order of
+`g`, the stage and the reducing fn already equal JVM Clojure's on this pair.
+
+**A defect found while pinning the sources, fixed on the branch** (the spec's §8 has the fix): a fused take
+TRANSDUCER whose count is 0 or less runs the stage in front of it no times; Clojure's reads one element, so that
+stage runs once. Tree: main `118cc688a50`, the shipped pair, a fresh scratch program. `[value, calls of the map
+stage]` over `[1 2 3]`:
+
+| site | fused | under `no-fuse` (Clojure's answer) |
+|---|---|---|
+| `(transduce (comp (map counting) (take 0)) + 0 v)` | `[0 0]` | `[0 1]` |
+| the same, `(take n)`, n = 0 | `[0 0]` | `[0 1]` |
+| n = −1 | `[0 0]` | `[0 1]` |
+| n = 2 | `[3 2]` | `[3 2]` |
+| `(into [] (comp (map counting) (take n)) v)`, n = 0 | `[[] 0]` | `[[] 1]` |
+
+The 16 failures of `u5_take_count_test.vs` are these sites and their kin (a filter in front, a reduced eduction, the
+three-argument transduce, a count that is a call, two takes, a written range). Its two iterate rows pass today only
+because the plain-source gate keeps a take over an iterate out of F1.
+
+**Where the expected values come from.** A Clojure program (its text and its output are the last two blocks of
+`u5-step0-rows.txt`; it is kept as a record there, not as a source file of this tree) prints every expected value of
+`u5_take_count_test.vs` and of `u5_sources_test.vs`'s call-count and order deftest. Run here with Babashka 1.13.231
+(`bb check.clj`, clojure.core 1.12.8 under SCI, 7:04 PM ET, exit 0): each line equals what the tests assert, and
+what the `no-fuse` twins answer on the shipped pair. Not run on a JVM: `clojure -M check.clj` could not fetch
+`org.clojure/clojure` 1.12.0 (Maven Central answered 429, 7:03 PM ET).
+

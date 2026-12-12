@@ -168,3 +168,94 @@ ROWT h-iter-xf-inplace n 1000000 r 499999500000 ms 0 allocs 9
 ROWT w-iter-lazy n 100000 r 4999950000 ms 1796 allocs 3703071
 ROWT h-iterate n 1000000 r 500000500000 ms 177 allocs 934474
 EXIT 0 wall 173 s
+
+== the tests added with steps 1 and 3: VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_sources (shipped pair of main 118cc688a50) ==
+Fri Dec 11 18:50:06 EST 2026
+  WALLED(compile rc 75: X 2 0 801 Unable to resolve symbol: pipeline-explain in this context) u5_sources_certificate_test.vs
+  FAIL    u5_sources_test.vs  (222 passed, 2 failed)
+VS-TEST: files=2 pass=0 fail=1 walled=1
+EXIT 1
+Fri Dec 11 18:51:49 EST 2026
+
+== the values behind u5_sources_test.vs's two failures, and the take probe: bin/vs run u5-take-probe.vs ==
+Fri Dec 11 18:52:29 EST 2026
+s30 1000 [499500 757] 3000000 [4499998500000 704]
+s41 5 [10 214] 50 [1225 1788]
+s40 5 [15 52] 50 [1275 52]
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+take0-lit [0 0] no-fuse [0 1]
+take-n 0 [0 0] no-fuse [0 1]
+take-n -1 [0 0] no-fuse [0 1]
+take-n 2 [3 2] no-fuse [3 2]
+take-n-into 0 [[] 0] no-fuse [[] 1]
+EXIT 0
+Fri Dec 11 18:54:07 EST 2026
+
+== the take test before the fix: VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v u5_take_count ==
+Fri Dec 11 19:00:33 EST 2026
+  FAIL    u5_take_count_test.vs  (23 passed, 16 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+EXIT 1
+Fri Dec 11 19:01:09 EST 2026
+
+== the program that prints the expected values (check.clj, run with Babashka; a record, not a source file of the tree) ==
+(println "clojure" (clojure-version))
+(defn s02 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 v) @c]))
+(defn s03 [n v] (let [c (atom 0)] [(into [] (comp (map (fn [x] (swap! c inc) x)) (take n)) v) @c]))
+(defn s04 [n v] (let [c (atom 0)] [(transduce (comp (filter (fn [x] (swap! c inc) (odd? x))) (take n)) + 0 v) @c]))
+(defn s05 [n v] (let [c (atom 0)] [(reduce + 0 (eduction (map (fn [x] (swap! c inc) x)) (take n) v)) @c]))
+(defn s06 [n] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 (range 10)) @c]))
+(defn s07 [n] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 (iterate inc 0)) @c]))
+(defn s08 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take (- n 1))) + 0 v) @c]))
+(defn s09 [n v] (let [c (atom 0)] [(transduce (comp (take 2) (map (fn [x] (swap! c inc) x)) (take n)) + 0 v) @c]))
+(defn s10 [n v] (let [c (atom 0)] [(transduce (comp (take n) (map (fn [x] (swap! c inc) x))) + 0 v) @c]))
+(defn s11 [n v] (let [c (atom 0)] [(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + v) @c]))
+(defn s20 [n v] (reduce + 0 (take n (map inc v))))
+(def v [1 2 3])
+(println "s02" (mapv #(s02 % v) [0 -1 1 2 5]) "empty" (s02 0 []))
+(println "s05" (mapv #(s05 % v) [0 -1 1 2 5]))
+(println "s11" (mapv #(s11 % v) [0 -1 1 2 5]))
+(println "s03" (mapv #(s03 % v) [0 -1 2]))
+(println "s04" (s04 0 [2 4 5 7]) (s04 1 [2 4 5 7]) (s04 0 [2 4]))
+(println "s06" (mapv s06 [0 -2 2]))
+(println "s07" (mapv s07 [0 -2 2]))
+(println "s08" (s08 1 v) (s08 3 v))
+(println "s09" (s09 0 v) (s09 5 v))
+(println "s10" (s10 0 v) (s10 2 v))
+(println "s20" (s20 0 v) (s20 -1 v) (s20 2 v))
+(defn g-calls [n]
+  (let [c (atom 0)]
+    [(transduce (take n) + 0 (iterate (fn [x] (swap! c inc) (inc x)) 0)) @c]))
+(defn g-calls-chain [n]
+  (let [c (atom 0)]
+    [(reduce + 0 (take n (iterate (fn [x] (swap! c inc) (inc x)) 0))) @c]))
+(defn g-order []
+  (let [log (atom [])]
+    (transduce (comp (map (fn [x] (swap! log conj [:m x]) x)) (take 3))
+               (completing (fn [a x] (swap! log conj [:f x]) (+ a x)))
+               0
+               (iterate (fn [x] (swap! log conj [:g x]) (inc x)) 0))
+    @log))
+(println "g-calls" (g-calls 0) (g-calls 1) (g-calls 3))
+(println "g-calls-chain" (g-calls-chain 1) (g-calls-chain 3))
+(println "g-order" (g-order))
+
+== the expected values: bb check.clj (babashka v1.13.231), 2026-12-11 7:04 PM ET ==
+clojure 1.12.8-SCI
+s02 [[0 1] [0 1] [1 1] [3 2] [6 3]] empty [0 0]
+s05 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s11 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s03 [[[] 1] [[] 1] [[1 2] 2]]
+s04 [0 3] [5 3] [0 2]
+s06 [[0 1] [0 1] [1 2]]
+s07 [[0 1] [0 1] [1 2]]
+s08 [0 1] [3 2]
+s09 [0 1] [3 2]
+s10 [0 0] [3 2]
+s20 0 0 5
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+EXIT 0

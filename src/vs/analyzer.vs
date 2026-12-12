@@ -7760,6 +7760,37 @@
       (if (if (nil? (pl-gen-parts x locals ns)) false (not (pl-has-kind? ks "mapcat"))) "gen" "dispatch")
       "range")
     "dispatch"))
+;; THE TAKE THAT IS NOT POSITIVE (vs.macros, above -f1-take-test, holds the measurement). clojure.core's take
+;; transducer reads one element whatever its count, so the stages in front of a (take 0) run once; the site's take is a
+;; counter the loop's head tests before it reads. A take BEHIND another stage (index 1 or more of ks, the kinds in the
+;; order an element meets them; gs their slots, a take's holding its count) is therefore:
+;;   a number literal above 0 — the loop, as before;
+;;   a number literal of 0 or less — no site: the form runs as written (pl-take-never);
+;;   any other form — the loop behind one test a call, in a transduce-mode site (the emitter's, vs.macros
+;;   -f1-take-test); in a reduced eduction, whose site is the reduce mode's and carries no such test, no site
+;;   (pl-take-open).
+;; pl-take-never: the index of the first such take whose count is a number literal of 0 or less, else nil
+(defn pl-take-never [ks gs]
+  (let [m (form-count ks)]
+    (loop [j 1]
+      (if (< j m)
+        (if (if (= (form-nth ks j) "take")
+              (let [c (form-nth gs j)] (if (__vs-isNumberForm c) (not (< 0 c)) false))
+              false)
+          j
+          (recur (+ j 1)))
+        nil))))
+;; pl-take-open: the index of the first such take whose count is not a number literal above 0, else nil
+(defn pl-take-open [ks gs]
+  (let [m (form-count ks)]
+    (loop [j 1]
+      (if (< j m)
+        (if (if (= (form-nth ks j) "take")
+              (let [c (form-nth gs j)] (if (__vs-isNumberForm c) (not (< 0 c)) true))
+              false)
+          j
+          (recur (+ j 1)))
+        nil))))
 
 (defn f1-step-kind [c len locals ns]
   (if (if (form-list? c) (= (form-count c) len) false)
@@ -7853,9 +7884,14 @@
             m (form-count gs)
             bad (if sq
                   (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) nil))
-                  nil)]
-        (if (= m 0)
-          nil
+                  nil)
+            ;; THE TAKE THAT IS NOT POSITIVE (above pl-take-never): an eduction's reduce is the transducer's reading,
+            ;; and this site is the reduce mode's, whose loop has the lazy take's — so a take behind another stage is
+            ;; taken only with a literal count above 0. A sequence's stages passed the purity gate above: no call to
+            ;; count.
+            open (if sq nil (pl-take-open (form-nth parts 0) gs))]
+        (if (if (= m 0) true (not (nil? open)))
+          (if (= m 0) nil (do (pl-off! "take-count" open) nil))
           (if (nil? bad)
             ;; F through f1-nored-f, as f1-site0's reduce arms (perf-C 2026-12-01): C9 re-spells every mapped reduce into this
             ;; eduction shape (THE FOLD ROUTE), and an unqualified + kept arm 2's long loop (P3) off it. MEASURED before
@@ -8052,9 +8088,14 @@
             (f1-why-xs-off! xf locals ns)
             (pl-off! "unknown-step" nil)
             nil)
-          (make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
-                                      (form-nth xs 0) (form-nth xs 1)
-                                      (form-nth f 4)))))
+          ;; THE TAKE THAT IS NOT POSITIVE (above pl-take-never): a literal count of 0 or less behind another stage
+          ;; is the library's — the transducer reads one element, the loop would read none
+          (let [never (pl-take-never (form-nth xs 0) (form-nth xs 1))]
+            (if (nil? never)
+              (make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
+                                          (form-nth xs 0) (form-nth xs 1)
+                                          (form-nth f 4)))
+              (do (pl-off! "take-not-positive" never) nil)))))
       :else nil)))
 ;; THE PLAIN SOURCE GATE (perf-B 2026-11-27): a site whose chain holds a stop or counted step (take-while, take, take-nth,
 ;; map-indexed — the kinds F1 reads beyond f1-step-kind's four) is taken only over a plain source, written as a symbol, a
@@ -9140,10 +9181,13 @@
     (if (f1-any-thread-form? d locals ns)
       true
       (if (nil? (f1-step-kind-x d 3 locals ns)) false (recur (form-nth d 2))))))
-(defn pl-stage [kind g locals ns]
+;; guard: this take's loop runs behind the emitter's once-a-call test of its count (THE TAKE THAT IS NOT POSITIVE,
+;; above pl-take-never) — said as :guard :positive
+(defn pl-stage [kind g guard locals ns]
   (let [keeps (or (= kind "map") (= kind "map-indexed"))]
     (if (or (= kind "take") (= kind "take-nth"))
-      (reader-map (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "n") g (pl-k "keeps-count") false))
+      (let [a (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "n") g (pl-k "keeps-count") false)]
+        (reader-map (if guard (reader-accum-push (reader-accum-push a (pl-k "guard")) (pl-k "positive")) a)))
       (reader-map (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "fn") (pl-fn-form g locals ns) (pl-k "keeps-count") keeps)))))
 ;; the laws applied, in the order the walk applied them (§2.8)
 (defn pl-laws [site f ctx cur threaded locals ns]
@@ -9196,7 +9240,16 @@
                   :else (pl-k "run-time"))
         source (reader-map (accumulator-6 (pl-k "form") x (pl-k "cursor") (pl-k cur) (pl-k "counted") counted))
         stages (make-vector (loop [i 0 a (reader-accum-new)]
-                              (if (< i m) (recur (+ i 1) (reader-accum-push a (pl-stage (form-nth ks i) (form-nth fns i) locals ns))) a)))
+                              (if (< i m)
+                                (recur (+ i 1)
+                                       (reader-accum-push a (pl-stage (form-nth ks i) (form-nth fns i)
+                                                                      (if (= mode "transduce")
+                                                                        (if (< 0 i)
+                                                                          (if (= (form-nth ks i) "take") (not (__vs-isNumberForm (form-nth fns i))) false)
+                                                                          false)
+                                                                        false)
+                                                                      locals ns)))
+                                a)))
         nored (pl-nored? F)
         completion (= mode "transduce")
         sink (cond

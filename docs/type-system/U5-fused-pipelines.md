@@ -127,7 +127,8 @@ One site is one map. It is the analyzer's working value **and** the certificate'
 ```
 
 A refused site is `{:vs/pipeline 1 :site k :refused <reason> :form <form>}`; the reasons are `:impure-stage` (with
-`:stage i :row …`), `:shared-source`, `:unknown-step`, `:shadowed-head`, `:no-fuse`.
+`:stage i :row …`), `:shared-source`, `:unknown-step`, `:shadowed-head`, `:no-fuse`; as built (§8) also
+`:take-not-positive` and `:take-count`, each with `:stage i`.
 
 ### 2.3 Functions U5 adds (owner U5, all in `analyzer.vs` unless named)
 
@@ -340,6 +341,19 @@ Per-element claims are made as differences between two sizes, so a call's consta
 | | | impure-stages | a printing `map` under `reduce` is refused `:impure-stage`; under `transduce` it is fused by `:element-context` | 2 |
 | | | reduced-is-a-tag-for-a-literal-rf | `:exit :tag` for a literal rf, `:frame` for a named one; `:law/reduced-tag` present | 6 |
 | | | an-escaping-source-is-refused | `:refused :shared-source` | 7 |
+| `u5_sources_test.vs` | TS-U5.3 | a-written-range-answers-its-unfused-twin | 19 sites over a `(range …)` written in the site (literal and bound parts, a step up, down and the wrong way, no end, an empty span, a non-int part, every sink, both sides of the engine's 4,095) equal their `no-fuse` twins | 3 |
+| | | a-step-less-reduce-over-a-range-answers-its-unfused-twin | 7 step-less sites, `(reduce F INIT (range …))` for `+ - * max bit-xor`, a Double seed and the two-arity reduce, equal their twins | 3 |
+| | | a-written-iterate-answers-its-unfused-twin | 8 sites over an `(iterate g x)` (a take transducer, a take chain, `take-while`, `first` / `filter`, `into`; `g` a keyword, a call, a local) equal their twins | 3 |
+| | | g-runs-as-often-as-iterate-runs-it | `g`'s call count for 0, 1 and 3 elements read, and the order of `g`, a logging stage and a logging rf: Clojure's values (Babashka 1.13.231, clojure.core 1.12.8) | 3 |
+| | | a-written-source-builds-no-carrier | a step-less reduce over a range, a take chain and a take transducer over an iterate: the same allocation count over two source sizes | 3 |
+| `u5_sources_certificate_test.vs` | TS-U5.5 | a-written-range-is-a-counter | `:cursor :range` and `:counted :static` for a bound end and for three Long literals; `:dispatch` for a three-argument range with a bound part; `(range)` not counted and never `:par`; a step-less reduce is a site with no stage | 1 and 3 |
+| | | an-early-stop-is-not-split | `(first (filter …))`: `:ctx :first`, `:exit :frame`, no `:par`, `:law/sink-first` | 1 and 3 |
+| | | a-written-iterate-is-a-loop-local | `:cursor :gen`, not counted, no `:par`; an iterate under a mapcat step is no site | 1 and 3 |
+| | | the-walk-order-and-the-laws | a threaded two-arity reduce's laws in walk order; two sites in one form numbered 1, 2 | 1 |
+| | | refusals-and-what-is-never-evaluated | `:unknown-step`, `:impure-stage` (the form's atom untouched), `:not-walked` inside a `deftest` | 1 |
+| | | a-take-behind-a-stage-is-guarded-or-refused | a take transducer behind another stage: `:guard :positive` for a count read at run time, none for a literal above 0 or a take in front; `:refused :take-not-positive` for a literal 0, `:take-count` for a reduced eduction | 1 and 2 |
+| `u5_take_count_test.vs` | TS-U5.4 | a-take-transducer-reads-one-element-whatever-its-count | `transduce`, `into`, a reduced eduction and the three-argument transduce with a counting stage in front of `(take n)`, n = 0, −1, 1, 2, 5, a literal 0, a call form, two takes, a filter in front, a written range and a written iterate: [value, calls] equal Clojure's (Babashka 1.13.231, clojure.core 1.12.8) and the `no-fuse` twin's | 2 (§8) |
+| | | a-take-in-front-and-a-lazy-take-read-nothing | a take in front of every stage, and the lazy `(take n coll)`: no element read for n ≤ 0 | 2 (§8) |
 
 TS-U5.6 (the record line) is checked by unit 7's checker, not a VS test.
 
@@ -428,6 +442,9 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 | `u5_sink_only_test.vs` | 18 passed, 11 failed | unchanged: every source is a defn parameter, so its cursor is `:dispatch` until U1 |
 | `u5_map_entries_test.vs` | 8 passed, 4 failed | unchanged (step 5) |
 | `u5_legality_test.vs` | 119 passed, 2 failed | unchanged (steps 2 and 7); `fused-answers-equal-the-unfused` must stay green over its range inputs |
+| `u5_sources_test.vs` (added with step 3) | 222 passed, 2 failed: `a-written-source-builds-no-carrier` for the step-less reduce (757 allocations for 1,000 elements, 704 for 3,000,000) and the take chain over an iterate (214 for 5, 1,788 for 50); the take transducer over an iterate already allocates 52 for both, and every answer, `g`'s call counts and the order already equal Clojure's | green: the two cost rows turn, the 222 hold |
+| `u5_sources_certificate_test.vs` (added with steps 1 and 3) | walled: `Unable to resolve symbol: pipeline-explain` | green |
+| `u5_take_count_test.vs` (added with the take fix, §8) | 23 passed, 16 failed: every fused site with a count of 0 or less behind a stage answers 0 calls for Clojure's 1 (the iterate rows pass today: the plain-source gate refuses them) | green |
 
 ## 6. Dependencies
 
@@ -499,8 +516,8 @@ are §5.1 and the receipt's §7.
   is `:first-element`); a `take` / `take-nth` stage carries its bound under `:n`. `:site` numbers the sites of the
   explained form from 1 in walk order. F6's producer, where it accepts a site F1 offers it, is not reported.
 - Refusals recorded: `:impure-stage` with `:stage` (counted in the order an element meets the stages),
-  `:unknown-step`, `:shadowed-head`, `:not-walked`. A plain `(into [] CHAIN)` is a chunked context although the site
-  it becomes is a transduce.
+  `:unknown-step`, `:shadowed-head`, `:not-walked`, and the two of "A defect found" below. A plain
+  `(into [] CHAIN)` is a chunked context although the site it becomes is a transduce.
 - Names: §2.3's `pl-plan` is `pl-ir` + `pl-note!`; `pl-cursor` takes `[x ks locals ns]` (the walk's locals and
   namespace are the environment it has until U1's table; `ks` because an iterate under a `mapcat` step is `dispatch`).
   The section sits in two parts, each above its first user (the corpus defines before use): the switch, the explain
@@ -534,4 +551,36 @@ are §5.1 and the receipt's §7.
   than MIN elements).
 - Not done in this change list, though no type is needed: `(count (sequence xf xs))` as a sink (row
   `count-sequence`), a multi-arity literal reducing fn inlined (row `transduce-fn`), `cat` read as `mapcat identity`
-  (open question 2), a take bound that is a call written unboxed (the receipt's §7, last paragraph).
+  (open question 2), a take bound that is a call written unboxed (the receipt's §7, last paragraph) — and a take
+  bound that is a number LITERAL, which the emitter also binds to a let temp (`auto-walk-fold`'s `views` loop takes
+  every slot that is not a symbol, a keyword or a beta-reducible fn): by the same reading it boxes the counter each
+  step. Not measured: the rows that hold a literal take read 5 to 400 elements.
+
+**A defect found and fixed in this change list: the take transducer whose count is not positive (§2.5 rule 1).**
+
+- Clojure's `(take n)` transducer reads one element whatever n is: a count of 0 or less passes nothing on and stops at
+  the first element that reaches it, so every stage in front of it has run on that element. The lazy `(take n coll)`
+  reads nothing. F1's take is a counter the loop's head tests before it reads — the lazy reading, used for both.
+- MEASURED (shipped pair of main `118cc688a50`, 4 cores, 2026-12-11 6:52 PM ET; `c` counts the map stage's calls;
+  the receipt's §7 has the rows): `(transduce (comp (map (fn [x] (swap! c inc) x)) (take n)) + 0 [1 2 3])` answered
+  `[0 0]` for n = 0 and n = −1, and for a literal 0; `(into [] (comp … (take 0)) v)` `[[] 0]`. Under `no-fuse` each
+  answers `[0 1]` / `[[] 1]`, Clojure's. n = 2 answers `[3 2]` both ways. The fused loop is otherwise exact: an
+  element context needs no gate only because the loop IS the transducer's order, and here it was not.
+- The fix, by the take's count, for a take BEHIND another stage (a take in front of every stage runs nothing in
+  Clojure either):
+  - a number literal above 0: the loop, unchanged;
+  - a number literal of 0 or less: no site, the form runs as written (`analyzer.vs` `pl-take-never` in `f1-site0`'s
+    transduce arm; `:refused :take-not-positive`);
+  - any other form, in a transduce-mode site (`transduce`, and the `into` F1 reads as one): the loop behind one test
+    a call, `(if (number? n) (< 0 n) true)`; when it fails the call is `clojure.core/transduce` over the parts the
+    site has already evaluated, in Clojure's order — the same steps, F, INIT and the source (`macros.vs`
+    `-f1-take-test`, `-f1-lib`). Nothing is asked an element, and the loop's bytes are today's. The description says
+    `:guard :positive` on the stage;
+  - any count that is not a literal above 0, in a reduced eduction: no site (`pl-take-open` in `f1-view-site`;
+    `:refused :take-count`). That site is the reduce mode's, which the emitter cannot tell from a lazy chain's, so it
+    carries no test; the library's reduce of the eduction is exact. A `sequence` view's stages passed the purity
+    gate, so no call is there to count.
+- Left as it is, named: a stage in front of such a take that THROWS on the first element throws in Clojure and not in
+  a fused `(reduce F INIT (sequence XF X))` or a lazy chain C9 or F1 reads as pure — the lazy chain is right (it reads
+  nothing), the sequence view is not, and telling them apart needs unit 3's `:throw` row (§2.5 rule 3).
+- Pinned by `u5_take_count_test.vs` and `u5_sources_certificate_test.vs` a-take-behind-a-stage-is-guarded-or-refused.

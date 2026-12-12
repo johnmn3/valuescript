@@ -4031,6 +4031,52 @@
            (let [q (reader-symbol-ns (-fnth x 0))] (or (nil? q) (-val-eq q "str") (-val-eq q "clojure.string"))))
     (-list2 (vs.reader-host/sym "line-chunk-of" "vs.core") (-fnth x 1))
     x))
+;; ── THE TAKE THAT IS NOT POSITIVE (type-system unit 5; found while pinning step 3's sources) ──
+;; clojure.core's take TRANSDUCER reads one element whatever its count: a count of 0 or less passes nothing on and
+;; stops at the first element that reaches it, so every stage in front of it has run on that element. The site's take
+;; is a counter the loop's head tests before it reads (-f1-head), which is the lazy (take n coll)'s reading — nothing
+;; read for a count that is not positive — and not the transducer's. MEASURED (shipped pair of main 118cc688a, 4
+;; cores, 2026-12-11 6:52 PM ET; c counts the map stage's calls): (transduce (comp (map (fn [x] (swap! c inc) x))
+;; (take n)) + 0 [1 2 3]) answered [0 0] for n = 0 and n = -1, a literal 0 too, and (into [] (comp … (take 0)) v)
+;; [[] 0]; each under no-fuse [0 1] / [[] 1], Clojure's answers; n = 2 answered [3 2] both ways.
+;; So a transduce-mode site (transduce, and the into F1 reads as one) whose take sits behind another stage runs its
+;; loop only when that count is positive, asked ONCE a call where the count is not a number literal: (if (number? n)
+;; (< 0 n) true) — a count that is no number goes to the loop, whose head throws on it as before. Otherwise the call is
+;; clojure.core's own transduce over the parts the site has already evaluated, in Clojure's order: the same steps (the
+;; kinds are core's transducer names), F, INIT and the source. The loop is unchanged, so nothing is asked an element.
+;; A LITERAL count of 0 or less is refused by the analyzer (f1-site0: the form runs as written), and so is such a take
+;; in a reduced eduction (f1-view-site); a take in front of every other stage, and a lazy (take n …) chain, read
+;; nothing in Clojure either.
+;; the test, or false when the site has no such take: kinds / allf as auto-walk-fold has them, sc the site's callees
+(defn- -f1-take-test [kinds allf sc]
+  (let [nk (vs.form-runtime/formCount kinds)]
+    (loop [j (- nk 1) t false]
+      (if (> j 0)
+        (recur (- j 1)
+               (if (if (-val-eq (-fnth kinds j) "take") (not (number? (-fnth allf (+ j 1)))) false)
+                 (let [c (-fnth sc (+ j 1))
+                       one (-list4 (-sym "if") (-list2 (-core-sym "number?") c) (-list3 (-sym "<") 0 c) true)]
+                   (if t (-list4 (-sym "if") one t false) one))
+                 t))
+        t))))
+;; (clojure.core/transduce (clojure.core/comp (clojure.core/<kind> callee) …) F INIT SRC) over the site's own parts
+(defn- -f1-lib [kinds sc init src]
+  (let [nk (vs.form-runtime/formCount kinds)
+        xf (-make-list (loop [j 0 a (-acc1 (-core-sym "comp"))]
+                         (if (< j nk)
+                           (recur (+ j 1) (-acc-push a (-list2 (-core-sym (-fnth kinds j)) (-fnth sc (+ j 1)))))
+                           a)))]
+    (-make-list (-acc5 (-core-sym "transduce") xf (-fnth sc 0) init src))))
+;; the written range over its parts as the site holds them (THE KNOWN CURSOR: a literal in place, else its temp)
+(defn- -f1-range-form [parts ra re]
+  (let [ar (-fnth parts 6)
+        a (if (-val-eq (-fnth parts 4) "lit") (-fnth parts 0) ra)
+        e (if (-val-eq (-fnth parts 5) "lit") (-fnth parts 1) re)]
+    (cond
+      (-val-eq ar "0") (-make-list (-acc1 (-core-sym "range")))
+      (-val-eq ar "1") (-list2 (-core-sym "range") e)
+      (-val-eq ar "2") (-list3 (-core-sym "range") a e)
+      :else (-list4 (-core-sym "range") a e (-fnth parts 2)))))
 (defn auto-walk-fold [spec]
   (let [mode (-fnth spec 0) f (-fnth spec 1) init (-fnth spec 2) kinds (-fnth spec 3) fns (-fnth spec 4)
         x (-fnth spec 5) direct (-fnth spec 6) k (-fnth spec 7) helper (-fnth spec 8)
@@ -4124,8 +4170,18 @@
                (-list3 (-sym "let") (-vec2 r-t fold) (-f1-apply (-fnth (-fnth views 0) 0) false (-vec1 r-t)))
                fold)
         binds (-f1-bindings mode (-fnth views 2) init-t init src)
+        ;; THE TAKE THAT IS NOT POSITIVE (above -f1-take-test): the loop, or core's transduce over the same parts
+        tk (if (-val-eq mode "transduce") (-f1-take-test kinds allf (-fnth views 0)) false)
+        body2 (if tk
+                (-list4 (-sym "if") tk body
+                        (-f1-lib kinds (-fnth views 0) init-t
+                                 (cond
+                                   rng? (-f1-range-form parts ra-t re-t)
+                                   gen? (-list3 (-core-sym "iterate") (if gtemp? gg-t gg) (if (number? gx0) gx0 gx-t))
+                                   :else s-t)))
+                body)
         ;; a known cursor whose parts all stand in place, a literal INIT and no fn temp: nothing to bind, the loop alone
-        site (if (= (vs.form-runtime/formCount binds) 0) body (-list3 (-sym "let") binds body))
+        site (if (= (vs.form-runtime/formCount binds) 0) body2 (-list3 (-sym "let") binds body2))
         exps (if bodies (-f1-expansions bodies (vs.form-runtime/formCount kinds)) nil)
         hcx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 3))
                                                      (-make-vector (loop [j 0 acc (-acc0)] (if (< j n) (recur (+ j 1) (-acc-push acc false)) acc)))) k)
