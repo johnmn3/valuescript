@@ -1,3 +1,4 @@
+=
 deref
 form-nth
 nil?
@@ -9,8 +10,10 @@ string-starts-with?
 substring-from
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer/eo-args-escape
+vs.analyzer/eo-class-call
 vs.analyzer/eo-core-call
 vs.analyzer/eo-env-get
+vs.analyzer/eo-intrinsic-class
 vs.analyzer/eo-local-call!
 vs.analyzer/eo-ns
 vs.analyzer/eo-opaque

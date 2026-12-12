@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-call
 source src/vs/analyzer.vs
-span sha256:3aa3b86fd8c545c5c53c5f7ebc6d45a874531b13121ec22ac0d8f0e719de2c95 1111
-module fn fn.wasm sha256:4d5f5afafcde9f175b78509a0d042708bcba94b9a110d9a2233c2481762aa35e 4681 kind=1
+span sha256:e2838543bd4e70100d93afc2e3ff9857168b0f82d24527dfc75a6015a16f3592 1395
+module fn fn.wasm sha256:0e821fc76440c678e0f77a329c53bbcea0481720fde6e41d1c3afd8eb2923803 5063 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"
@@ -30,13 +30,15 @@ leaf fn 23 "reset!"
 leaf fn 24 "vs.analyzer/mx-macro-for-head"
 leaf fn 25 "vs.analyzer/lu-mentions?"
 leaf fn 26 "vs.analyzer/f1-qname"
-leaf fn 27 "clojure.core/"
-leaf fn 28 "vs.analyzer/eo-core-class"
+leaf fn 27 "js"
+leaf fn 28 "js/"
 leaf fn 29 "vs.analyzer/eo-intrinsic-class"
-leaf fn 30 "vs.analyzer-scope/nsc-name"
-leaf fn 31 "/"
-leaf fn 32 "vs.analyzer/eo-class-call"
-leaf fn 33 "vs.analyzer/eo-user-call"
+leaf fn 30 "vs.analyzer/eo-class-call"
+leaf fn 31 "clojure.core/"
+leaf fn 32 "vs.analyzer/eo-core-class"
+leaf fn 33 "vs.analyzer-scope/nsc-name"
+leaf fn 34 "/"
+leaf fn 35 "vs.analyzer/eo-user-call"
 inline vs.analyzer/eo-args-escape
 inline vs.analyzer/eo-core-call
 inline vs.analyzer/eo-env-get
