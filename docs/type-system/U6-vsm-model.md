@@ -908,6 +908,23 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    - Then `bin/vs prove` over the tree, 00:17:46-00:23:58 AM ET (`prove: 265007 ms`): `VSM-PROVE: declarations 999
      groups 5 proved 4 theorems 6 stated 6 proved 5 other-axioms sorryAx`. `VsM.cost_sound` rests on `sorryAx`, as
      before, and every other theorem is proved.
+   **Group 4, `VsM.cost_sound`, done 2026-12-12** on `ts/unit-6`, over `VsM.HasCost` with unit 7's rules (U7 §2.4) over
+   the forms HasType types:
+   - R1, a literal or a local. R2, an `OpTy2` comparison of two longs, A = 0 (`vs.cost.axioms`: a boolean answer, no
+     block). R3, a let, its body's bound under `VsM.Bound.under` (no coefficient on the let's own local), and a do.
+     R4, an if, both arms.
+   - Their sums are `vs.cost.check`'s arithmetic: `VsM.Q.le` (cross-multiplied), `VsM.Lin.add`, `VsM.Lin.le` (term by
+     term, a missing coefficient 0), `VsM.Bound.add`, `VsM.Bound.le` (an absent component bounds nothing).
+   - sigma is absent in every rule, until unit 7's step 9 gives σ's weights.
+   - The proof. `VsM.ckeeps_ev` — keeps_ev's induction on the fuel, over the cost's blocks by class and its live count
+     (`VsM.CExt`) — says no typed form allocates or frees. `VsM.HasCost.sigma` says every rule leaves sigma absent. So a
+     run that returns has 0 blocks and 0 live, within any bound. The rules' sums become load-bearing in the commit that
+     adds a typed rule that allocates.
+   - A bound's coefficients pair with `VsM.sizes H env` in env order, index 0 the innermost local; a certificate's
+     parameters in order are env indices n-1 … 0, so a translation from a certificate reverses them.
+   - `bin/vs prove`, 1:32-1:39 AM ET (`prove: 282158 ms`): `VSM-COVERAGE: hastype-rules 6 e-forms 6/18 ops 5/113
+     rules-applying 2/8 hascost-rules 6` and `VSM-PROVE: declarations 1053 groups 5 proved 5 theorems 6 stated 6
+     proved 6 other-axioms none`, exit 0.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
    Begun 2026-12-11. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel
