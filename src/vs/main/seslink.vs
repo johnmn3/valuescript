@@ -150,9 +150,16 @@
           (seal! (str stream "/all.wasm"))
           (fs/write-file (str lw "/round." round ".sealed") (str ((:sha ops) (str stream "/all.wasm")) "\n")))))
         (let [tpl-sha ((:sha ops) tpl)]
-          (let [v (run dirall dropdel ["--verify" tpl (str stream "/all.wasm") stream ((:sha ops) tpl) ((:sha ops) (str stream "/all.wasm"))]
-                       {:in :null :out :capture :err :capture})
+          (let [vmark (str lw "/round." round ".verified")
+                asha ((:sha ops) (str stream "/all.wasm"))
+                ;; RESUMABLE: a verify that passed on THIS all.wasm (the mark holds its sha) is not run again
+                held? (and (:resume ops) (fs/file? vmark) (= (str/trim (or (fs/read-text vmark) "")) asha))
+                v (if held?
+                    {:exit 0 :out "" :err ""}
+                    (run dirall dropdel ["--verify" tpl (str stream "/all.wasm") stream ((:sha ops) tpl) asha]
+                         {:in :null :out :capture :err :capture}))
                 verdict (:exit v)]
+            (when (and (not held?) (= verdict 0)) (fs/write-file vmark (str asha "\n")))
             (fs/append-file logf (str (:out v) (:err v)))
             (say (str "link round " round ": pairlink " (or (first (filter (fn [l] (str/starts-with? l "L ")) (lines (or (fs/read-text (str stream "/err.txt")) "")))) "")
                       " · verify rc=" verdict))
