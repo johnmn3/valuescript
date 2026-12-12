@@ -8884,6 +8884,11 @@
 ;;     the tenth element costs slices; the sequential loop reads what it needs and nothing after it (the spec's §2.7;
 ;;     test/xfail/type-system/u5/u5_early_exit_test.vs early-exit-costs-what-it-reads). A NAMED F that answers reduced
 ;;     is not seen here: that takes its summary (unit 3).
+;;     A POLICY, OPEN UNTIL MEASURED (operator, 2026-12-11, verbatim: "The changed parallel policy (a reducing fn that
+;;     uses `reduced` is no longer handed to the parallel engine) must be measured on their pair, not argued."). The
+;;     instrument is test/perf/pipelines/par_stop_bench.vs: one run holds each early-stop site as written and with its
+;;     F handed in by name, which this test does not see and the engine therefore still takes. To take (a) out, drop
+;;     the first test of pl-par-refuses?.
 ;; (b) a written (iterate g x) the gen arm reads: a generator is never a counted seed, so the engine's go test never
 ;;     passed for it; the site is the gen arm's loop and no seed carrier is bound.
 ;; (c) a bare (range): the same, the counter with no end.

@@ -13,3 +13,14 @@ bin/vs run test/perf/pipelines/xf_bench.vs
 
 Each `ROW` line gives the variant, n, its result, wall ms and the `vs.memstat` lap (allocated, freed, kept, pages).
 Receipts: `docs/receipts/2026-12-11-type-system-phase0/`.
+
+`par_stop_bench.vs` is not one of those tables. It measures one policy of unit 5: whether a fused site whose reducing
+fn stops early (`reduced`, `first`, `some`) is handed to the parallel engine (`docs/type-system/U5-fused-pipelines.md`
+§8, PAR). One run holds each such site under both readings, so no switch is set:
+
+```
+bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs
+```
+
+A row and its `-split` twin differ by the policy alone; k is where the site stops (0 the first element, n never). Its
+header says how to read a run; the shipped pair's rows are the receipt's §7.
