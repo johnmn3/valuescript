@@ -23,6 +23,10 @@
    declared or earlier-defined name, :dynamic, a value it does not print); each is named on a STAYED-EAGER line, with
    its meta module's keyword leaves (`:dynamic`, `:macro`, …) after the name.
 
+   The roots are read from the guest root, the working directory `vs run` starts in: run it from a directory that
+   holds both trees and name them relative to it (MEASURED 2026-12-12 7:48 AM ET: an absolute host path outside the
+   working directory reads as no directory).
+
    Prints DIFFER and STAYED-EAGER lines, then one RESULT line. Exit 0 on PASS, 1 on FAIL, 2 on a usage error or an
    unreadable root."
   (:require [vs.toolchain.bytes :as b]
