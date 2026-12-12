@@ -164,6 +164,16 @@ holding `any` 2,436 → 2,431, "pure" 385 → 386; the three test files' 218 ass
 `effect 2 alloc` · `own 2 c,c -> fresh` among them. The section is analyzer.vs:7550-9652, so a line this spec cites
 past :7549 now sits 2,103 lines lower.
 
+**Amended 2026-12-11, 11:12 PM ET, before the run** (step 3; source only): u5's report, routed by C at 11:05 PM ET,
+is fixed in `eo-bind` (`a6bd5c1aa`, §2.6 "A destructured name is a part"). Expected before the run, which loads HEAD's
+`eo-bind` first and probes `param-use` on five shapes, then the fixed one:
+- with HEAD's, if the report holds: `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` answer `:escapes`;
+- with the fix: those two answer `:borrowed-read`, and `(fn [[k x :as all]] all)`, `(fn [{:keys [a] :as m}] m)` and
+  `(fn [[k & r]] r)` answer `:escapes` both times.
+
+The three test files' 223 assertions pass (218 and the five new). The four scans' figures do not move from receipt
+§23's (a binding's value changes no callee's resolution).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
