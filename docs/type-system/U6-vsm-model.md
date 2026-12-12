@@ -731,6 +731,19 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    The theorem holds for the programs HasType types, and today that is 6 of VsM.E's 17 forms: a literal, a local,
    `let`, `if`, `do`, and five of the 113 ops (`< <= > >= ==` on longs). Each rule added to HasType extends
    `VsM.sound_ev` with its case in the same commit.
+   **`VsM.ownership_sound` (group 2) and group 5 done 2026-12-12** on `ts/unit-6`, over the same HasType: both are
+   accepted and rest on no axiom, their statements §2.5's. Both follow from `VsM.keeps_ev`, by induction on the fuel:
+   the relation `VsM.Keeps` between the state an evaluation is given and the state it ends in, whatever it answers,
+   timeout included, which theorem 5 needs. No rule of HasType yet allocates, holds, drops or calls the host, so
+   `Keeps` says the heap and the trace are unchanged. A rule that does any of these widens `Keeps` to what it does and
+   proves that, in the commit that adds the rule. `vs prove` printed in 34.8 s:
+   `VSM-PROVE: declarations 811 groups 5 proved 2 theorems 6 stated 6 proved 3 other-axioms sorryAx`. Group 2 is not
+   proved: `VsM.owned_update_unobservable` is stated, as are `VsM.rewrite_sound` and `VsM.cost_sound`. They quantify
+   over `VsM.RuleApplies` and `VsM.HasCost`, which have no rule yet (`rules-applying 0/8 hascost-rules 0`), so a proof
+   of them now would be of nothing, and none is written. `vsm_theorems_test`: 11 passed, 3 failed (those three's
+   `sorryAx`). Lean 4's kernel re-checked the same environment, proofs included: the recheck program, compiled and run
+   on the native launcher as at step 2, printed `VSM-RECHECK: declarations 811 axioms sorryAx lean accepted 811 ansatz
+   skipped` in 43.6 s, exit 1 because `sorryAx` is still among the axioms.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
