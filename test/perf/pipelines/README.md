@@ -22,5 +22,8 @@ fn stops early (`reduced`, `first`, `some`) is handed to the parallel engine (`d
 bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs
 ```
 
-A row and its `-split` twin differ by the policy alone; k is where the site stops (0 the first element, n never). Its
-header says how to read a run; the shipped pair's rows are the receipt's §7.
+Each site has three rows: as written, `-split` (its reducing fn handed in by name, which the engine still splits) and
+`-one` (the same site over a list, which the engine's run-time test sends down the one-thread arm). k is where the
+site stops (0 the first element, n never). The `-one` rows run first and a `settle` row (a full pass) follows every
+row that can stop early, because a split site that stops leaves its abandoned slices running. Its header says how to
+read a run on a pair with and without unit 5; the shipped pair's rows are the receipt's §7.
