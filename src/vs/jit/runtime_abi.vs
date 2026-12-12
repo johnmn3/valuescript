@@ -492,6 +492,7 @@
         (vs.jit.wasm-builder/wasm-buffer-byte mb (+ t0 k))
         (recur (inc k))))
     :ok))
+(declare typed-bodies-close)
 (defn typed-bodies
   "the instances' code entries after the frame's own `nown` (vs.jit-wasm/w5-emit-typed-instance over $entry efi), the code
    section's count byte (positions 1) rewritten to nown + the signatures and its 5-byte size (positions 0) re-patched;
@@ -503,9 +504,15 @@
         (vs.jit-wasm/w5-emit-typed-instance mb (nth sigs k) efi)
         (vs.jit-wasm/w5-typed-note! (vs.jit-wasm/w5-typed-def-qn) k (nth sigs k) (str "fn$t" k))
         (recur (inc k))))
-    (vs.jit.wasm-builder/wasm-buffer-patch-byte mb (vs.jit-wasm/-vnth positions 1) (+ nown (count sigs)))
-    (vs.jit.wasm-builder/patch-uleb5 mb (vs.jit-wasm/-vnth positions 0)
-      (- (vs.jit.wasm-builder/wasm-buffer-length mb) (vs.jit-wasm/-vnth positions 1))))
+    (typed-bodies-close mb positions nown (count sigs)))
+  :ok)
+(defn typed-bodies-close
+  "the code section after the instances' n entries: its count byte (positions 1) rewritten to nown + n and its 5-byte size
+   (positions 0) re-patched — typed-bodies', and vs.wasm.encode's for THE RAW INSTANCE (U2 step 4)"
+  [mb positions nown n]
+  (vs.jit.wasm-builder/wasm-buffer-patch-byte mb (vs.jit-wasm/-vnth positions 1) (+ nown n))
+  (vs.jit.wasm-builder/patch-uleb5 mb (vs.jit-wasm/-vnth positions 0)
+    (- (vs.jit.wasm-builder/wasm-buffer-length mb) (vs.jit-wasm/-vnth positions 1)))
   :ok)
 
 ;; the function section: $entry's type, the row's four entries' when inv, then the instances' (THE INSTANCES: the wext

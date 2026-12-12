@@ -270,7 +270,19 @@
 ;; written by the mb-* writers at the end of this file. EVERY writer stores
 ;; `(bit-or x 0)`, so an absent key reads the default (-1 / the slot itself)
 ;; and a present key its int32.
+;; THE RAW INSTANCE'S WATCH (type-system U2 step 4, §2.2 (c)): while the backend walks a guarded frame's rung body for its
+;; typed instances (w5-typed-raw-watch!, the guarded long parameters' slots), a read of a watched slot through windex or
+;; local-windex is noted. Those are the reads of a parameter as its boxed argument: a guarded parameter's read at a rung
+;; target is its i64 alias (w5-rung-local-index), never these. The walk's output is unchanged. A raw instance holds a long
+;; parameter at i64 and has no boxed argument, so a noted read keeps that instance the boxing adapter
+;; (vs.wasm.backend d-typed-raw).
+(def w5-typed-raw-watch (atom nil))   ;; [the watched slots, a set; a read noted?], or nil
+(defn w5-typed-raw-note! [slot]
+  (let [w (deref w5-typed-raw-watch)]
+    (when (and (some? w) (contains? (nth w 0) slot)) (reset! w5-typed-raw-watch [(nth w 0) true]))
+    nil))
 (defn windex [mb slot]
+  (w5-typed-raw-note! slot)
   (vs.jit.wasm-builder/wasm-buffer-map-get-or (.-_slotRemap mb) slot slot))   ;; the 'WBMP' rep
 (defn arity-typeidx [mb argc]
   (vs.jit.wasm-builder/wasm-buffer-map-get-or (.-_arityType mb) argc -1))
@@ -291,6 +303,7 @@
 (defn local-windex [mb node]
   (let [slot (ir-get node "slot")
         r (.-_slotRemap mb)]
+    (w5-typed-raw-note! slot)   ;; THE RAW INSTANCE'S WATCH (above windex)
     (vs.jit.wasm-builder/wasm-buffer-map-get-or r slot slot)))   ;; the 'WBMP' rep
 (defn call-indirect-idx [mb node]
   (let [f (ir-get node "fn")]
@@ -3533,6 +3546,24 @@
 (defn w5-rung-local-index [mb node env]
   (let [slot (ir-local-slot node)]
     (if (w5-guard-param? env slot) (w5-guard-alias mb env slot) (local-windex mb node))))
+;; THE RAW INSTANCE (type-system U2 step 4, §2.2 (c)): instance sig of a guarded frame can enter the rung body at once — its long
+;; params arrive as i64, each set into its guarded parameter's alias, with no test — when sig's long params are exactly the
+;; frame's guarded longs, the frame tests no string or array parameter (an instance would still have to test those) and sig
+;; has no double param (the parameter edge has no double door). w5-typed-raw-slots answers those params' slots, a set (what
+;; the watch above windex watches); nil when sig does not qualify, and the instance stays the boxing adapter.
+(defn w5-typed-raw-slots [env sig]
+  (let [ps (nth sig 0) n (count ps) m (w5-guard-mask env)]
+    (if (or (= m 0) (> n 8) (> (w5-guard-smask env) 0) (> (w5-guard-amask env) 0) (> (w5-guard-dmask env) 0))
+      nil
+      (loop [p 0 s #{}]
+        (if (< p n)
+          (let [t (nth ps p) g (w5-guard-has? m p)]
+            (cond (= t "double") nil
+                  (= t "long") (if g (recur (+ p 1) (conj s p)) nil)
+                  :else (if g nil (recur (+ p 1) s))))
+          s)))))
+(defn w5-typed-raw-watch! [slots] (reset! w5-typed-raw-watch (if (nil? slots) nil [slots false])) nil)
+(defn w5-typed-raw-noted? [] (let [w (deref w5-typed-raw-watch)] (if (nil? w) false (nth w 1))))
 
 ;; the op a vs.core call names (0 none): 1 add 2 sub 3 mul · 4 inc 5 dec · 6 uadd 7 usub 8 umul · 9 uinc 10 udec · 11 lt 12 gt 13 le 14 ge ·
 ;; 15 equals 16 not-equals · 17 zero? 18 pos? 19 neg? 20 even? 21 odd? · 22 band 23 bor 24 bxor 25 bandn 26 shl 27 shr 28 ushr 29 bnot

@@ -229,9 +229,27 @@ LINK):
     typed-calls come from one fact. A def whose init is not one, yet has signatures, is a defect, thrown by name.
   - The instance's body is, for now, the BOXING ADAPTER (`jit_wasm.vs` `w5-emit-typed-instance`): each param boxed at
     its valtype, `call $entry`, the handle answered as tag 1. It gives `$entry`'s answers in every frame, so every
-    signature a summary names has its instance and a typed call never meets a refusal for a frame's reason. The raw
-    rung body, answering tag 0, is a later step, wext first. The adapter is not under the `^:unboxed` claim's
-    refusal: it is the entry's, not the body's (`w5-emit-box-local-raw`).
+    signature a summary names has its instance and a typed call never meets a refusal for a frame's reason. The adapter
+    is not under the `^:unboxed` claim's refusal: it is the entry's, not the body's (`w5-emit-box-local-raw`).
+  - THE RAW INSTANCE (written 2026-12-12, about 7:00 AM ET; `backend.vs` `d-typed-raw`, `encode.vs` `typed-bodies!`,
+    `jit_wasm.vs` `w5-typed-raw-slots` and the watch above `windex`). It is in the uni frame, not wext: wext is no rung
+    frame (§2.2 (d)), so the earlier plan's "wext first" had a wrong premise.
+    - What it does: an instance of a guarded uni frame enters `$entry`'s rung body at once. It keeps `$entry`'s locals
+      (the same param count, its long params at i64), and a prologue sets each guarded parameter's i64 alias from its
+      param, with no test and no unbox.
+    - Its answer: tag 0 and the raw long when the signature's result is long and the body walks as a rung long (walked
+      again at 0xF2). Otherwise tag 1 and the rung body's host offset, made the payload as the adapter makes it.
+    - It stays the adapter:
+      - when the signature does not qualify: its long params must be exactly the frame's guarded longs, with no string
+        or array edge and no double param (the parameter edge has no double door);
+      - when the rung body reads a guarded long as its boxed argument, which an instance does not have. Every such
+        read goes through `windex` / `local-windex` (a rung read of a guarded parameter is its alias), and while the
+        backend walks the rung body those reads of the watched slots are noted. The walk's output is unchanged.
+    - Not yet written: the bytes route (`VS_UNI_FRAME=bytes`, `wuni-module-for-bytes`) still writes the adapter for
+      every instance. So `toolchain/dsl-backend-parity` will read a def with a raw instance as DIFFERS / ENCODE-DIFFERS
+      until its twin is written. No def has signatures until unit 1's table lands, so nothing diverges today.
+    - Not yet written: the instance's own calls of its def (a self-call) go through `$entry`, boxed. A raw call from
+      a rung context is §2.2 (d)'s, step 5.
 - **The result** is the table's union with `any`, as `(i32 tag, payload)`. Tag 0 means the payload is the scalar. Tag 1
   means the payload's low word is an `any` handle. This is P3 §5.2's `:tag` for `union`, and it is what lets a Var
   rebound at run time answer a non-scalar without a wrong answer (§7 Q2).
@@ -597,6 +615,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
 | `u2_instances_test.vs` | TS-U2.14 | THE INSTANCES' writers: `the-functypes` — a signature's functype (params at their valtypes) -> (i32, the result's), the bytes they add · `the-function-section` — the frame's own type indices, then one per signature · `the-exports` — `fn$t<k>` after `$entry` and after the row's four entries · `the-instance-body` — the boxing adapter's bytes | step 4 piece 2; red on the shipped pair: walled, its 22 unresolved callees this piece's writers (measured 2026-12-12 5:45 AM ET); green needs a pair carrying them |
 | `u2_frame_def_test.vs` | TS-U2.16 | THE FRAME'S DEF: `a-frame-over-a-def-names-it` — `w5-frame-def-set!` names a def's `^:unboxed` claim (and no slot-facts name or instances for an init that is not a fn literal); a frame over no def (nid -1) clears all three; an unclaimed def has no claim | steps 2/4/6; red until a pair carries it |
+| `u2_raw_instance_test.vs` | TS-U2.17 | THE RAW INSTANCE: `the-qualifying-signatures` — `w5-typed-raw-slots` answers a sig's long params' slots when they are exactly the frame's guarded longs, none for an any param the frame guards, an unguarded long, a double param, an unguarded frame or a string edge · `the-watch` — a read of a watched slot is noted, another slot's is not, none without a watch | step 4; red until a pair carries it |
 | `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none | step 4 1d; red until a pair carries it |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its

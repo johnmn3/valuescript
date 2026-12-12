@@ -1204,15 +1204,64 @@
   (wb/wasm-buffer-patch-byte mb (jw/-vnth positions 1) 5)
   (wb/wasm-buffer-patch5 mb (jw/-vnth positions 0) (- (wb/wasm-buffer-length mb) (jw/-vnth positions 1))))
 
+;; ── THE RAW INSTANCE (type-system U2 step 4, §2.2 (c); vs.wasm.backend d-typed-raw) ──────────────────────────────────────
+(defn- typed-param-kw [p] (cond (= p "long") :i64 (= p "double") :f64 :else :i32))
+
+(defn- typed-raw-body!
+  "THE RAW INSTANCE's code entry, from the backend's [body tag]: $entry's local declarations (lbytes), `i32.const tag`, the
+   body encoded under the state st (its params at the signature's valtypes), then for tag 1 the host offset made the result's
+   payload as the boxing adapter makes it (jit_wasm.vs w5-emit-typed-instance: i64.extend_i32_u for a long or double result,
+   then f64.reinterpret_i64 for a double); tag 0's payload is the raw long. The answer (tag, payload) is the stack at the end"
+  [st lbytes raw sig]
+  (let [mb (cu/form-nth st 0) b (nth raw 0) tag (nth raw 1) r (nth sig 1)
+        sp (wb/wasm-buffer-length mb)]
+    (wb/wasm-buffer-uleb5-ph mb)
+    (let [bs (wb/wasm-buffer-length mb)]
+      (jw/w5-emit-local-decls mb lbytes)
+      (wb/i32-const mb tag)
+      (if (head? b 'wasm/let)                            ;; as $entry's: vs-to-wat parses an fn's body with no hint
+        (do! st b 2 nil (cu/dsl-list0))
+        (enc! st b nil (cu/dsl-list0)))
+      (when (= tag 1)
+        (when (not (= r "any")) (wb/wasm-buffer-byte mb 0xad))   ;; i64.extend_i32_u
+        (when (= r "double") (wb/wasm-buffer-byte mb 0xbf)))     ;; f64.reinterpret_i64
+      (wb/wasm-buffer-end mb)
+      (wb/patch-uleb5 mb sp (- (wb/wasm-buffer-length mb) bs))
+      :ok)))
+
+(defn- typed-bodies!
+  "THE INSTANCES' code entries after the frame's own nown (runtime_abi.vs typed-bodies): per signature THE RAW INSTANCE when
+   raws has its [body tag] (typed-raw-body!, the instance's local types its params' valtypes then $entry's declared dt), else
+   the boxing adapter over $entry (funcidx efi); each noted as the record's typed row, then the section closed"
+  [st dt arity positions efi nown ts raws]
+  (when (> (count ts) 0)
+    (let [mb (cu/form-nth st 0)
+          lbytes (cu/form-range (cu/form-count dt) (fn [i] (vt-byte (cu/form-nth dt i))))]
+      (loop [k 0]
+        (when (< k (count ts))
+          (let [sig (nth ts k) raw (if (< k (count raws)) (nth raws k) 0)]
+            (if (= raw 0)
+              (jw/w5-emit-typed-instance mb sig efi)
+              (typed-raw-body! (cu/dsl-list5 mb
+                                             (cu/form-concat (cu/form-range arity (fn [i] (typed-param-kw (nth (nth sig 0) i)))) dt)
+                                             (cu/form-nth st 2) (cu/form-nth st 3) (cu/form-nth st 4))
+                               lbytes raw sig))
+            (jw/w5-typed-note! (jw/w5-typed-def-qn) k sig (str "fn$t" k)))
+          (recur (inc k))))
+      (ra/typed-bodies-close mb positions nown (count ts))))
+  :ok)
+
 (defn write-uni-module!
   "write the backend's UNI-frame module form into the 'WBUF' record mb -> :emitted"
   [mb form]
   (when (not (head? form 'wasm/module)) (refuse! "not a wasm/module"))
-  (let [nf0 (cu/form-count form)                                 ;; (wasm/module mem import… entry [invoke-d0 … d3] [(wasm/typed sigs)])
-        ;; THE INSTANCES (U2 step 4 piece 2): a trailing `(wasm/typed sigs)` part (vs.wasm.backend/uni-module) — the def's
-        ;; typed signatures, written by runtime_abi.vs THE INSTANCES' writers as wuni-module-for-bytes writes them
+  (let [nf0 (cu/form-count form)                                 ;; (wasm/module mem import… entry [invoke-d0 … d3] [(wasm/typed sigs raws)])
+        ;; THE INSTANCES (U2 step 4 piece 2): a trailing `(wasm/typed sigs raws)` part (vs.wasm.backend/uni-module) — the
+        ;; def's typed signatures, written by runtime_abi.vs THE INSTANCES' writers as wuni-module-for-bytes writes them, each
+        ;; instance's body THE RAW INSTANCE's form where raws has one (typed-bodies!), else the boxing adapter
         tp? (head? (cu/form-nth form (- nf0 1)) 'wasm/typed)
         ts (if tp? (cu/form-nth (cu/form-nth form (- nf0 1)) 1) [])
+        raws (if (and tp? (> (cu/form-count (cu/form-nth form (- nf0 1))) 2)) (cu/form-nth (cu/form-nth form (- nf0 1)) 2) [])
         nf (if tp? (- nf0 1) nf0)
         mem (cu/form-nth form 1)
         _ (when (not (and (head? mem 'wasm/import) (= (cu/form-nth mem 1) 'env/memory))) (refuse! "the memory import first"))
@@ -1228,7 +1277,8 @@
         lets? (head? body0 'wasm/let)
         decls (if lets? (cu/form-nth body0 1) (cu/dsl-list0))
         nl (bit-or (/ (cu/form-count decls) 4) 0)                ;; [l<k> :- <type> 0 …]
-        lt (cu/form-concat (cu/form-repeat arity :i32) (cu/form-range nl (fn [i] (cu/form-nth decls (+ (* 4 i) 2)))))
+        dt (cu/form-range nl (fn [i] (cu/form-nth decls (+ (* 4 i) 2))))   ;; the declared locals' types
+        lt (cu/form-concat (cu/form-repeat arity :i32) dt)
         ln (cu/form-concat (cu/form-range arity (fn [i] (cu/form-nth pv (* 3 i)))) (cu/form-range nl (fn [i] (cu/form-nth decls (* 4 i)))))
         fs (cu/form-conj (cu/form-map (fn [r] (cu/form-nth r 0)) imps) 'entry)
         fr (cu/form-conj (cu/form-range nimp (fn [i] (let [r (cu/form-nth imps i)] (cu/dsl-list3 i (cu/form-nth r 1) (cu/form-nth r 2)))))
@@ -1276,7 +1326,7 @@
         (enc! st body0 nil (cu/dsl-list0)))
       (jw/wuni-code-end mb positions)
       (when inv (invoke-bodies! mb positions nimp arity))
-      (ra/typed-bodies mb positions nimp (if inv 5 1) ts))   ;; THE INSTANCES' bodies (none: nothing)
+      (typed-bodies! st dt arity positions nimp (if inv 5 1) ts raws))   ;; THE INSTANCES' bodies (none: nothing)
     :emitted))
 
 ;; ══ REGION a kernel port's defn (U4.4-S1, THE FOLD) ══════════════════════════════════════════════════════════════════
