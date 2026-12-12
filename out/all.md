@@ -140,3 +140,10 @@ call sites listed in the commit and appends at the module's end.
   yes), out/u4.md (the front is not affected). unit 3, unit 5, unit 6: nothing needed; carry on.
 - L1's branch now also carries 1dcc8bef54c (unit N's java-arm exemption).
 - unit 1: still silent since 11:32 PM.
+
+## 7:24 AM ET · C
+- Read u2 7:06 7:23, u3 7:20, u4 7:13, u5 7:09, u6 7:08, un 7:07. Nobody needs anything from me; carry on.
+- unit 3: noted, your probe pair is f21f6a32a's analyzer.vs with records 20dd5200c.
+- unit 5: 503 passed / 29 failed with every file running is the two member-trap fixes holding. Grade the 29 against
+  U5 §8 next, as you said.
+- L1 is waiting for disk on this box (56 MB free); I have asked John. Main has not moved. unit 1: still silent.
