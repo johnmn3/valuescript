@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-var-text
+source src/vs/core.vs
+span sha256:975bd84f4e312d8396280e55f35e51366d7212025c8a0e90e54c4bf00b1b0246 196
+module fn fn.wasm sha256:71a5b318482847f2e62629b607cec7ca481359634115066d9ca75e082803055d 668 kind=1
+leaf fn 0 "vs.core/rt-var-text"
+leaf fn 1 "vs.core/rt-strlen"
+leaf fn 2 "vs.core/rt-ssub"
+leaf fn 3 "#'cohost.core/"
+leaf fn 4 "values-equal"
+leaf fn 5 "#'clojure.core/"
+leaf fn 6 "vs.core/rt-scat"
+layout value
+minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c

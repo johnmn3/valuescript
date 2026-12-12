@@ -1,24 +1,46 @@
 vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
-span sha256:ff6c7dc5a7c14a908830a79507ad2604474ebebe2bd9addcc77e0f1bed31d6dc 353
-module fn fn.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
+span sha256:7b14fa2ef4b976704ace725cfb7163a2d7912c6f45925d18ab932fad00a93a02 561
+module fn fn.wasm sha256:ec8aafb9b48b483e6e4c9473154b6e681efb771f118581cd3129c19049101a06 3671 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog-h-core-name?"
-leaf fn 3 "vs.core/rt-var-named"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/prog-h-ns-db"
-leaf fn 6 "nss"
-leaf fn 7 "vs.core/rt-map0"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "interns"
-leaf fn 11 "vs.core/rt-map?"
-leaf fn 12 "vs.core/rt-mksym2"
-leaf fn 13 "/"
-leaf fn 14 "vs.core/rt-scat"
-leaf fn 15 "vs.core/prog-h-doc-find"
+leaf fn 2 " vs-core-macro-set"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 " vs-core-macros"
+leaf fn 6 "-> ->> .. amap and areduce as-> assert binding bound-fn case comment cond cond-> cond->> condp declare definline definterface defmacro defmethod defmulti defn defn- defonce defprotocol defrecord defstruct deftype delay doseq dosync dotimes doto extend-protocol extend-type fn for future gen-class gen-interface if-let if-not if-some import io! lazy-cat lazy-seq let letfn locking loop memfn ns or proxy proxy-super pvalues refer-clojure reify some-> some->> sync time when when-first when-let when-not when-some while with-bindings with-in-str with-loading-context with-local-vars with-open with-out-str with-precision with-redefs"
+leaf fn 7 " "
+leaf fn 8 "vs.core/rt-cs-split"
+leaf fn 9 "vs.core/rt-var-set!"
+leaf fn 10 "vs.core/rt-setof"
+leaf fn 11 "vs.core/prog--contains?--2"
+leaf fn 12 "vs.core/prog-h-ns-gone"
+leaf fn 13 "cohost.core"
+leaf fn 14 "user"
+leaf fn 15 "vs.core/prog-h-ns-db"
+leaf fn 16 "nss"
+leaf fn 17 "vs.core/rt-map0"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "vs.core/rt-nil"
+leaf fn 20 "vs.core/rt-ns-find"
+leaf fn 21 "vs.core/prog-h-ns-own"
+leaf fn 22 "vs.core/prog-h-core-name?"
+leaf fn 23 "vs.core/rt-var-named"
+leaf fn 24 "interns"
+leaf fn 25 "vs.core/rt-map?"
+leaf fn 26 "vs.core/rt-mksym2"
+leaf fn 27 "/"
+leaf fn 28 "vs.core/rt-scat"
+leaf fn 29 "vs.core/prog-h-doc-find"
+leaf fn 30 " vs-svc-arm"
+leaf fn 31 "vs.core/rt-call1"
+leaf fn 32 "vs.core/rt-var?"
+leaf fn 33 "vs.core/rt-var-name"
+inline vs.core/prog-h-core-macro?
+inline vs.core/prog-h-name-var
 inline vs.core/prog-h-ns-get
+inline vs.core/prog-h-ns-known?
+inline vs.core/prog-h-var-minted
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c

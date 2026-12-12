@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/surface-core-target
+source src/vs/analyzer.vs
+span sha256:156c35b8062bbd13b7e294f2fcf4893f6c0e5ccf276f07ce3c7bdafb052212b3 302
+module fn fn.wasm sha256:4817b8fbe3c378733f861b64fcceeae9f8f3d8b6693f87cff3b603eb393d808f 1474 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "clojure.core"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 4 "cohost.core/"
+leaf fn 5 "str"
+layout value
+minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c

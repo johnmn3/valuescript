@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-name-var
+source src/vs/core.vs
+span sha256:0be52c22b9a4d25649ac154143ebefc353622b1cc7f2fd1fe9f0e434bc159074 108
+module fn fn.wasm sha256:8a9ed15b29f732d8c78a9fffe8895db21500bf1cc1513b755a590392e07c7958 514 kind=1
+leaf fn 0 " vs-svc-arm"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-call1"
+layout value
+minter dabc87687bb248fafc5d40019d3acec43c869f068eeffbfd8f5b71718876c17c
