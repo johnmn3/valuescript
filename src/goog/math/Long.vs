@@ -3,25 +3,28 @@
    it (CLJSJ; docs/cljs-compat/design.md §2.2). A Long is an immutable instance {:vs-type \"goog.math.Long\" :low_ l
    :high_ h} of two signed 32-bit halves, so (.-low_ x) / (.-high_ x) read them and (.add x y) dispatches through
    vs.cljs. Arithmetic is modulo 2^64 over four 16-bit limbs (Closure's own method); JavaScript's 32-bit bit operations
-   are spelled here over exact doubles (int32, uint32, shl32 …) — every intermediate stays below 2^53. The statics
+   are spelled here over longs (int32, uint32, shl32 …: a word sign-extended or in [0, 2^32)). The statics
    (fromBits, fromNumber, fromString, getOne …) are this namespace's fns, as `(:require [goog.math.Long :as long])`
-   then `long/fromBits` reaches them; the global goog.math.Long is the class, for instance?." {:vs/lang true}
+   then `long/fromBits` reaches them; the global goog.math.Long is the class, for instance?."
   (:require [vs.cljs :as j]))
 
 ;; ── 32-bit words, as JavaScript's bit operations see a number ──────────────────────────────────────────────────────
+;; A word is held in a long: int32 sign-extended, uint32 in [0, 2^32). A long argument is its own word source; a
+;; double (a JavaScript number from outside) is floored and taken mod 2^32 first, NaN and the infinities as 0.
 (def two16 65536)
 (def two31 2147483648)
 (def two32 4294967296)
-(def -pow2 (loop [i 0 x 1 out []] (if (< i 64) (recur (inc i) (* x 2) (conj out x)) out)))
-(defn p2 [n] (nth -pow2 n))
-(defn uint32 [x] (let [m (mod (j/js-floor x) two32)] (if (< m 0) (+ m two32) m)))
-(defn int32 [x] (let [m (uint32 x)] (if (>= m two31) (- m two32) m)))
-(defn shl32 [x n] (let [n (mod n 32)] (if (= n 0) (int32 x) (int32 (* (mod (uint32 x) (p2 (- 32 n))) (p2 n))))))
-(defn ushr32 [x n] (let [n (mod n 32)] (if (= n 0) (uint32 x) (quot (uint32 x) (p2 n)))))
-(defn shr32 [x n] (let [n (mod n 32)] (if (= n 0) (int32 x) (j/js-floor (/ (int32 x) (p2 n))))))
+(defn- word64 [x]
+  (if (integer? x)
+    x
+    (let [f (j/js-floor x)] (if (or (j/nan? f) (= f j/infinity) (= f (- 0 j/infinity))) 0 (long (rem f 4294967296.0))))))
+(defn uint32 [x] (bit-and (word64 x) 4294967295))
+(defn int32 [x] (unchecked-int (word64 x)))
+(defn shl32 [x n] (int32 (bit-shift-left (uint32 x) (mod (long n) 32))))
+(defn ushr32 [x n] (bit-shift-right (uint32 x) (mod (long n) 32)))
+(defn shr32 [x n] (bit-shift-right (int32 x) (mod (long n) 32)))
 
-;; the core's bit-and / bit-or / bit-xor take JavaScript's 32-bit words already (MEASURED: (bit-or 2147483648 1) is
-;; -2147483647, (bit-xor 4294967295 1) is -2)
+;; bit-and / bit-or / bit-xor of two sign-extended 32-bit words is a sign-extended 32-bit word
 (defn and32 [x y] (bit-and (int32 x) (int32 y)))
 (defn or32 [x y] (bit-or (int32 x) (int32 y)))
 (defn xor32 [x y] (bit-xor (int32 x) (int32 y)))
@@ -79,17 +82,17 @@
 (defn xor* [x y] (fromBits (xor32 (lo x) (lo y)) (xor32 (hi x) (hi y))))
 
 (defn shiftLeft [x n]
-  (let [n (mod n 64)]
+  (let [n (mod (long n) 64)]
     (cond (= n 0) x
           (< n 32) (fromBits (shl32 (lo x) n) (or32 (shl32 (hi x) n) (ushr32 (lo x) (- 32 n))))
           :else (fromBits 0 (shl32 (lo x) (- n 32))))))
 (defn shiftRight [x n]
-  (let [n (mod n 64)]
+  (let [n (mod (long n) 64)]
     (cond (= n 0) x
           (< n 32) (fromBits (or32 (ushr32 (lo x) n) (shl32 (hi x) (- 32 n))) (shr32 (hi x) n))
           :else (fromBits (shr32 (hi x) (- n 32)) (if (>= (hi x) 0) 0 -1)))))
 (defn shiftRightUnsigned [x n]
-  (let [n (mod n 64)]
+  (let [n (mod (long n) 64)]
     (cond (= n 0) x
           (< n 32) (fromBits (or32 (ushr32 (lo x) n) (shl32 (hi x) (- 32 n))) (ushr32 (hi x) n))
           (= n 32) (fromBits (hi x) 0)
@@ -108,22 +111,29 @@
 (defn getHighBits [x] (hi x))
 (defn getLowBits [x] (lo x))
 (defn getLowBitsUnsigned [x] (uint32 (lo x)))
-(defn toNumber [x] (+ (* (hi x) two32) (uint32 (lo x))))
+(defn toNumber
+  "x as a JavaScript number: a double, rounded as JavaScript's high * 2^32 + low is"
+  [x]
+  (+ (* (double (hi x)) 4294967296.0) (double (uint32 (lo x)))))
 (defn toInt [x] (lo x))
 
 (defn fromInt [v] (let [v (int32 v)] (fromBits v (if (< v 0) -1 0))))
-(defn fromNumber [v]
-  (cond (j/nan? v) ZERO
-        (<= v -9223372036854775808) MIN_VALUE
-        (>= (+ v 1) 9223372036854775808) MAX_VALUE
-        (< v 0) (negate (fromNumber (- 0 v)))
-        :else (fromBits (mod v two32) (j/js-floor (/ v two32)))))
+(defn fromNumber
+  "the Long of number v: a long's own 64 bits; a double as Closure reads it (NaN 0, clamped at ±2^63, else its
+   integer part's two words)"
+  [v]
+  (cond (integer? v) (fromBits (bit-and v 4294967295) (bit-shift-right v 32))
+        (j/nan? v) ZERO
+        (<= v -9.223372036854775808E18) MIN_VALUE
+        (>= (+ v 1.0) 9.223372036854775808E18) MAX_VALUE
+        (< v 0) (negate (fromNumber (- 0.0 v)))
+        :else (fromBits (mod v 4294967296.0) (j/js-floor (/ v 4294967296.0)))))
 
 (def -digits "0123456789abcdefghijklmnopqrstuvwxyz")
 (defn toString*
   "x's digits in `radix` (2-36; default 10), a minus sign first when negative"
   [x radix]
-  (let [radix (if (nil? radix) 10 radix)]
+  (let [radix (if (nil? radix) 10 (long radix))]
     (cond
       (isZero x) "0"
       (isNegative x) (if (equals x MIN_VALUE)
@@ -144,7 +154,7 @@
 (defn fromString
   "the Long the digits s (an optional minus sign first) spell in `radix` (default 10): Closure's eight digits a step"
   [s radix]
-  (let [radix (if (nil? radix) 10 radix)
+  (let [radix (if (nil? radix) 10 (long radix))
         s (j/to-str s)]
     (cond
       (= s "") (j/throw-type-error! "number format error: empty string")
