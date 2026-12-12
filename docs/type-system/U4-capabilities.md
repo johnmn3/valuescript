@@ -582,8 +582,8 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 
    **The ceiling algebra as linked code.** From step 3 the analyzer's `caps-…` functions call step 2's algebra in
    `vs.cap`, so it runs as member code of the linked compiler for the first time. Until now, only tests and the
-   session have run it, compiled from source: nothing outside `cap.vs` calls it (measured 2026-12-12 6:55 AM ET,
-   grep over `src/` and `toolchain/` at f74215640). The coordinator measured on unit 5's pair (6:39 AM ET,
+   session have run it, compiled from source: nothing outside `cap.vs` calls it (grep over `src/` and `toolchain/` at
+   f74215640, 2026-12-12 between 6:48 and 6:50 AM ET). The coordinator measured on unit 5's pair (6:39 AM ET,
    `ts/mailbox` out/u3.md) that, as member code, `(hash-set)`, `(vector)`, an assoc onto a vector and an assoc onto
    a hash map past eight entries each trap (`host.construct-0`). The first two are fixed in core.vs by the re-stamp
    landing; the map assoc waits on the coordinator's `-c2-assoc3` fix.
