@@ -4949,7 +4949,7 @@
 ;; the value of local w (type et: 0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips through i32, else
 ;; vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. No scratch: the local is re-read.
 (defn w5-emit-box-local [mb w et]
-  (w5-unboxed-refuse! (if (= et 0xF3) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))   ;; U2 step 6
+  (w5-unboxed-refuse! (if (= et (w6-mt-dbl)) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))   ;; U2 step 6
   (if (= et 0xF3)
     (let [noff (wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)

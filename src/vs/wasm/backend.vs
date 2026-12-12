@@ -541,6 +541,7 @@
   (let [mb (cx-mb cx)
         r (d-emit-typed cx node env)
         form (cu/pair-form r) produced (cu/pair-mt r)
+        _ub (when (jw/w5-rung-type? produced) (jw/w5-unboxed-refuse! "w5-emit-as-boxed"))   ;; U2 step 6: a scalar id boxed
         ;; a raw nil / boolean — a nil/bool node, a marked let local, or one in a let / do / if tail — boxes as nil / a
         ;; boolean in a frame with the boxers (jw/w5-nilbool-kind, lane p667)
         k (if (and (jw/boolbox-abi mb) (= target host-type) (= produced 0x7f)) (jw/w5-nilbool-kind node env) 0)]
@@ -793,8 +794,10 @@
 
 (defn d-box-local
   "w5-emit-box-local: the local lw (its DSL name) of type et (0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips
-   through i32, else vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double"
+   through i32, else vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. Under the
+   ^:unboxed claim (U2 step 6) a box site throws first, as w5-emit-box-local does"
   [cx lw et]
+  (jw/w5-unboxed-refuse! (if (= et (jw/w6-mt-dbl)) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))
   (if (= et 0xF3)
     (let [noff (jw/wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
@@ -2443,6 +2446,7 @@
   [cx node env rt bx a]
   (let [mb (cx-mb cx)
         bail (>= bx 0)
+        _ub (when bail (jw/w5-unboxed-refuse! "the T1 bail entry"))   ;; U2 step 6
         nb (jw/nbinds node)
         mts (jw/w5-loop-mts node env)
         e2 (jw/w5-rng-loop-env node env)
