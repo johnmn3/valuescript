@@ -579,6 +579,24 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
      type is handed to the map or set (`assoc`, `conj`, `hash-map`, `hash-set`), not at each `get` or `contains?`.
    Step 3's row inference adds these call sites to its label sources. The test that pins it is written with the
    step.
+
+   **The ceiling algebra as linked code.** From step 3 the analyzer's `caps-…` functions call step 2's algebra in
+   `vs.cap`, so it runs as member code of the linked compiler for the first time. Until now, only tests and the
+   session have run it, compiled from source: nothing outside `cap.vs` calls it (measured 2026-12-12 6:55 AM ET,
+   grep over `src/` and `toolchain/` at f74215640). The coordinator measured on unit 5's pair (6:39 AM ET,
+   `ts/mailbox` out/u3.md) that, as member code, `(hash-set)`, `(vector)`, an assoc onto a vector and an assoc onto
+   a hash map past eight entries each trap (`host.construct-0`). The first two are fixed in core.vs by the re-stamp
+   landing; the map assoc waits on the coordinator's `-c2-assoc3` fix.
+   - The algebra builds maps that can pass eight entries, up to the registry's 34 (cap.vs at f74215640).
+     - `top` builds its map with `(into {} …)` over every capability. It is a `def`, so it runs when the namespace
+       loads, not at a call.
+     - `ceiling`, `refine-meet`, `narrow` and `grant->ceiling` build theirs with `into {}` or `assoc`.
+   - `cap.vs` is also a front source (`src/vs/main/front.sources`). Whether the trap applies to the front's linked
+     code is not measured. If it does, the landing that first links step 2's `cap.vs` into the front must carry
+     `-c2-assoc3`, or `top` traps when the front loads `vs.cap`.
+   - So step 3's change list starts from a tree that carries `-c2-assoc3`. If that fix has not landed when units 1
+     and 3 do, step 3 rebuilds those maps another way first.
+   - Step 3's probe pair runs the step 2 tests as member code. That is the check that closes this.
 4. **Declared ceilings and the static check (PROBE).** `:vs/caps` on defn/def/fn/ns, library caps files and
    `:vs/grant` read by the compile. `caps-check-def!` and the refusal text. Refuse rebinding of host-bound Vars. Check
    literal paths. Green: `u4_static_test.vs` (all), `u4_constraints_test.vs` `a-literal-path-outside-is-a-compile-error`.
