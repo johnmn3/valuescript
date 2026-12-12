@@ -172,8 +172,15 @@
   (is (= 0 (compare (id 1) 1.0)))
   (is (= -1 (compare (id 1) 2.5))))
 
-(deftest hash-is-clojures
-  (is (= [1392991556 1072693248 1392991556 -2106506049 1651860712]
+;; §2.1 D7: `hash` is eve's scheme (xxh3-128 of the value's eve.codec bytes, folded to 32 bits), not the JVM's Murmur3,
+;; by the standing ruling core.vs cites ("Yes, eve hashes", stream 8, 2026-11-23). What both schemes promise is pinned
+;; first; the five values are eve's, MEASURED on pair 95a011ef (`vs -e`, 2026-12-12; the JVM's are 1392991556 ·
+;; 1072693248 · 1392991556 · -2106506049 · 1651860712)
+(deftest hash-is-eves-scheme
+  (testing "hash follows `=`: a Long and a BigInt of one value hash alike, a Long and a Double do not"
+    (is (= (hash (id 1)) (hash (id 1N))))
+    (is (not= (hash (id 1)) (hash (id 1.0)))))
+  (is (= [-1774424801 346363421 -1774424801 1205562860 -1325173453]
          [(hash (id 1)) (hash (id 1.0)) (hash (id 1N)) (hash (id MAX)) (hash (id -1))])))
 
 (deftest classes

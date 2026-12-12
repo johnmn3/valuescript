@@ -143,7 +143,7 @@ is not an answer (a trap ends the instance; nothing in wasm catches it), so wher
 is Clojure's. The table holds in every namespace and every call shape (direct, fn value, `apply`, `reduce`, a typed loop,
 the boxed row). "JVM 1.12" was run this session (12:05 PM and 12:50 PM ET; `java -cp clojure-1.12.0.jar:spec.alpha:
 core.specs.alpha clojure.main`, operands through `(defn id [x] x)` so nothing folds); the column is filled only where it
-differs, and each difference is named D1–D6 below.
+differs, and each difference is named D1–D7 below.
 
 **Layer: wasm.**
 
@@ -182,7 +182,7 @@ differs, and each difference is named D1–D6 below.
 | bits of a double | `(bit-or 1.0 0)` | IllegalArgumentException "bit operation not supported for: class java.lang.Double" | no i64 op over an f64 |
 | `=` `==` | `(= 1 1.0)` `(== 1 1.0)` `(= 1 1N)` `(= 1/2 0.5)` `(== 1/2 0.5)` `(= ##NaN ##NaN)` `(= 0.0 -0.0)` | false · true · true · false · true · false · true | categories |
 | compare | `(compare 1 1.0)` · `(compare 1 2.5)` | 0 · -1 | |
-| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | 1392991556 · 1072693248 · 1392991556 · -2106506049 · 1651860712 | Murmur3 is a sequence |
+| hash | `(hash 1)` `(hash 1.0)` `(hash 1N)` `(hash Long/MAX_VALUE)` `(hash -1)` | -1774424801 · 346363421 · -1774424801 · 1205562860 · -1325173453 (eve's scheme, D7) | a hash is a sequence of instructions |
 | classes | `(integer? 1.0)` · `(float? 1.0)` | false · true | |
 | printing | `(str 1.0)` `(str 5000000.0)` `(str 1e21)` `(str 1.0E-5)` `(str 0.1)` `(pr-str 1/3)` `(str 9223372036854775807)` | "1.0" · "5000000.0" · "1.0E21" · "1.0E-5" · "0.1" · "1/3" · "9223372036854775807" | |
 | strings (chars) | `(count "héllo")` `(subs "héllo" 1 3)` `(count "𝄞")` `(nth "héllo" 1)` | 5 · "él" · 2 · \é | |
@@ -209,6 +209,10 @@ NOT VERIFIED which of them VS serves today, and no oracle was run for them here 
   cast.
 - **D6** the old checked `+` throw, as VS's kernel raised it, said "integer overflow" (`nr_ovf`); it is gone with D1.
   The named checked functions say "long overflow", as the JVM's `*Exact` do (`nr_lovf`).
+- **D7** `hash` is eve's scheme, not the JVM's Murmur3: xxh3-128 of the value's canonical eve.codec bytes, folded to 32
+  bits (`program_runtime.vs` `$hash_raw`). It stands by the standing ruling `core.vs` cites ("Yes, eve hashes", stream 8,
+  2026-11-23), applied to this table by the coordinator (2026-12-12, 4:28 AM ET). `(hash 1)` is -1774424801 where the
+  JVM's is 1392991556. Both schemes agree with `=`: `(hash 1)` equals `(hash 1N)`, and `(hash 1.0)` differs.
 
 Code that wants bytes calls a byte function by name (§2.3). Nothing else in the language reads bytes from `count`,
 `subs`, `nth`, `clojure.string/index-of` or the JDK String methods.
@@ -246,7 +250,7 @@ does not return, so a call of one is followed by `unreachable`.
 | `(short a)` `(byte a)` | `i64.extend16_s` · `i64.extend8_s` | the row | new arms |
 | `(abs a)` | `a  i64.const 0 a i64.sub  a i64.const 0 i64.ge_s  select` | the row | new arm |
 | `max` `min` | longs `select`; doubles `f64.max` / `f64.min` (NaN and ±0 as `Math.max`, §2.1) | ops 65/66 longs only | the double arm |
-| `(hash a)` | Murmur3 `hashLong` inline | the row | §7 Q6 |
+| `(hash a)` | eve's scheme (D7) inline | the row | §7 Q6 |
 
 **Untyped operands.** Where `w5-rung-mt` answers `-1` for an operand of an arithmetic op, the op today calls the row
 (B3). The change is the guarded unbox, the same edge T1's door and THE PARAMETER EDGE already write: test the handle
@@ -644,7 +648,7 @@ No file carries the marker; the text is built at run time where a test must name
 
 | file | gap | deftests | green at |
 | --- | --- | --- | --- |
-| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-clojures` · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
+| `un_semantics_test.vs` | TS-UN.1, TS-UN.6 | wasm layer: `long-arithmetic-by-mode` (D1: the wrapped long under `:wrap`, "long overflow" under `:throw`; direct, through a fn value, `apply`, `reduce`, a typed loop) · `unchecked-wraps` · `quot-rem-truncate` · `bits-are-64-bit` · `double-division-is-ieee` (D2) · `double-max-min-are-f64` · `casts-wrap-and-saturate` (D3–D5) · `abs-of-min`. Clojure layer: `quot-of-min-by-minus-one` · `division-by-zero-throws` · `mod-floors` · `division-answers-ratio` · `promoting-answers-bigint` · `double-quot-rem` · `mixed-max-min` · `bits-refuse-a-double` · `equality-and-numeric-equality` · `compare-across-categories` · `hash-is-eves-scheme` (D7) · `classes` · `printing` · `strings-count-chars` · `checked-functions-throw-by-name` (`clojure.math/*-exact`, `Math/*Exact`, `toIntExact`, `floor-div` / `floor-mod`). And `byte-functions-read-bytes` (TS-UN.6) | N.2 (wraps, casts, routing); N.1 (byte functions); the Clojure-layer rows hold today in a user namespace (pins) |
 | `un_no_marker_test.vs` | TS-UN.2 | `the-index-is-readable` (version 2) · `no-source-file-carries-the-marker` (every tracked `.vs .clj .cljc .cljs .edn .py .sh`, and every tracked file without an extension under `scripts/ toolchain/ bin/ test/`, `records/` skipped; the list read from `.git/index`) · `docs-outside-the-plan-do-not-name-it` · `the-front-seed-does-not-carry-it` · `the-ns-marker-tests-are-retired` | N.6 |
 | `un_one_path_test.vs` | TS-UN.3 | `a-keyed-ns-routes-numbers-as-a-plain-one` (`num-core-name`, `num-full-name`) · `…-routes-strings-as-a-plain-one` (`text-core-name`, `subs-call-name`) · `a-keyed-ns-reads-literals-as-a-plain-one` (`quote-num-kind`, `num-literal-node`'s kind) · `…-checks-arities-and-keeps-def-meta` · `the-marker-readers-are-gone` (source text of analyzer.vs / analyzer_scope.vs) · `semantics-md-has-one-model` | N.6 |
 | `un_alloc_test.vs` | TS-UN.4, TS-UN.5, TS-UN.8 | `typed-arithmetic-in-a-loop-allocates-nothing` (+ * quot rem bits = past 2^32) · `checked-functions-in-a-loop-allocate-nothing` · `double-ops-and-casts-allocate-nothing` · `untyped-operands-allocate-nothing-past-the-read` (TS-UN.4) · `a-typed-call-and-return-allocate-nothing` (TS-UN.5, unit 2's typed entries) · `each-mode-on-the-fast-path` (the wrapped long, or the throw, from a typed loop) · `a-stored-number-answers-clojures-equality` (TS-UN.8) | N.2; TS-UN.5 with unit 2 |
@@ -2016,3 +2020,8 @@ edit below is static reading against the census rows
       arithmetic in both models.
   - Nothing in this batch is measured beyond the probe above. The rows' answers wait for the L2 probe pair, which
     builds the kernel port with the corpus.
+- **The hash ruling, applied** (coordinator, 2026-12-12 4:28 AM ET, on the 3:54 AM ET finding above). eve's hash
+  stays. §2.1 names it D7, its row and §2.2's `(hash a)` row give eve's answers, and the test is renamed
+  `hash-is-eves-scheme`. The test pins `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five values
+  as measured on 95a011ef. The frame-store emitter arm (a rung long: `i32.wrap_i64`, then a plain store, in both twins)
+  is on L2's change list by the same message.
