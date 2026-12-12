@@ -1,12 +1,15 @@
 ;; gaps: TS-U5.4
+;; JVM RE-CHECK BEFORE GREEN. Operator, 2026-12-11, verbatim: "The expected values came from Babashka, not the JVM.
+;; Clojure on the JVM is the reference, so they re-check those rows with the JVM before the tests move to green."
+;; This file runs as it is on JVM Clojure (no-fuse the identity there; the command is the phase 0 receipt's §7).
+;; Run so once on this branch: Clojure 1.12.0 on Java 21.0.13.1, 2026-12-11 7:47 PM ET, 39 assertions, 0 failures.
 (ns u5-take-count-test
   "Unit 5, legality (docs/type-system/U5-fused-pipelines.md §2.5 rule 1, §8): a `take` TRANSDUCER whose count is 0 or
    less. Clojure's `(take n)` reads one element whatever n is: it passes nothing on and stops at the first element
    that reaches it, so every stage in front of it has run on that element. The lazy `(take n coll)` reads nothing.
    The fused loop tested its take counter before it read, the lazy reading, in both. Each site here answers
-   [its value, how often the stage in front of the take ran]; every expected value is Clojure's (printed by Babashka
-   1.13.231, clojure.core 1.12.8: the phase 0 receipt's §7, the program and its output in u5-step0-rows.txt), and
-   each site is also held against its `no-fuse` twin. Red today (shipped pair of main 118cc688a): a fused transduce, into
+   [its value, how often the stage in front of the take ran]; every expected value is JVM Clojure 1.12.0's (the
+   header's run; Babashka 1.13.231 printed the same), and each site is also held against its `no-fuse` twin. Red today (shipped pair of main 118cc688a): a fused transduce, into
    or eduction with such a take answers 0 calls where Clojure answers 1."
   (:require [clojure.test :refer [deftest is testing]]))
 

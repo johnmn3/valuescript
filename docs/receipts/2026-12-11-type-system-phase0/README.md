@@ -261,10 +261,26 @@ The 16 failures of `u5_take_count_test.vs` are these sites and their kin (a filt
 three-argument transduce, a count that is a call, two takes, a written range). Its two iterate rows pass today only
 because the plain-source gate keeps a take over an iterate out of F1.
 
-**Where the expected values come from.** A Clojure program (its text and its output are the last two blocks of
-`u5-step0-rows.txt`; it is kept as a record there, not as a source file of this tree) prints every expected value of
-`u5_take_count_test.vs` and of `u5_sources_test.vs`'s call-count and order deftest. Run here with Babashka 1.13.231
-(`bb check.clj`, clojure.core 1.12.8 under SCI, 7:04 PM ET, exit 0): each line equals what the tests assert, and
-what the `no-fuse` twins answer on the shipped pair. Not run on a JVM: `clojure -M check.clj` could not fetch
-`org.clojure/clojure` 1.12.0 (Maven Central answered 429, 7:03 PM ET).
+**Where the expected values come from: the JVM.** Operator, 2026-12-11, verbatim: "The expected values came from
+Babashka, not the JVM. Clojure on the JVM is the reference, so they re-check those rows with the JVM before the tests
+move to green." The two test files that hold expected values run as they are on JVM Clojure — `no-fuse` is the
+identity there, and the two `vs.core` allocation-tracking calls are stubs — with one command, from the repository
+root (any Clojure jar on the class path; here the Clojure CLI's own, which needs no download):
+
+```bash
+java -cp /usr/local/lib/clojure/libexec/clojure-tools-1.12.0.1530.jar clojure.main -e "(in-ns 'clojure.core) (defmacro no-fuse [x] x) (create-ns 'vs.core) (intern 'vs.core 'start-alloc-tracking (fn [] nil)) (intern 'vs.core 'stop-alloc-tracking (fn [] [])) (in-ns 'user) (require 'clojure.test) (println (clojure-version) (System/getProperty \"java.version\")) (load-file \"test/xfail/type-system/u5/u5_take_count_test.vs\") (load-file \"test/xfail/type-system/u5/u5_sources_test.vs\") (clojure.test/run-tests 'u5-take-count-test 'u5-sources-test)"
+```
+
+Run here once, 7:47 PM ET: Clojure 1.12.0 on Java 21.0.13.1, `Ran 7 tests containing 263 assertions. 0 failures,
+0 errors.`, exit 0. What that run does and does not show: `u5_take_count_test.vs`'s 39 assertions each hold a written
+expected value, so all 39 are checked against the JVM; of `u5_sources_test.vs`'s 224, only the 6 of
+`g-runs-as-often-as-iterate-runs-it` hold one — a site and its `no-fuse` twin are the same form on the JVM, and the
+allocation counts are `vs.core`'s. That run is this branch's; the re-check before the tests move to green is the
+coordinator's, with the same command.
+
+Before the JVM run the same values were printed by a small Clojure program (its text and both outputs are the last
+blocks of `u5-step0-rows.txt`; a record there, not a source file of this tree): Babashka 1.13.231 (`bb check.clj`,
+clojure.core 1.12.8 under SCI, 7:04 PM ET) and then JVM Clojure 1.12.0 (7:46 PM ET) print the same lines. The first
+JVM attempt, `clojure -M check.clj`, could not fetch `org.clojure/clojure` 1.12.0 (Maven Central answered 429,
+7:03 PM ET); the CLI's bundled jar needs no fetch.
 

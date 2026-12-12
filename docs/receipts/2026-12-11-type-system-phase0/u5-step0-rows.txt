@@ -259,3 +259,43 @@ g-calls [0 0] [0 0] [3 2]
 g-calls-chain [0 0] [3 2]
 g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
 EXIT 0
+
+== the same program on the JVM: java -cp /usr/local/lib/clojure/libexec/clojure-tools-1.12.0.1530.jar clojure.main check.clj ==
+Fri Dec 11 19:46:32 EST 2026
+clojure 1.12.0
+s02 [[0 1] [0 1] [1 1] [3 2] [6 3]] empty [0 0]
+s05 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s11 [[0 1] [0 1] [1 1] [3 2] [6 3]]
+s03 [[[] 1] [[] 1] [[1 2] 2]]
+s04 [0 3] [5 3] [0 2]
+s06 [[0 1] [0 1] [1 2]]
+s07 [[0 1] [0 1] [1 2]]
+s08 [0 1] [3 2]
+s09 [0 1] [3 2]
+s10 [0 0] [3 2]
+s20 0 0 5
+g-calls [0 0] [0 0] [3 2]
+g-calls-chain [0 0] [3 2]
+g-order [[:m 0] [:f 0] [:g 0] [:m 1] [:f 1] [:g 1] [:m 2] [:f 2]]
+EXIT 0
+
+== the two test files themselves on the JVM (the one-line command of the README's §7) ==
+Fri Dec 11 19:47:17 EST 2026
+#object[clojure.lang.Namespace 0x7e3060d8 "clojure.core"]
+#'clojure.core/no-fuse
+#object[clojure.lang.Namespace 0x160c3ec1 "vs.core"]
+#'vs.core/start-alloc-tracking
+#'vs.core/stop-alloc-tracking
+#object[clojure.lang.Namespace 0x1dfd5f51 "user"]
+1.12.0 21.0.13.1
+#'u5-take-count-test/a-take-in-front-and-a-lazy-take-read-nothing
+#'u5-sources-test/a-written-source-builds-no-carrier
+
+Testing u5-take-count-test
+
+Testing u5-sources-test
+
+Ran 7 tests containing 263 assertions.
+0 failures, 0 errors.
+{:test 7, :pass 263, :fail 0, :error 0, :type :summary}
+EXIT 0

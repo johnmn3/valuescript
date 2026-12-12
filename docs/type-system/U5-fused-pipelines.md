@@ -344,7 +344,7 @@ Per-element claims are made as differences between two sizes, so a call's consta
 | `u5_sources_test.vs` | TS-U5.3 | a-written-range-answers-its-unfused-twin | 19 sites over a `(range …)` written in the site (literal and bound parts, a step up, down and the wrong way, no end, an empty span, a non-int part, every sink, both sides of the engine's 4,095) equal their `no-fuse` twins | 3 |
 | | | a-step-less-reduce-over-a-range-answers-its-unfused-twin | 7 step-less sites, `(reduce F INIT (range …))` for `+ - * max bit-xor`, a Double seed and the two-arity reduce, equal their twins | 3 |
 | | | a-written-iterate-answers-its-unfused-twin | 8 sites over an `(iterate g x)` (a take transducer, a take chain, `take-while`, `first` / `filter`, `into`; `g` a keyword, a call, a local) equal their twins | 3 |
-| | | g-runs-as-often-as-iterate-runs-it | `g`'s call count for 0, 1 and 3 elements read, and the order of `g`, a logging stage and a logging rf: Clojure's values (Babashka 1.13.231, clojure.core 1.12.8) | 3 |
+| | | g-runs-as-often-as-iterate-runs-it | `g`'s call count for 0, 1 and 3 elements read, and the order of `g`, a logging stage and a logging rf: JVM Clojure 1.12.0's values (§8, the JVM re-check) | 3 |
 | | | a-written-source-builds-no-carrier | a step-less reduce over a range, a take chain and a take transducer over an iterate: the same allocation count over two source sizes | 3 |
 | `u5_sources_certificate_test.vs` | TS-U5.5 | a-written-range-is-a-counter | `:cursor :range` and `:counted :static` for a bound end and for three Long literals; `:dispatch` for a three-argument range with a bound part; `(range)` not counted and never `:par`; a step-less reduce is a site with no stage | 1 and 3 |
 | | | an-early-stop-is-not-split | `(first (filter …))`: `:ctx :first`, `:exit :frame`, no `:par`, `:law/sink-first` | 1 and 3 |
@@ -352,7 +352,7 @@ Per-element claims are made as differences between two sizes, so a call's consta
 | | | the-walk-order-and-the-laws | a threaded two-arity reduce's laws in walk order; two sites in one form numbered 1, 2 | 1 |
 | | | refusals-and-what-is-never-evaluated | `:unknown-step`, `:impure-stage` (the form's atom untouched), `:not-walked` inside a `deftest` | 1 |
 | | | a-take-behind-a-stage-is-guarded-or-refused | a take transducer behind another stage: `:guard :positive` for a count read at run time, none for a literal above 0 or a take in front; `:refused :take-not-positive` for a literal 0, `:take-count` for a reduced eduction | 1 and 2 |
-| `u5_take_count_test.vs` | TS-U5.4 | a-take-transducer-reads-one-element-whatever-its-count | `transduce`, `into`, a reduced eduction and the three-argument transduce with a counting stage in front of `(take n)`, n = 0, −1, 1, 2, 5, a literal 0, a call form, two takes, a filter in front, a written range and a written iterate: [value, calls] equal Clojure's (Babashka 1.13.231, clojure.core 1.12.8) and the `no-fuse` twin's | 2 (§8) |
+| `u5_take_count_test.vs` | TS-U5.4 | a-take-transducer-reads-one-element-whatever-its-count | `transduce`, `into`, a reduced eduction and the three-argument transduce with a counting stage in front of `(take n)`, n = 0, −1, 1, 2, 5, a literal 0, a call form, two takes, a filter in front, a written range and a written iterate: [value, calls] equal JVM Clojure 1.12.0's (§8, the JVM re-check) and the `no-fuse` twin's | 2 (§8) |
 | | | a-take-in-front-and-a-lazy-take-read-nothing | a take in front of every stage, and the lazy `(take n coll)`: no element read for n ≤ 0 | 2 (§8) |
 
 TS-U5.6 (the record line) is checked by unit 7's checker, not a VS test.
@@ -587,3 +587,18 @@ are §5.1 and the receipt's §7.
   a fused `(reduce F INIT (sequence XF X))` or a lazy chain C9 or F1 reads as pure — the lazy chain is right (it reads
   nothing), the sequence view is not, and telling them apart needs unit 3's `:throw` row (§2.5 rule 3).
 - Pinned by `u5_take_count_test.vs` and `u5_sources_certificate_test.vs` a-take-behind-a-stage-is-guarded-or-refused.
+
+**The JVM re-check of the expected values.** Operator, 2026-12-11, verbatim: "The expected values came from Babashka,
+not the JVM. Clojure on the JVM is the reference, so they re-check those rows with the JVM before the tests move to
+green."
+
+- The rows are every assertion of `u5_take_count_test.vs` (39) and the 6 of `u5_sources_test.vs`
+  g-runs-as-often-as-iterate-runs-it: the ones that hold a written expected value. Everything else in the unit's
+  tests compares a site with its `no-fuse` twin or counts allocations, which no Clojure answers.
+- Both files run as they are on JVM Clojure with `no-fuse` defined as the identity; the command is one line, in the
+  phase 0 receipt's §7 (each file's header points there).
+- MEASURED on this branch, 2026-12-11 7:47 PM ET: Clojure 1.12.0 on Java 21.0.13.1 (the Clojure CLI's bundled jar,
+  no download), `Ran 7 tests containing 263 assertions. 0 failures, 0 errors.` Babashka 1.13.231 had printed the same
+  values at 7:04 PM ET; no row differs between the two.
+- That run is the branch's own. The gate on moving `test/xfail/type-system/u5/u5_take_count_test.vs` and
+  `u5_sources_test.vs` to green is the coordinator's run of the same command, on the tree being landed.

@@ -1,5 +1,11 @@
 ;; vs-test-timeout: 300
 ;; gaps: TS-U5.3
+;; JVM RE-CHECK BEFORE GREEN. Operator, 2026-12-11, verbatim: "The expected values came from Babashka, not the JVM.
+;; Clojure on the JVM is the reference, so they re-check those rows with the JVM before the tests move to green."
+;; This file runs as it is on JVM Clojure (no-fuse the identity there; the command is the phase 0 receipt's §7).
+;; Run so once on this branch: Clojure 1.12.0 on Java 21.0.13.1, 2026-12-11 7:47 PM ET, 224 assertions, 0 failures —
+;; of which only g-runs-as-often-as-iterate-runs-it holds expected values: a site and its no-fuse twin are one form
+;; on the JVM, and the allocation counts are vs.core's.
 (ns u5-sources-test
   "Unit 5, step 3: the sources a site reads with no type table (docs/type-system/U5-fused-pipelines.md §2.4, §2.9, §8).
    A `(range …)` or an `(iterate g x)` written in a site is a counter or a loop local, never a carrier. Three claims.
@@ -7,8 +13,7 @@
    empty, descending, a non-int part (the seq walk over core's own range), the two-arity reduce, the step-less reduce,
    every sink, a size on each side of the parallel engine's threshold. ORDER: `g` runs as often as Clojure's Iterate
    runs it (n elements read are n - 1 calls) and in Clojure's order against the stage fns and the reducing fn; every
-   expected value there is Clojure's (printed by Babashka 1.13.231, clojure.core 1.12.8: the phase 0 receipt's §7,
-   the program and its output in u5-step0-rows.txt). COST: a site's allocations do not grow with its source. Red today: the
+   expected value there is JVM Clojure 1.12.0's (the header's run; Babashka 1.13.231 printed the same). COST: a site's allocations do not grow with its source. Red today: the
    step-less reduce over a range walks the range's carrier, and a chain over an iterate is the lazy path, cells an
    element."
   (:require [clojure.test :refer [deftest is testing]]))
