@@ -527,6 +527,25 @@ Measured (r27, 3:35:41–4:02:55 AM ET, 1,634 s; receipt §35): 267 passed, 0 fa
 - analyzer.vs: 4,348 → 4,347.
 - reader.vs: 119, unchanged.
 
+**Amended 2026-12-12, 4:04 AM ET, before the source edit** (step 2; source and one class rule): an eighteenth batch, 12
+rows from r27's ranks 395–544, so the roster has 353. Every name left there is called once. 1 — `host-type-of`
+(ground row `k7typeof`, a type byte as a number); `rt-int-key?` (:30397), `rt-ktag` (:29924), `num-pos?` (:4329, as
+`pos?`), `num-float` (:4343, as `double`), `rt-range-n` (:30759, a count from three numbers), `rt-compare` (:23645,
+`pcompare`, as `compare`: a comparison is a read, §31), `rt-acc-empty?` (:30770, as `rt-state-acc-has?`),
+`rt-parse-dbl` (:24218, as `parse-double`). 2 — `__vs-setGetArm` (ground row `k7hmget` at three operands, as
+`hash-map-get-arm`: **class 2 joins its third argument**, as it does `hash-map-get-arm`'s), `rt-sorted-cmp` (:91925,
+the sorted root's comparator, a part of it). 11 — `rt-fobj-cst` (:30271, a fn object holding its argument, as
+`constantly`). Not rows, read: `rt-rec-kw-get` and `rt-lconj-carry` and `rt-bytes-all` (not read through);
+`rt-set-flag` (writes a flag byte of its argument in place); `rt-aset-door` (writes an array in place, with arms no
+class reads); `rt-seq-mark` (writes its argument's header); `rt-apply`, `rt-vfn-call`, `rt-xf-callable` (they call or
+build fns at positions no class reads by name); `num-mc-set`, `num-mc-restore` (the math context, global);
+`rt-kstat-retire`, `rt-kstat-retire-count`, `rt-kstat-epoch`, `rt-kstat-ledger`, `rt-ks-enable`, `rt-ks-enabled`,
+`rt-ks-disable`, `rt-ks-sync` (the allocator's and the tally's own); `M:set!` (a host spelling). Expected before the
+run: core.vs — 1 each, 12, so 3,145 → 3,133 or lower; macros.vs, analyzer.vs and reader.vs spell none, so 136, 4,347
+and 119 unchanged. Four new pins (96): `rt-compare` as `compare`, `__vs-setGetArm` as `get` with a default,
+`rt-fobj-cst` as `constantly`, `num-pos?` as `pos?`. 271 assertions pass. The check lists ranks 520–794, the rest of
+the open names, so that one more batch can read them all.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
