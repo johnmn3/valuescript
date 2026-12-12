@@ -41,7 +41,6 @@
    backend only; toolchain/release-store (bash, a host wrapper) mirrors a file store to and from the artifacts branch
    r8-artifacts/records-image, and a workerd network-atom store can replace that wrapper without touching this file.
    Exit 0 · 1 REFUSED (the reason printed) · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.records :as recs]
             [vs.toolchain.release :as rel]
@@ -77,14 +76,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (count r)
+        (let [n (vs.core/byte-count r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
+                              (let [nm (vs.core/byte-subs r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -215,11 +214,11 @@
         bs (rel/image-store (assoc ents rel/meta-caps caps rel/meta-manifest (rel/base-manifest ents)))
         t3 (now)
         h (store-put! store bs)
-        m (with-caps {:version version :base {:version version :sha256 h :bytes (count bs)
+        m (with-caps {:version version :base {:version version :sha256 h :bytes (vs.core/byte-count bs)
                                               :cap-verdict {:ok true :checked (:checked v)}}
                       :chain [] :cap-changes []} bundle)]
     (write-manifest! tree m)
-    (println (str "RELEASE base " version ": " (rel/sha16 h) " · " (count bs) " bytes · records " (count recs) " · caps checked "
+    (println (str "RELEASE base " version ": " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records " (count recs) " · caps checked "
                   (:checked v) " · read " (- t1 t0) " ms · verdict " (- t2 t1) " ms · pack " (- t3 t2) " ms"))
     0))
 
@@ -298,11 +297,11 @@
         d (rel/load-delta bs)
         h (store-put! store bs)
         n (inc (count (:chain m)))
-        m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library library :bytes (count bs)
+        m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library library :bytes (vs.core/byte-count bs)
                                       :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
                (assoc :version (str (get-in m [:base :version]) "." n)))]
     (write-manifest! tree (rel/check-manifest m2))
-    (println (str "RELEASE delta " (:version m2) ": " (rel/sha16 h) " · " (count bs) " bytes · records " (count (:touches (:im d)))
+    (println (str "RELEASE delta " (:version m2) ": " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records " (count (:touches (:im d)))
                   " · caps checked " (get-in d [:im :cap-verdict :checked])))
     0))
 
@@ -333,11 +332,11 @@
                      d (rel/load-delta bs)
                      h (store-put! store bs)
                      n (inc (count (:chain m)))
-                     m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (count bs)
+                     m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (vs.core/byte-count bs)
                                                    :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
                             (assoc :version (str (get-in m [:base :version]) "." n)))]
                  (write-manifest! tree (rel/check-manifest m2))
-                 (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (count bs) " bytes · records "
+                 (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes · records "
                                (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))
                  (flush)
                  h))})
@@ -362,7 +361,7 @@
   (let [{:keys [bundle base base-ents ds]} (refreeze-inputs tree store)
         r (rel/refreeze base-ents base ds bundle)
         h (store-put! store (:bytes r))]
-    (println (str "RELEASE refreeze-put " h " " (count (:bytes r)) " " (:checked (:verdict r))))
+    (println (str "RELEASE refreeze-put " h " " (vs.core/byte-count (:bytes r)) " " (:checked (:verdict r))))
     h))
 
 (defn- refreeze-again!
@@ -386,7 +385,7 @@
     (let [im (rel/jar-image ents)
           checked (get-in im [:cap-verdict :checked])
           v (rel/next-refreeze-version (get-in m [:base :version]))
-          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count bs)
+          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (vs.core/byte-count bs)
                                            :cap-verdict {:ok true :checked checked}
                                            :refrozen {:from (get-in m [:base :sha256]) :from-version (:version m) :deltas (mapv :sha ds)}}
                          :chain [] :cap-changes (:cap-changes m)} bundle)]
@@ -433,7 +432,7 @@
         srcs (atom {})
         src-of (fn [s] (or (get @srcs s)
                            (let [t (read-bytes (str tree "/" s))
-                                 fs (when t (map-indexed (fn [i [a b]] [i (subs t a b)]) (recs/split-forms t)))
+                                 fs (when t (map-indexed (fn [i [a b]] [i (vs.core/byte-subs t a b)]) (recs/split-forms t)))
                                  v {:by (into {} (map (fn [[i x]] [(sha/hex x) [i x]]) fs))
                                     :ns (some (fn [[_ x]] (when (str/starts-with? x "(ns ") (ns-opts x))) fs)}]
                              (swap! srcs assoc s v) v)))
@@ -565,8 +564,8 @@
         _ (when (empty? ents) (throw (ex-info (str "REFUSED: nothing under " stage) {})))
         bs (rel/image-store ents)
         h (store-put! store bs)]
-    (write-manifest! tree (assoc-in m [:chain i :native host] {:sha256 h :bytes (count bs) :objects (count ents)}))
-    (println (str "RELEASE native " host " delta " d ": " (count ents) " objects · " (rel/sha16 h) " · " (count bs) " bytes"))
+    (write-manifest! tree (assoc-in m [:chain i :native host] {:sha256 h :bytes (vs.core/byte-count bs) :objects (count ents)}))
+    (println (str "RELEASE native " host " delta " d ": " (count ents) " objects · " (rel/sha16 h) " · " (vs.core/byte-count bs) " bytes"))
     0))
 
 (defn- delta-modules!

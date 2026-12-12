@@ -8,7 +8,6 @@
    records <eager>/<lazy> matched <n> eager-only <a> lazy-only <b> closures <eager>/<lazy>`. Exit 0 · 1 a record
    unmatched or a stream unreadable · 2 usage. Run compiled, with `/` preopened. p.rec: ULEBs — tag 1 · form · kind ·
    namelen · name · nleaves · (address · len · bytes)* · modlen | tag 2 · n · (cidlen · cid · capc · argc)* | tag 0."
-  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
@@ -20,7 +19,7 @@
   "a stream -> [records [key raw module-index] in order, closure entries raw]; key [form kind name occurrence]"
   [s]
   (loop [p 0 recs [] clos [] seen {}]
-    (if (>= p (count s))
+    (if (>= p (vs.core/byte-count s))
       [recs clos]
       (let [st p tag (wasm/uleb s p) p (skip-u s p)]
         (cond
@@ -29,7 +28,7 @@
           (let [form (wasm/uleb s p) p (skip-u s p)
                 kind (wasm/uleb s p) p (skip-u s p)
                 nl (wasm/uleb s p) p (skip-u s p)
-                name (subs s p (+ p nl)) p (+ p nl)
+                name (vs.core/byte-subs s p (+ p nl)) p (+ p nl)
                 nleaf (wasm/uleb s p) p (skip-u s p)
                 p (loop [j 0 p p]
                     (if (< j nleaf)
@@ -38,13 +37,13 @@
                 p (skip-u s p)
                 k [form kind name]
                 c (get seen k 0)]
-            (recur p (conj recs [(conj k c) (subs s st p) (count recs)]) clos (assoc seen k (inc c))))
+            (recur p (conj recs [(conj k c) (vs.core/byte-subs s st p) (count recs)]) clos (assoc seen k (inc c))))
           (= tag 2)
           (let [n (wasm/uleb s p) p (skip-u s p)
                 [p clos] (loop [j 0 p p clos clos]
                            (if (< j n)
                              (let [q p cl (wasm/uleb s p) p (+ (skip-u s p) cl) p (skip-u s (skip-u s p))]
-                               (recur (inc j) p (conj clos (subs s q p))))
+                               (recur (inc j) p (conj clos (vs.core/byte-subs s q p))))
                              [p clos]))]
             (recur p recs clos seen))
           :else (fail (str "tag " tag " at " st)))))))

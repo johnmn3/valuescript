@@ -23,7 +23,6 @@
          put the module into <store>/sha256/<hex> and write toolchain/release.pin for these sources
          (build the module first: `bin/vs compile toolchain/release.vs -o <release.wasm>`)
    Exit 0 · 1 FAILED or refused · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as sha]))
@@ -181,9 +180,9 @@
     (when (nil? (read-bytes f))
       (let [e (wasi/path-write f bs 0)]
         (when-not (= e 0) (throw (ex-info (str "cannot write " f " (errno " e ")") {})))))
-    (let [e (wasi/path-write pin-file (pin-text k h (count bs)) 0)]
+    (let [e (wasi/path-write pin-file (pin-text k h (vs.core/byte-count bs)) 0)]
       (when-not (= e 0) (throw (ex-info (str "cannot write " pin-file " (errno " e ")") {}))))
-    (println (str "release-pin: tool " (subs h 0 16) " (" (count bs) " bytes) pinned for these sources; publish it: bin/vs release push"))
+    (println (str "release-pin: tool " (subs h 0 16) " (" (vs.core/byte-count bs) " bytes) pinned for these sources; publish it: bin/vs release push"))
     0))
 
 (defn run [a]
