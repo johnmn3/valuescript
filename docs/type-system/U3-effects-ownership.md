@@ -164,7 +164,7 @@ holding `any` 2,436 → 2,431, "pure" 385 → 386; the three test files' 218 ass
 `effect 2 alloc` · `own 2 c,c -> fresh` among them. The section is analyzer.vs:7550-9652, so a line this spec cites
 past :7549 now sits 2,103 lines lower.
 
-**Amended 2026-12-11, 11:12 PM ET, before the run** (step 3; source only): u5's report, routed by C at 11:05 PM ET,
+**Amended 2026-12-11, 11:05 PM ET, before the run** (step 3; source only): u5's report, routed by C (stamped 11:05 PM ET),
 is fixed in `eo-bind` (`a6bd5c1aa`, §2.6 "A destructured name is a part"). Expected before the run, which loads HEAD's
 `eo-bind` first and probes `param-use` on five shapes, then the fixed one:
 - with HEAD's, if the report holds: `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` answer `:escapes`;
@@ -441,8 +441,8 @@ why. The u3 test compares the projection with F1's gate (§2.1). No call from ma
 - **A destructured name is a part.** A name a vector or map pattern binds is a part of the value (`eo-bind`): its
   return borrows the argument, so `(fn [[k x]] x)` is `:borrowed-read` for unit 5. Two names are the value whole:
   the pattern's own `:as` name (`eo-pat-as`) is the value itself, and a vector pattern's `& name` (`eo-pat-rest`) is a
-  view that holds it, as `nthnext`'s is. A nested pattern's `:as` is a part (it names an element). Until 2026-12-11
-  11:10 PM ET every destructured name was read as both, so a returned part consumed its argument (u5's report via C,
+  view that holds it, as `nthnext`'s is. A nested pattern's `:as` is a part (it names an element). Until `a6bd5c1aa`
+  every destructured name was read as both, so a returned part consumed its argument (u5's report via C,
   receipt §24).
 - **A constructor-built state is `:local` and its cell labels stay.** In the modi shape the state comes from a
   constructor's `:fresh` result, so the frame owns it (`:local`, `own 1 c -> fresh`), but the row keeps `read-cell` and

@@ -8111,8 +8111,8 @@
           (conj (conj env (reader-symbol-name pat)) v))
     (or (form-vector? pat) (form-map? pat))
       ;; a destructured name is a part of the value (§2.2); the pattern's own `:as` name is the value itself, and a
-      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's 11:05 PM ET
-      ;; report every name was both, so `(fn [[k x]] x)` read its parameter as returned whole — consumed, not borrowed.)
+      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's report every
+      ;; name was both, so `(fn [[k x]] x)` read its parameter as returned whole: consumed, not borrowed.)
       (let [names (vs.macros/add-binding-locals pat (f1-locals0))
             as (eo-pat-as pat)
             rst (eo-pat-rest pat)
