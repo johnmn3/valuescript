@@ -37,19 +37,33 @@
 
 (defn- say [s] (println (str "meta-strip-compare: " s)))
 
-(defn- bsub [s a e] (vs.core/byte-subs s a e))
-(defn- blen [s] (vs.core/byte-count s))
-(defn- uleb-bytes [v] (b/bytes-of-ints (wasm/enc-u v)))
+;; The module is written as PIECES: a vector of byte values, or {:a :e} the range [a, e) of the module read. The tool
+;; runs on a pair before unit N's L1 as well as after it, and vs.core/byte-subs and vs.core/byte-count are L1's (N.1):
+;; a pair before it has no such names (MEASURED 2026-12-12 7:56 AM ET, pair 95a011ef: `RUN-TRIP vs.core/byte-count`).
+;; So the bytes are read with .charCodeAt and written with vs.toolchain.bytes put8 into one leaf of the pieces' total
+;; size.
+(defn- rng [a e] {:a a :e e})
+(defn- plen [x] (if (map? x) (- (:e x) (:a x)) (count x)))
+(defn- pieces-len [xs] (reduce (fn [n x] (+ n (plen x))) 0 xs))
+
+(defn- emit "the pieces xs of module s as one byte string" [s xs]
+  (let [out (b/leaf (pieces-len xs))]
+    (reduce (fn [p x]
+              (if (map? x)
+                (loop [i (:a x) p p] (if (< i (:e x)) (recur (inc i) (b/put8 out p (.charCodeAt s i))) p))
+                (reduce (fn [p c] (b/put8 out p c)) p x)))
+            0 xs)
+    out))
 
 ;; ── the strip ───────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- section-bytes "a section: its id, its payload's size as a minimal LEB, its payload" [id payload]
-  (b/join-bytes [(b/bytes-of-ints [id]) (uleb-bytes (blen payload)) payload]))
+(defn- section-pieces "a section: its id, its payload's size as a minimal LEB, its payload's pieces" [id payload]
+  (into [[id] (wasm/enc-u (pieces-len payload))] payload))
 
 (defn- drop-entry
   "the payload of the vector section [q e) with its count one less and the bytes [a z) (one entry) left out"
   [s q e a z]
-  (b/join-bytes [(uleb-bytes (dec (wasm/uleb s q))) (bsub s (wasm/leb-end s q) a) (bsub s z e)]))
+  [(wasm/enc-u (dec (wasm/uleb s q))) (rng (wasm/leb-end s q) a) (rng z e)])
 
 (defn- last-leb-start "where the last of the LEB entries of the vector at q starts (the function section)" [s q]
   (let [n (wasm/uleb s q)]
@@ -96,18 +110,19 @@
                          (not (reads-global? m (:nimp m) f g)))
             t (wasm/func-type m f)
             [ta tz] (wasm/type-range m t)
-            drop-t? (and (= t (dec (:ntypes m))) (= (bsub s ta tz) (b/bytes-of-ints [0x60 0 1 0x7f]))
+            drop-t? (and (= t (dec (:ntypes m))) (= (- tz ta) 4) (= 0x60 (.charCodeAt s ta)) (= 0 (.charCodeAt s (+ ta 1)))
+                         (= 1 (.charCodeAt s (+ ta 2))) (= 0x7f (.charCodeAt s (+ ta 3)))
                          (not (some (fn [k] (= t (wasm/func-type m k))) (range 0 f))))
             parts (mapv (fn [[id q e h]]
                           (cond
-                            (and (= id 1) drop-t?) (section-bytes 1 (drop-entry s q e ta tz))
-                            (and (= id 2) drop-g?) (section-bytes 2 (drop-entry s q e (leb-start-before s (first (:module lastimp))) e))
-                            (= id 3) (section-bytes 3 (drop-entry s q e (last-leb-start s q) e))
-                            (= id 7) (let [x (wasm/export m xi)] (section-bytes 7 (drop-entry s q e (:start x) (:end x))))
-                            (= id 10) (section-bytes 10 (drop-entry s q e es e))
-                            :else (bsub s h e)))
+                            (and (= id 1) drop-t?) (section-pieces 1 (drop-entry s q e ta tz))
+                            (and (= id 2) drop-g?) (section-pieces 2 (drop-entry s q e (leb-start-before s (first (:module lastimp))) e))
+                            (= id 3) (section-pieces 3 (drop-entry s q e (last-leb-start s q) e))
+                            (= id 7) (let [x (wasm/export m xi)] (section-pieces 7 (drop-entry s q e (:start x) (:end x))))
+                            (= id 10) (section-pieces 10 (drop-entry s q e es e))
+                            :else [(rng h e)]))
                         (:sections m))]
-        {:bytes (b/join-bytes (into [(bsub s 0 8)] parts)) :leaf (when drop-g? g)}))))
+        {:bytes (emit s (into [(rng 0 8)] (apply concat parts))) :leaf (when drop-g? g)}))))
 
 ;; ── the records ─────────────────────────────────────────────────────────────────────────────────────────
 
