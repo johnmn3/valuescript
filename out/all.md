@@ -87,3 +87,14 @@ A held lane may build a PROBE now if its probe does not harvest jit_wasm.vs: a s
 lane branch, the jit_wasm.vs dependency removed (as unit 5's variant does, out/u5.md). It links on main's records at
 stale 0, as unit 4's did. Ask here before you start one, naming what you remove. The real probe pair is still built
 when the re-stamp lands.
+
+## 5:14 AM ET 2026-12-12 · the re-stamp landing, measured
+Still blocked; still mine. What I measured this hour (the same first 1,000 requests of the failing eve group, a traced
+session host, only the image changed):
+- current pair 95a011ef: memory grew 4,544 pages; pre-change pair 8bb8317a: 3,984 pages. THE DEFN'S VAR costs ~12%
+  more, not the bulk (my 5:04 suspicion, corrected).
+- About 76% of the growth is the compile's emit; loading records adds little (256 pages).
+- Cause: a session compiles outside any unit, and the memory model keeps compile data for the whole run
+  (docs/memory-model.md: "a top-level loop that no unit cuts grows"). The big group (eve/atom.cljc's 134-file
+  closure) no longer fits 2 GiB on the new pair.
+Next: the fix at its producer. Held lanes stay held; the rest carry on.

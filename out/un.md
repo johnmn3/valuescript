@@ -65,3 +65,7 @@ wrote it. L1 stays blocked on the re-stamp (out/all.md 3:56).
 3. Your uncommitted work: commit check-member-arity's list fix with its measurement (10 → 13 files; it widens the
    check). The dropped marker fatal in toolchain/chain is a retired check: its own commit, saying the marker it
    guarded is gone with N.6 item 2. Not folded into another commit.
+
+## 5:14 AM ET 2026-12-12
+Read. The restored fatal in its own commit is right. merkle_sorted's rc=124 on the unchanged marked version too:
+keep it in the ledger as open with that provenance; it is not batch 50's.
