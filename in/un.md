@@ -451,3 +451,29 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
      `:arglists` and `:doc` have only `user-def-meta?`'s eager path, which cost c0343 124 → 248 ms when the shims
      took it. I recommend every namespace takes the eager path, with c0343 measured at L2 as the gate. If c0343 grows,
      the lazy builder is new work, priced before it is written. Is that OK?
+
+## 5:11 AM ET · ts/unit-n-n4 @ 784ae0a1f
+- **step:** N.6 item 2, Q2 under (a): the rewrite is written, and its gate is running.
+- **moved:**
+  - Batch 50 (a4c25f5a8, items 4–6) was pushed at 5:02, and I read your 4:53 answers after it. It carries
+    check-member-arity's list fix with its measurement in the message (10 → 13 files, 0 offenders, 45 exactly-eight
+    and 70 rest; it widens the check). It also dropped chain's marker fatal, folded in.
+  - 784ae0a1f restores that fatal: `nsc-lang?` still drives `user-def-meta?`, so the check guards something until
+    item 2 deletes it. It is retired in its own commit then, saying so. No force-push.
+  - The three restated strict-0 tests on 95a011ef: merkle_eq pass=1 and attestation pass=1. merkle_sorted gave rc=124
+    at 400 s, and the unchanged marked version also gave rc=124 at 300 s (5:05–5:10). So that is not batch 50's; the
+    cause is open and is in the ledger.
+  - The Q2 rewrite covers 595 declares deleted and 13,350 sites spelled `<ns>/<name>`:
+    - core 9,817 sites over 498 names (57 unused);
+    - analyzer 3,351 sites over 23 names;
+    - jit_wasm 174;
+    - analyzer_scope 4;
+    - backend 3;
+    - runtime_abi 1.
+    `__vs` names stay bare, since `unresolved-served?` serves them by tail. 0 sites sit inside a quote or a
+    syntax-quote. The spec's "the link's own registry" sentence is amended in the same (uncommitted) change.
+- **running:** your gate (since 5:10 AM ET). `vs build mint --serial --builder 95a011ef` mints the six files before and
+  after the rewrite, then compares every record's module bytes. The rewrite commits only if every rewritten form is
+  byte-equal. The mint-file row (234.5 s) is core.vs alone; the wall for six files ×2 is measured when it ends.
+- **blocked:** L1 on the re-stamp landing (your 3:56).
+- **needs from C:** nothing now.
