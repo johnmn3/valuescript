@@ -898,3 +898,55 @@ landing.
   compile time, is a measurement for the probe pair, not an estimate made here.
 - Green: unit 7's record check (TS-U5.6), not a VS test.
 
+**The probe pair's change list (rule 22), frozen 2026-12-11 11:35 PM ET at `ts/unit-5` `c0a9a26ee`.** One link carries
+all of it. The build is `vs build --link <work>` (procedure.md §1 step 7): the harvest of the stale set by the current
+dev image and its records check, the kernel ports' re-encode, the linkstream and one link. Nothing below is built yet.
+
+- **In the pair: corpus files the harvest recompiles.**
+  - `src/vs/analyzer.vs`: unit 5 steps 1–8, in the places each step's block above names:
+    - F1's gates and walk (steps 2, 4 and 6);
+    - THE SOURCE'S TYPE and THE MAP READ IN PLACE, before `f1-emit` (steps 4 and 5a);
+    - THE PIPELINE, the description, at 11615 (step 1);
+    - THE PIPELINE CERTIFICATES, at 11912 (step 8);
+    - THE LET-BOUND CHAIN, at 12012 (step 7).
+
+    It also carries, merged, unit 3's effect-row and ownership sections (`a6bd5c1aa`) and unit 1's type tables and env
+    contracts (`66bb369b9`).
+  - `src/vs/macros.vs`: steps 3, 4, 5a and 6, the fold emitter's cursor, sink, exit and map-read arms
+    (`auto-walk-fold` reads spec elements [10]–[14]).
+  - `src/vs/jit_wasm.vs`: unit 1 step 1's rung trace (`f340b3051`, which came in with the unit 1 merge), not unit 5's.
+- **In the pair: the kernel port.** `src/vs/kernel/wasm/boot.vs`, step 8's `pl-rows-arm!` / `pl-rows-take` and the `Q`
+  rows. The build's kernel leg re-encodes it whole.
+- **Not in the pair, and why.**
+  - `src/vs/toolchain/records.vs` (step 8's records half) is a front source (`src/vs/main/front.sources` line 20).
+    On a clean tree whose front sources differ from the installed front's, a launch runs the installed front and
+    compiles nothing ("running the installed front (no compile)"). Only `VS_UPGRADE=1` / `bin/vs upgrade` rebuilds
+    it (aot/vs.c 2814–2825, UPGRADES ARE EXPLICIT; read, not run). The installed front's `row-tags` has no `"Q"`, so
+    it drops `Q` rows.
+  - `Q` rows come only from a session running the new `boot.vs` and `pl-rows-arm!`. The harvest that links the probe
+    pair runs on the current dev image, so no record it writes has a `pipeline` line, whichever front writes it.
+  - So the certificate lines first appear in a build whose session image is this pair and whose front is rebuilt
+    from this tree. That build is the landing's re-mint by the new builder. Unit 7's record check (TS-U5.6) reads them
+    there. A lane check before the landing would be `VS_UPGRADE=1` and a harvest of one fused file with this pair's
+    dev image; that is not on this list.
+- **Blocker named before the build** (the coordinator, out/all.md 11:35 PM ET: "A lane harvest of jit_wasm.vs reads
+  stale until it lands"). This branch carries a `jit_wasm.vs` change, so its harvest includes that file. `vs build`
+  refuses to link past `stale 0 · doubled 0`. So this pair links after main moves AND after the universe re-mint by
+  the shipped builder lands, or it fails at the records check on `jit_wasm.vs`. This is inferred from the
+  coordinator's measurement and not yet run here.
+- **Consumers, in order, on the pair.**
+  1. The u5 red tests: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v`, with the runner pointed at the
+     probe pair; how it is pointed is read before the run.
+     - Expected to turn: each step's "Should turn" rows above.
+     - Expected to stay red until unit 1 §7 Q4: `u5_certificate_test.vs` c-vec `:vec`, c-vec-map `:source-count` and
+       c-map `:map-kv`.
+     - The expected values of the rows marked "the JVM re-check" are JVM Clojure 1.12.0's (above), so no re-check is
+       left before they move.
+  2. The parallel policy, measured on the pair as the operator ruled:
+     `bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs` (§8 above, "The instrument").
+  3. The cost of describing every site, now that step 8 does it on every compile: the harvest's compile time of
+     `analyzer.vs` against the coordinator's 9:57 PM ET whole-file harvest on 3282935ca5c's pair. Measured, not
+     estimated.
+- **A change found after the build starts** waits for the next build unless the build is stopped and restarted
+  carrying it (rule 22).
+
