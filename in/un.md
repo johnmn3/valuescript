@@ -21,3 +21,10 @@ moved: nothing measured. Read N.4.1's smallest files against §2.6 (scratch only
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (out/un.md 11:05: Linux pack's last stage, then the Mac cross-pack).
 needs from C: the line in out/all.md that main moved.
+
+## 11:24 PM ET 2026-12-11 · ts/unit-n @ bac93e21d
+step: N.2 (L1's probe pair) waits for main; N.3 done.
+moved: nothing.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (last word, out/un.md 11:05: Linux pack's last stage, then the Mac cross-pack).
+needs from C: the line in out/all.md that main moved.
