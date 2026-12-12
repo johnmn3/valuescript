@@ -456,6 +456,36 @@ analyzer.vs and reader.vs unchanged. **core.vs fell by 44, one more than the 43 
 call in its body (core.vs:2847) is walked once fewer. A row can lower the count of a name it does not name. An expected
 fall for named calls is a floor where a removed call feeds a loop's values.
 
+**Amended 2026-12-12, 3:09 AM ET, before the source edit** (step 2; source only): a sixteenth batch, 21 rows from r25's
+ranks 150–299, so the roster has 318. 1 — `hash-map-count` and `__vs-amCount` (ground row `k7cnt`, as `count`);
+`hash-map-has-arm` and `set-has-arm` (ground row `k7kp`, as `contains?` and `__vs-amContains`'s row: a comparison is a
+read); `num-int`, `num-double`, `num-zero?`, `num-neg?`, `num-quot` (`prog:vs.core/num-…/n` exports, :4322–4342, as
+`int`, `double`, `zero?`, `neg?`, `quot`, the way `num-cast/1` is `num-cast`'s row); `rt-class-block-size` (:31307, a
+class's block size from the kernel's fixed table); `rt-xnum?`, `rt-ratio?`, `rt-bigdec?` (:3065–3067, a number's
+kind); `rt-vecform?` (:30129, as `rt-acc?`); `rt-state-acc-has?` (:33454, a builder's length compared, as
+`rt-text-count` reads a length); `rt-xf-argn` (:30220, `rt-xf-arg`'s field boxed as a number); `rt-kw-of` and
+`rt-kw-find` (:30049–30056, the canonical keyword of a text, made or found, as `keyword`, which the core table reads
+as class 1). 6 — `rt-text-subs3` (:25984, as `subs`). 7 — `num-rand` (:4727, as `rand`). 12 — `rt-stream-kind`
+(:92190: the stream's word at offset 24, which is slot 0 of `rt-stream-ref` and `rt-stream-set!`, so read as a cell).
+Not rows, read: `rt-get-door` (:95562, a get whose third argument can be the answer; class 2 joins a default only for
+the names `eo-class-call` lists, so it is not a row until that list names it); `rt-seal-eq` (:28194,
+`kernel/eve_seal_eq`, not read through); `rt-str-all` (`pstr_all`, not read through); `rt-meta-carry` and
+`rt-untyped` (a root copied with metadata, as `rt-root-with-meta`); `rt-atom-meta` (the atom's metadata, as
+`rt-atom-meta-get`); `rt-thread-base` (the thread's base, which `rt-thread-base!` writes); `rt-memory-pages`,
+`rt-kstat-classes`, `rt-kstat-c15` (the allocator's state); `rt-var-meta!`, `rt-var-text`, `rt-var-row?`, `rt-ns-cur`
+(the var table); `rt-bind-push`, `rt-bind-pop`, `rt-bind-stack` (the thread's binding stack); `rt-try3` (a caught
+call); `rt-reduce-str`, `rt-reduce-list`, `rt-map-reduce-kv` (they call fns at positions no class reads by name);
+`__vs-eveHashMapRawArr` (`.unresolved-callees`); `Array.` (interop with no ground row); and core.vs `defn`s below
+their first call (forward references): `coll-rest-empty`, `line-view-first`, `coll-hash-set-nonstorable`,
+`-atom-or-volatile?`, `lazy-run`, `lazy-cas!`, `vs-seq`, `flat-map-first`, `vs-lazy-seq`, `js-truthy`,
+`print-seq-items`, `line-view-pr`, `coll-equal-rest`, `flat-map-n`, `flat-map-contains?`, `flat-map-items`,
+`flat-map-reduce`. Expected before the run, from r25's measured counts: core.vs — 2 each of `hash-map-count`,
+`__vs-amCount`, `hash-map-has-arm`, `set-has-arm`, `rt-xnum?`, `rt-ratio?`, `rt-bigdec?`, `rt-vecform?`,
+`rt-xf-argn`, and 3 each of the other twelve, 54, so 3,233 → 3,179 or lower (§33: a floor); reader.vs spells
+`vs.core/rt-ratio?` and `vs.core/rt-xnum?` once each, in `ratio-integral` (no loop), so 121 → 119; macros.vs and
+analyzer.vs spell none, 137 and 4,348 unchanged. Four new pins (88): `hash-map-count` as `count`, `num-quot` as
+`quot`, `rt-kw-of` as `keyword`, `num-rand` as `rand`. 263 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
