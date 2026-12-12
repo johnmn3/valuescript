@@ -763,6 +763,13 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    fixed first, none a gap in the proof: an extra closing parenthesis, a field named `s` hiding the state in a catch-all case, `cases` given a term
    (it takes a hypothesis: the term is bound with `have` first), `revert h` taking the hypotheses after h along
    (`rw … :at h` instead), and `subst` on a variable older than its value's (`rw (<- ho)` instead).
+   MEASURED over the tree at `1c8648d12`, 2026-12-11 9:46-10:03 PM ET, one chain: `bin/vs prove` printed
+   `VSM-COVERAGE: hastype-rules 6 e-forms 6/17 ops 5/113 rules-applying 1/8 hascost-rules 0` and `VSM-PROVE: declarations
+   873 groups 5 proved 3 theorems 6 stated 6 proved 4 other-axioms sorryAx` (the run 148.8 s; 3 min 41 s with its compile).
+   `bin/vs recheck`: `VSM-RECHECK: declarations 873 axioms sorryAx lean accepted 873 ansatz skipped export 241ef687…5284b`
+   (4 min 38 s with its compile, exit 1 for `sorryAx`; `sha256sum` of the kept export prints the same digest).
+   `vsm_theorems_test`: 12 passed, 2 failed, the `sorryAx` of `VsM.owned_update_unobservable` and `VsM.cost_sound`.
+   `vsm_recheck_test`: 857 passed, 3 failed, consistent with `sorryAx` alone as at step 9's first measurement.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
    Begun 2026-12-11. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel
@@ -820,7 +827,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | 811 of 811 declarations accepted (2026-12-11, 50.8 s; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 873 of 873 declarations accepted (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
