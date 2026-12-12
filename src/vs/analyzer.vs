@@ -7748,6 +7748,9 @@
 (def pl-chunk (atom false))
 ;; pl-srcsink says the form being walked is pl-sink-source's reading of a sink read once (:law/sink-source)
 (def pl-srcsink (atom false))
+;; in explain mode, [s CHAIN] of the let-bound reading (pl-let-source) while the let it rewrote is walked: the site that
+;; holds that CHAIN is the one the reading made, and its description carries :law/let-chain, premise [:owned s]
+(def pl-letsrc (atom nil))
 (defn pl-off! [reason stage]
   (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
 ;; the same with the refused stage's effect row (unit 3's row-of, a set); pl-note-off! writes it as :row
@@ -9577,8 +9580,11 @@
   (let [mode (form-nth site 0) F (form-nth site 1) ks (form-nth site 3) fns (form-nth site 4) m (form-count ks)
         a0 (reader-accum-new)
         ;; THE SINK READ ONCE (pl-sink-source): the inner sink is owned and its one consumer only reads it
-        a1 (let [t (if threaded (reader-accum-push a0 (pl-law0 "thread-last")) a0)]
-             (if ss (reader-accum-push t (pl-law1 "sink-source" "premise" (make-vector (accumulator-2 (pl-k "owned") (pl-k "inner"))))) t))
+        ;; THE LET-BOUND CHAIN (pl-let-source) first: the let's chain moved to its one read, then that read threaded
+        a1 (let [ls (form-nth ss 1)
+                 t0 (if (= ls false) a0 (reader-accum-push a0 (pl-law1 "let-chain" "premise" (make-vector (accumulator-2 (pl-k "owned") ls)))))
+                 t (if threaded (reader-accum-push t0 (pl-law0 "thread-last")) t0)]
+             (if (form-nth ss 0) (reader-accum-push t (pl-law1 "sink-source" "premise" (make-vector (accumulator-2 (pl-k "owned") (pl-k "inner"))))) t))
         a2 (cond
              ;; THE SINK (pl-sink-kind): the transient is the site's own builder; a sized one is sized from the source
              (= ctx "into")
@@ -9628,7 +9634,8 @@
                    a)))
              a7)]
     (make-vector (reader-accum-push a8 (pl-law1 "cursor" "kind" (pl-k cur))))))
-;; ss: the site is pl-sink-source's reading of a sink read once (:law/sink-source)
+;; ss: [sink-source let-chain] — true when the site is pl-sink-source's reading of a sink read once (:law/sink-source);
+;; the let's symbol s when it is the let-bound reading's (pl-let-source; :law/let-chain), else false
 (defn pl-ir [site f k locals ns threaded chunk ss]
   (let [mode (form-nth site 0) F (form-nth site 1) init (form-nth site 2) ks (form-nth site 3) fns (form-nth site 4)
         x (form-nth site 5)
@@ -9704,6 +9711,13 @@
         b (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
             a (pl-k "exit")) exit) (pl-k "legal")) legal) (pl-k "laws")) laws)]
     (reader-map (if par (reader-accum-push (reader-accum-push b (pl-k "par")) true) b))))
+;; does x hold the form c (the same form, not an equal one) anywhere
+(defn pl-holds? [x c]
+  (if (identical? x c)
+    true
+    (if (or (form-list? x) (form-vector? x))
+      (loop [i 0] (if (< i (form-count x)) (if (pl-holds? (form-nth x i) c) true (recur (+ i 1))) false))
+      false)))
 ;; a site in explain mode: its parts walked as f1-emit walks them (F, INIT, the stage fns, X — an inner site is
 ;; recorded first), then numbered and recorded. Answers the form as written (non-nil: to f1-walk the site was taken).
 (defn pl-note! [site f locals ns top]
@@ -9727,7 +9741,9 @@
                      false))]
     (reset! f1-sites k)
     (reset! pl-off nil)
-    (pl-push! (pl-ir site f k locals ns threaded chunk0 ss0))
+    (pl-push! (pl-ir site f k locals ns threaded chunk0
+                     (make-vector (accumulator-2 ss0 (let [sc (deref pl-letsrc)]
+                                                       (if (nil? sc) false (if (pl-holds? f (form-nth sc 1)) (form-nth sc 0) false)))))))
     f))
 ;; a candidate a gate refused, in explain mode: the note the gate left (pl-off!) recorded against the form, once
 (defn pl-note-off! [f]
@@ -9761,6 +9777,127 @@
         true)
       true)
     false))
+;; ── THE LET-BOUND CHAIN (type-system unit 5, step 7; docs/type-system/U5-fused-pipelines.md §3 step 7; PLAN §5 "a lazy
+;; chain read by one terminal in the same form"). Under the planner, (let [b i … s CHAIN] BODY…) is read as the same let
+;; without s and with CHAIN in s's one read, when:
+;;   s is the let's last binding, a plain symbol, so CHAIN's names mean at the read what they meant at s;
+;;   CHAIN is a chain of stages (f1-chain-arg?) whose stage fns and source are plain (pl-chain-plain?: a symbol, a
+;;   keyword, a number, a fn literal, a (range …) of those), so evaluating it later runs nothing in another order;
+;;   BODY reads s exactly once (pl-uses), as a direct argument of a top-level body form g that, with CHAIN in its place,
+;;   is a site (pl-site-with?: the form or its thread-last expansion, through every gate the site has);
+;;   unit 3's own-of answers :owned for CHAIN (a fresh lazy seq no other holder keeps).
+;; The chain is then realized by that terminal alone, so nothing can observe that it was never a lazy seq; its stages
+;; still pass the site's own gates (an impure stage under a chunked terminal is refused there, and the let is left as
+;; written). A chain read twice, captured by a closure, stored or returned keeps its lazy seq: in explain mode the let is
+;; recorded :refused :shared-source when one of its reads would have been a site. The site's description carries
+;; :law/let-chain, premise [:owned s].
+(defn pl-binder-head? [hn]
+  (or (= hn "fn") (= hn "fn*") (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*") (= hn "letfn")
+      (= hn "binding") (= hn "for") (= hn "doseq") (= hn "dotimes") (= hn "if-let") (= hn "when-let")
+      (= hn "if-some") (= hn "when-some") (= hn "when-first") (= hn "with-open") (= hn "delay") (= hn "lazy-seq")
+      (= hn "future")))
+;; the reads of the local nm in x: none under a quote; a form that binds or defers (pl-binder-head?) and mentions nm
+;; counts 2 — a closure's read may run any number of times, and a binder that shadows nm is not told apart
+(defn pl-uses [x nm]
+  (cond
+    (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (if (= (reader-symbol-name x) nm) 1 0) 0)
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)
+            h (if (form-list? x) (if (> n 0) (form-nth x 0) nil) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) "") "")
+            c (if (= hn "quote") 0 (loop [i 0 c 0] (if (< i n) (recur (+ i 1) (+ c (pl-uses (form-nth x i) nm))) c)))]
+        (if (if (pl-binder-head? hn) (> c 0) false) 2 c))
+    :else 0))
+(defn pl-sym-named? [x nm]
+  (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
+;; does the list g name nm as a direct argument (not its head)
+(defn pl-arg-of? [g nm]
+  (if (form-list? g)
+    (loop [i 1] (if (< i (form-count g)) (if (pl-sym-named? (form-nth g i) nm) true (recur (+ i 1))) false))
+    false))
+;; g with its direct argument nm replaced by c
+(defn pl-subst-arg [g nm c]
+  (let [n (form-count g)]
+    (make-list (loop [i 0 a (reader-accum-new)]
+                 (if (< i n)
+                   (let [x (form-nth g i)] (recur (+ i 1) (reader-accum-push a (if (if (> i 0) (pl-sym-named? x nm) false) c x))))
+                   a)))))
+;; is g, with CHAIN for its argument nm, a site (the form or its thread-last expansion). A probe: the explain-mode note
+;; a gate leaves is put back as it was
+(defn pl-site-with? [g nm chain locals ns]
+  (if (pl-arg-of? g nm)
+    (let [o (deref pl-off)
+          g2 (pl-subst-arg g nm chain)
+          r (pl-top-site? (if (f1-any-thread-form? g2 locals ns) (f1-thread-last-expand g2) g2) locals ns)]
+      (reset! pl-off o)
+      r)
+    false))
+;; a read of nm anywhere in x that would be a site with CHAIN in its place (the :shared-source note's question)
+(defn pl-site-read? [x nm chain locals ns]
+  (cond
+    (pl-site-with? x nm chain locals ns) true
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (if (if (form-list? x) (if (> (form-count x) 0) (pl-sym-named? (form-nth x 0) "quote") false) false)
+        false
+        (loop [i 0] (if (< i (form-count x)) (if (pl-site-read? (form-nth x i) nm chain locals ns) true (recur (+ i 1))) false)))
+    :else false))
+(defn pl-plain-leaf? [x]
+  (or (reader-symbol? x) (reader-keyword? x) (__vs-isNumberForm x) (f1-fn-lit-form? x)))
+(defn pl-chain-plain? [chain locals ns]
+  (loop [c (if (f1-any-thread-form? chain locals ns) (f1-thread-last-expand chain) chain)]
+    (if (nil? (f1-step-kind-x c 3 locals ns))
+      (if (pl-plain-leaf? c)
+        true
+        (if (if (form-list? c) (if (> (form-count c) 0) (f1-core-head? (form-nth c 0) "range" locals ns) false) false)
+          (loop [i 1] (if (< i (form-count c)) (if (pl-plain-leaf? (form-nth c i)) (recur (+ i 1)) false) true))
+          false))
+      (if (pl-plain-leaf? (form-nth c 1)) (recur (form-nth c 2)) false))))
+;; f a let whose last binding is a plain symbol: [s CHAIN], else nil
+(defn pl-let-last [f ns]
+  (if (if (form-list? f) (if (> (form-count f) 2) (form-vector? (form-nth f 1)) false) false)
+    (let [h (form-nth f 0) bs (form-nth f 1) nb (form-count bs)]
+      (if (if (pl-sym-named? h "let") (if (nil? (mx-macro-for-head h ns)) (if (> nb 1) (= (mod nb 2) 0) false) false) false)
+        (let [s (form-nth bs (- nb 2))]
+          (if (if (reader-symbol? s) (if (nil? (reader-symbol-ns s)) (not (= (reader-symbol-name s) "&")) false) false)
+            (make-vector (accumulator-2 s (form-nth bs (- nb 1))))
+            nil))
+        nil))
+    nil))
+(defn pl-let-source [f locals ns]
+  (let [sc (if (pl-on?) (pl-let-last f ns) nil)]
+    (if (nil? sc)
+      nil
+      (let [nm (reader-symbol-name (form-nth sc 0))
+            chain (form-nth sc 1)
+            n (form-count f)
+            ;; every binding of the let, s among them, for CHAIN's reading and the probes alike: a name a binding
+            ;; shadows is never read as core's (an over-shadow refuses; nothing under-shadows)
+            bl (f1-form-locals f locals)]
+        (if (if (f1-chain-arg? chain bl ns) (pl-chain-plain? chain bl ns) false)
+          (let [uses (loop [i 2 c 0] (if (< i n) (recur (+ i 1) (+ c (pl-uses (form-nth f i) nm))) c))]
+            (if (= uses 1)
+              (let [gi (loop [i 2] (if (< i n) (if (pl-site-with? (form-nth f i) nm chain bl ns) i (recur (+ i 1))) nil))]
+                (cond
+                  (nil? gi) nil
+                  (= (own-of chain (pl-env bl ns)) :owned)
+                    (let [bs (form-nth f 1)]
+                      (make-list (loop [i 0 a (reader-accum-new)]
+                                   (if (< i n)
+                                     (recur (+ i 1)
+                                            (reader-accum-push a (cond
+                                                                   (= i 1) (make-vector (f1-acc-from bs 0 (- (form-count bs) 2)))
+                                                                   (= i gi) (pl-subst-arg (form-nth f i) nm chain)
+                                                                   :else (form-nth f i))))
+                                     a))))
+                  :else (do (pl-off! "shared-source" nil) nil)))
+              (do
+                (if (if (> uses 1) (deref pl-explaining) false)
+                  (if (loop [i 2] (if (< i n) (if (pl-site-read? (form-nth f i) nm chain bl ns) true (recur (+ i 1))) false))
+                    (pl-off! "shared-source" nil)
+                    nil)
+                  nil)
+                nil)))
+          nil)))))
 ;; the thread-last expansion e walked; in explain mode pl-thread says, for the walk of e alone, that e's top is a site
 (defn pl-thread-walk [e locals ns top]
   (if (deref pl-explaining)
@@ -9778,9 +9915,13 @@
           h (form-nth f 0)]
       (reset! pl-chunk (if (= (form-count f) 3) (if (reader-symbol? h) (= (reader-symbol-name h) "into") false) false))
       (reset! pl-srcsink (not (nil? (pl-sink-source f locals ns))))
-      (let [w (f1-walk r2 locals ns top)]
+      (let [ls0 (deref pl-letsrc)
+            sc (pl-let-last f ns)
+            _l (if (nil? sc) nil (if (nil? (pl-let-source f locals ns)) nil (reset! pl-letsrc sc)))
+            w (f1-walk r2 locals ns top)]
         (reset! pl-chunk old)
         (reset! pl-srcsink false)
+        (reset! pl-letsrc ls0)
         w))
     (f1-walk r2 locals ns top)))
 ;; is f a (pipeline-explain FORM) the builtin names: no local, def, refer or user macro of the name, the planner on
@@ -9839,7 +9980,7 @@
         nil
         (let [_o (if (deref pl-explaining) (reset! pl-off nil) nil)   ;; a gate's note is of this form's own readers
               r2 (let [q (f1-reduce2 f locals ns)]
-                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (f1-sink f locals ns) q4)) q3)) q2)) q))]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (let [q5 (pl-let-source f locals ns)] (if (nil? q5) (f1-sink f locals ns) q5)) q4)) q3)) q2)) q))]
          (if (not (nil? r2))
           (pl-r2-walk r2 f locals ns top)
           (let [fi (f1-into-form f locals ns)

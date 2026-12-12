@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a and 6 written, unbuilt
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a, 6 and 7 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -804,4 +804,34 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
 - Should turn on the probe pair: `u5_map_entries_test.vs` m-destr, m-val, m-key-filter and m-step (no MapEntry). The
   m-into-entries negative is left as written: `identity` is no reader, so it gets no mark and no arm. Also
   `u5_certificate_test.vs` c-map's `:law/entry-elide`, but not its `:map-kv`, which needs the type (above).
+
+**Step 7, laziness: written 2026-12-12, unbuilt** (the same instruction as step 6's).
+
+- THE LET-BOUND CHAIN (`analyzer.vs` `pl-let-source`, in F1's reader chain after `pl-sink-source`; the section sits
+  above `pl-thread-walk`). Under the planner, `(let [b i … s CHAIN] BODY…)` is read as the same let without s, with
+  CHAIN in s's one read. All of these must hold:
+  - s is the last binding and a plain symbol, so CHAIN's names mean at the read what they meant at s.
+  - CHAIN is a chain of stages (`f1-chain-arg?`) whose stage fns and source are plain (`pl-chain-plain?`: a
+    symbol, a keyword, a number, a fn literal, or a `(range …)` of those), so evaluating it later runs nothing in
+    another order. Both are read under every binding of the let (`f1-form-locals`), so a name a binding shadows is
+    never read as core's.
+  - BODY reads s exactly once (`pl-uses`). A quoted s is not counted. A binding or deferring form (fn, let, loop,
+    for, doseq, delay, lazy-seq, future, …) that mentions s counts 2.
+  - That read is a direct argument of a top-level body form that, with CHAIN in its place, is a site (`pl-site-with?`
+    over `pl-top-site?`, the form or its thread-last expansion, through every gate the site has). The probe puts back
+    any explain-mode note a gate leaves.
+  - Unit 3's `own-of` answers `:owned` for CHAIN.
+- The site's stages still pass its own gates. `l-escape-count`'s `(first s)` over a `swap!` stage is refused there
+  (rule 2 for a chunked terminal), so the let is left as written and `first` still realizes 32.
+- A chain read twice, captured, stored or returned keeps its lazy seq. In explain mode the let is recorded
+  `:refused :shared-source` when one of its reads would have been a site (`pl-site-read?`), or when `own-of` does not
+  answer `:owned`. c-escape `(let [s (map inc v)] [s (reduce + 0 s)])` gives that one description and no other:
+  `(reduce + 0 s)` over a bare local is no site.
+- The description: the site the reading made carries `:law/let-chain` with premise `[:owned s]`, ahead of
+  `:law/thread-last`. Explain mode keeps `[s CHAIN]` in `pl-letsrc` while the rewritten let is walked, and
+  `pl-holds?` (identity, not equality) picks the site that holds that CHAIN. The flag reaches `pl-laws` as the second
+  element of `pl-ir`'s `ss`, now `[sink-source let-chain]`, which keeps both functions at eight parameters.
+- Unresolved on this branch until unit 3 lands: `own-of`.
+- Should turn on the probe pair: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy (its four reads are the
+  library's, as written) and `u5_certificate_test.vs` an-escaping-source-is-refused.
 
