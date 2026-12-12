@@ -4,7 +4,7 @@
 ;; callee defined twice, a ^:redef callee defined twice, with-redefs and alter-var-root on a ^:redef callee, each read
 ;; by a caller compiled before the change. Values are captured at top level in the order the forms run, as
 ;; redef_test.vs does. Clojure's answers.
-;; MEASURED 2026-12-12 12:40-1:05 AM ET (main 1a649fd6b56, pair 95a011effe3a3f6b): defined twice answers right at 3-7
+;; MEASURED 2026-12-12 12:30-12:45 AM ET (main 1a649fd6b56, pair 95a011effe3a3f6b): defined twice answers right at 3-7
 ;; and wrong at 8, under both bin/vs run and bin/vs test (plain: [8 8], the new body never reached; ^:redef: [8000 8000],
 ;; the new body answered before it was defined); with-redefs right at 3-8; alter-var-root right at 3-8 under bin/vs test,
 ;; wrong at every arity under bin/vs run ([n n]). bin/vs test: 2 deftests pass, 2 fail (the two defined-twice rows).
