@@ -20,7 +20,7 @@
                        runtime's own raises and ex-info's ExceptionInfo carry too (UP1 A3, the exception model)
 
    This file is the runtime those lower to; it is a library, compiled in front of a program that uses it
-   (vs/scripts/vs-wasm-leg's prelude), so editing it needs no bake." {:vs/lang true})
+   (vs/scripts/vs-wasm-leg's prelude), so editing it needs no bake.")
 
 ;; ── the class registry ───────────────────────────────────────────────────────────────────────────────
 ;; fqcn -> {:super \"<fqcn>\"|nil :interfaces [\"<fqcn>\" …] :methods {\"<javaName>\" (fn [this & args] …)}}
@@ -569,9 +569,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (string? x) (reduce (fn [h cp]
                           (if (> cp 65535)
                             (let [v (- cp 65536)
-                                  h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
-                              (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
-                            (bit-or (+ (* 31 h) cp) 0)))
+                                  h (unchecked-int (+ (* 31 h) (+ 55296 (quot v 1024))))]
+                              (unchecked-int (+ (* 31 h) (+ 56320 (rem v 1024)))))
+                            (unchecked-int (+ (* 31 h) cp))))
                         0
                         (map int x))
     (and (integer? x) (< -2147483649 x 2147483648)) (if (neg? x) (- -1 x) x)
