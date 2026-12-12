@@ -254,6 +254,12 @@
         "(defn nt0 [] (rand))\n"
         "(defn cn [f o] (vs.core/rt-calln f o))\n"
         "(defn cn0 [f o] (apply f o))\n"
+        "(defn sh [s] (vs.core/rt-str-hash32 s))\n"
+        "(defn sh0 [s] (hash s))\n"
+        "(defn mv [m] (vs.core/rt-map-vals m))\n"
+        "(defn mv0 [m] (vals m))\n"
+        "(defn ta [t k v] (vs.core/rt-transient-assoc t k v))\n"
+        "(defn ta0 [t k v] (assoc! t k v))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -365,6 +371,10 @@
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn"))))
+  ;; the fourteenth batch: hash, vals, assoc!
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sh0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sh"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mv0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mv"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ta0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ta"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

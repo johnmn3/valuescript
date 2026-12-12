@@ -8325,6 +8325,13 @@
 ;;     store window's clock stamp), rt-u1-lazy-off (a global word), rt-var-name (a var's own word), rt-bin-of (its
 ;;     argument or a new block, as rt-bytes), rt-first-char (a scalar after a rope's copy), rt-sorted-by (it calls
 ;;     its comparator argument now), js/Error. and js/TypeError. (no ground row; the emitter's rewrite is unread).
+;; The fourteenth batch, the rest of r23's ranks 31-130: 1 — rt-str-hash32 (a string's hash, as hash) · 2 —
+;;     rt-thrown-value (a caught marker's payload slot) · 3 — rt-map-vals (as vals) · 4 — rt-transient-assoc (the
+;;     transient written in place, as assoc!; its key lookup a comparison) · 12 — rt-stream-ref (a stream's slot,
+;;     which rt-stream-set! writes in place, read as a cell, as frame-slot-offset).
+;;     Not rows: rt-store! (the store window's global counter), rt-acc-cat (pcat walks through pitems, which can
+;;     realize a lazy seq), rt-try2 (a caught call, as rt-try0), rt-atom-cas-id! (a CAS, as js/kr.runtime_cas_BANG),
+;;     rt-atom-meta-set! (the atom's metadata), rt-typed (a root copied with new metadata, as rt-root-with-meta).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8416,6 +8423,11 @@
     (= nm "vs.core/rt-scatn") 6
     (= nm "vs.core/rt-nano-time") 7
     (= nm "vs.core/rt-calln") 17
+    (= nm "vs.core/rt-str-hash32") 1
+    (= nm "vs.core/rt-thrown-value") 2
+    (= nm "vs.core/rt-map-vals") 3
+    (= nm "vs.core/rt-transient-assoc") 4
+    (= nm "vs.core/rt-stream-ref") 12
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
