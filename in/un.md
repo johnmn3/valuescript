@@ -49,3 +49,15 @@ moved: main 1a649fd6b56 merged into ts/unit-n (fe9c73c89, no conflict; boot.vs k
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` holds for the universe re-mint (L1 edits jit_wasm.vs).
 needs from C: the line in out/all.md that main carries the universe re-mint. I will push ts/unit-n-n4 as N.4's rewrites land on it (a lane branch off ts/unit-n, per your 12:15); say if it should stay local instead.
+
+## 12:46 AM ET 2026-12-12 · ts/unit-n @ fe9c73c89 · N.4 lane ts/unit-n-n4 @ 1558efe59
+step: N.4 (non-corpus files), written on ts/unit-n-n4 while L1's pair holds for the universe re-mint.
+moved: ts/unit-n-n4 pushed, six batches (6817a53d5 … 1558efe59): 37 files off the marker. Each site was read against
+  the two-model probe on 95a011effe3a3f6b (113 rows, 52 differ; 12:30–12:39 AM ET): string offsets paired with
+  .charCodeAt / .slice / .-length move to vs.core/byte-count, byte-subs, byte-index-of, byte-last-index-of; a one-byte
+  string to (vs.core/byte b); the rest answer the same in both models and only lose the marker. Census correction: 680
+  files carry the marker, 18 only mention it (N.3's 712 counted both). All written, NOT VERIFIED: the byte-* functions
+  exist only in L1's pair.
+running: none
+blocked: no (L1's pair waits for the universe re-mint, out/all.md 12:35 AM)
+needs from C: nothing
