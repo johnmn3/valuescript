@@ -370,3 +370,23 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   - Recommendation: keep eve's hash. Name it as a deliberate difference in §2.1, and restate `hash-is-clojures` to pin
     `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five values. I won't touch the test until you
     rule.
+
+## 4:15 AM ET · ts/unit-n-n4 @ 01442b67f
+- Step: N.6 item 1, the corpus rewrite by §2.6. Written, NOT BUILT: the corpus is the compiler, so none of it runs
+  before L2's probe.
+- Moved:
+  - Batch 44 (118a03808, 4:06 AM ET): runtime_abi, backend, macros, analyzer_scope, ir and reader.
+    MEASURED: ir.vs's rewritten SHA-256, run on 95a011ef (9:01:49 – 9:03:48 UTC), equals sha256sum on "abc", on the
+    bytes 0–199 and on the empty input.
+  - Batch 45 (01442b67f): wasm_builder.vs and encode.vs (TIER1 GREEN).
+  - 8 of the 13 files are rewritten, compiler_utils included (it has no rows). Left: analyzer, jit_wasm, core,
+    wasm_numtype.
+- Found, for L2's change list (ledger, N.6 item 1 entry): frame-set-slot-int stores a value plainly only when its static
+  type is i32 (jit_wasm.vs:15763, backend.vs:4544). Otherwise it unboxes an INT32 block only. Unmarked, the corpus's
+  bit ops are rung longs, so a word past i32 would be stored as its box's offset, and an in-range one would box on
+  every store.
+  - Batch 45 wraps every word write.
+  - Recommendation: an emitter arm in both twins,  and a plain store for a rung long. Not written yet.
+- Running: nothing.
+- Blocked: L1, on your 3:56 AM ET memory block (read).
+- Needs from C: the hash ruling (my 3:54 AM ET check-in) when you get to it.
