@@ -5337,7 +5337,7 @@
      ;; instance number:
      ;;   the signature table (L+976, its count L+980; 16 B a row: the compact signature's bytes · their length · the
      ;;     import's linked type + 1 · the member's funcidx + 1): row k is u.t<k>, one per distinct signature a typed-call
-     ;;     import names;
+     ;;     import names or an instance's typed line names ($lk_tsigrow; C, out/u2.md 2026-12-12 5:14 AM ET);
      ;;   the instance table (L+968, its count L+972; 16 B a row: the def's leaf · the line's signature, compact ($lk_tl2c:
      ;;     [length · bytes]) · the instance's funcidx · its Var adapter's funcidx + 1): one per function export that a
      ;;     `typed <i> <sig> fn$t<i>` line of the module's record names (PMOD +48, at L+964 while $lk_prog reads the module;
@@ -5460,12 +5460,60 @@
          (wasm/i32-store a 0 :offset 12)
          (wasm/i32-store L (wasm/+ n 1) :offset 980)
          n))
+     ;; THE MEMBERS' SIGNATURES (C, out/u2.md 2026-12-12 5:14 AM ET): every instance's signature has its row, whether or
+     ;; not a typed-call import of this link names it, so a record loaded later (a delta, a session's load) finds its
+     ;; signature's member. Compact signature $c ([length · bytes], $lk_tl2c) -> its row, added when new with its own
+     ;; functype — (the params' valtypes, i32 the name) -> (i32 the tag, the result's valtype), $lk_tsigty's; a malformed
+     ;; one, exit 86
+     (wasm/defn- lk_tsigrow {:raw-memory true} [L c]
+       (wasm/let [p 0 l 0 i 0 a 0 n 0 t 0]
+         (wasm/set! p (wasm/+ c 4))
+         (wasm/set! l (wasm/i32-load c))
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 976))
+           (wasm/i32-store L (lk_alloc L 65536) :offset 976)
+           (wasm/i32-store L 0 :offset 980))
+         (wasm/set! n (wasm/i32-load L :offset 980))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl i 4)))
+             (wasm/when (wasm/= (wasm/i32-load a :offset 4) l)
+               (wasm/when (memeq (wasm/i32-load a) p l) (wasm/return i)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br lp)))
+         ;; 60 · m+1 · the m params · 7f · 02 7f · the result's valtype (16 B: $lk_tl2c's at most ten letters)
+         (wasm/set! t (lk_alloc L 16))
+         (wasm/i32-store8 t 96)
+         (wasm/set! i 0)
+         (wasm/block pd
+           (wasm/loop pl
+             (wasm/when (wasm/>=u i l) (die 86))   ;; no ">"
+             (wasm/br-if pd (wasm/= (wasm/i32-load8-u (wasm/+ p i)) 62))
+             (wasm/when (wasm/>=u i 8) (die 86))
+             (wasm/i32-store8 (wasm/+ t (wasm/+ i 2)) (lk_tcv (wasm/i32-load8-u (wasm/+ p i))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br pl)))
+         (wasm/when (wasm/not= l (wasm/+ i 2)) (die 86))   ;; ">" and one letter after the i params
+         (wasm/i32-store8 t (wasm/+ i 1) :offset 1)
+         (wasm/i32-store8 (wasm/+ t i) 127 :offset 2)
+         (wasm/i32-store16 (wasm/+ t i) 32514 :offset 3 :align 1)   ;; 02 7f
+         (wasm/i32-store8 (wasm/+ t i) (lk_tcv (wasm/i32-load8-u (wasm/+ p (wasm/+ i 1)))) :offset 5)
+         (lk_tsigty p l t (wasm/+ i 6))   ;; every letter a valtype, checked as an import's type is
+         (wasm/when (wasm/>=u n 4096) (die 86))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 976) (wasm/shl n 4)))
+         (wasm/i32-store a p)
+         (wasm/i32-store a l :offset 4)
+         (wasm/i32-store a (wasm/+ (lk_typeidx L t (wasm/+ i 6)) 1) :offset 8)
+         (wasm/i32-store a 0 :offset 12)
+         (wasm/i32-store L (wasm/+ n 1) :offset 980)
+         n))
      ;; a function export named [$p, $p+$l) (`fn$t…`) of def $def's module, linked as $fi: an instance when a typed line of
      ;; the module's record names that export (L+964: [n · (k · signature leaf · export leaf) x n]) — its instance-table row,
-     ;; keyed by the def and the line's signature. An export no typed line names is no instance: a typed call of it is
-     ;; refused ($lk_tres, exit 84)
+     ;; keyed by the def and the line's signature, and the signature's row in the signature table ($lk_tsigrow: its member
+     ;; is made whether or not an import of this link names it). An export no typed line names is no instance: a typed
+     ;; call of it is refused ($lk_tres, exit 84)
      (wasm/defn- lk_tinst {:return :none :raw-memory true} [L def p l fi]
-       (wasm/let [tl 0 i 0 a 0 x 0 sg 0 n 0]
+       (wasm/let [tl 0 i 0 a 0 x 0 sg 0 n 0 c 0]
          (wasm/set! tl (wasm/i32-load L :offset 964))
          (wasm/when (wasm/bit-or (wasm/zero? tl) (wasm/zero? def)) (wasm/return))
          (wasm/block d
@@ -5486,11 +5534,13 @@
          (wasm/set! n (wasm/i32-load L :offset 972))
          (wasm/when (wasm/>=u n 16384) (die 86))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 968) (wasm/shl n 4)))
+         (wasm/set! c (lk_tl2c L sg))   ;; the line's signature, compact: [length · bytes]
          (wasm/i32-store a def)
-         (wasm/i32-store a (lk_tl2c L sg) :offset 4)   ;; the line's signature, compact: [length · bytes]
+         (wasm/i32-store a c :offset 4)
          (wasm/i32-store a fi :offset 8)
          (wasm/i32-store a 0 :offset 12)
-         (wasm/i32-store L (wasm/+ n 1) :offset 972)))
+         (wasm/i32-store L (wasm/+ n 1) :offset 972)
+         (wasm/drop (lk_tsigrow L c))))
      ;; THE TYPED CALL REFUSED, exit 84: `X 5 0 0 <callee>: cannot link: typed-call <sig> in <caller>: no typed line of that
      ;; signature` on stderr — leaf $k (0: none), signature row $sg, the site's body $b (its caller as $lk_unres_row finds
      ;; it: the program def whose funcidx is the template's functions + b, else "a fn literal or top-level form")
@@ -14061,8 +14111,8 @@
            (wasm/drop (lk_dredef L -1 6))
            (wasm/drop (lk_dredef L -1 7))
            (wasm/drop (lk_dredef L -1 8))
-           ;; THE TYPED MEMBERS: u.t<k>, one per signature a typed-call import of this link names ($lk_tmember; its leg row
-           ;; `u.t:<sig>`, $st_succ), after the u.d<n> members its fallback calls
+           ;; THE TYPED MEMBERS: u.t<k>, one per signature a typed-call import or an instance of this link names
+           ;; ($lk_tmember; its leg row `u.t:<sig>`, $st_succ), after the u.d<n> members its fallback calls
            (wasm/set! i 0)
            (wasm/block tmd
              (wasm/loop tml

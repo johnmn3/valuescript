@@ -231,9 +231,11 @@ LINK):
     (`l` long, `d` double, `a` any), `>`, the result's letter: `long,long>long` is `u.t:ll>l`. The compact form keeps
     the leg key within the embedders' 31 bytes (`vs-embed-native.c` `leg_t`), which the long form of four doubles
     passes. The record lines keep the long form; THE LINK converts a `typed` line's signature to compare.
-  - `u.t<k>`: k is the signature's index in the link's table — one row per distinct signature a typed-call import of
-    the link names, as `u.d<n>` is one member per arity. The member takes `(a0 … an-1, name)`, name last, and answers
-    `(tag, payload)`.
+  - `u.t<k>`: k is the signature's index in the link's table — one row per distinct signature that a typed-call import
+    of the link names or that an instance's `typed` line names, as `u.d<n>` is one member per arity. A member exists for
+    every instance's signature, so a record loaded later (a delta, a session's load) finds its signature's member rather
+    than being refused for no reason of its own (C, ts/mailbox `out/u2.md` 2026-12-12 5:14 AM ET). The member takes
+    `(a0 … an-1, name)`, name last, and answers `(tag, payload)`.
   - The callee's instance is found by signature: the link stream carries each record's `typed` lines (tag 12, after
     the record's modules: `vs.toolchain.stream`); THE LINK takes the callee's line whose signature equals the call's
     and binds its export `fn$t<i>`.
@@ -541,6 +543,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_unboxed_claim_test.vs` | TS-U2.10 | the `^:unboxed` claim's positive half: a claimed defn with no box site answers as without the meta, and the claim rides the var meta | green on the current pair |
 | `u2_protocol_call_test.vs` | TS-U2.11 | the answers a protocol call on a struct receiver keeps: own impl, two structs one method, an extend-type after the deftype, a redefined deftype's newest impl | green on the current pair (the arm is dropped) |
 | `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
+| `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
