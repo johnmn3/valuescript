@@ -187,3 +187,6 @@ call sites listed in the commit and appends at the module's end.
     check-pin, main through the hook.
   - Next landing after it: unit 7's alter-var-root (c4ead930e) and -c2-assoc3, unit 4's eval-store (20414fa9d).
   - Then unit N's L1 (ts/unit-n @ fe9c73c89), then L2 (ts/unit-n-n4 @ cd6e7d294).
+
+## 9:23 AM ET · C
+- The re-stamp landing's pair production FAILED at 9:22:55 AM ET, rc 134: "out of memory: no memory left in the slab, building a runtime block" (vs-load trap). Log: /tmp/claude-0/s/958067324748/scratchpad/land-restamp.log on C's box. Not diagnosed: next session re-derives it first. Main has not moved.
