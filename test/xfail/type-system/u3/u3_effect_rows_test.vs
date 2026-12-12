@@ -194,7 +194,15 @@
         "(defn pair [x y]\n"
         "  (vs.analyzer/make-list\n"
         "    (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) x) y)))\n"
-        "(defn counts [fs] (mapv vs.form-runtime/formCount fs))\n")))
+        "(defn counts [fs] (mapv vs.form-runtime/formCount fs))\n"
+        ;; core.vs's kernel rows, by the qualified spelling another file calls them by
+        "(defn nil0 [] (vs.core/rt-nil))\n"
+        "(defn nilq [x] (vs.core/rt-nil? x))\n"
+        "(defn sum2 [a b] (vs.core/num-add a b))\n"
+        "(defn sat [v i] (vs.core/rt-seqat v 1 i))\n"
+        "(defn put [m k v] (vs.core/rt-passoc m k v))\n"
+        "(defn cat2 [a b] (vs.core/rt-scat a b))\n"
+        "(defn call1 [f a] (vs.core/rt-call1 f a))\n")))
 
 (deftest the-intrinsic-roster
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/n-of"))))
@@ -212,7 +220,18 @@
   ;; the analyzer's own idiom: a builder the frame made, pushed and sealed, is a new form that holds x and y
   (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pair"))))
   ;; a rostered leaf handed to mapv as a fn value is read by its row: each form is read, the counts are a new vector
-  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/counts")))))
+  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/counts"))))
+  ;; core.vs's kernel rows: a constant and a test are scalars, a number is a scalar (its box is not counted), an item is
+  ;; a part of the sequential, assoc is an update of the map, a concatenation is a new string, and a call of the fn
+  ;; argument puts it in :latent (`apply`'s reading) instead of `any`
+  (is (= ["effect 0 -" "own 0 - -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nil0"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nilq"))))
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sum2"))))
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sat"))))
+  (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/put"))))
+  (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cat2"))))
+  (is (= #{0} (:latent (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2)))))
+  (is (not (contains? (:labels (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2))) :any))))
 
 ;; the bare spelling, as the compiler's own files write it: the kernel binds a builder per namespace, so a bare
 ;; make-vector in vs.analyzer is vs.analyzer/make-vector, and in a namespace the kernel binds nothing for it is an
@@ -235,3 +254,18 @@
     (is (= "u3.elsewhere/eo--t-pair" o))
     (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/make-vector")
     (is (= [:shared] (:params (:own other))))))
+
+;; core.vs writes its kernel rows bare: in vs.core a bare rt-passoc is vs.core/rt-passoc, an update of the map that stores
+;; the key and the value; the same bare name in another namespace is an unknown callee. Noted as the test above notes.
+(deftest a-bare-core-leaf-reads-vs-cores-row
+  (let [rd (fn [s] (vs.reader/read-string s nil))
+        saved (deref an/eo-table)
+        q (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "vs.core"))
+        o (an/eo-note-top! (rd "(defn eo--t-put [m k v] (rt-passoc m k v))") (sc/nsc-new "u3.elsewhere"))
+        mine (an/eo-summary-of q 3)
+        other (an/eo-summary-of o 3)]
+    (reset! an/eo-table saved)
+    (is (= "vs.core/eo--t-put" q))
+    (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines mine)))
+    ;; NEGATIVE
+    (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/rt-passoc")))

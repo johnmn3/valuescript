@@ -8177,6 +8177,20 @@
 ;;     block, answer a form of the same type key as it is, and copy any other operand's slots into a new block.
 ;; 6 — a new block built from reads of its arguments: $accnew's empty builder, $sym1 / $sym2's marker string,
 ;;     runtime_sym_name / runtime_sym_ns / runtime_subs's string_create leaf.
+;; core.vs calls its kernel rows by bare name: each `vs.core/` row is the body of the kernel's `prog:vs.core/` export of
+;; that spelling (program_runtime.vs), the same body a qualified call reaches.
+;; 1 — rt-nil (0) · rt-nil? / rt-map? / rt-truthy? / rt-str-byte? (box_bool) · rt-strlen / rt-vcount / rt-kstat-at
+;;     (cbox_i32) · num-add / num-long ($n_arith / $n_icast: a number in every arm; core.vs's other arities fold the
+;;     same rows over their arguments).
+;; 2 — rt-seqat / rt-hof-at ($seqat: an item of the sequential, or a field's number) · rt-struct-get ($sst_at: a
+;;     field, or a number boxed from it).
+;; 4 — rt-accpush ($accpush, answers the builder) · rt-vconj ($vj!: $vec_conj) · rt-passoc ($passoc: assoc on a map).
+;; 6 — rt-accnew ($accnew) · rt-map0 ($khm0) · rt-vec0 ($vec_create) · rt-scat ($scat) · rt-ssub ($ssub): a new block.
+;; 17 — rt-call1 / rt-call2 / rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
+;;     reading (each argument or a part of it) holds the call's arguments.
+;; Not rows: rt-var-find (the var table, a cell this vocabulary cannot name), num-equals (its date arm calls the
+;; " vs-jequiv" hook, a callee this walk cannot read), prog-h-throwable (a core.vs defn after its first use: a forward
+;; reference, `any` by §2.1).
 ;; A leaf with no row is unknown (`any`).
 (defn eo-intrinsic-class [nm]
   (cond
@@ -8185,16 +8199,23 @@
         (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
         (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
         (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")) 1
+    (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
+        (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
+        (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
-        (= nm "vs.reader/aget-slab")) 2
+        (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
+        (= nm "vs.core/rt-struct-get")) 2
     (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
         (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
         (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
-        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")) 4
+        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")
+        (= nm "vs.core/rt-accpush") (= nm "vs.core/rt-vconj") (= nm "vs.core/rt-passoc")) 4
     (or (= nm "vs.analyzer/reader-accum-new") (= nm "vs.reader/reader-accum-new") (= nm "vs.ir/reader-accum-new")
         (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
         (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
-        (= nm "reader-symbol-ns") (= nm "substring-from")) 6
+        (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub")) 6
+    (or (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     :else 0))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
 (defn eo-bare-class [nm]
