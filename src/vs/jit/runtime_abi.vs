@@ -162,13 +162,11 @@
         (frame-set-slot-offset mb 49 nid))
       (when (vs.jit-wasm/w5-rung-why?) (vs.jit-wasm/w5-why-def-set-id! nid))))
   (let [init (vs.jit-wasm/def-init node)]
-    ;; THE SLOT FACTS (U2 step 2): the def's name for its own fn's frame env (vs.jit-wasm/w5-ty-long-mask takes it once)
-    (vs.jit-wasm/w5-ty-def-set! (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false) (vs.jit-wasm/def-name-id node) 0))
-    ;; THE ^:unboxed CLAIM (U2 step 6): the def this module frames, for the emitter's box sites (w5-unboxed-refuse!)
-    (vs.jit-wasm/w5-unboxed-set! (vs.jit-wasm/def-name-id node))
-    ;; THE INSTANCES (U2 step 4 piece 2): the def's typed signatures, read by its fn's frame (w5-typed-def-sigs); nil state
-    ;; for an init that is not a fn literal, so no other module reads them
-    (vs.jit-wasm/w5-typed-def-set! (vs.jit-wasm/def-name-id node)
+    ;; THE FRAME'S DEF (U2 steps 2, 4, 6; vs.jit-wasm/w5-frame-def-set!): the def's name for its own fn's frame env (THE
+    ;; SLOT FACTS: w5-ty-long-mask takes it once), for the emitter's box sites (THE ^:unboxed CLAIM: w5-unboxed-refuse!) and
+    ;; its typed signatures, read by its fn's frame (THE INSTANCES: w5-typed-def-sigs); the fn nil for an init that is not
+    ;; a fn literal, so no other module reads them
+    (vs.jit-wasm/w5-frame-def-set! (vs.jit-wasm/def-name-id node)
                                    (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false) init nil))
     (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)  ;; 'NFN ': the fn IS the module
       ;; Routing an 'NFN ' init. A gap here is a trap (there is no try-the-next-frame
@@ -1391,11 +1389,12 @@
 ;; VS_UNI_FRAME=why (vs.wasm.backend gap-why?) also prints `UNI-TRACE frame`, `framed` and `encoded` around the two
 ;; calls, so the last line before a gap places it: in the backend's walk, between them, or in the encoder.
 (defn wuni-module-for [mb irfn]
-  ;; THE INSTANCES' DEF (U2 step 4): the def this frame frames, from 'WBUF' slot 49 — boot.vs's arm (1b) stamps it
-  ;; (def_fn_name: a def whose init is an 'NFN ', the frame over that fn), as def-module-for does before it routes here; a
-  ;; frame that names no def (arm (1)'s wrapper over a root) clears it. Under `link`, `session` and `pair` arm (1b) is a fn
-  ;; def's first frame, so def-module-for alone would leave the def unnamed there (read 2026-12-12, boot.vs 676-698)
-  (vs.jit-wasm/w5-typed-def-set! (vs.jit-wasm/uni-self-name-off mb) irfn)
+  ;; THE FRAME'S DEF (U2 steps 2, 4, 6; vs.jit-wasm/w5-frame-def-set!): the def this frame frames, from 'WBUF' slot 49 —
+  ;; boot.vs's arm (1b) stamps it (def_fn_name: a def whose init is an 'NFN ', the frame over that fn), as def-module-for
+  ;; does before it routes here; a frame that names no def (arm (1)'s wrapper over a root, slot 49 at 0) clears the slot
+  ;; facts' name, the ^:unboxed claim and the instances' def. Under `link`, `session` and `pair` arm (1b) is a fn def's first
+  ;; frame, so def-module-for alone would leave the def unnamed there (read 2026-12-12, boot.vs 676-698)
+  (vs.jit-wasm/w5-frame-def-set! (vs.jit-wasm/uni-self-name-off mb) irfn)
   (if (uni-frame-bytes?)
     (wuni-module-for-bytes mb irfn)
     (if (vs.wasm.backend/gap-why?)

@@ -4253,7 +4253,7 @@
 ;; argument runs the boxed body, so a fact that is wrong costs speed, never an answer. vs.analyzer requires this namespace (the
 ;; reverse would cycle), so the analyzer installs the read (w5-ty-slot-install!: vs.analyzer/ty-long-slot-mask over
 ;; ty-slot-types, ty-id and ty-long?) and this namespace calls it. The IRFn is mapped to (definition name, arity) as C ruled
-;; (2026-12-11 10:45 PM ET): def-module-for names the def it frames (w5-ty-def-set!, its nameId: the interned qualified name)
+;; (2026-12-11 10:45 PM ET): the frame names the def it frames (w5-frame-def-set!: def-module-for and the uni frame; its nameId, the interned qualified name)
 ;; and the first frame env built after that — the def's own fn, whose env its code-begin builds before the body is walked —
 ;; takes the name and clears it, so a lifted closure framed later reads no name: Any. The arity is the param count, -1 for the
 ;; variadic arm; the slot index is the parameter's position. A frame with a fn-level recur, or more than 8 params, gets no bit
@@ -4265,9 +4265,9 @@
 ;; ── THE ^:unboxed CLAIM, the emitter's half (type-system U2 step 6, §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3) ──────────────
 ;; A defn whose var meta carries :unboxed claims its frames box no scalar. The emitter's box sites — w5-emit-box-local, w5-emit-as-boxed
 ;; over a scalar id, and the T1 bail entry (w5-emit-loop-at2) — call w5-unboxed-refuse!, which throws an ex-info naming the definition
-;; and the site while that definition is the one def-module-for frames. No new compile-error path: the throw is the compile's own
+;; and the site while that definition is the one its frame frames. No new compile-error path: the throw is the compile's own
 ;; failure. The analyzer installs the read (w5-unboxed-install!: vs.analyzer/ty-unboxed? over the qualified name), as THE SLOT FACTS'
-;; hook; def-module-for names each def it frames (w5-unboxed-set!, its nameId). The refusal and the certificate are unit 7's.
+;; hook; each frame names its def (w5-frame-def-set!: def-module-for and the uni frame), a frame over no def clears it. The refusal and the certificate are unit 7's.
 (def w5-unboxed-fn (atom nil))
 (defn w5-unboxed-install! [f] (reset! w5-unboxed-fn f) true)
 (def w5-unboxed-def (atom nil))
@@ -4339,6 +4339,19 @@
 (defn w5-typed-caller [fn]   ;; the def's qualified name when fn is the def's own fn, else nil
   (let [d (deref w5-typed-def)]
     (if (and (some? d) (identical? (nth d 0) fn)) (nth d 1) nil)))
+;; THE FRAME'S DEF (U2 steps 2, 4 and 6, §2.2 (c)): the def a frame frames, named once for the three facts that read it —
+;; THE SLOT FACTS' name (w5-ty-def-set!: the nameId, which the first frame env built after it takes; 0 for an init that is not
+;; a fn literal), THE ^:unboxed CLAIM (w5-unboxed-set!: the qualified name while its var claims it, else nil) and THE
+;; INSTANCES' def (w5-typed-def-set!). nid is the def's nameId, nil or <= 0 for a frame that names no def; fn is the def's fn,
+;; nil for an init that is not a fn literal. def-module-for calls it with the IRDef's nameId; the uni frame with its 'WBUF'
+;; slot 49, which boot.vs's arm (1b) stamps for a fn def's first frame under `link`, `session` and `pair` and which arm (1)'s
+;; fresh record over a root holds at 0 (program-runtime $wbnew). So every frame replaces what the frame before it named,
+;; and no frame reads another def's claim. Before, only def-module-for named the def: an arm (1b) frame read no slot facts
+;; and no claim, and after an ^:unboxed def that def-module-for framed, each later arm (1b) frame read that def's claim.
+(defn w5-frame-def-set! [nid fn]
+  (w5-ty-def-set! (if (and (some? fn) (some? nid) (> nid 0)) nid 0))
+  (w5-unboxed-set! nid)
+  (w5-typed-def-set! nid fn))
 ;; ── THE TYPED CALL SITE (type-system U2 step 5, §2.2 (d)) ────────────────────────────────────────────────────────────────────
 ;; w5-typed-sig: [k sig] for a direct call whose callee has typed instances (w5-typed-sigs) and whose every argument matches
 ;; instance k: a "long" / "double" param takes an argument whose w5-rung-mt is that scalar, an "any" param takes anything;

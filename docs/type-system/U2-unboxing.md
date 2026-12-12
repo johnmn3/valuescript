@@ -215,6 +215,13 @@ LINK):
     `session` and `pair` a fn def's first frame is boot.vs's arm (1b), the uni frame over the def's fn, which does not
     go through `def-module-for` (read 2026-12-12, boot.vs 676-698; `def-module-for` is arm (3), reached when (1b)
     gaps). Both arms stamp slot 49 with the def's nameId.
+  - The same naming serves step 2's slot facts and step 6's `^:unboxed` claim: one call, `jit_wasm.vs`
+    `w5-frame-def-set!`, names the def for all three, from `def-module-for` and from the uni frame (written 2026-12-12,
+    about 6:40 AM ET). Before it, only `def-module-for` named the def for steps 2 and 6, which had two effects. An arm
+    (1b) frame read no slot facts and no claim. And the claim was never cleared between defs: after an `^:unboxed` def
+    that `def-module-for` framed, every later arm (1b) frame would refuse its box sites under that def's name. Arm (1)'s
+    record over a root holds slot 49 at 0 (program-runtime `$wbnew` writes all 54 slots), so that frame clears all
+    three.
   - Only a def whose init is a `(fn …)` form has signatures (C, `out/u2.md` 2026-12-12 5:35 AM ET). That is the fact
     its frames are chosen by: such an init analyzes to an `'NFN '` node, which `def-module-for` frames with its
     instances and arm (1b) takes (`def_fn_name`). `vs.analyzer` notes it per def (`ty-fn-init-names`, beside
@@ -315,6 +322,9 @@ LINK):
 - On a defn whose meta carries `:unboxed`, any box site the emitter writes in its frames is a compile error naming the
   definition and the node: `^:unboxed vs.user/f: a long is boxed at <what>`. The box sites are `w5-emit-box-local`,
   `w5-emit-as-boxed` over a scalar id, and the T1 bail entry.
+- The claim is the def its frame frames, named by `w5-frame-def-set!` (§2.2 (c), "Which def a frame frames"): by
+  `def-module-for` and by the uni frame, which is a fn def's first frame under `link`, `session` and `pair`. A frame
+  that names no def clears it.
 - The checked certificate is unit 7's.
 
 ### 2.3 The number semantics this unit emits (PLAN §3a, John 2026-12-11)
@@ -549,7 +559,9 @@ wrong fact costs speed, never an answer). The forms:
 - `src/vs/jit_wasm.vs`: `w5-ty-slot-fn`, `w5-ty-slot-install!`, `w5-ty-def-nid`, `w5-ty-def-set!` and `w5-ty-long-mask` (new);
   `w5-guard-install` (takes `tm`) and `-wuni-param-env-build` (takes the mask for every frame env it builds) are edited.
 - `src/vs/jit/runtime_abi.vs`: `def-module-for` names its def (`w5-ty-def-set!` with the def's nameId, the interned
-  qualified name, analyzer.vs `vs-def`) when its init is an IRFn.
+  qualified name, analyzer.vs `vs-def`) when its init is an IRFn. Amended 2026-12-12, about 6:40 AM ET: the naming is
+  `w5-frame-def-set!`, called by `def-module-for` and by the uni frame from slot 49 (§2.2 (c)). Under `link`, `session`
+  and `pair` a fn def's first frame is boot.vs's arm (1b), the uni frame, which `def-module-for` alone left unnamed.
 
 The IRFn → (definition name, arity) map: the first frame env built after `def-module-for` names a def takes the name and clears
 it. That env is the def's own fn's, which its code-begin builds before the body is walked, so a lifted closure framed later reads
@@ -584,6 +596,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `test/vs/u2_link_stream_test.vs` | TS-U2.12 | THE LINK's input: `the-writer` — `records/typed-stream-entry` writes tag 12 · the name · the count · each `typed` line's index, long-form signature and export, nil for a record with none, and dies on a malformed line · `the-reader` — `stream/read-stream` reads past a tag-12 entry and `stream/typed-entries` answers `[name [[i sig export] …]]` | step 4 piece 1 (moved to `test/vs/`) |
 | `u2_delta_typed.vs` | TS-U2.13 | THE DELTA refuses a typed site: a record whose module calls `u.t:ll>l`, its name const `vs.user/step`, through `pairlink … program delta` exits 84 with `X 5 0 0 vs.user/step: cannot link: typed-call long,long>long in vs.user/caller: no typed line of that signature` and writes no module (C, `out/u2.md` 4:52 AM ET). A host driver, not a deftest file: neither `vs test` nor `vs run` serves `vs.host`'s proc family (measured 2026-12-12 5:19 and 5:22 AM ET); its header gives the `vs-aot --host` run | red on the shipped pair (exit 0, the import left unresolved, a module written: measured 5:28 AM ET); green needs a pair with THE TYPED CALLS |
 | `u2_instances_test.vs` | TS-U2.14 | THE INSTANCES' writers: `the-functypes` — a signature's functype (params at their valtypes) -> (i32, the result's), the bytes they add · `the-function-section` — the frame's own type indices, then one per signature · `the-exports` — `fn$t<k>` after `$entry` and after the row's four entries · `the-instance-body` — the boxing adapter's bytes | step 4 piece 2; red on the shipped pair: walled, its 22 unresolved callees this piece's writers (measured 2026-12-12 5:45 AM ET); green needs a pair carrying them |
+| `u2_frame_def_test.vs` | TS-U2.16 | THE FRAME'S DEF: `a-frame-over-a-def-names-it` — `w5-frame-def-set!` names a def's `^:unboxed` claim (and no slot-facts name or instances for an init that is not a fn literal); a frame over no def (nid -1) clears all three; an unclaimed def has no claim | steps 2/4/6; red until a pair carries it |
 | `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none | step 4 1d; red until a pair carries it |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
