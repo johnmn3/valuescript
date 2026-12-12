@@ -8086,7 +8086,7 @@
       (if (< (+ i 1) n)
         (let [k (form-nth pat i)
               x (form-nth pat (+ i 1))]
-          (if (if (reader-keyword? k) (if (= (name k) "as") (reader-symbol? x) false) false)
+          (if (if (reader-keyword? k) (if (= (.-name k) "as") (reader-symbol? x) false) false)
             (reader-symbol-name x)
             (recur (+ i step))))
         nil))))
