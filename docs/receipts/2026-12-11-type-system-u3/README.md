@@ -1154,8 +1154,8 @@ analyzer.vs:7550-9688 with no old `eo-bind`):
 
 ## 25. A seventh batch: 35 rows, and three names the "Not rows" list had wrong
 
-Source only, as §17 to §23. The spec's 11:31 PM ET amendment (`dae4ed0a7`) held the expected delta before the source
-edit; the rows and pins are `4a6473e52`. Each row names the kernel body it was declared from (program_runtime.vs at
+Source only, as §17 to §23. The spec's 11:30 PM ET amendment (`dae4ed0a7`, committed 11:30:28 PM; its header said
+11:31) held the expected delta before the source edit; the rows and pins are `4a6473e52`. Each row names the kernel body it was declared from (program_runtime.vs at
 `4a6473e52`; an export `{:export "prog:vs.core/<name>"}`, or a ground row `["u.f<n>" "<name>" "<fn>"]`):
 
 | class | names | the kernel body read |
@@ -1218,3 +1218,57 @@ the rest failed after them. A scratch-driver error, not the product's; charged h
   analyzer.vs calls `vs.core/rt-ch-code` once (:15941). Their `aget` (macros.vs 6) is keyed `vs.macros/`, so it is
   unchanged, as expected.
 - The scan's "top" column fell 466 → 444.
+
+## 26. An eighth batch: the slab frame family, a frame's slot read as a cell
+
+Source only, as §17 to §25. The spec's 11:53 PM ET amendment (`f506cb2a0`, committed 11:53:22 PM; its header said
+11:59 by a misread clock, corrected with this section) held the expected delta before the source edit; the rows and
+pins are `5b54149ab`.
+
+These eight are compiler intrinsics with no `prog:` export and no ground row (§25's search). The emitter lowers them in
+place, in every namespace that calls them as a head (`unresolved-served?`, analyzer.vs, through
+`vs.jit-wasm/w5-intrinsic-callee?`, jit_wasm.vs:19314-19315). So the lowering is the body each row is declared from,
+and each is keyed bare:
+
+| class | names | the body read (backend.vs at `5b54149ab`) |
+|---|---|---|
+| 12 | `frame-slot-offset`, `frame-slot-string` | :4407-4408: an `i32-load` of the slot's address (`d-w6z-emit-frame-slot-addr`) — the slot's content |
+| 23 | `frame-slot-int` | the same load, typed as a raw i32 (0x7f) |
+| 28 | `frame-set-slot-int`, `frame-set-slot-offset`, `frame-set-slot-string` | :4409-4442: the frame operand held, an `i32-store` into the slot (the value through the tally's frame-store rule, `w5-sc-fi-store`, when scoped; a raw i32 plainly), the frame answered (`held + 0`) |
+| 6 | `frame-create` | program_runtime.vs:9734 `prog:frame-create/2` → `$fcre`: a new block, its typekey, FORM mark and count written, every slot set to nil ("the slots are the builder's fields", rule 12) |
+| 1 | `frame-count` | :4443-4444: an `i32-load` of the header's count @+16 |
+
+**Why a slot is a cell and a struct field is a part.** §23 reads `rt-struct-get` as class 2, a part, since only a
+generated constructor writes a struct's fields before it is answered (F1's `f1-qverdict` says so for
+`rt-struct-set-mut`). Frames are written after they are built: core.vs:1460-1464 and :1483-1487 build a lazy seq's
+frame, then overwrite its slot 0 with a thunk and its slots 1 and 2 again. So a frame slot is read the way a cell is,
+with class 12 (`deref`'s reading: the cell read, its content out) and class 23 (the cell read, a scalar out). A read
+through a parameter is `r:p0`, which F1's projection counts as impure where `any` was before, and a frame the reading
+fn built is masked as every frame-local cell is.
+
+**The session check** (`session-roster195.txt`; one fresh session, 11:54:32 PM–12:02:44 AM ET, rc 0, 492 s, no native
+compile; the section exactly as in the tree, lines 7550–9721):
+
+- effect rows 13 deftests / 187 assertions (the roster's 56), ownership 6 / 35, the cell map's 9: **231 passed, 0
+  failed**, no E row, as expected. The three pins held as written: `(frame-slot-offset fr i)` is `effect 2 read-cell
+  r:p0` · `own 2 b,b -> alias:0.@`; `(frame-set-slot-offset fr i v)` is `effect 3 write-cell w:p0` · `own 3 c,b,s ->
+  alias:0`; a frame built, written and answered, `(let [b (frame-create 1 2)] (frame-set-slot-offset b 0 a) b)`, is
+  `effect 1 alloc` · `own 1 c -> fresh`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 187 → 195 rows | 4,202 → **3,992** | 898 → 892 | 2,395 → **2,386** of 2,837 | 419 → **427** |
+| reader.vs, macros.vs, analyzer.vs | 151, 166, 4,428: unchanged | 78, 70, 618 | 54, 435, 1,006 | 24, 197, 446 |
+
+- **The names, counted exactly** (`eo-unk-count`, before → after): `frame-slot-offset` 79 → 0, `frame-set-slot-int`
+  39 → 0, `frame-slot-int` 38 → 0, `frame-set-slot-offset` 37 → 0, `frame-create` 19 → 0, `frame-count` 8 → 0;
+  `frame-slot-string` and `frame-set-slot-string` 0 (no call in the four files): 220 in all.
+- **Against the expectation, core.vs fell by less than expected** (about 227, "no less than 200"): it fell by 210,
+  inside the band, so the expectation was high by 17. Two parts. `frame-create` and `frame-count` read 27 for their
+  30 text calls, not the 34 estimated (0.9 a call, against batch 7's 1.12). And other names rose by 10, as in §20:
+  among the 30 names the session's answer shows, `rt-str1` 59 → 61, `flat-map?` 32 → 33 and `prog-h-reduced?` 26 →
+  28; the other 5 are below the answer's cut. The cause was not isolated by a run. §20's reading of the same shape
+  holds: the count is of readings, and a loop's fixed point takes more turns once its values are known.
+- The scan's "top" column (entries reading `any` alone, no cell, a shared result) fell 444 → 407.

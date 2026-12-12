@@ -185,7 +185,7 @@ already went through the fixed `eo-bind` without reaching a keyword in a pattern
 422 s; receipt §24): as expected on every line — `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` `:borrowed-read`, the
 three others `:escapes`; 223 passed, 0 failed; the four scans equal §23's. The section is analyzer.vs:7550-9688.
 
-**Amended 2026-12-11, 11:31 PM ET, before the source edit** (step 2; source only): a seventh batch of 35 rows, so the
+**Amended 2026-12-11, 11:30 PM ET, before the source edit** (step 2; source only): a seventh batch of 35 rows, so the
 roster has 187 (§3 step 2), each declared from the kernel body its export or ground row names (receipt §25). It
 corrects this spec's "Not rows": `aget`, `alength` and `type-byte` were called spellings with no `prog:` export, but
 ground rows bind them (`"aget"` → `$aget1`, `"alength"` → `$alen`, `"type-byte"` → `$k7tb`), the discriminator §20
@@ -206,7 +206,7 @@ band and 18 above the point estimate: the five first names of `declare`s read 24
 unchanged; 228 passed, 0 failed. A first attempt was void (a scratch request file missing a line; 475 s lost). The
 section is analyzer.vs:7550-9711.
 
-**Amended 2026-12-11, 11:59 PM ET, before the source edit** (step 2; source only): an eighth batch, the slab frame
+**Amended 2026-12-11, 11:53 PM ET, before the source edit** (step 2; source only): an eighth batch, the slab frame
 family, 8 rows, so the roster has 195. They are compiler intrinsics with no `prog:` export: the emitter lowers them in
 place in any namespace (backend.vs:4407-4445; jit_wasm.vs `w5-intrinsic-callee?`), and `frame-create` reaches `$fcre`.
 So the lowering is the body each row is declared from, and each is keyed bare. A frame's slots are written after it
@@ -222,7 +222,12 @@ after. The other three files call none of them (0 text calls each), so they do n
 entries projecting "pure" move little, since a slot read of a parameter is now a cell read (`r:p0`), not `any`. Three
 new pins (56): a slot read through a parameter (`effect 2 read-cell r:p0` · `own 2 b,b -> alias:0.@`), a slot write
 through one (`effect 3 write-cell w:p0` · `own 3 c,b,s -> alias:0`), and a frame the leaf builds, writes and answers
-(its write masked, as the constructor pin's: `effect 1 alloc` · `own 1 c -> fresh`). 231 assertions pass.
+(its write masked, as the constructor pin's: `effect 1 alloc` · `own 1 c -> fresh`). 231 assertions pass. Measured
+(11:54:32 PM–12:02:44 AM ET, 492 s; receipt §26): core.vs 4,202 → 3,992, a fall of 210, inside the band and 17 under
+the point estimate (`frame-create` and `frame-count` read 27, not 34; other names rose by 10, as in §20); the 8 names
+220 → 0; `any` 2,395 → 2,386, "pure" 419 → 427; the other three files unchanged; 231 passed, 0 failed. (This
+amendment's and the seventh's headers said 11:59 and 11:31 PM, misread; their commits are 11:53:22 and 11:30:28 PM.)
+The section is analyzer.vs:7550-9721.
 
 ## 0. The unit
 
@@ -570,9 +575,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 187 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 195 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the next 5, §25 the last 35). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the next 35, §26 the last 8). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -659,14 +664,21 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `rt-map-entry` (a new entry holding k and v) · 6 — `rt-sorted-map0`, `rt-sorted-set0` · 16 — `rt-volatile-new`.
      `aget` and `alength` are keyed `vs.core/`: a program's `aget` is core.vs's `prog--aget--2`, not the ground row.
 
+     An eighth batch (receipt §26), the slab frame family, compiler intrinsics the emitter lowers in place in every
+     namespace (so the lowering is their body, and they are keyed bare). A frame's slots are written after it is built
+     (core.vs's lazy seqs), so a slot is a cell: 12 — `frame-slot-offset`, `frame-slot-string`; 23 —
+     `frame-slot-int`; 28 — `frame-set-slot-int`, `-offset`, `-string`; 6 — `frame-create` (`$fcre`); 1 —
+     `frame-count`.
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
      vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
-     first use (a forward reference, `any` by §2.1); `i32`, `i64`, `line-view?` and the `frame-*` slot leaves are host
-     and emitter spellings with no `prog:` export and no ground row (this said `__vs-strConcat` too until §20, and
-     `aget`, `alength` and `type-byte` until §25: each has no export, but a ground row binds it); `__vs-jsConcat` is
+     first use (a forward reference, `any` by §2.1); `i32`, `i64` and `line-view?` are host and emitter spellings with
+     no `prog:` export and no ground row (this said `__vs-strConcat` too until §20, and `aget`, `alength` and
+     `type-byte` until §25: each has no export, but a ground row binds it; and the `frame-*` slot leaves until §26:
+     the emitter lowers them in place, and that lowering is their body); `__vs-jsConcat` is
      analyzer.vs's own `defn` below its callers (a forward reference); `rt-epoch-unpin` leaves the thread's reader pin, a
      cell this vocabulary has no name for; `prog-h-class-name`, `prog-h-iface-method` and `prog-h-tuple?` are core.vs
      `defn`s called mostly above their definitions (forward references); `rt-atom-meta-get` reads an atom's metadata
@@ -684,7 +696,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
      core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386. core.vs, 152 → 187
      (receipt §25): 4,666 → 4,202, `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs 170 → 166; analyzer.vs 4,429 →
-     4,428.
+     4,428. core.vs, 187 → 195 (receipt §26): 4,202 → 3,992, `any` 2,395 → 2,386, "pure" 419 → 427.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
