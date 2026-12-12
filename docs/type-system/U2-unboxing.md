@@ -418,6 +418,38 @@ pair built with it. It is in the change list, not staged.
   Steps 4–7 also need `ty-summary`'s text grammar (`ty-read`), which §2.1 gives; they wait for step 2's slot answer
   because a typed entry's params are its frame's slots.
 
+**The change list, re-frozen for the unit's one build (2026-12-11, 8:30 PM ET, branch `ts/unit-2` over the merge of
+`73bbd6d735a`, pair `f4717ea8c7e38ecb`).** In the build: item 1 (step 1), item 4's first part (THE LONG ARM), and THE
+BOUND EDGE (the loop-bound fix, §5.1). Not in it: the rest of item 4 (the k-carry plan, the Double door, feeds other than
+`+` / `-`; these grow the frame's T1 locals under -7048 in `-wuni-local-bytes-from`, which every rung frame's
+declarations read, so they come with their own measured pair), and items 2, 3, 5–8 (U1 §6, above).
+
+THE BOUND EDGE, as written: THE PARAMETER EDGE's guarded unbox can't reach a let-bound local (its test runs at frame
+entry, before the local exists), so the edge tests the local at the loop's entry instead. `w5-emit-loop-at` (after the
+idoor and T1, which keep precedence) asks `w5-lb-plan`; when it answers a slot b, `w5-emit-lb-loop` emits the loop twice
+under one block: `br_if` past the bound copy unless b is a Long (`w5-emit-long-test`), else b's long (`w5-emit-lng-of`)
+into the frame's T1 carry local and the loop under `w5-lb-env` (b a rung long, remapped to the carry; -7048 dropped so
+no T1 loop or second edge nests inside). The plan admits only: a rung frame with the T1 carry declared and free, b a slab
+offset the rung does not class and no binding of the loop, read in the loop only as a direct operand of a compare that
+is an `if` test, no init reading b, nothing binding or setting b and no fn / letfn / try under the loop, and the loop's
+joined types the same under both envs. The scope decision is not edited: under the bound copy's env the compare is a
+rung op, so the iteration's first-impure node is what it would be with `(long n)` written by hand.
+
+**Expected RECORDS-CHANGED (the forms edited; any other changed record of these two files is a defect).**
+
+- `src/vs/jit_wasm.vs`:
+  - step 1: `w5-static-key`, `w5-static-env`, `w5-static?` (new), `w5-rung-bit-mt`, `w5-rung-call-mt`, `w5-rung-mt`,
+    `w5-rung-test-shape?`, `w5-rung-mt-static` (removed);
+  - step 3: `w5-emit-f64-at16`, `w5-emit-long-test` (new), `w5-emit-t1-door`;
+  - the bound edge: the `declare` before `w5-emit-loop-at`, `w5-emit-loop-at`; `w5-lb-cmp-local`, `w5-lb-find`,
+    `w5-lb-cmp-test?`, `w5-lb-reads-ok?`, `w5-lb-env`, `w5-lb-plan`, `w5-lb-rmt`, `w5-emit-lb-loop` (new).
+- `src/vs/wasm/backend.vs`:
+  - step 3: `d-long-test` (new), `d-t1-door`;
+  - the bound edge: the `declare` before `d-emit-loop-at`, `d-emit-loop-at`, `d-emit-lb-loop` (new).
+- A record whose code changes only because the edited emitter compiles it differently is read separately:
+  a T1 loop's door (THE LONG ARM), or a loop `w5-lb-plan` admits (`VS_RUNG=why` names each: `LB-ON <frame> slot=<s>`).
+  Such a record is the edit's effect and is listed by name. Any other record is a step 1 defect.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |

@@ -2379,7 +2379,7 @@
                 (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))
 
 (defn d-emit-loop-value "w5-emit-loop-value: d-emit-loop-at at the value walk's own type" [cx node env] (d-emit-loop-at cx node env -1))
-(declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop)
+(declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop d-emit-lb-loop)
 (defn d-idoor-test
   "w5-emit-idoor-test: one candidate's guard — L a raw array of kind 2 or 3 whose length bounds the literal k"
   [cx init0 env]
@@ -2424,7 +2424,10 @@
       (let [a (jw/w5-t1-plan (cx-mb cx) node env rt)]
         (if (>= a 0)
           (d-emit-t1-loop cx node env a)
-          (d-emit-loop-at1 cx node env rt))))))
+          (let [b (jw/w5-lb-plan (cx-mb cx) node env rt)]   ;; THE BOUND EDGE (U2): jw/w5-lb-plan decides
+            (if (>= b 0)
+              (d-emit-lb-loop cx node env rt b)
+              (d-emit-loop-at1 cx node env rt))))))))
 (defn d-emit-loop-at1
   "w5-emit-loop-at1: d-emit-loop-at2 with no bail entry"
   [cx node env rt]
@@ -2818,6 +2821,30 @@
                            (cu/dsl-list5 'wasm/block 't1-bail (cu/dsl-list3 'wasm/set! (lsym bx) 0) rung (cu/dsl-list2 'wasm/br out))
                            land)
              host-type)))
+
+(defn d-emit-lb-loop
+  "w5-emit-lb-loop, THE BOUND EDGE (type-system U2): `(block :- rmt (block skip (br-if skip (zero? <long-test b>)) (set! carry
+   <lng-of b>) <the loop, b a rung long in the carry> (br out)) <the loop as it was>)` -> [form rmt]. The bound copy is
+   d-emit-loop-at1 under jw/w5-lb-env with b's slot remapped to the frame's T1 carry local (jw/w5-t1-remap-on / -off around
+   it, b's own local read before the remap); jw/w5-lb-plan decides"
+  [cx node env rt b]
+  (let [mb (cx-mb cx)
+        rmt (jw/w5-lb-rmt node env rt)
+        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        lbs (lsym (jw/windex mb b))
+        out (cu/fresh-label "B")
+        skip (cu/fresh-label "S")
+        tok (jw/w5-t1-remap-on mb b carry)
+        rung (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-lb-env env b) rmt))
+        _ (jw/w5-t1-remap-off mb b tok)
+        land (cu/pair-form (d-emit-loop-at1 cx node env rmt))]
+    (cu/pair (cu/dsl-list6 'wasm/block out :- (vt-kw (jw/w6-valtype rmt))
+                           (cu/dsl-list6 'wasm/block skip
+                                         (cu/dsl-list3 'wasm/br-if skip (cu/dsl-list2 'wasm/zero? (d-long-test lbs)))
+                                         (cu/dsl-list3 'wasm/set! (lsym carry) (d-lng-of lbs))
+                                         rung (cu/dsl-list2 'wasm/br out))
+                           land)
+             rmt)))
 
 (defn d-emit-tail-node
   "w5-emit-tail-node: the TAIL-position walk of a loop body (the frame's fn-level loop, or a loop form) — a recur

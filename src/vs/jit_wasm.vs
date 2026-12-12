@@ -12484,7 +12484,7 @@
 ;; read from a candidate that has no init
 ;; T1 (w5-t1-plan, below w5-emit-recur): a loop whose one boxed binding is an accumulator the door can carry raw is emitted
 ;; twice, its rung copy first and its boxed copy as the bail landing (w5-emit-t1-loop)
-(declare w5-t1-plan w5-emit-t1-loop w5-emit-loop-at2)
+(declare w5-t1-plan w5-emit-t1-loop w5-emit-loop-at2 w5-lb-plan w5-emit-lb-loop)
 (defn w5-emit-loop-at [mb node env rt]
   (let [cs (w5-idoor-cands mb node env)]
     (if (and (> (-vcount cs) 0) (= (-vcount (w5-idoor-inits mb node env cs)) (-vcount cs)))
@@ -12492,7 +12492,10 @@
       (let [a (w5-t1-plan mb node env rt)]
         (if (>= a 0)
           (w5-emit-t1-loop mb node env a)
-          (w5-emit-loop-at1 mb node env rt))))))
+          (let [b (w5-lb-plan mb node env rt)]                ;; THE BOUND EDGE (U2): an unclassed invariant bound, unboxed at entry
+            (if (>= b 0)
+              (w5-emit-lb-loop mb node env rt b)
+              (w5-emit-loop-at1 mb node env rt))))))))
 ;; THE BAIL ENTRY (T1): bx >= 0 is the i32 local holding the accumulator's boxed value as the rung copy left it, a the
 ;; accumulator's binding index. The loop is then entered with its locals already set — every other binding is a rung long or
 ;; Double the rung copy left in the same wasm local this copy reads (w5-t1-plan: the same machine type in both copies) — so no
@@ -12920,6 +12923,131 @@
     (w5-emit-loop-at2 mb node env (w6-mt-host) bx a)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w6-mt-host)))
+
+;; ── THE BOUND EDGE (type-system U2, the loop-bound boxing defect; docs/type-system/U2-unboxing.md §5.1) ─────────────────────
+;; THE PARAMETER EDGE guards a parameter at frame entry; a let-bound local does not exist there. A loop whose test compares a
+;; rung long with a local the rung does not class — `(let [n (parse-long s)] (loop [i 0 …] (if (< i n) … )))`, and THE
+;; INLINER's copy of `(f (parse-long s))` — sent that compare to the generic num-lt row, which is impure: the iteration opened
+;; a scope and the loop's longs were boxed. MEASURED before (pair 118cc688, U2 step 0, loop-bound.txt): `(let [n p] (loop …))`
+;; 95,905 class-3 blocks and 158-175 ns an iteration; `(long p)` 4 blocks and 0.53 ns; VS_RUNG=why `SCOPE-OPEN fn/1 loop
+;; first-impure=call:vs.core/num-lt`. The edge tests that local once at the loop's entry (THE LONG TEST, ec_nkind's Long) and
+;; emits the loop twice:
+;;   block (result rmt)
+;;     block
+;;       br_if 0 (not (long-test b))
+;;       carry := (lng-of b)          ;; the frame's T1 carry local, free outside a T1 rung copy (w5-t1-frame-env)
+;;       <the loop, b a rung long read from carry>
+;;       br 1
+;;     end
+;;     <the loop as it always was>
+;;   end
+;; Only one copy runs, from its own inits, so the counts and the scopes are each copy's own. w5-lb-plan admits a loop only when
+;; the T1 carry exists and is free (no T1 rung copy around; the bound copy's env drops -7048, so no T1 loop and no second bound
+;; edge nest inside it), b is a slab offset the rung does not class and no binding of this loop, b is read in the loop only as
+;; a direct operand of a compare that is an `if` test (w5-lb-reads-ok?), nothing under the loop binds or sets b and no fn /
+;; letfn / try is under it (w5-t1-clean?), no init reads b, and the loop's joined types are the same under both envs — so the
+;; frame's declared locals serve both copies and nothing outside the compares changes type. vs.wasm.backend's d-emit-lb-loop
+;; is the DSL twin
+(defn w5-lb-cmp-local [n env]                 ;; the slot of the unclassed slab-offset local a compare test reads beside a rung long, else -1
+  (if (and (= (ir-type-key n) 0x4e43414c) (= (ir-call-argc n) 2)
+           (let [op (w5-rung-op n)] (and (>= op 11) (<= op 21))))
+    (let [a (call-arg n 0) c (call-arg n 1)
+          pick (fn [x y] (if (and (= (ir-type-key x) 0x4e4c4f43) (>= (ir-local-slot x) 0)
+                                  (= (w5-env-get env (ir-local-slot x)) (w6-mt-host)) (< (w5-rung-mt x env) 0)
+                                  (= (w5-rung-mt y env) 0xF2))
+                           (ir-local-slot x) -1))
+          s0 (pick a c)]
+      (if (>= s0 0) s0 (pick c a)))
+    -1))
+(defn w5-lb-find [n env]                      ;; the first such slot under n (if tests only), else -1
+  (if (nil? n)
+    -1
+    (let [tk (ir-type-key n)]
+      (cond
+        (= tk 0) -1
+        (or (= tk 0x4e464e20) (= tk 0x4e4c464e) (= tk 0x4e545259)) -1
+        (= tk 0x4e494620)
+        (let [s (w5-lb-cmp-local (ir-if-test n) env)]
+          (if (>= s 0)
+            s
+            (let [t (w5-lb-find (ir-if-then n) env)] (if (>= t 0) t (w5-lb-find (ir-if-else n) env)))))
+        (= tk 0x4e444f20) (let [k (forms-count n)] (loop [i 0] (if (< i k) (let [r (w5-lb-find (forms-nth n i) env)] (if (>= r 0) r (recur (inc i)))) -1)))
+        (or (= tk 0x4e4c4554) (= tk 0x4e4c5020)) (w5-lb-find (ir-body n) env)
+        :else -1))))
+(defn w5-lb-cmp-test? [t]
+  (and (= (ir-type-key t) 0x4e43414c) (= (ir-call-argc t) 2) (let [op (w5-rung-op t)] (and (>= op 11) (<= op 21)))))
+(defn w5-lb-reads-ok? [n b]                   ;; every read of b under n a direct operand of a compare that is an if test
+  (if (nil? n)
+    true
+    (let [tk (ir-type-key n)]
+      (cond
+        (= tk 0) true
+        (= tk 0x4e4c4f43) (not (= (ir-local-slot n) b))
+        (and (= tk 0x4e494620) (w5-lb-cmp-test? (ir-if-test n)))
+        (let [t (ir-if-test n)
+              ok1 (fn [x] (if (and (= (ir-type-key x) 0x4e4c4f43) (= (ir-local-slot x) b)) true (w5-lb-reads-ok? x b)))]
+          (and (ok1 (call-arg t 0)) (ok1 (call-arg t 1)) (w5-lb-reads-ok? (call-fn-node t) b)
+               (w5-lb-reads-ok? (ir-if-then n) b) (w5-lb-reads-ok? (ir-if-else n) b)))
+        :else
+        (let [nn (w7i-node-ref-count tk)
+              ok (loop [i 0]
+                   (if (>= i nn)
+                     true
+                     (let [c (ir-get n (w7i-node-ref tk i))]
+                       (if (or (nil? c) (w5-lb-reads-ok? c b)) (recur (inc i)) false))))]
+          (if ok
+            (let [sn (w7i-seq-ref-count tk)]
+              (loop [i 0]
+                (if (>= i sn)
+                  true
+                  (let [c (ir-get n (w7i-seq-ref tk i))
+                        h (if (nil? c)
+                            true
+                            (let [k (ir-count c)]
+                              (loop [j 0] (if (>= j k) true (if (w5-lb-reads-ok? (ir-nth c j) b) (recur (inc j)) false)))))]
+                    (if h (recur (inc i)) false)))))
+            false))))))
+(defn w5-lb-env [env b] (w5-env-put (w5-env-put env b 0xF2) (w5-t1-frame-key) 0x7f))   ;; b a rung long; the T1 carry taken
+(defn w5-lb-plan [mb node env rt]             ;; the bound's slot when the edge takes the loop, else -1
+  (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0) (.-_wbSlab mb) (>= (numbox-scratch mb) 0))
+    (let [e2 (w5-rng-loop-env node env)
+          b (w5-lb-find (ir-body node) e2)]
+      (if (< b 0)
+        -1
+        (let [nb (nbinds node)
+              slots (w5-loop-slots node)
+              mts (w5-loop-mts node env)
+              mt1 (w5-loop-mts node (w5-lb-env env b))]
+          (if (and (not (w5-hold-in? slots b))
+                   (w5-t1-clean? (ir-body node) b)
+                   (w5-lb-reads-ok? (ir-body node) b)
+                   (loop [i 0] (if (< i nb) (if (w7i-refs-slot? (bind-init node i) b) false (recur (inc i))) true))
+                   (loop [i 0] (if (< i nb) (if (= (-vnth mt1 i) (-vnth mts i)) (recur (inc i)) false) true)))
+            (do (when (w5-rung-why?) (w5-why-line "LB-ON" (deref w5-why-cur) (str "slot=" b)))
+                b)
+            -1))))
+    -1))
+(defn w5-lb-rmt [node env rt]                 ;; both copies' result type: rt, else the boxed copy's own (w5-emit-loop-at2's rule)
+  (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node env))] (if (= r -1) 0x7f r))))
+(defn w5-emit-lb-loop [mb node env rt b]
+  (let [rmt (w5-lb-rmt node env rt)
+        carry (+ (numbox-scratch mb) (w5-t1-off env))
+        lb (windex mb b)]
+    (vs.jit.wasm-builder/wasm-buffer-block mb (w6-valtype rmt))
+    (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)
+    (w5-emit-long-test mb lb)
+    (w5-op mb 0x45)
+    (vs.jit.wasm-builder/wasm-buffer-br-if mb 0)
+    (w5-emit-lng-of mb lb)
+    (vs.jit.wasm-builder/local-set mb carry)
+    (let [tok (w5-t1-remap-on mb b carry)]
+      (w5-emit-loop-at1 mb node (w5-lb-env env b) rmt)
+      (w5-t1-remap-off mb b tok))
+    (vs.jit.wasm-builder/wasm-buffer-br mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (w5-emit-loop-at1 mb node env rmt)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    rmt))
 
 ;; ── dispatch entries (emitNode routes IR types here via the harvest) ──
 (defn emit-wat-do [mb node pos]
