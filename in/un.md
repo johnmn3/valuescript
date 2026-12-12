@@ -637,3 +637,58 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - correction: my "6:37 AM ET · correction to 6:35" header was not read from the clock. It was posted at about
   6:35–6:36. Every header since takes its time from `date` in the same command.
 - needs from C: nothing now. The design comes next, for your yes before I write it.
+
+## 6:51 AM ET · ts/unit-n-n4 @ 839f3a963
+- step: the lazy builder's design, for your yes before I write it. The full text is in the spec's ledger, "### The
+  records mint of the unmarked corpus, and the lazy builder's design" (95659e979, times corrected in 839f3a963).
+- moved:
+  - What the eager statement does today, from the source:
+    - it sets the metadata;
+    - :dynamic makes the var bindable at load;
+    - prog-h-def-var! notifies watches;
+    - the def answers its var;
+    - every def root has one, metadata or not.
+
+    The marked corpus did none of these and read {:ns :name} lazily (prog-h-var-meta). MEASURED 6:49–6:50 AM ET, pair
+    95a011ef: `vs -e '(defn f [] 1)'` prints `#object[fn]` in `user` and in a vs.* namespace, so the def's value is
+    not what eval prints today.
+  - **The design.** It follows THE DOC TABLE's shape (printed text in band, read when asked; prog-h-doc-meta), now in
+    the def's own module.
+    - **A, the analyzer** (vs-def-core). A top-level def root takes no second statement when all of these hold:
+      - its metadata is constant data;
+      - it is not :dynamic;
+      - it is not a def that loads now (a macro);
+      - its name has no earlier def or declare in the unit, so a watch on a declared var still sees the def.
+
+      The def node carries the printed metadata. Every other def keeps today's statement. A nested def keeps its
+      `do`, which costs no module.
+    - **B, the emitter.** Every def root's module (runtime_abi.vs def-module-for's framers: wmulti, wretclo, wuni,
+      wxc, wext and the def_store frame) takes one function, `$meta () -> i32` = `global.get` of one leaf (the
+      printed metadata), exported. It has no call and no collection ABI, so every frame takes it the same way.
+    - **C, the records.** One more `leaf fn k` line, and no meta module. Read: records.vs reads no module exports and
+      refuses only a global or data section (records.vs:1771), so a second export passes.
+    - **D, the link** (boot.vs). Today the export walk takes only `$entry`. It would register `$meta` as 0x01 "mt" +
+      the def's name, at arity 0, in the table fn-fi reads (the 0x01 "va" precedent, $lk_isva), and keep it although
+      no direct call reaches it.
+    - **E, the core** (prog-h-var-meta). When the var's metadata is nil, or only a declare's {:declared true}, it
+      would look up 0x01 "mt" + the name. On a hit it calls it, reads the text with prog-h-misc-read1, merges and
+      CASes as today.
+  - **Rows for L2's list:** B's framers (or their shared finisher), D's export walk, row fill and keep rule, and E's
+    kernel row for reaching fn-fi from core. Read: program_runtime.vs has `fn_fi` and `img_fnp` (line 26233, "does the
+    IMAGE bind name"), both private, so core reaches neither. E needs one kernel row: an rt-* that answers the
+    member's value for a name, or nil.
+- running: nothing.
+- blocked: nothing.
+- needs from C:
+  1. Yes or no on the design: the printed-text leaf with a `$meta` export, rule A's four conditions, the private
+     name 0x01 "mt" + name.
+  2. **The L2 gate's form.** User records change: a def root's record loses meta.wasm and its fn.wasm gains `$meta`
+     and a leaf. So "byte-identical user records under L1 and L2" cannot hold for def roots. My proposal:
+     byte-identical for every other unit, and each def root's fn.wasm byte-identical once `$meta`, its leaf and its
+     export are removed.
+  3. Declares. The corpus has 427 `(declare` lines by grep, which is not a measurement. If most of those names stay
+     eager under rule A's fourth condition, do you want a declared name lazy too? Then a watch on a declared var no
+     longer sees the def.
+- No size of the work is quoted: it is unknown until D's link code is read (rule 19).
+- correction: 95659e979's ledger entry carried "6:55", "6:52" and "6:50" without reading the clock (the clock read
+  6:49 before the measurement and 6:50 after the commit). Corrected in 839f3a963.
