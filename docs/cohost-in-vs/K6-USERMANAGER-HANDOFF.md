@@ -180,3 +180,31 @@ mints clean.
    Then Q7 and T7, both measured but not landed:
    - Q7: 0.343/0.509/0.508/0.508 ns/op, build 11 s.
    - T7: thin/base ×0.778/×0.906, stored ×0.811/×1.141, first build +19.5/+30.3 s, VS/JVM 9.9→8.2, 10.7→6.0.
+
+## 2026-12-11/12 night (cohost)
+
+- Bootstrap of the K-row fix (0c3d963): step 1 3a011aeb18e (core.vs, analyzer.vs at main's text) landed pair dabc8768
+  (5904525e6e3); harvest f21dfbd1aad (stale 0); step 2 b1e9c179cbb restored the K6 core.vs/analyzer.vs (420bfd0cc27's
+  naming); s2 pair fe944117 (6f1b47886c0); 9b1d7b00842 prog-h-ns-own redirect; s3 pair 62c8c29c46a19627, core
+  bb2d7ce69c179ee3 (7e946197b9d; speed ratio 1.00, callees CLEAN).
+- TOOL-CORE: every tool compile a land runs must run with VS_CORE=vs (runtime leg 9debc604e1d, callees and dev
+  byform-link 1fe0dec7e12). The default core in a tool compile made giant modules and cc1 exit 73 / OOM.
+- toolchain/speed-probe.vs is main's text again (80ef4d14015): the K6 port ran over 220 s a run and tripped the land's
+  price stop at 775 s.
+- Dev seal RUN-TRIP form 1018 cohost.shim/PersistentTreeSet-create: cohost.core had been minted alone on main's
+  family-less dev image. Fixed by the K6 procedure: family records out (ca5804bda79), corpus-only dev image
+  374a2f07 (e452f9c31a0), family minted whole (c34924390c3), dev image aac458ffe41024fa with the family
+  (148780086dd, rc 0, 5m53s, 12:07 AM ET).
+- MEASURED: do not remove the family's records by hand before eve-mint. eve-mint removes them itself and carries
+  provenance across the removal. With them already gone (first write, famint.log) it carried 0 and the check read
+  5194 unverified (stale). Restoring them in the work tree and resuming the write (EVE_MINT_RESUME=1) carried 3898:
+  RECORDS-CHECK 24632 · stale 0 (famint2.log, 12:00 AM ET). The builder of record is the plurality minter
+  (records/check bor-arg is nil at every caller); there is no pointer to move.
+- MEASURED 12:08 AM ET (strmap.log), default core: (str #'map) -> #'clojure.core/map; (= (resolve 'clojure.core/map)
+  (resolve 'map)) -> true; (+ 1 2 3) -> 6.
+- At 12:24 AM ET something outside this lane deleted the two tracked dirs records/eve.crypto/out and
+  records/eve.crypto-io/out (20 files) during um1. Restored from HEAD; a cleaner that sweeps directories named out
+  must not touch records/.
+- um1 (first launch on a new dev image, 12:08 AM ET): compose 40 s; vs-aot of valuescript-dev.wasm took 2148 s (26
+  C files, 354 MB; four parallel cc1 were OOM-killed at 12:23 AM ET when box load reached 39, then serial). That native
+  build belongs at land time, not at the first launch.

@@ -13204,7 +13204,14 @@
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn (rt-var-named qn))))
+          ;; a doc-known name, else a var whose registry row holds a value: THE SESSION's store of a defn's fn
+          ;; (vs.analyzer/ses-defn-store, `(vs.core/rt-var-set! "ns/f" ns/f)`) fills the row but runs no def, so nothing
+          ;; interned it. MEASURED before (2026-12-12 1:03 AM ET, usermanager um1, the default core): camel-snake-kebab's
+          ;; defconversion resolves camel-snake-kebab.internals.misc/capitalize-http-header at expansion time, got nil and
+          ;; threw a NullPointerException (E 5 4017); `vs -e` repro: (resolve 'zz.a/ff) nil in a macro, (var zz.a/ff) bound
+          (if (if (rt-nil? (prog-h-doc-find qn)) (rt-nil? (rt-var-find qn)) false)
+            (rt-nil)
+            (prog-h-name-var qn (rt-var-named qn))))
         (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
