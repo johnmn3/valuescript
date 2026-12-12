@@ -2312,3 +2312,75 @@ edit below is static reading against the census rows
     a JAVA-ARMS name reaches the arm it reached under the marker.
 - **NOT MEASURED yet:** what the records layout makes of a meta statement and of a corpus forward declare, which is
   now Clojure's `(def x …)` root. A mint of the 8 files with no E row is writing records (6:34:48 AM ET on).
+
+### The records mint of the unmarked corpus, and the lazy builder's design, 2026-12-12 (6:34 – 6:55 AM ET)
+
+**The records** (the 8 unmarked files with no E row; builder 95a011ef, one fresh session per file, 6:34:48–6:39:47
+AM ET):
+- E 0. RECORDS-CHECK: definitions 1079, stale 0, doubled 0.
+- Units and skipped counts are equal to the marked mint, file for file.
+- 614 of the 614 records the two mints share differ. In the ones read (vs.compiler-utils/acc,
+  vs.wasm.encode/limbs-divmod, vs.wasm.backend/d-emit-as), fn.wasm is byte-identical. The record gains a second
+  module, `module meta meta.wasm … kind=0`: the `(vs.core/prog-h-def-meta! (var f) (merge …))` statement, with about
+  16–20 leaves and 6 more deps. Every def has one: 1,079 meta modules for 1,049 fn and 30 value defs.
+- records.vs `linkstream` writes every module of a record into the builder link, so each meta module would be linked.
+  That is the ×1.48 of the Q3 table.
+- A forward-declared name (d-emit-as, one of backend.vs's 15 declares) has one record: the defn's fn and its meta,
+  with no :declared. The declare's own unit is not in the records.
+- The coordinator's 6:39 AM ET answer: ×1.48 modules and ×1.67 session wall is too much to land eager; go ahead with
+  the lazy builder, and post its design before writing it.
+
+**What the eager statement does today**, from the source (analyzer.vs vs-def-core, the `make-do-node` after the def;
+core.vs prog-h-def-meta!):
+1. it sets the var's metadata: {:ns :name}, the name's reader metadata evaluated, :doc, a defn's :arglists and
+   attr-map, and :declared;
+2. :dynamic makes the var bindable at load (rt-var-dynamic!);
+3. prog-h-def-var! notifies a watched var's watches (UP1 D1);
+4. the def answers its var (`(var? (def one 1))` in a deftest body);
+5. a def with no metadata still takes `(prog-h-def-var! (var f))`, so every def root has the second statement.
+
+The marked corpus did none of the five. Its vars took {:ns :name} on first read (core.vs prog-h-var-meta), with
+:doc / :arglists for clojure.* names from THE DOC TABLE: printed text, read when asked (prog-h-doc-meta,
+prog-h-misc-read1). MEASURED 6:52 AM ET, pair 95a011ef: `vs -e '(defn f [] 1)'` prints `#object[fn]`, in `user` and
+in a vs.* namespace. So (4) is not what eval prints for a def today.
+
+**The design** (for the coordinator's yes; no code written). It follows THE DOC TABLE's shape: printed text in band,
+read when asked, now in the def's own module.
+- **A, the analyzer** (vs-def-core). A top-level def root takes no second statement when all of these hold:
+  - its metadata is constant data: :doc, :arglists, and a reader map or attr-map whose values are strings, numbers,
+    keywords, booleans, nil, symbols or quoted forms;
+  - it is not :dynamic;
+  - it is not a def that loads now (`mx-def-loads-now!`: a macro);
+  - its name has no earlier def or declare in the same unit, so a watch added to a declared var still sees the def
+    (UP1 D1).
+
+  The def node carries that metadata as one printed string. Every other def keeps today's statement, unchanged. A
+  nested def (not a root) keeps today's `do`, which costs no module.
+- **B, the emitter.** Every def root's module takes one more function, `$meta () -> i32`, exported, whose body is
+  `global.get` of one more leaf: the printed metadata. That is one global import, one function and one export. There
+  is no call and no collection ABI, so every framer takes it the same way. The framers are runtime_abi.vs
+  def-module-for's six: wmulti, wretclo, wuni, wxc, wext and the def_store frame. Rows for L2's list: those framers,
+  or the module finisher they share if they share one (not read yet).
+- **C, the records.** The text is one more `leaf fn k "…"` line, and the record loses its `meta` module. No new record
+  line, no side file. Not read yet: whether records.vs accepts a second export beside `$entry`.
+- **D, the link** (boot.vs). The link reads only `$entry` today (the export walk after THE HOIST). It would register
+  `$meta` under a private name: 0x01 "mt" followed by the def's name, at arity 0. The precedent is 0x01 "va" + name
+  ($lk_isva). The name goes in the table `fn-fi(name, n)` reads, and the dropped-member rule must keep it, since no
+  direct call reaches it. Rows for L2's list: the export walk, the row fill, the keep rule.
+- **E, the core** (core.vs prog-h-var-meta). Today it builds {:ns :name} when a var has no metadata. When the var's
+  metadata is nil, or only a declare's {:declared true}, it would ask the image for 0x01 "mt" + `<ns>/<name>`. On a
+  hit it calls it, reads the text with prog-h-misc-read1, merges it over {:ns :name} and CASes as today. Not read
+  yet: whether core.vs reaches fn-fi, or which program-runtime row it would call. That is a kernel row for L2's list.
+- **What it keeps:** (2) and (3) stay eager by rule A: a var can only hold a watch before its def when a declare or an
+  earlier def made it, and such a name keeps its statement. (5) goes. (4), the printed value, is unchanged: see the
+  6:52 measurement.
+- **L2's gate.** User records change: a def root's record loses meta.wasm, and its fn.wasm gains `$meta` and a leaf.
+  So "user programs compile to byte-identical records under L1 and L2" cannot hold for def roots, and it holds for
+  every other unit. This needs the coordinator's ruling on the gate's L2 form: for example, byte-identical except
+  each def root's fn.wasm, compared with `$meta`, its leaf and its export removed.
+- **To measure before L2 freezes:** modules and session wall per file, with the lazy builder, against the marked
+  baseline in the Q3 table (the target: the same module count). And how many defs stay eager by rule A: 7 `:dynamic`
+  lines, 0 attr-map defns and 427 `(declare` lines in the corpus by grep, 6:50 AM ET, which is a grep and not a
+  measurement. If most of the 427 stay eager, the other choice is the coordinator's: make a declared name lazy too, and
+  give up a watch on a declared var seeing the def.
+- **No size of the work is quoted.** It is unknown until B, C, D and E's "not read yet" are read (rule 19).
