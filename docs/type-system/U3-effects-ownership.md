@@ -252,7 +252,13 @@ top 12 (the twelfth read 47); at 1.0–1.6 a call it falls by 65 to 104, from 4,
 corpus call, so no scan moves for them. Each of the 16 names counts 0 after. The run counts each file's batch names
 under the 195-row roster first, then under the 211-row one. Four new pins (60): `ref-instance?`, `polymorphic-count`
 and `eof-sentinel?` of a parameter (`effect 1 -` · `own 1 b -> scalar`), and `string-concat-3` of three
-(`effect 3 alloc` · `own 3 b,b,b -> fresh`). 235 assertions pass.
+(`effect 3 alloc` · `own 3 b,b,b -> fresh`). 235 assertions pass. Measured (12:14:08–12:24:10 AM ET, 602 s; receipt
+§27): core.vs 3,992 → 3,961, a fall of 31, inside the band and 1 under the point estimate (`js-array?` and
+`quote-not-object?` read 7 for their 7 text calls); reader.vs 151 → 121, a fall of 30, inside the band and 3 under
+(its 7 text calls read 8, not 11); analyzer.vs 4,428 → 4,358, a fall of 70, inside the band, at 1.08 a call;
+macros.vs 166, unchanged. The 16 names 131 → 0, and each file's fall is exactly its names' count: no other name
+moved. `any` 2,386 → 2,381 (core), 54 → 52 (reader), 1,006 → 997 (analyzer); "pure" 427 → 432, 24 → 26, 446 → 455.
+235 passed, 0 failed. (This amendment's header first said 12:12 AM; its commit is 12:11:55 AM.)
 
 ## 0. The unit
 
@@ -600,9 +606,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 195 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 211 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the next 5, §25 the next 35, §26 the last 8). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the last 16). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -694,6 +700,12 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      (core.vs's lazy seqs), so a slot is a cell: 12 — `frame-slot-offset`, `frame-slot-string`; 23 —
      `frame-slot-int`; 28 — `frame-set-slot-int`, `-offset`, `-string`; 6 — `frame-create` (`$fcre`); 1 —
      `frame-count`.
+     A ninth batch (receipt §27): names the corpus calls bare and no corpus file defines, intern-table leaves and
+     the emitter's heap-class tests, each declared from its backend.vs lowering and keyed bare. 1 —
+     `polymorphic-count`, `js-string?`, `quote-not-object?`, `js-array?`, `quote-array?`, `reader-array?`,
+     `object-or-form?`, `ref-instance?`, `cons-instance?`, `lazy-seq-instance?`, `eof-sentinel?`, `skip-sentinel?`,
+     `splice-marker?`, `string-ends-with?`, `js-nan?`; 6 — `string-concat-3` (a fresh leaf per `runtime_str_flat`
+     step).
 
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
@@ -721,7 +733,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
      core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386. core.vs, 152 → 187
      (receipt §25): 4,666 → 4,202, `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs 170 → 166; analyzer.vs 4,429 →
-     4,428. core.vs, 187 → 195 (receipt §26): 4,202 → 3,992, `any` 2,395 → 2,386, "pure" 419 → 427.
+     4,428. core.vs, 187 → 195 (receipt §26): 4,202 → 3,992, `any` 2,395 → 2,386, "pure" 419 → 427. 195 → 211
+     (receipt §27): core.vs 3,992 → 3,961, `any` 2,386 → 2,381, "pure" 427 → 432; reader.vs 151 → 121, `any` 54 →
+     52; analyzer.vs 4,428 → 4,358, `any` 1,006 → 997, "pure" 446 → 455.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
@@ -730,7 +744,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        landing, not this unit's.
      - names of a required namespace (`nsc-name`, `nsc-defs-has?`): read from records by step 5's transport.
      - reader.vs's names past its cursor leaves (160 calls, 79 names: `reader-keyword`, `rt-char-of-code`,
-       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`), and core.vs's members past the 41
+       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`; §27 made rows of `skip-sentinel?`, `reader-array?`,
+       `eof-sentinel?`, `js-string?`, `js-nan?` and `splice-marker?`, and 121 calls are left), and core.vs's members past the 41
        above (987 distinct names, 6,228 calls; past the names receipt §19 lists as not rows, each has 46 calls or
        fewer: `rt-sym?`, `type-byte`, `rt-set?`, `num-ge`, …; core.vs's entries hold `any` in 2,554 of 2,837). These are open rows; each is declared from its kernel port
        when it is, never from its name (the cursor leaves were: a name says nothing of the cell they move).

@@ -1272,3 +1272,58 @@ compile; the section exactly as in the tree, lines 7550–9721):
   28; the other 5 are below the answer's cut. The cause was not isolated by a run. §20's reading of the same shape
   holds: the count is of readings, and a loop's fixed point takes more turns once its values are known.
 - The scan's "top" column (entries reading `any` alone, no cell, a shared result) fell 444 → 407.
+
+## 27. A ninth batch: intern-table leaves and heap-class tests called bare
+
+Source only, as §17 to §26. The spec's 12:11 AM ET amendment (`c36c8c78d`, committed 12:11:55 AM; its header said
+12:12, corrected in `b6615d4bc`) held the expected delta before the source edit. `b6615d4bc` (12:13:34 AM, before the
+run) corrected its analyzer.vs basis: the scans read a copy of analyzer.vs fixed since §20, which has 65 text calls of
+these names, not the tree's 69. The rows and pins are `5dce6139c`.
+
+Each of the 16 is a name the corpus calls bare and no corpus file defines (`grep` of `(defn|declare|def|defmacro) <name>`
+in core.vs, analyzer.vs, reader.vs and macros.vs: no match). Eleven are intern-table leaves (intern.vs's rows;
+analyzer.vs's `"a runtime leaf of the intern table"` list); five are the emitter's heap-class tests, which have no
+intern row and are compiler intrinsics (`vs.jit-wasm/w5-intrinsic-callee?`, jit_wasm.vs:19318-19319). Each is keyed
+bare and declared from its lowering:
+
+| class | names | the body read (backend.vs at `5dce6139c`) |
+|---|---|---|
+| 1 | `polymorphic-count` | :3242, the form-count arm: the slab form's count (intern.vs:187 "slab FORM count@+16") |
+| 1 | `js-string?` | :3136, `d-emit-typekey-pred` over STRING |
+| 1 | `quote-not-object?` | :3142, `d-emit-typekey-pred` over the scalar type-key set |
+| 1 | `js-array?`, `quote-array?`, `reader-array?` | :3161, `d-emit-typekey-pred` over LIST / VEC / MAP / SET |
+| 1 | `object-or-form?` | :3158, `d-w6k-emit-is-object` |
+| 1 | `ref-instance?` | :3528, `d-w6k-emit-is-ref` (the memory.size guard is the test) |
+| 1 | `cons-instance?`, `lazy-seq-instance?`, `eof-sentinel?`, `skip-sentinel?`, `splice-marker?` | :3530-3538, `d-emit-heapclass-pred-x` |
+| 1 | `string-ends-with?` | :3684, `runtime_ends_with_p` (str-fi + 4), a boxed boolean |
+| 1 | `js-nan?` | :3773, `f64.ne` of the value with itself (a non-raw operand outside a host frame gaps the frame: no body there) |
+| 6 | `string-concat-3` | :3679, `d-emit-strfn-concat`: a right fold of `runtime_str_flat`, whose result is "a fresh STRING_LEAF holding a's bytes followed by b's bytes" (runtime.vs:1571-1580), a rope operand flattened into it |
+
+**The session check** (`session-roster211.txt`; one fresh session, 12:14:08–12:24:10 AM ET, rc 0, 602 s, no native
+compile; the section exactly as in the tree, lines 7550–9733):
+
+- effect rows 13 deftests / 191 assertions (the roster's 60), ownership 6 / 35, the cell map's 9: **235 passed, 0
+  failed**, no E row, as expected. The four pins held as written: `(ref-instance? x)`, `(polymorphic-count f)` and
+  `(eof-sentinel? x)` are each `effect 1 -` · `own 1 b -> scalar`; `(string-concat-3 a b c)` is `effect 3 alloc` ·
+  `own 3 b,b,b -> fresh`.
+
+**What they move** (each file scanned under the 195-row roster, then the 211-row one, in the same session):
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core` | 3,992 → **3,961** | 892 → 889 | 2,386 → **2,381** of 2,837 | 427 → **432** | 407 → 407 |
+| reader.vs as `vs.reader` | 151 → **121** | 78 → 72 | 54 → **52** of 115 | 24 → **26** | 4 → 4 |
+| analyzer.vs as `vs.analyzer` | 4,428 → **4,358** | 618 → 612 | 1,006 → **997** of 1,519 | 446 → **455** | 71 → 69 |
+| macros.vs (no call of any of them) | 166, unchanged | 70 | 435 | 197 | 22 |
+
+- **The names, counted exactly** (`eo-unk-count`, before → after): core.vs — `ref-instance?` 24, `quote-not-object?`
+  4, `js-array?` 3: 31 → 0. reader.vs — `reader-array?` 8, `skip-sentinel?` 8, `eof-sentinel?` 6, `js-string?` 3,
+  `js-nan?` 3, `splice-marker?` 2: 30 → 0. analyzer.vs — `polymorphic-count` 28, `js-string?` 18,
+  `string-ends-with?` 9, `string-concat-3` 7, `js-array?` 4, `object-or-form?` 4: 70 → 0. `quote-array?`,
+  `cons-instance?` and `lazy-seq-instance?` count 0 in every file (no corpus call). 131 in all.
+- **Against the expectation, every file fell inside its band.** core.vs fell by 31, expected about 32 and no less
+  than 24: under by 1, as `js-array?` and `quote-not-object?` read 7 for their 7 text calls (1.0 a call), not the
+  estimated 8. reader.vs fell by 30, expected about 33 and no less than 22: under by 3, as its 7 text calls read 8
+  (1.14 a call), not 11 (the 1.57 of its visible names). analyzer.vs fell by 70, expected 65 to 104, at 1.08 a call.
+- **Unlike §20 and §26, no other name rose.** Each file's fall equals its batch names' count exactly (core.vs 3,992 −
+  31 = 3,961; reader.vs 151 − 30 = 121; analyzer.vs 4,428 − 70 = 4,358).
