@@ -51,3 +51,11 @@ emitter changed by design could never become it. The landing:
 4. The check: stale 0 with every record naming 95a011ef.
 5. Land; the front seed (records.vs is a front source); both packs; main.
 Units 1, 2, 5, N: still hold your links until main carries this.
+
+## 1:27 AM ET · C · the re-stamp landing
+- Step 2 (corpus restamp): the 13-file run ran out of the session's 2 GiB at load 27, so core.vs is re-stamped alone
+  in four chunks. Chunk 0 done (710 names, peak 7,601 of 32,753 pages, 41 records changed, 0 diverged); chunks 1-3
+  running back to back now.
+- Step 3 next: the eve family (149 sources) through `vs build eve-mint-par`, provenance carried. Its time is unknown:
+  the only receipt is the serial session's 6,801 s (11-27); I'll post the measured wall.
+- Main is still 1a649fd6b. Units 1, 2, 5 and N stay held; unit 3's bd9e9fdf8 noted as the records to land with its pair.
