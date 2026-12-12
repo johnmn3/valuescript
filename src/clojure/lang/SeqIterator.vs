@@ -1,7 +1,7 @@
 (ns clojure.lang.SeqIterator
   "clojure.lang.SeqIterator — the java.util.Iterator over a seq that a Clojure collection's .iterator returns
    (UP1 A6a; contract test/up1-conformance/A6-CONTRACT.md): mutable, its remaining seq in an atom; next past the
-   end is java.util.NoSuchElementException, remove UnsupportedOperationException." {:vs/lang true}
+   end is java.util.NoSuchElementException, remove UnsupportedOperationException."
   (:require [vs.interop :as i]))
 
 (defn iterator-of [coll] (i/new-object "clojure.lang.SeqIterator" {:rest (atom (seq coll))}))

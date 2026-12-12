@@ -5,7 +5,7 @@
    Symbol) has no root); the instance methods isMacro setMacro isBound hasRoot isDynamic setDynamic isPublic deref get
    getRawRoot getTag bindRoot alterRoot unbindRoot toSymbol ns sym set fn getThreadBinding toString. Var's public
    fields ns and sym read through `get` (`(.-ns v)` lowers to it: vs.core's -c2-get3 var arm); any other member is
-   Clojure's reflector's \"No matching field found\" (vs.interop/invoke*)." {:vs/lang true}
+   Clojure's reflector's \"No matching field found\" (vs.interop/invoke*)."
   (:require [vs.interop :as i]))
 
 (defn find

@@ -2,7 +2,7 @@
   "clojure.lang.ExceptionInfo — ex-info's class (UP1 A6a; contract test/up1-conformance/A6-CONTRACT.md):
    ex-info's value {:vs-type \"clojure.lang.ExceptionInfo\" :message m :data d} reads as an ExceptionInfo (vs.interop/class-name-of), a
    RuntimeException, so the Throwable methods reach it through its superclass chain; this file adds
-   getData and ExceptionInfo's own toString (\"clojure.lang.ExceptionInfo: <message> <data>\")." {:vs/lang true}
+   getData and ExceptionInfo's own toString (\"clojure.lang.ExceptionInfo: <message> <data>\")."
   (:require [vs.interop :as i]
             [java.lang.Throwable]))
 

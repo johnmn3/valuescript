@@ -2,7 +2,7 @@
   "clojure.lang.AFn — the IFn methods of everything callable (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md): a fn (clojure.lang.AFunction), a vector, a map, a set and a symbol all
    extend AFn, so (.invoke f a) calls it, (.applyTo f s) applies it, and it is a Callable, a Runnable and (a
-   fn) a java.util.Comparator." {:vs/lang true}
+   fn) a java.util.Comparator."
   (:require [vs.interop :as i]
             [clojure.lang.PersistentVector]))
 
@@ -12,7 +12,7 @@
   (let [r (f a b)]
     (cond (true? r) -1
           (or (false? r) (nil? r)) (if (f b a) 1 0)
-          :else (bit-or r 0))))
+          :else (unchecked-int r))))                                ; Number.intValue (a long wraps, a double truncates)
 
 (def fn-methods
   {"invoke"  (fn ([this] (this)) ([this a] (this a)) ([this a b] (this a b)) ([this a b c] (this a b c))

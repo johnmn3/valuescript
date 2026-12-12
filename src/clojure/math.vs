@@ -4,7 +4,7 @@
    java.lang.Math answers (java/lang/Math.vs, the A6a shim over StrictMath): a double, but round a long, floor-div and
    floor-mod longs, get-exponent an int, the *-exact family longs (ArithmeticException \"long overflow\" past one).
    MEASURED before (main 3c0c9d39): (clojure.math/sqrt 2) RUN-TRIP clojure.math/sqrt, clojure.math/PI nil — no
-   namespace served the names (conformance c1923-c1950)." {:vs/lang true}
+   namespace served the names (conformance c1923-c1950)."
   (:require [java.lang.Math :as m]))
 
 (def E m/E)

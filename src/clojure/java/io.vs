@@ -13,7 +13,7 @@
                                               ({:encoding \"UTF-8\"}); the text, malformed input replaced
      (clojure.java.io/-spit f content opts)   clojure.core/spit: (str content) written through (writer f opts); opts a
                                               map or nil ({:append true, :encoding …}); nil
-   The deprecated (slurp f enc) form is {:encoding enc} for the caller to build." {:vs/lang true}
+   The deprecated (slurp f enc) form is {:encoding enc} for the caller to build."
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.File]
