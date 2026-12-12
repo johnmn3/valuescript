@@ -1,5 +1,5 @@
 (ns java.sql.Statement
-  "java.sql.Statement — the interface and its constants (K6: next.jdbc over the host's SQL family)." {:vs/lang true}
+  "java.sql.Statement — the interface and its constants (K6: next.jdbc over the host's SQL family)."
   (:require [vs.interop :as i]))
 
 (def CLOSE_CURRENT_RESULT 1)

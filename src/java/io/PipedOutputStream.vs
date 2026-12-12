@@ -1,6 +1,6 @@
 (ns java.io.PipedOutputStream
   "java.io.PipedOutputStream — the writing end of a pipe (UP1 A6b; java.io.PipedInputStream says how one thread
-   serves it). Unconnected: java.io.IOException \"Pipe not connected\"; the pipe closed: \"Pipe closed\"." {:vs/lang true}
+   serves it). Unconnected: java.io.IOException \"Pipe not connected\"; the pipe closed: \"Pipe closed\"."
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]
             [java.io.PipedInputStream :as pis]))

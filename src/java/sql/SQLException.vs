@@ -1,6 +1,6 @@
 (ns java.sql.SQLException
   "java.sql.SQLException — a database access error (K6: next.jdbc over the host's SQL family). Throwable's constructors
-   are vs.interop's generic ones." {:vs/lang true}
+   are vs.interop's generic ones."
   (:require [vs.interop :as i]))
 
 (i/register-class! "java.sql.SQLException" {:super "java.lang.Exception" :interfaces []})

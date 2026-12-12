@@ -1,6 +1,6 @@
 (ns java.sql.Connection
   "java.sql.Connection — the interface and its transaction-isolation constants (K6: next.jdbc over the host's SQL
-   family; the class the host answers is java.sql.DriverManager's)." {:vs/lang true}
+   family; the class the host answers is java.sql.DriverManager's)."
   (:require [vs.interop :as i]))
 
 (def TRANSACTION_NONE 0)

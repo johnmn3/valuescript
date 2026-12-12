@@ -1,5 +1,5 @@
 (ns java.sql.ParameterMetaData
-  "java.sql.ParameterMetaData — the interface's constants (K6: next.jdbc over the host's SQL family)." {:vs/lang true}
+  "java.sql.ParameterMetaData — the interface's constants (K6: next.jdbc over the host's SQL family)."
   (:require [vs.interop :as i]))
 
 (def parameterNoNulls 0)

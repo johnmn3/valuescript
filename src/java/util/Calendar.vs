@@ -1,7 +1,7 @@
 (ns java.util.Calendar
   "java.util.Calendar — the JDK surface Clojure programs call (UP1 A6c; A6-CONTRACT.md §4): the field and value
    constants (Calendar/HOUR_OF_DAY, Calendar/JANUARY, …) and Calendar/getInstance, which answers a
-   java.util.GregorianCalendar (whose file carries every instance method; Calendar is its abstract superclass)." {:vs/lang true}
+   java.util.GregorianCalendar (whose file carries every instance method; Calendar is its abstract superclass)."
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]
