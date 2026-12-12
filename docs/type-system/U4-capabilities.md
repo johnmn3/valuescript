@@ -636,6 +636,68 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
     record, so every record gains its `caps` line. Then the tests move from `test/xfail/type-system/u4/` to
     `test/vs/`, each in the commit that turns it green.
 
+### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
+
+The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of
+a var the file defined is not the file's var, so alter-var-root from eval moves nothing, even for a deref in the same
+form. Clojure has one var."
+
+**The re-derivation** is `docs/receipts/2026-12-12-eval-alter-var-root` (five probes, pair 95a011ef, fresh scratch
+directories).
+
+**The producer**, read in the source and confirmed by the fifth probe (8:19 AM ET: eval's `(var avr-mark-test/pure-b)`
+is a symbol and prints `#'pure-b`):
+1. The analyzer lowers `(var x)` to `(vs.core/rt-var-of "<qn>")`, or `rt-var-of-fn` for a defn of the unit. In
+   compiled code that is the runtime registry's Var by name: `program_runtime.vs` `f1290`/`f1291` over `var_of_str`,
+   the same object as the namespace table's (`core.vs` `prog-h-var-intern` and `prog-h-ns-own` take `rt-var-named` of
+   the qualified name).
+2. The session intercepts those rows (`src/vs/repl/eval.vs` `c-var-row`, the `-var-rows` arm) and answers
+   `var-row-value`. That answers the program's Var only through `program-var`, which is on only when the session
+   mirrors defs (`mirror-defs?`, set by `vs.repl.embed/start!`), and only for a name its mark spells qualified.
+3. Otherwise it answers the session's mark. For a name of the current namespace, `var-row-mark` spells that mark
+   bare: `#'pure-b`.
+4. The session's `alter-var-root` on a mark (`session.vs` vocabulary → `eval.vs` `set-var-mark-root!`) stores into the
+   session's `globals` under that bare name.
+5. Every read resolves `ns/pure-b` to the program's def first (`lookup-key`), so the store is seen nowhere.
+
+**The change list, frozen before the edit.** It is a library edit, neither kernel nor corpus.
+- `src/vs/repl/*.vs` has no records. A REPL-mode program compiles it from source, and so does the packed `vs -e`
+  evaluator (`toolchain/eval-any.vs`).
+- It is in the pack source key (`toolchain/engine-prebuilt/check-pin.sh` `src_key`), so it needs packs at the landing
+  after L1. No pair.
+
+1. `src/vs/repl/eval.vs`:
+   - `c-var-row`'s `-var-rows` arm and `c-var-row-var` pass the row name (`(.-name f)`) to `var-row-value`.
+   - `var-row-value` keeps `program-var`'s answer first, as today.
+   - Then, for a name the compiled program holds and the session does not (`lookup-key` of the qualified name answers
+     `[:p qn]`), it answers the runtime's own Var by the row the analyzer lowered to: `vs.core/rt-var-of` or
+     `vs.core/rt-var-of-fn`. That is the Var the program's compiled `#'x` reads.
+   - A session var (`[:g …]`), a vocabulary name (`[:v …]`), `rt-var-of-root` (a core dynamic var) and an unknown name
+     keep today's mark.
+2. `src/vs/repl/session.vs`, the vocabulary's `"with-redefs-fn"`:
+   - It splits its map. A key that is a mark goes to `with-redefs-var-marks`, as today.
+   - Any other key, a program's Var from (1) or from a mirrored def, has its root replaced by core's `with-redefs-fn`
+     (`core.vs` `prog--with-redefs-fn--2`).
+   - Today every key is read as a mark, by its printed name. A real Var's key would set `globals["ns/x"]` and restore
+     it to nil, which shadows the program's def afterwards (`lookup-key` reads `globals` first).
+   - `push-bindings!` already takes a real Var (`(var? k)`), so `binding` and `with-bindings*` are unchanged.
+3. `test/vs/eval_store_test.vs` (REPL mode), the pin. With an in-file defn, `alter-var-root` from eval moves it:
+   - the eval's Var is the file's (`identical?`);
+   - a deref in the same eval form reads the new root;
+   - the file's own `((deref #'f))` reads it.
+   It also pins two things that must not change: `with-redefs` from eval over a file defn puts the root back, and a
+   session def's `alter-var-root` from eval still moves the session's var.
+4. The receipt gains the fix and the after-numbers. `u4_redef_test.vs`'s red reason and §3 step 6's note lose the
+   eval-store dependency.
+
+**Checks, one run each, background, logged.**
+- Baseline: the regression set on the unedited tree (e3df265f8; eval.vs 342e125055a5, session.vs f36876a2d9cb),
+  started 8:23:20 AM ET.
+- The regression set: `session_test`, `src_eval_test`, `up1_ns_reflection_test`, `def_elision_world_test`,
+  `up1_compiler_macro_test`, `pkt_c2_eval_repl_test` and the five `hi_repl_*` tests. These are the tests that take
+  Vars through the session.
+- After the edit: the pin, the receipt's five probes (they should flip), and the regression set against its baseline.
+
 ## 4. The tests
 
 Red tests are under `test/xfail/type-system/u4/`; a deftest moves to `test/vs/`, under the same file name, in the
