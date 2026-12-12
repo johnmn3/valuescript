@@ -2110,7 +2110,9 @@ edit below is static reading against the census rows
       before, PASS over 10 files with 43 exactly-eight and 70 rest arms; after, PASS over 13 files with 0 offenders,
       45 exactly-eight and 70 rest arms.
     - The `check-compiler-lints` self-test prelude is `(ns vs.macros)`.
-    - `toolchain/chain`'s `ns_form` no longer fails a half whose ns form is unmarked.
+    - `toolchain/chain`'s `ns_form` fatal on an unmarked half was dropped here, then restored by the next commit:
+      `nsc-lang?` still drives `user-def-meta?`, so the check guards something until N.6 item 2 deletes it. Its
+      retirement is its own commit then (C, 4:53 AM ET, item 3).
     - `src/repl/gen-vocab.py` names no marker (grep: 0), so it needed no edit.
     - Held for Q2: `scripts/vs-wasm-leg` (a carried namespace keeps its declares under the marker) and `compose.vs`
       `lang-ns-src?` [packs].

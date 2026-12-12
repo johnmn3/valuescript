@@ -384,15 +384,15 @@ link_and_check() {   # N: the link over gen<N>'s completed windows, then the gen
 # ── the stages ──────────────────────────────────────────────────────────────────────────────────────────────────
 ns_form() {   # file: its own (ns …) form, one line — a second half opens with it, attr-map and all
   # post-double-emit: the halves opened with a bare `(ns vs.jit-wasm)` / `(ns vs.core)`. Since L10 (77c37a358) the
-  # analyzer keys the language model on the ns form's language marker, not the name, so gen-1 compiled every second-half
+  # analyzer keys the language model on the ns form's `{:vs/lang true}`, not the name, so gen-1 compiled every second-half
   # form as USER code: a var-metadata module per defn (vs.core/prog-h-def-meta!, user-def-meta?) — 2x the modules, cb
   # 1,585 -> 3,052, jb7 291 -> 582, and gen-2's pairlink died 83 on THE LINK's tables — and user numerics
   # (vs.core/num-equals for values-equal). The cut (the frozen pair) keys on the name, so gen-1 itself was unaffected.
   # MEASURED with this header (chain14's gen1.wasm over its own corpus, the second-half tags rerun, the first-half windows
   # kept): every second-half tag back to gen-1's count (cb 1,585, jb1..jb7 4/20/137/16/8/8/291), merge2 5,886 modules,
-  # pairlink rc=0 (L 4735175 6176 5 7506), dropdel --verify OK, VALID, smoke `42 hi! 55 1`. Type-system unit N removed
-  # the marker: the analyzer reads no ns form attr since, so the half opens with the ns form as it stands, marked or not.
+  # pairlink rc=0 (L 4735175 6176 5 7506), dropdel --verify OK, VALID, smoke `42 hi! 55 1`.
   local form; form=$(grep -m1 -x '(ns [^()";]*)' "$1") || fatal "$(basename $1): no one-line (ns …) form to open its second half with"
+  case "$form" in *":vs/lang true"*) ;; *) fatal "$(basename $1): its ns form carries no {:vs/lang true} — a half would compile as user code" ;; esac
   echo "$form"
 }
 
