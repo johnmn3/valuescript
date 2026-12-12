@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a, 6 and 7 written, unbuilt
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4, 5a, 6, 7 and 8 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -834,4 +834,46 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
 - Unresolved on this branch until unit 3 lands: `own-of`.
 - Should turn on the probe pair: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy (its four reads are the
   library's, as written) and `u5_certificate_test.vs` an-escaping-source-is-refused.
+
+**Step 8, certificates into records: written 2026-12-12, unbuilt.** The same instruction as step 6's applies. This step
+is also a kernel port (`boot.vs`) and a records-tool change, so it reaches nothing before the probe pair and the
+landing.
+
+- The transport follows the `J` rows, not unit 1's dump-time `F` rows. A site belongs to the form whose walk lowered
+  it, so the session takes the rows per form, as it takes the templates a form inlined. The rows are keyed by the def's
+  name, not by the form's first record, because F1's arm-1 helpers come before the def in its `(do h… form)`.
+- THE PIPELINE CERTIFICATES, the analyzer's half (`analyzer.vs`, above `pl-top-site?`):
+  - `pl-rows-arm!` resets the row accumulator, and `pl-rows-take` answers the form's rows as a vector form and
+    disarms.
+  - While the rows are armed, `pl-noting?` keeps the notes the description reads (`pl-off!`, `pl-thread`, `pl-chunk`,
+    `pl-srcsink`, `pl-letsrc`), as explain mode does.
+  - `f1-walk` lowers a site through `pl-row-emit`. It takes the notes first, so an inner site's walk starts from none,
+    then lowers the site, then pushes `<ns>/<name> <k> <pl-ir description>`.
+  - A refused candidate pushes its `:refused` map (`pl-row-off!`).
+  - A form with no def name (`f1-top-name` nil, a `_top/` record) pushes nothing. A `pipeline-explain` walk pushes
+    nothing either: it describes sites that are never lowered.
+- `pl-edn` prints the description on one line. A keyword keeps its namespace (`:law/cursor`, `:vs/pipeline`), and a
+  string is escaped. `vs-form-to-string` does neither: it prints `:law/cursor` as `:cursor`.
+- The session's half (`boot.vs`, a kernel port):
+  - imports `compiler/vs.analyzer/pl-rows-arm! []` and `pl-rows-take []`, driver → corpus edges as `ses-load-now?`
+    is, so no upcall;
+  - arms the rows before stage 2, beside THE MACRO EDGE;
+  - after the `J` rows, writes `Q <first record> 0 0 0 0 0 <ns/name> <k> <edn>` (tag 81; `Q` is one of the free tags
+    unit 1 §1 lists).
+  - `docs/import-dag.md` is regenerated (`scripts/check-import-dag --write-doc`) with the probe pair, since the check
+    reads assembled modules.
+- The records' half (`records.vs`):
+  - `row-tags` gains `"Q"`.
+  - `units-of` collects `Q` rows by name (`pipeline-row-entry`); a later form of the same name replaces them.
+  - Each unit gets `:pipeline`, and `record-text` writes `pipeline <k> <edn>` after the `inline` lines, in site order
+    and unsorted. Unit 1's `type` line goes before them when it is written. The lines are inside `record-digest`, so
+    a changed certificate is a changed record. That is why this step is a landing: every fused definition's record
+    changes.
+  - `pipeline-lines` answers a record's lines for unit 7's checker. `read-record` still steps over them.
+  - `toolchain/records.py` is not updated, as unit 1 §2.6 decides for its line.
+- Before any probe pair: the real compile now builds every site's description, which calls unit 1's `ty-summary` and
+  unit 3's `row-of` / `own-of` / `param-use`. Units 1 (§2.3) and 3 must therefore be on the branch first. The corpus's
+  unresolved-callee gate would refuse the link otherwise. The cost of describing every site, in the by-form build's
+  compile time, is a measurement for the probe pair, not an estimate made here.
+- Green: unit 7's record check (TS-U5.6), not a VS test.
 

@@ -240,6 +240,10 @@
      (wasm/import compiler/vs.analyzer/ns-add-def [:i32 :i32])   ;; THE CACHE: a C-answered def binds its name (ses_unit)
      (wasm/import compiler/vs.analyzer/form-vec [:i32])
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
+     ;; THE PIPELINE CERTIFICATES (type-system unit 5, step 8): a form's site rows, armed before its stage 2 and taken
+     ;; back after its emit (ses_unit, the Q rows) — driver → corpus edges, as ses-load-now? is
+     (wasm/import compiler/vs.analyzer/pl-rows-arm! [])
+     (wasm/import compiler/vs.analyzer/pl-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      (wasm/import vars/vr-find-root [:i32])   ;; THE CACHE: an entry, a generation (ses_hit, ses_gen)
      ;; var-registry seeds for boot-init (moved from interpreter.vs, convergence step 2)
@@ -15351,6 +15355,9 @@
              (wasm/when ck
                (wasm/set! deps (program/accnew))
                (wasm/drop (program/macedges deps)))
+             ;; THE PIPELINE CERTIFICATES: the form's site rows armed, so the analyzer's F1 walk keeps one a site it lowers
+             ;; or refuses in a named def (vs.analyzer/pl-rows-arm!); taken back after the emit, with the J rows
+             (wasm/drop (compiler/vs.analyzer/pl-rows-arm!))
              ;; stage 2, then the ledger (empty under the at-form rule)
              (wasm/set! why
                (wasm/block xa :- :i32
@@ -15474,6 +15481,18 @@
                    (ses_row ss 74 rec0 0 0 0 0 0 (program/fnth inl ii))
                    (wasm/set! ii (wasm/+ ii 1))
                    (wasm/br jl))))
+             ;; `Q <first record> 0 0 0 0 0 <ns/name> <k> <description>`: one per site the form's F1 walk lowered or refused
+             ;; in a named def, in the def's site order (vs.analyzer/pl-rows-take, which disarms them; a form with no
+             ;; record writes none) — records.vs writes them as the named record's `pipeline` lines (type-system unit 5)
+             (wasm/set! inl (compiler/vs.analyzer/pl-rows-take))
+             (wasm/when (wasm/bit-and (wasm/>u inl 0) (wasm/>u (ses_nrec stg) rec0))
+               (wasm/set! ii 0)
+               (wasm/block pqd
+                 (wasm/loop pql
+                   (wasm/br-if pqd (wasm/>= ii (program/uzp1 (program/fc inl))))
+                   (ses_row ss 81 rec0 0 0 0 0 0 (program/fnth inl ii))
+                   (wasm/set! ii (wasm/+ ii 1))
+                   (wasm/br pql))))
              ;; the form's stage times: `T <id> <first root> <analyze us> <ir us> <emit us> <pages>` (stage 2
              ;; includes the ledger check, stage 3 the def transforms)
              (ses_row ss 84 id r0 (wasm/i32-wrap-i64 (wasm/div-u (wasm/- t1 t0) (wasm/i64-const "0x3e8")))

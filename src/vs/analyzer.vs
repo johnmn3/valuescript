@@ -7751,11 +7751,17 @@
 ;; in explain mode, [s CHAIN] of the let-bound reading (pl-let-source) while the let it rewrote is walked: the site that
 ;; holds that CHAIN is the one the reading made, and its description carries :law/let-chain, premise [:owned s]
 (def pl-letsrc (atom nil))
+;; THE PIPELINE CERTIFICATES (unit 5, step 8; pl-rows-arm! below): nil while the session has not armed the form's rows,
+;; else the accumulator of its row strings; pl-rows-n numbers them in the definition's site order
+(def pl-rows (atom nil))
+(def pl-rows-n (atom 0))
+;; does the walk keep the notes a description reads: in explain mode, or while the session takes the form's rows
+(defn pl-noting? [] (if (deref pl-explaining) true (not (nil? (deref pl-rows)))))
 (defn pl-off! [reason stage]
-  (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
+  (if (pl-noting?) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
 ;; the same with the refused stage's effect row (unit 3's row-of, a set); pl-note-off! writes it as :row
 (defn pl-off-row! [reason stage row]
-  (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-3 reason stage row))) nil))
+  (if (pl-noting?) (reset! pl-off (make-vector (accumulator-3 reason stage row))) nil))
 ;; under VS_RUNG=why, a U5 decision that left a site on F1's path names itself beside F1-OFF: PIPE-OFF <top> <reason> <detail>
 (defn pl-why-off! [reason detail]
   (if (f1-why?)
@@ -9746,7 +9752,7 @@
                                                        (if (nil? sc) false (if (pl-holds? f (form-nth sc 1)) (form-nth sc 0) false)))))))
     f))
 ;; a candidate a gate refused, in explain mode: the note the gate left (pl-off!) recorded against the form, once
-(defn pl-note-off! [f]
+(defn pl-note-off0! [f]
   (if (deref pl-explaining)
     (let [o (deref pl-off)]
       (if (nil? o)
@@ -9764,6 +9770,94 @@
                                   (if (> (form-count o) 2) (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form (form-nth o 2))) b))))
           nil)))
     nil))
+;; ── THE PIPELINE CERTIFICATES (type-system unit 5, step 8; docs/type-system/U5-fused-pipelines.md §2.3, the record
+;; line `pipeline <k> <edn>`). The session arms a form's rows before its stage 2 (pl-rows-arm!) and takes them back
+;; after its emit (pl-rows-take), as it does the J rows: one string a site the walk of that form lowered or refused,
+;;   <ns>/<name> <k> <the site's description on one line>
+;; for a site of a named top-level def (f1-top-name; a form with no name — a _top/ record — writes none), k its place
+;; in the definition's site order (an inner site before the site that holds it, as the walk lowers them). The session
+;; writes each as `Q <first record> 0 0 0 0 0 <string>`, and records.vs gives the named record one `pipeline <k> <edn>`
+;; line per row. The description is pl-ir's, as (pipeline-explain FORM) answers it, with the notes it reads kept while
+;; the rows are armed (pl-noting?). Only the real walk writes rows: a pipeline-explain walk describes sites that are
+;; never lowered.
+(defn pl-rows-arm! [] (reset! pl-rows (reader-accum-new)) (reset! pl-rows-n 0) nil)
+;; the form's rows, a vector form of strings (empty when none or unarmed); the rows are disarmed
+(defn pl-rows-take []
+  (let [r (deref pl-rows)]
+    (reset! pl-rows nil)
+    (make-vector (if (nil? r) (reader-accum-new) r))))
+;; the description printed on one line, as the reader reads it back: a keyword keeps its namespace (:law/cursor), a
+;; string is escaped (vs-form-to-string does neither: its text is a message's, not data's)
+(declare pl-edn-all)
+(defn pl-edn-str [x]
+  (let [n (string-length x)]
+    (loop [i 0 out "\""]
+      (if (< i n)
+        (let [c (subs x i (+ i 1))]
+          (recur (+ i 1) (str out (cond (= c "\"") "\\\"" (= c "\\") "\\\\" (= c "\n") "\\n" (= c "\r") "\\r"
+                                        (= c "\t") "\\t" :else c))))
+        (str out "\"")))))
+(defn pl-edn [x]
+  (cond
+    (nil? x) "nil"
+    (reader-symbol? x) (let [sn (reader-symbol-ns x)] (if sn (str sn "/" (reader-symbol-name x)) (reader-symbol-name x)))
+    (reader-keyword? x) (let [kn (vs.reader/keyword-ns x)] (if (nil? kn) (str ":" (.-name x)) (str ":" kn "/" (.-name x))))
+    (vs.core/rt-char? x) (vs.core/rt-ch-pr x)
+    (analyzer-string? x) (pl-edn-str x)
+    (form-list? x) (str "(" (pl-edn-all x) ")")
+    (form-vector? x) (str "[" (pl-edn-all x) "]")
+    (form-map? x) (str "{" (pl-edn-all x) "}")
+    (form-set? x) (str "#{" (pl-edn-all x) "}")
+    :else (str x)))
+(defn pl-edn-all [x]
+  (let [n (form-count x)]
+    (loop [i 0 out ""] (if (< i n) (recur (+ i 1) (if (= i 0) (pl-edn (form-nth x 0)) (str out " " (pl-edn (form-nth x i))))) out))))
+(defn pl-row-push! [top ns ir]
+  (if (nil? top)
+    nil
+    (let [k (+ (deref pl-rows-n) 1)]
+      (reset! pl-rows-n k)
+      (reset! pl-rows (reader-accum-push (deref pl-rows) (str (vs.analyzer-scope/nsc-name ns) "/" top " " k " " (pl-edn ir)))))))
+;; the site lowered as f1-walk lowers it, then its row: the notes the description reads are taken first (the walk of
+;; the site's own parts, inside the lowering, starts from none, as pl-note! has it)
+(defn pl-row-emit [site f locals ns top]
+  (let [threaded0 (deref pl-thread)
+        chunk0 (deref pl-chunk)
+        ss0 (deref pl-srcsink)
+        sc (deref pl-letsrc)
+        ls (if (nil? sc) false (if (pl-holds? f (form-nth sc 1)) (form-nth sc 0) false))
+        _t (reset! pl-thread false)
+        _c (reset! pl-chunk false)
+        _ss (reset! pl-srcsink false)
+        w (par-or-emit site locals ns top f)
+        threaded (if threaded0
+                   true
+                   (if (if (= (form-nth site 0) "reduce") (= (form-count f) 4) false)
+                     (pl-chain-threaded? (form-nth f 3) locals ns)
+                     false))]
+    (reset! pl-off nil)
+    (pl-row-push! top ns (pl-ir site f (deref f1-sites) locals ns threaded chunk0 (make-vector (accumulator-2 ss0 ls))))
+    w))
+;; a refused candidate's row, with the note its gate left (pl-note-off0!'s map, numbered as the definition's rows are)
+(defn pl-row-off! [f ns top]
+  (let [o (deref pl-off)]
+    (if (nil? o)
+      nil
+      (let [a (reader-accum-push (reader-accum-push
+                (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") (+ (deref pl-rows-n) 1) (pl-k "refused") (pl-k (form-nth o 0)))
+                (pl-k "form")) f)
+            st (form-nth o 1)]
+        (reset! pl-off nil)
+        (reset! pl-thread false)
+        (reset! pl-chunk false)
+        (pl-row-push! top ns
+                      (reader-map (let [b (if (nil? st) a (reader-accum-push (reader-accum-push a (pl-k "stage")) st))]
+                                    (if (> (form-count o) 2) (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form (form-nth o 2))) b))))
+        nil))))
+(defn pl-note-off! [f ns top]
+  (if (if (deref pl-explaining) false (not (nil? (deref pl-rows))))
+    (pl-row-off! f ns top)
+    (pl-note-off0! f)))
 ;; is e (a ->> / x>> expansion) a site at its top, or a form the readers rewrite into one
 (defn pl-top-site? [e locals ns]
   (if (form-list? e)
@@ -9891,7 +9985,7 @@
                                      a))))
                   :else (do (pl-off! "shared-source" nil) nil)))
               (do
-                (if (if (> uses 1) (deref pl-explaining) false)
+                (if (if (> uses 1) (pl-noting?) false)
                   (if (loop [i 2] (if (< i n) (if (pl-site-read? (form-nth f i) nm chain bl ns) true (recur (+ i 1))) false))
                     (pl-off! "shared-source" nil)
                     nil)
@@ -9900,7 +9994,7 @@
           nil)))))
 ;; the thread-last expansion e walked; in explain mode pl-thread says, for the walk of e alone, that e's top is a site
 (defn pl-thread-walk [e locals ns top]
-  (if (deref pl-explaining)
+  (if (pl-noting?)
     (let [old (deref pl-thread)]
       (reset! pl-thread (pl-top-site? e locals ns))
       (let [w (f1-walk e locals ns top)]
@@ -9910,7 +10004,7 @@
 ;; the form r2 a reader made of f (f1-reduce2 / f1-transduce3 / f1-into2 / f1-sink) walked; in explain mode pl-chunk
 ;; says, for the walk of r2 alone, that f is the plain (into [] CHAIN) f1-into2 read
 (defn pl-r2-walk [r2 f locals ns top]
-  (if (deref pl-explaining)
+  (if (pl-noting?)
     (let [old (deref pl-chunk)
           h (form-nth f 0)]
       (reset! pl-chunk (if (= (form-count f) 3) (if (reader-symbol? h) (= (reader-symbol-name h) "into") false) false))
@@ -9978,7 +10072,7 @@
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [_o (if (deref pl-explaining) (reset! pl-off nil) nil)   ;; a gate's note is of this form's own readers
+        (let [_o (if (pl-noting?) (reset! pl-off nil) nil)   ;; a gate's note is of this form's own readers
               r2 (let [q (f1-reduce2 f locals ns)]
                    (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (let [q5 (pl-let-source f locals ns)] (if (nil? q5) (f1-sink f locals ns) q5)) q4)) q3)) q2)) q))]
          (if (not (nil? r2))
@@ -9994,7 +10088,7 @@
                                       (f1-emit-names-culprit locals ns))
                          (pl-off! "shadowed-head" nil)
                          nil)))
-              _n (if (nil? site) (pl-note-off! f) nil)]   ;; explain mode: a refused candidate is recorded, then walked
+              _n (if (nil? site) (pl-note-off! f ns top) nil)]   ;; explain mode: a refused candidate is recorded, then walked
           (if (nil? site)
             (if (not (nil? fi))
               ;; (into [] XF X) read as Clojure's own into/3 (lane D3, f1-into-form): its transduce is the site; when
@@ -10019,10 +10113,13 @@
                     (pl-thread-walk e locals ns top)))
                 (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
                   (if (nil? acc) nil (make-list acc))))))
-            ;; explain mode records the site (pl-note!); else it is lowered
+            ;; explain mode records the site (pl-note!); else it is lowered, and its certificate kept while the
+            ;; session takes the form's rows (pl-row-emit)
             (if (deref pl-explaining)
               (pl-note! site f locals ns top)
-              (par-or-emit site locals ns top f)))))))))
+              (if (nil? (deref pl-rows))
+                (par-or-emit site locals ns top f)
+                (pl-row-emit site f locals ns top))))))))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
       (if (nil? acc) nil (make-vector acc)))
