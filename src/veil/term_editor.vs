@@ -17,7 +17,7 @@
    docs/code-editor/edit-status.md, follow-ups).
 
    Off a terminal (vs.term.io/mode not :raw) nothing is drawn: stdin's bytes are the keys, decoded and saved the
-   same way, so `vs edit f < keys` is a script of keystrokes. A line ends the session's report in every mode." {:vs/lang true}
+   same way, so `vs edit f < keys` is a script of keystrokes. A line ends the session's report in every mode."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]
@@ -46,7 +46,7 @@
 (defn line-break
   "the line break the text uses: \"\\r\\n\" when its first line ends with one, else \"\\n\""
   [text]
-  (let [n (count text)]
+  (let [n (vs.core/byte-count text)]
     (loop [i 0]
       (cond (>= i n) "\n"
             (= 10 (.charCodeAt text i)) (if (and (> i 0) (= 13 (.charCodeAt text (dec i)))) "\r\n" "\n")
@@ -55,12 +55,12 @@
 (defn edit-spec
   "the one change that turns text a into text b: their common prefix and suffix kept, the middle replaced"
   [a b]
-  (let [n (count a) m (count b) k (min n m)
+  (let [n (vs.core/byte-count a) m (vs.core/byte-count b) k (min n m)
         p (loop [i 0]
             (if (and (< i k) (= (.charCodeAt a i) (.charCodeAt b i))) (recur (inc i)) i))
         q (loop [j 0]
             (if (and (< j (- k p)) (= (.charCodeAt a (- n j 1)) (.charCodeAt b (- m j 1)))) (recur (inc j)) j))]
-    {:from p :to (- n q) :insert (subs b p (- m q))}))
+    {:from p :to (- n q) :insert (vs.core/byte-subs b p (- m q))}))
 
 (def undo-step-ms
   "the time recorded between two changes: past veil.commands' 500 ms grouping, so each change is an undo step of
@@ -155,16 +155,16 @@
   "pasted bytes as the text to insert: CR LF and a lone CR become a line break, control bytes but tab and line
    feed are dropped"
   [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 start 0 out []]
       (if (>= i n)
-        (apply bytes "" (conj out (subs s start n)))
+        (apply bytes "" (conj out (vs.core/byte-subs s start n)))
         (let [b (.charCodeAt s i)]
           (cond
             (or (>= b 32) (= b 9) (= b 10)) (recur (inc i) start out)
             (= b 13) (let [j (if (and (< (inc i) n) (= 10 (.charCodeAt s (inc i)))) (+ i 2) (inc i))]
-                       (recur j j (conj out (subs s start i) "\n")))
-            :else (recur (inc i) (inc i) (conj out (subs s start i)))))))))
+                       (recur j j (conj out (vs.core/byte-subs s start i) "\n")))
+            :else (recur (inc i) (inc i) (conj out (vs.core/byte-subs s start i)))))))))
 
 (defn- page-rows [session] (max 1 (- (:rows session) 2)))
 
@@ -234,29 +234,29 @@
 (defn- find-bytes
   "the index of pat in s at or after from, -1 when absent (a slice is taken only where pat's first byte is)"
   [s pat from]
-  (let [n (count s) m (count pat) b0 (.charCodeAt pat 0)]
+  (let [n (vs.core/byte-count s) m (vs.core/byte-count pat) b0 (.charCodeAt pat 0)]
     (loop [i from]
       (cond (> (+ i m) n) -1
-            (and (= b0 (.charCodeAt s i)) (= pat (subs s i (+ i m)))) i
+            (and (= b0 (.charCodeAt s i)) (= pat (vs.core/byte-subs s i (+ i m)))) i
             :else (recur (inc i))))))
 
 (defn feed!
   "every key in the bytes s, in order (a bracketed paste is one key); the bytes of a key not yet complete wait in
    :pending for the next chunk. Stops at C-q. Answers the session."
   [editor session s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [session (assoc session :message nil :pending "") i 0]
       (if (or (:quit session) (>= i n))
         session
         (let [k (le/next-key s i)]
           (if (nil? k)
-            (assoc session :pending (subs s i))
+            (assoc session :pending (vs.core/byte-subs s i))
             (let [key (nth k 0) j (nth k 1)]   ;; by nth: a destructuring binding builds a seq on every key
               (if (= key :paste-start)
                 (let [e (find-bytes s le/paste-end j)]
                   (if (< e 0)
-                    (assoc session :pending (subs s i))
-                    (recur (handle-key! editor session [:paste (subs s j e)]) (+ e (count le/paste-end)))))
+                    (assoc session :pending (vs.core/byte-subs s i))
+                    (recur (handle-key! editor session [:paste (vs.core/byte-subs s j e)]) (+ e (vs.core/byte-count le/paste-end)))))
                 (recur (handle-key! editor session key) j)))))))))
 
 ;; ── saving ─────────────────────────────────────────────────────────
@@ -268,7 +268,7 @@
         r (vs.core/rt-try-any (fn [] (write path text)))]
     (if (failed? r)
       [false (bytes "NOT SAVED: " path " cannot be written")]
-      [true (bytes "saved " (str (count text)) (if (= 1 (count text)) " byte" " bytes"))])))
+      [true (bytes "saved " (str (vs.core/byte-count text)) (if (= 1 (vs.core/byte-count text)) " byte" " bytes"))])))
 
 (defn saver
   "a save: (fn [ed] message) writing ed's text through (write path text), the outcome kept in the atom `saves`
@@ -319,7 +319,7 @@
         ed (if (identical? view (:view ed)) ed (swap! editor (fn [e] (assoc e :view view))))
         f (tr/frame (:view ed) rows cols (assoc opts :message (status-message session @saves) :prev (:frame session)))
         out (tr/repaint (:frame session) f)]
-    (when (> (count out) 0) ((:write io) out))
+    (when (> (vs.core/byte-count out) 0) ((:write io) out))
     (assoc session :frame f)))
 
 (defn run!
@@ -366,7 +366,7 @@
         (let [end (run! editor saves session iomap)]
           (when draw? (io/write! tr/leave-screen))
           (let [s @saves
-                n (count (t/text->string (doc-of @editor) sep))]
+                n (vs.core/byte-count (t/text->string (doc-of @editor) sep))]
             ;; eight parts at most: a call of nine takes the spread path, which `bytes` does not serve
             (io/write! (bytes path ": " (str n) (if (= 1 n) " byte, " " bytes, ")
                               (str (:count s)) (if (= 1 (:count s)) " save" " saves")

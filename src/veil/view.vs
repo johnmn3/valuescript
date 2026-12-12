@@ -5,7 +5,7 @@
    unrendered content. Scroll events trigger viewport recalculation.
    Replicant diffs the hiccup and patches only changed DOM nodes.
 
-   Phase 5 of the Veil code editor." {:vs/lang true}
+   Phase 5 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]

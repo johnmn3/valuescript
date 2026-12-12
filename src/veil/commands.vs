@@ -4,7 +4,7 @@
    Commands are functions (view → view). History is a StateField
    tracking inverse changesets for undo/redo.
 
-   Phase 8 of the Veil code editor." {:vs/lang true}
+   Phase 8 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]
