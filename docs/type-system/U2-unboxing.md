@@ -678,6 +678,52 @@ re-framed six-plus-rest). An arm of exactly eight with no closure is lifted, as 
 `src/vs/kernel/wasm/program_runtime.vs`: `rp_wide_n` (new) and `rp_wide` (edited), plus the comment above `rs_key`.
 Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 
+**`-c2-assoc3`, assoc with no host array (C, out/u2.md 2026-12-12 8:29 AM ET; this list frozen about 8:50 AM ET, before
+the edit; it joins the landing after L1).**
+
+The defect, as C gave it: as member code (code linked into the builder: bake.vs `c2-alias-members` maps a member's bare
+3-arg `assoc` to `vs.core/-c2-assoc3`), assoc onto a vector, or onto a hash map past eight entries, traps
+`host.construct-0`. Units 3 and 5 worked around it (`eo-vset`, `rt-passoc`). Ordinary programs are not affected: their
+`assoc` is `prog--assoc--3`.
+
+The old path's cases, read from its dispatch (core.vs:3456-3462). The arms' bodies are JavaScript of the retired tree:
+`.unresolved-callees` classes all three as HOST, with no `.vs` definition. Neither checkout holds them (both are shallow;
+atom.broker has no `19371a631`).
+- `(type-byte coll)` 22, VSv1's T_ARRAYMAP, goes to `am-assoc-arm`, a HOST stub. The kernel's `$k7tb0`
+  (program_runtime.vs:9499-9516) answers 22 for no value: a map or set root answers 237 / 238 at every size, then 18
+  (vector), 19 (list), 20 / 23 (sorted), 26 (struct), 0 or -1. So the arm cannot be selected.
+- Everything else evaluates `(js/Array.)` first, which is `host.construct-0`, and traps before `assoc-slab-arm` runs.
+  `assoc-fallback` (HOST) would be reached only on that arm's nil.
+- So, by source, every value that reaches `-c2-assoc3` traps. The route by which C found small maps working is not this
+  member's; the emitter's `w3` core-op table (jit_wasm.vs:1105, `assoc` at 3 args) is one candidate, not traced.
+
+The change list:
+1. `src/vs/core.vs` `-c2-assoc3`: the body becomes `(prog--assoc--3 coll k v)`, the program's own assoc; its comment is
+   rewritten. That path:
+   - takes a map through `rt-passoc`, the kernel's `$passoc` (a canonical key, an identical value answers the map
+     itself, sorted and array-map order kept);
+   - takes a vector, a tuple and nil through `$passoc` too: `$pvassoc` for a vector, by Clojure's index rules (index =
+     count appends, outside 0..count throws IndexOutOfBoundsException, else `vec_assoc_n`), and nil becomes `{k v}`;
+   - first gives a deftype implementing Associative its own assoc, a line view its vector's, a set Clojure's
+     ClassCastException, a record struct `prog-h-rec-assoc`, and a flat map its HAMT.
+   - It is the route `vs-assoc`, the variadic member, already folds (core.vs:694). A fast path straight to `rt-passoc`
+     was weighed and dropped: a deftype instance is a map with a typed kind (`prog-h-iface-method`), and it would lose
+     its own assoc.
+   - None of `prog--assoc--3`'s callees calls a bare `assoc`, so the alias cannot loop. No other form changes.
+2. `test/vs/c2_assoc3_test.vs` (new), a program pin of the cases `-c2-assoc3` now delegates to, each Clojure's answer:
+   - a vector replaced, appended at its count, and out of bounds (IndexOutOfBoundsException);
+   - a map past eight entries (twelve, by assoc);
+   - nil, and a sorted map keeping its order.
+   It passes on today's pair through `prog--assoc--3`. The member-code leg is measurable only on a pair (C), so the pin
+   carries that note. Whether a program can call `vs.core/-c2-assoc3` by its qualified name is unmeasured: the probe ran
+   out of its 240 s bound with no output and was not retried.
+3. The landing, not this lane: `records/vs.core/-c2-assoc3` is rebuilt (its deps drop `am-assoc-arm`, `assoc-fallback`,
+   `assoc-slab-arm`, `type-byte`, `nil?`), and `.unresolved-callees` loses those three HOST lines. Only `-c2-assoc3` calls
+   them (core.vs:3458-3461), so they read STALE against a builder carrying it. The file is read against the committed
+   builder, so deleting them now would fail gate 12 on today's pair (its LANDING COUPLING note).
+4. Checks: `scripts/corpus-emit` of `core.vs` alone, in the background with a log; the pin run once on today's pair;
+   tier 1. A receipt.
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |
