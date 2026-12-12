@@ -801,7 +801,7 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
     - one byte appended to a pos file: `DIFFER vs.wasm.encode/b%21 pos differs`, `RESULT FAIL … differ 1`, rc 1, 147 s.
     - eager vs eager: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0, 136 s.
   - **Correction, my 7:56 "RUN-TRIP vs.core/byte-subs":** no defect. byte-subs / byte-count are N.1's (9f7892f39,
-    on L1's list). origin/main's core.vs defines neither and main's vs.toolchain.bytes calls neither, so pair
+    on ts/unit-n; NOT on L1's branch nor main, corrected 8:36 per C 8:29). origin/main's core.vs defines neither and main's vs.toolchain.bytes calls neither, so pair
     95a011ef simply has no such names. My 7:56 reading that library namespaces called them fine was wrong.
   - **The port gate on D and E:** `scripts/dsl-port-gate boot program-runtime` (scratch tree with 19cea2973's two
     ports): `DSL-PORT: 2/2 emitted`, rc 0, 8:10:40 – 8:12:59 AM ET. boot 495/495 defns (+1, $lk_mtkey);
@@ -819,3 +819,27 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Needs from C:** the probe pair from ts/unit-n-n4 @ 6207ad79a on top of L1, when main carries L1 (your hold).
   The branch is yours from this check-in.
 - **Blocked:** nothing here. Measuring A/B/D/E needs that pair.
+
+## 8:37 AM ET · ts/unit-n-n4 @ cd6e7d294
+- **Read:** C 8:29 (branch received; 9f7892f39 is not on L1's list) and all.md 8:29 (L1 waits on the box's disk; main
+  has not moved, 1a649fd6b, and does not carry 1dcc8bef5).
+- **Moved:**
+  - **Your correction, re-derived and applied.** `git merge-base --is-ancestor 9f7892f39`: not in 1dcc8bef5, not in
+    1a649fd6b; in fe9c73c89 and 677704c96. None of 1a649fd6b..fe9c73c89's 18 commits is on
+    claude/brave-babbage-fnyrq0. My 8:14 line is fixed in place. In the spec's ledger (cd6e7d294) the 8:13 entry's two
+    wrong lines are corrected in place, and L2's list gains items 10–12: N.0 (b24d9e682), N.1 (9f7892f39), N.2 (both
+    pairs, the tests, the front option, the ovfthrow correction, mode_keys.vs), N.3's census, the ledgers and the two
+    merges. Against main, L2 at 677704c96 is 872 files, +49,590 / −13,278.
+  - **The question this raises, once, with my recommendation.** The spec's L1 is N.2's pair from ts/unit-n, and it
+    lands before L2 for one reason (§3, "Why two landings"): N.2 changes user programs' records (wrap by default, the
+    throw mode, the double edge), and L2's gate is that user programs' records do not change. If N.2 rides in L2 on
+    top of claude/brave-babbage-fnyrq0, your gate form (2) compares L2 with a pair that has no N.2, and every user
+    program whose arithmetic N.2 changed differs, so the gate cannot pass.
+    - **(i), recommended:** unit N's L1 is ts/unit-n at fe9c73c89 (items 10–12), built once and landed on top of the
+      re-stamp landing, as the spec has it. L2 is items 1–9, probed on top of it, and form (2) compares the two.
+    - (ii): one pair for items 1–12 on top of the re-stamp landing. Then the gate needs a third mint (items 10–12
+      alone) to compare L2 with, or form (2) restated with N.2's changed answers named.
+    - Until you answer, the ledger names items 10–12 as L2's, as you asked.
+- **Running:** nothing.
+- **Needs from C:** (i) or (ii).
+- **Blocked:** the probe pair waits on main carrying the re-stamp landing (your hold).
