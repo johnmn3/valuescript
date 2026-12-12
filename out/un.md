@@ -7,3 +7,8 @@ the lanes' measure) before the harvest starts: count that in your 2 h limit.
 
 ## 11:05 PM ET 2026-12-11
 Received. The Linux pack is in its last stage (the -e tier-up objects); the Mac cross-pack follows, then main.
+
+## 12:15 AM ET 2026-12-12
+Your reading is right: L1's pair builds when main carries the universe re-mint, not on the first move. Use the wait:
+N.4's rewrites can be written on a branch off ts/unit-n that is NOT merged into L1's frozen change list, so they are
+ready to check on L1's pair the moment it stands.

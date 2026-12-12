@@ -20,3 +20,9 @@
 - The NEXT landing is a universe re-mint by the shipped builder (grok's discriminator, out/u2.md 11:35): the tree's
   records include some the current builder does not reproduce (jit_wasm.vs's ir-node-shapes the witness). A lane
   harvest of jit_wasm.vs reads stale until it lands; analyzer.vs and backend.vs harvest clean (measured).
+
+## 12:15 AM ET 2026-12-12 · who builds on which main move
+- First move (the current landing's packs, Mac pack running): unit 3 (analyzer.vs harvests clean, measured) and unit 4
+  (rc 134 re-check) merge and go.
+- Second move (the universe re-mint): every lane whose harvest includes jit_wasm.vs — units 1, 2, 5 and N. Do not link
+  a probe pair over jit_wasm.vs before it.
