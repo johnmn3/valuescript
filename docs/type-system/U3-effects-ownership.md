@@ -100,7 +100,14 @@ about 5,768 remain, net of what the new readings walk. reader.vs's 160 falls by 
 calls to about 151. macros.vs (172) and analyzer.vs (4,438) name none of the 9 in their printed lists, which the
 session cuts at the smallest count shown (3 and 47), so they move by at most what sits below the cut. Two names of
 the list are left out: `rt-struct-set-mut` (39) and `rt-acc-set` (42) write a field of their first argument in place
-and store a value there, a reading no class has (§3 step 2).
+and store a value there, a reading no class has (§3 step 2). Measured in the dev-image session (receipt §20,
+10:02:09–10:10:18 PM ET): core.vs fell by less than expected, 6,228 → 5,806, a fall of 422 against about 460. The 9
+names left and account for the 460; other names rose by a net 38, which receipt §20 reads from the source as a loop's
+fixed point taking more turns once a value is known (not isolated by a run). reader.vs 160 → 151, as expected;
+macros.vs and analyzer.vs unchanged. Entries holding `any` 2,554 → 2,537 of 2,837, "pure" 267 → 284; the three test
+files' 206 assertions pass. `__vs-strConcat` was listed below as a spelling with no binding until this batch; a
+ground row binds it to `$scat` (receipt §20 has the correction). The section is analyzer.vs:7550-9608, so a line this
+spec cites past :7549 now sits 2,059 lines lower.
 
 ## 0. The unit
 
@@ -514,7 +521,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      core.vs read in its own namespace, 43 → 67 (receipt §17): unknown calls 13,894 → 7,284, `any` 2,730 → 2,622
      of 2,837, "pure" 106 → 203; the other three files move by two calls at most (macros.vs 175 → 173). reader.vs,
      67 → 79 (receipt §18): unknown calls 417 → 160, `any` 77 → 57 of 115; analyzer.vs 4,460 → 4,438. core.vs,
-     79 → 96 (receipt §19): 7,284 → 6,228, `any` 2,622 → 2,554, "pure" 203 → 267.
+     79 → 96 (receipt §19): 7,284 → 6,228, `any` 2,622 → 2,554, "pure" 203 → 267. core.vs, 96 → 105 (receipt
+     §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator

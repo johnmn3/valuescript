@@ -844,3 +844,72 @@ compile; the section exactly as in the tree, lines 7550–9602, 213 forms, plus 
 `type-byte` 44, `rt-set?` 43, `num-ge` 43, …), each 46 or fewer. Every name above 46 calls is now a row or is
 named here with the reason it is not one, except `frame-slot-offset`, whose binding was not read (no `prog:`
 export, no intern.vs row by that spelling). A further batch moves at most 46 calls a row.
+
+## 20. A third batch of core.vs's kernel rows: 9 more, what they move
+
+Source only, as §17 to §19. The next names of §19's after list (core.vs read as `vs.core`), each from the body its
+spelling is bound to (program_runtime.vs):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `rt-sym?`, `rt-set?`, `rt-kw?` | `prog:vs.core/rt-sym?` :30126, `rt-set?` :29920, `rt-kw?` :30047: `box_bool` of a test |
+| 1 | `num-ge` | `num-ge/2` :4659 → `$pcmpf` :24651, as `num-lt` (§19) |
+| 1 | `rt-char-of-code` | :30066 → `$ch_of_cp`: a char, read as `char` is; a cast refused is partiality, not `:throw` (§2.1) |
+| 3 | `rt-seq-from` | :29973 → `$seq_from` :27215: the seq itself from 0, else a view of it, else a builder view of its items; read as `seq` and `drop` are (`eo-core-class` 3) |
+| 6 | `__vs-strConcat` | no `prog:` export: the ground row `["u.f2" "vs.core/__vs-strConcat" "scat"]` (:96809) binds it to `$scat` :9123, `rt-scat`'s body (§17): a new string of the two texts (`$coerce_str`, :9082, traps on a class it cannot render: partiality) |
+| 6 | `rt-list0` | :29989 → `$pg_list_create`: a new empty list |
+| 16 | `rt-atom-new` | :31454 → `$katom` :21177: a new atom holding its argument, as `atom` |
+
+**A correction to §19.** §19's last paragraph, and the spec's "Not rows" until this batch, called `__vs-strConcat`
+a host or emitter spelling with no `prog:` export. It has no export, but the ground row above binds it, so it is a
+row. The discriminator is the ground rows (`grep -n '"vs.core/__vs-strConcat"' program_runtime.vs`), which §19 did
+not search.
+
+Left out: `rt-struct-set-mut` (:91529 → `$sst_put`: a field of its first argument written in place, the struct
+answered) and `rt-acc-set` (:30224: a builder slot written in place). Each writes into its first argument and
+stores a value there. Class 4 reads an update that answers a new or reused block, and no class reads a field
+written in place, so both stay unknown until one does.
+
+The rows and pins are in `e494f949c` (pushed before this check, its message saying so); this section and
+`session-roster105.txt` are the check.
+
+**The session check** (`session-roster105.txt`; one fresh session, 10:02:09–10:10:18 PM ET, rc 0, 489 s, no native
+compile; the section exactly as in the tree, lines 7550–9608, 213 forms, plus §10's shims):
+
+- effect rows 13 deftests / 167 assertions (the roster's 36), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **206 passed, 0 failed**, no E row.
+- the three new assertions were written before the run and held as written: `(vs.core/__vs-strConcat a b)` is
+  `effect 2 alloc` · `own 2 b,b -> fresh`; `(vs.core/rt-seq-from c 1 i)` is `effect 2 alloc` · `own 2 c,c ->
+  fresh`; `(vs.core/rt-atom-new v)` is `effect 1 alloc` · `own 1 c -> fresh`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 96 → 105 rows | 6,228 → **5,806** | 987 → 978 | 2,554 → **2,537** of 2,837 | 267 → **284** |
+| reader.vs | 160 → **151** | 79 → 78 | 57 → **54** of 115 | 24 → 24 |
+| macros.vs, analyzer.vs (§19's) | 172, 4,438: unchanged | 74, 621 | 435, 1,006 | 197, 446 |
+
+- **Against the expectation, core.vs fell by less than expected** (spec header, written before the run: "about
+  5,768", a fall of about 460). It fell by 422, so 38 more remain than expected. All 9 names left the list (distinct
+  987 → 978) and account for the 460. The other names rose by a net 38: in the printed list, `aget` 115 → 123,
+  `alength` 77 → 84 and `frame-slot-offset` 75 → 77 (17); the other 21 are below the cut.
+- Why they rose: this was read from the source, not isolated by a run. The scan counts readings, not call sites
+  (`eo5.vs`'s `eo-unknown-call` notes a name each time a call is walked). A loop body is walked once per turn of its
+  fixed point, up to five turns (`eo-loop`, analyzer.vs:8928, its five turns at :8948–8951). A loop variable that was `any` before (an unknown
+  call's value) covers at once. Now it holds a known value, it can take more turns, and the unknown calls in that
+  body (`aget` and `alength` read arrays in loops) are counted once a turn. Isolating it would need a count by call
+  site. That would be a new instrument, and none was built.
+- reader.vs fell by exactly its 9 `vs.core/rt-char-of-code` calls, as expected. macros.vs and analyzer.vs did not
+  move.
+- The scan's "top" column fell 574 → 552.
+
+**Where core.vs stands.** Of the 5,806 left, the printed top 30 holds:
+
+- `prog-h-throwable` 202, a forward reference (§17);
+- the host and emitter spellings with no binding read: `aget` 123, `i32` 94, `alength` 84, `kr.runtime_deref` 61,
+  `type-byte` 44, `i64` 44, `line-view?` 39, `frame-slot-offset` 77 and the other `frame-*` slot leaves;
+- the bodies that run program code: `num-equals` 131, `rt-str1` 59, `rt-items` 51, `rt-write` 51;
+- the var table: `rt-var-find` 120, `rt-var-set!` 75;
+- the two in-place writes left out above: `rt-acc-set` 42, `rt-struct-set-mut` 39;
+- below those, names of 41 calls or fewer (`prog-h-class-name` 41, `rt-cell-rest` 37, `rt-atom-peek` 36, …).
