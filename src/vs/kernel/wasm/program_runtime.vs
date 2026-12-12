@@ -15184,6 +15184,17 @@
      ;; pscr_agg_test with-redefs-runs-the-original-form read [5 5 5 1] for [1 1 1 1]. quote, syntax-quote and comment
      ;; hold data, never a with-redefs that runs: not descended. Only unqualified binders (another namespace's var is
      ;; not this unit's def).
+     ;; ALTER-VAR-ROOT (type-system U2, TS-U2.6; C 2026-12-12 7:46 AM ET): a name whose var the unit hands to
+     ;; alter-var-root — `(alter-var-root #'f …)` or `(alter-var-root (var f) …)`, one shape, `#'f` reading as the
+     ;; 2-list $vq makes — is counted the same way, so its calls go through the var exactly as a twice-defined name's.
+     ;; Clojure sets the root and every caller reads it. MEASURED before (pair 95a011effe3a3f6b): u2_redef_test.vs
+     ;; alter-var-root-reaches-the-caller read 5050, a Long, for 2475.0 — the caller compiled before the
+     ;; alter-var-root linked the plain defn directly — and u2_typed_door_test.vs read 1 passed, 7 failed.
+     ;; Limits, as the redefinition rule's: an alter-var-root in another eval / load-string unit is that unit's (marks
+     ;; are per process, under THE UNIT STAMP), so a caller an earlier unit compiled keeps its direct call; only the
+     ;; literal spellings of an unqualified name count (a var held in a local, `#'ns/f`, a var `resolve` answers: not
+     ;; this scan's); the analyzer's own `(def a v)` → alter-var-root rewrite (analyzer.vs vs-def-core) is made after
+     ;; reading, is no reader form, and is not counted.
      (wasm/defn- dfs_redef_sym {:return :none} [e nsname]
        (wasm/when (wasm/zero? (is_sym_marker e)) (wasm/return))
        (wasm/when (wasm/zero? (nilp (runtime/runtime_sym_ns e))) (wasm/return))
@@ -15228,7 +15239,15 @@
                                     (dfs_eq (dfs_head e) (wasm/i64-const "0x726176") (wasm/i64-const "0x0") 3))   ;; "var"
                          (dfs_redef_sym (fnthr e 1) nsname)))
                      (wasm/set! i (wasm/+ i 1))
-                     (wasm/br l)))))))
+                     (wasm/br l)))))
+             ;; (alter-var-root (var name) f …), `#'name` reading as the same 2-list ($vq)
+             (wasm/when (wasm/bit-and (wasm/>= n 2)
+                          (dfs_eq hn (wasm/i64-const "0x61762d7265746c61") (wasm/i64-const "0x746f6f722d72") 14))   ;; "alter-var-root"
+               (wasm/set! e (fnthr form 1))
+               (wasm/when (wasm/bit-and (is_form_blk e) (wasm/= (wasm/i32-load e) 1818850164))
+                 (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ e 16)) 2)
+                              (dfs_eq (dfs_head e) (wasm/i64-const "0x726176") (wasm/i64-const "0x0") 3))   ;; "var"
+                   (dfs_redef_sym (fnthr e 1) nsname))))))
          ;; every element of any form: a with-redefs inside a defn, a fn, a let, a deftest
          (wasm/set! i 0)
          (wasm/block d

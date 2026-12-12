@@ -14,7 +14,13 @@
    the generic path. There a call of a plain defn is linked directly, and alter-var-root does not reach it. MEASURED on
    the shipped pair 95a011ef, 2026-12-12 7:27-7:31 AM ET (`bin/vs test` and `bin/vs run` of this file, alone): 1
    passed (before-the-redefinition), 7 failed, each the old fn's answer and no bump, e.g. d-dbl-sum1 [1 0], d-dbl-long
-   [6 0], d-lng-sum3 [6 0]. Green needs the typed path: the member's Var route answers the new fn's value as tag 1."
+   [6 0], d-lng-sum3 [6 0].
+   The producer fix (C 7:46 AM ET) is the alter-var-root arm of THE REDEF SCAN (program_runtime.vs $dfs_redefs, on
+   ts/unit-2), a kernel port edit that waits for the landing after L1. With it, this unit's alter-var-root of dstep
+   sends every dstep call through the var, as for a name defined twice: the rows answer Clojure's on the generic
+   path. Reasoned from source, not measured: no typed site forms for such a call ($sv_walk turns it into a call on
+   the var's value), so this pin then no longer reaches tag 1. A tag-1 answer needs the redefinition to come from
+   another unit; that is put to C."
   (:require [clojure.test :refer [deftest is]]))
 
 (def bumps (atom 0))
