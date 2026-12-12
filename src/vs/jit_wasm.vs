@@ -3430,12 +3430,22 @@
 ;; rule (a Double over all) does; a compare of a long with a Double converts both (the tower's ncmp, category 4). A long is boxed at an edge
 ;; by r.bi when it fits i32 else vs.core/rt-lng-bits of two r.bi (the rows the analyzer's own long literals call); a Double by r.bf then
 ;; vs.core/num-double (a DBL-marked box: an unmarked integral FLOAT64 reads as a Long).
+;; ── THE PASS-FIRING TRACE's rung arm (type-system U1 §2.8) ──
+;; w5-rung-env is this namespace's: vs.analyzer cannot be called from here (the analyzer requires
+;; this namespace), so the rung records into its own atom and vs.analyzer's pass-trace-take! drains
+;; it. The entry is "rung" alone: at emission time no definition name is in scope here (the
+;; analyzer's f1-walk-q is reset before stage 3 emits) — named in the U1 step-1 receipt.
+(def rung-trace-armed (atom false))
+(def rung-trace-rec (atom []))
+(defn rung-trace-arm! [on] (reset! rung-trace-armed (if on true false)) on)
+(defn rung-trace-take! [] (let [r (deref rung-trace-rec)] (reset! rung-trace-rec []) r))
+(defn rung-fire! [] (if (deref rung-trace-armed) (reset! rung-trace-rec (conj (deref rung-trace-rec) "rung")) nil))
 (defn w6-mt-long [] 0xF2)
 (defn w6-mt-dbl [] 0xF3)
 (defn w5-rung-type? [t] (or (= t 0xF2) (= t 0xF3)))
 (defn w5-rung-key [] -7040)                       ;; clear of the -999 / -7000 / -7020..-7023 / -7030 / -71xx keys and the marker bases
 (defn w5-rung-frame? [env] (= (w5-env-get env (w5-rung-key)) 1))
-(defn w5-rung-env [env] (w5-env-put env (w5-rung-key) 1))
+(defn w5-rung-env [env] (rung-fire!) (w5-env-put env (w5-rung-key) 1))
 ;; THE STATIC MARK (U2 step 1, docs/type-system/U2-unboxing.md §3.1): a rung env whose only other key is this one types a node
 ;; whose typing never reads a local (literals, memory-arm reads, field reads, num-op nests over those). It is how
 ;; w5-rung-test-shape? asks w5-rung-mt, the one op table; the env-free copy w5-rung-mt-static is retired. Under the mark
@@ -3443,7 +3453,7 @@
 ;; bit counts, the division ops, scan16, the CAS arms, THE STRING EDGE, THE CHAR CODE) answers -1, and the literal,
 ;; Double-literal call, `do` and one-arm `if` arms answer as the static copy did, so every test shape is typed as before
 (defn w5-static-key [] -7050)
-(defn w5-static-env [] (w5-env-put (w5-rung-env (w5-env-empty)) (w5-static-key) 1))
+(defn w5-static-env [] (w5-env-put (w5-env-put (w5-env-empty) (w5-rung-key) 1) (w5-static-key) 1))   ;; not w5-rung-env: no pass-trace entry
 (defn w5-static? [env] (= (w5-env-get env (w5-static-key)) 1))
 
 ;; ── THE PARAMETER EDGE (L12 round 9, C4-1b) ────────────────────────────────────────────────────────────────────────────────────

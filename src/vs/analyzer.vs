@@ -35,6 +35,8 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
+(declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
+(declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
 ;; INTEROP-2 (5108158)'s WIT binding helpers, used above their defs: MEASURED (EM7, 2026-10-19 ET) main 281b20e's
 ;; analyzer.vs did not `compile pair` under main's own builder (`X 2 0 6737 Unable to resolve symbol: vs-foreign-leaf`),
@@ -1297,9 +1299,9 @@
              (sbv-let-form form) nil)   ;; SBV: a literal vector under a vector pattern is never built
         lf (if (and (nil? sf) (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))) (lu-let-form form nsc scope) nil)]
     (if (not (nil? sf))
-      (vs-let-core sf scope nsc opts)
+      (do (pass-fire! "sbv") (vs-let-core sf scope nsc opts))
     (if (not (nil? lf))
-      (vs-let-core lf scope nsc opts)   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
+      (do (pass-fire! "l21") (vs-let-core lf scope nsc opts))   ;; L21 / EM7 A1: the last-use drops (lu-let-form, at the end of this file)
     (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)))
       (let [letscope (scope-child scope)
             acc (reader-accum-new)]
@@ -1346,7 +1348,7 @@
                               _ (reset! rtail true)   ;; a loop's body is its recur's tail
                               _ra (reset! recur-arity (accumulator-count acc))
                               lf (lu-loop-form form nsc loopscope)   ;; L21 A2: the recur supersession
-                              b (vs-body (if (nil? lf) form lf) loopscope nsc opts 2 true)]
+                              b (vs-body (if (nil? lf) form (do (pass-fire! "l21") lf)) loopscope nsc opts 2 true)]
                           (reset! rtail t)
                           (reset! recur-arity ra)
                           b)
@@ -6795,6 +6797,42 @@
       (and (or (= t "clojure.test") (= t "cljs.test"))
            (or (= nm "deftest") (= nm "is") (= nm "testing") (= nm "are"))))
     false))
+;; ══ THE PASS-FIRING TRACE (type-system U1 §2.8; phase-0 README §2) ══
+;; (pass-fire! pass) records "<pass> <ns/def>", the def being the root's f1-top-name as
+;; auto-walk-analyze computes it (the f1-walk-q atom), when armed by (pass-trace-arm! true) or by
+;; VS_PASS_TRACE=1, which also prints "VS_PASS_TRACE <pass> <ns/def>" per fire. (pass-trace-take!)
+;; answers the recorded vector and empties it (the rung's entries, recorded in vs.jit-wasm's own
+;; atom — that namespace cannot call this one — are drained and appended). The trace reads only
+;; and changes no answer. Numbers here are small ints only (U1 §2.9's build constraint).
+(def pass-trace-armed (atom false))
+(def pass-trace-env-seen (atom 0))
+(def pass-trace-rec (atom []))
+(defn pass-trace-env? []
+  (let [m (deref pass-trace-env-seen)]
+    (if (= m 0)
+      (let [b (= (System/getenv "VS_PASS_TRACE") "1")]
+        (reset! pass-trace-env-seen (if b 2 1))
+        b)
+      (= m 2))))
+(defn pass-trace-on? [] (or (deref pass-trace-armed) (pass-trace-env?)))
+(defn pass-trace-arm! [on]
+  (reset! pass-trace-armed (if on true false))
+  (vs.jit-wasm/rung-trace-arm! on)
+  on)
+(defn pass-fire! [pass]
+  (if (pass-trace-on?)
+    (let [q (deref f1-walk-q)
+          s (if (nil? q) pass (str pass " " q))]
+      (reset! pass-trace-rec (conj (deref pass-trace-rec) s))
+      (if (pass-trace-env?) (println (str "VS_PASS_TRACE " s)) nil)
+      nil)
+    nil))
+(defn pass-trace-take! []
+  (let [r (deref pass-trace-rec)
+        jr (vs.jit-wasm/rung-trace-take!)]
+    (reset! pass-trace-rec [])
+    (into r jr)))
+
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -6825,13 +6863,13 @@
             rv (if (if (nil? ls) (nil? ua) false) (rv-form form head scope ns) nil)   ;; THE VIEW, IN FLIGHT: a value built in the frame is its fields
             rd (if (if (nil? ls) (if (nil? ua) (nil? rv) false) false) (rng-doseq-form form uname scope ns) nil)]   ;; THE COUNTED RANGE: a doseq over (range N)
         (cond
-          ls (vs-analyze ls scope ns opts)
-          ua (vs-analyze ua scope ns opts)
-          rv (vs-analyze rv scope ns opts)
-          rd (vs-analyze rd scope ns opts)
+          ls (do (pass-fire! "line-source") (vs-analyze ls scope ns opts))
+          ua (do (pass-fire! "esc") (vs-analyze ua scope ns opts))
+          rv (do (pass-fire! "view-in-flight") (vs-analyze rv scope ns opts))
+          rd (do (pass-fire! "counted-range") (vs-analyze rd scope ns opts))
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
-          iife (vs-analyze iife scope ns opts)
-          sr (vs-analyze sr scope ns opts)
+          iife (do (pass-fire! "iife") (vs-analyze iife scope ns opts))
+          sr (do (pass-fire! "sbv") (vs-analyze sr scope ns opts))
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
           (sq-nested? form) (vs-syntax-quote form scope ns opts)  ;; `x — the reader's (clojure.core/syntax-quote x) (UP1 D3)
           cw (vs-analyze cw scope ns opts)  ;; (new js/X …), (exists? js/x), (defmacro …), (satisfies? IMeta x)
@@ -8687,7 +8725,7 @@
 (defn par-ordered-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
 (defn par-kinds-split? [ks]
   (loop [i 0] (if (< i (form-count ks)) (if (par-ordered-kind? (form-nth ks i)) false (recur (+ i 1))) true)))
-(defn par-site? [site locals ns]
+(defn par-site?-judge [site locals ns]
   (if (if (if (par-on?) (not (deref par-inner)) false) (par-kinds-split? (form-nth site 3)) false)
     (let [fns (form-nth site 4)
           m (form-count fns)]
@@ -8700,6 +8738,11 @@
             (reset! par-wide old)
             r))))
     false))
+;; U1 §2.8: PAR fires when its site judgment approves a split (the F1 walk splits only approved sites)
+(defn par-site? [site locals ns]
+  (let [r (par-site?-judge site locals ns)]
+    (if r (pass-fire! "par") nil)
+    r))
 ;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
 (defn par-go [ps mn]
   (par-l4 (par-s "if") (make-list (accumulator-1 (par-v "prog-h-worker?")))
@@ -16348,6 +16391,10 @@
         _ (reset! zh-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
         f1 (zh-splice zhh f1z)
+        _ (if (not (identical? k0 form)) (pass-fire! "ksr") nil)   ;; U1 §2.8: a whole-form pass fires when its answer is not its input
+        _ (if (not (identical? f5 k0)) (pass-fire! (if f5w "f5" "c9")) nil)
+        _ (if (not (identical? zh f5)) (pass-fire! "zh") nil)
+        _ (if (not (identical? f1z zh)) (pass-fire! "f1") nil)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (reset! auto-walk-busy false)
@@ -16360,14 +16407,14 @@
 ;; tag-prefixed strings) → symbol → list / vector / map / set, each
 ;; wrapped in vs-with-loc. A nil from vs-analyze-symbol (unresolved + not
 ;; allowed) and any non-collection fall-through become vs-unported-throw.
-(defn vs-analyze [form scope ns opts]
+(defn vs-analyze-root [form scope ns opts]
   (let [wm (lit-meta-wrap form ns)
         lit (if wm nil (vs-analyze-literal form scope ns opts))]
     (cond
       wm (vs-analyze wm scope ns opts)
       ;; THE WHOLE-PROGRAM HOOK (above): a top-level form of a program unit, walked once before it is analyzed
       ;; DEFER: a root form that defines, names as its aware reader, or may read a deferred file var
-      (rd-hook? form scope ns opts) (rd-analyze scope ns opts)
+      (rd-hook? form scope ns opts) (do (pass-fire! "defer") (rd-analyze scope ns opts))
       (auto-walk-eligible? form scope ns opts) (auto-walk-analyze form scope ns opts)
       ;; the literal ctor takes no opts, so wrap in vs-with-loc (loc=nil,
       ;; as the symbol arm below) so the def-context structPath/defName ride
@@ -16391,6 +16438,25 @@
         (vs-with-loc (vs-analyze-set form scope ns opts) (__vs-extractLoc form) opts)
       :else
         (vs-unported-throw form))))
+
+;; U1 §2.8: the pass trace names the root being analyzed. auto-walk-analyze sets f1-walk-q for the
+;; roots it walks; a root the walk does not take (a plain analysis, a test's own driver) names
+;; itself here — the same computation (f1-top-name over the root, qualified by the ns's name),
+;; held for the root's analysis only, and never over a name the walk already set. Every other
+;; reader of f1-walk-q is guarded by auto-walk-busy or is itself a trace, so no answer changes.
+(defn vs-analyze [form scope ns opts]
+  (if (if (nil? (deref f1-walk-q))
+        (if (form-list? form) (nil? (vs.analyzer-scope/sc-parent scope)) false)
+        false)
+    (let [tn (f1-top-name form)]
+      (if (nil? tn)
+        (vs-analyze-root form scope ns opts)
+        (do
+          (reset! f1-walk-q (str (vs.analyzer-scope/nsc-name ns) "/" tn))
+          (let [r (vs-analyze-root form scope ns opts)]
+            (reset! f1-walk-q nil)
+            r))))
+    (vs-analyze-root form scope ns opts)))
 
 ;; ── vs-analyze-children / vs-analyze-child / vs-analyze-all ───────────
 ;; The recursion keystone: native .vs fns, so that when they co-reside in
@@ -23848,3 +23914,1483 @@
       (make-list (accumulator-2 (vs.reader-host/sym (if set? "rt-setof-own" "rt-kvmap-own") "vs.core")
                                 (if (= n 0) nil (make-vector (mx-acc-onto (reader-accum-new) form 0 n))))))
     nil))
+
+;; ══ THE TYPE FACTS (type-system U1) ═════════════════════════════════════════════════════════════
+;; Every name in this section is prefixed ty- (U1 §2). Step 1 lands ty-anode-shape here, ahead of
+;; the table and inference (steps 2–4), because u1_pass_trace_test's no-change case calls it.
+;; Build constraint (U1 §2.9): this code is compiled inside a marked namespace — small ints only,
+;; no /, no bit operation past 32 bits, text compared bytewise, public answers are text or
+;; small integers.
+
+(declare ty-anode-shape)
+
+(defn ty-lit-kind [v]
+  ;; a literal node's value as a kind word, with the analyzer's own classifiers (vs.core/rt-litkind
+  ;; for numbers, as num-literal-node reads it: 1 double, 2 long, 3 bigint)
+  (cond
+    (nil? v) "nil"
+    (= v true) "true"
+    (= v false) "false"
+    (number? v) (let [k (vs.core/rt-litkind v)]
+                  (cond (= k 1) "double" (= k 2) "long" (= k 3) "bigint" :else "number"))
+    (string? v) "string"
+    (keyword? v) "keyword"
+    (symbol? v) "symbol"
+    :else "other"))
+
+(defn ty-shape-kids [arr]
+  ;; the shapes of a node-list field (args / items / forms …), space-separated; "" for none
+  (if (nil? arr)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count arr))
+        (recur (+ i 1) (str acc " " (ty-anode-shape (form-nth arr i))))
+        acc))))
+
+(defn ty-shape-bindings [bs]
+  ;; "[<slot> <init shape>]…" for a let / loop / letfn binding list
+  (if (nil? bs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count bs))
+        (let [b0 (form-nth bs i)
+              b (if (js-number? b0) (__vs-anodeViewOf b0) b0)]
+          (recur (+ i 1) (str acc " [" (.-slot b) " " (ty-anode-shape (.-init b)) "]")))
+        acc))))
+
+(defn ty-shape-catches [cs]
+  (if (nil? cs)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count cs))
+        (let [c0 (form-nth cs i)
+              c (if (js-number? c0) (__vs-anodeViewOf c0) c0)]
+          (recur (+ i 1) (str acc " " (ty-anode-shape (.-body c)))))
+        acc))))
+
+(defn ty-shape-arities [ars]
+  ;; one "arity[<body shape>]" per arity record of a fn node (an arity is a record, not an op node)
+  (if (nil? ars)
+    ""
+    (loop [i 0 acc ""]
+      (if (< i (form-count ars))
+        (let [a0 (form-nth ars i)
+              a (if (js-number? a0) (__vs-anodeViewOf a0) a0)]
+          (recur (+ i 1) (str acc " arity[" (ty-anode-shape (.-body a)) "]")))
+        acc))))
+
+(defn ty-anode-shape [node]
+  ;; an analyzed node as text: the op tree, with names, slots and literal kinds (U1 §2.3).
+  ;; A raw anode offset is read through its view, as vs.ir does. The text is a function of the
+  ;; node's content only — no offsets, no intern ids — so two analyses of one form shape alike.
+  (let [n (if (js-number? node) (__vs-anodeViewOf node) node)]
+    (if (nil? n)
+      "nil"
+      (let [op (.-op n)]
+        (cond
+          (= op "literal") (str "literal:" (ty-lit-kind (.-value n)))
+          (= op "var") (str "var:" (.-name n))
+          (= op "local") (str "local:" (.-slot n))
+          (= op "var-ref") (str "var-ref:" (.-id n))
+          (= op "if") (str "if[" (ty-anode-shape (.-test n)) " " (ty-anode-shape (.-then n)) " " (ty-anode-shape (.-else n)) "]")
+          (= op "throw") (str "throw[" (ty-anode-shape (.-expr n)) "]")
+          (= op "set!") (str "set![" (ty-anode-shape (.-target n)) " " (ty-anode-shape (.-val n)) "]")
+          (= op "js-await") (str "js-await[" (ty-anode-shape (.-expr n)) "]")
+          (= op "do") (str "do[" (ty-shape-kids (.-forms n)) "]")
+          (= op "recur") (str "recur[" (ty-shape-kids (.-args n)) "]")
+          (= op "vector") (str "vector[" (ty-shape-kids (.-items n)) "]")
+          (= op "set") (str "set[" (ty-shape-kids (.-items n)) "]")
+          (= op "call") (str "call[" (ty-anode-shape (.-fn n)) (ty-shape-kids (.-args n)) "]")
+          (= op "map") (str "map[" (ty-shape-kids (.-keys n)) " |" (ty-shape-kids (.-vals n)) "]")
+          (= op "ns") (str "ns:" (.-name n))
+          (= op "js-var") (str "js-var:" (.-name n))
+          (= op "new") (str "new:" (.-class n) "[" (ty-shape-kids (.-args n)) "]")
+          (= op "interop-prop") (str "interop-prop:" (.-prop n) "[" (ty-anode-shape (.-target n)) "]")
+          (= op "interop") (str "interop:" (.-method n) "[" (ty-anode-shape (.-target n)) (ty-shape-kids (.-args n)) "]")
+          (= op "js*") (str "js*[" (ty-shape-kids (.-args n)) "]")
+          (= op "def") (str "def:" (.-name n) "[" (ty-anode-shape (.-init n)) "]")
+          (= op "let") (str "let[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "letfn") (str "letfn[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "loop") (str "loop[" (ty-shape-bindings (.-bindings n)) " => " (ty-anode-shape (.-body n)) "]")
+          (= op "try") (str "try[" (ty-anode-shape (.-body n)) " catches[" (ty-shape-catches (.-catches n)) "] finally[" (if (.-finally n) (ty-anode-shape (.-finally n)) "") "]")
+          (= op "quote") "quote"
+          (= op "fn") (str "fn[" (ty-shape-arities (.-arities n)) "]")
+          :else (str "op:" op))))))
+
+;; ── Step 2: the type syntax and THE TYPE TABLE (U1 §2.1, §2.2) ──
+;; Term representation (analyzer-internal; only text/numbers cross the public boundary):
+;;   ground types and vars are strings (":long", ":none", "t3"); compounds are vectors whose
+;;   head is a string: [":vec" T], [":map" K V], [":tuple" T ...], [":named" [[":a" T] ...]]
+;;   (pairs sorted by key), [":struct" "ns/Name"], [":fn" [params rest-or-nil ret] ...],
+;;   [":or" T ...] (flattened, deduplicated), [":any" why] with why a string (":eval") or a
+;;   vector ([":with-redefs" "ns/v"], [":arity" "ns/f" n], [":no-instance" ":Class" "T"]),
+;;   [":all" [var ...] [pred ...] body]; a pred is a vector with a string head, its Key
+;;   argument either a term or [":key" ":k"].
+
+(defn ty-str-lt [a b]   ;; bytewise <: canonical text order (§2.1) is bytewise
+  (let [na (count a) nb (count b) n (if (< na nb) na nb)]
+    (loop [i 0]
+      (if (< i n)
+        (let [ca (.charCodeAt a i) cb (.charCodeAt b i)]
+          (cond (< ca cb) true
+                (> ca cb) false
+                :else (recur (+ i 1))))
+        (< na nb)))))
+
+(defn ty-drop [v n] (loop [i n acc []] (if (< i (count v)) (recur (+ i 1) (conj acc (nth v i))) acc)))
+(defn ty-take [v n] (loop [i 0 acc []] (if (< i n) (recur (+ i 1) (conj acc (nth v i))) acc)))
+
+(defn ty-sort-texts [v]   ;; insertion sort of a vector of strings, bytewise
+  (reduce (fn [acc s]
+            (loop [i 0 out []]
+              (if (< i (count acc))
+                (if (ty-str-lt s (nth acc i))
+                  (into (conj out s) (ty-drop acc i))
+                  (recur (+ i 1) (conj out (nth acc i))))
+                (conj out s))))
+          [] v))
+
+;; ── the reader: text -> raw tree -> term (nil when outside the grammar; never throws)
+(defn ty-tok [s]   ;; tokens: "[", "]", "{", "}", string literals as ["$str" text], atoms as strings
+  (let [n (count s)]
+    (loop [i 0 acc []]
+      (if (< i n)
+        (let [c (.charCodeAt s i)]
+          (cond
+            (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 44)) (recur (+ i 1) acc)
+            (= c 91) (recur (+ i 1) (conj acc "["))
+            (= c 93) (recur (+ i 1) (conj acc "]"))
+            (= c 123) (recur (+ i 1) (conj acc "{"))
+            (= c 125) (recur (+ i 1) (conj acc "}"))
+            (= c 34)
+            (let [r (loop [j (+ i 1) buf ""]
+                      (if (< j n)
+                        (let [d (.charCodeAt s j)]
+                          (cond
+                            (= d 92) (if (< (+ j 1) n)
+                                       (let [e (.charCodeAt s (+ j 1))]
+                                         (cond (= e 34) (recur (+ j 2) (str buf "\""))
+                                               (= e 92) (recur (+ j 2) (str buf "\\"))
+                                               :else nil))
+                                       nil)
+                            (= d 34) [(+ j 1) buf]
+                            :else (recur (+ j 1) (str buf (subs s j (+ j 1))))))
+                        nil))]
+              (if (nil? r) :bad (recur (nth r 0) (conj acc ["$str" (nth r 1)]))))
+            :else
+            (let [j (loop [j i]
+                      (if (< j n)
+                        (let [d (.charCodeAt s j)]
+                          (if (or (= d 32) (= d 9) (= d 10) (= d 13) (= d 44)
+                                  (= d 91) (= d 93) (= d 123) (= d 125) (= d 34))
+                            j
+                            (recur (+ j 1))))
+                        j))]
+              (recur j (conj acc (subs s i j))))))
+        acc))))
+
+(defn ty-parse [toks]   ;; [tree next-index] or nil; tree: string | ["$str" s] | vector | ["$map" pairs]
+  (let [n (count toks)]
+    (letfn [(p [i]
+              (if (< i n)
+                (let [t (nth toks i)]
+                  (cond
+                    (= t "[")
+                    (loop [j (+ i 1) acc []]
+                      (if (< j n)
+                        (if (= (nth toks j) "]")
+                          [acc (+ j 1)]
+                          (let [r (p j)]
+                            (if (nil? r) nil (recur (nth r 1) (conj acc (nth r 0))))))
+                        nil))
+                    (= t "{")
+                    (loop [j (+ i 1) acc []]
+                      (if (< j n)
+                        (if (= (nth toks j) "}")
+                          [["$map" acc] (+ j 1)]
+                          (let [r (p j)]
+                            (if (nil? r)
+                              nil
+                              (let [r2 (p (nth r 1))]
+                                (if (nil? r2) nil (recur (nth r2 1) (conj acc [(nth r 0) (nth r2 0)])))))))
+                        nil))
+                    (or (= t "]") (= t "}")) nil
+                    :else [t (+ i 1)]))
+                nil))]
+      (let [r (p 0)]
+        (if (if (nil? r) false (= (nth r 1) n)) (nth r 0) nil)))))
+
+(def ty-ground
+  [":nil" ":boolean" ":long" ":double" ":ratio" ":bigint" ":bigdec" ":char" ":string"
+   ":keyword" ":symbol" ":regex" ":var" ":uuid" ":inst" ":none"])
+
+(def ty-why-words
+  [":eval" ":apply-unknown" ":multimethod" ":macro" ":set!" ":call-any" ":union-width"
+   ":loop-widen" ":recursive-type" ":ambiguous"])
+
+(def ty-ops [":add" ":sub" ":mul" ":div" ":quot" ":rem" ":mod" ":max" ":min" ":inc" ":dec" ":neg"])
+
+(defn ty-in? [v x]
+  (loop [i 0]
+    (if (< i (count v)) (if (= (nth v i) x) true (recur (+ i 1))) false)))
+
+(defn ty-var? [x]
+  (if (string? x)
+    (if (< 1 (count x))
+      (if (= (subs x 0 1) "t")
+        (loop [i 1]
+          (if (< i (count x))
+            (let [c (.charCodeAt x i)]
+              (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1)) false))
+            true))
+        false)
+      false)
+    false))
+
+(defn ty-int-atom? [x]   ;; an atom of digits only -> its value, else nil (small values only, §2.9)
+  (if (string? x)
+    (if (< 0 (count x))
+      (loop [i 0 v 0]
+        (if (< i (count x))
+          (let [c (.charCodeAt x i)]
+            (if (if (<= 48 c) (<= c 57) false) (recur (+ i 1) (+ (* v 10) (- c 48))) nil))
+          v))
+      nil)
+    nil))
+
+(defn ty-keyword? [x]
+  (if (string? x)
+    (if (< 1 (count x)) (= (subs x 0 1) ":") false)
+    false))
+
+;; raw -> term conversion; every failure answers the sentinel vector ["$bad"].
+(declare ty-term-of ty-pred-of ty-key-of)
+
+(defn ty-bad [] ["$bad"])
+(defn ty-bad? [t] (if (vector? t) (if (< 0 (count t)) (= (nth t 0) "$bad") false) false))
+
+(defn ty-terms-of [raws]   ;; a vector of raw trees -> vector of terms, or $bad
+  (loop [i 0 acc []]
+    (if (< i (count raws))
+      (let [t (ty-term-of (nth raws i))]
+        (if (ty-bad? t) (ty-bad) (recur (+ i 1) (conj acc t))))
+      acc)))
+
+(defn ty-why-of [raw]
+  (cond
+    (string? raw) (if (ty-in? ty-why-words raw) raw (ty-bad))
+    (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0)]
+        (cond
+          (or (= h ":with-redefs") (= h ":dynamic") (= h ":no-summary") (= h ":interop")
+              (= h ":open-protocol") (= h ":refused"))
+          (if (if (= (count raw) 2) (vector? (nth raw 1)) false)
+            (if (= (nth (nth raw 1) 0) "$str") [h (nth (nth raw 1) 1)] (ty-bad))
+            (ty-bad))
+          (= h ":arity")
+          (if (= (count raw) 3)
+            (let [s (nth raw 1) nv (ty-int-atom? (nth raw 2))]
+              (if (if (vector? s) (= (nth s 0) "$str") false)
+                (if (nil? nv) (ty-bad) [h (nth s 1) nv])
+                (ty-bad)))
+            (ty-bad))
+          (= h ":no-instance")
+          (if (= (count raw) 3)
+            (let [c (nth raw 1) s (nth raw 2)]
+              (if (if (ty-keyword? c) (vector? s) false)
+                (if (= (nth s 0) "$str") [h c (nth s 1)] (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    :else (ty-bad)))
+
+(defn ty-key-of [raw]   ;; Key ::= [:key :k] | T
+  (if (vector? raw)
+    (if (if (= (count raw) 2) (= (nth raw 0) ":key") false)
+      (if (ty-keyword? (nth raw 1)) [":key" (nth raw 1)] (ty-bad))
+      (ty-term-of raw))
+    (ty-term-of raw)))
+
+(defn ty-pred-of [raw]
+  (if (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0) n (count raw)]
+        (cond
+          (or (= h ":Num") (= h ":Counted"))
+          (if (= n 2) (let [t (ty-term-of (nth raw 1))] (if (ty-bad? t) (ty-bad) [h t])) (ty-bad))
+          (or (= h ":Seqable") (= h ":Reducible"))
+          (if (= n 3) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (or (= h ":Associative") (= h ":Join") (= h ":Conj"))
+          (if (= n 4) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (= h ":Arith")
+          (if (= n 5)
+            (if (ty-in? ty-ops (nth raw 1))
+              (let [ts (ty-terms-of (ty-drop raw 2))] (if (ty-bad? ts) (ty-bad) (into [h (nth raw 1)] ts)))
+              (ty-bad))
+            (ty-bad))
+          (or (= h ":Get") (= h ":Dissoc"))
+          (if (= n 4)
+            (let [a (ty-term-of (nth raw 1)) k (ty-key-of (nth raw 2)) b (ty-term-of (nth raw 3))]
+              (if (or (ty-bad? a) (or (ty-bad? k) (ty-bad? b))) (ty-bad) [h a k b]))
+            (ty-bad))
+          (= h ":Assoc")
+          (if (= n 5)
+            (let [a (ty-term-of (nth raw 1)) k (ty-key-of (nth raw 2))
+                  b (ty-term-of (nth raw 3)) c (ty-term-of (nth raw 4))]
+              (if (or (ty-bad? a) (or (ty-bad? k) (or (ty-bad? b) (ty-bad? c)))) (ty-bad) [h a k b c]))
+            (ty-bad))
+          (= h ":Call")
+          (if (= n 4)
+            (let [s (nth raw 1) ps (nth raw 2) r (ty-term-of (nth raw 3))]
+              (if (if (vector? s) (= (nth s 0) "$str") false)
+                (if (vector? ps)
+                  (let [ts (ty-terms-of ps)]
+                    (if (or (ty-bad? ts) (ty-bad? r)) (ty-bad) [h (nth s 1) ts r]))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    (ty-bad)))
+
+(defn ty-arity-of [raw]   ;; [[T...] T] | [[T... & T] T] -> [params rest-or-nil ret]
+  (if (vector? raw)
+    (if (= (count raw) 2)
+      (let [ps (nth raw 0) r (ty-term-of (nth raw 1))]
+        (if (vector? ps)
+          (let [n (count ps)
+                amp (loop [i 0]
+                      (if (< i n) (if (= (nth ps i) "&") i (recur (+ i 1))) -1))]
+            (cond
+              (ty-bad? r) (ty-bad)
+              (= amp -1)
+              (let [ts (ty-terms-of ps)] (if (ty-bad? ts) (ty-bad) [ts nil r]))
+              (= amp (- n 2))
+              (let [ts (ty-terms-of (ty-take ps amp)) rt (ty-term-of (nth ps (+ amp 1)))]
+                (if (or (ty-bad? ts) (ty-bad? rt)) (ty-bad) [ts rt r]))
+              :else (ty-bad)))
+          (ty-bad)))
+      (ty-bad))
+    (ty-bad)))
+
+(defn ty-flatten-or [ms]   ;; members -> flattened, deduplicated (term equality), or $bad
+  (loop [i 0 acc []]
+    (if (< i (count ms))
+      (let [m (nth ms i)]
+        (cond
+          (ty-bad? m) (ty-bad)
+          (if (vector? m) (= (nth m 0) ":or") false) (recur (+ i 1) (into acc (ty-drop m 1)))
+          (ty-in? acc m) (recur (+ i 1) acc)
+          :else (recur (+ i 1) (conj acc m))))
+      (if (< 1 (count acc))
+        (if (< (count acc) 5)
+          (if (loop [j 0]
+                (if (< j (count acc))
+                  (let [m (nth acc j)]
+                    (if (or (= m ":none") (if (vector? m) (= (nth m 0) ":any") false))
+                      false
+                      (recur (+ j 1))))
+                  true))
+            acc
+            (ty-bad))
+          (ty-bad))
+        (ty-bad)))))
+
+(defn ty-term-of [raw]
+  (cond
+    (string? raw)
+    (cond (ty-in? ty-ground raw) raw
+          (ty-var? raw) raw
+          :else (ty-bad))
+    (vector? raw)
+    (if (< 0 (count raw))
+      (let [h (nth raw 0) n (count raw)]
+        (cond
+          (= h "$str") (ty-bad)
+          (= h "$map") (ty-bad)
+          (or (= h ":vec") (= h ":list") (= h ":seq") (= h ":lazy") (= h ":range")
+              (= h ":set") (= h ":sorted-set") (= h ":atom") (= h ":volatile") (= h ":array"))
+          (if (= n 2) (let [t (ty-term-of (nth raw 1))] (if (ty-bad? t) (ty-bad) [h t])) (ty-bad))
+          (or (= h ":map") (= h ":sorted-map"))
+          (if (= n 3) (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts))) (ty-bad))
+          (= h ":tuple")
+          (let [ts (ty-terms-of (ty-drop raw 1))] (if (ty-bad? ts) (ty-bad) (into [h] ts)))
+          (= h ":named")
+          (if (= n 2)
+            (let [m (nth raw 1)]
+              (if (if (vector? m) (< 0 (count m)) false)
+                (if (= (nth m 0) "$map")
+                  (let [pairs (nth m 1)]
+                    (loop [i 0 acc []]
+                      (if (< i (count pairs))
+                        (let [k (nth (nth pairs i) 0) t (ty-term-of (nth (nth pairs i) 1))]
+                          (if (if (ty-keyword? k) (not (ty-bad? t)) false)
+                            (recur (+ i 1) (conj acc [k t]))
+                            (ty-bad)))
+                        ;; a repeated key is outside the grammar; pairs are sorted by key, bytewise
+                        (let [dup (loop [i 0 seen []]
+                                    (if (< i (count acc))
+                                      (if (ty-in? seen (nth (nth acc i) 0))
+                                        true
+                                        (recur (+ i 1) (conj seen (nth (nth acc i) 0))))
+                                      false))]
+                          (if dup
+                            (ty-bad)
+                            [":named" (reduce (fn [srt p]
+                                                (loop [j 0 out []]
+                                                  (if (< j (count srt))
+                                                    (if (ty-str-lt (nth p 0) (nth (nth srt j) 0))
+                                                      (into (conj out p) (ty-drop srt j))
+                                                      (recur (+ j 1) (conj out (nth srt j))))
+                                                    (conj out p))))
+                                              [] acc)])))))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          (= h ":struct")
+          (if (if (= n 2) (vector? (nth raw 1)) false)
+            (if (= (nth (nth raw 1) 0) "$str") [":struct" (nth (nth raw 1) 1)] (ty-bad))
+            (ty-bad))
+          (= h ":fn")
+          (if (< 1 n)
+            (loop [i 1 acc [":fn"]]
+              (if (< i n)
+                (let [a (ty-arity-of (nth raw i))]
+                  (if (ty-bad? a) (ty-bad) (recur (+ i 1) (conj acc a))))
+                acc))
+            (ty-bad))
+          (= h ":or")
+          (let [ts (ty-terms-of (ty-drop raw 1))]
+            (if (ty-bad? ts)
+              (ty-bad)
+              (let [ms (ty-flatten-or ts)] (if (ty-bad? ms) (ty-bad) (into [":or"] ms)))))
+          (= h ":any")
+          (if (= n 2) (let [w (ty-why-of (nth raw 1))] (if (ty-bad? w) (ty-bad) [":any" w])) (ty-bad))
+          (= h ":all")
+          (if (= n 4)
+            (let [vs (nth raw 1) qs (nth raw 2) b (ty-term-of (nth raw 3))]
+              (if (if (vector? vs) (vector? qs) false)
+                (if (loop [i 0]
+                      (if (< i (count vs)) (if (ty-var? (nth vs i)) (recur (+ i 1)) false) true))
+                  (let [ps (loop [i 0 acc []]
+                             (if (< i (count qs))
+                               (let [p (ty-pred-of (nth qs i))]
+                                 (if (ty-bad? p) (ty-bad) (recur (+ i 1) (conj acc p))))
+                               acc))]
+                    (if (or (ty-bad? ps) (ty-bad? b)) (ty-bad) [":all" vs ps b]))
+                  (ty-bad))
+                (ty-bad)))
+            (ty-bad))
+          :else (ty-bad)))
+      (ty-bad))
+    :else (ty-bad)))
+
+(defn ty-read [s]
+  (try
+    (if (string? s)
+      (let [toks (ty-tok s)]
+        (if (= toks :bad)
+          nil
+          (let [raw (ty-parse toks)]
+            (if (nil? raw)
+              nil
+              (let [t (ty-term-of raw)] (if (ty-bad? t) nil t))))))
+      nil)
+    (catch Throwable e nil)))
+
+;; ── the printer: term -> canonical text (§2.1). ren is a vector of [old new] pairs or nil;
+;;    an unmapped var prints as "?" when qmark is true (the predicate-ordering pass), else as-is.
+(declare ty-print ty-print-scheme)
+
+(defn ty-esc [s]   ;; EDN string with only \" and \\ escaped
+  (loop [i 0 out "\""]
+    (if (< i (count s))
+      (let [c (.charCodeAt s i)]
+        (cond (= c 34) (recur (+ i 1) (str out "\\\""))
+              (= c 92) (recur (+ i 1) (str out "\\\\"))
+              :else (recur (+ i 1) (str out (subs s i (+ i 1))))))
+      (str out "\""))))
+
+(defn ty-ren-of [ren v]
+  (loop [i 0]
+    (if (< i (count ren)) (if (= (nth (nth ren i) 0) v) (nth (nth ren i) 1) (recur (+ i 1))) nil)))
+
+(defn ty-print-strs [ts ren qmark]   ;; space-separated printed terms, ""-prefixed joins
+  (reduce (fn [s t] (str s " " (ty-print t ren qmark))) "" ts))
+
+(defn ty-print [t ren qmark]
+  (cond
+    (string? t)
+    (if (ty-var? t)
+      (let [r (ty-ren-of ren t)] (if (nil? r) (if qmark "?" t) r))
+      t)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (let [texts (ty-sort-texts (loop [i 1 acc []]
+                                     (if (< i (count t)) (recur (+ i 1) (conj acc (ty-print (nth t i) ren qmark))) acc)))]
+          (str "[:or" (reduce (fn [s x] (str s " " x)) "" texts) "]"))
+        (= h ":named")
+        (str "[:named {" (reduce (fn [s p] (str s (if (= s "") "" " ") (nth p 0) " " (ty-print (nth p 1) ren qmark)))
+                                 "" (nth t 1)) "}]")
+        (= h ":struct") (str "[:struct " (ty-esc (nth t 1)) "]")
+        (= h ":fn")
+        (str "[:fn" (loop [i 1 s ""]
+                      (if (< i (count t))
+                        (let [a (nth t i) ps (nth a 0) rst (nth a 1) r (nth a 2)]
+                          (recur (+ i 1)
+                                 (str s " [[" (reduce (fn [x pt] (str x (if (= x "") "" " ") (ty-print pt ren qmark))) "" ps)
+                                      (if (nil? rst) "" (str (if (= (count ps) 0) "&" " &") " " (ty-print rst ren qmark)))
+                                      "] " (ty-print r ren qmark) "]")))
+                        s)) "]")
+        (= h ":any")
+        (let [w (nth t 1)]
+          (if (string? w)
+            (str "[:any " w "]")
+            (str "[:any [" (nth w 0)
+                 (reduce (fn [s x] (str s " " (cond (string? x) (if (ty-keyword? x) x (ty-esc x))
+                                                    :else (str x))))
+                         "" (ty-drop w 1))
+                 "]]")))
+        (= h ":key") (str "[:key " (nth t 1) "]")
+        (= h ":all") (ty-print-scheme t)
+        (or (= h ":Num") (= h ":Counted") (= h ":Seqable") (= h ":Reducible") (= h ":Associative")
+            (= h ":Join") (= h ":Conj") (= h ":Get") (= h ":Assoc") (= h ":Dissoc"))
+        (str "[" h (ty-print-strs (ty-drop t 1) ren qmark) "]")
+        (= h ":Arith")
+        (str "[:Arith " (nth t 1) (ty-print-strs (ty-drop t 2) ren qmark) "]")
+        (= h ":Call")
+        (str "[:Call " (ty-esc (nth t 1)) " [" (reduce (fn [s x] (str s (if (= s "") "" " ") (ty-print x ren qmark))) "" (nth t 2)) "] "
+             (ty-print (nth t 3) ren qmark) "]")
+        :else
+        (str "[" h (ty-print-strs (ty-drop t 1) ren qmark) "]")))
+    :else (str t)))
+
+(defn ty-vars-walk [t acc]   ;; var strings in first-occurrence order, body traversal (§2.1)
+  (cond
+    (string? t) (if (ty-var? t) (if (ty-in? acc t) acc (conj acc t)) acc)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")   ;; members visited in their own text's order: alpha-stable
+        (reduce (fn [a m] (ty-vars-walk m a)) acc
+                (reduce (fn [srt m]
+                          (loop [j 0 out []]
+                            (if (< j (count srt))
+                              (if (ty-str-lt (ty-print m [] false) (ty-print (nth srt j) [] false))
+                                (into (conj out m) (ty-drop srt j))
+                                (recur (+ j 1) (conj out (nth srt j))))
+                              (conj out m))))
+                        [] (ty-drop t 1)))
+        (= h ":named")
+        (reduce (fn [a p] (ty-vars-walk (nth p 1) a)) acc (nth t 1))
+        (= h ":fn")
+        (loop [i 1 a acc]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  a2 (reduce (fn [x pt] (ty-vars-walk pt x)) a (nth ar 0))
+                  a3 (if (nil? (nth ar 1)) a2 (ty-vars-walk (nth ar 1) a2))]
+              (recur (+ i 1) (ty-vars-walk (nth ar 2) a3)))
+            a))
+        (= h ":any") acc
+        (= h ":struct") acc
+        (= h ":key") acc
+        (= h ":Call")
+        (let [a2 (reduce (fn [x pt] (ty-vars-walk pt x)) acc (nth t 2))]
+          (ty-vars-walk (nth t 3) a2))
+        (= h ":Arith")
+        (reduce (fn [a x] (ty-vars-walk x a)) acc (ty-drop t 2))
+        :else
+        (reduce (fn [a x] (ty-vars-walk x a)) acc (ty-drop t 1))))
+    :else acc))
+
+(defn ty-print-scheme [t]
+  (let [qvars (nth t 1) preds (nth t 2) body (nth t 3)]
+    (if (= (count qvars) 0)
+      (ty-print body [] false)
+      (let [body-vars (ty-vars-walk body [])
+            ren (loop [i 0 r []]
+                  (if (< i (count body-vars))
+                    (recur (+ i 1) (conj r [(nth body-vars i) (str "t" (count r))]))
+                    r))
+            ;; predicate-only vars: order the predicates by their text with unnumbered vars as "?"
+            ptexts (loop [i 0 acc []]
+                     (if (< i (count preds)) (recur (+ i 1) (conj acc (ty-print (nth preds i) ren true))) acc))
+            order (reduce (fn [srt j]
+                            (loop [k 0 out []]
+                              (if (< k (count srt))
+                                (if (ty-str-lt (nth ptexts j) (nth ptexts (nth srt k)))
+                                  (into (conj out j) (ty-drop srt k))
+                                  (recur (+ k 1) (conj out (nth srt k))))
+                                (conj out j))))
+                          [] (loop [i 0 a []] (if (< i (count preds)) (recur (+ i 1) (conj a i)) a)))
+            ren2 (loop [oi 0 r ren]
+                   (if (< oi (count order))
+                     (let [vs (ty-vars-walk (nth preds (nth order oi)) [])]
+                       (recur (+ oi 1)
+                              (loop [j 0 r2 r]
+                                (if (< j (count vs))
+                                  (if (nil? (ty-ren-of r2 (nth vs j)))
+                                    (recur (+ j 1) (conj r2 [(nth vs j) (str "t" (count r2))]))
+                                    (recur (+ j 1) r2))
+                                  r2))))
+                     r))
+            ren3 (loop [i 0 r ren2]   ;; declared but never occurring: number last, in declared order
+                   (if (< i (count qvars))
+                     (if (nil? (ty-ren-of r (nth qvars i)))
+                       (recur (+ i 1) (conj r [(nth qvars i) (str "t" (count r))]))
+                       (recur (+ i 1) r))
+                     r))
+            pfinal (ty-sort-texts (loop [i 0 acc []]
+                                    (if (< i (count preds)) (recur (+ i 1) (conj acc (ty-print (nth preds i) ren3 false))) acc)))
+            pfinal (loop [i 0 acc []]   ;; dedupe
+                     (if (< i (count pfinal))
+                       (if (ty-in? acc (nth pfinal i)) (recur (+ i 1) acc) (recur (+ i 1) (conj acc (nth pfinal i))))
+                       acc))]
+        (str "[:all [" (reduce (fn [s p] (str s (if (= s "") "" " ") (nth p 1))) "" ren3)
+             "] [" (reduce (fn [s x] (str s (if (= s "") "" " ") x)) "" pfinal)
+             "] " (ty-print body ren3 false) "]")))))
+
+(defn ty-text [t] (ty-print t [] false))
+(defn ty-canon [s] (let [t (ty-read s)] (if (nil? t) nil (ty-text t))))
+
+;; ── THE TYPE TABLE (§2.2): id, in-flight, flat, and the entry fields
+(declare ty-in-flight-t ty-flat-t)
+
+(defn ty-id-t [t]
+  (cond
+    (= t ":long") 0xF2
+    (= t ":double") 0xF3
+    (= t ":boolean") 0x101
+    (= t ":char") 0x102
+    (= t ":keyword") 0x103
+    (= t ":string") 0x109
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (if (if (= (count t) 3)
+              (or (= (nth t 1) ":nil") (= (nth t 2) ":nil"))
+              false)
+          0x104
+          0x105)
+        (= h ":tuple") 0x106
+        (= h ":named") 0x107
+        (= h ":struct") 0x108
+        :else 0x100))
+    :else 0x100))
+
+(defn ty-in-flight-t [t]
+  (cond
+    (= t ":long") [0x7e]
+    (= t ":double") [0x7c]
+    (= t ":string") [0x7f 0x7f]
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (let [ms (loop [i 1 acc []]   ;; members in canonical (text) order
+                   (if (< i (count t)) (recur (+ i 1) (conj acc (nth t i))) acc))
+              ms (loop [a ms]   ;; insertion sort by canonical text
+                   (reduce (fn [acc m]
+                             (loop [j 0 out []]
+                               (if (< j (count acc))
+                                 (if (ty-str-lt (ty-text m) (ty-text (nth acc j)))
+                                   (into (conj out m) (ty-drop acc j))
+                                   (recur (+ j 1) (conj out (nth acc j))))
+                                 (conj out m))))
+                           [] a))
+              slots (loop [i 0 slots []]
+                      (if (< i (count ms))
+                        (let [m (nth ms i)]
+                          (if (= m ":nil")
+                            (recur (+ i 1) slots)   ;; nil is the tag's 0 case: no payload slot
+                            (let [vts (ty-in-flight-t m)]
+                              (recur (+ i 1)
+                                     (loop [k 0 s2 slots used []]
+                                       (if (< k (count vts))
+                                         (let [v (nth vts k)
+                                               hit (loop [j 0]
+                                                     (if (< j (count s2))
+                                                       (if (if (= (nth s2 j) v) (not (ty-in? used j)) false)
+                                                         j
+                                                         (recur (+ j 1)))
+                                                       -1))]
+                                           (if (= hit -1)
+                                             (recur (+ k 1) (conj s2 v) (conj used (count s2)))
+                                             (recur (+ k 1) s2 (conj used hit))))
+                                         s2))))))
+                        slots))]
+          (into [0x7f] slots))
+        (= h ":tuple")
+        (loop [i 1 acc []] (if (< i (count t)) (recur (+ i 1) (into acc (ty-in-flight-t (nth t i)))) acc))
+        (= h ":named")
+        (loop [i 0 acc []]
+          (if (< i (count (nth t 1))) (recur (+ i 1) (into acc (ty-in-flight-t (nth (nth (nth t 1) i) 1)))) acc))
+        :else [0x7f]))
+    :else [0x7f]))
+
+(defn ty-flat-span [fl]
+  (loop [i 0 m 0]
+    (if (< i (count fl))
+      (let [e (nth fl i) s (+ (nth e 0) (nth e 1))]
+        (recur (+ i 1) (if (> s m) s m)))
+      m)))
+
+(defn ty-flat-t [t]
+  (cond
+    (= t ":long") [[0 8 ":long"]]
+    (= t ":double") [[0 8 ":double"]]
+    (= t ":boolean") [[0 1 ":boolean"]]
+    (= t ":char") [[0 4 ":char"]]
+    (= t ":keyword") [[0 4 ":keyword"]]
+    (= t ":string") [[0 4 "addr"] [4 4 "len"]]
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":or")
+        (if (if (= (count t) 3) (or (= (nth t 1) ":nil") (= (nth t 2) ":nil")) false)
+          (let [other (if (= (nth t 1) ":nil") (nth t 2) (nth t 1))
+                fl (ty-flat-t other)]
+            (into [[0 1 "tag"]] (loop [i 0 acc []]
+                                  (if (< i (count fl))
+                                    (let [e (nth fl i)] (recur (+ i 1) (conj acc [(+ (nth e 0) 1) (nth e 1) (nth e 2)])))
+                                    acc))))
+          (let [w (loop [i 1 m 0]
+                    (if (< i (count t))
+                      (let [s (ty-flat-span (ty-flat-t (nth t i)))] (recur (+ i 1) (if (> s m) s m)))
+                      m))]
+            [[0 1 "tag"] [1 w (ty-text t)]]))
+        (= h ":tuple")
+        (loop [i 1 off 0 acc []]
+          (if (< i (count t))
+            (let [fl (ty-flat-t (nth t i))]
+              (recur (+ i 1) (+ off (ty-flat-span fl))
+                     (into acc (loop [j 0 a2 []]
+                                 (if (< j (count fl))
+                                   (let [e (nth fl j)] (recur (+ j 1) (conj a2 [(+ (nth e 0) off) (nth e 1) (nth e 2)])))
+                                   a2)))))
+            acc))
+        (= h ":named")
+        (let [pairs (nth t 1)]
+          (loop [i 0 off 0 acc []]
+            (if (< i (count pairs))
+              (let [fl (ty-flat-t (nth (nth pairs i) 1))]
+                (recur (+ i 1) (+ off (ty-flat-span fl))
+                       (into acc (loop [j 0 a2 []]
+                                   (if (< j (count fl))
+                                     (let [e (nth fl j)] (recur (+ j 1) (conj a2 [(+ (nth e 0) off) (nth e 1) (nth e 2)])))
+                                     a2)))))
+              acc)))
+        :else [[0 4 "handle"]]))
+    :else [[0 4 "handle"]]))
+
+(defn ty-id [s] (let [t (ty-read s)] (if (nil? t) nil (ty-id-t t))))
+(defn ty-long? [id] (= id 0xF2))
+(defn ty-double? [id] (= id 0xF3))
+(defn ty-scalar? [id] (or (= id 0xF2) (= id 0xF3)))
+(defn ty-in-flight [s] (let [t (ty-read s)] (if (nil? t) nil (ty-in-flight-t t))))
+
+(defn ty-entry-get [s field]
+  (let [t (ty-read s)]
+    (if (nil? t)
+      nil
+      (cond
+        (= field "id") (ty-id-t t)
+        (= field "name") (ty-text t)
+        (= field "in-flight") (ty-in-flight-t t)
+        (= field "flat") (ty-flat-t t)
+        (= field "persistent") (cond (= t ":long") "raw below 65,536 / INT32 / LONG" :else nil)
+        (= field "tag") (if (if (vector? t) (= (nth t 0) ":or") false) 0 nil)
+        (= field "box") (cond (= t ":long") "r.bi, else vs.core/rt-lng-bits"
+                              (= t ":double") "r.bf then vs.core/num-double"
+                              :else nil)
+        (= field "unbox") (cond (= t ":long") "$i32p"
+                                (= t ":double") "FLOAT64 type key"
+                                :else nil)
+        (= field "view") nil
+        (= field "eq") nil
+        :else nil))))
+
+;; ── join (§2.2, P3 §5.2's joins as types)
+(declare ty-join-t)
+
+(defn ty-join-all [ts]   ;; fold ty-join-t over a vector of terms
+  (loop [i 1 acc (nth ts 0)]
+    (if (< i (count ts)) (recur (+ i 1) (ty-join-t acc (nth ts i))) acc)))
+
+(defn ty-union-of [a b]
+  (let [ms (loop [xs [a b] acc []]
+             (if (< 0 (count xs))
+               (let [x (nth xs 0)]
+                 (recur (ty-drop xs 1)
+                        (cond
+                          (if (vector? x) (= (nth x 0) ":or") false)
+                          (loop [j 1 a2 acc]
+                            (if (< j (count x))
+                              (recur (+ j 1) (if (ty-in? a2 (nth x j)) a2 (conj a2 (nth x j))))
+                              a2))
+                          (ty-in? acc x) acc
+                          :else (conj acc x))))
+               acc))]
+    (cond
+      (= (count ms) 1) (nth ms 0)
+      (< 4 (count ms)) [":any" ":union-width"]
+      :else (into [":or"] ms))))
+
+(defn ty-join-t [a b]
+  (cond
+    (= a b) a
+    (= a ":none") b
+    (= b ":none") a
+    (if (vector? a) (= (nth a 0) ":any") false) a
+    (if (vector? b) (= (nth b 0) ":any") false) b
+    (if (vector? a) (vector? b) false)
+    (let [ha (nth a 0) hb (nth b 0)]
+      (cond
+        (or (if (= ha ":tuple") (= hb ":vec") false) (if (= ha ":vec") (= hb ":tuple") false))
+        [":vec" (ty-join-all (into (if (= ha ":tuple") (ty-drop a 1) [(nth a 1)])
+                                   (if (= hb ":tuple") (ty-drop b 1) [(nth b 1)])))]
+        (not (= ha hb)) (ty-union-of a b)
+        (or (= ha ":vec") (= ha ":list") (= ha ":seq") (= ha ":lazy") (= ha ":range")
+            (= ha ":set") (= ha ":sorted-set") (= ha ":atom") (= ha ":volatile") (= ha ":array"))
+        [ha (ty-join-t (nth a 1) (nth b 1))]
+        (or (= ha ":map") (= ha ":sorted-map"))
+        [ha (ty-join-t (nth a 1) (nth b 1)) (ty-join-t (nth a 2) (nth b 2))]
+        (= ha ":tuple")
+        (if (= (count a) (count b))
+          (loop [i 1 acc [":tuple"]]
+            (if (< i (count a)) (recur (+ i 1) (conj acc (ty-join-t (nth a i) (nth b i)))) acc))
+          [":vec" (ty-join-all (into (ty-drop a 1) (ty-drop b 1)))])
+        (= ha ":named")
+        (let [pa (nth a 1) pb (nth b 1)
+              same (if (= (count pa) (count pb))
+                     (loop [i 0]
+                       (if (< i (count pa)) (if (= (nth (nth pa i) 0) (nth (nth pb i) 0)) (recur (+ i 1)) false) true))
+                     false)]
+          (if same
+            [":named" (loop [i 0 acc []]
+                        (if (< i (count pa))
+                          (recur (+ i 1) (conj acc [(nth (nth pa i) 0)
+                                                    (ty-join-t (nth (nth pa i) 1) (nth (nth pb i) 1))]))
+                          acc))]
+            [":map" ":keyword" (ty-join-all (into (loop [i 0 acc []] (if (< i (count pa)) (recur (+ i 1) (conj acc (nth (nth pa i) 1))) acc))
+                                                  (loop [i 0 acc []] (if (< i (count pb)) (recur (+ i 1) (conj acc (nth (nth pb i) 1))) acc))))]))
+        :else (ty-union-of a b)))
+    :else (ty-union-of a b)))
+
+(defn ty-join [a b]
+  (let [ta (ty-read a) tb (ty-read b)]
+    (if (or (nil? ta) (nil? tb)) nil (ty-text (ty-join-t ta tb)))))
+
+;; ── §2.4: the prelude and the instance tables. Entries are DECLARED, not inferred (unit 6 checks them).
+;; ty-prelude types the names that have no record and no analyzable source: the tower names a user
+;; namespace's number operations reach (num-core-name's targets), the literal constructors, the kernel
+;; ports' leaves the corpus's calls reach, the runtime leaves of phase 0's bare-leaf census
+;; (census-bare-leaves-top400.txt — the callable leaves; class names, special-form heads and other
+;; non-callable leaves of that census are not callees and carry no entry), and the special callees.
+;; A scheme declares the principal arities where a leaf has several. The grammar's one cell
+;; constructor is [:atom T]: atom, ref and agent values ride it. Leaves are typed under Clojure's
+;; numbers only (§2.9).
+(def ty-prelude
+  [;; the tower: vs.core/num-* (num-arith-name, num-cmpbit-name, num-unchecked-name, num-name)
+   ["vs.core/num-add" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-sub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mul" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-div" "[:all [t0 t1 t2] [[:Arith :div t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-quot" "[:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-rem" "[:all [t0 t1 t2] [[:Arith :rem t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mod" "[:all [t0 t1 t2] [[:Arith :mod t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-max" "[:all [t0 t1 t2] [[:Arith :max t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-min" "[:all [t0 t1 t2] [[:Arith :min t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-inc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-dec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-addp" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-subp" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mulp" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-incp" "[:fn [[:long] [:or :bigint :long]] [[:double] :double] [[:bigint] :bigint] [[:bigdec] :bigdec] [[:ratio] :ratio]]"]
+    ["vs.core/num-decp" "[:fn [[:long] [:or :bigint :long]] [[:double] :double] [[:bigint] :bigint] [[:bigdec] :bigdec] [[:ratio] :ratio]]"]
+    ["vs.core/num-uadd" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-usub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-umul" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-uinc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-udec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-uneg" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["vs.core/num-uadd-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-usub-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-umul-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-udiv-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-urem-int" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-uinc-int" "[:fn [[:long] :long]]"]
+    ["vs.core/num-udec-int" "[:fn [[:long] :long]]"]
+    ["vs.core/num-abs" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["vs.core/num-long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-short" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+    ["vs.core/num-bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
+    ["vs.core/num-numerator" "[:fn [[:ratio] :long]]"]
+    ["vs.core/num-denominator" "[:fn [[:ratio] :long]]"]
+    ["vs.core/num-rationalize" "[:all [t0] [] [:fn [[t0] [:or :bigint :ratio]]]]"]
+    ["vs.core/num-lt" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-gt" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-le" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-ge" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-equals" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-not-equals" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["vs.core/num-band" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bor" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bxor" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bandn" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bnot" "[:fn [[:long] :long]]"]
+    ["vs.core/num-shl" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-shr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-ushr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bset" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bclr" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-bflip" "[:fn [[:long :long] :long]]"]
+    ["vs.core/num-btest" "[:fn [[:long :long] :boolean]]"]
+    ["vs.core/num-float?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-integer?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-rational?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-pos-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-neg-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-nat-int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-zero?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-pos?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-neg?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-even?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-odd?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vs.core/num-read-string" "[:fn [[:string] [:any :eval]]]"]
+    ["vs.core/num-parse-double" "[:fn [[:string] [:or :double :nil]]]"]
+    ;; the literal constructors and kernel-port leaves
+    ["vs.core/rt-lng-bits" "[:fn [[:long] :long]]"]
+    ["vs.core/rt-dbl-bits" "[:fn [[:long] :double]]"]
+    ["vs.core/rt-vcount" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
+    ;; the special callees
+    ["eval" "[:any :eval]"]
+    ["load-string" "[:any :eval]"]
+    ["apply" "[:any :apply-unknown]"]
+    ["with-redefs-fn" "[:all [t0 t1] [] [:fn [[[:map :keyword t0] [:fn [[] t1]]] t1]]]"]
+    ;; the runtime leaves (program_runtime / core), as the corpus's calls reach them
+    ["values-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["values-not-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["lookup-value" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    ["throw-error" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["prog-h-throwable" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["js-nth" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["js-length" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["scope-form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["seq-to-map-for-destructuring" "[:all [t0 t1] [[:Seqable t0 [:tuple :keyword t1]]] [:fn [[t0] [:map :keyword t1]]]]"]
+    ["make-fn-value" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["make-variadic-fn" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["try-runtime" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["seq-rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["binary-ubyte" "[:all [t0] [] [:fn [[t0 :long] :long]]]"]
+    ["binary?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["number-negative?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["strict-equal?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["reader-array?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["js-array?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["less-than" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["less-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["greater-than" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["greater-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["wasm-call" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["wasm-memory-of" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["wasm-memory-read-s32" "[:fn [[:long] :long]]"]
+    ;; core leaves: collections and sequences
+    ["str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["nth" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[t0 :long] t1] [[t0 :long t2] t2]]]"]
+    ["get" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+    ["first" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+    ["rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["next" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil [:seq t1]]]]]"]
+    ["seq" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil [:seq t1]]]]]"]
+    ["count" "[:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]"]
+    ["cons" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq [:or t0 t2]]]]]"]
+    ["conj" "[:all [t0 t1 t2] [[:Conj t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["assoc" "[:all [t0 t1 t2 t3] [[:Assoc t0 t1 t2 t3]] [:fn [[t0 t1 t2] t3]]]"]
+    ["dissoc" "[:all [t0 t1 t2] [[:Dissoc t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["disj" "[:all [t0 t1] [] [:fn [[[:set t0] t0] [:set t0]]]]"]
+    ["contains?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["keys" "[:all [t0 t1 t2] [[:Seqable t0 [:tuple t1 t2]]] [:fn [[t0] [:seq t1]]]]"]
+    ["vals" "[:all [t0 t1 t2] [[:Seqable t0 [:tuple t1 t2]]] [:fn [[t0] [:seq t2]]]]"]
+    ["key" "[:all [t0 t1] [] [:fn [[[:tuple t0 t1]] t0]]]"]
+    ["val" "[:all [t0 t1] [] [:fn [[[:tuple t0 t1]] t1]]]"]
+    ["find" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] [:or :nil [:tuple t1 t2]]]]]"]
+    ["select-keys" "[:all [t0 t1 t2] [] [:fn [[[:map t0 t1] [:vec t0]] [:map t0 t1]]]]"]
+    ["get-in" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 [:vec t1]] t2] [[t0 [:vec t1] t2] t2]]]"]
+    ["assoc-in" "[:all [t0 t1] [] [:fn [[t0 [:vec :keyword] t1] t0]]]"]
+    ["update" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1 [:fn [[t2] t2]] & t2] t0]]]"]
+    ["update-in" "[:all [t0 t1] [] [:fn [[t0 [:vec :keyword] [:fn [[t1] t1]] & t1] t0]]]"]
+    ["map" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:seq t2]]]]"]
+    ["mapv" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:vec t2]]]]"]
+    ["map-indexed" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[:long t1] t2]] t0] [:seq t2]]]]"]
+    ["filter" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["filterv" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:vec t1]]]]"]
+    ["remove" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["keep" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] [:or :nil t2]]] t0] [:seq t2]]]]"]
+    ["keep-indexed" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[:long t1] [:or :nil t2]]] t0] [:seq t2]]]]"]
+    ["mapcat" "[:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t2 t3]] [:fn [[[:fn [[t1] t2]] t0] [:seq t3]]]]"]
+    ["reduce" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[[:fn [[t0 t2] t0]] t0 t1] t0] [[[:fn [[t0 t2] t0]] t1] t0]]]"]
+    ["reduce-kv" "[:all [t0 t1 t2 t3] [[:Seqable t1 [:tuple t2 t3]]] [:fn [[[:fn [[t0 t2 t3] t0]] t0 t1] t0]]]"]
+    ["into" "[:all [t0 t1 t2 t3] [[:Conj t0 t2 t3] [:Seqable t1 t2]] [:fn [[t0 t1] t3]]]"]
+    ["vec" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec t1]]]]"]
+    ["vector" "[:all [t0] [] [:fn [[& t0] [:vec t0]]]]"]
+    ["list" "[:all [t0] [] [:fn [[& t0] [:list t0]]]]"]
+    ["set" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:set t1]]]]"]
+    ["hash-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:map t0 t1]]]]"]
+    ["array-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:map t0 t1]]]]"]
+    ["sorted-map" "[:all [t0 t1] [] [:fn [[& [:or t0 t1]] [:sorted-map t0 t1]]]]"]
+    ["zipmap" "[:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t2 t3]] [:fn [[t0 t2] [:map t1 t3]]]]"]
+    ["merge" "[:all [t0 t1] [] [:fn [[[:map t0 t1] & [:map t0 t1]] [:map t0 t1]]]]"]
+    ["peek" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+    ["pop" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["empty" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["reverse" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["sort" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["sort-by" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:seq t1]]]]"]
+    ["concat" "[:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t2 t1]] [:fn [[t0 & t2] [:lazy t1]]]]"]
+    ["take" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["drop" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["take-while" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["drop-while" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] [:seq t1]]]]"]
+    ["take-nth" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq t1]]]]"]
+    ["partition-all" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:seq [:vec t1]]]]]"]
+    ["dedupe" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["distinct" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
+    ["interleave" "[:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t2 t1]] [:fn [[t0 & t2] [:seq t1]]]]"]
+    ["group-by" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:map t2 [:vec t1]]]]]"]
+    ["some" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] t2]] t0] [:or :nil t2]]]]"]
+    ["every?" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] :boolean]]]"]
+    ["not-any?" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:fn [[t1] :boolean]] t0] :boolean]]]"]
+    ["empty?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["not-empty" "[:all [t0] [] [:fn [[t0] [:or :nil t0]]]]"]
+    ["range" "[:fn [[] [:range :long]] [[:long] [:range :long]] [[:long :long] [:range :long]] [[:long :long :long] [:range :long]]]"]
+    ["repeat" "[:all [t0] [] [:fn [[t0] [:lazy t0]] [[:long t0] [:seq t0]]]]"]
+    ["repeatedly" "[:all [t0] [] [:fn [[[:fn [[] t0]]] [:lazy t0]] [[:long [:fn [[] t0]]] [:seq t0]]]]"]
+    ["iterate" "[:all [t0] [] [:fn [[[:fn [[t0] t0]] t0] [:lazy t0]]]]"]
+    ["lazy-seq" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:lazy t1]]]]"]
+    ["sequence" "[:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:seq t2]]]]"]
+    ["transduce" "[:all [t0 t1 t2 t3] [[:Seqable t1 t2]] [:fn [[t0 [:fn [[t3 t2] t3]] t3 t1] t3]]]"]
+    ["comp" "[:all [t0 t1 t2] [] [:fn [[[:fn [[t0] t1]] [:fn [[t2] t0]]] [:fn [[t2] t1]]]]]"]
+    ["identity" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["constantly" "[:all [t0 t1] [] [:fn [[t0] [:fn [[& t1] t0]]]]]"]
+    ;; core leaves: predicates and tests
+    ["nil?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["some?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["boolean?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["string?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["keyword?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["symbol?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["number?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["integer?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["int?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["float?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["double?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["char?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["vector?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["list?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["seq?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["map?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["set?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["fn?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["coll?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["sequential?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["associative?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["counted?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["indexed?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["true?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["false?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["NaN?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["satisfies?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["identical?" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["not" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["not=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["<" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    [">" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["<=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    [">=" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["==" "[:all [t0 t1] [] [:fn [[t0 t1 & t0] :boolean]]]"]
+    ["compare" "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    ;; core leaves: numbers as bare names (a marked namespace's own arithmetic is the tower's;
+    ;; these declare the same :Arith schemes for the bare names the corpus's walk meets)
+    ["+" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["-" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["*" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["/" "[:all [t0 t1 t2] [[:Arith :div t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["inc" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["dec" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
+    ["quot" "[:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["rem" "[:all [t0 t1 t2] [[:Arith :rem t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["mod" "[:all [t0 t1 t2] [[:Arith :mod t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["max" "[:all [t0 t1 t2] [[:Arith :max t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["min" "[:all [t0 t1 t2] [[:Arith :min t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["abs" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["zero?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["pos?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["neg?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["even?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["odd?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["char" "[:all [t0] [] [:fn [[t0] :char]]]"]
+    ["double" "[:all [t0] [] [:fn [[t0] :double]]]"]
+    ["bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+    ["bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
+    ["bit-and" "[:fn [[:long :long] :long]]"]
+    ["bit-or" "[:fn [[:long :long] :long]]"]
+    ["bit-xor" "[:fn [[:long :long] :long]]"]
+    ["bit-not" "[:fn [[:long] :long]]"]
+    ["bit-shift-left" "[:fn [[:long :long] :long]]"]
+    ["bit-shift-right" "[:fn [[:long :long] :long]]"]
+    ["unsigned-bit-shift-right" "[:fn [[:long :long] :long]]"]
+    ;; core leaves: strings, names, misc
+    ["subs" "[:fn [[:string :long] :string] [[:string :long :long] :string]]"]
+    ["subvec" "[:all [t0] [] [:fn [[[:vec t0] :long] [:vec t0]] [[[:vec t0] :long :long] [:vec t0]]]]"]
+    ["keyword" "[:fn [[:string] :keyword] [[:symbol] :keyword] [[:string :string] :keyword]]"]
+    ["symbol" "[:fn [[:string] :symbol] [[:string :string] :symbol]]"]
+    ["name" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["namespace" "[:all [t0] [] [:fn [[t0] [:or :nil :string]]]]"]
+    ["meta" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:map :keyword t1]]]]]"]
+    ["with-meta" "[:all [t0 t1] [] [:fn [[t0 [:map :keyword t1]] t0]]]"]
+    ["vary-meta" "[:all [t0 t1] [] [:fn [[t0 [:fn [[t1] t1]] & t1] t0]]]"]
+    ["type" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["class" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["resolve" "[:all [t0] [] [:fn [[t0] :var]]]"]
+    ["ns-name" "[:all [t0] [] [:fn [[t0] :symbol]]]"]
+    ["require" "[:all [t0] [] [:fn [[& t0] :nil]]]"]
+    ["ex-info" "[:all [t0 t1] [] [:fn [[:string [:map :keyword t0]] t1]]]"]
+    ["throw" "[:all [t0] [] [:fn [[t0] :none]]]"]
+    ["pr-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["print-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+    ["println" "[:all [t0] [] [:fn [[& t0] :nil]]]"]
+    ["parse-long" "[:fn [[:string] [:or :long :nil]]]"]
+    ["parse-double" "[:fn [[:string] [:or :double :nil]]]"]
+    ["split-lines" "[:fn [[:string] [:vec :string]]]"]
+    ["kind" "[:all [t0] [] [:fn [[t0] :keyword]]]"]
+    ["hash" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ;; core leaves: cells (the grammar's one cell constructor is [:atom T])
+    ["atom" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["deref" "[:all [t0] [] [:fn [[[:atom t0]] t0]]]"]
+    ["reset!" "[:all [t0] [] [:fn [[[:atom t0] t0] t0]]]"]
+    ["swap!" "[:all [t0 t1] [] [:fn [[[:atom t0] [:fn [[t0 & t1] t0]] & t1] t0]]]"]
+    ["compare-and-set!" "[:all [t0] [] [:fn [[[:atom t0] t0 t0] :boolean]]]"]
+    ["volatile!" "[:all [t0] [] [:fn [[t0] [:volatile t0]]]]"]
+    ["vreset!" "[:all [t0] [] [:fn [[[:volatile t0] t0] t0]]]"]
+    ["ref" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["agent" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
+    ["future" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
+    ["promise" "[:all [t0] [] [:fn [[] t0]]]"]
+    ["delay" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
+    ;; core leaves: transients and arrays ride Any (no transient or array type in the grammar's
+    ;; table rows beyond [:array T], whose values the corpus builds only through aget/aset)
+    ["transient" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["persistent!" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["conj!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["assoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["dissoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["alength" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["aget" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["aset" "[:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]"]
+    ["byte-array" "[:all [t0] [] [:fn [[t0] [:array :long]]]]"]
+    ["object-array" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+    ["toArray" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+    ["length" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["charCodeAt" "[:fn [[:string :long] :long]]"]
+    ["substring-from" "[:fn [[:string :long] :string]]"]
+    ["startsWith" "[:fn [[:string :string] :boolean]]"]
+    ["indexOf" "[:fn [[:string :string] :long]]"]
+    ["lastIndexOf" "[:fn [[:string :string] :long]]"]
+    ["toString" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["getName" "[:all [t0] [] [:fn [[t0] :string]]]"]
+    ["reduced" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["reduced?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    ["unreduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["ensure-reduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["validator" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:fn [[t1] :boolean]]]]]]"]])
+
+(def ty-prelude-parsed (atom nil))
+
+(defn ty-prelude-scheme [name]   ;; §2.4: the prelude, parsed once on first use; answers the scheme text or nil
+  (let [m (deref ty-prelude-parsed)]
+    (if m
+      (get m name)
+      (let [built (loop [i 0 acc {}]
+                    (if (< i (count ty-prelude))
+                      (let [row (nth ty-prelude i)] (recur (+ i 1) (assoc acc (nth row 0) (nth row 1))))
+                      acc))]
+        (reset! ty-prelude-parsed built)
+        (get built name)))))
+
+;; ty-instances: one table per predicate, as text rows. A row is a vector of canonical texts whose
+;; first text is the predicate's name; the rest are the predicate's arguments in order, inputs as
+;; patterns (a var in a pattern binds), the last text the output where the predicate has one.
+;; :Arith rows are [":Arith" op in in out]. The unary ops (inc dec neg) carry no :Arith rows:
+;; their schemes ride [:Num t] with the identity fn type, which is exact on every number ground.
+;; unions distribute over them at solve time (§2.4), and a ground input with no row gives
+;; [:any [:no-instance :Num "<T>"]]. :Counted rows are the member shapes (a pattern var over a
+;; variadic constructor — [:tuple t], [:named t] — means any tuple / any named, the var binding the
+;; join of its elements / field types, the same convention :Seqable's named row uses). :Get on a
+;; :named with a literal key, and :Assoc / :Dissoc with a literal key on a :named, are structural
+;; (the solver reads the fields); their non-named rows are here. :Join has no rows: its output is
+;; ty-join itself (§2.4).
+(def ty-instances
+  [;; :Arith — Clojure's numbers only (§2.4, P3 §5.1). add / sub / mul:
+   [":Arith" ":add" ":long" ":long" ":long"]
+   [":Arith" ":add" ":double" ":double" ":double"]
+   [":Arith" ":add" ":long" ":double" ":double"]
+   [":Arith" ":add" ":double" ":long" ":double"]
+   [":Arith" ":add" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":add" ":bigint" ":long" ":bigint"]
+   [":Arith" ":add" ":long" ":bigint" ":bigint"]
+   [":Arith" ":add" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":add" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":add" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":add" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":add" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":add" ":ratio" ":double" ":double"]
+   [":Arith" ":add" ":double" ":ratio" ":double"]
+   [":Arith" ":add" ":bigint" ":double" ":double"]
+   [":Arith" ":add" ":double" ":bigint" ":double"]
+   [":Arith" ":sub" ":long" ":long" ":long"]
+   [":Arith" ":sub" ":double" ":double" ":double"]
+   [":Arith" ":sub" ":long" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":long" ":double"]
+   [":Arith" ":sub" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":sub" ":bigint" ":long" ":bigint"]
+   [":Arith" ":sub" ":long" ":bigint" ":bigint"]
+   [":Arith" ":sub" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":sub" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":sub" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":sub" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":sub" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":sub" ":ratio" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":ratio" ":double"]
+   [":Arith" ":sub" ":bigint" ":double" ":double"]
+   [":Arith" ":sub" ":double" ":bigint" ":double"]
+   [":Arith" ":mul" ":long" ":long" ":long"]
+   [":Arith" ":mul" ":double" ":double" ":double"]
+   [":Arith" ":mul" ":long" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":long" ":double"]
+   [":Arith" ":mul" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":mul" ":bigint" ":long" ":bigint"]
+   [":Arith" ":mul" ":long" ":bigint" ":bigint"]
+   [":Arith" ":mul" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":mul" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":double" ":bigdec"]
+   [":Arith" ":mul" ":double" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":bigdec" ":bigint" ":bigdec"]
+   [":Arith" ":mul" ":bigint" ":bigdec" ":bigdec"]
+   [":Arith" ":mul" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":mul" ":ratio" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":ratio" ":double"]
+   [":Arith" ":mul" ":bigint" ":double" ":double"]
+   [":Arith" ":mul" ":double" ":bigint" ":double"]
+   ;; div: of longs, the one value-dependent result (§3a)
+   [":Arith" ":div" ":long" ":long" "[:or :long :ratio]"]
+   [":Arith" ":div" ":double" ":double" ":double"]
+   [":Arith" ":div" ":long" ":double" ":double"]
+   [":Arith" ":div" ":double" ":long" ":double"]
+   [":Arith" ":div" ":bigint" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigint" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":long" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":div" ":bigdec" ":long" ":bigdec"]
+   [":Arith" ":div" ":long" ":bigdec" ":bigdec"]
+   [":Arith" ":div" ":ratio" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":long" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":long" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":div" ":ratio" ":double" ":double"]
+   [":Arith" ":div" ":double" ":ratio" ":double"]
+   ;; quot / rem / mod: :long of longs, :double if either operand is a double (§2.4)
+   [":Arith" ":quot" ":long" ":long" ":long"]
+   [":Arith" ":quot" ":double" ":double" ":double"]
+   [":Arith" ":quot" ":long" ":double" ":double"]
+   [":Arith" ":quot" ":double" ":long" ":double"]
+   [":Arith" ":quot" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":quot" ":bigint" ":long" ":bigint"]
+   [":Arith" ":quot" ":long" ":bigint" ":bigint"]
+   [":Arith" ":rem" ":long" ":long" ":long"]
+   [":Arith" ":rem" ":double" ":double" ":double"]
+   [":Arith" ":rem" ":long" ":double" ":double"]
+   [":Arith" ":rem" ":double" ":long" ":double"]
+   [":Arith" ":rem" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":rem" ":bigint" ":long" ":bigint"]
+   [":Arith" ":rem" ":long" ":bigint" ":bigint"]
+   [":Arith" ":mod" ":long" ":long" ":long"]
+   [":Arith" ":mod" ":double" ":double" ":double"]
+   [":Arith" ":mod" ":long" ":double" ":double"]
+   [":Arith" ":mod" ":double" ":long" ":double"]
+   [":Arith" ":mod" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":mod" ":bigint" ":long" ":bigint"]
+   [":Arith" ":mod" ":long" ":bigint" ":bigint"]
+   ;; max / min: the answer is one of the operands — same types give that type,
+   ;; different ground types give their union (the :long / :double row is §2.4's)
+   [":Arith" ":max" ":long" ":long" ":long"]
+   [":Arith" ":max" ":double" ":double" ":double"]
+   [":Arith" ":max" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":max" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":max" ":ratio" ":ratio" ":ratio"]
+   [":Arith" ":max" ":long" ":double" "[:or :double :long]"]
+   [":Arith" ":max" ":double" ":long" "[:or :double :long]"]
+   [":Arith" ":max" ":long" ":bigint" "[:or :bigint :long]"]
+   [":Arith" ":max" ":bigint" ":long" "[:or :bigint :long]"]
+   [":Arith" ":max" ":long" ":bigdec" "[:or :bigdec :long]"]
+   [":Arith" ":max" ":bigdec" ":long" "[:or :bigdec :long]"]
+   [":Arith" ":max" ":long" ":ratio" "[:or :long :ratio]"]
+   [":Arith" ":max" ":ratio" ":long" "[:or :long :ratio]"]
+   [":Arith" ":max" ":double" ":bigint" "[:or :bigint :double]"]
+   [":Arith" ":max" ":bigint" ":double" "[:or :bigint :double]"]
+   [":Arith" ":max" ":double" ":bigdec" "[:or :bigdec :double]"]
+   [":Arith" ":max" ":bigdec" ":double" "[:or :bigdec :double]"]
+   [":Arith" ":max" ":double" ":ratio" "[:or :double :ratio]"]
+   [":Arith" ":max" ":ratio" ":double" "[:or :double :ratio]"]
+   [":Arith" ":max" ":bigint" ":bigdec" "[:or :bigdec :bigint]"]
+   [":Arith" ":max" ":bigdec" ":bigint" "[:or :bigdec :bigint]"]
+   [":Arith" ":max" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":max" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":max" ":bigdec" ":ratio" "[:or :bigdec :ratio]"]
+   [":Arith" ":max" ":ratio" ":bigdec" "[:or :bigdec :ratio]"]
+   [":Arith" ":min" ":long" ":long" ":long"]
+   [":Arith" ":min" ":double" ":double" ":double"]
+   [":Arith" ":min" ":bigint" ":bigint" ":bigint"]
+   [":Arith" ":min" ":bigdec" ":bigdec" ":bigdec"]
+   [":Arith" ":min" ":ratio" ":ratio" ":ratio"]
+   [":Arith" ":min" ":long" ":double" "[:or :double :long]"]
+   [":Arith" ":min" ":double" ":long" "[:or :double :long]"]
+   [":Arith" ":min" ":long" ":bigint" "[:or :bigint :long]"]
+   [":Arith" ":min" ":bigint" ":long" "[:or :bigint :long]"]
+   [":Arith" ":min" ":long" ":bigdec" "[:or :bigdec :long]"]
+   [":Arith" ":min" ":bigdec" ":long" "[:or :bigdec :long]"]
+   [":Arith" ":min" ":long" ":ratio" "[:or :long :ratio]"]
+   [":Arith" ":min" ":ratio" ":long" "[:or :long :ratio]"]
+   [":Arith" ":min" ":double" ":bigint" "[:or :bigint :double]"]
+   [":Arith" ":min" ":bigint" ":double" "[:or :bigint :double]"]
+   [":Arith" ":min" ":double" ":bigdec" "[:or :bigdec :double]"]
+   [":Arith" ":min" ":bigdec" ":double" "[:or :bigdec :double]"]
+   [":Arith" ":min" ":double" ":ratio" "[:or :double :ratio]"]
+   [":Arith" ":min" ":ratio" ":double" "[:or :double :ratio]"]
+   [":Arith" ":min" ":bigint" ":bigdec" "[:or :bigdec :bigint]"]
+   [":Arith" ":min" ":bigdec" ":bigint" "[:or :bigdec :bigint]"]
+   [":Arith" ":min" ":bigint" ":ratio" "[:or :bigint :ratio]"]
+   [":Arith" ":min" ":ratio" ":bigint" "[:or :bigint :ratio]"]
+   [":Arith" ":min" ":bigdec" ":ratio" "[:or :bigdec :ratio]"]
+   [":Arith" ":min" ":ratio" ":bigdec" "[:or :bigdec :ratio]"]
+   ;; inc / dec / neg (unary)
+   ;; :Num
+   [":Num" ":long"]
+   [":Num" ":double"]
+   [":Num" ":bigint"]
+   [":Num" ":bigdec"]
+   [":Num" ":ratio"]
+   ;; :Counted — :nil, every collection constructor, :string, :tuple, :named (§2.4)
+   [":Counted" ":nil"]
+   [":Counted" ":string"]
+   [":Counted" "[:vec t0]"]
+   [":Counted" "[:list t0]"]
+   [":Counted" "[:seq t0]"]
+   [":Counted" "[:lazy t0]"]
+   [":Counted" "[:range t0]"]
+   [":Counted" "[:set t0]"]
+   [":Counted" "[:sorted-set t0]"]
+   [":Counted" "[:map t0 t1]"]
+   [":Counted" "[:sorted-map t0 t1]"]
+   [":Counted" "[:tuple t0]"]
+   [":Counted" "[:named t0]"]
+   [":Counted" "[:array t0]"]
+   ;; :Seqable — [pred in-pattern element]
+   [":Seqable" "[:vec t0]" "t0"]
+   [":Seqable" "[:list t0]" "t0"]
+   [":Seqable" "[:seq t0]" "t0"]
+   [":Seqable" "[:lazy t0]" "t0"]
+   [":Seqable" "[:set t0]" "t0"]
+   [":Seqable" "[:sorted-set t0]" "t0"]
+   [":Seqable" "[:range t0]" "t0"]
+   [":Seqable" "[:array t0]" "t0"]
+   [":Seqable" "[:map t0 t1]" "[:tuple t0 t1]"]
+   [":Seqable" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
+   [":Seqable" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Seqable" ":string" ":char"]
+   [":Seqable" ":nil" ":none"]
+   ;; :Reducible — the fold's element, as :Seqable's rows
+   [":Reducible" "[:vec t0]" "t0"]
+   [":Reducible" "[:list t0]" "t0"]
+   [":Reducible" "[:seq t0]" "t0"]
+   [":Reducible" "[:lazy t0]" "t0"]
+   [":Reducible" "[:set t0]" "t0"]
+   [":Reducible" "[:sorted-set t0]" "t0"]
+   [":Reducible" "[:range t0]" "t0"]
+   [":Reducible" "[:array t0]" "t0"]
+   [":Reducible" "[:map t0 t1]" "[:tuple t0 t1]"]
+   [":Reducible" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
+   [":Reducible" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Reducible" ":string" ":char"]
+   [":Reducible" ":nil" ":none"]
+   ;; :Associative — [pred coll key val]
+   [":Associative" "[:map t0 t1]" "t0" "t1"]
+   [":Associative" "[:sorted-map t0 t1]" "t0" "t1"]
+   [":Associative" "[:named t0]" ":keyword" "t0"]
+   [":Associative" "[:vec t0]" ":long" "t0"]
+   [":Associative" ":nil" "t0" "t1"]
+   ;; :Conj — [pred coll-pattern x-pattern out]; an :or over substituted patterns in the
+   ;; output is finished by ty-join at solve time (§2.4's e⊔x)
+   [":Conj" "[:vec t0]" "t1" "[:vec [:or t0 t1]]"]
+   [":Conj" "[:list t0]" "t1" "[:list [:or t0 t1]]"]
+   [":Conj" "[:set t0]" "t1" "[:set [:or t0 t1]]"]
+   [":Conj" "[:sorted-set t0]" "t1" "[:sorted-set [:or t0 t1]]"]
+   [":Conj" "[:tuple t0]" "t1" "[:vec [:or t0 t1]]"]
+   [":Conj" ":nil" "t0" "[:list t0]"]
+   [":Conj" "[:map t0 t1]" "[:tuple t2 t3]" "[:map [:or t0 t2] [:or t1 t3]]"]
+   [":Conj" "[:seq t0]" "t1" "[:list [:or t0 t1]]"]
+   [":Conj" "[:lazy t0]" "t1" "[:list [:or t0 t1]]"]
+   ;; :Get — [pred coll-pattern key-pattern out]; the :named literal-key cases are structural
+   [":Get" "[:map t0 t1]" "t2" "[:or :nil t1]"]
+   [":Get" "[:sorted-map t0 t1]" "t2" "[:or :nil t1]"]
+   [":Get" "[:vec t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:tuple t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:array t0]" ":long" "[:or :nil t0]"]
+   [":Get" "[:set t0]" "t1" "[:or :nil t0]"]
+   [":Get" "[:sorted-set t0]" "t1" "[:or :nil t0]"]
+   [":Get" ":nil" "t0" ":nil"]
+   [":Get" ":string" ":long" "[:or :char :nil]"]
+   ;; :Assoc — [pred coll-pattern key-pattern val-pattern out]; :named literal-key is structural
+   [":Assoc" "[:map t0 t1]" "t2" "t3" "[:map [:or t0 t2] [:or t1 t3]]"]
+   [":Assoc" "[:sorted-map t0 t1]" "t2" "t3" "[:sorted-map [:or t0 t2] [:or t1 t3]]"]
+   [":Assoc" "[:vec t0]" ":long" "t1" "[:vec [:or t0 t1]]"]
+   [":Assoc" "[:tuple t0]" ":long" "t1" "[:vec [:or t0 t1]]"]
+   [":Assoc" ":nil" "t0" "t1" "[:map t0 t1]"]
+   ;; :Dissoc — [pred coll-pattern key-pattern out]
+   [":Dissoc" "[:map t0 t1]" "t2" "[:map t0 t1]"]
+   [":Dissoc" "[:sorted-map t0 t1]" "t2" "[:sorted-map t0 t1]"]
+   [":Dissoc" ":nil" "t0" ":nil"]])
