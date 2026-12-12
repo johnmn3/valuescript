@@ -1327,3 +1327,80 @@ compile; the section exactly as in the tree, lines 7550–9733):
   (1.14 a call), not 11 (the 1.57 of its visible names). analyzer.vs fell by 70, expected 65 to 104, at 1.08 a call.
 - **Unlike §20 and §26, no other name rose.** Each file's fall equals its batch names' count exactly (core.vs 3,992 −
   31 = 3,961; reader.vs 151 − 30 = 121; analyzer.vs 4,428 − 70 = 4,358).
+
+## 28. A tenth batch: 31 vs.core leaves, and class 2's 3-operand defaults
+
+Source only, as §17 to §27. The spec's 12:53 AM ET amendment (`2faa4bd53`, committed 12:54:07 AM) held the expected
+delta before the source edit; the rows, the class 2 change and the pins are `0e1cb6728`; the default pin's correction
+is `05317b7af`.
+
+**Where the names came from.** r17's answer showed core.vs's 30 most-read unknown callees. r18 (12:46–12:51 AM ET, 320
+s, no source change; scratch helper `eo-unk-slice`) listed ranks 31–130 under the 211-row roster. The batch keeps the
+names with no corpus definition (core.vs's `declare` lines aside) and a `prog:vs.core/` export or a ground row in
+program_runtime.vs, and classes each as the core fn of the same shape (`eo-core-class`, analyzer.vs:8139):
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `num-gt`, `num-le` | :4657-4658 `$pcmpf` | `num-lt` (a row) |
+| 1 | `num-bor`, `num-shl` | :4699, :4702 `$n_bitop` | `num-band` (a row), `bit-or` |
+| 1 | `rt-addr`, `rt-blob-off` | :33338 `cbox_i32 x`; :31309 a string's bytes offset | a number |
+| 1 | `rt-int` | :29897 the number, or a new one | `int` |
+| 1 | `rt-state-fcount`, `vector-count` | :33453 `$fc`; ground row `k7cnt` | `rt-fc`, `count` |
+| 1 | `rt-map-has?` | :30131 `$k7kp` | `contains?` |
+| 2 | `vector-nth-arm` | `k7vnth2` / `k7vnth3` (:10474-10498): an element of a kernel vector; the 3-operand form answers `nf` past the end | `nth` |
+| 2 | `rt-hm-get3`, `hash-map-get-arm` | :30547; `k7_hmget`: a value, or `nf` on a miss | `get` |
+| 2 | `rt-clo-name` | :30288 the closure's name slot, or nil | a part |
+| 2 | `rt-aget1` | `aget1` (:12193): an element, nil past the end | `aget` (a row) |
+| 3 | `rt-xf-new` | :30198 a new 24-byte block holding its argument (`tally_hold a`) | a new block holding its args |
+| 3 | `rt-vfn` | :26244 `vfn_new f nf`, a new fn object holding its fn | as above |
+| 3 | `rt-setof`, `rt-vslice` | :30468 `setof`; :30738 `pg_vec_slice` | `set`, `subvec` |
+| 4 | `rt-map-assoc`, `rt-map-dissoc`, `rt-set-assoc`, `rt-vconj-lin`, `rt-lconj`, `rt-transient` | :30013, :31580, :30000, :30467, :29990, :30528 | `assoc`, `dissoc`, `conj`, `transient` |
+| 6 | `rt-xf-new-n`, `rt-cs-split`, `rt-byte`, `rt-acc-sized` | new blocks from reads | `str`-like |
+| 13 | `rt-atom-write!` | `kwrite` (:21451): the atom's cell written by CAS, the new value held first; it answers the displaced value, already dropped, which no call site reads | `reset!` |
+| 29 | `rt-stream-set!` | :92194 a slot written under the store rule, the value answered | `rt-acc-set` (a row) |
+
+**The class 2 change.** Class 2 joins a third-argument default into the result for `get`, `nth` and `get-in` alone
+(analyzer.vs, `eo-class-call`'s `dflt`). `vector-nth-arm`, `rt-hm-get3` and `hash-map-get-arm` answer their third
+argument on a miss, so the condition names them too. Without it, their rows would say the result is only a part of
+argument 0, and a caller could treat the default as still its own.
+
+**Not rows, read:** `js/kr.runtime_deref` (a `js/` name: interop, unknown by the resolution rule); `cons-cell` (a host
+stub of `.unresolved-callees`, core.vs:2148-2150, no body); `rt-atom-mark!` (a tally scope keep), `rt-atom-retire!`,
+`rt-kstat-free` (a `free_block_off`) and `rt-epoch-pin` (the tally's pin) — ownership describes the tally's holds and
+drops and does not restate them; `rt-var-named`, `rt-var-get`, `rt-var-root`, `rt-dyn`, `rt-var-flags` (the var
+registry or a var's own words, as `rt-var-find`); `rt-bytes` (it answers an argument when the other is empty, else a
+new string); `rt-root-with-meta` (no core class for `with-meta`); `rt-try0` (a call inside a catch, which class 17 does
+not read); `strict-equal?` and core.vs's other `defn`s below their callers (forward references).
+
+**The session check** (`session-roster242.txt`; one fresh session, 12:56:00–1:02:47 AM ET, rc 0, 407 s, no native
+compile; the section exactly as in the tree, lines 7550–9765):
+
+- effect rows 13 deftests / 196 assertions (the roster's 65), ownership 6 / 35, the cell map's 9: **239 passed, 1
+  failed**, no E row. The failure was the `vn3` pin, `(vs.core/vector-nth-arm v i d)`: expected `effect 3 -` · `own 3
+  b,b,b -> shared`, measured `effect 3 -` · `own 3 b,b,c -> shared`. The result, `shared` (a part of argument 0 joined
+  with argument 2), is the class 2 change; without it the line reads `alias:0.*`. The default's mode was my error: a
+  parameter the answer may be whole is consumed (`eo-fate!`, analyzer.vs:7842), as `ident`'s pin holds
+  (u3_ownership_test.vs:51, `{:params [:consumed] …}`). The pin now says `b,b,c` (`05317b7af`). The other four new
+  pins held as written: `num-gt` `effect 2 -` · `own 2 b,b -> scalar`; `rt-map-assoc` `effect 3 alloc` · `own 3
+  c,c,c -> reuse:0`; `rt-stream-set!` `effect 3 write-cell w:p0` · `own 3 b,b,s -> alias:2`; `rt-atom-write!` `effect
+  2 write-cell w:p0` · `own 2 b,s -> alias:0.@`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 211 → 242 rows | 3,961 → **3,592** | 889 → 858 | 2,381 → **2,338** of 2,837 | 432 → **474** | 407 → 373 |
+| macros.vs as `vs.macros` | 166 → **165** | 70 → 69 | 435 → 434 of 633 | 197 → 198 | 22 → 22 |
+| reader.vs, analyzer.vs (no call of any of them) | 121, 4,358: unchanged | 72, 612 | 52, 997 | 26, 455 | 4, 69 |
+
+- **The names, counted exactly** (`eo-unk-count`, before → after, in core.vs): `rt-atom-write!` 23, `vector-nth-arm`
+  20, `rt-xf-new` 20, `rt-vfn` 19, `rt-setof` 19, `rt-vslice` 16, `rt-cs-split` 16, `num-gt` 15, `rt-addr` 15,
+  `rt-hm-get3` 15, `rt-map-assoc` 14, `rt-vconj-lin` 14, `rt-int` 12, `rt-clo-name` 12, `rt-map-dissoc` 12,
+  `rt-state-fcount` 11, `num-bor` 10, `rt-byte` 10, `num-le` 9, `num-shl` 9, `rt-acc-sized` 9, `rt-map-has?` 8,
+  `rt-blob-off` 8, `vector-count` 8, `hash-map-get-arm` 8, `rt-set-assoc` 8, `rt-stream-set!` 8, `rt-aget1` 7,
+  `rt-lconj` 7, `rt-transient` 7, `rt-xf-new-n` 2: 371 → 0. In macros.vs, `rt-map-assoc` 1 → 0; its two `rt-addr`
+  calls read 0 before (no call of either spelling was recorded as unknown).
+- **Against the expectation, core.vs fell by 369**, expected about 371 and no less than 359: under by 2. The 31 names
+  read the 371 expected (the 369 r17 and r18 showed, `rt-xf-new-n` 2), and the other names rose by 2 net
+  (`num-equals` 130 → 127; the rest are below the answer's cut). macros.vs fell by 1, expected about 3: over by 2, as
+  its `rt-addr` calls were never unknown.
