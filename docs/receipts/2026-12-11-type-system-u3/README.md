@@ -710,3 +710,80 @@ the `ses_span_ins` fix is in a landed pair); steps 4–11 wait for unit 1's prob
 cursor leaves (234 of its 417 unknown calls) need a reading this roster has no class for — a cursor's position read
 and moved as a cell of its first argument, and `reader-error!`'s throw — and core.vs's next names (`num-mul`,
 `rt-seqkind`, `rt-hof-len`, `rt-seqn`, `rt-accvec`, `rt-str?`, `rt-num`, …), each from its export when it is declared.
+
+## 18. reader.vs's cursor leaves: 12 rows, five readings, what they move
+
+Source only, as §17 (no harvest; steps 4–11 wait for unit 1's probe pair — origin/ts/unit-1 moved to its step 3,
+`143853eb217`, at 9:29 PM ET, and has no pair). These are §3 step 2's other open rows: reader.vs's cursor leaves,
+234 of its 417 unknown calls in §14's scan. A trial merge of `ts/unit-1` (143853eb217) into this branch is clean
+(`git merge-tree --write-tree`: no conflicted file).
+
+**Why a cursor is a cell.** `runtime_cursor_advance` (runtime.vs:705) and `runtime_cursor_advance_byte` (:770) store
+the cursor's position (+16), line (+20) and column (+24) in place — "MUTATES pos/line/col IN PLACE (the
+transient-exception write)" — and every peek reads the position. That is §2.1's "a `^:mutable` field's `set!`", so a
+leaf that reads the position reads the cell its first argument is, and one that moves it writes that cell. No cursor
+op stores the input (+28) after `runtime_make_reader` (:646) builds the cursor.
+
+**What each row was declared from** (the ground row binds the `vs.reader/` spelling, program_runtime.vs:96611-96827;
+the body is the op it names):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 16, a cell the frame made | `make-reader` | ground row :96802 → `$mkr2` :871 → `runtime_make_reader`: a new cursor holding its input |
+| 23, the cell read, a scalar out | `cursor-pos`, `cursor-peek-byte`, `cursor-at-end?` | :96617 → `$cpos` :902 (the position, `cbox_i32`); :96616 / :96801 → `$cpb1` / `$cpb2` :885 (`runtime_cursor_peek_byte` :758, "Pure read"); :96613 → `$cae` :895 → `runtime_cursor_at_end_p` :675 |
+| 24, the cell moved, a scalar out | `cursor-advance-byte` | :96612 → `$cab` :889 → `runtime_cursor_advance_byte` :770: the byte, or -1 at the end without a store |
+| 25, the cell read, a new block out | `cursor-peek`, `cursor-loc` | :96615 → `$cpk` :893 → `runtime_cursor_peek` :689 (a new 1-char string, or a NIL block); :96614 → `$cloc` :899 (nil when no compile records locations, else `runtime_cursor_loc` :724's new `[line col]`) |
+| 26, the cell moved, a new block out | `cursor-advance` | :96611 → `$cadv` :891 → `runtime_cursor_advance` :705: a new 1-char string |
+| 27, an error built and thrown | `reader-error!`, `eof-error!`, `eof-error-after-hash!` | :96813, :96814, :96751 → `$rerr` :91089, `$reof` :91091, `$reofh` :91099 → `$rdr_throw` :91074: an ex-info of the message and a map of the reader's line and column (`passoc`), thrown (`pthrow_str`) |
+| 6, a new block from reads | `cursor-slice` | :96827 → `$csl` :907: a new string leaf of the input's bytes [s, e) |
+
+Not a row: `make-reader-all` (:96803 → `$mkra2`, which also empties the reader's symbol-meta table, `tbl_clear 456`:
+a cell no name of §2.1 reaches).
+
+The five readings (23–27) are `eo-class-call` arms that only these rows reach; `eo-core-class` has no name in them.
+A move records the write alone, as `swap!` does (`eo-swap`). 27 answers nothing, as `throw` does, and keeps its
+other arguments in the thrown value (`eo-args-escape`).
+
+The rows and pins are in `a7e48e6d6` (pushed before this check finished, its message saying so); this section and
+`session-roster79.txt` are the check.
+
+**The session check** (`session-roster79.txt`; one fresh session, 9:33:13–9:40:23 PM ET, rc 0, 430 s, no native
+compile; the section exactly as in the tree, lines 7550–9588, 213 forms, plus §10's shims):
+
+- effect rows 13 deftests / 160 assertions (14, 5, 6, 8, 6, 2, 38, 4, 36, 4, 29, 5, 3), ownership 6 / 30, the cell
+  map's `the-modi-state-is-local` 9: **199 passed, 0 failed**, no E row.
+- the seven new assertions were written before the run and held as written:
+
+  | definition | what is asserted |
+  |---|---|
+  | `(defn pos-of [r] (vs.reader/cursor-pos r))` | `effect 1 read-cell r:p0` · `own 1 b -> scalar` |
+  | `(defn step [r] (vs.reader/cursor-advance-byte r))` | `effect 1 write-cell w:p0` · `own 1 b -> scalar` |
+  | `(defn ch [r] (vs.reader/cursor-advance r))` | `effect 1 alloc,write-cell w:p0` · `own 1 b -> fresh` |
+  | `(defn cut [r a b] (vs.reader/cursor-slice r a b))` | `effect 3 alloc` · `own 3 b,b,b -> fresh` |
+  | `(defn bad [r m] (vs.reader/reader-error! r m))` | `effect 2 alloc,read-cell,throw r:p0`; params `[:borrowed :shared]` |
+  | `(defn first-byte [s] (let [r (vs.reader/make-reader s nil)] (vs.reader/cursor-peek-byte r)))` | `effect 1 alloc` · `own 1 b -> scalar`: the reader the frame made is read and dropped there, so its read is masked (§2.1) and `s`, which only the reader holds, stays borrowed |
+
+**What they move** (the same four inputs; reader.vs before and after in this session, the other three against
+`session-roster67.txt`'s 67-row scans):
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| reader.vs, 67 → 79 rows | 417 → **160** | 91 → 79 | 77 → **57** of 115 | 24 → 24 |
+| analyzer.vs (33b8180c6) | 4,460 → 4,438 | 624 → 621 | 1,019 → 1,006 of 1,519 | 444 → 446 |
+| macros.vs | 173 → 172 | 75 → 74 | 435 → 435 of 633 | 197 → 197 |
+| core.vs as `vs.core` | 7,284 → 7,284 | 1,004 | 2,622 of 2,837 | 203 |
+
+- **Against the expectation** (spec header, written before the run: "fall by at least 247"): reader.vs fell by 257,
+  inside the bound. All twelve names left the list (distinct 91 → 79): the ten the before list prints account for
+  255 (`cursor-pos` 62, `cursor-peek-byte` 55, `cursor-advance-byte` 54, `reader-error!` 41, `cursor-slice` 22,
+  `cursor-advance` 7, `cursor-at-end?` 6, `cursor-peek` 3, `eof-error!` 3, `make-reader` 2), and the other 2 are
+  `cursor-loc`'s and `eof-error-after-hash!`'s, which it does not print.
+- "pure" did not rise in reader.vs, as the header said it would not: the entries these calls made `any` now read a
+  cell or throw, so they project "impure". The scan's "top" column (`any` alone, no cell, a shared result) fell
+  16 → 4.
+- analyzer.vs and macros.vs move by their own qualified `vs.reader/` calls; which ones was not printed (their top
+  names are unchanged).
+
+**Not done, and blocked.** As §17. reader.vs's 160 left are names this unit has not read (`reader-keyword` 12,
+`rt-char-of-code` 9, `skip-sentinel?` 8, `reader-array?` 8, …) and `make-reader-all` (not a row); core.vs's next
+names are §17's.

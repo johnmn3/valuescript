@@ -1,0 +1,89 @@
+# The roster at 79 rows (reader.vs's cursor leaves added), checked in one fresh dev-image session. 2026-12-11,
+# 9:33:13-9:40:23 PM ET: rc=0 wall=430s (no native compile: the dev image's module was the one session-roster67.txt's run built, loaded by dlopen).
+# Tree: ts/unit-3 at a7e48e6d6 (the section is src/vs/analyzer.vs lines 7550-9588, 213 forms).
+# Image and command: session-roster67.txt's; 331 framed `eval` requests; the same four scan inputs.
+# eic67.vs is eo-intrinsic-class as committed at c532949d3 (67 rows); eic79.vs is a7e48e6d6's (79 rows). The
+# section loaded is a7e48e6d6's, so eo-class-call already has the five cursor readings when the 67-row roster is
+# scanned; no 67-row row reaches them. reader.vs is scanned before and after the new rows; macros.vs, core.vs (as
+# vs.core) and analyzer.vs after, against session-roster67.txt's 67-row scans of the same inputs.
+# The session caps an answer near 700 bytes: the UNK lists are cut by the session, not here. No E row.
+
+## 1. requests after the section (each line one eval; `ns X` is (in-ns 'X); `forms F` is one eval per top-level form)
+forms shim.vs
+forms eo4b.vs
+forms eo5.vs
+forms eic67.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/reader.vs" "vs.reader"))
+raw (eo-unk-top 30)
+forms eic79.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/reader.vs" "vs.reader"))
+raw (eo-unk-top 30)
+raw (reset! eo-table nil)
+forms t/eff.vs
+raw (do (representative-rows) (tsh-report "representative-rows"))
+raw (do (cells-through-params-and-vars) (tsh-report "cells-through-params-and-vars"))
+raw (do (latent-rows-instantiate-at-the-call) (tsh-report "latent-rows-instantiate-at-the-call"))
+raw (do (unknown-callees-are-any) (tsh-report "unknown-callees-are-any"))
+raw (do (a-frame-local-cell-is-masked) (tsh-report "a-frame-local-cell-is-masked"))
+raw (do (multi-arity-rows-are-per-arity) (tsh-report "multi-arity-rows-are-per-arity"))
+raw (do (the-gates-answers-are-reproduced) (tsh-report "the-gates-answers-are-reproduced"))
+raw (do (the-deliberate-differences) (tsh-report "the-deliberate-differences"))
+raw (do (summary-lines-round-trip) (tsh-report "summary-lines-round-trip"))
+raw (do (the-line-text-is-fixed) (tsh-report "the-line-text-is-fixed"))
+raw (do (the-intrinsic-roster) (tsh-report "the-intrinsic-roster"))
+raw (do (a-bare-leaf-reads-its-namespaces-row) (tsh-report "a-bare-leaf-reads-its-namespaces-row"))
+raw (do (a-bare-core-leaf-reads-vs-cores-row) (tsh-report "a-bare-core-leaf-reads-vs-cores-row"))
+raw (str "TABLE-NIL " (nil? (deref an/eo-table)))
+forms t/own.vs
+raw (do (param-modes-and-results) (tsh-report "param-modes-and-results"))
+raw (do (a-recursive-group-reaches-a-fixed-point) (tsh-report "a-recursive-group-reaches-a-fixed-point"))
+raw (do (binding-classes) (tsh-report "binding-classes"))
+raw (do (a-returned-binding-makes-a-fresh-result) (tsh-report "a-returned-binding-makes-a-fresh-result"))
+raw (do (own-of-and-param-use) (tsh-report "own-of-and-param-use"))
+raw (do (every-fn-answers-clojures) (tsh-report "every-fn-answers-clojures"))
+forms t/cm_pre.vs
+forms t/cm.vs	(def modi-src	;; the relative pin
+raw (do (the-modi-state-is-local) (tsh-report "the-modi-state-is-local"))
+raw (str (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/step")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/modi-shape")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/new-st")) (an/
+ns vs.analyzer
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/macros.vs" "vs.macros"))
+raw (eo-unk-top 14)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 12)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/analyzer.vs" "vs.analyzer"))
+raw (eo-unk-top 12)
+
+## 2. answers (every answer that is not a bare `-`)
+R 227  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+R 241 SCAN vs.reader forms=127 defs=123 fns=115 entries=115 any=77 top=16 pure=24 ms=2164 slowest=vs.reader/vs-cond-read-select:155ms
+R 242 UNK total=417 distinct=91 cursor-pos×62 cursor-peek-byte×55 cursor-advance-byte×54 reader-error!×41 cursor-slice×22 reader-keyword×12 rt-char-of-code×9 skip-sentinel?×8 reader-array?×8 cursor-advance×7 eof-sentinel?×6 cursor-at-end?×6 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 vs-read-form×4 prog-h-throwable×4 int-max×4 splice-wrap×4 cursor-peek×3 eof-error!×3 bigint-literal×3 js-nan?×3 rt-int-token×3 js-string?×3 make-reader×2 splice-marker?×2 splice-unwrap×2 vs-read-meta×2 reader-wrap-symbol×2
+R 244 SCAN vs.reader forms=127 defs=123 fns=115 entries=115 any=57 top=4 pure=24 ms=2161 slowest=vs.reader/vs-cond-read-select:160ms
+R 245 UNK total=160 distinct=79 reader-keyword×12 rt-char-of-code×9 skip-sentinel?×8 reader-array?×8 eof-sentinel?×6 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 vs-read-form×4 prog-h-throwable×4 int-max×4 splice-wrap×4 bigint-literal×3 js-nan?×3 rt-int-token×3 js-string?×3 splice-marker?×2 splice-unwrap×2 vs-read-meta×2 reader-wrap-symbol×2 decimal-to-double×2 rt-radix-token×2 vs-advance-n×2 float-infinity×2 float-neg-infinity×2 float-nan×2 vs-read-all×1 make-reader-all×1 eof-sentinel×1 vs-read-list×1
+R 275 representative-rows: 14 passed, 0 failed []
+R 276 cells-through-params-and-vars: 5 passed, 0 failed []
+R 277 latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+R 278 unknown-callees-are-any: 8 passed, 0 failed []
+R 279 a-frame-local-cell-is-masked: 6 passed, 0 failed []
+R 280 multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+R 281 the-gates-answers-are-reproduced: 38 passed, 0 failed []
+R 282 the-deliberate-differences: 4 passed, 0 failed []
+R 283 summary-lines-round-trip: 36 passed, 0 failed []
+R 284 the-line-text-is-fixed: 4 passed, 0 failed []
+R 285 the-intrinsic-roster: 29 passed, 0 failed []
+R 286 a-bare-leaf-reads-its-namespaces-row: 5 passed, 0 failed []
+R 287 a-bare-core-leaf-reads-vs-cores-row: 3 passed, 0 failed []
+R 288 TABLE-NIL true
+R 309 param-modes-and-results: 8 passed, 0 failed []
+R 310 a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+R 311 binding-classes: 9 passed, 0 failed []
+R 312 a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+R 313 own-of-and-param-use: 5 passed, 0 failed []
+R 314 every-fn-answers-clojures: 6 passed, 0 failed []
+R 323 the-modi-state-is-local: 9 passed, 0 failed []
+R 324 ["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]
+R 326 SCAN vs.macros forms=645 defs=633 fns=630 entries=633 any=435 top=22 pure=197 ms=24493 slowest=vs.macros/expand-by-name:819ms
+R 327 UNK total=172 distinct=74 -f1-recur×13 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 aget×6 Object.is×4 isNumberForm×4 -make-map×4 rt-reader-meta-form×4 -val-eq×3 keyword×3 Number.isFinite×3
+R 328 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2622 top=607 pure=203 ms=46431 slowest=vs.core/prog-h-xfc-sum:370ms
+R 329 UNK total=7284 distinct=1004 prog-h-throwable×202 __vs-strConcat×133 num-equals×131 rt-var-find×120 aget×115 i32×94 alength×77 num-mul×77 rt-seqkind×76 frame-slot-offset×75 rt-hof-len×75 rt-var-set!×75
+R 330 SCAN vs.analyzer forms=1661 defs=1599 fns=1519 entries=1519 any=1006 top=71 pure=446 ms=86530 slowest=vs.analyzer/vs-analyze:8905ms
+R 331 UNK total=4438 distinct=621 accumulator-2×518 accumulator-3×418 accumulator-4×244 accumulator-push×217 accumulator-1×212 vs-analyze×144 wit-name×139 nsc-name×108 nsc-defs-has?×79 __vs-jsConcat×67 wit-kind×60 add-binding-locals×47
