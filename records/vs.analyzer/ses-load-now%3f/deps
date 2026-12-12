@@ -11,6 +11,8 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+vs.analyzer/f1-meta-rebind?
+vs.analyzer/reader-symbol-meta-form
 vs.analyzer/ses-class-decl?
 vs.analyzer/ses-def-cell-head?
 vs.analyzer/ses-file-work?
