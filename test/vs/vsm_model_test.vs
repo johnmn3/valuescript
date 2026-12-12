@@ -8,8 +8,8 @@
    cbox_i32 / mk_lng), a long add wraps (i64.add) and throws nothing, quot by zero throws, a long division that does not divide is a Ratio. THE TALLY
    (docs/memory-model.md §THE TALLY, L24): a let-bound literal is freed at its fn body's toss and a returned one survives
    it. A type error is `stuck`, never `done`. NEGATIVE: what the model does not cover answers no claim (`noclaim` /
-   `timeout`), never a value. The last deftest pins the runner to the kernel: one closed evaluation, stated as an Eq of
-   kernel terms and proved by rfl."
+   `timeout`), never a value. A map key's hash is the kernel's own, byte for byte. The last deftest pins the runner to
+   the kernel: one closed evaluation, stated as an Eq of kernel terms and proved by rfl."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.vsm.kernel :as k]
@@ -209,6 +209,26 @@
     (let [r (run [:host "wasi:cli/environment" "get-environment" []] {:host {}})]
       (is (= :noclaim (:ans r)))
       (is (some #(= :host (:ev %)) (:trace r))))))
+
+;; ── maps: a key's hash is the kernel's (§2.3 Maps)
+(defn- nat-list [xs]
+  (reduce (fn [acc x] (app* [:const "List.cons" [[:zero]]] [:const "Nat" []] [:nat x] acc))
+          (app* [:const "List.nil" [[:zero]]] [:const "Nat" []]) (reverse xs)))
+(defn- list-items [l] (loop [l l acc []] (if (= 0 (nth l 0)) acc (recur (nth l 2) (conj acc (long (nth l 1)))))))
+(defn- kernel-hash
+  "the 16 bytes kmap.vs's xxh3_128 writes for the keyword key [1] \":\" text, read back from a string they overwrite"
+  [text]
+  (let [k (vs.core/rt-bytes (vs.core/rt-byte 1) (str ":" text))
+        o (loop [s (vs.core/rt-byte 0) i 1] (if (< i 16) (recur (vs.core/rt-bytes s (vs.core/rt-byte 0)) (inc i)) s))]
+    (vs.core/rt-xxh3-128! (vs.core/rt-blob-off k) (+ 2 (count text)) (vs.core/rt-blob-off o))
+    (let [b (binary o)] (mapv (fn [i] (vs.core/rt-bin-ubyte b i)) (range 16)))))
+(deftest a-keys-hash-is-the-kernels
+  ;; VsM.xxh128 over a keyword's canonical bytes against the kernel's own xxh3_128 (program_runtime.vs rt-xxh3-128!):
+  ;; the three paths a key of 1 to 16 bytes takes (len1to3, len4to8, len9to16)
+  (doseq [text ["a" "k" "ab" "abcde" "abcdef" "ns/name" "abcdefghijklm" "abcdefghijklmn"]]
+    (let [r (vr/value (app* [:const "VsM.xxh128" []] (nat-list (into [1 58] (map int text)))))]
+      (is (= 1 (nth r 0)) text)
+      (is (= (kernel-hash text) (list-items (nth r 1))) text))))
 
 ;; ── the runner and the kernel compute the same answer
 (deftest the-kernel-agrees-with-the-runner
