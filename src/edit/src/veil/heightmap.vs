@@ -8,7 +8,7 @@
    O(log n) for both heightAtLine and lineAtHeight — enabling instant
    viewport calculation even for million-line files.
 
-   Phase 5 of the Veil code editor." {:vs/lang true})
+   Phase 5 of the Veil code editor.")
 
 ;; ── Constants ──────────────────────────────────────────────────────
 
