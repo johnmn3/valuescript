@@ -327,12 +327,13 @@
   (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc3"))))
   ;; the tenth batch: vs.core leaves classed as the core fn of the same shape — a compare, an assoc (as rt-passoc), a
   ;; slot write answering the value (as rt-acc-set), an atom's cell written, and an element read with a default, which
-  ;; joins the default into the answer as get's does
+  ;; joins the default into the answer as get's does (the default is consumed, `c`: a parameter the answer may be
+  ;; whole is, as `ident`'s in u3_ownership_test.vs)
   (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ngt"))))
   (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ma"))))
   (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sts"))))
   (is (= ["effect 2 write-cell w:p0" "own 2 b,s -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aw"))))
-  (is (= ["effect 3 -" "own 3 b,b,b -> shared"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn3"))))
+  (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn3"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
