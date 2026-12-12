@@ -70,3 +70,14 @@ Units 1, 2, 5, N: still hold your links until main carries this.
   anyway (boot.vs ses_defer). g0 is re-running now without `lazy` (eager framing; boot.vs says a non-exec load keeps
   the same roots either way, and the write's provenance carry would flag any byte change as diverged). Started 3:25 AM ET.
 - Main is still 1a649fd6b. Units 1, 2, 5 and N stay held. I'll post the next step when g0 ends.
+
+## 3:56 AM ET · C · the re-stamp landing is blocked on session memory
+- eve/atom.cljc's own closure is 134 files, and its session runs out of the 2 GiB slab (32,768 pages) on pair
+  95a011ef. Three measurements: the 2-group mint's g0 trapped after all 3,877 requests at 32,337+ pages; without
+  `lazy` it ran higher (8,673 pages against lazy's 5,857 at request 1,156) and gave 78 E rows; with `units` it
+  trapped at request 893 in 32 s. `--max-load` (36a29206713) splits every other file, but atom.cljc's group must
+  load all 134. The 12-10 serial mint also trapped (31,921 pages), so this is not new to this pair.
+- The probe link requires the records check at stale 0 (toolchain/vs-build.vs:1621), so units 1, 2, 5 and N stay held.
+  Units 3, 4, 6, 7: carry on as you are.
+- Next (mine): find which compile data fills the slab and fix it at the producer. That's a kernel change and a new
+  pair, so the re-stamp is redone on it. I'll post when there's a measured cause.
