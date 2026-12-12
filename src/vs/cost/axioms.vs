@@ -31,7 +31,8 @@
    The `scope/…` rows are not ops a CIR names: they are what the runtime allocates FOR a call beside the values it
    makes (gap TS-U7.9, §2.4b), and the rules S1-S6 charge them where the construct that makes them runs — a value
    kept into the open scope, a loop's carry scope, the analyzer's in-place builder, its last-use drop and supersession,
-   a number leaving raw flight at the definition's generic entry. Their pins measure the construct compiled.
+   a raw number boxed in the body where it meets a branch that answers a heap value. Their pins measure the
+   construct compiled.
 
    What no row covers, measured 2026-12-11 on the shipped pair and so outside every bound until it has a row or a rule:
    - a `loop` that conj's grows class 15 while it runs (a conj loop of 100,000: 1,560,688 B, released at a later
@@ -43,8 +44,11 @@
      stage cannot serve;
    - a raw number passed as an argument to a call through the callee's generic entry is boxed (not read: unit 2's
      ground, U7 §7 Q10);
-   - the call's own shape: a defn that calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call
-     (not read). vs.cost.pin calls (f a …) from a closure that holds f, which reads 0: that call is what a bound is of."
+   - the call's own shape, a claim covering the body only (U7 §7 Q10, the coordinator's ruling (ii)): a number a
+     definition answers raw is boxed by the generic entry a caller through a fn value goes in by — the harness's
+     row, vs.cost.pin/call-shape, measured with each pin and subtracted, never charged by a rule; and a defn that
+     calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call (not read). vs.cost.pin calls
+     (f a …) from a closure that holds f, which reads only the box: that call is what a bound is of, less its box."
   (:require [clojure.string :as str]
             [vs.meter.schedule :as sched]
             [vs.toolchain.sha256 :as sha256]))
@@ -127,8 +131,8 @@
                       :why "src/vs/analyzer.vs:23195 A1: a let binding a fresh value (a collection literal that is empty or holds a non-constant, a call of a fn with the fresh bit) whose later uses are reads is dropped at its last use, (vs.core/rt-drop-own x): program_runtime.vs:30864 rk_dropown -> retire.vs:827 retire_drop_nodes -> :779 rt_run -> :785 rt_run_body, one sink of class 4 (:791; retire.vs:212 RT_SINK_CLASS, :884 rt_alloc_manual), freed before it returns"}
    ["scope/supersede" []] {:blocks 1 :c15 0 :pin (pin "scope-supersede")
                            :why "src/vs/analyzer.vs:23203 A2: a loop local whose init is fresh and whose recur argument updates it (assoc conj dissoc disj pop) has that argument rewritten to (vs.core/rt-supersede x <arg>): program_runtime.vs:30867 rk_supersede -> retire.vs:835 retire_supersede_nodes -> :779 rt_run, the same one sink, freed; none when old = new or old is no block"}
-   ["scope/box" []] {:blocks 1 :c15 0 :pin (pin "scope-box")
-                     :why "src/vs/kernel/wasm/program_runtime.vs:21809 cbox_i32 (and :21849 box-f64): a number the definition answers from raw flight is boxed at its generic entry, one 32-B block (class 3) outside the permanent boxes of -1024..65535; a caller compiled against the typed entry takes it raw"}})
+   ["scope/box" []] {:blocks 3 :c15 0 :pin (pin "scope-box")
+                     :why "src/vs/jit_wasm.vs:4874 w5-emit-box-local: a raw number one result answers, where another result answers a heap value (a parameter, a vector), is boxed in the body where the branches meet, called by name as through a fn value (U7 5 probe 14: 1 block, class 3, at 70,001). A long that fits 32 bits is r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535 and else 1 block; a wider long is vs.core/rt-lng-bits over r.bi of its two words, 1 block and 1 more, freed, for each word outside -1024..65535, 3 at most; a double is r.bf (:21849 box-f64, cached when integral in [0, 4096)) and vs.core/num-double, 2 at most (U7 5 probes 15-16). A definition every result of which is raw (vs.cost.check raw?) is boxed by the call shape instead, the harness's row vs.cost.pin/call-shape, which no rule charges"}})
 
 (defn row
   "the row of op at these argument representations, or nil"

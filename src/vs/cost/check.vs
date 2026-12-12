@@ -111,10 +111,8 @@
            false))))
 
 (defn- kids [n]                     ;; a node's children in evaluation order (none out of shape: `nodes` refuses it)
-  (when (shape? n)
-    (let [[_ k a b c] n]
-      (case k :let [b c] :if [a b c] :op (drop 4 n) :call (drop 3 n) :recur (drop 2 n)
-              :loop (concat (map second a) [b]) nil))))
+  (when (shape? n) (let [[_ k a b c] n] (case k :let [b c] :if [a b c] :op (drop 4 n) :call (drop 3 n) :recur (drop 2 n)
+                                          :loop (concat (map second a) [b]) nil))))
 
 (defn- nodes
   "the body's nodes in pre-order; refused unless the definition is [0 :defn name [param …] body], every node is in
@@ -185,20 +183,30 @@
   (case k (:const :recur) false :var (not (contains? (:raws ctx) a)) :op (nil? (:answers (axioms/row a b)))
           :call (not= a (:self ctx)) true))
 
-;; ctx and what S1-S6 read off the definition: :held, the parameters and the names an op takes in a handle or as
-;; anything; :raws, those some op takes raw and none holds (no carry slot keeps them); :boxed, the leaves that may
-;; answer the call as a raw number; :heap, whether it may answer a heap value
+;; whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row
+;; answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args — a local bound to a
+;; parameter may answer its box, §5 probes 14-15); a self call answers what the rest do. Its box is the call shape's (§2.7)
+(defn- raw? [c ns body]
+  (let [add (fn [m [nm x]] (update m nm conj x))
+        src (reduce (fn [m [_ k a b]] (case k :let (add m [a b]) :loop (reduce add (reduce add m a)
+                                                                         (mapcat (fn [r] (map (fn [[nm] x] [nm x]) a (drop 2 r))) (recurs b))) m)) {} ns)
+        f (fn f [seen [_ k a b]] (case k :const (integer? a) :op (= "number" (:answers (axioms/row a b)))
+                                   :var (or (contains? seen a) (and (contains? src a) (every? (fn [x] (f (conj seen a) x)) (get src a)))) false))
+        ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self c)))) (leaves body))] (boolean (and (seq ls) (every? (fn [n] (f #{} n)) ls)))))
+;; ctx and what S1-S6 read: :held, the parameters and the names an op takes in a handle or as anything; :raws, those some
+;; op takes raw and none holds; :raw, raw?; :boxed, unless :raw, the leaves that may answer a raw number; :heap
 (defn- facts [ctx ns body]
   (let [at (fn [rs] (set (for [[_ k _ reps & xs] ns :when (= :op k) [r [_ xk nm]] (map vector reps xs)
                                :when (and (contains? rs r) (= :var xk))] nm)))
         c (assoc ctx :held (into (at #{"any" "box"}) (:params ctx)))
-        c (assoc c :raws (reduce disj (at #{"raw"}) (:held c)))]
-    (assoc c :boxed (set (map first (filter (fn [n] (num? c n)) (leaves body))))
+        c (assoc c :raws (reduce disj (at #{"raw"}) (:held c)))
+        c (assoc c :raw (raw? c ns body))]
+    (assoc c :boxed (if (:raw c) #{} (set (map first (filter (fn [n] (num? c n)) (leaves body)))))
              :heap (some (fn [n] (heap? c n)) (leaves body)))))
-
-;; the S-rule terms node n's rows carry: S1 a kept value's share of a keep block (an op whose result holds its
-;; arguments, a call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held
-;; local seeded by [] or by a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 the result's box
+(defn raw-result? [cir] (:raw (facts {:params (set (nth cir 3)) :self (nth cir 2)} (nodes cir) (nth cir 4))))   ;; vs.cost.pin's
+;; the S-rule terms node n's rows carry: S1 a kept value's share of a keep block (an op whose result holds its args, a
+;; call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held local seeded
+;; by [] or by a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 a raw number's box in the body
 (defn- scope [ctx sh [i k a b :as n]]
   (let [ax (fn [op reps & s] [:ax (axioms/row op reps) (vec s)])
         row-of (fn [[_ xk o r]] (when (= :op xk) (axioms/row o r)))
@@ -293,7 +301,6 @@
 ;; and, when the row :holds them, what its arguments hold; a callee its `cost callee … kept` form and what its arguments
 ;; hold; anything else all the call allocated (`all`, its blocks bound, nil when none), which also caps a sum past it
 (defn- capped [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
-
 (defn- kept [ctx sh all n]
   (let [[_ k a b c] n
         with (fn [own xs]
@@ -303,7 +310,7 @@
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
-      :loop (kept ctx (into sh (map (fn [[nm]] [nm all]) a)) all b)
+      :loop (kept ctx (into sh (map (fn [[nm]] [nm (if (contains? (:raws ctx) nm) zero all)]) a)) all b)   ;; a raw local holds nothing
       :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
       :op (let [r (axioms/row a b)]
             (cond (or (nil? r) (nil? (:kept r))) all

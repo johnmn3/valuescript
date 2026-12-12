@@ -12,7 +12,10 @@ found — the allocator counts blocks the rules did not, what the runtime alloca
 makes (gap TS-U7.9) — is closed by the coordinator's (a) (§7 Q12, 2026-12-11 ET): the rules S1–S6 and seven `scope/…`
 rows (§2.4b), each row pinned, and `test/vs/u7_scope_bookkeeping_test.vs` green. A `blocks` bound now covers what the
 allocator counts for a call in the steady state §2.4b names; the kernel receipt that would count the tally apart, (b),
-waits on unit 3.
+waits on unit 3. The coordinator's ruling on Q10 (§7, 2026-12-11 ET) is (ii): a claim covers the body only. The box a
+number answered through a fn value takes at the generic entry is the call shape's, a row of the harness
+(`vs.cost.pin/call-shape`, §2.7) that `pin!` subtracts and no rule charges; S6 charges only a definition that is not
+raw-result (§2.4b).
 
 ## 0. The unit
 
@@ -176,13 +179,14 @@ call's blocks; an `:op` holds its row's `:kept`, and — when the row says its r
 collection's does (a `conj`'s result shares the vector it was given) — what each argument holds, by this same walk; a
 `:call` its callee's kept form at the arguments and what each argument holds; an `:if` the larger of its branches; a
 `:let` and a `:loop` what their body holds, where a `let`'s local holds what its init holds (this walk again) and a
-`loop`'s local may hold all the call allocated; anything else (a `:fn`) may hold all the call allocated — its blocks
-bound, which also caps a sum that passes it. So `(let [v (conj [] x)] (conj v x))` keeps 17 of its 19 blocks,
+`loop`'s local may hold all the call allocated, unless it is raw (§2.4b: a number carried in no slot holds nothing);
+anything else (a `:fn`) may hold all the call allocated — its blocks bound, which also caps a sum that passes it. So `(let [v (conj [] x)] (conj v x))` keeps 17 of its 19 blocks,
 `(count v)` in its place keeps 0, and `(conj v x)` on a parameter `v` keeps the conj's own 8
 (`u7_check_rules_test/kept-follows-what-the-result-is-built-from`). The line is written only when every op has a row
-and every callee a kept form; the checker refuses a `kept` line below what this walk derives. A result that may answer
-a number from raw flight also holds its box (S6, §2.4b): one block more, and the sum is capped at the blocks bound, all
-the call allocated. Unit 3's ownership summary replaces the walk in step 5.
+and every callee a kept form; the checker refuses a `kept` line below what this walk derives. A result S6 charges
+(§2.4b) also holds its box: one block more, and the sum is capped at the blocks bound, all the call allocated. A
+definition that is raw-result holds none: its box is the call shape's (§7 Q10, ruling (ii)). Unit 3's ownership
+summary replaces the walk in step 5.
 
 **§2.4b What the runtime allocates for a call: the rules S1–S6 (gap TS-U7.9, closed by (a), §7 Q12).** `blocks` is
 what `vs.memstat/lap!` counts, the allocator's blocks of classes 0–14, and the runtime allocates blocks for a call
@@ -192,8 +196,13 @@ node whose construct makes them; the inference and the checker apply the same si
 
 - **held**: the parameters and every name an op takes as `"any"` or `"box"`; **raws**: the names some op takes as
   `"raw"` that are not held (a loop carries them in no slot);
-- **boxed**: the leaves of the result (its tail positions, §2.4a) that may answer a number from raw flight — an op whose
-  row `:answers "number"`, a name that is not held, an integer constant outside −1,024..65,535;
+- **raw-result**: every leaf of the result answers a number made in raw flight — an integer constant, an op whose row
+  `:answers "number"`, a name all of whose sources are (a `let`'s init; a `loop`'s init and its recurs' arguments); a
+  self call answers what the other leaves do. A parameter is no source: a `let` of a parameter answers the parameter's
+  own box (0 blocks at 100,000), and a loop counting from a parameter carries it, past 2³¹ in a class-5 keep block
+  (§5, probes 14–15). Such a definition's box is the call shape's (§2.7), and S6 charges nothing;
+- **boxed**, unless raw-result: the leaves of the result (its tail positions, §2.4a) that may answer a number from raw
+  flight — an op whose row `:answers "number"`, a name that is not held, an integer constant outside −1,024..65,535;
 - **heap**: whether some leaf may answer a heap value — a name that is not raw, an op whose row answers no scalar
   (no `:answers`), a call of another definition, a `:fn`.
 
@@ -204,7 +213,7 @@ node whose construct makes them; the inference and the checker apply the same si
 | S3 builder | a `:loop` binding of a held name seeded by `[]` or by a name | 4 seeded by `[]`; 5 + 13·\|s\|/80 by a name with s items | `scope/builder` [] and ["any"] | `analyzer.vs:12318` ZH/P9; `program_runtime.vs:20759` `accnew`, `:23786` `accvec`; `vec.vs:1713` |
 | S4 drop | a `:let` whose init is a `:call` or a `:fresh` op | 1: the sink its last-use drop runs in, freed | `scope/drop`, 1 | `analyzer.vs:23195` A1; `program_runtime.vs:30864`; `retire.vs:827` → `:785` → `:791` |
 | S5 supersede | each `:recur` argument that is an op whose row `:holds` | 1 a trip: the same sink | `scope/supersede`, 1 | `analyzer.vs:23203` A2; `program_runtime.vs:30867`; `retire.vs:835` |
-| S6 box | each boxed leaf | 1, which the result holds | `scope/box`, 1 | `program_runtime.vs:21809` `cbox_i32`, `:21849` |
+| S6 box | each boxed leaf, of a definition that is not raw-result | 3: the box the result holds and, for a long past 32 bits, a block for each word outside −1,024..65,535, freed (a double 2) | `scope/box`, 3 | `jit_wasm.vs:4874` `w5-emit-box-local`; `program_runtime.vs:21809` `cbox_i32`, `:21849` `box-f64`; `vs.core/rt-lng-bits`, `num-double` |
 
 Each charge is an upper bound for its construct, never a count of it: a fresh call's value consumed in place reads no
 keep (§5, K6), a builder the analyzer does not make, a drop of a value no holder counts — the rules charge each the
@@ -218,8 +227,14 @@ What no rule covers (named again in `vs.cost.axioms`'s docstring), so a bound is
   once a call of its shape has run: a bound is a steady state's, and `measure` calls the thunk once before its window.
   More than 31 scopes materialized at once inside one call take chunks the stage cannot serve.
 - A raw number passed as an argument through a callee's generic entry is boxed: not read, unit 2's ground (§7 Q10).
+- The box of the number a raw-result definition answers through a fn value: the call shape's, by ruling (ii) (§7
+  Q10). It is the harness's row, `vs.cost.pin/call-shape` (§2.7), which `pin!` subtracts.
 - The call's own shape: a defn that calls its parameter, or `apply`, allocates 4 class-3 blocks around the call (§5,
-  not read). `pin!` calls `(f a …)` from a closure that holds `f`, which reads 0.
+  not read). `pin!` calls `(f a …)` from a closure that holds `f`, which reads 0 beside the box above.
+- An integer constant outside −1,024..65,535 that an op takes: `(+ n 2000000000)`, `(+ n 3000000000)` and
+  `(+ n 4999950000)` each read one class-3 block, freed, beyond the call shape's row of what they answer (§5, probe 15),
+  where `(+ n 70000)` and a loop that starts at 4,999,950,000 or 2⁴⁸ read none. Not read yet: until a rule charges it a
+  claim on such a definition can be proved and then fail its pin. It is TS-U7.9's next unit (§3).
 - A conj loop's class 15 (§7 Q7).
 
 **What found the gap.** MEASURED 2026-12-11 ET before the rules (§5), each the same on every repeat:
@@ -236,7 +251,8 @@ So a bound proved before the rules could be under the measurement: the conj loop
 bound of 1, the same loop answering its vector 6 over 1, and a raw loop that answers its long sum 2 over 0 (the box,
 and the log chunk of the window's scope that held it). `u7_scope_bookkeeping_test.vs` held those three pins, red.
 Under S1–S6 their bounds are 7, 13/2 and 1, the fix is rows read from the code and not a tolerance in the pin, and the
-file is green in `test/vs/`. A body that carries no heap value and answers no number from raw flight still proves
+file is green in `test/vs/`; under ruling (ii) (§7 Q10) they are 6, 13/2 and 0, the count's and the long sum's boxes
+the call shape's. A body that carries no heap value and answers no number from raw flight still proves
 0: `u7_pin_test.vs` proves `^:no-alloc` and `^:unboxed` of such a loop and pins both at 1,000 and 140,000 trips.
 
 **Corrected 2026-12-11** (the first reading of this section said a raw loop allocates 4 blocks once past 65,535
@@ -367,7 +383,10 @@ arithmetic and a line parser; ansatz's kernel, the other trusted piece, is 8,960
 (vs.cost.pin/size-of x)                     ; count of a counted value, max(0, x) of an integer, else nil
 (vs.cost.pin/bound-at lf sizes)             ; the form at {"n" size …} -> [num den]
 (vs.cost.pin/pin! cert f args)              ; -> {:ok bool :measured m :bound b :c15-grown g :c15-bound b15 :claims [...]
-                                            ;     :failed [...]}; sizes from args by param name
+                                            ;     :failed [...] :call-shape c}; sizes from args by param name; m is
+                                            ;     the call less the call shape's row when the definition is raw-result
+(vs.cost.pin/call-shape v)                  ; the call shape's row at the value answered: {:blocks :freed :classes}, or
+                                            ;     nil for a value no generic entry boxes (§7 Q10, ruling (ii))
 (vs.cost.pin/marginal thunk)                ; -> {:blocks :freed :c15-grown :classes}: measure of THREE calls less
                                             ;    measure of TWO: what one more call takes (the primitives' pins)
 (vs.cost.pin/kept thunk)                    ; the blocks (thunk) leaves LIVE, its value held (the class census), to
@@ -385,6 +404,21 @@ row at 0; for `balanced` when a call leaves more than `resolution` blocks live o
 (below). A measurement over a checked bound is a soundness defect in an axiom row, the model or the checker (PLAN §6),
 and it fails the gate.
 
+**The call shape's row** (§7 Q10, ruling (ii)). A claim covers the body only. A number a definition answers in raw
+flight is boxed when it leaves through a fn value, at the generic entry (`jit_wasm.vs:4874` `w5-emit-box-local`), and
+that box is the call shape's. `vs.cost.pin/call-shape` is its row, read from that code, by the value answered, every
+block of class 3: a long in −1,024..65,535 is a permanent box, 0; a long that fits 32 bits is `r.bi`'s block
+(`program_runtime.vs:21809` `cbox_i32`), 1; a wider long is `vs.core/rt-lng-bits` over `r.bi` of its two words, 1 and
+1 more, freed, for each word outside −1,024..65,535 (2 at 4,999,950,000, 3 at 2⁴⁸ + 100,128); a double is `r.bf`'s
+block (`:21849` `box-f64`, cached when integral in [0, 4096)), freed, and `vs.core/num-double`'s, 2, or 1 when cached.
+So the row is one block only for a long that fits 32 bits. `u7_pin_test.vs` pins each value against what a call
+through a fn value reads (`the-call-shapes-row-is-what-a-call-reads`; §5, probe 16). `pin!` subtracts the row at the
+value the call answered from the measurement of a raw-result definition, class by class and never past what a class
+read, and reports what it took as `:call-shape`; `pin-balanced!` subtracts the box it leaves live. A definition that is
+not raw-result has its box in the body, charged by S6 (§2.4b), and nothing is subtracted. Unit 2's unboxing shrinks the
+row without invalidating any certificate. The row reads `-0.0` as `0.0` (both cached) and does not model `r.bi`'s memo
+(`:21827`), which is filled only outside every scope, so a window never reads it.
+
 **The window, as measured.** `lap!` is inside what it counts: a window between two laps holds the first lap's own
 tail and the second's receipt block — an empty window reads 8 blocks allocated and 4 freed (classes 4, 5, 7), the
 same every time. `measure` therefore takes two windows of one shape, around an empty thunk and around one that calls
@@ -393,7 +427,12 @@ called once before, for its value. Before each window it laps until two laps in 
 equal with no class-15 change (at least four): what an earlier call let go is reclaimed at a later flush, and a lap
 reports a class-15 change past 65,535 as a boxed number, and either would otherwise land in the window. The counters
 are the calling thread's (`ThreadUnsafe_` globals of the instance): a call that allocates on another thread is not
-measured. Class 15 is a net census change in bytes: an extent allocated and released inside the window does not show.
+measured. Quiet laps were not enough: called right after a certificate was inferred and checked in the same caller,
+`pin!` read 5 blocks of the lap's own classes over the call shape for the sum loop ([4 2 2] [5 3 3], all freed), where
+the same call read none at top level and after inference or checking alone (§5, probe 19). So `measure` takes the pair
+of windows again until two pairs in a row agree (at most ten, else it throws `:vs.cost/unsteady`) and answers that
+difference: the steady state a bound is of (§2.4b). Class 15 is a net census change in bytes: an extent allocated
+and released inside the window does not show.
 
 **The window counts the allocator, not the values.** A window holds every block the runtime allocated for the call:
 the blocks of the values it made, and the blocks THE TALLY and the call boundary allocate for it (§2.4b), which the
@@ -468,6 +507,7 @@ Each line: what this skeleton said or left open, what was built, and why. The se
 | 19 | `measure` = a window around the thunk | a window around a thunk that calls it and drops its value, the value read from one call before (§2.7) | MEASURED: a window that held `[]` read 2 blocks, one that dropped it 1; the second block is the window's own keep, not the call's |
 | 20 | a CIR's binders may repeat | they are distinct; the checker refuses a repeat `:cir-order` (§2.3) | the scope rules read what a name is over the whole definition |
 | 21 | `kept` = the tail walk | plus the result's box (S6), capped at the blocks bound (§2.4a) | the box is the result's; a result holds no more than the call allocated |
+| 22 | S6 charges each boxed leaf 1; `pin!` reports the call as measured | S6 charges only a definition that is not raw-result, at 3; `pin!` subtracts the call shape's row (`vs.cost.pin/call-shape`) from a raw-result definition's measurement (§2.4b, §2.7) | the coordinator's ruling (ii) on §7 Q10; the row as read from `jit_wasm.vs:4874` and pinned per value (§5, probes 14–16) |
 | 13 | `<lf>` example `3 n:1/32 m:2` | `3 m:2 n:1/32` | "sorted by name" |
 | 14 | the checker requires `vs.meter.schedule` and `vs.toolchain.sha256` | it requires `clojure.string` and `vs.cost.axioms` only | the id is computed in `vs.cost.axioms` |
 
@@ -518,7 +558,7 @@ vector, a raw loop that answers its long, each measuring within its bound (7, 13
 `u7_axiom_pins_test.vs` gained a pin per `scope/…` row, `u7_pin_test.vs` pins the conj loop at n = 0 as well, and
 `u7_check_rules_test.vs` re-derives each rule's numbers with S1–S6 (its `down` loop answers a boolean, and the same
 loop answering its long proves its one box). The n = 0 pin of `u7_conj_loop_bound_test.vs` (step 5) now has a bound
-over what it measures, 7 against 5.
+over what it measures, 7 against 5 (6 against 5 under ruling (ii), §7 Q10).
 
 MEASURED 2026-12-11 ET at `b02fb7d33`: `bin/vs test -v vs/u7_` (9:07–9:15 PM) passed five files — check_rules 124
 assertions, pin_exceeded 90, pin_test 66, scope_bookkeeping 9, tampered_cert 8, none failed — and walled
@@ -526,6 +566,12 @@ assertions, pin_exceeded 90, pin_test 66, scope_bookkeeping 9, tampered_cert 8, 
 a macro to write out keeps26–28. Written out by hand, `bin/vs test -v vs/u7_axiom_pins_test.vs` (9:15–9:16 PM) passed
 238 assertions, none failed. Before `b02fb7d33` every u7 file walled: `522a7eadf` named its kept cap `cap`, which
 replaced both namespaces' rational ceiling of that name.
+
+MEASURED 2026-12-11 ET with ruling (ii) built (§7 Q10): `bin/vs test -v vs/u7_` (10:35–10:40 PM) passed all six
+files — axiom_pins 234 assertions, check_rules 139, pin_exceeded 90, pin_test 104, scope_bookkeeping 9, tampered_cert
+8 — VS-TEST files=6 pass=6 fail=0 walled=0. The run before it (10:21–10:26 PM) failed two, each fixed at its producer:
+check_rules' kept walk let a raw loop local hold all the call allocated (§2.4a), and scope_bookkeeping's sum read 5
+blocks of the lap's own classes in a caller that had just inferred and checked (§2.7, §5 probe 19).
 
 Gap ids (each file's `;; gaps:` line):
 
@@ -644,6 +690,34 @@ both repeats). `a` is a var's number; `v5` a 5-element vector, `v70k` a 70,000-e
 | L1 · L2 | `(let [a []] 5)` · `(let [a []] (count (id a)))` | 2 [4×1 freed, 7×1 freed] · 1 [7×1 freed] | S4: the drop's sink; L2 passes its value on and runs none, which S4 charges anyway |
 | L3 · L4 | `(let [w (conj v :x)] (count w))` on `v5` · `(let [g (fn …)] (g 1))` | 3 [4×1 freed, 7×1, 8×1] · 1 [4×1] | no drop of a conj's value (not `:fresh`) |
 
+**Measured for ruling (ii), probes 14–16** (2026-12-11 ET, 10:07–10:13 PM; the same pair and box; `bin/vs run` of a
+probe calling each definition through a fn value, `(fn [] (f a))`, as `pin!` does, unless marked by name; the readings
+`[class count freed]`):
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `long-add` (§4) at n = 1,000 · 65,537 · 92,683 · 100,000 (answering 499,500 · 2,147,516,416 · 4,295,022,903 · 4,999,950,000) | [3 1 0] · [3 2 1] · [3 1 0] · [3 2 1] | the call shape's row by value (§2.7): a long that fits 32 bits 1; past 32 bits 1 and a freed block for each word outside −1,024..65,535 |
+| a loop from 2⁴⁸ answering 2⁴⁸ + 3; one from 4,999,950,000 at 0 and 10 trips | [3 2 1]; [3 2 1] · [3 2 1] | the same row; a wide constant a loop starts from reads none |
+| `(let [x (+ n 70000)] x)` at 30,000 · at 4,999,950,000 | [3 1 0] · [3 2 1] | a let's local made raw is raw-result |
+| a double loop answering 0.5 · 3.0 · 500.0; the same answering a boolean | [3 2 1] · [3 1 0] · [3 1 0]; 0 | `r.bf`'s block (cached when integral in [0, 4096)) and `num-double`'s |
+| `(let [y x] …)` answering `y` at 100,000 | 0 | a let of a parameter answers the parameter's own box: not raw-result |
+| a loop from a parameter answering its local at 100,000 · 2,000,000,000 · 3,000,000,000 · 4,999,950,000 | [3 1 0] · [3 1 0] · [5 1 1] · [5 1 1] | a local from a parameter carries the parameter's box past 2³¹, in a keep block: not raw-result, S6 charges it |
+| `(if (< n 5) (+ n 70000) v)`, a vector parameter `v`, by name at n = 1 · 9 | [3 1 1] · 0 | a raw number meeting a heap value is boxed in the body: S6 |
+| `(+ n 2000000000)` · `(+ n 3000000000)` · `(+ n 4999950000)` at n = 1 | [3 2 1] · [3 3 2] · [3 3 2] | one freed block beyond the call shape's row of each value: not read (§2.4b, what no rule covers) |
+
+**Probe 19, the window's context** (2026-12-11 ET, 10:32–10:33 PM; the same pair and box): the sum loop of
+`u7_scope_bookkeeping_test.vs` at n = 1,000, its certificate inferred and checked, read by `pin!` (the call shape's
+row subtracted) or by `measure`:
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `pin!` with a certificate made at load, at top level, before and after the rest | 0 · 0 | the body allocates none |
+| `pin!` inside a defn that first infers and checks the certificate (the test's `pinned`), three times | 5 [4 2 2] [5 3 3] each | the lap's own classes, all freed: the context's, not the call's |
+| `measure` after inferring alone · after checking alone, in a `let` | [3 1 1] · [3 1 1] | the call shape's box only |
+| the conj loop and the loop answering its vector, the same way | 5 · 5, as before | unchanged |
+
+So `measure` repeats its pair of windows until two pairs agree (§2.7).
+
 ## 6. Dependencies
 
 | unit | what crosses |
@@ -706,6 +780,21 @@ Raised by steps 1–4 (2026-12-11), each measured in §5:
     entry — S6 is reported on its own line and `pin!` calls through a compiled caller. Recommend (i): it needs no new
     machinery and keeps `blocks` = what the allocator counts; (ii) needs a typed-entry caller in the harness, which
     exists today only as compiled code.
+    **DECIDED (ii), the coordinator, 2026-12-11 ET, verbatim:** "Ruling on Q10: (ii), the claim covers the body only.
+    The single block boxed when a long or double comes back through a fn value is the call shape's own cost. It gets
+    its own pinned row in the harness, measured once and subtracted, and it is never charged to the callee's claim. So
+    step 5's ^:no-alloc test stays at 0 allocations for the body. Unit 2's unboxing work later shrinks the call-shape
+    row without invalidating any certificate. Write that row's pin and its subtraction into the harness as part of your
+    current step, then carry on with TS-U7.9's next step."
+    **Built:** `vs.cost.pin/call-shape`, subtracted by `pin!` and `pin-balanced!` from a raw-result definition (§2.7);
+    S6 narrowed to definitions that are not raw-result, in `vs.cost.check` and `vs.cost.infer` alike (§2.4b). No typed
+    caller was needed: the row is subtracted from the call through a fn value. Measured (§5, probes 14–16): the row is
+    a single block only for a long that fits 32 bits. A long past 32 bits is boxed over its two words (1 and a freed
+    block for each word outside −1,024..65,535, so 1 to 3), a double through `r.bf` and `num-double` (1 or 2). The row
+    is written as read and each value is pinned against a call (`u7_pin_test.vs`). S6's own row went to 3 to match, since
+    the body boxes a number the same way where a raw branch meets a heap one. `long-add` proves `^:no-alloc` and its
+    pin reads 0 for the body at n = 0, 1,000 and 100,000 (`u7_pin_test/a-claim-covers-the-body-only`), which is step
+    5's expectation.
 11. **Permanent boxes.** A value in −1,024..−1 or 4,096..65,535 is boxed once per process, at first use. `blocks`
     counts that (the raw conj row's tenth block covers it); the `balanced` pin runs the call once first so that it is
     not read as kept. Recommend: keep both; state it in theorem 4's reading of "allocates" (unit 6).

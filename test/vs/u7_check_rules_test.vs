@@ -58,9 +58,9 @@
            (kept-of [0 :defn "t/two" ["x"]
                      [1 :let "v" [2 :op "conj" ["any" "any"] [3 :op "vector" []] [4 :var "x"]]
                       [5 :op "conj" ["any" "any"] [6 :var "v"] [7 :var "x"]]]])))
-    ;; (defn n-of [x] (let [v (conj [] x)] (count v))): a count holds nothing of the vector it read; the number it
-    ;; answers may leave raw flight at the generic entry, one box the result holds (S6)
-    (is (= (lf [1 1] {})
+    ;; (defn n-of [x] (let [v (conj [] x)] (count v))): a count holds nothing of the vector it read, and the number it
+    ;; answers raw is boxed by the call shape, not the body (§7 Q10, ruling (ii)): the result holds nothing of the call
+    (is (= (lf [0 1] {})
            (kept-of [0 :defn "t/n-of" ["x"]
                      [1 :let "v" [2 :op "conj" ["any" "any"] [3 :op "vector" []] [4 :var "x"]]
                       [5 :op "count" ["any"] [6 :var "v"]]]])))
@@ -98,8 +98,9 @@
      [7 :recur [8 :op "dec" ["raw"] [9 :var "i"]]]
      [10 :op "<=" ["raw" "raw"] [11 :var "i"] [12 :const 0]]]]])
 
-;; the same loop answering its long: a number leaving raw flight at the generic entry is one box (S6), which a
-;; caller through a fn value measures (MEASURED 2026-12-11: a sum loop at 1,000 trips, 1 block of class 3)
+;; the same loop answering its long: a loop local bound to a parameter may answer the parameter's own box (MEASURED,
+;; U7 §5 probes 14-15: past 2^31 the stay carries it in a class-5 keep block), so the definition is not raw-result and
+;; S6 charges the long's box in the body at its row's 3 blocks (a wide long is boxed over its two words)
 (def down-long
   [0 :defn "t/down3" ["n"]
    [1 :loop [["i" [2 :var "n"]]]
@@ -125,14 +126,51 @@
     (is (nil? (line cert "cost lp p.")) "no potential: the rule is R9"))
   (let [cert (infer/certificate down-long {})
         r (check/check cert)]
+    (is (not (check/raw-result? down-long)) "its local's source is a parameter")
     (is (:ok r) (pr-str (:refused r)))
-    (is (= (lf [1 1] {}) (:bound r)) "S6: the long it answers, boxed at the generic entry")
-    (is (= (lf [1 1] {}) (:kept r)) "the box is the result's, and the result holds no more than the call made")
-    (is (= "cost lp c.10 1" (line cert "cost lp c.10 ")))
+    (is (= (lf [3 1] {}) (:bound r)) "S6: the long's box in the body, a wide long's two words included")
+    (is (= (lf [1 1] {}) (:kept r)) "the box is the result's; the two word boxes are freed")
+    (is (= "cost lp c.10 3" (line cert "cost lp c.10 ")))
     (is (contains? (whys (swap-line cert "cost lp c.10 " "cost lp c.10 0")) :constraint) "the box written away")
     (is (= :exceeds (:why (:vs.cost/refused (ex-data (try (infer/def-certificate! "t/down3" down-long [[:no-alloc]] {})
                                                            nil (catch :default e e))))))
         "so a ^:no-alloc claim on it is refused"))
+  ;; a loop whose local starts at a constant answers raw: its box is the call shape's, the harness's row, and no rule
+  ;; charges it (§7 Q10, ruling (ii)), so ^:no-alloc is proved of it
+  (let [up [0 :defn "t/up" ["n"]
+            [1 :loop [["i" [2 :const 0]]]
+             [3 :if [4 :op "<" ["raw" "raw"] [5 :var "i"] [6 :var "n"]]
+              [7 :recur [8 :op "inc" ["raw"] [9 :var "i"]]]
+              [10 :var "i"]]]]
+        cert (infer/certificate up {:claims [[:no-alloc]]})
+        r (check/check cert)]
+    (is (check/raw-result? up))
+    (is (:ok r) (pr-str (:refused r)))
+    (is (check/lf-zero? (:bound r)) "the long it answers is the call shape's box, not the body's")
+    (is (check/lf-zero? (:kept r)))
+    (is (= "cost lp c.10 0" (line cert "cost lp c.10 ")))
+    (is (= [[:no-alloc]] (:claims r))))
+  ;; a raw number on one branch and a parameter's vector on the other: the long is boxed in the body where the branches
+  ;; meet, by name as through a fn value (MEASURED, U7 §5 probe 14: 1 block of class 3), so S6 charges it
+  (let [either [0 :defn "t/either" ["n" "v"]
+                [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 5]]
+                 [5 :op "+" ["raw" "raw"] [6 :var "n"] [7 :const 70000]]
+                 [8 :var "v"]]]
+        cert (infer/certificate either {})
+        r (check/check cert)]
+    (is (not (check/raw-result? either)))
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= (lf [3 1] {}) (:bound r)) "S6: the long's box, made in the body")
+    (is (= (lf [1 1] {}) (:kept r)) "the box is the result's, and the result holds no more than the call made")
+    (is (= "cost lp c.5 3" (line cert "cost lp c.5 ")))
+    (is (contains? (whys (swap-line cert "cost lp c.5 " "cost lp c.5 0")) :constraint) "the box written away")
+    (is (= :exceeds (:why (:vs.cost/refused (ex-data (try (infer/def-certificate! "t/either" either [[:no-alloc]] {})
+                                                           nil (catch :default e e))))))
+        "so a ^:no-alloc claim on it is refused"))
+  ;; a let of a parameter answers the parameter's own box (MEASURED, probe 14: 0 blocks at 100,000), so it is not raw
+  (is (not (check/raw-result? [0 :defn "t/alias" ["x"]
+                               [1 :let "y" [2 :var "x"]
+                                [3 :if [4 :op "<" ["raw" "raw"] [5 :var "y"] [6 :const 0]] [7 :const 0] [8 :var "y"]]]])))
   (let [cert (infer/certificate down-allocating {})
         r (check/check cert)]
     (is (= "cost none :loop 1" (line cert "cost none ")))

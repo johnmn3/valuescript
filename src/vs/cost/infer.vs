@@ -232,9 +232,38 @@
         (= :call k) (not= a (:self ctx))
         :else true))
 
+(defn- raw-result?
+  "whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row
+   answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args). A local bound
+   to a parameter is not, even one some op takes raw (MEASURED, U7 §5 probes 14-15: a let of a parameter answers the
+   parameter's own box; a loop counting from a parameter answers a fresh box at 100,000 and, past 2^31, the
+   parameter's box, carried in a keep block). A self call answers what the others do. Then the definition answers raw,
+   and the box its number is put in on the way back through a fn value is the call shape's, the harness's row
+   (vs.cost.pin/call-shape; U7 §2.7, §7 Q10 ruling (ii)), which no rule charges. vs.cost.check's raw? is the same test"
+  [ctx body]
+  (let [add (fn [m [nm x]] (update m nm conj x))
+        ns (all-nodes body)
+        src (reduce (fn [m [_ k a b]]
+                      (case k
+                        :let (add m [a b])
+                        :loop (reduce add (reduce add m a)
+                                      (mapcat (fn [r] (map (fn [[nm] x] [nm x]) a (drop 2 r))) (recurs b)))
+                        m))
+                    {} ns)
+        fresh? (fn f [seen [_ k a b]]
+                 (case k
+                   :const (integer? a)
+                   :op (= "number" (scalar ctx a b))
+                   :var (or (contains? seen a)
+                            (and (contains? src a) (every? (fn [x] (f (conj seen a) x)) (get src a))))
+                   false))
+        ls (remove (fn [[_ k a]] (and (= :call k) (= a (:self ctx)))) (results body))]
+    (boolean (and (seq ls) (every? (fn [n] (fresh? #{} n)) ls)))))
+
 (defn- with-facts
   "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names
-   some op takes as \"raw\", less those held), :boxed (the results that may answer a raw number) and :heap"
+   some op takes as \"raw\", less those held), :boxed (unless raw-result?, the results that may answer a raw number:
+   S6, their box made in the body) and :heap"
   [ctx body]
   (let [ops (filter (fn [n] (= :op (second n))) (all-nodes body))
         named (fn [want] (set (mapcat (fn [n] (keep (fn [[rep x]] (when (and (contains? want rep) (= :var (second x))) (nth x 2)))
@@ -244,12 +273,12 @@
         c (assoc ctx :held held :raws (set (remove held (named #{"raw"}))))
         rs (results body)]
     (assoc c
-           :boxed (set (map first (filter (fn [n] (raw-number? c n)) rs)))
+           :boxed (if (raw-result? c body) #{} (set (map first (filter (fn [n] (raw-number? c n)) rs))))
            :heap (boolean (some (fn [n] (heap-value? c n)) rs)))))
 
 (defn- scope-terms
-  "the S-rule terms node n's rows carry, each [:lf form] at this resource: S6 a boxed result; S1 a value a closing
-   scope keeps (½ a keep block) — an op whose row :holds, a call (a self call only when the definition may answer a
+  "the S-rule terms node n's rows carry, each [:lf form] at this resource: S6 a boxed result of a definition that does
+   not answer raw (raw-result?); S1 a value a closing scope keeps (½ a keep block) — an op whose row :holds, a call (a self call only when the definition may answer a
    heap value), a loop that may answer one; S2 a loop's carry scope when a local is held; S3 a held local seeded by []
    or by a local, the analyzer's in-place builder; S4 a let of a fresh init (a :fresh op or any call); S5 a recur
    argument whose op :holds"
@@ -368,7 +397,7 @@
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
       :let (kept ctx (assoc sh a (kept ctx sh all b)) all c)
-      :loop (kept ctx (into sh (map (fn [[nm]] [nm all]) a)) all b)
+      :loop (kept ctx (into sh (map (fn [[nm]] [nm (if (contains? (:raws ctx) nm) zero all)]) a)) all b)   ;; a raw local holds nothing
       :if (let [x (kept ctx sh all b) y (kept ctx sh all c)] (when (and x y) (lf-max x y)))
       :op (let [r (get (:axioms ctx) [a b])]
             (cond (or (nil? r) (nil? (:kept r))) all

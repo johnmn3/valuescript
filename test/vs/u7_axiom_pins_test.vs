@@ -220,22 +220,23 @@
     (is (<= sinks (* n (:blocks row))) (str sinks " sinks over " n " trips"))
     (is (pos? sinks) "the supersession's sink is read")))
 
-(defn sum-to [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a i)) a)))
-(defn big [] 100000)
-(defn sum-below [n] (< (sum-to n) 0))
+;; S6's box is the body's: a long on one branch meets a heap value on the other, so the definition answers in a handle
+;; and boxes the long where the branches meet, called by name as through a fn value. A definition that answers raw
+;; everywhere has no such box; the one its caller makes through a fn value is the call shape's, vs.cost.pin/call-shape
+;; (U7 §7 Q10, ruling (ii)), pinned in u7_pin_test.vs.
+(defn either [n v] (if (< n 5) (+ n 70000) v))   ;; a long, or the vector it was given
+(defn either-nil? [n v] (nil? (either n v)))      ;; either by name, answering a boolean: no call shape's box
+(defn- call2 [f a b] (fn [] (f a b)))
 
 (deftest scope-box
   (let [row (axioms/row "scope/box" [])
-        long-sum (pin/measure (call-of sum-to (nth [1000] 0)))      ;; 499,500: past the permanent boxes
-        small-sum (pin/measure (call-of sum-to (nth [10] 0)))       ;; 45: a permanent box
-        const (pin/measure (fn [] (big)))
-        raw (pin/measure (call-of sum-below (nth [1000] 0)))]       ;; sum-to's typed entry: the long stays raw
-    (doseq [m [long-sum const]]
-      (is (within? row (:blocks m) 0) (pr-str m))
-      (is (= 1 (:blocks m)) (pr-str m))
-      (is (= [3] (mapv first (:classes m))) "a box, class 3"))
-    (is (= 0 (:blocks small-sum)) (pr-str small-sum))
-    (is (= 0 (:blocks raw)) (pr-str raw))))
+        v (nth [[1 2 3]] 0)
+        long-branch (pin/measure (call2 either-nil? (nth [1] 0) v))     ;; 70,001: past the permanent boxes
+        heap-branch (pin/measure (call2 either-nil? (nth [9] 0) v))]
+    (is (within? row (:blocks long-branch) 0) (pr-str long-branch))
+    (is (= 1 (:blocks long-branch)) (pr-str long-branch))
+    (is (= [3] (mapv first (:classes long-branch))) "a box, class 3")
+    (is (= 0 (:blocks heap-branch)) (pr-str heap-branch))))
 
 ;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
 (def pinned

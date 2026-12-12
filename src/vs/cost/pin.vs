@@ -14,7 +14,10 @@
    Before each window the laps are run until they are QUIET (`settle!`): what an earlier call let go is reclaimed at
    a later flush, a lap reports a class-15 change past 65,535 as a boxed number, and either would land in the window
    (MEASURED: the window after a 40,000-element vector was dropped read 3 more blocks and 381,008 B of class 15
-   shrunk, and the next one nothing).
+   shrunk, and the next one nothing). Quiet laps are not enough: right after a certificate was inferred and checked in
+   the same caller, the thunk's window read 5 blocks of the lap's own classes more than the empty one ([4 2 2] [5 3 3],
+   all freed), for a call that read none at top level (MEASURED 2026-12-11 ET, U7 §5 probe 19). So `measure` takes the
+   pair of windows again until two pairs in a row agree, and answers that difference: the steady state a bound is of.
 
    What a measurement is. `:blocks` counts classes 0-14, the kernel's own per-thread counters; class 15 is not
    counted in blocks, so it is answered in BYTES, and as a net change — an extent allocated and released inside the
@@ -35,17 +38,20 @@
    - a loop that carries a heap value keeps it: a class-5 keep block at its entry, freed at its exit
      (jit_wasm.vs:11819); one whose accumulator the analyzer builds in place pays its transient builder besides,
      classes 3 and 4 (analyzer.vs:12318 ZH, program_runtime.vs:20759 accnew);
-   - a long answered through a fn value is boxed: 1 block outside -1024..65535 (program_runtime.vs:21809);
+   - a number answered through a fn value is boxed by the generic entry: a long past -1024..65535 1 block, a long
+     past 32 bits 1 to 3, a double 1 or 2 (`call-shape` reads each from the code);
    - the call's own shape: a loop over raw longs that answers a boolean read 0 blocks at 140,000 trips called as
      `(f a)` from a closure that holds f — how `pin!` calls — and 4 (class 3, all freed) through a defn that calls
      its parameter, at 2,000 trips as at 140,000, and through `apply`: the 4 are that call's, not read from the code.
      Called BY NAME on a var's value the same loop boxed a number a trip (74,465 blocks at 140,000 trips): the
      arithmetic rung's, unit 2's.
-   `measure` and `pin!` report all of it: that is what the call cost the allocator. `marginal` answers what ONE MORE
+   `measure` reports all of it: that is what the call cost the allocator. `pin!` reports it less the call shape's
+   own row (`call-shape`) for a definition that answers raw: a claim covers the body only (U7 §7 Q10, the
+   coordinator's ruling (ii)). `marginal` answers what ONE MORE
    call costs — three calls in a window less two calls in a window — so what a scope pays once, its log's chunk and
-   its keep block, is in both and cancels; the primitives' axiom rows are pinned with it. The scope's blocks and the
-   boundary's box have rows of their own (scope/…, rules S1-S6, U7 §2.4b), pinned with `measure`. What no row
-   covers is named in vs.cost.axioms: a bound is a steady state's, a call's own shape is the caller's.
+   its keep block, is in both and cancels; the primitives' axiom rows are pinned with it. The scope's blocks have
+   rows of their own (scope/…, rules S1-S6, U7 §2.4b), pinned with `measure`, and the box a number answered raw is
+   put in is the call shape's. What no row covers is named in vs.cost.axioms: a bound is a steady state's.
 
    `pin-balanced!` reads what a call leaves LIVE instead (vs.memstat/classes, the bitmaps' set bits): a free is
    deferred to a flush, and a flush inside lap! runs while the counters are stopped, so allocated-less-freed of a
@@ -79,16 +85,20 @@
 (defn measure
   "what (thunk) allocates: {:value v :blocks a :freed f :c15-grown g :c15-shrunk s :classes [[class allocated freed] …]}
    — a the blocks of classes 0-14 allocated, f freed, g and s class 15's bytes grown and shrunk, each the thunk's
-   window less an empty one's; :classes the same by class, the classes that moved. The thunk is called once before its
+   window less an empty one's, the pair taken again until two in a row agree (at most ten; else it throws
+   :vs.cost/unsteady); :classes the same by class, the classes that moved. The thunk is called once before its
    window, for :value and for what a first call makes once and keeps (a number's permanent box, program_runtime.vs:21809:
    the process's, not the call's), and in its window its value is dropped: a window that held the value would keep it,
    and that keep is the window's (the namespace's docstring), so it must answer the same on both calls"
   [thunk]
   (let [v (thunk)
         dropped (fn [] (thunk) nil)
-        e (nth (window nothing) 1)
-        r (nth (window dropped) 1)
-        d (mapv - r e)
+        pair (fn [] (let [e (nth (window nothing) 1) r (nth (window dropped) 1)] (mapv - r e)))
+        d (loop [k 0 last (pair)]                           ;; two pairs in a row that agree: the namespace's docstring
+            (let [d (pair)]
+              (cond (= d last) d
+                    (>= k 8) (throw (ex-info "vs.cost.pin: the windows do not agree" {:vs.cost/unsteady {:window d :before last}}))
+                    :else (recur (inc k) d))))
         sum (fn [from to] (reduce + 0 (subvec d from to)))]
     {:value v
      :blocks (sum 0 15)
@@ -159,6 +169,49 @@
       8 (fn [] (f a b c d e g h i))
       (fn [] (apply f args)))))
 
+;; ── the call shape's own row (U7 §2.7; §7 Q10, the coordinator's ruling (ii)) ───────────────────────────────────
+(defn- permanent? [x] (<= -1024 x 65535))   ;; a long the box table holds for the process (program_runtime.vs:21809)
+
+(defn call-shape
+  "the call shape's own row at v, the value a call answered: what boxing v cost on its way back through a fn value,
+   {:blocks a :freed f :classes [[3 a f]]}, or nil for a value that is not a number. A claim covers the body only: pin!
+   subtracts this row from what it reads of a definition every result of which is a number made in raw flight
+   (vs.cost.check/raw-result?), and no rule charges it — the coordinator's ruling (ii), U7 §7 Q10.
+   The row is the generic entry's box, read from the code that makes it (jit_wasm.vs:4874 w5-emit-box-local), all of
+   it class 3 (MEASURED, U7 §5 probes 14-16, a definition's answer through a fn value against its row at that value):
+   - a long that fits 32 bits: r.bi (program_runtime.vs:21809 cbox_i32), none in -1024..65535, else one block;
+   - a wider long: vs.core/rt-lng-bits over r.bi of each 32-bit word, one block, and one more for each word outside
+     -1024..65535, freed in the call;
+   - a double: r.bf (:21849 box-f64; a cached box for an integral value in [0, 4096)), else one block, freed, then
+     vs.core/num-double's box, one block (-0.0 is not cached, and is read here as 0.0: one block under, never over).
+   A box the memo answers (program_runtime.vs:21827, filled only outside every scope) costs none, and `less` takes no
+   more from a class than the window read there."
+  [v]
+  (let [row (fn [t] {:blocks (inc t) :freed t :classes [[3 (inc t) t]]})
+        none {:blocks 0 :freed 0 :classes []}]
+    (cond
+      (integer? v) (let [lo (bit-and v 4294967295)
+                         hi (quot (- v lo) 4294967296)
+                         lo (if (> lo 2147483647) (- lo 4294967296) lo)]
+                     (cond (permanent? v) none
+                           (<= -2147483648 v 2147483647) (row 0)
+                           :else (row (+ (if (permanent? hi) 0 1) (if (permanent? lo) 0 1)))))
+      (number? v) (row (if (and (>= v 0.0) (< v 4096.0) (== v (double (long v)))) 0 1))
+      :else nil)))
+
+(defn- less
+  "measurement m less the row r, class by class, never more in a class than m read there"
+  [m r]
+  (let [d (into {} (map (fn [[c a f]] [c [a f]]) (:classes r)))
+        taken (map (fn [[c a f]] (let [[x y] (get d c [0 0])] [c (min a x) (min f y)])) (:classes m))]
+    (assoc m
+           :blocks (- (:blocks m) (reduce + 0 (map second taken)))
+           :freed (- (:freed m) (reduce + 0 (map (fn [t] (nth t 2)) taken)))
+           :classes (vec (keep (fn [[[c a f] [_ x y]]] (when-not (and (= a x) (= f y)) [c (- a x) (- f y)]))
+                               (map vector (:classes m) taken))))))
+
+(defn- answers-raw? [c] (try (check/raw-result? (:cir c)) (catch :default _ false)))
+
 (defn- sizes-of [params args] (zipmap params (map size-of args)))
 
 (defn- unboxed-bound
@@ -172,7 +225,9 @@
 
 (defn pin!
   "the certificate's bounds and claims against one measured call (apply f args): {:ok bool :def q :measured blocks
-   :bound [num den]-or-nil :c15-grown bytes :c15-bound [num den]-or-nil :claims […] :failed […] :sizes {…}}.
+   :bound [num den]-or-nil :c15-grown bytes :c15-bound [num den]-or-nil :claims […] :failed […] :sizes {…}
+   :call-shape blocks}. A claim covers the body only: of a definition that answers raw (vs.cost.check/raw-result?),
+   :measured is the call less the call shape's own row at its value (`call-shape`, the blocks :call-shape names).
    :failed names what the measurement contradicts, the claims first — :no-alloc (a block, or a class-15 byte),
    :alloc (over the declared form), :unboxed (over the bound with every \"box\" row at 0) — then :bound (over the
    certificate's blocks bound) and :c15 (over its class-15 bound). Sizes are the arguments', by parameter name.
@@ -184,7 +239,9 @@
         at (fn [lf] (when lf (bound-at lf sizes)))
         b (at (get (:bounds c) "blocks"))
         b15 (at (get (:bounds c) "c15"))
-        mm (measure (thunk-of f args))
+        m0 (measure (thunk-of f args))
+        sh (when (answers-raw? c) (call-shape (:value m0)))
+        mm (if sh (less m0 sh) m0)
         a (:blocks mm)
         g (:c15-grown mm)
         failed (vec (concat
@@ -198,7 +255,7 @@
                       (when (over? a b) [:bound])
                       (when (over? g b15) [:c15])))]
     {:ok (empty? failed) :def q :measured a :bound b :c15-grown g :c15-bound b15 :claims (:claims c) :failed failed
-     :sizes sizes :freed (:freed mm) :classes (:classes mm)}))
+     :sizes sizes :freed (:freed mm) :classes (:classes mm) :call-shape (- (:blocks m0) a)}))
 
 (defn assert-pin!
   "pin!, throwing {:vs.cost/pin-exceeded {:def :measured :bound :claim …}} when it is not ok — :claim the first thing
@@ -249,8 +306,9 @@
         [_ _ q params] (:cir c)
         kb (:kept c)
         _ ((thunk-of f large))
-        ks (kept (thunk-of f small))
-        kl (kept (thunk-of f large))
+        shape (fn [args] (let [r (when (answers-raw? c) (call-shape ((thunk-of f args))))] (if r (- (:blocks r) (:freed r)) 0)))
+        ks (- (kept (thunk-of f small)) (shape small))
+        kl (- (kept (thunk-of f large)) (shape large))
         bs (when kb (bound-at kb (sizes-of params small)))
         bl (when kb (bound-at kb (sizes-of params large)))]
     {:ok (and (some? kb) (not (over? (- ks resolution) bs)) (not (over? (- kl resolution) bl)))
