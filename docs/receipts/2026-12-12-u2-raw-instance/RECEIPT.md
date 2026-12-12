@@ -61,3 +61,41 @@ Not written, named in U2:
 - If the second walk at 0xF2 gaps, the uni frame gaps for that def. Only defs with signatures take that walk.
 
 Checks:
+
+The commit `33dd75ab6` was pushed before these checks finished, to bank the work. This section belongs to the next
+commit.
+
+- Tier 1 (the pre-commit hook on `33dd75ab6`): `TIER1: GREEN`, `check-dsl-backend-reuse` and `check-mesh-hooks`
+  included.
+- `timeout 1800 scripts/corpus-emit -j 1 --out <scratch>/ce-raw jit_wasm.vs jit/runtime_abi.vs wasm/backend.vs
+  wasm/encode.vs`, alone, 6:29:05–6:33:57 AM ET, on the shipped pair `valuescript.wasm` (sha 95a011effe3a3f6b). Judged
+  from each file's forms table: every form that is not a `declare` reported, 0 trips.
+  - `jit_wasm.vs`: 1420/1479 (189 s). The 59 unreported forms are 59 `declare`s; 0 trips. That is 5 more than
+    `992879b2c`'s 1415:
+    - new: `w5-typed-raw-watch` 355 B, `w5-typed-raw-note!` 619, `w5-typed-raw-slots` 2614, `w5-typed-raw-watch!`
+      526, `w5-typed-raw-noted?` 525;
+    - edited: `windex` 635, `local-windex` 655.
+  - `jit/runtime_abi.vs`: 191/197 (12 s). The 6 unreported forms are 6 `declare`s, one of them new
+    (`typed-bodies-close`); 0 trips.
+    - new: `typed-bodies-close` 619 B;
+    - edited: `typed-bodies` 762.
+  - `wasm/backend.vs`: 305/323 (62 s). The 18 unreported forms are 18 `declare`s (one of them edited); 0 trips. That
+    is 4 more than piece 2's 301/319:
+    - new: `d-guarded-parts` 1364 B, `d-guarded-if` 460, `d-typed-raw-slots` 605, `d-typed-raw` 2517;
+    - edited: `d-guarded-body` 495, `uni-module` 24115.
+  - `wasm/encode.vs`: 174/178 (29 s). The 4 unreported forms are 4 `declare`s; 0 trips. That is 3 more than piece 2's
+    171/175:
+    - new: `typed-param-kw` 541 B, `typed-raw-body!` 1544, `typed-bodies!` 1133;
+    - edited: `write-uni-module!` 7321.
+  - The tool's DIED verdict on each file (exit 1) is its known `declare` defect, not a form of this commit.
+- The pin's red on the shipped pair: `VS_TEST_DIR=test/xfail/type-system/u2 timeout 300 bin/vs test -v
+  u2_raw_instance`, alone, 6:33:57–6:34:27 AM ET.
+  - Result: `WALLED(run: form 93 vs.jit-wasm/w5-typed-raw-slots)`, "unresolved callees: 23 in 1 file(s)",
+    `VS-TEST: files=1 pass=0 fail=0 walled=1`.
+  - `bin/vs compile` of the file lists them, all this commit's: `w5-typed-raw-slots` ×14, `w5-typed-raw-noted?` ×4,
+    `w5-typed-raw-note!` ×3, `w5-typed-raw-watch!` ×2.
+  - The pin stays in `test/xfail/` until a pair carries them.
+- Not run: a probe pair or a link (both held), and the parity driver. No module has a raw instance until a def has
+  signatures (unit 1's table), so a module's bytes cannot show it yet.
+- Lost time: about 1 minute. I first launched these checks with a shell `&`, which detaches them, against the
+  conduct rule. I stopped all five of its processes and relaunched as a tracked background task (6:28 → 6:29).
