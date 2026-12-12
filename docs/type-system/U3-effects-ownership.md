@@ -335,6 +335,29 @@ Measured (r21, 1:22:45–1:28:59 AM ET, 376 s; receipt §29): core.vs 3,592 → 
 reader.vs, macros.vs and analyzer.vs unchanged. `any` 2,338 → 2,333 and "pure" 474 → 476 in core.vs. 245 passed, 0
 failed. The "(69)" above counted pins: `rt-rethrow`'s pin is two assertions, so the roster test has 70.
 
+**Amended 2026-12-12, 1:36 AM ET, before the source edit** (step 2; source only): a twelfth batch, 9 rows, so the roster
+has 266. Read from program_runtime.vs's `js/` ground rows that §29 left (every one the corpus calls) and r21's
+macros.vs answer. 1 — `js/Array.isArray` (`isarr`, :5449: a tag test), `js/Number.isFinite`, `js/Number.isNaN`
+(`isfin`, `isnan`, :9236, :9258: a BOOL box), `js/Object.is` (`k7objis`, :9685: a BOOL box), `js/Math.trunc`,
+`js/Math.abs` (`mtrunc`, `mabs`, :9263, :9294: a number, the argument or a new one, as `rt-int`),
+`vs.form-runtime/isNumberForm` (`isnumf`, ground row :96753: a tag test); 2 — `aget`, bare: an intern.vs leaf (:278,
+`0x0058`) whose ground row binds the bare spelling (`aget1`, :96807: an element, or nil), and the emitter reads `aget`,
+`clojure.core/aget` and `vs.core/aget` as one (jit_wasm.vs:6105). The `vs.core/aget` row holds only in `vs.core`,
+where `eo-bare-class` adds the namespace, so a bare `aget` in any other namespace reads `any` today; 6 —
+`vs.reader-host/keyword` (`kw2`, ground row :96763: a new keyword block of the name's bytes, or of the namespace's and
+the name's; nothing interned). Not rows, read: `vs.core/rt-reader-meta-form` (`rdmf`, :5199: the reader's meta table,
+slot 460, a cell this vocabulary cannot name); `vs.reader/keyword-ns` (a reader.vs `defn`: a required namespace's name,
+step 5's transport). Expected before the run: core.vs — `Array.isArray` 18 (r21), `Number.isFinite` and `Math.trunc`
+one text call each: about 20, from 3,417 to about 3,397, and by no less than 18; its 86 `aget` calls already read the
+`vs.core/aget` row. macros.vs — `aget` 6, `Object.is` 4, `isNumberForm` 4, `keyword` 3, `Number.isFinite` 3 (r21),
+and `Math.abs` 2, `Math.trunc`, `Number.isNaN`, `Array.isArray` one text call each: about 25, from 165 to about 140,
+and by no less than 20. analyzer.vs (the scanned copy) — `vs.reader-host/keyword` 8 text calls, `aget` 1: about 9,
+from 4,358 to about 4,349; none was in r21's answer (cut at 12 names), so the band is 0 to 9, and the run counts them
+before and after. reader.vs calls none: 121, unchanged. Three new pins (73): a bare `(aget a i)` in `u3.leaf` (`effect
+2 -` · `own 2 b,b -> alias:0.*`, as the `vs.core/aget` pin `el`); `js/Array.isArray` (`effect 1 -` · `own 1 b ->
+scalar`); `vs.reader-host/keyword` (`effect 2 alloc` · `own 2 b,b -> fresh`). 248 assertions pass. The same run ranks
+core.vs's unknown callees 31–130 under the 266-row roster, for the next batch.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

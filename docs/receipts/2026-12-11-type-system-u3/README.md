@@ -1478,3 +1478,9 @@ compile; the section exactly as in the tree, lines 7550–9791):
 - **Against the expectation, core.vs fell by 175**, expected about 174 and no less than 160: over by 1. The 15 names
   read the 174 expected. The other names fell by 1 net, below the answer's cut of 30 (the 29 names shown are
   unchanged), so it is not named.
+- **Two readings of the open names, corrected in the spec's step 2 with this record:**
+  - The not-rows paragraph called `line-view?` a host and emitter spelling with no export and no ground row. It is a
+    core.vs `defn` (:19944, declared :351) below its first call (:483): a forward reference, `any` by §2.1.
+  - Reading r21's 30 most-read names for the open-rows paragraph, I first wrote `js/Array.isArray` as interop with no
+    ground row. It has one (`isarr`, program_runtime.vs:96639), so it is an open row. I corrected that before the
+    commit; the twelfth batch takes it.
