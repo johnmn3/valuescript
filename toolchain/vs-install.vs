@@ -23,7 +23,6 @@
    (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
    prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
@@ -147,7 +146,7 @@
                    " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run \"tier 2: the host's cc\"\n"
                    "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"}}\n"))
       (run! "tar" ["tar" "-czf" (str out ".tar.gz") "-C" (parent out) name] {})
-      (println (str "vs-install: BUILT " out " · app/" name ".wasm " (count wb) " B sha256 " (sha/hex wb)
+      (println (str "vs-install: BUILT " out " · app/" name ".wasm " (vs.core/byte-count wb) " B sha256 " (sha/hex wb)
                     " · key " (subs key 0 12) " · caps " (count proven) " · libs " (count lrows) " · " out ".tar.gz · " (secs t-all)))
       0)))
 
