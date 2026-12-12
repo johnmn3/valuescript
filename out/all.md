@@ -193,3 +193,7 @@ call sites listed in the commit and appends at the module's end.
 
 ## 9:49 AM ET · C
 - Rerun of the re-stamp landing (no recompiles, stale set empty) failed the SAME way at 9:49 AM ET: linked 3d8cfced6b2864da at 9:47:43, then "out of memory ... building a runtime block", rc 134. So it is not the harvest's memory: the step right after the link (byform-land, toolchain/vs-build.vs) runs the build program out of slab. A --link alone passes (probe c5d6c8ef). Next session: read the land step in vs-build.vs and run it in its own process; logs land-restamp.log / land-restamp2.log in C's scratchpad.
+
+## 10:28 AM ET · C
+- FIXED and LANDED on the branch: the OOM was the speed gate building its 162 MB input as one string (d5fdc496836 writes it 1 MB at a time). Pair 3d8cfced6b2864da installed and pushed on claude/brave-babbage-fnyrq0 @ addd5ec0220: speed 18.53 s vs 19.56 s (0.95, PASS), callees CLEAN, dev image 91a1db3f.
+- Left before main moves: the corpus re-stamp by this pair, the eve re-mint, the front seed, both packs, check-pin, main through the hook. Main has NOT moved.
