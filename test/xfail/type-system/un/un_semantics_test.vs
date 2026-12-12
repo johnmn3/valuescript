@@ -222,4 +222,11 @@
   (is (= "llo" (vs.core/byte-subs (id "héllo") 3)))
   (is (= 3 (vs.core/byte-index-of (id "héllo") "l")))
   (is (= 4 (vs.core/byte-last-index-of (id "héllo") "l")))
+  ;; the 3-argument forms (prog--vs-core--byte-index-of--3 / --byte-last-index-of--3; the ARITY lint reads them under
+  ;; the plain name since 69d495b8df0): from counts bytes, the answer too, nil when absent
+  (is (= 4 (vs.core/byte-index-of (id "héllo") "l" 4)))
+  (is (= 3 (vs.core/byte-index-of (id "héllo") "l" 2)))
+  (is (nil? (vs.core/byte-index-of (id "héllo") "é" 2)))
+  (is (= 3 (vs.core/byte-last-index-of (id "héllo") "l" 3)))
+  (is (nil? (vs.core/byte-last-index-of (id "héllo") "l" 2)))
   (is (= 5 (count "héllo"))))
