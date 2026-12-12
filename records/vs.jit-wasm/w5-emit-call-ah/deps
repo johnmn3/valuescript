@@ -1,4 +1,5 @@
 =
+vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/w5-ah-locals
 vs.jit-wasm/w5-ah-mark-env

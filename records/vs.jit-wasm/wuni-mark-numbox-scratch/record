@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wuni-mark-numbox-scratch
 source src/vs/jit_wasm.vs
 span sha256:197987a8c27b747e2d0825b29e83112b926d815c6c8f0ee3f68f0f9114becd81 722
-module fn fn.wasm sha256:95de6844e579d5096f8b7181bfefda1a9ff78b1c298dcd0f0a91fae9c04b006b 1535 kind=1
+module fn fn.wasm sha256:ae775831cd3df504582d80b5d0d1658ddcbade6d0067d761982ced586df39b63 1564 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,12 +11,13 @@ leaf fn 4 "vs.jit-wasm/-w39-body-pairs"
 leaf fn 5 "vs.jit-wasm/w4-body-local-bytes"
 leaf fn 6 "vs.jit-wasm/scanread-scratch-count"
 leaf fn 7 "vs.jit-wasm/mark-refslot-nilnorm"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/-ACCB-TK"
-leaf fn 10 "lookup-value"
-leaf fn 11 "count"
-leaf fn 12 "vs.jit-wasm/mark-numbox-scratch"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/-ACCB-TK"
+leaf fn 11 "lookup-value"
+leaf fn 12 "count"
+leaf fn 13 "vs.jit-wasm/mark-numbox-scratch"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
