@@ -4277,6 +4277,31 @@
   (when (some? (deref w5-typed-rows))
     (swap! w5-typed-rows conj (str caller " typed-call " callee " " (w5-typed-sig-text sig))))
   nil)
+;; ── THE TYPED CALL SITE (type-system U2 step 5, §2.2 (d)) ────────────────────────────────────────────────────────────────────
+;; w5-typed-sig: [k sig] for a direct call whose callee has typed instances (w5-typed-sigs) and whose every argument matches
+;; instance k: a "long" / "double" param takes an argument whose w5-rung-mt is that scalar, an "any" param takes anything;
+;; else nil, and the call takes u.d<n> as today. w5-emit-typed-call (the raw arguments, u.t<k>, the tag split) is not
+;; written: THE LINK's u.t<k> member and the instance frames do not exist yet (step 4's receipt), so no site may call one.
+(defn w5-typed-arg-name [mt] (cond (= mt (w6-mt-long)) "long" (= mt (w6-mt-dbl)) "double" :else nil))
+(defn w5-typed-sig [node env]
+  (if (not= (ir-type-key node) 0x4e43414c)
+    nil
+    (let [nm (uni-callee-name node)
+          sigs (if (nil? nm) [] (w5-typed-sigs nm))
+          argc (ir-call-argc node)]
+      (if (= (count sigs) 0)
+        nil
+        (let [as (loop [i 0 acc []]
+                   (if (< i argc) (recur (+ i 1) (conj acc (w5-typed-arg-name (w5-rung-mt (call-arg node i) env)))) acc))]
+          (loop [k 0]
+            (if (< k (count sigs))
+              (let [s (nth sigs k) ps (nth s 0)]
+                (if (if (= (count ps) argc)
+                      (loop [i 0] (if (< i argc) (if (or (= (nth ps i) "any") (= (nth ps i) (nth as i))) (recur (+ i 1)) false) true))
+                      false)
+                  [k s]
+                  (recur (+ k 1))))
+              nil)))))))
 (defn w5-ty-long-mask [fn]
   (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
     (reset! w5-ty-def-nid 0)
