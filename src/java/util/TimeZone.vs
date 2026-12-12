@@ -13,7 +13,7 @@
    Not modeled (named limits): a zone's history before its rule's first year (America/New_York before 1967 is
    standard time all year; the EU rule starts 1981; Europe/London's 1968-71 standard +1 is not carried); the
    Julian calendar before the Gregorian cutover of 1582 (dates there are proleptic Gregorian); setID / setRawOffset
-   (a zone is an immutable value here)." {:vs/lang true}
+   (a zone is an immutable value here)."
   (:require [vs.interop :as i]
             [System :as arm]))
 
