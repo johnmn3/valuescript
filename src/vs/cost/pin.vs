@@ -131,13 +131,15 @@
                          (range 15)))}))
 
 (defn size-of
-  "|x|, the size the rules give a value (§2.4): a counted value's count; an integer's max(0, x); any other finite
-   number's max(0, x) rounded up, the trips of a loop that counts up to it; else nil"
+  "|x|, the size the rules give a value (§2.4): a counted value's count; a string's count, as `count` answers it
+   (UTF-16 units: a character past U+FFFF counts 2; a string is not counted?); an integer's max(0, x); any other
+   finite number's max(0, x) rounded up, the trips of a loop that counts up to it; else nil"
   [x]
   (cond (integer? x) (if (neg? x) 0 x)
         (number? x) (when (and (= x x) (< -9.0E18 x 9.0E18))
                       (let [q (long x)] (cond (neg? x) 0 (< q x) (inc q) :else q)))
         (counted? x) (count x)
+        (string? x) (count x)
         :else nil))
 
 (defn bound-at

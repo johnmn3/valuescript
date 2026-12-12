@@ -62,6 +62,9 @@
   (is (= 2 (pin/size-of {:a 1 :b 2})))
   (is (= 3 (pin/size-of 2.5)) "a loop counting up to 2.5 makes 3 trips")
   (is (= 0 (pin/size-of -2.5)))
+  (is (= 3 (pin/size-of "abc")) "a string's size is its count; a string is not counted?")
+  (is (= 5 (pin/size-of "héllo")))
+  (is (= 4 (pin/size-of "x😀y")) "UTF-16 units, as count answers")
   (is (nil? (pin/size-of :k)))
   (is (nil? (pin/size-of nil))))
 
