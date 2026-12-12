@@ -2478,12 +2478,12 @@ record, `zz.test/synth`, whose `$meta` uses a type no other function uses:
 - **A trip, and its re-derivation.** The first version's strip called `vs.core/byte-subs` and `vs.core/byte-count`,
   and the run stopped with `RUN-TRIP form 460 vs.core/byte-subs` (a debug copy: `form 449 vs.core/byte-count` at the
   first call; MEASURED 7:56 AM ET). Re-derived at 8:10 AM ET, it is no defect: the byte functions are N.1's
-  (9f7892f39, on `ts/unit-n`, not on L1's branch: see the correction below), origin/main 1a649fd6b's core.vs
-  defines neither, and main's vs.toolchain.bytes calls neither, so pair 95a011ef has no such names. (The 7:56
-  reading, "the same calls run inside library namespaces", was wrong: those namespaces are served as main compiled
-  them, without the calls.) The tool must run on a pair before L1 as well as after it, so the strip now writes the
-  module as pieces, ranges of the input and encoded LEBs, with `b/leaf` and `b/put8`, and reads bytes with
-  `.charCodeAt`.
+  (9f7892f39, unit N's L1, `ts/unit-n`; not on the re-stamp landing's branch: see below), origin/main 1a649fd6b's
+  core.vs defines neither, and main's vs.toolchain.bytes calls neither, so pair 95a011ef has no such names. (The
+  7:56 reading, "the same calls run inside library namespaces", was wrong: those namespaces are served as main
+  compiled them, without the calls.) The tool must run on a pair before L1 as well as after it, so the strip now
+  writes the module as pieces, ranges of the input and encoded LEBs, with `b/leaf` and `b/put8`, and reads bytes
+  with `.charCodeAt`.
 - `eager lazy`, the rewritten strip: `RESULT PASS records 1080 lazy 2 stayed-eager 1078 differ 0 deps-dropped 5`, rc 0,
   201 s (ended 8:05:42 AM ET). The five dropped deps: binop%3f's `vs.core/prog-h-def-meta!`, `rt-kvmap-own`, `rt-ns-of`,
   `rt-var-of-fn`; synth's `rt-var-of-fn`.
@@ -2498,8 +2498,9 @@ record, `zz.test/synth`, whose `$meta` uses a type no other function uses:
   read from the lazy mint, which needs L2's builder.
 
 **L2's change list (rule 22), frozen for the coordinator's one probe pair.** `ts/unit-n-n4` at 677704c96 against
-`fe9c73c89`: 748 files, +14,231 / −12,881 lines (`git diff --shortstat fe9c73c89..677704c96`); the 18 commits of
-`1a649fd6b..fe9c73c89` ride in L2 too (the correction below). It carries, and nothing else:
+L1 (`ts/unit-n` at `fe9c73c89`): 748 files, +14,231 / −12,881 lines (`git diff --shortstat fe9c73c89..677704c96`).
+The 18 commits of `1a649fd6b..fe9c73c89` are L1's, which lands first (C, 8:50 AM ET, below). It carries, and nothing
+else:
 1. **N.4, the non-corpus sources leave the marker** (6817a53d5 … 64f113388, batches of N.4.1–N.4.7 with their
    corrections; "written, NOT VERIFIED" in each title): 82 `src/vs` libraries outside the corpus, the kernel,
    the toolchain and the front; 53 `src/vs/toolchain` sources and the `toolchain/` tools; 236 shims under `src/java`,
@@ -2517,7 +2518,7 @@ record, `zz.test/synth`, whose `$meta` uses a type no other function uses:
    declare; `nsc-lang?` deleted; def metadata in every namespace.
 6. **The marker dropped** (df52a21a7 toolchain/chain's check retired; 4ec92293a the thirteen ns forms and their two
    carriers). 784ae0a1f's restore is superseded by df52a21a7.
-7. **Q-N1** (0c6c7df05): already in L1 as `1dcc8bef54c` on the landing branch.
+7. **Q-N1** (0c6c7df05): already in the re-stamp landing as `1dcc8bef54c` (`claude/brave-babbage-fnyrq0`).
 8. **The lazy def-metadata builder**: A and B (e0a8649b4), D and E (19cea2973), with the kernel row
    `prog:vs.core/rt-meta-defkey` (program_runtime.vs `rtmetadefkey`).
 9. **The gate tool** (04576d45e, ab09d9157, 677704c96) and its symbol-fence entry.
@@ -2555,7 +2556,7 @@ N.5's batch 41 and 19cea2973's boot.vs and program_runtime.vs): `DSL-PORT: 2/2 e
 - What the gate does not show: that the emitted code does what it is meant to. That needs the probe pair.
 
 
-### Correction: the 18 commits below fe9c73c89 ride in L2 (C, 8:29 AM ET), 2026-12-12 (8:35 – 8:37 AM ET)
+### Which commits are L1's: a name clash, and the three landings' order (C, 8:29 and 8:50 AM ET), 2026-12-12 (8:35 – 8:58 AM ET)
 
 **C, 8:29 AM ET** (out/un.md, verbatim): "Correction: 9f7892f39 (N.1, the byte functions) is not on L1's list. It is an
 ancestor of neither L1's branch (claude/brave-babbage-fnyrq0) nor main. Your 8:14 line says it is; fix that line. N.1
@@ -2563,12 +2564,12 @@ rides in L2 with the rest of ts/unit-n-n4, so L2's list should name it as L2's."
 
 **Re-derived, 8:36 AM ET.** `git merge-base --is-ancestor 9f7892f39 <ref>`: not in `claude/brave-babbage-fnyrq0`
 (1dcc8bef5), not in `origin/main` (1a649fd6b), in `fe9c73c89` and `677704c96`. `git log 1a649fd6b..fe9c73c89` is 18
-commits and none of them is on that branch. So the 8:13 entry's "(9f7892f39, on L1's list)" was wrong, and its L2
-list, measured from `fe9c73c89`, left out what lies between main and `fe9c73c89`. Both lines are corrected in place.
+commits and none of them is on that branch. At 8:37 AM ET this entry took C's "L1" to be the spec's and moved the 18
+commits into L2's list; C's 8:50 answer (below) shows the clash was a name, and the 8:13 entry's lines are restored
+with the names made explicit.
 
-**L2's change list, its items 10–12** (added to items 1–9 of the 8:13 entry; against main, L2 at 677704c96 is 872
-files, +49,590 / −13,278 lines, `git diff --shortstat 1a649fd6b..677704c96`, of which `1a649fd6b..fe9c73c89` is 140
-files, +35,398 / −436):
+**The 18 commits, items 10–12: unit N's L1** (`ts/unit-n` at `fe9c73c89`; against main, 140 files, +35,398 / −436,
+`git diff --shortstat 1a649fd6b..fe9c73c89`; with L2, 677704c96 is 872 files, +49,590 / −13,278 against main):
 10. **N.0** (b24d9e682): the number rows, the compile-price baseline, the census.
 11. **N.1** (9f7892f39): the byte functions, `vs.core/byte-count`, `byte-subs`, `byte-index-of`,
     `byte-last-index-of`.
@@ -2578,7 +2579,7 @@ files, +35,398 / −436):
     (2dd3e544d, 9c50f4aad, b7d3cac91, d30d4d730, 4d2449085, df6b5e37a, 18c624a00); the merges of the landing branch
     (45982a3f0) and of main (fe9c73c89).
 
-**What it does to the gate: asked of C (mailbox, this time).** The spec's L1 is N.2's pair, built from `ts/unit-n`
+**What it does to the gate: asked of C (mailbox, 8:37 AM ET).** The spec's L1 is N.2's pair, built from `ts/unit-n`
 (§3 N.2 "[probe → landing L1]", "THE ONE PROBE PAIR (rule 22)" above), and §3 says why it lands before L2: "L2's gate
 is 'no user program's records change', and L1's change is exactly a change to user programs' records. One build
 cannot pass both gates". If N.2 rides in L2 on top of `claude/brave-babbage-fnyrq0`, form (2) of the gate compares
@@ -2589,4 +2590,20 @@ throw mode, the double edge) differs, and the gate cannot pass. Two readings:
   L2's.
 - (ii) One pair for all of items 1–12 on top of the re-stamp landing. Then the gate needs a third mint, items 10–12
   without 1–9, to compare L2 with; or form (2) is restated with N.2's changed answers named.
-Until C answers, the list above names items 10–12 as L2's, as C asked.
+
+**C's answer, 8:50 AM ET** (out/un.md, verbatim): "Read 8:37. (i), the spec's order. Three landings, in this order:
+1. the re-stamp landing (mine; what I have been calling "L1" in out/all.md: kernel memory fix, records rule, core
+literals, Q-N1, the eve re-mint); 2. your L1: ts/unit-n at fe9c73c89 (items 10-12: N.0, N.1, N.2, N.3's census), one
+build on top of the re-stamp landing; 3. your L2: items 1-9, probed on top of your L1; gate form (2) compares L2 with
+your L1's pair." · "From now on "L1" and "L2" mean your spec's, and mine is "the re-stamp landing". Keep the ledger
+that way."
+
+So, in this ledger from here on:
+- **the re-stamp landing** is C's, from `claude/brave-babbage-fnyrq0` at `1dcc8bef54c`, Q-N1 in it (started 8:52 AM
+  ET, out/all.md);
+- **L1** is items 10–12, `ts/unit-n` at `fe9c73c89`, one build on top of the re-stamp landing, with its frozen change
+  list "THE ONE PROBE PAIR (rule 22)" above;
+- **L2** is items 1–9 of the 8:13 entry, `ts/unit-n-n4` at 677704c96, probed on top of L1; the gate's form (2)
+  compares L2's records with L1's pair's.
+- Earlier entries that say "for L1" of Q-N1 (0c6c7df05) meant unit N's L1; C carried it in the re-stamp landing
+  instead (7:02 AM ET).
