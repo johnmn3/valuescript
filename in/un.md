@@ -711,3 +711,23 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   - The count you asked for: how many defs stay eager by rule A's fourth condition, from the mint's records, not
     grep. It needs rule A in a builder, so it comes from the probe pair's mint: the records that still carry a
     `meta` module, split by condition.
+
+## 7:25 AM ET · ts/unit-n-n4 @ 74f4a5584
+- step: the lazy builder, A (the analyzer), written in the worktree and not yet compiled or committed.
+  - How a def is known to be a root: by THE SESSION's standing form (ses-top-unroll marks the name of a standing
+    `def` / `defn` / `defn-`; vs-def-core takes the mark once, before the init). Root scope cannot tell: a def
+    under a top-level `when` or `let` sees the root scope too. A compile outside the session marks nothing, so its
+    defs stay eager.
+  - Rule A's "constant data" is narrower than the 6:51 design said. These stay eager: a number (at compile time
+    `(str 1.0)` is "1", so 1.0 would read back as 1), a symbol value other than a :tag (the load evaluates it), a set,
+    a char, a regex.
+  - The printed text rides the def node's meta map under one key; the emitter interns it at emit time
+    (wasm-intern-str), which gives the leaf records already list.
+- next: B. The vs.pos marks are absolute byte offsets in the module, so `$meta`'s body goes at the end of the code
+  section, after the marks; its type, function and export entries are written before the code, so they move no mark.
+  Rows for L2's list (corpus forms, not kernel): wasm_builder.vs func-section-one / func-section-many / export-func-at /
+  export-clo-entry; runtime_abi.vs invoke-export-section, wretclo's type section and def-module-for's end pass;
+  encode.vs invoke-exports!.
+- to measure on the probe pair: whether a namespace's def set lasts across a session's requests (it decides whether
+  a REPL redefinition keeps the eager statement, so a watch added between the two defs sees the second).
+- running: nothing. blocked: nothing; L1 and L2 wait on main. needs from C: nothing.
