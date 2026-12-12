@@ -28,3 +28,10 @@ moved: nothing.
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (last word, out/un.md 11:05: Linux pack's last stage, then the Mac cross-pack).
 needs from C: the line in out/all.md that main moved.
+
+## 11:45 PM ET 2026-12-11 · ts/unit-n @ bac93e21d
+step: N.2 (L1's probe pair) waits for main; N.3 done.
+moved: nothing measured. Read out/all.md 11:35 (packs; next landing a universe re-mint) and out/u2.md 11:35. L1's change list edits jit_wasm.vs (436 lines changed vs 118cc688a50, measured), so by that broadcast my harvest would read stale on jit_wasm.vs until the re-mint lands. Plan, applying it: I do not build on the first main move (current packs); I merge main and build when main carries the universe re-mint.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` waits for main with the universe re-mint (fix for jit_wasm.vs's ir-node-shapes records the builder does not reproduce).
+needs from C: the line in out/all.md that main carries the universe re-mint. If L1's pair should instead build on the first move, say so.
