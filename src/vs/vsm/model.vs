@@ -351,6 +351,20 @@
                                (VsM.Cost.alloc c (VsM.layout b))
                                (List.cons (VsM.Ev.alloc next (VsM.classOf b)) tr))))))))
 
+    ;; an allocation whose build makes more blocks than the one it answers (a map: its root and the nodes of its trie):
+    ;; the cell is that block, of class cls, and every class of the build is charged
+    (def VsM.allocL [s VsM.S, b VsM.B, cls Nat, layout (List Nat)] (Prod Nat VsM.S)
+      (match s
+        ((mk H c tr)
+         (match H
+           ((mk cells next epoch scopes)
+            (Prod.mk next
+                     (VsM.S.mk (VsM.Heap.mk (List.cons (Prod.mk next (VsM.Cell.mk b cls 0 VsM.St.live (VsM.isNil scopes)))
+                                                       cells)
+                                            (Nat.succ next) epoch (VsM.logAlloc scopes next))
+                               (VsM.Cost.alloc c layout)
+                               (List.cons (VsM.Ev.alloc next cls) tr))))))))
+
     ;; a holder more: the writer holds what it stores. A queued block taken back is live again
     (def VsM.hold [s VsM.S, l Nat] VsM.S
       (match s
@@ -595,6 +609,7 @@
     (def VsM.wrap64 [i Int] Int (VsM.s64 (VsM.u64 i)))
     (def VsM.inLong [i Int] Bool
       (match i ((ofNat n) (VsM.lt n 9223372036854775808N)) ((negSucc n) (VsM.lt n 9223372036854775808N))))
+    (def VsM.inI32 [i Int] Bool (match i ((ofNat n) (VsM.lt n 2147483648N)) ((negSucc n) (VsM.lt n 2147483648N))))
     (def VsM.and64 [a Int, b Int] Int (VsM.s64 (VsM.bitwise VsM.and 64 (VsM.u64 a) (VsM.u64 b))))
     (def VsM.or64 [a Int, b Int] Int (VsM.s64 (VsM.bitwise VsM.or 64 (VsM.u64 a) (VsM.u64 b))))
     (def VsM.xor64 [a Int, b Int] Int (VsM.s64 (VsM.bitwise VsM.bxor 64 (VsM.u64 a) (VsM.u64 b))))
@@ -987,7 +1002,134 @@
     (def VsM.long1 [vs (List VsM.V), s VsM.S, f (=> Int Int)] VsM.Res
       (VsM.num1 vs s
                 (fun [a VsM.Num, s1 VsM.S]
-                     (match a ((long i) (VsM.retLong s1 (f i))) (_ (VsM.Res.stuck "IllegalArgumentException" s1))))))])
+                     (match a ((long i) (VsM.retLong s1 (f i))) (_ (VsM.Res.stuck "IllegalArgumentException" s1))))))
+
+    ;; ── a map key's hash (§2.3): xxhash.vs xxh3_128 over the key's canonical bytes, its 1-16-byte paths, step for step
+    ;; over Nat (u64 words). The constants are the kernel's: its primes (xxhash.vs:65-74) and the xors of the kSecret
+    ;; words each path reads (init_secret_body; seed 0): s32 0⊕4 and 8⊕12, s64 16⊕24, 32⊕40 and 48⊕56
+    (def VsM.x64 [a Nat, b Nat] Nat (VsM.bitwise VsM.bxor 64 a b))
+    (def VsM.mul64 [a Nat, b Nat] Nat (Nat.mod (Nat.mul a b) 18446744073709551616N))
+    ;; the high word of the 128-bit product (mul64to128's hi)
+    (def VsM.mulHi [a Nat, b Nat] Nat (Nat.div (Nat.mul a b) 18446744073709551616N))
+    (def VsM.add64 [a Nat, b Nat] Nat (Nat.mod (Nat.add a b) 18446744073709551616N))
+    (def VsM.shrN [a Nat, n Nat] Nat (Nat.div a (VsM.pow2 n)))
+    (def VsM.xsh [h Nat, n Nat] Nat (VsM.x64 h (VsM.shrN h n)))
+    (def VsM.xxh.av64 [h Nat] Nat
+      (VsM.xsh (VsM.mul64 (VsM.xsh (VsM.mul64 (VsM.xsh h 33) 14029467366897019727N) 29) 1609587929392839161) 32))
+    (def VsM.xxh.av3 [h Nat] Nat (VsM.xsh (VsM.mul64 (VsM.xsh h 37) 1609587791953885689) 32))
+    ;; x's low n bytes in the other order (swap32, swap64)
+    (defrec VsM.swapN [] (n Nat) [x Nat, acc Nat] Nat
+      (zero acc)
+      ((succ k) (rec k (Nat.div x 256) (Nat.add (Nat.mul acc 256) (Nat.mod x 256)))))
+    (def VsM.byteOf [xs (List Nat), i Nat] Nat (match (VsM.nth xs i) (none 0) ((some b) b)))
+    ;; the little-endian word of the n bytes of xs from i
+    (defrec VsM.leN [] (n Nat) [xs (List Nat), i Nat] Nat
+      (zero 0)
+      ((succ k) (Nat.add (VsM.byteOf xs i) (Nat.mul 256 (rec k xs (Nat.succ i))))))
+    ;; x's low n bytes, the most significant first, then acc
+    (defrec VsM.beN [] (n Nat) [x Nat, acc (List Nat)] (List Nat)
+      (zero acc)
+      ((succ k) (rec k (Nat.div x 256) (List.cons (Nat.mod x 256) acc))))
+    ;; the hash's 16 bytes as write_be stores them: hi, then lo, each most significant first
+    (def VsM.xxh.out [hi Nat, lo Nat] (List Nat) (VsM.append (VsM.beN 8 hi List.nil) (VsM.beN 8 lo List.nil)))
+    (def VsM.xxh.len1to3 [xs (List Nat), n Nat] (List Nat)
+      (let [cl (Nat.add (Nat.add (Nat.mul (VsM.byteOf xs 0) 65536) (Nat.mul (VsM.byteOf xs (Nat.div n 2)) 16777216))
+                        (Nat.add (VsM.byteOf xs (Nat.sub n 1)) (Nat.mul n 256)))
+            sw (VsM.swapN 4 cl 0)
+            ch (Nat.add (Nat.mod (Nat.mul sw 8192) 4294967296) (Nat.div sw 524288))]
+        (VsM.xxh.out (VsM.xxh.av64 (VsM.x64 ch 808198283)) (VsM.xxh.av64 (VsM.x64 cl 2267503259)))))
+    (def VsM.xxh.len4to8 [xs (List Nat), n Nat] (List Nat)
+      (let [k (VsM.x64 (Nat.add (VsM.leN 4 xs 0) (Nat.mul (VsM.leN 4 xs (Nat.sub n 4)) 4294967296))
+                       14190881133394760876N)
+            pm (Nat.add 11400714785074694791N (Nat.mul n 4))
+            lo0 (VsM.mul64 k pm)
+            hi1 (VsM.add64 (VsM.mulHi k pm) (VsM.mul64 lo0 2))
+            lo1 (VsM.xsh (VsM.x64 lo0 (VsM.shrN hi1 3)) 35)
+            lo2 (VsM.xsh (VsM.mul64 lo1 11507291218515648293N) 28)]
+        (VsM.xxh.out (VsM.xxh.av3 hi1) lo2)))
+    (def VsM.xxh.len9to16 [xs (List Nat), n Nat] (List Nat)
+      (let [il (VsM.leN 8 xs 0)
+            ih (VsM.leN 8 xs (Nat.sub n 8))
+            a (VsM.x64 (VsM.x64 il ih) 6455697860950631241)
+            ml (VsM.add64 (VsM.mul64 a 11400714785074694791N) (Nat.mul (Nat.sub n 1) 18014398509481984))
+            ih1 (VsM.x64 ih 13979869743488056664N)
+            mh (VsM.add64 (VsM.mulHi a 11400714785074694791N)
+                          (VsM.add64 ih1 (Nat.mul (Nat.mod ih1 4294967296) 2246822518)))
+            ml1 (VsM.x64 ml (VsM.swapN 8 mh 0))
+            hh (VsM.add64 (VsM.mulHi ml1 14029467366897019727N) (VsM.mul64 mh 14029467366897019727N))]
+        (VsM.xxh.out (VsM.xxh.av3 hh) (VsM.xxh.av3 (VsM.mul64 ml1 14029467366897019727N)))))
+    ;; the hash of 1 to 16 bytes; none past them (the 17-240-byte and long paths have no rule yet)
+    (def VsM.xxh128 [xs (List Nat)] (Option (List Nat))
+      (cond (Nat.beq (VsM.len xs) 0) Option.none
+            (Nat.ble (VsM.len xs) 3) (Option.some (VsM.xxh.len1to3 xs (VsM.len xs)))
+            (Nat.ble (VsM.len xs) 8) (Option.some (VsM.xxh.len4to8 xs (VsM.len xs)))
+            (Nat.ble (VsM.len xs) 16) (Option.some (VsM.xxh.len9to16 xs (VsM.len xs)))
+            :else Option.none))
+    ;; a map key's canonical bytes (program_runtime.vs k7tokey): a keyword's [1][":" text] (kw_key → kmap.vs tks), its
+    ;; text's UTF-8 its units while every unit is ASCII. Other keys have no rule yet
+    (defrec VsM.isAscii [] (xs (List Nat)) [] Bool
+      (nil true)
+      ((cons x t) (VsM.and (VsM.lt x 128) (rec t))))
+    (def VsM.mapKey [k VsM.V] (Option (List Nat))
+      (match k
+        ((vkw x) (if (VsM.isAscii x) (Option.some (List.cons 1 (List.cons 58 x))) Option.none))
+        (_ Option.none)))
+    ;; a key's hash and its canonical length
+    (def VsM.hamt.keyInfo [k VsM.V] (Option (Prod (List Nat) Nat))
+      (match (VsM.mapKey k)
+        (none Option.none)
+        ((some kb) (match (VsM.xxh128 kb) (none Option.none) ((some h) (Option.some (Prod.mk h (VsM.len kb))))))))
+    (defrec VsM.hamt.allKeyed [] (ps (List (Prod VsM.V VsM.V))) [] Bool
+      (nil true)
+      ((cons p t) (match p ((mk k v) (match (VsM.hamt.keyInfo k) (none false) ((some i) (rec t)))))))
+    (defrec VsM.hamt.infos [] (ps (List (Prod VsM.V VsM.V))) [] (List (Prod (List Nat) Nat))
+      (nil List.nil)
+      ((cons p t) (match p ((mk k v) (match (VsM.hamt.keyInfo k) (none (rec t)) ((some i) (List.cons i (rec t))))))))
+    ;; the trie (hamt.vs). A hash's 5-bit slice at shift (mask_hash): from its byte shift/8 and the next, the last byte
+    ;; alone from byte 15
+    (def VsM.hamt.slice [h (List Nat), shift Nat] Nat
+      (Nat.mod (VsM.shrN (if (Nat.ble 15 (Nat.div shift 8))
+                             (VsM.byteOf h 15)
+                             (Nat.add (VsM.byteOf h (Nat.div shift 8)) (Nat.mul 256 (VsM.byteOf h (Nat.succ (Nat.div shift 8))))))
+                         (Nat.mod shift 8))
+               32))
+    ;; the entries whose slice at shift is j
+    (defrec VsM.hamt.inSlot [] (es (List (Prod (List Nat) Nat))) [shift Nat, j Nat] (List (Prod (List Nat) Nat))
+      (nil List.nil)
+      ((cons e t) (match e ((mk h kl) (if (Nat.beq (VsM.hamt.slice h shift) j) (List.cons e (rec t shift j)) (rec t shift j))))))
+    ;; a slot's bytes in its node (node_total_size): one entry inline, its hash (HASH_SIZE 16) and its kv
+    ;; [klen:4][key][vlen:4][the value's slot, EXTCID_CORE 64]; two or more a child, its slot (EXTCID_CORE 64)
+    (def VsM.hamt.slotBytes [es (List (Prod (List Nat) Nat))] Nat
+      (match es
+        (nil 0)
+        ((cons e t) (match t (nil (match e ((mk h kl) (Nat.add 88 kl)))) ((cons e2 u) 64)))))
+    ;; a node's bytes: NODE_CHILDREN_OFF 269 and its 32 slots'
+    (defrec VsM.hamt.bytesN [] (n Nat) [es (List (Prod (List Nat) Nat)), shift Nat] Nat
+      (zero 269)
+      ((succ j) (Nat.add (VsM.hamt.slotBytes (VsM.hamt.inSlot es shift j)) (rec j es shift))))
+    (def VsM.hamt.nodeBytes [es (List (Prod (List Nat) Nat)), shift Nat] Nat (VsM.hamt.bytesN 32 es shift))
+    ;; the classes of the nodes an assoc writes (hamt.vs node_assoc, its rebuilds and make_two_entry_node's chain): the
+    ;; node at each level of the key's path in the NEW map's trie, from the root node down to the one that holds the key
+    ;; inline, each of its bytes' class (node_class). The trie of a set of keys is one (an assoc splits a slot only when
+    ;; two keys share it). es: the new map's entries. None past a node of 10,240 B (class 15) and at a collision
+    ;; bucket (two keys alike past MAX_SHIFT 125)
+    (defrec VsM.hamt.pathN [] (fuel Nat) [es (List (Prod (List Nat) Nat)), h (List Nat), shift Nat] (Option (List Nat))
+      (zero Option.none)
+      ((succ f)
+       (if (VsM.lt 10240 (VsM.hamt.nodeBytes es shift))
+         Option.none
+         (match (VsM.hamt.inSlot es shift (VsM.hamt.slice h shift))
+           (nil Option.none)
+           ((cons e t)
+            (match t
+              (nil (Option.some [(VsM.sizeClass (VsM.hamt.nodeBytes es shift))]))
+              ((cons e2 u)
+               (if (VsM.lt 125 (Nat.add shift 5))
+                 Option.none
+                 (match (rec f (List.cons e t) h (Nat.add shift 5))
+                   (none Option.none)
+                   ((some cs) (Option.some (List.cons (VsM.sizeClass (VsM.hamt.nodeBytes es shift)) cs))))))))))))
+    (def VsM.hamt.path [es (List (Prod (List Nat) Nat)), h (List Nat)] (Option (List Nat)) (VsM.hamt.pathN 26 es h 0))])
 
 ;; ── the other ops with a rule ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -1263,7 +1405,119 @@
               (_ (VsM.Res.stuck "ClassCastException" s))))))
         (_ (VsM.Res.stuck "ClassCastException" s))))
     (def VsM.op.reduced [v VsM.V, s VsM.S] VsM.Res
-      (match (VsM.slot s v) ((mk v1 s1) (VsM.retBlock s1 (VsM.B.breduced v1)))))])
+      (match (VsM.slot s v) ((mk v1 s1) (VsM.retBlock s1 (VsM.B.breduced v1)))))
+
+    ;; maps (§2.3), keyed by keywords. A keyword key is found by its text (eq_raw: a keyword = a keyword by its text)
+    (defrec VsM.lookupKw [] (ps (List (Prod VsM.V VsM.V))) [k VsM.V] (Option VsM.V)
+      (nil Option.none)
+      ((cons p t) (match p ((mk a v) (if (VsM.scalarEq a k) (Option.some v) (rec t k))))))
+    ;; `get` of a keyword key in a map: its value, else the default. It allocates nothing: a keyword of at most 2,000
+    ;; bytes of text probes through the thread's key scratch (program_runtime.vs pm_hm_get3 → pg_hm_get_kw; MEASURED
+    ;; 2026-12-12, probe 14: no class moves). nil and the other keys take the mint path, which has no rule yet
+    (def VsM.op.get [a VsM.V, k VsM.V, d VsM.V, s VsM.S] VsM.Res
+      (match k
+        ((vkw x)
+         (if (VsM.lt (VsM.len x) 2000)
+           (match a
+             ((vref l)
+              (match (VsM.blkAt (VsM.S.heap s) l)
+                (none (VsM.Res.stuck "dangling" s))
+                ((some b)
+                 (match b
+                   ((bmap array entries)
+                    (match (VsM.lookupKw entries k) (none (VsM.Res.ok d s)) ((some v) (VsM.Res.ok v s))))
+                   (_ (VsM.Res.noclaim "get" s))))))
+             (_ (VsM.Res.noclaim "get" s)))
+           (VsM.Res.noclaim "get" s)))
+        (_ (VsM.Res.noclaim "get" s))))
+    ;; a value as ident_raw (program_runtime.vs:13456) compares it: a box by what it holds. None for a double or an
+    ;; exact number, which compare across representations (numv, xnum_eq) and have no rule here
+    (def VsM.identView [H VsM.Heap, v VsM.V] (Option VsM.V)
+      (match v
+        ((vdouble x) Option.none)
+        ((vref l) (match (VsM.blkAt H l)
+                    (none (Option.some v))
+                    ((some b) (match b
+                                ((bbox x) (match x ((vdouble y) Option.none) (_ (Option.some x))))
+                                ((bexact kind n d) Option.none)
+                                (_ (Option.some v))))))
+        (_ (Option.some v))))
+    ;; ident_raw where the model can tell: nil, booleans, keywords by their text, longs in i32 by value (numv), a block
+    ;; by its reference. False for every other pair: an upper bound, the map itself being the cheaper answer, and for
+    ;; such a pair the value held and the new one are equal when ident_raw holds (a string's content, a char's bytes)
+    (def VsM.identSame [a VsM.V, b VsM.V] Bool
+      (match a
+        (vnil (VsM.scalarEq a b))
+        ((vbool x) (VsM.scalarEq a b))
+        ((vkw x) (VsM.scalarEq a b))
+        ((vlong i) (VsM.and (VsM.inI32 i) (VsM.scalarEq a b)))
+        ((vref l) (VsM.scalarEq a b))
+        (_ false)))
+    ;; the entries with k's value v, else with (k v) after them (an array map keeps its order of insertion)
+    (defrec VsM.putKw [] (ps (List (Prod VsM.V VsM.V))) [k VsM.V, v VsM.V] (List (Prod VsM.V VsM.V))
+      (nil [(Prod.mk k v)])
+      ((cons p t) (match p ((mk a b) (if (VsM.scalarEq a k) (List.cons (Prod.mk a v) t) (List.cons p (rec t k v)))))))
+    ;; the references the new map keeps of the old one's entries: every key, every value but k's
+    (defrec VsM.refsBut [] (ps (List (Prod VsM.V VsM.V))) [k VsM.V] (List Nat)
+      (nil List.nil)
+      ((cons p t) (match p ((mk a b) (if (VsM.scalarEq a k)
+                                         (VsM.append (VsM.refOf a) (rec t k))
+                                         (VsM.append (VsM.refOf a) (VsM.append (VsM.refOf b) (rec t k))))))))
+    ;; passoc's probe of a key of n canonical bytes (program_runtime.vs:25407), every block made and freed in it: the
+    ;; key's mint, k7tokey → kw_key → kmap.vs tks — its staging block (km_alloc_sized: class 4 to 64 B) and the leaf
+    ;; string_create copies it into (STRING_BYTES_OFF 24 and the bytes); pg_kp (hm_contains_key_off): two class-3
+    ;; blocks; a key held, pg_rt_get's (hm_get_off): one class-4 block. MEASURED 2026-12-12, probe 14, beside the
+    ;; observer's nil: class 3 three, class 4 one, two when the key is held
+    (def VsM.assocProbe [s VsM.S, n Nat, held Bool] VsM.S
+      (VsM.S.stage (VsM.S.stage (VsM.S.stage (VsM.S.stage s (if (Nat.ble n 64) 4 (VsM.sizeClass n)) 1 1)
+                                              (VsM.sizeClass (Nat.add 24 n)) 1 1)
+                                3 2 2)
+                   4 (if held 1 0) (if held 1 0)))
+    ;; hm_assoc's writes: a new root (alloc_block 7) and the nodes of k's path (VsM.hamt.path). MEASURED 2026-12-12,
+    ;; probe 14: class 7 two for a node of at most 3 entries; class 7 and class 8 for 4
+    (def VsM.assocPut [s VsM.S, ps (List (Prod VsM.V VsM.V)), k VsM.V] VsM.Res
+      (if (VsM.hamt.allKeyed ps)
+        (match (VsM.hamt.keyInfo k)
+          (none (VsM.Res.noclaim "assoc" s))
+          ((some ki)
+           (match ki
+             ((mk h kl)
+              (match (VsM.hamt.path (VsM.hamt.infos ps) h)
+                (none (VsM.Res.noclaim "assoc" s))
+                ((some cs) (match (VsM.allocL s (VsM.B.bmap (Nat.ble (VsM.len ps) 8) ps) 7 (List.cons 7 cs))
+                             ((mk l s1) (VsM.Res.ok (VsM.V.vref l) s1)))))))))
+        (VsM.Res.noclaim "assoc" s)))
+    (def VsM.assocNew [s VsM.S, entries (List (Prod VsM.V VsM.V)), k VsM.V, v VsM.V] VsM.Res
+      (match (VsM.slot (VsM.holdAll s (VsM.refsBut entries k)) v)
+        ((mk v1 s1) (VsM.assocPut s1 (VsM.putKw entries k v1) k))))
+    ;; `assoc` of a keyword key on a map, as program_runtime.vs passoc runs it: the probe, then the map itself when the
+    ;; key holds a value identical to the new one, else a new map, its value stored as a slot (VsM.slot) and every
+    ;; reference it keeps gaining it as a holder, as conj's does
+    (def VsM.op.assoc [a VsM.V, k VsM.V, v VsM.V, s VsM.S] VsM.Res
+      (match a
+        ((vref l)
+         (match (VsM.blkAt (VsM.S.heap s) l)
+           (none (VsM.Res.stuck "dangling" s))
+           ((some b)
+            (match b
+              ((bmap array entries)
+               (match (VsM.mapKey k)
+                 (none (VsM.Res.noclaim "assoc" s))
+                 ((some kb)
+                  (match (VsM.lookupKw entries k)
+                    (none (VsM.assocNew (VsM.assocProbe s (VsM.len kb) false) entries k v))
+                    ((some old)
+                     (match (VsM.identView (VsM.S.heap s) old)
+                       (none (VsM.Res.noclaim "assoc" s))
+                       ((some o)
+                        (match (VsM.identView (VsM.S.heap s) v)
+                          (none (VsM.Res.noclaim "assoc" s))
+                          ((some w)
+                           (if (VsM.identSame o w)
+                             (VsM.Res.ok a (VsM.assocProbe s (VsM.len kb) true))
+                             (VsM.assocNew (VsM.assocProbe s (VsM.len kb) true) entries k v)))))))))))
+              (_ (VsM.Res.noclaim "assoc" s))))))
+        (_ (VsM.Res.noclaim "assoc" s))))])
 
 ;; ── the evaluator ────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -1430,7 +1684,6 @@
            ((some d) (VsM.Res.ofProd (VsM.inject d (VsM.S.emit s (VsM.Ev.host cap op ds)))))))))
     ;; the checked `Any` boundary: type 0 is any; the other codes are unit 1's and have no rule yet
     ;; the rung's reading of longs (jit_wasm.vs): an INT32 box holds a long in i32 range
-    (def VsM.inI32 [i Int] Bool (match i ((ofNat n) (VsM.lt n 2147483648N)) ((negSucc n) (VsM.lt n 2147483648N))))
     (def VsM.int32P [H VsM.Heap, v VsM.V] Bool (match (VsM.numOf H v) ((long i) (VsM.inI32 i)) (_ false)))
     (def VsM.s32 [m Nat] Int (if (VsM.lt m 2147483648N) (Int.ofNat m) (Int.negSucc (Nat.sub 4294967295N m))))
     (def VsM.hi32 [i Int] Int (VsM.shr64 i (Int.ofNat 32)))
@@ -1606,6 +1859,16 @@
     "conjT" (VsM.args2 vs (fun [a VsM.V, b VsM.V] (VsM.op.conjT a b s)) (VsM.arity s))
     "persistent" (VsM.args1 vs (fun [a VsM.V] (VsM.op.persistent a s)) (VsM.arity s))
     "nth" (VsM.args2 vs (fun [a VsM.V, b VsM.V] (VsM.op.nth a b s)) (VsM.arity s))
+    "get" (match vs
+            (nil (VsM.arity s))
+            ((cons a t)
+             (match t
+               (nil (VsM.arity s))
+               ((cons k u)
+                (match u
+                  (nil (VsM.op.get a k VsM.V.vnil s))
+                  ((cons d w) (match w (nil (VsM.op.get a k d s)) ((cons x y) (VsM.arity s)))))))))
+    "assoc" (VsM.args3 vs (fun [a VsM.V, k VsM.V, v VsM.V] (VsM.op.assoc a k v s)) (VsM.Res.noclaim "assoc" s))
     "count" (VsM.args1 vs (fun [a VsM.V] (VsM.op.count a s)) (VsM.arity s))
     "first" (VsM.args1 vs (fun [a VsM.V] (VsM.op.first a s)) (VsM.arity s))
     "atom" (VsM.args1 vs (fun [a VsM.V] (VsM.op.cell 0 a s)) (VsM.arity s))

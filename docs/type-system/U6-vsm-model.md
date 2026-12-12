@@ -414,6 +414,26 @@ What `VsM.eval` must do, each rule with its source:
 - **Allocation classes.** `VsM.layout : B → List Nat` gives the classes a block's build allocates, and `VsM.pathCopy`
   the classes an update allocates. They are read from the kernel's layout code in step 4 and pinned by the differential
   against `vs.memstat/lap!`. NOT VERIFIED here: the exact layouts.
+- **Maps, keyed by keywords** (step 6, 2026-12-12; the differential's `(get (assoc m k 1) k)` row). A map is its
+  entries (`bmap`); its trie is not stored, because the trie of a set of keys is one: an assoc splits a slot only
+  when two keys share it. Each rule follows `program_runtime.vs` and `hamt.vs`:
+  - **The key's hash.** `VsM.xxh128` is `xxhash.vs` `xxh3_128`'s 1-16-byte paths, step for step over `Nat`, with the
+    kernel's primes and the xors of the kSecret words those paths read. A keyword's canonical bytes are `[1] ":"`
+    and its text (`k7tokey` → `kw_key` → `kmap.vs` `tks`), the text's UTF-8 its units while they are ASCII. Other
+    keys, and keys past 16 bytes, are `noclaim`.
+  - **`get`** of a keyword key allocates nothing: `pm_hm_get3` probes with the key built in the thread's key scratch.
+    `nil` and other keys take the mint path, which has no rule yet.
+  - **`assoc`** (`passoc`) first probes. The key's mint is a staging block (class 4 up to 64 B) and the leaf
+    `string_create` copies it into, of 24 B plus the key. `pg_kp` makes two class-3 blocks. A held key adds
+    `hm_get_off`'s class-4 block. All of these are freed in the call. When the key holds a value identical to the new
+    one (`ident_raw`: nil, booleans, keywords by their text, longs in i32 by value, a block by its reference), the
+    answer is the map itself. A double or an exact number on either side is `noclaim`, because those compare across
+    representations. Every other pair counts as not identical, an upper bound. Otherwise `hm_assoc` writes a new root
+    (class 7) and the nodes on the key's path in the new trie (`VsM.hamt.path`). Each node is of class
+    `node_class(269 + 64·children + Σ(88 + key bytes) over its inline entries)`, from the root node down to the node
+    that holds the key inline. `make_two_entry_node`'s chain of one-child nodes is on that path. A node past
+    10,240 B, or a collision bucket, is `noclaim`. The model's map is that root: `VsM.allocL` charges the root and
+    the path, and the cell is the root.
 - **Host calls.** `host cap op args` appends `(VsM.Ev.host cap op deep-args)` to the trace and answers what the oracle
   answers. No answer is `noclaim`. The evaluator does **not** check the grant: theorem 5 is that well-typed programs
   never leave it.
