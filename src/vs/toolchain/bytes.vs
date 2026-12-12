@@ -6,7 +6,7 @@
    layer is 52 forms of bake's 329.
 
    Everything below the ns form is bake.vs's `;; ── bytes` section through `jget`, byte for byte; vs/toolchain/chain's
-   cut stage refuses a tree where the two differ. Change it there first, then copy it here." {:vs/lang true})
+   cut stage refuses a tree where the two differ. Change it there first, then copy it here.")
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -16,7 +16,7 @@
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0]
       (when (< b 256)
-        (__vs-rt-strput t b (byte b))
+        (__vs-rt-strput t b (vs.core/byte b))
         (recur (inc b))))
     t))
 
@@ -28,8 +28,8 @@
   []
   (let [t (byte-table)
         z (__vs-rt-strleaf 4096)
-        zb (subs t 0 1)]
-    (loop [b 0] (when (< b 256) (aset byte-strs b (subs t b (inc b))) (recur (inc b))))
+        zb (vs.core/byte-subs t 0 1)]
+    (loop [b 0] (when (< b 256) (aset byte-strs b (vs.core/byte-subs t b (inc b))) (recur (inc b))))
     (loop [p 0] (when (< p 4096) (__vs-rt-strput z p zb) (recur (inc p))))
     (reset! byte-state [t z])))
 
@@ -54,14 +54,14 @@
     (loop [p p n n]
       (cond (= n 0) p
             (>= n 4096) (recur (put-str buf p z) (- n 4096))
-            :else (put-str buf p (subs z 0 n))))))
+            :else (put-str buf p (vs.core/byte-subs z 0 n))))))
 
 (defn zeros [n] (let [z (leaf n)] (put-zeros z 0 n) z))
 
 (defn join-bytes
   "the byte strings of `parts` (a seq), one after another, in one leaf"
   [parts]
-  (let [n (reduce (fn [a s] (+ a (count s))) 0 parts)
+  (let [n (reduce (fn [a s] (+ a (vs.core/byte-count s))) 0 parts)
         out (leaf n)]
     (reduce (fn [p s] (put-str out p s)) 0 parts)
     out))
@@ -133,7 +133,7 @@
 (defn cmp-bytes
   "-1 / 0 / 1: a against b, byte by byte, a prefix first"
   [a b]
-  (let [na (count a) nb (count b)]
+  (let [na (vs.core/byte-count a) nb (vs.core/byte-count b)]
     (loop [i 0]
       (cond (= i na) (if (= i nb) 0 -1)
             (= i nb) 1
@@ -178,7 +178,7 @@
 ;; its last position (a JS Map's `set`), and `str-group` keeps every position of a key, in order.
 
 (defn- str-hash [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i (if (> n 12) (- n 12) 0) h n] (if (< i n) (recur (inc i) (mod (+ (* h 31) (.charCodeAt s i)) 65521)) h))))
 
 (defn str-index
@@ -223,7 +223,7 @@
 ;; bake iterated: integer keys ascending, the rest as inserted); `jget` finds a key in one.
 
 (defn- json-ws [s p]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [p p]
       (if (and (< p n) (let [c (.charCodeAt s p)] (or (= c 32) (= c 10) (= c 13) (= c 9)))) (recur (inc p)) p))))
 
@@ -261,16 +261,16 @@
   "the string whose opening quote is at p, its escapes decoded (\\u as UTF-8)"
   [s p]
   (let [e (json-str-end s p)
-        slash (let [i (.indexOf (subs s (inc p) (dec e)) "\\")] i)]
+        slash (let [i (.indexOf (vs.core/byte-subs s (inc p) (dec e)) "\\")] i)]
     (if (< slash 0)
-      (subs s (inc p) (dec e))
+      (vs.core/byte-subs s (inc p) (dec e))
       (loop [q (inc p) parts ()]
         (if (>= q (dec e))
           (join-bytes (reverse-list parts))
           (let [c (.charCodeAt s q)]
             (if (not= c 92)
-              (let [nxt (let [i (.indexOf (subs s q (dec e)) "\\")] (if (< i 0) (dec e) (+ q i)))]
-                (recur nxt (cons (subs s q nxt) parts)))
+              (let [nxt (let [i (.indexOf (vs.core/byte-subs s q (dec e)) "\\")] (if (< i 0) (dec e) (+ q i)))]
+                (recur nxt (cons (vs.core/byte-subs s q nxt) parts)))
               (let [d (.charCodeAt s (inc q))]
                 (cond
                   (= d 117)
@@ -289,7 +289,7 @@
     (loop [q (if neg? (inc p) p) v 0]
       (if (< q e) (recur (inc q) (+ (* v 10) (- (.charCodeAt s q) 48))) (if neg? (- 0 v) v)))))
 
-(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (count s)))
+(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (vs.core/byte-count s)))
 
 (defn json-read
   "the value at p: a string, a number (integers only), true / false / nil, a vector, or an object as [key value] pairs"

@@ -1665,7 +1665,11 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     `FIXTURES.sha256`). `un_no_marker_test` scans every tracked file. Asked at the 3:01 AM ET check-in; the
     recommendation is a declared exemption list in that test, one entry per file with its reason, failing when an
     entry goes stale.
-- **Held, by step** (at this entry's commit):
+- **Front sources [packs].** N.4.1 already moved four front sources (`src/vs/main/front.sources` rows): base/crypto,
+  toolchain/sha256, toolchain/wasm and toolchain/seal (`6817a53d5`, `7db33792d`, `b74e31cb4`, `4243abec0`; told to
+  the coordinator at the mailbox check-in that named them). So N.4's landing needs a front seed and both packs,
+  whatever N.4.7 adds.
+- **Held, by step** (at this entry's commit; N.4.7's progress is the next entry):
   - N.4.7 [packs], the front sources: `cljs/json` (its number-str prints with `(str x)` and will need `num->str`),
     `host`, `cli.vs` (a comment only), `toolchain/{bytes,bake,records,served,serving,session}`. bake.vs moves with
     bytes.vs, byte for byte.
@@ -1677,3 +1681,23 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     verify.sh's c8-lang-ns probe, retirement-epochs' binding_holds_shape_proof.vs with its emitter and README); the
     docs (semantics, abi, maintenance, binary-native, chicory-selfhost, wave8-perf, w4d, cohost-in-vs); front.wasm.
   - Not N.4's: `docs/receipts/` (7) and `docs/type-system/` (5) are outside the test's scope.
+
+### N.4.7, 2026-12-12 (from 3:15 AM ET): the front sources [packs], written on `ts/unit-n-n4`, NOT VERIFIED
+
+- Batch 37 (this entry's commit): `toolchain/serving.vs`, `toolchain/served.vs`, `cljs/json.vs`, `host.vs` and
+  `toolchain/bytes.vs` leave the marker; bake.vs's `;; ── bytes` section is the same bytes again (bake.vs itself keeps
+  its marker until its own review: the section answers alike under both models).
+  - Each scans with `.charCodeAt`, which answers bytes in every namespace. Its string counts and cuts are
+    `vs.core/byte-count` / `byte-subs`, and json's and host's searches are `byte-index-of`. Collection counts stay
+    `count`. host's request URL split (index-of + subs, a consistent pair) stays in characters.
+  - Defect fixed: bytes.vs's byte table wrote `(byte b)`, the checked cast unmarked, which throws past 127. It is
+    `vs.core/byte`.
+  - JavaScript's Number::toString has one home, `vs.cljs.json/js-number-str` (the JSON writer is a front source and
+    cannot require vs.cljs). json's `number-str` prints with it, so JSON text is unchanged: 5.0 is `5`, 1e21 is
+    `1e+21`. `vs.cljs/num->str` (batch 35) is that fn now, and vs.cljs requires vs.cljs.json.
+  - host.vs: no answer changes. Its internal comparisons of decoded numbers are cross-category `<` and `-int`'d ids.
+    `:ws/id` and `:ws/code` stay the doubles the JSON reader gives: user code compared them unmarked before UN too.
+  - Red test: `test/xfail/type-system/un/un_front_bytes_test.vs` (the byte table, the byte layer's counts, LEB and
+    JSON, and json's byte positions and number text).
+- Left in N.4.7: `toolchain/session.vs`, `toolchain/records.vs` (after the re-stamp landing, which changes it),
+  bake.vs's own review, and the comments of `cli.vs` and `main/read.vs`. `main/compose.vs`'s `lang-ns-src?` is N.6.

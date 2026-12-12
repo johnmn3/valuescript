@@ -11,7 +11,7 @@
    (read-str s obj-fn arr-fn)   objects passed to obj-fn as a vector of [key value] pairs in text order, arrays to
                                 arr-fn as a vector — what JSON.parse uses to build JavaScript objects and arrays
    (write-str x)                the JSON text of x: maps (keyword keys written by name), vectors and seqs, strings,
-                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil" {:vs/lang true})
+                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil")
 
 (defn- ws [s p]
   (loop [p p]
@@ -36,7 +36,7 @@
   "a string token holding an escape, from its opening quote at p: [value end], read a character at a time — the runs
    between escapes cut whole with subs (read-string-at cuts a token with none)"
   [s p]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [q (inc p)
            from (inc p)
            parts []]
@@ -44,10 +44,10 @@
         (fail s p "unterminated string")
         (let [c (.charCodeAt s q)]
           (cond
-            (= c 34) [(apply str (conj parts (subs s from q))) (inc q)]
+            (= c 34) [(apply str (conj parts (vs.core/byte-subs s from q))) (inc q)]
             (= c 92)
             (let [d (.charCodeAt s (inc q))
-                  parts (conj parts (subs s from q))]
+                  parts (conj parts (vs.core/byte-subs s from q))]
               (if (= d 117)
                 (let [u (hex4 s (+ q 2))]
                   (cond
@@ -83,15 +83,15 @@
 (defn- read-string-at
   "a string token from its opening quote at p: [value end]. A token with no escape — the base64 body a host frame
    carries, most keys — is the text up to the next quote, found and cut by the runtime string search
-   (clojure.string/index-of, subs; bytes, as this namespace counts them); a token holding an escape is
-   read-string-escaped's. MEASURED 2026-10-26, wasmtime, a 266,668-byte token: 172 ms a character at a time, 12.7 ms cut
-   (U1-BLOB-STORE.md S6)"
+   (vs.core/byte-index-of, byte-subs: positions in bytes, as .charCodeAt reads them in every namespace); a token
+   holding an escape is read-string-escaped's. MEASURED 2026-10-26, wasmtime, a 266,668-byte token: 172 ms a character
+   at a time, 12.7 ms cut (U1-BLOB-STORE.md S6)"
   [s p]
-  (let [e (clojure.string/index-of s "\"" (inc p))]
+  (let [e (vs.core/byte-index-of s "\"" (inc p))]
     (if (nil? e)
       (fail s p "unterminated string")
-      (let [v (subs s (inc p) e)]
-        (if (nil? (clojure.string/index-of v "\\"))
+      (let [v (vs.core/byte-subs s (inc p) e)]
+        (if (nil? (vs.core/byte-index-of v "\\"))
           [v (inc e)]
           (read-string-escaped s p))))))
 
@@ -101,8 +101,8 @@
       (if (or (and (>= c 48) (<= c 57)) (= c 45) (= c 43) (= c 46) (= c 101) (= c 69)) (recur (inc q)) q))))
 
 (defn- literal-at [s p word value]
-  (if (= (subs s p (min (count s) (+ p (count word)))) word)
-    [value (+ p (count word))]
+  (if (= (vs.core/byte-subs s p (min (vs.core/byte-count s) (+ p (vs.core/byte-count word)))) word)
+    [value (+ p (vs.core/byte-count word))]
     (fail s p "unexpected token")))
 
 (declare read-value)
@@ -151,7 +151,7 @@
       (= c 110) (literal-at s p "null" nil)
       (or (= c 45) (and (>= c 48) (<= c 57)))
       (let [e (number-end s p)
-            v (parse-double (subs s p e))]
+            v (parse-double (vs.core/byte-subs s p e))]
         (if (nil? v) (fail s p "bad number") [v e]))
       :else (fail s p "unexpected token"))))
 
@@ -168,7 +168,7 @@
      (fail "" 0 "not a string")
      (let [r (read-value s 0 obj-fn arr-fn)
            e (ws s (nth r 1))]
-       (if (< e (count s)) (fail s e "unexpected text after the value") (nth r 0))))))
+       (if (< e (vs.core/byte-count s)) (fail s e "unexpected text after the value") (nth r 0))))))
 
 ;; ── the writer ───────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- u-escape [c]
@@ -178,7 +178,7 @@
 (defn quote-str
   "the JSON string literal of `s`: the quote, the backslash and the control characters escaped; other bytes as they are"
   [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         plain? (loop [i 0]
                  (if (= i n)
                    true
@@ -187,23 +187,60 @@
       (str "\"" s "\"")
       (loop [i 0 from 0 out ["\""]]
         (if (= i n)
-          (apply str (conj out (subs s from n) "\""))
+          (apply str (conj out (vs.core/byte-subs s from n) "\""))
           (let [c (.charCodeAt s i)
                 e (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t"
                         (= c 8) "\\b" (= c 12) "\\f" (< c 32) (u-escape c) :else nil)]
             (if (nil? e)
               (recur (inc i) from out)
-              (recur (inc i) (inc i) (conj out (subs s from i) e)))))))))
+              (recur (inc i) (inc i) (conj out (vs.core/byte-subs s from i) e)))))))))
 
 (defn nan?
   "is `x` NaN — the one number neither below nor at-or-above 0 (MEASURED: `(= x x)` is true for NaN on this runtime)"
   [x]
   (and (number? x) (not (< x 0)) (not (>= x 0))))
 
-(defn number-str
-  "a number as JSON.stringify writes it: NaN and the infinities as null"
+(def ^:private pos-inf (/ 1 0.0))
+(def ^:private neg-inf (/ -1 0.0))
+
+(defn js-number-str
+  "JavaScript's Number::toString for radix 10 (ECMA-262 Number::toString), the text JSON.stringify and String(x) write:
+   NaN, Infinity, -Infinity; 0 for either zero; an integer as itself; a double by the core's shortest digits, placed as
+   JavaScript places them — fixed for an exponent n (x = 0.d1…dk × 10^n) in -6 < n <= 21, else d1.d2…dk e±(n-1).
+   (str 5.0) is \"5.0\" (Clojure's); this is \"5\". vs.cljs/num->str is this fn."
   [x]
-  (if (or (nan? x) (= x (/ 1 0.0)) (= x (/ -1 0.0))) "null" (str x)))
+  (cond (nan? x) "NaN"
+        (= x pos-inf) "Infinity"
+        (= x neg-inf) "-Infinity"
+        (zero? x) "0"
+        (neg? x) (str "-" (js-number-str (- 0 x)))
+        (integer? x) (str x)
+        :else
+        ;; the digits are ASCII, so count and subs read them alike in either unit
+        (let [s (str (double x))
+              e-at (or (clojure.string/index-of s "E") (clojure.string/index-of s "e"))
+              mant (if e-at (subs s 0 e-at) s)
+              ex (if e-at (parse-long (subs s (inc e-at))) 0)
+              dot (clojure.string/index-of mant ".")
+              ip (if dot (subs mant 0 dot) mant)
+              all (str ip (if dot (subs mant (inc dot)) ""))
+              lead (loop [i 0] (if (and (< i (count all)) (= (subs all i (inc i)) "0")) (recur (inc i)) i))
+              ds (subs all lead)
+              ds (loop [d ds] (if (and (> (count d) 1) (= (subs d (dec (count d))) "0")) (recur (subs d 0 (dec (count d)))) d))
+              n (- (+ (count ip) ex) lead)
+              k (count ds)
+              zeros (fn [m] (apply str (repeat m "0")))]
+          (cond (and (<= k n) (<= n 21)) (str ds (zeros (- n k)))
+                (and (< 0 n) (<= n 21)) (str (subs ds 0 n) "." (subs ds n))
+                (and (< -6 n) (<= n 0)) (str "0." (zeros (- 0 n)) ds)
+                :else (let [e (dec n) es (str (if (neg? e) "-" "+") (if (neg? e) (- 0 e) e))]
+                        (if (= k 1) (str ds "e" es) (str (subs ds 0 1) "." (subs ds 1) "e" es)))))))
+
+(defn number-str
+  "a number as JSON.stringify writes it: NaN and the infinities as null, every other number as Number::toString writes
+   it (js-number-str: 5.0 as 5, 1e21 as 1e+21)"
+  [x]
+  (if (or (nan? x) (= x pos-inf) (= x neg-inf)) "null" (js-number-str x)))
 
 (declare write-to)
 

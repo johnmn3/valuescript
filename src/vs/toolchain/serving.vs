@@ -10,7 +10,7 @@
    is ASCII (every delimiter, `&`, `def`, the record lines' keys): its whitespace is ASCII's (Python's `\\s` also takes
    U+0085, U+00A0 and the U+2000 spaces, which no def head carries), a byte >= 0x80 is a word byte to the `&` test
    (Python's `\\w` holds of letters, not of punctuation like U+2014), and a record's head is its first 2048 code
-   points, counted by UTF-8 lead bytes." {:vs/lang true}
+   points, counted by UTF-8 lead bytes."
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 
@@ -26,10 +26,10 @@
   (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (= c 95) (>= c 128)))
 
 (defn- strip "str.strip() over ASCII whitespace" [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         a (loop [i 0] (if (and (< i n) (ws? (c-at s i))) (recur (inc i)) i))
         e (loop [e n] (if (and (> e a) (ws? (c-at s (dec e)))) (recur (dec e)) e))]
-    (subs s a e)))
+    (vs.core/byte-subs s a e)))
 
 ;; ── a module's first function type (fn_type) ─────────────────────────────────────────────────────────────────────
 
@@ -41,9 +41,9 @@
 (defn fn-type
   "[params results] of the first defined function of the wasm module bytes s (counts), or nil"
   [s]
-  (when (and (>= (count s) 8) (= (subs s 0 4) (b/join-bytes [(b/byte-str 0) "asm"])))
+  (when (and (>= (vs.core/byte-count s) 8) (= (vs.core/byte-subs s 0 4) (b/join-bytes [(b/byte-str 0) "asm"])))
     ;; the first section of each id (secs.setdefault(sid, []).append …, [0])
-    (let [n (count s)
+    (let [n (vs.core/byte-count s)
           secs (loop [i 8 m {}]
                  (if (>= i n)
                    m
@@ -63,7 +63,7 @@
 ;; ── a source's defn heads (file_sigs: _skip_ws, _form_end, _has_rest) ───────────────────────────────────────────
 
 (defn- skip-ws [t i]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [i i]
       (cond (>= i n) i
             (skip-c? (c-at t i)) (recur (inc i))
@@ -73,7 +73,7 @@
 (defn- form-end
   "the end (exclusive) of the form at i — strings escape-aware, brackets nested, comments skipped inside one"
   [t i]
-  (let [n (count t) ch (c-at t i)]
+  (let [n (vs.core/byte-count t) ch (c-at t i)]
     (cond
       (= ch 34) (loop [j (inc i)] (cond (>= j n) n (= (c-at t j) 92) (recur (+ j 2)) (= (c-at t j) 34) (inc j) :else (recur (inc j))))
       (or (= ch 40) (= ch 91) (= ch 123))
@@ -102,8 +102,8 @@
 (defn- head-match
   "the match of `\\(defn?-?\\s+([^\\s\\[\\]{}()]+)` at the `(` at i: [name end], or nil"
   [t i]
-  (let [n (count t)]
-    (when (and (<= (+ i 4) n) (= (subs t (inc i) (+ i 4)) "def"))
+  (let [n (vs.core/byte-count t)]
+    (when (and (<= (+ i 4) n) (= (vs.core/byte-subs t (inc i) (+ i 4)) "def"))
       (let [j (+ i 4)
             j (if (and (< j n) (= (c-at t j) 110)) (inc j) j)
             j (if (and (< j n) (= (c-at t j) 45)) (inc j) j)
@@ -113,12 +113,12 @@
                                        (let [c (c-at t e)]
                                          (not (or (ws? c) (= c 91) (= c 93) (= c 123) (= c 125) (= c 40) (= c 41)))))
                                 (recur (inc e)) e))]
-            (when (> e k) [(subs t k e) e])))))))
+            (when (> e k) [(vs.core/byte-subs t k e) e])))))))
 
 (defn- head-sig
   "the sig of the defn whose name ends at m: `m` a multi-arity head, `r` one arglist with a bare `&`, `-` otherwise"
   [t m]
-  (let [n (count t)
+  (let [n (vs.core/byte-count t)
         i (skip-ws t m)
         i (if (and (< i n) (= (c-at t i) 34)) (skip-ws t (form-end t i)) i)
         i (if (and (< i n) (= (c-at t i) 123)) (skip-ws t (form-end t i)) i)]
@@ -147,24 +147,24 @@
 ;; ── a record's head lines (name, source, module kind) ───────────────────────────────────────────────────────────
 
 (defn- head-2048 "the bytes of s's first 2048 code points (UTF-8 lead bytes counted)" [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 k 0]
       (cond (>= i n) s
-            (let [c (c-at s i)] (or (< c 128) (>= c 192))) (if (= k 2048) (subs s 0 i) (recur (inc i) (inc k)))
+            (let [c (c-at s i)] (or (< c 128) (>= c 192))) (if (= k 2048) (vs.core/byte-subs s 0 i) (recur (inc i) (inc k)))
             :else (recur (inc i) k)))))
 
 (defn- kind-of "re.search(r'kind=(\\d+)', line): the digits after the first `kind=` that has any, as a number; nil" [l]
   (loop [from 0]
     (let [p (r/find-bytes l "kind=" from)]
       (when (>= p 0)
-        (let [e (loop [e (+ p 5)] (if (and (< e (count l)) (<= 48 (c-at l e) 57)) (recur (inc e)) e))]
-          (if (> e (+ p 5)) (r/to-int (subs l (+ p 5) e)) (recur (inc p))))))))
+        (let [e (loop [e (+ p 5)] (if (and (< e (vs.core/byte-count l)) (<= 48 (c-at l e) 57)) (recur (inc e)) e))]
+          (if (> e (+ p 5)) (r/to-int (vs.core/byte-subs l (+ p 5) e)) (recur (inc p))))))))
 
 (defn- head-fields "[name source kind] of a record's head text (each line read as the Python's loop reads it)" [h]
   (reduce (fn [[nm src kd] l0]
-            (let [l (if (and (> (count l0) 0) (= (c-at l0 (dec (count l0))) 13)) (subs l0 0 (dec (count l0))) l0)]
-              (cond (r/starts? l "name ") [(strip (subs l 5)) src kd]
-                    (r/starts? l "source ") [nm (strip (subs l 7)) kd]
+            (let [l (if (and (> (vs.core/byte-count l0) 0) (= (c-at l0 (dec (vs.core/byte-count l0))) 13)) (vs.core/byte-subs l0 0 (dec (vs.core/byte-count l0))) l0)]
+              (cond (r/starts? l "name ") [(strip (vs.core/byte-subs l 5)) src kd]
+                    (r/starts? l "source ") [nm (strip (vs.core/byte-subs l 7)) kd]
                     (r/starts? l "module ") [nm src (let [k (kind-of l)] (if (nil? k) kd k))]
                     :else [nm src kd])))
           [nil nil nil]
@@ -177,9 +177,9 @@
    toolchain/eve-closure.txt), sorted, each its line `name<TAB>params<TAB>results<TAB>sig`; throws {:records/exit 1}
    naming the admitted names no record serves"
   [vs-dir]
-  (let [admitted (set (filter (fn [l] (and (> (count l) 0) (not= (c-at l 0) 35)))
+  (let [admitted (set (filter (fn [l] (and (> (vs.core/byte-count l) 0) (not= (c-at l 0) 35)))
                               (map strip (r/text-lines (r/read-bytes (str vs-dir "/toolchain/serving-names.txt"))))))
-        evesrc (set (filter (fn [l] (> (count l) 0)) (map strip (r/text-lines (r/read-bytes (str vs-dir "/toolchain/eve-closure.txt"))))))
+        evesrc (set (filter (fn [l] (> (vs.core/byte-count l) 0)) (map strip (r/text-lines (r/read-bytes (str vs-dir "/toolchain/eve-closure.txt"))))))
         root (str vs-dir "/records")
         sigs (atom {})
         sigs-of (fn [src]
@@ -205,7 +205,7 @@
                                   acc
                                   (let [[params results] t
                                         sl (r/index-of-byte nm 47 0)
-                                        tail (if (< sl 0) nm (subs nm (inc sl)))
+                                        tail (if (< sl 0) nm (vs.core/byte-subs nm (inc sl)))
                                         sig (if (and src (not= src "")) (get (sigs-of src) tail "-") "-")
                                         in? (contains? admitted nm)]
                                     (if (or (and (not in?) (= sig "-")) (and (= params 0) (not in?)))

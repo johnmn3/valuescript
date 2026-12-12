@@ -26,7 +26,8 @@
    Classes are registered here (register-class!): a class's :methods are receiver-first fns, its :getters /
    :setters read and write properties that live elsewhere (a string's length, a DOM node's value), its :super the
    prototype chain. This file is a library, compiled in front of a program that needs it (the launcher's CLJS
-   prelude), so changing it needs no bake.")
+   prelude), so changing it needs no bake."
+  (:require [vs.cljs.json :as cjson]))
 
 ;; ── the registries (atoms: one value for every thread) ──────────────────────────────────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -679,34 +680,10 @@
   (if (and (number? x) (number? y)) (== x y) (= x y)))
 
 (defn num->str
-  "JavaScript's Number::toString for radix 10 (ECMA-262 Number::toString): NaN, Infinity, -Infinity; 0 for either zero;
-   an integer as itself; a double by the core's shortest digits, placed as JavaScript places them — fixed for an exponent
-   n (x = 0.d1…dk × 10^n) in -6 < n <= 21, else d1.d2…dk e±(n-1). (str 5.0) is \"5.0\" in a user namespace and 5 here."
+  "JavaScript's Number::toString for radix 10: vs.cljs.json/js-number-str, the one home of it (the JSON writer, a front
+   source, prints numbers with it). (str 5.0) is \"5.0\" in a user namespace and 5 here."
   [x]
-  (cond (nan? x) "NaN"
-        (infinite? x) (if (pos? x) "Infinity" "-Infinity")
-        (zero? x) "0"
-        (neg? x) (str "-" (num->str (- 0 x)))
-        (integer? x) (str x)
-        :else
-        (let [s (str (double x))
-              e-at (or (clojure.string/index-of s "E") (clojure.string/index-of s "e"))
-              mant (if e-at (subs s 0 e-at) s)
-              ex (if e-at (parse-long (subs s (inc e-at))) 0)
-              dot (clojure.string/index-of mant ".")
-              ip (if dot (subs mant 0 dot) mant)
-              all (str ip (if dot (subs mant (inc dot)) ""))
-              lead (loop [i 0] (if (and (< i (count all)) (= (subs all i (inc i)) "0")) (recur (inc i)) i))
-              ds (subs all lead)
-              ds (loop [d ds] (if (and (> (count d) 1) (= (subs d (dec (count d))) "0")) (recur (subs d 0 (dec (count d)))) d))
-              n (- (+ (count ip) ex) lead)
-              k (count ds)
-              zeros (fn [m] (apply str (repeat m "0")))]
-          (cond (and (<= k n) (<= n 21)) (str ds (zeros (- n k)))
-                (and (< 0 n) (<= n 21)) (str (subs ds 0 n) "." (subs ds n))
-                (and (< -6 n) (<= n 0)) (str "0." (zeros (- 0 n)) ds)
-                :else (let [e (dec n) es (str (if (neg? e) "-" "+") (if (neg? e) (- 0 e) e))]
-                        (if (= k 1) (str ds "e" es) (str (subs ds 0 1) "." (subs ds 1) "e" es)))))))
+  (cjson/js-number-str x))
 
 (defn js-truthy?
   "JavaScript's truthiness: false, 0, NaN, \"\", null and undefined are false (a callback's answer to filter, some,
