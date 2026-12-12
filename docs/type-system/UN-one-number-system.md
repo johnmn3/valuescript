@@ -2313,7 +2313,7 @@ edit below is static reading against the census rows
 - **NOT MEASURED yet:** what the records layout makes of a meta statement and of a corpus forward declare, which is
   now Clojure's `(def x …)` root. A mint of the 8 files with no E row is writing records (6:34:48 AM ET on).
 
-### The records mint of the unmarked corpus, and the lazy builder's design, 2026-12-12 (6:34 – 6:55 AM ET)
+### The records mint of the unmarked corpus, and the lazy builder's design, 2026-12-12 (6:34 – 6:50 AM ET)
 
 **The records** (the 8 unmarked files with no E row; builder 95a011ef, one fresh session per file, 6:34:48–6:39:47
 AM ET):
@@ -2341,7 +2341,7 @@ core.vs prog-h-def-meta!):
 
 The marked corpus did none of the five. Its vars took {:ns :name} on first read (core.vs prog-h-var-meta), with
 :doc / :arglists for clojure.* names from THE DOC TABLE: printed text, read when asked (prog-h-doc-meta,
-prog-h-misc-read1). MEASURED 6:52 AM ET, pair 95a011ef: `vs -e '(defn f [] 1)'` prints `#object[fn]`, in `user` and
+prog-h-misc-read1). MEASURED 6:49–6:50 AM ET, pair 95a011ef: `vs -e '(defn f [] 1)'` prints `#object[fn]`, in `user` and
 in a vs.* namespace. So (4) is not what eval prints for a def today.
 
 **The design** (for the coordinator's yes; no code written). It follows THE DOC TABLE's shape: printed text in band,
@@ -2362,7 +2362,9 @@ read when asked, now in the def's own module.
   def-module-for's six: wmulti, wretclo, wuni, wxc, wext and the def_store frame. Rows for L2's list: those framers,
   or the module finisher they share if they share one (not read yet).
 - **C, the records.** The text is one more `leaf fn k "…"` line, and the record loses its `meta` module. No new record
-  line, no side file. Not read yet: whether records.vs accepts a second export beside `$entry`.
+  line, no side file. Read at 6:50 AM ET: records.vs reads no module's exports (`export` appears only in
+  `export-of`, a kernel port's `:export`), and it refuses only a global or data section (records.vs:1771). So a
+  second export passes as module bytes.
 - **D, the link** (boot.vs). The link reads only `$entry` today (the export walk after THE HOIST). It would register
   `$meta` under a private name: 0x01 "mt" followed by the def's name, at arity 0. The precedent is 0x01 "va" + name
   ($lk_isva). The name goes in the table `fn-fi(name, n)` reads, and the dropped-member rule must keep it, since no
@@ -2373,14 +2375,17 @@ read when asked, now in the def's own module.
   yet: whether core.vs reaches fn-fi, or which program-runtime row it would call. That is a kernel row for L2's list.
 - **What it keeps:** (2) and (3) stay eager by rule A: a var can only hold a watch before its def when a declare or an
   earlier def made it, and such a name keeps its statement. (5) goes. (4), the printed value, is unchanged: see the
-  6:52 measurement.
+  6:49 measurement.
 - **L2's gate.** User records change: a def root's record loses meta.wasm, and its fn.wasm gains `$meta` and a leaf.
   So "user programs compile to byte-identical records under L1 and L2" cannot hold for def roots, and it holds for
   every other unit. This needs the coordinator's ruling on the gate's L2 form: for example, byte-identical except
   each def root's fn.wasm, compared with `$meta`, its leaf and its export removed.
 - **To measure before L2 freezes:** modules and session wall per file, with the lazy builder, against the marked
   baseline in the Q3 table (the target: the same module count). And how many defs stay eager by rule A: 7 `:dynamic`
-  lines, 0 attr-map defns and 427 `(declare` lines in the corpus by grep, 6:50 AM ET, which is a grep and not a
+  lines, 0 attr-map defns and 427 `(declare` lines in the corpus by grep, before 6:49 AM ET, which is a grep and not a
   measurement. If most of the 427 stay eager, the other choice is the coordinator's: make a declared name lazy too, and
   give up a watch on a declared var seeing the def.
 - **No size of the work is quoted.** It is unknown until B, C, D and E's "not read yet" are read (rule 19).
+- **Correction, 6:51 AM ET:** this entry first went out (95659e979) with three times that were not read from the
+  clock: "6:55" for its end, "6:52" for the `vs -e` measurement and "6:50" for the grep. The clock read 6:49 before
+  the measurement and 6:50 after the commit. The times above are now the clock's.
