@@ -3313,6 +3313,146 @@
       (-make-list (-acc-into (-acc1 g) args))
       (-make-list (-acc-onto (-acc2 (-sym "let") (-f1-pairs ps args)) g 2)))))
 
+;; ── THE REDUCED TAG (type-system unit 5, step 6; docs/type-system/U5-fused-pipelines.md §2.7) ──
+;; A reducing fn literal F that BETA inlines, written so the loop needs no reduced? test where it can see the answer:
+;; each TAIL position of F's body (walked through if, if-not, when, when-not, cond, let and do) is rewritten by what it
+;; holds —
+;;   (reduced e)             the loop's exit with e: no RDCD frame is built
+;;   a value that is never a reduced one (a literal, or a call of one of core's numeric, comparing or constructing fns
+;;   that no binding of F shadows)        the loop's recur with it: nothing is tested
+;;   any other value         the frame test of today at that position alone ((reduced? a) → (unreduced a), else recur):
+;;                           a callee, a local or an element may hold a reduced value, and Clojure's reduce stops on it
+;; A reduced anywhere but a tail (reduced e) — a test, a binding's init, an argument, inside any other form — leaves F
+;; as it was: one frame test after the call. The analyzer asks the same question (analyzer.vs pl-exit) before it hands
+;; this emitter "tag" as the spec's exit, and says so in the site's description (:exit :tag, :law/reduced-tag).
+;; Never run: written for the probe pair (the spec's §3).
+(defn- -f1-head-named? [f nm]
+  (if (and (vs.form-runtime/isList f) (> (vs.form-runtime/formCount f) 0) (reader-symbol? (-fnth f 0)))
+    (let [h (-fnth f 0) hs (reader-symbol-ns h)]
+      (and (-val-eq (reader-symbol-name h) nm) (or (nil? hs) (-val-eq hs "clojure.core"))))
+    false))
+;; does f name reduced anywhere, bare or as clojure.core/reduced
+(defn- -f1-reduced-in? [f]
+  (cond
+    (reader-symbol? f)
+      (and (-val-eq (reader-symbol-name f) "reduced")
+           (let [hs (reader-symbol-ns f)] (or (nil? hs) (-val-eq hs "clojure.core"))))
+    (-coll-form? f)
+      (let [n (vs.form-runtime/formCount f)]
+        (loop [i 0] (if (< i n) (if (-f1-reduced-in? (-fnth f i)) true (recur (+ i 1))) false)))
+    :else false))
+;; core's fns whose answer is a number, a boolean, a fresh collection or a string: never a reduced value
+(defn- -f1-plain-head? [hn]
+  (or (-val-eq hn "+") (-val-eq hn "-") (-val-eq hn "*") (-val-eq hn "inc") (-val-eq hn "dec") (-val-eq hn "max")
+     (-val-eq hn "min") (-val-eq hn "quot") (-val-eq hn "rem") (-val-eq hn "mod") (-val-eq hn "abs")
+     (-val-eq hn "bit-and") (-val-eq hn "bit-or") (-val-eq hn "bit-xor") (-val-eq hn "bit-not")
+     (-val-eq hn "bit-shift-left") (-val-eq hn "bit-shift-right") (-val-eq hn "unchecked-add")
+     (-val-eq hn "unchecked-subtract") (-val-eq hn "unchecked-multiply") (-val-eq hn "unchecked-inc")
+     (-val-eq hn "unchecked-dec") (-val-eq hn "=") (-val-eq hn "not=") (-val-eq hn "<") (-val-eq hn ">")
+     (-val-eq hn "<=") (-val-eq hn ">=") (-val-eq hn "==") (-val-eq hn "not") (-val-eq hn "zero?") (-val-eq hn "pos?")
+     (-val-eq hn "neg?") (-val-eq hn "even?") (-val-eq hn "odd?") (-val-eq hn "nil?") (-val-eq hn "some?")
+     (-val-eq hn "true?") (-val-eq hn "false?") (-val-eq hn "conj") (-val-eq hn "conj!") (-val-eq hn "assoc")
+     (-val-eq hn "assoc!") (-val-eq hn "dissoc") (-val-eq hn "dissoc!") (-val-eq hn "disj") (-val-eq hn "disj!")
+     (-val-eq hn "update") (-val-eq hn "merge") (-val-eq hn "str") (-val-eq hn "vector") (-val-eq hn "list")
+     (-val-eq hn "hash-map") (-val-eq hn "hash-set") (-val-eq hn "count")))
+;; is the name nm in the vector form v
+(defn- -f1-in? [v nm]
+  (let [n (vs.form-runtime/formCount v)] (loop [i 0] (if (< i n) (if (-val-eq (-fnth v i) nm) true (recur (+ i 1))) false))))
+;; is the tail value t never a reduced value, with bound the names F's params and its lets bind on the way to t (a
+;; local named like a core fn is a callee that may answer reduced)
+(defn- -f1-plain-val? [t bound]
+  (cond
+    (nil? t) true
+    (number? t) true
+    (reader-keyword? t) true
+    (vs.form-runtime/isVector t) true
+    (form-map? t) true
+    (and (vs.form-runtime/isList t) (> (vs.form-runtime/formCount t) 0) (reader-symbol? (-fnth t 0)))
+      (let [h (-fnth t 0) hs (reader-symbol-ns h) hn (reader-symbol-name h)]
+        (and (or (nil? hs) (-val-eq hs "clojure.core"))
+             (-f1-plain-head? hn)
+             (not (-f1-in? bound "&destructure"))
+             (not (and (nil? hs) (-f1-in? bound hn)))))
+    :else false))
+;; the names a binding vector binds (its even positions' symbols). A destructuring form binds names this does not
+;; read, any of which may shadow a core fn, so it adds "&destructure": -f1-plain-val? then calls no call plain
+(defn- -f1-bound+ [bound bv]
+  (let [n (vs.form-runtime/formCount bv)]
+    (loop [i 0 b bound]
+      (if (< i n)
+        (let [x (-fnth bv i)]
+          (recur (+ i 2) (-make-vector (-acc-push (-acc-into (-acc0) b) (if (reader-symbol? x) (reader-symbol-name x) "&destructure")))))
+        b))))
+(declare -f1-tag-tail)
+;; the forms of f from index `from`: all but the last free of reduced, the last a tail -> one form, or nil
+(defn- -f1-tag-seq [f from bound rc rv]
+  (let [n (vs.form-runtime/formCount f)]
+    (if (< from n)
+      (if (loop [i from] (if (< i (- n 1)) (if (-f1-reduced-in? (-fnth f i)) false (recur (+ i 1))) true))
+        (let [t (-f1-tag-tail (-fnth f (- n 1)) bound rc rv)]
+          (if (nil? t)
+            nil
+            (if (= from (- n 1))
+              t
+              (-make-list (-acc-push (loop [i from a (-acc1 (-sym "do"))] (if (< i (- n 1)) (recur (+ i 1) (-acc-push a (-fnth f i))) a)) t)))))
+        nil)
+      (rc nil))))
+;; cond's pairs from index i as nested ifs; no :else clause falls to the loop's recur with nil (cond's own nil)
+(defn- -f1-tag-cond [f i bound rc rv]
+  (let [n (vs.form-runtime/formCount f)]
+    (if (< (+ i 1) n)
+      (let [c (-fnth f i)]
+        (if (-f1-reduced-in? c)
+          nil
+          (let [e (-f1-tag-tail (-fnth f (+ i 1)) bound rc rv)]
+            (if (nil? e)
+              nil
+              (if (reader-keyword? c)
+                e
+                (let [r (-f1-tag-cond f (+ i 2) bound rc rv)] (if (nil? r) nil (-list4 (-sym "if") c e r))))))))
+      (if (< i n) nil (rc nil)))))
+(defn- -f1-tag-tail [f bound rc rv]
+  (let [n (if (vs.form-runtime/isList f) (vs.form-runtime/formCount f) 0)]
+    (cond
+      (and (-f1-head-named? f "reduced") (= n 2))
+        (if (-f1-reduced-in? (-fnth f 1)) nil (-fnth f 1))
+      (not (-f1-reduced-in? f))
+        (if (-f1-plain-val? f bound) (rc f) (rv f))
+      (or (-f1-head-named? f "if") (-f1-head-named? f "if-not"))
+        (if (and (or (= n 3) (= n 4)) (not (-f1-reduced-in? (-fnth f 1))))
+          (let [a (-f1-tag-tail (-fnth f 2) bound rc rv)
+                b (if (= n 4) (-f1-tag-tail (-fnth f 3) bound rc rv) (rc nil))]
+            (if (or (nil? a) (nil? b))
+              nil
+              (if (-f1-head-named? f "if") (-list4 (-sym "if") (-fnth f 1) a b) (-list4 (-sym "if") (-fnth f 1) b a))))
+          nil)
+      (or (-f1-head-named? f "when") (-f1-head-named? f "when-not"))
+        (if (and (> n 2) (not (-f1-reduced-in? (-fnth f 1))))
+          (let [d (-f1-tag-seq f 2 bound rc rv)]
+            (if (nil? d)
+              nil
+              (if (-f1-head-named? f "when") (-list4 (-sym "if") (-fnth f 1) d (rc nil)) (-list4 (-sym "if") (-fnth f 1) (rc nil) d))))
+          nil)
+      (-f1-head-named? f "do") (-f1-tag-seq f 1 bound rc rv)
+      (-f1-head-named? f "let")
+        (if (and (> n 2) (vs.form-runtime/isVector (-fnth f 1)) (not (-f1-reduced-in? (-fnth f 1))))
+          (let [d (-f1-tag-seq f 2 (-f1-bound+ bound (-fnth f 1)) rc rv)]
+            (if (nil? d) nil (-list3 (-sym "let") (-fnth f 1) d)))
+          nil)
+      (-f1-head-named? f "cond") (if (loop [m (- n 1)] (if (< m 2) (-val-eq m 0) (recur (- m 2)))) (-f1-tag-cond f 1 bound rc rv) nil)
+      :else nil)))
+;; F applied to acc and v as one let whose tails are rewritten (above), or nil when F is not such a literal.
+;; rc: a value -> the loop's recur with it; rv: a value -> today's frame test at that position
+(defn- -f1-tag-step [g acc v rc rv]
+  (let [ps (-f1-beta g 2)]
+    (if (nil? ps)
+      nil
+      (let [t (-f1-tag-seq g 2 (-f1-bound+ (-make-vector (-acc0)) (-f1-pairs ps (-vec2 acc v))) rc rv)]
+        (if (nil? t) nil (-list3 (-sym "let") (-f1-pairs ps (-vec2 acc v)) t))))))
+;; the analyzer's question (pl-exit): can F be written as the tag
+(defn f1-tag? [g]
+  (not (nil? (-f1-tag-step g (-sym "a") (-sym "x") (fn [t] (-vec1 t)) (fn [t] (-vec1 t))))))
+
 ;; ── B3 (W3 corpus half, Landing B): site-inlining of arm 1's step chain ──
 ;; The analyzer threads each direct step's defn form into the spec's ninth element (the bodies
 ;; vector, from the agg defs table — the threading B-PREP priced: without it the bodies never
@@ -3761,13 +3901,16 @@
       (let [a (-f1-t "a" k) f0 (-fnth callees 0)
             ;; THE FIRST-ELEMENT FLAG: the recur carries the flag, set
             rc (fn [x] (-f1-recur cx nxt x (if fl 1 nil)))
-            step (if (-f1-nored? f0)
+            ;; the frame test of a value t: (let [a t] (if (reduced? a) (unreduced a) (recur … a …)))
+            rv (fn [t] (-list3 (-sym "let") (-vec2 a t)
+                               (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a) (-list2 (-core-sym "unreduced") a) (rc a))))
+            step (cond
                    ;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (analyzer.vs f1-nored-f qualified it): no reduced? test
-                   (rc (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
-                   (-list3 (-sym "let") (-vec2 a (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
-                           (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a)
-                                   (-list2 (-core-sym "unreduced") a)
-                                   (rc a))))]
+                   (-f1-nored? f0) (rc (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
+                   ;; THE REDUCED TAG (above -f1-head-named?): the spec's exit "tag" marked F's beta flag
+                   (-val-eq (-fnth betas 0) "tag")
+                     (let [t (-f1-tag-step f0 acc v rc rv)] (if (nil? t) (rv (-f1-apply f0 true (-vec2 acc v))) t))
+                   :else (rv (-f1-apply f0 (-fnth betas 0) (-vec2 acc v))))]
         ;; the first element is the accumulator, F not called (Clojure's two-arity reduce)
         (if fl (-list4 (-sym "if") (-list3 (-sym "=") fl 0) (-f1-recur cx nxt v 1) step) step)))))
 ;; (recur NXT ACC [FLAG] state…): FLAG the flag form (the flag symbol, 1, or nil for no flag)
@@ -4115,9 +4258,15 @@
                   (-vec6 (-make-vector sc) (-make-vector sb) (-make-vector tb)
                          (-make-vector hc) (-make-vector hp) (-make-vector ha))))
         two (-val-eq mode "reduce2")
+        ;; THE REDUCED TAG (above -f1-head-named?): the spec's [12] "tag" marks F's beta flag, which -f1-body reads
+        tag? (if (> (vs.form-runtime/formCount spec) 13) (if (-val-eq (-fnth spec 12) "tag") (if (-fnth (-fnth views 1) 0) true false) false) false)
+        betas (if tag?
+                (let [b (-fnth views 1) nb (vs.form-runtime/formCount b)]
+                  (-make-vector (loop [i 0 a (-acc0)] (if (< i nb) (recur (+ i 1) (-acc-push a (if (= i 0) "tag" (-fnth b i)))) a))))
+                (-fnth views 1))
         nk (vs.form-runtime/formCount kinds)
         sts (-make-vector (loop [j 0 a (-acc0)] (if (< j nk) (recur (+ j 1) (if (-f1-counted? (-fnth kinds j)) (-acc-push a (-f1-tj "st" k j)) a)) a)))
-        site-cx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 0)) (-fnth views 1)) k) nil)
+        site-cx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 0)) betas) k) nil)
                                                     (if two (-f1-t "h" k) nil))
                                          sts))
         ;; THE KNOWN CURSOR (above -f1-armr): the spec's elements past F1's ten, read only when all four are there

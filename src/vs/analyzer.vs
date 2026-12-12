@@ -8022,6 +8022,19 @@
         (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
       false)
     false))
+;; THE EXIT (unit 5, step 6; docs/type-system/U5-fused-pipelines.md §2.7): how the loop learns that F stopped it.
+;; "none": F is such a reducer, no test. "tag": F is a fn literal BETA inlines whose reduced calls all sit in tail
+;; position (vs.macros f1-tag?, the emitter's own question): each tail (reduced e) is written as the loop's exit with
+;; e and builds no RDCD frame; a tail core's own numeric, comparing or constructing fns answer recurs untested; any
+;; other tail keeps the frame test at that position alone. "frame": one reduced? test after each call, F1's. Under
+;; VS_PIPE=0 no site is "tag". Read off the WALKED F in f1-emit and off F as written in pl-ir: they differ only where
+;; F holds a site of its own, whose loop has a recur, so -f1-beta refuses F and the emission is "frame" — which pl-ir
+;; then calls "tag" (a known gap of the description, not of the emission).
+(defn pl-exit [F]
+  (cond
+    (pl-nored? F) "none"
+    (if (pl-on?) (vs.macros/f1-tag? F) false) "tag"
+    :else "frame"))
 ;; is F such a reducer over a source the counter arm reads (pl-range-parts), the planner on
 (defn pl-stepless? [F x locals ns]
   (if (pl-on?) (if (pl-nored? F) (not (nil? (pl-range-parts x locals ns))) false) false))
@@ -8603,12 +8616,14 @@
              nil)
         helper (if (= cur "dispatch") helper0 false)
         spec0 (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
-        ;; past F1's ten: [10] the cursor, [11] the sink (false: the unit's step 4), [12] the exit ("none" for a
-        ;; reducing fn that never answers reduced, else "frame": step 6 reads it), [13] the cursor's parts
-        spec (if (= cur "dispatch")
+        ;; past F1's ten: [10] the cursor, [11] the sink (false: the unit's step 4), [12] the exit (pl-exit: "none",
+        ;; "tag" or "frame"), [13] the cursor's parts. A "dispatch" site whose exit is not "tag" keeps F1's ten, so its
+        ;; bytes are what they were; a "tag" exit is read by vs.macros only past the thirteenth element
+        ex (pl-exit f)
+        spec (if (if (= cur "dispatch") (not (= ex "tag")) false)
                spec0
                (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                              (f1-acc-from spec0 0 10) cur) false) (if (pl-nored? f) "none" "frame")) cparts)))
+                              (f1-acc-from spec0 0 10) cur) false) ex) cparts)))
         ;; F6 P-A (W8 §4.2): the site is offered to the producer before the F1 lowering; a
         ;; refusal (nil) leaves the lowering byte-for-byte. No offer when arm 1's helper is
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
@@ -9267,8 +9282,11 @@
                         (reader-accum-push a (pl-law1 "beta" "stage" i))
                         a))
                a))
-        a6 (if (vs.macros/f1-beta? F 2) (reader-accum-push a5 (pl-law1 "beta" "rf" true)) a5)]
-    (make-vector (reader-accum-push a6 (pl-law1 "cursor" "kind" (pl-k cur))))))
+        a6 (if (vs.macros/f1-beta? F 2) (reader-accum-push a5 (pl-law1 "beta" "rf" true)) a5)
+        ;; REDUCED-TAG (step 6): applied where the exit is "tag" and F names reduced — a literal with no reduced
+        ;; call is a "tag" exit by its untested tails alone, and no (reduced e) was rewritten
+        a7 (if (if (= (pl-exit F) "tag") (pl-mentions-reduced? F) false) (reader-accum-push a6 (pl-law0 "reduced-tag")) a6)]
+    (make-vector (reader-accum-push a7 (pl-law1 "cursor" "kind" (pl-k cur))))))
 (defn pl-ir [site f k locals ns threaded chunk]
   (let [mode (form-nth site 0) F (form-nth site 1) init (form-nth site 2) ks (form-nth site 3) fns (form-nth site 4)
         x (form-nth site 5)
@@ -9319,7 +9337,7 @@
         legal (reader-map (accumulator-6 (pl-k "context") (pl-k (if element "element" "chunked"))
                                          (pl-k "rule") (pl-k (if element "element-context" "silent-stages"))
                                          (pl-k "by") (pl-k (if element "context" "f1-purity"))))
-        exit (pl-k (if nored "none" "frame"))
+        exit (pl-k (pl-exit F))
         laws (pl-laws site f ctx cur threaded locals ns)
         a (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
             (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") k (pl-k "ctx") (pl-k ctx))

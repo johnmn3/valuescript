@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`)
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); step 6 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -667,3 +667,34 @@ green."
   values at 7:04 PM ET; no row differs between the two.
 - That run is the branch's own. The gate on moving `test/xfail/type-system/u5/u5_take_count_test.vs` and
   `u5_sources_test.vs` to green is the coordinator's run of the same command, on the tree being landed.
+
+**Step 6, reduced as a tag (§2.7): written 2026-12-11, unbuilt.** Coordinator, 2026-12-11, verbatim: "do NOT harvest
+analyzer.vs or build a probe pair from it yet: on that pair a whole-file harvest of analyzer.vs runs the slab out" and
+"Meanwhile, write steps 2 and 4–8 against U1 §6's ty- names exactly as §6 spells them, unbuilt." So nothing below has
+compiled; its brackets balance, and that is all that was checked.
+
+- One question, asked by both halves: `analyzer.vs` `pl-exit` answers `"none"` (F never answers reduced, `pl-nored?`),
+  `"tag"` (`vs.macros/f1-tag?` holds, the planner on) or `"frame"`. `f1-emit` writes it as the spec's `[12]`;
+  `pl-ir`'s `:exit` is the same answer; `pl-laws` adds `:law/reduced-tag` where the exit is `"tag"` and F names
+  `reduced` (a literal with no reduced call is a `"tag"` exit by its untested tails alone, and no `(reduced e)` was
+  rewritten).
+- `f1-tag?` (`macros.vs`, THE REDUCED TAG, above B3): F is a fn literal of two params BETA inlines (`-f1-beta`), and
+  every tail of its body, walked through `if`, `if-not`, `when`, `when-not`, `cond`, `let` and `do`, is one of
+  `(reduced e)` with `e` free of reduced, or a form free of reduced; a reduced anywhere else (a test, a binding's
+  init, an argument, a nested fn) answers no, and F keeps the one frame test after the call. The tails are written:
+  `(reduced e)` → `e`, the loop's value (the frame path's `(unreduced a)` sits at the same tail of the same loop, so
+  a transduce's completion and the two-arity reduce's first-element flag see what they saw); a value no reduced can
+  be — `nil`, a number, a keyword, a vector or map literal, a call of core's numeric, comparing or constructing fns
+  that no binding of F shadows — → the recur, untested; any other value → the frame test at that tail alone. A
+  binding F destructures may shadow any name, so under one no call is called plain.
+- The emitter reads `"tag"` only past the thirteenth element: a `"dispatch"` site whose exit is `"tag"` gets the
+  fourteen-element spec (cursor `"dispatch"`, sink false, parts false); every other `"dispatch"` site keeps F1's ten,
+  so its bytes are what they were. `auto-walk-fold` marks F's beta flag `"tag"` in the site's context, which
+  `-f1-body`'s last arm reads; arm 1's helper keeps the frame test (its walk is F1's).
+- A known gap of the description, not of the emission: `f1-emit` asks about the WALKED F and `pl-ir` about F as
+  written. They differ only where F holds a site of its own, whose loop has a recur, so `-f1-beta` refuses the walked
+  F and the emission is `"frame"` while the description says `:tag`.
+- Should turn, on the probe pair: `u5_certificate_test.vs` reduced-is-a-tag-for-a-literal-rf (`:exit :tag` and the
+  law for `c-tag`, `:frame` and no law for `c-frame`, whose F is a named defn), and the `e-reduced` row of
+  `u5_early_exit_test.vs` (the stop builds nothing). Not yet measured: whether the untested recur moves the
+  allocation rows of a literal F with no reduced call.
