@@ -42,7 +42,8 @@
             [vs.toolchain.text :as text]
             [vs.file :as file]
             [vs.main.help :as help]
-            [vs.main.seslink :as seslink]))
+            [vs.main.seslink :as seslink]
+            [vs.main.fs :as mfs]))
 
 (defn- fail [msg] (binding [*out* *err*] (println msg)) (System/exit 1))
 
@@ -1437,9 +1438,13 @@
               unmeasured (fn [s] (fail (str "SPEED-GATE: UNMEASURED — " s)))
               chunk (apply str (repeat 17241 land-line)) cn (count chunk)]
           (mkdirs! w)
-          ;; the input in one write: whole ~1 MB chunks of the line, then the chunk's prefix to BYTES (the chunk is a whole
-          ;; number of lines, so the stream stays `yes | head -c BYTES`)
-          (file/write-file in (str (apply str (repeat (quot land-bytes cn) chunk)) (subs chunk 0 (rem land-bytes cn))))
+          ;; the input a ~1 MB chunk at a time: whole chunks of the line, then the chunk's prefix to BYTES (the chunk is a
+          ;; whole number of lines, so the stream stays `yes | head -c BYTES`). MEASURED 2026-12-12 9:22 and 9:49 AM ET
+          ;; (C, the re-stamp landing, pair 3d8cfced): the one-write form built the 162 MB input as one string in this
+          ;; program's slab, after the land's own work, and the build died "out of memory ... building a runtime block"
+          (file/write-file in "")
+          (loop [i 0] (when (< i (quot land-bytes cn)) (mfs/append-file in chunk) (recur (inc i))))
+          (mfs/append-file in (subs chunk 0 (rem land-bytes cn)))
           (let [k (first (split-words (str (:out (host/proc-run ["sha256sum" in] {:in :null :out :capture :err :capture})))))]
             (when (not= k land-known) (unmeasured (str "the input is not the known " land-bytes " bytes"))))
           (let [compile! (fn [dir who]
