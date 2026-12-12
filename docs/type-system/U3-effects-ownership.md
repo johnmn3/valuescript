@@ -615,6 +615,11 @@ take this path. Expected before the run:
   `rt-fobj-cst` reads as `constantly` (`effect 1 alloc` · `own 1 s -> fresh`), and a bare `rt-get-door` with a default
   reads as `get` with one (`effect 3 -` · `own 3 b,b,c -> shared`). **276 passed, 0 failed.**
 
+Measured (r30, 5:06:19–5:13:31 AM ET, 431 s; receipt §38): **276 passed, 0 failed**. `vs.core/prog--constantly--1`
+reads `effect 1 alloc` · `own 1 s -> fresh`. In the same session, r29's `eo-core-call` redefined reads r29's numbers
+again (`latent=0`, "pure" 541), so the change is the fix's. On core.vs it moves "pure" 541 → 542 and nothing else:
+unknown calls 3,108, `any` 2,259, "top" 301. macros.vs, analyzer.vs and reader.vs read as r29 measured them.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

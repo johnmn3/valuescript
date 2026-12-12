@@ -1997,3 +1997,53 @@ The same gap hides a second defect, found by reading `eo-class-call`'s other nam
 
 The fix is at the producer: `eo-core-call` hands on the spelling it read the class from. It is §38's, with its pins
 and its expected delta written in the spec first.
+
+## 38. A bare leaf is read by the spelling its row has
+
+This step changed source and no row. The spec's 5:04 AM ET amendment (`d82f6b579`) held the expected delta before the
+source edit. The fix and its two pins are `072b08a58`.
+
+**The fix.** `eo-core-call` used to read a bare leaf's class from this namespace's spelling (`eo-bare-class`) and then
+hand `eo-class-call` the bare name.
+- A new `eo-bare-name` answers the spelling the class is read from. That is the bare name when it has a row (or when
+  nothing has one), and this namespace's spelling when only that one has a row.
+- `eo-core-call` hands that spelling on. `eo-bare-class` is now the class of `eo-bare-name`, the same value as before.
+- So the leaf names in `eo-hof-fn-at?` and in class 2's join of a default (all qualified, §37) now hold for core.vs's
+  bare calls.
+
+**The pins**, in `a-bare-core-leaf-reads-vs-cores-row`, noted in `vs.core` as its first one is:
+- a bare `rt-fobj-cst` reads as `constantly`: `effect 1 alloc` · `own 1 s -> fresh`;
+- a bare `rt-get-door` with a default reads as `get` with one: `effect 3 -` · `own 3 b,b,c -> shared`.
+
+**The session check** (`session-roster378-bare.txt`). It ran in one fresh session, 5:06:19–5:13:31 AM ET, rc 0,
+431 s, with no native compile. The section was exactly as in the tree, lines 7550–9926.
+- core.vs was scanned twice. The first scan used the fix. The second used r29's `eo-core-call`, redefined in the
+  session. The fix was then redefined back before the tests.
+- The tests: **276 passed, 0 failed**, with no E row, as expected.
+  - effect rows: 13 deftests, 232 assertions (the roster's 99; the bare-leaf deftest's 5);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+
+| core.vs as `vs.core`, 378 rows | unknown calls | `any` | "pure" | "top" | `prog--constantly--1` |
+|---|---|---|---|---|---|
+| r29's `eo-core-call` (R 251–253) | 3,108 | 2,259 | 541 | 301 | `effect 1 alloc latent=0` · `own 1 c -> fresh` |
+| the fix (R 247–249) | 3,108 | 2,259 | **542** | 301 | `effect 1 alloc` · `own 1 s -> fresh` |
+
+- The old function reproduces r29's numbers exactly, so the difference is the fix's.
+- "Pure" rose by 1, and nothing else moved. I did not list which entry changed.
+- The default join's effect is not visible in the three entries printed. `prog--get--3`, `-c2-get3` and
+  `prog--get--2` read `any` (`own … s -> shared`) both ways, because each also calls names with no row
+  (`prog-h-iface-method`, `rt-call2`). What the join changes on a bare call is shown by the `rt-get-door` pin.
+- macros.vs (135, `any` 194, "pure" 402), analyzer.vs (4,344) and reader.vs (118) read as r29 measured them, as
+  expected: none of them calls the six leaves bare.
+
+**Where the roster ends.**
+- The roster has 378 rows. Its last batch read r28's list to its end (§37).
+- core.vs's 3,108 remaining unknown calls are the not-rows of step 2:
+  - forward references;
+  - the tally's and the allocator's own ops;
+  - the var and namespace tables, the binding stack, global cells;
+  - program code (`pitems`, `pr-str`), traps, caught calls, CAS;
+  - interop and host stubs;
+  - leaves that write an argument in place in a way no class describes.
+- The 30 most-read names are 1,376 of them (r30, R 248: the sum of its 30 counts).
