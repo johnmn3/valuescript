@@ -10227,12 +10227,21 @@
 ;; §2.1), and a form that builds the fn is evaluated inside the call, so its own effects count. F nil: the sink is the
 ;; builder the site makes itself (into's), which nobody else holds. Under VS_PIPE=0 every gate is F1's purity, as
 ;; before. A label this does not name (unit 4's capabilities) is outside every allowed set.
+;; A row here is unit 3's label BITS (alloc 1, read-cell 2, write-cell 4, throw 8, io 16, spawn 32, any 64: eo-label-bit),
+;; row-of's own computation without its set. The planner runs inside the builder, as compiler member code, and a set
+;; built there trips: a zero-argument (hash-set) lowers to vs.core/-c2-hash-set0, whose (js/Array.) is the unarmed
+;; host.construct-0 (its sibling -c2-hash-map0's note names the same trap). MEASURED 2026-12-12 on the probe-only
+;; variant pair f7bd4353f8022b45: every u5 file walled `X 2 0 <pages> host.construct-0` at its first pl-legal site,
+;; (count (take n v)) among them, whose rows were all the empty set.
 (defn pl-env [locals ns] {:locals locals :ns ns :classes nil})
-;; is every label of row one of names (strings)
-(defn pl-row-within? [row names]
-  (= (count row)
-     (loop [i 0 c 0] (if (< i (count names)) (recur (+ i 1) (if (contains? row (keyword (nth names i))) (+ c 1) c)) c))))
-(defn pl-silent? [row] (pl-row-within? row ["alloc"]))
+;; the row of form in env, as bits: row-of's computation (a called parameter, or a walk out of fuel, folded to :any)
+(defn pl-row-bits [form env]
+  (let [res (eo-form-in-env form env)
+        lab (bit-and (deref eo-lab) 127)]
+    (if (if (= (deref eo-lat) 0) (< 0 (deref eo-fuel)) false) lab (bit-or lab 64))))
+;; is every label of row one of mask's labels
+(defn pl-row-within? [row mask] (= 0 (bit-and row (- 127 mask))))
+(defn pl-silent? [row] (pl-row-within? row 1))
 ;; (fn [pl__e0] (g pl__e0)), or of two params
 (defn pl-call-lit [g arity]
   (let [p0 (vs.reader-host/sym "pl__e0" nil)
@@ -10242,17 +10251,17 @@
                               (make-list (if (= arity 2) (accumulator-3 g p0 p1) (accumulator-2 g p0)))))))
 ;; the row of calling stage fn g with arity elements
 (defn pl-call-row [g arity locals ns]
-  (row-of (if (f1-fn-literal? g locals ns) g (pl-call-lit g arity)) (pl-env locals ns)))
+  (pl-row-bits (if (f1-fn-literal? g locals ns) g (pl-call-lit g arity)) (pl-env locals ns)))
 (defn pl-kind-name [k] (if (reader-symbol? k) (reader-symbol-name k) k))
 (defn pl-stage-arity [kind] (if (or (= kind "map-indexed") (= kind "keep-indexed")) 2 1))
 (defn pl-row-asked? [kind] (not (or (= kind "take") (= kind "take-nth"))))
-;; the stages' rows, [row …] parallel to gs (#{} for a count)
+;; the stages' rows, [row …] parallel to gs (0, no label, for a count)
 (defn pl-stage-rows [kinds gs locals ns]
   (let [m (form-count gs)]
     (loop [i 0 out []]
       (if (< i m)
         (let [kn (pl-kind-name (form-nth kinds i))]
-          (recur (+ i 1) (conj out (if (pl-row-asked? kn) (pl-call-row (form-nth gs i) (pl-stage-arity kn) locals ns) (hash-set)))))
+          (recur (+ i 1) (conj out (if (pl-row-asked? kn) (pl-call-row (form-nth gs i) (pl-stage-arity kn) locals ns) 0))))
         out))))
 ;; [rule stage row]: [rule nil nil] when the site may fuse, else [nil i row] — i the refused stage's index. kinds (kind
 ;; names, or step heads) and gs in the order an element meets them; F the reducing fn, or nil (above)
@@ -10262,9 +10271,9 @@
         loud (loop [i 0] (if (< i m) (if (pl-silent? (nth rows i)) (recur (+ i 1)) i) nil))]
     (if (nil? loud)
       ["silent-stages" nil nil]
-      (let [hard (loop [i 0] (if (< i m) (if (pl-row-within? (nth rows i) ["alloc" "throw"]) (recur (+ i 1)) i) nil))
-            frow (if (nil? F) (hash-set) (pl-call-row F 2 locals ns))]
-        (if (if (nil? hard) (pl-row-within? frow ["alloc" "read-cell"]) false)
+      (let [hard (loop [i 0] (if (< i m) (if (pl-row-within? (nth rows i) 9) (recur (+ i 1)) i) nil))   ;; alloc, throw
+            frow (if (nil? F) 0 (pl-call-row F 2 locals ns))]
+        (if (if (nil? hard) (pl-row-within? frow 3) false)   ;; alloc, read-cell
           ["throwing-stages-silent-rf" nil nil]
           (let [b (if (nil? hard) loud hard)] [nil b (nth rows b)]))))))
 ;; THE THREADED CHAIN (§2.5 rule 5): the predicate vs.macros' auto>> asks of a `->>` chain's steps before it groups its
@@ -10278,13 +10287,13 @@
     (let [hn (pl-kind-name (form-nth s 0))
           none (make-vector (reader-accum-new))]
       (cond
-        (= hn "random-sample") (hash-set (keyword "io"))
+        (= hn "random-sample") 16   ;; io
         (or (= hn "map") (= hn "filter") (= hn "remove") (= hn "keep") (= hn "mapcat") (= hn "take-while")
             (= hn "drop-while") (= hn "partition-by") (= hn "halt-when"))
           (pl-call-row (form-nth s 1) 1 none ns)
         (or (= hn "map-indexed") (= hn "keep-indexed")) (pl-call-row (form-nth s 1) 2 none ns)
-        :else (hash-set)))
-    (hash-set)))
+        :else 0))
+    0))
 (defn pl-chain-silent? [forms ns]
   (let [n (form-count forms)]
     (loop [i 0]
@@ -11831,14 +11840,13 @@
 ;; :unknown-step (a transducer form that is not an inline stage or comp of stages), :shadowed-head (a bare name the
 ;; emitter writes does not mean clojure.core's at the site).
 (defn pl-k [nm] (vs.reader-host/keyword nm nil))
-;; an effect row (unit 3's set of labels) as the description writes it: a vector form of its keywords in unit 3's label
-;; order (the reader host builds no set form). A label outside the seven (unit 4's capabilities) is not written
+;; an effect row (unit 3's label bits, THE STAGE ROWS) as the description writes it: a vector form of its keywords in
+;; unit 3's label order (the reader host builds no set form). A unit-4 capability reaches the bits as io (eo-labels-bits)
 (defn pl-row-form [row]
-  (let [names ["alloc" "read-cell" "write-cell" "throw" "io" "spawn" "any"]]
-    (make-vector (loop [i 0 a (reader-accum-new)]
-                   (if (< i (count names))
-                     (recur (+ i 1) (if (contains? row (keyword (nth names i))) (reader-accum-push a (pl-k (nth names i))) a))
-                     a)))))
+  (make-vector (loop [i 0 a (reader-accum-new)]
+                 (if (< i 7)
+                   (recur (+ i 1) (if (eo-has? row (eo-label-bit i)) (reader-accum-push a (pl-k (eo-label-name i))) a))
+                   a))))
 (defn pl-map2 [k1 v1 k2 v2] (reader-map (accumulator-4 (pl-k k1) v1 (pl-k k2) v2)))
 (defn pl-law [nm inst] (make-vector (accumulator-2 (vs.reader-host/keyword nm "law") inst)))
 (defn pl-law0 [nm] (pl-law nm (reader-map (reader-accum-new))))

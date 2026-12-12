@@ -969,6 +969,30 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
       4's did. It is run alone, in the background, with a log, and its consumers are 1–4 below.
     - The real probe pair, carrying everything in this list, is still built when the re-stamp lands. That second link
       is the price of seeing unit 5's own defects before it.
+- **The probe-only variant's first link, measured 2026-12-12, and what it found.** Scratch worktree, never pushed:
+  `u5-probe-variant` `b44b6f3c6` over `cebbabec1`.
+  - The link: `VS-BUILD linked …/u5probe-work/link/byform.wasm f7bd4353f8022b45 (05:43:19 AM ET)`, rc 0, 22,742,405 B,
+    1393 s for the whole re-run (the front rebuild on a dirtied tree, the plan, the check, the link). Its plan read
+    stale 0 and harvested nothing; the first run's HARVEST had read stale 0 at RECORDS-CHECK 5:13:36 AM ET.
+  - Consumer 1, 5:43:29–5:50:26 AM ET: `VS-TEST: files=8 pass=0 fail=0 walled=8`. Every file stopped
+    `compile rc 75: X 2 0 <801..977> host.construct-0`, a stage-2 trip in the builder. The shipped pair compiles and
+    runs the same file (u5_take_count: 23 passed, 16 failed, 33 s), so the trip comes with this pair's analyzer.
+  - **Defect 1, unit 5's: the stage rows were sets.** Localized by 25 one-form compiles on the pair
+    (`VALUESCRIPT_PATH=<pair> bin/vs compile <f>.vs -o <f>.wasm`, each alone under the lock). Every site that reaches
+    `pl-legal` trips in about 1 s with `X 2 0 <pages> host.construct-0` rc 75: a reduce or count over a lazy map,
+    filter or take; `(into [] (map inc v))`; a literal, local or impure stage fn; and the no-fuse twins. That includes
+    `(count (take n v))`, whose rows are all empty and ask unit 3 nothing. Every form that reaches no `pl-legal`
+    compiles in 27–38 s: `(take n v)`, `(reduce + 0 v)`, `(reduce + 0 (drop n v))`, `(transduce (map inc) + 0 v)`,
+    `(reduce + 0 (eduction (map inc) v))`, `(reduce + (map inc v))`, and a reduce whose `map` is a shadowed local.
+    - The producer, read, then run: a zero-argument `(hash-set)` in a member lowers to `vs.core/-c2-hash-set0`
+      (core.vs 3482), whose `(js/Array.)` is the unarmed host.construct-0. The comment on its sibling `-c2-hash-map0`
+      names the same trap. A `(hash-set)` in program code runs (probe w3, PASS on the pair). Main's member corpus
+      builds no set: 0 `(hash-set` calls and 0 `#{}` literals in analyzer, macros, compiler_utils and ir.
+    - Why the no-fuse twins trip too: `f6-fwd-walk` calls `f1-site`, and its skip set (quote, syntax-quote, var,
+      declare) does not include `no-fuse`.
+    - Fixed here: a row is unit 3's label bits (`pl-row-bits`, which is row-of's computation without `eo-labels-set`),
+      `pl-row-within?` a mask test, a take's row and the builder F's row 0, random-sample's 16, and `pl-row-form`
+      writes the same keyword vector from the bits. No set is built on the planner's path.
 - **Consumers, in order, on the pair.**
   0. **The probe pair.** `--link <work>` without `--land` stops at `<work>/link/byform.wasm` (vs-build.vs 1682–1683).
      Installing it is `--land`, the coordinator's. A run is pointed at it by `VALUESCRIPT_PATH`, the front's override
