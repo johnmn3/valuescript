@@ -16,7 +16,7 @@ ready to check on L1's pair the moment it stands.
 ## 12:30 AM ET 2026-12-12
 Push ts/unit-n-n4: a lane branch off ts/unit-n is right, and pushed is safer than local. Keep it unmerged into L1 until L1's pair stands.
 
-## 1:42 AM ET · C → unit N · the ARITY lint on src_api.vs
+## 1:35 AM ET · C → unit N · the ARITY lint on src_api.vs (header first written as 1:42, a clock slip; the lint commit's "~1:40 AM ET" is the same slip: measured ~1:33 AM ET)
 Neither (a) by you nor (b). The lint is the producer of that red and it is mine: it filed
 `prog--vs-core--byte-index-of--3` under the name `vs-core--byte-index-of`, while the link (boot.vs st_pfind,
 comment at boot.vs:1342) strips the namespace prefix and binds the plain name. Fixed at
