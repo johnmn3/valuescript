@@ -28,7 +28,7 @@
    buildCanonicalRequest, uriEncode, sha256Hex, hmacSha256, bytesToHex,
    hexToBytes, resetSigningKeyCache. A multi-arity defn does not run in a
    linked program on this leg (MEASURED `RUN-TRIP … g2`), so the optional
-   trailing arguments are a variadic tail." {:vs/lang true}
+   trailing arguments are a variadic tail."
   (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 ;; ── config ──────────────────────────────────────────────────────────
@@ -43,9 +43,9 @@
 
 (defn- -upper [s]                        ;; ASCII upper case over the string's bytes
   (loop [i 0 acc ""]
-    (if (< i (count s))
+    (if (< i (vs.core/byte-count s))
       (let [c (.charCodeAt s i)]
-        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (.charAt s i)))))
+        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (vs.core/byte-subs s i (inc i))))))
       acc)))
 
 (defn- -method-name [k]                  ;; :get / "get" / ":get" -> "GET"
@@ -66,13 +66,16 @@
         (recur (inc i) (conj! (conj! acc (.charAt -hex (quot b 16))) (.charAt -hex (mod b 16)))))
       (apply str (persistent! acc)))))
 
-(defn- -hex-digit [c]
-  (let [v (.indexOf -hex c)] (if (< v 0) (.indexOf -HEX c) v)))
+(defn- -hex-digit [c]                    ;; c a byte: 0-9 a-f A-F its value, else -1 (as .indexOf answered)
+  (cond (and (>= c 48) (<= c 57)) (- c 48)
+        (and (>= c 97) (<= c 102)) (- c 87)
+        (and (>= c 65) (<= c 70)) (- c 55)
+        :else -1))
 
 (defn hexToBytes [hex]
   (loop [i 0 acc []]
-    (if (< (+ i 1) (count hex))
-      (recur (+ i 2) (conj acc (+ (* 16 (-hex-digit (.charAt hex i))) (-hex-digit (.charAt hex (+ i 1))))))
+    (if (< (+ i 1) (vs.core/byte-count hex))
+      (recur (+ i 2) (conj acc (+ (* 16 (-hex-digit (.charCodeAt hex i))) (-hex-digit (.charCodeAt hex (+ i 1))))))
       acc)))
 
 ;; ── SHA-256 and HMAC-SHA256 (RFC 2104) on the kernel's digest ──────
@@ -119,7 +122,7 @@
           (let [c (.charCodeAt s i)]
             (recur (inc i)
                    (if (ok? c)
-                     (conj! acc (.charAt s i))
+                     (conj! acc (vs.core/byte-subs s i (inc i)))
                      (conj! (conj! (conj! acc "%") (.charAt -HEX (quot c 16))) (.charAt -HEX (mod c 16))))))
           (apply str (persistent! acc)))))))
 
@@ -166,7 +169,7 @@
   (+ (* 86400000 (-days-from-civil (-digits s 0 4) (-digits s 5 2) (-digits s 8 2)))
      (if (>= (count s) 19)
        (+ (* 3600000 (-digits s 11 2)) (* 60000 (-digits s 14 2)) (* 1000 (-digits s 17 2))
-          (if (and (>= (count s) 23) (= (.charAt s 19) ".")) (-digits s 20 3) 0))
+          (if (and (>= (count s) 23) (= (.charCodeAt s 19) 46)) (-digits s 20 3) 0))
        0)))
 
 (defn- -date-ms [d]
