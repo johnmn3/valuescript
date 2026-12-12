@@ -3919,6 +3919,10 @@
             step (cond
                    ;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (analyzer.vs f1-nored-f qualified it): no reduced? test
                    (-f1-nored? f0) (rc (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
+                   ;; THE OWNED SINK (above auto-walk-fold): the vector builder's push, or the transient's own conj!, with
+                   ;; no reduced test — neither answers reduced
+                   (-val-eq (-fnth betas 0) "push") (rc (-list3 (vs.reader-host/sym "rt-accpush" "vs.core") acc v))
+                   (-val-eq (-fnth betas 0) "sink") (rc (-f1-apply f0 false (-vec2 acc v)))
                    ;; THE REDUCED TAG (above -f1-head-named?): the spec's exit "tag" marked F's beta flag
                    (-val-eq (-fnth betas 0) "tag")
                      (let [t (-f1-tag-step f0 acc v rc rv)] (if (nil? t) (rv (-f1-apply f0 true (-vec2 acc v))) t))
@@ -4272,10 +4276,20 @@
         two (-val-eq mode "reduce2")
         ;; THE REDUCED TAG (above -f1-head-named?): the spec's [12] "tag" marks F's beta flag, which -f1-body reads
         tag? (if (> (vs.form-runtime/formCount spec) 13) (if (-val-eq (-fnth spec 12) "tag") (if (-fnth (-fnth views 1) 0) true false) false) false)
-        betas (if tag?
+        ;; THE OWNED SINK (type-system unit 5, step 4; the analyzer's pl-sink-kind): the spec's [11]. "vector" and
+        ;; "vector-sized" push each output into the builder (vs.core/rt-accpush): the transient [] the site's INIT makes
+        ;; is one, so INIT is the builder itself — (vs.core/rt-accnew), or, sized, made after the source is bound:
+        ;; (if (counted? s) (vs.core/rt-acc-sized (count s)) (vs.core/rt-accnew)) — and the into's own persistent!
+        ;; around the site seals it once. "set" and "map" keep F, the transient's conj!. Either way no reduced test, and
+        ;; the completion (conj! r), which answers r, is not called. Never run: written for the probe pair
+        sink (if (> (vs.form-runtime/formCount spec) 13) (-fnth spec 11) false)
+        vsink? (or (-val-eq sink "vector") (-val-eq sink "vector-sized"))
+        osink? (or (-val-eq sink "set") (-val-eq sink "map"))
+        flag0 (cond tag? "tag" vsink? "push" osink? "sink" :else nil)
+        betas (if (nil? flag0)
+                (-fnth views 1)
                 (let [b (-fnth views 1) nb (vs.form-runtime/formCount b)]
-                  (-make-vector (loop [i 0 a (-acc0)] (if (< i nb) (recur (+ i 1) (-acc-push a (if (= i 0) "tag" (-fnth b i)))) a))))
-                (-fnth views 1))
+                  (-make-vector (loop [i 0 a (-acc0)] (if (< i nb) (recur (+ i 1) (-acc-push a (if (= i 0) flag0 (-fnth b i)))) a)))))
         nk (vs.form-runtime/formCount kinds)
         sts (-make-vector (loop [j 0 a (-acc0)] (if (< j nk) (recur (+ j 1) (if (-f1-counted? (-fnth kinds j)) (-acc-push a (-f1-tj "st" k j)) a)) a)))
         site-cx (-make-vector (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc0) kinds) (-fnth views 0)) betas) k) nil)
@@ -4327,10 +4341,20 @@
                                arms))
                :else arms)
         r-t (-f1-t "r" k)
-        body (if (-val-eq mode "transduce")
+        body (if (if (-val-eq mode "transduce") (not (or vsink? osink?)) false)
                (-list3 (-sym "let") (-vec2 r-t fold) (-f1-apply (-fnth (-fnth views 0) 0) false (-vec1 r-t)))
                fold)
-        binds (-f1-bindings mode (-fnth views 2) init-t init src)
+        ;; THE OWNED SINK (above): the builder in INIT's place; sized, bound after the source (a dispatch site's s)
+        acc-new (-list1 (vs.reader-host/sym "rt-accnew" "vs.core"))
+        late? (if (-val-eq sink "vector-sized") (not (or rng? gen?)) false)
+        init2 (if vsink? (if late? 0 acc-new) init)
+        binds0 (-f1-bindings mode (-fnth views 2) init-t init2 src)
+        binds (if late?
+                (-make-vector (-acc-push (-acc-push (-acc-into (-acc0) binds0) init-t)
+                                         (-list4 (-sym "if") (-list2 (-core-sym "counted?") s-t)
+                                                 (-list2 (vs.reader-host/sym "rt-acc-sized" "vs.core") (-list2 (-core-sym "count") s-t))
+                                                 acc-new)))
+                binds0)
         ;; THE TAKE THAT IS NOT POSITIVE (above -f1-take-test): the loop, or core's transduce over the same parts
         tk (if (-val-eq mode "transduce") (-f1-take-test kinds allf (-fnth views 0)) false)
         body2 (if tk

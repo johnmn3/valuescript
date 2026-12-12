@@ -7746,6 +7746,8 @@
 ;; the purity gate, though the site it becomes is a transduce.
 (def pl-thread (atom false))
 (def pl-chunk (atom false))
+;; pl-srcsink says the form being walked is pl-sink-source's reading of a sink read once (:law/sink-source)
+(def pl-srcsink (atom false))
 (defn pl-off! [reason stage]
   (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
 ;; the same with the refused stage's effect row (unit 3's row-of, a set); pl-note-off! writes it as :row
@@ -8029,6 +8031,14 @@
             (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad)))
                 (if (pl-on?) (pl-off-row! "impure-stage" bad (nth lg 2)) (pl-off! "impure-stage" bad))
                 nil)))))))
+;; THE OWNED TARGET (type-system unit 5, step 4; docs/type-system/U5-fused-pipelines.md §2.6): an empty literal with no
+;; metadata is a fresh value no one else holds, so the transient into/3 makes of it is the site's own builder. [] always;
+;; #{} and {} under the planner (into/3 is the same (persistent! (transduce XF conj! (transient T) X)) for them: one
+;; transient set or map, sealed once)
+(defn pl-empty-target? [t]
+  (if (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false)
+    (if (form-vector? t) true (if (pl-on?) (or (form-set? t) (form-map? t)) false))
+    false))
 ;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
 ;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
 ;; nil; f1-walk walks the rewritten form, so its transduce is an ordinary F1 site (no gate); a refusal there walks the
@@ -8039,7 +8049,7 @@
     (let [h (form-nth f 0)
           t (form-nth f 1)]
       (if (if (reader-symbol? h) (= (reader-symbol-name h) "into") false)
-        (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+        (if (if (or (form-vector? t) (form-set? t) (form-map? t)) (pl-empty-target? t) false)
           (if (f1-core-head? h "into" locals ns)
             (if (nil? (f1-xf-steps (form-nth f 2) locals ns))
               nil
@@ -8660,7 +8670,64 @@
         cap? (fn [g] (if (lit? g) (f1-mentions-local? g locals) false))
         n (form-count fns)]
     (if (cap? f) true (loop [i 0] (if (< i n) (if (cap? (form-nth fns i)) true (recur (+ i 1))) false)))))
-(declare f1-first-mark?)
+(declare f1-first-mark? pl-into-target ty-summary ty-read)
+;; THE SOURCE'S TYPE (unit 1 §6 → unit 5: "a type per analyzed node position, through ty-slot-types and the solved
+;; frame of the last root"). The walk runs before the analyzer infers the root it walks, so that root's frame facts
+;; are not there yet and the last root's are another form's (unit 1 §7 Q4: unit 1 types analyzed nodes, not forms).
+;; What the walk can read is a var's summary: a source that is a symbol naming a def of this namespace, with no local
+;; of its name, is (ty-summary "ns/name"). A local's type waits on that ordering, and reads as no type. Every reader of
+;; the answer keeps a run-time test where a wrong type would give a wrong answer, so a var a later form redefines with
+;; another type is still read right.
+(defn pl-var-name [x locals ns]
+  (if (reader-symbol? x)
+    (if (nil? (reader-symbol-ns x))
+      (let [nm (reader-symbol-name x)]
+        (if (f1-local? locals nm)
+          nil
+          (if (vs.analyzer-scope/nsc-defs-has? ns nm) (str (vs.analyzer-scope/nsc-name ns) "/" nm) nil)))
+      nil)
+    nil))
+;; the head constructor of a type's text (a scheme's body's), as unit 1's reader spells it (":vec"), or nil
+(defn pl-type-head [text]
+  (if (nil? text)
+    nil
+    (let [t (ty-read text)]
+      (cond
+        (nil? t) nil
+        (vector? t) (let [h (nth t 0)] (if (= h ":all") (let [b (nth t 3)] (if (vector? b) (nth b 0) b)) h))
+        :else t))))
+(defn pl-source-head [x locals ns]
+  (let [q (pl-var-name x locals ns)] (if (nil? q) nil (pl-type-head (ty-summary q)))))
+;; is the source counted (Clojure's counted?: its count without a walk), by its type
+(defn pl-source-counted? [x locals ns]
+  (let [h (pl-source-head x locals ns)]
+    (if (nil? h)
+      false
+      (or (= h ":vec") (= h ":set") (= h ":sorted-set") (= h ":map") (= h ":sorted-map") (= h ":tuple") (= h ":named")
+          (= h ":range")))))
+;; does every stage keep the count (map, map-indexed; no stage at all does)
+(defn pl-keeps-count? [ks]
+  (loop [i 0]
+    (if (< i (form-count ks))
+      (let [k (form-nth ks i)] (if (or (= k "map") (= k "map-indexed")) (recur (+ i 1)) false))
+      true)))
+;; THE SINK the emitter writes (the spec's [11]; unit 5 step 4, §2.6). An into site under the planner — its target
+;; THE OWNED TARGET (above f1-into-form), the transient the site makes and nobody else holds — is:
+;;   "vector-sized"  every stage keeps the count: the builder sized from the source when the source is counted? at run
+;;                   time, else unsized (the description's :prealloc :source-count when the type proves it, else
+;;                   :if-counted)
+;;   "vector"        an unsized builder
+;;   "set" / "map"   the transient set or map
+;; In each the loop pushes its outputs with no reduced test (conj! on a transient never answers reduced), and the
+;; site's completion (conj! r), which answers r, is not called. false: F as the site has it.
+(defn pl-sink-kind [site]
+  (if (if (pl-on?) (= (form-nth site 0) "transduce") false)
+    (let [t (pl-into-target (form-nth site 1) (form-nth site 2))]
+      (cond
+        (nil? t) false
+        (= t "vector") (if (pl-keeps-count? (form-nth site 3)) "vector-sized" "vector")
+        :else t))
+    false))
 (defn f1-emit [site locals ns top orig]
   (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
         mode (if two "reduce2" (form-nth site 0))
@@ -8712,14 +8779,15 @@
              nil)
         helper (if (= cur "dispatch") helper0 false)
         spec0 (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
-        ;; past F1's ten: [10] the cursor, [11] the sink (false: the unit's step 4), [12] the exit (pl-exit: "none",
-        ;; "tag" or "frame"), [13] the cursor's parts. A "dispatch" site whose exit is not "tag" keeps F1's ten, so its
-        ;; bytes are what they were; a "tag" exit is read by vs.macros only past the thirteenth element
+        ;; past F1's ten: [10] the cursor, [11] the sink (pl-sink-kind), [12] the exit (pl-exit: "none", "tag" or
+        ;; "frame"), [13] the cursor's parts. A "dispatch" site with no sink and an exit that is not "tag" keeps F1's
+        ;; ten, so its bytes are what they were; vs.macros reads [11] and [12] only past the thirteenth element
         ex (pl-exit f)
-        spec (if (if (= cur "dispatch") (not (= ex "tag")) false)
+        sk (pl-sink-kind site)
+        spec (if (if (= cur "dispatch") (if (= ex "tag") false (= sk false)) false)
                spec0
                (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                              (f1-acc-from spec0 0 10) cur) false) ex) cparts)))
+                              (f1-acc-from spec0 0 10) cur) sk) ex) cparts)))
         ;; F6 P-A (W8 §4.2): the site is offered to the producer before the F1 lowering; a
         ;; refusal (nil) leaves the lowering byte-for-byte. No offer when arm 1's helper is
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
@@ -8805,7 +8873,7 @@
     (let [t (form-nth f 1)
           c0 (form-nth f 2)
           c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
-      (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+      (if (if (or (form-vector? t) (form-set? t) (form-map? t)) (pl-empty-target? t) false)
         (let [ch (loop [c c ks (reader-accum-new) gs (reader-accum-new) m 0]
                    (let [kd (f1-step-kind-x c 3 locals ns)]
                      (if (nil? kd)
@@ -8892,6 +8960,74 @@
           (if (site-ok? g)
             (if bind? (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 pv P)) g)) g)
             nil))
+        :else nil))
+    nil))
+;; THE SINK READ ONCE (type-system unit 5, step 4; docs/type-system/U5-fused-pipelines.md §2.6 :none, PLAN §5 "a sink
+;; whose consumer only reads it may not be built at all"). A collection built by a pipeline and read once by its only
+;; consumer is never built: the consumer reads the pipeline's outputs.
+;;   (count (into [] XF X))        → (reduce (fn [a x] (inc a)) 0 (eduction XF X))   the number of outputs; an eduction
+;;                                   reduced is one element at a time, as into's transduce is (no gate)
+;;   (mapv f (filterv p X)), and each of the four nests of mapv / filterv over one collection
+;;                                 → (into [] (comp (filter p) (map f)) X)
+;; The nest runs the inner fn over every element before the outer one sees any; fused, they alternate an element at a
+;; time, so both rows must be silent (rule 2, THE STAGE ROWS), and each fn must be a symbol, a keyword or a fn literal
+;; (evaluating it is no call, so evaluating the inner one first changes nothing). The target is [], whose count is the
+;; outputs' (a set's is not). Each only when the form it becomes is a site F1 takes, else nil: the form as written.
+(defn pl-vec-hof [g locals ns]   ;; "map" / "filter" for a (mapv f C) / (filterv p C) of clojure.core, else nil
+  (if (if (form-list? g) (= (form-count g) 3) false)
+    (let [h (form-nth g 0)]
+      (cond
+        (f1-core-head? h "mapv" locals ns) "map"
+        (f1-core-head? h "filterv" locals ns) "filter"
+        :else nil))
+    nil))
+(defn pl-plain-fn? [g locals ns]
+  (or (reader-symbol? g) (reader-keyword? g) (f1-fn-lit-form? g)))
+(defn pl-sink-source [f locals ns]
+  (if (if (pl-on?) (if (form-list? f) (> (form-count f) 1) false) false)
+    (let [h (form-nth f 0)]
+      (cond
+        (if (= (form-count f) 2) (f1-core-head? h "count" locals ns) false)
+        (let [c (form-nth f 1)]
+          (if (if (form-list? c) (if (= (form-count c) 4) (f1-core-head? (form-nth c 0) "into" locals ns) false) false)
+            (if (if (form-vector? (form-nth c 1)) (pl-empty-target? (form-nth c 1)) false)
+              (if (nil? (f1-xf-steps (form-nth c 2) locals ns))
+                nil
+                (let [g (make-list (accumulator-4
+                                     (vs.reader-host/sym "reduce" "clojure.core")
+                                     (make-list (accumulator-3 (reader-symbol "fn")
+                                                               (make-vector (accumulator-2 (vs.reader-host/sym "a__vs-f1s" nil)
+                                                                                           (vs.reader-host/sym "x__vs-f1s" nil)))
+                                                               (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core")
+                                                                                         (vs.reader-host/sym "a__vs-f1s" nil)))))
+                                     0
+                                     (make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core") (form-nth c 2) (form-nth c 3)))))]
+                  (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false) g nil)))
+              nil)
+            nil))
+        (not (nil? (pl-vec-hof f locals ns)))
+        (let [c (form-nth f 2)
+              ko (pl-vec-hof f locals ns)
+              ki (pl-vec-hof c locals ns)]
+          (if (nil? ki)
+            nil
+            (let [go (form-nth f 1) gi (form-nth c 1)]
+              (if (if (pl-plain-fn? go locals ns) (pl-plain-fn? gi locals ns) false)
+                ;; rule 2 alone: a nest has no rule 3 (above)
+                (if (if (pl-silent? (pl-call-row gi 1 locals ns)) (pl-silent? (pl-call-row go 1 locals ns)) false)
+                      (let [g (make-list (accumulator-4
+                                           (vs.reader-host/sym "into" "clojure.core")
+                                           (make-vector (reader-accum-new))
+                                           (make-list (accumulator-3 (vs.reader-host/sym "comp" "clojure.core")
+                                                                     (make-list (accumulator-2 (vs.reader-host/sym ki "clojure.core") gi))
+                                                                     (make-list (accumulator-2 (vs.reader-host/sym ko "clojure.core") go))))
+                                           (form-nth c 2)))
+                            fi (f1-into-form g locals ns)]
+                        (if (nil? fi)
+                          nil
+                          (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site (form-nth fi 1) locals ns))) false) g nil)))
+                  nil)
+                nil))))
         :else nil))
     nil))
 (defn f1-reduce2 [f locals ns]
@@ -9321,16 +9457,21 @@
           false)
         false))
     false))
-;; is init the (clojure.core/transient []) of f1-into-form's rewrite, F its clojure.core/conj!
-(defn pl-into-site? [F init]
+;; the target of the into site f1-into-form's rewrite makes — init (clojure.core/transient T), F clojure.core/conj! —
+;; "vector", "set" or "map" (THE OWNED TARGET, above f1-into-form), else nil
+(defn pl-into-target [F init]
   (if (if (reader-symbol? F) (if (= (reader-symbol-name F) "conj!") (= (reader-symbol-ns F) "clojure.core") false) false)
     (if (if (form-list? init) (= (form-count init) 2) false)
       (let [h (form-nth init 0) t (form-nth init 1)]
         (if (if (reader-symbol? h) (if (= (reader-symbol-name h) "transient") (= (reader-symbol-ns h) "clojure.core") false) false)
-          (if (form-vector? t) (= (form-count t) 0) false)
-          false))
-      false)
-    false))
+          (if (= (form-count t) 0)
+            (cond (form-vector? t) "vector" (form-set? t) "set" (form-map? t) "map" :else nil)
+            nil)
+          nil))
+      nil)
+    nil))
+;; is the site such an into
+(defn pl-into-site? [F init] (not (nil? (pl-into-target F init))))
 ;; is the site form f a reduce over a view call, and that view an eduction
 (defn pl-view? [f locals ns] (if (= (form-count f) 4) (f1-view-call? (form-nth f 3) locals ns) false))
 (defn pl-eduction? [f locals ns]
@@ -9365,12 +9506,19 @@
                     (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "fn") (pl-fn-form g locals ns) (pl-k "keeps-count") keeps)
                     (pl-k "row")) (pl-row-form (pl-call-row g (pl-stage-arity kind) locals ns)))))))
 ;; the laws applied, in the order the walk applied them (§2.8)
-(defn pl-laws [site f ctx cur threaded locals ns]
+(defn pl-laws [site f ctx cur threaded locals ns ss]
   (let [mode (form-nth site 0) F (form-nth site 1) ks (form-nth site 3) fns (form-nth site 4) m (form-count ks)
         a0 (reader-accum-new)
-        a1 (if threaded (reader-accum-push a0 (pl-law0 "thread-last")) a0)
+        ;; THE SINK READ ONCE (pl-sink-source): the inner sink is owned and its one consumer only reads it
+        a1 (let [t (if threaded (reader-accum-push a0 (pl-law0 "thread-last")) a0)]
+             (if ss (reader-accum-push t (pl-law1 "sink-source" "premise" (make-vector (accumulator-2 (pl-k "owned") (pl-k "inner"))))) t))
         a2 (cond
-             (= ctx "into") (reader-accum-push a1 (pl-law0 "into-transient"))
+             ;; THE SINK (pl-sink-kind): the transient is the site's own builder; a sized one is sized from the source
+             (= ctx "into")
+             (let [sk (pl-sink-kind site)
+                   b (reader-accum-push a1 (pl-law0 "into-transient"))
+                   c (if (= sk false) b (reader-accum-push b (pl-law1 "owned-sink" "premise" (make-vector (accumulator-2 (pl-k "owned") (pl-k "sink"))))))]
+               (if (= sk "vector-sized") (reader-accum-push c (pl-law0 "prealloc")) c))
              (= ctx "count") (reader-accum-push a1 (pl-law0 "sink-count"))
              (= ctx "first") (reader-accum-push a1 (pl-law0 "sink-first"))
              (= ctx "some") (reader-accum-push a1 (pl-law0 "sink-some"))
@@ -9399,7 +9547,8 @@
         ;; call is a "tag" exit by its untested tails alone, and no (reduced e) was rewritten
         a7 (if (if (= (pl-exit F) "tag") (pl-mentions-reduced? F) false) (reader-accum-push a6 (pl-law0 "reduced-tag")) a6)]
     (make-vector (reader-accum-push a7 (pl-law1 "cursor" "kind" (pl-k cur))))))
-(defn pl-ir [site f k locals ns threaded chunk]
+;; ss: the site is pl-sink-source's reading of a sink read once (:law/sink-source)
+(defn pl-ir [site f k locals ns threaded chunk ss]
   (let [mode (form-nth site 0) F (form-nth site 1) init (form-nth site 2) ks (form-nth site 3) fns (form-nth site 4)
         x (form-nth site 5)
         m (form-count ks)
@@ -9432,10 +9581,13 @@
         nored (pl-nored? F)
         completion (= mode "transduce")
         sink (cond
+               ;; THE SINK (pl-sink-kind): the target the into makes, owned; sized as the emitter sizes it
                (= ctx "into")
-               (reader-map (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                             (accumulator-6 (pl-k "kind") (pl-k "vector") (pl-k "rf") F (pl-k "init") (make-vector (reader-accum-new)))
-                             (pl-k "owned")) true) (pl-k "prealloc")) (pl-k "none")) (pl-k "completion")) false))
+               (let [sk (pl-sink-kind site)
+                     pre (if (= sk "vector-sized") (if (pl-source-counted? x locals ns) "source-count" "if-counted") "none")]
+                 (reader-map (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                               (accumulator-6 (pl-k "kind") (pl-k (pl-into-target F init)) (pl-k "rf") F (pl-k "init") (form-nth init 1))
+                               (pl-k "owned")) true) (pl-k "prealloc")) (pl-k pre)) (pl-k "completion")) false)))
                (or (= ctx "count") (= ctx "first") (= ctx "some"))
                (reader-map (accumulator-6 (pl-k "kind") (pl-k "scalar") (pl-k "prealloc") (pl-k "none") (pl-k "completion") false))
                ;; a reducing fn the walk does not know is :rf — whatever F builds is F's (the spec's "a sink U5 does not
@@ -9455,7 +9607,7 @@
                                          (pl-k "rule") (pl-k lrule)
                                          (pl-k "by") (pl-k (if element "context" "rows"))))
         exit (pl-k (pl-exit F))
-        laws (pl-laws site f ctx cur threaded locals ns)
+        laws (pl-laws site f ctx cur threaded locals ns ss)
         a (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
             (accumulator-6 (vs.reader-host/keyword "pipeline" "vs") 1 (pl-k "site") k (pl-k "ctx") (pl-k ctx))
             (pl-k "source")) source) (pl-k "stages")) stages) (pl-k "sink")) sink)
@@ -9467,8 +9619,10 @@
 (defn pl-note! [site f locals ns top]
   (let [threaded0 (deref pl-thread)
         chunk0 (deref pl-chunk)
+        ss0 (deref pl-srcsink)
         _t (reset! pl-thread false)
         _c (reset! pl-chunk false)
+        _ss (reset! pl-srcsink false)
         fns (form-nth site 4)
         nf (form-count fns)
         _f (f1-walk (form-nth site 1) locals ns top)
@@ -9483,7 +9637,7 @@
                      false))]
     (reset! f1-sites k)
     (reset! pl-off nil)
-    (pl-push! (pl-ir site f k locals ns threaded chunk0))
+    (pl-push! (pl-ir site f k locals ns threaded chunk0 ss0))
     f))
 ;; a candidate a gate refused, in explain mode: the note the gate left (pl-off!) recorded against the form, once
 (defn pl-note-off! [f]
@@ -9533,8 +9687,10 @@
     (let [old (deref pl-chunk)
           h (form-nth f 0)]
       (reset! pl-chunk (if (= (form-count f) 3) (if (reader-symbol? h) (= (reader-symbol-name h) "into") false) false))
+      (reset! pl-srcsink (not (nil? (pl-sink-source f locals ns))))
       (let [w (f1-walk r2 locals ns top)]
         (reset! pl-chunk old)
+        (reset! pl-srcsink false)
         w))
     (f1-walk r2 locals ns top)))
 ;; is f a (pipeline-explain FORM) the builtin names: no local, def, refer or user macro of the name, the planner on
@@ -9593,7 +9749,7 @@
         nil
         (let [_o (if (deref pl-explaining) (reset! pl-off nil) nil)   ;; a gate's note is of this form's own readers
               r2 (let [q (f1-reduce2 f locals ns)]
-                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (f1-sink f locals ns) q3)) q2)) q))]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (f1-sink f locals ns) q4)) q3)) q2)) q))]
          (if (not (nil? r2))
           (pl-r2-walk r2 f locals ns top)
           (let [fi (f1-into-form f locals ns)

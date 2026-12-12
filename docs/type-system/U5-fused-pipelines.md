@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2 and 6 written, unbuilt
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2, 4 and 6 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -732,3 +732,39 @@ before F1's gates (its section opens at its line 7550, `f1-step-pure?` is at 970
 - Should turn, on the probe pair (with unit 3): `u5_legality_test.vs` a-threaded-chain-with-an-impure-stage-realizes-
   a-chunk (the `->>` chain stays lazy, and its map runs for one chunk of 32 source items), and keep
   an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves; `u5_certificate_test.vs` impure-stages.
+
+**Step 4, the sinks (§2.6): written 2026-12-11, unbuilt** (the same instruction as step 6's).
+
+- What VS's into already is, read in `core.vs`: `(transient [])` is `(prog-h-cat (rt-accnew) [])`, an `rt-acc`
+  builder (`prog--transient--1`, 14618), and `persistent!` of one is `rt-accvec` and the builder marked spent
+  (`prog--persistent!--1`, 14633). So F1's `(persistent! (transduce XF conj! (transient []) X))` already has one
+  builder; what it adds is a `conj!` call and a reduced test an output, the completion's `(conj! r)`, and no size.
+- THE OWNED TARGET (`analyzer.vs`, above `f1-into-form`): an empty literal with no metadata is the site's own; `[]`
+  as before, and under the planner `#{}` and `{}` too, in `f1-into-form` and `f1-into2` alike (into/3 is the same
+  transduce over `(transient T)` for them).
+- THE SINK the emitter writes (`pl-sink-kind`, the spec's `[11]`): `"vector-sized"` when every stage keeps the count
+  (map, map-indexed, or none), `"vector"`, `"set"`, `"map"`, else false. `vs.macros` `auto-walk-fold` and `-f1-body`
+  (THE OWNED SINK): a vector sink pushes each output with `vs.core/rt-accpush`; a set or map sink keeps F (the
+  transient's `conj!`); neither tests for reduced, and the completion is not called. A vector sink's INIT is the
+  builder itself — `(vs.core/rt-accnew)`, or, sized at a dispatch site, bound after the source:
+  `(if (counted? s) (vs.core/rt-acc-sized (count s)) (vs.core/rt-accnew))`. A range or iterate cursor's sized sink is
+  unsized (no `s` is bound there). The into's own `persistent!` around the site seals the builder once.
+- THE SOURCE'S TYPE: the description's `:prealloc :source-count` (else `:if-counted`) reads `(ty-summary "ns/name")`
+  for a source that is a var of this namespace with no local of its name (unit 1 §2.3, through `ty-read`'s head);
+  the emission is the run-time `counted?` test either way. A local's type is not read: the walk runs before unit 1
+  infers the root it walks, so that root's frame facts (`ty-slot-types`) are not there yet and the last root's are
+  another form's (unit 1 §7 Q4). So `u5_certificate_test.vs` c-vec's `:cursor :vec` and c-vec-map's
+  `:prealloc :source-count` (both read a let-bound local) stay red until that ordering is settled; the allocation
+  rows do not depend on it. `ty-summary` is declared, not defined: it is unit 1's §2.3 and on no branch yet. Only the
+  description calls it (`pl-ir`, explain mode); the emission calls no unit 1 function.
+- THE SINK READ ONCE (`pl-sink-source`, in F1's reader chain before `f1-sink`): `(count (into [] XF X))` is read as
+  `(reduce (fn [a x] (inc a)) 0 (eduction XF X))`; a nest of `mapv` / `filterv` over one collection as one
+  `(into [] (comp …) X)`, only when both fns are silent (rule 2: the nest runs the inner fn over every element before
+  the outer sees one) and each is a symbol, a keyword or a fn literal. `:law/sink-source` with premise
+  `[:owned :inner]`.
+- The description: an into sink names its target (`:kind :vector` / `:set` / `:map`), `:init` the target literal,
+  `:owned true`, `:prealloc` as above; laws `:law/owned-sink` (premise `[:owned :sink]`) and, sized,
+  `:law/prealloc`.
+- Should turn, on the probe pair: `u5_sink_only_test.vs` the-vector-sink-is-the-only-allocation,
+  a-set-sink-builds-one-set, a-read-once-sink-is-never-built; and `u5_certificate_test.vs` any-source-dispatches
+  (`:if-counted`).
