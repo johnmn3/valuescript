@@ -8202,6 +8202,14 @@
 ;;     a list's items) · 6 — js-typeof (its ground row binds $jstype: a new string, lit6 / mklit) · 12 — rt-atom-peek
 ;;     (the atom's current value, handed out under a read epoch, as `deref`). Not a row: rt-epoch-unpin leaves the
 ;;     thread's reader pin, a cell this vocabulary has no name for.
+;; The fifth batch: 1 — num-subp / num-mulp ($n_arith), num-min / num-max ($n_maxmin: one of the two numbers), num-div
+;;     ($n_div: a by-zero refusal is partiality, as `/`'s), num-shr ($n_bitop); the box_bool tests rt-sorted?,
+;;     rt-ident?, rt-thrown?, rt-raw?, rt-char?, rt-rec-struct?, rt-klist?, rt-vec?, rt-strlen-gt?, rt-nan?,
+;;     rt-transient?, rt-fn?, rt-cell?, rt-kvec?, rt-kroot?, rt-bigint?, rt-acc?; the cbox_i32 / number readers
+;;     rt-count (kernel cnt), rt-trunc, rt-idx, rt-nkind, rt-typed-kind, rt-arr-kind, rt-str-byte-at, rt-text-count,
+;;     rt-char-code (a refused cast is partiality) · 3 — rt-acclist ($plist_acc: a new list holding the builder's
+;;     items, as rt-accvec) · 6 — rt-ssub-r ($ssub, as rt-ssub), rt-jstype ($jstype, as js-typeof). Not a row:
+;;     rt-atom-meta-get reads an atom's metadata map, a part of the atom no class reads (class 12's `@` is its value).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8238,7 +8246,16 @@
         (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find") (= nm "vs.core/rt-sym?") (= nm "vs.core/rt-set?")
         (= nm "vs.core/rt-kw?") (= nm "vs.core/num-ge") (= nm "vs.core/rt-char-of-code") (= nm "vs.core/rt-var?")
         (= nm "vs.core/num-addp")) 1
-    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix")) 3
+    (or (= nm "vs.core/num-subp") (= nm "vs.core/num-mulp") (= nm "vs.core/num-min") (= nm "vs.core/num-max")
+        (= nm "vs.core/num-div") (= nm "vs.core/num-shr") (= nm "vs.core/rt-sorted?") (= nm "vs.core/rt-ident?")
+        (= nm "vs.core/rt-thrown?") (= nm "vs.core/rt-count") (= nm "vs.core/rt-raw?") (= nm "vs.core/rt-char?")
+        (= nm "vs.core/rt-trunc") (= nm "vs.core/rt-rec-struct?") (= nm "vs.core/rt-klist?")
+        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-idx")
+        (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
+        (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
+        (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
+        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?")) 1
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
         (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest")) 2
@@ -8253,7 +8270,7 @@
         (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
-        (= nm "vs.core/js-typeof")) 6
+        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype")) 6
     (= nm "vs.core/rt-atom-peek") 12
     (= nm "vs.core/rt-atom-new") 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17

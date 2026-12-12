@@ -215,6 +215,10 @@
         "(defn lx [it] (vs.core/rt-lix it))\n"
         "(defn ty [x] (vs.core/js-typeof x))\n"
         "(defn pk [a] (vs.core/rt-atom-peek a))\n"
+        "(defn quo [a b] (vs.core/num-div a b))\n"
+        "(defn same [a b] (vs.core/rt-ident? a b))\n"
+        "(defn al [b] (vs.core/rt-acclist b))\n"
+        "(defn cutr [s a j] (vs.core/rt-ssub-r s a j))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -269,6 +273,12 @@
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/lx"))))
   (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ty"))))
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pk"))))
+  ;; the fifth batch: a quotient (by zero is partiality, not :throw, §2.1), an identity test, a builder's items as a
+  ;; new list (which holds them), and a substring from the right (a new string)
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/quo"))))
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/same"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/al"))))
+  (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cutr"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

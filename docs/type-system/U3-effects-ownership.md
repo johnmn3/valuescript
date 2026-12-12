@@ -123,6 +123,20 @@ definitions (34, 28 and 26 by a text count; forward references, §2.1). Measured
 three files unchanged; entries holding `any` 2,537 → 2,530 of 2,837, "pure" 284 → 291; the three test files' 211
 assertions pass. The section is analyzer.vs:7550-9616, so a line this spec cites past :7549 now sits 2,067 lines lower.
 
+**Amended 2026-12-11, 10:33 PM ET, before the source edit** (source only; no harvest): a fifth batch, 35 rows, so the
+roster has 147 (§3 step 2): 32 type tests and number operations that answer a scalar (class 1), `rt-acclist` (3),
+`rt-ssub-r` and `rt-jstype` (6). Four of the names are in receipt §21's printed after list (`rt-ident?`, `num-subp`,
+`num-mulp`, `num-shr`, 31 each: 124); the other 31 are below its cut, so at most 31 each. Their core.vs text calls sum
+to 729; over the 19 names of batches 3 to 5 whose scan count is printed, the scan reads 1.156 calls per text call
+(792 / 685). So the expected fall is about 833 (each unprinted name's text count × 1.156, capped at 31), at least
+748 (the text counts, capped) and at most 1,085 (31 a name), less what other names rise: core.vs about 5,575 →
+4,742 (4,490 to 4,827). analyzer.vs (4,438) calls `vs.core/rt-char?` 6, `vs.core/rt-nkind` 2 and
+`vs.core/rt-text-count` 1 time by text, so it falls by about 9. macros.vs (172) calls `vs.core/rt-kvec?`, `rt-char?`
+and `rt-str-byte-at` once each, so it falls by about 3. reader.vs (151) calls none of them. This run also counts each
+of the 35 names in the before scan, so the receipt can give their exact counts. Left out:
+`rt-atom-meta-get` (31) reads an atom's metadata map, a part of the atom that no class reads (class 12's `@` is its
+value).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -463,8 +477,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 112 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
-     first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the last 7). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+   - **The intrinsic roster has 147 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+     first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
+     the last 35). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -525,6 +540,15 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      row binds `$jstype`, which answers a new string); 12 — `rt-atom-peek` (the atom's value handed out under a read
      epoch, as `deref`).
 
+     A fifth batch (receipt §22): 1 — `num-subp`, `num-mulp` (`$n_arith`), `num-min`, `num-max` (`$n_maxmin`: one of
+     the two numbers), `num-div` (`$n_div`; by zero it is refused, which is partiality, as for `/`), `num-shr`
+     (`$n_bitop`); the `$box_bool` tests `rt-sorted?`, `rt-ident?`, `rt-thrown?`, `rt-raw?`, `rt-char?`,
+     `rt-rec-struct?`, `rt-klist?`, `rt-vec?`, `rt-strlen-gt?`, `rt-nan?`, `rt-transient?`, `rt-fn?`, `rt-cell?`,
+     `rt-kvec?`, `rt-kroot?`, `rt-bigint?`, `rt-acc?`; and the readers of a count, a kind, a byte or a number:
+     `rt-count`, `rt-trunc`, `rt-idx`, `rt-nkind`, `rt-typed-kind`, `rt-arr-kind`, `rt-str-byte-at`, `rt-text-count`,
+     `rt-char-code` (a refused cast is partiality). 3 — `rt-acclist` (`$plist_acc`: a new list holding the builder's
+     items, as `rt-accvec`). 6 — `rt-ssub-r` (`$ssub`, as `rt-ssub`), `rt-jstype` (`$jstype`, as `js-typeof`).
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
@@ -535,7 +559,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `__vs-jsConcat` is analyzer.vs's own `defn` below its callers (a forward reference); `type-byte`, `line-view?`,
      `i64` and the `frame-*` slot leaves have no `prog:` export; `rt-epoch-unpin` leaves the thread's reader pin, a
      cell this vocabulary has no name for; `prog-h-class-name`, `prog-h-iface-method` and `prog-h-tuple?` are core.vs
-     `defn`s called mostly above their definitions (forward references).
+     `defn`s called mostly above their definitions (forward references); `rt-atom-meta-get` reads an atom's metadata
+     map, a part of the atom no class reads (class 12's `@` is its value).
 
      Measured over analyzer.vs at `33b8180c6` (receipt §11 and §14), no roster → twelve rows → 43: calls read as an
      unknown callee 18,260 → 10,586 → 4,460; entries holding `any` 1,435 → 1,311 → 1,019 of 1,519; entries
