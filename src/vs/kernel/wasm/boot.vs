@@ -14366,13 +14366,23 @@
      ;; those reached it first. MEASURED before: java.lang.Boolean/compare framed by a later file's macro load carried
      ;; invoke.d0-d3 (650 B); framed by `emit` in a session without that file, none (525 B) — eve's first 60 files, serial
      ;; against a 4-group split (docs/build-as-library.md §5). Outside the posture, ses_frame as it was
+     ;; THE FRAME LOG (`session ... frlog`, ss+1524, 2026-12-11 — a debug flag, off unless the word is given): one row
+     ;; a framed pending root, `F <form now> <records after> <the entry's form> <ses_frame's answer> 0 0 <its name>`, so a
+     ;; form whose load frames the same definitions twice names them (eve.db.ds probe1 form 673: ~30 records twice)
      (wasm/defn- ses_framex [stg ss e]
-       (wasm/let [r 0 old 0]
-         (wasm/when (wasm/zero? (wasm/i32-load ss :offset 1504)) (wasm/return (ses_frame stg e)))
-         (wasm/set! old (ses_exm_get stg ss))
-         (ses_exm stg ss 1)
-         (wasm/set! r (ses_frame stg e))
-         (ses_exm stg ss old)
+       (wasm/let [r 0 old 0 nm 0 ef 0 rt 0]
+         (wasm/set! nm (wasm/i32-load e :offset 8))
+         (wasm/set! ef (wasm/i32-load e :offset 4))
+         (wasm/if (wasm/zero? (wasm/i32-load ss :offset 1504))
+           (wasm/set! r (ses_frame stg e))
+           (wasm/do
+             (wasm/set! old (ses_exm_get stg ss))
+             (ses_exm stg ss 1)
+             (wasm/set! r (ses_frame stg e))
+             (ses_exm stg ss old)))
+         (wasm/when (wasm/i32-load ss :offset 1524)
+           (wasm/set! rt (wasm/i32-load stg :offset 4024))
+           (ses_row ss 70 (wasm/i32-load stg :offset 4012) (wasm/if (wasm/zero? rt) 0 (wasm/i32-load rt)) ef r 0 0 nm))
          r))
      ;; v (a value word) as Clojure's truth: nil and false are false, every other value true
      (wasm/defn- ses_truthy [v]
@@ -16469,6 +16479,7 @@
          (wasm/i32-store ss 0 :offset 1420)
          (wasm/i32-store ss 0 :offset 1424)
          (wasm/i32-store ss 0 :offset 1488)   ;; `census` (ses_lcen), set below
+         (wasm/i32-store ss 0 :offset 1524)   ;; `frlog` (THE FRAME LOG, ses_framex), set below
          (wasm/i32-store ss 0 :offset 1428)   ;; `print` (U2.4 K2: the R row's text is the answer's pr-str), set below
          (wasm/i32-store ss 0 :offset 1508)   ;; THE NAME INDEX: none until the session's first name question (six_sync)
          ;; THE SESSION-STATE ATOM's handle: none until the first publish (ses_pub). ss is an unzeroed block (rule 12): a
@@ -16506,6 +16517,9 @@
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29281)
                             (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 6) 121) (wasm/zero? (wasm/i32-load8-u a1 :offset 7)))))
                (wasm/set! library 1))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1869378150)   ;; "frlog\0" (THE FRAME LOG, ses_framex)
+                          (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 4) 103) (wasm/zero? (wasm/i32-load8-u a1 :offset 5))))
+               (wasm/i32-store ss 1 :offset 1524))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1936614755)   ;; "census\0"
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29557) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/i32-store ss 1 :offset 1488))

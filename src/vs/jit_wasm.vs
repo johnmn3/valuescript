@@ -17082,65 +17082,71 @@
    [0x4e4e4557 "IRNew" [["classId" "i32"] ["args" "ref"]]]])
 (def ir-node-shape-count 26)
 ;; the shape INDEX of a typekey (the table's row), -1 when the typekey is not an IR node's
+;; THE TYPEKEY RUNG (2026-12-11): t is (bit-and tk -1), the same i32 (every caller passes -ir-slab-type-key's
+;; frame-slot-int), so the arms below compare a rung long inline. Before, tk was a boxed param and every arm was a
+;; values-equal call (P10/T5 cover only K in [1, 65535]; a typekey is 0x4e......). MEASURED: eve.db.ds probe1 form 673
+;; spent its uni-module passes in ir-get -> ir-node-shape-index / ir-node-field -> values-equal (gdb samples)
 (defn ir-node-shape-index [tk]
+  (let [t (bit-and tk -1)]
   (cond
-    (= tk 0x4e4c4954) 0  ;; IRLiteral
-    (= tk 0x4e4c4f43) 1  ;; IRLocal
-    (= tk 0x4e53594d) 2  ;; IRSymRef
-    (= tk 0x4e565246) 3  ;; IRVarRef
-    (= tk 0x4e4e5320) 4  ;; IRNs
-    (= tk 0x4e43414c) 5  ;; IRCall
-    (= tk 0x4e494620) 6  ;; IRIf
-    (= tk 0x4e444f20) 7  ;; IRDo
-    (= tk 0x4e4d4150) 8  ;; IRMap
-    (= tk 0x4e564543) 9  ;; IRVector
-    (= tk 0x4e534554) 10 ;; IRSet
-    (= tk 0x4e515420) 11 ;; IRQuote
-    (= tk 0x4e534221) 12 ;; IRSetBang
-    (= tk 0x4e434154) 13 ;; IRCatch
-    (= tk 0x4e4a5320) 14 ;; IRJsStar
-    (= tk 0x4e444546) 15 ;; IRDef
-    (= tk 0x4e464e20) 16 ;; IRFn
-    (= tk 0x4e4c4554) 17 ;; IRLet
-    (= tk 0x4e4c5020) 18 ;; IRLoop
-    (= tk 0x4e4c464e) 19 ;; IRLetfn
-    (= tk 0x4e524543) 20 ;; IRRecur
-    (= tk 0x4e544852) 21 ;; IRThrow
-    (= tk 0x4e415754) 22 ;; IRJsAwait
-    (= tk 0x4e545259) 23 ;; IRTry
-    (= tk 0x4e494e54) 24 ;; IRInterop
-    (= tk 0x4e4e4557) 25 ;; IRNew
-    :else -1))
+    (= t 0x4e4c4954) 0  ;; IRLiteral
+    (= t 0x4e4c4f43) 1  ;; IRLocal
+    (= t 0x4e53594d) 2  ;; IRSymRef
+    (= t 0x4e565246) 3  ;; IRVarRef
+    (= t 0x4e4e5320) 4  ;; IRNs
+    (= t 0x4e43414c) 5  ;; IRCall
+    (= t 0x4e494620) 6  ;; IRIf
+    (= t 0x4e444f20) 7  ;; IRDo
+    (= t 0x4e4d4150) 8  ;; IRMap
+    (= t 0x4e564543) 9  ;; IRVector
+    (= t 0x4e534554) 10 ;; IRSet
+    (= t 0x4e515420) 11 ;; IRQuote
+    (= t 0x4e534221) 12 ;; IRSetBang
+    (= t 0x4e434154) 13 ;; IRCatch
+    (= t 0x4e4a5320) 14 ;; IRJsStar
+    (= t 0x4e444546) 15 ;; IRDef
+    (= t 0x4e464e20) 16 ;; IRFn
+    (= t 0x4e4c4554) 17 ;; IRLet
+    (= t 0x4e4c5020) 18 ;; IRLoop
+    (= t 0x4e4c464e) 19 ;; IRLetfn
+    (= t 0x4e524543) 20 ;; IRRecur
+    (= t 0x4e544852) 21 ;; IRThrow
+    (= t 0x4e415754) 22 ;; IRJsAwait
+    (= t 0x4e545259) 23 ;; IRTry
+    (= t 0x4e494e54) 24 ;; IRInterop
+    (= t 0x4e4e4557) 25 ;; IRNew
+    :else -1)))
 ;; (typekey, field name) -> (slot << 2) | kind (0 i32 · 1 ref · 2 ref-handle · 3 i32n), -1 when the shape has no such field
 (defn ir-node-field [tk name]
+  (let [t (bit-and tk -1)]
   (cond
-    (= tk 0x4e4c4954) (cond (= name "value") 0 (= name "kind") 4 (= name "valueHi") 8 :else -1)   ;; IRLiteral
-    (= tk 0x4e4c4f43) (cond (= name "slot") 0 :else -1)   ;; IRLocal
-    (= tk 0x4e53594d) (cond (= name "internId") 0 :else -1)   ;; IRSymRef
-    (= tk 0x4e565246) (cond (= name "internId") 0 :else -1)   ;; IRVarRef
-    (= tk 0x4e4e5320) (cond (= name "nameId") 0 :else -1)   ;; IRNs
-    (= tk 0x4e43414c) (cond (= name "fn") 1 (= name "args") 5 :else -1)   ;; IRCall
-    (= tk 0x4e494620) (cond (= name "test") 1 (= name "then") 5 (= name "else") 9 :else -1)   ;; IRIf
-    (= tk 0x4e444f20) (cond (= name "forms") 1 :else -1)   ;; IRDo
-    (= tk 0x4e4d4150) (cond (= name "keys") 1 (= name "vals") 5 :else -1)   ;; IRMap
-    (= tk 0x4e564543) (cond (= name "items") 1 :else -1)   ;; IRVector
-    (= tk 0x4e534554) (cond (= name "items") 1 :else -1)   ;; IRSet
-    (= tk 0x4e515420) (cond (= name "form") 1 :else -1)   ;; IRQuote
-    (= tk 0x4e534221) (cond (= name "target") 1 (= name "val") 5 :else -1)   ;; IRSetBang
-    (= tk 0x4e434154) (cond (= name "bindSlot") 0 (= name "body") 5 :else -1)   ;; IRCatch
-    (= tk 0x4e4a5320) (cond (= name "template") 1 (= name "args") 5 :else -1)   ;; IRJsStar
-    (= tk 0x4e444546) (cond (= name "nameId") 0 (= name "init") 5 (= name "meta") 9 :else -1)   ;; IRDef
-    (= tk 0x4e464e20) (cond (= name "params") 1 (= name "body") 5 (= name "meta") 10 (= name "selfSlot") 12 (= name "variadic") 16 :else -1)   ;; IRFn
-    (= tk 0x4e4c4554) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLet
-    (= tk 0x4e4c5020) (cond (= name "bindings") 1 (= name "body") 5 (= name "budget") 11 :else -1)   ;; IRLoop
-    (= tk 0x4e4c464e) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLetfn
-    (= tk 0x4e524543) (cond (= name "args") 1 :else -1)   ;; IRRecur
-    (= tk 0x4e544852) (cond (= name "expr") 1 :else -1)   ;; IRThrow
-    (= tk 0x4e415754) (cond (= name "expr") 1 :else -1)   ;; IRJsAwait
-    (= tk 0x4e545259) (cond (= name "body") 1 (= name "catches") 5 (= name "finally") 9 :else -1)   ;; IRTry
-    (= tk 0x4e494e54) (cond (= name "kind") 0 (= name "target") 5 (= name "nameId") 8 (= name "args") 13 :else -1)   ;; IRInterop
-    (= tk 0x4e4e4557) (cond (= name "classId") 0 (= name "args") 5 :else -1)   ;; IRNew
-    :else -1))
+    (= t 0x4e4c4954) (cond (= name "value") 0 (= name "kind") 4 (= name "valueHi") 8 :else -1)   ;; IRLiteral
+    (= t 0x4e4c4f43) (cond (= name "slot") 0 :else -1)   ;; IRLocal
+    (= t 0x4e53594d) (cond (= name "internId") 0 :else -1)   ;; IRSymRef
+    (= t 0x4e565246) (cond (= name "internId") 0 :else -1)   ;; IRVarRef
+    (= t 0x4e4e5320) (cond (= name "nameId") 0 :else -1)   ;; IRNs
+    (= t 0x4e43414c) (cond (= name "fn") 1 (= name "args") 5 :else -1)   ;; IRCall
+    (= t 0x4e494620) (cond (= name "test") 1 (= name "then") 5 (= name "else") 9 :else -1)   ;; IRIf
+    (= t 0x4e444f20) (cond (= name "forms") 1 :else -1)   ;; IRDo
+    (= t 0x4e4d4150) (cond (= name "keys") 1 (= name "vals") 5 :else -1)   ;; IRMap
+    (= t 0x4e564543) (cond (= name "items") 1 :else -1)   ;; IRVector
+    (= t 0x4e534554) (cond (= name "items") 1 :else -1)   ;; IRSet
+    (= t 0x4e515420) (cond (= name "form") 1 :else -1)   ;; IRQuote
+    (= t 0x4e534221) (cond (= name "target") 1 (= name "val") 5 :else -1)   ;; IRSetBang
+    (= t 0x4e434154) (cond (= name "bindSlot") 0 (= name "body") 5 :else -1)   ;; IRCatch
+    (= t 0x4e4a5320) (cond (= name "template") 1 (= name "args") 5 :else -1)   ;; IRJsStar
+    (= t 0x4e444546) (cond (= name "nameId") 0 (= name "init") 5 (= name "meta") 9 :else -1)   ;; IRDef
+    (= t 0x4e464e20) (cond (= name "params") 1 (= name "body") 5 (= name "meta") 10 (= name "selfSlot") 12 (= name "variadic") 16 :else -1)   ;; IRFn
+    (= t 0x4e4c4554) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLet
+    (= t 0x4e4c5020) (cond (= name "bindings") 1 (= name "body") 5 (= name "budget") 11 :else -1)   ;; IRLoop
+    (= t 0x4e4c464e) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLetfn
+    (= t 0x4e524543) (cond (= name "args") 1 :else -1)   ;; IRRecur
+    (= t 0x4e544852) (cond (= name "expr") 1 :else -1)   ;; IRThrow
+    (= t 0x4e415754) (cond (= name "expr") 1 :else -1)   ;; IRJsAwait
+    (= t 0x4e545259) (cond (= name "body") 1 (= name "catches") 5 (= name "finally") 9 :else -1)   ;; IRTry
+    (= t 0x4e494e54) (cond (= name "kind") 0 (= name "target") 5 (= name "nameId") 8 (= name "args") 13 :else -1)   ;; IRInterop
+    (= t 0x4e4e4557) (cond (= name "classId") 0 (= name "args") 5 :else -1)   ;; IRNew
+    :else -1)))
 
 (defn -ir-slab-type-key [blk] (frame-slot-int blk -6))                  ;; typekey @+0
 (defn -ir-node-block? [x]
