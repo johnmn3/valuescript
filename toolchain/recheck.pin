@@ -1,0 +1,9 @@
+# toolchain/recheck.pin — the foreign checkers `vs recheck` fetches and runs (src/vs/vsm/recheck.vs; written by
+# `vs recheck pin`, never by hand). docs/type-system/U6-vsm-model.md §2.7.
+lean v4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+lean-archive linux 0376ac87487246b40dd077268c097e701f552e94c6d020d2373b50c7444fa22f
+lean-archive linux_aarch64 02968637d34adfe887c8e2a2b1a6c895c16bc162727d060079fd15f189b734b0
+lean-archive darwin fe0b865ec22fdbbcad583417be2a67349683b82395d3d415fa8776f228740fc7
+lean-archive darwin_aarch64 557e9976f853138716ac82b645aab9d75e2bf9ea893113b5a438e4eeb78ed47d
+lean-replay 1611f9a4c1705ad8c74dc96625c74a683ed25a72 tools/lean-replay
+lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659

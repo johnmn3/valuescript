@@ -2,7 +2,7 @@
   "vs.vsm.prelude — the base declarations VsM is written over (docs/type-system/U6-vsm-model.md §2.1), each under
    Lean 4's own name and with Lean's own shape, so the export `vs recheck` hands Lean is self-contained and Lean's
    kernel generates the same recursors this kernel does: Nat Bool (and the Nat functions the kernel's literal extension
-   rests on, vs.vsm.kernel/reserved) List Option Prod Eq True False And Or Not Iff Exists Int.
+   rests on, vs.vsm.kernel/reserved) List Option Prod Eq True False And Or Not Iff Exists Int PUnit.
 
    Every declaration is a kernel term checked by vs.vsm.kernel/add-decl; nothing here is trusted. The prelude declares
    NO axiom: propext and Classical.choice are added, with Lean's exact types, only if a proof ever needs them.
@@ -109,7 +109,11 @@
    ;; inductive Int : Type | ofNat : Nat → Int | negSucc : Nat → Int
    (ind [] 0 "Int" (type-of [:zero])
         [["Int.ofNat" [:pi ["a" "Nat"] "Int"]]
-         ["Int.negSucc" [:pi ["a" "Nat"] "Int"]]])])
+         ["Int.negSucc" [:pi ["a" "Nat"] "Int"]]])
+
+   ;; inductive PUnit : Sort u | unit — the motive vs.vsm.surface gives the types of a mutual block a match or a
+   ;; defrec does not take apart
+   (ind ["u"] 0 "PUnit" [:sort u] [["PUnit.unit" [:c "PUnit" u]]])])
 
 (defn build
   "the environment of `decls` over `env0`; throws, naming the declaration, if the kernel refuses one"

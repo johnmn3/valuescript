@@ -545,12 +545,18 @@ which `vs run` does not serve (`run.vs:875-881`). It runs in this order:
      whose Lake project is built;
    - `lean4export 15f6055e299ad5b89345e533cc2192f4cc00f659`, the rev `lake-manifest.json` pins.
 
-   The verb fetches the Lean release archive for the host, checks its sha256 (`vs.toolchain.sha256`) and unpacks it.
-   It fetches ansatz at the pinned commit with `git`, and checks out only `tools/lean-replay`; with `--ansatz` it also
-   checks out `src`, `src-java`, `resources`, `deps.edn` and `build.clj`. Everything goes into the cache home
-   (`<cache home>/vs/recheck/<commit>/`), never into the source tree. It then runs `lake build` in `tools/lean-replay`,
-   which fetches lean4export at its pinned rev. NOT VERIFIED: the archive names and their sha256s per host, the
-   tag's commit, and whether an unpacking step other than the host's `tar` is needed.
+   The verb fetches the Lean release archive for the host (`lean-4.33.1-<host>.zip`, with `curl`), checks its sha256
+   and unpacks it with `unzip`. The hash is the host's own `sha256sum` (else `shasum -a 256`): the linux archive is
+   896,280,645 bytes, past what one wasm memory holds, so `vs.toolchain.sha256`, which hashes a value in memory, is
+   not used. It fetches ansatz at the pinned commit with `git` (a shallow fetch of that one commit), and checks out
+   only `tools/lean-replay`; with `--ansatz` it also checks out `src`, `src-java`, `resources`, `deps.edn` and
+   `build.clj`. Everything goes into the cache home (`<cache home>/vs/recheck/<commit>/`), never into the source tree.
+   It then runs `lake build` in `tools/lean-replay`, which fetches lean4export at its pinned rev. MEASURED 2026-12-11
+   (step 2): the tag `v4.33.1` is commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, which the unpacked `lean
+   --version` also prints; the four hosts' archives are `linux`, `linux_aarch64`, `darwin` and `darwin_aarch64`, their
+   sha256s the `lean-archive` lines of the pin; `vs recheck pin` took 50.4 s with the linux archive already in the
+   cache (three archives downloaded and four hashed), and the unpack and `lake build` 24.8 s. The release also has
+   `.tar.zst` archives; the `.zip` is used because `unzip` is on the box measured and `zstd` is not.
 3. **Lean's kernel.** `lean-replay <export>` must exit 0 and print `Accepted <n> declarations.`, where `<n>` is the
    export's count.
 4. **ansatz's kernel, with `--ansatz`.** `ansatz.export.replay/replay-file` (`replay.clj:249`) is run over the same
@@ -559,8 +565,13 @@ which `vs run` does not serve (`run.vs:875-881`). It runs in this order:
 5. **The line.** `VSM-RECHECK: declarations <n> axioms <list> lean accepted <n'> ansatz <accepted n'' | skipped>`. The
    verb exits 0 iff every checker that ran accepted every declaration and `axioms` holds no `sorryAx`.
 
-Lean, lake, git, tar and, with `--ansatz`, the JVM run only inside this verb. They are on no other VS path. No bash or
-Python runs any of it, nothing is vendored, and no tier runner gains a line.
+Lean, lake, git, curl, unzip, the host's sha256 tool and, with `--ansatz`, the JVM run only inside this verb. They
+are on no other VS path. No bash or Python runs any of it, nothing is vendored, and no tier runner gains a line.
+`vs.vsm.recheck` is the one namespace that spawns (`vsm_vendor_test.vs` `only-the-recheck-spawns`), and it reads no
+environment: the program `toolchain/vs-recheck.vs` reads the cache home (`XDG_CACHE_HOME`, else `~/.cache`) and hands
+it over, because the analyzer gives a namespace named `vs.*` that carries no marker no host interop
+(`analyzer.vs` `java-lowering?`), so `System/getenv` there is refused `No such namespace: System`. For the same
+reason the two programs' namespaces are `vs-prove` and `vs-recheck`, not `vs.tool.*`.
 
 ### 2.8 The trust base
 
@@ -598,7 +609,22 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 2. **The verbs' frames.** `prove` and `recheck` in `main.vs` / `run.vs` / `help.vs`, `toolchain/vs-prove.vs`,
    `toolchain/vs-recheck.vs`, and `toolchain/recheck.pin` written by `vs recheck pin`. These land through the pack
    builder with a current front seed (CLAUDE.md, "Main moves only with its packs"). Green: `vsm_vendor_test.vs`
-   (TS-U6.11), and `vsm_recheck_test.vs` `the-pin-names-the-commits`.
+   (TS-U6.11), and `vsm_recheck_test.vs` `the-pin-names-the-commits`. **Done 2026-12-11** on `ts/unit-6`, the front
+   not rebuilt: `test/vs/vsm_vendor_test.vs` 34 passed. The two programs were compiled and run directly on the native
+   launcher (`bin/vs compile toolchain/vs-recheck.vs -o <wasm>`, then `src/engine/aot/out/vs-aot --host
+   --inherit-env --dir /::/ <wasm> <tree> <words>`), because `bin/vs prove` and `bin/vs recheck` exist only once the
+   front is rebuilt from the three changed front sources, which is the coordinator's landing. Measured:
+   - `pin 1611f9a4…` wrote `toolchain/recheck.pin` (50.4 s); `fetch` unpacked Lean and built `lean-replay` (24.8 s);
+   - the default word over the prelude printed `VSM-RECHECK: declarations 56 axioms none lean accepted 56 ansatz
+     skipped`, exit 0 (0.37 s with the checkers in the cache): §7 Q2 is settled;
+   - `vs-prove` printed `VSM-PROVE: declarations 56 groups 5 proved 0 theorems 6 stated 0 proved 0 other-axioms none`,
+     exit 1: nothing is stated before step 8.
+
+   `vsm_recheck_test.vs` stays in `test/xfail/`: its pin deftest's five assertions hold of the pin file as read, but
+   the file is walled until step 9 by its export deftests (`vs.vsm.export: unknown constant VsM.capability_safe`).
+   `--ansatz` and the export's read-back (`read-ndjson`) are step 9's. `test/vs/main_test.vs` lists the two verbs as
+   front-only; that file was already walled at this pin before the change (`bin/vs test -v 'vs/main_test'`:
+   `WALLED(run: form 1414 vs.main.read/core-publics)`), so the usage text is not checked by it here.
 3. **The surface, the tactics and the universe.** `vs.vsm.surface`, `vs.vsm.tactic`, `vs.vsm.model`'s declarations.
    Green: `vsm_model_test.vs` `the-universe-is-checked` (TS-U6.1).
 4. **The evaluator.** `VsM.eval` and the step-0 ops, with scopes, the tally's events, cells and CAS, host events,
@@ -679,7 +705,10 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
    `VsM.eval`). The per-definition translation is then data in that syntax, and the differential tests the translator
    and the evaluator together.
 2. **The prelude in Lean's replay.** The export carries its own `Nat`, `List`, `Eq` and the rest, with Lean's names and
-   shapes. NOT VERIFIED: that `lean-replay` starts from an empty environment and accepts a prelude that is not Lean's
+   shapes. **Settled 2026-12-11 (step 2):** `lean-replay` starts from an empty environment and accepted the prelude's
+   export as it stands: `Accepted 56 declarations.`, exit 0, Lean 4.33.1 at the pinned commit, the recursors the
+   kernel generated equal to the ones Lean generates (`VSM-RECHECK: declarations 56 axioms none lean accepted 56
+   ansatz skipped`). Before that run it was NOT VERIFIED that `lean-replay` accepts a prelude that is not Lean's
    Init, including the `Nat` literal extension keyed on those names. ansatz's export of the Init tier (6,322
    declarations, accepted, `kernel-validation.md:165-170`) shows that the replay takes a self-contained closure.
    **Recommend** settling it in step 1 with a ten-declaration export, before the prelude grows.
