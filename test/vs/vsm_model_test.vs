@@ -65,6 +65,17 @@
     (is (= 1 (allocs r))))
   (is (= 0 (allocs (run (prim :add (lng -1025) (lng 1))))) "-1024 is in the table"))
 
+(deftest a-consumed-op-answers-its-long-raw
+  ;; E.primRaw, an op in a position the rung consumes (the coordinator's ruling, 2026-12-11 11:05 PM ET, point 3):
+  ;; its long result is not boxed. Stored as a slot, the long is boxed there
+  (let [r (run [:primRaw :add [(lng 65535) (lng 1)]])]
+    (is (= 65536 (:value r)))
+    (is (= 0 (allocs r))))
+  (is (= 0 (allocs (run [:let1 [:primRaw :add [(lng 65535) (lng 1)]] [:loc 0]]))) "a raw local answered is not boxed")
+  (let [r (run (prim :vector [:primRaw :add [(lng 65535) (lng 1)]]))]
+    (is (= [65536] (:value r)))
+    (is (= 2 (allocs r)) "the vector and its slot's box")))
+
 ;; PLAN §3a, op by op: wasm's instruction where there is one, Clojure's where wasm has none
 (deftest overflow-wraps
   ;; + is i64.add: it wraps, as Clojure's unchecked-add does, and throws nothing

@@ -50,9 +50,10 @@
              t VsM.Ty, r VsM.Row, b VsM.Bound, env (List VsM.V), H VsM.Heap,
              hp (VsM.ProgOk p), ht (VsM.HasType p G e t r), hc (VsM.HasCost p G e b),
              he (VsM.EnvTy H env G), hh (VsM.HeapOk H)]
-      (forall [o VsM.Out]
+      (forall [o VsM.Out, v VsM.V]
         (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
-            (VsM.CostLe (VsM.Out.cost o) (VsM.Bound.at b s (VsM.sizes H env))))))
+            (=> (Eq (VsM.Out.r o) (VsM.R.ok v))
+                (VsM.Within (VsM.Out.cost o) b s (VsM.sizes H env))))))
 
    ;; 5. capability safety: every run's trace, finished or not, stays in the grant
    "VsM.capability_safe"

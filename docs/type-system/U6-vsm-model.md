@@ -285,6 +285,7 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
     (lit [v VsM.V]) (loc [i Nat]) (glob [name (List Nat)])
     (let1 [e VsM.E] [body VsM.E]) (if1 [c VsM.E] [t VsM.E] [f VsM.E]) (seq2 [a VsM.E] [b VsM.E])
     (lam [code Nat] [arity Nat] [caps (List Nat)]) (app [f VsM.E] [args VsM.Es]) (prim [op VsM.Op] [args VsM.Es])
+    (primRaw [op VsM.Op] [args VsM.Es])                ; a rung op in a consumed position: its long result is raw
     (loop1 [inits VsM.Es] [body VsM.E]) (recur1 [args VsM.Es])
     (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
     (host [cap (List Nat)] [op (List Nat)] [args VsM.Es]) (evalf [form VsM.E]) (resolve [name VsM.E])
@@ -353,9 +354,26 @@ What `VsM.eval` must do, each rule with its source:
     `bexact`. `+' -' *'` promote to a BigInt `bexact` on overflow. `hash` and printing are Clojure's.
   - Checked arithmetic is an op of its own name (the `addExact` family, whose names PLAN §3a leaves open), and throws
     `ArithmeticException` on overflow. No other op checks.
-  - A `vlong` result inside the permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) costs nothing.
-    Any other long result, a wrapped one included, is charged one `bbox` allocation. This is an upper bound: the memo
-    and the 2^53 cache can only answer without allocating.
+  - A long result is boxed by its op's position, read off the syntax as `jit_wasm.vs:4001` reads the IR (the
+    coordinator's ruling, 2026-12-11 11:05 PM ET, point 3).
+    - In a consumed position, a rung op runs raw: `E.primRaw` answers its long result unboxed and charges nothing.
+      The consumed positions are:
+      - a let or loop binding's init, and a recur feed;
+      - an operand of a consumed rung op;
+      - an if's test, and an arm of a consumed if;
+      - a let's body or a do's last form, where the let or the do is consumed;
+      - the loop's exit.
+
+      The rung ops are `+ - * / inc dec`, the comparisons, `=` and the bitwise ops (`jit_wasm.vs:3913`).
+    - Everywhere else the op is the generic num-* call (`E.prim`). `VsM.Res.sink` boxes its long result: inside the
+      permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) it costs nothing, and any other long,
+      a wrapped one included, is charged one `bbox` allocation. This is an upper bound: the memo and the 2^53 cache
+      can only answer without allocating.
+    - A long stored as a block's slot (`VsM.slot`) is boxed the same way.
+    - A raw long a definition answers, for example a loop's exit, is not boxed by the model. Its box is the call
+      shape's, which a bound excludes (ruling (ii), Q10).
+
+    `vs.vsm.translate` writes the positions (`mark-raw`, over the translated program).
 
   `quot` of −2^63 by −1 answers −2^63, the JVM's answer and the wrapping `(- a)`'s: `i64.div_s` traps there, so the
   emitter answers `0 - a` on a `b == -1` arm (decided, `UN-one-number-system.md` §2.1, the "`quot` at the edge" row;
@@ -445,9 +463,11 @@ named struct run any) plus PLAN §4's `tvec` `tmap` `tset` `tseq` `tfn` `tcell`.
 | `VsM.NoFreeWhileHeld` | `List Ev → Prop` | every `free l c` has `c = 0`, and no later event names `l` before a new `alloc l` |
 | `VsM.Balanced` | `Heap → Out → Prop` | a block live in the output heap and not in the input is reachable from the result, a var or a cell |
 | `VsM.RowWithin`, `VsM.TraceWithin` | `Row → Grant → Prop`, `Grant → List Ev → Prop` | caps ⊆ the grant; every `host` event's cap is granted and meets its constraints; every `evalIn` ceiling ⊆ the grant |
-| `VsM.Bound`, `VsM.Bound.at` | structure; `Bound → Sched → List Nat → Cost` | a bound per component as a function of input sizes (unit 7 fixes its form) |
+| `VsM.Q`, `VsM.Lin`, `VsM.Lin.at` | structures `num den`, `c0 coefs`; `Lin → List Nat → Nat` | unit 7's linear potential: c0 + Σᵢ coefs[i]·sizeᵢ over exact non-negative rationals, read as its floor |
+| `VsM.Bound` | structure `blocks c15 kept sigma` | unit 7's bound, one per definition and arity (in/u7.md 2026-12-11 10:53 PM ET): `blocks` a `Lin`, the others `Option Lin` |
 | `VsM.HasCost` | `Prog → Ctx → E → Bound → Prop` | the resource judgment |
-| `VsM.sizes`, `VsM.CostLe` | `Heap → List V → List Nat`, `Cost → Cost → Prop` | input sizes; componentwise ≤ |
+| `VsM.sizes` | `Heap → List V → List Nat` | an input's size: a counted value its count (a string's in UTF-16 units), a long max(0,i), another finite number max(0,⌈x⌉), anything else 0 |
+| `VsM.Within` | `Cost → Bound → Sched → List Nat → Prop` | Σ_{c<15} allocs[c] ≤ `Lin.at blocks`; live ≤ `Lin.at kept` when present; Σₖ weights[k]·ops[k] ≤ `Lin.at sigma` when present. No per-class split; `c15` stays outside, since `VsM.Cost` has no bytes |
 | `VsM.Rule`, `VsM.RuleApplies`, `VsM.applyRule` | inductive `(unbox) (neverBuild) (reuse) (fuseMapMap) (fuseMapFilter) (fuseCat) (fuseTake) (intoSink)`; `Prog → Ctx → Rule → E → Prop`; `Rule → E → E` | the rewrites of PLAN §5–6 |
 | `VsM.Equiv` | `Prog → Ctx → E → E → Prop` | for every typed environment, heap, grant, oracle and schedule: when one side answers `done`, the other answers `done` at some fuel with the same observation, and neither is `stuck` |
 
@@ -482,7 +502,7 @@ to be empty. So a statement cannot be weakened without a test going red.
 (theorem VsM.owned_update_unobservable
   [p :- VsM.Prog, G :- VsM.Ctx, e :- VsM.E, hp :- (VsM.ProgOk p), ha :- (VsM.RuleApplies p G VsM.Rule.reuse e)]
   (VsM.Equiv p G e (VsM.applyRule VsM.Rule.reuse e))
-  (admit))
+  (exact (VsM.rewrite_sound p G VsM.Rule.reuse e hp ha)))
 
 ;; 3. Rewrite soundness: every rule, where it applies, keeps the program's meaning.
 (theorem VsM.rewrite_sound
@@ -490,15 +510,17 @@ to be empty. So a statement cannot be weakened without a test going red.
   (VsM.Equiv p G e (VsM.applyRule q e))
   (admit))
 
-;; 4. Cost soundness: an L1 cost annotation bounds the cost vector of every run, for every schedule.
+;; 4. Cost soundness: an L1 cost annotation bounds the cost of every run that returns, for every schedule
+;;    (the coordinator's ruling, 2026-12-11 11:05 PM ET: unit 7's VsM.Bound, read by VsM.Within).
 (theorem VsM.cost_sound
   [p :- VsM.Prog, g :- VsM.Grant, h :- VsM.Host, s :- VsM.Sched, n :- Nat, G :- VsM.Ctx, e :- VsM.E,
    t :- VsM.Ty, r :- VsM.Row, b :- VsM.Bound, env :- (List VsM.V), H :- VsM.Heap,
    hp :- (VsM.ProgOk p), ht :- (VsM.HasType p G e t r), hc :- (VsM.HasCost p G e b),
    he :- (VsM.EnvTy H env G), hh :- (VsM.HeapOk H)]
-  (forall [o VsM.Out]
+  (forall [o VsM.Out, v VsM.V]
     (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
-        (VsM.CostLe (VsM.Out.cost o) (VsM.Bound.at b s (VsM.sizes H env)))))
+        (=> (Eq (VsM.Out.r o) (VsM.R.ok v))
+            (VsM.Within (VsM.Out.cost o) b s (VsM.sizes H env)))))
   (admit))
 
 ;; 5. Capability safety: however the run ends (done, thrown, out of fuel), its trace stays inside the grant,
@@ -732,7 +754,7 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    what these rules use. `VsM.ProgOk` is `True`, since no rule reads the program's code or vars yet. Each is a
    hypothesis of the theorems, so a stronger one is added in the commit that adds a rule needing it. Group 2's
    vocabulary (`TallyInv`, `NoFreeWhileHeld`, `Balanced`, `Rule`, `RuleApplies`, `applyRule`, `Equiv`), group 5's
-   (`RowWithin`, `TraceWithin`) and group 4's (`Bound`, `HasCost`, `sizes`, `CostLe`) come with their groups.
+   (`RowWithin`, `TraceWithin`) and group 4's (`Q`, `Lin`, `Bound`, `HasCost`, `sizes`, `Within`) come with their groups.
 8. **The proofs**, one group at a time, each its own commit: theorem 1, then 2, then 5, then 3 rule by rule, then 4
    once unit 7 fixes `VsM.Bound`. Green: `vsm_theorems_test.vs`, one deftest per group (TS-U6.3 … TS-U6.7).
    **Group 1 done 2026-12-11** on `ts/unit-6`, over HasType as it stands (step 7's note): `VsM.type_sound` is accepted
@@ -789,6 +811,75 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    (4 min 38 s with its compile, exit 1 for `sorryAx`; `sha256sum` of the kept export prints the same digest).
    `vsm_theorems_test`: 12 passed, 2 failed, the `sorryAx` of `VsM.owned_update_unobservable` and `VsM.cost_sound`.
    `vsm_recheck_test`: 857 passed, 3 failed, consistent with `sorryAx` alone as at step 9's first measurement.
+   **Group 2's `VsM.owned_update_unobservable`, with the reuse rule, done 2026-12-12** on `ts/unit-6` (the coordinator's
+   order, 2026-12-11 10:50 PM ET: "owned_update_unobservable's reuse rule (transient / conj! / persistent! in the
+   model's dispatcher) is your unit's work").
+   - The model's dispatcher gains a vector's transient (semantics.md §Transients):
+     - `transient` answers a new builder block `btrans 0 true items`, holding the vector's items;
+     - `conjT` (`conj!`) pushes onto the builder in place: `VsM.setBlk` rewrites its block, and the same reference
+       is answered;
+     - `persistent` (`persistent!`) answers a new vector of the builder's items.
+
+     Maps' and sets' transients have no rule yet.
+   - `VsM.RuleApplies` gains its second constructor, `reuse` (PLAN §4: an owned value used once is updated in place).
+     It holds of `(conj (vector a …) x)` when:
+     - each argument is typed with a scalar type (`VsM.AllScalar`, `VsM.Ty.scalar`: long, double, boolean, char,
+       keyword);
+     - x is a literal or a local (`VsM.Leaf`) typed the same way.
+
+     `VsM.rw.reuse` rewrites it to `(persistent! (conj! (transient (vector a …)) x))`, so `rules-applying 2/8`.
+   - The proof, `VsM.ru.sound`, 93 declarations under `VsM.ru.`:
+     - Both sides evaluate the arguments by `VsM.evArgs` at the same fuel: the source answers at n+2 what the target
+       answers at n+4. So no fuel chain is needed, and a stop of the arguments passes through both sides unchanged.
+     - A scalar value is plain (`VsM.ru.Plain`): a scalar, or a reference to a box of one.
+     - Plain values observe the same in any heap whose boxes are kept (`VsM.ru.BoxLe`). Allocating, holding, and
+       rewriting a builder's block all keep every box (`VsM.ru.setBlk_ok`: the rewritten block was a builder, not a
+       box).
+     - The source conj's onto a new vector (`VsM.ru.conj`). The target makes the vector, its builder, pushes onto
+       the builder and makes a vector of it (`VsM.ru.vector`, `.transient`, `.conjT`, `.persist`). Both answer a
+       vector observing the items, then x, and neither makes a host call (`VsM.ru.srcF_ok`, `VsM.ru.tgtF_ok`).
+     - Neither side is stuck: the stop of typed arguments is never `stuck` or a stray `recur` (`VsM.typed_sane`).
+   - `VsM.rewrite_sound` takes the new case from `VsM.ru.sound`. `VsM.owned_update_unobservable` is
+     `VsM.rewrite_sound` at the reuse rule.
+   - Checked first by the scratch driver (`run-decl` with the tactics, as `vs.vsm.theorems/env` does), 2026-12-12
+     00:02-00:06 AM ET: 93 declarations, none refused, every one on no axiom. `VsM.ru.sound` took 50.1 s,
+     `VsM.ru.tgtF_ok` 25.0 s.
+   - The first run refused two declarations, both from one script slip: `(revert h2)` took the hypotheses after `h2`
+     along. `VsM.ru.args` was reordered so `h2` is reverted before the others exist; `VsM.ru.sound` had failed only
+     because it uses `VsM.ru.args`.
+   - Then `bin/vs prove` over the tree at `933473204`, 2026-12-12 00:06:30-00:12:54 AM ET (`prove: 258317 ms`, the
+     tool's compile included):
+
+     ```
+     group 2 (ownership soundness) VsM.owned_update_unobservable: proved
+     group 3 (rewrite soundness) VsM.rewrite_sound: proved
+     group 4 (cost soundness) VsM.cost_sound: rests on sorryAx
+     VSM-COVERAGE: hastype-rules 6 e-forms 6/17 ops 5/113 rules-applying 2/8 hascost-rules 0
+     VSM-PROVE: declarations 978 groups 5 proved 4 theorems 6 stated 6 proved 5 other-axioms sorryAx
+     ```
+
+     The exit is 1, since a theorem is unproved: `VsM.cost_sound`, whose `VsM.HasCost` has no rule.
+   **Group 4's statement, restated 2026-12-12** (the coordinator's ruling, 2026-12-11 11:05 PM ET, on unit 7's
+   `VsM.Bound`, in/u7.md 10:53 PM ET):
+   - The vocabulary is unit 7's: `VsM.Q`, `VsM.Lin`, `VsM.Bound` and `VsM.Lin.at` (the floor of c0 + Σᵢ coefs[i]·sizeᵢ).
+   - `VsM.Within` reads a cost against a bound with no per-class split:
+     - Σ_{c<15} allocs[c] ≤ `blocks`;
+     - live ≤ `kept`, when present;
+     - Σₖ weights[k]·ops[k] ≤ `sigma`, when present.
+
+     `c15` stays outside, since `VsM.Cost` has no bytes.
+   - `VsM.sizes` follows U7 §2.4: a counted value gives its count, a string's in UTF-16 units; a long max(0,i); a
+     finite double or an exact number max(0,⌈x⌉); anything else 0.
+   - The premise adds `Out.r o = ok v`: a bound is the cost of a call that returns.
+   - The old `Bound.at`, `CostLe` and `countB` are gone.
+   - Checked first in the scratch kernel, 00:15:38-00:17:22 AM ET: every definition and the statement were accepted.
+     Values computed by `rfl`:
+     - `Lin.at` of 1/2 + 3/2·|x| at |x| = 3 is 5;
+     - the sizes of 1.5, 0.5, 3.0 and -1.0 are 2, 1, 3 and 0;
+     - ⌈7/2⌉ is 4, and ⌈-7/2⌉ is sized 0.
+   - Then `bin/vs prove` over the tree, 00:17:46-00:23:58 AM ET (`prove: 265007 ms`): `VSM-PROVE: declarations 999
+     groups 5 proved 4 theorems 6 stated 6 proved 5 other-axioms sorryAx`. `VsM.cost_sound` rests on `sorryAx`, as
+     before, and every other theorem is proved.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
    Begun 2026-12-11. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel

@@ -778,9 +778,48 @@
 (defn- new-context [ns aliases]
   {:st (atom {:code {} :next 0 :data [] :vars {} :wrappers {} :gensym 0}) :ns ns :aliases aliases})
 
-(defn- program [cx entry]
+(def ^:private rung-ops
+  "the ops the rung runs raw where it consumes them (jit_wasm.vs:3913 w5-intrinsic-numeric-call?: + - * / inc dec,
+   the comparisons, =, the bitwise ops), under VsM's names"
+  #{:add :sub :mul :neg :div :inc :dec :lt :le :gt :ge :equals
+    :bit-and :bit-or :bit-xor :bit-shift-left :bit-shift-right :unsigned-bit-shift-right})
+
+(declare mark-raw)
+
+(defn- mark-all [es c] (mapv (fn [e] (mark-raw e c)) es))
+
+(defn- mark-raw
+  "the short form with every rung op in a consumed position written :primRaw, read off the syntax as jit_wasm.vs:4001
+   reads the IR: a let or loop binding's init, a recur feed, an operand of a consumed rung op, an if's test, an arm of
+   a consumed if, a let's body or a do's last form where the let or the do is consumed, the loop's exit. Every other
+   position is a value position (the frame's result, a call's argument, a collection item, a form whose value is
+   dropped), where the op is the generic num-* call and boxes its long result (:prim). c: the position is consumed"
+  [e c]
+  (case (nth e 0 nil)
+    :prim (let [[_ op args] e]
+            (if (and c (contains? rung-ops op))
+              [:primRaw op (mark-all args true)]
+              [:prim op (mark-all args false)]))
+    :let1 [:let1 (mark-raw (nth e 1) true) (mark-raw (nth e 2) c)]
+    :if1 [:if1 (mark-raw (nth e 1) true) (mark-raw (nth e 2) c) (mark-raw (nth e 3) c)]
+    :seq2 [:seq2 (mark-raw (nth e 1) false) (mark-raw (nth e 2) c)]
+    :loop1 [:loop1 (mark-all (nth e 1) true) (mark-raw (nth e 2) true)]
+    :recur1 [:recur1 (mark-all (nth e 1) true)]
+    :app [:app (mark-raw (nth e 1) false) (mark-all (nth e 2) false)]
+    :throw1 [:throw1 (mark-raw (nth e 1) false)]
+    :try1 [:try1 (mark-raw (nth e 1) false) (mark-raw (nth e 2) false)]
+    :host [:host (nth e 1) (nth e 2) (mark-all (nth e 3) false)]
+    :evalf [:evalf (mark-raw (nth e 1) false)]
+    :resolve [:resolve (mark-raw (nth e 1) false)]
+    :cast [:cast (nth e 1) (mark-raw (nth e 2) false)]
+    e))
+
+(defn- program
+  "the program, its positions marked: each code body and the entry is a frame, whose result is a value position"
+  [cx entry]
   (let [s @(:st cx)]
-    {:code (:code s) :vars (:vars s) :data (:data s) :entry entry}))
+    {:code (into {} (map (fn [kv] [(key kv) (mark-raw (val kv) false)]) (:code s))) :vars (:vars s) :data (:data s)
+     :entry (mark-raw entry false)}))
 
 (defn- translate [cx form]
   (let [x (if (contains? #{"def" "defn" "defn-" "defonce"} (head-name form)) (def-value form) form)

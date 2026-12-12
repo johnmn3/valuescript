@@ -213,6 +213,7 @@
          (lit [v VsM.V]) (loc [i Nat]) (glob [name (List Nat)])
          (let1 [e VsM.E] [body VsM.E]) (if1 [c VsM.E] [t VsM.E] [f VsM.E]) (seq2 [a VsM.E] [b VsM.E])
          (lam [code Nat] [arity Nat] [caps (List Nat)]) (app [f VsM.E] [args VsM.Es]) (prim [op VsM.Op] [args VsM.Es])
+         (primRaw [op VsM.Op] [args VsM.Es])
          (loop1 [inits VsM.Es] [body VsM.E]) (recur1 [args VsM.Es])
          (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
          (host [cap (List Nat)] [op (List Nat)] [args VsM.Es]) (evalf [form VsM.E]) (resolve [name VsM.E])
@@ -534,11 +535,17 @@
     (def VsM.mkBlock [s VsM.S, b VsM.B] (Prod VsM.V VsM.S)
       (match (VsM.alloc s b) ((mk l s1) (Prod.mk (VsM.V.vref l) s1))))
     (def VsM.retBlock [s VsM.S, b VsM.B] VsM.Res (VsM.Res.ofProd (VsM.mkBlock s b)))
-    ;; a long result: inside the permanent box range it costs nothing, past it one box (an upper bound: the memo
+    ;; a long as a value: inside the permanent box range it costs nothing, past it one box (an upper bound: the memo
     ;; and the 2^53 cache can only answer without allocating)
     (def VsM.mkLong [s VsM.S, i Int] (Prod VsM.V VsM.S)
       (if (VsM.inBox i) (Prod.mk (VsM.V.vlong i) s) (VsM.mkBlock s (VsM.B.bbox (VsM.V.vlong i)))))
-    (def VsM.retLong [s VsM.S, i Int] VsM.Res (VsM.Res.ofProd (VsM.mkLong s i)))
+    ;; an op's long result is raw: where it is boxed is the op's position's (VsM.Res.sink, jit_wasm.vs:4001)
+    (def VsM.retLong [s VsM.S, i Int] VsM.Res (VsM.Res.ok (VsM.V.vlong i) s))
+    ;; an op in a position the rung does not consume (E.prim) is the generic num-* call, which boxes its long result
+    ;; past the box range; an op the rung consumes (E.primRaw) answers it raw. The translator reads the positions off
+    ;; the syntax (vs.vsm.translate/mark-raw)
+    (def VsM.Res.sink [r VsM.Res] VsM.Res
+      (match r ((ok v s) (match v ((vlong i) (VsM.Res.ofProd (VsM.mkLong s i))) (_ r))) (_ r)))
     (def VsM.mkDouble [s VsM.S, bits Nat] (Prod VsM.V VsM.S) (VsM.mkBlock s (VsM.B.bbox (VsM.V.vdouble bits))))
     (def VsM.retDouble [s VsM.S, bits Nat] VsM.Res (VsM.Res.ofProd (VsM.mkDouble s bits)))
     (def VsM.retBool [s VsM.S, b Bool] VsM.Res (VsM.Res.ok (VsM.V.vbool b) s))
@@ -1385,6 +1392,9 @@
                                           (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih fv vs s2))))))
        ((prim op args)
         (VsM.ResL.bind (VsM.evArgs ih env args s)
+                       (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p ih op vs (VsM.S.tick s1 op))))))
+       ((primRaw op args)
+        (VsM.ResL.bind (VsM.evArgs ih env args s)
                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.prim p ih op vs (VsM.S.tick s1 op)))))
        ((loop1 inits body)
         (VsM.ResL.bind (VsM.evArgs ih env inits s) (fun [vs (List VsM.V), s1 VsM.S] (VsM.evLoop ih env body vs s1))))
@@ -1617,7 +1627,7 @@
 (defn term
   "the kernel term of a short form: a VsM.V ([:vnil] [:vbool b] [:vlong i] [:vdouble bits] [:vchar c] [:vkw \"s\"]
    [:vsym \"s\"] [:vref l]) or a VsM.E ([:lit v] [:loc i] [:glob \"name\"] [:let1 e body] [:if1 c t f] [:seq2 a b]
-   [:lam code arity [caps]] [:app f [args]] [:prim :op [args]] [:loop1 [inits] body] [:recur1 [args]] [:throw1 e]
+   [:lam code arity [caps]] [:app f [args]] [:prim :op [args]] [:primRaw :op [args]] [:loop1 [inits] body] [:recur1 [args]] [:throw1 e]
    [:try1 body handler] [:host \"cap\" \"op\" [args]] [:evalf form] [:resolve name] [:cast t e])"
   [x]
   (when-not (and (vector? x) (keyword? (first x))) (fail! "not a short form: " (pr-str x)))
@@ -1640,6 +1650,7 @@
       :lam (app (c "VsM.E.lam") [:nat a] [:nat b] (nat-list d))
       :app (app (c "VsM.E.app") (term a) (es-term b))
       :prim (app (c "VsM.E.prim") (op-term a) (es-term b))
+      :primRaw (app (c "VsM.E.primRaw") (op-term a) (es-term b))
       :loop1 (app (c "VsM.E.loop1") (es-term a) (term b))
       :recur1 (app (c "VsM.E.recur1") (es-term a))
       :throw1 (app (c "VsM.E.throw1") (term a))

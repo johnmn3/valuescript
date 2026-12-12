@@ -29,7 +29,8 @@
               scalar, or a reference to a box of one: VsM.ru.Plain), boxes are never rewritten (VsM.ru.BoxLe), so both
               answer a vector observing the items, then x, with no host call
      group 2  VsM.owned_update_unobservable is VsM.rewrite_sound at the reuse rule
-   VsM.cost_sound is stated: VsM.HasCost has no rule yet, so a proof now would be of nothing."
+   VsM.cost_sound is stated against unit 7's VsM.Bound: a run that returns is VsM.Within its bound (ruled 2026-12-11
+   11:05 PM ET). VsM.HasCost has no rule yet, so a proof now would be of nothing."
   (:require [vs.vsm.kernel :as k]
             [vs.vsm.surface :as surf]
             [vs.vsm.tactic :as tac]
@@ -248,7 +249,7 @@
                            hva (VsM.IsLong (VsM.S.heap s) va), hvb (VsM.IsLong (VsM.S.heap s) vb),
                            hok (VsM.HeapOk (VsM.S.heap s))]
       (VsM.Post VsM.Ty.tboolean r (VsM.S.heap s)
-                (VsM.num2 (List.cons va (List.cons vb List.nil)) s (VsM.op.cmp want why)))
+                (VsM.Res.sink (VsM.num2 (List.cons va (List.cons vb List.nil)) s (VsM.op.cmp want why))))
       (cases hva (intro [i hi]
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
@@ -258,7 +259,7 @@
             (exact (VsM.cmp_long want why i j s)))
           (cases hc (intro [b hb]
             (rw hb)
-            (simp VsM.Post VsM.ValTy)
+            (simp VsM.Res.sink VsM.Post VsM.ValTy)
             (constructor)
             (next (exists b) (rfl))
             (next (constructor) (exact hok) (exact (VsM.HeapLe.refl (VsM.S.heap s)))))))))))
@@ -267,7 +268,7 @@
                               ho (VsM.OpTy2 op ta tb t r), va VsM.V, vb VsM.V, s VsM.S,
                               hva (VsM.ValTy (VsM.S.heap s) va ta), hvb (VsM.ValTy (VsM.S.heap s) vb tb),
                               hok (VsM.HeapOk (VsM.S.heap s))]
-      (VsM.Post t r (VsM.S.heap s) (VsM.prim p ih op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s op)))
+      (VsM.Post t r (VsM.S.heap s) (VsM.Res.sink (VsM.prim p ih op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s op))))
       (cases s
         (mk [H c tr]
           (cases ho
@@ -355,15 +356,15 @@
                          (=> (VsM.ValTy (VsM.S.heap s2) va ta) (VsM.ValTy (VsM.S.heap s2) vb tb)
                              (VsM.HeapOk (VsM.S.heap s2)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s2))
                              (VsM.Post t r (VsM.S.heap s)
-                                       (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil))
-                                                 (VsM.S.tick s2 op)))))
+                                       (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil))
+                                                 (VsM.S.tick s2 op))))))
                 (intro va vb s2 hva hvb hok hle)
                 (exact (VsM.Post.mono t r (VsM.S.heap s) (VsM.S.heap s2)
-                          (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s2 op))
+                          (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s2 op)))
                           hle
                           (VsM.OpTy2.sound p (VsM.ev p g h sc j) op ta tb t r ho va vb s2 hva hvb hok))))
               (exact (VsM.Post.args2 (VsM.ev p g h sc j) env a b s ta tb t r
-                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op)))
+                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op))))
                         (ih G a ta r env s ha he hh) hb2 hk)))))))
 
     ;; ── theorem 1 ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -476,7 +477,7 @@
 
     (theorem VsM.num2_cmp_keeps [want (=> VsM.Ord Bool), why (List Nat), va VsM.V, vb VsM.V, s VsM.S,
                                  hva (VsM.IsLong (VsM.S.heap s) va), hvb (VsM.IsLong (VsM.S.heap s) vb)]
-      (VsM.Keeps s (VsM.num2 (List.cons va (List.cons vb List.nil)) s (VsM.op.cmp want why)))
+      (VsM.Keeps s (VsM.Res.sink (VsM.num2 (List.cons va (List.cons vb List.nil)) s (VsM.op.cmp want why))))
       (cases hva (intro [i hi]
         (cases hvb (intro [j hj]
           (simp VsM.num2 VsM.args2)
@@ -486,12 +487,13 @@
             (exact (VsM.cmp_long want why i j s)))
           (cases hc (intro [b hb]
             (rw hb)
+            (simp VsM.Res.sink)
             (exact (VsM.Ext.refl s)))))))))
 
     (theorem VsM.OpTy2.keeps [p VsM.Prog, ih VsM.EvalFn, op VsM.Op, ta VsM.Ty, tb VsM.Ty, t VsM.Ty, r VsM.Row,
                               ho (VsM.OpTy2 op ta tb t r), va VsM.V, vb VsM.V, s VsM.S,
                               hva (VsM.ValTy (VsM.S.heap s) va ta), hvb (VsM.ValTy (VsM.S.heap s) vb tb)]
-      (VsM.Keeps s (VsM.prim p ih op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s op)))
+      (VsM.Keeps s (VsM.Res.sink (VsM.prim p ih op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s op))))
       (cases s
         (mk [H c tr]
           (cases ho
@@ -569,12 +571,12 @@
               (have hk (forall [va VsM.V, vb VsM.V, s2 VsM.S]
                          (=> (VsM.ValTy (VsM.S.heap s2) va ta) (VsM.ValTy (VsM.S.heap s2) vb tb)
                              (VsM.HeapOk (VsM.S.heap s2)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s2))
-                             (VsM.Keeps s2 (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil))
-                                                     (VsM.S.tick s2 op)))))
+                             (VsM.Keeps s2 (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil))
+                                                     (VsM.S.tick s2 op))))))
                 (intro va vb s2 hva hvb hok hle)
                 (exact (VsM.OpTy2.keeps p (VsM.ev p g h sc j) op ta tb t r ho va vb s2 hva hvb)))
               (exact (VsM.Keeps.args2 (VsM.ev p g h sc j) env a b s ta tb r
-                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op)))
+                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op))))
                         (VsM.sound_ev p g h sc hp j G a ta r env s ha he hh)
                         (ih G a ta r env s ha he hh) hb2 kb2 hk)))))))
 
@@ -857,6 +859,19 @@
         (noclaim [why s1] (have hx (Eq (VsM.Res.fin (VsM.Res.noclaim why s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))
         (stuck [cls s1] (have hx (Eq (VsM.Res.fin (VsM.Res.stuck cls s1)) true) (rfl)) (rw (hr hx)) (try (rfl)))))
 
+    ;; the sink box leaves a reference as it is, and keeps a result finished: it changes only an ok's value and state
+    (theorem VsM.Res.sink_ref [l Nat, s VsM.S]
+      (Eq (VsM.Res.sink (VsM.Res.ok (VsM.V.vref l) s)) (VsM.Res.ok (VsM.V.vref l) s))
+      (rfl))
+    (theorem VsM.Res.sink_fin [r VsM.Res, h (Eq (VsM.Res.fin (VsM.Res.sink r)) true)] (Eq (VsM.Res.fin r) true)
+      (cases r
+        (ok [v s] (rfl))
+        (thrown [v s] (exact h))
+        (recur [vs s] (exact h))
+        (timeout [s] (exact h))
+        (noclaim [why s] (exact h))
+        (stuck [cls s] (exact h))))
+
     (theorem VsM.step_mono [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, ih VsM.EvalFn, ih2 VsM.EvalFn,
                             hle (VsM.EvalFn.le ih ih2), env (List VsM.V), e VsM.E, s VsM.S,
                             hf (Eq (VsM.Res.fin (VsM.step p g h sc ih env e s)) true)]
@@ -912,6 +927,19 @@
                       (VsM.ResL.bind (VsM.evArgs ih2 env args s1) (fun [vs (List VsM.V), s2 VsM.S] (VsM.apply p ih2 fv vs s2))))
                     (hle env f s) hk hf)))
         (prim [op args]
+          (have hk (forall [vs (List VsM.V), s1 VsM.S]
+                     (=> (Eq (VsM.Res.fin (VsM.Res.sink (VsM.prim p ih op vs (VsM.S.tick s1 op)))) true)
+                         (Eq (VsM.Res.sink (VsM.prim p ih2 op vs (VsM.S.tick s1 op)))
+                             (VsM.Res.sink (VsM.prim p ih op vs (VsM.S.tick s1 op))))))
+            (intro vs s1 hx)
+            (have hy (Eq (VsM.Res.fin (VsM.prim p ih op vs (VsM.S.tick s1 op))) true)
+              (exact (VsM.Res.sink_fin (VsM.prim p ih op vs (VsM.S.tick s1 op)) hx)))
+            (rw (VsM.prim_mono p ih ih2 hle op vs (VsM.S.tick s1 op) hy)) (try (rfl)))
+          (exact (VsM.ResL.bind_mono (VsM.evArgs ih env args s) (VsM.evArgs ih2 env args s)
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p ih op vs (VsM.S.tick s1 op))))
+                    (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p ih2 op vs (VsM.S.tick s1 op))))
+                    (VsM.evArgs_mono ih ih2 hle env args s) hk hf)))
+        (primRaw [op args]
           (have hk (forall [vs (List VsM.V), s1 VsM.S]
                      (=> (Eq (VsM.Res.fin (VsM.prim p ih op vs (VsM.S.tick s1 op))) true)
                          (Eq (VsM.prim p ih2 op vs (VsM.S.tick s1 op)) (VsM.prim p ih op vs (VsM.S.tick s1 op)))))
@@ -1164,12 +1192,12 @@
     (theorem VsM.count_vec [l Nat, s3 VsM.S, items (List VsM.V),
                             hb (Eq (VsM.blkAt (VsM.S.heap s3) l) (Option.some (VsM.B.bvec items)))]
       (exists [v VsM.V] (exists [s4 VsM.S]
-        (And (Eq (VsM.op.count (VsM.V.vref l) s3) (VsM.Res.ok v s4))
+        (And (Eq (VsM.Res.sink (VsM.op.count (VsM.V.vref l) s3)) (VsM.Res.ok v s4))
           (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len items)))))
                (VsM.Quiet s3 s4)))))
       (simp VsM.op.count)
       (rw hb)
-      (simp VsM.retLong VsM.mkLong VsM.mkBlock VsM.Res.ofProd)
+      (simp VsM.Res.sink VsM.retLong VsM.mkLong VsM.mkBlock VsM.Res.ofProd)
       (generalize (VsM.inBox (Int.ofNat (VsM.len items))) bx)
       (cases bx
         (true
@@ -1274,10 +1302,11 @@
     (def VsM.nb.srcF [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, R VsM.ResL] VsM.Res
       (VsM.ResL.bind
         (VsM.argsStep (VsM.ResL.bind R (fun [vs (List VsM.V), s1 VsM.S]
-                                         (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs (VsM.S.tick s1 VsM.Op.vector))))
+                                         (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs
+                                                                 (VsM.S.tick s1 VsM.Op.vector)))))
                       (fun [s1 VsM.S] (VsM.ResL.ok (the (List VsM.V) List.nil) s1)))
         (fun [vs (List VsM.V), s1 VsM.S]
-          (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.count vs (VsM.S.tick s1 VsM.Op.count)))))
+          (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.count vs (VsM.S.tick s1 VsM.Op.count))))))
 
     (theorem VsM.nb.src_eq [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, env (List VsM.V), es VsM.Es, s VsM.S]
       (Eq (VsM.ev p g h sc (Nat.succ (Nat.succ n)) env (VsM.nb.src es) s)
@@ -1303,7 +1332,7 @@
                   (have hb2 (Eq (VsM.blkAt (VsM.S.heap (VsM.S.tick s2 VsM.Op.count)) l) (Option.some (VsM.B.bvec items)))
                     (rw (VsM.heap_tick s2 VsM.Op.count)) (exact hb))
                   (have hc0 (exists [v VsM.V] (exists [s4 VsM.S]
-                          (And (Eq (VsM.op.count (VsM.V.vref l) (VsM.S.tick s2 VsM.Op.count)) (VsM.Res.ok v s4))
+                          (And (Eq (VsM.Res.sink (VsM.op.count (VsM.V.vref l) (VsM.S.tick s2 VsM.Op.count))) (VsM.Res.ok v s4))
                             (And (Eq (VsM.observe (VsM.S.heap s4) v) (Option.some (VsM.D.dlong (Int.ofNat (VsM.len items)))))
                                  (VsM.Quiet (VsM.S.tick s2 VsM.Op.count) s4)))))
                     (exact (VsM.count_vec l (VsM.S.tick s2 VsM.Op.count) items hb2)))
@@ -1314,7 +1343,7 @@
                           (exists v) (exists s4)
                           (constructor)
                           (next (simp VsM.nb.srcF VsM.ResL.bind VsM.argsStep VsM.prim)
-                                (rw hv) (simp VsM.args1) (rw hc) (try (rfl)))
+                                (rw hv) (rw (VsM.Res.sink_ref l s2)) (simp VsM.args1) (rw hc) (try (rfl)))
                           (next (constructor)
                             (next (rw hobs) (rw hlen) (try (rfl)))
                             (next (exact (VsM.Quiet.trans s (VsM.S.tick s2 VsM.Op.count) s4
@@ -2499,10 +2528,11 @@
     (def VsM.ru.srcF [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, env (List VsM.V), x VsM.E, R VsM.ResL] VsM.Res
       (VsM.ResL.bind
         (VsM.argsStep (VsM.ResL.bind R (fun [vs (List VsM.V), s1 VsM.S]
-                                         (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs (VsM.S.tick s1 VsM.Op.vector))))
+                                         (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs
+                                                                 (VsM.S.tick s1 VsM.Op.vector)))))
                       (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc (Nat.succ n)) env (VsM.Es.econs x VsM.Es.enil) s1)))
         (fun [vs (List VsM.V), s1 VsM.S]
-          (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.conj vs (VsM.S.tick s1 VsM.Op.conj)))))
+          (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.conj vs (VsM.S.tick s1 VsM.Op.conj))))))
     (def VsM.ru.tgtF [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, env (List VsM.V), x VsM.E, R VsM.ResL] VsM.Res
       (VsM.ResL.bind
         (VsM.argsStep
@@ -2510,17 +2540,20 @@
             (VsM.argsStep
               (VsM.ResL.bind
                 (VsM.argsStep (VsM.ResL.bind R (fun [vs (List VsM.V), s1 VsM.S]
-                                                 (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs (VsM.S.tick s1 VsM.Op.vector))))
+                                                 (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc n) VsM.Op.vector vs
+                                                                         (VsM.S.tick s1 VsM.Op.vector)))))
                               (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc (Nat.succ n)) env VsM.Es.enil s1)))
                 (fun [vs (List VsM.V), s1 VsM.S]
-                  (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.transient vs (VsM.S.tick s1 VsM.Op.transient))))
+                  (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc (Nat.succ n)) VsM.Op.transient vs
+                                          (VsM.S.tick s1 VsM.Op.transient)))))
               (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc (Nat.succ (Nat.succ n))) env (VsM.Es.econs x VsM.Es.enil) s1)))
             (fun [vs (List VsM.V), s1 VsM.S]
-              (VsM.prim p (VsM.ev p g h sc (Nat.succ (Nat.succ n))) VsM.Op.conjT vs (VsM.S.tick s1 VsM.Op.conjT))))
+              (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc (Nat.succ (Nat.succ n))) VsM.Op.conjT vs
+                                      (VsM.S.tick s1 VsM.Op.conjT)))))
           (fun [s1 VsM.S] (VsM.evArgs (VsM.ev p g h sc (Nat.succ (Nat.succ (Nat.succ n)))) env VsM.Es.enil s1)))
         (fun [vs (List VsM.V), s1 VsM.S]
-          (VsM.prim p (VsM.ev p g h sc (Nat.succ (Nat.succ (Nat.succ n)))) VsM.Op.persistent vs
-                    (VsM.S.tick s1 VsM.Op.persistent)))))
+          (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc (Nat.succ (Nat.succ (Nat.succ n)))) VsM.Op.persistent vs
+                                  (VsM.S.tick s1 VsM.Op.persistent))))))
 
     (theorem VsM.ru.src_eq [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, n Nat, env (List VsM.V), es VsM.Es, x VsM.E,
                             s VsM.S]
@@ -2584,7 +2617,7 @@
           (cases hc0 (intro [lc j1] (cases j1 (intro [s5 j2] (cases j2 (intro [hc j3] (cases j3 (intro [hobs hq5]
             (exists (VsM.V.vref lc)) (exists s5)
             (constructor)
-            (next (simp VsM.ru.srcF VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args2) (rw hvec)
+            (next (simp VsM.ru.srcF VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args2) (rw hvec) (rw (VsM.Res.sink_ref l s2))
                   (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args2) (rw (hxv n s2))
                   (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args2) (rw hc) (try (rfl)))
             (constructor)
@@ -2670,10 +2703,10 @@
                   (cases hpe0 (intro [lp m1] (cases m1 (intro [s6 m2] (cases m2 (intro [hpe m3] (cases m3 (intro [hobs hq6]
                     (exists (VsM.V.vref lp)) (exists s6)
                     (constructor)
-                    (next (simp VsM.ru.tgtF VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw hvec)
-                          (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw htr)
+                    (next (simp VsM.ru.tgtF VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw hvec) (rw (VsM.Res.sink_ref l s2))
+                          (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw htr) (rw (VsM.Res.sink_ref lt s3))
                           (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw (hxv (Nat.succ n) s3))
-                          (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw hcj)
+                          (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw hcj) (rw (VsM.Res.sink_ref lt s5))
                           (simp VsM.ResL.bind VsM.argsStep VsM.evArgs VsM.prim VsM.args1 VsM.args2) (rw hpe) (try (rfl)))
                     (constructor)
                     (next (exact hobs))
@@ -3008,9 +3041,10 @@
        env (List VsM.V), H VsM.Heap,
        hp (VsM.ProgOk p), ht (VsM.HasType p G e t r), hc (VsM.HasCost p G e b), he (VsM.EnvTy H env G),
        hh (VsM.HeapOk H)]
-      (forall [o VsM.Out]
+      (forall [o VsM.Out, v VsM.V]
         (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
-            (VsM.CostLe (VsM.Out.cost o) (VsM.Bound.at b s (VsM.sizes H env)))))
+            (=> (Eq (VsM.Out.r o) (VsM.R.ok v))
+                (VsM.Within (VsM.Out.cost o) b s (VsM.sizes H env)))))
       (admit))])
 
 (def ^:private cache (atom nil))

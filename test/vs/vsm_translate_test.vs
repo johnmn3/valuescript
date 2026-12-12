@@ -20,7 +20,10 @@
   [t]
   (filter #(and (vector? %) (keyword? (first %))) (tree-seq coll? seq t)))
 (defn- heads [t] (set (map first (nodes t))))
-(defn- prim-ops [t] (set (keep (fn [n] (when (= :prim (first n)) (second n))) (nodes t))))
+(defn- ops-of [hs t] (set (keep (fn [n] (when (contains? hs (first n)) (second n))) (nodes t))))
+(defn- prim-ops [t] (ops-of #{:prim :primRaw} t))
+(defn- raw-ops [t] (ops-of #{:primRaw} t))
+(defn- sink-ops [t] (ops-of #{:prim} t))
 
 (deftest a-fn-translates-to-a-lam
   (let [r (tr/translate-form '(fn [x] (+ x 1)))]
@@ -32,6 +35,22 @@
 (deftest loop-recur-translates
   (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]
     (is (every? (heads t) [:loop1 :recur1 :if1]))))
+
+(deftest a-consumed-rung-op-is-raw
+  ;; the coordinator's ruling, 2026-12-11 11:05 PM ET, point 3: the rung runs an op raw where it consumes it
+  ;; (jit_wasm.vs:4001: a let or loop init, a recur feed, an operand of a consumed op, an if's test, an arm of a
+  ;; consumed if, the loop's exit). Anywhere else the op is the generic num-* call, which boxes its long result
+  (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]
+    (is (every? (raw-ops t) [:lt :inc :add]))
+    (is (empty? (sink-ops t)) "no op of the loop is in a value position"))
+  (let [t (:term (tr/translate-form '(fn [a b] (let [x (* a b)] (+ x 1)))))]
+    (is (contains? (raw-ops t) :mul) "a let's init is consumed")
+    (is (contains? (sink-ops t) :add) "the frame's result is a value position"))
+  (let [t (:term (tr/translate-form '(fn [a b] [(+ a b)])))]
+    (is (contains? (sink-ops t) :add) "a collection item is a value position")
+    (is (empty? (raw-ops t))))
+  (let [t (:term (tr/translate-form '(fn [a b] (count [(+ a b)]))))]
+    (is (contains? (sink-ops t) :count) "count is no rung op")))
 
 (deftest atoms-and-swap-translate
   ;; CljM refuses this as :mutable-state; THE TALLY's cells are what VsM exists to model

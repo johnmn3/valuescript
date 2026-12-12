@@ -74,7 +74,8 @@
     (is (pos? (:model-bug c)))))
 
 (deftest overflow-wraps-on-both-sides
-  ;; green after unit N; and quot of -2^63 by -1 is the open input (U6 §7 Q11): no claim until PLAN §3a decides it
+  ;; green after unit N. quot of -2^63 by -1 answers -2^63 on both sides: the JVM's answer and the wrapping (- a)'s,
+  ;; decided (UN-one-number-system.md §2.1, the "quot at the edge" row; U6 §7 Q11)
   (let [row {:fn (fn [x] (+ x 1)) :form '(fn [x] (+ x 1)) :params '[[x :long]] :runs 1
              :inputs [[9223372036854775807]] :max-no-claim 0.0}
         c (chk/check-rows [row])]
@@ -82,9 +83,10 @@
     (is (= 0 (:throws c)) "nothing throws: checked arithmetic is asked for by name")
     (is (= 0 (:model-bug c))))
   (let [row {:fn (fn [x y] (quot x y)) :form '(fn [x y] (quot x y)) :params '[[x :long] [y :long]] :runs 1
-             :inputs [[-9223372036854775808 -1]] :max-no-claim 1.0}
+             :inputs [[-9223372036854775808 -1]] :max-no-claim 0.0}
         c (chk/check-rows [row])]
-    (is (= 1 (:no-claim c)) "the model makes no claim on the input PLAN §3a leaves open")))
+    (is (= 1 (:agree c)) "both sides answer -9223372036854775808")
+    (is (= 0 (:model-bug c)))))
 
 (deftest the-verdict-line-is-printed
   (let [l (chk/verdict-line {:rows 3 :agree 50 :throws 2 :no-claim 0 :model-bug 0 :cost-bug 0 :resource 0})]

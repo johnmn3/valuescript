@@ -15,9 +15,8 @@
    A stronger HeapOk or ProgOk is a stronger hypothesis, added in the commit that adds the rule needing it.
 
    Groups 2-5's vocabulary is here too, each as §2.4 defines it: the tally (TallyInv, NoFreeWhileHeld, Balanced and
-   the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (Bound, sizes, CostLe,
-   HasCost) and capabilities (RowWithin, TraceWithin). VsM.Bound is a function of the schedule and the input sizes,
-   and VsM.sizes counts a collection's items, until unit 7 fixes both. RuleApplies and HasCost get a constructor per
+   the reachability they read), the rewrites (Rule, RuleApplies, applyRule, Equiv), cost (unit 7's Bound: Q, Lin,
+   Lin.at; sizes, Within, HasCost) and capabilities (RowWithin, TraceWithin). RuleApplies and HasCost get a constructor per
    rule with that rule's proof, and hold of nothing else; `coverage` counts them. Today RuleApplies has two. Never-build
    (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
    (VsM.rw.neverBuild, with VsM.lenEs, VsM.seqAll and VsM.AllTyped). Reuse (PLAN §4): (conj (vector a …) x) over
@@ -297,29 +296,58 @@
                             (And (Not (Eq (VsM.eval p g h sc n env e1 H) (VsM.Ans.stuck c tr)))
                                  (Not (Eq (VsM.eval p g h sc n env e2 H) (VsM.Ans.stuck c tr)))))))))))
 
-    ;; ── group 4: cost (unit 7 fixes VsM.Bound's form and VsM.sizes) ──────────────────────────────────────────────
-    (structure VsM.Bound [] (at (=> VsM.Sched (List Nat) VsM.Cost)))
-    (def VsM.countB [b VsM.B] Nat
+    ;; ── group 4: cost — unit 7's VsM.Bound (in/u7.md 10:53 PM ET 2026-12-11, ruled 11:05 PM ET) ─────────────────
+    ;; a bound is AARA's linear fragment, one per definition and arity: each component c0 + Σᵢ coefs[i]·|xᵢ| over the
+    ;; parameters in order, exact non-negative rationals (den > 0)
+    (structure VsM.Q [] (num Nat) (den Nat))
+    (structure VsM.Lin [] (c0 VsM.Q) (coefs (List VsM.Q)))
+    (structure VsM.Bound [] (blocks VsM.Lin) (c15 (Option VsM.Lin)) (kept (Option VsM.Lin)) (sigma (Option VsM.Lin)))
+    (def VsM.Q.add [a VsM.Q, b VsM.Q] VsM.Q
+      (match a ((mk n1 d1) (match b ((mk n2 d2) (VsM.Q.mk (Nat.add (Nat.mul n1 d2) (Nat.mul n2 d1)) (Nat.mul d1 d2)))))))
+    (def VsM.Q.scale [a VsM.Q, k Nat] VsM.Q (match a ((mk n d) (VsM.Q.mk (Nat.mul n k) d))))
+    (defrec VsM.Lin.sum [] (coefs (List VsM.Q)) [sz (List Nat)] VsM.Q
+      (nil (VsM.Q.mk 0 1))
+      ((cons q t) (match sz (nil (VsM.Q.mk 0 1)) ((cons x u) (VsM.Q.add (VsM.Q.scale q x) (rec t u))))))
+    ;; ⌊c0 + Σᵢ coefs[i]·sz[i]⌋: an integer n is ≤ the bound exactly when n ≤ its floor
+    (def VsM.Lin.at [l VsM.Lin, sz (List Nat)] Nat
+      (match l ((mk c0 coefs) (match (VsM.Q.add c0 (VsM.Lin.sum coefs sz)) ((mk n d) (Nat.div n d))))))
+    (defrec VsM.sumN [] (k Nat) [xs (List Nat)] Nat
+      (zero 0)
+      ((succ j) (match xs (nil 0) ((cons x t) (Nat.add x (rec j t))))))
+    (defrec VsM.dot [] (ws (List Nat)) [xs (List Nat)] Nat
+      (nil 0)
+      ((cons w t) (match xs (nil 0) ((cons x u) (Nat.add (Nat.mul w x) (rec t u))))))
+    (def VsM.optLe [n Nat, o (Option VsM.Lin), sz (List Nat)] Prop
+      (match o (none True) ((some l) (Eq (Nat.ble n (VsM.Lin.at l sz)) true))))
+    ;; a run's cost is within a bound: its blocks in classes 0-14 (allocated, not net), its live blocks when kept is
+    ;; given, and its weighted op count when sigma is given. No per-class split; c15 stays outside (VsM.Cost has no bytes)
+    (def VsM.Within [c VsM.Cost, b VsM.Bound, s VsM.Sched, sz (List Nat)] Prop
+      (And (Eq (Nat.ble (VsM.sumN 15 (VsM.Cost.allocs c)) (VsM.Lin.at (VsM.Bound.blocks b) sz)) true)
+       (And (VsM.optLe (VsM.Cost.live c) (VsM.Bound.kept b) sz)
+            (VsM.optLe (VsM.dot (VsM.Sched.weights s) (VsM.Cost.ops c)) (VsM.Bound.sigma b) sz))))
+    ;; an input's size (unit 7 §2.3): a counted value its count (a string's in UTF-16 units, the List Nat VsM keeps), a
+    ;; long max(0,i), another finite number max(0,⌈x⌉); anything else 0
+    (def VsM.ceilQ [n Int, d Int] Nat
+      (match n ((ofNat a) (match d ((ofNat b) (Nat.div (Nat.add a (Nat.pred b)) b)) ((negSucc b) 0))) ((negSucc a) 0)))
+    (def VsM.ceilF [m Nat, x Int] Nat
+      (match x
+        ((ofNat k) (Nat.mul m (VsM.pow2 k)))
+        ((negSucc k) (Nat.div (Nat.add m (Nat.pred (VsM.pow2 (Nat.succ k)))) (VsM.pow2 (Nat.succ k))))))
+    (def VsM.sizeD [bits Nat] Nat
+      (match (VsM.F.unpack bits) (nan 0) ((inf neg) 0) ((fin neg m x) (if neg 0 (VsM.ceilF m x)))))
+    (def VsM.sizeB [b VsM.B] Nat
       (match b
         ((bstr x) (VsM.len x)) ((bbin x) (VsM.len x)) ((bvec x) (VsM.len x)) ((bmap a x) (VsM.len x))
-        ((bset x) (VsM.len x)) ((blist x) (VsM.len x)) ((btrans k l x) (VsM.len x)) (_ 0)))
+        ((bset x) (VsM.len x)) ((blist x) (VsM.len x)) ((btrans k l x) (VsM.len x))
+        ((bbox v) (match v ((vlong i) (VsM.Int.toNat i)) ((vdouble bits) (VsM.sizeD bits)) (_ 0)))
+        ((bexact k n d) (VsM.ceilQ n d)) (_ 0)))
     (def VsM.sizeV [H VsM.Heap, v VsM.V] Nat
-      (match v ((vref l) (match (VsM.blkAt H l) (none 0) ((some b) (VsM.countB b)))) (_ 0)))
+      (match v
+        ((vlong i) (VsM.Int.toNat i)) ((vdouble bits) (VsM.sizeD bits))
+        ((vref l) (match (VsM.blkAt H l) (none 0) ((some b) (VsM.sizeB b)))) (_ 0)))
     (defrec VsM.sizes [H VsM.Heap] (env (List VsM.V)) [] (List Nat)
       (nil List.nil)
       ((cons v t) (List.cons (VsM.sizeV H v) (rec t))))
-    (defrec VsM.leL [] (xs (List Nat)) [ys (List Nat)] Bool
-      (nil true)
-      ((cons x t) (match ys (nil (VsM.and (Nat.beq x 0) (rec t List.nil))) ((cons y u) (VsM.and (Nat.ble x y) (rec t u))))))
-    (def VsM.costLe [a VsM.Cost, b VsM.Cost] Bool
-      (VsM.and (VsM.leL (VsM.Cost.ops a) (VsM.Cost.ops b))
-       (VsM.and (VsM.leL (VsM.Cost.allocs a) (VsM.Cost.allocs b))
-        (VsM.and (Nat.ble (VsM.Cost.holds a) (VsM.Cost.holds b))
-         (VsM.and (Nat.ble (VsM.Cost.drops a) (VsM.Cost.drops b))
-          (VsM.and (Nat.ble (VsM.Cost.frees a) (VsM.Cost.frees b))
-           (VsM.and (Nat.ble (VsM.Cost.live a) (VsM.Cost.live b))
-            (VsM.and (Nat.ble (VsM.Cost.peak a) (VsM.Cost.peak b)) (Nat.ble (VsM.Cost.scopes a) (VsM.Cost.scopes b))))))))))
-    (def VsM.CostLe [a VsM.Cost, b VsM.Cost] Prop (Eq (VsM.costLe a b) true))
     ;; the resource judgment: one constructor per rule, added with group 4's proof
     (inductive VsM.HasCost [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Bound Prop))
 

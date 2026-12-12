@@ -103,7 +103,9 @@
   [mutant prog]
   (case mutant
     :add-off-by-one
-    (let [f (fn [x] (if (and (= :prim (nth x 0 nil)) (= :add (nth x 1 nil))) [:prim :add [x [:lit [:vlong 1]]]] x))]
+    (let [f (fn [x] (if (and (contains? #{:prim :primRaw} (nth x 0 nil)) (= :add (nth x 1 nil)))
+                      [(nth x 0) :add [x [:lit [:vlong 1]]]]
+                      x))]
       (assoc prog :code (rewrite f (:code prog)) :entry (rewrite f (:entry prog))))
     (throw (ex-info (str "vs.vsm.check: no mutant " mutant) {:vsm/check mutant}))))
 
