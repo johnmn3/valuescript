@@ -409,8 +409,8 @@
                   (frame-slot-string d i))]  ;; the hashed set: slot 0 its count
           (recur (+ i 1)
                  (if (and (> (string-length x) 13)
-                          (= (subs x 0 13) "--vs-exclude/"))
-                   (str out (if (= out "") "" " ") (subs x 13 (string-length x)))
+                          (= (vs.core/byte-subs x 0 13) "--vs-exclude/"))
+                   (str out (if (= out "") "" " ") (vs.core/byte-subs x 13 (string-length x)))
                    out)))
         out))))
 ;; the ns form's (:use spec …): each lib's publics referred (nsc-refer-ns!), kept to its :only, without its :exclude;
@@ -541,7 +541,7 @@
             i   (-last-dot nm)]
         (cond sns      (nsc-add-import! ctx nm (str sns "." nm))
               (< i 0)  (nsc-add-import! ctx nm nm)
-              :else    (nsc-add-import! ctx (subs nm (+ i 1)) nm)))
+              :else    (nsc-add-import! ctx (vs.core/byte-subs nm (+ i 1)) nm)))
     (or (form-vector? spec) (form-list? spec))
       (let [n (scope-form-count spec)
             h (if (> n 0) (form-nth spec 0) nil)]
@@ -558,11 +558,11 @@
                   (recur (inc k)))))))
     :else nil))
 
-;; -last-dot — the index of the last "." in s, -1 when there is none
+;; -last-dot — the BYTE index of the last "." in s (string-length counts bytes), -1 when there is none
 (defn -last-dot [s]
   (loop [i (- (string-length s) 1)]
     (cond (< i 0) -1
-          (= (subs s i (+ i 1)) ".") i
+          (= (vs.core/byte-subs s i (+ i 1)) ".") i
           :else (recur (- i 1)))))
 
 ;; upper-initial? — s begins with A-Z (a class name's first letter). The core's char-code-at-0, named through vs.core:
@@ -579,7 +579,7 @@
 ;; dotted-class-name? — `a.b.C`: a dot after the first letter, the last segment capitalized
 (defn dotted-class-name? [nm]
   (let [i (-last-dot nm)]
-    (and (> i 0) (< (+ i 1) (string-length nm)) (upper-initial? (subs nm (+ i 1))))))
+    (and (> i 0) (< (+ i 1) (string-length nm)) (upper-initial? (vs.core/byte-subs nm (+ i 1))))))
 
 ;; class-name-for — the fully-qualified class a symbol's name names in ns ctx: an import of it, a dotted a.b.C itself,
 ;; else a default import (java-implicit-import), else a bare modelled class (bare-class-name), else nil
@@ -1121,7 +1121,7 @@
 (defn sc-closed-over-count [s]
   (let [c (frame-slot-offset (-sf s) 5)]
     (if (= 0 c) 0 (frame-count c))))
-(defn sc-closed-over-at [s i] (frame-slot-int (frame-slot-offset (-sf s) 5) (bit-or (+ i 0.0) 0)))   ;; the index form (see nsmod-at)
+(defn sc-closed-over-at [s i] (frame-slot-int (frame-slot-offset (-sf s) 5) (int i)))   ;; the index form (see nsmod-at)
 ;; lookup — the chain walk with the fn-boundary capture:
 ;;   local = bindings.get(name); if local → {...local, scope:'local'}
 ;;   parent → found = parent.lookup(name); if found && found.scope=='local' && isFn → closedOver.add(found.slot); found
@@ -1192,8 +1192,8 @@
                   (frame-slot-string d i))]  ;; the hashed set: slot 0 its count
           (recur (+ i 1)
                  (if (and (> (string-length x) 10)
-                          (= (subs x 0 10) "--vs-only/"))
-                   (str out (if (= out "") "" " ") (subs x 10 (string-length x)))
+                          (= (vs.core/byte-subs x 0 10) "--vs-only/"))
+                   (str out (if (= out "") "" " ") (vs.core/byte-subs x 10 (string-length x)))
                    out)))
         out))))
 (defn nsc-add-def! [ns nm]
@@ -1243,7 +1243,7 @@
 (defn nsc-wasm-modules [ns] (frame-slot-offset (-nx ns) 7))
 (defn nsc-wit-modules [ns] (frame-slot-offset (-nx ns) 8))
 (defn nsmod-count [l] (if (= 0 l) 0 (frame-count l)))
-(defn nsmod-at [l i] (frame-slot-offset l (bit-or (+ i 0.0) 0)))   ;; the index form: a by-name index may be a boxed f64 (jit_wasm.vs -acc-nth)
+(defn nsmod-at [l i] (frame-slot-offset l (int i)))   ;; the index form: a by-name index may be a boxed f64 (jit_wasm.vs -acc-nth)
 ;; NSMOD (one shape, union over the 4 kinds): 0 kind (1 js · 2 git · 3 wasm · 4 wit)
 ;; · 1 ns/specifier · 2 alias · 3 from · 4 repo|wit · 5 sha|world · 6 tag|interface
 ;; · 7 branch · 8 version · 9 pinFlags
@@ -1368,7 +1368,7 @@
           p (frame-slot-offset a 0)]
       (if (= 0 p) l2 (recur p l2)))))
 (defn sc-names-count [l] (if (or (nil? l) (= 0 l)) 0 (frame-count l)))
-(defn sc-names-at [l i] (frame-slot-string l (bit-or (+ i 0.0) 0)))   ;; the index form (see nsmod-at)
+(defn sc-names-at [l i] (frame-slot-string l (int i)))   ;; the index form (see nsmod-at)
 ;; The NSMOD builder is THREE <=5-operand steps. A static call wider than six operands
 ;; rides the h.Y apply-by-name leg in the uni frame (jit_wasm.vs: u.f0..f6 cap at 6;
 ;; measured, an 8-operand -nsmod-head and the 8-operand nsc-add-git-dep! /

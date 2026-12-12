@@ -743,7 +743,7 @@
   [node]
   (let [s (vs.ir/vs-lookup-string (jw/ir-lit-int node))
         n (if (nil? s) 0 (frame-count s))
-        byte (fn [i] (bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-or (+ (bit-shift-right i 2) 0.0) 0))
+        byte-at (fn [i] (bit-and (unsigned-bit-shift-right (frame-slot-int s (bit-shift-right i 2))
                                                         (* 8 (bit-and i 3))) 255))
         neg (if (> n 1) (= (bit-and (frame-slot-int s 0) 255) 45) false)
         i0 (if neg 1 0)]
@@ -751,7 +751,7 @@
     (let [v (loop [i i0 acc 0.0]
               (if (>= i n)
                 acc
-                (let [b (byte i)]
+                (let [b (byte-at i)]
                   (if (and (>= b 48) (<= b 57))
                     (recur (inc i) (+ (* acc 10.0) (- b 48)))
                     (gap! "w5-emit-literal#numstr: a non-digit (the current frame gaps)")))))]
@@ -2735,7 +2735,7 @@
   (let [mt (cu/pair-mt r)]
     (if (jw/w5-hold-mt? mt)
       (if (jw/w5-ah-cand-kind? node)
-        (let [v (jw/w5-env-get env (bit-or node 0))]
+        (let [v (jw/w5-env-get env (int node))]
           (if (<= v -2)
             (cu/pair (cu/dsl-list3 'wasm/local-tee (lsym (+ (jw/w5-ah-base (cx-mb cx) env) (- -2 v))) (d-hold-form cx env (cu/pair-form r))) mt)
             r))

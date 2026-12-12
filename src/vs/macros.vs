@@ -127,10 +127,11 @@
         seg
         nil))))
 
-;; even? over a form COUNT (never negative), without `mod` (a host
-;; crossing on the native target); js/Math.trunc has a native arm, and
-;; the arithmetic frames natively.
-(defn- -even? [n] (js/Object.is (- n (* 2 (js/Math.trunc (/ n 2)))) 0))
+;; even? over a form COUNT (never negative), without `mod` or `quot` (neither
+;; is served in this namespace's member build: -f1-even?'s note) — its low
+;; bit, as -leg-align's alignment test reads one. (The old body divided by 2
+;; and truncated, which assumed `/` answers a double.)
+(defn- -even? [n] (= 0 (bit-and n 1)))
 
 ;; ── FORM ACCUMULATOR VOCABULARY ───────────────────────────────────────
 ;;

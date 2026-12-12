@@ -62,20 +62,20 @@
 ;; record slot, where the emitter's readers in vs.jit-wasm find it, and returns
 ;; nil. The frames' other marks (host-abi, boolbox, boxfi, self-funcidx, …) are
 ;; vs.jit-wasm defns, called qualified.
-(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 (bit-or idx 0))) nil)   ;; 'WBUF' slot 28 _r1Fi
-(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 (bit-or idx 0))) nil)   ;; 'WBUF' slot 21 _mcnFi
-(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 (bit-or idx 0))) nil)   ;; 'WBUF' slot 27 _pcFi
-(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 (bit-or base 0))) nil)   ;; 'WBUF' slot 22 _mkcloFi
-(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 (bit-or base 0))) nil)   ;; 'WBUF' slot 47 _wcallFi
-(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 (bit-or idx 0))) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
-(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 (bit-or idx 0))) nil)   ;; 'WBUF' slot 11 _coreNameFi
-(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 (bit-or idx 0))) nil)   ;; 'WBUF' slot 37 _slabFormFi
-(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 (bit-or idx 0))) nil)   ;; 'WBUF' slot 44 _uninternFi
-(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 (bit-or idx 0))) nil)   ;; 'WBUF' slot 42 _symsliceFi
-(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 (bit-or idx 0))) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
-(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 (bit-or idx 0))) nil)   ;; 'WBUF' slot 14 _fnCtorFi
-(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 (bit-or idx 0))) nil)   ;; 'WBUF' slot 30 _readerCtorFi
-(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 (bit-or idx 0))) nil)   ;; 'WBUF' slot 40 _strFi
+(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 (int idx))) nil)   ;; 'WBUF' slot 28 _r1Fi
+(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 (int idx))) nil)   ;; 'WBUF' slot 21 _mcnFi
+(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 (int idx))) nil)   ;; 'WBUF' slot 27 _pcFi
+(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 (int base))) nil)   ;; 'WBUF' slot 22 _mkcloFi
+(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 (int base))) nil)   ;; 'WBUF' slot 47 _wcallFi
+(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 (int idx))) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
+(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 (int idx))) nil)   ;; 'WBUF' slot 11 _coreNameFi
+(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 (int idx))) nil)   ;; 'WBUF' slot 37 _slabFormFi
+(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 (int idx))) nil)   ;; 'WBUF' slot 44 _uninternFi
+(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 (int idx))) nil)   ;; 'WBUF' slot 42 _symsliceFi
+(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 (int idx))) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
+(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 (int idx))) nil)   ;; 'WBUF' slot 14 _fnCtorFi
+(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 (int idx))) nil)   ;; 'WBUF' slot 30 _readerCtorFi
+(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 (int idx))) nil)   ;; 'WBUF' slot 40 _strFi
 
 ;; ASCII byte-vectors for the import module/field names.
 (defn ra-env []    [0x65 0x6e 0x76])                 ;; "env"
