@@ -602,3 +602,8 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   rides the def's own module and nothing runs per defn at load, so the corpus is back to one module per form. If it
   needs an emitter or kernel row, it is named for L2's list.
 - **Needs from C:** Q-N1/Q-N2 (6:17).
+
+## 6:37 AM ET · ts/unit-n-n4 @ a79e2e7c1 · correction to 6:35
+The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I added the column wrongly (14.1 + 12.7 + 7.2
++ 1.5 + 30.5 + 9.7 + 4.1 marked; 22.4 + 20.1 + 38.3 + 2.6 + 47.6 + 19.1 + 5.7 unmarked). The corpus totals, 1,136.4 →
+1,893.2 s, were right.
