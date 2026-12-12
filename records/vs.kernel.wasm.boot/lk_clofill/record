@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/lk_clofill
 source src/vs/kernel/wasm/boot.vs
-span sha256:42fdd5cf6fe44328abf4753044f1315060d2ed09443d3fdd460172fd0d6aab3e 19181
-module kbody k1.body sha256:44e932ef8a011714488dae6d6536e03243576d398a5d6737e73abf084c01f376 3126 mode=k1
+span sha256:a6e1bbc7066da1a8039f525a1399124729f22f7bc520aca8fe92087c9920b0e8 19182
+module kbody k1.body sha256:90822e2c04a2b5e7cd0720395c846d5b290809a8913311ca7b77a4e64ffa39b0 3126 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
