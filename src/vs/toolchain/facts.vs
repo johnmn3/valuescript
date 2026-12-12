@@ -1,7 +1,7 @@
 (ns vs.toolchain.facts
   "vs.toolchain.facts — a module's facts, the toolchain's stable text form, one fact a line (vs/toolchain/README.md,
    \"The facts\"): what vs.toolchain.wasm reads and vs.toolchain.callgraph derives, as `wasm-facts` writes it and the
-   reader's fixtures hold it. Solution code (rule 16): no host interop." {:vs/lang true}
+   reader's fixtures hold it. Solution code (rule 16): no host interop."
   (:require [clojure.string :as str]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]))
@@ -26,10 +26,10 @@
         (let [c (.charCodeAt s i)]
           (if (and (>= c 0x21) (<= c 0x7e) (not= c 0x22) (not= c 0x5c))
             (recur (+ i 1) run out)
-            (recur (+ i 1) (+ i 1) (str out (subs s run i) "\\" (wasm/hex2 c)))))
-        (if (= run a) (subs s a b) (str out (subs s run b)))))))
+            (recur (+ i 1) (+ i 1) (str out (vs.core/byte-subs s run i) "\\" (wasm/hex2 c)))))
+        (if (= run a) (vs.core/byte-subs s a b) (str out (vs.core/byte-subs s run b)))))))
 
-(defn- esc-str [x] (esc x 0 (count x)))
+(defn- esc-str [x] (esc x 0 (vs.core/byte-count x)))
 
 (defn- edge-text
   "\" <op>:<target>\" for each edge of arr [a, b), or \"\""
@@ -84,12 +84,12 @@
                                              (if (nil? (:target a)) "-" (:target a)) (pairs-text (:calls a))))]
                         (str/join "\n" (concat [head] arm-lines
                                                [(str "graph " f (edge-text edges (aget offs f) (aget offs (+ f 1))))]))))
-        blocks [(str "wasm-facts 1\nbytes " (count s))
+        blocks [(str "wasm-facts 1\nbytes " (vs.core/byte-count s))
                 (block 0 nsec (fn [i] (let [[id st e h] (nth secs i)] (str "section " i " " id " " h " " st " " e))))
                 (block 0 nsec (fn [i]
                                 (let [[id st] (nth secs i)]
                                   (when (= id 0)
-                                    (let [nl (wasm/uleb s st) q (wasm/leb-end s st) [ps pe ci] (get (:customs m) (subs s q (+ q nl)))]
+                                    (let [nl (wasm/uleb s st) q (wasm/leb-end s st) [ps pe ci] (get (:customs m) (vs.core/byte-subs s q (+ q nl)))]
                                       (when (= ci i) (str "custom " i " " ps " " pe " " (esc s q (+ q nl)))))))))
                 (block 0 (:ntypes m) (fn [t] (let [[a b] (wasm/type-range m t)] (str "type " t " " (hex s a b)))))
                 (block 0 (count (:imports m))

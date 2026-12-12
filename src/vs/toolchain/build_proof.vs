@@ -26,7 +26,6 @@
      wildcard, and any module outside every table is UNKNOWN.
 
    Solution code (rule 16): no host interop; the reader and the registry are the only inputs."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.wasm :as wasm]))
@@ -167,8 +166,8 @@
 (defn- import-row
   "one of the reader's import entries, named: {:module :name :kind :class :caps}"
   [s imp]
-  (let [module (subs s (first (:module imp)) (second (:module imp)))
-        name (subs s (first (:name imp)) (second (:name imp)))
+  (let [module (vs.core/byte-subs s (first (:module imp)) (second (:module imp)))
+        name (vs.core/byte-subs s (first (:name imp)) (second (:name imp)))
         c (classify-import module name (:kind imp))]
     {:module module :name name :kind (:kind imp) :class (:class c) :caps (:caps c)}))
 
