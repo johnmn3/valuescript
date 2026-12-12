@@ -19,7 +19,7 @@
    does is refused here, as every construct outside the list above is.
 
    All of a body's state is one int array (the operand stack, the control frames, the locals' types): on the compiled
-   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")." {:vs/lang true}
+   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
   (:require [clojure.string :as str]))
 
 (defn- bad [msg at] (throw (ex-info msg {:at at})))
@@ -635,9 +635,9 @@
   "whether the custom section whose content starts at q is one wabt parses that this reader does not: `linking`,
    `target_features`, `dylink`, `dylink.0`, `reloc.…`"
   [s q e]
-  (let [l (u32 s q e) a (u32-end s q e) nm (subs s a (min e (+ a l)))]
+  (let [l (u32 s q e) a (u32-end s q e) nm (vs.core/byte-subs s a (min e (+ a l)))]
     (or (= nm "linking") (= nm "target_features") (= nm "dylink") (= nm "dylink.0")
-        (and (>= (count nm) 6) (= (subs nm 0 6) "reloc.")))))
+        (and (>= (vs.core/byte-count nm) 6) (= (vs.core/byte-subs nm 0 6) "reloc.")))))
 
 (defn- scan-sections
   "the sections in order -> an int array: for id i, [start end) at 2i, 2i+1 (-1 when absent), and at 28, 29 the
@@ -982,7 +982,7 @@
    or a byte string: a binary is read through ONE string view (rt-bin-str, one copy: no binary sub-range row yet)"
   [b]
   (try
-    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (count s)]
+    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (vs.core/byte-count s)]
       (when (< n 4) (bad "unable to read the magic" 0))
       (when-not (and (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d))
         (bad "bad magic value" 4))

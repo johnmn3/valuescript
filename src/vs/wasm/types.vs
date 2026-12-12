@@ -13,7 +13,7 @@
      numeric-unary-ops  — DSL head → [mnemonic operand-type result-type] for
                           the numeric unary ops and conversions
      numeric-binary-ops — DSL head → [type instruction] for the float-only
-                          binary ops (min / max / copysign)" {:vs/lang true}
+                          binary ops (min / max / copysign)"
   (:require [clojure.string :as str]))
 
 ;; ----------------------------------------------------------------------------
