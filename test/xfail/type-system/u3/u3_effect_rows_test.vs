@@ -284,6 +284,14 @@
         "(defn zm0 [ks xs] (zipmap ks xs))\n"
         "(defn td [t k] (vs.core/rt-transient-dissoc t k))\n"
         "(defn td0 [t k] (dissoc! t k))\n"
+        "(defn cmp [a b] (vs.core/rt-compare a b))\n"
+        "(defn cmp0 [a b] (compare a b))\n"
+        "(defn sg [s k d] (vs.core/__vs-setGetArm s k d))\n"
+        "(defn sg0 [s k d] (get s k d))\n"
+        "(defn fc [x] (vs.core/rt-fobj-cst x))\n"
+        "(defn fc0 [x] (constantly x))\n"
+        "(defn np [x] (vs.core/num-pos? x))\n"
+        "(defn np0 [x] (pos? x))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -411,6 +419,10 @@
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm"))))
   (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmp0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmp"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sg0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sg"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fc0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fc"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/np0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/np"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
