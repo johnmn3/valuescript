@@ -642,6 +642,10 @@ passed, 0 failed.** The scans: core.vs 3,108 (`any` 2,259, "pure" 542, "top" 301
 reader.vs 118, as r30. Whether the trap is gone as member code is measured only in a linked pair: it goes on the probe
 pair's change list. The records of `6fc9adf12` go stale for the forms changed here, so one harvest follows the check.
 
+Measured (r31, 6:55:31–7:03:33 AM ET, 482 s; receipt §40): **277 passed, 0 failed**, `binding-classes` 10 with the
+ten-binding pin. Every scan reads as r30 (core.vs 3,108, `any` 2,259, "pure" 542, "top" 301; macros.vs 135;
+analyzer.vs 4,344; reader.vs 118), and the four core.vs summaries are r30's, character for character.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

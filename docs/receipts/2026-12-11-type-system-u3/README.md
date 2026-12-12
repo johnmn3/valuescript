@@ -2073,3 +2073,40 @@ above, and `eo-call`. The other changed records under `records/vs.analyzer/` are
 edited forms (`eo-call-unk`, `eo-hof-call`, `eo-list`, `eo-update-call`, `eo-user-call`).
 
 **The records to land with unit 3's probe pair** are `6fc9adf12` on ts/unit-3. They replace `e3b8b8b4d`.
+
+## 40. The section as compiler member code: unit 5's eo-vset, and the two maps
+
+**Why.** The coordinator's 6:39 AM ET note (out/u3.md) reports what unit 5's pair found:
+- The section runs as compiler member code in unit 5's pair, the first linked compiler to run it (unit 5's planner
+  calls `eo-form-in-env`, `own-of` and `param-use` inside the builder).
+- There an `assoc` onto a vector or onto a hash map traps. core.vs's `-c2-assoc3` (core.vs:3456) takes its own arm
+  only for an array map (type byte 22). Anything else evaluates `(js/Array.)`, the unarmed `host.construct-0`.
+- Unit 5 measured the vector case on its probe-only pair `f7bd4353f8022b45` (U5 §8). The map case is the note's.
+
+**The changes.** The spec's 6:54 AM ET amendment (`99c7e2ba4`) held the expected delta before the source edit.
+- **`8c3511e49`.** Unit 5's `0aa0a5327`, taken with `cherry-pick -x`. The analyzer.vs change is byte for byte the
+  same (diffed). `eo-vset` rebuilds a vector with `conj`, and the section's thirteen assocs onto vectors call it.
+  - The commit's U5 doc hunk (§8) did not apply, because U5's earlier sections are not on this branch. This branch's
+    copy of the file is kept, so the file comes only from unit 5's branch.
+- **`f76dce1f3`.** `eo-infer-source` (one entry for each definition) and `eo-binding-classes` (one for each binding)
+  build their maps from `{}` with `vs.core/rt-passoc`, not `assoc`.
+  - That is the kernel's map assoc (`$passoc`, program_runtime.vs:25407): an array or hash map, the key minted
+    canonical. core.vs's own map writes use it.
+  - A new pin in `binding-classes`: ten `let` bindings give ten classes, past the eight an array map holds.
+- **Not changed:** the `(hash-set)` of `eo-labels-set`, `eo-cells-set` and `eo-latent-set`. The note fixes
+  `(hash-set)` and `(vector)` at their producer in core.vs, in the re-stamp landing.
+
+**The session check** (`session-member-maps.txt`). It ran in one fresh session, 6:55:31–7:03:33 AM ET, rc 0, 482 s.
+- The tests: **277 passed, 0 failed**, as expected:
+  - effect rows: 232;
+  - ownership: 36, `binding-classes` 10 with the new pin;
+  - the cell map: 9.
+- Every scan reads as r30, as expected:
+  - core.vs 3,108 unknown calls, `any` 2,259, "pure" 542, "top" 301;
+  - macros.vs 135;
+  - analyzer.vs 4,344;
+  - reader.vs 118.
+- The four core.vs summaries R 250 prints are r30's R 249, character for character.
+- The dev image runs the section as session code, where neither assoc traps. So this check shows only that the
+  change changes no answer. Whether the traps are gone as member code is measured only in a linked pair: it is on
+  the probe pair's change list.
