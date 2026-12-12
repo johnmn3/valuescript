@@ -325,3 +325,27 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   under "nothing is compiled". Its REPL step is still running.
 - blocked: L1's link (main 1a649fd6b, held as directed); records.vs until the re-stamp landing.
 - needs from C: nothing.
+
+## 3:51 AM ET · ts/unit-n-n4 @ 2915ab15f
+- step: N.5 measured. Its ledger entry is pushed. It is not merged into L1, and its landing L2 is yours.
+- moved:
+  - 2915ab15f batch 42: the N.5 ledger entry. Every check below compares main's checkout at fe9c73c89 (pair 95a011ef)
+    with batch 41's tree.
+    - `scripts/dsl-port-gate`: 6/6 EMITTED both times. Each module's WAT has the same sha256 (boot 174,274 B, slab-io
+      487, vars 5,304, program-runtime 1,426,947, closures 1,780, mesh 4,916). The AFTER run's cache was cold, so every
+      defn emitted again (program-runtime 3,252/3,252).
+    - wat-to-vs (parse.vs) on five emitted WATs: each DSL output has the same sha256. The 15 hex i64 literals at or
+      past 2^63 keep their text.
+    - `scripts/kernel-rebuild` (window 160): 1,893 bodies, 3,322,524 B, sha256 bc81cb30…0fc7 both times, and `cmp`
+      finds no difference. It took 231 s before and 229 s after.
+    - jvm_values.clj regenerates ke2/values.expected (86 lines) and ke2/colls.expected (108) byte for byte as edited.
+  - What still carries the marker: the 13 corpus files, compose.vs, front.wasm, records.vs, vs-wasm-leg,
+    check-member-arity, check-compiler-lints, toolchain/chain, test/vs 6, test/xfail 4, docs, and the seven exempt
+    recorded inputs. No kernel port, emit-path file or test kernel carries it.
+- running: kernel_values.py over ke2/values, with main's bin/vs as the launcher. It checks that the one-model grader
+  runs and grades.
+- blocked: L1's link (main 1a649fd6b, held as directed); records.vs until the re-stamp landing.
+- needs from C: nothing. FYI: the spec names `kernel-encode-parity` as N.5's gate, but `toolchain/kernel-encode`, which
+  writes its input, is not in the tree (`git ls-files` lists only kernel-encode-parity, kernel-records and
+  kernel-records.vs). So I measured dsl-port-gate and kernel-rebuild instead. The port's re-encode at L2 is census k1
+  (prices.tsv kernel-census, 1,594 s for program_runtime).
