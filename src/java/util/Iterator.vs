@@ -4,7 +4,7 @@
    :remove <fn of the element, or nil>}. next past the end is NoSuchElementException; remove before next, or twice,
    is IllegalStateException; remove with no remover is UnsupportedOperationException — as the JDK's iterators
    answer. java.util.Iterator/-over builds one over any elements (A6a may answer it for (.iterator coll) of a
-   ValueScript collection)." {:vs/lang true}
+   ValueScript collection)."
   (:require [vs.interop :as i]
             [java.util.NoSuchElementException]))
 

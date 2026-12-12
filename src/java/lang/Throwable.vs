@@ -6,7 +6,7 @@
 
    A Throwable value is immutable: initCause returns the throwable with its cause set, and both initCause and
    addSuppressed record their argument against the throwable's value, which getCause / getSuppressed read.
-   There is no stack: getStackTrace is empty, printStackTrace prints nothing (no stderr stream here)." {:vs/lang true}
+   There is no stack: getStackTrace is empty, printStackTrace prints nothing (no stderr stream here)."
   (:require [vs.interop :as i]))
 
 (def recorded-causes (atom {}))

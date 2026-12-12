@@ -1,6 +1,6 @@
 (ns java.lang.Boolean
   "java.lang.Boolean — the JDK surface Clojure programs call (UP1 A6a; the clinj model, contract
-   test/up1-conformance/A6-CONTRACT.md). A ValueScript boolean is a java.lang.Boolean." {:vs/lang true}
+   test/up1-conformance/A6-CONTRACT.md). A ValueScript boolean is a java.lang.Boolean."
   (:require [vs.interop :as i]))
 
 (def TRUE true)

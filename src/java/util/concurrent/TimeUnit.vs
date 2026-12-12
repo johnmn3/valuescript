@@ -2,8 +2,9 @@
   "java.util.concurrent.TimeUnit — the JDK enum (UP1 A6c; A6-CONTRACT.md §4). A constant is the value
    {:vs-type \"java.util.concurrent.TimeUnit\" :name \"SECONDS\" :ordinal 3 :nanos 1000000000}: constants compare
    equal by value, as an enum compares by identity. Conversions truncate toward zero and saturate at Long's range,
-   as the JDK's do (a whole-number result past 2^53 is the nearest double: VS has no 64-bit long, packet A2).
-   sleep waits through the Thread/sleep program-runtime arm." {:vs/lang true}
+   as the JDK's do, over longs (the bound taken before the multiply, as the JDK's cvt; until unit N the conversion
+   ran over doubles and a result past 2^53 was the nearest double).
+   sleep waits through the Thread/sleep program-runtime arm."
   (:require [vs.interop :as i]
             [Thread :as arm]))
 
@@ -42,8 +43,9 @@
    toward zero when coarser; saturated at Long's range"
   [d from to]
   (if (>= from to)
-    (let [r (* d (quot from to))]
-      (cond (> r -long-max) -long-max (< r -long-min) -long-min :else r))
+    ;; the JDK's cvt: the bound is taken before the multiply, which wraps on a long (unit N)
+    (let [m (quot from to) mx (quot -long-max m)]
+      (cond (> d mx) -long-max (< d (- mx)) -long-min :else (* d m)))
     (quot d (quot to from))))
 
 (defn -nanos [u] (get u :nanos))

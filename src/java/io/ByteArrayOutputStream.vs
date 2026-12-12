@@ -1,7 +1,7 @@
 (ns java.io.ByteArrayOutputStream
   "java.io.ByteArrayOutputStream — an output stream collecting bytes (UP1 A6b): toByteArray answers them as a byte[]
    (java.nio.charset.Charset/-byte-array: signed numbers), toString decodes them (UTF-8, or the charset given), size, reset, writeTo; close has no effect.
-   State: :parts :n." {:vs/lang true}
+   State: :parts :n."
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]
             [java.io.UnsupportedEncodingException]
@@ -23,7 +23,7 @@
              ([size] (if (< size 0) (i/throw! "java.lang.IllegalArgumentException" (str "Negative initial size: " size)))
                      (make)))
    :methods {"-writeBytes" (fn [this bs]
-                             (swap! (os/-st this) (fn [m] (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (count bs)))))
+                             (swap! (os/-st this) (fn [m] (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (vs.core/byte-count bs)))))
                              nil)
              "writeBytes"  (fn [this b] (os/-write this b))
              "toByteArray" (fn [this] (cs/-byte-array (-bytes this)))
