@@ -1,0 +1,6 @@
+deref
+reset!
+str
+vs.analyzer/eo-cells
+vs.analyzer/eo-sorted-add
+vs.macros/defn-core

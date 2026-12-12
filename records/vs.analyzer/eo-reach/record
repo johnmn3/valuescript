@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-reach
+source src/vs/analyzer.vs
+span sha256:5793f843a06557b1ddec59564cd36a71f1ceb199685b9d5c501d0a2ff11d98c5 106
+module fn fn.wasm sha256:9bb7164513b441be409b2f18c55e1244cea39ca7591ea345a9051aabf6aa7038 524 kind=1
+leaf fn 0 "vs.analyzer/eo-rm"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/eo-rp"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

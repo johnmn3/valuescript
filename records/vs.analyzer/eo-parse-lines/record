@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/eo-parse-lines
+source src/vs/analyzer.vs
+span sha256:29a89145ff7edb67f022e177dcd1ca46cceebbde2f09066fc69fdb2b7e92795d 172
+module fn fn.wasm sha256:5b7f411ad0e3df69399b30aca18358e8d372a5b781aa03b3f852875ad27e3017 469 kind=1
+leaf fn 0 "vs.analyzer/eo-parse-entry"
+leaf fn 1 "vs.analyzer/eo-ent-summary"
+leaf fn 2 "\x02:effect"
+leaf fn 3 "get"
+leaf fn 4 "\x02:own"
+leaf fn 5 "hash-map"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

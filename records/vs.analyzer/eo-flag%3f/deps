@@ -1,0 +1,5 @@
+deref
+nth
+vs.analyzer/eo-has?
+vs.analyzer/eo-rf
+vs.macros/defn-core

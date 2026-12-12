@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-unknown-call
+source src/vs/analyzer.vs
+span sha256:687974b16c9d906f5d7da5db2d7fbbd822cd5ef613e175509ddc462dc78e0a22 168
+module fn fn.wasm sha256:35ac055e1713014beb551c612377a11a3acfb8b1ea7702fd834d6e18f83c9f78 887 kind=1
+leaf fn 0 "vs.analyzer/eo-lab"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "form-count"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/eo-walk"
+leaf fn 8 "vs.analyzer/eo-fate!"
+leaf fn 9 "vs.analyzer/eo-unknown"
+inline vs.analyzer/eo-args-escape
+inline vs.analyzer/eo-label!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

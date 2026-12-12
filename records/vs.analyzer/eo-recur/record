@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/eo-recur
+source src/vs/analyzer.vs
+span sha256:de42a2e1dacbd0121613076e20907abd01b6df3b855c910a08e28681e0e60743 733
+module fn fn.wasm sha256:88e3317f2363b65ff057d9d40988e4b877df671cb91931f0d7da694368e89af3 3401 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-walk"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 "vs.analyzer/eo-loops"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "count"
+leaf fn 9 "values-equal"
+leaf fn 10 "nth"
+leaf fn 11 "vs.analyzer/eo-join"
+leaf fn 12 "assoc"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/eo-none"
+leaf fn 15 "vs.analyzer/eo-self"
+leaf fn 16 "vs.analyzer/eo-self-ents"
+leaf fn 17 "less-than"
+leaf fn 18 "vs.analyzer/eo-self-used"
+leaf fn 19 "vs.analyzer/eo-fate!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.analyzer/eo-apply-vals"
+inline vs.analyzer/eo-escape-vals!
+inline vs.analyzer/eo-join-each
+inline vs.analyzer/eo-self-find
+inline vs.analyzer/eo-vals
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

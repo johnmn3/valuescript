@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/eo-all-scalar?
+source src/vs/analyzer.vs
+span sha256:f54550e930988e22dd07082a98be35de7432dfcb24cfc9904657766826371b86 152
+module fn fn.wasm sha256:9ce2dee85573c6a7250a3e9dbfb92e9a40a88a8fa6e7c42622946c27cd320174 718 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-core-call
+source src/vs/analyzer.vs
+span sha256:2cb29db4fd7b07c5d98e85899004cc1b12e9a0216a2bcf6f04a926a9c06f563f 124
+module fn fn.wasm sha256:408ad0d8dfae77872d664348f870ea0a859ce2e147bbbf8eff525dae5219c8bf 946 kind=1
+leaf fn 0 "vs.analyzer/eo-core-class"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/eo-intrinsic-class"
+leaf fn 3 "vs.analyzer/eo-ns"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/eo-class-call"
+inline vs.analyzer/eo-bare-class
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

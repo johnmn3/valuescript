@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/eo-site-root!
+source src/vs/analyzer.vs
+span sha256:aac7daa5045dd0806da6fa4ffaf0cbe11d0fa7f9843db3f81fd7b1bf44d92e3d 278
+module fn fn.wasm sha256:041f35b29faabdb86f4041ca5ad0746804f1ad99ab553be78e7a5aa8b3fb44f9 718 kind=1
+leaf fn 0 "vs.analyzer/eo-site"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/eo-sites"
+leaf fn 4 "reset!"
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/eo-root-make!"
+leaf fn 8 "conj"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

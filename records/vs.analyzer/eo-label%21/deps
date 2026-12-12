@@ -1,0 +1,5 @@
+bit-or
+deref
+reset!
+vs.analyzer/eo-lab
+vs.macros/defn-core

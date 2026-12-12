@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-captures!
+source src/vs/analyzer.vs
+span sha256:ae3cd2249d82676b1ba78d09e6dcdc0945edac9b43137a2a569221966d00fd8c 209
+module fn fn.wasm sha256:3bbec0e70fc3a082cb329331320e5631b8793c636f7e7f1709e373476d678d5e 716 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "vs.analyzer/lu-mentions?"
+leaf fn 3 "vs.analyzer/eo-fate!"
+inline vs.analyzer/eo-escape!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

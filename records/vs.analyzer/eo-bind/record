@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/eo-bind
+source src/vs/analyzer.vs
+span sha256:5cdff45d3b9403e4eb3f1597661c425652926b27330646764b41c86146ebec5f 1054
+module fn fn.wasm sha256:f08da17796d723cdaa0676afe0a4bf8931413177ebec40a06da9c8c912393f10 2626 kind=1
+leaf fn 0 "vs.analyzer/eo-binds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "conj"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.macros/add-binding-locals"
+leaf fn 8 "vs.analyzer/eo-pat-as"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "&"
+leaf fn 12 "values-equal"
+leaf fn 13 "identity"
+leaf fn 14 "?"
+leaf fn 15 "vs.analyzer/eo-ext"
+leaf fn 16 "vs.analyzer/eo-join"
+inline vs.analyzer/eo-pat-rest
+inline vs.analyzer/f1-locals0
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

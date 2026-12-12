@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-fn-lit?
+source src/vs/analyzer.vs
+span sha256:fe06da2c286bd39f918f8267e11719c5c66546b17951eb18b15d746244f45538 181
+module fn fn.wasm sha256:09258e1b7dbef095060aa4dc1c94e8ecce48a5342a4da2c1388390e02d692190 800 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.analyzer/eo-core?"
+leaf fn 4 "fn*"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/eo-binds
+source src/vs/analyzer.vs
+span sha256:2dce83f9baa78a81e3d73276b4d3892e38038be22b3a80523e14b0eefe06a9ee 25
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

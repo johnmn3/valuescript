@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-note-flags!
+source src/vs/analyzer.vs
+span sha256:8197ccff2cd2e86689e3e28a85a70544d739ae330f98d232cb83bad37e890724 256
+module fn fn.wasm sha256:fa7b90610054b160c97f6663c3a96fb25a6b811918a8796b6058bc4abe38f756 701 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.analyzer/eo-table-push!"
+leaf fn 2 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 3 "vs.analyzer/f1-meta-rebind?"
+leaf fn 4 "dyn"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

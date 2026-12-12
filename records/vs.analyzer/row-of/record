@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/row-of
+source src/vs/analyzer.vs
+span sha256:6e93f34d6045a54cf5efa65b46581bb7ab7e9f95142eca8fdbcea1e62209b761 296
+module fn fn.wasm sha256:2ad81393efe7f1d3ad40e6245f9a301cb8d3eed27c3962744dd01daf996db6e8 849 kind=1
+leaf fn 0 "vs.analyzer/eo-form-in-env"
+leaf fn 1 "vs.analyzer/eo-lab"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.analyzer/eo-lat"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/eo-fuel"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.analyzer/eo-labels-set"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

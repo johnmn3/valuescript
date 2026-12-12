@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/param-use
+source src/vs/analyzer.vs
+span sha256:224a1a05f0f15a02d973bc8a74e73733a34bf9cc2df7222c1307862b130c4547 1191
+module fn fn.wasm sha256:936c9a6e71a1bd759e7eab2c68481ae662afa36e165aceab1d2c04a965f56c4b 5230 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "values-equal"
+leaf fn 5 "fn*"
+leaf fn 6 "vs.analyzer/eo-arities-at"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "&"
+leaf fn 10 "\x02:escapes"
+leaf fn 11 "vs.analyzer/eo-ns"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.analyzer-scope/nsc-new"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/eo-self"
+leaf fn 16 "vs.analyzer/eo-frame-run"
+leaf fn 17 "p"
+leaf fn 18 "str"
+leaf fn 19 "substring-from"
+leaf fn 20 "."
+leaf fn 21 "r:"
+leaf fn 22 "w:"
+leaf fn 23 "\x02:borrowed-read"
+inline vs.analyzer/eo-amp
+inline vs.analyzer/eo-arities
+inline vs.analyzer/eo-unt?
+inline vs.analyzer/fn-form?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

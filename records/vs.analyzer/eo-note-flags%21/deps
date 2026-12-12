@@ -1,0 +1,5 @@
+vs.analyzer/eo-table-push!
+vs.analyzer/f1-meta-rebind?
+vs.analyzer/reader-symbol-meta-form
+vs.macros/defn-core
+vs.macros/or-core

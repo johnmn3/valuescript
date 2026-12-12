@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/eo-scalar
+source src/vs/analyzer.vs
+span sha256:0c2a6ebea544c68e8086a305d714ef692187aa4d457f15510be3be9a907ba2b7 27
+module value value.wasm sha256:c11f7fdf6a094057bfb7560ba7cd3713b676cb6f8585bab7179f9312c8e59e33 367 kind=2
+leaf value 0 ""
+leaf value 1 "vs.core/rt-vec-lit"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/eo-sym
+source src/vs/analyzer.vs
+span sha256:405ea9952797e98443fcfed4b28d2bc8183b75b3779a73866c59821a3be86c45 700
+module fn fn.wasm sha256:644d68bb96702d9d8db39c3ed27de66f7dc6c0fb90ba903f221d8bc694140f3c 3895 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "identity"
+leaf fn 4 "vs.analyzer/eo-ns"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.analyzer/f1-qname"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/eo-rk"
+leaf fn 11 "vs.analyzer/eo-rn"
+leaf fn 12 "vs.analyzer/eo-root-make!"
+leaf fn 13 ""
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "clojure.core/"
+leaf fn 16 "vs.analyzer/eo-core-class"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.macros/purity-sym"
+leaf fn 19 "unknown"
+leaf fn 20 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 21 "pure"
+leaf fn 22 "vs.analyzer/eo-scalar"
+inline vs.analyzer/eo-env-get
+inline vs.analyzer/eo-named-root!
+inline vs.analyzer/eo-of
+inline vs.analyzer/f1-core-verdict
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

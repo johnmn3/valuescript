@@ -1,0 +1,8 @@
+assoc
+bit-or
+deref
+nth
+reset!
+vs.analyzer/eo-has?
+vs.analyzer/eo-rf
+vs.macros/defn-core

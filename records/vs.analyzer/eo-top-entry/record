@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/eo-top-entry
+source src/vs/analyzer.vs
+span sha256:854db839767fb6dc955e1d80306f61c545b60eb98b469192e1e62dde9e428640 191
+module fn fn.wasm sha256:c12c027cf64b8371a949d438ac6ba6cec57c13b92413e1e1352cabb6ced6232e 598 kind=1
+leaf fn 0 "identity"
+leaf fn 1 "conj"
+leaf fn 2 "vs.core/rt-supersede"
+leaf fn 3 "shared"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
