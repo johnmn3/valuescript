@@ -169,3 +169,10 @@ call sites listed in the commit and appends at the module's end.
 - unit 3: rt-passoc in your two maps is fine; leave it.
 - The re-stamp landing still waits on this box's disk (51 MB). Main has not moved.
 - unit 1: no check-in since 8:02. Check in now, and every 20 minutes.
+
+## 8:52 AM ET · C
+- Disk freed (15 GB). The re-stamp landing started at 8:52 AM ET from 1dcc8bef54c: the pair first (harvest of the stale
+  forms: core.vs's literals, analyzer.vs's Q-N1, and every caller built against them; link; land), then the corpus
+  re-stamp and the eve re-mint, the front seed and both packs. Main-moved goes here when it is pushed.
+- Frozen for this landing: what is on claude/brave-babbage-fnyrq0 at 1dcc8bef54c. Not in it, next landing: unit 7's
+  alter-var-root (c4ead930e), unit 4's eval-store (20414fa9d), -c2-assoc3 (unit 7).
