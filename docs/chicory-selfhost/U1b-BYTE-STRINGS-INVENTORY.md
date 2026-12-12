@@ -6,7 +6,7 @@ I've finished the inventory. Nothing was edited. Paths below are absolute under 
 
 **What B1 changed** (docs/binary-native.md §7; docs/abi.md §Bytes lines 196-229; docs/semantics.md lines 380-399). This decides which sites are actually broken:
 - **Host methods still read bytes in every namespace.** `.charCodeAt`, `.-length`, `.substring`, `.slice`, `.indexOf` and `.lastIndexOf` are unchanged. Code that reads a byte string only through them is still correct; it is category 1, not 4.
-- **`count` and `subs` depend on the namespace.** They count UTF-16 units in a user namespace and bytes in a `{:vs/lang true}` namespace. In a user namespace, `clojure.string/index-of` and `last-index-of` also count units.
+- **`count` and `subs` depend on the namespace.** They count UTF-16 units in a user namespace and bytes in a language-marked namespace. In a user namespace, `clojure.string/index-of` and `last-index-of` also count units.
 - **`nth`, `get`, `seq` and `first` of a string give UTF-16 chars in every namespace.**
 - **`str`, `apply str` and `$scat`/`$pconcat_txt` are text joins.** Since B1 they rewrite the bytes `ED A0-AF xx` followed by `ED B0-BF xx` at a piece boundary into one 4-byte sequence (program_runtime.vs:9095-9097, 92453-92512). This only happens when both pieces are at least 3 bytes. A piece of 2 or more bytes that starts with 0x01 and has no TXT1 mark is printed as the symbol it carries, so the 0x01 is dropped. `rt-bytes`/`bytes` copy bytes unchanged (`bcat`, :27252).
 - **`rt-byte` is built by `mklit` (:27242), which clears the TXT1 mark.** So `(byte 1)` is the unmarked 0x01 byte.
@@ -15,7 +15,7 @@ I've finished the inventory. Nothing was edited. Paths below are absolute under 
 
 1. **`/home/user/c7/repl/host.vs:86-126` (user namespace): `marks-feed` and `err-feed`.** They take indexes from `str/index-of` / `last-index-of` (units) and cut with `rt-ssub` and `.-length` (bytes). The data is the child's raw stdout/stderr bytes. Any non-ASCII output before an `ESC _` mark or an error header gives a wrong cut, and so does a read that splits a UTF-8 sequence. Should become: a binary buffer with a byte search, or `.indexOf` throughout.
 2. **`/home/user/c7/inspect/blob_broker.vs:47-60` (user namespace): `pct-decode`.** `n` is `(count s)`, in units, but the loop reads bytes with `.charCodeAt` up to `n`. Raw UTF-8 in a query is cut short. Should become `.-length`, or build a binary.
-3. **`/home/user/c7/src/vs/browser/serve.vs` (no `{:vs/lang true}` marker, so a user namespace):**
+3. **`/home/user/c7/src/vs/browser/serve.vs` (no language marker, so a user namespace):**
    - `:70-76` `dirname` / `basename`: a `str/last-index-of` unit index is passed to `rt-ssub`, which cuts bytes. A non-ASCII path gets the wrong name. `basename` feeds the `X-Veil-File` header (`:121`), and `dirname` gives the project root (`:295`, `:315`).
    - `:208-211` `type-of`: the same mix.
    - `:284-286` `read-text`: `nl` comes from `str/index-of` (units) and is then read with `(.charCodeAt raw (dec nl))` (bytes). CRLF is detected wrongly when non-ASCII text comes before the first newline.
@@ -84,7 +84,7 @@ I've finished the inventory. Nothing was edited. Paths below are absolute under 
 
 **`/home/user/c7/src/vs/main/fs.vs:182-188`** documents that `str` drops a 0x01 lead from a byte string. It is evidence of the same hazard.
 
-## Net stack (`/home/user/c7/src/vs/net/`, all `{:vs/lang true}`)
+## Net stack (`/home/user/c7/src/vs/net/`, all language-marked)
 
 - **`bytes.vs`, the whole namespace.** Category 1. Retire it into `vs.bin` once `vs.bin` covers `of-ints`, `ints`, `slice`, `hex-at`, `zero-at?`, `read-i32le`, `u8`, `len` / `at`, and `binary?` in place of `byte-string?`.
 - **`coordinator.vs`:**
@@ -115,7 +115,7 @@ I've finished the inventory. Nothing was edited. Paths below are absolute under 
 - **`/home/user/c7/src/vs/http_server.vs:6`, `/home/user/c7/src/vs/base/http_server.vs:14-16`, `/home/user/c7/src/vs/base/http.vs:9`, `/home/user/c7/src/vs/http.vs:7`**: the `:body-b64` contract. Category 2.
 - **`/home/user/c7/src/vs/http/url.vs`**: category 3.
 
-## Toolchain (all `{:vs/lang true}`: not broken by B1; category 1, B6 work, migrate last)
+## Toolchain (all language-marked: not broken by B1; category 1, B6 work, migrate last)
 
 - **`bytes.vs` and `bake.vs`'s `;; ── bytes` section (`bake.vs:15-366`)**: byte strings, LEB128, `join-bytes`, `bytes-of-ints`. Both files must be edited together (the byte-for-byte copy rule).
 - **Module bytes:** `bake.vs:2820` emits the module as a byte string (82 join/put sites and 76 `.charCodeAt` in `bake.vs`).

@@ -1,12 +1,13 @@
 ;; vs-test-timeout: 120
-(ns clojure.attestation-lang {:vs/lang true}
+(ns clojure.attestation-lang
   ;; the launcher composes the libraries the FIRST ns form requires (vs-wasm-leg lib_chain), so they are named here
   (:require [vs.base.net.bytes] [vs.aegis.header]))
 
-;; A LANGUAGE namespace: its `=` is strict 0 (MD-1 C2: eve_seal_eq with neg 0 never decides false by an unequal seal),
-;; so a row below asks it whether two records attested in two epochs are equal — invariant H must hold in both modes
-;; (A0's ruling, 2026-10-23: eve_seal_eq / eve_val_eq answer 0 when either side is ATTESTED and the bit or the band differ).
-(defn eq [a b] (= a b))
+;; `eq` is the core's own `=`, `vs.core/=` (a LANGUAGE namespace's bare `=` until type-system unit N): strict 0
+;; (MD-1 C2: eve_seal_eq with neg 0 never decides false by an unequal seal), so a row below asks it whether two
+;; records attested in two epochs are equal — invariant H must hold in both modes (A0's ruling, 2026-10-23:
+;; eve_seal_eq / eve_val_eq answer 0 when either side is ATTESTED and the bit or the band differ).
+(defn eq [a b] (vs.core/= a b))
 
 (ns attestation-test
   (:require [clojure.test :refer [deftest is testing]]

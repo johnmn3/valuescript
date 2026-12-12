@@ -71,10 +71,12 @@ def summary(path):
 # Clojure's checked operations, not known scalars: measured, the shape-based arithmetic / compare exclusion
 # (jit_wasm.vs w5-hold-scalar-node?) does not fire in a `compile pair` — the core-name band it reads is the link's —, the literal
 # exclusion does).
-# binding_holds_shape_proof.vs is a LANGUAGE namespace (`{:vs/lang true}`): there `+` / `inc` / `*` are the core's own raw operations, so the
-# call-shape scalar exclusion fires under `compile pair` (round 3: the audit's M-2 — in a user namespace they are Clojure's checked
+# binding_holds_shape_proof.vs spells the core's own raw operations by their qualified names (`vs.core/+` `vs.core/inc` `vs.core/*`;
+# until type-system unit N it reached them bare, through the language marker on its ns form), so the call-shape scalar exclusion fires
+# under `compile pair` (round 3: the audit's M-2 — in a user namespace they are Clojure's checked
 # operations and nothing is excluded by shape). The ns is `vs.hold-shape` (round 4, N4: a language-prefixed name, no allow-list row) and a language
-# namespace's ns form has no host-call frame, so the fn modules start at index 1 (round 3's user-looking `hold-shape` had them at 2). Modules: 1 shape-loop
+# namespace's ns form had no host-call frame, so the fn modules started at index 1 (round 3's user-looking `hold-shape` had them at 2);
+# unmarked, they may move by one: this row is re-measured on unit N's L2 pair. Modules: 1 shape-loop
 # (a counter fed by `inc`: scalar-only, held nowhere), 2 shape-num (arithmetic typed raw), 3 shape-id (unary + AND unary *: the identity, both held:
 # the audit's N8 — `(* x)` had been classed a scalar, 1 hold), 4 shape-get (held).
 EXPECT = {

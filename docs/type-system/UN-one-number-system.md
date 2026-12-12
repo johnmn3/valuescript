@@ -2099,3 +2099,53 @@ edit below is static reading against the census rows
   - Checked by reading only: `w5-rung-mt` (3793), `w5-emit-as` (4917) and `w5-op` (4946) are defined above the arm.
     `d-emit-rung` takes `[cx node env target]` and returns a form, not a pair (backend.vs 788, 1702). Nothing runs
     until L2's probe pair.
+
+### N.6 items 4–6, 2026-12-12 (4:50 – 5:00 AM ET): the scripts, the docs, the tests, written on `ts/unit-n-n4`
+
+- **Batch 50.**
+  - **Item 4, the scripts that do not wait on Q2:**
+    - `scripts/check-member-arity` selects the corpus by a list (`CORPUS`, the 13 files of `toolchain/vs-build.vs`)
+      instead of the marker regex. That regex matched 10 files: compiler_utils, backend and encode carry the marker
+      after a docstring with parens, and `[^)]*` stopped there. MEASURED with `python3 -I scripts/check-member-arity`:
+      before, PASS over 10 files with 43 exactly-eight and 70 rest arms; after, PASS over 13 files with 0 offenders,
+      45 exactly-eight and 70 rest arms.
+    - The `check-compiler-lints` self-test prelude is `(ns vs.macros)`.
+    - `toolchain/chain`'s `ns_form` no longer fails a half whose ns form is unmarked.
+    - `src/repl/gen-vocab.py` names no marker (grep: 0), so it needed no edit.
+    - Held for Q2: `scripts/vs-wasm-leg` (a carried namespace keeps its declares under the marker) and `compose.vs`
+      `lang-ns-src?` [packs].
+  - **Item 5, the docs.**
+    - `docs/semantics.md` states one model. Its strings table names the byte functions. The compile refusals check
+      every namespace but a CLJS-dialect one. The 32-bit bit operations are the CLJS dialect's.
+    - `docs/abi.md`'s strings paragraph and `docs/maintenance.md`'s check-lang-marker row are reworded.
+    - The history pages (binary-native, chicory-selfhost ×3, cohost-in-vs K6, w4d's battery receipt, wave8-perf P3)
+      say "language-marked" where they spelled the marker. No sentence's meaning changed.
+    - Measured: `git grep -l` of the marker over `*.md` outside docs/type-system and docs/receipts finds 0 files.
+  - **Item 6, the tests.**
+    - `test/vs/ns_marker_{clojure_prefix,js_prefix,opt_in}_test.vs` are retired. The two prefix files' nine
+      assertions are each in `un_semantics_test.vs`, read row by row: lines 72, 77, 138, 198, 199, 163, 43, 191 and
+      187. The opt-in file pinned the marked model, which no longer exists.
+    - `merkle_eq_test`, `merkle_sorted_test` and `attestation_test` kept a marked first namespace to reach the
+      language's strict-0 `=`. Their `eq` now names it, `(vs.core/= a b)`, in an unmarked namespace.
+      MEASURED (pair 95a011ef, 4:54–4:55 AM ET): in an unmarked namespace `(vs.core/= 1 1.0)` and
+      `(vs.core/= {:a 1} {:a 1.0})` answer true, plain `=` false, and a marked namespace's `=` true for both. The
+      route is `num-full-name`'s `vs.core/` arm (analyzer.vs 20391), which answers the bare core name. The three
+      restated files, run on that pair (from 4:56 AM ET): `merkle_eq_test` `VS-TEST: files=1 pass=1 fail=0
+      walled=0`. `merkle_sorted_test` and `attestation_test` were still running at this commit; their lines go in the
+      next entry.
+    - `compile_refusals_test`'s `a-language-namespace-is-not-checked` became `no-namespace-is-exempt`: a `vs.`-named
+      context gets Clojure's refusal. verify.sh's `c8-lang-ns` became `c8-vs-ns`, a refusal.
+    - retirement-epochs' `binding_holds_shape_proof.vs` spells the core's raw rows `vs.core/+`, `vs.core/inc`,
+      `vs.core/*` and `vs.core/<` in an unmarked `vs.hold-shape`. Its EXPECT row in `binding_holds_emit.py` is
+      re-measured on L2's pair; NOT MEASURED here, since the module indexes may move by one.
+  - Comments that spelled the marker are reworded in analyzer.vs (12), macros.vs (1), check-member-arity and chain.
+    The analyzer comment on `=` records the probe above.
+  - **What still carries the marker** (`git grep -l`, outside docs/type-system, docs/receipts and the seven declared
+    exemptions): 17 files. They are the 13 corpus ns forms, `scripts/vs-wasm-leg`, `src/vs/main/compose.vs`,
+    `src/vs/toolchain/records.vs` (after the re-stamp landing, N.4.7) and `src/vs/main/front.wasm` [packs]. All of
+    them wait on Q2's answer, the landing or the packs.
+  - **Q2, the other half, measured (5:00 AM ET).** The corpus also declares 1,923 names that it does define later:
+    core 1,360, analyzer 392, jit_wasm 98, backend 44, macros 15, wasm_numtype 7, encode 4, and one each in reader,
+    runtime_abi and wasm_builder. These are forward declares (`comm -12` of the declare and def sets). Under Clojure's
+    `declare` each one makes a var that its def then binds. What they add to the `println` link is L2's gate to
+    measure; it is not measured here.

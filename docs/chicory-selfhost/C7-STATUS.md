@@ -1100,15 +1100,15 @@ STATUS — C7 seat — 2026-11-25 18:39 ET — DOM port items 1, 2, 4 green on e
 STATUS — C7 seat — 2026-11-25 19:04 ET — reagami baseline: three defects under it found and fixed (two in the analyzer, one in the browser host)
 
 - **Moved:** VS `claude/epic-gauss-plitax` `cba55c92f0` (ls-remote; zealous gets mailbox entries only). No new Coordinator reply.
-  1. `659947df98` + `587c43ac35` (record, stale 0): **mx-var-of** finds a {:vs/lang true} namespace's Var through the
+  1. `659947df98` + `587c43ac35` (record, stale 0): **mx-var-of** finds a language-marked namespace's Var through the
      var registry — such defs are never interned, so a session-loaded defmacro there was "not loaded" (cljs-thread.core's
      future / spawn / in: the reagami compile's E rows at the zealous tip and after the re-vendor alike).
   2. `885fbbcec7`: **src/term/hosts/browser/worker.js fd_pwrite** — the shipped pair imports 22 WASI functions, the browser
      host supplied 21, so instantiate refused every program in the browser.
   3. `cba55c92f0` (records harvesting): **mx-macro-ref** takes the compile's defmacro table when the Var carries no :macro
      flag (a language namespace's carry no metadata) — after (1), cljs-thread's spawn / in silently lost to the core's
-     builtins (a FutureTask; the page's `thread-dispatch: unsupported target`). Repro: two files, (ns aa.lang {:vs/lang
-     true}) (defmacro spawn …) -> the core's spawn; as a user namespace -> the library's. Proven in the running image
+     builtins (a FutureTask; the page's `thread-dispatch: unsupported target`). Repro: two files, a language-marked (ns aa.lang)
+     (defmacro spawn …) -> the core's spawn; as a user namespace -> the library's. Proven in the running image
      before the source edit.
   Also `07cbb60760` (item 6 prep): vs.cljs's "*" method and the page-global hook (records with (3)).
 - **Running:** session-start.py harvest of analyzer.vs + cljs.vs.
@@ -1269,7 +1269,7 @@ STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s
 - **Narrowed:** a verbatim copy of vs.net.remote-atom's load! throws `Wrong number of args (10)` exactly at its
   `(clojure.core/swap! (:state ra) assoc :epoch … :root-key … :value … :blocks …)` (prints before, never after). The
   same 10-argument swap! passes on a program's own atom — literals, a nil among them, before or after a namespace's
-  own swap! — so the difference is the atom: (:state ra) is made in a {:vs/lang true} namespace (vs.core/atom).
+  own swap! — so the difference is the atom: (:state ra) is made in a language-marked namespace (vs.core/atom).
 - **Running:** swap! on (:state ra) vs a fresh atom, 6 and 10 arguments, in one program.
 - **Next:** the producer (the language atom's swap! path for >8 args) → fix → net_remote_atom_test → inspect.
 - **Blocked:** none.
@@ -1279,7 +1279,7 @@ STATUS — C7 seat — 2026-11-25 23:50 ET — the remote-atom defect: a program
 - **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
 - **Measured** (one program loading vs.net.remote-atom): swap! with 6 arguments works; with 10 it throws `Wrong number
   of args (10)` on ANY atom, a fresh one too; assoc with 9 works. The same 10-argument swap! in a program that does not
-  load it works. Hypothesis under test: remote-atom — a {:vs/lang true} namespace — defines `(defn swap! [ra f & args])`,
+  load it works. Hypothesis under test: remote-atom — a language-marked namespace — defines `(defn swap! [ra f & args])`,
   and a language namespace's def is not interned as its own; it lands on the core's variadic row (prog--swap!--&),
   which only the 9+ argument calls reach.
 - **Running:** a program that only requires vs.net.remote-atom and calls swap! with 6, 8, 9, 10 arguments.
@@ -1294,7 +1294,7 @@ STATUS — C7 seat — 2026-11-26 00:05 ET — the CP21 remote-atom defect pinne
 - **The defect, measured:** a program that only requires vs.net.remote-atom: `(swap! (atom {}) assoc …)` with 6 and 8
   arguments works; 9 and 10 throw `Wrong number of args (9|10)` on any atom; reset! works; the same calls without that
   require work. swap!'s declared arity set is `2+` (core.vs:4787 ;;@arity), its exact rows stop at 8
-  (prog--swap!--2…8). vs.net.remote-atom, a {:vs/lang true} namespace, defines (defn swap! [ra f & args]). So a 9+
+  (prog--swap!--2…8). vs.net.remote-atom, a language-marked namespace, defines (defn swap! [ra f & args]). So a 9+
   call of the CORE's swap! resolves, at link time (boot.vs §5.3: (0) override rows, (0b) the core's exact row else
   spread row, (1) ground, (2) member / pair-closure row S, (3) the ONE vs.* member whose tail is S), to the library's
   swap! once it is linked. Every ra/deref (load!'s 10-argument swap!) throws; net_remote_atom_test fails on every op at
@@ -1345,7 +1345,7 @@ STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name reso
   at n, two refused → unresolved → F18b's arity error at run. With the library linked, the alias index holds two
   `swap!` (vs.core/swap!, vs.net.remote-atom/swap!), so a call that falls past (0b) is refused — that IS the error. So
   for swap! (only, and only with the library) (0b) is not taken: the open question for the unit is why — the
-  candidate is (0)/(0b)'s guard reading the library's def (a {:vs/lang true} namespace's swap!) as S's row first.
+  candidate is (0)/(0b)'s guard reading the library's def (a language-marked namespace's swap!) as S's row first.
 - **Next (CP24):** instrument $st_resolve for leaf swap! n=10 in a probe pair on CP23's builder (the sw5 program:
   `(ns sw5 (:require [vs.net.remote-atom :as ra])) (swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)`), fix the step, then
   the named tests: that program, test/vs/net_remote_atom_test.vs, sw6's spread rows unchanged.

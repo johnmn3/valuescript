@@ -72,7 +72,7 @@ refuse c8-fixed-above 75 "Can't have fixed arity function with more params than 
 refuse c8-same-arity 75 "Can't have 2 overloads with same arity" '(fn ([x] 1) ([y] 2))'
 refuse c8-two-variadic 75 "Can't have more than 1 variadic overload" '(fn ([& a] 1) ([x & b] 2))'
 prog c8-legal '[:f :v]' '(defn ok2 ([a b] :f) ([x y & xs] :v)) (println [(ok2 1 2) (ok2 1 2 3)])'
-prog c8-lang-ns ':f' '(ns lang-x {:vs/lang true}) (defn q ([x y] :f) ([x & xs] :v)) (println (q 1 2))'
+refuse c8-vs-ns 75 "Can't have fixed arity function with more params than variadic function" '(ns vs.lang-x) (defn q ([x y] :f) ([x & xs] :v))'   # unit N: no namespace is exempt
 compiles m5-cljs-dialect '(--vs-dialect "cljs") (defn c2 ([x y] :fixed) ([x & xs] :variadic))'
 # C7 / B1: every spelling of an immediately-applied closure of five or more captures is a VALID module and answers
 L='(let [a 1 b 2 c 3 d 4 e 5] '

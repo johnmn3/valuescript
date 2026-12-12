@@ -74,18 +74,16 @@
                  "(defn wl9 ([a b c d e f g h i] :nine) ([a b c d e f g h i & r] [:rest (count r)]))"]]
       (is (nil? (refusal src)) src))))
 
-(deftest a-language-namespace-is-not-checked
-  (testing "the language-namespace marker: the refusal is for user namespaces (semantics.md); the compiler's own sources are not scanned for it"
-    ;; the compile verb threads a fresh context per (ns ..) form; a program drives the pipeline with the context it built, whose attr-map
-    ;; is the marker's reader map form (analyzer-scope nsc-lang? reads it). Its text is built at run time (UN §4: no source file
-    ;; spells it). UN §3 N.6 deletes nsc-lang? and has fn-arities-error check every namespace, so this row's answer changes there.
-    (let [meta-form (jw/ir-nth (an/form-vec (rd/read-string-all (str "{:vs" "/lang true}") nil)) 0)
-          forms     (an/form-vec (rd/read-string-all "(defn q ([x y] :f) ([x & xs] :v))" nil))
-          ns        (sc/nsc-new nil)]
-      (sc/nsc-set-meta! ns meta-form)
-      (is (true? (sc/nsc-lang? ns)))
-      (is (nil? (try (an/vs-analyze (jw/ir-nth forms 0) (sc/sc-new) ns nil) nil
-                     (catch :default e (str (ex-message e)))))))))
+(deftest no-namespace-is-exempt
+  (testing "the compiler's own kind of namespace refuses the set as a user namespace does (type-system unit N, UN §3 N.6)"
+    ;; Until unit N a namespace whose ns form carried the language marker was not checked, and this row pinned that (its
+    ;; analyze answered nil). N.6 deleted the marker's reader, and fn-arities-error checks every namespace: a `vs.` name,
+    ;; the compiler's own kind, gets Clojure's refusal too.
+    (let [forms (an/form-vec (rd/read-string-all "(defn q ([x y] :f) ([x & xs] :v))" nil))
+          ns    (sc/nsc-new "vs.lang-x")]
+      (is (= "Can't have fixed arity function with more params than variadic function"
+             (try (an/vs-analyze (jw/ir-nth forms 0) (sc/sc-new) ns nil) nil
+                  (catch :default e (str (ex-message e)))))))))
 
 (deftest the-cljs-dialect-keeps-clojurescripts-contract
   (testing "(--vs-dialect \"cljs\"): ClojureScript only warns (:variadic-max-arity); its count dispatch serves the set (L12 round 5, M5)"

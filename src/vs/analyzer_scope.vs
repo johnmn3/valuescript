@@ -1219,9 +1219,10 @@
     (if (= 0 m) nil m)))
 ;; lang? — true when the (ns …) attr-map (the meta form above) carries `:vs/lang true`: the explicit marker of a LANGUAGE
 ;; namespace (vs/docs/semantics.md "Which namespaces get the language's model", L10 C1-C4). The analyzer's model routing
-;; (text-chars-ns?, user-def-meta?, num-ns?) reads this and never the namespace's name: a namespace is a language
-;; namespace because its ns form says so, so `clojure.mylib` and `js.mylib` are user namespaces unless marked. The
-;; meta form is a reader MAP form, a flat key/value walk (the keys are keyword forms: `:vs/lang` is name "lang", ns "vs").
+;; (user-def-meta? and vs-declare-lang; type-system unit N removed the others) reads this and never the namespace's
+;; name: a namespace is a language namespace because its ns form says so, so `clojure.mylib` and `js.mylib` are user
+;; namespaces unless marked. The meta form is a reader MAP form, a flat key/value walk (the keys are keyword forms:
+;; `:vs/lang` is name "lang", ns "vs").
 (defn nsc-lang? [ns]
   (let [m (nsc-meta ns)]
     (if (nil? m)

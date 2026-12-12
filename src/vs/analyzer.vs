@@ -114,7 +114,7 @@
 ;; reader, scratch speed/parse/e2e/h.vs: vanilla_1brc's fold as F5 lowers it, 500k rows, plain wasmtime, reps 4-6
 ;; interleaved, every output hash f43829e4791bc3f2): fold-ms 6,261 / 5,892 / 6,442 through the forwarder, 4,834 / 4,894
 ;; / 4,849 calling the rows — a median of -2.82 us a row, min to min -2.12. Only where nothing else can differ: any
-;; namespace but the CLJS dialect's (type-system unit N removed the {:vs/lang true} marker, so the corpus's own 2- and
+;; namespace but the CLJS dialect's (type-system unit N removed the language marker, so the corpus's own 2- and
 ;; 3-operand `subs` calls take the rows too; repl/vocab.vs calls char-subs by name, which is no call of `subs`); no with-redefs of `subs` marked in it (mark-redef-vars!,
 ;; f1-premark-redefs!), so a redef keeps reaching whatever the call reads — MEASURED on pair 756da5f9 before the route,
 ;; (with-redefs [subs (fn [& a] :redefd)] (subs "abc" 1)) answers "bc" (Clojure's answer is :redefd; the pin is
@@ -357,7 +357,7 @@
 ;; (whose numbers are JS's) compiles a float as (vs.core/rt-dbl-bits hi lo) and a LONG as
 ;; (vs.core/rt-lng-bits hi lo) — the value's bits as two int literals, the value of its own class at run time — and a
 ;; BIGF as its BIGINT literal; every other literal as itself. (Type-system unit N: the language's own namespaces take this
-;; path too; the {:vs/lang true} marker that kept their literals plain is gone.)
+;; path too; the language marker that kept their literals plain is gone.)
 ;; MEASURED before (main 3c0c9d39): (str 1.0) "1", (float? 1.0) and (integer? 1.0) true, (class 1.0) java.lang.Long,
 ;; (str 9223372036854775807) "9223372036854776000".
 (defn num-literal-node [form ns]
@@ -1972,7 +1972,7 @@
 ;; the fn — the reader keeps the form, program-runtime.wat $atm, read through reader-symbol-meta-form), then the docstring's :doc; declare
 ;; :declared; a defn adds :arglists — each arity's params — then its docstring's :doc, the leading attr-map and the
 ;; trailing one, each winning over the one before (clojure.core/defn's conj order), defn- :private. Only in a namespace
-;; whose defs carry it: the language's own namespaces (the ones marked {:vs/lang true} on their ns form — the compiler, the
+;; whose defs carry it: the language's own namespaces (those whose ns form carried the marker — the compiler, the
 ;; toolchain, the Java and Clojure shims, the CLJS runtime's shims: the marker text-chars-ns? reads) define thousands of vars no
 ;; program reads the metadata of, and a program that links a shim namespace paid for each of them (MEASURED: with the
 ;; java. / clojure. shims taken as program namespaces, a row that links java.io's shims, c0343, linked 280 more
@@ -2710,7 +2710,7 @@
 ;; params than variadic function" (named fn, defn, letfn, defmacro alike). A user namespace gets Clojure's semantics
 ;; (vs/docs/semantics.md; coordinator ruling 2026-10-14 on C8), so it refuses them the same way, at compile time, before
 ;; any param binds. The order is Clojure's: the duplicates in source order, then the fixed-above-variadic check. Every
-;; namespace is checked (type-system unit N: the language's own namespaces were exempt by the {:vs/lang true} marker until
+;; namespace is checked (type-system unit N: the language's own namespaces were exempt by the language marker until
 ;; it was removed; ARITY-SCAN over vs/src found no such set there).
 (defn fn-params-amp [pv]                         ;; the index of `&` in a param vector, -1 when none (the rest arm's required count)
   (loop [k 0]
@@ -20183,7 +20183,7 @@
     (if (and t (java-lowering? ns) (not (vs.analyzer-scope/nsc-defs-has? ns nm))) t nil)))
 
 ;; STRINGS IN CHARS at the application level (UP1 A1): in every namespace but the CLJS dialect's. Until type-system unit N
-;; the namespaces whose ns form carried {:vs/lang true} kept the byte ABI here; unit N removed the marker and rewrote
+;; the namespaces whose ns form carried the marker kept the byte ABI here; unit N removed the marker and rewrote
 ;; their sources to name the byte functions where bytes are meant (vs.core/byte-count, byte-subs, byte-index-of …; UN
 ;; §2.6), so the rule reads no marker —
 ;; `count`, `subs`, clojure.string/index-of and last-index-of are core.vs's
@@ -20252,8 +20252,10 @@
 ;; Ratio / BigDecimal / BigInt as its address (MEASURED, chain s4: (if (< 1/3 1/2) :lt :ge) :ge) — and the bit
 ;; operations, 64-bit with Clojure's operand contract where they ran on a 32-bit word and took any operand. Slice 6:
 ;; `=` and `not=` — Clojure's equality (program-runtime.wat $eqv_m strict: numbers by Numbers.equal, so (= 1 1.0)
-;; false), a user namespace's alone: the language's namespaces keep the equality their shims are written to (MEASURED,
-;; chain s5, every program `=` strict: java.lang.Double's `(= a 0)` false for 0.0, (Double/doubleToLongBits 0.0) hung)
+;; false), every namespace's but the CLJS dialect's since type-system unit N (MEASURED, chain s5, before unit N's rewrite
+;; of the shims: every program `=` strict, java.lang.Double's `(= a 0)` false for 0.0, (Double/doubleToLongBits 0.0) hung).
+;; The core's own `=` row keeps the language's equality, and `vs.core/=` names it (MEASURED 2026-12-12 4:54 AM ET, pair
+;; 95a011ef: in an unmarked namespace (vs.core/= 1 1.0) and (vs.core/= {:a 1} {:a 1.0}) true, `=` false for both)
 (defn num-cmpbit-name [nm]
   (cond (= nm "<") "vs.core/num-lt"
         (= nm "=") "vs.core/num-equals"
@@ -20325,7 +20327,7 @@
 (defn num-predicate-name [nm]
   ;; the A2 number predicates (float? double? integer? int? rational? pos-int? neg-int? nat-int?) are
   ;; dialect-free core vocabulary — clojure.core and cljs.core both carry them, and unlike the arithmetic /
-  ;; cast family they name no byte-ABI behaviour a {:vs/lang true} namespace keeps. They resolve in every
+  ;; cast family they name no byte-ABI behaviour a marked namespace kept. They resolve in every
   ;; analysis context: MEASURED on the shipped pair (02c86f56) — a namespace analyzed for the compiler's
   ;; macro environment (eve.encoding, pulled in by eve.deftype's macro support graph) died at its bare
   ;; double? with no route at all, where the same file compiled clean as a program (the vs-seat wall,
@@ -20357,7 +20359,7 @@
 ;; process compiles under one mode: there is no atom here to outlive a request, and no form or request that moves the
 ;; answer. As first built (N.2 pair 1) the mode was set from a form, (--vs-long-overflow "throw"), wherever vs-analyze
 ;; met it, so any source file could compile itself in throw mode — a per-file semantics marker of the shape of
-;; {:vs/lang true}, which is ruled never to exist. That form is now a compile error naming the flag, wherever it
+;; the language marker, which is ruled never to exist. That form is now a compile error naming the flag, wherever it
 ;; stands (ovf-refuse!): first in a file, nested, in a library, in a request.
 (defn ovf-throw? [ns]
   (and (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")) (true? (__vs-long-overflow-throw?))))
@@ -20556,7 +20558,7 @@
           (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3))
           ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE EVERY NON-`vs.` NAMESPACE'S (java-lowering?,
           ;; UN §7 Q4): a `vs.` namespace keeps the host leg's bytes. MEASURED before the marker went (2026-12-04, the suite
-          ;; at 35c8fc3e0f6): js.String — then {:vs/lang true} — took the char indexOf beside its byte subs, and (.split
+          ;; at 35c8fc3e0f6): js.String — then marked — took the char indexOf beside its byte subs, and (.split
           ;; "héllo=wörld" "=") answered ["héll" "" "wörld"] (test/cljs/js_string_test.cljs); unit N's N.4 moved the shims'
           ;; byte-indexed host spellings to the byte functions, so the arms read no marker
           ;; a String's 2-arg indexOf / lastIndexOf is the JDK's (D69): char indexes, -1 on a miss — the
@@ -22099,10 +22101,10 @@
         (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
           nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
           ;; the namespace's own map (a user namespace's interns, a carried library's publics), else the var registry
-          ;; by the qualified name: a language namespace's ({:vs/lang true}) defs are never interned, so a defmacro the
+          ;; by the qualified name: a language namespace's (a marked one) defs are never interned, so a defmacro the
           ;; session loaded there was found by neither. MEASURED before (CP21's dev image, 2026-11-25): a program
           ;; requiring cljs-thread.core — future, spawn, in — failed its compile, `the macro cljs-thread.core/future is
-          ;; not loaded`; a two-file repro, (ns aa.lang {:vs/lang true}) (defmacro twice …), the same E row, gone with
+          ;; not loaded`; a two-file repro, a marked (ns aa.lang) and (defmacro twice …), the same E row, gone with
           ;; this fallback loaded into the running image
           (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (vs.core/byte-subs qname (+ i 1))) nil)]
             (cond (not (nil? v)) v
@@ -22152,9 +22154,9 @@
                  (not (= (vs.core/byte-subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (make-list (accumulator-2 q q)))
-      ;; a defmacro of a language namespace ({:vs/lang true}): its Var carries no metadata (user-def-meta?), so no
+      ;; a defmacro of a language namespace (a marked one): its Var carries no metadata (user-def-meta?), so no
       ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
-      ;; 2026-11-25): (ns aa.lang {:vs/lang true}) (defmacro spawn …) referred and called expanded the core's spawn
+      ;; 2026-11-25): a marked (ns aa.lang), (defmacro spawn …) referred and called expanded the core's spawn
       ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
       ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
       (not (nil? (mx-lookup q))) (make-list (accumulator-2 q q))

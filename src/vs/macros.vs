@@ -6305,8 +6305,8 @@
 ;; (-agg-combine: the site's own `+`, which follows the mode by name) give there. The words are chosen where the table
 ;; opens, by (vs.core/long-overflow-mode) — the analyzer answers it for the site's namespace (analyzer.vs
 ;; num-full-name), so one expansion serves both modes and nothing here reads the compile's state. A table with no `+`
-;; field has one pair of words and no test. (A namespace still carrying {:vs/lang true} answers :wrap: its table wraps
-;; past the long range where tier 1 deopted to the marked `+`'s double and the merge trapped; the marker leaves in N.6.)
+;; field has one pair of words and no test. (Before unit N, a namespace carrying the language marker answered :wrap: its
+;; table wrapped past the long range where tier 1 deopted to the marked `+`'s double and the merge trapped.)
 (defn- -agg-wrap-ops [ops]
   (let [n (vs.form-runtime/formCount ops)]
     (-make-vector (loop [i 0

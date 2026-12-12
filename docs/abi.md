@@ -205,19 +205,18 @@ addressed by byte through the host methods: `(.-length s)` is its byte count,
 `(.charCodeAt s i)` byte `i`, `(.slice s a b)` (and `(.substring s a b)` in the language's own namespaces) the bytes from `a` to `b`, and `=` compares bytes.
 A program's own string fns read CHARS (UP1 A1, the operator's 2026-10-04 ruling: keywords, chars and strings are
 distinct types with Clojure's semantics): `seq` / `first` / `nth` / `get` of a string are chars (a char is its own value
-class, `\a`, never a one-character string; so is `.charAt` outside the `vs.` namespaces), and in a user namespace
+class, `\a`, never a one-character string; so is `.charAt` outside the `vs.` namespaces), and in every namespace but a ClojureScript one
 `count`, `subs`, `clojure.string/index-of` and `last-index-of` count, slice and index in chars — a char is a UTF-16
 unit, as Clojure's (B1: a character past the BMP is two chars, its surrogates; a lone surrogate is held as its 3-byte
 generalized UTF-8 form and `str` joins a high half with a following low half back into the character), and a byte that
 begins no well-formed sequence is a char of its own, so the chars partition the bytes and `(apply str (seq s))` is
-`s`. The language's own namespaces — the ones marked `{:vs/lang true}` on their `ns`
-form (the compiler, the toolchain under `vs.tool.`, the editor, the Java and Clojure shims, the CLJS runtime's
-JavaScript and Closure shims); the marker, never the name, selects them — keep `count` and `subs` in bytes: they are written against the byte view, and the bake's
-tools read wasm modules through them. A ClojureScript namespace (the CLJS dialect) reads them in bytes too, and its
+`s`. The language's own sources read bytes by name where they mean them (`vs.core/byte-count`, `byte-index-of`, …):
+until type-system unit N a marker on their `ns` form kept `count` and `subs` in bytes there; unit N removed it, and
+the bake's tools read wasm modules through the byte functions. A ClojureScript namespace (the CLJS dialect) reads `count` and `subs` in bytes, and its
 `(= a b)` and `(not= a b)` take a char as the one-character string of its text (ClojureScript has no char type; `case`
 compares the same way, `hash` and a set or map key do not). The host methods Java's String lacks
 stay the byte view in every namespace — `.-length`, `.charCodeAt`, `.slice` — and so do `.indexOf`, `.lastIndexOf` and
-`.substring` in the language's own; in a user namespace those three are the JDK's String methods, as Clojure's: char
+`.substring` in a `vs.` namespace (no Java lowering there); in any other namespace those three are the JDK's String methods, as Clojure's: char
 indexes (the analyzer lowers `.substring` to `vs.core/char-subs`, c6283, and 2-arg `.indexOf` / `.lastIndexOf` to
 `vs.core/prog-h-jindex-of` / `prog-h-jlast-index-of`, D69). They take a char where they take a string, as its text
 (`(.indexOf "a-b" \-)` is 1). An index pairs with its own view: `subs`, `.substring`, `clojure.string/index-of` and

@@ -5,19 +5,17 @@ program. Every rule here holds in every call shape: a direct call, a fn value, `
 
 ## Which namespaces get the language's model
 
-Two models share the compiler, and an `ns` form selects between them. A **user namespace** — any namespace whose `ns`
-form carries no marker, whatever its name (`clojure.mylib`, `js.mylib`, `veil.app` included) — gets the Clojure model
-(UP1 A1 and A2, the operator's 2026-10-04 rulings): `count`, `subs`, `clojure.string/index-of` and `last-index-of` read
+One model. Every namespace, the language's own sources included, gets the Clojure model (UP1 A1 and A2, the
+operator's 2026-10-04 rulings; type-system unit N and John's rulings of 2026-12-11): `count`, `subs`, `clojure.string/index-of` and `last-index-of` read
 chars, numbers are Clojure's tower (a ratio for `(/ 1 3)`, `(= 1 1.0)` false, `(str 1.0)` "1.0", `(integer? 1.0)`
 false) with long arithmetic that wraps unless the program is compiled to throw ([Numbers](#numbers-the-wasm-instructions-answer-then-clojures)
-below), the bit operations are 64-bit. A **language namespace** is one whose `ns`
-form carries `{:vs/lang true}` in Clojure's attr-map position, after the name and the optional docstring —
-`(ns vs.core {:vs/lang true})`, `(ns veil.app "doc" {:vs/lang true} (:require …))`. It keeps the model the compiler, the
-toolchain, the editor, the Java and Clojure shims and the CLJS runtime's shims are written against: `count` and `subs`
-in bytes, JavaScript's numbers (a division is a double, `=` compares a number with a number), the 32-bit bit operations.
-The marker is the whole rule; the namespace's name decides nothing, so a user may name a namespace `clojure.mylib` or
-`js.mylib` and gets Clojure's model. The CLJS dialect (`--vs-dialect "cljs"`) is a third, orthogonal choice and routes
-as it always has. `test/vs/ns_marker_*_test.vs` hold the contract.
+below), the bit operations are 64-bit. Where the language's own code means bytes or a 32-bit word it says so by name
+(`vs.core/byte-count`, `byte-index-of`, …; `docs/type-system/UN-one-number-system.md` §2.6). Until unit N, an `ns`
+form could carry a marker that kept JavaScript's numbers and byte strings for its namespace; unit N removed it, and no
+file carries it. A namespace's name decides how Java interop lowers: in a `vs.` namespace there is no Java lowering, so
+the JDK String methods `.indexOf`, `.lastIndexOf`, `.substring` and `.charAt` keep the host leg's byte indexes ([Strings](#strings-three-index-units)). The CLJS dialect
+(`--vs-dialect "cljs"`) is a program-wide choice and keeps ClojureScript's numbers. `un_semantics_test.vs` holds the
+contract.
 
 ## Compile-time refusals of a user namespace
 
@@ -29,7 +27,7 @@ exit code 75 (`X 2 0 <pages> <message>`):
   than 1 variadic overload`, `Can't have fixed arity function with more params than variadic function` (a fixed arm with
   more params than the rest arm's required count, whatever order the arms are written in). The sets Clojure accepts compile
   and answer as it does: `([x & xs] …) ([a] …)`, `([a b] …) ([x y & xs] …)`, `([a b c d e f g h] …) ([a b c d e f g h & r]
-  …)`. A language namespace (`{:vs/lang true}`) is not checked, and neither is a `--vs-dialect "cljs"` namespace, which keeps
+  …)`. Every namespace is checked, the language's own included, but a `--vs-dialect "cljs"` one, which keeps
   ClojureScript's contract (it warns, `:variadic-max-arity`, and its count dispatch serves the set). analyzer.vs
   `fn-arities-error`; `test/xfail/jit-backend/compile_refusals_test.vs` and `probe-arity-refusal.sh` hold the rows.
 - A call whose head is the literal `nil`, `(nil 1)` — `Can't call nil`. A literal that is not callable, `(1 2)`, and a head
@@ -223,7 +221,7 @@ section changes with the mode: the casts wrap and saturate, a division by zero t
 `un_semantics_test.vs` holds the table under each mode and `un_mode_test.vs` the keys (`test/xfail/type-system/un/`
 until the pair that carries them lands, then `test/vs/`).
 
-A language namespace (marked `{:vs/lang true}`, above) keeps its own number model until the marker is removed.
+The language's own sources take this model too (type-system unit N).
 
 ## Bit operations
 
@@ -245,14 +243,10 @@ call shape — a direct call, a fn value, `apply`, `reduce`, `partial`.
 
 `test/vs/bit_ops_test.vs` holds this contract.
 
-A language namespace (marked `{:vs/lang true}`, above) keeps ClojureScript's bit operations over its number model, a
-number an IEEE-754 double carried as a 32-bit integer when it is one (`src/vs/jit/wasm_numtype.vs`): each operand is
-read as its 32-bit word, ToInt32 — a fraction truncates toward zero, then the value wraps modulo 2³² — and the result
-is the word read as a signed 32-bit integer. A shift's count and a bit index are taken modulo 32: `(bit-shift-left 1 40)`
-answers 256, `(bit-and 4294967295 4294967295)` answers -1, `(unsigned-bit-shift-right -1 30)` answers 3. The compiler's
-own hashing and LEB128 encoding are written against these operations. There a direct call's operands are read inline and
-are not checked; a call through a fn value, `apply` or `reduce` throws `bit operation not supported for: <type>`.
-`ns_marker_opt_in_test.vs` pins the 32-bit word under the marker.
+The CLJS dialect (`--vs-dialect "cljs"`) keeps ClojureScript's bit operations: each operand is read as its 32-bit word,
+ToInt32, and the result is the word read as a signed 32-bit integer; a shift's count is taken modulo 32 (core.vs
+`prog--bit-shift-left--2` and its neighbours). Until type-system unit N the language's own namespaces took these
+operations through the marker on their ns form; they take the 64-bit operations above now.
 
 ## Transients
 
@@ -444,17 +438,17 @@ written back is the same file).
 
 | unit                                  | what reads it                                                                                                                                                                         | `"héllo"`                                                                                                                |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`, and the JDK String methods `.substring`, `.indexOf`, `.lastIndexOf`, `.charAt`, in a user namespace | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
-| **UTF-8 bytes**                       | the host methods Java's String lacks, `.-length`, `.charCodeAt`, `.slice`, in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in the language's own                         | `(.-length s)` 6, `(.slice s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é)                                    |
-| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                                                                                      | `(count s)` 6                                                                                                            |
+| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`, and the String methods `.substring`, `.indexOf`, `.lastIndexOf`, `.charAt` outside `vs.` namespaces | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
+| **UTF-8 bytes**                       | the host methods Java's String lacks, `.-length`, `.charCodeAt`, `.slice`, in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in a `vs.` namespace                          | `(.-length s)` 6, `(.slice s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é)                                    |
+| the byte functions                    | `vs.core/byte-count`, `byte-index-of` and their neighbours, in every namespace: the language's own sources name them where they mean bytes                                            | `(vs.core/byte-count s)` 6                                                                                               |
 
-**The pairing rule.** An index pairs with the view that produced it. In a user namespace the JDK String methods are
-Clojure's, so `subs`, `.substring`, `clojure.string/index-of` and `.indexOf` all count chars (the analyzer lowers
+**The pairing rule.** An index pairs with the view that produced it. Outside a `vs.` namespace the JDK String methods
+are Clojure's, so `subs`, `.substring`, `clojure.string/index-of` and `.indexOf` all count chars (the analyzer lowers
 `.substring` to `vs.core/char-subs`, c6283, and 2-arg `.indexOf` / `.lastIndexOf` to `vs.core/prog-h-jindex-of` /
 `prog-h-jlast-index-of`, D69) and every pairing of them answers Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
 byte view is the methods Java's String lacks: `.-length` and `.slice` count bytes, so `(.slice s (.indexOf s "l"))`
 mixes a char index (2) into a byte slice, which starts inside the é — on ASCII text the units coincide and the mix is
-harmless; on any other text it slices wrong, silently. In the language's own namespaces `.indexOf`,
+harmless; on any other text it slices wrong, silently. In a `vs.` namespace `.indexOf`,
 `.lastIndexOf` and `.substring` stay the host leg's bytes. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
 (`(int (nth s 0))`, as Clojure's `.charAt`). A char is a UTF-16 unit (docs/binary-native.md §3.1, B1, superseding UP1
 A1's code points): a character past the BMP is two chars, its surrogates, and a cut between them a lone surrogate, held
@@ -601,7 +595,7 @@ is handed out again only once no reader pinned on an epoch that could see it.
   (proofs (a)-(d), M3), `probe_capture.py` and `probe_child.py` (a capture survives the let's exit; a stored closure outlives its
   unit; a stored root's children are held and released; a bound closure holds its captures; the reset's rebuild), `probe_rand.py` (a 30-seed randomized property over stores, binds and churn), `frame_exec.py` (the emitter's frames RUN against the real kernel and legs: E1-E5; the real legs on a bound closure and the real reset: E6 E7),
   `test/xfail/persistence-tiers/port_direct_pin.py --hold --scan --units` (the real port's rows and legs), `binding_holds_emit.py` (the
-  emitter's sequences, and the call-shape exclusion in a language namespace), and `cross_row.py` (the same replay through the read-row
+  emitter's sequences, and the call-shape exclusion over the core's own rows, `vs.core/+` …), and `cross_row.py` (the same replay through the read-row
   guard's calls, the eviction and the reuse of an unheld region both asserted).
 - **A row's pin is retire.vs's pin token** (L04's pin window, `dfe4fd22f`): `retire_begin_read` answers the epoch mod 2^31,
   never negative once a pin was taken, so the guards' "g < 0: no pin" cannot take a live pin for none past epoch 2^31 (the

@@ -1,12 +1,13 @@
 ;; vs-test-timeout: 120
-(ns clojure.merkle-eq-lang {:vs/lang true})
+(ns clojure.merkle-eq-lang)
 
 ;; MD-1 (docs/merkle/lanes/MD-1-report-2026-10-19.md) — `=` decided by the seals where they decide, and the walk where
-;; they do not. This first namespace is a LANGUAGE namespace (named `clojure.*`, carrying the marker): its `=` is
+;; they do not. This first namespace's `eq` is the core's own `=`, `vs.core/=` (until type-system unit N it was this
+;; namespace's bare `=` under the language marker; MEASURED 2026-12-12 4:54 AM ET on pair 95a011ef, the two answer alike):
 ;; strict 0, which equates numbers across their kinds — `{:a 1}` and `{:a 1.0}` are `=` here and seal apart — so the
 ;; negative path (unequal seals answer false) never runs in it (C2). The deftests below call these.
 
-(defn eq [a b] (= a b))
+(defn eq [a b] (vs.core/= a b))
 (defn amap [n] (reduce (fn [m i] (assoc m i i)) {} (range n)))
 (defn dmap [n] (reduce (fn [m i] (assoc m i i)) {} (reverse (range n))))
 
@@ -132,7 +133,7 @@
     (is (false? (= n (conj (vec (range 40)) ##NaN))))
     (is (= z (conj (vec (range 40)) -0.0)))))
 
-;; the language's own namespaces: strict 0
+;; the core's own `=` (vs.core/=): strict 0
 (deftest strict-zero
   (is (true? (clojure.merkle-eq-lang/eq {:a 1} {:a 1.0})))
   (is (true? (clojure.merkle-eq-lang/eq [1] [1.0])))
