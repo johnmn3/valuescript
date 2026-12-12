@@ -23,7 +23,7 @@
   (cond (j/nan? x) "NaN"
         (= x j/infinity) "Infinity"
         (= x (- 0 j/infinity)) "-Infinity"
-        (>= (if (< x 0) (- 0 x) x) 1e21) (str x)
+        (>= (if (< x 0) (- 0 x) x) 1e21) (j/num->str x)
         :else
         (let [neg? (< x 0)
               ax (if neg? (- 0 x) x)
@@ -40,7 +40,7 @@
   "Number.prototype.toString(radix) of an integer (a fraction keeps base 10 — recorded)"
   [x radix]
   (if (or (nil? radix) (== radix 10) (not (== x (j/js-floor x))))
-    (str x)
+    (j/num->str x)
     (let [neg? (< x 0) n (if neg? (- 0 x) x)
           s (if (zero? n) "0"
                 (loop [n n acc ()]
@@ -52,7 +52,7 @@
 (defn to-precision
   "Number.prototype.toPrecision: `p` significant digits (fixed notation; an exponent form is not produced — recorded)"
   [x p]
-  (if (or (nil? p) (j/nan? x) (zero? x)) (str x)
+  (if (or (nil? p) (j/nan? x) (zero? x)) (j/num->str x)
       (let [ax (double (if (< x 0) (- 0 x) x))
             mag (loop [m 0 v ax] (cond (>= v 10) (recur (inc m) (/ v 10)) (< v 1) (recur (dec m) (* v 10)) :else m))
             k (max 0 (- (dec (long p)) mag))]
@@ -62,7 +62,7 @@
   {"toFixed" (fn [x & a] (to-fixed x (let [k (arg a 0)] (if (nil? k) 0 (int k)))))
    "toString" (fn [x & a] (to-radix x (arg a 0)))
    "toPrecision" (fn [x & a] (to-precision x (arg a 0)))
-   "toLocaleString" (fn [x & _] (str x))
+   "toLocaleString" (fn [x & _] (j/num->str x))
    "valueOf" (fn [x] x)})
 
 (j/register-class! "js.Number" {:super "js.Object" :methods proto-methods})
