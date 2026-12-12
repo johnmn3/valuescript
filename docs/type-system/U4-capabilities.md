@@ -544,7 +544,12 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    too. `release caps-edit <tree> <edits.edn> <by> <why>` (`toolchain/release.vs`; `rel/edit-bundle`,
    `rel/with-cap-changes`) rewrites the named caps files and appends the `:cap-changes` rows a hydrate asks for;
    no verb wrote those rows before. `rel/cap-change-refusals` now follows a chain of rows, so a machine several
-   moves behind is led through each one. Green: `release_test.vs` `a-caps-change-is-an-edit-and-its-rows`.
+   moves behind is led through each one. An edit naming `:namespaces` creates a library. The four namespaces no
+   library owns need one (eve.crypto-io, eve.xxh3, java.util.zip.CRC32, vs.base.bin), since the cut refuses an
+   unowned namespace. Green: `release_test.vs` `a-caps-change-is-an-edit-and-its-rows`.
+   The whole move is measured on a scratch copy: `widenings.edn`, then `new-libraries.edn`. `release check` is OK
+   with 179 libraries, and the census finds 0 namespaces over their caps and 0 owned by no library (the receipt,
+   "The whole move, on a scratch copy"). It is a release change, so it waits for John's authorization.
 2. **Ceiling algebra (FRONT; BUILT on the branch).** In `cap.vs`: `constraint-keys`, `*ceiling*`, `top`, `ceiling`,
    `narrow`, `within?`, `grant->ceiling`, `normal-path`, `path-admitted?`, `admit-path!` (§2.4). `cap.vs` is a row of
    `src/vs/main/front.sources`, so this step reaches main only with a front seed and packs (the coordinator's). Green,

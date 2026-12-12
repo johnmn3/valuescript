@@ -68,7 +68,8 @@ reach main alone:
 
 The fix is at the producer, the caps files: `widenings.edn` holds the 96 edits (381 capabilities), written from
 `census.txt`'s `WIDENINGS` section, one row per library. The four unowned namespaces need a caps file each, which is
-a separate decision (which library owns them).
+a separate decision (which library owns them); `new-libraries.edn` is the one-file-per-namespace reading, measured in
+"The whole move, on a scratch copy" below.
 
 Until this step nothing wrote the `:cap-changes` row a caps move needs: `rel/cap-change-refusals` checked for one and
 no verb produced it, so no caps file could move and still hydrate. Step 1 adds the writer:
@@ -116,6 +117,40 @@ Two costs the coordinator should weigh before choosing when to run it:
   2026-12-09. A refreeze empties the chain, so the move costs nothing there.
 - `RELEASE.edn` is rewritten by every cut on main. The move belongs in the landing, not on this branch; this branch
   leaves `release/` untouched.
+
+
+## The whole move, on a scratch copy (2026-12-11, 10:25–10:39 PM ET)
+
+The coordinator's order (2026-12-11 10:30 PM ET, `ts/mailbox` out/u4.md): the caps move waits for John's
+authorization, and `caps-edit` runs on scratch copies only. Until `fc58cc971`, `caps-edit` could not finish the move:
+`rel/edit-bundle` refused a library the bundle does not hold, so the four unowned namespaces had no possible home, and
+the cut refuses a record whose namespace no library owns (`release.vs:379`). Now an edit naming `:namespaces` creates
+the library. `new-libraries.edn` gives each namespace its own library, as `bootstrap-caps` gave the other 175, with the
+reach `census.txt` measured for it. `vs.base.bin` reaches nothing, so its library has no capabilities. Which library
+owns each is John's ruling; this file is the one-file-per-namespace reading. Its test,
+`bin/vs test -v test/vs/release_test.vs`: `PASS vs/release_test.vs (107 passed, 0 failed)` (10:23–10:25 PM ET).
+
+The tree: `release/` and `records/` copied to a scratch directory (6 s, 379 MB), run from its root at `fc58cc971`:
+
+```
+release caps-edit /. /widenings.edn …
+RELEASE caps-edit 0.9.5.65: 96 libraries (new 0) · capabilities added 381 removed 0 · bundle 7e6f048234e56d36 -> 81016beb23abe14b · :cap-changes rows 96
+release caps-edit /. /new-libraries.edn …
+RELEASE caps-edit 0.9.5.65: 4 libraries (new 4) · capabilities added 27 removed 0 · bundle 81016beb23abe14b -> fbb0ec6b315dfbd2 · :cap-changes rows 100
+release check /.
+RELEASE-CHECK: OK 0.9.5.65 · base 503c5facaf94d0e8 · chain 65 · caps libraries 179
+release caps-edit /. /new-libraries.edn …        (again)
+RELEASE FAIL: caps edit eve.crypto-io: an existing library's :namespaces do not move by a caps edit
+bin/vs run docs/receipts/2026-12-11-type-system-u4-step1/caps_census.vs
+CAPS-CENSUS: 113813 files · 19434 records · 179 libraries · refused 0 · namespaces over their caps 0 · dynamic mismatches 0 · namespaces owned by no library 0 · read 16815 ms · direct 60766 ms · reach 13847 ms
+NO-LIBRARY: ()
+```
+
+Exits 0, 0, 0, 1, 0. The widening reproduces the earlier run's bundle sha, `81016beb23abe14b`. 100 caps files differ
+from the tracked `release/caps` (96 changed, 4 new). The census ran 9m27s, its compile included.
+
+So the move is two `caps-edit` runs in the landing, and the census then finds nothing over caps and no unowned
+namespace. The tracked `release/` is untouched on this branch.
 
 ## The table's regeneration tool
 
