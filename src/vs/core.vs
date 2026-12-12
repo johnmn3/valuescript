@@ -198,7 +198,7 @@
 (declare -c2-assoc3 -c2-conj-vals -c2-conj2 -c2-get2 -c2-get3 -c2-hash-map0)
 (declare -c2-hash-set0 -c2-nth2 -c2-nth3 -c2-vector0 -c2-vector1 -c2-vector2)
 (declare am-assoc-arm am-dissoc-arm am-seq-arm array assoc-fallback assoc-in-at)
-(declare assoc-slab-arm async-iterable? async-to-array atom-from-ext-cid char-count child-sha)
+(declare assoc-slab-arm async-iterable? async-to-array atom-from-ext-cid char-count char-lower-case char-upper-case child-sha)
 (declare clj-to-js coll-contains-rest coll-count-rest coll-equal-rest coll-first-rest coll-get-rest)
 (declare coll-hash-set-nonstorable coll-keys-heap coll-lazy? coll-merge-nonmap coll-node-first coll-node?)
 (declare coll-nth-oob coll-nth-total coll-peek-rest coll-pop-rest coll-print-str-rest coll-print-str-symbol)
@@ -271,7 +271,7 @@
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
 (declare rt-bigf-bign rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
-(declare rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
+(declare rt-byte rt-byte-replace rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
 (declare rt-bin? rt-bin-of rt-bin-str rt-bin-len rt-bin-ubyte prog-h-bin-nth prog-h-bin-in?)   ;; B1: the binary value
 (declare rt-call3 rt-calln rt-cell-first rt-cell-rest rt-cell? rt-ch-code)
 (declare rt-ch-pr rt-char-code rt-char-of-code rt-char? rt-child-image rt-class-block-size)
@@ -285,6 +285,7 @@
 (declare rt-form? rt-gensym-next rt-hash-combine rt-hash-ordered rt-hash-unordered rt-hash-zipmap)
 (declare rt-hof-at rt-hof-len rt-hold-reset rt-ident? rt-idx rt-int)
 (declare rt-int32? rt-isint? rt-items rt-jstype rt-klist? rt-kroot?)
+(declare rt-js-add rt-js-div rt-js-mul rt-js-neg rt-js-sub)   ;; the JS model by value (program_runtime.vs jsv_*: CLJS value rows)
 (declare rt-ks-disable rt-ks-enable rt-ks-enabled rt-ks-sync rt-kstat-alloc rt-kstat-at)
 (declare rt-kstat-c15 rt-kstat-classes rt-kstat-collect rt-kstat-epoch rt-kstat-free rt-kstat-ledger)
 (declare rt-kstat-my-pages rt-kstat-owners rt-kstat-page rt-kstat-reader-units rt-kstat-retire rt-kstat-retire-count rt-kstat-retire-free)
@@ -500,7 +501,7 @@
     (if (js/Array.isArray coll)
       (let [t (.-_type coll)]
         (if (or (= t "js-map") (= t "sorted-map"))
-          (/ (alength coll) 2)
+          (quot (alength coll) 2)
           (alength coll)))
       (if (= (js-typeof coll) "string")
         (if (= (char-code-at-0 coll) 1)
@@ -1512,10 +1513,10 @@
     (frame-set-slot-int b 1 0)
     (frame-set-slot-offset b 2 a)
     (frame-set-slot-offset b 3 cname)
-    (frame-set-slot-int b 4 (bit-or kind 0))
-    (frame-set-slot-int b 5 (bit-or p 0))
-    (frame-set-slot-int b 6 (bit-or q 0))
-    (frame-set-slot-int b 7 (bit-or r 0))
+    (frame-set-slot-int b 4 (int kind))
+    (frame-set-slot-int b 5 (int p))
+    (frame-set-slot-int b 6 (int q))
+    (frame-set-slot-int b 7 (int r))
     b))
 ;; the force of a generator whose state is values: lazy-force's, with u and v captured, so the closure holds them
 (defn prog-h-gen-force [a u v] (lazy-force a))
@@ -1529,9 +1530,9 @@
     (frame-set-slot-int b 1 0)
     (frame-set-slot-offset b 2 a)
     (frame-set-slot-offset b 3 cname)
-    (frame-set-slot-int b 4 (bit-or kind 0))
-    (frame-set-slot-int b 5 (bit-or (rt-addr u) 0))   ;; u's own word (rt-addr: the word as a number), never a hold
-    (frame-set-slot-int b 6 (bit-or (rt-addr v) 0))
+    (frame-set-slot-int b 4 (int kind))
+    (frame-set-slot-int b 5 (int (rt-addr u)))   ;; u's own word (rt-addr: the word as a number), never a hold
+    (frame-set-slot-int b 6 (int (rt-addr v)))
     (frame-set-slot-int b 7 0)
     b))
 ;; O2.2 (vanilla speed unit, 2026-11-10; the chunk reader's design, speed/chunks/o22-sketch.vs): a WINDOW's carrier —
@@ -1561,10 +1562,10 @@
     (frame-set-slot-int b 1 0)
     (frame-set-slot-offset b 2 a)
     (frame-set-slot-offset b 3 cname)
-    (frame-set-slot-int b 4 (bit-or kind 0))
-    (frame-set-slot-int b 5 (bit-or (rt-addr u) 0))   ;; u's own word (rt-addr: the word as a number), never a hold
-    (frame-set-slot-int b 6 (bit-or p 0))
-    (frame-set-slot-int b 7 (bit-or q 0))
+    (frame-set-slot-int b 4 (int kind))
+    (frame-set-slot-int b 5 (int (rt-addr u)))   ;; u's own word (rt-addr: the word as a number), never a hold
+    (frame-set-slot-int b 6 (int p))
+    (frame-set-slot-int b 7 (int q))
     b))
 
 ;; the cell `cons` builds onto a delayed tail: a CONS frame with a third
@@ -4212,7 +4213,7 @@
           (-hostless-wall "count"
             "a deftype needs its backing-map offset and an hmCount over it, and a transient needs its class state")))
       (if (js/Array.isArray coll)
-        (if (coll-jsmap-tagged? coll) (/ (alength coll) 2) (alength coll))
+        (if (coll-jsmap-tagged? coll) (quot (alength coll) 2) (alength coll))
         (if (= (js-typeof coll) "string")
           (if (= (char-code-at-0 coll) 1)
             (throw (prog-h-throwable "java.lang.UnsupportedOperationException" "count: can't apply to symbol"))
@@ -4881,10 +4882,10 @@
 
 ;; numbers — the rows `inc` `dec` `+` `-` `*` `max` `min` `mod` `rem` `quot` `int` `long` and the predicates
 ;; `zero?` `pos?` `neg?` (+ the pre-pass spellings `number-zero?` `number-positive?` `number-negative?`) `odd?` `even?`
-(defn prog--inc [x] (+ (rt-num x) 1))
-(defn prog--dec [x] (- (rt-num x) 1))
+(defn prog--inc [x] (rt-js-add (rt-num x) 1))
+(defn prog--dec [x] (rt-js-sub (rt-num x) 1))
 (defn prog--identity [x] x)
-(defn prog--zero? [x] (if (= (rt-num x) 0) true false))
+(defn prog--zero? [x] (if (num-zero? (rt-num x)) true false))
 (defn prog--pos? [x] (if (> (rt-num x) 0) true false))
 (defn prog--neg? [x] (if (< (rt-num x) 0) true false))
 (defn prog--number-zero? [x] (prog--zero? x))
@@ -4892,12 +4893,12 @@
 (defn prog--number-negative? [x] (prog--neg? x))
 (defn prog--+--0 [] 0)
 (defn prog--+--1 [a] (prog-h-num-cast a))
-(defn prog--+--2 [a b] (+ (rt-num a) (rt-num b)))
+(defn prog--+--2 [a b] (rt-js-add (rt-num a) (rt-num b)))
 (defn prog--*--0 [] 1)
 (defn prog--*--1 [a] (prog-h-num-cast a))
-(defn prog--*--2 [a b] (* (rt-num a) (rt-num b)))
-(defn prog-----1 [a] (- (rt-num a)))
-(defn prog-----2 [a b] (- (rt-num a) (rt-num b)))
+(defn prog--*--2 [a b] (rt-js-mul (rt-num a) (rt-num b)))
+(defn prog-----1 [a] (rt-js-neg (rt-num a)))
+(defn prog-----2 [a b] (rt-js-sub (rt-num a) (rt-num b)))
 (defn prog--max--2 [a b]
   ;; NaN wins (Clojure's Numbers.max over doubles: Math.max)
   (let [x (rt-num a) y (rt-num b)]
@@ -4925,13 +4926,13 @@
 ;; (prog-h-quot-finite, UP1 B3)
 (defn prog--mod--2 [a b]
   (let [n (rt-num a) d (rt-num b)]
-    (if (= d 0) (prog-h-div0) (- n (* d (prog-h-quot-finite (rt-floor-div n d)))))))
+    (if (num-zero? d) (prog-h-div0) (rt-js-sub n (rt-js-mul d (prog-h-quot-finite (rt-floor-div n d)))))))
 (defn prog--rem--2 [a b]
   (let [n (rt-num a) d (rt-num b)]
-    (if (= d 0) (prog-h-div0) (- n (* d (prog-h-quot-finite (rt-trunc-div n d)))))))
+    (if (num-zero? d) (prog-h-div0) (rt-js-sub n (rt-js-mul d (prog-h-quot-finite (rt-trunc-div n d)))))))
 (defn prog--quot--2 [a b]
   (let [d (rt-num b)]
-    (if (= d 0) (prog-h-div0) (prog-h-quot-finite (rt-trunc-div (rt-num a) d)))))
+    (if (num-zero? d) (prog-h-div0) (prog-h-quot-finite (rt-trunc-div (rt-num a) d)))))
 ;; int / long: Clojure's coercion of a number, truncated toward zero; of a CHARACTER (its own value class, UP1 A1 —
 ;; program-runtime.wat 'chlf') its code point (Clojure's `(int \B)` is 66); a one-character string still reads as
 ;; its character's code point. Without the char arm, `(int (nth s 1))` and `(int \B)` would trap in `prog:rt-trunc`
@@ -6325,13 +6326,17 @@
 ;; a fraction truncates, then the value wraps mod 2^32) and the op runs on the word, so a call through a row — a value,
 ;; `apply`, `reduce`, `partial` — answers what the inline op answers: `(apply bit-or [0x80000000 1])` and
 ;; `(bit-or 0x80000000 1)` are both -2147483647. A shift takes its count mod 32; `unsigned-bit-shift-right` answers the
-;; shifted word read signed. A non-number operand throws. `bit-and` `bit-or` `bit-xor` and `bit-and-not` take two or
-;; more operands, folded left (to eight in a call; `apply` takes any count), and fewer is the arity error
+;; shifted word read signed. A non-number operand throws. The word is spelled so it reads the same under either number
+;; model (UN §2.6): a double truncates (`long`, inside the long range), the low 32 bits read signed are the shift pair
+;; `(bit-shift-right (bit-shift-left w 32) 32)`, a shift count is `(bit-and n 31)`, and a shift that can leave the
+;; word is wrapped back by the same pair; `bit-and` `bit-or` `bit-xor` of two words is a word already. `bit-and`
+;; `bit-or` `bit-xor` and `bit-and-not` take two or more operands, folded left (to eight in a call; `apply` takes any
+;; count), and fewer is the arity error
 (defn prog-h-bit-num [x]
   (if (rt-bigint? x)
     (throw (prog-h-throwable "java.lang.IllegalArgumentException" (str "bit operation not supported for: " (prog--type--1 x))))
     (if (rt-num? x)
-      x
+      (bit-shift-right (bit-shift-left (long x) 32) 32)
       (if (rt-nil? x)
         (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))    ;; the JVM's, for nil (UP1 A3)
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" (str "bit operation not supported for: " (prog--type--1 x))))))))
@@ -6341,9 +6346,10 @@
 (defn prog--bit-xor--2 [a b] (bit-xor (prog-h-bit-num a) (prog-h-bit-num b)))
 (defn prog--bit-and-not--2 [a b] (bit-and (prog-h-bit-num a) (bit-xor (prog-h-bit-num b) -1)))
 (defn prog--bit-not--1 [a] (bit-xor (prog-h-bit-num a) -1))
-(defn prog--bit-shift-left--2 [a n] (bit-shift-left (prog-h-bit-num a) (prog-h-bit-num n)))
-(defn prog--bit-shift-right--2 [a n] (bit-shift-right (prog-h-bit-num a) (prog-h-bit-num n)))
-(defn prog--unsigned-bit-shift-right--2 [a n] (unsigned-bit-shift-right (prog-h-bit-num a) (prog-h-bit-num n)))
+(defn prog--bit-shift-left--2 [a n] (bit-shift-right (bit-shift-left (bit-shift-left (prog-h-bit-num a) (bit-and (prog-h-bit-num n) 31)) 32) 32))
+(defn prog--bit-shift-right--2 [a n] (bit-shift-right (prog-h-bit-num a) (bit-and (prog-h-bit-num n) 31)))
+(defn prog--unsigned-bit-shift-right--2 [a n]
+  (bit-shift-right (bit-shift-left (unsigned-bit-shift-right (bit-and (prog-h-bit-num a) 0xFFFFFFFF) (bit-and (prog-h-bit-num n) 31)) 32) 32))
 (defn prog--bit-and--0 [] (prog-h-bit-arity "bit-and" 0))
 (defn prog--bit-and--1 [a] (prog-h-bit-arity "bit-and" 1))
 (defn prog--bit-and--3 [a b c] (prog--bit-and--2 (prog--bit-and--2 a b) c))
@@ -6391,14 +6397,14 @@
 ;; VALUES (`(sort > xs)`, `(apply < xs)`): the emitter inlines a call, a value needs a row to reach (measured without
 ;; one: `(defn app2 [f a b] (f a b)) (app2 > 3 1)` trapped). `compare` is the runtime's one comparator ($pcompare),
 ;; defined once with the sorted collections below.
-(defn prog--abs--1 [x] (let [n (rt-num x)] (if (< n 0) (- n) n)))
+(defn prog--abs--1 [x] (let [n (rt-num x)] (if (< n 0) (rt-js-neg n) n)))
 (defn prog--<--2 [a b] (< (rt-num a) (rt-num b)))
 (defn prog-->--2 [a b] (> (rt-num a) (rt-num b)))
 (defn prog--<=--2 [a b] (<= (rt-num a) (rt-num b)))
 (defn prog-->=--2 [a b] (>= (rt-num a) (rt-num b)))
 ;; `bit-test` `bit-set` `bit-clear` `bit-flip` — bit n of x's 32-bit word, n read mod 32 as the shifts read it:
 ;; `(bit-set x n)` is `(bit-or x (bit-shift-left 1 n))` in every call shape
-(defn prog-h-bit-of [n] (bit-shift-left 1 (prog-h-bit-num n)))
+(defn prog-h-bit-of [n] (bit-shift-right (bit-shift-left (bit-shift-left 1 (bit-and (prog-h-bit-num n) 31)) 32) 32))
 (defn prog--bit-test--2 [x n] (if (= (bit-and (prog-h-bit-num x) (prog-h-bit-of n)) 0) false true))
 (defn prog--bit-set--2 [x n] (bit-or (prog-h-bit-num x) (prog-h-bit-of n)))
 (defn prog--bit-clear--2 [x n] (bit-and (prog-h-bit-num x) (bit-xor (prog-h-bit-of n) -1)))
@@ -9142,7 +9148,7 @@
 (defn prog-h-sr-op2 [k a b]
   (if (< k 5)
     (if (= k 0) (prog--max--2 a b) (if (= k 1) (prog--min--2 a b) (if (= k 2) (prog-----2 a b)
-      (if (= k 3) (prog--*--2 a b) (/ (rt-num a) (rt-num b))))))
+      (if (= k 3) (prog--*--2 a b) (rt-js-div (rt-num a) (rt-num b))))))
     (if (= k 5) (prog--bit-and--2 a b) (if (= k 6) (prog--bit-or--2 a b) (if (= k 7) (prog--bit-xor--2 a b)
       (if (= k 8) (prog--bit-and--2 a (prog--bit-not--1 b)) (if (= k 9) (prog--disj--2 a b) (prog--dissoc--2 a b))))))))
 ;; the left fold of v from its first item through the 2-arg row k (one item: the item)
@@ -9252,7 +9258,7 @@
 (defn prog--min--& [v] (prog-h-sr-fold v 1))
 (defn prog-----& [v] (if (< (rt-vcount v) 2) (prog-----1 (rt-seqat v 1 0)) (prog-h-sr-fold v 2)))
 (defn prog--*--& [v] (if (< (rt-vcount v) 1) 1 (prog-h-sr-fold v 3)))
-(defn prog------& [v] (if (< (rt-vcount v) 2) (/ 1 (rt-num (rt-seqat v 1 0))) (prog-h-sr-fold v 4)))
+(defn prog------& [v] (if (< (rt-vcount v) 2) (rt-js-div 1 (rt-num (rt-seqat v 1 0))) (prog-h-sr-fold v 4)))
 (defn prog--bit-and--& [v] (prog-h-sr-fold v 5))
 (defn prog--bit-or--& [v] (prog-h-sr-fold v 6))
 (defn prog--bit-xor--& [v] (prog-h-sr-fold v 7))
@@ -13780,7 +13786,7 @@
     (if (rt-bin? x) (rt-bin-len x)   ;; a binary's byte count (B1)
     (if (prog-h-ea? x)
       (prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
-      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count x))))))   ;; a LineRange's line count (c-speed Unit 1)
+      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (rt-count x))))))   ;; a LineRange's line count (c-speed Unit 1)
 ;; subs is one body per arity, the names a program link reads for the analyzer's `vs.core/char-subs` (boot.wat
 ;; $st_pfind, step (0b)): the core keeps a single-arity member, so a two-arity defn served (subs s b) and tripped
 ;; (subs s b e) — MEASURED on the first slice-3 builder (ed9b2078): `(subs "abc" 1 2)` RUN-TRIP vs.core/char-subs
@@ -15039,7 +15045,7 @@
         (rt-nil)))))
 (defn prog-h-hexdigit? [c] (if (if (>= c 48) (<= c 57) false) true (if (if (>= c 97) (<= c 102) false) true (if (>= c 65) (<= c 70) false))))
 (defn prog-h-hexval [c] (if (<= c 57) (- c 48) (if (>= c 97) (- c 87) (- c 55))))
-(defn prog-h-fmt-lower [s] (clojure.string/lower-case s))
+(defn prog-h-fmt-lower [s] (char-lower-case s))
 ;; #uuid's default data reader (clojure.uuid/default-uuid-reader): (UUID/fromString form) — a string parse-uuid
 ;; refuses is IllegalArgumentException "Invalid UUID string: <s>", a non-string RuntimeException "#uuid data not a
 ;; string". MEASURED before (UP1 finish, bake 16): (clojure.edn/read-string "#uuid \"not-a-uuid\"") read #uuid
@@ -15862,7 +15868,7 @@
     (if (> k 0)
       (if (prog-h-fmt-has? f 1) (rt-scat s (prog-h-fmt-rep " " k)) (rt-scat (prog-h-fmt-rep " " k) s))
       s)))
-(defn prog-h-fmt-upper [s] (clojure.string/upper-case s))
+(defn prog-h-fmt-upper [s] (char-upper-case s))
 ;; print(String): truncated to the precision, upper-cased for an upper-case conversion, justified
 (defn prog-h-fmt-text [s f w p]
   (let [t (if (if (>= p 0) (> (rt-text-count s) p) false) (rt-text-subs3 s 0 p) s)]
@@ -15890,10 +15896,10 @@
 (defn prog-h-fmt-double-hash [v]
   (if (rt-nan? v)
     2146959360
-    (let [neg (if (< v 0) true (if (= v 0) (rt-str-byte? (rt-str1 v) 0 45) false))
+    (let [neg (if (< v 0) true (if (num-zero? v) (rt-str-byte? (rt-str1 v) 0 45) false))
           a (if neg (- 0 v) v)
           ;; the biased exponent and the 52-bit fraction
-          ef (if (= a 0)
+          ef (if (num-zero? a)
                (let [o (rt-accnew)] (rt-accpush o 0) (rt-accpush o 0) o)
                (if (rt-finite? a)
                  (if (< a 2.2250738585072014e-308)
@@ -16019,7 +16025,7 @@
               d (- l (* lq b))
               hq (rt-floor-div h b)
               hr (- h (* hq b))]
-          (recur hq (+ lq (* hr (if (= k 4) 268435456.0 536870912.0))) (rt-scat (rt-ssub "0123456789abcdef" d (+ d 1)) out)))))))
+          (recur hq (+ lq (* hr (if (= k 4) 268435456 536870912))) (rt-scat (rt-ssub "0123456789abcdef" d (+ d 1)) out)))))))
 ;; leadingSign / trailingSign
 (defn prog-h-fmt-lead [f neg]
   (if neg (if (prog-h-fmt-has? f 64) "(" "-") (if (prog-h-fmt-has? f 4) "+" (if (prog-h-fmt-has? f 8) " " ""))))
@@ -16167,7 +16173,7 @@
   (cond
     (rt-nan? v) (prog-h-fmt-justify (if (prog-h-fmt-has? f 256) "NAN" "NaN") f w)
     :else
-    (let [neg (if (< v 0) true (if (= v 0) (rt-str-byte? (rt-str1 v) 0 45) false))
+    (let [neg (if (< v 0) true (if (num-zero? v) (rt-str-byte? (rt-str1 v) 0 45) false))
           a (if (< v 0) (- 0 v) (if neg 0 v))
           lead (prog-h-fmt-lead f neg)]
       (if (rt-finite? a)
@@ -16181,15 +16187,15 @@
     (cond
       (= c 101)
         (let [prec (if (< p 0) 6 p)
-              r (if (= a 0) (prog-h-fmt-zero-dig) (let [d (prog-h-fmt-digits a)] (prog-h-fmt-round (prog-h-fmt-sp d 0) (prog-h-fmt-sp d 1) (+ prec 1))))
+              r (if (num-zero? a) (prog-h-fmt-zero-dig) (let [d (prog-h-fmt-digits a)] (prog-h-fmt-round (prog-h-fmt-sp d 0) (prog-h-fmt-sp d 1) (+ prec 1))))
               m0 (prog-h-fmt-zeros (prog-h-fmt-fill-sci (prog-h-fmt-sp r 0) prec) prec)
               m (if (if (prog-h-fmt-has? f 2) (= prec 0) false) (rt-scat m0 ".") m0)
-              ex (if (= a 0) "+00" (prog-h-fmt-exp-str (prog-h-fmt-sp r 1)))
+              ex (if (num-zero? a) "+00" (prog-h-fmt-exp-str (prog-h-fmt-sp r 1)))
               nw (if (< w 0) w (prog-h-fmt-adjw (- w (+ (rt-strlen ex) 1)) f neg))]
           (rt-scat (rt-scat (prog-h-fmt-magnitude lead m f nw) (if (prog-h-fmt-has? f 256) "E" "e")) ex))
       (= c 102)
         (let [prec (if (< p 0) 6 p)
-              r (if (= a 0) (prog-h-fmt-zero-dig) (let [d (prog-h-fmt-digits a)] (prog-h-fmt-round (prog-h-fmt-sp d 0) (prog-h-fmt-sp d 1) (+ (prog-h-fmt-sp d 1) prec))))
+              r (if (num-zero? a) (prog-h-fmt-zero-dig) (let [d (prog-h-fmt-digits a)] (prog-h-fmt-round (prog-h-fmt-sp d 0) (prog-h-fmt-sp d 1) (+ (prog-h-fmt-sp d 1) prec))))
               m0 (prog-h-fmt-zeros (prog-h-fmt-fill-dec (prog-h-fmt-sp r 0) (prog-h-fmt-sp r 1) prec) prec)
               m (if (if (prog-h-fmt-has? f 2) (= prec 0) false) (rt-scat m0 ".") m0)]
           (prog-h-fmt-magnitude lead m f (prog-h-fmt-adjw w f neg)))
@@ -16197,7 +16203,7 @@
         ;; %g: precision 0 is 1; rounded to that many significant digits, scientific when the rounded value is
         ;; below 10^-4 or at least 10^precision, else fixed with precision - (its exponent + 1) decimals
         (let [prec (if (< p 0) 6 (if (= p 0) 1 p))]
-          (if (= a 0)
+          (if (num-zero? a)
             (let [m0 (prog-h-fmt-zeros "0" (- prec 1))
                   m (if (if (prog-h-fmt-has? f 2) (= prec 1) false) (rt-scat m0 ".") m0)]
               (prog-h-fmt-magnitude lead m f (prog-h-fmt-adjw w f neg)))
@@ -16228,24 +16234,24 @@
     (rt-scat (rt-scat (rt-scat lead pfx) (rt-scat zs (if up (prog-h-fmt-upper mant) mant)))
              (rt-scat (if up "P" "p") (rt-ssub-r s (+ pi 1) 0)))))
 (defn prog-h-fmt-hexdbl [a prec]
-  (if (= a 0)
+  (if (num-zero? a)
     "0.0p0"
     (let [sub (< a 2.2250738585072014e-308)
           ;; normalize: m in [1, 2) and a = m x 2^e (a subnormal scaled up by 2^54 first, its exponent read back -54)
           a1 (if sub (prog-h-fmt-scale a 54) a)
           e0 (prog-h-fmt-binexp a1)
           m (prog-h-fmt-scale a1 (- 0 e0))
-          frac (* (- m 1) 4503599627370496)]
+          frac (num-long (* (- m 1) 4503599627370496))]
       (if (if (= prec 0) true (>= prec 13))
         ;; Double.toHexString: 13 hex digits of the fraction, trailing zeros dropped (one kept)
         (if sub
-          (rt-scat (rt-scat "0." (prog-h-fmt-hex13 (prog-h-fmt-scale a 1074))) "p-1022")
+          (rt-scat (rt-scat "0." (prog-h-fmt-hex13 (num-long (prog-h-fmt-scale a 1074)))) "p-1022")
           (rt-scat (rt-scat "1." (prog-h-fmt-hex13 frac)) (rt-scat "p" (rt-str1 e0))))
         ;; rounded to prec hex digits, half to even on the dropped bits
         (let [sh (prog-h-fmt-pow2 (- 52 (* 4 prec)))
               q (rt-floor-div frac sh)
               r (- frac (* q sh))
-              half (/ sh 2)
+              half (quot sh 2)
               q1 (if (if (> r half) true (if (= r half) (= (prog--rem--2 q 2) 1) false)) (+ q 1) q)
               carry (>= q1 (prog-h-fmt-pow2 (* 4 prec)))
               e1 (if carry (+ e0 1) e0)
@@ -16371,7 +16377,7 @@
   (rt-call3 (rt-var-find " vs-invoke") o m (if (rt-nil? a) (rt-vec0) (rt-vconj (rt-vec0) a))))
 (defn prog-h-fmt-utc [ms]
   (let [days (rt-floor-div ms 86400000)
-        msd (- ms (* days 86400000.0))
+        msd (- ms (* days 86400000))
         ;; civil from days (H. Hinnant): the year, month and day of the days-th day after 1970-01-01
         z (+ days 719468)
         era (rt-floor-div z 146097)
@@ -16881,7 +16887,7 @@
             (rt-accpush o c)
             (recur (+ i (rt-strlen c))))
           (do (rt-accpush o rr) (prog-h-cs-acc-str o)))))
-    (clojure.string/replace s m r)))
+    (rt-byte-replace s m r)))
 ;; last-index-of s x from in CHARS — the 3-arity body of the routed name vs.core/char-last-index-of (its `;;@arity` row
 ;; declares 2,3), as prog--vs-core--char-index-of--3 serves index-of: the char index from counts chars (past the end
 ;; reads the whole string, a negative one finds nothing), the answer too
@@ -20816,7 +20822,7 @@
 ;; (binding [*print-level* 1] (pprint {:a {:b 1}})) prints {#}, as on the JVM), *print-namespace-maps* lifts a map's
 ;; namespace; a record prints as its map (pprint-map lifts none). Anything else prints as pr prints it.
 ;; A doc is a string, or a block [prefix suffix items sep flat] — flat its one-line text.
-(defn prog-h-pp-w [s] (count s))
+(defn prog-h-pp-w [s] (char-count s))
 (defn prog-h-pp-block [pre suf items sep]
   (let [n (rt-vcount items)
         flat (loop [i 0 acc pre]
@@ -21954,7 +21960,7 @@
       (if (= s "IPersistentList") true (= s "PersistentList")) "list"
       (if (= s "ISeq") true (if (= s "LazySeq") true (if (= s "Cons") true (= s "ASeq")))) "seq"
       (= s "Pattern") "regexp"
-      :else (clojure.string/lower-case s))))
+      :else (char-lower-case s))))
 (defn prog-h-proto-supers [x]
   (let [own (cond
               (= (rt-typed-kind x) 1) ["clojure.lang.IRecord" "clojure.lang.IPersistentMap" "clojure.lang.Associative"
@@ -22900,7 +22906,7 @@
 (defn prog--count--1 [x]
   (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
     (if (rt-nil? f)
-      (let [x (prog-h-jview x)] (if (rt-bin? x) (rt-bin-len x) (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x))))))))
+      (let [x (prog-h-jview x)] (if (rt-bin? x) (rt-bin-len x) (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (rt-count x))))))))
       (rt-call1 f x))))   ;; a Counted deftype: its own count, as RT.count calls .count()
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 

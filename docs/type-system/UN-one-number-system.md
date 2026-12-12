@@ -1948,3 +1948,71 @@ edit below is static reading against the census rows
     covers `vs-form-to-string` (hashed into a form's gensym tag, `mx-gensym-form!`) and the closure CID's `(str w)` of
     a quoted number.
   - The census's 11 `print` rows all print longs. No corpus site found prints a double the corpus computed.
+- **Batch 47** (`core.vs`, plus two kernel-port edits that L2's probe pair builds with the corpus):
+  - **The 32-bit bit rows** (`prog--bit-and--2` … `prog--bit-flip--2`, through `prog-h-bit-num` and `prog-h-bit-of`).
+    They serve a call through a value (`apply`, `reduce`, `partial`) from a CLJS-dialect namespace and promise
+    ClojureScript's 32-bit words. Unmarked, their `bit-and` would be the 64-bit `num-band`.
+    - `prog-h-bit-num` now answers the operand's word: `(long x)`, then the shift pair. `bit-and`, `bit-or` and `bit-xor`
+      of two words are already a word.
+    - A shift count is `(bit-and n 31)`. The left shift is wrapped back by the pair. `unsigned-bit-shift-right` shifts
+      `(bit-and w 0xFFFFFFFF)` and reads the result signed, as the row's comment promises.
+    - No definition is added: the core set keeps these names (`toolchain/core-set.tsv`, `keep vs.core/prog-h-bit-num`
+      and `prog-h-bit-of`).
+  - The lazy-seq generators' slot stores `(bit-or kind 0)` and the like are `(int kind)`. The rung types `(int x)` of a
+    long as a long (ops 32/33 in `w5-rung-call-mt`), as it types the bit door. So the frame-store arm recommended above
+    serves both spellings alike.
+  - `(/ (alength coll) 2)` twice is `quot`: a js-map array holds key-value pairs, so its length is even.
+  - **Found: three text self-routes.** In an unmarked namespace, `text-core-name` and `text-full-name` route `count` and
+    `clojure.string/replace` (and the rest) to `vs.core/char-*`. `vs.core` defines those functions and calls the plain
+    names inside them, so once its marker drops:
+    - `char-count`'s last arm `(count x)` and `prog--count--1`'s last arm would route back to `char-count`: an
+      infinite recursion for any value that is not text. Both now call `rt-count`, the ground row `$cnt`
+      (`program_runtime.vs` `f1074`). That is what the marked `(count x)` compiled to (the emitter's `u.f1` row
+      `["u.f1" "count" "cnt"]`).
+    - `char-replace`'s fallback `(clojure.string/replace s m r)` would call itself. The byte row's one export name,
+      `prog:clojure.string/replace`, is the name routing now takes away. **Kernel-port edit:** `program_runtime.vs`
+      exports the same row again as `prog:vs.core/rt-byte-replace` (`re_byte_replace`), and `char-replace` calls it.
+    - `prog-h-fmt-lower`, `prog-h-fmt-upper` and `prog-h-proto-class-key` now name `char-lower-case` /
+      `char-upper-case`, and `prog-h-pp-w` names `char-count`. The answers change for non-ASCII text only, to the JDK's:
+      format's upper-case conversions map every letter, and pprint's width counts chars. Named for the landing.
+  - **Found: CLJS's value arithmetic needs the JS model.** In an unmarked namespace, a number name routes to the
+    `num-*` rows "in call position and as values alike" (`num-core-name`). So after N.6 only CLJS-dialect namespaces
+    reach these rows, whose inline ops keep the JS model (`num-ns?`): `prog--+--2`, `prog--*--2`, `prog-----1`,
+    `prog-----2`, `prog--inc`, `prog--dec`, `prog--abs--1`, `prog--mod--2`, `prog--rem--2`, and the `/` of
+    `prog-h-sr-op2` and `prog------&`. They were compiled in that model while `core.vs` carried the marker.
+    MEASURED on pair 95a011ef (4:32:32 – 4:33:07 AM ET), the rows' bodies in a marked and an unmarked namespace:
+
+    | the row's body over | marked namespace | unmarked namespace |
+    | --- | --- | --- |
+    | `+` of 2.5 and 2.5 | `5` | (not reached) |
+    | `*` of 2^32 and 2^32 | `18446744073709552000` | threw "integer overflow" (wraps to 0 once L1 lands) |
+    | `+` of 2^53 and 1 | `9007199254740992` | (not reached) |
+    | `/` of 1 and 3 · `/` of 6 and 3 | `0.3333333333333333` · `2` | (not reached) |
+
+    No unmarked spelling makes the JS model's number: an unmarked FLOAT64 box, which reads as a Long when it is
+    integral (`program_runtime.vs`, the A2 slice 2 comment). `(+ (double a) b)` makes a Double, which prints `5.0`.
+    **Kernel-port edit:** five rows, `prog:vs.core/rt-js-add`, `-sub`, `-mul`, `-div` and `-neg` (`jsv_*`). Each boxes
+    the f64 operation with `runtime_box_f64`, as the emitter's JS-model arithmetic does (its unary minus is
+    `f64.neg`, `jit_wasm.vs` `0x9a`). The rows above call them, and `core.vs` declares them.
+  - **Found: `=` of a Double and a long literal.** Clojure's `=` is false across the two classes. The census's `eq`
+    class lists only float-literal operands and `/` results, so these were found by reading:
+    - `prog--zero?` and the zero-divisor tests of `mod`, `rem` and `quot` use `num-zero?` (the kernel's sign test,
+      true of 0, 0.0 and -0.0).
+    - In format, `prog-h-fmt-double-hash`, `prog-h-fmt-float`, `prog-h-fmt-decfloat` and `prog-h-fmt-hexdbl` use
+      `num-zero?`. Without it, `%h` of -0.0 would answer 0 where the JDK answers -2147483648.
+    - `prog-h-fmt-bits64` (`%x` and `%o` of a long) recurred its low half as `(+ lq (* hr 268435456.0))`, a Double, so
+      `(= l 0)` never held: an infinite loop without the marker. The multipliers are now the integer literals 2^28 and
+      2^29.
+    - `prog-h-fmt-utc`: `(* days 86400000)`, so the time of day is a long.
+    - `prog-h-fmt-hexdbl` (`%a`) hands the fraction and a subnormal's significand to the digit loop
+      (`prog-h-fmt-radix`), whose `(= u 0)` and string index need integers. Each is now `num-long`, and `(/ sh 2)` is
+      `quot`.
+  - **Left as is, by reading:**
+    - `to-number-decimal`: no caller in the tree (`grep -rn`).
+    - The `.charAt` host legs: a `vs.` namespace keeps the host leg (`java-lowering?` is false there).
+    - The index splits `(bit-and q 4095)` / `(bit-shift-right q 12)`, the mmap and kstat byte reads, and the binary
+      search's midpoint.
+    - The range checks against ±9.223372036854776E18, the time comparisons, and `prog-h-rand-double`: double
+      arithmetic in both models.
+  - Nothing in this batch is measured beyond the probe above. The rows' answers wait for the L2 probe pair, which
+    builds the kernel port with the corpus.
