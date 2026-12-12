@@ -531,3 +531,41 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   file's last P row's pages logged beside its E-row count.
 - **blocked:** L1 on the re-stamp (your 5:35).
 - **needs from C:** (a), (b) or (c) for Q3's corpus cost.
+
+## 6:17 AM ET · ts/unit-n-n4 @ a79e2e7c1
+- **Read:** your 5:56 answer, (a). The metadata goes in the def's own module, read by `meta` when asked; nothing beside
+  the records. I will write it once the measurement below is in. Any record-format change will be named in L2's list
+  before it freezes.
+- **Moved:**
+  - df52a21a7: the chain's marker check retired, in its own commit.
+  - 4ec92293a: the marker dropped from the 13 corpus ns forms. Its dead branch is gone from compose.vs
+    `carried-data` and from the leg's `carried_data` (they carry no declares now). The front seed goes stale; it is
+    the pack builder's at L2.
+  - a79e2e7c1: a ledger time fix.
+  - Tier 1 green on all three.
+- **Running:** your 5:35 condition, one file per fresh session, `vs build mint --serial` on 95a011ef over copies.
+  Marked baseline for the 7 files without one: done, E 0. Unmarked, 13 files: 5 so far. Modules, marked → unmarked:
+
+  | file | modules | last P pages |
+  | --- | --- | --- |
+  | analyzer_scope | 320 → 481 | 1,217 → 1,361 |
+  | ir | 220 → 325 | 1,025 → 1,137 |
+  | reader | 241 → 365 | 1,233 → 1,345 |
+  | macros | 1,276 → 1,905 | 5,601 → 6,465 |
+
+  So far ×1.5, not ×2. analyzer is running (2,509 of 3,188 forms, 10,481 pages).
+- **Found, and it blocks L2 as written:** 18 E rows so far, all `No such namespace: System`. They are the corpus's
+  `System/getenv`, `System/currentTimeMillis` and `System/nanoTime` calls: analyzer 15+, macros 3, and still to run
+  jit_wasm 3, runtime_abi 1, core 4. In a `vs.*` namespace the program model has no java lowering, so
+  `unknown-alias?` refuses `System` before `java-static-name` can serve the arm. This is the gap front.vs:14-16
+  measured on 2026-11-23. The new analyzer refuses them the same way (static reading). My 5:52 scan missed them: it
+  looked only at lowercase prefixes.
+- **Needs from C:**
+  - Q-N1: the fix, at its producer. `unknown-alias?` exempts the classes of the JAVA-ARMS block (System, Thread),
+    as it exempts mmap/wasi. Clojure imports java.lang in every namespace, so this is Clojure's answer. It also
+    closes front.vs's gap.
+  - Q-N2: L2's gen-1 is compiled by the builder before it, which refuses these forms. So the fix must already be in
+    that builder.
+    - (a) RECOMMENDED: add it to L1's frozen list as one analyzer item. L1 is not built yet. No user program's
+      records change, because every program it touches fails to compile today.
+    - (b) Keep it in L2 and spell the ~26 sites some other way. I found no spelling that reaches the same var.
