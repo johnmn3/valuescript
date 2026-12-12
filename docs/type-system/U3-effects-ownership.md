@@ -156,7 +156,13 @@ two writes account for 81 (`rt-acc-set` 42, `rt-struct-set-mut` 39); `rt-struct-
 below the cut, with 7 and 6 text calls (about 8 and 7 at §22's 1.156). So the fall is about 96 (at least 94, at most
 145), less what other names rise: core.vs about 4,753 → 4,657. reader.vs, macros.vs and analyzer.vs make no call to
 the five (macros.vs's two mentions are in comments), so they do not move. The effect row's and the summary's names
-are unchanged.
+are unchanged. Measured in the dev-image session (receipt §23, 10:49:22–10:57:48 PM ET): core.vs 4,753 → 4,666, a
+fall of 87, under the stated floor (the expectation was high by 9). The two writes read 81 → 0 and `rt-struct-shape`
+6 → 0. `rt-struct-alloc-t` read 0 before: the scan driver registers a `declare`'s first name only, so its calls
+resolved through F1's verdict roster, not as unknown calls (receipt §23). The other three files unchanged; entries
+holding `any` 2,436 → 2,431, "pure" 385 → 386; the three test files' 218 assertions pass, the constructor's
+`effect 2 alloc` · `own 2 c,c -> fresh` among them. The section is analyzer.vs:7550-9652, so a line this spec cites
+past :7549 now sits 2,103 lines lower.
 
 ## 0. The unit
 
@@ -601,6 +607,7 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54. core.vs,
      105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291. core.vs, 112 → 147 (receipt
      §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
+     core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator

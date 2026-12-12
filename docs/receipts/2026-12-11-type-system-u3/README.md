@@ -1044,3 +1044,66 @@ compile; the section exactly as in the tree, lines 7550–9633, 213 forms, plus 
 `flat-map?` 32 and `prog-h-reduced?` 26, core.vs `defn`s (:18809, :7538); `prog-h-cast-error` 27 (:16563);
 `rt-atom-meta-get` 32 (above); `cons-cell` 28 and `vs-pr-str` 26, whose bindings were not read. Everything past the
 printed list is 32 calls a name or fewer.
+
+## 23. A sixth batch: the in-place slot write (classes 28 and 29) and the struct allocators
+
+Source only, as §17 to §22. The spec's 10:47 PM ET amendment held the expected delta before the source edit.
+
+| class | names | the kernel body read |
+|---|---|---|
+| 28 | `rt-struct-set-mut` | :91529 → `$sst_put`: field i of s written in place by its type code (an int32, a float64, a boolean, a ref slot after the tally's hold), s answered; an index past the shape traps (partiality) |
+| 29 | `rt-acc-set` | :30224: a builder's slot i set to x in place, x answered ("a transducer run's per-stage state, a builder no other value holds"); an index past the length is refused with an ArrayIndexOutOfBounds (partiality, as `nth` out of range, §2.1) |
+| 6 | `rt-struct-alloc`, `rt-struct-alloc-t` | :91460 → `kernel/struct_alloc`, :91813 → the same with the type's word @+4 and the layout @+8: a new struct, its header only (rule 12: the builder writes every field) |
+| 1 | `rt-struct-shape` | :91462: `cbox_i32` of the shape |
+
+**The reading.** §2.2 says a borrowed argument may have "cells reached from it" written, and that a value written into
+a cell is shared even when the cell is reached from a borrowed parameter. A slot written in place on an argument the
+callee does not return is such a cell. So classes 28 and 29 share one arm (analyzer.vs, before class 18). It writes a
+cell of argument 1 (`eo-cell!` "w") and stores argument 3 in it, as class 13 (`reset!`) stores (`eo-store!`): the
+value is held by the block when the frame built the block (`eo-frame-cell?`, "a cell (or any block) the frame
+built, whole"), and is shared otherwise. Class 28 answers argument 1, class 29 the stored value. `eo-cell!` on a
+block the frame built only flags it as written (analyzer.vs:7946-7948), and `eo-settle!` makes the write an effect
+only when the block escapes. So a generated constructor reads as F1's gate reads it (analyzer.vs:7131-7137): an
+allocation, its writes masked, its fields consumed into a fresh result.
+
+The rows and pins are in `468a083df`. `3a4479221` renamed the constructor pin's leaf from `mk` to `ctor` before any
+run: leaf-sums already defines `mk` (the symbol builder, pinned above it). This section and `session-roster152.txt`
+are the check.
+
+**The session check** (`session-roster152.txt`; one fresh session, 10:49:22–10:57:48 PM ET, rc 0, 506 s, no native
+compile; the section exactly as in the tree, lines 7550–9652, 213 forms, plus §10's shims and `eo6.vs`):
+
+- effect rows 13 deftests / 179 assertions (the roster's 48), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **218 passed, 0 failed**, no E row.
+- The three new assertions were written before the run and held as written:
+  - `(vs.core/rt-struct-set-mut s i v)` is `effect 3 write-cell w:p0` · `own 3 c,b,s -> alias:0`: the write goes
+    through the first parameter, the struct is answered (consumed), and the stored value is shared;
+  - `(vs.core/rt-acc-set b i x)` is `effect 3 write-cell w:p0` · `own 3 b,b,s -> alias:2`;
+  - the constructor `(let [s (vs.core/rt-struct-alloc-t 7 0 0 0)] (vs.core/rt-struct-set-mut s 0 a)
+    (vs.core/rt-struct-set-mut s 1 b) s)` is `effect 2 alloc` · `own 2 c,c -> fresh`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 147 → 152 rows | 4,753 → **4,666** | 936 → 933 | 2,436 → **2,431** of 2,837 | 385 → **386** |
+| reader.vs, macros.vs, analyzer.vs (§22's) | 151, 170, 4,429: unchanged | 78, 72, 619 | 54, 435, 1,006 | 24, 197, 446 |
+
+- **The names, counted exactly** (`eo-unk-count`, before → after): `rt-struct-set-mut` 39 → 0, `rt-acc-set` 42 → 0,
+  `rt-struct-shape` 6 → 0, `rt-struct-alloc-t` 0 → 0, `rt-struct-alloc` 0 → 0 (`rt-atom-meta-get`, not a row, 32 →
+  32). The fall of 87 is exactly 81 + 6; no other name moved.
+- **Against the expectation, core.vs fell by less than expected** (about 96, "at least 94"): it fell by 87, below
+  the stated floor. The expectation was high by 9, and its floor rested on a wrong premise: that each text call of
+  `rt-struct-alloc-t` (7) was read as an unknown call. None was. The cause was read from the source, not isolated by
+  a run. The scan driver (`eo4b.vs`'s `eo-scan-def-name`, scratch) registers one name per top-level form, and for a
+  `declare` that is its first symbol. core.vs:353 is `(declare rt-struct-alloc-t rt-struct-set-mut …)`, so
+  `rt-struct-alloc-t` was a name of `vs.core` in the scan. Its calls resolved as `vs.core/rt-struct-alloc-t`
+  (`f1-qname`) through `eo-user-call` to `eo-var-verdict` (analyzer.vs:8613), which F1's roster answers "pure": a
+  block of unknown kind holding the arguments, not an unknown call. `rt-struct-set-mut`, the declare's second
+  symbol, was not registered, took the bare path, and counted 39. This is a property of the scratch driver, not of
+  the product: a compile defines every declared name. The row changes `rt-struct-alloc-t`'s reading from that
+  unknown-kind block to class 6's fresh block, which the unknown count does not see.
+- The scan's "top" column fell 470 → 466.
+
+**Where core.vs stands.** Of the 4,666 left, the printed top 30 is §20's list less the two writes, with their
+reasons. Every name past the printed list has 32 calls or fewer.
