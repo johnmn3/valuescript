@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/ir-node-field
 source src/vs/jit_wasm.vs
-span sha256:05b1ec5d38e82e3340d70fa7f11d3736af4d5033fa9611ab5dc7d7b02257b090 2350
-module fn fn.wasm sha256:9d45f2ec8856c68ffb063977befa547bd4695e973937dc2f89d7879868996cb7 8125 kind=1
+span sha256:768a827f920f9b5ab93509ae2029dbbc70ab311559bf5ce8dfb2164102e31e91 2352
+module fn fn.wasm sha256:5db1f1b0d62907d1edc45a8d9a8d1bac6972ca9322ac3070b138e8b313390d4f 8252 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "value"
 leaf fn 2 "kind"
@@ -37,4 +37,4 @@ leaf fn 30 "catches"
 leaf fn 31 "finally"
 leaf fn 32 "classId"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

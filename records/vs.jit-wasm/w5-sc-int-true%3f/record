@@ -6,4 +6,4 @@ module fn fn.wasm sha256:e90cab3bf359ddccd4b8f2c769a91b91f8e7e2a75d360c6ce5c0ce4
 leaf fn 0 "vs.jit-wasm/w5-rung-test?"
 leaf fn 1 "vs.jit-wasm/w5-rung-intfold?"
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

@@ -7,7 +7,6 @@ dec
 nil?
 not
 nth
-vs.core/rt-drop-own
 vs.jit-wasm/bind-init
 vs.jit-wasm/ir-body
 vs.jit-wasm/w5-rng-add

@@ -1,4 +1,3 @@
-vs.core/rt-drop-own
 vs.jit-wasm/ir-body
 vs.jit-wasm/param-count
 vs.jit-wasm/w5-emit-as

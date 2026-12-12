@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-acc-attempt
 source src/vs/jit_wasm.vs
 span sha256:68cf760ce00fcc4442009aff5cb06225cf7e0bd120b2367c129ca978f9ba994d 1096
-module fn fn.wasm sha256:7007f42a7ab0de9115d5907deed6690f1be90c66931a42898c590b940f8fd5e2 5081 kind=1
+module fn fn.wasm sha256:7ed7ee3b16cb779a42a3ffd2af28945154ec53e788b839b001f0dc776bcaf2dc 5045 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rng-loop-trips"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -18,7 +18,6 @@ leaf fn 11 "greater-or-equal"
 leaf fn 12 "vs.jit-wasm/w5-rng-add-feeds"
 leaf fn 13 "nth"
 leaf fn 14 "vs.jit-wasm/w5-rng-add"
-leaf fn 15 "vs.core/rt-drop-own"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rng-max
@@ -27,4 +26,4 @@ inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-pow10
 inline vs.jit-wasm/w5-rng-within?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
