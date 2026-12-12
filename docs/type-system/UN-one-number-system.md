@@ -1501,3 +1501,27 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
    `un_semantics_test`, `un_mode_test`, each again with `--long-overflow throw`; `bin/vs test pscr_agg_test`.
 2. `mode_keys.vs` (its two commands are in its header).
 3. `bin/vs bench test/perf/scoreboard/num_rows.clj`, against N.0's board, the gap to the JVM first.
+
+### N.2 the probe pair, 2026-12-11 (8:05 PM ET –): main's harvest fix merged, the one pair built
+
+- **The merge** (coordinator, ~8:05 PM ET: "Stop waiting for main: merge the fix now"). `git fetch origin
+  claude/brave-babbage-fnyrq0` → `73bbd6d735a`; `118cc688a50` (origin/main) is its ancestor and
+  `git log --oneline 118cc688a50..FETCH_HEAD` shows exactly `ef85e5f0046` (the harvest fix), `4329607cdf1` (its
+  records) and `73bbd6d735a` (the landed pair). `git merge --no-edit FETCH_HEAD` into `ts/unit-n`: no conflict, merge
+  commit `45982a3f0`, pushed. `sha256sum src/vs/kernel/wasm/valuescript.wasm` starts `f4717ea8c7e38ecb`. `boot.vs`
+  carries both this lane's `ovf_word_p` / `ovf_mark` and the fix's `ses_bare_defn_p` / `ses_span_ins`.
+- **The first launches on the new compiler** (the installed engine pack is the previous compiler's; `vs upgrade` not
+  run, as ruled). The box had restarted just before (uptime 2 min at 8:02 PM ET); files and caches survived.
+  - `bin/vs -e '(+ 1 2 3)'`, 8:03:05 PM ET: printed `6`, rc 0, **2.6 s** wall. It said "building this commit's fast
+    evaluator in the background"; that build took the prebuilt `eval-any/snap.wasm` (the dump the size it was baked
+    for), built `snap.so` + `snap.img` and published at 8:03:13 PM ET (its log's `native check (+ 1 2): 3`).
+  - `bin/vs run` of a two-line program, 8:03:20 → 8:12:59 PM ET: printed `42`, rc 0, **579.0 s** wall. The native
+    engine compiled the new pair's dev image (`valuescript-dev.wasm`, `vs-aot --build` from 8:03:24 PM ET) and the
+    builder (`valuescript.wasm`, sha memo at 8:08:08 PM ET), each once, with up to three `cc-wasm` compiles side by
+    side on this 4-core box (seen in `ps` at 8:03:57 and 8:04:47 PM ET). The split between the two is inferred from
+    file times, not timed one by one: about 288 s before the builder's sha memo (8:08:08 PM ET) and 291 s after it.
+    This is the one extra cost the coordinator named; it is not repeated while the pair stands.
+- **The build**: `bin/vs build --link /home/user/un-work/p1` on `45982a3f0`, alone, in the background, logged
+  (`.work/n2/build-link-p1.log`), from 8:13:52 PM ET. Its stale set (8:21:28 PM ET) is the one `--plan` read before the
+  merge: 112 records in 7 files (corpus `analyzer.vs` 7, `core.vs` 26, `jit_wasm.vs` 38, `macros.vs` 3,
+  `wasm/backend.vs` 17; kernel `boot.vs` 3, `program_runtime.vs` 18) — the merge added none.
