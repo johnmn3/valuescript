@@ -8251,6 +8251,19 @@
 ;;     place, v stored there, s answered) · 29 — rt-acc-set (a builder's slot written in place, x stored there, x
 ;;     answered; an index past the length is refused: partiality). A generated constructor (alloc, then a set per
 ;;     field, then the struct) reads as F1's gate reads it (f1-qverdict): the frame's own block, written and answered.
+;; The seventh batch: 1 — the box_bool tests rt-vec-in? (an index below vec_count), rt-finite? ($isfin_raw), rt-bool?,
+;;     rt-float?, rt-int32?, rt-mfn?, rt-xf? (a tag word), rt-regex? ($rgxp), rt-ns? ($nspp), rt-seqview? ($seqp),
+;;     rt-map-entry? ($mentp), rt-bin? ($binp), rt-long? ($lngp), rt-cons? ($cons_listp), rt-vfn? ($vfnp), rt-tuple?
+;;     ($tupp), rt-array-map? ($aord_live), rt-same? (identity); the readers rt-ch-code, rt-bin-len, rt-xf-kind (a
+;;     word read; a refused cast is partiality), rt-trunc-div ($cpnum of the quotient), rt-str-find-last
+;;     ($cs_find_last), rt-isint? ($isint), rt-fc ($fc, scope-form-count's body); type-byte (an intern-table leaf: its
+;;     ground row binds $k7tb, a type byte read) and vs.core's bare alength (its ground row binds $alen: $len_any, a
+;;     count; a value with none is refused, as `count`'s) · 2 — vs.core's bare aget (its ground row binds $aget1: an
+;;     element of a builder, a form or a vector, nil past the end), rt-fnth ($fnth, form-nth's body), rt-xf-arg (the
+;;     descriptor's argument slot), rt-ns-name (the namespace's name slot) · 3 — rt-map-entry ($ment: a new entry
+;;     holding k and v) · 6 — rt-sorted-map0 / rt-sorted-set0 ($khm0, its flag byte set) · 16 — rt-volatile-new (a new
+;;     volatile whose slot holds its argument, as rt-atom-new). aget and alength are keyed vs.core/: a program's aget is
+;;     core.vs's prog--aget--2, not the ground row.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8277,7 +8290,8 @@
         (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
         (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
         (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
-        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")) 1
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
+        (= nm "type-byte")) 1
     (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
         (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
         (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
@@ -8296,10 +8310,19 @@
         (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
         (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
         (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
-    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")) 3
+    (or (= nm "vs.core/rt-vec-in?") (= nm "vs.core/rt-finite?") (= nm "vs.core/rt-bool?") (= nm "vs.core/rt-float?")
+        (= nm "vs.core/rt-int32?") (= nm "vs.core/rt-mfn?") (= nm "vs.core/rt-regex?") (= nm "vs.core/rt-ns?")
+        (= nm "vs.core/rt-xf?") (= nm "vs.core/rt-seqview?") (= nm "vs.core/rt-map-entry?") (= nm "vs.core/rt-bin?")
+        (= nm "vs.core/rt-long?") (= nm "vs.core/rt-cons?") (= nm "vs.core/rt-vfn?") (= nm "vs.core/rt-tuple?")
+        (= nm "vs.core/rt-array-map?") (= nm "vs.core/rt-same?") (= nm "vs.core/rt-ch-code") (= nm "vs.core/rt-trunc-div")
+        (= nm "vs.core/rt-bin-len") (= nm "vs.core/rt-xf-kind") (= nm "vs.core/rt-str-find-last")
+        (= nm "vs.core/rt-isint?") (= nm "vs.core/rt-fc") (= nm "vs.core/alength")) 1
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
+        (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
-        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest")) 2
+        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest") (= nm "vs.core/aget")
+        (= nm "vs.core/rt-fnth") (= nm "vs.core/rt-xf-arg") (= nm "vs.core/rt-ns-name")) 2
     (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
         (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
         (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
@@ -8312,9 +8335,9 @@
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
         (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
-        (= nm "vs.core/rt-struct-alloc-t")) 6
+        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")) 6
     (= nm "vs.core/rt-atom-peek") 12
-    (= nm "vs.core/rt-atom-new") 16
+    (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     (= nm "vs.reader/make-reader") 16
     (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
