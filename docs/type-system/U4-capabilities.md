@@ -591,9 +591,11 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
      - `top` builds its map with `(into {} …)` over every capability. It is a `def`, so it runs when the namespace
        loads, not at a call.
      - `ceiling`, `refine-meet`, `narrow` and `grant->ceiling` build theirs with `into {}` or `assoc`.
-   - `cap.vs` is also a front source (`src/vs/main/front.sources`). Whether the trap applies to the front's linked
-     code is not measured. If it does, the landing that first links step 2's `cap.vs` into the front must carry
-     `-c2-assoc3`, or `top` traps when the front loads `vs.cap`.
+   - `cap.vs` is also a front source (`src/vs/main/front.sources`). The front does not need the fix. The
+     coordinator measured on the shipped pair at 7:02 AM ET (`ts/mailbox` out/u4.md): an ordinary program that
+     builds a 34-entry map by assoc prints 34, and `(assoc [1 2 3] 1 :x)` prints `[1 :x 3]`. The trap is only in
+     code linked into the builder as members, and the front is a program.
+   - `-c2-assoc3` is the coordinator's next unit after the re-stamp landing (L1).
    - So step 3's change list starts from a tree that carries `-c2-assoc3`. If that fix has not landed when units 1
      and 3 do, step 3 rebuilds those maps another way first.
    - Step 3's probe pair runs the step 2 tests as member code. That is the check that closes this.
