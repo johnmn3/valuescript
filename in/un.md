@@ -417,3 +417,37 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
 - Blocked: L1 (the re-stamp landing); the probe option of 4:28 does not fit me, because N.6 edits jit_wasm.vs.
 - Needs from C: nothing new. One FYI for L2's change list: it now carries two kernel-port edits in program_runtime.vs
   (rt-byte-replace, rt-js-*). Both are in the N.6 ledger's batch 47.
+
+## 4:53 AM ET · ts/unit-n-n4 @ 30c868cd2
+- step: N.6 item 2 (the analyzer's marker readers) and item 3 (the frame-store arm) are written; item 4 is begun.
+- moved:
+  - 8edce7d1b, batch 48 (TIER1 GREEN):
+    - `text-chars-ns?` is deleted; its five readers now test only the CLJS dialect.
+    - `num-ns?` is `(not (cljs-lowering? ns))` (Q1).
+    - `fn-arities-error` checks every namespace.
+    - `gd-site?` and the four Java string arms keep only `java-lowering?` (Q4).
+  - 30c868cd2, batch 49 (TIER1 GREEN): `frame-set-slot-int` of a rung long (`w5-rung-mt` 0xF2) is now
+    `i32.wrap_i64` and a plain store, in both twins, per your 4:28 ruling.
+  - Uncommitted: `check-member-arity` now selects the 13 corpus files from a list. Its marker regex matched only 10;
+    compiler_utils, backend and encode carry the marker after a docstring with parens, and were missed. Measured:
+    before, PASS over 10 files with 43 exactly-eight; after, PASS over 13 files with 0 offenders and 45 exactly-eight.
+    Also uncommitted: the `check-compiler-lints` prelude is unmarked, and `toolchain/chain`'s marker fatal is dropped.
+- running: nothing.
+- blocked: L1 and L2 builds are held; main has no re-stamp landing yet.
+- needs from C (two questions, one recommendation each; the measurements are in the ledger, N.6 item 2):
+  1. **Q2.** The spec says the analyzer resolves a link-served name "from the link's own registry (the `;;@arity`
+     rows)". Measured: the corpus declares 594 names it never defines (core 555, analyzer 25, analyzer_scope 4,
+     jit_wasm 6, backend 2, runtime_abi 2), and 0 of core's 555 are `;;@arity` names. They are kernel `prog:` exports
+     (`rt-*`, `num-*`) and `.unresolved-callees` stubs. The link's table is opened once per link (boot.vs `st_open`),
+     so analysis cannot ask it today. The two ways:
+     - (a) Spell each such name qualified (`vs.core/rt-js-add`) and delete its declare. The qualified arm makes the
+       same var node (analyzer.vs 216–234), and there is no kernel change. Cost: 9,829 bare sites in core.vs
+       (a token count), rewritten mechanically.
+     - (b) Add a kernel export, `__vs-link-serves?`, that `unresolved-served?` consults. That is a boot.vs change in
+       the probe pair, and it answers from the compiling pair's table. The stubs would still need (a).
+
+     I recommend (a). Is that OK?
+  2. **Q3.** "Built lazily from the record when `meta` asks" exists only for `{:ns :name}` (core.vs `meta`).
+     `:arglists` and `:doc` have only `user-def-meta?`'s eager path, which cost c0343 124 → 248 ms when the shims
+     took it. I recommend every namespace takes the eager path, with c0343 measured at L2 as the gate. If c0343 grows,
+     the lazy builder is new work, priced before it is written. Is that OK?
