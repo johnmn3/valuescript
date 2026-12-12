@@ -145,7 +145,7 @@
       (imp+ "u" "d3" 5) (imp+ "u" "d4" 6) (imp+ "u" "tr" 1) (imp+ "u" "d5" 7) (imp+ "u" "d6" 8) (imp+ "k" "vc" 0)
       (imp+ "k" "vj" 3) (imp+ "u" "m1" 3) (imp+ "u" "mp" 4)))
 
-(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw-slots d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps)
+(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps)
 
 (defn- loop-form
   "w5-loop-open … end over a tail-walked body: `(wasm/loop L :- T body)` — the emitter writes `loop (result T)` for
@@ -364,9 +364,9 @@
             cxf (and sc rec? (jw/w5-fn-cx? mb env0 (jw/-vcount ps)))
             env (jw/w5-fn-sc-env-for mb env0 sc cxf pslots ps (jw/ir-body irfn))   ;; THE LAZY MARK: d-sc-open below decides alike
             ;; THE INSTANCES (U2 step 4): the def's typed signatures; THE RAW INSTANCE watches the rung body's walk for the
-            ;; guarded longs' slots when a signature qualifies (d-typed-raw-slots), and reuses its parts (gp)
+            ;; guarded longs' slots when a signature qualifies (jw/w5-typed-raw-slots-of), and reuses its parts (gp)
             ts (jw/w5-typed-def-sigs irfn)
-            rs (d-typed-raw-slots env ts)
+            rs (jw/w5-typed-raw-slots-of env ts)
             gp (if (and (not rec?) (jw/w5-guarded? env)) (d-guarded-parts cx irfn env rs) nil)
             body0 (cond
                     rec?
@@ -2105,17 +2105,9 @@
 ;; long, raw, when the sig's result is long and the body walks as a rung long (walked again at 0xF2, under the watch); else
 ;; tag 1 and the body's host offset. An instance stays the boxing adapter (jit_wasm.vs w5-emit-typed-instance) when its
 ;; sig does not qualify (jw/w5-typed-raw-slots) or the rung body reads a guarded long parameter as its boxed argument (the
-;; watch noted it), which an instance does not have. Under the bytes route (VS_UNI_FRAME=bytes) every instance is the
-;; adapter. The forms go to vs.wasm.encode/write-uni-module! in the module's trailing `(wasm/typed sigs raws)` part.
-
-(defn d-typed-raw-slots
-  "the guarded long parameters' slots when any of the sigs qualifies for a raw instance (they are the same set for every
-   sig that does: the frame's guarded longs), else nil"
-  [env ts]
-  (loop [k 0]
-    (if (< k (count ts))
-      (let [s (jw/w5-typed-raw-slots env (nth ts k))] (if (some? s) s (recur (inc k))))
-      nil)))
+;; watch noted it), which an instance does not have. The forms go to vs.wasm.encode/write-uni-module! in the module's
+;; trailing `(wasm/typed sigs raws)` part. The byte route's twin (VS_UNI_FRAME=bytes) is jit_wasm.vs w5-emit-raw-instance,
+;; which writes each instance's entry and rewinds a 0xF2 walk the watch noted (this route drops its forms).
 
 (defn d-typed-raw
   "sig's raw instance, [body tag] — body the instance's function body form ($entry's let over it when it has locals), tag

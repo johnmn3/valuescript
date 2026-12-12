@@ -270,8 +270,9 @@
 ;; written by the mb-* writers at the end of this file. EVERY writer stores
 ;; `(bit-or x 0)`, so an absent key reads the default (-1 / the slot itself)
 ;; and a present key its int32.
-;; THE RAW INSTANCE'S WATCH (type-system U2 step 4, §2.2 (c)): while the backend walks a guarded frame's rung body for its
-;; typed instances (w5-typed-raw-watch!, the guarded long parameters' slots), a read of a watched slot through windex or
+;; THE RAW INSTANCE'S WATCH (type-system U2 step 4, §2.2 (c)): while a uni frame walks a guarded frame's rung body for its
+;; typed instances (w5-typed-raw-watch!, the guarded long parameters' slots: the backend's d-guarded-parts and d-typed-raw, the
+;; byte route's w5-emit-guarded and w5-emit-raw-instance), a read of a watched slot through windex or
 ;; local-windex is noted. Those are the reads of a parameter as its boxed argument: a guarded parameter's read at a rung
 ;; target is its i64 alias (w5-rung-local-index), never these. The walk's output is unchanged. A raw instance holds a long
 ;; parameter at i64 and has no boxed argument, so a noted read keeps that instance the boxing adapter
@@ -3564,6 +3565,14 @@
           s)))))
 (defn w5-typed-raw-watch! [slots] (reset! w5-typed-raw-watch (if (nil? slots) nil [slots false])) nil)
 (defn w5-typed-raw-noted? [] (let [w (deref w5-typed-raw-watch)] (if (nil? w) false (nth w 1))))
+;; the watched slots of a frame with signatures ts: the first sig's w5-typed-raw-slots that is not nil (every sig that qualifies
+;; answers the same set, the frame's guarded longs), else nil — both routes' (vs.wasm.backend uni-module, runtime_abi.vs
+;; wuni-module-for-bytes)
+(defn w5-typed-raw-slots-of [env ts]
+  (loop [k 0]
+    (if (< k (count ts))
+      (let [s (w5-typed-raw-slots env (nth ts k))] (if (some? s) s (recur (inc k))))
+      nil)))
 
 ;; the op a vs.core call names (0 none): 1 add 2 sub 3 mul · 4 inc 5 dec · 6 uadd 7 usub 8 umul · 9 uinc 10 udec · 11 lt 12 gt 13 le 14 ge ·
 ;; 15 equals 16 not-equals · 17 zero? 18 pos? 19 neg? 20 even? 21 odd? · 22 band 23 bor 24 bxor 25 bandn 26 shl 27 shr 28 ushr 29 bnot
@@ -5129,8 +5138,8 @@
 ;; i32; a double r.bf then vs.core/num-double; an any as it is), `call $entry`, its handle the payload (a long's
 ;; i64.extend_i32_u, a double's f64.reinterpret_i64 of that). So it answers what $entry answers, tag 1, in every frame that
 ;; imports r.bi / r.bf at 0 / 1 and u.d1 / u.d2 at 10 / 11 (wext, wxc, uni). Not under the ^:unboxed claim's refusal: the
-;; adapter is the entry's, not the body's. The raw rung body (tag 0 for a scalar) is a later step. The entry: a 5-byte size,
-;; no locals
+;; adapter is the entry's, not the body's. In a guarded uni frame THE RAW INSTANCE takes its place where the sig qualifies
+;; (vs.wasm.backend d-typed-raw; the byte route's w5-emit-raw-instance). The entry: a 5-byte size, no locals
 (defn w5-emit-typed-instance [mb sig efi]
   (let [ps (nth sig 0) r (nth sig 1) n (count ps)
         sp (vs.jit.wasm-builder/wasm-buffer-length mb)]
@@ -7585,19 +7594,24 @@
         (recur (inc i) (inc s) kk)))))
 (defn w5-guard-remap-off [mb]
   (when (.-_wbSlab mb) (frame-set-slot-offset mb 39 nil)))
-;; the guarded frame's body: the test, then the rung body (aliases set, the local range remapped) or the boxed body — each a host offset
-(defn w5-emit-guarded [mb fn env]
+;; the guarded frame's body: the test, then the rung body (aliases set, the local range remapped) or the boxed body — each a host offset.
+;; The rung body is walked under THE RAW INSTANCE'S WATCH of slots (nil: no watch; w5-typed-raw-watch!) and the answer is whether it
+;; read a watched parameter as its boxed argument (vs.wasm.backend d-guarded-parts' noted, its twin)
+(defn w5-emit-guarded [mb fn env slots]
   (let [body (ir-body fn) mask (w5-guard-mask env)]
     (w5-emit-guard-test mb mask (w5-guard-smask env) (w5-guard-amask env) (w5-guard-dmask env))
     (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-guard-unbox mb mask)
     (w5-guard-remap-on mb (param-count fn) (w5-guard-k env))
+    (w5-typed-raw-watch! slots)
     (w5-emit-as mb body (w5-guard-on env) (w6-mt-host))
-    (w5-guard-remap-off mb)
-    (vs.jit.wasm-builder/wasm-buffer-else mb)
-    (w5-emit-as mb body env (w6-mt-host))
-    (vs.jit.wasm-builder/wasm-buffer-end mb)
-    (w6-mt-host)))
+    (let [noted (w5-typed-raw-noted?)]
+      (w5-typed-raw-watch! nil)
+      (w5-guard-remap-off mb)
+      (vs.jit.wasm-builder/wasm-buffer-else mb)
+      (w5-emit-as mb body env (w6-mt-host))
+      (vs.jit.wasm-builder/wasm-buffer-end mb)
+      noted)))
 
 ;; ── w5-emit-set-bang — IRSetBang (set! target val) ─────────────────────
 ;; The set! form's VALUE is the assigned rhs (the JS arm's `(lN = val)` /
@@ -12682,6 +12696,58 @@
 (defn w5-loop-slots [node]
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)] (if (< i nb) (recur (inc i) (-vconj v (ir-bind-slot node i))) v))))
+
+;; ── THE RAW INSTANCE, the byte route's (type-system U2 step 4, §2.2 (c); vs.wasm.backend d-typed-raw's twin) ────────────────
+;; runtime_abi.vs wuni-module-for-bytes writes, after $entry, each typed instance of a guarded uni frame that is no recur frame
+;; through w5-emit-raw-instance: THE RAW INSTANCE where sig qualifies, else the boxing adapter (w5-emit-typed-instance). fr is
+;; the frame's facts, [the IRFn, its env before the scopes (env0), its env (env), its body has scopes (sc), $entry's local
+;; bytes]. The instance's code entry is $entry's local declarations, `i32.const tag`, the fn body's scope opened as $entry's,
+;; each guarded long's alias set from its raw param, the rung body under $entry's remap, the scopes closed (a raw value waits in
+;; its park), then for tag 1 the handle made the payload as the adapter makes it. Tag 0, the payload the raw long, when sig's
+;; result is long, the body walks as a rung long and, in a frame with scopes, a long has a park; that walk is watched, and a
+;; walk the watch noted is rewound (vs.jit.wasm-builder/wasm-buffer-rewind; the backend drops its forms) and the entry written
+;; again at tag 1. The boxing adapter instead when $entry's rung walk was noted (noted) or sig does not qualify
+;; (w5-typed-raw-slots). A frame with scopes and no recur has no fn-level carries (w5-emit-cx-keep-ps: cxf needs a recur), so
+;; the instance opens only the body's scope.
+(defn w5-emit-raw-body [mb fr slots sig rmt]   ;; -> the walk was noted (the entry rewound, nothing written)
+  (let [irfn (nth fr 0) env0 (nth fr 1) env (nth fr 2) sc (nth fr 3)
+        body (ir-body irfn) mask (w5-guard-mask env) nb (numbox-scratch mb) tag (if (= rmt 0xF2) 0 1) r (nth sig 1)
+        sp (vs.jit.wasm-builder/wasm-buffer-length mb)]
+    (vs.jit.wasm-builder/wasm-buffer-uleb5-ph mb)
+    (let [bs (vs.jit.wasm-builder/wasm-buffer-length mb)]
+      (w5-emit-local-decls mb (nth fr 4))
+      (vs.jit.wasm-builder/i32-const mb tag)
+      (when sc (w5-emit-sc-open-for mb env0 (w5-sc-base mb env0) body))
+      (loop [p 0]   ;; the prologue: each guarded long's alias := its raw param
+        (when (< p 8)
+          (when (w5-guard-has? mask p)
+            (vs.jit.wasm-builder/local-get mb p)
+            (vs.jit.wasm-builder/local-set mb (+ (+ nb 5) (w5-guard-rank mask p))))
+          (recur (inc p))))
+      (w5-guard-remap-on mb (param-count irfn) (w5-guard-k env))
+      (w5-typed-raw-watch! (if (= tag 0) slots nil))
+      (w5-emit-as mb body (w5-guard-on env) rmt)
+      (let [noted (w5-typed-raw-noted?)]
+        (w5-typed-raw-watch! nil)
+        (w5-guard-remap-off mb)
+        (if noted
+          (do (vs.jit.wasm-builder/wasm-buffer-rewind mb sp) true)
+          (do (when sc (w5-emit-sc-close-all mb env 1 0 rmt))
+              (when (= tag 1)
+                (when (not= r "any") (w5-op mb 0xad))   ;; i64.extend_i32_u
+                (when (= r "double") (w5-op mb 0xbf)))  ;; f64.reinterpret_i64
+              (vs.jit.wasm-builder/wasm-buffer-end mb)
+              (vs.jit.wasm-builder/patch-uleb5 mb sp (- (vs.jit.wasm-builder/wasm-buffer-length mb) bs))
+              false))))))
+(defn w5-emit-raw-instance [mb fr slots noted sig efi]
+  (if (or noted (nil? slots) (not (= (w5-typed-raw-slots (nth fr 2) sig) slots)))
+    (w5-emit-typed-instance mb sig efi)
+    (let [env (nth fr 2)
+          raw? (and (= (nth sig 1) "long") (= (w5-rung-mt (ir-body (nth fr 0)) (w5-guard-on env)) 0xF2)
+                    (not (and (nth fr 3) (< (w5-sc-raw-park mb env 0xF2) 0))))]
+      (when (or (not raw?) (w5-emit-raw-body mb fr slots sig 0xF2))
+        (w5-emit-raw-body mb fr nil sig (w6-mt-host)))))
+  :ok)
 
 ;; ══ THE INT LOOP DOOR (perf-B 2026-11-26) ══════════════════════════════════════════════════════════════════════════════
 ;; A loop binding is typed JOIN(init, feeds) (w5-loop-mts): one boxed init makes it a slab offset for the loop's life, even

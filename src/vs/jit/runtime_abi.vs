@@ -508,11 +508,26 @@
   :ok)
 (defn typed-bodies-close
   "the code section after the instances' n entries: its count byte (positions 1) rewritten to nown + n and its 5-byte size
-   (positions 0) re-patched — typed-bodies', and vs.wasm.encode's for THE RAW INSTANCE (U2 step 4)"
+   (positions 0) re-patched — typed-bodies', uni-typed-bodies' and vs.wasm.encode's for THE RAW INSTANCE (U2 step 4)"
   [mb positions nown n]
   (vs.jit.wasm-builder/wasm-buffer-patch-byte mb (vs.jit-wasm/-vnth positions 1) (+ nown n))
   (vs.jit.wasm-builder/patch-uleb5 mb (vs.jit-wasm/-vnth positions 0)
     (- (vs.jit.wasm-builder/wasm-buffer-length mb) (vs.jit-wasm/-vnth positions 1)))
+  :ok)
+(defn uni-typed-bodies
+  "typed-bodies for the uni frame's byte route (wuni-module-for-bytes; vs.wasm.encode typed-bodies!'s twin): the instances'
+   code entries after $entry (funcidx efi), each through vs.jit-wasm/w5-emit-raw-instance — THE RAW INSTANCE where its sig
+   qualifies, else the boxing adapter. fr: the frame's facts [IRFn env0 env sc local-bytes]; slots: the guarded longs' (nil
+   for a frame that is not guarded); noted: $entry's rung walk read one as its boxed argument. Each instance noted as the
+   record's typed row, then the section closed. No signature: nothing"
+  [mb fr slots noted positions efi sigs]
+  (when (> (count sigs) 0)
+    (loop [k 0]
+      (when (< k (count sigs))
+        (vs.jit-wasm/w5-emit-raw-instance mb fr slots noted (nth sigs k) efi)
+        (vs.jit-wasm/w5-typed-note! (vs.jit-wasm/w5-typed-def-qn) k (nth sigs k) (str "fn$t" k))
+        (recur (inc k))))
+    (typed-bodies-close mb positions 1 (count sigs)))
   :ok)
 
 ;; the function section: $entry's type, the row's four entries' when inv, then the instances' (THE INSTANCES: the wext
@@ -1332,7 +1347,8 @@
         (vs.jit-wasm/wuni-mark-scan-base mb fn)         ;; scan arm scratch-local base (no-scan body: harmless)
         (vs.jit-wasm/wuni-mark-numbox-scratch mb fn)    ;; numbox f64 scratch index (the LAST declared local)
         (vs.jit-wasm/mark-refslot-nilnorm mb true) ;; nullable-ref slots normalize NIL → 0
-        (let [positions (vs.jit-wasm/wuni-code-begin mb (vs.jit-wasm/wuni-local-bytes mb fn))]
+        (let [lbytes (vs.jit-wasm/wuni-local-bytes mb fn)
+              positions (vs.jit-wasm/wuni-code-begin mb lbytes)]
           ;; fn-level tail recur (recur to the params, not inside an explicit loop)
           ;; → wrap the body in a wasm loop and tail-walk it (mirrors w4-module-for):
           ;; recur lowers to local.set params + br 0. All loop-carried values are
@@ -1348,25 +1364,31 @@
                 pslots (vs.jit-wasm/w4-param-slots arity)
                 ps (if (and sc rec?) (vs.jit-wasm/w5-fn-cx-positions fenv0 pslots) (vs.jit-wasm/-vempty))
                 cxf (and sc rec? (vs.jit-wasm/w5-fn-cx? mb fenv0 (vs.jit-wasm/-vcount ps)))
-                fenv (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc cxf pslots ps (ir-body fn))]
+                fenv (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc cxf pslots ps (ir-body fn))
+                ;; THE PARAMETER EDGE (L12 C4-1b) below: a frame (no recur) whose env carries a guard mask is guarded. THE RAW
+                ;; INSTANCE (U2 step 4): the guarded longs' slots when a signature qualifies, watched in $entry's rung walk
+                gd (and (not rec?) (> (vs.jit-wasm/w5-guard-mask fenv) 0))
+                rs (if gd (vs.jit-wasm/w5-typed-raw-slots-of fenv ts) nil)]
             (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
             (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))
-            (if rec?
-              ;; loop RESULT byte = a real wasm valtype (offsets are i32 0x7f); the
-              ;; tail-walk's rmt stays the w6-mt-host SEMANTIC tag (so branch values
-              ;; type+coerce as offsets). w6-valtype maps 0xF0 → 0x7f.
-              (do (vs.jit-wasm/w5-loop-open mb (vs.jit-wasm/w6-valtype (vs.jit-wasm/w6-mt-host)))
-                  (when cxf (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1) (ir-body fn)))
-                  (vs.jit-wasm/w5-emit-tail mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host) 0 pslots)
-                  (vs.jit.wasm-builder/wasm-buffer-end mb))
-              ;; sentinel'd env: calls type as offsets; + the getvar/cursor/eq funcidx channels
-              ;; THE PARAMETER EDGE (L12 C4-1b): a frame whose env carries a guard mask emits the tag test, then the rung body or the boxed body
-              (if (> (vs.jit-wasm/w5-guard-mask fenv) 0)
-                (vs.jit-wasm/w5-emit-guarded mb fn fenv)
-                (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host))))
-            (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host))))
-          (vs.jit-wasm/wuni-code-end mb positions)
-          (typed-bodies mb positions (+ gvbase (if gv? 1 0) 6) 1 ts))
+            (let [noted
+                  (if rec?
+                    ;; loop RESULT byte = a real wasm valtype (offsets are i32 0x7f); the
+                    ;; tail-walk's rmt stays the w6-mt-host SEMANTIC tag (so branch values
+                    ;; type+coerce as offsets). w6-valtype maps 0xF0 → 0x7f.
+                    (do (vs.jit-wasm/w5-loop-open mb (vs.jit-wasm/w6-valtype (vs.jit-wasm/w6-mt-host)))
+                        (when cxf (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (+ (vs.jit-wasm/w5-sc-base mb fenv0) 1) (ir-body fn)))
+                        (vs.jit-wasm/w5-emit-tail mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host) 0 pslots)
+                        (vs.jit.wasm-builder/wasm-buffer-end mb)
+                        false)
+                    ;; sentinel'd env: calls type as offsets; + the getvar/cursor/eq funcidx channels
+                    ;; THE PARAMETER EDGE: a guarded frame emits the tag test, then the rung body or the boxed body
+                    (if gd
+                      (vs.jit-wasm/w5-emit-guarded mb fn fenv rs)
+                      (do (vs.jit-wasm/w5-emit-as mb (ir-body fn) fenv (vs.jit-wasm/w6-mt-host)) false)))]
+              (when sc (vs.jit-wasm/w5-emit-sc-close-all mb fenv 1 0 (vs.jit-wasm/w6-mt-host)))
+              (vs.jit-wasm/wuni-code-end mb positions)
+              (uni-typed-bodies mb [fn fenv0 fenv sc lbytes] rs noted positions (+ gvbase (if gv? 1 0) 6) ts))))
         :emitted))))
 
 ;; ── wuni-module-for — the UNI frame, through the IR -> DSL backend ──────────────
