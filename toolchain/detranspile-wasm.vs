@@ -25,7 +25,7 @@
 
    A window is tried lifted (funcs), then plain, then raw; the windowed text is the head, each window's defns in
    order, then the tail. Refused (exit 1): text that is not a
-   module." {:vs/lang true}
+   module."
   (:require [vs.wasm.parse :as p]
             [vs.toolchain.bytes :as b]
             [clojure.string :as str]
@@ -104,12 +104,12 @@
       :else (atom-end s n i))))
 
 (defn- head-at [s n i]
-  (when (= (code-at s n i) 40) (let [j (skip-blank s n (inc i))] (subs s j (atom-end s n j)))))
+  (when (= (code-at s n i) 40) (let [j (skip-blank s n (inc i))] (vs.core/byte-subs s j (atom-end s n j)))))
 
 (defn- module-fields
   "the module's fields as [start end] spans, in order — nil when the text is no module"
   [s]
-  (let [n (count s) m0 (skip-blank s n 0)]
+  (let [n (vs.core/byte-count s) m0 (skip-blank s n 0)]
     (when (= "module" (head-at s n m0))
       (let [close (dec (form-end s n m0))]
         (loop [i (skip-blank s n (atom-end s n (skip-blank s n (inc m0)))) out (transient [])]
@@ -123,27 +123,27 @@
   "a func's text cut to its signature: `(func`, its `$name`, its `(export …)` `(import …)` `(param …)` `(result …)`
    `(type …)` children — no locals, no body"
   [t]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1)))]
       (let [c (code-at t n i)]
         (if (or (< c 0) (= c 41))
           t
           (if (or (= c 36) (contains? signature-heads (head-at t n i)))
             (recur (skip-blank t n (form-end t n i)))
-            (str (subs t 0 i) ")")))))))
+            (str (vs.core/byte-subs t 0 i) ")")))))))
 
 (defn- funcs-of "the field indices of the funcs, in order" [s fields]
-  (let [n (count s)] (vec (keep identity (map-indexed (fn [k sp] (when (= "func" (head-at s n (first sp))) k)) fields)))))
+  (let [n (vs.core/byte-count s)] (vec (keep identity (map-indexed (fn [k sp] (when (= "func" (head-at s n (first sp))) k)) fields)))))
 
 (defn- window-text
   "the module's text with each func whole when (keep? its position among the funcs), else cut to its signature, and
    the fields (keep-field? head) keeps"
   [s fields keep? keep-field?]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [k 0 fi 0 out (transient [])]
       (if (>= k (count fields))
         (str "(module " (str/join " " (persistent! out)) ")")
-        (let [[a e] (nth fields k) h (head-at s n a) t (subs s a e)]
+        (let [[a e] (nth fields k) h (head-at s n a) t (vs.core/byte-subs s a e)]
           (cond (= h "func") (recur (inc k) (inc fi) (conj! out (if (keep? fi) t (signature-of t))))
                 (keep-field? h) (recur (inc k) fi (conj! out t))
                 :else (recur (inc k) fi out)))))))
@@ -217,7 +217,7 @@
    (212,500 B of WAT)"
   [s a e]
   (let [extra (loop [i a x 0] (if (< i e) (recur (inc i) (if (= 0 (esc-of (.charCodeAt s i))) x (inc x))) x))
-        out (b/leaf (+ (count raw-open) (- e a) extra (count raw-close)))
+        out (b/leaf (+ (vs.core/byte-count raw-open) (- e a) extra (vs.core/byte-count raw-close)))
         p (loop [i a p (b/put-str out 0 raw-open)]
             (if (< i e)
               (let [c (.charCodeAt s i) k (esc-of c)]
@@ -235,7 +235,7 @@
                     (range start (min (+ start cnt) (count fs))))]
     (write-text out (if (= 1 (count items)) (first items) (b/join-bytes items)))))
 
-(defn- int-arg [x] (loop [i 0 v 0] (if (< i (count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))
+(defn- int-arg [x] (loop [i 0 v 0] (if (< i (vs.core/byte-count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))
 
 ;; ── hydrate: the text a source map shows for a function no source covers ─────────────────────────────────────────
 ;; A function of a linked program that no position mark covers (the kernel's, THE LINK's own, THE HOIST's twins) is
@@ -276,13 +276,13 @@
                              (= h "then") (recur after k)
                              (contains? end-heads h) (recur after (+ k 2))
                              :else (recur after (inc k))))
-            :else (let [j (atom-end s n i)] (recur j (if (instr-atom? (subs s i j)) (inc k) k)))))))))
+            :else (let [j (atom-end s n i)] (recur j (if (instr-atom? (vs.core/byte-subs s i j)) (inc k) k)))))))))
 
 (defn- statements
   "a func's text t: its body's statements as the instruction each starts at (a vector), and the body's instruction
    count — [starts total]. A bare mnemonic starts a statement; an immediate after it belongs to it"
   [t]
-  (let [n (count t)]
+  (let [n (vs.core/byte-count t)]
     (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1))) at 0 starts []]
       (let [i (skip-blank t n i) c (code-at t n i)]
         (cond
@@ -294,7 +294,7 @@
                        (recur e at starts)
                        (recur e (+ at (count-instrs t n i e)) (conj starts at))))
           :else (let [j (atom-end t n i)]
-                  (if (instr-atom? (subs t i j))
+                  (if (instr-atom? (vs.core/byte-subs t i j))
                     (recur j (inc at) (conj starts at))
                     (recur j at starts))))))))
 
@@ -307,10 +307,10 @@
   (let [s (read-text path) fields (module-fields s)
         _ (when (nil? fields) (refuse (str path ": not a module")))
         fs (funcs-of s fields)
-        want (let [t (read-text list) n (count t)]
+        want (let [t (read-text list) n (vs.core/byte-count t)]
                (loop [p 0 v []]
                  (if (>= p n) v
-                     (let [e (line-end t n p)] (recur (inc e) (if (> e p) (conj v (int-arg (subs t p e))) v))))))
+                     (let [e (line-end t n p)] (recur (inc e) (if (> e p) (conj v (int-arg (vs.core/byte-subs t p e))) v))))))
         keep (set want)
         needed #{"type" "import" "memory" "global" "table" "tag" "export" "rec"}
         dsl (lift (window-text s fields (fn [k] (contains? keep k)) (fn [h] (contains? needed h))) p/wat->vs-hydrate)
@@ -321,19 +321,19 @@
         (let [k (first ws)
               item (when (< k (count fns)) (nth fns k))
               [a e] (nth fields (nth fs k))
-              [starts total] (statements (subs s a e))
+              [starts total] (statements (vs.core/byte-subs s a e))
               defn? (and item (seq? item) (contains? '#{defn defn- wasm/defn wasm/defn-} (first item)))
               body (when defn? (drop (if (map? (nth item 2 nil)) 4 3) item))
               ;; a func with locals reads as one `(let [<locals>] …)`: its forms are the statements, one a line under it
               lt (when (and (= (count body) 1) (seq? (first body)) (= 'let (first (first body))) (vector? (second (first body))))
                    (first body))
-              para (str "  " (cond (nil? item) (str "(unknown-op " (pr-str (subs s a e)) ")")
+              para (str "  " (cond (nil? item) (str "(unknown-op " (pr-str (vs.core/byte-subs s a e)) ")")
                                    lt (let [h (pp-form (take (- (count item) 1) item))]   ;; the head and its `)`, which the let's `))` takes
                                         (str (subs h 0 (dec (count h))) "\n    (let " (pr-str (second lt))
                                              (apply str (map (fn [b] (str "\n      " (pr-str b))) (drop 2 lt))) "))"))
                                    :else (pp-form item))
                         "\n\n")
-              nl (loop [i 0 c 0] (if (< i (count para)) (recur (inc i) (if (= (.charCodeAt para i) 10) (inc c) c)) c))
+              nl (loop [i 0 c 0] (if (< i (vs.core/byte-count para)) (recur (inc i) (if (= (.charCodeAt para i) 10) (inc c) c)) c))
               forms (if lt (drop 2 lt) body)
               skip (if lt 2 1)   ;; the head's line, and the let's
               ;; pp-form: the head on its line, each body form on its own after it

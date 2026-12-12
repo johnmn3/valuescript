@@ -25,7 +25,7 @@
    `drop <module> <funcidx> <name>` and `leaf <module> <name>` rows, tab-separated, sorted; the core is
    `valuescript.wasm core drop <the drop rows' funcidx and name> valuescript.wasm`. Prints `CORE-MODULES: …` with the
    counts. The table is the builder's sealed sidecar (`<stem>.symtab`), the names its `<stem>.names`. Exit 0 · 1 an
-   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`." {:vs/lang true}
+   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.symtab :as symtab]
@@ -61,29 +61,29 @@
     (let [sl (.indexOf nm "/")] (and (> sl 0) (contains? compiler-namespaces (subs nm 0 sl))))))
 
 (defn- digits? "are the bytes [a, n) of s decimal digits, at least one" [s a]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (and (< a n) (loop [i a] (cond (= i n) true (let [c (.charCodeAt s i)] (and (>= c 48) (<= c 57))) (recur (+ i 1)) :else false)))))
 
 (defn- mangle "THE LINK's member spelling of a Clojure name: `/` as `--`, `.` as `-` (boot.vs $lk_pmangle)" [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 a 0 out ""]
       (if (= i n)
-        (str out (subs s a n))
+        (str out (vs.core/byte-subs s a n))
         (let [c (.charCodeAt s i)]
-          (cond (= c 47) (recur (+ i 1) (+ i 1) (str out (subs s a i) "--"))
-                (= c 46) (recur (+ i 1) (+ i 1) (str out (subs s a i) "-"))
+          (cond (= c 47) (recur (+ i 1) (+ i 1) (str out (vs.core/byte-subs s a i) "--"))
+                (= c 46) (recur (+ i 1) (+ i 1) (str out (vs.core/byte-subs s a i) "-"))
                 :else (recur (+ i 1) a out)))))))
 
 (defn- strip-arity "an override key's name: its trailing `/<digits>` cut" [k]
-  (let [i (.lastIndexOf k "/")] (if (and (> i 0) (digits? k (+ i 1))) (subs k 0 i) k)))
+  (let [i (or (vs.core/byte-last-index-of k "/") -1)] (if (and (> i 0) (digits? k (+ i 1))) (vs.core/byte-subs k 0 i) k)))
 
 (defn- fields "the tab-separated fields of the bytes [a, b) of s" [s a b]
   (loop [p a out []]
     (let [e (loop [e p] (if (and (< e b) (not= (.charCodeAt s e) 9)) (recur (+ e 1)) e))]
-      (if (>= e b) (conj out (subs s p b)) (recur (+ e 1) (conj out (subs s p e)))))))
+      (if (>= e b) (conj out (vs.core/byte-subs s p b)) (recur (+ e 1) (conj out (vs.core/byte-subs s p e)))))))
 
 (defn- line-fields "every line of s as its tab-separated fields" [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [p 0 out []]
       (if (>= p n)
         out
@@ -92,8 +92,8 @@
 
 (defn- member-name "a member key `vs.core/prog--S'` [`--&` | `--<n>`] -> S', else nil" [nm]
   (when (.startsWith nm "vs.core/prog--")
-    (let [t (subs nm 14) i (.lastIndexOf t "--")]
-      (if (and (> i 0) (or (= (subs t (+ i 2)) "&") (digits? t (+ i 2)))) (subs t 0 i) t))))
+    (let [t (vs.core/byte-subs nm 14) i (or (vs.core/byte-last-index-of t "--") -1)]
+      (if (and (> i 0) (or (= (vs.core/byte-subs t (+ i 2)) "&") (digits? t (+ i 2)))) (vs.core/byte-subs t 0 i) t))))
 
 (let [args (vec *command-line-args*)]
   (when (not= (count args) 3) (println "usage: core-modules <builder.wasm> <roster> <out>") (System/exit 2))
@@ -120,7 +120,7 @@
             (when (< k (:n names))
               (let [f (aget (:idx names) k)]
                 (when (and (>= f 0) (< f nf))
-                  (let [nm (subs (:bytes names) (aget (:at names) k) (aget (:end names) k)) m (module-of nm keep)]
+                  (let [nm (vs.core/byte-subs (:bytes names) (aget (:at names) k) (aget (:end names) k)) m (module-of nm keep)]
                     (aset nm-of f nm)
                     (aset mod f (cond (= 1 (aget guard f)) 0 (= m "lib") 1 (= m "rx") 2 :else 0)))))
               (recur (+ k 1))))

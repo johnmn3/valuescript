@@ -49,7 +49,7 @@
    hashes both files itself, and that costs the slab ~160 B a byte (MEASURED on gen-1's 4,794,754-byte link and the
    2,074,658-byte template: ~1.1 GB of the proof's 2 GiB, which it then exceeds).
    Exit 0 OK · 3 the only failures are dropped members the link still reaches (appended to dropdel-keep.txt) · 1
-   otherwise · 2 usage. Run compiled, with a directory holding every path preopened as `/`." {:vs/lang true}
+   otherwise · 2 usage. Run compiled, with a directory holding every path preopened as `/`."
   (:require [clojure.string :as str]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
@@ -65,23 +65,23 @@
 (defn- split-on
   "the pieces of s between the bytes c"
   [s c]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 a 0 out []]
-      (cond (= i n) (conj out (subs s a n))
-            (= c (.charCodeAt s i)) (recur (+ i 1) (+ i 1) (conj out (subs s a i)))
+      (cond (= i n) (conj out (vs.core/byte-subs s a n))
+            (= c (.charCodeAt s i)) (recur (+ i 1) (+ i 1) (conj out (vs.core/byte-subs s a i)))
             :else (recur (+ i 1) a out)))))
 
 (defn- trim
   "s without its leading and trailing whitespace"
   [s]
-  (let [n (count s) ws? (fn [i] (let [c (.charCodeAt s i)] (or (= c 32) (and (>= c 9) (<= c 13)))))
+  (let [n (vs.core/byte-count s) ws? (fn [i] (let [c (.charCodeAt s i)] (or (= c 32) (and (>= c 9) (<= c 13)))))
         a (loop [i 0] (if (and (< i n) (ws? i)) (recur (+ i 1)) i))
         b (loop [i n] (if (and (> i a) (ws? (- i 1))) (recur (- i 1)) i))]
-    (subs s a b)))
+    (vs.core/byte-subs s a b)))
 
-(defn- index-of [s c] (loop [i 0] (cond (= i (count s)) -1 (= c (.charCodeAt s i)) i :else (recur (+ i 1)))))
+(defn- index-of [s c] (loop [i 0] (cond (= i (vs.core/byte-count s)) -1 (= c (.charCodeAt s i)) i :else (recur (+ i 1)))))
 
-(defn- parse-int [s] (loop [i 0 v 0] (if (< i (count s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
+(defn- parse-int [s] (loop [i 0 v 0] (if (< i (vs.core/byte-count s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
 
 ;; ── the template's table, indexed ───────────────────────────────────────────────────────────────────────
 
@@ -141,7 +141,7 @@
               (let [l (trim l)]
                 (if (= l "")
                   out
-                  (let [i (index-of l 32) nm (if (< i 0) l (subs l 0 i)) why (if (< i 0) "" (subs l (+ i 1)))]
+                  (let [i (index-of l 32) nm (if (< i 0) l (vs.core/byte-subs l 0 i)) why (if (< i 0) "" (vs.core/byte-subs l (+ i 1)))]
                     (if (contains? out nm) out (assoc out nm why))))))
             {} (split-on b 10))))
 
@@ -154,8 +154,8 @@
               (let [l (trim l)]
                 (if (or (= l "") (= 59 (.charCodeAt l 0)))
                   m
-                  (let [h (index-of l 35) head (trim (if (< h 0) l (subs l 0 h))) sp (index-of head 32)]
-                    (assoc m (if (< sp 0) head (subs head 0 sp)) (if (< h 0) "" (trim (subs l (+ h 1)))))))))
+                  (let [h (index-of l 35) head (trim (if (< h 0) l (vs.core/byte-subs l 0 h))) sp (index-of head 32)]
+                    (assoc m (if (< sp 0) head (vs.core/byte-subs head 0 sp)) (if (< h 0) "" (trim (vs.core/byte-subs l (+ h 1)))))))))
             {} (split-on b 10))))
 
 (defn- limits-end [b p] (let [q (wasm/leb-end b (+ p 1))] (if (odd? (.charCodeAt b p)) (wasm/leb-end b q) q)))
@@ -164,8 +164,8 @@
   "a record module's `$entry` functype bytes (the bytes b of the module), or nil — read from its section headers,
    imports, function and export entries and the one type, nothing else (a record module is an input object, §9.4)"
   [b]
-  (when (and (> (count b) 8) (= 0x61 (.charCodeAt b 1)))
-    (let [n (count b)
+  (when (and (> (vs.core/byte-count b) 8) (= 0x61 (.charCodeAt b 1)))
+    (let [n (vs.core/byte-count b)
           [ts is fs es] (loop [p 8 ts -1 is -1 fs -1 es -1]
                           (if (< p n)
                             (let [id (.charCodeAt b p) q (wasm/leb-end b (+ p 1)) e (+ q (wasm/uleb b (+ p 1)))]
@@ -188,7 +188,7 @@
               (loop [i 0 q (wasm/leb-end b es)]
                 (if (< i (wasm/uleb b es))
                   (let [l (wasm/uleb b q) a (wasm/leb-end b q) k (.charCodeAt b (+ a l))]
-                    (if (and (= k 0) (= l 6) (= (subs b a (+ a l)) "$entry"))
+                    (if (and (= k 0) (= l 6) (= (vs.core/byte-subs b a (+ a l)) "$entry"))
                       (wasm/uleb b (+ a l 1))
                       (recur (+ i 1) (wasm/leb-end b (+ a l 1)))))
                   -1)))
@@ -199,13 +199,13 @@
       (when (and (>= t 0) (>= ts 0))
         (loop [i 0 q (wasm/leb-end b ts)]
           (let [r (+ q 1) r (+ (wasm/leb-end b r) (wasm/uleb b r)) r (+ (wasm/leb-end b r) (wasm/uleb b r))]
-            (if (= i t) (subs b q r) (recur (+ i 1) r))))))))
+            (if (= i t) (vs.core/byte-subs b q r) (recur (+ i 1) r))))))))
 
 (defn- type-index
   "module m's types by their bytes -> an index whose position for a type's bytes is the FIRST type with them"
   [m]
   (let [n (:ntypes m) a (make-array (max n 1))]
-    (loop [i 0] (when (< i n) (let [[x y] (wasm/type-range m (- n 1 i))] (aset a i (subs (:bytes m) x y))) (recur (+ i 1))))
+    (loop [i 0] (when (< i n) (let [[x y] (wasm/type-range m (- n 1 i))] (aset a i (vs.core/byte-subs (:bytes m) x y))) (recur (+ i 1))))
     {:ix (corpus/index a n) :n n}))
 
 (defn- first-type
@@ -219,16 +219,16 @@
   "the texts $lk_resolve resolves to member name: its name, its tail, the alias keys of a tail `vs-S` (S) or `-c2-S`
    (S and S less each trailing digit), and its ground rows' keys"
   [name ground]
-  (let [i (loop [j (- (count name) 1)] (cond (< j 0) -1 (= 47 (.charCodeAt name j)) j :else (recur (- j 1))))
-        tail (subs name (+ i 1))
+  (let [i (loop [j (- (vs.core/byte-count name) 1)] (cond (< j 0) -1 (= 47 (.charCodeAt name j)) j :else (recur (- j 1))))
+        tail (vs.core/byte-subs name (+ i 1))
         ks (into #{name tail} ground)
-        ks (if (and (.startsWith tail "vs-") (> (count tail) 3)) (conj ks (subs tail 3)) ks)]
+        ks (if (and (.startsWith tail "vs-") (> (vs.core/byte-count tail) 3)) (conj ks (vs.core/byte-subs tail 3)) ks)]
     (if (.startsWith tail "-c2-")
-      (loop [rest (subs tail 4) ks ks]
+      (loop [rest (vs.core/byte-subs tail 4) ks ks]
         (if (= rest "")
           ks
-          (let [ks (conj ks rest) c (.charCodeAt rest (- (count rest) 1))]
-            (if (and (>= c 48) (<= c 57)) (recur (subs rest 0 (- (count rest) 1)) ks) ks))))
+          (let [ks (conj ks rest) c (.charCodeAt rest (- (vs.core/byte-count rest) 1))]
+            (if (and (>= c 48) (<= c 57)) (recur (vs.core/byte-subs rest 0 (- (vs.core/byte-count rest) 1)) ks) ks))))
       ks)))
 
 (defn- signature
@@ -243,7 +243,7 @@
   (let [v (vec (distinct ks)) n (count v) a (make-array (max n 1)) sigs (int-array 65536)]
     (loop [i 0]
       (when (< i n)
-        (let [k (nth v i) l (count k)]
+        (let [k (nth v i) l (vs.core/byte-count k)]
           (aset a i k)
           (when (> l 0) (aset sigs (signature l (.charCodeAt k 0) (.charCodeAt k (- l 1))) 1)))
         (recur (+ i 1))))
@@ -299,7 +299,7 @@
   [etypes p]
   (if (contains? @etypes p)
     (get @etypes p)
-    (let [m (try (slurp p) (catch Exception e "")) t (try (entry-type m) (catch Exception e nil)) r [t (count m)]]
+    (let [m (try (slurp p) (catch Exception e "")) t (try (entry-type m) (catch Exception e nil)) r [t (vs.core/byte-count m)]]
       (reset! etypes (assoc @etypes p r))
       r)))
 
@@ -676,11 +676,11 @@
         keep (let [forced (into #{} forced-names)] (into {} (remove (fn [[n _]] (contains? forced n)) keep)))
         xs (reduce (fn [m n] (let [x (member-fi n)] (assoc m x (if (contains? m x) (str (get m x) "," n) n)))) (sorted-map) (corpus/sorted-vec D))
         lp (str d "/dropdel.txt")]
-    (try (spit lp (str "# template " tsha " " (count tb) "\n"
+    (try (spit lp (str "# template " tsha " " (vs.core/byte-count tb) "\n"
                        (if (seq retyped-dropped) (str "# retyped " (str/join "," retyped-dropped) "\n") "")
                        (str/join "" (map (fn [[x ns]] (str x "\t" ns "\n")) xs))))
          (catch Exception e (fail (str "DROPDEL: cannot write " lp))))
-    (println (str "DROPDEL: template " (subs tsha 0 16) " (" (count tb) " B) · member rows " (count member-keys)
+    (println (str "DROPDEL: template " (subs tsha 0 16) " (" (vs.core/byte-count tb) " B) · member rows " (count member-keys)
                   " · records " (:records st) " · orphans " norph " · source-absent " (count cand-names) " · dropped " (count D)
                   " · kept by the guard " (count keep) " -> the drop list dropdel.txt (" (count xs) " function(s))"
                   (if (seq retyped-dropped) (str " · retyped " (count retyped-dropped)) "")
@@ -708,7 +708,7 @@
                     (.startsWith l "# retyped ") [xs tmpl (into rt (split-on (trim (subs l 10)) 44))]
                     (or (= "" (trim l)) (.startsWith l "#")) [xs tmpl rt]
                     :else (let [i (index-of l 9)]
-                            [(assoc xs (parse-int (if (< i 0) l (subs l 0 i))) (if (< i 0) "" (subs l (+ i 1)))) tmpl rt])))
+                            [(assoc xs (parse-int (if (< i 0) l (vs.core/byte-subs l 0 i))) (if (< i 0) "" (vs.core/byte-subs l (+ i 1)))) tmpl rt])))
             [(sorted-map) nil #{}] (split-on b 10))))
 
 (defn- roots
@@ -750,7 +750,7 @@
         [xs tmpl rt] (read-list d)
         dnames (into #{} (remove (fn [n] (contains? rt n)) (mapcat (fn [[_ ns]] (split-on ns 44)) xs)))
         tsha (or tdigest (sha256/hex tb))
-        fails (if (and tmpl (not= tmpl [tsha (str (count tb))]))
+        fails (if (and tmpl (not= tmpl [tsha (str (vs.core/byte-count tb))]))
                 [(str "the drop list was computed over template " (subs (first tmpl) 0 (min 16 (count (first tmpl)))) "…, not " (subs tsha 0 16) "…")]
                 [])
         fails (if (not= (:nimp L) (:nimp D)) (conj fails (str "the link has " (:nimp L) " imports, the template " (:nimp D) ": indices do not line up")) fails)
@@ -767,7 +767,7 @@
                           nrow]))
         [fails nstub] (reduce (fn [[fails nstub] [x n]]
                                 (let [[_ bs be] (if (>= x (:nimp L)) (wasm/body L x) [0 0 0])]
-                                  (if (or (not= (wasm/func-type L x) (wasm/func-type D x)) (not= (subs lb bs be) "\u0000\u0000\u000b"))
+                                  (if (or (not= (wasm/func-type L x) (wasm/func-type D x)) (not= (vs.core/byte-subs lb bs be) "\u0000\u0000\u000b"))
                                     [(conj fails (str "func " x " (" n ") does not carry the stub in the link")) nstub]
                                     [fails (+ nstub 1)])))
                               [fails 0] xs)

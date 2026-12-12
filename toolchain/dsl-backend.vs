@@ -40,7 +40,7 @@
    `gapcheck` checks a gap's claim: where the backend gaps, the current framer frames the same node too. The current
    frame's own gap is a trip (the unresolved vs.jit-wasm/emit-gap), so a root whose gap is the current frame's ends the
    process there; `Q <k> <bytes>` instead says the current frame framed a root the backend gapped on — an arm still to
-   port, whatever its gap says. The parity script runs it one root per process over the roots that gapped." {:vs/lang true}
+   port, whatever its gap says. The parity script runs it one root per process over the roots that gapped."
   (:require [vs.reader :as rd]
             [vs.analyzer :as an]
             [vs.analyzer-scope :as asc]
@@ -109,14 +109,14 @@
           n (frame-count x)]
       (loop [i 0]
         (when (< i n)
-          (when (> (frame-slot-int x (bit-or (+ i 0.0) 0)) 65535)   ;; $irnode_p / $irlist_p: a raw scalar is no block
-            (let [c (frame-slot-offset x (bit-or (+ i 0.0) 0))]          ;; (the index form of -ir-slab-nth)
+          (when (> (frame-slot-int x (int i)) 65535)   ;; $irnode_p / $irlist_p: a raw scalar is no block
+            (let [c (frame-slot-offset x (int i))]          ;; (the index form of -ir-slab-nth)
               (if (and (jw/-ir-node-block? c) (= (jw/-ir-slab-type-key c) NLOC))
                 (when (and (= (frame-slot-int c 0) ss)
                            (or (not call?) (not (= i 0)) in? (not (= (jw/ir-count (frame-slot-offset x 1)) np))))
                   (let [s (frame-create NSYM 1)]
                     (frame-set-slot-int s 0 nm)
-                    (frame-set-slot-offset x (bit-or (+ i 0.0) 0) s)))
+                    (frame-set-slot-offset x (int i) s)))
                 (self-name-walk c ss nm np (or in? (and (jw/-ir-node-block? c) (= (jw/-ir-slab-type-key c) nfn)))))))
           (recur (inc i)))))))
 
@@ -238,13 +238,13 @@
                                   (when (not (be/gap? r2))
                                     (let [[bs why] (encode r2)]
                                       (if (nil? why)
-                                        (do (spit (str out "/se" kk ".wasm") bs) (println "SE" kk (count bs)))
+                                        (do (spit (str out "/se" kk ".wasm") bs) (println "SE" kk (vs.core/byte-count bs)))
                                         (println "EE" kk why)))
                                     (let [mb (wb/wasm-buf-new)]
                                       (ra/wuni-module-for mb fin)
                                       (let [bs (mb-bytes mb)]
                                         (spit (str out "/so" kk ".wasm") bs)
-                                        (println "SO" kk (count bs)))))))
+                                        (println "SO" kk (vs.core/byte-count bs)))))))
                               (when gck
                                 (let [mb (wb/wasm-buf-new)]
                                   (ra/wuni-module-for mb fin)
@@ -253,15 +253,15 @@
                                 wat (tp/vs-to-wat rl)]
                             (spit (str out "/d" kk ".vs") (pr-str rl))
                             (spit (str out "/d" kk ".wat") wat)
-                            (println "D" kk (count wat))
+                            (println "D" kk (vs.core/byte-count wat))
                             ;; the encoder's bytes for the same form (vs.wasm.encode, the compile path's writer)
                             (let [[bs why] (encode r)]
                               (if (nil? why)
-                                (do (spit (str out "/e" kk ".wasm") bs) (println "E" kk (count bs)))
+                                (do (spit (str out "/e" kk ".wasm") bs) (println "E" kk (vs.core/byte-count bs)))
                                 (println "EE" kk why)))
                             (let [mb (wb/wasm-buf-new)]
                               (ra/wuni-module-for mb fin)
                               (let [bs (mb-bytes mb)]
                                 (spit (str out "/o" kk ".wasm") bs)
-                                (println "O" kk (count bs)))))))))
+                                (println "O" kk (vs.core/byte-count bs)))))))))
                   (recur (inc j)))))))))))
