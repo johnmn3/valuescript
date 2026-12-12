@@ -8186,8 +8186,16 @@
 ;;     field, or a number boxed from it).
 ;; 4 — rt-accpush ($accpush, answers the builder) · rt-vconj ($vj!: $vec_conj) · rt-passoc ($passoc: assoc on a map).
 ;; 6 — rt-accnew ($accnew) · rt-map0 ($khm0) · rt-vec0 ($vec_create) · rt-scat ($scat) · rt-ssub ($ssub): a new block.
-;; 17 — rt-call1 / rt-call2 / rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
+;; 17 — rt-call0 … rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
 ;;     reading (each argument or a part of it) holds the call's arguments.
+;; The second batch: 1 — num-sub / num-mul ($n_arith), num-lt ($pcmpf, box_bool), num-band ($n_bitop, mk_lng),
+;;     rt-floor-div (cpnum), rt-num (the number, or one made from it), rt-num? / rt-str? / rt-text? / rt-lazy?
+;;     (box_bool), rt-seqkind / rt-seqn / rt-hof-len (cbox_i32), rt-str-find ($rt_str_find: an index or nil) ·
+;;     3 — rt-accvec ($accvec: a new kernel vector of the builder's items) · 6 — rt-mksym2 ($mksym2: a marker
+;;     string) · 17 — rt-call0 ($pcall0).
+;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
+;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
+;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
 ;; reader.vs calls its cursor leaves by bare name; each `vs.reader/` row is the leaf its ground row binds
 ;; (program_runtime.vs's cursor ops over runtime.vs's runtime_cursor_*). The cursor's position, line and column are
 ;; written in place ("MUTATES pos/line/col IN PLACE", runtime_cursor_advance), so the cursor is read as a cell:
@@ -8215,6 +8223,11 @@
     (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
         (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
         (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
+    (or (= nm "vs.core/num-sub") (= nm "vs.core/num-mul") (= nm "vs.core/num-lt") (= nm "vs.core/num-band")
+        (= nm "vs.core/rt-floor-div") (= nm "vs.core/rt-num") (= nm "vs.core/rt-num?") (= nm "vs.core/rt-str?")
+        (= nm "vs.core/rt-text?") (= nm "vs.core/rt-lazy?") (= nm "vs.core/rt-seqkind") (= nm "vs.core/rt-seqn")
+        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find")) 1
+    (= nm "vs.core/rt-accvec") 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
         (= nm "vs.core/rt-struct-get")) 2
@@ -8227,8 +8240,9 @@
         (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
         (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
         (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
-        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")) 6
-    (or (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
+        (= nm "vs.core/rt-mksym2")) 6
+    (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     (= nm "vs.reader/make-reader") 16
     (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
     (= nm "vs.reader/cursor-advance-byte") 24

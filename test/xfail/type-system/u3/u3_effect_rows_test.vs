@@ -203,6 +203,10 @@
         "(defn put [m k v] (vs.core/rt-passoc m k v))\n"
         "(defn cat2 [a b] (vs.core/rt-scat a b))\n"
         "(defn call1 [f a] (vs.core/rt-call1 f a))\n"
+        "(defn lt [a b] (vs.core/num-lt a b))\n"
+        "(defn av [b] (vs.core/rt-accvec b))\n"
+        "(defn sym2 [n m] (vs.core/rt-mksym2 n m))\n"
+        "(defn c0 [f] (vs.core/rt-call0 f))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -239,6 +243,12 @@
   (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cat2"))))
   (is (= #{0} (:latent (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2)))))
   (is (not (contains? (:labels (:effect (an/eo-summary-arity leaf-sums "u3.leaf/call1" 2))) :any)))
+  ;; the second batch: a comparison is a scalar, a builder's items copied into a new vector hold the builder, a symbol's
+  ;; marker is a new string, and a call of a fn with no argument is that fn's row
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/lt"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/av"))))
+  (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sym2"))))
+  (is (= #{0} (:latent (:effect (an/eo-summary-arity leaf-sums "u3.leaf/c0" 1)))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

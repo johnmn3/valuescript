@@ -79,6 +79,15 @@ entries holding `any` 77 → 57 of 115, "pure" 24 → 24; analyzer.vs 4,460 → 
 `vs.reader/` calls, core.vs unchanged; the three test files' 199 assertions pass. The section is
 analyzer.vs:7550-9588, so a line this spec cites past :7549 now sits 2,039 lines lower.
 
+**Amended 2026-12-11, 9:43 PM ET** (source only; no harvest): a second batch of core.vs's kernel rows, 17 more, so
+the roster has 96 rows (§3 step 2): the top of core.vs's remaining list, each from its `prog:vs.core/` export.
+Expected before the run, from receipt §17's after list (core.vs read as `vs.core`, 7,284 unknown calls): the 17
+names account for 1,052 of them (`num-mul` 77, `rt-seqkind` 76, `rt-hof-len` 75, `rt-seqn` 74, `rt-accvec` 70,
+`rt-str?` 69, `rt-num` 66, `rt-str-find` 66, `rt-num?` 63, `rt-mksym2` 57, `num-lt` 56, `rt-text?` 54, `num-band` 54,
+`rt-floor-div` 51, `rt-call0` 49, `num-sub` 48, `rt-lazy?` 47), so the calls fall by about that many, net of what
+the new readings walk. Three names of that list are not rows, by the rule `num-equals` set: a body that can run
+program code (`rt-str1`, `rt-write`, `rt-items`). Measured: §3 step 2.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -419,8 +428,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 79 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
-     first 43 was read from, §17 the next 24, §18 the last 12). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+   - **The intrinsic roster has 96 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+     first 43 was read from, §17 the next 24, §18 the next 12, §19 the last 17). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -460,7 +469,14 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        reader's line and column, thrown (`:alloc`, `:throw`, the reader read, the message kept by the thrown value);
      - 6 — `cursor-slice`: a new string of the input's bytes.
 
-     Not rows, and why: `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
+     A second batch of core.vs rows (receipt §19): 1 — `num-sub`, `num-mul` (`$n_arith`), `num-lt` (`$pcmpf`),
+     `num-band` (`$n_bitop`), `rt-floor-div`, `rt-num`, `rt-num?`, `rt-str?`, `rt-text?`, `rt-lazy?`, `rt-seqkind`,
+     `rt-seqn`, `rt-hof-len`, `rt-str-find`; 3 — `rt-accvec` (a new vector of the builder's items, which holds
+     them); 6 — `rt-mksym2`; 17 — `rt-call0`.
+
+     Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
+     which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
+     `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
      vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
      first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` / `__vs-strConcat` are host and
@@ -698,6 +714,8 @@ No time estimate is given for any step (rule 19).
 1. **Where the code lives.** A section of `analyzer.vs` (this spec) or unit 1's file. Recommend the analyzer section:
    all four clients are analyzer sections, and a second new corpus file would be a second corpus addition to land.
    If unit 1 puts its inference in a new file, move the section there in the same landing and keep the public names.
+   Measured 2026-12-11, 9:41 PM ET: unit 1's steps 2 and 3 (origin/ts/unit-1 `06cee238505`, `143853eb217`) add their
+   code to `analyzer.vs` as well, so the section stays; a trial merge of `ts/unit-1` into `ts/unit-3` is clean.
 2. **User summaries in THE SESSION.** L21 today reads only corpus summaries because a session never re-frames an
    installed dependent (analyzer.vs:23548-23551). Recommend: in THE SESSION, read user summaries only at sites that
    copy a body and carry `zh-guard`; L21's drops and F1's verdicts read user summaries only in a whole-program compile
