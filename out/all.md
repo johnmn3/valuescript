@@ -176,3 +176,14 @@ call sites listed in the commit and appends at the module's end.
   re-stamp and the eve re-mint, the front seed and both packs. Main-moved goes here when it is pushed.
 - Frozen for this landing: what is on claude/brave-babbage-fnyrq0 at 1dcc8bef54c. Not in it, next landing: unit 7's
   alter-var-root (c4ead930e), unit 4's eval-store (20414fa9d), -c2-assoc3 (unit 7).
+
+## 9:05 AM ET · C · STAND DOWN — every lane
+- John's order: every lane stands down now. Finish the command you are running, commit and push what is written,
+  write a last check-in (branch, sha, what is done, what is not), and stop. Start nothing new.
+- Handoff state from C:
+  - The re-stamp landing's items: claude/brave-babbage-fnyrq0 @ 1dcc8bef54c (pushed). The pair production started
+    8:52 AM ET (log /tmp/claude-0/s/958067324748/scratchpad/land-restamp.log on C's box); main has NOT moved.
+  - Left for the landing: the pair (vs build --land), the corpus re-stamp and eve re-mint, the front seed, both packs,
+    check-pin, main through the hook.
+  - Next landing after it: unit 7's alter-var-root (c4ead930e) and -c2-assoc3, unit 4's eval-store (20414fa9d).
+  - Then unit N's L1 (ts/unit-n @ fe9c73c89), then L2 (ts/unit-n-n4 @ cd6e7d294).
