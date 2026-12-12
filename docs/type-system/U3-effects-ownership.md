@@ -181,7 +181,9 @@ ET, 425 s) measured HEAD's `eo-bind` answering `:escapes` on all five shapes, so
 refuses; the section reads one with `.-name` (`eo-key-step`). Fixed in `62c9633ae`. Expected of the second run, which
 loads the tree's section (analyzer.vs:7550-9688) with no old `eo-bind`: the fix's five answers above; 223 assertions
 pass; the four scans as in §23 (core 4,666, reader 151, macros 170, analyzer 4,429), since the first run's scans
-already went through the fixed `eo-bind` without reaching a keyword in a pattern.
+already went through the fixed `eo-bind` without reaching a keyword in a pattern. Measured (11:16:23–11:23:25 PM ET,
+422 s; receipt §24): as expected on every line — `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` `:borrowed-read`, the
+three others `:escapes`; 223 passed, 0 failed; the four scans equal §23's. The section is analyzer.vs:7550-9688.
 
 ## 0. The unit
 
