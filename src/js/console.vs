@@ -2,7 +2,7 @@
   "js.console — JavaScript's console (CLJSJ; docs/cljs-compat/design.md §5): log, info, debug, warn, error, group,
    groupEnd, table, trace, assert — each line written to stdout with println (the program's output stream; under the
    DOM host the page shows it in the browser's console). Arguments are joined with spaces, each as console.log
-   writes it: a string as itself, anything else its JavaScript string form." {:vs/lang true}
+   writes it: a string as itself, anything else its JavaScript string form."
   (:require [vs.cljs :as j]))
 
 (def -depth (atom 0))

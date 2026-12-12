@@ -1,6 +1,6 @@
 (ns goog.array
   "goog.array — the Closure Library's array helpers CLJS libraries call (CLJSJ; docs/cljs-compat/design.md §5):
-   shuffle (in place, Fisher-Yates over Math.random's generator), contains, indexOf, clone, isEmpty." {:vs/lang true}
+   shuffle (in place, Fisher-Yates over Math.random's generator), contains, indexOf, clone, isEmpty."
   (:require [vs.cljs :as j]
             [js.Math :as m]))
 
