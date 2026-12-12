@@ -171,3 +171,28 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   so it misses `(= d 0)` over a double variable. Measured: 841 `=`-against-an-integer-literal sites in the 115 moved
   files that do float arithmetic. Most compare longs. I review each file by hand as I move it; L1's tests must catch
   the rest.
+
+## 2:22 AM ET 2026-12-12 · ts/unit-n-n4 @ c2813cfcb (pushed)
+- step: N.4.3 (shims). ts/unit-n unchanged at fe9c73c89.
+- moved: batches 9–19, all pushed, tier 1 GREEN on each, every one written and NOT VERIFIED (no pair to run them on):
+  4b49a3eb4, d8c04ae23, 337ea8660, f36e4652d, 92959801c, 03bbf6c7b, 2aacfec17, 9ce70a790, cbec5fe3b, 0ade44905,
+  c2813cfcb. src/java (all), src/clojure (24 of 24), javax, cljs_thread: no marker left (grep 0). src/js + src/goog:
+  15 of 28 moved; 13 left (Promise, JSON, Math, Array, Number, globals, Date, RegExp, String; goog Uri, QueryData,
+  string, math/Long).
+- defects found while moving (fixed in the same batches): js/performance now was a long/long Ratio → a double ms;
+  StrictMath's (= x lit) over doubles (~130 sites) → ==, its word split/join → rt-litbits-hi/lo and rt-dbl-bits,
+  (quot x 1) where a long is meant → (long x); Murmur3 int32/rotl/fmix → unchecked-int and a masked >>>; Random's
+  nextDouble/nextFloat were Ratios → doubles; Charset/cjk/URI bare (byte n) is the checked cast unmarked → vs.core/byte.
+- named answer changes: pkt_a6c_random_test's expected 0 → 0.0 (-log 1.0) and 2 → 2.0 (-sqrt 4.0); Path.hashCode
+  and Matcher start/end/region count chars; RT/intCast of a string throws; APersistentVector indexOf and goog/array
+  indexOf use Clojure = (long 1 does not find 1.0).
+- corrections to my 2:06 check-in and commits: (1) "13 left of the group" was wrong — the measured count was 10
+  marked src/java files; now 0. (2) Batch 13 (92959801c) missed a bare (byte …) in URI.vs:217 (%C3 would have
+  thrown); fixed in 2aacfec17. (3) Batch 14's message (03bbf6c7b) says non-ASCII readLine "now answers the whole
+  line" — wrong: the marked file answered the same; no answer change there.
+- src/js and src/goog are not held: cljs-lowering? (analyzer.vs) holds only for a cljs-dialect program's own
+  namespaces (not vs.*), and num-ns? is text-chars-ns? less that, so these shims move like the others (UN §1, N.4.3).
+  The "held" label in my earlier notes was mine, not the spec's; dropped.
+- running: nothing.
+- blocked: no. L1's link holds for the re-stamp landing, as directed.
+- needs from C: nothing.
