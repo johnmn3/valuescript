@@ -68,7 +68,7 @@
   ;; THE BIT DOOR (jit_wasm.vs w5-emit-rung-bit-door): a bit op runs raw whatever its operands; one the rung does not
   ;; class is read through num-bnot (VsM.evCast 1), and the op's answer in a value position is boxed (VsM.evCast 3)
   (is (= [:primRaw :bit-shift-right [[:cast 1 [:loc 0]] [:lit [:vlong 7]]]] (body '(fn [x] (bit-shift-right x 7)))))
-  (is (= [:prim :vector [[:cast 3 [:primRaw :bit-not [[:cast 1 [:loc 0]]]]]]] (body '(fn [x] [(bit-not x)])))))
+  (is (some #{[:cast 3 [:primRaw :bit-not [[:cast 1 [:loc 0]]]]]} (nodes (body '(fn [x] [(bit-not x)]))))))
 
 (deftest atoms-and-swap-translate
   ;; CljM refuses this as :mutable-state; THE TALLY's cells are what VsM exists to model

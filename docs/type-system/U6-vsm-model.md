@@ -289,7 +289,7 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
     (loop1 [inits VsM.Es] [body VsM.E]) (recur1 [args VsM.Es])
     (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
     (host [cap (List Nat)] [op (List Nat)] [args VsM.Es]) (evalf [form VsM.E]) (resolve [name VsM.E])
-    (cast [t Nat] [e VsM.E]))                          ; the checked `Any` boundary (PLAN §6 theorem 1)
+    (cast [t Nat] [e VsM.E]))                          ; 0 the checked `Any` boundary (PLAN §6 theorem 1); 1-3 the rung's (below)
   (inductive VsM.Es [] (enil) (econs [e VsM.E] [rest VsM.Es])))
 
 (structure VsM.Prog [] (code (List (Prod Nat VsM.E))) (vars (List (Prod (List Nat) VsM.V))))
@@ -364,12 +364,35 @@ What `VsM.eval` must do, each rule with its source:
       - a let's body or a do's last form, where the let or the do is consumed;
       - the loop's exit.
 
-      The rung ops are `+ - * / inc dec`, the comparisons, `=` and the bitwise ops (`jit_wasm.vs:3913`).
+      The rung ops with a long answer are `+ - * inc dec`, the unchecked family, `quot rem mod min max long`, the
+      bitwise ops and `count` (`w5-rung-opname`); the comparisons and `=` are fused tests. `/` is no rung op (it maps
+      to 0): it is always the num-div row.
     - Everywhere else the op is the generic num-* call (`E.prim`). `VsM.Res.sink` boxes its long result: inside the
       permanent box range [-1024, 65535] (`program_runtime.vs:21809-21816`) it costs nothing, and any other long,
       a wrapped one included, is charged one `bbox` allocation. This is an upper bound: the memo and the 2^53 cache
       can only answer without allocating.
     - A long stored as a block's slot (`VsM.slot`) is boxed the same way.
+  - **The frame** (step 6; `vs.vsm.translate/frame`, read off `jit_wasm.vs`'s emitted WAT, `eve.bin/varint-len`'s the
+    witness). Each code body is translated as the rung emits it:
+    - **The guard.** The parameters the rung reads unboxed where it pays — a direct operand of a rung op or a fused
+      test in a consumed position, or a loop binding's whole init — are tested first: `(cast 2 x)` answers whether x
+      is an INT32 box, a long in i32 range (`w5-emit-guard-test-one`). A failing guard runs the **boxed body**, where
+      no local is a rung long and every op is its row call.
+    - **The bit door.** A bit op runs raw whatever its operands. One the rung does not class is read through
+      `num-bnot` (`w5-emit-rung-bit-door`): `(cast 1 x)` charges that row's box when x is a long past i32 and hands x
+      on.
+    - **The rung's boxing.** A raw long in a value position is boxed by the rung: `(cast 3 x)`, an INT32 box in i32
+      range (`box-i32`), past it `vs.core/rt-lng-bits` over its two words, each an INT32 box first, then the long's own.
+    - **The frame's result** is the call shape's box (ruling (ii), Q10): no bound counts it, so the model leaves a raw
+      result raw and `vs.vsm.check` allows that box (`shape-boxes`) only where the model's answer is a raw long.
+  - **`/` of two longs** is `program_runtime.vs` n_div, charged block by block (`VsM.divLongs`): reduced by the i64
+    gcd, the sign on the numerator; a whole quotient a long; else both terms as BIGINTs (`bign_of_i64`) and `rat_make`
+    over them — `bi_gcd`'s `bi_abs` of each negative and its `bi_qr` steps, then the `bi_qr` of each by the gcd. A
+    `bi_qr` takes 4 class-4 blocks (3 when the dividend is the smaller: no `dm_divmod` scratch), all but its answer
+    freed before it returns. A MIN operand skips the i64 reduction. Measured 2026-12-12 against `vs.memstat/lap!`
+    through `vs.vsm.observe`, the hand count equals the class-4 count on every row: `(/ 7 2)` 19, `[1 -1025]` 19,
+    `[-1 -1024]` 18, `[2 65535]` 22, `[7 65536]` 26, `[MIN -7]` 21, `[65536 MIN]` 19 (pinned in `vsm_model_test`).
+    An exact number's block is `nt_alloc`'s: 24 B and its text, class 4 at 64 B or less.
     - A raw long a definition answers, for example a loop's exit, is not boxed by the model. Its box is the call
       shape's, which a bound excludes (ruling (ii), Q10).
 
@@ -562,7 +585,9 @@ claim about `eval` at fuel n uses the claim at n − 1.
     where PLAN §3a wraps. So before unit N the differential agrees only on rows that stay off the wrap edges; the rows
     at the wrap and the corpus's definitions agree after unit N (§6).
 - **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
-  in-process. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
+  in-process, inside a try whose attempt log takes THE TALLY's first log chunk (class 5, 128 B) at the first block it
+  logs; the observer logs a block of its own first, so the chunk is the harness's in every observation and the
+  baseline takes it off. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
   :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
   `vs` process: no process per row and no `:proc`.
 - **Rows.** A row is `{:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}`,
@@ -579,7 +604,8 @@ claim about `eval` at fuel n uses the claim at n − 1.
   - `:resource`.
 
   Then the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`) exceeds the model's
-  `Cost.allocs` plus the measured per-scope allowance. The cost claim is an upper bound, one-directional as the values
+  `Cost.allocs` plus the measured per-scope allowance, plus the call shape's box of a raw long answer (`shape-boxes`,
+  class 3). The cost claim is an upper bound, one-directional as the values
   are. Holds and drops are reported, not gated, until step 5's first measurement shows how the kernel's counters line
   up with the model's.
 - **The output.** `verdict-line` renders
