@@ -1452,6 +1452,18 @@ The front [packs] (`src/vs/main/build.vs`, `run.vs`, `test.vs`; `src/vs/toolchai
   - `VS_TEST_DIR=<tree>/test/xfail/type-system/un bin/vs test -v un_mode_test`: `FAIL un_mode_test.vs (31 passed, 4
     failed)`. The verb prints no row detail; four failures is the count of the rows that ask the shipped analyzer to
     refuse the form (it answers an unresolved symbol, not the flag), and it is not read row by row.
+- **The front's launches, traced** (`strace -f -e trace=execve`, shipped pair, this branch's front, 7:00 PM ET; a
+  two-line program `w.vs`). The shipped kernel ignores the word, so this shows the command lines and not the mode:
+  - `bin/vs run --long-overflow throw w.vs`: the harvest is `session macros library ovfthrow session.vs`, the
+    compile `session lazy macros ovfthrow w.vs`.
+  - `bin/vs run w.vs`: `session macros library session.vs` and `session lazy macros w.vs`, the command lines main
+    writes.
+  - `bin/vs -e '(+ 40 (count [1 2]))' --long-overflow throw`: `compile pair w0:1000000 ovfthrow e.vs`.
+  Not traced: the whole compile without a core (`compile ovfthrow link …`) and the test verb's own compile.
+- `bin/vs build --plan` on `b7d3cac91`, 6:58 PM ET (it builds nothing): `stale set: 112 records in 7 files` —
+  corpus `analyzer.vs` 7, `core.vs` 26, `jit_wasm.vs` 38, `macros.vs` 3, `wasm/backend.vs` 17; kernel `boot.vs` 3,
+  `program_runtime.vs` 18. No record of an unknown family and no cohost record, so the build has no refusal to meet
+  before its harvest. The merge with main may add to the set.
 - **CORRECTION of every command line above that reads `bin/vs test test/xfail/type-system/un/<file>`** (pair 1's,
   pair 2's and this entry's "What the pair must show"). MEASURED 6:48 PM ET: that command answers `VS-TEST: files=0
   pass=0 fail=0 walled=0 (no .vs test file matched under <tree>/test)`, rc 1 — `test/xfail` is outside the default
