@@ -1334,14 +1334,12 @@
         (if (< i 0) (conj out (subs s st len)) (recur (inc i) (inc k) (conj out (subs s st i))))))))
 
 ;; THE PIPELINE CERTIFICATES (type-system unit 5, step 8; docs/type-system/U5-fused-pipelines.md §2.3): a fused or
-;; refused site of a definition is one record line `pipeline <k> <edn>` — k its place in the definition's site order,
-;; edn its description (vs.analyzer pl-ir) on one line — after the `inline` lines (and after unit 1's `type` line where
-;; that is written), inside record-digest: a changed certificate is a changed record. The session's `Q` row carries it.
+;; refused site of a form is one record line `pipeline <k> <edn>` — k its place in the form's site order, edn its
+;; description (vs.analyzer pl-ir) on one line — after the `inline` lines (and after unit 1's `type` line where that is
+;; written), inside record-digest: a changed certificate is a changed record. The session's `Q` row carries it, keyed by
+;; the form's first record as the `J` row is, so the lines go to the unit the `inline` lines go to: a record is named by
+;; its form's first root (entry-name), so a fused def's is p/reduce__zhcap, never p/f, and no name could key them.
 (defn pipeline-line "\"<k> <edn>\" -> its record line" [t] (cat* "pipeline " t))
-(defn pipeline-row-entry
-  "a Q row's text `<ns/name> <k> <edn>` -> [name \"<k> <edn>\"], or nil"
-  [t]
-  (let [i (index-of-byte t 32 0)] (if (< i 1) nil [(subs t 0 i) (subs t (inc i) (count t))])))
 (defn pipeline-lines
   "a record's text -> its `pipeline` lines' texts, \"<k> <edn>\", in order (unit 7's checker reads them)"
   [raw]
@@ -1586,15 +1584,9 @@
                        (cond
                          (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
                          (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
-                         ;; THE PIPELINE CERTIFICATES (type-system unit 5): `Q <first record> 0 0 0 0 0 <ns/name> <k> <edn>`,
-                         ;; a named def's site rows in its site order; a later form of the same name replaces them
-                         (= tag "Q") (let [r0 (to-int (nth f 1)) e (pipeline-row-entry (nth f 7))]
-                                       (if (nil? e)
-                                         st
-                                         (let [nm (nth e 0) o (get (:qs st) nm)]
-                                           (assoc st :qs (assoc (:qs st) nm (if (and (some? o) (= (:r0 o) r0))
-                                                                              (assoc o :lines (conj (:lines o) (nth e 1)))
-                                                                              {:r0 r0 :lines [(nth e 1)]}))))))
+                         ;; THE PIPELINE CERTIFICATES (type-system unit 5): `Q <first record> 0 0 0 0 0 <k> <edn>`, a form's
+                         ;; site rows in its site order, kept by its first record as the J rows are
+                         (= tag "Q") (let [r0 (to-int (nth f 1))] (assoc st :qs (assoc (:qs st) r0 (conj (get (:qs st) r0 []) (nth f 7)))))
                          (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
                                        (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
                                               :ys (dissoc (:ys st) r0)))
@@ -1722,7 +1714,7 @@
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
                                    (swap! u assoc :inline (get js (:r0 @u) []))
-                                   (swap! u assoc :pipeline (get (get qs (:name @u)) :lines []))
+                                   (swap! u assoc :pipeline (get qs (:r0 @u) []))
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
                                      (om-add o key [first-i u])))

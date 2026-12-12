@@ -15356,7 +15356,7 @@
                (wasm/set! deps (program/accnew))
                (wasm/drop (program/macedges deps)))
              ;; THE PIPELINE CERTIFICATES: the form's site rows armed, so the analyzer's F1 walk keeps one a site it lowers
-             ;; or refuses in a named def (vs.analyzer/pl-rows-arm!); taken back after the emit, with the J rows
+             ;; or refuses (vs.analyzer/pl-rows-arm!); taken back after the emit, with the J rows
              (wasm/drop (compiler/vs.analyzer/pl-rows-arm!))
              ;; stage 2, then the ledger (empty under the at-form rule)
              (wasm/set! why
@@ -15481,9 +15481,10 @@
                    (ses_row ss 74 rec0 0 0 0 0 0 (program/fnth inl ii))
                    (wasm/set! ii (wasm/+ ii 1))
                    (wasm/br jl))))
-             ;; `Q <first record> 0 0 0 0 0 <ns/name> <k> <description>`: one per site the form's F1 walk lowered or refused
-             ;; in a named def, in the def's site order (vs.analyzer/pl-rows-take, which disarms them; a form with no
-             ;; record writes none) — records.vs writes them as the named record's `pipeline` lines (type-system unit 5)
+             ;; `Q <first record> 0 0 0 0 0 <k> <description>`: one per site the form's F1 walk lowered or refused, in the
+             ;; form's site order (vs.analyzer/pl-rows-take, which disarms them; a form with no record writes none) —
+             ;; records.vs writes them as `pipeline` lines of the unit at that record, as it does the J rows (type-system
+             ;; unit 5)
              (wasm/set! inl (compiler/vs.analyzer/pl-rows-take))
              (wasm/when (wasm/bit-and (wasm/>u inl 0) (wasm/>u (ses_nrec stg) rec0))
                (wasm/set! ii 0)

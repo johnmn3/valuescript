@@ -840,31 +840,39 @@ is also a kernel port (`boot.vs`) and a records-tool change, so it reaches nothi
 landing.
 
 - The transport follows the `J` rows, not unit 1's dump-time `F` rows. A site belongs to the form whose walk lowered
-  it, so the session takes the rows per form, as it takes the templates a form inlined. The rows are keyed by the def's
-  name, not by the form's first record, because F1's arm-1 helpers come before the def in its `(do h… form)`.
+  it, so the session takes the rows per form, as it takes the templates a form inlined. The rows are keyed by the
+  form's first record, as `J` is.
+  - Corrected 2026-12-11 10:50 PM ET, by reading and not yet run. The first version keyed them by the def's name,
+    reasoning that F1's arm-1 helpers come before the def in its `(do h… form)`. That reasoning was backwards.
+  - The session's `K` row for a form is `K rec0 <every record of the form> … <the gap name of its FIRST root>`
+    (boot.vs `ses_put`, called with `rec0` and `(ses_nrec stg) − rec0`).
+  - So the whole form, helpers included, is one unit that starts at `rec0`. That unit is named after the helper:
+    `(defn f [n] (reduce + (map sq (range n))))` is the record `p/reduce__zhcap` (records.vs `entry-name`, measured
+    2026-12-08). A `p/f` key would miss every fused def, while the `rec0` key lands where the `inline` lines land.
 - THE PIPELINE CERTIFICATES, the analyzer's half (`analyzer.vs`, above `pl-top-site?`):
   - `pl-rows-arm!` resets the row accumulator, and `pl-rows-take` answers the form's rows as a vector form and
     disarms.
   - While the rows are armed, `pl-noting?` keeps the notes the description reads (`pl-off!`, `pl-thread`, `pl-chunk`,
     `pl-srcsink`, `pl-letsrc`), as explain mode does.
   - `f1-walk` lowers a site through `pl-row-emit`. It takes the notes first, so an inner site's walk starts from none,
-    then lowers the site, then pushes `<ns>/<name> <k> <pl-ir description>`.
+    then lowers the site, then pushes `<k> <pl-ir description>`.
   - A refused candidate pushes its `:refused` map (`pl-row-off!`).
-  - A form with no def name (`f1-top-name` nil, a `_top/` record) pushes nothing. A `pipeline-explain` walk pushes
-    nothing either: it describes sites that are never lowered.
+  - A form with no def name (a `_top/` or `__form` record) certifies its sites too: the key is its first record, not a
+    name. A `pipeline-explain` walk pushes nothing: it describes sites that are never lowered.
 - `pl-edn` prints the description on one line. A keyword keeps its namespace (`:law/cursor`, `:vs/pipeline`), and a
   string is escaped. `vs-form-to-string` does neither: it prints `:law/cursor` as `:cursor`.
 - The session's half (`boot.vs`, a kernel port):
   - imports `compiler/vs.analyzer/pl-rows-arm! []` and `pl-rows-take []`, driver → corpus edges as `ses-load-now?`
     is, so no upcall;
   - arms the rows before stage 2, beside THE MACRO EDGE;
-  - after the `J` rows, writes `Q <first record> 0 0 0 0 0 <ns/name> <k> <edn>` (tag 81; `Q` is one of the free tags
-    unit 1 §1 lists).
+  - after the `J` rows, writes `Q <first record> 0 0 0 0 0 <k> <edn>` (tag 81; `Q` is one of the free tags unit 1 §1
+    lists).
   - `docs/import-dag.md` is regenerated (`scripts/check-import-dag --write-doc`) with the probe pair, since the check
     reads assembled modules.
 - The records' half (`records.vs`):
   - `row-tags` gains `"Q"`.
-  - `units-of` collects `Q` rows by name (`pipeline-row-entry`); a later form of the same name replaces them.
+  - `units-of` collects `Q` rows by first record, as it collects `J` rows. Each unit reads them by its `:r0`, as it
+    reads `:inline`.
   - Each unit gets `:pipeline`, and `record-text` writes `pipeline <k> <edn>` after the `inline` lines, in site order
     and unsorted. Unit 1's `type` line goes before them when it is written. The lines are inside `record-digest`, so
     a changed certificate is a changed record. That is why this step is a landing: every fused definition's record
