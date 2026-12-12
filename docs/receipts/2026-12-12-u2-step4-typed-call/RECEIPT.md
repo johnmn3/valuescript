@@ -47,9 +47,31 @@ only the uni frame sets the rung key (`-wuni-param-env-build`, `w5-rung-env`) �
 argument there, and only an all-`any`-param signature can be called typed from wext. The rung context (tag 0 continuing
 raw) is the uni frame's, whose named calls (`w5-emit-uni-call`, and `backend.vs`'s DSL twin) keep `u.d<n>`.
 
-Checks:
-- corpus-emit: see below.
-- The test's red: see below.
+Checks (the commit `32e7e4ddf` was pushed before they finished, to bank the work; this section is the next commit's):
+- `timeout 1800 scripts/corpus-emit -j 1 --out <scratch>/ce-1d analyzer.vs jit_wasm.vs jit/runtime_abi.vs`, alone,
+  5:56:30–6:05:01 AM ET, the shipped pair `valuescript.wasm` sha 95a011effe3a3f6b. Judged from each file's forms table —
+  every form that is not a `declare` reported, 0 trips:
+  - `analyzer.vs` 1691/1763 (301 s): the 72 unreported are 72 `declare`s (one new, `ty-fn-init-note!`); 0 trips.
+    `ty-fn-init-names` 362 B, `ty-fn-init-note!` 548 B, `vs-def-core` 3684 B, `ty-typed-sigs` 2728 B.
+  - `jit_wasm.vs` 1414/1473 (196 s): 59 `declare`s (one new, `w5-typed-site w5-emit-typed-call`); 0 trips. Against
+    piece 2's 1401/1459, +13 reported: `w5-typed-caller` 590 B, `w5-typed-letter` 537, `w5-typed-call-field` 1036,
+    `w5-typed-sig-in?` 608, `w5-typed-call-scan` 1815, `w5-typed-call-sigs` 808, `w5-typed-calls` 355,
+    `w5-typed-calls-set!` 692, `w5-typed-calls-of` 579, `w5-typed-call-fi` 1108, `w5-typed-park` 1141, `w5-typed-site`
+    1137, `w5-emit-typed-call` 2263; `w5-typed-def-set!` 2493 B (edited).
+  - `jit/runtime_abi.vs` 190/195 (13 s): 5 `declare`s; 0 trips. +3: `typed-call-functypes` 1284 B, `functypes-size`
+    664, `typed-call-fit` 843; edited `wext-frame-open-x` 3321 B, `wext-module-for` 5585, `wuni-module-for` 997.
+  - The tool's DIED verdict on each file is its known `declare` defect, not a form of this commit.
+- The pin's red, on the shipped pair: `VS_TEST_DIR=test/xfail/type-system/u2 timeout 300 bin/vs test -v u2_typed_call`,
+  alone, 6:05:17–6:05:50 AM ET: `WALLED(run: form 98 vs.jit-wasm/w5-typed-call-field)`, "unresolved callees: 46 in 1
+  file(s)", `VS-TEST: files=1 pass=0 fail=0 walled=1` — 1d's functions, none in the pair. It stays in `test/xfail/`
+  until a pair carries them.
+- Piece 3's pin, `timeout 300 bin/vs test -v u2_record_lines` (test/vs), alone, 6:05:50–6:08:34 AM ET: `PASS
+  vs/u2_record_lines_test.vs (8 passed, 0 failed)`, `VS-TEST: files=1 pass=1 fail=0 walled=0`. The code it pins is grok's
+  `c0b8053e6` (an ancestor of `4fef9dc4a`): boot.vs's session arms the typed rows before each form's stage 2 and prints
+  them as X rows; records.vs splits them (`typed-row-entry`), writes them into the named record after its inline lines,
+  reads them back (`typed-lines`) and names typed-call callees in the record's deps (`typed-call-callees`). The test is
+  green on its first run: it pins that code, it moves nothing; my 5:32 AM ET check-in's "nothing arms w5-typed-rows" was
+  wrong and is corrected in the mailbox (6:08 AM ET).
 
 The measure (C, `out/u2.md` 5:35 AM ET): until unit 1's writer of `ty-env` lands, `ty-typed-sigs` answers `[]` for every
 def, so nothing here runs; these compile checks and the pins are the measure.
