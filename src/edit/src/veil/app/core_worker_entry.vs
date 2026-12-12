@@ -32,7 +32,7 @@
    Message protocol:
      init     { slabConfig, threadId, appStateOff }   → ready
      parse    { id, path, text, newPages? }           → parse-result | error
-     render   { id, stateLoc?, newPages? }            → render-result | error" {:vs/lang true})
+     render   { id, stateLoc?, newPages? }            → render-result | error")
 
 ;; ── early-message queue ────────────────────────────────────────────
 ;; Messages that arrive before the runtime is up are queued and replayed

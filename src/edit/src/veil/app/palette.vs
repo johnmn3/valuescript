@@ -5,7 +5,7 @@
    Used by the command palette (Ctrl+Shift+P), quick file open (Ctrl+P),
    and go-to-line (Ctrl+G) overlays.
 
-   Phase 25 of the Veil code editor." {:vs/lang true})
+   Phase 25 of the Veil code editor.")
 
 ;; ── Command construction ─────────────────────────────────────────
 

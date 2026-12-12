@@ -18,7 +18,7 @@
 
    Consumers: the browser boot (boot_entry.vs installs the compiled module
    into the page runtime after V.init + createRuntime; veil.app.boot requires
-   it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself)." {:vs/lang true})
+   it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself).")
 
 ;; ── line geometry ────────────────────────────────────────────────
 

@@ -5,7 +5,7 @@
    indent guide should be drawn. A 2-space indent width is used by
    convention; tabs are treated as 2 columns.
 
-   Phase 19 of the Veil code editor." {:vs/lang true})
+   Phase 19 of the Veil code editor.")
 
 ;; ── Leading-indent measurement ───────────────────────────────────
 
