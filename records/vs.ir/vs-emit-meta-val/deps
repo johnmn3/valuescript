@@ -1,7 +1,5 @@
 =
-form-list?
-form-map?
-form-vector?
+quote-array?
 vs.ir/__vs-irLitFalse
 vs.ir/__vs-irLitInt
 vs.ir/__vs-irLitTrue
@@ -12,4 +10,3 @@ vs.ir/__vs-toJsForm
 vs.ir/vs-encode-quoted-form
 vs.macros/cond-core
 vs.macros/defn-core
-vs.macros/or-core
