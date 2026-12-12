@@ -757,8 +757,9 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    - `vs-prove` printed `VSM-PROVE: declarations 56 groups 5 proved 0 theorems 6 stated 0 proved 0 other-axioms none`,
      exit 1: nothing is stated before step 8.
 
-   `vsm_recheck_test.vs` stays in `test/xfail/`: its pin deftest's five assertions hold of the pin file as read, but
-   the file is walled until step 9 by its export deftests (`vs.vsm.export: unknown constant VsM.capability_safe`).
+   `vsm_recheck_test.vs` stays in `test/xfail/` (it moved to `test/vs/` at step 9, 2026-12-12): its pin deftest's
+   five assertions hold of the pin file as read, but the file is walled until step 9 by its export deftests
+   (`vs.vsm.export: unknown constant VsM.capability_safe`).
    `--ansatz` and the export's read-back (`read-ndjson`) are step 9's. `test/vs/main_test.vs` lists the two verbs as
    front-only; that file was already walled at this pin before the change (`bin/vs test -v 'vs/main_test'`:
    `WALLED(run: form 1414 vs.main.read/core-publics)`), so the usage text is not checked by it here.
@@ -1005,6 +1006,12 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    8): `bin/vs recheck --keep <dir>` printed `VSM-RECHECK: declarations 1053 axioms none lean accepted 1053 ansatz
    skipped export ba5b6874…f45d47b3`, exit 0. Lean 4 accepts every declaration the kernel checked, and the export
    names no axiom.
+   **Step 9 done 2026-12-12**, over the environment the map model grew (§3 step 6). MEASURED 2:48-2:55 AM ET, the tree
+   at `1d84f965a`: `bin/vs recheck --keep <dir>` printed `VSM-RECHECK: declarations 1093 axioms none lean accepted
+   1093 ansatz skipped export 90ff78fc…9b0ca62f`, exit 0. Then, alone, 2:55-3:03 AM ET:
+   `VS_TEST_DIR=test/xfail/type-system/u6 bin/vs test -v vsm_recheck_test` printed `PASS vsm_recheck_test.vs (1072
+   passed, 0 failed)`, its `lean-accepts-the-export` reading that line and finding its export's sha256 equal to the
+   export this tree's kernel writes. The test moves to `test/vs/` in this commit.
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
     and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
     probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It runs after unit N has moved the corpus off the
@@ -1025,7 +1032,7 @@ marker.
 | `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
-| `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
+| `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
 op list"). Four of them named no op of the list and are rewritten to it: `:shift-left` is `:bit-shift-left` (the
@@ -1045,7 +1052,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | the differential verdicts | the seed rows, 2026-12-12 2:32 AM ET: `rows 7 agree 159 throws 0 no-claim 0 model-bug 1 cost-bug 0 resource 0`. The model-bug is the wrap row, which waits on unit N (step 6) | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | `VSM-SCOPE-ALLOWANCE: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0`, 2026-12-12 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | 1053 of 1053 declarations accepted, no axiom, exit 0 (2026-12-12, at `ced4a8e6d`). Before: 873 of 873 (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 1093 of 1093 declarations accepted, no axiom, exit 0 (2026-12-12, at `1d84f965a`). Before: 1053 of 1053 (2026-12-12, at `ced4a8e6d`); 873 of 873 (2026-12-11, at `1c8648d12`; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
