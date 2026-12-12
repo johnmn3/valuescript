@@ -769,7 +769,7 @@ before F1's gates (its section opens at its line 7550, `f1-step-pure?` is at 970
   a-set-sink-builds-one-set, a-read-once-sink-is-never-built; and `u5_certificate_test.vs` any-source-dispatches
   (`:if-counted`).
 
-**Step 5a, the map read in place (§2.10): written 2026-12-12, unbuilt** (the same instruction as step 6's). No kernel
+**Step 5a, the map read in place (§2.10): written 2026-12-11 (ET), unbuilt** (the same instruction as step 6's). No kernel
 change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 94382), which mints no MapEntry.
 
 - THE MAP READ IN PLACE, the analyzer's half (`analyzer.vs`, above `f1-emit`): `pl-kv?` marks a site when, under the
@@ -805,7 +805,7 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
   m-into-entries negative is left as written: `identity` is no reader, so it gets no mark and no arm. Also
   `u5_certificate_test.vs` c-map's `:law/entry-elide`, but not its `:map-kv`, which needs the type (above).
 
-**Step 7, laziness: written 2026-12-12, unbuilt** (the same instruction as step 6's).
+**Step 7, laziness: written 2026-12-11 (ET), unbuilt** (the same instruction as step 6's).
 
 - THE LET-BOUND CHAIN (`analyzer.vs` `pl-let-source`, in F1's reader chain after `pl-sink-source`; the section sits
   above `pl-thread-walk`). Under the planner, `(let [b i … s CHAIN] BODY…)` is read as the same let without s, with
@@ -835,7 +835,7 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
 - Should turn on the probe pair: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy (its four reads are the
   library's, as written) and `u5_certificate_test.vs` an-escaping-source-is-refused.
 
-**Step 8, certificates into records: written 2026-12-12, unbuilt.** The same instruction as step 6's applies. This step
+**Step 8, certificates into records: written 2026-12-11 (ET), unbuilt.** The same instruction as step 6's applies. This step
 is also a kernel port (`boot.vs`) and a records-tool change, so it reaches nothing before the probe pair and the
 landing.
 
