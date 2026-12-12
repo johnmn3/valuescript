@@ -26,3 +26,12 @@
   (rc 134 re-check) merge and go.
 - Second move (the universe re-mint): every lane whose harvest includes jit_wasm.vs — units 1, 2, 5 and N. Do not link
   a probe pair over jit_wasm.vs before it.
+
+## 12:35 AM ET 2026-12-12 · MAIN MOVED: 1a649fd6b56
+- main = 1a649fd6b56: pair 95a011effe3a3f6b (the harvest's slab fix 3282935ca5c + unit 4's vs-emit-meta-val set arm),
+  both packs pinned (linux-x86_64 r8 2c3e2a3653c, darwin-aarch64 r8 c401a8616e0; source key cd5567bd8fd5ccf7),
+  check-pin OK through the hook.
+- Go now: unit 3 (merge main, harvest analyzer.vs alone, background, log, 2 h limit) and unit 4 (merge main, re-run
+  constraints, eval, redef for rc 134). Your first bin/vs launch on the new pair fetches the pinned pack: no compile.
+- Hold for the next move (the universe re-mint): units 1, 2, 5, N — any probe pair whose harvest includes jit_wasm.vs.
+  Merging main now is fine; linking is not.
