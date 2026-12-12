@@ -240,6 +240,10 @@
      (wasm/import compiler/vs.analyzer/ns-add-def [:i32 :i32])   ;; THE CACHE: a C-answered def binds its name (ses_unit)
      (wasm/import compiler/vs.analyzer/form-vec [:i32])
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
+     ;; THE TYPED ROWS (type-system unit 2, step 4): a form's typed / typed-call rows, armed before its stage 2 and taken back
+     ;; after its emit (ses_unit, the X rows) — driver → corpus edges, as ses-load-now? is
+     (wasm/import compiler/vs.analyzer/ty-typed-rows-arm! [])
+     (wasm/import compiler/vs.analyzer/ty-typed-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
      (wasm/import vars/vr-find-root [:i32])   ;; THE CACHE: an entry, a generation (ses_hit, ses_gen)
      ;; var-registry seeds for boot-init (moved from interpreter.vs, convergence step 2)
@@ -15356,6 +15360,9 @@
              (wasm/when ck
                (wasm/set! deps (program/accnew))
                (wasm/drop (program/macedges deps)))
+             ;; THE TYPED ROWS: armed, so the emit notes each typed instance and typed call (vs.analyzer/ty-typed-rows-arm!);
+             ;; taken back after the emit, with the J rows
+             (wasm/drop (compiler/vs.analyzer/ty-typed-rows-arm!))
              ;; stage 2, then the ledger (empty under the at-form rule)
              (wasm/set! why
                (wasm/block xa :- :i32
@@ -15479,6 +15486,18 @@
                    (ses_row ss 74 rec0 0 0 0 0 0 (program/fnth inl ii))
                    (wasm/set! ii (wasm/+ ii 1))
                    (wasm/br jl))))
+             ;; `X <first record> 0 0 0 0 0 <ns/name> typed <k> <sig> <export>` / `… <ns/name> typed-call <callee> <sig>`: one per
+             ;; typed instance or typed call the form's emit noted (vs.analyzer/ty-typed-rows-take, which disarms them; a form
+             ;; with no record writes none) — records.vs writes them as the named record's typed / typed-call lines (U2 §2.2 (c))
+             (wasm/set! inl (compiler/vs.analyzer/ty-typed-rows-take))
+             (wasm/when (wasm/bit-and (wasm/>u inl 0) (wasm/>u (ses_nrec stg) rec0))
+               (wasm/set! ii 0)
+               (wasm/block xqd
+                 (wasm/loop xql
+                   (wasm/br-if xqd (wasm/>= ii (program/uzp1 (program/fc inl))))
+                   (ses_row ss 88 rec0 0 0 0 0 0 (program/fnth inl ii))
+                   (wasm/set! ii (wasm/+ ii 1))
+                   (wasm/br xql))))
              ;; the form's stage times: `T <id> <first root> <analyze us> <ir us> <emit us> <pages>` (stage 2
              ;; includes the ledger check, stage 3 the def transforms)
              (ses_row ss 84 id r0 (wasm/i32-wrap-i64 (wasm/div-u (wasm/- t1 t0) (wasm/i64-const "0x3e8")))

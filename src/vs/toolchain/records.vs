@@ -1333,7 +1333,26 @@
       (let [i (if (< k n) (find-bytes s sep st) -1)]
         (if (< i 0) (conj out (subs s st len)) (recur (inc i) (inc k) (conj out (subs s st i))))))))
 
-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A"})
+
+;; THE TYPED ENTRY (type-system unit 2, step 4; docs/type-system/U2-unboxing.md §2.2 (c)): a definition's typed instances
+;; and the typed calls it makes are record lines `typed <k> <param-ids,…>'>'<result-id> <export>` and `typed-call
+;; <callee ns/name> <sig>`, after the `inline` lines, inside record-digest: a changed signature is a changed record. The
+;; session's `X` row carries each: `X <first record> 0 0 0 0 0 <ns/name> <line>`.
+(defn typed-row-entry
+  "an X row's text <ns/name> <line> -> [name line], or nil"
+  [t]
+  (let [i (index-of-byte t 32 0)] (if (< i 1) nil [(subs t 0 i) (subs t (inc i) (count t))])))
+(defn typed-lines
+  "a record's text -> its typed and typed-call lines, whole, in order (the records check and unit 7 read them)"
+  [raw]
+  (let [n (count raw)]
+    (loop [p 0 out []]
+      (if (>= p n)
+        out
+        (let [e (line-end raw p n)]
+          (recur (inc e) (if (or (at? raw p "typed ") (at? raw p "typed-call ")) (conj out (subs raw p e)) out)))))))
+
+(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X"})
 
 (defn- parse-rows "records.py parse_rows: a session's rows, each split at its first seven spaces" [t]
   (into [] (keep (fn [l] (let [f (split-max l 32 7)] (when (and (>= (count f) 2) (contains? row-tags (first f))) f))))
@@ -1567,14 +1586,23 @@
                        (cond
                          (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
                          (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
+                         ;; THE TYPED ENTRY (type-system unit 2): a named def's typed / typed-call lines; a later form of the
+                         ;; same name replaces them
+                         (= tag "X") (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
+                                       (if (nil? e)
+                                         st
+                                         (let [nm (nth e 0) o (get (:xs st) nm)]
+                                           (assoc st :xs (assoc (:xs st) nm (if (and (some? o) (= (:r0 o) r0))
+                                                                              (assoc o :lines (conj (:lines o) (nth e 1)))
+                                                                              {:r0 r0 :lines [(nth e 1)]}))))))
                          (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
                                        (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
                                               :ys (dissoc (:ys st) r0)))
                          (= tag "D") (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) (to-int (nth f 6))))
                          (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
                          :else st)))
-                   {:ys {} :js {} :kinfo (om) :req-end {} :cby {}} rows)
-        js (:js p1) cby (:cby p1)
+                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {}} rows)
+        js (:js p1) cby (:cby p1) xs (:xs p1)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1694,6 +1722,7 @@
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
                                    (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (swap! u assoc :typed (get (get xs (:name @u)) :lines []))
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
                                      (om-add o key [first-i u])))
@@ -1883,7 +1912,7 @@
                        [(conj out role) (assoc seen role 0)])))
                  [[] {}] idxs)))
 
-(defn- record-text [name source span mods drop-hc inline seq]
+(defn- record-text [name source span mods drop-hc inline seq typed]
   (let [offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
@@ -1896,6 +1925,8 @@
                         mods)
                    (mapcat (fn [m] (map-indexed (fn [k lb] (cat* "leaf " (:role m) " " (str k) " " (qbytes lb))) (:leaves m))) mods)
                    (map (fn [t] (cat* "inline " t)) (sort-strs (vec (set inline))))
+                   ;; THE TYPED ENTRY (U2): typed / typed-call lines, sorted and deduplicated, as the inline lines
+                   (sort-strs (vec (set typed)))
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
@@ -2000,7 +2031,7 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0))
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (or (:typed m0) []))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)

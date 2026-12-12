@@ -3671,7 +3671,16 @@
           (if (ty-meta-unboxed? (form-nth mf i)) true (recur (+ i 1)))
           false))
     :else false))
+;; THE TYPED ENTRY (U2 step 4, §2.2 (c)): a definition gets typed entries only when it is defined once in its unit and its
+;; var is not ^:dynamic / ^:redef — counted and marked here, as vs-def-core notes each def
+(def ty-def-counts (atom {}))
+(def ty-rebind-names (atom #{}))
+(declare f1-meta-rebind?)
 (defn ty-unboxed-note! [qn smf dmeta]
+  (swap! ty-def-counts assoc qn (+ (get (deref ty-def-counts) qn 0) 1))
+  (if (or (f1-meta-rebind? smf) (f1-meta-rebind? dmeta))
+    (swap! ty-rebind-names conj qn)
+    nil)
   (if (or (ty-meta-unboxed? smf) (ty-meta-unboxed? dmeta))
     (swap! ty-unboxed-names conj qn)
     (swap! ty-unboxed-names disj qn))
@@ -25472,6 +25481,41 @@
 (def ty-frames (atom {}))   ;; name → {arity → [one text per slot]}: the frame facts of the last root inferred
 (defn ty-summary [name]   ;; §2.3/§6: the env's current text for a qualified name, or nil (units 2 and 4 read this)
   (:text (get @ty-env name)))
+;; ── U2 step 4 (THE TYPED ENTRY, §2.2 (c)): the signatures of a definition's typed instances, from its summary. One fixed
+;; arm of at most 8 params; a param or result :long / :double keeps its scalar, a Num class variable (under :Num or :Arith)
+;; is long in one instance and double in the other, anything else is "any"; an instance with no scalar at all is dropped.
+;; [] when the summary is nil, the scheme is not one fixed arm, or the name is defined twice / rebindable.
+(defn ty-typed-scalar-name [t] (cond (= t ":long") "long" (= t ":double") "double" :else nil))
+(defn ty-typed-num-vars [preds]
+  (reduce (fn [acc p]
+            (if (if (vector? p) (or (= (nth p 0) ":Num") (= (nth p 0) ":Arith")) false)
+              (reduce (fn [a x] (if (if (string? x) (ty-var? x) false) (conj a x) a)) acc (ty-drop p 1))
+              acc))
+          #{} preds))
+(defn ty-typed-any-scalar? [sig]
+  (if (not= (nth sig 1) "any")
+    true
+    (loop [i 0] (if (< i (count (nth sig 0))) (if (not= (nth (nth sig 0) i) "any") true (recur (+ i 1))) false))))
+(defn ty-typed-sigs [qn]
+  (let [t (ty-read (ty-summary qn))
+        sch (if (vector? t) (= (nth t 0) ":all") false)
+        body (if sch (nth t 3) t)
+        nv (if sch (ty-typed-num-vars (nth t 2)) #{})]
+    (if (or (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
+            (> (get (deref ty-def-counts) qn 0) 1) (contains? (deref ty-rebind-names) qn))
+      []
+      (let [arm (nth body 1) ps (nth arm 0) rst (nth arm 1) r (nth arm 2)]
+        (if (or (some? rst) (> (count ps) 8))
+          []
+          (let [inst (fn [v] (let [nm (fn [x] (if (contains? nv x) v (let [s (ty-typed-scalar-name x)] (if (nil? s) "any" s))))]
+                               [(mapv nm ps) (nm r)]))
+                uses (or (contains? nv r) (loop [i 0] (if (< i (count ps)) (if (contains? nv (nth ps i)) true (recur (+ i 1))) false)))
+                sigs (if uses [(inst "long") (inst "double")] [(inst nil)])]
+            (reduce (fn [acc s] (if (ty-typed-any-scalar? s) (conj acc s) acc)) [] sigs)))))))
+(def ty-typed-hook (vs.jit-wasm/w5-typed-sigs-install! ty-typed-sigs))
+;; THE TYPED ROWS for THE LINK's driver (boot.vs: armed before a form's stage 2, taken after its emit, the X rows)
+(defn ty-typed-rows-arm! [] (vs.jit-wasm/w5-typed-rows-arm!))
+(defn ty-typed-rows-take [] (vs.jit-wasm/w5-typed-rows-take))
 (defn ty-slot-types [name arity]   ;; §2.3/§6: one text per slot of that arity's frame, or nil; arity is the param count, -1 for the variadic arm (units 2 and 5 read this)
   (get (get @ty-frames name) arity))
 

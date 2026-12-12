@@ -4249,6 +4249,34 @@
   (let [q (deref w5-unboxed-def)]
     (when (some? q)
       (throw (ex-info (str "^:unboxed " q ": a scalar is boxed at " what) {:def q :at what})))))
+;; ── THE TYPED ENTRY (type-system U2 step 4, §2.2 (c)) ─────────────────────────────────────────────────────────────────────────
+;; w5-typed-sigs: a definition's typed-entry signatures, [[param-name …] result-name] with names "long" / "double" / "any",
+;; at most two (a Num class variable instantiated to long, then to double; §7 Q1), [] when it gets none. Read from unit 1's
+;; summary by the analyzer (vs.analyzer/ty-typed-sigs over ty-summary and ty-read), installed here as THE SLOT FACTS' read is.
+;; THE TYPED ROWS: while a form is armed (w5-typed-rows-arm!, boot.vs before its stage 2) each typed instance a definition's
+;; module emits (w5-typed-note!) and each typed call a frame emits (w5-typed-call-note!) is one row text, taken back after
+;; the emit (w5-typed-rows-take, the X rows) — records.vs writes them as the record's typed / typed-call lines.
+(def w5-typed-sigs-fn (atom nil))
+(defn w5-typed-sigs-install! [f] (reset! w5-typed-sigs-fn f) true)
+(defn w5-typed-sigs [qn]
+  (let [f (deref w5-typed-sigs-fn)]
+    (if (or (nil? f) (nil? qn)) [] (f qn))))
+(defn w5-typed-sig-text [sig]   ;; [["long" "long"] "long"] -> "long,long>long"
+  (str (reduce (fn [s p] (if (= s "") p (str s "," p))) "" (nth sig 0)) ">" (nth sig 1)))
+(def w5-typed-rows (atom nil))
+(defn w5-typed-rows-arm! [] (reset! w5-typed-rows []) nil)
+(defn w5-typed-rows-take []
+  (let [v (deref w5-typed-rows)]
+    (reset! w5-typed-rows nil)
+    (if (nil? v) [] v)))
+(defn w5-typed-note! [qn k sig export]   ;; "<ns/name> typed <k> <sig> <export>"
+  (when (some? (deref w5-typed-rows))
+    (swap! w5-typed-rows conj (str qn " typed " k " " (w5-typed-sig-text sig) " " export)))
+  nil)
+(defn w5-typed-call-note! [caller callee sig]   ;; "<caller ns/name> typed-call <callee ns/name> <sig>"
+  (when (some? (deref w5-typed-rows))
+    (swap! w5-typed-rows conj (str caller " typed-call " callee " " (w5-typed-sig-text sig))))
+  nil)
 (defn w5-ty-long-mask [fn]
   (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
     (reset! w5-ty-def-nid 0)
