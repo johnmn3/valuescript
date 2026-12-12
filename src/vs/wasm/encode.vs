@@ -1104,25 +1104,27 @@
 (defn- invoke-exports!
   "the export section: \"$entry\" at efi, \"invoke.d0\" … \"invoke.d3\" at efi+1 … efi+4 (one-byte indices: efi < 124)"
   [mb efi]
-  (when (>= efi 124) (refuse! "an entry past funcidx 123 with the row's entries"))
-  (wb/wasm-buffer-byte mb 0x07)
-  (wb/wasm-buffer-byte mb 58)                                    ;; content: 1 + (1 + 6 + 2) + 4 x (1 + 9 + 2)
-  (wb/wasm-buffer-byte mb 5)
-  ;; the names as bytes, as wb/export-func-at and runtime_abi.vs invoke-export-section write them: name! takes letters and
-  ;; digits only (MEASURED on the integrator's probe b46e3597: `UNI-GAP vs.wasm.encode: a name character "$"` x18)
-  (wb/wasm-buffer-byte mb 6)
-  (wb/wasm-buffer-byte mb 0x24) (wb/wasm-buffer-byte mb 0x65) (wb/wasm-buffer-byte mb 0x6e)   ;; "$en"
-  (wb/wasm-buffer-byte mb 0x74) (wb/wasm-buffer-byte mb 0x72) (wb/wasm-buffer-byte mb 0x79)   ;; "try"
-  (wb/wasm-buffer-byte mb 0) (wb/wasm-buffer-byte mb efi)
-  (loop [k 0]
-    (when (<= k 3)
-      (wb/wasm-buffer-byte mb 9)
-      (wb/wasm-buffer-byte mb 0x69) (wb/wasm-buffer-byte mb 0x6e) (wb/wasm-buffer-byte mb 0x76)   ;; "inv"
-      (wb/wasm-buffer-byte mb 0x6f) (wb/wasm-buffer-byte mb 0x6b) (wb/wasm-buffer-byte mb 0x65)   ;; "oke"
-      (wb/wasm-buffer-byte mb 0x2e) (wb/wasm-buffer-byte mb 0x64)                                 ;; ".d"
-      (wb/wasm-buffer-byte mb (+ 48 k))
-      (wb/wasm-buffer-byte mb 0) (wb/wasm-buffer-byte mb (+ efi (+ k 1)))
-      (recur (inc k)))))
+  (let [mx (wb/meta-export-bytes mb)]   ;; THE LAZY DEF ROOT armed: "$meta" last (content 66, 6 exports)
+    (when (>= efi 124) (refuse! "an entry past funcidx 123 with the row's entries"))
+    (wb/wasm-buffer-byte mb 0x07)
+    (wb/wasm-buffer-byte mb (if mx 66 58))                       ;; content: 1 + (1 + 6 + 2) + 4 x (1 + 9 + 2)
+    (wb/wasm-buffer-byte mb (if mx 6 5))
+    ;; the names as bytes, as wb/export-func-at and runtime_abi.vs invoke-export-section write them: name! takes letters and
+    ;; digits only (MEASURED on the integrator's probe b46e3597: `UNI-GAP vs.wasm.encode: a name character "$"` x18)
+    (wb/wasm-buffer-byte mb 6)
+    (wb/wasm-buffer-byte mb 0x24) (wb/wasm-buffer-byte mb 0x65) (wb/wasm-buffer-byte mb 0x6e)   ;; "$en"
+    (wb/wasm-buffer-byte mb 0x74) (wb/wasm-buffer-byte mb 0x72) (wb/wasm-buffer-byte mb 0x79)   ;; "try"
+    (wb/wasm-buffer-byte mb 0) (wb/wasm-buffer-byte mb efi)
+    (loop [k 0]
+      (when (<= k 3)
+        (wb/wasm-buffer-byte mb 9)
+        (wb/wasm-buffer-byte mb 0x69) (wb/wasm-buffer-byte mb 0x6e) (wb/wasm-buffer-byte mb 0x76)   ;; "inv"
+        (wb/wasm-buffer-byte mb 0x6f) (wb/wasm-buffer-byte mb 0x6b) (wb/wasm-buffer-byte mb 0x65)   ;; "oke"
+        (wb/wasm-buffer-byte mb 0x2e) (wb/wasm-buffer-byte mb 0x64)                                 ;; ".d"
+        (wb/wasm-buffer-byte mb (+ 48 k))
+        (wb/wasm-buffer-byte mb 0) (wb/wasm-buffer-byte mb (+ efi (+ k 1)))
+        (recur (inc k))))
+    (when mx (wb/wasm-buffer-bytes mb mx))))
 
 (defn- invoke-packed-body!
   "invoke.d1's body for a fn of four to eight params. Two callers reach it, told apart by the CLO block's capture count

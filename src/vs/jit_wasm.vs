@@ -18269,6 +18269,22 @@
 (defn w9e-none? [x]
   (if (nil? x) true (if (= x 0) true (= x false))))
 
+;; THE LAZY DEF ROOT (type-system unit N, the lazy def-metadata builder): the printed metadata analyzer.vs vs-def-core
+;; put on a def node under "vsMeta", interned as the STRING_LEAF the def's `$meta` answers (runtime_abi.vs
+;; def-module-for); -1 for a def that keeps the eager statement. The node's meta is k.amc's flat MAP-form, its string
+;; keys made keywords (program_runtime.vs $amc_key), its values as they were; a string key is read as closed-at reads one
+(defn def-lazy-meta-leaf [node]
+  (let [m (ir-get node "meta")
+        n (if (w9e-none? m) 0 (if (= (-ir-slab-type-key m) 0x6d617020) (frame-count m) 0))
+        t (loop [p 0]
+            (if (< (+ p 1) n)
+              (let [k (frame-slot-offset m (int p))]
+                (if (or (= k "vsMeta") (and (reader-keyword? k) (= (.-name k) "vsMeta")))
+                  (frame-slot-offset m (int (+ p 1)))
+                  (recur (+ p 2))))
+              nil))]
+    (if (w9e-none? t) -1 (vs.jit-wasm/wasm-intern-str t))))
+
 ;; ── the dispatcher recursion: `emit-ir-node` (28 sites) ─────────
 ;; CONTRACT. Look the node's TYPE up among this module's emit-wat-* defns
 ;; (26 rows), call `(wfn mb node nil)`, and throw the gap sentinel when the

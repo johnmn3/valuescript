@@ -644,6 +644,123 @@
 (defn header [mb]
   (wasm-buffer-bytes mb [0x00 0x61 0x73 0x6d 0x01 0x00 0x00 0x00]))
 
+;; ══ THE LAZY DEF ROOT's `$meta` (type-system unit N, the lazy def-metadata builder) ══
+;; A def root whose metadata the analyzer printed (analyzer.vs lazy-meta-text; the coordinator's yes, 2026-12-12
+;; 7:02 AM ET: "The metadata is a leaf in the def's own module, read when asked: in band, no side record") answers it
+;; from its own module: one more function, `$meta () -> i32`, exported, whose body is `i32.const <the text's
+;; STRING_LEAF>` — a literal, which the records make the leaf's import as they make every literal's. runtime_abi.vs
+;; def-module-for arms it for the buffer it frames (meta-arm!) and closes it (meta-finish!). Armed, the writers add
+;; $meta's entries to the sections they write: a () -> i32 type where the frame declares none (type-section-many), its
+;; function (func-section-one, func-section-many), its export (export-func-at, export-clo-entry; runtime_abi.vs
+;; invoke-export-section and vs.wasm.encode's writer through meta-export-bytes); and meta-finish! appends its body as
+;; the code section's last. Every vs.pos mark is an absolute byte offset in the module, recorded while the code is
+;; written, so a body after the last moves none. A writer not armed for its buffer writes what it wrote before, byte for
+;; byte. The state is one atom keyed by the buffer: compile time is single-threaded (analyzer.vs def-meta-kind's reason),
+;; and a buffer other than the armed one — a closure's, a retried frame's fresh one — is not armed
+(def meta-pending (atom nil))   ;; [mb leaf void-typeidx func? export?] while def-module-for frames mb, else nil
+(defn meta-armed [mb]
+  (let [p @meta-pending] (if (nil? p) nil (if (identical? (nth p 0) mb) p nil))))
+(defn meta-arm! [mb leaf] (reset! meta-pending [mb leaf 0 false false]) nil)
+(defn meta-disarm! [] (reset! meta-pending nil) nil)
+(defn meta-set! [i v] (let [p @meta-pending] (when (not (nil? p)) (reset! meta-pending (assoc p i v)))) nil)
+;; the LEB128 at byte i of the buffer: [its value, the index after it]
+(defn -meta-uleb-at [mb i]
+  (loop [i i v 0 sh 0]
+    (let [b (-wasm-buffer-slab-byte-at mb i)
+          v2 (bit-or v (bit-shift-left (bit-and b 0x7f) sh))]
+      (if (= (bit-and b 0x80) 0) [v2 (+ i 1)] (recur (+ i 1) v2 (+ sh 7))))))
+(defn -meta-after-name [mb i] (let [r (-meta-uleb-at mb i)] (+ (nth r 1) (nth r 0))))
+(defn -meta-after-limits [mb i]
+  (let [r (-meta-uleb-at mb (+ i 1))]
+    (if (= (bit-and (-wasm-buffer-slab-byte-at mb i) 1) 0) (nth r 1) (nth (-meta-uleb-at mb (nth r 1)) 1))))
+(defn -meta-func-imports [mb i n]   ;; the func imports among the import section's n entries from byte i
+  (loop [k 0 i i c 0]
+    (if (< k n)
+      (let [j (-meta-after-name mb (-meta-after-name mb i))
+            kind (-wasm-buffer-slab-byte-at mb j)]
+        (cond (= kind 0) (recur (+ k 1) (nth (-meta-uleb-at mb (+ j 1)) 1) (+ c 1))
+              (= kind 1) (recur (+ k 1) (-meta-after-limits mb (+ j 2)) c)   ;; table: its reftype, its limits
+              (= kind 2) (recur (+ k 1) (-meta-after-limits mb (+ j 1)) c)   ;; memory: its limits
+              :else (recur (+ k 1) (+ j 3) c)))                             ;; global: its type, its mutability
+      c)))
+;; $meta's function index, read from the sections written so far: the func imports, then the defined functions, of
+;; which $meta is the last
+(defn meta-funcidx [mb]
+  (let [len (wasm-buffer-length mb)]
+    (loop [i 8 fi 0 nd 0]
+      (if (< i len)
+        (let [r (-meta-uleb-at mb (+ i 1))
+              c (nth r 1)
+              id (-wasm-buffer-slab-byte-at mb i)]
+          (cond (= id 2) (let [n (-meta-uleb-at mb c)] (recur (+ c (nth r 0)) (-meta-func-imports mb (nth n 1) (nth n 0)) nd))
+                (= id 3) (recur (+ c (nth r 0)) fi (nth (-meta-uleb-at mb c) 0))
+                :else (recur (+ c (nth r 0)) fi nd)))
+        (- (+ fi nd) 1)))))
+;; the export entry "$meta" an armed writer appends (8 bytes: name length, "$meta", kind func, the index), else nil; an
+;; index past 127 is not armed, and meta-finish! refuses the module
+(defn meta-export-bytes [mb]
+  (if (nil? (meta-armed mb))
+    nil
+    (let [fi (meta-funcidx mb)]
+      (if (> fi 127)
+        nil
+        (do (meta-set! 4 true)
+            [0x05 0x24 0x6d 0x65 0x74 0x61 0x00 fi])))))
+;; xs (a vector, or a DSL list: vs.wasm.encode passes one) with x last, as a vector
+(defn meta-append [xs x]
+  (let [n (count xs)] (loop [i 0 v []] (if (< i n) (recur (+ i 1) (conj v (nth xs i))) (conj v x)))))
+(defn meta-typeidx [mb] (let [p (meta-armed mb)] (if (nil? p) -1 (nth p 2))))
+(defn meta-func-noted! [mb] (when (meta-armed mb) (meta-set! 3 true)) nil)
+;; the functypes an armed type-section-many writes: a () -> i32 found (its index noted) or appended
+(defn meta-functypes [mb functypes]
+  (if (nil? (meta-armed mb))
+    functypes
+    (let [n (count functypes)
+          k (loop [i 0] (if (< i n)
+                          (let [ft (nth functypes i)]
+                            (if (and (= (count (nth ft 0)) 0) (= (count (nth ft 1)) 1) (= (nth (nth ft 1) 0) 0x7f))
+                              i
+                              (recur (+ i 1))))
+                          -1))]
+      (if (>= k 0)
+        (do (meta-set! 2 k) functypes)
+        (do (meta-set! 2 n) (meta-append functypes [[] [0x7f]]))))))
+;; close the armed buffer: append $meta's body as the code section's last — its size, no locals, `i32.const <leaf>`,
+;; `end` — then the section's function count and size re-patched in their own widths (one byte, or the 5-byte LEB
+;; code-begin reserves). :ok, or why not: the caller refuses the module, since its def took no eager statement
+(defn meta-finish! [mb]
+  (let [p (meta-armed mb)]
+    (meta-disarm!)
+    (cond
+      (nil? p) :ok
+      (not (and (nth p 3) (nth p 4))) :meta-unframed   ;; a writer that does not know $meta framed this module
+      :else
+        (let [len (wasm-buffer-length mb)
+              cs (loop [i 8 last -1]
+                   (if (< i len)
+                     (let [r (-meta-uleb-at mb (+ i 1))] (recur (+ (nth r 1) (nth r 0)) i))
+                     (if (= i len) last -1)))]
+          (if (or (< cs 0) (not (= (-wasm-buffer-slab-byte-at mb cs) 0x0a)))
+            :meta-no-code-last
+            (let [r (-meta-uleb-at mb (+ cs 1))
+                  szpos (+ cs 1)
+                  cstart (nth r 1)
+                  szw (- cstart szpos)
+                  cnt (-wasm-buffer-slab-byte-at mb cstart)]
+              (if (or (> cnt 126) (not (or (= szw 1) (= szw 5))))
+                :meta-code-shape
+                (let [bpos (wasm-buffer-length mb)]
+                  (wasm-buffer-byte mb 0x00)   ;; the body's size, patched below
+                  (wasm-buffer-byte mb 0x00)   ;; no locals
+                  (i32-const mb (nth p 1))
+                  (wasm-buffer-byte mb 0x0b)
+                  (wasm-buffer-patch-byte mb bpos (- (- (wasm-buffer-length mb) bpos) 1))
+                  (wasm-buffer-patch-byte mb cstart (+ cnt 1))
+                  (let [sz (- (wasm-buffer-length mb) cstart)]
+                    (if (= szw 5)
+                      (do (patch-uleb5 mb szpos sz) :ok)
+                      (if (> sz 127) :meta-code-overflow (do (wasm-buffer-patch-byte mb szpos sz) :ok))))))))))))
+
 ;; type section with ONE functype params→result. params = vec of
 ;; type-bytes; result = a single type-byte. Single-byte section size
 ;; (params + result must stay under 128 bytes).
@@ -676,7 +793,9 @@
 
 ;; function section: one entry → type idx 0.
 (defn func-section-one [mb]
-  (wasm-buffer-bytes mb [0x03 0x02 0x01 0x00]))
+  (if (nil? (meta-armed mb))
+    (wasm-buffer-bytes mb [0x03 0x02 0x01 0x00])
+    (do (meta-func-noted! mb) (wasm-buffer-bytes mb [0x03 0x03 0x02 0x00 (meta-typeidx mb)]))))   ;; armed: $meta after $entry
 
 ;; export section: func 0 as "$entry" (6 bytes: $ e n t r y).
 ;; content = vec(1) namelen(6) name(6) kind(0) idx(0) = 10 bytes (0x0a).
@@ -775,8 +894,9 @@
 ;; func/import references a type by index, so put ()→i32 (the $entry type) FIRST
 ;; — then func-section-one (typeidx 0) still frames a single $entry. Returns :ok
 ;; or :overflow (content ≥ 128 B).
-(defn type-section-many [mb functypes]
-  (let [nt (count functypes)
+(defn type-section-many [mb functypes0]
+  (let [functypes (meta-functypes mb functypes0)   ;; armed: $meta's () -> i32, found or appended
+        nt (count functypes)
         sz (loop [i 0 s 1]                       ;; 1 = the type-count byte
              (if (< i nt)
                (let [ft (nth functypes i)]
@@ -878,8 +998,9 @@
 
 ;; func-section-many — declare N local funcs by type index (vec of typeidxs).
 ;; (func-section-one above stays the single-$entry convenience.)
-(defn func-section-many [mb typeidxs]
-  (let [n       (count typeidxs)
+(defn func-section-many [mb typeidxs0]
+  (let [typeidxs (if (nil? (meta-armed mb)) typeidxs0 (do (meta-func-noted! mb) (meta-append typeidxs0 (meta-typeidx mb))))   ;; armed: $meta last
+        n       (count typeidxs)
         ;; content = count-uleb + Σ typeidx-uleb. The frames' typeidxs are ≤ 8 (1 byte
         ;; each), so content = uleb-size(n) + n; n ≤ 126 fits a 1-byte size.
         content (+ (uleb-size n) n)]
@@ -906,14 +1027,15 @@
 (defn export-func-at [mb funcidx]
   (if (> funcidx 127)
     :overflow
-    (do
+    (let [mx (meta-export-bytes mb)]   ;; armed: "$meta" after "$entry" (content 18, 2 exports)
       (wasm-buffer-byte mb 0x07)                          ;; section id: export
-      (wasm-buffer-byte mb 0x0a)                          ;; content size = 10
-      (wasm-buffer-byte mb 0x01)                          ;; 1 export
+      (wasm-buffer-byte mb (if mx 18 0x0a))               ;; content size = 10
+      (wasm-buffer-byte mb (if mx 2 0x01))                ;; 1 export
       (wasm-buffer-byte mb 0x06)                          ;; namelen = 6
       (wasm-buffer-bytes mb [0x24 0x65 0x6e 0x74 0x72 0x79])  ;; "$entry"
       (wasm-buffer-byte mb 0x00)                          ;; export kind: func
       (wasm-buffer-byte mb funcidx)                       ;; func index (< 128 ⇒ 1 byte)
+      (when mx (wasm-buffer-bytes mb mx))
       :ok)))
 
 ;; export TWO funcs: "$clo" (the closure body) at clo-fi + "$entry" at entry-fi.
@@ -923,16 +1045,17 @@
 (defn export-clo-entry [mb clo-fi entry-fi]
   (if (or (> clo-fi 127) (> entry-fi 127))
     :overflow
-    (do
+    (let [mx (meta-export-bytes mb)]   ;; armed: "$meta" last (content 25, 3 exports)
       (wasm-buffer-byte mb 0x07)                          ;; section id: export
-      (wasm-buffer-byte mb 17)                            ;; content size
-      (wasm-buffer-byte mb 0x02)                          ;; 2 exports
+      (wasm-buffer-byte mb (if mx 25 17))                 ;; content size
+      (wasm-buffer-byte mb (if mx 3 0x02))                ;; 2 exports
       (wasm-buffer-byte mb 0x04)                          ;; namelen = 4
       (wasm-buffer-bytes mb [0x24 0x63 0x6c 0x6f])        ;; "$clo"
       (wasm-buffer-byte mb 0x00) (wasm-buffer-byte mb clo-fi)      ;; func clo-fi
       (wasm-buffer-byte mb 0x06)                          ;; namelen = 6
       (wasm-buffer-bytes mb [0x24 0x65 0x6e 0x74 0x72 0x79])  ;; "$entry"
       (wasm-buffer-byte mb 0x00) (wasm-buffer-byte mb entry-fi)    ;; func entry-fi
+      (when mx (wasm-buffer-bytes mb mx))
       :ok)))
 
 ;; uleb-size — how many bytes the unsigned-LEB128 encoding of n occupies (n≥0).

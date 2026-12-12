@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1 lazy-items-text lazy-meta-text ses-root-take!)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -1887,7 +1887,9 @@
   (let [name-sym (form-nth form 1)]
     (if (not (reader-symbol? name-sym))
       nil
-      (let [name (cljs-spelled ns (reader-symbol-name name-sym))   ;; CLJS INTEROP: a reserved name, <name>--cljs
+      (let [root? (ses-root-take! (reader-symbol-name name-sym))   ;; THE LAZY DEF ROOT, taken before the init (ses-root-def)
+            name (cljs-spelled ns (reader-symbol-name name-sym))   ;; CLJS INTEROP: a reserved name, <name>--cljs
+            earlier? (vs.analyzer-scope/nsc-defs-has? ns name)   ;; an earlier def or declare of the name in this unit
             _ (ns-add-def ns name)
             qualified (str (vs.analyzer-scope/nsc-name ns) "/" name)
             name-id (__vs-internId qualified)
@@ -1941,10 +1943,23 @@
                                  scope ns (vs-child-opts def-opts init-idx))
                      (make-literal-node nil)))
             _dj (reset! def-init-fn false)
-            meta (__vs-defMeta (vs.analyzer/reader-symbol-meta name-sym) docstring)
+            ;; THE LAZY DEF ROOT (type-system unit N; the coordinator's yes, 2026-12-12 7:02 AM ET, "Rule A's four
+            ;; conditions as written"): a def root of THE SESSION whose metadata is constant data, not :dynamic, not a
+            ;; def that loads now, its name with no earlier def or declare in this unit — so a watch added to a
+            ;; declared var still sees the def (UP1 D1) — takes no second statement. Its metadata rides the def node as
+            ;; one printed text ("vsMeta"), which the def's own module answers from `$meta` (runtime_abi.vs
+            ;; def-module-for) and core.vs prog-h-var-meta reads when asked. "" is a lazy def with none; nil an eager one
+            lazy (if (and root? (not earlier?) (not declared?) (not _ld) (user-def-meta? ns))
+                   (lazy-meta-text (vs.analyzer/reader-symbol-meta-form name-sym) docstring dmeta)
+                   nil)
+            smeta (vs.analyzer/reader-symbol-meta name-sym)
+            meta (__vs-defMeta (if (or (nil? lazy) (= lazy ""))
+                                 smeta
+                                 (if (nil? smeta) (js-obj "vsMeta" lazy) (object-assign smeta "vsMeta" lazy)))
+                               docstring)
             dnode (make-def-node qualified name-id init meta)
             vm (if (user-def-meta? ns) (def-var-meta-form name-sym docstring ns dmeta declared?) nil)]
-        (if (not (user-def-meta? ns))
+        (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
           dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
           ;; for a def with no metadata of its own: the var takes its metadata and the def answers it, as Clojure's does
@@ -1994,6 +2009,29 @@
 ;; did the top-level form under analysis define a macro (vs-analyze-defmacro sets it; ses-top-unroll clears it before
 ;; each form; ses-load-now? reads it)? An atom for the reason above
 (def ses-saw-defmacro (atom false))
+;; THE LAZY DEF ROOT (type-system unit N, the lazy def-metadata builder; the coordinator's yes, 2026-12-12 7:02 AM ET:
+;; "The metadata is a leaf in the def's own module, read when asked: in band, no side record"): the name a standing
+;; top-level form of THE SESSION defines — a `def`, or a defn after ses-defn-store qualified its head — set by
+;; ses-top-unroll when form i stands, nil for any other form. vs-def-core takes it once, before the def's init, so a def
+;; inside the init is no root. Root scope cannot tell it: a def under a top-level `when` or `let` sees the root scope
+;; too, and stands as `if` / `let*`, never as a def. A compile outside THE SESSION sets none, and its defs keep the eager
+;; statement. An atom for the reason above
+(def ses-root-def (atom nil))
+(defn ses-root-def-name [form]   ;; the raw name of a standing def / defn / defn- form, else nil
+  (if (and (form-list? form) (> (form-count form) 2) (reader-symbol? (form-nth form 0)) (reader-symbol? (form-nth form 1))
+           (nil? (reader-symbol-ns (form-nth form 1))))
+    (let [h (form-nth form 0)
+          hn (reader-symbol-name h)
+          hs (reader-symbol-ns h)]
+      (if (or (and (= hn "def") (nil? hs))
+              (and (or (= hn "defn") (= hn "defn-")) (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))))
+        (reader-symbol-name (form-nth form 1))
+        nil))
+    nil))
+(defn ses-root-take! [nm]   ;; is nm the standing form's def root? Clears the mark either way
+  (let [r @ses-root-def]
+    (reset! ses-root-def nil)
+    (if (nil? r) false (= r nm))))
 ;; THE RECUR TAIL (UP1 finish unit 10): is the form being analyzed in a recur's tail position — true in a loop's or an
 ;; fn arity's body and down its last forms and if branches, false in a call's operands, a literal's items, a let's or
 ;; loop's inits, an if's test and a do's statements. A recur outside it is refused as Clojure's compiler refuses it,
@@ -2169,6 +2207,98 @@
                                       (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "quote") v))
                                       v))))
         (reader-map acc)))))
+
+;; THE LAZY DEF ROOT's text (type-system unit N, the lazy def-metadata builder): a def root's metadata printed at
+;; compile time, as core.vs prog-h-misc-read1 reads it back — the map def-var-meta-form's (merge …) evaluates to, less
+;; {:ns :name}, which core.vs prog-h-var-meta makes from the var's name; a key's last pair wins, as merge's. "" when the
+;; def has none. nil — the def keeps the eager statement — when a part is not constant data: a symbol or a call the load
+;; would evaluate (a :tag symbol stays a symbol, as meta-tag-quoted keeps it), a number (at compile time a whole double
+;; prints as a long: MEASURED main 3c0c9d39, (str 1.0) "1"), a char, a regex, a set; or when a key is :dynamic
+;; (rt-var-dynamic! runs at the load)
+(defn lazy-str-text [s]
+  (let [n (string-length s)]
+    (loop [i 0 a 0 out "\""]
+      (if (< i n)
+        (let [c (.charCodeAt s i)
+              e (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t" :else nil)]
+          (if (nil? e)
+            (recur (+ i 1) a out)
+            (recur (+ i 1) (+ i 1) (str out (.slice s a i) e))))
+        (str out (.slice s a n) "\"")))))
+(defn lazy-sym-text [s]
+  (let [sns (reader-symbol-ns s)]
+    (if (nil? sns) (reader-symbol-name s) (str sns "/" (reader-symbol-name s)))))
+(defn lazy-kw-text [k]
+  (let [kns (vs.reader/keyword-ns k)]
+    (if (nil? kns) (str ":" (.-name k)) (str ":" kns "/" (.-name k)))))
+(defn lazy-quote-form? [v]   ;; (quote x)
+  (and (form-list? v) (= (form-count v) 2) (reader-symbol? (form-nth v 0))
+       (= (reader-symbol-name (form-nth v 0)) "quote")
+       (let [hs (reader-symbol-ns (form-nth v 0))] (or (nil? hs) (= hs "clojure.core")))))
+(defn lazy-const-text [v q?]   ;; q?: inside a quote, where a symbol and a list are data
+  (cond
+    (nil? v) "nil"
+    (= v true) "true"
+    (= v false) "false"
+    (js-string? v) (lazy-str-text v)
+    (reader-keyword? v) (lazy-kw-text v)
+    (reader-symbol? v) (let [nm (reader-symbol-name v)]
+                         (cond q? (lazy-sym-text v)
+                               (and (nil? (reader-symbol-ns v)) (or (= nm "true") (= nm "false") (= nm "nil"))) nm
+                               :else nil))
+    (form-list? v) (if q?
+                     (lazy-items-text v "(" ")" true)
+                     (if (lazy-quote-form? v) (lazy-const-text (form-nth v 1) true) nil))
+    (form-vector? v) (lazy-items-text v "[" "]" q?)
+    (form-map? v) (lazy-items-text v "{" "}" q?)
+    :else nil))
+(defn lazy-items-text [v open close q?]
+  (let [n (form-count v)]
+    (loop [i 0 out open]
+      (if (< i n)
+        (let [t (lazy-const-text (form-nth v i) q?)]
+          (if (nil? t) nil (recur (+ i 1) (if (= i 0) (str out t) (str out " " t)))))
+        (str out close)))))
+(defn lazy-meta-pairs [m acc tag?]   ;; m's pairs as texts pushed onto acc; nil when one is not constant or is :dynamic
+  (let [n (form-count m)]
+    (loop [i 0 acc acc]
+      (if (< (+ i 1) n)
+        (let [k (form-nth m i)
+              v (form-nth m (+ i 1))
+              kt (lazy-const-text k false)
+              vt (if (and tag? (reader-keyword? k) (= (.-name k) "tag") (reader-symbol? v))
+                   (lazy-sym-text v)
+                   (lazy-const-text v false))]
+          (if (or (nil? kt) (nil? vt) (= kt ":dynamic"))
+            nil
+            (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push acc kt) vt))))
+        acc))))
+(defn lazy-pairs-print [l]   ;; a list form of key / value texts → "{k v …}", a key's last pair winning; "" for none
+  (let [n (form-count l)]
+    (if (= n 0)
+      ""
+      (loop [i 0 out "{" first? true]
+        (if (< i n)
+          (let [k (form-nth l i)
+                later? (loop [j (+ i 2)] (if (< j n) (if (= (form-nth l j) k) true (recur (+ j 2))) false))]
+            (if later?
+              (recur (+ i 2) out first?)
+              (recur (+ i 2) (str out (if first? "" " ") k " " (form-nth l (+ i 1))) false)))
+          (str out "}"))))))
+(defn lazy-meta-text [raw docstring dmeta]   ;; def-var-meta-form's parts, its declare excluded (a declared name is eager)
+  (let [a0 (vs.analyzer/reader-accum-new)
+        a1 (cond (nil? raw) a0 (form-map? raw) (lazy-meta-pairs raw a0 true) :else nil)
+        a2 (if (or (nil? a1) (nil? docstring))
+             a1
+             (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a1 ":doc") (lazy-str-text docstring)))
+        a3 (cond (or (nil? a2) (nil? dmeta)) a2
+                 (form-list? dmeta) (loop [i 1 a a2]
+                                      (cond (nil? a) nil
+                                            (< i (form-count dmeta)) (recur (+ i 1) (let [m (form-nth dmeta i)]
+                                                                                       (if (form-map? m) (lazy-meta-pairs m a false) nil)))
+                                            :else a))
+                 :else nil)]
+    (if (nil? a3) nil (lazy-pairs-print (vs.analyzer/make-list a3)))))
 
 ;; a :tag symbol a collection literal's metadata names resolves here — by vs-analyze-symbol's own tests, in its order
 ;; (the ns's defs — a deftype or record is a def —, its refers, the core's java/text/num names, a referred public core
@@ -22437,9 +22567,10 @@
 (defn ses-top-unroll [acc i scope ns]
   (do
     (reset! ses-saw-defmacro false)
+    (reset! ses-root-def nil)
     (let [repl (ses-top-forms (form-nth acc i) scope ns)]
       (if (nil? repl)
-        acc
+        (do (reset! ses-root-def (ses-root-def-name (form-nth acc i))) acc)
         (let [n (form-count acc)
               k (form-count repl)]
           (loop [j 0 a (vs.analyzer/reader-accum-new)]

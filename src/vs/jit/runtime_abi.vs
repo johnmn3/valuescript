@@ -34,7 +34,7 @@
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
 ;; before their defs below; the migration census reads zero uncovered forward references.
-(declare body-has-arrmap? body-has-mapcap? body-has-mcn? body-has-predcall? body-has-reduce? wext-def-module-for
+(declare body-has-arrmap? body-has-mapcap? body-has-mcn? body-has-predcall? body-has-reduce? def-module-frame wext-def-module-for
   wext-module-for wmulti-module-for wretclo-module-for wuni-module-for wxc-module-for wu-d0 wu-d1 wu-d2 wu-d3
   wu-d4 wu-d5 wu-d6 wu-d7 wu-d8 body-has-nilbool?)
 
@@ -159,6 +159,20 @@
       (when (if (.-_wbSlab mb) (> (frame-count mb) 49) false)
         (frame-set-slot-offset mb 49 nid))
       (when (vs.jit-wasm/w5-rung-why?) (vs.jit-wasm/w5-why-def-set-id! nid))))
+  ;; THE LAZY DEF ROOT (type-system unit N, the lazy def-metadata builder): a def the analyzer gave no eager metadata
+  ;; statement carries its printed metadata, and its module answers it from `$meta` — armed here for this buffer
+  ;; (vs.jit.wasm-builder meta-arm!: the section writers add its entries), its body appended once the frame has written
+  ;; the module (meta-finish!). A module that cannot carry it is refused: its def took no statement, so a module without
+  ;; $meta would lose the metadata
+  (vs.jit.wasm-builder/meta-disarm!)
+  (let [lz (vs.jit-wasm/def-lazy-meta-leaf node)]
+    (when (> lz 0) (vs.jit.wasm-builder/meta-arm! mb lz)))
+  (let [r (def-module-frame mb node)]
+    (if (= (vs.jit.wasm-builder/meta-finish! mb) :ok)
+      r
+      (vs.jit-wasm/emit-gap))))
+;; the def root's module, framed by the frame its init needs (def-module-for's routing, above)
+(defn def-module-frame [mb node]
   (let [init (vs.jit-wasm/def-init node)]
     (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)  ;; 'NFN ': the fn IS the module
       ;; Routing an 'NFN ' init. A gap here is a trap (there is no try-the-next-frame
@@ -379,10 +393,10 @@
 ;; frames' $entry sits at 23 … 47) — content 1 + 9 + 4 x 12 = 58 B
 (defn- invoke-export-section [mb efi inv]
   (if inv
-    (do
+    (let [mx (vs.jit.wasm-builder/meta-export-bytes mb)]   ;; THE LAZY DEF ROOT armed: "$meta" last (content 66, 6 exports)
       (vs.jit.wasm-builder/wasm-buffer-byte mb 0x07)          ;; section id: export
-      (vs.jit.wasm-builder/wasm-buffer-byte mb 58)            ;; content size
-      (vs.jit.wasm-builder/wasm-buffer-byte mb 5)             ;; 5 exports
+      (vs.jit.wasm-builder/wasm-buffer-byte mb (if mx 66 58)) ;; content size
+      (vs.jit.wasm-builder/wasm-buffer-byte mb (if mx 6 5))   ;; 5 exports
       (vs.jit.wasm-builder/wasm-buffer-byte mb 6)
       (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x24 0x65 0x6e 0x74 0x72 0x79])   ;; "$entry"
       (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
@@ -395,6 +409,7 @@
           (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
           (vs.jit.wasm-builder/wasm-buffer-byte mb (+ efi (+ k 1)))
           (recur (inc k))))
+      (when mx (vs.jit.wasm-builder/wasm-buffer-bytes mb mx))
       :ok)
     (vs.jit.wasm-builder/export-func-at mb efi)))
 ;; invoke.d1's body for a fn of four to eight params (backend.vs packed-body's bytes; vs.wasm.encode/invoke-packed-body!
