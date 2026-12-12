@@ -2046,17 +2046,26 @@
 
 (defn par-plan
   "eve-mint-par plan: files owned largest closure first, each to the group whose loaded set grows the makespan least ->
-   [[owned loaded] …] (both sorted) for the groups that own a file"
-  [clos w k]
+   [[owned loaded] …] (both sorted) for the groups that own a file. cap (--max-load, 0 none): a group takes a file only
+   while its loaded set stays at most cap files (an empty group takes any file) — the session's slab bounds how much one
+   group loads, and makespan alone piles every overlapping closure into one group. MEASURED (2026-12-12 3:22 AM ET, pair
+   95a011effe3a3f6b, toolchain/eve-closure.txt, no cap): g0 loaded 134 files and trapped at the 32,768-page cap after
+   all 3,877 requests (rc 134, no dump); g1 loaded 125 and peaked at 25,297 pages"
+  [clos w k cap]
   (let [cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))
         order (b/sort-by-index (fn [a c] (let [ca (cost (nth clos a)) cc (cost (nth clos c))] (or (> ca cc) (and (= ca cc) (> a c))))) (vec (range (count clos))))
         [loads owned] (reduce (fn [[loads owned] i]
                                 (let [best (reduce (fn [best g]
+                                                     (if (and (> cap 0) (seq (nth loads g)) (> (count (into (nth loads g) (nth clos i))) cap))
+                                                       best
                                                      (let [new (cost (into (nth loads g) (nth clos i)))
                                                            span (reduce max new (map (fn [h] (cost (nth loads h))) (remove (fn [h] (= h g)) (range k))))
                                                            key [span (- new (cost (nth loads g))) g]]
-                                                       (if (or (nil? best) (let [[a1 a2 a3] key [b1 b2 b3] (first best)] (or (< a1 b1) (and (= a1 b1) (or (< a2 b2) (and (= a2 b2) (< a3 b3))))))) [key g] best)))
+                                                       (if (or (nil? best) (let [[a1 a2 a3] key [b1 b2 b3] (first best)] (or (< a1 b1) (and (= a1 b1) (or (< a2 b2) (and (= a2 b2) (< a3 b3))))))) [key g] best))))
                                                    nil (range k))
+                                      _ (when (nil? best)
+                                          (fail (str "eve-mint-par: no group of " k " can load file " i " (closure " (count (nth clos i))
+                                                     " files) within --max-load " cap ": raise --groups or the cap")))
                                       g (second best)]
                                   [(assoc loads g (into (nth loads g) (nth clos i))) (update owned g conj i)]))
                               [(vec (repeat k #{})) (vec (repeat k []))] order)]
@@ -2097,7 +2106,7 @@
 
 (defn eve-mint-par
   "toolchain/eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <tree>]
-   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
+   [--minter <sha>] [--prefix <file>] [--slices M] [--max-load F] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
    its EVE-PAR lines; the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its
    own copy of out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check,
    stamps, check (in process). --sessions-only stops after the sessions (their dumps checked) and --write-only is the
@@ -2111,7 +2120,7 @@
                   (cond (= x "--plan-only") (recur (rest a) (assoc o :plan-only true))
                         (= x "--write-only") (recur (rest a) (assoc o :write-only true))
                         (= x "--sessions-only") (recur (rest a) (assoc o :sessions-only true))
-                        (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices"} x) (recur (drop 2 a) (assoc o x (second a)))
+                        (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices" "--max-load"} x) (recur (drop 2 a) (assoc o x (second a)))
                         :else (fail (str "eve-mint-par: unknown option " x))))))
         root (normpath cwd (get o "--root")) k (parse-long (get o "--groups")) jobs (parse-long (get o "--jobs"))
         wdir (get o "--weights")
@@ -2122,7 +2131,7 @@
         slices (if (get o "--slices") (parse-long (get o "--slices")) 0)
         groups (if (> slices 0)
                  (let [allf (vec (range (count L)))] (vec (repeat slices [allf allf])))
-                 (par-plan clos w k))
+                 (par-plan clos w k (if (get o "--max-load") (parse-long (get o "--max-load")) 0)))
         cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))]
     (doseq [g (range (count groups))]
       (let [[own load] (nth groups g)]
