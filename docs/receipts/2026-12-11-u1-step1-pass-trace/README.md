@@ -48,6 +48,15 @@ branch — owed before any build, not before this commit).
   455 s with 0 errors; the `analyzer.vs` whole-file load was still running when
   this step was committed on the coordinator's order and its verdict will be
   added here when it lands.
+- Amendment (2026-12-11, ~10:2x PM ET): the whole-file load finished
+  (2,995 s total). `jit_wasm.vs` loaded whole in 411 s, 0 errors;
+  `analyzer.vs` loaded whole in 2,981 s, 0 errors — the file as committed
+  through step 2 compiles whole in a session. The load's own case driver
+  then errored before any case ran ("name: not a string, symbol or
+  keyword: #object[]" in the driver forms; one case form of the driver's
+  was itself unbalanced), so the q-vol case remains undecided by this
+  route and stands as this receipt already leaves it: the step-7 probe
+  pair, running the test itself, decides it.
 - Root naming: the test drives `vs-analyze` with nil opts, where
   `auto-walk-eligible?` is false, so the walk never sets `f1-walk-q`.
   `vs-analyze` is therefore split into `vs-analyze-root` plus a thin wrapper
