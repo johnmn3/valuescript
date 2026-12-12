@@ -15,8 +15,7 @@
    the CID's slot is {\"in\" \"out\" \"reqIn\" \"reqOut\"}, the peer's {\"in\" \"out\"}. A byte count that is not a number
    (NaN) counts 0; an absent or empty CID / peer is not attributed.
 
-   No clock, no host call and no module-level state: the meters are values."
-  {:vs/lang true})
+   No clock, no host call and no module-level state: the meters are values.")
 
 (def INSTRUCTION-WEIGHT 1)
 ;; Stock QuickJS fires every JS_INTERRUPT_COUNTER_INIT (10000) instructions; the interpreter axis is count * this.
