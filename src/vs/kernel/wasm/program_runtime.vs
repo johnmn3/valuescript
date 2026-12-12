@@ -96531,12 +96531,12 @@
      ;; leaf: the bytes compared in place, or interned from a call temporary freed before the answer (rule 12: the
      ;; temporary holds no value, nothing reads it after, it is fully written before the intern reads it).
      ;; byte i (0..15) of the two-word literal p0 · p1, as $mklit stores it (little-endian)
-     (wasm/defn- lit_byte [p0 :- :i64 p1 :- :i64 i]
+     (wasm/defn- lit_byte [p0 :- :i64 p1 :- :i64 i :- :i32]
        (wasm/i32-wrap-i64
          (wasm/bit-and (wasm/shr-u (wasm/select p0 p1 (wasm/< i 8)) (wasm/i64-extend-i32-u (wasm/shl (wasm/bit-and i 7) 3)))
                        (wasm/i64-const "0xff"))))
      ;; for (str_content_eq a <the leaf of mklit p0 p1 n>): its length and its bytes read as $str_content_eq reads them
-     (wasm/defn- lit_ceq [a p0 :- :i64 p1 :- :i64 n]
+     (wasm/defn- lit_ceq [a :- :i32 p0 :- :i64 p1 :- :i64 n :- :i32]
        (wasm/let [i 0]
          (wasm/when (wasm/not= (kernel/string_length a) n) (wasm/return 0))
          (wasm/block done
@@ -96548,7 +96548,7 @@
          1))
      ;; for (str_content_eq a <the leaf of the 16-byte literal p0 p1 joined to the k-byte literal p2 p3>), n = 16 + k:
      ;; the same over a literal of up to 32 bytes
-     (wasm/defn- lit_ceq4 [a p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n]
+     (wasm/defn- lit_ceq4 [a :- :i32 p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32]
        (wasm/let [i 0]
          (wasm/when (wasm/not= (kernel/string_length a) n) (wasm/return 0))
          (wasm/block done
@@ -96561,7 +96561,7 @@
              (wasm/br L)))
          1))
      ;; for (runtime_str_eq_p a <the leaf of mklit p0 p1 n>), a nonzero: its raw length word and bytes, as that reads them
-     (wasm/defn- lit_req [a p0 :- :i64 p1 :- :i64 n]
+     (wasm/defn- lit_req [a :- :i32 p0 :- :i64 p1 :- :i64 n :- :i32]
        (wasm/let [i 0]
          (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a 16)) n) (wasm/return 0))
          (wasm/block done
@@ -96572,7 +96572,7 @@
              (wasm/br L)))
          1))
      ;; for (intern_leaf <the leaf of mklit p0 p1 n>): the intern of the literal's n bytes, staged in a call temporary
-     (wasm/defn- lit_intern [p0 :- :i64 p1 :- :i64 n]
+     (wasm/defn- lit_intern [p0 :- :i64 p1 :- :i64 n :- :i32]
        (wasm/let [b 0 r 0]
          (wasm/set! b (alloc_sized 17))
          (wasm/i64-store b p0)
@@ -96582,7 +96582,7 @@
          (wasm/when (wasm/<= r 0) (wasm/unreachable))
          r))
      ;; for (intern_leaf <the leaf of bw_lit4 p0 p1 p2 p3 n>), the same for a literal up to 32 bytes
-     (wasm/defn- lit_intern4 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n]
+     (wasm/defn- lit_intern4 [p0 :- :i64 p1 :- :i64 p2 :- :i64 p3 :- :i64 n :- :i32]
        (wasm/let [b 0 r 0]
          (wasm/set! b (alloc_sized 33))
          (wasm/i64-store b p0)
