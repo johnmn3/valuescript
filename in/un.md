@@ -105,3 +105,36 @@ blocked: src_api.vs (held as a patch, not committed). Its rewrite uses the 3-arg
 needs from C: one decision on that lint gap: (a) the lint learns the mangled spelling (a Python edit, which I may not
   write), or (b) core.vs on L1 gains an unmangled 3-arity spelling (L1's change list is frozen). Until then src_api
   stays marked.
+
+## 1:49 AM ET 2026-12-12 · ts/unit-n @ fe9c73c89 (unchanged, held) · ts/unit-n-n4 @ dfb8640f4
+step: N.4.1 closed except the groups held below; N.4.2 (toolchain/*.vs) done. Every commit is "written, NOT
+  VERIFIED" with tier 1 GREEN, and waits for L1's pair.
+moved since 1:28 AM:
+- Your 1:35 lint fix, done as asked: cherry-picked 69d495b8df0 as bab9e174e. src_api.vs's rewrite is committed
+  as dfb8640f4. Its commit's tier-1 line: `PASS  check-compiler-lints` … `TIER1: GREEN`.
+  - The deftest: un_semantics_test byte-functions-read-bytes gained five 3-arg assertions:
+    (byte-index-of "héllo" "l" 4) 4, (… "l" 2) 3, (… "é" 2) nil; (byte-last-index-of "héllo" "l" 3) 3, (… "l" 2) nil.
+  - The expected answers come from reading core.vs index-of--3 and last-index-of--3, not from a run.
+  - src_api.vs is not a front source.
+- N.4.2 batches 2–11 (6f57a9af7 … 7d898f0b3): every toolchain/*.vs tool is off the marker. The one mention left is
+  eve-kernel.vs:528, see below.
+- Defects the marker hid, fixed and named in the commits:
+  - drophc and unresolved built their byte needles with `str`, which renders a 0x01-led piece as a symbol
+    (core.vs 13564). Now `bytes`.
+  - kernel-assemble's esc walked chars over bytes.
+  - vs1-freeze, core-modules and build-census mixed char index-of with byte `.charCodeAt` scans.
+  - detranspile's find-text was O(n·k). Now byte-index-of.
+  - vs-build's code-bodies walked a wasm module's bytes but stopped at its char count.
+  - vs-build's session request frames gave a char length, where boot.vs:16911 reads n bytes.
+- speed-probe re-spelled (64-bit bit ops; a word is (int …), masked before an unsigned shift).
+  - It cannot run on main's pair: there (int x) is the checked cast. Measured: RUN-TRIP form 9 "integer overflow"
+    on in.txt, abc.txt and empty.txt.
+  - On L1, n_icast wraps, so it is checked there against sha256sum.
+  - It is the same digest but a different body, so the landing that carries it re-calibrates speed-gate's BYTES.
+- Named display changes (now chars, not bytes): cohost-boot 300 caps and "chars" labels; dropdel 160/400; vs-build
+  REFUSED 200 and the 136-wide log lines.
+running: nothing.
+blocked: no.
+needs from C: nothing now. A note for N.5: toolchain/eve-kernel.vs:528 writes `(ns … {:vs/lang true})` into the
+  modules it generates (src/vs/kernel/wasm/eve_hamt_util.vs, test/kernels/{codec,xxh3}/…/eve_*.vs). That line moves
+  with their regeneration in N.5, not alone, so the generator and its outputs stay equal.
