@@ -608,13 +608,15 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 6. **Resolver and store checks (PROBE: core.vs).** `admit-var!` in the resolvers, `admit-store!` in the store rows,
    and the store-site row constants from the analyzer. Green: `u4_eval_test.vs` `by-name-reach-is-held-to-the-ceiling`,
    `u4_redef_test.vs` `alter-var-root-cannot-widen`, `intern-cannot-widen`.
-   - **A store through `eval`.** On pair 95a011ef an `alter-var-root` inside `eval` does not store into a Var the file
+   - **A store through `eval`.** On pair 95a011ef an `alter-var-root` inside `eval` did not store into a Var the file
      defined, not even for a deref in the same `eval` form (`docs/receipts/2026-12-12-eval-alter-var-root`, 7:56–8:02
-     AM ET). A Var that `eval` interns is shared. This is not unit 4's defect, and it is reported to the coordinator.
-     - Refusals do not depend on it: a refused store throws first.
-     - `a-redefinition-within-the-row-is-accepted` waits on its fix.
-     - The test's checks read through the Var (`((deref #'v))`), because a call compiled before an `eval` unit's store
-       keeps its old body by the documented limit (`docs/semantics.md` §Redefinition).
+     AM ET). The coordinator gave it to this unit at 8:07 AM ET, and it is fixed in 20414fa9d (§3.1).
+     - `a-redefinition-within-the-row-is-accepted` turned green with that fix: 7 of 7 in a scratch run of the deftest
+       alone, 9:01:47–9:02:38 AM ET. It moved to `test/vs/u4_redef_test.vs`, as the positive pin step 6's store check
+       must leave green.
+     - Refusals never depended on it: a refused store throws first.
+     - The checks read through the Var (`((deref #'v))`), because a call compiled in the file before the store keeps
+       its old body. That is the direct link, unit 7's to fix.
 7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `caps-entry-prelude` and its
    emission, `cap->host-family` moved. Green: `u4_static_test.vs` `every-program-starts-with-the-grant-check`,
    `start-refuses-before-the-first-form`.
@@ -698,10 +700,30 @@ is a symbol and prints `#'pure-b`):
   Vars through the session.
 - After the edit: the pin, the receipt's five probes (they should flip), and the regression set against its baseline.
 
+**Results.** All on pair 95a011ef. The fix is 20414fa9d (eval.vs `60b11d121250`, session.vs `162a856c8e3b`).
+- **The pin**, `test/vs/eval_store_test.vs`, went from 3 passed / 7 failed on the unedited tree (b6fee6413, 8:38–8:39
+  AM ET) to 10 passed / 0 failed (8:40–8:46 AM ET). It also pins a `def`'d value's root, moved from eval and read in
+  the file and in eval. That check is beyond the frozen list (3), and it is a check only, with no code.
+- **The receipt's probes flip** (`docs/receipts/2026-12-12-eval-alter-var-root`, §The fix):
+  - eval's `(var …)` is the file's Var, and prints qualified;
+  - the store and a deref in one eval form read 2;
+  - after an eval'd store, eval's call answers 2.
+  What still reads the old body is a direct call compiled in the file. That is unit 7's direct link.
+- **The regression set** has the same per-file counts as its baseline. Baseline 8:23:20–8:38:37 AM ET, after
+  8:46:33–9:01:37 AM ET, both `VS-TEST: files=11 pass=6 fail=4 walled=1`:
+  - `def_elision_world` 7/2, `hi_repl_methods` 31/3, `src_eval` 49/1 and `up1_compiler_macro` 14/2 fail as before;
+  - `up1_ns_reflection` walls in `vs.core/conj-slab-arm` as before, at form 976 against 975, which is eval.vs's one
+    added form.
+- **`u4_redef_test.vs` `a-redefinition-within-the-row-is-accepted`** passed 7 of 7 run alone in scratch, weighted
+  1 + 2 + 4 (9:01:47–9:02:38 AM ET): the store returns, the deref reads 2, and the published row is still nil. It moved
+  to `test/vs/u4_redef_test.vs` in the commit after the fix: §4's rule is the commit that turns it green, and the
+  fix's commit did not carry it.
+
 ## 4. The tests
 
 Red tests are under `test/xfail/type-system/u4/`; a deftest moves to `test/vs/`, under the same file name, in the
-commit that turns it green (steps 1 and 2 moved theirs: `test/vs/u4_labels_test.vs`, `test/vs/u4_constraints_test.vs`).
+commit that turns it green (steps 1 and 2 moved theirs: `test/vs/u4_labels_test.vs`, `test/vs/u4_constraints_test.vs`; the
+eval-store fix, §3.1, moved `a-redefinition-within-the-row-is-accepted` to `test/vs/u4_redef_test.vs`).
 Gap ids `TS-U4.1`–`TS-U4.11`.
 
 | file | gaps | deftests (what each asserts) | green at step |
@@ -709,7 +731,7 @@ Gap ids `TS-U4.1`–`TS-U4.11`.
 | `u4_labels_test.vs` | TS-U4.1 (G2), TS-U4.2 (G1) | `every-kernel-host-export-has-a-label`: the host-prefixed `prog:` exports read from `program_runtime.vs` = the labelled ∪ declared-pure names, with no stale entries · `the-kernel-table-is-derived`: `kernel-labels` equals `derive-kernel-labels` over the two port sources; `rt-write` reaches stdout and not the filesystem; overrides name live exports · `labels-come-from-the-registry`: every label is a `vs.cap/capabilities` key; an unmapped prefixed name is refused · (added at step 1) `a-constant-is-refined-only-when-it-is-known`, `a-port-the-derivation-cannot-read-whole-is-refused`, `only-the-declared-ports-import-wasi-or-call-back` · `slurp-and-thread-sleep-are-reach`: a definition calling `slurp`, `Thread/sleep` or `wasi/pread!` carries its capability (the names `release.vs` misses) · `a-protocol-method-and-a-frame-op-carry-their-labels` · `a-string-constant-is-not-a-reach`: `(defn f [] "System/getenv")` has the empty row · `rows-are-in-records`: the `caps` and `caps-path` lines, and the row is inside `record-digest` · `an-honest-records-tree-checks` · `a-record-whose-caps-line-lies-is-refused` · `a-record-without-a-caps-line-is-stale` | 1, 3, 9 |
 | `u4_static_test.vs` | TS-U4.3 (G4), TS-U4.4 (example), TS-U4.5 (G9) | `a-definition-over-its-ceiling-is-a-compile-error` (message, capability, path) · `a-fn-literal-ceiling-holds` · `the-namespace-ceiling-holds` (a definition narrows its ns, never widens) · `the-library-caps-file-is-the-ceiling` (G4 by name) · `a-pure-library-is-pure`: `ns-row` = `#{}`, not `vs-baseline` · `within-the-ceiling-compiles` · `rebinding-a-host-bound-var-is-refused` · `the-caps-example-is-refused-at-compile-time`: the example under its declared grant compiles; a definition that calls `vs.cap/send-request` is refused naming `wasi:http/outgoing-handler` and `grant of caps.main`; a `check-world!` call on a literal set is data and still compiles · `every-program-starts-with-the-grant-check` (the prelude form, the row and the grant) · `start-refuses-before-the-first-form` (`check-start`'s ceiling and its `missing-grant` / `missing-family` refusals; `start!` leaves the root unchanged when it refuses) | 4, 7, 10, 11 |
 | `u4_eval_test.vs` (REPL mode) | TS-U4.6 (G5), TS-U4.11 (cost) | `an-eval-within-its-ceiling-runs` · `an-eval-over-its-ceiling-is-refused-before-it-runs` (no side effect happened) · `a-narrower-ceiling-narrows` · `nested-eval-narrows-again` · `a-future-carries-its-ceiling` · `an-escaping-closure-keeps-its-ceiling` · `load-string-and-load-file-are-checked-per-form` · `by-name-reach-is-held-to-the-ceiling` (resolve, ns-resolve, requiring-resolve, find-var) · `the-check-reads-summaries-once-per-eval` (`checks` +1 per eval; prints `EVAL-CEILING-COST:`) | 5, 6, 8 |
-| `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
+| `u4_redef_test.vs` (REPL mode) | TS-U4.7 (G6) | `the-published-row-is-the-first-definitions` (`:vs/caps` metadata) · `alter-var-root-cannot-widen` (a known row refused at its compile; an unknown row refused at the store; the caller still answers the old body) · `intern-cannot-widen` · `a-session-redefinition-is-held-to-the-published-row` · `a-redefinition-within-the-row-is-accepted` (green with the eval-store fix, §3.1; moved to `test/vs/u4_redef_test.vs`) · `a-delta-within-the-published-row-checks-only-itself` · `a-widening-delta-is-refused-without-a-cap-change` | 6, 8, 9 |
 | `u4_dependency_test.vs` | TS-U4.8 (G8) | `a-jar-whose-caps-edn-understates-is-refused` · `a-jar-whose-record-lines-lie-is-refused` · `an-honest-jar-is-accepted-and-its-reach-recomputed` · `a-dependency-over-the-consumer-budget-is-refused` | 10 |
 | `u4_constraints_test.vs` (REPL mode) | TS-U4.9 (path prefix), TS-U4.10 (no-alloc) | `narrow-only-narrows` · `grant-ceiling-matches-the-minted-roots` · (added at step 2) `every-grant-field-gives-what-its-roots-hold`, `the-ceiling-normal-form`, `the-meet-on-refinements`, `the-path-guard` · `a-literal-path-outside-is-a-compile-error` · `a-path-outside-the-prefix-is-refused-at-the-call` (including `..`) · `a-path-inside-the-prefix-runs` · `no-alloc-eval`: a non-allocating form runs, an allocating one is refused | 2, 4, 8 |
 
