@@ -490,7 +490,12 @@ class Corpus:
             if h in ('defn', 'defn-', 'declare'):
                 for nm in [symtext(y) for y in (f.v[1:] if h == 'declare' else f.v[1:2])]:
                     m = PROG_ROW.match(nm or '')
-                    if m: self.rows.setdefault((u.ns, m.group(1)), set()).add(int(m.group(2)))
+                    if m:
+                        # a qualified row (prog--vs-core--byte-index-of--3) serves the plain name, as the link's
+                        # st_pfind (boot.vs) mangles a qualified call's namespace, dots to dashes, before the name
+                        pfx = u.ns.replace('.', '-') + '--'
+                        r = m.group(1)[len(pfx):] if m.group(1).startswith(pfx) else m.group(1)
+                        self.rows.setdefault((u.ns, r), set()).add(int(m.group(2)))
             if h in ('defn', 'defn-') and len(f.v) > 2:
                 name = symtext(f.v[1])
                 if not name: continue
