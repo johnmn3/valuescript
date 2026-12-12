@@ -17,8 +17,9 @@
    Red today, MEASURED on the shipped pair 95a011ef, 2026-12-12 7:32-7:33 AM ET (`bin/vs run` of this file, alone, before
    the #'f rows): 8 passed, 2 failed, both alter-var-root-reaches-the-caller's: a-after is 5050, a Long. The generic path
    links a call of a plain defn directly, so alter-var-root does not reach an already-compiled caller. The producer fix
-   is the alter-var-root arm of THE REDEF SCAN (ts/unit-2), a kernel port edit: these rows stay red until a pair
-   carrying it lands. The other two deftests pass: they pin answers that the typed entry must not break."
+   is the alter-var-root arm of THE REDEF SCAN (ts/unit-2 c4ead930e), a kernel port edit: these rows stay red until a
+   pair carrying it lands. With the #'f rows, MEASURED on 95a011ef 8:04:53-8:06:09 AM ET: 9 passed, 4 failed, q-after
+   5050, a Long, as a-after. The other two deftests pass: they pin answers that the typed entry must not break."
   (:require [clojure.test :refer [deftest is]]))
 
 ;; ── a name defined twice in one unit
