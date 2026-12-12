@@ -140,6 +140,11 @@ writes it where unit 1 types the receiver so, and an `:any` node anywhere else �
 code (`core.vs:5208`, `prog--conj`).
 
 `rep` comes from the U1 type table's `:in-flight` (`docs/wave8-perf/P3-immediates.md` §5.2, the table's shape).
+An argument is `"raw"` only where the rung consumes the op that takes it: a `let` or `loop` init, a `recur` argument,
+an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's exit. An op in value position — the
+definition's result outside a loop, a call's argument, a collection item — is the generic `num-*` call, which boxes
+its result and its constants, so its arguments are `"box"` (`jit_wasm.vs:4001`, the parameter edge; §2.4b, measured).
+`cir-of` writes the reps by this rule; the checker does not re-derive it, so a `"raw"` sink is caught by the pin.
 
 The names a CIR binds — its parameters, each `:let`'s and each `:loop`'s — are distinct: the scope rules (§2.4b) read
 what a name is by the ops that take it, over the whole definition, so a rebound name would merge two values. The checker
@@ -231,10 +236,20 @@ What no rule covers (named again in `vs.cost.axioms`'s docstring), so a bound is
   Q10). It is the harness's row, `vs.cost.pin/call-shape` (§2.7), which `pin!` subtracts.
 - The call's own shape: a defn that calls its parameter, or `apply`, allocates 4 class-3 blocks around the call (§5,
   not read). `pin!` calls `(f a …)` from a closure that holds `f`, which reads 0 beside the box above.
-- An integer constant outside −1,024..65,535 that an op takes: `(+ n 2000000000)`, `(+ n 3000000000)` and
-  `(+ n 4999950000)` each read one class-3 block, freed, beyond the call shape's row of what they answer (§5, probe 15),
-  where `(+ n 70000)` and a loop that starts at 4,999,950,000 or 2⁴⁸ read none. Not read yet: until a rule charges it a
-  claim on such a definition can be proved and then fail its pin. It is TS-U7.9's next unit (§3).
+- **An op the rung does not consume runs boxed.** The rung runs an op raw only where it consumes the value: a `let`
+  or `loop` init, a `recur` argument, an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's
+  exit. An op in value position — the definition's result outside a loop, a call's argument, a collection item — is
+  "a boxed sink": the generic `num-*` call, which boxes its result and each constant operand outside the box table
+  (`cbox_i32`'s −1,024..65,535, as two words past 32 bits; a double outside `r.bf`'s cache) (`jit_wasm.vs:4001`, the
+  parameter edge). MEASURED (§5, probes 17 and 20): `(+ n 2000000000)` as a definition's result reads 2 blocks,
+  `(* (+ n 70000) (- n 90000))` 5, `(+ x 0.5)` 3, all freed, from a driver that calls each by name and answers nil,
+  so they are the body's, not the entry's; the same ops in a loop read none at every trip count. So the `"raw"` rows
+  of §2.5 hold where the rung consumes the op, and an op in value position takes `"box"`, for which the table has no
+  arithmetic or comparison row: the certificate is `cost none :no-axiom` and no claim is proved. Step 5's `cir-of`
+  must write the reps by this rule; a CIR that writes `"raw"` for a sink is unsound, and the pin catches it.
+  Readings of sinks depend on the box memo (`program_runtime.vs:21827`: once a value was boxed outside every scope a
+  box of it costs none, even inside one): probe 10's B2 and B7 and probe 14's `(+ n 70000)` at 30,000 read 0 extra
+  blocks so, where probe 17 at n = 1 read one.
 - A conj loop's class 15 (§7 Q7).
 
 **What found the gap.** MEASURED 2026-12-11 ET before the rules (§5), each the same on every repeat:
@@ -703,7 +718,7 @@ probe calling each definition through a fn value, `(fn [] (f a))`, as `pin!` doe
 | `(let [y x] …)` answering `y` at 100,000 | 0 | a let of a parameter answers the parameter's own box: not raw-result |
 | a loop from a parameter answering its local at 100,000 · 2,000,000,000 · 3,000,000,000 · 4,999,950,000 | [3 1 0] · [3 1 0] · [5 1 1] · [5 1 1] | a local from a parameter carries the parameter's box past 2³¹, in a keep block: not raw-result, S6 charges it |
 | `(if (< n 5) (+ n 70000) v)`, a vector parameter `v`, by name at n = 1 · 9 | [3 1 1] · 0 | a raw number meeting a heap value is boxed in the body: S6 |
-| `(+ n 2000000000)` · `(+ n 3000000000)` · `(+ n 4999950000)` at n = 1 | [3 2 1] · [3 3 2] · [3 3 2] | one freed block beyond the call shape's row of each value: not read (§2.4b, what no rule covers) |
+| `(+ n 2000000000)` · `(+ n 3000000000)` · `(+ n 4999950000)` at n = 1 | [3 2 1] · [3 3 2] · [3 3 2] | one freed block beyond the call shape's row of each value: the constant's box: the op is a boxed sink (probes 17, 20; §2.4b, what no rule covers) |
 
 **Probe 19, the window's context** (2026-12-11 ET, 10:32–10:33 PM; the same pair and box): the sum loop of
 `u7_scope_bookkeeping_test.vs` at n = 1,000, its certificate inferred and checked, read by `pin!` (the call shape's
@@ -717,6 +732,19 @@ row subtracted) or by `measure`:
 | the conj loop and the loop answering its vector, the same way | 5 · 5, as before | unchanged |
 
 So `measure` repeats its pair of windows until two pairs agree (§2.7).
+
+**Probes 17 and 20, ops in value position** (2026-12-11 ET, 10:41–10:45 PM; the same pair and box). Probe 17 reads each
+definition through a fn value with the call shape's row beside it; probe 20 reads each from a driver that calls it
+by name and answers nil, so no call shape is in the window:
+
+| what | read | what it settles |
+| --- | --- | --- |
+| `(+ n K)` at n = 1, K = 65,535 · 65,536 · 70,000 · 10⁶ · 2³⁰ · 2×10⁹ · −2×10⁹, through a fn value | the row · then the row and [3 1 1] for every K past 65,535 | the constant is boxed per call (`cbox_i32`; −2×10⁹ the same) |
+| `(< n 2000000000)` · `(< n 70000)` · `(< n 3000000000)`, answering a boolean | [3 1 1] · [3 1 1] · [3 2 2] | a comparison boxes its constant too; a wide one as two words |
+| `(< (+ n 2000000000) 0)` · the same with 70,000 · with a `let` of the constant; `(< (inc (+ n 0)) 0)` | [3 2 2] each; 0 | the constant and the sum, each boxed; values in the table cost none |
+| loops adding 2×10⁹ or 70,000 a trip, or comparing with 2×10⁹, at 0 · 1 · 10 · 100 trips | 0 each | in a loop, raw: the rung |
+| by name from a nil driver: `(+ n 2000000000)` · `(+ n 2147483648)` · `(+ n 70000)` · `(< n 3000000000)` · `(< (+ n 2000000000) 0)` | [3 2 2] · [3 3 3] · [3 2 2] · [3 2 2] · [3 2 2] | the same boxes by name: they are the body's, not the entry's |
+| by name: `(* (+ n 70000) (- n 90000))` at 5 · `(+ x 0.5)` at 1.25 | [3 5 5] · [3 3 3] | two constants and three results; a double constant and result |
 
 ## 6. Dependencies
 
