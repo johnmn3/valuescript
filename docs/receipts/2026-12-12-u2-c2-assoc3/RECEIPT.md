@@ -67,11 +67,15 @@ The emitter's `w3` core-op table (jit_wasm.vs:1105, `assoc` at 3 args) is one ca
 
 ## Checks
 
-- `scripts/corpus-emit -j 1 --out <scratch>/ce-a3 core.vs`, alone, in the background with a log, started 8:47:04 AM ET
-  on pair 95a011effe3a3f6b. It was still running when the code commit was pushed at the Stop hook's request; its
-  result goes in the next commit.
-- The pin's run on today's pair is next, alone, after the compile check.
-- Tier 1: see the commit.
+- `timeout 3000 scripts/corpus-emit -j 1 --out <scratch>/ce-a3 core.vs`, alone, in the background with a log,
+  8:47:04-8:51:18 AM ET (253 s), pair 95a011effe3a3f6b. The code commit `545a72caf` was pushed at 8:48:21, before it
+  finished, at the Stop hook's request.
+  - The tool printed `DIED` / exit 1, "died in emit at form 1 (declare rt-ptab-put!, line 34)". That is its known
+    declare defect, so it is judged from `core.forms.tsv`.
+  - The table: 3196 forms, 355 declares; every non-declare form has bytes (0 without), and 0 trips.
+  - `-c2-assoc3` (form 506, line 3462): 343 B.
+- The pin's run on today's pair (`timeout 400 bin/vs run test/vs/c2_assoc3_test.vs`, alone) started 8:51:31 AM ET; its result goes in the next commit.
+- Tier 1 (`scripts/check-tier1`, the pre-commit hook): `TIER1: GREEN`, 21 PASS, on `dda3f4ae5` and `545a72caf`.
 - Not run: a probe pair or a link. The member-code leg is measurable only on a pair: the landing after L1.
 
 ## Lost time and errors
