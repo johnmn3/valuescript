@@ -148,13 +148,12 @@
 (defn keeps1 [a] (count (kv a)))
 (defn keeps2 [a] (+ (count (kv a)) (count (kv a))))
 (defn keeps3 [a] (+ (count (kv a)) (+ (count (kv a)) (count (kv a)))))
-(defmacro counts-of [k]                           ;; (+ … (+ (count (kv a)) (count (kv a))) …), k calls in one scope
-  (reduce (fn [acc _] (list (quote +) acc (list (quote count) (list (quote kv) (quote a)))))
-          (list (quote count) (list (quote kv) (quote a)))
-          (range (dec k))))
-(defn keeps26 [a] (counts-of 26))
-(defn keeps27 [a] (counts-of 27))
-(defn keeps28 [a] (counts-of 28))
+(defn keeps26 [a]   ;; 26 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
+(defn keeps27 [a]   ;; 27 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
+(defn keeps28 [a]   ;; 28 calls in one scope, nested as keeps3
+  (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (+ (count (kv a)) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))) (count (kv a))))
 
 (deftest scope-keep
   (let [row (axioms/row "scope/keep" [])

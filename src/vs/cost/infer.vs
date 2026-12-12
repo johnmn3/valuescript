@@ -357,13 +357,13 @@
           (:rows lp)))
 
 ;; ── what the result may keep: the tail rule (§2.4a) ─────────────────────────────────────────────────────────────
-(defn- cap [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
+(defn- capped [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
 
 (defn- kept [ctx sh all n]
   (let [[_ k a b c] n
         with (fn [own xs]               ;; the result's own blocks and what its arguments hold, capped by `all`
                (let [s (reduce (fn [acc x] (let [kx (kept ctx sh all x)] (when (and acc kx) (lf+ acc kx)))) own xs)]
-                 (cap s all)))]
+                 (capped s all)))]
     (case k
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
@@ -421,7 +421,7 @@
                called (sort (distinct (keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
                k (when (pure? ctx ns)            ;; and the result's own box (S6)
                    (try (some-> (kept ctx {} (get sol "c.1") body) (lf+ (if (seq (:boxed ctx)) (lf [1 1] {}) zero))
-                                (cap (get sol "c.1")))
+                                (capped (get sol "c.1")))
                         (catch :default _ nil)))]
            (concat [(head (:resources lp)) cir-line]
                    (for [f called r ["blocks" "c15" "kept"] :let [x (get (get callees f) r)] :when x]

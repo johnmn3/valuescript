@@ -292,13 +292,13 @@
 ;; :recur hold none; a let's local what its init holds (`sh`, name -> that), a loop's local `all`; an op its row's :kept
 ;; and, when the row :holds them, what its arguments hold; a callee its `cost callee … kept` form and what its arguments
 ;; hold; anything else all the call allocated (`all`, its blocks bound, nil when none), which also caps a sum past it
-(defn- cap [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
+(defn- capped [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
 
 (defn- kept [ctx sh all n]
   (let [[_ k a b c] n
         with (fn [own xs]
                (let [s (reduce (fn [acc x] (let [kx (kept ctx sh all x)] (when (and acc kx) (lf+ acc kx)))) own xs)]
-                 (cap s all)))]
+                 (capped s all)))]
     (case k
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
@@ -364,7 +364,7 @@
                   {:why :bound :resource name :bound b :lp c1})))
         all (when bounded? (get (:bounds c) "blocks"))
         k (when (pure? ctx ns)                                                ;; and the result's own box (S6)
-            (try (some-> (kept ctx {} all body) (lf+ (if (seq (:boxed ctx)) one zero)) (cap all)) (catch :default _ nil)))
+            (try (some-> (kept ctx {} all body) (lf+ (if (seq (:boxed ctx)) one zero)) (capped all)) (catch :default _ nil)))
         bad (concat bad
                     (when (and (:kept c) (not (and k (lf<= k (:kept c))))) [{:why :bound :resource "kept" :bound (:kept c) :lp k}])
                     (when (empty? bad) (keep (fn [cl] (claim-fails c ns rws (:lp c) res cl)) (:claims c))))]
