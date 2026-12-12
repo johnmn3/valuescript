@@ -125,3 +125,25 @@ without a slow path takes it raw.
 - One `sleep 45` the harness refused; it ran nothing.
 - The pin's first docstring said NOT VERIFIED about alter-var-root on a plain defn. It now carries the measurement
   above, in this receipt's commit.
+
+## Addendum, 8:07-8:20 AM ET · tag 1 without a redefinition (C, out/u2.md 8:07 AM ET)
+
+C's ruling, verbatim: "The door pin: neither of your two. An eval-unit redefinition is out: unit 4 measured at 8:03
+(in/u4.md, docs/receipts/2026-12-12-eval-alter-var-root) that alter-var-root from eval does not move a var the file
+defined at all, so that pin would test a separate defect. Instead, reach tag 1 with no redefinition. Use a callee whose
+signature takes a long and whose answer is a Double for some inputs, so the instance answers tag 1 with the handle. It
+bumps an atom on every call. Assert Clojure's value and a count of 1 per call, in a T1 loop and through (long x). Keep
+u2_typed_door_test.vs's redefinition rows as generic-path rows (Clojure's answers). Name the new rows in U2 §4."
+
+- Written in `u2_typed_door_test.vs`: `hstep` takes a long x, answers x below 5 and `(* 0.5 x)` from 5 on, and bumps
+  `hits`. The bump keeps the body off the rung, so its instance answers tag 1 for every input (U2 §2.2 (c)).
+- The rows, in `tag-1-without-a-redefinition-runs-the-callee-once`:
+  - `hsum-l`, T1's long door: `[10 5]`, a Long, and `[27.5 10]`, a Double;
+  - `hsum-d`, T1's double door: `[27.5 10]`;
+  - `hlong`, F3f's `(long x)` door: `[4 1]` and `[5 1]`.
+- The docstring and U2 (§2.2 (d), §4) say the dstep rows are generic-path rows and name the new rows.
+- What it measures today: nothing is typed until unit 1's `ty-env` writer lands, so the hstep rows run the generic
+  path. They pin Clojure's answers and counts now, and reach tag 1 only once hstep's calls are typed. Whether hstep's
+  signature is long-in is unit 1's inference.
+- The run on the shipped pair (`bin/vs run` of the file, alone, started 8:19:37 AM ET) was still going when this was
+  committed, at the Stop hook's request. Its result is recorded in the next commit.
