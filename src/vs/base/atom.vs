@@ -1792,7 +1792,7 @@
 
 (defn- root-table-bytes
   "The root's atom table (jlog/TABLE_BYTES from ATOM_TABLE) as a byte array, what an ANCHOR states: each byte signed,
-   as eve.jlog's own arrays hold it (a {:vs/lang true} namespace has no cast family: unchecked-byte here was `Unable to
+   as eve.jlog's own arrays hold it (a language-marked namespace has no cast family: unchecked-byte here was `Unable to
    resolve symbol`, MEASURED 2026-12-03 12:49 AM ET compiling eve_disk_jlog_test.vs on ff7d2555465f66ff)."
   [d]
   (let [a (root-addr d ATOM_TABLE) n jlog/TABLE_BYTES b (byte-array n)]

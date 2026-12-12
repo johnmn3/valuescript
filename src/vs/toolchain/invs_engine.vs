@@ -11,7 +11,7 @@
    which the runner builds from the leg's grant (a call the grant does not cover is refused by name), then to the
    host map's effects (:write :read :clock :random :args :env). The engine itself has no effects.
 
-   Not a :vs/lang namespace: a compiled leg's i64 arithmetic is 64-bit two's complement, which the language
+   Not a language-marked namespace: a compiled leg's i64 arithmetic is 64-bit two's complement, which the language
    namespaces' number rows do not carry (their bitwise ops are 32-bit). i32 values are kept as signed longs,
    i64 as longs, f64 as doubles, f32 as doubles rounded to binary32.
 
