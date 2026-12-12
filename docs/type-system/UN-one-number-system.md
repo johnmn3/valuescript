@@ -1571,3 +1571,19 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
 - **CORRECTION of "What the pair must show" item 3 above** (and the pair 1 / pair 2 lines that spell it the same
   way): the board's command is `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` (§2.7,
   `test/perf/scoreboard/scoreboard.vs:211–213`).
+
+### N.3, 2026-12-11 (10:01 PM – 10:06 PM ET): the census on the tree L1 leaves
+
+- Run on `ts/unit-n` at `18c624a00` (the merge `45982a3f0` plus L1's frozen change list; L1 not landed). The tool and
+  its command are N.0's, the tool compiled again (103.2 s, `6869af487525c612`, pair `f4717ea8c7e38ecb`); N.0's check
+  made first (`src/vs/cst.vs`: 46 sites, rows byte-equal to N.0's). 38 runs, every one exit 0. Receipt:
+  `docs/receipts/2026-12-11-unit-n-census-n3/README.md`.
+- **712 files, 18,342 sites** (N.0: 711, 18,303). Every home but three answers N.0 exactly; the keyed diff (file,
+  class, head, text) is 5 gone and 44 new, each from L1's edits or the file the unit added: `corpus` 2,039 → 2,042
+  (`analyzer.vs` declares `__vs-long-overflow-throw?`; `core.vs` the two ±2^63 bounds of the saturating cast, §2.1 D3);
+  `test-vs` 252 → 250 (the restated overflow rows, `thrown?` → `try`); `test-xfail` 28 → 66 (`un_mode_test.vs`, which
+  names the marker in its docstring and carries none).
+- The work list (receipt §4): N.4 624 files / 15,968 sites, plus the front 2 / 105 [packs]; N.5 69 / 157; N.6 the
+  corpus 13 / 2,042 and three `ns_marker_*` tests retired (32). N.4 and N.5 start once L1's pair stands: their
+  rewrites are checked under L1's table and spelled with N.1's byte functions, which reach a program only through that
+  pair, and a source edit committed now would ride into the pair's frozen change list.
