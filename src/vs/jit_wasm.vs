@@ -4231,6 +4231,24 @@
 (defn w5-ty-slot-install! [f] (reset! w5-ty-slot-fn f) true)
 (def w5-ty-def-nid (atom 0))
 (defn w5-ty-def-set! [nid] (reset! w5-ty-def-nid (if (nil? nid) 0 nid)) nil)
+;; ── THE ^:unboxed CLAIM, the emitter's half (type-system U2 step 6, §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3) ──────────────
+;; A defn whose var meta carries :unboxed claims its frames box no scalar. The emitter's box sites — w5-emit-box-local, w5-emit-as-boxed
+;; over a scalar id, and the T1 bail entry (w5-emit-loop-at2) — call w5-unboxed-refuse!, which throws an ex-info naming the definition
+;; and the site while that definition is the one def-module-for frames. No new compile-error path: the throw is the compile's own
+;; failure. The analyzer installs the read (w5-unboxed-install!: vs.analyzer/ty-unboxed? over the qualified name), as THE SLOT FACTS'
+;; hook; def-module-for names each def it frames (w5-unboxed-set!, its nameId). The refusal and the certificate are unit 7's.
+(def w5-unboxed-fn (atom nil))
+(defn w5-unboxed-install! [f] (reset! w5-unboxed-fn f) true)
+(def w5-unboxed-def (atom nil))
+(defn w5-unboxed-set! [nid]
+  (let [f (deref w5-unboxed-fn)
+        q (if (and (some? f) (some? nid) (> nid 0)) (-u5-strget nid) nil)]
+    (reset! w5-unboxed-def (if (and (some? q) (f q)) q nil))
+    nil))
+(defn w5-unboxed-refuse! [what]
+  (let [q (deref w5-unboxed-def)]
+    (when (some? q)
+      (throw (ex-info (str "^:unboxed " q ": a scalar is boxed at " what) {:def q :at what})))))
 (defn w5-ty-long-mask [fn]
   (let [f (deref w5-ty-slot-fn) nid (deref w5-ty-def-nid) n (param-count fn)]
     (reset! w5-ty-def-nid 0)
@@ -4837,6 +4855,7 @@
     (w5-emit-as-boxed mb node env target)))
 (defn w5-emit-as-boxed [mb node env target]
   (let [produced (w5-emit-typed mb node env)]
+    (when (w5-rung-type? produced) (w5-unboxed-refuse! "w5-emit-as-boxed"))   ;; U2 step 6: a scalar id boxed
     ;; A nil/bool VALUE coerced to a host offset boxes CANONICALLY (kernel NIL/BOOL
     ;; block), not box_i32(0) — which from-val reads as int 0 and htruthy reads
     ;; truthy (the parse-* clause/opt mis-branch). Gated on the boolbox frame
@@ -4877,6 +4896,7 @@
 ;; the value of local w (type et: 0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips through i32, else
 ;; vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. No scratch: the local is re-read.
 (defn w5-emit-box-local [mb w et]
+  (w5-unboxed-refuse! (if (= et 0xF3) "w5-emit-box-local (double)" "w5-emit-box-local (long)"))   ;; U2 step 6
   (if (= et 0xF3)
     (let [noff (wasm-intern-str "vs.core/num-double")]
       (if (< noff 0)
@@ -12552,6 +12572,7 @@
 (defn w5-emit-loop-at1 [mb node env rt] (w5-emit-loop-at2 mb node env rt -1 -1))
 (defn w5-emit-loop-at2 [mb node env rt bx a]
   (let [bail  (>= bx 0)
+        _ub   (when bail (w5-unboxed-refuse! "the T1 bail entry"))   ;; U2 step 6
         nb    (nbinds node)
         mts   (w5-loop-mts node env)
         e2    (w5-rng-loop-env node env)

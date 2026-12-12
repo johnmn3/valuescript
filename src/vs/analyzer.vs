@@ -1860,6 +1860,7 @@
                                                  (make-list (accumulator-2 (reader-symbol "var") nsym)) vm))
                        v)
         (accumulator-3 (reader-symbol "do") avr v)))))
+(declare ty-unboxed-note!)   ;; THE ^:unboxed CLAIM (U2 step 6), defined with the type rows below
 (defn vs-def [form scope ns opts]
   (if (def-reads-local? form scope)
     (let [nsym (form-nth form 1)
@@ -1904,6 +1905,7 @@
                   (vs.analyzer-scope/nsc-mark-private! ns name)
                   nil)
             _ld (mx-def-loads-now! qualified name-sym dmeta)   ;; a def that makes or unmakes a macro loads before the next form
+            _ub (ty-unboxed-note! qualified (reader-symbol-meta-form name-sym) dmeta)   ;; THE ^:unboxed CLAIM (U2 step 6)
             opts1 opts
             def-opts (__vs-defOpts opts1 qualified)
             ;; the def INIT re-enters via the vs-analyze SIBLING
@@ -3647,6 +3649,35 @@
         (if (< i 0)
           nil
           (let [e (form-nth cur i)] (if (= (form-nth e 0) qn) (form-nth e 1) (recur (- i 1)))))))))
+;; THE ^:unboxed CLAIM (type-system U2 step 6, §2.2 (e)): the qualified names whose defn carries :unboxed in its var meta
+;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
+;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
+;; name without the meta clears it.
+(def ty-unboxed-names (atom #{}))
+(defn ty-meta-unboxed? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf)
+      (loop [i 0]
+        (if (< (+ i 1) (form-count mf))
+          (let [k (form-nth mf i)]
+            (if (if (reader-keyword? k) (= (.-name k) "unboxed") false)
+              (let [v (form-nth mf (+ i 1))] (if (nil? v) (recur (+ i 2)) (if (= v false) (recur (+ i 2)) true)))
+              (recur (+ i 2))))
+          false))
+    (form-list? mf)
+      (loop [i 0]
+        (if (< i (form-count mf))
+          (if (ty-meta-unboxed? (form-nth mf i)) true (recur (+ i 1)))
+          false))
+    :else false))
+(defn ty-unboxed-note! [qn smf dmeta]
+  (if (or (ty-meta-unboxed? smf) (ty-meta-unboxed? dmeta))
+    (swap! ty-unboxed-names conj qn)
+    (swap! ty-unboxed-names disj qn))
+  nil)
+(defn ty-unboxed? [qn] (contains? (deref ty-unboxed-names) qn))
+(def ty-unboxed-hook (vs.jit-wasm/w5-unboxed-install! ty-unboxed?))
 (declare lu-macro?)
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]

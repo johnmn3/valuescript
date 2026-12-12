@@ -164,6 +164,8 @@
   (let [init (vs.jit-wasm/def-init node)]
     ;; THE SLOT FACTS (U2 step 2): the def's name for its own fn's frame env (vs.jit-wasm/w5-ty-long-mask takes it once)
     (vs.jit-wasm/w5-ty-def-set! (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false) (vs.jit-wasm/def-name-id node) 0))
+    ;; THE ^:unboxed CLAIM (U2 step 6): the def this module frames, for the emitter's box sites (w5-unboxed-refuse!)
+    (vs.jit-wasm/w5-unboxed-set! (vs.jit-wasm/def-name-id node))
     (if (if init (= (vs.jit-wasm/ir-type-key init) 0x4e464e20) false)  ;; 'NFN ': the fn IS the module
       ;; Routing an 'NFN ' init. A gap here is a trap (there is no try-the-next-frame
       ;; fallback), so the route is decided up front from the fn's shape: an
