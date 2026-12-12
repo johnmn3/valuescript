@@ -31,9 +31,10 @@
   (let [cert (infer/certificate branchy {})
         r (check/check cert)]
     (is (:ok r) (pr-str (:refused r)))
-    (is (= (lf [11 1] {}) (:bound r)) "the conj branch: the inner vector's root and the conj's ten")
-    (is (= "cost lp c.10 11" (line cert "cost lp c.10 ")))
-    (is (= "cost lp c.5 11" (line cert "cost lp c.5 ")))
+    (is (= (lf [23 2] {}) (:bound r))
+        "the conj branch: the inner vector's root, the conj's ten, and its scope's keep of the result (S1), a half")
+    (is (= "cost lp c.10 23/2" (line cert "cost lp c.10 ")))
+    (is (= "cost lp c.5 23/2" (line cert "cost lp c.5 ")))
     (is (= (lf [10 1] {}) (:kept r)) "a conj's result holds its own nine and what its vector holds; the long x, none")
     (is (nil? (:c15 r)) "a conj row bounds no class-15 bytes")
     (is (= "cost v1 resources=blocks" (subs (line cert "cost v1 ") 0 24)))
@@ -57,8 +58,9 @@
            (kept-of [0 :defn "t/two" ["x"]
                      [1 :let "v" [2 :op "conj" ["any" "any"] [3 :op "vector" []] [4 :var "x"]]
                       [5 :op "conj" ["any" "any"] [6 :var "v"] [7 :var "x"]]]])))
-    ;; (defn n-of [x] (let [v (conj [] x)] (count v))): a count holds nothing of the vector it read
-    (is (= (lf [0 1] {})
+    ;; (defn n-of [x] (let [v (conj [] x)] (count v))): a count holds nothing of the vector it read; the number it
+    ;; answers may leave raw flight at the generic entry, one box the result holds (S6)
+    (is (= (lf [1 1] {})
            (kept-of [0 :defn "t/n-of" ["x"]
                      [1 :let "v" [2 :op "conj" ["any" "any"] [3 :op "vector" []] [4 :var "x"]]
                       [5 :op "count" ["any"] [6 :var "v"]]]])))
@@ -78,17 +80,28 @@
   (let [cert (infer/certificate half {})
         r (check/check cert)]
     (is (:ok r) (pr-str (:refused r)))
-    (is (= (lf [1 1] {"n" [5 1]}) (:bound r)) "ten blocks a trip, n/2 trips, and the empty vector's root")
-    (is (= "cost lp p.1 10" (line cert "cost lp p.1 ")))
+    (is (= (lf [13 2] {"n" [23 4]}) (:bound r))
+        (str "a trip: the conj's ten, its keep (a half) and its supersession (1), n/2 trips; and once, the empty "
+             "vector's root, the carry scope (1), the builder (4) and the loop's keep of its vector (a half)"))
+    (is (= "cost lp p.1 23/2" (line cert "cost lp p.1 ")))
     (is (= (:bound r) (:kept r)) "the loop's vector is the result: it may hold all the call allocated")
     (is (= (infer/solve (infer/constraints half nil {})) (:lp (infer/parse-certificate cert))))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 9")) :constraint))
     (is (contains? (whys (swap-line cert "cost lp p.1 " "cost lp p.1 10 n:1")) :constraint)
         "a potential is a constant")))
 
-;; a loop that counts DOWN: no rule counts its trips, but nothing in it costs anything (R9)
+;; a loop that counts DOWN: no rule counts its trips, but nothing in it costs anything (R9). It answers a boolean
 (def down
   [0 :defn "t/down" ["n"]
+   [1 :loop [["i" [2 :var "n"]]]
+    [3 :if [4 :op ">" ["raw" "raw"] [5 :var "i"] [6 :const 0]]
+     [7 :recur [8 :op "dec" ["raw"] [9 :var "i"]]]
+     [10 :op "<=" ["raw" "raw"] [11 :var "i"] [12 :const 0]]]]])
+
+;; the same loop answering its long: a number leaving raw flight at the generic entry is one box (S6), which a
+;; caller through a fn value measures (MEASURED 2026-12-11: a sum loop at 1,000 trips, 1 block of class 3)
+(def down-long
+  [0 :defn "t/down3" ["n"]
    [1 :loop [["i" [2 :var "n"]]]
     [3 :if [4 :op ">" ["raw" "raw"] [5 :var "i"] [6 :const 0]]
      [7 :recur [8 :op "dec" ["raw"] [9 :var "i"]]]
@@ -110,6 +123,16 @@
     (is (check/lf-zero? (:c15 r)) "every row it uses bounds class 15 at zero")
     (is (= [[:no-alloc]] (:claims r)))
     (is (nil? (line cert "cost lp p.")) "no potential: the rule is R9"))
+  (let [cert (infer/certificate down-long {})
+        r (check/check cert)]
+    (is (:ok r) (pr-str (:refused r)))
+    (is (= (lf [1 1] {}) (:bound r)) "S6: the long it answers, boxed at the generic entry")
+    (is (= (lf [1 1] {}) (:kept r)) "the box is the result's, and the result holds no more than the call made")
+    (is (= "cost lp c.10 1" (line cert "cost lp c.10 ")))
+    (is (contains? (whys (swap-line cert "cost lp c.10 " "cost lp c.10 0")) :constraint) "the box written away")
+    (is (= :exceeds (:why (:vs.cost/refused (ex-data (try (infer/def-certificate! "t/down3" down-long [[:no-alloc]] {})
+                                                           nil (catch :default e e))))))
+        "so a ^:no-alloc claim on it is refused"))
   (let [cert (infer/certificate down-allocating {})
         r (check/check cert)]
     (is (= "cost none :loop 1" (line cert "cost none ")))
@@ -179,7 +202,7 @@
   (let [cert (infer/certificate caller {:callees callee-sig})
         r (check/check cert)]
     (is (:ok r) (pr-str (:refused r)))
-    (is (= (lf [2 1] {"xs" [3 1]}) (:bound r)))
+    (is (= (lf [5 2] {"xs" [3 1]}) (:bound r)) "the callee's bound and its scope's keep of the result (S1), a half")
     (is (= (lf [1 1] {}) (:kept r)))
     (is (= "cost callee t/callee blocks 2 $0:3" (line cert "cost callee t/callee blocks ")))
     (is (contains? (whys (swap-line cert "cost lp c.1 " "cost lp c.1 2 xs:2")) :constraint))
@@ -189,7 +212,7 @@
     (let [c2 [0 :defn "t/caller2" ["xs"] [1 :call "t/callee" [2 :op "vector" []] [3 :var "xs"]]]]
       (is (= "cost none :size 1" (line (infer/certificate c2 {:callees callee-sig}) "cost none "))))
     ;; sig-of: a certificate as its callers read it
-    (is (= {"blocks" (lf [2 1] {"$0" [3 1]}) "c15" (lf [0 1] {}) "kept" (lf [1 1] {})} (infer/sig-of cert)))))
+    (is (= {"blocks" (lf [5 2] {"$0" [3 1]}) "c15" (lf [0 1] {}) "kept" (lf [1 1] {})} (infer/sig-of cert)))))
 
 (deftest what-the-checker-will-not-compute-with
   (let [cert (infer/certificate branchy {})]
@@ -211,10 +234,10 @@
 (deftest claims-are-checked-not-believed
   (let [cert (infer/certificate branchy {})
         with (fn [l] (check/check (str cert "\n" l)))]
-    (is (:ok (with "cost claim alloc 11")))
+    (is (:ok (with "cost claim alloc 12")))
     (is (:ok (with "cost claim alloc 12 a:1")))
-    (is (= [[:alloc (lf [11 1] {})]] (:claims (with "cost claim alloc 11"))))
-    (is (not (:ok (with "cost claim alloc 10"))))
+    (is (= [[:alloc (lf [12 1] {})]] (:claims (with "cost claim alloc 12"))))
+    (is (not (:ok (with "cost claim alloc 11"))) "the bound is 23/2")
     (is (not (:ok (with "cost claim no-alloc"))))
     (is (:ok (with "cost claim unboxed")) "no op of this CIR takes a number in a handle")
     (is (:ok (with "cost claim balanced")) "a kept bound exists")
@@ -264,8 +287,8 @@
     (is (string? (infer/def-certificate! "t/h" self-allocating [] {})))
     (is (string? (infer/def-certificate! "t/dyn" [0 :defn "t/dyn" ["f"] [1 :any "dynamic"]] [] {})))
     ;; a claim the certificate proves: the certificate carries it, and the checker agrees
-    (let [cert (infer/def-certificate! "t/half" half [[:alloc (lf [1 1] {"n" [5 1]})]] {})]
-      (is (= "cost claim alloc 1 n:5" (line cert "cost claim ")))
+    (let [cert (infer/def-certificate! "t/half" half [[:alloc (lf [7 1] {"n" [6 1]})]] {})]
+      (is (= "cost claim alloc 7 n:6" (line cert "cost claim ")))
       (is (:ok (check/check cert))))
     (is (:ok (check/check (infer/def-certificate! "t/down" down [[:no-alloc] [:unboxed] [:balanced]] {}))))
     ;; claims it does not prove

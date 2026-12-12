@@ -10,7 +10,8 @@
    two), over the sizes where the kernel's path changes (a tail with room, a full tail, the trie's first, second and
    third level). A raw row is measured as a loop of the op that answers a boolean, at n and 2n trips: n more ops
    allocate what the row says, none — from 1,000 trips and from 70,000, past 65,535, where a long in a handle would
-   be a block a trip.
+   be a block a trip. A scope row (S1-S6: what the runtime allocates FOR a call) is measured as the construct
+   compiled: a call's window less what its other parts cost, read the same way or from their rows.
 
    A row's :kept is read from the code and NOT measured here: the live census cannot tell one call's blocks from
    none (vs.cost.pin/resolution)."
@@ -131,11 +132,118 @@
 (deftest bit-or-raw (raw-pin (axioms/row "bit-or" ["raw" "raw"]) bit-or-loop))
 (deftest bit-xor-raw (raw-pin (axioms/row "bit-xor" ["raw" "raw"]) bit-xor-loop))
 
+;; ── what the runtime allocates FOR a call (S1-S6, U7 §2.4b) ─────────────────────────────────────────────────────
+;; A scope row is measured as the construct compiled: a call's whole window (pin/measure, the value dropped) less
+;; what its other parts cost, each part read the same way or from its own row. The calls go through a fn value, as
+;; pin! makes them (probe 10, 2026-12-11 ET: every reading the same on every repeat).
+(defn- call-of [f a] (fn [] (f a)))
+(defn- blocks-of [f a] (:blocks (pin/measure (call-of f a))))
+(defn- class-of [m c] (or (some (fn [[k x]] (when (= c k) x)) (:classes m)) 0))
+(defn- within? [row x s]           ;; x blocks within the row's :blocks + its size coefficient times s
+  (let [[bn bd] (if (vector? (:blocks row)) (:blocks row) [(:blocks row) 1])
+        [[sn sd]] (or (:size row) [[0 1]])]
+    (<= (* x bd sd) (+ (* bn sd) (* sn bd s)))))
+
+(defn kv [x] (conj [] x))                         ;; a vector the caller's scope keeps
+(defn keeps1 [a] (count (kv a)))
+(defn keeps2 [a] (+ (count (kv a)) (count (kv a))))
+(defn keeps3 [a] (+ (count (kv a)) (+ (count (kv a)) (count (kv a)))))
+(defmacro counts-of [k]                           ;; (+ … (+ (count (kv a)) (count (kv a))) …), k calls in one scope
+  (reduce (fn [acc _] (list (quote +) acc (list (quote count) (list (quote kv) (quote a)))))
+          (list (quote count) (list (quote kv) (quote a)))
+          (range (dec k))))
+(defn keeps26 [a] (counts-of 26))
+(defn keeps27 [a] (counts-of 27))
+(defn keeps28 [a] (counts-of 28))
+
+(deftest scope-keep
+  (let [row (axioms/row "scope/keep" [])
+        a (nth [3] 0)
+        one (blocks-of kv a)
+        over (fn [f k] (- (blocks-of f a) (* k one)))]
+    (is (= 4 one) "kv: the [] root and the staging slot (both freed), the tail leaf and the root")
+    (doseq [[f k] [[keeps1 1] [keeps2 2] [keeps3 3] [keeps26 26] [keeps27 27] [keeps28 28]]]
+      (let [x (over f k)]
+        (is (<= 0 x) (str k " kept: " x))
+        (is (<= (* x (second (:blocks row))) (* k (first (:blocks row))))
+            (str k " values kept into one scope: " x " blocks, over k times the row"))))
+    (is (= 0 (over keeps1 1)) "the first value kept is the frame's own word")
+    (is (= 1 (over keeps2 2)) "the second makes the keep block")
+    (is (= 1 (over keeps3 3)) "the third goes in it")))
+
+(defn carry [n a] (loop [i 0 s (kv a)] (if (< i n) (recur (inc i) s) (count s))))
+
+(deftest scope-carry
+  (let [row (axioms/row "scope/carry" [])
+        a (nth [3] 0)
+        one (blocks-of kv a)]
+    (doseq [n [0 1 1000]]
+      (let [x (- (:blocks (pin/measure (fn [] (carry n a)))) one)]
+        (is (within? row x 0) (str n " trips: " x " blocks for the carry"))
+        (is (pos? x) (str n " trips: the carry scope's keep block is read"))))))
+
+(deftest scope-builder-empty
+  (let [row (axioms/row "scope/builder" [])
+        m (pin/measure (call-of mk (nth [0] 0)))
+        x (- (:blocks m) (:blocks (axioms/row "vector" [])) (:blocks (axioms/row "scope/carry" [])))]
+    (is (within? row x 0) (pr-str m))
+    (is (= 5 (:blocks m)) (pr-str m))
+    (is (= 1 (class-of m 3)) "the builder's handle, class 3")))
+
+(defn grow-from [v n] (loop [i 0 w v] (if (< i n) (recur (inc i) (conj w i)) w)))
+
+(deftest scope-builder-seeded
+  (let [row (axioms/row "scope/builder" ["any"])
+        zero (nth [0] 0)]
+    (doseq [v (map mk [0 5 33 1100 3000])]
+      (let [m (pin/measure (fn [] (grow-from v zero)))
+            x (- (:blocks m) (:blocks (axioms/row "scope/carry" [])))]
+        (is (within? row x (count v)) (str (count v) " items seeded: " (pr-str (dissoc m :value))))
+        (is (= 1 (class-of m 3)) (str (count v) " items seeded: the builder's handle, class 3"))))))
+
+(defn let-unused [] (let [a []] 5))
+
+(deftest scope-drop
+  (let [row (axioms/row "scope/drop" [])
+        m (pin/measure (fn [] (let-unused)))
+        x (- (:blocks m) (:blocks (axioms/row "vector" [])))]
+    (is (within? row x 0) (pr-str m))
+    (is (= [[4 1 1] [7 1 1]] (:classes m)) "the root, and the sink its drop runs in (class 4): both freed")))
+
+(defn fresh0 [] [])
+(defn supersedes [n] (loop [i 0 v (fresh0)] (if (< i n) (recur (inc i) (conj v :k)) (count v))))
+
+(deftest scope-supersede
+  (let [row (axioms/row "scope/supersede" [])
+        n 1000
+        c4 (fn [k] (class-of (pin/measure (call-of supersedes k)) 4))
+        sinks (- (c4 (nth [n] 0)) (c4 (nth [0] 0)) n)]  ;; class 4 a trip, less the conj's staging slot
+    (is (<= sinks (* n (:blocks row))) (str sinks " sinks over " n " trips"))
+    (is (pos? sinks) "the supersession's sink is read")))
+
+(defn sum-to [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a i)) a)))
+(defn big [] 100000)
+(defn sum-below [n] (< (sum-to n) 0))
+
+(deftest scope-box
+  (let [row (axioms/row "scope/box" [])
+        long-sum (pin/measure (call-of sum-to (nth [1000] 0)))      ;; 499,500: past the permanent boxes
+        small-sum (pin/measure (call-of sum-to (nth [10] 0)))       ;; 45: a permanent box
+        const (pin/measure (fn [] (big)))
+        raw (pin/measure (call-of sum-below (nth [1000] 0)))]       ;; sum-to's typed entry: the long stays raw
+    (doseq [m [long-sum const]]
+      (is (within? row (:blocks m) 0) (pr-str m))
+      (is (= 1 (:blocks m)) (pr-str m))
+      (is (= [3] (mapv first (:classes m))) "a box, class 3"))
+    (is (= 0 (:blocks small-sum)) (pr-str small-sum))
+    (is (= 0 (:blocks raw)) (pr-str raw))))
+
 ;; ── the table and this file name each other ─────────────────────────────────────────────────────────────────────
 (def pinned
   ["vector-empty" "conj-any-raw" "conj-any-box" "conj-any-any" "count-any" "fn-closure"
    "lt-raw" "gt-raw" "le-raw" "ge-raw" "add-raw" "sub-raw" "mul-raw" "inc-raw" "dec-raw" "quot-raw" "rem-raw"
-   "bit-and-raw" "bit-or-raw" "bit-xor-raw"])
+   "bit-and-raw" "bit-or-raw" "bit-xor-raw"
+   "scope-keep" "scope-carry" "scope-builder-empty" "scope-builder-seeded" "scope-drop" "scope-supersede" "scope-box"])
 
 (deftest every-row-is-pinned-here
   (is (= (set (map (fn [[_ row]] (:pin row)) axioms/rows))

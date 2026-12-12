@@ -7,8 +7,9 @@
    net change in bytes. The lap is part of what it counts: a window between two laps holds the first lap's own tail
    (it conj's two entries after the kernel's counters restart) and the second lap's receipt block (MEASURED
    2026-12-11: an empty window reads 8 blocks allocated, 4 freed — classes 4, 5 and 7 — the same every time). So
-   `measure` takes two windows of one shape, the first around a thunk that does nothing and the second around the
-   caller's, and answers their difference: an empty thunk reads exactly 0.
+   `measure` takes two windows of one shape, the first around a thunk that does nothing and the second around one that
+   calls the caller's and drops its value, and answers their difference: an empty thunk reads exactly 0. The caller's
+   thunk is called once before, for its value.
 
    Before each window the laps are run until they are QUIET (`settle!`): what an earlier call let go is reclaimed at
    a later flush, a lap reports a class-15 change past 65,535 as a boxed number, and either would land in the window
@@ -23,13 +24,17 @@
    blocks of the values it made. MEASURED 2026-12-11 (shipped pair of 118cc688a), each the same on every repeat:
    - THE TALLY's scope log: a scope's log opens with one chunk (class 5, 28 entries) when the scope first owns
      something (tally.vs:3212 tl_scope_mat -> :2700 tl_log_open_raw -> :768 tl_chunk). The window's own scope is
-     one: a thunk that answers a new vector, a new closure or a var's vector reads that chunk — `(fn [] [])` 2
-     blocks, the root and the chunk; a thunk that answers nil, a boolean or a number in its permanent box reads none;
+     one: a window that holds a new vector, a new closure or a var's vector reads that chunk — `(fn [] [])` 2 blocks,
+     the root and the chunk, and 1 when the window drops it (MEASURED 2026-12-11) — so `measure` drops the value,
+     and the chunk is the window's, not the call's; a thunk that answers nil, a boolean or a number in its permanent
+     box reads none either way;
    - THE TALLY's keep block: a scope keeps its first value in its frame and makes a block (class 5, 26 slots) for
      its second (tally.vs:309, :328), freed when the scope closes. A window around two calls reads one more
      class-5 block, allocated and freed, than a window around one; a window around three, or nine, reads no more
      than the one around two;
-   - a loop that carries a heap value pays 3 blocks at its entry (classes 3, 4 and 5, the last freed at its exit);
+   - a loop that carries a heap value keeps it: a class-5 keep block at its entry, freed at its exit
+     (jit_wasm.vs:11819); one whose accumulator the analyzer builds in place pays its transient builder besides,
+     classes 3 and 4 (analyzer.vs:12318 ZH, program_runtime.vs:20759 accnew);
    - a long answered through a fn value is boxed: 1 block outside -1024..65535 (program_runtime.vs:21809);
    - the call's own shape: a loop over raw longs that answers a boolean read 0 blocks at 140,000 trips called as
      `(f a)` from a closure that holds f — how `pin!` calls — and 4 (class 3, all freed) through a defn that calls
@@ -38,8 +43,9 @@
      arithmetic rung's, unit 2's.
    `measure` and `pin!` report all of it: that is what the call cost the allocator. `marginal` answers what ONE MORE
    call costs — three calls in a window less two calls in a window — so what a scope pays once, its log's chunk and
-   its keep block, is in both and cancels; the axiom rows are pinned with it. The rules have no row yet for the
-   scope's blocks or the boundary's box (gap TS-U7.9, test/xfail/type-system/u7/u7_scope_bookkeeping_test.vs).
+   its keep block, is in both and cancels; the primitives' axiom rows are pinned with it. The scope's blocks and the
+   boundary's box have rows of their own (scope/…, rules S1-S6, U7 §2.4b), pinned with `measure`. What no row
+   covers is named in vs.cost.axioms: a bound is a steady state's, a call's own shape is the caller's.
 
    `pin-balanced!` reads what a call leaves LIVE instead (vs.memstat/classes, the bitmaps' set bits): a free is
    deferred to a flush, and a flush inside lap! runs while the counters are stopped, so allocated-less-freed of a
@@ -73,10 +79,15 @@
 (defn measure
   "what (thunk) allocates: {:value v :blocks a :freed f :c15-grown g :c15-shrunk s :classes [[class allocated freed] …]}
    — a the blocks of classes 0-14 allocated, f freed, g and s class 15's bytes grown and shrunk, each the thunk's
-   window less an empty one's; :classes the same by class, the classes that moved"
+   window less an empty one's; :classes the same by class, the classes that moved. The thunk is called once before its
+   window, for :value and for what a first call makes once and keeps (a number's permanent box, program_runtime.vs:21809:
+   the process's, not the call's), and in its window its value is dropped: a window that held the value would keep it,
+   and that keep is the window's (the namespace's docstring), so it must answer the same on both calls"
   [thunk]
-  (let [e (nth (window nothing) 1)
-        [v r] (window thunk)
+  (let [v (thunk)
+        dropped (fn [] (thunk) nil)
+        e (nth (window nothing) 1)
+        r (nth (window dropped) 1)
         d (mapv - r e)
         sum (fn [from to] (reduce + 0 (subvec d from to)))]
     {:value v
@@ -89,16 +100,14 @@
 
 (defn marginal
   "what ONE MORE call of (thunk) allocates: {:blocks a :freed f :c15-grown g :classes [[class allocated freed] …]},
-   the window around three calls less the window around two, the thunk's values dropped. Two and three, not one and
-   two: a scope that keeps a second value makes its keep block, so the second call costs the scope a block the
-   third does not (MEASURED 2026-12-11: one call against two, three and nine read the same extra class-5 block,
-   allocated and freed). The thunk is called once before either window (a number's permanent box is made at its
-   first boxing and stays: the process's, not the call's), so six times in all: it must answer the same on every
+   measure's window around three calls less its window around two. Two and three, not one and two: a scope that keeps
+   a second value makes its keep block, so the second call costs the scope a block the third does not (MEASURED
+   2026-12-11: one call against two, three and nine read the same extra class-5 block, allocated and freed).
+   measure calls each once before its window, so (thunk) is called ten times in all: it must answer the same on every
    call"
   [thunk]
   (let [twice (fn [] (thunk) (thunk) nil)
         thrice (fn [] (thunk) (thunk) (thunk) nil)
-        _ (thunk)
         a (measure twice)
         b (measure thrice)
         by (fn [m] (into {} (map (fn [[c x f]] [c [x f]]) (:classes m))))

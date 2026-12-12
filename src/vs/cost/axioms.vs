@@ -18,6 +18,8 @@
      :of        the receiver the row was read for: the op dispatches on its first argument, and the row bounds it for
                 that kind alone. vs.cost.infer/cir-of writes the op only where unit 1 types the receiver so (any other
                 receiver is an :any node); a hand-written CIR asserts it
+     :answers   \"number\" or \"boolean\" for an op whose result is a scalar; absent for one that answers a heap value
+     :fresh     true for an op whose result no one else holds (the analyzer's A1 drops it at a let's last use)
      :pin       the deftest that measures the row (test/vs/u7_axiom_pins_test.vs)
      :why       the code the numbers were read from
 
@@ -26,13 +28,23 @@
    call of the primitive (vs.cost.pin/marginal, or n more trips of a loop of it): :blocks and :c15. :kept is read from
    the code and not measured — the live census cannot tell one call's blocks from none (vs.cost.pin/resolution).
 
+   The `scope/…` rows are not ops a CIR names: they are what the runtime allocates FOR a call beside the values it
+   makes (gap TS-U7.9, §2.4b), and the rules S1-S6 charge them where the construct that makes them runs — a value
+   kept into the open scope, a loop's carry scope, the analyzer's in-place builder, its last-use drop and supersession,
+   a number leaving raw flight at the definition's generic entry. Their pins measure the construct compiled.
+
    What no row covers, measured 2026-12-11 on the shipped pair and so outside every bound until it has a row or a rule:
    - a `loop` that conj's grows class 15 while it runs (a conj loop of 100,000: 1,560,688 B, released at a later
      flush; one persistent conj alone: 0) — which is why the conj rows carry no :c15;
-   - the blocks the runtime allocates FOR a call beside the values it makes (gap TS-U7.9, vs.cost.pin's docstring):
-     THE TALLY's scope log (1 chunk when a scope first owns something) and keep block (1 at a scope's second kept
-     value), a carrying loop's entry (3 blocks), a long result's box at a call through a fn value (1). A bound
-     proved from this table is over the values' blocks alone."
+   - THE TALLY's log chunks and frame segments: a scope that materializes takes its log chunk from its thread's
+     stage (tally.vs:806 tl_chunk_take; :824 tl_chunk_give puts it back at the close, up to TALLY_CSTK_CAP 31 a
+     class), so a call allocates none once a call of the same shape has run — the steady state vs.cost.pin measures
+     (a warm call before each window). More than 31 scopes materialized at once inside one call take chunks the
+     stage cannot serve;
+   - a raw number passed as an argument to a call through the callee's generic entry is boxed (not read: unit 2's
+     ground, U7 §7 Q10);
+   - the call's own shape: a defn that calls its parameter, or `apply`, allocates 4 blocks of class 3 around the call
+     (not read). vs.cost.pin calls (f a …) from a closure that holds f, which reads 0: that call is what a bound is of."
   (:require [clojure.string :as str]
             [vs.meter.schedule :as sched]
             [vs.toolchain.sha256 :as sha256]))
@@ -41,8 +53,8 @@
 
 (defn- raw
   "a row for an op the rung emits as wasm instructions over in-flight scalars: no kernel call, nothing allocated"
-  [nm why]
-  {:blocks 0 :c15 0 :kept 0 :pin (pin nm) :why why})
+  [nm answers why]
+  {:blocks 0 :c15 0 :kept 0 :answers answers :pin (pin nm) :why why})
 
 (def ^:private compare-why
   "src/vs/wasm/backend.vs:2863 d-emit-compare: one wasm compare of two in-flight operands (jit_wasm.vs:7776 w5-compare?)")
@@ -69,31 +81,54 @@
 (def ^:private conj-why
   "src/vs/kernel/wasm/vec.vs:863 vec_conj_off: 1 staging slot, freed at :870; vec.vs:711 vec_conj: 1 tail leaf, at most 6 trie nodes (push_tail :456, or a grown level :791 with new_path), 1 root (:498)")
 
+;; ── what the runtime allocates FOR a call (gap TS-U7.9, U7 §2.4b), read from the code each :why names ──────────────
+;; A builder seeded by s items (the S3 rule's second row): accnew's 2 blocks; the seed's copy, pushed one by one into
+;; 10 slots that grow to max(10, 2(n+1)) when full — G(s) copies, G(s) <= s/10 (G is 0 to s = 10, and the cap more
+;; than doubles: the (k+1)th copy needs s > 10·2^k); persistent!'s vector of s items, V(s) <= 2 + s/16 (the root and
+;; the tail; a leaf a 32 items past the first 32; interior nodes, one a 32 leaves and at most 6 levels, <= s/992 + 6,
+;; which is under s/170 where they exist, s > 1,056); and the two values the scopes keep, ½ each. 2 + 1 + 2 = 5, and
+;; s/10 + s/16 = 13s/80.
+(def ^:private builder-why
+  "src/vs/analyzer.vs:12318 ZH/P9: a loop accumulator seeded by an empty collection literal, or by a local bound outside the loop, is rewritten to its transient twin behind a (vector? v) test. core.vs:14618 prog--transient--1 -> program_runtime.vs:20759 accnew: a 32-B handle (class 3) and a data block of 10 slots (class 4); each push writes in place, else one doubling copy (program_runtime.vs:20733 acc_append, :20684 acc_cap_for), which the conj row's blocks cover; at the exit core.vs:14633 persistent! -> program_runtime.vs:23786 accvec -> vec.vs:1713 vec_from_offs builds the vector: of an empty builder its root alone. transient and persistent! answer through scopes that keep their values (S1, one half each)")
+
 (def rows
-  {["vector" []] {:blocks 1 :c15 0 :kept 1 :pin (pin "vector-empty")
+  {["vector" []] {:blocks 1 :c15 0 :kept 1 :fresh true :pin (pin "vector-empty")
                   :why "src/vs/kernel/wasm/vec.vs:137 vec_create: one root block (alloc_vec_root, vec.vs:131, class 7)"}
    ["conj" ["any" "raw"]] {:blocks 10 :kept 9 :holds true :of "vector" :pin (pin "conj-any-raw")
                            :why (str conj-why "; and 1 box for the raw number (program_runtime.vs:21809 cbox_i32)")}
    ["conj" ["any" "box"]] {:blocks 9 :kept 8 :holds true :of "vector" :pin (pin "conj-any-box") :why conj-why}
    ["conj" ["any" "any"]] {:blocks 9 :kept 8 :holds true :of "vector" :pin (pin "conj-any-any") :why conj-why}
-   ["count" ["any"]] {:blocks 0 :c15 0 :kept 0 :of "vector" :pin (pin "count-any")
+   ["count" ["any"]] {:blocks 0 :c15 0 :kept 0 :answers "number" :of "vector" :pin (pin "count-any")
                       :why "src/vs/kernel/wasm/vec.vs:712 vec_count: the root's count field, read"}
    ["fn" []] {:blocks 1 :kept 1 :pin (pin "fn-closure")
               :why "src/vs/kernel/wasm/closures.vs:438 clo_new: one block of 24 + 4 B a capture (alloc_sized, closures.vs:427)"}
-   ["<" ["raw" "raw"]] (raw "lt-raw" compare-why)
-   [">" ["raw" "raw"]] (raw "gt-raw" compare-why)
-   ["<=" ["raw" "raw"]] (raw "le-raw" compare-why)
-   [">=" ["raw" "raw"]] (raw "ge-raw" compare-why)
-   ["+" ["raw" "raw"]] (raw "add-raw" arith-why)
-   ["-" ["raw" "raw"]] (raw "sub-raw" arith-why)
-   ["*" ["raw" "raw"]] (raw "mul-raw" arith-why)
-   ["inc" ["raw"]] (raw "inc-raw" step-why)
-   ["dec" ["raw"]] (raw "dec-raw" step-why)
-   ["quot" ["raw" "raw"]] (raw "quot-raw" divmod-why)
-   ["rem" ["raw" "raw"]] (raw "rem-raw" divmod-why)
-   ["bit-and" ["raw" "raw"]] (raw "bit-and-raw" bit-why)
-   ["bit-or" ["raw" "raw"]] (raw "bit-or-raw" bit-why)
-   ["bit-xor" ["raw" "raw"]] (raw "bit-xor-raw" bit-why)})
+   ["<" ["raw" "raw"]] (raw "lt-raw" "boolean" compare-why)
+   [">" ["raw" "raw"]] (raw "gt-raw" "boolean" compare-why)
+   ["<=" ["raw" "raw"]] (raw "le-raw" "boolean" compare-why)
+   [">=" ["raw" "raw"]] (raw "ge-raw" "boolean" compare-why)
+   ["+" ["raw" "raw"]] (raw "add-raw" "number" arith-why)
+   ["-" ["raw" "raw"]] (raw "sub-raw" "number" arith-why)
+   ["*" ["raw" "raw"]] (raw "mul-raw" "number" arith-why)
+   ["inc" ["raw"]] (raw "inc-raw" "number" step-why)
+   ["dec" ["raw"]] (raw "dec-raw" "number" step-why)
+   ["quot" ["raw" "raw"]] (raw "quot-raw" "number" divmod-why)
+   ["rem" ["raw" "raw"]] (raw "rem-raw" "number" divmod-why)
+   ["bit-and" ["raw" "raw"]] (raw "bit-and-raw" "number" bit-why)
+   ["bit-or" ["raw" "raw"]] (raw "bit-or-raw" "number" bit-why)
+   ["bit-xor" ["raw" "raw"]] (raw "bit-xor-raw" "number" bit-why)
+   ;; S1-S6 (U7 §2.4b)
+   ["scope/keep" []] {:blocks [1 2] :c15 0 :pin (pin "scope-keep")
+                      :why "src/vs/kernel/wasm/tally.vs:4126 tally_scope_close keeps a closing scope's heap value into the open scope (:4206 -> :3624 tl_keep_in_owned): the first in the frame's inline word, the second a class-5 keep block of 26 slots (:3640 -> :3154 tl_keep_block, :328-329), a full block a chained class-14 block of 2,553 more (:3655); so k values kept into one scope make 0 blocks at k = 1 and 1 + ceil((k - 26) / 2553) past it, at most k/2. Freed at the scope's toss (:3964)"}
+   ["scope/carry" []] {:blocks 1 :c15 0 :pin (pin "scope-carry")
+                       :why "src/vs/jit_wasm.vs:12499 w5-emit-loop-at2: a loop with a held local opens a carry scope and keeps each carried local in it (:11819 w5-emit-cx-keep-ps -> leg r.cy, program_runtime.vs:33159 -> tally.vs:3672 tally_keep_set), whose slots live in the scope's one keep block (:3267 tl_scope_keepblk -> :3154 tl_keep_block, class 5: at most 24 carried locals, jit_wasm.vs:11788 w5-cx-carry?, and the loop's value in its 26 slots), freed when the loop exits (tally.vs:3964 tally_scope_toss)"}
+   ["scope/builder" []] {:blocks 4 :c15 0 :pin (pin "scope-builder-empty") :why builder-why}
+   ["scope/builder" ["any"]] {:blocks 5 :size [[13 80]] :pin (pin "scope-builder-seeded") :why builder-why}
+   ["scope/drop" []] {:blocks 1 :c15 0 :pin (pin "scope-drop")
+                      :why "src/vs/analyzer.vs:23195 A1: a let binding a fresh value (a collection literal that is empty or holds a non-constant, a call of a fn with the fresh bit) whose later uses are reads is dropped at its last use, (vs.core/rt-drop-own x): program_runtime.vs:30864 rk_dropown -> retire.vs:827 retire_drop_nodes -> :779 rt_run -> :785 rt_run_body, one sink of class 4 (:791; retire.vs:212 RT_SINK_CLASS, :884 rt_alloc_manual), freed before it returns"}
+   ["scope/supersede" []] {:blocks 1 :c15 0 :pin (pin "scope-supersede")
+                           :why "src/vs/analyzer.vs:23203 A2: a loop local whose init is fresh and whose recur argument updates it (assoc conj dissoc disj pop) has that argument rewritten to (vs.core/rt-supersede x <arg>): program_runtime.vs:30867 rk_supersede -> retire.vs:835 retire_supersede_nodes -> :779 rt_run, the same one sink, freed; none when old = new or old is no block"}
+   ["scope/box" []] {:blocks 1 :c15 0 :pin (pin "scope-box")
+                     :why "src/vs/kernel/wasm/program_runtime.vs:21809 cbox_i32 (and :21849 box-f64): a number the definition answers from raw flight is boxed at its generic entry, one 32-B block (class 3) outside the permanent boxes of -1024..65535; a caller compiled against the typed entry takes it raw"}})
 
 (defn row
   "the row of op at these argument representations, or nil"

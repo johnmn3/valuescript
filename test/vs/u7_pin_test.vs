@@ -3,7 +3,8 @@
   "Unit 7 (docs/type-system/U7-cost-certificates.md §2.7, §3 step 2): the pin harness itself. Its precondition — a
    window with nothing in it reads nothing, every time, also right after a large structure was dropped — and what it
    answers for calls whose allocation is known from the kernel's code; the sizes and bounds it computes; a certificate
-   the inference wrote for a conj loop, pinned at n = 0, 1,000 and 100,000; and the balanced pin, both ways."
+   the inference wrote for a conj loop, the scope rules' blocks included, pinned at n = 0, 1,000 and 100,000; and
+   the balanced pin, both ways."
   (:require [vs.cost.axioms :as axioms]
             [vs.cost.check :as check]
             [vs.cost.infer :as infer]
@@ -34,16 +35,15 @@
     (is (= 0 (:c15-grown m)))))
 
 (deftest a-known-allocation-is-read
-  ;; one call in a window: vec_create's root (one class-7 block) and at most the log chunk of the window's own scope
-  ;; (class 5), which answering a new vector makes it open
+  ;; one call: vec_create's root, one class-7 block. The window drops the value, so the log chunk its own scope would
+  ;; open to keep it is not read (vs.cost.pin's namespace docstring)
   (let [m (pin/measure (fn [] []))]
-    (is (some #{[7 1 0]} (:classes m)) (pr-str m))
-    (is (<= 1 (:blocks m) 2))
-    (is (every? (fn [[c]] (or (= c 5) (= c 7))) (:classes m)))
+    (is (= [[7 1 0]] (:classes m)) (pr-str m))
+    (is (= 1 (:blocks m)))
     (is (= [] (:value m))))
   (let [v (mk 5)
-        m (pin/measure (fn [] (conj v :x)))]
-    (is (<= 3 (:blocks m) 4) (pr-str (dissoc m :value)))
+        m (pin/measure (fn [] (conj v :x)))]       ;; the staging slot (class 4, freed), the tail leaf and the root
+    (is (= 3 (:blocks m)) (pr-str (dissoc m :value)))
     (is (= 6 (count (:value m)))))
   ;; one more call: the value's blocks alone
   (let [m (pin/marginal (fn [] []))]
@@ -84,15 +84,16 @@
 (deftest an-inferred-bound-is-over-the-measurement
   (let [cert (infer/certificate cir {})
         r (check/check cert)
-        ps (mapv (fn [n] (pin/pin! cert conj-loop [n])) [1000 100000])]
+        ps (mapv (fn [n] (pin/pin! cert conj-loop [n])) [0 1000 100000])]
     (is (:ok r) (pr-str (:refused r)))
     (doseq [p ps] (is (:ok p) (pr-str p)))
-    ;; at n = 0 the bound is the empty vector's root, and the call measures MORE: the loop's scope blocks, which no
-    ;; rule counts yet. That pin is red by name: gap TS-U7.9, test/xfail/type-system/u7/u7_scope_bookkeeping_test.vs
-    (is (= [1 1] (pin/bound-at (:bound r) {"n" 0})))
-    (is (= [10001 1] (:bound (nth ps 0))))
-    (is (< (:measured (nth ps 0)) (:measured (nth ps 1))) "it allocates, and more for a larger n")
-    (is (nil? (:c15-bound (nth ps 1))) "a conj row bounds no class-15 bytes, so the certificate claims none")
+    ;; the bound counts what the runtime allocates for the loop beside the vector (S1-S6, §2.4b): at n = 0 the empty
+    ;; vector's root, the carry scope's keep block, the in-place builder and the box of the count it answers, 7; a
+    ;; trip the conj's ten, its keep and its supersession, 23/2
+    (is (= [7 1] (:bound (nth ps 0))))
+    (is (= [11507 1] (:bound (nth ps 1))))
+    (is (< (:measured (nth ps 1)) (:measured (nth ps 2))) "it allocates, and more for a larger n")
+    (is (nil? (:c15-bound (nth ps 2))) "a conj row bounds no class-15 bytes, so the certificate claims none")
     (is (= 100000 (conj-loop 100000)))))
 
 ;; (defn below [n] (loop [i 0 a 0] (if (< i n) (recur (inc i) (+ a i)) (< a 0))))

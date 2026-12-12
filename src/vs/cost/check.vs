@@ -1,20 +1,19 @@
 (ns vs.cost.check
   "vs.cost.check — the certificate checker (type-system unit 7, docs/type-system/U7-cost-certificates.md §2.7).
 
-   This file is the part of unit 7 a reader has to trust, so it is kept to 400 lines (test/vs/u7_check_rules_test.vs
-   holds the ceiling; step 7's gate will, over the tree). A certificate is text, the lines of §2.6. `check` parses
-   them, regenerates the constraints of rules R1–R12 (§2.4) from the certificate's own CIR and the axiom table, and
-   SUBSTITUTES the stored solution into them. It never solves, searches or infers; it requires nothing of the
-   analyzer or of vs.cost.infer.
+   The part of unit 7 a reader has to trust, so kept to 400 lines (test/vs/u7_check_rules_test.vs holds the ceiling).
+   A certificate is text, the lines of §2.6. `check` parses them, regenerates the constraints of rules R1–R12 (§2.4)
+   and S1–S6 (§2.4b) from the certificate's own CIR and the axiom table, and SUBSTITUTES the stored solution into
+   them. It never solves, searches or infers; it requires nothing of the analyzer or of vs.cost.infer.
 
-   What a pass means: for the CIR in the certificate, under the axiom table named in its head and the callee bounds
-   it lists, every stated bound is an upper bound by the rules, and every `cost claim` line follows from them. What it
-   does not say: that the CIR is the compiled code's (unit 6's differential check and the measured pins tie those),
-   or that a `cost callee` line is that callee's own bound (step 7's gate compares it with the callee's certificate).
+   A pass means: for the certificate's CIR, under the axiom table its head names and the callee bounds it lists,
+   every stated bound is an upper bound by the rules and every `cost claim` line follows. Not: that the CIR is the
+   compiled code's (unit 6's differential check and the measured pins tie those), or that a `cost callee` line is
+   that callee's own bound (step 7's gate compares it with the callee's certificate).
 
-   Numbers. A value is an exact non-negative rational [num den] in lowest terms, both parts at most 2^31 - 1, so a
-   product of two parts is under 2^62 and a sum of two products under 2^63: no step here can overflow, whether long
-   arithmetic wraps or throws (PLAN §3a). A part past the cap is refused (:overflow), never computed with."
+   Numbers are exact non-negative rationals [num den] in lowest terms, both parts at most 2^31 - 1: a product of two
+   parts is under 2^62, a sum of two under 2^63, so no step overflows whether long arithmetic wraps or throws (PLAN
+   §3a). A part past the cap is refused (:overflow), never computed with."
   (:require [clojure.string :as str]
             [vs.cost.axioms :as axioms]))
 
@@ -24,11 +23,8 @@
 (defn- stop [why m] (throw (ex-info (str "vs.cost.check: " (name why)) {::stop (assoc m :why why)})))
 (defn- gcd [a b] (if (= 0 b) a (recur b (rem a b))))
 
-(defn rat
-  "n/d in lowest terms, for 0 <= n and 0 < d; refused past the cap"
-  [n d]
-  (let [g (gcd n d) n (quot n g) d (quot d g)]
-    (if (or (> n cap) (> d cap)) (stop :overflow {:num n :den d}) [n d])))
+(defn rat [n d]                                 ;; n/d in lowest terms, for 0 <= n and 0 < d; refused past the cap
+  (let [g (gcd n d) n (quot n g) d (quot d g)] (if (or (> n cap) (> d cap)) (stop :overflow {:num n :den d}) [n d])))
 
 (defn r+ [[a b] [c d]] (rat (+ (* a d) (* c b)) (* b d)))
 (defn r* [[a b] [c d]] (rat (* a c) (* b d)))
@@ -39,9 +35,7 @@
 (def zero (lf [0 1] {}))
 (defn lf+ [x y] (lf (r+ (:const x) (:const y)) (merge-with r+ (:coef x) (:coef y))))
 (defn lf* [r x] (lf (r* r (:const x)) (into {} (map (fn [[k v]] [k (r* r v)]) (:coef x)))))
-(defn lf<=
-  "x <= y term by term"
-  [x y]
+(defn lf<= [x y]                                ;; x <= y term by term
   (and (r<= (:const x) (:const y)) (every? (fn [[k v]] (r<= v (get (:coef y) k [0 1]))) (:coef x))))
 (defn lf-zero? [x] (and (some? x) (lf<= x zero)))
 (defn- lf-max [x y]
@@ -54,14 +48,10 @@
         :else (parse-long s)))
 
 (defn- rat-of [s]
-  (let [i (str/index-of s "/")]
-    (if (nil? i)
-      [(int-of s) 1]
-      (let [d (int-of (subs s (inc i)))] (if (= 0 d) (stop :syntax {:text s}) (rat (int-of (subs s 0 i)) d))))))
+  (let [i (str/index-of s "/") d (when i (int-of (subs s (inc i))))]
+    (cond (nil? i) [(int-of s) 1] (= 0 d) (stop :syntax {:text s}) :else (rat (int-of (subs s 0 i)) d))))
 
-(defn lf-of
-  "a linear form's text: the constant, then name:coefficient terms — `3 m:2 n:1/32`, the zero form `0`"
-  [s]
+(defn lf-of [s]                    ;; a linear form's text: the constant, then name:coefficient terms — `3 m:2 n:1/32`
   (let [[c & ts] (str/split s #" ")]
     (lf (rat-of c)
         (reduce (fn [m t]
@@ -120,25 +110,21 @@
            :any (and (= 3 c) (string? a))
            false))))
 
-(defn- kids
-  "a node's children in evaluation order (a node out of shape has none: `nodes` refuses it)"
-  [n]
+(defn- kids [n]                     ;; a node's children in evaluation order (none out of shape: `nodes` refuses it)
   (when (shape? n)
     (let [[_ k a b c] n]
-      (case k
-        :let [b c] :if [a b c] :op (drop 4 n) :call (drop 3 n) :recur (drop 2 n)
-        :loop (concat (map second a) [b])
-        nil))))
+      (case k :let [b c] :if [a b c] :op (drop 4 n) :call (drop 3 n) :recur (drop 2 n)
+              :loop (concat (map second a) [b]) nil))))
 
 (defn- nodes
   "the body's nodes in pre-order; refused unless the definition is [0 :defn name [param …] body], every node is in
-   shape, and every index is its pre-order place"
+   shape, every index is its pre-order place, and no two binders (parameters, let and loop locals) share a name"
   [cir]
   (let [[z k q ps body] (when (vector? cir) cir)
-        ns (when (and (= 5 (count cir)) (= 0 z) (= :defn k) (string? q) (vector? ps) (every? string? ps)
-                      (or (empty? ps) (apply distinct? ps)))
-             (tree-seq (fn [n] (seq (kids n))) kids body))]
-    (if (and ns (every? shape? ns) (= (map first ns) (range 1 (inc (count ns)))))
+        ns (when (and (= 5 (count cir)) (= 0 z) (= :defn k) (string? q) (vector? ps) (every? string? ps))
+             (tree-seq (fn [n] (seq (kids n))) kids body))
+        bs (fn [] (concat ps (mapcat (fn [[_ k a]] (case k :let [a] :loop (map first a) nil)) ns)))]
+    (if (and ns (every? shape? ns) (= (map first ns) (range 1 (inc (count ns)))) (apply distinct? "" (bs)))
       (vec ns)
       (stop :cir-order {}))))
 
@@ -148,31 +134,23 @@
 ;; instead of :rhs requires those terms to sum to the zero form (R9); a row with neither can never hold (R11).
 (def ^:private one (lf [1 1] {}))
 
-(defn- size
-  "|x| of an argument: a parameter's size, a non-negative integer constant's value; nil for anything else"
-  [params sh [_ k a]]
+(defn- size [params sh [_ k a]]     ;; |x|: a parameter's size, a non-negative integer constant's value, else nil
   (cond (and (= :var k) (contains? params a) (not (contains? sh a))) (lf [0 1] {a [1 1]})
         (and (= :const k) (integer? a)) (if (> a cap) (stop :overflow {:const a}) (lf [(if (< a 0) 0 a) 1] {}))
         :else nil))
 
-(defn- recurs
-  "the :recur nodes under n that belong to the loop n is the body of: a nested loop keeps its own"
-  [n]
+(defn- recurs [n]                  ;; the :recur nodes of the loop n is the body of: a nested loop keeps its own
   (filter (fn [m] (= :recur (second m))) (tree-seq (fn [m] (and (not= :loop (second m)) (seq (kids m)))) kids n)))
 
-(defn- tails
-  "the tail-position leaves of n, through :if branches and :let bodies; nil when a :let on the way rebinds nm"
-  [nm n]
+(defn- tails [nm n]                ;; n's tail leaves through :if branches and :let bodies; nil past a :let of nm
   (let [[_ k a b c] n]
     (case k
       :if (let [x (tails nm b) y (tails nm c)] (when (and x y) (concat x y)))
       :let (when (not= a nm) (tails nm c))
       [n])))
 
-(defn- counted
-  "[rule |t|] when the loop counts a parameter up from a constant (R7) or walks a parameter's seq (R8); else nil.
-   `sh` holds the names bound around the loop"
-  [params sh [_ _ binds body]]
+;; [rule |t|] when the loop counts a parameter up from a constant (R7) or walks a parameter's seq (R8); else nil
+(defn- counted [params sh [_ _ binds body]]      ;; `sh`: the names bound around the loop
   (let [[nm init] (first binds)
         [_ bk g x] body
         inner (into sh (map first binds))
@@ -195,17 +173,58 @@
         (and (op? init "seq" 1) (par sh (nth init 4)) (me? g) (steps? "next"))
         [:R8 (lf [0 1] {(par sh (nth init 4)) [1 1]})]))))
 
-(defn- rows
-  "the constraints of node n and of everything under it, the children's first"
-  [ctx sh n]
+;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
+(defn- leaves [[_ k _ b c :as n]]               ;; the nodes whose value may be n's (a :recur has none)
+  (case k :if (concat (leaves b) (leaves c)) :let (leaves c) :loop (leaves b) :recur nil [n]))
+
+(defn- num? [ctx [_ k a b]]                     ;; may answer a number from raw flight (S6)
+  (case k :const (and (integer? a) (not (<= -1024 a 65535))) :var (not (contains? (:held ctx) a))
+          :op (= "number" (:answers (axioms/row a b))) false))
+
+(defn- heap? [ctx [_ k a b]]                    ;; may answer a heap value, which a closing scope keeps (S1)
+  (case k (:const :recur) false :var (not (contains? (:raws ctx) a)) :op (nil? (:answers (axioms/row a b)))
+          :call (not= a (:self ctx)) true))
+
+;; ctx and what S1-S6 read off the definition: :held, the parameters and the names an op takes in a handle or as
+;; anything; :raws, those some op takes raw and none holds (no carry slot keeps them); :boxed, the leaves that may
+;; answer the call as a raw number; :heap, whether it may answer a heap value
+(defn- facts [ctx ns body]
+  (let [at (fn [rs] (set (for [[_ k _ reps & xs] ns :when (= :op k) [r [_ xk nm]] (map vector reps xs)
+                               :when (and (contains? rs r) (= :var xk))] nm)))
+        c (assoc ctx :held (into (at #{"any" "box"}) (:params ctx)))
+        c (assoc c :raws (reduce disj (at #{"raw"}) (:held c)))]
+    (assoc c :boxed (set (map first (filter (fn [n] (num? c n)) (leaves body))))
+             :heap (some (fn [n] (heap? c n)) (leaves body)))))
+
+;; the S-rule terms node n's rows carry: S1 a kept value's share of a keep block (an op whose result holds its
+;; arguments, a call, a loop that may answer a heap value), S2 a loop's carry scope, S3 the in-place builder of a held
+;; local seeded by [] or by a local, S4 a let's drop of a fresh init, S5 a recur's supersession, S6 the result's box
+(defn- scope [ctx sh [i k a b :as n]]
+  (let [ax (fn [op reps & s] [:ax (axioms/row op reps) (vec s)])
+        row-of (fn [[_ xk o r]] (when (= :op xk) (axioms/row o r)))
+        held (fn [[nm]] (not (contains? (:raws ctx) nm)))]
+    (concat
+      (when (contains? (:boxed ctx) i) [(ax "scope/box" [])])
+      (case k
+        :op (when (:holds (axioms/row a b)) [(ax "scope/keep" [])])
+        :call (when (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [])])
+        :let (when (or (= :call (second b)) (:fresh (row-of b))) [(ax "scope/drop" [])])
+        :recur (for [x (drop 2 n) :when (:holds (row-of x))] (ax "scope/supersede" []))
+        :loop (concat (when (some held a) [(ax "scope/carry" [])])
+                      (for [[_ [_ xk xa xr :as x] :as p] a :when (and (held p) (or (= :var xk) (= ["vector" []] [xa xr])))]
+                        (if (= :var xk) (ax "scope/builder" ["any"] (size (:params ctx) sh x)) (ax "scope/builder" [])))
+                      (when (some (fn [m] (heap? ctx m)) (leaves n)) [(ax "scope/keep" [])]))
+        nil))))
+
+(defn- rows [ctx sh n]             ;; the constraints of n and everything under it, the children's first
   (let [[i k a b c] n
         params (:params ctx)
         sub (fn [sh m] (rows ctx sh m))
         cs (fn [xs] (mapv (fn [x] [:c (first x)]) xs))
         sizes (fn [xs] (mapv (fn [x] (size params sh x)) xs))
-        row (fn [rule rhs] {:rule rule :node i :lhs [:c i] :rhs rhs})]
+        row (fn [rule rhs] {:rule rule :node i :lhs [:c i] :rhs (into (vec rhs) (scope ctx sh n))})]
     (case k
-      (:var :const) nil                                                       ;; R1: every value is >= 0 as parsed
+      (:var :const) (when (contains? (:boxed ctx) i) [(row :R1 [])])          ;; R1: a value is >= 0, and S6
       :any [{:rule :R11 :node i}]
       :fn [(row :R10 [[:ax (axioms/row "fn" []) []]])]
       :let (concat (sub sh b) (sub (conj sh a) c) [(row :R3 (cs [b c]))])
@@ -241,9 +260,7 @@
 
 (defn- q [x] (cond (nil? x) [0 1] (integer? x) (rat x 1) :else (rat (first x) (second x))))
 
-(defn- weigh
-  "Σ wᵢ·|xᵢ|: a positive weight on an argument that has no size is no bound (R2, R5)"
-  [ws sizes]
+(defn- weigh [ws sizes]            ;; Σ wᵢ·|xᵢ|: a positive weight on an argument that has no size is no bound
   (reduce (fn [acc [w s]] (cond (= 0 (first w)) acc (nil? s) (stop :constraint {:detail :size}) :else (lf+ acc (lf* w s))))
           zero (map vector ws sizes)))
 
@@ -260,9 +277,7 @@
                   (stop :constraint {:detail :callee})
                   (lf+ (lf (:const f) {}) (weigh (map (fn [nm] (get (:coef f) nm [0 1])) c) b)))))))
 
-(defn- broken
-  "nil when the row holds of the solution in this resource, else the refusal"
-  [lp res name {:keys [rule node lhs rhs] z :zero}]
+(defn- broken [lp res name {:keys [rule node lhs rhs] z :zero}]   ;; nil when the row holds in this resource
   (try
     (let [sum (fn [ts] (reduce lf+ zero (map (fn [t] (term lp res name t)) ts)))
           bad (fn [m] (merge {:why :constraint :rule rule :node node :resource name} m))]
@@ -273,17 +288,17 @@
       (if-let [s (::stop (ex-data e))] (merge {:rule rule :node node :resource name} s) (throw e)))))
 
 ;; ── what the result may keep (§2.4a): the tail rule ─────────────────────────────────────────────────────────────
-(defn- kept
-  "an upper bound on the blocks of the call's own that its result holds, or nil when unknown: a constant, a parameter
-   and a :recur hold none; a let's local what its init holds (`sh`, name -> that), a loop's local `all`; an op holds
-   its row's :kept, and what its arguments hold when the row says its result :holds them; a callee its `cost callee
-   … kept` form and what its arguments hold; anything else may hold all the call allocated (`all`, its blocks bound,
-   nil when it has none), which also caps a sum that passes it"
-  [ctx sh all n]
+;; an upper bound on the blocks of the call's own its result holds, nil when unknown: a constant, a parameter and a
+;; :recur hold none; a let's local what its init holds (`sh`, name -> that), a loop's local `all`; an op its row's :kept
+;; and, when the row :holds them, what its arguments hold; a callee its `cost callee … kept` form and what its arguments
+;; hold; anything else all the call allocated (`all`, its blocks bound, nil when none), which also caps a sum past it
+(defn- cap [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
+
+(defn- kept [ctx sh all n]
   (let [[_ k a b c] n
         with (fn [own xs]
                (let [s (reduce (fn [acc x] (let [kx (kept ctx sh all x)] (when (and acc kx) (lf+ acc kx)))) own xs)]
-                 (if (and s all (not (lf<= s all))) all s)))]
+                 (cap s all)))]
     (case k
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
@@ -294,31 +309,18 @@
             (cond (or (nil? r) (nil? (:kept r))) all
                   (:holds r) (with (lf (q (:kept r)) {}) (drop 4 n))
                   :else (lf (q (:kept r)) {})))
-      :call (let [f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept"))
-                  xs (drop 3 n)]
-              (if f
-                (with (lf+ (lf (:const f) {})
-                           (weigh (map (fn [j] (get (:coef f) (str "$" j) [0 1])) (range (count xs)))
-                                  (map (fn [x] (size (:params ctx) sh x)) xs)))
-                      xs)
-                all))
+      :call (let [f (when (not= a (:self ctx)) (get (get (:callees ctx) a) "kept")) xs (drop 3 n)
+                  ws (when f (map (fn [j] (get (:coef f) (str "$" j) [0 1])) (range (count xs))))]
+              (if f (with (lf+ (lf (:const f) {}) (weigh ws (map (fn [x] (size (:params ctx) sh x)) xs))) xs) all))
       all)))
 
-(defn- pure?
-  "every op has an axiom row and every callee a kept form: nothing the table does not describe can hold a block"
-  [ctx ns]
-  (every? (fn [[_ k a b]]
-            (case k
-              :any false
-              :op (some? (axioms/row a b))
-              :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept")))
-              true))
+(defn- pure? [ctx ns]              ;; every op has a row, every callee a kept form: nothing else can hold a block
+  (every? (fn [[_ k a b]] (case k :any false :op (some? (axioms/row a b))
+                                  :call (or (= a (:self ctx)) (some? (get (get (:callees ctx) a) "kept"))) true))
           ns))
 
 ;; ── claims (§2.1) ───────────────────────────────────────────────────────────────────────────────────────────────
-(defn- claim-fails
-  "nil when the certificate proves the claim, else why not"
-  [c ns rws lp res [k x :as claim]]
+(defn- claim-fails [c ns rws lp res [k x :as claim]]   ;; nil when the certificate proves the claim, else why not
   (let [b (get (:bounds c) "blocks") b15 (get (:bounds c) "c15")
         no (fn [why] {:why :claim :claim claim :detail why})]
     (case k
@@ -327,13 +329,12 @@
       :unboxed (when (some (fn [n] (and (= :op (second n)) (some #{"box"} (nth n 3)))) ns) (no :boxed))
       :balanced (when-not (:kept c) (no :no-kept))
       :sigma (no :no-sigma-counter)
-      :sink-only                               ;; every op, call and closure outside the sink's subtree costs nothing
+      :sink-only                     ;; every op, call, closure and S-rule term outside the sink's subtree costs nothing
       (let [sink (some (fn [n] (when (= x (first n)) n)) ns)
             in (when sink (set (map first (tree-seq (fn [n] (seq (kids n))) kids sink))))
-            own (fn [r] (and (contains? #{:R2 :R5 :R10 :R12} (:rule r)) (not (contains? in (:node r)))))]
+            ts (for [r rws :when (not (contains? in (:node r))) t (:rhs r) :when (contains? #{:ax :callee} (first t))] t)]
         (cond (or (nil? sink) (nil? b)) (no :no-bound)
-              (every? (fn [r] (every? (fn [[name rs]] (lf-zero? (term lp rs name (first (:rhs r))))) res))
-                      (filter own rws)) nil
+              (every? (fn [t] (every? (fn [[name rs]] (lf-zero? (term lp rs name t))) res)) ts) nil
               :else (no :exceeds))))))
 
 ;; ── the check ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -342,7 +343,7 @@
   (let [c (parse text)
         ns (nodes (:cir c))
         [_ _ self ps body] (:cir c)
-        ctx {:params (set ps) :names ps :self self :bounds (:bounds c) :callees (:callees c)}
+        ctx (facts {:params (set ps) :names ps :self self :bounds (:bounds c) :callees (:callees c)} ns body)
         _ (when (not= (:axioms c) (axioms/axioms-id)) (stop :axioms {:named (:axioms c) :table (axioms/axioms-id)}))
         bounded? (nil? (:none c))
         res (filter (fn [[name _]] (some #{name} (:resources c))) resources)   ;; `blocks`, or `blocks` and `c15`
@@ -362,7 +363,8 @@
                       :when (not (and b c1 (= b c1)))]
                   {:why :bound :resource name :bound b :lp c1})))
         all (when bounded? (get (:bounds c) "blocks"))
-        k (when (pure? ctx ns) (try (kept ctx {} all body) (catch :default _ nil)))
+        k (when (pure? ctx ns)                                                ;; and the result's own box (S6)
+            (try (some-> (kept ctx {} all body) (lf+ (if (seq (:boxed ctx)) one zero)) (cap all)) (catch :default _ nil)))
         bad (concat bad
                     (when (and (:kept c) (not (and k (lf<= k (:kept c))))) [{:why :bound :resource "kept" :bound (:kept c) :lp k}])
                     (when (empty? bad) (keep (fn [cl] (claim-fails c ns rws (:lp c) res cl)) (:claims c))))]
@@ -387,7 +389,4 @@
   (let [ls (filter (fn [l] (str/starts-with? l "cost ")) (str/split-lines raw))]
     (if (empty? ls) {:ok true :none :absent} (check (str/join "\n" ls)))))
 
-(defn cert-of
-  "a program definition's certificate: its var's :vs.cost/cert metadata (§2.6)"
-  [v]
-  (:vs.cost/cert (meta v)))
+(defn cert-of [v] (:vs.cost/cert (meta v)))    ;; a definition's certificate: its var's :vs.cost/cert metadata (§2.6)

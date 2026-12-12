@@ -196,6 +196,86 @@
     (when (or (nil? f) (not (every? (set names) (keys (:coef f))))) (none! :callee node))
     (lf+ (lf (:const f) {}) (weigh node (map (fn [nm] (get (:coef f) nm [0 1])) names) sizes))))
 
+;; ── what the runtime allocates for a call (§2.4b): S1-S6 ────────────────────────────────────────────────────────
+(defn- results
+  "the nodes whose value can be n's: through an if's branches, a let's body and a loop's exits; a recur is none"
+  [n]
+  (let [[_ k _ b c] n]
+    (case k
+      :if (concat (results b) (results c))
+      :let (results c)
+      :loop (results b)
+      :recur []
+      [n])))
+
+(defn- scalar
+  "what the table says an op answers: \"number\", \"boolean\", or nil for a heap value (or an op with no row)"
+  [ctx op reps]
+  (:answers (get (:axioms ctx) [op reps])))
+
+(defn- raw-number?
+  "may node n, a result of the definition, answer a number from raw flight (S6): a constant past the permanent boxes,
+   a local nothing holds in a handle, an op that answers a number"
+  [ctx [_ k a b]]
+  (cond (= :const k) (and (integer? a) (or (< a -1024) (> a 65535)))
+        (= :var k) (not (contains? (:held ctx) a))
+        (= :op k) (= "number" (scalar ctx a b))
+        :else false))
+
+(defn- heap-value?
+  "may node n answer a heap value, which a closing scope keeps (S1): a local no op takes raw, an op that answers no
+   scalar, a call of another definition, a closure, anything unknown; a self call is judged by the other results"
+  [ctx [_ k a b]]
+  (cond (contains? #{:const :recur} k) false
+        (= :var k) (not (contains? (:raws ctx) a))
+        (= :op k) (nil? (scalar ctx a b))
+        (= :call k) (not= a (:self ctx))
+        :else true))
+
+(defn- with-facts
+  "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names
+   some op takes as \"raw\", less those held), :boxed (the results that may answer a raw number) and :heap"
+  [ctx body]
+  (let [ops (filter (fn [n] (= :op (second n))) (all-nodes body))
+        named (fn [want] (set (mapcat (fn [n] (keep (fn [[rep x]] (when (and (contains? want rep) (= :var (second x))) (nth x 2)))
+                                                    (map vector (nth n 3) (drop 4 n))))
+                                      ops)))
+        held (into (named #{"any" "box"}) (:params ctx))
+        c (assoc ctx :held held :raws (set (remove held (named #{"raw"}))))
+        rs (results body)]
+    (assoc c
+           :boxed (set (map first (filter (fn [n] (raw-number? c n)) rs)))
+           :heap (boolean (some (fn [n] (heap-value? c n)) rs)))))
+
+(defn- scope-terms
+  "the S-rule terms node n's rows carry, each [:lf form] at this resource: S6 a boxed result; S1 a value a closing
+   scope keeps (½ a keep block) — an op whose row :holds, a call (a self call only when the definition may answer a
+   heap value), a loop that may answer one; S2 a loop's carry scope when a local is held; S3 a held local seeded by []
+   or by a local, the analyzer's in-place builder; S4 a let of a fresh init (a :fresh op or any call); S5 a recur
+   argument whose op :holds"
+  [ctx sh [i k a b :as n]]
+  (let [ax (fn [op reps sizes] [:lf (axiom ctx i op reps sizes)])
+        op-row (fn [x] (when (= :op (second x)) (get (:axioms ctx) [(nth x 2) (nth x 3)])))
+        held? (fn [nm] (not (contains? (:raws ctx) nm)))
+        out (if (contains? (:boxed ctx) i) [(ax "scope/box" [] [])] [])]
+    (into out
+          (cond
+            (= :op k) (if (:holds (get (:axioms ctx) [a b])) [(ax "scope/keep" [] [])] [])
+            (= :call k) (if (or (not= a (:self ctx)) (:heap ctx)) [(ax "scope/keep" [] [])] [])
+            (= :let k) (if (or (= :call (second b)) (:fresh (op-row b))) [(ax "scope/drop" [] [])] [])
+            (= :recur k) (vec (keep (fn [x] (when (:holds (op-row x)) (ax "scope/supersede" [] []))) (drop 2 n)))
+            (= :loop k)
+            (concat
+              (if (some (fn [[nm]] (held? nm)) a) [(ax "scope/carry" [] [])] [])
+              (keep (fn [[nm x]]
+                      (when (held? nm)
+                        (cond (= :var (second x)) (ax "scope/builder" ["any"] [(sized (:params ctx) sh x)])
+                              (and (= :op (second x)) (= "vector" (nth x 2)) (= [] (nth x 3))) (ax "scope/builder" [] [])
+                              :else nil)))
+                    a)
+              (if (some (fn [m] (heap-value? ctx m)) (results b)) [(ax "scope/keep" [] [])] []))
+            :else []))))
+
 (defn- walk [ctx st sh n]
   (let [[i k a b c] n
         res (:res ctx)
@@ -203,10 +283,10 @@
         cv (fn [m] (str (:c res) (first m)))
         vars (fn [xs] (mapv (fn [x] [:var (cv x)]) xs))
         down (fn [st sh xs] (reduce (fn [st x] (walk ctx st sh x)) st xs))
-        row (fn [st rule rhs] (add st rule i (cv n) rhs))
+        row (fn [st rule rhs] (add st rule i (cv n) (into (vec rhs) (scope-terms ctx sh n))))
         sizes (fn [xs] (map (fn [x] (sized params sh x)) xs))]
     (case k
-      (:var :const) (assoc-in st [:sol (cv n)] zero)                                      ;; R1
+      (:var :const) (if (contains? (:boxed ctx) i) (row st :R1 []) (assoc-in st [:sol (cv n)] zero))   ;; R1, S6
       :any (none! :any i)                                                                 ;; R11
       :fn (row st :R10 [[:lf (axiom ctx i "fn" [] [])]])
       :let (row (walk ctx (walk ctx st sh b) (conj sh a) c) :R3 (vars [b c]))
@@ -243,7 +323,7 @@
   [res cir table callees]
   (let [[_ _ self ps body] cir]
     (try
-      (let [st (walk {:res res :params (set ps) :self self :axioms table :callees callees}
+      (let [st (walk (with-facts {:res res :params (set ps) :self self :axioms table :callees callees} body)
                      {:rows [] :sol {} :self []} #{} body)
             ns (all-nodes body)]
         (when (and (seq (:self st)) (not (lf-zero? (get (:sol st) (str (:c res) 1)))))
@@ -277,11 +357,13 @@
           (:rows lp)))
 
 ;; ── what the result may keep: the tail rule (§2.4a) ─────────────────────────────────────────────────────────────
+(defn- cap [s all] (if (and s all (not (lf<= s all))) all s))   ;; the result holds no more than the call allocated
+
 (defn- kept [ctx sh all n]
   (let [[_ k a b c] n
         with (fn [own xs]               ;; the result's own blocks and what its arguments hold, capped by `all`
                (let [s (reduce (fn [acc x] (let [kx (kept ctx sh all x)] (when (and acc kx) (lf+ acc kx)))) own xs)]
-                 (if (and s all (not (lf<= s all))) all s)))]
+                 (cap s all)))]
     (case k
       (:const :recur) zero
       :var (cond (contains? sh a) (get sh a) (contains? (:params ctx) a) zero :else all)
@@ -335,9 +417,12 @@
          (let [sol (solve lp)
                [_ _ self ps body] cir
                ns (all-nodes body)
-               ctx {:params (set ps) :self self :axioms table :callees callees}
+               ctx (with-facts {:params (set ps) :self self :axioms table :callees callees} body)
                called (sort (distinct (keep (fn [[_ k a]] (when (and (= :call k) (not= a self)) a)) ns)))
-               k (when (pure? ctx ns) (try (kept ctx {} (get sol "c.1") body) (catch :default _ nil)))]
+               k (when (pure? ctx ns)            ;; and the result's own box (S6)
+                   (try (some-> (kept ctx {} (get sol "c.1") body) (lf+ (if (seq (:boxed ctx)) (lf [1 1] {}) zero))
+                                (cap (get sol "c.1")))
+                        (catch :default _ nil)))]
            (concat [(head (:resources lp)) cir-line]
                    (for [f called r ["blocks" "c15" "kept"] :let [x (get (get callees f) r)] :when x]
                      (str "cost callee " f " " r " " (lf-text x)))
