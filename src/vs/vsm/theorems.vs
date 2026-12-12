@@ -30,7 +30,9 @@
               answer a vector observing the items, then x, with no host call
      group 2  VsM.owned_update_unobservable is VsM.rewrite_sound at the reuse rule
    VsM.cost_sound is stated against unit 7's VsM.Bound: a run that returns is VsM.Within its bound (ruled 2026-12-11
-   11:05 PM ET). VsM.HasCost has no rule yet, so a proof now would be of nothing."
+   11:05 PM ET). Over HasType and HasCost as they stand (unit 7's R1-R4 over the typed forms) no typed form allocates
+   or frees (VsM.ckeeps_ev), and every rule leaves sigma absent, so the run's blocks and live count are 0 and within
+   any bound; a typed rule that allocates makes the rules' sums load-bearing, in the commit that adds it."
   (:require [vs.vsm.kernel :as k]
             [vs.vsm.surface :as surf]
             [vs.vsm.tactic :as tac]
@@ -576,6 +578,188 @@
                 (intro va vb s2 hva hvb hok hle)
                 (exact (VsM.OpTy2.keeps p (VsM.ev p g h sc j) op ta tb t r ho va vb s2 hva hvb)))
               (exact (VsM.Keeps.args2 (VsM.ev p g h sc j) env a b s ta tb r
+                        (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op))))
+                        (VsM.sound_ev p g h sc hp j G a ta r env s ha he hh)
+                        (ih G a ta r env s ha he hh) hb2 kb2 hk)))))))
+
+    ;; ── group 4 over HasType as it stands: what one evaluation does to the cost's blocks ──────────────────────────────
+    ;; the blocks allocated, by class, and the live count are the state's s0's: no typed rule yet allocates or frees
+    (def VsM.CExt [s0 VsM.S, s VsM.S] Prop
+      (And (Eq (VsM.Cost.allocs (VsM.S.cost s)) (VsM.Cost.allocs (VsM.S.cost s0)))
+           (Eq (VsM.Cost.live (VsM.S.cost s)) (VsM.Cost.live (VsM.S.cost s0)))))
+    (def VsM.CKeeps [s0 VsM.S, res VsM.Res] Prop (VsM.CExt s0 (VsM.Res.state res)))
+    (theorem VsM.CExt.refl [s VsM.S] (VsM.CExt s s) (constructor) (rfl) (rfl))
+    (theorem VsM.CExt.trans [s1 VsM.S, s2 VsM.S, s3 VsM.S, h12 (VsM.CExt s1 s2), h23 (VsM.CExt s2 s3)] (VsM.CExt s1 s3)
+      (cases h12 (intro [ha hb]
+        (cases h23 (intro [hc hd]
+          (constructor)
+          (next (rw hc) (exact ha))
+          (next (rw hd) (exact hb)))))))
+
+    (theorem VsM.CKeeps.bind [t1 VsM.Ty, r VsM.Row, s0 VsM.S, res VsM.Res, k (=> VsM.V VsM.S VsM.Res),
+                             hp (VsM.Post t1 r (VsM.S.heap s0) res), h (VsM.CKeeps s0 res),
+                             hk (forall [v VsM.V, s1 VsM.S]
+                                  (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
+                                      (VsM.HeapLe (VsM.S.heap s0) (VsM.S.heap s1))
+                                      (VsM.CKeeps s1 (k v s1))))]
+      (VsM.CKeeps s0 (VsM.Res.bind res k))
+      (cases res
+        (ok [v s] (cases hp (intro [hv hr] (cases hr (intro [hok hl]
+          (exact (VsM.CExt.trans s0 s (VsM.Res.state (k v s)) h (hk v s hv hok hl))))))))
+        (thrown [v s] (exact h))
+        (recur [vs s] (exact h))
+        (timeout [s] (exact h))
+        (noclaim [why s] (exact h))
+        (stuck [cls s] (exact h))))
+
+    (theorem VsM.CKeeps.args2
+      [ih VsM.EvalFn, env (List VsM.V), a VsM.E, b VsM.E, s VsM.S, ta VsM.Ty, tb VsM.Ty, r VsM.Row,
+       k (=> (List VsM.V) VsM.S VsM.Res),
+       pa (VsM.Post ta r (VsM.S.heap s) (ih env a s)), ka (VsM.CKeeps s (ih env a s)),
+       hb (forall [s1 VsM.S] (=> (VsM.HeapOk (VsM.S.heap s1)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                                  (VsM.Post tb r (VsM.S.heap s1) (ih env b s1)))),
+       kb (forall [s1 VsM.S] (=> (VsM.HeapOk (VsM.S.heap s1)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                                  (VsM.CKeeps s1 (ih env b s1)))),
+       hk (forall [va VsM.V, vb VsM.V, s2 VsM.S]
+            (=> (VsM.ValTy (VsM.S.heap s2) va ta) (VsM.ValTy (VsM.S.heap s2) vb tb)
+                (VsM.HeapOk (VsM.S.heap s2)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s2))
+                (VsM.CKeeps s2 (k (List.cons va (List.cons vb List.nil)) s2))))]
+      (VsM.CKeeps s (VsM.ResL.bind (VsM.evArgs ih env (VsM.Es.econs a (VsM.Es.econs b VsM.Es.enil)) s) k))
+      (simp VsM.evArgs VsM.ResL.bind)
+      (revert pa) (generalize (ih env a s) ra) (intro pa ka hb kb hk)
+      (cases ra
+        (ok [va s1]
+          (cases pa (intro [hva hr] (cases hr (intro [hok1 hle1]
+            (simp)
+            (have hb1 (VsM.Post tb r (VsM.S.heap s1) (ih env b s1)) (exact (hb s1 hok1 hle1)))
+            (have kb1 (VsM.CKeeps s1 (ih env b s1)) (exact (kb s1 hok1 hle1)))
+            (revert hb1) (generalize (ih env b s1) rb) (intro hb1 kb1)
+            (cases rb
+              (ok [vb s2]
+                (cases hb1 (intro [hvb hr2] (cases hr2 (intro [hok2 hle2]
+                  (exact (VsM.CExt.trans s s1 (VsM.Res.state (k (List.cons va (List.cons vb List.nil)) s2)) ka
+                           (VsM.CExt.trans s1 s2 (VsM.Res.state (k (List.cons va (List.cons vb List.nil)) s2)) kb1
+                             (hk va vb s2 (VsM.ValTy.mono (VsM.S.heap s1) (VsM.S.heap s2) va ta hle2 hva) hvb hok2
+                                 (VsM.HeapLe.trans (VsM.S.heap s) (VsM.S.heap s1) (VsM.S.heap s2) hle1 hle2))))))))))
+              (thrown [vb s2] (exact (VsM.CExt.trans s s1 s2 ka kb1)))
+              (recur [vs s2] (exact (VsM.CExt.trans s s1 s2 ka kb1)))
+              (timeout [s2] (exact (VsM.CExt.trans s s1 s2 ka kb1)))
+              (noclaim [why s2] (exact (VsM.CExt.trans s s1 s2 ka kb1)))
+              (stuck [cls s2] (exact (VsM.CExt.trans s s1 s2 ka kb1)))))))))
+        (thrown [va s1] (exact ka))
+        (recur [vs s1] (exact ka))
+        (timeout [s1] (exact ka))
+        (noclaim [why s1] (exact ka))
+        (stuck [cls s1] (exact ka))))
+
+    (theorem VsM.num2_cmp_ckeeps [want (=> VsM.Ord Bool), why (List Nat), va VsM.V, vb VsM.V, s VsM.S,
+                                 hva (VsM.IsLong (VsM.S.heap s) va), hvb (VsM.IsLong (VsM.S.heap s) vb)]
+      (VsM.CKeeps s (VsM.Res.sink (VsM.num2 (List.cons va (List.cons vb List.nil)) s (VsM.op.cmp want why))))
+      (cases hva (intro [i hi]
+        (cases hvb (intro [j hj]
+          (simp VsM.num2 VsM.args2)
+          (rw hi) (rw hj)
+          (have hc (exists [b Bool] (Eq (VsM.op.cmp want why (VsM.Num.long i) (VsM.Num.long j) s)
+                                        (VsM.Res.ok (VsM.V.vbool b) s)))
+            (exact (VsM.cmp_long want why i j s)))
+          (cases hc (intro [b hb]
+            (rw hb)
+            (simp VsM.Res.sink)
+            (exact (VsM.CExt.refl s)))))))))
+
+    (theorem VsM.OpTy2.ckeeps [p VsM.Prog, ih VsM.EvalFn, op VsM.Op, ta VsM.Ty, tb VsM.Ty, t VsM.Ty, r VsM.Row,
+                              ho (VsM.OpTy2 op ta tb t r), va VsM.V, vb VsM.V, s VsM.S,
+                              hva (VsM.ValTy (VsM.S.heap s) va ta), hvb (VsM.ValTy (VsM.S.heap s) vb tb)]
+      (VsM.CKeeps s (VsM.Res.sink (VsM.prim p ih op (List.cons va (List.cons vb List.nil)) (VsM.S.tick s op))))
+      (cases s
+        (mk [H c tr]
+          (cases c
+            (mk [ops al ho1 dr fr li pk sc]
+              (cases ho
+                (lt [r] (exact (VsM.num2_cmp_ckeeps VsM.Ord.isLt "lt" va vb
+                                 (VsM.S.tick (VsM.S.mk H (VsM.Cost.mk ops al ho1 dr fr li pk sc) tr) VsM.Op.lt) hva hvb)))
+                (le [r] (exact (VsM.num2_cmp_ckeeps VsM.Ord.isLe "le" va vb
+                                 (VsM.S.tick (VsM.S.mk H (VsM.Cost.mk ops al ho1 dr fr li pk sc) tr) VsM.Op.le) hva hvb)))
+                (gt [r] (exact (VsM.num2_cmp_ckeeps VsM.Ord.isGt "gt" va vb
+                                 (VsM.S.tick (VsM.S.mk H (VsM.Cost.mk ops al ho1 dr fr li pk sc) tr) VsM.Op.gt) hva hvb)))
+                (ge [r] (exact (VsM.num2_cmp_ckeeps VsM.Ord.isGe "ge" va vb
+                                 (VsM.S.tick (VsM.S.mk H (VsM.Cost.mk ops al ho1 dr fr li pk sc) tr) VsM.Op.ge) hva hvb)))
+                (numEquals [r] (exact (VsM.num2_cmp_ckeeps VsM.Ord.isEq "num-equals" va vb
+                                        (VsM.S.tick (VsM.S.mk H (VsM.Cost.mk ops al ho1 dr fr li pk sc) tr)
+                                                    VsM.Op.numEquals) hva hvb)))))))))
+
+    ;; the evaluator keeps the cost's blocks and live count: by induction on the fuel
+    (theorem VsM.ckeeps_ev [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, hp (VsM.ProgOk p), n Nat]
+      (forall [G VsM.Ctx, e VsM.E, t VsM.Ty, r VsM.Row, env (List VsM.V), s VsM.S]
+        (=> (VsM.HasType p G e t r) (VsM.EnvTy (VsM.S.heap s) env G) (VsM.HeapOk (VsM.S.heap s))
+            (VsM.CKeeps s (VsM.ev p g h sc n env e s))))
+      (induction n
+        (zero (intro G e t r env s ht he hh) (exact (VsM.CExt.refl s)))
+        (succ [j ih] (intro G e t r env s ht he hh)
+          (cases ht
+            (lit [G v t r hv] (exact (VsM.CExt.refl s)))
+            (loc [G i t o r hi]
+              (simp VsM.ev VsM.step)
+              (generalize (VsM.nth env i) ov)
+              (cases ov (none (exact (VsM.CExt.refl s))) (some [v] (exact (VsM.CExt.refl s)))))
+            (let1 [G e1 body t1 o1 t r h1 h2]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v t1) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.CKeeps s1 (VsM.ev p g h sc j (List.cons v env) body s1))))
+                (intro v s1 hv hok hle)
+                (exact (ih (List.cons (Prod.mk t1 o1) G) body t r (List.cons v env) s1 h2
+                           (And.intro hv (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he)) hok)))
+              (exact (VsM.CKeeps.bind t1 r s (VsM.ev p g h sc j env e1 s)
+                        (fun [v VsM.V, s1 VsM.S] (VsM.ev p g h sc j (List.cons v env) body s1))
+                        (VsM.sound_ev p g h sc hp j G e1 t1 r env s h1 he hh)
+                        (ih G e1 t1 r env s h1 he hh) hk)))
+            (if1 [G c a b tc t r hc ha hb]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v tc) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.CKeeps s1 (if (VsM.truthy v) (VsM.ev p g h sc j env a s1) (VsM.ev p g h sc j env b s1)))))
+                (intro v s1 hv hok hle)
+                (generalize (VsM.truthy v) tv)
+                (cases tv
+                  (false (exact (ih G b t r env s1 hb (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he) hok)))
+                  (true (exact (ih G a t r env s1 ha (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he) hok)))))
+              (exact (VsM.CKeeps.bind tc r s (VsM.ev p g h sc j env c s)
+                        (fun [v VsM.V, s1 VsM.S]
+                          (if (VsM.truthy v) (VsM.ev p g h sc j env a s1) (VsM.ev p g h sc j env b s1)))
+                        (VsM.sound_ev p g h sc hp j G c tc r env s hc he hh)
+                        (ih G c tc r env s hc he hh) hk)))
+            (seq2 [G a b ta t r ha hb]
+              (have hk (forall [v VsM.V, s1 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s1) v ta) (VsM.HeapOk (VsM.S.heap s1))
+                             (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                             (VsM.CKeeps s1 (VsM.ev p g h sc j env b s1))))
+                (intro v s1 hv hok hle)
+                (exact (ih G b t r env s1 hb (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he) hok)))
+              (exact (VsM.CKeeps.bind ta r s (VsM.ev p g h sc j env a s)
+                        (fun [v VsM.V, s1 VsM.S] (VsM.ev p g h sc j env b s1))
+                        (VsM.sound_ev p g h sc hp j G a ta r env s ha he hh)
+                        (ih G a ta r env s ha he hh) hk)))
+            (prim2 [G op a b ta tb t r ho ha hb]
+              (have hb2 (forall [s1 VsM.S]
+                          (=> (VsM.HeapOk (VsM.S.heap s1)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                              (VsM.Post tb r (VsM.S.heap s1) (VsM.ev p g h sc j env b s1))))
+                (intro s1 hok hle)
+                (exact (VsM.sound_ev p g h sc hp j G b tb r env s1 hb
+                          (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he) hok)))
+              (have kb2 (forall [s1 VsM.S]
+                          (=> (VsM.HeapOk (VsM.S.heap s1)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s1))
+                              (VsM.CKeeps s1 (VsM.ev p g h sc j env b s1))))
+                (intro s1 hok hle)
+                (exact (ih G b tb r env s1 hb (VsM.EnvTy.mono (VsM.S.heap s) (VsM.S.heap s1) hle env G he) hok)))
+              (have hk (forall [va VsM.V, vb VsM.V, s2 VsM.S]
+                         (=> (VsM.ValTy (VsM.S.heap s2) va ta) (VsM.ValTy (VsM.S.heap s2) vb tb)
+                             (VsM.HeapOk (VsM.S.heap s2)) (VsM.HeapLe (VsM.S.heap s) (VsM.S.heap s2))
+                             (VsM.CKeeps s2 (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op (List.cons va (List.cons vb List.nil))
+                                                     (VsM.S.tick s2 op))))))
+                (intro va vb s2 hva hvb hok hle)
+                (exact (VsM.OpTy2.ckeeps p (VsM.ev p g h sc j) op ta tb t r ho va vb s2 hva hvb)))
+              (exact (VsM.CKeeps.args2 (VsM.ev p g h sc j) env a b s ta tb r
                         (fun [vs (List VsM.V), s1 VsM.S] (VsM.Res.sink (VsM.prim p (VsM.ev p g h sc j) op vs (VsM.S.tick s1 op))))
                         (VsM.sound_ev p g h sc hp j G a ta r env s ha he hh)
                         (ih G a ta r env s ha he hh) hb2 kb2 hk)))))))
@@ -3035,7 +3219,21 @@
       (VsM.Equiv p G e (VsM.applyRule VsM.Rule.reuse e))
       (exact (VsM.rewrite_sound p G VsM.Rule.reuse e hp ha)))
 
-    ;; ── stated (§2.5): each script ends (admit) until its proof lands ──────────────────────────────────────────────────
+    ;; ── theorem 4 over HasType and HasCost as they stand ─────────────────────────────────────────────────────────────
+    (theorem VsM.ble0 [x Nat] (Eq (Nat.ble 0 x) true) (rfl))
+    (theorem VsM.optLe0 [o (Option VsM.Lin), sz (List Nat)] (VsM.optLe 0 o sz)
+      (cases o (none (exact True.intro)) (some [l] (exact (VsM.ble0 (VsM.Lin.at l sz))))))
+    ;; every rule of HasCost leaves sigma absent
+    (theorem VsM.HasCost.sigma [p VsM.Prog, G VsM.Ctx, e VsM.E, b VsM.Bound, hc (VsM.HasCost p G e b)]
+      (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))
+      (cases hc
+        (lit [G v b hs] (exact hs))
+        (loc [G i b hs] (exact hs))
+        (let1 [G e1 body t1 o1 b1 b2 b h1 h2 hle hs] (exact hs))
+        (if1 [G c x y bc bx bw b hc hx hy hlx hly hs] (exact hs))
+        (seq2 [G x y bx bw b hx hy hle hs] (exact hs))
+        (prim2 [G op x y ta tb t r bx bw b ho hx hy hle hs] (exact hs))))
+
     (theorem VsM.cost_sound
       [p VsM.Prog, g VsM.Grant, h VsM.Host, s VsM.Sched, n Nat, G VsM.Ctx, e VsM.E, t VsM.Ty, r VsM.Row, b VsM.Bound,
        env (List VsM.V), H VsM.Heap,
@@ -3045,7 +3243,34 @@
         (=> (Eq (VsM.eval p g h s n env e H) (VsM.Ans.done o))
             (=> (Eq (VsM.Out.r o) (VsM.R.ok v))
                 (VsM.Within (VsM.Out.cost o) b s (VsM.sizes H env)))))
-      (admit))])
+      (have hk (VsM.CKeeps (VsM.S.mk H VsM.Cost.zero List.nil) (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)))
+        (exact (VsM.ckeeps_ev p g h s hp n G e t r env (VsM.S.mk H VsM.Cost.zero List.nil) ht he hh)))
+      (have hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none)) (exact (VsM.HasCost.sigma p G e b hc)))
+      (simp VsM.eval)
+      (revert hk)
+      (generalize (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)) res)
+      (intro hk o v heq hr)
+      (cases res
+        (ok [v1 s1]
+          (cases s1 (mk [H1 c1 tr1]
+            (cases hk (intro [hal hli]
+              (simp VsM.S.cost VsM.Res.state :at hal) (simp VsM.S.cost VsM.Res.state :at hli)
+              (injection heq ho) (subst ho)
+              (simp VsM.Within VsM.Out.cost VsM.S.cost)
+              (rw hal) (rw hli) (rw hs)
+              (constructor)
+              (next (exact (VsM.ble0 (VsM.Lin.at (VsM.Bound.blocks b) (VsM.sizes H env)))))
+              (next (constructor)
+                    (next (exact (VsM.optLe0 (VsM.Bound.kept b) (VsM.sizes H env))))
+                    (next (exact True.intro))))))))
+        (thrown [v1 s1]
+          (injection heq ho) (subst ho)
+          (simp VsM.Out.r :at hr)
+          (discriminate hr))
+        (recur [vs s1] (discriminate heq))
+        (timeout [s1] (discriminate heq))
+        (noclaim [why s1] (discriminate heq))
+        (stuck [cls s1] (discriminate heq))))])
 
 (def ^:private cache (atom nil))
 

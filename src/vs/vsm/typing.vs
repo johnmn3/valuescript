@@ -21,7 +21,8 @@
    (PLAN §5): (count (vector a …)) over arguments each typed in G is its arguments in order, then their count
    (VsM.rw.neverBuild, with VsM.lenEs, VsM.seqAll and VsM.AllTyped). Reuse (PLAN §4): (conj (vector a …) x) over
    arguments typed with a scalar type, x a literal or a local, is (persistent! (conj! (transient (vector a …)) x))
-   (VsM.rw.reuse, with VsM.AllScalar, VsM.Ty.scalar and VsM.Leaf). HasCost has none.
+   (VsM.rw.reuse, with VsM.AllScalar, VsM.Ty.scalar and VsM.Leaf). HasCost has unit 7's rules over the forms HasType
+   types: R1 (a literal, a local), R2 (a typed comparison, A = 0), R3 (let; a do), R4 (if), each with sigma absent.
 
    decls     the declarations, in order
    env       vs.vsm.model's environment with decls (built once)
@@ -348,8 +349,84 @@
     (defrec VsM.sizes [H VsM.Heap] (env (List VsM.V)) [] (List Nat)
       (nil List.nil)
       ((cons v t) (List.cons (VsM.sizeV H v) (rec t))))
-    ;; the resource judgment: one constructor per rule, added with group 4's proof
-    (inductive VsM.HasCost [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Bound Prop))
+    ;; the rules' arithmetic, vs.cost.check's: exact rationals compared by cross-multiplying; linear forms added and
+    ;; compared term by term (lf+, lf<=), a missing coefficient 0; an absent component bounds nothing
+    (def VsM.Q.le [a VsM.Q, b VsM.Q] Bool
+      (match a ((mk n1 d1) (match b ((mk n2 d2) (Nat.ble (Nat.mul n1 d2) (Nat.mul n2 d1)))))))
+    (defrec VsM.coefsAdd [] (xs (List VsM.Q)) [ys (List VsM.Q)] (List VsM.Q)
+      (nil ys)
+      ((cons x t) (match ys (nil (List.cons x t)) ((cons y u) (List.cons (VsM.Q.add x y) (rec t u))))))
+    (defrec VsM.coefsLe [] (xs (List VsM.Q)) [ys (List VsM.Q)] Bool
+      (nil true)
+      ((cons x t) (match ys
+                    (nil (VsM.and (VsM.Q.le x (VsM.Q.mk 0 1)) (rec t ys)))
+                    ((cons y u) (VsM.and (VsM.Q.le x y) (rec t u))))))
+    (def VsM.Lin.add [a VsM.Lin, b VsM.Lin] VsM.Lin
+      (VsM.Lin.mk (VsM.Q.add (VsM.Lin.c0 a) (VsM.Lin.c0 b)) (VsM.coefsAdd (VsM.Lin.coefs a) (VsM.Lin.coefs b))))
+    (def VsM.Lin.le [a VsM.Lin, b VsM.Lin] Bool
+      (VsM.and (VsM.Q.le (VsM.Lin.c0 a) (VsM.Lin.c0 b)) (VsM.coefsLe (VsM.Lin.coefs a) (VsM.Lin.coefs b))))
+    (def VsM.optAdd [a (Option VsM.Lin), b (Option VsM.Lin)] (Option VsM.Lin)
+      (match a
+        (none (the (Option VsM.Lin) Option.none))
+        ((some x) (match b (none (the (Option VsM.Lin) Option.none)) ((some y) (Option.some (VsM.Lin.add x y)))))))
+    ;; does b bound what a bounds: b absent, or both present and a ≤ b
+    (def VsM.optLinLe [a (Option VsM.Lin), b (Option VsM.Lin)] Bool
+      (match b (none true) ((some y) (match a (none false) ((some x) (VsM.Lin.le x y))))))
+    (def VsM.Bound.add [a VsM.Bound, b VsM.Bound] VsM.Bound
+      (VsM.Bound.mk (VsM.Lin.add (VsM.Bound.blocks a) (VsM.Bound.blocks b))
+                    (VsM.optAdd (VsM.Bound.c15 a) (VsM.Bound.c15 b))
+                    (VsM.optAdd (VsM.Bound.kept a) (VsM.Bound.kept b))
+                    (VsM.optAdd (VsM.Bound.sigma a) (VsM.Bound.sigma b))))
+    (def VsM.Bound.le [a VsM.Bound, b VsM.Bound] Bool
+      (VsM.and (VsM.Lin.le (VsM.Bound.blocks a) (VsM.Bound.blocks b))
+        (VsM.and (VsM.optLinLe (VsM.Bound.c15 a) (VsM.Bound.c15 b))
+          (VsM.and (VsM.optLinLe (VsM.Bound.kept a) (VsM.Bound.kept b))
+                   (VsM.optLinLe (VsM.Bound.sigma a) (VsM.Bound.sigma b))))))
+    ;; a bound over the env a let extends: no coefficient on the let's own local, index 0 (R3: "a positive coefficient
+    ;; on an atom that is not a parameter → no bound")
+    (def VsM.Lin.under [l VsM.Lin] VsM.Lin (VsM.Lin.mk (VsM.Lin.c0 l) (List.cons (VsM.Q.mk 0 1) (VsM.Lin.coefs l))))
+    (def VsM.optUnder [o (Option VsM.Lin)] (Option VsM.Lin)
+      (match o (none (the (Option VsM.Lin) Option.none)) ((some l) (Option.some (VsM.Lin.under l)))))
+    (def VsM.Bound.under [b VsM.Bound] VsM.Bound
+      (VsM.Bound.mk (VsM.Lin.under (VsM.Bound.blocks b)) (VsM.optUnder (VsM.Bound.c15 b))
+                    (VsM.optUnder (VsM.Bound.kept b)) (VsM.optUnder (VsM.Bound.sigma b))))
+    ;; the resource judgment: unit 7's rules (U7 §2.4), one constructor per rule over the forms HasType types, each
+    ;; with group 4's proof. sigma is absent in every rule until unit 7's step 9 gives σ's weights (U7: "unit 7 writes
+    ;; none yet")
+    (inductive VsM.HasCost [p VsM.Prog] :type (=> VsM.Ctx VsM.E VsM.Bound Prop)
+      ;; R1: a literal or a local, C ≥ 0
+      (lit [G VsM.Ctx] [v VsM.V] [b VsM.Bound] [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+           :to (VsM.HasCost p G (VsM.E.lit v) b))
+      (loc [G VsM.Ctx] [i Nat] [b VsM.Bound] [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+           :to (VsM.HasCost p G (VsM.E.loc i) b))
+      ;; R3: a let, C ≥ C(e1) + C(body), the body's bound with no coefficient on its own local
+      (let1 [G VsM.Ctx] [e1 VsM.E] [body VsM.E] [t1 VsM.Ty] [o1 VsM.Own] [b1 VsM.Bound] [b2 VsM.Bound] [b VsM.Bound]
+            [h1 (VsM.HasCost p G e1 b1)]
+            [h2 (VsM.HasCost p (List.cons (Prod.mk t1 o1) G) body (VsM.Bound.under b2))]
+            [hle (Eq (VsM.Bound.le (VsM.Bound.add b1 b2) b) true)]
+            [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+            :to (VsM.HasCost p G (VsM.E.let1 e1 body) b))
+      ;; R4: an if, C ≥ C(test) + C(then) and C ≥ C(test) + C(else)
+      (if1 [G VsM.Ctx] [c VsM.E] [x VsM.E] [y VsM.E] [bc VsM.Bound] [bx VsM.Bound] [bw VsM.Bound] [b VsM.Bound]
+           [hc (VsM.HasCost p G c bc)] [hx (VsM.HasCost p G x bx)] [hy (VsM.HasCost p G y bw)]
+           [hlx (Eq (VsM.Bound.le (VsM.Bound.add bc bx) b) true)]
+           [hly (Eq (VsM.Bound.le (VsM.Bound.add bc bw) b) true)]
+           [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+           :to (VsM.HasCost p G (VsM.E.if1 c x y) b))
+      ;; a do: R3 with nothing bound
+      (seq2 [G VsM.Ctx] [x VsM.E] [y VsM.E] [bx VsM.Bound] [bw VsM.Bound] [b VsM.Bound]
+            [hx (VsM.HasCost p G x bx)] [hy (VsM.HasCost p G y bw)]
+            [hle (Eq (VsM.Bound.le (VsM.Bound.add bx bw) b) true)]
+            [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+            :to (VsM.HasCost p G (VsM.E.seq2 x y) b))
+      ;; R2: an op typed by OpTy2, a comparison of two longs: C ≥ A + C(a) + C(b), A = 0 (vs.cost.axioms: its answer is
+      ;; a boolean, no block)
+      (prim2 [G VsM.Ctx] [op VsM.Op] [x VsM.E] [y VsM.E] [ta VsM.Ty] [tb VsM.Ty] [t VsM.Ty] [r VsM.Row]
+             [bx VsM.Bound] [bw VsM.Bound] [b VsM.Bound]
+             [ho (VsM.OpTy2 op ta tb t r)] [hx (VsM.HasCost p G x bx)] [hy (VsM.HasCost p G y bw)]
+             [hle (Eq (VsM.Bound.le (VsM.Bound.add bx bw) b) true)]
+             [hs (Eq (VsM.Bound.sigma b) (the (Option VsM.Lin) Option.none))]
+             :to (VsM.HasCost p G (VsM.E.prim op (VsM.Es.econs x (VsM.Es.econs y VsM.Es.enil))) b)))
 
     ;; ── group 5: capabilities ─────────────────────────────────────────────────────────────────────────────────
     (defrec VsM.memL [] (xss (List (List Nat))) [x (List Nat)] Bool
