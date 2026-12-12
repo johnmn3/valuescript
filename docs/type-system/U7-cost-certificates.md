@@ -520,6 +520,13 @@ vector, a raw loop that answers its long, each measuring within its bound (7, 13
 loop answering its long proves its one box). The n = 0 pin of `u7_conj_loop_bound_test.vs` (step 5) now has a bound
 over what it measures, 7 against 5.
 
+MEASURED 2026-12-11 ET at `b02fb7d33`: `bin/vs test -v vs/u7_` (9:07–9:15 PM) passed five files — check_rules 124
+assertions, pin_exceeded 90, pin_test 66, scope_bookkeeping 9, tampered_cert 8, none failed — and walled
+`u7_axiom_pins_test.vs` at `report-pass!` with 200 callees unresolved. That run read the file while it still defined
+a macro to write out keeps26–28. Written out by hand, `bin/vs test -v vs/u7_axiom_pins_test.vs` (9:15–9:16 PM) passed
+238 assertions, none failed. Before `b02fb7d33` every u7 file walled: `522a7eadf` named its kept cap `cap`, which
+replaced both namespaces' rational ceiling of that name.
+
 Gap ids (each file's `;; gaps:` line):
 
 | id | gap |
