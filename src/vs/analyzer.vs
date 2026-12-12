@@ -8312,6 +8312,19 @@
 ;;     arguments' bytes, nothing interned).
 ;;     Not rows: vs.core/rt-reader-meta-form (rdmf reads the reader's meta table, slot 460, a cell this vocabulary
 ;;     cannot name), vs.reader/keyword-ns (a reader.vs defn: step 5's transport).
+;; The thirteenth batch, r22's ranks 31-130: 1 — num-cast (its argument), num-bxor, num-bandn (as num-band),
+;;     rt-extcid-core (a constant), rt-persisted? (a flag bit), char-code-at-0 (cc0), rt-coll-map-has? (as contains?)
+;;     · 3 — rt-map-keys (as keys), rt-array-zipmap, rt-hash-zipmap (as zipmap), rt-fobj-jxt (a new block holding
+;;     its argument) · 4 — rt-coll-map-dissoc (as dissoc) · 6 — rt-scatn (a new string; coerce_str traps on what it
+;;     cannot render, so no program code) · 7 — rt-nano-time (a clock read, as rand) · 17 — rt-calln (as apply).
+;;     A comparison is a read: a sorted root's comparator, which scanon and skey's index descent call (ucmp ->
+;;     pcall2), is read as `compare` is — as contains?, get, assoc and dissoc read it, and as rt-map-has?,
+;;     __vs-amContains, rt-hm-get3, hash-map-get-arm, rt-passoc, rt-set-assoc, rt-map-assoc and rt-map-dissoc's rows
+;;     already did. The program-code rule below is about a value's own code a leaf runs (printing, realizing, a hook).
+;;     Not rows: rt-trap (it never returns), rt-txn and rt-txn! (the thread's transaction cell), rt-win-fresh? (the
+;;     store window's clock stamp), rt-u1-lazy-off (a global word), rt-var-name (a var's own word), rt-bin-of (its
+;;     argument or a new block, as rt-bytes), rt-first-char (a scalar after a rope's copy), rt-sorted-by (it calls
+;;     its comparator argument now), js/Error. and js/TypeError. (no ground row; the emitter's rewrite is unread).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8394,6 +8407,15 @@
         (= nm "js/Math.trunc") (= nm "js/Math.abs") (= nm "vs.form-runtime/isNumberForm")) 1
     (= nm "aget") 2
     (= nm "vs.reader-host/keyword") 6
+    (or (= nm "vs.core/num-cast") (= nm "vs.core/num-bxor") (= nm "vs.core/num-bandn")
+        (= nm "vs.core/rt-extcid-core") (= nm "vs.core/rt-persisted?") (= nm "vs.core/char-code-at-0")
+        (= nm "vs.core/rt-coll-map-has?")) 1
+    (or (= nm "vs.core/rt-map-keys") (= nm "vs.core/rt-array-zipmap") (= nm "vs.core/rt-hash-zipmap")
+        (= nm "vs.core/rt-fobj-jxt")) 3
+    (= nm "vs.core/rt-coll-map-dissoc") 4
+    (= nm "vs.core/rt-scatn") 6
+    (= nm "vs.core/rt-nano-time") 7
+    (= nm "vs.core/rt-calln") 17
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")

@@ -246,6 +246,14 @@
         "(defn ag [a i] (aget a i))\n"
         "(defn isa [x] (js/Array.isArray x))\n"
         "(defn kw [n s] (vs.reader-host/keyword n s))\n"
+        "(defn chm [m k] (vs.core/rt-coll-map-has? m k))\n"
+        "(defn chm0 [m k] (contains? m k))\n"
+        "(defn cmd [m k] (vs.core/rt-coll-map-dissoc m k))\n"
+        "(defn cmd0 [m k] (dissoc m k))\n"
+        "(defn nt [] (vs.core/rt-nano-time))\n"
+        "(defn nt0 [] (rand))\n"
+        "(defn cn [f o] (vs.core/rt-calln f o))\n"
+        "(defn cn0 [f o] (apply f o))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -352,6 +360,11 @@
   (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ag"))))
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/isa"))))
   (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kw"))))
+  ;; the thirteenth batch: each leaf reads as the core fn named — contains?, dissoc, rand, apply
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/chm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/chm"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))
