@@ -12,7 +12,7 @@
      reads as (funcidx, offset in the function) whatever bytes precede the function;
    * base64 and the base64 VLQ the mappings are written in.
    Every table a tool builds per mark or per mapping is an int array: on the compiled path a vector conj costs ~6-11 KB
-   and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")." {:vs/lang true}
+   and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]))
 
@@ -94,7 +94,7 @@
   "s as a JSON string: `\"`, `\\` and the C0 controls escaped (\\n \\r \\t named, the rest \\u00xx), every other byte
    as it is — a source's UTF-8 passes through"
   [s]
-  (let [n (count s)
+  (let [n (vs.core/byte-count s)
         extra (loop [i 0 k 0]
                 (if (< i n)
                   (let [c (.charCodeAt s i)]
@@ -126,7 +126,7 @@
   (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
 
 (defn- rd-name "the name (ULEB length, bytes) at (aget at 0) of s; the position moves past it" [s at]
-  (let [n (rd-uleb s at) p (aget at 0)] (aset at 0 (+ p n)) (subs s p (+ p n))))
+  (let [n (rd-uleb s at) p (aget at 0)] (aset at 0 (+ p n)) (vs.core/byte-subs s p (+ p n))))
 
 (defn pos-marks
   "the position marks module bytes s (parsed: m) carry in their `vs.pos` section, or nil when they carry none:
@@ -199,15 +199,15 @@
 (defn url-section
   "the custom section `sourceMappingURL` (id, size, name, URL) whose URL is the data URL of the JSON text j"
   [j]
-  (let [ul (+ (count url-prefix) (b64-len (count j)))
+  (let [ul (+ (count url-prefix) (b64-len (vs.core/byte-count j)))
         nm "sourceMappingURL"
         body (+ (b/uleb-len (count nm)) (count nm) (b/uleb-len ul) ul)
         out (b/leaf (+ 1 (b/uleb-len body) body))
         p (b/put-uleb out (b/put8 out 0 0) body)
         p (b/put-str out (b/put-uleb out p (count nm)) nm)
         p (b/put-str out (b/put-uleb out p ul) url-prefix)
-        p (put-b64 out p j 0 (count j))]
-    (when (not= p (count out)) (wasm/refuse (str "sourceMappingURL: " p " B written, " (count out) " sized") {}))
+        p (put-b64 out p j 0 (vs.core/byte-count j))]
+    (when (not= p (vs.core/byte-count out)) (wasm/refuse (str "sourceMappingURL: " p " B written, " (vs.core/byte-count out) " sized") {}))
     out))
 
 ;; ── the map: read ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -219,8 +219,8 @@
   (let [c (get (:customs m) "sourceMappingURL")]
     (when c
       (let [at (int-array 1) _ (aset at 0 (first c)) url (rd-name s at) k (count url-prefix)]
-        (when (and (>= (count url) k) (= (subs url 0 k) url-prefix))
-          (b64-decode url k (count url)))))))
+        (when (and (>= (vs.core/byte-count url) k) (= (vs.core/byte-subs url 0 k) url-prefix))
+          (b64-decode url k (vs.core/byte-count url)))))))
 
 (defn- str-array "the JSON array of strings (or nulls) at p of j, as an array" [j p]
   (let [ps (b/json-array-positions j p) a (make-array (count ps))]
@@ -236,20 +236,20 @@
   [j]
   (let [mp (b/json-field-at j 0 "mappings")
         mt (if mp (b/json-str j mp) "")
-        n (if (= (count mt) 0) 0 (inc (loop [i 0 k 0] (if (< i (count mt)) (recur (inc i) (if (= (.charCodeAt mt i) 44) (inc k) k)) k))))
+        n (if (= (vs.core/byte-count mt) 0) 0 (inc (loop [i 0 k 0] (if (< i (vs.core/byte-count mt)) (recur (inc i) (if (= (.charCodeAt mt i) 44) (inc k) k)) k))))
         gen (int-array n) src (int-array n) line (int-array n) col (int-array n) name (int-array n)
         at (int-array 1)]
     (loop [i 0 p 0 g 0 s 0 l 0 c 0 nm 0]
       (when (< i n)
         (let [g (+ g (read-vlq mt p at)) p (aget at 0)]
           (aset gen i g)
-          (if (or (>= p (count mt)) (= (.charCodeAt mt p) 44))
+          (if (or (>= p (vs.core/byte-count mt)) (= (.charCodeAt mt p) 44))
             (do (aset src i -1) (aset name i -1) (recur (inc i) (inc p) g s l c nm))
             (let [s (+ s (read-vlq mt p at)) p (aget at 0)
                   l (+ l (read-vlq mt p at)) p (aget at 0)
                   c (+ c (read-vlq mt p at)) p (aget at 0)]
               (aset src i s) (aset line i l) (aset col i c)
-              (if (or (>= p (count mt)) (= (.charCodeAt mt p) 44))
+              (if (or (>= p (vs.core/byte-count mt)) (= (.charCodeAt mt p) 44))
                 (do (aset name i -1) (recur (inc i) (inc p) g s l c nm))
                 (let [nm (+ nm (read-vlq mt p at)) p (aget at 0)]
                   (aset name i nm)

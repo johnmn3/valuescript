@@ -11,7 +11,7 @@
 
    Every reader here takes its bytes as a binary (the core's value) or a byte string: a binary is read through ONE
    string view (`view`; the core has no binary sub-range row yet), in place. `seal-bytes` and `module-digest` answer
-   byte strings: their callers write them through the file arms (wasi/path-write takes a string)." {:vs/lang true}
+   byte strings: their callers write them through the file arms (wasi/path-write takes a string)."
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
@@ -32,9 +32,9 @@
   [x]
   (let [img (view x)]
     (cond
-      (or (< (count img) 192) (not= (subs img 0 4) "VSYM")) "not a vs-symtab image (no VSYM magic)"
+      (or (< (vs.core/byte-count img) 192) (not= (vs.core/byte-subs img 0 4) "VSYM")) "not a vs-symtab image (no VSYM magic)"
       (not= (b/u32-at img 4) 1) (str "vs-symtab version " (b/u32-at img 4) " is not 1")
-      (not= (b/u32-at img 12) (count img)) (str "the image is " (count img) " B, its header says " (b/u32-at img 12))
+      (not= (b/u32-at img 12) (vs.core/byte-count img)) (str "the image is " (vs.core/byte-count img) " B, its header says " (b/u32-at img 12))
       :else nil)))
 
 (defn image-flags [img] (b/u32-at (view img) 8))
@@ -50,7 +50,7 @@
   (b/bytes-of-ints (map (fn [i] (+ (* 16 (hex-value (.charCodeAt h (* 2 i)))) (hex-value (.charCodeAt h (inc (* 2 i))))))
                         (range 32))))
 
-(defn bytes-hex [s] (apply str (map (fn [i] (wasm/hex2 (.charCodeAt s i))) (range (count s)))))
+(defn bytes-hex [s] (apply str (map (fn [i] (wasm/hex2 (.charCodeAt s i))) (range (vs.core/byte-count s)))))
 
 (defn seal-bytes
   "the sealed sidecar (a byte string) of a module of msize bytes whose sha256 is sha (hex), holding the table image img
@@ -59,7 +59,7 @@
   (b/init-bytes!)
   (let [img (view x) hdr (b/zeros 52)]
     (b/put-str hdr 0 "VSYMSEAL") (b/put-i32 hdr 8 1) (b/put-i32 hdr 12 msize) (b/put-str hdr 16 (hex-bytes sha))
-    (b/put-i32 hdr 48 (count img))
+    (b/put-i32 hdr 48 (vs.core/byte-count img))
     (b/join-bytes [hdr img])))
 
 (defn read-sidecar
@@ -67,19 +67,19 @@
    reason it is refused (no `VSYMSEAL`, another version, a size its header does not say)"
   [path x]
   (let [s (view x)]
-    (when (or (< (count s) 52) (not= (subs s 0 8) "VSYMSEAL"))
+    (when (or (< (vs.core/byte-count s) 52) (not= (vs.core/byte-subs s 0 8) "VSYMSEAL"))
       (throw (ex-info (str path ": not a sealed sidecar (no VSYMSEAL magic)") {})))
     (when (not= (b/u32-at s 8) 1) (throw (ex-info (str path ": sidecar version " (b/u32-at s 8) " is not 1") {})))
     (let [n (b/u32-at s 48)]
-      (when (not= (count s) (+ 52 n)) (throw (ex-info (str path ": the sidecar is " (count s) " B, its header says 52 + " n) {})))
-      {:msize (b/u32-at s 12) :sha256 (bytes-hex (subs s 16 48)) :img (subs s 52)})))
+      (when (not= (vs.core/byte-count s) (+ 52 n)) (throw (ex-info (str path ": the sidecar is " (vs.core/byte-count s) " B, its header says 52 + " n) {})))
+      {:msize (b/u32-at s 12) :sha256 (bytes-hex (vs.core/byte-subs s 16 48)) :img (vs.core/byte-subs s 52)})))
 
 ;; ── the module digest (§4.5): FNV-1a-64 over the type, import, function and code sections' payloads ─────────────
 
 (defn- section-range
   "the content [start end] of the first section with id sid in the module bytes m, or [0 0]"
   [m sid]
-  (let [n (count m)]
+  (let [n (vs.core/byte-count m)]
     (loop [p 8]
       (if (>= p n)
         [0 0]

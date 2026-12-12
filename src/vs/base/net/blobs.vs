@@ -30,7 +30,7 @@
    rt-crypto-sha256, rt-block-text-bin). A byte string or a vector of 0..255 a caller hands in is taken at the edge.
 
    THE ExtCID SLOT. `encode-extcid` / `decode-extcid` are the pure forms of the kernel's 64-byte slot, the ExtCID core
-   (PAGE_CID@0..15, INNER_OFFSET@16..21, VERSION@22, FLAGS@24, SHA-256@32..63; FORMAT.md §2.1)." {:vs/lang true}
+   (PAGE_CID@0..15, INNER_OFFSET@16..21, VERSION@22, FLAGS@24, SHA-256@32..63; FORMAT.md §2.1)."
   (:require [vs.host :as host]
             [vs.net.s3-sign :as s3]
             [vs.base.net.crypto :as crypto]
