@@ -427,6 +427,29 @@ by 2, 139 → 137, one over its band of 0 to 1**: the text has one call, at macr
 here twice. An unknown-call count counts walks, not call sites. Bands are now set from a measured count where one
 exists, and widened for a call inside a `loop`. reader.vs 121, unchanged.
 
+**Amended 2026-12-12, 2:50 AM ET, before the source edit** (step 2; source only): a fifteenth batch, 11 `vs.core/` rows
+from r24's ranks 130–179, so the roster has 297. 1 — `list-count` (ground row `k7cnt`, :10030, as `count`),
+`rt-form-tag?` and `rt-form-in?` (:33599–33601, a form's tag byte and count read); 2 — `vector-nth2` (ground row
+`k7nthv`, :10532, as `nth`); 3 — `__vs-hmValsArm` (ground row `k7vals` → `k7_enum`, :10645, a fresh vector of the
+values, as `vals` and `rt-map-vals`), `rt-seq-from-raw` (`seq_from_raw`, :27235: the list's tail or a fresh list of
+its items, as `rt-seq-from`); 5 — `rt-mfn-new` (:31661, a new 'mfn ' block holding its arguments); 6 — `rt-kw-str`
+(`kw_str`, :25750: a fresh string of the keyword's text, as `name`), `rt-text-subs2` (`str_csub`, :25944, a fresh
+slice, as `subs`), `rt-strleaf` (`leaf_big`, :33612, a fresh leaf); 7 — `rt-thread-id` (:31639, the host's thread id,
+read as host state, as `rand`). Not rows, read: `rt-read-mark` (:3561, sets the thread's read mark, a cell this
+vocabulary has no name for); `rt-var-root!`, `rt-var-flags-swap!` (the var table); `rt-thread-base!` (:92217, the
+thread's base); `rt-sort` (:34020, `psort`: its fns are arguments 2 and 3, and the higher-order rule reads a core fn's
+fn positions by its name, so it is not `sort`'s row); `am-dissoc-arm` (no body: `.unresolved-callees` HOST DEAD);
+`load-i32`, `u16`, `u8` (`mmap/` emitter spellings, as `i32`); and core.vs `defn`s below their first call (forward
+references): `vs-equal`, `-atom-check!`, `-c2-hash-map0`, `seq-from`, `coll-first-rest`, `struct-get-arm`,
+`line-view-nth`, `deferred-text?`, `materialise-text!`, `coll-count-rest`, `coll-keys-heap`, `coll-vals-heap`,
+`fr-materialise-lines`, and from ranks 30–129, `lazy-unpin`, `flat-promote`, `coll-lazy?`, `coll-node-first`,
+`line-range?`, `-c2-nth3`, `line-view-count`, `coll-nth-oob`, `file-range?`, `flat-map-pr`, `coll-nth-total`,
+`coll-vector-nonstorable`, `lazy-force`, `-c2-vector2`, `coll-print-str-rest`, `line-view-nth-d`. Expected before
+the run, from r24's measured counts (§32: a count counts walks): core.vs — 4 of each and 3 of `rt-strleaf`, 43, so
+3,277 → 3,234 exactly; macros.vs, analyzer.vs and reader.vs spell none of the eleven (every spelling counted in the
+text), so 137, 4,348 and 121 unchanged. Four new pins (84): `rt-kw-str` as `name`, `__vs-hmValsArm` as `vals`,
+`vector-nth2` as `nth`, `rt-thread-id` as `rand` (the summary lines equal). 259 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
