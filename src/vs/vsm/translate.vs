@@ -578,6 +578,16 @@
         "and" (tr-and cx sc args)
         "or" (tr-or cx sc args)
         "case" (tr-case cx sc form)
+        ;; macros.vs dotimes-core's expansion, form for form: (let [n nf] (loop [i 0] (when (< i n) body… (recur (inc i)))))
+        "dotimes" (let [b (first args)]
+                    (if (and (vector? b) (= 2 (count b)))
+                      (let [i (nth b 0)
+                            n (symbol (fresh! cx "n"))]
+                        (tr cx sc (list 'let [n (nth b 1)]
+                                        (list 'loop [i 0]
+                                              (apply list 'when (list '< i n)
+                                                     (concat (rest args) [(list 'recur (list 'inc i))]))))))
+                      (refuse! :arity form)))
         ("def" "defn" "defn-" "defmacro" "defonce") (refuse! :nested-def form)
         (tr-call cx sc form)))))
 
@@ -870,8 +880,12 @@
     :seq2 [:seq2 (mark (nth e 1) :v m rl rs) (mark (nth e 2) pos m rl rs)]
     :loop1 (let [inits (nth e 1)
                  slots (mapv (fn [i] (and (= m :raw) (rung? i rl))) inits)
-                 rl2 (into (apply list rl) slots)]
-             [:loop1 (mapv (fn [i s] (mark i (if s :c :v) m rl rs)) inits slots) (mark (nth e 2) pos m rl2 slots)])
+                 rl2 (into (apply list rl) slots)
+                 lp [:loop1 (mapv (fn [i s] (mark i (if s :c :v) m rl rs)) inits slots) (mark (nth e 2) pos m rl2 slots)]]
+             ;; THE CARRY (jit_wasm.vs w5-emit-loop-at2, w5-cx-carry?): a loop whose locals carry slab offsets — a slot
+             ;; the rung does not class, seeded by no literal — keeps them in a carry scope, whose keep block is
+             ;; VsM.evCast 4's (U7 S2). An upper bound: the emitter elides the scope of a loop that allocates nothing
+             (if (some true? (map (fn [i s] (and (not s) (not= :lit (nth i 0 nil)))) inits slots)) [:cast 4 lp] lp))
     :recur1 [:recur1 (vec (map-indexed (fn [j a] (mark a (if (true? (nth rs j false)) :c :v) m rl rs)) (nth e 1)))]
     :app [:app (mark (nth e 1) :v m rl rs) (marks (nth e 2) :v m rl rs)]
     :throw1 [:throw1 (mark (nth e 1) :v m rl rs)]

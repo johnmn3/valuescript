@@ -54,7 +54,6 @@
 
 (deftest the-scope-allowance-is-measured
   ;; what one materialized scope allocates, measured, never assumed (U6 §5): a 16-vector of counts
-  (println "VSM-ANSWER-ALLOWANCE:" (str/join " " (chk/answer-allowance)))
   (let [a (chk/scope-allowance)]
     (println "VSM-SCOPE-ALLOWANCE:" (str/join " " a))
     (is (= 16 (count a)))

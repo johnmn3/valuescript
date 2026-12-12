@@ -11,8 +11,11 @@
 
    The counts are the kernel's own (vs.memstat/lap!, vs.memstat/tally): a lap is taken before the call and one after
    it. What the harness itself allocates between the two laps is in the counts; vs.vsm.check measures it on a call that
-   does nothing and takes it off. A lazy answer is realized inside the lap. A call that answers a long box costs the
-   observer one block more (a class-5 block, measured; vs.vsm.check/answer-allowance takes it off)."
+   does nothing and takes it off. A lazy answer is realized inside the lap. The arguments are read before the first lap and
+   passed as locals: an argument in flight is held by its call and released after it (jit_wasm.vs THE CALL-ARGUMENT
+   HOLDS), the release keeps it in the frame's scope, and a scope's second distinct kept value promotes its keep to a
+   class-5 block (tally.vs tl_keep_in_d) — the observer's block, not the call's (MEASURED 2026-12-12, probes 10-12: one
+   class-5 block exactly when a non-permanent box argument and the answer, or two such arguments, were kept)."
   (:require [clojure.string :as str]
             [vs.memstat :as memstat]))
 
@@ -29,13 +32,15 @@
           (some? (ex-data e)) "ExceptionInfo"
           :else "Throwable")))
 
-(defn- call [f args]
-  (case (count args)
+(defn- call
+  "f on its n arguments, a0-a3 read by the caller before its first lap: locals, so the call holds no argument in flight"
+  [f n a0 a1 a2 a3 args]
+  (case n
     0 (f)
-    1 (f (nth args 0))
-    2 (f (nth args 0) (nth args 1))
-    3 (f (nth args 0) (nth args 1) (nth args 2))
-    4 (f (nth args 0) (nth args 1) (nth args 2) (nth args 3))
+    1 (f a0)
+    2 (f a0 a1)
+    3 (f a0 a1 a2)
+    4 (f a0 a1 a2 a3)
     (apply f args)))
 
 (defn- fn-of
@@ -55,10 +60,15 @@
   [f args]
   (let [f (fn-of f)
         args (vec args)
+        n (count args)
+        a0 (when (> n 0) (nth args 0))
+        a1 (when (> n 1) (nth args 1))
+        a2 (when (> n 2) (nth args 2))
+        a3 (when (> n 3) (nth args 3))
         _ (memstat/lap!)
         t0 (:counters (memstat/tally))
         _ (memstat/lap!)
-        result (try (let [v (call f args)]
+        result (try (let [v (call f n a0 a1 a2 a3 args)]
                       (when (seq? v) (dorun v))
                       {:ok v})
                     (catch :default e {:thrown (class-of e) :message (ex-message e)}))

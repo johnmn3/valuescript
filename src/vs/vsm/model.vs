@@ -1462,7 +1462,12 @@
               ((succ t3)
                (match t3
                  (zero (match v ((vlong i) (VsM.Res.ofProd (VsM.boxRaw s i))) (_ (VsM.Res.ok v s))))
-                 ((succ t4) (VsM.Res.noclaim "cast" s))))))))))])
+                 ((succ t4)
+                  (match t4
+                    ;; 4: a loop's carry scope — its keep block, made at the loop's entry and freed at its exit
+                    ;; (tally.vs tally_keep_set → tl_scope_keepblk; U7 S2); the loop's value passes through unchanged
+                    (zero (VsM.Res.ok v (VsM.S.stage s 5 1 1)))
+                    ((succ t5) (VsM.Res.noclaim "cast" s))))))))))))])
 
 (def step-decl
   '(def VsM.step [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, ih VsM.EvalFn, env (List VsM.V), e VsM.E, s VsM.S]

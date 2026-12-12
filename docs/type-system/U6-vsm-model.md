@@ -289,7 +289,7 @@ shape, read by `vs.vsm.surface`. There is **no mode**: the numbers are PLAN §3a
     (loop1 [inits VsM.Es] [body VsM.E]) (recur1 [args VsM.Es])
     (throw1 [e VsM.E]) (try1 [body VsM.E] [handler VsM.E])
     (host [cap (List Nat)] [op (List Nat)] [args VsM.Es]) (evalf [form VsM.E]) (resolve [name VsM.E])
-    (cast [t Nat] [e VsM.E]))                          ; 0 the checked `Any` boundary (PLAN §6 theorem 1); 1-3 the rung's (below)
+    (cast [t Nat] [e VsM.E]))                          ; 0 the checked `Any` boundary (PLAN §6 theorem 1); 1-4 the rung's (below)
   (inductive VsM.Es [] (enil) (econs [e VsM.E] [rest VsM.Es])))
 
 (structure VsM.Prog [] (code (List (Prod Nat VsM.E))) (vars (List (Prod (List Nat) VsM.V))))
@@ -383,6 +383,13 @@ What `VsM.eval` must do, each rule with its source:
       on.
     - **The rung's boxing.** A raw long in a value position is boxed by the rung: `(cast 3 x)`, an INT32 box in i32
       range (`box-i32`), past it `vs.core/rt-lng-bits` over its two words, each an INT32 box first, then the long's own.
+    - **The carry.** A loop whose locals carry slab offsets — a binding the rung does not class, its init no literal —
+      keeps them in a carry scope (`jit_wasm.vs` `w5-emit-loop-at2`, `w5-cx-carry?`), and the scope's first
+      `tally_keep_set` makes its keep block (`tally.vs` `tl_scope_keepblk`): `(cast 4 loop)` charges that block, one
+      class-5 allocation freed at the loop's exit, and hands the loop's value on (unit 7's S2). An upper bound: the
+      emitter elides the scope of a loop that allocates nothing. Its witness is `eve.bin/varint-len` past i32, whose
+      failing guard runs the boxed body's loop over a held long (MEASURED 2026-12-12: class 5 measured 1, the model 0,
+      on its six rows past i32 before this rule).
     - **The frame's result** is the call shape's box (ruling (ii), Q10): no bound counts it, so the model leaves a raw
       result raw and `vs.vsm.check` allows that box (`shape-boxes`) only where the model's answer is a raw long.
   - **`/` of two longs** is `program_runtime.vs` n_div, charged block by block (`VsM.divLongs`): reduced by the i64
@@ -585,11 +592,13 @@ claim about `eval` at fuel n uses the claim at n − 1.
     where PLAN §3a wraps. So before unit N the differential agrees only on rows that stay off the wrap edges; the rows
     at the wrap and the corpus's definitions agree after unit N (§6).
 - **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
-  in-process, inside a try. A call that answers a long box costs the observer one class-5 block more, measured
-  (2026-12-12, probes 8 and 9: observing `(+ x y)` answering 2^53 + 1 reads class 5 at 3 against 2 for nil, a vector
-  or an existing box; the same call through a fn value outside the observer, in a try or not, reads none). Which of
-  the observer's steps makes it is not read yet; `vs.vsm.check/answer-allowance` measures it and takes it off where
-  the model's answer is a raw long the call shape boxes. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
+  in-process, inside a try. It reads the arguments before its first lap and passes them as locals. An argument in
+  flight is held by its call and released after it (`jit_wasm.vs` THE CALL-ARGUMENT HOLDS), the release keeps it in the
+  frame's scope, and a scope's second distinct kept value promotes its keep to a class-5 block (`tally.vs`
+  `tl_keep_in_d`). With `(nth args i)` passed in flight, the observer took that block whenever a non-permanent box
+  argument and the answer, or two such arguments, were kept (measured 2026-12-12, probes 10-12; read before as the
+  call's and as an answer's). With locals, class 5 reads the same on every row, nil included, and the baseline takes
+  it off. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
   :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
   `vs` process: no process per row and no `:proc`.
 - **Rows.** A row is `{:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}`,
@@ -607,7 +616,7 @@ claim about `eval` at fuel n uses the claim at n − 1.
 
   Then the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`) exceeds the model's
   `Cost.allocs` plus the measured per-scope allowance, plus the call shape's box of a raw long answer (`shape-boxes`,
-  class 3, unit 7's `vs.cost.pin/call-shape` row) and the observer's own block for it (`answer-allowance`). The cost claim is an upper bound, one-directional as the values
+  class 3, unit 7's `vs.cost.pin/call-shape` row). The cost claim is an upper bound, one-directional as the values
   are. Holds and drops are reported, not gated, until step 5's first measurement shows how the kernel's counters line
   up with the model's.
 - **The output.** `verdict-line` renders
@@ -758,7 +767,9 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
 5. **The translator.** `vs.vsm.translate`. Green: `vsm_translate_test.vs` (TS-U6.2). **Done 2026-12-11** on
    `ts/unit-6`: `test/vs/vsm_translate_test.vs` 28 passed, 0 failed (`bin/vs test -v vsm_translate_test`, 1 min 53 s
    with the compile). Until step 10 the translator reads the FORM with VS's reader, not the analyzer's node, and
-   takes a macro apart with `macroexpand-1`. A recorded definition is found by its record: `source`, then the text
+   takes a macro apart with `macroexpand-1`. `dotimes` is the exception: VS expands it in the compiler (`macros.vs`
+   `dotimes-core`) and its `macroexpand-1` hands the form back unchanged, so the translator writes that expansion
+   itself, form for form (2026-12-12; the atom row was refused `:unmodelled-fn` at it). A recorded definition is found by its record: `source`, then the text
    from the start of a line that opens a form naming the definition, `len` characters long, whose sha256 is the
    span's (`eve.bin/varint-len` is a 95-character span of `vendor/eve/src/eve/bin.cljc`). A definition it reaches by
    name is translated once into the program's `vars`; a fn's value is compile data (`bfn`). Refused by name: `:interop`,
@@ -952,6 +963,10 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    `replay-file` printed `Done: {:ok 873, :errors 0, :total 873, :elapsed-ms 197}`. `bin/vs recheck --bogus` prints
    the usage and exits 2. `vsm_recheck_test`, which reads the logged line, then: 857 passed, 3 failed, as before
    (`sorryAx`).
+   **Green end to end, 2026-12-12.** MEASURED 1:51-1:58 AM ET, the tree at `ced4a8e6d` (every group proved, §3 step
+   8): `bin/vs recheck --keep <dir>` printed `VSM-RECHECK: declarations 1053 axioms none lean accepted 1053 ansatz
+   skipped export ba5b6874…f45d47b3`, exit 0. Lean 4 accepts every declaration the kernel checked, and the export
+   names no axiom.
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
     and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
     probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It runs after unit N has moved the corpus off the
