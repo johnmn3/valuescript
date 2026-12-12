@@ -2025,3 +2025,55 @@ edit below is static reading against the census rows
   `hash-is-eves-scheme`. The test pins `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five values
   as measured on 95a011ef. The frame-store emitter arm (a rung long: `i32.wrap_i64`, then a plain store, in both twins)
   is on L2's change list by the same message.
+
+### N.6 item 2, 2026-12-12 (begun 4:42 AM ET): the marker's readers, written on `ts/unit-n-n4`, NOT BUILT
+
+- **Batch 48** (`analyzer.vs`; static reading only, nothing runs until L2's probe pair):
+  - `text-chars-ns?` is deleted, along with its row in the file's `declare` list. Each of its five readers tested
+    `(and (text-chars-ns? ns) (not (cljs-lowering? ns)))`, and now tests only the CLJS dialect: `subs-call-name`,
+    `num-literal-node`, `quote-num-kind`, `text-full-name` and `text-core-name`.
+  - `num-ns?` is now `(not (cljs-lowering? ns))`, as §7 Q1 says.
+  - `fn-arities-error` checks every namespace.
+  - `gd-site?` is `(java-lowering? ns)`. The 3-operand `.indexOf` / `.lastIndexOf` arm and the three string arms of
+    `java-served-node` (`charAt`, `substring`, 2-operand `indexOf` / `lastIndexOf`) keep only `java-lowering?`. That
+    is §7 Q4; `java-served-node` is reached only under `java-lowering?`, analyzer.vs 5245.
+  - The comments that described the marker's rule now describe the rule as it stands.
+  - **Still on the marker:** `vs-declare-lang`'s gate (analyzer.vs 2061, §7 Q2), `user-def-meta?` (1984, §7 Q3), and
+    `nsc-lang?` itself (`analyzer_scope.vs`). The 13 corpus files keep their markers until those two are settled.
+- **Q2, measured (4:44 AM ET): the registry the recommendation names does not hold the names.** The corpus declares
+  594 names it never defines:
+
+  | file | declared | no def in the file |
+  | --- | --- | --- |
+  | `core.vs` | 1,915 | 555 |
+  | `analyzer.vs` | 418 | 25 |
+  | `analyzer_scope.vs` | 4 | 4 |
+  | `jit_wasm.vs` | 104 | 6 |
+  | `wasm/backend.vs` | 46 | 2 |
+  | `jit/runtime_abi.vs` | 3 | 2 |
+
+  Measured with a `perl` token count of `(declare …)` lines against `(def… name` lines; core.vs's 555 is above the
+  spec's 488, because this tree adds N.2's and N.6's kernel rows. None of core.vs's 555 is a `;;@arity` name (`comm`
+  of the two sets: 0). They are kernel `prog:` exports (`rt-*`, `num-*`), read by the link from the template's ground
+  rows, and stub names (`.unresolved-callees`, 97 lines: `am-assoc-arm`, `host-chunk`, `cons-cell` …), which no module
+  defines and the link binds to a name-throwing stub. The link's registry is the running table, which `st_open`
+  (boot.vs 1655) opens for one link from the root cell at 65508. Analysis has no call into it today. core.vs uses 498
+  of the 555 names at 9,829 bare sites (token count); 57 are declared and never used.
+- **Q2, the two ways it can go** (asked of the coordinator at 5:00 AM ET):
+  - **(a) Spell each such name qualified** (`vs.core/rt-js-add`), and delete its declare. The qualified arm makes the
+    var node the language declare made: `make-var-node` of the interned `"vs.core/rt-js-add"`. For a `vs.` namespace
+    `java-static-name` answers the plain `c/m` (analyzer.vs 20154–20163), and `unknown-alias?` is false for the
+    namespace's own name (23074). So the records keep the same calls. There is no kernel change and no bootstrap
+    step. It is the rule every other namespace already uses for a name another module serves: the link names it, and
+    under `VS_UNRESOLVED=strict` it is refused. The cost is the text: 9,829 sites in core.vs, rewritten mechanically.
+  - **(b) A kernel call that analysis can make** (`__vs-link-serves?`). It would answer from the running table's
+    ground rows and core members, as `lk_core_serves` does, and `unresolved-served?` would consult it. This is a
+    boot.vs change that the compiling pair must already carry. It answers by the compiling pair's table rather than
+    the linked one's. The stub names are in no table, so they still need (a).
+  - **Recommendation: (a)**, because it is checkable by reading and changes neither the kernel nor the link.
+- **Q3 needs a mechanism that does not exist.** "Built lazily from the record when `meta` asks" covers `{:ns :name}`
+  today: core.vs's `meta` makes those two from the var's name. `:arglists` and `:doc` are built only by
+  `user-def-meta?`'s eager path, which cost c0343 124 → 248 ms when the shims took it. Nothing in the tree builds them
+  lazily. Asked of the coordinator at 5:00 AM ET. **Recommendation:** every namespace takes the eager path, with
+  c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is new work and is priced before it is written.
+  How much metadata the corpus's defs would carry on that path is not measured.

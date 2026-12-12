@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -113,9 +113,9 @@
 ;; (jit_wasm.vs THE SCOPE PER FORM). MEASURED 2026-11-09 11:46-11:47 PM ET on pair ef1da003 (the speed lane's parse
 ;; reader, scratch speed/parse/e2e/h.vs: vanilla_1brc's fold as F5 lowers it, 500k rows, plain wasmtime, reps 4-6
 ;; interleaved, every output hash f43829e4791bc3f2): fold-ms 6,261 / 5,892 / 6,442 through the forwarder, 4,834 / 4,894
-;; / 4,849 calling the rows — a median of -2.82 us a row, min to min -2.12. Only where nothing else can differ: a user
-;; namespace (text-chars-ns?, not the CLJS dialect — the language's own namespaces keep char-subs, repl/vocab.vs's calls
-;; of it by name too, so the route never fires in the corpus); no with-redefs of `subs` marked in it (mark-redef-vars!,
+;; / 4,849 calling the rows — a median of -2.82 us a row, min to min -2.12. Only where nothing else can differ: any
+;; namespace but the CLJS dialect's (type-system unit N removed the {:vs/lang true} marker, so the corpus's own 2- and
+;; 3-operand `subs` calls take the rows too; repl/vocab.vs calls char-subs by name, which is no call of `subs`); no with-redefs of `subs` marked in it (mark-redef-vars!,
 ;; f1-premark-redefs!), so a redef keeps reaching whatever the call reads — MEASURED on pair 756da5f9 before the route,
 ;; (with-redefs [subs (fn [& a] :redefd)] (subs "abc" 1)) answers "bc" (Clojure's answer is :redefd; the pin is
 ;; subs_call_route_test.vs); 2 or 3 operands — any other count keeps char-subs and its arity error, and a value-position
@@ -127,7 +127,7 @@
 (def call-head-argc (atom -1))
 (defn subs-call-name [ns full argc]
   (if (and (or (= argc 2) (= argc 3)) (= full "vs.core/char-subs") (not (nil? ns))
-           (text-chars-ns? ns) (not (cljs-lowering? ns)) (not (vs.analyzer-scope/nsc-defs-has? ns "--vs-redef/subs")))
+           (not (cljs-lowering? ns)) (not (vs.analyzer-scope/nsc-defs-has? ns "--vs-redef/subs")))
     (if (= argc 2) "vs.core/rt-text-subs2" "vs.core/rt-text-subs3")
     full))
 
@@ -353,14 +353,15 @@
 ;; ── a number literal in a USER namespace (UP1 A2 slice 2) ────────
 ;; Clojure's literal classes: a float token is a java.lang.Double whatever its value, an integer token a Long, one past
 ;; a long a BigInt. The reader hands a float token as a FLOAT64 box and an integer token past i32 as a LONG box (one
-;; past a long as a BIGF) — program-runtime.wat $int_tok — so a user namespace (A1's rule, text-chars-ns?; not the CLJS
-;; dialect, whose numbers are JS's) compiles a float as (vs.core/rt-dbl-bits hi lo) and a LONG as
+;; past a long as a BIGF) — program-runtime.wat $int_tok — so every namespace but the CLJS dialect's
+;; (whose numbers are JS's) compiles a float as (vs.core/rt-dbl-bits hi lo) and a LONG as
 ;; (vs.core/rt-lng-bits hi lo) — the value's bits as two int literals, the value of its own class at run time — and a
-;; BIGF as its BIGINT literal; every other literal, and every literal of the language's own namespaces, as itself.
+;; BIGF as its BIGINT literal; every other literal as itself. (Type-system unit N: the language's own namespaces take this
+;; path too; the {:vs/lang true} marker that kept their literals plain is gone.)
 ;; MEASURED before (main 3c0c9d39): (str 1.0) "1", (float? 1.0) and (integer? 1.0) true, (class 1.0) java.lang.Long,
 ;; (str 9223372036854775807) "9223372036854776000".
 (defn num-literal-node [form ns]
-  (let [k (if (and (text-chars-ns? ns) (not (cljs-lowering? ns))) (vs.core/rt-litkind form) 0)]
+  (let [k (if (cljs-lowering? ns) 0 (vs.core/rt-litkind form))]
     (cond
       (= k 0) (make-literal-node form)
       (= k 3) (make-literal-node (vs.core/rt-bigf-bign form))
@@ -2708,8 +2709,9 @@
 ;; b] 2)) "Can't have more than 1 variadic overload"; (fn ([a b] 1) ([x & b] 2)) "Can't have fixed arity function with more
 ;; params than variadic function" (named fn, defn, letfn, defmacro alike). A user namespace gets Clojure's semantics
 ;; (vs/docs/semantics.md; coordinator ruling 2026-10-14 on C8), so it refuses them the same way, at compile time, before
-;; any param binds. The order is Clojure's: the duplicates in source order, then the fixed-above-variadic check. A
-;; language namespace ({:vs/lang true}) is not checked (ARITY-SCAN over vs/src: no such set exists there).
+;; any param binds. The order is Clojure's: the duplicates in source order, then the fixed-above-variadic check. Every
+;; namespace is checked (type-system unit N: the language's own namespaces were exempt by the {:vs/lang true} marker until
+;; it was removed; ARITY-SCAN over vs/src found no such set there).
 (defn fn-params-amp [pv]                         ;; the index of `&` in a param vector, -1 when none (the rest arm's required count)
   (loop [k 0]
     (cond (>= k (form-count pv)) -1
@@ -2720,7 +2722,7 @@
 (defn fn-arities-error [form ns]                 ;; nil, or Clojure's message for a refused multi-arity set
   (let [idx (if (and (> (form-count form) 1) (reader-symbol? (form-nth form 1))) 2 1)
         n (form-count form)]
-    (if (and (< idx n) (not (and ns (vs.analyzer-scope/nsc-lang? ns)))
+    (if (and (< idx n)
              (form-list? (form-nth form idx)) (vs-fn-arities-valid? form idx))
       (let [dup (loop [i idx]
                   (if (>= i n)
@@ -2916,7 +2918,7 @@
 ;; element quoted (so each number takes num-literal-node's path): [ 'a … ], (clojure.core/list 'a …), an array-map
 ;; (≤ 8 entries, a literal's own class) or a hash-map, a hash-set. A quoted collection with none stays one quote node
 (defn quote-num-kind [x ns]   ;; num-literal-node's kind of a number form: 0 is the plain literal
-  (if (and (text-chars-ns? ns) (not (cljs-lowering? ns))) (vs.core/rt-litkind x) 0))
+  (if (cljs-lowering? ns) 0 (vs.core/rt-litkind x)))
 (defn quote-built-num? [x ns]   ;; x (a quoted datum) holds a number num-literal-node builds from its bits
   (cond
     (__vs-isNumberForm x) (not (= 0 (quote-num-kind x ns)))
@@ -4964,11 +4966,11 @@
 ;; MEASURED before (pair c467158a16c70ccd, native, n 1,000,000, the second run, ns an iteration; /root/work/n3/lk4, the
 ;; expansion written by hand in the loop): (:b m3) 216.6 → 159.0 · (:a record) 109.6 → 85.2 · (nth v i) 130.8 → 89.2 ·
 ;; (get m int-key) 291.5 → 295.8 (the probe dominates; no gain, none lost).
-;; Only outside the language's own namespaces (java-lowering?'s rule, and the {:vs/lang true} marker): the compiler,
+;; Only outside the language's own namespaces (java-lowering?'s rule: the `vs.` prefix; unit N removed the marker): the compiler,
 ;; vs.core and the vs. libraries keep their calls, so no corpus form compiles differently. Each operand is evaluated once
 ;; and in order: when every operand is a symbol, a keyword or nil they are read where they are used; otherwise every
 ;; operand but a keyword or nil is bound first, in order, to a local of the form's own gensym number.
-(defn gd-site? [ns] (if (java-lowering? ns) (not (vs.analyzer-scope/nsc-lang? ns)) false))
+(defn gd-site? [ns] (java-lowering? ns))
 (defn gd-plain? [x] (or (reader-symbol? x) (reader-keyword? x) (nil? x)))
 (defn gd-lit? [x] (or (reader-keyword? x) (nil? x)))
 (defn gd-get-call? [head form scope ns]
@@ -5229,8 +5231,8 @@
           ;; method at one argument only, so the 3-arg call fell to vs.interop/invoke and RUN-TRIPped it.
           ;; String's own from-index contract (an index or -1, in chars) is vs.core's prog-h-jindex-of /
           ;; prog-h-jlast-index-of — routed here, ahead of the invoke arm.
-          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the host leg's byte indexes (A1's rule, text-full-name)
-          (and (java-lowering? ns) (= (form-count form) 4) (not (vs.analyzer-scope/nsc-lang? ns))
+          ;; a `vs.` namespace keeps the host leg's byte indexes (java-lowering?; type-system unit N removed the marker)
+          (and (java-lowering? ns) (= (form-count form) 4)
                (or (= hn ".indexOf") (= hn ".lastIndexOf")))
             (make-call-node (make-var-node (__vs-internId (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                                            (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
@@ -20180,10 +20182,10 @@
                 :else nil)]
     (if (and t (java-lowering? ns) (not (vs.analyzer-scope/nsc-defs-has? ns nm))) t nil)))
 
-;; STRINGS IN CHARS at the application level (UP1 A1): in a user namespace — any but the language's own libraries, the
-;; namespaces whose ns form carries {:vs/lang true} (L10: the marker, never the name, selects them — `clojure.mylib` and
-;; `js.mylib` are user namespaces), which keep the byte ABI they are written against (vs/docs/abi.md: the bake's tools read
-;; wasm as byte strings, veil's offsets are bytes, the CLJS runtime's js. / goog. shims count and index bytes) —
+;; STRINGS IN CHARS at the application level (UP1 A1): in every namespace but the CLJS dialect's. Until type-system unit N
+;; the namespaces whose ns form carried {:vs/lang true} kept the byte ABI here; unit N removed the marker and rewrote
+;; their sources to name the byte functions where bytes are meant (vs.core/byte-count, byte-subs, byte-index-of …; UN
+;; §2.6), so the rule reads no marker —
 ;; `count`, `subs`, clojure.string/index-of and last-index-of are core.vs's
 ;; char rows (char-count char-index-of char-last-index-of, and `vs.core/char-subs` — a program link finds its
 ;; per-arity bodies prog--vs-core--char-subs--2 / --3), in value position too; a local, a refer of another fn or a
@@ -20193,8 +20195,6 @@
 ;; UP1 C3 adds clojure.string's upper-case lower-case trim blank? starts-with? ends-with? includes? replace: core.vs's
 ;; char rows (family LIBS: Character.toUpperCase / isWhitespace over chars, any object through toString, replace's
 ;; empty match at every char) where the byte rows map ASCII only and refuse a keyword
-(defn text-chars-ns? [ns]
-  (not (vs.analyzer-scope/nsc-lang? ns)))
 (defn text-full-name [ns full]
   (let [t (cond (= full "clojure.string/index-of") "vs.core/char-index-of"
                 (= full "clojure.string/last-index-of") "vs.core/char-last-index-of"
@@ -20211,18 +20211,17 @@
                 :else nil)]
     ;; CLJS dialect namespaces get the CLJS string routing, not A1's char routing (CLJSJ collation: the two
     ;; dialects are disjoint — A1's char semantics for Clojure mode, CLJS routes for CLJS mode)
-    (if (and t (text-chars-ns? ns) (not (cljs-lowering? ns))) t full)))
+    (if (and t (not (cljs-lowering? ns))) t full)))
 (defn text-core-name [ns nm]
-  (if (and (or (= nm "count") (= nm "subs")) (text-chars-ns? ns) (not (cljs-lowering? ns)) (not (vs.analyzer-scope/nsc-defs-has? ns nm)))
+  (if (and (or (= nm "count") (= nm "subs")) (not (cljs-lowering? ns)) (not (vs.analyzer-scope/nsc-defs-has? ns nm)))
     (if (= nm "count") "vs.core/char-count" "vs.core/char-subs")
     nil))
 
-;; THE NUMERIC TOWER at the application level (UP1 A2): in a user namespace (A1's rule, text-chars-ns?; not the CLJS
+;; THE NUMERIC TOWER at the application level (UP1 A2): in every namespace (type-system unit N; not the CLJS
 ;; dialect) the class predicates read the value's CLASS (program-runtime.wat $nkind) — a Double is no integer whatever
 ;; its value, an integral FLOAT64 the emitter's arithmetic boxed is a Long — a program's read-string reads its numbers
 ;; as their classes (the read mark) and its parse-double answers a Double: core.vs's num-* rows. The language's own
-;; namespaces keep the JS-number rows they are written against (vs.wasm's DSL types its literals by `float?` and
-;; `integer?`). A local, a refer of another fn or a def of this ns of the same name keeps its own.
+;; namespaces too, since unit N (their sources were rewritten to the model-neutral spellings, UN §2.6). A local, a refer of another fn or a def of this ns of the same name keeps its own.
 ;; and (slice 3) the arithmetic over the tower — program-runtime.wat's num-* rows, core.vs folding their other arities:
 ;; + - * / and the promoting, the unchecked and the int-width family, inc dec quot rem mod max min abs, the sign and
 ;; parity tests, the integer casts (char stays A1's) and the exact constructors
@@ -20341,7 +20340,7 @@
     (= nm "neg-int?") "vs.core/num-neg-int?"
     (= nm "nat-int?") "vs.core/num-nat-int?"
     :else nil))
-(defn num-ns? [ns] (and (text-chars-ns? ns) (not (cljs-lowering? ns))))
+(defn num-ns? [ns] (not (cljs-lowering? ns)))
 ;; THE OVERFLOW MODE (type-system unit N; docs/type-system/UN-one-number-system.md §2.4a; PLAN §3a, John 2026-12-11):
 ;; `+ - * inc dec` and unary minus on longs WRAP by default — vs.core/num-add num-sub num-mul num-inc num-dec, the
 ;; kernel's rows and the rung's bare i64 instruction. A program compiled with `--long-overflow throw` has them throw
@@ -20535,14 +20534,14 @@
             (vs-analyze (make-list (accumulator-2 (reader-symbol "coll?") t)) scope ns opts)
             (vs-analyze (make-list (__vs-jsConcat (accumulator-2 (reader-symbol m) t) (form-slice form 2))) scope ns opts)
             (java-invoke-node m form scope ns opts))
-          (and (= m "charAt") (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
+          (and (= m "charAt") (= (form-count form) 3))
           ;; a String's charAt is a CHAR (UP1 A1 — Clojure's `(.charAt s i)` is a Character): the char at index i as
           ;; core `nth` reads a string (out of range throws, as Java's charAt does); the host leg answers a one-byte
           ;; string, which the language's own `vs.` namespaces keep (no lowering there)
           (make-call-node (make-var-node (__vs-internId "nth") "nth")
                           (form-vec (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                        (vs-analyze-child (form-nth form 2) scope ns opts 2))))
-          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)) (not (vs.analyzer-scope/nsc-lang? ns)))
+          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)))
           ;; a String's substring is the JDK's (UP1 host-surface, c6283): char indexes, and a bounds fault throws
           ;; StringIndexOutOfBoundsException — vs.core/char-subs's contract. The host leg's sub1/sub2 clamp (JS
           ;; semantics) and stay for the language's own namespaces, whose code is written against the builder's
@@ -20554,12 +20553,12 @@
                                       (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                              (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (vs-analyze-child (form-nth form 3) scope ns opts 3)))))
-          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
-          ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE A USER NAMESPACE'S (A1's rule, by the marker:
-          ;; L10): a language namespace keeps the host leg's bytes, which its subs / count read. MEASURED before
-          ;; (2026-12-04, the suite at 35c8fc3e0f6): js.String — {:vs/lang true}, not named vs., so java-lowering? held —
-          ;; took the char indexOf beside its byte subs, and (.split "héllo=wörld" "=") answered ["héll" "" "wörld"]
-          ;; (test/cljs/js_string_test.cljs)
+          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3))
+          ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE EVERY NON-`vs.` NAMESPACE'S (java-lowering?,
+          ;; UN §7 Q4): a `vs.` namespace keeps the host leg's bytes. MEASURED before the marker went (2026-12-04, the suite
+          ;; at 35c8fc3e0f6): js.String — then {:vs/lang true} — took the char indexOf beside its byte subs, and (.split
+          ;; "héllo=wörld" "=") answered ["héll" "" "wörld"] (test/cljs/js_string_test.cljs); unit N's N.4 moved the shims'
+          ;; byte-indexed host spellings to the byte functions, so the arms read no marker
           ;; a String's 2-arg indexOf / lastIndexOf is the JDK's (D69): char indexes, -1 on a miss — the
           ;; 3-arg route's own helpers (vs.core/prog-h-jindex-of / prog-h-jlast-index-of, c6244) at from 0 /
           ;; at from past every char index. The host leg counts BYTES, so (.indexOf "é-b" "-") answered 2
