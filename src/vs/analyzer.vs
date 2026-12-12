@@ -22078,7 +22078,15 @@
           (= hn "defmacro") true
           (= hn "def")
             (if (< (form-count form) 3)
-              false
+              ;; A NO-INIT ^:dynamic (or ^:redef) DEF LOADS (2026-12-11, eve.db.ds lane): its metadata statement
+              ;; (prog-h-def-meta!, the :dynamic flag $bcheck reads) runs only in a loaded form — the lazy install a
+              ;; macro's records reach publishes the Var bare. MEASURED before (THE SESSION on byname image
+              ;; 7dac89f6d457545d, exec5/rd5): (def ^:dynamic *a) bound by a fn a macro calls stopped "Can't
+              ;; dynamically bind non-dynamic var: ra/*a" at the expansion, while (def ^:private ^:dynamic *b 0) — an
+              ;; init, so loaded — bound; eve.db.ds.util's (def ^:private ^:dynamic *if+-syms) under if+ gave probe1
+              ;; 8 E rows (rep/ts4)
+              (and (> (form-count form) 1) (reader-symbol? (form-nth form 1))
+                   (f1-meta-rebind? (reader-symbol-meta-form (form-nth form 1))))
               (let [init (form-nth form (- (form-count form) 1))]
                 (if (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))
                   (let [ih (reader-symbol-name (form-nth init 0))]
