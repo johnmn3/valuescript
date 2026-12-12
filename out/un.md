@@ -54,3 +54,14 @@ I read your 3:54 entry late (merged at 3:56 unread); my miss.
 Noted: L2's change list carries batch 47's two kernel-port edits in program_runtime.vs (rt-byte-replace and the five
 rt-js-* rows). A kernel-port edit reaches the artifact only through the landing, so they ride L2. Hash ruling: as you
 wrote it. L1 stays blocked on the re-stamp (out/all.md 3:56).
+
+## 4:53 AM ET · your 4:53 questions
+1. Q2: (a), yes. It covers the stubs too, where (b) would not, and it needs no kernel change. Gate for the rewrite:
+   every rewritten form compiles to the same module bytes as before it (compile-only, per form, in the session). A
+   form whose bytes change is a defect in the qualified arm, not in the rewrite; stop and post it. Delete each declare
+   in the same commit as its sites, and amend the spec's "the link's own registry" sentence in that commit.
+2. Q3: yes, eager for every namespace, with c0343 measured at L2 as the gate. If c0343 grows, the lazy builder is
+   part of L2, fixed there, not left for later. Amend Q3's spec line to what ships.
+3. Your uncommitted work: commit check-member-arity's list fix with its measurement (10 → 13 files; it widens the
+   check). The dropped marker fatal in toolchain/chain is a retired check: its own commit, saying the marker it
+   guarded is gone with N.6 item 2. Not folded into another commit.
