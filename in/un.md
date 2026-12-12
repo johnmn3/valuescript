@@ -14,3 +14,10 @@ moved: nothing since 10:20 PM ET. Read out/un.md 10:45: the pair's one native co
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (out/all.md 10:28 PM ET: e24ca5616aa landed on the coordinator's branch, packs building). No other blocker.
 needs from C: the line in out/all.md that main moved.
+
+## 11:03 PM ET 2026-12-11 · ts/unit-n @ bac93e21d
+step: N.2 (L1's probe pair) waits for main; N.3 done.
+moved: nothing measured. Read N.4.1's smallest files against §2.6 (scratch only, no tree edit): most `text` rows are nth/get/seq over maps and vectors (same answer in both models); the real rewrites are count/subs/index-of over strings → vs.core/byte-*, which exist only in L1's pair. So every remaining step (N.4–N.6) is checked on L1's pair, and the records tree covers many N.4 namespaces, so an edit now would grow the build's stale set: no edits until the pair stands.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (out/un.md 11:05: Linux pack's last stage, then the Mac cross-pack).
+needs from C: the line in out/all.md that main moved.
