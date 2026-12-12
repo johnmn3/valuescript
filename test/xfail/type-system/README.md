@@ -10,8 +10,14 @@ A test moves to `test/vs/` under the same file name, in the commit that turns it
 implementation shows to be wrong is rewritten in the commit that says why, never weakened to pass (CLAUDE.md, "Gates
 are plain checks").
 
-Run one file with the test-dir override, for example:
+Run a unit's folder, or one file of it, with the test-dir override (`VS_TEST_DIR`, the suite's root), for example:
 
 ```
-bin/vs test test/xfail/type-system/u1/u1_type_table_test.vs
+VS_TEST_DIR="$PWD/test/xfail/type-system/u4" bin/vs test
+VS_TEST_DIR="$PWD/test/xfail/type-system/u4" bin/vs test u4_redef
 ```
+
+A path under `test/xfail` given to plain `bin/vs test` matches nothing, since `test/.vs-test-fixtures` keeps the folder
+out of the default root (measured 2026-12-11: `bin/vs test test/xfail/type-system/u4/u4_static_test.vs` printed
+`VS-TEST: files=0 pass=0 fail=0 walled=0 (no .vs test file matched under …/test)`, exit 1; the example here was that
+form until then).
