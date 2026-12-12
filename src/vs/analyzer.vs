@@ -87,8 +87,7 @@
 ;; module's binding, vs-foreign-ref), then bare resolution (local → referred →
 ;; core → current-ns def). A bare name nothing so far binds — not a local, a
 ;; refer, a core name, a def of its namespace SO FAR or a declare (a declare
-;; interns into the namespace's defs, so the def check covers it; a language
-;; namespace's does nothing else, vs-declare-lang) — is a
+;; interns into the namespace's defs, so the def check covers it) — is a
 ;; compile error AT THE FORM (Branch A, per-form compilation 2026-10-18:
 ;; Clojure's rule, and the kernel compiler's form-by-form interning),
 ;; unless the link, the run time or the emitter serves it
@@ -476,7 +475,7 @@
 ;; doors into one class (all of the integer category → code 5, all Doubles → code 2) and the vector itself
 ;; otherwise. The flag keeps the door call's own vector operand bare, as lit-meta-skip keeps a wrapped
 ;; literal's; a literal carrying meta keeps the meta paths (lit-typed-form / with-meta) — force never
-;; preempts them, and the language's own namespaces are untouched (user-def-meta?'s guard, as the meta arms).
+;; preempts them. The guard is user-def-meta?'s, as the meta arms': a named namespace, every one since unit N.
 (def tuple-force-skip (atom false))
 (defn tuple-force? [form ns]
   (and (= (System/getenv "VS_TUPLE") "force")
@@ -1970,19 +1969,15 @@
 ;; Clojure's def gives the var {:ns :name} and the name's metadata EVALUATED (`^{:k (+ 1 2)}` is {:k 3}, `^{:f rest}`
 ;; the fn — the reader keeps the form, program-runtime.wat $atm, read through reader-symbol-meta-form), then the docstring's :doc; declare
 ;; :declared; a defn adds :arglists — each arity's params — then its docstring's :doc, the leading attr-map and the
-;; trailing one, each winning over the one before (clojure.core/defn's conj order), defn- :private. Only in a namespace
-;; whose defs carry it: the language's own namespaces (those whose ns form carried the marker — the compiler, the
-;; toolchain, the Java and Clojure shims, the CLJS runtime's shims: the marker text-chars-ns? reads) define thousands of vars no
-;; program reads the metadata of, and a program that links a shim namespace paid for each of them (MEASURED: with the
-;; java. / clojure. shims taken as program namespaces, a row that links java.io's shims, c0343, linked 280 more
-;; functions and ran 124 -> 248 ms). The REPL's user namespace has no name: the REPL keeps its own docs,
-;; vs.repl.session. A def with no metadata of its own carries {:ns :name} without building it: core.vs's `meta` makes
-;; a var's from its name when the var has none.
-(defn user-def-meta? [ns]
-  (let [nm (if ns (vs.analyzer-scope/nsc-name ns) nil)]
-    (if nm
-      (not (vs.analyzer-scope/nsc-lang? ns))
-      false)))
+;; trailing one, each winning over the one before (clojure.core/defn's conj order), defn- :private. Every named
+;; namespace's defs carry it (type-system unit N, Q3; C's ruling of 2026-12-12 4:53 AM ET: eager in every namespace,
+;; c0343 measured at L2 as the gate, and if it grows the lazy builder is part of L2). Before unit N a language
+;; namespace's defs carried none: thousands of vars no program reads the metadata of, and a program that links a shim
+;; namespace paid for each of them (MEASURED: with the java. / clojure. shims taken as program namespaces, a row that
+;; links java.io's shims, c0343, linked 280 more functions and ran 124 -> 248 ms). The REPL's user namespace has no
+;; name: the REPL keeps its own docs, vs.repl.session. A def with no metadata of its own carries {:ns :name} without
+;; building it: core.vs's `meta` makes a var's from its name when the var has none.
+(defn user-def-meta? [ns] (if ns (not (nil? (vs.analyzer-scope/nsc-name ns))) false))
 
 (defn kw-map-form [k v] (reader-map (accumulator-2 (reader-keyword k) v)))
 
@@ -2034,46 +2029,28 @@
     (reset! def-meta-kind pk)
     (reset! def-meta-form pf)
     r))
-;; A LANGUAGE NAMESPACE'S DECLARE registers its names for analysis only (Branch A, D-P26-1/D-P26-2, 2026-10-19): each
-;; name is a def of the namespace so far for the at-form rule — ns-add-def, and the name's intern, exactly what
-;; vs-def-core does before it builds a node — and nothing else. No var is made and no record is emitted: the form
-;; analyzes to a do with no forms, which stage 4 takes as no top-level form at all (boot.vs $e4_emit; a source `(do)`
-;; analyzes to nil, vs-do, so no other root has that shape). MEASURED before: the per-form migration declared 2,606
-;; names in the corpus, and each `(def x)` registered an unbound var at load and kept a record in the core. 488 of
-;; core.vs's name what the link serves without a def — the ground rows, the `;;@arity` table, the HOST arms — so the
-;; declare's nil var stood where the registry used to miss and fall back to the fn by name: `(mapv inc [1 2 3])`
-;; threw, `(identical? inc dec)` was true, and `(println "hi")` linked 498,417 B against 291,695 B. A program
-;; namespace's declare keeps Clojure's meaning (a var, unbound until its def).
-(defn vs-declare-lang [form ns]
-  (let [n (form-count form)
-        nsn (vs.analyzer-scope/nsc-name ns)]
-    (loop [i 1]
-      (if (< i n)
-        (let [s (form-nth form i)]
-          (if (reader-symbol? s)
-            (let [name (cljs-spelled ns (reader-symbol-name s))]
-              (ns-add-def ns name)
-              (__vs-internId (str nsn "/" name)))
-            nil)
-          (recur (+ i 1)))
-        (make-do-node (form-vec (vs.analyzer/reader-accum-new)))))))
+;; `declare` is Clojure's in every namespace (type-system unit N, §7 Q2, ruled 2026-12-12): each name is a var, unbound
+;; until its def. Until unit N a language namespace's declare registered its names for analysis only (vs-declare-lang,
+;; Branch A, D-P26-1/D-P26-2, 2026-10-19): 488 of core.vs's declared names were ones the link serves without a def, and
+;; a declare's nil var stood where the registry would answer — `(mapv inc [1 2 3])` threw, `(identical? inc dec)` was
+;; true, and `(println "hi")` linked 498,417 B against 291,695 B. Unit N spells those names qualified with no declare
+;; (595 of them, the ledger's "N.6 item 2, Q2"), so each declare left names a later def; the `println` link size is
+;; L2's gate.
 (defn vs-analyze-expansion [bn form scope ns opts hn]
-  (if (and (= bn "declare") ns (vs.analyzer-scope/nsc-lang? ns))
-    (vs-declare-lang form ns)
-    (let [pk @def-meta-kind
-          pf @def-meta-form
-          k (if (user-def-meta? ns) (if (= bn "declare") "declare" "defn") nil)
-          _ (reset! def-meta-kind k)
-          _ (reset! def-meta-form (if (= k "defn")
-                                    (if (= bn "defmulti") (defmulti-meta-form form) (defn-meta-form form (= bn "defn-")))
-                                    nil))
-          _pm (if (and (= bn "defn-") ns)
-                (vs.analyzer-scope/nsc-mark-private! ns (reader-symbol-name (form-nth form 1)))
-                nil)
-          r (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro bn form) form hn) scope ns opts)]
-      (reset! def-meta-kind pk)
-      (reset! def-meta-form pf)
-      r)))
+  (let [pk @def-meta-kind
+        pf @def-meta-form
+        k (if (user-def-meta? ns) (if (= bn "declare") "declare" "defn") nil)
+        _ (reset! def-meta-kind k)
+        _ (reset! def-meta-form (if (= k "defn")
+                                  (if (= bn "defmulti") (defmulti-meta-form form) (defn-meta-form form (= bn "defn-")))
+                                  nil))
+        _pm (if (and (= bn "defn-") ns)
+              (vs.analyzer-scope/nsc-mark-private! ns (reader-symbol-name (form-nth form 1)))
+              nil)
+        r (vs-analyze (vs.analyzer/rt-loc-macro (apply-macro bn form) form hn) scope ns opts)]
+    (reset! def-meta-kind pk)
+    (reset! def-meta-form pf)
+    r))
 
 ;; an arglist as clojure.core's `sigs` gives it: a leading &form &env (a macro's implicit params) elided (UP1 A5:
 ;; MEASURED before, `(defn zz1 [&form &env a] a)` answered :arglists ([&form &env a]), Clojure's ([a]))
@@ -2240,7 +2217,7 @@
 ;; order), so a flag (lit-meta-skip) has it taken bare there — a flag, not an identity test: `identical?` is a
 ;; core-band member the compiler's own code cannot reach (MEASURED: the slice-5 chain's gen1 refused every program
 ;; defn, `X 2 0 1841 vs.core/strict-equal?`). A list's metadata stays the compiler's (a call's value never carries it,
-;; as in Clojure). Only outside the language's own vs. namespaces (user-def-meta?).
+;; as in Clojure). In every named namespace (user-def-meta?; type-system unit N removed the language's exemption).
 (def lit-meta-skip (atom false))
 (declare leg-fields lit-hint-of-code lit-hints-of lit-tag-sym lit-typed-fields
          lit-elem-ok? lit-typed-build lit-typed-form)
@@ -22153,9 +22130,10 @@
                  (not (= (vs.core/byte-subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (vs.analyzer/make-list (accumulator-2 q q)))
-      ;; a defmacro of a language namespace (a marked one): its Var carries no metadata (user-def-meta?), so no
-      ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
-      ;; 2026-11-25): a marked (ns aa.lang), (defmacro spawn …) referred and called expanded the core's spawn
+      ;; a defmacro whose Var carries no metadata (an unnamed namespace's, user-def-meta?; until type-system unit N a
+      ;; language-marked one's too), so no :macro flag — this compile's own defmacro table names it. MEASURED before
+      ;; (the session over the dev image, 2026-11-25): a marked (ns aa.lang), (defmacro spawn …) referred and called
+      ;; expanded the core's spawn
       ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
       ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
       (not (nil? (mx-lookup q))) (vs.analyzer/make-list (accumulator-2 q q))
@@ -23075,8 +23053,9 @@
        (not (vs.analyzer-scope/nsc-defs-has? ns (str a "--vs-new")))
        (nil? (java-class-symbol ns a))
        (not (cljs-lowering? ns))))
-;; a user namespace only (user-def-meta?): the language's own libraries — the java.* / clojure.* shims among them — call
-;; host modules by a namespace no ns form names (java/io/File.vs's wasi/path-filestat). MEASURED (UP1 finish, the b10
+;; a named namespace (user-def-meta?; every one since type-system unit N). The shims call host modules by a namespace no
+;; ns form names (java/io/File.vs's wasi/path-filestat): the program runtime's arm families, `wasi` and `mmap`, which
+;; the test above exempts by name. MEASURED (UP1 finish, the b10
 ;; builder): with only vs. excluded, the shim's probe of wasi/path-filestat raised "No such namespace: wasi", and c0342
 ;; (an output stream on a file URL), green at BASE, went red
 (defn opt-allow-unresolved-ns? [ns] (user-def-meta? ns))

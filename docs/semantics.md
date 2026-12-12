@@ -3,7 +3,7 @@
 Where ValueScript's behavior is a choice between Clojure's hosts, this file states the choice and what it means for a
 program. Every rule here holds in every call shape: a direct call, a fn value, `apply`, `reduce`, `partial`.
 
-## Which namespaces get the language's model
+## One model in every namespace
 
 One model. Every namespace, the language's own sources included, gets the Clojure model (UP1 A1 and A2, the
 operator's 2026-10-04 rulings; type-system unit N and John's rulings of 2026-12-11): `count`, `subs`, `clojure.string/index-of` and `last-index-of` read

@@ -728,9 +728,12 @@ docs/semantics.md §Strings), and fails by name on another index version rather 
    query the registry. The rewrite's gate: every rewritten form compiles to the same module bytes. The `println` link
    size is L2's gate (no growth).
 3. **Def metadata** (`user-def-meta?`, analyzer.vs 1962-1979): a marked ns's defs carry none, because a program that
-   linked a shim namespace paid for each (c0343 124 → 248 ms). **Recommend:** every def gets Clojure's metadata, built
-   lazily from the record when `meta` asks for it (`core.vs`'s `meta` already builds `{:ns :name}` from the name, per
-   analyzer.vs's comment at 1973-1974; NOT VERIFIED in core.vs), so no program pays at load; the c0343 row is the gate.
+   linked a shim namespace paid for each (c0343 124 → 248 ms). **Ruled** (C, 2026-12-12 4:53 AM ET): eager in every
+   namespace. `user-def-meta?` answers true for every named namespace, as a program's defs get metadata today, and its
+   other readers (the literal duplicate-key refusal, metadata on quoted data, `opt-allow-unresolved-ns?`, VS_TUPLE's
+   two opt-ins) take the program behaviour with it. c0343 is measured at L2 as the gate; if it grows, the lazy builder
+   is part of L2, fixed there. (Measured in core.vs: `prog-h-var-meta` builds only `{:ns :name}` lazily, plus the
+   clojure.* doc table; there is no lazy builder of `:arglists` or `:doc` today.)
 4. **The Java string arms and THE DOOR** (analyzer.vs 4966, 5228, 20495-20514): after the move they apply in every
    non-`vs.` namespace (`java-lowering?`, 20142, tests the `vs.` prefix, not the marker). The shims under `src/java`,
    `src/js`, `src/goog` spell byte-indexed `.indexOf` / `.substring` today. **Recommend:** those sites move to the byte
@@ -2208,3 +2211,30 @@ edit below is static reading against the census rows
     `name`, `module`, `leaf` and `layout` lines, the `deps` file and every `.wasm` are byte for byte the same. So every
     one of the 2,776 rewritten forms compiles to the same module bytes. GREEN.
 
+
+### N.6 item 2, the rest, 2026-12-12 (5:52 AM – 5:52 AM ET): Q3, Clojure's `declare`, `nsc-lang?` deleted, on `ts/unit-n-n4`, NOT BUILT
+
+- **Q3, as C ruled (4:53 AM ET).** `user-def-meta?` is `(if ns (not (nil? (nsc-name ns))) false)`: every named
+  namespace's defs carry Clojure's metadata. Its other readers take the program behaviour in every named namespace too.
+  They are the literal duplicate-key refusal (`literal-dup-node`), metadata on quoted data (`quote-meta-wrap`,
+  `lit-meta-wrap`), `opt-allow-unresolved-ns?`, VS_TUPLE's two opt-ins (off unless the variable is set) and the
+  defmacro arm's comment. §7 Q3 is amended to what ships.
+- **`declare` is Clojure's everywhere.** `vs-declare-lang` and its branch in `vs-analyze-expansion` are deleted.
+  The 595 link-served names it stood for are spelled qualified since 83db047f5. The 1,923 it still covers are forward
+  declares of later defs.
+- **`nsc-lang?` is deleted** (analyzer_scope.vs), with its last two readers. Nothing in the tree's sources names
+  it (`git grep` over src, toolchain, scripts and test, outside the red test and history comments).
+- docs/semantics.md's first section is headed "One model in every namespace". un_one_path_test's
+  `semantics-md-has-one-model` forbids the old heading.
+- **Checked statically, for L2's sake.**
+  - `opt-allow-unresolved-ns?` is now true for the corpus. A scan of the 13 files for a one-segment lowercase prefix
+    that the file's ns form does not alias finds only `js/` (core 123 sites, macros 17), which its own arm takes
+    before the alias test, and `wasi/` 22 and `mmap/` 116 in core, which the test exempts by name.
+  - The harvest's "defines a name twice" refusal counts def words only (session.vs `def-words`), and `declare` is
+    not one.
+- **NOT MEASURED, L2's to read:**
+  - what the records layout makes of a corpus declare's unit;
+  - whether a corpus map literal has two equal keys, or a quoted datum carries metadata that the new arms now read;
+  - c0343. Its growth is already measured with the shims as program namespaces (124 → 248 ms, the comment at
+    `user-def-meta?`), and N.4 made the shims program namespaces. So by rule 22 the lazy builder is foreseeable.
+    Asked of C before L2's list is frozen.

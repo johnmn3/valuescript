@@ -1217,27 +1217,8 @@
 (defn nsc-meta [ns]
   (let [m (frame-slot-offset (-nx ns) 9)]
     (if (= 0 m) nil m)))
-;; lang? — true when the (ns …) attr-map (the meta form above) carries `:vs/lang true`: the explicit marker of a LANGUAGE
-;; namespace (vs/docs/semantics.md "Which namespaces get the language's model", L10 C1-C4). The analyzer's model routing
-;; (user-def-meta? and vs-declare-lang; type-system unit N removed the others) reads this and never the namespace's
-;; name: a namespace is a language namespace because its ns form says so, so `clojure.mylib` and `js.mylib` are user
-;; namespaces unless marked. The meta form is a reader MAP form, a flat key/value walk (the keys are keyword forms:
-;; `:vs/lang` is name "lang", ns "vs").
-(defn nsc-lang? [ns]
-  (let [m (nsc-meta ns)]
-    (if (nil? m)
-      false
-      (if (form-map? m)
-        (let [n (scope-form-count m)]
-          (loop [i 0]
-            (if (>= i n)
-              false
-              (let [k (form-nth m i)]
-                (if (and (reader-keyword? k) (= (.-name k) "lang") (= (vs.reader/keyword-ns k) "vs")
-                         (= (form-nth m (+ i 1)) true))
-                  true
-                  (recur (+ i 2)))))))
-        false))))
+;; (nsc-lang?, the language marker's test of this attr-map, was deleted with its last two readers by type-system unit N:
+;; one model in every namespace but a ClojureScript one.)
 ;; module LIST-forms of NSMOD blocks (0 ⇒ empty); nsmod-count/-at iterate.
 (defn nsc-js-modules [ns] (frame-slot-offset (-nx ns) 5))
 (defn nsc-git-deps [ns] (frame-slot-offset (-nx ns) 6))
