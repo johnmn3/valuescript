@@ -1107,3 +1107,47 @@ compile; the section exactly as in the tree, lines 7550–9652, 213 forms, plus 
 
 **Where core.vs stands.** Of the 4,666 left, the printed top 30 is §20's list less the two writes, with their
 reasons. Every name past the printed list has 32 calls or fewer.
+
+## 24. u5's report: a destructured name is a part (re-derived, then fixed)
+
+The report (u5 in/u5.md 10:46 PM ET, routed by C at 11:05 PM ET; read in the source, not run): `eo-bind` bound every
+name of a vector or map pattern to `(eo-join v (eo-ext v "?"))`, the whole value joined with a part, because
+`add-binding-locals` answers names, not which name is the `:as`. So returning `x` in `(fn [[k x]] x)` reached
+`eo-fate!`'s whole branch, and `param-use` answered `:escapes` where U5 §2.1 needs `:borrowed-read`. The spec's 11:05 PM
+and 11:15 PM ET amendments held each run's expected result before it.
+
+**Re-derived first** (`session-eobind.txt` §2, run 1, 11:05:59–11:13:02 PM ET, rc 0, 425 s): with `eo-bind` as
+committed at `6135cde32` loaded over the section, all five shapes answer `:escapes`: `(fn [[k x]] x)`,
+`(fn [{:keys [a]}] a)`, `(fn [[k x :as all]] all)`, `(fn [{:keys [a] :as m}] m)`, `(fn [[k & r]] r)`. The report
+holds for the first two; the last three are right to escape.
+
+**The fix** (`a6bd5c1aa`, `a09dbefdc`; §2.6 "A destructured name is a part"): a destructured name binds the part
+`(eo-ext v "?")`; the pattern's own `:as` name (`eo-pat-as`) binds the value itself; a vector pattern's `& name`
+(`eo-pat-rest`) binds the value joined with its part, as `nthnext`'s view (class 3) holds what it views. Ownership
+still reads only the tally's holds: a part returned is a read of the argument, the argument itself returned is held by
+the result.
+
+**Run 1 found the fix's own defect:** it answered `(fn [[k x]] x)` `:borrowed-read` and `(fn [[k & r]] r)`
+`:escapes`, and threw on the other three: `name: not a string, symbol or keyword: #object[]` (three E rows).
+`eo-pat-as` called `name` on a reader keyword, which the session refuses; the section reads a reader keyword's name
+with `.-name` (`eo-key-step`, analyzer.vs:8071). Fixed in `62c9633ae`. The four scans of run 1 went through the
+throwing `eo-pat-as` and raised nothing, so none of the four files reaches a keyword inside a destructuring pattern
+that the scan walks.
+
+**The check** (`session-eobind.txt` §4, run 2, 11:16:23–11:23:25 PM ET, rc 0, 422 s; tree `7fb134543`, the section
+analyzer.vs:7550-9688 with no old `eo-bind`):
+
+| shape | HEAD before (`6135cde32`) | the fix (`62c9633ae`) |
+|---|---|---|
+| `(fn [[k x]] x)` | `:escapes` | **`:borrowed-read`** |
+| `(fn [{:keys [a]}] a)` | `:escapes` | **`:borrowed-read`** |
+| `(fn [[k x :as all]] all)` | `:escapes` | `:escapes` |
+| `(fn [{:keys [a] :as m}] m)` | `:escapes` | `:escapes` |
+| `(fn [[k & r]] r)` | `:escapes` | `:escapes` |
+
+- The five are pinned in `u3_ownership_test.vs`'s `own-of-and-param-use` (`a6bd5c1aa`), C's line first.
+- effect rows 13 deftests / 179 assertions, ownership 6 / 35 (`own-of-and-param-use` 5 → 10), the cell map's 9:
+  **223 passed, 0 failed**, no E row, as expected.
+- The four scans equal §23's exactly (the SCAN and UNK rows, timings aside): core.vs 4,666 unknown calls, `any` 2,431,
+  "pure" 386; reader.vs 151, macros.vs 170, analyzer.vs 4,429; the cell map's four summary lines unchanged. A
+  binding's value changes no callee's resolution, as the amendment expected.
