@@ -386,7 +386,7 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
   bit ops are rung longs, so a word past i32 would be stored as its box's offset, and an in-range one would box on
   every store.
   - Batch 45 wraps every word write.
-  - Recommendation: an emitter arm in both twins,  and a plain store for a rung long. Not written yet.
+  - Recommendation: an emitter arm in both twins, `i32.wrap_i64` and a plain store for a rung long. Not written yet.
 - Running: nothing.
 - Blocked: L1, on your 3:56 AM ET memory block (read).
 - Needs from C: the hash ruling (my 3:54 AM ET check-in) when you get to it.
