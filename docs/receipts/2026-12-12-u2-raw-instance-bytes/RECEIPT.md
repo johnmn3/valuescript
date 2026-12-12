@@ -79,9 +79,30 @@ step 5 (§2.2 (d)).
 
 ## Checks
 
-Running at this commit: `timeout 1800 scripts/corpus-emit -j 1 --out <scratch>/ce-bytes jit_wasm.vs jit/runtime_abi.vs
-jit/wasm_builder.vs wasm/backend.vs`, alone, started 6:44:53 AM ET. Tier 1 green on `7bc802566`. The results and the pin follow
-in the next commit.
+- Tier 1: `scripts/check-tier1` GREEN on `7bc802566` (`check-dsl-backend-reuse`, `check-member-arity` and
+  `check-mesh-hooks` among its lines), and on the draft commit `6f316eaa4`.
+- Compile-only check: `timeout 1800 scripts/corpus-emit -j 1 --out <scratch>/ce-bytes jit_wasm.vs jit/runtime_abi.vs
+  jit/wasm_builder.vs wasm/backend.vs`, alone, 6:44:53–6:49:12 AM ET (258 s), on pair `95a011effe3a3f6b`.
+  - Judged from each file's `forms.tsv`: every form that is not a `declare` has bytes, and none has a trip.
+
+    | file | forms | declares | new / edited forms (bytes) |
+    | --- | --- | --- | --- |
+    | jit_wasm | 1423/1482 | 59 | new: `w5-typed-raw-slots-of` 606, `w5-emit-raw-body` 3878, `w5-emit-raw-instance` 2164; edited: `w5-emit-guarded` 2449, `w5-emit-typed-instance` 1354 (comment only) |
+    | runtime_abi | 192/198 | 6 | new: `uni-typed-bodies` 1017; edited: `wuni-module-for-bytes` 21604 |
+    | wasm_builder | 136/137 | 1 | new: `wasm-buffer-rewind` 592 |
+    | backend | 304/322 | 18 | removed: `d-typed-raw-slots`; edited: `uni-module` 24115 (the same size as at `33dd75ab6`) |
+
+  - The tool's DIED verdict on each file (exit 1) is its known `declare` defect, not a form of this commit.
+- The pin's red on the shipped pair: `VS_TEST_DIR=test/xfail/type-system/u2 timeout 300 bin/vs test -v
+  u2_raw_instance`, alone, 6:49:24–6:49:54 AM ET.
+  - Result: `WALLED(run: form 103 vs.jit-wasm/w5-typed-raw-slots)`, "unresolved callees: 30 in 1 file(s)",
+    `VS-TEST: files=1 pass=0 fail=0 walled=1`.
+  - `bin/vs compile` of the file lists them, all this branch's: `w5-typed-raw-slots` ×14, `w5-typed-raw-slots-of` ×6,
+    `w5-typed-raw-noted?` ×4, `w5-typed-raw-note!` ×3, `w5-typed-raw-watch!` ×2, `wasm-buffer-rewind` ×1. The 23 of
+    `33dd75ab6`'s receipt and 7 more (this commit's two fns).
+  - The pin stays in `test/xfail/` until a pair carries them.
+- Not run: a probe pair or a link (both held), and the parity driver (it runs a pair's compiler, and no pair carries
+  this tree's emitter).
 
 ## Lost time and errors
 
