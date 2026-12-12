@@ -10,7 +10,7 @@
    (a `.vs` program has no directory operations); what `empty` means and who makes it are the drivers'.
    Prints `<window> records <n> invalid-zeroed <n>` per window, then `merged <n> records -> <out-dir> invalid modules
    zeroed: <n>`. Run compiled, with a directory holding the windows and
-   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage." {:vs/lang true}
+   the out dir preopened as `/`. Exit 0 · 1 a dead window, an unreadable stream, an unwritable out dir · 2 usage."
   (:require [vs.toolchain.stream :as stream]
             [vs.toolchain.validate :as validate]
             [vs.toolchain.wasm :as wasm]))
@@ -20,14 +20,14 @@
 (defn- base-name
   "the part of path d after its last `/`"
   [d]
-  (loop [i (- (count d) 1)] (cond (< i 0) d (= (.charCodeAt d i) 47) (subs d (+ i 1)) :else (recur (- i 1)))))
+  (loop [i (- (vs.core/byte-count d) 1)] (cond (< i 0) d (= (.charCodeAt d i) 47) (vs.core/byte-subs d (+ i 1)) :else (recur (- i 1)))))
 
 (defn- merge-window
   "window d's entries -> [its p.rec, the [start end) of each entry it keeps, its records, its invalid modules, the next
    module number]; its modules copied into out from number k"
   [d out k]
   (let [b (try (slurp (str d "/p.rec")) (catch Exception e (fail (str "REFUSED: " d " has no p.rec (a dead window)"))))
-        n (count b)]
+        n (vs.core/byte-count b)]
     (loop [p 0 kept [] i 0 bad 0 k k]
       (if (>= p n)
         [b kept i bad k]
@@ -47,7 +47,7 @@
   [windows]
   (let [size (reduce (fn [n [b kept]] (reduce (fn [n [p e]] (+ n (- e p))) n kept)) 1 windows)
         buf (__vs-rt-strleaf size)
-        at (reduce (fn [o [b kept]] (reduce (fn [o [p e]] (__vs-rt-strput buf o (subs b p e))) o kept)) 0 windows)]
+        at (reduce (fn [o [b kept]] (reduce (fn [o [p e]] (__vs-rt-strput buf o (vs.core/byte-subs b p e))) o kept)) 0 windows)]
     (__vs-rt-strput buf at "\u0000")
     buf))
 

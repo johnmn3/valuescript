@@ -4,7 +4,6 @@
    (the inferred set for mini_paths is the published tagger result if --mini is
    passed). Live prove-module of python.wasm is a separate, slow path (29MB slurp)
    and is not this command."
-  {:vs/lang true}
   (:require [vs.toolchain.lpy-prove :as prove]
             [vs.toolchain.build-tags-py :as tags]))
 

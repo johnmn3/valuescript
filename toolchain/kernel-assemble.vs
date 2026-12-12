@@ -13,7 +13,7 @@
    bytes wabt writes for the same port — toolchain/kernel-assemble's gate is `cmp` against them. Paths relative to vs/,
    preopened as `/`. The port is its CONTEXT (wat-port.vs `plan --context`: every item, every defn cut to its
    signature): under `records:` the text its context record carries (`<ns-dir>/module-form/context`, toolchain/
-   kernel-records), else the path given; no port is required by name (U4.4-S2)." {:vs/lang true}
+   kernel-records), else the path given; no port is required by name (U4.4-S2)."
   (:require [vs.toolchain.bytes :as b]
             [vs.file :as file]))
 
@@ -30,10 +30,10 @@
 
 (defn- vt [t] (cond (= t :i32) 0x7f (= t :i64) 0x7e (= t :f32) 0x7d (= t :f64) 0x7c :else (throw (ex-info (str "value type " t) {}))))
 
-(defn- ascii [s] (b/join-bytes (map (fn [i] (b/byte-str (.charCodeAt s i))) (range (count s)))))
-(defn- name-bytes [s] (b/join-bytes [(b/uleb (count s)) (ascii s)]))
+(defn- ascii [s] (b/join-bytes (map (fn [i] (b/byte-str (.charCodeAt s i))) (range (vs.core/byte-count s)))))
+(defn- name-bytes [s] (b/join-bytes [(b/uleb (vs.core/byte-count s)) (ascii s)]))
 (defn- vec-bytes [items] (b/join-bytes (cons (b/uleb (count items)) items)))
-(defn- section [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (count payload)) payload]))
+(defn- section [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (vs.core/byte-count payload)) payload]))
 (defn- functype [[ps r]]
   (b/join-bytes [(b/byte-str 0x60) (vec-bytes (map (fn [t] (b/byte-str (vt t))) ps)) (vec-bytes (if r [(b/byte-str (vt r))] []))]))
 
@@ -61,7 +61,7 @@
 ;; sleb-dec!'s walk over base-10,000 limbs — and the i32 wrapped to its two's complement
 (defn- dec-limbs [s]
   (let [a (if (= (.charCodeAt s 0) 45) 1 0)
-        n (loop [i a] (if (and (< i (count s)) (<= 48 (.charCodeAt s i) 57)) (recur (inc i)) i))
+        n (loop [i a] (if (and (< i (vs.core/byte-count s)) (<= 48 (.charCodeAt s i) 57)) (recur (inc i)) i))
         h (rem (- n a) 4)]
     (loop [i a lim (+ a (if (= h 0) 4 h)) v 0 ac []]
       (cond (>= i n) (conj ac v)
@@ -91,12 +91,12 @@
         :else (throw (ex-info (str "global type " t) {}))))
 
 (defn- hexval [c] (if (<= c 57) (- c 48) (- c 87)))
-(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (count h) 2)))))
+(defn- unhex [h] (b/join-bytes (map (fn [i] (b/byte-str (+ (* 16 (hexval (.charCodeAt h (* 2 i)))) (hexval (.charCodeAt h (inc (* 2 i))))))) (range (quot (vs.core/byte-count h) 2)))))
 
 (defn- read-bodies
   "the K lines of a kernel-encode output (`K <k> <name> <hex>`) as {k body-bytes}, read by a char-code scan"
   [path]
-  (let [t (file/read-file path) n (count t)
+  (let [t (file/read-file path) n (vs.core/byte-count t)
         field-end (fn [p] (loop [p p] (if (or (>= p n) (= (.charCodeAt t p) 32) (= (.charCodeAt t p) 10)) p (recur (inc p)))))
         num (fn [p e] (loop [p p v 0] (if (>= p e) v (recur (inc p) (+ (* v 10) (- (.charCodeAt t p) 48))))))]
     (loop [p 0 m {}]
@@ -106,7 +106,7 @@
           (if (and (= (.charCodeAt t p) 75) (= (.charCodeAt t (inc p)) 32))     ;; "K "
             (let [ke (field-end (+ p 2)) k (num (+ p 2) ke)
                   ne (field-end (inc ke)) hs (inc ne)]
-              (recur (inc eol) (assoc m k (unhex (subs t hs eol)))))
+              (recur (inc eol) (assoc m k (unhex (vs.core/byte-subs t hs eol)))))
             (recur (inc eol) m)))))))
 
 (b/init-bytes!)
@@ -114,11 +114,11 @@
   "a record directory's name, as toolchain/records.py esc writes it: each byte outside [a-z0-9._-] (and a leading `.`)
    as `%` and two lowercase hex digits (U4.4-S2: boot's and program_runtime's names carry capitals and `!`)"
   [nm]
-  (apply str (map-indexed (fn [i c] (let [x (.charCodeAt nm i)]
-                                      (if (and (or (<= 97 x 122) (<= 48 x 57) (= x 46) (= x 95) (= x 45)) (not (and (= i 0) (= x 46))))
-                                        (str c)
-                                        (str "%" (nth "0123456789abcdef" (quot x 16)) (nth "0123456789abcdef" (rem x 16))))))
-                          nm)))
+  (apply str (map (fn [i] (let [x (.charCodeAt nm i)]
+                            (if (and (or (<= 97 x 122) (<= 48 x 57) (= x 46) (= x 95) (= x 45)) (not (and (= i 0) (= x 46))))
+                              (vs.core/byte x)
+                              (str "%" (nth "0123456789abcdef" (quot x 16)) (nth "0123456789abcdef" (rem x 16))))))
+                  (range (vs.core/byte-count nm)))))
 
 (defn- read-record-bodies
   "the k1.body of each defn's record under <ns-dir> (toolchain/kernel-records' layout, names escaped as records.py
@@ -191,9 +191,9 @@
                           (range nd))
                     (if k1? [(b/join-bytes [(name-bytes "ks_lowered") (b/byte-str 0x00) (b/uleb (+ nimp nd))])] []))
       tail  (b/join-bytes (map b/byte-str [0x00 0x41 0x01 0x0b]))                   ;; ks_lowered's body: (i32.const 1)
-      code  (concat (map (fn [k] (let [bd (get bodies k)] (when (nil? bd) (throw (ex-info (str "no body for defn " k) {}))) (b/join-bytes [(b/uleb (count bd)) bd])))
+      code  (concat (map (fn [k] (let [bd (get bodies k)] (when (nil? bd) (throw (ex-info (str "no body for defn " k) {}))) (b/join-bytes [(b/uleb (vs.core/byte-count bd)) bd])))
                          (range nd))
-                    (if k1? [(b/join-bytes [(b/uleb (count tail)) tail])] []))
+                    (if k1? [(b/join-bytes [(b/uleb (vs.core/byte-count tail)) tail])] []))
       module (b/join-bytes
                (remove nil? [(b/join-bytes (map b/byte-str [0x00 0x61 0x73 0x6d 0x01 0x00 0x00 0x00]))
                 (section 1 (vec-bytes (map functype types)))
@@ -205,5 +205,5 @@
                 (section 7 (vec-bytes exps))
                 (section 10 (vec-bytes code))]))]
   (file/write-file out module)
-  (println (str "KERNEL-ASSEMBLE: " out " " (count module) " B · types " (count types) " · imports " (+ (count ksi) (count imps))
+  (println (str "KERNEL-ASSEMBLE: " out " " (vs.core/byte-count module) " B · types " (count types) " · imports " (+ (count ksi) (count imps))
                 " · funcs " (count fsigs) " · exports " (count exps) (if k1? " · K1" " · K0"))))
