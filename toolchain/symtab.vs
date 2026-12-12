@@ -16,7 +16,7 @@
                                                                 the verb's output, the table's digest is the
                                                                 module's (§4.5)
    A <symtab> is a sealed sidecar, or a module (`<stem>.wasm`) for the sidecar beside it (`<stem>.symtab`).
-   Exit 0 OK · 1 a disagreement (each printed) · 2 usage / unreadable input." {:vs/lang true}
+   Exit 0 OK · 1 a disagreement (each printed) · 2 usage / unreadable input."
   (:require [vs.toolchain.seal :as st]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
@@ -107,8 +107,8 @@
 (defn seal [module image sha out]
   (let [img (read-or-die image) mb (read-or-die module) out (or out (str (stem module) ".symtab"))]
     (when-let [why (st/image-refusal img)] (die why))
-    (file/write-file out (st/seal-bytes (count mb) sha img))
-    (println (str "SYMTAB-SEAL: " out " (" (count img) " B table of " (basename module) ")"))))
+    (file/write-file out (st/seal-bytes (vs.core/byte-count mb) sha img))
+    (println (str "SYMTAB-SEAL: " out " (" (vs.core/byte-count img) " B table of " (basename module) ")"))))
 
 (defn verify [module sidecar image sha]
   (let [mb (read-or-die module)
@@ -116,11 +116,11 @@
         live (read-or-die image)
         _ (when-let [why (st/image-refusal live)] (die why))
         d (st/module-digest mb)
-        td (subs live 56 64)
+        td (vs.core/byte-subs live 56 64)
         fails (concat
                (if (not= (:sha256 s) sha) [(str "the sidecar records module " (subs (:sha256 s) 0 16) "…, the module is " (subs sha 0 16) "…")] [])
-               (if (not= (:msize s) (count mb)) [(str "the sidecar records " (:msize s) " B, the module is " (count mb) " B")] [])
-               (if (not= live (:img s)) [(str "the sidecar's table (" (count (:img s)) " B) is not `symtab -` of the module (" (count live) " B)")] [])
+               (if (not= (:msize s) (vs.core/byte-count mb)) [(str "the sidecar records " (:msize s) " B, the module is " (vs.core/byte-count mb) " B")] [])
+               (if (not= live (:img s)) [(str "the sidecar's table (" (vs.core/byte-count (:img s)) " B) is not `symtab -` of the module (" (vs.core/byte-count live) " B)")] [])
                (if (not= td d) [(str "the table's digest " (st/digest-hex td) " is not the module's " (st/digest-hex d))] []))]
     (println (str "SYMTAB-VERIFY: " (basename module) " " (subs sha 0 16) " · " (st/image-rows live) " rows · flags "
                   (st/flag-names (st/image-flags live)) " -> " (if (empty? fails) "OK" "FAILED")))
