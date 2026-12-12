@@ -36,21 +36,39 @@
   (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]
     (is (every? (heads t) [:loop1 :recur1 :if1]))))
 
+(defn- body
+  "the code body of a translated one-fn form"
+  [f]
+  (first (vals (:code (:term (tr/translate-form f))))))
+
 (deftest a-consumed-rung-op-is-raw
   ;; the coordinator's ruling, 2026-12-11 11:05 PM ET, point 3: the rung runs an op raw where it consumes it
   ;; (jit_wasm.vs:4001: a let or loop init, a recur feed, an operand of a consumed op, an if's test, an arm of a
-  ;; consumed if, the loop's exit). Anywhere else the op is the generic num-* call, which boxes its long result
-  (let [t (:term (tr/translate-form '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))))]
-    (is (every? (raw-ops t) [:lt :inc :add]))
-    (is (empty? (sink-ops t)) "no op of the loop is in a value position"))
-  (let [t (:term (tr/translate-form '(fn [a b] (let [x (* a b)] (+ x 1)))))]
-    (is (contains? (raw-ops t) :mul) "a let's init is consumed")
-    (is (contains? (sink-ops t) :add) "the frame's result is a value position"))
+  ;; consumed if, the loop's exit). Anywhere else the op is the generic num-* call, which boxes its long result —
+  ;; but for the frame's result, whose box is the call shape's (ruling (ii), Q10)
+  (let [b (body '(fn [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc))))]
+    (is (= [:if1 [:cast 2 [:loc 0]]] (subvec b 0 2)) "n, a fused test's operand, is guarded: an INT32 box passes")
+    (is (every? (raw-ops (nth b 2)) [:lt :inc :add]) "the rung body")
+    (is (empty? (sink-ops (nth b 2))) "no op of the rung body is in a value position")
+    (is (every? (sink-ops (nth b 3)) [:lt :inc :add]) "the boxed body a failed guard runs: every op a row call"))
+  (let [b (body '(fn [a b] (let [x (* a b)] (+ x 1))))]
+    (is (= [:if1 [:cast 2 [:loc 0]]] (subvec b 0 2)) "a and b, a consumed op's operands, are guarded")
+    (let [raw (nth (nth b 2) 2)]
+      (is (contains? (raw-ops raw) :mul) "a let's init is consumed")
+      (is (= [:primRaw :add [[:cast 3 [:loc 0]] [:cast 3 [:lit [:vlong 1]]]]] (nth raw 2))
+          "the frame's result: its operands are values, its answer the call shape's to box")))
   (let [t (:term (tr/translate-form '(fn [a b] [(+ a b)])))]
     (is (contains? (sink-ops t) :add) "a collection item is a value position")
-    (is (empty? (raw-ops t))))
+    (is (not (contains? (raw-ops t) :add))))
   (let [t (:term (tr/translate-form '(fn [a b] (count [(+ a b)]))))]
-    (is (contains? (sink-ops t) :count) "count is no rung op")))
+    (is (contains? (raw-ops t) :count) "count is a rung op (THE LENGTH READ): its answer raw")
+    (is (contains? (sink-ops t) :add))))
+
+(deftest an-unclassed-bit-operand-takes-the-door
+  ;; THE BIT DOOR (jit_wasm.vs w5-emit-rung-bit-door): a bit op runs raw whatever its operands; one the rung does not
+  ;; class is read through num-bnot (VsM.evCast 1), and the op's answer in a value position is boxed (VsM.evCast 3)
+  (is (= [:primRaw :bit-shift-right [[:cast 1 [:loc 0]] [:lit [:vlong 7]]]] (body '(fn [x] (bit-shift-right x 7)))))
+  (is (= [:prim :vector [[:cast 3 [:primRaw :bit-not [[:cast 1 [:loc 0]]]]]]] (body '(fn [x] [(bit-not x)])))))
 
 (deftest atoms-and-swap-translate
   ;; CljM refuses this as :mutable-state; THE TALLY's cells are what VsM exists to model

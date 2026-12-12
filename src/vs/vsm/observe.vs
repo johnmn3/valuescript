@@ -11,7 +11,11 @@
 
    The counts are the kernel's own (vs.memstat/lap!, vs.memstat/tally): a lap is taken before the call and one after
    it. What the harness itself allocates between the two laps is in the counts; vs.vsm.check measures it on a call that
-   does nothing and takes it off. A lazy answer is realized inside the lap."
+   does nothing and takes it off. A lazy answer is realized inside the lap.
+
+   The call runs inside a try, whose attempt log takes THE TALLY's first log chunk (a class-5 block) at the first block
+   logged in it. So the try logs one block of its own before the call (warm): the chunk is then the harness's in every
+   observation, the one vs.vsm.check takes off included, and never the call's."
   (:require [clojure.string :as str]
             [vs.memstat :as memstat]))
 
@@ -49,6 +53,11 @@
       (deref v))
     f))
 
+(defn- warm
+  "a block logged in the observer's own try, before the call"
+  [n]
+  [n n])
+
 (defn observe
   "one call of f on args, with what the kernel counted over it"
   [f args]
@@ -57,8 +66,10 @@
         _ (memstat/lap!)
         t0 (:counters (memstat/tally))
         _ (memstat/lap!)
-        result (try (let [v (call f args)]
+        result (try (let [w (warm (count args))
+                          v (call f args)]
                       (when (seq? v) (dorun v))
+                      (when (nil? w) (throw (ex-info "vs.vsm.observe: no warm block" {:vsm/observe :warm})))
                       {:ok v})
                     (catch :default e {:thrown (class-of e) :message (ex-message e)}))
         lap (memstat/lap!)

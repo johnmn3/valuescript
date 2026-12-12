@@ -106,10 +106,12 @@
 ;; cx: {:st (atom {:code {} :next 0 :data [] :vars {} :wrappers {} :gensym 0}) :ns \"name\" or nil :aliases {alias ns}}
 ;; sc: {:locals [name …] (the innermost last) :outer the enclosing fn's scope at this fn :caps (atom [name …])}
 
-(defn- new-code! [cx body]
+(defn- new-code!
+  "a code body of n parameters: its id"
+  [cx body n]
   (let [st (:st cx)
         id (:next @st)]
-    (swap! st (fn [s] (assoc (assoc-in s [:code id] body) :next (inc id))))
+    (swap! st (fn [s] (assoc (assoc-in (assoc-in s [:code id] body) [:arity id] n) :next (inc id))))
     id))
 
 (defn- reserve-code! [cx]
@@ -350,7 +352,7 @@
             e (if (recur-of-fn? body)
                 [:loop1 (locs n) (tr-do cx (reduce push fsc names) body)]
                 (tr-do cx fsc body))
-            id (new-code! cx e)
+            id (new-code! cx e n)
             caps (mapv (fn [nm]
                          (let [i (lookup sc nm)]
                            (when (nil? i) (refuse! :unmodelled-form form))
@@ -455,7 +457,7 @@
         hit (get (:wrappers @st) nm)]
     (if (some? hit)
       hit
-      (let [id (new-code! cx [:prim op (locs n)])
+      (let [id (new-code! cx [:prim op (locs n)] n)
             e [:lam id n []]]
         (swap! st assoc-in [:wrappers nm] e)
         e))))
@@ -472,7 +474,8 @@
             [_ params & body] (get core-defs nm)
             names (mapv name params)
             e (tr-do (assoc cx :ns nil :aliases {}) {:locals names :outer nil :caps (atom [])} body)]
-        (swap! st assoc-in [:code id] e)))
+        (swap! st assoc-in [:code id] e)
+        (swap! st assoc-in [:arity id] (count names))))
     [:glob vk]))
 
 (defn- tr-symbol [cx sc x]
@@ -768,6 +771,7 @@
                         lam (tr-fn cx2 (top-scope) v)]
                     ;; the fn was translated as a lam of its own code; the var's block runs that code
                     (swap! st assoc-in [:code id] (get (:code @st) (nth lam 1)))
+                    (swap! st assoc-in [:arity id] (get (:arity @st) (nth lam 1)))
                     [:glob vk])
                   (if (constant? v)
                     (do (swap! st assoc-in [:vars vk] (const-v cx v)) [:glob vk])
@@ -778,48 +782,156 @@
 (defn- new-context [ns aliases]
   {:st (atom {:code {} :next 0 :data [] :vars {} :wrappers {} :gensym 0}) :ns ns :aliases aliases})
 
-(def ^:private rung-ops
-  "the ops the rung runs raw where it consumes them (jit_wasm.vs:3913 w5-intrinsic-numeric-call?: + - * / inc dec,
-   the comparisons, =, the bitwise ops), under VsM's names"
-  #{:add :sub :mul :neg :div :inc :dec :lt :le :gt :ge :equals
-    :bit-and :bit-or :bit-xor :bit-shift-left :bit-shift-right :unsigned-bit-shift-right})
+;; ── the frame: which ops run raw, where a long is boxed (jit_wasm.vs, the rung) ──────────────────────────────────────
 
-(declare mark-raw)
+(def ^:private arith-ops
+  "the ops the rung runs raw over rung longs and answers a long (jit_wasm.vs w5-rung-opname, w5-rung-call-mt: num-add,
+   num-sub, num-mul, num-inc, num-dec, num-quot, num-rem, num-mod, num-long), under VsM's names. Not `/` (num-div is no
+   rung op: its row is always called)"
+  #{:add :sub :mul :neg :inc :dec :quot :rem :mod :long})
 
-(defn- mark-all [es c] (mapv (fn [e] (mark-raw e c)) es))
+(def ^:private test-ops
+  "the fused tests (ops 11-16): raw over rung longs, their answer a boolean, never boxed"
+  #{:lt :le :gt :ge :num-equals :equals})
 
-(defn- mark-raw
-  "the short form with every rung op in a consumed position written :primRaw, read off the syntax as jit_wasm.vs:4001
-   reads the IR: a let or loop binding's init, a recur feed, an operand of a consumed rung op, an if's test, an arm of
-   a consumed if, a let's body or a do's last form where the let or the do is consumed, the loop's exit. Every other
-   position is a value position (the frame's result, a call's argument, a collection item, a form whose value is
-   dropped), where the op is the generic num-* call and boxes its long result (:prim). c: the position is consumed"
-  [e c]
+(def ^:private bit-ops
+  "THE BIT OPS IN THE RUNG (ops 22-29): raw whatever their operands; an operand the rung does not class is read through
+   THE BIT DOOR (w5-rung-bit-mt, w5-emit-rung-bit-door)"
+  #{:bit-and :bit-or :bit-xor :bit-and-not :bit-not :bit-shift-left :bit-shift-right :unsigned-bit-shift-right})
+
+(defn- long-lit? [e] (and (= :lit (nth e 0 nil)) (= :vlong (nth (nth e 1) 0 nil))))
+
+(defn- rung?
+  "is e a rung long — raw in the frame's rung body — where rl says which locals are (index 0 the innermost): a long
+   literal, a rung local, an arithmetic op over rung longs, a bit op, a count (THE LENGTH READ, op 67), an if whose
+   two arms are, a let or a do whose last form is"
+  [e rl]
   (case (nth e 0 nil)
-    :prim (let [[_ op args] e]
-            (if (and c (contains? rung-ops op))
-              [:primRaw op (mark-all args true)]
-              [:prim op (mark-all args false)]))
-    :let1 [:let1 (mark-raw (nth e 1) true) (mark-raw (nth e 2) c)]
-    :if1 [:if1 (mark-raw (nth e 1) true) (mark-raw (nth e 2) c) (mark-raw (nth e 3) c)]
-    :seq2 [:seq2 (mark-raw (nth e 1) false) (mark-raw (nth e 2) c)]
-    :loop1 [:loop1 (mark-all (nth e 1) true) (mark-raw (nth e 2) true)]
-    :recur1 [:recur1 (mark-all (nth e 1) true)]
-    :app [:app (mark-raw (nth e 1) false) (mark-all (nth e 2) false)]
-    :throw1 [:throw1 (mark-raw (nth e 1) false)]
-    :try1 [:try1 (mark-raw (nth e 1) false) (mark-raw (nth e 2) false)]
-    :host [:host (nth e 1) (nth e 2) (mark-all (nth e 3) false)]
-    :evalf [:evalf (mark-raw (nth e 1) false)]
-    :resolve [:resolve (mark-raw (nth e 1) false)]
-    :cast [:cast (nth e 1) (mark-raw (nth e 2) false)]
+    :lit (long-lit? e)
+    :loc (true? (nth rl (nth e 1) false))
+    (:prim :primRaw) (let [[_ op args] e]
+                       (cond (contains? bit-ops op) true
+                             (= op :count) true
+                             (contains? arith-ops op) (every? (fn [a] (rung? a rl)) args)
+                             :else false))
+    :if1 (and (rung? (nth e 2) rl) (rung? (nth e 3) rl))
+    :let1 (rung? (nth e 2) (cons (rung? (nth e 1) rl) rl))
+    :seq2 (rung? (nth e 2) rl)
+    false))
+
+(defn- test?
+  "is e a fused test the rung runs raw: a comparison of rung longs"
+  [e rl]
+  (and (contains? #{:prim :primRaw} (nth e 0 nil)) (contains? test-ops (nth e 1))
+       (every? (fn [a] (rung? a rl)) (nth e 2))))
+
+(defn- boxed
+  "the raw long e where a value is needed: the rung's boxing of it (an INT32 box, or past i32 vs.core/rt-lng-bits over
+   its two words) — VsM.evCast 3"
+  [e]
+  [:cast 3 e])
+
+(declare mark)
+
+(defn- marks [es pos m rl rs] (mapv (fn [e] (mark e pos m rl rs)) es))
+
+(defn- operand
+  "an operand of a bit op: raw when the rung classes it, else evaluated as a value and read through THE BIT DOOR"
+  [a m rl rs]
+  (if (rung? a rl) (mark a :c m rl rs) [:cast 1 (mark a :v m rl rs)]))
+
+(defn- mark
+  "the short form with each op written where the rung runs it, read off the syntax as jit_wasm.vs reads the IR. pos:
+   :c a position the rung consumes (a let or loop binding's init, a recur feed of a rung slot, an operand of a raw op,
+   an if's test, an arm or a last form of a consumed form) · :v a value position (a call's argument, a collection
+   item, a dropped form, a recur feed of a boxed slot) · :r the frame's result, whose box is the call shape's (ruling
+   (ii), Q10: no bound counts it). m :raw the rung body, :boxed the body a failed guard runs (no local is a rung long).
+   rl: which locals are rung longs (index 0 the innermost); rs: the innermost loop's slots, which are"
+  [e pos m rl rs]
+  (case (nth e 0 nil)
+    :lit (if (and (= pos :v) (long-lit? e)) (boxed e) e)
+    :loc (if (and (= pos :v) (rung? e rl)) (boxed e) e)
+    (:prim :primRaw)
+    (let [[_ op args] e]
+      (cond
+        (contains? bit-ops op) (let [r [:primRaw op (mapv (fn [a] (operand a m rl rs)) args)]]
+                                 (if (= pos :v) (boxed r) r))
+        (= op :count) (let [r [:primRaw op (marks args :v m rl rs)]] (if (= pos :v) (boxed r) r))
+        (and (= pos :c) (or (rung? e rl) (test? e rl))) [:primRaw op (marks args :c m rl rs)]
+        ;; the num-* row's call: its operands are values, its long answer boxed — but for the frame's result, whose
+        ;; box is the call shape's
+        (= pos :r) [:primRaw op (marks args :v m rl rs)]
+        :else [:prim op (marks args :v m rl rs)]))
+    :let1 (let [init (nth e 1)
+                r? (and (= m :raw) (rung? init rl))]
+            [:let1 (mark init (if r? :c :v) m rl rs) (mark (nth e 2) pos m (cons r? rl) rs)])
+    :if1 [:if1 (mark (nth e 1) :c m rl rs) (mark (nth e 2) pos m rl rs)
+          (mark (nth e 3) pos m rl rs)]
+    :seq2 [:seq2 (mark (nth e 1) :v m rl rs) (mark (nth e 2) pos m rl rs)]
+    :loop1 (let [inits (nth e 1)
+                 slots (mapv (fn [i] (and (= m :raw) (rung? i rl))) inits)
+                 rl2 (into (apply list rl) slots)]
+             [:loop1 (mapv (fn [i s] (mark i (if s :c :v) m rl rs)) inits slots) (mark (nth e 2) pos m rl2 slots)])
+    :recur1 [:recur1 (vec (map-indexed (fn [j a] (mark a (if (true? (nth rs j false)) :c :v) m rl rs)) (nth e 1)))]
+    :app [:app (mark (nth e 1) :v m rl rs) (marks (nth e 2) :v m rl rs)]
+    :throw1 [:throw1 (mark (nth e 1) :v m rl rs)]
+    :try1 [:try1 (mark (nth e 1) :v m rl rs) (mark (nth e 2) :v m rl rs)]
+    :host [:host (nth e 1) (nth e 2) (marks (nth e 3) :v m rl rs)]
+    :evalf [:evalf (mark (nth e 1) :v m rl rs)]
+    :resolve [:resolve (mark (nth e 1) :v m rl rs)]
+    :cast [:cast (nth e 1) (mark (nth e 2) :v m rl rs)]
     e))
 
+(declare guards)
+
+(defn- guards-all [es pos d n] (reduce into #{} (map (fn [e] (guards e pos d n)) es)))
+
+(defn- guards
+  "the parameters the rung guards (jit_wasm.vs, the parameter edge): those it reads unboxed where it pays — a direct
+   operand of a rung op or a fused test at a position it consumes, or the whole init of a loop binding. As each
+   parameter's index at the body's root. d: the locals bound since the root; n: the parameters"
+  [e pos d n]
+  (let [param (fn [a] (when (= :loc (nth a 0 nil))
+                        (let [j (- (nth a 1) d)] (when (and (>= j 0) (< j n)) j))))]
+    (case (nth e 0 nil)
+      (:prim :primRaw) (let [[_ op args] e
+                             rung-op? (or (contains? arith-ops op) (contains? test-ops op) (contains? bit-ops op))
+                             c? (and (= pos :c) rung-op?)]
+                         (into (if c? (set (keep param args)) #{}) (guards-all args (if c? :c :v) d n)))
+      :let1 (into (guards (nth e 1) :c d n) (guards (nth e 2) pos (inc d) n))
+      :if1 (into (guards (nth e 1) :c d n) (guards-all [(nth e 2) (nth e 3)] pos d n))
+      :seq2 (into (guards (nth e 1) :v d n) (guards (nth e 2) pos d n))
+      :loop1 (let [inits (nth e 1)]
+               (into (into (set (keep param inits)) (guards-all inits :c d n))
+                     (guards (nth e 2) pos (+ d (count inits)) n)))
+      :recur1 (guards-all (nth e 1) :c d n)
+      :app (into (guards (nth e 1) :v d n) (guards-all (nth e 2) :v d n))
+      :try1 (guards-all [(nth e 1) (nth e 2)] :v d n)
+      (:throw1 :evalf :resolve) (guards (nth e 1) :v d n)
+      :host (guards-all (nth e 3) :v d n)
+      :cast (guards (nth e 2) :v d n)
+      #{})))
+
+(defn- frame
+  "a code body of n parameters as the rung emits it: its rung body; and when the rung guards parameters, their test
+   first (VsM.evCast 2: an INT32 box passes, jit_wasm.vs w5-emit-guard-test-one), each failing one running the boxed
+   body (w5-emit-guarded)"
+  [body n]
+  (let [gs (sort (guards body :r 0 n))
+        rl (mapv (fn [i] (contains? (set gs) i)) (range n))
+        raw (mark body :r :raw rl nil)]
+    (if (empty? gs)
+      raw
+      (let [bx (mark body :r :boxed [] nil)]
+        (reduce (fn [inner i] [:if1 [:cast 2 [:loc i]] inner bx]) raw (reverse gs))))))
+
 (defn- program
-  "the program, its positions marked: each code body and the entry is a frame, whose result is a value position"
+  "the program, each code body and the entry a frame"
   [cx entry]
   (let [s @(:st cx)]
-    {:code (into {} (map (fn [kv] [(key kv) (mark-raw (val kv) false)]) (:code s))) :vars (:vars s) :data (:data s)
-     :entry (mark-raw entry false)}))
+    {:code (into {} (map (fn [kv] [(key kv) (frame (val kv) (get (:arity s) (key kv) 0))]) (:code s)))
+     :vars (:vars s) :data (:data s)
+     :entry (frame entry 0)}))
 
 (defn- translate [cx form]
   (let [x (if (contains? #{"def" "defn" "defn-" "defonce"} (head-name form)) (def-value form) form)

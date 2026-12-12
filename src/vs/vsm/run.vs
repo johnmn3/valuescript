@@ -391,7 +391,7 @@
         (if (= 0 (nth r 0))
           (let [obs (((global M "VsM.observe") heap) v)]
             (if (= 1 (nth obs 0))
-              (assoc base :value (datum-of (nth obs 1)))
+              (assoc base :value (datum-of (nth obs 1)) :raw-long (= 2 (nth v 0)))
               (assoc base :value nil :opaque true)))
           (assoc base :thrown {:class (text (((global M "VsM.thrownClass") heap) v))})))))
 
@@ -411,10 +411,11 @@
      {:prog {:code {id E} :vars {\"ns/name\" V} :data [B …] :entry E} :grant {:caps [..] :constraints [..]}
       :host {\"cap/op\" answer} :fuel n}
    (terms in the short form, vs.vsm.model/term) →
-     {:ans :done :value v :cost {:ops [113] :allocs [16] :holds :drops :frees :live :peak :scopes} :trace [event …]}
+     {:ans :done :value v :raw-long b :cost {:ops [113] :allocs [16] :holds :drops :frees :live :peak :scopes} :trace [event …]}
      {:ans :done :thrown {:class \"…\"} :cost … :trace …}
      {:ans :stuck :class \"…\" :trace …}   {:ans :noclaim :why \"…\" :trace …}   {:ans :timeout :trace …}
-   :value is what VsM.observe reads; a value it cannot read (a fn, a cell) is :value nil :opaque true"
+   :value is what VsM.observe reads; a value it cannot read (a fn, a cell) is :value nil :opaque true. :raw-long: the
+   answer is a raw VsM.V.vlong (a frame's result the rung computed raw, which the call shape boxes)"
   [{:keys [prog grant host fuel]}]
   (let [M (vsm-machine)
         args [(value M (m/prog-term prog))

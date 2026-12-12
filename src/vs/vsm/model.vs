@@ -76,6 +76,11 @@
       (zero a)
       ((succ k) (if (Nat.beq b 0) a (rec k b (Nat.mod a b)))))
     (def VsM.gcd [a Nat, b Nat] Nat (VsM.gcdN (Nat.succ b) a b))
+    ;; the decimal digits of m (1 for 0); the fuel m is past them
+    (defrec VsM.decLenN [] (fuel Nat) [m Nat] Nat
+      (zero 1)
+      ((succ k) (if (VsM.lt m 10) 1 (Nat.succ (rec k (Nat.div m 10))))))
+    (def VsM.decLen [m Nat] Nat (VsM.decLenN m m))
     ;; a bit operation on the low n binary digits
     (defrec VsM.bitwise [f (=> Bool Bool Bool)] (n Nat) [a Nat, b Nat] Nat
       (zero 0)
@@ -268,6 +273,11 @@
       (cond (Nat.ble n 4) 0 (Nat.ble n 8) 1 (Nat.ble n 16) 2 (Nat.ble n 32) 3 (Nat.ble n 64) 4 (Nat.ble n 128) 5
             (Nat.ble n 288) 6 (Nat.ble n 576) 7 (Nat.ble n 832) 8 (Nat.ble n 1088) 9 (Nat.ble n 1600) 10
             (Nat.ble n 2112) 11 (Nat.ble n 3200) 12 (Nat.ble n 4224) 13 (Nat.ble n 10240) 14 :else 15))
+    ;; an exact number's text (numtower.vs): a BIGINT its signed decimal, a RATIO `n NUL d`, a BIGDEC its unscaled
+    ;; digits NUL its scale
+    (def VsM.Int.decLen [i Int] Nat (Nat.add (if (VsM.Int.isNeg i) 1 0) (VsM.decLen (VsM.Int.natAbs i))))
+    (def VsM.exactText [kind Nat, n Int, d Int] Nat
+      (match kind (zero (VsM.Int.decLen n)) ((succ j) (Nat.add (VsM.Int.decLen n) (Nat.succ (VsM.Int.decLen d))))))
     ;; a block's bytes. A number box is 32 B (program_runtime.vs mk_lng, runtime_box_f64); a closure is 24 B and 4 B a
     ;; capture (closures.vs clo_new). The other kinds are a FIRST READING — a 16 B header and 4 B a slot — NOT
     ;; VERIFIED until the differential pins them (§3 step 6)
@@ -276,7 +286,7 @@
         ((bstr s) (Nat.add 16 (VsM.len s)))
         ((bbin bytes) (Nat.add 16 (VsM.len bytes)))
         ((bbox v) 32)
-        ((bexact kind n d) 32)
+        ((bexact kind n d) (Nat.add 24 (VsM.exactText kind n d)))
         ((bvec items) (Nat.add 16 (Nat.mul 4 (VsM.len items))))
         ((bmap array entries) (Nat.add 16 (Nat.mul 8 (VsM.len entries))))
         ((bset items) (Nat.add 16 (Nat.mul 4 (VsM.len items))))
@@ -289,9 +299,14 @@
         ((btrans kind live items) (Nat.add 16 (Nat.mul 4 (VsM.len items))))
         ((bstruct type fields) (Nat.add 16 (Nat.mul 4 (VsM.len fields))))
         ((breduced v) 32)))
+    ;; a block's class: an exact number's is numtower.vs nt_alloc's (64 B or less a class-4 block), every other one's
+    ;; its size's
+    (def VsM.classOf [b VsM.B] Nat
+      (match b
+        ((bexact kind n d) (if (Nat.ble (VsM.sizeOf b) 64) 4 (VsM.sizeClass (VsM.sizeOf b))))
+        (_ (VsM.sizeClass (VsM.sizeOf b)))))
     ;; the classes a block's build allocates
-    (def VsM.layout [b VsM.B] (List Nat) [(VsM.sizeClass (VsM.sizeOf b))])
-    (def VsM.classOf [b VsM.B] Nat (VsM.sizeClass (VsM.sizeOf b)))
+    (def VsM.layout [b VsM.B] (List Nat) [(VsM.classOf b)])
 
     (def VsM.Cost.zero [] VsM.Cost (VsM.Cost.mk (VsM.zeros 113) (VsM.zeros 16) 0 0 0 0 0 0))
     (def VsM.Cost.alloc [c VsM.Cost, cls (List Nat)] VsM.Cost
@@ -791,6 +806,52 @@
         (if (VsM.and long? (VsM.inLong (VsM.ratNum n d))) (VsM.retLong s (VsM.ratNum n d)) (VsM.retBig s (VsM.ratNum n d)))
         (VsM.retBlock s (VsM.B.bexact 1 (VsM.ratNum n d) (Int.ofNat (VsM.ratDen n d))))))
 
+    ;; numtower.vs's staging, block by block, each class 4 (nt_alloc takes a class-4 block for 64 B or less, and a
+    ;; long's digits are 20 or fewer). bi_qr on magnitudes a, b: its two staging blocks, dm_divmod's scratch unless
+    ;; a < b, and its answer — all but the answer freed before it returns
+    (def VsM.qrAllocs [a Nat, b Nat] Nat (if (VsM.lt a b) 3 4))
+    (def VsM.qrFrees [a Nat, b Nat] Nat (if (VsM.lt a b) 2 3))
+    ;; bi_gcd's loop on a, b: a bi_qr (the remainder) a step until b is 0. The fuel b + 1 is past the steps (b falls)
+    (defrec VsM.gcdAllocsN [] (fuel Nat) [a Nat, b Nat] Nat
+      (zero 0)
+      ((succ k) (if (Nat.beq b 0) 0 (Nat.add (VsM.qrAllocs a b) (rec k b (Nat.mod a b))))))
+    (defrec VsM.gcdFreesN [] (fuel Nat) [a Nat, b Nat] Nat
+      (zero 0)
+      ((succ k) (if (Nat.beq b 0) 0 (Nat.add (VsM.qrFrees a b) (rec k b (Nat.mod a b))))))
+    ;; rat_make over n / d (d not 0) but its answer: bi_gcd's bi_abs of each negative and its loop, the bi_qr of each
+    ;; by the gcd
+    (def VsM.ratMakeAllocs [n Int, d Int] Nat
+      (Nat.add (Nat.add (if (VsM.Int.isNeg n) 1 0) (if (VsM.Int.isNeg d) 1 0))
+        (Nat.add (VsM.gcdAllocsN (Nat.succ (VsM.Int.natAbs d)) (VsM.Int.natAbs n) (VsM.Int.natAbs d))
+          (Nat.add (VsM.qrAllocs (VsM.Int.natAbs n) (VsM.gcd (VsM.Int.natAbs n) (VsM.Int.natAbs d)))
+                   (VsM.qrAllocs (VsM.Int.natAbs d) (VsM.gcd (VsM.Int.natAbs n) (VsM.Int.natAbs d)))))))
+    (def VsM.ratMakeFrees [n Int, d Int] Nat
+      (Nat.add (VsM.gcdFreesN (Nat.succ (VsM.Int.natAbs d)) (VsM.Int.natAbs n) (VsM.Int.natAbs d))
+        (Nat.add (VsM.qrFrees (VsM.Int.natAbs n) (VsM.gcd (VsM.Int.natAbs n) (VsM.Int.natAbs d)))
+                 (VsM.qrFrees (VsM.Int.natAbs d) (VsM.gcd (VsM.Int.natAbs n) (VsM.Int.natAbs d))))))
+    (defrec VsM.reps [] (n Nat) [x Nat] (List Nat) (zero List.nil) ((succ k) (List.cons x (rec k x))))
+    ;; n blocks of class cls a kernel routine allocates, f of them freed before it returns: none of them a value
+    (def VsM.S.stage [s VsM.S, cls Nat, n Nat, f Nat] VsM.S
+      (match s ((mk H c tr) (VsM.S.mk H (VsM.Cost.free (VsM.Cost.alloc c (VsM.reps n cls)) f) tr))))
+    (def VsM.isMinL [i Int] Bool (VsM.Int.eq i (Int.negSucc 9223372036854775807N)))
+    ;; `/` of two longs as program_runtime.vs n_div runs it: reduced by their i64 gcd, the sign on the numerator — a
+    ;; whole quotient a long; else the reduced terms as BIGINTs (bign_of_i64) and rat_make over them, whose answer is
+    ;; the RATIO. A MIN operand skips the i64 reduction: rat_make over the operands themselves, a whole answer its
+    ;; BigInt, a long when it fits (bi_small; the BigInt is staging then)
+    (def VsM.divLongs [s VsM.S, i Int, j Int] VsM.Res
+      (if (VsM.or (VsM.isMinL i) (VsM.isMinL j))
+        (if (Nat.beq (VsM.ratDen i j) 1)
+          (if (VsM.inLong (VsM.ratNum i j))
+            (VsM.retLong (VsM.S.stage s 4 (Nat.add 3 (VsM.ratMakeAllocs i j)) (VsM.ratMakeFrees i j)) (VsM.ratNum i j))
+            (VsM.retBig (VsM.S.stage s 4 (Nat.add 2 (VsM.ratMakeAllocs i j)) (VsM.ratMakeFrees i j)) (VsM.ratNum i j)))
+          (VsM.retBlock (VsM.S.stage s 4 (Nat.add 2 (VsM.ratMakeAllocs i j)) (VsM.ratMakeFrees i j))
+                        (VsM.B.bexact 1 (VsM.ratNum i j) (Int.ofNat (VsM.ratDen i j)))))
+        (if (Nat.beq (VsM.ratDen i j) 1)
+          (VsM.retLong s (VsM.ratNum i j))
+          (VsM.retBlock (VsM.S.stage s 4 (Nat.add 2 (VsM.ratMakeAllocs (VsM.ratNum i j) (Int.ofNat (VsM.ratDen i j))))
+                                     (VsM.ratMakeFrees (VsM.ratNum i j) (Int.ofNat (VsM.ratDen i j))))
+                        (VsM.B.bexact 1 (VsM.ratNum i j) (Int.ofNat (VsM.ratDen i j)))))))
+
     (inductive VsM.Ar [] (add) (sub) (mul))
     (def VsM.Ar.int [o VsM.Ar, a Int, b Int] Int
       (match o (add (VsM.Int.add a b)) (sub (VsM.Int.sub a b)) (mul (VsM.Int.mul a b))))
@@ -858,7 +919,7 @@
       (match a
         ((long i)
          (match b
-           ((long j) (if (VsM.Int.eq j 0) (VsM.throw s "ArithmeticException") (VsM.retRat s i j true)))
+           ((long j) (if (VsM.Int.eq j 0) (VsM.throw s "ArithmeticException") (VsM.divLongs s i j)))
            ((dbl y) (VsM.retDouble s (VsM.F.div (VsM.F.ofInt i) y)))
            ((big n) (if (VsM.Int.eq n 0) (VsM.throw s "ArithmeticException") (VsM.retRat s i n false)))
            ((ratio n d) (VsM.retRat s (VsM.Int.mul i d) n false))
@@ -1368,8 +1429,40 @@
            (none (VsM.Res.noclaim "host" (VsM.S.emit s (VsM.Ev.host cap op ds))))
            ((some d) (VsM.Res.ofProd (VsM.inject d (VsM.S.emit s (VsM.Ev.host cap op ds)))))))))
     ;; the checked `Any` boundary: type 0 is any; the other codes are unit 1's and have no rule yet
+    ;; the rung's reading of longs (jit_wasm.vs): an INT32 box holds a long in i32 range
+    (def VsM.inI32 [i Int] Bool (match i ((ofNat n) (VsM.lt n 2147483648N)) ((negSucc n) (VsM.lt n 2147483648N))))
+    (def VsM.int32P [H VsM.Heap, v VsM.V] Bool (match (VsM.numOf H v) ((long i) (VsM.inI32 i)) (_ false)))
+    (def VsM.s32 [m Nat] Int (if (VsM.lt m 2147483648N) (Int.ofNat m) (Int.negSucc (Nat.sub 4294967295N m))))
+    (def VsM.hi32 [i Int] Int (VsM.shr64 i (Int.ofNat 32)))
+    (def VsM.lo32 [i Int] Int (VsM.s32 (Nat.mod (VsM.u64 i) 4294967296N)))
+    ;; the rung's boxing of a raw long where a value is needed: an INT32 box in i32 range (box-i32), past it
+    ;; vs.core/rt-lng-bits over its two words, each an INT32 box first, and the long's own box
+    (def VsM.boxRaw [s VsM.S, i Int] (Prod VsM.V VsM.S)
+      (if (VsM.inI32 i)
+        (VsM.mkLong s i)
+        (match (VsM.mkLong s (VsM.hi32 i))
+          ((mk w1 s1) (match (VsM.mkLong s1 (VsM.lo32 i)) ((mk w2 s2) (VsM.mkLong s2 i)))))))
+    ;; THE BIT DOOR (jit_wasm.vs w5-emit-rung-bit-door): an operand the rung does not class, when it is a Long past
+    ;; i32, is read through the num-bnot row, whose answer is boxed; the operand itself goes on
+    (def VsM.door [s VsM.S, v VsM.V] VsM.Res
+      (match (VsM.numOf (VsM.S.heap s) v)
+        ((long i) (if (VsM.inI32 i) (VsM.Res.ok v s) (match (VsM.mkLong s (VsM.not64 i)) ((mk w s1) (VsM.Res.ok v s1)))))
+        (_ (VsM.Res.ok v s))))
+    ;; a cast the translator writes for the rung (vs.vsm.translate/frame): 0 none · 1 THE BIT DOOR · 2 the guard's test of
+    ;; a parameter (w5-emit-guard-test-one: an INT32 box passes) · 3 the boxing of a raw long; another makes no claim
     (def VsM.evCast [t Nat, v VsM.V, s VsM.S] VsM.Res
-      (match t (zero (VsM.Res.ok v s)) ((succ j) (VsM.Res.noclaim "cast" s))))])
+      (match t
+        (zero (VsM.Res.ok v s))
+        ((succ t1)
+         (match t1
+           (zero (VsM.door s v))
+           ((succ t2)
+            (match t2
+              (zero (VsM.Res.ok (VsM.V.vbool (VsM.int32P (VsM.S.heap s) v)) s))
+              ((succ t3)
+               (match t3
+                 (zero (match v ((vlong i) (VsM.Res.ofProd (VsM.boxRaw s i))) (_ (VsM.Res.ok v s))))
+                 ((succ t4) (VsM.Res.noclaim "cast" s))))))))))])
 
 (def step-decl
   '(def VsM.step [p VsM.Prog, g VsM.Grant, h VsM.Host, sc VsM.Sched, ih VsM.EvalFn, env (List VsM.V), e VsM.E, s VsM.S]

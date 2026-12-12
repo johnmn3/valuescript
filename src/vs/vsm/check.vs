@@ -16,7 +16,9 @@
      :resource   the model's run itself failed (the runner's stack), or VS ran out of a resource
      :model-bug  anything else
    Then, for :agree and :throws, the cost verdict: :cost-bug when a measured class count (classes 0-14) is above the
-   model's count plus the scope allowance for the scopes the model opened. The model's cost is an upper bound.
+   model's count plus the scope allowance for the scopes the model opened, plus — when the model's answer is a raw
+   long — the call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it). The model's cost is an upper
+   bound.
 
    (check-rows rows) → {:rows :agree :throws :no-claim :model-bug :cost-bug :resource :calls
                         :model-bugs [detail …] :cost-bugs [detail …] :over-no-claim [row index …]
@@ -197,6 +199,19 @@
         (swap! measured assoc :allowance a)
         a)))
 
+(defn- in-perm? [i] (and (>= i -1024) (<= i 65535)))
+(defn- in-i32? [i] (and (>= i -2147483648) (<= i 2147483647)))
+(defn- lo32 [i] (let [u (bit-and i 4294967295)] (if (>= u 2147483648) (- u 4294967296) u)))
+
+(defn shape-boxes
+  "the class-3 blocks the call shape may take to box a frame's raw long answer i: none in the permanent range; one in
+   i32 range (box-i32); past it vs.core/rt-lng-bits over its two words, each an INT32 box first, and the long's own box
+   (the rung body, jit_wasm.vs) — the boxed body's row call takes one"
+  [i]
+  (cond (in-perm? i) 0
+        (in-i32? i) 1
+        :else (+ 1 (if (in-perm? (bit-shift-right i 32)) 0 1) (if (in-perm? (lo32 i)) 0 1))))
+
 (defn- cost-verdict
   "nil, or the detail of a cost bug: the classes where the measured count is above the model's bound"
   [mo ob]
@@ -204,10 +219,11 @@
         allow (scope-allowance)
         scopes (or (:scopes (:cost mo)) 0)
         model (:allocs (:cost mo))
+        shape (if (and (:raw-long mo) (integer? (:value mo))) (shape-boxes (:value mo)) 0)
         got (minus (:allocs ob) base)
-        over (filterv (fn [c] (> (nth got c) (+ (nth model c) (* scopes (nth allow c))))) (range 15))]
+        over (filterv (fn [c] (> (nth got c) (+ (nth model c) (* scopes (nth allow c)) (if (= c 3) shape 0)))) (range 15))]
     (when (seq over)
-      {:classes over :measured got :model model :scopes scopes})))
+      {:classes over :measured got :model model :scopes scopes :shape shape})))
 
 ;; ── the check ────────────────────────────────────────────────────────────────────────────────────────────────────────
 

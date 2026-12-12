@@ -101,6 +101,31 @@
     (is (pos? (allocs r)) "a Ratio is a block (bexact)"))
   (is (= 2 (:value (run (prim :div (lng 4) (lng 2))))) "an exact division is a long"))
 
+(deftest long-division-charges-n-div
+  ;; program_runtime.vs n_div and numtower.vs rat_make, block by block (VsM.divLongs): the measured class-4 counts of
+  ;; `/` over two longs, the Ratio included (2026-12-12, vs.memstat/lap! through vs.vsm.observe)
+  (doseq [[i j n] [[7 2 19] [1 -1025 19] [-1 -1024 18] [2 65535 22] [7 65536 26]
+                   [-9223372036854775808 -7 21] [65536 -9223372036854775808 19]]]
+    (let [r (run (prim :div (lng i) (lng j)))]
+      (is (= (/ i j) (:value r)))
+      (is (= n (nth (get-in r [:cost :allocs]) 4)) (str "(/ " i " " j ")")))))
+
+(deftest the-rung-casts
+  ;; vs.vsm.translate/frame's casts (VsM.evCast): 1 THE BIT DOOR, 2 the guard's INT32 test, 3 the rung's boxing
+  (is (= 0 (allocs (run [:cast 1 (lng -7)]))) "an i32 operand passes the door free")
+  (let [r (run [:cast 1 (lng 2147483648)])]
+    (is (= 2147483648 (:value r)) "the door hands the operand on")
+    (is (= 1 (allocs r)) "past i32, num-bnot's answer is boxed"))
+  (is (true? (:value (run [:cast 2 (lng 2147483647)]))))
+  (is (false? (:value (run [:cast 2 (lng 2147483648)]))))
+  (is (true? (:value (run [:cast 2 (prim :add (lng 65535) (lng 1))]))) "a boxed long in i32 range passes")
+  (is (= 0 (allocs (run [:cast 3 (lng 65535)]))))
+  (is (= 1 (allocs (run [:cast 3 (lng 65536)]))) "box-i32")
+  (is (= 2 (allocs (run [:cast 3 (lng 2147483648)]))) "rt-lng-bits: hi 0 is permanent, lo -2^31 is boxed, then the long")
+  (is (= 2 (allocs (run [:cast 3 (lng 1420469498205)]))) "hi 330 is permanent, lo -1164676771 is boxed")
+  (is (= 3 (allocs (run [:cast 3 (lng 1152921504606946975)]))) "2^60 + 99999: hi 2^28 and lo 99999 both boxed")
+  (is (= 2 (allocs (run [:cast 3 (lng 9007199254740992)]))) "2^53: hi 2^21 boxed, lo 0 permanent"))
+
 (deftest promoting-add-is-a-bigint
   ;; +' is Clojure's: it promotes past the long range instead of wrapping
   (let [r (run (prim :add-promoting (lng 9223372036854775807) (lng 1)))]
