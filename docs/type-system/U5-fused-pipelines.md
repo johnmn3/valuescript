@@ -945,20 +945,25 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
     second is the universe re-mint, and units 1, 2, 5 and N go on that one.
   - So on the first move this branch merges main and builds nothing. On the second it merges main and links.
 - **Consumers, in order, on the pair.**
-  1. The u5 red tests: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v`, with the runner pointed at the
-     probe pair; how it is pointed is read before the run.
+  0. **The probe pair.** `--link <work>` without `--land` stops at `<work>/link/byform.wasm` (vs-build.vs 1682–1683).
+     Installing it is `--land`, the coordinator's. A run is pointed at it by `VALUESCRIPT_PATH`, the front's override
+     of the builder artifact (src/vs/main/build.vs 70–72). Unit 4 ran its probe pair this way
+     (docs/receipts/2026-12-11-ir-meta-set/README.md 51).
+  1. The u5 red tests:
+     `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs test -v`.
      - Expected to turn: each step's "Should turn" rows above.
      - Expected to stay red until unit 1 §7 Q4: `u5_certificate_test.vs` c-vec `:vec`, c-vec-map `:source-count` and
        c-map `:map-kv`.
      - The expected values of the rows marked "the JVM re-check" are JVM Clojure 1.12.0's (above), so no re-check is
        left before they move.
   2. The parallel policy, measured on the pair as the operator ruled:
-     `bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs` (§8 above, "The instrument").
+     `VALUESCRIPT_PATH=<work>/link/byform.wasm bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs`
+     (§8 above, "The instrument").
   3. The cost of describing every site, now that step 8 does it on every compile: the harvest's compile time of
      `analyzer.vs` against the coordinator's 9:57 PM ET whole-file harvest on 3282935ca5c's pair. Measured, not
      estimated.
   4. The certificate lines, end to end: session-start's harvest of ONE fused file into a scratch records root, with
-     `--builder` this probe pair's `valuescript.wasm` (session-start.vs 35). It reads back the file's records'
+     `--builder <work>/link/byform.wasm` (session-start.vs 35). It reads back the file's records'
      `pipeline` lines (`vs.toolchain.records/pipeline-lines`). This is the done bar's "each fused site writes its
      certificate" seen before the landing. Unit 7's record check (TS-U5.6) stays the gate.
 - **A change found after the build starts** waits for the next build unless the build is stopped and restarted
