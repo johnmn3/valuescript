@@ -116,3 +116,37 @@ Two costs the coordinator should weigh before choosing when to run it:
   2026-12-09. A refreeze empties the chain, so the move costs nothing there.
 - `RELEASE.edn` is rewritten by every cut on main. The move belongs in the landing, not on this branch; this branch
   leaves `release/` untouched.
+
+## The table's regeneration tool
+
+`toolchain/caps-table.vs` was committed unrun in `3a17d0cc2`. Its first run, 7:00 PM ET, failed before any work:
+`RUN-TRIP form 206 throw {:vs-type "java.lang.RuntimeException", :message "No such namespace: System"}`, exit 1. The
+file carries no `{:vs/lang true}`, and under `vs run` a bare `System/exit` is then an unknown alias. `9eb6406c8` requires
+`System` by name, as `toolchain/recognize-wasm.vs` does. Run on that commit, 7:09–7:14 PM ET, from the tree's root:
+
+```
+bin/vs run toolchain/caps-table.vs check                  (the block as committed)
+CAPS-TABLE: OK
+
+bin/vs run toolchain/caps-table.vs check                  (one row, "System/getenv", deleted from the block)
+CAPS-TABLE: kernel-labels is stale against the kernel ports (regenerate the KERNEL-TABLE block with table-text): ["\"System/getenv\""]
+
+bin/vs run toolchain/caps-table.vs write
+CAPS-TABLE: wrote src/vs/toolchain/caps.vs
+CAPS-TABLE: OK
+
+bin/vs run toolchain/caps-table.vs write                  (the block current)
+CAPS-TABLE: the block is current
+CAPS-TABLE: OK
+
+bin/vs run toolchain/caps-table.vs nope
+usage: caps-table check|write|print, from the tree's root (see the ns doc)
+```
+
+Exits 0, 1, 0, 0, 2. After the first `write`, `git diff --quiet src/vs/toolchain/caps.vs` passed: the tool restored
+the deleted row byte for byte. Wall 2m11s and 1m48s for the two runs that compiled, 21 s, 21 s and 12 s for the rest.
+
+One cost met on the way: the row was deleted while the tree's committed `cap.vs` (step 2, a front source) was newer
+than the installed front. On a clean tree the launcher runs the installed front; on that dirty tree it printed
+`vs: the front's sources changed; rebuilding it` and the run took 5m30s. A lane that edits a front source pays that
+once, at its first run on a dirty tree.
