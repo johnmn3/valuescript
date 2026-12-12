@@ -73,3 +73,32 @@ holds:
 - Its accepted store asserted `(= 2 (pure-b))`, a call compiled before an `eval` unit's store. By the documented limit
   that call keeps the old body even once both defects are fixed. It now reads the Var's root, which waits only on the
   defect above.
+
+## The fix (2026-12-12, unit 4 by the coordinator's 8:07 AM ET assignment)
+
+The producer is in the ledger, `docs/type-system/U4-capabilities.md` §3.1, along with the change list frozen before the
+edit (b6fee6413). In eval, `(var x)` of a file def answered the session's mark. `src/vs/repl/eval.vs` `var-row-value`
+reached the program's Var only when the session mirrors defs, and it spelled a current-namespace mark bare. The fifth
+probe, `avr_mark_test.vs`, confirmed this before the edit: it passed 59 of 63, so eval's `(var avr-mark-test/pure-b)`
+was a symbol printing `#'pure-b`.
+
+The fix is 20414fa9d:
+- `var-row-value` answers the runtime's own Var (the analyzer's `rt-var-of` / `rt-var-of-fn` row) for a name the
+  compiled program holds and the session does not.
+- `session.vs` `with-redefs-fn` sends a real Var's key to core's `with-redefs-fn`.
+- The pin is `test/vs/eval_store_test.vs`.
+
+**After**: the same pair, eval.vs `60b11d121250`, session.vs `162a856c8e3b`, 8:40:02–8:46:19 AM ET.
+
+| file | before | after | read |
+|---|---|---|---|
+| `test/vs/eval_store_test.vs` (the pin) | 3 passed, 7 failed | **10 passed, 0 failed** | |
+| `avr_repl_test.vs` | 145 | 147 | eval's store now moves the root (weight 2) |
+| `avr_plain_test.vs` | 144 | 144 | unchanged: plain mode's eval does not return non-nil |
+| `avr_eval_test.vs` | 1 | 55 = 32+16+4+2+1 | eval reads the root, eval calls the name, the file's deref reads it, eval's Var is the file's |
+| `avr_one_eval_test.vs` | 12 | 15, all | the store and the deref in one eval form |
+| `avr_mark_test.vs` | 59 | 28 = 16+8+4 | eval's `(var …)` is no longer a mark (weight 1 off) and prints `#'avr-mark-test/pure-b` (4); after the store an eval call answers 2, not 1 (32 off) |
+
+What still reads 1 after an eval'd store is a direct call compiled in the file: `(pure-b)` and `(caller-b)`, weights 4
+and 8 of `avr_repl`, and weight 8 of `avr_eval`. That is the direct link the coordinator ruled a defect at 7:46 AM ET;
+unit 7 owns the fix. A same-unit store shows the same (weights 32 and 64). Neither is this unit's.
