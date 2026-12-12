@@ -2110,3 +2110,23 @@ edited forms (`eo-call-unk`, `eo-hof-call`, `eo-list`, `eo-update-call`, `eo-use
 - The dev image runs the section as session code, where neither assoc traps. So this check shows only that the
   change changes no answer. Whether the traps are gone as member code is measured only in a linked pair: it is on
   the probe pair's change list.
+
+## 41. The harvest after the member-code changes
+
+**The change list**, written before the build (rule 22). These are the analyzer.vs forms changed since the records
+of `6fc9adf12`, each checked in r31 (§40):
+- `8c3511e49`: the new `eo-vset` and the thirteen vector assocs that call it;
+- `f76dce1f3`: `eo-infer-source` and `eo-binding-classes`.
+
+Nothing else was pending.
+
+**The build.** `bin/vs build` ran alone, in the background, with a log, 7:04:27–7:19:01 AM ET (14:34 of wall clock),
+rc 0, on tree `ea0c04b67`.
+- `VS-BUILD stale set: 15 records in 1 files` (src/vs/analyzer.vs);
+- `HARVEST: src/vs/analyzer.vs · minter 95a011effe3a3f6b · stale 0`;
+- `VS-BUILD RECORDS-CHECK: definitions 19648 · stale 0 · doubled 0 · layout value 13793 c`.
+
+There is one definition more than at `6fc9adf12` (19,647): `eo-vset`. 23 `fn.wasm` changed: 22 rebuilt and
+`eo-vset`'s new one. The rest of the changed records under `records/vs.analyzer/` are callers' stamps.
+
+**The records to land with unit 3's probe pair** are `20dd5200c` on ts/unit-3. They replace `6fc9adf12`.
