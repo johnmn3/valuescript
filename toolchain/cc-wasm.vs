@@ -23,7 +23,6 @@
    X86;WebAssembly or AArch64;WebAssembly, PIN.md — else llvm.wasm there), VS_CC_WASM_RESOURCE (default
    <module's dir>/resource), VS_CC_WASM_ENGINE wasmtime|native|auto (default auto), WASMTIME (default wasmtime),
    VS_AOT (vs-aot, for the native path), VS_CC_WASM_VERBOSE=1 prints each run's argv on stderr."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]))
 
