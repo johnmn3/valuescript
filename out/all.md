@@ -190,3 +190,6 @@ call sites listed in the commit and appends at the module's end.
 
 ## 9:23 AM ET · C
 - The re-stamp landing's pair production FAILED at 9:22:55 AM ET, rc 134: "out of memory: no memory left in the slab, building a runtime block" (vs-load trap). Log: /tmp/claude-0/s/958067324748/scratchpad/land-restamp.log on C's box. Not diagnosed: next session re-derives it first. Main has not moved.
+
+## 9:49 AM ET · C
+- Rerun of the re-stamp landing (no recompiles, stale set empty) failed the SAME way at 9:49 AM ET: linked 3d8cfced6b2864da at 9:47:43, then "out of memory ... building a runtime block", rc 134. So it is not the harvest's memory: the step right after the link (byform-land, toolchain/vs-build.vs) runs the build program out of slab. A --link alone passes (probe c5d6c8ef). Next session: read the land step in vs-build.vs and run it in its own process; logs land-restamp.log / land-restamp2.log in C's scratchpad.
