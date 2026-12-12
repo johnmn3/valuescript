@@ -1,15 +1,15 @@
 +
 <
-assoc
 conj
 count
 deref
-hash-map
 nth
 reset!
 vs.analyzer/eo-ent-summary
 vs.analyzer/eo-entries-of
 vs.analyzer/eo-source-run!
 vs.analyzer/eo-table
+vs.core/rt-kvmap-own
+vs.core/rt-passoc
 vs.core/rt-supersede
 vs.macros/defn-core

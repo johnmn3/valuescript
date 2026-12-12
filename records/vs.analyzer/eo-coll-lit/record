@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-coll-lit
 source src/vs/analyzer.vs
 span sha256:c55817cfe276de12d1e579414870c6f70993f95b62e53f61a637b2467b9de303 891
-module fn fn.wasm sha256:29f7aa7923f037cfa71fcbc5997f2496785a892ea28bd4130c9f7efdc2a70f03 2876 kind=1
+module fn fn.wasm sha256:ac5abe17b855482936b2ee801fb50e809c90eb9b22a80e979c97c96cb9c4be09 2386 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/eo-site"
 leaf fn 2 "lookup-value"
@@ -21,11 +21,8 @@ leaf fn 14 "values-equal"
 leaf fn 15 ""
 leaf fn 16 "vs.analyzer/eo-rk"
 leaf fn 17 "vs.analyzer/eo-key-step"
-leaf fn 18 "?"
-leaf fn 19 "vs.analyzer/eo-rch"
-leaf fn 20 "assoc"
-leaf fn 21 "vs.core/rt-vec-lit"
-inline vs.analyzer/eo-child-add!
+leaf fn 18 "vs.analyzer/eo-child-add!"
+leaf fn 19 "vs.core/rt-vec-lit"
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of

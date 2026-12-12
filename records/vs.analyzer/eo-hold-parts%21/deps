@@ -1,7 +1,6 @@
 +
 <
 =
-assoc
 conj
 count
 deref
@@ -11,4 +10,5 @@ reset!
 vs.analyzer/eo-rooted?
 vs.analyzer/eo-rph
 vs.analyzer/eo-vhas?
+vs.analyzer/eo-vset
 vs.macros/defn-core

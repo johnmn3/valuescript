@@ -1,9 +1,9 @@
 =
-assoc
 conj
 deref
 nth
 reset!
 vs.analyzer/eo-rph
 vs.analyzer/eo-vhas?
+vs.analyzer/eo-vset
 vs.macros/defn-core

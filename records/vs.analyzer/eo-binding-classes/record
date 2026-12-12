@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-binding-classes
 source src/vs/analyzer.vs
-span sha256:cd1ebcda177bde0db11931cfe906ed8cddd39d85c87e9f18045fcb71521322f5 515
-module fn fn.wasm sha256:750d160168ef567ef333f71670c59daaa7e5aeb62ffa12b235cd64aaa07a9fbd 933 kind=1
+span sha256:31b249d18eccdc8c8593b05384b70091acf3d0df9e0c2191924d290267c6ce21 608
+module fn fn.wasm sha256:2ead233062c9392e112b56229c0b59772e393175aee5d1554923fbe2ceaea6a0 961 kind=1
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,10 +10,10 @@ leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/eo-watch"
 leaf fn 5 "vs.analyzer/eo-watch-out"
 leaf fn 6 "vs.analyzer/eo-source-run!"
-leaf fn 7 "hash-map"
+leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "count"
 leaf fn 9 "nth"
 leaf fn 10 "keyword"
-leaf fn 11 "assoc"
+leaf fn 11 "vs.core/rt-passoc"
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

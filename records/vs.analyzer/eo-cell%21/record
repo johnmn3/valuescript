@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-cell!
 source src/vs/analyzer.vs
 span sha256:fc85b796057690cb07315819576ec986bd7bc052c7167dddc774bb3ea0fd0106 1302
-module fn fn.wasm sha256:46f208b20beea17f52546be469f68f6df55319bee039bfb23aef5c4ed688b002 5161 kind=1
+module fn fn.wasm sha256:f2f39a64c9e662b640616f42332e3c7e9b95ea119152f826e956fa7fa42562c0 4443 kind=1
 leaf fn 0 "count"
 leaf fn 1 "r"
 leaf fn 2 "values-equal"
@@ -26,14 +26,12 @@ leaf fn 19 "vs.analyzer/eo-cells"
 leaf fn 20 ":"
 leaf fn 21 "vs.analyzer/eo-sorted-add"
 leaf fn 22 "g:"
-leaf fn 23 "vs.analyzer/eo-rf"
-leaf fn 24 "assoc"
-leaf fn 25 "w"
-leaf fn 26 "vs.analyzer/eo-free"
-leaf fn 27 "f:"
+leaf fn 23 "vs.analyzer/eo-flag!"
+leaf fn 24 "w"
+leaf fn 25 "vs.analyzer/eo-free"
+leaf fn 26 "f:"
 inline vs.analyzer/eo-cell-entry!
 inline vs.analyzer/eo-cell-unt!
-inline vs.analyzer/eo-flag!
 inline vs.analyzer/eo-key-path?
 inline vs.analyzer/eo-label!
 layout value

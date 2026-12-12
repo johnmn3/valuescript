@@ -1,7 +1,7 @@
 <
-assoc
 deref
 nth
 reset!
 vs.analyzer/eo-rm
+vs.analyzer/eo-vset
 vs.macros/defn-core

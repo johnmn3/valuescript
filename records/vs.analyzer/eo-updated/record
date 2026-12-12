@@ -2,23 +2,19 @@ vs-record 1
 name vs.analyzer/eo-updated
 source src/vs/analyzer.vs
 span sha256:dc684cd134342947eb34433c2eb2fe3be10d2470ea15597dcbeb3050300d8350 562
-module fn fn.wasm sha256:cb89b1868519c535bb4925eb03f3a1f668fde5b563407253878b671aa53e366f 5041 kind=1
+module fn fn.wasm sha256:019877ba0e974df6088da40d6e5cd7a7516f24016936f77e0dd13ac540528dc8 4200 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "values-equal"
 leaf fn 3 ""
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "conj"
-leaf fn 6 "vs.analyzer/eo-rf"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "assoc"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.analyzer/eo-rk"
-leaf fn 12 "vs.analyzer/eo-rph"
+leaf fn 6 "vs.analyzer/eo-flag!"
+leaf fn 7 "vs.analyzer/eo-rk"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.analyzer/eo-rph-add!"
 inline vs.analyzer/eo-alt-add
-inline vs.analyzer/eo-flag!
-inline vs.analyzer/eo-rph-add!
 inline vs.analyzer/eo-whole?
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

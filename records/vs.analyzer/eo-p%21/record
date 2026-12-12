@@ -1,13 +1,17 @@
 vs-record 1
 name vs.analyzer/eo-p!
 source src/vs/analyzer.vs
-span sha256:4ffab175f441397e64ec8bec4adc1fc272e14deb892de4a73f6e9aa9525e1a1b 96
-module fn fn.wasm sha256:7d1602d82c8b3bb43cd6297db2be8e5f03bf2432a01a03cc1d4fd8a1a20606d5 531 kind=1
+span sha256:f91964805e18485f76fb288dedde48763fb441200ddd18c1c20c2fecbc26da60 98
+module fn fn.wasm sha256:84a253cb6729a23465ab13fb48cdc7e1d45d9e9a6d43d21439f4dfd0d4a73124 930 kind=1
 leaf fn 0 "vs.analyzer/eo-rp"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "nth"
-leaf fn 4 "assoc"
-leaf fn 5 "reset!"
+leaf fn 4 "count"
+leaf fn 5 "values-equal"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "reset!"
+inline vs.analyzer/eo-vset
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-recur
 source src/vs/analyzer.vs
-span sha256:de42a2e1dacbd0121613076e20907abd01b6df3b855c910a08e28681e0e60743 733
-module fn fn.wasm sha256:88e3317f2363b65ff057d9d40988e4b877df671cb91931f0d7da694368e89af3 3401 kind=1
+span sha256:915adb1fb6a6b2460bbe12a2e75ceeae57235a42232e17b706b3938ae266e4a5 735
+module fn fn.wasm sha256:8e2915a5bb7bdae6c8d16b59607a55b325062ca6879503510f5d8607c8780edd 3740 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-walk"
@@ -15,19 +15,19 @@ leaf fn 8 "count"
 leaf fn 9 "values-equal"
 leaf fn 10 "nth"
 leaf fn 11 "vs.analyzer/eo-join"
-leaf fn 12 "assoc"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/eo-none"
-leaf fn 15 "vs.analyzer/eo-self"
-leaf fn 16 "vs.analyzer/eo-self-ents"
-leaf fn 17 "less-than"
-leaf fn 18 "vs.analyzer/eo-self-used"
-leaf fn 19 "vs.analyzer/eo-fate!"
-leaf fn 20 "vs.core/rt-drop-own"
-leaf fn 21 "vs.analyzer/eo-apply-vals"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/eo-none"
+leaf fn 14 "vs.analyzer/eo-self"
+leaf fn 15 "vs.analyzer/eo-self-ents"
+leaf fn 16 "less-than"
+leaf fn 17 "vs.analyzer/eo-self-used"
+leaf fn 18 "vs.analyzer/eo-fate!"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "vs.analyzer/eo-apply-vals"
 inline vs.analyzer/eo-escape-vals!
 inline vs.analyzer/eo-join-each
 inline vs.analyzer/eo-self-find
 inline vs.analyzer/eo-vals
+inline vs.analyzer/eo-vset
 layout value
 minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

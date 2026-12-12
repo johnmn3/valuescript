@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-class-call
 source src/vs/analyzer.vs
 span sha256:029558903152b84680ac116d7703baf9fbdf6951cd2256d8ce579c61f45861f0 6602
-module fn fn.wasm sha256:bf7bf509333f2404fc4986d37fd449632f6f13c1d03cb70c1680f241691ec337 18504 kind=1
+module fn fn.wasm sha256:a4018044e39ebed266d94807aa8822be78002d35ae8afd9d3f22249b44f6bc22 18114 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -52,24 +52,22 @@ leaf fn 45 "@"
 leaf fn 46 "w"
 leaf fn 47 "vs.analyzer/eo-store!"
 leaf fn 48 "vs.analyzer/eo-swap"
-leaf fn 49 "vs.analyzer/eo-rf"
-leaf fn 50 "assoc"
-leaf fn 51 "vs.core/rt-supersede"
-leaf fn 52 "trampoline"
-leaf fn 53 "vs.analyzer/eo-fnarg!"
-leaf fn 54 "vs.macros/builtin-macro-name?"
-leaf fn 55 "vs.macros/builtin-macro-form?"
-leaf fn 56 "vs.analyzer/lu-mentions?"
-leaf fn 57 "vs.reader-host/sym"
-leaf fn 58 "vs.macros/purity-sym"
-leaf fn 59 "unknown"
-leaf fn 60 "vs.analyzer/f1-core-extra-pure?"
-leaf fn 61 "pure"
-leaf fn 62 "impure"
+leaf fn 49 "vs.analyzer/eo-flag!"
+leaf fn 50 "vs.core/rt-supersede"
+leaf fn 51 "trampoline"
+leaf fn 52 "vs.analyzer/eo-fnarg!"
+leaf fn 53 "vs.macros/builtin-macro-name?"
+leaf fn 54 "vs.macros/builtin-macro-form?"
+leaf fn 55 "vs.analyzer/lu-mentions?"
+leaf fn 56 "vs.reader-host/sym"
+leaf fn 57 "vs.macros/purity-sym"
+leaf fn 58 "unknown"
+leaf fn 59 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 60 "pure"
+leaf fn 61 "impure"
 inline vs.analyzer/eo-all-of
 inline vs.analyzer/eo-args-escape
 inline vs.analyzer/eo-args-read
-inline vs.analyzer/eo-flag!
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-opaque
