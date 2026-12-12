@@ -787,3 +787,60 @@ compile; the section exactly as in the tree, lines 7550–9588, 213 forms, plus 
 **Not done, and blocked.** As §17. reader.vs's 160 left are names this unit has not read (`reader-keyword` 12,
 `rt-char-of-code` 9, `skip-sentinel?` 8, `reader-array?` 8, …) and `make-reader-all` (not a row); core.vs's next
 names are §17's.
+
+## 19. A second batch of core.vs's kernel rows: 17 more, what they move
+
+Source only, as §17 and §18. The top of core.vs's remaining unknown list (§17's after list, core.vs read as
+`vs.core`), each from the body of its `prog:vs.core/` export (program_runtime.vs):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `num-sub`, `num-mul` | `num-sub/2` :4300, `num-mul/2` :4301 → `$n_arith` :3935 (as `num-add`, §17); core.vs's other arities fold the same rows |
+| 1 | `num-lt` | `num-lt/2` :4656 → `$pcmpf` :24651: `box_bool` of a comparison; core.vs's other arities chain it (`num-chain`) |
+| 1 | `num-band` | `num-band/2` :4698 → `$n_bitop` :4682: `mk_lng` of the bits |
+| 1 | `rt-floor-div`, `rt-num` | :29888 (`cpnum` of a floor); :29868 (the number itself, or one made from it: a number in every arm) |
+| 1 | `rt-num?`, `rt-str?`, `rt-text?`, `rt-lazy?` | :30136, :29911, :23638, :29912: `box_bool` of a test |
+| 1 | `rt-seqkind`, `rt-seqn`, `rt-hof-len` | :29968, :29969, :30167: `cbox_i32` of a kind, a count |
+| 1 | `rt-str-find` | :33579 → `$rt_str_find` :33575: the index boxed, or nil |
+| 3 | `rt-accvec` | :29984 → `$accvec` :23786: a new kernel vector of the builder's items, which therefore holds them |
+| 6 | `rt-mksym2` | :33570 → `$mksym2` :22401: a marker string from the two names |
+| 17 | `rt-call0` | :30025 → `$pcall0` :22780: the fn called with nothing |
+
+Not rows, by the rule `num-equals` set in §17 (a body that can run program code is not a row): `rt-str1` (:33460 →
+`$pstr1` :29641, whose last arm, `$cv_prstr` :25498, calls the program's `pr-str` closure; it also answers a string
+argument itself), `rt-write` (:34032 → `$vsprintx`, the same `$cv_prstr` for anything not a string), `rt-items`
+(:29966 → `$pitems` :23682: its argument itself, a lazy seq realized, or the `" vs-jseq"` hook); and `rt-var-set!`
+(:31404, the var table, as `rt-var-find`).
+
+The rows and pins are in `89448bf90` (pushed before this check finished, its message saying so); this section and
+`session-roster96.txt` are the check.
+
+**The session check** (`session-roster96.txt`; one fresh session, 9:44:12–9:52:28 PM ET, rc 0, 496 s, no native
+compile; the section exactly as in the tree, lines 7550–9602, 213 forms, plus §10's shims):
+
+- effect rows 13 deftests / 164 assertions (the roster's 33), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **203 passed, 0 failed**, no E row.
+- the four new assertions were written before the run and held as written: `(vs.core/num-lt a b)` is
+  `effect 2 -` · `own 2 b,b -> scalar`; `(vs.core/rt-accvec b)` is `effect 1 alloc` · `own 1 c -> fresh` (the
+  builder is held by the new vector, as `wrap`'s `x` is by its map); `(vs.core/rt-mksym2 n m)` is `effect 2 alloc`
+  · `own 2 b,b -> fresh`; `(vs.core/rt-call0 f)`'s `:latent` is `#{0}`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 79 → 96 rows | 7,284 → **6,228** | 1,004 → 987 | 2,622 → **2,554** of 2,837 | 203 → **267** |
+| reader.vs, macros.vs, analyzer.vs (§18's) | 160, 172, 4,438: unchanged | | | |
+
+- **Against the expectation** (spec header, written before the run: "about 1,052"): core.vs fell by 1,056. All 17
+  names left the list (distinct 1,004 → 987) and account for 1,052; the other 4 are a net figure — `rt-items`, not a
+  row, reads 51 against 52, and the rest is not printed.
+- The scan's "top" column fell 607 → 574.
+
+**Where core.vs stands.** Of the 6,228 left, the printed top is: `prog-h-throwable` 202 (a forward reference, §17),
+`__vs-strConcat` 133, `aget` 115, `i32` 94, `alength` 77, `kr.runtime_deref` 61 (host and emitter spellings with no
+`prog:` export), `num-equals` 131, `rt-str1` 59, `rt-items` 51, `rt-write` 51 (bodies that run program code),
+`rt-var-find` 120, `rt-var-set!` 75 (the var table), `frame-slot-offset` 75 and the next names (`rt-sym?` 46,
+`type-byte` 44, `rt-set?` 43, `num-ge` 43, …), each 46 or fewer. Every name above 46 calls is now a row or is
+named here with the reason it is not one, except `frame-slot-offset`, whose binding was not read (no `prog:`
+export, no intern.vs row by that spelling). A further batch moves at most 46 calls a row.

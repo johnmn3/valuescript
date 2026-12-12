@@ -86,7 +86,10 @@ names account for 1,052 of them (`num-mul` 77, `rt-seqkind` 76, `rt-hof-len` 75,
 `rt-str?` 69, `rt-num` 66, `rt-str-find` 66, `rt-num?` 63, `rt-mksym2` 57, `num-lt` 56, `rt-text?` 54, `num-band` 54,
 `rt-floor-div` 51, `rt-call0` 49, `num-sub` 48, `rt-lazy?` 47), so the calls fall by about that many, net of what
 the new readings walk. Three names of that list are not rows, by the rule `num-equals` set: a body that can run
-program code (`rt-str1`, `rt-write`, `rt-items`). Measured: §3 step 2.
+program code (`rt-str1`, `rt-write`, `rt-items`). Measured in the dev-image session (receipt §19, 9:44:12–9:52:28
+PM ET): 7,284 → 6,228, a fall of 1,056 (the 17 names' 1,052 and a net 4 elsewhere); entries holding `any` 2,622 →
+2,554 of 2,837, "pure" 203 → 267; the other three files unchanged; the three test files' 203 assertions pass. The
+section is analyzer.vs:7550-9602, so a line this spec cites past :7549 now sits 2,053 lines lower.
 
 ## 0. The unit
 
@@ -487,7 +490,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      projecting "pure" 78 → 181 → 444. macros.vs, twelve → 43: unknown calls 848 → 175, `any` 607 → 435 of 633.
      core.vs read in its own namespace, 43 → 67 (receipt §17): unknown calls 13,894 → 7,284, `any` 2,730 → 2,622
      of 2,837, "pure" 106 → 203; the other three files move by two calls at most (macros.vs 175 → 173). reader.vs,
-     67 → 79 (receipt §18): unknown calls 417 → 160, `any` 77 → 57 of 115; analyzer.vs 4,460 → 4,438.
+     67 → 79 (receipt §18): unknown calls 417 → 160, `any` 77 → 57 of 115; analyzer.vs 4,460 → 4,438. core.vs,
+     79 → 96 (receipt §19): 7,284 → 6,228, `any` 2,622 → 2,554, "pure" 203 → 267.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
@@ -496,9 +500,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        landing, not this unit's.
      - names of a required namespace (`nsc-name`, `nsc-defs-has?`): read from records by step 5's transport.
      - reader.vs's names past its cursor leaves (160 calls, 79 names: `reader-keyword`, `rt-char-of-code`,
-       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`), and core.vs's members past the 24
-       above (1,004 distinct names, 7,284 calls: `num-mul`, `rt-seqkind`, `rt-hof-len`, `rt-seqn`, `rt-accvec`, …;
-       core.vs's entries hold `any` in 2,622 of 2,837). These are open rows; each is declared from its kernel port
+       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`), and core.vs's members past the 41
+       above (987 distinct names, 6,228 calls; past the names receipt §19 lists as not rows, each has 46 calls or
+       fewer: `rt-sym?`, `type-byte`, `rt-set?`, `num-ge`, …; core.vs's entries hold `any` in 2,554 of 2,837). These are open rows; each is declared from its kernel port
        when it is, never from its name (the cursor leaves were: a name says nothing of the cell they move).
 
      The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus
