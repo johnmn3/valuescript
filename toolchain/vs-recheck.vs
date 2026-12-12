@@ -5,7 +5,10 @@
                                    fetches the pinned Lean toolchain and replikativ/ansatz's tools/lean-replay by
                                    commit into the cache home (toolchain/recheck.pin; nothing enters the tree), builds
                                    the tool with lake, and runs Lean's kernel over the export. Prints
-                                     VSM-RECHECK: declarations <n> axioms <names | none> lean accepted <n'> ansatz skipped
+                                     VSM-RECHECK: declarations <n> axioms <names | none> lean accepted <n'> ansatz skipped export <sha256>
+                                   and writes that line to build/vsm/recheck.log (gitignored), where `vs test` reads it:
+                                   a test's module is run without the bridge, so it cannot spawn this verb (§7 Q8),
+                                   and the export's sha256 binds the line to the export the tree's kernel writes now.
                                    Exit 0 iff Lean accepted every exported declaration and no axiom is sorryAx.
                                    --keep <dir> leaves the export at <dir>/vsm.ndjson.
      vs recheck fetch              fetches and builds the pinned checkers, exporting nothing
@@ -16,6 +19,7 @@
    Run by the front (`vs recheck …`) on the native launcher, the bridge on and `/` preopened: its first word the
    tree, then the words above. Exit 0 accepted · 1 a step failed or Lean refused (named) · 2 usage."
   (:require [clojure.string :as str]
+            [vs.base.crypto :as crypto]
             [vs.main.fs :as fs]
             [vs.vsm.export :as x]
             [vs.vsm.kernel :as k]
@@ -47,6 +51,24 @@
     (println (str "recheck: " (:replay f)))
     0))
 
+;; where `vs test` reads the last run's line (vsm_recheck_test.vs lean-accepts-the-export)
+(def log-file "build/vsm/recheck.log")
+
+(defn- recheck-lean! [root f r path keep]
+  (let [axioms (vec (sort (:axioms r)))
+        sha (crypto/sha256-hex (fs/read-text path))
+        l (rc/lean-replay! f path)
+        ok? (and (= 0 (:exit l)) (= (:accepted l) (:declarations r)) (not (contains? (:axioms r) "sorryAx")))
+        line (str "VSM-RECHECK: declarations " (:declarations r) " axioms " (if (empty? axioms) "none" (str/join "," axioms))
+                  " lean accepted " (or (:accepted l) 0) " ansatz skipped export " sha)]
+    (when-not (= 0 (:exit l)) (errln "recheck: Lean refused the export (exit " (:exit l) "):\n" (:out l)))
+    (println line)
+    (fs/mkdirs (str root "/build/vsm"))
+    (when-not (fs/write-file (str root "/" log-file) (str line "\n"))
+      (errln "recheck: could not write " root "/" log-file))
+    (when-not keep (fs/unlink path))
+    (if ok? 0 1)))
+
 (defn- recheck! [root keep]
   (let [env (thms/env)
         ;; everything the kernel accepted: the theorems' closure and the model around them
@@ -57,14 +79,13 @@
         path (str dir "/vsm.ndjson")
         _ (fs/mkdirs dir)
         r (x/write-ndjson! env roots path)
-        axioms (vec (sort (:axioms r)))
-        l (rc/lean-replay! f path)
-        ok? (and (= 0 (:exit l)) (= (:accepted l) (:declarations r)) (not (contains? (:axioms r) "sorryAx")))]
-    (when-not (= 0 (:exit l)) (errln "recheck: Lean refused the export (exit " (:exit l) "):\n" (:out l)))
-    (println (str "VSM-RECHECK: declarations " (:declarations r) " axioms " (if (empty? axioms) "none" (str/join "," axioms))
-                  " lean accepted " (or (:accepted l) 0) " ansatz skipped"))
-    (when-not keep (fs/unlink path))
-    (if ok? 0 1)))
+        same (x/same-env? env r (x/read-ndjson path))]
+    (if-not (:ok? same)
+      (do (errln "recheck: the export does not read back to the kernel's environment: wrote " (:declarations same)
+                 ", read " (:read same) (if (seq (:differ same)) (str ", types differ: " (str/join " " (take 10 (:differ same)))) ""))
+          (when-not keep (fs/unlink path))
+          1)
+      (recheck-lean! root f r path keep))))
 
 (defn- run [args]
   (let [[root & words] args]

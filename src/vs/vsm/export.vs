@@ -14,8 +14,11 @@
    block, written in the order the kernel accepted them (which is a dependency order).
 
    It is a serialization, outside the trust base only in this sense: Lean checks what this file says, so a wrong
-   file is a refusal there or a different statement, which is why §2.7 reads the file back and compares."
+   file is a refusal there or a different statement, which is why §2.7 reads the file back and compares:
+   `read-ndjson` reads a file of this format back into kernel terms, and `same-env?` compares it with the environment,
+   constant for constant."
   (:require [clojure.string :as str]
+            [vs.json :as json]
             [vs.main.fs :as fs]
             [vs.vsm.kernel :as k]))
 
@@ -255,3 +258,80 @@
     (when-not (fs/write-file path (:text r))
       (throw (ex-info (str "vs.vsm.export: cannot write " path) {:path path})))
     (dissoc r :text)))
+
+;; ── the read-back ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- name-of [st i] (if (= 0 i) "" (or (get (:names st) i) (throw (ex-info (str "vs.vsm.export: unknown name id " i) {})))))
+(defn- level-of [st i]
+  (if (= 0 i) [:zero] (or (get (:levels st) i) (throw (ex-info (str "vs.vsm.export: unknown level id " i) {})))))
+(defn- expr-of [st i] (or (get (:exprs st) i) (throw (ex-info (str "vs.vsm.export: unknown term id " i) {}))))
+
+(defn- bi-word [w]
+  (case w "implicit" :implicit "strictImplicit" :strict-implicit "instImplicit" :inst-implicit nil))
+
+(defn- binder [st tag o]
+  (let [n (name-of st (:name o)) ty (expr-of st (:type o)) b (expr-of st (:body o)) bi (bi-word (:binderInfo o))]
+    (if bi [tag n ty b bi] [tag n ty b])))
+
+(defn- read-expr [st o]
+  (cond
+    (contains? o :bvar) [:bvar (:bvar o)]
+    (contains? o :sort) [:sort (level-of st (:sort o))]
+    (contains? o :const) [:const (name-of st (:name (:const o))) (mapv (fn [l] (level-of st l)) (:us (:const o)))]
+    (contains? o :app) [:app (expr-of st (:fn (:app o))) (expr-of st (:arg (:app o)))]
+    (contains? o :lam) (binder st :lam (:lam o))
+    (contains? o :forallE) (binder st :pi (:forallE o))
+    (contains? o :letE) (let [l (:letE o)]
+                          [:let (name-of st (:name l)) (expr-of st (:type l)) (expr-of st (:value l)) (expr-of st (:body l))])
+    (contains? o :natVal) [:nat (let [s (:natVal o)] (or (parse-long s) (bigint s)))]
+    :else (throw (ex-info (str "vs.vsm.export: an unknown term record " (pr-str (keys o))) {}))))
+
+(defn- read-level [st o]
+  (cond
+    (contains? o :succ) [:succ (level-of st (:succ o))]
+    (contains? o :max) [:max (level-of st (first (:max o))) (level-of st (second (:max o)))]
+    (contains? o :imax) [:imax (level-of st (first (:imax o))) (level-of st (second (:imax o)))]
+    (contains? o :param) [:param (name-of st (:param o))]
+    :else (throw (ex-info (str "vs.vsm.export: an unknown level record " (pr-str (keys o))) {}))))
+
+(defn- decl-of [st kind o]
+  {:name (name-of st (:name o)) :kind kind :levels (mapv (fn [u] (name-of st u)) (:levelParams o))
+   :type (expr-of st (:type o))})
+
+(defn- read-record [st o]
+  (cond
+    (contains? o :in) (let [s (:str o) pre (:pre s)]
+                        (assoc-in st [:names (:in o)] (if (= 0 pre) (:str s) (str (name-of st pre) "." (:str s)))))
+    (contains? o :il) (assoc-in st [:levels (:il o)] (read-level st o))
+    (contains? o :ie) (assoc-in st [:exprs (:ie o)] (read-expr st o))
+    (contains? o :axiom) (let [d (decl-of st :axiom (:axiom o))]
+                           (update (update st :decls conj d) :axioms conj (:name d)))
+    (contains? o :def) (update st :decls conj (assoc (decl-of st :def (:def o)) :value (expr-of st (:value (:def o)))))
+    (contains? o :thm) (update st :decls conj (assoc (decl-of st :theorem (:thm o)) :value (expr-of st (:value (:thm o)))))
+    (contains? o :inductive) (let [b (:inductive o)]
+                               (update st :decls into (concat (map (fn [x] (decl-of st :induct x)) (:types b))
+                                                              (map (fn [x] (decl-of st :ctor x)) (:ctors b))
+                                                              (map (fn [x] (decl-of st :rec x)) (:recs b)))))
+    (contains? o :meta) st
+    :else (throw (ex-info (str "vs.vsm.export: an unknown record " (pr-str (keys o))) {}))))
+
+(defn read-ndjson
+  "the export at path read back: {:decls [{:name :kind :levels :type (:value for a def or theorem)} …] :axioms #{…}},
+   every constant the file declares in its order (an inductive block's types, then constructors, then recursors),
+   each term as vs.vsm.kernel writes it. Throws on a record or an id the format does not have"
+  [path]
+  (let [st (reduce (fn [st l] (if (str/blank? l) st (read-record st (json/parse l))))
+                   {:names {} :levels {} :exprs {} :decls [] :axioms #{}}
+                   (str/split-lines (fs/read-text path)))]
+    {:decls (:decls st) :axioms (:axioms st)}))
+
+(defn same-env?
+  "the read-back is env: as many constants as the export wrote, and each one's type the kernel's for that name.
+   Answers {:ok? bool :declarations n :read n :differ [names whose type is not the kernel's]}"
+  [env written back]
+  (let [differ (vec (keep (fn [d]
+                            (let [k (k/decl env (:name d))]
+                              (when-not (and (some? k) (k/aeq? (:type k) (:type d))) (:name d))))
+                          (:decls back)))]
+    {:ok? (and (empty? differ) (= (:declarations written) (count (:decls back))))
+     :declarations (:declarations written) :read (count (:decls back)) :differ differ}))

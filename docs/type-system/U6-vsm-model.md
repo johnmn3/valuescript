@@ -746,6 +746,21 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    skipped` in 43.6 s, exit 1 because `sorryAx` is still among the axioms.
 9. **The re-check.** `vs.vsm.export`, `vs.vsm.recheck`, and `vs recheck` end to end. Green: `vsm_recheck_test.vs`
    (TS-U6.8).
+   Begun 2026-12-12. The export reads back: `vs.vsm.export/read-ndjson` parses lean4export NDJSON 3.1.0 into kernel
+   declarations, and `same-env?` compares the file with the kernel's environment, declaration for declaration (types by
+   `k/aeq?`). `vs recheck` refuses to call Lean unless the two agree ("the export does not read back to the kernel's
+   environment …", exit 1). Its `VSM-RECHECK:` line names the export's sha256 (`export <hex>`), and the verb writes the
+   line to `build/vsm/recheck.log` (gitignored) for `vs test` to read (§7 Q8). MEASURED 2026-12-12 9:15 PM ET, the
+   recheck program on the native launcher as at step 2: `VSM-RECHECK: declarations 811 axioms sorryAx lean accepted
+   811 ansatz skipped export 3c5cda9d…c7db8a` in 50.8 s, exit 1 (`sorryAx` is still an axiom). The digest is the file's:
+   `sha256sum` of the kept export prints the same 64 hex digits. `vsm_recheck_test`: 796 passed, 3 failed, 2 min 41 s.
+   That count is consistent with `sorryAx` alone: two assertions of `the-export-has-no-sorryax` and one of
+   `lean-accepts-the-export`. The runner prints no assertion lines for a file that does not wall, so which three failed
+   is inferred, not read. `bin/vs recheck` runs on this branch today: it printed the same line, with export `3c5cda9d…`.
+   The committed front seed does not carry the verb (`grep -c recheck src/vs/main/front.names` prints 0), so the
+   launcher ran a front built from the branch's `run.vs`. Main gets the verbs only with the coordinator's front seed and
+   packs (step 2). `--ansatz` is not written yet: the verb takes `--keep`, `fetch` and `pin`. A JDK and the Clojure CLI
+   are on this box (`/usr/bin/java`, `/usr/local/bin/clojure`).
 10. **Into the analyzer.** `vs.analyzer` requires `vs.vsm.kernel` and `vs.vsm.translate`, which makes them corpus files
     and adds them to `docs/build.md:171-176`'s list. The translator then reads the analyzer's node directly. This is a
     probe pair, then a landing (`docs/procedure.md` §1 step 7, §3). It runs after unit N has moved the corpus off the
@@ -766,14 +781,14 @@ marker.
 | `vsm_translate_test.vs` | TS-U6.2 | `a-fn-translates-to-a-lam`; `loop-recur-translates`; `atoms-and-swap-translate`; `eval-translates-to-evalf`; `try-translates`; `a-def-translates-from-its-record` (`eve.bin/varint-len`, `bin.cljc:172`); `a-term-is-a-kernel-term-of-type-E` (the checker infers `VsM.E`); `a-marked-def-carries-no-tag` (`vs.core/smoke-c`, core.vs:385: a term with no mode and no marker tag); NEGATIVE `interop-is-refused-by-name`, `spawn-is-refused-by-name`, `no-refusal-is-silent` | step 5 |
 | `vsm_differential_test.vs` | TS-U6.9, TS-U6.10 | `the-observer-reports-value-and-allocations`; `the-observer-reports-a-throw-by-class` (`quot` by zero); `the-scope-allowance-is-measured` (prints `VSM-SCOPE-ALLOWANCE:`); `the-check-agrees-on-the-seed-rows`; NEGATIVE `a-mutant-model-is-caught`, `overflow-wraps-on-both-sides` (`:agree`, never `:throws`); `the-verdict-line-is-printed` | step 6; `the-check-agrees-on-the-seed-rows` and `overflow-wraps-on-both-sides` after unit N (today's compiler throws on long overflow) |
 | `vsm_theorems_test.vs` | TS-U6.3 … TS-U6.7 | `t1-type-soundness` … `t5-capability-safety`, one per group (t2 also `VsM.owned_update_unobservable`; t3 also the `VsM.Rule` constructor list): the statement rebuilt, `defeq?` to the checked declaration's type, `axioms-of` empty; `every-statement-is-the-theorem-names-list` (the restated set equals `theorem-names`) | step 8 |
-| `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (runs `bin/vs recheck`, reads `VSM-RECHECK:`) | step 9 (pin test: step 2) |
+| `vsm_recheck_test.vs` | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
 op list"). Four of them named no op of the list and are rewritten to it: `:shift-left` is `:bit-shift-left` (the
 translate test already says `:bit-shift-right`), and `:long->double`, `:double->long`, `:mul-double` are `:double`,
 `:long` and `:mul`: Clojure's `double`, `long` and `*`, which are the `f64.convert_i64_s`, `i64.trunc_sat_f64_s` and
-`f64.mul` of the test's comments on those arguments. `lean-accepts-the-export` spawns `bin/vs recheck` through `vs.host/proc-run`; NOT VERIFIED that `vs test`
-serves `:proc` (§7 Q8). Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
+`f64.mul` of the test's comments on those arguments. `lean-accepts-the-export` spawned `bin/vs recheck` through `vs.host/proc-run`; `vs test` does not serve `:proc` (§7 Q8,
+measured 2026-12-12), so it reads the verb's logged line, bound to the export by its sha256. Every file carries `;; gaps:` in its first lines for `scripts/known-gaps`.
 
 ## 5. The measurements
 
@@ -786,7 +801,7 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 | the differential verdicts | unmeasured: step 6 is the first run | `bin/vs prove --diff <rows.edn>` (`VSM-DIFF:`) |
 | the per-scope allowance | unmeasured: step 6 | `vsm_differential_test.vs` (`VSM-SCOPE-ALLOWANCE:`) |
 | the price of `vs prove` and of `vs recheck` | unmeasured. Each becomes a `toolchain/prices.tsv` row with its receipt before it is quoted (CLAUDE.md, "Heavy jobs run alone") | the two verbs, timed, alone |
-| Lean's verdict | unmeasured: step 9 | `bin/vs recheck` (`VSM-RECHECK:`) |
+| Lean's verdict | 811 of 811 declarations accepted (2026-12-12, 50.8 s; `sorryAx` still an axiom, exit 1) | `bin/vs recheck` (`VSM-RECHECK:`) |
 | the checker's size | unmeasured: step 1. The reference is ansatz's Java kernel, 9,339 lines measured this session | `wc -l src/vs/vsm/kernel.vs` |
 
 ## 6. Dependencies on other units
@@ -838,6 +853,11 @@ The row moves nothing on the scoreboard (PLAN §8: "none: correctness"). What th
 8. **`:proc` under `vs test`.** `run.vs:875-881` says `vs run` does not serve the proc family; what `vs test` serves is
    NOT VERIFIED. **Recommend**: only `vsm_recheck_test.vs` `lean-accepts-the-export` spawns. If `vs test` does not serve
    `:proc`, that deftest reads a `VSM-RECHECK:` line from a log that `bin/vs recheck` wrote, instead of spawning it.
+   **Answered (measured 2026-12-12 9:07 PM ET): it does not.** `test-one` (`src/vs/main/test.vs`) runs a test's module
+   with no `--host`, and vs-load.c sets `VS_HOST_OPS=proc,net,fetch,timer,sql` only under `--host`; the skeleton's
+   `h/proc-run` walled the file (`WALLED(run: form 953 … no host serves op family :proc)`), and no file in `test/vs`
+   spawns. As recommended, the deftest reads the line the verb writes to `build/vsm/recheck.log` (gitignored); the line
+   carries `export <sha256>`, and the deftest writes the tree's export itself and requires the same digest.
 9. **Peak live.** `vs.memstat` has no high-water counter (`memstat.vs:57-65`), and adding one is a kernel port change.
    **Recommend** not adding it in this unit: `Cost.peak` is proved about, and not gated until an instrument exists.
 10. **How large the checker is.** The size is unknown until step 1 measures it. The reference is ansatz's 9,339 lines
