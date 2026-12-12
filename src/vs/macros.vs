@@ -2995,9 +2995,21 @@
 ;; this walk runs, and parallel work goes only through the F6 engine,
 ;; never through a threaded expansion.
 
+;; THE STAGE ROW GATE (type-system unit 5, step 2; docs/type-system/U5-fused-pipelines.md §2.5 rule 5). The auto>> the
+;; whole-program hook makes of a `->>` groups its transducible steps into (sequence (comp …)), which realizes 32 OUTPUTS
+;; ahead where the lazy chain realized 32 SOURCE items: an observer of a stage sees the difference. The analyzer passes,
+;; while it analyzes the hook's form, a predicate of the chain's steps (analyzer.vs pl-chain-silent?: every transducible
+;; step's row silent, unit 3's row-of); a chain it refuses is threaded as written. No predicate (VS_PIPE=0, or an auto>>
+;; written by hand): every chain groups, as before. x>> / auto> / =>> are not asked: the first and the last are the
+;; author's request for transducers, and auto> is unit 5's spec's to leave.
+(def -xf-chain-ok (atom nil))
+(defn xf-chain-gate! [p] (reset! -xf-chain-ok p))
+(defn- -auto-chain-ok? [forms]
+  (let [p (deref -xf-chain-ok)] (if (nil? p) true (if (p forms) true false))))
+
 ;; (auto>> x & forms) -- like x>>: fused sequential threading
 (defn expand-auto-thread-last [x forms]
-  (path-thread x (transducify-thread forms false) true))
+  (path-thread x (if (-auto-chain-ok? forms) (transducify-thread forms false) forms) true))
 
 ;; (auto> x & forms) -- like x>: fused thread-first
 (defn expand-auto-thread-first [x forms]

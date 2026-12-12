@@ -494,7 +494,7 @@ the analyzer cannot be driven from a program (§3), so each line is a reading of
 5. **The two-arity `reduce` over an empty chain** calls F with no arguments (F1's `f1-reduce2`, :8440-8443). Keep it
    as F1 writes it; `:law/reduce2` names it.
 
-## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); step 6 written, unbuilt
+## 8. As built: steps 0, 1 and the type-free part of step 3 (2026-12-11, branch `ts/unit-5`); steps 2 and 6 written, unbuilt
 
 What is written, where it differs from §2 and §3, and what stays unverified. Nothing in `analyzer.vs` or `macros.vs`
 below has run: a change to either reaches a compiler only through the probe pair (§3). What was checked without one,
@@ -698,3 +698,37 @@ compiled; its brackets balance, and that is all that was checked.
   law for `c-tag`, `:frame` and no law for `c-frame`, whose F is a named defn), and the `e-reduced` row of
   `u5_early_exit_test.vs` (the stop builds nothing). Not yet measured: whether the untested recur moves the
   allocation rows of a literal F with no reduced call.
+
+**Step 2, legality from effect rows (§2.5): written 2026-12-11, unbuilt** (the same instruction as step 6's). It calls
+unit 3's `row-of`, which is on `ts/unit-3` (`c532949d3`) and not on this branch: the name resolves when unit 3 lands
+on main and main is merged here, and a probe pair built before that fails on it. In unit 3's tree `row-of` is defined
+before F1's gates (its section opens at its line 7550, `f1-step-pure?` is at 9705), so no `declare` is written.
+
+- THE STAGE ROWS (`analyzer.vs`, after `f1-step-pure?`): `pl-legal [kinds gs F locals ns]` answers `[rule nil nil]`
+  or `[nil i row]`: rule 2 (`"silent-stages"`, every stage's row within `#{:alloc}`), rule 3
+  (`"throwing-stages-silent-rf"`, every stage within `#{:alloc :throw}` and F within `#{:alloc :read-cell}`), else
+  the refused stage — the first, in the order an element meets them, outside `#{:alloc :throw}`, else the first that
+  throws. A stage fn is asked as `row-of` asks a fn literal (the row of calling it); any other form `g` as
+  `(fn [pl__e0] (g pl__e0))`, so a named fn's row is its summary's, a local's is `:any`, and a form that builds the
+  fn counts its own effects. A take / take-nth count is not asked. The env is `{:locals <F1's locals> :ns <nsc>
+  :classes nil}`: no binding class is known at the walk, so every local is `:shared` to unit 3.
+- The three chunked gates ask it under the planner, in place of `f1-step-pure?`: `f1-site0`'s lazy reduce chain,
+  `f1-view-site`'s `sequence`, and `f1-into2` (F nil: the sink is the transient the site makes). Under `VS_PIPE=0`
+  each is F1's purity, as before. PAR's judgment and C9's reader keep `f1-step-pure?`: they are not this step's.
+- The description: each fn stage carries `:row`; a chunked site's `:legal` says the rows' rule, `:by :rows` (was
+  `:f1-purity`); a refusal `:impure-stage` carries `:stage i :row`. A row is written as a vector form of its keywords
+  in unit 3's label order, not a set: the reader host builds no set form. `:rule :no-rule` would mean the gate and
+  the description disagree, a planner defect.
+- Rule 5, the threaded chain: `vs.macros` `expand-auto-thread-last` asks `-auto-chain-ok?` before it groups a `->>`
+  chain's transducible steps into `(sequence (comp …))`; the analyzer passes the predicate (`pl-chain-silent?`) for
+  the length of the whole-program hook's analysis of one form (`auto-walk-analyze`) and clears it after. One step
+  whose row is not silent leaves the whole chain threaded as written: a group upstream of it changes the chunks it is
+  handed (a lazy `filter` hands on a chunk's survivors, `sequence` 32 outputs), a group downstream changes how far it
+  is pulled. Rule 3 is not asked there: a threaded chain has no F. No predicate — `VS_PIPE=0`, or an `auto>>` written
+  by hand — groups as before; `x>>`, `=>>` and `auto>` are not asked. The hook's form is top level, so the predicate
+  runs with no locals: a stage that reads one asks unit 3 of a symbol it cannot place.
+- Left as it is, named: a consumer in the chain that is not a transducible step (a fn of the whole seq) is handed
+  `sequence`'s chunks where the lazy chain handed it the source's, and nothing here reads it.
+- Should turn, on the probe pair (with unit 3): `u5_legality_test.vs` a-threaded-chain-with-an-impure-stage-realizes-
+  a-chunk (the `->>` chain stays lazy, and its map runs for one chunk of 32 source items), and keep
+  an-impure-stage-keeps-the-chunked-order, an-element-context-interleaves; `u5_certificate_test.vs` impure-stages.

@@ -7748,6 +7748,9 @@
 (def pl-chunk (atom false))
 (defn pl-off! [reason stage]
   (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-2 reason stage))) nil))
+;; the same with the refused stage's effect row (unit 3's row-of, a set); pl-note-off! writes it as :row
+(defn pl-off-row! [reason stage row]
+  (if (deref pl-explaining) (reset! pl-off (make-vector (accumulator-3 reason stage row))) nil))
 ;; under VS_RUNG=why, a U5 decision that left a site on F1's path names itself beside F1-OFF: PIPE-OFF <top> <reason> <detail>
 (defn pl-why-off! [reason detail]
   (if (f1-why?)
@@ -7859,6 +7862,88 @@
   (if (f1-fn-literal? g locals ns)
     (= (f1-purity g locals ns) "pure")
     (= (f1-arg-purity g locals ns) "pure")))
+;; ── THE STAGE ROWS (type-system unit 5, step 2; docs/type-system/U5-fused-pipelines.md §2.5) ──
+;; Fusing a chunked context — a lazy chain reduced, a sequence reduced, (into [] CHAIN) — runs each stage when F asks
+;; for its element, where Clojure's lazy chain ran it a chunk of 32 source items ahead. That is legal when no observer
+;; can tell, read from unit 3's effect rows (row-of: the row of calling a fn literal) in place of f1-step-pure? on the
+;; planner's path:
+;;   rule 2  every stage silent, its row within #{:alloc}                               "silent-stages"
+;;   rule 3  every stage within #{:alloc :throw}, F within #{:alloc :read-cell}: the first throw is the same element's
+;;           in both orders, and F can neither throw nor write first                    "throwing-stages-silent-rf"
+;;   else    refused :impure-stage: the first stage, in the order an element meets them, outside #{:alloc :throw},
+;;           else the first that throws — with its row
+;; A take / take-nth's slot holds its count, a value evaluated once in Clojure's order: no row is asked of it. A stage
+;; fn that is not a fn literal is asked as (fn [e] (g e)): a named fn's row is its summary's, a local's :any (unit 3
+;; §2.1), and a form that builds the fn is evaluated inside the call, so its own effects count. F nil: the sink is the
+;; builder the site makes itself (into's), which nobody else holds. Under VS_PIPE=0 every gate is F1's purity, as
+;; before. A label this does not name (unit 4's capabilities) is outside every allowed set.
+(defn pl-env [locals ns] {:locals locals :ns ns :classes nil})
+;; is every label of row one of names (strings)
+(defn pl-row-within? [row names]
+  (= (count row)
+     (loop [i 0 c 0] (if (< i (count names)) (recur (+ i 1) (if (contains? row (keyword (nth names i))) (+ c 1) c)) c))))
+(defn pl-silent? [row] (pl-row-within? row ["alloc"]))
+;; (fn [pl__e0] (g pl__e0)), or of two params
+(defn pl-call-lit [g arity]
+  (let [p0 (vs.reader-host/sym "pl__e0" nil)
+        p1 (vs.reader-host/sym "pl__e1" nil)]
+    (make-list (accumulator-3 (vs.reader-host/sym "fn" nil)
+                              (make-vector (if (= arity 2) (accumulator-2 p0 p1) (accumulator-1 p0)))
+                              (make-list (if (= arity 2) (accumulator-3 g p0 p1) (accumulator-2 g p0)))))))
+;; the row of calling stage fn g with arity elements
+(defn pl-call-row [g arity locals ns]
+  (row-of (if (f1-fn-literal? g locals ns) g (pl-call-lit g arity)) (pl-env locals ns)))
+(defn pl-kind-name [k] (if (reader-symbol? k) (reader-symbol-name k) k))
+(defn pl-stage-arity [kind] (if (or (= kind "map-indexed") (= kind "keep-indexed")) 2 1))
+(defn pl-row-asked? [kind] (not (or (= kind "take") (= kind "take-nth"))))
+;; the stages' rows, [row …] parallel to gs (#{} for a count)
+(defn pl-stage-rows [kinds gs locals ns]
+  (let [m (form-count gs)]
+    (loop [i 0 out []]
+      (if (< i m)
+        (let [kn (pl-kind-name (form-nth kinds i))]
+          (recur (+ i 1) (conj out (if (pl-row-asked? kn) (pl-call-row (form-nth gs i) (pl-stage-arity kn) locals ns) (hash-set)))))
+        out))))
+;; [rule stage row]: [rule nil nil] when the site may fuse, else [nil i row] — i the refused stage's index. kinds (kind
+;; names, or step heads) and gs in the order an element meets them; F the reducing fn, or nil (above)
+(defn pl-legal [kinds gs F locals ns]
+  (let [rows (pl-stage-rows kinds gs locals ns)
+        m (count rows)
+        loud (loop [i 0] (if (< i m) (if (pl-silent? (nth rows i)) (recur (+ i 1)) i) nil))]
+    (if (nil? loud)
+      ["silent-stages" nil nil]
+      (let [hard (loop [i 0] (if (< i m) (if (pl-row-within? (nth rows i) ["alloc" "throw"]) (recur (+ i 1)) i) nil))
+            frow (if (nil? F) (hash-set) (pl-call-row F 2 locals ns))]
+        (if (if (nil? hard) (pl-row-within? frow ["alloc" "read-cell"]) false)
+          ["throwing-stages-silent-rf" nil nil]
+          (let [b (if (nil? hard) loud hard)] [nil b (nth rows b)]))))))
+;; THE THREADED CHAIN (§2.5 rule 5): the predicate vs.macros' auto>> asks of a `->>` chain's steps before it groups its
+;; transducible ones into (sequence (comp …)) — which realizes 32 OUTPUTS ahead where the lazy chain realized 32 SOURCE
+;; items. Rule 2 only: a threaded chain has no F to ask rule 3 of. One step that is not silent leaves the whole chain
+;; threaded as written: a group upstream of it changes the chunks it is handed, a group downstream changes how far it
+;; is pulled. The hook's form is a top-level one, so no local is in scope: a step reading one asks unit 3 of a symbol
+;; it cannot place, which answers its own way (a call of it :any). random-sample's step calls rand: :io.
+(defn pl-step-row [s ns]
+  (if (form-list? s)
+    (let [hn (pl-kind-name (form-nth s 0))
+          none (make-vector (reader-accum-new))]
+      (cond
+        (= hn "random-sample") (hash-set (keyword "io"))
+        (or (= hn "map") (= hn "filter") (= hn "remove") (= hn "keep") (= hn "mapcat") (= hn "take-while")
+            (= hn "drop-while") (= hn "partition-by") (= hn "halt-when"))
+          (pl-call-row (form-nth s 1) 1 none ns)
+        (or (= hn "map-indexed") (= hn "keep-indexed")) (pl-call-row (form-nth s 1) 2 none ns)
+        :else (hash-set)))
+    (hash-set)))
+(defn pl-chain-silent? [forms ns]
+  (let [n (form-count forms)]
+    (loop [i 0]
+      (if (< i n)
+        (let [s (form-nth forms i)]
+          (if (if (vs.macros/is-transducible? s) (not (pl-silent? (pl-step-row s ns))) false)
+            (do (pl-why-off! "chain-row" (if (form-list? s) (pl-kind-name (form-nth s 0)) "cat")) false)
+            (recur (+ i 1))))
+        true))))
 ;; the vector form v reversed
 (defn f1-rev [v]
   (let [n (form-count v)]
@@ -7920,8 +8005,12 @@
       (do (f1-why-xs-off! (form-nth c 1) locals ns) (pl-off! "unknown-step" nil) nil)
       (let [gs (form-nth parts 1)
             m (form-count gs)
+            ;; THE STAGE ROWS (above pl-env): the planner's gate is the rows', F1's is purity
+            lg (if sq (if (pl-on?) (pl-legal (form-nth parts 0) gs (form-nth f 1) locals ns) nil) nil)
             bad (if sq
-                  (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) nil))
+                  (if (pl-on?)
+                    (nth lg 1)
+                    (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) nil)))
                   nil)
             ;; THE TAKE THAT IS NOT POSITIVE (above pl-take-never): an eduction's reduce is the transducer's reading,
             ;; and this site is the reduce mode's, whose loop has the lazy take's — so a take behind another stage is
@@ -7937,7 +8026,9 @@
             ;; an element; the same site with VS_F6=0, which never takes this shape, 173 / 0.007
             (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
             ;; the view's stages are in the order an element meets them: bad is the stage's own index
-            (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad))) (pl-off! "impure-stage" bad) nil)))))))
+            (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad)))
+                (if (pl-on?) (pl-off-row! "impure-stage" bad (nth lg 2)) (pl-off! "impure-stage" bad))
+                nil)))))))
 ;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
 ;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
 ;; nil; f1-walk walks the rewritten form, so its transduce is an ordinary F1 site (no gate); a refusal there walks the
@@ -8088,15 +8179,20 @@
               (make-vector (accumulator-6 "reduce" F (form-nth f 2) (make-vector (reader-accum-new)) (make-vector (reader-accum-new))
                                           (form-nth ch 2)))
               nil))
-          (let [bad (loop [i 0]
-                      (if (< i m)
-                        ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
-                        ;; a step fn: no purity test (MEASURED, pair 1f7d9f0c: every take / take-nth site refused, (take 50) too)
-                        (if (or (= (form-nth (form-nth ch 0) i) "take") (= (form-nth (form-nth ch 0) i) "take-nth")
-                                (f1-step-pure? (form-nth gs i) locals ns))
-                          (recur (+ i 1))
-                          i)
-                        nil))]
+          (let [;; THE STAGE ROWS (above pl-env), under the planner: kinds and fns in the order an element meets them,
+                ;; so its refused stage's index is that order's; F1's loop below counts outermost first
+                lg (if (pl-on?) (pl-legal (f1-rev (form-nth ch 0)) (f1-rev gs) (form-nth f 1) locals ns) nil)
+                bad (if (pl-on?)
+                      (if (nil? (nth lg 1)) nil (- (- m 1) (nth lg 1)))
+                      (loop [i 0]
+                        (if (< i m)
+                          ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
+                          ;; a step fn: no purity test (MEASURED, pair 1f7d9f0c: every take / take-nth site refused, (take 50) too)
+                          (if (or (= (form-nth (form-nth ch 0) i) "take") (= (form-nth (form-nth ch 0) i) "take-nth")
+                                  (f1-step-pure? (form-nth gs i) locals ns))
+                            (recur (+ i 1))
+                            i)
+                          nil)))]
             (if (nil? bad)
               (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2)
                                           (f1-rev (form-nth ch 0)) (f1-rev gs)
@@ -8104,7 +8200,7 @@
               (do
                 (f1-why-off! "purity" (f1-fn-name (form-nth gs bad)))
                 ;; gs is outermost first; a stage's index is counted in the order an element meets them
-                (pl-off! "impure-stage" (- (- m 1) bad))
+                (if (pl-on?) (pl-off-row! "impure-stage" (nth lg 1) (nth lg 2)) (pl-off! "impure-stage" (- (- m 1) bad)))
                 nil)))))
       (if (= n 5) (f1-core-head? h "transduce" locals ns) false)
       (let [xf (form-nth f 1)
@@ -8718,7 +8814,10 @@
               heads (form-nth ch 0) gs (form-nth ch 1) x (form-nth ch 2) m (form-nth ch 3)]
           (if (= m 0)
             nil
-            (if (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) false) true))
+            ;; THE STAGE ROWS (above pl-env), under the planner, with no F: the sink is the transient this site makes
+            (if (if (pl-on?)
+                  (nil? (nth (pl-legal (f1-rev heads) (f1-rev gs) nil locals ns) 1))
+                  (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) false) true)))
               (let [xf (make-list (loop [i (- m 1) acc (accumulator-1 (vs.reader-host/sym "comp" "clojure.core"))]
                                     (if (>= i 0)
                                       (recur (- i 1) (reader-accum-push acc (make-list (accumulator-2 (form-nth heads i) (form-nth gs i)))))
@@ -8728,8 +8827,10 @@
               (do
                 ;; the chain is read outermost first; a stage's index is counted in the order an element meets them
                 (if (deref pl-explaining)
-                  (pl-off! "impure-stage"
-                           (- (- m 1) (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) 0))))
+                  (if (pl-on?)
+                    (let [lg (pl-legal (f1-rev heads) (f1-rev gs) nil locals ns)] (pl-off-row! "impure-stage" (nth lg 1) (nth lg 2)))
+                    (pl-off! "impure-stage"
+                             (- (- m 1) (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) 0)))))
                   nil)
                 nil))))
         nil))
@@ -9179,6 +9280,14 @@
 ;; :unknown-step (a transducer form that is not an inline stage or comp of stages), :shadowed-head (a bare name the
 ;; emitter writes does not mean clojure.core's at the site).
 (defn pl-k [nm] (vs.reader-host/keyword nm nil))
+;; an effect row (unit 3's set of labels) as the description writes it: a vector form of its keywords in unit 3's label
+;; order (the reader host builds no set form). A label outside the seven (unit 4's capabilities) is not written
+(defn pl-row-form [row]
+  (let [names ["alloc" "read-cell" "write-cell" "throw" "io" "spawn" "any"]]
+    (make-vector (loop [i 0 a (reader-accum-new)]
+                   (if (< i (count names))
+                     (recur (+ i 1) (if (contains? row (keyword (nth names i))) (reader-accum-push a (pl-k (nth names i))) a))
+                     a)))))
 (defn pl-map2 [k1 v1 k2 v2] (reader-map (accumulator-4 (pl-k k1) v1 (pl-k k2) v2)))
 (defn pl-law [nm inst] (make-vector (accumulator-2 (vs.reader-host/keyword nm "law") inst)))
 (defn pl-law0 [nm] (pl-law nm (reader-map (reader-accum-new))))
@@ -9246,12 +9355,15 @@
       (if (nil? (f1-step-kind-x d 3 locals ns)) false (recur (form-nth d 2))))))
 ;; guard: this take's loop runs behind the emitter's once-a-call test of its count (THE TAKE THAT IS NOT POSITIVE,
 ;; above pl-take-never) — said as :guard :positive
+;; a fn stage carries :row, the row of calling it (THE STAGE ROWS, above pl-env)
 (defn pl-stage [kind g guard locals ns]
   (let [keeps (or (= kind "map") (= kind "map-indexed"))]
     (if (or (= kind "take") (= kind "take-nth"))
       (let [a (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "n") g (pl-k "keeps-count") false)]
         (reader-map (if guard (reader-accum-push (reader-accum-push a (pl-k "guard")) (pl-k "positive")) a)))
-      (reader-map (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "fn") (pl-fn-form g locals ns) (pl-k "keeps-count") keeps)))))
+      (reader-map (reader-accum-push (reader-accum-push
+                    (accumulator-6 (pl-k "kind") (pl-k kind) (pl-k "fn") (pl-fn-form g locals ns) (pl-k "keeps-count") keeps)
+                    (pl-k "row")) (pl-row-form (pl-call-row g (pl-stage-arity kind) locals ns)))))))
 ;; the laws applied, in the order the walk applied them (§2.8)
 (defn pl-laws [site f ctx cur threaded locals ns]
   (let [mode (form-nth site 0) F (form-nth site 1) ks (form-nth site 3) fns (form-nth site 4) m (form-count ks)
@@ -9334,9 +9446,14 @@
                                             (pl-k "init") (if (= ctx "reduce2") (pl-k "first-element") init))
                              (pl-k "prealloc")) (pl-k "none")) (pl-k "completion")) completion)))
         element (if chunk false (if completion true (pl-eduction? f locals ns)))
+        ;; a chunked site's rule is the rows' (THE STAGE ROWS, above pl-env), asked as its gate asked it: into's F is
+        ;; the site's own builder. "no-rule" would mean the gate and the description disagree: a planner defect
+        lrule (if element
+                "element-context"
+                (let [r (nth (pl-legal ks fns (if chunk nil F) locals ns) 0)] (if (nil? r) "no-rule" r)))
         legal (reader-map (accumulator-6 (pl-k "context") (pl-k (if element "element" "chunked"))
-                                         (pl-k "rule") (pl-k (if element "element-context" "silent-stages"))
-                                         (pl-k "by") (pl-k (if element "context" "f1-purity"))))
+                                         (pl-k "rule") (pl-k lrule)
+                                         (pl-k "by") (pl-k (if element "context" "rows"))))
         exit (pl-k (pl-exit F))
         laws (pl-laws site f ctx cur threaded locals ns)
         a (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
@@ -9383,7 +9500,8 @@
           (reset! pl-off nil)
           (reset! pl-thread false)
           (reset! pl-chunk false)
-          (pl-push! (reader-map (if (nil? st) a (reader-accum-push (reader-accum-push a (pl-k "stage")) st))))
+          (pl-push! (reader-map (let [b (if (nil? st) a (reader-accum-push (reader-accum-push a (pl-k "stage")) st))]
+                                  (if (> (form-count o) 2) (reader-accum-push (reader-accum-push b (pl-k "row")) (pl-row-form (form-nth o 2))) b))))
           nil)))
     nil))
 ;; is e (a ->> / x>> expansion) a site at its top, or a form the readers rewrite into one
@@ -16994,8 +17112,12 @@
         _ (if (not (identical? f5 k0)) (pass-fire! (if f5w "f5" "c9")) nil)
         _ (if (not (identical? zh f5)) (pass-fire! "zh") nil)
         _ (if (not (identical? f1z zh)) (pass-fire! "f1") nil)
+        ;; THE STAGE ROW GATE (vs.macros, above expand-auto-thread-last): the auto>> this form's `->>` chains become asks
+        ;; pl-chain-silent? in this namespace before it groups their steps, while the form is analyzed
+        _g (vs.macros/xf-chain-gate! (if (pl-on?) (fn [forms] (pl-chain-silent? forms ns)) nil))
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
+    (vs.macros/xf-chain-gate! nil)
     (reset! auto-walk-busy false)
     (reset! rd-walk-held nil)
     (reset! f1-walk-q nil)
