@@ -225,10 +225,18 @@
         ;; every refusal is thrown before the first write: with-cap-changes checks the bundle being left is the pinned one
         m2 (rel/check-manifest (rel/with-cap-changes m old new by why))]
     (doseq [lib (sort (keys edits))]
-      ;; the layout `bootstrap-caps` writes: the comment lines, the map, one blank line — so an edit's diff is its map line
-      (let [[p head _] (get files lib)] (write-bytes! p (str head (rel/render (get new lib)) "\n"))))
+      ;; the layout `bootstrap-caps` writes: the comment lines, the map, one blank line — so an edit's diff is its map line.
+      ;; A library the edit creates gets a new file under the same layout, its head saying where it came from.
+      (let [[p head _] (or (get files lib)
+                           [(str tree "/release/caps/" lib ".caps.edn")
+                            (str ";; release/caps/" lib ".caps.edn — library " lib "'s capability constraint (docs/release-model-PLAN.md §11).\n"
+                                 ";; Created by a reviewed caps change (`release caps-edit`) at " (:version m2) ": its :cap-changes row names who and why.\n"
+                                 ";; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.\n")
+                            nil])]
+        (write-bytes! p (str head (rel/render (get new lib)) "\n"))))
     (write-manifest! tree m2)
-    (println (str "RELEASE caps-edit " (:version m2) ": " (count edits) " libraries · capabilities added "
+    (println (str "RELEASE caps-edit " (:version m2) ": " (count edits) " libraries (new "
+                  (count (remove (fn [lib] (contains? old lib)) (keys edits))) ") · capabilities added "
                   (reduce + (map (fn [e] (count (:add e))) (vals edits))) " removed " (reduce + (map (fn [e] (count (:remove e))) (vals edits)))
                   " · bundle " (rel/sha16 (get-in m [:caps :bundle])) " -> " (rel/sha16 (get-in m2 [:caps :bundle]))
                   " · :cap-changes rows " (count (:cap-changes m2))))

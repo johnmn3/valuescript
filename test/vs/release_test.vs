@@ -208,8 +208,26 @@
       (let [b1 (rel/edit-bundle b2 {"fixture/pure" {:remove #{env}}})]
         (is (= bundle b1))
         (is (= [#{} #{env}] ((juxt :added :removed) (first (rel/cap-change-rows b2 b1 "0.9.4" "reviewer" "no longer read"))))))))
+  (testing "a library the bundle does not hold is created by an edit naming its namespaces; its row's :from is nil"
+    (let [out "wasi:cli/stdout"
+          b2 (rel/edit-bundle bundle {"fixture/new" {:namespaces #{"fixture.new"} :add #{out}}
+                                      "fixture/bare" {:namespaces #{"fixture.bare"}}})
+          old (manifest [])
+          m2 (rel/with-cap-changes old bundle b2 "reviewer" "fixture.new had no caps file")]
+      (is (= {:library "fixture/new" :namespaces #{"fixture.new"} :caps #{out} :dynamic false} (get b2 "fixture/new")))
+      (is (= {:library "fixture/bare" :namespaces #{"fixture.bare"} :caps #{} :dynamic false} (get b2 "fixture/bare")))
+      (is (= bundle (dissoc b2 "fixture/new" "fixture/bare")))
+      (is (= ["fixture/new" "fixture/bare"] [(rel/library-of b2 "fixture.new") (rel/library-of b2 "fixture.bare")]))
+      (is (= [["fixture/bare" nil #{}] ["fixture/new" nil #{out}]] (mapv (juxt :library :from :added) (:cap-changes m2))))
+      (is (= [] (rel/cap-change-refusals old m2)))
+      (is (map? (rel/verify-release {:manifest m2 :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))))
   (testing "an edit row that does nothing is a stale row: refused by name"
     (doseq [[e sub] [[{"fixture/none" {:add #{"wasi:cli/exit"}}} "caps edit fixture/none: no such library"]
+                     [{"fixture/x" {:namespaces #{"fixture.pure"}}} "caps edit fixture/x: fixture.pure is already a namespace of library fixture/pure"]
+                     [{"fixture/x" {:namespaces #{}}} "caps edit fixture/x: :namespaces #{} is not a non-empty set"]
+                     [{"fixture/x" {:namespaces ["fixture.x"]}} "is not a non-empty set of namespace names"]
+                     [{"fixture/x" {:namespaces #{"fixture.x"} :remove #{"wasi:cli/exit"}}} "a new library has no capability to :remove"]
+                     [{"fixture/pure" {:namespaces #{"fixture.more"}}} "caps edit fixture/pure: an existing library's :namespaces do not move"]
                      [{"fixture/env" {:add #{"wasi:cli/environment"}}} "caps edit fixture/env: already has wasi:cli/environment"]
                      [{"fixture/pure" {:remove #{"wasi:cli/exit"}}} "caps edit fixture/pure: does not have wasi:cli/exit"]
                      [{"fixture/pure" {:add #{"wasi:nope/nope"}}} "wasi:nope/nope is not a registry capability"]
