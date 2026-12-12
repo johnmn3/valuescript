@@ -8,9 +8,9 @@
             [rvs.targets :as t]))
 
 (def targets (filterv (fn [x] (some #(= % :vs) (:sisters x))) (t/read-targets "bazel/rules_vs/test/fixtures/miniature-targets.edn")))
-(def expected {"//src/mini:mini.app" "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970"
+(def expected {"//src/mini:mini.app" "a0338f801061911b3cc0b36b4492302ffad8af5a3cf268d0865aa7aac5fd3c03"
                "//src/mini:mini.core" "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379"
-               "//src/mini:mini.unused" "afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b"})
+               "//src/mini:mini.unused" "7a083cd9f25dbf0abe58a60b89ec0a72592dc2876c4f3349e5b6f5955a84e0c1"})
 (def labels (keys expected))
 
 (deftest spec-keys-are-the-converged-ones

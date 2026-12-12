@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1
-(ns vs.jit-backend-nested-defn-capture-test {:vs/lang true}
+(ns vs.jit-backend-nested-defn-capture-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C1 (JIT-03) — a defn compiles AND answers in any position a defn may appear, including a fn def that captures

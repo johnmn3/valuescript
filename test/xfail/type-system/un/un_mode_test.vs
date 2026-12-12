@@ -13,7 +13,7 @@
    - THE FLAG DECIDES THE MODE, NEVER PROGRAM TEXT. This file's rows were restated twice. Its first draft pinned the
      launch word. N.2 pair 1 was built with a directive form instead, (--vs-long-overflow \"throw\"), which the
      front wrote first in the composed text and the analyzer obeyed wherever it stood — so any source file could put
-     itself in throw mode: a per-file semantics marker of the shape of {:vs/lang true}, ruled never to exist (the
+     itself in throw mode: a per-file semantics marker of the language-namespace marker's shape, ruled never to exist (the
      coordinator's correction, 2026-12-11). The directive could not be made airtight by position (a default compile
      has no composed text in front of the user's first form, and a session's requests are raw text), and the session's
      per-definition cache needed the mode from boot.vs in any case, so the launch word was taken: one process, one

@@ -11,7 +11,7 @@
 
 (def fixture-files
   [{:path "src/mini/core.vs"
-    :text "(ns mini.core \"the core\" {:vs/lang true}
+    :text "(ns mini.core \"the core\"
              (:require [mini.util :as u]
                        clojure.string
                        (mini.deep [sub :as s] plain))) "}

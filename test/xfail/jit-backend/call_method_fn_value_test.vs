@@ -1,5 +1,5 @@
 ;; gaps: L12-CALLMETHOD · constraints: L00 done bar (artifact freshness)
-(ns vs.jit-backend-call-method-test {:vs/lang true}
+(ns vs.jit-backend-call-method-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L00 done bar (artifact freshness), unit L12-callmethod — no L12 constraint names it (the L12 plan's

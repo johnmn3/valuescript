@@ -37,7 +37,7 @@
       (regen!)
       (is (= [] (stale))))
     (testing "a hand-edited key in keys.edn: stale, naming exactly keys.edn; regeneration: fresh"
-      (let [t (text sl/key-table-path) i (+ 1 (str/index-of t "\"4df24fa7"))]
+      (let [t (text sl/key-table-path) i (+ 1 (str/index-of t "\"a0338f80"))]
         (put! sl/key-table-path (str (subs t 0 i) "0" (subs t (inc i))))
         (is (not= t (text sl/key-table-path)))
         (is (= [sl/key-table-path] (stale)))

@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1
-(ns vs.jit-backend-nested-defn-straight-test {:vs/lang true}
+(ns vs.jit-backend-nested-defn-straight-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 round 3 (the hoist divergence): a nested defn on the STRAIGHT-LINE chain of its top-level form — below a let / do /

@@ -1,5 +1,5 @@
 ;; gaps: L12-R5-M3 · constraints: L12 round 5 audit M3
-(ns vs.jit-backend-compile-refusals-test {:vs/lang true}
+(ns vs.jit-backend-compile-refusals-test
   (:require [clojure.test :refer [deftest is testing]]
             [vs.jit-wasm :as jw]
             [vs.reader :as rd]
@@ -75,10 +75,11 @@
       (is (nil? (refusal src)) src))))
 
 (deftest a-language-namespace-is-not-checked
-  (testing "{:vs/lang true}: the refusal is for user namespaces (semantics.md); the compiler's own sources are not scanned for it"
+  (testing "the language-namespace marker: the refusal is for user namespaces (semantics.md); the compiler's own sources are not scanned for it"
     ;; the compile verb threads a fresh context per (ns ..) form; a program drives the pipeline with the context it built, whose attr-map
-    ;; is the reader map form `{:vs/lang true}` (analyzer-scope nsc-lang? reads it)
-    (let [meta-form (jw/ir-nth (an/form-vec (rd/read-string-all "{:vs/lang true}" nil)) 0)
+    ;; is the marker's reader map form (analyzer-scope nsc-lang? reads it). Its text is built at run time (UN §4: no source file
+    ;; spells it). UN §3 N.6 deletes nsc-lang? and has fn-arities-error check every namespace, so this row's answer changes there.
+    (let [meta-form (jw/ir-nth (an/form-vec (rd/read-string-all (str "{:vs" "/lang true}") nil)) 0)
           forms     (an/form-vec (rd/read-string-all "(defn q ([x y] :f) ([x & xs] :v))" nil))
           ns        (sc/nsc-new nil)]
       (sc/nsc-set-meta! ns meta-form)

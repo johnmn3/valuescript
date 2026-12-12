@@ -1,5 +1,5 @@
 ;; gaps: JIT-03 · constraints: L12/C1
-(ns vs.jit-backend-nested-defn-pick-test {:vs/lang true}
+(ns vs.jit-backend-nested-defn-pick-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C1 (JIT-03), the branch-pick VALUE (round 5, audit M4): when the same name is defined in both arms of a branch, the

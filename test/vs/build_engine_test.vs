@@ -162,7 +162,7 @@
    Unit digests here are the placeholder strings \"core-0\" / \"app-0\" / \"unused-0\", not
    unit-digest of the real file bytes. Tests that use \"core-1\" / \"app-1\" with nil
    :rule/:tool/:cmd produce keys 54dd4395… / 82f95ed6… — those are not the real-fixture keys
-   (mini.core 685f3ee9…, mini.app 4df24fa7…, which also require the VS-leg set-action fields)."
+   (mini.core 685f3ee9…, mini.app a0338f80…, which also require the VS-leg set-action fields)."
   []
   (-> (eng/empty-graph)
       (eng/add-unit 'mini.core :ns)

@@ -151,7 +151,7 @@ run "$VS" src src/test/app.vs
 # below is unchanged
 mkdir -p mod
 cat > mod/mod.vs <<'EOF'
-(ns test.mod {:vs/lang true})
+(ns test.mod)
 
 (def module-form
   '(wasm/module

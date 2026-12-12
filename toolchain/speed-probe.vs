@@ -6,7 +6,7 @@
    two landings' gates compare the same program. MEASURED (U4.1, f581bf023): over 1,000,000 B, compiled by
    84f500c18547ac32 35.23 s, by the lineage builder 3a88fb7b77 4.63 s.
 
-   Unit N (2026-12-12) re-spelled the body once, when {:vs/lang true} left the language: the marked model's bit ops
+   Unit N (2026-12-12) re-spelled the body once, when the language-namespace marker left: the marked model's bit ops
    were 32-bit and its `(bit-or x 0)` an i32, the language's are 64-bit. A word is an i32 by `(int …)` (i32.wrap_i64),
    masked to its unsigned 32 bits before an unsigned shift or a rotation; the message's length is byte-count. The same
    digest (toolchain/speed-gate KNOWN), the same loops; its speed is not the old body's, so the landing that carries it

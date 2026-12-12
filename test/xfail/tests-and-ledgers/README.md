@@ -50,6 +50,6 @@ because the committed builder carries no row; that is what the WALLED lines abov
 **History, so the diagnosis is not repeated.** At 80fe158ef the three crypto files walled one step EARLIER, on
 `vs.core/byte` (`WALLED(run: form 32 vs.core/byte) crypto_aead_kat_test.vs`, `form 259 … crypto_kat_million_a_test.vs`,
 `form 261 … crypto_kat_test.vs`; the audit's measurement): `crypto.vs` spelled the one-byte string with the USER-namespace name in a
-`{:vs/lang true}` namespace, where it is the bare `(byte n)` (vs/docs/abi.md §Bytes; analyzer.vs `num-full-name`). That was a
+language-marked namespace (the marker leaves at UN N.6), where it is the bare `(byte n)` (vs/docs/abi.md §Bytes; analyzer.vs `num-full-name`). That was a
 producer defect in `vs.crypto`, not an absent row; fixed in the next commit. The vectors themselves are verified kernel-direct by
 `vs/test/test-ledger/kernel_direct_crypto.py` (tl-03f) — the rows have still never been called from a `.vs` program.

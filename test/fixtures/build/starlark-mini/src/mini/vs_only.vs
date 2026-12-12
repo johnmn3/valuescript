@@ -1,3 +1,3 @@
-(ns mini.vs-only {:vs/lang true})
+(ns mini.vs-only)
 
 (defn hello [] (println "hello"))

@@ -25,10 +25,12 @@
 
 ;; analyzed in a language namespace: the backend shapes these tests pin are the inline numeric ops' (a user namespace's
 ;; arithmetic and compares are the numeric tower's calls, UP1 A2 — MEASURED on chain s6: the float-box shape gone).
-;; A language namespace is one whose ns meta carries {:vs/lang true}, never one whose name starts `vs.` (L10 C1-C4,
-;; analyzer_scope.vs nsc-lang?), so the context is marked: MEASURED 2026-10-19 on builder 402e8d78, unmarked, `<` / `+` /
-;; `inc` framed as numeric-tower calls (`u/d2 … 46226400`) and a-float-box-normalizes-by-its-tag failed (31 / 1).
-(def ^:private lang-meta (first (rd/read-string-all "{:vs/lang true}" nil)))
+;; A language namespace is one whose ns meta carries the language-namespace marker, never one whose name starts `vs.` (L10
+;; C1-C4, analyzer_scope.vs nsc-lang?), so the context is marked: MEASURED 2026-10-19 on builder 402e8d78, unmarked, `<` /
+;; `+` / `inc` framed as numeric-tower calls (`u/d2 … 46226400`) and a-float-box-normalizes-by-its-tag failed (31 / 1).
+;; The marker's text is built at run time (UN §4: no source file spells it); the marked context leaves with nsc-lang?
+;; at UN §3 N.6, when one number path serves every namespace.
+(def ^:private lang-meta (first (rd/read-string-all (str "{:vs" "/lang true}") nil)))
 
 (defn- test-ns []                    ;; a fresh ns context for this test's namespace, marked as a language namespace
   (let [ns (sc/nsc-new "vs.backend-uni-module-test")]

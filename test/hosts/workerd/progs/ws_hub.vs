@@ -13,7 +13,7 @@
      GET /kv-get?k=K             getWithMetadata as JSON {value metadata} (W2)
      GET /kv-list?prefix=P       the names a listing answers, as JSON (W1: an expired key is not listed)
      GET /arm/<ms> · /alarm-at · /disarm · /alarms   the object's own alarm set, read, removed (W3), and how many
-                                 POST /__vs/alarm deliveries arrived" {:vs/lang true}
+                                 POST /__vs/alarm deliveries arrived"
   (:require [clojure.string :as str]
             [vs.http-server :as server]
             [vs.host :as host]

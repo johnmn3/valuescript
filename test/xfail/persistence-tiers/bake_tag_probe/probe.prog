@@ -1,4 +1,4 @@
-(ns l14-u0-probe {:vs/lang true}
+(ns l14-u0-probe
   (:require [vs.toolchain.bake :as bake] [vs.file :as file]))
 (defn try-read [label path tables?]
   (try

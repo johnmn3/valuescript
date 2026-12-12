@@ -8,7 +8,6 @@
    Exit 0 when every output is right; 1 on any wrong or differing output. Timing is a receipt: VS_E_NEW_BUDGET_MS, when
    set, fails a median above it (the target is 50 ms; unset reports only). Run under a host that serves vs.host's
    :proc family (vs-aot --host --inherit-env --dir /::/). No bash, no python."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]))
 
