@@ -41,7 +41,7 @@
    named `l<index>` (params l0..l<arity-1>, then the frame's declared locals in order); an import is called by its
    `mod/name` symbol; the frame's state the analysis reads (uni-flag, host-abi, the conditional imports' funcidx bases,
    the scratch locals) is set on a 'WBUF' record by the frame's own mark-* defns, exactly as the current framer sets
-   it, and no byte is ever written into it." {:vs/lang true}
+   it, and no byte is ever written into it."
   (:require [vs.ir]
             [vs.compiler-utils :as cu]
             [vs.jit-wasm :as jw]

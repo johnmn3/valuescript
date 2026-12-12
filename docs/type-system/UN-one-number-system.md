@@ -2239,3 +2239,25 @@ edit below is static reading against the census rows
   - c0343. Its growth is already measured with the shims as program namespaces (124 → 248 ms, the comment at
     `user-def-meta?`), and N.4 made the shims program namespaces. So by rule 22 the lazy builder is foreseeable.
     Asked of C before L2's list is frozen.
+
+### N.6 item 1, the markers, 2026-12-12 (5:56 – 6:10 AM ET): dropped from the corpus and its two carriers, on `ts/unit-n-n4`, NOT BUILT
+
+- **The 13 corpus `ns` forms** lose their attr-map's marker (13 lines, nothing else): reader, ir, analyzer_scope,
+  macros, analyzer, core, jit/wasm_numtype, jit/wasm_builder, jit_wasm, jit/runtime_abi, compiler_utils, wasm/backend,
+  wasm/encode. toolchain/chain's check that refused them was retired in df52a21a7.
+- **The two carriers that tested for it** lose that test: compose.vs `lang-ns-src?` is deleted, and `carried-data`
+  and `top-level-defs` carry `(ns <ns>)` and the value defs only, never a declare. scripts/vs-wasm-leg `carried_data`,
+  their twin, does the same. With the corpus unmarked, the deleted branch could not fire, so their output for the
+  corpus is what the marker drop alone makes it. The front is compiled from compose.vs, so its `front.sources` row
+  and the committed front seed are now stale: both are the pack builder's, at L2's landing.
+- **What the current builder (95a011ef) does with an unmarked corpus file:** its program model, i.e. Q3's def
+  metadata and Clojure's `declare`. That is the one model the new analyzer has.
+- **Carriers left** (un_no_marker_test's source paths, `git grep -l`): `src/vs/toolchain/records.vs` (after the
+  re-stamp landing, which C's branch builds on it), the front seed (packs), and the 7 declared exemptions. 23 tracked
+  files carry the text in all, the other 12 under docs/receipts and docs/type-system, which the doc check exempts.
+- **NOT MEASURED yet, next:**
+  - Q3's cost, one corpus file per fresh session (C's 5:35 AM ET condition): run on copies, marked and unmarked,
+    since 5:56:47 AM ET.
+  - Whether a program that requires vs.analyzer composes and runs with the carry as it is now. Before the marker,
+    the 2026-12-04 measurement had every such file refuse at `make-vector`. Q2 spelled that name
+    `vs.analyzer/make-vector`. One such test (lu_noret_test) runs on the current pair after Q3's run.

@@ -509,12 +509,11 @@
   (rd/git-deps (or (read-source ctx file) "") (read-dialect ctx file)))
 
 (defn top-level-defs
-  "The top-level `(def …)` forms of `src` — never defn / defmacro — and, when `decl?`, its `(declare …)` forms, each as
-   its lines' text up to a `;` outside a string (the awk appends every byte before that one, an escape's two included),
-   every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is 0 to the
-   next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`, or
-   `(declare` then a blank or a newline)."
-  [src decl?]
+  "The top-level `(def …)` forms of `src` — never defn / defmacro / declare — each as its lines' text up to a `;`
+   outside a string (the awk appends every byte before that one, an escape's two included), every line with its newline
+   (carried_data's awk: a form is the lines from one where the bracket depth is 0 to the next line ending at depth 0
+   outside a string, kept when it starts `(def` then a blank, a newline or `^`)."
+  [src]
   (loop [ls (rd/source-lines src) d 0 ins false buf [] out []]
     (if (empty? ls)
       (str/join out)
@@ -538,35 +537,27 @@
             buf (conj buf o "\n")]
         (if (and (= d 0) (not ins))
           (let [b (str/join buf)]
-            (recur (rest ls) d ins [] (if (or (re-find #"^[ \t\n]*\(def[ \t\n^]" b)
-                                              (and decl? (re-find #"^[ \t\n]*\(declare[ \t\n]" b)))
-                                        (conj out b) out)))
+            (recur (rest ls) d ins [] (if (re-find #"^[ \t\n]*\(def[ \t\n^]" b) (conj out b) out)))
           (recur (rest ls) d ins buf out))))))
-
-(defn lang-ns-src?
-  "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
-   nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
-  [src]
-  (let [nsf (rd/ns-form-src src)]
-    (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
 
 (defn carried-data
   "carried_data: for each namespace the file requires that the artifact already carries and that has a source at
    <vsroot>/src/<ns>.vs, `(ns <ns>)` and that source's top-level value defs — compiled in front of the file so a
-   carried member reads its namespace's defs. A LANGUAGE namespace's carry is `(ns <ns> {:vs/lang true})` and its
-   declares too: a value def's init may call a name the namespace only declares (analyzer.vs ksr-head-names calls
-   make-vector, which the link serves), and in a language namespace a declare names it for analysis and makes no var.
-   MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring vs.analyzer refused at
-   `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test, …). The text."
+   carried member reads its namespace's defs. The text.
+   A value def's init may call a name the link serves and no source defines (analyzer.vs ksr-head-names calls
+   make-vector). MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring vs.analyzer refused at
+   `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test, …), and the carry then
+   took the namespace's declares too, under a marker that made a declare name a symbol without making a var. Type-system
+   unit N deleted that marker: the corpus spells every link-served name qualified (`vs.analyzer/make-vector`), so no
+   declare is carried."
   [ctx file]
   (str/join
    (keep (fn [ns]
            (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
              (when (and (file? ctx p) (art-has-ns? ctx ns))
-               (let [src (or (read-source ctx p) "")
-                     lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
-                 (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
-                      (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?))))))))
+               (let [src (or (read-source ctx p) "")]
+                 (str "(ns " ns ")\n"
+                      (memo ctx [:top-level-defs p] (fn [] (top-level-defs src))))))))
          (requires-of ctx file))))
 
 (defn- clj-files

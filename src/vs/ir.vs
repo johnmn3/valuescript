@@ -50,7 +50,7 @@
 ;; builders, the hash buffer, sha256) exist so the wasm leg can run them
 ;; without any host bridge.
 
-(ns vs.ir {:vs/lang true})
+(ns vs.ir)
 
 ;; ── smoke-ir ─────────────────────────────────────────────────────
 ;;

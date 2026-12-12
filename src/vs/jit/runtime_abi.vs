@@ -28,7 +28,7 @@
 ;; imports. Module and field names are short ASCII byte-vectors (ra-*, wh-*, wu-*),
 ;; which keeps the import sections small.
 
-(ns vs.jit.runtime-abi {:vs/lang true})
+(ns vs.jit.runtime-abi)
 
 ;; ── IR node readers for this namespace's unqualified call sites ──────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a

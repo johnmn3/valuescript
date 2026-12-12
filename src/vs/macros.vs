@@ -62,7 +62,7 @@
 ;;   analysis helpers: fusion-flag metadata, purity inference, the
 ;;     transducible-head roster, the auto-deftype shape family
 ;;   the built-in macro expander (dispatch by head symbol), at the end.
-(ns vs.macros {:vs/lang true})
+(ns vs.macros)
 
 ;; ── NATIVE INTEROP HELPERS ────────────────────────────────────────────
 ;;

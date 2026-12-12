@@ -24,7 +24,7 @@
 ;;     the macro-fn builders. Every defn takes [form scope ns opts]
 ;;     unless noted.
 
-(ns vs.analyzer {:vs/lang true})
+(ns vs.analyzer)
 
 ;; ── smoke (proves the wire end-to-end; keep first) ───────────────
 ;; Returns a recognizable sentinel a smoke gate asserts on. Not a

@@ -29,7 +29,7 @@
    never sliced; the locals and the callees are looked up in list forms (cu/form-index-of: a map built key by key is
    `assoc`, which trips); the enclosing labels are a list form, innermost last.
    A refusal follows vs.wasm.backend/gap-mode: in the builder (0) the frame's own gap (vs.jit-wasm/emit-gap), for a
-   program (1, 2) a thrown {:encode why}." {:vs/lang true}
+   program (1, 2) a thrown {:encode why}."
   (:require [vs.compiler-utils :as cu]
             [vs.jit-wasm :as jw]
             [vs.jit.runtime-abi :as ra]

@@ -24,7 +24,7 @@
 ;; same VALUE under js-arm jitEval vs wasm-arm jitEval, both legs
 ;; explicit, under Node WebAssembly + hostless wasmtime.
 
-(ns vs.jit-wasm {:vs/lang true})
+(ns vs.jit-wasm)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the

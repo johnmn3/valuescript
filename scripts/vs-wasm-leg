@@ -648,22 +648,18 @@ EOF
 # (h.V -> z3 vr-get), and boot-init installs a fixed set only, so a program that calls such a member would
 # trip on the def (`(wb/wbuf-slot "_arityType")` -> RUN-TRIP vs.jit.wasm-builder/wbuf-slot-names).
 # Compiled in front of the file, each def is stored by the linked driver's def leg (leg:def.set -> vr-set
-# under its qualified name) before the file's first form runs. A LANGUAGE namespace (its ns form carries
-# `{:vs/lang true}` outside a string) is carried as `(ns <ns> {:vs/lang true})` with its `(declare …)` forms too: a
-# value def's init may call a name it only declares (analyzer.vs ksr-head-names: make-vector), and a language
-# namespace's declare names it for analysis and makes no var (compose.vs carried-data, the same rule).
+# under its qualified name) before the file's first form runs. No `(declare …)` is carried: a value def's init that
+# calls a name the link serves spells it qualified (analyzer.vs ksr-head-names: vs.analyzer/make-vector), since
+# type-system unit N deleted the marker under which a declare named a symbol without making a var (compose.vs
+# carried-data, the same rule).
 carried_data() {
-  local ns p lang attr
+  local ns p
   for ns in $(ns_requires "$1"); do
     p="$VSROOT/src/$(printf '%s' "$ns" | tr . / | tr - _).vs"
     [ -f "$p" ] || continue
     art_has_ns "$ns" || continue
-    lang=""; attr=""
-    if ns_form_src "$p" | awk '{ s = s $0 "\n" } END { gsub(/"([^"\\]|\\.)*"/, "", s); exit !index(s, "{:vs/lang true}") }'; then
-      lang=1; attr=' {:vs/lang true}'
-    fi
-    printf '(ns %s%s)\n' "$ns" "$attr"
-    awk -v lang="$lang" 'BEGIN{d=0; ins=0; buf=""}
+    printf '(ns %s)\n' "$ns"
+    awk 'BEGIN{d=0; ins=0; buf=""}
          { line=$0; n=split(line,c,""); o=""
            for(i=1;i<=n;i++){
              ch=c[i]
@@ -676,7 +672,7 @@ carried_data() {
              o=o ch
            }
            buf=buf o "\n"
-           if(d==0 && !ins) { if(buf ~ /^[ \t\n]*\(def[ \t\n^]/ || (lang != "" && buf ~ /^[ \t\n]*\(declare[ \t\n]/)) printf "%s", buf; buf="" } }' "$p"
+           if(d==0 && !ins) { if(buf ~ /^[ \t\n]*\(def[ \t\n^]/) printf "%s", buf; buf="" } }' "$p"
   done
 }
 # ns_requires <file> — the namespaces its `(ns …)` form's `:require` names, then those its top-level `(require …)` /

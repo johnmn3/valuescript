@@ -20,7 +20,7 @@
    nothing. So a member's sequences are list forms, read with form-nth / form-count: the DSL's forms, an emitter's
    (form mt) pair, an argument list, a table of rows. A vector the DSL spells as a vector (a parameter list, a let's
    declarations) is a VECTOR FORM (acc-vec, vec-form): read the same way, vs.form-runtime/isVector (vec-form?) true of
-   it — `vector?` of one is false in a member and true in a program (MEASURED)." {:vs/lang true})
+   it — `vector?` of one is false in a member and true in a program (MEASURED).")
 
 ;; ══ the accumulator ══════════════════════════════════════════════════════════════════════════════════════════════
 

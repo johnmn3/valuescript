@@ -34,7 +34,7 @@
 ;;   (wasm-buffer-u8 mb)              copy the bytes out as one contiguous
 ;;                                    'WBU8' slab block
 
-(ns vs.jit.wasm-builder {:vs/lang true})
+(ns vs.jit.wasm-builder)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used

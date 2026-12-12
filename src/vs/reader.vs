@@ -37,7 +37,7 @@
 ;;   named members ........... pure helpers and the mint vocabulary used
 ;;                             by the analyzer and other namespaces
 
-(ns vs.reader {:vs/lang true})
+(ns vs.reader)
 
 ;; ── Headline read entries ───────────────────────────────────────
 ;; read-string builds a reader cursor and reads ONE form through the

@@ -24,7 +24,7 @@
 ;; JS arms are deleted; the notes below that quote JS bodies record the
 ;; semantics the native bodies keep.
 
-(ns vs.analyzer-scope {:vs/lang true})
+(ns vs.analyzer-scope)
 
 ;; ── smoke (proves the wire end-to-end; keep first) ───────────────
 ;; Mirrors ir.vs `smoke-ir` (returns a plain number for an unambiguous

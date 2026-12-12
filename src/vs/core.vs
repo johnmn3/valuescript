@@ -25,7 +25,7 @@
 ;;     ground rows (kernel/wasm/ground.json), the intern table (intern.vs), or a
 ;;     `prog:__vs-*` override row.
 
-(ns vs.core {:vs/lang true})
+(ns vs.core)
 
 ;; The prog--<name>--<arity> rows: defined at their arity tables later in the file;
 ;; declared here so references from earlier forms are admitted.
