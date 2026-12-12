@@ -135,7 +135,11 @@ to 729; over the 19 names of batches 3 to 5 whose scan count is printed, the sca
 and `rt-str-byte-at` once each, so it falls by about 3. reader.vs (151) calls none of them. This run also counts each
 of the 35 names in the before scan, so the receipt can give their exact counts. Left out:
 `rt-atom-meta-get` (31) reads an atom's metadata map, a part of the atom that no class reads (class 12's `@` is its
-value).
+value). Measured in the dev-image session (receipt §22, 10:34:26–10:43:33 PM ET): core.vs 5,575 → 4,753, a fall
+of 822, inside the band and 11 under the point estimate. The 35 names, counted one by one in the same scan, read 820
+calls before and 0 after. analyzer.vs 4,438 → 4,429 (9, as expected); macros.vs 172 → 170 (2, against 3); reader.vs
+unchanged. Entries holding `any` 2,530 → 2,436 of 2,837, "pure" 291 → 385; the three test files' 215 assertions
+pass. The section is analyzer.vs:7550-9633, so a line this spec cites past :7549 now sits 2,084 lines lower.
 
 ## 0. The unit
 
@@ -570,7 +574,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      67 → 79 (receipt §18): unknown calls 417 → 160, `any` 77 → 57 of 115; analyzer.vs 4,460 → 4,438. core.vs,
      79 → 96 (receipt §19): 7,284 → 6,228, `any` 2,622 → 2,554, "pure" 203 → 267. core.vs, 96 → 105 (receipt
      §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54. core.vs,
-     105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291.
+     105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291. core.vs, 112 → 147 (receipt
+     §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator

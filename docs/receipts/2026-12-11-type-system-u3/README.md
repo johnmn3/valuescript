@@ -962,3 +962,85 @@ compile; the section exactly as in the tree, lines 7550–9616, 213 forms, plus 
 **Where core.vs stands.** The printed top 30 of the 5,575 left is the names §20 lists, which are excluded with their
 reasons or left out. Below those come names of 32 calls or fewer: `flat-map?` 32, `rt-atom-meta-get` 32, `rt-ident?` 31,
 `num-subp` 31, `num-mulp` 31, `num-shr` 31, ….
+
+## 22. A fifth batch of core.vs's kernel rows: 35 more, what they move
+
+Source only, as §17 to §21. All but four of these names were below §21's printed cut. They were chosen by ranking
+every `prog:vs.core/` export and ground-row spelling not yet a row by its core.vs text calls, then reading each body
+(program_runtime.vs). The spec's 10:33 PM ET amendment held the expected delta before the source edit.
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `num-subp`, `num-mulp` | `num-subp/2` :4304, `num-mulp/2` :4305 → `$n_arith`, as `num-add` (§17) |
+| 1 | `num-min`, `num-max` | :4326, :4325 → `$n_maxmin` :4047: one of the two numbers |
+| 1 | `num-div` | :4302 → `$n_div`: a number; by zero `$nr_div0` refuses it, which is partiality, as integer `/` by zero is (§2.1) |
+| 1 | `num-shr` | :4703 → `$n_bitop`, as `num-band` (§19) |
+| 1 | `rt-sorted?`, `rt-ident?`, `rt-thrown?`, `rt-raw?`, `rt-char?`, `rt-rec-struct?`, `rt-klist?`, `rt-vec?`, `rt-strlen-gt?`, `rt-nan?`, `rt-transient?`, `rt-fn?`, `rt-cell?`, `rt-kvec?`, `rt-kroot?`, `rt-bigint?`, `rt-acc?` | :23657, :30059, :33417, :29910, :30065, :27601, :30127, :30481, :33562, :30154, :30539, :30045, :29913, :30128, :29915, :30145, :30130: `box_bool` of a test |
+| 1 | `rt-count`, `rt-nkind`, `rt-typed-kind`, `rt-arr-kind`, `rt-str-byte-at`, `rt-text-count` | :29955 (kernel `cnt`), :3568, :91412, :91418, :10923, :25977: `cbox_i32` of a count, a kind or a byte |
+| 1 | `rt-trunc`, `rt-idx` | :29880, :29903: the number itself, or one made from it |
+| 1 | `rt-char-code` | :29928: the code point boxed; a string that is not one character is refused (`pthrow_cls` of a ClassCastException), a cast refused, which is partiality |
+| 3 | `rt-acclist` | :29983 → `$plist_acc`: a new list of the builder's items, each by reference; read as `rt-accvec` (§19) |
+| 6 | `rt-ssub-r` | :33566 → `$ssub`, as `rt-ssub` (§17) |
+| 6 | `rt-jstype` | :30040 → `$jstype`, as `js-typeof` (§21) |
+
+Not a row: `rt-atom-meta-get` (:31513 → `ameta_get` of the atom's ref): it reads the atom's metadata map. That is a
+part of the atom that no class reads; class 12's `@` is the atom's value.
+
+The rows and pins are in `2abe5bb2e` (pushed before this check, its message saying so); this section and
+`session-roster147.txt` are the check.
+
+**A new instrument (scratch, not in the tree).** `eo6.vs`'s `eo-unk-count` prints each named callee's count among
+the scan's unknown calls, and their sum. That gives the batch's names exact before and after counts below the cut. Its
+text, as sent:
+
+```
+(defn eo-unk-count [nms]   ;; scratch: each name's count in eo-unk, and their sum
+  (let [v (deref eo-unk)
+        n (count v)]
+    (loop [k 0 sum 0 out ""]
+      (if (< k (count nms))
+        (let [nm (nth nms k)
+              c (loop [i 0 c 0] (if (< i n) (recur (+ i 1) (if (= (nth v i) nm) (+ c 1) c)) c))]
+          (recur (+ k 1) (+ sum c) (str out " " nm "×" c)))
+        (str "CNT sum=" sum out)))))
+```
+
+**The session check** (`session-roster147.txt`; one fresh session, 10:34:26–10:43:33 PM ET, rc 0, 547 s, no native
+compile; the section exactly as in the tree, lines 7550–9633, 213 forms, plus §10's shims and `eo6.vs`):
+
+- effect rows 13 deftests / 176 assertions (the roster's 45), ownership 6 / 30, the cell map's
+  `the-modi-state-is-local` 9: **215 passed, 0 failed**, no E row.
+- the four new assertions were written before the run and held as written: `(vs.core/num-div a b)` is `effect 2 -`
+  · `own 2 b,b -> scalar`; `(vs.core/rt-ident? a b)` is the same; `(vs.core/rt-acclist b)` is `effect 1 alloc` ·
+  `own 1 c -> fresh`; `(vs.core/rt-ssub-r s a j)` is `effect 3 alloc` · `own 3 b,b,b -> fresh`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 112 → 147 rows | 5,575 → **4,753** | 971 → 936 | 2,530 → **2,436** of 2,837 | 291 → **385** |
+| analyzer.vs | 4,438 → **4,429** | 621 → 619 | 1,006 → 1,006 | 446 → 446 |
+| macros.vs | 172 → **170** | 74 → 72 | 435 → 435 | 197 → 197 |
+| reader.vs | 151: unchanged | 78 | 54 | 24 |
+
+- **The 35 names, counted exactly** (`eo-unk-count`, before → after): 820 calls → 0, every name to 0. The groups were
+  346 (`num-subp` 31, `num-mulp` 31, `num-min` 30, `num-max` 28, `num-div` 30, `num-shr` 31, `rt-sorted?` 30,
+  `rt-ident?` 31, `rt-thrown?` 25, `rt-count` 27, `rt-raw?` 25, `rt-char?` 27), 274 (`rt-trunc` 23,
+  `rt-rec-struct?` 29, `rt-klist?` 28, `rt-char-code` 24, `rt-vec?` 21, `rt-nkind` 21, `rt-idx` 21,
+  `rt-typed-kind` 21, `rt-strlen-gt?` 30, `rt-nan?` 18, `rt-transient?` 20, `rt-str-byte-at` 18) and 200 (`rt-fn?`
+  18, `rt-cell?` 23, `rt-kvec?` 17, `rt-kroot?` 18, `rt-bigint?` 13, `rt-arr-kind` 12, `rt-text-count` 13, `rt-acc?`
+  12, `rt-acclist` 27, `rt-ssub-r` 30, `rt-jstype` 17). `rt-atom-meta-get`, not a row, read 32 before and after.
+- **Against the expectation** (about 4,742, band 4,490 to 4,827): core.vs fell by 822, inside the band. That is 11
+  less than the point estimate, so the estimate ran high by 11. Its basis, text calls × 1.156, put the 35 names at
+  833; they counted 820. The other 2 of the fall are a net elsewhere (`num-equals` 131 → 130 in the printed list). No
+  printed name rose this time.
+- analyzer.vs fell by its 9 qualified calls (`vs.core/rt-char?` 6, `vs.core/rt-nkind` 2, `vs.core/rt-text-count`
+  1), as expected. macros.vs fell by 2 against an expected 3. One of its three text calls (`vs.core/rt-kvec?`,
+  `rt-char?`, `rt-str-byte-at`, one each) was not read as an unknown call before. Which one was not measured; this
+  run counted only core.vs's scan by name.
+- The scan's "top" column fell 530 → 470.
+
+**Where core.vs stands.** Of the 4,753 left, the printed top 30 is §20's list with its reasons. Below it come
+`flat-map?` 32 and `prog-h-reduced?` 26, core.vs `defn`s (:18809, :7538); `prog-h-cast-error` 27 (:16563);
+`rt-atom-meta-get` 32 (above); `cons-cell` 28 and `vs-pr-str` 26, whose bindings were not read. Everything past the
+printed list is 32 calls a name or fewer.
