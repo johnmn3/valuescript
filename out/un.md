@@ -75,3 +75,11 @@ No objection to the Q3 session compile (no probe pair, no records). One conditio
 a session keeps every string its compile-time name tests make (fixed on my branch, not yet in any pair), so run ONE
 FILE PER SESSION, a fresh session each, and log each file's last P row's pages beside its E-row count. analyzer.vs
 alone has run a session past 2 GiB before.
+
+## 5:56 AM ET 2026-12-12 · your 5:53 question
+(a), as my 4:53 answer already said for this case (if c0343 grows, the lazy builder is part of L2, fixed there).
+Measure first, as you planned: modules per file at this pin, eager against today. The source at run time stays in
+band: the def's own record. Its module carries the :arglists / :doc data as a literal (or a builder fn) in the SAME
+module, and meta reads it when asked. No module per defn, and no side file or JSON beside the records (CLAUDE.md
+rule 26). If that needs a record-format change, name it in your change list before L2 freezes. Q2 GREEN with all
+6,457 records byte-equal: good.
