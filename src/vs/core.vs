@@ -333,7 +333,7 @@
 (declare rt-mesh-hold rt-take rt-tally-store! rt-typed-kind rt-unit-begin rt-unit-end rt-unit-end-hold rt-untyped rt-var-dynamic! rt-var-find)
 (declare rt-known-swap-fn?)   ;; D10-50: program_runtime.vs prog:vs.core/rt-known-swap-fn?
 (declare rt-var-flags rt-var-flags! rt-var-flags-swap! rt-var-get rt-var-meta rt-var-meta! rt-var-cas-meta! rt-var-name)
-(declare rt-var-named rt-var-of rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
+(declare rt-var-named rt-var-of rt-var-of-fnv rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
@@ -2532,6 +2532,15 @@
                 (rt-accpush o piece)
                 (recur (+ i 1) (+ i 1)))))))))
 
+;; THE DEFAULT CORE'S NAMES (K6; clojure.core IS cohost.core, K6-SCOPE.md §1): a var of cohost.core — the core a
+;; program on the default surface refers — prints as Clojure names it, #'clojure.core/<name>; any other var as
+;; rt-var-text writes it. MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (str #'map) printed
+;; #'cohost.core/map.
+(defn prog-h-var-text [v]
+  (let [t (rt-var-text v) n (rt-strlen t)]
+    (if (if (> n 14) (= (rt-ssub t 0 14) "#'cohost.core/") false)
+      (rt-scat "#'clojure.core/" (rt-ssub t 14 n))
+      t)))
 (defn print-scalar
   "Print a non-Ref scalar: nil→\"nil\"; a keyword (its own value class, UP1
    A1) its text `:ns/name`; a char (likewise its own class) as the reader reads
@@ -2549,7 +2558,7 @@
       (if (rt-char? x)
       (rt-ch-pr x)
       (if (rt-var? x)
-      (rt-var-text x)
+      (prog-h-var-text x)
       (if (rt-ns? x)
       (rt-ns-text x)
       ;; an exact number (UP1 A2) as Clojure's printer writes it: 1N, 1/2, 0.5M
@@ -12843,7 +12852,11 @@
         k (rt-str-find nm "/" 0)]
     (if (rt-nil? k)
       ["clojure.core" nm]
-      (if (= k 0) ["clojure.core" nm] [(rt-ssub nm 0 k) (rt-ssub nm (+ k 1) (rt-strlen nm))]))))
+      (if (= k 0)
+        ["clojure.core" nm]
+        (let [s (rt-ssub nm 0 k)]
+          ;; cohost.core's var under Clojure's name (prog-h-var-text): clojure.core IS cohost.core
+          [(if (= s "cohost.core") "clojure.core" s) (rt-ssub nm (+ k 1) (rt-strlen nm))])))))
 ;; Var's public fields ns and sym — nil for a with-local-vars var, which has neither (Clojure's Var.create)
 (defn prog-h-var-local? [v] (not (= 0 (prog--bit-and--2 (rt-var-flags v) 16))))
 (defn prog-h-var-ns [v] (if (prog-h-var-local? v) (rt-nil) (rt-ns-of (rt-seqat (prog-h-var-split v) 1 0))))
@@ -13134,14 +13147,56 @@
 ;; defined with the repl family below) is the run-time roster of the carried publics: a name it does
 ;; not know is no public of nm, and answers nil as before (UP1 ns-reflection unit: c2364 c3711 c5730).
 (declare prog-h-doc-find)
+;; the var resolve answers, as the analyzer lowers #'ns/name (rt-var-of): it mints its fn value from its own name, so a
+;; var whose name is linked, not stored (a defn of a carried library, of the unit) derefs to the fn the name reads as;
+;; a value def's registry row still answers first. MEASURED before (K6, 2026-12-09 ~4:20 PM ET, the default core): in a
+;; macro, @(resolve 'clojure.string/capitalize) was nil while @(resolve 'inc) was the fn, so camel-snake-kebab's
+;; defconversion, which calls (resolve first-fn) while it expands, threw NullPointerException
+;; a qualified name's var, its fn value callable from a LOADED record: under THE SESSION (program-runtime
+;; `prog:__vs-session-exec?`, the flag vs.wasm.backend reads; a `:redef` image) the fn value by name is the loaded reader's,
+;; clo1(name, name), which the chain's service arm applies through `DIRECT/redef-<k>` (program-runtime $ld_value,
+;; `prog:lookup-value/L`); rt-var-of's clo0(name) reaches the chain's own arms, which carry only the names the image's
+;; link saw read as values. A `:direct` image writes no service arm, so there the var keeps rt-var-of's value.
+;; MEASURED before (the cohost default core, THE SESSION, usermanager's camel-snake-kebab): its macro helper's
+;; `(convert-case (resolve first-fn) …)` called the var of clojure.string/capitalize -> `E 5 1310 2 … clojure.string/capitalize`.
+;; A var whose deref is nil (a def of nil in the registry) keeps rt-var-of's: rt-var-of-fnv sets MAYBE-FN, under which
+;; var-get answers the fn value in place of a registry nil.
+;; MEASURED (probe t3, dev image of records c49316a170): the header cell read 0 inside a defmacro's body, so it is no
+;; test of the image; the session flag is.
+;; THE SERVICE ARM'S MARK: a process that has applied a user macro's fn is a compiler that loaded it — THE SESSION, whose
+;; dev image's chain carries the service arm — so clo1 is applied there whatever the session's posture. The analyzer
+;; sets it before it applies a user macro (vs.analyzer/mx-call-loaded); a registry Var, as " vs-load-ns" is.
+;; MEASURED before (probe t10, the cohost default core, THE SESSION under `vs run`): inside a defmacro's body
+;; `(__vs-session-exec?)` read false — the `exec` posture's mark is not a `vs run` compile's — so `(resolve
+;; 'clojure.string/capitalize)` kept clo0 and camel-snake-kebab's defconversion threw `E 1 4 2 … clojure.string/capitalize`.
+;; THE MINT STAYS THE COMPILER'S (K6 landing, 2026-12-11): the var that derefs to the fn its name reads as is minted from a
+;; name computed at run time (rt-var-of, rt-clo-mk1: closures/clo-new with an unknown cid), and the core's walk keeps every
+;; chain arm for such a mint — MEASURED before (the collation landing, 2026-12-10, 8ad2f105ad6): byform-land refused the
+;; core, "the core verb's walk took a coarse fallback: E 1817 40128 34006177 0", its path prog-h-ns-own -> prog-h-name-var ->
+;; rt-var-of-fnv -> clo-new. So the core mints nothing here: the minter is THE SERVICE ARM'S fn, which the compiler that
+;; loaded a user macro installs (vs.analyzer/mx-name-var, set by mx-call-loaded through prog-h-svc-arm!); the core only
+;; calls the fn the registry Var holds, as it calls " vs-at-exit" and " vs-task-sleep". With none installed (a program on
+;; a `:direct` image) the var is the registry's, as before K6.
+(defn prog-h-svc-arm! [f] (rt-var-set! " vs-svc-arm" f))
+(defn prog-h-name-var [qn v]
+  (let [h (rt-var-find " vs-svc-arm")]
+    (if (rt-nil? h) v (rt-call1 h qn))))
+(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v) v) v))
+;; clojure.core's var of n: on the default core (cohost.core loaded: clojure.core IS cohost.core, K6-SCOPE.md §1) the
+;; cohost.core var a surface namespace refers by that name — so (resolve 'clojure.core/map) is (resolve 'map) — but
+;; for VS's macros, which stay the language's (PLAN.md K6); else the language's core var. MEASURED before (2026-12-11
+;; 9:46 AM ET, the default core, p1.vs): (identical? (resolve 'map) (resolve 'clojure.core/map)) was false.
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
-    (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+    (let [cv (if (if (prog-h-core-macro? n) false (prog-h-ns-known? "cohost.core")) (prog-h-ns-own "cohost.core" n) (rt-nil))]
+      (if (rt-nil? cv)
+        (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+        cv))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-named qn)))
-        v))))
+          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (prog-h-name-var qn (rt-var-named qn))))
+        (prog-h-var-minted v)))))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
 ;; is none), an import (a Class)
