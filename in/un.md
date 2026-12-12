@@ -228,3 +228,41 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
 - running: nothing.
 - blocked: no. L1's link holds for the re-stamp landing, as directed.
 - needs from C: nothing.
+
+## 3:01 AM ET 2026-12-12 · ts/unit-n-n4 @ ea6b30f0d
+- step: N.4 (N.4.5 done; N.4.6 done except the held rows; N.4.1 done except the front sources, which are N.4.7).
+- moved, all pushed, tier 1 GREEN on each, written, NOT VERIFIED (no engine carries N.1's vocabulary before L1's
+  pair):
+  - marker carriers among tracked files: 152 → 143 (measured with `git grep -l ':vs/lang' | wc -l`; 750 at
+    origin/ts/unit-n). None added.
+  - ff01bea36 batch 32 (N.4.6, tests and fixtures). Miniature keys re-derived, since the Engine B keys are digests
+    of fixture bytes. Control first: the old sources reproduce the old keys exactly. New keys: app a0338f80…3c03,
+    unused 7a083cd9…e0c1; core is unchanged. build-starlark over a src-only root: the old sources give a tree
+    byte-identical to the committed one; the new sources change only keys.edn's two keys and gen.manifest's line.
+    Both gen trees copied; every pin updated.
+  - 1a5d102bb batch 33: base/bin.vs, browser_loader.vs and cljs/string.vs. Named change: cljs.string index-of and
+    last-index-of answer char indices; capitalize, trim-newline and split cut at chars.
+  - c0a841191 batch 34: interop.vs. -java-hash steps are (unchecked-int …). Named changes: (str 5.0) in
+    -java-to-string is "5.0"; -java-hash of 1.0 is no longer Long's; the writer's write(x, off, len) cuts chars.
+  - 0a8b63d7a batch 35: vs.cljs. New num->str (JavaScript's Number::toString), used by to-str and js/Number.
+    Defects fixed: js-truthy? of 0.0 was true; to-str and Number toString printed "5.0" (silent since batch 20);
+    -uint32 of NaN/Infinity answered NaN. The parsers scan .charCodeAt, so they keep bytes via byte-count and
+    byte-subs. New red test: test/xfail/type-system/un/un_cljs_numbers_test.vs.
+  - ea6b30f0d batch 36: four comments in non-corpus, non-front files stop spelling the marker (base/atom, merkle,
+    toolchain/invs_engine, wasm/cabi).
+- held, named in the commits:
+  - for N.6, rows whose namespace is the -lang one:
+    - merkle_eq strict-zero, merkle_sorted's language-namespace row, attestation's strict-0 rows;
+    - compile_refusals' a-language-namespace-is-not-checked and verify.sh's c8-lang-ns probe;
+    - retirement-epochs' binding_holds_shape_proof.vs with its emitter and README.
+  - for N.5: test/kernels, test/eve-kernel, toolchain/eve-kernel.vs:528, wasm/transpile.vs and wasm/parse.vs.
+  - for N.4.7 [packs]: cljs/json (its number-str prints via (str x) and will need num->str), host, cli.vs (a comment
+    only), toolchain/{bytes,bake,records,served,serving,session}.
+- running: nothing.
+- blocked: no. L1's link holds for the re-stamp landing, as directed.
+- needs from C: one ruling. Seven tracked files keep the marker because they are recorded inputs:
+  - the five bazel/rules_vs/docs/evidence/ copies (sandbox receipts);
+  - toolchain/fixtures/linktools/src/declared.vs and retyped.vs (pinned in FIXTURES.sha256 as oracle inputs).
+  un_no_marker_test scans every tracked file, so it fails on these seven. My recommendation is a declared exemption
+  list in that test, one entry per file with its reason, failing when an entry goes stale. The other option is to
+  strip them and re-pin. Which do you want?
