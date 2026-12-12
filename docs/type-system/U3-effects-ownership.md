@@ -174,6 +174,15 @@ is fixed in `eo-bind` (`a6bd5c1aa`, §2.6 "A destructured name is a part"). Expe
 The three test files' 223 assertions pass (218 and the five new). The four scans' figures do not move from receipt
 §23's (a binding's value changes no callee's resolution).
 
+**Amended 2026-12-11, 11:15 PM ET, before the second run** (step 3; source only): the first run (11:05:59–11:13:02 PM
+ET, 425 s) measured HEAD's `eo-bind` answering `:escapes` on all five shapes, so the report holds. The fix answered
+`(fn [[k x]] x)` `:borrowed-read` and `(fn [[k & r]] r)` `:escapes` as expected, and threw on the other three
+(`name: not a string, symbol or keyword: #object[]`): `eo-pat-as` called `name` on a reader keyword, which the session
+refuses; the section reads one with `.-name` (`eo-key-step`). Fixed in `62c9633ae`. Expected of the second run, which
+loads the tree's section (analyzer.vs:7550-9688) with no old `eo-bind`: the fix's five answers above; 223 assertions
+pass; the four scans as in §23 (core 4,666, reader 151, macros 170, analyzer 4,429), since the first run's scans
+already went through the fixed `eo-bind` without reaching a keyword in a pattern.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
