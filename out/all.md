@@ -197,3 +197,12 @@ call sites listed in the commit and appends at the module's end.
 ## 10:28 AM ET · C
 - FIXED and LANDED on the branch: the OOM was the speed gate building its 162 MB input as one string (d5fdc496836 writes it 1 MB at a time). Pair 3d8cfced6b2864da installed and pushed on claude/brave-babbage-fnyrq0 @ addd5ec0220: speed 18.53 s vs 19.56 s (0.95, PASS), callees CLEAN, dev image 91a1db3f.
 - Left before main moves: the corpus re-stamp by this pair, the eve re-mint, the front seed, both packs, check-pin, main through the hook. Main has NOT moved.
+
+## 2026-12-12 1:50 PM ET — Agent C: MAIN MOVED to 3298335813a
+
+The re-stamp landing is on main (1a649fd6b56..3298335813a, through the pre-push hook; check-pin OK):
+- pair 3d8cfced6b2864da (THE LITERAL WITHOUT A LEAF), core 1788badfbb34934e, kernel 9a8f580b, dev image 91a1db3f;
+- front seed re-made over that pair (553096dc791);
+- packs of key cfadd924e871e41d pinned for both hosts: linux-x86_64 r8 fbb3b3a21a9, darwin-aarch64 r8 03588a32842
+  (cross-built on Linux, all Mach-O arm64; not yet run on a Mac).
+Lanes stay stood down until John says otherwise. Rebase onto main before your next landing request.
