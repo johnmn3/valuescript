@@ -997,6 +997,38 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
     - Fixed here: a row is unit 3's label bits (`pl-row-bits`, which is row-of's computation without `eo-labels-set`),
       `pl-row-within?` a mask test, a take's row and the builder F's row 0, random-sample's 16, and `pl-row-form`
       writes the same keyword vector from the bits. No set is built on the planner's path.
+  - **Defect 2, in unit 3's walk as a member: an `assoc` onto a vector.** The fixed planner calls unit 3's walk
+    (`eo-form-in-env`, `own-of`, `param-use`) inside the builder. That walk had never run in a linked compiler: its
+    tests ran in a dev-image session (receipt §10, §13; r30: 276 passed), where the same calls ran. Probes on the variant
+    pair, each a program calling the pair's members (`VS_TEST_DIR=<dir> VALUESCRIPT_PATH=<pair> bin/vs test -v`,
+    alone under the lock, 6:20–6:32 AM ET):
+    - PASS: `vs.reader/read-string`, `eo-env-frame!`, `eo-label-name`, and `eo-form-in-env` over `1`, `(inc 1)`,
+      `(fn [x] 1)`, `(let [x 1] (inc x))`, and `(inc y)` with `y` a local.
+    - WALL `host.construct-0`: one test (w1) of `eo-form-in-env` over five fn literals, the last of which throws an
+      `(ex-info "e" {})` (read, not run: the throw escapes that map's root through `eo-m!`); and `row-of` (its
+      `eo-labels-set` builds a set).
+    - The discriminator: `(eo-frame-reset!) (eo-root-make! 0 0) (eo-m! 0 1)` WALLS `host.construct-0` (y1), and the
+      same frame without `eo-m!` PASSES (y2). `eo-m!` is one `(assoc v r x)` onto a root-state vector. core.vs's
+      `-c2-assoc3` (3456) evaluates `(js/Array.)` for any collection that is not an array map, so every member
+      `assoc` onto a vector trips. docs/compiler-members.md's table lists `assoc` among the member trips.
+    - Fixed here, in unit 3's section, as its own commit so unit 3 can take it unchanged: `eo-vset` (beside
+      `eo-vadd`) rebuilds the vector with `conj`, and the thirteen `assoc`s onto vectors in the section call it. These
+      are the root-state writers (`eo-m!`, `eo-p!`, `eo-flag!`, `eo-hold!`, `eo-hold-parts!`, `eo-rh-add!`,
+      `eo-rph-add!`, `eo-child-add!`), `eo-recur`'s loop slot, `eo-table-push!`, `eo-classes-note!` and
+      `eo-note-arities!`.
+    - Left to unit 3, its summary-as-data surface, which no compile reaches: the two `assoc`s onto maps
+      (`eo-infer-source`, `eo-binding-classes`; past eight entries a map takes the same arm), and the `(hash-set)`
+      of `eo-labels-set`, `eo-cells-set` and `eo-latent-set` (defect 1's trap). Its tests call those from a program
+      on a linked pair, so they would wall there the same way.
+- **The variant's second link: the change list (rule 22), frozen before it starts.**
+  - `d1e005ff0`: the stage rows as bits (defect 1).
+  - The ts/unit-3 re-merge at `a7be07d89` (above).
+  - This commit: `eo-vset` in unit 3's walk (defect 2).
+  - The variant's own commit, carried over: `jit_wasm.vs` back to main's and the two trace sites (above).
+  - The consumers are 1–4 below, in order, on the new pair.
+  - Lost time, charged: the first variant link, 1393 s. Defect 2 was foreseeable by reading: the member table names
+    `assoc`, and unit 3's walk was run on the builder's path for the first time by this unit's planner without being
+    read against it. Defect 1 (`(hash-set)`) is not on the table.
 - **Consumers, in order, on the pair.**
   0. **The probe pair.** `--link <work>` without `--land` stops at `<work>/link/byform.wasm` (vs-build.vs 1682–1683).
      Installing it is `--land`, the coordinator's. A run is pointed at it by `VALUESCRIPT_PATH`, the front's override

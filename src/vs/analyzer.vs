@@ -7636,6 +7636,14 @@
 (defn eo-vhas? [v x]
   (let [n (count v)] (loop [i 0] (if (< i n) (if (= (nth v i) x) true (recur (+ i 1))) false))))
 (defn eo-vadd [v x] (if (eo-vhas? v x) v (conj v x)))
+;; (assoc v i x) for a vector v and an index it has, built by conj. In the builder this section runs as compiler member
+;; code (unit 5's planner asks it there), and a member's assoc onto a vector trips: core.vs's -c2-assoc3 evaluates
+;; (js/Array.) for any collection but an array map, the unarmed host.construct-0. MEASURED 2026-12-12 on unit 5's
+;; probe-only variant pair f7bd4353f8022b45, a program calling the pair's members: (eo-frame-reset!) (eo-root-make! 0 0)
+;; then (eo-m! 0 1) walls `host.construct-0`; the same frame without eo-m! passes (U5 §8)
+(defn eo-vset [v i x]
+  (let [n (count v)]
+    (loop [k 0 out []] (if (< k n) (recur (+ k 1) (conj out (if (= k i) x (nth v k)))) out))))
 (defn eo-split [s sep]   ;; s cut at each one-character sep (cljs-dots' loop)
   (let [n (string-length s)]
     (loop [i 0 from 0 out []]
@@ -7717,7 +7725,7 @@
   (let [t (deref eo-table)
         t (if (nil? t) (loop [i 0 v []] (if (< i 64) (recur (+ i 1) (conj v [])) v)) t)
         b (eo-bucket (nth e 0))]
-    (reset! eo-table (assoc t b (conj (nth t b) e)))
+    (reset! eo-table (eo-vset t b (conj (nth t b) e)))
     nil))
 (defn eo-sum-find [q argc]   ;; the entry of q's newest definition serving argc arguments, nil when none
   (let [t (deref eo-table)]
@@ -7836,10 +7844,10 @@
         n (count ks)
         hit (loop [i 0] (if (< i n) (if (if (= (nth ks i) kind) (= (nth ns i) name) false) i (recur (+ i 1))) -1))]
     (if (< hit 0) (eo-root-make! kind name) hit)))
-(defn eo-m! [r v] (if (< (nth (deref eo-rm) r) v) (reset! eo-rm (assoc (deref eo-rm) r v)) nil))
-(defn eo-p! [r v] (if (< (nth (deref eo-rp) r) v) (reset! eo-rp (assoc (deref eo-rp) r v)) nil))
+(defn eo-m! [r v] (if (< (nth (deref eo-rm) r) v) (reset! eo-rm (eo-vset (deref eo-rm) r v)) nil))
+(defn eo-p! [r v] (if (< (nth (deref eo-rp) r) v) (reset! eo-rp (eo-vset (deref eo-rp) r v)) nil))
 (defn eo-flag! [r b]
-  (let [f (nth (deref eo-rf) r)] (if (eo-has? f b) nil (reset! eo-rf (assoc (deref eo-rf) r (bit-or f b))))))
+  (let [f (nth (deref eo-rf) r)] (if (eo-has? f b) nil (reset! eo-rf (eo-vset (deref eo-rf) r (bit-or f b))))))
 (defn eo-flag? [r b] (eo-has? (nth (deref eo-rf) r) b))
 (defn eo-label! [b] (reset! eo-lab (bit-or (deref eo-lab) b)) nil)
 
@@ -7898,8 +7906,8 @@
               r (nth a 1)]
           (if (if (eo-rooted? a) (not (= r b)) false)
             (if (eo-whole? a)
-              (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (assoc (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))
-              (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b)))))
+              (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (eo-vset (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))
+              (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b)))))
             nil)
           (recur (+ i 1)))
         nil))))
@@ -7910,21 +7918,21 @@
         (let [a (nth v i)
               r (nth a 1)]
           (if (if (eo-rooted? a) (not (= r b)) false)
-            (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))
+            (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))
             nil)
           (recur (+ i 1)))
         nil))))
 (defn eo-rh-add! [r b]    ;; root b's value holds root r's, whole
-  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (assoc (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))))
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (eo-vset (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))))
 (defn eo-rph-add! [r b]   ;; root b's value holds a part of root r's
-  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))))
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (eo-vset (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))))
 (defn eo-child-add! [r k c]
   (if (= k "?")
     nil
     (let [ch (nth (deref eo-rch) r)
           n (count ch)
           hit (loop [i 0] (if (< (+ i 1) n) (if (= (nth ch i) k) true (recur (+ i 2))) false))]
-      (if hit nil (reset! eo-rch (assoc (deref eo-rch) r (conj (conj ch k) c)))))))
+      (if hit nil (reset! eo-rch (eo-vset (deref eo-rch) r (conj (conj ch k) c)))))))
 (defn eo-child [r k]   ;; the cell a map literal's root keeps at key k, -1 when none (or the map was updated since)
   (if (eo-flag? r 4)
     -1
@@ -9312,7 +9320,7 @@
         top (if (= k 0) nil (nth ls (- k 1)))
         kind (if (nil? top) 2 (nth top 0))]
     (cond
-      (= kind 1) (do (reset! eo-loops (assoc ls (- k 1) [1 (if (= (count (nth top 1)) 0) args (eo-join-each (nth top 1) args))]))
+      (= kind 1) (do (reset! eo-loops (eo-vset ls (- k 1) [1 (if (= (count (nth top 1)) 0) args (eo-join-each (nth top 1) args))]))
                      eo-none)
       ;; the definition's own arity: a self tail call, and what it answers is the frame's answer
       (if (= kind 0) (not (nil? (deref eo-self))) false)
@@ -9525,7 +9533,7 @@
           (recur (+ i 2)
                  (if (< hit 0)
                    (conj (conj out nm) c)
-                   (if (= (nth out (+ hit 1)) c) out (assoc out (+ hit 1) "shared")))))
+                   (if (= (nth out (+ hit 1)) c) out (eo-vset out (+ hit 1) "shared")))))
         (reset! eo-watch-out out)))))
 ;; the arity [ps] of q, its body f's elements from i: read, settled, and written as its entry
 ;; [q n rest? labels cells latent modes result]
@@ -9762,7 +9770,7 @@
     (loop [i 0]
       (if (< i (count ents))
         (let [e (nth ents i)
-              e2 (if (= (nth e 7) "") (assoc e 7 "shared") e)]     ;; never returns: written shared (§2.2)
+              e2 (if (= (nth e 7) "") (eo-vset e 7 "shared") e)]     ;; never returns: written shared (§2.2)
           (eo-table-push! e2)
           (if (eo-trace?) (eo-trace! (str q " | " (eo-effect-line e2) " | " (eo-own-line e2))) nil)
           (recur (+ i 1)))
