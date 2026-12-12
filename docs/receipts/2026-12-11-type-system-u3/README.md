@@ -1404,3 +1404,6 @@ compile; the section exactly as in the tree, lines 7550–9765):
   read the 371 expected (the 369 r17 and r18 showed, `rt-xf-new-n` 2), and the other names rose by 2 net
   (`num-equals` 130 → 127; the rest are below the answer's cut). macros.vs fell by 1, expected about 3: over by 2, as
   its `rt-addr` calls were never unknown.
+- **The re-check** (`session-roster242-pin.txt`; tests only, one fresh session, 1:03:48–1:05:55 AM ET, rc 0, 127 s; the
+  tree at `05317b7af`): effect rows 196 (the roster's 65), ownership 35, the cell map's 9: **240 passed, 0 failed**,
+  no E row. The corrected pin reads `effect 3 -` · `own 3 b,b,c -> shared`.

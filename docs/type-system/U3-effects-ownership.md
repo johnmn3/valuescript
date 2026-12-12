@@ -291,7 +291,14 @@ about 163. reader.vs and analyzer.vs call none: 121 and 4,358, unchanged. Five n
 · `own 2 b,b -> scalar`), `rt-map-assoc` (`effect 3 alloc` · `own 3 c,c,c -> reuse:0`, as `rt-passoc`),
 `rt-stream-set!` (`effect 3 write-cell w:p0` · `own 3 b,b,s -> alias:2`, as `rt-acc-set`), `rt-atom-write!`
 (`effect 2 write-cell w:p0` · `own 2 b,s -> alias:0.@`), and `vector-nth-arm` with a default (`effect 3 -` · `own 3
-b,b,b -> shared`: a part of argument 0 joined with argument 2). 240 assertions pass.
+b,b,b -> shared`: a part of argument 0 joined with argument 2). 240 assertions pass. Measured (r19, 12:56:00–1:02:47
+AM ET, 407 s; receipt §28): core.vs 3,961 → 3,592, a fall of 369, inside the band and 2 under the point estimate (the
+31 names read the 371 expected; other names rose by 2 net); macros.vs 166 → 165, over by 2 (its `rt-addr` calls were
+never unknown); reader.vs and analyzer.vs unchanged. `any` 2,381 → 2,338 and "pure" 432 → 474 in core.vs. 239 passed,
+1 failed: the `vn3` pin's expectation was wrong in its default's mode. A parameter the answer may be whole is consumed
+(`eo-fate!`), as `ident`'s pin holds, so the line is `own 3 b,b,c -> shared`; the result, `shared`, is the class 2
+change. The pin was corrected (`05317b7af`) and the tests re-run alone (r20, 1:03:48–1:05:55 AM ET): 240 passed, 0
+failed.
 
 ## 0. The unit
 
@@ -639,9 +646,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 211 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 242 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the last 16). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the next 16, §28 the last 31). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -739,6 +746,13 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      `object-or-form?`, `ref-instance?`, `cons-instance?`, `lazy-seq-instance?`, `eof-sentinel?`, `skip-sentinel?`,
      `splice-marker?`, `string-ends-with?`, `js-nan?`; 6 — `string-concat-3` (a fresh leaf per `runtime_str_flat`
      step).
+     A tenth batch (receipt §28): 31 `vs.core/` leaves ranked 31–130 among core.vs's unknown callees, each classed as
+     the core fn of the same shape. 1 — `num-gt`, `num-le`, `num-bor`, `num-shl`, `rt-addr`, `rt-int`,
+     `rt-state-fcount`, `rt-map-has?`, `rt-blob-off`, `vector-count`; 2 — `vector-nth-arm`, `rt-hm-get3`,
+     `hash-map-get-arm`, `rt-clo-name`, `rt-aget1`; 3 — `rt-xf-new`, `rt-vfn`, `rt-setof`, `rt-vslice`; 4 —
+     `rt-map-assoc`, `rt-map-dissoc`, `rt-set-assoc`, `rt-vconj-lin`, `rt-lconj`, `rt-transient`; 6 — `rt-xf-new-n`,
+     `rt-cs-split`, `rt-byte`, `rt-acc-sized`; 13 — `rt-atom-write!`; 29 — `rt-stream-set!`. Class 2 joins the third
+     argument of `vector-nth-arm`, `rt-hm-get3` and `hash-map-get-arm` into the result, as `get`'s default.
 
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
@@ -768,7 +782,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      (receipt §25): 4,666 → 4,202, `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs 170 → 166; analyzer.vs 4,429 →
      4,428. core.vs, 187 → 195 (receipt §26): 4,202 → 3,992, `any` 2,395 → 2,386, "pure" 419 → 427. 195 → 211
      (receipt §27): core.vs 3,992 → 3,961, `any` 2,386 → 2,381, "pure" 427 → 432; reader.vs 151 → 121, `any` 54 →
-     52; analyzer.vs 4,428 → 4,358, `any` 1,006 → 997, "pure" 446 → 455.
+     52; analyzer.vs 4,428 → 4,358, `any` 1,006 → 997, "pure" 446 → 455. 211 → 242 (receipt §28): core.vs 3,961 →
+     3,592, `any` 2,381 → 2,338, "pure" 432 → 474; macros.vs 166 → 165.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
