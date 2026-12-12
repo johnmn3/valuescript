@@ -234,6 +234,11 @@
         "(defn pcnt [f] (polymorphic-count f))\n"
         "(defn eofq [x] (eof-sentinel? x))\n"
         "(defn sc3 [a b c] (string-concat-3 a b c))\n"
+        "(defn ngt [a b] (vs.core/num-gt a b))\n"
+        "(defn ma [m k v] (vs.core/rt-map-assoc m k v))\n"
+        "(defn sts [s i v] (vs.core/rt-stream-set! s i v))\n"
+        "(defn aw [a v] (vs.core/rt-atom-write! a v))\n"
+        "(defn vn3 [v i d] (vs.core/vector-nth-arm v i d))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -320,6 +325,14 @@
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pcnt"))))
   (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/eofq"))))
   (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc3"))))
+  ;; the tenth batch: vs.core leaves classed as the core fn of the same shape — a compare, an assoc (as rt-passoc), a
+  ;; slot write answering the value (as rt-acc-set), an atom's cell written, and an element read with a default, which
+  ;; joins the default into the answer as get's does
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ngt"))))
+  (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ma"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sts"))))
+  (is (= ["effect 2 write-cell w:p0" "own 2 b,s -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aw"))))
+  (is (= ["effect 3 -" "own 3 b,b,b -> shared"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn3"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

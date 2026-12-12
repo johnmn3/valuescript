@@ -8279,6 +8279,20 @@
 ;;     splice-marker? (heap-class tests), string-ends-with? (runtime_ends_with_p, a boolean), js-nan? (f64.ne of the
 ;;     value with itself) · 6 — string-concat-3 (a right fold of runtime_str_flat: each step a fresh leaf of its
 ;;     operands' bytes, a rope flattened into it).
+;; The tenth batch, vs.core's leaves ranked 31-130 among core.vs's unknown callees, each classed as the core fn of the
+;;     same shape: 1 — num-gt, num-le ($pcmpf), num-bor, num-shl ($n_bitop), rt-addr, rt-int, rt-state-fcount ($fc),
+;;     rt-map-has? (as contains?), rt-blob-off, vector-count (ground row k7cnt) · 2 — vector-nth-arm (k7vnth2 /
+;;     k7vnth3), rt-hm-get3 and hash-map-get-arm (k7_hmget), rt-clo-name (the name slot), rt-aget1; the three
+;;     3-operand ones answer their not-found argument on a miss, so class 2 joins it as get's default · 3 — rt-xf-new
+;;     (a new block holding its argument), rt-vfn (a new fn object holding its fn), rt-setof (as set), rt-vslice (as
+;;     subvec) · 4 — rt-map-assoc, rt-map-dissoc, rt-set-assoc, rt-vconj-lin, rt-lconj, rt-transient (as assoc,
+;;     dissoc, conj, transient) · 6 — rt-xf-new-n, rt-cs-split, rt-byte, rt-acc-sized · 13 — rt-atom-write! ($kwrite:
+;;     the cell written, the new value held; the displaced value it answers is read through the cell) · 29 —
+;;     rt-stream-set! (a slot written under the store rule, the value answered).
+;;     Not rows: js/kr.runtime_deref (interop), cons-cell (a host stub of .unresolved-callees), the tally's own
+;;     rt-atom-mark!, rt-atom-retire!, rt-kstat-free and rt-epoch-pin, the var table's rt-var-named, rt-var-get,
+;;     rt-var-root, rt-dyn and rt-var-flags, rt-bytes (an argument or a new string), rt-root-with-meta (no core class
+;;     to match), rt-try0 (a caught call).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8336,6 +8350,18 @@
         (= nm "vs.core/rt-array-map?") (= nm "vs.core/rt-same?") (= nm "vs.core/rt-ch-code") (= nm "vs.core/rt-trunc-div")
         (= nm "vs.core/rt-bin-len") (= nm "vs.core/rt-xf-kind") (= nm "vs.core/rt-str-find-last")
         (= nm "vs.core/rt-isint?") (= nm "vs.core/rt-fc") (= nm "vs.core/alength")) 1
+    (or (= nm "vs.core/num-gt") (= nm "vs.core/num-le") (= nm "vs.core/num-bor") (= nm "vs.core/num-shl")
+        (= nm "vs.core/rt-addr") (= nm "vs.core/rt-int") (= nm "vs.core/rt-state-fcount") (= nm "vs.core/rt-map-has?")
+        (= nm "vs.core/rt-blob-off") (= nm "vs.core/vector-count")) 1
+    (or (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3") (= nm "vs.core/hash-map-get-arm")
+        (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
+    (or (= nm "vs.core/rt-xf-new") (= nm "vs.core/rt-vfn") (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
+    (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+    (or (= nm "vs.core/rt-xf-new-n") (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
+        (= nm "vs.core/rt-acc-sized")) 6
+    (= nm "vs.core/rt-atom-write!") 13
+    (= nm "vs.core/rt-stream-set!") 29
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
@@ -8907,11 +8933,17 @@
                 step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
                            (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
                            :else "*")
-                ;; (get m k default) / (nth v i default): the default may be the answer
+                ;; (get m k default) / (nth v i default), and the roster's three 3-operand leaves that answer their
+                ;; not-found argument on a miss: the default may be the answer
                 dflt (loop [i 2 d eo-none]
                        (if (< i n)
                          (let [v (eo-walk (form-nth f i) env)]
-                           (recur (+ i 1) (if (if (= i 3) (or (= nm "get") (= nm "nth") (= nm "get-in")) false) (eo-join d v) d)))
+                           (recur (+ i 1) (if (if (= i 3)
+                                                  (or (= nm "get") (= nm "nth") (= nm "get-in")
+                                                      (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
+                                                      (= nm "vs.core/hash-map-get-arm"))
+                                                  false)
+                                            (eo-join d v) d)))
                          d))]
             (eo-join (eo-ext v0 step) dflt)))
       (or (= c 3) (= c 5))
