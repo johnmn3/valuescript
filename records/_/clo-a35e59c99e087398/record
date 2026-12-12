@@ -1,0 +1,25 @@
+vs-record 1
+name clo-a35e59c99e087398
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1d609bf4de8107380e23b263cafcde2a47fd2588e35dd9c0bdfb94777a156864 1039
+module clo-a35e59c99e087398 clo-a35e59c99e087398.wasm sha256:e8120c890e5ccf444ba7c78b58da8d29c575543eb48a919cdb4240cee146a819 1776 kind=1 cid=clo-a35e59c99e087398 capc=2 argc=0 arity=66
+leaf clo-a35e59c99e087398 0 "\x02:state"
+leaf clo-a35e59c99e087398 1 "vs.core/rt-get-door"
+leaf clo-a35e59c99e087398 2 "vs.core/prog--get--2"
+leaf clo-a35e59c99e087398 3 "deref"
+leaf clo-a35e59c99e087398 4 "\x02:validator"
+leaf clo-a35e59c99e087398 5 "\x01java.lang.IllegalStateException"
+leaf clo-a35e59c99e087398 6 "Invalid reference state"
+leaf clo-a35e59c99e087398 7 "cohost.adapter/ex*"
+leaf clo-a35e59c99e087398 8 "throw-error"
+leaf clo-a35e59c99e087398 9 "cohost.atom/representable?"
+leaf clo-a35e59c99e087398 10 "cohost.atom/factory"
+leaf clo-a35e59c99e087398 11 "lookup-value"
+leaf clo-a35e59c99e087398 12 "\x02:eve-value?"
+leaf clo-a35e59c99e087398 13 "boolean"
+leaf clo-a35e59c99e087398 14 "clo-a9474a058784c82c"
+leaf clo-a35e59c99e087398 15 "clo-96d43d8246329133"
+leaf clo-a35e59c99e087398 16 "cohost.adapter/try-all"
+leaf clo-a35e59c99e087398 17 "\x02:cohost.atom/transition"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

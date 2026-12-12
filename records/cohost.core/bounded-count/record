@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/bounded-count
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0173bba2aa8d4fbe17b75202a07b543bd9c5b5f433895d77850789967a7c83c4 385
+module meta meta.wasm sha256:f0ecbe841e71db9eca67b9a438c8c17387778a98b18d7589eacaa9c5b442342c 894 kind=0
+module fn fn.wasm sha256:f67f10215598bcbebc73f73184a10fc58317b732beb4b79c48d55683eabfccbb 1122 kind=1 arity=66
+leaf meta 0 "cohost.core/bounded-count"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bounded-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "If coll is counted? returns its count, else will count at most the first n\x0a  elements of coll using its seq"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.9"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Counted"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/count"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/seq"
+leaf fn 5 "cohost.core/<"
+leaf fn 6 "cohost.shim/Numbers-inc"
+leaf fn 7 "cohost.core/next"
+inline cohost.core/counted?
+inline cohost.core/inc
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

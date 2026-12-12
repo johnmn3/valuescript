@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Math-tan
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ddb6d9aebd0e90841f46bde2fb8255f0c9c83bbcc2baee6c0e4450175fa0593d 54
+module value value.wasm sha256:4f4fde6e7c8069125be000ceafcbe22f1e823d74a6843e977c9f92f8e3d515b6 986 kind=2
+module meta meta.wasm sha256:3ecbea60a190ac08845c41357aa06fb0750065ddad63b7a197424f451725f1d4 485 kind=0
+leaf value 0 "cohost.shim/Math-tan"
+leaf value 1 "Math/"
+leaf value 2 "tan"
+leaf value 3 "vs.core/rt-str2-door"
+leaf value 4 "vs.core/prog--str--2"
+leaf value 5 "cohost.shim/unsupported"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01tan"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-tan"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+inline cohost.shim/unsupported-math
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

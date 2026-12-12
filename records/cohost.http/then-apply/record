@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.http/then-apply
+source vendor/cohost/src/cohost/http.cljc
+span sha256:198d6cc4588822c2724602d046cc996fc2d90a9900e95222b83e45983d1d5101 164
+module meta meta.wasm sha256:0694f81b709f97271635ff24c7d5a4ed3dcd5d83ca7e96f03cab20c34b80b6e6 872 kind=0
+module fn fn.wasm sha256:5612b8779fd37c111c153c08c7be1f918cca1a5e1d36d189fc73f95b6c1dd502 568 kind=1 arity=66
+leaf meta 0 "cohost.http/then-apply"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01then-apply"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "CompletableFuture.thenApply: a future of (f v) once fut's value v is in."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fut"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-d79734aca9d5c334"
+leaf fn 1 "cohost.http/run-async"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

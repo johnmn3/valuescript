@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/token-name
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f1215f04903c1c3b3da2bad0c103d08fb4cbfa7332a1dddf40b5ac691c4f2a2a 123
+module meta meta.wasm sha256:6d93dda4ae7e88163bbba5330e02cbdbdca9a89397eeabc1325ebc87472975fe 813 kind=0
+module fn fn.wasm sha256:d94c81b1161701909321e753ada6db810346fd03c53dc9f146ce06884849ec40 712 kind=1 arity=66
+leaf meta 0 "cohost.shim/token-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01token-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01prefix"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-f7fe2510ccef5f87"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+leaf fn 5 "vs.core/rt-str2-door"
+leaf fn 6 "vs.core/prog--str--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

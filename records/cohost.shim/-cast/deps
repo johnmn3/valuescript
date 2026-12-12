@@ -1,0 +1,9 @@
+cohost.adapter/ex*
+cohost.shim/canon
+cohost.shim/class-of
+cohost.shim/instance-of?
+nil?
+str
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/or-core

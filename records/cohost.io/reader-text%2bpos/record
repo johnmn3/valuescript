@@ -1,0 +1,60 @@
+vs-record 1
+name cohost.io/reader-text+pos
+source vendor/cohost/src/cohost/io.cljc
+span sha256:67c58fcd44296e9863dc2c7b62bef28eda3c5147f85d52db02a9912d8732dd8f 436
+module meta meta.wasm sha256:51d9f80748c136697014e1f7636ff54564a382ecf89a51082666ef99c66ac01c 1032 kind=0
+module fn fn.wasm sha256:309583d741d98d88b27fc26ff22f8c1d6ff6f74fcf67efab6abb1051d6b618a5 3114 kind=1 arity=65
+leaf meta 0 "cohost.io/reader-text+pos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reader-text+pos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The effective [text pos] of a reader: for a pushback reader, the\x0a   unread buffer followed by the underlying reader's UNREAD text,\x0a   indexed from 0 (reader-advance! drains the buffer first)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/pushback-reader"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "\x02:state"
+leaf fn 22 "deref"
+leaf fn 23 "\x02:buf"
+leaf fn 24 "\x02:under"
+leaf fn 25 "\x02:text"
+leaf fn 26 "\x02:pos"
+leaf fn 27 "vs.core/rt-text-subs2"
+leaf fn 28 "vs.interop/java-str"
+leaf fn 29 "identity"
+leaf fn 30 "vs.core/rt-vec-lit"
+inline cohost.io/is?
+inline cohost.io/state-of
+inline cohost.io/under-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

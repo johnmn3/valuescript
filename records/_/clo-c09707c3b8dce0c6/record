@@ -1,0 +1,17 @@
+vs-record 1
+name clo-c09707c3b8dce0c6
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2f8d6f49538ff6476219fa1d6f47b8be7b6480503f583c057758347b83e879c4 323
+module clo-c09707c3b8dce0c6 clo-c09707c3b8dce0c6.wasm sha256:fe3c9d151aae0c4be3a3a4fab923c6f70c1951e1aee72971b38c1d765fbba280 788 kind=1 cid=clo-c09707c3b8dce0c6 capc=0 argc=1 arity=65
+leaf clo-c09707c3b8dce0c6 0 "\x02:count"
+leaf clo-c09707c3b8dce0c6 1 "vs.core/rt-get-door"
+leaf clo-c09707c3b8dce0c6 2 "vs.core/prog--get--2"
+leaf clo-c09707c3b8dce0c6 3 "vs.core/num-le"
+leaf clo-c09707c3b8dce0c6 4 "\x02:owner"
+leaf clo-c09707c3b8dce0c6 5 "zipmap"
+leaf clo-c09707c3b8dce0c6 6 "identity"
+leaf clo-c09707c3b8dce0c6 7 "vs.core/num-dec"
+leaf clo-c09707c3b8dce0c6 8 "lookup-value"
+leaf clo-c09707c3b8dce0c6 9 "update"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

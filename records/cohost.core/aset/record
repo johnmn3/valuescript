@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.core/aset
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dba6628d7069318c9d697c5cd851327e0a42cb4d4d213bc8c7a7c08e93536727 502
+module meta meta.wasm sha256:b5d656b201fbeb8abbc42651f51544a4bac3eae7240bce96ad0cfa07debd9f2b 1031 kind=0
+module fn fn.wasm sha256:b3e733e7eadf120933d9350e9d5898d184971c043a048de9c2d4ab06d66b4728 2058 kind=1 arity=67
+leaf meta 0 "cohost.core/aset"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01aset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01array"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01val"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01idx2"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01idxv"
+leaf meta 16 "list"
+leaf meta 17 "\x02:doc"
+leaf meta 18 "Sets the value at the index/indices. Works on Java arrays of\x0a  reference types. Returns val."
+leaf meta 19 "\x02:inline"
+leaf meta 20 "clo-591795e7f4830f49"
+leaf meta 21 "\x02:added"
+leaf meta 22 "1.0"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/rt-store!"
+leaf fn 6 "vs.core/rt-acc-set"
+leaf fn 7 "aset"
+leaf fn 8 "\x01java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 9 "Index "
+leaf fn 10 " out of bounds for length "
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+inline cohost.shim/Array-set
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

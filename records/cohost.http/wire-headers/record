@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.http/wire-headers
+source vendor/cohost/src/cohost/http.cljc
+span sha256:94ecbaca9474e600c07fedcab829113b95bc1acb8b54fcecac4dcdc8fdc72c8e 208
+module meta meta.wasm sha256:9cd4dcf62a9d4f4666d70b0b2da9aa82bb896911fe85202d9f549c7bdfbaca3d 960 kind=0
+module fn fn.wasm sha256:86465cc1852822984f21c5538541190df766573ca2172768d9dffc5b3904ee25 583 kind=1 arity=65
+leaf meta 0 "cohost.http/wire-headers"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wire-headers"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A request's headers as Eve's leaf takes them: one value per name\x0a   (several values joined with a comma, as HTTP allows)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01hm"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "clo-a6d2ac5abeabaa5b"
+leaf fn 2 "map"
+leaf fn 3 "into"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

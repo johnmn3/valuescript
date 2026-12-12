@@ -1,0 +1,11 @@
+vs-record 1
+name clo-584726cc6e6deb3f
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-584726cc6e6deb3f clo-584726cc6e6deb3f.wasm sha256:985b37e8ae0d9645f1225084c35d66818a7f35c7faa4db737cf6a2087b42bf6e 545 kind=1 cid=clo-584726cc6e6deb3f capc=0 argc=1 arity=65
+leaf clo-584726cc6e6deb3f 0 "meta"
+leaf clo-584726cc6e6deb3f 1 "\x02:ns"
+leaf clo-584726cc6e6deb3f 2 "vs.core/rt-get-door"
+leaf clo-584726cc6e6deb3f 3 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,49 @@
+vs-record 1
+name cohost.shim/-count
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cec517537d903763fcf57141622c1bd56458d7ed1d65843fa8fa8e78e62f3aca 172
+module meta meta.wasm sha256:c8826abd3d791ad610cfa7040708af703be61c3ad151d833ea995a8e04cf2627 486 kind=0
+module fn fn.wasm sha256:2b46c5081bed5c917a7b6a9d75c59d56d4c0476dd6e71b98e199308d523de3ec 2551 kind=1 arity=65
+leaf meta 0 "cohost.shim/-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "\x02:memory/state"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:sealed"
+leaf fn 11 "Transient used after persistent! call"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:cohost.memory/transient-sealed"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "\x02:memory/scope"
+leaf fn 18 "\x02:closed"
+leaf fn 19 "Transient used outside its scope"
+leaf fn 20 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 21 "cohost.memory/hosting"
+leaf fn 22 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 23 "\x02:cohost.memory/no-hosting"
+leaf fn 24 "\x02:op"
+leaf fn 25 "\x02:ops"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "\x02:count"
+leaf fn 28 "\x02:root"
+leaf fn 29 "vs.core/prog-h-vs-type"
+leaf fn 30 "cohost.adapter/MList"
+leaf fn 31 "vs.core/prog-h-type-key"
+leaf fn 32 "vs.core/num-equals"
+leaf fn 33 "\x02:state"
+leaf fn 34 "vs.core/char-count"
+inline cohost.adapter/mlist?
+inline cohost.memory/t-count
+inline cohost.shim/transient-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

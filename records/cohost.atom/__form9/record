@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form9
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:9e0f265ab16b1b0f4f9ec3b66af68e435730ac8d03e71c5fdce9ad1b585ee755 250
+module meta meta.wasm sha256:7ae0c85749a5c37334386491c4b3d1d4517754216295264b0f8f0606c965cc03 480 kind=0
+leaf meta 0 "cohost.atom/set-fill!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

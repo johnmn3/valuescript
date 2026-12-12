@@ -1,0 +1,13 @@
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/seq
+cohost.core/aget
+cohost.core/apply
+cohost.core/aset
+cohost.shim/Array-set
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

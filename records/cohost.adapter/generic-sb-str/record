@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.adapter/generic-sb-str
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:19bbd822c7672e53178a90ca471b863b590eb5f5a2123a5a639316d76f69169f 52
+module meta meta.wasm sha256:2c524c10efae3616073982f670c8f54e5906764383cc5cab3303f829990cb19c 811 kind=0
+module fn fn.wasm sha256:53c3ee07d7d7067df25cc61a93d9bc8ae247f49ee14aca5b3c0397f083d56bc2 593 kind=1 arity=65
+leaf meta 0 "cohost.adapter/generic-sb-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generic-sb-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "deref"
+leaf fn 6 "apply"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.thread/completed-future
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:039c5156d1b293760aede6b9d22b9337b97a43f4039733897d0a62e78e88148e 308
+module meta meta.wasm sha256:000dd96405e366881c124edac6cd1f25f6f750f99e6740ce55e7f477e5106870 1019 kind=0
+module fn fn.wasm sha256:f77fd88768050c33d15a82e54e1d2325e6d83fa6b1b8ebe04f999f019ab5d5b7 575 kind=1 arity=65
+leaf meta 0 "cohost.thread/completed-future"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01completed-future"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A layer future already holding outcome ({:status :done :value v} or\x0a   {:status :error :error e}): what an asynchronous call answers on a host\x0a   with no thread layer, where the work ran on the caller's thread."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01outcome"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost/kind"
+leaf fn 1 "\x02:cohost.thread/future"
+leaf fn 2 "\x02:state"
+leaf fn 3 "atom"
+leaf fn 4 "\x02:bell"
+leaf fn 5 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

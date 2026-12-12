@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/seq-to-map-for-destructuring
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:962beec72984097ef0ce14ac623f23754fb8137517f00b15bded4ff5114572da 349
+module meta meta.wasm sha256:5f9313942fbab50ee7f49b80b26e82338423e9dd87b0c9483012bbb074e612ce 908 kind=0
+module fn fn.wasm sha256:1033397de2745bc169f06623b7922b53b22c53bac355b7f2e60099de6737ec82 887 kind=1 arity=65
+leaf meta 0 "cohost.core/seq-to-map-for-destructuring"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq-to-map-for-destructuring"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Builds a map from a seq as described in\x0a  https://clojure.org/reference/special_forms#keyword-arguments"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.11"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/next"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/RT-toArray"
+leaf fn 3 "cohost.shim/PersistentArrayMap-createAsIfByAssoc"
+leaf fn 4 "cohost.core/seq"
+leaf fn 5 "cohost.core/first"
+leaf fn 6 "cohost.shim/PersistentArrayMap-EMPTY"
+inline cohost.core/to-array
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

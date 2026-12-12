@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-getObject
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7dd6ef1f7d0da77e0326c07b11500f4519bdd8d88bdddff50433031dd611cb7f 101
+module value value.wasm sha256:3291872ee3cd157768dee046b1170927290a51d398ed632b71365c861d446e67 692 kind=2
+module meta meta.wasm sha256:ef859db5fcd0cca1112bdafb6b924dcdc82062af811f5c60906fadaf3f0ef45e 487 kind=0
+leaf value 0 "cohost.shim/-getObject"
+leaf value 1 "getObject"
+leaf value 2 "\x02:cohost.sql/result-set"
+leaf value 3 "clo-7aa914e7ef83ca37"
+leaf value 4 "make-variadic-fn"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getObject"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

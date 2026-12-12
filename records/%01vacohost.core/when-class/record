@@ -1,0 +1,16 @@
+vs-record 1
+name vacohost.core/when-class
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:e44312580c2ead5c03d5e0eb8118406a73f5bd0c76d20c9a68a98fae4573066e 790 kind=1 arity=68
+leaf fn 0 "\x01try"
+leaf fn 1 "list"
+leaf fn 2 "\x01Class\x00forName"
+leaf fn 3 "concat"
+leaf fn 4 "seq"
+leaf fn 5 "\x01catch"
+leaf fn 6 "\x01java.lang.ClassNotFoundException"
+leaf fn 7 "\x01___f1192534097_0__auto__"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

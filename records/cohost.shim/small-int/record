@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.shim/small-int
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:85a090a90c82d95df727feb9f14a1e8533d1a2558d1d90e27517be336241a498 185
+module meta meta.wasm sha256:f6d5df948cf4c8daf874af80244c64a843b8325acfc3f4f9ac2321df565cafaf 794 kind=0
+module fn fn.wasm sha256:7137f50f840d051e412986d562969fa93252b50b4a5f9fcab40d149f1608aa40 939 kind=1 arity=65
+leaf meta 0 "cohost.shim/small-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01small-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "-"
+leaf fn 1 "vs.core/rt-text-subs3"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "+"
+leaf fn 4 "set"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf fn 7 "clo-f8accc28556ead3a"
+leaf fn 8 "reduce"
+leaf fn 9 "vs.core/num-mul"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

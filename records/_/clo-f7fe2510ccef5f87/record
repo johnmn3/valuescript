@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f7fe2510ccef5f87
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f1215f04903c1c3b3da2bad0c103d08fb4cbfa7332a1dddf40b5ac691c4f2a2a 123
+module clo-f7fe2510ccef5f87 clo-f7fe2510ccef5f87.wasm sha256:5f8876fa37fde2d998e3c3ab82c4df2914d7069e27ad65556f65ba5e2303e432 594 kind=1 cid=clo-f7fe2510ccef5f87 capc=0 argc=1 arity=65
+leaf clo-f7fe2510ccef5f87 0 "str"
+leaf clo-f7fe2510ccef5f87 1 "."
+leaf clo-f7fe2510ccef5f87 2 "vs.core/num-equals"
+leaf clo-f7fe2510ccef5f87 3 "_"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

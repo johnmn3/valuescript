@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.thread/q-norm
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:db9b7b00a3aba41b58000446e9b6c13f52cbaaff229cfeb2311d1d3c32d3da56 200
+module meta meta.wasm sha256:b03bb1843ec07c1fdaff37f32295915c0d546877c7d731af8f4294ea0793bf88 900 kind=0
+module fn fn.wasm sha256:65a04dc29f531cc1fb8e5ece12efae556f7a907d651ef61a0080df80349c7315 867 kind=1 arity=65
+leaf meta 0 "cohost.thread/q-norm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01q-norm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Restore the two-list invariant: :front is non-empty when the queue is."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01q"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:front"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "empty?"
+leaf fn 4 "\x02:back"
+leaf fn 5 "seq"
+leaf fn 6 "reverse"
+leaf fn 7 "list"
+leaf fn 8 "assoc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

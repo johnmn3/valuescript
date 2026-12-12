@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.memory/t-meta
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:71aed0bc273126627d4f544f4ca4a0e8eca2b0f30b9cea5657d3500e13c29531 38
+module meta meta.wasm sha256:5f4b1134ef598846bb525f55092cadbe238b67cec62da4e0eec1268b0c2b3638 732 kind=0
+module fn fn.wasm sha256:d95edde0da1536cde9865429512e8cc94720e707b2c9d9b2490ff92ac343f2e8 600 kind=1 arity=65
+leaf meta 0 "cohost.memory/t-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01t-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:meta"
+inline cohost.memory/t-state
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

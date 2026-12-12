@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form37
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:d7535010609f5c36d4edb330f06d64c21d64d216bc73d5692703c3c7b010731b 135
+module meta meta.wasm sha256:8f0cf7d9e93aa9fd4920d92587858690a6089dc5b384d1456f56ef3bbe433987 481 kind=0
+leaf meta 0 "cohost.adapter/the-ns*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

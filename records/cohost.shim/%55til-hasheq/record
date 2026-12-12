@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/Util-hasheq
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:08a4d0720a1697ba05c3de724a3ed4cf185ff74485ff9def221b0af7ae05200b 365
+module meta meta.wasm sha256:bca15c2301cd4746f04b01f4c37bea8129c8e03bdccd7108a15f78b1a6c00df0 491 kind=0
+module fn fn.wasm sha256:4449943510cb22b02846ac60d8c3a684fea74f5b9b170c6f4d8763d0dac7517e 1191 kind=1 arity=65
+leaf meta 0 "cohost.shim/Util-hasheq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.memory/hosting"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:value?"
+leaf fn 10 "boolean"
+leaf fn 11 "cohost.memory/canonical-form-of"
+leaf fn 12 "hash"
+inline cohost.memory/eve-backed?
+inline cohost.memory/eve-value?
+inline cohost.memory/hasheq
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

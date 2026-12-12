@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form150
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2e66263f53a7f1f3e65c69b4d87ceb5b1a41e023cb702fe81ce72e55f6fabfc8 729
+module meta meta.wasm sha256:d1a8e631f4d4515c0c544bbdd11908760f74d15d2d64ca5b307ec4ca36c36f00 488 kind=0
+leaf meta 0 "cohost.io/install-print-vars!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

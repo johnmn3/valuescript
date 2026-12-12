@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.io/socket-backed?
+source vendor/cohost/src/cohost/io.cljc
+span sha256:9251d7223eaefcecadd9e139469c606d1acc9b5beafcd0a6d66ed6f6f88633b6 417
+module meta meta.wasm sha256:d64d5e15ae0a3184d9078626de629a85a36b3d6f1f0f991ea9c444ae77598c81 996 kind=0
+module fn fn.wasm sha256:305f80b419a2c7bdcd63cd783b3db1e8ced0fd5b671364b7a79820771fc6ea6b 15080 kind=1 arity=65
+leaf meta 0 "cohost.io/socket-backed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01socket-backed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when r's content is a socket reader's, under any wrappers:\x0a   a buffered reader is transparent, a pushback reader's governing\x0a   content is its under's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/socket-reader"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "\x02:cohost.io/host-reader"
+leaf fn 22 "\x02:cohost.io/buffered-reader"
+leaf fn 23 "\x02:cohost.io/pushback-reader"
+leaf fn 24 "\x02:under"
+inline cohost.io/is?
+inline cohost.io/under-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

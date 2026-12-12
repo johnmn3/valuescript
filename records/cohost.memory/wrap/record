@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.memory/wrap
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:52391ea8c554ecf46dd48e557766c40cfbc86533eb70e218a40f038dbacfb905 453
+module meta meta.wasm sha256:9585247dd644f3eb7ea40d04c81bacb7cd7aa49772334f15e86b57f3edeb2053 1143 kind=0
+module fn fn.wasm sha256:6285a0e767a203380c904eca7006472f5d2bba87ef050bd81ad81663b792a4a3 645 kind=1 arity=67
+leaf meta 0 "cohost.memory/wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Build the stand-in for an Eve root. kind names the root's\x0a   collection kind (:vector, :map, :set, :list, or :value for a\x0a   scalar root); root is the Eve value itself (opaque to this\x0a   layer); form is root's canonical Clojure-level form -- a host\x0a   value equal to the root, with every nested Eve value likewise\x0a   canonicalized."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kind"
+leaf meta 12 "\x01root"
+leaf meta 13 "\x01form"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost/kind"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:memory/kind"
+leaf fn 3 "\x02:memory/root"
+leaf fn 4 "\x02:memory/form"
+leaf fn 5 "vs.core/rt-kvmap-own"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

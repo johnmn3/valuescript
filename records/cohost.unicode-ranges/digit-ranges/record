@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.unicode-ranges/digit-ranges
+source vendor/cohost/src/cohost/unicode_ranges.cljc
+span sha256:bdf92c1179168b812c4781cb69ae8500e8f1bd9968edd048cf9844c36e601fa2 866
+module value value.wasm sha256:e693d7948d4422dc15ec077c774479c53e98de6a5449558ddf9bdc823e861ba3 1660 kind=2
+module meta meta.wasm sha256:0b0db9f2d06f1e3715e11182c76324e7d539d9c7f25f27cdbd5d8b873b4427b8 499 kind=0
+leaf value 0 "cohost.unicode-ranges/digit-ranges"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.unicode-ranges/digit-ranges"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

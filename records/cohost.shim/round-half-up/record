@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.shim/round-half-up
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d3bafd7fe937270661ca3a10372ffafe53f7ff9edb49248e3f3f4a4bb9c6fdc7 461
+module meta meta.wasm sha256:b894a1d2ed8760cd4072a77c95abec39f0d30b892075b85283cd6c7b0f95e2cf 1061 kind=0
+module fn fn.wasm sha256:abf3512f921777a19d39dc5138e1bbdb3105ccd5000ddee1e56f6c01099024e2 3682 kind=1 arity=67
+leaf meta 0 "cohost.shim/round-half-up"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01round-half-up"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[digits exp] rounded half up to n significant digits (n <= 0: to the digit\x0a   above the first), the JVM Formatter's RoundingMode.HALF_UP on the\x0a   shortest decimal: a carry raises the exponent."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01exp"
+leaf meta 13 "\x01n"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 ""
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "cohost.shim/h-char-code"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/rt-text-subs3"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-dec"
+leaf fn 13 "1"
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "0"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "str"
+leaf fn 20 "vs.core/num-ge"
+leaf fn 21 "vs.core/num-neg?"
+leaf fn 22 "vs.core/num-gt"
+inline cohost.shim/digit-val
+inline cohost.shim/inc-digits
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

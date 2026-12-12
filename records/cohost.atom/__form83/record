@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form83
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
+module meta meta.wasm sha256:3d6abe806005a4ec17f985d9ada884af327d99a6ee4e7a72d51f8c918c4969cd 490 kind=0
+leaf meta 0 "cohost.atom/register-conveying!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

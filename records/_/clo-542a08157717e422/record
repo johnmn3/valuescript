@@ -1,0 +1,15 @@
+vs-record 1
+name clo-542a08157717e422
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:35209dce3c337cab447d3c9c12202e80197465b1ef65856cf21181e2808eeab8 159
+module clo-542a08157717e422 clo-542a08157717e422.wasm sha256:3b7c8aac13981d48147d81b441fb16f5678942921054a2ad5ef58db637eb5613 902 kind=1 cid=clo-542a08157717e422 capc=1 argc=2 arity=67
+leaf clo-542a08157717e422 0 "vs.core/num-pos?"
+leaf clo-542a08157717e422 1 "vs.core/num-sub"
+leaf clo-542a08157717e422 2 "vs.core/num-mod"
+leaf clo-542a08157717e422 3 "vs.core/num-zero?"
+leaf clo-542a08157717e422 4 ","
+leaf clo-542a08157717e422 5 "vs.core/rt-str2-door"
+leaf clo-542a08157717e422 6 "vs.core/prog--str--2"
+leaf clo-542a08157717e422 7 "str"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

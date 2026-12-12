@@ -1,0 +1,27 @@
+vs-record 1
+name vacohost.core/merge
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:36c0bbe34379bf16244ba46df52e94c56b9dcdd4fb32bf28842b269ea100f1bb 451
+module meta meta.wasm sha256:f334ef4e14b43f059e2957026eec50b79516ffbf93e8384e07b2e8340034dfcc 1008 kind=0
+leaf meta 0 "cohost.core/merge"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01merge"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01maps"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a map that consists of the rest of the maps conj-ed onto\x0a  the first.  If a key occurs in more than one map, the mapping from\x0a  the latter (left-to-right) will be the mapping in the result."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

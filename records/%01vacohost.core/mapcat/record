@@ -1,0 +1,17 @@
+vs-record 1
+name vacohost.core/mapcat
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+order 1000000
+module fn fn.wasm sha256:8a566a68eaa93188e2dbf3a067bb40d4cd218565010e5dc03d8a952afa7ba404 748 kind=1 arity=66
+leaf fn 0 "cohost.core/concat"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/concat"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/map"
+leaf fn 7 "lookup-value"
+leaf fn 8 "cohost.core/apply"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

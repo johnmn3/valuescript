@@ -1,0 +1,18 @@
+vs-record 1
+name clo-1fa97c466fd3f861
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d972caec7c5c58960046df615fbae1e1840b35b39276da122186518a80290c4a 773
+module clo-1fa97c466fd3f861 clo-1fa97c466fd3f861.wasm sha256:03532e7f6a3b655da8c944fbdab21434d90dda4764a1aa9d023db167cc9b68b0 1025 kind=1 cid=clo-1fa97c466fd3f861 capc=1 argc=1 arity=66
+leaf clo-1fa97c466fd3f861 0 "\x01clojure.lang.ISeq"
+leaf clo-1fa97c466fd3f861 1 "cohost.shim/instance-of?"
+leaf clo-1fa97c466fd3f861 2 "cohost.core/first"
+leaf clo-1fa97c466fd3f861 3 "lookup-value"
+leaf clo-1fa97c466fd3f861 4 "cohost.shim/new-IllegalArgumentException"
+leaf clo-1fa97c466fd3f861 5 "cohost.core/str"
+leaf clo-1fa97c466fd3f861 6 "Invalid signature \""
+leaf clo-1fa97c466fd3f861 7 "\" should be a list"
+leaf clo-1fa97c466fd3f861 8 "Parameter declaration \""
+leaf clo-1fa97c466fd3f861 9 "\" should be a vector"
+leaf clo-1fa97c466fd3f861 10 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

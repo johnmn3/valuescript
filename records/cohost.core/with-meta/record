@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/with-meta
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:239887e8160ca3b427b99eb1d4ae77a66a85e8e3504d725e4a24572950b2c010 221
+module meta meta.wasm sha256:6f0da2f834f7e764a454a0bb45959ef7be9ccca0a51d73e07971ee8e1c236084 901 kind=0
+module fn fn.wasm sha256:d2615cb410ede2730f6d4b6451688e17b8e538603c68fcb96e2ff61186938b24 538 kind=1 arity=66
+leaf meta 0 "cohost.core/with-meta"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01obj"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns an object of the same type and value as obj, with\x0a    map m as its metadata."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$withMeta"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-orElse
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:49bdca28d8e3334b1333e81a92a5bd551909bc314911ee212f03a959620d752b 108
+module value value.wasm sha256:411e4800a3b563267c5da094593937b6687f761a3815a42fb05aaf80a905a668 663 kind=2
+module meta meta.wasm sha256:9bb3866d814f8275803c41978310d07f89d2db929b6266c5cbdf6932d1980708 484 kind=0
+leaf value 0 "cohost.shim/-orElse"
+leaf value 1 "orElse"
+leaf value 2 "\x02:cohost.http/optional"
+leaf value 3 "clo-e9a5101bb775c5d0"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-orElse"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

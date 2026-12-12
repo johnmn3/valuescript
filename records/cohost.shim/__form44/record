@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.shim/__form44
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:36bd66beafb7c0a0d8c21db3a305eda320c1cf801d51e69ef63cea4e6c20d93c 41
+module meta meta.wasm sha256:d006f74da1357b92d477afc83e8d35a4a76e34600ae3d6c1aab934f938a86a62 486 kind=0
+leaf meta 0 "cohost.shim/runtime-misses*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

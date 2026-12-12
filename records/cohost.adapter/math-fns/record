@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.adapter/math-fns
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:4a4aa8c5ebb4828b119c894510e5e022d27604aa600c7bb908bbabd62b87b0a6 44
+module meta meta.wasm sha256:c856efebbcc1581e27c165ab9d71d6187051fcdb6b2989428eeeefa396bb97f0 722 kind=0
+module fn fn.wasm sha256:d2936d54a3a389fc3a164cdda9500176f206017d62f01ba45a92e7ee2affcfa3 616 kind=1 arity=64
+leaf meta 0 "cohost.adapter/math-fns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01math-fns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:math"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.memory/compare-values
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:0ebd6290a0430bdfe00fd573411c6f22a133a6e7d840f84421368e386c62acbe 438
+module meta meta.wasm sha256:e842d20163983c106cd4413f932173a36f61183ed807f1a4630c18c8e30e73ed 1159 kind=0
+module fn fn.wasm sha256:49259725f631cd2546b3948bea817270477d30126a5cb7d91a298e0533bef4f1 2098 kind=1 arity=66
+leaf meta 0 "cohost.memory/compare-values"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-values"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Seam compare for Eve-backed collections: the host compare of\x0a   the canonical forms -- stock's lexicographic (sequential) and\x0a   APersistentMap/Set compare semantics exactly, because the\x0a   canonical forms are host values. Eve's types implement no\x0a   Comparable; this is the seam answer the token world promises\x0a   (class-of names them Comparable)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:memory/form"
+leaf fn 7 "cohost.memory/hosting"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "some?"
+leaf fn 11 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:cohost.memory/no-hosting"
+leaf fn 14 "\x02:op"
+leaf fn 15 "\x02:canonical-form"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+leaf fn 19 "compare"
+inline cohost.memory/canonical-form-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-626c90197551ca0d
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-626c90197551ca0d clo-626c90197551ca0d.wasm sha256:5e965b86f9955a9644403a0e359d905778629f21e1804ae8135bad878e6c1a31 1104 kind=1 cid=clo-626c90197551ca0d capc=0 argc=2 arity=66
+leaf clo-626c90197551ca0d 0 "clo-1884b63656901ab5"
+leaf clo-626c90197551ca0d 1 "cohost.adapter/try-all"
+leaf clo-626c90197551ca0d 2 "cohost.adapter/cap"
+leaf clo-626c90197551ca0d 3 "lookup-value"
+leaf clo-626c90197551ca0d 4 "\x02:var-get"
+leaf clo-626c90197551ca0d 5 "identity"
+leaf clo-626c90197551ca0d 6 "map?"
+leaf clo-626c90197551ca0d 7 "clo-4e28cd73c9a2d855"
+leaf clo-626c90197551ca0d 8 "\x02:on"
+leaf clo-626c90197551ca0d 9 "\x02:on-interface"
+leaf clo-626c90197551ca0d 10 "\x02:interface"
+leaf clo-626c90197551ca0d 11 "\x02:sigs"
+leaf clo-626c90197551ca0d 12 "\x02:method-map"
+leaf clo-626c90197551ca0d 13 "vs.core/rt-vec-lit"
+leaf clo-626c90197551ca0d 14 "some"
+leaf clo-626c90197551ca0d 15 "boolean"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

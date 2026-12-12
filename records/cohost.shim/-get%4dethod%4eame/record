@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/-getMethodName
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:24fb41a47adb1d345e959b71e0442a74fefc049e82807caa051314774078e794 53
+module meta meta.wasm sha256:760dc034e68f79c3e371e1f4bcc2f34a911c7e5b63480a54b2490db08b22c1c6 494 kind=0
+module fn fn.wasm sha256:56606ecc9cceda0b62155004acb2e3f6f0292f766609a17866cd2f4401d63927 524 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getMethodName"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-nth-door"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "str"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

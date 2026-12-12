@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/numerator
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6f21a6ab680c5af90933ea3174686a3b1a655cda8f3712650d04213329b31cab 156
+module meta meta.wasm sha256:dbca4d162ef71f1c84cce34173d4328fde4b95246d6a56d8e86052ee5b610182 846 kind=0
+module fn fn.wasm sha256:849ecc48710f95073a798e936f6fd4073e79f39eba72531425c45a3d85852948 510 kind=1 arity=65
+leaf meta 0 "cohost.core/numerator"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01numerator"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the numerator part of a Ratio."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.2"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$numerator"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/Array-get
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f8357c382f4236bf174a5b7ac37cc6661ca0d53cd0622ab9400c48f54bee40e2 135
+module meta meta.wasm sha256:771f1e24eb743f8a0a0411261fc4ef025323c750bf8774f7f0d6d3ccefbbfeed 489 kind=0
+module fn fn.wasm sha256:7c192666cb7d8f7f1e7fc9c52b0f2f8e0300296f2e93464efe8b91d8c7ff4e43 1196 kind=1 arity=66
+leaf meta 0 "cohost.shim/Array-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "\x01java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 8 "Index "
+leaf fn 9 " out of bounds for length "
+leaf fn 10 "str"
+leaf fn 11 "cohost.adapter/ex*"
+leaf fn 12 "throw-error"
+inline cohost.shim/aioobe
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

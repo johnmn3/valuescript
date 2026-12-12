@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.adapter/the-ns*
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:d7535010609f5c36d4edb330f06d64c21d64d216bc73d5692703c3c7b010731b 135
+module meta meta.wasm sha256:7449571b67fa9d435fb8528f27cf5dbc148d12aeea5b7a8e6d57a620a0557e9f 736 kind=0
+module fn fn.wasm sha256:86895972da4658cdd888ca20475dcb42b5460ea4d984973845806bc93b62841c 435 kind=1 arity=65
+leaf meta 0 "cohost.adapter/the-ns*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01the-ns*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "the-ns"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

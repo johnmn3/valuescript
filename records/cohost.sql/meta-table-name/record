@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.sql/meta-table-name
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:aa03bfe6aae7751bcbb1418bcfc5e21546ceaf201da45839202c8a5b458bd28c 31
+module meta meta.wasm sha256:3618e98ca361c10a21ed155588082cff32702e4cd7cc2db7cf91c57754c975ca 749 kind=0
+module fn fn.wasm sha256:6a1b18099d9e490aa3df37fb508c99bb20b0ec87dad2588c2c40594944f13b43 444 kind=1 arity=66
+leaf meta 0 "cohost.sql/meta-table-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-table-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01_"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 ""
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

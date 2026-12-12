@@ -1,0 +1,15 @@
+vs-record 1
+name vacohost.core/-'
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ec2fdc04eb6b0db4aca2a5bbc51f43c7ddabfeec94530baeae0c955fda9ea27e 420
+order 1000000
+module fn fn.wasm sha256:9c013a00f5e11c6104c48f3457b92e7fc06c19c99555437df7c404285e7aa0b0 715 kind=1 arity=67
+leaf fn 0 "cohost.core/-'"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/-'"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/reduce1"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

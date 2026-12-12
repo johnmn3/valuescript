@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.atom/promote!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:eb146a7d5e9bb59b30cbdc1f1bed1c646289cb01aaf0eaf3fd3dd9a5f2745dca 1122
+module meta meta.wasm sha256:bfae2d45aa1c157d11e6ebdd98596bcfb702758b3b21a7ce56f690203ff65025 831 kind=0
+module fn fn.wasm sha256:a608600b5409c72f72c66ca5f05b45e3712337f4491951ffbd91b208a66db4a9 2611 kind=1 arity=68
+leaf meta 0 "cohost.atom/promote!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01promote!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01k0"
+leaf meta 11 "\x01k1"
+leaf meta 12 "\x01m1"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/check-kind-spec!"
+leaf fn 1 "\x02:state"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:mem"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:open"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:gate"
+leaf fn 9 "\x02:readers"
+leaf fn 10 "vs.core/num-zero?"
+leaf fn 11 "\x02:busy"
+leaf fn 12 "assoc"
+leaf fn 13 "compare-and-set!"
+leaf fn 14 "\x02:host"
+leaf fn 15 "\x02:cohost.atom/host"
+leaf fn 16 "identity"
+leaf fn 17 "\x02:root"
+leaf fn 18 "\x02:eve"
+leaf fn 19 "volatile!"
+leaf fn 20 "vector"
+leaf fn 21 "conj"
+leaf fn 22 "clo-0ee333c235290a48"
+leaf fn 23 "clo-8382ccbabbe9f497"
+leaf fn 24 "try-runtime"
+inline cohost.atom/claim!
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

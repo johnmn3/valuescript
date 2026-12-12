@@ -1,0 +1,24 @@
+vs-record 1
+name clo-f779e6106ddb11fa
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:13f2900a14a423f41f9b3829bbc540128fbf0a5c7b0e5ac2daa54a441790ac59 432
+module clo-f779e6106ddb11fa clo-f779e6106ddb11fa.wasm sha256:264402db89808e1f15986bd0aec6d314db2d730c37b0e8d07284d8a70b8ab548 1888 kind=1 cid=clo-f779e6106ddb11fa capc=0 argc=1 arity=65
+leaf clo-f779e6106ddb11fa 0 "cohost.shim/tx"
+leaf clo-f779e6106ddb11fa 1 "lookup-value"
+leaf clo-f779e6106ddb11fa 2 "deref"
+leaf clo-f779e6106ddb11fa 3 "vs.core/rt-reset-door"
+leaf clo-f779e6106ddb11fa 4 "vs.core/prog--reset!--2"
+leaf clo-f779e6106ddb11fa 5 "vs.core/rt-kvec?"
+leaf clo-f779e6106ddb11fa 6 "vs.core/rt-count-raw"
+leaf clo-f779e6106ddb11fa 7 "vs.core/char-count"
+leaf clo-f779e6106ddb11fa 8 "seq"
+leaf clo-f779e6106ddb11fa 9 "first"
+leaf clo-f779e6106ddb11fa 10 "vs.core/rt-lng-bits"
+leaf clo-f779e6106ddb11fa 11 "vs.core/rt-nth-door"
+leaf clo-f779e6106ddb11fa 12 "vs.core/prog--nth--2"
+leaf clo-f779e6106ddb11fa 13 "nth"
+leaf clo-f779e6106ddb11fa 14 "next"
+leaf clo-f779e6106ddb11fa 15 "vs.core/num-add"
+leaf clo-f779e6106ddb11fa 16 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

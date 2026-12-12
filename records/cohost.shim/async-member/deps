@@ -1,0 +1,16 @@
+apply
+clojure.core/merge
+cohost.adapter/invoke-member
+cohost.http/async?
+cohost.shim/absent
+cohost.shim/missing-method
+identical?
+list
+nil?
+symbol
+vec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b2b171f6bbc701fe
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
+module clo-b2b171f6bbc701fe clo-b2b171f6bbc701fe.wasm sha256:7b12821bbc8bcf09fb043b0fd1c1dc3613ba9135fbff9912d79421efd58f4142 828 kind=1 cid=clo-b2b171f6bbc701fe capc=2 argc=4 arity=70
+leaf clo-b2b171f6bbc701fe 0 "cohost.core/every?"
+leaf clo-b2b171f6bbc701fe 1 "cohost.shim/RT-booleanCast"
+leaf clo-b2b171f6bbc701fe 2 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

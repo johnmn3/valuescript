@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.memory/lookup-absent?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:a3a688f4f2fd98e0867e2c26a39e9e634f71b84183600a08434234088fe19faa 360
+module meta meta.wasm sha256:4300eda4d4a2d3e2047f9bf27582db4d16b5f4a496a4b0683417c4dbb30d602e 1129 kind=0
+module fn fn.wasm sha256:5cbf17e5d2a13d0c92956c36899de14d28d87e65f0dfa30b85c5975fbb050821 1266 kind=1 arity=66
+leaf meta 0 "cohost.memory/lookup-absent?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lookup-absent?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A key that cannot be in an Eve collection: not an integer\x0a   for a vector (stock's shape). Whether a key's Eve form\x0a   exists at all is the hosting's probe conversion to answer\x0a   (a non-resident host reference is absent; a resident is\x0a   looked up by its reference)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vector"
+leaf fn 1 "cohost.memory/hosting"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 5 "\x02:type"
+leaf fn 6 "\x02:cohost.memory/no-hosting"
+leaf fn 7 "\x02:op"
+leaf fn 8 "\x02:kind"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "identical?"
+leaf fn 15 "vs.core/num-integer?"
+inline cohost.memory/eve-kind
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

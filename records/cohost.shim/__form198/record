@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.shim/__form198
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9e5f7a7a4310cf0983a143b1f75b031d6ba918ae7981911df0c48a640f8197fb 301
+module meta meta.wasm sha256:bd586ff8fdcd7298f88ea8d3e1dcabe1fac7c4d2a599046c5a9ea09bfdd95ed3 484 kind=0
+leaf meta 0 "cohost.shim/ieee-div-zero"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

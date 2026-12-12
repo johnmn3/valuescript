@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/list?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6439958a1992972d133aa5039cc7caafb835c88fc1e252bb3bbc4c80e898d9b0 176
+module meta meta.wasm sha256:26520edd1aca3953d7375957e1a84b6aa9313e08f7be6fdefb1da1a1b8360a1c 841 kind=0
+module fn fn.wasm sha256:178274b7d6098383b4057927bb7b7c62eb3b0cb5fcc4394d924a0b09e41f18d6 490 kind=1 arity=65
+leaf meta 0 "cohost.core/list?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01list?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns true if x implements IPersistentList"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IPersistentList"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$clojure_lang_IPersistentList
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

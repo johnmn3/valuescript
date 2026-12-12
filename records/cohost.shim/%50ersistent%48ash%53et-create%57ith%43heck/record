@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.shim/PersistentHashSet-createWithCheck
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6e7ded04b9416e93512be3c53d12984b78ddbd528a040b4378c402d1aa31b48a 317
+module meta meta.wasm sha256:3788e0f42feab94105486fe55e3aec54523ebc6fd9510833845abcbe28436162 513 kind=0
+module fn fn.wasm sha256:30f1bafe75734af8522b46b3c223a2242ff060a264eb0dc0d57460f4ef40e62e 2144 kind=1 arity=65
+leaf meta 0 "cohost.shim/PersistentHashSet-createWithCheck"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "seq"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "set"
+leaf fn 4 "\x01IllegalArgumentException"
+leaf fn 5 "Duplicate key: "
+leaf fn 6 "clo-7be74a63473f704d"
+leaf fn 7 "frequencies"
+leaf fn 8 "vs.core/rt-var-of"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.shim/frequencies__zhcap"
+leaf fn 11 "lookup-value"
+leaf fn 12 "identical?"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:vs.fold/none"
+leaf fn 15 "clo-acbb857fc6a171b5"
+leaf fn 16 "vs.core/prog-h-c9-site"
+leaf fn 17 "some"
+leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+leaf fn 22 "\x02:on"
+leaf fn 23 "cohost.memory/fill-state"
+leaf fn 24 "cohost.memory/hosting"
+leaf fn 25 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 26 "\x02:type"
+leaf fn 27 "\x02:cohost.memory/no-hosting"
+leaf fn 28 "\x02:op"
+leaf fn 29 "\x02:constructors"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "ex-info"
+leaf fn 32 "vs.core/rt-get-door"
+leaf fn 33 "vs.core/prog--get--2"
+leaf fn 34 "\x02:set"
+inline cohost.memory/fill-on?
+inline cohost.memory/make-set
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.atom/install-factory!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:19ac48782ba76d4e4d3f08964c249e64a1ee590fc78a7e21815ac28306761fb7 136
+module meta meta.wasm sha256:929645639ee8ac7e955dc95f15c68f447e6ea2172d608624c81f2637c934f8ff 873 kind=0
+module fn fn.wasm sha256:84aeff843bb4083ed2c3156786b8104366e3da80ca37de15182959962f764613 686 kind=1 arity=65
+leaf meta 0 "cohost.atom/install-factory!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01install-factory!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Called by the seat hosting (cohost.atom-eve on the JVM) at\x0a   install time."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

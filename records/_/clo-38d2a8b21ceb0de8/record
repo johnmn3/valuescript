@@ -1,0 +1,10 @@
+vs-record 1
+name clo-38d2a8b21ceb0de8
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8e453465346891caf1f1e3b43e27ba9c1bec4e06f790a3172ddba55a694966c5 2113
+module clo-38d2a8b21ceb0de8 clo-38d2a8b21ceb0de8.wasm sha256:ac813d3c51dcdd25def1c821abcf21db99198f284ee123d8b8165c0d58458789 514 kind=1 cid=clo-38d2a8b21ceb0de8 capc=0 argc=1 arity=65
+leaf clo-38d2a8b21ceb0de8 0 "cohost.core/str"
+leaf clo-38d2a8b21ceb0de8 1 "lookup-value"
+leaf clo-38d2a8b21ceb0de8 2 ", "
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

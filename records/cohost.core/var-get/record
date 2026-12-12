@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/var-get
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:02090dd4b40dc1707950ded8630fb8d6654a5ffea496d0aa00e4163a21610094 142
+module meta meta.wasm sha256:421542fd8699b4d8d2b1d1cfa828dd60295188c7faf8d9f8d887268a9a4041f8 833 kind=0
+module fn fn.wasm sha256:f4ab5fe7e6a6da56ec0505d0a87eaf964c752de466efbfe48c271e482ca05f2a 504 kind=1 arity=65
+leaf meta 0 "cohost.core/var-get"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01var-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Gets the value in the var object"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$get"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

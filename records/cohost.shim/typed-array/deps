@@ -1,0 +1,16 @@
+clojure.core/merge
+cohost.shim/to-array*
+coll?
+concat
+list
+map
+number?
+repeat
+string?
+take
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
+vs.macros/defn-core
+vs.macros/or-core

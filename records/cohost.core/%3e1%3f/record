@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.core/>1?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f534e645874dad852ffad49ecac6b8b0ebc91e4739a9d59a3b50198c71997f17 103
+module meta meta.wasm sha256:7ab7857590ea5f57d056c6e5640505a3e18d53f224a906b0b6d4a64259b7f382 741 kind=0
+module fn fn.wasm sha256:30a97a53f0056d7876f5509ddd64049a3a8357314c78491225cec17220ac110e 505 kind=1 arity=65
+leaf meta 0 "cohost.core/>1?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01>1?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-gt"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

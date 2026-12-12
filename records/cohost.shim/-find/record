@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/-find
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:a8b5b785adba9f334cd4a6ecc918973ac225f3964ec18ec5902cdc184ac4bfb9 64
+module meta meta.wasm sha256:a3629c7c81da725507ebe95ea77980c12b0b6c3b0968b9503a1805140406a83c 485 kind=0
+module fn fn.wasm sha256:80b6b83af63812808c0b6326a687e05c0c6e581aea534ddf0633dd58ee6376ae 1926 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:682fef4f4365d48f2033a996ea355d3c6e23f3bf8b9ed30b1e19b0f39892c81e 476 kind=1 arity=66
+leaf meta 0 "cohost.shim/-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:s"
+leaf fn 7 "\x02:from"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "\x02:m"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "cohost.shim/h-re-find-at"
+leaf fn 18 "\x02:re"
+leaf fn 19 "nth"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "swap!"
+leaf fn 25 "boolean"
+leaf fn.1 0 "cohost.shim/m-find"
+inline cohost.shim/m-find
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

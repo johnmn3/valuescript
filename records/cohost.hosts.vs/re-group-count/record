@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.hosts.vs/re-group-count
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:bcb433f21ebec3eb66e4a6f393a004a2a41accf46d7dbc34a3ecdffc7d7ef3cc 366
+module meta meta.wasm sha256:064c537aeebf7808b31a277713694a54b6bce2d52d641bd7310e3534efac2de5 951 kind=0
+module fn fn.wasm sha256:13973af22c08b533687271302b92d6d8a8e50c894f32e8a84825f07167d9603b 1433 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/re-group-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-group-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the capturing groups of re, as the engine counts them: (?:re)| matches \"\" with every group unmatched"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01re"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "cohost.hosts.vs/re-groups-of"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "(?:"
+leaf fn 7 ")|"
+leaf fn 8 "re-pattern"
+leaf fn 9 ""
+leaf fn 10 "re-matches"
+leaf fn 11 "string?"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

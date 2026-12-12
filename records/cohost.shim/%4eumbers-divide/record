@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Numbers-divide
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:47433e6c8422cb76f90c2816aa63d89b7ba0ffb48584ff9a6ed4c70c5c9a7a81 285
+module value value.wasm sha256:d212307d4725128045c4032330236473b1122ef79a8a0e2321cccafe19413d27 660 kind=2
+module meta meta.wasm sha256:ca10aa1b1e3bfb92690a0b0ea49d7043821fba5552110a4922429231328a87f4 491 kind=0
+leaf value 0 "cohost.shim/Numbers-divide"
+leaf value 1 "vs.core/num-div"
+leaf value 2 "lookup-value"
+leaf value 3 "identity"
+leaf value 4 "clo-74966bf4adc1a55d"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-divide"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/divide-by-zero
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

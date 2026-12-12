@@ -1,0 +1,6 @@
+cohost.shim/h-double-str
+str
+vs.core/num-float?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/and-core

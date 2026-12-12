@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/doubles
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e26815b9ddec3f6ef01e745f623c79cce1074a8c1c310269358ef8a3ef7a42c1 340
+order 1000000
+module fn fn.wasm sha256:4eb2cfb29eac417c563a2a2235bba1a8d7f959a9afc65d29202304b6a84069ac 506 kind=1 arity=65
+leaf fn 0 "cohost.shim/Numbers-doubles"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

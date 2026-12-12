@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/shorts
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b05cd77b75f46a8757efad46b1a8b2a5c805f887f8322b82e5665835396e5eec 334
+order 1000000
+module fn fn.wasm sha256:716d4d9a62b947af3781edc0965b3792052ca40b520a4e0a2936f3da928308b7 505 kind=1 arity=65
+leaf fn 0 "cohost.shim/Numbers-shorts"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

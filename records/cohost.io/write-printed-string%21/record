@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.io/write-printed-string!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:34cfa53b56e3c7acd6f40ffa2b39924d6e2186f176448b6b2ad40a8aad6a8c7d 2054
+module meta meta.wasm sha256:76549b0ea766fb0710a862ffb5672a0aa02acc6169ddd9fbbce1c81f0e3b79f8 1100 kind=0
+module fn fn.wasm sha256:d7bd66592dd6f0f7f51aa01f5a3f9a07163c245b80a0c1683c60e6f50985fc79 707 kind=1 arity=67
+leaf meta 0 "cohost.io/write-printed-string!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-printed-string!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "print-method String without a per-char shim hop. The loop is a host\x0a   tight loop (no rewritten .charAt / .append, no char-escape-string\x0a   map lookup). Escapes are stock core_print's seven: \\n \\t \\r \\\" \\\\ \\f \\b.\x0a   readably? is (or *print-dup* *print-readably*)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x01readably?"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\""
+leaf fn 1 "vs.interop/java-str"
+leaf fn 2 "cohost.io/append-text-slow!"
+leaf fn 3 "vs.core/rt-drop-own"
+inline cohost.io/append-text!
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

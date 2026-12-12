@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-isEmpty
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7e088ba162f5b55f46525d4e83b65a5e7ae64de7b63df29a8e14974df289631a 195
+module meta meta.wasm sha256:51c7670b9207bfcecca9117bfce961ef05f7c73888646d7ec20043051e0491ae 488 kind=0
+module fn fn.wasm sha256:df62a9372316cbe108f9c222e6c49960762aff36b5a82f79287879836ed1c520 806 kind=1 arity=65
+leaf meta 0 "cohost.shim/-isEmpty"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/MList"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:state"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "deref"
+leaf fn 9 "empty?"
+inline cohost.adapter/mlist?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

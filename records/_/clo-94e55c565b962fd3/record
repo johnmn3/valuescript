@@ -1,0 +1,9 @@
+vs-record 1
+name clo-94e55c565b962fd3
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b861afe9a4a3e774746b501b32bc07641fb97b09fe78060c75e0a8d0ed7f9ea9 1782
+module clo-94e55c565b962fd3 clo-94e55c565b962fd3.wasm sha256:a8660ef221007adeec50fdafb5ac7dcc9145edca0e36d28a1d98322f577ebca5 592 kind=1 cid=clo-94e55c565b962fd3 capc=2 argc=0 arity=66
+leaf clo-94e55c565b962fd3 0 "\x02:ok"
+leaf clo-94e55c565b962fd3 1 "\x02:invalid"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

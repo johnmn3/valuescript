@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/unsupported-math
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5fdf34de5ee690cc304c3ea86f31d62e96033bf0f8294e4642a7e1f70dc3df05 60
+module meta meta.wasm sha256:5a14a2e3c5aa4754b067a1d69130f80b045bc29656ccc7eb00ab016f74954bed 809 kind=0
+module fn fn.wasm sha256:f3bc5186b2c4c7e7d00d1bb429c7b8c6f0ec7bea24855c34c718ef65f0630405 552 kind=1 arity=65
+leaf meta 0 "cohost.shim/unsupported-math"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unsupported-math"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "Math/"
+leaf fn 1 "vs.core/rt-str2-door"
+leaf fn 2 "vs.core/prog--str--2"
+leaf fn 3 "cohost.shim/unsupported"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.sql/rs-meta
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:55b748663744e5e9c5c402d53b891048326a483538f5a04d851e2a2911fb89aa 61
+module meta meta.wasm sha256:a97515d3e19aa24e316992455cd93542f9f9d6e8973a31b87ba95f66769e9a01 729 kind=0
+module fn fn.wasm sha256:2a17c224062e0e79019cf352df5f2f84ba00b59130dc0e071edbbb1b78299e59 660 kind=1 arity=65
+leaf meta 0 "cohost.sql/rs-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rs-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cols"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "\x02:cohost.sql/rs-meta"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

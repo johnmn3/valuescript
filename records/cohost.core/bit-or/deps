@@ -1,0 +1,10 @@
+clojure.core/merge
+cohost.core/bit-or
+cohost.core/nary-inline
+cohost.core/reduce1
+cohost.shim/Numbers-or
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

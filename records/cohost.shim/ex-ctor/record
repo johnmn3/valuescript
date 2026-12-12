@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/ex-ctor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cff27de174edc28baac387eb54161e9399b9a62be39fcea24dcc63720af6a407 179
+module meta meta.wasm sha256:9d271b48e829bc0a91a8590662a520b17a411d84671fe4bd8c3d5a72c91ffb0e 794 kind=0
+module fn fn.wasm sha256:6ef5b4cbd728517f2c3e5d41fd2565bbe4e2b8dcddfecb85a793e1358570aca8 725 kind=1 arity=65
+leaf meta 0 "cohost.shim/ex-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ex-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01klass"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-0272a84d36eb9789"
+leaf fn 1 "clo-575b1b5dbf535e6e"
+leaf fn 2 "clo-c1b10e08c8ed2cb6"
+leaf fn 3 "cons"
+leaf fn 4 "make-arity-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

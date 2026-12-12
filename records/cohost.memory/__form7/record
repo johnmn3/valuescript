@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.memory/__form7
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:a131453f84343ef9b25c0ae5b8e673dfa074b96d1d168273cce1b4cb137de044 596
+module meta meta.wasm sha256:4a26f32f20bbd1a6e2363cc75f5606773a49ee548afd1af9de7ee4b38287223b 478 kind=0
+leaf meta 0 "cohost.memory/equiv"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form67
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b1db10b5fec2b74134d2c7743524807004a65f45c8c209a503b92ad3dede5570 84
+module meta meta.wasm sha256:8c75448302deafeb97257fc5daa657ef481ffd9f969f2d816004ca0747210dad 488 kind=0
+leaf meta 0 "cohost.thread/enqueue-action!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.core/reduce1
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c561610f2afbc07812a9790d5c756f9a8f10348b746eae879cd298488d24f059 357
+module meta meta.wasm sha256:8ae5783b182123c195a3476d9ae7316ca880294f03500b0784062ccb8ae3c468 807 kind=0
+module fn fn.wasm sha256:75ceb384bcd6d0010b7a7d9dae3a2e5732179556a88f8dceb774b0ea5f0b59aa 725 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c3b32fd7528c86bc128a4eefa14d2032d7d0b0f81a1678745a671cd73f9bae44 1741 kind=1 arity=67
+leaf meta 0 "cohost.core/reduce1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reduce1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:static"
+leaf meta 9 "\x02:private"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01coll"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01val"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/first"
+leaf fn 3 "cohost.core/next"
+leaf fn 4 "cohost.core/reduce1"
+leaf fn.1 0 "cohost.core/seq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/chunked-seq?"
+leaf fn.1 3 "cohost.core/chunk-first"
+leaf fn.1 4 "vs.core/rt-count-raw"
+leaf fn.1 5 "vs.core/char-count"
+leaf fn.1 6 "vs.core/rt-lng-bits"
+leaf fn.1 7 "vs.core/rt-nth-door"
+leaf fn.1 8 "vs.core/prog--nth--2"
+leaf fn.1 9 "reduced?"
+leaf fn.1 10 "vs.core/num-inc"
+leaf fn.1 11 "cohost.core/chunk-next"
+leaf fn.1 12 "cohost.core/first"
+leaf fn.1 13 "cohost.core/next"
+inline cohost.shim/chunk-reduce
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

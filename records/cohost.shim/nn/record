@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.shim/nn
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2e6d6f224e68a124dded32cfba94310fb2abe1fc4d96d9425690b2fd392048dc 84
+module meta meta.wasm sha256:af1491c0ca77de8d83b08afcb690555146383ac66f9b01d31de6f7bac22a9b52 780 kind=0
+module value value.wasm sha256:dfcf760d0bdff8735ac42c66225890bdd53dbcc6177f7419ed18f65f10efafce 509 kind=2
+module meta.1 meta.1.wasm sha256:f32981572905bd901ef9c9b50620c24aa2684c302f184fda8c94b75a5573cf0e 680 kind=0
+module fn fn.wasm sha256:d88d9c7558c1de4e4df25160244487113ac615cbca31e78e76ef24e337781fed 672 kind=1 arity=65
+leaf meta 0 "cohost.shim/nn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.shim/nn"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/nn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01nn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,6 @@
+cohost.adapter/ex*
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/or-core

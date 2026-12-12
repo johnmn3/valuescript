@@ -1,0 +1,34 @@
+vs-record 1
+name vacohost.thread/get-future
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:ee0ce1d990041c426d0fe74d859800f906ccc3350ca20ac3ee473d92e6579bf4 574
+order 1
+module fn fn.wasm sha256:cee36e25f6cb10bb553eb04ce63c4ddd150544c1ecda5a4e0e57f1a7906d1861 2480 kind=1 arity=67
+leaf fn 0 "\x02:cohost.thread/timed-out"
+leaf fn 1 "cohost.thread/deref-future"
+leaf fn 2 "identical?"
+leaf fn 3 "\x01java.util.concurrent.TimeoutException"
+leaf fn 4 "cohost.adapter/full-class"
+leaf fn 5 "future get timed out"
+leaf fn 6 "some?"
+leaf fn 7 "str"
+leaf fn 8 "cohost.adapter/installed"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "\x02:new-exception"
+leaf fn 12 "\x02:cohost.adapter/absent"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--3"
+leaf fn 15 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+leaf fn 19 "contains?"
+leaf fn 20 "cohost: adapter provides no "
+leaf fn 21 "vs.core/rt-str2-door"
+leaf fn 22 "vs.core/prog--str--2"
+leaf fn 23 "\x02:capability"
+leaf fn 24 "\x02:cohost/class"
+leaf fn 25 "cohost.adapter/ex-info*"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

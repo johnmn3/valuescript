@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form54
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b02d19d160ddace42382e0e7c8d1ab121caee6e56e681e645ca7f379ab73c719 103
+module meta meta.wasm sha256:4558c9457d377e1ef9f3a9b7cb534a442c25417a411c0ccb6190a34a2068cd16 485 kind=0
+leaf meta 0 "cohost.thread/cancelled-ex"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

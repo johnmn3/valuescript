@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/-charAt
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b74c983675534b516cf44dab4513cbe8555202fdf6af35cdbfa1c96bb8dd55ca 181
+module meta meta.wasm sha256:cce7d3a1cfccb2814e6177b20fd6e2a505e766cf979172dded4fdaa2658770ca 487 kind=0
+module fn fn.wasm sha256:018c5cc451eb15aeca7988de1a55900bbfad4ee312f28b0ad8a993eb5735a49c 1403 kind=1 arity=66
+leaf meta 0 "cohost.shim/-charAt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "Index "
+leaf fn 12 " out of bounds for length "
+leaf fn 13 "str"
+leaf fn 14 "\x01java.lang.StringIndexOutOfBoundsException"
+inline cohost.shim/nn
+inline cohost.shim/sioobe
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/tagged-literal
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:29784ebe444220f42360d90b50253db46baeb3bf96c6d6c26e53ebd99b05b508 250
+module meta meta.wasm sha256:4c44f9ccb952cb58fd7cbf55d56b1cc8e216cab6c07504b25cdc78316212bae1 874 kind=0
+module fn fn.wasm sha256:a525e38675492494bcf6583e353eccbcfff4a6bf255e411f4fa65fdfe4bfaa5f 472 kind=1 arity=66
+leaf meta 0 "cohost.core/tagged-literal"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tagged-literal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Construct a data representation of a tagged literal from a\x0a  tag symbol and a form."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.7"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "tagged-literal"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-dd2ad091be023a96
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a1550fcdc617283319ae50c5c520a05764cfda41ea8646477e74ea98485254ec 288
+module clo-dd2ad091be023a96 clo-dd2ad091be023a96.wasm sha256:7a325215654a9b9844fd028add3b351d25babf0bb8f62366e31bd3a3704578cc 598 kind=1 cid=clo-dd2ad091be023a96 capc=0 argc=2 arity=66
+leaf clo-dd2ad091be023a96 0 "cohost.core/get"
+leaf clo-dd2ad091be023a96 1 "cohost.shim/Numbers-inc"
+leaf clo-dd2ad091be023a96 2 "lookup-value"
+leaf clo-dd2ad091be023a96 3 "cohost.core/assoc!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

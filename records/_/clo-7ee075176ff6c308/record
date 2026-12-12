@@ -1,0 +1,14 @@
+vs-record 1
+name clo-7ee075176ff6c308
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:06422e76b2ffa8b71bc9dd0f23979919cc722e3407716d877c6403cf5eb2b5a9 430
+module clo-7ee075176ff6c308 clo-7ee075176ff6c308.wasm sha256:d15344bb2ba72fd3c4b61e0b690ce875c788868dccf2cb1c845f17e11e3c352b 785 kind=1 cid=clo-7ee075176ff6c308 capc=2 argc=1 arity=67
+leaf clo-7ee075176ff6c308 0 "vs.core/rt-get-door"
+leaf clo-7ee075176ff6c308 1 "vs.core/prog--get--2"
+leaf clo-7ee075176ff6c308 2 "contains?"
+leaf clo-7ee075176ff6c308 3 "vs.core/rt-vec-lit"
+leaf clo-7ee075176ff6c308 4 "\x02:resident"
+leaf clo-7ee075176ff6c308 5 "zipmap"
+leaf clo-7ee075176ff6c308 6 "assoc-in"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

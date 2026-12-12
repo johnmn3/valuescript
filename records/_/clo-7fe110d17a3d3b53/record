@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7fe110d17a3d3b53
+source vendor/cohost/src/cohost/http.cljc
+span sha256:0af8e8d60d5444fe175ff2921c1fee8791a74feabdcb8e09b0e8b732be0bcca5 626
+module clo-7fe110d17a3d3b53 clo-7fe110d17a3d3b53.wasm sha256:e529715c52edc76d96bdacbd564507c3922884ff661c573769896416e0041fb7 670 kind=1 cid=clo-7fe110d17a3d3b53 capc=1 argc=1 arity=66
+leaf clo-7fe110d17a3d3b53 0 "cohost.http/b64-index"
+leaf clo-7fe110d17a3d3b53 1 "lookup-value"
+leaf clo-7fe110d17a3d3b53 2 "vs.core/num-inc"
+leaf clo-7fe110d17a3d3b53 3 "vs.core/rt-text-subs3"
+leaf clo-7fe110d17a3d3b53 4 "vs.core/rt-get-door"
+leaf clo-7fe110d17a3d3b53 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

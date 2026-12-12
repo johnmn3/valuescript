@@ -1,0 +1,83 @@
+vs-record 1
+name cohost.shim/-toString
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:96347ad5df81f426a33071613d5b0b296298c949608731d822929adf262d1873 1069
+module meta meta.wasm sha256:2090c62784749fde2577a179a132c07d35f4e4d5b9828ee56097188985394cde 489 kind=0
+module fn fn.wasm sha256:3fe77f7f977096bd13aa59a77e2489bfc29a9688311a1187cad1cb6a6b14a863 10147 kind=1 arity=65
+leaf meta 0 "cohost.shim/-toString"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sb?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/h-sb-str"
+leaf fn 3 "cohost.shim/h-regex?"
+leaf fn 4 "cohost.adapter/installed"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:re-source"
+leaf fn 7 "\x02:cohost.adapter/absent"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--3"
+leaf fn 10 "identical?"
+leaf fn 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "contains?"
+leaf fn 16 "cohost: adapter provides no "
+leaf fn 17 "vs.core/rt-str2-door"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "\x02:capability"
+leaf fn 20 "map?"
+leaf fn 21 "\x02:cohost.http/uri"
+leaf fn 22 "\x02:cohost/kind"
+leaf fn 23 "vs.core/prog--get--2"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "\x02:cohost.http/url"
+leaf fn 26 "\x02:raw"
+leaf fn 27 "\x02:cohost.io/file"
+leaf fn 28 "vs.core/prog-h-vs-type"
+leaf fn 29 "cohost.io/FileValue"
+leaf fn 30 "vs.core/prog-h-type-key"
+leaf fn 31 "cohost.io/InputStreamValue"
+leaf fn 32 "cohost.io/BufferedInputStreamValue"
+leaf fn 33 "cohost.io/OutputStreamValue"
+leaf fn 34 "cohost.io/BufferedOutputStreamValue"
+leaf fn 35 "cohost.io/ReaderValue"
+leaf fn 36 "cohost.io/BufferedReaderValue"
+leaf fn 37 "cohost.io/WriterValue"
+leaf fn 38 "cohost.io/BufferedWriterValue"
+leaf fn 39 "cohost.io/ServerSocketValue"
+leaf fn 40 "cohost.io/SocketValue"
+leaf fn 41 "\x02:kind"
+leaf fn 42 "\x02:path"
+leaf fn 43 "\x02:cohost.io/string-writer"
+leaf fn 44 ""
+leaf fn 45 "string?"
+leaf fn 46 "sequential?"
+leaf fn 47 "vs.interop/java-str"
+leaf fn 48 "apply"
+leaf fn 49 "\x02:state"
+leaf fn 50 "\x02:out"
+leaf fn 51 "\x02:bytes"
+leaf fn 52 "cohost.io/utf8-decode"
+leaf fn 53 "\x02:text"
+leaf fn 54 "\x02:cohost.io/byte-output-stream"
+leaf fn 55 "cohost.shim/h-exception-string"
+leaf fn 56 "cohost.shim/h-exception?"
+leaf fn 57 "cohost.shim/h-namespace?"
+leaf fn 58 "ns-name"
+leaf fn 59 "str"
+leaf fn 60 "cohost.shim/h-double-str"
+leaf fn 61 "vs.core/num-float?"
+leaf fn 62 "\x01java.lang.NullPointerException"
+leaf fn 63 "cohost.adapter/ex*"
+inline cohost.adapter/ns-name*
+inline cohost.adapter/re-source
+inline cohost.http/is?
+inline cohost.io/file-path
+inline cohost.io/is?
+inline cohost.io/output-bytes
+inline cohost.io/written-text
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

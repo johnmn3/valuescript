@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/-removeWatch
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:463e7847b8c930cd2511f018fb65a99dda7a4bab7cc11b7d61a55924ca3aba33 181
+module meta meta.wasm sha256:0baa420a2423619cdaf0e1779caeca808ff5ba08a2f26fea94200dc06e04aaef 492 kind=0
+module fn fn.wasm sha256:f67b08b35a89e77c1a26d1eb15fef6ee120e07a935ce0898fd95d3ad3dbadf35 1017 kind=1 arity=66
+leaf meta 0 "cohost.shim/-removeWatch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:state"
+leaf fn 7 "update"
+leaf fn 8 "lookup-value"
+leaf fn 9 "\x02:watches"
+leaf fn 10 "dissoc"
+leaf fn 11 "swap!"
+leaf fn 12 "cohost.shim/host-remove-watch"
+inline cohost.atom/atom-value?
+inline cohost.atom/remove-watch-atom!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

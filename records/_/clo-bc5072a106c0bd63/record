@@ -1,0 +1,12 @@
+vs-record 1
+name clo-bc5072a106c0bd63
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
+module clo-bc5072a106c0bd63 clo-bc5072a106c0bd63.wasm sha256:2ebe49aea76043268f69ad06847e4df3be5a87a61563b9569b37caf9a44fd4bf 904 kind=1 cid=clo-bc5072a106c0bd63 capc=0 argc=2 arity=66
+leaf clo-bc5072a106c0bd63 0 "re-matches"
+leaf clo-bc5072a106c0bd63 1 "vs.core/char-count"
+leaf clo-bc5072a106c0bd63 2 "string?"
+leaf clo-bc5072a106c0bd63 3 "vs.core/rt-vec-lit"
+leaf clo-bc5072a106c0bd63 4 "vec"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

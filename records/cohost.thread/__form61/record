@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form61
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b4b39c4ea7e0f6663202fdadd8f96c1e6cce1bb6befa19b4694fb23d0fa7eebb 34
+module meta meta.wasm sha256:5ad4006286a7616cfec0e04709fe09ac6dd4d8ef883086a8e998ebdb788b78de 484 kind=0
+leaf meta 0 "cohost.thread/latch-count"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

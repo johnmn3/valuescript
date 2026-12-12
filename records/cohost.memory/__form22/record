@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.memory/__form22
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:54a4dfa6715d77fccb2c4113fff73de6c67a157c093e712d3af1327520ad8ea6 141
+module meta meta.wasm sha256:d09ff8342981f3422f894c09731ba50515a8f228edeeeeb0e6ba52763e148fef 484 kind=0
+leaf meta 0 "cohost.memory/make-vector"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

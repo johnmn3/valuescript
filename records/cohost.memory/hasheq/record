@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.memory/hasheq
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:991d5205780add5f8c551a520ad32b4bda37052bc32bc0b49e0f73ab9bddd222 263
+module meta meta.wasm sha256:725473a4d06cb8bfc54742c6a3571e90046910531639ccc4a72d9691bc42aff8 991 kind=0
+module fn fn.wasm sha256:8caa057a0c7f46807efb3cdef263d929cac3a3d62483c7b273258553668e5980 524 kind=1 arity=65
+leaf meta 0 "cohost.memory/hasheq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hasheq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Seam hash: the host hash of the canonical form -- the same\x0a   Murmur-family collection hash stock computes for the Zone-H\x0a   twin, so hasheq agrees wherever equiv holds. Never the Eve\x0a   root's Merkle digest."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/canonical-form-of"
+leaf fn 1 "lookup-value"
+leaf fn 2 "hash"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

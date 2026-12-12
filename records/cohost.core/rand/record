@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/rand
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fecd6654dab3b3ebfcb31a1b104dd8313b43ba24f7ab7261b2ab53f10878a71 236
+module meta meta.wasm sha256:cf17506c13fba145d78dbd1b747bdc835b346d88d31eb572804beee2612d1404 890 kind=0
+module fn fn.wasm sha256:9005906f1eb518983efc2a52c36b1bad0b6892208864967a2e7c356552580144 480 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:655959b6e198ca63593fe313a1a4331e077d84d5abd63fb359e8de167aaac9a6 525 kind=1 arity=65
+leaf meta 0 "cohost.core/rand"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rand"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a random floating point number between 0 (inclusive) and\x0a  n (default 1) (exclusive)."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Math-random"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Math-random"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/*"
+inline cohost.core/rand
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

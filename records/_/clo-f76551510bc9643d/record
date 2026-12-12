@@ -1,0 +1,14 @@
+vs-record 1
+name clo-f76551510bc9643d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
+module clo-f76551510bc9643d clo-f76551510bc9643d.wasm sha256:c8b58ba88d48c47243bf7187c2594f105d69658a598026e0c1a8b66ca620350e 888 kind=1 cid=clo-f76551510bc9643d capc=1 argc=2 arity=67
+leaf clo-f76551510bc9643d 0 "nth"
+leaf clo-f76551510bc9643d 1 "cohost.core/count"
+leaf clo-f76551510bc9643d 2 "lookup-value"
+leaf clo-f76551510bc9643d 3 "cohost.core/=="
+leaf clo-f76551510bc9643d 4 "cohost.core/first"
+leaf clo-f76551510bc9643d 5 "cohost.core/next"
+leaf clo-f76551510bc9643d 6 "cohost.core/assoc"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

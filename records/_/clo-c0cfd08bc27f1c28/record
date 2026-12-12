@@ -1,0 +1,26 @@
+vs-record 1
+name clo-c0cfd08bc27f1c28
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ac8588546c6e805f7f73df5a9f8ad5d807cbbaef7ba1587b4449bbddcdc2dfe2 56
+module clo-c0cfd08bc27f1c28 clo-c0cfd08bc27f1c28.wasm sha256:13dfb55b24afd5578109ae75565d591db638fbdca70317e3238de5220e5b2050 1009 kind=1 cid=clo-c0cfd08bc27f1c28 capc=1 argc=1 arity=66
+leaf clo-c0cfd08bc27f1c28 0 "\x02:ctor"
+leaf clo-c0cfd08bc27f1c28 1 "vs.core/rt-vec-lit"
+leaf clo-c0cfd08bc27f1c28 2 "vs.core/rt-win-open"
+leaf clo-c0cfd08bc27f1c28 3 "vs.core/rt-win-q1"
+leaf clo-c0cfd08bc27f1c28 4 "vs.core/rt-win-q2"
+leaf clo-c0cfd08bc27f1c28 5 "cohost.shim/runtime-misses"
+leaf clo-c0cfd08bc27f1c28 6 "lookup-value"
+leaf clo-c0cfd08bc27f1c28 7 "update"
+leaf clo-c0cfd08bc27f1c28 8 "vs.core/num-inc"
+leaf clo-c0cfd08bc27f1c28 9 "fnil"
+leaf clo-c0cfd08bc27f1c28 10 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-c0cfd08bc27f1c28 11 "cohost.shim: no shim for "
+leaf clo-c0cfd08bc27f1c28 12 "pr-str"
+leaf clo-c0cfd08bc27f1c28 13 "vs.core/rt-str2-door"
+leaf clo-c0cfd08bc27f1c28 14 "vs.core/prog--str--2"
+leaf clo-c0cfd08bc27f1c28 15 "\x02:cohost/missing"
+leaf clo-c0cfd08bc27f1c28 16 "vs.core/rt-kvmap-own"
+leaf clo-c0cfd08bc27f1c28 17 "ex-info"
+leaf clo-c0cfd08bc27f1c28 18 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

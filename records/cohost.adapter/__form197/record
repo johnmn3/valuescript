@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form197
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:5ae3e8ec60e5fac1510b06162cbde89698bd2c9bbd7a1e70254f83ee6620319d 58
+module meta meta.wasm sha256:acf03942671f58dd66084e60d60c91d513840f977f6ce4eb7a9e013061505560 493 kind=0
+leaf meta 0 "cohost.adapter/current-time-millis"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

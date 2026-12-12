@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.io/byte-input-stream
+source vendor/cohost/src/cohost/io.cljc
+span sha256:014c3596e0ab24649494a65ac9d071512a9d2be57859ca39082feab19e724f80 80
+module meta meta.wasm sha256:e94cd76b5e2548737efe479e65ee8e198e123a888d21534098292139f94e3f57 747 kind=0
+module fn fn.wasm sha256:f8d0fc6f04dda234a0e7dd5f403f1c5af9da816953dda76813b6879a40c7aa00 619 kind=1 arity=65
+leaf meta 0 "cohost.io/byte-input-stream"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01byte-input-stream"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/byte-input-stream"
+leaf fn 1 "\x02:bytes"
+leaf fn 2 "vec"
+leaf fn 3 "\x02:pos"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "cohost.io/value"
+inline cohost.io/input-stream-over-bytes
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,43 @@
+vs-record 1
+name clo-820207685f5c8b04
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:94a54db5e855b5a96f4da67d6d8c742cd3a3362fca4a8f219de004c189eac228 133
+module clo-820207685f5c8b04 clo-820207685f5c8b04.wasm sha256:68ab259ca98ea27f7a3d8c230a99c2351a7b72603d5993cd07fac73480aa356b 3282 kind=1 cid=clo-820207685f5c8b04 capc=0 argc=0 arity=64
+leaf clo-820207685f5c8b04 0 "\x02:cohost/kind"
+leaf clo-820207685f5c8b04 1 "\x02:cohost.thread/executor"
+leaf clo-820207685f5c8b04 2 "\x02:kind"
+leaf clo-820207685f5c8b04 3 "\x02:solo"
+leaf clo-820207685f5c8b04 4 "\x02:size"
+leaf clo-820207685f5c8b04 5 "identical?"
+leaf clo-820207685f5c8b04 6 "vs.core/rt-lng-bits"
+leaf clo-820207685f5c8b04 7 "\x02:queue"
+leaf clo-820207685f5c8b04 8 "cohost.adapter/installed"
+leaf clo-820207685f5c8b04 9 "lookup-value"
+leaf clo-820207685f5c8b04 10 "deref"
+leaf clo-820207685f5c8b04 11 "\x02:empty-queue"
+leaf clo-820207685f5c8b04 12 "\x02:cohost.adapter/absent"
+leaf clo-820207685f5c8b04 13 "vs.core/rt-get-door"
+leaf clo-820207685f5c8b04 14 "vs.core/prog--get--3"
+leaf clo-820207685f5c8b04 15 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-820207685f5c8b04 16 "vs.core/rt-kvmap-own"
+leaf clo-820207685f5c8b04 17 "ex-info"
+leaf clo-820207685f5c8b04 18 "throw-error"
+leaf clo-820207685f5c8b04 19 "contains?"
+leaf clo-820207685f5c8b04 20 "cohost: adapter provides no "
+leaf clo-820207685f5c8b04 21 "vs.core/rt-str2-door"
+leaf clo-820207685f5c8b04 22 "vs.core/prog--str--2"
+leaf clo-820207685f5c8b04 23 "\x02:capability"
+leaf clo-820207685f5c8b04 24 "\x02:cohost.thread/queue"
+leaf clo-820207685f5c8b04 25 "\x02:front"
+leaf clo-820207685f5c8b04 26 "list"
+leaf clo-820207685f5c8b04 27 "\x02:back"
+leaf clo-820207685f5c8b04 28 "atom"
+leaf clo-820207685f5c8b04 29 "\x02:ctl"
+leaf clo-820207685f5c8b04 30 "\x02:doorbell"
+leaf clo-820207685f5c8b04 31 "identity"
+leaf clo-820207685f5c8b04 32 "\x02:running"
+leaf clo-820207685f5c8b04 33 "\x02:shutdown"
+leaf clo-820207685f5c8b04 34 "\x02:bell"
+leaf clo-820207685f5c8b04 35 "vs.core/rt-vec-lit"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form61
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:be2367b07fe6c28b06055f4863ac5be74d42146c2a52a45b090b3ae515f85cba 62
+module meta meta.wasm sha256:7c3d6e2807a28ea8eae446ae054c60ae654874a72787dc4ca21ab8c25abaf6ca 491 kind=0
+leaf meta 0 "cohost.adapter/regex-possessive?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

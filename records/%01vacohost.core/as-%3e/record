@@ -1,0 +1,26 @@
+vs-record 1
+name vacohost.core/as->
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:4df5e355a671f0468b02ff37d2038e8753f79b3c3f3f1ad71935bd8503f6332e 1659 kind=1 arity=69
+leaf fn 0 "\x01clojure.core\x00let"
+leaf fn 1 "list"
+leaf fn 2 "vector"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.shim/Repeat-create"
+leaf fn 5 "cohost.core/next"
+leaf fn 6 "cohost.core/conj"
+leaf fn 7 "cohost.core/first"
+leaf fn 8 "cohost.core/seq"
+leaf fn 9 "cohost.core/interleave"
+leaf fn 10 "concat"
+leaf fn 11 "seq"
+leaf fn 12 "apply"
+leaf fn 13 "\x01clojure.lang.Counted"
+leaf fn 14 "cohost.shim/instance-of?"
+leaf fn 15 "cohost.core/zero?"
+leaf fn 16 "cohost.core/count"
+leaf fn 17 "cohost.core/last"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

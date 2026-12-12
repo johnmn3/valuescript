@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-chunkedMore
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:796ce2e42d96b88b5c61f033e8201f6d70ccbe16566fbab18ca77e0639715c0d 162
+module value value.wasm sha256:739cc6b7fc1e004fb3106677fae8b1c01e1a5fde8e4bbd5cd23743fa1d9888c1 872 kind=2
+module meta meta.wasm sha256:6f94d50278f8897971125797eaefbc758736149a3631ef933222b6a11197f850 489 kind=0
+leaf value 0 "cohost.shim/-chunkedMore"
+leaf value 1 "cohost.shim/hc"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:chunk-rest"
+leaf value 4 "vs.core/rt-get-door"
+leaf value 5 "vs.core/rt-same?"
+leaf value 6 "vs.core/prog--get--2"
+leaf value 7 "identity"
+leaf value 8 "clo-b3abcae71a9825da"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-chunkedMore"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/chunked-cons?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

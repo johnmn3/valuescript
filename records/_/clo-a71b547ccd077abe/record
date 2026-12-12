@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a71b547ccd077abe
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-a71b547ccd077abe clo-a71b547ccd077abe.wasm sha256:9090f0db2cab35e9d5bd525d3e9ad20f3ad9c36cb3679de63097e643f34f70c7 521 kind=1 cid=clo-a71b547ccd077abe capc=0 argc=1 arity=65
+leaf clo-a71b547ccd077abe 0 "cohost.core/dot$getThreadBinding"
+leaf clo-a71b547ccd077abe 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

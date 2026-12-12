@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form68
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:cd780c8005f45be155645e327c521cf1b096c7d5329ba84f2cd494e188341ee4 56
+module meta meta.wasm sha256:9bcb8370352e56844d2517f2f41453710830c4105eef90103fa785c885fde65c 486 kind=0
+leaf meta 0 "cohost.adapter/java-statics"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

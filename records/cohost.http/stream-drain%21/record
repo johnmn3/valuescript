@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.http/stream-drain!
+source vendor/cohost/src/cohost/http.cljc
+span sha256:f3b7a319e95e9efb921576f3e6ff126c062599859c3d1f24ee913bd4355b0d3a 110
+module meta meta.wasm sha256:e9b9a6f4b6f587c1b6f4fbb0880fd8f21667dc1a2112fedd1bfe9885a179b313 742 kind=0
+module fn fn.wasm sha256:e9e9fc749da8d2f31af0c1384956eae053d99a11b6d19db936b7474f436506f4 1159 kind=1 arity=65
+leaf meta 0 "cohost.http/stream-drain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-drain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:text"
+leaf fn 7 "\x02:pos"
+leaf fn 8 "vs.core/rt-text-subs2"
+leaf fn 9 "vs.core/rt-win-open"
+leaf fn 10 "vs.core/rt-win-q1"
+leaf fn 11 "vs.core/rt-win-q2"
+leaf fn 12 "assoc"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.http/stream-text
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

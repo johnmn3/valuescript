@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/with-thread-bindings
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0d3324e53b546264f564529dfc24ec1583287f7334d5cc40312b48ca0f08dffe 127
+module meta meta.wasm sha256:378d8c6c4f37413e6f0256e0c75ea4be3941fb9b52466516e9523e003626cade 769 kind=0
+module fn fn.wasm sha256:c05854307df0587f6f3580f350b82f890b9767c8b99bbb417bf7ba108fc966ba 653 kind=1 arity=66
+leaf meta 0 "cohost.shim/with-thread-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-thread-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-188bb46034962516"
+leaf fn 1 "clo-36e4facaf38dbc12"
+leaf fn 2 "try-runtime"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

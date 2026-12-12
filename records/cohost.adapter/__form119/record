@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form119
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:72e4ba82bc682bebdf37f2d27757180dfcc737f1a5d439864408373784107ce2 54
+module meta meta.wasm sha256:093216b6ced5570f43335309084a8191ab5d71c9e07e60aec84c376b082b12b7 488 kind=0
+leaf meta 0 "cohost.adapter/int-op-aliases"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

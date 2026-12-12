@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-toByteArray
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f0c1bc69661304cb438784e51001fe47293abaf8c97243867134f3f1ec1d1da8 176
+module value value.wasm sha256:5765085eb57e4396ca4d9bb4fc02eca8a7730023eed1300ce4196e9357774047 695 kind=2
+module meta meta.wasm sha256:5b4330e3d797e8dfd6755da35f79b09e5588bfc1b8a6bac00d085de605d2671d 489 kind=0
+leaf value 0 "cohost.shim/-toByteArray"
+leaf value 1 "toByteArray"
+leaf value 2 "\x02:cohost.io/byte-output-stream"
+leaf value 3 "clo-ffebe36a8472d456"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-toByteArray"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.io/output-bytes
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

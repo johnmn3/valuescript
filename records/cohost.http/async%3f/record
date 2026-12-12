@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.http/async?
+source vendor/cohost/src/cohost/http.cljc
+span sha256:eb2eda3378dc5a3edc99e7638660491177f0deb2d909b121d80097cba5c2fda7 72
+module meta meta.wasm sha256:3af94b8ef03651f7251a1586eec27bcef937474d5039f602d66b59a58ffc09cf 728 kind=0
+module fn fn.wasm sha256:329ac22c30e855021bbc1e2f84a67e2701017ad7556369647a732f44f799deb6 688 kind=1 arity=65
+leaf meta 0 "cohost.http/async?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01async?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/future-value?"
+leaf fn 1 "\x02:cohost.http/async"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "true?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

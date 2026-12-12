@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form107
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:c3b4b8e637e068d775e8450d8ccab83088ddfce9b6bde95084935023d94059fa 282
+module meta meta.wasm sha256:7ec0807f33ff63d1bec1b4614833e21b432799d74d0b7b77a0aa68c3419ca145 488 kind=0
+leaf meta 0 "cohost.adapter/prim-kind-test"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

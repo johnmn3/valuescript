@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.atom/tiered?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:3284b9d9ccb1cc0ffcf0673668f1dacac4e2aad661c55bd73f58e51bfdf6f7a9 46
+module meta meta.wasm sha256:ed168f2c7823a64511d1a4f5c95f6fcea6dcf410f8d6ac555066f8418f2611c8 790 kind=0
+module fn fn.wasm sha256:c4bd8c8a3d71d2e6791f5c46176160ccd7a96515b24584e45e6907997ffdf365 645 kind=1 arity=65
+leaf meta 0 "cohost.atom/tiered?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tiered?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:mem"
+leaf fn 1 "\x02:kind"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--3"
+leaf fn 4 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.adapter/unknown-capabilities
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:f9ca63c748c15d43b48e012b57100fca00a75159caf7bdda7e1302ae270d7231 81
+module meta meta.wasm sha256:9dece263419e75710b4cc896e018afd86e3cc5a2eccee000954d8123f07d988b 762 kind=0
+module fn fn.wasm sha256:1a2630cf4fbd5d2aea1c0d68a78adb76e4d77b56243f8ca0dbd1ac25ec434d36 551 kind=1 arity=65
+leaf meta 0 "cohost.adapter/unknown-capabilities"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unknown-capabilities"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-66c20fb45fbb3bfd"
+leaf fn 1 "keys"
+leaf fn 2 "remove"
+leaf fn 3 "vec"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

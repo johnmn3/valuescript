@@ -1,0 +1,62 @@
+vs-record 1
+name cohost.atom/register-conveying!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
+module meta meta.wasm sha256:ca1f434ba8caf1c19c362c5bd3fd3d396c9f79d7f877fddd9c6a2872095746f7 923 kind=0
+module value value.wasm sha256:dbe608cfb0be003f5c21974422a39c67c98cfee03a685e49bba79849e2f4895e 526 kind=2
+module meta.1 meta.1.wasm sha256:38456eee0b8aa29d849d395fbf1d210737542d8d34e1b8d6f94c15a8c8facaaf 714 kind=0
+module fn fn.wasm sha256:6ee065e95f9bc261f7bd622f42a504388b338f0bfbe9c171e2e91a89761c2bee 1150 kind=1 arity=65
+leaf meta 0 "cohost.atom/register-conveying!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-conveying!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Track a :disk atom whose meta says :eve/conveys true (make-atom\x0a   and promotion call this); installs the capture hook."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.atom/register-conveying!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.atom/register-conveying!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01register-conveying!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:meta"
+leaf fn 5 "\x02:eve/conveys"
+leaf fn 6 "true?"
+leaf fn 7 "cohost.atom/frame-handle"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "cohost.atom/conveying"
+leaf fn 12 "lookup-value"
+leaf fn 13 "clo-525a90900b56d275"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 15 "cohost.atom/convey-frame"
+leaf fn 16 "make-fn-value"
+leaf fn 17 "cohost.thread/set-capture-hook!"
+inline cohost.atom/conveying?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

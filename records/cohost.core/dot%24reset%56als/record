@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$resetVals
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d12fa59922e7c643ed6222d787080ea489091e6aac41766002dfff267e05eae6 72
+module value value.wasm sha256:4ea54e4d52823bd826bf04992e97c45dc6e3fceae9b1b38f1e343fc3be841fe5 554 kind=2
+module meta meta.wasm sha256:68e6b3e82169979dba1da2c46102ff25dd34eb9b7778ab770645e7756b426780 490 kind=0
+leaf value 0 "cohost.core/dot$resetVals"
+leaf value 1 "resetVals"
+leaf value 2 "cohost.shim/-resetVals"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$resetVals"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

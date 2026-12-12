@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.shim/cal-from-millis
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ba41db5ec57d1d31e47344b138162e6dd7659378418a3461e593303ac5f3de47 526
+module meta meta.wasm sha256:a9c369d1bc2500361dee912e9e4f9bd43f56e3e1263b3f5bad5e0cc3ab92edd3 820 kind=0
+module fn fn.wasm sha256:cc21d3ba10aab7d2e1f6fa76d3129f7864a60e99cfa02e7a74e3f4caaff73633 3440 kind=1 arity=66
+leaf meta 0 "cohost.shim/cal-from-millis"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-from-millis"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "\x01tz"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/TZVal"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:offset-minutes"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "cohost.shim/cal-day-ms"
+leaf fn 11 "vs.core/num-rem"
+leaf fn 12 "vs.core/num-neg?"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "\x02:fields"
+leaf fn 20 "vs.core/num-mod"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "\x02:tz"
+leaf fn 23 "atom"
+leaf fn 24 "cohost.shim/GregCal--vs-shape"
+leaf fn 25 "\x02:vs-lay--2057571048"
+leaf fn 26 "vs.core/rt-struct-alloc-t"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+inline cohost.shim/->GregCal
+inline cohost.shim/cal-civil-from-days
+inline cohost.shim/cal-fdiv
+inline cohost.shim/tz-offset-minutes
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

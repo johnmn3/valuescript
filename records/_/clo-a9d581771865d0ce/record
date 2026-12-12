@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a9d581771865d0ce
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
+module clo-a9d581771865d0ce clo-a9d581771865d0ce.wasm sha256:a83984207d7a524b0c216835855f7c03d5bcae47ab719d178620c51c0715ad06 516 kind=1 cid=clo-a9d581771865d0ce capc=0 argc=1 arity=65
+leaf clo-a9d581771865d0ce 0 "clojure.lang/MultiFn"
+leaf clo-a9d581771865d0ce 1 "vs.core/prog-h-type-object"
+leaf clo-a9d581771865d0ce 2 "vs.interop/instance-of?"
+layout value
+minter d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/dorun
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:abc58d114196c8593e1fb6c035dae917172d875df0b53584294a89d01f7cb8ee 714
+module meta meta.wasm sha256:3ae8ca67d47e399aaa2ff150b752382ed430f35ef726c91ddfb4ea3fd120664e 1140 kind=0
+module fn fn.wasm sha256:ee9fe6e0df432df0d539364ad756bb97903814889d83232873012c5c1fe3790f 688 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9570695bebb6978be33d286adc598392446935c3ed0ac0d01ddc5df3f4195a1b 892 kind=1 arity=66
+leaf meta 0 "cohost.core/dorun"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dorun"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "When lazy sequences are produced via functions that have side\x0a  effects, any effects other than those needed to produce the first\x0a  element in the seq do not occur until the seq is consumed. dorun can\x0a  be used to force any effects. Walks through the successive nexts of\x0a  the seq, does not retain the head and returns nil."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/next"
+leaf fn.1 0 "cohost.core/seq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/pos?"
+leaf fn.1 3 "cohost.shim/Numbers-dec"
+leaf fn.1 4 "cohost.core/next"
+inline cohost.core/dec
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

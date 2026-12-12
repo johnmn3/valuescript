@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form45
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:1d1ff8826531149cb8c811280e37a6c6c3620a9fd1c6b5c9f1fba151c5ce6d4d 57
+module meta meta.wasm sha256:e1e8ce2b462046d9ae49658cc431428c51528fe659609b80831dafa5e268d19d 482 kind=0
+leaf meta 0 "cohost.sql/update-count"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.sql/rs-row
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:5750026d72eb2f92fcba835b9582237d666dd567bc3c140a40bac780f236dd1e 42
+module meta meta.wasm sha256:a4f48313f9614399f6860eef98da0e08cac61c349ce9ca3f6f2a5d3e42f30a53 727 kind=0
+module fn fn.wasm sha256:737f4374ce24c727bedf32e6c7b1a106b56b65017f2e4bdb13e0086edaa0f66a 623 kind=1 arity=65
+leaf meta 0 "cohost.sql/rs-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rs-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:i"
+leaf fn 5 "vs.core/num-inc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

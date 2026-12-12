@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.thread/conveyed
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:926a9d21eb11cb6e01623dd5c97a22f3bf0a0433162ae84c665958f4dc54545e 154
+module meta meta.wasm sha256:fdce0fe0b728ba95a796dbe0421c19512918317db972cd48443fb84b5e66e55e 858 kind=0
+module fn fn.wasm sha256:ab81d461f7395a3bcb72a247831fb551aae99cee926b8d0c9bc4062f3914e95b 640 kind=1 arity=66
+leaf meta 0 "cohost.thread/conveyed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conveyed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Wrap f so it runs with the captured bindings map b restored."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "clo-5ccfcd0de7ee81cb"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

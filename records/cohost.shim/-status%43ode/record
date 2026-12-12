@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-statusCode
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cf4ff1e097c429a1001952ad2a5fd2fb620b7274f413d2eda35fb53f1156f6bf 89
+module value value.wasm sha256:a10cdb8b67398ee9ce4ac4a986aeb8795699404c83860d688d4d17d6e6ff74d7 671 kind=2
+module meta meta.wasm sha256:14cbfbc295bc6fb374c3275aab8157d5ec88d73b3c2d946ff7874dc81af3ba65 488 kind=0
+leaf value 0 "cohost.shim/-statusCode"
+leaf value 1 "statusCode"
+leaf value 2 "\x02:cohost.http/response"
+leaf value 3 "clo-306dfb418a236afd"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-statusCode"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/boolean-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c9c4cfe78bb40edf732ee807c5c3b8711f63bcdefc405f5d2e74c0754363b06f 441
+module meta meta.wasm sha256:391d389c4053c59e69911809188b5e3f66f9820daa5fb1a64d95658a3472ce18 994 kind=0
+module fn fn.wasm sha256:ce54fe92b8a765fd7cd81ea175fbb403bb203ea2798fd9705822b4ab9f0e3a4c 512 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:3b53345cc8a1e7abae835570553c2b58bb9b623b8cfef1805cbefb773a578b61 541 kind=1 arity=66
+leaf meta 0 "cohost.core/boolean-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01boolean-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01size"
+leaf meta 12 "\x01init-val-or-seq"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Creates an array of booleans"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-a4cb0b8442365e0d"
+leaf meta 18 "make-variadic-fn"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.1"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-boolean_array"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Numbers-boolean_array"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

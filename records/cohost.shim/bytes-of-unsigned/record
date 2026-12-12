@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/bytes-of-unsigned
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:651c57c53b3390f031c8cd00f67baede52f33c7083ddbfa76e523e849b5c8015 99
+module meta meta.wasm sha256:12b4bd5c96bbd61ac7b055742dc7b7bdc42656b8c2cc9436f61688e3bc4d96fa 811 kind=0
+module fn fn.wasm sha256:5f8fa759204326f0d7b53b0370b8beb5ad221f14fa7e89f8b479d10f6d45422b 632 kind=1 arity=65
+leaf meta 0 "cohost.shim/bytes-of-unsigned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes-of-unsigned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01us"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-byte_array"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-e3b5b555d01ec2c7"
+leaf fn 3 "mapv"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

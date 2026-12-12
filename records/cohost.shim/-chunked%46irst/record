@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-chunkedFirst
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b5a5781251cc5976895ef16e5ba8c0fc571de5b8b903dd8220b4f4e2b1524332 161
+module value value.wasm sha256:63af2536c74a65bae46a89054f82c73737287335107dd3d48616e0b28945fa9c 874 kind=2
+module meta meta.wasm sha256:edad28479be2dd0f3a477d0ff2682625c575c2ec6867d884e7d3bfde7b699f0e 490 kind=0
+leaf value 0 "cohost.shim/-chunkedFirst"
+leaf value 1 "cohost.shim/hc"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:chunk-first"
+leaf value 4 "vs.core/rt-get-door"
+leaf value 5 "vs.core/rt-same?"
+leaf value 6 "vs.core/prog--get--2"
+leaf value 7 "identity"
+leaf value 8 "clo-42403ebebc4855db"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-chunkedFirst"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/chunked-cons?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$toSymbol
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:97de21b2c63e2150d99be88c27fbc42fd74e933ae5ed699e04e89763497a448d 69
+module value value.wasm sha256:be3c536430c23959451c91d19bc29f51b2983be1c35f0517d670cfef30cbfe6b 551 kind=2
+module meta meta.wasm sha256:deaea09d9cac29b771b0e3aa44a48e4f6ff68491afa31acb7b00a9bc26ee76d7 489 kind=0
+leaf value 0 "cohost.core/dot$toSymbol"
+leaf value 1 "toSymbol"
+leaf value 2 "cohost.shim/-toSymbol"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$toSymbol"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

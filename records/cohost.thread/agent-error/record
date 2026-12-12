@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.thread/agent-error
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:7da4a5b5b2c4dd8f42f8dd0a87860a259e031a1f2a7ea03c170ff7c4f81fa182 44
+module meta meta.wasm sha256:52f08506f3fe25495c171f1aef9cd1279e131152d6c95d011dc24d6428207b66 740 kind=0
+module fn fn.wasm sha256:f6dc23a183f0229cf6b56fc525347628825170852d472e1c75966a8e06a979a4 593 kind=1 arity=65
+leaf meta 0 "cohost.thread/agent-error"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agent-error"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:ctl"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:failed"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

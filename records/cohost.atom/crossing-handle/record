@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.atom/crossing-handle
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c7ab2c71e3225c5121233107d5cb04843c66d1df5a29949a5b8fa73ce76dcb8b 258
+module meta meta.wasm sha256:8710025bf5854cf79391afad79499b533a1f7541fcaed7688a4872e89f231af7 921 kind=0
+module fn fn.wasm sha256:1236e88389a027cf075daa83c17b6b81510484d9a31bc2c164babb739c0a35eb 938 kind=1 arity=65
+leaf meta 0 "cohost.atom/crossing-handle"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01crossing-handle"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Eve handle a realm crossing carries for layer atom a, or nil when\x0a   a cannot cross (host-seated root, or a tiered kind)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:open"
+leaf fn 5 "\x02:gate"
+leaf fn 6 "identical?"
+leaf fn 7 "\x02:mem"
+leaf fn 8 "\x02:kind"
+leaf fn 9 "vs.core/prog--get--3"
+leaf fn 10 "\x02:eve"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

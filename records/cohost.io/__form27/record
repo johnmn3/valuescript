@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form27
+source vendor/cohost/src/cohost/io.cljc
+span sha256:0a68cf6dfd216569086295e41496319e13ea6b62af3e0815aa88eee74463ee2d 1344
+module meta meta.wasm sha256:75aeb8711128ebcd8d9cf8199eccdf36c7ba83414a02a378bb8e3f50e8710fb8 483 kind=0
+leaf meta 0 "cohost.io/dispatch-class"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

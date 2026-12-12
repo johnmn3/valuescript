@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.adapter/installed?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:9f6b4987536a0aed6793923fb00ce2e5930813e8526255421410f8a4b19a9d88 39
+module meta meta.wasm sha256:b023c09019bfd4be3279dfa058d0394bc2c57a974a0d2322ef7ca14a8e7961bf 726 kind=0
+module fn fn.wasm sha256:2985369d6824df6b9e4ce97fac4ac0bf5bb9f536c63fb4d4c3d4f7bf4f098517 481 kind=1 arity=64
+leaf meta 0 "cohost.adapter/installed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01installed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "some?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

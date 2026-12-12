@@ -1,0 +1,12 @@
+vs-record 1
+name vacohost.core/==
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:a28d2ebcf0df44b871e4a33f0e458b14484eec93fbe94eb40ca4893740e47cee 935 kind=1 arity=67
+leaf fn 0 "cohost.core/=="
+leaf fn 1 "cohost.core/next"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/first"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

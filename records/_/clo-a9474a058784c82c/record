@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a9474a058784c82c
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1d609bf4de8107380e23b263cafcde2a47fd2588e35dd9c0bdfb94777a156864 1039
+module clo-a9474a058784c82c clo-a9474a058784c82c.wasm sha256:59f5df97b7ffbccaaef3958c0b263cdd69def11b1a4387590e92152f83f5813c 946 kind=1 cid=clo-a9474a058784c82c capc=2 argc=0 arity=66
+leaf clo-a9474a058784c82c 0 "\x02:state"
+leaf clo-a9474a058784c82c 1 "vs.core/rt-get-door"
+leaf clo-a9474a058784c82c 2 "vs.core/prog--get--2"
+leaf clo-a9474a058784c82c 3 "deref"
+leaf clo-a9474a058784c82c 4 "\x02:eve"
+leaf clo-a9474a058784c82c 5 "cohost.atom/factory"
+leaf clo-a9474a058784c82c 6 "lookup-value"
+leaf clo-a9474a058784c82c 7 "\x02:reset-eve!"
+leaf clo-a9474a058784c82c 8 "vs.core/rt-reset-door"
+leaf clo-a9474a058784c82c 9 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

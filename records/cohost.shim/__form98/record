@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.shim/__form98
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ba3f9844fdc4dbb1c96f3399dad377b6ea5ea74112fbbd346b0b3f1521213aa5 178
+module meta meta.wasm sha256:f15c3fd5991b885dbb6464d65cb0870ced80da35ff6c0abc6a6e28debd45affa 482 kind=0
+leaf meta 0 "cohost.shim/proxy-deref"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

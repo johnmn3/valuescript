@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/builtin?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:876136d4d7944c92454ccfd7058722ac23372a8da7a749126664d02125302afd 372
+module meta meta.wasm sha256:09b4d30cb4eadd3164b449ceb69e2bcfbe3b38daf5113decc2619fa8fe0280eb 1001 kind=0
+module fn fn.wasm sha256:4532d3f771a75f694a34e210b75039d25f4369d5a4875c04b041c2a849d05ac9 1835 kind=1 arity=65
+leaf meta 0 "cohost.shim/builtin?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01builtin?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The host's own data: the shim's predicates and class table are the answer\x0a   for these (a JVM vector is an IDrop, but core.clj's IDrop path is not the\x0a   shim's to take)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "coll?"
+leaf fn 1 "seq?"
+leaf fn 2 "string?"
+leaf fn 3 "number?"
+leaf fn 4 "keyword?"
+leaf fn 5 "symbol?"
+leaf fn 6 "boolean?"
+leaf fn 7 "fn?"
+leaf fn 8 "cohost.shim/h-char?"
+leaf fn 9 "lookup-value"
+leaf fn 10 "cohost.shim/h-var?"
+inline cohost.shim/cohost-inst?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form91
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:f6c4ae9bf9b3b0d7df98f9c392cefe24fb6e5c77350f325c01f27bc53f224716 53
+module meta meta.wasm sha256:8b3e08114efe42624688699ee2d9f9d0db0ff154a1ca0b68fd83cbf93116a9ee 487 kind=0
+leaf meta 0 "cohost.adapter/strip-inline?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

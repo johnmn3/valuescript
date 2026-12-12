@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form19
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:d15acd86a47c26cc17ee54a7fe73d9d10e70cd0371db8b070600a7a2b44d261f 137
+module meta meta.wasm sha256:6c02f6c37e905d3877d5b39bf383e92c16726cdc2fc6374f9dbd410c1052e526 484 kind=0
+leaf meta 0 "cohost.sql/rs-get-boolean"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.atom/claim-reader!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:371ce77f1fb356b57c1175f85a19f1e6e21a23ff7c02c6d019c0758eac8e8a95 222
+module meta meta.wasm sha256:6da92ed958df17ad26d1645bc667c25eac63c0a0a737d117518f982613f7154e 802 kind=0
+module fn fn.wasm sha256:251e687bd7a0455a44ab79cc2cb583b0534d161c23eace14389db672dbcf89c8 1027 kind=1 arity=65
+leaf meta 0 "cohost.atom/claim-reader!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-reader!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:open"
+leaf fn 7 "\x02:gate"
+leaf fn 8 "identical?"
+leaf fn 9 "\x02:readers"
+leaf fn 10 "update"
+leaf fn 11 "compare-and-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

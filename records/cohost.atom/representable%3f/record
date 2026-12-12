@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.atom/representable?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:8e9e07b2560723f0d78af538e0e2d97a3402033db52f20405f90a1824fff25c5 1048
+module meta meta.wasm sha256:870470c0efc5f6d33e408742596d09d64a242808d6aca19afaafed5644b7d06b 744 kind=0
+module fn fn.wasm sha256:516b3024a01f9909334beeeb90449d43ccb7322448681686ab3e7524e607f305 2393 kind=1 arity=65
+leaf meta 0 "cohost.atom/representable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01representable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "boolean?"
+leaf fn 1 "string?"
+leaf fn 2 "keyword?"
+leaf fn 3 "symbol?"
+leaf fn 4 "number?"
+leaf fn 5 "cohost.memory/eve-value?"
+leaf fn 6 "cohost.atom/factory"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:eve-value?"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "boolean"
+leaf fn 13 "map?"
+leaf fn 14 "cohost.atom/representable?"
+leaf fn 15 "make-fn-value"
+leaf fn 16 "keys"
+leaf fn 17 "every?"
+leaf fn 18 "vals"
+leaf fn 19 "set?"
+leaf fn 20 "vector?"
+leaf fn 21 "sequential?"
+inline cohost.atom/eve-typed?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/absent
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2355808d8c4855c596745ea971acd7ca5346e3dfd9ca9b84077bce5f9c18a844 54
+module value value.wasm sha256:6a55e981f34350c53fed844f6dd95da7a8623a655197768fdd2e6fa3b3c223da 660 kind=2
+module meta meta.wasm sha256:2e110b06c9c0d2d5a42246b38307f80666f6142cc0a310d1d8ef7597ef253242 684 kind=0
+leaf value 0 "cohost.shim/absent"
+leaf value 1 "cohost.adapter/SB--vs-shape"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:vs-lay--1908327289"
+leaf value 4 "vs.core/rt-struct-alloc-t"
+leaf value 5 "\x02:cohost.shim/absent"
+leaf value 6 "vs.core/rt-struct-set-mut"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/absent"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01absent"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/->SB
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

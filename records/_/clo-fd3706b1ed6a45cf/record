@@ -1,0 +1,11 @@
+vs-record 1
+name clo-fd3706b1ed6a45cf
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:e0fe372fad7f231d6fee30b8e718d818ff315c2eec95467382013e3950e46764 265
+module clo-fd3706b1ed6a45cf clo-fd3706b1ed6a45cf.wasm sha256:8eb4003ef39ec10daabd1f30a9cd4ad31cf0976b39280b0cedbca27b25955748 826 kind=1 cid=clo-fd3706b1ed6a45cf capc=1 argc=1 arity=66
+leaf clo-fd3706b1ed6a45cf 0 "vs.core/rt-count-raw"
+leaf clo-fd3706b1ed6a45cf 1 "vs.core/char-count"
+leaf clo-fd3706b1ed6a45cf 2 "vs.core/rt-text-subs3"
+leaf clo-fd3706b1ed6a45cf 3 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

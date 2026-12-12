@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$substring
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cd0a6192d1831486a67e50c2097ba0269c187b67c917ec7839c8cceb635e8c06 72
+module value value.wasm sha256:904342d16c78ad3a387ace8a13ff394d45d6c5977d6327056dc2304b5ab0a634 554 kind=2
+module meta meta.wasm sha256:73949be91cfc68cc398fc40dc90a9a14444b1a391a92c903697ca04d598cbab0 490 kind=0
+leaf value 0 "cohost.core/dot$substring"
+leaf value 1 "substring"
+leaf value 2 "cohost.shim/-substring"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$substring"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

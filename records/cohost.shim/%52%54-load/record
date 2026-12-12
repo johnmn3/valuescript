@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/RT-load
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b25144e61c4ecd14c60cb213582b0337d447a6ad7c39ed1b8986864277546067 124
+module meta meta.wasm sha256:2fe651948b2769e64cd9becc534b4cbec3066e1d788f1f30ecab0a4b78a99298 487 kind=0
+module fn fn.wasm sha256:f96bf35dc940d8b1cd431ed8472a7f1f809384d6fe097494318d7a67fe501029 760 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.shim/RT-load"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/load-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.shim: no loader bound"
+leaf fn 4 "\x02:path"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.shim/-shutdown
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fb653be627f486c02391065b04f4e074a58b8628c8cb23780ee358f8eb9687a8 286
+module meta meta.wasm sha256:49280b19158aab8a687ce1819eb52af8003e37ba4e38be74504ad6b3a71e9558 489 kind=0
+module fn fn.wasm sha256:1e607552f0d6aff9d7cf10da479884cb06681a47f1bbd0cc94b441ebf0332bbb 1308 kind=1 arity=65
+leaf meta 0 "cohost.shim/-shutdown"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/executor"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "\x02:ctl"
+leaf fn 10 "assoc"
+leaf fn 11 "lookup-value"
+leaf fn 12 "\x02:shutdown"
+leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 14 "cohost.thread/signal-workers!"
+leaf fn 15 "\x01java.lang.ClassCastException"
+leaf fn 16 "class "
+leaf fn 17 "cohost.shim/class-of"
+leaf fn 18 " cannot be cast to class java.util.concurrent.ExecutorService"
+leaf fn 19 "str"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+inline cohost.thread/executor-value?
+inline cohost.thread/shutdown-executor!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

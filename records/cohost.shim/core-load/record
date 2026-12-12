@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/core-load
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4dab86bea35783ae9d7672cbd8219c43ae56c4215006e98543d08bc0663b2845 479
+module meta meta.wasm sha256:9ee142f1d9bd9064cea2da7df9c492a8127aa750a09a86c52ba0d4f04826d849 922 kind=0
+module fn fn.wasm sha256:c4a7cdea0066b15fa2ccf9fe8d92f58cd06991fa9eaf2812c49ca2040175cf9f 2052 kind=1 arity=65 rest=1
+leaf meta 0 "cohost.shim/core-load"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-load"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/load over boot's source roots (see load-hook): the\x0a   stock sub-file loads -- pprint's (load \"pprint/utilities\"),\x0a   reflect's (load \"reflect/java\") -- resolve against the loading\x0a   namespace's package, as RT.load resolves them."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "cohost.shim/load-hook"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "str"
+leaf fn 12 "\x01java.io.FileNotFoundException"
+leaf fn 13 "Could not locate "
+leaf fn 14 " on classpath."
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "throw-error"
+leaf fn 17 "next"
+leaf fn 18 "vs.core/num-add"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

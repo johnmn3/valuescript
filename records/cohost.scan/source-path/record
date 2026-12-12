@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.scan/source-path
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:c25bd35a2af11293220a8e3d367c0f5e2a7d70a048cecb8777a998144ec04312 281
+module meta meta.wasm sha256:5f5e694816f8406141cbe425cc590851e93c43f9c911d98851d745047df022db 975 kind=0
+module fn fn.wasm sha256:53acba20b7868f3e37842f280e514f32aa46e9596ee013b55c9aeec6c21614d7 694 kind=1 arity=64
+leaf meta 0 "cohost.scan/source-path"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01source-path"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The path the innermost active read is reading (what with-source was\x0a   given), or nil outside a read and for text with no file. A host that\x0a   reads a file's forms one by one names their source with it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.scan/reading"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "first"
+leaf fn 4 "\x02:path"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

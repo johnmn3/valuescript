@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form179
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:38a066b4b1d218bfc829b095665da26337b7bf616c6c4ecfcd72b2b62b2a2b4f 48
+module meta meta.wasm sha256:9dacc5c2efd90b287344c8b81cd2d2c58283360db62c0705bd6fdaf67869c272 483 kind=0
+leaf meta 0 "cohost.adapter/lazy-seq*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

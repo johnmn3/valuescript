@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form49
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:7e1ce196ef13bcad6ad13c699884a94eeb8c3222ae8b7757b596f62a05fd24c6 215
+module meta meta.wasm sha256:14dd23c65671db05699a0e01f5cdacd3f5fc1b59d32dda0790de948ddfee488a 484 kind=0
+leaf meta 0 "cohost.sql/execute-batch!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

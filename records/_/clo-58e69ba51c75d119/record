@@ -1,0 +1,12 @@
+vs-record 1
+name clo-58e69ba51c75d119
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:70caf0e9b70007247191f53b6c27141a04d6fcd1ce76c186a273a068b002b2d8 746
+module clo-58e69ba51c75d119 clo-58e69ba51c75d119.wasm sha256:d63a095d2854553e889c1df5268c375550f20386140eccdd8e104c7e259242be 1050 kind=1 cid=clo-58e69ba51c75d119 capc=2 argc=1 arity=67
+leaf clo-58e69ba51c75d119 0 "cohost.shim/RT-intCast"
+leaf clo-58e69ba51c75d119 1 "lookup-value"
+leaf clo-58e69ba51c75d119 2 "vs.core/num-bnot"
+leaf clo-58e69ba51c75d119 3 "vs.core/rt-lng-bits"
+leaf clo-58e69ba51c75d119 4 "cohost.core/bit-and"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

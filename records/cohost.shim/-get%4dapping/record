@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-getMapping
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bac9596f6cb1e723e4b7c646b204dcb640653d4f7e2b78c39a3bef8cb06adc86 59
+module meta meta.wasm sha256:4e82a99f90edbf555a841432135c8df4c25a1ee3e0816b11f5fcf2de619fc7b7 491 kind=0
+module fn fn.wasm sha256:3df2ce0db3309a36715a05bdc61b9aad62c9d86307538cc069aa8bc8552e541d 641 kind=1 arity=66
+leaf meta 0 "cohost.shim/-getMapping"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/-getMappings"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

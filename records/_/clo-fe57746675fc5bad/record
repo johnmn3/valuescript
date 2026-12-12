@@ -1,0 +1,21 @@
+vs-record 1
+name clo-fe57746675fc5bad
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
+module clo-fe57746675fc5bad clo-fe57746675fc5bad.wasm sha256:fd5906d87d111179f6fc560b267f2d3457dce567a365b1192fae2084cff73434 1661 kind=1 cid=clo-fe57746675fc5bad capc=3 argc=1 arity=68
+leaf clo-fe57746675fc5bad 0 "vs.core/num-float?"
+leaf clo-fe57746675fc5bad 1 "cohost.shim/h-decimal?"
+leaf clo-fe57746675fc5bad 2 "lookup-value"
+leaf clo-fe57746675fc5bad 3 "throw-error"
+leaf clo-fe57746675fc5bad 4 "cohost.shim/h-nan?"
+leaf clo-fe57746675fc5bad 5 "NaN"
+leaf clo-fe57746675fc5bad 6 "cohost.shim/h-infinite?"
+leaf clo-fe57746675fc5bad 7 "vs.core/num-neg?"
+leaf clo-fe57746675fc5bad 8 "Infinity"
+leaf clo-fe57746675fc5bad 9 "-"
+leaf clo-fe57746675fc5bad 10 "str"
+leaf clo-fe57746675fc5bad 11 "vs.core/rt-text-subs3"
+leaf clo-fe57746675fc5bad 12 "vs.core/num-equals"
+leaf clo-fe57746675fc5bad 13 "vs.core/num-sub"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

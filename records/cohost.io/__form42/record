@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form42
+source vendor/cohost/src/cohost/io.cljc
+span sha256:0871d7ea8f8fd2ea3e25efd5b636d55f70b50f0b4a0e7da021834fa176032bce 60
+module meta meta.wasm sha256:cf7d5f769bf4683d949cfc7ccf5302b6ce3d9bae79f163d694f64a400f935fe1 483 kind=0
+leaf meta 0 "cohost.io/socket-closed?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

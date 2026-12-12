@@ -1,0 +1,20 @@
+vs-record 1
+name vacohost.core/make-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:ba5b1939cf25e404a24d5691c731021b64a82d5ee8ecd2dbf599b00b994ea88b 1128 kind=1 arity=67
+leaf fn 0 "cohost.core/cons"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/Integer-TYPE"
+leaf fn 3 "cohost.core/count"
+leaf fn 4 "cohost.core/make-array"
+leaf fn 5 "cohost.shim/RT-alength"
+leaf fn 6 "cohost.shim/RT-longCast"
+leaf fn 7 "cohost.core/<"
+leaf fn 8 "cohost.core/nth"
+leaf fn 9 "cohost.core/aset-int"
+leaf fn 10 "cohost.shim/Numbers-unchecked_inc"
+leaf fn 11 "cohost.shim/Array-newInstance"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

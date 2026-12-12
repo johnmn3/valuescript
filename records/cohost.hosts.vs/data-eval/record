@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.hosts.vs/data-eval
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:1711fd91642fded5612f6a57a9bab87865f2e33b7038a0362bb1d60833ce5588 113
+module meta meta.wasm sha256:f3073aa7621661135f7feec21452870860a1edb062b9eb09c98696e60c73ea0e 913 kind=0
+module fn fn.wasm sha256:1c7a89b42f47915f4bbe0ee44119963f182494d4aaaf2ee55c3a499d3b0bd558 481 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/data-eval"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01data-eval"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "form's value when it needs no compile; (fail) otherwise"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01fail"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.hosts.vs/data-ev"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

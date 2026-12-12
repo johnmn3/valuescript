@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8c5b4558ac84ac87
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8e65fc642d28fb49f0b70ffb6964e0a1abe6f44c40422cc9531fcc4fc02c3a2e 154
+module clo-8c5b4558ac84ac87 clo-8c5b4558ac84ac87.wasm sha256:ef3690a3a652291dc2aa7a0891ad7f6b6206d6cacdbebe08b6d86ff365f5ae10 664 kind=1 cid=clo-8c5b4558ac84ac87 capc=0 argc=1 arity=65
+leaf clo-8c5b4558ac84ac87 0 "cohost.http/reason-phrases"
+leaf clo-8c5b4558ac84ac87 1 "lookup-value"
+leaf clo-8c5b4558ac84ac87 2 "cohost.http/conn-response"
+leaf clo-8c5b4558ac84ac87 3 "\x02:status"
+leaf clo-8c5b4558ac84ac87 4 "vs.core/rt-get-door"
+leaf clo-8c5b4558ac84ac87 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

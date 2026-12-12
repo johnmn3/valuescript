@@ -1,0 +1,12 @@
+vs-record 1
+name clo-9f572148ea672eb6
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
+module clo-9f572148ea672eb6 clo-9f572148ea672eb6.wasm sha256:08b9b81710f12700974ef685127e43e41b866ada668d2ecb7b4f554327710497 614 kind=1 cid=clo-9f572148ea672eb6 capc=2 argc=0 arity=66
+leaf clo-9f572148ea672eb6 0 "\x02:eve"
+leaf clo-9f572148ea672eb6 1 "vs.core/rt-get-door"
+leaf clo-9f572148ea672eb6 2 "vs.core/prog--get--2"
+leaf clo-9f572148ea672eb6 3 "seq-rest"
+leaf clo-9f572148ea672eb6 4 "cohost.atom/handle-swap!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

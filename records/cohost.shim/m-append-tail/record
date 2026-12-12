@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/m-append-tail
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c26844eb2fc0714c4f8afb8df581e7035977b7913776906682acc703d614934c 108
+module meta meta.wasm sha256:f90be62c0078d8cbe8b50a5739c492ca9744720a314ea967f8b9ff8a7d288248 816 kind=0
+module fn fn.wasm sha256:33507aafeaa006f0798a6c52e75ef9719006648a4ac8770734bce86f4e34a306 941 kind=1 arity=66
+leaf meta 0 "cohost.shim/m-append-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-append-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01sb"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:s"
+leaf fn 7 "\x02:append"
+leaf fn 8 "cohost.shim/h-sb-append!"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-text-subs2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

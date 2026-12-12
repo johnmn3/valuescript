@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form106
+source vendor/cohost/src/cohost/io.cljc
+span sha256:8d050ae62167dedca7f79fead3a06f9ca4095b8b907a53d5c3c727b2d767062e 121
+module meta meta.wasm sha256:26bc9848e30b4c8769a203bcb3b08f34028347f53d2af18d071fac6b45eeb712 484 kind=0
+leaf meta 0 "cohost.io/pushback-reader"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

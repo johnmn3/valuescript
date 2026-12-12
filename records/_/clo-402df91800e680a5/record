@@ -1,0 +1,9 @@
+vs-record 1
+name clo-402df91800e680a5
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0a99df7fada94cf9a25773756325d616bc3b0eea4878b1ea7da633d106699b95 796
+module clo-402df91800e680a5 clo-402df91800e680a5.wasm sha256:2ea4d10eb7272214c0e232b30df8a39c85070b536c57083ac1611e7b0691c60e 531 kind=1 cid=clo-402df91800e680a5 capc=2 argc=0 arity=66
+leaf clo-402df91800e680a5 0 "vs.core/rt-reset-door"
+leaf clo-402df91800e680a5 1 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

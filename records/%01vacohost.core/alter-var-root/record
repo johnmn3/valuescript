@@ -1,0 +1,10 @@
+vs-record 1
+name vacohost.core/alter-var-root
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:97a25eefac9a684e65ebaf8b4534bdd7bb48d28d1265920d82230d31f0df67c9 2468
+order 1000000
+module fn fn.wasm sha256:fc9055c9277f359745568a032b0b2e4c38a6efc8d2d24e02d24c38e7bf01b0e9 576 kind=1 arity=67
+leaf fn 0 "cohost.core/dot$alterRoot"
+leaf fn 1 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

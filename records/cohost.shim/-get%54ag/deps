@@ -1,0 +1,13 @@
+cohost.adapter/var-meta
+cohost.shim/canon
+second
+seq?
+string?
+symbol
+vs.core/prog--get--2
+vs.core/prog-h-def-var!
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/when-core

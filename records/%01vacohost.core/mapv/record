@@ -1,0 +1,14 @@
+vs-record 1
+name vacohost.core/mapv
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:202d5052425ab77eaf74356a238a8e80161af997e71c1cdba1b0ca8ce97bb833 779 kind=1 arity=69
+leaf fn 0 "cohost.core/into"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/map"
+leaf fn 3 "cons"
+leaf fn 4 "seq-rest"
+leaf fn 5 "\x01vacohost.core/apply"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0c46ea0143b37eba
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
+module clo-0c46ea0143b37eba clo-0c46ea0143b37eba.wasm sha256:f0c5bd2fcdf8b163dde6eeb97d400f88107ebeb7c4db2fcf22c3af0c3638e3c1 781 kind=1 cid=clo-0c46ea0143b37eba capc=2 argc=0 arity=66
+leaf clo-0c46ea0143b37eba 0 "deref"
+leaf clo-0c46ea0143b37eba 1 "vs.core/rt-reset-door"
+leaf clo-0c46ea0143b37eba 2 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

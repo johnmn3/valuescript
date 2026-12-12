@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1ad33be3b433676b
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
+module clo-1ad33be3b433676b clo-1ad33be3b433676b.wasm sha256:38df2cf9d4b62d181ee148b1a8079af305ba21eb22343a9bf3532a4374524c27 615 kind=1 cid=clo-1ad33be3b433676b capc=1 argc=1 arity=66
+leaf clo-1ad33be3b433676b 0 "\x02:state"
+leaf clo-1ad33be3b433676b 1 "vs.core/rt-get-door"
+leaf clo-1ad33be3b433676b 2 "vs.core/prog--get--2"
+leaf clo-1ad33be3b433676b 3 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

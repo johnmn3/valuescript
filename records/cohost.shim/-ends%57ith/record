@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/-endsWith
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:21e9aad06b8384b25c611b1d27f2c1cf5019f60caaf90b3f91b5c44a1cdd7f6f 122
+module meta meta.wasm sha256:da0beabd3b4e778290f0f34f4739980691d0c5a32d66c89578467daa709b0367 489 kind=0
+module value value.wasm sha256:f6f59cff54360135f0595e13f4ef1a6a95262f7c2fd144b8927b4d3cd83cd85e 516 kind=2
+module meta.1 meta.1.wasm sha256:ffba79c2a1fc8a4f469b9b749c6d7c80f123f616242d9fb4f2b4e8bfe26d788f 694 kind=0
+module fn fn.wasm sha256:8a1cc160f8bae5c731ba8f7340a4dfa8e48fc869546239f7d486f571a198eefc 1618 kind=1 arity=66
+leaf meta 0 "cohost.shim/-endsWith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value 0 "cohost.shim/-endsWith"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/-endsWith"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01-endsWith"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/rt-text-subs2"
+leaf fn 9 "vs.core/num-equals"
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

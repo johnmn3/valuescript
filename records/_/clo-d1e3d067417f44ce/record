@@ -1,0 +1,18 @@
+vs-record 1
+name clo-d1e3d067417f44ce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
+module clo-d1e3d067417f44ce clo-d1e3d067417f44ce.wasm sha256:52d994c809bb9269814e9e3ff11eb2d0183c2c7e38a2bfc6e6e18ce47caa43b0 882 kind=1 cid=clo-d1e3d067417f44ce capc=1 argc=1 arity=66
+leaf clo-d1e3d067417f44ce 0 "cohost.shim/fn-meta?"
+leaf clo-d1e3d067417f44ce 1 "lookup-value"
+leaf clo-d1e3d067417f44ce 2 "\x02:cohost.shim/multifn"
+leaf clo-d1e3d067417f44ce 3 "vs.core/rt-kvmap-own"
+leaf clo-d1e3d067417f44ce 4 "with-meta"
+leaf clo-d1e3d067417f44ce 5 "vs.core/rt-win-open"
+leaf clo-d1e3d067417f44ce 6 "vs.core/rt-win-q1"
+leaf clo-d1e3d067417f44ce 7 "vs.core/rt-win-q2"
+leaf clo-d1e3d067417f44ce 8 "cohost.shim/mf-states"
+leaf clo-d1e3d067417f44ce 9 "assoc"
+leaf clo-d1e3d067417f44ce 10 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

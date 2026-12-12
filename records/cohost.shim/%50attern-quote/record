@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/Pattern-quote
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:83de7282866eb92359cd21e127448141e17f2671066cfaed7b11106542988973 177
+module meta meta.wasm sha256:88ed9cdab9033ecf282fc18b765c19f128904ca4567d0744cefa5aac116a3e98 493 kind=0
+module fn fn.wasm sha256:4b7a6e21b920487362da2259c3ed2d4d7fddb00e569f291082e816109b75c77e 581 kind=1 arity=65
+leaf meta 0 "cohost.shim/Pattern-quote"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-77ab9201faa107e5"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

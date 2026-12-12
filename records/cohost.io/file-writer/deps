@@ -1,0 +1,15 @@
+assoc
+clojure.core/merge
+cohost.adapter/try-all
+cohost.io/file-text
+cohost.io/new-text-buf
+cohost.io/state-of
+cohost.io/writer-over
+list
+swap!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

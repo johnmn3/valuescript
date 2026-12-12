@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/-getContentLength
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:a75b911aa2984a359160316e9cb73d5b35af30e8df13daa318ccc70c38586aa7 172
+module value value.wasm sha256:14c1205d97a868f15ad6a47e45c604b0b08c62072f6198de4de299f5d7b2db21 671 kind=2
+module meta meta.wasm sha256:0ff0a337c2af0d9f7f6fee22200a53e8ab94ff99f83446b436af127cb81d57c8 494 kind=0
+leaf value 0 "cohost.shim/-getContentLength"
+leaf value 1 "getContentLength"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-6badba927c6de0fd"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getContentLength"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.adapter/parse-long*
+inline cohost.http/conn-header-field
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-96d43d8246329133
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1d609bf4de8107380e23b263cafcde2a47fd2588e35dd9c0bdfb94777a156864 1039
+module clo-96d43d8246329133 clo-96d43d8246329133.wasm sha256:1fdea7bde577d8c5523c10c9239074c91c27d14e79671accdd5799121b6d84aa 603 kind=1 cid=clo-96d43d8246329133 capc=0 argc=1 arity=65
+leaf clo-96d43d8246329133 0 "cohost.atom/publish-refused-error?"
+leaf clo-96d43d8246329133 1 "\x02:cohost.atom/transition"
+leaf clo-96d43d8246329133 2 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

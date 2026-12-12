@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form16
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:7b51242915fe5def8316c29e7f7c58059b64ab0fa54246d137ff99fd2c1ce483 468
+module meta meta.wasm sha256:7d96dd7190c290ba7ac82f87de9e0bceab54f1f741bd01f81668ddc215087e77 493 kind=0
+leaf meta 0 "cohost.atom/publish-refused-error?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

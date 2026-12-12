@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$drop
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:37d3f38a3141bc13b38b8d74d857febc76aa72604d3320675c2e66af4b85d296 57
+module value value.wasm sha256:df6dd8e1d55f57d0077115d310f345c60d56ffcbdec35949a74e590415d43a85 539 kind=2
+module meta meta.wasm sha256:d198bf1b78d3a89d8f6d83f8b0288819d44d54d614e2ddc643c01f65b9eea447 485 kind=0
+leaf value 0 "cohost.core/dot$drop"
+leaf value 1 "drop"
+leaf value 2 "cohost.shim/-drop"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$drop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

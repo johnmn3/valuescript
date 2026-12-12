@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.core/vec
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:632ba5a098078247e76b2bd5fb36c91c9227a7104db1ab15cfeb6f598bd8c1d0 384
+module meta meta.wasm sha256:bea35f502b5fcf30791147d04680ffb2b3d77d92d5db16c2f6ee98ed18d2519a 907 kind=0
+module fn fn.wasm sha256:75ff79eaf5f9b30fd17f210ef00a7347738fb5c7ff8fc6455436c62da9cc29d9 1931 kind=1 arity=65
+leaf meta 0 "cohost.core/vec"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Creates a new vector containing the contents of coll. Java arrays\x0a  will be aliased and should not be modified."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IPersistentVector"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01clojure.lang.IObj"
+leaf fn 3 "cohost.core/dot$withMeta"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:on"
+leaf fn 6 "cohost.memory/fill-state"
+leaf fn 7 "deref"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost.memory/hosting"
+leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:cohost.memory/no-hosting"
+leaf fn 13 "\x02:op"
+leaf fn 14 "\x02:constructors"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:vector"
+leaf fn 21 "vec"
+inline cohost.core/is$clojure_lang_IObj
+inline cohost.core/vector?
+inline cohost.core/with-meta
+inline cohost.shim/LazilyPersistentVector-create
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

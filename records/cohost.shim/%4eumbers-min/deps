@@ -1,0 +1,5 @@
+cohost.shim/h-nan?
+vs.core/num-lt
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

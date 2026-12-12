@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/nil?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:eaaead99d45ad3a1d2b87c92f6c673c0f3f17ac621aa2158de586567a6aee2a3 252
+module meta meta.wasm sha256:52472c0a9b31f1f42d9f4a7d8d1a425f39c2b1f44890366aabbebe674a0a685e 975 kind=0
+module fn fn.wasm sha256:1617e87b80acf46e4c730f145aa7fd47b9e17ed494c20fcf52612656d5698744 523 kind=1 arity=65
+leaf meta 0 "cohost.core/nil?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nil?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns true if x is nil, false otherwise."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "\x02:inline"
+leaf meta 18 "clo-13a5c831f76cdaf3"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Util-identical"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

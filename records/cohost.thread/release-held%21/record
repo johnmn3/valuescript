@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.thread/release-held!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:e0e7e33e033e4662de78b0a7f3a3b96568187eb6767fa575fe6703581c168a30 90
+module meta meta.wasm sha256:4b80392bdbddf21823cab0cccd757b1e46378aa9d91267ba5ea81d47c034e555 809 kind=0
+module fn fn.wasm sha256:121a2d50209ff10b3b00024074f3ac8f7059acfbd2af990b02c8e52122d6e802 1987 kind=1 arity=65
+leaf meta 0 "cohost.thread/release-held!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01release-held!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01held"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "\x02:ag"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "vs.core/rt-win-open"
+leaf fn 12 "vs.core/rt-win-q1"
+leaf fn 13 "vs.core/rt-win-q2"
+leaf fn 14 "\x02:queue"
+leaf fn 15 "cohost.thread/q-conj"
+leaf fn 16 "make-fn-value"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 18 "cohost.thread/kick!"
+leaf fn 19 "next"
+leaf fn 20 "vs.core/num-add"
+inline cohost.thread/enqueue-action!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

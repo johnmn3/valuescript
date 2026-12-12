@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.shim/-getTime
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e8585fdaf6f76dd50051fa84523a62fbed1b01c8e023fa72e2a5b643b09e6764 204
+module meta meta.wasm sha256:231aea9a12641f0f6e800c9e32882a8231b80344aa8596b0882938f85904f47b 488 kind=0
+module fn fn.wasm sha256:225770a8d912969767a2801c2ff86717b6182dc13d1d22c83e7616eddd066895 1887 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getTime"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/GregCal"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "cohost.shim/cal-millis"
+leaf fn 6 "cohost.shim/DateVal--vs-shape"
+leaf fn 7 "\x02:vs-lay--1204288881"
+leaf fn 8 "vs.core/rt-struct-alloc-t"
+leaf fn 9 "vs.core/rt-struct-set-mut"
+leaf fn 10 "cohost.shim/TimestampVal"
+leaf fn 11 "\x02:state"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "deref"
+leaf fn 15 "\x02:millis"
+leaf fn 16 "cohost.shim/DateVal"
+leaf fn 17 "\x02:method"
+leaf fn 18 "\x01getTime"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "vs.core/rt-win-open"
+leaf fn 21 "vs.core/rt-win-q1"
+leaf fn 22 "vs.core/rt-win-q2"
+leaf fn 23 "cohost.shim/runtime-misses"
+leaf fn 24 "update"
+leaf fn 25 "vs.core/num-inc"
+leaf fn 26 "fnil"
+leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 28 "cohost.shim: no shim for "
+leaf fn 29 "pr-str"
+leaf fn 30 "vs.core/rt-str2-door"
+leaf fn 31 "vs.core/prog--str--2"
+leaf fn 32 "\x02:cohost/missing"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "ex-info"
+leaf fn 35 "throw-error"
+inline cohost.shim/->DateVal
+inline cohost.shim/dateval?
+inline cohost.shim/gregcal?
+inline cohost.shim/miss!
+inline cohost.shim/timestampval?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

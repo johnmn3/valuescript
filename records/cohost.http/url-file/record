@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.http/url-file
+source vendor/cohost/src/cohost/http.cljc
+span sha256:c031ad3ee780bb7529e1e676f14517e4196ee3ef1130801719c0b0a6ed230bc5 74
+module meta meta.wasm sha256:555dcb2a5e57c6b5c492f7ddac92934b4409c5c5e59fafde9151335a8d2d54c3 732 kind=0
+module fn fn.wasm sha256:82afe7692d63b8f3d3241b35553de00d0601fe67f196bba754d41be2d335695c 825 kind=1 arity=65
+leaf meta 0 "cohost.http/url-file"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01url-file"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01u"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:path"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:query"
+leaf fn 4 "?"
+leaf fn 5 "vs.core/rt-str2-door"
+leaf fn 6 "vs.core/prog--str--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.io/BufferedReaderValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:eccd43ebb6274eda3d05c453f56a87058c1e3b116f82ee63c2e608d24f83667b 153
+module value value.wasm sha256:7ac4744060e8a4ea264f824507a8ead1c34140138fc696517baff35efa16e768 499 kind=2
+module meta meta.wasm sha256:7786d5b16e3ecf4c703bf52cd2d54e11c7314f16fb539275db7a8a50f83f13ea 494 kind=0
+module meta.1 meta.1.wasm sha256:0c036d16cc68519faeb7144198fcf1b9a3f4423327d30821d198ae798c4055b8 773 kind=0
+leaf value 0 "cohost.io/BufferedReaderValue"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.io/BufferedReaderValue"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "cohost.io/BufferedReaderValue--vs-mat"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.io"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01BufferedReaderValue--vs-mat"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01s__vsrec"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+inline cohost.io/BufferedReaderValue--vs-new
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

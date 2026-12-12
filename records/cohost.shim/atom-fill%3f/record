@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/atom-fill?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9f2f6b649986e6b9cb8bf6ecce087377fdb1f01f81b2b749bc3e3bce35e06a12 210
+module meta meta.wasm sha256:4a4ff4e53a6070d0500ea9b7e43de28e8872257520080f521be357c60a19a1e2 941 kind=0
+module fn fn.wasm sha256:74809fbd7aee91dfe0f9de9131de5ed4d135b32bce8014eae88b9dc25592a71b 624 kind=1 arity=64
+leaf meta 0 "cohost.shim/atom-fill?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-fill?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Eve's atom layer (unit 5) is in force for new atoms: the boot\x0a   turned its fill on and this seat has Eve hosting installed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/fill-flag"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "boolean"
+leaf fn 4 "cohost.atom/factory"
+leaf fn 5 "some?"
+inline cohost.atom/available?
+inline cohost.atom/fill-active?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

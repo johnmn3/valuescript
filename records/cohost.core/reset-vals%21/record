@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/reset-vals!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a3d6983283bfdfac9c6a9f332019539ed0ae6f76fcfbe49868c63151758d7783 243
+module meta meta.wasm sha256:843156f42302f1991ba260cc5f3b219ec9131f889e8731a8cde2cc601e6535b3 893 kind=0
+module fn fn.wasm sha256:e8a71f9986f4a7a9b8e664cb8bdb5b87d2c16fa9592f1bd73d96b605aef9e307 539 kind=1 arity=66
+leaf meta 0 "cohost.core/reset-vals!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reset-vals!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01atom"
+leaf meta 10 "\x01newval"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Sets the value of atom to newval. Returns [old new], the value of the\x0a   atom before and after the reset."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.9"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$resetVals"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

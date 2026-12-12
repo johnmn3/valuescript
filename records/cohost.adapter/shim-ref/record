@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.adapter/shim-ref
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:237b67f95808c04190353ad93c63aa8f0185c18999ea8e771c72b37156ea0701 45
+module meta meta.wasm sha256:bfe7eb598633c8c3c3544601c385140579170951002d09145bb4c10755b3049f 722 kind=0
+module fn fn.wasm sha256:ce51f429df6198c25f093d566baaa51fc68f80466541972b472ee0ced2b1eb86 584 kind=1 arity=64
+leaf meta 0 "cohost.adapter/shim-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:shim-ref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

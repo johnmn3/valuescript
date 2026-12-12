@@ -1,0 +1,15 @@
+vs-record 1
+name clo-8a603a405b7ec23a
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:ca78646566d5db060cb9e05561a56d3b323b1f8c5d2eec825d2394260e55700b 827
+module clo-8a603a405b7ec23a clo-8a603a405b7ec23a.wasm sha256:2096f24ec5192c6f2b51a0e7eef134a70ea87a6047c5487ba7aab63d641df3ef 623 kind=1 cid=clo-8a603a405b7ec23a capc=1 argc=0 arity=65
+leaf clo-8a603a405b7ec23a 0 "\x02:ctl"
+leaf clo-8a603a405b7ec23a 1 "vs.core/rt-get-door"
+leaf clo-8a603a405b7ec23a 2 "vs.core/prog--get--2"
+leaf clo-8a603a405b7ec23a 3 "update"
+leaf clo-8a603a405b7ec23a 4 "lookup-value"
+leaf clo-8a603a405b7ec23a 5 "\x02:running"
+leaf clo-8a603a405b7ec23a 6 "vs.core/num-dec"
+leaf clo-8a603a405b7ec23a 7 "swap!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,76 @@
+vs-record 1
+name cohost.io/prn*!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:9643270c7f7eb9ce84654334a8060219c3082967b21f9c9fc4b1c79d594b1b34 371
+module meta meta.wasm sha256:83b433cc7bec328989eb8a10e6cce5a7174c3b8fb0483cb1f63f725a60d506fd 832 kind=0
+module fn fn.wasm sha256:6d62ab164a5209e7cf56c2ae868e87e55dfca575047f0ac3dab58c12f3e62fc9 4264 kind=1 arity=66
+leaf meta 0 "cohost.io/prn*!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prn*!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Variadic prn of x then more, *out* read once."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01more"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/print-vs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "aget"
+leaf fn 3 "\x01cohost.core"
+leaf fn 4 "\x01*out*"
+leaf fn 5 "ns-resolve"
+leaf fn 6 "aset"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.core/rt-kvec?"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "seq"
+leaf fn 13 "first"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/prog--nth--2"
+leaf fn 17 "cohost.io/writer-kinds"
+leaf fn 18 "vs.core/prog-h-vs-type"
+leaf fn 19 "cohost.io/FileValue"
+leaf fn 20 "vs.core/prog-h-type-key"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "\x02:cohost.io/file"
+leaf fn 23 "cohost.io/InputStreamValue"
+leaf fn 24 "cohost.io/BufferedInputStreamValue"
+leaf fn 25 "cohost.io/OutputStreamValue"
+leaf fn 26 "cohost.io/BufferedOutputStreamValue"
+leaf fn 27 "cohost.io/ReaderValue"
+leaf fn 28 "cohost.io/BufferedReaderValue"
+leaf fn 29 "cohost.io/WriterValue"
+leaf fn 30 "cohost.io/BufferedWriterValue"
+leaf fn 31 "cohost.io/ServerSocketValue"
+leaf fn 32 "cohost.io/SocketValue"
+leaf fn 33 "\x02:cohost/kind"
+leaf fn 34 "vs.core/rt-get-door"
+leaf fn 35 "vs.core/prog--get--2"
+leaf fn 36 "\x02:kind"
+leaf fn 37 "contains?"
+leaf fn 38 " "
+leaf fn 39 "cohost.io/append-text-slow!"
+leaf fn 40 "next"
+leaf fn 41 "vs.core/num-add"
+leaf fn 42 "boolean"
+inline cohost.io/append-newline!
+inline cohost.io/append-text!
+inline cohost.io/current-out
+inline cohost.io/flush-any!
+inline cohost.io/needs-flush?
+inline cohost.io/pr-on-any!
+inline cohost.io/writer-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

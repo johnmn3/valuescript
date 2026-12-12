@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.sql/set-auto-commit!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:4d66d8de846084c401d1fbce131aaf2a5de0f3f47087e408ea2101b8935f579e 220
+module meta meta.wasm sha256:51c5326136ceecff6c5b9a15395ff0709563327c8412dcd0af1c1882a4d92596 764 kind=0
+module fn fn.wasm sha256:ed3dc7f1357999e7bb73e7b54d7b054d167852f471ba8e5698a04c9466449dfe 1134 kind=1 arity=66
+leaf meta 0 "cohost.sql/set-auto-commit!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-auto-commit!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "\x01on?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:auto-commit?"
+leaf fn 5 "boolean"
+leaf fn 6 "vs.core/num-not-equals"
+leaf fn 7 "COMMIT"
+leaf fn 8 "BEGIN"
+leaf fn 9 "cohost.sql/exec"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

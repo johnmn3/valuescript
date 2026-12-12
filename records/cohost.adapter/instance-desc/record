@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.adapter/instance-desc
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:2c4d9a8a8c90094fb93a6446912952762eaa5097cc54559c434e391310f63d22 49
+module meta meta.wasm sha256:28b5037aad990b6b5fda50d15583068ab3c013c12803336c8ffac6e9ac8d412a 748 kind=0
+module fn fn.wasm sha256:5642d30f032c1be27b50ec52c319dd4081861cc12d63955f4d542909d337db79 1611 kind=1 arity=65
+leaf meta 0 "cohost.adapter/instance-desc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01instance-desc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:instance-desc"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+inline cohost.adapter/cap
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

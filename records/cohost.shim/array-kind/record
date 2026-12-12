@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/array-kind
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:95aaa08b0111a3ac58ed249357c36c1822d9c2b9b94727543cfdf6e6f3d9efc6 289
+module meta meta.wasm sha256:236d1e2428b6b3e0048336d171933090ce3f0bec6ce68f3596f9866a59de6eb2 984 kind=0
+module fn fn.wasm sha256:0c7408801ef5306fd056c1e4ec15038b4217a1711fb87a9b48a46f3c8b1a6753 1102 kind=1 arity=65
+leaf meta 0 "cohost.shim/array-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A cohost array's element kind, read off its first element: byte\x0a   and char arrays are both host object arrays, told apart only by\x0a   what they hold."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "cohost.shim/h-char?"
+leaf fn 6 "lookup-value"
+leaf fn 7 "\x02:chars"
+leaf fn 8 "number?"
+leaf fn 9 "\x02:bytes"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

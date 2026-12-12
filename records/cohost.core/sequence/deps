@@ -1,0 +1,14 @@
+clojure.core/merge
+cohost.core/cons
+cohost.core/map
+cohost.core/seq
+cohost.core/seq?
+cohost.shim/RT-chunkIteratorSeq
+cohost.shim/RT-iter
+cohost.shim/TransformerIterator-create
+cohost.shim/TransformerIterator-createMulti
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form82
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:33c322a941d41c5af31a3d05a75814f38fb935cdc6535f0dca0b284ec219f1d1 210
+module meta meta.wasm sha256:fe6820c31fa527278e993f503479573ea1b3d166861df60b04b6e77ba5e7f4cd 491 kind=0
+leaf meta 0 "cohost.thread/clear-agent-errors"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

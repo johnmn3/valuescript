@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.memory/eve-backed?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:73eeb3536b8a28e8d9516f0eee463a96c9be80e911516f93ca43758aa7ad26f5 273
+module meta meta.wasm sha256:f364965a7bd2645d0e382b1dfab25268bee22e5dd24f573874da797fce3d55ba 981 kind=0
+module fn fn.wasm sha256:a779c5f6170811fcd9d91f4caf0ee53d28877cbe7d07ce9ff633a42a4a9cae8d 748 kind=1 arity=65
+leaf meta 0 "cohost.memory/eve-backed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-backed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is an Eve-backed collection value of this layer\x0a   (unit 4): a bare Eve collection or its meta wrapper. Distinct\x0a   from eve-value? (unit 3's stand-ins); a value is never both."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:value?"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "boolean"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

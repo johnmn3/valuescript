@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.http/__form77
+source vendor/cohost/src/cohost/http.cljc
+span sha256:2d828c41a7c757664a0ec88cc5c0521362ca110407fa87e9b3da412ded83ab4d 33
+module meta meta.wasm sha256:21b93ef22b66112d732da965075cd59edbfc8d11bf10195b9314aba0b04a06db 481 kind=0
+leaf meta 0 "cohost.http/conn-state"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,49 @@
+vs-record 1
+name cohost.io/buffered-output-stream
+source vendor/cohost/src/cohost/io.cljc
+span sha256:eba1793947b844b7fedb0e1da132fa619388402a43fcf7efff758441a9ea809b 129
+module meta meta.wasm sha256:b37ac341ab8b4452d078ba98640a334a77130d7db6eee9d6e107454778e3dc20 758 kind=0
+module fn fn.wasm sha256:20309d07354b227d6b9ebfb9237fdf66d5e456c3aee9989256fb2bc1ff9c68b2 2730 kind=1 arity=65
+leaf meta 0 "cohost.io/buffered-output-stream"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01buffered-output-stream"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/output-stream-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "\x02:cohost.io/buffered-output-stream"
+leaf fn 23 "\x02:state"
+leaf fn 24 "cohost.io/value"
+inline cohost.io/output-stream-value?
+inline cohost.io/state-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

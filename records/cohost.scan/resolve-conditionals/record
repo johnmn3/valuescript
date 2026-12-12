@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.scan/resolve-conditionals
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:8e656b585f8880cea2e3291a2f818dda787b5bcc9ae1fc5680921b58209e7ad3 169
+module meta meta.wasm sha256:f309d8f940c411ffe81922e0ece6e413a300c9ddb505050a6ebd80bdbb7d0dc5 896 kind=0
+module fn fn.wasm sha256:a2949c508a6a1cd4ff2b8a3341cf8068431bbbb2ced855f28f431d09f8ab5483 540 kind=1 arity=66
+leaf meta 0 "cohost.scan/resolve-conditionals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-conditionals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "src with each reader conditional replaced by the branch ranking picks."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01src"
+leaf meta 12 "\x01ranking"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
+leaf fn 3 "cohost.scan/resolve*"
+leaf fn 4 "first"
+inline cohost.scan/resolve-conditionals+spans
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

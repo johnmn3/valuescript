@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form43
+source vendor/cohost/src/cohost/io.cljc
+span sha256:e58883c99fe98891e630b590455024fa3218769552be825ea475183c7dead37e 44
+module meta meta.wasm sha256:107496dfd3fceb676fdc59369ddd72680a65e2a04504773aea0479fefeef18b6 480 kind=0
+leaf meta 0 "cohost.io/socket-port"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-b3abcae71a9825da
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:796ce2e42d96b88b5c61f033e8201f6d70ccbe16566fbab18ca77e0639715c0d 162
+module clo-b3abcae71a9825da clo-b3abcae71a9825da.wasm sha256:8867d9f36933b94fca2e88bc4106f7b07f2bf980ec8e6fab54506eda5c3e8c75 1239 kind=1 cid=clo-b3abcae71a9825da capc=1 argc=1 arity=66
+leaf clo-b3abcae71a9825da 0 "cohost.shim/hc-chunked?"
+leaf clo-b3abcae71a9825da 1 "lookup-value"
+leaf clo-b3abcae71a9825da 2 "seq?"
+leaf clo-b3abcae71a9825da 3 "meta"
+leaf clo-b3abcae71a9825da 4 "map?"
+leaf clo-b3abcae71a9825da 5 "\x02:cohost.shim/chunk"
+leaf clo-b3abcae71a9825da 6 "contains?"
+leaf clo-b3abcae71a9825da 7 "\x02:cohost.shim/more"
+leaf clo-b3abcae71a9825da 8 "vs.core/rt-get-door"
+leaf clo-b3abcae71a9825da 9 "vs.core/prog--get--2"
+leaf clo-b3abcae71a9825da 10 "list"
+leaf clo-b3abcae71a9825da 11 "rest"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

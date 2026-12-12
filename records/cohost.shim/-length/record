@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.shim/-length
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:36eee157b1dab6806fdbe1048c12c0b2e1e4923287b72e02835059c6ed6ae802 306
+module meta meta.wasm sha256:f660ca7692f365f9cd1365c395ecfd161a6cf11a2c5bef1dd612e80d11fe9939 487 kind=0
+module fn fn.wasm sha256:4a74f2ef50464ca53df888b26029519490e8057294125d04ce21232660795b56 3192 kind=1 arity=65
+leaf meta 0 "cohost.shim/-length"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost.io/file"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "cohost.io/InputStreamValue"
+leaf fn 7 "cohost.io/BufferedInputStreamValue"
+leaf fn 8 "cohost.io/OutputStreamValue"
+leaf fn 9 "cohost.io/BufferedOutputStreamValue"
+leaf fn 10 "cohost.io/ReaderValue"
+leaf fn 11 "cohost.io/BufferedReaderValue"
+leaf fn 12 "cohost.io/WriterValue"
+leaf fn 13 "cohost.io/BufferedWriterValue"
+leaf fn 14 "cohost.io/ServerSocketValue"
+leaf fn 15 "cohost.io/SocketValue"
+leaf fn 16 "\x02:cohost/kind"
+leaf fn 17 "vs.core/rt-get-door"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "\x02:kind"
+leaf fn 20 "clo-d6cf3c11fa2a3a66"
+leaf fn 21 "clo-8f9d1d44d71ab14e"
+leaf fn 22 "cohost.adapter/try-all"
+leaf fn 23 "cohost.shim/h-sb?"
+leaf fn 24 "cohost.shim/h-sb-str"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "\x01java.lang.NullPointerException"
+leaf fn 27 ""
+leaf fn 28 "cohost.adapter/ex*"
+leaf fn 29 "throw-error"
+inline cohost.io/is?
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-isDirectory
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fe55d7fd7655cf4174300ca17fb8631dd2f6bf7bc4a83a7c00e945e3becb6ba7 79
+module value value.wasm sha256:bdd115f994062c015050e79aa61364835f04470de28e28ff93a9005a940b87ba 667 kind=2
+module meta meta.wasm sha256:ea6e46ed45ccce8e7a66e550fcd8b4e301ddb85c554693361b81e794dc846c0e 489 kind=0
+leaf value 0 "cohost.shim/-isDirectory"
+leaf value 1 "isDirectory"
+leaf value 2 "\x02:cohost.io/file"
+leaf value 3 "clo-e96a4f9622b37fa4"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-isDirectory"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

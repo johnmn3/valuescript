@@ -1,0 +1,36 @@
+vs-record 1
+name clo-62ebc3793d6f5702
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module clo-62ebc3793d6f5702 clo-62ebc3793d6f5702.wasm sha256:13f93099e6db35b6ae32a92c119a910526837fb387d084e5fe48598704893620 2532 kind=1 cid=clo-62ebc3793d6f5702 capc=2 argc=1 arity=67
+leaf clo-62ebc3793d6f5702 0 "cohost.core/dot$isEmpty"
+leaf clo-62ebc3793d6f5702 1 "lookup-value"
+leaf clo-62ebc3793d6f5702 2 "cohost.core/dot$toArray"
+leaf clo-62ebc3793d6f5702 3 "\x01clojure.lang.IPersistentVector"
+leaf clo-62ebc3793d6f5702 4 "cohost.shim/instance-of?"
+leaf clo-62ebc3793d6f5702 5 "\x01clojure.lang.IObj"
+leaf clo-62ebc3793d6f5702 6 "cohost.core/dot$withMeta"
+leaf clo-62ebc3793d6f5702 7 "\x02:on"
+leaf clo-62ebc3793d6f5702 8 "cohost.memory/fill-state"
+leaf clo-62ebc3793d6f5702 9 "deref"
+leaf clo-62ebc3793d6f5702 10 "identical?"
+leaf clo-62ebc3793d6f5702 11 "cohost.memory/hosting"
+leaf clo-62ebc3793d6f5702 12 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-62ebc3793d6f5702 13 "\x02:type"
+leaf clo-62ebc3793d6f5702 14 "\x02:cohost.memory/no-hosting"
+leaf clo-62ebc3793d6f5702 15 "\x02:op"
+leaf clo-62ebc3793d6f5702 16 "\x02:constructors"
+leaf clo-62ebc3793d6f5702 17 "vs.core/rt-kvmap-own"
+leaf clo-62ebc3793d6f5702 18 "ex-info"
+leaf clo-62ebc3793d6f5702 19 "throw-error"
+leaf clo-62ebc3793d6f5702 20 "vs.core/rt-get-door"
+leaf clo-62ebc3793d6f5702 21 "vs.core/prog--get--2"
+leaf clo-62ebc3793d6f5702 22 "\x02:vector"
+leaf clo-62ebc3793d6f5702 23 "vec"
+leaf clo-62ebc3793d6f5702 24 "cohost.core/dot$clear"
+leaf clo-62ebc3793d6f5702 25 "reduced?"
+leaf clo-62ebc3793d6f5702 26 "\x01clojure.lang.IDeref"
+leaf clo-62ebc3793d6f5702 27 "cohost.core/dot$deref"
+leaf clo-62ebc3793d6f5702 28 "cohost.core/dot$get"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

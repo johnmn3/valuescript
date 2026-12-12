@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$toArray
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1e15d9206c6b3c27dccf210956e3bbeba24dacb294c6485ca6418667ca84f617 66
+module value value.wasm sha256:ac2131ffadcda2cca05273a53f9ec602c529b3fcc8b025660adfa09b57c8e94d 548 kind=2
+module meta meta.wasm sha256:75e8924700f172406b6db570db6c7bc9d3327c522a37e59f229ab655a8b1d583 488 kind=0
+leaf value 0 "cohost.core/dot$toArray"
+leaf value 1 "toArray"
+leaf value 2 "cohost.shim/-toArray"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$toArray"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

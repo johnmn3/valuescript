@@ -1,0 +1,9 @@
+vs-record 1
+name clo-55be3881d6f478d8
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
+module clo-55be3881d6f478d8 clo-55be3881d6f478d8.wasm sha256:77857de2a54c40ea321d81e4aaba584d7d50f56558222cb74253a49564c41f39 567 kind=1 cid=clo-55be3881d6f478d8 capc=1 argc=1 arity=66
+leaf clo-55be3881d6f478d8 0 "clo-5ff2ad18a4e3c1e2"
+leaf clo-55be3881d6f478d8 1 "every?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

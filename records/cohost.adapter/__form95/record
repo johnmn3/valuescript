@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form95
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:f8a13b7879c067c8dd238b72d0eaf7e4f04f10db1654e2be796bbe6c53574331 32
+module meta meta.wasm sha256:5d1041a56b2663996b91642064ebec6b46cbdc8cadbc9cdcb2db2c88a8625e5e 480 kind=0
+leaf meta 0 "cohost.adapter/chunks"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

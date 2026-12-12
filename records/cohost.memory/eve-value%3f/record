@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.memory/eve-value?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:eee453485a29ab7e8b5c6d4f3584250dc76ac7de10203a035083b6c324f94677 125
+module meta meta.wasm sha256:f7f02b7fa62494c630b2675f9b45b81e94b30479aeec680a2f9b280cf6fb9f55 842 kind=0
+module fn fn.wasm sha256:058765a0bac470aa3310ddd7218e8045c3a9d54169152fc863808557f155259e 692 kind=1 arity=65
+leaf meta 0 "cohost.memory/eve-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is an Eve-backed stand-in of this layer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

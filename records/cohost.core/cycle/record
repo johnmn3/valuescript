@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/cycle
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fd220b0e6153ef4443aeeaaac4756adce2e4c31e1b5b061971db9cc185d5fcb8 212
+module meta meta.wasm sha256:113bd28dd4ac8af12feffaa021f8816f41d4ae3d669055ba2f04ffd0b47c1f28 872 kind=0
+module fn fn.wasm sha256:64460f8af0bb6e06ffec7f8159b238224bd5150ff262c3c74f7a649f34a9c3bb 538 kind=1 arity=65
+leaf meta 0 "cohost.core/cycle"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cycle"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a lazy (infinite!) sequence of repetitions of the items in coll."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Cycle-create"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/seq"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,5 @@
+cohost.shim/host-fn
+vs.core/num-band
+vs.core/num-bnot
+vs.core/prog-h-def-var!
+vs.core/rt-var-of

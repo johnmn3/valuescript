@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ce9780b18dbc1da5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:846c3a01a9a4583490846ee7480a46e9e7a258968386835f284d7906496aaa99 415
+module clo-ce9780b18dbc1da5 clo-ce9780b18dbc1da5.wasm sha256:cdaa2d7ad1756e098f77e7b757cad43768fe7bde7ceb9fdd204e7b2fbf23a961 614 kind=1 cid=clo-ce9780b18dbc1da5 capc=0 argc=2 arity=66
+leaf clo-ce9780b18dbc1da5 0 "\x01."
+leaf clo-ce9780b18dbc1da5 1 "list"
+leaf clo-ce9780b18dbc1da5 2 "\x01clojure.lang.Numbers"
+leaf clo-ce9780b18dbc1da5 3 "\x01cohost.core\x00unchecked_multiply"
+leaf clo-ce9780b18dbc1da5 4 "concat"
+leaf clo-ce9780b18dbc1da5 5 "seq"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

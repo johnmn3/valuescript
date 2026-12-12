@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.memory/set-fill!
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:af61454ec3b70cb4425a2b0c0b42812a60247bc1e1051e4e9f984d5d32ce6076 212
+module meta meta.wasm sha256:b93ba3c69e898a2bc09efda565a06ffe919ce3157b5f4f7a2c8cac2a0df5b8f0 921 kind=0
+module fn fn.wasm sha256:57c567c022eead5972ac9679e2042d835fa68cc39faf6fc48f029522a91d8efe 720 kind=1 arity=65
+leaf meta 0 "cohost.memory/set-fill!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-fill!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Put the fill in force (true) or take it out (false). Called by\x0a   cohost.boot at every boot, from the boot's :eve-collections opt."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01on?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/fill-state"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:on"
+leaf fn 3 "\x02:off"
+leaf fn 4 "vs.core/rt-reset-door"
+leaf fn 5 "vs.core/prog--reset!--2"
+leaf fn 6 "deref"
+leaf fn 7 "identical?"
+inline cohost.memory/fill-on?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

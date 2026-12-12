@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.hosts.vs/ensure-bare-ns!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:50aefe3eb6388991a2777c82d89749ae39f728c9b896cec8eff9bc1d548e047b 139
+module meta meta.wasm sha256:b9033f54a48f0bdbed6fbce65723dad24f3406921fd33e44e16f40175ec00592 819 kind=0
+module fn fn.wasm sha256:d23314d7fd8ddfcb886af62464414ab08d5341245de0ce4d9a1a4f0768118afc 616 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/ensure-bare-ns!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ensure-bare-ns!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns-sym"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01*ns*"
+leaf fn 1 "eval"
+leaf fn 2 "str"
+leaf fn 3 "symbol"
+leaf fn 4 "clo-0459de6b04c95617"
+leaf fn 5 "cohost.hosts.vs/with-ns"
+leaf fn 6 "the-ns"
+inline cohost.hosts.vs/current-ns
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

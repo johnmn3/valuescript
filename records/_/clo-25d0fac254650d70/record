@@ -1,0 +1,12 @@
+vs-record 1
+name clo-25d0fac254650d70
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f3ea8ec61fd522c89758b5b47905c7672a286a2b2a90e579393fbc705419ce90 114
+module clo-25d0fac254650d70 clo-25d0fac254650d70.wasm sha256:ec9083ee3e8dd2f2ffe0fc5a9718637dd7d4c7c70b9f98ff3e154dc1a5dff117 694 kind=1 cid=clo-25d0fac254650d70 capc=0 argc=2 arity=66
+leaf clo-25d0fac254650d70 0 "map?"
+leaf clo-25d0fac254650d70 1 "\x02:raw"
+leaf clo-25d0fac254650d70 2 "vs.core/rt-get-door"
+leaf clo-25d0fac254650d70 3 "vs.core/prog--get--2"
+leaf clo-25d0fac254650d70 4 "cohost.http/uri-resolve"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$swap
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:71828fa8ab915c9a522afee57d9bd34ac45af0da820335fe2dc2a447686ab3fc 57
+module value value.wasm sha256:791f10c4350368332396b624cf1b65d5e9e75b5376b54d70c62854b563af7d84 539 kind=2
+module meta meta.wasm sha256:c786308a2be5331a5f77a76192b16ff550b0cdf32067762b94e75c87e7eebc53 485 kind=0
+leaf value 0 "cohost.core/dot$swap"
+leaf value 1 "swap"
+leaf value 2 "cohost.shim/-swap"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$swap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

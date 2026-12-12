@@ -1,0 +1,8 @@
+apply
+cohost.adapter/native-static
+cohost.shim/http-unsupported
+cohost.sql/available?
+cohost.sql/get-connection
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/expand-by-name

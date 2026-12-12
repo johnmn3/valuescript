@@ -1,0 +1,14 @@
+vs-record 1
+name clo-7b2bad02c68aae86
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
+module clo-7b2bad02c68aae86 clo-7b2bad02c68aae86.wasm sha256:8834c76bfbe29aa7fbf621cb599da9abca21324ac791b8efedd6075b1a2ac29a 643 kind=1 cid=clo-7b2bad02c68aae86 capc=0 argc=2 arity=66
+leaf clo-7b2bad02c68aae86 0 "\x01."
+leaf clo-7b2bad02c68aae86 1 "list"
+leaf clo-7b2bad02c68aae86 2 "\x01clojure.lang.RT"
+leaf clo-7b2bad02c68aae86 3 "\x01cohost.core\x00aget"
+leaf clo-7b2bad02c68aae86 4 "\x01cohost.core\x00int"
+leaf clo-7b2bad02c68aae86 5 "concat"
+leaf clo-7b2bad02c68aae86 6 "seq"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

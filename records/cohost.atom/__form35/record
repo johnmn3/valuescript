@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form35
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c7ab2c71e3225c5121233107d5cb04843c66d1df5a29949a5b8fa73ce76dcb8b 258
+module meta meta.wasm sha256:eb8e64a013f54a5cf53f79f0cf65584e0bb4991d361860b6be8f654abcaf87d2 486 kind=0
+leaf meta 0 "cohost.atom/crossing-handle"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

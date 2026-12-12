@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form104
+source vendor/cohost/src/cohost/io.cljc
+span sha256:470c851d2e2d1cca9c736ae3b9e86d0ae60533f074ec6fc0cba8d940379abd92 74
+module meta meta.wasm sha256:d70aa689bfe06a252da2304db41c9002a2e0599cf584b48a55d0e364f46feee0 481 kind=0
+leaf meta 0 "cohost.io/close-input!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

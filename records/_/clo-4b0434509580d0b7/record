@@ -1,0 +1,14 @@
+vs-record 1
+name clo-4b0434509580d0b7
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
+module clo-4b0434509580d0b7 clo-4b0434509580d0b7.wasm sha256:a92bf90bc214b2aa808735c01547b1ecba6f00da2242c315432e861f327b3969 879 kind=1 cid=clo-4b0434509580d0b7 capc=0 argc=2 arity=66
+leaf clo-4b0434509580d0b7 0 "cohost.thread/await1"
+leaf clo-4b0434509580d0b7 1 "make-fn-value"
+leaf clo-4b0434509580d0b7 2 "mapv"
+leaf clo-4b0434509580d0b7 3 "empty?"
+leaf clo-4b0434509580d0b7 4 "first"
+leaf clo-4b0434509580d0b7 5 "cohost.thread/await-latch"
+leaf clo-4b0434509580d0b7 6 "rest"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

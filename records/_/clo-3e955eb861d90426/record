@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3e955eb861d90426
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3bb7ce5512caf767868ebfa6e08c7eb7c0fe6712d27e4f6ab8339157586619dd 263
+module clo-3e955eb861d90426 clo-3e955eb861d90426.wasm sha256:bcb4b01f0ac4c717bd855357a7a626513af8959d4f0b0395ec96bfa961974cf7 503 kind=1 cid=clo-3e955eb861d90426 capc=0 argc=1 arity=65
+leaf clo-3e955eb861d90426 0 "\x02:opts"
+leaf clo-3e955eb861d90426 1 "\x02:follow-redirects"
+leaf clo-3e955eb861d90426 2 "vs.core/rt-vec-lit"
+leaf clo-3e955eb861d90426 3 "get-in"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

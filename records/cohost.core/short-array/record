@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/short-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:da10e2d1825b4d2c94c4ef09d3be4420f1adf4ba704f993b02a51d47df7f0c2d 429
+module meta meta.wasm sha256:ab11c2298639ece43031c2ba8e85557cf27edcf6c511cbab4e08d445c2402760 988 kind=0
+module fn fn.wasm sha256:b24e2dc18ae2eb278d9d34df7c005df24de40b2f1d6f08db4687914c0ae9d0d7 510 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:1f0312aa94799f46d04c3faa344076d0175ffcc801e9559d721e6fdb02a2d589 539 kind=1 arity=66
+leaf meta 0 "cohost.core/short-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01short-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01size"
+leaf meta 12 "\x01init-val-or-seq"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Creates an array of shorts"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-6bc90392f34d9f09"
+leaf meta 18 "make-variadic-fn"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.1"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-short_array"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Numbers-short_array"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

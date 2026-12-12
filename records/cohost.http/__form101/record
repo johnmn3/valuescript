@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.http/__form101
+source vendor/cohost/src/cohost/http.cljc
+span sha256:540f81e5d3a5c0ba63c0b70e068bb54748ade635f2ce54be4c18e23a29ce223b 279
+module meta meta.wasm sha256:79a71617dc5dcff23dcb223b5d06e70ecdab4bbd467eb7e7f5d78cb842f17097 517 kind=0
+leaf meta 0 "cohost.http/io-output-stream"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

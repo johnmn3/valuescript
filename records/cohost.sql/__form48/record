@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.sql/__form48
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:9abcae4053b259d3a746b95a77a6bd29077888cd488080c13f9ab808b6d962c7 136
+module meta meta.wasm sha256:771b71127708dbb00cd1551c1efd1b396b2cfa6e9b91c23cd9ba8b70e68e6d2b 510 kind=0
+leaf meta 0 "cohost.sql/add-batch!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

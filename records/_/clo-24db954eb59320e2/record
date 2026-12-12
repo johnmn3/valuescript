@@ -1,0 +1,10 @@
+vs-record 1
+name clo-24db954eb59320e2
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3c288ea621ae1e7ed21838f4285d0d6cf838c836193eb3a0453b8f556a7d7f8e 116
+module clo-24db954eb59320e2 clo-24db954eb59320e2.wasm sha256:5a6128771a1e7a290dc589a4c335b6a8add8deecb7d15f919363856a16a08ff2 511 kind=1 cid=clo-24db954eb59320e2 capc=0 argc=2 arity=66
+leaf clo-24db954eb59320e2 0 "\x02:form"
+leaf clo-24db954eb59320e2 1 "\x02:splicing?"
+leaf clo-24db954eb59320e2 2 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

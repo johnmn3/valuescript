@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-timeout
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:071d166df1936d922cdefe1747c743aae38908621546c2fda58ffd178f583b93 107
+module value value.wasm sha256:7743eee2192fb2317d5c49474e8d57559aaf2418d6ec82e306dc1c2582e1a248 658 kind=2
+module meta meta.wasm sha256:8a03e20fdc5893c46b3b804ff0187dcb18465fce75a4eddef24e532b0d7e9073 485 kind=0
+leaf value 0 "cohost.shim/-timeout"
+leaf value 1 "timeout"
+leaf value 2 "\x02:cohost.http/request-builder"
+leaf value 3 "clo-c74a3ac04889416c"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-timeout"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/rb-opt
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

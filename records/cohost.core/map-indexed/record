@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/map-indexed
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:39668605c34e372208dbedf6a48848de728ec92d00a2e45c0c606c5677c69b5c 1200
+module meta meta.wasm sha256:5579a366eae8b2927c3bdd5b50e099f6e9e32fa1e997e42bb035891bfce44245 1140 kind=0
+module fn fn.wasm sha256:d90e365f2897cd81f34f823b90b7d5f32faa3c1ec5fb23aae73d9547cbe2e5fd 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7c8a252cb27b7ddfab5fe5a39aa1f623d16fcc71e17488f5d237a875e23806a5 591 kind=1 arity=66
+leaf meta 0 "cohost.core/map-indexed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-indexed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a lazy sequence consisting of the result of applying f to 0\x0a  and the first item of coll, followed by applying f to 1 and the second\x0a  item in coll, etc, until coll is exhausted. Thus function f should\x0a  accept 2 arguments, index and item. Returns a stateful transducer when\x0a  no collection is provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-cd5c7cdb909245b3"
+leaf fn.1 0 "clo-44b5348114d2b164"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3351be5342e77dfe
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
+module clo-3351be5342e77dfe clo-3351be5342e77dfe.wasm sha256:0fae6f3bce4c3cee6695e9cee394defb92bf8da8f78b54b0ad24582be74bb74e 555 kind=1 cid=clo-3351be5342e77dfe capc=0 argc=3 arity=67
+leaf clo-3351be5342e77dfe 0 "cohost.thread/send-executor"
+leaf clo-3351be5342e77dfe 1 "cohost.thread/dispatch!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

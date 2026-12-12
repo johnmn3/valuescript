@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ffd9a22bb8ba9962
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:675c62c792a2799845728dcc09de5443dfdb996da8a3d3c117d57ba237458c29 353
+module clo-ffd9a22bb8ba9962 clo-ffd9a22bb8ba9962.wasm sha256:9b5470dea36ac5e295c0add43bc32752ff6a1792b9e6ddbc6c010edbb9a9d38d 804 kind=1 cid=clo-ffd9a22bb8ba9962 capc=1 argc=1 arity=66
+leaf clo-ffd9a22bb8ba9962 0 "vs.core/num-not-equals"
+leaf clo-ffd9a22bb8ba9962 1 "cohost.shim/token-ancestors"
+leaf clo-ffd9a22bb8ba9962 2 "lookup-value"
+leaf clo-ffd9a22bb8ba9962 3 "vs.core/rt-setof-own"
+leaf clo-ffd9a22bb8ba9962 4 "vs.core/rt-get-door"
+leaf clo-ffd9a22bb8ba9962 5 "vs.core/prog--get--3"
+leaf clo-ffd9a22bb8ba9962 6 "contains?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

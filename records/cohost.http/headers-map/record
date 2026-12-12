@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.http/headers-map
+source vendor/cohost/src/cohost/http.cljc
+span sha256:ef8b7e137949f8fe7f84cdb6c0b5648c08a04b3a511151bab4d88d2b42719834 31
+module meta meta.wasm sha256:429fabf2d395c926b1b9b52b2f7d700b02f082079c858b64cba6351a0e2a27ae 738 kind=0
+module fn fn.wasm sha256:762955ebad0cad0cc5355c6639aefaf9d44d2cd4372003cb3cf2dc043183b2d9 528 kind=1 arity=65
+leaf meta 0 "cohost.http/headers-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01headers-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:map"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

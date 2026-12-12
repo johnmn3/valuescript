@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c806b56ad1f7410d
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
+module clo-c806b56ad1f7410d clo-c806b56ad1f7410d.wasm sha256:b13a74d64b190081b57e2942c8a416e2154fbd069f204b04a4c3a0e6a4a12ab4 766 kind=1 cid=clo-c806b56ad1f7410d capc=1 argc=1 arity=66
+leaf clo-c806b56ad1f7410d 0 "\x02:queued"
+leaf clo-c806b56ad1f7410d 1 "vs.core/rt-get-door"
+leaf clo-c806b56ad1f7410d 2 "vs.core/prog--get--2"
+leaf clo-c806b56ad1f7410d 3 "vs.core/rt-reset-door"
+leaf clo-c806b56ad1f7410d 4 "vs.core/prog--reset!--2"
+leaf clo-c806b56ad1f7410d 5 "assoc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

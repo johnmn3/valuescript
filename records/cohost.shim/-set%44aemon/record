@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/-setDaemon
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f6b996f71a23f431decc491a8ce68e9ae3237d9d01fb971ba5073f533caa2f32 286
+module meta meta.wasm sha256:2c869733488726870ce80fa1e52e662954494a48e527234a8b3033808e3d7502 490 kind=0
+module fn fn.wasm sha256:861051e9a1e61d0fcf65105be49d20a7a875abf0ceea9cbbeb8f85ab4c460884 1339 kind=1 arity=66
+leaf meta 0 "cohost.shim/-setDaemon"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/thread"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x01java.lang.ClassCastException"
+leaf fn 7 "class "
+leaf fn 8 "cohost.shim/class-of"
+leaf fn 9 " cannot be cast to class java.lang.Thread"
+leaf fn 10 "str"
+leaf fn 11 "cohost.adapter/ex*"
+leaf fn 12 "throw-error"
+leaf fn 13 "\x02:daemon"
+leaf fn 14 "boolean"
+leaf fn 15 "vs.core/rt-reset-door"
+leaf fn 16 "vs.core/prog--reset!--2"
+inline cohost.thread/set-daemon!
+inline cohost.thread/thread-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

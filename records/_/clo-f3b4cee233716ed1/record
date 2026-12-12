@@ -1,0 +1,16 @@
+vs-record 1
+name clo-f3b4cee233716ed1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-f3b4cee233716ed1 clo-f3b4cee233716ed1.wasm sha256:3943401da422b05890243437d7d68bd5278b3de8630c2be52d1b064222e5b7d3 1000 kind=1 cid=clo-f3b4cee233716ed1 capc=0 argc=1 arity=65
+leaf clo-f3b4cee233716ed1 0 "cohost.shim/h-var?"
+leaf clo-f3b4cee233716ed1 1 "lookup-value"
+leaf clo-f3b4cee233716ed1 2 "map?"
+leaf clo-f3b4cee233716ed1 3 "\x02:cohost.atom/atom"
+leaf clo-f3b4cee233716ed1 4 "\x02:cohost/kind"
+leaf clo-f3b4cee233716ed1 5 "vs.core/rt-get-door"
+leaf clo-f3b4cee233716ed1 6 "vs.core/prog--get--2"
+leaf clo-f3b4cee233716ed1 7 "identical?"
+leaf clo-f3b4cee233716ed1 8 "cohost.shim/host-atom?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

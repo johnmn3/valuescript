@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.shim/core-accessor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b3196f35e75cf2f61098d62d0784d68ab5fe828f1ef550a45ca9006a0ce849a5 56
+module meta meta.wasm sha256:6d9d06355ba6c504ed8870a3c8cadd5a377a15af640e9efc6e0e7471ad601885 493 kind=0
+module fn fn.wasm sha256:c1c842ab8e70c92752b8d256cd35afaaeecd80700728d5d71b96e95a1aa74b1a 549 kind=1 arity=66
+leaf meta 0 "cohost.shim/core-accessor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "clo-a317991fbb62e5c5"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

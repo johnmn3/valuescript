@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getRawPath
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2ac033eb397485deabf3b673acff77419081c2bc72c87c36d5301d41959a5609 82
+module value value.wasm sha256:9caabe77845cf5d63d90de982a9bd5245b17baf2d9e8ec79bf948436e06bbefd 666 kind=2
+module meta meta.wasm sha256:d22961e880d7cb011a126d34fe78f3423dec85e603f1f4b92b6b3f3e3ddf137a 488 kind=0
+leaf value 0 "cohost.shim/-getRawPath"
+leaf value 1 "getRawPath"
+leaf value 2 "\x02:cohost.http/uri"
+leaf value 3 "clo-ca82c8ebca9aba53"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getRawPath"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

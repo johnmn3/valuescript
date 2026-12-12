@@ -1,0 +1,14 @@
+clojure.core/merge
+cohost.io/append-newline!
+cohost.io/current-out
+cohost.io/flush-any!
+cohost.io/needs-flush?
+cohost.io/pr-on-any!
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

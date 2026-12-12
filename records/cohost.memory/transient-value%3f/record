@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.memory/transient-value?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:05d3b8b92a86c54881a0d468949d6c7577fb1e820a6b7a24ed12f2ab48c71c4e 125
+module meta meta.wasm sha256:30275496f3cc87eec63c3d647ccfbe7e8fe6799c32eba6c9c156d1a9bbf3cc8d 843 kind=0
+module fn fn.wasm sha256:2fba93fc6cf6af0c5a104bbfdc62b1972af827f520b2739de17334e79eb0a5b1 697 kind=1 arity=65
+leaf meta 0 "cohost.memory/transient-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is a layer guarded transient."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/transient"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

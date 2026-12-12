@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.http/__form93
+source vendor/cohost/src/cohost/http.cljc
+span sha256:390ea23d029f68b70b0aaba29ae93ddd321e2ce6245c51efcbea6aca97b70258 909
+module meta meta.wasm sha256:2b7fac0e42fa8e16cd8bb2713155f11048eb515c1b8abbfd0d6f924d2fd9b2d0 507 kind=0
+leaf meta 0 "cohost.http/slurp*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

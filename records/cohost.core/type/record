@@ -1,0 +1,60 @@
+vs-record 1
+name cohost.core/type
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cda7884dd6c44ddebdcc2a22f44aa667601981b41deebe83b4a6c514fce10581 250
+module meta meta.wasm sha256:417ec841fa192d41b8a027ed4b2118b5ce8e5a21a1b071080589a9599d2803c0 848 kind=0
+module fn fn.wasm sha256:ca8ce9e4182a8ec954ba9f17681e05891099018c7643f1d284b73ee71f6ca3c9 2907 kind=1 arity=65
+leaf meta 0 "cohost.core/type"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the :type metadata of x, or its Class if none"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IMeta"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/dot$meta"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.shim/h-sorted?"
+leaf fn 5 "map?"
+leaf fn 6 "\x02:cohost.memory/transient"
+leaf fn 7 "\x02:cohost/kind"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "identical?"
+leaf fn 11 "\x02:type"
+leaf fn 12 "cohost.memory/t-get"
+leaf fn 13 "cohost.memory/hosting"
+leaf fn 14 "deref"
+leaf fn 15 "\x02:value?"
+leaf fn 16 "boolean"
+leaf fn 17 "\x02:vector"
+leaf fn 18 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 19 "\x02:cohost.memory/no-hosting"
+leaf fn 20 "\x02:op"
+leaf fn 21 "\x02:kind"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "ex-info"
+leaf fn 24 "throw-error"
+leaf fn 25 "vs.core/num-integer?"
+leaf fn 26 "\x02:ops"
+leaf fn 27 "\x02:get"
+leaf fn 28 "cohost.shim/Util-identical"
+leaf fn 29 "cohost.core/dot$getClass"
+inline cohost.core/class
+inline cohost.core/get
+inline cohost.core/meta
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,30 @@
+vs-record 1
+name clo-c5b7145c458c0e2f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:721b3ab76ed9bb88f554c1b61cb93035fdc2c43e0f73bed8c6b8205220542169 392
+module clo-c5b7145c458c0e2f clo-c5b7145c458c0e2f.wasm sha256:d55dfc56a4441ebd8fe7350a9302370c31b99f0ff37cdbcc2f31fe05b9dbe982 2130 kind=1 cid=clo-c5b7145c458c0e2f capc=0 argc=1 arity=65
+leaf clo-c5b7145c458c0e2f 0 "\x01java.lang.NullPointerException"
+leaf clo-c5b7145c458c0e2f 1 ""
+leaf clo-c5b7145c458c0e2f 2 "cohost.adapter/ex*"
+leaf clo-c5b7145c458c0e2f 3 "throw-error"
+leaf clo-c5b7145c458c0e2f 4 "boolean?"
+leaf clo-c5b7145c458c0e2f 5 "string?"
+leaf clo-c5b7145c458c0e2f 6 "cohost.shim/h-char?"
+leaf clo-c5b7145c458c0e2f 7 "lookup-value"
+leaf clo-c5b7145c458c0e2f 8 "vs.core/num-integer?"
+leaf clo-c5b7145c458c0e2f 9 "cohost.shim/java-hash"
+leaf clo-c5b7145c458c0e2f 10 "str"
+leaf clo-c5b7145c458c0e2f 11 "map?"
+leaf clo-c5b7145c458c0e2f 12 "\x02:cohost.memory/root"
+leaf clo-c5b7145c458c0e2f 13 "\x02:cohost/kind"
+leaf clo-c5b7145c458c0e2f 14 "vs.core/rt-get-door"
+leaf clo-c5b7145c458c0e2f 15 "vs.core/prog--get--2"
+leaf clo-c5b7145c458c0e2f 16 "identical?"
+leaf clo-c5b7145c458c0e2f 17 "cohost.memory/hosting"
+leaf clo-c5b7145c458c0e2f 18 "deref"
+leaf clo-c5b7145c458c0e2f 19 "\x02:value?"
+leaf clo-c5b7145c458c0e2f 20 "boolean"
+leaf clo-c5b7145c458c0e2f 21 "cohost.memory/canonical-form-of"
+leaf clo-c5b7145c458c0e2f 22 "hash"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

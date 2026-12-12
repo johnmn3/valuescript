@@ -1,0 +1,26 @@
+vs-record 1
+name vacohost.core/memfn
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:aa66d1a67859ad646ef29ad6732532e83e165261b53ecfd2c8edb34affe78cea 1218 kind=1 arity=68
+leaf fn 0 "cohost.core/str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "target"
+leaf fn 3 "cohost.shim/id-counter"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "swap!"
+leaf fn 6 "symbol"
+leaf fn 7 "\x01clojure.lang.IMeta"
+leaf fn 8 "cohost.shim/instance-of?"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "cohost.core/dot$withMeta"
+leaf fn 11 "\x01clojure.core\x00fn"
+leaf fn 12 "list"
+leaf fn 13 "vector"
+leaf fn 14 "concat"
+leaf fn 15 "seq"
+leaf fn 16 "apply"
+leaf fn 17 "\x01."
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

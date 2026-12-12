@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.io/text-buf-append
+source vendor/cohost/src/cohost/io.cljc
+span sha256:3a83abe15a147b86df6f4b82a56c23cfd9b55b64fa6515aed0ce8f5df6bfae4c 438
+module meta meta.wasm sha256:5d1239a0d73cda6241b637377381f1ac64687398ccc2b506c02c31a37a987e7c 918 kind=0
+module fn fn.wasm sha256:941709699ac4ffeb9621fa239277b4a3efc9f7b2351a8ee16d47aa1376ab1922 702 kind=1 arity=66
+leaf meta 0 "cohost.io/text-buf-append"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01text-buf-append"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Append t to buf, returning the (possibly same) buffer for swap!."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01t"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "string?"
+leaf fn 2 "conj"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

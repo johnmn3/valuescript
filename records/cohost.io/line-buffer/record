@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.io/line-buffer
+source vendor/cohost/src/cohost/io.cljc
+span sha256:91b6242bea0c48fa984d4c57771110a6ee3a49d8fbae74642cab29c23b867e28 799
+module meta meta.wasm sha256:83cc68283ee4da57b80609e92006d3725ac7b7e952d9f41de811c51a1fec199d 1072 kind=0
+module fn fn.wasm sha256:d20f4a4057baeb8ee7d3e5bd5abf0a720172cefb7e56ad7f9af41d6f9553c996 458 kind=1 arity=64
+leaf meta 0 "cohost.io/line-buffer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-buffer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The read-line loops' accumulator: a StringBuilder on the class\x0a   hosts. Squint's analyzer resolves no StringBuilder class and JS\x0a   has none at runtime, so there the buffer is a small object with\x0a   the same append/length/toString surface over a JS array."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.lang.StringBuilder"
+leaf fn 1 "vs.interop/construct"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

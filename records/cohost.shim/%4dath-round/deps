@@ -1,0 +1,16 @@
+cohost.shim/Math-floor
+cohost.shim/h-infinite?
+cohost.shim/h-nan?
+cohost.shim/long-min-value
+cohost.shim/math-fn
+double
+vs.core/num-add
+vs.core/num-ge
+vs.core/num-long
+vs.core/num-pos?
+vs.core/num-sub
+vs.core/prog-h-def-var!
+vs.core/rt-dbl-bits
+vs.core/rt-lng-bits
+vs.core/rt-var-of
+vs.macros/cond-core

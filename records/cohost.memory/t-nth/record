@@ -1,0 +1,66 @@
+vs-record 1
+name cohost.memory/t-nth
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:ff12bca3469536e9883da783ba84d1a09a80c716cf178b450111b606d29a3297 436
+module meta meta.wasm sha256:5d616239d5912c0f4e4bdd3fe5f5026bc3ec77695d860231fa5218c56bdc9345 818 kind=0
+module fn fn.wasm sha256:ae381e42b6219f8bc2b31f7e1770d6eb076d09451685853bff63e6fedd835b88 499 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:32917a685cc32129a5ec6a7e3efbbe3f07567108d0ad425c087541805ef22527 532 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:6c2c88692f6751f9f17269f3dc1845ce885f55de9c9ddc66c97f29496e5f7a6c 2473 kind=1 arity=68
+leaf meta 0 "cohost.memory/t-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01t-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01not-found"
+leaf meta 13 "\x01has-nf?"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/t-nth"
+leaf fn.1 0 "cohost.memory/t-nth"
+leaf fn.2 0 "\x02:memory/state"
+leaf fn.2 1 "vs.core/rt-get-door"
+leaf fn.2 2 "vs.core/prog--get--2"
+leaf fn.2 3 "deref"
+leaf fn.2 4 "\x02:sealed"
+leaf fn.2 5 "Transient used after persistent! call"
+leaf fn.2 6 "\x02:type"
+leaf fn.2 7 "\x02:cohost.memory/transient-sealed"
+leaf fn.2 8 "zipmap"
+leaf fn.2 9 "ex-info"
+leaf fn.2 10 "throw-error"
+leaf fn.2 11 "\x02:memory/scope"
+leaf fn.2 12 "\x02:closed"
+leaf fn.2 13 "Transient used outside its scope"
+leaf fn.2 14 "\x02:cohost.memory/transient-scope-closed"
+leaf fn.2 15 "\x02:vector"
+leaf fn.2 16 "\x02:memory/kind"
+leaf fn.2 17 "identical?"
+leaf fn.2 18 "cohost.memory/hosting"
+leaf fn.2 19 "lookup-value"
+leaf fn.2 20 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn.2 21 "\x02:cohost.memory/no-hosting"
+leaf fn.2 22 "\x02:op"
+leaf fn.2 23 "\x02:ops"
+leaf fn.2 24 "vs.core/rt-kvmap-own"
+leaf fn.2 25 "\x02:nth"
+leaf fn.2 26 "\x02:root"
+leaf fn.2 27 "vs.core/rt-nth-door"
+leaf fn.2 28 "vs.core/prog--nth--2"
+leaf fn.2 29 "nth not supported on this type: "
+leaf fn.2 30 "name"
+leaf fn.2 31 " transient"
+leaf fn.2 32 "str"
+leaf fn.2 33 "\x02:cohost.memory/nth-unsupported"
+inline cohost.memory/host-fn*
+inline cohost.memory/t-check!
+inline cohost.memory/t-root
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

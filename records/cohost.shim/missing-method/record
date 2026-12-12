@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/missing-method
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1ddc6d4545533a19f8a5016c9a560c4c23fe694b75293cbb2722cffcc352da3e 715
+module meta meta.wasm sha256:bc389d04aaa37b5511a76d3edebe6a894c6318dc42caed43570ce5e408905165 1077 kind=0
+module fn fn.wasm sha256:685f94d1a8c7eb45dd693825f97d0dc634ed31e5a66e561ce696faaa4e89c6fa 580 kind=1 arity=65
+leaf meta 0 "cohost.shim/missing-method"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01missing-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A method the shim lacks: a proxy value's own method of that name\x0a   first (an interface-only member like PrettyFlush/ppflush has no\x0a   -<name> var), then the target's own method of that name where the\x0a   host can call one at run time (a JavaScript or Python method),\x0a   else a miss."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-82fc95481fe9990c"
+leaf fn 1 "make-variadic-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

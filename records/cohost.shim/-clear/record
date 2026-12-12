@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/-clear
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f14962b4d094d5817accb9adc6f1527dbc381bdbc4ba378d558a286c2fe41731 48
+module meta meta.wasm sha256:4f3ae920d84bc7c6fbac12b599ce34a7939fb2f8538bd33ea884801de0feda7f 486 kind=0
+module fn fn.wasm sha256:d8b02c9b28c2bad76d037166e9ddf8a8f786c6e9a81a1d51c0d0045ce3d03ba5 628 kind=1 arity=65
+leaf meta 0 "cohost.shim/-clear"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/rt-reset-door"
+leaf fn 4 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

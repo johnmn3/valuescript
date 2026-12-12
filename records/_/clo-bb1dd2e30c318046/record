@@ -1,0 +1,17 @@
+vs-record 1
+name clo-bb1dd2e30c318046
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:b6210a849668237183d563065c54ff69c520455360dd69b459978332ee7e37cd 1573
+module clo-bb1dd2e30c318046 clo-bb1dd2e30c318046.wasm sha256:afbed16b78eb97e975b31b294dda03be509b64cd2673cee740f39e2ae22c405c 920 kind=1 cid=clo-bb1dd2e30c318046 capc=3 argc=0 arity=67
+leaf clo-bb1dd2e30c318046 0 "deref"
+leaf clo-bb1dd2e30c318046 1 "\x02:root"
+leaf clo-bb1dd2e30c318046 2 "vs.core/rt-get-door"
+leaf clo-bb1dd2e30c318046 3 "vs.core/prog--get--2"
+leaf clo-bb1dd2e30c318046 4 "identity"
+leaf clo-bb1dd2e30c318046 5 "\x02:gate"
+leaf clo-bb1dd2e30c318046 6 "\x02:open"
+leaf clo-bb1dd2e30c318046 7 "vs.core/rt-vec-lit"
+leaf clo-bb1dd2e30c318046 8 "vs.core/rt-kvmap-own"
+leaf clo-bb1dd2e30c318046 9 "cohost.atom/release!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

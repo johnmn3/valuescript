@@ -1,0 +1,10 @@
+vs-record 1
+name vacohost.core/concat
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2a200bbc0d54b16f80c09e7d60ff979a57dd2c53b59b7ac57f632ca917de2d26 378
+order 1000000
+module fn fn.wasm sha256:4853a8429234df53220bfe5ec79e5be72d250ce4f39ae9661b6d564333b71d3f 652 kind=1 arity=67
+leaf fn 0 "clo-172637417b4df942"
+leaf fn 1 "cohost.core/concat"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/Matcher-quoteReplacement
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:15e42d45a144b5cf42d61185d353dea6ddfa319846623cb8a305dfb32989d1bb 140
+module meta meta.wasm sha256:3d444dbe6abbd00372783da7b0a3ec04839f25923ebaf7e35990052f53388513 504 kind=0
+module fn fn.wasm sha256:6a429bddf19eee126633bcaf7d8970bb0a1df6db2a773ca19eacb06d6bf60ebd 581 kind=1 arity=65
+leaf meta 0 "cohost.shim/Matcher-quoteReplacement"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-cd2b19100ef2406e"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

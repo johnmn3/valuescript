@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/Collections-reverseOrder
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05d1400a6aa92ae85bcf44bba60f5eaa749e06e48f0580f2e337868ea220ab0c 234
+module value value.wasm sha256:5f2b24a4ba416810f8614f15df9253549be5c789f86f36077e0e6128f48ee891 1001 kind=2
+module meta meta.wasm sha256:2ee08fff1ac557c1eed8b2ad34a1d700b7565ab8adb8eb9b4b7c510dcc95cbec 501 kind=0
+leaf value 0 "cohost.shim/Collections-reverseOrder"
+leaf value 1 "clo-77afc05940363b93"
+leaf value 2 "clo-771ca790603830f6"
+leaf value 3 "cons"
+leaf value 4 "make-arity-fn"
+leaf value 5 "cohost.adapter/installed"
+leaf value 6 "lookup-value"
+leaf value 7 "deref"
+leaf value 8 "vs.core/rt-kvmap-own"
+leaf value 9 "\x02:java-statics"
+leaf value 10 "vs.core/rt-get-door"
+leaf value 11 "vs.core/prog--get--3"
+leaf value 12 "\x01Collections\x00reverseOrder"
+leaf value 13 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Collections-reverseOrder"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/jstatic
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

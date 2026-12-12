@@ -1,0 +1,20 @@
+vs-record 1
+name clo-296d81802a1d4d58
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:e821743e7b4c94d7dcd4e6f57d6dbd1fbaf0f464c2d059403598772ca2648e75 521
+module clo-296d81802a1d4d58 clo-296d81802a1d4d58.wasm sha256:bd39e2f7c27e279df9a64e10065bd03889a0439e05c080377f56a32591485566 966 kind=1 cid=clo-296d81802a1d4d58 capc=2 argc=0 arity=66
+leaf clo-296d81802a1d4d58 0 "\x02:eve"
+leaf clo-296d81802a1d4d58 1 "vs.core/rt-get-door"
+leaf clo-296d81802a1d4d58 2 "vs.core/prog--get--2"
+leaf clo-296d81802a1d4d58 3 "cohost.atom/factory"
+leaf clo-296d81802a1d4d58 4 "lookup-value"
+leaf clo-296d81802a1d4d58 5 "deref"
+leaf clo-296d81802a1d4d58 6 "\x02:reset-eve!"
+leaf clo-296d81802a1d4d58 7 "vs.core/rt-reset-door"
+leaf clo-296d81802a1d4d58 8 "vs.core/prog--reset!--2"
+leaf clo-296d81802a1d4d58 9 "\x02:gate"
+leaf clo-296d81802a1d4d58 10 "\x02:root"
+leaf clo-296d81802a1d4d58 11 "\x02:open"
+leaf clo-296d81802a1d4d58 12 "zipmap"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

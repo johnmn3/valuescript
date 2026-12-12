@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.io/lb-append!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:969597ddfb5619f86bd9e041d994ea0f652d582ae767face72adf7f11b0eaf1b 85
+module meta meta.wasm sha256:12f3c5b9ce82c3444a305c9d27983e8b3096bc9f5b53bdb3a9862bbc698089d9 805 kind=0
+module fn fn.wasm sha256:5bee89727931063791fb613d11485e4f7f7d633b83e9b71c0d4a87784a70a807 489 kind=1 arity=66
+leaf meta 0 "cohost.io/lb-append!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lb-append!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sb"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "append"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

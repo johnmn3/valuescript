@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$getClassName
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:025a88b74a8a5e50b4fd4ad70e2d2116cb0d0513fa938f2e5bc1960759634637 81
+module value value.wasm sha256:2a44b5ed1f2edad1dffe8673e2632a8bf8affd93048cf044052be1e02626aa6f 563 kind=2
+module meta meta.wasm sha256:da3c146c0954963fd7af32e4757fe0b0e44221f5753cb94a931c2a17a97be441 493 kind=0
+leaf value 0 "cohost.core/dot$getClassName"
+leaf value 1 "getClassName"
+leaf value 2 "cohost.shim/-getClassName"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getClassName"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

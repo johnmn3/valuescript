@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form39
+source vendor/cohost/src/cohost/io.cljc
+span sha256:f5199a6402ad0af0d1c9910e5df07f3f2ba9709a736661882f9adb2f839642bd 484
+module meta meta.wasm sha256:0b032ea224b8a948946dd655b3ae379d64b42d010454b38f844bc3e84d66b9a9 476 kind=0
+leaf meta 0 "cohost.io/accept!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ccb140272cb429dd
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:699f33fa06d9958b545be75e7d05782c816fad1da4adc6f730b1e875e05313d1 61
+module clo-ccb140272cb429dd clo-ccb140272cb429dd.wasm sha256:12f1b273b3cf08ab92a09b177d95a305ea10cbde0d62a983a871f65db9095700 519 kind=1 cid=clo-ccb140272cb429dd capc=1 argc=2 arity=67
+leaf clo-ccb140272cb429dd 0 "cohost.shim/compare-with"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

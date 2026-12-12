@@ -1,0 +1,14 @@
+vs-record 1
+name clo-cd2b19100ef2406e
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:15e42d45a144b5cf42d61185d353dea6ddfa319846623cb8a305dfb32989d1bb 140
+module clo-cd2b19100ef2406e clo-cd2b19100ef2406e.wasm sha256:47dd5dd19faf0dd45cb32d934c073f24c373ee8461d921570acec2529fbb0601 671 kind=1 cid=clo-cd2b19100ef2406e capc=0 argc=1 arity=65
+leaf clo-cd2b19100ef2406e 0 "str"
+leaf clo-cd2b19100ef2406e 1 "\\"
+leaf clo-cd2b19100ef2406e 2 "$"
+leaf clo-cd2b19100ef2406e 3 "set"
+leaf clo-cd2b19100ef2406e 4 "contains?"
+leaf clo-cd2b19100ef2406e 5 "vs.core/rt-str2-door"
+leaf clo-cd2b19100ef2406e 6 "vs.core/prog--str--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

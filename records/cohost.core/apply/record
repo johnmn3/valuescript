@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.core/apply
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3caad0f04ff2e36d7d0d4a874f1c0431d1313b283ea2962db271eef9b301609b 507
+module meta meta.wasm sha256:7b93191dd4521fa812c63d7566a283585ff294070b40cf47f0e31315ce114877 1026 kind=0
+module fn fn.wasm sha256:512ab4af3cdb409191514d6e576ee429efb3a66dff4fa01234104fb47607cf88 570 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:90bbe4260f33d6e4fbbf511780be6243c664d6a62f4d1f47a5d658792fc34490 601 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:a09476d958f964c2306e6d7cc82ddbb8edcfaf51b3aebff06b2d738cb60e55d0 677 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:5ab29d503cd2f2bb3a43f8f22571a1b5936eb67ff1d7427f84b72c12e1c83686 704 kind=1 arity=69
+leaf meta 0 "cohost.core/apply"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01apply"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01args"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x01y"
+leaf meta 14 "\x01z"
+leaf meta 15 "\x01a"
+leaf meta 16 "\x01b"
+leaf meta 17 "\x01c"
+leaf meta 18 "\x01d"
+leaf meta 19 "\x01&"
+leaf meta 20 "list"
+leaf meta 21 "\x02:doc"
+leaf meta 22 "Applies fn f to the argument list formed by prepending intervening arguments to args."
+leaf meta 23 "\x02:added"
+leaf meta 24 "1.0"
+leaf meta 25 "\x02:static"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$applyTo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/seq"
+leaf fn.1 0 "cohost.core/dot$applyTo"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/list*"
+leaf fn.2 0 "cohost.core/dot$applyTo"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "cohost.core/list*"
+leaf fn.3 0 "cohost.core/dot$applyTo"
+leaf fn.3 1 "lookup-value"
+leaf fn.3 2 "cohost.core/list*"
+layout value collection
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

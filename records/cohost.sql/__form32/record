@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.sql/__form32
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:5a48e13c1c636ed8abb83e2a7080f8df0564fadaa1ad9dc8088ae91e4927e089 206
+module meta meta.wasm sha256:a2072874e784b2cba48a71fba833157b017276e973dd7ea7126375182db32fd4 516 kind=0
+leaf meta 0 "cohost.sql/create-statement"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

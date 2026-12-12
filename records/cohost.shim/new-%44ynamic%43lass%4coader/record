@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/new-DynamicClassLoader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b2c081d6f408a34674bb26bd856963ae8c33d2083085f5a5d92a3af877726117 164
+module meta meta.wasm sha256:9015819f8f7bff29acdab5b25b2ed6a37a483b01a0b231c0611abf662e6ee915 502 kind=0
+module fn fn.wasm sha256:bdc39679aa527b777c7e9d7f2200ae48ff4ecabf5b5e05a8c57cd1b87aa443af 513 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:fcc0ba3561a717d62bce2ae1c9d457922db2a2fb3d350404d05177daa703d8e8 519 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-DynamicClassLoader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost/kind"
+leaf fn 1 "\x02:parent"
+leaf fn 2 "\x02:cohost.shim/classloader"
+leaf fn 3 "zipmap"
+leaf fn.1 0 "\x02:cohost/kind"
+leaf fn.1 1 "\x02:cohost.shim/classloader"
+leaf fn.1 2 "\x02:parent"
+leaf fn.1 3 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

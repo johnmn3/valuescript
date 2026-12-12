@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.hosts.vs/root-core-vars!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:69c9572cbaa8408ac76e9d9eb26b99f7d7dd5c603722c015839ca71bf257a1b1 180
+module meta meta.wasm sha256:db093e495311c5ea8ccee94f9d9556856e7a30ede4a20e054bfcad7c879fb663 798 kind=0
+module fn fn.wasm sha256:3908f5b78f9cc651d144dd4ab195f405b2e00b7abb31853434b5a277c03ea0f5 2070 kind=1 arity=64
+leaf meta 0 "cohost.hosts.vs/root-core-vars!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-core-vars!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.hosts.vs-core-fns/fns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-kvec?"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "seq"
+leaf fn 6 "first"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "nth"
+leaf fn 11 "\x01clojure.core"
+leaf fn 12 "symbol"
+leaf fn 13 "ns-resolve"
+leaf fn 14 "var-get"
+leaf fn 15 "constantly"
+leaf fn 16 "alter-var-root"
+leaf fn 17 "next"
+leaf fn 18 "vs.core/num-add"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

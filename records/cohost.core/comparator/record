@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/comparator
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0c4fd4dce629e824b6dca13a6c9832e80f93448c84fe48e3d7c44558e136f53a 238
+module meta meta.wasm sha256:f93cfc8f5fd37e9647d4e62d69aefb86261d85a09fdb9632392f1a9bb05003c5 876 kind=0
+module fn fn.wasm sha256:ea7b78303efd936bee2a2c8cf25dea078740177a32c9607a4688b11d089a9672 550 kind=1 arity=65
+leaf meta 0 "cohost.core/comparator"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01comparator"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pred"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns an implementation of java.util.Comparator based upon pred."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-2959fd634518c8fd"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

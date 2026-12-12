@@ -1,0 +1,17 @@
+clojure.core/merge
+clojure.core/nth
+cohost.scan/key-exts
+list
+some
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-text-subs2
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core

@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.shim/write-dot
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
+module meta meta.wasm sha256:ce6df16561e73dca15152c9aebb5e2848621a33d1cf772b3cf1d7652eefb382b 980 kind=0
+module fn fn.wasm sha256:d2720ce3b8f94d454b112f8cc9fe604a5cacb6ca43c103df0316d32e086c6a98 879 kind=1 arity=65
+leaf meta 0 "cohost.shim/write-dot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-dot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "dot$write: .write on an io-layer writer appends directly. Other targets\x0a   use the generic host-object? / invoke-member / -write dispatcher."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fallback"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-3b6b361ef1cb85f2"
+leaf fn 1 "clo-3d44175cf5525115"
+leaf fn 2 "clo-a2891c8c649fc662"
+leaf fn 3 "clo-d488c97f4b62c6b8"
+leaf fn 4 "clo-9b094edd80fbe788"
+leaf fn 5 "make-variadic-fn"
+leaf fn 6 "cons"
+leaf fn 7 "make-arity-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

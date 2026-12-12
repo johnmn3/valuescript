@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.io/file-parent
+source vendor/cohost/src/cohost/io.cljc
+span sha256:4803357565ca9c858db689f42cd4623d778447df7629ef3ddf90ecf46e133245 34
+module meta meta.wasm sha256:422db2552b93376e1c60b9a0e6633e4b9f0ec57ea030ff9441873f1e81326da3 734 kind=0
+module fn fn.wasm sha256:3ac4eeacb5a0389efbb797971356ee9d6608967189f1a89e88b93a0d8a369d40 531 kind=1 arity=65
+leaf meta 0 "cohost.io/file-parent"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-parent"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:parent"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

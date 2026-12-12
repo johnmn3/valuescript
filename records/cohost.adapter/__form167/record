@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form167
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:62a4f74a95659370355505b69c75fcb3baba3f0aa8c79c100c53618d5d1a4a13 111
+module meta meta.wasm sha256:8132fdfc0a13ff677f23ce63af205d220e58d583a69b5e71b9e70f52c58fda2f 482 kind=0
+leaf meta 0 "cohost.adapter/doorbell"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

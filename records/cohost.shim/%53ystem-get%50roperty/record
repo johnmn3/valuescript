@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/System-getProperty
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1caa03d5807e435f0c1979913531287d25d8d28d44887c4f8858216857c54c90 165
+module meta meta.wasm sha256:7febe39babe7a6eb6b3a4a9747a41a41b794967e93a3bf674d652d0c78498997 498 kind=0
+module fn fn.wasm sha256:7cbdb3eb7c606763d3bbffbff4fdf2b83688765a59b5b4d1398dcb466db3ac18 812 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:58377d74244115d3df873cc06c24851581f036cc4dae6924be6bd2b4ea368cd6 799 kind=1 arity=66
+leaf meta 0 "cohost.shim/System-getProperty"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/system-properties"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.shim/property-defaults"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/rt-same?"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn.1 0 "cohost.shim/system-properties"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "cohost.shim/property-defaults"
+leaf fn.1 4 "vs.core/rt-get-door"
+leaf fn.1 5 "vs.core/rt-same?"
+leaf fn.1 6 "vs.core/prog--get--3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

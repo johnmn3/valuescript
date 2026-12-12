@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-body
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fa3828306483a337809273f13391e76a586a1c4793639406d61831debc837e66 75
+module value value.wasm sha256:0aa2eaff3e7f18bdc89c6e7156ab23f083c27c121a80d47e84c58f56e3a2eaf0 659 kind=2
+module meta meta.wasm sha256:1902738b474fd22e6aa413081d73bfe728548853db25fc122fd90aea19421926 482 kind=0
+leaf value 0 "cohost.shim/-body"
+leaf value 1 "body"
+leaf value 2 "\x02:cohost.http/response"
+leaf value 3 "clo-5e5f57286b4353ed"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-body"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

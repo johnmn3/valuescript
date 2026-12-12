@@ -1,0 +1,40 @@
+vs-record 1
+name clo-3919e52b2406ac69
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module clo-3919e52b2406ac69 clo-3919e52b2406ac69.wasm sha256:b17453295c3914e79f537ec8a53a8996c8e1e21d013950540073a5310fe7479f 2904 kind=1 cid=clo-3919e52b2406ac69 capc=4 argc=2 arity=70
+leaf clo-3919e52b2406ac69 0 "\x01clojure.lang.IDeref"
+leaf clo-3919e52b2406ac69 1 "cohost.shim/instance-of?"
+leaf clo-3919e52b2406ac69 2 "cohost.core/dot$deref"
+leaf clo-3919e52b2406ac69 3 "lookup-value"
+leaf clo-3919e52b2406ac69 4 "cohost.core/dot$get"
+leaf clo-3919e52b2406ac69 5 "cohost.core/dot$reset"
+leaf clo-3919e52b2406ac69 6 "cohost.shim/Util-identical"
+leaf clo-3919e52b2406ac69 7 "\x02:clojure.core/none"
+leaf clo-3919e52b2406ac69 8 "cohost.core/="
+leaf clo-3919e52b2406ac69 9 "cohost.core/dot$add"
+leaf clo-3919e52b2406ac69 10 "cohost.core/dot$toArray"
+leaf clo-3919e52b2406ac69 11 "\x01clojure.lang.IPersistentVector"
+leaf clo-3919e52b2406ac69 12 "\x01clojure.lang.IObj"
+leaf clo-3919e52b2406ac69 13 "cohost.core/dot$withMeta"
+leaf clo-3919e52b2406ac69 14 "\x02:on"
+leaf clo-3919e52b2406ac69 15 "cohost.memory/fill-state"
+leaf clo-3919e52b2406ac69 16 "deref"
+leaf clo-3919e52b2406ac69 17 "identical?"
+leaf clo-3919e52b2406ac69 18 "cohost.memory/hosting"
+leaf clo-3919e52b2406ac69 19 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-3919e52b2406ac69 20 "\x02:type"
+leaf clo-3919e52b2406ac69 21 "\x02:cohost.memory/no-hosting"
+leaf clo-3919e52b2406ac69 22 "\x02:op"
+leaf clo-3919e52b2406ac69 23 "\x02:constructors"
+leaf clo-3919e52b2406ac69 24 "vs.core/rt-kvmap-own"
+leaf clo-3919e52b2406ac69 25 "ex-info"
+leaf clo-3919e52b2406ac69 26 "throw-error"
+leaf clo-3919e52b2406ac69 27 "vs.core/rt-get-door"
+leaf clo-3919e52b2406ac69 28 "vs.core/prog--get--2"
+leaf clo-3919e52b2406ac69 29 "\x02:vector"
+leaf clo-3919e52b2406ac69 30 "vec"
+leaf clo-3919e52b2406ac69 31 "cohost.core/dot$clear"
+leaf clo-3919e52b2406ac69 32 "reduced?"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

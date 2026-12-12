@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$getRawRoot
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cd1673731299e2cece2b28e638c4d31182fcd2a9114f55b214f8099599186d7b 75
+module value value.wasm sha256:ae0f3a00ddc02ddaebaf938b9a6e768be0b8c6d78a87daa8788e69a75b993e54 557 kind=2
+module meta meta.wasm sha256:201a9b9576a04f3eda6296e75a221c5b662232f3ecb2de8c64b240e1e52bb1aa 491 kind=0
+leaf value 0 "cohost.core/dot$getRawRoot"
+leaf value 1 "getRawRoot"
+leaf value 2 "cohost.shim/-getRawRoot"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getRawRoot"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

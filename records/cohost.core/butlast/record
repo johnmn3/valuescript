@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/butlast
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b5ac5f3941ed3a30b9ec7530090052673774002b10e4077e48d28198860bbe51 253
+module meta meta.wasm sha256:2784263364a6408769d0f1c21a61f50f0ffe3955af8d519769f95c9292cdd3d6 865 kind=0
+module fn fn.wasm sha256:af9d4a8fb97986d8c94dffb505907aafd0e1f8dfaa087d8f948f46202037ffd5 822 kind=1 arity=65
+leaf meta 0 "cohost.core/butlast"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01butlast"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return a seq of all but the last item in coll, in linear time"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/next"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/conj"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "cohost.core/seq"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

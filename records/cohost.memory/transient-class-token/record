@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.memory/transient-class-token
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:9a6a9e1fd4ea12c1834e7e0ab55bc91b44df851f5d2011a95f00652f22c106e7 404
+module meta meta.wasm sha256:0b3a765500e6c3975a3c10c952e73538813f08c2ed1cf7c073dd1e09dba258bc 937 kind=0
+module fn fn.wasm sha256:d3bb2f152372ca9bc9b29ddb192c18b9731768e1574537e6c6a43f64e90c2e83 1815 kind=1 arity=65
+leaf meta 0 "cohost.memory/transient-class-token"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-class-token"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The stock transient class token of a layer transient's kind,\x0a   for cast-error messages that name the class stock would name."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/kind"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:vector"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 6 "\x02:map"
+leaf fn 7 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 8 "\x02:set"
+leaf fn 9 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 10 "\x01clojure.lang.ITransientCollection"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

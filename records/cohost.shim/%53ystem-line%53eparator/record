@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/System-lineSeparator
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1e925c19615e95331b76477ae0316c8f67b09d2df54b08b997987e5a133f6e7e 72
+module meta meta.wasm sha256:5c3567c0d225a4761cd08e4a70266f7035bd9f44c0276ba19c5ae4859d498382 500 kind=0
+module fn fn.wasm sha256:ceac7f9421c1d242a93db28f4a28695bf11510ed3ad2dadfdb8376f34359ca4f 812 kind=1 arity=64
+leaf meta 0 "cohost.shim/System-lineSeparator"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/system-properties"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "line.separator"
+leaf fn 4 "cohost.shim/property-defaults"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "vs.core/prog--get--3"
+inline cohost.shim/System-getProperty
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

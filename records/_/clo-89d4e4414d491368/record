@@ -1,0 +1,23 @@
+vs-record 1
+name clo-89d4e4414d491368
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
+module clo-89d4e4414d491368 clo-89d4e4414d491368.wasm sha256:9ac66cfd775bd25cd5e81143a61d924a51736cf213c99c80493d4b6f26d59960 2133 kind=1 cid=clo-89d4e4414d491368 capc=4 argc=2 arity=70
+leaf clo-89d4e4414d491368 0 "cohost.shim/h-mm-hit"
+leaf clo-89d4e4414d491368 1 "lookup-value"
+leaf clo-89d4e4414d491368 2 "deref"
+leaf clo-89d4e4414d491368 3 "\x02:hierarchy"
+leaf clo-89d4e4414d491368 4 "vs.core/rt-get-door"
+leaf clo-89d4e4414d491368 5 "vs.core/prog--get--2"
+leaf clo-89d4e4414d491368 6 "vs.core/rt-nth-door"
+leaf clo-89d4e4414d491368 7 "vs.core/prog--nth--2"
+leaf clo-89d4e4414d491368 8 "identical?"
+leaf clo-89d4e4414d491368 9 "find"
+leaf clo-89d4e4414d491368 10 "val"
+leaf clo-89d4e4414d491368 11 "cohost.shim/mf-find-method"
+leaf clo-89d4e4414d491368 12 "assoc"
+leaf clo-89d4e4414d491368 13 "vs.core/rt-reset-door"
+leaf clo-89d4e4414d491368 14 "vs.core/prog--reset!--2"
+leaf clo-89d4e4414d491368 15 "vs.core/rt-kvmap-own"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

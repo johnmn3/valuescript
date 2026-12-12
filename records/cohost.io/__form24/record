@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form24
+source vendor/cohost/src/cohost/io.cljc
+span sha256:44d7c25a45b27ec41f1f025fd89f39aaa11454decd30201ef7b841e804ea6b1b 34
+module meta meta.wasm sha256:e8506b9a29b0fb7328b2c49971329c71ee351ae57b0e5be5c18c3f64bcd407a7 472 kind=0
+leaf meta 0 "cohost.io/is?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/char
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:176f4723096079e8ade761d995538e701e426cc785a631ea22867acf178e6047 333
+module meta meta.wasm sha256:7f21bfd1e8f63aedcdea4b983b5558efaa9c8d431da1b8356fde79804b285be4 880 kind=0
+module fn fn.wasm sha256:13983731a1827af7de7346e7ba3d79cff1b5f0b0463a3484206895140ac664a4 433 kind=1 arity=65
+leaf meta 0 "cohost.core/char"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Coerce to char"
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-0339e1097f2d0275"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.1"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "char"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

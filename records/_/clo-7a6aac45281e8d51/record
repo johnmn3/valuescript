@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7a6aac45281e8d51
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
+module clo-7a6aac45281e8d51 clo-7a6aac45281e8d51.wasm sha256:1fdea7bde577d8c5523c10c9239074c91c27d14e79671accdd5799121b6d84aa 603 kind=1 cid=clo-7a6aac45281e8d51 capc=0 argc=1 arity=65
+leaf clo-7a6aac45281e8d51 0 "cohost.atom/publish-refused-error?"
+leaf clo-7a6aac45281e8d51 1 "\x02:cohost.atom/transition"
+leaf clo-7a6aac45281e8d51 2 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

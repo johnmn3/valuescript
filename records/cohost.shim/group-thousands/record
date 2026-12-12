@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/group-thousands
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:35209dce3c337cab447d3c9c12202e80197465b1ef65856cf21181e2808eeab8 159
+module meta meta.wasm sha256:9f6614613eabe0c5927a1ea3634a61ae6669e49770b3669b2a7f8e55cec5a0ae 807 kind=0
+module fn fn.wasm sha256:43255b41e71bc3065b28eec3811611784122f6b7d30e6151cbaf723a669d1546 645 kind=1 arity=65
+leaf meta 0 "cohost.shim/group-thousands"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01group-thousands"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ds"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
+leaf fn 1 "identity"
+leaf fn 2 "str"
+leaf fn 3 "lookup-value"
+leaf fn 4 "clo-542a08157717e422"
+leaf fn 5 "map-indexed"
+leaf fn 6 "apply"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

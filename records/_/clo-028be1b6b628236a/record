@@ -1,0 +1,9 @@
+vs-record 1
+name clo-028be1b6b628236a
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:47567cf585cd6d26a47580bb4cd924b074cc1268530c0dd4f0fb3e0d2ebeebc4 104
+module clo-028be1b6b628236a clo-028be1b6b628236a.wasm sha256:3e0ce1e8bf9ef2a725a063e0c103e39d7f7a806249c27bbd6b107352b0050f2a 500 kind=1 cid=clo-028be1b6b628236a capc=1 argc=0 arity=65
+leaf clo-028be1b6b628236a 0 "vs.core/rt-kvmap-own"
+leaf clo-028be1b6b628236a 1 "cohost.thread/new-agent"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form51
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:337340c3059e8a1a6683f2496e4f7bddf41db25c6bd6779ee2628ac67a46512b 56
+module meta meta.wasm sha256:16a79bfc6f55c94d6ec34e22b1e560100d94028d8ff6ee5a748e4931ed01c681 491 kind=0
+leaf meta 0 "cohost.adapter/vector-rest-args?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

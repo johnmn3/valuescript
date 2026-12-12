@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/map->ProxyValue
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:86a68f1b39346b89f61aad8ce2ac5005fc6a9d656e62cfaa560cb12711d94547 159
+order 1000000
+module fn fn.wasm sha256:5d41cab11de043b228a2a72843a7385bf3c2aef6f3b6190a8773dfadedaa47b6 820 kind=1 arity=65
+leaf fn 0 "\x02:methods"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:supers"
+leaf fn 4 "cohost.shim/ProxyValue--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay--1528620806"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

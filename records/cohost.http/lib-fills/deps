@@ -1,0 +1,11 @@
+clojure.core/merge
+cohost.http/io-as-url
+cohost.http/io-copy
+cohost.http/io-input-stream
+cohost.http/io-output-stream
+cohost.http/io-reader
+cohost.http/io-writer
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

@@ -1,0 +1,26 @@
+vs-record 1
+name clo-e0b402a8e0dd41dc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97f5d5953a976c2ab5fce909c9a154e8e981f28a47392c4de9aeebb97d8108bc 64
+module clo-e0b402a8e0dd41dc clo-e0b402a8e0dd41dc.wasm sha256:ea2fdf23d2889346fd985225116629b5b08e95f41c3a88ecd6c9068a7cd3414b 1047 kind=1 cid=clo-e0b402a8e0dd41dc capc=2 argc=1 arity=67
+leaf clo-e0b402a8e0dd41dc 0 "\x02:static"
+leaf clo-e0b402a8e0dd41dc 1 "vs.core/rt-vec-lit"
+leaf clo-e0b402a8e0dd41dc 2 "vs.core/rt-win-open"
+leaf clo-e0b402a8e0dd41dc 3 "vs.core/rt-win-q1"
+leaf clo-e0b402a8e0dd41dc 4 "vs.core/rt-win-q2"
+leaf clo-e0b402a8e0dd41dc 5 "cohost.shim/runtime-misses"
+leaf clo-e0b402a8e0dd41dc 6 "lookup-value"
+leaf clo-e0b402a8e0dd41dc 7 "update"
+leaf clo-e0b402a8e0dd41dc 8 "vs.core/num-inc"
+leaf clo-e0b402a8e0dd41dc 9 "fnil"
+leaf clo-e0b402a8e0dd41dc 10 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-e0b402a8e0dd41dc 11 "cohost.shim: no shim for "
+leaf clo-e0b402a8e0dd41dc 12 "pr-str"
+leaf clo-e0b402a8e0dd41dc 13 "vs.core/rt-str2-door"
+leaf clo-e0b402a8e0dd41dc 14 "vs.core/prog--str--2"
+leaf clo-e0b402a8e0dd41dc 15 "\x02:cohost/missing"
+leaf clo-e0b402a8e0dd41dc 16 "vs.core/rt-kvmap-own"
+leaf clo-e0b402a8e0dd41dc 17 "ex-info"
+leaf clo-e0b402a8e0dd41dc 18 "throw-error"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

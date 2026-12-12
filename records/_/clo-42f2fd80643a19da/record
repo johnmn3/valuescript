@@ -1,0 +1,16 @@
+vs-record 1
+name clo-42f2fd80643a19da
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3695cafc43d5dc3aa56f5603e949762c615f36e476a89cd05325529b9c40f564 138
+module clo-42f2fd80643a19da clo-42f2fd80643a19da.wasm sha256:5e4f0968e42dedcbf65a74bab15aa41518faa7c99f6e81424829222b24cad029 1142 kind=1 cid=clo-42f2fd80643a19da capc=1 argc=2 arity=67
+leaf clo-42f2fd80643a19da 0 "cohost.shim/h-sorted?"
+leaf clo-42f2fd80643a19da 1 "lookup-value"
+leaf clo-42f2fd80643a19da 2 "map?"
+leaf clo-42f2fd80643a19da 3 "\x02:cohost.memory/transient"
+leaf clo-42f2fd80643a19da 4 "\x02:cohost/kind"
+leaf clo-42f2fd80643a19da 5 "vs.core/rt-get-door"
+leaf clo-42f2fd80643a19da 6 "vs.core/prog--get--2"
+leaf clo-42f2fd80643a19da 7 "identical?"
+leaf clo-42f2fd80643a19da 8 "cohost.memory/t-conj"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

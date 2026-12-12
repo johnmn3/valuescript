@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$meta
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b77ded6951e23738723680ee04252ca1ac8a67ff37f1a54a36d268f59802baaf 57
+module value value.wasm sha256:776cc2a43f13b822695a0242a44694f86d32982ab42f3f63a43bcebddf60cb25 539 kind=2
+module meta meta.wasm sha256:992ec281338710ef862691351fa7991c163b805d57f5a43370848caa885b48b4 485 kind=0
+leaf value 0 "cohost.core/dot$meta"
+leaf value 1 "meta"
+leaf value 2 "cohost.shim/-meta"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$meta"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

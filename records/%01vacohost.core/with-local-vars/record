@@ -1,0 +1,48 @@
+vs-record 1
+name vacohost.core/with-local-vars
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:a3a7a427abd73aec98e88a535493145367ca228cd91a1fec5599295c669a71dc 2406 kind=1 arity=68
+leaf fn 0 "\x01clojure.lang.IPersistentVector"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.shim/new-IllegalArgumentException"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/str"
+leaf fn 5 "cohost.core/first"
+leaf fn 6 "identity"
+leaf fn 7 "cohost.core/*ns*"
+leaf fn 8 "\x01clojure.lang.IMeta"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "\x02:line"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 " requires "
+leaf fn 14 "a vector for its binding"
+leaf fn 15 " in "
+leaf fn 16 ":"
+leaf fn 17 "apply"
+leaf fn 18 "throw-error"
+leaf fn 19 "cohost.core/even?"
+leaf fn 20 "cohost.core/count"
+leaf fn 21 "an even number of forms in binding vector"
+leaf fn 22 "\x01clojure.core\x00let"
+leaf fn 23 "list"
+leaf fn 24 "vector"
+leaf fn 25 "cohost.core/take-nth"
+leaf fn 26 "\x01.."
+leaf fn 27 "\x01clojure.lang.Var"
+leaf fn 28 "\x01create"
+leaf fn 29 "\x01setDynamic"
+leaf fn 30 "cohost.shim/Repeat-create"
+leaf fn 31 "cohost.core/interleave"
+leaf fn 32 "concat"
+leaf fn 33 "seq"
+leaf fn 34 "\x01."
+leaf fn 35 "\x01cohost.core\x00pushThreadBindings"
+leaf fn 36 "\x01cohost.core\x00hash-map"
+leaf fn 37 "\x01try"
+leaf fn 38 "\x01finally"
+leaf fn 39 "\x01cohost.core\x00popThreadBindings"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

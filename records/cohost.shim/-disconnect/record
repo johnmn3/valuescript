@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-disconnect
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:a9d9fab2619e828ebb8fef840de13db55ec1cacb955d718e53d2c9c235ed28ab 84
+module value value.wasm sha256:a8e72e21e3ab92dc86d98863c7698302a565ba53a732c4b6a9b63d5bacad6e70 673 kind=2
+module meta meta.wasm sha256:a772fd4c3985d00503009e23b5d2f46eb7b1f8507f07c2b6cc3e7dafb5dc9285 488 kind=0
+leaf value 0 "cohost.shim/-disconnect"
+leaf value 1 "disconnect"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-fbc315dde97e9c86"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-disconnect"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

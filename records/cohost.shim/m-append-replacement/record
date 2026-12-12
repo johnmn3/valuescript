@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.shim/m-append-replacement
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ecf27e88255350c6de21bb0e6ffe22d75f0927f7953281efcbdc41b7eca74036 296
+module meta meta.wasm sha256:a0f7a17f6cce57da632200639d85af8aee7cf7bc6e0b0c12ae9a63291b04ef50 845 kind=0
+module fn fn.wasm sha256:1f7ffb0d552f38321f76734678593e7a88697f040ec4ec8d7b8db4b1bf46df34 1690 kind=1 arity=67
+leaf meta 0 "cohost.shim/m-append-replacement"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-append-replacement"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01sb"
+leaf meta 11 "\x01repl"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:m"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "No match found"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "nth"
+leaf fn 10 "force"
+leaf fn 11 "seq?"
+leaf fn 12 "seq-to-map-for-destructuring"
+leaf fn 13 "\x02:s"
+leaf fn 14 "\x02:append"
+leaf fn 15 "cohost.shim/h-sb-append!"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/rt-text-subs3"
+leaf fn 18 "\x02:re"
+leaf fn 19 "cohost.shim/group-names"
+leaf fn 20 "cohost.shim/expand-replacement"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.shim/m-match
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

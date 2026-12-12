@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form78
+source vendor/cohost/src/cohost/io.cljc
+span sha256:88a22db9f2f8bc402f3364253b5cedcc8730271b3bcbca4ac43a2bbc3261e3c0 104
+module meta meta.wasm sha256:c843f29c5486955899310c973a586d97af341009e45ed95995b404594d987185 492 kind=0
+leaf meta 0 "cohost.io/input-stream-over-bytes"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

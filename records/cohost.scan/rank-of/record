@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.scan/rank-of
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:1ae7258aa7adc1550a5df8fc6c9f743303a32d6d67b386cec63c617e2f5f61db 131
+module meta meta.wasm sha256:46c23ac1e2237d4ac6a8828aa6cbd738b573577daa94c3270acc528841fd1398 808 kind=0
+module fn fn.wasm sha256:a0c3d8ca5244bd70bedc32ef903931f37a70fc5e7c666542e1a1ac8e68c95008 1559 kind=1 arity=66
+leaf meta 0 "cohost.scan/rank-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rank-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ranking"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq"
+leaf fn 1 "first"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "next"
+leaf fn 5 "vs.core/num-inc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

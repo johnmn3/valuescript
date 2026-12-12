@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form97
+source vendor/cohost/src/cohost/io.cljc
+span sha256:90cccfd0eddf2c60630e959d01a6a5a6583fdf504ceb2a842c4afbdc744b4729 312
+module meta meta.wasm sha256:8f9861bdc0b7eae6de88815556d0c608f26e0a7c3c4d11fdcc972eb2a49cfada 482 kind=0
+leaf meta 0 "cohost.io/flush-output!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

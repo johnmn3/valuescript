@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c9946b18dfad7fcf
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
+module clo-c9946b18dfad7fcf clo-c9946b18dfad7fcf.wasm sha256:bd1b43bf2ac11188f60d26f47def869bb6f26ece816d40db3ba67714da6a2081 621 kind=1 cid=clo-c9946b18dfad7fcf capc=3 argc=0 arity=67
+leaf clo-c9946b18dfad7fcf 0 "\x01java.util.IllegalFormatConversionException"
+leaf clo-c9946b18dfad7fcf 1 " != "
+leaf clo-c9946b18dfad7fcf 2 "cohost.shim/class-of"
+leaf clo-c9946b18dfad7fcf 3 "str"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

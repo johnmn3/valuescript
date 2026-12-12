@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/-getOutputStream
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c1929818d6c07709ca0a973a0c82f0dd0fdad65c725ff8b0a19ade43cc4aa5e5 104
+module value value.wasm sha256:0e8c98d1dcdeb1d3764e9dea65b7aa61a8370b693da9511613c7144d0e2fa898 663 kind=2
+module meta meta.wasm sha256:cb4f928d018badf26ddf4653928f17d08eaea5643e011ec5c0fc13b94fe8346a 493 kind=0
+module value.1 value.1.wasm sha256:8b12430a51566d2bff535cc743df219b9bbf94456aa45cad3c270f5f6d87b702 647 kind=2
+module meta.1 meta.1.wasm sha256:cb4f928d018badf26ddf4653928f17d08eaea5643e011ec5c0fc13b94fe8346a 493 kind=0
+leaf value 0 "cohost.shim/-getOutputStream"
+leaf value 1 "getOutputStream"
+leaf value 2 "\x02:cohost.io/socket"
+leaf value 3 "clo-a4d33e0a67d3cb72"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getOutputStream"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "cohost.shim/-getOutputStream"
+leaf value.1 1 "getOutputStream"
+leaf value.1 2 "\x02:cohost.http/connection"
+leaf value.1 3 "cohost.http/conn-output-stream"
+leaf value.1 4 "make-fn-value"
+leaf value.1 5 "vs.core/rt-kvmap-own"
+leaf value.1 6 "cohost.shim/http-member"
+leaf value.1 7 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/-getOutputStream"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "vs.core/prog-h-def-var!"
+inline cohost.io/socket-output
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

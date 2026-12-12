@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.scan/key-exts
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:9a260b321ab9f3ad99985aa37c98b23340491650961505af0b6bf0cc45a79800 267
+module value value.wasm sha256:8fdfa736ec82b0f7fd9764cea4d5f2d7017a3564436a1dd4bb9c2a64e8165d94 717 kind=2
+module meta meta.wasm sha256:e1e4c77477a8507c3f3e5c9e990dca05e90a50f9135f34d8af7a685ce740fff0 812 kind=0
+leaf value 0 "cohost.scan/key-exts"
+leaf value 1 "\x02:clj"
+leaf value 2 "\x02:cljs"
+leaf value 3 "\x02:cljr"
+leaf value 4 "\x02:cljd"
+leaf value 5 "\x02:lpy"
+leaf value 6 "\x02:jank"
+leaf value 7 "\x02:bb"
+leaf value 8 "\x02:default"
+leaf value 9 ".clj"
+leaf value 10 ".cljs"
+leaf value 11 ".cljr"
+leaf value 12 ".cljd"
+leaf value 13 ".lpy"
+leaf value 14 ".jank"
+leaf value 15 ".bb"
+leaf value 16 ".cljc"
+leaf value 17 "zipmap"
+leaf value 18 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.scan/key-exts"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key-exts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The source file extension each key names: a namespace with several files\x0a   (foo.clj, foo.cljc, ...) loads the one whose key ranks first."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

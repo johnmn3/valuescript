@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.unicode-ranges/__form1
+source vendor/cohost/src/cohost/unicode_ranges.cljc
+span sha256:b6308783f6f7e84f3a597dc1d280bbe1c5a847ad080f0f6b4f3fdb48721fb778 353
+module meta meta.wasm sha256:c3a3b6d45fa16c22be93aa4ea891933f8b30b2af5aa4655fce9dd2f04359871b 491 kind=0
+leaf meta 0 "cohost.unicode-ranges/in-ranges?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

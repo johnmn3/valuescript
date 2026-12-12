@@ -1,0 +1,12 @@
+vs-record 1
+name clo-364417810db49dbb
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
+module clo-364417810db49dbb clo-364417810db49dbb.wasm sha256:c39f6055f0471dc5f71705cf3c0eb45cf8cf11a2a5e1946bcbfbede6a4b8c75f 772 kind=1 cid=clo-364417810db49dbb capc=3 argc=0 arity=67
+leaf clo-364417810db49dbb 0 "clo-afcae01f58f7733d"
+leaf clo-364417810db49dbb 1 "identity"
+leaf clo-364417810db49dbb 2 "clo-cef024cbd666184d"
+leaf clo-364417810db49dbb 3 "clo-8a2429777b4f28f2"
+leaf clo-364417810db49dbb 4 "cohost.adapter/try-all"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

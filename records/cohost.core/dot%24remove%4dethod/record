@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$removeMethod
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4e8f399e014cf4f035127d3a9418dec52c92c458081d8c18b9e396114704f057 81
+module value value.wasm sha256:b56bcf984f6ecfbccae1caf27ec032f92de5988a8bcc8928d7cdcaafb0ffd26e 563 kind=2
+module meta meta.wasm sha256:1210ec1ecef335436f810713b1c81dee6025b703eef6ed6bc22e5becc308acbc 493 kind=0
+leaf value 0 "cohost.core/dot$removeMethod"
+leaf value 1 "removeMethod"
+leaf value 2 "cohost.shim/-removeMethod"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$removeMethod"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

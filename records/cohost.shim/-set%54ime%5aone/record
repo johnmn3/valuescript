@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.shim/-setTimeZone
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c099dc858b403bfffb1c272dc35c4e66865edfa2f8ef43385837a3d4d80b8eca 207
+module meta meta.wasm sha256:c5222605f8f4639f2177ef55cc52bebda77ddfec116b4c05afe9cec3bd094ab4 492 kind=0
+module fn fn.wasm sha256:abcd7c9620a9284a206043c3ea16bf61b1d80a35a4fd08bc81d3381c2c3e410e 1602 kind=1 arity=66
+leaf meta 0 "cohost.shim/-setTimeZone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/GregCal"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "\x02:state"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "assoc"
+leaf fn 12 "\x02:tz"
+leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 14 "cohost.shim/SDFVal"
+leaf fn 15 "\x02:method"
+leaf fn 16 "\x01setTimeZone"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "cohost.shim/runtime-misses"
+leaf fn 19 "update"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "fnil"
+leaf fn 22 "cohost.shim: no shim for "
+leaf fn 23 "pr-str"
+leaf fn 24 "vs.core/rt-str2-door"
+leaf fn 25 "vs.core/prog--str--2"
+leaf fn 26 "\x02:cohost/missing"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "ex-info"
+leaf fn 29 "throw-error"
+inline cohost.shim/gregcal?
+inline cohost.shim/miss!
+inline cohost.shim/sdfval?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

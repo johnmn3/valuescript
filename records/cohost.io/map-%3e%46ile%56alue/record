@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.io/map->FileValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2bd4fa1fcf2457ae0c747ad5c1a7ed4e9e971b71396b1d0dce359d76c7927a04 144
+order 1000000
+module fn fn.wasm sha256:7e99b5b436f8318ebc81fb1b5a2159f40d90673573229bdf7888a44bc722f4d3 812 kind=1 arity=65
+leaf fn 0 "\x02:path"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:parent"
+leaf fn 4 "cohost.io/FileValue--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay-1908471581"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

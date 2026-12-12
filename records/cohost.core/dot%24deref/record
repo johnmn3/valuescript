@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$deref
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b2e455994aca7003a5a7d88d329d404ac1f9e9afe7e2626994a3eb875eff14c1 60
+module value value.wasm sha256:bdf5622c117c330eeeb4a4f37f91de3a47df69d445ec47669c7f0542199a21f3 542 kind=2
+module meta meta.wasm sha256:4b3ba246b7412ba1d8907e862b8e966a9aadd450bac203ad9e80a74276b0c8c6 486 kind=0
+leaf value 0 "cohost.core/dot$deref"
+leaf value 1 "deref"
+leaf value 2 "cohost.shim/-deref"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$deref"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

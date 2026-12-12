@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.atom/convey-frame
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:cc3cc2a5737f6d87267b8959e840a12fa5b6ce1c7095a21289351f35936fa973 804
+module meta meta.wasm sha256:2fb3c206e48257d3131b7165873add79e385c91f83e89c90ba75fa25065020f6 909 kind=0
+module fn fn.wasm sha256:6f7ca4b3ca0f093606d23620d0aa70d29a3f8957040ca17bfebb0d5c9f5ae36c 1172 kind=1 arity=65
+leaf meta 0 "cohost.atom/convey-frame"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01convey-frame"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The capture hook: publish b's conveyed vars, then add the frames\x0a   other processes published for vars b does not bind."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/fill-flag"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "boolean"
+leaf fn 4 "cohost.atom/conveying"
+leaf fn 5 "empty?"
+leaf fn 6 "cohost.atom/publish-frames!"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.core/rt-setof-own"
+leaf fn 9 "cohost.atom/var-qsym"
+leaf fn 10 "make-fn-value"
+leaf fn 11 "map"
+leaf fn 12 "keys"
+leaf fn 13 "into"
+leaf fn 14 "identity"
+leaf fn 15 "clo-29a0208d76551df8"
+leaf fn 16 "reduce"
+inline cohost.atom/fill-active?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

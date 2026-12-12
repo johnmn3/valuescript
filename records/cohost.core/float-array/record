@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/float-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a508931443131d4b7c21c86e8e411425138c8fec3ddac51409136ac80c88bf82 429
+module meta meta.wasm sha256:8aff5815aa3fc83835bf3a0dd6d78acc77719c5bcbf779c69a2d12e48f46295d 988 kind=0
+module fn fn.wasm sha256:12c90b33a3390b425aba8d1b60c3f479e463bf5843507c8ac8e3cd4fe8d4f19c 510 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:735ae1ca7b0f07553faf99bf5b192fd688a1eeb7c410e42e94fe9119c8a5352c 539 kind=1 arity=66
+leaf meta 0 "cohost.core/float-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01float-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01size"
+leaf meta 12 "\x01init-val-or-seq"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Creates an array of floats"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-ea9131e728325dc1"
+leaf meta 18 "make-variadic-fn"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-float_array"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Numbers-float_array"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

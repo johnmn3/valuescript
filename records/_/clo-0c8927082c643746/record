@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0c8927082c643746
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:915e8ca2a3c0569bf7e133ef0d9cc1feeabbeb427966868a87b06c814912e37a 165
+module clo-0c8927082c643746 clo-0c8927082c643746.wasm sha256:51925ff0e479cfd2ce4eb6bfcd6800cc1c5f65737d2ceb560ea27e0a1d2e7f8d 683 kind=1 cid=clo-0c8927082c643746 capc=1 argc=2 arity=67
+leaf clo-0c8927082c643746 0 "reduced?"
+leaf clo-0c8927082c643746 1 "cohost.shim/new-Reduced"
+leaf clo-0c8927082c643746 2 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

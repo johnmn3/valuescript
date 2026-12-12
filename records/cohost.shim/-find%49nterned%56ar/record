@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/-findInternedVar
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e48a1654793971a7ea80001549241e423f3ca24b8bd58b36551e64251ad71b8b 71
+module meta meta.wasm sha256:36c923877d41c9236dcb5288b7fc8e1c15722e4d0f0a6daf9fc7431634523862 496 kind=0
+module fn fn.wasm sha256:d76fa94d4656228de909fe806d6688ef878097a76c63a996f455ff180ac457a3 1700 kind=1 arity=66
+leaf meta 0 "cohost.shim/-findInternedVar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:ns-interns"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "vs.core/prog--get--2"
+inline cohost.adapter/ns-interns-map
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

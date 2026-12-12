@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.io/pop-out!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:13e09f8fb50af2ad686595658ddde373df7141ce3eba3fcbfa0ee586bd0bafb2 437
+module meta meta.wasm sha256:e390ff7c03713bde52b7808e8bb511704f599f8eddbf86f6f6318d4c9a3ce8b0 712 kind=0
+module fn fn.wasm sha256:b3fc90889982921b99353d047407f9923b5b25d3023edbb7a0a122ed239e9ece 445 kind=1 arity=64
+leaf meta 0 "cohost.io/pop-out!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop-out!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "pop-thread-bindings"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

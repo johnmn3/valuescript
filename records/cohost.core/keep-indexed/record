@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/keep-indexed
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a1dc8a70034415fe54f2c361f9a665c1ed348f024a73e7285038b7400ac85c73 1237
+module meta meta.wasm sha256:59a7781762799b62fad7a05990d81893a4125cc203ff893d5a1faf2bcd4c6b6e 1053 kind=0
+module fn fn.wasm sha256:af33df70fb08696917fb2f20945abb8a49c314d262e183c0fcfad04cd8c3c621 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e8812208315a165bd66b4685169bb2baba12be998e1488b6d42c6d48b5bf1d02 591 kind=1 arity=66
+leaf meta 0 "cohost.core/keep-indexed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01keep-indexed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a lazy sequence of the non-nil results of (f index item). Note,\x0a  this means false return values will be included.  f must be free of\x0a  side-effects.  Returns a stateful transducer when no collection is\x0a  provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-6e703853a5f156e8"
+leaf fn.1 0 "clo-8f996d72f1f88e3a"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

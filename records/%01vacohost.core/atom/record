@@ -1,0 +1,23 @@
+vs-record 1
+name vacohost.core/atom
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:0d2216897364537f79f48662452f667f7d1472989fbc3aee8e68b9b88f506af8 1223 kind=1 arity=66
+leaf fn 0 "cohost.core/atom"
+leaf fn 1 "cohost.core/hash-map"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "\x01vacohost.core/hash-map"
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "cons"
+leaf fn 6 "make-arity-fn"
+leaf fn 7 "cohost.core/apply"
+leaf fn 8 "\x02:meta"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "cohost.core/dot$resetMeta"
+leaf fn 12 "lookup-value"
+leaf fn 13 "\x02:validator"
+leaf fn 14 "cohost.core/dot$setValidator"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

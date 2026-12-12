@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$seq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5a1bea53e33fb30246d1d68b8ec75889cbd8377efcd44caa17ed4c852660df1e 54
+module value value.wasm sha256:d0011d1d3d913eddea60713de0198aa8939b9d1458c97b905b3c6a2d589d59b4 536 kind=2
+module meta meta.wasm sha256:77c5409b93be1d3b2d85606df979044f8cf65daef31311dad7589dc84767e8be 484 kind=0
+leaf value 0 "cohost.core/dot$seq"
+leaf value 1 "seq"
+leaf value 2 "cohost.shim/-seq"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$seq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

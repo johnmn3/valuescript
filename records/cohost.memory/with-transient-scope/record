@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.memory/with-transient-scope
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:5c33ca8d19753aaf146ed4bb0777864e8b31a7d05c35f27656737b8672237b25 330
+module meta meta.wasm sha256:251a5fc02992b0adfa086e46bf26fd0d164859ef29d2acbdad1609b8c1b8bdf7 965 kind=0
+module fn fn.wasm sha256:94943eced354fca4f48028662afbac87c4302b3350b6ee82233763a8c32a1491 823 kind=1 arity=65
+leaf meta 0 "cohost.memory/with-transient-scope"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-transient-scope"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run f with a fresh transient scope bound; the scope closes\x0a   when f returns, and any transient born in it throws on use\x0a   afterwards. Returns f's value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:closed"
+leaf fn 1 "zipmap"
+leaf fn 2 "atom"
+leaf fn 3 "identity"
+leaf fn 4 "cohost.memory/*transient-scope*"
+leaf fn 5 "vs.core/rt-var-of"
+leaf fn 6 "hash-map"
+leaf fn 7 "push-thread-bindings"
+leaf fn 8 "clo-30bcd6325cc19215"
+leaf fn 9 "clo-162e40408396c845"
+leaf fn 10 "try-runtime"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

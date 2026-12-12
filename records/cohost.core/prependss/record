@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/prependss
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:16627c9cd17046cd4230adef9eb461102945bad39a0ab0d9f9d389bcb3360583 179
+module meta meta.wasm sha256:7ef58106a27bd113ebd415a044145bf32d846a79faa56f950d43ee86b3aa1cc4 825 kind=0
+module fn fn.wasm sha256:3939b4d7e77c819a90fe6cfd7a64662b43d7863e779d0e1e9293c4602efd35b8 712 kind=1 arity=66
+leaf meta 0 "cohost.core/prependss"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prependss"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01coll"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Prepends a symbol or a seq to coll"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Symbol"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/cons"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/concat"
+inline cohost.core/symbol?
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-589e78cf271d53c8
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:95276d0ee7e1ede2741d05731c72052e9476246a9662be4b1c45c99a372abb90 119
+module clo-589e78cf271d53c8 clo-589e78cf271d53c8.wasm sha256:9d1fa0b609a0ced475cde21e88c42ff2175f47e750e28ca1cca9d88077708e18 670 kind=1 cid=clo-589e78cf271d53c8 capc=1 argc=1 arity=66
+leaf clo-589e78cf271d53c8 0 "cohost: this host provides no "
+leaf clo-589e78cf271d53c8 1 "vs.core/rt-str2-door"
+leaf clo-589e78cf271d53c8 2 "vs.core/prog--str--2"
+leaf clo-589e78cf271d53c8 3 "\x02:cohost/unsupported"
+leaf clo-589e78cf271d53c8 4 "vs.core/rt-kvmap-own"
+leaf clo-589e78cf271d53c8 5 "ex-info"
+leaf clo-589e78cf271d53c8 6 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

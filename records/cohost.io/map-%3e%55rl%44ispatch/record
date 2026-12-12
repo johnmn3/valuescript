@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.io/map->UrlDispatch
+source vendor/cohost/src/cohost/io.cljc
+span sha256:a92e4f45379bf52ee19dd1562154ffc29070d21e1058853aecc4b2924e14cf87 65
+order 1000000
+module fn fn.wasm sha256:4816e9beeec5f6fecb02760eb67636b0ae7a6bd199179248d0405e995cd0c683 878 kind=1 arity=65
+leaf fn 0 "\x02:kind"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "cohost.io/UrlDispatch--vs-shape"
+leaf fn 6 "lookup-value"
+leaf fn 7 "\x02:vs-lay--2049340247"
+leaf fn 8 "vs.core/rt-struct-alloc-t"
+leaf fn 9 "vs.core/rt-struct-set-mut"
+leaf fn 10 "dissoc"
+leaf fn 11 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.shim/-format
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6ee086c01fed2af8f3fc353832ba90f2dcd3f4e2d08cd5727dcff2a27b04cc08 291
+module meta meta.wasm sha256:6c9dbf3a24d3aaa60446793de693572a240d09f384b65a0d8d3b4c38fe5f372e 487 kind=0
+module fn fn.wasm sha256:fce7ae9c75455a4967002fa646ba1186cae7ad54764d2a234bde017b5d00c094 2114 kind=1 arity=66
+leaf meta 0 "cohost.shim/-format"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/SDFVal"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:method"
+leaf fn 6 "\x01format"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "cohost.shim/runtime-misses"
+leaf fn 12 "update"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "fnil"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 16 "cohost.shim: no shim for "
+leaf fn 17 "pr-str"
+leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "\x02:cohost/missing"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "cohost.shim/DateVal"
+leaf fn 25 "\x02:millis"
+leaf fn 26 "vs.core/rt-get-door"
+leaf fn 27 "vs.core/prog--get--2"
+leaf fn 28 "cohost.shim/sdf-format"
+leaf fn 29 "cohost.shim/TimestampVal"
+leaf fn 30 "\x02:state"
+leaf fn 31 "deref"
+leaf fn 32 "cohost.shim/GregCal"
+leaf fn 33 "cohost.shim/cal-millis"
+inline cohost.shim/dateval?
+inline cohost.shim/gregcal?
+inline cohost.shim/miss!
+inline cohost.shim/sdfval?
+inline cohost.shim/timestampval?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

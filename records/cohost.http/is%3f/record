@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.http/is?
+source vendor/cohost/src/cohost/http.cljc
+span sha256:9669ef91d9da6c8f339b13349376ff7df6437ad80b2233f668d16da4acd83e7b 58
+module meta meta.wasm sha256:691f02947159497c6542e2dc850c73ed9dd4a00ce4447953fbd66b55299ee4dc 735 kind=0
+module fn fn.wasm sha256:97210e6895791d9cc0b024f7544f940901a1f1f8d4e3b7eb90ef9f456ba7d509 709 kind=1 arity=66
+leaf meta 0 "cohost.http/is?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01is?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost/kind"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

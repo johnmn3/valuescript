@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/integer?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:aef474969b0cfaf3acd7644dda547666116b73630550b5b59b157414c7c2f94a 36
+module value value.wasm sha256:408c656536a83b4d44c4159f6f750a6608d48f64609f45ff3ef795743ac7a89f 504 kind=2
+module meta meta.wasm sha256:6c87d45cc5a6ed1798b6c5e78bf3a9395067d0893b76e5bceabe4ead1c2fd6bf 485 kind=0
+leaf value 0 "cohost.core/integer?"
+leaf value 1 "vs.core/num-integer?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/integer?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

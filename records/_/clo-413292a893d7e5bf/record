@@ -1,0 +1,12 @@
+vs-record 1
+name clo-413292a893d7e5bf
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
+module clo-413292a893d7e5bf clo-413292a893d7e5bf.wasm sha256:1b03c42d28ab078948762e37379e916c22a72e69701ec563613ca0d3f615de1f 979 kind=1 cid=clo-413292a893d7e5bf capc=4 argc=4 arity=71 rest=1
+leaf clo-413292a893d7e5bf 0 "nth"
+leaf clo-413292a893d7e5bf 1 "clo-502d24edd5cceacd"
+leaf clo-413292a893d7e5bf 2 "cohost.core/every?"
+leaf clo-413292a893d7e5bf 3 "cohost.shim/RT-booleanCast"
+leaf clo-413292a893d7e5bf 4 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

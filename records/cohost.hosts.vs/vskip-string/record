@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.hosts.vs/vskip-string
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:1996f78016f077fdf83f60b46db87746ed18b0bfc16d55cb9bdd58426b1651fe 265
+module meta meta.wasm sha256:071393b28add53909827c46ecbd14fd744e763f12c163722f7470ea35632876b 833 kind=0
+module fn fn.wasm sha256:18afc363ed290a0549d8c237211c3a6ccf9ba19c506be6bcce4e074659a9d0db 2092 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/vskip-string"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vskip-string"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-inc"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "\x04\\"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "\x04\""
+leaf fn 8 "vs.core/num-ge"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

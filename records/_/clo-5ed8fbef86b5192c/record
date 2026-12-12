@@ -1,0 +1,14 @@
+vs-record 1
+name clo-5ed8fbef86b5192c
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
+module clo-5ed8fbef86b5192c clo-5ed8fbef86b5192c.wasm sha256:6be160599f6e83c64bcc4b45559d17d2403149c49a9c82b6b7be1d12c438571c 915 kind=1 cid=clo-5ed8fbef86b5192c capc=0 argc=3 arity=67
+leaf clo-5ed8fbef86b5192c 0 "seq"
+leaf clo-5ed8fbef86b5192c 1 "seq-to-map-for-destructuring"
+leaf clo-5ed8fbef86b5192c 2 "seq?"
+leaf clo-5ed8fbef86b5192c 3 "\x02:clear-actions"
+leaf clo-5ed8fbef86b5192c 4 "vs.core/rt-get-door"
+leaf clo-5ed8fbef86b5192c 5 "vs.core/prog--get--3"
+leaf clo-5ed8fbef86b5192c 6 "cohost.thread/restart-agent"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

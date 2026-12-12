@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.thread/latch-value?
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:e2a2913af31c6908f23162137df6c26db1827fb668135d6c074474417a833631 67
+module meta meta.wasm sha256:5ad8a45513179deadbd75a7d9fdaca55ef61c041c78627466aeddaa4f25527dd 744 kind=0
+module fn fn.wasm sha256:017bafe84977512b543e601480b49b30c1319da93f57a7466dc1da23bfe716d9 693 kind=1 arity=65
+leaf meta 0 "cohost.thread/latch-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01latch-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/latch"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,16 @@
+boolean
+clojure.core/merge
+cohost.shim/mf-parents
+contains?
+list
+some
+vs.core/prog--get--3
+vs.core/prog-h-def-meta!
+vs.core/rt-get-door
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-setof-own
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

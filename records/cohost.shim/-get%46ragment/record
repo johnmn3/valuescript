@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getFragment
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d64b36ee44fca876ec9ce6ac2e4b9cce51bd1e4b64cfd14e2512a6e180a27f9e 88
+module value value.wasm sha256:bbdbcc80aa7ed0ffe973f6bda054f707fb322c3c9d8fb74e9ef77ab597284842 668 kind=2
+module meta meta.wasm sha256:6259a4411df13504ed9d742940de9ddae1fb215d6ad033e41f33da906f1b7402 489 kind=0
+leaf value 0 "cohost.shim/-getFragment"
+leaf value 1 "getFragment"
+leaf value 2 "\x02:cohost.http/uri"
+leaf value 3 "clo-3792197eebafa299"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getFragment"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

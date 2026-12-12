@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/host-seq-tokens
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9d226bd9308a5d8f126d5fc9ed8f786269672f5aefee2c4b8273cfecbec16e5d 1027
+module value value.wasm sha256:276c01ab418f775e67e43ed4abd55d5cd3fdf0370fe8d4a7a6b0fba46a08d96e 1087 kind=2
+module meta meta.wasm sha256:c991b5a7c1bbfacc21071e320f84c6314ec0e30781dcb21f5bf09e82e471f080 1202 kind=0
+leaf value 0 "cohost.shim/host-seq-tokens"
+leaf value 1 "\x01clojure.lang.LongRange"
+leaf value 2 "\x01clojure.lang.Range"
+leaf value 3 "\x01clojure.lang.Iterate"
+leaf value 4 "\x01clojure.lang.Repeat"
+leaf value 5 "\x01clojure.lang.Cycle"
+leaf value 6 "\x01clojure.lang.StringSeq"
+leaf value 7 "\x01clojure.lang.PersistentVector$ChunkedSeq"
+leaf value 8 "\x01clojure.lang.PersistentList$EmptyList"
+leaf value 9 "\x01clojure.lang.APersistentMap$KeySeq"
+leaf value 10 "\x01clojure.lang.APersistentMap$ValSeq"
+leaf value 11 "\x01clojure.lang.PersistentArrayMap$Seq"
+leaf value 12 "\x01clojure.lang.PersistentHashMap$NodeSeq"
+leaf value 13 "\x01clojure.lang.PersistentTreeMap$Seq"
+leaf value 14 "\x01clojure.lang.APersistentVector$RSeq"
+leaf value 15 "\x01clojure.lang.ArraySeq"
+leaf value 16 "vs--listv"
+leaf value 17 "set"
+leaf value 18 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/host-seq-tokens"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-seq-tokens"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "The specialized seq classes a host's own seqs carry (the JVM's\x0a   range / iterate / repeat / chunked classes): when a seq value is\x0a   one of the host's own objects of these classes, class-of names\x0a   it, instead of flattening every seq to Cons (M-11). Built from a\x0a   quoted list, not a quoted set: let-go reads a set literal inside\x0a   a quoted form as a (hash-set ...) list, and contains? on that\x0a   list throws on let-go -- the token-ancestors table's own warning."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

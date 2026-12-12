@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/Numbers-unchecked_int_inc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ca2cdd18565ae8c2a58c2c36ff3423ccdd7635cf31ed6696d462d504347c01c8 66
+module meta meta.wasm sha256:0ddafb2743da42f8620271ea53d6b05f1574182121df6dfe31bc4493deeaf2ac 505 kind=0
+module fn fn.wasm sha256:6f9508e6f3bbea80290d987aa952861c33abad8c347ea82e2255460569e0c933 1683 kind=1 arity=65
+leaf meta 0 "cohost.shim/Numbers-unchecked_int_inc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-bnot"
+inline cohost.shim/wrap32
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

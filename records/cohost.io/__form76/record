@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form76
+source vendor/cohost/src/cohost/io.cljc
+span sha256:721a3731c19835b803ecb0bf4c7cca76169d5aca4fe797273d2d29e2bee727c9 141
+module meta meta.wasm sha256:2bccb72e7cf59242dfa1e58a078aaf857f3e87a9a5824ae8a9bdcd9555a7fcb3 478 kind=0
+leaf meta 0 "cohost.io/file-text"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

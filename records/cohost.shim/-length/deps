@@ -1,0 +1,11 @@
+cohost.adapter/try-all
+cohost.io/file-text
+cohost.io/is?
+cohost.io/utf8-encode
+cohost.shim/h-sb-str
+cohost.shim/h-sb?
+cohost.shim/nn
+vs.core/char-count
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

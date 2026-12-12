@@ -1,0 +1,41 @@
+vs-record 1
+name clo-0aca15ebbd0bd8c3
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:b6210a849668237183d563065c54ff69c520455360dd69b459978332ee7e37cd 1573
+module clo-0aca15ebbd0bd8c3 clo-0aca15ebbd0bd8c3.wasm sha256:e9afecfe96c99d1170d80932e00d9a7fa9bf3573493635342d6b0e5f2fbbba3f 3205 kind=1 cid=clo-0aca15ebbd0bd8c3 capc=1 argc=0 arity=65
+leaf clo-0aca15ebbd0bd8c3 0 "nth"
+leaf clo-0aca15ebbd0bd8c3 1 "\x02:eve"
+leaf clo-0aca15ebbd0bd8c3 2 "vs.core/rt-get-door"
+leaf clo-0aca15ebbd0bd8c3 3 "vs.core/rt-same?"
+leaf clo-0aca15ebbd0bd8c3 4 "vs.core/prog--get--2"
+leaf clo-0aca15ebbd0bd8c3 5 "deref"
+leaf clo-0aca15ebbd0bd8c3 6 "cohost.memory/equiv"
+leaf clo-0aca15ebbd0bd8c3 7 "\x02:validator"
+leaf clo-0aca15ebbd0bd8c3 8 "\x01java.lang.IllegalStateException"
+leaf clo-0aca15ebbd0bd8c3 9 "Invalid reference state"
+leaf clo-0aca15ebbd0bd8c3 10 "cohost.adapter/ex*"
+leaf clo-0aca15ebbd0bd8c3 11 "throw-error"
+leaf clo-0aca15ebbd0bd8c3 12 "cohost.atom/publish-claimed!"
+leaf clo-0aca15ebbd0bd8c3 13 "cohost.atom/release!"
+leaf clo-0aca15ebbd0bd8c3 14 "vs.core/rt-drop-own"
+leaf clo-0aca15ebbd0bd8c3 15 "vreset!"
+leaf clo-0aca15ebbd0bd8c3 16 "\x02:watches"
+leaf clo-0aca15ebbd0bd8c3 17 "vs.core/rt-kvec?"
+leaf clo-0aca15ebbd0bd8c3 18 "vs.core/rt-count-raw"
+leaf clo-0aca15ebbd0bd8c3 19 "vs.core/char-count"
+leaf clo-0aca15ebbd0bd8c3 20 "seq"
+leaf clo-0aca15ebbd0bd8c3 21 "first"
+leaf clo-0aca15ebbd0bd8c3 22 "vs.core/rt-lng-bits"
+leaf clo-0aca15ebbd0bd8c3 23 "vs.core/rt-nth-door"
+leaf clo-0aca15ebbd0bd8c3 24 "vs.core/prog--nth--2"
+leaf clo-0aca15ebbd0bd8c3 25 "vs.core/rt-vec-lit"
+leaf clo-0aca15ebbd0bd8c3 26 "apply"
+leaf clo-0aca15ebbd0bd8c3 27 "next"
+leaf clo-0aca15ebbd0bd8c3 28 "vs.core/num-add"
+leaf clo-0aca15ebbd0bd8c3 29 "\x02:root"
+leaf clo-0aca15ebbd0bd8c3 30 "identity"
+leaf clo-0aca15ebbd0bd8c3 31 "\x02:gate"
+leaf clo-0aca15ebbd0bd8c3 32 "\x02:open"
+leaf clo-0aca15ebbd0bd8c3 33 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.http/__form96
+source vendor/cohost/src/cohost/http.cljc
+span sha256:d3315a43c6c4886e666793fbca8f000dd70c4a86258bb3a53101cc37d785d286 135
+module meta meta.wasm sha256:13305548a42d110f0b0848ffd2be82b97e04c61d5aa983e03bfa559aec35132f 482 kind=0
+leaf meta 0 "cohost.http/cannot-open"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

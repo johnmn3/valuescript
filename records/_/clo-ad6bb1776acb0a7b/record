@@ -1,0 +1,28 @@
+vs-record 1
+name clo-ad6bb1776acb0a7b
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1ec4ff4b08eb500cd3885a243c3a0c9f284300c91d2927fc194f9426325ca18c 492
+module clo-ad6bb1776acb0a7b clo-ad6bb1776acb0a7b.wasm sha256:cc8f761cf0691e672e1fc10844b245c13a6aa0a2bf11d124023ef722cae2f6a9 1732 kind=1 cid=clo-ad6bb1776acb0a7b capc=0 argc=1 arity=65
+leaf clo-ad6bb1776acb0a7b 0 "nth"
+leaf clo-ad6bb1776acb0a7b 1 "cohost.shim/cast-fn"
+leaf clo-ad6bb1776acb0a7b 2 "symbol"
+leaf clo-ad6bb1776acb0a7b 3 "cohost.adapter/installed"
+leaf clo-ad6bb1776acb0a7b 4 "lookup-value"
+leaf clo-ad6bb1776acb0a7b 5 "deref"
+leaf clo-ad6bb1776acb0a7b 6 "\x02:intern!"
+leaf clo-ad6bb1776acb0a7b 7 "\x02:cohost.adapter/absent"
+leaf clo-ad6bb1776acb0a7b 8 "vs.core/rt-get-door"
+leaf clo-ad6bb1776acb0a7b 9 "vs.core/prog--get--3"
+leaf clo-ad6bb1776acb0a7b 10 "identical?"
+leaf clo-ad6bb1776acb0a7b 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-ad6bb1776acb0a7b 12 "vs.core/rt-kvmap-own"
+leaf clo-ad6bb1776acb0a7b 13 "ex-info"
+leaf clo-ad6bb1776acb0a7b 14 "throw-error"
+leaf clo-ad6bb1776acb0a7b 15 "contains?"
+leaf clo-ad6bb1776acb0a7b 16 "cohost: adapter provides no "
+leaf clo-ad6bb1776acb0a7b 17 "vs.core/rt-str2-door"
+leaf clo-ad6bb1776acb0a7b 18 "vs.core/prog--str--2"
+leaf clo-ad6bb1776acb0a7b 19 "\x02:capability"
+leaf clo-ad6bb1776acb0a7b 20 "\x01cohost.shim"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

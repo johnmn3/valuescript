@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/missing-ctor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ac8588546c6e805f7f73df5a9f8ad5d807cbbaef7ba1587b4449bbddcdc2dfe2 56
+module meta meta.wasm sha256:ec533f26f546d0b90d55d7f1be3cb14a9dcc14f857ad395540323a2bb4584c42 740 kind=0
+module fn fn.wasm sha256:ffd64748212126747e53e58d0f08e683a1d42960571e1641b4dbec5a2d340f47 538 kind=1 arity=65
+leaf meta 0 "cohost.shim/missing-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01missing-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c0cfd08bc27f1c28"
+leaf fn 1 "make-variadic-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

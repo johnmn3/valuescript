@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.atom/handle-reset!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1e9cd295da19b46f2538c9f1025caf936766f60a0423466887c05a7c4ffab3e2 210
+module meta meta.wasm sha256:b3168706cc987670741cd4ac908908b8df4890d6eea2c955271f6521e9cb6246 959 kind=0
+module fn fn.wasm sha256:1e0af146735cfe3b8729f084a1dbe158dfb16275cb9fe702d276f7c9b514e3da 843 kind=1 arity=66
+leaf meta 0 "cohost.atom/handle-reset!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handle-reset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reset an Eve handle: the factory's :reset-eve! where the seat\x0a   provides one, else the host core's reset!."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x01v"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:reset-eve!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-reset-door"
+leaf fn 7 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

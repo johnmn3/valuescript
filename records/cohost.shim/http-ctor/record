@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/http-ctor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b7fdc62bea7aec9a6f3ef501358560e3e9b373f1b634962ba0f0cfb4f9ddb4fe 438
+module meta meta.wasm sha256:a130035e625fd2cbe1c14b2f03a92fd3a33458780dceb5c5fd4cb0be8402a7ea 1004 kind=0
+module fn fn.wasm sha256:b1fc534729a38d51e32b07f8c08dbc464d3b72f935f1674f080e450f6effa2a5 618 kind=1 arity=67
+leaf meta 0 "cohost.shim/http-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01http-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A constructor or static entry: the layer's f when Eve's leaves are in,\x0a   else the host's own class-sym member (nil: the constructor)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01class-sym"
+leaf meta 12 "\x01member"
+leaf meta 13 "\x01f"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e084173e60c6d1be"
+leaf fn 1 "make-variadic-fn"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

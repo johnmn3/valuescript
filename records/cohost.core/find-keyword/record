@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/find-keyword
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:08a107bf67b0dc3ac2a28e5a5e463abb59441524299b0fce3a1b629e39b783a3 565
+module meta meta.wasm sha256:50deb071a0294450b3351e73da991390a2fecdcae5ec8a95e281c0122e347a33 1094 kind=0
+module fn fn.wasm sha256:a57d1f1c715bb94dde646c090ac94c18b1ac53395fa3ce946304e0114a4ea3b9 917 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8004fc7ff0ca12175a147f24dd5a81386b18cb458e305a12fb8d7b00b1c1fb41 532 kind=1 arity=66
+leaf meta 0 "cohost.core/find-keyword"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01find-keyword"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01ns"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a Keyword with the given namespace and name if one already\x0a  exists.  This function will not intern a new keyword. If the keyword\x0a  has not already been interned, it will return nil.  Do not use :\x0a  in the keyword strings, it will be added automatically."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.3"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Keyword"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01clojure.lang.Symbol"
+leaf fn 3 "cohost.shim/Keyword-find"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x01java.lang.String"
+leaf fn.1 0 "cohost.shim/Keyword-find"
+leaf fn.1 1 "lookup-value"
+inline cohost.core/keyword?
+inline cohost.core/string?
+inline cohost.core/symbol?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

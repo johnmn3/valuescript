@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/repeat
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:07a3723d82d5cb9cbe8e1f3e666613de7c17c5beabaec9547d3023cebf2463dd 240
+module meta meta.wasm sha256:a1e666f3eecebe79793ffc3c001bef979b7ed29a6c2d14fc5df276a796956a52 882 kind=0
+module fn fn.wasm sha256:076452365e855d690c7abeef7bf155d365b1d99c33d99f05143a540aa5259fe2 504 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e1c609bbe3c679e85474e0279e691973001476e6ff82a0fb9d445ace08512da3 533 kind=1 arity=66
+leaf meta 0 "cohost.core/repeat"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01repeat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01n"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a lazy (infinite!, or length n if supplied) sequence of xs."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Repeat-create"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Repeat-create"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

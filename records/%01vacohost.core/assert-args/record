@@ -1,0 +1,29 @@
+vs-record 1
+name vacohost.core/assert-args
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:b120f35754f09dc3b709b6c1b71eb0f17f93acac9486e3af494112106ecdff2f 1328 kind=1 arity=67
+leaf fn 0 "\x01do"
+leaf fn 1 "list"
+leaf fn 2 "\x01cohost.core\x00when-not"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x01throw"
+leaf fn 6 "\x01java.lang.IllegalArgumentException."
+leaf fn 7 "\x01cohost.core\x00str"
+leaf fn 8 "\x01cohost.core\x00first"
+leaf fn 9 "\x01&form"
+leaf fn 10 "concat"
+leaf fn 11 "seq"
+leaf fn 12 " requires "
+leaf fn 13 "cohost.core/next"
+leaf fn 14 " in "
+leaf fn 15 "\x01*ns*"
+leaf fn 16 ":"
+leaf fn 17 "\x02:line"
+leaf fn 18 "\x01cohost.core\x00meta"
+leaf fn 19 "\x01cohost.core\x00assert-args"
+leaf fn 20 "cohost.core/list*"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

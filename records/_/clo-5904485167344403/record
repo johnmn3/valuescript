@@ -1,0 +1,19 @@
+vs-record 1
+name clo-5904485167344403
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-5904485167344403 clo-5904485167344403.wasm sha256:0aecf84787d87b1c07867d9341c274f33f8fc47448e0c0505d579f3b1020aba2 789 kind=1 cid=clo-5904485167344403 capc=0 argc=1 arity=65
+leaf clo-5904485167344403 0 "cohost.core/list"
+leaf clo-5904485167344403 1 "lookup-value"
+leaf clo-5904485167344403 2 "\x01def"
+leaf clo-5904485167344403 3 "cohost.core/assoc"
+leaf clo-5904485167344403 4 "make-fn-value"
+leaf clo-5904485167344403 5 "\x01vacohost.core/assoc"
+leaf clo-5904485167344403 6 "make-variadic-fn"
+leaf clo-5904485167344403 7 "cons"
+leaf clo-5904485167344403 8 "make-arity-fn"
+leaf clo-5904485167344403 9 "\x02:declared"
+leaf clo-5904485167344403 10 "seq-rest"
+leaf clo-5904485167344403 11 "\x01vacohost.core/vary-meta"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

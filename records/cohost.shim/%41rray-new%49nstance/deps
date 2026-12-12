@@ -1,0 +1,16 @@
+clojure.core/array-map
+clojure.core/first
+clojure.core/next
+clojure.core/seq
+cohost.shim/to-array*
+number?
+repeat
+repeatedly
+seq
+vec
+vs.core/prog--get--2
+vs.core/prog-h-def-var!
+vs.core/rt-dbl-bits
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-var-of-fn

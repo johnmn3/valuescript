@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.atom/get-watches-atom
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:84018625945a661d1524591c46eb31a63443c3358bf12ad2cd9df38b8e584079 50
+module meta meta.wasm sha256:512cbb63d5bd1925804494a5c3d29cbd5fb5f169ebbfbd8b84ad32f336f5d153 748 kind=0
+module fn fn.wasm sha256:be774ba5f40e1941dc70d406a107929813373043859aeff5b08443cc2c04f547 596 kind=1 arity=65
+leaf meta 0 "cohost.atom/get-watches-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-watches-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:watches"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

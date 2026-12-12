@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Math-asin
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:080c81c8bf9eab78123b3d8229d5a5aca39531fa93d50ef2eeef2dab73f55f9d 57
+module value value.wasm sha256:43032d0afe00994ec03d7f5bd7292fcd5efec51916b22bcf6a39722bb8590dae 989 kind=2
+module meta meta.wasm sha256:cb6de03d9efe4bd94ebb3d8374ea180a7dbcbf282f654e4174beaf37a76a081d 486 kind=0
+leaf value 0 "cohost.shim/Math-asin"
+leaf value 1 "Math/"
+leaf value 2 "asin"
+leaf value 3 "vs.core/rt-str2-door"
+leaf value 4 "vs.core/prog--str--2"
+leaf value 5 "cohost.shim/unsupported"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01asin"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-asin"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+inline cohost.shim/unsupported-math
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

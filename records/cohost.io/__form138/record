@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form138
+source vendor/cohost/src/cohost/io.cljc
+span sha256:b4c6c9b819af7dc509c162bccebf1b2c60859d3deb3b2e6c0ede7448e0a3a67c 890
+module meta meta.wasm sha256:3bf8e1aa1e5ba7d49f899a47d5e613148995a305d18f6c20bd4590aefce086db 486 kind=0
+leaf meta 0 "cohost.io/append-text-slow!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

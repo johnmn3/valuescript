@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c80a7e7f0ca4c52c
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ab18def6014195eb0a2e058555b864f836fd66e7d9165a18aa3f6fb579c4c60a 453
+module clo-c80a7e7f0ca4c52c clo-c80a7e7f0ca4c52c.wasm sha256:85b42f2ad0d218fedc3eb1dd6705e4d7948eb57bbc125aeda7ec07e4f2bb33c6 708 kind=1 cid=clo-c80a7e7f0ca4c52c capc=1 argc=0 arity=65
+leaf clo-c80a7e7f0ca4c52c 0 "string?"
+leaf clo-c80a7e7f0ca4c52c 1 "cohost.shim/lmin"
+leaf clo-c80a7e7f0ca4c52c 2 "lookup-value"
+leaf clo-c80a7e7f0ca4c52c 3 "cohost.shim/lmax"
+leaf clo-c80a7e7f0ca4c52c 4 "cohost.shim/parse-radix"
+leaf clo-c80a7e7f0ca4c52c 5 "cohost.shim/RT-longCast"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

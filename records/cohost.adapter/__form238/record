@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form238
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:729bf024b5332c90a7c62724ea3b402fed3c7e9cd0a6d59db557e90f69f5a378 61
+module meta meta.wasm sha256:8adec85aea0e1d84d28b15bf90e39e20f36fe016c5f22b84c41d9655949fbe0f 484 kind=0
+leaf meta 0 "cohost.adapter/multifn-op"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

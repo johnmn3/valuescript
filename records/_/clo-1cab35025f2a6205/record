@@ -1,0 +1,9 @@
+vs-record 1
+name clo-1cab35025f2a6205
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-1cab35025f2a6205 clo-1cab35025f2a6205.wasm sha256:3e0ff1f953e6230f53a912d84b59afe7770120b8bd7c6054f7c18705795f8e5c 853 kind=1 cid=clo-1cab35025f2a6205 capc=2 argc=4 arity=70
+leaf clo-1cab35025f2a6205 0 "clo-09a89ee2c1725e38"
+leaf clo-1cab35025f2a6205 1 "cohost.core/some"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

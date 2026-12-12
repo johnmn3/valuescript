@@ -1,0 +1,13 @@
+vs-record 1
+name clo-34c03d27a974e4c1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b264936243309ff57507f755a6a98125b5fec442af39818c8e83b30e90d5a57b 108
+module clo-34c03d27a974e4c1 clo-34c03d27a974e4c1.wasm sha256:167345e33a2a7322f120464e7a8be0c09a5d181f48f9df25c644e9b0fb2d232a 609 kind=1 cid=clo-34c03d27a974e4c1 capc=0 argc=1 arity=65
+leaf clo-34c03d27a974e4c1 0 "\x02:state"
+leaf clo-34c03d27a974e4c1 1 "vs.core/rt-get-door"
+leaf clo-34c03d27a974e4c1 2 "vs.core/prog--get--2"
+leaf clo-34c03d27a974e4c1 3 "deref"
+leaf clo-34c03d27a974e4c1 4 "\x02:owner"
+leaf clo-34c03d27a974e4c1 5 "some?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/-trim
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:370d438c55b3d3bb07d4f732c6e5c5594cdd008d8cbf51577963941a7623ad8f 329
+module meta meta.wasm sha256:02461be2d261bd32a86204cb0e1201ed9636ebd59b5e1698a410cd40eb6cc57c 485 kind=0
+module fn fn.wasm sha256:1901030b9ee529558fc07f86b07bc1edee98629267de01a8bcb89256fbe3ea11 2006 kind=1 arity=65
+leaf meta 0 "cohost.shim/-trim"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "identity"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "clo-70dd39c8d8adfab0"
+leaf fn 8 "cohost.shim/h-char-code"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.core/rt-text-subs3"
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

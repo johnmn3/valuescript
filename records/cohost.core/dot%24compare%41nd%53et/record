@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$compareAndSet
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2534ad018cc8bb2fa23512905ca5bc3a7958e0153ec4e8890c67b9db6c567f4c 84
+module value value.wasm sha256:95153c542dac74f8f35e0f0e55694ab1ec011c136cc205d2e4613f6789880766 566 kind=2
+module meta meta.wasm sha256:cada3fcaab2ac43153c238664692febd41cd2e6f7dcd868907a268e7f078c41b 494 kind=0
+leaf value 0 "cohost.core/dot$compareAndSet"
+leaf value 1 "compareAndSet"
+leaf value 2 "cohost.shim/-compareAndSet"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$compareAndSet"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

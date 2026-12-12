@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.io/push-out!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:3ee26246f821dca2b641e1cef688eac376ff531c41e0430849dadbbffba63c54 1680
+module meta meta.wasm sha256:5f7b10064d53a6e511273a18e5f7099c4cd388064c0c6ab8399eac2f18710a50 1191 kind=0
+module fn fn.wasm sha256:23d0112bfd87fa52964a18fd5cd0e8301243192e71f61d886d5ea9d782c03140 827 kind=1 arity=65
+leaf meta 0 "cohost.io/push-out!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01push-out!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Bind cohost.core/*out* to s. If *out* is already thread-bound, set!\x0a   the existing box and remember the previous value (no new binding\x0a   frame). Otherwise push a Frame that overlays *out* on the current\x0a   bindings without PersistentHashMap.assoc. set! and get-thread-bindings\x0a   work during the body; popThreadBindings restores the previous frame\x0a   (including on throw). Used by the installed with-out-str."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "cohost.io/print-vs"
+leaf fn 2 "lookup-value"
+leaf fn 3 "aget"
+leaf fn 4 "\x01cohost.core"
+leaf fn 5 "\x01*out*"
+leaf fn 6 "ns-resolve"
+leaf fn 7 "aset"
+leaf fn 8 "identity"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "push-thread-bindings"
+inline cohost.io/out-var
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

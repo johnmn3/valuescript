@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form161
+source vendor/cohost/src/cohost/io.cljc
+span sha256:143da5ff618d4943062f3dac4fae076b6bb8137c479ab680567936ad842b903e 100
+module meta meta.wasm sha256:22bb4ec1f3bd1db0573f015f9cf287025081b118d5e7c3620864dcb99fcdc677 486 kind=0
+leaf meta 0 "cohost.io/flush-on-newline?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

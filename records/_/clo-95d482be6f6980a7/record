@@ -1,0 +1,16 @@
+vs-record 1
+name clo-95d482be6f6980a7
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:823a1cc5f2f9b71223b60a835462e3f53aae4700d5f019772f4f4f0c74b7751e 102
+module clo-95d482be6f6980a7 clo-95d482be6f6980a7.wasm sha256:f1686ff047857b66f270cd43c8799310295f3e400ef9eb7bf92ea5be736c7562 721 kind=1 cid=clo-95d482be6f6980a7 capc=0 argc=3 arity=67
+leaf clo-95d482be6f6980a7 0 "\x02:state"
+leaf clo-95d482be6f6980a7 1 "vs.core/rt-get-door"
+leaf clo-95d482be6f6980a7 2 "vs.core/prog--get--2"
+leaf clo-95d482be6f6980a7 3 "update"
+leaf clo-95d482be6f6980a7 4 "lookup-value"
+leaf clo-95d482be6f6980a7 5 "\x02:params"
+leaf clo-95d482be6f6980a7 6 "assoc"
+leaf clo-95d482be6f6980a7 7 "vs.core/num-long"
+leaf clo-95d482be6f6980a7 8 "swap!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

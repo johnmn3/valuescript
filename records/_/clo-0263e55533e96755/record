@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0263e55533e96755
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1a5f1f2d577aaa874a8bc001df2ec7c8aefa14021c88bb5c932de4599f851ad 872
+module clo-0263e55533e96755 clo-0263e55533e96755.wasm sha256:2b74e1c2cf460deb0736db626ddb64270fafcd5a4658114523a77292874ce8a9 669 kind=1 cid=clo-0263e55533e96755 capc=1 argc=1 arity=66
+leaf clo-0263e55533e96755 0 "cohost.shim/RT-find"
+leaf clo-0263e55533e96755 1 "cohost.core/dot$getValue"
+leaf clo-0263e55533e96755 2 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

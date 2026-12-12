@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b7f5665d423a6319
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:12d33e34cb0934b7b4957c9a2e2c5d4102d756ceabb8b3e8d1aa5cf8c8d77625 156
+module clo-b7f5665d423a6319 clo-b7f5665d423a6319.wasm sha256:e0d98742b14a50df21a32d0c32bcb6f36989110c351c402a31ce5c64962705ec 677 kind=1 cid=clo-b7f5665d423a6319 capc=1 argc=1 arity=66
+leaf clo-b7f5665d423a6319 0 "vector?"
+leaf clo-b7f5665d423a6319 1 "vs.core/rt-nth-door"
+leaf clo-b7f5665d423a6319 2 "vs.core/prog--nth--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,49 @@
+vs-record 1
+name cohost.thread/count-down
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a059d07e544165181609a5e43364563757a77a24f1bf691e3c7c0f617991548a 215
+module meta meta.wasm sha256:c141710f0f7b5fd0eabe4655906cf21525705b549a95d8496fa5bcd5fd0e4f10 859 kind=0
+module fn fn.wasm sha256:d01d6ab88f4f50eddf191bb5644869d47b563fc321d7ba19e25945ea59c81d26 2058 kind=1 arity=65
+leaf meta 0 "cohost.thread/count-down"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01count-down"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Decrement; at zero the latch opens for every current and future wait."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01l"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:count"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "clo-adb0ffa77f80325b"
+leaf fn 4 "swap!"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "\x02:bell"
+leaf fn 7 "cohost.adapter/installed"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:doorbell-signal"
+leaf fn 11 "\x02:cohost.adapter/absent"
+leaf fn 12 "vs.core/prog--get--3"
+leaf fn 13 "identical?"
+leaf fn 14 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "contains?"
+leaf fn 19 "cohost: adapter provides no "
+leaf fn 20 "vs.core/rt-str2-door"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "\x02:capability"
+inline cohost.adapter/doorbell-signal
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

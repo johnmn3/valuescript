@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.http/new-request-builder
+source vendor/cohost/src/cohost/http.cljc
+span sha256:d979a328bbeac4ac05037f3a53239f21dfc650e7f060714fee6d89b6595da7ad 174
+module meta meta.wasm sha256:f6b7a88dad4f2be92ef9451139a8ca8038458002f73d83f3752806414879df7f 761 kind=0
+module fn fn.wasm sha256:dea8680d1fc65aaac13b496ce7eebefe1d4f204ab4dbecc56cbdf403e6533e73 647 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:2680a493cc3a963473b90a5a4c1498299ad1f1df2a664a7113b700b6e7f33a61 687 kind=1 arity=65
+leaf meta 0 "cohost.http/new-request-builder"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01new-request-builder"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01uri"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost/kind"
+leaf fn 1 "\x02:uri"
+leaf fn 2 "\x02:method"
+leaf fn 3 "\x02:headers"
+leaf fn 4 "\x02:publisher"
+leaf fn 5 "\x02:opts"
+leaf fn 6 "\x02:cohost.http/request-builder"
+leaf fn 7 "GET"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "zipmap"
+leaf fn.1 0 "\x02:cohost/kind"
+leaf fn.1 1 "\x02:uri"
+leaf fn.1 2 "\x02:method"
+leaf fn.1 3 "\x02:headers"
+leaf fn.1 4 "\x02:publisher"
+leaf fn.1 5 "\x02:opts"
+leaf fn.1 6 "\x02:cohost.http/request-builder"
+leaf fn.1 7 "GET"
+leaf fn.1 8 "vs.core/rt-kvmap-own"
+leaf fn.1 9 "zipmap"
+leaf fn.1 10 "assoc"
+inline cohost.http/new-request-builder
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-DELETE
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d62e5651d06139a3db933f50d2304dd4bca199909e50af7a56aafeb40f53169f 108
+module value value.wasm sha256:a39d38ad12d0cacf178789e93a09da587d13fb9c13e4a987bc12eca5f49abad5 670 kind=2
+module meta meta.wasm sha256:95cbb5286b045c310cc68e4f3447c73592818cb4141e4767c2b5e8e7fb95bd8e 484 kind=0
+leaf value 0 "cohost.shim/-DELETE"
+leaf value 1 "DELETE"
+leaf value 2 "\x02:cohost.http/request-builder"
+leaf value 3 "clo-b8e29b0f74af414d"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-DELETE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/rb-method
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

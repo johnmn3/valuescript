@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-POST
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:af6c51658590f0523dcf98c2b02728d1dab4799af337446e1a75c730bee13af1 102
+module value value.wasm sha256:f86c17735dd89f7ae187eff309ae46a86613e1bf688e741e669638dd3b21c858 652 kind=2
+module meta meta.wasm sha256:c346c1b4804e34a50ca97235c03dbf194b24163e51730e197e22dc0120c7d1d4 482 kind=0
+leaf value 0 "cohost.shim/-POST"
+leaf value 1 "POST"
+leaf value 2 "\x02:cohost.http/request-builder"
+leaf value 3 "clo-0a22dbda422d0b53"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-POST"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/rb-method
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

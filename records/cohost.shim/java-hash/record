@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.shim/java-hash
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bc530e8f6b87b7f0721495cc5945e5b02ce24171a30b730e0f00bc95ee5e23df 327
+module meta meta.wasm sha256:dde51e69ffbe5d348ee29f7965092025c7119f3ae805b4871081a5fd73917241 906 kind=0
+module value value.wasm sha256:538e1fc082471be17e106b4025c08a86d38334b159eada845adeb706975653ab 516 kind=2
+module meta.1 meta.1.wasm sha256:553aa8f284c658e90562198bb43e7d01488f4a4b105a23cc320f228ae23e9506 694 kind=0
+module fn fn.wasm sha256:3a54b03fdf7de47c09b168467a185453a93e18e177ae1bf99aee61ec6763e219 2890 kind=1 arity=65
+leaf meta 0 "cohost.shim/java-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Object.hashCode for %h: String's and Long's exactly, else the host's hash."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.shim/java-hash"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/java-hash"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01java-hash"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "clo-910d6ef17d852e6f"
+leaf fn 2 "reduce"
+leaf fn 3 "vs.core/num-integer?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "hash"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-bnot"
+inline cohost.shim/wrap32
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

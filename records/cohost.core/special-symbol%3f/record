@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/special-symbol?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c3d4848904c5caa10d5a642a03b8f79a02251726cf3c6dfffa86a763b951b76 188
+module meta meta.wasm sha256:3dd51d00b2a708826cc81263957489a2cc3928d6c9f657637c795e3509aba98c 855 kind=0
+module fn fn.wasm sha256:62dafe10f8b9bd6e67ce81b2ea589c958e853d14b94de3e43a4141f5a1bb9110 517 kind=1 arity=65
+leaf meta 0 "cohost.core/special-symbol?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01special-symbol?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns true if s names a special form"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Compiler-specials"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/RT-contains"
+inline cohost.core/contains?
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

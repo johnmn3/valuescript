@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/TimestampVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c9514055589edf6435d9f19312f8a43211d6fdb59bf345e71c591d9ae4681d00 125
+module value value.wasm sha256:6d3db79ddffc29ad4e6f2791c4b87c00cd306c9f614fd8c98b21c0d008796aa1 494 kind=2
+module meta meta.wasm sha256:d2ef1b7c22850fbeeb26afe8069a4f28cb70c41ee2a03d1eaf873edc64289d4e 489 kind=0
+module meta.1 meta.1.wasm sha256:aca0d0ae8ffd9ab63af09775ac5046e92d64c2a05972f7a821c47a06174eb64c 763 kind=0
+leaf value 0 "cohost.shim/TimestampVal"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/TimestampVal"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "cohost.shim/TimestampVal--vs-mat"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01TimestampVal--vs-mat"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01s__vsrec"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+inline cohost.shim/TimestampVal--vs-new
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

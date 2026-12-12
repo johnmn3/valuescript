@@ -1,0 +1,19 @@
+vs-record 1
+name clo-9c0105735ba0d51e
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ca1d3f19e5c8d63616f63f9c08089e7922fda5e3c5d0b473f874ee4a3025d774 362
+module clo-9c0105735ba0d51e clo-9c0105735ba0d51e.wasm sha256:a0158c441969e66ab8126aedc96f9d2c7aed875fe0c48023bd7e4ecf4174c996 990 kind=1 cid=clo-9c0105735ba0d51e capc=1 argc=1 arity=66
+leaf clo-9c0105735ba0d51e 0 "\x02:millis"
+leaf clo-9c0105735ba0d51e 1 "vs.core/rt-get-door"
+leaf clo-9c0105735ba0d51e 2 "vs.core/prog--get--2"
+leaf clo-9c0105735ba0d51e 3 "vs.core/num-rem"
+leaf clo-9c0105735ba0d51e 4 "vs.core/num-neg?"
+leaf clo-9c0105735ba0d51e 5 "vs.core/num-quot"
+leaf clo-9c0105735ba0d51e 6 "vs.core/num-dec"
+leaf clo-9c0105735ba0d51e 7 "vs.core/num-mul"
+leaf clo-9c0105735ba0d51e 8 "vs.core/num-sub"
+leaf clo-9c0105735ba0d51e 9 "\x02:nanos"
+leaf clo-9c0105735ba0d51e 10 "vs.core/num-add"
+leaf clo-9c0105735ba0d51e 11 "assoc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/partition-all
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ad1f4ff91e0362d826296bd60d439122c01f2f547c1645d02493ff3f38fb2d84 935
+module meta meta.wasm sha256:9b6643dbf86364377872d21271b1a2daaf718ca0d85969c711bcb8a4ca9c7058 1032 kind=0
+module fn fn.wasm sha256:1c2c08ea756d2d08df2d1a776f8a3b97f739f8b603d3da2511305146950a1b92 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:31386309a1305816017ac609b196faa93bc553487bfdd702f3d175e5f74b04b2 485 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:5a471efba5c320c3e003c1a2a5fedb3b275f475e971c9e2a50179a5571434c1a 671 kind=1 arity=67
+leaf meta 0 "cohost.core/partition-all"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01partition-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01step"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a lazy sequence of lists like partition, but may include\x0a  partitions with fewer than n items at the end.  Returns a stateful\x0a  transducer when no collection is provided."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.2"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-37d5e98170d9f8cd"
+leaf fn.1 0 "cohost.core/partition-all"
+leaf fn.2 0 "cohost.shim/new-LazySeq"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "clo-e5c5b694305b7249"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

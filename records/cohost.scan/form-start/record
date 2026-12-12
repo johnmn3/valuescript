@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.scan/form-start
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:39d069502cd99ed30a052f9e265520d40e0fca6864e98c4f30029c67b83c0df3 490
+module meta meta.wasm sha256:a7a64945ca848be344046ace8ed4bc90f6965eaf38c586486222896de4575d94 990 kind=0
+module fn fn.wasm sha256:4e51cd9378e8531f2fa08f3246630705fb35803f0b510ba158ceb358ef014d6b 4762 kind=1 arity=66
+leaf meta 0 "cohost.scan/form-start"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-start"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "text, n (0-based) -> the [line column] (both 1-based) at which text's\x0a   nth top-level form starts, or nil when text has fewer forms: the\x0a   position a reader failing at that form reports."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01text"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "cohost.scan/top-extents"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "\x04\x0a"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-le"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-lt"
+inline cohost.scan/line-of
+inline cohost.scan/line-starts
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

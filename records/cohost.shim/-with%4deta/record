@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.shim/-withMeta
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4e73ed00e7928a6f4696a33b87fc35cf25cffad162437e336c74636b6152cf34 1052
+module meta meta.wasm sha256:403adbe294f7e65ea88fc11ef20cb289493c828205146bea8e18c0d2ac18d7fd 489 kind=0
+module fn fn.wasm sha256:973288cea6195ad4fa75fca79eb45aacf47dcf5eb2c2e537a1f3173228c74580 3202 kind=1 arity=66
+leaf meta 0 "cohost.shim/-withMeta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.atom/apply-meta!"
+leaf fn 7 "with-meta"
+leaf fn 8 "cohost.shim/h-sorted?"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:cohost.memory/transient"
+leaf fn 11 "\x02:memory/state"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:sealed"
+leaf fn 14 "Transient used after persistent! call"
+leaf fn 15 "\x02:type"
+leaf fn 16 "\x02:cohost.memory/transient-sealed"
+leaf fn 17 "zipmap"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "\x02:memory/scope"
+leaf fn 21 "\x02:closed"
+leaf fn 22 "Transient used outside its scope"
+leaf fn 23 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 24 "vs.core/rt-win-open"
+leaf fn 25 "vs.core/rt-win-q1"
+leaf fn 26 "vs.core/rt-win-q2"
+leaf fn 27 "assoc"
+leaf fn 28 "\x02:meta"
+leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 30 "cohost.memory/hosting"
+leaf fn 31 "\x02:value?"
+leaf fn 32 "boolean"
+leaf fn 33 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 34 "\x02:cohost.memory/no-hosting"
+leaf fn 35 "\x02:op"
+leaf fn 36 "\x02:with-meta"
+leaf fn 37 "vs.core/rt-kvmap-own"
+inline cohost.atom/atom-value?
+inline cohost.atom/with-meta-atom
+inline cohost.memory/eve-backed?
+inline cohost.memory/t-with-meta
+inline cohost.memory/with-meta*
+inline cohost.shim/transient-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

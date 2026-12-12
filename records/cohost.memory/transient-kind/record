@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.memory/transient-kind
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:536f128303225e8542063e3a64ed00b04cb4fd0680dd68ff1e596faf0b7e9aa7 129
+module meta meta.wasm sha256:ffcdf86e5026b989047259e8b12f04f129b085438b1b36797cea96c65a96cc73 876 kind=0
+module fn fn.wasm sha256:b63a5bbbebeeed8dbf642d36fc8de013372a2f6a5030cd5fb28633c2e6d3df1a 536 kind=1 arity=65
+leaf meta 0 "cohost.memory/transient-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The collection kind of a layer guarded transient\x0a   (:vector/:map/:set/:list)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/kind"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

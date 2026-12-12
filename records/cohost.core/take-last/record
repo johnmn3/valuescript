@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/take-last
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cfc3afcf52e6a4b87f3468a79c734b09051162da3b99255f0c65af0281320c1b 340
+module meta meta.wasm sha256:2a432b1c12647860a258b76bcbd29dd8041cd39be7b54982de24c65df10856c5 960 kind=0
+module fn fn.wasm sha256:c19fd56af58cd98507fe06e343aabd08a378c5009ebbfa86e61bb675f94f758c 818 kind=1 arity=66
+leaf meta 0 "cohost.core/take-last"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01take-last"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a seq of the last n items in coll.  Depending on the type\x0a  of coll may be no better than linear time.  For vectors, see also subvec."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.1"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/seq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/drop"
+leaf fn 3 "cohost.core/next"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form105
+source vendor/cohost/src/cohost/io.cljc
+span sha256:af160241ca3168d7f740dfeb8c16b6f7c188fcefc50b3738a39e52d4e4c032a9 140
+module meta meta.wasm sha256:948f1e7ea23148fbacd66750a3f50c4ae9d3f0fde091a01ca9b200c4c087a58b 484 kind=0
+leaf meta 0 "cohost.io/buffered-reader"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

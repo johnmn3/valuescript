@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/Charset-forName
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e6b53d1ceb5d33902012edbce29d6324e395ba13ffacfe52853af91f01300d6d 182
+module meta meta.wasm sha256:0adfcbd9ee0f6a049c9e950b0905fb7006b1a392a82ca8ad752f4149a8aa4968 495 kind=0
+module fn fn.wasm sha256:7c72ef1cf18a85d30d8ca581a56c3d4f6ab45fa9091d24696680f7373db856ff 1777 kind=1 arity=65
+leaf meta 0 "cohost.shim/Charset-forName"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "string?"
+leaf fn 1 "cohost.shim/charset-aliases"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.shim/h-lower-case"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/prog-h-vs-type"
+leaf fn 7 "cohost.shim/Charset"
+leaf fn 8 "vs.core/prog-h-type-key"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x02:name"
+leaf fn 11 "cohost.shim/Charset--vs-shape"
+leaf fn 12 "\x02:vs-lay-924302300"
+leaf fn 13 "vs.core/rt-struct-alloc-t"
+leaf fn 14 "vs.core/rt-struct-set-mut"
+leaf fn 15 "\x01java.io.UnsupportedEncodingException"
+leaf fn 16 "str"
+leaf fn 17 "cohost.adapter/ex*"
+leaf fn 18 "throw-error"
+inline cohost.shim/->Charset
+inline cohost.shim/charset-canonical
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

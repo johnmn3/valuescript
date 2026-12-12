@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/lock-release!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2f8d6f49538ff6476219fa1d6f47b8be7b6480503f583c057758347b83e879c4 323
+module meta meta.wasm sha256:5641e0cee52f8226f5f23d4a6ab0532ece9038d7643a166aac53481638e6b31c 802 kind=0
+module fn fn.wasm sha256:6495642a6accab552bc590ca2c5c51622fd4b0b822331d42d93293b6c3b214bf 1165 kind=1 arity=65
+leaf meta 0 "cohost.shim/lock-release!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lock-release!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "cohost.shim/Thread-currentThread"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:owner"
+leaf fn 7 "identical?"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "clo-c09707c3b8dce0c6"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 13 "\x01java.lang.IllegalMonitorStateException"
+leaf fn 14 "current thread does not hold the lock"
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

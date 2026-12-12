@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.memory/make-list
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:4f8022d9447108fc1f2e721b07c2872640b37b9bcdfd9aa5a23f96b3030a7bd3 129
+module meta meta.wasm sha256:75271b63c7e8b2cb7ad5f003013cbafe8ace6030c22c88854e3ebb79aacba5e1 844 kind=0
+module fn fn.wasm sha256:9a8a685e89e58f23118f60d9c39cda03067ec3e3bcad5296974c4beda06ed455 1055 kind=1 arity=65
+leaf meta 0 "cohost.memory/make-list"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-list"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An Eve-backed list holding coll's elements, in order."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:constructors"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "\x02:list"
+inline cohost.memory/host-fn*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

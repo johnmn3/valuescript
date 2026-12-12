@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/-followRedirects
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3bb7ce5512caf767868ebfa6e08c7eb7c0fe6712d27e4f6ab8339157586619dd 263
+module value value.wasm sha256:75cd137274bcf66dac97e37e4a69b09c652e345717926f04f011864ec585faeb 749 kind=2
+module meta meta.wasm sha256:2f5674e1c838ea19b35434d0bf28518262e82680dfc10dbc3864cb7ba2b76253 493 kind=0
+leaf value 0 "cohost.shim/-followRedirects"
+leaf value 1 "followRedirects"
+leaf value 2 "\x02:cohost.http/client-builder"
+leaf value 3 "clo-013a1bca07b30d73"
+leaf value 4 "\x02:cohost.http/client"
+leaf value 5 "clo-3e955eb861d90426"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-followRedirects"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/client-builder-set
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

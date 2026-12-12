@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d7107f6c5a40fcbe
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:13340875c083ed3e06f1a476d1fd04d8fab66716b2a5dea0e1e89729d1ea4f25 152
+module clo-d7107f6c5a40fcbe clo-d7107f6c5a40fcbe.wasm sha256:bfcf6b98305743aef013c9c53b4ced2cf1bdc9780e4370a655f7b741717d2874 591 kind=1 cid=clo-d7107f6c5a40fcbe capc=0 argc=2 arity=66
+leaf clo-d7107f6c5a40fcbe 0 "seq"
+leaf clo-d7107f6c5a40fcbe 1 "concat"
+leaf clo-d7107f6c5a40fcbe 2 "\x02:cohost.shim/chunk"
+leaf clo-d7107f6c5a40fcbe 3 "\x02:cohost.shim/more"
+leaf clo-d7107f6c5a40fcbe 4 "vs.core/rt-kvmap-own"
+leaf clo-d7107f6c5a40fcbe 5 "with-meta"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

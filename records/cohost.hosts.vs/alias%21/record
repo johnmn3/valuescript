@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.hosts.vs/alias!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:b9b9a8e4c9d9d22e7622efa285e92eec896905346d79cbd1a0478a82f9a9efe4 99
+module meta meta.wasm sha256:ddbf56e2d5582ef0ef21bd22b8fa404973156138a691b5ea7d4d0226dca66b3e 831 kind=0
+module fn fn.wasm sha256:175f1845248d529fe7f0a977a717ddbf21ac4eb539aa918198404add856d6b13 607 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/alias!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alias!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01into-ns"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01target"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e48d950d1e2030ea"
+leaf fn 1 "cohost.hosts.vs/with-ns"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

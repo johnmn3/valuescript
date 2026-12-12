@@ -1,0 +1,23 @@
+vs-record 1
+name clo-87da07355135966d
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
+module clo-87da07355135966d clo-87da07355135966d.wasm sha256:d591a09c99ce3f5bce419b02f64672f4a9f89608c62ab980ce9064450fbc1228 1478 kind=1 cid=clo-87da07355135966d capc=2 argc=1 arity=67
+leaf clo-87da07355135966d 0 "cohost.shim/e-parts"
+leaf clo-87da07355135966d 1 "nth"
+leaf clo-87da07355135966d 2 "vs.core/num-pos?"
+leaf clo-87da07355135966d 3 "#"
+leaf clo-87da07355135966d 4 "contains?"
+leaf clo-87da07355135966d 5 "."
+leaf clo-87da07355135966d 6 "e"
+leaf clo-87da07355135966d 7 "vs.core/num-neg?"
+leaf clo-87da07355135966d 8 "-"
+leaf clo-87da07355135966d 9 "+"
+leaf clo-87da07355135966d 10 "vs.core/num-sub"
+leaf clo-87da07355135966d 11 "vs.core/num-lt"
+leaf clo-87da07355135966d 12 "0"
+leaf clo-87da07355135966d 13 "vs.core/rt-str2-door"
+leaf clo-87da07355135966d 14 "vs.core/prog--str--2"
+leaf clo-87da07355135966d 15 "str"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

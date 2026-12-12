@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.scan/__form5
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:6dce071c77a89781cfb094d11a8fb74d39bf0086b3aab84f33f68134ac6a8415 260
+module meta meta.wasm sha256:8264d5a3db2b75755881cdeff7fbeb6780f8ffaefc78593a51e1ff3395c1b640 481 kind=0
+leaf meta 0 "cohost.scan/string-end"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

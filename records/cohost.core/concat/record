@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/concat
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:72c0f70eef3acf5003ef4ac5ba5fe4927e36149d305fc4d6c72cb5d6b4a5caa8 817
+module meta meta.wasm sha256:9ce668889cd4ad8303ea763e405a5bc5641a6a2abffede32e6e2874e5c183886 934 kind=0
+module fn fn.wasm sha256:6435595970c3551c18521af4ec29ca757685beed06b92f4ddca9258d177c1b22 583 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:7b751c4f7517e2ac2e88b6b07d98f409818bb2c270e15d2b71ed225164c3abf9 591 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:98ce44735d6fc50813f331e41401db3a34dd993b6b691df2c1c798be119a5a81 620 kind=1 arity=66
+leaf meta 0 "cohost.core/concat"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01concat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01zs"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Returns a lazy seq representing the concatenation of the elements in the supplied colls."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "\x02:static"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/new-LazySeq"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-b754c49fa0ba2bec"
+leaf fn.1 0 "cohost.shim/new-LazySeq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "clo-c401ac970222b3df"
+leaf fn.2 0 "cohost.shim/new-LazySeq"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "clo-a965ca13119ef6f8"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

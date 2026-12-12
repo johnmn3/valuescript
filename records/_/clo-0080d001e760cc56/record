@@ -1,0 +1,23 @@
+vs-record 1
+name clo-0080d001e760cc56
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+module clo-0080d001e760cc56 clo-0080d001e760cc56.wasm sha256:6a3de4c4379eee251ca1e162c149707fdf071b6362c3570240341bf3acfb3eb0 1151 kind=1 cid=clo-0080d001e760cc56 capc=3 argc=0 arity=67
+leaf clo-0080d001e760cc56 0 "cohost.core/map"
+leaf clo-0080d001e760cc56 1 "lookup-value"
+leaf clo-0080d001e760cc56 2 "cohost.core/seq"
+leaf clo-0080d001e760cc56 3 "cohost.core/conj"
+leaf clo-0080d001e760cc56 4 "cohost.core/identity"
+leaf clo-0080d001e760cc56 5 "make-fn-value"
+leaf clo-0080d001e760cc56 6 "cohost.core/every?"
+leaf clo-0080d001e760cc56 7 "cohost.core/first"
+leaf clo-0080d001e760cc56 8 "cohost.core/interleave"
+leaf clo-0080d001e760cc56 9 "\x01vacohost.core/interleave"
+leaf clo-0080d001e760cc56 10 "make-variadic-fn"
+leaf clo-0080d001e760cc56 11 "cons"
+leaf clo-0080d001e760cc56 12 "make-arity-fn"
+leaf clo-0080d001e760cc56 13 "cohost.core/rest"
+leaf clo-0080d001e760cc56 14 "cohost.core/apply"
+leaf clo-0080d001e760cc56 15 "cohost.core/concat"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

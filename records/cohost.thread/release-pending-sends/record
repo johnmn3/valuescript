@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.thread/release-pending-sends
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:bcf230ffd7061ee5a80d883d5bfb66f84f26ae632930ba2409cecc3f443a0b4d 345
+module meta meta.wasm sha256:3fc14a457eb57e7426dd57fcbe710a86b299eb5c307a52ab677b46ab51430c13 958 kind=0
+module fn fn.wasm sha256:da6ffe81f34dbc00b2e59f1d3cb449078c2ef7dca17714eda681ae9347468530 2238 kind=1 arity=64
+leaf meta 0 "cohost.thread/release-pending-sends"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01release-pending-sends"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.lang.Agent/releasePendingSends and core's\x0a   release-pending-sends: flush the sends the running action has held;\x0a   the count flushed (0 outside an action)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/*pending-sends*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-reset-door"
+leaf fn 4 "vs.core/prog--reset!--2"
+leaf fn 5 "vs.core/rt-kvec?"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "\x02:ag"
+leaf fn 14 "vs.core/rt-get-door"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "\x02:queue"
+leaf fn 20 "cohost.thread/q-conj"
+leaf fn 21 "make-fn-value"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 23 "cohost.thread/kick!"
+leaf fn 24 "next"
+leaf fn 25 "vs.core/num-add"
+inline cohost.thread/release-held!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

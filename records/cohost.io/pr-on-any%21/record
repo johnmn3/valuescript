@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.io/pr-on-any!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:b0dc4e94da793ef18fc840e9ae37b21f7b1ce5a669ac666dd81a47598a1de6d9 745
+module meta meta.wasm sha256:57a59dc91f4d8c57caf9ff13a1df1af1afd73e36924959fe74e711f9b67cdcdb 1052 kind=0
+module fn fn.wasm sha256:e882c00825bfe10e9fa21ab63bcdd6ad82c388a47bee6b1519a945a4d277a315 454 kind=1 arity=66
+leaf meta 0 "cohost.io/pr-on-any!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pr-on-any!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Host pr-on of x onto an already-read writer w. Print flags are\x0a   snapshotted once per binding frame (not per nested value). A\x0a   binding inside print-method / print-sequential changes the frame,\x0a   so the next call sees the new values. *out* is not reread."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01w"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a2e03ebdde461b2f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7ca223a4abada8ba0b707c39abb8bc48224e236613953f64e2e33f500c11e793 278
+module clo-a2e03ebdde461b2f clo-a2e03ebdde461b2f.wasm sha256:0b5153406eed992470b049717024257d6d3670d21740b6b4a4baabbb52759e6d 723 kind=1 cid=clo-a2e03ebdde461b2f capc=0 argc=2 arity=66
+leaf clo-a2e03ebdde461b2f 0 "vs.core/rt-win-open"
+leaf clo-a2e03ebdde461b2f 1 "vs.core/rt-win-q1"
+leaf clo-a2e03ebdde461b2f 2 "vs.core/rt-win-q2"
+leaf clo-a2e03ebdde461b2f 3 "\x02:state"
+leaf clo-a2e03ebdde461b2f 4 "vs.core/rt-get-door"
+leaf clo-a2e03ebdde461b2f 5 "vs.core/prog--get--2"
+leaf clo-a2e03ebdde461b2f 6 "conj"
+leaf clo-a2e03ebdde461b2f 7 "lookup-value"
+leaf clo-a2e03ebdde461b2f 8 "vs.core/prog-h-state-swap-stmt3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

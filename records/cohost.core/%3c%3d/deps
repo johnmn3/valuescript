@@ -1,0 +1,13 @@
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/seq
+cohost.core/<=
+cohost.core/first
+cohost.core/next
+cohost.shim/Numbers-lte
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

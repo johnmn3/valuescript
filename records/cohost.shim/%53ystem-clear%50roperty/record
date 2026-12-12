@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/System-clearProperty
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0c7b6bc9e093bdd7162e5ec0f3461379a3ad729ad5da3683aae07a242ca6f413 139
+module meta meta.wasm sha256:ff62d5bb2ecc2494912b94d814659122f9df5fa87f633603b37c0c668f3c6b2d 500 kind=0
+module fn fn.wasm sha256:1c8ee70a192999ba44d552829dec0564bc5d193e00402f65424bc2463782dcc8 753 kind=1 arity=65
+leaf meta 0 "cohost.shim/System-clearProperty"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/system-properties"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "dissoc"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

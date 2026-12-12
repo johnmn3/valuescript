@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form172
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:51103fe1784f79f5281642349bdbda0a12206a37d57e4647fbfd877ec4eda0db 60
+module meta meta.wasm sha256:baf1e87fbd882f98522167247dba8c676f848f30bfc25f060b26ecd4f11e22f4 483 kind=0
+leaf meta 0 "cohost.adapter/io-write!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.memory/with-meta*
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:92b8cb4bbc8f0d421cf4e5b6322b160e16542b9587eeb89c0a904d71923c9e50 331
+module meta meta.wasm sha256:1e24a8caa1e74bc60e60c954ccd862e1b02a80e7314dc591eef7bd20d1728a33 1029 kind=0
+module fn fn.wasm sha256:fb5910d16f5631f71149ed2778ba56d402f349c7600e2ec2a8eaa1f913924d2f 1319 kind=1 arity=66
+leaf meta 0 "cohost.memory/with-meta*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-meta*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x carrying meta m, at the seam: an Eve-backed value goes\x0a   through the hosting (a wrapper is minted when m is non-nil\x0a   and x is bare; the wrapper's own withMeta answers after);\x0a   any other value takes the host's with-meta."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01m"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:value?"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "boolean"
+leaf fn 7 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 8 "\x02:type"
+leaf fn 9 "\x02:cohost.memory/no-hosting"
+leaf fn 10 "\x02:op"
+leaf fn 11 "\x02:with-meta"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "with-meta"
+inline cohost.memory/eve-backed?
+inline cohost.memory/host-fn*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

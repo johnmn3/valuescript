@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/-group
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1bd12cf4865227211ff60e69c1fe9a3eb4b6e695bfccbfc0579b3bfef5ca59d8 61
+module meta meta.wasm sha256:fe56236a5c38a28475ae59fff37bf859bfebfe56992ad346d1ec2145fb4611df 486 kind=0
+module fn fn.wasm sha256:51ed8df07f51c1e40c912d22601cef65a208968b21fe7d5af13e979495658a97 448 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:29a167ddce16a619ecdb3bff1386510c7a8dd0f74e896723fd0c49c24b04adc2 2031 kind=1 arity=66
+leaf meta 0 "cohost.shim/-group"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/m-group"
+leaf fn.1 0 "string?"
+leaf fn.1 1 "\x02:re"
+leaf fn.1 2 "vs.core/rt-get-door"
+leaf fn.1 3 "vs.core/prog--get--2"
+leaf fn.1 4 "cohost.shim/group-names"
+leaf fn.1 5 "\x01java.lang.IllegalArgumentException"
+leaf fn.1 6 "No group with name <"
+leaf fn.1 7 ">"
+leaf fn.1 8 "str"
+leaf fn.1 9 "cohost.adapter/ex*"
+leaf fn.1 10 "throw-error"
+leaf fn.1 11 "\x02:state"
+leaf fn.1 12 "deref"
+leaf fn.1 13 "\x02:m"
+leaf fn.1 14 "\x01java.lang.IllegalStateException"
+leaf fn.1 15 "No match found"
+leaf fn.1 16 "vs.core/rt-lng-bits"
+leaf fn.1 17 "vs.core/rt-nth-door"
+leaf fn.1 18 "vs.core/prog--nth--2"
+leaf fn.1 19 "force"
+leaf fn.1 20 "vs.core/num-lt"
+leaf fn.1 21 "vs.core/rt-count-raw"
+leaf fn.1 22 "vs.core/char-count"
+leaf fn.1 23 "\x01java.lang.IndexOutOfBoundsException"
+leaf fn.1 24 "No group "
+leaf fn.1 25 "vs.core/rt-str2-door"
+leaf fn.1 26 "vs.core/prog--str--2"
+inline cohost.shim/m-group
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

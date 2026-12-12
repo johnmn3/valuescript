@@ -1,0 +1,14 @@
+vs-record 1
+name clo-46c999cf18f8d12e
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:efda85936a0fb72bcd6987c070138c1b193e4df4f7825d3fb97a6272dfea7793 244
+module clo-46c999cf18f8d12e clo-46c999cf18f8d12e.wasm sha256:025b32605f70195cbe6eed2cad877ed52e258b2426b0802c345b2444d7bd580b 1151 kind=1 cid=clo-46c999cf18f8d12e capc=1 argc=1 arity=66
+leaf clo-46c999cf18f8d12e 0 "nth"
+leaf clo-46c999cf18f8d12e 1 "vs.core/rt-count-raw"
+leaf clo-46c999cf18f8d12e 2 "vs.core/char-count"
+leaf clo-46c999cf18f8d12e 3 "vs.core/rt-lng-bits"
+leaf clo-46c999cf18f8d12e 4 "vs.core/num-sub"
+leaf clo-46c999cf18f8d12e 5 "vs.core/rt-text-subs2"
+leaf clo-46c999cf18f8d12e 6 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/map->Matcher
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bd146007d7bae48cd9c540fa588f09b0b6541ba3baec7c44c0d4b3f86b493b70 123
+order 1000000
+module fn fn.wasm sha256:ee95cc77455d7193094b5943593527f37e46758a868bc15868c35d53b1030b5e 810 kind=1 arity=65
+leaf fn 0 "\x02:re"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "cohost.shim/Matcher--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay-1349688210"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

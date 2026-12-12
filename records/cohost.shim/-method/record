@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/-method
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fe7c09704568d577a0caef9829315a37c156b6dc0b1ea0e2137ac6d0c524a8cc 181
+module value value.wasm sha256:28e23ea8802b10381dbb764700a046403cb550663503b683eb27dea0fe243f0c 747 kind=2
+module meta meta.wasm sha256:8fa56068a0b3e65ff2ac6c4177d50744024b48c9dee034320df000c75eaf0c02 484 kind=0
+leaf value 0 "cohost.shim/-method"
+leaf value 1 "method"
+leaf value 2 "\x02:cohost.http/request-builder"
+leaf value 3 "clo-c44d59a086d706f1"
+leaf value 4 "\x02:cohost.http/request"
+leaf value 5 "clo-68f1d49231c2036b"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-method"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/rb-method
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

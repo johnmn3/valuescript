@@ -1,0 +1,37 @@
+vs-record 1
+name clo-0dafbde90484fe27
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:da4cb8d036a404a0d86b6b039262949b6d6f5f110ad33c3dc8c69d35631e0561 480
+module clo-0dafbde90484fe27 clo-0dafbde90484fe27.wasm sha256:32d49d3a85dd25e47a8a7f1a147644aca86903d553989dbba2015c0e8575a349 3026 kind=1 cid=clo-0dafbde90484fe27 capc=1 argc=1 arity=66
+leaf clo-0dafbde90484fe27 0 "\x01java.lang.NullPointerException"
+leaf clo-0dafbde90484fe27 1 "Cannot invoke \""
+leaf clo-0dafbde90484fe27 2 "flush"
+leaf clo-0dafbde90484fe27 3 "()\" because the target is null"
+leaf clo-0dafbde90484fe27 4 "str"
+leaf clo-0dafbde90484fe27 5 "cohost.adapter/ex*"
+leaf clo-0dafbde90484fe27 6 "throw-error"
+leaf clo-0dafbde90484fe27 7 "cohost.io/writer-kinds"
+leaf clo-0dafbde90484fe27 8 "lookup-value"
+leaf clo-0dafbde90484fe27 9 "vs.core/prog-h-vs-type"
+leaf clo-0dafbde90484fe27 10 "cohost.io/FileValue"
+leaf clo-0dafbde90484fe27 11 "vs.core/prog-h-type-key"
+leaf clo-0dafbde90484fe27 12 "vs.core/num-equals"
+leaf clo-0dafbde90484fe27 13 "\x02:cohost.io/file"
+leaf clo-0dafbde90484fe27 14 "cohost.io/InputStreamValue"
+leaf clo-0dafbde90484fe27 15 "cohost.io/BufferedInputStreamValue"
+leaf clo-0dafbde90484fe27 16 "cohost.io/OutputStreamValue"
+leaf clo-0dafbde90484fe27 17 "cohost.io/BufferedOutputStreamValue"
+leaf clo-0dafbde90484fe27 18 "cohost.io/ReaderValue"
+leaf clo-0dafbde90484fe27 19 "cohost.io/BufferedReaderValue"
+leaf clo-0dafbde90484fe27 20 "cohost.io/WriterValue"
+leaf clo-0dafbde90484fe27 21 "cohost.io/BufferedWriterValue"
+leaf clo-0dafbde90484fe27 22 "cohost.io/ServerSocketValue"
+leaf clo-0dafbde90484fe27 23 "cohost.io/SocketValue"
+leaf clo-0dafbde90484fe27 24 "\x02:cohost/kind"
+leaf clo-0dafbde90484fe27 25 "vs.core/rt-get-door"
+leaf clo-0dafbde90484fe27 26 "vs.core/prog--get--2"
+leaf clo-0dafbde90484fe27 27 "\x02:kind"
+leaf clo-0dafbde90484fe27 28 "contains?"
+leaf clo-0dafbde90484fe27 29 "cohost.io/flush-writer!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.sql/rollback!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:0bbb5185973bbd0e49ef4034834a497e6f5a542c511e1bcf49b58df2604a772b 105
+module meta meta.wasm sha256:7b5385d45ba5b1e2809a9ca8bb722ba6fa2c2acfc88be667ed50fd317cbc995f 760 kind=0
+module fn fn.wasm sha256:4f8b180428df3f6639d5b3cef2b83a339edf211a627c0fa323f06058d8ba662f 862 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.sql/rollback!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rollback!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01_"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:auto-commit?"
+leaf fn 5 "ROLLBACK"
+leaf fn 6 "cohost.sql/exec"
+leaf fn 7 "BEGIN"
+inline cohost.sql/auto-commit?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

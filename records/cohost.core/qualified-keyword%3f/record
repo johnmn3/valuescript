@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/qualified-keyword?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9587f5db85b098c3c6fe578530791da770d641fdda3d340e85b4c221269f92e1 332
+module meta meta.wasm sha256:a036861eb98447cf192f359920eb4ee4acda2d11bf9849429a72efa2cdda059c 830 kind=0
+module fn fn.wasm sha256:1e0be01bbac0b286c0867ffbfd9acddf4c95b35dbaa6a7783fc569ba297f32cb 822 kind=1 arity=65
+leaf meta 0 "cohost.core/qualified-keyword?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01qualified-keyword?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a keyword with a namespace"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Keyword"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/dot$getNamespace"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.shim/RT-booleanCast"
+inline cohost.core/boolean
+inline cohost.core/keyword?
+inline cohost.core/namespace
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

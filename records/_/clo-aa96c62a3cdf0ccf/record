@@ -1,0 +1,20 @@
+vs-record 1
+name clo-aa96c62a3cdf0ccf
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:73f7e69d489a593656358a7c602056d13e2c1b849e9fada3fdbe32d01778fb39 342
+module clo-aa96c62a3cdf0ccf clo-aa96c62a3cdf0ccf.wasm sha256:cdf7dd4c8fcd1c48e56c360f1ab2d311afaf8d66ede24c7d284b063e4c95d86d 1543 kind=1 cid=clo-aa96c62a3cdf0ccf capc=1 argc=1 arity=66
+leaf clo-aa96c62a3cdf0ccf 0 "map?"
+leaf clo-aa96c62a3cdf0ccf 1 "\x02:cohost.thread/future"
+leaf clo-aa96c62a3cdf0ccf 2 "\x02:cohost/kind"
+leaf clo-aa96c62a3cdf0ccf 3 "vs.core/rt-get-door"
+leaf clo-aa96c62a3cdf0ccf 4 "vs.core/prog--get--2"
+leaf clo-aa96c62a3cdf0ccf 5 "identical?"
+leaf clo-aa96c62a3cdf0ccf 6 "\x02:cohost.thread/promise"
+leaf clo-aa96c62a3cdf0ccf 7 "\x02:pending"
+leaf clo-aa96c62a3cdf0ccf 8 "\x02:state"
+leaf clo-aa96c62a3cdf0ccf 9 "deref"
+leaf clo-aa96c62a3cdf0ccf 10 "\x02:status"
+leaf clo-aa96c62a3cdf0ccf 11 "cohost.shim/h-pending?"
+leaf clo-aa96c62a3cdf0ccf 12 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

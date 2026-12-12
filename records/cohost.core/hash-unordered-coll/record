@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/hash-unordered-coll
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f63b374176b944f4de5751371d79ef7c192a58f6e349f52405875393cb022c8a 463
+module meta meta.wasm sha256:c451e7c45a62bdc6c84b20bbbb54e84c3dcd13152551eb17943529eab302264a 1111 kind=0
+module fn fn.wasm sha256:627d50f3d7e90dca1537310c70128b10b66f329f319fd231e2e2d9e69ed76a06 448 kind=1 arity=65
+leaf meta 0 "cohost.core/hash-unordered-coll"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-unordered-coll"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the hash code, consistent with =, for an external unordered\x0a   collection implementing Iterable. For maps, the iterator should\x0a   return map entries whose hash is computed as\x0a     (hash-ordered-coll [k v]).\x0a   See http://clojure.org/data_structures#hash for full algorithms."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.6"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "hash-unordered-coll"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

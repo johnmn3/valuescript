@@ -1,0 +1,7 @@
+vs-record 1
+name clo-23dfd29c6b26244f
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-23dfd29c6b26244f clo-23dfd29c6b26244f.wasm sha256:578d9c90220cf7fe0ab5964e0345b12d14a1237218b8c144173460a4249adedc 786 kind=1 cid=clo-23dfd29c6b26244f capc=3 argc=1 arity=68
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

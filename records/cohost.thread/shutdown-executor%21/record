@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.thread/shutdown-executor!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:9b0495a5fc8d11eb25e7be53ca9162ca7f8455455a1d5ea0c02d42766adf7b50 99
+module meta meta.wasm sha256:8d66bb98568dd7d079dad9447525a8be38988156c0ca72bae7919c9b23a1101c 757 kind=0
+module fn fn.wasm sha256:1aacb9384ea38c5ebf5db42b58cb2b46b224ed744321e5c69dbb0d0775de8150 794 kind=1 arity=65
+leaf meta 0 "cohost.thread/shutdown-executor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shutdown-executor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ex"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:ctl"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "assoc"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:shutdown"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 10 "cohost.thread/signal-workers!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

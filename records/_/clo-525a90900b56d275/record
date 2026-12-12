@@ -1,0 +1,10 @@
+vs-record 1
+name clo-525a90900b56d275
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
+module clo-525a90900b56d275 clo-525a90900b56d275.wasm sha256:bacdf4bdc041e5ffd89b60321c01e9a569b777b1bd96d2effad728f8ea44d49d 671 kind=1 cid=clo-525a90900b56d275 capc=1 argc=1 arity=66
+leaf clo-525a90900b56d275 0 "clo-1ad33be3b433676b"
+leaf clo-525a90900b56d275 1 "some"
+leaf clo-525a90900b56d275 2 "conj"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

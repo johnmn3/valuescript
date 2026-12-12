@@ -1,0 +1,23 @@
+vs-record 1
+name clo-2d95625a1d4499dc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:11038c6e2f923bdabdcc0455755b2833ebbfd81d9d8ae5d99b8bd24dc88cf731 118
+module clo-2d95625a1d4499dc clo-2d95625a1d4499dc.wasm sha256:321f7c2d72f3ddc17b3195cd111a4acf1028a79fe97b43bda3e6f27ff911b75b 1874 kind=1 cid=clo-2d95625a1d4499dc capc=0 argc=1 arity=65
+leaf clo-2d95625a1d4499dc 0 "cohost.unicode-ranges/letter-ranges"
+leaf clo-2d95625a1d4499dc 1 "lookup-value"
+leaf clo-2d95625a1d4499dc 2 "number?"
+leaf clo-2d95625a1d4499dc 3 "cohost.shim/h-char-code"
+leaf clo-2d95625a1d4499dc 4 "vs.core/rt-count-raw"
+leaf clo-2d95625a1d4499dc 5 "vs.core/char-count"
+leaf clo-2d95625a1d4499dc 6 "vs.core/rt-lng-bits"
+leaf clo-2d95625a1d4499dc 7 "vs.core/num-dec"
+leaf clo-2d95625a1d4499dc 8 "vs.core/num-add"
+leaf clo-2d95625a1d4499dc 9 "vs.core/num-quot"
+leaf clo-2d95625a1d4499dc 10 "vs.core/rt-nth-door"
+leaf clo-2d95625a1d4499dc 11 "vs.core/prog--nth--2"
+leaf clo-2d95625a1d4499dc 12 "nth"
+leaf clo-2d95625a1d4499dc 13 "vs.core/num-lt"
+leaf clo-2d95625a1d4499dc 14 "vs.core/num-gt"
+leaf clo-2d95625a1d4499dc 15 "vs.core/num-inc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

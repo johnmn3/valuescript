@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/-pop
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c137b30b105a107e8271530e4e58aa312ad05d65f3cc265ef087cb710a506e6d 415
+module meta meta.wasm sha256:10cd0c947714db72f59fa8b7776e43feac87fb0d752e15189232eb3ae021a15c 484 kind=0
+module fn fn.wasm sha256:0ecf7f7d38cb6204f311be275e4982ffc02c7ee0d8f5564e10d0726ab0653cca 1789 kind=1 arity=65
+leaf meta 0 "cohost.shim/-pop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:cohost.memory/no-hosting"
+leaf fn 13 "\x02:op"
+leaf fn 14 "\x02:ops"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:pop"
+leaf fn 19 "seq-rest"
+leaf fn 20 "cohost.memory/t-swap-root!"
+leaf fn 21 "cohost.shim/h-transient?"
+leaf fn 22 "cohost.shim/h-pop!"
+leaf fn 23 "pop"
+inline cohost.memory/t-pop
+inline cohost.shim/transient-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

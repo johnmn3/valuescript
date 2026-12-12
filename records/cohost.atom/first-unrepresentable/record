@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.atom/first-unrepresentable
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c41d7ca142f72ee1f7635e9f469241cdd513108b2828e45a0b269e2667c0e5e0 650
+module meta meta.wasm sha256:f6a60c0afd88d4b74ef50554e6b9b05e3b3aa0a695ffb1d334ba5ace416cd87a 939 kind=0
+module fn fn.wasm sha256:fbecf19d731526189f84f4b48e2cbee3ce5cee5c58205ca259615637690dc07b 1246 kind=1 arity=65
+leaf meta 0 "cohost.atom/first-unrepresentable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01first-unrepresentable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The first value inside v Eve cannot hold in a shared (disk/net)\x0a   tier, or ::none."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/tier-representable?"
+leaf fn 1 "\x02:cohost.atom/none"
+leaf fn 2 "map?"
+leaf fn 3 "clo-e624d3848e8c72a8"
+leaf fn 4 "some"
+leaf fn 5 "set?"
+leaf fn 6 "sequential?"
+leaf fn 7 "clo-98c9a1fa54036207"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

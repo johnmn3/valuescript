@@ -1,0 +1,10 @@
+clojure.core/merge
+cohost.core/deref-future
+cohost.core/dot$deref
+cohost.core/is$clojure_lang_IBlockingDeref
+cohost.core/is$clojure_lang_IDeref
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

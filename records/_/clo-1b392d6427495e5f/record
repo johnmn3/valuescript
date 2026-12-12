@@ -1,0 +1,12 @@
+vs-record 1
+name clo-1b392d6427495e5f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6a7fa2d22747c6f999f494c5828d0054dbe4f082fec46b3aca773fc131af6781 134
+module clo-1b392d6427495e5f clo-1b392d6427495e5f.wasm sha256:e33d1f902b4a9a6f35f225039c288e960683207f122aa1952729251e3a6847fb 806 kind=1 cid=clo-1b392d6427495e5f capc=0 argc=2 arity=66
+leaf clo-1b392d6427495e5f 0 "vs.core/num-quot"
+leaf clo-1b392d6427495e5f 1 "vs.core/num-neg?"
+leaf clo-1b392d6427495e5f 2 "vs.core/num-not-equals"
+leaf clo-1b392d6427495e5f 3 "vs.core/num-mul"
+leaf clo-1b392d6427495e5f 4 "vs.core/num-dec"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.http/header-map
+source vendor/cohost/src/cohost/http.cljc
+span sha256:bbde90a32c6bfbd0b8f3738c10dc1e132e7b59a80efc24c6a67b606f213425da 254
+module meta meta.wasm sha256:171267513aa7791a3456476689cfa5e1da2288a0f33a8a57fd3baeeebb624fe1 963 kind=0
+module fn fn.wasm sha256:d9495f63018d1aa185a44b697914f6993bb9b909c48cf955419ef04a1ec086b3 558 kind=1 arity=65
+leaf meta 0 "cohost.http/header-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01header-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Header names lower-cased -> [values], in a sorted map (the JDK's\x0a   HttpHeaders map is case-insensitive and ordered by name)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pairs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-53c1a7283de02c27"
+leaf fn 1 "sorted-map"
+leaf fn 2 "reduce"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

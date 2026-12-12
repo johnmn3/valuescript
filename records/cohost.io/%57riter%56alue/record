@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.io/WriterValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:ad3b45d6c0e5c11e4cbb55a1b79b4cc2ff5e76338a26c5fd26ada103e9b7e744 546
+module value value.wasm sha256:62d40b0c3d72423a759411910bb5800c42e6a41f5af57ab21a34b746a4b2b6af 491 kind=2
+module meta meta.wasm sha256:ce142d3155423787e1e7f4d32b2775344138626be7f557e8edca57efa2bab3f9 486 kind=0
+module meta.1 meta.1.wasm sha256:fdf41767d8959ea01cf123d52d47e11ebb8d25080c3826ac0bca0b65de1edf49 757 kind=0
+leaf value 0 "cohost.io/WriterValue"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.io/WriterValue"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "cohost.io/WriterValue--vs-mat"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.io"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01WriterValue--vs-mat"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01s__vsrec"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+inline cohost.io/WriterValue--vs-new
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/char-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a90c02585957f0e79655ca820ea17b7f79651e3f7a11f0f61035959a6c2ba4e8 423
+module meta meta.wasm sha256:161a13f531a954cf08ea6a69dbf12721fc665159f19aa51cebe36e07c06a0231 985 kind=0
+module fn fn.wasm sha256:49045473b18e3fcd83e8d3aa47204b5cb8064ccc40936bb86e27ce388464197f 509 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:a1c291b558d1f55eacc5e3902a4d625e921529e17aa95cbb8288d7c7f70f26ec 538 kind=1 arity=66
+leaf meta 0 "cohost.core/char-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01size"
+leaf meta 12 "\x01init-val-or-seq"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Creates an array of chars"
+leaf meta 16 "\x02:inline"
+leaf meta 17 "clo-5f9b18a71c246fe2"
+leaf meta 18 "make-variadic-fn"
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.1"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-char_array"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.shim/Numbers-char_array"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

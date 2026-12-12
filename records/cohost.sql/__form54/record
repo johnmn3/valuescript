@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form54
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:9638082193a6be34645dbba23114ff56246441ce3e2fe25216e68c9ad8dec8eb 57
+module meta meta.wasm sha256:917fc84f96e741adc6fd12893588bb510e0ca2bf0bf72f4d1aaa77adcfb3a04f 482 kind=0
+leaf meta 0 "cohost.sql/auto-commit?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

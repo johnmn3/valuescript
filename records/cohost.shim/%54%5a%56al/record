@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/TZVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6e22812f60e1169edb8061d3a8f8b5af8151b2be3edf27cf552377b1a6e535fd 159
+module value value.wasm sha256:d9da05ee5f3193ccaff172107f0613ae197bfc4126cdff171c401a5f925a9cb7 487 kind=2
+module meta meta.wasm sha256:ac0f069fc566167d7fed06bf5652a6980b1dfb0920dbd5a16be5fcadd7b03859 482 kind=0
+module meta.1 meta.1.wasm sha256:9ea911bd2bf18af5a930f8bc72963097b8a095e85716c0ffdefd3b5ae386d797 749 kind=0
+leaf value 0 "cohost.shim/TZVal"
+leaf value 1 "vs.core/prog-h-type-def!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/TZVal"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "cohost.shim/TZVal--vs-mat"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01TZVal--vs-mat"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01s__vsrec"
+leaf meta.1 10 "vs.core/rt-vec-lit"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+inline cohost.shim/TZVal--vs-new
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

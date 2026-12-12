@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.atom/publish-var-root!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:ae7af2606774a36b3e159fddbdf27abb6f3787011e7dbdb24e04607511750db2 540
+module meta meta.wasm sha256:12227a1594a6e7ded72f4e685a73387f9f964d9b0384c044d06e2090c46e5534 1117 kind=0
+module fn fn.wasm sha256:b43f056648c0063711671ccb0505a901e0646c9e672e5d7d340fc84c1c080b41 1327 kind=1 arity=67
+leaf meta 0 "cohost.atom/publish-var-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01publish-var-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Publish a var's root into its registry entry: a data root is\x0a   held inline ({:root v}); a root Eve cannot represent is a\x0a   resident ({:resident true}) -- the host var remains its seat\x0a   (John, 2026-11-05: host references in vars are domain\x0a   residents, registered on entry)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ns-sym"
+leaf meta 12 "\x01var-sym"
+leaf meta 13 "\x01root"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/fill-flag"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "boolean"
+leaf fn 4 "cohost.atom/factory"
+leaf fn 5 "\x02:registry-atom"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "assoc-in"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "cohost.atom/representable?"
+leaf fn 11 "\x02:root"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "\x02:resident"
+leaf fn 14 "zipmap"
+leaf fn 15 "identity"
+leaf fn 16 "swap!"
+inline cohost.atom/fill-active?
+inline cohost.atom/registry-atom
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

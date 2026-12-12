@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9bde78a21ac52661
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a8b1153d667c0af25bbee3b4761c60f6dfb032a2747fdf520d0dfa6560bbf7ee 832
+module clo-9bde78a21ac52661 clo-9bde78a21ac52661.wasm sha256:d782fe6f0b1b90849083d823bfe3c69adaf9ee2e52617ef739bb54c97bd717d9 713 kind=1 cid=clo-9bde78a21ac52661 capc=0 argc=1 arity=65
+leaf clo-9bde78a21ac52661 0 "cohost.core/cons"
+leaf clo-9bde78a21ac52661 1 "lookup-value"
+leaf clo-9bde78a21ac52661 2 "cohost.core/dot$getKey"
+leaf clo-9bde78a21ac52661 3 "cohost.core/dot$getValue"
+leaf clo-9bde78a21ac52661 4 "cohost.shim/Repeat-create"
+leaf clo-9bde78a21ac52661 5 "cohost.core/interleave"
+leaf clo-9bde78a21ac52661 6 "cohost.core/drop"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

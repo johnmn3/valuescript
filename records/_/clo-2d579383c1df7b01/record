@@ -1,0 +1,16 @@
+vs-record 1
+name clo-2d579383c1df7b01
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:ac613ab2d7a671c9b523adc4eb0706b5bbcda72e3ee31dd37a6134aa3748e413 4720
+module clo-2d579383c1df7b01 clo-2d579383c1df7b01.wasm sha256:b224f882a04f36b67e330e5f1ec643274c3cf0febf8655ed2efaab115c09a4cd 1050 kind=1 cid=clo-2d579383c1df7b01 capc=0 argc=2 arity=66
+leaf clo-2d579383c1df7b01 0 "find-ns"
+leaf clo-2d579383c1df7b01 1 "ns-resolve"
+leaf clo-2d579383c1df7b01 2 "var?"
+leaf clo-2d579383c1df7b01 3 "str"
+leaf clo-2d579383c1df7b01 4 "meta"
+leaf clo-2d579383c1df7b01 5 "\x02:ns"
+leaf clo-2d579383c1df7b01 6 "vs.core/rt-get-door"
+leaf clo-2d579383c1df7b01 7 "vs.core/prog--get--2"
+leaf clo-2d579383c1df7b01 8 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

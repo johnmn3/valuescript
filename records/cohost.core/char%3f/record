@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/char?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8056815b9452f7d31b6f65d31e632db1f84ad8dfb6d94997bf5fccb4e3f748bd 161
+module meta meta.wasm sha256:a5e79bc9f08cfead0b8c5122d2aec8361ddcd2e1ae7aa13d582b415318dc873a 828 kind=0
+module fn fn.wasm sha256:2e278a68d2f1f8c31865b967a07474cd4bbb29ef0af416af0ec0fb8451d81c00 481 kind=1 arity=65
+leaf meta 0 "cohost.core/char?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a Character"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.Character"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$java_lang_Character
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$getMethod
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:57620de64eedefeea164ede8a1c3fb350f07a53d57bf0763001c9e79266da086 72
+module value value.wasm sha256:c73872eebdc928fae1c1c8b825159b975ac3a71f060c3cc3914d49be989034e1 554 kind=2
+module meta meta.wasm sha256:1ea4794567aa24274d1225d01be85eb354a5ca8af309dc904ecd8e0af55e1b5b 490 kind=0
+leaf value 0 "cohost.core/dot$getMethod"
+leaf value 1 "getMethod"
+leaf value 2 "cohost.shim/-getMethod"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getMethod"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

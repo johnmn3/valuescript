@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/chars
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:095f4e9c4eb473f6cf80530656093816de619b60d0b1ef49a076859456331425 327
+order 1000000
+module fn fn.wasm sha256:dcc9384a8c28b57ed4ce869031d8931ebbe1a7a65a59d20bc2597528c5f202c8 504 kind=1 arity=65
+leaf fn 0 "cohost.shim/Numbers-chars"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

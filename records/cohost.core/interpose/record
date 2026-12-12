@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.core/interpose
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:68fffc7d0f7f43f52e67f3eaf5bde44b9444b78f8edd6b7e11beb2c74e4d30b2 530
+module meta meta.wasm sha256:99fa91a63d983708826bf1b4f6a2f83e45def3325d721ac62481fcef6b88662f 950 kind=0
+module fn fn.wasm sha256:e4aad9ffbc8eacf1863e2cf649f4e387347a1aa4b6cb24dc11af48a630fc6df3 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:fc8e644b01076a98319cb65490bf8228d4b7d5636665b07283effbce310e08c5 595 kind=1 arity=66
+leaf meta 0 "cohost.core/interpose"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interpose"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sep"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a lazy seq of the elements of coll separated by sep.\x0a  Returns a stateful transducer when no collection is provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-455d49c02ee8dcfb"
+leaf fn.1 0 "cohost.shim/Repeat-create"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/interleave"
+leaf fn.1 3 "cohost.core/drop"
+inline cohost.core/repeat
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

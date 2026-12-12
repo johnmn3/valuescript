@@ -1,0 +1,38 @@
+vs-record 1
+name clo-1c56c873d5dca9e0
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:297d3685f566fc604d17bf873d0e8f3c7b1a99386ba09159e9b322bdf2c102b2 1022
+module clo-1c56c873d5dca9e0 clo-1c56c873d5dca9e0.wasm sha256:e044032502e5cb8308989365949dde2c96e90505e0880475b43a6f31a0bec38c 2392 kind=1 cid=clo-1c56c873d5dca9e0 capc=4 argc=0 arity=68
+leaf clo-1c56c873d5dca9e0 0 "cohost.adapter/installed"
+leaf clo-1c56c873d5dca9e0 1 "lookup-value"
+leaf clo-1c56c873d5dca9e0 2 "deref"
+leaf clo-1c56c873d5dca9e0 3 "\x02:thread-self"
+leaf clo-1c56c873d5dca9e0 4 "\x02:cohost.adapter/absent"
+leaf clo-1c56c873d5dca9e0 5 "vs.core/rt-get-door"
+leaf clo-1c56c873d5dca9e0 6 "vs.core/prog--get--3"
+leaf clo-1c56c873d5dca9e0 7 "identical?"
+leaf clo-1c56c873d5dca9e0 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-1c56c873d5dca9e0 9 "vs.core/rt-kvmap-own"
+leaf clo-1c56c873d5dca9e0 10 "ex-info"
+leaf clo-1c56c873d5dca9e0 11 "throw-error"
+leaf clo-1c56c873d5dca9e0 12 "contains?"
+leaf clo-1c56c873d5dca9e0 13 "cohost: adapter provides no "
+leaf clo-1c56c873d5dca9e0 14 "vs.core/rt-str2-door"
+leaf clo-1c56c873d5dca9e0 15 "vs.core/prog--str--2"
+leaf clo-1c56c873d5dca9e0 16 "\x02:capability"
+leaf clo-1c56c873d5dca9e0 17 "vs.core/rt-win-open"
+leaf clo-1c56c873d5dca9e0 18 "vs.core/rt-win-q1"
+leaf clo-1c56c873d5dca9e0 19 "vs.core/rt-win-q2"
+leaf clo-1c56c873d5dca9e0 20 "cohost.thread/registry"
+leaf clo-1c56c873d5dca9e0 21 "assoc-in"
+leaf clo-1c56c873d5dca9e0 22 "\x02:by-handle"
+leaf clo-1c56c873d5dca9e0 23 "vs.core/rt-vec-lit"
+leaf clo-1c56c873d5dca9e0 24 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-1c56c873d5dca9e0 25 "\x02:running"
+leaf clo-1c56c873d5dca9e0 26 "vs.core/rt-reset-door"
+leaf clo-1c56c873d5dca9e0 27 "vs.core/prog--reset!--2"
+leaf clo-1c56c873d5dca9e0 28 "clo-e6b3e31c51ccbeae"
+leaf clo-1c56c873d5dca9e0 29 "clo-c14abbeb615a7bab"
+leaf clo-1c56c873d5dca9e0 30 "try-runtime"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

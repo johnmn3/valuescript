@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/cal-pad
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b2ca8f092302521e521477527b047830a73df92aeadcc03e78803987f9319ec3 132
+module meta meta.wasm sha256:4a82dd38d4c0fdbe7cc3b0aec06e6168ff5809bc3ddc6b7f8af0e9d22a469230 802 kind=0
+module fn fn.wasm sha256:843360ebf347d636464008bd1ad6c637c578b7215b755447f78cb3b5651ff16a 1273 kind=1 arity=66
+leaf meta 0 "cohost.shim/cal-pad"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-pad"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01w"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "lookup-value"
+leaf fn 6 "0"
+leaf fn 7 "repeat"
+leaf fn 8 "apply"
+leaf fn 9 "vs.core/rt-str2-door"
+leaf fn 10 "vs.core/prog--str--2"
+leaf fn 11 "vs.core/num-pos?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

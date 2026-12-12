@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form52
+source vendor/cohost/src/cohost/io.cljc
+span sha256:969597ddfb5619f86bd9e041d994ea0f652d582ae767face72adf7f11b0eaf1b 85
+module meta meta.wasm sha256:728984de7724698e5f8a93faa771bf2a30055107f4fd4566db18b373c09260d2 479 kind=0
+leaf meta 0 "cohost.io/lb-append!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

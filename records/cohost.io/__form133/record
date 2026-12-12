@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form133
+source vendor/cohost/src/cohost/io.cljc
+span sha256:5418db64a2e05ba7c626363ae2f90ebe6f47564ef8721097d44e1d5c3247bbef 348
+module meta meta.wasm sha256:282fd0218c1d1112f31238d65fc644ced341007e46a65ad51ca9052274cb4615 480 kind=0
+leaf meta 0 "cohost.io/file-writer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.atom/deref-atom
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:21b54539a73182728f91e877393ff830f0799a7f47c9091984bad4c24cecc482 274
+module meta meta.wasm sha256:18caa2ec1dde315f383f367be7a168492020226c15007548006123cef5ae06cc 736 kind=0
+module value value.wasm sha256:f48c3c2366a08343164e3fb93226159091a7e3a2fb0442c4a585a6aef4b36036 517 kind=2
+module meta.1 meta.1.wasm sha256:6ddd97c60e87d643d900496ef38273883c05257b9ef9c4aee8dc386e3acb7071 696 kind=0
+module fn fn.wasm sha256:015117e4bf25f31801a111a73dab7618975d4b1de112fcaa8ec50276666c4dcb 1439 kind=1 arity=65
+leaf meta 0 "cohost.atom/deref-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.atom/deref-atom"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.atom/deref-atom"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01deref-atom"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:gate"
+leaf fn 5 "\x02:host"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x02:root"
+leaf fn 8 "\x02:open"
+leaf fn 9 "\x02:eve"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/Math-incrementExact
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1e9dae35e27ffc7d0eca7615bf21f622530e650be66b9543a1c84403635026d6 76
+module value value.wasm sha256:7c4d82702aa06df544ea89ad5470957e44a217528b05a4362b9ee0f0fc75c372 955 kind=2
+module meta meta.wasm sha256:c670fef54839e993d88be917c8309189965d466b080fb014f347c5938afd74c3 496 kind=0
+leaf value 0 "cohost.shim/Math-incrementExact"
+leaf value 1 "clo-71623abbe8198162"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01incrementExact"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-incrementExact"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/exact
+inline cohost.shim/math-fn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

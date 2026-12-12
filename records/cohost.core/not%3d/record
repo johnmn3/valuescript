@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/not=
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:daaefc48aad70694e0243e2ec3e7cde73b0b1c28fe66f60eff2174f3da0e980a 209
+module meta meta.wasm sha256:db530e26918ae01e982adb3174a1c3fed8d79aa24d5a268cb4af4d16794773ce 869 kind=0
+module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:29740ac968a839b20d7dff25288ecd793f322a087eb875e0ea76f6c67fb3131b 584 kind=1 arity=66
+leaf meta 0 "cohost.core/not="
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01not="
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Same as (not (= obj1 obj2))"
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "\x02:static"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.core/="
+inline cohost.core/not
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

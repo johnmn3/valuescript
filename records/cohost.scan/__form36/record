@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.scan/__form36
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
+module meta meta.wasm sha256:ca5d50ae7685653274da81a24f8d9b22b1c995041c3ffb3e0a50a8772cef88e7 485 kind=0
+leaf meta 0 "cohost.scan/provenance-key"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

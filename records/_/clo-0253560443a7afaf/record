@@ -1,0 +1,11 @@
+vs-record 1
+name clo-0253560443a7afaf
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:af592683251972e847314646e047d3832ce782f91fdbfd0ef7a5035d696fbb75 971
+module clo-0253560443a7afaf clo-0253560443a7afaf.wasm sha256:582d8360fde3aefeb87252631b116549f6fe17b93aa6c36b3c5859b8a267a091 929 kind=1 cid=clo-0253560443a7afaf capc=3 argc=2 arity=69
+leaf clo-0253560443a7afaf 0 "\x02:clojure.core/halt"
+leaf clo-0253560443a7afaf 1 "vs.core/rt-kvmap-own"
+leaf clo-0253560443a7afaf 2 "cohost.shim/new-Reduced"
+leaf clo-0253560443a7afaf 3 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

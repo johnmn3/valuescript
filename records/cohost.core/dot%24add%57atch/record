@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$addWatch
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e87abc86ab17e3ab10fde0c06d24e334b66492947e4092f9637594d36bf0d77a 69
+module value value.wasm sha256:36dd6fc926f40a2fa6d30e9c5b4df3b0375503c1b8ac35962c6b44bc1a434f3f 551 kind=2
+module meta meta.wasm sha256:9bd5355f54f4af793ffcd3e5a6b74b3aff911bb08cc740b1d2e484aef88b6aa0 489 kind=0
+leaf value 0 "cohost.core/dot$addWatch"
+leaf value 1 "addWatch"
+leaf value 2 "cohost.shim/-addWatch"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$addWatch"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

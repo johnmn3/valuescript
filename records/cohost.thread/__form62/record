@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form62
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a059d07e544165181609a5e43364563757a77a24f1bf691e3c7c0f617991548a 215
+module meta meta.wasm sha256:43d97fb804ddc662cbaca2df24bc01ebb91f08956f1811ee6559181a3cfb8852 483 kind=0
+leaf meta 0 "cohost.thread/count-down"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

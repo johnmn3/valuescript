@@ -1,0 +1,15 @@
+vs-record 1
+name clo-4849850325c3f1ad
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:830474753de57fef51bb5137b45fc39f54c2d155204908c13e76134f06bac6ed 933
+module clo-4849850325c3f1ad clo-4849850325c3f1ad.wasm sha256:1fe7609f5fab4793a5d99d8002e4ec6de02be91058d47714762f017691524004 1217 kind=1 cid=clo-4849850325c3f1ad capc=1 argc=1 arity=66
+leaf clo-4849850325c3f1ad 0 "vs.core/rt-nth-door"
+leaf clo-4849850325c3f1ad 1 "vs.core/prog--nth--2"
+leaf clo-4849850325c3f1ad 2 "vs.core/num-bnot"
+leaf clo-4849850325c3f1ad 3 "vs.core/rt-lng-bits"
+leaf clo-4849850325c3f1ad 4 "number?"
+leaf clo-4849850325c3f1ad 5 "cohost.shim/RT-charCast"
+leaf clo-4849850325c3f1ad 6 "lookup-value"
+leaf clo-4849850325c3f1ad 7 "str"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

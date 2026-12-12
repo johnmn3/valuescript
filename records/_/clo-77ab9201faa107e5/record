@@ -1,0 +1,26 @@
+vs-record 1
+name clo-77ab9201faa107e5
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:83de7282866eb92359cd21e127448141e17f2671066cfaed7b11106542988973 177
+module clo-77ab9201faa107e5 clo-77ab9201faa107e5.wasm sha256:685b7f436cf6921dbed7851f4c99cd409dca59460528cfc48ee461d22591f29e 803 kind=1 cid=clo-77ab9201faa107e5 capc=0 argc=1 arity=65
+leaf clo-77ab9201faa107e5 0 "str"
+leaf clo-77ab9201faa107e5 1 "\\"
+leaf clo-77ab9201faa107e5 2 "^"
+leaf clo-77ab9201faa107e5 3 "$"
+leaf clo-77ab9201faa107e5 4 "."
+leaf clo-77ab9201faa107e5 5 "|"
+leaf clo-77ab9201faa107e5 6 "?"
+leaf clo-77ab9201faa107e5 7 "*"
+leaf clo-77ab9201faa107e5 8 "+"
+leaf clo-77ab9201faa107e5 9 "("
+leaf clo-77ab9201faa107e5 10 ")"
+leaf clo-77ab9201faa107e5 11 "["
+leaf clo-77ab9201faa107e5 12 "]"
+leaf clo-77ab9201faa107e5 13 "{"
+leaf clo-77ab9201faa107e5 14 "}"
+leaf clo-77ab9201faa107e5 15 "set"
+leaf clo-77ab9201faa107e5 16 "contains?"
+leaf clo-77ab9201faa107e5 17 "vs.core/rt-str2-door"
+leaf clo-77ab9201faa107e5 18 "vs.core/prog--str--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

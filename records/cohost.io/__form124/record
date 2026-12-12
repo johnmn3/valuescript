@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form124
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2a335f44d969de6e28f9ba0dc170d3c6f59d3d35feb1cfa74f8898fa08b679ea 187
+module meta meta.wasm sha256:6cccad9f11c5cbbe5a48bc3fa48cfd6378f0eb5312ecde4971ac12cffa478c43 484 kind=0
+leaf meta 0 "cohost.io/capture-string!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

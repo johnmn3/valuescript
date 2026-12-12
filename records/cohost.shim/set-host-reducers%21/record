@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/set-host-reducers!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0e063227b96d040d3888463b5145d7220b73105cf179d047731aa03f7fc1e9d6 54
+module meta meta.wasm sha256:a99470337ac024c59a00f03086e817f03ba319720181e6798cc21610e4589165 752 kind=0
+module fn fn.wasm sha256:1234b1941b47addd260728861a5bb03e303a067693325f43c6b666dcb1f8931d 672 kind=1 arity=65
+leaf meta 0 "cohost.shim/set-host-reducers!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-host-reducers!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/host-reducers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

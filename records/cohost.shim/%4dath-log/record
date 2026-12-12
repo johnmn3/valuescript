@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Math-log
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3dfeeed7ac60848ba24178be69ef755fcbbcdab7d9a5482c06991b4124ee9c65 54
+module value value.wasm sha256:8f5ab2766d087c086106a2f809ac321a68562c26f5f1f7017bf0460d48b9fcde 986 kind=2
+module meta meta.wasm sha256:99f73e3ab46006895b67a3318136a08d58cef0e418f62a6148e16fe28e4e28a4 485 kind=0
+leaf value 0 "cohost.shim/Math-log"
+leaf value 1 "Math/"
+leaf value 2 "log"
+leaf value 3 "vs.core/rt-str2-door"
+leaf value 4 "vs.core/prog--str--2"
+leaf value 5 "cohost.shim/unsupported"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01log"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-log"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+inline cohost.shim/unsupported-math
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

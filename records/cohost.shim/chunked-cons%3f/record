@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.shim/chunked-cons?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8fb2d6a82b72402fb840f0495d501fb683c5ce38a5c49f6a71ec9aaab94c3c43 84
+module meta meta.wasm sha256:837b908a0447a512d1f82984184c0d7aa8fdf7f40179d08b992456e7de535f1e 742 kind=0
+module value value.wasm sha256:ec6390a64f8bc0d6c92ca417eacec891529d8347fbcdb8a3a31c843364081d39 520 kind=2
+module meta.1 meta.1.wasm sha256:39899540cd6c3ac663350d97476f6464d2bfce929db6f72614ebbee8ac5aa91a 702 kind=0
+module fn fn.wasm sha256:2a5739cf326854b5f9d395955f7f1610e68d126258c4acf83d466d0805a2bf26 699 kind=1 arity=65
+leaf meta 0 "cohost.shim/chunked-cons?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunked-cons?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.shim/chunked-cons?"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/chunked-cons?"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01chunked-cons?"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "meta"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.shim/chunk"
+leaf fn 4 "contains?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

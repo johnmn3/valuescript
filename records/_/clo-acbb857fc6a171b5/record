@@ -1,0 +1,8 @@
+vs-record 1
+name clo-acbb857fc6a171b5
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:21b00cdc784a695c47a9bae3faec4893d70fe18814709dd1cd3eb40ef77f3fe5 359
+module clo-acbb857fc6a171b5 clo-acbb857fc6a171b5.wasm sha256:928210d01eb8013a77e43960cf66a42135a4ace936d164c6d8eb67fdb0da2ccd 440 kind=1 cid=clo-acbb857fc6a171b5 capc=1 argc=0 arity=65
+leaf clo-acbb857fc6a171b5 0 "frequencies"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

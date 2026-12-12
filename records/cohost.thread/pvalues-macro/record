@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.thread/pvalues-macro
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:adfba6a57b7daf77795731e43d961a3291d428c71cfe51ca4d638a02e154b1a1 108
+module meta meta.wasm sha256:b753a6a13faddeb30d735f1a10635259f30ec3bc0fa91a8ac15c091bd56a31f6 853 kind=0
+module fn fn.wasm sha256:e4fa64665e6ef0550d650767c156fc5a2791689506ce248430763431e81f26e1 624 kind=1 arity=67 rest=1
+leaf meta 0 "cohost.thread/pvalues-macro"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pvalues-macro"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01_form"
+leaf meta 10 "\x01_env"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01exprs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01cohost.core\x00pcalls"
+leaf fn 1 "clo-614d63c5e7ca3262"
+leaf fn 2 "map"
+leaf fn 3 "cons"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

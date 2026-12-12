@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/Character-toLowerCase
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:32b68310c21e887b6b007ad7b39a09d31a1b659e67c198d5ba43ac7b89def2d2 140
+module value value.wasm sha256:d148870fefea0bc0709d714a3e2094b9facb1d90d524f1d08da4d1238e71d8ad 886 kind=2
+module meta meta.wasm sha256:2a90e4c0b8e4972daa086ff82f4e636024316572c0106c28161138e23428820a 498 kind=0
+leaf value 0 "cohost.shim/Character-toLowerCase"
+leaf value 1 "clo-2b1cc513b0237fce"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:java-statics"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01Character\x00toLowerCase"
+leaf value 10 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Character-toLowerCase"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/cased
+inline cohost.shim/jstatic
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

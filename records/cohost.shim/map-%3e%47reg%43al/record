@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/map->GregCal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e6065100771988bb135ed9d1a0a70397e8c6b15484e0fe3024b2378d8bdc4353 123
+order 1000000
+module fn fn.wasm sha256:034f177ea04a136caf8c6e83e2df99737077412d6e9eb526e6ca1b5f9e01fb6c 750 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "cohost.shim/GregCal--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--2057571048"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.thread/__form59
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:ee0ce1d990041c426d0fe74d859800f906ccc3350ca20ac3ee473d92e6579bf4 574
+module meta meta.wasm sha256:1a81d841f84425b6541293f658cec529296914d6fc50c1191645f72ed9f3636b 627 kind=0
+leaf meta 0 "cohost.thread/get-future"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "\x01vacohost.thread/get-future"
+leaf meta 3 "make-variadic-fn"
+leaf meta 4 "cons"
+leaf meta 5 "make-arity-fn"
+leaf meta 6 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

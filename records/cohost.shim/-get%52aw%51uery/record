@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getRawQuery
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97c39b7e0fd4e9af7fd1b878aa0d73234e41134526a3cdcd18e29176ce4f5639 85
+module value value.wasm sha256:7d0009ed8b09c60904631183cde9568fdfde92060fd3c23fd548b709b9cad409 668 kind=2
+module meta meta.wasm sha256:20ea22f41f9cf56f09e4f420edb19917ddf2df24f385ba67d58b285a7126fca2 489 kind=0
+leaf value 0 "cohost.shim/-getRawQuery"
+leaf value 1 "getRawQuery"
+leaf value 2 "\x02:cohost.http/uri"
+leaf value 3 "clo-2ba6e31811941963"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getRawQuery"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

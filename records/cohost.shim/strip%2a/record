@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.shim/strip*
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:013f0513b759bcea59c2bb286a04c7acafdc675e1b739945caa978ce64c9f17c 301
+module meta meta.wasm sha256:8c9d647f637f59de4640a0a5f7fa4413955828568b4dfe3433193c911b1c663d 821 kind=0
+module fn fn.wasm sha256:1b978589b69414ea3a584afd958fd62fbcba997c77d5c97656439f402db75e3a 2379 kind=1 arity=67
+leaf meta 0 "cohost.shim/strip*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strip*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01lead?"
+leaf meta 11 "\x01trail?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "identity"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "clo-0f66a03ccfd0f816"
+leaf fn 8 "cohost.shim/Character-isWhitespace"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.core/rt-text-subs3"
+inline cohost.shim/nn
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

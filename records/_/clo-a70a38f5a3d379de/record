@@ -1,0 +1,27 @@
+vs-record 1
+name clo-a70a38f5a3d379de
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c43553abebd9e702509757dc76840aa2cfbf2be446fce69361a27bc31c1b4093 537
+module clo-a70a38f5a3d379de clo-a70a38f5a3d379de.wasm sha256:8cfe3df7762917ea4d3054a6fbb2047b9e0249b99e2738fcef702f10a8fa99b5 2476 kind=1 cid=clo-a70a38f5a3d379de capc=1 argc=1 arity=66
+leaf clo-a70a38f5a3d379de 0 "\x02:cohost.thread/none"
+leaf clo-a70a38f5a3d379de 1 "vs.core/rt-reset-door"
+leaf clo-a70a38f5a3d379de 2 "vs.core/prog--reset!--2"
+leaf clo-a70a38f5a3d379de 3 "map?"
+leaf clo-a70a38f5a3d379de 4 "\x02:cohost.thread/queue"
+leaf clo-a70a38f5a3d379de 5 "\x02:cohost/kind"
+leaf clo-a70a38f5a3d379de 6 "vs.core/rt-get-door"
+leaf clo-a70a38f5a3d379de 7 "vs.core/prog--get--2"
+leaf clo-a70a38f5a3d379de 8 "identical?"
+leaf clo-a70a38f5a3d379de 9 "\x02:front"
+leaf clo-a70a38f5a3d379de 10 "empty?"
+leaf clo-a70a38f5a3d379de 11 "\x02:back"
+leaf clo-a70a38f5a3d379de 12 "seq"
+leaf clo-a70a38f5a3d379de 13 "reverse"
+leaf clo-a70a38f5a3d379de 14 "list"
+leaf clo-a70a38f5a3d379de 15 "assoc"
+leaf clo-a70a38f5a3d379de 16 "first"
+leaf clo-a70a38f5a3d379de 17 "peek"
+leaf clo-a70a38f5a3d379de 18 "rest"
+leaf clo-a70a38f5a3d379de 19 "pop"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form24
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
+module meta meta.wasm sha256:198e1eaeef4ade5d81fb9fe7343a5b7ad0888196de9a35b8715a1e9d2ad7dff3 484 kind=0
+leaf meta 0 "cohost.sql/rs-find-column"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

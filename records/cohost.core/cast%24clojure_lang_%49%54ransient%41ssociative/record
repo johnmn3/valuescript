@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.core/cast$clojure_lang_ITransientAssociative
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8edb654d741437d053958d6f4cc0abbf357ce3044a3a15c00d323c2a7f386397 124
+module meta meta.wasm sha256:8d65d2aa7a75deb1699a57f3a829b78d20b39bc1c9f4bd250baa66f35a581c67 519 kind=0
+module fn fn.wasm sha256:863e37abe8eaa2f272c1e0f6268030ff2bb901e0cb5042105b78a6efb618c496 3037 kind=1 arity=65
+leaf meta 0 "cohost.core/cast$clojure_lang_ITransientAssociative"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01clojure.lang.ITransientAssociative"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01java.lang.ClassCastException"
+leaf fn 3 "class "
+leaf fn 4 "cohost.shim/class-of"
+leaf fn 5 " cannot be cast to class "
+leaf fn 6 "symbol?"
+leaf fn 7 "cohost.shim/canon-cache"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.shim/absent"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--3"
+leaf fn 13 "identical?"
+leaf fn 14 "cohost.shim/short-name"
+leaf fn 15 "contains?"
+leaf fn 16 "vs.core/rt-same?"
+leaf fn 17 "vs.core/prog--get--2"
+leaf fn 18 "cohost.shim/short-name-extra"
+leaf fn 19 "name"
+leaf fn 20 "vs.core/rt-count-raw"
+leaf fn 21 "vs.core/char-count"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-dec"
+leaf fn 24 "."
+leaf fn 25 "vs.core/rt-nth-door"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "str"
+leaf fn 28 "vs.core/num-equals"
+leaf fn 29 "java.lang."
+leaf fn 30 "vs.core/rt-str2-door"
+leaf fn 31 "vs.core/prog--str--2"
+leaf fn 32 "symbol"
+leaf fn 33 "vs.core/rt-win-open"
+leaf fn 34 "vs.core/rt-win-q1"
+leaf fn 35 "vs.core/rt-win-q2"
+leaf fn 36 "assoc"
+leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 38 "cohost.adapter/ex*"
+leaf fn 39 "throw-error"
+inline cohost.shim/check-cast
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

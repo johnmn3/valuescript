@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-setDoOutput
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b9fa696aa42101739a6a22aa7a9953cb750a77f5497cb9dad6745363bdf9f132 125
+module value value.wasm sha256:19e3f3f7d976eea6ebeb16ec92be474a9635c2f4e9e5a6a476ffa1fe1570f1cc 661 kind=2
+module meta meta.wasm sha256:e6de5fca65dbb5aeaa177abe13bcc6ad551013ecd56c3ae9022bec7a5421b94b 489 kind=0
+leaf value 0 "cohost.shim/-setDoOutput"
+leaf value 1 "setDoOutput"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-e6e19e27c8b8f7bc"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setDoOutput"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/conn-set!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

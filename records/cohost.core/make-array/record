@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/make-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3306753e60d2a9fe47a3e0ce932128379f55de769ad9a9ccea3fbbf9b1849d0b 871
+module meta meta.wasm sha256:1559d4575324e48ac9e73cf91d8fd3d4c42a694185afe50b78e2b7870ab15efe 1172 kind=0
+module fn fn.wasm sha256:52f1aa78821ebf4d05e8af168a4320ca5b975d49114e3284932d543c669d6369 569 kind=1 arity=66
+leaf meta 0 "cohost.core/make-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type"
+leaf meta 10 "\x01len"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01dim"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01more-dims"
+leaf meta 15 "list"
+leaf meta 16 "\x02:doc"
+leaf meta 17 "Creates and returns an array of instances of the specified class of\x0a  the specified dimension(s).  Note that a class object is required.\x0a  Class objects can be obtained by using their imported or\x0a  fully-qualified name.  Class objects for the primitive types can be\x0a  obtained using, e.g., Integer/TYPE."
+leaf meta 18 "\x02:added"
+leaf meta 19 "1.0"
+leaf meta 20 "\x02:static"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/RT-intCast"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/Array-newInstance"
+inline cohost.core/alength
+inline cohost.core/int
+inline cohost.core/long
+inline cohost.core/unchecked-inc
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

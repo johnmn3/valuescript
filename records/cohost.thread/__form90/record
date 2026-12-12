@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form90
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:f71f13361211cc67683d102e9b51654d90b702b960ec65830ec49a9ead591ef3 482
+module meta meta.wasm sha256:042b6eee8ad82c8f10a10b6f2617a498c9f58e5fb749de5b339518b609d5fe60 484 kind=0
+leaf meta 0 "cohost.thread/free-locals"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

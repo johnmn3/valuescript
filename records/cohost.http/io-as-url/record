@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.http/io-as-url
+source vendor/cohost/src/cohost/http.cljc
+span sha256:759e8f266927eb9de476bdad35cb3a354909342a7b5ea0226b647c0d87cf5fd4 318
+module meta meta.wasm sha256:cee246e0fae9b513b62de5b1b29a6ff51068015efc08313e6ad0b8ff78fe4d4d 847 kind=0
+module fn fn.wasm sha256:e9cb23beed17b89155b43ddf9fc78c5c80216bc5c89c55a0615866c4dcac8bf9 1772 kind=1 arity=65
+leaf meta 0 "cohost.http/io-as-url"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01io-as-url"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.java.io/as-url: nil, a URL, a URI's URL, or a String's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.http/url"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.http/uri"
+leaf fn 7 "\x02:scheme"
+leaf fn 8 "\x01java.lang.IllegalArgumentException"
+leaf fn 9 "URI is not absolute"
+leaf fn 10 "cohost.adapter/ex*"
+leaf fn 11 "throw-error"
+leaf fn 12 "\x02:raw"
+leaf fn 13 "cohost.http/new-url"
+leaf fn 14 "string?"
+leaf fn 15 "Cannot coerce "
+leaf fn 16 "pr-str"
+leaf fn 17 " to a URL"
+leaf fn 18 "str"
+inline cohost.http/is?
+inline cohost.http/uri->url
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

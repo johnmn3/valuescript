@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/type-name
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:87917dc4427524abcf02d0525537fa6be9294f63d12ad5451cf970e4dcf6841b 235
+module meta meta.wasm sha256:dd9c9c46d4b04c6ec4fe536216c79b75f514c17e1b980a58e9290358f2e19519 905 kind=0
+module fn fn.wasm sha256:e4b3c9508ec4633378720f604d0f195b13d1090b69b8eece28341079d531cf14 1297 kind=1 arity=65
+leaf meta 0 "cohost.shim/type-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A user type's name as the host prints it, without Python's <class '...'>."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "pr-str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "<class '"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "'>"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/rt-text-subs2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

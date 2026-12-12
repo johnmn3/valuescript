@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form18
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:6a680016a6d3a8d515a2e401f95a64d53aad64bb5ab2e97e49f5d75e7de5b62c 94
+module meta meta.wasm sha256:140241fd4912f2cbf699fb89c2311df3be34cae39cf0263e6a5f6ad1d7c1c2d2 484 kind=0
+leaf meta 0 "cohost.atom/fire-watches!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

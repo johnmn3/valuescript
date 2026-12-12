@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form27
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:307fe88568c852a6c1046b8fa099dde3d5a2885ce1b8c7b6eb837fdfa318cc5d 61
+module meta meta.wasm sha256:c5f97bcdc9d4446374f4c599423c77693dd14c97bae84ab60a340559fa221bc5 487 kind=0
+leaf meta 0 "cohost.sql/meta-column-label"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

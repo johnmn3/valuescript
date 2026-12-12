@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/missing-static
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97f5d5953a976c2ab5fce909c9a154e8e981f28a47392c4de9aeebb97d8108bc 64
+module meta meta.wasm sha256:97bbcd22cab3e71b62a1ec5ef2013b9307f5cf51dd3d9a16cf070be03a7974df 757 kind=0
+module fn fn.wasm sha256:d95b9e1f1524614f14c2dfbd0e84015ea05a3d242ee576d0d70cba304bf4cc2a 567 kind=1 arity=66
+leaf meta 0 "cohost.shim/missing-static"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01missing-static"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e0b402a8e0dd41dc"
+leaf fn 1 "make-variadic-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

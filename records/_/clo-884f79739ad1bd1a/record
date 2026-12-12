@@ -1,0 +1,12 @@
+vs-record 1
+name clo-884f79739ad1bd1a
+source vendor/cohost/src/cohost/http.cljc
+span sha256:3a25ae95fa615d607499392168cafb691d7fb2a69ac0cb1b29c69380069abb04 146
+module clo-884f79739ad1bd1a clo-884f79739ad1bd1a.wasm sha256:abf5577d09154cb4e62a382680b297f986fe70ac67a552903e283b494f70e890 661 kind=1 cid=clo-884f79739ad1bd1a capc=2 argc=1 arity=67
+leaf clo-884f79739ad1bd1a 0 "clo-4fe2217ca15fe2f5"
+leaf clo-884f79739ad1bd1a 1 "remove"
+leaf clo-884f79739ad1bd1a 2 "vec"
+leaf clo-884f79739ad1bd1a 3 "vs.core/rt-vec-lit"
+leaf clo-884f79739ad1bd1a 4 "conj"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

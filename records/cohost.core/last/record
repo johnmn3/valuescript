@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/last
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b6e2aa72aefeda8d6c2437c7fd6f0ed6fea69e2c428c0bd38222e894566ad46b 189
+module meta meta.wasm sha256:723a6acd68e3b3ef736dbfa9e933a496190d921acf03d45c01a17107328ffe2f 842 kind=0
+module fn fn.wasm sha256:f281ed6ee2a44b2f9e3ed52ffd98e3c6d3918dfd7b6ae55dd58aa64898224937 678 kind=1 arity=65
+leaf meta 0 "cohost.core/last"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01last"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return the last item in coll, in linear time"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/next"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/first"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

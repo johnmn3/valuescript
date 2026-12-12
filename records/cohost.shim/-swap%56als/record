@@ -1,0 +1,68 @@
+vs-record 1
+name cohost.shim/-swapVals
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:84caa11aa0b9430935fb68e1199eeb7e03e96b6ea9c71c8b0ba5ff3fb33e73ad 504
+module meta meta.wasm sha256:7d03a2676ff17a8836b21faeb897fd0e0423ec805052eee711e4b58c761658c5 489 kind=0
+module fn fn.wasm sha256:6d291e2c25fe990704f09a72005775200aecd58ef1936a543ac72d366549f640 1076 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:cb90a32a76c08674794d6efb60af97b0252c647b0d49611bca0c4d80f83a45aa 1132 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:7955a03e88cb2a95025388ec3e78f1b72ea677f6de34ec1c7c9cc82415f1dba9 1214 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:46746fd516e50306105f9db640b8c06a2b7e46163b931b59001309a369f47ac8 1272 kind=1 arity=69
+leaf meta 0 "cohost.shim/-swapVals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "seq-rest"
+leaf fn 7 "cohost.atom/swap-vals-atom!"
+leaf fn 8 "deref"
+leaf fn 9 "apply"
+leaf fn 10 "compare-and-set!"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "\x02:cohost.atom/atom"
+leaf fn.1 2 "\x02:cohost/kind"
+leaf fn.1 3 "vs.core/rt-get-door"
+leaf fn.1 4 "vs.core/prog--get--2"
+leaf fn.1 5 "identical?"
+leaf fn.1 6 "cons"
+leaf fn.1 7 "seq-rest"
+leaf fn.1 8 "cohost.atom/swap-vals-atom!"
+leaf fn.1 9 "vs.core/rt-vec-lit"
+leaf fn.1 10 "deref"
+leaf fn.1 11 "apply"
+leaf fn.1 12 "compare-and-set!"
+leaf fn.2 0 "map?"
+leaf fn.2 1 "\x02:cohost.atom/atom"
+leaf fn.2 2 "\x02:cohost/kind"
+leaf fn.2 3 "vs.core/rt-get-door"
+leaf fn.2 4 "vs.core/prog--get--2"
+leaf fn.2 5 "identical?"
+leaf fn.2 6 "cons"
+leaf fn.2 7 "seq-rest"
+leaf fn.2 8 "cohost.atom/swap-vals-atom!"
+leaf fn.2 9 "vs.core/rt-vec-lit"
+leaf fn.2 10 "deref"
+leaf fn.2 11 "apply"
+leaf fn.2 12 "compare-and-set!"
+leaf fn.3 0 "map?"
+leaf fn.3 1 "\x02:cohost.atom/atom"
+leaf fn.3 2 "\x02:cohost/kind"
+leaf fn.3 3 "vs.core/rt-get-door"
+leaf fn.3 4 "vs.core/prog--get--2"
+leaf fn.3 5 "identical?"
+leaf fn.3 6 "cohost.atom/swap-vals-atom!"
+leaf fn.3 7 "make-fn-value"
+leaf fn.3 8 "make-variadic-fn"
+leaf fn.3 9 "apply"
+leaf fn.3 10 "cons"
+leaf fn.3 11 "deref"
+leaf fn.3 12 "compare-and-set!"
+leaf fn.3 13 "vs.core/rt-vec-lit"
+inline cohost.atom/atom-value?
+inline cohost.shim/swap-vals*
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

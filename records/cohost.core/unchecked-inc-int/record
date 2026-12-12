@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/unchecked-inc-int
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:33bcde3462fc0ad5994e7479cdb36d281d4a09f030f36090e9c44c4bf9ab0e32 380
+module meta meta.wasm sha256:d70c481319b8004d58905ecb6e21ce0730a822a217a2587355517f40d79a311b 995 kind=0
+module fn fn.wasm sha256:84f6d8cb0b06d2f5061f060a7a66208b16204c7cc86c35a26d6a429fbf61b9b9 1683 kind=1 arity=65
+leaf meta 0 "cohost.core/unchecked-inc-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-inc-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a number one greater than x, an int.\x0a  Note - uses a primitive operator subject to overflow."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-1bb439b52929331f"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-inc"
+leaf fn 3 "vs.core/num-bnot"
+inline cohost.shim/Numbers-unchecked_int_inc
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

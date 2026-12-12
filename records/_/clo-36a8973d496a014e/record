@@ -1,0 +1,17 @@
+vs-record 1
+name clo-36a8973d496a014e
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:6c74dba6e5e811db251fc4df1858991cdf0a5aa7011c6c9e4597d8baf7de0270 570
+module clo-36a8973d496a014e clo-36a8973d496a014e.wasm sha256:2153614b83684e235d17dd6b26863cdb0ce6526d7c0b6530e272f7fb1c8f7ffd 920 kind=1 cid=clo-36a8973d496a014e capc=3 argc=0 arity=67
+leaf clo-36a8973d496a014e 0 "deref"
+leaf clo-36a8973d496a014e 1 "\x02:root"
+leaf clo-36a8973d496a014e 2 "vs.core/rt-get-door"
+leaf clo-36a8973d496a014e 3 "vs.core/prog--get--2"
+leaf clo-36a8973d496a014e 4 "identity"
+leaf clo-36a8973d496a014e 5 "\x02:gate"
+leaf clo-36a8973d496a014e 6 "\x02:open"
+leaf clo-36a8973d496a014e 7 "vs.core/rt-vec-lit"
+leaf clo-36a8973d496a014e 8 "vs.core/rt-kvmap-own"
+leaf clo-36a8973d496a014e 9 "cohost.atom/release!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

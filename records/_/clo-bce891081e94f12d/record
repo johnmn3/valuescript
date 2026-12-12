@@ -1,0 +1,21 @@
+vs-record 1
+name clo-bce891081e94f12d
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
+module clo-bce891081e94f12d clo-bce891081e94f12d.wasm sha256:5760de711ecb1b57a28548fe0447ef0bee09eb37e05ad7c8833ce1d933dd5c6a 2010 kind=1 cid=clo-bce891081e94f12d capc=4 argc=3 arity=71
+leaf clo-bce891081e94f12d 0 "deref"
+leaf clo-bce891081e94f12d 1 "\x02:hierarchy"
+leaf clo-bce891081e94f12d 2 "vs.core/rt-get-door"
+leaf clo-bce891081e94f12d 3 "vs.core/prog--get--2"
+leaf clo-bce891081e94f12d 4 "vs.core/rt-nth-door"
+leaf clo-bce891081e94f12d 5 "vs.core/prog--nth--2"
+leaf clo-bce891081e94f12d 6 "identical?"
+leaf clo-bce891081e94f12d 7 "find"
+leaf clo-bce891081e94f12d 8 "val"
+leaf clo-bce891081e94f12d 9 "cohost.shim/mf-find-method"
+leaf clo-bce891081e94f12d 10 "assoc"
+leaf clo-bce891081e94f12d 11 "vs.core/rt-reset-door"
+leaf clo-bce891081e94f12d 12 "vs.core/prog--reset!--2"
+leaf clo-bce891081e94f12d 13 "vs.core/rt-kvmap-own"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getDefaultPort
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:98e48ed04b3e9e033ea7c75c9e8a92de86b052e6de6b1e8f30b7966a409bfe2e 115
+module value value.wasm sha256:db889e26a73de27d13edce8aa53ff550c86c6c6561f36bad288095f53bb24518 674 kind=2
+module meta meta.wasm sha256:231ffedfb99cd03e10b0b2524314f512c548f5fa2b66bb9dae9ad939c4e07285 492 kind=0
+leaf value 0 "cohost.shim/-getDefaultPort"
+leaf value 1 "getDefaultPort"
+leaf value 2 "\x02:cohost.http/url"
+leaf value 3 "clo-757347c2be0224a8"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getDefaultPort"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.hosts.vs/__form12
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:05288afb4b898dadf0e6d4617709276289fb9e4a8cbdb87d5a317f1284687872 130
+module meta meta.wasm sha256:48f1b29920bbb1ab90555925e97515096f79d082c103b0ac8145abdec55dad98 485 kind=0
+leaf meta 0 "cohost.hosts.vs/read-forms"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

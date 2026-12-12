@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/hash-map
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:400562a91b4352f68079ae0ce0224e66bb61cac19094a1e428218a2bb17b514f 317
+module meta meta.wasm sha256:d4df8ec4fccacfc03e368d586bfcfc66f4f9e86bbc4646927da01104cf0fb256 964 kind=0
+module fn fn.wasm sha256:e1df9b3f3c2f80ac11438608d9ecd9025ecf29bb8074a83448031484cb876185 445 kind=1 arity=64
+leaf meta 0 "cohost.core/hash-map"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01keyvals"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "keyval => key val\x0a  Returns a new hash map with supplied mappings.  If any keys are\x0a  equal, they are handled as if by repeated uses of assoc."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+inline cohost.shim/PersistentHashMap-create
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

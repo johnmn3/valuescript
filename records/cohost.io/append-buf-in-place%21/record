@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.io/append-buf-in-place!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:29c3d0a36c636c0cbdfbb9459622e657bfc5158e05b85bc135602dc80aac5245 642
+module meta meta.wasm sha256:039ef4b959dedcb7aa8c6a0a61e695c405d26062d366dacc4dfb464f491c2f99 1199 kind=0
+module fn fn.wasm sha256:20fe03eb1d04769bac76ba87e604b9fec275d11e55869fd4246867ba0e793bda 746 kind=1 arity=67
+leaf meta 0 "cohost.io/append-buf-in-place!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-buf-in-place!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Grow a buffer. On the JVM a StringBuilder is mutated in place so a\x0a  tight prn loop does not swap! a new state map on every write (the\x0a  remaining F1 print-loop tax after the str-concat fix: ARM6 was ~4x\x0a  native, ~7x when compared to a single native prn). Other hosts still\x0a  swap! a chunk vector and join once at read."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01state"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01t"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "deref"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "update"
+leaf fn 5 "lookup-value"
+leaf fn 6 "cohost.io/text-buf-append"
+leaf fn 7 "make-fn-value"
+leaf fn 8 "swap!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

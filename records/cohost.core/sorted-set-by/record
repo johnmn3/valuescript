@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/sorted-set-by
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:49c3093e1010144057b5955d972cfab31001d08ce0788a0a6049e8155f1a0592 401
+module meta meta.wasm sha256:e583cd88376820c53ec0cc6c29bda4d39c52065ebd9e05f04cffd5f2469689ab 985 kind=0
+module fn fn.wasm sha256:1d3fb09efd5aea1e9984d3d036787aff9a6099487a67ead91776f9e3ae07a0dd 533 kind=1 arity=65
+leaf meta 0 "cohost.core/sorted-set-by"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sorted-set-by"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01comparator"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01keys"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a new sorted set with supplied keys, using the supplied\x0a  comparator.  Any equal keys are handled as if by repeated uses of\x0a  conj."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.1"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/PersistentTreeSet-create"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

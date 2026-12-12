@@ -1,0 +1,6 @@
+apply
+cohost.memory/fill-on?
+cohost.memory/make-list
+list
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

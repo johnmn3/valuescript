@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.core/drop
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
+module meta meta.wasm sha256:c69a6c7b44ce5a436184b1695a97f90f285a6fb93ee2b1e2075f503e2bde693c 955 kind=0
+module fn fn.wasm sha256:b05d08c5d1f62ce498a239014e10afa0909615dfe2102b813f8011ee62f763ba 550 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5beab0bd6eab61dbd11f7032486c4152d1060eac5fa23fc495ce7fb10b002b97 1653 kind=1 arity=66
+leaf meta 0 "cohost.core/drop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01drop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01coll"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a laziness-preserving sequence of all but the first n items in coll.\x0a  Returns a stateful transducer when no collection is provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c1daf3671a48b12d"
+leaf fn.1 0 "\x01clojure.lang.IDrop"
+leaf fn.1 1 "cohost.shim/instance-of?"
+leaf fn.1 2 "cohost.core/pos?"
+leaf fn.1 3 "lookup-value"
+leaf fn.1 4 "cohost.core/dot$drop"
+leaf fn.1 5 "\x01java.lang.Long"
+leaf fn.1 6 "\x01java.lang.Integer"
+leaf fn.1 7 "\x01java.lang.Short"
+leaf fn.1 8 "\x01java.lang.Byte"
+leaf fn.1 9 "cohost.shim/Math-ceil"
+leaf fn.1 10 "cohost.core/seq"
+leaf fn.1 11 "list"
+leaf fn.1 12 "clo-d39f1189cd5ecdb2"
+leaf fn.1 13 "identity"
+leaf fn.1 14 "cohost.shim/new-LazySeq"
+leaf fn.1 15 "clo-f28194b144a4479a"
+inline cohost.core/int?
+inline cohost.core/is$clojure_lang_IDrop
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

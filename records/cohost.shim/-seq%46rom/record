@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/-seqFrom
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2d08ae3145e22acfdc491454b99514cb3324529cfce101e7272db09373a36d70 587
+module value value.wasm sha256:2d0ec4bb770ebc10726562958b86872f619ac153d66576ea3908b1bce898260e 4082 kind=2
+module meta meta.wasm sha256:94e9ac372467fd0b82a2908a45c0aac627314346cb42143cf439980d9184f3c3 485 kind=0
+leaf value 0 "cohost.shim/-seqFrom"
+leaf value 1 "cohost.adapter/installed"
+leaf value 2 "lookup-value"
+leaf value 3 "deref"
+leaf value 4 "\x02:resolve-core"
+leaf value 5 "\x02:cohost.adapter/absent"
+leaf value 6 "vs.core/rt-get-door"
+leaf value 7 "vs.core/prog--get--3"
+leaf value 8 "identical?"
+leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 10 "vs.core/rt-kvmap-own"
+leaf value 11 "ex-info"
+leaf value 12 "throw-error"
+leaf value 13 "contains?"
+leaf value 14 "cohost: adapter provides no "
+leaf value 15 "vs.core/rt-str2-door"
+leaf value 16 "vs.core/prog--str--2"
+leaf value 17 "\x02:capability"
+leaf value 18 "\x01subseq"
+leaf value 19 "\x02:var-get"
+leaf value 20 "identity"
+leaf value 21 "\x01rsubseq"
+leaf value 22 "clo-24ed5ab76eaf0e6b"
+leaf value 23 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-seqFrom"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.adapter/sorted-comparator
+inline cohost.shim/host-fn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

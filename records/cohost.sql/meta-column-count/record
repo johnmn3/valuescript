@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.sql/meta-column-count
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:ad14904f9ea2123007b767a9133560ae3345ae3ebcd7a1d2c122c63d5f28bd43 46
+module meta meta.wasm sha256:0558ae6608abd820332b44cc6cc4b6e5ba5b932109813ce4e555f78597c55d69 748 kind=0
+module fn fn.wasm sha256:25684943b3048220e7896e8c022c0120ac1019b1d0659009fce3d5c6e0fcb53c 557 kind=1 arity=65
+leaf meta 0 "cohost.sql/meta-column-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-column-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cols"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/char-count"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

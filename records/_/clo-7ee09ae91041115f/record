@@ -1,0 +1,14 @@
+vs-record 1
+name clo-7ee09ae91041115f
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:5fe2a5529e192211038e3035da7e8c2765dce8435000dda406a6303504ff05ad 275
+module clo-7ee09ae91041115f clo-7ee09ae91041115f.wasm sha256:2c8d55804ac0568fafa62cfbdf126f84608ef18cda9b650aff7fbe4bafec70a4 816 kind=1 cid=clo-7ee09ae91041115f capc=2 argc=1 arity=67
+leaf clo-7ee09ae91041115f 0 "\x02:pending"
+leaf clo-7ee09ae91041115f 1 "\x02:status"
+leaf clo-7ee09ae91041115f 2 "vs.core/rt-get-door"
+leaf clo-7ee09ae91041115f 3 "vs.core/prog--get--2"
+leaf clo-7ee09ae91041115f 4 "identical?"
+leaf clo-7ee09ae91041115f 5 "vs.core/rt-reset-door"
+leaf clo-7ee09ae91041115f 6 "vs.core/prog--reset!--2"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

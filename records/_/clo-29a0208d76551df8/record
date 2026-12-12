@@ -1,0 +1,15 @@
+vs-record 1
+name clo-29a0208d76551df8
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:cc3cc2a5737f6d87267b8959e840a12fa5b6ce1c7095a21289351f35936fa973 804
+module clo-29a0208d76551df8 clo-29a0208d76551df8.wasm sha256:6a1de2ec715b19ab93dc85f2e305814a7107e2ae88c8c3d83b52c9455e7a7cdc 985 kind=1 cid=clo-29a0208d76551df8 capc=1 argc=2 arity=67
+leaf clo-29a0208d76551df8 0 "cohost.atom/frame-handle"
+leaf clo-29a0208d76551df8 1 "deref"
+leaf clo-29a0208d76551df8 2 "map?"
+leaf clo-29a0208d76551df8 3 "vs.core/prog-h-lin-asis?"
+leaf clo-29a0208d76551df8 4 "clo-80f2643c4f6a1492"
+leaf clo-29a0208d76551df8 5 "reduce"
+leaf clo-29a0208d76551df8 6 "clo-0e2054cbce44fa38"
+leaf clo-29a0208d76551df8 7 "vs.core/prog-h-lin-seal"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

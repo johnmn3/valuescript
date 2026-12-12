@@ -1,0 +1,11 @@
+vs-record 1
+name clo-013a1bca07b30d73
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3bb7ce5512caf767868ebfa6e08c7eb7c0fe6712d27e4f6ab8339157586619dd 263
+module clo-013a1bca07b30d73 clo-013a1bca07b30d73.wasm sha256:50d70af266e1e7ad83552105e7061ad3c8392f7c4078d1068d86dca23dbe3013 534 kind=1 cid=clo-013a1bca07b30d73 capc=0 argc=2 arity=66
+leaf clo-013a1bca07b30d73 0 "\x02:opts"
+leaf clo-013a1bca07b30d73 1 "\x02:follow-redirects"
+leaf clo-013a1bca07b30d73 2 "vs.core/rt-vec-lit"
+leaf clo-013a1bca07b30d73 3 "assoc-in"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-setUseCaches
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f9691d5c45a6d2fa7f8c154f96eae9857e0bfc51a98e4145e0cbed4ee4c6b3e9 128
+module value value.wasm sha256:94c21f0553bf6c342d7e760543faab3b5ec51f453197c43dd131887bb7ab04d2 663 kind=2
+module meta meta.wasm sha256:308776acdacba080ccb9485c461cfb759537452bc1e5d884152811a5a8399ba6 490 kind=0
+leaf value 0 "cohost.shim/-setUseCaches"
+leaf value 1 "setUseCaches"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-fd1e813e4f5c7949"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setUseCaches"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/conn-set!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

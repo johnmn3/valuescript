@@ -1,0 +1,16 @@
+clojure.core/merge
+cohost.adapter/ex*
+cohost.http/is?
+cohost.http/new-url
+cohost.http/uri->url
+list
+nil?
+pr-str
+str
+string?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

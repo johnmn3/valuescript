@@ -1,0 +1,22 @@
+vs-record 1
+name vacohost.shim/-await
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:139f11410734fe0b8b1493bd0dc4591121943a1790b5c24fd24374718551cb54 1056
+order 1000000
+module fn fn.wasm sha256:d7d74c61e677041a150b1eff2f24664352fcf66f12663a08119522db6f0ca253 1090 kind=1 arity=67
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/latch"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.thread/await-latch"
+leaf fn 7 "\x01java.lang.ClassCastException"
+leaf fn 8 "class "
+leaf fn 9 "cohost.shim/class-of"
+leaf fn 10 " cannot be cast to class java.util.concurrent.CountDownLatch"
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

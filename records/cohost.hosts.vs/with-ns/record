@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.hosts.vs/with-ns
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:77fd3656270f88efb88463c7a2dea4ea0c6fe0d84208280da8302c7df4e22bb1 118
+module meta meta.wasm sha256:2d42ea7e3e3ae2b878f1357954475c9cdec728aa1c7d524d3afa3d39533c1496 819 kind=0
+module fn fn.wasm sha256:1d45c41219bc2b57c858fb37c79604edbbc3691262b0118a0d67d0cb2031d2a3 778 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/with-ns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-ns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns-sym"
+leaf meta 10 "\x01thunk"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01*ns*"
+leaf fn 1 "eval"
+leaf fn 2 "str"
+leaf fn 3 "symbol"
+leaf fn 4 "identity"
+leaf fn 5 "name"
+leaf fn 6 "vs.core/prog-h-in-ns"
+leaf fn 7 "clo-c13912a58bea9191"
+leaf fn 8 "clo-285926d81cffb33e"
+leaf fn 9 "try-runtime"
+inline cohost.hosts.vs/current-ns
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

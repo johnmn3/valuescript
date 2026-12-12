@@ -1,0 +1,8 @@
+cohost.adapter/meta*
+cohost.atom/atom-value?
+cohost.atom/meta-of
+cohost.memory/t-meta
+cohost.shim/transient-value?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

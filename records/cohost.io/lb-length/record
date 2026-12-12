@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.io/lb-length
+source vendor/cohost/src/cohost/io.cljc
+span sha256:e1899d6efd497d08f6ae94919f549f35dac0735eb6458a154427aa068e912b58 66
+module meta meta.wasm sha256:69460b6cd9f6065983c2f196c3ff4ae63f685c718d4582dac50638e52ae7defd 791 kind=0
+module fn fn.wasm sha256:2f9b277c4f2410e22a3a3c333bbc7628761a1266f0334082eebff86b08a414c4 460 kind=1 arity=65
+leaf meta 0 "cohost.io/lb-length"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lb-length"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "length"
+leaf fn 1 "vs.interop/invoke"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

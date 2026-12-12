@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e5f3dee2c19d8bac
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1d13ae4e37fd7e55161c298ed9da811427078423d5485e50b7fef93b36134f6e 1037
+module clo-e5f3dee2c19d8bac clo-e5f3dee2c19d8bac.wasm sha256:ec2131f1fa17021fdafecae7dd581a6cdc11960e8cc608b41b341a8a479a6971 972 kind=1 cid=clo-e5f3dee2c19d8bac capc=3 argc=1 arity=68
+leaf clo-e5f3dee2c19d8bac 0 "identical?"
+leaf clo-e5f3dee2c19d8bac 1 "\x02:table"
+leaf clo-e5f3dee2c19d8bac 2 "vs.core/rt-vec-lit"
+leaf clo-e5f3dee2c19d8bac 3 "assoc-in"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

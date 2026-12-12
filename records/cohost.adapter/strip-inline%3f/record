@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.adapter/strip-inline?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:f6c4ae9bf9b3b0d7df98f9c392cefe24fb6e5c77350f325c01f27bc53f224716 53
+module meta meta.wasm sha256:715d7be8ec8cbbe85bb6f0a6893b18cf9e047adf8e545143d0022dd38122ccfd 732 kind=0
+module fn fn.wasm sha256:4cf3b612a1e73dd3a1923efd742002855bdcdf7132421f787a245e5afb3d4207 1576 kind=1 arity=64
+leaf meta 0 "cohost.adapter/strip-inline?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strip-inline?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:strip"
+leaf fn 1 "cohost.adapter/installed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:inline-meta"
+leaf fn 5 "\x02:cohost.adapter/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost: adapter provides no "
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "\x02:capability"
+inline cohost.adapter/cap
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

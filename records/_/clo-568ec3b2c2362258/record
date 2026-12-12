@@ -1,0 +1,9 @@
+vs-record 1
+name clo-568ec3b2c2362258
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:13f2900a14a423f41f9b3829bbc540128fbf0a5c7b0e5ac2daa54a441790ac59 432
+module clo-568ec3b2c2362258 clo-568ec3b2c2362258.wasm sha256:cd9f05bb5d10ede2720028544118178ac6ebcbd02a8bf76c41501274facb455d 554 kind=1 cid=clo-568ec3b2c2362258 capc=1 argc=0 arity=65
+leaf clo-568ec3b2c2362258 0 "clo-f779e6106ddb11fa"
+leaf clo-568ec3b2c2362258 1 "cohost.adapter/try-all"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

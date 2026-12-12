@@ -1,0 +1,33 @@
+vs-record 1
+name clo-2ecc85b54e04704a
+source vendor/cohost/src/cohost/io.cljc
+span sha256:5418db64a2e05ba7c626363ae2f90ebe6f47564ef8721097d44e1d5c3247bbef 348
+module clo-2ecc85b54e04704a clo-2ecc85b54e04704a.wasm sha256:27878c6f6e463bfdf4e7ff2c350fde78e11a5d4fc045dbe33e82f991403cf17e 2187 kind=1 cid=clo-2ecc85b54e04704a capc=2 argc=0 arity=66
+leaf clo-2ecc85b54e04704a 0 "\x02:state"
+leaf clo-2ecc85b54e04704a 1 "vs.core/rt-get-door"
+leaf clo-2ecc85b54e04704a 2 "vs.core/prog--get--2"
+leaf clo-2ecc85b54e04704a 3 "assoc"
+leaf clo-2ecc85b54e04704a 4 "lookup-value"
+leaf clo-2ecc85b54e04704a 5 "\x02:text"
+leaf clo-2ecc85b54e04704a 6 "\x02:path"
+leaf clo-2ecc85b54e04704a 7 "cohost.adapter/installed"
+leaf clo-2ecc85b54e04704a 8 "deref"
+leaf clo-2ecc85b54e04704a 9 "\x02:slurp"
+leaf clo-2ecc85b54e04704a 10 "\x02:cohost.adapter/absent"
+leaf clo-2ecc85b54e04704a 11 "vs.core/prog--get--3"
+leaf clo-2ecc85b54e04704a 12 "identical?"
+leaf clo-2ecc85b54e04704a 13 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-2ecc85b54e04704a 14 "vs.core/rt-kvmap-own"
+leaf clo-2ecc85b54e04704a 15 "ex-info"
+leaf clo-2ecc85b54e04704a 16 "throw-error"
+leaf clo-2ecc85b54e04704a 17 "contains?"
+leaf clo-2ecc85b54e04704a 18 "cohost: adapter provides no "
+leaf clo-2ecc85b54e04704a 19 "vs.core/rt-str2-door"
+leaf clo-2ecc85b54e04704a 20 "vs.core/prog--str--2"
+leaf clo-2ecc85b54e04704a 21 "\x02:capability"
+leaf clo-2ecc85b54e04704a 22 "vs.interop/java-str"
+leaf clo-2ecc85b54e04704a 23 "vs.core/rt-count-raw"
+leaf clo-2ecc85b54e04704a 24 "vs.core/char-count"
+leaf clo-2ecc85b54e04704a 25 "swap!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

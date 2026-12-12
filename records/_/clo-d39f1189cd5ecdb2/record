@@ -1,0 +1,12 @@
+vs-record 1
+name clo-d39f1189cd5ecdb2
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
+module clo-d39f1189cd5ecdb2 clo-d39f1189cd5ecdb2.wasm sha256:71cf671b3c096ae62f0681638dfa51afec212fd9985f11fc6b55472bf2f364d5 880 kind=1 cid=clo-d39f1189cd5ecdb2 capc=0 argc=2 arity=66
+leaf clo-d39f1189cd5ecdb2 0 "cohost.core/seq"
+leaf clo-d39f1189cd5ecdb2 1 "lookup-value"
+leaf clo-d39f1189cd5ecdb2 2 "cohost.core/pos?"
+leaf clo-d39f1189cd5ecdb2 3 "cohost.shim/Numbers-dec"
+leaf clo-d39f1189cd5ecdb2 4 "cohost.core/rest"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

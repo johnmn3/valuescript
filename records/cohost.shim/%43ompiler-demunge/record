@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/Compiler-demunge
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4fd166dce961ed3c7fae46cbe3944187b1a5b346638a4dc306257cc99d56a5f3 391
+module meta meta.wasm sha256:0f49510369fc8042a783caf481d99ce0143a4dd0dfa973a378fc9a2ead56cdb0 496 kind=0
+module fn fn.wasm sha256:a84133eeaca4b6d93d50cc39f1866a8754a968890f9256921032c3c3205bb893 1555 kind=1 arity=65
+leaf meta 0 "cohost.shim/Compiler-demunge"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "str"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "transient"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "persistent!"
+leaf fn 6 "lookup-value"
+leaf fn 7 "apply"
+leaf fn 8 "clo-eea87cef4b3daaa0"
+leaf fn 9 "cohost.shim/demunge-tokens"
+leaf fn 10 "some"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "cohost.shim/demunge-map"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/rt-same?"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "vs.core/rt-conj-door"
+leaf fn 17 "vs.core/prog--conj!--2"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "vs.core/rt-text-subs3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

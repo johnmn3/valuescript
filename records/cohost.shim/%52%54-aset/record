@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/RT-aset
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:33c98eb37574be96498cd9799b2cab0e67ccf1f6a786c7f1da1b59377253d6c3 46
+module meta meta.wasm sha256:f8ba49feebc0ab16763623eb19402563a49882f16d8b82314bd54ca2ab0c352b 487 kind=0
+module fn fn.wasm sha256:b3e733e7eadf120933d9350e9d5898d184971c043a048de9c2d4ab06d66b4728 2058 kind=1 arity=67
+leaf meta 0 "cohost.shim/RT-aset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/rt-store!"
+leaf fn 6 "vs.core/rt-acc-set"
+leaf fn 7 "aset"
+leaf fn 8 "\x01java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 9 "Index "
+leaf fn 10 " out of bounds for length "
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+inline cohost.shim/Array-set
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

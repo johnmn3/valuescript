@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form40
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:63c50b48a7b39289eb015b62bdfa67072ca682a26a0e1ef195e275f457391ff0 40
+module meta meta.wasm sha256:348d497a23e4919460655f67d9504f892e3e34a79390046b7c2792c89794c126 487 kind=0
+leaf meta 0 "cohost.adapter/catch-all-sym"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

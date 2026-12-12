@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.io/socket-over
+source vendor/cohost/src/cohost/io.cljc
+span sha256:b52df6c550293673ff6164c4662ac9bb3d9b7f8d41557ed9c5d992c839b8f43a 239
+module meta meta.wasm sha256:0c729f03749b220924c07cafdf18edb12d8a4446d32f0719288a5f638fd4c097 834 kind=0
+module fn fn.wasm sha256:6a09c14dc4a8497706a54cf4a1993f7e15da81b00b35b4e6a174276fdbab86b8 843 kind=1 arity=67
+leaf meta 0 "cohost.io/socket-over"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01socket-over"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01in-pipe"
+leaf meta 10 "\x01out-pipe"
+leaf meta 11 "\x01port"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/socket"
+leaf fn 1 "\x02:in-pipe"
+leaf fn 2 "\x02:out-pipe"
+leaf fn 3 "\x02:port"
+leaf fn 4 "\x02:local-port"
+leaf fn 5 "cohost.io/ephemeral-port"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "swap!"
+leaf fn 9 "\x02:closed?"
+leaf fn 10 "\x02:in"
+leaf fn 11 "\x02:out"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "atom"
+leaf fn 14 "cohost.io/value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

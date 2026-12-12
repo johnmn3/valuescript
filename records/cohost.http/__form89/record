@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.http/__form89
+source vendor/cohost/src/cohost/http.cljc
+span sha256:f3b7a319e95e9efb921576f3e6ff126c062599859c3d1f24ee913bd4355b0d3a 110
+module meta meta.wasm sha256:83d4afd348a89adc6b687769d75e9708b916d7cb3cc2f1fc46bac75bc2532cb9 484 kind=0
+leaf meta 0 "cohost.http/stream-drain!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

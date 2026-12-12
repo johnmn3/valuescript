@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ec092ec48fc43fcc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0cc7beed6ad35457e4baf536c54b917d945e2e31da3a595f0266a68a25fef574 1158
+module clo-ec092ec48fc43fcc clo-ec092ec48fc43fcc.wasm sha256:e7fae4044aedc4496c5e7e2d5a6a3a5979738b4ef009c1d1e85184130ab9413a 3582 kind=1 cid=clo-ec092ec48fc43fcc capc=2 argc=1 arity=67
+leaf clo-ec092ec48fc43fcc 0 "vs.core/rt-nth-door"
+leaf clo-ec092ec48fc43fcc 1 "vs.core/prog--nth--2"
+leaf clo-ec092ec48fc43fcc 2 "vs.core/num-bnot"
+leaf clo-ec092ec48fc43fcc 3 "vs.core/rt-lng-bits"
+leaf clo-ec092ec48fc43fcc 4 "vs.core/num-inc"
+leaf clo-ec092ec48fc43fcc 5 "vs.core/num-add"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

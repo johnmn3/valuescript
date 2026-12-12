@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/-reduce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:80c90788cfacd1be42b296aed494414b46f6c3d556e1ab532675dd60e43031ca 487
+module value value.wasm sha256:aeb2b2963d5292de36ac4b0da4f552c938a089169adc26be97eed77b93499395 1346 kind=2
+module meta meta.wasm sha256:096f59314a108afa8e97202ebd02de86358646ffe581c5330f91e999ff41a75a 484 kind=0
+leaf value 0 "cohost.shim/-reduce"
+leaf value 1 "cohost.shim/hc"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:chunk?"
+leaf value 4 "vs.core/rt-get-door"
+leaf value 5 "vs.core/rt-same?"
+leaf value 6 "vs.core/prog--get--2"
+leaf value 7 "identity"
+leaf value 8 "\x02:chunk-reduce"
+leaf value 9 "clo-3f146fe85e7b9ac0"
+leaf value 10 "clo-569e6a2d2270151d"
+leaf value 11 "cons"
+leaf value 12 "make-arity-fn"
+leaf value 13 "clo-eb5f3310d6f22b90"
+leaf value 14 "clo-666318419ae9bd8e"
+leaf value 15 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-reduce"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/host-reduce
+inline cohost.shim/host-reducer
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

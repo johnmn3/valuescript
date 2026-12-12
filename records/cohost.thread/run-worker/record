@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.thread/run-worker
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:ca78646566d5db060cb9e05561a56d3b323b1f8c5d2eec825d2394260e55700b 827
+module meta meta.wasm sha256:aab6e0f68f0cd4c3f58a9b97a60b1a22220ffe23152e2c10985cd9e4a2c2ef32 801 kind=0
+module value value.wasm sha256:89b9dcc391734b03f5d1d6cb7f489aaee8afe1a45b2df1fc8e774647e3581fd7 519 kind=2
+module meta.1 meta.1.wasm sha256:fb846501ab07811cb4502a4f64828049046a4982fb18304f839e3e24db9ef7c4 700 kind=0
+module fn fn.wasm sha256:62b51eb26b480134e14fb753f244d9c571f13dba318802d70f6bf17150d31dd9 597 kind=1 arity=65
+leaf meta 0 "cohost.thread/run-worker"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-worker"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ex"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.thread/run-worker"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.thread/run-worker"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01run-worker"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-4f52301450bd6636"
+leaf fn 1 "clo-8a603a405b7ec23a"
+leaf fn 2 "try-runtime"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

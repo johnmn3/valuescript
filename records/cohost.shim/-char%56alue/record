@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-charValue
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9c66f1501a2b234cffb8c8c6ddd9baa62f5683629028583aa9cd9d944e77a154 25
+module value value.wasm sha256:0d812311e1676924b9b2d6bdd568882bf9405e688aaa1f0d1630fff0d97faebf 494 kind=2
+module meta meta.wasm sha256:994ca30eba80aff4a163122749b45318b3cc8348595991883f57dc5843aa5450 487 kind=0
+leaf value 0 "cohost.shim/-charValue"
+leaf value 1 "identity"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-charValue"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

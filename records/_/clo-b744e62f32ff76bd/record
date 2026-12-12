@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b744e62f32ff76bd
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d5b6c9cb97d5bc794472b38817ca18f32c58a7a7f8b5bc2ae84768048274852a 176
+module clo-b744e62f32ff76bd clo-b744e62f32ff76bd.wasm sha256:19d99ef18a802877fa06d94bf7bc776b1af7b1e9731b297400183523de86e574 645 kind=1 cid=clo-b744e62f32ff76bd capc=0 argc=1 arity=65
+leaf clo-b744e62f32ff76bd 0 "cohost.shim/file-url-string"
+leaf clo-b744e62f32ff76bd 1 "lookup-value"
+leaf clo-b744e62f32ff76bd 2 "\x02:path"
+leaf clo-b744e62f32ff76bd 3 "vs.core/rt-get-door"
+leaf clo-b744e62f32ff76bd 4 "vs.core/prog--get--2"
+leaf clo-b744e62f32ff76bd 5 "cohost.http/new-url"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

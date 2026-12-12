@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-isLocked
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b264936243309ff57507f755a6a98125b5fec442af39818c8e83b30e90d5a57b 108
+module value value.wasm sha256:4f75ed95e43e1a9a02de85a6f14aa07963edd727e97f919c862c842ec31ba058 673 kind=2
+module meta meta.wasm sha256:bbf879ba1ec2039e2329af19c7d4d717c0a8b827bb16cca4efb5f70ab3b2ae47 486 kind=0
+leaf value 0 "cohost.shim/-isLocked"
+leaf value 1 "isLocked"
+leaf value 2 "\x02:cohost.shim/reentrant-lock"
+leaf value 3 "clo-34c03d27a974e4c1"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-isLocked"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

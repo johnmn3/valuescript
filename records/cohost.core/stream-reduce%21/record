@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/stream-reduce!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:999ca5f50f1966c26d8112e7341b85db8ef28e8d8b11a4aca6bf6c2112c7f64e 377
+module meta meta.wasm sha256:b1cf453199c0c75ca171d64281918f30184947e0fd2e1fcdd92f0f1ae0dae104 943 kind=0
+module fn fn.wasm sha256:dbd721298c53ec5f5d5cbd660070079d61e746e7c911c376423c9a06d04d11c5 599 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:243511c67ffbc72524db1a5cb3f5aaaac417bfd85cfe41207ca7aa125eeeb8ae 623 kind=1 arity=67
+leaf meta 0 "cohost.core/stream-reduce!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-reduce!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01init"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Works like reduce but takes a java.util.stream.BaseStream as its source.\x0a  Honors 'reduced', is a terminal operation on the stream"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.12"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$iterator"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/RT-chunkIteratorSeq"
+leaf fn 3 "reduce"
+leaf fn.1 0 "cohost.core/dot$iterator"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.shim/protocols-iterator-reduce!"
+inline cohost.shim/protocols-iterator-reduce!
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

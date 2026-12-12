@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/-end
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6d354941461d8b8858a472af08107ee3d8e25f7a58ff31d7c992e4b980f4a201 68
+module meta meta.wasm sha256:1b46eb8feb9d6f058f762625c0bc03430b11c690900d9f043882611562a7a651 484 kind=0
+module fn fn.wasm sha256:757141eba10a1a38ee07ff17bf3dcdebc3b95cb9cbab9cce81a76353f3702f73 882 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0e8c1261e752a5e028288bc299370d6035ba88d553c15f948eeecb628c2af9e6 480 kind=1 arity=66
+leaf meta 0 "cohost.shim/-end"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:m"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "No match found"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn.1 0 "cohost.shim/m-span"
+inline cohost.shim/m-match
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

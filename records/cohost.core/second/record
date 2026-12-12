@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/second
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f148a1fd8bd58ec2a57c31c95aa26690c81821ee46796237192faddea1fb4e97 146
+module meta meta.wasm sha256:52e3440338ac2151ba7dced4fac8dec501d7e1b973d41a662cc4ad94c0a5c9cd 823 kind=0
+module fn fn.wasm sha256:31aa4c2a5e4e14d364fe869546d7f58309cb929f5d6c505ba1a46671abdc787d 536 kind=1 arity=65
+leaf meta 0 "cohost.core/second"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01second"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Same as (first (next x))"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/next"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

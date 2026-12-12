@@ -1,0 +1,15 @@
+vs-record 1
+name vacohost.core/bit-and-not
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7878bf235ea5adc5b77b47987a047847ec8e13dda7439e3ba99800eef77cef00 295
+order 1000000
+module fn fn.wasm sha256:ac18687aa9c1e3f2490061f224b021c88559cfdbfb70ba3674f9e901a67268db 715 kind=1 arity=67
+leaf fn 0 "cohost.core/bit-and-not"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/bit-and-not"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/reduce1"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

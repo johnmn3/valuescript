@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$entryKey
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:02bda7934a6b04be1d806e5023df6c18e0cf8666adf84fe2d0cffde7871c9079 69
+module value value.wasm sha256:f22ef71491f9a4bd3f830894e1b0c0752ad1444a17f23629a9d6e0d373e56fec 551 kind=2
+module meta meta.wasm sha256:cb497cc580081b405e92951165f112ba1f2749a43b20bf13efaf08ba1f416a21 489 kind=0
+leaf value 0 "cohost.core/dot$entryKey"
+leaf value 1 "entryKey"
+leaf value 2 "cohost.shim/-entryKey"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$entryKey"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

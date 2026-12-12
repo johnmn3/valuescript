@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.thread/q-peek
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:405f37d23cbee2450ec72364b8c6aba44877baee5346f3b76ee3a1dafebc6504 87
+module meta meta.wasm sha256:4b9f89fac02412959a1b6f5d50d38092ac14e6c68c6239429d2e0498880e595b 792 kind=0
+module fn fn.wasm sha256:4c201c7f64049beb807c27c8d6e87bbaca5687577e1a7588e564b6d3d330c01f 1224 kind=1 arity=65
+leaf meta 0 "cohost.thread/q-peek"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01q-peek"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/queue"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:front"
+leaf fn 7 "empty?"
+leaf fn 8 "\x02:back"
+leaf fn 9 "seq"
+leaf fn 10 "reverse"
+leaf fn 11 "list"
+leaf fn 12 "assoc"
+leaf fn 13 "first"
+leaf fn 14 "peek"
+inline cohost.thread/q-norm
+inline cohost.thread/queue-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

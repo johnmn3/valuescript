@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/-concat
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4fe0d67ad446b497701ac54665a238b2e74a2525f4e366f98fc66fa88519557c 488
+module meta meta.wasm sha256:bca60898b69f4d66aa528d55dea56726379d05d41ae0456a4eee0b596ab35635 487 kind=0
+module fn fn.wasm sha256:3e0db0b9c165f74a2297ca258a63232de14715651a9414595baa505fe8128c21 1337 kind=1 arity=66
+leaf meta 0 "cohost.shim/-concat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 "Cannot invoke \"String.length()\" because \"str\" is null"
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "string?"
+leaf fn 5 "\x01java.lang.ClassCastException"
+leaf fn 6 "class "
+leaf fn 7 "cohost.shim/class-of"
+leaf fn 8 " cannot be cast to class java.lang.String"
+leaf fn 9 "str"
+leaf fn 10 ""
+leaf fn 11 "vs.core/rt-str2-door"
+leaf fn 12 "vs.core/prog--str--2"
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

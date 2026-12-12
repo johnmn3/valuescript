@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.memory/__form37
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:d75caca5ea8cea8ce0d78c31e5654fd6aa57c5342ec476543dfeb061ff346e0c 188
+module meta meta.wasm sha256:0bfc7ba870153fea71dd671cb021d24e3e37d9faf9eeb0115dd15b37fc67aef5 489 kind=0
+leaf meta 0 "cohost.memory/lookup-contains?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

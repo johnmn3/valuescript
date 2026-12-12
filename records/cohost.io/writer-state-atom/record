@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.io/writer-state-atom
+source vendor/cohost/src/cohost/io.cljc
+span sha256:6b16da4d2466a0675869e928d9f4014374558105998177e6915a2589e09aceb7 414
+module meta meta.wasm sha256:71701a6ae337730d50bd763ae68880a3f645e7c3b187e4cc43b6e9afdd44b3a0 1011 kind=0
+module fn fn.wasm sha256:3db68da2177f61e0d079835ef0fc381fe6ac42254b1e6fa74a2571548e42b63c 530 kind=1 arity=65
+leaf meta 0 "cohost.io/writer-state-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01writer-state-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The writer's state atom. On the JVM a type-hinted field read avoids\x0a   Keyword valAt on the record (WriterValue.valAt was a measurable leaf\x0a   in the F1 ARM6 sample)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+inline cohost.io/state-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

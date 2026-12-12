@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form39
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:831ccfc8efbac32fa849223e6ee7a0e87faa246a0cb8d999f076ea0dd1a6475f 76
+module meta meta.wasm sha256:18a0c98464aa4c2e446e2a2d8bb5a1826d76edd16d6d10c19d3ee9eccb02cfb3 479 kind=0
+leaf meta 0 "cohost.sql/dml-text?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

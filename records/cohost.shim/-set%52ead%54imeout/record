@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-setReadTimeout
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:13d12861ca59f1ead7ca49ad4e102f0b2d25bade4174164b5837d9139f3d8a96 124
+module value value.wasm sha256:ce3ed25236faff31a85c9595c7184d608b92fe88a9c21b9990fd8c0a4c8d2a22 667 kind=2
+module meta meta.wasm sha256:442ee5bed40ccafcc7f6dfe4282c8ebb745e5579e24db65b2540ba99a366c985 492 kind=0
+leaf value 0 "cohost.shim/-setReadTimeout"
+leaf value 1 "setReadTimeout"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-07d531df59b24b07"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setReadTimeout"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.http/conn-set!
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

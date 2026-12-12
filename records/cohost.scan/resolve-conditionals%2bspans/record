@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.scan/resolve-conditionals+spans
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:a7c70e6b51b640c9e5ca9a04f1b4cf8b8f40bae424d98f89098c6fb700616a1f 362
+module meta meta.wasm sha256:c187dbbcc8921bbfd42a5d39f0287aa814d4a6177c95bd969a81e0a28a4c2ce1 1111 kind=0
+module fn fn.wasm sha256:acab4e764e426a16a1bd3207512b987b34fa7ff5a31da61ebb21f59318289670 525 kind=1 arity=66
+leaf meta 0 "cohost.scan/resolve-conditionals+spans"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-conditionals+spans"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "src with each reader conditional, at any depth, replaced by its branch\x0a   that ranking (keywords, best first) picks -> [text spans]. text is as long\x0a   as src and every kept character stays where it was; spans are [start end\x0a   key], one per branch taken, innermost first."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01src"
+leaf meta 12 "\x01ranking"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
+leaf fn 3 "cohost.scan/resolve*"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

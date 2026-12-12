@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.scan/skip-ws
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:68fe6ef9e7729e8803c53b8de359a1b09c394167995ce1c70f276a2663472971 383
+module meta meta.wasm sha256:a52f90dbea40062838efe809a62385f5ca2e3cfae60de994a960afbdf0241263 877 kind=0
+module fn fn.wasm sha256:e3fb8db64576a1dba8a13efcd2e63c570910e5b728af2fcd085c5f5f2524a27f 3605 kind=1 arity=66
+leaf meta 0 "cohost.scan/skip-ws"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01skip-ws"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The index of the next form at or after i, past whitespace, commas and\x0a   ; comments."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cs"
+leaf meta 12 "\x01i"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "\x04 "
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x04,"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "\x04\x09"
+leaf fn 10 "\x04\x0d"
+leaf fn 11 "\x04\x0c"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "\x04;"
+leaf fn 14 "vs.core/num-ge"
+inline cohost.scan/ws?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

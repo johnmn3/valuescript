@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.atom/resolve-qsym
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c6725b076d84cf93c112c270dc3a0699d86b8227d8b0bd97b02ba44019ef7026 159
+module meta meta.wasm sha256:9f904438382af4f1dea9c692043fac71f811c4800e04e7578a838e3a64029744 800 kind=0
+module fn fn.wasm sha256:7348bed44d724f4284a76d2fc5581cc6162959589724c4cb4ccaf9cc6e65c6a1 725 kind=1 arity=65
+leaf meta 0 "cohost.atom/resolve-qsym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-qsym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e67f850e3ce59eee"
+leaf fn 1 "clo-35f46c02048bd5cb"
+leaf fn 2 "cohost.adapter/try-all"
+leaf fn 3 "name"
+leaf fn 4 "symbol"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

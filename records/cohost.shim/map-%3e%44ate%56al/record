@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/map->DateVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:534d27b9093ffffd77fce186689b48606dc14fa271c6ed170676fbe7d8d38b6a 114
+order 1000000
+module fn fn.wasm sha256:94a07c80444b347f52586fb6f6df87d3915e8af04e448bee283791d056546ec5 751 kind=1 arity=65
+leaf fn 0 "\x02:millis"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "cohost.shim/DateVal--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--1204288881"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

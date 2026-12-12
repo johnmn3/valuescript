@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.thread/clear-agent-errors
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:33c322a941d41c5af31a3d05a75814f38fb935cdc6535f0dca0b284ec219f1d1 210
+module meta meta.wasm sha256:2d3f7ba90ee6b2142e48f9032087dea0cd4c3491a33b2a131a8f1e6ff597388f 754 kind=0
+module fn fn.wasm sha256:4f7f6462f7cede779aebe97d4d702f5aaf6fed9da2b13b2b5ad97d6b3e05fa71 2367 kind=1 arity=65
+leaf meta 0 "cohost.thread/clear-agent-errors"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01clear-agent-errors"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:ctl"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:failed"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "cohost.adapter/full-class"
+leaf fn 7 "agent is failed; use restart-agent"
+leaf fn 8 "some?"
+leaf fn 9 "str"
+leaf fn 10 "cohost.adapter/installed"
+leaf fn 11 "lookup-value"
+leaf fn 12 "\x02:new-exception"
+leaf fn 13 "\x02:cohost.adapter/absent"
+leaf fn 14 "vs.core/prog--get--3"
+leaf fn 15 "identical?"
+leaf fn 16 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "contains?"
+leaf fn 21 "cohost: adapter provides no "
+leaf fn 22 "vs.core/rt-str2-door"
+leaf fn 23 "vs.core/prog--str--2"
+leaf fn 24 "\x02:capability"
+leaf fn 25 "\x02:cohost/class"
+leaf fn 26 "cohost.adapter/ex-info*"
+leaf fn 27 "\x02:errors"
+leaf fn 28 "vs.core/rt-reset-door"
+leaf fn 29 "vs.core/prog--reset!--2"
+inline cohost.adapter/ex*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

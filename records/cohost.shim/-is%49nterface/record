@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.shim/-isInterface
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:433f57a2ca43508e9bf293c668e6ee6b5db31077461a9ae240821999178dfb6f 65
+module meta meta.wasm sha256:ed2aa93ff878b49b1de639f39f05b1c2207d0db54a9f4a45928091add026608c 492 kind=0
+module fn fn.wasm sha256:4e5dc836ccd9b11dc19c698ee5d92cf2ab74d0198c9969004a583004df09c588 2599 kind=1 arity=65
+leaf meta 0 "cohost.shim/-isInterface"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/interface-preds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "symbol?"
+leaf fn 3 "cohost.shim/canon-cache"
+leaf fn 4 "deref"
+leaf fn 5 "cohost.shim/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost.shim/short-name"
+leaf fn 10 "contains?"
+leaf fn 11 "vs.core/rt-same?"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "cohost.shim/short-name-extra"
+leaf fn 14 "name"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "."
+leaf fn 20 "vs.core/rt-nth-door"
+leaf fn 21 "vs.core/prog--nth--2"
+leaf fn 22 "str"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "java.lang."
+leaf fn 25 "vs.core/rt-str2-door"
+leaf fn 26 "vs.core/prog--str--2"
+leaf fn 27 "symbol"
+leaf fn 28 "vs.core/rt-win-open"
+leaf fn 29 "vs.core/rt-win-q1"
+leaf fn 30 "vs.core/rt-win-q2"
+leaf fn 31 "assoc"
+leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.shim/canon
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/transient-value?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4779993b178d118613225052e3b37403f9d21bda381c56a24720442b464997ad 97
+module meta meta.wasm sha256:50d45b73770b68896974fd92a8acd13a6fc428c8a1d8db7063d3f418d5d2b681 707 kind=0
+module fn fn.wasm sha256:b3858879cdab639faf76d2933e6d4982f489cacb634dbf85f5cb3bb2e3ebe09c 955 kind=1 arity=65
+leaf meta 0 "cohost.shim/transient-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+inline cohost.memory/transient-value?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core//
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f252ff85bde311b2e757db6e2ef078a456eb06e330c109865f25939435e4755c 339
+module meta meta.wasm sha256:f2ff58bcbc5a5e14ae40b790e20b65656a0e0a526217536e3381f563bf288dae 980 kind=0
+module fn fn.wasm sha256:8a02be413e8d1c39a76849affb4b764e31312fba6f8c2459ccc4574c5e8a1a9f 446 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d3e6af9840d3d524e713bd7e2c1064770172dc76248d5d306e26de89e3096f41 534 kind=1 arity=66
+leaf meta 0 "cohost.core//"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01/"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "If no denominators are supplied, returns 1/numerator,\x0a  else returns numerator divided by all of the denominators."
+leaf meta 17 "\x02:inline"
+leaf meta 18 "\x01divide"
+leaf meta 19 "cohost.core/nary-inline"
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.0"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core//"
+leaf fn.1 0 "cohost.shim/Numbers-divide"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

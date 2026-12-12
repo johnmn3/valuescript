@@ -1,0 +1,25 @@
+vs-record 1
+name clo-6992dad9a249949e
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:ca0e580b5202c9b471ceb8997759d7106c6dabc241b3d79e1c00abd0825721bb 755
+module clo-6992dad9a249949e clo-6992dad9a249949e.wasm sha256:a83197d06da62261c45ca796b68c91c7414e78ef9408e32741b947ab7b224639 1169 kind=1 cid=clo-6992dad9a249949e capc=0 argc=2 arity=66
+leaf clo-6992dad9a249949e 0 "nth"
+leaf clo-6992dad9a249949e 1 "cohost.memory/hosting"
+leaf clo-6992dad9a249949e 2 "lookup-value"
+leaf clo-6992dad9a249949e 3 "deref"
+leaf clo-6992dad9a249949e 4 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-6992dad9a249949e 5 "\x02:type"
+leaf clo-6992dad9a249949e 6 "\x02:cohost.memory/no-hosting"
+leaf clo-6992dad9a249949e 7 "\x02:op"
+leaf clo-6992dad9a249949e 8 "\x02:ops"
+leaf clo-6992dad9a249949e 9 "vs.core/rt-kvmap-own"
+leaf clo-6992dad9a249949e 10 "ex-info"
+leaf clo-6992dad9a249949e 11 "throw-error"
+leaf clo-6992dad9a249949e 12 "vs.core/rt-get-door"
+leaf clo-6992dad9a249949e 13 "vs.core/prog--get--2"
+leaf clo-6992dad9a249949e 14 "\x02:assoc"
+leaf clo-6992dad9a249949e 15 "cons"
+leaf clo-6992dad9a249949e 16 "seq-rest"
+leaf clo-6992dad9a249949e 17 "cohost.memory/t-swap-root!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

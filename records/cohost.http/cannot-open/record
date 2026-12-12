@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.http/cannot-open
+source vendor/cohost/src/cohost/http.cljc
+span sha256:d3315a43c6c4886e666793fbca8f000dd70c4a86258bb3a53101cc37d785d286 135
+module meta meta.wasm sha256:9e0b6e473829ae409e4b3ddf9a6c967745f89df0fdfc2fa8a5b6a333e6fbd3a7 813 kind=0
+module fn fn.wasm sha256:10cd2b230d79048644b40d578ad4eed03b4ffc08d0dc6596f31d2d1ff881ae71 612 kind=1 arity=66
+leaf meta 0 "cohost.http/cannot-open"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cannot-open"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01what"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.IllegalArgumentException"
+leaf fn 1 "Cannot open <"
+leaf fn 2 "pr-str"
+leaf fn 3 "> as "
+leaf fn 4 "."
+leaf fn 5 "str"
+leaf fn 6 "cohost.adapter/ex*"
+leaf fn 7 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

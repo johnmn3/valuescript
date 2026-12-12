@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.memory/as-transient
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:608c63d8bac6eff118612b250470c289d739515ea322550dabc5e4706c0092c6 344
+module meta meta.wasm sha256:28fbc9beeab2769fc35b204a10f3439001f4ad6a109b0568ae89a96708f6567f 913 kind=0
+module fn fn.wasm sha256:746ed57067448553975f0b09186d6f4b9a0a4af4c3ff769cbb5199594eb1947d 1710 kind=1 arity=65
+leaf meta 0 "cohost.memory/as-transient"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01as-transient"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The guarded transient of an Eve-backed value: born in the\x0a   current scope, holding the value's bare root and its meta."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:kind"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:root"
+leaf fn 15 "\x02:root-of"
+leaf fn 16 "\x02:meta"
+leaf fn 17 "meta"
+leaf fn 18 "\x02:sealed"
+leaf fn 19 "atom"
+leaf fn 20 "cohost.memory/*transient-scope*"
+leaf fn 21 "\x02:closed"
+leaf fn 22 "zipmap"
+leaf fn 23 "\x02:cohost/kind"
+leaf fn 24 "\x02:cohost.memory/transient"
+leaf fn 25 "\x02:memory/kind"
+leaf fn 26 "\x02:memory/state"
+leaf fn 27 "\x02:memory/scope"
+inline cohost.memory/eve-kind
+inline cohost.memory/eve-root
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,65 @@
+vs-record 1
+name cohost.memory/canonical-form-of
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:e8ebc4868fff102d6f417b1bade9fa68709d2f8d9f0a8b7e8fd42bcb3c827ce2 437
+module meta meta.wasm sha256:8a993c1f577ccd2e3706d289e814a48f025ecd8cafb68b67897c09ca1d3070e2 1088 kind=0
+module value value.wasm sha256:a10758390fb3945cad179182914857f0ae8de447ff23a2bc733bba4e3ee61184 526 kind=2
+module meta.1 meta.1.wasm sha256:03a65d34c3a60671e29b663741d117d68ad45c66b1b292e1b11f1c2130d3d0fd 714 kind=0
+module fn fn.wasm sha256:f7f9beba0bfaeeb3112d15cde7eba6a78d44c5e3107cb68fa953ec1b18c1908a 1463 kind=1 arity=65
+leaf meta 0 "cohost.memory/canonical-form-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01canonical-form-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x's canonical Clojure-level form, for any value: an Eve-backed\x0a   value's form is computed from its root by the hosting; any\x0a   other value is canonicalized by the same walk (nested\x0a   Eve-backed values inside host collections included); a unit-3\x0a   stand-in answers its cached form."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.memory/canonical-form-of"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.memory/canonical-form-of"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.memory"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01canonical-form-of"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:memory/form"
+leaf fn 7 "cohost.memory/hosting"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "some?"
+leaf fn 11 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:cohost.memory/no-hosting"
+leaf fn 14 "\x02:op"
+leaf fn 15 "\x02:canonical-form"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+inline cohost.memory/eve-value?
+inline cohost.memory/host-fn*
+inline cohost.memory/hosting-registered?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

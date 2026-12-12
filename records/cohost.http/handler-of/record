@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.http/handler-of
+source vendor/cohost/src/cohost/http.cljc
+span sha256:82b1b87ab90efb77174aba78d1f6f07f842c358dbc3a0c536c258b54f5ba1441 54
+module meta meta.wasm sha256:97f37a0de89e1f0116048ce4c65d652b0ff8b659803aa74564e4c32accce576e 737 kind=0
+module fn fn.wasm sha256:f9451130c4d435790ccc5db3c6ba2ffb660093f21340f20c35ca43395be13e5c 511 kind=1 arity=65
+leaf meta 0 "cohost.http/handler-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handler-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01as"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost/kind"
+leaf fn 1 "\x02:cohost.http/handler"
+leaf fn 2 "\x02:as"
+leaf fn 3 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

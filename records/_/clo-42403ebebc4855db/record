@@ -1,0 +1,17 @@
+vs-record 1
+name clo-42403ebebc4855db
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b5a5781251cc5976895ef16e5ba8c0fc571de5b8b903dd8220b4f4e2b1524332 161
+module clo-42403ebebc4855db clo-42403ebebc4855db.wasm sha256:993cd466716dd483138778904a9551ec761fb88ea693c220fca11d9bd739a1ec 1116 kind=1 cid=clo-42403ebebc4855db capc=1 argc=1 arity=66
+leaf clo-42403ebebc4855db 0 "cohost.shim/hc-chunked?"
+leaf clo-42403ebebc4855db 1 "lookup-value"
+leaf clo-42403ebebc4855db 2 "seq?"
+leaf clo-42403ebebc4855db 3 "meta"
+leaf clo-42403ebebc4855db 4 "map?"
+leaf clo-42403ebebc4855db 5 "\x02:cohost.shim/chunk"
+leaf clo-42403ebebc4855db 6 "contains?"
+leaf clo-42403ebebc4855db 7 "vs.core/rt-get-door"
+leaf clo-42403ebebc4855db 8 "vs.core/prog--get--2"
+leaf clo-42403ebebc4855db 9 "first"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

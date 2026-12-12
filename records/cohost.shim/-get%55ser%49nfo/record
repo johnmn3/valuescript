@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/-getUserInfo
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:091032d1863f7fa3039de90f390e59ab726f86420484a524945245e3e06ff4fb 85
+module value value.wasm sha256:3f818091b8fbc8a38bb68b82f620dc273ef8e2c0faab01ab4ff328fbcfddac40 701 kind=2
+module meta meta.wasm sha256:02cec018b535772cf43692c38d7554e5ccdde7fd4957291cde3a08ce62374c29 489 kind=0
+leaf value 0 "cohost.shim/-getUserInfo"
+leaf value 1 "getUserInfo"
+leaf value 2 "clo-8aa9750f6fb10783"
+leaf value 3 "\x02:cohost.http/uri"
+leaf value 4 "\x02:cohost.http/url"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getUserInfo"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/http-locator
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

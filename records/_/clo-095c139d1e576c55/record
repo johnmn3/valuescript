@@ -1,0 +1,19 @@
+vs-record 1
+name clo-095c139d1e576c55
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
+module clo-095c139d1e576c55 clo-095c139d1e576c55.wasm sha256:8504a340166b9e917b559a65d753698728ec5323cb65387daa407dc68f89cc6c 1170 kind=1 cid=clo-095c139d1e576c55 capc=0 argc=2 arity=66
+leaf clo-095c139d1e576c55 0 "seq"
+leaf clo-095c139d1e576c55 1 "seq-to-map-for-destructuring"
+leaf clo-095c139d1e576c55 2 "seq?"
+leaf clo-095c139d1e576c55 3 "\x02:meta"
+leaf clo-095c139d1e576c55 4 "vs.core/rt-get-door"
+leaf clo-095c139d1e576c55 5 "vs.core/prog--get--2"
+leaf clo-095c139d1e576c55 6 "\x02:validator"
+leaf clo-095c139d1e576c55 7 "\x02:error-handler"
+leaf clo-095c139d1e576c55 8 "\x02:error-mode"
+leaf clo-095c139d1e576c55 9 "vs.core/rt-kvmap-own"
+leaf clo-095c139d1e576c55 10 "cohost.thread/new-agent"
+leaf clo-095c139d1e576c55 11 "with-meta"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

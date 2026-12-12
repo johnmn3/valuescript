@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/disj
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:51db7a409a841d7e74e165f11af054924df20cccdbaf4af978d23dc812b9bfa8 374
+module meta meta.wasm sha256:462d5cb1153f0d6b784dfeb3680635c65f4aae4b48323ea04ede7da085d57f1a 938 kind=0
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:c529bb75178420c42cd6719c21b4a72e03b6737f413a4ab3963966d8914f9bcf 642 kind=1 arity=66
+leaf meta 0 "cohost.core/disj"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01disj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01set"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01ks"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "disj[oin]. Returns a new set of the same (hashed/sorted) type, that\x0a  does not contain key(s)."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "\x02:static"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.core/dot$disjoin"
+leaf fn.1 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

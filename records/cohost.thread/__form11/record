@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form11
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:7b24188ce2eaae8fffd67a76e90d21c8def4c0b3c89b465356d0f706745997b9 108
+module meta meta.wasm sha256:e9f69dda3c3c2a275d4fcba4e6aab291907b9ad2e5fb31c1d11e4fc1a04ce708 481 kind=0
+leaf meta 0 "cohost.thread/q-empty?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

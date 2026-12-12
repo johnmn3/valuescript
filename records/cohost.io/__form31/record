@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form31
+source vendor/cohost/src/cohost/io.cljc
+span sha256:9735df172c6a0a02e2ed9e1062b1e9b4c515496e613afb4d93e21f02a3a9c4fb 259
+module meta meta.wasm sha256:4311233600b09a797c90794b93be07b4fb40ef9836b52fafb847c6b72fa37605 480 kind=0
+leaf meta 0 "cohost.io/wait-brief!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

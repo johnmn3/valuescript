@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/io-kind-table
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e6c1e501462250ba9f5de5ec08b21f4616fe7e13bd78f8ab54bd8e854dbbc53e 135
+module meta meta.wasm sha256:2ae2054cb92d7e07548f0d73f7b2acc14b67f2412dbdfcd420c506c9025f2449 917 kind=0
+module fn fn.wasm sha256:e4ef12a2390f81ef98738cd8e90fb4b58bbefa136ce707ebafe65eeeb4ad7b2c 613 kind=1 arity=66
+leaf meta 0 "cohost.shim/io-kind-table"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01io-kind-table"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An http-member table answering f for each of the layer kinds ks."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ks"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "clo-70268bb73fa764dc"
+leaf fn 2 "map"
+leaf fn 3 "into"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

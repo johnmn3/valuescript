@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.atom/claim!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:4b3e2dd6123a1c297812f09027f6a1a898227438f7aac5625d83df6a3344be76 500
+module meta meta.wasm sha256:b10ae699e725e8b2c68250b64cbf0ad61835d612c77ba283832395afa233bef4 1006 kind=0
+module fn fn.wasm sha256:f8346371cc6273aaedc3688e3377abeda8e16484faa75d1e1d95046fa0fd20f2 1232 kind=1 arity=65
+leaf meta 0 "cohost.atom/claim!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Take the claim; returns the state snapshot as claimed, or\x0a   ::host if the atom's root lives in the host seat by the time\x0a   the claim lands (the caller then takes the host path)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:open"
+leaf fn 5 "\x02:gate"
+leaf fn 6 "identical?"
+leaf fn 7 "\x02:readers"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "\x02:busy"
+leaf fn 10 "assoc"
+leaf fn 11 "compare-and-set!"
+leaf fn 12 "\x02:host"
+leaf fn 13 "\x02:cohost.atom/host"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

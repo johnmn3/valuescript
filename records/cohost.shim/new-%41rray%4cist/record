@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.shim/new-ArrayList
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5cc82df04daabfc5e5af1c8f99162460cc161bbd6ba7879c27c32acc76d09883 155
+module meta meta.wasm sha256:e186ae3a0245866257856f4fb4c9bde2b3e1c651432c38043cc483ecb2201d37 493 kind=0
+module fn fn.wasm sha256:d5dc6412906e1b52b44e3639f86c79e9d859c818cb817eccb457a8f64e80aba5 599 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:0a49c45d5c79c1577d5e4f6502a22420ddd065ae4d1b99c3d183927e376e997a 980 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-ArrayList"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "atom"
+leaf fn 1 "cohost.adapter/MList--vs-shape"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:vs-lay--307679806"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn.1 0 "atom"
+leaf fn.1 1 "cohost.adapter/MList--vs-shape"
+leaf fn.1 2 "lookup-value"
+leaf fn.1 3 "\x02:vs-lay--307679806"
+leaf fn.1 4 "vs.core/rt-struct-alloc-t"
+leaf fn.1 5 "vs.core/rt-struct-set-mut"
+leaf fn.1 6 "coll?"
+leaf fn.1 7 "vs.core/rt-win-open"
+leaf fn.1 8 "vs.core/rt-win-q1"
+leaf fn.1 9 "vs.core/rt-win-q2"
+leaf fn.1 10 "\x02:state"
+leaf fn.1 11 "vs.core/rt-get-door"
+leaf fn.1 12 "vs.core/prog--get--2"
+leaf fn.1 13 "into"
+leaf fn.1 14 "vs.core/prog-h-state-swap-stmt3"
+inline cohost.adapter/mutable-list
+inline cohost.shim/coll?*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

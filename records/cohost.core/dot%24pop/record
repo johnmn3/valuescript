@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$pop
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a416791a0fb46a8709cc2959935fd553e48c6b81410118992e1b073234293f5d 54
+module value value.wasm sha256:1be3ed3a8eede8669a8c0c1c1652c53eaaca381d67f3d1b1176ca7f2f83f7b6d 536 kind=2
+module meta meta.wasm sha256:15307993c5b98802c9b78e010dfddead26798a33ee160be768a444be8a9125d3 484 kind=0
+leaf value 0 "cohost.core/dot$pop"
+leaf value 1 "pop"
+leaf value 2 "cohost.shim/-pop"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$pop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

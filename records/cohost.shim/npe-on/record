@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/npe-on
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:90ebc04ca7cd70d83c3cbd6b14b699e81d7574d61a4795381bbdcb1723d4cd24 122
+module meta meta.wasm sha256:3a44cf5ba514a1a27fe9d9a3016dd5a7fae4d3feef106dbd51488f6ed2be7247 788 kind=0
+module fn fn.wasm sha256:9e81aea1d19924b771e1d1174c992569d6a811cf6a64b2a03ac2a32e680857b6 560 kind=1 arity=65
+leaf meta 0 "cohost.shim/npe-on"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01npe-on"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 "Cannot invoke \""
+leaf fn 2 "()\" because the target is null"
+leaf fn 3 "str"
+leaf fn 4 "cohost.adapter/ex*"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form51
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:42f2586bd594c94a61c1eb4e51748325dcb8cd02eaddb9b9c1f8faf788d23d25 57
+module meta meta.wasm sha256:db6a35f168fa4f9c501fa22a9411d8a859317c930cd3e660bff1ffb5fa6d6c3b 487 kind=0
+leaf meta 0 "cohost.sql/statement-closed?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

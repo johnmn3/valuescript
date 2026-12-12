@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-isAbsolute
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1ba8f57a267b53f25d8b305ed4dd32bbfe54263d6aaa40224101b7b6bd641b0b 192
+module value value.wasm sha256:fa0dc7928eb044d842129a5c084a28bad000e2ab234806ddf803b19552493d2d 738 kind=2
+module meta meta.wasm sha256:323bf81f8dc1c5b779ef78316d2ee48d0a0419293ed1185f8a933d0bdf5733dd 488 kind=0
+leaf value 0 "cohost.shim/-isAbsolute"
+leaf value 1 "isAbsolute"
+leaf value 2 "\x02:cohost.http/uri"
+leaf value 3 "clo-2ab7baf7099e07d7"
+leaf value 4 "\x02:cohost.io/file"
+leaf value 5 "clo-69fb26ab902f2c93"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-isAbsolute"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.io/file-absolute?
+inline cohost.io/file-path
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

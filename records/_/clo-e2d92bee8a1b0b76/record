@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e2d92bee8a1b0b76
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:273231ef96652f049be17ea3b35083cab1ad4cc8fcb008c9581fc71af770bce8 86
+module clo-e2d92bee8a1b0b76 clo-e2d92bee8a1b0b76.wasm sha256:327786a3d7f2fdb2fc8c0ce2cd6100cb5b2d0c2a7b64679d7a34f9ef71f36d19 593 kind=1 cid=clo-e2d92bee8a1b0b76 capc=0 argc=1 arity=65
+leaf clo-e2d92bee8a1b0b76 0 "\x02:state"
+leaf clo-e2d92bee8a1b0b76 1 "vs.core/rt-get-door"
+leaf clo-e2d92bee8a1b0b76 2 "vs.core/prog--get--2"
+leaf clo-e2d92bee8a1b0b76 3 "deref"
+leaf clo-e2d92bee8a1b0b76 4 "\x02:port"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

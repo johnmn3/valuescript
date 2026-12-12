@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form162
+source vendor/cohost/src/cohost/io.cljc
+span sha256:ba1c2b10ea665a611e1db0a0a7848d694dce3d1389e23851b224985c897b592e 362
+module meta meta.wasm sha256:6cccbb70a91888f4a7a5fc5c9e3b9e60ae511ce6744ee1866d62ed09faacac6f 481 kind=0
+leaf meta 0 "cohost.io/needs-flush?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

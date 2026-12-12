@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/Math-toRadians
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ef79bcdfbba0a9ea0978fe69de4904c560eea96c31d9b2111eb9aba578eabce6 83
+module value value.wasm sha256:c31c1498d3a6e5545b83350745607abd1d65ca589c67c50a05c5dc780edef4a7 945 kind=2
+module meta meta.wasm sha256:0cd550cef2425ad614a3017fc4b55038b642607510602cc34e793a78e82a6b03 491 kind=0
+leaf value 0 "cohost.shim/Math-toRadians"
+leaf value 1 "clo-a1e3d99717aed3d6"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01toRadians"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-toRadians"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

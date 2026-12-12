@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.thread/agent-state
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:2bde1315df6a39d616fdaa8028701c8ea39a52532237b3a4492e498896541606 101
+module meta meta.wasm sha256:e65019e28be27806b931cad9a443a151f9c57b6462c118f67b01a0b7c9921b0d 849 kind=0
+module fn fn.wasm sha256:43ba50a05e00408680ac436d1780aa12f3dc557a1dee815917749d088db06f57 545 kind=1 arity=65
+leaf meta 0 "cohost.thread/agent-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agent-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An agent's current state: what deref of the agent reads."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ag"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.sql/__form35
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:c259096fcb6955cba03c8d55b3e53176623937049f19ed9237ea156456b130b1 80
+module meta meta.wasm sha256:626a95c7e3f64a2f41379c8f8c6ea41f5485438713c720c6bae98f4f49e7463b 483 kind=0
+leaf meta 0 "cohost.sql/clear-params!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

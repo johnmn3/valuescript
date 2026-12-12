@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-getLocalPort
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d7c6f473d06aa64c314e01b6ff2dc6da24ad02e407d595ef120c7e05085f27a0 203
+module value value.wasm sha256:268ce0f7c519bfec27a1d9cb472570382891c88d0f47d01d71b4cf9fabc731bf 738 kind=2
+module meta meta.wasm sha256:b00a2d01062c1e27d8957f42ea8dcd2b6f74c3575c12e456fd3ec2c68a2fe313 490 kind=0
+leaf value 0 "cohost.shim/-getLocalPort"
+leaf value 1 "getLocalPort"
+leaf value 2 "\x02:cohost.io/server-socket"
+leaf value 3 "clo-9df546fb017fde98"
+leaf value 4 "\x02:cohost.io/socket"
+leaf value 5 "clo-72763a58bf4cf63a"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getLocalPort"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.io/server-port
+inline cohost.io/socket-local-port
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-9422e74a7d2c18dd
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:817d23dfc8945e3306ba098e445f1b002313ec7e2006aa43968fffda5d32d2bf 822
+module clo-9422e74a7d2c18dd clo-9422e74a7d2c18dd.wasm sha256:3c5a478f3f3fdb709ee684482f7bc836b678b5f9283986bd55c0c9a60b906a72 842 kind=1 cid=clo-9422e74a7d2c18dd capc=1 argc=1 arity=66
+leaf clo-9422e74a7d2c18dd 0 "cohost.shim/new-Volatile"
+leaf clo-9422e74a7d2c18dd 1 "lookup-value"
+leaf clo-9422e74a7d2c18dd 2 "identity"
+leaf clo-9422e74a7d2c18dd 3 "clo-c13912a58bea9191"
+leaf clo-9422e74a7d2c18dd 4 "clo-aebf70fb8d86d2b1"
+leaf clo-9422e74a7d2c18dd 5 "clo-9094b7754c818a13"
+leaf clo-9422e74a7d2c18dd 6 "cons"
+leaf clo-9422e74a7d2c18dd 7 "make-arity-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

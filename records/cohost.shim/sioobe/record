@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/sioobe
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9f1185285006f8417322cd9fe8930aa4c99d12ad9ba1048f658255e1f1889b49 78
+module meta meta.wasm sha256:862831312e57525d0fe5ce4c573be28f62a416990a197b7b0b8c1c8d794f85a7 790 kind=0
+module fn fn.wasm sha256:7614554ee99004d54af827929a18854476229ed6d8aac13d2d0820665fe2d15b 497 kind=1 arity=65
+leaf meta 0 "cohost.shim/sioobe"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sioobe"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.StringIndexOutOfBoundsException"
+leaf fn 1 "cohost.adapter/ex*"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

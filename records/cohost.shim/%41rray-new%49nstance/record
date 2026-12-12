@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Array-newInstance
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
+module meta meta.wasm sha256:07657954382a08ea7b6a30946e71580071c325cd07b49c500c5fecf0faee75e4 497 kind=0
+module fn fn.wasm sha256:181f280442125c41f0b542c8935def61a417ec80711ca34b5236d7b4b77fffe2 1100 kind=1 arity=66
+leaf meta 0 "cohost.shim/Array-newInstance"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "array-map"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01int"
+leaf fn 3 "\x01long"
+leaf fn 4 "\x01short"
+leaf fn 5 "\x01byte"
+leaf fn 6 "\x01double"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "\x01float"
+leaf fn 9 "\x01boolean"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "identity"
+leaf fn 14 "clo-18fb9b6e760ba82e"
+leaf fn 15 "number?"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vec"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-69db6725a19915e0
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-69db6725a19915e0 clo-69db6725a19915e0.wasm sha256:1a6247dd462a0e27431f70cad7038afd3864855da8a1382a335919c5f3bca36d 1724 kind=1 cid=clo-69db6725a19915e0 capc=0 argc=1 arity=65
+leaf clo-69db6725a19915e0 0 "coll?"
+leaf clo-69db6725a19915e0 1 "symbol?"
+leaf clo-69db6725a19915e0 2 "fn?"
+leaf clo-69db6725a19915e0 3 "cohost.shim/h-var?"
+leaf clo-69db6725a19915e0 4 "lookup-value"
+leaf clo-69db6725a19915e0 5 "cohost.shim/h-namespace?"
+leaf clo-69db6725a19915e0 6 "map?"
+leaf clo-69db6725a19915e0 7 "\x02:cohost.atom/atom"
+leaf clo-69db6725a19915e0 8 "\x02:cohost/kind"
+leaf clo-69db6725a19915e0 9 "vs.core/rt-get-door"
+leaf clo-69db6725a19915e0 10 "vs.core/prog--get--2"
+leaf clo-69db6725a19915e0 11 "identical?"
+leaf clo-69db6725a19915e0 12 "cohost.shim/host-atom?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

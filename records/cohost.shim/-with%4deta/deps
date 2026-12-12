@@ -1,0 +1,10 @@
+cohost.atom/atom-value?
+cohost.atom/with-meta-atom
+cohost.memory/eve-backed?
+cohost.memory/t-with-meta
+cohost.memory/with-meta*
+cohost.shim/transient-value?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+with-meta

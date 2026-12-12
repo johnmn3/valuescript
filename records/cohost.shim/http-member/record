@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/http-member
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5976f02fa08f46974e189bed1d5f0ddceebd9259aaf8c4cd0c2ef5b207295bd1 658
+module meta meta.wasm sha256:f6c3f9dba3c42d51911825576925fd7653ec1e13bda17b53fd94f1898a03bfef 1048 kind=0
+module fn fn.wasm sha256:123e4a3fe72fb9db5d26f3505c6d64c3634aa467290afbb3cfb2e9211195012e 660 kind=1 arity=66
+leaf meta 0 "cohost.shim/http-member"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01http-member"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An instance member m: table maps a layer kind to the fn of [target & args]\x0a   answering it; anything else is the target's own member m (the host's\x0a   :invoke-member), else the shim's miss for it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "\x01table"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol"
+leaf fn 1 "cohost.shim/missing-method"
+leaf fn 2 "identity"
+leaf fn 3 "clo-3e2ece73474086fa"
+leaf fn 4 "make-variadic-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

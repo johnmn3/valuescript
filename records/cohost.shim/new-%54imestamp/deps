@@ -1,0 +1,8 @@
+atom
+cohost.shim/->TimestampVal
+cohost.shim/cal-fdiv
+vs.core/num-mul
+vs.core/num-sub
+vs.core/prog-h-def-var!
+vs.core/rt-kvmap-own
+vs.core/rt-var-of-fn

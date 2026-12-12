@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/reduce-kv
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:37fb906a059c21606cf2ecb640b671899c8e0be253158a194efaac21e6f4c39d 534
+module meta meta.wasm sha256:e7dcf6745b5a253df2298cd19ba3c18557bf20a378393d870c23404465fe640d 1169 kind=0
+module fn fn.wasm sha256:80d5540eb0433a9d7418fce57c254a15f3e89a9547f6550fb7b0afb25353a1e7 566 kind=1 arity=67
+leaf meta 0 "cohost.core/reduce-kv"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reduce-kv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01coll"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Reduces an associative collection. f should be a function of 3\x0a  arguments. Returns the result of applying f to init, the first key\x0a  and the first value in coll, then applying f to that result and the\x0a  2nd key and value, etc. If coll contains no entries, returns init\x0a  and f is not called. Note that reduce-kv is supported on vectors,\x0a  where the keys will be the ordinals."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.4"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/-kvreduce"
+leaf fn 1 "lookup-value"
+inline cohost.shim/protocols-kv-reduce
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

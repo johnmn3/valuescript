@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/system-newline
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:759744f906bd8c0b5222ad4cd58571d3832fdd8999f27c797f52096f8854bc45 87
+module value value.wasm sha256:a3ac718fef5811244f7cb1bb3be762a9e3804a478f18cefead2f0424e076b72e 875 kind=2
+module meta meta.wasm sha256:1fdf436cefe1416c27ec5b00aaf9a7afd1eb67d57c01803fd74ea48bea7d2fa5 700 kind=0
+leaf value 0 "cohost.core/system-newline"
+leaf value 1 "cohost.shim/system-properties"
+leaf value 2 "lookup-value"
+leaf value 3 "deref"
+leaf value 4 "line.separator"
+leaf value 5 "cohost.shim/property-defaults"
+leaf value 6 "vs.core/rt-get-door"
+leaf value 7 "vs.core/rt-same?"
+leaf value 8 "vs.core/prog--get--2"
+leaf value 9 "vs.core/prog--get--3"
+leaf value 10 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/system-newline"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01system-newline"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.shim/System-getProperty
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

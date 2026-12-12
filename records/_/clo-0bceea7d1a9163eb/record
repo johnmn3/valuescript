@@ -1,0 +1,11 @@
+vs-record 1
+name clo-0bceea7d1a9163eb
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-0bceea7d1a9163eb clo-0bceea7d1a9163eb.wasm sha256:e854fc7fd7579c3502a5e3e08f7fd643e5d2157c4c033d783359cc0fe7f8e071 715 kind=1 cid=clo-0bceea7d1a9163eb capc=1 argc=0 arity=65
+leaf clo-0bceea7d1a9163eb 0 "cohost.adapter/cap"
+leaf clo-0bceea7d1a9163eb 1 "lookup-value"
+leaf clo-0bceea7d1a9163eb 2 "\x02:resolve-core"
+leaf clo-0bceea7d1a9163eb 3 "\x02:var-get"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

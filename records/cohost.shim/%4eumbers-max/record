@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/Numbers-max
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:df7e1463d600611100f6ddac4d0905adaccc396666b944325bfd0023bfa4179a 79
+module meta meta.wasm sha256:8f92ebe4322836381dca16da38725dd22ebd17a6cbe27c896f5f2621c2fffa9d 491 kind=0
+module fn fn.wasm sha256:9026cae200021a786c2ba75a27b90e1a4534c745d193ae3ec0384f3c622e35da 1236 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-max"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-nan?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-gt"
+layout value
+minter 664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c cutoff=c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

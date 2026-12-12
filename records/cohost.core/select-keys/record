@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/select-keys
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c82ce0e85b3bdb0795a6503c53c8a1beb2eceb94876c0f7d22fbcf325afd5d16 367
+module meta meta.wasm sha256:9eb6bcb74204a64eddfd6b1661981d7437d6a804e48b88845d86e4ce0ca246fa 897 kind=0
+module fn fn.wasm sha256:7a77c5edccfd199ae7e3c12ce8eb9f2f6e4560bc6091673eaf780ddca0def6d3 1243 kind=1 arity=66
+leaf meta 0 "cohost.core/select-keys"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01select-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01map"
+leaf meta 10 "\x01keyseq"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a map containing only those entries in map whose key is in keys"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "cohost.core/seq"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "cohost.shim/RT-find"
+leaf fn 5 "cohost.core/conj"
+leaf fn 6 "cohost.core/next"
+leaf fn 7 "\x01clojure.lang.IMeta"
+leaf fn 8 "cohost.shim/instance-of?"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "cohost.core/dot$withMeta"
+inline cohost.core/meta
+inline cohost.core/with-meta
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

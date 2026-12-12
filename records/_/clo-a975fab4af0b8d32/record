@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a975fab4af0b8d32
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d0bcc1609154ad36bd400ba5ef35217d31397159bf6091f2d003fcc3877f3823 90
+module clo-a975fab4af0b8d32 clo-a975fab4af0b8d32.wasm sha256:856f347c4e562ffdddb58c7075d0bcb379b6b9fa653db80d56f46271007bd261 505 kind=1 cid=clo-a975fab4af0b8d32 capc=0 argc=2 arity=66
+leaf clo-a975fab4af0b8d32 0 "\x02:tag"
+leaf clo-a975fab4af0b8d32 1 "\x02:form"
+leaf clo-a975fab4af0b8d32 2 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

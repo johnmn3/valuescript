@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/Integer-toBinaryString
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:de91fc0e087a27a86185c0a25cc98b6fc2e4df1cb5e17ea23b1d503c1c183d05 67
+module meta meta.wasm sha256:0835ce490a018a539dc99b7120ece24062c5a8bfd41367cba4015c3483a3d09c 502 kind=0
+module fn fn.wasm sha256:6bec0bd2bd38a4a8c54e183d0b248f0841c6244ca6e3f38297e67050712f5d61 2475 kind=1 arity=65
+leaf meta 0 "cohost.shim/Integer-toBinaryString"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/Numbers-addP"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "18446744073709551616"
+leaf fn 4 "vs--bigint"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "0"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/num-neg?"
+leaf fn 9 "cohost.shim/Numbers-minusP"
+leaf fn 10 "list"
+leaf fn 11 "-"
+leaf fn 12 "cons"
+leaf fn 13 "apply"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "cohost.shim/radix-digits"
+leaf fn 16 "vs.core/num-rem"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+inline cohost.shim/radix-str
+inline cohost.shim/unsigned
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

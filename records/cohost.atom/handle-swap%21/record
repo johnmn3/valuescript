@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.atom/handle-swap!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:f3d7c8738d69bb53fe2e758589cf4b3213e87d6b4a6428ea2ff55d516e1c14b2 476
+module meta meta.wasm sha256:45cafdb72e70bbb41508a075ac58f0522bf36f64ca867976559f250fff13b542 1225 kind=0
+module fn fn.wasm sha256:640181b2fe298feae54d78af1c868915a8b1cac32d58caec2687b5a9fe022ffc 805 kind=1 arity=67 rest=1
+leaf meta 0 "cohost.atom/handle-swap!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handle-swap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Swap an Eve handle with f: the factory's :swap-eve! where the\x0a   seat provides one, else the host core's swap!. On most seats\x0a   an Eve handle is a host atom and core swap! is its swap; on\x0a   :clje the handle is an Eve deftype whose swap is eve.host's\x0a   -swap dispatch, and core swap! refuses it (function_clause,\x0a   measured on clojerl b0cbe4e)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01args"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:swap-eve!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "apply"
+leaf fn 7 "swap!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

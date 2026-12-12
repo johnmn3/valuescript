@@ -1,0 +1,14 @@
+vs-record 1
+name clo-5316d43f05e780a6
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
+module clo-5316d43f05e780a6 clo-5316d43f05e780a6.wasm sha256:26832bf4ac393acdbdf2d1961915348cba010adf6d96a7cecfcf9d7b1ed6e3cc 869 kind=1 cid=clo-5316d43f05e780a6 capc=3 argc=1 arity=68
+leaf clo-5316d43f05e780a6 0 "\x02:read"
+leaf clo-5316d43f05e780a6 1 "atom"
+leaf clo-5316d43f05e780a6 2 "identity"
+leaf clo-5316d43f05e780a6 3 "vector"
+leaf clo-5316d43f05e780a6 4 "clo-4c3816d3e3251284"
+leaf clo-5316d43f05e780a6 5 "clo-a130560da3dc78df"
+leaf clo-5316d43f05e780a6 6 "cohost.adapter/try-all"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,11 @@
+clojure.core/merge
+cohost.adapter/java-statics
+list
+vs.core/prog--get--3
+vs.core/prog-h-def-meta!
+vs.core/rt-get-door
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-var-of-fn
+vs.macros/defn-core

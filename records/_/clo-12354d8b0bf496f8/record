@@ -1,0 +1,15 @@
+vs-record 1
+name clo-12354d8b0bf496f8
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7ecd7cd5d65dc3f96a10dc9ac244d43b6f630f5cb748338e724f6c7bd1ca8202 162
+module clo-12354d8b0bf496f8 clo-12354d8b0bf496f8.wasm sha256:1bdb8b9ec2f88fa83d59d2e6e51bc905384dec9b15555eb82630f00f3407d3bc 710 kind=1 cid=clo-12354d8b0bf496f8 capc=0 argc=1 arity=65
+leaf clo-12354d8b0bf496f8 0 "cohost.shim/Thread-currentThread"
+leaf clo-12354d8b0bf496f8 1 "lookup-value"
+leaf clo-12354d8b0bf496f8 2 "\x02:state"
+leaf clo-12354d8b0bf496f8 3 "vs.core/rt-get-door"
+leaf clo-12354d8b0bf496f8 4 "vs.core/prog--get--2"
+leaf clo-12354d8b0bf496f8 5 "deref"
+leaf clo-12354d8b0bf496f8 6 "\x02:owner"
+leaf clo-12354d8b0bf496f8 7 "identical?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

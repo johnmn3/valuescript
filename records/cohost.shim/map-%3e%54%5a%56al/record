@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/map->TZVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6e22812f60e1169edb8061d3a8f8b5af8151b2be3edf27cf552377b1a6e535fd 159
+order 1000000
+module fn fn.wasm sha256:126df558285337f046521d63274bf9d00be83038d22e0e2b6eaa83d626f71f7f 816 kind=1 arity=65
+leaf fn 0 "\x02:offset-minutes"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:id"
+leaf fn 4 "cohost.shim/TZVal--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay-215609932"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

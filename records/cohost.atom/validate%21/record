@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.atom/validate!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:4fc0857ac5b93a3d43dee0ad5d5b7955c6fe2daf8c67c6880561355da404df7a 158
+module meta meta.wasm sha256:fd788774fea22680874b7338a7f4436e35508ee51f1dff8e800f7096c82cd5b7 814 kind=0
+module fn fn.wasm sha256:a6a3c8c35ecf3583558ac8ace0fd979482c022d76aa6c8e20349cfd817a7f8da 877 kind=1 arity=66
+leaf meta 0 "cohost.atom/validate!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validate!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01validator"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.IllegalStateException"
+leaf fn 1 "Invalid reference state"
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

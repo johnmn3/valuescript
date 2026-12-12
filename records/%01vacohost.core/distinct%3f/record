@@ -1,0 +1,17 @@
+vs-record 1
+name vacohost.core/distinct?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+order 1000000
+module fn fn.wasm sha256:66dd01e9eef7dce0bf854a47fface4f9db91c2388eada7f258222dd0ecfe450e 1218 kind=1 arity=67
+leaf fn 0 "cohost.core/not="
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-setof-own"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "next"
+leaf fn 6 "cohost.shim/RT-contains"
+leaf fn 7 "cohost.core/conj"
+leaf fn 8 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

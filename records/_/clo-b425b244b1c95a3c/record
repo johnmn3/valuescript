@@ -1,0 +1,14 @@
+vs-record 1
+name clo-b425b244b1c95a3c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:449a00fa8cb1f07d6e738544307fae3e6c2c299b3ddf1fdf462f1992a253470b 133
+module clo-b425b244b1c95a3c clo-b425b244b1c95a3c.wasm sha256:835f112445f663ad9a32d4b6e1c8085c3ad08eaf280d2f8c519fda75faaeb397 843 kind=1 cid=clo-b425b244b1c95a3c capc=0 argc=1 arity=65
+leaf clo-b425b244b1c95a3c 0 "\x02:cohost.http/url"
+leaf clo-b425b244b1c95a3c 1 "\x02:cohost/kind"
+leaf clo-b425b244b1c95a3c 2 "vs.core/rt-get-door"
+leaf clo-b425b244b1c95a3c 3 "vs.core/prog--get--2"
+leaf clo-b425b244b1c95a3c 4 "identical?"
+leaf clo-b425b244b1c95a3c 5 "\x02:host"
+leaf clo-b425b244b1c95a3c 6 ""
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fc26e14058dbd60d
+source vendor/cohost/src/cohost/http.cljc
+span sha256:252c4a516ff6f6c5ae7d8c3dc573efe13fa17e585bcc0d7ede0da2ef79ff2527 619
+module clo-fc26e14058dbd60d clo-fc26e14058dbd60d.wasm sha256:212ecbb2577484e13ab54b9c5318962731711d2ff3fa69ec371a986b0861ba1e 482 kind=1 cid=clo-fc26e14058dbd60d capc=0 argc=1 arity=65
+leaf clo-fc26e14058dbd60d 0 "\x02:status"
+leaf clo-fc26e14058dbd60d 1 "\x02:error"
+leaf clo-fc26e14058dbd60d 2 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

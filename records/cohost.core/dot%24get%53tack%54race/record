@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$getStackTrace
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3d39d782c2f2d52c4f25b778e55b5a9a74d5de88180b4cfd645df2d9eea0ac80 84
+module value value.wasm sha256:6c21486e438bc1f8422d04cc2f58ebd4623ba3fd2bfe4e836800fbaaf6dea811 566 kind=2
+module meta meta.wasm sha256:c5792f04ba68f7e191ba173d0c6a5f17847dd3429c902395860536e6c3a6fa07 494 kind=0
+leaf value 0 "cohost.core/dot$getStackTrace"
+leaf value 1 "getStackTrace"
+leaf value 2 "cohost.shim/-getStackTrace"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getStackTrace"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

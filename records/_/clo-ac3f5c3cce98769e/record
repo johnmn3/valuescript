@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ac3f5c3cce98769e
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
+module clo-ac3f5c3cce98769e clo-ac3f5c3cce98769e.wasm sha256:656c29ccb51ab4a11bdb1b7926725f7a73a626a31bd5f9fb5d6ddc13818461eb 559 kind=1 cid=clo-ac3f5c3cce98769e capc=0 argc=3 arity=67
+leaf clo-ac3f5c3cce98769e 0 "cohost.thread/send-off-executor"
+leaf clo-ac3f5c3cce98769e 1 "cohost.thread/dispatch!"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/sequential?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:03da5919da0544d5b635896d469f78b549725b23265e41489b0001e12740cff1 184
+module meta meta.wasm sha256:97e28ec3b11688785ef88d9b472a36cad1796a96e66d6c9c4c3eec6fb364f30e 854 kind=0
+module fn fn.wasm sha256:5443eff03f2d9f9751fbf37d547983d5cc0abc39f35d9683b2fc80327a713e8d 485 kind=1 arity=65
+leaf meta 0 "cohost.core/sequential?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sequential?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns true if coll implements Sequential"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Sequential"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$clojure_lang_Sequential
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

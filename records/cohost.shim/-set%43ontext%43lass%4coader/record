@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-setContextClassLoader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:374f7eb3522187cffb1962dc706613d0f3f6a50a9cacbedeb11d16799bf51634 150
+module value value.wasm sha256:56fc3719295ebd7c8236c69d363c1e0f14f6ffdb3b127f8a094030aab5152f49 732 kind=2
+module meta meta.wasm sha256:bc89c3c10d50f2ec4e3ee5c86abf8cec6cd2d5ce00f3a3b506874914a887ac79 499 kind=0
+leaf value 0 "cohost.shim/-setContextClassLoader"
+leaf value 1 "setContextClassLoader"
+leaf value 2 "\x02:cohost.thread/thread"
+leaf value 3 "clo-aba1e3e2946f00a8"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setContextClassLoader"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

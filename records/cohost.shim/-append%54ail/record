@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-appendTail
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ad7e85ece5f6af36e3b634e2a6ff0e55e587a73cc8c5c87fb9dea68ce6e77e67 52
+module meta meta.wasm sha256:5412d9c3051bede5aa21bc100b04b92539fdc18fdeaf9df385c56aac702fe1ea 491 kind=0
+module fn fn.wasm sha256:93c801e3cd7bce78eb70ac242ca411ee7b3a8c522334b8e609c4cd9e5f209d21 941 kind=1 arity=66
+leaf meta 0 "cohost.shim/-appendTail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:s"
+leaf fn 7 "\x02:append"
+leaf fn 8 "cohost.shim/h-sb-append!"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-text-subs2"
+inline cohost.shim/m-append-tail
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

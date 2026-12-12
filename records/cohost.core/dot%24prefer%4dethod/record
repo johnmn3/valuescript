@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$preferMethod
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b14e96dd2852a8573eda4725a443f9466888cedcd9ff604d4ffc626c82e0d1fd 81
+module value value.wasm sha256:4bd8f2e36a729336f5576c0780740aaf051e60ac9cd533781cc44b89d5d2e16f 563 kind=2
+module meta meta.wasm sha256:5c6f3ec21a8bb2cc2811c1862afa689e505d04fe6aabce7a9f7150840c4e2131 493 kind=0
+leaf value 0 "cohost.core/dot$preferMethod"
+leaf value 1 "preferMethod"
+leaf value 2 "cohost.shim/-preferMethod"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$preferMethod"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

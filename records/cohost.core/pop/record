@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.core/pop
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cbee22d5a43ecce98d590363cb6dec0f9dc4a23f06daacb882eb44c39115b08c 349
+module meta meta.wasm sha256:ffed584d82a93c6e56851e3de3ec61c0215ffb9eec5caf098cc6daba1e9a61e9 1017 kind=0
+module fn fn.wasm sha256:5a6f65a1400347345b37a6e6732f4ba3c63ae4c6b60d40fa5b71b88b71cc855f 2563 kind=1 arity=65
+leaf meta 0 "cohost.core/pop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "For a list or queue, returns a new list/queue without the first\x0a  item, for a vector, returns a new vector without the last item. If\x0a  the collection is empty, throws an exception.  Note - not the same\x0a  as next/butlast."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "\x01java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "\x02:memory/kind"
+leaf fn 11 "\x02:vector"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 14 "\x02:map"
+leaf fn 15 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 16 "\x02:set"
+leaf fn 17 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 18 "\x01clojure.lang.ITransientCollection"
+leaf fn 19 " cannot be cast to class clojure.lang.IPersistentCollection"
+leaf fn 20 "str"
+leaf fn 21 "cohost.adapter/ex*"
+leaf fn 22 "throw-error"
+leaf fn 23 "pop"
+inline cohost.shim/RT-pop
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

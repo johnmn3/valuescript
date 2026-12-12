@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/methods
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:68405447270ecad1783d9ef6e6c2aad922df230dd4feb82db00e624e5a6330a6 208
+module meta meta.wasm sha256:2515b14b0ac1f90af95371da63f2c899a1cf1e31318929e73d35b3cf858dbf93 876 kind=0
+module fn fn.wasm sha256:d992c01b8b17445b7a6eef2c06e54e6f91eac2636c8f438f03af173476402fc7 515 kind=1 arity=65
+leaf meta 0 "cohost.core/methods"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01methods"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01multifn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Given a multimethod, returns a map of dispatch values -> dispatch fns"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getMethodTable"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

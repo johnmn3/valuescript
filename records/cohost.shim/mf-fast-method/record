@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/mf-fast-method
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9ca3e8ff183f2140d8f46a7c666f39a6f88601c61afb806fd281cc2ca1119d8e 1205
+module meta meta.wasm sha256:ff7878eb673663c290f9fea60957c5a6a14cd01ca9f8184cb39f7063222557b0 1299 kind=0
+module fn fn.wasm sha256:af3022cd87eb2caccf71810f87aa941472255523e4ace0529f6139a988513fa9 1717 kind=1 arity=67
+leaf meta 0 "cohost.shim/mf-fast-method"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mf-fast-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "mf-method behind a one-entry cache (adapter :multimethod-cache?): mc holds\x0a   [state-value hierarchy-ref hierarchy-value {dv method}], good while the\x0a   multimethod's state (methods, prefers, default) and its hierarchy's value\x0a   are the very ones it was filled under; a dv it lacks is found with\x0a   mf-find-method and added. No atom swap on a hit or a miss. (A host's\x0a   h-mm-hit makes the same hit check first, in one call.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01state"
+leaf meta 12 "\x01mc"
+leaf meta 13 "\x01dv"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "\x02:hierarchy"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "identical?"
+leaf fn 7 "find"
+leaf fn 8 "val"
+leaf fn 9 "cohost.shim/mf-find-method"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/rt-reset-door"
+leaf fn 12 "vs.core/prog--reset!--2"
+leaf fn 13 "vs.core/rt-kvmap-own"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

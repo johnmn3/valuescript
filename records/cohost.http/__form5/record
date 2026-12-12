@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.http/__form5
+source vendor/cohost/src/cohost/http.cljc
+span sha256:06362378e2a5a95eb4c91750b426b07c4b0c8bbdfab752747b04b86c344184e3 157
+module meta meta.wasm sha256:a7dffd8936d11cfd55b7036f631f88f32db7ed06ca31dc3e4a010a6bf573290c 481 kind=0
+leaf meta 0 "cohost.http/split-once"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

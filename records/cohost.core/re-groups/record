@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/re-groups
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:41509b2086ab06785fd5fbd547d15414319564e5fe69044a092c892ae2b2a0f7 473
+module meta meta.wasm sha256:d2dd484d96bb663103e93e1e3fe1c7270ee1c0ade7118f2ff030f7bb798f8d07 1034 kind=0
+module fn fn.wasm sha256:7a31291f31e4a5a5bb613a54f2ec1e8253d0910176943a61cc7068ff1ac82f82 1043 kind=1 arity=65
+leaf meta 0 "cohost.core/re-groups"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-groups"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the groups from the most recent match/find. If there are no\x0a  nested groups, returns a string of the entire match. If there are\x0a  nested groups, returns a vector of the groups, the first element\x0a  being the entire match."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$groupCount"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/zero?"
+leaf fn 3 "cohost.core/dot$group"
+leaf fn 4 "cohost.core/<="
+leaf fn 5 "cohost.core/conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "cohost.shim/Numbers-inc"
+inline cohost.core/inc
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

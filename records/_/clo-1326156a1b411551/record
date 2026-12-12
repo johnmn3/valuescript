@@ -1,0 +1,25 @@
+vs-record 1
+name clo-1326156a1b411551
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c875287fae91ccc044c77343aa8f82d94a0cc6f0bc32509ef4bece1258ab0371 99
+module clo-1326156a1b411551 clo-1326156a1b411551.wasm sha256:47e7e4a8c0f91f7994c0115f120ec7c4073edf9c11e96a117d3bf8a89dc87e03 1323 kind=1 cid=clo-1326156a1b411551 capc=0 argc=2 arity=66
+leaf clo-1326156a1b411551 0 "\x02:state"
+leaf clo-1326156a1b411551 1 "vs.core/rt-get-door"
+leaf clo-1326156a1b411551 2 "vs.core/prog--get--2"
+leaf clo-1326156a1b411551 3 "cohost.shim/Thread-currentThread"
+leaf clo-1326156a1b411551 4 "lookup-value"
+leaf clo-1326156a1b411551 5 "deref"
+leaf clo-1326156a1b411551 6 "\x02:owner"
+leaf clo-1326156a1b411551 7 "\x02:count"
+leaf clo-1326156a1b411551 8 "vs.core/rt-kvmap-own"
+leaf clo-1326156a1b411551 9 "compare-and-set!"
+leaf clo-1326156a1b411551 10 "boolean"
+leaf clo-1326156a1b411551 11 "identical?"
+leaf clo-1326156a1b411551 12 "vs.core/rt-win-open"
+leaf clo-1326156a1b411551 13 "vs.core/rt-win-q1"
+leaf clo-1326156a1b411551 14 "vs.core/rt-win-q2"
+leaf clo-1326156a1b411551 15 "update"
+leaf clo-1326156a1b411551 16 "vs.core/num-inc"
+leaf clo-1326156a1b411551 17 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

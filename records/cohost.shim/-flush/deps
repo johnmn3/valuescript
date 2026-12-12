@@ -1,0 +1,7 @@
+cohost.io/flush-output!
+cohost.io/flush-writer!
+cohost.io/output-stream-value?
+cohost.io/writer-value?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

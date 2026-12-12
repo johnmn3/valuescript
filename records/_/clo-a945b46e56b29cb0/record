@@ -1,0 +1,15 @@
+vs-record 1
+name clo-a945b46e56b29cb0
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
+module clo-a945b46e56b29cb0 clo-a945b46e56b29cb0.wasm sha256:d6bd10e03e63f159c250c48f376fdf6b8f2395e1d6736c5e14eec4725e9a4b59 1055 kind=1 cid=clo-a945b46e56b29cb0 capc=2 argc=2 arity=68
+leaf clo-a945b46e56b29cb0 0 "\x01clojure.lang.IDeref"
+leaf clo-a945b46e56b29cb0 1 "cohost.shim/instance-of?"
+leaf clo-a945b46e56b29cb0 2 "cohost.core/dot$deref"
+leaf clo-a945b46e56b29cb0 3 "lookup-value"
+leaf clo-a945b46e56b29cb0 4 "cohost.core/dot$get"
+leaf clo-a945b46e56b29cb0 5 "cohost.shim/RT-contains"
+leaf clo-a945b46e56b29cb0 6 "cohost.core/dot$reset"
+leaf clo-a945b46e56b29cb0 7 "cohost.core/conj"
+layout value collection
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

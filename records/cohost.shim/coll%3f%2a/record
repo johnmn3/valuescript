@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/coll?*
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7f5f78b1f66991b79934c7a8320cafa58d9cbc6ccadc8274f853299aa4b54da2 255
+module meta meta.wasm sha256:ce8e6dd478f5145816ea32f0f5a8be1e07dfab099a771e5d43794ca233b89699 968 kind=0
+module fn fn.wasm sha256:2afcabc6c3aaa36423d5f9052cb763553c1da671bf7f63d97264f7c4971e178c 434 kind=1 arity=65
+leaf meta 0 "cohost.shim/coll?*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll?*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "coll? that is safe on a cohost type instance (the host's aborts on one):\x0a   an instance counts when its type is a collection (it has a conj)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "coll?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

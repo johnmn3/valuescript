@@ -1,0 +1,42 @@
+vs-record 1
+name clo-06c81e288c8fa4b9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
+module clo-06c81e288c8fa4b9 clo-06c81e288c8fa4b9.wasm sha256:efef9e77f2152f674a7d9988f543806966b63f8bd870844171e9552add77b794 9377 kind=1 cid=clo-06c81e288c8fa4b9 capc=2 argc=1 arity=67
+leaf clo-06c81e288c8fa4b9 0 "cohost.shim/dec-digits"
+leaf clo-06c81e288c8fa4b9 1 "nth"
+leaf clo-06c81e288c8fa4b9 2 "vs.core/rt-count-raw"
+leaf clo-06c81e288c8fa4b9 3 "vs.core/char-count"
+leaf clo-06c81e288c8fa4b9 4 "vs.core/rt-vec-lit"
+leaf clo-06c81e288c8fa4b9 5 ""
+leaf clo-06c81e288c8fa4b9 6 "vs.core/rt-lng-bits"
+leaf clo-06c81e288c8fa4b9 7 "vs.core/rt-nth-door"
+leaf clo-06c81e288c8fa4b9 8 "vs.core/prog--nth--2"
+leaf clo-06c81e288c8fa4b9 9 "cohost.shim/h-char-code"
+leaf clo-06c81e288c8fa4b9 10 "lookup-value"
+leaf clo-06c81e288c8fa4b9 11 "vs.core/num-sub"
+leaf clo-06c81e288c8fa4b9 12 "vs.core/num-lt"
+leaf clo-06c81e288c8fa4b9 13 "vs.core/rt-text-subs3"
+leaf clo-06c81e288c8fa4b9 14 "vs.core/num-dec"
+leaf clo-06c81e288c8fa4b9 15 "1"
+leaf clo-06c81e288c8fa4b9 16 "vs.core/rt-str2-door"
+leaf clo-06c81e288c8fa4b9 17 "vs.core/prog--str--2"
+leaf clo-06c81e288c8fa4b9 18 "vs.core/num-equals"
+leaf clo-06c81e288c8fa4b9 19 "0"
+leaf clo-06c81e288c8fa4b9 20 "vs.core/num-inc"
+leaf clo-06c81e288c8fa4b9 21 "str"
+leaf clo-06c81e288c8fa4b9 22 "vs.core/num-ge"
+leaf clo-06c81e288c8fa4b9 23 "vs.core/num-le"
+leaf clo-06c81e288c8fa4b9 24 "repeat"
+leaf clo-06c81e288c8fa4b9 25 "apply"
+leaf clo-06c81e288c8fa4b9 26 "vs.core/num-gt"
+leaf clo-06c81e288c8fa4b9 27 "vs.core/rt-text-subs2"
+leaf clo-06c81e288c8fa4b9 28 "."
+leaf clo-06c81e288c8fa4b9 29 "cohost.shim/e-parts"
+leaf clo-06c81e288c8fa4b9 30 "e"
+leaf clo-06c81e288c8fa4b9 31 "vs.core/num-neg?"
+leaf clo-06c81e288c8fa4b9 32 "-"
+leaf clo-06c81e288c8fa4b9 33 "+"
+leaf clo-06c81e288c8fa4b9 34 "vs.core/num-zero?"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.adapter/iter-next!
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:34996dd6ced7ba50e65de518adde23e974967bea7dc3a9836a80288d4d4a9efc 233
+module meta meta.wasm sha256:1b688849238fdc469ee6fc90304bee9c507c9fefbd7077e1545b19cb1bb4d85d 743 kind=0
+module fn fn.wasm sha256:6725f1b9a92a5f9127e70a0945d147d7b67a58cbe7f3647ce9559abb175d760e 2284 kind=1 arity=65
+leaf meta 0 "cohost.adapter/iter-next!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iter-next!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01it"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/Iter"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:state"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "deref"
+leaf fn 9 "\x01java.util.NoSuchElementException"
+leaf fn 10 "cohost.adapter/ex*"
+leaf fn 11 "throw-error"
+leaf fn 12 "next"
+leaf fn 13 "vs.core/rt-reset-door"
+leaf fn 14 "vs.core/prog--reset!--2"
+leaf fn 15 "first"
+leaf fn 16 "cohost.adapter/installed"
+leaf fn 17 "\x02:iterator-next!"
+leaf fn 18 "\x02:cohost.adapter/absent"
+leaf fn 19 "vs.core/prog--get--3"
+leaf fn 20 "identical?"
+leaf fn 21 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "ex-info"
+leaf fn 24 "contains?"
+leaf fn 25 "cohost: adapter provides no "
+leaf fn 26 "vs.core/rt-str2-door"
+leaf fn 27 "vs.core/prog--str--2"
+leaf fn 28 "\x02:capability"
+inline cohost.adapter/cap
+inline cohost.adapter/stand-in-iter?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

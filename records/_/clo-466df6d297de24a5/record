@@ -1,0 +1,18 @@
+vs-record 1
+name clo-466df6d297de24a5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module clo-466df6d297de24a5 clo-466df6d297de24a5.wasm sha256:fd79d1a42bda7a2c3fdf828feb08de86712656f4db71a7997816acf634375bf0 1062 kind=1 cid=clo-466df6d297de24a5 capc=2 argc=0 arity=66
+leaf clo-466df6d297de24a5 0 "cohost.core/seq"
+leaf clo-466df6d297de24a5 1 "lookup-value"
+leaf clo-466df6d297de24a5 2 "identity"
+leaf clo-466df6d297de24a5 3 "cohost.core/first"
+leaf clo-466df6d297de24a5 4 "cohost.core/cons"
+leaf clo-466df6d297de24a5 5 "clo-f69bd6df6bbae8c0"
+leaf clo-466df6d297de24a5 6 "cohost.core/next"
+leaf clo-466df6d297de24a5 7 "cohost.core/take-while"
+leaf clo-466df6d297de24a5 8 "cohost.shim/new-LazySeq"
+leaf clo-466df6d297de24a5 9 "clo-a6a3a3eb968a1cf7"
+leaf clo-466df6d297de24a5 10 "cohost.core/partition-by"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

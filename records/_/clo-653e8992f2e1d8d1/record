@@ -1,0 +1,31 @@
+vs-record 1
+name clo-653e8992f2e1d8d1
+source vendor/cohost/src/cohost/http.cljc
+span sha256:252c4a516ff6f6c5ae7d8c3dc573efe13fa17e585bcc0d7ede0da2ef79ff2527 619
+module clo-653e8992f2e1d8d1 clo-653e8992f2e1d8d1.wasm sha256:fe6745f9a70cc6b2b32ef793c1bbbf55396a14cae1d0691004b2ab5a333a509b 2698 kind=1 cid=clo-653e8992f2e1d8d1 capc=0 argc=1 arity=65
+leaf clo-653e8992f2e1d8d1 0 "cohost.adapter/installed"
+leaf clo-653e8992f2e1d8d1 1 "lookup-value"
+leaf clo-653e8992f2e1d8d1 2 "deref"
+leaf clo-653e8992f2e1d8d1 3 "\x02:error-message"
+leaf clo-653e8992f2e1d8d1 4 "\x02:cohost.adapter/absent"
+leaf clo-653e8992f2e1d8d1 5 "vs.core/rt-get-door"
+leaf clo-653e8992f2e1d8d1 6 "vs.core/prog--get--3"
+leaf clo-653e8992f2e1d8d1 7 "identical?"
+leaf clo-653e8992f2e1d8d1 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-653e8992f2e1d8d1 9 "vs.core/rt-kvmap-own"
+leaf clo-653e8992f2e1d8d1 10 "ex-info"
+leaf clo-653e8992f2e1d8d1 11 "throw-error"
+leaf clo-653e8992f2e1d8d1 12 "contains?"
+leaf clo-653e8992f2e1d8d1 13 "cohost: adapter provides no "
+leaf clo-653e8992f2e1d8d1 14 "vs.core/rt-str2-door"
+leaf clo-653e8992f2e1d8d1 15 "vs.core/prog--str--2"
+leaf clo-653e8992f2e1d8d1 16 "\x02:capability"
+leaf clo-653e8992f2e1d8d1 17 "\x01java.util.concurrent.ExecutionException"
+leaf clo-653e8992f2e1d8d1 18 "cohost.adapter/full-class"
+leaf clo-653e8992f2e1d8d1 19 "some?"
+leaf clo-653e8992f2e1d8d1 20 "str"
+leaf clo-653e8992f2e1d8d1 21 "\x02:new-exception"
+leaf clo-653e8992f2e1d8d1 22 "\x02:cohost/class"
+leaf clo-653e8992f2e1d8d1 23 "cohost.adapter/ex-info*"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

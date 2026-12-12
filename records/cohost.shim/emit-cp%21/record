@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/emit-cp!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cf3a2da0445cd54ffc5c435129ef1ca5db5615c7748853d98cb922fc99b104c0 230
+module meta meta.wasm sha256:5fd6ad5ce702621e58c429daa81c9debd4d8a91ab3dbb9dbb4876826aa149aae 807 kind=0
+module fn fn.wasm sha256:65029cd27f36a55b8dfcd571a5c475c5b505fc7d9f74f431c856edaa05d14f63 2927 kind=1 arity=66
+leaf meta 0 "cohost.shim/emit-cp!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-cp!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "\x01cp"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "cohost.shim/RT-charCast"
+leaf fn 2 "lookup-value"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/rt-conj-door"
+leaf fn 5 "vs.core/prog--conj!--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-bnot"
+inline cohost.shim/char-str
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

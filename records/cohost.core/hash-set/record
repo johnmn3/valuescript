@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/hash-set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9373b0ea9a11a4ac971600a905e148f168745cfc9fc43b170691148f1378bd5c 270
+module meta meta.wasm sha256:3edd2697fe37aa53b2039122ad091e592e65a7571ee68c629280298ca2be9a40 922 kind=0
+module fn fn.wasm sha256:910194c483f829dc4fbbdf67b04eaa27a50337d72b18ab071e7654afc8c89b43 445 kind=1 arity=64
+leaf meta 0 "cohost.core/hash-set"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01keys"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a new hash set with supplied keys.  Any equal keys are\x0a  handled as if by repeated uses of conj."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-setof-own"
+inline cohost.shim/PersistentHashSet-create
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

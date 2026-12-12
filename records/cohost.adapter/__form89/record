@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form89
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:861cba1c764dec1e1bef25238c1a3c56631e2f210dba5dd4a17a65497525f959 63
+module meta meta.wasm sha256:4807a3f5daba3e0462cc3623877ee5a6c22f4b7dca28ff351e52441a44425ddc 489 kind=0
+leaf meta 0 "cohost.adapter/edn-read-string"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

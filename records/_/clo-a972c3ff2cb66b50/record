@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a972c3ff2cb66b50
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
+module clo-a972c3ff2cb66b50 clo-a972c3ff2cb66b50.wasm sha256:aeffaecdae571a4ce1576315eae8b77193869cefe0b77ea67f03c572502dc8b5 695 kind=1 cid=clo-a972c3ff2cb66b50 capc=1 argc=1 arity=66
+leaf clo-a972c3ff2cb66b50 0 "\x01user"
+leaf clo-a972c3ff2cb66b50 1 "\x01fn"
+leaf clo-a972c3ff2cb66b50 2 "\x01f"
+leaf clo-a972c3ff2cb66b50 3 "\x01xs"
+leaf clo-a972c3ff2cb66b50 4 "vs.core/rt-vec-lit"
+leaf clo-a972c3ff2cb66b50 5 "\x01apply"
+leaf clo-a972c3ff2cb66b50 6 "list"
+leaf clo-a972c3ff2cb66b50 7 "clo-916432068b38599b"
+leaf clo-a972c3ff2cb66b50 8 "cohost.thread/future-form-call"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

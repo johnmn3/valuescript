@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.memory/representable?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:a71a4dadde5b53b43eb762bf79d71777c4ebd60d9545756a8135ce4b1b98f01c 690
+module meta meta.wasm sha256:f845bb5507a7205c15925f1409541af752586ef1c2469e55aed7a6bf9cbc85b3 1424 kind=0
+module fn fn.wasm sha256:e97b3015955711d61471a5fb6e33e09dad9d9e555ed0d4d61d4b34215d9f1b2c 1010 kind=1 arity=65
+leaf meta 0 "cohost.memory/representable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01representable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when v can be written by Eve's codec on this seat: the\x0a   codec's scalar universe (nil, booleans, strings, keywords,\x0a   symbols, the integer types, doubles/floats, UUID, Date) and\x0a   collections of representable values. Chars, ratios, BigInt,\x0a   BigDecimal, records, host objects and closures are not\x0a   representable -- they are residents of the runtime domain\x0a   (John, Nov 5 2026 ~11:02 ET): at construction they are\x0a   registered on entry and stored as references by the hosting,\x0a   never rejected and never a silent host-backed flip. This\x0a   predicate remains the codec question itself, for callers\x0a   that need it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:representable?"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+inline cohost.memory/host-fn*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

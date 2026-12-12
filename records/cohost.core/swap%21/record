@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.core/swap!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ccfdeff104697f92fda53a69527fea153b47943cbc2589b0fa4a1049f9bbff01 498
+module meta meta.wasm sha256:53e057597f0a757bb4dc2535983871be3ed90f81ff579f98f9fb7fa3bc43194f 1093 kind=0
+module fn fn.wasm sha256:6fa139c29839d920149508740003815789cc829d193da33f7e45f92d392c9a57 534 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:42f45ae9a882e5bdd226243518a36816600ffcb80323e7b19949172c25e043ee 571 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:f985e2781ada0424f74c8592884d27a58b5b7d95f53be9131738818659feae37 660 kind=1 arity=68
+leaf meta 0 "cohost.core/swap!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01swap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01atom"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x01y"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01args"
+leaf meta 16 "list"
+leaf meta 17 "\x02:doc"
+leaf meta 18 "Atomically swaps the value of atom to be:\x0a  (apply f current-value-of-atom args). Note that f may be called\x0a  multiple times, and thus should be free of side effects.  Returns\x0a  the value that was swapped in."
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "\x02:static"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$swap"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.core/dot$swap"
+leaf fn.1 1 "lookup-value"
+leaf fn.2 0 "cohost.core/dot$swap"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "vs.core/rt-vec-lit"
+leaf fn.2 3 "apply"
+layout value collection
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

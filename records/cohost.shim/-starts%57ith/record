@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/-startsWith
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:55f79a76feed563afa1d36870fc0acbcc4a31794ac8b1f9547fb900567126c2c 112
+module meta meta.wasm sha256:7b279e82822310c280530fb9b104d8071ed07fcbb7eb376edad51d40a3ef2618 491 kind=0
+module fn fn.wasm sha256:77e513f3a02b737ebe7bbfc4d955f958ee3f87503ae4cdd4e908df630b30a09c 1224 kind=1 arity=66
+leaf meta 0 "cohost.shim/-startsWith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "vs.core/num-equals"
+inline cohost.shim/nn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

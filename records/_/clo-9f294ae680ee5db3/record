@@ -1,0 +1,18 @@
+vs-record 1
+name clo-9f294ae680ee5db3
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-9f294ae680ee5db3 clo-9f294ae680ee5db3.wasm sha256:2a51e74ebeca92c8b753da5e5f93f0e037acea927c4764024a3b21d2f2a93785 1069 kind=1 cid=clo-9f294ae680ee5db3 capc=0 argc=1 arity=65
+leaf clo-9f294ae680ee5db3 0 "fn?"
+leaf clo-9f294ae680ee5db3 1 "cohost.shim/fn-meta?"
+leaf clo-9f294ae680ee5db3 2 "lookup-value"
+leaf clo-9f294ae680ee5db3 3 "meta"
+leaf clo-9f294ae680ee5db3 4 "\x02:cohost.shim/multifn"
+leaf clo-9f294ae680ee5db3 5 "vs.core/rt-get-door"
+leaf clo-9f294ae680ee5db3 6 "vs.core/prog--get--2"
+leaf clo-9f294ae680ee5db3 7 "cohost.shim/mf-states"
+leaf clo-9f294ae680ee5db3 8 "deref"
+leaf clo-9f294ae680ee5db3 9 "some?"
+leaf clo-9f294ae680ee5db3 10 "cohost.shim/h-multifn?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

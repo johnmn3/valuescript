@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.hosts.vs/__form27
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
+module meta meta.wasm sha256:1e528f9be5c7449f95ec079db37e278b67350f0f142b9e27b061a66a996ff66b 482 kind=0
+leaf meta 0 "cohost.hosts.vs/re-walk"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

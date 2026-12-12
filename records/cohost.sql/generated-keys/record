@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.sql/generated-keys
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:98a9841b989ad80dff5855e0007021f4cb9d812cd45fc0bd754250bd1c3f8ce9 77
+module meta meta.wasm sha256:fd4eb9c56d19705354e4d4fc323c625c5e5d441d72736164501f19ea86c55e8c 745 kind=0
+module fn fn.wasm sha256:68b0128abdb939474ff238291d5173c6f60541d9ab6cd29e449f5081ab338e61 1153 kind=1 arity=65
+leaf meta 0 "cohost.sql/generated-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generated-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:keys"
+leaf fn 5 "seq"
+leaf fn 6 "str"
+leaf fn 7 "lookup-value"
+leaf fn 8 "first"
+leaf fn 9 "keys"
+leaf fn 10 "map"
+leaf fn 11 "vec"
+leaf fn 12 "\x02:cohost/kind"
+leaf fn 13 "\x02:cohost.sql/result-set"
+leaf fn 14 "\x02:rows"
+leaf fn 15 "\x02:cols"
+leaf fn 16 "\x02:statement"
+leaf fn 17 "\x02:i"
+leaf fn 18 "\x02:closed?"
+leaf fn 19 "\x02:was-null?"
+leaf fn 20 "zipmap"
+leaf fn 21 "atom"
+leaf fn 22 "vs.core/rt-kvmap-own"
+inline cohost.sql/result-set
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

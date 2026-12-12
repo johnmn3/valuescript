@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.atom/registry-atom
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:e198c79586657c144e24c1e768500be651df625f4977f0b0f8d69329adb43d37 140
+module meta meta.wasm sha256:1076ba0e93b01d130d5f6ab5d03187095929dc42c253a2fbbfd1ff8c8f202d69 835 kind=0
+module fn fn.wasm sha256:5b9da974bd4da9def933e1a3c89a55bf312e63f364119f1f495455efc7784176 710 kind=1 arity=64
+leaf meta 0 "cohost.atom/registry-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01registry-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The registry Eve atom, or nil when no hosting is installed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:registry-atom"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

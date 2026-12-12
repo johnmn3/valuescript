@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.memory/lookup-find
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:dfc2d2bdf0b30c8c927dda19e9f293f7c35824ce44c053170792ca4a6f1dae6a 162
+module meta meta.wasm sha256:41ffc5c9a62ad74e9619e6342ac208f14cb17aea7550ecf77ce252bb6907a4d2 857 kind=0
+module fn fn.wasm sha256:b438e78b16a16acfc9a16faeac9b297790c71e88082f72f06b572247c4c3a4ab 1734 kind=1 arity=66
+leaf meta 0 "cohost.memory/lookup-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lookup-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "find at the seam: absent-shaped keys find nothing."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vector"
+leaf fn 1 "cohost.memory/hosting"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 5 "\x02:type"
+leaf fn 6 "\x02:cohost.memory/no-hosting"
+leaf fn 7 "\x02:op"
+leaf fn 8 "\x02:kind"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-get-door"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "identical?"
+leaf fn 15 "vs.core/num-integer?"
+leaf fn 16 "\x02:ops"
+leaf fn 17 "\x02:find"
+inline cohost.memory/host-fn*
+inline cohost.memory/lookup-absent?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

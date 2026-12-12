@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$getCause
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:74c75c2b55003722d782954c70cf81b95a21959d992f06b1afdad15581056388 69
+module value value.wasm sha256:e03e387a270285cb138e032ef40508bcffbfa415cbe35c3f872795967c65a3eb 551 kind=2
+module meta meta.wasm sha256:c65fb116608659d146504423da11fc1a832d0590bd1c28e0544d23d83daab55b 489 kind=0
+leaf value 0 "cohost.core/dot$getCause"
+leaf value 1 "getCause"
+leaf value 2 "cohost.shim/-getCause"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getCause"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

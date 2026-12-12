@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.memory/equiv
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:a131453f84343ef9b25c0ae5b8e673dfa074b96d1d168273cce1b4cb137de044 596
+module meta meta.wasm sha256:5bff622c322a020d9c879b21f3f1a8a9db796112f3191f9b3d3c9e8b3fb81a9d 1314 kind=0
+module fn fn.wasm sha256:29cf2bfc0161263ac2af8fc739b6095c4ca1d1cd4ea3b648b21c63e622dd8440 597 kind=1 arity=66
+leaf meta 0 "cohost.memory/equiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Seam equality: canonical forms equal as host values. Sequential\x0a   forms keep stock semantics (a Zone-E vector equals a Zone-H\x0a   list with the same elements), because the canonical forms are\x0a   host values compared by the host's own =. The canonical form\x0a   is canonical-form-of's: a bare Eve-backed value (unit 4)\x0a   canonicalizes through its hosting, which is also where\x0a   resident references resolve -- Eve's own equiv cannot see\x0a   through a reference to the registered object, so the seam\x0a   answers, not the root."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/canonical-form-of"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-574a28ecb84f8589
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
+module clo-574a28ecb84f8589 clo-574a28ecb84f8589.wasm sha256:188b83458d7911b6fca9963a0049870f96ce3f0d4209904cac0b07c51b882ce5 657 kind=1 cid=clo-574a28ecb84f8589 capc=0 argc=1 arity=65
+leaf clo-574a28ecb84f8589 0 "cohost.core/list"
+leaf clo-574a28ecb84f8589 1 "lookup-value"
+leaf clo-574a28ecb84f8589 2 "\x01quote"
+leaf clo-574a28ecb84f8589 3 "cohost.core/first"
+leaf clo-574a28ecb84f8589 4 "identity"
+leaf clo-574a28ecb84f8589 5 "cohost.core/next"
+leaf clo-574a28ecb84f8589 6 "vs.core/rt-vec-lit"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/http-unsupported
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5dee745b3082c2f72b930fc208fa48544e4c90710d1c7025a788d76bac06eaae 138
+module meta meta.wasm sha256:602ca9a7463f67da86c7585592fcda389223e37589e3c51f5cabe6ed3e305fe6 811 kind=0
+module fn fn.wasm sha256:8bfe083555f88d04571efecd5138d36dc4c15b3e49a9ed1b3c033bdde8bdf69e 589 kind=1 arity=65
+leaf meta 0 "cohost.shim/http-unsupported"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01http-unsupported"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01what"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim: "
+leaf fn 1 " is not available on this host"
+leaf fn 2 "str"
+leaf fn 3 "\x02:cohost/unsupported"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

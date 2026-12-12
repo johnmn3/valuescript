@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.io/append-byte!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:d5af3073d863c007848a8df2523cad414e2a5cac9c078ecbdc7743cd00592777 214
+module meta meta.wasm sha256:2ec768dc575aed76d3c5f2f4597980a0ae3153f55713d231a124755ae48dd8c4 751 kind=0
+module fn fn.wasm sha256:89788cfcd680f40ca3b637facaea3a2e82a2af19c2c4a0b30049b0d1dc4f5be8 1200 kind=1 arity=66
+leaf meta 0 "cohost.io/append-byte!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-byte!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "\x01java.io.IOException"
+leaf fn 6 "Stream closed"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "update"
+leaf fn 10 "lookup-value"
+leaf fn 11 "\x02:bytes"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "swap!"
+inline cohost.io/state-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

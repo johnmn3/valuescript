@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c063bc0bcbc75f9d
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:07baee1783fca584d4c5633d4d9085c211f8828ff7e3e9535d4db3c1fffc26b6 351
+module clo-c063bc0bcbc75f9d clo-c063bc0bcbc75f9d.wasm sha256:5ffc7c51b96f90fb31e4ac942f7e85fe8f813697d5a89404ad6b8436a91deabb 508 kind=1 cid=clo-c063bc0bcbc75f9d capc=1 argc=0 arity=65
+leaf clo-c063bc0bcbc75f9d 0 "\x01*in*"
+leaf clo-c063bc0bcbc75f9d 1 "cohost.shim/core-var-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

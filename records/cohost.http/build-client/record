@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.http/build-client
+source vendor/cohost/src/cohost/http.cljc
+span sha256:767d0fdd64827d863a26b3fa706a0aa9a97f91366c37dc7dd8623eec74d67051 63
+module meta meta.wasm sha256:1f091c94453494a7118bc2a5009729436a4ab01b3669f9e3913d2e1980f769aa 740 kind=0
+module fn fn.wasm sha256:9122dce7040a327cc9a296f5dc45b0c3b1bb439849e2a61eda5664d0bf9167d3 660 kind=1 arity=65
+leaf meta 0 "cohost.http/build-client"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01build-client"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:opts"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "identity"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "\x02:cohost.http/client"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

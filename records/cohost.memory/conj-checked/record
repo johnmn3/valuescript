@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.memory/conj-checked
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:6b26cdf0e1ae18a9e6a1a72be31280b74f328d1226a5f4e89e8d3df7c34bbe9c 308
+module meta meta.wasm sha256:c7074789103756a5e11d1cfa61a80fe62b00a579dabc6e45490932165f786bd2 1044 kind=0
+module fn fn.wasm sha256:876a720f26cd50f436ead9f03e0f20f67d2568b498af5c5d96ecfd3744032b83 1075 kind=1 arity=66
+leaf meta 0 "cohost.memory/conj-checked"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj-checked"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "conj at the seam for an Eve-backed coll: the hosting's\x0a   conversion re-homes the incoming element on entry (codec\x0a   values in Eve form; host references registered as domain\x0a   residents), so conj never meets a value Eve cannot hold."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:ops"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "\x02:conj"
+inline cohost.memory/host-fn*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

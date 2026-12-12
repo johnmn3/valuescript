@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.atom/__form4
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:f3d7c8738d69bb53fe2e758589cf4b3213e87d6b4a6428ea2ff55d516e1c14b2 476
+module meta meta.wasm sha256:91738e813cd71487936a8c4c0325fbb351fc1c479c96a3bea1e5f8ffc4c75abb 513 kind=0
+leaf meta 0 "cohost.atom/handle-swap!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

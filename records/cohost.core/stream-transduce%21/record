@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/stream-transduce!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4d5232f3f7dc0ef7bb01d4def8f9d72475d08b89af1c09ac9f90d84e990a1c9c 392
+module meta meta.wasm sha256:f2c0a479397b580d7ba59031ca2f7826ddfae694e08eabca02e4e17ac57aacfe 960 kind=0
+module fn fn.wasm sha256:ee47daf304c9c046fb2c59be85002aee44e56b0c0a4302b3fd42976c81eb85aa 556 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:80feb9c9589f433fc84b0f2c3aaa434e5c813092a17b7963046f5d1a82258e09 641 kind=1 arity=68
+leaf meta 0 "cohost.core/stream-transduce!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-transduce!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xform"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01stream"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01init"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Works like transduce but takes a java.util.stream.BaseStream as its source.\x0a  This is a terminal operation on the stream."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.12"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/stream-transduce!"
+leaf fn.1 0 "cohost.core/stream-reduce!"
+layout value collection
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

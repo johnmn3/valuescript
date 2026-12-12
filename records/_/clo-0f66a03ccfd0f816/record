@@ -1,0 +1,11 @@
+vs-record 1
+name clo-0f66a03ccfd0f816
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:013f0513b759bcea59c2bb286a04c7acafdc675e1b739945caa978ce64c9f17c 301
+module clo-0f66a03ccfd0f816 clo-0f66a03ccfd0f816.wasm sha256:0b1c60b393d5e349151e598269bb4423b14902d681df06313892e5542a610ba9 625 kind=1 cid=clo-0f66a03ccfd0f816 capc=1 argc=1 arity=66
+leaf clo-0f66a03ccfd0f816 0 "cohost.shim/Character-isWhitespace"
+leaf clo-0f66a03ccfd0f816 1 "lookup-value"
+leaf clo-0f66a03ccfd0f816 2 "vs.core/rt-nth-door"
+leaf clo-0f66a03ccfd0f816 3 "vs.core/prog--nth--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,14 @@
+clojure.core/merge
+cohost.memory/eve-backed?
+cohost.memory/resolve-resident
+into
+key
+list
+map
+seq
+val
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -1,0 +1,23 @@
+vs-record 1
+name vacohost.core/=
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:daaefc48aad70694e0243e2ec3e7cde73b0b1c28fe66f60eff2174f3da0e980a 209
+order 1000000
+module fn fn.wasm sha256:d367d24cd50f78c911777cc555e2260fac1b2b38dfdcc4b31f3661aa1b1098ba 3063 kind=1 arity=67
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.memory/hosting"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:value?"
+leaf fn 10 "boolean"
+leaf fn 11 "cohost.memory/canonical-form-of"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "cohost.core/next"
+leaf fn 14 "cohost.core/first"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

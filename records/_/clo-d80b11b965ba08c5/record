@@ -1,0 +1,29 @@
+vs-record 1
+name clo-d80b11b965ba08c5
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:e23c20b6c1d1c4e0b57194e1366706de7f2d8420f90b1a00eee18626d5ef636f 183
+module clo-d80b11b965ba08c5 clo-d80b11b965ba08c5.wasm sha256:276468824c234d1a363219c203574288ca79107136882fd0380c066b6efb5139 1912 kind=1 cid=clo-d80b11b965ba08c5 capc=1 argc=1 arity=66
+leaf clo-d80b11b965ba08c5 0 "\x02:bell"
+leaf clo-d80b11b965ba08c5 1 "vs.core/rt-get-door"
+leaf clo-d80b11b965ba08c5 2 "vs.core/prog--get--2"
+leaf clo-d80b11b965ba08c5 3 "vs.core/rt-reset-door"
+leaf clo-d80b11b965ba08c5 4 "vs.core/prog--reset!--2"
+leaf clo-d80b11b965ba08c5 5 "cohost.adapter/installed"
+leaf clo-d80b11b965ba08c5 6 "lookup-value"
+leaf clo-d80b11b965ba08c5 7 "deref"
+leaf clo-d80b11b965ba08c5 8 "\x02:doorbell"
+leaf clo-d80b11b965ba08c5 9 "\x02:cohost.adapter/absent"
+leaf clo-d80b11b965ba08c5 10 "vs.core/prog--get--3"
+leaf clo-d80b11b965ba08c5 11 "identical?"
+leaf clo-d80b11b965ba08c5 12 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-d80b11b965ba08c5 13 "vs.core/rt-kvmap-own"
+leaf clo-d80b11b965ba08c5 14 "ex-info"
+leaf clo-d80b11b965ba08c5 15 "throw-error"
+leaf clo-d80b11b965ba08c5 16 "contains?"
+leaf clo-d80b11b965ba08c5 17 "cohost: adapter provides no "
+leaf clo-d80b11b965ba08c5 18 "vs.core/rt-str2-door"
+leaf clo-d80b11b965ba08c5 19 "vs.core/prog--str--2"
+leaf clo-d80b11b965ba08c5 20 "\x02:capability"
+leaf clo-d80b11b965ba08c5 21 "assoc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

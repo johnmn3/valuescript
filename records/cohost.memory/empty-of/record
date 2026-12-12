@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.memory/empty-of
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:d8b3952568a1b041fc5fb64ed12a3fbc3b402e55a12035acf49533ff399a144b 244
+module meta meta.wasm sha256:62cce12d1d4bdc8af3199c54752beb1d89acf1d28ab230f9d5d4ba822feaf18e 935 kind=0
+module fn fn.wasm sha256:0a99dc3aa0f41e18b81119682d1966d6a04a73c94dce690c595031df6dcac010 1145 kind=1 arity=65
+leaf meta 0 "cohost.memory/empty-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01empty-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Eve-backed empty collection of a kind (:vector/:map/:set/\x0a   :list): what (empty an Eve-backed value) and the fill's EMPTY\x0a   statics answer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:constructors"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "empty-"
+leaf fn 14 "name"
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "keyword"
+inline cohost.memory/host-fn*
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

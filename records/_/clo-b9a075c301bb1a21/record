@@ -1,0 +1,42 @@
+vs-record 1
+name clo-b9a075c301bb1a21
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d5015e36cbd80818a739b9288a01b812bca8f4fd49a28ac8d7c2d90799b2c4c4 909
+module clo-b9a075c301bb1a21 clo-b9a075c301bb1a21.wasm sha256:b89030efbc4040598661cd40246bcc559e019a567f208f19a99709140024aff9 3412 kind=1 cid=clo-b9a075c301bb1a21 capc=1 argc=4 arity=69
+leaf clo-b9a075c301bb1a21 0 "\x01java.lang.NullPointerException"
+leaf clo-b9a075c301bb1a21 1 "Cannot invoke \""
+leaf clo-b9a075c301bb1a21 2 "append"
+leaf clo-b9a075c301bb1a21 3 "()\" because the target is null"
+leaf clo-b9a075c301bb1a21 4 "str"
+leaf clo-b9a075c301bb1a21 5 "cohost.adapter/ex*"
+leaf clo-b9a075c301bb1a21 6 "throw-error"
+leaf clo-b9a075c301bb1a21 7 "cohost.io/writer-kinds"
+leaf clo-b9a075c301bb1a21 8 "lookup-value"
+leaf clo-b9a075c301bb1a21 9 "vs.core/prog-h-vs-type"
+leaf clo-b9a075c301bb1a21 10 "cohost.io/FileValue"
+leaf clo-b9a075c301bb1a21 11 "vs.core/prog-h-type-key"
+leaf clo-b9a075c301bb1a21 12 "vs.core/num-equals"
+leaf clo-b9a075c301bb1a21 13 "\x02:cohost.io/file"
+leaf clo-b9a075c301bb1a21 14 "cohost.io/InputStreamValue"
+leaf clo-b9a075c301bb1a21 15 "cohost.io/BufferedInputStreamValue"
+leaf clo-b9a075c301bb1a21 16 "cohost.io/OutputStreamValue"
+leaf clo-b9a075c301bb1a21 17 "cohost.io/BufferedOutputStreamValue"
+leaf clo-b9a075c301bb1a21 18 "cohost.io/ReaderValue"
+leaf clo-b9a075c301bb1a21 19 "cohost.io/BufferedReaderValue"
+leaf clo-b9a075c301bb1a21 20 "cohost.io/WriterValue"
+leaf clo-b9a075c301bb1a21 21 "cohost.io/BufferedWriterValue"
+leaf clo-b9a075c301bb1a21 22 "cohost.io/ServerSocketValue"
+leaf clo-b9a075c301bb1a21 23 "cohost.io/SocketValue"
+leaf clo-b9a075c301bb1a21 24 "\x02:cohost/kind"
+leaf clo-b9a075c301bb1a21 25 "vs.core/rt-get-door"
+leaf clo-b9a075c301bb1a21 26 "vs.core/prog--get--2"
+leaf clo-b9a075c301bb1a21 27 "\x02:kind"
+leaf clo-b9a075c301bb1a21 28 "contains?"
+leaf clo-b9a075c301bb1a21 29 "null"
+leaf clo-b9a075c301bb1a21 30 "vs.core/rt-text-subs3"
+leaf clo-b9a075c301bb1a21 31 "cohost.io/append-text-slow!"
+leaf clo-b9a075c301bb1a21 32 "vs.core/rt-drop-own"
+leaf clo-b9a075c301bb1a21 33 "vs.core/rt-vec-lit"
+leaf clo-b9a075c301bb1a21 34 "apply"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

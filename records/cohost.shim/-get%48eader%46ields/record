@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getHeaderFields
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:dc751b89f8a82e93a396ccdf7cdda3ccf14958ae286704ddc20b66e6703a6994 123
+module value value.wasm sha256:140ac85421c828c54efd2cec8c5d520c9ec9fa1ad707c41b072994d5ca374762 683 kind=2
+module meta meta.wasm sha256:0e4c05f8e5341eccbdf1b591b48087a361bdb98212fb353612a52897b2263f69 493 kind=0
+leaf value 0 "cohost.shim/-getHeaderFields"
+leaf value 1 "getHeaderFields"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-73e2515542579fe0"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getHeaderFields"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

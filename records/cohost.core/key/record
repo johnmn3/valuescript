@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/key
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7d680891d4bf697ba73d5974ba57a29ef685be44f1135f8c5f9bc8145c3b5090 142
+module meta meta.wasm sha256:bb483dfde4652bbe6e929d121d98a01e9552a92004ccc7f01aeec4fcf5412dbd 826 kind=0
+module fn fn.wasm sha256:e6e0842ec57b38763b383ae4c0a4d811452a9f3029dc99ed05f7cee97b4f34ee 507 kind=1 arity=65
+leaf meta 0 "cohost.core/key"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the key of the map entry."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getKey"
+leaf fn 1 "lookup-value"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

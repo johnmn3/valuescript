@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.shim/math-fn
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:07c3eaa1222cc582cd006e2dfc9135f563ae324a7015a98940fb9babaa6423ce 60
+module meta meta.wasm sha256:525a1b688f84de7f0f7da1c716a97cd3d71a3e11091807bdfb0ad5e2f6bf576a 806 kind=0
+module fn fn.wasm sha256:78a3c71fb6662b6c7eb420fd886f9f1416d6a6dcf3adc6e708546b0e659ea986 822 kind=1 arity=66
+leaf meta 0 "cohost.shim/math-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01math-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01dflt"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:math"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "vs.core/prog--get--2"
+inline cohost.adapter/math-fns
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

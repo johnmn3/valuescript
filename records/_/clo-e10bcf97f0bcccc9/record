@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e10bcf97f0bcccc9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:be6ced1baca21ff086a7d3b63e346da60ac01a1a402e6d55957cf2bbf97adaec 152
+module clo-e10bcf97f0bcccc9 clo-e10bcf97f0bcccc9.wasm sha256:136f6cb2c3cf0eb9c2572fa67a58e37fce9cf774f623b40e66dd00c1612c4d9b 545 kind=1 cid=clo-e10bcf97f0bcccc9 capc=0 argc=1 arity=65
+leaf clo-e10bcf97f0bcccc9 0 "\x02:state"
+leaf clo-e10bcf97f0bcccc9 1 "vs.core/rt-get-door"
+leaf clo-e10bcf97f0bcccc9 2 "vs.core/prog--get--2"
+leaf clo-e10bcf97f0bcccc9 3 "deref"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

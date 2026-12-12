@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form140
+source vendor/cohost/src/cohost/io.cljc
+span sha256:6f202072a78db3ca1a7c1fc0dc9b50231c82ea4962b0aabb045a74e09e0697f8 508
+module meta meta.wasm sha256:bff4aa13cbd2ff129a6abc1b180a5bd0b5735000adbaff5bcae88a533d401a59 480 kind=0
+leaf meta 0 "cohost.io/sink-writer"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

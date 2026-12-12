@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form48
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:a89280593f520b0d150c881c4a08904df025e8aa988fe2e102ccd75b9667ddc5 70
+module meta meta.wasm sha256:522c91d6b0e7e1c653e7993ef58eefac72bb3eea14b2102a7cc653a2bc75db88 494 kind=0
+leaf meta 0 "cohost.adapter/loop-variadic-recur?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

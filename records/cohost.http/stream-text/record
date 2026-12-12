@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.http/stream-text
+source vendor/cohost/src/cohost/http.cljc
+span sha256:b7e596bf935705f0190d15ec0655be88a507125a94159dd0886f704012c9be62 77
+module meta meta.wasm sha256:aa0be3bb47e553b3b80703a52fb55c866334816890bb24b4a23ba060ca52c0c3 738 kind=0
+module fn fn.wasm sha256:7ba204f0f5c7c66fd50a20220645a358ab220718f64e3096b6c2b46074c76e0a 821 kind=1 arity=65
+leaf meta 0 "cohost.http/stream-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:text"
+leaf fn 7 "\x02:pos"
+leaf fn 8 "vs.core/rt-text-subs2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

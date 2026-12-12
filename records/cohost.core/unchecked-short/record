@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.core/unchecked-short
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ff265c898c22e69988aadd680efe131c50604c5f358a6bba5d6059fa22e7be89 318
+module meta meta.wasm sha256:1d992327ae623e035a337b859b8bdec20a59d6b8e0acd145ff73eaea26a6dec1 942 kind=0
+module fn fn.wasm sha256:869873c724d92c645c518a94f18b06adbc605a451663dbd9091279e522a8a206 2223 kind=1 arity=65
+leaf meta 0 "cohost.core/unchecked-short"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-short"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Coerce to short. Subject to rounding or truncation."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-94752d79589569b6"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.3"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-char?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x01java.lang.ClassCastException"
+leaf fn 3 "class java.lang.Character cannot be cast to class java.lang.Number"
+leaf fn 4 "cohost.adapter/ex*"
+leaf fn 5 "throw-error"
+leaf fn 6 "cohost.shim/h-char-code"
+leaf fn 7 "vs.core/num-integer?"
+leaf fn 8 "cohost.shim/RT-doubleCast"
+leaf fn 9 "cohost.shim/h-nan?"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
+leaf fn 12 "cohost.shim/RT-longCast"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
+inline cohost.shim/RT-uncheckedShortCast
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

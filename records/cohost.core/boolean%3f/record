@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/boolean?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:31a89777ee689b7ce2bb7224919a595a8b2055d938b55ef6afa131d112cb4994 140
+module meta meta.wasm sha256:88b05eea52803fb29b340b1f4bec88cdc54a420a2b25a332830f2c33de82f1d6 793 kind=0
+module fn fn.wasm sha256:f16383f37541292e5105d2a28a75c60c436978dc335c6a9fda368af9bd4b3714 479 kind=1 arity=65
+leaf meta 0 "cohost.core/boolean?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01boolean?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a Boolean"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.Boolean"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$java_lang_Boolean
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/host-bytes->ints
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:32b1fbd38cf5a37915f75ab8d15fa0f50eedd3e9dac7b6e45735cccf0518ab52 124
+module meta meta.wasm sha256:0daaf7e1e58d77a73e83f9e0c76d426f8af1b5c25f20fe446734395a288a5033 891 kind=0
+module fn fn.wasm sha256:f01f4a4b62b56934b8f60e7c97e3ac1c3c15b29eace390b422e2cd278ec69715 535 kind=1 arity=65
+leaf meta 0 "cohost.shim/host-bytes->ints"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-bytes->ints"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A host byte array -> a vector of ints 0-255."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-b0c047ce7431f245"
+leaf fn 1 "seq"
+leaf fn 2 "mapv"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

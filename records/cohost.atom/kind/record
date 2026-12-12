@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.atom/kind
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:74583b0d7c142361b227136c60eb711085e9af11c6a4956a5cb16357de9d8b7a 95
+module meta meta.wasm sha256:47e59a65179e4adbb1541201962b7b21fe599f55d29acad641fa990663dd23d0 820 kind=0
+module fn fn.wasm sha256:6de93ced169dafc0712b0f0a660fa489c52e6891d6475b3ffe8b3b48f5c0a175 630 kind=1 arity=65
+leaf meta 0 "cohost.atom/kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The atom's current kind (:mem, :disk or :net)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:kind"
+leaf fn 5 "\x02:mem"
+leaf fn 6 "vs.core/prog--get--3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

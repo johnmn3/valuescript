@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.io/map->ReaderValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:f4d70d61d9f88e6f111822710d54137d93ae674b569d4608a1dc36892fbe47b6 129
+order 1000000
+module fn fn.wasm sha256:2b07c7799bbbd1ab19e34f0bc3c3727b1f42e1ce1afdd3ab0eb7878f066f42db 877 kind=1 arity=65
+leaf fn 0 "\x02:kind"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "cohost.io/ReaderValue--vs-shape"
+leaf fn 6 "lookup-value"
+leaf fn 7 "\x02:vs-lay-1939236336"
+leaf fn 8 "vs.core/rt-struct-alloc-t"
+leaf fn 9 "vs.core/rt-struct-set-mut"
+leaf fn 10 "dissoc"
+leaf fn 11 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

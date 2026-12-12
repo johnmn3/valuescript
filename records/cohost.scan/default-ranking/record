@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.scan/default-ranking
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:32455920bac501cc426ed79df0a3f7987d56b711e59de274d65485b0c6bd5957 37
+module value value.wasm sha256:76825b9ec78f2c11dd0279101b833d4b329fe115bd838dd7521332bc43d99243 519 kind=2
+module meta meta.wasm sha256:4c1100e0f85c8ff1a91da796bfc70915677f5067a143a9ae1d5eab4e12ff7b6b 492 kind=0
+leaf value 0 "cohost.scan/default-ranking"
+leaf value 1 "\x02:clj"
+leaf value 2 "\x02:default"
+leaf value 3 "vs.core/rt-vec-lit"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.scan/default-ranking"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

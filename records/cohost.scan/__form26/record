@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.scan/__form26
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:a7c70e6b51b640c9e5ca9a04f1b4cf8b8f40bae424d98f89098c6fb700616a1f 362
+module meta meta.wasm sha256:36f1bddbbeb5d9548565cc517e6d3416f7bc8a13474493f95346da1cdfb9064b 497 kind=0
+leaf meta 0 "cohost.scan/resolve-conditionals+spans"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

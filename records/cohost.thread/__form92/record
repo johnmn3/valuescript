@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.thread/__form92
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:adfba6a57b7daf77795731e43d961a3291d428c71cfe51ca4d638a02e154b1a1 108
+module meta meta.wasm sha256:852d3db96a9e7fbfcbcb1363580aa97f7b146277d43e045e3d08a752c3b3257e 516 kind=0
+leaf meta 0 "cohost.thread/pvalues-macro"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

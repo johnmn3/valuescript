@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/proxy-deref
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ba3f9844fdc4dbb1c96f3399dad377b6ea5ea74112fbbd346b0b3f1521213aa5 178
+module meta meta.wasm sha256:88863a511fd46f5e10344051cc6138b126c2a94254652bc41f77891b9e4a3b6a 738 kind=0
+module fn fn.wasm sha256:32e16afd4989228ceb38048fa4a12f9ceef8b67d7a5f0ddde0b881573da95e93 833 kind=1 arity=65
+leaf meta 0 "cohost.shim/proxy-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01proxy-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:methods"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x01deref"
+leaf fn 4 "\x01java.lang.IllegalStateException"
+leaf fn 5 "proxy has no deref method"
+leaf fn 6 "cohost.adapter/ex*"
+leaf fn 7 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

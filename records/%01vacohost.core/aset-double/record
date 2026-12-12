@@ -1,0 +1,16 @@
+vs-record 1
+name vacohost.core/aset-double
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9c2190007f6190b626773f17fb9c5507c2fe7f43dd0e0f8e669896687f407ed7 647
+order 1000000
+module fn fn.wasm sha256:c4435516a556d8d7bcec696016abf0e931dd32643835380cdd6a1e7c184b5fb6 811 kind=1 arity=68
+leaf fn 0 "cohost.core/aset-double"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/aset-double"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/aget"
+leaf fn 7 "cohost.core/apply"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

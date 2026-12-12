@@ -1,0 +1,13 @@
+vs-record 1
+name clo-666318419ae9bd8e
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:80c90788cfacd1be42b296aed494414b46f6c3d556e1ab532675dd60e43031ca 487
+module clo-666318419ae9bd8e clo-666318419ae9bd8e.wasm sha256:e768942ba980fa6e7cc23ed949a33b25af3f5f7753b0eba2ee0467067f5407ae 682 kind=1 cid=clo-666318419ae9bd8e capc=0 argc=3 arity=67
+leaf clo-666318419ae9bd8e 0 "cohost.shim/host-reducers"
+leaf clo-666318419ae9bd8e 1 "lookup-value"
+leaf clo-666318419ae9bd8e 2 "deref"
+leaf clo-666318419ae9bd8e 3 "vs.core/rt-get-door"
+leaf clo-666318419ae9bd8e 4 "vs.core/prog--get--3"
+leaf clo-666318419ae9bd8e 5 "cohost.shim/host-reduce"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

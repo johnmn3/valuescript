@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/seq?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6c8705273b5b9d76db1e4ec9f99d4c6caad3404386e3c532298429cd95f3f51f 158
+module meta meta.wasm sha256:a55939ef7e3bc978a9ca6e110806d44d020e81a62e6068e8408d898eb6903120 827 kind=0
+module fn fn.wasm sha256:57316e013fe334e14c3e3a29e5279094ce6381ff597316d666c05b950203ba4e 479 kind=1 arity=65
+leaf meta 0 "cohost.core/seq?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x implements ISeq"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.ISeq"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$clojure_lang_ISeq
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

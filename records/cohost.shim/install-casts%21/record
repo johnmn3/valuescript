@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/install-casts!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1ec4ff4b08eb500cd3885a243c3a0c9f284300c91d2927fc194f9426325ca18c 492
+module meta meta.wasm sha256:f53e8cc189b47df2731020cb217c4c0d57221a2f5dfa9e658b0d7bc1a011ee1b 1039 kind=0
+module fn fn.wasm sha256:75dd86d0923b3255372e7e56fd55e684a2f17725f3eb36503ba7dfa31a1aa08b 536 kind=1 arity=65
+leaf meta 0 "cohost.shim/install-casts!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01install-casts!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "For each [name token]: a shim var name holding check-cast for that class\x0a   token, built once (on ClojureScript, a property of the shim's namespace\x0a   object) -- the codemod's checkcast of a hinted local calls it. -> the\x0a   names installed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pairs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-ad6bb1776acb0a7b"
+leaf fn 1 "mapv"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.sql/__form56
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:0bbb5185973bbd0e49ef4034834a497e6f5a542c511e1bcf49b58df2604a772b 105
+module meta meta.wasm sha256:1c4a34745698063c3e7e2c0838b699127e0d931536d7434bb89d28fa74852177 509 kind=0
+leaf meta 0 "cohost.sql/rollback!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

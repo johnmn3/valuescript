@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/hash-map-kind?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f4a382a799fdd92169f813cc01b0dcb61165f5155588ac0000f41f29366289c2 473
+module meta meta.wasm sha256:11e0b55f34ad67ed626fb91c449d8f5e2fa2c97619561066d6814afa28bb677d 996 kind=0
+module fn fn.wasm sha256:8fea23dfb0d6005b9e35e8b5dabae8cc1a8e2bd63e5b162ed164b61be191d750 1388 kind=1 arity=65
+leaf meta 0 "cohost.shim/hash-map-kind?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-map-kind?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "PersistentHashMap or PersistentArrayMap: the host's own type name when it\x0a   says (the JVM, jolt), else the JVM's threshold (an array map holds up to 8)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/type-of"
+leaf fn 1 "str"
+leaf fn 2 "string?"
+leaf fn 3 "cohost.shim/h-index-of"
+leaf fn 4 "lookup-value"
+leaf fn 5 "PersistentHashMap"
+leaf fn 6 "vs.core/num-neg?"
+leaf fn 7 "PersistentArrayMap"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

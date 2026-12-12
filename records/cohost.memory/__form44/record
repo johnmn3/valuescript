@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.memory/__form44
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:536f128303225e8542063e3a64ed00b04cb4fd0680dd68ff1e596faf0b7e9aa7 129
+module meta meta.wasm sha256:ef94fe4aa843d282cc9807a42815b68ed2a9bfd5642e0592502c670dc666602a 487 kind=0
+leaf meta 0 "cohost.memory/transient-kind"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

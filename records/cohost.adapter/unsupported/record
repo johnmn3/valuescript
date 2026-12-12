@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.adapter/unsupported
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:95276d0ee7e1ede2741d05731c72052e9476246a9662be4b1c45c99a372abb90 119
+module meta meta.wasm sha256:3c3ceeab758905db5eaa0edee00e5cedb5eb1ac3feb37af9b826ef52c40ab8d9 804 kind=0
+module fn fn.wasm sha256:496e4ef30c233c3f4d598f67c47d45d6340ea785cace03fc4a2c008166893cad 538 kind=1 arity=65
+leaf meta 0 "cohost.adapter/unsupported"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unsupported"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-589e78cf271d53c8"
+leaf fn 1 "make-variadic-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

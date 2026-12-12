@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.adapter/special-forms
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:fa3ce05a18fc4360442df690eab2b3ab5f6e189aaff84034cb9ce6349c6e5f06 55
+module meta meta.wasm sha256:be1b17b7a27f17b33129c717fa3b015b223803607fad4cac17df2aee6ff4b317 732 kind=0
+module fn fn.wasm sha256:0b207c73b768b7238fe2cd6e987af3e3cb340227b6fb66fbf81b9ed52ac38e48 589 kind=1 arity=64
+leaf meta 0 "cohost.adapter/special-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01special-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:special-forms"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

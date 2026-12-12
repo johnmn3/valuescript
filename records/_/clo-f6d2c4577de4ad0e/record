@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f6d2c4577de4ad0e
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:af592683251972e847314646e047d3832ce782f91fdbfd0ef7a5035d696fbb75 971
+module clo-f6d2c4577de4ad0e clo-f6d2c4577de4ad0e.wasm sha256:7884087088db84de25ba6daa95f6198d9681b9bebb7cd2bb8588a86e60db41f1 790 kind=1 cid=clo-f6d2c4577de4ad0e capc=2 argc=1 arity=67
+leaf clo-f6d2c4577de4ad0e 0 "clo-e6b3e31c51ccbeae"
+leaf clo-f6d2c4577de4ad0e 1 "clo-f030bc414a6ff536"
+leaf clo-f6d2c4577de4ad0e 2 "clo-0253560443a7afaf"
+leaf clo-f6d2c4577de4ad0e 3 "cons"
+leaf clo-f6d2c4577de4ad0e 4 "make-arity-fn"
+layout value collection
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

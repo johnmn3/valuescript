@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.shim/host-seq-token
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c7f24d4e11d690fbee4e6c15a2305cb350006498b8c1b49bb70f8b9483fcf997 587
+module meta meta.wasm sha256:6abc51478751e61f9d297d670d7303f2db4311c96539286b94d8971a7207c00f 1193 kind=0
+module fn fn.wasm sha256:549579e9bb7bc18f06abe5aae5cd1e15ca7b58332d9684ffc38ad8176c4cc234 1064 kind=1 arity=65
+leaf meta 0 "cohost.shim/host-seq-token"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-seq-token"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x's specialized host seq class token, or nil when x's own class\x0a   is not one of them (a host Cons, a shim stand-in seq). The\x0a   host's type token is a symbol on some hosts and a class object\x0a   on others (whose str is class-prefixed), so the comparison is\x0a   by class name, and the answer is the name as a symbol --\x0a   class-of's tokens are symbols."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/type-of"
+leaf fn 1 "str"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "class "
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-text-subs2"
+leaf fn 8 "cohost.shim/host-seq-tokens"
+leaf fn 9 "lookup-value"
+leaf fn 10 "symbol"
+leaf fn 11 "contains?"
+inline cohost.shim/type-of
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

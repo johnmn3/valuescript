@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.http/__form68
+source vendor/cohost/src/cohost/http.cljc
+span sha256:43a26085d66f62fb82400daf332ed8290904c88569c36403373e6d77e8d05677 281
+module meta meta.wasm sha256:ab7475bd092433cd3e4d063c68289ceb2d5457fe0fdc29c5c3c8559e8eb25e5d 482 kind=0
+leaf meta 0 "cohost.http/stage-value"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

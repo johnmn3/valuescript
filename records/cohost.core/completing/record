@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/completing
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1d83f923c8d2f260d2ace37cadf7a6f547510bd5fe30473a0db253db8ee2e943 344
+module meta meta.wasm sha256:1933af6fe3ffc51881f1cd30cad3e5f69698a5e69a5e55540e66580981ab1e8b 958 kind=0
+module fn fn.wasm sha256:373089ffeb4a652c9acc251fa96ac30e274ef34565464ed08519eec7b453384f 502 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0bb6370f604fe83b19356a3386fe461892b39ae884cdbb5b68a02e6e22e565e4 752 kind=1 arity=66
+leaf meta 0 "cohost.core/completing"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01completing"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01cf"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Takes a reducing function f of 2 args and returns a fn suitable for\x0a  transduce by adding an arity-1 signature that calls cf (default -\x0a  identity) on the result argument."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.7"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/identity"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "cohost.core/completing"
+leaf fn.1 0 "clo-b313bb77d5ca56a8"
+leaf fn.1 1 "clo-23a1b3a8343d2ba5"
+leaf fn.1 2 "clo-fb7fc3a15d4b6958"
+leaf fn.1 3 "cons"
+leaf fn.1 4 "make-arity-fn"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

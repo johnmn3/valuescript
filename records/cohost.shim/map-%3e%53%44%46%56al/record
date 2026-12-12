@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/map->SDFVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5a0a470fc7ec0527d6bd4e301ec110f4e9fa6d6976b61bd5aa896b390fde0b30 120
+order 1000000
+module fn fn.wasm sha256:eb72aa1e0852623459967f09bec084e2019d78119f7afc3a6a8d395b0b4dc692 747 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "cohost.shim/SDFVal--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay-865379648"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

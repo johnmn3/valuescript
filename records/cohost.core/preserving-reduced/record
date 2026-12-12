@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.core/preserving-reduced
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:915e8ca2a3c0569bf7e133ef0d9cc1feeabbeb427966868a87b06c814912e37a 165
+module meta meta.wasm sha256:24875bf327d33a6798d650c2c36b3317f0cf8920cc73b792b15b852caca57a18 772 kind=0
+module fn fn.wasm sha256:764cd658885e2aebb4d016c95d813f356ab4298527af4a67c2dd4bc8647d4131 536 kind=1 arity=65
+leaf meta 0 "cohost.core/preserving-reduced"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01preserving-reduced"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01rf"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-0c8927082c643746"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

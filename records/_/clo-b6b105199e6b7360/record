@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b6b105199e6b7360
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
+module clo-b6b105199e6b7360 clo-b6b105199e6b7360.wasm sha256:6df73fbdb7235b86efdee59fc280757d76904ac72cde7bd7b06ce6db419a936f 906 kind=1 cid=clo-b6b105199e6b7360 capc=3 argc=3 arity=70
+leaf clo-b6b105199e6b7360 0 "cohost.shim/Util-identical"
+leaf clo-b6b105199e6b7360 1 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/TimeZone-getTimeZone
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ddf9e0595540172cc92c554d51f5ae6eb318d147564929e77f65b96ee7f22c91 739
+module meta meta.wasm sha256:fa6c6117c5626b29ccd04ce87fba84025a186988d378068965dabfaa1e634f1e 500 kind=0
+module fn fn.wasm sha256:fe83e53c94637ae18823862d38a81017b162f7a86c50cfe9f1a96b33aa612731 2557 kind=1 arity=65
+leaf meta 0 "cohost.shim/TimeZone-getTimeZone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "GMT"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x04+"
+leaf fn 7 "\x04-"
+leaf fn 8 "set"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "contains?"
+leaf fn 13 "vs.core/rt-text-subs2"
+leaf fn 14 "\x04:"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "nth"
+leaf fn 18 "cohost.shim/cal-parse-int"
+leaf fn 19 "vs.core/num-mul"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "cohost.shim/TZVal--vs-shape"
+leaf fn 22 "lookup-value"
+leaf fn 23 "\x02:vs-lay-215609932"
+leaf fn 24 "vs.core/rt-struct-alloc-t"
+leaf fn 25 "vs.core/rt-struct-set-mut"
+inline cohost.shim/->TZVal
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

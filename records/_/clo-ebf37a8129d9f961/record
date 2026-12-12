@@ -1,0 +1,12 @@
+vs-record 1
+name clo-ebf37a8129d9f961
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-ebf37a8129d9f961 clo-ebf37a8129d9f961.wasm sha256:f35152db94bfb39e8566516c4a8dd3345ac34cc86b00d6068e09d08aec7a440d 565 kind=1 cid=clo-ebf37a8129d9f961 capc=0 argc=1 arity=65
+leaf clo-ebf37a8129d9f961 0 "meta"
+leaf clo-ebf37a8129d9f961 1 "\x02:dynamic"
+leaf clo-ebf37a8129d9f961 2 "vs.core/rt-get-door"
+leaf clo-ebf37a8129d9f961 3 "vs.core/prog--get--2"
+leaf clo-ebf37a8129d9f961 4 "true?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

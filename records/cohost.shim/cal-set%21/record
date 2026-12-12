@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/cal-set!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1e4f27a82a25102d7987f071d8fccdd001b52081ed0d8f2f0f49e1c89051db2d 152
+module meta meta.wasm sha256:f579c3198962e754c5a161d88bd5073195707cf2517a676a2ab2deddd39c8818 876 kind=0
+module fn fn.wasm sha256:dbcc134141b14834f6e917fa60447465ae58c43658b9461e305be55e0f6c3178 844 kind=1 arity=67
+leaf meta 0 "cohost.shim/cal-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Calendar.set(field, value) on a standin calendar (the -set 3-arity)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cal"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01v"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "assoc-in"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:fields"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

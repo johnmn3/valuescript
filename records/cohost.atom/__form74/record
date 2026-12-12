@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form74
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:3f6db120ae792f7e099bc26354973783bddb78eccea2b38a6e9592a2764d47ca 857
+module meta meta.wasm sha256:984cb482ae5c4c98bb7f303afa9c89c4eacc0eca04a15d589227392a00da2468 489 kind=0
+leaf meta 0 "cohost.atom/publish-namespace!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

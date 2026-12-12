@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-add
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7ca223a4abada8ba0b707c39abb8bc48224e236613953f64e2e33f500c11e793 278
+module value value.wasm sha256:12358caf413e5910c025442f1f84f9a33fd0d751ddc0ff77c1f324efa495400a 1004 kind=2
+module meta meta.wasm sha256:a35585587c35b274c52121c71169a47f46d8b97fddb057af23e13031c205bb93 481 kind=0
+leaf value 0 "cohost.shim/-add"
+leaf value 1 "cohost.shim/hc"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:chunk-append"
+leaf value 4 "vs.core/rt-get-door"
+leaf value 5 "vs.core/rt-same?"
+leaf value 6 "vs.core/prog--get--2"
+leaf value 7 "identity"
+leaf value 8 "clo-a81467293c90dd54"
+leaf value 9 "clo-a2e03ebdde461b2f"
+leaf value 10 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-add"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.adapter/mlist?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

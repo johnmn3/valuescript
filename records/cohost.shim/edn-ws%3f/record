@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/edn-ws?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b04431601988f63d5dcf6bb58bb0154bbde335b1d41c8b12605175991cb05c14 110
+module meta meta.wasm sha256:91fa8a55203db3687c57bc77ee37a7f6f9026ecd32a1a8be7523732f7520c38e 790 kind=0
+module fn fn.wasm sha256:64936d020cb7e516b7d9886e076b8181c9acb005262826e9ab496add71cf3b80 1013 kind=1 arity=65
+leaf meta 0 "cohost.shim/edn-ws?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01edn-ws?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x04 "
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x04\x09"
+leaf fn 3 "\x04\x0a"
+leaf fn 4 "\x04\x0d"
+leaf fn 5 "\x04\x0c"
+leaf fn 6 "\x04,"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-757347c2be0224a8
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:98e48ed04b3e9e033ea7c75c9e8a92de86b052e6de6b1e8f30b7966a409bfe2e 115
+module clo-757347c2be0224a8 clo-757347c2be0224a8.wasm sha256:77110667bbff2ca21fdf9904bbb3aacfb83f1e61585d6b3a2c25bf64101d1e63 658 kind=1 cid=clo-757347c2be0224a8 capc=0 argc=1 arity=65
+leaf clo-757347c2be0224a8 0 "cohost.shim/default-ports"
+leaf clo-757347c2be0224a8 1 "lookup-value"
+leaf clo-757347c2be0224a8 2 "\x02:scheme"
+leaf clo-757347c2be0224a8 3 "vs.core/rt-get-door"
+leaf clo-757347c2be0224a8 4 "vs.core/prog--get--2"
+leaf clo-757347c2be0224a8 5 "vs.core/prog--get--3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

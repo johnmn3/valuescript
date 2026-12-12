@@ -1,0 +1,13 @@
+vs-record 1
+name clo-febdad53f5c1a656
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e8d23db90e7fed1cc3f03e8a5e5ce80ffad776e3337c2109045ab1e4d3f62474 319
+module clo-febdad53f5c1a656 clo-febdad53f5c1a656.wasm sha256:1d2b8767a5c99047216605047f91af777c254459bccc63ef8f332800e8b96c59 534 kind=1 cid=clo-febdad53f5c1a656 capc=0 argc=1 arity=65
+leaf clo-febdad53f5c1a656 0 "\x01."
+leaf clo-febdad53f5c1a656 1 "list"
+leaf clo-febdad53f5c1a656 2 "\x01clojure.lang.Numbers"
+leaf clo-febdad53f5c1a656 3 "\x01ints"
+leaf clo-febdad53f5c1a656 4 "concat"
+leaf clo-febdad53f5c1a656 5 "seq"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

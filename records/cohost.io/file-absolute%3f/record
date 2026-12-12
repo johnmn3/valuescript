@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.io/file-absolute?
+source vendor/cohost/src/cohost/io.cljc
+span sha256:196ff6fbb132edae6f9be04a8a7da861999521e47a0781da11f086639eabc547 464
+module meta meta.wasm sha256:3a7f44f8bd400d60fd5ea3a17a3840f6c9f78cd5782ee0e38e1fefdacb82ec32 886 kind=0
+module fn fn.wasm sha256:0886bd109485a7492aa0a5bc70c43d506f30de2ac29895fa6b2ca340a781f84e 2074 kind=1 arity=65
+leaf meta 0 "cohost.io/file-absolute?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-absolute?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "java.io.File/isAbsolute for a path string: a leading separator, or a\x0a   windows drive prefix."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01path"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "/"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "vs.core/num-int"
+leaf fn 9 "\x04a"
+leaf fn 10 "vs.core/num-le"
+leaf fn 11 "\x04z"
+leaf fn 12 "\x04A"
+leaf fn 13 "\x04Z"
+leaf fn 14 "\x04:"
+leaf fn 15 "\x04/"
+leaf fn 16 "\x04\\"
+leaf fn 17 "set"
+leaf fn 18 "contains?"
+leaf fn 19 "boolean"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

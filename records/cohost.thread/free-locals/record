@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.thread/free-locals
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:f71f13361211cc67683d102e9b51654d90b702b960ec65830ec49a9ead591ef3 482
+module meta meta.wasm sha256:e0092450dd5f93038955d89ea8977ebb332d3c6b8c833386cd4480dfc34b72a1 1052 kind=0
+module fn fn.wasm sha256:092a9c52eed85f7bc3522c59ca2ce58db07d85a1cd6cb48c25bdefd1060a033b 1089 kind=1 arity=66
+leaf meta 0 "cohost.thread/free-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01free-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The locals of a macro env that body names (eve.thread's free-locals,\x0a   cljs-thread's leaf-symbol analysis), for a ClojureScript compiler's\x0a   env (:locals) and an env whose keys are the locals."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01body"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "coll?"
+leaf fn 3 "seq"
+leaf fn 4 "tree-seq"
+leaf fn 5 "filter"
+leaf fn 6 "set"
+leaf fn 7 "identity"
+leaf fn 8 "\x02:locals"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "map?"
+leaf fn 12 "keys"
+leaf fn 13 "clo-b938060f1ed0d9b7"
+leaf fn 14 "distinct"
+leaf fn 15 "vec"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

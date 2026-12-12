@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.adapter/native-long-inits
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:57685cafd3d298dd1600c303597f476a39a0cec96712f3a6fda648b59314678d 119
+module meta meta.wasm sha256:88122e8793f118e00678b4db8a3a87ead337de1adc80c634172409a8f579aba3 843 kind=0
+module fn fn.wasm sha256:7f6be9ac8de4ddd1e9cde4e75161228727e7411842c833ef20d3ec69917318d3 593 kind=1 arity=64
+leaf meta 0 "cohost.adapter/native-long-inits"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01native-long-inits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The adapter's :native-long-inits set, or nil (U6-10)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:native-long-inits"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

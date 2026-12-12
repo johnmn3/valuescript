@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.shim/__form107
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fd782b888e19695ec0c72a31875e940b79f42f0f40dca946497a8f00041389de 293
+module meta meta.wasm sha256:4c20956f7b9e5ec834c3f447eb45295b100877ff9f1de0894c9b981acf95831d 481 kind=0
+leaf meta 0 "cohost.shim/jank-impl?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

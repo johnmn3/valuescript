@@ -1,0 +1,16 @@
+vs-record 1
+name clo-978e7a94bb3d4069
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:be6ced1baca21ff086a7d3b63e346da60ac01a1a402e6d55957cf2bbf97adaec 152
+module clo-978e7a94bb3d4069 clo-978e7a94bb3d4069.wasm sha256:55d9a0b1af32c841b1653bb035f3b094916da4d0e0a83273a7de443288697839 845 kind=1 cid=clo-978e7a94bb3d4069 capc=1 argc=1 arity=66
+leaf clo-978e7a94bb3d4069 0 "vs.core/prog-h-vs-type"
+leaf clo-978e7a94bb3d4069 1 "cohost.adapter/MList"
+leaf clo-978e7a94bb3d4069 2 "lookup-value"
+leaf clo-978e7a94bb3d4069 3 "vs.core/prog-h-type-key"
+leaf clo-978e7a94bb3d4069 4 "vs.core/num-equals"
+leaf clo-978e7a94bb3d4069 5 "\x02:state"
+leaf clo-978e7a94bb3d4069 6 "vs.core/rt-get-door"
+leaf clo-978e7a94bb3d4069 7 "vs.core/prog--get--2"
+leaf clo-978e7a94bb3d4069 8 "deref"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

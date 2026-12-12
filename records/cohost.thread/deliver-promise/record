@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.thread/deliver-promise
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b9a64ee872fccd8e955043718503487b171ab641e4ae07ca08320e1d5aaa3462 154
+module meta meta.wasm sha256:b09c957298efad1253944f398de8400315aca75d749d0338eaecad59e5b63bea 879 kind=0
+module fn fn.wasm sha256:a2d436a6974a6465b7a7a58469333d88b0073ba974bd12ead804813ac79ae045 566 kind=1 arity=66
+leaf meta 0 "cohost.thread/deliver-promise"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deliver-promise"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/deliver: the first delivery wins; returns the promise."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01v"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:status"
+leaf fn 1 "\x02:done"
+leaf fn 2 "\x02:value"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "cohost.thread/complete-future!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

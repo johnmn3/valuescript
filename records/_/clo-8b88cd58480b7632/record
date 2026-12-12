@@ -1,0 +1,14 @@
+vs-record 1
+name clo-8b88cd58480b7632
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:07882e35f91aafa5311e8f72928ea4097ed608bbe37f655217e38114b4a46e8d 349
+module clo-8b88cd58480b7632 clo-8b88cd58480b7632.wasm sha256:6b6436fe38f9550d8b5bfe0522cf471bb2859d2e54ed7c1803cad406fce91bf4 616 kind=1 cid=clo-8b88cd58480b7632 capc=1 argc=1 arity=66
+leaf clo-8b88cd58480b7632 0 "cohost.shim: "
+leaf clo-8b88cd58480b7632 1 " is not available on this host"
+leaf clo-8b88cd58480b7632 2 "str"
+leaf clo-8b88cd58480b7632 3 "\x02:cohost/unsupported"
+leaf clo-8b88cd58480b7632 4 "vs.core/rt-kvmap-own"
+leaf clo-8b88cd58480b7632 5 "ex-info"
+leaf clo-8b88cd58480b7632 6 "throw-error"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

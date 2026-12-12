@@ -1,0 +1,21 @@
+vs-record 1
+name clo-db45bceba72307d0
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-db45bceba72307d0 clo-db45bceba72307d0.wasm sha256:a312c1b4c6476488658e1087bc4a7b4ac3eb45a90c6cef50722a28303e72de2f 1302 kind=1 cid=clo-db45bceba72307d0 capc=0 argc=1 arity=65
+leaf clo-db45bceba72307d0 0 "cohost.shim/h-transient?"
+leaf clo-db45bceba72307d0 1 "lookup-value"
+leaf clo-db45bceba72307d0 2 "cohost.shim/h-sorted?"
+leaf clo-db45bceba72307d0 3 "map?"
+leaf clo-db45bceba72307d0 4 "\x02:cohost.memory/transient"
+leaf clo-db45bceba72307d0 5 "\x02:cohost/kind"
+leaf clo-db45bceba72307d0 6 "vs.core/rt-get-door"
+leaf clo-db45bceba72307d0 7 "vs.core/prog--get--2"
+leaf clo-db45bceba72307d0 8 "identical?"
+leaf clo-db45bceba72307d0 9 "\x02:vector"
+leaf clo-db45bceba72307d0 10 "\x02:map"
+leaf clo-db45bceba72307d0 11 "set"
+leaf clo-db45bceba72307d0 12 "\x02:memory/kind"
+leaf clo-db45bceba72307d0 13 "contains?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

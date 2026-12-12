@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/empty
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f5568550075eef1f99a969394f009edbf5492d23e2c76a3265b18f826f8a36e9 238
+module meta meta.wasm sha256:4b68e1281ed8e29765374c7c289e95620c5f452a442d535341ffc809888f82ec 864 kind=0
+module fn fn.wasm sha256:544941b4cdfa4b814cc842a061d10c6ed9baa7c54b98d8442e520544e5509efe 688 kind=1 arity=65
+leaf meta 0 "cohost.core/empty"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01empty"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns an empty collection of the same category as coll, or nil"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.IPersistentCollection"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "cohost.core/dot$empty"
+leaf fn 3 "lookup-value"
+inline cohost.core/is$clojure_lang_IPersistentCollection
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/InetAddress-getByName
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d13757f589ba94b77026c42a394eaf505b1373824ca0d7ef0be662c1b54d0ae8 102
+module meta meta.wasm sha256:198017aab3bbe328a78e4282695e0913f55e422a90f560045bbee51ba328e2a2 501 kind=0
+module fn fn.wasm sha256:e0b8f66ddf33861b328b6b660ac969620526a5a105980b1c0a1edb128d2727b2 677 kind=1 arity=65
+leaf meta 0 "cohost.shim/InetAddress-getByName"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "localhost"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "\x02:cohost.io/inet-address"
+leaf fn 4 "\x02:host"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-kvmap-own"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.adapter/env-locals
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:50d7c9ad3476429591bd98dce24023febbac9797bd41ee5c743f047c9b507927 123
+module meta meta.wasm sha256:9e2f983bff41fc11a11066ea0a50f7a35a443893faef12244e73ca060534bab7 830 kind=0
+module fn fn.wasm sha256:5b8a45821b31abc3ef9112bda52c26cfbe946eb73b65788592cbeb45f5bf8b63 568 kind=1 arity=65
+leaf meta 0 "cohost.adapter/env-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01env-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The local symbols of a macro's &env."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-239ce467c13c9be2"
+leaf fn 1 "cohost.adapter/try-all"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

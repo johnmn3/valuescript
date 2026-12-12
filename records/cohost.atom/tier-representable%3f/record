@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.atom/tier-representable?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:43bbef09a9d1e2f6c21bae28b981cb805ee3fa9a11d26445ade0764f99dac412 766
+module meta meta.wasm sha256:4fd4750c9c633a469404e23d8cc37a5b7c9c14b1f621e9fdb398a81c31945e94 1158 kind=0
+module fn fn.wasm sha256:f358703f98e22fbd633250dac3e3781e853c8d817c83c5ddec226e87a8ed899f 2396 kind=1 arity=65
+leaf meta 0 "cohost.atom/tier-representable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tier-representable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "What a shared (disk/net) tier can hold: Eve's codec data, and\x0a   Eve values themselves at any depth (a swap fn receives the\x0a   atom's own Eve root and returns Eve structure sharing it; an\x0a   Eve value of a foreign domain Eve refuses loudly on its own).\x0a   Not a unit-3 stand-in (a cohost wrapper over a heap-domain\x0a   root), never a fn or a host object."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/eve-value?"
+leaf fn 1 "cohost.atom/factory"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:eve-value?"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "boolean"
+leaf fn 8 "boolean?"
+leaf fn 9 "string?"
+leaf fn 10 "keyword?"
+leaf fn 11 "symbol?"
+leaf fn 12 "number?"
+leaf fn 13 "map?"
+leaf fn 14 "cohost.atom/tier-representable?"
+leaf fn 15 "make-fn-value"
+leaf fn 16 "keys"
+leaf fn 17 "every?"
+leaf fn 18 "vals"
+leaf fn 19 "set?"
+leaf fn 20 "vector?"
+leaf fn 21 "sequential?"
+inline cohost.atom/eve-typed?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

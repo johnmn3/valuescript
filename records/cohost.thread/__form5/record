@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form5
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:ececd7b369fe8319f17cfcd5b1406cd921704e5f84757e84856f49039cbfe89b 451
+module meta meta.wasm sha256:2f2b19d8322d1b3eb192226af2ef9b421de20d5b6e61ed76e4f9aa2d60a35422 484 kind=0
+leaf meta 0 "cohost.thread/empty-queue"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

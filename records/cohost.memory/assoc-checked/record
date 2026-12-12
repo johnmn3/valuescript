@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.memory/assoc-checked
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:386cdf22455619dc40ee84f1679844d24d971a216b818b87ef5c09f94fa48d10 174
+module meta meta.wasm sha256:2e7c5bd57078de246e7732765cbc024f7a047a279fd0abd206a1aaf54c2874cd 917 kind=0
+module fn fn.wasm sha256:2705b5bf85acfbbaf60abaf36e650fe31b99c61bb900f4d2229e40477d85f5dc 1112 kind=1 arity=67
+leaf meta 0 "cohost.memory/assoc-checked"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc-checked"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "assoc at the seam for an Eve-backed coll: key and value\x0a   re-homed on entry, as conj-checked."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01v"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:ops"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "\x02:assoc"
+inline cohost.memory/host-fn*
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

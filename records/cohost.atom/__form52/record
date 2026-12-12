@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.atom/__form52
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:59ecb3fab056175700128e58500cd1e50661a47fa109d83e4ab4d03c89660f63 510
+module meta meta.wasm sha256:29c8f45367344a421bbc1242b6db40710e3003a3415e6eb1760c3833112bd840 482 kind=0
+leaf meta 0 "cohost.atom/cas-tiered!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.shim/-substring
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9c67417664326c05c42bf79ac3f740ed341bcdef384434e02d02df389f767205 458
+module meta meta.wasm sha256:75847c3b2e8a13a0383a3981a30bcc7d53d3f1f7301c92e1a4669f682b15f72b 490 kind=0
+module fn fn.wasm sha256:f9a21deaa8b997ef37aae7378e5a355e080069254c9942fb121a18661c32a5a5 1822 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f602f2eb190172fdfb1fd7a66b560b255d62f11e6fedeec1a399008ba2e19105 1925 kind=1 arity=67
+leaf meta 0 "cohost.shim/-substring"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "string?"
+leaf fn 5 "cohost.shim/h-sb?"
+leaf fn 6 "lookup-value"
+leaf fn 7 "cohost.shim/h-sb-str"
+leaf fn 8 "\x01java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "cohost.shim/class-of"
+leaf fn 11 " cannot be cast to class java.lang.String"
+leaf fn 12 "str"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-text-subs2"
+leaf fn 18 "begin "
+leaf fn 19 ", end "
+leaf fn 20 ", length "
+leaf fn 21 "\x01java.lang.StringIndexOutOfBoundsException"
+leaf fn.1 0 "\x01java.lang.NullPointerException"
+leaf fn.1 1 ""
+leaf fn.1 2 "cohost.adapter/ex*"
+leaf fn.1 3 "throw-error"
+leaf fn.1 4 "string?"
+leaf fn.1 5 "cohost.shim/h-sb?"
+leaf fn.1 6 "lookup-value"
+leaf fn.1 7 "cohost.shim/h-sb-str"
+leaf fn.1 8 "\x01java.lang.ClassCastException"
+leaf fn.1 9 "class "
+leaf fn.1 10 "cohost.shim/class-of"
+leaf fn.1 11 " cannot be cast to class java.lang.String"
+leaf fn.1 12 "str"
+leaf fn.1 13 "vs.core/rt-count-raw"
+leaf fn.1 14 "vs.core/char-count"
+leaf fn.1 15 "vs.core/num-le"
+leaf fn.1 16 "vs.core/rt-lng-bits"
+leaf fn.1 17 "vs.core/rt-text-subs3"
+leaf fn.1 18 "begin "
+leaf fn.1 19 ", end "
+leaf fn.1 20 ", length "
+leaf fn.1 21 "\x01java.lang.StringIndexOutOfBoundsException"
+inline cohost.shim/as-string
+inline cohost.shim/sioobe
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

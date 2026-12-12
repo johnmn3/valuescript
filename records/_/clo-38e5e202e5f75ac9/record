@@ -1,0 +1,17 @@
+vs-record 1
+name clo-38e5e202e5f75ac9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ccb7f893082e56382a3c117029634c6bd5c913769370063d532128d268cf4d03 140
+module clo-38e5e202e5f75ac9 clo-38e5e202e5f75ac9.wasm sha256:eab69ea919489def60ffb7bf2d46e733936a4f21a9b4cfaf9ddb67ed21da2d4f 1046 kind=1 cid=clo-38e5e202e5f75ac9 capc=0 argc=1 arity=65
+leaf clo-38e5e202e5f75ac9 0 "cohost.adapter/upper-case"
+leaf clo-38e5e202e5f75ac9 1 "make-fn-value"
+leaf clo-38e5e202e5f75ac9 2 "number?"
+leaf clo-38e5e202e5f75ac9 3 "cohost.shim/RT-charCast"
+leaf clo-38e5e202e5f75ac9 4 "lookup-value"
+leaf clo-38e5e202e5f75ac9 5 "str"
+leaf clo-38e5e202e5f75ac9 6 "vs.core/rt-count-raw"
+leaf clo-38e5e202e5f75ac9 7 "vs.core/char-count"
+leaf clo-38e5e202e5f75ac9 8 "first"
+leaf clo-38e5e202e5f75ac9 9 "cohost.shim/h-char-code"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

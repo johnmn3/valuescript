@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-isPresent
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9030ffea6ac30bd227720983c5fe8a963a86308ae7fa6f21f049eb63e5307ac1 94
+module value value.wasm sha256:ae6d041c5aba6037a448d47350817d5e738b8a92f0b88004959fa53d3aeef7fb 669 kind=2
+module meta meta.wasm sha256:0c23b624d3ed0bfd7447284c0aefc5408a67ad39e0e79ef501efecbea7cebab7 487 kind=0
+leaf value 0 "cohost.shim/-isPresent"
+leaf value 1 "isPresent"
+leaf value 2 "\x02:cohost.http/optional"
+leaf value 3 "clo-68fc4a32bef1baef"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-isPresent"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

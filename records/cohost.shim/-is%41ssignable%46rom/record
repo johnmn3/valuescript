@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.shim/-isAssignableFrom
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6720100da4629326e7a877890ffc2d0f5df726b85beeadfe0fdc0f8c1baf6c35 69
+module meta meta.wasm sha256:2c15642884e5229b38baed90e56416b5504b28210a3d6da4cb0d4dac40dcb5ea 497 kind=0
+module fn fn.wasm sha256:95c996bd4a4c35c16346b8627e24224e403ce88ca5aa396254615add71fc4809 480 kind=1 arity=66
+leaf meta 0 "cohost.shim/-isAssignableFrom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/token-isa?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

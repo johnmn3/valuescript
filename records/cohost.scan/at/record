@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.scan/at
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:8f1e6d52bfc26ce2e72725f189b13a583316eea88b231007c8610ca8a04e4689 52
+module meta meta.wasm sha256:11e9795099422cef858cd00d3dfd7a89276753b28c2cd538a0b0e7dc87dc0a49 793 kind=0
+module fn fn.wasm sha256:f8604db99d04d085982cbe2170e80969417e3556765f926d1c4bbda260b92445 955 kind=1 arity=66
+leaf meta 0 "cohost.scan/at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-lt"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

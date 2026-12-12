@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/max-switch-table-size
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3289b247846687f37e8e82f0c246555fa71678d80f6b9dbc87ecd42815ad5fc0 77
+module value value.wasm sha256:cb6f7dfe7b1dc73175166ee283dcd403919b35a3d2ffdcb1543773b1fc762850 800 kind=2
+module meta meta.wasm sha256:289f9ddbf90386378972f25a43301e9072e46f9e810536dcac099bfd0c40ea36 714 kind=0
+leaf value 0 "cohost.core/max-switch-table-size"
+leaf value 1 "cohost.core/max-mask-bits"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/num-bnot"
+leaf value 4 "vs.core/rt-lng-bits"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/max-switch-table-size"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01max-switch-table-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.core/bit-shift-left
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

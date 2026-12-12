@@ -1,0 +1,21 @@
+vs-record 1
+name clo-869b9cec1c693462
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module clo-869b9cec1c693462 clo-869b9cec1c693462.wasm sha256:c173e02468118d1ac6d6055e0facb5d2f456e736ec377ed6454ca0cd91b24f88 1061 kind=1 cid=clo-869b9cec1c693462 capc=1 argc=1 arity=66
+leaf clo-869b9cec1c693462 0 "atom"
+leaf clo-869b9cec1c693462 1 "cohost.adapter/MList--vs-shape"
+leaf clo-869b9cec1c693462 2 "lookup-value"
+leaf clo-869b9cec1c693462 3 "\x02:vs-lay--307679806"
+leaf clo-869b9cec1c693462 4 "vs.core/rt-struct-alloc-t"
+leaf clo-869b9cec1c693462 5 "vs.core/rt-struct-set-mut"
+leaf clo-869b9cec1c693462 6 "identity"
+leaf clo-869b9cec1c693462 7 "cohost.shim/new-Volatile"
+leaf clo-869b9cec1c693462 8 "\x02:clojure.core/none"
+leaf clo-869b9cec1c693462 9 "clo-c13912a58bea9191"
+leaf clo-869b9cec1c693462 10 "clo-62ebc3793d6f5702"
+leaf clo-869b9cec1c693462 11 "clo-3919e52b2406ac69"
+leaf clo-869b9cec1c693462 12 "cons"
+leaf clo-869b9cec1c693462 13 "make-arity-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

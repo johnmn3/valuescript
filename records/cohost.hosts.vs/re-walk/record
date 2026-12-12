@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.hosts.vs/re-walk
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
+module meta meta.wasm sha256:f4fbe1fb5288d62fc575c034a84497a46cece2f888fa03d208790fc5e7a02208 956 kind=0
+module fn fn.wasm sha256:2b7abcfa1c5dcb3e9bfffea968e4b722615813c604db332182919b08bafaf10f 4587 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/re-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "every match of re in s from index base on, left to right, as [start end [group0 group1 ...]]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01re"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x01base"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-text-subs2"
+leaf fn 1 "re-seq"
+leaf fn 2 "vec"
+leaf fn 3 "clojure.string/split"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "transient"
+leaf fn 9 "persistent!"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "string?"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "first"
+leaf fn 16 "vs.core/rt-conj-door"
+leaf fn 17 "vs.core/prog--conj!--2"
+leaf fn 18 "vs.core/num-zero?"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

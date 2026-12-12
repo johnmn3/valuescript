@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.core/<
+cohost.core/count
+cohost.core/counted?
+cohost.core/inc
+cohost.core/next
+cohost.core/seq
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

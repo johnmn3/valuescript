@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.io/__form145
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2dfd8e7ddd389c35e23a4180970a666ce55302eaa7fd16bdf13008dc6271cb5b 3328
+module meta meta.wasm sha256:e43046075a11c8877f6e046803cd00a08d3050e1a5d990edcf72580eaaa691ac 480 kind=0
+leaf meta 0 "cohost.io/fast-pr-on!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

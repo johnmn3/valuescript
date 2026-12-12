@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.core/assoc!
+cohost.core/first
+cohost.core/next
+cohost.core/persistent!
+cohost.core/seq
+cohost.core/transient
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

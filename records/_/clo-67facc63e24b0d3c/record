@@ -1,0 +1,10 @@
+vs-record 1
+name clo-67facc63e24b0d3c
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-67facc63e24b0d3c clo-67facc63e24b0d3c.wasm sha256:4a60a8268ab23ad597d1da352743bed814208f261863f9bb9b8c84a3fff2351c 534 kind=1 cid=clo-67facc63e24b0d3c capc=0 argc=1 arity=65
+leaf clo-67facc63e24b0d3c 0 "cohost.core/list"
+leaf clo-67facc63e24b0d3c 1 "lookup-value"
+leaf clo-67facc63e24b0d3c 2 "\x01cohost.core\x00lazy-seq"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

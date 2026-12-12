@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form33
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:998ea9840bd1f0f2aa5e63b93d9b4b043bcf8e117ca2ec36e71ebf2e847a383c 82
+module meta meta.wasm sha256:03b559a5a955e07dac3c9eb7e6135175d77b563609c743de335d34562527e001 495 kind=0
+leaf meta 0 "cohost.thread/set-send-off-executor!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.atom/same-place?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c951440a333a0841eef10751b0dbaa35fb00bcb8ec40f47725f21b0ad81200bf 100
+module meta meta.wasm sha256:ba3f4e4bad3dd54cdd306133377494645093a66cd1736fe5f6c358414f38b0f5 827 kind=0
+module fn fn.wasm sha256:833108820a24a923f7680a42b42a7983a6cc07959e6f1e7f6422280b6e1035a2 852 kind=1 arity=67
+leaf meta 0 "cohost.atom/same-place?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01same-place?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kind"
+leaf meta 10 "\x01m0"
+leaf meta 11 "\x01m1"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-1bb70f2d51103851"
+leaf fn 1 "cohost.atom/place-keys"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "every?"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

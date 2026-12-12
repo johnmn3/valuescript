@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.thread/future-call
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:13435889de2515a6c1e55501606f97e0f872a095d7f3564a3ade204698e883e0 218
+module meta meta.wasm sha256:6dd13826e075d79df4766cbefb164e03d3096786d52e970767b4995326b57ae5 912 kind=0
+module fn fn.wasm sha256:7836e881d6d05a22964a0f365d33ae5d810f544bf746ee91464fb2d9b14fe373 1863 kind=1 arity=65
+leaf meta 0 "cohost.thread/future-call"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01future-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/future-call over the layer: run f on the send executor\x0a   with the caller's bindings conveyed; a future value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/send-executor"
+leaf fn 1 "cohost.adapter/installed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:thread-bindings"
+leaf fn 5 "\x02:cohost.adapter/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost: adapter provides no "
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "\x02:capability"
+leaf fn 18 "cohost.thread/capture-hook"
+leaf fn 19 "cohost.thread/conveyed"
+leaf fn 20 "cohost.thread/submit-future"
+inline cohost.thread/capture-bindings
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.thread/__form73
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
+module meta meta.wasm sha256:05325e05159614d36d25b7a01f709e0a8fb4df1463f727200291ed798a2e8c59 483 kind=0
+leaf meta 0 "cohost.thread/run-action"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.adapter/map->Iter
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:299b5e6c95c4a579e2322235d379c467cae287d37a54b4da250215d027f250d7 96
+order 1000000
+module fn fn.wasm sha256:745c0dc1f51dbe11a3480513e2edbbe76a074d7a0e56c5dcf9db3644f747230c 750 kind=1 arity=65
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "cohost.adapter/Iter--vs-shape"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:vs-lay--1027315336"
+leaf fn 6 "vs.core/rt-struct-alloc-t"
+leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

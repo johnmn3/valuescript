@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-accept
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:311dc8298acf7d713fcb1810d60a11c44a0ce70b88ba47e34aabad317b42427a 87
+module value value.wasm sha256:51c0683ec5eee4c927106bf3293d494d2b0ff18dd965bcd2773cac2e2232885f 652 kind=2
+module meta meta.wasm sha256:41e534799a299ed1e09a378dc09b656fb12d68d0c201777f90a1e3d5c7d305ed 484 kind=0
+leaf value 0 "cohost.shim/-accept"
+leaf value 1 "accept"
+leaf value 2 "\x02:cohost.io/server-socket"
+leaf value 3 "clo-66acffc25429359e"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-accept"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

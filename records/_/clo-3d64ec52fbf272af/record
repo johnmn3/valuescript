@@ -1,0 +1,11 @@
+vs-record 1
+name clo-3d64ec52fbf272af
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b639c09845431ebff7a0d70065838381301a5d60c1c0e18f0a4e8bcc6f1fae77 140
+module clo-3d64ec52fbf272af clo-3d64ec52fbf272af.wasm sha256:4a6388fe13f8dea3943e272867b96d4558db0099cb4db81a37c07283a82ef372 533 kind=1 cid=clo-3d64ec52fbf272af capc=0 argc=2 arity=66
+leaf clo-3d64ec52fbf272af 0 "\x02:opts"
+leaf clo-3d64ec52fbf272af 1 "\x02:connect-timeout"
+leaf clo-3d64ec52fbf272af 2 "vs.core/rt-vec-lit"
+leaf clo-3d64ec52fbf272af 3 "assoc-in"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

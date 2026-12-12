@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/Math-floorDiv
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6a7fa2d22747c6f999f494c5828d0054dbe4f082fec46b3aca773fc131af6781 134
+module value value.wasm sha256:b1edca5532fdbe3f8193d7b28b8fc983865e59367a60b8195897cb8896ff77f3 943 kind=2
+module meta meta.wasm sha256:8b41c1cb322391e35973187b26f6431977d3793953f4bd724e83369314c7d29b 490 kind=0
+leaf value 0 "cohost.shim/Math-floorDiv"
+leaf value 1 "clo-1b392d6427495e5f"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01floorDiv"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-floorDiv"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

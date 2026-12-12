@@ -1,0 +1,12 @@
+vs-record 1
+name clo-4e9b6df7601f4287
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c8f6949fb90bfc80c406c4e9fc500e68fb9020679fe1faac567e9368eb69e87a 118
+module clo-4e9b6df7601f4287 clo-4e9b6df7601f4287.wasm sha256:fd7e02e9e493df2292588fdb95ad808d642c9d43bac7708df88b442dc84af662 623 kind=1 cid=clo-4e9b6df7601f4287 capc=1 argc=1 arity=66
+leaf clo-4e9b6df7601f4287 0 "\x02:gate"
+leaf clo-4e9b6df7601f4287 1 "vs.core/rt-get-door"
+leaf clo-4e9b6df7601f4287 2 "vs.core/prog--get--2"
+leaf clo-4e9b6df7601f4287 3 "\x02:root"
+leaf clo-4e9b6df7601f4287 4 "assoc"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

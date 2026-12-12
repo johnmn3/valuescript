@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$isAssignableFrom
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f122c69c36ae57f05a229886f46365bda924bbf5aaaecec4d366ae02925d1771 93
+module value value.wasm sha256:aeb062411cef47a025194281bfd693ce3533d27dde79f4949c5fea1f9fb07304 575 kind=2
+module meta meta.wasm sha256:1d6b3e320cc7e792fb7cabc8d14f9c22f59e2d04ed002be0bce5e12d10128942 497 kind=0
+leaf value 0 "cohost.core/dot$isAssignableFrom"
+leaf value 1 "isAssignableFrom"
+leaf value 2 "cohost.shim/-isAssignableFrom"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$isAssignableFrom"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

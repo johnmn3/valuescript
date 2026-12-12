@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.shim/-cast
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f14a72f292207b500273ad7ec1c5e6dd026f48bfda51a0a7eb140bdcf37218fd 208
+module meta meta.wasm sha256:a4518688bfacd1f5eff8bd50919270572f31a00be875103d06ab3b6052a374c3 485 kind=0
+module fn fn.wasm sha256:ff1fe5d4750d5e2920dcc75864542e0263674b1f491d9cbb9d9f9f4ee80cd3e3 3008 kind=1 arity=66
+leaf meta 0 "cohost.shim/-cast"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/instance-of?"
+leaf fn 1 "\x01java.lang.ClassCastException"
+leaf fn 2 "Cannot cast "
+leaf fn 3 "cohost.shim/class-of"
+leaf fn 4 " to "
+leaf fn 5 "symbol?"
+leaf fn 6 "cohost.shim/canon-cache"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "cohost.shim/absent"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--3"
+leaf fn 12 "identical?"
+leaf fn 13 "cohost.shim/short-name"
+leaf fn 14 "contains?"
+leaf fn 15 "vs.core/rt-same?"
+leaf fn 16 "vs.core/prog--get--2"
+leaf fn 17 "cohost.shim/short-name-extra"
+leaf fn 18 "name"
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-dec"
+leaf fn 23 "."
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn 26 "str"
+leaf fn 27 "vs.core/num-equals"
+leaf fn 28 "java.lang."
+leaf fn 29 "vs.core/rt-str2-door"
+leaf fn 30 "vs.core/prog--str--2"
+leaf fn 31 "symbol"
+leaf fn 32 "vs.core/rt-win-open"
+leaf fn 33 "vs.core/rt-win-q1"
+leaf fn 34 "vs.core/rt-win-q2"
+leaf fn 35 "assoc"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 37 "cohost.adapter/ex*"
+leaf fn 38 "throw-error"
+inline cohost.shim/canon
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

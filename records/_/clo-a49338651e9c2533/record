@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a49338651e9c2533
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e5be4656da6baa6c52d257640abf806a8db21d6e682aa3d75627d5fc036703d2 1406
+module clo-a49338651e9c2533 clo-a49338651e9c2533.wasm sha256:64f688d6a503222185edcfeae74e07babc8fec9c2282395249b92d70bd3d413a 667 kind=1 cid=clo-a49338651e9c2533 capc=0 argc=1 arity=65
+leaf clo-a49338651e9c2533 0 "cohost.shim/-hashCode"
+leaf clo-a49338651e9c2533 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

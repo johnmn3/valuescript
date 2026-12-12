@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.scan/host-native-keys
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:f658214888de984c322cecae3ebd59bcbcb70bfa308919c71a100edacb6c3b5e 760
+module value value.wasm sha256:ec04ca45f20f79a9b6e210026a2c565a014a5b7790b072dd4804c023a2bb733c 493 kind=2
+module meta meta.wasm sha256:a14ee2b592be7bec64c36ba5804bc3a463ca0a09942ff9edb54458cacbd643cb 1413 kind=0
+leaf value 0 "cohost.scan/host-native-keys"
+leaf value 1 "\x02:jank"
+leaf value 2 "set"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.scan/host-native-keys"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-native-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Keys whose extension names the host's OWN source, not portable Clojure: a\x0a   .jank file is jank with C++ interop, as a .lpy file is basilisp's or a\x0a   .clje file clojerl's. The loader never boots such a file -- the host's own\x0a   require loads it (load-lib!'s fallback), so it completes the HOST's core,\x0a   never cohost.core: Eve's per-seat completion (eve.host-completion) and\x0a   adapters load that way on every seat. The key still ranks for #? arms of\x0a   a booted .cljc. (jank ranked :jank first from the Nov 7 collation, which\x0a   made .jank files bootable as a side effect: Eve's jank completion was\x0a   booted and its ~60 clojure.core re-roots landed on cohost.core --\x0a   measured: every case then died and concat spun.)"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

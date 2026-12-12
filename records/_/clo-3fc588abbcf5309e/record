@@ -1,0 +1,33 @@
+vs-record 1
+name clo-3fc588abbcf5309e
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8d22e9487b207c4f6bea7cd5a885eb604914a86c8baf3c3ea4229c74c93c31f9 2909
+module clo-3fc588abbcf5309e clo-3fc588abbcf5309e.wasm sha256:19c4d347e89e5ac1a826dd7758cbf6d00ef9b394624e9f01dae15d53ff716f15 2853 kind=1 cid=clo-3fc588abbcf5309e capc=1 argc=1 arity=66
+leaf clo-3fc588abbcf5309e 0 "str"
+leaf clo-3fc588abbcf5309e 1 "symbol"
+leaf clo-3fc588abbcf5309e 2 "vs.core/rt-get-door"
+leaf clo-3fc588abbcf5309e 3 "vs.core/prog--get--2"
+leaf clo-3fc588abbcf5309e 4 "cohost.adapter/installed"
+leaf clo-3fc588abbcf5309e 5 "lookup-value"
+leaf clo-3fc588abbcf5309e 6 "deref"
+leaf clo-3fc588abbcf5309e 7 "\x02:var-get"
+leaf clo-3fc588abbcf5309e 8 "\x02:cohost.adapter/absent"
+leaf clo-3fc588abbcf5309e 9 "vs.core/prog--get--3"
+leaf clo-3fc588abbcf5309e 10 "identical?"
+leaf clo-3fc588abbcf5309e 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-3fc588abbcf5309e 12 "vs.core/rt-kvmap-own"
+leaf clo-3fc588abbcf5309e 13 "ex-info"
+leaf clo-3fc588abbcf5309e 14 "throw-error"
+leaf clo-3fc588abbcf5309e 15 "contains?"
+leaf clo-3fc588abbcf5309e 16 "cohost: adapter provides no "
+leaf clo-3fc588abbcf5309e 17 "vs.core/rt-str2-door"
+leaf clo-3fc588abbcf5309e 18 "vs.core/prog--str--2"
+leaf clo-3fc588abbcf5309e 19 "\x02:capability"
+leaf clo-3fc588abbcf5309e 20 "fn?"
+leaf clo-3fc588abbcf5309e 21 "dot$"
+leaf clo-3fc588abbcf5309e 22 "vs.core/rt-text-subs2"
+leaf clo-3fc588abbcf5309e 23 "cohost.shim/dot"
+leaf clo-3fc588abbcf5309e 24 "\x02:intern!"
+leaf clo-3fc588abbcf5309e 25 "\x01cohost.shim"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

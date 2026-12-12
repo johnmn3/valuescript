@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.atom/eve-swap!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
+module meta meta.wasm sha256:83427b4123f80320453cb9928e735c4ec808b0281ca1521484fb897d237d6aea 1215 kind=0
+module fn fn.wasm sha256:c67130398724f4385befd67d994e6a49fb774f0fddfd37c3b650e79d06906630 1340 kind=1 arity=67
+leaf meta 0 "cohost.atom/eve-swap!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-swap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The unclaimed Eve path: Eve's own CAS loop, a validator\x0a   riding inside the wrapped f (stock runs its validator per\x0a   attempt, as Eve runs f). Runs under the caller's reader\x0a   claim; returns ::transition when Eve's codec refused the\x0a   result -- the caller transitions only after releasing its\x0a   claim, since the claim path waits for readers to drain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01args"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:validator"
+leaf fn 6 "\x02:kind"
+leaf fn 7 "\x02:mem"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "clo-59a6f60eb13cb7f0"
+leaf fn 11 "clo-dba9aae025663941"
+leaf fn 12 "clo-9f572148ea672eb6"
+leaf fn 13 "clo-7a6aac45281e8d51"
+leaf fn 14 "cohost.adapter/try-all"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

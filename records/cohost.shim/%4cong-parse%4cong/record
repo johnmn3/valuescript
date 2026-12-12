@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/Long-parseLong
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5c1cf5e3e6bb24b896fb2f780db5d201225c2872a2521eba164b88462ca23602 104
+module meta meta.wasm sha256:be193c71a4f980bed5310bb7b6a06af0449f02db4612d11f0c2f745b73147adb 494 kind=0
+module fn fn.wasm sha256:84665dab0a6489d2b2e977726bdc922af5faf044f77ed7347c9f1dd2acff968f 530 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:39c13b255f790a0069e61e5e3ee2ec566a36a08b8a4bf80313b613bc1a7dbb3b 555 kind=1 arity=66
+leaf meta 0 "cohost.shim/Long-parseLong"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/lmin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/lmax"
+leaf fn 3 "cohost.shim/parse-radix"
+leaf fn.1 0 "cohost.shim/lmin"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.shim/lmax"
+leaf fn.1 3 "cohost.shim/parse-radix"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b,664a40e8b47abd2a5a7dd3244a7daa7c980b89fd2777415c2bc1e5924488a97c,c467158a16c70ccdc986e512e3317044bcd24a7f85f8d7eb96554fcfd2d43adc,d73a1de7f5f302a5a9cbe00256911a7c490f89ed8a7a423eaed0088e9d497966,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

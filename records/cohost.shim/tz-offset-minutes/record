@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/tz-offset-minutes
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:17e55d22244b4b8820e2bf9fd06f7b42a26e6ef296d41487be1da86507e7d6d7 70
+module meta meta.wasm sha256:77f3ee35b49d8fcc28c288ea4e65f77fe6cf0d3f27d1ac776aebbd2da24405c5 811 kind=0
+module fn fn.wasm sha256:03ad06c179e6fbefdf31b2aff06e5a6d6fff6f61e3160b01a1efb2bbaf5ca9e4 779 kind=1 arity=65
+leaf meta 0 "cohost.shim/tz-offset-minutes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tz-offset-minutes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tz"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/TZVal"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:offset-minutes"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+inline cohost.shim/tzval?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

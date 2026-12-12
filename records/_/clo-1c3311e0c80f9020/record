@@ -1,0 +1,9 @@
+vs-record 1
+name clo-1c3311e0c80f9020
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
+module clo-1c3311e0c80f9020 clo-1c3311e0c80f9020.wasm sha256:9f1822d3b4ffb45cb202f6ff47717c05e849c5e71a8f81ab4d677ac4972fad4b 602 kind=1 cid=clo-1c3311e0c80f9020 capc=1 argc=2 arity=67
+leaf clo-1c3311e0c80f9020 0 "clo-52ff356cc9e5e397"
+leaf clo-1c3311e0c80f9020 1 "some"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

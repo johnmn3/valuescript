@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.thread/__form88
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
+module meta meta.wasm sha256:1f39979ee4aee11f58854dc20073f32469707bcbf2c3c92a434ec2e508bd7f55 508 kind=0
+leaf meta 0 "cohost.thread/pmap*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

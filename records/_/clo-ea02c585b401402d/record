@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ea02c585b401402d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
+module clo-ea02c585b401402d clo-ea02c585b401402d.wasm sha256:704ad1558a2cb5b891b60a57fe19aeceebc8b6e044f1431df458210a9af6afc5 780 kind=1 cid=clo-ea02c585b401402d capc=2 argc=3 arity=69
+leaf clo-ea02c585b401402d 0 "cohost.shim/Util-identical"
+leaf clo-ea02c585b401402d 1 "lookup-value"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

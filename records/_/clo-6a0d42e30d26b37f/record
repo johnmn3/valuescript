@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6a0d42e30d26b37f
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-6a0d42e30d26b37f clo-6a0d42e30d26b37f.wasm sha256:efe1dddab054686eb0a31dd82f5615c0c5d177299c304d5195e86392f851c488 567 kind=1 cid=clo-6a0d42e30d26b37f capc=1 argc=0 arity=65
+leaf clo-6a0d42e30d26b37f 0 "clo-6332abce56e16569"
+leaf clo-6a0d42e30d26b37f 1 "cohost.core/reduce1"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

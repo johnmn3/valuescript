@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getProtocol
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:057a748ec6b4156f924652d5816ab5222d712ed1c1b27698abd275def70ff4f7 86
+module value value.wasm sha256:0951d6cc9008785c909508ed856783541bd7ae6013b24355c20697a3a2612add 668 kind=2
+module meta meta.wasm sha256:06d1632a8b68e50d57bf949d85a6565e6646378a4a828e4eaba17b638fd72dfe 489 kind=0
+leaf value 0 "cohost.shim/-getProtocol"
+leaf value 1 "getProtocol"
+leaf value 2 "\x02:cohost.http/url"
+leaf value 3 "clo-996d61b3f0446ffb"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getProtocol"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

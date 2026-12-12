@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.hosts.vs/refer!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:e5af6b028c739f47c9311cdce1e636060a7946363f87d8922f44b2a17e53d842 325
+module meta meta.wasm sha256:e6e7af6823bbb9806e85184cd1fca53276d92d9a303e855e5d1b3eba9fb44080 919 kind=0
+module fn fn.wasm sha256:ac5f5043b730a5e58f5de2ca4618e93e16545300b9e3f0ace924fe91ddbbc16b 999 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/refer!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refer!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01into-ns"
+leaf meta 10 "\x01from-ns"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x01only"
+leaf meta 13 "\x01exclude"
+leaf meta 14 "\x01rename"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "zipmap"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:only"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:exclude"
+leaf fn 7 "\x02:rename"
+leaf fn 8 "clo-6ed2bf9a3503f75c"
+leaf fn 9 "cohost.hosts.vs/with-ns"
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

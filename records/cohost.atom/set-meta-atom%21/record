@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.atom/set-meta-atom!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:26b80898fb9cef46da8b8718a912462a7cae26f93492636b781d8c42809403b3 47
+module meta meta.wasm sha256:97df43e7f0cc9ad531682bf69f4fa8e44f323ba7abc1fbda14e235f1cfbf233d 757 kind=0
+module fn fn.wasm sha256:22e09ef544d2d2e412cbf1ba12576a5e6a9ebbc4067566aec88eddc9b29d5ca4 481 kind=1 arity=66
+leaf meta 0 "cohost.atom/set-meta-atom!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-meta-atom!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/apply-meta!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

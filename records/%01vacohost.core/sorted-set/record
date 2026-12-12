@@ -1,0 +1,10 @@
+vs-record 1
+name vacohost.core/sorted-set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5c4b6e0077f6a4b85e973dbb08017949622ec6e9feb272b8dfacbb6db13d3ad1 151
+order 1000000
+module fn fn.wasm sha256:012e8d819d77ed0db70b266aa31ec3ed849d537b9bc8822b9277b48e62179e2e 515 kind=1 arity=65
+leaf fn 0 "cohost.shim/PersistentTreeSet-create"
+leaf fn 1 "lookup-value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

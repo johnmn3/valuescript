@@ -1,0 +1,35 @@
+vs-record 1
+name clo-e60b67d078226635
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:6c74dba6e5e811db251fc4df1858991cdf0a5aa7011c6c9e4597d8baf7de0270 570
+module clo-e60b67d078226635 clo-e60b67d078226635.wasm sha256:bdae9738fffec973393827d005c65d1cfbf102ac184f5aa0e126c63fd03fba83 2794 kind=1 cid=clo-e60b67d078226635 capc=1 argc=0 arity=65
+leaf clo-e60b67d078226635 0 "nth"
+leaf clo-e60b67d078226635 1 "\x02:eve"
+leaf clo-e60b67d078226635 2 "vs.core/rt-get-door"
+leaf clo-e60b67d078226635 3 "vs.core/rt-same?"
+leaf clo-e60b67d078226635 4 "vs.core/prog--get--2"
+leaf clo-e60b67d078226635 5 "deref"
+leaf clo-e60b67d078226635 6 "apply"
+leaf clo-e60b67d078226635 7 "\x02:validator"
+leaf clo-e60b67d078226635 8 "\x01java.lang.IllegalStateException"
+leaf clo-e60b67d078226635 9 "Invalid reference state"
+leaf clo-e60b67d078226635 10 "cohost.adapter/ex*"
+leaf clo-e60b67d078226635 11 "throw-error"
+leaf clo-e60b67d078226635 12 "cohost.atom/publish-claimed!"
+leaf clo-e60b67d078226635 13 "cohost.atom/release!"
+leaf clo-e60b67d078226635 14 "vs.core/rt-drop-own"
+leaf clo-e60b67d078226635 15 "vreset!"
+leaf clo-e60b67d078226635 16 "\x02:watches"
+leaf clo-e60b67d078226635 17 "vs.core/rt-kvec?"
+leaf clo-e60b67d078226635 18 "vs.core/rt-count-raw"
+leaf clo-e60b67d078226635 19 "vs.core/char-count"
+leaf clo-e60b67d078226635 20 "seq"
+leaf clo-e60b67d078226635 21 "first"
+leaf clo-e60b67d078226635 22 "vs.core/rt-lng-bits"
+leaf clo-e60b67d078226635 23 "vs.core/rt-nth-door"
+leaf clo-e60b67d078226635 24 "vs.core/prog--nth--2"
+leaf clo-e60b67d078226635 25 "vs.core/rt-vec-lit"
+leaf clo-e60b67d078226635 26 "next"
+leaf clo-e60b67d078226635 27 "vs.core/num-add"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

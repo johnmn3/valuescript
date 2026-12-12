@@ -1,0 +1,37 @@
+vs-record 1
+name clo-05aa777a16b1dc92
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6f009e482e5f6e99633e4e447e28c77ddd93d6825d2b2d2abfe607f02f8b5319 162
+module clo-05aa777a16b1dc92 clo-05aa777a16b1dc92.wasm sha256:ef25f95698fec635d213ff8100fdae048c00dba4376a37a7a8e9efb948e562fb 2005 kind=1 cid=clo-05aa777a16b1dc92 capc=1 argc=1 arity=66
+leaf clo-05aa777a16b1dc92 0 "cohost.memory/hosting"
+leaf clo-05aa777a16b1dc92 1 "lookup-value"
+leaf clo-05aa777a16b1dc92 2 "deref"
+leaf clo-05aa777a16b1dc92 3 "\x02:value?"
+leaf clo-05aa777a16b1dc92 4 "vs.core/rt-get-door"
+leaf clo-05aa777a16b1dc92 5 "vs.core/prog--get--2"
+leaf clo-05aa777a16b1dc92 6 "boolean"
+leaf clo-05aa777a16b1dc92 7 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-05aa777a16b1dc92 8 "\x02:type"
+leaf clo-05aa777a16b1dc92 9 "\x02:cohost.memory/no-hosting"
+leaf clo-05aa777a16b1dc92 10 "\x02:op"
+leaf clo-05aa777a16b1dc92 11 "\x02:kind"
+leaf clo-05aa777a16b1dc92 12 "vs.core/rt-kvmap-own"
+leaf clo-05aa777a16b1dc92 13 "ex-info"
+leaf clo-05aa777a16b1dc92 14 "throw-error"
+leaf clo-05aa777a16b1dc92 15 "identity"
+leaf clo-05aa777a16b1dc92 16 "\x02:root"
+leaf clo-05aa777a16b1dc92 17 "\x02:root-of"
+leaf clo-05aa777a16b1dc92 18 "\x02:meta"
+leaf clo-05aa777a16b1dc92 19 "meta"
+leaf clo-05aa777a16b1dc92 20 "\x02:sealed"
+leaf clo-05aa777a16b1dc92 21 "atom"
+leaf clo-05aa777a16b1dc92 22 "cohost.memory/*transient-scope*"
+leaf clo-05aa777a16b1dc92 23 "\x02:closed"
+leaf clo-05aa777a16b1dc92 24 "zipmap"
+leaf clo-05aa777a16b1dc92 25 "\x02:cohost/kind"
+leaf clo-05aa777a16b1dc92 26 "\x02:cohost.memory/transient"
+leaf clo-05aa777a16b1dc92 27 "\x02:memory/kind"
+leaf clo-05aa777a16b1dc92 28 "\x02:memory/state"
+leaf clo-05aa777a16b1dc92 29 "\x02:memory/scope"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.core/sort
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9e113233f702fc06e62747d6dacbbf76207fa5d9356f35f81a9be491e791d61a 562
+module meta meta.wasm sha256:37c94998e8a273e9aa68e46c4ca066e2275c49a7e9382607c259887b60bb7012 1119 kind=0
+module fn fn.wasm sha256:0c9f7de452068e55d4b22c01fef129945334df8aabc945d3e12d57e2c93dece8 495 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:3c314c2b371cfa2c01ecda165fff48154d1bf581816a1e70373a5fec72956942 974 kind=1 arity=66
+leaf meta 0 "cohost.core/sort"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sort"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01comp"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a sorted sequence of the items in coll. If no comparator is\x0a  supplied, uses compare.  comparator must implement\x0a  java.util.Comparator.  Guaranteed to be stable: equal elements will\x0a  not be reordered.  If coll is a Java array, it will be modified.  To\x0a  avoid this, sort a copy of the array."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/compare"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "cohost.core/sort"
+leaf fn.1 0 "cohost.core/seq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.shim/RT-toArray"
+leaf fn.1 3 "cohost.shim/Arrays-sort"
+leaf fn.1 4 "\x01clojure.lang.IMeta"
+leaf fn.1 5 "cohost.shim/instance-of?"
+leaf fn.1 6 "cohost.core/dot$meta"
+leaf fn.1 7 "cohost.core/dot$withMeta"
+leaf fn.1 8 "list"
+inline cohost.core/meta
+inline cohost.core/to-array
+inline cohost.core/with-meta
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

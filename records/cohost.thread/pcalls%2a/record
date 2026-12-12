@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.thread/pcalls*
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:eeea0dca135f1dd3713b92813e0f70ef470b2619cad3bd474bf99fd6c68e4c36 47
+module meta meta.wasm sha256:8f2efdddae28f8088ddef4e1910775dbef77c63a2f813db3816d6438c94522a2 749 kind=0
+module fn fn.wasm sha256:59836f7f279959e25c89059b35347c644f9150f6b83194d6f690da2bb13df509 615 kind=1 arity=65 rest=1
+leaf meta 0 "cohost.thread/pcalls*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pcalls*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01fns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-1450e14577f06aae"
+leaf fn 1 "cons"
+leaf fn 2 "seq-rest"
+leaf fn 3 "cohost.thread/pmap*"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,16 @@
+clojure.core/identical?
+clojure.core/merge
+clojure.core/nth
+cohost.adapter/ex*
+cohost.shim/as-reader
+cohost.shim/core-var-value
+cohost.shim/layer-read+string
+cohost.shim/read-one
+map?
+vs.core/prog--get--3
+vs.core/prog-h-def-meta!
+vs.core/rt-get-door
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-var-of-fn

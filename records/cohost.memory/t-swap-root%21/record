@@ -1,0 +1,49 @@
+vs-record 1
+name cohost.memory/t-swap-root!
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:74196efa0a97e71bdc389280b0ac8eb8f2fd8050c1b328c5c1e194d7507fb9bc 102
+module meta meta.wasm sha256:af003b38f940e0820ede5795c46803090dbcc5d3980d58b51537a1127ce07f48 843 kind=0
+module fn fn.wasm sha256:dbad15df2bb374cd61fd4be2f5ef77115f76e79d22831c29e86a4e456dfc9c7e 1334 kind=1 arity=67 rest=1
+leaf meta 0 "cohost.memory/t-swap-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01t-swap-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:sealed"
+leaf fn 5 "Transient used after persistent! call"
+leaf fn 6 "\x02:type"
+leaf fn 7 "\x02:cohost.memory/transient-sealed"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:memory/scope"
+leaf fn 12 "\x02:closed"
+leaf fn 13 "Transient used outside its scope"
+leaf fn 14 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 15 "swap!"
+leaf fn 16 "lookup-value"
+leaf fn 17 "update"
+leaf fn 18 "\x02:root"
+leaf fn 19 "apply"
+inline cohost.memory/t-check!
+inline cohost.memory/t-state
+layout value collection
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

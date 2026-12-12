@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f6ab9dd3b8d4e4a7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:debc1eaab1875a6785b2f50d2b1f188013d3291fa1edd30248fe639da7a6e583 321
+module clo-f6ab9dd3b8d4e4a7 clo-f6ab9dd3b8d4e4a7.wasm sha256:769790917037bda30e555cd88491b7352f3b840838e82b9d40ef16e7c9bccb69 566 kind=1 cid=clo-f6ab9dd3b8d4e4a7 capc=1 argc=1 arity=66
+leaf clo-f6ab9dd3b8d4e4a7 0 "cohost.shim/Math-random"
+leaf clo-f6ab9dd3b8d4e4a7 1 "lookup-value"
+leaf clo-f6ab9dd3b8d4e4a7 2 "cohost.core/<"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

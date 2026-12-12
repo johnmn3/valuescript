@@ -1,0 +1,12 @@
+vs-record 1
+name clo-1884b63656901ab5
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-1884b63656901ab5 clo-1884b63656901ab5.wasm sha256:2d085fdaf73c896b679a730a5fc895b4c4c65eb5c5500a15966026f486f24a8f 653 kind=1 cid=clo-1884b63656901ab5 capc=2 argc=0 arity=66
+leaf clo-1884b63656901ab5 0 "cohost.adapter/cap"
+leaf clo-1884b63656901ab5 1 "lookup-value"
+leaf clo-1884b63656901ab5 2 "\x02:ns-interns"
+leaf clo-1884b63656901ab5 3 "vs.core/rt-get-door"
+leaf clo-1884b63656901ab5 4 "vs.core/prog--get--2"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

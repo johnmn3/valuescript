@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/charset-canonical
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:51401386c47eefbfb3b81dcf9ef75b0d9018251aa50aaa682cc0500c5f0d6766 246
+module meta meta.wasm sha256:c623e574eb3f6fa638d7c53e81090d0a1357818ea735f137e421711d74057440 908 kind=0
+module fn fn.wasm sha256:bfc833899909c72d88ef704bc47dcc61fe924f3673e8d515f629905af64de653 1077 kind=1 arity=65
+leaf meta 0 "cohost.shim/charset-canonical"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01charset-canonical"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The canonical name for a charset name or a Charset, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "cohost.shim/charset-aliases"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.shim/h-lower-case"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/prog-h-vs-type"
+leaf fn 7 "cohost.shim/Charset"
+leaf fn 8 "vs.core/prog-h-type-key"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x02:name"
+inline cohost.shim/Charset?
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,15 @@
+clojure.core/merge
+cohost.adapter/ex*
+cohost.memory/conj-checked
+cohost.memory/eve-backed?
+cohost.memory/transient-class-token
+cohost.shim/transient-value?
+conj
+list
+str
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

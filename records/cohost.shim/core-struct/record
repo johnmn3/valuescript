@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/core-struct
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e14e9554bf963bf2e5c4a32f03f7e8de7795e5273ef78863f993b192d0e8df36 132
+module meta meta.wasm sha256:c33720a45827de66bd3f701a44f211527bdab819720949d8c17ea15ba855d7ac 491 kind=0
+module fn fn.wasm sha256:349e488f5bc4eabd29b35d59e72a14ebcd8442b07fcb445b1ccbc9b35a3c7ae2 669 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.shim/core-struct"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost/struct-keys"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "zipmap"
+leaf fn 4 "\x02:cohost/struct-basis"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "with-meta"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

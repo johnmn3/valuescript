@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/-lookingAt
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:371244af93b939cffddbf4f83a48af13aca60110e3d282c668892adedb900009 227
+module meta meta.wasm sha256:e0a9280812b39c96be9ea69846610e2edb320e775c0104d7b7f49656722600b4 490 kind=0
+module fn fn.wasm sha256:9edc15cc0bd122607c9928323dc53a59c9ea0733686fb9afe2240f017e89be1b 1358 kind=1 arity=65
+leaf meta 0 "cohost.shim/-lookingAt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:s"
+leaf fn 7 "cohost.shim/h-re-find-at"
+leaf fn 8 "lookup-value"
+leaf fn 9 "\x02:re"
+leaf fn 10 "first"
+leaf fn 11 "vs.core/num-zero?"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "\x02:m"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "boolean"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

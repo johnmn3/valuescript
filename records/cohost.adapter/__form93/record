@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.adapter/__form93
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:ba3c7b21a28011f75f674f2f77ca4790cb6c4bd0abf9fb19f61300f8e0174f08 68
+module meta meta.wasm sha256:d51c8b73c6273ffe4bb9ac25dc61477a1efa55aa87f92d113cdc7f6cfc4d038b 494 kind=0
+leaf meta 0 "cohost.adapter/syntax-quote-source?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.io/host-reader
+source vendor/cohost/src/cohost/io.cljc
+span sha256:901fbb3b20b5f618fe2a0c89befb8cbb51888687bf9e5cafdd25863087428c5f 303
+module meta meta.wasm sha256:bf56f3347a7280cd0ffb65c196e25bda80523a00a85d018939895987f9d8a6f7 973 kind=0
+module fn fn.wasm sha256:0035642c9644e940a73784359f7adef39f95f29e1d385100791080a15e661390 649 kind=1 arity=65
+leaf meta 0 "cohost.io/host-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An incremental Reader over the host stream the thunk h answers: a line\x0a   is pulled through the adapter's :read-line leaf when the buffered one\x0a   is used up; -1 once the leaf answers nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/host-reader"
+leaf fn 1 "\x02:handle"
+leaf fn 2 "\x02:text"
+leaf fn 3 ""
+leaf fn 4 "\x02:pos"
+leaf fn 5 "\x02:eof?"
+leaf fn 6 "\x02:closed?"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "atom"
+leaf fn 9 "cohost.io/value"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

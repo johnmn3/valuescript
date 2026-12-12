@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/pop-count
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b75d698684433cc1b6a36e301a6f71a4289c82fb9971f8fdd8e36d4fcc070259 111
+module meta meta.wasm sha256:ce1061cb5831e7c0b992df60b3b1bb7426a159a54f5a51a676648ec97cb9efc8 809 kind=0
+module fn fn.wasm sha256:17e8f20a97cfe39927b9b60e413c745d4df2d827e3ee7ba5b00ae38905c318d6 1798 kind=1 arity=66
+leaf meta 0 "cohost.shim/pop-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pop-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01bits"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-addP"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "18446744073709551616"
+leaf fn 4 "vs--bigint"
+leaf fn 5 "vs.core/num-zero?"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/num-rem"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-neg?"
+leaf fn 10 "vs.core/num-equals"
+inline cohost.shim/unsigned
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

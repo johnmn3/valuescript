@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.sql/read-only?
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:0851c490b3d705e0b6a0ac94538ec17ebd29f88768035dc3789f0f2e053306ea 53
+module meta meta.wasm sha256:fee373a240563ad23d83033dcd7b40446b1bc17f0ffee3bd13380bae25ed0ef6 737 kind=0
+module fn fn.wasm sha256:ef2ce3a6cdbb5ca5df90b6003f969c7adc683a732a4676b260595ab6977170fb 599 kind=1 arity=65
+leaf meta 0 "cohost.sql/read-only?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-only?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:read-only?"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

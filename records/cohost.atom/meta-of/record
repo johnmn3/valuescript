@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.atom/meta-of
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c52f0dce50dae789c52c54248f5fb45a8ddf07d78a9604b68a031505ce15b952 38
+module meta meta.wasm sha256:42ae9d9a8145e6eab94ed4161d14ad1769c4f2917c656c601bea7d5a2697422c 730 kind=0
+module fn fn.wasm sha256:a9133cea803f1bc2e7de6b8411ff3ff9215bfab392c4a67c4c529c22b8dbb347 593 kind=1 arity=65
+leaf meta 0 "cohost.atom/meta-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:meta"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

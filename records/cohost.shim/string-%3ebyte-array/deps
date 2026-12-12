@@ -1,0 +1,13 @@
+clojure.core/merge
+cohost.shim/Numbers-byte_array
+cohost.shim/encode-string-bytes
+cohost.shim/need-charset
+list
+mapv
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

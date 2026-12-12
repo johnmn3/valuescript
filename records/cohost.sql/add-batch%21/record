@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.sql/add-batch!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:9abcae4053b259d3a746b95a77a6bd29077888cd488080c13f9ab808b6d962c7 136
+module meta meta.wasm sha256:735f5e80829f217c3eb2248350e895ebdd7d78df48444ab9118c356246deac05 772 kind=0
+module fn fn.wasm sha256:27d4dd89b0a84a67da8e81de591d93510d6492333a2c7e2b3ec7b840cdc70f40 888 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.sql/add-batch!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01add-batch!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01sql"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "\x02:state"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "update"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:batch"
+leaf fn 7 "conj"
+leaf fn 8 "str"
+leaf fn 9 "\x02:sql"
+leaf fn 10 "identity"
+leaf fn 11 "cohost.sql/params-of"
+leaf fn 12 "swap!"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

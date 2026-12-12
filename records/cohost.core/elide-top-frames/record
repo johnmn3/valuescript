@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/elide-top-frames
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cac6fe1327bd43c317274ee3bc60fff352e2f05aac9e100d46b7aff85af80ae7 332
+module meta meta.wasm sha256:0627ab373959867b3b70d3890fe2260602e9551f79302f392571169ccc8bfef7 787 kind=0
+module fn fn.wasm sha256:da123cc67e1f0d18bc00d3781f33a4620c6c4f37b67932d084118265a8df2062 898 kind=1 arity=66
+leaf meta 0 "cohost.core/elide-top-frames"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01elide-top-frames"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01ex"
+leaf meta 11 "\x01class-name"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getStackTrace"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/dot$setStackTrace"
+leaf fn 3 "\x01java.lang.StackTraceElement"
+leaf fn 4 "clo-a4a06eb544e22bb5"
+leaf fn 5 "cohost.core/drop-while"
+leaf fn 6 "cohost.core/into-array"
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

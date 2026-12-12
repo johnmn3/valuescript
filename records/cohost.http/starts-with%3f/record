@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.http/starts-with?
+source vendor/cohost/src/cohost/http.cljc
+span sha256:ad64d02f8e4591733a61b2be1f5a546005a9c0d10109eaffbfd5a6a44aa369c0 84
+module meta meta.wasm sha256:fdfe955f8e3ec614284fa9f071109dd8555d159dbf95a5559b7275ea97b9b525 812 kind=0
+module fn fn.wasm sha256:8ee394f25ce6544bb7ac66430ab6bb524bb7bb7fecc48acea54319c3e942b0e7 826 kind=1 arity=66
+leaf meta 0 "cohost.http/starts-with?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01starts-with?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01p"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 3 "vs.core/num-equals"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

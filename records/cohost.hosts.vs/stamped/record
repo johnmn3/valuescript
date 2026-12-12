@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.hosts.vs/stamped
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:b0bc79c0ffa87a6626041934f96c23a04b92996f91b8c888140779886e496214 222
+module meta meta.wasm sha256:7b059fd058bc3424d1f61d46308c1aa91eec2a184a963084469f1c5189a461df 941 kind=0
+module fn fn.wasm sha256:c6e02788c4da55db87ae6498c9ec7c370f4ac8d03fb187789fd7cb82adbf6cf7 784 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/stamped"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stamped"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "f answering stamp when called with the one argument nil (mx-var-fn's check), f otherwise."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01stamp"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-665386ca1a0069f7"
+leaf fn 1 "clo-fb7fc3a15d4b6958"
+leaf fn 2 "clo-2c81c228a308c79a"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

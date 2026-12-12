@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/map-entry?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4216d345177c7864a653af60ca41c114ac1eb48c512cc02542839b0b172b3736 146
+module meta meta.wasm sha256:3528cd158836cd72ec17c6a37faae14685ab19abe40f6c9ca9148d59ed83d3da 799 kind=0
+module fn fn.wasm sha256:c140dc6ebf37e86a1e132a9846cdb4ba38241ff7fe3f900b086830600d07d813 481 kind=1 arity=65
+leaf meta 0 "cohost.core/map-entry?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-entry?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a map entry"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.8"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.util.Map$Entry"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$java_util_Map$Entry
+layout value
+minter 53e611a8919c290b289f619213d5e622466bc9f76c8109cb425605ebb6e4d626 cutoff=62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505

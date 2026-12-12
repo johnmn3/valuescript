@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.scan/ranking
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:2dd3acbfb1732d5a794698e36f9a6fb78735ecc406ebecbcdc56c13093c80b87 110
+module meta meta.wasm sha256:029d9f3fe913e2a37c159b9401e757e1c19a8ae506ea031e24ecf23d862cb02f 829 kind=0
+module fn fn.wasm sha256:484990600ef6b877df3d3cadf4608a42eb58bdae077fc300d0a6f31650e0c3a0 707 kind=1 arity=65
+leaf meta 0 "cohost.scan/ranking"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ranking"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "target (the adapter's :name) -> its ranking."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01target"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.scan/rankings"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.scan/default-ranking"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/rt-same?"
+leaf fn 5 "vs.core/prog--get--3"
+layout value
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
