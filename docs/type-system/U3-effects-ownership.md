@@ -620,6 +620,28 @@ reads `effect 1 alloc` · `own 1 s -> fresh`. In the same session, r29's `eo-cor
 again (`latent=0`, "pure" 541), so the change is the fix's. On core.vs it moves "pure" 541 → 542 and nothing else:
 unknown calls 3,108, `any` 2,259, "top" 301. macros.vs, analyzer.vs and reader.vs read as r29 measured them.
 
+**Amended 2026-12-12, 6:54 AM ET, before the source edit** (steps 2 and 3; source; the coordinator's 6:39 AM note,
+out/u3.md). The section runs as compiler member code in unit 5's pair, the first linked compiler to run it. There, the note says, an
+`assoc` onto a vector or onto a hash map traps: core.vs's `-c2-assoc3` takes its own arm only for an array map (type
+byte 22) and otherwise evaluates `(js/Array.)`, an unarmed `host.construct-0` (unit 5 measured the vector case on its
+probe-only pair `f7bd4353f8022b45`, U5 §8). Two changes:
+- Unit 5's `0aa0a5327`, taken byte for byte as `8c3511e49` (its U5 doc hunk is left to unit 5's branch): a new
+  `eo-vset` rebuilds a vector with `conj`, and the section's thirteen assocs onto vectors call it.
+- The two assocs onto maps, in `eo-infer-source` (one entry for each definition of the source) and
+  `eo-binding-classes` (one for each binding), are built from `{}` with the kernel's map assoc,
+  `vs.core/rt-passoc` (program_runtime.vs:30470, `$passoc` :25407: an array or hash map, the key minted canonical;
+  core.vs's own map writes use it). The section already calls 39 `vs.core/rt-*` leaves by that spelling. The result
+  is the same map.
+- Not changed here: the `(hash-set)` of `eo-labels-set`, `eo-cells-set` and `eo-latent-set`. The coordinator fixes
+  `(hash-set)` and `(vector)` at their producer in core.vs, in the re-stamp landing.
+
+Expected before the run, in a session (the dev image runs the section as session code, where neither assoc traps, so
+the change shows as no change): every answer as r30's. 276 passed, 0 failed, and one new assertion in
+`binding-classes`: a body of ten `let` bindings gives a map of ten classes, past the eight an array map holds. **277
+passed, 0 failed.** The scans: core.vs 3,108 (`any` 2,259, "pure" 542, "top" 301), macros.vs 135, analyzer.vs 4,344,
+reader.vs 118, as r30. Whether the trap is gone as member code is measured only in a linked pair: it goes on the probe
+pair's change list. The records of `6fc9adf12` go stale for the forms changed here, so one harvest follows the check.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
