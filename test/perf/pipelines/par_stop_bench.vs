@@ -23,10 +23,10 @@
 ;; VS_RUN_SESSION=0, not for this file (it requires a library and is compiled whole), not by `vs compile`, whose
 ;; module was byte-equal with and without it (the phase 0 receipt's §7).
 ;;
-;; What it holds. `work` is a defn of this namespace doing 2,000 steps of integer arithmetic an element, so PAR calls
-;; every site heavy and the engine splits from two elements (MIN 1); the plain and -split rows read a vector, a
-;; counted source. `work` answers its own argument, so a stop is placed by POSITION: k = 0 stops at the first element,
-;; k = n/2 in the middle, k = n never.
+;; What it holds. `work` is a defn of this namespace building 400 short strings an element, so PAR calls every site
+;; heavy and the engine splits from two elements (MIN 1); the plain and -split rows read a vector, a counted source.
+;; `work` answers its own argument, so a stop is placed by POSITION: k = 0 stops at the first element, k = n/2 in the
+;; middle, k = n never.
 ;;   sum-all    the control: F is +, split under both policies; against sum-all-one, the same site over the list,
 ;;              it says what the engine gave on this box in this run
 ;;   k = n      where the policy can LOSE: the site never stops; split, n elements over the workers; not split, n
@@ -39,30 +39,40 @@
 ;; that holds unit 5 the plain rows are the policy as built, the -split rows the policy it replaced, and each plain
 ;; row should read as its -one row does.
 ;;
-;; The order of the rows is part of the instrument. MEASURED 2026-12-11 (the receipt's §7): with a -one row placed
-;; right after a split row that had stopped early, 4,001 elements on one thread read 6,025 to 8,014 ms where 8,000
-;; read 7,664 to 8,105 — the workers were still running the slices the stop had abandoned. So the -one rows run
-;; first, and every vector row that can stop early is followed by a `settle` row, a full pass that is not a
-;; measurement of anything but itself.
+;; Why strings, and why no allocation lap. MEASURED 2026-12-11 on the shipped pair, 4 cores, a whole compile, the CPU
+;; of the process tree sampled (the phase 0 receipt's §7): 400 strings an element over 4,000 elements read 1,271 ms on
+;; one thread and 784 ms split, at 3.90 cores. The first version of this bench did 2,000 steps of boxed integer
+;; arithmetic an element instead: 945 ms on one thread and 939 ms split over 1,000 elements, four cores busy (3.70) and
+;; nothing gained, so its rows could show what a split costs a stop and never what the policy gives up; and unit 2
+;; unboxes that arithmetic, so on the probe pair it would not be the same stage. A string is a string on both pairs.
+;; Arming vs.memstat's tracking (`lap!`) took part of the split's gain: 1,175 and 1,015 ms split against 1,354 and
+;; 1,358 on one thread. So no row laps; a split row's lap held only the calling thread's allocations anyway.
+;; The file requires vs.memstat and calls nothing in it: a program that composes a library is compiled whole
+;; (src/vs/main/run.vs run-incremental), the path every row in the receipt was measured on.
+;;
+;; A list seed's own walk is part of a -one row: MEASURED (the receipt's §7), one string an element over 400,000
+;; elements read 930 ms over a list and 476 ms over the vector by a loop of the program's own, about 1.1 µs an
+;; element. Against this stage's ~320 µs an element it is a third of one percent.
+;;
+;; The order of the rows is part of the instrument. MEASURED 2026-12-11 (the receipt's §7, the first version's
+;; stage): with a -one row placed right after a split row that had stopped early, 4,001 elements on one thread read
+;; 6,025 to 8,014 ms where 8,000 read 7,664 to 8,105 — the workers were still running the slices the stop had
+;; abandoned. So the -one rows run first, and every vector row that can stop early is followed by a `settle` row, a
+;; full pass that is not a measurement of anything but itself.
 (ns parstopbench
-  (:require [vs.memstat :as m]))
+  (:require [vs.memstat]))
 
 (defn measure [label n k f]
-  (m/lap!)
   (let [t0 (System/nanoTime)
         r (f)
-        t (/ (- (System/nanoTime) t0) 1000000.0)
-        lap (m/lap!)
-        ab (m/lap-bytes lap)]
-    (println (str "ROW " label " n=" n " k=" k " result=" r " ms=" (long t)
-                  " alloc=" (nth ab 0) " freed=" (nth ab 1) " kept=" (- (nth ab 0) (nth ab 1))))))
+        t (/ (- (System/nanoTime) t0) 1000000.0)]
+    (println (str "ROW " label " n=" n " k=" k " result=" r " ms=" (long t)))))
 
-;; 2,000 steps of integer arithmetic, pure; the answer stays below 2^20
-(defn heavy [x]
-  (loop [i 0 a x]
-    (if (< i 2000) (recur (inc i) (bit-and (+ (* a 31) i) 1048575)) a)))
-;; the element itself, after the arithmetic: a stop is then a test of the element's position
-(defn work [x] (if (< (heavy x) 0) -1 x))
+;; 400 short strings, pure; the element itself is the answer (no string is empty), so a stop is a test of the
+;; element's position
+(defn work [x]
+  (loop [i 0 r x]
+    (if (< i 400) (recur (inc i) (if (= (count (str x "-" i)) 0) -1 r)) r)))
 
 (defn sum-all [v] (reduce + 0 (map work v)))
 
@@ -111,5 +121,5 @@
       (measure "some-at-split" n k (fn [] (some-at-split (fn [a x] (if (>= x k) (reduced x) a)) v)))
       (settle k))))
 
-(run-size 1000)
-(run-size 4000)
+(run-size 2000)
+(run-size 8000)

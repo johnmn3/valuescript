@@ -562,6 +562,62 @@ are §5.1 and the receipt's §7.
   the parts are bound instead of the carrier; the sequential arm is the counter loop, and the carrier is built only on
   the way into the engine, behind the same three questions as before (not a worker, more than one processor, more
   than MIN elements).
+  - **The first of the three is a policy, and it is open until it is measured.** Operator, 2026-12-11, verbatim: "The
+    changed parallel policy (a reducing fn that uses `reduced` is no longer handed to the parallel engine) must be
+    measured on their pair, not argued." The other two change no run: an iterate and a bare `(range)` are not counted
+    seeds, and the engine's go test passes only for a vector or a line view (`vs.core/prog-h-fold-counted?`).
+  - **The instrument** is `test/perf/pipelines/par_stop_bench.vs`, one run and no switch:
+    `bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs`. Each early-stop site is read three ways in
+    one compile. As written, over a vector: the policy's site. With the same reducing fn handed in by name
+    (`-split`): the policy reads the site's text (`pl-stops-early?`: F a fn literal that mentions `reduced`), does
+    not see it, and the engine takes the site as PAR did before. And the as-written site over a list of the same
+    elements (`-one`): the engine's own run-time test sends it down the site's one-thread arm. Stops are at the
+    first element, the middle and never (k = 0, n/2, n); `sum-all` is the control.
+    Its stage builds 400 short strings an element and no row laps `vs.memstat`: the first version's 2,000 steps of
+    boxed arithmetic kept four cores busy and gained nothing from them, and arming the tracking took part of the
+    split's gain (the bench's header and the receipt's §7 have both measurements).
+  - **On the probe pair** a row and its `-split` twin differ by the policy and by nothing else, and the `-one` row
+    says what the plain row should read.
+  - **It can be read before the probe pair is built.** On a pair without unit 5 the plain and `-split` rows are both
+    the split and the `-one` row is the loop the policy would run instead. So the frozen change list can hold the
+    policy the measurement chose.
+  - **No switch, because a switch is not read here.** On the shipped pair `VS_PAR=0` was read by one run in five:
+    not on a second `vs run` of a file, not by a whole compile, not by `vs compile` (byte-equal modules). The
+    receipt's §7 has the six rows. `VS_PIPE=0` is read the same way; §5 has what that means for its A/B.
+  - **A stop does not stop the workers.** The engine walks its slices' futures lazily and cancels none
+    (`vs.core/prog-h-fold-site`), so a split site that stops early answers while slices it no longer needs are still
+    running. MEASURED with the first version's stage (the receipt's §7, n = 8,000): a one-thread row placed right
+    after such a row read 6,025–8,014 ms for 4,001 elements where 8,000 elements read 7,664–8,105 ms. The time a split
+    row answers in does not hold that cost. So the bench runs its `-one` rows first and a full pass (`settle`) after
+    every vector row that can stop early.
+  - **This box's rows** (the shipped pair of main `118cc688a50`, 4 cores, 2026-12-11 8:32–8:34 PM ET; the
+    receipt's §7 has every row and n = 2,000), n = 8,000, ms:
+
+    | site | k | as written, vector: ms | `-split`, F by name: ms | `-one`, list seed: ms |
+    | --- | ---: | ---: | ---: | ---: |
+    | `sum-all` (control) | – | 2,093 | – | 2,546 |
+    | `stop-at` | 0 | 547 | 601 | 0 |
+    | `stop-at` | 4,000 | 1,689 | 1,590 | 1,268 |
+    | `stop-at` | 8,000 | 2,484 | 2,372 | 2,458 |
+    | `first-at` | 0 | 572 | 457 | 0 |
+    | `first-at` | 4,000 | 1,249 | 1,296 | 1,231 |
+    | `first-at` | 8,000 | 1,802 | 2,212 | 2,429 |
+    | `some-at` | 0 | 566 | 433 | 0 |
+    | `some-at` | 4,000 | 1,637 | 1,532 | 1,224 |
+    | `some-at` | 8,000 | 2,054 | 2,098 | 2,463 |
+
+    On this pair the as-written and `-split` rows are both the split, and they read alike at every k. A stop at the
+    first element answers in 433–601 ms split and 0 ms on one thread; a stop in the middle, 1,249–1,689 ms split and
+    1,224–1,268 ms on one thread; a site that never stops, 1,802–2,484 ms split and 2,429–2,463 ms on one thread. The
+    control, `sum-all`, read 2,093 ms split against 2,546 ms on one thread, and the twelve `settle` passes, the same
+    full pass split, 1,765–2,722 ms; every split row ran with 3.4 to 4.0 cores busy. So here a split full pass takes
+    from 7 % more to 31 % less time than one thread, for four cores. The policy gives that up on a site that never
+    stops (here from 1 % more to 26 % less), and it takes back what the split spends on a stop: from 1 % to 34 % more
+    at the middle, and 433–601 ms where one thread needs none at the first element. At n = 2,000 the shape is the same
+    (the receipt's §7). These are one box's rows on a pair without unit 5: what to expect, not the verdict.
+  - **To take the policy out**: drop the first test of `pl-par-refuses?` (`analyzer.vs`); with it goes one assertion,
+    `u5_sources_certificate_test.vs` an-early-stop-is-not-split's `(nil? (:par s))`. A reducing fn passed by name is
+    split under either choice: seeing a stop through a name takes unit 3's summary.
 - Not done in this change list, though no type is needed: `(count (sequence xf xs))` as a sink (row
   `count-sequence`), a multi-arity literal reducing fn inlined (row `transduce-fn`), `cat` read as `mapcat identity`
   (open question 2), a take bound that is a call written unboxed (the receipt's §7, last paragraph) — and a take

@@ -284,3 +284,140 @@ clojure.core 1.12.8 under SCI, 7:04 PM ET) and then JVM Clojure 1.12.0 (7:46 PM 
 JVM attempt, `clojure -M check.clj`, could not fetch `org.clojure/clojure` 1.12.0 (Maven Central answered 429,
 7:03 PM ET); the CLI's bundled jar needs no fetch.
 
+**How a compiler switch reaches a compile, measured** (found while building the instrument below; the shipped pair
+of main `118cc688a50`, 2026-12-11 7:53–8:06 PM ET, 4 cores, the runs one after another). The switch is `VS_PAR=0`,
+which turns the split off. The probe `p.vs` is one site, `(reduce (fn [a x] (if (>= x k) (reduced a) (+ a x))) 0
+(map work v))` over 4,000 elements with k = 0, `work` 2,000 steps of arithmetic an element: split, the engine runs
+slices before F stops (about a second); not split, one element.
+
+| | command | what was read | the switch |
+| --- | --- | --- | --- |
+| A | `bin/vs run --max-threads 4 p.vs` | the site 1,050 ms | (not set) split |
+| B | `VS_PAR=0 bin/vs run --max-threads 4 p.vs` — the same file again | 1,232 ms | not read |
+| C | `VS_PAR=0 VS_RUN_SESSION=0 bin/vs run --max-threads 4 p.vs` — the same file | 1,136 ms | not read |
+| D | `VS_PAR=0 bin/vs run --max-threads 4 q/p.vs` — a copy at a path no run had used | 1 ms | read |
+| E | `VS_PAR=0 bin/vs run --max-threads 4 <a copy of par_stop_bench.vs's first version at a path no run had used>` | `stop-at` k = 0, n = 8,000: 2,024 ms, against 2,597 ms without the switch | not read |
+| F | `VS_COMPILE_CACHE=0 VS_COMPILE_VALIDATE=0 bin/vs compile a/p.vs -o a/p.wasm`, and the same with `VS_PAR=0` over `b/p.vs` | two modules of 2,192,532 bytes, sha256 `dcd922aa…eec034` both | not read |
+
+- B, read from the source: a `vs run` keeps a file's definitions as records under
+  `<cache>/vs/run-records/<image key>/<the file's path>` and reuses each while its span and its dependencies stand
+  (`src/vs/main/run.vs` THE INCREMENTAL RUN, :49-57 and :116-117). The key names the image, not the compiler's
+  switches, so a switch set on a later run of the same file reaches its top-level forms only.
+- D is the one run that read it: the first run of a file with no library in front of it, at a path with no records,
+  whose definitions a harvest session compiles one by one.
+- C, E and F are whole compiles. E's file requires `vs.memstat`, and THE INCREMENTAL RUN does not serve a program
+  that composes a library in front of it (`run.vs` :102-109): after the runs the records directory held `p.vs` and
+  `q/p.vs` and neither copy of the bench. Why a whole compile does not read the switch is not established here.
+  Unit 8 reads it as the `--env` list the front hands the builder (`build.vs` `guest-env-args`, which does not name
+  `VS_PAR`: U8 §1.1 and test TS-U8.10, "NOT VERIFIED by a run" there); C, E and F are the runs that show it.
+- What follows for unit 5. `VS_PIPE=0` (the spec's §2.3 A/B switch) is read as `VS_PAR` is, and the three pipeline
+  benches require `vs.memstat`. So on the probe pair `VS_PIPE=0 bin/vs run test/perf/pipelines/xf_bench.vs` is not
+  an A/B until the switch reaches a whole compile: by unit 8's reading, a front change that names `VS_PIPE` in
+  `guest-env-args` and `guest-switches` (its step 0 makes that change for `VS_PAR` and its kin). Until then a row's
+  before and after are two pairs on one box: this receipt's rows from the shipped pair, and the probe pair's. The
+  spec's §5 says so now. And the instrument below sets no switch.
+- Neither B nor the whole-compile case is fixed on this branch. `run.vs` and `build.vs` are front sources — a change
+  needs a front seed and packs, which the coordinator lands — and the two lists are unit 8's step 0. What a
+  definition's key must carry is PLAN §3a's rule ("code built under one mode is never served under the other"),
+  which B breaks for every switch that changes emitted code.
+
+**What four workers give a full pass on this pair, by stage** (found while building the instrument below; the
+shipped pair, 4 cores, 2026-12-11 8:21–8:31 PM ET, one run at a time). One thread is a site over a list, which the
+engine's run-time test sends down the site's one-thread arm; split is the same site over a vector. The cores are the
+CPU the process tree used over the row, sampled every 0.25 s by a local script (`/proc`, not part of the tree). Raw
+rows and the probe files: `u5-step0-rows.txt`.
+
+| stage, an element | elements | one thread: ms | split: ms | cores, split |
+| --- | ---: | ---: | ---: | ---: |
+| 2,000 steps of boxed integer arithmetic (the instrument's first stage) | 1,000 | 945 | 939 | 3.70 |
+| the same, `vs.memstat`'s tracking armed (two laps) | 1,000 | 1,020 · 976 | 1,421 · 1,061 | 3.77 · 3.62 |
+| 400 short strings (the instrument's stage) | 4,000 | 1,271 | 784 | 3.90 |
+| the same, the tracking armed (two laps) | 4,000 | 1,354 · 1,358 | 1,175 · 1,015 | 3.43 · 3.86 |
+
+- These four rows are one whole compile (`m.vs`, which requires `vs.memstat`). Boxed arithmetic keeps four cores busy
+  and gains nothing, armed or not; why is not established here (it is the boxed path, unit 2's subject; the
+  scoreboard's §8 reads the same on its vector rows). Strings gain 1.62× unarmed and 1.15–1.34× armed. The two
+  probes before it lapped every row and read the same: boxed arithmetic over 2,000 elements 2,116 · 2,137 ms on one
+  thread against 2,305 · 2,714 split; 400 strings over 2,000 elements 677 · 688 against 679 · 682.
+- A list's own walk, from a probe that ran through THE INCREMENTAL RUN (`c.vs`, no library): one five-part string an
+  element over 400,000 elements read 930 ms over a list, 564 ms split (3.14 cores) and 476 ms over the vector by a
+  loop of the program's own on one thread, so the walk is about 1.1 µs an element: a third of one percent of the
+  string stage's ~320 µs.
+- So the instrument builds strings and laps nothing. Its first version (boxed arithmetic, every row lapped; 8:14–8:18
+  PM ET, raw rows) could show what a split costs a stop and never what the policy gives up: at n = 4,000 its control
+  read 4,418 ms split against 3,816 on one thread.
+
+**The early-stop split, read on the shipped pair** (the spec's §8, PAR; `test/perf/pipelines/par_stop_bench.vs`).
+Operator, 2026-12-11, verbatim: "The changed parallel policy (a reducing fn that uses `reduced` is no longer handed to
+the parallel engine) must be measured on their pair, not argued." So these are not the verdict: they are one box's
+rows on a pair that holds no unit 5 code, taken to check the instrument and to say what to expect.
+
+`bin/vs run --max-threads 4 test/perf/pipelines/par_stop_bench.vs` under the CPU sampler, main `118cc688a50`, 4
+cores, 2026-12-11 8:32 PM ET to 8:34 PM ET (wall 157 s, 69 s of it the compile), nothing else running, exit 0. On
+this pair the as-written and `-split` rows are both the split; `-one` is the same site over a list, the site's own
+one-thread arm. k is where the site stops. The `-one` rows ran first; a full pass (`settle`) followed every vector row
+that can stop early.
+
+n = 2,000, ms:
+
+| site | k | as written, vector: ms | `-split`, F by name: ms | `-one`, list seed: ms |
+| --- | ---: | ---: | ---: | ---: |
+| `sum-all` (control) | – | 537 | – | 624 |
+| `stop-at` | 0 | 126 | 138 | 0 |
+| `stop-at` | 1,000 | 382 | 445 | 309 |
+| `stop-at` | 2,000 | 610 | 583 | 628 |
+| `first-at` | 0 | 141 | 146 | 0 |
+| `first-at` | 1,000 | 399 | 485 | 316 |
+| `first-at` | 2,000 | 683 | 573 | 623 |
+| `some-at` | 0 | 127 | 132 | 0 |
+| `some-at` | 1,000 | 382 | 427 | 311 |
+| `some-at` | 2,000 | 539 | 531 | 622 |
+
+n = 8,000, ms:
+
+| site | k | as written, vector: ms | `-split`, F by name: ms | `-one`, list seed: ms |
+| --- | ---: | ---: | ---: | ---: |
+| `sum-all` (control) | – | 2,093 | – | 2,546 |
+| `stop-at` | 0 | 547 | 601 | 0 |
+| `stop-at` | 4,000 | 1,689 | 1,590 | 1,268 |
+| `stop-at` | 8,000 | 2,484 | 2,372 | 2,458 |
+| `first-at` | 0 | 572 | 457 | 0 |
+| `first-at` | 4,000 | 1,249 | 1,296 | 1,231 |
+| `first-at` | 8,000 | 1,802 | 2,212 | 2,429 |
+| `some-at` | 0 | 566 | 433 | 0 |
+| `some-at` | 4,000 | 1,637 | 1,532 | 1,224 |
+| `some-at` | 8,000 | 2,054 | 2,098 | 2,463 |
+
+- On this pair the as-written and `-split` rows are both the split, and they read alike at every k. A stop at the
+  first element answers in 433–601 ms split and 0 ms on one thread; a stop in the middle, 1,249–1,689 ms split and
+  1,224–1,268 ms on one thread; a site that never stops, 1,802–2,484 ms split and 2,429–2,463 ms on one thread. The
+  control, `sum-all`, read 2,093 ms split against 2,546 ms on one thread, and the twelve `settle` passes, the same
+  full pass split, 1,765–2,722 ms; every split row ran with 3.4 to 4.0 cores busy. So here a split full pass takes
+  from 7 % more to 31 % less time than one thread, for four cores. The policy gives that up on a site that never stops
+  (here from 1 % more to 26 % less), and it takes back what the split spends on a stop: from 1 % to 34 % more at the
+  middle, and 433–601 ms where one thread needs none at the first element. At n = 2,000 the shape is the same (the
+  receipt's §7). These are one box's rows on a pair without unit 5: what to expect, not the verdict.
+- n = 2,000: a stop at the first element 126–146 ms split against 0; in the middle 382–485 against 309–316; never
+  531–683 against 622–628; the control 537 against 624, the settle passes 593–732.
+- **A stop does not stop the workers.** The engine walks its slices' futures lazily and cancels none
+  (`vs.core/prog-h-fold-site`), so a split site that stops early answers while slices it no longer needs are still
+  running. MEASURED in a run of the first version (8:08 to 8:12 PM ET, n = 8,000, each `-one` row placed right after
+  the two split rows of its k; raw rows in `u5-step0-rows.txt`): one thread read 6,025–8,014 ms for 4,001 elements
+  where 8,000 elements read 7,664–8,105 ms, on exactly half the allocation, and 3–14 ms for one element; run first,
+  with nothing in flight, the first version read 1,893–1,939 ms for 2,001 elements of 4,000 and 1 ms for one. The
+  time a split row answers in does not hold that cost, so the bench orders its rows as above.
+- A `VS_PAR=0` run of a copy of the first version, taken first as the one-thread arm, read as the split does (row E
+  above): that is why the `-one` rows exist.
+
+**Found on the way, not unit 5's, not fixed here** (the front: `src/vs/main/run.vs` is a front source, so a change
+needs a front seed and packs, which the coordinator lands; and neither is root-caused here).
+
+- **THE INCREMENTAL RUN runs a `def` before an earlier top-level form.** `d.vs` is `(ns dbl) (println "A top-level
+  println") (def y (do (println "B inside a def") 2)) (let [x 1] (println "C inside a let" x)) (defn f [] (println
+  "D inside a called fn")) (f)`. `bin/vs run d.vs` printed B, A, C, D, twice in a row (8:29 PM ET);
+  `VS_RUN_SESSION=0 bin/vs run d.vs`, the whole compile, printed A, B, C, D (8:35 PM ET). Clojure prints A first.
+- **One incremental run printed a top-level `let`'s output twice.** `c.vs` (no library; a top-level `(println
+  "START")`, then a `let` that prints `SEEDS` and seven timed rows): `bin/vs run --max-threads 4 c.vs` printed the
+  `let`'s eight lines at the end of the compile, without `START` and with other timings (the boxed stage over 4,000
+  elements 46 ms on one thread, where the run after read 4,255), then `START` and the eight lines again. `d.vs`, whose
+  forms hold no fold site, printed once. Which step printed the first block is not established here.
