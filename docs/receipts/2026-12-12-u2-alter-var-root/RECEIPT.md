@@ -107,10 +107,20 @@ measured. A3's comment is not edited in this unit.
     `DSL-PORT: 1/1 emitted`, exit 0.
   - The emitted `.work/dsl-port-gate/program-runtime/dsl.wat` holds each of the arm's two i64 literals once.
 - **Paren balance** of `$dfs_redefs`, counted with comments and strings stripped: depth 0.
-- **Tier 1** (`scripts/check-tier1`, the pre-commit hook): see the commit.
-- **The `#'f` row's red on the shipped pair**: `bin/vs run` of `u2_redef_test.vs`, alone, started 8:04:53 AM ET. Its
-  result is recorded in the next receipt commit. The code commit was pushed before it finished, at the Stop hook's
-  request, as earlier steps did.
+- **Tier 1** (`scripts/check-tier1`, the pre-commit hook): `TIER1: GREEN`, 21 PASS, on `c4ead930e`.
+- **The `#'f` row's red on the shipped pair** (95a011ef, without the arm): `timeout 300 bin/vs run
+  test/xfail/type-system/u2/u2_redef_test.vs`, alone, in the background with a log, 8:04:53-8:06:09 AM ET, exit 0.
+  The code commit `c4ead930e` was pushed at 8:05:52, before the run finished, at the Stop hook's request. The output:
+  ```
+  FAIL: (= 2475.0 5050)
+  FAIL: (= java.lang.Double java.lang.Long)
+  FAIL: (= 2475.0 5050)
+  FAIL: (= java.lang.Double java.lang.Long)
+  9 passed, 4 failed
+  ```
+  The first two FAILs are the `(var f)` rows, as at 7:33. The second two are the new `#'f` rows: q-after is 5050, a
+  Long, the same direct link. q-before passes. The pin is expected green once a pair carrying the arm lands. The basis:
+  the with-redefs row passes on this pair by the same path. That is a prediction, not a measurement.
 - **Not run:** a probe pair, a link, the parity driver. A kernel port edit reaches an artifact through the port's
   re-encode at the landing after L1. Until a pair carries it, the pins can only show the red.
 
