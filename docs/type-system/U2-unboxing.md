@@ -315,8 +315,11 @@ LINK):
 - `w5-typed-sig node env` answers the call's signature when every argument's `w5-rung-mt` is a scalar id matching an
   instance, else nil.
 - `w5-emit-typed-call` emits the arguments raw and calls `u.t<k>`. Then:
-  - in a rung context, tag 0 continues raw, and tag 1 takes the node's own row over the boxed operands (the door's slow
-    path) or the loop's bail;
+  - in a rung context, tag 0 continues raw. Tag 1 reads the handle as a long when it is one (a raw scalar, an INT32
+    box, a LONG box). Otherwise it takes the enclosing loop's bail or, outside a loop, the door's slow path, with the
+    handle standing for the call's value. A call is never run twice (C, `out/u2.md` 7:02 AM ET, on `in/u2.md` 6:51 AM
+    ET: the node's own row is the consuming op's, never the callee's). As written, the rung context is a door's
+    operand (step 5b, below);
   - in a boxed context, the payload is boxed by `w5-emit-box-local`, once.
 - Every other call takes `u.d<n>`, exactly as today.
 - As written (step 4 1d), the boxed context in the wext fn frame (`runtime_abi.vs` `wext-module-for`, the frame
@@ -349,12 +352,40 @@ LINK):
     `(wasm/typed-call park fi sig arg… noff)`; `write-uni-module!` writes the imports after the callee table's, so
     they never count toward its wide test.
   - `w5-emit-uni-call` and `d-emit-uni-call` ask `w5-typed-site` after the str door's raw long, before the argument
-    literal. The site answers the handle in every context: a boxed context takes it as is; a rung context reads it as
-    it reads any named call's answer. Tag 0 continuing raw in a rung context is step 5b, which waits on C's ruling on
-    tag 1 there (in/u2.md 6:51 AM ET: the node's own row over the boxed operands would call the callee again).
+    literal. The site answers the handle in every context but a door's operand (step 5b, below): a boxed context takes
+    it as is, and any other rung context reads it as it reads any named call's answer.
   - Every frame that names its def clears the table (`w5-frame-def-set!`). A frame that gaps leaves its table naming
     its buffer; the scope unwind frees that buffer, and the next try's fresh one can be minted at the same address.
   - Dormant until unit 1's `ty-env` writer lands (`ty-typed-sigs` answers []): measured by compile checks and pins only.
+- As written (step 5b, 2026-12-12 7:15-7:45 AM ET), THE TYPED CALL AT A DOOR, both routes (`jit_wasm.vs`
+  `w5-emit-door-x` / `w5-emit-door-x-end`; `vs.wasm.backend` `d-door-x`):
+  - A door takes an operand x that the rung does not class, evaluates it boxed into the derived i32 scratch t, and
+    tests t. Three doors take a typed operand:
+    - T1's long door and T1's double door (`w5-emit-t1-door-l` / `-d`, `d-t1-door-l` / `-d`): in a loop's rung copy,
+      the slow path is the row over the boxed carry and t, then the loop's bail (THE BAIL ENTRY);
+    - F3f's `(long x)` door (`w5-emit-rung-long-door`, `d-rung-long-door`), in a loop or not: the slow path is the
+      `num-long` row over t.
+  - The door marks x (`w5-door-begin!`: the frame's `w5-door-typed`, `[x vt tp]`) and evaluates it boxed, as before.
+    Only when x itself reaches the typed arm of `w5-emit-uni-call`, after every earlier arm of the call chain
+    (self-call, intrinsics, the apply fold), and the door takes the result as it is, is the site in door mode:
+    - a long result fits every door; a double result fits only the double door;
+    - the arguments raw, `call`, the payload parked; then `if (result vt)` on the tag;
+    - tag 1: the handle, which the door sets into t. The door's own test and arms run over it unchanged: T1's long
+      test reads a raw scalar, an INT32 box and a LONG box as the long; F3f's `$i32p` reads the first two, and a LONG
+      box takes `num-long`, which answers it unchanged; anything else takes the slow path;
+    - tag 0 (`w5-emit-door-x-end`): the payload raw, and a long into the double door converted (`f64.convert_i64_s`).
+  - The callee runs once: the slow path calls the door's row (`+`, `-`, `num-long`) over t, never x. T1's overflow
+    arm (`w5-emit-long-checked`) boxes the values already on the stack.
+  - In the DSL route, the site gives the handle as x's form and leaves its `(wasm/typed-call …)` to the door, which
+    writes `(wasm/if :- vt <the call> (wasm/do (wasm/set! t <x's form>) <the door>) <tag 0>)`.
+  - A door inside x's arguments nests: each door saves the mark it finds and puts it back. Every frame-table set or
+    clear (`w5-typed-calls-set!`) clears the mark, so a gapped frame's operand is never read.
+  - Every other place a typed call stands keeps step 5a's site. That includes the other doors (THE BIT DOOR, the
+    memory arms' address, THE SERVED SHAPE), each correct over the handle, at one box on tag 0. The typed call gets no
+    rung class (`w5-rung-mt` answers -1), so no consumer without a slow path takes it raw.
+  - Pinned by `u2_typed_door_test.vs` (TS-U2.15): alter-var-root on a plain defn reaches its typed member's Var route,
+    which answers tag 1. A ^:redef callee never has an instance (TS-U2.6). The new fn bumps an atom, so the counts show
+    one call per evaluation of the call: in a T1 loop, through `(long x)`, for a Double answer and a Long one.
 - A protocol call `(m t a…)` whose receiver's `(tt/slot-type …)` is a struct with `(tt/struct-impl …)` is emitted as a
   direct call of that impl, through its typed entry or its template (P4b §6 (a), "a protocol method on a type the frame
   proves"). **DROPPED for this unit** (C 2026-12-12 1:20 AM ET; open point 7). Step 5 read it (2026-12-12, about 1:00 AM
@@ -645,6 +676,7 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_frame_def_test.vs` | TS-U2.16 | THE FRAME'S DEF: `a-frame-over-a-def-names-it` — `w5-frame-def-set!` names a def's `^:unboxed` claim (and no slot-facts name or instances for an init that is not a fn literal); a frame over no def (nid -1) clears all three; an unclaimed def has no claim · `a-frame-naming-its-def-clears-the-typed-calls` — the typed calls' table a gapped frame left is cleared (step 5a) | steps 2/4/5a/6; red until a pair carries it |
 | `u2_raw_instance_test.vs` | TS-U2.17 | THE RAW INSTANCE: `the-qualifying-signatures` — `w5-typed-raw-slots` answers a sig's long params' slots when they are exactly the frame's guarded longs, none for an any param the frame guards, an unguarded long, a double param, an unguarded frame or a string edge · `the-watch` — a read of a watched slot is noted, another slot's is not, none without a watch · `the-slots-of-a-frame` — `w5-typed-raw-slots-of` answers the first qualifying sig's slots, none for no qualifying sig or no sig · `a-rewind-drops-the-tail` — `wasm-buffer-rewind` sets the length back and the next byte lands where the dropped one was | step 4; red until a pair carries it |
 | `u2_typed_call_test.vs` | TS-U2.15 | THE TYPED CALL's frame parts: `the-import-field` — `u.t:<sig>`'s field, the signature compact · `the-call-functype` — the params, the name leaf last, → (i32 tag, the result's valtype) · `the-type-section-fit` — the wext table's 91 B and which typed-call functypes fit beside it · `the-frame-table` — the frame that set it finds each signature at its import, another frame none · `the-uni-call-functypes` — the same functypes written in place, n + 6 bytes · `the-uni-type-section` — the uni table, then the instances', then the typed calls' functypes · `the-uni-fit` — beside the narrow table's 66 B · `the-uni-imports` — `u.t:<sig>`'s import bytes | step 4 1d, step 5a; red until a pair carries it |
+| `u2_typed_door_test.vs` | TS-U2.15 | THE TYPED CALL AT A DOOR: alter-var-root on a plain defn makes its typed member answer tag 1, and the new fn bumps an atom. `before-the-redefinition` — the answers with no redefinition · `a-double-answer-runs-the-callee-once` — T1's long door (the row, then the loop's bail) and F3f's `(long x)` door (`num-long` over the handle): one call each, one per iteration in the loop · `a-long-answer-runs-the-callee-once` — the handle read as the long, the same counts | step 5b; runs the generic path until unit 1's `ty-env` writer lands |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and

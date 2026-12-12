@@ -4455,8 +4455,25 @@
 ;; body — u.t:<sigs k> at import fi0 + k, the record's caller; nil otherwise. Read by the frame's identity, so no other frame
 ;; (a closure framed meanwhile, a root) reads it; cleared when a frame names its def (w5-frame-def-set!)
 (def w5-typed-calls (atom nil))
+;; THE TYPED CALL AT A DOOR (U2 step 5b, §2.2 (d); C, out/u2.md 7:02 AM ET): [x vt tp] while a door evaluates its operand x
+;; boxed (w5-emit-door-x): vt the door's valtype (0x7e long, 0x7c double), tp the typed site's [sig park] once x itself
+;; reached it (w5-emit-typed-call, door mode: the tag left to the door). A door saves what it finds and puts it back, so a
+;; door inside x's arguments nests. Every frame table set or cleared clears it (a gapped frame's operand is never read)
+(def w5-door-typed (atom nil))
+(defn w5-door-begin! [x vt] (let [old (deref w5-door-typed)] (reset! w5-door-typed [x vt nil]) old))
+(defn w5-door-end! [old] (let [d (deref w5-door-typed)] (reset! w5-door-typed old) (if (nil? d) nil (nth d 2))))
+(defn w5-door-vt [] (let [d (deref w5-door-typed)] (if (nil? d) 0 (nth d 1))))
+(defn w5-door-site! [node vt tp] (reset! w5-door-typed [node vt tp]) nil)
+;; door mode: node is the operand a door is evaluating, and the door takes the site's result as it is (a long: every door;
+;; a double: the double door)
+(defn w5-door-typed-fits? [node sig]
+  (let [d (deref w5-door-typed)]
+    (if (and (some? d) (identical? (nth d 0) node))
+      (let [r (nth sig 1)] (or (= r "long") (and (= r "double") (= (nth d 1) 0x7c))))
+      false)))
 (defn w5-typed-calls-set! [mb fi0 sigs caller]
   (reset! w5-typed-calls (if (and (some? mb) (some? caller) (> (count sigs) 0)) [mb fi0 sigs caller] nil))
+  (reset! w5-door-typed nil)
   nil)
 (defn w5-typed-calls-of [mb] (let [t (deref w5-typed-calls)] (if (and (some? t) (identical? (nth t 0) mb)) t nil)))
 (defn w5-typed-call-fi [mb sig]   ;; the frame's import of sig, -1 when it has none
@@ -6286,16 +6303,15 @@
 ;; ($i32p, w5-emit-guard-test-one) unboxed in place (w5-emit-unbox-q); anything else (a Long past i32, a Double, a BigInt, a Ratio,
 ;; nil, a non-number) the num-long row by name over the same box, whose truncation / range check / exception is the tower's, its
 ;; answer (a Long) read as the long. Everything downstream of the door is then typed on the rung. vs.wasm.backend's d-rung-long-door
-;; is the DSL twin
-(declare w5-emit-guard-test-one w5-emit-unbox-q)
+;; is the DSL twin. An x that is a typed site with a long result takes the door's tag (THE TYPED CALL AT A DOOR, U2 step 5b:
+;; w5-emit-door-x): tag 0 the long raw, tag 1 its handle into the same test and the same row
+(declare w5-emit-guard-test-one w5-emit-unbox-q w5-emit-door-x w5-emit-door-x-end)
 (defn w5-emit-rung-long-door [mb node env]
   (let [t (w5-mmap-scratch mb)
         noff (-wcoff node)]
     (if (< noff 0)
       (emit-gap)
-      (do
-        (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
-        (vs.jit.wasm-builder/local-set mb t)
+      (let [tp (w5-emit-door-x mb (call-arg node 0) env 0x7e t)]
         (w5-emit-guard-test-one mb t)
         (vs.jit.wasm-builder/if-result mb 0x7e)
         (w5-emit-unbox-q mb t)
@@ -6304,7 +6320,8 @@
         (w5-emit-dcall mb noff (wu-fi-d1))
         (vs.jit.wasm-builder/local-set mb t)
         (w5-emit-lng-of mb t)
-        (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (w5-emit-door-x-end mb tp 0x7e)))))
 
 ;; ── THE BIT DOOR (VS_F3i; w5-rung-bit-mt above) ──────────────────────────────────────────────────────────────────────────────────────
 ;; A bit op's operand the rung classes long is emitted raw; any other is the door: evaluated boxed into the derived i32 scratch, a
@@ -12551,8 +12568,8 @@
 ;; valtype (w5-sc-raw-park: the park a value waits in while scopes close — nothing is emitted between its set and its gets
 ;; here, as there); then tag 1: the payload's low word is the handle; tag 0: the payload is the scalar, boxed once
 ;; (w5-emit-box-local, under the ^:unboxed claim's refusal). An any result is the handle either way. The site answers
-;; the handle in every context (step 5a): a rung context reads it as it reads any call's; tag 0 continuing raw there is
-;; step 5b. Each site is noted as its record's typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else
+;; the handle in every context (step 5a), except the operand of a door (step 5b, THE TYPED CALL AT A DOOR below), which
+;; takes the tag: tag 0 continues raw. Each site is noted as its record's typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else
 ;; nil
 (defn w5-typed-park [mb env sig]
   (let [r (nth sig 1)] (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f))))
@@ -12564,8 +12581,8 @@
         nil
         (let [s (nth m 1) fi (w5-typed-call-fi mb s)]
           (if (and (>= fi 0) (>= (w5-typed-park mb env s) 0)) [s fi] nil))))))
-(defn w5-emit-typed-call [mb node env sig fi noff]
-  (let [ps (nth sig 0) r (nth sig 1) p (w5-typed-park mb env sig)]
+(defn w5-emit-typed-call-park [mb node env sig fi noff]   ;; the arguments raw, the name leaf, `call`, the payload parked → the park
+  (let [ps (nth sig 0) p (w5-typed-park mb env sig)]
     (loop [i 0]
       (when (< i (count ps))
         (let [t (nth ps i)]
@@ -12575,7 +12592,19 @@
         (recur (+ i 1))))
     (w5-emit-dcall mb noff fi)                               ;; the name last, then u.t:<sig> → (tag, payload)
     (vs.jit.wasm-builder/local-set mb p)                     ;; the payload parked, the tag on top
-    (if (or (= r "long") (= r "double"))
+    p))
+(defn w5-emit-typed-call [mb node env sig fi noff]
+  (let [r (nth sig 1)
+        door? (w5-door-typed-fits? node sig)                 ;; read before the arguments: a door inside them saves and restores
+        dvt (w5-door-vt)
+        p (w5-emit-typed-call-park mb node env sig fi noff)]
+    (cond
+      door? (do (vs.jit.wasm-builder/if-result mb dvt)       ;; THE DOOR (step 5b): tag 1, the handle stands for the call's value,
+                (vs.jit.wasm-builder/local-get mb p)         ;; the door's own test and arms over it; tag 0 (the payload raw) is
+                (when (= r "double") (w5-op mb 0xbd))        ;; w5-emit-door-x-end's
+                (w5-op mb 0xa7)
+                (w5-door-site! node dvt [sig p]))
+      (or (= r "long") (= r "double"))
       (do (vs.jit.wasm-builder/if-result-i32 mb)             ;; tag 1: the payload's low word is the handle
           (vs.jit.wasm-builder/local-get mb p)
           (when (= r "double") (w5-op mb 0xbd))              ;; i64.reinterpret_f64
@@ -12583,10 +12612,33 @@
           (vs.jit.wasm-builder/wasm-buffer-else mb)          ;; tag 0: the scalar, boxed once
           (w5-emit-box-local mb p (if (= r "long") (w6-mt-long) (w6-mt-dbl)))
           (vs.jit.wasm-builder/wasm-buffer-end mb))
+      :else
       (do (vs.jit.wasm-builder/wasm-buffer-drop mb)          ;; an any result: the handle, whatever the tag
           (vs.jit.wasm-builder/local-get mb p)))
     (w5-typed-call-note! (nth (w5-typed-calls-of mb) 3) (uni-callee-name node) sig)
     (w6-mt-host)))
+;; THE TYPED CALL AT A DOOR (U2 step 5b, §2.2 (d); C, out/u2.md 7:02 AM ET). A door takes an operand x the rung does not
+;; class, evaluates it boxed into the derived i32 scratch t and tests t: T1's long and double doors (w5-emit-t1-door-l / -d,
+;; in a loop's rung copy: the slow path the row over the boxed carry and t, then the loop's bail) and F3f's long door
+;; (w5-emit-rung-long-door, `(long x)`: the slow path the num-long row over t). w5-emit-door-x marks x (w5-door-begin!) and
+;; evaluates it boxed into t, as before. When x itself reaches the typed site (w5-emit-uni-call's arm, after every earlier
+;; arm of the call chain) and the door takes its result as it is, the site is in door mode: the arguments raw, `call`, the
+;; payload parked, then `if (result vt)` on the tag, and in it the handle, which the door sets into t; the door's own test
+;; and arms run over it unchanged (a raw scalar, an INT32 box, a LONG box read as the long; anything else the slow path).
+;; w5-emit-door-x-end writes the tag-0 arm: the payload raw (a long into the double door converted), and closes the `if`.
+;; The callee runs once: the slow path calls the door's row over t, never x again. → the site's [sig park], or nil
+(defn w5-emit-door-x [mb x env vt t]
+  (let [old (w5-door-begin! x vt)]
+    (w5-emit-as-boxed mb x env (w6-mt-host))
+    (vs.jit.wasm-builder/local-set mb t)
+    (w5-door-end! old)))
+(defn w5-emit-door-x-end [mb tp vt]
+  (when (some? tp)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)                ;; tag 0: the scalar, raw
+    (vs.jit.wasm-builder/local-get mb (nth tp 1))
+    (when (and (= vt 0x7c) (= (nth (nth tp 0) 1) "long")) (w5-op mb 0xb9))   ;; f64.convert_i64_s
+    (vs.jit.wasm-builder/wasm-buffer-end mb))
+  nil)
 (defn w5-emit-sc-close-all [mb env from to rmt]       ;; the value (type rmt) on the stack passes through each close
   (when (> from to)
     (if (w5-sc-raw-mt? rmt)
@@ -13359,24 +13411,24 @@
       (emit-gap)
       (do
         (vs.jit.wasm-builder/local-get mb carry)
-        (w5-emit-as-boxed mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env (w6-mt-host))
-        (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-long-test mb t)
-        (vs.jit.wasm-builder/if-result mb 0x7c)
-        (w5-emit-lng-of mb t) (w5-op mb 0xb9)
-        (vs.jit.wasm-builder/wasm-buffer-else mb)
-        (w5-emit-dbl-test mb t)
-        (vs.jit.wasm-builder/if-result mb 0x7c)
-        (w5-emit-f64-at16 mb t)
-        (vs.jit.wasm-builder/wasm-buffer-else mb)
-        (w5-emit-box-local mb carry (w6-mt-dbl))
-        (vs.jit.wasm-builder/local-get mb t)
-        (w5-emit-dcall mb noff (wu-fi-d2))
-        (when (>= (w5-hold-fi env) 0) (w5-emit-hold mb env))
-        (vs.jit.wasm-builder/local-set mb bx)
-        (vs.jit.wasm-builder/f64-const mb 0.0)
-        (vs.jit.wasm-builder/wasm-buffer-end mb)
-        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (let [tp (w5-emit-door-x mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env 0x7c t)]   ;; U2 step 5b
+          (w5-emit-long-test mb t)
+          (vs.jit.wasm-builder/if-result mb 0x7c)
+          (w5-emit-lng-of mb t) (w5-op mb 0xb9)
+          (vs.jit.wasm-builder/wasm-buffer-else mb)
+          (w5-emit-dbl-test mb t)
+          (vs.jit.wasm-builder/if-result mb 0x7c)
+          (w5-emit-f64-at16 mb t)
+          (vs.jit.wasm-builder/wasm-buffer-else mb)
+          (w5-emit-box-local mb carry (w6-mt-dbl))
+          (vs.jit.wasm-builder/local-get mb t)
+          (w5-emit-dcall mb noff (wu-fi-d2))
+          (when (>= (w5-hold-fi env) 0) (w5-emit-hold mb env))
+          (vs.jit.wasm-builder/local-set mb bx)
+          (vs.jit.wasm-builder/f64-const mb 0.0)
+          (vs.jit.wasm-builder/wasm-buffer-end mb)
+          (vs.jit.wasm-builder/wasm-buffer-end mb)
+          (w5-emit-door-x-end mb tp 0x7c))
         (w5-emit-dbl-op mb op)
         (w6-mt-dbl)))))
 (defn w5-emit-t1-door-l [mb node env op j]
@@ -13388,19 +13440,19 @@
       (emit-gap)
       (do
         (vs.jit.wasm-builder/local-get mb carry)
-        (w5-emit-as-boxed mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env (w6-mt-host))
-        (vs.jit.wasm-builder/local-set mb t)
-        (w5-emit-long-test mb t)              ;; THE LONG ARM (U2 step 3): a Long in any representation, a Long past i32 included
-        (vs.jit.wasm-builder/if-result mb 0x7e)
-        (w5-emit-lng-of mb t)
-        (vs.jit.wasm-builder/wasm-buffer-else mb)
-        (w5-emit-box-local mb carry 0xF2)
-        (vs.jit.wasm-builder/local-get mb t)
-        (w5-emit-dcall mb noff (wu-fi-d2))
-        (when (>= (w5-hold-fi env) 0) (w5-emit-hold mb env))
-        (vs.jit.wasm-builder/local-set mb bx)
-        (w5-i64-const mb 0)
-        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (let [tp (w5-emit-door-x mb (call-arg node (w5-t1-x-idx node (w5-t1-slot-j env j))) env 0x7e t)]   ;; U2 step 5b
+          (w5-emit-long-test mb t)            ;; THE LONG ARM (U2 step 3): a Long in any representation, a Long past i32 included
+          (vs.jit.wasm-builder/if-result mb 0x7e)
+          (w5-emit-lng-of mb t)
+          (vs.jit.wasm-builder/wasm-buffer-else mb)
+          (w5-emit-box-local mb carry 0xF2)
+          (vs.jit.wasm-builder/local-get mb t)
+          (w5-emit-dcall mb noff (wu-fi-d2))
+          (when (>= (w5-hold-fi env) 0) (w5-emit-hold mb env))
+          (vs.jit.wasm-builder/local-set mb bx)
+          (w5-i64-const mb 0)
+          (vs.jit.wasm-builder/wasm-buffer-end mb)
+          (w5-emit-door-x-end mb tp 0x7e))
         (w5-emit-long-checked mb node op 2 -1 0)
         0xF2))))
 (defn w5-emit-t1-door [mb node env op]

@@ -145,7 +145,7 @@
       (imp+ "u" "d3" 5) (imp+ "u" "d4" 6) (imp+ "u" "tr" 1) (imp+ "u" "d5" 7) (imp+ "u" "d6" 8) (imp+ "k" "vc" 0)
       (imp+ "k" "vj" 3) (imp+ "u" "m1" 3) (imp+ "u" "mp" 4)))
 
-(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps)
+(declare d-emit-as d-emit-tail d-guarded-body d-guarded-parts d-guarded-if d-typed-raw d-sc-open d-sc-close-all d-cx-keep-ps d-door-x)
 
 (defn- loop-form
   "w5-loop-open … end over a tail-walked body: `(wasm/loop L :- T body)` — the emitter writes `loop (result T)` for
@@ -1926,19 +1926,18 @@
 (defn d-rung-long-door
   "w5-emit-rung-long-door: F3f, THE LONG BINDING EDGE — (vs.core/num-long x) over an operand the rung does not class long: x boxed into
    the derived i32 scratch; a Long in i32 ($i32p) unboxed in place, else the num-long row by name over the box and its Long answer read
-   as the long"
+   as the long. An x that is a typed site with a long result takes the door's tag (d-door-x, U2 step 5b)"
   [cx node env]
   (let [ti (jw/w5-mmap-scratch (cx-mb cx)) t (lsym ti)
         noff (jw/-wcoff node)]
     (if (< noff 0)
       (gap! "w5-emit-rung-long-door: the callee leaf")
-      (cu/dsl-list3 (quote wasm/do)
-                    (cu/dsl-list3 (quote wasm/set!) t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
-                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
-                                  (d-unbox-q t)
-                                  (cu/dsl-list3 (quote wasm/do)
-                                                (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
-                                                (d-lng-of t)))))))
+      (d-door-x cx (jw/call-arg node 0) env 0x7e ti
+                (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
+                              (d-unbox-q t)
+                              (cu/dsl-list3 (quote wasm/do)
+                                            (cu/dsl-list3 (quote wasm/set!) t (dcall-form cx (cu/dsl-list1 t) noff (jw/wu-fi-d1)))
+                                            (d-lng-of t)))))))
 
 (defn d-rung-bit-door
   "w5-emit-rung-bit-door: THE BIT DOOR (VS_F3i) — a bit op's operand the rung does not class long: boxed into the derived i32 scratch; a
@@ -2897,13 +2896,13 @@
     (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc (jw/w6-mt-dbl)) t) noff (jw/wu-fi-d2))
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-dbl-op op lc
-                         (cu/dsl-list3 'wasm/do
-                                       (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env host-type)))
-                                       (cu/dsl-list6 'wasm/if :- :f64 (d-long-test t)
-                                                     (cu/dsl-list2 'wasm/f64-convert-i64 (d-lng-of t))
-                                                     (cu/dsl-list6 'wasm/if :- :f64 (d-dbl-test t)
-                                                                   (cu/dsl-list4 'wasm/f64-load t :offset 16)
-                                                                   (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) (cu/dsl-list2 'wasm/f64-const "0")))))))))
+                         (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7c   ;; U2 step 5b
+                                   (jw/w5-mmap-scratch mb)
+                                   (cu/dsl-list6 'wasm/if :- :f64 (d-long-test t)
+                                                 (cu/dsl-list2 'wasm/f64-convert-i64 (d-lng-of t))
+                                                 (cu/dsl-list6 'wasm/if :- :f64 (d-dbl-test t)
+                                                               (cu/dsl-list4 'wasm/f64-load t :offset 16)
+                                                               (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) (cu/dsl-list2 'wasm/f64-const "0")))))))))
 
 (defn d-t1-door-l
   "w5-emit-t1-door-l: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
@@ -2920,11 +2919,10 @@
     (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc 0xF2) t) noff (jw/wu-fi-d2))
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-long-checked cx node op lc
-                      (cu/dsl-list3 'wasm/do
-                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env host-type)))
-                                    (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
-                                                  (d-lng-of t)
-                                                  (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
+                      (d-door-x cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot-j env j))) env 0x7e ti   ;; U2 step 5b
+                                (cu/dsl-list6 'wasm/if :- :i64 (d-long-test t)   ;; THE LONG ARM (U2 step 3)
+                                              (d-lng-of t)
+                                              (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
                       2 -1 0))))
 
 (defn d-t1-door
@@ -4564,20 +4562,42 @@
    handle), tag 0 the scalar boxed once (d-box-local, under the ^:unboxed claim's refusal); an any result the handle
    whatever the tag. The site noted as its record's typed-call row -> [form mt]"
   [cx node env sig fi noff]
-  (let [mb (cx-mb cx) ps (nth sig 0) r (nth sig 1) lp (lsym (jw/w5-typed-park mb env sig))
+  (let [mb (cx-mb cx) ps (nth sig 0) r (nth sig 1) pi (jw/w5-typed-park mb env sig) lp (lsym pi)
+        door? (jw/w5-door-typed-fits? node sig)   ;; read before the arguments: a door inside them saves and restores
+        dvt (jw/w5-door-vt)
         args (cu/form-range (count ps)
                             (fn [i] (let [t (nth ps i) a (jw/call-arg node i)]
                                       (cond (= t "long") (d-emit-rung cx a env 0xF2)
                                             (= t "double") (d-emit-rung cx a env 0xF3)
                                             :else (d-host-operand cx a env)))))
         tc (cu/dsl-list* 'wasm/typed-call (cu/form-concat (cu/dsl-list3 lp fi sig) (cu/form-conj args noff)))
-        form (if (or (= r "long") (= r "double"))
-               (cu/dsl-list6 'wasm/if :- :i32 tc
-                             (cu/dsl-list2 'wasm/i32-wrap-i64 (if (= r "double") (cu/dsl-list2 'wasm/i64-reinterpret-f64 lp) lp))
-                             (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
-               (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
+        hd (cu/dsl-list2 'wasm/i32-wrap-i64 (if (= r "double") (cu/dsl-list2 'wasm/i64-reinterpret-f64 lp) lp))
+        form (cond
+               ;; THE DOOR (step 5b): the handle is x's form; the call itself goes to the door (d-door-x) as its `if`'s test
+               door? (do (jw/w5-door-site! node dvt [sig pi tc]) hd)
+               (or (= r "long") (= r "double"))
+               (cu/dsl-list6 'wasm/if :- :i32 tc hd (d-box-local cx lp (if (= r "long") 0xF2 0xF3)))
+               :else (cu/dsl-list3 'wasm/do (cu/dsl-list2 'wasm/drop tc) lp))]
     (jw/w5-typed-call-note! (nth (jw/w5-typed-calls-of mb) 3) (jw/uni-callee-name node) sig)
     (cu/pair form host-type)))
+
+(defn d-door-x
+  "jw/w5-emit-door-x / w5-emit-door-x-end (THE TYPED CALL AT A DOOR, U2 step 5b): x boxed into the derived i32 scratch
+   l<ti>, then door (the door's own test and arms over it) — `(wasm/do (wasm/set! t x) door)`. When x itself reached the
+   typed site in door mode, that site gave the handle as x's form and left the call to the door:
+   `(wasm/if :- vt <the call> (wasm/do (wasm/set! t <the handle>) door) <tag 0: the payload raw, a long into the double
+   door converted>)`. The callee runs once"
+  [cx x env vt ti door]
+  (let [t (lsym ti)
+        old (jw/w5-door-begin! x vt)
+        xf (cu/pair-form (d-emit-as-boxed cx x env host-type))
+        tp (jw/w5-door-end! old)
+        body (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t xf) door)]
+    (if (nil? tp)
+      body
+      (let [lp (lsym (nth tp 1)) r (nth (nth tp 0) 1)]
+        (cu/dsl-list6 'wasm/if :- (if (= vt 0x7c) :f64 :i64) (nth tp 2) body
+                      (if (and (= vt 0x7c) (= r "long")) (cu/dsl-list2 'wasm/f64-convert-i64 lp) lp))))))
 
 ;; skeleton of jw/w5-emit-uni-call — arms gap until ported (vs/toolchain/dsl-skeleton.py)
 (defn d-emit-uni-call
