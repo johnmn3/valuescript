@@ -1846,3 +1846,55 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   - Recommendation, for the coordinator: keep eve's hash under the standing ruling. Name it in §2.1 as a deliberate
     difference from the JVM. Restate `hash-is-clojures` to pin what both schemes promise, `(= (hash 1) (hash 1N))` and
     `(not= (hash 1) (hash 1.0))`, with eve's values for the five cases. The test file is unchanged until that is ruled.
+
+### N.6 item 1, 2026-12-12 (begun 3:56 AM ET): the corpus rewrite by §2.6, written on `ts/unit-n-n4`, NOT BUILT
+
+The thirteen corpus files are the compiler itself, so nothing here can run until the L2 probe pair. Each file is
+rewritten to answer the same under the marker and without it. The markers and the declares stay until item 2. Every
+edit below is static reading against the census rows
+(`docs/receipts/2026-12-11-unit-n-census-n3/corpus.rows.tsv`); the one run is the SHA-256 probe.
+
+- **Batch 44** (`118a03808`, 4:06 AM ET):
+  - `runtime_abi.vs`: the 14 funcidx marks `(bit-or idx 0)` are now `(int idx)`.
+  - `backend.vs`: `numstr-value`'s byte read and `(jw/w5-env-get env (int node))`.
+  - `macros.vs`: `-even?` reads the low bit.
+  - `analyzer_scope.vs`: `byte-subs` where the index is a `string-length` or a byte scan; `(int i)` for the three index
+    truncations.
+  - `ir.vs`: the SHA-256 that names CIDs, over two shift helpers (`-ir-i32`, `-ir-u32`) that are ToInt32 and `>>> 0` in
+    both models.
+  - `reader.vs`: `vs-parse-digits` (a long) for the digit folds, `long` where a radix or `\u` value is an integer, and
+    `byte-subs` / `byte-count` in the `#inst` parser.
+
+  MEASURED: `ir.vs`'s rewritten functions, run as a program on 95a011ef (9:01:49 – 9:03:48 UTC), match `sha256sum` on
+  "abc", on the bytes 0–199 and on the empty input.
+- **Batch 45:**
+  - `wasm_builder.vs`:
+    - `wasm-buffer-f64-bits`' two truncations are `long`.
+    - The 15 index forms `(bit-or (+ k 0.0) 0)` are `(int k)`.
+    - The word writes (`-wasm-buffer-slab-byte`, `-slab-patch`, `-word-put-byte`) read the word back as a signed i32 by
+      `(bit-shift-right (bit-shift-left x 32) 32)`.
+    - `wasm-buffer-sleb` takes its operand as a signed i32 and `wasm-buffer-uleb` as an unsigned one, by the same shift
+      pair.
+
+    A shift by 32 is a shift by 0 in a 32-bit word, so each pair is a no-op under the marker and the wrap without it.
+  - `encode.vs`:
+    - `quot` for the five `(bit-or (/ a b) 0)`.
+    - `lit-type`'s integer test is `(and (integer? n) (>= n -2147483648) (<= n 2147483647))`. Under the marker, `(= n
+      (bit-or n 0))` was false for a double (`=` keeps Clojure's long/double split) and for a long past i32.
+    - `vs.core/byte-count` / `byte-subs` wherever the string's index is a byte index: `name!`, `hexf-of-text`,
+      `f64-of-text`, `dec-limbs`, `sleb-hex!`, the `i64-const` arm, and the `od-*` byte-string layer (`bcat`, `ascii`,
+      `name-bytes`, `section`, `od-init-bytes!`).
+
+      The layer's strings hold bytes 128–255 that are not UTF-8, so char `count` and `subs` would read them wrong.
+- **Found, for the L2 change list: a long stored in a frame's int slot.** The emitter's `frame-set-slot-int` arm
+  (`jit_wasm.vs:15763`, twin `backend.vs:4544`) stores a value plainly only when its static machine type is i32. Any
+  other value goes through `r.ss` with `w6-emit-host-operand-unboxed`. That function unboxes an INT32 block alone
+  (tag -791621423, `backend.vs:4122`).
+  - Once the marker drops, every corpus frame that calls a `vs.core/num-*` row is a rung frame, and its bit ops are rung
+    longs (`w5-rung-bit-mt`). A long boxes as `mk_lng` boxes it: an INT32 block when it fits, else a FLOAT64 block
+    (`eve_core.vs:12-15`).
+  - So a word past the i32 range would be stored as its box's OFFSET. That is why batch 45 wraps every word write.
+  - The same arm costs speed. The byte writer's word stores were plain i32 stores; a rung long reads BOXED in value
+    position (`w5-value-mt`, the `w5-rung-type?` arm), so each store would box and take the custody leg.
+  - Recommendation: one emitter arm in both twins. `frame-set-slot-int` of a rung long lowers to `i32.wrap_i64` and a
+    plain store, as wasm's instruction would. This goes in L2's change list beside item 3. Not written yet.

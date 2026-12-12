@@ -85,13 +85,13 @@
                                                                        ;; 2^1074 itself is not a double (2^1024 is
                                                                        ;; Infinity); a·2^1022 is an exact normal < 1,
                                                                        ;; then ·2^52 an integer
-          m-hi (bit-or (* m (wasm-buffer-pow2 -32)) 0)                          ;; the high 20 mantissa bits (ToInt32 truncates);
+          m-hi (long (* m (wasm-buffer-pow2 -32)))                              ;; the high 20 mantissa bits (`long` truncates);
                                                                        ;; m · 2^-32, exact (not `/`: the compiled `/`
                                                                        ;; reads m, an f64 ≈ 2^52, through the int
                                                                        ;; unbox, which overflows)
           m-lo (- m (* m-hi (wasm-buffer-pow2 32)))                             ;; the low 32, in [0, 2^32)
           hi (bit-or (bit-or (if neg -2147483648 0) (bit-shift-left biased 20)) m-hi)
-          lo (bit-or (if (>= m-lo (wasm-buffer-pow2 31)) (- m-lo (wasm-buffer-pow2 32)) m-lo) 0)]
+          lo (long (if (>= m-lo (wasm-buffer-pow2 31)) (- m-lo (wasm-buffer-pow2 32)) m-lo))]   ;; an integral double in [-2^31, 2^31)
       [lo hi])))
 
 ;; ══ THE SLAB BYTE STORE ═══════════════════════════════════════════════════════
@@ -155,7 +155,7 @@
 (defn -wasm-buffer-zero-slots [blk n]
   (loop [i 0]
     (when (< i n)
-      (frame-set-slot-int blk (bit-or (+ i 0.0) 0) 0)   ;; the index form (see -wasm-buffer-slab-chunk)
+      (frame-set-slot-int blk (int i) 0)   ;; the index form (see -wasm-buffer-slab-chunk)
       (recur (inc i))))
   blk)
 ;; wasm-buf-new — a fresh mb record, every slot nil (the boot driver's compile
@@ -166,11 +166,11 @@
 ;; byte k (0..3) of word w
 (defn -wasm-buffer-word-byte [w k] (bit-and (bit-shift-right w (* 8 k)) 0xff))
 ;; word w with byte k replaced by b: clear the byte arithmetically (no bit-not),
-;; then add the shifted byte — exact in int32 (a byte-3 write lands in
-;; [-2^31, 2^31) as the i32 store wraps it)
+;; then add the shifted byte, the word read back as a signed i32 by the shift pair
+;; (-wasm-buffer-slab-byte's note: a byte-3 write leaves the i32 range in 64 bits)
 (defn -wasm-buffer-word-put-byte [w k b]
   (let [sh (* 8 k)]
-    (+ (- w (bit-and w (bit-shift-left 0xff sh))) (bit-shift-left (bit-and b 0xff) sh))))
+    (bit-shift-right (bit-shift-left (+ (- w (bit-and w (bit-shift-left 0xff sh))) (bit-shift-left (bit-and b 0xff) sh)) 32) 32)))
 ;; the chunk holding byte index i, minted on demand; the table doubled when i's
 ;; chunk index is past its cap (the only writer of slot 0)
 (defn -wasm-buffer-slab-chunk [mb i]
@@ -186,28 +186,29 @@
             (let [ncap (loop [c cap]
                          (if (> c ci) c (recur (* c 2))))
                   nt (-wasm-buffer-zero-slots (frame-create -WBCT-TK ncap) ncap)]
-              ;; every frame index below takes the NUMERIC form `(bit-or (+ x 0.0) 0)`. The compiled emitter keeps
+              ;; every frame index below takes the form `(int x)`. Under the old marker the compiled emitter kept
               ;; this grow path's loop counter as a BOXED f64, and its frame-op index coercion reads one box kind
-              ;; (INT32), so without the form the box ADDRESS would become the slot index — a wild copy once the
-              ;; buffer passes 8 chunks. The form truncates to an int (as jit_wasm.vs -acc-nth does); a raw index
-              ;; is unchanged by it.
+              ;; (INT32), so without a truncation the box ADDRESS would become the slot index — a wild copy once the
+              ;; buffer passes 8 chunks; the marked form was `(bit-or (+ x 0.0) 0)`, which Clojure refuses (bit ops take
+              ;; no double). In one number model the counter is a long, and `(int x)` is its i32 (type-system unit N,
+              ;; UN §2.6); a raw index is unchanged by it.
               (loop [k 0]
                 (when (< k cap)
-                  (frame-set-slot-offset nt (bit-or (+ k 0.0) 0)
+                  (frame-set-slot-offset nt (int k)
                                          (frame-slot-offset t1
-                                                            (bit-or (+ k 0.0) 0)))
+                                                            (int k)))
                   (recur (inc k))))
               (frame-set-slot-offset mb 0 nt)
               nt)
             t1)
-        c0 (frame-slot-offset t (bit-or (+ ci 0.0) 0))]
+        c0 (frame-slot-offset t (int ci))]
     ;; chunk 0 is minted at 64 words (256 B) and doubles while it is not whole — its words copied, the outgrown block
     ;; freed at once (vs.core/rt-wb-chunk-free: the buffer's own block, no one else holds it); every later chunk is
     ;; whole (2,048 words). program_runtime.vs $wb_chunk grows it by the same rule. MEASURED before: a tiny defn's
     ;; 444-B module took one 10,240-B block. NOT zeroed: every byte is written before it is read.
     (if (-wasm-buffer-absent? c0)
       (let [c (frame-create -WBCH-TK (if (= ci 0) 64 2048))]
-        (frame-set-slot-offset t (bit-or (+ ci 0.0) 0) c)
+        (frame-set-slot-offset t (int ci) c)
         c)
       (if (= ci 0)
         (let [n (frame-count c0)
@@ -220,8 +221,8 @@
                   c (frame-create -WBCH-TK m)]
               (loop [k 0]
                 (when (< k n)
-                  (frame-set-slot-int c (bit-or (+ k 0.0) 0)
-                                      (frame-slot-int c0 (bit-or (+ k 0.0) 0)))
+                  (frame-set-slot-int c (int k)
+                                      (frame-slot-int c0 (int k)))
                   (recur (inc k))))
               (frame-set-slot-offset t 0 c)
               (vs.core/rt-wb-chunk-free c0)
@@ -236,11 +237,15 @@
         c   (-wasm-buffer-slab-chunk mb len)
         j   (bit-and len 8191)
         w   (bit-shift-right j 2)]
-    ;; byte k of the word replaced by i32 bit ops written at the store (no call): the value's static type is i32, so a
-    ;; scoped emitter stores the word plain, without the custody leg (U1.1; a call to a sibling defn types as an offset)
+    ;; byte k of the word replaced by bit ops written at the store (no call): the value's static type is i32, so a
+    ;; scoped emitter stores the word plain, without the custody leg (U1.1; a call to a sibling defn types as an offset).
+    ;; The word is read back as a signed i32 by the shift pair `(bit-shift-right (bit-shift-left x 32) 32)`: a byte-3
+    ;; write of b >= 128 over a non-negative word sets bit 31, which a 64-bit `bit-or` leaves a long past 2^31 - 1
+    ;; (type-system unit N: one number model; under the old marker the 32-bit ops wrapped it, and the shift pair is
+    ;; that wrap in both models — a shift by 32 is a shift by 0 in a 32-bit word)
     (let [sh (bit-shift-left (bit-and j 3) 3)
           old (frame-slot-int c w)]
-      (frame-set-slot-int c w (bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-and b 255) sh))))
+      (frame-set-slot-int c w (bit-shift-right (bit-shift-left (bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-and b 255) sh)) 32) 32)))
     (frame-set-slot-int mb 1 (+ len 1))
     nil))
 (defn -wasm-buffer-slab-len [mb] (frame-slot-int mb 1))
@@ -252,11 +257,15 @@
   (let [c (-wasm-buffer-slab-chunk-at mb i)
         j (bit-and i 8191)
         w (bit-shift-right j 2)]
-    ;; byte k of the word replaced by i32 bit ops written at the store (no call): the value's static type is i32, so a
-    ;; scoped emitter stores the word plain, without the custody leg (U1.1; a call to a sibling defn types as an offset)
+    ;; byte k of the word replaced by bit ops written at the store (no call): the value's static type is i32, so a
+    ;; scoped emitter stores the word plain, without the custody leg (U1.1; a call to a sibling defn types as an offset).
+    ;; The word is read back as a signed i32 by the shift pair `(bit-shift-right (bit-shift-left x 32) 32)`: a byte-3
+    ;; write of b >= 128 over a non-negative word sets bit 31, which a 64-bit `bit-or` leaves a long past 2^31 - 1
+    ;; (type-system unit N: one number model; under the old marker the 32-bit ops wrapped it, and the shift pair is
+    ;; that wrap in both models — a shift by 32 is a shift by 0 in a 32-bit word)
     (let [sh (bit-shift-left (bit-and j 3) 3)
           old (frame-slot-int c w)]
-      (frame-set-slot-int c w (bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-and b 255) sh))))
+      (frame-set-slot-int c w (bit-shift-right (bit-shift-left (bit-or (bit-and old (bit-xor -1 (bit-shift-left 255 sh))) (bit-shift-left (bit-and b 255) sh)) 32) 32)))
     nil))
 ;; the contiguous copy-out: 'WBU8' · 1+ceil(len/4) slots @16 · slot 0 = len · the
 ;; bytes from slot 1 (whole words copied; the tail past len is stale, never read)
@@ -295,8 +304,8 @@
 ;; (assoc (if (nil? m) {} m) k v) into record slot si: overwrite in place, else
 ;; append (the block doubled when full); the record slot is rewritten
 (defn wasm-buffer-map-put [mb si k v]                              ;; index form on si / t: see -wasm-buffer-slab-chunk
-  (let [m0 (frame-slot-offset mb (bit-or (+ si 0.0) 0))
-        m  (if (-wasm-buffer-absent? m0) (let [m (-wasm-buffer-map-new 4)] (frame-set-slot-offset mb (bit-or (+ si 0.0) 0) m) m) m0)
+  (let [m0 (frame-slot-offset mb (int si))
+        m  (if (-wasm-buffer-absent? m0) (let [m (-wasm-buffer-map-new 4)] (frame-set-slot-offset mb (int si) m) m) m0)
         j  (wasm-buffer-map-find m k)]
     (if (>= j 0)
       (frame-set-slot-int m (+ 2 (* 2 j)) v)
@@ -306,9 +315,9 @@
                   (let [nm (-wasm-buffer-map-new (+ 1 (* 2 n)))]
                     (loop [t 0]
                       (when (<= t (* 2 n))
-                        (frame-set-slot-int nm (bit-or (+ t 0.0) 0) (frame-slot-int m (bit-or (+ t 0.0) 0)))
+                        (frame-set-slot-int nm (int t) (frame-slot-int m (int t)))
                         (recur (inc t))))
-                    (frame-set-slot-offset mb (bit-or (+ si 0.0) 0) nm)
+                    (frame-set-slot-offset mb (int si) nm)
                     nm)
                   m)]
         (frame-set-slot-int m2 (+ 1 (* 2 n)) k)
@@ -329,8 +338,8 @@
           false)))))
 ;; (conj (if (nil? s) #{} s) k) into record slot si
 (defn wasm-buffer-set-add [mb si k]                                ;; index form on si / t: see -wasm-buffer-slab-chunk
-  (let [s0 (frame-slot-offset mb (bit-or (+ si 0.0) 0))
-        s  (if (-wasm-buffer-absent? s0) (let [s (-wasm-buffer-set-new 4)] (frame-set-slot-offset mb (bit-or (+ si 0.0) 0) s) s) s0)]
+  (let [s0 (frame-slot-offset mb (int si))
+        s  (if (-wasm-buffer-absent? s0) (let [s (-wasm-buffer-set-new 4)] (frame-set-slot-offset mb (int si) s) s) s0)]
     (when (not (wasm-buffer-set-has s k))
       (let [n   (frame-slot-int s 0)
             cap (frame-count s)
@@ -338,9 +347,9 @@
                   (let [ns (-wasm-buffer-set-new (* 2 (+ n 1)))]
                     (loop [t 0]
                       (when (<= t n)
-                        (frame-set-slot-int ns (bit-or (+ t 0.0) 0) (frame-slot-int s (bit-or (+ t 0.0) 0)))
+                        (frame-set-slot-int ns (int t) (frame-slot-int s (int t)))
                         (recur (inc t))))
-                    (frame-set-slot-offset mb (bit-or (+ si 0.0) 0) ns)
+                    (frame-set-slot-offset mb (int si) ns)
                     ns)
                   s)]
         (frame-set-slot-int s2 (+ 1 n) k)
@@ -408,7 +417,7 @@
 ;; wasm-buffer-uleb — unsigned LEB128 of a non-negative i32 (1..5 bytes).
 ;; 7-bit groups, low first. Unsigned shift.
 (defn wasm-buffer-uleb [mb n]
-  (loop [n n]
+  (loop [n (unsigned-bit-shift-right (bit-shift-left n 32) 32)]   ;; n's low 32 bits, unsigned (a no-op in 32 bits)
     (let [b    (bit-and n 0x7f)
           more (unsigned-bit-shift-right n 7)]
       (if (= more 0)
@@ -457,7 +466,7 @@
 ;; (0x40) CLEAR, or negative n=-1 with it SET. The 0x40 trap: never test
 ;; (bit-and b 0x40) as a truth value — compare to 0 explicitly.
 (defn wasm-buffer-sleb [mb n]
-  (loop [n n]
+  (loop [n (bit-shift-right (bit-shift-left n 32) 32)]   ;; n as a signed i32 (the word an i32.const holds; a no-op in 32 bits)
     (let [b    (bit-and n 0x7f)
           more (bit-shift-right n 7)
           sign-set (not= (bit-and b 0x40) 0)

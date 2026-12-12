@@ -65,7 +65,7 @@
    Not `.charCodeAt`: a member of a namespace the builder carries makes no interop call — the chain drops a member whose
    module calls one (toolchain/drophc.vs) for the template's copy, and the template has no copy of this namespace's"
   [mb s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (wb/wasm-buffer-uleb mb n)
     (loop [i 0]
       (when (< i n)
@@ -73,7 +73,7 @@
           (when (not (or (and (>= b 0x30) (<= b 0x39))
                          (and (>= b 0x41) (<= b 0x5a))
                          (and (>= b 0x61) (<= b 0x7a))))
-            (refuse! (str "a name character " (pr-str (subs s i (inc i))))))
+            (refuse! (str "a name character " (pr-str (vs.core/byte-subs s i (inc i))))))
           (wb/wasm-buffer-byte mb b))
         (recur (inc i))))))
 
@@ -372,7 +372,7 @@
 ;; ══ REGION types of forms (vs-to-wat's :type, for the hint a literal takes before it is written) ═════════════════════
 
 (defn- lit-type [n hint]                                 ;; vs.wasm.types/infer-numeric over a number
-  (if (nil? hint) (if (= n (bit-or n 0)) :i32 :f64) hint))   ;; integral: `integer?` trips in a member
+  (if (nil? hint) (if (and (integer? n) (>= n -2147483648) (<= n 2147483647)) :i32 :f64) hint))   ;; an integer in i32 range
 
 (defn ftype
   "the type vs-to-wat gives form under hint (nil for a form that pushes nothing)"
@@ -434,7 +434,7 @@
   "a hex float's text `0x<hex digits>p<signed decimal>` as wabt reads it: the digits' integer times 2^exponent (U4.4-S2:
    program_runtime's `0x1p63`; exact while the digits fit 53 bits)"
   [v]
-  (let [n (count v)
+  (let [n (vs.core/byte-count v)
         pe (loop [i 2] (if (or (>= i n) (= (vs.core/rt-str-byte-at v i) 112)) i (recur (inc i))))
         m (loop [i 2 m 0.0] (if (>= i pe) m
                                 (let [c (vs.core/rt-str-byte-at v i)]
@@ -455,8 +455,8 @@
       (cond (= v "nan") (- inf inf)
             (= v "inf") inf
             (= v "-inf") (* -1.0 inf)
-            (and (> (count v) 1) (= (subs v 0 1) "-")) (* -1.0 (f64-of-text (subs v 1)))   ;; -0 keeps its sign
-            (and (> (count v) 2) (= (vs.core/rt-str-byte-at v 1) 120)) (hexf-of-text v)       ;; "0x1p63" (U4.4-S2)
+            (and (> (vs.core/byte-count v) 1) (= (vs.core/byte-subs v 0 1) "-")) (* -1.0 (f64-of-text (vs.core/byte-subs v 1)))   ;; -0 keeps its sign
+            (and (> (vs.core/byte-count v) 2) (= (vs.core/rt-str-byte-at v 1) 120)) (hexf-of-text v)       ;; "0x1p63" (U4.4-S2)
             :else (rd/vs-parse-float v)))))
 
 (defn- dec-limbs
@@ -468,8 +468,8 @@
   ;; the digits end at the first byte that is none: `str` of a BigInt keeps its `N` (MEASURED in the builder: 0N
   ;; wrote 30, 1N 40, 32N 350 — the N read as a digit of value 30)
   (let [a (if (= (vs.core/rt-str-byte-at s 0) 45) 1 0)
-        n (loop [i a] (if (and (< i (count s)) (let [c (vs.core/rt-str-byte-at s i)] (and (>= c 48) (<= c 57)))) (recur (inc i)) i))
-        w (- n a) h (- w (* 4 (bit-or (/ w 4) 0)))]
+        n (loop [i a] (if (and (< i (vs.core/byte-count s)) (let [c (vs.core/rt-str-byte-at s i)] (and (>= c 48) (<= c 57)))) (recur (inc i)) i))
+        w (- n a) h (- w (* 4 (quot w 4)))]
     (loop [i a lim (if (= h 0) (+ a 4) (+ a h)) v 0 ac (cu/acc)]
       (cond (>= i n) (cu/acc-list (cu/acc+ ac v))
             (= i lim) (recur i (+ lim 4) 0 (cu/acc+ ac v))
@@ -482,7 +482,7 @@
     (loop [i 0 r 0 ac (cu/acc)]
       (if (>= i n)
         (cu/dsl-list2 (cu/acc-list ac) r)
-        (let [x (+ (* r 10000) (cu/form-nth ls i)) q (bit-or (/ x 128) 0)]
+        (let [x (+ (* r 10000) (cu/form-nth ls i)) q (quot x 128)]
           (recur (inc i) (- x (* q 128)) (cu/acc+ ac q)))))))
 
 (defn- limbs-zero? [ls] (cu/form-every? (fn [x] (= x 0)) ls))
@@ -525,7 +525,7 @@
   "the signed LEB128 of the i64 whose hex text is s (U4.4-S2: `(wasm/i64-const \"0x…\")`), seven bits at a time from
    bit 0, ending at the first group past which every bit equals the group's top bit"
   [st s]
-  (let [n (- (count s) 2)]
+  (let [n (- (vs.core/byte-count s) 2)]
     (loop [i 0]
       (let [b (loop [j 0 b 0] (if (< j 7) (recur (inc j) (bit-or b (bit-shift-left (hex-bit s n (+ i j)) j))) b))
             sg (hex-bit s n (+ i 6))
@@ -965,7 +965,7 @@
         (let [v (cu/form-nth form 1) v (if (js-string? v) v (str v))]
           (b! st 0x42)
           (cond (= (vs.core/rt-str-byte-at v 1) 120) (sleb-hex! st v)                     ;; "0x…"
-                (and (> (count v) 2) (= (vs.core/rt-str-byte-at v 2) 120)) (refuse! (str "wasm/i64-const " v))  ;; "-0x…"
+                (and (> (vs.core/byte-count v) 2) (= (vs.core/rt-str-byte-at v 2) 120)) (refuse! (str "wasm/i64-const " v))  ;; "-0x…"
                 :else (sleb-dec! st v))
           :i64)
         (= h 'wasm/memory-grow)                          ;; memory.grow 0 (0x40 0x00)
@@ -1218,11 +1218,11 @@
         dfn (cu/form-nth form ei)
         _ (when (not (and (head? dfn 'wasm/defn) (= (cu/form-nth dfn 1) 'entry))) (refuse! "the entry defn last"))
         pv (cu/form-nth dfn 3)
-        arity (bit-or (/ (cu/form-count pv) 3) 0)                ;; [l<i> :- :i32 …]
+        arity (quot (cu/form-count pv) 3)                ;; [l<i> :- :i32 …]
         body0 (cu/form-nth dfn 4)
         lets? (head? body0 'wasm/let)
         decls (if lets? (cu/form-nth body0 1) (cu/dsl-list0))
-        nl (bit-or (/ (cu/form-count decls) 4) 0)                ;; [l<k> :- <type> 0 …]
+        nl (quot (cu/form-count decls) 4)                ;; [l<k> :- <type> 0 …]
         lt (cu/form-concat (cu/form-repeat arity :i32) (cu/form-range nl (fn [i] (cu/form-nth decls (+ (* 4 i) 2)))))
         ln (cu/form-concat (cu/form-range arity (fn [i] (cu/form-nth pv (* 3 i)))) (cu/form-range nl (fn [i] (cu/form-nth decls (* 4 i)))))
         fs (cu/form-conj (cu/form-map (fn [r] (cu/form-nth r 0)) imps) 'entry)
@@ -1278,7 +1278,7 @@
   [pv]
   (let [n (cu/form-count pv)]
     (if (and (> n 1) (= (cu/form-nth pv 1) :-))
-      (cu/form-range (bit-or (/ n 3) 0) (fn [i] (cu/dsl-list2 (cu/form-nth pv (* 3 i)) (cu/form-nth pv (+ 2 (* 3 i))))))
+      (cu/form-range (quot n 3) (fn [i] (cu/dsl-list2 (cu/form-nth pv (* 3 i)) (cu/form-nth pv (+ 2 (* 3 i))))))
       (cu/form-map (fn [p] (cu/dsl-list2 p :i32)) pv))))
 
 (defn- klet-rows
@@ -1463,7 +1463,7 @@
 (defn- od-init-bytes! []
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0] (when (< b 256) (__vs-rt-strput t b (vs.core/rt-byte b)) (recur (inc b))))
-    (reset! od-byte-state [t (loop [b 0 v []] (if (< b 256) (recur (inc b) (conj v (subs t b (inc b)))) v))])))
+    (reset! od-byte-state [t (loop [b 0 v []] (if (< b 256) (recur (inc b) (conj v (vs.core/byte-subs t b (inc b)))) v))])))
 (defn- od-ensure-bytes! [] (when (nil? (deref od-byte-state)) (od-init-bytes!)))
 (defn- od-byte-str [b] (aget (second (deref od-byte-state)) b))
 (defn- od-put8 [buf p b] (__vs-rt-strput buf p (od-byte-str b)))
@@ -1548,15 +1548,15 @@
 (defn- vt [t0] (let [t (kwv t0)] (cond (= t :i32) 0x7f (= t :i64) 0x7e (= t :f32) 0x7d (= t :f64) 0x7c (= t :v128) 0x7b :else (throw (str "kernel-onedefn: value type " t)))))
 (defn- bcat "the byte strings of core vector parts, one after another, in one leaf" [parts]
   (let [n (count parts)
-        tot (loop [i 0 t 0] (if (< i n) (recur (inc i) (+ t (count (nth parts i)))) t))
+        tot (loop [i 0 t 0] (if (< i n) (recur (inc i) (+ t (vs.core/byte-count (nth parts i)))) t))
         out (od-leaf tot)]
     (loop [i 0 p 0] (if (< i n) (recur (inc i) (od-put-str out p (nth parts i))) out))))
 ;; a name's bytes by the kernel row (vs.core/rt-str-byte-at, encode.vs name!'s read): `.charCodeAt` is an interop call no
 ;; member makes — THE SESSION threw `charCodeAt` (MEASURED 2026-10-31, d5b8d09f)
-(defn- ascii [s] (let [n (count s) out (od-leaf n)] (loop [i 0] (when (< i n) (od-put8 out i (vs.core/rt-str-byte-at s i)) (recur (inc i)))) out))
-(defn- name-bytes [s] (bcat [(od-uleb (count s)) (ascii s)]))
+(defn- ascii [s] (let [n (vs.core/byte-count s) out (od-leaf n)] (loop [i 0] (when (< i n) (od-put8 out i (vs.core/rt-str-byte-at s i)) (recur (inc i)))) out))
+(defn- name-bytes [s] (bcat [(od-uleb (vs.core/byte-count s)) (ascii s)]))
 (defn- vec-bytes [items] (bcat (loop [i 0 v [(od-uleb (count items))]] (if (< i (count items)) (recur (inc i) (conj v (nth items i))) v))))
-(defn- section [id payload] (bcat [(od-byte-str id) (od-uleb (count payload)) payload]))
+(defn- section [id payload] (bcat [(od-byte-str id) (od-uleb (vs.core/byte-count payload)) payload]))
 (defn- vt-bytes [ts] (loop [i 0 v []] (if (< i (count ts)) (recur (inc i) (conj v (od-byte-str (vt (nth ts i))))) v)))
 (defn- functype "sig [ps r]: ps a core vector of value types, r one or nil" [sig]
   (let [r (nth sig 1)]
