@@ -1,11 +1,23 @@
 (ns js.Date
   "js.Date — JavaScript's Date (CLJSJ; docs/cljs-compat/design.md §5). A Date is a box holding its time value (epoch
    milliseconds). The program has no time zone (WASI gives none), so local time IS UTC: getHours answers getUTCHours,
-   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs." {:vs/lang true}
+   getTimezoneOffset 0 (recorded). Calendar fields come from Howard Hinnant's days <-> civil algorithms, in .vs. A
+   time value is a long (TimeClip truncates it) or NaN, so every field is computed over longs."
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
-(defn- fdiv [a b] (j/js-floor (/ a b)))
+(defn- fdiv
+  "floor division of two longs"
+  [a b]
+  (let [q (quot a b)] (if (and (not (zero? (rem a b))) (not= (neg? a) (neg? b))) (dec q) q)))
+
+(defn- finite? [x] (not (or (j/nan? x) (= x j/infinity) (= x (- 0 j/infinity)))))
+
+(defn time-clip
+  "JavaScript's TimeClip: NaN for a time value that is not finite or lies past 8.64e15 ms of the epoch, else the value
+   truncated to a long"
+  [t]
+  (if (or (not (finite? t)) (> (if (< t 0) (- 0 t) t) 8.64e15)) j/nan-value (long t)))
 
 (defn days->civil
   "[year month(1-12) day] of the day number z (days since 1970-01-01)"
@@ -34,9 +46,15 @@
     (+ (* era 146097) doe -719468)))
 
 (defn utc
-  "Date.UTC: the time value of the fields (month 0-based, as JavaScript's)"
+  "Date.UTC: the time value of the fields (month 0-based, as JavaScript's), each truncated to an integer; NaN when one
+   is not finite or lies past 9e15. The day number is computed over longs, the time value summed in doubles as
+   JavaScript's MakeDate does, then TimeClip."
   [y mo d h mi s ms]
-  (+ (* 86400000 (civil->days y (+ mo 1) d)) (* 3600000 h) (* 60000 mi) (* 1000 s) ms))
+  (let [fs [y mo d h mi s ms]]
+    (if (every? (fn [x] (and (finite? x) (<= (if (< x 0) (- 0 x) x) 9.0e15))) fs)
+      (let [[y mo d h mi s ms] (map long fs)]
+        (time-clip (+ (* 86400000.0 (civil->days y (+ mo 1) d)) (* 3600000.0 h) (* 60000.0 mi) (* 1000.0 s) (double ms))))
+      j/nan-value)))
 
 (defn fields
   "[year month(0-11) day hours minutes seconds ms weekday(0 Sunday)] of time value t"
@@ -69,7 +87,7 @@
         h (if t? (digits s 11 13) 0)
         mi (if t? (digits s 14 16) 0)
         sec (if (and t? (> n 16) (= (subs s 16 17) ":")) (digits s 17 19) 0)
-        msp (if (and t? (> n 19) (= (subs s 19 20) ".")) (let [e (loop [k 20] (if (and (< k n) (let [c (.charCodeAt s k)] (and (>= c 48) (<= c 57)))) (recur (inc k)) k))]
+        msp (if (and t? (> n 19) (= (subs s 19 20) ".")) (let [e (loop [k 20] (if (and (< k n) (let [c (int (nth s k))] (and (>= c 48) (<= c 57)))) (recur (inc k)) k))]
                                                           [(digits (str (subs s 20 e) "000") 0 3) e])
                 [0 (if (and t? (> n 16) (= (subs s 16 17) ":")) 19 (if t? 16 n))])
         rest-s (subs s (min n (nth msp 1)))
@@ -79,10 +97,10 @@
                   :else nil)]
     (if (or (nil? y) (nil? mo) (nil? d) (nil? h) (nil? mi) (nil? sec) (nil? (nth msp 0)) (nil? off))
       j/nan-value
-      (- (utc y (dec mo) d h mi sec (nth msp 0)) (* off 60000)))))
+      (time-clip (- (utc y (dec mo) d h mi sec (nth msp 0)) (* off 60000))))))
 
 (defn- t-of [dt] (j/get-prop dt "-time"))
-(defn make [t] (j/make-box "js.Date" [["-time" t]]))
+(defn make [t] (j/make-box "js.Date" [["-time" (time-clip t)]]))
 
 (defn- field [k] (fn [dt] (let [t (t-of dt)] (if (j/nan? t) t (nth (fields t) k)))))
 
@@ -93,7 +111,7 @@
    "getUTCFullYear" (field 0) "getUTCMonth" (field 1) "getUTCDate" (field 2) "getUTCHours" (field 3)
    "getUTCMinutes" (field 4) "getUTCSeconds" (field 5) "getUTCMilliseconds" (field 6) "getUTCDay" (field 7)
    "getTimezoneOffset" (fn [dt] 0)
-   "setTime" (fn [dt t] (j/set-prop! dt "-time" (j/to-number t)))
+   "setTime" (fn [dt t] (j/set-prop! dt "-time" (time-clip (j/to-number t))))
    "toISOString" (fn [dt] (let [t (t-of dt)] (if (j/nan? t) (j/throw-range-error! "Invalid time value") (iso-string t))))
    "toJSON" (fn [dt & _] (let [t (t-of dt)] (if (j/nan? t) nil (iso-string t))))
    "toString" (fn [dt] (let [t (t-of dt)] (if (j/nan? t) "Invalid Date" (iso-string t))))
