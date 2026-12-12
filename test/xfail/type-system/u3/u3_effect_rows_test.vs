@@ -230,6 +230,10 @@
         "(defn fso [fr i] (frame-slot-offset fr i))\n"
         "(defn fss [fr i v] (frame-set-slot-offset fr i v))\n"
         "(defn fmk [a] (let [b (frame-create 1 2)] (frame-set-slot-offset b 0 a) b))\n"
+        "(defn rfi [x] (ref-instance? x))\n"
+        "(defn pcnt [f] (polymorphic-count f))\n"
+        "(defn eofq [x] (eof-sentinel? x))\n"
+        "(defn sc3 [a b c] (string-concat-3 a b c))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -310,6 +314,12 @@
   (is (= ["effect 2 read-cell r:p0" "own 2 b,b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fso"))))
   (is (= ["effect 3 write-cell w:p0" "own 3 c,b,s -> alias:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fss"))))
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fmk"))))
+  ;; the ninth batch: bare intern-table leaves and heap-class tests, each a scalar of its argument, and a string
+  ;; concatenation, a new string of its operands' bytes
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/rfi"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pcnt"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/eofq"))))
+  (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc3"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

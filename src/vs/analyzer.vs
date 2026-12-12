@@ -8271,6 +8271,14 @@
 ;;     raw number out) · 28 — frame-set-slot-int / -offset / -string (an i32-store into the slot, the value held by the
 ;;     frame-store rule, the frame answered) · 6 — frame-create ($fcre: a new block, its header written, every slot nil)
 ;;     · 1 — frame-count (the header's count @+16).
+;; The ninth batch: names the corpus calls bare and no corpus file defines, intern-table leaves (intern.vs) and the
+;;     emitter's heap-class tests (jit_wasm.vs w5-intrinsic-callee?), so keyed bare, each declared from its lowering
+;;     in backend.vs: 1 — polymorphic-count (the form's count, the form-count arm), js-string? / quote-not-object? /
+;;     js-array? / quote-array? / reader-array? (type-key tests), object-or-form? (w6k is-object), ref-instance? (w6k
+;;     is-ref, the memory.size guard), cons-instance? / lazy-seq-instance? / eof-sentinel? / skip-sentinel? /
+;;     splice-marker? (heap-class tests), string-ends-with? (runtime_ends_with_p, a boolean), js-nan? (f64.ne of the
+;;     value with itself) · 6 — string-concat-3 (a right fold of runtime_str_flat: each step a fresh leaf of its
+;;     operands' bytes, a rope flattened into it).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8299,6 +8307,10 @@
         (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
         (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
         (= nm "type-byte") (= nm "frame-count")) 1
+    (or (= nm "polymorphic-count") (= nm "js-string?") (= nm "quote-not-object?") (= nm "js-array?")
+        (= nm "quote-array?") (= nm "reader-array?") (= nm "object-or-form?") (= nm "ref-instance?")
+        (= nm "cons-instance?") (= nm "lazy-seq-instance?") (= nm "eof-sentinel?") (= nm "skip-sentinel?")
+        (= nm "splice-marker?") (= nm "string-ends-with?") (= nm "js-nan?")) 1
     (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
         (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
         (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
@@ -8343,7 +8355,7 @@
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
         (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
         (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")
-        (= nm "frame-create")) 6
+        (= nm "frame-create") (= nm "string-concat-3")) 6
     (or (= nm "vs.core/rt-atom-peek") (= nm "frame-slot-offset") (= nm "frame-slot-string")) 12
     (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
