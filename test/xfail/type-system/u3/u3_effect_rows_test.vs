@@ -243,6 +243,9 @@
         "(defn sp [r p c] (vs.core/rt-strput r p c))\n"
         "(defn ks [m] (vs.core/__vs-hmKeysArm m))\n"
         "(defn rth [e] (vs.core/rt-rethrow e))\n"
+        "(defn ag [a i] (aget a i))\n"
+        "(defn isa [x] (js/Array.isArray x))\n"
+        "(defn kw [n s] (vs.reader-host/keyword n s))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -345,6 +348,10 @@
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ks"))))
   (is (= "effect 1 throw" (first (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/rth")))))
   (is (= [:shared] (:params (:own (an/eo-summary leaf-sums "u3.leaf/rth")))))
+  ;; the twelfth batch: a bare aget outside vs.core, a js/ head a ground row binds, a keyword built from its arguments
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ag"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/isa"))))
+  (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kw"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

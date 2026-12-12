@@ -8304,6 +8304,14 @@
 ;;     Not rows: js/kr.runtime_cas_BANG (a cell written, its third argument held, a boolean out: no class has that
 ;;     shape), rt-lzv and rt-afn (they realize a lazy seq: program code), rt-ns-of (the intern table),
 ;;     rt-str-char-at (a scalar or its third argument).
+;; The twelfth batch: the corpus's other js/ heads a ground row binds — 1 — js/Array.isArray (isarr: a tag test),
+;;     js/Number.isFinite, js/Number.isNaN, js/Object.is (a BOOL box), js/Math.trunc, js/Math.abs (a number: the
+;;     argument or a new one, as rt-int) — and macros.vs's: 1 — vs.form-runtime/isNumberForm (isnumf: a tag test) ·
+;;     2 — aget, bare (an intern.vs leaf whose ground row binds the bare spelling, aget1: an element or nil; the
+;;     vs.core/aget row holds in vs.core alone) · 6 — vs.reader-host/keyword (kw2: a new keyword block of its
+;;     arguments' bytes, nothing interned).
+;;     Not rows: vs.core/rt-reader-meta-form (rdmf reads the reader's meta table, slot 460, a cell this vocabulary
+;;     cannot name), vs.reader/keyword-ns (a reader.vs defn: step 5's transport).
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8382,6 +8390,10 @@
     (= nm "vs.core/rt-strput") 24
     (or (= nm "vs.core/rt-arr-kind!") (= nm "vs.core/rt-cons-mark!")) 28
     (= nm "vs.core/rt-rethrow") 30
+    (or (= nm "js/Array.isArray") (= nm "js/Number.isFinite") (= nm "js/Number.isNaN") (= nm "js/Object.is")
+        (= nm "js/Math.trunc") (= nm "js/Math.abs") (= nm "vs.form-runtime/isNumberForm")) 1
+    (= nm "aget") 2
+    (= nm "vs.reader-host/keyword") 6
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
