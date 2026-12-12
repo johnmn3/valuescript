@@ -58,7 +58,11 @@ kernel's `prog:vs.core/` export of that name, and a new class appears in the ros
 `rt-call1` / `-2` / `-3`. Expected before the run, from the scan's per-name counts of core.vs (receipt §14's run,
 13,902 unknown calls, 1,030 names): the 24 names account for 6,607 of those calls, so core.vs's unknown calls fall
 by up to that many when the file is scanned in its own namespace (the 43-row scans read it as `on.core`, where a
-bare `rt-nil` finds no `vs.core/` row; the before figure is re-measured as `vs.core`). Measured: §3 step 2.
+bare `rt-nil` finds no `vs.core/` row; the before figure is re-measured as `vs.core`). Measured in the dev-image
+session (receipt §17, 9:09:46–9:27:46 PM ET): 13,894 → 7,284, a fall of 6,610 — the bound ran low by three, since
+it counted only the 23 names in the printed top 30 (`rt-call3` was the 24th); entries holding `any` 2,730 → 2,622 of
+2,837, projecting "pure" 106 → 203; the three test files' 192 assertions pass. The section is analyzer.vs:7550-9551,
+so a line this spec cites past :7549 now sits 2,002 lines lower.
 
 ## 0. The unit
 
@@ -437,6 +441,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      Measured over analyzer.vs at `33b8180c6` (receipt §11 and §14), no roster → twelve rows → 43: calls read as an
      unknown callee 18,260 → 10,586 → 4,460; entries holding `any` 1,435 → 1,311 → 1,019 of 1,519; entries
      projecting "pure" 78 → 181 → 444. macros.vs, twelve → 43: unknown calls 848 → 175, `any` 607 → 435 of 633.
+     core.vs read in its own namespace, 43 → 67 (receipt §17): unknown calls 13,894 → 7,284, `any` 2,730 → 2,622
+     of 2,837, "pure" 106 → 203; the other three files move by two calls at most (macros.vs 175 → 173).
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
@@ -445,9 +451,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        landing, not this unit's.
      - names of a required namespace (`nsc-name`, `nsc-defs-has?`): read from records by step 5's transport.
      - reader.vs's cursor leaves, bound by ground rows as the builders are (`cursor-pos`, `cursor-peek-byte`,
-       `cursor-advance-byte`, `cursor-slice`, `reader-error!`: 234 of its 417) and core.vs's `rt-*` / `num-*` /
-       `prog-h-*` members (1,030 distinct names, 13,902 calls, none rostered: core.vs's entries hold `any` in 2,730
-       of 2,837). These are open rows; each is declared from its kernel port when it is, never from its name (a
+       `cursor-advance-byte`, `cursor-slice`, `reader-error!`: 234 of its 417), and core.vs's members past the 24
+       above (1,004 distinct names, 7,284 calls: `num-mul`, `rt-seqkind`, `rt-hof-len`, `rt-seqn`, `rt-accvec`, …;
+       core.vs's entries hold `any` in 2,622 of 2,837). These are open rows; each is declared from its kernel port when it is, never from its name (a
        cursor leaf moves its reader's position, and `reader-error!` throws).
 
      The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus

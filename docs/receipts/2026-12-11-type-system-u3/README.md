@@ -619,3 +619,94 @@ section's 210 records and so any probe pair from this branch. The session is boo
 there ships in a pair, which is the coordinator's to land (9b5183930c2, above); this branch carries no record and
 does not harvest analyzer.vs until the coordinator says that pair is landed. The merge 56be4a53352 stays.
 
+## 17. core.vs's kernel rows: 24 more, what they move
+
+The coordinator's 9:00 PM ET order holds the harvest of analyzer.vs until the `ses_span_ins` fix (9b5183930c2) is in
+a landed pair, so this is source only, checked in the dev-image session like §14 and §15. Unit 1's probe pair is not
+landed (origin/ts/unit-1 is `06cee238505`, its step 2, at 9:04 PM ET), so steps 4–11 wait; this is the open row §3
+step 2 named ("core.vs's `rt-*` / `num-*` / `prog-h-*` members … each declared from its kernel port").
+
+**Where the names come from.** core.vs declares its `rt-*` names (`(declare … rt-nil rt-nil?)`, core.vs:297) and
+defines none of them: each is the kernel's `prog:vs.core/` export of that spelling (626 such exports in
+program_runtime.vs). The 43-row scans read core.vs in a namespace named `on.core`, so a bare `rt-nil` there had no
+`vs.core/` spelling to fall back on; this run scans it as `vs.core` before and after the new rows.
+
+**What each row was declared from** (program_runtime.vs lines; a class is `eo-core-class`'s number):
+
+| class | names | the kernel body read |
+|---|---|---|
+| 1 | `rt-nil` | :30036 (f1100): answers 0, nil |
+| 1 | `rt-nil?`, `rt-map?`, `rt-truthy?`, `rt-str-byte?` | :29909, :29916, :30031 (`$ctruthy` :22776), :30157: `box_bool` of a read |
+| 1 | `rt-strlen`, `rt-vcount`, `rt-kstat-at` | :29925, :30751, :30991: `cbox_i32` of a length, a count, an i32 load |
+| 1 | `num-add`, `num-long` | `prog:vs.core/num-add/2` :4299 → `$n_arith` :3935 and `num-long/1` :4333 → `$n_icast` :4104: a number in every arm (an int, a long, a double, a big integer, a ratio, a decimal); core.vs's other arities (core.vs:5944-6031) fold the same row over their arguments |
+| 2 | `rt-seqat`, `rt-hof-at` | :29971, :30172 → `$seqat` :27987: the item of a vector, a list, a builder, a tuple or a struct |
+| 2 | `rt-struct-get` | :91466 → `$sst_at` :91468: the field, or a number boxed from it |
+| 4 | `rt-accpush` | :29980 → `$accpush` :20770; it drops `$accpush`'s answer and answers the builder |
+| 4 | `rt-vconj` | :29994 → `$vj!` :22759: `$vec_conj`, the metadata carried |
+| 4 | `rt-passoc` | :30470 → `$passoc` :25407: `assoc` on a map (nil makes one; a refused cast is partiality, §2.1) |
+| 6 | `rt-accnew`, `rt-map0`, `rt-vec0` | :29979 → `$accnew` :20759; :30415 → `$khm0` :21588; :30466 → `$vec_create` |
+| 6 | `rt-scat`, `rt-ssub` | :33461 → `$scat` :9123; :33557 → `$ssub` :22382 (`$txt1_slice` marks the new leaf from the old, it holds nothing of it) |
+| 17 | `rt-call1`, `rt-call2`, `rt-call3` | :30026-30029 → `$pcall<k>` :22784: a closure, an fn object, or a keyword / collection as a lookup, called with the others |
+
+Class 17 is `apply`'s code in `eo-class-call`: the fn argument is read by `eo-fnarg!` with each argument or a part of
+it (`eo-all-of`), which holds what `$pcall<k>` hands it. Not rows: `rt-var-find` (:31410, `vars/vr-find-str`: the var
+table, a cell §2.1 has no name for), `num-equals` (:28153: its date arm calls the `" vs-jequiv"` hook through
+`$jhook2`, a callee the walk cannot read), `prog-h-throwable` (core.vs:16422, a `defn` below its first use: `any` by
+§2.1), and `aget`, `alength`, `i32`, `__vs-strConcat`, which have no `prog:` export.
+
+The rows and their pins are in `c532949d3` (pushed before this check finished, at the Stop hook's order, its message
+saying so); this section and `session-roster67.txt` are the check.
+
+**The session check** (`session-roster67.txt`; one fresh session, 9:09:46–9:27:46 PM ET, rc 0, 1,080 s, of which
+282.7 s compiled the merged tree's dev image's native module — the first session on this box since the merge
+`56be4a53352`; the section exactly as in the tree, lines 7550–9551, 213 forms, plus §10's shims):
+
+- effect rows 13 deftests / 153 assertions (14, 5, 6, 8, 6, 2, 38, 4, 36, 4, 22, 5, 3), ownership 6 / 30, the cell
+  map's `the-modi-state-is-local` 9: **192 passed, 0 failed**, no E row. modi's four lines are §10's, unchanged.
+- the eleven new assertions were written before the run and held as written:
+
+  | definition | lines |
+  |---|---|
+  | `(defn nil0 [] (vs.core/rt-nil))` | `effect 0 -` · `own 0 - -> scalar` |
+  | `(defn nilq [x] (vs.core/rt-nil? x))` | `effect 1 -` · `own 1 b -> scalar` |
+  | `(defn sum2 [a b] (vs.core/num-add a b))` | `effect 2 -` · `own 2 b,b -> scalar` |
+  | `(defn sat [v i] (vs.core/rt-seqat v 1 i))` | `effect 2 -` · `own 2 b,b -> alias:0.*` |
+  | `(defn put [m k v] (vs.core/rt-passoc m k v))` | `effect 3 alloc` · `own 3 c,c,c -> reuse:0` |
+  | `(defn cat2 [a b] (vs.core/rt-scat a b))` | `effect 2 alloc` · `own 2 b,b -> fresh` |
+  | `(defn call1 [f a] (vs.core/rt-call1 f a))` | `:latent` `#{0}`, no `:any` |
+  | `a-bare-core-leaf-reads-vs-cores-row` | a bare `rt-passoc` noted in `vs.core`: `effect 3 alloc` · `own 3 c,c,c -> reuse:0`; in `u3.elsewhere`, `:any` |
+
+**What they move** (the scans of §14, same inputs; core.vs is read as `vs.core` before and after the rows, in one
+session, the 43-row roster loaded for the first scan and the 67-row one for the second):
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" |
+|---|---|---|---|---|
+| core.vs as `vs.core`, 43 → 67 rows | 13,894 → **7,284** | 1,028 → 1,004 | 2,730 → **2,622** of 2,837 | 106 → **203** |
+| core.vs as `on.core` (§14's name), 67 rows | 13,902 (§14's figure) | 1,030 | 2,730 | 106 |
+| macros.vs, §14's run → this one | 175 → 173 | 77 → 75 | 435 → 435 of 633 | 197 → 197 |
+| analyzer.vs (33b8180c6) | 4,460 → 4,460 | 624 | 1,019 → 1,019 of 1,519 | 444 → 444 |
+| reader.vs, §14's run → this one | 417 → 417 | 91 | 77 → 77 of 115 | 24 → 24 |
+
+- **Against the expectation** (spec header, written before the run: "fall by up to 6,607"): core.vs fell by 6,610,
+  three more than the bound — the bound ran **low**. It counted the 23 names that sat in the printed top 30; the
+  24th, `rt-call3`, was not printed, and its calls are in the measured fall. All 24 names left the list (distinct
+  1,028 → 1,004). The fall is not attributed further name by name: the session prints the top 30 only, `i32` reads
+  94 after against 95 before, and the new readings walk what the unknown reading did not (a fn literal handed to
+  `rt-call<k>` is now inlined, `eo-fnarg!`), so the fall is a net figure.
+- In its own namespace core.vs reads 8 fewer unknown calls than as `on.core` with the same 43 rows (13,894 against
+  13,902); the difference was not attributed.
+- macros.vs names five new rows among the 30 `vs.core/rt-*` names it spells (`rt-hof-at`, `rt-map0` twice, `rt-scat`,
+  `rt-strlen`); which two calls left its count was not printed (its top 14 names are §14's, unchanged), and its and
+  reader.vs's before figures are §14's run, not a scan of this session.
+- The "top" column of the scan (an entry that is `any` alone, no cell, a shared result) fell 1,012 → 607 in core.vs.
+
+**Cost.** The scans took about twice §14's walls in this session (core.vs 46.9 s as `vs.core` against §14's 21.9 s
+as `on.core`, 45.1 s as `on.core` here; analyzer.vs 85.9 s / 85.3 s against 40.8 s; macros.vs 24.4 s against 11.8 s)
+on the merged tree's dev image. Whether the image or the box made the difference was not measured; §5's table stays
+§14's run.
+
+**Not done, and blocked.** Unchanged from §16: no record of the section is harvested (the coordinator's order until
+the `ses_span_ins` fix is in a landed pair); steps 4–11 wait for unit 1's probe pair. Open rows of step 2: reader.vs's
+cursor leaves (234 of its 417 unknown calls) need a reading this roster has no class for — a cursor's position read
+and moved as a cell of its first argument, and `reader-error!`'s throw — and core.vs's next names (`num-mul`,
+`rt-seqkind`, `rt-hof-len`, `rt-seqn`, `rt-accvec`, `rt-str?`, `rt-num`, …), each from its export when it is declared.
