@@ -756,3 +756,25 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - also found: masplit copies a multi-arity def's meta slot to each arm's def, so each arm's module carries `$meta`.
   D registers only a public name (not 0x01-led).
 - running: nothing.
+
+## 7:56 AM ET · ts/unit-n-n4 @ ab09d9157
+- **Read:** C 7:46 (D/E = (a), register at load; report the load cost on the probe pair; the narrowing is yes;
+  read back must equal what was written). Main has not moved (1a649fd6b) and does not carry Q-N1.
+- **Moved:**
+  - The .vs gate tool, toolchain/meta-strip-compare.vs, is committed (04576d45e, ab09d9157, tier 1 green).
+    - scripts/check-symbol-fence lists it: it reads record modules' Export sections, which are input objects.
+    - Its roots are read from the guest root, the working directory: an absolute /tmp path read as no directory.
+  - Tests on pair 95a011ef, with a scratch copy carrying the marker (the unmarked copy meets Q-N1's refusal at
+    System/exit on this pair):
+    - eager vs eager: PASS, 1,080 records, 0 differences, 1,080 stayed eager (127 s, compile included).
+    - The tree with one pos byte changed: "DIFFER vs.wasm.encode/b%21 pos differs".
+    - Both lazy runs then trip at the first lazy record (RUN-TRIP vs.core/byte-subs, inside the strip). Fixing
+      that now.
+  - E under (a) needs no new kernel row. vs.core/rt-var-find (f1165, vars/vr-find-str) already answers a
+    registry row's value for a name, or nil. The program driver's value store (`name · call $entry · call d.s`)
+    stores a function's answer under a leaf. So the L2 row by name is rt-var-find, an existing row.
+  - A neighbour of the ruled key: rt-meta-strkey (f1167) keys string metadata as 0x01"mt:"+text. No namespace name
+    begins with ':', so 0x01"mt"+ns/name cannot collide with it.
+- **Next:** fix the strip's byte-subs trip; then D (boot.vs export walk: "$meta" gives an entry whose store leaf is
+  0x01"mt"+name, interned with kernel/string_intern) and E (core.vs prog-h-var-meta); then L2's change list.
+- **Blocked:** none. Measuring A+B+D+E needs the probe pair, after L2's list.
