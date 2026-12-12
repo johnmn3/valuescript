@@ -700,9 +700,9 @@ compiled; its brackets balance, and that is all that was checked.
   allocation rows of a literal F with no reduced call.
 
 **Step 2, legality from effect rows (§2.5): written 2026-12-11, unbuilt** (the same instruction as step 6's). It calls
-unit 3's `row-of`, which is on `ts/unit-3` (`c532949d3`) and not on this branch: the name resolves when unit 3 lands
-on main and main is merged here, and a probe pair built before that fails on it. In unit 3's tree `row-of` is defined
-before F1's gates (its section opens at its line 7550, `f1-step-pure?` is at 9705), so no `declare` is written.
+unit 3's `row-of`. That has been on this branch since ts/unit-3 `a6bd5c1aa` was merged, 2026-12-11 11:05 PM ET, on
+the coordinator's ruling, without waiting for unit 3's landing. `row-of` is defined at analyzer.vs 9681, before F1's
+gates (`f1-step-pure?` is at 10011), and its caller is at 10045, so no `declare` is written.
 
 - THE STAGE ROWS (`analyzer.vs`, after `f1-step-pure?`): `pl-legal [kinds gs F locals ns]` answers `[rule nil nil]`
   or `[nil i row]`: rule 2 (`"silent-stages"`, every stage's row within `#{:alloc}`), rule 3
@@ -799,8 +799,12 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
   reads `ty-summary` for a var, as step 4 does, so c-map (`m` let-bound) stays red until unit 1 §7 Q4 is settled.
   Laws: one `:law/entry-elide` for each reader of the entry, with premise `[:borrowed-read g i]` for a literal and
   `[:core-read g]` for core's read fn.
-- Unresolved on this branch until unit 3 lands: `param-use` (U3's, at 9525 of `c532949d3`, before `f1-step-pure?`; no
-  `declare`, since a `declare` after the defn would publish nil over it).
+- `param-use` is unit 3's. ts/unit-3 `a6bd5c1aa` was merged here 2026-12-11 11:05 PM ET, on the coordinator's
+  ruling. param-use is defined at analyzer.vs 9703, and its one caller, `pl-kv-reader?`, is at 10912. No `declare` is
+  written, since a `declare` after the defn would publish nil over it.
+- Unit 3's `a6bd5c1aa` also binds a destructured name as a part of the value, not the whole. That came from u5's
+  report, made by reading the code: before it, `(fn [[k x]] x)` answered `:escapes`, so no destructured site took the
+  map read. Unit 3 marks the fix not yet checked; it pins the case in its own test.
 - Should turn on the probe pair: `u5_map_entries_test.vs` m-destr, m-val, m-key-filter and m-step (no MapEntry). The
   m-into-entries negative is left as written: `identity` is no reader, so it gets no mark and no arm. Also
   `u5_certificate_test.vs` c-map's `:law/entry-elide`, but not its `:map-kv`, which needs the type (above).
@@ -831,7 +835,8 @@ change: the arm calls `vs.core/rt-map-reduce-kv` in mode 0 (program_runtime.vs 9
   `:law/thread-last`. Explain mode keeps `[s CHAIN]` in `pl-letsrc` while the rewritten let is walked, and
   `pl-holds?` (identity, not equality) picks the site that holds that CHAIN. The flag reaches `pl-laws` as the second
   element of `pl-ir`'s `ss`, now `[sink-source let-chain]`, which keeps both functions at eight parameters.
-- Unresolved on this branch until unit 3 lands: `own-of`.
+- `own-of` is unit 3's, on this branch since the `a6bd5c1aa` merge (2026-12-11 11:05 PM ET). It is defined at
+  analyzer.vs 9687; its caller, `pl-let-source`, is at 12114.
 - Should turn on the probe pair: `u5_legality_test.vs` an-escaping-lazy-seq-stays-lazy (its four reads are the
   library's, as written) and `u5_certificate_test.vs` an-escaping-source-is-refused.
 
@@ -880,8 +885,10 @@ landing.
   - `pipeline-lines` answers a record's lines for unit 7's checker. `read-record` still steps over them.
   - `toolchain/records.py` is not updated, as unit 1 §2.6 decides for its line.
 - Before any probe pair: the real compile now builds every site's description, which calls unit 1's `ty-summary` and
-  unit 3's `row-of` / `own-of` / `param-use`. Units 1 (§2.3) and 3 must therefore be on the branch first. The corpus's
-  unresolved-callee gate would refuse the link otherwise. The cost of describing every site, in the by-form build's
+  unit 3's `row-of` / `own-of` / `param-use`. Units 1 (§2.3) and 3 must therefore be on the branch first. Unit 3 is
+  on it: `a6bd5c1aa` was merged 2026-12-11 11:05 PM ET. Unit 1's merge waits for toby's commit of the step-5 env
+  contracts, `ty-summary` and `ty-slot-types` answering nil / Any (the coordinator's ruling, out/u5.md 11:05 PM ET).
+  The corpus's unresolved-callee gate would refuse the link otherwise. The cost of describing every site, in the by-form build's
   compile time, is a measurement for the probe pair, not an estimate made here.
 - Green: unit 7's record check (TS-U5.6), not a VS test.
 

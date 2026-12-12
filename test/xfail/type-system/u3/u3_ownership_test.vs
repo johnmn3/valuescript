@@ -5,9 +5,11 @@
    result fresh, a reuse or an alias of a parameter, a scalar or shared — inferred per definition and solved to a fixed
    point over a recursive group; each let / loop binding is classed :local, :read-sink or :shared from those summaries
    (ESC's three classes, analyzer.vs:6378-6398, made interprocedural). The negatives are the plan's: captured by a
-   closure, stored in an atom, passed to an unseen callee — each :shared. Red today: eo-infer-source, eo-summary,
-   eo-binding-classes, own-of and param-use do not exist; ESC classes a let only by walking its own form and inlining
-   unit defns to depth 4."
+   closure, stored in an atom, passed to an unseen callee — each :shared. Red today: the shipped pair was linked
+   before the U3 section of analyzer.vs existed, so `vs test` resolves none of eo-infer-source, eo-summary,
+   eo-binding-classes, own-of and param-use; every deftest here passes with the section loaded into the dev-image
+   session (docs/receipts/2026-12-11-type-system-u3 §10). ESC still classes a let only by walking its own form and
+   inlining unit defns to depth 4: its reading the classes is step 8."
   (:require [vs.analyzer :as an]
             [clojure.test :refer [deftest is testing]]))
 
@@ -78,6 +80,13 @@
     (is (= :borrowed-read (an/param-use (rd "(fn [e] (+ (key e) (val e)))") 0)))
     (is (= :escapes (an/param-use (rd "(fn [e] (reset! u3.own/reg e))") 0)))
     (is (= :escapes (an/param-use (rd "(fn [e] (fn [] e))") 0)))
+    ;; u5's report (11:05 PM ET): a destructured name is a part of the argument, so returning it borrows; the
+    ;; pattern's own :as name is the argument itself and a vector pattern's rest a view that holds it, so either escapes
+    (is (= :borrowed-read (an/param-use (rd "(fn [[k x]] x)") 0)))
+    (is (= :borrowed-read (an/param-use (rd "(fn [{:keys [a]}] a)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [[k x :as all]] all)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [{:keys [a] :as m}] m)") 0)))
+    (is (= :escapes (an/param-use (rd "(fn [[k & r]] r)") 0)))
     (is (= :owned (an/own-of (rd "[1 2 3]") {:locals [] :ns nil :classes {}})) "a literal is fresh")
     (is (= :shared (an/own-of (rd "m") {:locals ["m"] :ns nil :classes {"m" :shared}}))
         "a read of a shared binding")))

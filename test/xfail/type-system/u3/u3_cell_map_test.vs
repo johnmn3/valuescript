@@ -3,14 +3,17 @@
 (ns ts-u3-cell-map-test
   "Unit 3's done bar (docs/type-system/U3-effects-ownership.md §0, §3 step 8): modi's map of volatiles, as modi writes
    it (src/engine/emit-c/modc-vs/modi.vs: the state built by a constructor, `F (assoc (new-fn …) :writes …)` at :939,
-   threaded through helpers and a large step fn at :731), classes :local and leaves the heap — THE CONSTRUCTOR SEEN
-   makes the init a literal, THE STATE VECTOR threads its cells through each borrowing helper's instance, and ESC's
-   existing passes do the rest. Also past ESC's reach: a helper holding a loop / recur, a chain six deep, a recursive
+   threaded through helpers and a large step fn at :731), classes :local and its cells' collections are built in
+   place — THE CONSTRUCTOR SEEN makes the init a literal, and THE OWNED CELL makes each cell whose every write is a
+   linear update hold a transient, in the frame and in each borrowing helper's instance (U3 §3 step 8; THE STATE
+   VECTOR this docstring first named was measured at 18 times the blocks, docs/receipts/2026-12-11-type-system-u3
+   §3, and is not built; no assertion below changed). Also past ESC's reach: a helper holding a loop / recur, a chain six deep, a recursive
    helper. The frame-local rows ESC already holds (q-vol, the cell map: escape_analysis_test's own pins) must keep.
    NEGATIVE: state captured by a closure, stored in an atom, passed to an unseen callee, or read by a catch keeps its
    cells, and every shape answers Clojure's. A with-redefs of a helper reaches the site (zh-guard's fallback). Red
    today: ESC's THE CELL MAP takes only a map literal (analyzer.vs:6583) and THE SEEN CALLEE inlines only recur-free
-   unit defns to depth 4 (:6464, :6520); eo-binding-classes does not exist."
+   unit defns to depth 4 (:6464, :6520); eo-binding-classes is in analyzer.vs's U3 section, which the shipped pair does
+   not carry (the-modi-state-is-local passes with the section loaded into the dev-image session, receipt §10)."
   (:require [vs.analyzer :as an]
             [clojure.test :refer [deftest is testing]]))
 

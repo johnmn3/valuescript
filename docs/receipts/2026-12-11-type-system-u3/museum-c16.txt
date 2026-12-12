@@ -1,0 +1,22 @@
+Fri Dec 11 14:51:47 EST 2026
+ 19:51:47 up 32 min,  0 user,  load average: 0.84, 1.34, 1.29
+== atom_counter 100000
+[49950000 50000]
+#museum units 100000 allocs 17 ns 979792
+== atom_counter 1000000
+[499500000 500000]
+#museum units 1000000 allocs 17 ns 9251464
+== atom_map_accum 50000
+[101 1249975000 12353715]
+#museum units 50000 allocs 493527 ns 253815943
+== atom_map_accum 500000
+[101 124999750000 1237675735]
+#museum units 500000 allocs 4993067 ns 2571158984
+== atom_vec_conj 100000
+[3002 1499712705 343864]
+#museum units 100000 allocs 102527 ns 29432306
+== atom_vec_conj 1000000
+[30003 15001530003 288810]
+#museum units 1000000 allocs 1024951 ns 301172145
+Fri Dec 11 14:54:21 EST 2026
+rc=0

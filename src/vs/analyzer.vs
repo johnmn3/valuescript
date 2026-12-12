@@ -7588,6 +7588,2145 @@
         nil)
       nil)
     nil))
+;; ══ EFFECTS AND OWNERSHIP (U3) ═════════════════════════════════════════════════════════════════════════════════════
+;; docs/type-system/U3-effects-ownership.md §2. Every definition gets, per arity, an EFFECT ROW — its labels over
+;; alloc / read-cell / write-cell / throw / io / spawn / any, the cells it reaches through a parameter or a var, the
+;; parameters it calls — and an OWNERSHIP SUMMARY — each fixed parameter borrowed, consumed or shared, the result
+;; fresh, a reuse or an alias of a parameter, a scalar or shared. Both are inferred from the source form, callee
+;; summaries read from this compile's table (eo-table), and written as the two record lines of §2.5.
+;;
+;; WHAT THIS IS AND IS NOT (CLAUDE.md, the memory model): a summary is a static account of what THE TALLY's writer
+;; rules already do at run time — which holds a call takes, which it lets go, which block it answers. It frees
+;; nothing, counts nothing and scans nothing; a client (L21, ZH, ESC) reads it where it read a shape before, and each
+;; client's own rule still decides what is rewritten.
+;;
+;; THE MODEL. A frame is one arity's body. Every value in it is described by where it comes from: a ROOT (a
+;; parameter, a block the frame built — a literal, a constructor's result, a cell — a var, or an unknown) and the
+;; PATH from that root (keyword steps, "@" a cell's content, "*" an element). A use of a value is a read, a hold (it
+;; is stored in another root's value), a flow into the frame's result, or an escape. Holds are edges between roots;
+;; when the body is read, results and escapes follow the edges to a fixed point, and each root's two levels — the
+;; whole value's and its parts' — are the answer: a parameter's mode, a let binding's class, whether a cell the
+;; frame built ever left it (if not, its reads and writes are masked: PLAN §6, "the unshared atom is a cell whose
+;; effect row stays in its frame").
+;;
+;; The analyzer is single-threaded at compile time (f1-mode's note), so the frame's state is plain atoms, reset per
+;; frame. Internal values are ints, strings and vectors of them; keywords, sets and maps appear only in what the
+;; public functions answer (eo-summary's shape, §2.1 / §2.2).
+;; lu-mentions? is L21's (defined below, with the last-use pass)
+(declare eo-walk eo-body eo-call eo-core-call eo-class-call eo-closure! eo-inline-fn eo-struct eo-hof-call lu-mentions?)
+
+;; VS_OWN=0 turns every U3 rewrite off (the passes run as before); read once a process, as zh-on?
+(def eo-mode (atom 0))
+(defn eo-on? []
+  (let [m (deref eo-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_OWN") "0"))]
+        (reset! eo-mode (if b 2 1))
+        b)
+      (= m 2))))
+;; VS_OWN_TRACE=1: each summary noted, as its two record lines
+(def eo-trace-on (atom 0))
+(defn eo-trace? []
+  (let [m (deref eo-trace-on)]
+    (if (= m 0) (let [b (= (System/getenv "VS_OWN_TRACE") "1")] (reset! eo-trace-on (if b 2 1)) b) (= m 2))))
+(defn eo-trace! [what] (if (eo-trace?) (println (str "VS_OWN_TRACE " what)) nil))
+
+;; ── small helpers over vectors and strings (no host method: THE LINK's DROP_HC rule) ──
+(defn eo-has? [bits b] (not (= (bit-and bits b) 0)))
+(defn eo-vhas? [v x]
+  (let [n (count v)] (loop [i 0] (if (< i n) (if (= (nth v i) x) true (recur (+ i 1))) false))))
+(defn eo-vadd [v x] (if (eo-vhas? v x) v (conj v x)))
+(defn eo-split [s sep]   ;; s cut at each one-character sep (cljs-dots' loop)
+  (let [n (string-length s)]
+    (loop [i 0 from 0 out []]
+      (cond (= i n) (conj out (subs s from n))
+            (= (subs s i (+ i 1)) sep) (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
+            :else (recur (+ i 1) from out)))))
+(defn eo-digit [c]
+  (cond (= c "0") 0 (= c "1") 1 (= c "2") 2 (= c "3") 3 (= c "4") 4 (= c "5") 5 (= c "6") 6 (= c "7") 7 (= c "8") 8
+        (= c "9") 9 :else -1))
+(defn eo-int [s]   ;; a decimal string's value, -1 when s is not one
+  (let [n (string-length s)]
+    (if (= n 0)
+      -1
+      (loop [i 0 v 0]
+        (if (< i n)
+          (let [d (eo-digit (subs s i (+ i 1)))] (if (< d 0) -1 (recur (+ i 1) (+ (* v 10) d))))
+          v)))))
+;; a before b by bytes. The bytes are read through a reader cursor that never moves, as wm-cursor reads a module's
+;; (the analyzer's string vocabulary carries no char-code reader): -1 past the end.
+(defn eo-bytes [s] (vs.reader/make-reader s nil))
+(defn eo-byte [rd i] (vs.reader/cursor-peek-byte rd i))
+(defn eo-str<? [a b]
+  (let [ra (eo-bytes a)
+        rb (eo-bytes b)]
+    (loop [i 0]
+      (let [x (eo-byte ra i)
+            y (eo-byte rb i)]
+        (cond (< x 0) (not (< y 0))
+              (< y 0) false
+              (< (- x y) 0) true
+              (< (- y x) 0) false
+              :else (recur (+ i 1)))))))
+(defn eo-sorted-add [v s]   ;; v sorted by bytes; s put in once
+  (if (eo-vhas? v s)
+    v
+    (let [n (count v)]
+      (loop [i 0 out [] put false]
+        (if (< i n)
+          (let [x (nth v i)]
+            (if (if put false (eo-str<? s x))
+              (recur (+ i 1) (conj (conj out s) x) true)
+              (recur (+ i 1) (conj out x) put)))
+          (if put out (conj out s)))))))
+
+;; ── the labels: a bit each, written in §2.5's canonical order ──
+;; 1 alloc · 2 read-cell · 4 write-cell · 8 throw · 16 io · 32 spawn · 64 any. Inside a frame two more bits say that a
+;; cell label has an effect whose target the row cannot name: 128 a read, 256 a write. A row that carries a cell label
+;; and no entry of that kind is read back as such (eo-unt?), so the bits are never written.
+(defn eo-label-name [i]
+  (cond (= i 0) "alloc" (= i 1) "read-cell" (= i 2) "write-cell" (= i 3) "throw" (= i 4) "io" (= i 5) "spawn"
+        :else "any"))
+(defn eo-label-bit [i] (cond (= i 0) 1 (= i 1) 2 (= i 2) 4 (= i 3) 8 (= i 4) 16 (= i 5) 32 :else 64))
+(defn eo-labels-text [bits]
+  (loop [i 0 s ""]
+    (if (< i 7)
+      (recur (+ i 1)
+             (if (eo-has? bits (eo-label-bit i)) (if (= s "") (eo-label-name i) (str s "," (eo-label-name i))) s))
+      (if (= s "") "-" s))))
+(defn eo-labels-bits [s]   ;; "-" | "alloc,io" → bits; a name this unit does not know (a unit-4 capability) is io
+  (if (= s "-")
+    0
+    (let [v (eo-split s ",")]
+      (loop [i 0 b 0]
+        (if (< i (count v))
+          (let [x (nth v i)]
+            (recur (+ i 1)
+                   (bit-or b (loop [k 0] (if (< k 7) (if (= x (eo-label-name k)) (eo-label-bit k) (recur (+ k 1))) 16)))))
+          b)))))
+
+;; ── this compile's table ──
+;; 64 buckets by the qualified name's length, each a vector of entries, newest last (f1-verdicts' rule: the newest note
+;; decides). A definition's note is: a boundary [q -1], then either a kind [q -2 "dyn"|"cell"|"val"] or one entry an
+;; arity [q n rest? labels cells latent modes result] — labels the bits, cells the sorted §2.5 strings, latent a bit a
+;; parameter index, modes a vector of 0 borrowed / 1 consumed / 2 shared, result §2.5's text. A lookup walks back from
+;; the newest and stops at q's boundary, so a redefinition never answers an older definition's arity.
+(def eo-table (atom nil))
+(defn eo-bucket [q] (let [n (string-length q)] (if (< n 63) n 63)))
+(defn eo-table-push! [e]
+  (let [t (deref eo-table)
+        t (if (nil? t) (loop [i 0 v []] (if (< i 64) (recur (+ i 1) (conj v [])) v)) t)
+        b (eo-bucket (nth e 0))]
+    (reset! eo-table (assoc t b (conj (nth t b) e)))
+    nil))
+(defn eo-sum-find [q argc]   ;; the entry of q's newest definition serving argc arguments, nil when none
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (let [n (nth e 1)]
+                  (cond (= n -1) nil
+                        (= n -2) (recur (- i 1))
+                        (if (nth e 2) (not (< argc n)) (= argc n)) e
+                        :else (recur (- i 1))))
+                (recur (- i 1))))))))))
+(defn eo-kind-find [q]   ;; "dyn" | "cell" | "val" of q's newest definition, nil when it has none (a fn, or unknown)
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (cond (= (nth e 1) -1) nil
+                      (= (nth e 1) -2) (nth e 2)
+                      :else (recur (- i 1)))
+                (recur (- i 1))))))))))
+(defn eo-entries-of [q]   ;; the arity entries of q's newest definition, oldest first
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      []
+      (let [b (nth t (eo-bucket q))
+            from (loop [i (- (count b) 1)]
+                   (if (< i 0) 0 (let [e (nth b i)] (if (if (= (nth e 0) q) (= (nth e 1) -1) false) i (recur (- i 1))))))]
+        (loop [i from out []]
+          (if (< i (count b))
+            (let [e (nth b i)]
+              (recur (+ i 1) (if (if (= (nth e 0) q) (not (< (nth e 1) 0)) false) (conj out e) out)))
+            out))))))
+(defn eo-unt? [e bit]   ;; does entry e carry the cell label `bit` (2 a read, 4 a write) with no target the row names
+  (if (eo-has? (nth e 3) bit)
+    (let [cs (nth e 4)
+          pre (if (= bit 2) "r:" "w:")]
+      (loop [i 0] (if (< i (count cs)) (if (string-starts-with? (nth cs i) pre) false (recur (+ i 1))) true)))
+    false))
+
+;; ── the frame ──
+;; Roots, by index: eo-rk the kind (0 a parameter, 1 a block the frame built, 2 a var, 3 unknown: a free symbol or a
+;; value some callee answered), eo-rn its name (a parameter's index, a var's qualified name, a free symbol's), eo-rm
+;; the WHOLE value's level and eo-rp its PARTS' (0 stays in the frame, 1 flows into the result, 2 escapes), eo-rf
+;; flags (1 a cell the frame made · 2 updated · 4 its children are no longer its literal's · 8 a cell reached through
+;; it was written · 32 read as a cell · 64 written as a cell), eo-rh the roots that hold it whole and eo-rph those that hold a part of it, eo-rch a map
+;; literal's cells [key child …].
+;; A root the frame builds is the root of its SITE: eo-site counts the sites in walk order and eo-sites maps each to
+;; its root, so a loop body walked again (its variables' values joined) meets the roots it made the first time.
+(def eo-ns (atom nil))
+(def eo-rk (atom nil))
+(def eo-rn (atom nil))
+(def eo-rm (atom nil))
+(def eo-rp (atom nil))
+(def eo-rf (atom nil))
+(def eo-rh (atom nil))
+(def eo-rph (atom nil))
+(def eo-rch (atom nil))
+(def eo-site (atom 0))
+(def eo-sites (atom nil))
+(def eo-lab (atom 0))
+(def eo-cells (atom nil))
+(def eo-lat (atom 0))
+(def eo-fuel (atom 0))          ;; walk steps left for this definition; at 0 the definition gets no summary
+(def eo-binds (atom nil))       ;; [name value …] of every let / loop binding walked, for the classes
+(def eo-self (atom nil))        ;; the qualified name being inferred, and its current entries (the fixed point's iterate)
+(def eo-self-ents (atom nil))
+(def eo-self-used (atom false))
+(def eo-loops (atom nil))       ;; what a recur reaches, innermost last: [kind args] — 0 the definition's own arity (a self
+                                ;; tail call), 1 a loop (its recur arguments, joined a position), 2 a fn literal's body
+(def eo-free (atom false))      ;; eo-effect-of-form: a free symbol's cell is an entry ([:free "name"], §2.1)
+(def eo-watch (atom nil))       ;; eo-binding-classes: the definition whose bindings are read, and their [name class …]
+(def eo-watch-out (atom nil))
+(def eo-depth (atom 0))         ;; macro expansions and fn values entered, bounded
+
+(defn eo-frame-reset! []
+  (reset! eo-rk []) (reset! eo-rn []) (reset! eo-rm []) (reset! eo-rp []) (reset! eo-rf [])
+  (reset! eo-rh []) (reset! eo-rph []) (reset! eo-rch [])
+  (reset! eo-site 0) (reset! eo-sites [])
+  (reset! eo-lab 0) (reset! eo-cells []) (reset! eo-lat 0)
+  (reset! eo-binds []) (reset! eo-loops []) (reset! eo-depth 0)
+  nil)
+(defn eo-root-make! [kind name]
+  (let [id (count (deref eo-rk))]
+    (reset! eo-rk (conj (deref eo-rk) kind))
+    (reset! eo-rn (conj (deref eo-rn) name))
+    (reset! eo-rm (conj (deref eo-rm) 0))
+    (reset! eo-rp (conj (deref eo-rp) 0))
+    (reset! eo-rf (conj (deref eo-rf) 0))
+    (reset! eo-rh (conj (deref eo-rh) []))
+    (reset! eo-rph (conj (deref eo-rph) []))
+    (reset! eo-rch (conj (deref eo-rch) []))
+    id))
+(defn eo-site-root! [kind]   ;; the root of the next site
+  (let [k (deref eo-site)
+        ss (deref eo-sites)]
+    (reset! eo-site (+ k 1))
+    (if (< k (count ss))
+      (nth ss k)
+      (let [id (eo-root-make! kind nil)]
+        (reset! eo-sites (conj ss id))
+        id))))
+(defn eo-named-root! [kind name]   ;; a var's or a free symbol's root: one a name
+  (let [ks (deref eo-rk)
+        ns (deref eo-rn)
+        n (count ks)
+        hit (loop [i 0] (if (< i n) (if (if (= (nth ks i) kind) (= (nth ns i) name) false) i (recur (+ i 1))) -1))]
+    (if (< hit 0) (eo-root-make! kind name) hit)))
+(defn eo-m! [r v] (if (< (nth (deref eo-rm) r) v) (reset! eo-rm (assoc (deref eo-rm) r v)) nil))
+(defn eo-p! [r v] (if (< (nth (deref eo-rp) r) v) (reset! eo-rp (assoc (deref eo-rp) r v)) nil))
+(defn eo-flag! [r b]
+  (let [f (nth (deref eo-rf) r)] (if (eo-has? f b) nil (reset! eo-rf (assoc (deref eo-rf) r (bit-or f b))))))
+(defn eo-flag? [r b] (eo-has? (nth (deref eo-rf) r) b))
+(defn eo-label! [b] (reset! eo-lab (bit-or (deref eo-lab) b)) nil)
+
+;; ── values ──
+;; A value is a vector of alternatives (an `if`'s two arms, a loop variable's turns); an alternative is [tag root
+;; path]: 1 a scalar or a constant; 3 the root's value, or the part of it at `path`; 4 the root's value updated (conj,
+;; assoc: unique exactly when the root's was); 5 unknown. A path is its steps joined by "." — "" the whole value, "?" a
+;; part the row cannot name. The empty vector is no value: the form never answers (a throw, a recur).
+(def eo-none [])
+(def eo-scalar [[1 -1 ""]])
+(def eo-unknown [[5 -1 ""]])
+(defn eo-of [r] [[3 r ""]])
+(defn eo-alt-in? [v t r p]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)]
+          (if (if (= (nth a 0) t) (if (= (nth a 1) r) (= (nth a 2) p) false) false) true (recur (+ i 1))))
+        false))))
+(defn eo-alt-add [v t r p] (if (eo-alt-in? v t r p) v (conj v [t r p])))
+(defn eo-join [a b]
+  (let [n (count b)]
+    (loop [i 0 v a]
+      (if (< i n) (let [x (nth b i)] (recur (+ i 1) (eo-alt-add v (nth x 0) (nth x 1) (nth x 2)))) v))))
+(defn eo-covers? [a b]   ;; does a hold every alternative of b
+  (let [n (count b)]
+    (loop [i 0]
+      (if (< i n)
+        (let [x (nth b i)] (if (eo-alt-in? a (nth x 0) (nth x 1) (nth x 2)) (recur (+ i 1)) false))
+        true))))
+(defn eo-path-steps [p] (if (= p "") [] (eo-split p ".")))
+(defn eo-path-add [p s]
+  (cond (= p "?") "?"
+        (= s "?") "?"
+        (= p "") s
+        (< 5 (count (eo-path-steps p))) "?"
+        :else (str p "." s)))
+(defn eo-whole? [a] (if (= (nth a 0) 4) true (if (= (nth a 0) 3) (= (nth a 2) "") false)))
+(defn eo-rooted? [a] (or (= (nth a 0) 3) (= (nth a 0) 4)))
+;; a use: the value flows into the frame's result (1) or escapes (2)
+(defn eo-fate! [v lvl]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)]
+          (if (eo-rooted? a) (if (eo-whole? a) (eo-m! (nth a 1) lvl) (eo-p! (nth a 1) lvl)) nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-escape! [v] (eo-fate! v 2))
+;; a use: the value is stored in root b's value
+(defn eo-hold! [v b]
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              r (nth a 1)]
+          (if (if (eo-rooted? a) (not (= r b)) false)
+            (if (eo-whole? a)
+              (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (assoc (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))
+              (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b)))))
+            nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-hold-parts! [v b]   ;; a part of the value (an element, a view's content) is stored in root b's value
+  (let [n (count v)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              r (nth a 1)]
+          (if (if (eo-rooted? a) (not (= r b)) false)
+            (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))
+            nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-rh-add! [r b]    ;; root b's value holds root r's, whole
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rh) r) b) nil (reset! eo-rh (assoc (deref eo-rh) r (conj (nth (deref eo-rh) r) b))))))
+(defn eo-rph-add! [r b]   ;; root b's value holds a part of root r's
+  (if (= r b) nil (if (eo-vhas? (nth (deref eo-rph) r) b) nil (reset! eo-rph (assoc (deref eo-rph) r (conj (nth (deref eo-rph) r) b))))))
+(defn eo-child-add! [r k c]
+  (if (= k "?")
+    nil
+    (let [ch (nth (deref eo-rch) r)
+          n (count ch)
+          hit (loop [i 0] (if (< (+ i 1) n) (if (= (nth ch i) k) true (recur (+ i 2))) false))]
+      (if hit nil (reset! eo-rch (assoc (deref eo-rch) r (conj (conj ch k) c)))))))
+(defn eo-child [r k]   ;; the cell a map literal's root keeps at key k, -1 when none (or the map was updated since)
+  (if (eo-flag? r 4)
+    -1
+    (let [ch (nth (deref eo-rch) r)
+          n (count ch)]
+      (loop [i 0] (if (< (+ i 1) n) (if (= (nth ch i) k) (nth ch (+ i 1)) (recur (+ i 2))) -1)))))
+(defn eo-ext [v step]   ;; the part of v one step in: a keyword's name, "@", "*", or "?"
+  (let [n (count v)]
+    (loop [i 0 out []]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)
+              p (nth a 2)]
+          (recur (+ i 1)
+                 (cond
+                   (= t 1) (eo-alt-add out 1 -1 "")
+                   (= t 5) (eo-alt-add out 5 -1 "")
+                   :else
+                     (let [c (if (if (= t 3) (= p "") false) (eo-child r step) -1)]
+                       (if (< c 0)
+                         (eo-alt-add out 3 r (if (= t 4) "?" (eo-path-add p step)))
+                         (eo-alt-add out 3 c ""))))))
+        out))))
+(defn eo-all-scalar? [v]
+  (let [n (count v)]
+    (if (= n 0) false (loop [i 0] (if (< i n) (if (= (nth (nth v i) 0) 1) (recur (+ i 1)) false) true)))))
+
+;; ── a cell read or written ──
+;; kind "r" | "w". A parameter's cell reached by keyword steps, a var's cell and a free symbol's are ENTRIES; a cell
+;; the frame built is noted on its root and decided when the frame is read (masked unless it escaped); any other
+;; target is the label alone, marked as having no entry.
+(defn eo-key-path? [p]   ;; is p keyword steps only (§2.5 target)
+  (if (= p "?")
+    false
+    (let [s (eo-path-steps p)]
+      (loop [i 0] (if (< i (count s)) (if (or (= (nth s i) "@") (= (nth s i) "*")) false (recur (+ i 1))) true)))))
+(defn eo-cell-entry! [kind text] (reset! eo-cells (eo-sorted-add (deref eo-cells) (str kind ":" text))) nil)
+(defn eo-cell-unt! [kind] (eo-label! (if (= kind "r") 130 260)))
+(defn eo-cell! [v kind]
+  (let [n (count v)
+        bit (if (= kind "r") 2 4)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)
+              p (nth a 2)]
+          (cond
+            (= t 1) nil
+            (= t 3)
+              (let [k (nth (deref eo-rk) r)]
+                (cond
+                  (= k 0) (if (eo-key-path? p)
+                            (do (eo-label! bit) (eo-cell-entry! kind (str "p" (nth (deref eo-rn) r) (if (= p "") "" (str "." p)))))
+                            (eo-cell-unt! kind))
+                  (= k 2) (if (= p "")
+                            (do (eo-label! bit) (eo-cell-entry! kind (str "g:" (nth (deref eo-rn) r))))
+                            (eo-cell-unt! kind))
+                  (= k 1) (if (= p "")
+                            (eo-flag! r (if (= kind "r") 32 64))
+                            (do (if (= kind "w") (eo-flag! r 8) nil) (eo-cell-unt! kind)))
+                  :else (if (if (deref eo-free) (if (= p "") (not (nil? (nth (deref eo-rn) r))) false) false)
+                          (do (eo-label! bit) (eo-cell-entry! kind (str "f:" (nth (deref eo-rn) r))))
+                          (eo-cell-unt! kind))))
+            :else (eo-cell-unt! kind))
+          (recur (+ i 1)))
+        nil))))
+
+;; ── reading the frame: results and escapes follow the holds to a fixed point ──
+(defn eo-reach [r]
+  (let [m (nth (deref eo-rm) r)
+        p (nth (deref eo-rp) r)]
+    (if (< m p) p m)))
+(defn eo-settle-round! [n]   ;; one pass over the roots; true when a level rose
+  (loop [a 0 ch false]
+    (if (< a n)
+      (let [hs (nth (deref eo-rh) a)
+            ps (nth (deref eo-rph) a)
+            m0 (nth (deref eo-rm) a)
+            p0 (nth (deref eo-rp) a)
+            m1 (loop [i 0 m m0] (if (< i (count hs)) (let [x (eo-reach (nth hs i))] (recur (+ i 1) (if (< m x) x m))) m))
+            p1 (loop [i 0 p p0] (if (< i (count ps)) (let [x (eo-reach (nth ps i))] (recur (+ i 1) (if (< p x) x p))) p))
+            ;; a parameter whose PART escaped is shared: what a cell, a closure or an unknown callee keeps of it is
+            ;; no longer the caller's alone. A part that only flows into the result leaves it borrowed (§2.2).
+            m2 (if (if (= (nth (deref eo-rk) a) 0) (= p1 2) false) 2 m1)]
+        (if (< m0 m2) (eo-m! a m2) nil)
+        (if (< p0 p1) (eo-p! a p1) nil)
+        (recur (+ a 1) (if ch true (if (< m0 m2) true (< p0 p1)))))
+      ch)))
+(defn eo-settle! []
+  (let [n (count (deref eo-rk))]
+    (loop [round 0] (if (if (eo-settle-round! n) (< round 64) false) (recur (+ round 1)) nil))
+    ;; a cell the frame built that escaped — or the cell of a map literal that was updated after it was built, whose
+    ;; key may name another cell by then — is no masked cell: its reads and writes are effects with no entry
+    (loop [a 0]
+      (if (< a n)
+        (do (if (if (= (nth (deref eo-rk) a) 1) (= (nth (deref eo-rm) a) 2) false)
+              (do (if (eo-flag? a 32) (eo-cell-unt! "r") nil)
+                  (if (eo-flag? a 64) (eo-cell-unt! "w") nil))
+              nil)
+            (if (eo-flag? a 4)
+              (let [ch (nth (deref eo-rch) a)]
+                (loop [i 1]
+                  (if (< i (count ch))
+                    (let [c (nth ch i)]
+                      (if (eo-flag? c 32) (eo-cell-unt! "r") nil)
+                      (if (eo-flag? c 64) (eo-cell-unt! "w") nil)
+                      (recur (+ i 2)))
+                    nil)))
+              nil)
+            (recur (+ a 1)))
+        nil))))
+;; §2.2's result of one alternative, and the join of two ("" is no result yet, the join's identity)
+(defn eo-alt-text [a]
+  (let [t (nth a 0)
+        r (nth a 1)
+        p (nth a 2)]
+    (cond
+      (= t 1) "scalar"
+      (= t 5) "shared"
+      :else
+        (let [k (nth (deref eo-rk) r)]
+          (cond
+            (= k 0) (cond (= t 4) (str "reuse:" (nth (deref eo-rn) r))
+                          (= p "?") "shared"
+                          :else (str "alias:" (nth (deref eo-rn) r) (if (= p "") "" (str "." p))))
+            ;; a block the frame built is fresh when it is answered whole and nothing else took it
+            (= k 1) (if (if (if (= t 4) true (= p "")) (< (nth (deref eo-rm) r) 2) false) "fresh" "shared")
+            :else "shared")))))
+(defn eo-text-join [a b]
+  (cond (= a "") b
+        (= b "") a
+        (= a b) a
+        (if (string-starts-with? a "alias:") (= b (str "reuse:" (substring-from a 6))) false) b
+        (if (string-starts-with? b "alias:") (= a (str "reuse:" (substring-from b 6))) false) a
+        :else "shared"))
+(defn eo-result-text [v]
+  (let [n (count v)]
+    (loop [i 0 s ""] (if (< i n) (recur (+ i 1) (eo-text-join s (eo-alt-text (nth v i)))) s))))
+;; a let / loop binding's class (§2.3), read after the frame settled
+(defn eo-child-flag? [r b]   ;; does a cell of the map literal r carry flag b
+  (let [ch (nth (deref eo-rch) r)]
+    (loop [i 1] (if (< i (count ch)) (if (eo-flag? (nth ch i) b) true (recur (+ i 2))) false))))
+(defn eo-class-of [v]
+  (cond
+    (eo-all-scalar? v) "scalar"
+    (= (count v) 1)
+      (let [a (nth v 0)
+            r (nth a 1)]
+        (if (if (eo-whole? a) (= (nth (deref eo-rk) r) 1) false)
+          (cond (< 0 (nth (deref eo-rm) r)) "shared"
+                (eo-has? (nth (deref eo-rf) r) 75) "local"      ;; a cell, an update, a cell write on or through it
+                (eo-child-flag? r 66) "local"                   ;; a map of cells one of which is written
+                :else "read-sink")
+          "shared"))
+    :else "shared"))
+
+;; ── names ──
+(defn eo-env-get [env nm]   ;; env is [name value …], the newest binding last
+  (loop [i (- (count env) 2)] (if (< i 0) nil (if (= (nth env i) nm) (nth env (+ i 1)) (recur (- i 2))))))
+(defn eo-core? [h nm env]   ;; is the head h clojure.core's nm here (F1's SYMBOL CHECK), and no local of the frame
+  (if (reader-symbol? h)
+    (if (if (nil? (reader-symbol-ns h)) (nil? (eo-env-get env (reader-symbol-name h))) true)
+      (f1-core-head? h nm (f1-locals0) (deref eo-ns))
+      false)
+    false))
+(declare eo-core-class)
+(defn eo-sym [s env]
+  (let [nm (reader-symbol-name s)
+        sn (reader-symbol-ns s)
+        v (if (nil? sn) (eo-env-get env nm) nil)]
+    (if (nil? v)
+      (let [q (f1-qname s (deref eo-ns))]
+        (cond
+          (nil? q) (eo-of (eo-named-root! 3 (if (nil? sn) nm (str sn "/" nm))))
+          ;; a core fn read as a value is a constant; any other bare name is a free symbol
+          (string-starts-with? q "clojure.core/")
+            (let [cn (substring-from q 13)]
+              (if (if (< 0 (eo-core-class cn)) true (not (= (f1-core-verdict cn) "unknown")))
+                eo-scalar
+                (eo-of (eo-named-root! 3 cn))))
+          :else (eo-of (eo-named-root! 2 q))))
+      v)))
+(defn eo-key-step [k]   ;; a keyword's step: its name, or "?" for one the line grammar cannot carry
+  (if (reader-keyword? k)
+    (let [nm (.-name k)]
+      (if (or (= nm "") (= nm "@") (= nm "*") (= nm "?") (< 1 (count (eo-split nm "."))) (< 1 (count (eo-split nm "/")))
+              (< 1 (count (eo-split nm " "))))
+        "?"
+        nm))
+    "?"))
+;; env with the names of the binding pattern pat bound to v; rec?: a let / loop binding, noted for its class
+;; the name a destructuring pattern's own `:as` binds — the value itself — nil when it has none. A vector pattern's
+;; elements are read in order; a map pattern's as its key / value pairs, so a symbol key is never taken for one
+(defn eo-pat-as [pat]
+  (let [n (form-count pat)
+        step (if (form-map? pat) 2 1)]
+    (loop [i 0]
+      (if (< (+ i 1) n)
+        (let [k (form-nth pat i)
+              x (form-nth pat (+ i 1))]
+          (if (if (reader-keyword? k) (if (= (name k) "as") (reader-symbol? x) false) false)
+            (reader-symbol-name x)
+            (recur (+ i step))))
+        nil))))
+;; the name a vector pattern's `& name` binds — the rest, a view that holds the value (as `nthnext`'s, class 3) — nil
+;; when it has none
+(defn eo-pat-rest [pat]
+  (if (form-vector? pat)
+    (let [n (form-count pat)]
+      (loop [i 0]
+        (if (< (+ i 1) n)
+          (let [a (form-nth pat i)
+                x (form-nth pat (+ i 1))]
+            (if (if (reader-symbol? a) (if (= (reader-symbol-name a) "&") (reader-symbol? x) false) false)
+              (reader-symbol-name x)
+              (recur (+ i 1))))
+          nil)))
+    nil))
+(defn eo-bind [env pat v rec?]
+  (cond
+    (reader-symbol? pat)
+      (do (if rec? (reset! eo-binds (conj (conj (deref eo-binds) (reader-symbol-name pat)) v)) nil)
+          (conj (conj env (reader-symbol-name pat)) v))
+    (or (form-vector? pat) (form-map? pat))
+      ;; a destructured name is a part of the value (§2.2); the pattern's own `:as` name is the value itself, and a
+      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's 11:05 PM ET
+      ;; report every name was both, so `(fn [[k x]] x)` read its parameter as returned whole — consumed, not borrowed.)
+      (let [names (vs.macros/add-binding-locals pat (f1-locals0))
+            as (eo-pat-as pat)
+            rst (eo-pat-rest pat)
+            part (eo-ext v "?")
+            both (eo-join v part)
+            n (form-count names)]
+        (loop [i 0 e env]
+          (if (< i n)
+            (let [nm (form-nth names i)]
+              (recur (+ i 1) (conj (conj e nm) (cond (= nm as) v (= nm rst) both :else part))))
+            e)))
+    :else env))
+(defn eo-step! []   ;; one walk step; false when the definition's budget is spent
+  (let [k (deref eo-fuel)]
+    (reset! eo-fuel (- k 1))
+    (< 0 k)))
+
+;; ── the callee rosters ──
+;; clojure.core by class: 1 scalars in, a scalar out · 2 a part read · 3 a view or a copy (it holds its arguments) · 4 an
+;; update of argument 1 (the others are stored in it) · 5 a builder that stores its arguments · 6 a builder that only
+;; reads them · 7 I/O, a scalar out · 8 another thread · 9 calls its fn arguments (eo-hof-call) · 11 builds a fn from
+;; them · 12 deref · 13 reset! · 14 swap! · 15 identity · 16 a cell · 17 apply · 18 compare-and-set! · 20 I/O, a value
+;; out · 21 reduce · 22 an update through a fn · 0 not in the roster (vs.macros' purity roster decides, eo-core-call).
+(defn eo-core-class [nm]
+  (cond
+    (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "inc") (= nm "dec") (= nm "=") (= nm "==") (= nm "not=")
+        (= nm "<") (= nm ">") (= nm "<=") (= nm ">=") (= nm "zero?") (= nm "pos?") (= nm "neg?") (= nm "even?")
+        (= nm "odd?") (= nm "not") (= nm "nil?") (= nm "some?") (= nm "true?") (= nm "false?") (= nm "count")
+        (= nm "mod") (= nm "rem") (= nm "quot") (= nm "max") (= nm "min") (= nm "abs") (= nm "empty?")
+        (= nm "contains?") (= nm "identical?") (= nm "compare") (= nm "hash")) 1
+    (or (= nm "number?") (= nm "integer?") (= nm "int?") (= nm "pos-int?") (= nm "neg-int?") (= nm "nat-int?")
+        (= nm "float?") (= nm "double?") (= nm "string?") (= nm "keyword?") (= nm "symbol?") (= nm "boolean?")
+        (= nm "char?") (= nm "map?") (= nm "vector?") (= nm "set?") (= nm "seq?") (= nm "list?") (= nm "coll?")
+        (= nm "sequential?") (= nm "associative?") (= nm "counted?") (= nm "fn?") (= nm "ifn?") (= nm "volatile?")
+        (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-not") (= nm "bit-shift-left")
+        (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right") (= nm "bit-test") (= nm "int") (= nm "long")
+        (= nm "double") (= nm "num") (= nm "char") (= nm "boolean") (= nm "keyword") (= nm "unchecked-add")
+        (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc") (= nm "unchecked-dec")
+        (= nm "unchecked-negate") (= nm "parse-long") (= nm "parse-double") (= nm "parse-boolean")) 1
+    (or (= nm "first") (= nm "second") (= nm "last") (= nm "peek") (= nm "nth") (= nm "get") (= nm "ffirst")
+        (= nm "fnext") (= nm "key") (= nm "val") (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) 2
+    (or (= nm "seq") (= nm "rest") (= nm "next") (= nm "rseq") (= nm "butlast") (= nm "reverse") (= nm "vals")
+        (= nm "keys") (= nm "subvec") (= nm "take") (= nm "drop") (= nm "take-last") (= nm "drop-last")
+        (= nm "nthrest") (= nm "nthnext") (= nm "take-nth") (= nm "distinct") (= nm "dedupe") (= nm "flatten")
+        (= nm "interpose") (= nm "interleave") (= nm "concat") (= nm "partition") (= nm "partition-all")
+        (= nm "split-at") (= nm "zipmap") (= nm "frequencies") (= nm "select-keys") (= nm "set") (= nm "vec")
+        (= nm "cycle") (= nm "nnext")) 3
+    (or (= nm "conj") (= nm "assoc") (= nm "dissoc") (= nm "disj") (= nm "pop") (= nm "conj!") (= nm "assoc!")
+        (= nm "dissoc!") (= nm "disj!") (= nm "pop!") (= nm "merge") (= nm "persistent!") (= nm "transient")
+        (= nm "assoc-in")) 4
+    (or (= nm "vector") (= nm "list") (= nm "hash-map") (= nm "array-map") (= nm "hash-set") (= nm "sorted-map")
+        (= nm "sorted-set") (= nm "cons") (= nm "repeat") (= nm "list*") (= nm "ex-info")) 5
+    (or (= nm "str") (= nm "subs") (= nm "format") (= nm "pr-str") (= nm "prn-str") (= nm "print-str") (= nm "range")
+        (= nm "name") (= nm "namespace") (= nm "symbol") (= nm "re-find") (= nm "re-matches") (= nm "re-seq")
+        (= nm "re-pattern") (= nm "gensym") (= nm "empty")) 6
+    (or (= nm "println") (= nm "prn") (= nm "print") (= nm "pr") (= nm "printf") (= nm "newline") (= nm "flush")
+        (= nm "spit") (= nm "rand") (= nm "rand-int")) 7
+    (or (= nm "slurp") (= nm "read-line") (= nm "read-string") (= nm "rand-nth") (= nm "shuffle")
+        (= nm "random-sample")) 20
+    (or (= nm "pmap") (= nm "send") (= nm "send-off") (= nm "agent") (= nm "future-call") (= nm "pcalls")) 8
+    (or (= nm "reduce") (= nm "reduce-kv")) 21
+    (or (= nm "update") (= nm "update-in") (= nm "into") (= nm "merge-with")) 22
+    (or (= nm "mapv") (= nm "filterv") (= nm "run!") (= nm "some") (= nm "every?") (= nm "not-any?")
+        (= nm "not-every?") (= nm "group-by") (= nm "sort-by") (= nm "sort") (= nm "max-key") (= nm "min-key")
+        (= nm "transduce") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "keep-indexed")
+        (= nm "map-indexed") (= nm "mapcat") (= nm "take-while") (= nm "drop-while") (= nm "partition-by")
+        (= nm "iterate") (= nm "repeatedly") (= nm "reductions") (= nm "sequence") (= nm "eduction")
+        (= nm "split-with")) 9
+    (or (= nm "comp") (= nm "partial") (= nm "complement") (= nm "juxt") (= nm "fnil") (= nm "every-pred")
+        (= nm "some-fn") (= nm "constantly") (= nm "memoize") (= nm "completing")) 11
+    (= nm "deref") 12
+    (or (= nm "reset!") (= nm "vreset!") (= nm "reset-vals!")) 13
+    (or (= nm "swap!") (= nm "vswap!") (= nm "swap-vals!")) 14
+    (or (= nm "identity") (= nm "not-empty")) 15
+    (or (= nm "atom") (= nm "volatile!")) 16
+    (or (= nm "apply") (= nm "trampoline")) 17
+    (= nm "compare-and-set!") 18
+    :else 0))
+;; the structural heads: each read by its own rule in eo-struct, never expanded
+(defn eo-struct? [nm]
+  (or (= nm "quote") (= nm "comment") (= nm "var") (= nm "if") (= nm "if-not") (= nm "do") (= nm "when")
+      (= nm "when-not") (= nm "cond") (= nm "and") (= nm "or") (= nm "case") (= nm "let") (= nm "let*") (= nm "loop")
+      (= nm "loop*") (= nm "recur") (= nm "fn") (= nm "fn*") (= nm "throw") (= nm "try") (= nm "if-let")
+      (= nm "when-let") (= nm "if-some") (= nm "when-some") (= nm "when-first") (= nm "dotimes") (= nm "doseq")
+      (= nm "while") (= nm "future") (= nm "lazy-seq") (= nm "delay") (= nm "for") (= nm "def") (= nm "set!")
+      (= nm "->") (= nm "->>") (= nm "assert")))
+;; the intrinsic roster (§3 step 2): kernel leaves a corpus definition calls by a bare name no core fn has (it reads
+;; as clojure.core's, F1's SYMBOL CHECK) or by a qualified spelling no definition has, declared by hand with the
+;; class each carries (eo-core-class's numbers). A row's basis is the leaf's own row in intern.vs, whose comment
+;; states what the leaf reads and answers, and for a qualified spelling the ground row of program_runtime.vs that
+;; binds it to the same body (or, for the builder pair, the kernel's `prog:` export of that spelling). A bare row
+;; is an intern.vs leaf, the same body in every namespace; a qualified row holds for that spelling alone, so a bare
+;; call is read through its own namespace's spelling (eo-bare-class).
+;; 1 — reads its arguments, answers a scalar: a type-key test, a count, a length ($fc, $isls, $isvc, $isst).
+;; 2 — answers a part of its first argument: a form's or a builder's element ($fnth, $jn).
+;; 4 — an update of its first argument that stores the others in it: $accpush writes the builder handle in place and
+;;     answers it (a sealed form or a kernel vector gets a new block); $ml / $mv seal a builder into its own data
+;;     block, answer a form of the same type key as it is, and copy any other operand's slots into a new block.
+;; 6 — a new block built from reads of its arguments: $accnew's empty builder, $sym1 / $sym2's marker string,
+;;     runtime_sym_name / runtime_sym_ns / runtime_subs's string_create leaf.
+;; core.vs calls its kernel rows by bare name: each `vs.core/` row is the body of the kernel's `prog:vs.core/` export of
+;; that spelling (program_runtime.vs), the same body a qualified call reaches.
+;; 1 — rt-nil (0) · rt-nil? / rt-map? / rt-truthy? / rt-str-byte? (box_bool) · rt-strlen / rt-vcount / rt-kstat-at
+;;     (cbox_i32) · num-add / num-long ($n_arith / $n_icast: a number in every arm; core.vs's other arities fold the
+;;     same rows over their arguments).
+;; 2 — rt-seqat / rt-hof-at ($seqat: an item of the sequential, or a field's number) · rt-struct-get ($sst_at: a
+;;     field, or a number boxed from it).
+;; 4 — rt-accpush ($accpush, answers the builder) · rt-vconj ($vj!: $vec_conj) · rt-passoc ($passoc: assoc on a map).
+;; 6 — rt-accnew ($accnew) · rt-map0 ($khm0) · rt-vec0 ($vec_create) · rt-scat ($scat) · rt-ssub ($ssub): a new block.
+;; 17 — rt-call0 … rt-call3 ($pcall<k>): a call of the fn argument with the others, read as `apply`, whose
+;;     reading (each argument or a part of it) holds the call's arguments.
+;; The second batch: 1 — num-sub / num-mul ($n_arith), num-lt ($pcmpf, box_bool), num-band ($n_bitop, mk_lng),
+;;     rt-floor-div (cpnum), rt-num (the number, or one made from it), rt-num? / rt-str? / rt-text? / rt-lazy?
+;;     (box_bool), rt-seqkind / rt-seqn / rt-hof-len (cbox_i32), rt-str-find ($rt_str_find: an index or nil) ·
+;;     3 — rt-accvec ($accvec: a new kernel vector of the builder's items) · 6 — rt-mksym2 ($mksym2: a marker
+;;     string) · 17 — rt-call0 ($pcall0).
+;; The third batch: 1 — rt-sym? / rt-set? / rt-kw? (box_bool), num-ge ($pcmpf), rt-char-of-code ($ch_of_cp: a char,
+;;     read as `char` is) · 3 — rt-seq-from ($seq_from: a view of the collection, or a copy of its items) · 6 —
+;;     __vs-strConcat (its ground row binds $scat, rt-scat's body), rt-list0 ($pg_list_create) · 16 — rt-atom-new
+;;     ($katom: a new atom holding its argument, as `atom`).
+;; The fourth batch: 1 — rt-var? (box_bool of $varp), num-addp ($n_arith, as num-add) · 2 — rt-cell-first /
+;;     rt-cell-rest (a CONS cell's slot @+24 / @+28) · 3 — rt-lix ($lix: its argument itself, or a new builder holding
+;;     a list's items) · 6 — js-typeof (its ground row binds $jstype: a new string, lit6 / mklit) · 12 — rt-atom-peek
+;;     (the atom's current value, handed out under a read epoch, as `deref`). Not a row: rt-epoch-unpin leaves the
+;;     thread's reader pin, a cell this vocabulary has no name for.
+;; The fifth batch: 1 — num-subp / num-mulp ($n_arith), num-min / num-max ($n_maxmin: one of the two numbers), num-div
+;;     ($n_div: a by-zero refusal is partiality, as `/`'s), num-shr ($n_bitop); the box_bool tests rt-sorted?,
+;;     rt-ident?, rt-thrown?, rt-raw?, rt-char?, rt-rec-struct?, rt-klist?, rt-vec?, rt-strlen-gt?, rt-nan?,
+;;     rt-transient?, rt-fn?, rt-cell?, rt-kvec?, rt-kroot?, rt-bigint?, rt-acc?; the cbox_i32 / number readers
+;;     rt-count (kernel cnt), rt-trunc, rt-idx, rt-nkind, rt-typed-kind, rt-arr-kind, rt-str-byte-at, rt-text-count,
+;;     rt-char-code (a refused cast is partiality) · 3 — rt-acclist ($plist_acc: a new list holding the builder's
+;;     items, as rt-accvec) · 6 — rt-ssub-r ($ssub, as rt-ssub), rt-jstype ($jstype, as js-typeof). Not a row:
+;;     rt-atom-meta-get reads an atom's metadata map, a part of the atom no class reads (class 12's `@` is its value).
+;; The sixth batch: 1 — rt-struct-shape (cbox_i32 of the shape) · 6 — rt-struct-alloc / rt-struct-alloc-t ($sst_alloc /
+;;     $sst_alloc_t: a new struct, its header written) · 28 — rt-struct-set-mut ($sst_put: field i of s written in
+;;     place, v stored there, s answered) · 29 — rt-acc-set (a builder's slot written in place, x stored there, x
+;;     answered; an index past the length is refused: partiality). A generated constructor (alloc, then a set per
+;;     field, then the struct) reads as F1's gate reads it (f1-qverdict): the frame's own block, written and answered.
+;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
+;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
+;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
+;; reader.vs calls its cursor leaves by bare name; each `vs.reader/` row is the leaf its ground row binds
+;; (program_runtime.vs's cursor ops over runtime.vs's runtime_cursor_*). The cursor's position, line and column are
+;; written in place ("MUTATES pos/line/col IN PLACE", runtime_cursor_advance), so the cursor is read as a cell:
+;; 16 — make-reader ($mkr → runtime_make_reader: a new cursor that holds its input).
+;; 23 — cursor-pos ($cpos), cursor-peek-byte ($cpb1 / $cpb2), cursor-at-end? ($cae): the cell read, a scalar out.
+;; 24 — cursor-advance-byte ($cab): the cell moved, the byte (a scalar) out.
+;; 25 — cursor-peek ($cpk), cursor-loc ($cloc): the cell read, a new string / [line col] out.
+;; 26 — cursor-advance ($cadv): the cell moved, a new 1-char string out.
+;; 27 — reader-error! ($rerr), eof-error! ($reof), eof-error-after-hash! ($reofh): $rdr_throw builds an ex-info from
+;;      the message and the reader's line and column, and throws it.
+;; 6 — cursor-slice ($csl): a new string of the input's bytes (the input field is set when the cursor is made and
+;;     no cursor op stores it).
+;; Not rows: rt-var-find (the var table, a cell this vocabulary cannot name), num-equals (its date arm calls the
+;; " vs-jequiv" hook, a callee this walk cannot read), prog-h-throwable (a core.vs defn after its first use: a forward
+;; reference, `any` by §2.1), make-reader-all ($mkra also empties the reader's symbol-meta table, slot 456: a cell
+;; this vocabulary cannot name).
+;; A leaf with no row is unknown (`any`).
+(defn eo-intrinsic-class [nm]
+  (cond
+    (or (= nm "form-count") (= nm "scope-form-count") (= nm "js-length") (= nm "vs.form-runtime/formCount")
+        (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
+        (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
+        (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")) 1
+    (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
+        (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
+        (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
+    (or (= nm "vs.core/num-sub") (= nm "vs.core/num-mul") (= nm "vs.core/num-lt") (= nm "vs.core/num-band")
+        (= nm "vs.core/rt-floor-div") (= nm "vs.core/rt-num") (= nm "vs.core/rt-num?") (= nm "vs.core/rt-str?")
+        (= nm "vs.core/rt-text?") (= nm "vs.core/rt-lazy?") (= nm "vs.core/rt-seqkind") (= nm "vs.core/rt-seqn")
+        (= nm "vs.core/rt-hof-len") (= nm "vs.core/rt-str-find") (= nm "vs.core/rt-sym?") (= nm "vs.core/rt-set?")
+        (= nm "vs.core/rt-kw?") (= nm "vs.core/num-ge") (= nm "vs.core/rt-char-of-code") (= nm "vs.core/rt-var?")
+        (= nm "vs.core/num-addp")) 1
+    (or (= nm "vs.core/num-subp") (= nm "vs.core/num-mulp") (= nm "vs.core/num-min") (= nm "vs.core/num-max")
+        (= nm "vs.core/num-div") (= nm "vs.core/num-shr") (= nm "vs.core/rt-sorted?") (= nm "vs.core/rt-ident?")
+        (= nm "vs.core/rt-thrown?") (= nm "vs.core/rt-count") (= nm "vs.core/rt-raw?") (= nm "vs.core/rt-char?")
+        (= nm "vs.core/rt-trunc") (= nm "vs.core/rt-rec-struct?") (= nm "vs.core/rt-klist?")
+        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-idx")
+        (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
+        (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
+        (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
+        (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")) 3
+    (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
+        (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
+        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest")) 2
+    (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
+        (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
+        (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
+        (= nm "vs.analyzer/make-vector") (= nm "vs.reader/make-vector") (= nm "vs.form-runtime/makeVector")
+        (= nm "vs.core/rt-accpush") (= nm "vs.core/rt-vconj") (= nm "vs.core/rt-passoc")) 4
+    (or (= nm "vs.analyzer/reader-accum-new") (= nm "vs.reader/reader-accum-new") (= nm "vs.ir/reader-accum-new")
+        (= nm "vs.kernel-collections/reader_accum_new") (= nm "vs.analyzer/reader-symbol")
+        (= nm "vs.reader/reader-symbol") (= nm "vs.reader-host/sym") (= nm "reader-symbol-name")
+        (= nm "reader-symbol-ns") (= nm "substring-from") (= nm "vs.core/rt-accnew") (= nm "vs.core/rt-map0")
+        (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
+        (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
+        (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
+        (= nm "vs.core/rt-struct-alloc-t")) 6
+    (= nm "vs.core/rt-atom-peek") 12
+    (= nm "vs.core/rt-atom-new") 16
+    (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
+    (= nm "vs.reader/make-reader") 16
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
+    (= nm "vs.reader/cursor-advance-byte") 24
+    (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
+    (= nm "vs.reader/cursor-advance") 26
+    (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
+    (= nm "vs.core/rt-struct-set-mut") 28
+    (= nm "vs.core/rt-acc-set") 29
+    :else 0))
+;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
+(defn eo-bare-class [nm]
+  (let [c (eo-intrinsic-class nm)
+        ns (deref eo-ns)]
+    (if (= c 0)
+      (if (nil? ns) 0 (eo-intrinsic-class (str (vs.analyzer-scope/nsc-name ns) "/" nm)))
+      c)))
+
+;; ── values of arguments ──
+(defn eo-fn-lit? [x env]
+  (if (form-list? x)
+    (if (> (form-count x) 1)
+      (or (eo-core? (form-nth x 0) "fn" env) (eo-core? (form-nth x 0) "fn*" env))
+      false)
+    false))
+;; the arities of a fn's or a defn's tail — x's elements from i are [params] body…, or ([params] body…) … — each
+;; [params f k]: the body is f's elements from k
+(defn eo-arities-at [x i]
+  (let [n (form-count x)]
+    (cond
+      (not (< i n)) []
+      (form-vector? (form-nth x i)) [[(form-nth x i) x (+ i 1)]]
+      :else
+        (loop [k i out []]
+          (if (< k n)
+            (let [a (form-nth x k)]
+              (recur (+ k 1)
+                     (if (if (form-list? a) (if (> (form-count a) 0) (form-vector? (form-nth a 0)) false) false)
+                       (conj out [(form-nth a 0) a 1])
+                       out)))
+            out)))))
+(defn eo-arities [x]   ;; of (fn name? …)
+  (eo-arities-at x (if (if (> (form-count x) 1) (reader-symbol? (form-nth x 1)) false) 2 1)))
+(defn eo-amp [params]   ;; the index of & in a params vector, -1 when it has none
+  (let [n (form-count params)]
+    (loop [i 0]
+      (if (< i n)
+        (let [p (form-nth params i)]
+          (if (if (reader-symbol? p) (= (reader-symbol-name p) "&") false) i (recur (+ i 1))))
+        -1))))
+(defn eo-body [f from env]   ;; f's elements from `from`, in order: the last one's value
+  (let [n (form-count f)]
+    (loop [i from v eo-scalar] (if (< i n) (recur (+ i 1) (eo-walk (form-nth f i) env)) v))))
+(defn eo-args-read [f from env]
+  (let [n (form-count f)] (loop [i from] (if (< i n) (do (eo-walk (form-nth f i) env) (recur (+ i 1))) nil))))
+(defn eo-args-escape [f from env]
+  (let [n (form-count f)]
+    (loop [i from] (if (< i n) (do (eo-escape! (eo-walk (form-nth f i) env)) (recur (+ i 1))) nil))))
+(defn eo-vals [f from env]
+  (let [n (form-count f)] (loop [i from out []] (if (< i n) (recur (+ i 1) (conj out (eo-walk (form-nth f i) env))) out))))
+(defn eo-escape-vals! [vs] (loop [i 0] (if (< i (count vs)) (do (eo-escape! (nth vs i)) (recur (+ i 1))) nil)))
+(defn eo-all-of [vs]   ;; what a fn handed these values may be given: each, or a part of each
+  (loop [i 0 out eo-none]
+    (if (< i (count vs)) (recur (+ i 1) (eo-join (eo-join out (nth vs i)) (eo-ext (nth vs i) "?"))) out)))
+(defn eo-parts-of [vs]   ;; an element of each
+  (loop [i 0 out eo-none] (if (< i (count vs)) (recur (+ i 1) (eo-join out (eo-ext (nth vs i) "*"))) out)))
+(defn eo-unknown-call [f env]   ;; a callee this compile cannot read: `any`; every argument may reach anything
+  (eo-label! 64)
+  (eo-args-escape f 1 env)
+  eo-unknown)
+;; every name of the frame the form x mentions may reach anything: a closure's or a lazy body's captures (§2.2), a
+;; form this walk has no reading of
+(defn eo-captures! [x env]
+  (let [n (count env)]
+    (loop [i 0]
+      (if (< i n)
+        (do (if (lu-mentions? x (nth env i)) (eo-escape! (nth env (+ i 1))) nil)
+            (recur (+ i 2)))
+        nil))))
+(defn eo-opaque [f env]
+  (eo-label! 64)
+  (eo-captures! f env)
+  eo-unknown)
+;; the body of the fn literal x run in this frame. args: its arguments' values, or nil when they are not known —
+;; then every parameter is `all` (nil: unknown) and every arity is read. Answers what the call answers.
+(defn eo-inline-fn [x args all env]
+  (if (< (deref eo-depth) 24)
+    (let [ars (eo-arities x)
+          nm (if (if (> (form-count x) 1) (reader-symbol? (form-nth x 1)) false) (reader-symbol-name (form-nth x 1)) nil)
+          env0 (if (nil? nm) env (conj (conj env nm) eo-unknown))
+          dflt (if (nil? all) eo-unknown all)
+          saved (deref eo-loops)]
+      (reset! eo-depth (+ (deref eo-depth) 1))
+      (reset! eo-loops (conj saved [2 []]))
+      (let [r (loop [k 0 out eo-none]
+                (if (< k (count ars))
+                  (let [ar (nth ars k)
+                        ps (nth ar 0)
+                        amp (eo-amp ps)
+                        nfix (if (< amp 0) (form-count ps) amp)
+                        fits (if (nil? args) true (if (< amp 0) (= (count args) nfix) (not (< (count args) nfix))))]
+                    (if fits
+                      (let [e (loop [i 0 e env0]
+                                (if (< i (form-count ps))
+                                  (let [p (form-nth ps i)]
+                                    (recur (+ i 1)
+                                           (cond (= i amp) e
+                                                 (not (< i nfix)) (eo-bind e p eo-unknown false)
+                                                 (nil? args) (eo-bind e p dflt false)
+                                                 :else (eo-bind e p (nth args i) false))))
+                                  e))]
+                        ;; what a rest parameter takes is stored in its list: unknown from here on
+                        (if (< amp 0)
+                          nil
+                          (if (nil? args)
+                            (eo-escape! dflt)
+                            (loop [i nfix] (if (< i (count args)) (do (eo-escape! (nth args i)) (recur (+ i 1))) nil))))
+                        (recur (+ k 1) (eo-join out (eo-body (nth ar 1) (nth ar 2) e))))
+                      (recur (+ k 1) out)))
+                  out))]
+        (reset! eo-loops saved)
+        (reset! eo-depth (- (deref eo-depth) 1))
+        r))
+    (do (eo-label! 64) (if (nil? all) nil (eo-escape! all)) eo-unknown)))
+;; a fn literal in value position: it may run later and anywhere, so every name of the frame it mentions escapes
+;; (§2.2: captured by a closure is shared), its body's effects are charged where it is built (§2.1's rule for a lazy
+;; body) and what it answers may reach anything. The closure is a block the frame built.
+(defn eo-closure! [x env]
+  (eo-label! 1)
+  (eo-captures! x env)
+  (let [t (eo-site-root! 1)]
+    (eo-escape! (eo-inline-fn x nil nil env))
+    (eo-of t)))
+;; a call of a local's value: a parameter's is LATENT (the caller's argument decides, §2.1); any other is unknown.
+;; direct?: the local is the call's head — `any` either way (F1's own note: a local head may hold any fn)
+(defn eo-local-call! [lv direct?]
+  (if direct? (eo-label! 64) nil)
+  (let [n (count lv)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth lv i)]
+          (if (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 0) false) false)
+            (let [ix (nth (deref eo-rn) (nth a 1))]
+              (if (< ix 30) (reset! eo-lat (bit-or (deref eo-lat) (bit-shift-left 1 ix))) (eo-label! 64)))
+            (eo-label! 64))
+          (recur (+ i 1)))
+        nil))))
+(defn eo-all-params? [lv]   ;; is every alternative a parameter, whole
+  (let [n (count lv)]
+    (if (= n 0)
+      false
+      (loop [i 0]
+        (if (< i n)
+          (let [a (nth lv i)]
+            (if (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 0) false) false) (recur (+ i 1)) false))
+          true)))))
+(declare eo-call-unk)
+(defn eo-builder-call? [x env]   ;; a call of a core fn that answers a fn made of its arguments: (comp f g), (map f)
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [c (eo-core-class (reader-symbol-name h))]
+            (if (if (= c 11) true (if (= c 9) (= (form-count x) 2) false)) (eo-core? h (reader-symbol-name h) env) false))
+          false))
+      false)
+    false))
+;; the effects of CALLING the fn value the form x evaluated to (v), with arguments drawn from `all` (nil: unknown).
+;; Answers what the call answers.
+(defn eo-fncall! [x v all env]
+  (cond
+    (reader-keyword? x) (if (nil? all) eo-unknown (eo-ext all "?"))
+    (reader-symbol? x)
+      (let [lv (if (nil? (reader-symbol-ns x)) (eo-env-get env (reader-symbol-name x)) nil)]
+        (if (nil? lv)
+          (eo-call-unk x all env)
+          (do (eo-local-call! lv false)
+              ;; a parameter's fn: the caller's argument decides what becomes of what it is given
+              (if (if (nil? all) true (eo-all-params? lv)) nil (eo-escape! all))
+              eo-unknown)))
+    (or (form-vector? x) (form-map? x) (form-set? x)) (eo-ext v "?")   ;; called, a lookup: a part of the literal
+    :else
+      ;; a call that answered a fn: a core fn builder charged its arguments' calls where it built it; anything else
+      ;; is a fn this walk cannot name. Either may keep what it is given.
+      (do (if (eo-builder-call? x env) nil (eo-label! 64))
+          (if (nil? all) nil (eo-escape! all))
+          eo-unknown)))
+;; an argument a callee CALLS: x's row joins here. hold: the root that keeps the fn (a lazy seq, a built fn), or -1
+;; when it is called now and let go. Answers what the calls answer.
+(defn eo-fnarg! [x all env hold]
+  (if (eo-fn-lit? x env)
+    (do (eo-label! 1)
+        (if (< hold 0) nil (eo-captures! x env))
+        (eo-inline-fn x nil all env))
+    (let [v (eo-walk x env)]
+      (if (< hold 0) nil (eo-hold! v hold))
+      (eo-fncall! x v all env))))
+
+;; ── applying a summary at a call ──
+(defn eo-cell-target [cs]   ;; "p0.code" | "g:ns/x" → [kind index-or-name steps]
+  (cond
+    (string-starts-with? cs "g:") [2 (substring-from cs 2) []]
+    (string-starts-with? cs "f:") [3 (substring-from cs 2) []]
+    :else (let [s (eo-split (substring-from cs 1) ".")]
+            [0 (eo-int (nth s 0)) (loop [i 1 o []] (if (< i (count s)) (recur (+ i 1) (conj o (nth s i))) o))])))
+(defn eo-ext-steps [v steps] (loop [i 0 v v] (if (< i (count steps)) (recur (+ i 1) (eo-ext v (nth steps i))) v)))
+(defn eo-arg [args j] (if (< j (count args)) (nth args j) eo-unknown))
+(defn eo-lat? [lat j] (if (< j 30) (eo-has? lat (bit-shift-left 1 j)) false))
+;; v updated (conj, assoc, a reuse result): a block the frame built stays that block; a parameter's, a var's or an
+;; unknown's value is that root updated; an update of a part, or of nothing, is the new block x, which holds the part
+(defn eo-updated [v x]
+  (let [n (count v)]
+    (loop [i 0 o []]
+      (if (< i n)
+        (let [a (nth v i)
+              t (nth a 0)
+              r (nth a 1)]
+          (recur (+ i 1)
+                 (cond
+                   (= t 5) (eo-alt-add o 5 -1 "")
+                   (= t 1) (eo-alt-add o 3 x "")
+                   (eo-whole? a) (do (eo-flag! r 6)
+                                     (if (= (nth (deref eo-rk) r) 1) (eo-alt-add o 3 r "") (eo-alt-add o 4 r "")))
+                   :else (do (eo-rph-add! r x) (eo-alt-add o 3 x "")))))
+        o))))
+(defn eo-hold-in! [v res]   ;; v is stored in the value res
+  (let [n (count res)]
+    (loop [i 0]
+      (if (< i n)
+        (let [a (nth res i)]
+          (cond (eo-rooted? a) (eo-hold! v (nth a 1))
+                (= (nth a 0) 5) (eo-escape! v)
+                :else nil)
+          (recur (+ i 1)))
+        nil))))
+;; the callee's entry e applied to the arguments' values. Answers the call's value.
+(defn eo-apply-vals [e args]
+  (let [nfix (nth e 1)
+        lab (nth e 3)
+        cells (nth e 4)
+        modes (nth e 6)
+        res (nth e 7)
+        x (eo-site-root! 1)]
+    ;; the labels: the cell labels come with the cells below, unless the callee's own row has no entry for them
+    (eo-label! (bit-and lab 121))
+    (if (eo-unt? e 2) (eo-cell-unt! "r") nil)
+    (if (eo-unt? e 4) (eo-cell-unt! "w") nil)
+    (loop [i 0]
+      (if (< i (count cells))
+        (let [c (nth cells i)
+              t (eo-cell-target (substring-from c 2))
+              k (nth t 0)]
+          (eo-cell! (cond (= k 0) (eo-ext-steps (eo-arg args (nth t 1)) (nth t 2))
+                          (= k 2) (eo-of (eo-named-root! 2 (nth t 1)))
+                          :else (eo-of (eo-named-root! 3 (nth t 1))))
+                    (subs c 0 1))
+          (recur (+ i 1)))
+        nil))
+    ;; the modes: a shared parameter's argument may reach anything; a rest parameter's too
+    (loop [j 0]
+      (if (< j (count args))
+        (do (if (if (< j nfix) (= (nth modes j) 2) true) (eo-escape! (nth args j)) nil)
+            (recur (+ j 1)))
+        nil))
+    ;; the result, and what it holds: a consumed argument whole (§2.2: it may flow into the result and nowhere else)
+    (let [alias? (string-starts-with? res "alias:")
+          reuse? (string-starts-with? res "reuse:")
+          rj (cond alias? (eo-int (nth (eo-split (substring-from res 6) ".") 0))
+                   reuse? (eo-int (substring-from res 6))
+                   :else -1)
+          out (cond
+                (= res "") eo-none
+                (= res "scalar") eo-scalar
+                (= res "fresh") (eo-of x)
+                alias? (let [s (eo-split (substring-from res 6) ".")]
+                         (eo-ext-steps (eo-arg args rj) (loop [i 1 o []] (if (< i (count s)) (recur (+ i 1) (conj o (nth s i))) o))))
+                reuse? (eo-updated (eo-arg args rj) x)
+                :else eo-unknown)]
+      (loop [j 0]
+        (if (< j (count args))
+          (do (if (if (= j rj) false (if (< j nfix) (= (nth modes j) 1) false))
+                (if (= (count out) 0) (eo-escape! (nth args j)) (eo-hold-in! (nth args j) out))
+                nil)
+              (recur (+ j 1)))
+          nil))
+      out)))
+;; the call form f — a callee with the entry e. An argument the callee CALLS (a latent index) is instantiated here
+;; (§2.1): a fn literal's body runs on what the callee may hand it — the other arguments, or parts of them; what it
+;; answers may reach anything (the callee's row does not say where a called parameter's answers go).
+(defn eo-apply-sum [e f env]
+  (let [nfix (nth e 1)
+        lat (nth e 5)
+        modes (nth e 6)
+        n (form-count f)
+        args (loop [i 1 out []]
+               (if (< i n)
+                 (let [x (form-nth f i)]
+                   (recur (+ i 1) (conj out (if (if (eo-lat? lat (- i 1)) (eo-fn-lit? x env) false) eo-none (eo-walk x env)))))
+                 out))
+        all (eo-all-of args)]
+    (loop [i 1]
+      (if (< i n)
+        (let [x (form-nth f i)
+              j (- i 1)]
+          (if (eo-lat? lat j)
+            (if (eo-fn-lit? x env)
+              (do (eo-label! 1)
+                  ;; borrowed by the callee: called and let go; otherwise it is kept — a closure
+                  (if (if (< j nfix) (= (nth modes j) 0) false) nil (eo-captures! x env))
+                  (eo-escape! (eo-inline-fn x nil all env)))
+              (eo-escape! (eo-fncall! x (nth args j) all env)))
+            nil)
+          (recur (+ i 1)))
+        nil))
+    (eo-apply-vals e args)))
+(defn eo-self-find [argc]   ;; the definition being inferred: its current entry serving argc arguments
+  (let [es (deref eo-self-ents)]
+    (loop [i 0]
+      (if (< i (count es))
+        (let [e (nth es i)]
+          (if (if (nth e 2) (not (< argc (nth e 1))) (= argc (nth e 1))) e (recur (+ i 1))))
+        nil))))
+(defn eo-repeat [v n] (loop [i 0 out []] (if (< i n) (recur (+ i 1) (conj out v)) out)))
+(defn eo-apply-all [es all]   ;; every arity of a callee called with arguments drawn from `all`
+  (loop [i 0 out eo-none]
+    (if (< i (count es))
+      (let [e (nth es i)]
+        ;; a callee that calls its own arguments, handed values this walk cannot name
+        (if (= (nth e 5) 0) nil (eo-label! 64))
+        (recur (+ i 1) (eo-join out (eo-apply-vals e (eo-repeat all (nth e 1))))))
+      out)))
+(defn eo-var-verdict [q]   ;; a callee with no summary in this compile: F1's rosters outside clojure.core
+  (if (or (string-starts-with? q "clojure.string/") (string-starts-with? q "vs.core/")) (f1-qverdict q) "unknown"))
+;; the global fn named by the symbol h, called with arguments drawn from `all` (a fn-calling fn's step)
+(defn eo-call-unk [h all env]
+  (let [nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        ns (deref eo-ns)
+        a (if (nil? all) eo-unknown all)
+        q (if (if (nil? sn) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false)
+            nil
+            (if (nil? (mx-macro-for-head h ns)) (f1-qname h ns) nil))]
+    (cond
+      (nil? q) (do (eo-label! 64) (eo-escape! a) eo-unknown)
+      (string-starts-with? q "clojure.core/")
+        ;; a core fn: its class's rule on two arguments, each drawn from `all`
+        (let [s (vs.reader-host/sym "eo--all" nil)]
+          (eo-core-call (make-list (reader-accum-push (accumulator-2 h s) s)) (substring-from q 13)
+                        (conj (conj env "eo--all") a)))
+      (= q (deref eo-self))
+        (do (reset! eo-self-used true) (eo-apply-all (deref eo-self-ents) a))
+      (not (nil? (eo-kind-find q))) (do (eo-label! 64) (eo-escape! a) eo-unknown)
+      :else
+        (let [es (eo-entries-of q)]
+          (if (= (count es) 0)
+            (cond
+              ;; a qualified spelling of a kernel leaf: its class's rule, as a core fn's above
+              (not (= (eo-intrinsic-class q) 0))
+                (let [s (vs.reader-host/sym "eo--all" nil)]
+                  (eo-class-call (make-list (reader-accum-push (accumulator-2 h s) s)) q (eo-intrinsic-class q)
+                                 (conj (conj env "eo--all") a)))
+              (= (eo-var-verdict q) "pure")
+                (let [s (eo-site-root! 3)] (eo-label! 1) (eo-hold! a s) (eo-of s))
+              :else (do (eo-label! 64) (eo-escape! a) eo-unknown))
+            (eo-apply-all es a))))))
+(defn eo-user-call [f q env]
+  (let [argc (- (form-count f) 1)]
+    (cond
+      (= q (deref eo-self))
+        (let [e (eo-self-find argc)]
+          (reset! eo-self-used true)
+          (if (nil? e) (eo-unknown-call f env) (eo-apply-sum e f env)))
+      ;; a ^:dynamic or ^:redef var may be rebound; a var that holds a value is called as whatever the value is
+      (not (nil? (eo-kind-find q))) (eo-unknown-call f env)
+      :else
+        (let [e (eo-sum-find q argc)]
+          (if (nil? e)
+            (cond
+              ;; a qualified spelling of a kernel leaf, by the intrinsic roster
+              (not (= (eo-intrinsic-class q) 0)) (eo-class-call f q (eo-intrinsic-class q) env)
+              (= (eo-var-verdict q) "pure")
+                (let [s (eo-site-root! 3)
+                      vs (eo-vals f 1 env)]
+                  (eo-label! 1)
+                  (loop [i 0] (if (< i (count vs)) (do (eo-hold! (nth vs i) s) (recur (+ i 1))) nil))
+                  (eo-of s))
+              :else (eo-unknown-call f env))
+            (eo-apply-sum e f env))))))
+
+;; ── cells ──
+(defn eo-frame-cell? [a]   ;; is the alternative a cell (or any block) the frame built, whole
+  (if (= (nth a 0) 3) (if (= (nth a 2) "") (= (nth (deref eo-rk) (nth a 1)) 1) false) false))
+(defn eo-minus-root [v p]   ;; v without the alternatives rooted at p
+  (let [n (count v)]
+    (loop [i 0 out []]
+      (if (< i n)
+        (let [a (nth v i)] (recur (+ i 1) (if (if (eo-rooted? a) (= (nth a 1) p) false) out (conj out a))))
+        out))))
+;; what the content p (a swap!'s proxy) took in goes where the cell is: into a cell the frame built, or anywhere.
+;; The cell's own root is not re-homed: its edge to p says only that its content leaves if p does.
+(defn eo-cv-root? [cv q]
+  (let [m (count cv)]
+    (loop [i 0] (if (< i m) (if (if (eo-rooted? (nth cv i)) (= (nth (nth cv i) 1) q) false) true (recur (+ i 1))) false))))
+(defn eo-rehome! [p cv]
+  (let [n (count (deref eo-rk))
+        m (count cv)]
+    (loop [q 0]
+      (if (< q n)
+        (let [hw (eo-vhas? (nth (deref eo-rh) q) p)
+              hp (eo-vhas? (nth (deref eo-rph) q) p)]
+          (if (if (or hw hp) (not (eo-cv-root? cv q)) false)
+            (loop [i 0]
+              (if (< i m)
+                (let [a (nth cv i)]
+                  (if (eo-frame-cell? a)
+                    (do (if hw (eo-rh-add! q (nth a 1)) nil) (if hp (eo-rph-add! q (nth a 1)) nil))
+                    (if (= (nth a 0) 1) nil (do (if hw (eo-m! q 2) nil) (if hp (eo-p! q 2) nil))))
+                  (recur (+ i 1)))
+                nil))
+            nil)
+          (recur (+ q 1)))
+        nil))))
+;; r becomes the content of the cell(s) cv. p: the old content's proxy (a swap!), -1 for none — the content put back,
+;; updated or not, went nowhere. A value written into a cell the frame did not build is shared (§2.2).
+(defn eo-store! [cv r p]
+  (let [r1 (if (< p 0) r (eo-minus-root r p))
+        m (count cv)]
+    (loop [i 0]
+      (if (< i m)
+        (let [a (nth cv i)]
+          (if (eo-frame-cell? a) (eo-hold! r1 (nth a 1)) (if (= (nth a 0) 1) nil (eo-escape! r1)))
+          (recur (+ i 1)))
+        nil))
+    (if (< p 0) nil (eo-rehome! p cv))))
+;; (swap! cell f a…): the cell is written; f runs on its content and the arguments, and what it answers is the
+;; content from then on. The swap answers the cell's content.
+(defn eo-swap [f env]
+  (let [n (form-count f)]
+    (if (< n 3)
+      (eo-unknown-call f env)
+      (let [cv (eo-walk (form-nth f 1) env)
+            p (eo-site-root! 1)
+            s (vs.reader-host/sym "eo--content" nil)
+            call (make-list (loop [i 3 a (accumulator-2 (form-nth f 2) s)]
+                              (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a)))]
+        (eo-cell! cv "w")
+        ;; the content leaves its cell only if f lets it: the cell's part is held by whatever holds the proxy
+        (loop [i 0]
+          (if (< i (count cv))
+            (let [a (nth cv i)] (if (eo-rooted? a) (eo-rph-add! (nth a 1) p) nil) (recur (+ i 1)))
+            nil))
+        (eo-store! cv (eo-walk call (conj (conj env "eo--content") (eo-of p))) p)
+        (eo-ext cv "@")))))
+
+;; ── clojure.core ──
+(defn eo-hof-fn-at? [nm i n]   ;; is argument i of the fn-calling core fn nm (a call of n elements) a fn it calls
+  (cond
+    (or (= nm "update") (= nm "update-in")) (= i 3)
+    (= nm "repeatedly") (= i (- n 1))
+    (= nm "into") (if (= n 4) (= i 2) false)
+    (= nm "sort") (if (= n 3) (= i 1) false)
+    (or (= nm "sequence") (= nm "eduction")) (< i (- n 1))
+    (= nm "transduce") (< i 3)
+    (or (= nm "partial") (= nm "fnil") (= nm "memoize")) (= i 1)
+    (= nm "constantly") false
+    (or (= nm "comp") (= nm "complement") (= nm "juxt") (= nm "every-pred") (= nm "some-fn") (= nm "completing")) true
+    :else (= i 1)))
+;; what a fn-calling core fn answers: 0 a new collection, built now · 1 a lazy seq or a fn: it keeps its fns and its
+;; data · 2 a scalar · 3 what its fn answers, or a part of its data
+(defn eo-hof-kind [nm]
+  (cond (or (= nm "mapv") (= nm "filterv") (= nm "group-by") (= nm "sort-by") (= nm "sort")) 0
+        (or (= nm "every?") (= nm "not-any?") (= nm "not-every?") (= nm "run!")) 2
+        (or (= nm "some") (= nm "max-key") (= nm "min-key") (= nm "transduce")) 3
+        :else 1))
+(defn eo-hof-call [f nm c env]
+  (let [n (form-count f)
+        k (if (= c 11) 1 (eo-hof-kind nm))
+        r (eo-site-root! (if (= k 3) 3 1))
+        ;; the data first: what the fns are given
+        data (loop [i 1 out []]
+               (if (< i n) (recur (+ i 1) (if (eo-hof-fn-at? nm i n) out (conj out (eo-walk (form-nth f i) env)))) out))
+        all (cond (= c 11) (eo-all-of data)
+                  (or (= k 3) (= nm "iterate") (= nm "reductions")) (eo-join (eo-all-of data) (eo-of r))
+                  :else (eo-parts-of data))]
+    (if (= k 2) nil (eo-label! 1))
+    (loop [i 0]
+      (if (< i (count data))
+        (let [d (nth data i)]
+          (cond (= c 11) (eo-escape! d)     ;; a built fn hands its data to its fns whenever it is called
+                (= k 0) (eo-hold-parts! d r)
+                (= k 1) (eo-hold! d r)
+                (= k 3) (do (eo-hold! d r) (eo-hold-parts! d r))
+                :else nil)
+          (recur (+ i 1)))
+        nil))
+    (loop [i 1]
+      (if (< i n)
+        (do (if (eo-hof-fn-at? nm i n)
+              (let [a (eo-fnarg! (form-nth f i) all env (if (= k 1) r -1))]
+                (if (= k 2) nil (eo-hold! a r)))
+              nil)
+            (recur (+ i 1)))
+        nil))
+    (if (= k 2) eo-scalar (eo-of r))))
+;; (reduce f coll) / (reduce f init coll), reduce-kv: f runs on the init, the elements and what it answered before
+(defn eo-reduce-call [f env]
+  (let [n (form-count f)]
+    (if (or (< n 3) (< 4 n))
+      (eo-unknown-call f env)
+      (let [init (if (= n 4) (eo-walk (form-nth f 2) env) eo-none)
+            parts (eo-ext (eo-walk (form-nth f (- n 1)) env) "*")
+            a0 (eo-join init parts)
+            a1 (eo-fnarg! (form-nth f 1) a0 env -1)
+            a2 (eo-fnarg! (form-nth f 1) (eo-join a0 a1) env -1)]
+        (eo-join (eo-join (if (= n 4) init parts) a1) a2)))))
+;; update / update-in / into / merge-with: an update of one argument, through a fn where it takes one
+(defn eo-update-call [f nm env]
+  (let [n (form-count f)
+        ti (if (= nm "merge-with") 2 1)
+        x (eo-site-root! 1)
+        tv (if (< ti n) (eo-walk (form-nth f ti) env) eo-scalar)
+        res (eo-updated tv x)
+        data (loop [i 1 out []]
+               (if (< i n)
+                 (recur (+ i 1) (if (if (= i ti) true (eo-hof-fn-at? nm i n)) out (conj out (eo-walk (form-nth f i) env))))
+                 out))
+        all (eo-join (eo-ext tv "?") (eo-all-of data))]
+    (eo-label! 1)
+    (loop [i 0] (if (< i (count data)) (do (eo-hold-in! (nth data i) res) (recur (+ i 1))) nil))
+    (loop [i 1]
+      (if (< i n)
+        (do (if (if (= i ti) false (eo-hof-fn-at? nm i n)) (eo-hold-in! (eo-fnarg! (form-nth f i) all env -1) res) nil)
+            (recur (+ i 1)))
+        nil))
+    res))
+;; a call by class (eo-core-class's numbers): nm a core fn's name, or a kernel leaf's with its roster class
+(defn eo-class-call [f nm c env]
+  (let [n (form-count f)]
+    (cond
+      (= c 1) (do (eo-args-read f 1 env) eo-scalar)
+      (= c 2)
+        (if (< n 2)
+          eo-scalar
+          (let [v0 (eo-walk (form-nth f 1) env)
+                step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
+                           (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
+                           :else "*")
+                ;; (get m k default) / (nth v i default): the default may be the answer
+                dflt (loop [i 2 d eo-none]
+                       (if (< i n)
+                         (let [v (eo-walk (form-nth f i) env)]
+                           (recur (+ i 1) (if (if (= i 3) (or (= nm "get") (= nm "nth") (= nm "get-in")) false) (eo-join d v) d)))
+                         d))]
+            (eo-join (eo-ext v0 step) dflt)))
+      (or (= c 3) (= c 5))
+        (let [r (eo-site-root! 1)]
+          (eo-label! 1)
+          (loop [i 1] (if (< i n) (do (eo-hold! (eo-walk (form-nth f i) env) r) (recur (+ i 1))) nil))
+          (eo-of r))
+      (= c 4)
+        (let [x (eo-site-root! 1)
+              res (eo-updated (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar) x)]
+          (eo-label! 1)
+          (loop [i 2] (if (< i n) (do (eo-hold-in! (eo-walk (form-nth f i) env) res) (recur (+ i 1))) nil))
+          res)
+      (= c 6) (let [r (eo-site-root! 1)] (eo-label! 1) (eo-args-read f 1 env) (eo-of r))
+      (= c 7) (do (eo-label! 16) (eo-args-read f 1 env) eo-scalar)
+      (= c 20)
+        (let [s (eo-site-root! 3)]
+          (eo-label! 17)
+          (loop [i 1] (if (< i n) (do (eo-hold-parts! (eo-walk (form-nth f i) env) s) (recur (+ i 1))) nil))
+          (eo-of s))
+      ;; another thread runs what it is handed: unknown from here
+      (= c 8) (do (eo-label! 97) (eo-args-escape f 1 env) eo-unknown)
+      (or (= c 9) (= c 11)) (eo-hof-call f nm c env)
+      (= c 21) (eo-reduce-call f env)
+      (= c 22) (eo-update-call f nm env)
+      (= c 12)
+        (if (< n 2)
+          eo-unknown
+          (let [v (eo-walk (form-nth f 1) env)]
+            (eo-args-read f 2 env)
+            (eo-cell! v "r")
+            (eo-ext v "@")))
+      (= c 13)
+        (if (< n 3)
+          (eo-unknown-call f env)
+          (let [cv (eo-walk (form-nth f 1) env)
+                nv (eo-walk (form-nth f 2) env)]
+            (eo-cell! cv "w")
+            (eo-store! cv nv -1)
+            (eo-ext cv "@")))
+      (= c 14) (eo-swap f env)
+      (= c 15) (if (< n 2) eo-scalar (do (eo-args-read f 2 env) (eo-walk (form-nth f 1) env)))
+      (= c 16)
+        (let [r (eo-site-root! 1)]
+          (eo-label! 1)
+          (eo-flag! r 1)
+          (if (< 1 n) (eo-hold! (eo-walk (form-nth f 1) env) r) nil)
+          (eo-args-escape f 2 env)
+          (eo-of r))
+      (= c 17)
+        (if (< n 2)
+          eo-unknown
+          (let [data (eo-vals f 2 env)]
+            (if (= nm "trampoline") (eo-label! 64) nil)   ;; it calls what its fn answers, again and again
+            (eo-fnarg! (form-nth f 1) (eo-all-of data) env -1)))
+      ;; the reader's cursor (intrinsic rows only): its position, line and column are fields a leaf reads (23, 25) or
+      ;; moves in place (24, 26; read and written, as swap! is read) — a `^:mutable` field's read or set! of the cell
+      ;; its first argument is. 23 / 24 answer a scalar, 25 / 26 a new block; the other arguments are read.
+      (or (= c 23) (= c 24) (= c 25) (= c 26))
+        (let [r (if (< c 25) -1 (eo-site-root! 1))
+              v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-args-read f 2 env)
+          (eo-cell! v (if (or (= c 24) (= c 26)) "w" "r"))
+          (if (< r 0) eo-scalar (do (eo-label! 1) (eo-of r))))
+      ;; 27: an error the leaf builds and throws — the reader (its first argument) read for its line and column, the
+      ;; others kept by the thrown value; it answers nothing, as `throw` does
+      (= c 27)
+        (let [v (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)]
+          (eo-cell! v "r")
+          (eo-label! 1)
+          (eo-label! 8)
+          (eo-args-escape f 2 env)
+          eo-none)
+      ;; 28 / 29: a slot of the first argument written in place, the third stored there (§2.2: a slot written on an
+      ;; argument the callee does not return is a cell reached from it; a value stored in it is the block's when the
+      ;; frame built the block, else shared, as `reset!` stores) — 28 answers the first argument, 29 the stored value
+      (or (= c 28) (= c 29))
+        (let [cv (if (< 1 n) (eo-walk (form-nth f 1) env) eo-scalar)
+              iv (if (< 2 n) (eo-walk (form-nth f 2) env) eo-scalar)
+              nv (if (< 3 n) (eo-walk (form-nth f 3) env) eo-scalar)]
+          (eo-args-escape f 4 env)
+          (eo-cell! cv "w")
+          (eo-store! cv nv -1)
+          (if (= c 28) cv nv))
+      (= c 18)
+        (if (< n 4)
+          (eo-unknown-call f env)
+          (let [cv (eo-walk (form-nth f 1) env)]
+            (eo-walk (form-nth f 2) env)
+            (eo-cell! cv "w")
+            (eo-store! cv (eo-walk (form-nth f 3) env) -1)
+            eo-scalar))
+      ;; a core macro this walk has no reading of
+      (if (nil? (lookup-macro nm)) false (vs.macros/builtin-macro-form? nm f)) (eo-opaque f env)
+      :else
+        (let [vd (f1-core-verdict nm)]
+          (cond
+            ;; pure by vs.macros' roster: it builds a value from its arguments and touches nothing else
+            (= vd "pure")
+              (let [s (eo-site-root! 3)]
+                (eo-label! 1)
+                (loop [i 1] (if (< i n) (do (eo-hold! (eo-walk (form-nth f i) env) s) (recur (+ i 1))) nil))
+                (eo-of s))
+            (= vd "impure") (do (eo-label! 16) (eo-args-escape f 1 env) eo-unknown)
+            :else (eo-unknown-call f env))))))
+;; a bare name of no core fn is a kernel leaf, by the intrinsic roster
+(defn eo-core-call [f nm env]
+  (let [c (eo-core-class nm)]
+    (eo-class-call f nm (if (= c 0) (eo-bare-class nm) c) env)))
+
+;; ── the structural heads ──
+(defn eo-let-binds [b env]   ;; each init sees the names bound before it
+  (let [nb (form-count b)]
+    (loop [i 0 e env]
+      (if (< (+ i 1) nb)
+        (recur (+ i 2) (eo-bind e (form-nth b i) (eo-walk (form-nth b (+ i 1)) e) true))
+        e))))
+(defn eo-seq-binds [b env]   ;; a doseq's / for's bindings: each name an element of its collection
+  (let [nb (form-count b)]
+    (loop [i 0 e env]
+      (if (< (+ i 1) nb)
+        (let [k (form-nth b i)
+              x (form-nth b (+ i 1))]
+          (if (reader-keyword? k)
+            (if (if (= (.-name k) "let") (form-vector? x) false)
+              (recur (+ i 2) (eo-let-binds x e))
+              (do (eo-walk x e) (recur (+ i 2) e)))
+            (recur (+ i 2) (eo-bind e k (eo-ext (eo-walk x e) "*") true))))
+        e))))
+(defn eo-join-each [a b]   ;; position by position
+  (loop [i 0 out []]
+    (if (< i (count a))
+      (recur (+ i 1) (conj out (if (< i (count b)) (eo-join (nth a i) (nth b i)) (nth a i))))
+      out)))
+(defn eo-covers-each? [a b]
+  (loop [i 0] (if (< i (count a)) (if (eo-covers? (nth a i) (nth b i)) (recur (+ i 1)) false) true)))
+;; (loop [b init …] body…): the body is read with each variable's inits, then again with what a recur passed joined
+;; in, until nothing is added. The roots a turn builds are its sites', so every turn meets the same roots.
+(defn eo-loop [f env]
+  (let [b (if (> (form-count f) 1) (form-nth f 1) nil)]
+    (if (if (nil? b) false (form-vector? b))
+      (let [nb (form-count b)
+            inits (loop [i 0 e env out []]
+                    (if (< (+ i 1) nb)
+                      (let [v (eo-walk (form-nth b (+ i 1)) e)]
+                        (recur (+ i 2) (eo-bind e (form-nth b i) v false) (conj out v)))
+                      out))
+            s0 (deref eo-site)
+            saved (deref eo-loops)]
+        (loop [vals inits round 0]
+          (reset! eo-site s0)
+          (reset! eo-loops (conj saved [1 []]))
+          (let [env2 (loop [i 0 k 0 e env]
+                       (if (< (+ i 1) nb) (recur (+ i 2) (+ k 1) (eo-bind e (form-nth b i) (nth vals k) true)) e))
+                r (eo-body f 2 env2)
+                nv (eo-join-each vals (nth (nth (deref eo-loops) (count saved)) 1))]
+            (reset! eo-loops saved)
+            (cond
+              (eo-covers-each? vals nv) r
+              (< round 4) (recur nv (+ round 1))
+              ;; no fixed point in five turns: every variable may be anything
+              :else (do (eo-label! 64) (eo-escape-vals! nv) r)))))
+      (eo-opaque f env))))
+(defn eo-recur [f env]
+  (let [args (eo-vals f 1 env)
+        ls (deref eo-loops)
+        k (count ls)
+        top (if (= k 0) nil (nth ls (- k 1)))
+        kind (if (nil? top) 2 (nth top 0))]
+    (cond
+      (= kind 1) (do (reset! eo-loops (assoc ls (- k 1) [1 (if (= (count (nth top 1)) 0) args (eo-join-each (nth top 1) args))]))
+                     eo-none)
+      ;; the definition's own arity: a self tail call, and what it answers is the frame's answer
+      (if (= kind 0) (not (nil? (deref eo-self))) false)
+        (let [e (eo-self-find (count args))]
+          (reset! eo-self-used true)
+          (if (nil? e) (do (eo-escape-vals! args) eo-none) (eo-apply-vals e args)))
+      :else (do (eo-escape-vals! args) eo-none))))
+(defn eo-thread [f last?]   ;; (-> x s…) / (->> x s…) as the nested calls it writes
+  (let [n (form-count f)]
+    (if (< n 2)
+      nil
+      (loop [i 2 x (form-nth f 1)]
+        (if (< i n)
+          (let [s (form-nth f i)]
+            (recur (+ i 1)
+                   (if (if (form-list? s) (> (form-count s) 0) false)
+                     (if last?
+                       (make-list (reader-accum-push (f1-acc-from s 0 (form-count s)) x))
+                       (make-list (loop [k 1 a (accumulator-2 (form-nth s 0) x)]
+                                    (if (< k (form-count s)) (recur (+ k 1) (reader-accum-push a (form-nth s k))) a))))
+                     (make-list (accumulator-2 s x)))))
+          x)))))
+(defn eo-lazy-body [f from env spawn?]   ;; future / lazy-seq / delay: a body that runs later, or elsewhere
+  (eo-label! (if spawn? 33 1))
+  (eo-captures! f env)
+  (let [r (eo-site-root! 1)
+        saved (deref eo-loops)]
+    (reset! eo-loops (conj saved [2 []]))
+    (eo-escape! (eo-body f from env))
+    (reset! eo-loops saved)
+    (eo-of r)))
+(defn eo-head-name [x]   ;; the bare name at the head of the list x, "" when none
+  (if (if (form-list? x) (> (form-count x) 0) false)
+    (let [h (form-nth x 0)] (if (reader-symbol? h) (reader-symbol-name h) ""))
+    ""))
+(defn eo-struct [f nm env]
+  (let [n (form-count f)]
+    (cond
+      (or (= nm "quote") (= nm "var")) eo-unknown      ;; a constant: a block no frame owns
+      (= nm "comment") eo-scalar
+      (= nm "do") (eo-body f 1 env)
+      (or (= nm "if") (= nm "if-not"))
+        (if (< n 3)
+          (eo-opaque f env)
+          (do (eo-walk (form-nth f 1) env)
+              (eo-join (eo-walk (form-nth f 2) env) (if (> n 3) (eo-walk (form-nth f 3) env) eo-scalar))))
+      (or (= nm "when") (= nm "when-not"))
+        (if (< n 2) eo-scalar (do (eo-walk (form-nth f 1) env) (eo-join (eo-body f 2 env) eo-scalar)))
+      (= nm "cond")
+        (loop [i 1 out eo-none last-kw false]
+          (if (< (+ i 1) n)
+            (let [t (form-nth f i)]
+              (eo-walk t env)
+              (recur (+ i 2) (eo-join out (eo-walk (form-nth f (+ i 1)) env)) (if (reader-keyword? t) true (= t true))))
+            (if last-kw out (eo-join out eo-scalar))))
+      (= nm "and")
+        (loop [i 1 v eo-scalar] (if (< i n) (recur (+ i 1) (eo-walk (form-nth f i) env)) (eo-join v eo-scalar)))
+      (= nm "or")
+        (loop [i 1 out eo-none] (if (< i n) (recur (+ i 1) (eo-join out (eo-walk (form-nth f i) env))) (if (= n 1) eo-scalar out)))
+      (= nm "case")
+        (if (< n 2)
+          eo-scalar
+          (do (eo-walk (form-nth f 1) env)
+              (loop [i 2 out eo-none]
+                (cond (< (+ i 1) n) (recur (+ i 2) (eo-join out (eo-walk (form-nth f (+ i 1)) env)))
+                      (< i n) (eo-join out (eo-walk (form-nth f i) env))
+                      :else out))))
+      (or (= nm "let") (= nm "let*"))
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b)) (eo-body f 2 (eo-let-binds b env)) (eo-opaque f env)))
+      (or (= nm "loop") (= nm "loop*")) (eo-loop f env)
+      (= nm "recur") (eo-recur f env)
+      (or (= nm "fn") (= nm "fn*")) (eo-closure! f env)
+      (= nm "throw") (do (eo-label! 8) (eo-args-escape f 1 env) eo-none)
+      (= nm "assert") (do (eo-label! 8) (eo-args-read f 1 env) eo-scalar)
+      (= nm "try")
+        (loop [i 1 bv eo-scalar cv eo-none]
+          (if (< i n)
+            (let [x (form-nth f i)
+                  hn (eo-head-name x)]
+              (cond
+                (= hn "catch")
+                  (recur (+ i 1) bv
+                         (eo-join cv (eo-body x 3 (if (> (form-count x) 2) (eo-bind env (form-nth x 2) eo-unknown false) env))))
+                (= hn "finally") (do (eo-body x 1 env) (recur (+ i 1) bv cv))
+                :else (recur (+ i 1) (eo-walk x env) cv)))
+            (eo-join bv cv)))
+      (or (= nm "if-let") (= nm "if-some") (= nm "when-let") (= nm "when-some") (= nm "when-first"))
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (if (form-vector? b) (= (form-count b) 2) false))
+            (let [tv (eo-walk (form-nth b 1) env)
+                  e2 (eo-bind env (form-nth b 0) (if (= nm "when-first") (eo-ext tv "*") tv) true)]
+              (if (or (= nm "if-let") (= nm "if-some"))
+                (eo-join (if (> n 2) (eo-walk (form-nth f 2) e2) eo-scalar) (if (> n 3) (eo-walk (form-nth f 3) env) eo-scalar))
+                (eo-join (eo-body f 2 e2) eo-scalar)))
+            (eo-opaque f env)))
+      (= nm "dotimes")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (if (form-vector? b) (= (form-count b) 2) false))
+            (do (eo-walk (form-nth b 1) env)
+                (eo-body f 2 (eo-bind env (form-nth b 0) eo-scalar true))
+                eo-scalar)
+            (eo-opaque f env)))
+      (= nm "doseq")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b))
+            (do (eo-body f 2 (eo-seq-binds b env)) eo-scalar)
+            (eo-opaque f env)))
+      (= nm "for")
+        (let [b (if (> n 1) (form-nth f 1) nil)]
+          (if (if (nil? b) false (form-vector? b))
+            (do (eo-label! 1)
+                (eo-captures! f env)
+                (let [r (eo-site-root! 1)
+                      saved (deref eo-loops)]
+                  (reset! eo-loops (conj saved [2 []]))
+                  (eo-hold! (eo-body f 2 (eo-seq-binds b env)) r)
+                  (reset! eo-loops saved)
+                  (eo-of r)))
+            (eo-opaque f env)))
+      (= nm "while") (do (eo-args-read f 1 env) eo-scalar)
+      (= nm "future") (eo-lazy-body f 1 env true)
+      (or (= nm "lazy-seq") (= nm "delay")) (eo-lazy-body f 1 env false)
+      (or (= nm "->") (= nm "->>")) (eo-walk (eo-thread f (= nm "->>")) env)
+      :else (eo-opaque f env))))      ;; def, set!
+
+;; ── a form ──
+(defn eo-kw-call [f h env]   ;; (:k x) / (:k x default)
+  (let [n (form-count f)
+        v (if (> n 1) (eo-walk (form-nth f 1) env) eo-scalar)
+        d (if (> n 2) (eo-walk (form-nth f 2) env) eo-none)]
+    (eo-join (eo-ext v (eo-key-step h)) d)))
+(defn eo-call [f env]   ;; a call whose head is the symbol h
+  (let [h (form-nth f 0)
+        nm (reader-symbol-name h)
+        sn (reader-symbol-ns h)
+        ns (deref eo-ns)
+        lv (if (nil? sn) (eo-env-get env nm) nil)]
+    (cond
+      ;; a local call head may hold any fn (§2.1)
+      (not (nil? lv)) (do (eo-local-call! lv true) (eo-args-escape f 1 env) eo-unknown)
+      (if (eo-struct? nm) (f1-core-head? h nm (f1-locals0) ns) false) (eo-struct f nm env)
+      ;; a name a with-redefs of this namespace marked: its summary at analysis is none at run time (F1's rule)
+      (if (nil? sn) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)) false) (eo-unknown-call f env)
+      ;; a user macro: this walk expands nothing (an expansion's gensyms are the compile's own)
+      (not (nil? (mx-macro-for-head h ns))) (eo-opaque f env)
+      :else
+        (let [q (f1-qname h ns)]
+          (cond
+            (nil? q) (eo-unknown-call f env)      ;; interop
+            (string-starts-with? q "clojure.core/") (eo-core-call f (substring-from q 13) env)
+            :else (eo-user-call f q env))))))
+(defn eo-list [f env]
+  (let [h (form-nth f 0)]
+    (cond
+      (reader-keyword? h) (eo-kw-call f h env)
+      (reader-symbol? h) (eo-call f env)
+      (eo-fn-lit? h env) (do (eo-label! 1) (eo-inline-fn h (eo-vals f 1 env) nil env))   ;; ((fn [x] …) a)
+      (form-list? h)                                                                     ;; ((comp f g) a)
+        (let [v (eo-walk h env)
+              args (eo-vals f 1 env)]
+          (eo-fncall! h v (eo-all-of args) env))
+      (or (form-vector? h) (form-map? h) (form-set? h))                                  ;; ({:a 1} k): a lookup
+        (let [v (eo-walk h env)] (eo-args-read f 1 env) (eo-ext v "?"))
+      :else (eo-unknown-call f env))))
+(defn eo-coll-lit [f env]   ;; a vector, map or set literal: a block the frame builds, holding its items
+  (let [n (form-count f)
+        r (eo-site-root! 1)
+        m? (form-map? f)]
+    (if (< 0 n) (eo-label! 1) nil)
+    (loop [i 0]
+      (if (< i n)
+        (let [v (eo-walk (form-nth f i) env)]
+          (eo-hold! v r)
+          ;; a map literal's value at a keyword key: the block the frame built there is the map's child, so a read of
+          ;; the key is that block — a map of cells is its cells (ESC's THE CELL MAP, from the roots)
+          (if (if m? (if (= (bit-and i 1) 1) (reader-keyword? (form-nth f (- i 1))) false) false)
+            (if (if (= (count v) 1) (eo-frame-cell? (nth v 0)) false)
+              (eo-child-add! r (eo-key-step (form-nth f (- i 1))) (nth (nth v 0) 1))
+              nil)
+            nil)
+          (recur (+ i 1)))
+        nil))
+    (eo-of r)))
+(defn eo-walk [f env]
+  (cond
+    (not (eo-step!)) eo-unknown
+    (nil? f) eo-scalar
+    (reader-symbol? f) (eo-sym f env)
+    (reader-keyword? f) eo-scalar
+    (js-string? f) eo-unknown        ;; a string constant: a block no frame owns
+    (or (form-vector? f) (form-map? f) (form-set? f)) (eo-coll-lit f env)
+    (form-list? f) (if (= (form-count f) 0) eo-unknown (eo-list f env))
+    :else eo-scalar))                ;; a number, a boolean, a char
+
+;; ── one arity, and a definition's fixed point ──
+(defn eo-top-entry [q nfix rest?]   ;; no summary could be read: the unknown callee's (§2.2)
+  [q nfix rest? 64 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 2)) m)) "shared"])
+(defn eo-classes-note! []   ;; the watched definition's let / loop bindings, classed; two classes for a name are shared
+  (let [bs (deref eo-binds)]
+    (loop [i 0 out (deref eo-watch-out)]
+      (if (< (+ i 1) (count bs))
+        (let [nm (nth bs i)
+              c (eo-class-of (nth bs (+ i 1)))
+              hit (loop [k 0] (if (< (+ k 1) (count out)) (if (= (nth out k) nm) k (recur (+ k 2))) -1))]
+          (recur (+ i 2)
+                 (if (< hit 0)
+                   (conj (conj out nm) c)
+                   (if (= (nth out (+ hit 1)) c) out (assoc out (+ hit 1) "shared")))))
+        (reset! eo-watch-out out)))))
+;; the arity [ps] of q, its body f's elements from i: read, settled, and written as its entry
+;; [q n rest? labels cells latent modes result]
+(defn eo-frame-run [q ps f i]
+  (eo-frame-reset!)
+  (reset! eo-fuel 40000)
+  (let [amp (eo-amp ps)
+        np (form-count ps)
+        nfix (if (< amp 0) np amp)]
+    (loop [k 0] (if (< k nfix) (do (eo-root-make! 0 k) (recur (+ k 1))) nil))   ;; root k is parameter k
+    (reset! eo-loops [[0 []]])
+    (let [env (loop [k 0 e []]
+                (if (< k np)
+                  (recur (+ k 1)
+                         (cond (= k amp) e
+                               (< k nfix) (eo-bind e (form-nth ps k) (eo-of k) false)
+                               :else (eo-bind e (form-nth ps k) eo-unknown false)))      ;; a rest parameter is shared
+                  e))
+          res (eo-body f i env)]
+      (eo-fate! res 1)
+      (eo-settle!)
+      (if (if (nil? q) false (= q (deref eo-watch))) (eo-classes-note!) nil)
+      (if (< (deref eo-fuel) 1)
+        (eo-top-entry q nfix (not (< amp 0)))
+        (let [lab (deref eo-lab)
+              cs (deref eo-cells)
+              ;; a kind with an effect the row cannot name carries the label alone (eo-unt?)
+              cells (loop [k 0 out []]
+                      (if (< k (count cs))
+                        (let [c (nth cs k)]
+                          (recur (+ k 1)
+                                 (if (if (string-starts-with? c "r:") (eo-has? lab 128) (eo-has? lab 256)) out (conj out c))))
+                        out))
+              modes (loop [k 0 m []] (if (< k nfix) (recur (+ k 1) (conj m (nth (deref eo-rm) k))) m))]
+          [q nfix (not (< amp 0)) (bit-and lab 127) cells (deref eo-lat) modes (eo-result-text res)])))))
+(defn eo-vec=? [a b]
+  (if (= (count a) (count b))
+    (loop [i 0] (if (< i (count a)) (if (= (nth a i) (nth b i)) (recur (+ i 1)) false) true))
+    false))
+(defn eo-ent=? [a b]
+  (if (= (nth a 3) (nth b 3))
+    (if (= (nth a 5) (nth b 5))
+      (if (= (nth a 7) (nth b 7))
+        (if (eo-vec=? (nth a 4) (nth b 4)) (eo-vec=? (nth a 6) (nth b 6)) false)
+        false)
+      false)
+    false))
+(defn eo-ents=? [a b]
+  (if (= (count a) (count b))
+    (loop [i 0] (if (< i (count a)) (if (eo-ent=? (nth a i) (nth b i)) (recur (+ i 1)) false) true))
+    false))
+(defn eo-ars-entries [q ars bottom?]   ;; each arity's bottom (borrowed, no result yet, the empty row) or top
+  (loop [k 0 out []]
+    (if (< k (count ars))
+      (let [ps (nth (nth ars k) 0)
+            amp (eo-amp ps)
+            nfix (if (< amp 0) (form-count ps) amp)]
+        (recur (+ k 1)
+               (conj out (if bottom?
+                           [q nfix (not (< amp 0)) 0 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 0)) m)) ""]
+                           (eo-top-entry q nfix (not (< amp 0)))))))
+      out)))
+;; the entries of q's arities. A definition that calls itself is solved from the bottom upward (§2.2): each round
+;; reads its bodies against the round before, until a round changes nothing.
+(defn eo-infer-arities [q ars]
+  (let [out (loop [ents (eo-ars-entries q ars true) round 0]
+              (reset! eo-self q)
+              (reset! eo-self-ents ents)
+              (reset! eo-self-used false)
+              (if (if (nil? q) false (= q (deref eo-watch))) (reset! eo-watch-out []) nil)
+              (let [new (loop [k 0 o []]
+                          (if (< k (count ars))
+                            (let [ar (nth ars k)] (recur (+ k 1) (conj o (eo-frame-run q (nth ar 0) (nth ar 1) (nth ar 2)))))
+                            o))]
+                (cond (not (deref eo-self-used)) new
+                      (eo-ents=? ents new) new
+                      (< round 8) (recur new (+ round 1))
+                      :else (eo-ars-entries q ars false))))]
+    (reset! eo-self nil)
+    (reset! eo-self-ents nil)
+    out))
+
+;; ── the record lines (§2.5) ──
+(defn eo-arity-text [e] (str (nth e 1) (if (nth e 2) "+" "")))
+(defn eo-effect-line [e]
+  (let [cs (nth e 4)
+        lat (nth e 5)
+        s (loop [i 0 s (str "effect " (eo-arity-text e) " " (eo-labels-text (nth e 3)))]
+            (if (< i (count cs)) (recur (+ i 1) (str s " " (nth cs i))) s))]
+    (if (= lat 0)
+      s
+      (str s " latent="
+           (loop [i 0 t ""] (if (< i 30) (recur (+ i 1) (if (eo-lat? lat i) (if (= t "") (str i) (str t "," i)) t)) t))))))
+(defn eo-own-line [e]
+  (let [ms (nth e 6)]
+    (str "own " (eo-arity-text e) " "
+         (if (= (count ms) 0)
+           "-"
+           (loop [i 0 t ""]
+             (if (< i (count ms))
+               (recur (+ i 1) (str t (if (= i 0) "" ",") (let [m (nth ms i)] (cond (= m 0) "b" (= m 1) "c" :else "s"))))
+               t)))
+         " -> " (if (= (nth e 7) "") "shared" (nth e 7)))))
+(defn eo-parse-entry [lines]   ;; one arity's two lines → its entry (no name)
+  (let [et (eo-split (nth lines 0) " ")
+        ot (eo-split (nth lines 1) " ")
+        at (nth et 1)
+        rest? (string-ends-with? at "+")
+        nfix (eo-int (if rest? (subs at 0 (- (string-length at) 1)) at))
+        cells (loop [i 3 out []]
+                (if (< i (count et))
+                  (let [t (nth et i)]
+                    (recur (+ i 1) (if (or (string-starts-with? t "r:") (string-starts-with? t "w:")) (eo-sorted-add out t) out)))
+                  out))
+        lat (loop [i 3 b 0]
+              (if (< i (count et))
+                (let [t (nth et i)]
+                  (recur (+ i 1)
+                         (if (string-starts-with? t "latent=")
+                           (let [xs (eo-split (substring-from t 7) ",")]
+                             (loop [k 0 b b]
+                               (if (< k (count xs))
+                                 (let [x (eo-int (nth xs k))]
+                                   (recur (+ k 1) (if (if (< x 0) false (< x 30)) (bit-or b (bit-shift-left 1 x)) b)))
+                                 b)))
+                           b)))
+                b))
+        mt (nth ot 2)
+        modes (if (= mt "-")
+                []
+                (let [xs (eo-split mt ",")]
+                  (loop [k 0 m []]
+                    (if (< k (count xs))
+                      (recur (+ k 1) (conj m (let [x (nth xs k)] (cond (= x "b") 0 (= x "c") 1 :else 2))))
+                      m))))]
+    [nil nfix rest? (eo-labels-bits (nth et 2)) cells lat modes (if (< 4 (count ot)) (nth ot 4) "shared")]))
+
+;; ── the summary as data (§2.1, §2.2): what the test surface and the other units read ──
+(defn eo-labels-set [bits]
+  (loop [i 0 s (hash-set)]
+    (if (< i 7) (recur (+ i 1) (if (eo-has? bits (eo-label-bit i)) (conj s (keyword (eo-label-name i))) s)) s)))
+(defn eo-target-data [t]   ;; "p0.code" → [:p 0 :code] · "g:ns/x" → [:g "ns/x"] · "f:a" → [:free "a"]
+  (cond
+    (string-starts-with? t "g:") (vector :g (substring-from t 2))
+    (string-starts-with? t "f:") (vector :free (substring-from t 2))
+    :else (let [s (eo-split (substring-from t 1) ".")]
+            (loop [i 1 out (vector :p (eo-int (nth s 0)))]
+              (if (< i (count s)) (recur (+ i 1) (conj out (keyword (nth s i)))) out)))))
+(defn eo-cells-set [cells]
+  (loop [i 0 s (hash-set)]
+    (if (< i (count cells))
+      (let [c (nth cells i)]
+        (recur (+ i 1) (conj s (vector (if (string-starts-with? c "r:") :r :w) (eo-target-data (substring-from c 2))))))
+      s)))
+(defn eo-latent-set [bits]
+  (loop [i 0 s (hash-set)] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (conj s i) s)) s)))
+(defn eo-result-data [r]
+  (cond
+    (= r "fresh") :fresh
+    (= r "scalar") :scalar
+    (string-starts-with? r "reuse:") (vector :reuse (eo-int (substring-from r 6)))
+    (string-starts-with? r "alias:")
+      (let [s (eo-split (substring-from r 6) ".")]
+        (vector :alias (eo-int (nth s 0))
+                (loop [i 1 out []]
+                  (if (< i (count s))
+                    (let [x (nth s i)] (recur (+ i 1) (conj out (if (or (= x "@") (= x "*")) x (keyword x)))))
+                    out))))
+    :else :shared))
+(defn eo-ent-summary [e]
+  (let [ms (nth e 6)]
+    (hash-map :arity (nth e 1)
+              :rest (nth e 2)
+              :effect (hash-map :labels (eo-labels-set (nth e 3)) :cells (eo-cells-set (nth e 4)) :latent (eo-latent-set (nth e 5)))
+              :own (hash-map :params (loop [i 0 v []]
+                                       (if (< i (count ms))
+                                         (recur (+ i 1) (conj v (let [m (nth ms i)] (cond (= m 0) :borrowed (= m 1) :consumed :else :shared))))
+                                         v))
+                             :result (eo-result-data (nth e 7))))))
+(defn eo-target-text [t]   ;; [:p 0 :code] → "p0.code"
+  (let [k (name (nth t 0))]
+    (cond (= k "g") (str "g:" (nth t 1))
+          (= k "free") (str "f:" (nth t 1))
+          :else (loop [i 2 s (str "p" (nth t 1))] (if (< i (count t)) (recur (+ i 1) (str s "." (name (nth t i)))) s)))))
+(defn eo-result-text-of [r]   ;; §2.2's result as data → §2.5's text
+  (if (vector? r)
+    (let [k (name (nth r 0))]
+      (if (= k "reuse")
+        (str "reuse:" (nth r 1))
+        (let [p (nth r 2)]
+          (loop [i 0 s (str "alias:" (nth r 1))]
+            (if (< i (count p)) (recur (+ i 1) (str s "." (let [x (nth p i)] (if (string? x) x (name x))))) s)))))
+    (name r)))
+(defn eo-summary-entry [s]   ;; the summary as data → its entry (no name)
+  (let [eff (get s :effect)
+        own (get s :own)
+        ls (get eff :labels)
+        cv (vec (get eff :cells))
+        lv (get eff :latent)
+        ps (get own :params)]
+    [nil
+     (get s :arity)
+     (if (get s :rest) true false)
+     (loop [i 0 b 0] (if (< i 7) (recur (+ i 1) (if (contains? ls (keyword (eo-label-name i))) (bit-or b (eo-label-bit i)) b)) b))
+     (loop [i 0 out []]
+       (if (< i (count cv))
+         (let [c (nth cv i)] (recur (+ i 1) (eo-sorted-add out (str (name (nth c 0)) ":" (eo-target-text (nth c 1))))))
+         out))
+     (loop [i 0 b 0] (if (< i 30) (recur (+ i 1) (if (contains? lv i) (bit-or b (bit-shift-left 1 i)) b)) b))
+     (loop [i 0 m []]
+       (if (< i (count ps))
+         (recur (+ i 1) (conj m (let [x (name (nth ps i))] (cond (= x "borrowed") 0 (= x "consumed") 1 :else 2))))
+         m))
+     (eo-result-text-of (get own :result))]))
+(defn eo-lines [summary]   ;; one arity's summary → its two record lines
+  (let [e (eo-summary-entry summary)] (vector (eo-effect-line e) (eo-own-line e))))
+(defn eo-parse-lines [lines]   ;; and back: {:effect … :own …}
+  (let [s (eo-ent-summary (eo-parse-entry lines))] (hash-map :effect (get s :effect) :own (get s :own))))
+;; the purity projection (§2.1): what F1's gate asks of a row
+(defn eo-purity [effect]
+  (let [ls (if (nil? effect) nil (get effect :labels))
+        known (loop [i 0 k 0] (if (< i 7) (recur (+ i 1) (if (contains? ls (keyword (eo-label-name i))) (+ k 1) k)) k))]
+    (cond
+      (nil? effect) "unknown"
+      (< known (count ls)) "impure"       ;; a unit-4 capability label
+      (or (contains? ls :write-cell) (contains? ls :throw) (contains? ls :io) (contains? ls :spawn)) "impure"
+      (or (contains? ls :any) (contains? ls :read-cell)) "unknown"
+      (< 0 (count (get effect :latent))) "unknown"
+      :else "pure")))
+
+;; ── noting a definition ──
+(defn eo-note-arities! [q ars]
+  (let [ents (eo-infer-arities q ars)]
+    (loop [i 0]
+      (if (< i (count ents))
+        (let [e (nth ents i)
+              e2 (if (= (nth e 7) "") (assoc e 7 "shared") e)]     ;; never returns: written shared (§2.2)
+          (eo-table-push! e2)
+          (if (eo-trace?) (eo-trace! (str q " | " (eo-effect-line e2) " | " (eo-own-line e2))) nil)
+          (recur (+ i 1)))
+        nil))))
+(defn eo-note-flags! [q name-sym dmeta]   ;; the boundary of q's note, and whether a binding may rebind it
+  (eo-table-push! [q -1])
+  (if (or (f1-meta-rebind? (reader-symbol-meta-form name-sym)) (f1-meta-rebind? dmeta)) (eo-table-push! [q -2 "dyn"]) nil))
+;; (def name init), as vs-def-core reaches it: a fn's arities are inferred; any other init names a cell or a value
+(defn eo-note-def! [qualified name-sym dmeta init ns]
+  (reset! eo-ns ns)
+  (eo-note-flags! qualified name-sym dmeta)
+  (if (if (form-list? init) (fn-form? init) false)
+    (eo-note-arities! qualified (eo-arities init))
+    (let [hn (eo-head-name init)]
+      (eo-table-push! [qualified -2 (if (or (= hn "atom") (= hn "volatile!")) "cell" "val")])))
+  nil)
+(defn eo-summary-of [qname argc]   ;; this compile's table (unit 1's record reader and corpus table join here)
+  (let [e (eo-sum-find qname argc)] (if (nil? e) nil (eo-ent-summary e))))
+
+;; ── the test surface ──
+;; the top-level form `form`, already analyzed in ns: a (defn name …) / (defn- name …) / (def name init) is noted from
+;; its source. Its qualified name, or nil.
+(defn eo-note-top! [form ns]
+  (if (if (form-list? form) (if (> (form-count form) 2) (reader-symbol? (form-nth form 1)) false) false)
+    (let [h (form-nth form 0)
+          hn (if (reader-symbol? h) (reader-symbol-name h) "")
+          name-sym (form-nth form 1)
+          n (form-count form)
+          q (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name name-sym))]
+      (cond
+        (or (= hn "defn") (= hn "defn-"))
+          (let [i1 (if (js-string? (form-nth form 2)) 3 2)
+                dmeta (if (if (< i1 n) (form-map? (form-nth form i1)) false) (form-nth form i1) nil)]
+            (reset! eo-ns ns)
+            (eo-note-flags! q name-sym dmeta)
+            (eo-note-arities! q (eo-arities-at form (if (nil? dmeta) i1 (+ i1 1))))
+            q)
+        (= hn "def")
+          (do (eo-note-def! q name-sym nil (form-nth form (if (if (= n 4) (js-string? (form-nth form 2)) false) 3 2)) ns)
+              q)
+        :else nil))
+    nil))
+(defn eo-ns-form-name [form]   ;; (ns name …): its name; nil for any other form
+  (if (if (form-list? form)
+        (if (> (form-count form) 1)
+          (if (reader-symbol? (form-nth form 0)) (reader-symbol? (form-nth form 1)) false)
+          false)
+        false)
+    (if (= (reader-symbol-name (form-nth form 0)) "ns") (reader-symbol-name (form-nth form 1)) nil)
+    nil))
+(defn eo-source-run! [src]   ;; read, analyze and note every form of src in a fresh compile; the names noted, in order
+  (let [acc (vs.reader/read-string-all src nil)
+        n (js-length acc)]
+    (loop [i 0 ns (vs.analyzer-scope/nsc-new nil) out []]
+      (if (< i n)
+        (let [form (js-nth acc i)
+              nn (eo-ns-form-name form)
+              ns2 (if (nil? nn) ns (vs.analyzer-scope/nsc-new nn))]     ;; an ns form opens its namespace
+          (vs-analyze form (vs.analyzer-scope/sc-new) ns2 nil)
+          (let [q (eo-note-top! form ns2)]
+            (recur (+ i 1) ns2 (if (nil? q) out (eo-vadd out q)))))
+        out))))
+(defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
+  (let [saved (deref eo-table)]
+    (reset! eo-table nil)
+    (let [qs (eo-source-run! src)
+          out (loop [i 0 m (hash-map)]
+                (if (< i (count qs))
+                  (let [q (nth qs i)
+                        es (eo-entries-of q)]
+                    (recur (+ i 1)
+                           (assoc m q (loop [k 0 v []] (if (< k (count es)) (recur (+ k 1) (conj v (eo-ent-summary (nth es k)))) v)))))
+                  m))]
+      (reset! eo-table saved)
+      out)))
+(defn eo-summary [sums qname]   ;; the first arity's summary, nil when qname has none
+  (let [v (get sums qname)] (if (nil? v) nil (if (= (count v) 0) nil (nth v 0)))))
+(defn eo-summary-arity [sums qname n]
+  (let [v (get sums qname)]
+    (if (nil? v)
+      nil
+      (loop [i 0] (if (< i (count v)) (if (= (get (nth v i) :arity) n) (nth v i) (recur (+ i 1))) nil)))))
+(defn eo-binding-classes [src qname]   ;; {"name" class} for every let / loop binding of qname's body (§2.3)
+  (let [saved (deref eo-table)]
+    (reset! eo-table nil)
+    (reset! eo-watch qname)
+    (reset! eo-watch-out [])
+    (eo-source-run! src)
+    (let [out (deref eo-watch-out)]
+      (reset! eo-watch nil)
+      (reset! eo-watch-out nil)
+      (reset! eo-table saved)
+      (loop [i 0 m (hash-map)]
+        (if (< (+ i 1) (count out)) (recur (+ i 2) (assoc m (nth out i) (keyword (nth out (+ i 1))))) m)))))
+;; one form read in a frame of its own. kind: 0 evaluating it (a fn literal: calling it, inferPurity's convention);
+;; locals: [name value …]. Answers the entry (no name, no parameters).
+(defn eo-form-entry [form ns env free?]
+  (eo-frame-reset!)
+  (reset! eo-fuel 40000)
+  (reset! eo-ns (if (nil? ns) (vs.analyzer-scope/nsc-new nil) ns))
+  (reset! eo-self nil)
+  (reset! eo-free free?)
+  (let [res (if (eo-fn-lit? form env) (do (eo-label! 1) (eo-inline-fn form nil nil env)) (eo-walk form env))]
+    (eo-fate! res 1)
+    (eo-settle!)
+    (reset! eo-free false)
+    (if (< (deref eo-fuel) 1)
+      (eo-top-entry nil 0 false)
+      (let [lab (deref eo-lab)
+            cs (deref eo-cells)
+            cells (loop [k 0 out []]
+                    (if (< k (count cs))
+                      (let [c (nth cs k)]
+                        (recur (+ k 1) (if (if (string-starts-with? c "r:") (eo-has? lab 128) (eo-has? lab 256)) out (conj out c))))
+                      out))]
+        [nil 0 false (bit-and lab 127) cells (deref eo-lat) [] (eo-result-text res)]))))
+(defn eo-effect-of-form [form]   ;; the row of evaluating one form in namespace user, free symbols unknown
+  (get (eo-ent-summary (eo-form-entry form nil [] true)) :effect))
+(defn eo-purity-of-form [form] (eo-purity (eo-effect-of-form form)))
+
+;; ── the queries the other units read (§2.3; unit 5's contracts, U5 §2.1) ──
+;; env: {:locals <names: F1's locals vector, or a vector> :ns <nsc> :classes {name class}}
+(defn eo-env-names [env]   ;; the locals as [name …]
+  (let [l (get env :locals)]
+    (cond (nil? l) []
+          (vector? l) l
+          :else (loop [i 0 out []] (if (< i (form-count l)) (recur (+ i 1) (conj out (form-nth l i))) out)))))
+;; the frame's locals from env: a :shared (or unclassed) binding is unknown, a :scalar one a scalar, a :local /
+;; :read-sink one a root of its own that another holder keeps (kind 0: a borrowed value)
+(defn eo-env-frame! [env]
+  (let [names (eo-env-names env)
+        cls (get env :classes)]
+    (eo-frame-reset!)
+    (loop [i 0 e []]
+      (if (< i (count names))
+        (let [nm (nth names i)
+              c (if (nil? cls) nil (get cls nm))
+              cn (if (nil? c) "shared" (name c))]
+          (recur (+ i 1)
+                 (conj (conj e nm)
+                       (cond (= cn "scalar") eo-scalar
+                             (or (= cn "local") (= cn "read-sink")) (eo-of (eo-root-make! 0 i))
+                             :else eo-unknown))))
+        e))))
+(defn eo-form-in-env [form env]   ;; form walked in env's frame: its value (the frame left settled)
+  (let [e (eo-env-frame! env)
+        ns (get env :ns)]
+    (reset! eo-fuel 40000)
+    (reset! eo-ns (if (nil? ns) (vs.analyzer-scope/nsc-new nil) ns))
+    (reset! eo-self nil)
+    (let [res (if (eo-fn-lit? form e) (do (eo-label! 1) (eo-inline-fn form nil nil e)) (eo-walk form e))]
+      (eo-settle!)
+      res)))
+(defn row-of [form env]   ;; the label set of form (a fn literal: of calling it), a called parameter folded to :any
+  (let [res (eo-form-in-env form env)
+        lab (bit-and (deref eo-lab) 127)]
+    (eo-labels-set (if (if (= (deref eo-lat) 0) (< 0 (deref eo-fuel)) false) lab (bit-or lab 64)))))
+;; :owned — a fresh value, this use its only one · :borrowed — a binding another holder keeps · :shared — anything
+;; else. (A :local / :read-sink binding's LAST use is :owned by §2.3; this reads no liveness, so it answers :borrowed.)
+(defn own-of [form env]
+  (let [res (eo-form-in-env form env)
+        n (count res)]
+    (cond
+      (< (deref eo-fuel) 1) :shared
+      (= n 0) :shared
+      (eo-all-scalar? res) :owned
+      (if (= n 1) (if (eo-whole? (nth res 0)) (= (eo-alt-text (nth res 0)) "fresh") false) false) :owned
+      (loop [i 0]
+        (if (< i n)
+          (let [a (nth res i)]
+            (if (if (= (nth a 0) 1) true (if (eo-rooted? a) (= (nth (deref eo-rk) (nth a 1)) 0) false)) (recur (+ i 1)) false))
+          true)) :borrowed
+      :else :shared)))
+;; :borrowed-read when the fn literal's own summary has parameter i borrowed and no cell effect through it (or one
+;; the row cannot place); else :escapes
+(defn param-use [fn-form i]
+  (if (if (form-list? fn-form) (fn-form? fn-form) false)
+    (let [ars (eo-arities fn-form)
+          ar (loop [k 0]
+               (if (< k (count ars))
+                 (let [ps (nth (nth ars k) 0)
+                       amp (eo-amp ps)]
+                   (if (< i (if (< amp 0) (form-count ps) amp)) (nth ars k) (recur (+ k 1))))
+                 nil))]
+      (if (nil? ar)
+        :escapes
+        (do (reset! eo-ns (vs.analyzer-scope/nsc-new nil))
+            (reset! eo-self nil)
+            (let [e (eo-frame-run nil (nth ar 0) (nth ar 1) (nth ar 2))
+                  cs (nth e 4)
+                  pre (str "p" i)
+                  through (loop [k 0]
+                            (if (< k (count cs))
+                              (let [t (substring-from (nth cs k) 2)]
+                                (if (or (= t pre) (string-starts-with? t (str pre "."))) true (recur (+ k 1))))
+                              false))]
+              (if (if (= (nth (nth e 6) i) 0)
+                    (if through false (if (eo-unt? e 2) false (not (eo-unt? e 4))))
+                    false)
+                :borrowed-read
+                :escapes)))))
+    :escapes))
 ;; the threaded shape (U2.2 HOOK): clojure.core/->> read as its expansion — a list step takes the
 ;; accumulated value as its LAST element, any other step wraps it as a call, exactly as the ->> macro
 ;; expands. Purely syntactic: the result is the form the author would have written unthreaded, and F1's
