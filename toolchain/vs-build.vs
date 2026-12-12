@@ -1549,7 +1549,17 @@
             (when (exists? (str d "/byform.names")) (file/write-file (str c "/byform.names") (file/read-file (str d "/byform.names"))))
             (file/write-file (str k "/valuescript-dev.key") (str key "\n"))
             (say "dev image " (.slice (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
-            true))))
+            ;; THE DEV IMAGE'S NATIVE BUILD IS THE LANDING'S, NOT THE FIRST LAUNCH'S: every session compile runs on the native
+            ;; build of valuescript-dev.wasm (vs-embed-native: vs-aot --build <image>, cached by the image's bytes), so the
+            ;; landing builds it into this box's cache here. MEASURED before (2026-12-12 12:11-12:47 AM ET, usermanager um1,
+            ;; the first launch after dev image aac458ff): the launch spent 2148 s in vs-aot --build of the dev image (26 C
+            ;; files, 354 MB of C; four cc1 OOM-killed at 12:23 AM ET, then one at a time) before its first form
+            (let [t0 (System/currentTimeMillis)
+                  rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str k "/valuescript-dev.wasm")]
+                               {:cwd root} (str w "/dev-native.log"))]
+              (if (= rc 0)
+                (do (say "dev image native build in " (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/dev-native.log)") true)
+                (do (say "dev image native build FAILED, exit " rc " (" w "/dev-native.log)") false)))))))
 
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]

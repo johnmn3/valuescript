@@ -10,5 +10,6 @@ vs.core/rt-mksym2
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-scat
+vs.core/rt-var-find
 vs.core/rt-var-named
 vs.macros/defn-core

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
-span sha256:e5ae33c26abaf7fff4475e9ddec8fbf7c341f5cc0e66ed63a4d5f1247e9ad994 1322
-module fn fn.wasm sha256:3afbe28bced44724501503377436a5d6a646205df3849bf35b802a9a99711daf 3527 kind=1
+span sha256:427b0e79cfd1642cc51104d13ee6148b52745e9d6890bc7014c1471973be3057 1985
+module fn fn.wasm sha256:cfeafaa07cc5eefed91a1c4185f200d8958e2c30e6d4e2c975ff3c14256e26c1 3639 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 " vs-core-macro-set"
@@ -38,4 +38,4 @@ inline vs.core/prog-h-name-var
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-var-minted
 layout value
-minter fe9441174c4c5496f7a9dbbdfe7b5962e292737298150ad1696190caa8329b33
+minter 62c8c29c46a19627c60d2701eb9eee1657b57c0b5cb19c7e1c2cacd4d817f505
