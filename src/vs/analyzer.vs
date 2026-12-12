@@ -5585,6 +5585,16 @@
       (vs-dispatch-special nm bf scope ns opts)
       (and (core-sync-name? nm) (> (form-count form) 1))
       (vs-analyze (java-sync-form (form-nth bf 0) bf) scope ns opts)
+      ;; A QUALIFIED HEAD IS NEVER A LOCAL (Clojure's rule: clojure.core/cond names the Var, whatever the scope binds):
+      ;; with a local of the bare name in scope, the bare form re-analyzed would call the local (F3), so the special
+      ;; form is dispatched and the built-in macro expanded here. MEASURED before (2026-12-11, byname image
+      ;; 221b56b556cdb6e3, exec5/rd13): (defn fb [cond] (clojure.core/cond (nil? cond) :a :else :b)) evaluated every
+      ;; clause as the arguments of a call of the local -- eve.db.ds.util's if+-rewrite-cond-impl (its parameter is
+      ;; named cond) recursed forever, so probe1 trapped at eve.db.ds.db/assoc-auto-tempids' cond+ (rep/ts6, form 764)
+      (and (local-head? nm scope) (special-form-name? nm) (not (head-never-shadowed? nm)))
+      (vs-dispatch-special nm bf scope ns opts)
+      (and (local-head? nm scope) (not (nil? (lookup-macro nm))) (vs.macros/builtin-macro-form? nm bf))
+      (vs-analyze (rt-loc-macro (apply-macro nm bf) form nm) scope ns opts)
       :else (vs-analyze bf scope ns opts))))
 ;; ── THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2) ─────────────────────────────
 ;; A `(line-seq x)` written as the collection of a reduce (2 or 3 args), transduce (3 or 4), into (2 or 3), run! or a
