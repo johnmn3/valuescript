@@ -2261,3 +2261,54 @@ edit below is static reading against the census rows
   - Whether a program that requires vs.analyzer composes and runs with the carry as it is now. Before the marker,
     the 2026-12-04 measurement had every such file refuse at `make-vector`. Q2 spelled that name
     `vs.analyzer/make-vector`. One such test (lu_noret_test) runs on the current pair after Q3's run.
+
+### Q3's corpus cost, measured, 2026-12-12 (5:56 – 6:34 AM ET): one file a session, pair 95a011ef
+
+- **C's rulings this hour** (mailbox out/un.md):
+  - 5:35 AM ET: no objection to a session compile of the corpus without a probe pair or records, on one condition:
+    one file per session, a fresh session each, with each file's last P row's pages logged beside its E-row count.
+  - 5:56 AM ET: "(a), as my 4:53 answer already said for this case (if c0343 grows, the lazy builder is part of L2,
+    fixed there). Measure first … The source at run time stays in band: the def's own record. Its module carries the
+    :arglists / :doc data as a literal (or a builder fn) in the SAME module, and meta reads it when asked. No module
+    per defn, and no side file or JSON beside the records (CLAUDE.md rule 26). If that needs a record-format change,
+    name it in your change list before L2 freezes."
+- **The run.** `vs build mint --serial --builder 95a011effe3a3f6b`, which compiles each file in its own fresh session.
+  - Marked: the 7 files without a baseline ran 5:56:47 AM ET on, at df52a21a7, E 0.
+  - The other 6 are the Q2 gate's "before" sessions (784ae0a1f). They are byte-equal per form to today, except for
+    2a75ed12a's few analyzer forms.
+  - Unmarked: all 13 copies with the marker removed (4ec92293a's sources), 6:02:21 – 6:34:07 AM ET.
+  - The runs' notes and logs are in the session scratchpad, not the tree.
+
+  | file | modules | last P pages | session wall s | E rows |
+  | --- | --- | --- | --- | --- |
+  | analyzer | 3,175 → 4,744 | 9,617 → 12,561 | 318.4 → 513.9 | 15 |
+  | core | 6,108 → 8,965 | 10,913 → 14,721 | 261.8 → 411.2 | 4 |
+  | jit_wasm | 2,722 → 4,063 | 6,897 → 9,073 | 179.3 → 291.5 | 3 |
+  | macros | 1,276 → 1,905 | 5,601 → 6,465 | 222.6 → 402.4 | 3 |
+  | backend | 660 → 962 | 2,817 → 3,153 | 63.6 → 93.5 | 0 |
+  | runtime_abi | 354 → 529 | 1,201 → 1,345 | 11.1 → 24.9 | 1 |
+  | analyzer_scope | 320 → 481 | 1,217 → 1,361 | 14.1 → 22.4 | 0 |
+  | encode | 357 → 527 | 1,633 → 1,809 | 30.5 → 47.6 | 0 |
+  | ir | 220 → 325 | 1,025 → 1,137 | 7.2 → 38.3 | 0 |
+  | reader | 241 → 365 | 1,233 → 1,345 | 12.7 → 20.1 | 0 |
+  | wasm_builder | 261 → 395 | 1,057 → 1,201 | 9.7 → 19.1 | 0 |
+  | wasm_numtype | 99 → 148 | 897 → 961 | 4.1 → 5.7 | 0 |
+  | compiler_utils | 64 → 96 | 817 → 833 | 1.5 → 2.6 | 0 |
+  | **corpus** | **15,857 → 23,505 (×1.48)** | peak 14,721 (core, 920 MiB) | **1,136.4 → 1,893.2 (×1.67)** | **26** |
+
+  - Every defn becomes two modules. One is its def. The other is the `prog-h-def-meta!` statement its top-level `do`
+    unrolls into (boot.vs stage 4). In analyzer_scope, 163 forms make two modules and 155 make one; marked, every
+    form makes one.
+  - No session came near 2 GiB (32,768 pages).
+- **Found: the 26 E rows are the program-runtime arms.** 24 are `No such namespace: System` (getenv,
+  currentTimeMillis, nanoTime) and 2 are `… Thread` (core.vs's `Thread/sleep`).
+  - In a `vs.*` namespace the program model has no java lowering. So `unknown-alias?` refuses the class before
+    `java-static-name` keeps the arm as spelled. This is the gap front.vs's header measured on 2026-11-23.
+  - The new analyzer refuses them the same way (static reading). So would L2's first generation, which the builder
+    before it compiles.
+  - item 2's static scan (above) looked only at lowercase one-segment prefixes, which is why it missed them.
+  - The fix, written and held as a patch for C's answer on where it lands (mailbox in/un.md 6:17 AM ET, Q-N1/Q-N2):
+    analyzer.vs's alias arm (line 209) takes `(not (vs.analyzer-scope/java-arm? (string-concat-3 sNs "/" nm)))`, so
+    a JAVA-ARMS name reaches the arm it reached under the marker.
+- **NOT MEASURED yet:** what the records layout makes of a meta statement and of a corpus forward declare, which is
+  now Clojure's `(def x …)` root. A mint of the 8 files with no E row is writing records (6:34:48 AM ET on).
