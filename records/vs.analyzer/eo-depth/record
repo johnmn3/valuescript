@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/eo-depth
+source src/vs/analyzer.vs
+span sha256:04c065fa44a1b99bd92310d4395689f4775366b140310e7f932314bd9c55749d 23
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

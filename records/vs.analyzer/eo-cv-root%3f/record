@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/eo-cv-root?
+source src/vs/analyzer.vs
+span sha256:df1f157de615a491b69b6dcb202471c6b640f7e560fdd3e4312e5bc12269a2b2 170
+module fn fn.wasm sha256:004ed6c7643ac5e31248bbfd04da45e04f05f1dbad15047c1f72cd9bde388eda 893 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+inline vs.analyzer/eo-rooted?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

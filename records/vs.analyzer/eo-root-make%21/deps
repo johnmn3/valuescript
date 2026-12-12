@@ -1,0 +1,13 @@
+conj
+count
+deref
+reset!
+vs.analyzer/eo-rch
+vs.analyzer/eo-rf
+vs.analyzer/eo-rh
+vs.analyzer/eo-rk
+vs.analyzer/eo-rm
+vs.analyzer/eo-rn
+vs.analyzer/eo-rp
+vs.analyzer/eo-rph
+vs.macros/defn-core

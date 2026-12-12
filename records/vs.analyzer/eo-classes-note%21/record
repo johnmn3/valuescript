@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/eo-classes-note!
+source src/vs/analyzer.vs
+span sha256:591fca82f057e5b0366121264512124ccca12bafdc1efd1669ace1e9ce630289 627
+module fn fn.wasm sha256:3bc2c2674ba79be0bfd1606bf584523835839592c42a56d9d55267789adcc672 1314 kind=1
+leaf fn 0 "vs.analyzer/eo-binds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/eo-watch-out"
+leaf fn 4 "count"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/eo-class-of"
+leaf fn 7 "values-equal"
+leaf fn 8 "conj"
+leaf fn 9 "shared"
+leaf fn 10 "assoc"
+leaf fn 11 "reset!"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

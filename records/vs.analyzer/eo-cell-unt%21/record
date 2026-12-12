@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/eo-cell-unt!
+source src/vs/analyzer.vs
+span sha256:5cd3c0c3a2e1164d4196a749f71e5fd15fa2f36a68896074d928346afd66f8e6 64
+module fn fn.wasm sha256:18f5a7b2c5e7d3611032a6b9444e2f87f5f0ab811becc93efb24ee58bd5059f6 623 kind=1
+leaf fn 0 "r"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/eo-lab"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "reset!"
+inline vs.analyzer/eo-label!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

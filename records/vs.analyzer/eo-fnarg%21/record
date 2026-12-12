@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/eo-fnarg!
+source src/vs/analyzer.vs
+span sha256:0ec45ed21bfcb56acc708c9db3e07e7585efe7ddf5962e250c179baddd4e01f3 273
+module fn fn.wasm sha256:2de0b6566b7e9b993eac2beed19dde7271086ea10714ac532b5116b0c1c698fd 1685 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "vs.analyzer/eo-core?"
+leaf fn 4 "fn*"
+leaf fn 5 "vs.analyzer/eo-lab"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.analyzer/lu-mentions?"
+leaf fn 13 "vs.analyzer/eo-fate!"
+leaf fn 14 "vs.analyzer/eo-inline-fn"
+leaf fn 15 "vs.analyzer/eo-walk"
+leaf fn 16 "vs.analyzer/eo-hold!"
+leaf fn 17 "vs.analyzer/eo-fncall!"
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-fn-lit?
+inline vs.analyzer/eo-label!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

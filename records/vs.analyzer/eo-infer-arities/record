@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/eo-infer-arities
+source src/vs/analyzer.vs
+span sha256:bf22f15870d052e3dc23765cd7f23af0b6a81a97a9b42bb1b7a4190c30e4aad4 830
+module fn fn.wasm sha256:fa7cd5d5cb774a343862ab96ef12824594f7cf728e7fddd4c38aafad667997fd 2055 kind=1
+leaf fn 0 "vs.analyzer/eo-ars-entries"
+leaf fn 1 "vs.analyzer/eo-self"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/eo-self-ents"
+leaf fn 5 "vs.analyzer/eo-self-used"
+leaf fn 6 "vs.analyzer/eo-watch"
+leaf fn 7 "deref"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer/eo-watch-out"
+leaf fn 10 "count"
+leaf fn 11 "nth"
+leaf fn 12 "vs.analyzer/eo-frame-run"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf fn 15 "vs.analyzer/eo-ent=?"
+inline vs.analyzer/eo-ents=?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

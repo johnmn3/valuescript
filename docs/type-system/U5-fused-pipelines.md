@@ -919,6 +919,12 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
 
     It also carries, merged, unit 3's effect-row and ownership sections (`a6bd5c1aa`) and unit 1's type tables and env
     contracts (`66bb369b9`).
+    - Re-merged 2026-12-12 4:35 AM ET: ts/unit-3 at its last CHECKED commit, `60087ccea` (batch 17 checked; r27 267
+      passed), on the coordinator's ruling (out/u5.md 4:28 AM ET: "re-merge ts/unit-3 at its last CHECKED commit when
+      the link starts, and name it in U5 §8 in that commit"). It brings roster batches 11–17 (rows 257 → 341). F1's
+      legality reads those rows (`pl-stage-rows` → `pl-call-row` → `row-of`). Clean merge; analyzer.vs auto-merged.
+      Unit 3's unchecked batch 18 (`ea396dc1b`) is not in it. At the real link this is done again, at whatever unit 3
+      commit is checked then.
   - `src/vs/macros.vs`: steps 3, 4, 5a and 6, the fold emitter's cursor, sink, exit and map-read arms
     (`auto-walk-fold` reads spec elements [10]–[14]).
   - `src/vs/jit_wasm.vs`: unit 1 step 1's rung trace (`f340b3051`, which came in with the unit 1 merge), not unit 5's.
@@ -951,6 +957,18 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
   - out/all.md, same time: the first main move is the current landing's packs, and units 3 and 4 go on it. The
     second is the universe re-mint, and units 1, 2, 5 and N go on that one.
   - So on the first move this branch merges main and builds nothing. On the second it merges main and links.
+  - The re-stamp itself is blocked (out/all.md 3:56 AM ET: the eve family's mint exceeds the session's 2 GiB slab;
+    a kernel fix, a new pair and the re-stamp redone come first). So a **probe-only variant** runs meanwhile. The
+    coordinator ruled it at out/u5.md 4:28 AM ET: "Yes, the probe-only variant: a scratch worktree, never pushed to
+    ts/unit-5, with f340b3051's jit_wasm.vs hunk reverted and the two trace sites reading no rung entries."
+    - It removes exactly two things. (1) `src/vs/jit_wasm.vs` is set back to main's (`1a649fd6b`), dropping unit 1's
+      11 rung-trace lines. (2) In analyzer.vs, `pass-trace-arm!`'s call `(vs.jit-wasm/rung-trace-arm! on)` becomes
+      `nil`, and `pass-trace-take!`'s `(vs.jit-wasm/rung-trace-take!)` becomes `[]`. Those are the only two
+      analyzer.vs sites that name the rung trace. No u5 test or bench uses the pass trace.
+    - Its harvest then never touches `jit_wasm.vs`, and it links on main's records with the check unchanged, as unit
+      4's did. It is run alone, in the background, with a log, and its consumers are 1–4 below.
+    - The real probe pair, carrying everything in this list, is still built when the re-stamp lands. That second link
+      is the price of seeing unit 5's own defects before it.
 - **Consumers, in order, on the pair.**
   0. **The probe pair.** `--link <work>` without `--land` stops at `<work>/link/byform.wasm` (vs-build.vs 1682–1683).
      Installing it is `--land`, the coordinator's. A run is pointed at it by `VALUESCRIPT_PATH`, the front's override

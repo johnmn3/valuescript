@@ -222,6 +222,68 @@
         "(defn setf [s i v] (vs.core/rt-struct-set-mut s i v))\n"
         "(defn aset1 [b i x] (vs.core/rt-acc-set b i x))\n"
         "(defn ctor [a b] (let [s (vs.core/rt-struct-alloc-t 7 0 0 0)] (vs.core/rt-struct-set-mut s 0 a) (vs.core/rt-struct-set-mut s 1 b) s))\n"
+        "(defn el [a i] (vs.core/aget a i))\n"
+        "(defn ent [k v] (vs.core/rt-map-entry k v))\n"
+        "(defn vol [v] (vs.core/rt-volatile-new v))\n"
+        "(defn smap [] (vs.core/rt-sorted-map0))\n"
+        "(defn tb [x] (type-byte x))\n"
+        "(defn fso [fr i] (frame-slot-offset fr i))\n"
+        "(defn fss [fr i v] (frame-set-slot-offset fr i v))\n"
+        "(defn fmk [a] (let [b (frame-create 1 2)] (frame-set-slot-offset b 0 a) b))\n"
+        "(defn rfi [x] (ref-instance? x))\n"
+        "(defn pcnt [f] (polymorphic-count f))\n"
+        "(defn eofq [x] (eof-sentinel? x))\n"
+        "(defn sc3 [a b c] (string-concat-3 a b c))\n"
+        "(defn ngt [a b] (vs.core/num-gt a b))\n"
+        "(defn ma [m k v] (vs.core/rt-map-assoc m k v))\n"
+        "(defn sts [s i v] (vs.core/rt-stream-set! s i v))\n"
+        "(defn aw [a v] (vs.core/rt-atom-write! a v))\n"
+        "(defn vn3 [v i d] (vs.core/vector-nth-arm v i d))\n"
+        "(defn dr [a] (js/kr.runtime_deref a))\n"
+        "(defn sp [r p c] (vs.core/rt-strput r p c))\n"
+        "(defn ks [m] (vs.core/__vs-hmKeysArm m))\n"
+        "(defn rth [e] (vs.core/rt-rethrow e))\n"
+        "(defn ag [a i] (aget a i))\n"
+        "(defn isa [x] (js/Array.isArray x))\n"
+        "(defn kw [n s] (vs.reader-host/keyword n s))\n"
+        "(defn chm [m k] (vs.core/rt-coll-map-has? m k))\n"
+        "(defn chm0 [m k] (contains? m k))\n"
+        "(defn cmd [m k] (vs.core/rt-coll-map-dissoc m k))\n"
+        "(defn cmd0 [m k] (dissoc m k))\n"
+        "(defn nt [] (vs.core/rt-nano-time))\n"
+        "(defn nt0 [] (rand))\n"
+        "(defn cn [f o] (vs.core/rt-calln f o))\n"
+        "(defn cn0 [f o] (apply f o))\n"
+        "(defn sh [s] (vs.core/rt-str-hash32 s))\n"
+        "(defn sh0 [s] (hash s))\n"
+        "(defn mv [m] (vs.core/rt-map-vals m))\n"
+        "(defn mv0 [m] (vals m))\n"
+        "(defn ta [t k v] (vs.core/rt-transient-assoc t k v))\n"
+        "(defn ta0 [t k v] (assoc! t k v))\n"
+        "(defn kws [k] (vs.core/rt-kw-str k))\n"
+        "(defn kws0 [k] (name k))\n"
+        "(defn hv [m] (vs.core/__vs-hmValsArm m))\n"
+        "(defn hv0 [m] (vals m))\n"
+        "(defn vn [v i] (vs.core/vector-nth2 v i))\n"
+        "(defn vn0 [v i] (nth v i))\n"
+        "(defn ti [] (vs.core/rt-thread-id))\n"
+        "(defn ti0 [] (rand))\n"
+        "(defn hmc [m] (vs.core/hash-map-count m))\n"
+        "(defn hmc0 [m] (count m))\n"
+        "(defn nq [a b] (vs.core/num-quot a b))\n"
+        "(defn nq0 [a b] (quot a b))\n"
+        "(defn kwo [s] (vs.core/rt-kw-of s))\n"
+        "(defn kwo0 [s] (keyword s))\n"
+        "(defn nr [] (vs.core/num-rand))\n"
+        "(defn nr0 [] (rand))\n"
+        "(defn gd [m k d] (vs.core/rt-get-door m k d))\n"
+        "(defn gd0 [m k d] (get m k d))\n"
+        "(defn nrm [a b] (vs.core/num-rem a b))\n"
+        "(defn nrm0 [a b] (rem a b))\n"
+        "(defn zm [ks xs] (vs.core/rt-zipmap ks xs))\n"
+        "(defn zm0 [ks xs] (zipmap ks xs))\n"
+        "(defn td [t k] (vs.core/rt-transient-dissoc t k))\n"
+        "(defn td0 [t k] (dissoc! t k))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -288,6 +350,67 @@
   (is (= ["effect 3 write-cell w:p0" "own 3 c,b,s -> alias:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/setf"))))
   (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aset1"))))
   (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ctor"))))
+  ;; the seventh batch: an element (a part, nil past the end), a map entry and a volatile (new blocks that hold their
+  ;; arguments, as `vector` and `volatile!`), an empty sorted map (a new block), and the bare intern-table leaf
+  ;; type-byte (a scalar)
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/el"))))
+  (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ent"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vol"))))
+  (is (= ["effect 0 alloc" "own 0 - -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/smap"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/tb"))))
+  ;; the eighth batch, the slab frame family: a slot is a cell (a lazy seq's thunk slot is overwritten in place), so a
+  ;; slot read through a parameter is a cell read and a slot write a cell write; a frame the leaf builds, writes and
+  ;; answers reads as the constructor above does
+  (is (= ["effect 2 read-cell r:p0" "own 2 b,b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fso"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 c,b,s -> alias:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fss"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/fmk"))))
+  ;; the ninth batch: bare intern-table leaves and heap-class tests, each a scalar of its argument, and a string
+  ;; concatenation, a new string of its operands' bytes
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/rfi"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pcnt"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/eofq"))))
+  (is (= ["effect 3 alloc" "own 3 b,b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc3"))))
+  ;; the tenth batch: vs.core leaves classed as the core fn of the same shape — a compare, an assoc (as rt-passoc), a
+  ;; slot write answering the value (as rt-acc-set), an atom's cell written, and an element read with a default, which
+  ;; joins the default into the answer as get's does (the default is consumed, `c`: a parameter the answer may be
+  ;; whole is, as `ident`'s in u3_ownership_test.vs)
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ngt"))))
+  (is (= ["effect 3 alloc" "own 3 c,c,c -> reuse:0"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ma"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 b,b,s -> alias:2"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sts"))))
+  (is (= ["effect 2 write-cell w:p0" "own 2 b,s -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/aw"))))
+  (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn3"))))
+  ;; the eleventh batch: a js/ head a ground row binds reads its row (an atom's deref, as rt-atom-peek), a buffer
+  ;; written in place with a count out, a map's keys (a new seq, as rt-lix), and a leaf that throws its argument
+  (is (= ["effect 1 read-cell r:p0" "own 1 b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/dr"))))
+  (is (= ["effect 3 write-cell w:p0" "own 3 b,b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sp"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ks"))))
+  (is (= "effect 1 throw" (first (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/rth")))))
+  (is (= [:shared] (:params (:own (an/eo-summary leaf-sums "u3.leaf/rth")))))
+  ;; the twelfth batch: a bare aget outside vs.core, a js/ head a ground row binds, a keyword built from its arguments
+  (is (= ["effect 2 -" "own 2 b,b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ag"))))
+  (is (= ["effect 1 -" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/isa"))))
+  (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kw"))))
+  ;; the thirteenth batch: each leaf reads as the core fn named — contains?, dissoc, rand, apply
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/chm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/chm"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cmd"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nt"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/cn"))))
+  ;; the fourteenth batch: hash, vals, assoc!
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sh0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sh"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mv0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/mv"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ta0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ta"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kws0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kws"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/hv0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/hv"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/vn"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ti0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ti"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/hmc0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/hmc"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nq0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nq"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kwo0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/kwo"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nr0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nr"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/gd0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/gd"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/nrm"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/zm"))))
+  (is (= (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td0")) (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/td"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/eo-note-arities!
+source src/vs/analyzer.vs
+span sha256:22226729f615c97a9df4b86f62cc4fb591651af98f8ed774f0bb538a5d34debf 424
+module fn fn.wasm sha256:cf34d9b8dca813791ebf5405f4bcf602ce3ec6e29f9a678fcbc73609e4390747 1644 kind=1
+leaf fn 0 "vs.analyzer/eo-infer-arities"
+leaf fn 1 "count"
+leaf fn 2 "nth"
+leaf fn 3 ""
+leaf fn 4 "values-equal"
+leaf fn 5 "shared"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.analyzer/eo-table-push!"
+leaf fn 8 "vs.analyzer/eo-trace-on"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "VS_OWN_TRACE"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "reset!"
+leaf fn 15 " | "
+leaf fn 16 "vs.analyzer/eo-effect-line"
+leaf fn 17 "vs.analyzer/eo-own-line"
+leaf fn 18 "str"
+leaf fn 19 "VS_OWN_TRACE "
+leaf fn 20 "println"
+inline vs.analyzer/eo-trace!
+inline vs.analyzer/eo-trace?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

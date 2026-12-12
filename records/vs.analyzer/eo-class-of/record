@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-class-of
+source src/vs/analyzer.vs
+span sha256:e0f53646a97e42458547b09134582ac70b8465d697c86ebaa63f023ba4c36232 547
+module fn fn.wasm sha256:6e98127bce5b45cb3cba857464331e353119b27aa3a4933b557ce0016ac7486d 2379 kind=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "nth"
+leaf fn 3 "scalar"
+leaf fn 4 ""
+leaf fn 5 "vs.analyzer/eo-rk"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/eo-rm"
+leaf fn 9 "shared"
+leaf fn 10 "vs.analyzer/eo-rf"
+leaf fn 11 "local"
+leaf fn 12 "vs.analyzer/eo-rch"
+leaf fn 13 "read-sink"
+inline vs.analyzer/eo-all-scalar?
+inline vs.analyzer/eo-child-flag?
+inline vs.analyzer/eo-has?
+inline vs.analyzer/eo-whole?
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

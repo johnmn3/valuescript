@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/eo-note-top!
+source src/vs/analyzer.vs
+span sha256:75d9bb644460b4b9078b809692b145256b29900a6325545a22c2b152ae7f189a 958
+module fn fn.wasm sha256:c85278ddd87488c4070559459b9b628413efa7f3e90d0f9fe96516e353caf456 3403 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "str"
+leaf fn 6 "defn"
+leaf fn 7 "values-equal"
+leaf fn 8 "defn-"
+leaf fn 9 "vs.analyzer/eo-ns"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.analyzer/eo-table-push!"
+leaf fn 14 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 15 "vs.analyzer/f1-meta-rebind?"
+leaf fn 16 "dyn"
+leaf fn 17 "vs.analyzer/eo-arities-at"
+leaf fn 18 "vs.analyzer/eo-note-arities!"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "def"
+leaf fn 21 "vs.analyzer/eo-note-def!"
+inline vs.analyzer/eo-note-flags!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

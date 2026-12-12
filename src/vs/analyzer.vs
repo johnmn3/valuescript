@@ -8127,7 +8127,7 @@
       (if (< (+ i 1) n)
         (let [k (form-nth pat i)
               x (form-nth pat (+ i 1))]
-          (if (if (reader-keyword? k) (if (= (name k) "as") (reader-symbol? x) false) false)
+          (if (if (reader-keyword? k) (if (= (.-name k) "as") (reader-symbol? x) false) false)
             (reader-symbol-name x)
             (recur (+ i step))))
         nil))))
@@ -8152,8 +8152,8 @@
           (conj (conj env (reader-symbol-name pat)) v))
     (or (form-vector? pat) (form-map? pat))
       ;; a destructured name is a part of the value (§2.2); the pattern's own `:as` name is the value itself, and a
-      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's 11:05 PM ET
-      ;; report every name was both, so `(fn [[k x]] x)` read its parameter as returned whole — consumed, not borrowed.)
+      ;; vector pattern's `& name` a view that holds it, so either may reach the root whole. (Until u5's report every
+      ;; name was both, so `(fn [[k x]] x)` read its parameter as returned whole: consumed, not borrowed.)
       (let [names (vs.macros/add-binding-locals pat (f1-locals0))
             as (eo-pat-as pat)
             rst (eo-pat-rest pat)
@@ -8292,6 +8292,113 @@
 ;;     place, v stored there, s answered) · 29 — rt-acc-set (a builder's slot written in place, x stored there, x
 ;;     answered; an index past the length is refused: partiality). A generated constructor (alloc, then a set per
 ;;     field, then the struct) reads as F1's gate reads it (f1-qverdict): the frame's own block, written and answered.
+;; The seventh batch: 1 — the box_bool tests rt-vec-in? (an index below vec_count), rt-finite? ($isfin_raw), rt-bool?,
+;;     rt-float?, rt-int32?, rt-mfn?, rt-xf? (a tag word), rt-regex? ($rgxp), rt-ns? ($nspp), rt-seqview? ($seqp),
+;;     rt-map-entry? ($mentp), rt-bin? ($binp), rt-long? ($lngp), rt-cons? ($cons_listp), rt-vfn? ($vfnp), rt-tuple?
+;;     ($tupp), rt-array-map? ($aord_live), rt-same? (identity); the readers rt-ch-code, rt-bin-len, rt-xf-kind (a
+;;     word read; a refused cast is partiality), rt-trunc-div ($cpnum of the quotient), rt-str-find-last
+;;     ($cs_find_last), rt-isint? ($isint), rt-fc ($fc, scope-form-count's body); type-byte (an intern-table leaf: its
+;;     ground row binds $k7tb, a type byte read) and vs.core's bare alength (its ground row binds $alen: $len_any, a
+;;     count; a value with none is refused, as `count`'s) · 2 — vs.core's bare aget (its ground row binds $aget1: an
+;;     element of a builder, a form or a vector, nil past the end), rt-fnth ($fnth, form-nth's body), rt-xf-arg (the
+;;     descriptor's argument slot), rt-ns-name (the namespace's name slot) · 3 — rt-map-entry ($ment: a new entry
+;;     holding k and v) · 6 — rt-sorted-map0 / rt-sorted-set0 ($khm0, its flag byte set) · 16 — rt-volatile-new (a new
+;;     volatile whose slot holds its argument, as rt-atom-new). aget and alength are keyed vs.core/: a program's aget is
+;;     core.vs's prog--aget--2, not the ground row.
+;; The eighth batch, the slab frame family: compiler intrinsics the emitter lowers in place in every namespace
+;;     (backend.vs's frame arms; jit_wasm.vs w5-intrinsic-callee?), so keyed bare. A frame's slots are written after it
+;;     is built (core.vs's lazy seqs overwrite their thunk slots), so a slot is a cell: 12 — frame-slot-offset,
+;;     frame-slot-string (an i32-load of the slot: the cell read, its content out) · 23 — frame-slot-int (the same, a
+;;     raw number out) · 28 — frame-set-slot-int / -offset / -string (an i32-store into the slot, the value held by the
+;;     frame-store rule, the frame answered) · 6 — frame-create ($fcre: a new block, its header written, every slot nil)
+;;     · 1 — frame-count (the header's count @+16).
+;; The ninth batch: names the corpus calls bare and no corpus file defines, intern-table leaves (intern.vs) and the
+;;     emitter's heap-class tests (jit_wasm.vs w5-intrinsic-callee?), so keyed bare, each declared from its lowering
+;;     in backend.vs: 1 — polymorphic-count (the form's count, the form-count arm), js-string? / quote-not-object? /
+;;     js-array? / quote-array? / reader-array? (type-key tests), object-or-form? (w6k is-object), ref-instance? (w6k
+;;     is-ref, the memory.size guard), cons-instance? / lazy-seq-instance? / eof-sentinel? / skip-sentinel? /
+;;     splice-marker? (heap-class tests), string-ends-with? (runtime_ends_with_p, a boolean), js-nan? (f64.ne of the
+;;     value with itself) · 6 — string-concat-3 (a right fold of runtime_str_flat: each step a fresh leaf of its
+;;     operands' bytes, a rope flattened into it).
+;; The tenth batch, vs.core's leaves ranked 31-130 among core.vs's unknown callees, each classed as the core fn of the
+;;     same shape: 1 — num-gt, num-le ($pcmpf), num-bor, num-shl ($n_bitop), rt-addr, rt-int, rt-state-fcount ($fc),
+;;     rt-map-has? (as contains?), rt-blob-off, vector-count (ground row k7cnt) · 2 — vector-nth-arm (k7vnth2 /
+;;     k7vnth3), rt-hm-get3 and hash-map-get-arm (k7_hmget), rt-clo-name (the name slot), rt-aget1; the three
+;;     3-operand ones answer their not-found argument on a miss, so class 2 joins it as get's default · 3 — rt-xf-new
+;;     (a new block holding its argument), rt-vfn (a new fn object holding its fn), rt-setof (as set), rt-vslice (as
+;;     subvec) · 4 — rt-map-assoc, rt-map-dissoc, rt-set-assoc, rt-vconj-lin, rt-lconj, rt-transient (as assoc,
+;;     dissoc, conj, transient) · 6 — rt-xf-new-n, rt-cs-split, rt-byte, rt-acc-sized · 13 — rt-atom-write! ($kwrite:
+;;     the cell written, the new value held; the displaced value it answers is read through the cell) · 29 —
+;;     rt-stream-set! (a slot written under the store rule, the value answered).
+;;     Not rows: js/kr.runtime_deref (interop), cons-cell (a host stub of .unresolved-callees), the tally's own
+;;     rt-atom-mark!, rt-atom-retire!, rt-kstat-free and rt-epoch-pin, the var table's rt-var-named, rt-var-get,
+;;     rt-var-root, rt-dyn and rt-var-flags, rt-bytes (an argument or a new string), rt-root-with-meta (no core class
+;;     to match), rt-try0 (a caught call).
+;; The eleventh batch: a js/ head whose spelling a ground row binds (program_runtime.vs) reads its row here, as a
+;;     vs.core/ ground row does (eo-call; every other js/ head stays `any`): 12 — js/kr.runtime_deref (kderef: the
+;;     atom's version read, the open scope keeping it) · 1 — js/kr.runtime_atom_p, js/kr.runtime_volatile_p (a tag
+;;     test), js/kr.runtime_box_i32 (a number); and the rest of r18's ranks 31-130 read: 30 — rt-rethrow (it throws
+;;     its argument, as `throw`) · 24 — rt-strput (c's bytes copied into r's buffer, a count out) · 28 —
+;;     rt-arr-kind!, rt-cons-mark! (a word of the first argument written in place, the argument answered) · 2 —
+;;     list-peek-arm (lpeek, as peek), __vs-amGetArm (k7amget) · 3 — __vs-hmKeysArm, __vs-amKeysArm (k7keys, as
+;;     keys), __vs-setSeqArm, __vs-listSeqArm (a new vector of the items, as seq) · 1 — __vs-amContains (k7kp).
+;;     Not rows: js/kr.runtime_cas_BANG (a cell written, its third argument held, a boolean out: no class has that
+;;     shape), rt-lzv and rt-afn (they realize a lazy seq: program code), rt-ns-of (the intern table),
+;;     rt-str-char-at (a scalar or its third argument).
+;; The twelfth batch: the corpus's other js/ heads a ground row binds — 1 — js/Array.isArray (isarr: a tag test),
+;;     js/Number.isFinite, js/Number.isNaN, js/Object.is (a BOOL box), js/Math.trunc, js/Math.abs (a number: the
+;;     argument or a new one, as rt-int) — and macros.vs's: 1 — vs.form-runtime/isNumberForm (isnumf: a tag test) ·
+;;     2 — aget, bare (an intern.vs leaf whose ground row binds the bare spelling, aget1: an element or nil; the
+;;     vs.core/aget row holds in vs.core alone) · 6 — vs.reader-host/keyword (kw2: a new keyword block of its
+;;     arguments' bytes, nothing interned).
+;;     Not rows: vs.core/rt-reader-meta-form (rdmf reads the reader's meta table, slot 460, a cell this vocabulary
+;;     cannot name), vs.reader/keyword-ns (a reader.vs defn: step 5's transport).
+;; The thirteenth batch, r22's ranks 31-130: 1 — num-cast (its argument), num-bxor, num-bandn (as num-band),
+;;     rt-extcid-core (a constant), rt-persisted? (a flag bit), char-code-at-0 (cc0), rt-coll-map-has? (as contains?)
+;;     · 3 — rt-map-keys (as keys), rt-array-zipmap, rt-hash-zipmap (as zipmap), rt-fobj-jxt (a new block holding
+;;     its argument) · 4 — rt-coll-map-dissoc (as dissoc) · 6 — rt-scatn (a new string; coerce_str traps on what it
+;;     cannot render, so no program code) · 7 — rt-nano-time (a clock read, as rand) · 17 — rt-calln (as apply).
+;;     A comparison is a read: a sorted root's comparator, which scanon and skey's index descent call (ucmp ->
+;;     pcall2), is read as `compare` is — as contains?, get, assoc and dissoc read it, and as rt-map-has?,
+;;     __vs-amContains, rt-hm-get3, hash-map-get-arm, rt-passoc, rt-set-assoc, rt-map-assoc and rt-map-dissoc's rows
+;;     already did. The program-code rule below is about a value's own code a leaf runs (printing, realizing, a hook).
+;;     Not rows: rt-trap (it never returns), rt-txn and rt-txn! (the thread's transaction cell), rt-win-fresh? (the
+;;     store window's clock stamp), rt-u1-lazy-off (a global word), rt-var-name (a var's own word), rt-bin-of (its
+;;     argument or a new block, as rt-bytes), rt-first-char (a scalar after a rope's copy), rt-sorted-by (it calls
+;;     its comparator argument now), js/Error. and js/TypeError. (no ground row; the emitter's rewrite is unread).
+;; The fourteenth batch, the rest of r23's ranks 31-130: 1 — rt-str-hash32 (a string's hash, as hash) · 2 —
+;;     rt-thrown-value (a caught marker's payload slot) · 3 — rt-map-vals (as vals) · 4 — rt-transient-assoc (the
+;;     transient written in place, as assoc!; its key lookup a comparison) · 12 — rt-stream-ref (a stream's slot,
+;;     which rt-stream-set! writes in place, read as a cell, as frame-slot-offset).
+;;     Not rows: rt-store! (the store window's global counter), rt-acc-cat (pcat walks through pitems, which can
+;;     realize a lazy seq), rt-try2 (a caught call, as rt-try0), rt-atom-cas-id! (a CAS, as js/kr.runtime_cas_BANG),
+;;     rt-atom-meta-set! (the atom's metadata), rt-typed (a root copied with new metadata, as rt-root-with-meta).
+;; The fifteenth batch, from r24's ranks 130-179: 1 — list-count (ground row k7cnt, as count), rt-form-tag?,
+;;     rt-form-in? (a form's tag byte and count read) · 2 — vector-nth2 (ground row k7nthv, as nth) · 3 —
+;;     __vs-hmValsArm (ground row k7vals: a fresh vector of the values, as vals), rt-seq-from-raw (as rt-seq-from) ·
+;;     5 — rt-mfn-new (a new 'mfn ' block holding its arguments) · 6 — rt-kw-str (a fresh string of the keyword's
+;;     text, as name), rt-text-subs2 (as subs), rt-strleaf (a fresh leaf) · 7 — rt-thread-id (the host's thread id).
+;;     Not rows: rt-read-mark (the thread's read mark), rt-var-root!, rt-var-flags-swap! (the var table),
+;;     rt-thread-base! (the thread's base), rt-sort (its fns are arguments 2 and 3, and eo-hof-fn-at? reads a core
+;;     fn's fn positions by its name), am-dissoc-arm (no body), mmap/ spellings (as i32).
+;;     A comparator, a key's -equiv and its -hash are assumed pure (Clojure's contract; the type system does not check
+;;     it): a lookup that calls one is a read, and unit 4 charges a comparator where it is handed to the root.
+;; The sixteenth batch, from r25's ranks 150-299: 1 — hash-map-count, __vs-amCount (ground row k7cnt, as count),
+;;     hash-map-has-arm, set-has-arm (ground row k7kp, as contains?), num-int, num-double, num-zero?, num-neg?,
+;;     num-quot (their prog:vs.core/num-…/n exports, as int, double, zero?, neg?, quot), rt-class-block-size,
+;;     rt-xnum?, rt-ratio?, rt-bigdec?, rt-vecform?, rt-state-acc-has?, rt-xf-argn, rt-kw-of, rt-kw-find (as
+;;     keyword) · 6 — rt-text-subs3 (as subs) · 7 — num-rand (as rand) · 12 — rt-stream-kind (the stream's slot 0).
+;;     Not rows: rt-get-door (its third argument can be the answer, and class 2 joins a default only by name),
+;;     rt-seal-eq and rt-str-all (not read through), rt-meta-carry, rt-untyped, rt-atom-meta, rt-thread-base,
+;;     the allocator's state, the var table, the binding stack, rt-try3, rt-reduce-str/-list, rt-map-reduce-kv.
+;; The seventeenth batch, from r26's ranks 270-419: 1 — num-equiv, num-ushr, num-rem (as ==,
+;;     unsigned-bit-shift-right, rem), set-count (k7cnt), vector-has-index-arm (k7vhi), rt-struct-index,
+;;     rt-type-word, the five rt-extcid constants, rt-mnum?, rt-bin-ubyte (no row writes a binary in place) · 2 —
+;;     rt-root-meta (a root's metadata), rt-get-door (a get whose third argument is the answer on a miss: class 2
+;;     joins it, as for get) · 3 — __vs-amValsArm (k7vals, as vals), rt-zipmap (as zipmap) · 4 —
+;;     rt-transient-dissoc (as dissoc!) · 6 — rt-xnum-pr, rt-mnum-pr, rt-ch-pr (fresh text), rt-re-pattern.
+;;     Not rows: rt-map-find (a fresh entry that can hold its key; core find reads class 2 with step ? by name),
+;;     rt-stored-key, rt-acc-pop! (writes the builder, answers a slot), rt-hash-unordered (pitems), println-cap.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8318,7 +8425,12 @@
         (= nm "form-list?") (= nm "form-vector?") (= nm "form-map?") (= nm "reader-symbol?")
         (= nm "reader-keyword?") (= nm "analyzer-string?") (= nm "string-length") (= nm "string-starts-with?")
         (= nm "vs.reader-host/isList") (= nm "vs.form-runtime/isList") (= nm "vs.reader-host/isVector")
-        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")) 1
+        (= nm "vs.form-runtime/isVector") (= nm "vs.reader-host/isSet") (= nm "vs.analyzer/form-set?")
+        (= nm "type-byte") (= nm "frame-count")) 1
+    (or (= nm "polymorphic-count") (= nm "js-string?") (= nm "quote-not-object?") (= nm "js-array?")
+        (= nm "quote-array?") (= nm "reader-array?") (= nm "object-or-form?") (= nm "ref-instance?")
+        (= nm "cons-instance?") (= nm "lazy-seq-instance?") (= nm "eof-sentinel?") (= nm "skip-sentinel?")
+        (= nm "splice-marker?") (= nm "string-ends-with?") (= nm "js-nan?")) 1
     (or (= nm "vs.core/rt-nil") (= nm "vs.core/rt-nil?") (= nm "vs.core/rt-map?") (= nm "vs.core/rt-truthy?")
         (= nm "vs.core/rt-str-byte?") (= nm "vs.core/rt-strlen") (= nm "vs.core/rt-vcount")
         (= nm "vs.core/rt-kstat-at") (= nm "vs.core/num-add") (= nm "vs.core/num-long")) 1
@@ -8337,10 +8449,83 @@
         (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
         (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
         (= nm "vs.core/rt-text-count") (= nm "vs.core/rt-acc?") (= nm "vs.core/rt-struct-shape")) 1
-    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")) 3
+    (or (= nm "vs.core/rt-vec-in?") (= nm "vs.core/rt-finite?") (= nm "vs.core/rt-bool?") (= nm "vs.core/rt-float?")
+        (= nm "vs.core/rt-int32?") (= nm "vs.core/rt-mfn?") (= nm "vs.core/rt-regex?") (= nm "vs.core/rt-ns?")
+        (= nm "vs.core/rt-xf?") (= nm "vs.core/rt-seqview?") (= nm "vs.core/rt-map-entry?") (= nm "vs.core/rt-bin?")
+        (= nm "vs.core/rt-long?") (= nm "vs.core/rt-cons?") (= nm "vs.core/rt-vfn?") (= nm "vs.core/rt-tuple?")
+        (= nm "vs.core/rt-array-map?") (= nm "vs.core/rt-same?") (= nm "vs.core/rt-ch-code") (= nm "vs.core/rt-trunc-div")
+        (= nm "vs.core/rt-bin-len") (= nm "vs.core/rt-xf-kind") (= nm "vs.core/rt-str-find-last")
+        (= nm "vs.core/rt-isint?") (= nm "vs.core/rt-fc") (= nm "vs.core/alength")) 1
+    (or (= nm "vs.core/num-gt") (= nm "vs.core/num-le") (= nm "vs.core/num-bor") (= nm "vs.core/num-shl")
+        (= nm "vs.core/rt-addr") (= nm "vs.core/rt-int") (= nm "vs.core/rt-state-fcount") (= nm "vs.core/rt-map-has?")
+        (= nm "vs.core/rt-blob-off") (= nm "vs.core/vector-count")) 1
+    (or (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3") (= nm "vs.core/hash-map-get-arm")
+        (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
+    (or (= nm "vs.core/rt-xf-new") (= nm "vs.core/rt-vfn") (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
+    (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+    (or (= nm "vs.core/rt-xf-new-n") (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
+        (= nm "vs.core/rt-acc-sized")) 6
+    (= nm "vs.core/rt-atom-write!") 13
+    (= nm "vs.core/rt-stream-set!") 29
+    (or (= nm "js/kr.runtime_atom_p") (= nm "js/kr.runtime_volatile_p") (= nm "js/kr.runtime_box_i32")
+        (= nm "vs.core/__vs-amContains")) 1
+    (or (= nm "vs.core/list-peek-arm") (= nm "vs.core/__vs-amGetArm")) 2
+    (or (= nm "vs.core/__vs-hmKeysArm") (= nm "vs.core/__vs-amKeysArm") (= nm "vs.core/__vs-setSeqArm")
+        (= nm "vs.core/__vs-listSeqArm")) 3
+    (= nm "js/kr.runtime_deref") 12
+    (= nm "vs.core/rt-strput") 24
+    (or (= nm "vs.core/rt-arr-kind!") (= nm "vs.core/rt-cons-mark!")) 28
+    (= nm "vs.core/rt-rethrow") 30
+    (or (= nm "js/Array.isArray") (= nm "js/Number.isFinite") (= nm "js/Number.isNaN") (= nm "js/Object.is")
+        (= nm "js/Math.trunc") (= nm "js/Math.abs") (= nm "vs.form-runtime/isNumberForm")) 1
+    (= nm "aget") 2
+    (= nm "vs.reader-host/keyword") 6
+    (or (= nm "vs.core/num-cast") (= nm "vs.core/num-bxor") (= nm "vs.core/num-bandn")
+        (= nm "vs.core/rt-extcid-core") (= nm "vs.core/rt-persisted?") (= nm "vs.core/char-code-at-0")
+        (= nm "vs.core/rt-coll-map-has?")) 1
+    (or (= nm "vs.core/rt-map-keys") (= nm "vs.core/rt-array-zipmap") (= nm "vs.core/rt-hash-zipmap")
+        (= nm "vs.core/rt-fobj-jxt")) 3
+    (= nm "vs.core/rt-coll-map-dissoc") 4
+    (= nm "vs.core/rt-scatn") 6
+    (= nm "vs.core/rt-nano-time") 7
+    (= nm "vs.core/rt-calln") 17
+    (= nm "vs.core/rt-str-hash32") 1
+    (= nm "vs.core/rt-thrown-value") 2
+    (= nm "vs.core/rt-map-vals") 3
+    (= nm "vs.core/rt-transient-assoc") 4
+    (= nm "vs.core/rt-stream-ref") 12
+    (or (= nm "vs.core/list-count") (= nm "vs.core/rt-form-tag?") (= nm "vs.core/rt-form-in?")) 1
+    (= nm "vs.core/vector-nth2") 2
+    (or (= nm "vs.core/__vs-hmValsArm") (= nm "vs.core/rt-seq-from-raw")) 3
+    (= nm "vs.core/rt-mfn-new") 5
+    (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
+    (= nm "vs.core/rt-thread-id") 7
+    (or (= nm "vs.core/hash-map-count") (= nm "vs.core/__vs-amCount") (= nm "vs.core/hash-map-has-arm")
+        (= nm "vs.core/set-has-arm") (= nm "vs.core/num-int") (= nm "vs.core/num-double") (= nm "vs.core/num-zero?")
+        (= nm "vs.core/num-neg?") (= nm "vs.core/num-quot") (= nm "vs.core/rt-class-block-size")
+        (= nm "vs.core/rt-xnum?") (= nm "vs.core/rt-ratio?") (= nm "vs.core/rt-bigdec?") (= nm "vs.core/rt-vecform?")
+        (= nm "vs.core/rt-state-acc-has?") (= nm "vs.core/rt-xf-argn") (= nm "vs.core/rt-kw-of")
+        (= nm "vs.core/rt-kw-find")) 1
+    (= nm "vs.core/rt-text-subs3") 6
+    (= nm "vs.core/num-rand") 7
+    (= nm "vs.core/rt-stream-kind") 12
+    (or (= nm "vs.core/num-equiv") (= nm "vs.core/num-ushr") (= nm "vs.core/num-rem") (= nm "vs.core/set-count")
+        (= nm "vs.core/vector-has-index-arm") (= nm "vs.core/rt-struct-index") (= nm "vs.core/rt-type-word")
+        (= nm "vs.core/rt-extcid-version") (= nm "vs.core/rt-extcid-inner-off")
+        (= nm "vs.core/rt-extcid-version-off") (= nm "vs.core/rt-extcid-flags-off")
+        (= nm "vs.core/rt-extcid-f-active") (= nm "vs.core/rt-mnum?") (= nm "vs.core/rt-bin-ubyte")) 1
+    (or (= nm "vs.core/rt-root-meta") (= nm "vs.core/rt-get-door")) 2
+    (or (= nm "vs.core/__vs-amValsArm") (= nm "vs.core/rt-zipmap")) 3
+    (= nm "vs.core/rt-transient-dissoc") 4
+    (or (= nm "vs.core/rt-xnum-pr") (= nm "vs.core/rt-mnum-pr") (= nm "vs.core/rt-ch-pr")
+        (= nm "vs.core/rt-re-pattern")) 6
+    (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
+        (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
         (= nm "vs.reader/aget-slab") (= nm "vs.core/rt-seqat") (= nm "vs.core/rt-hof-at")
-        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest")) 2
+        (= nm "vs.core/rt-struct-get") (= nm "vs.core/rt-cell-first") (= nm "vs.core/rt-cell-rest") (= nm "vs.core/aget")
+        (= nm "vs.core/rt-fnth") (= nm "vs.core/rt-xf-arg") (= nm "vs.core/rt-ns-name")) 2
     (or (= nm "vs.analyzer/reader-accum-push") (= nm "vs.reader/reader-accum-push")
         (= nm "vs.ir/reader-accum-push") (= nm "vs.kernel-collections/reader_accum_push")
         (= nm "vs.analyzer/make-list") (= nm "vs.reader/make-list") (= nm "vs.form-runtime/makeList")
@@ -8353,17 +8538,20 @@
         (= nm "vs.core/rt-vec0") (= nm "vs.core/rt-scat") (= nm "vs.core/rt-ssub") (= nm "vs.reader/cursor-slice")
         (= nm "vs.core/rt-mksym2") (= nm "vs.core/__vs-strConcat") (= nm "vs.core/rt-list0")
         (= nm "vs.core/js-typeof") (= nm "vs.core/rt-ssub-r") (= nm "vs.core/rt-jstype") (= nm "vs.core/rt-struct-alloc")
-        (= nm "vs.core/rt-struct-alloc-t")) 6
-    (= nm "vs.core/rt-atom-peek") 12
-    (= nm "vs.core/rt-atom-new") 16
+        (= nm "vs.core/rt-struct-alloc-t") (= nm "vs.core/rt-sorted-map0") (= nm "vs.core/rt-sorted-set0")
+        (= nm "frame-create") (= nm "string-concat-3")) 6
+    (or (= nm "vs.core/rt-atom-peek") (= nm "frame-slot-offset") (= nm "frame-slot-string")) 12
+    (or (= nm "vs.core/rt-atom-new") (= nm "vs.core/rt-volatile-new")) 16
     (or (= nm "vs.core/rt-call0") (= nm "vs.core/rt-call1") (= nm "vs.core/rt-call2") (= nm "vs.core/rt-call3")) 17
     (= nm "vs.reader/make-reader") 16
-    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")) 23
+    (or (= nm "vs.reader/cursor-pos") (= nm "vs.reader/cursor-peek-byte") (= nm "vs.reader/cursor-at-end?")
+        (= nm "frame-slot-int")) 23
     (= nm "vs.reader/cursor-advance-byte") 24
     (or (= nm "vs.reader/cursor-peek") (= nm "vs.reader/cursor-loc")) 25
     (= nm "vs.reader/cursor-advance") 26
     (or (= nm "vs.reader/reader-error!") (= nm "vs.reader/eof-error!") (= nm "vs.reader/eof-error-after-hash!")) 27
-    (= nm "vs.core/rt-struct-set-mut") 28
+    (or (= nm "vs.core/rt-struct-set-mut") (= nm "frame-set-slot-int") (= nm "frame-set-slot-offset")
+        (= nm "frame-set-slot-string")) 28
     (= nm "vs.core/rt-acc-set") 29
     :else 0))
 ;; the class of a bare call head no core fn has: the leaf's own row, else the row of this namespace's spelling of it
@@ -8903,11 +9091,17 @@
                 step (cond (= nm "get") (if (if (> n 2) (reader-keyword? (form-nth f 2)) false) (eo-key-step (form-nth f 2)) "*")
                            (or (= nm "get-in") (= nm "find") (= nm "ex-data") (= nm "ex-message")) "?"
                            :else "*")
-                ;; (get m k default) / (nth v i default): the default may be the answer
+                ;; (get m k default) / (nth v i default), and the roster's four 3-operand leaves that answer their
+                ;; not-found argument on a miss: the default may be the answer
                 dflt (loop [i 2 d eo-none]
                        (if (< i n)
                          (let [v (eo-walk (form-nth f i) env)]
-                           (recur (+ i 1) (if (if (= i 3) (or (= nm "get") (= nm "nth") (= nm "get-in")) false) (eo-join d v) d)))
+                           (recur (+ i 1) (if (if (= i 3)
+                                                  (or (= nm "get") (= nm "nth") (= nm "get-in")
+                                                      (= nm "vs.core/vector-nth-arm") (= nm "vs.core/rt-hm-get3")
+                                                      (= nm "vs.core/hash-map-get-arm") (= nm "vs.core/rt-get-door"))
+                                                  false)
+                                            (eo-join d v) d)))
                          d))]
             (eo-join (eo-ext v0 step) dflt)))
       (or (= c 3) (= c 5))
@@ -8981,6 +9175,8 @@
           (eo-label! 8)
           (eo-args-escape f 2 env)
           eo-none)
+      ;; 30: a leaf that throws its argument — `throw`'s own reading (eo-call's special forms)
+      (= c 30) (do (eo-label! 8) (eo-args-escape f 1 env) eo-none)
       ;; 28 / 29: a slot of the first argument written in place, the third stored there (§2.2: a slot written on an
       ;; argument the callee does not return is a cell reached from it; a value stored in it is the block's when the
       ;; frame built the block, else shared, as `reset!` stores) — 28 answers the first argument, 29 the stored value
@@ -9228,7 +9424,11 @@
       :else
         (let [q (f1-qname h ns)]
           (cond
-            (nil? q) (eo-unknown-call f env)      ;; interop
+            ;; interop — unless a ground row binds the js/ spelling to a kernel leaf: then the roster's row for it
+            (nil? q)
+              (let [jq (if (= sn "js") (str "js/" nm) nil)
+                    jc (if (nil? jq) 0 (eo-intrinsic-class jq))]
+                (if (= jc 0) (eo-unknown-call f env) (eo-class-call f jq jc env)))
             (string-starts-with? q "clojure.core/") (eo-core-call f (substring-from q 13) env)
             :else (eo-user-call f q env))))))
 (defn eo-list [f env]

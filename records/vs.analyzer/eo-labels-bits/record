@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/eo-labels-bits
+source src/vs/analyzer.vs
+span sha256:bb8b3d30c604b7921aa4c051d72d5faae6734a620bbdc337153ebc7fb40d32f3 413
+module fn fn.wasm sha256:f1f01381b5842fc9cdfa4c98c697c2a4e8fa3c4a63ff683458257ef8b1a6c501 3346 kind=1
+leaf fn 0 "-"
+leaf fn 1 "values-equal"
+leaf fn 2 "subs"
+leaf fn 3 "conj"
+leaf fn 4 ","
+leaf fn 5 "count"
+leaf fn 6 "nth"
+leaf fn 7 "alloc"
+leaf fn 8 "read-cell"
+leaf fn 9 "write-cell"
+leaf fn 10 "throw"
+leaf fn 11 "io"
+leaf fn 12 "spawn"
+leaf fn 13 "any"
+inline vs.analyzer/eo-label-bit
+inline vs.analyzer/eo-label-name
+inline vs.analyzer/eo-split
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,0 +1,90 @@
+vs-record 1
+name vs.analyzer/eo-struct
+source src/vs/analyzer.vs
+span sha256:dd765db1d56b88f388eaac3b422593b145066871520b24bce2c8a336991cfa0c 4602
+module fn fn.wasm sha256:0ca7a2a722469e1c0cbf5438d1dd136fa64191cc7791eda28131703cac80a146 19231 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "quote"
+leaf fn 2 "values-equal"
+leaf fn 3 "var"
+leaf fn 4 "vs.analyzer/eo-unknown"
+leaf fn 5 "lookup-value"
+leaf fn 6 "comment"
+leaf fn 7 "vs.analyzer/eo-scalar"
+leaf fn 8 "do"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/eo-walk"
+leaf fn 11 "if"
+leaf fn 12 "if-not"
+leaf fn 13 "vs.analyzer/eo-lab"
+leaf fn 14 "deref"
+leaf fn 15 "reset!"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 17 "count"
+leaf fn 18 "nth"
+leaf fn 19 "vs.analyzer/lu-mentions?"
+leaf fn 20 "vs.analyzer/eo-fate!"
+leaf fn 21 "vs.analyzer/eo-join"
+leaf fn 22 "when"
+leaf fn 23 "when-not"
+leaf fn 24 "cond"
+leaf fn 25 "vs.analyzer/eo-none"
+leaf fn 26 "and"
+leaf fn 27 "or"
+leaf fn 28 "case"
+leaf fn 29 "let"
+leaf fn 30 "let*"
+leaf fn 31 "vs.analyzer/eo-bind"
+leaf fn 32 "loop"
+leaf fn 33 "loop*"
+leaf fn 34 "vs.analyzer/eo-loop"
+leaf fn 35 "recur"
+leaf fn 36 "vs.analyzer/eo-recur"
+leaf fn 37 "fn"
+leaf fn 38 "fn*"
+leaf fn 39 "vs.analyzer/eo-closure!"
+leaf fn 40 "throw"
+leaf fn 41 "assert"
+leaf fn 42 "try"
+leaf fn 43 "greater-than"
+leaf fn 44 ""
+leaf fn 45 "catch"
+leaf fn 46 "finally"
+leaf fn 47 "if-let"
+leaf fn 48 "if-some"
+leaf fn 49 "when-let"
+leaf fn 50 "when-some"
+leaf fn 51 "when-first"
+leaf fn 52 "*"
+leaf fn 53 "vs.analyzer/eo-ext"
+leaf fn 54 "dotimes"
+leaf fn 55 "doseq"
+leaf fn 56 "vs.analyzer/eo-seq-binds"
+leaf fn 57 "for"
+leaf fn 58 "vs.analyzer/eo-site"
+leaf fn 59 "vs.analyzer/eo-sites"
+leaf fn 60 "vs.analyzer/eo-root-make!"
+leaf fn 61 "conj"
+leaf fn 62 "vs.analyzer/eo-loops"
+leaf fn 63 "vs.core/rt-vec-lit"
+leaf fn 64 "vs.analyzer/eo-hold!"
+leaf fn 65 "while"
+leaf fn 66 "future"
+leaf fn 67 "vs.analyzer/eo-lazy-body"
+leaf fn 68 "lazy-seq"
+leaf fn 69 "delay"
+leaf fn 70 "->"
+leaf fn 71 "->>"
+leaf fn 72 "vs.analyzer/eo-thread"
+inline vs.analyzer/eo-args-escape
+inline vs.analyzer/eo-args-read
+inline vs.analyzer/eo-body
+inline vs.analyzer/eo-captures!
+inline vs.analyzer/eo-head-name
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-let-binds
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-opaque
+inline vs.analyzer/eo-site-root!
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

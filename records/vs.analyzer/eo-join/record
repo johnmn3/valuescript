@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/eo-join
+source src/vs/analyzer.vs
+span sha256:ee5d862b828e675900b00003dfba668414c43833ed65d1a45817e48447e0138a 165
+module fn fn.wasm sha256:5206baab6d0c7624d0063e40c035cf3f31c72d9bb09a1bf86ed77f89d8979085 1203 kind=1
+leaf fn 0 "count"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "conj"
+inline vs.analyzer/eo-alt-add
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

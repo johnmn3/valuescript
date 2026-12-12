@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/eo-hof-kind
+source src/vs/analyzer.vs
+span sha256:fb48dcfa71790aa199e72406cad719c0d710ab8e47fe85d0ea6f4464d63735ad 300
+module fn fn.wasm sha256:f7e7b488a6431b6be61d43d47757aefcaa5969e4f40106130656f492c6b7ade2 1770 kind=1
+leaf fn 0 "mapv"
+leaf fn 1 "values-equal"
+leaf fn 2 "filterv"
+leaf fn 3 "group-by"
+leaf fn 4 "sort-by"
+leaf fn 5 "sort"
+leaf fn 6 "every?"
+leaf fn 7 "not-any?"
+leaf fn 8 "not-every?"
+leaf fn 9 "run!"
+leaf fn 10 "some"
+leaf fn 11 "max-key"
+leaf fn 12 "min-key"
+leaf fn 13 "transduce"
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

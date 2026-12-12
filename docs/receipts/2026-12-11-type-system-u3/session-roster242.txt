@@ -1,0 +1,104 @@
+# The roster at 242 rows (a tenth batch: 31 vs.core leaves, and class 2's 3-operand defaults), checked in one fresh
+# dev-image session.
+# 2026-12-12, 12:56:00-1:02:47 AM ET: rc=0 wall=407s (no native compile).
+# Tree: ts/unit-3 at 0e1cb6728 (the section is src/vs/analyzer.vs lines 7550-9765).
+# Image and command: session-roster67.txt's; 341 framed `eval` requests; the same four scan inputs.
+# eic211.vs is eo-intrinsic-class as committed at 5dce6139c (211 rows); eic242.vs is 0e1cb6728's (242 rows). core.vs
+# and macros.vs are scanned under the 211-row roster, then under the 242-row one, with eo6.vs's per-name counts (the
+# names as written at the call); reader.vs and analyzer.vs (no call of any of them) after only. The tests ran with the
+# vn3 pin's first expectation; session-roster242-pin.txt is the re-check of the corrected pin.
+
+## 1. requests after the section (each line one eval; `ns X` is (in-ns 'X); `forms F` is one eval per top-level form)
+forms shim.vs
+forms eo4b.vs
+forms eo5.vs
+forms eo6.vs
+forms eic211.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-count ["num-gt" "num-le" "num-bor" "num-shl" "rt-addr" "rt-int" "rt-state-fcount" "rt-map-has?" "rt-blob-off" "vector-count" "vector-nth-arm" "rt-hm-get3" "hash-map-get-arm" "rt-clo-name" "rt-aget1" "rt-xf-new"])
+raw (eo-unk-count ["rt-vfn" "rt-setof" "rt-vslice" "rt-map-assoc" "rt-map-dissoc" "rt-set-assoc" "rt-vconj-lin" "rt-lconj" "rt-transient" "rt-xf-new-n" "rt-cs-split" "rt-byte" "rt-acc-sized" "rt-atom-write!" "rt-stream-set!"])
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/macros.vs" "vs.macros"))
+raw (eo-unk-top 14)
+raw (eo-unk-count ["rt-addr" "rt-map-assoc" "vs.core/rt-addr" "vs.core/rt-map-assoc"])
+forms eic242.vs
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/core.vs" "vs.core"))
+raw (eo-unk-top 30)
+raw (eo-unk-count ["num-gt" "num-le" "num-bor" "num-shl" "rt-addr" "rt-int" "rt-state-fcount" "rt-map-has?" "rt-blob-off" "vector-count" "vector-nth-arm" "rt-hm-get3" "hash-map-get-arm" "rt-clo-name" "rt-aget1" "rt-xf-new"])
+raw (eo-unk-count ["rt-vfn" "rt-setof" "rt-vslice" "rt-map-assoc" "rt-map-dissoc" "rt-set-assoc" "rt-vconj-lin" "rt-lconj" "rt-transient" "rt-xf-new-n" "rt-cs-split" "rt-byte" "rt-acc-sized" "rt-atom-write!" "rt-stream-set!"])
+raw (reset! eo-table nil)
+forms t/eff.vs
+raw (do (representative-rows) (tsh-report "representative-rows"))
+raw (do (cells-through-params-and-vars) (tsh-report "cells-through-params-and-vars"))
+raw (do (latent-rows-instantiate-at-the-call) (tsh-report "latent-rows-instantiate-at-the-call"))
+raw (do (unknown-callees-are-any) (tsh-report "unknown-callees-are-any"))
+raw (do (a-frame-local-cell-is-masked) (tsh-report "a-frame-local-cell-is-masked"))
+raw (do (multi-arity-rows-are-per-arity) (tsh-report "multi-arity-rows-are-per-arity"))
+raw (do (the-gates-answers-are-reproduced) (tsh-report "the-gates-answers-are-reproduced"))
+raw (do (the-deliberate-differences) (tsh-report "the-deliberate-differences"))
+raw (do (summary-lines-round-trip) (tsh-report "summary-lines-round-trip"))
+raw (do (the-line-text-is-fixed) (tsh-report "the-line-text-is-fixed"))
+raw (do (the-intrinsic-roster) (tsh-report "the-intrinsic-roster"))
+raw (do (a-bare-leaf-reads-its-namespaces-row) (tsh-report "a-bare-leaf-reads-its-namespaces-row"))
+raw (do (a-bare-core-leaf-reads-vs-cores-row) (tsh-report "a-bare-core-leaf-reads-vs-cores-row"))
+raw (str "TABLE-NIL " (nil? (deref an/eo-table)))
+forms t/own.vs
+raw (do (param-modes-and-results) (tsh-report "param-modes-and-results"))
+raw (do (a-recursive-group-reaches-a-fixed-point) (tsh-report "a-recursive-group-reaches-a-fixed-point"))
+raw (do (binding-classes) (tsh-report "binding-classes"))
+raw (do (a-returned-binding-makes-a-fresh-result) (tsh-report "a-returned-binding-makes-a-fresh-result"))
+raw (do (own-of-and-param-use) (tsh-report "own-of-and-param-use"))
+raw (do (every-fn-answers-clojures) (tsh-report "every-fn-answers-clojures"))
+forms t/cm_pre.vs
+forms t/cm.vs	(def modi-src	;; the relative pin
+raw (do (the-modi-state-is-local) (tsh-report "the-modi-state-is-local"))
+raw (str (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/step")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/modi-shape")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/new-st")) (an/eo-lines (an/eo-summary (an/eo-infer-source modi-src) "u3.cm/grew")))
+ns vs.analyzer
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/reader.vs" "vs.reader"))
+raw (eo-unk-top 12)
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/macros.vs" "vs.macros"))
+raw (eo-unk-top 14)
+raw (eo-unk-count ["rt-addr" "rt-map-assoc" "vs.core/rt-addr" "vs.core/rt-map-assoc"])
+raw (do (reset! eo-table nil) (reset! eo-unk []) (reset! eo-scan-slow []) (eo-scan-file "/analyzer.vs" "vs.analyzer"))
+raw (eo-unk-top 12)
+
+## 2. answers (every answer that is not a bare `-`). One test failure (the vn3 pin, §28). No E row.
+R 229  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+R 244 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2381 top=407 pure=432 ms=34093 slowest=vs.core/prog-h-xfc-sum:257ms
+R 245 CNT sum=187 num-gt×15 num-le×9 num-bor×10 num-shl×9 rt-addr×15 rt-int×12 rt-state-fcount×11 rt-map-has?×8 rt-blob-off×8 vector-count×8 vector-nth-arm×20 rt-hm-get3×15 hash-map-get-arm×8 rt-clo-name×12 rt-aget1×7 rt-xf-new×20
+R 246 CNT sum=184 rt-vfn×19 rt-setof×19 rt-vslice×16 rt-map-assoc×14 rt-map-dissoc×12 rt-set-assoc×8 rt-vconj-lin×14 rt-lconj×7 rt-transient×7 rt-xf-new-n×2 rt-cs-split×16 rt-byte×10 rt-acc-sized×9 rt-atom-write!×23 rt-stream-set!×8
+R 247 SCAN vs.macros forms=645 defs=633 fns=630 entries=633 any=435 top=22 pure=197 ms=17521 slowest=vs.macros/expand-by-name:612ms
+R 248 UNK total=166 distinct=70 -f1-recur×13 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 aget×6 Object.is×4 isNumberForm×4 -make-map×4 rt-reader-meta-form×4 -val-eq×3 keyword×3 Number.isFinite×3
+R 249 CNT sum=1 rt-addr×0 rt-map-assoc×1 vs.core/rt-addr×0 vs.core/rt-map-assoc×0
+R 251 SCAN vs.core forms=3196 defs=2840 fns=2833 entries=2837 any=2338 top=373 pure=474 ms=33741 slowest=vs.core/prog-h-edn-read:264ms
+R 252 UNK total=3592 distinct=858 prog-h-throwable×202 num-equals×127 rt-var-find×120 i32×94 rt-var-set!×75 kr.runtime_deref×61 rt-str1×61 rt-items×51 rt-write×51 i64×44 prog-h-class-name×41 line-view?×39 prog-h-iface-method×33 rt-epoch-unpin×33 flat-map?×33 prog-h-tuple?×32 rt-atom-meta-get×32 cons-cell×28 prog-h-reduced?×28 prog-h-cast-error×27 vs-pr-str×26 rt-kstat-free×23 rt-atom-mark!×22 -c2-get3×21 -c2-assoc3×20 prog--str--2×20 rt-var-put-absent!×20 -c2-nth2×19 rt-epoch-pin×19 cons-rest×18
+R 253 CNT sum=0 num-gt×0 num-le×0 num-bor×0 num-shl×0 rt-addr×0 rt-int×0 rt-state-fcount×0 rt-map-has?×0 rt-blob-off×0 vector-count×0 vector-nth-arm×0 rt-hm-get3×0 hash-map-get-arm×0 rt-clo-name×0 rt-aget1×0 rt-xf-new×0
+R 254 CNT sum=0 rt-vfn×0 rt-setof×0 rt-vslice×0 rt-map-assoc×0 rt-map-dissoc×0 rt-set-assoc×0 rt-vconj-lin×0 rt-lconj×0 rt-transient×0 rt-xf-new-n×0 rt-cs-split×0 rt-byte×0 rt-acc-sized×0 rt-atom-write!×0 rt-stream-set!×0
+R 284 representative-rows: 14 passed, 0 failed []
+R 285 cells-through-params-and-vars: 5 passed, 0 failed []
+R 286 latent-rows-instantiate-at-the-call: 6 passed, 0 failed []
+R 287 unknown-callees-are-any: 8 passed, 0 failed []
+R 288 a-frame-local-cell-is-masked: 6 passed, 0 failed []
+R 289 multi-arity-rows-are-per-arity: 2 passed, 0 failed []
+R 290 the-gates-answers-are-reproduced: 38 passed, 0 failed []
+R 291 the-deliberate-differences: 4 passed, 0 failed []
+R 292 summary-lines-round-trip: 36 passed, 0 failed []
+R 293 the-line-text-is-fixed: 4 passed, 0 failed []
+R 294 the-intrinsic-roster: 64 passed, 1 failed ["FAIL  :: [[\"effect 3 -\" \"own 3 b,b,b -> shared\"] [\"effect 3 -\" \"own 3 b,b,c -> shared\"]]"]
+R 295 a-bare-leaf-reads-its-namespaces-row: 5 passed, 0 failed []
+R 296 a-bare-core-leaf-reads-vs-cores-row: 3 passed, 0 failed []
+R 297 TABLE-NIL true
+R 318 param-modes-and-results: 8 passed, 0 failed []
+R 319 a-recursive-group-reaches-a-fixed-point: 1 passed, 0 failed []
+R 320 binding-classes: 9 passed, 0 failed []
+R 321 a-returned-binding-makes-a-fresh-result: 1 passed, 0 failed []
+R 322 own-of-and-param-use: 10 passed, 0 failed []
+R 323 every-fn-answers-clojures: 6 passed, 0 failed []
+R 332 the-modi-state-is-local: 9 passed, 0 failed []
+R 333 ["effect 2 alloc,read-cell,write-cell r:p0.depth r:p0.sk w:p0.code w:p0.depth w:p0.sk" "own 2 b,s -> alias:0.code.@"]["effect 1 alloc,read-cell,write-cell" "own 1 c -> fresh"]["effect 1 alloc" "own 1 c -> fresh"]["effect 1 read-cell,write-cell r:p0.depth r:p0.sk w:p0.depth" "own 1 b -> shared"]
+R 335 SCAN vs.reader forms=127 defs=123 fns=115 entries=115 any=52 top=4 pure=26 ms=1628 slowest=vs.reader/vs-apply-tag:107ms
+R 336 UNK total=121 distinct=72 reader-keyword×12 __vs-makeMap×6 vs-skip-whitespace×5 skip-sentinel×5 vs-read-form×4 prog-h-throwable×4 int-max×4 splice-wrap×4 bigint-literal×3 rt-int-token×3 splice-unwrap×2 vs-read-meta×2
+R 337 SCAN vs.macros forms=645 defs=633 fns=630 entries=633 any=434 top=22 pure=198 ms=17155 slowest=vs.macros/expand-by-name:560ms
+R 338 UNK total=165 distinct=69 -f1-recur×13 shape-walk×10 -wc-norm×8 keyword-ns×7 -f1-covered?×7 purity-infer×7 aget×6 Object.is×4 isNumberForm×4 -make-map×4 rt-reader-meta-form×4 -val-eq×3 keyword×3 Number.isFinite×3
+R 339 CNT sum=0 rt-addr×0 rt-map-assoc×0 vs.core/rt-addr×0 vs.core/rt-map-assoc×0
+R 340 SCAN vs.analyzer forms=1661 defs=1599 fns=1519 entries=1519 any=997 top=69 pure=455 ms=60668 slowest=vs.analyzer/vs-analyze:5805ms
+R 341 UNK total=4358 distinct=612 accumulator-2×518 accumulator-3×418 accumulator-4×244 accumulator-push×217 accumulator-1×212 vs-analyze×144 wit-name×139 nsc-name×108 nsc-defs-has?×79 __vs-jsConcat×67 wit-kind×60 add-binding-locals×47

@@ -164,6 +164,369 @@ holding `any` 2,436 → 2,431, "pure" 385 → 386; the three test files' 218 ass
 `effect 2 alloc` · `own 2 c,c -> fresh` among them. The section is analyzer.vs:7550-9652, so a line this spec cites
 past :7549 now sits 2,103 lines lower.
 
+**Amended 2026-12-11, 11:05 PM ET, before the run** (step 3; source only): u5's report, routed by C (stamped 11:05 PM ET),
+is fixed in `eo-bind` (`a6bd5c1aa`, §2.6 "A destructured name is a part"). Expected before the run, which loads HEAD's
+`eo-bind` first and probes `param-use` on five shapes, then the fixed one:
+- with HEAD's, if the report holds: `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` answer `:escapes`;
+- with the fix: those two answer `:borrowed-read`, and `(fn [[k x :as all]] all)`, `(fn [{:keys [a] :as m}] m)` and
+  `(fn [[k & r]] r)` answer `:escapes` both times.
+
+The three test files' 223 assertions pass (218 and the five new). The four scans' figures do not move from receipt
+§23's (a binding's value changes no callee's resolution).
+
+**Amended 2026-12-11, 11:15 PM ET, before the second run** (step 3; source only): the first run (11:05:59–11:13:02 PM
+ET, 425 s) measured HEAD's `eo-bind` answering `:escapes` on all five shapes, so the report holds. The fix answered
+`(fn [[k x]] x)` `:borrowed-read` and `(fn [[k & r]] r)` `:escapes` as expected, and threw on the other three
+(`name: not a string, symbol or keyword: #object[]`): `eo-pat-as` called `name` on a reader keyword, which the session
+refuses; the section reads one with `.-name` (`eo-key-step`). Fixed in `62c9633ae`. Expected of the second run, which
+loads the tree's section (analyzer.vs:7550-9688) with no old `eo-bind`: the fix's five answers above; 223 assertions
+pass; the four scans as in §23 (core 4,666, reader 151, macros 170, analyzer 4,429), since the first run's scans
+already went through the fixed `eo-bind` without reaching a keyword in a pattern. Measured (11:16:23–11:23:25 PM ET,
+422 s; receipt §24): as expected on every line — `(fn [[k x]] x)` and `(fn [{:keys [a]}] a)` `:borrowed-read`, the
+three others `:escapes`; 223 passed, 0 failed; the four scans equal §23's. The section is analyzer.vs:7550-9688.
+
+**Amended 2026-12-11, 11:30 PM ET, before the source edit** (step 2; source only): a seventh batch of 35 rows, so the
+roster has 187 (§3 step 2), each declared from the kernel body its export or ground row names (receipt §25). It
+corrects this spec's "Not rows": `aget`, `alength` and `type-byte` were called spellings with no `prog:` export, but
+ground rows bind them (`"aget"` → `$aget1`, `"alength"` → `$alen`, `"type-byte"` → `$k7tb`), the discriminator §20
+used for `__vs-strConcat`. `aget` and `alength` are keyed `vs.core/`, since a program's `aget` is core.vs's
+`prog--aget--2`, not the ground row; `type-byte` is an intern-table leaf and is keyed bare, as `form-count` is.
+Expected before the run, from r13's scan (`aget` 123, `alength` 84, `type-byte` 44 readings) and the other 32 names'
+169 text calls at §17's 1.156 readings a call, excluding the five whose calls read 0 already (`rt-int32?`, `rt-ns?`,
+`rt-bin?`, `rt-array-map?`, `rt-fc`, the first names of their `declare`s, §23): core.vs's unknown calls fall by about
+446, from 4,666 to about 4,220, and by no less than 400 (batch 3's other names rose); each of the 35 names counts 0
+after. Entries holding `any` fall (2,431 now); reader.vs, macros.vs and analyzer.vs change by a few calls at most
+(macros.vs reads `aget` 6 times, keyed bare there, so unchanged). Five new pins in `the-intrinsic-roster` (53): an
+element (`alias:0.*`), a map entry and a volatile (new blocks holding their arguments), an empty sorted map
+(`effect 0 alloc`), and the bare `type-byte` (a scalar). 228 assertions pass. Measured (11:40:49–11:49:08 PM ET,
+499 s; receipt §25): core.vs 4,666 → 4,202, a fall of 464, exactly the 35 names' readings before. That is inside the
+band and 18 above the point estimate: the five first names of `declare`s read 24, not 0, since `f1-qverdict` answers
+"pure" for four `vs.core/` names only and these are not among them. `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs
+170 → 166 and analyzer.vs 4,429 → 4,428 (`vs.core/rt-int32?` and `vs.core/rt-ch-code` calls there); reader.vs
+unchanged; 228 passed, 0 failed. A first attempt was void (a scratch request file missing a line; 475 s lost). The
+section is analyzer.vs:7550-9711.
+
+**Amended 2026-12-11, 11:53 PM ET, before the source edit** (step 2; source only): an eighth batch, the slab frame
+family, 8 rows, so the roster has 195. They are compiler intrinsics with no `prog:` export: the emitter lowers them in
+place in any namespace (backend.vs:4407-4445; jit_wasm.vs `w5-intrinsic-callee?`), and `frame-create` reaches `$fcre`.
+So the lowering is the body each row is declared from, and each is keyed bare. A frame's slots are written after it
+is built: core.vs:1460-1487 overwrites a lazy seq's thunk slots in place. So a slot is a cell, not a part, unlike a
+struct field, which only a generated constructor writes. The classes: 12 — `frame-slot-offset`, `frame-slot-string`
+(the cell read, its content out, as `deref`); 23 — `frame-slot-int` (the cell read, a scalar out); 28 —
+`frame-set-slot-int`, `-offset`, `-string` (a slot written in place, the value stored, the frame answered); 6 —
+`frame-create` (`$fcre`: a new block, its header written and every slot nil); 1 — `frame-count` (the header's count).
+Expected before the run, from r15's scan (`frame-slot-offset` 79, `frame-set-slot-int` 39, `frame-slot-int` 38,
+`frame-set-slot-offset` 37) and `frame-create` / `frame-count`'s 30 text calls at r15's 1.12 a call: core.vs's
+unknown calls fall by about 227, from 4,202 to about 3,975, and by no less than 200; each of the 8 names counts 0
+after. The other three files call none of them (0 text calls each), so they do not move. Entries holding `any` fall;
+entries projecting "pure" move little, since a slot read of a parameter is now a cell read (`r:p0`), not `any`. Three
+new pins (56): a slot read through a parameter (`effect 2 read-cell r:p0` · `own 2 b,b -> alias:0.@`), a slot write
+through one (`effect 3 write-cell w:p0` · `own 3 c,b,s -> alias:0`), and a frame the leaf builds, writes and answers
+(its write masked, as the constructor pin's: `effect 1 alloc` · `own 1 c -> fresh`). 231 assertions pass. Measured
+(11:54:32 PM–12:02:44 AM ET, 492 s; receipt §26): core.vs 4,202 → 3,992, a fall of 210, inside the band and 17 under
+the point estimate (`frame-create` and `frame-count` read 27, not 34; other names rose by 10, as in §20); the 8 names
+220 → 0; `any` 2,395 → 2,386, "pure" 419 → 427; the other three files unchanged; 231 passed, 0 failed. (This
+amendment's and the seventh's headers said 11:59 and 11:31 PM, misread; their commits are 11:53:22 and 11:30:28 PM.)
+The section is analyzer.vs:7550-9721.
+
+**Amended 2026-12-12, 12:11 AM ET, before the source edit** (step 2; source only): a ninth batch, 16 rows, so the
+roster has 211. Each is a name the corpus calls bare and no corpus file defines: an intern-table leaf (intern.vs's
+rows; analyzer.vs names them "a runtime leaf of the intern table") or one of the emitter's heap-class tests
+(jit_wasm.vs `w5-intrinsic-callee?`, :19318). Each is keyed bare and declared from its lowering in backend.vs. Class
+1 — `polymorphic-count` (the form's count, the form-count arm, :3242); `js-string?` (a type-key test, :3136);
+`quote-not-object?` (a type-key test over the scalar set, :3142); `js-array?`, `quote-array?`, `reader-array?` (the
+type-key test LIST|VEC|MAP|SET, :3161); `object-or-form?` (`d-w6k-emit-is-object`, :3158); `ref-instance?`
+(`d-w6k-emit-is-ref`, the memory.size guard, :3528); `cons-instance?`, `lazy-seq-instance?`, `eof-sentinel?`,
+`skip-sentinel?`, `splice-marker?` (`d-emit-heapclass-pred-x`, :3530-3538); `string-ends-with?`
+(`runtime_ends_with_p`, a boolean, :3684); `js-nan?` (`f64.ne` of the value with itself, :3773). Class 6 —
+`string-concat-3` (a right fold of `runtime_str_flat`, :3679, whose result is "a fresh STRING_LEAF holding a's
+bytes followed by b's bytes", runtime.vs:1571-1580). Expected before the run, from r16's scans and the text calls:
+core.vs (`ref-instance?` read 24; `js-array?` 3 and `quote-not-object?` 4 text calls at 1.12 a call, about 8) falls by
+about 32, from 3,992 to about 3,960, and by no less than 24. reader.vs (`skip-sentinel?` 8, `reader-array?` 8,
+`eof-sentinel?` 6; `js-string?` 3, `js-nan?` 2, `splice-marker?` 2 text calls at that file's 22/14 = 1.57 a call,
+about 11) falls by about 33, from 151 to about 118, and by no less than 22. The analyzer.vs the scans read (the
+copy every run since §20 has read, fixed for comparability; the tree's has 69) has 65 text calls (`polymorphic-count`
+25, `js-string?` 18, `string-ends-with?` 9, `string-concat-3` 7, `js-array?` 3, `object-or-form?` 3), none in r16's
+top 12 (the twelfth read 47); at 1.0–1.6 a call it falls by 65 to 104, from 4,428 to between 4,324 and 4,363
+(corrected before the run, 12:13 AM: the first count, 69, was of the tree's copy). macros.vs calls none: 166, unchanged. `cons-instance?`, `lazy-seq-instance?` and `quote-array?` have no
+corpus call, so no scan moves for them. Each of the 16 names counts 0 after. The run counts each file's batch names
+under the 195-row roster first, then under the 211-row one. Four new pins (60): `ref-instance?`, `polymorphic-count`
+and `eof-sentinel?` of a parameter (`effect 1 -` · `own 1 b -> scalar`), and `string-concat-3` of three
+(`effect 3 alloc` · `own 3 b,b,b -> fresh`). 235 assertions pass. Measured (12:14:08–12:24:10 AM ET, 602 s; receipt
+§27): core.vs 3,992 → 3,961, a fall of 31, inside the band and 1 under the point estimate (`js-array?` and
+`quote-not-object?` read 7 for their 7 text calls); reader.vs 151 → 121, a fall of 30, inside the band and 3 under
+(its 7 text calls read 8, not 11); analyzer.vs 4,428 → 4,358, a fall of 70, inside the band, at 1.08 a call;
+macros.vs 166, unchanged. The 16 names 131 → 0, and each file's fall is exactly its names' count: no other name
+moved. `any` 2,386 → 2,381 (core), 54 → 52 (reader), 1,006 → 997 (analyzer); "pure" 427 → 432, 24 → 26, 446 → 455.
+235 passed, 0 failed. (This amendment's header first said 12:12 AM; its commit is 12:11:55 AM.)
+
+**Amended 2026-12-12, 12:53 AM ET, before the source edit** (step 2; source only): a tenth batch, 31 `vs.core/` rows
+read from their kernel bodies, so the roster has 242, and one change to class 2. The names come from r18's ranked
+slices of core.vs's unknown callees (ranks 31–130, 12:46–12:51 AM ET, the tree as at `95e2b29ec`), kept to those
+with no corpus definition and a `prog:` export or ground row in program_runtime.vs; each is classed as the core fn
+of the same shape. Class 1 — `num-gt`, `num-le` (`pcmpf`, as `num-lt`), `num-bor`, `num-shl` (`n_bitop`, as
+`num-band`), `rt-addr` (a number), `rt-int` (as `int`), `rt-state-fcount` (`$fc`, as `rt-fc`), `rt-map-has?` (as
+`contains?`), `rt-blob-off` (a number), `vector-count` (ground row `k7cnt`). Class 2 — `vector-nth-arm` (`k7vnth2` /
+`k7vnth3`: an element, or the not-found argument), `rt-hm-get3` and `hash-map-get-arm` (`k7_hmget`: a value, or `nf`
+on a miss), `rt-clo-name` (a closure's name slot), `rt-aget1` (an element, nil past the end). Class 3 — `rt-xf-new`
+(a new block holding its argument), `rt-vfn` (a new fn object holding its fn), `rt-setof` (as `set`), `rt-vslice` (as
+`subvec`). Class 4 — `rt-map-assoc`, `rt-map-dissoc`, `rt-set-assoc`, `rt-vconj-lin`, `rt-lconj`, `rt-transient` (as
+`assoc`, `dissoc`, `conj`, `transient`). Class 6 — `rt-xf-new-n`, `rt-cs-split`, `rt-byte`, `rt-acc-sized` (new
+blocks from reads). Class 13 — `rt-atom-write!` (`kwrite`: the atom's cell written, the new value held; it answers
+the displaced value, which no call site reads, and class 13's answer is read through the cell). Class 29 —
+`rt-stream-set!` (a slot written under the store rule, the value answered). The class 2 change: its third-argument
+default joins the result for `get`, `nth` and `get-in` alone (analyzer.vs:8913); `vs.core/vector-nth-arm`,
+`vs.core/rt-hm-get3` and `vs.core/hash-map-get-arm` answer their third argument on a miss, so they join it too —
+without that, a row would say the result is only a part of argument 0. Not rows, with the reason: `js/kr.runtime_deref`
+(host interop, `any` by the resolution rule), `cons-cell` (a host stub of `.unresolved-callees`, core.vs:2148), the
+tally's own `rt-atom-mark!`, `rt-atom-retire!`, `rt-kstat-free` and `rt-epoch-pin` (ownership describes the tally's
+holds and drops, it does not restate them), the var table's `rt-var-named`, `rt-var-get`, `rt-var-root`, `rt-dyn`,
+`rt-var-flags` (as `rt-var-find`), `rt-bytes` (it answers an argument or a new string by the other's length),
+`rt-root-with-meta` (no core class for `with-meta` to match), `rt-try0` (a caught call, which class 17 does not
+read), `strict-equal?` and core.vs's other `defn`s below their callers (forward references). Expected before the run,
+from r17's and r18's counts of these names in the same scan: the 31 names read 369 in core.vs, plus `rt-xf-new-n`'s
+(2 text calls, below r18's cut of 6); core.vs falls by about 371, from 3,961 to about 3,590, and by no less than 359
+(§20 and §26 saw other names rise by up to 10). macros.vs calls `rt-addr` twice and `rt-map-assoc` once: 166 to
+about 163. reader.vs and analyzer.vs call none: 121 and 4,358, unchanged. Five new pins (65): `num-gt` (`effect 2 -`
+· `own 2 b,b -> scalar`), `rt-map-assoc` (`effect 3 alloc` · `own 3 c,c,c -> reuse:0`, as `rt-passoc`),
+`rt-stream-set!` (`effect 3 write-cell w:p0` · `own 3 b,b,s -> alias:2`, as `rt-acc-set`), `rt-atom-write!`
+(`effect 2 write-cell w:p0` · `own 2 b,s -> alias:0.@`), and `vector-nth-arm` with a default (`effect 3 -` · `own 3
+b,b,b -> shared`: a part of argument 0 joined with argument 2). 240 assertions pass. Measured (r19, 12:56:00–1:02:47
+AM ET, 407 s; receipt §28): core.vs 3,961 → 3,592, a fall of 369, inside the band and 2 under the point estimate (the
+31 names read the 371 expected; other names rose by 2 net); macros.vs 166 → 165, over by 2 (its `rt-addr` calls were
+never unknown); reader.vs and analyzer.vs unchanged. `any` 2,381 → 2,338 and "pure" 432 → 474 in core.vs. 239 passed,
+1 failed: the `vn3` pin's expectation was wrong in its default's mode. A parameter the answer may be whole is consumed
+(`eo-fate!`), as `ident`'s pin holds, so the line is `own 3 b,b,c -> shared`; the result, `shared`, is the class 2
+change. The pin was corrected (`05317b7af`) and the tests re-run alone (r20, 1:03:48–1:05:55 AM ET): 240 passed, 0
+failed.
+
+**Amended 2026-12-12, 1:21 AM ET, before the source edit** (step 2; source only): an eleventh batch, 15 rows, so the
+roster has 257, with two changes beside the rows. It corrects my 1:18 AM check-in, which said core.vs's roster was at
+its end with only leaves of about 7 calls left: that understated what remained. r18's ranks 31–130 still held leaves I
+had skipped unread, with 10 to 17 readings, and a 61-reading name I had put out of reach. (1) `eo-call` reads a `js/`
+head whose name has no Clojure resolution as interop, `any` (analyzer.vs:9268). program_runtime.vs's ground rows bind
+some `js/kr.*` names to kernel leaves by name, the discriminator §25 used for `vs.core/` names. So a `js/` head whose
+spelling has a roster row reads that row; every other `js/` head stays `any`. The rows: 12 — `js/kr.runtime_deref`
+(ground row `kderef`: the atom's version read and kept by the open scope, `deref`'s reading); 1 —
+`js/kr.runtime_atom_p`, `js/kr.runtime_volatile_p` (`katomp` / `kvolp`: a tag test), `js/kr.runtime_box_i32`
+(`kboxi`: a number). `js/kr.runtime_cas_BANG` (`kcas`: the cell written, its third argument held, a boolean answered)
+has no class of that shape and stays out. (2) A class 30 for a leaf that throws its argument: the code `throw`'s own
+arm runs (analyzer.vs:9191: the throw label, the argument escapes, no answer); `vs.core/rt-rethrow` (`(wasm/throw f1gap
+e)`). The other rows: 24 — `vs.core/rt-strput` (`rt_strput`: `c`'s bytes copied into `r`'s buffer, a count
+answered); 28 — `vs.core/rt-arr-kind!`, `vs.core/rt-cons-mark!` (a word of the first argument written in place, the
+argument answered); 2 — `vs.core/list-peek-arm` (`lpeek`, as `peek`), `vs.core/__vs-amGetArm` (`k7amget`: a value or
+nil); 3 — `vs.core/__vs-hmKeysArm`, `vs.core/__vs-amKeysArm` (`k7keys`, as `keys`), `vs.core/__vs-setSeqArm`,
+`vs.core/__vs-listSeqArm` (`setseq` / `listseq`: a new vector of the items, as `seq`); 1 — `vs.core/__vs-amContains`
+(`k7kp`, as `contains?`). Not rows, read: `rt-lzv` (realizes a lazy seq's head: program code, as `rt-items`),
+`rt-ns-of` (interns into the intern table, a cell this vocabulary cannot name), `rt-afn` (`$pitems`, as `rt-items`),
+`rt-str-char-at` (a scalar or its third argument: no class answers that), `cons-rest`, `conj-slab-arm`, `u8`,
+`path-read`, `close`, `ir-type-key` (no body in the tree; the first two are `.unresolved-callees` rows), and core.vs's
+own `defn`s among ranks 31–130 (`line-view-vec`, `coll-node?`, `flat-map->map`, `-atom?`, … : forward references).
+Expected before the run, from r18's and r19's counts in the same scans: `kr.runtime_deref` 61, `__vs-amGetArm` 16,
+`rt-rethrow` 17, `rt-arr-kind!` 11, `rt-strput` 10, `__vs-hmKeysArm` 10, `__vs-setSeqArm` 9, `__vs-amKeysArm` 8,
+`__vs-amContains` 8, `rt-cons-mark!` 7, `__vs-listSeqArm` 7, `list-peek-arm` 6, and the three small `js/kr` names'
+4 text calls at about 1.0 a call: core.vs falls by about 174, from 3,592 to about 3,418, and by no less than 160 (r18's
+counts were read under the 211-row roster). The other three files call none of them: unchanged. Four new pins (69):
+`js/kr.runtime_deref` of a parameter (`effect 1 read-cell r:p0` · `own 1 b -> alias:0.@`, as `rt-atom-peek`'s);
+`rt-strput` (`effect 3 write-cell w:p0` · `own 3 b,b,b -> scalar`); `__vs-hmKeysArm` (`effect 1 alloc` · `own 1 c ->
+fresh`, as `rt-lix`'s); `rt-rethrow` (its effect line `effect 1 throw`, its parameter `:shared`). 245 assertions pass.
+Measured (r21, 1:22:45–1:28:59 AM ET, 376 s; receipt §29): core.vs 3,592 → 3,417, a fall of 175, inside the band and
+1 over the point estimate (the 15 names read the 174 expected; other names fell by 1 net, below the answer's cut);
+reader.vs, macros.vs and analyzer.vs unchanged. `any` 2,338 → 2,333 and "pure" 474 → 476 in core.vs. 245 passed, 0
+failed. The "(69)" above counted pins: `rt-rethrow`'s pin is two assertions, so the roster test has 70.
+
+**Amended 2026-12-12, 1:36 AM ET, before the source edit** (step 2; source only): a twelfth batch, 9 rows, so the roster
+has 266. Read from program_runtime.vs's `js/` ground rows that §29 left (every one the corpus calls) and r21's
+macros.vs answer. 1 — `js/Array.isArray` (`isarr`, :5449: a tag test), `js/Number.isFinite`, `js/Number.isNaN`
+(`isfin`, `isnan`, :9236, :9258: a BOOL box), `js/Object.is` (`k7objis`, :9685: a BOOL box), `js/Math.trunc`,
+`js/Math.abs` (`mtrunc`, `mabs`, :9263, :9294: a number, the argument or a new one, as `rt-int`),
+`vs.form-runtime/isNumberForm` (`isnumf`, ground row :96753: a tag test); 2 — `aget`, bare: an intern.vs leaf (:278,
+`0x0058`) whose ground row binds the bare spelling (`aget1`, :96807: an element, or nil), and the emitter reads `aget`,
+`clojure.core/aget` and `vs.core/aget` as one (jit_wasm.vs:6105). The `vs.core/aget` row holds only in `vs.core`,
+where `eo-bare-class` adds the namespace, so a bare `aget` in any other namespace reads `any` today; 6 —
+`vs.reader-host/keyword` (`kw2`, ground row :96763: a new keyword block of the name's bytes, or of the namespace's and
+the name's; nothing interned). Not rows, read: `vs.core/rt-reader-meta-form` (`rdmf`, :5199: the reader's meta table,
+slot 460, a cell this vocabulary cannot name); `vs.reader/keyword-ns` (a reader.vs `defn`: a required namespace's name,
+step 5's transport). Expected before the run: core.vs — `Array.isArray` 18 (r21), `Number.isFinite` and `Math.trunc`
+one text call each: about 20, from 3,417 to about 3,397, and by no less than 18; its 86 `aget` calls already read the
+`vs.core/aget` row. macros.vs — `aget` 6, `Object.is` 4, `isNumberForm` 4, `keyword` 3, `Number.isFinite` 3 (r21),
+and `Math.abs` 2, `Math.trunc`, `Number.isNaN`, `Array.isArray` one text call each: about 25, from 165 to about 140,
+and by no less than 20. analyzer.vs (the scanned copy) — `vs.reader-host/keyword` 8 text calls, `aget` 1: about 9,
+from 4,358 to about 4,349; none was in r21's answer (cut at 12 names), so the band is 0 to 9, and the run counts them
+before and after. reader.vs calls none: 121, unchanged. Three new pins (73): a bare `(aget a i)` in `u3.leaf` (`effect
+2 -` · `own 2 b,b -> alias:0.*`, as the `vs.core/aget` pin `el`); `js/Array.isArray` (`effect 1 -` · `own 1 b ->
+scalar`); `vs.reader-host/keyword` (`effect 2 alloc` · `own 2 b,b -> fresh`). 248 assertions pass. The same run ranks
+core.vs's unknown callees 31–130 under the 266-row roster, for the next batch.
+Measured (r22, 1:46:16–1:55:17 AM ET, 541 s; receipt §30): every file on its point estimate — core.vs 3,417 → 3,397
+(20), macros.vs 165 → 140 (25), analyzer.vs 4,358 → 4,349 (9), reader.vs unchanged; each fall is exactly the named
+calls, the other names 0 net. macros.vs's entries holding `any` 434 → 202 of 633 and "pure" 198 → 394: its
+`-strict-eq` is written over four of these `js/` heads, and 938 of its lines call `-val-eq`, which calls it. 248
+passed, 0 failed.
+
+**Amended 2026-12-12, 2:00 AM ET, before the source edit** (step 2; source only): a thirteenth batch, 15 `vs.core/` rows from
+r22's ranks 31–130, so the roster has 281, and a rule the rows already followed, written down. **The rule: a comparison
+is a read.** A sorted root's lookup goes through `scanon` (program_runtime.vs:23344), whose index descent calls the
+root's comparator (`ucmp` → `pcall2`, :23318), which can be a program fn. The core class table reads every such
+lookup as a read — `compare` and `contains?` class 1, `get` 2, `assoc`, `dissoc` and `conj` 4: F1's verdicts, which
+`the-gates-answers-are-reproduced` holds — and eight roster rows already read their leaves so: `rt-map-has?` and
+`__vs-amContains` (`k7kp`, :10254), `hash-map-get-arm` (`k7hmget` → `k7_hmget`, :10417, :10400), `rt-hm-get3`
+(`pm_hm_get3`, :30547: a sorted root's key through `skey`, :23422, the same descent), `rt-passoc` (`passoc`, :25407),
+`rt-set-assoc`, `rt-map-assoc`, `rt-map-dissoc` (:30000, :30013, :31580). But the spec said only that a body
+that can run program code is not a row (`rt-str1`, `rt-write`, `rt-items`, `rt-lzv`, `rt-afn`). I found the comparator
+path reading this batch's bodies. The rule now says what the rows do: a comparator a sorted root holds is read as
+`compare` is, and the program-code rule is about a value's own code a leaf runs — printing it, realizing it, a hook
+called by name. A comparator's effects are not in any row; a consumer that needs them (unit 4's capabilities) reads
+this line. The rows: 1 — `num-cast` (`fa3cast`, :4319: its argument, or a not-a-number error), `num-bxor`,
+`num-bandn` (`n_bitop`, :4700-4701, as `num-band`), `rt-extcid-core` (:33346, a constant), `rt-persisted?` (:30652,
+a flag bit of a map), `char-code-at-0` (ground row `cc0`, :96664, a char code), `rt-coll-map-has?` (:30501, as
+`contains?`, by the rule above); 3 — `rt-map-keys` (`k7keys`, :30472, as `keys`), `rt-array-zipmap`,
+`rt-hash-zipmap` (`zipmap_o`, :91908-91909, as `zipmap`), `rt-fobj-jxt` (:30276, a new block holding its argument);
+4 — `rt-coll-map-dissoc` (:30488, as `dissoc`); 6 — `rt-scatn` (:33517, a new string of its arguments' text:
+`coerce_str` takes strings, nil, numbers and booleans and traps on anything else, so it runs no program code, as
+`__vs-strConcat`); 7 — `rt-nano-time` (:24932, a clock read, as `rand`); 17 — `rt-calln` (`calln`, :26442: it calls
+its first argument with the items of its second, as `apply`). Not rows, read: `rt-trap` (:29901, a trap: it never
+returns, and no class says that); `rt-txn`, `rt-txn!` (:92206-92207, the thread's transaction cell, a cell this
+vocabulary cannot name); `rt-win-fresh?` (:31565, the store window's clock stamp); `rt-u1-lazy-off` (:31647, a global
+word); `rt-var-name` (:92228, a var's own word, as `rt-var-flags`); `rt-bin-of` (:94748, its argument or a new block,
+as `rt-bytes`); `rt-first-char` (:23639, a scalar after a rope's copy, an allocation no class pairs with a scalar);
+`rt-sorted-by` (:91923, it builds the index by calling its comparator argument now, a higher-order call no class
+here reads); `js/Error.`, `js/TypeError.` (no ground row: the emitter rewrites the constructor, core.vs:1150, and that
+rewrite is not read here); `js/Array.of`, `host-lazy-realize`, `conj-slab-arm` (`.unresolved-callees` rows); and
+core.vs's own `defn`s among the ranks (forward references). Expected before the run, from r22's counts in the same
+scan: `rt-coll-map-has?` 12, `rt-map-keys` 7, and 6 each for `rt-extcid-core`, `num-cast`, `num-bxor`, `num-bandn`,
+`rt-calln`, `rt-array-zipmap`, `rt-hash-zipmap`, `rt-coll-map-dissoc`, `rt-nano-time`, `rt-scatn`, `rt-persisted?`,
+and 5 each for `char-code-at-0`, `rt-fobj-jxt`: 95. core.vs falls by about 95, from 3,397 to about 3,302, and by no
+less than 85. The other three files call none of them: unchanged. Four new pins (77), each that the leaf reads as the
+core fn named: `rt-coll-map-has?` as `contains?`, `rt-coll-map-dissoc` as `dissoc`, `rt-nano-time` as `rand`,
+`rt-calln` as `apply` (the two definitions' summary lines equal). 252 assertions pass.
+Measured (r23, 2:10:06–2:18:12 AM ET, 486 s; receipt §31): core.vs 3,397 → 3,302, the 95 named calls exactly, `any`
+2,332 → 2,302, "pure" 476 → 505; reader.vs and analyzer.vs unchanged. macros.vs 140 → 139: "the other three files
+call none of them" was wrong by one call. I counted bare spellings only, and macros.vs:2097 calls
+`(vs.core/rt-extcid-core)`. 252 passed, 0 failed; each pinned pair reads alike, and none reads as an unknown callee.
+
+**Amended 2026-12-12, 2:20 AM ET, before the source edit** (step 2; source only): a fourteenth batch, 5 `vs.core/` rows
+from r23's ranks 31–130, so the roster has 286. They are the names there §29–§31 had not read. 1 — `rt-str-hash32`
+(`tw_hash_row`, :91644: a string's hash, as `hash`); 2 — `rt-thrown-value` (:33420: a caught marker's payload slot,
+a part of its argument); 3 — `rt-map-vals` (`map_vals`, :30473, as `vals`); 4 — `rt-transient-assoc` (`tr_assoc`,
+:30655: the transient written in place, as `assoc!`; its key lookup is a comparison, so a read); 12 — `rt-stream-ref`
+(:92191: a stream's slot, which `rt-stream-set!` writes in place, read as a cell, as `frame-slot-offset`). Not rows,
+read: `rt-store!` (:31571, `store_bump`: the store window's global counter); `rt-acc-cat` (`pcat`, :24007, walks its
+seqable through `pitems`, which can realize a lazy seq: program code, as `rt-items`); `rt-try2` (:33401, a caught call,
+as `rt-try0`); `rt-atom-cas-id!` (:31512, a CAS: the cell written, a boolean answered, as `js/kr.runtime_cas_BANG`);
+`rt-atom-meta-set!` (:31510, the atom's metadata, the part `rt-atom-meta-get` reads and no class names); `rt-typed`
+(:91410, a root copied with new metadata, as `rt-root-with-meta`). Expected before the run, counted in the text in
+every spelling this time, bare and qualified: core.vs — 5 calls of each, 25, so 3,302 → about 3,277, and by no less
+than 23 (r23 read each name 5); macros.vs:2105 and analyzer.vs (the scanned copy, :21934) call `rt-str-hash32` once
+each, so about 139 → 138 and 4,349 → 4,348, by 0 or 1 each (neither was in r23's answer; the run counts both before
+and after); reader.vs none, 121 unchanged. Three new pins (80): `rt-str-hash32` as `hash`, `rt-map-vals` as `vals`,
+`rt-transient-assoc` as `assoc!` (the summary lines equal). 255 assertions pass.
+Measured (r24, 2:33:40–2:44:37 AM ET, 657 s; receipt §32): 255 passed, 0 failed, the three pairs alike. core.vs 3,302
+→ 3,277, the 25 named calls exactly, `any` 2,302 → 2,300; analyzer.vs 4,349 → 4,348, in its band. **macros.vs fell
+by 2, 139 → 137, one over its band of 0 to 1**: the text has one call, at macros.vs:2105, but it sits in
+`-leg-layout`'s `loop`, and `eo-loop` (analyzer.vs:9153) walks a loop's body once per round until its values cover,
+here twice. An unknown-call count counts walks, not call sites. Bands are now set from a measured count where one
+exists, and widened for a call inside a `loop`. reader.vs 121, unchanged.
+
+**Amended 2026-12-12, 2:50 AM ET, before the source edit** (step 2; source only): a fifteenth batch, 11 `vs.core/` rows
+from r24's ranks 130–179, so the roster has 297. 1 — `list-count` (ground row `k7cnt`, :10030, as `count`),
+`rt-form-tag?` and `rt-form-in?` (:33599–33601, a form's tag byte and count read); 2 — `vector-nth2` (ground row
+`k7nthv`, :10532, as `nth`); 3 — `__vs-hmValsArm` (ground row `k7vals` → `k7_enum`, :10645, a fresh vector of the
+values, as `vals` and `rt-map-vals`), `rt-seq-from-raw` (`seq_from_raw`, :27235: the list's tail or a fresh list of
+its items, as `rt-seq-from`); 5 — `rt-mfn-new` (:31661, a new 'mfn ' block holding its arguments); 6 — `rt-kw-str`
+(`kw_str`, :25750: a fresh string of the keyword's text, as `name`), `rt-text-subs2` (`str_csub`, :25944, a fresh
+slice, as `subs`), `rt-strleaf` (`leaf_big`, :33612, a fresh leaf); 7 — `rt-thread-id` (:31639, the host's thread id,
+read as host state, as `rand`). Not rows, read: `rt-read-mark` (:3561, sets the thread's read mark, a cell this
+vocabulary has no name for); `rt-var-root!`, `rt-var-flags-swap!` (the var table); `rt-thread-base!` (:92217, the
+thread's base); `rt-sort` (:34020, `psort`: its fns are arguments 2 and 3, and the higher-order rule reads a core fn's
+fn positions by its name, so it is not `sort`'s row); `am-dissoc-arm` (no body: `.unresolved-callees` HOST DEAD);
+`load-i32`, `u16`, `u8` (`mmap/` emitter spellings, as `i32`); and core.vs `defn`s below their first call (forward
+references): `vs-equal`, `-atom-check!`, `-c2-hash-map0`, `seq-from`, `coll-first-rest`, `struct-get-arm`,
+`line-view-nth`, `deferred-text?`, `materialise-text!`, `coll-count-rest`, `coll-keys-heap`, `coll-vals-heap`,
+`fr-materialise-lines`, and from ranks 30–129, `lazy-unpin`, `flat-promote`, `coll-lazy?`, `coll-node-first`,
+`line-range?`, `-c2-nth3`, `line-view-count`, `coll-nth-oob`, `file-range?`, `flat-map-pr`, `coll-nth-total`,
+`coll-vector-nonstorable`, `lazy-force`, `-c2-vector2`, `coll-print-str-rest`, `line-view-nth-d`. Expected before
+the run, from r24's measured counts (§32: a count counts walks): core.vs — 4 of each and 3 of `rt-strleaf`, 43, so
+3,277 → 3,234 exactly; macros.vs, analyzer.vs and reader.vs spell none of the eleven (every spelling counted in the
+text), so 137, 4,348 and 121 unchanged. Four new pins (84): `rt-kw-str` as `name`, `__vs-hmValsArm` as `vals`,
+`vector-nth2` as `nth`, `rt-thread-id` as `rand` (the summary lines equal). 259 assertions pass.
+Measured (r25, 2:52:35–3:06:23 AM ET, 828 s; receipt §33): 259 passed, 0 failed, the four pairs alike. macros.vs,
+analyzer.vs and reader.vs unchanged. **core.vs fell by 44, one more than the 43 written as exact**: 3,277 → 3,233,
+`any` 2,300 → 2,299. The 43 named calls went. The 44th is `vs-equal` (4 → 3). `equal-seqs`'s loop bound comes from
+`seq-count`, which answers `list-count`. A scalar there lets the loop cover itself a round sooner, so the `vs-equal`
+call in its body (core.vs:2847) is walked once fewer. A row can lower the count of a name it does not name. An expected
+fall for named calls is a floor where a removed call feeds a loop's values.
+
+**Amended 2026-12-12, 3:09 AM ET, before the source edit** (step 2; source only): a sixteenth batch, 21 rows from r25's
+ranks 150–299, so the roster has 318. 1 — `hash-map-count` and `__vs-amCount` (ground row `k7cnt`, as `count`);
+`hash-map-has-arm` and `set-has-arm` (ground row `k7kp`, as `contains?` and `__vs-amContains`'s row: a comparison is a
+read); `num-int`, `num-double`, `num-zero?`, `num-neg?`, `num-quot` (`prog:vs.core/num-…/n` exports, :4322–4342, as
+`int`, `double`, `zero?`, `neg?`, `quot`, the way `num-cast/1` is `num-cast`'s row); `rt-class-block-size` (:31307, a
+class's block size from the kernel's fixed table); `rt-xnum?`, `rt-ratio?`, `rt-bigdec?` (:3065–3067, a number's
+kind); `rt-vecform?` (:30129, as `rt-acc?`); `rt-state-acc-has?` (:33454, a builder's length compared, as
+`rt-text-count` reads a length); `rt-xf-argn` (:30220, `rt-xf-arg`'s field boxed as a number); `rt-kw-of` and
+`rt-kw-find` (:30049–30056, the canonical keyword of a text, made or found, as `keyword`, which the core table reads
+as class 1). 6 — `rt-text-subs3` (:25984, as `subs`). 7 — `num-rand` (:4727, as `rand`). 12 — `rt-stream-kind`
+(:92190: the stream's word at offset 24, which is slot 0 of `rt-stream-ref` and `rt-stream-set!`, so read as a cell).
+Not rows, read: `rt-get-door` (:95562, a get whose third argument can be the answer; class 2 joins a default only for
+the names `eo-class-call` lists, so it is not a row until that list names it); `rt-seal-eq` (:28194,
+`kernel/eve_seal_eq`, not read through); `rt-str-all` (`pstr_all`, not read through); `rt-meta-carry` and
+`rt-untyped` (a root copied with metadata, as `rt-root-with-meta`); `rt-atom-meta` (the atom's metadata, as
+`rt-atom-meta-get`); `rt-thread-base` (the thread's base, which `rt-thread-base!` writes); `rt-memory-pages`,
+`rt-kstat-classes`, `rt-kstat-c15` (the allocator's state); `rt-var-meta!`, `rt-var-text`, `rt-var-row?`, `rt-ns-cur`
+(the var table); `rt-bind-push`, `rt-bind-pop`, `rt-bind-stack` (the thread's binding stack); `rt-try3` (a caught
+call); `rt-reduce-str`, `rt-reduce-list`, `rt-map-reduce-kv` (they call fns at positions no class reads by name);
+`__vs-eveHashMapRawArr` (`.unresolved-callees`); `Array.` (interop with no ground row); and core.vs `defn`s below
+their first call (forward references): `coll-rest-empty`, `line-view-first`, `coll-hash-set-nonstorable`,
+`-atom-or-volatile?`, `lazy-run`, `lazy-cas!`, `vs-seq`, `flat-map-first`, `vs-lazy-seq`, `js-truthy`,
+`print-seq-items`, `line-view-pr`, `coll-equal-rest`, `flat-map-n`, `flat-map-contains?`, `flat-map-items`,
+`flat-map-reduce`. Expected before the run, from r25's measured counts: core.vs — 2 each of `hash-map-count`,
+`__vs-amCount`, `hash-map-has-arm`, `set-has-arm`, `rt-xnum?`, `rt-ratio?`, `rt-bigdec?`, `rt-vecform?`,
+`rt-xf-argn`, and 3 each of the other twelve, 54, so 3,233 → 3,179 or lower (§33: a floor); reader.vs spells
+`vs.core/rt-ratio?` and `vs.core/rt-xnum?` once each, in `ratio-integral` (no loop), so 121 → 119; macros.vs and
+analyzer.vs spell none, 137 and 4,348 unchanged. Four new pins (88): `hash-map-count` as `count`, `num-quot` as
+`quot`, `rt-kw-of` as `keyword`, `num-rand` as `rand`. 263 assertions pass.
+Measured (r26, 3:10:43–3:31:38 AM ET, 1,255 s; receipt §34): 263 passed, 0 failed, and the four pairs read alike.
+- core.vs: 3,233 → 3,179, the 54 named calls exactly, and no other name moved. `any` 2,299 → 2,281, "pure" 506 → 521.
+- reader.vs: 121 → 119.
+- macros.vs and analyzer.vs: unchanged.
+
+**Amended 2026-12-12, 3:34 AM ET, before the source edit** (step 2; source and one class rule): a seventeenth batch, 23
+rows from r26's ranks 270–419, so the roster has 341. 1 — `num-equiv`, `num-ushr`, `num-rem` (`prog:vs.core/num-…/2`,
+:4388, :4704, :4323, as `==`, `unsigned-bit-shift-right`, `rem`); `set-count` (ground row `k7cnt`, as `count`);
+`vector-has-index-arm` (ground row `k7vhi`, an index test); `rt-struct-index` (:91464, a field's index in the struct's
+shape); `rt-type-word` (:91641, a string's type key); `rt-extcid-version`, `rt-extcid-inner-off`,
+`rt-extcid-version-off`, `rt-extcid-flags-off`, `rt-extcid-f-active` (:33347–33353, constants); `rt-mnum?` (:3569, a
+number's kind); `rt-bin-ubyte` (:94767, a byte of a binary; no row writes a binary in place). 2 — `rt-root-meta`
+(:91391, the root's metadata, a part of it); `rt-get-door` (:95562, a get whose third argument is the answer on a miss:
+**`eo-class-call`'s class 2 joins argument 3 for it**, as it does for `get`, `rt-hm-get3` and `hash-map-get-arm`). 3 —
+`__vs-amValsArm` (ground row `k7vals`, as `vals`), `rt-zipmap` (:30469, as `zipmap`). 4 — `rt-transient-dissoc`
+(:30711, as `dissoc!`; its key lookup a comparison). 6 — `rt-xnum-pr`, `rt-mnum-pr` (a number's text), `rt-ch-pr`
+(`ch_rd`, :25880, a char's reader text, a fresh literal), `rt-re-pattern` (:90988, as `re-pattern`). Not rows, read:
+`rt-map-find` (:91943) answers a fresh entry that can hold its key argument; core `find` reads class 2 with the step
+`?` by its name, so the leaf would not read as `find` and is left until that is settled; `rt-stored-key` (a fresh
+decode or its argument, and class 2 carries no `alloc`); `rt-acc-pop!` (it writes the builder in place and answers a
+slot, which no class says); `rt-hash-unordered` (`pitems`, which can realize a lazy seq, as `rt-items`);
+`println-cap` (prints its arguments: program code, as `rt-write`); `rt-ns-text`, `rt-var-meta`, `rt-var-cas-meta!`,
+`rt-thread-bound?`, `rt-bind-fid` (the var and namespace tables, the binding stack); `rt-sym-copy`, `rt-fn-copy` (as
+`rt-root-with-meta`); `rt-unit-begin`, `rt-unit-end`, `rt-take`, `rt-mesh-hold`, `rt-alloc-track-start`,
+`rt-alloc-track-stop`, `rt-kstat-slot` (the tally's and the allocator's own); `rt-win-open`, `rt-win-q1`, `rt-win-q2`
+(the store window); `rt-gensym-next` (a global counter); `rt-stream-new`, `rt-stream-std` (a stream's slots are
+written in place, and the standard seats are global); `rt-re-seq-from`, `rt-shape-register` (not read through, and a
+global table); interop and host spellings with no ground row (`currentTimeMillis`, `sleep`, `open`, `fd-filetype`,
+`path-readdir`, `read-string-all`, `set-read-mode!`, `kr.atom_peek`, `Array.from`, the `mmap/` writers `u8!`, `u16!`,
+`i32!`, `i64!`); the `.unresolved-callees` names; and core.vs forward references. Expected before the run, from r26's
+measured counts: core.vs — 2 each of `num-equiv`, `num-ushr`, `num-rem`, `rt-struct-index`, `rt-type-word`,
+`rt-bin-ubyte`, `rt-root-meta`, `rt-zipmap`, `rt-transient-dissoc`, `rt-re-pattern`, 1 each of the other twelve, and
+r25's 2 of `rt-get-door`, 34, so 3,179 → 3,145 or lower; macros.vs spells `vs.core/rt-type-word` once
+(`expand-deftype-leg-kh*`, no loop), so 137 → 136; analyzer.vs spells `vs.core/rt-ch-pr` once (`vs-form-to-string`,
+no loop), so 4,348 → 4,347; reader.vs none, 119. Four new pins (92): `rt-get-door` as `get` with a default, `num-rem`
+as `rem`, `rt-zipmap` as `zipmap`, `rt-transient-dissoc` as `dissoc!`. 267 assertions pass.
+Measured (r27, 3:35:41–4:02:55 AM ET, 1,634 s; receipt §35): 267 passed, 0 failed, and the four pairs read alike.
+- core.vs: 3,179 → 3,145, the 34 named calls, and no other name moved. `any` 2,281 → 2,270, "pure" 521 → 532.
+- macros.vs: 137 → 136.
+- analyzer.vs: 4,348 → 4,347.
+- reader.vs: 119, unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -431,8 +794,8 @@ why. The u3 test compares the projection with F1's gate (§2.1). No call from ma
 - **A destructured name is a part.** A name a vector or map pattern binds is a part of the value (`eo-bind`): its
   return borrows the argument, so `(fn [[k x]] x)` is `:borrowed-read` for unit 5. Two names are the value whole:
   the pattern's own `:as` name (`eo-pat-as`) is the value itself, and a vector pattern's `& name` (`eo-pat-rest`) is a
-  view that holds it, as `nthnext`'s is. A nested pattern's `:as` is a part (it names an element). Until 2026-12-11
-  11:10 PM ET every destructured name was read as both, so a returned part consumed its argument (u5's report via C,
+  view that holds it, as `nthnext`'s is. A nested pattern's `:as` is a part (it names an element). Until `a6bd5c1aa`
+  every destructured name was read as both, so a returned part consumed its argument (u5's report via C,
   receipt §24).
 - **A constructor-built state is `:local` and its cell labels stay.** In the modi shape the state comes from a
   constructor's `:fresh` result, so the frame owns it (`:local`, `own 1 c -> fresh`), but the row keeps `read-cell` and
@@ -510,9 +873,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 152 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+   - **The intrinsic roster has 341 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
      first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the next 7, §22
-     the next 35, §23 the last 5). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+     the next 35, §23 the next 5, §25 the next 35, §26 the next 8, §27 the next 16, §28 the next 31, §29 the next 15, §30 the next 9, §31 the next 15, §32 the next 5, §33 the next 11, §34 the next 21, §35 the last 23). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -590,15 +953,111 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      field, the struct answered) reads as F1's gate reads it: the frame's own block, its writes masked, its fields
      consumed into a fresh result.
 
+     A seventh batch (receipt §25): 1 — the `box_bool` tests `rt-vec-in?`, `rt-finite?`, `rt-bool?`, `rt-float?`,
+     `rt-int32?`, `rt-mfn?`, `rt-regex?`, `rt-ns?`, `rt-xf?`, `rt-seqview?`, `rt-map-entry?`, `rt-bin?`, `rt-long?`,
+     `rt-cons?`, `rt-vfn?`, `rt-tuple?`, `rt-array-map?`, `rt-same?`, `rt-isint?`; the readers `rt-ch-code`,
+     `rt-bin-len`, `rt-xf-kind`, `rt-trunc-div`, `rt-str-find-last`, `rt-fc`; the bare intern-table leaf `type-byte`
+     (its ground row binds `$k7tb`) and `vs.core/alength` (`$alen`, a count, refused as `count`'s) · 2 —
+     `vs.core/aget` (`$aget1`, an element, nil past the end), `rt-fnth`, `rt-xf-arg`, `rt-ns-name` · 3 —
+     `rt-map-entry` (a new entry holding k and v) · 6 — `rt-sorted-map0`, `rt-sorted-set0` · 16 — `rt-volatile-new`.
+     `aget` and `alength` are keyed `vs.core/`: a program's `aget` is core.vs's `prog--aget--2`, not the ground row.
+
+     An eighth batch (receipt §26), the slab frame family, compiler intrinsics the emitter lowers in place in every
+     namespace (so the lowering is their body, and they are keyed bare). A frame's slots are written after it is built
+     (core.vs's lazy seqs), so a slot is a cell: 12 — `frame-slot-offset`, `frame-slot-string`; 23 —
+     `frame-slot-int`; 28 — `frame-set-slot-int`, `-offset`, `-string`; 6 — `frame-create` (`$fcre`); 1 —
+     `frame-count`.
+     A ninth batch (receipt §27): names the corpus calls bare and no corpus file defines, intern-table leaves and
+     the emitter's heap-class tests, each declared from its backend.vs lowering and keyed bare. 1 —
+     `polymorphic-count`, `js-string?`, `quote-not-object?`, `js-array?`, `quote-array?`, `reader-array?`,
+     `object-or-form?`, `ref-instance?`, `cons-instance?`, `lazy-seq-instance?`, `eof-sentinel?`, `skip-sentinel?`,
+     `splice-marker?`, `string-ends-with?`, `js-nan?`; 6 — `string-concat-3` (a fresh leaf per `runtime_str_flat`
+     step).
+     A tenth batch (receipt §28): 31 `vs.core/` leaves ranked 31–130 among core.vs's unknown callees, each classed as
+     the core fn of the same shape. 1 — `num-gt`, `num-le`, `num-bor`, `num-shl`, `rt-addr`, `rt-int`,
+     `rt-state-fcount`, `rt-map-has?`, `rt-blob-off`, `vector-count`; 2 — `vector-nth-arm`, `rt-hm-get3`,
+     `hash-map-get-arm`, `rt-clo-name`, `rt-aget1`; 3 — `rt-xf-new`, `rt-vfn`, `rt-setof`, `rt-vslice`; 4 —
+     `rt-map-assoc`, `rt-map-dissoc`, `rt-set-assoc`, `rt-vconj-lin`, `rt-lconj`, `rt-transient`; 6 — `rt-xf-new-n`,
+     `rt-cs-split`, `rt-byte`, `rt-acc-sized`; 13 — `rt-atom-write!`; 29 — `rt-stream-set!`. Class 2 joins the third
+     argument of `vector-nth-arm`, `rt-hm-get3` and `hash-map-get-arm` into the result, as `get`'s default.
+     An eleventh batch (receipt §29). A `js/` head with no Clojure resolution is interop, `any`, unless its spelling
+     has a roster row, which a ground row in program_runtime.vs binds to a kernel leaf by name: 12 —
+     `js/kr.runtime_deref`; 1 — `js/kr.runtime_atom_p`, `js/kr.runtime_volatile_p`, `js/kr.runtime_box_i32`. A class
+     30 reads a leaf that throws its argument as `throw`'s arm does: `vs.core/rt-rethrow`. And `vs.core/` leaves: 1 —
+     `__vs-amContains`; 2 — `list-peek-arm`, `__vs-amGetArm`; 3 — `__vs-hmKeysArm`, `__vs-amKeysArm`,
+     `__vs-setSeqArm`, `__vs-listSeqArm`; 24 — `rt-strput`; 28 — `rt-arr-kind!`, `rt-cons-mark!`.
+     A twelfth batch (receipt §30): the corpus's other `js/` heads a ground row binds, 1 — `js/Array.isArray`,
+     `js/Number.isFinite`, `js/Number.isNaN`, `js/Object.is`, `js/Math.trunc`, `js/Math.abs`; and 1 —
+     `vs.form-runtime/isNumberForm`; 2 — `aget`, bare: an intern.vs leaf whose ground row binds the bare spelling (a
+     bare name no namespace defines resolves through `clojure.core/`, and the `vs.core/aget` row met it only in
+     `vs.core`); 6 — `vs.reader-host/keyword` (a new keyword block, nothing interned).
+     A thirteenth batch (receipt §31): 15 `vs.core/` leaves from r22's ranks 31–130. 1 — `num-cast`, `num-bxor`,
+     `num-bandn`, `rt-extcid-core`, `rt-persisted?`, `char-code-at-0`, `rt-coll-map-has?`; 3 — `rt-map-keys`,
+     `rt-array-zipmap`, `rt-hash-zipmap`, `rt-fobj-jxt`; 4 — `rt-coll-map-dissoc`; 6 — `rt-scatn`; 7 —
+     `rt-nano-time` (as `rand`); 17 — `rt-calln` (as `apply`).
+     A fourteenth batch (receipt §32): 5 `vs.core/` leaves from r23's ranks 31–130. 1 — `rt-str-hash32` (as `hash`);
+     2 — `rt-thrown-value`; 3 — `rt-map-vals` (as `vals`); 4 — `rt-transient-assoc` (as `assoc!`); 12 —
+     `rt-stream-ref` (a stream's slot, as `frame-slot-offset`). Not rows, read in the same batch: `rt-store!` (the store
+     window's global counter), `rt-acc-cat` (realizes a lazy seq through `pitems`), `rt-try2` (a caught call),
+     `rt-atom-cas-id!` (a CAS), `rt-atom-meta-set!` (the atom's metadata), `rt-typed` (as `rt-root-with-meta`).
+     A fifteenth batch (receipt §33): 11 `vs.core/` leaves from r24's ranks 130–179. 1 — `list-count` (as `count`),
+     `rt-form-tag?`, `rt-form-in?`; 2 — `vector-nth2` (as `nth`); 3 — `__vs-hmValsArm` (as `vals`), `rt-seq-from-raw`
+     (as `rt-seq-from`); 5 — `rt-mfn-new`; 6 — `rt-kw-str` (as `name`), `rt-text-subs2` (as `subs`), `rt-strleaf`; 7 —
+     `rt-thread-id` (as `rand`). Not rows, read in the same batch: `rt-read-mark` (the thread's read mark), `rt-var-root!`
+     and `rt-var-flags-swap!` (the var table), `rt-thread-base!`, `rt-sort` (its fns are arguments 2 and 3, and
+     `eo-hof-fn-at?` reads a core fn's fn positions by its name), `am-dissoc-arm` (no body), `mmap/` spellings (as
+     `i32`).
+     A sixteenth batch (receipt §34): 21 `vs.core/` leaves from r25's ranks 150–299.
+     - Class 1:
+       - `hash-map-count` and `__vs-amCount` (as `count`);
+       - `hash-map-has-arm` and `set-has-arm` (as `contains?`);
+       - `num-int`, `num-double`, `num-zero?`, `num-neg?` and `num-quot`;
+       - `rt-class-block-size`, `rt-xnum?`, `rt-ratio?`, `rt-bigdec?`, `rt-vecform?`, `rt-state-acc-has?` and
+         `rt-xf-argn`;
+       - `rt-kw-of` and `rt-kw-find` (as `keyword`).
+     - Class 6: `rt-text-subs3` (as `subs`).
+     - Class 7: `num-rand` (as `rand`).
+     - Class 12: `rt-stream-kind` (the stream's slot 0).
+     A seventeenth batch (receipt §35): 23 rows from r26's ranks 270–419.
+     - Class 1: `num-equiv`, `num-ushr`, `num-rem`, `set-count`, `vector-has-index-arm`, `rt-struct-index`,
+       `rt-type-word`, the five `rt-extcid-*` constants, `rt-mnum?` and `rt-bin-ubyte`.
+     - Class 2: `rt-root-meta`, and `rt-get-door`. Class 2 joins `rt-get-door`'s third argument, as it joins `get`'s
+       default.
+     - Class 3: `__vs-amValsArm` and `rt-zipmap`.
+     - Class 4: `rt-transient-dissoc`.
+     - Class 6: `rt-xnum-pr`, `rt-mnum-pr`, `rt-ch-pr` and `rt-re-pattern`.
+     `rt-map-find` is not a row. It answers a fresh entry that can hold its key argument, and core `find` reads class 2
+     with the step `?` by its name.
+
+     **A comparison is a read** (receipt §31). A sorted root's lookup (`scanon`, `skey`) calls the root's
+     comparator, which can be a program fn. A leaf on that path is read as the core fn it matches — `contains?`,
+     `get`, `assoc`, `dissoc` — as the core class table reads them (F1's verdicts). The rows that do so are
+     `rt-map-has?`, `__vs-amContains`, `rt-hm-get3`, `hash-map-get-arm`, `rt-passoc`, `rt-set-assoc`, `rt-map-assoc`,
+     `rt-map-dissoc`, `rt-coll-map-has?` and `rt-coll-map-dissoc`. No row carries a comparator's effects. The rule
+     below that a body that can run program code is not a row is about a value's own code a leaf runs: printing it,
+     realizing it, a hook called by name.
+
+     **This is an assumption, not a measured fact** (the coordinator's ruling, 2026-12-12 2:19 AM ET, out/u3.md).
+     It covers equality and hash as well as order: a hash map keyed by a deftype runs the program's own `-equiv` and
+     `-hash` on every `get` and `contains?`. The rows rest on Clojure's contract that a comparator, a key's equality
+     and its hash are pure, as the core table's F1 verdicts do. A comparator, `-equiv` or `-hash` with effects breaks
+     every row that calls it, and the type system does not check that.
+
+     **For unit 4.** A comparator's capabilities are charged where the fn value is handed to the root, as any fn
+     stored in data escapes, not at the later lookup: `sorted-map-by`, `sorted-set-by`, and `rt-sorted-by`, which
+     calls it then.
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
      vocabulary has no name for; `rt-var-find` reads the var table, a cell this vocabulary has no name for; `num-equals`'s date
      arm calls the `" vs-jequiv"` hook, a callee the walk cannot read; `prog-h-throwable` is a core.vs `defn` below its
-     first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` are host and emitter spellings with no
-     `prog:` export (this said `__vs-strConcat` too until §20: it has no export, but a ground row binds it);
-     `__vs-jsConcat` is analyzer.vs's own `defn` below its callers (a forward reference); `type-byte`, `line-view?`,
-     `i64` and the `frame-*` slot leaves have no `prog:` export; `rt-epoch-unpin` leaves the thread's reader pin, a
+     first use (a forward reference, `any` by §2.1); `i32` and `i64` are host and emitter spellings with
+     no `prog:` export and no ground row, and `line-view?` is a core.vs `defn` (:19944) below its first call (:483), a
+     forward reference (this paragraph called it a host spelling until §29) (this said `__vs-strConcat` too until §20, and `aget`, `alength` and
+     `type-byte` until §25: each has no export, but a ground row binds it; and the `frame-*` slot leaves until §26:
+     the emitter lowers them in place, and that lowering is their body); `__vs-jsConcat` is
+     analyzer.vs's own `defn` below its callers (a forward reference); `rt-epoch-unpin` leaves the thread's reader pin, a
      cell this vocabulary has no name for; `prog-h-class-name`, `prog-h-iface-method` and `prog-h-tuple?` are core.vs
      `defn`s called mostly above their definitions (forward references); `rt-atom-meta-get` reads an atom's metadata
      map, a part of the atom no class reads (class 12's `@` is its value).
@@ -613,7 +1072,20 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      §20): 6,228 → 5,806, `any` 2,554 → 2,537, "pure" 267 → 284; reader.vs 160 → 151, `any` 57 → 54. core.vs,
      105 → 112 (receipt §21): 5,806 → 5,575, `any` 2,537 → 2,530, "pure" 284 → 291. core.vs, 112 → 147 (receipt
      §22): 5,575 → 4,753, `any` 2,530 → 2,436, "pure" 291 → 385; analyzer.vs 4,438 → 4,429; macros.vs 172 → 170.
-     core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386.
+     core.vs, 147 → 152 (receipt §23): 4,753 → 4,666, `any` 2,436 → 2,431, "pure" 385 → 386. core.vs, 152 → 187
+     (receipt §25): 4,666 → 4,202, `any` 2,431 → 2,395, "pure" 386 → 419; macros.vs 170 → 166; analyzer.vs 4,429 →
+     4,428. core.vs, 187 → 195 (receipt §26): 4,202 → 3,992, `any` 2,395 → 2,386, "pure" 419 → 427. 195 → 211
+     (receipt §27): core.vs 3,992 → 3,961, `any` 2,386 → 2,381, "pure" 427 → 432; reader.vs 151 → 121, `any` 54 →
+     52; analyzer.vs 4,428 → 4,358, `any` 1,006 → 997, "pure" 446 → 455. 211 → 242 (receipt §28): core.vs 3,961 →
+     3,592, `any` 2,381 → 2,338, "pure" 432 → 474; macros.vs 166 → 165. 242 → 257 (receipt §29): core.vs 3,592 →
+     3,417, `any` 2,338 → 2,333, "pure" 474 → 476. 257 → 266 (receipt §30): core.vs 3,417 → 3,397, `any` 2,333 →
+     2,332; macros.vs 165 → 140, `any` 434 → 202, "pure" 198 → 394; analyzer.vs 4,358 → 4,349, `any` 997 → 996,
+     "pure" 455 → 456. 266 → 281 (receipt §31): core.vs 3,397 → 3,302, `any` 2,332 → 2,302, "pure" 476 → 505;
+     macros.vs 140 → 139. 281 → 286 (receipt §32): core.vs 3,302 → 3,277, `any` 2,302 → 2,300; macros.vs 139 → 137;
+     analyzer.vs 4,349 → 4,348. 286 → 297 (receipt §33): core.vs 3,277 → 3,233, `any` 2,300 → 2,299, "pure" 505 →
+     506. 297 → 318 (receipt §34): core.vs 3,233 → 3,179, `any` 2,299 → 2,281, "pure" 506 → 521; reader.vs 121 → 119.
+     318 → 341 (receipt §35): core.vs 3,179 → 3,145, `any` 2,281 → 2,270, "pure" 521 → 532; macros.vs 137 → 136;
+     analyzer.vs 4,348 → 4,347.
      What is left, and why it is not a roster row:
      - analyzer.vs's own helpers defined below their callers — `accumulator-1…7`, `accumulator-push`,
        `accumulator-concat`, `wit-name`, `wit-kind` (:21261-21283), `vs-analyze` (:18344). The eight accumulator
@@ -622,9 +1094,14 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
        landing, not this unit's.
      - names of a required namespace (`nsc-name`, `nsc-defs-has?`): read from records by step 5's transport.
      - reader.vs's names past its cursor leaves (160 calls, 79 names: `reader-keyword`, `rt-char-of-code`,
-       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`), and core.vs's members past the 41
-       above (987 distinct names, 6,228 calls; past the names receipt §19 lists as not rows, each has 46 calls or
-       fewer: `rt-sym?`, `type-byte`, `rt-set?`, `num-ge`, …; core.vs's entries hold `any` in 2,554 of 2,837). These are open rows; each is declared from its kernel port
+       `skip-sentinel?`, `reader-array?`, …, and `make-reader-all`; §27 made rows of `skip-sentinel?`, `reader-array?`,
+       `eof-sentinel?`, `js-string?`, `js-nan?` and `splice-marker?`, and 121 calls were left; §34 made rows of `vs.core/rt-ratio?` and `vs.core/rt-xnum?`, and 119 are left), and core.vs's names past the roster's
+       (r27, at 341 rows: 765 distinct names, 3,145 calls; core.vs's entries hold `any` in 2,270 of 2,837). None of
+       the 30 most read is an open row: each is a not-row above, a forward reference (`prog-h-throwable`,
+       `flat-map?`, `prog-h-reduced?`, `prog-h-cast-error`, `prog--str--2`, `-c2-get3`, `-c2-assoc3`, `-c2-nth2`,
+       `vs-pr-str`, `line-view?`, …), a tally op, the var table (`rt-var-put-absent!`), a host stub (`cons-cell`), a
+       name with no body (`cons-rest`) or a caught call (`rt-try0`). r27 lists ranks 395–544 at 341 rows
+       (`session-roster341.txt`); §29–§35 read r23's to r26's ranks to 419, and what is left is read one by one. These are open rows; each is declared from its kernel port
        when it is, never from its name (the cursor leaves were: a name says nothing of the cell they move).
 
      The roster is read only where a compiler file's own definitions are summarized — the pair's table of corpus

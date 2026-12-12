@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/eo-form-entry
+source src/vs/analyzer.vs
+span sha256:a332ce6109c6058dac13353ea11a04541176249ca0956f73692c64c3dda476de 871
+module fn fn.wasm sha256:efcebfa0efc49c4e2d1b82236f83746d3983c9820a04cd705d2e9e3631ac9e1c 2942 kind=1
+leaf fn 0 "vs.analyzer/eo-frame-reset!"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.analyzer/eo-fuel"
+leaf fn 3 "lookup-value"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/eo-ns"
+leaf fn 6 "vs.analyzer-scope/nsc-new"
+leaf fn 7 "vs.analyzer/eo-self"
+leaf fn 8 "vs.analyzer/eo-free"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "fn"
+leaf fn 12 "vs.analyzer/eo-core?"
+leaf fn 13 "fn*"
+leaf fn 14 "vs.analyzer/eo-lab"
+leaf fn 15 "deref"
+leaf fn 16 "vs.analyzer/eo-inline-fn"
+leaf fn 17 "vs.analyzer/eo-walk"
+leaf fn 18 "vs.analyzer/eo-fate!"
+leaf fn 19 "vs.analyzer/eo-settle!"
+leaf fn 20 "identity"
+leaf fn 21 "conj"
+leaf fn 22 "vs.core/rt-supersede"
+leaf fn 23 "shared"
+leaf fn 24 "vs.analyzer/eo-cells"
+leaf fn 25 "count"
+leaf fn 26 "nth"
+leaf fn 27 "r:"
+leaf fn 28 "values-equal"
+leaf fn 29 "vs.analyzer/eo-lat"
+leaf fn 30 "vs.analyzer/eo-result-text"
+inline vs.analyzer/eo-fn-lit?
+inline vs.analyzer/eo-has?
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-top-entry
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

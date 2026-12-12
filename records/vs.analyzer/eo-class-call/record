@@ -1,0 +1,80 @@
+vs-record 1
+name vs.analyzer/eo-class-call
+source src/vs/analyzer.vs
+span sha256:e1d7701af105a98918cef4c02beee8e8b5885661fd88a5aee582520e5dcbf182 6488
+module fn fn.wasm sha256:ba018ed0e2948bd31f0f585eea2f3262bf1e1b3eeb6150ec040c1e0825665140 18243 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/eo-walk"
+leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 5 "vs.analyzer/eo-scalar"
+leaf fn 6 "lookup-value"
+leaf fn 7 "get"
+leaf fn 8 "vs.analyzer/eo-key-step"
+leaf fn 9 "*"
+leaf fn 10 "get-in"
+leaf fn 11 "find"
+leaf fn 12 "ex-data"
+leaf fn 13 "ex-message"
+leaf fn 14 "?"
+leaf fn 15 "vs.analyzer/eo-none"
+leaf fn 16 "nth"
+leaf fn 17 "vs.core/vector-nth-arm"
+leaf fn 18 "vs.core/rt-hm-get3"
+leaf fn 19 "vs.core/hash-map-get-arm"
+leaf fn 20 "vs.analyzer/eo-join"
+leaf fn 21 "vs.analyzer/eo-ext"
+leaf fn 22 "vs.analyzer/eo-site"
+leaf fn 23 "deref"
+leaf fn 24 "vs.analyzer/eo-sites"
+leaf fn 25 "reset!"
+leaf fn 26 "count"
+leaf fn 27 "vs.analyzer/eo-root-make!"
+leaf fn 28 "conj"
+leaf fn 29 "vs.analyzer/eo-lab"
+leaf fn 30 "vs.analyzer/eo-hold!"
+leaf fn 31 ""
+leaf fn 32 "vs.core/rt-vec-lit"
+leaf fn 33 "vs.analyzer/eo-updated"
+leaf fn 34 "vs.analyzer/eo-hold-in!"
+leaf fn 35 "vs.analyzer/eo-hold-parts!"
+leaf fn 36 "vs.analyzer/eo-fate!"
+leaf fn 37 "vs.analyzer/eo-unknown"
+leaf fn 38 "vs.analyzer/eo-hof-call"
+leaf fn 39 "vs.analyzer/eo-reduce-call"
+leaf fn 40 "vs.analyzer/eo-update-call"
+leaf fn 41 "r"
+leaf fn 42 "vs.analyzer/eo-cell!"
+leaf fn 43 "@"
+leaf fn 44 "w"
+leaf fn 45 "vs.analyzer/eo-store!"
+leaf fn 46 "vs.analyzer/eo-swap"
+leaf fn 47 "vs.analyzer/eo-rf"
+leaf fn 48 "assoc"
+leaf fn 49 "vs.core/rt-supersede"
+leaf fn 50 "trampoline"
+leaf fn 51 "vs.analyzer/eo-fnarg!"
+leaf fn 52 "vs.macros/builtin-macro-name?"
+leaf fn 53 "vs.macros/builtin-macro-form?"
+leaf fn 54 "vs.analyzer/lu-mentions?"
+leaf fn 55 "vs.reader-host/sym"
+leaf fn 56 "vs.macros/purity-sym"
+leaf fn 57 "unknown"
+leaf fn 58 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 59 "pure"
+leaf fn 60 "impure"
+inline vs.analyzer/eo-all-of
+inline vs.analyzer/eo-args-escape
+inline vs.analyzer/eo-args-read
+inline vs.analyzer/eo-flag!
+inline vs.analyzer/eo-label!
+inline vs.analyzer/eo-of
+inline vs.analyzer/eo-opaque
+inline vs.analyzer/eo-site-root!
+inline vs.analyzer/eo-unknown-call
+inline vs.analyzer/eo-vals
+inline vs.analyzer/f1-core-verdict
+inline vs.analyzer/lookup-macro
+layout value
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
