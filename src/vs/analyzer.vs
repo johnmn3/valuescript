@@ -8364,6 +8364,14 @@
 ;;     hash-map-get-arm), rt-sorted-cmp (the sorted root's comparator) · 11 — rt-fobj-cst (as constantly).
 ;;     Not rows: rt-set-flag, rt-aset-door, rt-seq-mark (each writes its argument in place), rt-apply, rt-vfn-call,
 ;;     rt-xf-callable, the math context, the allocator's and the tally's own.
+;; The nineteenth batch, the roster's last, from r28's ranks 520-752 (each called once): 1 — num-bigint (as bigint),
+;;     num-byte, num-ubyte, num-ushort, num-uint, num-ulong, num-numerator, num-denominator, num-mod (as mod),
+;;     rt-litkind, rt-f32, rt-kwblk?, rt-form?, rt-stream?, rt-mix-coll-hash, rt-hash-combine, rt-sorted-compare and
+;;     rt-sorted-seek (the root's comparator: a comparison is a read), rt-kw-text (as keyword), rt-extcid-sha-off,
+;;     rt-xlit, rt-pint (as parse-long) · 2 — rt-bigf-bign (a load from its argument) · 6 — rt-bin-str, rt-rgxl.
+;;     Not rows: the var and namespace tables, rt-try1, the swap helpers and rt-atom-cas-meta!, rt-clo-mk0..4 and
+;;     rt-bfn-new, rt-defer-seal! and rt-strleaf-done (they seal their argument in place), rt-hash-ordered (pitems),
+;;     the regex matcher, the interop, host and mmap spellings, the allocator's and the tally's own.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8490,6 +8498,15 @@
         (= nm "vs.core/rt-acc-empty?") (= nm "vs.core/rt-parse-dbl")) 1
     (or (= nm "vs.core/__vs-setGetArm") (= nm "vs.core/rt-sorted-cmp")) 2
     (= nm "vs.core/rt-fobj-cst") 11
+    (or (= nm "vs.core/num-bigint") (= nm "vs.core/num-byte") (= nm "vs.core/num-ubyte") (= nm "vs.core/num-ushort")
+        (= nm "vs.core/num-uint") (= nm "vs.core/num-ulong") (= nm "vs.core/num-numerator")
+        (= nm "vs.core/num-denominator") (= nm "vs.core/num-mod") (= nm "vs.core/rt-litkind") (= nm "vs.core/rt-f32")
+        (= nm "vs.core/rt-kwblk?") (= nm "vs.core/rt-form?") (= nm "vs.core/rt-stream?")
+        (= nm "vs.core/rt-mix-coll-hash") (= nm "vs.core/rt-hash-combine") (= nm "vs.core/rt-sorted-compare")
+        (= nm "vs.core/rt-sorted-seek") (= nm "vs.core/rt-kw-text") (= nm "vs.core/rt-extcid-sha-off")
+        (= nm "vs.core/rt-xlit") (= nm "vs.core/rt-pint")) 1
+    (= nm "vs.core/rt-bigf-bign") 2
+    (or (= nm "vs.core/rt-bin-str") (= nm "vs.core/rt-rgxl")) 6
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
@@ -8978,7 +8995,7 @@
     (or (= nm "sequence") (= nm "eduction")) (< i (- n 1))
     (= nm "transduce") (< i 3)
     (or (= nm "partial") (= nm "fnil") (= nm "memoize")) (= i 1)
-    (= nm "constantly") false
+    (or (= nm "constantly") (= nm "vs.core/rt-fobj-cst")) false   ;; a built fn: it holds its argument
     (or (= nm "comp") (= nm "complement") (= nm "juxt") (= nm "every-pred") (= nm "some-fn") (= nm "completing")) true
     :else (= i 1)))
 ;; what a fn-calling core fn answers: 0 a new collection, built now · 1 a lazy seq or a fn: it keeps its fns and its
