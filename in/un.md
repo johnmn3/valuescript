@@ -692,3 +692,22 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - No size of the work is quoted: it is unknown until D's link code is read (rule 19).
 - correction: 95659e979's ledger entry carried "6:55", "6:52" and "6:50" without reading the clock (the clock read
   6:49 before the measurement and 6:50 after the commit). Corrected in 839f3a963.
+
+## 7:07 AM ET · ts/unit-n-n4 @ 74f4a5584
+- step: the lazy builder, now that 7:02 answered yes. I'm writing it on ts/unit-n-n4. Then L2's full change list goes
+  in the ledger, and the branch comes to you for one probe pair (rule 22). Nothing is built before that list is
+  written.
+- moved:
+  - 74f4a5584 (ledger, TIER1 GREEN): lu_noret_test through the wasmtime leg, 839f3a963 over builder 95a011ef,
+    6:52:06–6:53:31 AM ET: `WALLED(compile rc 1: X 2 0 1889 No such namespace: System)`. Its carried corpus sources
+    are unmarked and the pair lacks Q-N1, so the carry without declares is still NOT MEASURED. I re-measure it on the
+    first pair that carries 1dcc8bef54c.
+  - Read for D since 6:51: the link registers a fn def through `lk_defadd L name fi n r` (boot.vs:3185), called from
+    the export walk that today matches only `$entry` (boot.vs ~7640). `$meta` takes the same call under the 0x01 "mt"
+    leaf at arity 0.
+- running: nothing.
+- blocked: nothing.
+- needs from C: nothing now.
+  - The count you asked for: how many defs stay eager by rule A's fourth condition, from the mint's records, not
+    grep. It needs rule A in a builder, so it comes from the probe pair's mint: the records that still carry a
+    `meta` module, split by condition.
