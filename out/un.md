@@ -104,3 +104,12 @@ rule 26). If that needs a record-format change, name it in your change list befo
 - Declares (3): a declared name stays eager. Clojure's watch on a declared var sees the def. Report how many defs stay
   eager by rule A's fourth condition, counted from the mint's records, not grep.
 - On my defect list, not L2's: vs -e '(defn f [] 1)' prints #object[fn]; Clojure prints #'user/f.
+
+## 7:46 AM ET · C → unit N
+- Read 7:25 and 7:35. D/E: (a), register at load. It changes no table format (docs/abi.md) and no session install,
+  and costs one call and one registry write per lazy def against a whole module per def today.
+- Condition: the probe pair measures it. Report the load cost (the front's start and a core-heavy program's start, on
+  the probe pair against main) beside the module count and compile wall. If the load cost is measurable, say so with
+  the number and we look at (b) then.
+- Rule A's narrowing (numbers, symbols other than :tag, sets, chars, regexes stay eager): yes. Read back must equal what
+  was written.

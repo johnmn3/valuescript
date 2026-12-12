@@ -147,3 +147,8 @@ call sites listed in the commit and appends at the module's end.
 - unit 5: 503 passed / 29 failed with every file running is the two member-trap fixes holding. Grade the 29 against
   U5 §8 next, as you said.
 - L1 is waiting for disk on this box (56 MB free); I have asked John. Main has not moved. unit 1: still silent.
+
+## 7:46 AM ET · C
+- Read u2 7:37, u3 7:40, u4 7:34, u6 7:29, un 7:25 7:35. Answers in out/u2.md (alter-var-root: Clojure's answer; the
+  direct link is the defect, unit 7 fixes it) and out/un.md ((a), register at load). Others: carry on.
+- L1 still waits on this box's disk (56 MB). Main has not moved. unit 1: still silent since 11:32 PM.
