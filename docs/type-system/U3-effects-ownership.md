@@ -490,6 +490,38 @@ Measured (r26, 3:10:43–3:31:38 AM ET, 1,255 s; receipt §34): 263 passed, 0 fa
 - reader.vs: 121 → 119.
 - macros.vs and analyzer.vs: unchanged.
 
+**Amended 2026-12-12, 3:34 AM ET, before the source edit** (step 2; source and one class rule): a seventeenth batch, 23
+rows from r26's ranks 270–419, so the roster has 341. 1 — `num-equiv`, `num-ushr`, `num-rem` (`prog:vs.core/num-…/2`,
+:4388, :4704, :4323, as `==`, `unsigned-bit-shift-right`, `rem`); `set-count` (ground row `k7cnt`, as `count`);
+`vector-has-index-arm` (ground row `k7vhi`, an index test); `rt-struct-index` (:91464, a field's index in the struct's
+shape); `rt-type-word` (:91641, a string's type key); `rt-extcid-version`, `rt-extcid-inner-off`,
+`rt-extcid-version-off`, `rt-extcid-flags-off`, `rt-extcid-f-active` (:33347–33353, constants); `rt-mnum?` (:3569, a
+number's kind); `rt-bin-ubyte` (:94767, a byte of a binary; no row writes a binary in place). 2 — `rt-root-meta`
+(:91391, the root's metadata, a part of it); `rt-get-door` (:95562, a get whose third argument is the answer on a miss:
+**`eo-class-call`'s class 2 joins argument 3 for it**, as it does for `get`, `rt-hm-get3` and `hash-map-get-arm`). 3 —
+`__vs-amValsArm` (ground row `k7vals`, as `vals`), `rt-zipmap` (:30469, as `zipmap`). 4 — `rt-transient-dissoc`
+(:30711, as `dissoc!`; its key lookup a comparison). 6 — `rt-xnum-pr`, `rt-mnum-pr` (a number's text), `rt-ch-pr`
+(`ch_rd`, :25880, a char's reader text, a fresh literal), `rt-re-pattern` (:90988, as `re-pattern`). Not rows, read:
+`rt-map-find` (:91943) answers a fresh entry that can hold its key argument; core `find` reads class 2 with the step
+`?` by its name, so the leaf would not read as `find` and is left until that is settled; `rt-stored-key` (a fresh
+decode or its argument, and class 2 carries no `alloc`); `rt-acc-pop!` (it writes the builder in place and answers a
+slot, which no class says); `rt-hash-unordered` (`pitems`, which can realize a lazy seq, as `rt-items`);
+`println-cap` (prints its arguments: program code, as `rt-write`); `rt-ns-text`, `rt-var-meta`, `rt-var-cas-meta!`,
+`rt-thread-bound?`, `rt-bind-fid` (the var and namespace tables, the binding stack); `rt-sym-copy`, `rt-fn-copy` (as
+`rt-root-with-meta`); `rt-unit-begin`, `rt-unit-end`, `rt-take`, `rt-mesh-hold`, `rt-alloc-track-start`,
+`rt-alloc-track-stop`, `rt-kstat-slot` (the tally's and the allocator's own); `rt-win-open`, `rt-win-q1`, `rt-win-q2`
+(the store window); `rt-gensym-next` (a global counter); `rt-stream-new`, `rt-stream-std` (a stream's slots are
+written in place, and the standard seats are global); `rt-re-seq-from`, `rt-shape-register` (not read through, and a
+global table); interop and host spellings with no ground row (`currentTimeMillis`, `sleep`, `open`, `fd-filetype`,
+`path-readdir`, `read-string-all`, `set-read-mode!`, `kr.atom_peek`, `Array.from`, the `mmap/` writers `u8!`, `u16!`,
+`i32!`, `i64!`); the `.unresolved-callees` names; and core.vs forward references. Expected before the run, from r26's
+measured counts: core.vs — 2 each of `num-equiv`, `num-ushr`, `num-rem`, `rt-struct-index`, `rt-type-word`,
+`rt-bin-ubyte`, `rt-root-meta`, `rt-zipmap`, `rt-transient-dissoc`, `rt-re-pattern`, 1 each of the other twelve, and
+r25's 2 of `rt-get-door`, 34, so 3,179 → 3,145 or lower; macros.vs spells `vs.core/rt-type-word` once
+(`expand-deftype-leg-kh*`, no loop), so 137 → 136; analyzer.vs spells `vs.core/rt-ch-pr` once (`vs-form-to-string`,
+no loop), so 4,348 → 4,347; reader.vs none, 119. Four new pins (92): `rt-get-door` as `get` with a default, `num-rem`
+as `rem`, `rt-zipmap` as `zipmap`, `rt-transient-dissoc` as `dissoc!`. 267 assertions pass.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
