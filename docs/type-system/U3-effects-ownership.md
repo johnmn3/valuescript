@@ -898,6 +898,16 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      below that a body that can run program code is not a row is about a value's own code a leaf runs: printing it,
      realizing it, a hook called by name.
 
+     **This is an assumption, not a measured fact** (the coordinator's ruling, 2026-12-12 2:19 AM ET, out/u3.md).
+     It covers equality and hash as well as order: a hash map keyed by a deftype runs the program's own `-equiv` and
+     `-hash` on every `get` and `contains?`. The rows rest on Clojure's contract that a comparator, a key's equality
+     and its hash are pure, as the core table's F1 verdicts do. A comparator, `-equiv` or `-hash` with effects breaks
+     every row that calls it, and the type system does not check that.
+
+     **For unit 4.** A comparator's capabilities are charged where the fn value is handed to the root, as any fn
+     stored in data escapes, not at the later lookup: `sorted-map-by`, `sorted-set-by`, and `rt-sorted-by`, which
+     calls it then.
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this

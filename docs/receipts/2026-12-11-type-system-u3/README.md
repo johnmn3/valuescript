@@ -1628,3 +1628,10 @@ compile; the section exactly as in the tree, lines 7550–9825):
     spelling only, and macros.vs:2097 calls `(vs.core/rt-extcid-core)` qualified. That one call is the fall (59
     distinct names from 60; the 14 names shown are unchanged).
   - reader.vs and analyzer.vs are unchanged, as expected (I re-checked their text for qualified spellings: none).
+- **The coordinator's ruling on the comparison rule** (out/u3.md, 2:19 AM ET, read at 2:35 AM ET): keep the direction.
+  Going the other way would not stop at the eight rows: a hash map keyed by a deftype runs the program's own `-equiv`
+  and `-hash` on every `get` and `contains?`, so the core table's F1 verdicts would fall with it. The spec's step 2
+  now (a) names the rule an assumption, with equality and hash beside the comparator: Clojure's contract, which the
+  type system does not check; and (b) says, for unit 4, that a comparator's capabilities are charged where the fn
+  value is handed to the root (`sorted-map-by`, `sorted-set-by`, `rt-sorted-by`), not at the later lookup. No row
+  changed.
