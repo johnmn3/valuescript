@@ -1870,3 +1870,66 @@ with no native compile. The section was exactly as in the tree, lines 7550–988
     alone are 1,376 of them, r27).
   - The names past rank 270 are called once or twice each. A batch of about 25 rows now moves about 30 calls, and its
     check takes 14 to 27 minutes here.
+
+## 36. An eighteenth batch: 12 vs.core leaves, a pin that failed, and a slower instrument
+
+This step changed source and one class rule. The spec's 4:04 AM ET amendment (`758f9af05`) held the expected delta
+before the source edit. The rows, the rule and the pins are `ea396dc1b`. The names come from r27's ranks 395–544.
+
+**The check failed one pin.** `rt-fobj-cst` does not read as `constantly`:
+- `(defn fc [x] (vs.core/rt-fobj-cst x))` reads `effect 1 alloc latent=0` · `own 1 c -> fresh`;
+- `(defn fc0 [x] (constantly x))` reads `effect 1 alloc` · `own 1 s -> fresh`.
+
+The cause, read in the source:
+- The row is class 11, a built fn, so `eo-class-call` hands the call to `eo-hof-call` (analyzer.vs:9098).
+- `eo-hof-call` asks `eo-hof-fn-at?` (:8972) which arguments are fns it calls. That table names `constantly` (none)
+  but not `vs.core/rt-fobj-cst`. Its `:else` takes argument 1 as a fn.
+- So the leaf charged `x` as a fn called later (`latent=0`) and consumed (`c`), where `constantly` stores it (`s`)
+  and never calls it.
+
+The row's class is right; the table is wrong. The leaf is the only class 9 or 11 row in the roster, and core.vs calls
+it once, in `prog--constantly--1` (core.vs:9376). The fix names it beside `constantly`. It is §37's, checked with the
+last batch.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `host-type-of`, `rt-int-key?`, `rt-ktag`, `num-pos?`, `num-float`, `rt-range-n`, `rt-compare`, `rt-acc-empty?`, `rt-parse-dbl` | ground row `k7typeof` for `host-type-of`; the rest scalars from reads; `rt-compare` is a comparison, a read (§31) | `pos?`, `compare`, `parse-double` |
+| 2 | `__vs-setGetArm`, `rt-sorted-cmp` | ground row `k7hmget` at three operands, the third argument answered on a miss; the sorted root's comparator | `get` with a default; a part |
+| 11 | `rt-fobj-cst` | a built fn holding its argument | `constantly` |
+
+**The class rule.** `eo-class-call`'s class 2 joins argument 3 for `__vs-setGetArm` too, as §35 did for
+`rt-get-door`.
+
+**The instrument.** The first run of this check stopped at the 30-minute limit of a background task. It started at
+4:06:08 AM ET, and its last answer, R 251, was inside the slices.
+- The cause, read in the scratch source: `eo7.vs`'s `eo-unk-slice` counted the unknown list again on every call. It
+  then ran a selection sort from rank 0, with a linear search of the ranks already taken at each step. So a slice at
+  rank r cost about r² steps, and every slice paid it again.
+- The checks had been slowing with the rank they read: r25 828 s, r26 1,255 s, r27 1,634 s.
+- `eo8.vs` counts and orders the list once per scan and memoizes it. It uses a counting sort by count, descending,
+  with ties first seen first, which is `eo7.vs`'s order. Each slice reads its ranks from that order.
+- The re-run took **466 s**. That is the fix's measure, and the cause's confirmation.
+
+**The session check** (`session-roster353.txt`). It ran in one fresh session, 4:37:17–4:45:03 AM ET, rc 0, 466 s,
+with no native compile. The section was exactly as in the tree, lines 7550–9900.
+- The tests: **270 passed, 1 failed**, with no E row.
+  - effect rows: 13 deftests, 226 passed and 1 failed (the roster's 95 and 1);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+- The other pinned pairs read alike:
+  - `rt-compare` and `compare`: `effect 2 -` · `own 2 b,b -> scalar`;
+  - `__vs-setGetArm` and `get` with a default: `effect 3 -` · `own 3 b,b,c -> shared`;
+  - `num-pos?` and `pos?`: `effect 1 -` · `own 1 b -> scalar`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 341 → 353 rows | 3,145 → **3,133** | 765 → 753 | 2,270 → **2,266** of 2,837 | 532 → 535 | 311 → 307 |
+| macros.vs as `vs.macros` | 136: unchanged | 57 | 201 | 395 | 6 |
+| analyzer.vs as `vs.analyzer` (the scanned copy) | 4,347: unchanged | 608 | 996 | 456 | 69 |
+| reader.vs (none) | 119: unchanged | 70 | 52 | 26 | 4 |
+
+- **Against the expectation:** core.vs fell by 12, the floor (the 12 named calls), and no other name moved. The other
+  files have no call to the batch's names, as expected.
+- **The roster's end.** The slices ran from rank 520 to the end of the list, rank 752. One batch is left, from them.
