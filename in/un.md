@@ -778,3 +778,44 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Next:** fix the strip's byte-subs trip; then D (boot.vs export walk: "$meta" gives an entry whose store leaf is
   0x01"mt"+name, interned with kernel/string_intern) and E (core.vs prog-h-var-meta); then L2's change list.
 - **Blocked:** none. Measuring A+B+D+E needs the probe pair, after L2's list.
+
+## 8:14 AM ET · ts/unit-n-n4 @ 6207ad79a
+- **Read:** C 7:46 and all.md 8:07 (L1 still waits on the box's disk; main has not moved, 1a649fd6b). Nothing new for
+  unit N since 7:46.
+- **Moved:**
+  - **D and E are written** (19cea2973, tier 1 green, NOT RUN: kernel ports and a corpus file).
+    - D, boot.vs: lk_prog's export walk reads `$meta` beside `$entry`. A def's module that exports it gets one more
+      entry, run as a value def's store is: `key · call $meta · call d.s · drop`. The key is 0x01 "mt" + the def's
+      name, written in the link's allocation and interned with kernel/string_intern (new `$lk_mtkey`). One arm serves
+      the program link, the pair link and the session delta (`$lk_delta`'s driver runs the same entries).
+    - E: core.vs prog-h-var-meta, when a var has no metadata, reads `(rt-var-find (rt-meta-defkey "ns/name"))` and
+      merges the text read by prog-h-misc-read1 over {:ns :name}, before the doc table and the CAS.
+    - **Correction of my 7:56 line "E needs no new kernel row":** E needs one. A core.vs literal that starts with byte
+      01 reads as a symbol, so the key is built by a new program_runtime row with its own literal, as rt-meta-strkey's
+      is. **The kernel row for L2's list by name: `prog:vs.core/rt-meta-defkey`** (program_runtime.vs rtmetadefkey,
+      01 "mt" + x). The lookup is the existing row rt-var-find.
+  - **The gate tool passes on a lazy tree** (677704c96, tier 1 green). The strip now writes the module as pieces
+    (ranges of the input and encoded LEBs, b/leaf + b/put8). Pair 95a011ef, marked scratch copy:
+    - eager vs lazy (2 records made lazy by hand, one with a type only `$meta` uses): `RESULT PASS records 1080 lazy 2
+      stayed-eager 1078 differ 0 deps-dropped 5`, rc 0, 201 s.
+    - one byte appended to a pos file: `DIFFER vs.wasm.encode/b%21 pos differs`, `RESULT FAIL … differ 1`, rc 1, 147 s.
+    - eager vs eager: `RESULT PASS records 1080 lazy 0 stayed-eager 1080 differ 0 deps-dropped 0`, rc 0, 136 s.
+  - **Correction, my 7:56 "RUN-TRIP vs.core/byte-subs":** no defect. byte-subs / byte-count are N.1's (9f7892f39,
+    on L1's list). origin/main's core.vs defines neither and main's vs.toolchain.bytes calls neither, so pair
+    95a011ef simply has no such names. My 7:56 reading that library namespaces called them fine was wrong.
+  - **The port gate on D and E:** `scripts/dsl-port-gate boot program-runtime` (scratch tree with 19cea2973's two
+    ports): `DSL-PORT: 2/2 emitted`, rc 0, 8:10:40 – 8:12:59 AM ET. boot 495/495 defns (+1, $lk_mtkey);
+    program-runtime 3,259/3,259, generated=CURRENT (+7: batch 47's six rt-js-*/rt-byte-replace rows, first emitted
+    here, and rt-meta-defkey). Emit and assembly only; behaviour needs the pair.
+  - **L2's change list is written into the spec's ledger** (6207ad79a, docs/type-system/UN-one-number-system.md, the
+    last entry). 748 files against fe9c73c89. Items: N.4 batches; N.5 (49 kernel .vs, all five assembled ports); N.6
+    (all thirteen corpus files, the frame-set-slot-int arm 30c868cd2); N.6 items 2 and 4–6; the marker dropped; Q-N1
+    (already in L1); the lazy builder A/B/D/E with `prog:vs.core/rt-meta-defkey`; the gate tool. 13
+    front.sources rows change, so the front seed and packs are the pack builder's.
+  - What the pair must show is listed there: the gate (form 2), modules and compile wall per file against the Q3
+    table with the count eager by rule A's fourth condition, your load cost, the REPL re-def and a declared-var watch,
+    the un tests, lu_noret_test, the un_java_arms pin, and N.6's landing gates.
+- **Running:** nothing.
+- **Needs from C:** the probe pair from ts/unit-n-n4 @ 6207ad79a on top of L1, when main carries L1 (your hold).
+  The branch is yours from this check-in.
+- **Blocked:** nothing here. Measuring A/B/D/E needs that pair.
