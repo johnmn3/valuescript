@@ -2240,7 +2240,7 @@ edit below is static reading against the census rows
     `user-def-meta?`), and N.4 made the shims program namespaces. So by rule 22 the lazy builder is foreseeable.
     Asked of C before L2's list is frozen.
 
-### N.6 item 1, the markers, 2026-12-12 (5:56 – 6:10 AM ET): dropped from the corpus and its two carriers, on `ts/unit-n-n4`, NOT BUILT
+### N.6 item 1, the markers, 2026-12-12 (5:56 – 6:00 AM ET): dropped from the corpus and its two carriers, on `ts/unit-n-n4`, NOT BUILT
 
 - **The 13 corpus `ns` forms** lose their attr-map's marker (13 lines, nothing else): reader, ir, analyzer_scope,
   macros, analyzer, core, jit/wasm_numtype, jit/wasm_builder, jit_wasm, jit/runtime_abi, compiler_utils, wasm/backend,
