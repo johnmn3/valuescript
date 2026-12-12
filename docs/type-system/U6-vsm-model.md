@@ -795,9 +795,18 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
    span's (`eve.bin/varint-len` is a 95-character span of `vendor/eve/src/eve/bin.cljc`). A definition it reaches by
    name is translated once into the program's `vars`; a fn's value is compile data (`bfn`). Refused by name: `:interop`,
    `:spawn`, `:letfn`, `:dynamic-var`, `:dispatch`, `:regex`, `:multi-arity`, `:catch-class`, `:nested-def`,
-   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:unreadable`. Observed, cause not found: a probe program that
-   required `vs.crypto` printed nothing in 7 minutes (`timeout 420 bin/vs run <probe>`, exit 124, twice); with
+   `:unmodelled-fn`, `:unmodelled-form`, `:no-record`, `:unreadable`. Observed: a probe program that required
+   `vs.crypto` printed nothing in 7 minutes (`timeout 420 bin/vs run <probe>`, exit 124, twice); with
    `vs.toolchain.sha256` in its place the same probe answered in 1 min 47 s with the compile.
+   **Correction, 2026-12-12: not a hang.** Re-derived at `61cf47e78`, each run alone. A program of `(ns probe1
+   (:require [vs.crypto :as c]))` and two `println`s answered right (`sha256-hex "abc"` → `ba7816bf…f20015ad`), exit 0,
+   in 6 min 18 s (09:17:41-09:23:59 UTC); run again, 3 min 48 s, both lines printed in the last second. With
+   `vs.base.crypto` in its place it took 44 s. `bin/vs compile --print-sources` lists 116 sources composed in front of
+   it, 51 of them eve's (vs.crypto requires eve.crypto, which requires eve.net.ed25519, eve.net.edwards and
+   eve.net.bigops). `vs run` serves a file by its definitions' records only when nothing is composed in front of it
+   (`src/vs/main/run.vs:106-108`, `run-incremental`); such a program is compiled whole on every run. The 2026-12-11
+   probe compiled a larger body of its own on top of that; that it passed 420 s for this reason is consistent with
+   these times, not measured. The cost is the run path's, not this unit's, and is reported to the coordinator.
 6. **The differential check.** `vs.vsm.observe`, `vs.vsm.check`, and `vs prove --diff` / `--census`. The first
    measurement is the per-scope allowance. Green: `vsm_differential_test.vs` (TS-U6.9, TS-U6.10). Its `VSM-DIFF` line
    is the unit's first measurement (§5). Its rows are this test's own forms and unmarked recorded definitions. The
