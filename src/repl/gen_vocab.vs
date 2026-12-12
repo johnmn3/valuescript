@@ -142,6 +142,11 @@
     ;; `(if (vs.core/rt-map? x) ...)` (analyzer.vs java-served-node). MEASURED without it:
     ;; `(.toLowerCase "ABC")` in the REPL answered `Unable to resolve symbol: vs.core/rt-map?`.
     "rt-map?" [["x"]],
+    ;; A program namespace's (str a b) is one kernel row at the site, (vs.core/rt-str2-door a b), its answer checked by
+    ;; (vs.core/rt-same? r a) (analyzer.vs sd-str-form, 2026-12-10). MEASURED without them (eve.db.ds from source on
+    ;; main 1a649fd6b56's eval-any, 2026-12-12): (str a b) in the evaluator answered Unable to resolve symbol:
+    ;; vs.core/rt-str2-door in this context.
+    "rt-str2-door" [["a", "b"]], "rt-same?" [["x", "y"]],
     ;; A deftype / defrecord's constructor is `(vs.core/rt-typed {:vs-type "<qname>" …} <kind>)` (macros.vs
     ;; expand-deftype-leg-k*). MEASURED without it (L15 round 2, the C3 control `(do (deftype T [a]) (.-a (T. 1)))` in
     ;; the REPL): `Unable to resolve symbol: vs.core/rt-typed in this context`.
@@ -195,7 +200,9 @@
     "def", "declare", "delay", "lazy-seq", "lazy-seq*", "with-out-str*", "clojure.lang.BigInt",
     "drop the name and the analyzer will reject it", "resolvable not in CORE_IMPLS", "truth_",
     ;; host interop with no meaning in a wasm guest, and the test runner's internals
-    "js->clj", "clj->js", "into-array", "to-array", "make-array", "aclone", "aget", "aset", "alength",
+    ;; (into-array, to-array, make-array, aclone, aget, aset, alength left this list 2026-12-12: the core serves arrays now,
+    ;; and eve.deftype-proto.data's aset stopped Unable to resolve symbol: clojure.core/aset in the evaluator)
+    "js->clj", "clj->js",
     "available-processors", "*test-results*", "report-pass!", "report-fail!", "use-fixtures",
     "thread-dispatch", "thread-future", "thread-pmap", "thread-spawn", "thread-pmap-sync", "thread-warm-pool!",
     "push-thread-bindings", "pop-thread-bindings", "defmethod-add", "defmulti-create",
@@ -224,11 +231,19 @@
 
 (defn- slurp-src [p] (try (file/read-file (at p)) (catch Exception e (die (ex-message e)))))
 
+;; the emitted rows (emitted-rows below) a wrapper calls by their qualified name, as analyzer-emitted's
+(def qualified (atom #{}))
+
 (defn- head
   "the call head a wrapper writes: an analyzer-emitted row by its qualified name (a name that carries its namespace
-   as it is, any other in vs.core), any other name as it is"
+   as it is, any other in vs.core); a core member row prog--<name>--<n> the analyzer emits by the core name it is
+   (session.vs served prog--string?--1 so by hand); any other name as it is"
   [nm]
-  (if (and (contains? analyzer-emitted nm) (not (str/includes? nm "/"))) (str "vs.core/" nm) nm))
+  (let [m (re-matches #"prog--(.+)--(?:\d+|&)" nm)]
+    (cond
+      (and m (contains? @qualified nm)) (nth m 1)
+      (and (or (contains? analyzer-emitted nm) (contains? @qualified nm)) (not (str/includes? nm "/"))) (str "vs.core/" nm)
+      :else nm)))
 
 (defn- roster
   "core-var-table's names: every quoted run of core_vars.vs from (def core-var-table up to (set core-var-table)"
@@ -346,6 +361,128 @@
                        [(str/replace (nth m 1) "-" ".") (parse-long (nth m 2))]))
                    (str/split-lines (slurp-src core-path)))]
     (reduce (fn [out [n k]] (update out n (fnil conj #{}) k)) {} (concat prog ground core))))
+
+(defn- mmap-rows
+  "{\"mmap/<name>\" arglists} for every prog:mmap/<name>/<n> export of the program runtime: the memory rows a program
+   names directly (eve.host, eve.region, eve.thread-host: reserve!, i32, cas-i32!, wait-i32, notify! …), which the full
+   compiler inlines or calls by that name and the evaluator reaches only through a wrapper. MEASURED without them
+   (eve.db.ds from source on main 1a649fd6b56's eval-any, 2026-12-12): loading eve.host answered Unable to resolve
+   symbol: mmap/reserve!"
+  []
+  (reduce (fn [m [_ n k]] (update m (str "mmap/" n) (fnil conj []) (params (parse-long k))))
+          {} (re-seq #"\{:export \"prog:mmap/([^\"]+?)/(\d+)\"\}" (slurp-src program-runtime-path))))
+
+;; THE LIBRARIES THE EVALUATOR HOLDS COMPILED: a namespace whose names the vocabulary keys (vs.interop) is built in to
+;; the evaluator (session.vs builtin-ns?), so a require of it loads nothing and every public fn of it a source names
+;; must be a vocabulary row. MEASURED with only the lowering's rows (eve.db.ds from source on the eval-any evaluator,
+;; 2026-12-12): loading java.util.NoSuchElementException (src/java, through java.util.concurrent.ConcurrentHashMap)
+;; stopped Unable to resolve symbol: vs.interop/register-class! — the src/java class files call register-class!,
+;; new-object, throw!, find-method …
+(def compiled-libraries [["vs.interop" "src/vs/interop.vs"]])
+
+(defn- skip-form
+  "the index just past the form that starts at i of s (a list, vector, map, string, character or token), comments
+   inside skipped"
+  [s i]
+  (let [n (count s) c (nth s i)]
+    (cond
+      (= c \") (loop [j (inc i)] (cond (>= j n) n (= (nth s j) \\) (recur (+ j 2)) (= (nth s j) \") (inc j) :else (recur (inc j))))
+      (= c \\) (loop [j (+ i 2)] (if (and (< j n) (not (contains? #{\space \newline \tab \) \] \}} (nth s j)))) (recur (inc j)) j))
+      (contains? #{\( \[ \{} c)
+      (loop [j (inc i)]
+        (cond (>= j n) n
+              (contains? #{\) \] \}} (nth s j)) (inc j)
+              (= (nth s j) \;) (recur (or (str/index-of s "\n" j) n))
+              (contains? #{\space \newline \tab \,} (nth s j)) (recur (inc j))
+              :else (recur (skip-form s j))))
+      :else (loop [j i] (if (and (< j n) (not (contains? #{\space \newline \tab \, \( \) \[ \] \{ \} \"} (nth s j)))) (recur (inc j)) j)))))
+
+(defn- skip-blank [s i]
+  (let [n (count s)]
+    (loop [j i]
+      (cond (>= j n) n
+            (contains? #{\space \newline \tab \,} (nth s j)) (recur (inc j))
+            (= (nth s j) \;) (recur (or (str/index-of s "\n" j) n))
+            :else j))))
+
+(defn- param-names
+  "a parameter vector's text -> its names, a destructuring parameter as \"_\""
+  [v]
+  (loop [j (skip-blank v 1) out []]
+    (if (or (>= j (count v)) (= (nth v j) \]))
+      out
+      (let [e (skip-form v j) t (subs v j e)]
+        (recur (skip-blank v e) (conj out (if (contains? #{\[ \{} (nth t 0)) "_" t)))))))
+
+(defn- defn-arglists
+  "the arglists of the defn whose name ends at i of s: a docstring and an attribute map skipped, then one parameter
+   vector or one (params body) list per arity"
+  [s i]
+  (let [j (skip-blank s i)
+        j (if (= (nth s j) \") (skip-blank s (skip-form s j)) j)
+        j (if (= (nth s j) \{) (skip-blank s (skip-form s j)) j)]
+    (if (= (nth s j) \[)
+      [(param-names (subs s j (skip-form s j)))]
+      (loop [k j out []]
+        (if (and (< k (count s)) (= (nth s k) \())
+          (let [v (skip-blank s (inc k))]
+            (recur (skip-blank s (skip-form s k))
+                   (if (= (nth s v) \[) (conj out (param-names (subs s v (skip-form s v)))) out)))
+          out)))))
+
+(defn- library-rows
+  "{\"<ns>/<name>\" arglists} for every public defn (a top-level (defn <name>, not defn-) of compiled-libraries"
+  []
+  (into {} (for [[nsn path] compiled-libraries
+                 :let [s (slurp-src path)]
+                 at (loop [from 0 out []]
+                      (let [i (str/index-of s "\n(defn " from)]
+                        (if (nil? i) out (recur (inc i) (conj out (+ i (count "\n(defn ")))))))
+                 :let [e (skip-form s at) nm (subs s at e)]
+                 :when (and (seq nm) (not (str/starts-with? nm "^")))
+                 :let [als (defn-arglists s e)]
+                 :when (seq als)]
+             [(str nsn "/" nm) als])))
+
+;; THE REST OF THE EMITTED ROWS, read rather than listed: every vs.core row analyzer.vs and macros.vs emit
+;; ((vs.reader-host/sym "<row>" "vs.core") and "vs.core/<row>", the set difference analyzer-emitted's comment took by
+;; hand) that no table above carries, its arity the program runtime's export ({:export "prog:vs.core/<row>"} [params]),
+;; else core.vs's defn, else a core member row's own --<n>. The session's own rows (namespaces, rt-drop-own) and a type
+;; name are not calls. MEASURED without them (eve.db.ds from source on the eval-any evaluator, 2026-12-12): loading
+;; eve.deftype-proto.data stopped Unable to resolve symbol: vs.core/rt-get-door — the door rows (get, nth, assoc!,
+;; conj!, reset!) the analyzer emits since 2026-12-10, and the member rows prog--get--2 …
+(def session-owned #{"prog-h-in-ns" "prog-h-load-ns" "prog-h-ns-load!" "prog-h-ns-load-libs!" "prog-h-use!" "rt-ns-cur"
+                     "rt-drop-own"})
+
+(defn- vector-at [s i] (let [j (skip-blank s i)] (when (and (< j (count s)) (= (nth s j) \[)) (param-names (subs s j (skip-form s j))))))
+
+(defn- emitted-rows
+  "{row arglists} for the vs.core rows the analyzer and macros emit, every one but known (the names already carried)"
+  [known]
+  (let [src (str (slurp-src analyzer-path) (slurp-src "src/vs/macros.vs"))
+        prt (slurp-src program-runtime-path)
+        core (slurp-src core-path)
+        rows (sort (set (concat (map second (re-seq #"\(vs\.reader-host/sym \"([^\"]+)\" \"vs\.core\"\)" src))
+                                (map second (re-seq #"\"vs\.core/([^\"/ ]+)\"" src))
+                                ;; a row the emitter names under a condition ((sym (if declared? "rt-var-root" …) "vs.core")):
+                                ;; any string of theirs that is a program runtime vs.core export
+                                (let [lits (set (map second (re-seq #"\"([^\"\s]+)\"" src)))]
+                                  (filter lits (map second (re-seq #"\{:export \"prog:vs\.core/([^\"/]+)\"\}" prt)))))))
+        found (for [n rows
+                    :when (and (not (contains? known n)) (not (contains? session-owned n))
+                               (re-matches #"[a-z].*" n))]
+                (let [m (re-matches #"prog--(.+)--(\d+|&)" n)
+                      ex (str "{:export \"prog:vs.core/" n "\"}")
+                      ei (str/index-of prt ex)
+                      d (or (str/index-of core (str "\n(defn " n " ")) (str/index-of core (str "\n(defn " n "\n")))]
+                  [n (cond
+                       m (if (= (nth m 2) "&") [["&" "more"]] [(params (parse-long (nth m 2)))])
+                       ei (when-let [v (vector-at prt (+ ei (count ex)))] [v])
+                       d (defn-arglists core (+ d (count (str "\n(defn " n))))
+                       :else nil)]))
+        none (map first (remove second found))]
+    (when (seq none) (die (str "no arity for the emitted rows " (str/join ", " none))))
+    (into {} found)))
 
 (defn- aliases []
   (mapv (fn [[_ a b]] [a b]) (re-seq #"\(= nm \"([^\"]+)\"\) \"([^\"]+)\"" (or (block analyzer-scope-path "JS-ALIASES") ""))))
@@ -478,6 +615,8 @@
         _ (when (and (not names-only?) (seq missing)) (die (str "no arglists row for " (str/join ", " missing) " (re-run with --arglists)")))
         names (filter #(or (some? (get als %)) (contains? kept-values %)) names)
         als (merge als analyzer-emitted)
+        mm (merge (library-rows) (mmap-rows))
+        als (merge als (apply dissoc mm (keys analyzer-emitted)))
         decls (arity-decls)
         undeclared (remove #(contains? decls %) (keys rws))
         _ (when (and (not names-only?) (seq undeclared)) (die (str "no ;;@arity row in " core-path " for " (str/join ", " undeclared))))
@@ -490,7 +629,14 @@
         _ (when (and (not names-only?) (seq undeclared)) (die (str "no ;;@arity row in " core-path " for " (str/join ", " undeclared))))
         doc (merge doc (into {} (map (fn [n] (let [a (get als n)] [n (if (seq a) a (get decls n))])) cm)))
         als (merge als (into {} (map (fn [n] [n (get decls n)]) cm)))
-        names (sort (-> (set names) (into (keys analyzer-emitted)) (into (keys rws)) (into cm)))]
+        known (-> (set names) (into (keys analyzer-emitted)) (into (keys mm)) (into (keys rws)) (into cm)
+                  (into (keys vs-arglists)) (into excluded))
+        known (into known (map #(str/replace % #"^vs\.core/" "") known))
+        er (if names-only? {} (emitted-rows known))
+        _ (reset! qualified (set (keys er)))
+        als (merge als er)
+        names (sort (-> (set names) (into (keys analyzer-emitted)) (into (keys mm)) (into (keys rws)) (into cm)
+                        (into (keys er))))]
     {:names names :als als :doc doc :later later :refresh refresh}))
 
 (defn- write-vocab []

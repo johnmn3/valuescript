@@ -442,6 +442,20 @@
   (install-deltas!)
   nil)
 
+;; A CLASS LOADS WITH ITS FIRST CONSTRUCTION: the tree's JDK surface is source namespaces named for their class
+;; (src/java/util/concurrent/ConcurrentHashMap.vs is java.util.concurrent.ConcurrentHashMap, which registers the class
+;; with vs.interop at its load), and a compiled program carries every class it names, as Clojure's compiler has every
+;; JDK class before it compiles a form. The evaluator loads a class's namespace when a construction finds the class
+;; unregistered and the classpath has its source. MEASURED before (eve.db.ds from source on the eval-any evaluator,
+;; 2026-12-12): eve.fast-proto's (java.util.concurrent.ConcurrentHashMap.) stopped No matching ctor found for class
+;; java.util.concurrent.ConcurrentHashMap taking 0 args.
+(defn- ensure-class! [c]
+  (when (and (string? c) (nil? (vs.interop/class-info c)) (not (contains? @loaded c)) (find-source c))
+    (load-ns! c))
+  c)
+
+(defn- r-construct [c & args] (ensure-class! c) (vs.interop/construct* c (vec args)))
+
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
    divergences above"
@@ -449,6 +463,7 @@
   {"/" r-div "quot" r-quot "rem" r-rem "mod" r-mod "max" r-max "min" r-min "assoc" r-assoc
    "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
+   "vs.interop/construct" r-construct
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
    "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
    ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
@@ -1227,13 +1242,18 @@
         (vec (concat own deps))))))
 
 (defn project-classpath
-  "VS_REPL_PATH's roots, then the deps.edn paths of the project root (VS_REPL_ROOT, else PWD)"
+  "VS_REPL_PATH's roots, then the deps.edn paths of the project root (VS_REPL_ROOT, else PWD), then the tree's own
+   sources (VSROOT/src: vs.*, java.*, the libraries a compiled program resolves from the tree). MEASURED without the
+   last (eve.db.ds from source on the eval-any evaluator, 2026-12-12): loading eve.host stopped Could not locate
+   vs/base/thread.vs on the classpath"
   []
-  (let [root (or (System/getenv "VS_REPL_ROOT") (System/getenv "PWD") "")]
+  (let [root (or (System/getenv "VS_REPL_ROOT") (System/getenv "PWD") "")
+        vsroot (System/getenv "VSROOT")]
     ;; the program's own source directory leads (VSv1 basePaths ['.'], L11 C14 on the REPL leg), when the launcher named it
     (vec (distinct (concat (if (source-dir) [(source-dir)] [])
                            (split-colon (System/getenv "VS_REPL_PATH"))
-                           (if (= "" root) [] (deps-paths root)))))))
+                           (if (= "" root) [] (deps-paths root))
+                           (if (or (nil? vsroot) (= "" vsroot)) [] [(str vsroot "/src")]))))))
 
 ;; ── the journal: a rebuild replays it (ruling 2) ────────────────────────────────────────────────────────────
 
