@@ -450,6 +450,18 @@ rung op, so the iteration's first-impure node is what it would be with `(long n)
   a T1 loop's door (THE LONG ARM), or a loop `w5-lb-plan` admits (`VS_RUNG=why` names each: `LB-ON <frame> slot=<s>`).
   Such a record is the edit's effect and is listed by name. Any other record is a step 1 defect.
 
+**Row 0x108's inline impls (2026-12-11, 11:10 PM ET; C's ruling 10:45 PM ET: `tt/struct-impl` is this unit's).** The field
+name is `"impls"`: `(ty-entry-get "[:struct \"ns/Name\"]" "impls")`. Its value is the text of an EDN vector of
+`[proto method arity]` triples, in source order.
+- proto is a string, as written: `"P"` or `"ns/P"`;
+- method is the method's name, a string;
+- arity is an integer, the param vector's count (`this` included).
+
+It is `"[]"` for a type with no inline impls, and nil for a name no deftype / defrecord defined (or a non-struct type).
+`vs-deftype` notes each definition in `ty-struct-impls`, and the newest definition wins. The forms are
+`ty-struct-impls`, `ty-impl-triples`, `ty-struct-impls-note!` and `ty-struct-impls-get` (new), plus `vs-deftype` and
+`ty-entry-get` (edited), all in `src/vs/analyzer.vs`. Unbuilt (one build per unit).
+
 ## 4. The tests (`test/xfail/type-system/u2/`)
 
 | file | gaps | deftests and what each asserts | green at |

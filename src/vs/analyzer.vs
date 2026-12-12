@@ -3613,6 +3613,40 @@
 ;; In a user namespace only (java-lowering?). `(T. …)` and `(new T …)` of a type of this namespace, one argument a field.
 ;; MEASURED before (shipped pair fa6ad04c, one thread, by hand — bench/perfc/view-type): `(:a r)` of a record built in
 ;; the frame, summed, 1,075 ns and 0.87 allocations a read -> 1.4 and none; `(:b (R. i 2))` 12,615 ns and 21 -> 1.2 and none.
+;; ── THE STRUCT ROW'S INLINE IMPLS (type-system U2 §2.2 (d), over U1's struct row 0x108: ty-entry-get's "impls" field) ──
+;; Each deftype / defrecord notes its inline protocol methods here, keyed by "ns/Name", the newest definition last:
+;; the text of an EDN vector of [proto method arity] triples in source order — proto as written ("P" or "ns/P"),
+;; method the method's name, arity its param vector's count (this included) — "[]" when it has none
+(declare ty-esc)
+(def ty-struct-impls (atom nil))
+(defn ty-impl-triples [form]
+  (let [n (form-count form)]
+    (loop [i 3 proto nil s ""]
+      (if (< i n)
+        (let [x (form-nth form i)]
+          (cond
+            (reader-symbol? x)
+            (recur (+ i 1) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) (str (reader-symbol-ns x) "/" (reader-symbol-name x))) s)
+            (if (form-list? x)
+              (if (nil? proto) false (if (> (form-count x) 1) (if (reader-symbol? (form-nth x 0)) (form-vector? (form-nth x 1)) false) false))
+              false)
+            (recur (+ i 1) proto (str s (if (= s "") "" " ") "[" (ty-esc proto) " " (ty-esc (reader-symbol-name (form-nth x 0))) " "
+                                      (form-count (form-nth x 1)) "]"))
+            :else (recur (+ i 1) proto s)))
+        (str "[" s "]")))))
+(defn ty-struct-impls-note! [qn form]
+  (let [cur (deref ty-struct-impls)
+        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! ty-struct-impls (make-list (reader-accum-push a0 (make-list (accumulator-2 qn (ty-impl-triples form))))))
+    nil))
+(defn ty-struct-impls-get [qn]                 ;; the newest definition's triples text, or nil when no deftype / defrecord named qn
+  (let [cur (deref ty-struct-impls)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)] (if (= (form-nth e 0) qn) (form-nth e 1) (recur (- i 1)))))))))
 (declare lu-macro?)
 (def view-types (atom nil))
 (defn view-type-add! [nsn tname names]
@@ -4425,6 +4459,7 @@
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-nativemut/" (form-nth mut j)))
                   (recur (+ j 1))))
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
+              (ty-struct-impls-note! (str (vs.analyzer-scope/nsc-name ns) "/" type-name) form)   ;; the struct row's "impls" (U2)
               (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
                               (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
               (let [node
@@ -24713,6 +24748,7 @@
                                 :else nil)
         (= field "view") nil
         (= field "eq") nil
+        (= field "impls") (if (if (vector? t) (= (nth t 0) ":struct") false) (ty-struct-impls-get (nth t 1)) nil)   ;; U2: row 0x108's inline impls
         :else nil))))
 
 ;; ── join (§2.2, P3 §5.2's joins as types)
