@@ -569,6 +569,16 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    `ceiling` record lines (`vs.toolchain.caps/record-lines`). The Var metadata
    `:vs/caps`/`:vs/ceiling` at `def`. Green: `u4_labels_test.vs` `rows-are-in-records`,
    `a-protocol-method-and-a-frame-op-carry-their-labels`, `slurp-and-thread-sleep-are-reach`.
+   **Comparators, equality and hash.** The coordinator ruled this at 2:19 AM ET on 2026-12-12 (`ts/mailbox` out/u4.md,
+   from unit 3's rule in out/u3.md). Unit 3's roster reads a sorted root's lookup as a read, so a comparator's effects
+   are in no row; the core table's verdicts rest on Clojure's contract that a comparator and a key's `-equiv`/`-hash`
+   are pure.
+   - A comparator's capabilities are charged where the fn value is handed to the root, not at the later lookup, as
+     any fn stored in data escapes: `sorted-map-by`, `sorted-set-by`, and `rt-sorted-by`, which calls it then.
+   - The same holds for a deftype's `-equiv`/`-hash` reached through map keys. They are charged where a key of that
+     type is handed to the map or set (`assoc`, `conj`, `hash-map`, `hash-set`), not at each `get` or `contains?`.
+   Step 3's row inference adds these call sites to its label sources. The test that pins it is written with the
+   step.
 4. **Declared ceilings and the static check (PROBE).** `:vs/caps` on defn/def/fn/ns, library caps files and
    `:vs/grant` read by the compile. `caps-check-def!` and the refusal text. Refuse rebinding of host-bound Vars. Check
    literal paths. Green: `u4_static_test.vs` (all), `u4_constraints_test.vs` `a-literal-path-outside-is-a-compile-error`.
