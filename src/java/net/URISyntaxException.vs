@@ -1,6 +1,6 @@
 (ns java.net.URISyntaxException
   "java.net.URISyntaxException — a string that could not be parsed as a URI (UP1 A6b). Its message is the JDK's:
-   `<reason>[ at index <i>]: <input>`." {:vs/lang true}
+   `<reason>[ at index <i>]: <input>`."
   (:require [vs.interop :as i]))
 
 (defn -make

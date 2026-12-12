@@ -1,7 +1,7 @@
 (ns java.io.BufferedOutputStream
   "java.io.BufferedOutputStream — bytes held until 8192 (or the size given) wait, then written to the wrapped stream
    (UP1 A6b); a write as large as the buffer goes straight through; flush and close pass the bytes on.
-   State: :out :parts :n :size :closed." {:vs/lang true}
+   State: :out :parts :n :size :closed."
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]))
 
@@ -20,12 +20,12 @@
               (i/new-object "java.io.BufferedOutputStream" {:st (atom {:out out :parts [] :n 0 :size size :closed false})})))
    :methods {"-writeBytes" (fn [this bs]
                              (let [s @(os/-st this)]
-                               (cond (>= (count bs) (get s :size))
+                               (cond (>= (vs.core/byte-count bs) (get s :size))
                                        (do (flush-buffer this) (i/invoke (get s :out) "write" bs))
                                      :else
-                                       (do (if (> (+ (get s :n) (count bs)) (get s :size)) (flush-buffer this))
+                                       (do (if (> (+ (get s :n) (vs.core/byte-count bs)) (get s :size)) (flush-buffer this))
                                            (swap! (os/-st this) (fn [m] (assoc m :parts (conj (get m :parts) bs)
-                                                                               :n (+ (get m :n) (count bs)))))))
+                                                                               :n (+ (get m :n) (vs.core/byte-count bs)))))))
                                nil))
              "flush"       (fn [this] (flush-buffer this) (i/invoke (get @(os/-st this) :out) "flush"))
              "close"       (fn [this] (let [s @(os/-st this)]

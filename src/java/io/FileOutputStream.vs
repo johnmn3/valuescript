@@ -2,7 +2,7 @@
   "java.io.FileOutputStream — bytes written to a file (UP1 A6b): (file-or-name) · (file-or-name append). The file is
    created, or truncated unless appending, at construction; one that cannot be opened is
    java.io.FileNotFoundException `<path> (<reason>)`. Every write reaches the file at once (appended through the
-   java.io.File host layer). Writes after close are java.io.IOException \"Stream Closed\"." {:vs/lang true}
+   java.io.File host layer). Writes after close are java.io.IOException \"Stream Closed\"."
   (:require [vs.interop :as i]
             [java.io.OutputStream :as os]
             [java.io.FileNotFoundException]
@@ -19,7 +19,7 @@
    :methods {"-writeBytes" (fn [this bs]
                              (let [s @(os/-st this)]
                                (if (get s :closed) (i/throw! "java.io.IOException" "Stream Closed"))
-                               (if (> (count bs) 0)
+                               (if (> (vs.core/byte-count bs) 0)
                                  (let [r (f/-hwrite (get s :path) bs 1)]
                                    (if (not= r 0) (i/throw! "java.io.IOException" (f/-reason r)))))
                                nil))

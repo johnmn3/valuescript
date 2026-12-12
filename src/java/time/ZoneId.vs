@@ -1,6 +1,6 @@
 (ns java.time.ZoneId
   "java.time.ZoneId — a time-zone id (K6: ring.middleware.cookies and Selmer build their formatters with one at load).
-   A zone here is its id; java.time's arithmetic is not carried." {:vs/lang true}
+   A zone here is its id; java.time's arithmetic is not carried."
   (:require [vs.interop :as i]))
 
 (i/register-class! "java.time.ZoneId"

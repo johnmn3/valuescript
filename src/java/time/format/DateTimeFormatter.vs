@@ -1,7 +1,7 @@
 (ns java.time.format.DateTimeFormatter
   "java.time.format.DateTimeFormatter — the factories and withers ring.middleware.cookies and Selmer call at load (K6).
    A formatter here holds its pattern or style, zone and locale; formatting a temporal is not carried and throws
-   java.lang.UnsupportedOperationException (labeled distance: java.time is not shimmed)." {:vs/lang true}
+   java.lang.UnsupportedOperationException (labeled distance: java.time is not shimmed)."
   (:require [vs.interop :as i]))
 
 (defn- -fmt [m] (i/new-object "java.time.format.DateTimeFormatter" m))
