@@ -1541,22 +1541,26 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     `docs/architecture.md` ("slab offsets are signed i32, so the ceiling cannot rise"). Each of the last eight
     definitions with its Var store added exactly 16 pages (32,641, 32,657, … 32,753), so the next needed page 32,769.
     The growth is steady from the file's first form: 848–1,296 pages every 100 session forms, with no step where the
-    new `vs-analyze-list` (form 822) or `vs-analyze` (form 2022) loaded. So it is the session keeping each form's
-    compile (`docs/architecture.md`: the run's scope "keeps what it reads … and never lets go"), not a defect of this
-    pair's analyzer.
-  - **Retracted while measuring:** I first took the 16 pages for THE SESSION's per-definition cache, kept on after a
-    file's first defn since `ef85e5f0046`. `ses_put` (`boot.vs:15190–15228`) keeps a copy of the source bytes and a
-    small dependency table per definition, not 1 MiB. Whether the session kept less per form before that fix is not
-    measured.
-  - **Per-file sessions do not fix it** (a projection, not run): `analyzer.vs`'s 1,347 forms took 25,296 pages, so its
-    1,667 project to about 31,300, plus about 2,000 for `inst` and the ns form: about 33,300 pages, over 32,768 by
-    itself. `records/write` deletes the records of every form of a file that its load did not produce
-    (`records.vs:2287–2296`), so one file cannot be split across sessions without a writer change; the partitioned
-    mint plans one task a file too ("a split cannot merge yet", `docs/build-as-library.md:538–548`).
-  - **Not fixed here, and why:** the session's memory per form is the kernel's and the compiler's (THE SESSION runs
-    in the shipped pair's dev image, so a change there reaches the harvest only through a landing), and the other
-    route (a harvest that splits a file across sessions) is a change to the records writer and the harvest. Both are
-    the build's owner's. Reported to the coordinator with this entry.
+    new `vs-analyze-list` (form 822) or `vs-analyze` (form 2022) loaded, so it is not a defect of this pair's
+    analyzer. (The sentence that stood here, "the session keeping each form's compile", was wrong: see the correction
+    below.)
+  - **CORRECTION, the cause (coordinator, 2026-12-11 evening; read here in the source, not run).** The 16 pages a
+    definition are `ef85e5f0046`'s `ses_span_ins` (`boot.vs:17727`): on every bare defn it copies the file's span
+    table into a fresh `ses_leaf` of (spans + 1) × 8 bytes, and `ses_leaf` (`boot.vs:14557`) serves a leaf past 10,240
+    bytes from a fresh coalescing page, a 1 MB region (16 pages), and dies with code 70 when none is left: the
+    harvest's `rc=70`. `analyzer.vs`'s table is over that size from its first defn, which is why the growth is steady
+    from form 0. The fix is the coordinator's `3282935ca5c` on `claude/brave-babbage-fnyrq0` (spans inserted into one
+    table sized at twice the scanned count), in their probe build now; it lands on main with new packs.
+  - **Retracted, wrongly — reinstated:** I first blamed the session cache `ef85e5f0046` keeps on, then retracted that
+    after reading `ses_put` (`boot.vs:15190–15228`), which keeps only the source bytes and a small dependency table. The
+    retraction read the wrong function: the defect is that commit's other half, `ses_span_ins`. The first attribution
+    (to `ef85e5f0046`) stands.
+  - **Dropped (coordinator's ruling):** the split-harvest proposal and its per-file projection. Splitting `analyzer.vs`
+    across sessions would work around a defect being fixed at its producer.
+  - **Until main moves** (coordinator's ruling): no harvest of `analyzer.vs` and no new probe pair; the steps that need
+    no new pair go on. When the coordinator says main has moved: merge main, then build the probe pair in the
+    background with a 2-hour limit and a log, judged by its own lines (the harvest's rc, the check's `stale 0 ·
+    doubled 0`), never by its exit code alone.
   - The rest of the build, before the stop: the kernel leg finished `boot.vs` (`KERNEL-CENSUS … defns 493 · written
     493 · refused 0 · failed 0`, `KERNEL-ENCODE-PARITY: 493/493 equal`, `KERNEL-RECORDS: vs.kernel.wasm.boot 493
     defns`) and was in `program_runtime.vs` when the job stopped. The job was stopped at 8:43:52 PM ET by this
