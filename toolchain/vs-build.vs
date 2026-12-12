@@ -1205,14 +1205,19 @@
             (do (host/proc-kill id) (host/proc-wait id) {:exit 124 :stopped true})))))))
 
 (defn- tool!
-  "the toolchain program <src> (relative to the tree, or absolute) compiled once into <tools>/<t>.wasm by the installed
-   pair -> its path, or nil (<logs>/compile-<t>.log)"
+  "the toolchain program <src> (relative to the tree, or absolute under it) compiled into <tools>/<t>.wasm by the
+   installed pair, kept only while its key stands (keyed-tool! under kernel-tool-key: the pair, the entry, every .vs of
+   src/vs/toolchain and every kernel-tool-sources file) -> its path, or nil (<logs>/compile-<t>.log). MEASURED
+   2026-12-12 6:17 AM ET (C, the THE LITERAL WITHOUT A LEAF probe): this kept any <t>.wasm already there, so a re-run
+   of `vs build --link` in the same work dir ran the 6:07 wat-port.wasm, built before node_shapes.vs's lit_ceq edit
+   (61523cf0fd5), and its `generated` check read the corrected port STALE"
   [tree tools logs t src]
-  (let [wasm (str tools "/" t ".wasm")]
-    (if (> (mp/file-size wasm) 0)
-      wasm
-      (when (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" wasm] {:cwd tree} (str logs "/compile-" t ".log")))
-        wasm))))
+  (let [wasm (str tools "/" t ".wasm")
+        pre (str tree "/")
+        entry (if (= (mp/index-of src pre 0) 0) (subs src (count pre)) src)
+        minter (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))]
+    (when (= 0 (keyed-tool! tree src wasm (kernel-tool-key tree entry minter) (str logs "/compile-" t ".log") nil))
+      wasm)))
 
 (defn byform-link!
   "THE BY-FORM BUILDER LINK over <stream> into <work> (absolute paths): vs.main.seslink/link-stream! under
