@@ -48,7 +48,7 @@
           needle   (if case-sensitive query (.toLowerCase query))
           nlen     (vs.core/byte-count needle)]
       (loop [start 0 out []]
-        (let [idx (.indexOf haystack needle start)]
+        (let [idx (or (vs.core/byte-index-of haystack needle start) -1)]
           (if (< idx 0)
             out
             (let [to (+ idx nlen)

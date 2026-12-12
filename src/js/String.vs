@@ -35,14 +35,14 @@
   (let [n (vs.core/byte-count s) from (clamp from 0 n)]
     (if (= search "")
       from
-      (let [i (.indexOf (vs.core/byte-subs s from) search)] (if (< i 0) -1 (+ i from))))))
+      (or (vs.core/byte-index-of s search from) -1))))
 
 (defn last-index-of
   "the last byte offset of `search` in s at or before `from`, or -1"
   [s search from]
   (let [n (vs.core/byte-count s) from (clamp from 0 n)
         t (vs.core/byte-subs s 0 (min n (+ from (vs.core/byte-count search))))]
-    (if (= search "") from (.lastIndexOf t search))))
+    (if (= search "") from (or (vs.core/byte-last-index-of t search) -1))))
 
 (defn split-string
   "String.prototype.split by a string separator (nil: [s]; \"\": every character), at most `limit` items"

@@ -162,7 +162,7 @@
       (when (< i (.-length lines))
         (let [line (aget lines i)]
           (when (not= (.trim line) "")
-            (let [space-idx (.indexOf line " ")]
+            (let [space-idx (or (vs.core/byte-index-of line " ") -1)]
               (if (> space-idx 0)
                 (.push commits (js-obj "hash" (.slice line 0 space-idx)
                                        "message" (.slice line (inc space-idx))))

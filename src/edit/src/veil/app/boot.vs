@@ -321,7 +321,7 @@
    -> \"src/foo.vs\" | \"src\", nil when the testid carries no path."
   [testid]
   (let [tid (or testid "")
-        i   (.indexOf tid "-")]
+        i   (or (vs.core/byte-index-of tid "-") -1)]
     (when (> i 0)
       (let [p (.slice tid (inc i))]
         (when (not= p "") p)))))

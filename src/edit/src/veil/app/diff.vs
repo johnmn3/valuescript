@@ -30,7 +30,7 @@
             (cond
               ;; @@ header: parse out old/new starts.
               (.startsWith ln "@@")
-              (let [bang (.indexOf ln "@@" 2)
+              (let [bang (or (vs.core/byte-index-of ln "@@" 2) -1)
                     header (if (>= bang 0) (vs.core/byte-subs ln 0 (+ bang 2)) ln)
                     text (if (>= bang 0) (.trim (vs.core/byte-subs ln (+ bang 2))) "")
                     ;; Match "-OS,OL +NS,NL" — fall back to 0,0 on

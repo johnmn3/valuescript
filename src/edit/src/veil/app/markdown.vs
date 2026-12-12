@@ -52,7 +52,7 @@
                         (.startsWith matched "*")
                           [:em (vs.core/byte-subs matched 1 (dec (vs.core/byte-count matched)))]
                         (.startsWith matched "[")
-                          (let [close-text (.indexOf matched "]")
+                          (let [close-text (or (vs.core/byte-index-of matched "]") -1)
                                 t (vs.core/byte-subs matched 1 close-text)
                                 url (vs.core/byte-subs matched (+ close-text 2) (dec (vs.core/byte-count matched)))]
                             [:a {:href url :target "_blank" :rel "noopener"} t])

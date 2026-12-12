@@ -43,7 +43,7 @@
     0
     (let [lq (.toLowerCase query)
           lt (.toLowerCase text)
-          idx (.indexOf lt lq)]
+          idx (or (vs.core/byte-index-of lt lq) -1)]
       (if (< idx 0)
         9999
         idx))))

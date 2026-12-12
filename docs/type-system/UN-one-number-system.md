@@ -1719,3 +1719,30 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
 - Measured: 134 tracked files spell the marker after batch 38 (137 after batch 37), 133 after batch 39.
 - Left in N.4.7: `toolchain/records.vs` (after the re-stamp landing, which changes it). `main/compose.vs`'s
   `lang-ns-src?` is N.6.
+
+### N.4 correction, 2026-12-12 (3:18 AM – 3:22 AM ET): four host methods count chars in an unmarked non-`vs.` namespace
+
+- **N.4's byte contract above is wrong for four methods.** It says `.indexOf`, `.lastIndexOf` and `.substring`
+  answer bytes in every namespace. MEASURED 3:18 AM ET on pair 95a011ef, in `vs -e`'s user namespace (unmarked):
+  `[(.indexOf "éc" "c") (.lastIndexOf "écc" "c") (.substring "éc" 2) (.charCodeAt "éc" 2)]` is `[1 2 "" 99]`.
+  The first three answers are char positions; only `.charCodeAt` reads a byte. `.-length` of "aéb" is 4 and
+  `(.slice "aébc" 1 3)` is "é", both bytes.
+- **Why.** The analyzer routes the Java string arms for a namespace where `java-lowering?` holds and the marker is
+  absent: `.charAt` → `nth`, `.substring` → `vs.core/char-subs`, and `.indexOf` / `.lastIndexOf` at 2 or 3 operands
+  → `prog-h-jindex-of` / `prog-h-jlast-index-of` (analyzer.vs:5228-5236, 20538-20577). `java-lowering?` is false for
+  a namespace named `vs.…` (analyzer.vs:20151), so the language's own namespaces keep the host legs' bytes.
+  Unmarking drops a namespace not named `vs.` into the char arms. N.6's step 2 keeps the arms on `java-lowering?`
+  alone, so this is the final answer, not a transition.
+- **The defects, fixed at their producers.** Ten files unmarked in N.4, none named `vs.`, paired one of these
+  methods with byte cuts or byte counts:
+  - `src/js/String.vs` `index-of` / `last-index-of`;
+  - veil's `app.vs` (three defn / def name cuts at 544, 3043 and 3049; the file-tree menu's parent path),
+    `search.vs` (both searches), `app/search.vs`, `app/palette.vs`'s score, `app/file_list.vs`'s scores,
+    `app/server.vs`'s commit split, `app/markdown.vs`'s link, `app/diff.vs`'s hunk header and
+    `app/boot.vs`'s testid path.
+  - Each now reads `(or (vs.core/byte-index-of …) -1)` or `vs.core/byte-last-index-of`, the byte answer the marked
+    code gave. `app.vs`'s outline prefix is `byte-count`.
+  - Kept: the boolean `(>= (.indexOf a b) 0)` tests (app.vs:2334, palette.vs:36), where the unit cannot change the
+    answer, and the tests' ASCII-only or boolean uses (numerics_strings, decoration, panel, pkt_a6d).
+- **N.5 is untouched by it.** The ports and the emit path are `vs.` namespaces (`vs.kernel.wasm.…`, `vs.tool.wat-port`,
+  `vs.wasm.transpile`), so their `.indexOf` and `.charCodeAt` stay bytes once unmarked.

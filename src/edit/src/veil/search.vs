@@ -19,7 +19,7 @@
     (let [text (t/text->string doc)
           qlen (vs.core/byte-count query)]
       (loop [start 0 matches []]
-        (let [idx (.indexOf text query start)]
+        (let [idx (or (vs.core/byte-index-of text query start) -1)]
           (if (= -1 idx)
             matches
             (recur (+ idx 1)
@@ -75,7 +75,7 @@
               q-lower (.toLowerCase text)
               qlen (vs.core/byte-count q-lower)]
           (loop [start 0 matches []]
-            (let [idx (.indexOf doc-str q-lower start)]
+            (let [idx (or (vs.core/byte-index-of doc-str q-lower start) -1)]
               (if (= -1 idx)
                 matches
                 (recur (+ idx 1)

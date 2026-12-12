@@ -539,9 +539,9 @@
                              kind (cond defn? "defn" def? "def" :else nil)]
                          (if (not kind)
                            (recur (inc i) out)
-                           (let [prefix (count (str "(" kind " "))
+                           (let [prefix (vs.core/byte-count (str "(" kind " "))
                                  rest (vs.core/byte-subs trimmed prefix)
-                                 sp (.indexOf rest " ")
+                                 sp (or (vs.core/byte-index-of rest " ") -1)
                                  name (if (< sp 0) rest (vs.core/byte-subs rest 0 sp))
                                  name (.trim name)]
                              (if (= "" name)
@@ -2951,7 +2951,7 @@
     (when m
       (let [path (:path m)
             parent (if (.includes path "/")
-                     (vs.core/byte-subs path 0 (.lastIndexOf path "/"))
+                     (vs.core/byte-subs path 0 (vs.core/byte-last-index-of path "/"))
                      "")]
         [:div {:class "veil-ft-menu-backdrop"
                :data-testid "ft-menu-backdrop"
@@ -3040,13 +3040,13 @@
             (cond
               (.startsWith trimmed "(defn ")
                 (let [rest (vs.core/byte-subs trimmed 6)
-                      sp (.indexOf rest " ")
+                      sp (or (vs.core/byte-index-of rest " ") -1)
                       name (if (< sp 0) rest (vs.core/byte-subs rest 0 sp))
                       name (.trim (.replace name (js/RegExp. "^-+") ""))]
                   (if (> (count name) 0) name (recur (dec i))))
               (.startsWith trimmed "(def ")
                 (let [rest (vs.core/byte-subs trimmed 5)
-                      sp (.indexOf rest " ")
+                      sp (or (vs.core/byte-index-of rest " ") -1)
                       name (if (< sp 0) rest (vs.core/byte-subs rest 0 sp))]
                   (if (> (count name) 0) name (recur (dec i))))
               :else (recur (dec i)))))))))
