@@ -1,1 +1,1 @@
-snap-verify  fail=0  snapshot=published  native=yes  compiled=no  build_wait_s=0  wall_s=0.024,0.019,0.021,0.029,0.024  rss_kb=  host=Linux-x86_64
+snap-verify  fail=0  snapshot=published  native=yes  compiled=no  build_wait_s=0  wall_s=0.018,0.017,0.016,0.016,0.016  rss_kb=  host=Linux-x86_64
