@@ -48,7 +48,7 @@
 #  14 check-mesh-hooks     the mesh hooks transform.py rewires by name (core.vs, thread.vs) are defined after every form
 #                          that names them, so THE INLINER never copies a placeholder into a caller (L05 M1; python3)
 #  15 check-js-roster      the js/ names a user namespace may spell are exactly the names the runtime serves, and the REPL's
-#                          vocabulary (src/vs/repl/vocab.vs, written by src/repl/gen-vocab.py) serves the same names at the same
+#                          vocabulary (src/vs/repl/vocab.vs, written by src/repl/gen_vocab.vs) serves the same names at the same
 #                          arities as a compiled program — a runtime row added without re-running the generator is red
 #                          (post-js-roster; python3, under a second)
 #  17 check-crypto-smoke   the ExtCID v3 / aegis crypto invariants hold: eve's crypto invariant smoke set

@@ -96,7 +96,7 @@ compiles one — its top-level defs exist before its first form runs, so a form 
 | `vs-repl`                      | the terminal host (Python): raw mode via `vs/term/hosts/wasmtime/vs-term`, C-c and trap rebuilds                                |
 | `vs-nrepl`                     | the nREPL host (Python): TCP, `.nrepl-port`, one request in flight, interrupt = rebuild                                         |
 | `engine.py`                    | what the hosts share: finding/compiling the engine, its command line, its marks, bencode framing                                |
-| `gen-vocab.py`, `arglists.tsv` | generate `vs/src/vs/repl/vocab.vs`, the runtime functions the REPL calls                                                        |
+| `gen-vocab`, `gen_vocab.vs`, `arglists.clj`, `arglists.tsv` | generate `src/vs/repl/vocab.vs`, the runtime functions the REPL calls (the generator is VS; `--arglists` refreshes the tsv with bb) |
 | `bench/`                       | `boot.py`, `grow.py`, `rebuild.py` — the measurements in REPL-DECISIONS.md                                                      |
 | `OUTPUT-CONTROL.md`            | output control: the print settings, the per-evaluation cap, the marker — decisions and measurements                             |
 | `test/`                        | the suites below                                                                                                                |

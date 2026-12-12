@@ -394,7 +394,7 @@ reduce into map filter …)") calls `$lzall`, which realizes the carrier to its 
 exhausted and the runtime traps. core.vs's own note on the generators listed `map` `filter` among the eager readers.
 The REPL reaches the same row: its vocabulary's `map` wrapper makes a direct `(map f c)` call.
 
-**`lazy-seq` at the prompt**: the macro expands to `(lazy-seq* (fn* [] body))`; `vs/repl/gen-vocab.py` EXCLUDES
+**`lazy-seq` at the prompt**: the macro expands to `(lazy-seq* (fn* [] body))`; `src/repl/gen_vocab.vs` EXCLUDES
 `lazy-seq*` (an internal name), so the evaluator's `resolve-var` (eval.vs:173) had nothing to call.
 
 ### The change

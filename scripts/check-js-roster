@@ -12,13 +12,13 @@
 #     `Date.` `URL.`);
 # the language's own `kr.` / `V.` families are prefixes in the block, their rows left out of the union. A JS-ALIASES row
 # (`js/fetch` -> vs.fetch/fetch) must name a defn its library source defines.
-# The REPL leg (vs/src/vs/repl/vocab.vs, written by vs/repl/gen-vocab.py from THESE readers): its `js-arms` must carry
+# The REPL leg (vs/src/vs/repl/vocab.vs, written by src/repl/gen_vocab.vs from the same readers, ported): its `js-arms` must carry
 # every served name (kr.* rows included) at exactly the served arities, its `served-methods` exactly the
 # `(and (= m "<m>") (= k <n>))` rows of analyzer_scope.vs's HOST-ARITIES block, its `coll-methods` host-coll-method?'s;
 # and the evaluator (vs/src/vs/repl/eval.vs) reads those tables and spells no table, served name or js/ name of its own.
 #
 #   check-js-roster          Exit 0 OK · 1 FAILED.
-#   (vs/repl/gen-vocab.py imports served() and host_arities() from this file: one reader for both legs)
+#   (src/repl/gen_vocab.vs ports served(), aliases() and host_arities() over the same sources: one reading for both legs)
 import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
 VS = os.path.normpath(os.path.join(H, '..'))
@@ -121,7 +121,7 @@ def main():
     voc = open(os.path.join(SRC, 'repl', 'vocab.vs')).read()
     vj = table(voc, 'js-arms')
     if vj is None:
-        bad.append('vocab.vs has no js-arms table (re-run vs/repl/gen-vocab.py)')
+        bad.append('vocab.vs has no js-arms table (re-run src/repl/gen-vocab)')
     else:
         rv = {}
         for n, body in re.findall(r'"([^"]+)" \(fn (.*)', vj):

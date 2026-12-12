@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# gen-vocab — writes src/vs/repl/vocab.vs, the REPL's vocabulary of runtime functions: the VS program
+# src/repl/gen_vocab.vs (which says what the vocabulary is and why), run from the repository root.
+#
+#   src/repl/gen-vocab               regenerate vocab.vs from the tree's tables and src/repl/arglists.tsv
+#   src/repl/gen-vocab --arglists    first re-read arglists.tsv from babashka's clojure.core (src/repl/arglists.clj,
+#                                    over the names the generator prints): a VS program cannot start another process
+set -euo pipefail
+VS="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$VS"
+if [ "${1:-}" = "--arglists" ]; then
+  names="$(bin/vs run src/repl/gen_vocab.vs names)"
+  printf '%s\n' "$names" | bb src/repl/arglists.clj > src/repl/arglists.tsv.new
+  mv src/repl/arglists.tsv.new src/repl/arglists.tsv
+fi
+exec bin/vs run src/repl/gen_vocab.vs

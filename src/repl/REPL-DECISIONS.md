@@ -166,7 +166,7 @@ errors and trips (the catch-all arm), program exceptions (with a stack trace), a
   with `CHAIN_SOURCE_COMMIT=77723682 CHAIN_REPLACED_REV=77723682` → `REPRODUCED`, all eight files byte-identical
   (09:27 PM ET, 6:42); `check-artifact-freshness` FRESH; the repo suite 91/91/0/0 on it, every row equal to the
   previous receipt (vs/docs/build.md, vs/.vs-test-receipt.json).
-- **E5 — a generated vocabulary** (`vs/repl/gen-vocab.py` → `vs/src/vs/repl/vocab.vs`): every public runtime function
+- **E5 — a generated vocabulary** (`src/repl/gen_vocab.vs` → `src/vs/repl/vocab.vs`; a Python generator until 2026-12-12): every public runtime function
   (the analyzer's roster + the symbol table's override names, 322) — completion, doc lookup and dynamic calls from one
   table. _As built_ (E11): each entry is a compiled wrapper, not the function's value. Arglists come from Clojure's
   own `:arglists` (babashka's clojure.core, kept in `vs/repl/arglists.tsv`); the builder carries no docstrings and the

@@ -65,7 +65,7 @@ typed machine words, read by views; a block only at the store boundary (B9). PLA
 
 - Outside the analyzer, the marker is spelled by generators: `src/vs/main/compose.vs:546-568` (`lang-ns-src?` and the
   carried `(ns <ns> {:vs/lang true})`, part of the front), `scripts/vs-wasm-leg:652-663`, `toolchain/chain:387-395`,
-  `scripts/check-member-arity:107`, `scripts/check-compiler-lints:1608`, `src/repl/gen-vocab.py:491`, and in test
+  `scripts/check-member-arity:107`, `scripts/check-compiler-lints:1608`, `src/repl/gen_vocab.vs:505`, and in test
   strings `test/vs/build_install_test.vs:113,117`, `test/vs/src_registry_test.vs:157,207,228`, `test/src-cli/run:154`.
   The committed front seed `src/vs/main/front.wasm` carries the text (compose.vs's literal).
 
@@ -583,7 +583,7 @@ rows: an integral float literal, `float?` in `vs.wasm`) is rewritten until its W
    twelve files and docs/build.md, `scripts/check-artifact-freshness` and `toolchain/core-set.tsv` change with it.
 4. The generators: `compose.vs` `lang-ns-src?` and its carried attr [packs]; the marker lines of
    `scripts/vs-wasm-leg`, `toolchain/chain`, `scripts/check-member-arity`, `scripts/check-compiler-lints`,
-   `src/repl/gen-vocab.py` (each a removal, no new bash or Python).
+   `src/repl/gen_vocab.vs` (each a removal, no new bash or Python).
 5. docs/semantics.md: §"Which namespaces get the language's model" deleted (its user-model paragraph moves into the
    §"Bit operations" and §"Strings" sections, which lose their marked-namespace paragraphs and table row); the
    `docs/abi.md`, `docs/binary-native.md`, `docs/maintenance.md` mentions reworded.
