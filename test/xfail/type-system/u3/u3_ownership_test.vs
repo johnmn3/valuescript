@@ -69,7 +69,14 @@
   (is (= :shared (get (classes "r-unseen") "m")) "passed to a callee with no summary when the caller is analyzed")
   (is (= :shared (get (classes "r-returned") "m")) "returned: the frame does not own it past its exit")
   (is (= :shared (get (classes "r-future") "v")) "handed to another thread")
-  (is (= :shared (get (classes "r-dynamic") "m")) "passed to a ^:dynamic var's fn"))
+  (is (= :shared (get (classes "r-dynamic") "m")) "passed to a ^:dynamic var's fn")
+  ;; past the eight entries an array map holds: the classes map is written by the kernel's map assoc (the section as
+  ;; compiler member code traps on an assoc onto a hash map; the coordinator, 2026-12-12 6:39 AM ET)
+  (is (= 10 (count (an/eo-binding-classes
+                     (str "(ns u3.wide)\n"
+                          "(defn w [n] (let [a n b n c n d n e n f n g n h n i n j n] (+ a b c d e f g h i j)))\n")
+                     "u3.wide/w")))
+      "ten bindings, ten classes"))
 
 (deftest a-returned-binding-makes-a-fresh-result
   (is (= :fresh (:result (own "r-returned")))))

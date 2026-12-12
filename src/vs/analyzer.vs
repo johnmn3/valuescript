@@ -9795,13 +9795,16 @@
 (defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
   (let [saved (deref eo-table)]
     (reset! eo-table nil)
+    ;; the map is written by the kernel's map assoc: as compiler member code an assoc onto a hash map (past eight
+    ;; entries) traps in core.vs's -c2-assoc3, which arms only an array map (the coordinator, 2026-12-12 6:39 AM ET)
     (let [qs (eo-source-run! src)
-          out (loop [i 0 m (hash-map)]
+          out (loop [i 0 m {}]
                 (if (< i (count qs))
                   (let [q (nth qs i)
                         es (eo-entries-of q)]
                     (recur (+ i 1)
-                           (assoc m q (loop [k 0 v []] (if (< k (count es)) (recur (+ k 1) (conj v (eo-ent-summary (nth es k)))) v)))))
+                           (vs.core/rt-passoc m q
+                             (loop [k 0 v []] (if (< k (count es)) (recur (+ k 1) (conj v (eo-ent-summary (nth es k)))) v)))))
                   m))]
       (reset! eo-table saved)
       out)))
@@ -9822,8 +9825,8 @@
       (reset! eo-watch nil)
       (reset! eo-watch-out nil)
       (reset! eo-table saved)
-      (loop [i 0 m (hash-map)]
-        (if (< (+ i 1) (count out)) (recur (+ i 2) (assoc m (nth out i) (keyword (nth out (+ i 1))))) m)))))
+      (loop [i 0 m {}]   ;; the kernel's map assoc, as eo-infer-source's: a body can bind more than eight names
+        (if (< (+ i 1) (count out)) (recur (+ i 2) (vs.core/rt-passoc m (nth out i) (keyword (nth out (+ i 1))))) m)))))
 ;; one form read in a frame of its own. kind: 0 evaluating it (a fn literal: calling it, inferPurity's convention);
 ;; locals: [name value …]. Answers the entry (no name, no parameters).
 (defn eo-form-entry [form ns env free?]
