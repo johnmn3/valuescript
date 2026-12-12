@@ -39,7 +39,6 @@
 
    Solution code (rule 16): no host interop; the reader, the jar reader, the proof tables and the Phase 1
    carriers are the only inputs."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.host.roots :as roots]
@@ -288,7 +287,7 @@
         (str "vs-interp-standin: opcode " op " is outside the stand-in slice (endive engine's)")
         {:opcode op :at at}))
 
-(defn- wrap32 [v] (bit-and v 4294967295))
+(defn- wrap32 [v] (int (long v)))   ;; v as a signed i32 (i32.wrap_i64), the word the marked (bit-and v 0xFFFFFFFF) gave
 
 (defn- u32 [v] (let [n (bit-and v 4294967295)] (if (neg? n) (+ n 4294967296) n)))
 
@@ -306,8 +305,8 @@
 
 (defn- import-names [m f]
   (let [s (:bytes m) imp (nth (func-imports m) f)]
-    [(strip-version (subs s (first (:module imp)) (second (:module imp))))
-     (subs s (first (:name imp)) (second (:name imp)))]))
+    [(strip-version (vs.core/byte-subs s (first (:module imp)) (second (:module imp))))
+     (vs.core/byte-subs s (first (:name imp)) (second (:name imp)))]))
 
 ;; linear memory: one int array, a byte a slot, sized from the memory section's minimum; the active
 ;; data segments (flag 0, an i32.const offset) are copied in at first use
@@ -380,7 +379,7 @@
                                           (mem-text mem (load32 mem a) (load32 mem (+ a 4)))))
                                 (range n)))]
           (write-out! inst (if (= fd 1) :stdout :stderr) t)
-          (store32! mem nw (count t))
+          (store32! mem nw (vs.core/byte-count t))
           [0])
         [8]))
     (fail :invs-runner/no-host-binding
@@ -480,7 +479,7 @@
     (loop [i 0]
       (when (< i (:nexports m))
         (let [o (* 6 i)]
-          (if (and (= 0 (aget ex (+ o 2))) (= nam (subs s (aget ex o) (aget ex (+ o 1)))))
+          (if (and (= 0 (aget ex (+ o 2))) (= nam (vs.core/byte-subs s (aget ex o) (aget ex (+ o 1)))))
             (aget ex (+ o 3))
             (recur (inc i))))))))
 
@@ -528,13 +527,13 @@
 (defn run-module
   "run module bytes' _start on the in-VS engine under host (vs.toolchain.invs-engine/instantiate's map) -> {:exit}"
   [bytes host]
-  (eng/run-start (eng/instantiate bytes (count bytes) host)))
+  (eng/run-start (eng/instantiate bytes (vs.core/byte-count bytes) host)))
 
 (defn module-features
   "the post-MVP features a core module's bytes declare, as wasmtime 45 must be told them: :threads (a shared
    memory, the VS compiled leg's slab) and :exceptions (a tag section). -> a set"
   [bs]
-  (let [n (count bs)]
+  (let [n (vs.core/byte-count bs)]
     (loop [p 8 f #{}]
       (if (>= p n)
         f
@@ -562,7 +561,7 @@
     c))
 
 (defn- bytes-vec [x]
-  (if (string? x) (mapv (fn [i] (.charCodeAt x i)) (range (count x))) (vec x)))
+  (if (string? x) (mapv (fn [i] (.charCodeAt x i)) (range (vs.core/byte-count x))) (vec x)))
 
 (defn compiled-host
   "the in-VS engine's host for admitted leg `a` (admit's map): every import call passes the gate first — the
