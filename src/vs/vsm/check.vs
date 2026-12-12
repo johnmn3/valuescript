@@ -17,8 +17,8 @@
      :model-bug  anything else
    Then, for :agree and :throws, the cost verdict: :cost-bug when a measured class count (classes 0-14) is above the
    model's count plus the scope allowance for the scopes the model opened, plus — when the model's answer is a raw
-   long — the call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it). The model's cost is an upper
-   bound.
+   long — the call shape's box of it (shape-boxes; ruling (ii), Q10: no bound counts it) and what the observer adds
+   for an answer that is a box (answer-allowance). The model's cost is an upper bound.
 
    (check-rows rows) → {:rows :agree :throws :no-claim :model-bug :cost-bug :resource :calls
                         :model-bugs [detail …] :cost-bugs [detail …] :over-no-claim [row index …]
@@ -26,6 +26,7 @@
    (verdict-line c)  → \"VSM-DIFF: rows <n> agree <a> throws <t> no-claim <c> model-bug <m> cost-bug <k> resource <r>\"
    (passes? c)       → model-bug and cost-bug 0, agree > 0, every row within its :max-no-claim
    (scope-allowance) → the 16 class counts one scope costs the runtime, measured
+   (answer-allowance) → the 16 class counts the observer adds when its call answers a long box, beyond the box, measured
    (baseline)        → the 16 class counts the observer itself allocates around a call, measured
    (census names)    → what the translator does with each named definition: {:defs :translated :refused {reason n}}
    (driver-source rows) → the program `vs prove --diff` runs: the rows compiled, then the check"
@@ -199,6 +200,21 @@
         (swap! measured assoc :allowance a)
         a)))
 
+(defn answer-allowance
+  "the 16 class counts the observer adds when the call answers a long box, beyond the box: a call of (+ x y) answering
+   65,537 (one class-3 box, shape-boxes) less the baseline and that box, the least of three. MEASURED 2026-12-12: one
+   class-5 block (probe 8: vs.vsm.observe of (+ x y) answering 2^53 + 1 reads class 5 at 3 against 2 for nil, a
+   vector or an existing box; probe 9: the same call through a fn value, in a try or not, outside the observer reads
+   none) — the observer's, not the call's; which of its steps makes it is not read yet"
+  []
+  (or (:answer @measured)
+      (let [base (baseline)
+            f (fn [x y] (+ x y))
+            got (reduce (fn [a l] (mapv min a l)) (mapv (fn [_] (minus (:allocs (obs/observe f [65536 1])) base)) (range 3)))
+            a (assoc got 3 (max 0 (- (nth got 3) 1)))]
+        (swap! measured assoc :answer a)
+        a)))
+
 (defn- in-perm? [i] (and (>= i -1024) (<= i 65535)))
 (defn- in-i32? [i] (and (>= i -2147483648) (<= i 2147483647)))
 (defn- lo32 [i] (let [u (bit-and i 4294967295)] (if (>= u 2147483648) (- u 4294967296) u)))
@@ -220,8 +236,10 @@
         scopes (or (:scopes (:cost mo)) 0)
         model (:allocs (:cost mo))
         shape (if (and (:raw-long mo) (integer? (:value mo))) (shape-boxes (:value mo)) 0)
+        ans (if (pos? shape) (answer-allowance) (vec (repeat 16 0)))
         got (minus (:allocs ob) base)
-        over (filterv (fn [c] (> (nth got c) (+ (nth model c) (* scopes (nth allow c)) (if (= c 3) shape 0)))) (range 15))]
+        over (filterv (fn [c] (> (nth got c) (+ (nth model c) (* scopes (nth allow c)) (if (= c 3) shape 0) (nth ans c))))
+                      (range 15))]
     (when (seq over)
       {:classes over :measured got :model model :scopes scopes :shape shape})))
 

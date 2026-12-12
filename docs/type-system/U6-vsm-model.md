@@ -585,9 +585,11 @@ claim about `eval` at fuel n uses the claim at n − 1.
     where PLAN §3a wraps. So before unit N the differential agrees only on rows that stay off the wrap edges; the rows
     at the wrap and the corpus's definitions agree after unit N (§6).
 - **The observer.** `(vs.vsm.observe/observe f args)` takes a fn value or a fully qualified symbol and calls it
-  in-process, inside a try whose attempt log takes THE TALLY's first log chunk (class 5, 128 B) at the first block it
-  logs; the observer logs a block of its own first, so the chunk is the harness's in every observation and the
-  baseline takes it off. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
+  in-process, inside a try. A call that answers a long box costs the observer one class-5 block more, measured
+  (2026-12-12, probes 8 and 9: observing `(+ x y)` answering 2^53 + 1 reads class 5 at 3 against 2 for nil, a vector
+  or an existing box; the same call through a fn value outside the observer, in a try or not, reads none). Which of
+  the observer's steps makes it is not read yet; `vs.vsm.check/answer-allowance` measures it and takes it off where
+  the model's answer is a raw long the call shape boxes. It laps `vs.memstat/lap!` around the call and answers `{:result {:ok <value>} | {:thrown "<class>"
   :message "…"} :allocs [16 numbers] :c15 [grown shrunk] :tally {:holds n :drops n :freed n}}`. Both sides run in one
   `vs` process: no process per row and no `:proc`.
 - **Rows.** A row is `{:fn <fn value> :form '<the same fn's source> :params [[x :long] …] :runs n :max-no-claim 0.0}`,
@@ -605,7 +607,7 @@ claim about `eval` at fuel n uses the claim at n − 1.
 
   Then the cost verdict: `:cost-bug` when a measured class count (classes 0–14 of `lap!`) exceeds the model's
   `Cost.allocs` plus the measured per-scope allowance, plus the call shape's box of a raw long answer (`shape-boxes`,
-  class 3). The cost claim is an upper bound, one-directional as the values
+  class 3, unit 7's `vs.cost.pin/call-shape` row) and the observer's own block for it (`answer-allowance`). The cost claim is an upper bound, one-directional as the values
   are. Holds and drops are reported, not gated, until step 5's first measurement shows how the kernel's counters line
   up with the model's.
 - **The output.** `verdict-line` renders

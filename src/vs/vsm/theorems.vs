@@ -3249,7 +3249,7 @@
       (simp VsM.eval)
       (revert hk)
       (generalize (VsM.ev p g h s n env e (VsM.S.mk H VsM.Cost.zero List.nil)) res)
-      (intro hk o v heq hr)
+      (intro hk hs o v heq hr)
       (cases res
         (ok [v1 s1]
           (cases s1 (mk [H1 c1 tr1]
