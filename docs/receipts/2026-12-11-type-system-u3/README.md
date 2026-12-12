@@ -1635,3 +1635,68 @@ compile; the section exactly as in the tree, lines 7550–9825):
   type system does not check; and (b) says, for unit 4, that a comparator's capabilities are charged where the fn
   value is handed to the root (`sorted-map-by`, `sorted-set-by`, `rt-sorted-by`), not at the later lookup. No row
   changed.
+
+## 32. A fourteenth batch: 5 vs.core leaves, and what an unknown-call count counts
+
+Source only, as §17 to §31. The spec's 2:20 AM ET amendment (`ba1742a24`) held the expected delta before the source
+edit; the rows and the pins are `739c98fb3`. The names are the rest of r23's ranks 31–130 that §29–§31 had not read.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `rt-str-hash32` | `tw_hash_row` (:91644): a string's hash | `hash` |
+| 2 | `rt-thrown-value` | :33420: a caught marker's payload slot | a part |
+| 3 | `rt-map-vals` | `map_vals` (:30473) | `vals` |
+| 4 | `rt-transient-assoc` | `tr_assoc` (:30655): the transient written in place; its key lookup a comparison (§31) | `assoc!` |
+| 12 | `rt-stream-ref` | :92191: a stream's slot, which `rt-stream-set!` writes in place, read as a cell | `frame-slot-offset` (a row) |
+
+**Not rows, read:**
+- `rt-store!` (:31571, `store_bump`): the store window's global counter.
+- `rt-acc-cat` (`pcat`, :24007): it walks its seqable through `pitems`, which can realize a lazy seq.
+- `rt-try2` (:33401): a caught call, as `rt-try0`.
+- `rt-atom-cas-id!` (:31512): a CAS, as `js/kr.runtime_cas_BANG`.
+- `rt-atom-meta-set!` (:31510): the atom's metadata.
+- `rt-typed` (:91410): a root copied with new metadata, as `rt-root-with-meta`.
+
+**The session check** (`session-roster286.txt`; one fresh session, 2:33:40–2:44:37 AM ET, rc 0, 657 s, no native
+compile; the section exactly as in the tree, lines 7550–9837):
+
+- effect rows 13 deftests / 211 assertions (the roster's 80), ownership 6 / 35, the cell map's 9: **255 passed, 0
+  failed**, no E row. The pinned pairs read alike:
+  - `rt-str-hash32` and `hash`: `effect 1 -` · `own 1 b -> scalar`;
+  - `rt-map-vals` and `vals`: `effect 1 alloc` · `own 1 c -> fresh`;
+  - `rt-transient-assoc` and `assoc!`: `effect 3 alloc` · `own 3 c,c,c -> reuse:0`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 281 → 286 rows | 3,302 → **3,277** | 825 → 820 | 2,302 → **2,300** of 2,837 | 505 → 505 | 331 → 327 |
+| macros.vs as `vs.macros` | 139 → **137** | 59 → 58 | 201 → 201 | 395 → 395 | 6 → 6 |
+| analyzer.vs as `vs.analyzer` (the scanned copy) | 4,349 → **4,348** | 610 → 609 | 996 → 996 | 456 → 456 | 69 → 69 |
+| reader.vs (no call of any of them) | 121: unchanged | 72 | 52 | 26 | 4 |
+
+- **The names, counted exactly** (`eo-unk-count`, under the 281-row roster, then the 286-row one):
+  - core.vs: 5 each, 25 → 0;
+  - macros.vs: `rt-str-hash32` 2 → 0;
+  - analyzer.vs: `rt-str-hash32` 1 → 0.
+- **Against the expectation:**
+  - core.vs fell by 25, the point estimate.
+  - analyzer.vs fell by 1, inside its band.
+  - macros.vs fell by 2, over the band of 0 to 1 by one. The band came from a text count: one call, at
+    macros.vs:2105.
+  - The other names moved 0 net in every file.
+- **Why one call counted 2: an unknown-call count counts walks, not call sites** (read in the source).
+  - The call is inside `-leg-layout`'s `loop` (macros.vs:2098-2105). `eo-loop` (analyzer.vs:9153) walks a loop's body
+    once per round, up to five, until the loop variables' values cover themselves. `sig` and `aks` change in the first
+    round, so the body is walked twice, and the logger records each walk.
+  - That is also why earlier text counts and measured counts differed (`rt-coll-map-dissoc`: 4 calls in the text, 6
+    counted, §31). It changes no row: a row is a call's reading, and each walk reads it the same way.
+  - Expectations from now on are set from a measured count of the name where one exists, and otherwise from the text,
+    with the band widened for calls inside a `loop`.
+
+**The records.** Each of the last three batches was followed by its own `bin/vs build` harvest (11:56, 12:28 and
+13:06 of wall clock, 1:33 to 2:33 AM ET). The session check does not need them: it loads the section from source. Rule
+22 makes the long build the last step of a unit, after every change it must carry is written. So this batch is not
+harvested on its own. The records on ts/unit-3 are those of `d705d4f6e` (`e3b8b8b4d`), stale from
+`739c98fb3` on. The next harvest runs once, when the roster batches end, and its records are the ones to land with the
+probe pair.
