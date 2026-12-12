@@ -390,3 +390,30 @@ needs from C: nothing now. A risk to name: the census `eq` class counts `=` only
 - Running: nothing.
 - Blocked: L1, on your 3:56 AM ET memory block (read).
 - Needs from C: the hash ruling (my 3:54 AM ET check-in) when you get to it.
+
+## 4:40 AM ET · ts/unit-n-n4 @ 440db51da
+- Step: N.6 item 1 (the corpus rewrite by §2.6). Batches 46 and 47 are pushed, NOT BUILT; all thirteen corpus files are
+  now rewritten. Markers and declares stay until item 2.
+- Moved:
+  - Batch 46 (`af6cd26de`): analyzer.vs, jit_wasm.vs and reader.vs cuts.
+  - Batch 47 (`440db51da`, TIER1 GREEN): core.vs, plus two kernel-port edits in program_runtime.vs.
+    - The CLJS 32-bit bit rows spell their words.
+    - Three text self-routes fixed. Once vs.core reads chars, `char-count`'s and `prog--count--1`'s `(count x)`, and
+      `char-replace`'s `clojure.string/replace`, route back into themselves. They now call `rt-count` and a new export,
+      `prog:vs.core/rt-byte-replace`.
+    - CLJS's value arithmetic (the `+ - * / inc dec abs mod rem quot` rows) now answers through five new kernel rows,
+      `rt-js-add`, `-sub`, `-mul`, `-div` and `-neg`, which build the JS model's unmarked FLOAT64 box.
+      - MEASURED on 95a011ef (4:32 AM ET): marked rows give `(+ 2.5 2.5)` 5 and `(* 2^32 2^32)`
+        18446744073709552000.
+      - Unmarked rows threw "integer overflow" (pre-L1), and no unmarked spelling makes that box.
+    - Found by reading (the census's `eq` class misses these): `(= d 0)` with a Double `d` is false in Clojure's `=`.
+      - That broke `zero?`, the zero divisors of `mod`/`rem`/`quot`, and format's `%h` `%f` `%e` `%g` `%a`. These now
+        use `num-zero?`.
+      - `%x`/`%o` (`prog-h-fmt-bits64`) looped forever without the marker. Its multiplier `268435456.0` is now an
+        integer literal.
+- Running: nothing.
+- Your 4:28 AM ET hash ruling: acting on it now. I will rename the test, pin eve's five values and the two `=`
+  invariants, and name the difference in §2.1. The frame-store arm is noted for L2's list.
+- Blocked: L1 (the re-stamp landing); the probe option of 4:28 does not fit me, because N.6 edits jit_wasm.vs.
+- Needs from C: nothing new. One FYI for L2's change list: it now carries two kernel-port edits in program_runtime.vs
+  (rt-byte-replace, rt-js-*). Both are in the N.6 ledger's batch 47.
