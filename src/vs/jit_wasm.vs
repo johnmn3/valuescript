@@ -12569,8 +12569,8 @@
 ;; here, as there); then tag 1: the payload's low word is the handle; tag 0: the payload is the scalar, boxed once
 ;; (w5-emit-box-local, under the ^:unboxed claim's refusal). An any result is the handle either way. The site answers
 ;; the handle in every context (step 5a), except the operand of a door (step 5b, THE TYPED CALL AT A DOOR below), which
-;; takes the tag: tag 0 continues raw. Each site is noted as its record's typed-call row (w5-typed-call-note!). [sig fi] when the site is typed, else
-;; nil
+;; takes the tag: tag 0 continues raw. Each site is noted as its record's typed-call row (w5-typed-call-note!).
+;; [sig fi] when the site is typed, else nil
 (defn w5-typed-park [mb env sig]
   (let [r (nth sig 1)] (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f))))
 (defn w5-typed-site [mb node env]

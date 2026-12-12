@@ -11,8 +11,10 @@
    - dlong, (+ 1 (long (dstep x 1))), F3f's long door outside a loop: the num-long row over the handle.
    Values are captured at top level, in the order the forms run, and asserted after, as u2_redef_test.vs does.
    What runs today: no call is typed until unit 1's ty-env writer lands (ty-typed-sigs answers []), so these rows run
-   the generic path and pin the answers and counts the door must keep. NOT VERIFIED on today's pair: whether
-   alter-var-root on a plain defn reaches an already-compiled caller (u2_redef_test.vs's alter-var-root row)."
+   the generic path. There a call of a plain defn is linked directly, and alter-var-root does not reach it. MEASURED on
+   the shipped pair 95a011ef, 2026-12-12 7:27-7:31 AM ET (`bin/vs test` and `bin/vs run` of this file, alone): 1
+   passed (before-the-redefinition), 7 failed, each the old fn's answer and no bump, e.g. d-dbl-sum1 [1 0], d-dbl-long
+   [6 0], d-lng-sum3 [6 0]. Green needs the typed path: the member's Var route answers the new fn's value as tag 1."
   (:require [clojure.test :refer [deftest is]]))
 
 (def bumps (atom 0))
