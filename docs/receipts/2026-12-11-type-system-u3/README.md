@@ -1811,3 +1811,62 @@ with no native compile. The section was exactly as in the tree, lines 7550–987
   - macros.vs and analyzer.vs did not move.
 - This batch moved `any` the most of any batch since §28 (18 entries). Its rows are scalar reads that many core fns
   call directly.
+
+## 35. A seventeenth batch: 23 vs.core leaves, and `rt-get-door`'s default
+
+This step changed source and one class rule. The spec's 3:34 AM ET amendment (`de4f93917`) held the expected delta
+before the source edit. The rows, the rule and the pins are `76224e0e8`. The names come from r26's ranks 270–419.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `num-equiv`, `num-ushr`, `num-rem` | the `prog:vs.core/num-…/2` exports (:4388, :4704, :4323) | `==`, `unsigned-bit-shift-right`, `rem` |
+| 1 | `set-count`, `vector-has-index-arm` | ground rows `k7cnt`, `k7vhi` | `count`, an index test |
+| 1 | `rt-struct-index`, `rt-type-word`, `rt-mnum?`, `rt-bin-ubyte` | :91464, :91641, :3569, :94767 (no row writes a binary in place) | — |
+| 1 | `rt-extcid-version`, `-inner-off`, `-version-off`, `-flags-off`, `-f-active` | :33347–33353, constants | — |
+| 2 | `rt-root-meta` | :91391, the root's metadata | a part |
+| 2 | `rt-get-door` | :95562, the third argument answered on a miss | `get` with a default |
+| 3 | `__vs-amValsArm`, `rt-zipmap` | ground row `k7vals`; :30469 | `vals`, `zipmap` |
+| 4 | `rt-transient-dissoc` | :30711 | `dissoc!` |
+| 6 | `rt-xnum-pr`, `rt-mnum-pr`, `rt-ch-pr`, `rt-re-pattern` | fresh text; `ch_rd` (:25880) makes a fresh literal | `str`, `re-pattern` |
+
+**The class rule.** `eo-class-call`'s class 2 joins argument 3 as a possible answer for `get`, `nth`, `get-in`,
+`vector-nth-arm`, `rt-hm-get3` and `hash-map-get-arm`. It now does so for `rt-get-door` too. Without the join the row
+would say the answer is only a part of the map, and a miss answers the default.
+
+**Not rows, read.** The spec's 3:34 AM amendment lists them with reasons. Three matter here:
+- `rt-map-find` answers a fresh entry that can hold its key argument. Core `find` reads class 2 with the step `?`, by
+  its name, so the leaf would not read as `find`. Which reading is right is not settled.
+- `rt-acc-pop!` writes the builder in place and answers a slot. No class says both.
+- `rt-hash-unordered` goes through `pitems`, which can realize a lazy seq.
+
+**The session check** (`session-roster341.txt`). It ran in one fresh session, 3:35:41–4:02:55 AM ET, rc 0, 1,634 s,
+with no native compile. The section was exactly as in the tree, lines 7550–9888.
+- The wall clock was the longest of these checks (r25 828 s, r26 1,255 s). The four scans took 36–77 s each, as
+  before. I don't know where the rest of the time went.
+- The tests: **267 passed, 0 failed**, with no E row.
+  - effect rows: 13 deftests, 223 assertions (the roster's 92);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+- The pinned pairs read alike:
+  - `rt-get-door` and `get` with a default: `effect 3 -` · `own 3 b,b,c -> shared`;
+  - `num-rem` and `rem`: `effect 2 -` · `own 2 b,b -> scalar`;
+  - `rt-zipmap` and `zipmap`: `effect 2 alloc` · `own 2 c,c -> fresh`;
+  - `rt-transient-dissoc` and `dissoc!`: `effect 2 alloc` · `own 2 c,c -> reuse:0`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 318 → 341 rows | 3,179 → **3,145** | 788 → 765 | 2,281 → **2,270** of 2,837 | 521 → 532 | 315 → 311 |
+| macros.vs as `vs.macros` | 137 → **136** | 58 → 57 | 201 → 201 | 395 → 395 | 6 → 6 |
+| analyzer.vs as `vs.analyzer` (the scanned copy) | 4,348 → **4,347** | 609 → 608 | 996 → 996 | 456 → 456 | 69 → 69 |
+| reader.vs (none) | 119: unchanged | 70 | 52 | 26 | 4 |
+
+- **Against the expectation:** every file moved as expected.
+  - core.vs fell by 34, the floor (the 34 named calls, including `rt-get-door`'s 2), and no other name moved.
+  - macros.vs and analyzer.vs fell by 1 each.
+- **What the roster still leaves.**
+  - After seventeen batches, core.vs's 3,145 unknown calls are mostly the not-rows of step 2 (the 30 most-read names
+    alone are 1,376 of them, r27).
+  - The names past rank 270 are called once or twice each. A batch of about 25 rows now moves about 30 calls, and its
+    check takes 14 to 27 minutes here.
