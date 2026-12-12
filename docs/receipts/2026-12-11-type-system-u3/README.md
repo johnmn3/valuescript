@@ -548,3 +548,63 @@ stand-in compare.
 `git merge-base --is-ancestor 4329607cdf1 origin/main` → rc 128 (`Not a valid object name`). No record is in any
 commit of this branch.
 
+# The harvest after the merge — red, the slab
+
+## 16. `vs build` on the merged tree runs out of the session's slab, with or without this unit's section
+
+2026-12-11, 8:00–8:55 PM ET. By the coordinator's order of ~8:05 PM ET, `claude/brave-babbage-fnyrq0` (73bbd6d735a:
+main 118cc688a50 plus ef85e5f0046, 4329607cdf1, 73bbd6d735a, checked with `git log --oneline 118cc688a50..FETCH_HEAD`)
+is merged into `ts/unit-3` as 56be4a53352; `sha256sum src/vs/kernel/wasm/valuescript.wasm` starts f4717ea8c7e38ecb.
+The logs are in `harvest-oom.txt`. Every row was run on this box ("verified here") unless it says otherwise.
+
+**The failing command.** `bin/vs build`, run alone, in the background, logged (8:12:54–8:20:29 PM ET, rc 1, 455 s):
+`VS-BUILD FAILED (kernel rc 0 · corpus rc 1)`. The corpus harvest's log: `session ended during load 3 (rc=134)`; the
+harvest session's stderr: `out of memory: no memory left in the slab, building a runtime block`, then a wasm
+`unreachable` trap. Load 3 is `src/vs/analyzer.vs`, the only stale file (the plan before it, 8:01:27–8:12:40 PM ET,
+rc 0: `VS-BUILD stale set: 210 records in 1 files` / `corpus src/vs/analyzer.vs 210`). The session stopped at its
+form 2,984, `js-type-key`, line 21,909 of 25,831, with the slab at 32,689 pages, after every definition of the U3
+section had compiled. No record was written: `git status --short` reads clean after the run.
+
+**Where the memory went** (the session's own `P <id> <form> <before> <after analyze> <after ir> <after emit>` rows,
+boot.vs:15482, summed over the 2,985 forms of the load): the slab grew from 3,281 to 32,689 pages. 704 of that grew
+during analysis, 576 during IR, 5,344 during emit, and **22,784 between one form's emit and the next form's start**:
+memory each form leaves behind. It grows evenly — a 16-page (1 MiB) step about every second form, no form above 32
+pages, the 20 largest steps 480 pages together — so no single form is the cause. The U3 section's forms (session
+forms 947–1329) cost 9.44 pages a form, the rest of the file 9.91.
+
+**The reconcile** (the phantom-defect rule's TREE / TOOLS / FRESHNESS / RECONCILE):
+
+| run | tree | pair | analyzer.vs | result |
+|---|---|---|---|---|
+| 4:42 PM ET (§12) | `ts/unit-3` before the merge | 53e611a8919c290b | with the section | every definition compiled; red only for the spanless records (the defect ef85e5f0046 fixes) |
+| 8:12 PM ET | `ts/unit-3` at 56be4a53352 | f4717ea8c7e38ecb | with the section | out of the slab at form 2,984 (line 21,909 of 25,831, 85%), 32,689 pages; 22,784 kept between forms |
+| 8:27 PM ET | a worktree at 73bbd6d735a, one comment added inside `ascii-lower` | f4717ea8c7e38ecb | main's, no section | out of the slab at form 2,979 (`mx-dl-fold`, line 22,562 of 23,851, 95%), 32,753 pages, rc 70 and no message; 22,960 kept between forms |
+| 8:47 PM ET | a worktree at 118cc688a50, the identical input | 53e611a8919c290b | main's, no section | **lost**: the container restarted during the launcher's install preparation, before the harvest began |
+
+TREE: 4329607cdf1 is an ancestor of the merge (`git merge-base --is-ancestor`, rc 0). TOOLS: the session image both
+failing runs ran is `/root/.cache/vs-session/images/f4717ea8c7e38ecb…-45.0.1-83166ba31-x86_64.cwasm` (run 1's trap
+names it); wasmtime 45.0.1, the pin. FRESHNESS: the reconcile ran in a new worktree with its own empty `.work`.
+RECONCILE: main's own analyzer.vs, which this unit never touched, fails the same way on the same pair. So **any
+edit of analyzer.vs fails to harvest on pair f4717ea8c7e38ecb**; the section only moves the failure earlier in the
+file. On the previous pair the edited file (with the section) harvested every definition (§12), so the difference
+lives in the pair change of 73bbd6d735a (ef85e5f0046's boot.vs, and the pair rebuilt with it) until proven otherwise.
+How close the previous pair came to the ceiling is not known: its run's rows were not kept, and the run that was to
+measure it (row four) was lost.
+
+**What the memory is not** (static reads of ef85e5f0046 and boot.vs, not measured): `ses_span_ins` allocates a new
+span table at each bare defn and forgets the old one, but over this file that is at most ~600 pages (a table of
+~1,900 entries of 8 bytes, copied ~1,800 times); `ses_put` (boot.vs:15168) keeps a copy of the form's source span
+and a 20 + 8·deps byte entry, a few KB a form. Neither comes near the ~7.6 pages (~490 KB) a form leaves behind.
+What does was not identified here.
+
+**The first launch after the merge** (the coordinator: "report how long it took"): in this checkout the first
+command on the new pair, `bin/vs build --plan`, took 673 s against 57 s for the same command on the previous pair
+(§12): about 616 s, by difference — the log names no step. In the reconcile worktree the launcher printed `this
+tree pins a newer records release than the installed one; vs upgrade moves up` and prepared its install first
+(`vs -e` evaluator 165 s, `vs` REPL start 735 s). `vs upgrade` was not run.
+
+**Blocked, with the command:** `bin/vs build` on `ts/unit-3` at 56be4a53352 → `VS-BUILD FAILED (kernel rc 0 · corpus rc
+1)`, harvest `session ended during load 3 (rc=134)`, `out of memory: no memory left in the slab`. It blocks the
+section's 210 records and so any probe pair from this branch. The session is boot.vs's, inside the pair, so a fix
+there ships in a pair, which is the coordinator's to land; this branch carries no record.
+

@@ -45,6 +45,12 @@ notes a definition in `vs.analyzer` through `eo-note-top!` and reads it back thr
 analyzer.vs:7550-9530, so a line this spec cites past :7549 now sits 1,981 lines lower. With them the three test
 files' 181 assertions pass in the dev-image session (receipt §15), and the scans of §5 read the same.
 
+**Amended 2026-12-11, 8:55 PM ET**: the coordinator's harvest fix is merged into `ts/unit-3` (56be4a53352, pair
+f4717ea8c7e38ecb), and the harvest of the section's 210 records is red for a reason outside this unit: on that pair
+the harvest session runs out of its 2 GiB slab partway through `analyzer.vs`, and main's own `analyzer.vs` with one
+form touched fails the same way (receipt §16). No record of the section is committed; §3 step 2's status is otherwise
+unchanged.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
