@@ -210,6 +210,11 @@
         "(defn sc [a b] (vs.core/__vs-strConcat a b))\n"
         "(defn from [c i] (vs.core/rt-seq-from c 1 i))\n"
         "(defn atm [v] (vs.core/rt-atom-new v))\n"
+        "(defn addp [a b] (vs.core/num-addp a b))\n"
+        "(defn tail [c] (vs.core/rt-cell-rest c))\n"
+        "(defn lx [it] (vs.core/rt-lix it))\n"
+        "(defn ty [x] (vs.core/js-typeof x))\n"
+        "(defn pk [a] (vs.core/rt-atom-peek a))\n"
         ;; reader.vs's cursor leaves: the cursor is a cell its leaves read and move in place
         "(defn pos-of [r] (vs.reader/cursor-pos r))\n"
         "(defn step [r] (vs.reader/cursor-advance-byte r))\n"
@@ -257,6 +262,13 @@
   (is (= ["effect 2 alloc" "own 2 b,b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/sc"))))
   (is (= ["effect 2 alloc" "own 2 c,c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/from"))))
   (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/atm"))))
+  ;; the fourth batch: a sum, a cons cell's rest (a part of it), a list's items in a new builder (as `seq` holds
+  ;; them), a type name (a new string), and an atom's value read (the cell read, its content out, as `deref`)
+  (is (= ["effect 2 -" "own 2 b,b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/addp"))))
+  (is (= ["effect 1 -" "own 1 b -> alias:0.*"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/tail"))))
+  (is (= ["effect 1 alloc" "own 1 c -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/lx"))))
+  (is (= ["effect 1 alloc" "own 1 b -> fresh"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/ty"))))
+  (is (= ["effect 1 read-cell r:p0" "own 1 b -> alias:0.@"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pk"))))
   ;; reader.vs's cursor: a read and a move of the cell the parameter is (the parameter stays borrowed), a new
   ;; string, a thrown error that keeps the message, and a reader the frame made, whose moves stay in the frame
   (is (= ["effect 1 read-cell r:p0" "own 1 b -> scalar"] (an/eo-lines (an/eo-summary leaf-sums "u3.leaf/pos-of"))))

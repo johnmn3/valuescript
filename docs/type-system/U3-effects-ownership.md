@@ -109,6 +109,17 @@ files' 206 assertions pass. `__vs-strConcat` was listed below as a spelling with
 ground row binds it to `$scat` (receipt §20 has the correction). The section is analyzer.vs:7550-9608, so a line this
 spec cites past :7549 now sits 2,059 lines lower.
 
+**Amended 2026-12-11, 10:21 PM ET, before the source edit** (source only; no harvest): a fourth batch, 7 rows, so the
+roster has 112 (§3 step 2). Expected before the run, from receipt §20's after list (core.vs read as `vs.core`, 5,806
+unknown calls): six of the names account for 208 of them (`rt-cell-rest` 37, `rt-atom-peek` 36, `js-typeof` 34,
+`rt-var?` 34, `rt-lix` 34, `num-addp` 33); the seventh, `rt-cell-first`, is below the printed cut (32), so it adds at
+most 32 more. The fall is therefore about 208 to 240, less what other names rise as their loops take more turns
+(receipt §20 measured a net 38 for the last batch); so about 5,566 to 5,600 remain. reader.vs (151), macros.vs (172)
+and analyzer.vs (4,438) name none of the 7 in their printed lists; each moves by at most what sits below its cut. Not
+rows: `rt-epoch-unpin` (33) leaves the thread's reader pin, a cell this vocabulary has no name for; `prog-h-class-name`
+(41), `prog-h-iface-method` (33) and `prog-h-tuple?` (32) are core.vs `defn`s, most of whose calls stand above their
+definitions (34, 28 and 26 by a text count; forward references, §2.1).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
@@ -449,8 +460,8 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      compile, which THE SESSION does not reach, so it cannot be gated on the fast loop; and its cost is measured
      (§5): the inference over analyzer.vs's 1,599 definitions took 40.5 s in the session. It goes on the probe pair's
      change list with step 4's readers, where its cost is measured on compiled code before it is kept.
-   - **The intrinsic roster has 105 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
-     first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the last 9). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
+   - **The intrinsic roster has 112 rows** (`eo-intrinsic-class`; receipt §14 names the kernel body each of the
+     first 43 was read from, §17 the next 24, §18 the next 12, §19 the next 17, §20 the next 9, §21 the last 7). A bare row is an `src/vs/intern.vs` leaf, the same body in every namespace; a qualified row is a spelling
      `program_runtime.vs` binds by a ground row or a `prog:` export, and holds for that spelling alone. By class
      (`eo-core-class`'s numbers, and the same code as a core fn of the class):
      - 1, reads its arguments and answers a scalar — `form-count`, `scope-form-count`, `js-length`, `form-list?`,
@@ -505,6 +516,12 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      value there; class 4 reads an update that answers a new or reused block, and no class reads a field written in
      place, so they stay unknown until one does.
 
+     A fourth batch (receipt §21): 1 — `rt-var?` (`$box_bool` of `$varp`), `num-addp` (`$n_arith`, as `num-add`);
+     2 — `rt-cell-first`, `rt-cell-rest` (a CONS cell's two slots); 3 — `rt-lix` (`$lix`: its argument itself, or a
+     new builder holding a list's items, read as `rt-seq-from` is); 6 — `js-typeof` (no `prog:` export; its ground
+     row binds `$jstype`, which answers a new string); 12 — `rt-atom-peek` (the atom's value handed out under a read
+     epoch, as `deref`).
+
      Not rows, and why: a body that can run program code is not a row — `rt-str1` and `rt-write` reach `$cv_prstr`,
      which calls the program's `pr-str` closure, and `rt-items` answers its argument, realizes a lazy seq or calls the
      `" vs-jseq"` hook; `rt-var-set!` writes the var table; `make-reader-all` also empties the reader's symbol-meta table (slot 456), a cell this
@@ -513,7 +530,9 @@ step 5's kernel half (the summary transport) needs a **landing** and is shared w
      first use (a forward reference, `any` by §2.1); `aget` / `alength` / `i32` are host and emitter spellings with no
      `prog:` export (this said `__vs-strConcat` too until §20: it has no export, but a ground row binds it);
      `__vs-jsConcat` is analyzer.vs's own `defn` below its callers (a forward reference); `type-byte`, `line-view?`,
-     `i64` and the `frame-*` slot leaves have no `prog:` export.
+     `i64` and the `frame-*` slot leaves have no `prog:` export; `rt-epoch-unpin` leaves the thread's reader pin, a
+     cell this vocabulary has no name for; `prog-h-class-name`, `prog-h-iface-method` and `prog-h-tuple?` are core.vs
+     `defn`s called mostly above their definitions (forward references).
 
      Measured over analyzer.vs at `33b8180c6` (receipt §11 and §14), no roster → twelve rows → 43: calls read as an
      unknown callee 18,260 → 10,586 → 4,460; entries holding `any` 1,435 → 1,311 → 1,019 of 1,519; entries
