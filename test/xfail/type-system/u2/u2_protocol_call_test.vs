@@ -1,4 +1,4 @@
-;; gaps: TS-U2.7
+;; gaps: TS-U2.11
 ;; U2 step 5 (docs/type-system/U2-unboxing.md §2.2 (d), C 2026-12-12 12:15 AM ET: "write §2.2 (d)'s protocol-call arm
 ;; behind its red test"): the answers a protocol call on a struct receiver must keep when the emitter calls the impl the
 ;; frame proves instead of dispatching. Each row names what a statically bound impl would get wrong: a struct's inline

@@ -239,8 +239,11 @@ LINK):
 - Every other call takes `u.d<n>`, exactly as today.
 - A protocol call `(m t a…)` whose receiver's `(tt/slot-type …)` is a struct with `(tt/struct-impl …)` is emitted as a
   direct call of that impl, through its typed entry or its template (P4b §6 (a), "a protocol method on a type the frame
-  proves"). NOT VERIFIED here: how a deftype's inline method is compiled, as a named defn per method or not. Step 5
-  reads it first.
+  proves"). **DROPPED for this unit** (C 2026-12-12 1:20 AM ET; open point 7). Step 5 read it (2026-12-12, about 1:00 AM
+  ET): an inline impl is an anonymous `(fn …)` put in the protocol's map and its method table (macros.vs
+  `expand-extend-type-leg*`, 2554-2595, which `vs-deftype`'s inline impls reach through `expand-deftype-leg-k*`'s
+  `:vs-inline`), not a named defn per method. So there is no impl to call directly or to give a typed entry. A protocol
+  call keeps its dispatch. `u2_protocol_call_test.vs` (TS-U2.11) pins the answers a static binding would have to keep.
 
 **(e) The `^:unboxed` claim** (PLAN §6), the emitter's half:
 
@@ -501,6 +504,9 @@ Checked by the probe pair's kernel leg and `u2_redef_f2_test.vs` on that pair.
 | `u2_redef_test.vs` | TS-U2.6 | The values are captured at top level in run order, as `redef_test.vs` does: <br>- `a-redefined-callee-retires-its-instance`: a caller compiled while the callee returned longs answers the second def's Doubles (5050 → 7575.0), and a caller written after both answers 7575.0 <br>- `with-redefs-reaches-a-redef-callee`: 5050 / 2475.0 / 5050 <br>- `alter-var-root-reaches-the-caller`: NOT VERIFIED on today's pair for a plain defn, kept because Clojure answers it | 4, 5 |
 | `u2_answers_test.vs` | TS-U2.7 | PLAN §3a's answers, the same through typed entries, carries and the generic path: <br>- `long-arithmetic-wraps`: + and inc past MAX in an instance give MIN; * of 3037000500 by itself in an instance gives -9223372036709301616; a long carry reaching 2^63 gives MIN; no throw <br>- `unchecked-wraps` (the same answers as `+`) <br>- `promotion-is-by-name`: `+'` past MAX gives 9223372036854775808N <br>- `division-answers-by-value` (3/2, a Long 2, 5N from a carry) <br>- `max-min-answer-the-winning-operand` <br>- `quot-and-category` (including `(quot 1 0)` throwing ArithmeticException, the trap surfaced; MIN/-1 not pinned, §7 Q6) <br>- `an-integral-double-stays-a-double` <br>- `equality-keeps-categories` (`=` false, `==` true for 1 and 1.0) | 3, 5, 7 (with unit N's semantics landed) |
 | `u2_loop_bound_test.vs` | TS-U2.8 | a typed loop whose bound is a let-bound local from a read, from `parse-long`, or an inlined callee's parameter: answer and grown ≤ 4; a non-long bound still answers | the loop-bound edge (§5.1) |
+| `u2_redef_f2_test.vs` | TS-U2.9 | D10-19 F2: a plain and a `^:redef` callee defined twice, with-redefs, alter-var-root, each at 3-8 params, read by a caller compiled before the change. 2 of 4 fail on pair `95a011ef` (defined twice at 8). | the probe pair, after the F2 fix |
+| `u2_unboxed_claim_test.vs` | TS-U2.10 | the `^:unboxed` claim's positive half: a claimed defn with no box site answers as without the meta, and the claim rides the var meta | green on the current pair |
+| `u2_protocol_call_test.vs` | TS-U2.11 | the answers a protocol call on a struct receiver keeps: own impl, two structs one method, an extend-type after the deftype, a redefined deftype's newest impl | green on the current pair (the arm is dropped) |
 
 Each callee in the call-edge and redef files is self-recursive by name, so THE INLINER cannot replace the call by its
 body. NOT VERIFIED that `il_root` / `il_size` refuse a self-call; step 5 checks it with `bin/vs compile --debug` and
@@ -677,3 +683,7 @@ Commands:
    would make this a trap, but §3a names only division by zero as a trap that surfaces. **Recommend** unit N decide it
    and pin it. The cheapest answer that keeps Clojure's result is a `b == -1` arm in front of `i64.div_s`: one compare,
    not taken on the hot path. This unit pins nothing for MIN/-1 until then.
+7. **The protocol call on a proven type (§2.2 (d)), dropped.** Measured: an inline impl compiles to an anonymous fn in
+   the protocol's table (macros.vs 2554-2595), so there is no named impl to call. A named def per inline method would
+   change how every deftype and defrecord compiles, in macros.vs, which other code is compiled from. That isn't unit 2's
+   change (C 2026-12-12 1:20 AM ET), and no new lane is opened for it. Open until a unit that owns macros.vs takes it.

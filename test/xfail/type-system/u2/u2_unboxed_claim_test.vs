@@ -1,4 +1,4 @@
-;; gaps: TS-U2.6
+;; gaps: TS-U2.10
 ;; U2 step 6 (docs/type-system/U2-unboxing.md §2.2 (e); C 2026-12-12 12:15 AM ET, PLAN §7 Q3): the ^:unboxed claim, the
 ;; emitter's half. The positive pin only: a defn carrying :unboxed (on its name or in its attr map) whose frames box no
 ;; scalar compiles and answers as without the meta. A box site under the claim throws an ex-info naming the definition

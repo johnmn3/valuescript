@@ -16,6 +16,6 @@ Not written:
   method, so there is no impl to call directly or to give a typed entry. The arm needs a named def per inline method
   first (a macros.vs change, outside unit 2's change list); C's call.
 
-Red test: test/xfail/type-system/u2/u2_protocol_call_test.vs (TS-U2.7): the answers a statically bound impl must keep
+Red test: test/xfail/type-system/u2/u2_protocol_call_test.vs (TS-U2.11): the answers a statically bound impl must keep
 (own impl, two structs with one method, an extend-type after the deftype, a redefined deftype's newest impl). The dev
 image run: see docs/receipts/2026-12-12-u2-ce/.

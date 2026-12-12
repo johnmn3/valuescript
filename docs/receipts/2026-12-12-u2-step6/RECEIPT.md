@@ -15,7 +15,7 @@ Written (unbuilt, not linked):
 - Scope note: w5-unboxed-def stays set until the next def-module-for, so a closure lifted out of an ^:unboxed def and
   framed before the next def is under the claim too.
 
-Pin: test/xfail/type-system/u2/u2_unboxed_claim_test.vs (TS-U2.6), positive only. Dev image (pair 95a011ef, which
+Pin: test/xfail/type-system/u2/u2_unboxed_claim_test.vs (TS-U2.10), positive only. Dev image (pair 95a011ef, which
 carries none of this): PASS 6/6, so the meta itself changes no answer. The throw is visible only after a pair build.
 
 Checks: paren balance 0 on all three files. corpus-emit: see docs/receipts/2026-12-12-u2-ce/ (run under flock).
