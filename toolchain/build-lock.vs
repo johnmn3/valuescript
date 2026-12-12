@@ -31,7 +31,6 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-lock.wasm <args>
    Exit codes: 0 ok · 1 refusal/failure · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.sha256 :as sha]))
