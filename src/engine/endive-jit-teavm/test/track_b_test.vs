@@ -38,7 +38,6 @@
      JAVA, WASMTIME, CC, VS_AOT                                                          java, wasmtime, cc,
                                                                                          src/engine/aot/out/vs-aot
    Run from the repository root (bin/vs compiles fixtures.vs and the ejt-slice tool)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.base.bin :as vbin]
@@ -234,7 +233,7 @@
                 ["the second is a hit at the same entry" (and (= "hit" (tool-kind r2)) (= (tool-path r1) (tool-path r2)))]
                 ["a byte copy at another path hits" (and (= "hit" (tool-kind r3)) (= (tool-path r1) (tool-path r3)))]
                 ["a changed slice misses with a new key" (and (= "miss" (tool-kind r4)) (not= (tool-key r4) (tool-key r1)))]
-                ["the changed slice is 5 bytes longer, still a module" (= (+ 5 (count (slurp-bytes (:slice in)))) (count (slurp-bytes bumped)))]
+                ["the changed slice is 5 bytes longer, still a module" (= (+ 5 (vs.core/byte-count (slurp-bytes (:slice in)))) (vs.core/byte-count (slurp-bytes bumped)))]
                 ["and compiles the same bytes" (= (sha-of (tool-path r1)) (sha-of (tool-path r4)))]
                 ["the stat memo holds the slice's sha" (contains? memo-shas (sha-of (:slice in)))]]]
     {:ok (every? second checks)

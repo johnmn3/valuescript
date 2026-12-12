@@ -32,7 +32,6 @@
                                         rows appended to <dir>/META-INF/vs/image.manifest
      refreeze <base.jar> <base-sha> <out.jar> <delta.jar>…   the same fold into a NEW full jar (the next base): overlay-chain's tree, as a jar
    Each verb prints one result line with its own ms split."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-jar :as jar]
@@ -84,7 +83,7 @@
     (write-bytes! out zip 0)
     (let [t3 (now)]
       (println (str "IMAGE-JAR write: " out " · entries " (+ (if img 4 3) (count recs) (count mods)) " · records " (count recs)
-                    " · modules " (count mods) " · bytes " (count zip) " · read " (- t1 t0) " ms · pack " (- t2 t1)
+                    " · modules " (count mods) " · bytes " (vs.core/byte-count zip) " · read " (- t1 t0) " ms · pack " (- t2 t1)
                     " ms · write " (- t3 t2) " ms · total " (- t3 t0) " ms")))))
 
 (defn- read! [p]
@@ -96,7 +95,7 @@
         man (manifest-paths (get ents "META-INF/vs/image.manifest"))
         missing (count (remove #(contains? ents %) man))
         t2 (now)]
-    (println (str "IMAGE-JAR read: " p " · bytes " (count bs) " · entries " (count ents) " · manifest modules "
+    (println (str "IMAGE-JAR read: " p " · bytes " (vs.core/byte-count bs) " · entries " (count ents) " · manifest modules "
                   (count man) " · missing " missing " · caps :image " (pr-str (:image caps)) " · file read " (- t1 t0)
                   " ms · central dir + entries " (- t2 t1) " ms · total " (- t2 t0) " ms"))
     ents))
@@ -147,7 +146,7 @@
         t2 (now)]
     (write-bytes! out zip 0)
     (let [t3 (now)]
-      (println (str "IMAGE-JAR rewrite: " (count (pairs args)) " entries replaced · bytes " (count zip) " · read + walk "
+      (println (str "IMAGE-JAR rewrite: " (count (pairs args)) " entries replaced · bytes " (vs.core/byte-count zip) " · read + walk "
                     (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total " (- t3 t0) " ms")))))
 
 ;; ── append: the zip's own update path (new local entries after the old bytes, then a whole new central directory) ──
@@ -162,7 +161,7 @@
   "[entries cd-offset zip64?] from jar bytes (no comment): the classic end record, or — when its count reads 65535 —
    the ZIP64 end record its locator names (APPNOTE 4.3.14/4.3.15)"
   [bs]
-  (let [n (count bs) z64 (= (b/u16-at bs (- n 12)) 65535)]
+  (let [n (vs.core/byte-count bs) z64 (= (b/u16-at bs (- n 12)) 65535)]
     (if z64
       (let [zo (u64-at bs (- n 22 20 -8))] [(u64-at bs (+ zo 32)) (u64-at bs (+ zo 48)) true])
       [(b/u16-at bs (- n 12)) (b/u32-at bs (- n 6)) false])))
@@ -175,7 +174,7 @@
       (if (= i nents) out
           (let [nl (b/u16-at bs (+ p 28)) xl (b/u16-at bs (+ p 30)) cl (b/u16-at bs (+ p 32))
                 len (+ 46 nl xl cl)]
-            (recur (inc i) (+ p len) (conj out [(subs bs (+ p 46) (+ p 46 nl)) (subs bs p (+ p len))])))))))
+            (recur (inc i) (+ p len) (conj out [(vs.core/byte-subs bs (+ p 46) (+ p 46 nl)) (vs.core/byte-subs bs p (+ p len))])))))))
 
 (defn- u64 [v] (b/join-bytes [(u32 v) (u32 0)]))
 
@@ -191,33 +190,33 @@
 (defn- append! [p args]
   (let [t0 (now)
         bs (read-bytes p)
-        base (count bs)
+        base (vs.core/byte-count bs)
         rows (cd-rows bs)
         z64 (nth (end-of bs) 2)
         t1 (now)
         news (mapv (fn [[n f]] (let [d (read-bytes f)] {:name n :bytes d :crc (jar/crc32 d)})) (pairs args))
         locals (loop [es news off base out []]
                  (if (empty? es) out
-                     (let [e (first es) nm (:name e) d (:bytes e) sz (count d)
+                     (let [e (first es) nm (:name e) d (:bytes e) sz (vs.core/byte-count d)
                            rec (b/join-bytes [(u32 67324752) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0) (u32 (:crc e))
-                                              (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) nm d])]
-                       (recur (rest es) (+ off (count rec)) (conj out (assoc e :off off :rec rec))))))
-        new-off (+ base (reduce + (map #(count (:rec %)) locals)))
+                                              (u32 sz) (u32 sz) (u16 (vs.core/byte-count nm)) (u16 0) nm d])]
+                       (recur (rest es) (+ off (vs.core/byte-count rec)) (conj out (assoc e :off off :rec rec))))))
+        new-off (+ base (reduce + (map #(vs.core/byte-count (:rec %)) locals)))
         replaced (set (map :name news))
-        new-rows (map (fn [e] (let [nm (:name e) sz (count (:bytes e))]
+        new-rows (map (fn [e] (let [nm (:name e) sz (vs.core/byte-count (:bytes e))]
                                 (b/join-bytes [(u32 33639248) (u16 20) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0)
-                                               (u32 (:crc e)) (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) (u16 0)
+                                               (u32 (:crc e)) (u32 sz) (u32 sz) (u16 (vs.core/byte-count nm)) (u16 0) (u16 0)
                                                (u16 0) (u16 0) (u32 0) (u32 (:off e)) nm])))
                       locals)
         cd (b/join-bytes (concat (map second (remove #(contains? replaced (first %)) rows)) new-rows))
         nall (+ (count (remove #(contains? replaced (first %)) rows)) (count locals))
         tail (b/join-bytes (concat (map :rec locals)
-                                   [cd (end-records z64 nall (count cd) new-off)]))
+                                   [cd (end-records z64 nall (vs.core/byte-count cd) new-off)]))
         t2 (now)]
     (write-bytes! p tail 1)
     (let [t3 (now)]
-      (println (str "IMAGE-JAR append: " (count news) " entries replaced · appended " (count tail) " bytes · file now "
-                    (+ base (count tail)) " · read + cd " (- t1 t0) " ms · build " (- t2 t1) " ms · write " (- t3 t2)
+      (println (str "IMAGE-JAR append: " (count news) " entries replaced · appended " (vs.core/byte-count tail) " bytes · file now "
+                    (+ base (vs.core/byte-count tail)) " · read + cd " (- t1 t0) " ms · build " (- t2 t1) " ms · write " (- t3 t2)
                     " ms · total " (- t3 t0) " ms")))))
 
 
@@ -250,7 +249,7 @@
                                 ctext)
         hits (count (filter :crc ents))
         ;; every entry hit its own line and the text is exactly those lines: crc-lines would write it again
-        same (and (= hits (count ents)) (= (count ctext) (reduce (fn [a e] (+ a (count (:name e)) (count (:sha e)) 17)) 0 ents)))
+        same (and (= hits (count ents)) (= (vs.core/byte-count ctext) (reduce (fn [a e] (+ a (vs.core/byte-count (:name e)) (vs.core/byte-count (:sha e)) 17)) 0 ents)))
         caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
                                     :image {:tree "records" :files (count rows)}))
         t1 (now)
@@ -261,26 +260,26 @@
     (write-bytes! out zip 0)
     (when (and cache-file (not same)) (write-bytes! cache-file (jar/crc-lines ents) 0))
     (let [t4 (now)]
-      (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (count zip) " · read "
+      (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (vs.core/byte-count zip) " · read "
                     (- t1 t0) " ms · crc " (- t2 t1) " ms (" hits " cached) · pack " (- t3 t2) " ms · write "
                     (- t4 t3) " ms" (if (and cache-file same) " (cache unchanged)" "") " · total " (- t4 t0) " ms")))))
 
 (defn- extract-tree! [p dir]
   (let [t0 (now)
         bs (read-bytes p)
-        n (count bs)
+        n (vs.core/byte-count bs)
         [nents cd-off z64] (end-of bs)
         made (atom #{dir})
         t1 (now)]
     (loop [i 0 q cd-off]
       (when (< i nents)
         (let [size (b/u32-at bs (+ q 20)) nl (b/u16-at bs (+ q 28)) xl (b/u16-at bs (+ q 30)) cl (b/u16-at bs (+ q 32))
-              off (b/u32-at bs (+ q 42)) nam (subs bs (+ q 46) (+ q 46 nl))
+              off (b/u32-at bs (+ q 42)) nam (vs.core/byte-subs bs (+ q 46) (+ q 46 nl))
               data (+ off 30 (b/u16-at bs (+ off 26)) (b/u16-at bs (+ off 28)))
               f (str dir "/" nam)]
           (when (not= (b/u16-at bs (+ q 10)) 0) (throw (ex-info (str nam " is not STORE") {})))
           (mkdirs! made (parent f))
-          (write-bytes! f (subs bs data (+ data size)) 0)
+          (write-bytes! f (vs.core/byte-subs bs data (+ data size)) 0)
           (recur (inc i) (+ q 46 nl xl cl)))))
     (let [t2 (now)]
       (println (str "IMAGE-JAR extract-tree: " nents " entries (zip64 " z64 ") into " dir " · read + end records "
@@ -297,7 +296,7 @@
     (write-bytes! out zip 0)
     (let [t3 (now)]
       (println (str "IMAGE-JAR delta: " out " · base " (subs base 0 16) " · entries " (inc (count ents)) " · bytes "
-                    (count zip) " · read " (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total "
+                    (vs.core/byte-count zip) " · read " (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total "
                     (- t3 t0) " ms")))))
 
 (defn- overlay! [base p dir]
@@ -338,7 +337,7 @@
         zip (jar/zip-store (concat [{:name "META-INF/vs/caps.edn" :bytes caps} {:name "META-INF/vs/delta.manifest" :bytes mtext}] ents))]
     (write-bytes! out zip 0)
     (println (str "IMAGE-JAR delta-chain: " out " · base " (subs base 0 16) " · parent " (subs parent 0 16) " · records " (count touches)
-                  " · entries " (+ 2 (count ents)) " · bytes " (count zip) " · total " (- (now) t0) " ms"))))
+                  " · entries " (+ 2 (count ents)) " · bytes " (vs.core/byte-count zip) " · total " (- (now) t0) " ms"))))
 
 (defn- load-delta [p]
   (let [bs (read-bytes p) ents (jar/jar-entries bs)]
@@ -403,7 +402,7 @@
         zip (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) ents))
         t4 (now)]
     (write-bytes! out zip 0)
-    (println (str "IMAGE-JAR refreeze: " (count ds) " deltas folded · " (count touched) " records touched · entries " (count ents) " · bytes " (count zip)
+    (println (str "IMAGE-JAR refreeze: " (count ds) " deltas folded · " (count touched) " records touched · entries " (count ents) " · bytes " (vs.core/byte-count zip)
                   " · read base + deltas " (- t1 t0) " ms · check " (- t2 t1) " ms · fold " (- t3 t2) " ms · pack " (- t4 t3) " ms · write "
                   (- (now) t4) " ms · total " (- (now) t0) " ms"))))
 

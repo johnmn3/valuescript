@@ -30,7 +30,6 @@
    file cannot be read (relative paths resolve against $PWD); 70 no AOT image; 2 usage.
    Run under a host that serves vs.host's :proc family (a miss spawns the runner): `vs-aot --host --inherit-env
    --dir /::/ ejt-slice.wasm …`."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.image :as image]
             [vs.toolchain.session :as s]
