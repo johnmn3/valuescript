@@ -157,10 +157,10 @@ No file carries the marker.
 | `src/vs/vsm/theorems.vs` | `vs.vsm.theorems` | the five groups (§2.5) and their proof scripts; `env` (everything checked), `theorem-names` | checked |
 | `src/vs/vsm/translate.vs` | `vs.vsm.translate` | an analyzed form, or a definition named by its record → a VsM program term, or a refusal by name (§2.6) | no: tested by the differential |
 | `src/vs/vsm/observe.vs` | `vs.vsm.observe` | `observe` runs one call in-process and reports its value, allocations per class and tally counters | no |
-| `src/vs/vsm/check.vs` | `vs.vsm.check` | the differential (§2.6): `check-rows`, `verdict-line`, `scope-allowance`, `census` | no |
+| `src/vs/vsm/check.vs` | `vs.vsm.check` | the differential (§2.6): `check-rows`, `verdict-line`, `scope-allowance`, `census`, `driver-source` | no |
 | `src/vs/vsm/export.vs` | `vs.vsm.export` | kernel environment → lean4export NDJSON 3.1.0, and the reader back (§2.7) | see §2.8 |
 | `src/vs/vsm/recheck.vs` | `vs.vsm.recheck` | reads `toolchain/recheck.pin`, fetches, runs the foreign checkers, parses their verdicts (§2.7) | no |
-| `toolchain/vs-prove.vs` | — | `vs prove`'s program: check the theorems, print `VSM-PROVE:`; `--diff <rows>` runs the differential and prints `VSM-DIFF:`; `--census` prints `VSM-CENSUS:` | — |
+| `toolchain/vs-prove.vs` | — | `vs prove`'s program: check the theorems, print `VSM-PROVE:`; `--diff <rows>` writes the rows' program and runs it, which prints `VSM-DIFF:`; `--census [<ns> …]` prints `VSM-CENSUS:` | — |
 | `toolchain/vs-recheck.vs` | — | `vs recheck`'s program: export, fetch, run Lean (and with `--ansatz`, ansatz), print `VSM-RECHECK:` | — |
 | `toolchain/recheck.pin` | — | the foreign pins (§2.7) | — |
 | `src/vs/main.vs`, `src/vs/main/run.vs`, `src/vs/main/help.vs` | — | the verbs `prove` and `recheck`, dispatched as `build` is (`{:do :prove}` / `{:do :recheck}`, compiled once per key, run on the native launcher with the bridge on); their usage lines | — |
@@ -565,6 +565,18 @@ claim about `eval` at fuel n uses the claim at n − 1.
   `model-bug` and `cost-bug` are 0, `agree` > 0, and every row is within its `:max-no-claim`. `vs prove --diff
   <rows.edn>` prints that line and exits 0 iff it passes. `scope-allowance` measures the 16 class counts one
   materialized scope allocates: a fn body that logs one block, lapped, minus the block.
+- **Where the compiled side comes from.** A compiled program holds only the namespaces it links. Measured
+  2026-12-11 on `ts/unit-6`: `(eval '(fn [x] (+ x 1)))` throws "eval needs the REPL: this artifact was compiled
+  without it", and `(requiring-resolve 'eve.bin/varint-len)` answers nil in a program that does not require eve.bin
+  (core.vs: "the require is the resolve's own lookup"). So a `:def` row is observed only in a program that requires
+  its namespace. The test's ns requires `eve.bin` for its one `:def` row. `vs prove --diff` cannot compile rows read as
+  data in its own process, so it writes a program (`vs.vsm.check/driver-source`): the program links `vs.vsm.check` and
+  every `:def` row's namespace, and writes each `:form` row's fn as code beside its quoted form. It is written under
+  `<cache home>/vs/prove/<sha256>/` and run with `<tree>/bin/vs run`. An `eve.*` `:def` row is refused there, by name:
+  the front links `eve.*` only into a program under `src/`, `test/` or eve's own tree (`compose.vs`
+  `eve-internal-requirer?`; measured: a program in the scratchpad requiring eve.bin exits 75, "no source for namespace
+  eve.bin"), so such a row belongs in a test. `vs prove --census [<ns> …]` runs the translator over the recorded
+  definitions of the namespaces named (every namespace under `records/` when none is), from the tree.
 
 ### 2.7 The one foreign step: `vs recheck`
 

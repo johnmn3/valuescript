@@ -14,7 +14,10 @@
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is]]
             [vs.vsm.check :as chk]
-            [vs.vsm.observe :as obs]))
+            [vs.vsm.observe :as obs]
+            ;; the :def row's compiled side: a program holds only the namespaces it links (no eval here), so the
+            ;; definition the row names is observed only when its namespace is required
+            [eve.bin]))
 
 ;; seed rows: the compiled fn and its form side by side (§2.6); a :def row names a recorded definition in a namespace
 ;; without the marker (eve.bin/varint-len, vendor/eve/src/eve/bin.cljc:172)

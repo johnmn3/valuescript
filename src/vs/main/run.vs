@@ -927,8 +927,10 @@
 (defn prove-run
   "`vs prove` — VsM's THEOREMS, checked by the .vs kernel (docs/type-system/U6-vsm-model.md §2.5): toolchain/vs-prove.vs
    compiled once (vs-tool: keyed by the program, the vs.vsm.* namespaces it requires, the builder and the core), then
-   run on the native launcher with `/` preopened, its first word the tree, then the words as written. It spawns
-   nothing. The tool's exit code: 0 iff every theorem group is proved."
+   run on the native launcher with the bridge on and `/` preopened, its first word the tree, then the words as
+   written. Bare, it spawns nothing; `--diff <rows.edn>` writes the rows' program and runs it with `<tree>/bin/vs run`,
+   and `--census [<ns> …]` reads records/. The tool's exit code: 0 iff every theorem group is proved (--diff: iff the
+   check passes)."
   [ctx args]
   (b/check-env* ctx)
   (let [tool (or (b/vs-tool ctx "vs-prove") (die "prove: the tool toolchain/vs-prove.vs did not compile" 1))]
