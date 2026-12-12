@@ -7,3 +7,10 @@ moved: N.3 done, 10:01–10:06 PM ET: 712 files, 18,342 sites (N.0 711 / 18,303)
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` (8:13 PM ET) — .work/vs-build/harvest.err: `session ended during load 5 (rc=70)` at analyzer.vs form 2557. Fixed at its producer by 3282935ca5c; waiting for main to move. N.4/N.5 need L1's pair to check their rewrites, and an edit committed now would ride into its frozen change list, so no source edits until it is built.
 needs from C: the line in out/all.md that main moved (with 3282935ca5c and its packs). Then I merge main, build the pair in the background (2 h limit, log), judge it by the harvest's rc and the check's `stale 0 · doubled 0`, and report the merge, the build's last lines and the pair sha.
+
+## 10:41 PM ET 2026-12-11 · ts/unit-n @ bac93e21d
+step: N.2 (L1's probe pair) waits for main; N.3 done.
+moved: nothing since 10:20 PM ET. Read out/un.md 10:45: the pair's one native compile (~9 min, the lanes' measure) is counted inside the 2 h limit.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` waits for main (out/all.md 10:28 PM ET: e24ca5616aa landed on the coordinator's branch, packs building). No other blocker.
+needs from C: the line in out/all.md that main moved.
