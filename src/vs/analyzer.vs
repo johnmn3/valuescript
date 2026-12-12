@@ -25500,8 +25500,12 @@
   (let [t (ty-read (ty-summary qn))
         sch (if (vector? t) (= (nth t 0) ":all") false)
         body (if sch (nth t 3) t)
-        nv (if sch (ty-typed-num-vars (nth t 2)) #{})]
-    (if (or (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
+        nv (if sch (ty-typed-num-vars (nth t 2)) #{})
+        ;; "not compiled in THE SESSION" (U2 §2.2 (c); C, out/u2.md 2026-12-12 1:57 AM ET): the session under exec, ses_open's
+        ;; 01 "ils" Var (boot.vs ses_open), the condition THE INLINER refuses on — not the minting session, not ses_flavor
+        out-of-session (not (vs.wasm.backend/__vs-session-exec?))]
+    (if (or (not out-of-session)
+            (not (vector? body)) (not= (nth body 0) ":fn") (not= (count body) 2)
             (> (get (deref ty-def-counts) qn 0) 1) (contains? (deref ty-rebind-names) qn))
       []
       (let [arm (nth body 1) ps (nth arm 0) rst (nth arm 1) r (nth arm 2)]

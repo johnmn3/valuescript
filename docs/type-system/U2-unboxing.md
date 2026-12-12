@@ -192,7 +192,10 @@ LINK):
   - it is top-level, of fixed arity, with at most 8 params, and not variadic;
   - it is not `defvarp` (not `^:dynamic` / `^:redef`);
   - it is defined once in its unit;
-  - it is not compiled in THE SESSION;
+  - it is not compiled in THE SESSION: the session under `exec`, the compile where boot.vs `ses_open` sets the `01 "ils"`
+    Var (boot.vs 16814–16820), read as `(not (vs.wasm.backend/__vs-session-exec?))` (program_runtime.vs `ses_execq`,
+    29142–29156), the condition THE INLINER refuses on (program_runtime.vs 16567–16572); not the minting session, not
+    `ses_flavor` (C, out/u2.md, 2026-12-12 1:57 AM ET);
   - its summary has a scalar result, or a param whose type is scalar or a `Num` class variable.
 - **The instances.** `def-module-for` emits, beside `$entry`, one wasm function per signature in
   `(w5-typed-sigs summary)`:
@@ -444,10 +447,19 @@ rung op, so the iteration's first-impure node is what it would be with `(long n)
   - step 1: `w5-static-key`, `w5-static-env`, `w5-static?` (new), `w5-rung-bit-mt`, `w5-rung-call-mt`, `w5-rung-mt`,
     `w5-rung-test-shape?`, `w5-rung-mt-static` (removed);
   - step 3: `w5-emit-f64-at16`, `w5-emit-long-test` (new), `w5-emit-t1-door`;
+  - step 3's rest, THE DOUBLE DOOR and THE K-CARRY (2026-12-12): `w5-t1-dbl-key`, `w5-t1-k-max`, `w5-t1-slot2-key`,
+    `w5-t1-dbl2-key`, `w5-t1-slot-j`, `w5-t1-k`, `w5-t1-dbl-j?`, `w5-t1-dbl?`, `w5-t1-carry-mt-j`, `w5-t1-carry-mt`,
+    `w5-t1-env-j`, `w5-t1-env-d`, `w5-t1-base`, `w5-t1-carry-j`, `w5-t1-bx-j`, `w5-t1-carry`, `w5-t1-door-j`,
+    `w5-emit-dbl-test`, `w5-t1-host-idxs`, `w5-t1-acc-j`, `w5-t1-plan-env`, `w5-emit-t1-door-d`, `w5-emit-t1-door-l` (new);
+    `w5-t1-door?`, `w5-rung-fold-mt`, `w5-t1-plan`, `w5-emit-t1-door`, `w5-emit-t1-loop`, `w5-emit-recur`,
+    `-wuni-local-bytes-from` (edited). Every rung frame declares four more locals (the f64 carry, and the second carry's
+    three), so every rung frame's record changes in its local declarations;
   - the bound edge: the `declare` before `w5-emit-loop-at`, `w5-emit-loop-at`; `w5-lb-cmp-local`, `w5-lb-find`,
     `w5-lb-cmp-test?`, `w5-lb-reads-ok?`, `w5-lb-env`, `w5-lb-plan`, `w5-lb-rmt`, `w5-emit-lb-loop` (new).
 - `src/vs/wasm/backend.vs`:
   - step 3: `d-long-test` (new), `d-t1-door`;
+  - step 3's rest: `d-dbl-test`, `d-t1-door-d`, `d-t1-door-l` (new); `d-t1-door`, `d-emit-t1-loop`, `d-emit-recur` (edited).
+- `src/vs/analyzer.vs` (step 4, §2.2 (c)): `ty-typed-sigs` (the session condition, `(not (vs.wasm.backend/__vs-session-exec?))`).
   - the bound edge: the `declare` before `d-emit-loop-at`, `d-emit-loop-at`, `d-emit-lb-loop` (new).
 - A record whose code changes only because the edited emitter compiles it differently is read separately:
   a T1 loop's door (THE LONG ARM), or a loop `w5-lb-plan` admits (`VS_RUNG=why` names each: `LB-ON <frame> slot=<s>`).
