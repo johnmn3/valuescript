@@ -939,6 +939,11 @@ dev image and its records check, the kernel ports' re-encode, the linkstream and
   refuses to link past `stale 0 · doubled 0`. So this pair links after main moves AND after the universe re-mint by
   the shipped builder lands, or it fails at the records check on `jit_wasm.vs`. This is inferred from the
   coordinator's measurement and not yet run here.
+  - CONFIRMED by the coordinator: out/u5.md, 12:15 AM ET 2026-12-12: "your link waits for main to carry the universe
+    re-mint, because your harvest includes jit_wasm.vs".
+  - out/all.md, same time: the first main move is the current landing's packs, and units 3 and 4 go on it. The
+    second is the universe re-mint, and units 1, 2, 5 and N go on that one.
+  - So on the first move this branch merges main and builds nothing. On the second it merges main and links.
 - **Consumers, in order, on the pair.**
   1. The u5 red tests: `VS_TEST_DIR=$PWD/test/xfail/type-system/u5 bin/vs test -v`, with the runner pointed at the
      probe pair; how it is pointed is read before the run.
