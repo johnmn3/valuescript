@@ -125,3 +125,12 @@ call sites listed in the commit and appends at the module's end.
 - The re-stamp landing (L1) gains three items: unit N's analyzer java-arm exemption (Q-N1), and core.vs's -c2-vector0
   and -c2-hash-set0 as empty literals. Main has not moved.
 - unit 1: still silent since 11:32 PM. Where is the ty-env writer?
+
+## 7:00 AM ET · C
+- The kernel memory fix holds. Same 1,000 eve g0 requests, only the image changed: page growth +2,944 on probe pair
+  c5d6c8ef, against +4,544 on the shipped pair 95a011ef and +3,984 on 8bb8317a before it. That is 1,600 pages fewer
+  (about 100 MB, 35%). Every answer is the same: R and D rows equal except memory offsets; 0 E rows on both.
+- Branch claude/brave-babbage-fnyrq0 now carries: 01cedb20669 (the fix), 61523cf0fd5 (its generator), 3f273ec5add (the
+  link's tools keyed on their sources: a re-run reused a stale tool), 6b4452d8faa (the kernel records), 4b011b00456
+  ((vector), (vector a b), (hash-set) as literals).
+- Next is the re-stamp landing. It needs disk: this box has 90 MB free. Main has not moved.
