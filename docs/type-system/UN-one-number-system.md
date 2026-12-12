@@ -1746,3 +1746,81 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     answer, and the tests' ASCII-only or boolean uses (numerics_strings, decoration, panel, pkt_a6d).
 - **N.5 is untouched by it.** The ports and the emit path are `vs.` namespaces (`vs.kernel.wasm.…`, `vs.tool.wat-port`,
   `vs.wasm.transpile`), so their `.indexOf` and `.charCodeAt` stay bytes once unmarked.
+
+### N.5, 2026-12-12 (begun 3:22 AM ET): the kernel ports, the emit path, the test kernels — written on `ts/unit-n-n4`
+
+- **What moved (batch 41, `0b183069d`).** The marker leaves all 63 files of `src/vs/kernel/wasm`, `src/vs/wasm/transpile.vs`,
+  `src/vs/wasm/parse.vs`, the five of `test/kernels`, and `toolchain/eve-kernel.vs`'s generated `(ns …)`.
+  `test/eve-kernel` stops grading the marked model. Measured by a grep of tracked files for the marker: 133 → 56.
+- **The ports carry no number the marker could read.** A grep of the 63 files with strings and comments removed finds no
+  float literal (`1.0`, `1e3`, `##Inf`). The DSL's typing (`integer?` → `:i32`, `float?` → `:f64`) and the WAT's
+  number text (`(str v)`) therefore see only longs and hex text, unmarked as marked. The generators (ed25519, sha512,
+  poseidon2, kernel.vs) build their forms from `range`, `*`, `quot` and hex strings.
+- **The text scans are bytes.** wat-port, node_shapes and parse's tokenizer read with `.charCodeAt`, so their counts, cuts
+  and searches are `.-length`, `.slice` and `.indexOf`. In a `vs.` namespace these answer bytes unmarked (MEASURED,
+  3:26 AM ET, pair 95a011ef, `(ns vs.probe.bytes)` under `vs run`):
+  `[(.indexOf "éc" "c") (.lastIndexOf "écc" "c") (.substring "éc" 2) (.charCodeAt "éc" 2) (.-length "éc")
+  (.slice "éc" 2) (count "éc") (subs "éc" 1) (clojure.string/index-of "éc" "c") (.indexOf "éc" "z")]` is
+  `[2 3 c 99 3 c 2 c 1 -1]`.
+- **Defects fixed at their producers:**
+  - parse.vs `parse-int-literal` relied on its accumulator only growing. A long wraps past 2^63, so
+    `0x8000000000000000` would have read back negative and lost its text. It now holds the value once past 2^53.
+  - transpile.vs's float zero-init test was `(= 0.0 v)`, false for the integer literal `0` unmarked. It is
+    `(zero? v)` now.
+- **The gate, MEASURED: every port's emitted WAT is byte-identical.** `scripts/dsl-port-gate`, all six modules:
+  - BEFORE on main's checkout at `fe9c73c89` (pair 95a011ef), 3:23 – 3:24 AM ET, `DSL-PORT: 6/6 emitted` (program-runtime
+    from the emit cache).
+  - AFTER on a scratch worktree of `fe9c73c89` carrying batch 41's 70 files of `src/vs/wasm`, `src/vs/kernel/wasm` and
+    `src/vs/kernel_collections.vs` byte for byte (`git show 0b183069d:<path>`), 3:34 – 3:37 AM ET: `DSL-PORT: 6/6
+    emitted`, its cache cold (the driver changed), so every defn emitted again (program-runtime 3,252 of 3,252 in 95
+    windows, 114 s; generated=CURRENT).
+  - Each module's sha256, the same before and after:
+
+    | module | bytes | sha256 |
+    | --- | --- | --- |
+    | boot | 174274 | `a6df7309492c3a18646efc2d7b7b2835ca016a90d4f5e16ed850cb62cc6a5997` |
+    | slab-io | 487 | `e42bfb66b31596436154567a2514a362934115c86b3fea8d2383a38c23f70bc1` |
+    | vars | 5304 | `34d18241c3f82eee04e12bdf915906541967d349fb6bf76dfbe60a03faedbb85` |
+    | program-runtime | 1426947 | `83599b1aa8f793b7cf62d06330d408d0e84e5b50da6c93504013fa7322fee979` |
+    | closures | 1780 | `83ec483832c6219a854e59054146e725ec2029f9b72dbce6db0fc0a8effa6421` |
+    | mesh | 4916 | `7617d866c36abedeefcc2d6a1f2aa78f40bbf7682d318ddc408ac8b1a2ef6b44` |
+- **parse.vs, MEASURED: its WAT → DSL text is byte-identical.** wat-to-vs.vs compiled by `bin/vs compile` (before on main's
+  checkout, 3:30 – 3:32 AM ET; after on the scratch worktree, 3:38 – 3:40 AM ET) and run under wasmtime on the same five
+  emitted WATs (the gate's before run; program-runtime's 1.4 MB left out). The inputs carry 15 hex `i64.const` literals
+  at or past 2^63; each keeps its text (`(wasm/i64-const "0x8080427c10808080")`), as the fix intends. sha256 of each
+  output, the same before and after:
+
+    | module | sha256 |
+    | --- | --- |
+    | boot | `87feb46cd4015eb3dcc230c85beda801b9c1ee8d2b445e83a56824ff69faf003` |
+    | slab-io | `d5bf65a0c906ec66376b9ba9343aba07bd5cfd7eb04b70f9dc8c84b80c3e7782` |
+    | vars | `69c3e7ea09ec23e3ee7f8ad2dfbf9ca375449f0aa956e001b0697b1a54ddcabe` |
+    | closures | `8f4177a4028b80c2222bbbcad4ef38768b75f38e6dc6a213e2b042eaaa8e45e7` |
+    | mesh | `899adab0287abc6e249193256ab34c1b2f08acb609cdc571d6f64159c71c5885` |
+- **The kernel's WAT, MEASURED: `scripts/kernel-rebuild` is byte-identical.** `vs-to-wat.vs` composed and run on
+  wasmtime (window 160, `KERNEL_KEYSTREAM=1`). BEFORE ran on main's checkout at `fe9c73c89`, 3:40 – 3:44 AM ET:
+  driver 6,093,739 B. AFTER ran on this branch at `0b183069d` from a clean tree, 3:44 – 3:48 AM ET: driver 6,359,159 B (the
+  difference in driver size is not traced here). Both read 1,893 function bodies and wrote 3,322,524 B in 12 windows,
+  rc=0, sha256 `bc81cb30dd471eff9821a83e7f357afe9b1f6079930dacef772cc6338df60fc7`; `cmp` reports no difference.
+- **The test kernels' expectations, MEASURED: the JVM writes them as edited.** `jvm_values.clj` now prints
+  `(= a b) (hash a) (hash b)` and no longer prints the marked column. The script was run on `ke2/values.cases` and
+  `ke2/colls.cases` (3:48 AM ET, Clojure CLI 1.12.0.1530), and `cmp` finds each output equal to the hand-stripped
+  `ke2/values.expected` (86 lines) and `ke2/colls.expected` (108 lines).
+- **`kernel-encode-parity` was not run: its producer is not in this tree.** `git ls-files` lists
+  `toolchain/kernel-encode-parity`, `toolchain/kernel-records` and `toolchain/kernel-records.vs`, but no
+  `toolchain/kernel-encode`, which writes the parity check's input. The port's re-encode at the landing is census k1
+  (`toolchain/prices.tsv` `kernel-census`: 1,594 s for program_runtime.vs's 3,175 defns), and L2 is the coordinator's.
+  The reasoning, not a measurement: the census encodes the same DSL data whose WAT text is byte-identical above, and
+  that text would show any long/double change (`(str 1.0)` prints `1.0` unmarked and `1` marked).
+- **What still carries the marker after N.5 (56 tracked files outside `records/`, by the grep above):**
+  - The 13 corpus files: `analyzer.vs` (13 lines), `analyzer_scope.vs`, `compiler_utils.vs`, `core.vs`, `ir.vs`,
+    `jit_wasm.vs`, `macros.vs` (2), `reader.vs`, `src/vs/jit/{runtime_abi,wasm_builder,wasm_numtype}.vs` and
+    `src/vs/wasm/{backend,encode}.vs`.
+  - `src/vs/main/compose.vs` (4) and the seed `front.wasm` (3).
+  - `src/vs/toolchain/records.vs` (N.4.7, behind the re-stamp landing).
+  - `scripts/vs-wasm-leg` (3), `check-member-arity`, `check-compiler-lints` and `toolchain/chain` (2).
+  - The tests: `test/vs` 6 and `test/xfail` 4.
+  - The docs.
+  - The recorded inputs the 3:02 AM ET ruling keeps under a declared exemption: the two `toolchain/fixtures/linktools`
+    sources and the five `bazel/rules_vs` evidence copies.
+  - No kernel port, emit-path file or test kernel still carries the marker.
