@@ -15289,7 +15289,14 @@
                  (wasm/set! sk (wasm/- (program/uzp1 (program/fc un)) pnf))   ;; forms inserted, less the one replaced
                  (wasm/set! acc un)
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
-                 (wasm/set! nsp -1)
+                 ;; … except THE DEFN'S VAR (ses_bare_defn_p): the analyzer's own rewrite of a bare defn into its qualified
+                 ;; defn and the Var store keeps the cache — the defn keeps the reader form's span, the store gets an empty
+                 ;; one after it (ses_span_ins), so the spans index the forms again
+                 (wasm/if (wasm/bit-and (wasm/bit-and (wasm/> nsp 0) (wasm/= sk 1)) (ses_bare_defn_p pf))
+                   (wasm/do
+                     (wasm/set! sb (ses_span_ins stg ss sb nsp pfi))
+                     (wasm/set! nsp (wasm/+ nsp 1)))
+                   (wasm/set! nsp -1))
                  (wasm/when (wasm/zero? udo)
                    (wasm/set! sl (program/accnew))
                    (wasm/set! sj pfi)
@@ -17657,6 +17664,42 @@
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
          (wasm/when (wasm/not= (kernel/string_length nm) 2) (wasm/return 0))
          (wasm/bit-and (wasm/= (sbyte nm 0) 100) (wasm/= (sbyte nm 1) 111))))   ;; "do"
+     ;; THE DEFN'S VAR KEEPS THE CACHE (2026-12-11): is the reader form a `(defn …)` / `(defn- …)` with a BARE head (the
+     ;; symbol leaf is its tag byte and the name: 1 d e f n [-], no namespace)? ses-top-forms (analyzer.vs, 0ceb29e4898)
+     ;; answers such a form with exactly two — `(clojure.core/defn f …)` and `(vs.core/rt-var-set! "ns/f" ns/f)` — its own
+     ;; rewrite, no macro of the program's, so the qualified defn is the reader form's text compiled and keeps its span (and
+     ;; its cache entry, its K row, its Y rows). MEASURED before (pair 53e611a8919c290b, a one-word docstring edit of
+     ;; compiler_utils.vs, `bin/vs build`, 2026-12-11 5:41 PM ET): the session's rows held 65 V and no K, Y or C row — the
+     ;; file's first defn turned the cache off for the rest of the request — so `records write` wrote all 32 records with
+     ;; no span, no deps and no built/ stamps under the new minter alone, and the check read them stale: `HARVEST:
+     ;; src/vs/compiler_utils.vs · minter 53e611a8919c290b · stale 32`, rc 1 (and units 3 and N, analyzer.vs and core.vs)
+     (wasm/defn- ses_bare_defn_p [pf]
+       (wasm/let [h 0 n 0]
+         (wasm/when (wasm/<=u pf 65535) (wasm/return 0))
+         (wasm/when (wasm/>=u (wasm/+ pf 28) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load pf) 1818850164) (wasm/return 0))   ;; 'list'
+         (wasm/when (wasm/< (wasm/i32-load pf :offset 16) 2) (wasm/return 0))
+         (wasm/set! h (wasm/i32-load pf :offset 24))
+         (wasm/when (wasm/<=u h 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string h)) (wasm/return 0))
+         (wasm/set! n (kernel/string_length h))
+         (wasm/when (wasm/bit-and (wasm/not= n 5) (wasm/not= n 6)) (wasm/return 0))
+         (wasm/when (wasm/bit-or (wasm/not= (sbyte h 0) 1) (wasm/not= (sbyte h 1) 100)) (wasm/return 0))   ;; a symbol "d…"
+         (wasm/when (wasm/bit-or (wasm/not= (sbyte h 2) 101) (wasm/bit-or (wasm/not= (sbyte h 3) 102) (wasm/not= (sbyte h 4) 110)))
+           (wasm/return 0))   ;; "defn"
+         (wasm/bit-or (wasm/= n 5) (wasm/= (sbyte h 5) 45))))   ;; "defn", or "defn-"
+     ;; the span table sb of nsp entries ([start, end) at +24 + 8i) with an empty span inserted after entry i, at entry i's
+     ;; end -> a new table of nsp + 1 entries. A fresh leaf, every entry written (never zeroed); the old table is forgotten
+     (wasm/defn- ses_span_ins [stg ss sb nsp i]
+       (wasm/let [nb 0 e 0]
+         (wasm/set! nb (ses_leaf stg ss (wasm/shl (wasm/+ nsp 1) 3)))
+         (wasm/memory-copy (wasm/+ nb 24) (wasm/+ sb 24) (wasm/shl (wasm/+ i 1) 3))
+         (wasm/set! e (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl i 3)))))
+         (wasm/i32-store (wasm/+ nb (wasm/+ 24 (wasm/shl (wasm/+ i 1) 3))) e)
+         (wasm/i32-store (wasm/+ nb (wasm/+ 28 (wasm/shl (wasm/+ i 1) 3))) e)
+         (wasm/memory-copy (wasm/+ nb (wasm/+ 24 (wasm/shl (wasm/+ i 2) 3))) (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ i 1) 3)))
+           (wasm/shl (wasm/- (wasm/- nsp i) 1) 3))
+         nb))
      ;; ── THE NAME INDEX (EVE-IN-LANDING-PLAN, the eve-macro route, 2026-11-19) ─────────────────────────────────────────
      ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_instp's, ses_qof's and
      ;; ses_lost's — each walked the whole records table (stg+4024) per question, so a request over a session holding eve's
