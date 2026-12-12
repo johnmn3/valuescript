@@ -61,23 +61,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of e24ca5616aa (THE DEFN'S VAR's in-place span insert and vs-emit-meta-val's set arm landed:
- * pair 95a011effe3a3f6b, core cf866ccfc73f4e3a, kernel 9a8f580b; key cd5567bd8fd5ccf7), built by build-and-pack.sh on
- * the lane box 2026-12-11 (2873 s). Fresh-clone gate: the same rows as the previous pack — detranspile exit 69 (not
- * ported to the native front), inspect skipped (atom.broker not checked out); first -e (+ 1 2) => 3 with no compile,
- * snapshot -e 16-18 ms; REPL first start 0.615 s, no compile. GAPS: inspect not packed; a first new definition by -e
- * compiles its C. johnmn3/valuescript r8-artifacts/engine-native 2c3e2a3653c. No .zst: the .gz is three parts, its
- * joined digest re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "2c3e2a3653c048bbe74b997f8abc3d5ca2f9527c"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/2c3e2a3653c048bbe74b997f8abc3d5ca2f9527c"
+/* linux-x86_64: the pack of 553096dc791 (the re-stamp landing: pair 3d8cfced6b2864da with THE LITERAL WITHOUT A
+ * LEAF, core 1788badfbb34934e, kernel 9a8f580b; key cfadd924e871e41d), built by build-and-pack.sh on the lane box
+ * 2026-12-12 (4436 s, empty object cache). johnmn3/valuescript r8-artifacts/engine-native fbb3b3a21a9; the .gz is
+ * three parts, its joined digest re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "fbb3b3a21a9c780dc7a669097a2729d3eaa206ae"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/fbb3b3a21a9c780dc7a669097a2729d3eaa206ae"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "7f9c089b3f08b304abde64cbcad9ca3dba1b7c0439583173357e63a23896c797"
+#define ENGINE_PREBUILT_GZ_SHA256 "6aec5d9b09ad2768b0a440cc0e7ff862ed9422e64853236104f5b0a96b96fc31"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "8582108c748c5b9cc4cdad36a4ebb89fd1047e361c36a36af31d484fbb23797e" /* raw tar 1,044,848,640 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "cd5567bd8fd5ccf7"
+#define ENGINE_PREBUILT_SHA256 "970fef294d6622b6d04909eb6fcc721553ae00c37c07e360ced369e4859e7114" /* raw tar 1,029,283,840 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "cfadd924e871e41d"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
