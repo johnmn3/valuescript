@@ -1,5 +1,5 @@
 (ns veil.tabs-test
-  "Phase 20 gate tests for veil.app.tabs." {:vs/lang true}
+  "Phase 20 gate tests for veil.app.tabs."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.app.tabs :as tabs]))
 

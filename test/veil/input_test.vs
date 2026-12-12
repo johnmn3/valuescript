@@ -1,4 +1,4 @@
-(ns veil.input-test {:vs/lang true}
+(ns veil.input-test
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.changeset :as cs]

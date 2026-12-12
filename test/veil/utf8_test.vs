@@ -2,7 +2,7 @@
   "Veil on the current runtime: offsets count UTF-8 bytes, so a step that
    must be one character wide — cursor left/right, backspace, delete, and
    the column a vertical move keeps — goes by character boundaries. ASCII
-   text moves exactly as before (commands_test)." {:vs/lang true}
+   text moves exactly as before (commands_test)."
   (:require [clojure.test :refer [deftest is]]
             [veil.text :as t]
             [veil.selection :as sel]

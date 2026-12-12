@@ -1,7 +1,7 @@
 (ns veil.text-render-test
   "veil.text-render: an editor view drawn as a terminal frame — a line's cells (tabs, control bytes, wide and
    combining characters, a byte that starts no character), clipping at both edges, the gutter and the status line,
-   the cursor's cell, scrolling that follows the cursor, the selection, and the bytes of a paint and a repaint." {:vs/lang true}
+   the cursor's cell, scrolling that follows the cursor, the selection, and the bytes of a paint and a repaint."
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [veil.text :as t]
@@ -38,13 +38,13 @@
   (is (= [[0 0 "a" 1] [1 1 "b" 1]] (tr/line-cells "ab" 4)))
   (is (= [[0 0 "a" 1] [1 1 "   " 3] [2 4 "b" 1]] (tr/line-cells "a\tb" 4)) "a tab runs to the next stop")
   (is (= [[0 0 "    " 4] [1 4 "    " 4]] (tr/line-cells "\t\t" 4)))
-  (is (= [[0 0 "^A" 2] [1 2 "^?" 2]] (tr/line-cells (bytes (byte 1) (byte 127)) 4)) "control bytes as ^X")
+  (is (= [[0 0 "^A" 2] [1 2 "^?" 2]] (tr/line-cells (bytes (vs.core/byte 1) (vs.core/byte 127)) 4)) "control bytes as ^X")
   (is (= [[0 0 "é" 1] [2 1 "x" 1]] (tr/line-cells "éx" 4)) "offsets count bytes, columns count cells")
   (is (= [[0 0 "😀" 2] [4 2 "a" 1]] (tr/line-cells "😀a" 4)) "a wide character takes two cells")
-  (is (= [[0 0 "e" 1] [1 1 (bytes (byte 0xCC) (byte 0x81)) 0] [3 1 "x" 1]]
-         (tr/line-cells (bytes "e" (byte 0xCC) (byte 0x81) "x") 4))
+  (is (= [[0 0 "e" 1] [1 1 (bytes (vs.core/byte 0xCC) (vs.core/byte 0x81)) 0] [3 1 "x" 1]]
+         (tr/line-cells (bytes "e" (vs.core/byte 0xCC) (vs.core/byte 0x81) "x") 4))
       "a combining mark takes none")
-  (is (= [[0 0 tr/replacement-char 1] [1 1 "a" 1]] (tr/line-cells (bytes (byte 0xFF) "a") 4))
+  (is (= [[0 0 tr/replacement-char 1] [1 1 "a" 1]] (tr/line-cells (bytes (vs.core/byte 0xFF) "a") 4))
       "a byte that starts no character is U+FFFD, one byte")
   (is (= [] (tr/line-cells "" 4))))
 
@@ -67,8 +67,8 @@
     (is (= " cd" (tr/clip cells 3 6)) "a wide character cut by the left edge is a space")
     (is (= "ab " (tr/clip cells 0 3)) "and by the right edge")
     (is (= "" (tr/clip cells 2 2))))
-  (let [cells (tr/line-cells (bytes "e" (byte 0xCC) (byte 0x81) "x") 4)]
-    (is (= (bytes "e" (byte 0xCC) (byte 0x81) "x") (tr/clip cells 0 2)) "a combining mark goes with its character")
+  (let [cells (tr/line-cells (bytes "e" (vs.core/byte 0xCC) (vs.core/byte 0x81) "x") 4)]
+    (is (= (bytes "e" (vs.core/byte 0xCC) (vs.core/byte 0x81) "x") (tr/clip cells 0 2)) "a combining mark goes with its character")
     (is (= "x" (tr/clip cells 1 2)) "and is dropped with it"))
   (is (= "ab" (tr/fit "abc" 2)))
   (is (= "ab  " (tr/fit "ab" 4))))
@@ -76,9 +76,9 @@
 (def tricky-lines
   "lines whose cells are not their bytes: tabs at every phase, control bytes, a wide character at each edge, combining
    marks, a C1 control, a byte that starts no character, one cut short"
-  ["" "plain ascii" "a\tb\t\tc" "\tx" (bytes "a" (byte 1) "b" (byte 127)) "ab😀cd" "😀" "宽字符 x 字"
-   (bytes "e" (byte 0xCC) (byte 0x81) "x" (byte 0xCC) (byte 0x81)) (bytes (byte 0xCC) (byte 0x81) "lead")
-   (bytes "c1 " (byte 0xC2) (byte 0x85) " x") (bytes (byte 0xFF) "a" (byte 0xC3)) "é\t😀\tz"])
+  ["" "plain ascii" "a\tb\t\tc" "\tx" (bytes "a" (vs.core/byte 1) "b" (vs.core/byte 127)) "ab😀cd" "😀" "宽字符 x 字"
+   (bytes "e" (vs.core/byte 0xCC) (vs.core/byte 0x81) "x" (vs.core/byte 0xCC) (vs.core/byte 0x81)) (bytes (vs.core/byte 0xCC) (vs.core/byte 0x81) "lead")
+   (bytes "c1 " (vs.core/byte 0xC2) (vs.core/byte 0x85) " x") (bytes (vs.core/byte 0xFF) "a" (vs.core/byte 0xC3)) "é\t😀\tz"])
 
 (defn streamed-mismatches
   "every answer of text-col, text-width and text-clip for text at tab width tw that differs from its cells
@@ -86,7 +86,7 @@
   [text tw]
   (let [cells (tr/line-cells text tw)
         w (tr/cells-width cells)
-        n (count text)
+        n (vs.core/byte-count text)
         out (if (= w (tr/text-width text tw)) [] [[:width tw (tr/text-width text tw) w]])
         out (loop [off 0 out out]
               (if (> off (inc n))
@@ -145,7 +145,7 @@
     (is (str/includes? (tr/row-text f 3) "Ln 2, Col 4") "the status line counts characters")))
 
 (deftest tabs-and-control-bytes-on-screen
-  (let [f (tr/frame (at (tview (bytes "a\tb" (byte 7)) 3) 3) 3 16 {:tab-width 4})]
+  (let [f (tr/frame (at (tview (bytes "a\tb" (vs.core/byte 7)) 3) 3) 3 16 {:tab-width 4})]
     (is (= "  1 a   b^G     " (tr/row-text f 0)))
     (is (= [0 9] (:cursor f)) "the cursor before ^G: after a, the tab's three cells and b")))
 
@@ -161,8 +161,8 @@
         down (tr/follow (at view (line-from view 40)) 6 30 {})
         f (tr/frame down 6 30 {})]
     (is (= 36 (tr/top-line down)) "line 40 is the last of 5 text rows: 36 to 40")
-    (is (= " 36 line 36" (subs (tr/row-text f 0) 0 11)))
-    (is (= " 40 line 40" (subs (tr/row-text f 4) 0 11)))
+    (is (= " 36 line 36" (vs.core/byte-subs (tr/row-text f 0) 0 11)))
+    (is (= " 40 line 40" (vs.core/byte-subs (tr/row-text f 4) 0 11)))
     (is (= [4 4] (:cursor f)))
     (is (= 36 (tr/top-line (tr/follow down 6 30 {}))) "a cursor on screen scrolls nothing")
     (let [up (tr/follow (at down (line-from down 10)) 6 30 {})]

@@ -27,7 +27,7 @@
 (defn estimate-height
   "Estimate pixel height for n lines."
   [oracle n]
-  (* n (:line-height oracle)))
+  (* (double n) (:line-height oracle)))
 
 ;; ── HeightMap nodes ────────────────────────────────────────────────
 ;; Two types: :hm-gap (unrendered, estimated) and :hm-block (rendered, measured)

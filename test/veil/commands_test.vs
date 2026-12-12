@@ -1,5 +1,5 @@
 (ns veil.commands-test
-  "Phase 8 gate tests for veil.commands — editing + history." {:vs/lang true}
+  "Phase 8 gate tests for veil.commands — editing + history."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]

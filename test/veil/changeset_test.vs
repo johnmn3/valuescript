@@ -1,5 +1,5 @@
 (ns veil.changeset-test
-  "Phase 1 gate tests for veil.changeset." {:vs/lang true}
+  "Phase 1 gate tests for veil.changeset."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]))
