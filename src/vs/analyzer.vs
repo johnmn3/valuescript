@@ -8342,6 +8342,14 @@
 ;;     fn's fn positions by its name), am-dissoc-arm (no body), mmap/ spellings (as i32).
 ;;     A comparator, a key's -equiv and its -hash are assumed pure (Clojure's contract; the type system does not check
 ;;     it): a lookup that calls one is a read, and unit 4 charges a comparator where it is handed to the root.
+;; The sixteenth batch, from r25's ranks 150-299: 1 — hash-map-count, __vs-amCount (ground row k7cnt, as count),
+;;     hash-map-has-arm, set-has-arm (ground row k7kp, as contains?), num-int, num-double, num-zero?, num-neg?,
+;;     num-quot (their prog:vs.core/num-…/n exports, as int, double, zero?, neg?, quot), rt-class-block-size,
+;;     rt-xnum?, rt-ratio?, rt-bigdec?, rt-vecform?, rt-state-acc-has?, rt-xf-argn, rt-kw-of, rt-kw-find (as
+;;     keyword) · 6 — rt-text-subs3 (as subs) · 7 — num-rand (as rand) · 12 — rt-stream-kind (the stream's slot 0).
+;;     Not rows: rt-get-door (its third argument can be the answer, and class 2 joins a default only by name),
+;;     rt-seal-eq and rt-str-all (not read through), rt-meta-carry, rt-untyped, rt-atom-meta, rt-thread-base,
+;;     the allocator's state, the var table, the binding stack, rt-try3, rt-reduce-str/-list, rt-map-reduce-kv.
 ;; Not rows, as a body that can run program code is not: rt-str1 and rt-write ($pstr1 / $vsprintx reach $cv_prstr,
 ;; which calls the program's pr-str closure), rt-items ($pitems answers its argument, realizes a lazy seq, or calls
 ;; the " vs-jseq" hook); and rt-var-set! (the var table, as rt-var-find).
@@ -8444,6 +8452,15 @@
     (= nm "vs.core/rt-mfn-new") 5
     (or (= nm "vs.core/rt-kw-str") (= nm "vs.core/rt-text-subs2") (= nm "vs.core/rt-strleaf")) 6
     (= nm "vs.core/rt-thread-id") 7
+    (or (= nm "vs.core/hash-map-count") (= nm "vs.core/__vs-amCount") (= nm "vs.core/hash-map-has-arm")
+        (= nm "vs.core/set-has-arm") (= nm "vs.core/num-int") (= nm "vs.core/num-double") (= nm "vs.core/num-zero?")
+        (= nm "vs.core/num-neg?") (= nm "vs.core/num-quot") (= nm "vs.core/rt-class-block-size")
+        (= nm "vs.core/rt-xnum?") (= nm "vs.core/rt-ratio?") (= nm "vs.core/rt-bigdec?") (= nm "vs.core/rt-vecform?")
+        (= nm "vs.core/rt-state-acc-has?") (= nm "vs.core/rt-xf-argn") (= nm "vs.core/rt-kw-of")
+        (= nm "vs.core/rt-kw-find")) 1
+    (= nm "vs.core/rt-text-subs3") 6
+    (= nm "vs.core/num-rand") 7
+    (= nm "vs.core/rt-stream-kind") 12
     (or (= nm "vs.core/rt-accvec") (= nm "vs.core/rt-seq-from") (= nm "vs.core/rt-lix") (= nm "vs.core/rt-acclist")
         (= nm "vs.core/rt-map-entry")) 3
     (or (= nm "form-nth") (= nm "js-nth") (= nm "polymorphic-nth") (= nm "vs.form-runtime/formNth")
