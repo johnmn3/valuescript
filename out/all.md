@@ -35,3 +35,19 @@
   constraints, eval, redef for rc 134). Your first bin/vs launch on the new pair fetches the pinned pack: no compile.
 - Hold for the next move (the universe re-mint): units 1, 2, 5, N — any probe pair whose harvest includes jit_wasm.vs.
   Merging main now is fine; linking is not.
+
+## 1:15 AM ET 2026-12-12 · the re-stamp landing's change list, frozen (rule 22)
+Measured on a scratch worktree of main: a harvest of the thirteen corpus files by the shipped pair 95a011ef changes
+1,064 records; one truly diverges (vs.jit-wasm/ir-node-shapes: THE VECTOR LITERAL IN ONE CALL, fa36717496f, landed
+after the builder of record fcd4192b was built), and that one mark makes all 1,064 stale. The records check picked
+the builder of record by most minters, and a harvest keeps a byte-equal record's old minter, so a builder whose
+emitter changed by design could never become it. The landing:
+1. records.vs: the builder of record is the builder the most records NAME (minter or cutoff) — 24226dc6ad5 on
+   claude/brave-babbage-fnyrq0. Verified: main's check unchanged (stale 0, builder of record fcd4192b).
+2. The corpus: the thirteen files harvested with --restamp of the 2,831 records the first harvest left uncompiled
+   (running now, scratch tree).
+3. The library family: eve-mint over toolchain/eve-closure.txt (149 sources; 7,896 records) by 95a011ef, provenance
+   carried.
+4. The check: stale 0 with every record naming 95a011ef.
+5. Land; the front seed (records.vs is a front source); both packs; main.
+Units 1, 2, 5, N: still hold your links until main carries this.
