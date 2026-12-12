@@ -731,3 +731,28 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - to measure on the probe pair: whether a namespace's def set lasts across a session's requests (it decides whether
   a REPL redefinition keeps the eager statement, so a watch added between the two defs sees the second).
 - running: nothing. blocked: nothing; L1 and L2 wait on main. needs from C: nothing.
+
+## 7:35 AM ET · ts/unit-n-n4 @ e0a8649b4
+- moved: A (analyzer) and B (emitter) committed as e0a8649b4, tier 1 GREEN.
+  - Not run yet: these are forms other code is compiled from, so they need a probe pair (procedure.md §1 step 3).
+  - The pair waits for D and E, so it is one build (rule 22).
+- blocked: D/E's design. This was read from source, not measured. E has nothing to look up for 0x01"mt"+name today:
+  - fn_fi (program_runtime.vs:29390) reads the image's sealed symbol table: pair members, overrides, ground rows. A
+    user program's defs are not in it.
+  - A program link reaches a def by name only through lk_trampfill's arms (boot.vs:4381), built for leaves the
+    program's records already reference. A name core.vs builds at run time is in no record.
+  - In THE SESSION, a pending def is installed only when a request's records name it (ses_nmatch, boot.vs:15741), and
+    pair code reaches an installed def only through its Var (analyzer.vs ses-defn-store's note).
+- needs from C, one choice:
+  - (a) register at load (my recommendation). The link's export walk and the session's record load see `$meta` and
+    add a load entry. At _start or load, the driver calls it and puts the text leaf in the var registry under 0x01"mt"
+    + name (vars/vr-set, as masplit puts 0x01"va" + name). E is a row that reads that key, or nil; prog-h-var-meta parses
+    the text when asked. Cost: one call and one registry write per lazy def at load. No module, no compile step.
+  - (b) a sealed-table row. The link reads `$meta`'s leaf without calling it and writes a new row kind (name → leaf)
+    into the image's symbol table; the session install writes the same into the running image. E reads it by binary
+    search, as fn_fi does. No load-time work, but it changes the table format (docs/abi.md) and the session install.
+  - L2 rows under (a): boot.vs export walk and a _start entry kind; the session's record load; one program_runtime row;
+    core.vs prog-h-var-meta.
+- also found: masplit copies a multi-arity def's meta slot to each arm's def, so each arm's module carries `$meta`.
+  D registers only a public name (not 0x01-led).
+- running: nothing.
