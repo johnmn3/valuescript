@@ -1525,3 +1525,45 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
   (`.work/n2/build-link-p1.log`), from 8:13:52 PM ET. Its stale set (8:21:28 PM ET) is the one `--plan` read before the
   merge: 112 records in 7 files (corpus `analyzer.vs` 7, `core.vs` 26, `jit_wasm.vs` 38, `macros.vs` 3,
   `wasm/backend.vs` 17; kernel `boot.vs` 3, `program_runtime.vs` 18) — the merge added none.
+- **The build is RED: the harvest session runs out of its 2 GiB slab in `analyzer.vs`.** The failing command, on
+  `45982a3f0` (pair `f4717ea8c7e38ecb`, its dev image `valuescript-dev.wasm`): `bin/vs build --link
+  /home/user/un-work/p1`. Its harvest (`.work/vs-build/harvest.err`):
+  `START {"fresh": 1791, "stale": 1040, "builtin": 9, …}` then `session ended during load 5 (rc=70)`, at 8:36:22 PM
+  ET. The harvest is one session for every stale corpus file (`src/vs/toolchain/session.vs` `harvest-requests`: per
+  file an `eval` of its ns form and a `load` of the whole file, then one `dump`), here `macros.vs` (load 3),
+  `analyzer.vs` (load 5), `core.vs`, `jit_wasm.vs`, `wasm/backend.vs`. Load 5 stopped after its form 2557 (the Var
+  store of `bind-entry-key`, `analyzer.vs:19740`, top-level form 1,347 of the file's 1,667), with no E row and no
+  out-of-memory line (`session.err` ends in `W` rows).
+  - **Measured cause.** The session rows' page count (the V row's and the P row's `(wasm/memory-size)`,
+    `boot.vs:15483` and `:15512`): 1,729 after `inst`, 1,969 → 6,385 over `macros.vs` (647 top-level forms), 7,457 at
+    `analyzer.vs`'s first form, **32,753 after form 2557**. The image's memory is `initial=263 max=32768`
+    (`wasm-objdump -x -j Memory src/vs/kernel/wasm/valuescript-dev.wasm`), the 2 GiB ceiling of
+    `docs/architecture.md` ("slab offsets are signed i32, so the ceiling cannot rise"). Each of the last eight
+    definitions with its Var store added exactly 16 pages (32,641, 32,657, … 32,753), so the next needed page 32,769.
+    The growth is steady from the file's first form: 848–1,296 pages every 100 session forms, with no step where the
+    new `vs-analyze-list` (form 822) or `vs-analyze` (form 2022) loaded. So it is the session keeping each form's
+    compile (`docs/architecture.md`: the run's scope "keeps what it reads … and never lets go"), not a defect of this
+    pair's analyzer.
+  - **Retracted while measuring:** I first took the 16 pages for THE SESSION's per-definition cache, kept on after a
+    file's first defn since `ef85e5f0046`. `ses_put` (`boot.vs:15190–15228`) keeps a copy of the source bytes and a
+    small dependency table per definition, not 1 MiB. Whether the session kept less per form before that fix is not
+    measured.
+  - **Per-file sessions do not fix it** (a projection, not run): `analyzer.vs`'s 1,347 forms took 25,296 pages, so its
+    1,667 project to about 31,300, plus about 2,000 for `inst` and the ns form: about 33,300 pages, over 32,768 by
+    itself. `records/write` deletes the records of every form of a file that its load did not produce
+    (`records.vs:2287–2296`), so one file cannot be split across sessions without a writer change; the partitioned
+    mint plans one task a file too ("a split cannot merge yet", `docs/build-as-library.md:538–548`).
+  - **Not fixed here, and why:** the session's memory per form is the kernel's and the compiler's (THE SESSION runs
+    in the shipped pair's dev image, so a change there reaches the harvest only through a landing), and the other
+    route (a harvest that splits a file across sessions) is a change to the records writer and the harvest. Both are
+    the build's owner's. Reported to the coordinator with this entry.
+  - The rest of the build, before the stop: the kernel leg finished `boot.vs` (`KERNEL-CENSUS … defns 493 · written
+    493 · refused 0 · failed 0`, `KERNEL-ENCODE-PARITY: 493/493 equal`, `KERNEL-RECORDS: vs.kernel.wasm.boot 493
+    defns`) and was in `program_runtime.vs` when the job stopped. The job was stopped at 8:43:52 PM ET by this
+    session's 30-minute limit on a background command, a limit I did not raise: a miss, charged here. It changed
+    nothing, because the harvest had died 7½ minutes earlier and the build would have ended `FAILED`. Its boot records
+    (570 changed files, 2 new directories) were not committed: a records tree is committed after the check reads it
+    clean. They were saved under the scratchpad and the tree restored to `45982a3f0`'s records.
+- **CORRECTION of "What the pair must show" item 3 above** (and the pair 1 / pair 2 lines that spell it the same
+  way): the board's command is `bin/vs bench --prog test/perf/scoreboard/num_rows.clj --ns perfc.num-rows` (§2.7,
+  `test/perf/scoreboard/scoreboard.vs:211–213`).
