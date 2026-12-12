@@ -1482,11 +1482,22 @@
                 t (str/trim (or (:out r) ""))]
             (when (and (= 0 (:exit r)) (>= (.-length t) 16)) (.slice t 0 16))))))
 
+;; THE DIRECT DEV IMAGE (2026-12-11, eve.db.ds lane): VS_DEV_IMAGE_POLICY=direct links THE SESSION's dev image under
+;; link-stream!'s "direct" policy — the probe and landing pair's — instead of "redef", into its own cache directory
+;; (<key>-direct). MEASURED before (probe1, the eve.db.ds prelude through THE SESSION on dev image 8bb8317a73e4a3e6-
+;; 28469c94ce176bc6, 90 gdb samples): every compiler-to-compiler call went DIRECT/redef-<n> -> leg:redef-var ->
+;; vars/vr-find-str (20% of samples at the leaf), ~0.3 s a form, the 1,057-form prelude past 300 s. The redef policy
+;; is what lets a session request REDEFINE a compiler fn and reach its linked callers; a session that loads programs
+;; (eve) redefines none, so it takes the direct image. Default unchanged (redef).
+(defn dev-image-policy [ctx] (if (= (env ctx "VS_DEV_IMAGE_POLICY") "direct") "direct" "redef"))
+(defn- dev-image-suffix [ctx] (if (= (dev-image-policy ctx) "direct") "-direct" ""))
+
 (defn session-image-box
   "This box's dev image directory, as the bash names it: <cache>/vs-hosts/dev-image/<the artifact's sha16>-<the records
    tree's id16, or norev>."
   [ctx]
-  (str (cache-home ctx) "/vs-hosts/dev-image/" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
+  (str (cache-home ctx) "/vs-hosts/dev-image/" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")
+       (dev-image-suffix ctx)))
 
 (defn- landed-image
   "the dev image landed beside the pair, <pair dir>/valuescript-dev.wasm with its .symtab — only when its sidecar
@@ -1509,7 +1520,7 @@
    with its .symtab. nil when there is none. Not made here: an absent one is linked once by session-image-link!."
   [ctx]
   (or (env ctx "VS_CLI_SESSION_IMAGE")
-      (landed-image ctx)
+      (when (= (dev-image-policy ctx) "redef") (landed-image ctx))   ; the landed image is the :redef one
       (let [c (session-image-box ctx)]
         (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
 
@@ -1523,7 +1534,8 @@
                   :sha (fn [p] (file-sha ctx p))
                   :valid (fn [m] (native-build! ctx m))
                   :log (fn [s] (errln! ctx s))
-                  :now (:now ctx)}
+                  :now (:now ctx)
+                  :policy (dev-image-policy ctx)}
                  (:vsroot ctx) (session-image-box ctx)))
 
 (defn session-image-id
@@ -1535,10 +1547,10 @@
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
     (str "image:" v ":" (.slice (file-sha ctx v) 0 16))
-    (let [d (landed-image ctx)]
+    (let [d (when (= (dev-image-policy ctx) "redef") (landed-image ctx))]
       (if d
         (str "landed:" (.slice (file-sha ctx d) 0 16))
-        (str "dev:" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) ""))))))
+        (str "dev:" (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "") (dev-image-suffix ctx))))))
 
 (defn session-route?
   "session_route: does this compile take THE SESSION — VS_CLI_COMPILE=windowed never; VS_CLI_HOST=embed with

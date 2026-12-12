@@ -219,7 +219,8 @@
           (fs/write-file (str w "/link.out") o)
           (fs/append-file logf (str (str/trimr o) "\n"))
           (fs/write-file (str w "/stream.done") "1\n")))
-      (link-stream! (assoc ops :resume true) vsroot root lw stream "redef")
+      ;; :policy "direct" (build.vs THE DIRECT DEV IMAGE): the same records under the probe pair's policy
+      (link-stream! (assoc ops :resume true) vsroot root lw stream (if (= (:policy ops) "direct") "direct" "redef"))
       ;; ── into the cache, whole ──
       (let [tmp (str c "." (fs/unique))]
         (fs/mkdirs (fs/dirname c))
