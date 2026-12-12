@@ -214,7 +214,7 @@
           (= 37 (.charCodeAt s k))
             (let [[bs j] (loop [j k acc []]
                            (if (and (< (+ j 2) n) (= 37 (.charCodeAt s j)))
-                             (recur (+ j 3) (conj acc (byte (+ (* 16 (hexv (.charCodeAt s (inc j))))
+                             (recur (+ j 3) (conj acc (vs.core/byte (+ (* 16 (hexv (.charCodeAt s (inc j))))
                                                                 (hexv (.charCodeAt s (+ j 2)))))))
                              [(apply bytes acc) j]))]
               (if (= j k)
