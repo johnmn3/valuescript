@@ -1,7 +1,7 @@
 (ns js.Number
   "js.Number — JavaScript's Number and Number.prototype (CLJSJ; docs/cljs-compat/design.md §5). A number here is a
    double, as JavaScript's, and prints as JavaScript prints it; toFixed / toPrecision / toString(radix) format it
-   in .vs." {:vs/lang true}
+   in .vs."
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
@@ -14,7 +14,7 @@
     (loop [n n acc ()]
       (if (< n 1)
         (apply str acc)
-        (let [q (j/js-floor (/ n 10)) d (int (- n (* q 10)))]
+        (let [q (j/js-floor (/ n 10.0)) d (int (- n (* q 10)))]
           (recur q (cons (subs "0123456789" d (inc d)) acc)))))))
 
 (defn to-fixed
@@ -27,35 +27,35 @@
         :else
         (let [neg? (< x 0)
               ax (if neg? (- 0 x) x)
-              scale (loop [s 1 i 0] (if (< i k) (recur (* s 10) (inc i)) s))
+              scale (loop [s 1.0 i 0] (if (< i k) (recur (* s 10) (inc i)) s))
               n (j/js-floor (+ (* ax scale) 0.5))
               ds (digits-of n)
               ds (if (<= (count ds) k) (str (apply str (repeat (- (inc k) (count ds)) "0")) ds) ds)
               ip (subs ds 0 (- (count ds) k))
               fp (subs ds (- (count ds) k))
-              body (if (= k 0) ip (str ip "." fp))]
+              body (if (zero? k) ip (str ip "." fp))]
           (if (and neg? (> n 0)) (str "-" body) body))))
 
 (defn to-radix
   "Number.prototype.toString(radix) of an integer (a fraction keeps base 10 — recorded)"
   [x radix]
-  (if (or (nil? radix) (= radix 10) (not (= x (j/js-floor x))))
+  (if (or (nil? radix) (== radix 10) (not (== x (j/js-floor x))))
     (str x)
     (let [neg? (< x 0) n (if neg? (- 0 x) x)
-          s (if (= n 0) "0"
+          s (if (zero? n) "0"
                 (loop [n n acc ()]
                   (if (< n 1) (apply str acc)
-                      (let [q (j/js-floor (/ n radix)) d (int (- n (* q radix)))]
+                      (let [q (j/js-floor (/ n (double radix))) d (int (- n (* q radix)))]
                         (recur q (cons (subs "0123456789abcdefghijklmnopqrstuvwxyz" d (inc d)) acc))))))]
       (if neg? (str "-" s) s))))
 
 (defn to-precision
   "Number.prototype.toPrecision: `p` significant digits (fixed notation; an exponent form is not produced — recorded)"
   [x p]
-  (if (or (nil? p) (j/nan? x) (= x 0)) (str x)
-      (let [ax (if (< x 0) (- 0 x) x)
+  (if (or (nil? p) (j/nan? x) (zero? x)) (str x)
+      (let [ax (double (if (< x 0) (- 0 x) x))
             mag (loop [m 0 v ax] (cond (>= v 10) (recur (inc m) (/ v 10)) (< v 1) (recur (dec m) (* v 10)) :else m))
-            k (max 0 (- (dec p) mag))]
+            k (max 0 (- (dec (long p)) mag))]
         (to-fixed x k))))
 
 (def proto-methods
@@ -68,7 +68,7 @@
 (j/register-class! "js.Number" {:super "js.Object" :methods proto-methods})
 (j/register-class! "js.Boolean" {:super "js.Object" :methods {"toString" (fn [b] (if b "true" "false")) "valueOf" (fn [b] b)}})
 
-(defn integer-value? [x] (and (number? x) (not (j/nan? x)) (not (= x j/infinity)) (not (= x (- 0 j/infinity))) (= x (j/js-floor x))))
+(defn integer-value? [x] (and (number? x) (not (j/nan? x)) (not (= x j/infinity)) (not (= x (- 0 j/infinity))) (== x (j/js-floor x))))
 
 (def ctor
   (j/register-global! "Number"

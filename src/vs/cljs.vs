@@ -672,6 +672,12 @@
     x
     (let [t (quot x 1)] (if (and (< x 0) (not (= t x))) (- t 1) t))))
 
+(defn strict-eq?
+  "JavaScript's ===: two numbers by value whatever their categories (1 and 1.0 equal, NaN equal to nothing), anything
+   else by ="
+  [x y]
+  (if (and (number? x) (number? y)) (== x y) (= x y)))
+
 (defn js-truthy?
   "JavaScript's truthiness: false, 0, NaN, \"\", null and undefined are false (a callback's answer to filter, some,
    every, find …)"
