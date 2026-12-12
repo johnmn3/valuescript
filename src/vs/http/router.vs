@@ -32,7 +32,7 @@
    compiled entries as metadata (:vs.http.router/compiled) for
    reverse-route.
 
-   THREAD SAFETY: no module-level mutable state." {:vs/lang true}
+   THREAD SAFETY: no module-level mutable state."
   (:require [clojure.string :as str]))
 
 (def ^:private -methods [:get :post :put :delete :patch :head :options])
@@ -142,7 +142,7 @@
    a number or nil returns a stray number for the nil.)"
   [v]
   (let [s     (str v)
-        n     (count s)
+        n     (vs.core/byte-count s)
         start (loop [i 0] (if (and (< i n) (let [b (-byte s i)] (or (= b 32) (and (>= b 9) (<= b 13))))) (recur (inc i)) i))
         sign  (when (< start n) (-byte s start))
         from  (if (or (= sign 45) (= sign 43)) (inc start) start)
@@ -155,7 +155,7 @@
   "36 characters of hex digits and dashes (^[0-9a-fA-F-]{36}$)."
   [v]
   (let [s (str v)]
-    (and (= 36 (count s))
+    (and (= 36 (vs.core/byte-count s))
          (every? (fn [i] (let [b (-byte s i)]
                            (or (and (>= b 48) (<= b 57)) (and (>= b 97) (<= b 102))
                                (and (>= b 65) (<= b 70)) (= b 45))))
