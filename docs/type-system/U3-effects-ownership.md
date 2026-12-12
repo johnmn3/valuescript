@@ -554,6 +554,44 @@ Measured (r28, 4:37:17–4:45:03 AM ET, 466 s; receipt §36): **270 passed, 1 fa
 (753 names). A first run under the slice instrument `eo7.vs` stopped at the 30-minute limit of a background task
 (its slices cost about the square of their rank, each); `eo8.vs` ranks once per scan, and the re-run took 466 s.
 
+**Amended 2026-12-12, 4:50 AM ET, before the source edit** (step 2; source and one class rule): the fix of r28's
+failed pin, and a nineteenth batch, the roster's last: 25 rows from r28's ranks 520–752, so the roster has 378.
+- **The fix.** `eo-hof-fn-at?` names `vs.core/rt-fobj-cst` beside `constantly`: none of its arguments is a fn it
+  calls. It is the roster's only class 9 or 11 row. Expected: the pin `fc` / `fc0` passes; `fc` reads `effect 1
+  alloc` · `own 1 s -> fresh`. core.vs's one call is in `prog--constantly--1` (core.vs:9376), whose row changes the
+  same way. The fix moves no unknown-call count; whether it moves the `any`, "pure" or "top" columns is not
+  predicted, and the check measures it.
+- **The batch** (program_runtime.vs, each called once in core.vs).
+  - 1 — `num-bigint` (:4344, as `bigint`), `num-byte` (:4336), `num-ubyte` (:4340), `num-ushort` (:4339),
+    `num-uint` (:4338), `num-ulong` (:4337), `num-numerator` (:4347), `num-denominator` (:4348), `num-mod` (:4324,
+    as `mod`), `rt-litkind` (:3500, a literal's kind as a number), `rt-f32` (:25317, a number rounded to binary32),
+    `rt-kwblk?` (:33594), `rt-form?` (:33598), `rt-stream?` (:92189), `rt-mix-coll-hash` (:91902),
+    `rt-hash-combine` (:91904), `rt-sorted-compare` (:91926, the root's comparator called on two keys: a comparison
+    is a read, §31), `rt-sorted-seek` (:91931, an index from the comparator's walk: a read), `rt-kw-text` (:33597,
+    the keyword of a keyword's text, as `keyword`), `rt-extcid-sha-off` (:33351, a constant), `rt-xlit` (:3064),
+    `rt-pint` (:33627, as `parse-long`).
+  - 2 — `rt-bigf-bign` (:3510, a load from its argument: a part of it).
+  - 6 — `rt-bin-str` (:94760, a new string from a binary's bytes; a non-binary throws a cast error, which no class 6
+    row labels, as `subs`'s is not: class 6 labels `alloc` alone), `rt-rgxl` (:33625, a new literal).
+- Not rows, read: the allocator's and the tally's own (`rt-kstat-*`, `rt-alloc-*`, the epoch, sweep, region, side,
+  floor, hold and `eek` ops); the var and namespace tables (`rt-var-of`, `rt-var-dynamic!`, `rt-var-set-binding!`,
+  `rt-var-cas-root!`, `rt-ns-find`, `rt-roster`, `rt-core-var?`); `rt-try1` (a caught call); the swap helpers and
+  `rt-atom-cas-meta!` (a CAS); `rt-clo-mk0`…`rt-clo-mk4`, `rt-bfn-new` (they build fns over program code at
+  positions no class reads); `rt-volatile-new-meta`; `rt-mfn-methods`; `rt-ptab-put!`; `rt-write-line` (program
+  code, as `rt-write`); `rt-defer-seal!`, `rt-strleaf-done` (seal their argument in place); `rt-child-image`;
+  `rt-unit-end-hold`; the regex matcher's rows; `rt-str-cidx`, `rt-scat-int` (not read through); `rt-struct-with`;
+  `rt-transient-persist`; `rt-hash-ordered` (through `pitems`, as `rt-hash-unordered`); the interop, host and mmap
+  spellings (`fd-read`, `read-form-text`, `nanoTime`, `replace`, `aset`, `fd-filestat`, `file-size`, `reserve!`,
+  `f32`, `f32!`, `f64`, `f64!`); and core's forward references.
+- Expected before the run:
+  - core.vs: 1 each, 25, so 3,133 → 3,108 or lower.
+  - macros.vs spells `vs.core/rt-litkind` once (`f6-long-lit`, no loop): 136 → 135.
+  - analyzer.vs spells `vs.core/rt-litkind` twice (`num-literal-node`, `quote-num-kind`) and `vs.core/rt-bigf-bign`
+    once (`num-literal-node`), none in a loop: 4,347 → 4,344.
+  - reader.vs spells `vs.core/rt-kw-text` once (`keyword-ns`, no loop): 119 → 118.
+  - Three new pins (99 in the roster's deftest): `num-mod` as `mod`, `rt-pint` as `parse-long`, `rt-kw-text` as
+    `keyword`. With the fix, **274 passed, 0 failed**.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
