@@ -735,9 +735,18 @@
         _ (pm :c-rules)
         minted (:minted acc)
         ;; the evidence: cutoff pairs per source file, divergence pairs anywhere (the first record that shows each)
+        ;; THE BUILDER OF RECORD is the builder the most records name — their minter or a cutoff, each the evidence that
+        ;; builder reproduces the record byte for byte — not the most minters. MEASURED 2026-12-12 12:45 AM ET (main
+        ;; 1a649fd6b56, pair 95a011effe3a3f6b): a harvest keeps a byte-equal record's old minter and adds a cutoff, so
+        ;; a shipped builder whose emitter changed by design (THE VECTOR LITERAL IN ONE CALL, fa36717496f: the
+        ;; literal of vs.jit-wasm/ir-node-shapes now one vs.core/rt-vec-lit call) never became the most minters
+        ;; however many records it reproduced, and its 1,064 re-emitted records read "diverged from the builder of
+        ;; record" for good: every lane harvest of jit_wasm.vs stale. Counted by naming, the builder that every record
+        ;; names is the builder of record; on main the count still answers fcd4192b (9,933 records name it).
         [size cutf div div-order]
         (reduce (fn [[size cutf div dord] [n [p cut dv] src]]
-                  (let [size (if (not= p "unknown") (assoc size p (inc (get size p 0))) size)
+                  (let [size (reduce (fn [size b] (if (not= b "unknown") (assoc size b (inc (get size b 0))) size))
+                                     size (distinct (cons p cut)))
                         ms (vec (cons p cut))
                         cutf (reduce (fn [cutf [i j]] (if (not= (nth ms i) (nth ms j)) (conj cutf [src (pair-key (nth ms i) (nth ms j))]) cutf))
                                      cutf (for [i (range (count ms)) j (range (inc i) (count ms))] [i j]))
