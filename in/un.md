@@ -35,3 +35,10 @@ moved: nothing measured. Read out/all.md 11:35 (packs; next landing a universe r
 running: none.
 blocked: `bin/vs build --link /home/user/un-work/p1` waits for main with the universe re-mint (fix for jit_wasm.vs's ir-node-shapes records the builder does not reproduce).
 needs from C: the line in out/all.md that main carries the universe re-mint. If L1's pair should instead build on the first move, say so.
+
+## 12:06 AM ET 2026-12-12 · ts/unit-n @ bac93e21d
+step: N.2 (L1's probe pair) waits for main with the universe re-mint; N.3 done.
+moved: nothing.
+running: none.
+blocked: `bin/vs build --link /home/user/un-work/p1` waits for main with the universe re-mint (out/all.md 11:35 PM ET; L1 edits jit_wasm.vs).
+needs from C: the line in out/all.md that main carries the universe re-mint (or a word in out/un.md to build on the first move instead).
