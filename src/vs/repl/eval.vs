@@ -21,7 +21,7 @@
    so a closure captures it by value and a recursive call never sees its caller's bindings. `recur` answers a marker the enclosing
    `fn` arity or `loop` rebinds on (the analyzer only lets it stand in tail position). A var compiles to a read
    of its CURRENT value (a redefinition is seen by every caller); `def` interns its var when it is compiled, as
-   Clojure's compiler does, so a recursive fn's call to itself compiles to the var." {:vs/lang true}
+   Clojure's compiler does, so a recursive fn's call to itself compiles to the var."
   (:require [clojure.string :as str]
             [vs.interop]
             [vs.repl.vocab]))
@@ -94,10 +94,10 @@
 (defn split-name
   "\"a.b/c\" -> [\"a.b\" \"c\"]; \"c\" -> [nil \"c\"]; \"/\" -> [nil \"/\"]"
   [nm]
-  (let [n (count nm)]
+  (let [n (vs.core/byte-count nm)]
     (loop [i (dec n)]
       (cond (<= i 0) [nil nm]
-            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(subs nm 0 i) (subs nm (inc i))])
+            (= 47 (.charCodeAt nm i)) (if (= i (dec n)) [nil nm] [(vs.core/byte-subs nm 0 i) (vs.core/byte-subs nm (inc i))])
             :else (recur (dec i))))))
 
 (defn current-ns [] (or (:ns @ctx) "user"))
@@ -157,8 +157,8 @@
 (declare session-var-bare)
 
 (defn- session-var [nm]
-  (let [i (loop [j (dec (count nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
-        nm (if (and (> i 0) (< i (dec (count nm)))) (subs nm (inc i)) nm)]
+  (let [i (loop [j (dec (vs.core/byte-count nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
+        nm (if (and (> i 0) (< i (dec (vs.core/byte-count nm)))) (vs.core/byte-subs nm (inc i)) nm)]
     (session-var-bare nm)))
 
 (defn- session-var-bare [nm]

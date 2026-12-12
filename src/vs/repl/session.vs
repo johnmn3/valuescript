@@ -12,7 +12,7 @@
 
    Sessions are binding sets over ONE runtime (ruling 6): vars, loaded namespaces and namespace aliases are the
    instance's; *ns*, *1 *2 *3 *e are a session's. `require` loads a namespace from source on the classpath —
-   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)." {:vs/lang true}
+   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)."
   (:require [System :as System] [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
@@ -410,16 +410,18 @@
 ;; divisor of an integer quotient is Clojure's ArithmeticException rather than a trap. Since UP1 A2 a user namespace's
 ;; `/ quot rem mod max min` compile to the numeric tower's rows (vs.core/num-div …, the vocabulary's num rows), which
 ;; throw Clojure's ArithmeticException themselves — MEASURED: (quot 1 0) answers "Divide by zero" with no data map —
-;; so these serve an input evaluated in one of the language's namespaces. This file is a user namespace (Clojure's
-;; model), so r-div spells the language's division, a double, as (/ (double x) y).
+;; so these serve an input evaluated in one of the language's namespaces. Since unit N (docs/type-system/
+;; UN-one-number-system.md) every namespace has Clojure's model, the language's own included, so r-div is the direct
+;; call of `/`: two longs divide to a Ratio, (/ 10 4) 5/2 (it was a double, 2.5, while the language's namespaces
+;; carried the marker). A zero divisor is tested with zero?, so 0.0 is one too ((= 0 0.0) is false in this model).
 (defn- div0 [] (throw (ex-info "Divide by zero" {:vs.repl/arithmetic :divide-by-zero})))
 (defn- r-div
-  ([x] (/ 1.0 x))
-  ([x y] (/ (double x) y))
-  ([x y & more] (reduce (fn [a b] (/ (double a) b)) (/ (double x) y) more)))
-(defn- r-quot [x y] (if (= 0 y) (div0) (quot x y)))
-(defn- r-rem [x y] (if (= 0 y) (div0) (rem x y)))
-(defn- r-mod [x y] (if (= 0 y) (div0) (mod x y)))
+  ([x] (/ x))
+  ([x y] (/ x y))
+  ([x y & more] (reduce (fn [a b] (/ a b)) (/ x y) more)))
+(defn- r-quot [x y] (if (zero? y) (div0) (quot x y)))
+(defn- r-rem [x y] (if (zero? y) (div0) (rem x y)))
+(defn- r-mod [x y] (if (zero? y) (div0) (mod x y)))
 (defn- r-max ([x] x) ([x y] (if (> x y) x y)) ([x y & more] (reduce (fn [a b] (if (> a b) a b)) (if (> x y) x y) more)))
 (defn- r-min ([x] x) ([x y] (if (< x y) x y)) ([x y & more] (reduce (fn [a b] (if (< a b) a b)) (if (< x y) x y) more)))
 (defn- r-assoc
