@@ -52,3 +52,27 @@ Written (unbuilt; no probe pair, no link — out/all.md 3:56 and 5:14 AM ET):
   It interns the names with `jw/wasm-intern-str`, as the green `test/vs/wasm/backend_uni_module_test.vs` does.
 
 Checks:
+
+The commit `992879b2c` was pushed before these checks finished, to bank the work. This section belongs to the next
+commit.
+
+- Tier 1 (the pre-commit hook on `992879b2c`): `TIER1: GREEN`.
+- `timeout 1800 scripts/corpus-emit -j 1 --out <scratch>/ce-26 jit_wasm.vs jit/runtime_abi.vs` ran alone,
+  6:13:17–6:16:17 AM ET, on the shipped pair `valuescript.wasm` (sha 95a011effe3a3f6b). Judged from each file's forms
+  table: every form that is not a `declare` reported, 0 trips.
+  - `jit_wasm.vs`: 1415/1474 (168 s). The 59 unreported forms are 59 `declare`s; 0 trips. That is one more reported
+    form than 1d's 1414/1473: `w5-frame-def-set!`, 1417 B. Its three callees are unchanged: `w5-ty-def-set!` 516 B,
+    `w5-unboxed-set!` 926 B, `w5-typed-def-set!` 2493 B.
+  - `jit/runtime_abi.vs`: 190/195 (12 s). The 5 unreported forms are 5 `declare`s; 0 trips. Edited: `def-module-for`
+    4199 B, `wuni-module-for` 997 B.
+  - The tool's DIED verdict on each file (exit 1) is its known `declare` defect, not a form of this commit.
+- The pin's red on the shipped pair: `VS_TEST_DIR=test/xfail/type-system/u2 timeout 300 bin/vs test -v u2_frame_def`,
+  alone, 6:16:17–6:16:44 AM ET.
+  - Result: `WALLED(run: form 87 vs.jit-wasm/w5-unboxed-install!)`, "unresolved callees: 5 in 1 file(s)",
+    `VS-TEST: files=1 pass=0 fail=0 walled=1`.
+  - `timeout 120 bin/vs compile` of the file lists the 5: `w5-unboxed-install!` ×2 (step 6's hook: written, in no
+    pair) and `w5-frame-def-set!` ×3.
+  - The pin stays in `test/xfail/` until a pair carries them.
+- Not run: a probe pair or a link (both held until the re-stamp lands, out/all.md 3:56 AM ET). Unit 1's type table is
+  not written yet (C, out/u2.md 5:35 AM ET), so today the slot facts are 0 and no def has signatures. The live change
+  shows only for `^:unboxed` defs: their (1b) frames now read their own claim, and no other def's.
