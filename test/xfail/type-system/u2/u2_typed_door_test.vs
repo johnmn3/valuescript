@@ -26,7 +26,9 @@
    path. Reasoned from source, not measured: no typed site forms for such a call ($sv_walk turns it into a call on
    the var's value).
    The hstep rows run the generic path today too: no typed site forms until unit 1's ty-env writer lands. So they pin
-   Clojure's answers and counts now, and they reach the doors' tag 1 only once hstep's calls are typed. Whether its
+   Clojure's answers and counts now, and they reach the doors' tag 1 only once hstep's calls are typed. MEASURED on
+   95a011ef 8:19:37-8:21:15 AM ET (`bin/vs run`, alone): 8 passed, 7 failed. The seven hstep assertions pass, and the
+   seven FAILs are the dstep rows above, unchanged. Whether its
    signature is long-in is unit 1's inference: x is compared with 5 and multiplied by 0.5, and every caller passes a
    long."
   (:require [clojure.test :refer [deftest is]]))

@@ -145,5 +145,12 @@ u2_typed_door_test.vs's redefinition rows as generic-path rows (Clojure's answer
 - What it measures today: nothing is typed until unit 1's `ty-env` writer lands, so the hstep rows run the generic
   path. They pin Clojure's answers and counts now, and reach tag 1 only once hstep's calls are typed. Whether hstep's
   signature is long-in is unit 1's inference.
-- The run on the shipped pair (`bin/vs run` of the file, alone, started 8:19:37 AM ET) was still going when this was
-  committed, at the Stop hook's request. Its result is recorded in the next commit.
+- The run on the shipped pair 95a011ef: `timeout 300 bin/vs run test/xfail/type-system/u2/u2_typed_door_test.vs`,
+  alone, in the background with a log, 8:19:37-8:21:15 AM ET, exit 0. `1e3e069b4` was pushed at 8:20:42, before the run
+  finished, at the Stop hook's request.
+  - Result: 8 passed, 7 failed.
+  - The seven FAILs are the dstep redefinition rows, the same values as at 7:27-7:31: `(= [0.5 1] [1 0])`, the
+    Double class, `(= [4.5 3] [6 0])`, `(= [5 1] [6 0])`, `(= [100 1] [1 0])`, `(= [303 3] [6 0])`,
+    `(= [105 1] [6 0])`.
+  - The eight passes are `before-the-redefinition` and the seven new hstep assertions: Clojure's values and counts on
+    the generic path, as expected.
