@@ -74,7 +74,19 @@ The emitter's `w3` core-op table (jit_wasm.vs:1105, `assoc` at 3 args) is one ca
     declare defect, so it is judged from `core.forms.tsv`.
   - The table: 3196 forms, 355 declares; every non-declare form has bytes (0 without), and 0 trips.
   - `-c2-assoc3` (form 506, line 3462): 343 B.
-- The pin's run on today's pair (`timeout 400 bin/vs run test/vs/c2_assoc3_test.vs`, alone) started 8:51:31 AM ET; its result goes in the next commit.
+- The pin on today's pair 95a011ef, through the suite's runner: `timeout 400 bin/vs test -v c2_assoc3`, alone,
+  8:54:14-8:54:36 AM ET. Output: `PASS vs/c2_assoc3_test.vs (12 passed, 0 failed)`, then
+  `VS-TEST: files=1 pass=1 fail=0 walled=0`. That is green through `prog--assoc--3`, the route the member now takes.
+- A finding outside this unit, reported to C and not fixed here. The same file under the run verb trips:
+  `timeout 400 bin/vs run test/vs/c2_assoc3_test.vs`, 8:51:31-8:54:04 AM ET, printed `RUN-TRIP form 1 report-pass!`,
+  exit 1.
+  - The tree is ff59c8ac1 on ts/unit-2, with the shipped pair 95a011ef and the repo's bin/vs. Both runs were fresh and
+    alone. They differ only in the verb.
+  - Form 1 is the first deftest, which holds the file's first `thrown?`. `is`'s thrown? arm puts `(report-pass!)` inside
+    a catch clause (macros.vs m08-thrown-body, 4696-4699). The u2 pins, which have no `thrown?`, ran under `bin/vs run`
+    and printed their counts.
+  - That points at the run verb's handling of a catch frame's call of the shim's `report-pass!`. This is reasoned from
+    those two facts; the cause is not traced.
 - Tier 1 (`scripts/check-tier1`, the pre-commit hook): `TIER1: GREEN`, 21 PASS, on `dda3f4ae5` and `545a72caf`.
 - Not run: a probe pair or a link. The member-code leg is measurable only on a pair: the landing after L1.
 
