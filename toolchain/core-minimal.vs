@@ -14,7 +14,7 @@
    whitespace and line ends, `s[-300:]` in code points; `{n:,}` groups digits by three, and an `E` field is the integer
    its digits spell (any length). Exit 0 OK · 1 a rule failed · 2 usage / unreadable input (and 1 where the Python
    raised: `--stream` or `--receipts` last, a bad stream tag, a core that is not a module). Run compiled, with `/`
-   preopened as `/`." {:vs/lang true}
+   preopened as `/`."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.corpus :as corpus]
@@ -230,13 +230,13 @@
           :else -1)))
 
 (defn- valid-utf8? [s]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0]
       (if (< i n)
         (let [k (utf8-at s i n)] (if (> k 0) (recur (+ i k)) false))
         true))))
 
-(def ^:private replacement (bytes (byte 0xef) (byte 0xbf) (byte 0xbd)))
+(def ^:private replacement (bytes (vs.core/byte 0xef) (vs.core/byte 0xbf) (vs.core/byte 0xbd)))
 
 (defn- join-bytes
   "the strings of v joined by sep, every byte as it is (`str` reads a 0x01-led piece as a symbol)"
@@ -253,21 +253,21 @@
   [s]
   (if (valid-utf8? s)
     s
-    (let [n (count s)]
+    (let [n (vs.core/byte-count s)]
       (loop [i 0 run 0 out []]
         (if (< i n)
           (let [k (utf8-at s i n)]
             (if (> k 0)
               (recur (+ i k) run out)
-              (let [j (- i k) out2 (conj (conj out (subs s run i)) replacement)] (recur j j out2))))
-          (join-bytes (conj out (subs s run n)) ""))))))
+              (let [j (- i k) out2 (conj (conj out (vs.core/byte-subs s run i)) replacement)] (recur j j out2))))
+          (join-bytes (conj out (vs.core/byte-subs s run n)) ""))))))
 
 (defn- tail-chars
   "the last k code points of the UTF-8 text s: Python's s[-k:]"
   [s k]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i n seen 0]
-      (cond (= seen k) (subs s i n)
+      (cond (= seen k) (vs.core/byte-subs s i n)
             (= i 0) s
             :else (let [j (- i 1) seen2 (if (cont? (.charCodeAt s j)) seen (+ seen 1))] (recur j seen2))))))
 
@@ -275,7 +275,7 @@
   "folds (f acc a b) over the lines of s as Python's text mode reads them (universal newlines: `\\n`, `\\r\\n` and a
    lone `\\r` end a line; the last line may lack one), each line's bytes [a, b) without its end"
   [s f init]
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]
     (loop [i 0 a 0 acc init]
       (if (< i n)
         (let [c (.charCodeAt s i)]
@@ -299,15 +299,15 @@
 (defn- first-line-with
   "the first line of the UTF-8 text s (`str.splitlines`) that starts with the two bytes of prefix, or nil"
   [s prefix]
-  (let [n (count s) p0 (.charCodeAt prefix 0) p1 (.charCodeAt prefix 1)
+  (let [n (vs.core/byte-count s) p0 (.charCodeAt prefix 0) p1 (.charCodeAt prefix 1)
         hit? (fn [a b] (and (>= (- b a) 2) (= (.charCodeAt s a) p0) (= (.charCodeAt s (+ a 1)) p1)))]
     (loop [i 0 a 0]
       (if (< i n)
         (let [k (line-end-len s i n)]
           (cond (= k 0) (recur (+ i 1) a)
-                (hit? a i) (subs s a i)
+                (hit? a i) (vs.core/byte-subs s a i)
                 :else (recur (+ i k) (+ i k))))
-        (if (and (< a n) (hit? a n)) (subs s a n) nil)))))
+        (if (and (< a n) (hit? a n)) (vs.core/byte-subs s a n) nil)))))
 
 (defn- space-len
   "the length of the whitespace character `str.split` splits on at byte i of the UTF-8 text s (n bytes), or 0"
@@ -334,22 +334,22 @@
       (let [k (space-len s i b)]
         (cond (= k 0) (let [w2 (if (< w 0) i w)] (recur (+ i 1) w2 out))
               (< w 0) (recur (+ i k) -1 out)
-              :else (let [out2 (conj out (subs s w i))] (recur (+ i k) -1 out2))))
-      (if (< w 0) out (conj out (subs s w b))))))
+              :else (let [out2 (conj out (vs.core/byte-subs s w i))] (recur (+ i k) -1 out2))))
+      (if (< w 0) out (conj out (vs.core/byte-subs s w b))))))
 
 ;; ── numbers as Python printed them ──────────────────────────────────────────────────────────────────────
 
 (defn- digits?
   "whether the string x is one or more ASCII digits (str.isdigit over what these files hold)"
   [x]
-  (let [n (count x)]
+  (let [n (vs.core/byte-count x)]
     (and (> n 0) (loop [i 0] (cond (= i n) true (in? (.charCodeAt x i) 48 57) (recur (+ i 1)) :else false)))))
 
 (defn- canon
   "the digits x as the integer they spell prints (int(x)): no leading zeros, `0` kept"
   [x]
-  (let [n (count x)]
-    (loop [i 0] (if (and (< i (- n 1)) (= (.charCodeAt x i) 48)) (recur (+ i 1)) (subs x i n)))))
+  (let [n (vs.core/byte-count x)]
+    (loop [i 0] (if (and (< i (- n 1)) (= (.charCodeAt x i) 48)) (recur (+ i 1)) (vs.core/byte-subs x i n)))))
 
 (defn- grouped
   "a digit string with a comma before each group of three from the right: Python's `{:,}`"
@@ -363,7 +363,7 @@
 (defn- commas "a non-negative integer as `{:,}` prints it" [x] (grouped (str x)))
 
 (defn- int-of "the integer the ASCII digits x spell" [x]
-  (let [n (count x)] (loop [i 0 v 0] (if (< i n) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt x i) 48))) v))))
+  (let [n (vs.core/byte-count x)] (loop [i 0 v 0] (if (< i n) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt x i) 48))) v))))
 
 ;; ── paths ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -371,12 +371,12 @@
   "Python's posixpath.normpath of an absolute path: `.` and empty parts dropped, `..` drops the part before it (none
    above the root); exactly two leading slashes stay two"
   [p]
-  (let [n (count p)
+  (let [n (vs.core/byte-count p)
         lead (if (and (byte-in? p 1 n 47 47) (not (byte-in? p 2 n 47 47))) "//" "/")
         parts (loop [i 0 a 0 out []]
                 (if (<= i n)
                   (if (or (= i n) (= (.charCodeAt p i) 47))
-                    (let [c (subs p a i)
+                    (let [c (vs.core/byte-subs p a i)
                           out2 (cond (= (count c) 0) out
                                      (= c ".") out
                                      (not= c "..") (conj out c)
@@ -406,9 +406,9 @@
         ks (make-array cap) nms (make-array cap)
         n (reduce-lines s (fn [acc a b]
                             (let [t (loop [i a] (cond (= i b) b (= (.charCodeAt s i) 9) i :else (recur (+ i 1))))
-                                  k (subs s a t)]
+                                  k (vs.core/byte-subs s a t)]
                               (if (digits? k)
-                                (do (aset ks acc (canon k)) (aset nms acc (if (< t b) (subs s (+ t 1) b) "")) (+ acc 1))
+                                (do (aset ks acc (canon k)) (aset nms acc (if (< t b) (vs.core/byte-subs s (+ t 1) b) "")) (+ acc 1))
                                 acc)))
                         0)
         last-at (corpus/index ks n)
@@ -428,13 +428,13 @@
 (defn- compiler-ns
   "the index in compiler-namespaces of nm's namespace (its bytes before the first `/`), or -1"
   [nm]
-  (let [n (count nm) e (loop [i 0] (cond (= i n) -1 (= (.charCodeAt nm i) 47) i :else (recur (+ i 1))))]
+  (let [n (vs.core/byte-count nm) e (loop [i 0] (cond (= i n) -1 (= (.charCodeAt nm i) 47) i :else (recur (+ i 1))))]
     (if (< e 0)
       -1
       (loop [j 0]
         (if (< j 8)
           (let [x (nth compiler-namespaces j)
-                same (and (= (count x) e)
+                same (and (= (vs.core/byte-count x) e)
                           (loop [i 0] (cond (= i e) true (= (.charCodeAt x i) (.charCodeAt nm i)) (recur (+ i 1)) :else false)))]
             (if same j (recur (+ j 1))))
           -1)))))
@@ -652,7 +652,7 @@
                         out2 (if hit (conj out (nth ["NAMES" "OWNERS" "RULE" "LINK"] i)) out)]
                     (recur (+ i 1) out2))
                   out))]
-    (println (str "CORE-MINIMAL: " d " core " (commas (count core-bytes)) " B · " (commas (+ (:nimp m) (:ndef m)))
+    (println (str "CORE-MINIMAL: " d " core " (commas (vs.core/byte-count core-bytes)) " B · " (commas (+ (:nimp m) (:ndef m)))
                   " functions · hello " (commas size) " B -> "
                   (if (= 0 (count fails)) "OK" (str "FAILED (" (join-bytes fails " ") ")"))))
     (System/exit (if (= 0 (count fails)) 0 1))))

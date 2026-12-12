@@ -14,7 +14,6 @@
    no step FAILS. One line a step, then `EXAMPLE <example>: <passed>/<steps> -> PASS|FAIL`, and last
    `CHECK-EXAMPLES: <passed>/<examples> -> PASS|FAIL`; exit 0 only when every step of every example holds · 2 usage.
    Runs under a host that serves vs.host's :proc family (the native host, vs-aot --host)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.toolchain.readme-cmds :as rc]

@@ -17,19 +17,18 @@
    Data and source files are not steps and are not emitted: *.md, *.tsv, *.txt, *.json (but for
    package.json's scripts), *.edn (but for bb.edn's tasks), *.wasm, *.facts, *.wat, *.c and directories.
    The caller's sweep reconciles what this walk skips (build/census.edn's :out-of-scope names them)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as session]))
 
 ;; ── small text helpers ─────────────────────────────────────────────────────────────────────────────────────
 
 (defn- utf8-cut
-  "n, moved back to the start of the UTF-8 sequence it falls inside: a :vs/lang string counts bytes, and a cut
+  "n, moved back to the start of the UTF-8 sequence it falls inside: n is a byte offset (byte-count, byte-subs), and a cut
    inside a multibyte char wrote invalid UTF-8 into the census — MEASURED 2026-12-04, build_jit.vs's row cut at
    \"KEY (\" + 0xc2 (the first byte of §) once its path grew by src/."
   [s n]
   (loop [n n]
-    (if (and (> n 0) (< n (count s)) (let [c (.charCodeAt s n)] (and (>= c 128) (< c 192))))
+    (if (and (> n 0) (< n (vs.core/byte-count s)) (let [c (.charCodeAt s n)] (and (>= c 128) (< c 192))))
       (recur (dec n))
       n)))
 
@@ -38,7 +37,7 @@
    a UTF-8 sequence)."
   [s]
   (let [s (str/trim (str/replace (or s "") #"\s+" " "))]
-    (if (> (count s) 240) (str (subs s 0 (utf8-cut s 237)) "...") s)))
+    (if (> (vs.core/byte-count s) 240) (str (vs.core/byte-subs s 0 (utf8-cut s 237)) "...") s)))
 
 (defn- lines-of [s] (str/split (or s "") #"\n"))
 
@@ -51,15 +50,15 @@
   "[content next-index] for the string literal whose opening quote is at index i of s (a backslash escape
    reads as the escaped char; next-index is just past the closing quote), or nil when there is none."
   [s i]
-  (when (and s (< i (count s)) (= (.charCodeAt s i) 34))
+  (when (and s (< i (vs.core/byte-count s)) (= (.charCodeAt s i) 34))
     (loop [j (inc i) acc ""]
-      (if (>= j (count s))
+      (if (>= j (vs.core/byte-count s))
         nil
         (let [c (.charCodeAt s j)]
           (cond
-            (= c 92) (recur (+ j 2) (str acc (subs s (inc j) (min (count s) (+ j 2)))))
+            (= c 92) (recur (+ j 2) (str acc (vs.core/byte-subs s (inc j) (min (vs.core/byte-count s) (+ j 2)))))
             (= c 34) [acc (inc j)]
-            :else (recur (inc j) (str acc (subs s j (inc j))))))))))
+            :else (recur (inc j) (str acc (vs.core/byte-subs s j (inc j))))))))))
 
 (defn- string-literal
   "The content of the string literal whose opening quote is at index i of s, or nil."
@@ -71,15 +70,15 @@
 (defn- vs-docstring
   "A .vs file's ns docstring: the string literal after the ns name in the (ns …) form, or nil."
   [text]
-  (let [i (str/index-of text "(ns ")]
+  (let [i (vs.core/byte-index-of text "(ns ")]
     (when i
       (let [j (loop [j (+ i 4)]
-                (if (or (>= j (count text)) (ws? (.charCodeAt text j))) j (recur (inc j))))
+                (if (or (>= j (vs.core/byte-count text)) (ws? (.charCodeAt text j))) j (recur (inc j))))
             k (loop [k j]
                 (cond
-                  (>= k (count text)) nil
+                  (>= k (vs.core/byte-count text)) nil
                   (ws? (.charCodeAt text k)) (recur (inc k))
-                  (= (.charCodeAt text k) 59) (let [e (str/index-of text "\n" k)]
+                  (= (.charCodeAt text k) 59) (let [e (vs.core/byte-index-of text "\n" k)]
                                                 (when e (recur (inc e))))
                   :else k))]
         (when k (string-literal text k))))))
@@ -118,7 +117,7 @@
 (defn- retired?
   "A step whose own head declares it retired."
   [text]
-  (boolean (and text (str/includes? (subs text 0 (min (count text) 3000)) "RETIRED"))))
+  (boolean (and text (str/includes? (vs.core/byte-subs text 0 (min (vs.core/byte-count text) 3000)) "RETIRED"))))
 
 ;; ── the facts table: declared inputs/outputs where the step's own docs state them ─────────────────────────
 
@@ -266,24 +265,24 @@
 (defn- json-scripts
   "package.json's scripts as [name command] pairs, by a plain scan of its \"scripts\" block."
   [text]
-  (let [i (str/index-of text "\"scripts\"")]
+  (let [i (vs.core/byte-index-of text "\"scripts\"")]
     (when i
-      (let [open (str/index-of text "{" i)
+      (let [open (vs.core/byte-index-of text "{" i)
             close (when open
                     (loop [j open d 0]
                       (cond
-                        (>= j (count text)) nil
+                        (>= j (vs.core/byte-count text)) nil
                         (= (.charCodeAt text j) 123) (recur (inc j) (inc d))
                         (= (.charCodeAt text j) 125) (if (= d 1) j (recur (inc j) (dec d)))
                         :else (recur (inc j) d))))]
         (when close
           (loop [j open acc []]
-            (let [q (str/index-of text "\"" j)]
+            (let [q (vs.core/byte-index-of text "\"" j)]
               (if (or (nil? q) (>= q close))
                 acc
                 (let [[name nend] (string-literal-at text q)
-                      colon (when nend (str/index-of text ":" nend))
-                      q2 (when colon (str/index-of text "\"" colon))
+                      colon (when nend (vs.core/byte-index-of text ":" nend))
+                      q2 (when colon (vs.core/byte-index-of text "\"" colon))
                       [cmd cend] (when q2 (string-literal-at text q2))]
                   (if (and name cmd)
                     (recur cend (conj acc [name cmd]))
