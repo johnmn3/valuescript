@@ -1076,7 +1076,7 @@
                                                                                                                     (cu/dsl-list3 'wasm/not= f (cu/dsl-list2 'wasm/f64-const "0")))
                                                                                                       (cu/dsl-list3 'wasm/bit-and
                                                                                                                     (cu/dsl-list3 'wasm/>= f (cu/dsl-list2 'wasm/f64-const "-9223372036854775808"))
-                                                                                                                    (cu/dsl-list3 'wasm/< f (cu/dsl-list2 'wasm/f64-const "9223372036854775808")))))))))))))
+                                                                                                                    (cu/dsl-list3 'wasm/< f (cu/dsl-list2 'wasm/f64-const "9223372036854775808"))))))))))))
 
 (defn d-rung-mmap
   "w5-emit-rung-mmap: a memory arm at a rung target (jit_wasm.vs THE MEMORY ARMS INLINE) — a long address wrapped; any other evaluated
