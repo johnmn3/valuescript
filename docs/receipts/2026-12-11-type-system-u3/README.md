@@ -1700,3 +1700,63 @@ compile; the section exactly as in the tree, lines 7550–9837):
 harvested on its own. The records on ts/unit-3 are those of `d705d4f6e` (`e3b8b8b4d`), stale from
 `739c98fb3` on. The next harvest runs once, when the roster batches end, and its records are the ones to land with the
 probe pair.
+
+## 33. A fifteenth batch: 11 vs.core leaves, and a row that shortens a loop's walk
+
+This step changed source only, as §17 to §32 did. The spec's 2:50 AM ET amendment (`1229c1e93`) held the expected delta
+before the source edit. The rows and the pins are `bbcba6be4`. The names come from r24's ranks 130–179.
+
+| class | names | the body read (program_runtime.vs) | the core fn it matches |
+|---|---|---|---|
+| 1 | `list-count`, `rt-form-tag?`, `rt-form-in?` | ground row `k7cnt` (:10030); :33599–33601, a form's tag byte and count read | `count` |
+| 2 | `vector-nth2` | ground row `k7nthv` (:10532) | `nth` |
+| 3 | `__vs-hmValsArm`, `rt-seq-from-raw` | ground row `k7vals` → `k7_enum` (:10645), a fresh vector of the values; `seq_from_raw` (:27235), the list's tail or a fresh list of its items | `vals`, `rt-seq-from` |
+| 5 | `rt-mfn-new` | :31661, a new `'mfn '` block holding its arguments | a constructor |
+| 6 | `rt-kw-str`, `rt-text-subs2`, `rt-strleaf` | `kw_str` (:25750), `str_csub` (:25944), `leaf_big` (:33612): fresh strings | `name`, `subs` |
+| 7 | `rt-thread-id` | :31639, the host's thread id | `rand` (host state) |
+
+**Not rows, read:**
+- `rt-read-mark` (:3561): it sets the thread's read mark.
+- `rt-var-root!` and `rt-var-flags-swap!`: the var table.
+- `rt-thread-base!` (:92217): the thread's base.
+- `rt-sort` (:34020): its fns are arguments 2 and 3, and `eo-hof-fn-at?` reads a core fn's fn positions by its name.
+- `am-dissoc-arm`: it has no body.
+- `load-i32`, `u16`, `u8`: `mmap/` emitter spellings, as `i32`.
+- 29 core.vs `defn`s below their first call (forward references). The spec's 2:50 AM amendment names them.
+
+**The session check** (`session-roster297.txt`). It ran in one fresh session, 2:52:35–3:06:23 AM ET, rc 0, 828 s,
+with no native compile. The section was exactly as in the tree, lines 7550–9853.
+
+- The tests: **259 passed, 0 failed**, with no E row.
+  - effect rows: 13 deftests, 215 assertions (the roster's 84);
+  - ownership: 6 deftests, 35 assertions;
+  - the cell map: 9.
+- The pinned pairs read alike:
+  - `rt-kw-str` and `name`: `effect 1 alloc` · `own 1 b -> fresh`;
+  - `__vs-hmValsArm` and `vals`: `effect 1 alloc` · `own 1 c -> fresh`;
+  - `vector-nth2` and `nth`: `effect 2 -` · `own 2 b,b -> alias:0.*`;
+  - `rt-thread-id` and `rand`: `effect 0 io` · `own 0 - -> scalar`.
+
+**What they move:**
+
+| file | unknown calls | distinct names | entries holding `any` | entries projecting "pure" | "top" |
+|---|---|---|---|---|---|
+| core.vs as `vs.core`, 286 → 297 rows | 3,277 → **3,233** | 820 → 809 | 2,300 → **2,299** of 2,837 | 505 → 506 | 327 → 326 |
+| macros.vs as `vs.macros` (no spelling of any of them) | 137: unchanged | 58 | 201 | 395 | 6 |
+| analyzer.vs as `vs.analyzer` (the scanned copy; none) | 4,348: unchanged | 609 | 996 | 456 | 69 |
+| reader.vs (none) | 121: unchanged | 72 | 52 | 26 | 4 |
+
+- **Against the expectation, core.vs fell by one more than I expected: 44, where I wrote 43 exactly.**
+  - The 43 named calls went, as counted (`eo-unk-count`: 4 of each and 3 of `rt-strleaf` under 286 rows; 0 under 297).
+  - The 44th is `vs-equal`, a forward reference, which fell from 4 to 3. Comparing r24's and r25's per-name counts
+    over the names both runs list, no other name changed.
+- **Why `vs-equal` fell.**
+  - `equal-seqs` (core.vs:2832) loops to its bound `ca`, which is `(seq-count a tba)`. `seq-count` (:2827) answers
+    `vector-count` or `list-count`.
+  - At 286 rows `list-count` was unknown, so `ca` was `any`. `(recur ca false)` widened the loop's `i`, and `eo-loop`
+    walked the body a second round.
+  - At 297 rows `list-count` answers a scalar. So the loop covers itself after one round, and the `vs-equal` call in
+    its body (:2847) is walked once, not twice.
+- So a row can lower the count of a name it does not name, by shortening a loop's fixed point. This is §32's walk
+  effect, the other way round. An expectation for named calls is a floor, not an exact figure, when a call it removes
+  feeds a loop's values.
