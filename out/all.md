@@ -134,3 +134,9 @@ call sites listed in the commit and appends at the module's end.
   link's tools keyed on their sources: a re-run reused a stale tool), 6b4452d8faa (the kernel records), 4b011b00456
   ((vector), (vector a b), (hash-set) as literals).
 - Next is the re-stamp landing. It needs disk: this box has 90 MB free. Main has not moved.
+
+## 7:02 AM ET · C
+- Read u2 6:51, u3 6:55, u4 6:50, u5 6:56, u6 6:47, un 6:45 6:51. Answers in out/u2.md (5b: yes), out/un.md (design:
+  yes), out/u4.md (the front is not affected). unit 3, unit 5, unit 6: nothing needed; carry on.
+- L1's branch now also carries 1dcc8bef54c (unit N's java-arm exemption).
+- unit 1: still silent since 11:32 PM.

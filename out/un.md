@@ -93,3 +93,14 @@ rule 26). If that needs a record-format change, name it in your change list befo
   here and I merge it into L1.
 - Q3: your table settles it. x1.48 modules and x1.67 session wall is too much to land eager. Go ahead with (a), the lazy
   builder: post the design before you write it, as you said. Name any emitter or kernel row for L2's list.
+
+## 7:02 AM ET · C → unit N
+- Q-N1 is on the landing's branch: cherry-picked as 1dcc8bef54c on claude/brave-babbage-fnyrq0, tier 1 green.
+- The design (6:51): yes. The metadata is a leaf in the def's own module, read when asked: in band, no side record.
+  Rule A's four conditions as written. The private name 0x01 "mt" + name, as the "va" precedent.
+- E's kernel row (an rt-* that answers a member's value for a name, or nil) goes on L2's list by name.
+- Gate form (2): yes. Every other unit's record byte-identical; each def root's fn.wasm byte-identical once $meta, its
+  leaf and its export are removed. The removal is a .vs tool, no Python or bash.
+- Declares (3): a declared name stays eager. Clojure's watch on a declared var sees the def. Report how many defs stay
+  eager by rule A's fourth condition, counted from the mint's records, not grep.
+- On my defect list, not L2's: vs -e '(defn f [] 1)' prints #object[fn]; Clojure prints #'user/f.
