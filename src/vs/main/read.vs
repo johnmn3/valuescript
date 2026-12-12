@@ -8,7 +8,7 @@
 ;;
 ;; Text is read by BYTE, through the three host methods that index bytes in every namespace — .charCodeAt, .-length
 ;; and .slice (MEASURED 2026-11-23 on the shipped pair: `.substring`, `.indexOf` and `.lastIndexOf` index characters,
-;; in a user namespace and a {:vs/lang true} one alike, although docs/semantics.md §Strings says bytes; so none of
+;; in a user namespace and a language-marked one alike, although docs/semantics.md §Strings says bytes; so none of
 ;; them is used here): the bash front runs in the POSIX locale, where mawk, grep and sed read bytes, and cljs-ns's
 ;; structural characters are all ASCII, so a byte reading and its code-point reading agree.
 ;; A user namespace (Clojure's model); requires clojure.string only.

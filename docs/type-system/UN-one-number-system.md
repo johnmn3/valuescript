@@ -1682,7 +1682,7 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     docs (semantics, abi, maintenance, binary-native, chicory-selfhost, wave8-perf, w4d, cohost-in-vs); front.wasm.
   - Not N.4's: `docs/receipts/` (7) and `docs/type-system/` (5) are outside the test's scope.
 
-### N.4.7, 2026-12-12 (from 3:15 AM ET): the front sources [packs], written on `ts/unit-n-n4`, NOT VERIFIED
+### N.4.7, 2026-12-12 (begun after the N.4 entry's commit, 3:03 AM ET; batch 37 committed 3:08 AM ET): the front sources [packs], written on `ts/unit-n-n4`, NOT VERIFIED
 
 - Batch 37 (this entry's commit): `toolchain/serving.vs`, `toolchain/served.vs`, `cljs/json.vs`, `host.vs` and
   `toolchain/bytes.vs` leave the marker; bake.vs's `;; ── bytes` section is the same bytes again (bake.vs itself keeps
@@ -1699,5 +1699,14 @@ Kernel ports in it: `program_runtime.vs` and `boot.vs`. Corpus files: `analyzer.
     `:ws/id` and `:ws/code` stay the doubles the JSON reader gives: user code compared them unmarked before UN too.
   - Red test: `test/xfail/type-system/un/un_front_bytes_test.vs` (the byte table, the byte layer's counts, LEB and
     JSON, and json's byte positions and number text).
-- Left in N.4.7: `toolchain/session.vs`, `toolchain/records.vs` (after the re-stamp landing, which changes it),
-  bake.vs's own review, and the comments of `cli.vs` and `main/read.vs`. `main/compose.vs`'s `lang-ns-src?` is N.6.
+- Batch 38: `toolchain/session.vs` leaves the marker, and the comments of `cli.vs` and `main/read.vs` stop spelling it.
+  - session.vs reads every byte with `vs.core/rt-str-byte-at`. Its string counts and cuts are byte-count and
+    byte-subs. That includes the harvest request frame `<op> <id> <n>\n` + n bytes, whose n is a byte count. Its
+    collection counts stay `count` (a name's positions, a split row's fields, a line vector).
+  - No answer changes. `seconds` gets longs (`System/currentTimeMillis` in session-start.vs), and the plan JSON's
+    numbers are integers by contract.
+  - Correction: this entry's header first read "from 3:15 AM ET", a time written without a clock. The clock read
+    3:09 AM ET at batch 37's push, and the git commit times above are the measure.
+- Measured: 134 tracked files spell the marker after batch 38 (137 after batch 37).
+- Left in N.4.7: `toolchain/records.vs` (after the re-stamp landing, which changes it) and bake.vs's own review.
+  `main/compose.vs`'s `lang-ns-src?` is N.6.
