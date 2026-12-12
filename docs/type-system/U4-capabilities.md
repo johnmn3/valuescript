@@ -320,6 +320,9 @@ Further compile-time rules:
   declared ceiling as `:vs/ceiling`. It writes the metadata before the root (`rt-var-meta!` is how `prog-h-intern`
   sets metadata, `core.vs:13429`). The metadata is emitted only for a non-empty row or a declared ceiling. An absent
   `:vs/caps` means the empty row. This holds only once every record has been re-minted by this unit's landing.
+  A set in a def's metadata trapped the compiler at pair `f4717ea8c7e38ecb` (`vs.ir/vs-emit-meta-val` had no set
+  arm); `c1e86d07f` and its records `7ae4e394f` fix it, measured on probe pair `eacc848840fd7819`
+  (`docs/receipts/2026-12-11-ir-meta-set/`). The shipped pair keeps the trap until a landing links those records.
 - **The published row** of a Var is the `:vs/caps` of its first definition in the running image, or its declared
   `:vs/ceiling` when it has one. It does not change at run time, so concurrent redefiners never race on it.
 
