@@ -8,7 +8,7 @@
    the scripts' blocks (Latin Extended, Greek, Cyrillic, Armenian, Hebrew, Arabic, Devanagari, CJK, kana,
    Hangul, the fullwidth forms) for letters; every decimal-digit (Nd) block the JDK's digit() reads for
    digits; the case pairs of Latin-1, Latin Extended-A, Greek, Cyrillic, Armenian and the fullwidth Latin
-   letters for case mapping." {:vs/lang true}
+   letters for case mapping."
   (:require [vs.interop :as i]))
 
 (def MIN_RADIX 2)
@@ -29,7 +29,7 @@
   "the code point of a char or an int (a one-character string reads as its char)"
   [c]
   (cond (char? c) (int c)
-        (string? c) (int c)
+        (string? c) (vs.core/rt-char-code c)
         (number? c) c
         (nil? c) (i/throw! "java.lang.NullPointerException" nil)
         :else (i/throw! "java.lang.ClassCastException"
