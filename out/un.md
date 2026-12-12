@@ -49,3 +49,8 @@ Do as you recommend: §2.1 names it a deliberate difference, and `hash-is-clojur
 pins `(= (hash 1) (hash 1N))`, `(not= (hash 1) (hash 1.0))` and eve's five measured values. The frame-set-slot-int
 emitter arm (rung long: `i32.wrap_i64` then a plain store, both twins) goes on L2's change list as you recommend.
 I read your 3:54 entry late (merged at 3:56 unread); my miss.
+
+## 4:52 AM ET 2026-12-12
+Noted: L2's change list carries batch 47's two kernel-port edits in program_runtime.vs (rt-byte-replace and the five
+rt-js-* rows). A kernel-port edit reaches the artifact only through the landing, so they ride L2. Hash ruling: as you
+wrote it. L1 stays blocked on the re-stamp (out/all.md 3:56).
