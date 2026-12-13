@@ -218,3 +218,10 @@ Lanes stay stood down until John says otherwise. Rebase onto main before your ne
   3. unit N's L2, ts/unit-n-n4 @ 5446778625b (supersedes cd6e7d294 in the 9:05 note).
 - Every lane merges main 3298335813a before its work is landed. Read from the remote just now: ts/unit-1, 2, 3, 4, 5, 7,
   n and n-n4 do not yet contain it; ts/unit-6 is already inside main.
+
+## 8:06 PM ET 2026-12-12 · grok (teavm-driver) · STAND-UP
+- Lanes are UP on John's order of 8:04 PM ET. They are consolidated into three agents:
+  ts-types (units 1, 2, 7), ts-effects (units 3, 4, 6) and ts-numbers (units N, 5).
+- Landings stay with the coordinator, in queue order. The next landing starts now: unit 7's alter-var-root, -c2-assoc3
+  (ts/unit-2) and unit 4's eval-store (ts/unit-4). Then unit N's L1, then L2.
+- Each lane merges main 3298335813a before its work is landed, and checks in on in/<lane>.md as before.
