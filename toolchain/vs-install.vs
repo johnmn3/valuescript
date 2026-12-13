@@ -17,17 +17,19 @@
          THE SHIP GATE (after build, and on an unpacked copy): INSTALL.edn reads; the module's sha256 is recorded;
          its proven caps are caps.edn's; the toolchain inputs give INSTALL.edn's toolchain id (vs-aot --toolchain-id
          with VS_AOT_DIR=<dir>/toolchain/aot); the key recomputed here from it, the module and its names is the
-         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded.
+         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded and the jar
+         re-proves (release/prove-jar) to INSTALL.edn's caps for it, within the module's proven caps.
 
    On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
    (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
-   prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
+   prove-module!, release/prove-jar (a lib jar is re-proven, never taken on its caps.edn: release-model G8),
+   sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.release :as release]
             [vs.toolchain.sha256 :as sha]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
@@ -118,9 +120,12 @@
           proven (set (:proven pr))
           lrows (mapv (fn [j]
                         (let [jb (or (read-bytes j) (fail! (str "no library jar " j)))
-                              jc (:caps (jar/jar-caps jb))
-                              ;; a jar's caps.edn is {:caps {<leg> #{…}}} (build-jar/caps-manifest): the union of its legs
-                              caps (if (map? jc) (into #{} (mapcat identity (vals jc))) (set jc))
+                              ;; G8: the jar is re-proven (its records by the record proof against its own caps.edn,
+                              ;; its legs by the import proof) and its PROVEN legs' union is what the app must cover —
+                              ;; its caps.edn is never taken as leaf facts; a refusal names the jar and the capability
+                              pf (try (release/prove-jar jb)
+                                      (catch Exception e (fail! (str j ": " (ex-message e)))))
+                              caps (into #{} (mapcat identity (vals (:caps pf))))
                               over (remove proven caps)]
                           (when (seq over) (fail! (str j " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
                           (write! (str out "/lib/" (base j)) jb)
@@ -179,7 +184,16 @@
               (mapcat (fn [l] (let [jb (read-bytes (str dir "/" (:jar l)))]
                                 (cond (nil? jb) [(str (:jar l) " is absent")]
                                       (not= (sha/hex jb) (:sha256 l)) [(str (:jar l) " sha256 is not INSTALL.edn's")]
-                                      :else nil)))
+                                      :else
+                                      ;; G8: re-prove the shipped jar; its proven caps must be INSTALL.edn's and
+                                      ;; within the module's proven caps
+                                      (let [r (try {:caps (into #{} (mapcat identity (vals (:caps (release/prove-jar jb)))))}
+                                                   (catch Exception e {:error (ex-message e)}))]
+                                        (cond (:error r) [(str (:jar l) " refused on re-proof: " (:error r))]
+                                              (not= (:caps r) (set (:caps l))) [(str (:jar l) " re-proves caps other than INSTALL.edn's")]
+                                              (seq (remove (set (:caps m)) (:caps r))) [(str (:jar l) " re-proves caps beyond the module's: "
+                                                                                          (str/join ", " (sort (remove (set (:caps m)) (:caps r)))))]
+                                              :else nil)))))
                       (:libs m))))]
     (if (empty? problems)
       (do (println (str "vs-install: CHECK PASS " dir " · " (:module m) " sha256 " (:module-sha256 m) " · key "
