@@ -1,0 +1,13 @@
+;; release/caps/eve/list.caps.edn — library eve/list's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/list"
+ :namespaces #{"eve.list"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.list/-write-list-coll! -> eve.list/alloc-list-node! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (33 hops)"
+           "wasi:clocks/wall-clock" "eve.list/-write-list-coll! -> eve.list/alloc-list-node! -> … -> vs.core/task-loop! -> System/currentTimeMillis (19 hops)"
+           "wasi:filesystem/preopens" "eve.list/-write-list-coll! -> eve.list/alloc-list-node! -> … -> vs.core/fr-materialise-text -> wasi/path-read (17 hops)"
+           "wasi:filesystem/types" "eve.list/-write-list-coll! -> eve.list/alloc-list-node! -> … -> vs.core/fr-materialise-text -> wasi/path-read (17 hops)"
+           "wasi:io/streams" "eve.list/-write-list-coll! -> eve.list/alloc-list-node! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (33 hops)"}
+ :dynamic false}

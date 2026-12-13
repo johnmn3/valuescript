@@ -1,5 +1,0 @@
-;; release/caps/vs.base.net.bytes.caps.edn — library vs.base.net.bytes's capability constraint (docs/release-model-PLAN.md §11).
-;; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.
-;; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.
-{:bootstrapped "census at base 0.9.4" :caps #{} :dynamic false :library "vs.base.net.bytes" :namespaces #{"vs.base.net.bytes"}}
-

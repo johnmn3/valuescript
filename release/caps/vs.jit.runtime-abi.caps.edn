@@ -1,5 +1,0 @@
-;; release/caps/vs.jit.runtime-abi.caps.edn — library vs.jit.runtime-abi's capability constraint (docs/release-model-PLAN.md §11).
-;; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.
-;; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.
-{:bootstrapped "census at base 0.9.4" :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "vs.jit.runtime-abi" :namespaces #{"vs.jit.runtime-abi"}}
-

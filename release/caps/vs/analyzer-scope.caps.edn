@@ -1,0 +1,16 @@
+;; release/caps/vs/analyzer-scope.caps.edn — library vs/analyzer-scope's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "vs/analyzer-scope"
+ :namespaces #{"vs.analyzer-scope"}
+ :caps #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdin" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "vs.analyzer-scope/java-arm? -> System/getenv (1 hops)"
+           "wasi:cli/exit" "vs.analyzer-scope/java-arm? -> System/exit (1 hops)"
+           "wasi:cli/stdin" "vs.analyzer-scope/in-ns-ctx -> vs.analyzer-scope/nsc-register! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (34 hops)"
+           "wasi:clocks/monotonic-clock" "vs.analyzer-scope/java-arm? -> System/nanoTime (1 hops)"
+           "wasi:clocks/wall-clock" "vs.analyzer-scope/in-ns-ctx -> vs.analyzer-scope/nsc-register! -> … -> vs.core/task-loop! -> System/currentTimeMillis (6 hops)"
+           "wasi:filesystem/preopens" "vs.analyzer-scope/in-ns-ctx -> vs.analyzer-scope/nsc-register! -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:filesystem/types" "vs.analyzer-scope/in-ns-ctx -> vs.analyzer-scope/nsc-register! -> … -> vs.core/fr-materialise-text -> wasi/path-read (6 hops)"
+           "wasi:io/streams" "vs.analyzer-scope/in-ns-ctx -> vs.analyzer-scope/nsc-register! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (34 hops)"}
+ :dynamic false}
