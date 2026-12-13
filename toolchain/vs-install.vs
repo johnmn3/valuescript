@@ -83,15 +83,27 @@
 
 ;; ── build ────────────────────────────────────────────────────────────────────────────────────────
 
+(declare build-proved!)
+
 (defn- build! [vs src out libs]
   (let [t-all (now)
         vs (abs-path vs) src (abs-path src) out (abs-path out) libs (mapv abs-path libs)
-        name (base out)
+        aot (aot-dir vs)]
+    (when (exists? (str out "/INSTALL.edn")) (fail! (str out "/INSTALL.edn already exists — build into an absent or empty directory")))
+    (when-not (exists? (str aot "/out/vs-aot")) (fail! (str "no launcher " aot "/out/vs-aot — build it: cc -o " aot "/out/build " aot "/build.c && " aot "/out/build")))
+    ;; 0. G8: every --lib jar is re-proven BEFORE anything is created or compiled, so a refused jar refuses the build
+    ;; with no output tree at all (release/prove-lib-jars names the jar and the capability)
+    (let [proved (mapv (fn [j p] (assoc p :path j)) libs
+                       (try (release/prove-lib-jars (mapv (fn [j] {:path j :bytes (read-bytes j)}) libs))
+                            (catch Exception e (fail! (ex-message e)))))]
+      (doseq [p proved, w (:warnings p)] (println (str "vs-install: " (:path p) ": " (:line w))))
+      (build-proved! vs src out proved t-all))))
+
+(defn- build-proved! [vs src out proved t-all]
+  (let [name (base out)
         aot (aot-dir vs)
         wasm (str out "/app/" name ".wasm")
         names (str out "/app/" name ".names")]
-    (when (exists? (str out "/INSTALL.edn")) (fail! (str out "/INSTALL.edn already exists — build into an absent or empty directory")))
-    (when-not (exists? (str aot "/out/vs-aot")) (fail! (str "no launcher " aot "/out/vs-aot — build it: cc -o " aot "/out/build " aot "/build.c && " aot "/out/build")))
     (run! "mkdir" ["mkdir" "-p" (str out "/app/META-INF/vs") (str out "/bin") (str out "/lib") (str out "/cache")] {})
     ;; 1. the wasm: vs compile, on the leg (VS_ENGINE=wasmtime), against the deps.edn roots when the app has one
     (let [roots (when (exists? (str pwd "/deps.edn"))
@@ -118,20 +130,13 @@
           ;; 4. caps and libraries
           pr (proof/prove-module! wb)
           proven (set (:proven pr))
-          lrows (mapv (fn [j]
-                        (let [jb (or (read-bytes j) (fail! (str "no library jar " j)))
-                              ;; G8: the jar is re-proven (its records by the record proof against its own caps.edn,
-                              ;; its legs by the import proof) and its PROVEN legs' union is what the app must cover —
-                              ;; its caps.edn is never taken as leaf facts; a refusal names the jar and the capability
-                              pf (try (release/prove-jar jb)
-                                      (catch Exception e (fail! (str j ": " (ex-message e)))))
-                              caps (into #{} (mapcat identity (vals (:caps pf))))
-                              _ (doseq [w (:warnings pf)] (println (str "vs-install: " j ": " (:line w))))
-                              over (remove proven caps)]
-                          (when (seq over) (fail! (str j " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
-                          (write! (str out "/lib/" (base j)) jb)
-                          {:jar (str "lib/" (base j)) :sha256 (sha/hex jb) :caps caps}))
-                      libs)]
+          ;; the jars were proven before anything was created (proved, above); their union must be inside the app's caps
+          lrows (mapv (fn [{:keys [path bytes caps]}]
+                        (let [over (remove proven caps)]
+                          (when (seq over) (fail! (str path " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
+                          (write! (str out "/lib/" (base path)) bytes)
+                          {:jar (str "lib/" (base path)) :sha256 (sha/hex bytes) :caps caps}))
+                      proved)]
       (write! (str out "/app/META-INF/vs/caps.edn")
               (str ";; META-INF/vs/caps.edn — the capabilities app/" name ".wasm's imports prove (vs.toolchain.build-proof)\n"
                    "{:caps " (edn-set proven) "}\n"))

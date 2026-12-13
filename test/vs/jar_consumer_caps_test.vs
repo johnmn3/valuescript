@@ -292,3 +292,25 @@
       (is (= [] (model/cap-change-problems lock-v1-v2 l)))))
   (testing "re-ingesting the same jar adds no row"
     (is (nil? (:cap-changes (model/lock-with-jar-deps lock-v1 [leaf-v1] {app [dep]}))))))
+
+;; ── vs-install build proves its --lib jars before it creates anything ────────────────────────────────────────────────
+
+(deftest lib-jars-are-proved-before-a-build-creates-anything
+  (testing "honest jars: one row each, in order, with the proven union and the bytes to ship"
+    (let [rows (rel/prove-lib-jars [{:path "a/good.jar" :bytes jar-v1} {:path "b/wide.jar" :bytes (dep-jar v1-ents (conj v1-reach "wasi:random/random"))}])]
+      (is (= 2 (count rows)))
+      (is (= v1-reach (:caps (first rows))))
+      (is (= jar-v1 (:bytes (first rows))))
+      (is (= [] (:warnings (first rows))))
+      (is (= 1 (count (:warnings (second rows)))))
+      (is (= v1-reach (:caps (second rows))))))
+  (testing "a refused jar throws naming the jar and the capability, before any later jar is looked at"
+    (let [e (thrown #(rel/prove-lib-jars [{:path "a/bad.jar" :bytes (dep-jar v1-ents #{})} {:path "b/never.jar" :bytes nil}]))]
+      (is (= :release/jar-refused (:type (ex-data e))))
+      (is (= "a/bad.jar" (:path (ex-data e))))
+      (is (has-sub (ex-message e) "a/bad.jar: JAR REFUSED"))
+      (is (has-sub (ex-message e) "wasi:cli/environment"))))
+  (testing "an unreadable jar is a refusal naming its path"
+    (is (has-sub (thrown-msg #(rel/prove-lib-jars [{:path "gone.jar" :bytes nil}])) "no library jar gone.jar")))
+  (testing "no jars: nothing to prove"
+    (is (= [] (rel/prove-lib-jars [])))))

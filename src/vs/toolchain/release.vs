@@ -856,6 +856,20 @@
                                              (str/join ", " beyond) " beyond its proof; the consumer takes the proven set")})))
                            proven))})))
 
+(defn prove-lib-jars
+  "G8, for vs-install build: re-prove every --lib jar BEFORE the build creates anything. jars is [{:path :bytes}] (bytes
+   nil: the jar is unreadable). Returns [{:caps #{every proven cap, all legs} :proof <prove-jar result> :bytes
+   :warnings [row…]}] in order; the first refusal throws :release/jar-refused with the message \"<path>: <why>\"
+   (a refused jar names itself and the capability), so a caller that proves first creates nothing when one is refused."
+  [jars]
+  (mapv (fn [{:keys [path bytes]}]
+          (when (nil? bytes) (fail :release/jar-refused (str "no library jar " path) {:path path}))
+          (let [pf (try (prove-jar bytes)
+                        (catch Exception e (fail :release/jar-refused (str path ": " (ex-message e)) (assoc (or (ex-data e) {}) :path path))))]
+            {:bytes bytes :proof pf :warnings (:warnings pf)
+             :caps (into #{} (mapcat identity (vals (:caps pf))))}))
+        jars))
+
 (defn lock-jar-proofs
   "G8, for the tools that verify a consumer lock (build-lock verify, check-build-lock): {label proof-or-{:error
    msg}} for every jar leaf of lock, each re-proven by prove-jar from the bytes (read-jar <its :resolved :jar
