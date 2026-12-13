@@ -144,9 +144,15 @@
     (when (and i (not (meta-entry? k))) [(subs k 0 i) (subs k (inc i))])))
 
 (defn- entries-by-dir
-  "{dir {file bytes}} of an entry map (image-records' grouping)"
+  "{dir {file bytes}} of an entry map (image-records' grouping): the entries sorted by directory and each directory's
+   map built once. MEASURED 2026-12-13 (the record proof, release check --caps, wasmtime): the grouping as a reduce of
+   update over one growing map left the slab ~60 KB a record past what the records hold — 4,861 records 126 -> 412 MB,
+   9,721 records 186 -> 797 MB — so check --caps peaked 1.92 GB at 19,441 records and ran the 2 GiB slab out at 22,436
+   (land-next). Sorted and built once: 126 -> 164 MB and 186 -> 263 MB, the same map."
   [ents]
-  (reduce (fn [m [k v]] (if-let [[d f] (split-path k)] (update m d (fn [x] (assoc (or x {}) f v))) m)) {} ents))
+  (let [ts (sort-by first (keep (fn [[k v]] (when-let [[d f] (split-path k)] [d f v])) ents))]
+    (into {} (map (fn [grp] [(first (first grp)) (into {} (map (fn [[_ f v]] [f v]) grp))])
+                  (partition-by first ts)))))
 
 (defn image-records
   "{record-name {:dir :record :deps [callee…] :modules {entry bytes}}} of a jar-entry map (or a laid-out tree's map):

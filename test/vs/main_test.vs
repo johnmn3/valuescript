@@ -15,6 +15,7 @@
             [vs.main.fs :as fs]
             [vs.main.java :as j]
             [vs.main.read :as rd]
+            [vs.main.run :as run]
             [vs.main.seslink :as seslink]
             [vs.main.test :as t]
             [vs.toolchain.serving :as serving]))
@@ -449,3 +450,11 @@
       (is (not (fs/file? (str root "/vs/compile/k2/receipts.out"))))
       (fs/rm-rf root)
       (is (not (fs/directory? root))))))
+
+(deftest heavy-lock-argv
+  (testing "VS_HEAVY_LOCK set: the process runs under flock(1) on it, which drops the lock when the process exits"
+    (is (= ["flock" "/l/big.lock" "wasmtime" "run" "t.wasm" "cut-group" "/" "/s" "3"]
+           (run/heavy-locked ["wasmtime" "run" "t.wasm" "cut-group" "/" "/s" "3"] "/l/big.lock"))))
+  (testing "unset or empty: the argv as it is (no lock, the default)"
+    (is (= ["wasmtime" "run"] (run/heavy-locked ["wasmtime" "run"] nil)))
+    (is (= ["wasmtime" "run"] (run/heavy-locked ["wasmtime" "run"] "")))))

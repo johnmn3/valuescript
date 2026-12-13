@@ -434,3 +434,41 @@
       (is (<= (* 2 max8) (* 3 max2))))
     (testing "the one-process cut of 8 allocates more than any one of the 8 processes (the proxy sees the sum)"
       (is (> whole8 max8)))))
+
+
+;; ── the record proof's memory (release check --caps; src/vs/toolchain/release.vs entries-by-dir) ─────────────────────
+;; The proof's live set peaked ~95 KB a record (1.92 GB at 19,441 records, the 2 GiB slab out at 22,436): image-records'
+;; grouping as a reduce of update over one growing map. Its allocation per record must not grow with the record count
+;; (vs.memstat laps: the bytes allocated over the sixteen classes, the proxy a test can read; a run's slab high-water
+;; only rises, so it cannot be lapped).
+
+(defn- synth-ents
+  "n records in fixture.pure, each calling the one before it (a chain: reach walks every record)"
+  [n]
+  (apply merge (map (fn [i] (let [nm (str "fixture.pure/s" i)]
+                              (rec-ents nm (if (pos? i) [(str "fixture.pure/s" (dec i))] [])
+                                        (if (pos? i) [(str "fixture.pure/s" (dec i))] []))))
+                    (range n))))
+
+(defn- proof-alloc [ents]
+  (mstat/lap!)
+  (let [f (rel/records-findings bundle ents)
+        [a _] (mstat/lap-bytes (mstat/lap!))]
+    [a f]))
+
+(deftest record-proof-allocation-flat
+  (let [[a1 f1] (proof-alloc (synth-ents 400))
+        [a4 f4] (proof-alloc (synth-ents 1600))]
+    (println (str "  record-proof: allocated per record " (quot a1 400) " B at 400 records, " (quot a4 1600) " B at 1600"))
+    (testing "the proof is the same proof: every record checked, none red"
+      (is (= {:checked 400 :red []} f1))
+      (is (= {:checked 1600 :red []} f4)))
+    (testing "allocation per record at 4x the records is within 1.25x of the smaller run's"
+      (is (pos? a1))
+      (is (<= (* 4 a4) (* 5 (* 4 a1)))))
+    (testing "image-records groups a tree's files by directory, the same map as one record at a time"
+      (let [ents (synth-ents 50)
+            recs (rel/image-records ents)]
+        (is (= 50 (count recs)))
+        (is (= (rel/image-records (select-keys ents ["records/fixture.pure/s7/record" "records/fixture.pure/s7/deps"])) (select-keys recs ["fixture.pure/s7"])))
+        (is (= ["fixture.pure/s6"] (:deps (get recs "fixture.pure/s7"))))))))
