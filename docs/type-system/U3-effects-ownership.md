@@ -646,6 +646,29 @@ Measured (r31, 6:55:31–7:03:33 AM ET, 482 s; receipt §40): **277 passed, 0 fa
 ten-binding pin. Every scan reads as r30 (core.vs 3,108, `any` 2,259, "pure" 542, "top" 301; macros.vs 135;
 analyzer.vs 4,344; reader.vs 118), and the four core.vs summaries are r30's, character for character.
 
+**Amended 2026-12-12, 8:10–8:45 PM ET** (branch `ts/unit-3`, source only; main `3298335813a` merged as `81e814fb5`):
+steps 4 and 6–9 are written in `analyzer.vs` for the one probe pair (rule 22), none of it run yet — it is the analyzer's
+own member code, measured only on a linked pair. What is in the source, and where it differs from §3:
+- Step 4: `vs-def-core` calls `eo-note-def-site!` beside `lu-note-def!` (not for a walk's rewrite of the def it walks,
+  F1's `f1-walk-q` rule); `f1-qverdict` answers `eo-qverdict` for a name F1 never noted; `^:pure` / `^:impure` marks
+  are noted as `[q -2 "pure"|"impure"]` and trusted (§7 Q4; `eo-mark-find`, and `eo-kind-find` skips them).
+  `f1-core-verdict` is unchanged: the corpus table it would read is unit 1's transport (§6 (c)).
+- Step 6: `lu-use-call` reads `eo-borrowed-at?` beside `lu-noret?` (corpus callees, as C4); `lu-fresh-callee?` reads
+  `eo-fresh-result?` for corpus callees (§7 Q2). **Not done:** A2's supersession of a `[:reuse i]` call — `rt-supersede`
+  frees the old version, and a reuse callee may answer that same block; it waits on reading `rt-supersede`'s identity case.
+- Step 7: `zh-lin` takes `(h … acc …)` at `[:reuse i]` through `h__zhr<i>` (zh-lin over h's body, four deep, guarded on
+  h's var); THE OWNED LOOP ACCUMULATOR (first binding) and the reduce seed admit a `:fresh` call, bound once in front of
+  the site and taken in place only when `zh-seed-test` holds (`(transient v)` copies v either way, so no freshness is
+  trusted for correctness). **Not done:** `zh-read-ok?` admitting the accumulator at a callee's `:borrowed` position —
+  the accumulator is a transient there, and a borrowing callee's reads (`first`, `seq`, `=`) need not accept one.
+- Step 8: THE CONSTRUCTOR SEEN and THE OWNED CELL in `eo-walk-top` (between F5 and ZH). THE OWNED CELL's borrow reads
+  are `count` / `nth` / `get` / `peek` (not `contains?`: not checked on a transient here); a linear update must be in
+  statement position (its value would be the transient); the let's own final read (c) is not taken yet, so a key read
+  whole keeps its cell. THE CONSTRUCTOR SEEN refuses a merge past eight entries and an assoc of a key the literal has.
+- Step 9: every site that copies a body (ZH's copies, THE CONSTRUCTOR SEEN, THE OWNED CELL's instances) is guarded on
+  the copied defn's var by `zh-guard`.
+- Pins added: `f1-reads-the-projection` (u3_effect_rows_test), `l21-reads-the-summaries` (u3_ownership_test).
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,
