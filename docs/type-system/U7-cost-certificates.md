@@ -141,9 +141,12 @@ code (`core.vs:5208`, `prog--conj`).
 
 `rep` comes from the U1 type table's `:in-flight` (`docs/wave8-perf/P3-immediates.md` §5.2, the table's shape).
 An argument is `"raw"` only where the rung consumes the op that takes it: a `let` or `loop` init, a `recur` argument,
-an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's exit. An op in value position — the
-definition's result outside a loop, a call's argument, a collection item — is the generic `num-*` call, which boxes
-its result and its constants, so its arguments are `"box"` (`jit_wasm.vs:4001`, the parameter edge; §2.4b, measured).
+an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's exit, and the definition's result
+(consumed: §2.10 row 22 — a raw-result definition answers its result raw, and the box around the call is the call
+shape's, which S6 charges a non-raw-result definition and `pin!` subtracts from a raw-result one; the coordinator's
+ruling, 2026-12-12 11:20 PM ET). An op in value position — a call's argument, a collection item — is the generic
+`num-*` call, which boxes its result and its constants, so its arguments are `"box"` (`jit_wasm.vs:4001`, the
+parameter edge; §2.4b, measured).
 `cir-of` writes the reps by this rule; the checker does not re-derive it, so a `"raw"` sink is caught by the pin.
 
 The names a CIR binds — its parameters, each `:let`'s and each `:loop`'s — are distinct: the scope rules (§2.4b) read
@@ -239,12 +242,14 @@ What no rule covers (named again in `vs.cost.axioms`'s docstring), so a bound is
   not read). `pin!` calls `(f a …)` from a closure that holds `f`, which reads 0 beside the box above.
 - **An op the rung does not consume runs boxed.** The rung runs an op raw only where it consumes the value: a `let`
   or `loop` init, a `recur` argument, an operand of a consumed op, an `if` test, an arm of a consumed `if`, a loop's
-  exit. An op in value position — the definition's result outside a loop, a call's argument, a collection item — is
-  "a boxed sink": the generic `num-*` call, which boxes its result and each constant operand outside the box table
+  exit, and the definition's result (§2.3: consumed, per §2.10 row 22). An op in value position — a call's argument, a
+  collection item — is "a boxed sink": the generic `num-*` call, which boxes its result and each constant operand outside the box table
   (`cbox_i32`'s −1,024..65,535, as two words past 32 bits; a double outside `r.bf`'s cache) (`jit_wasm.vs:4001`, the
   parameter edge). MEASURED (§5, probes 17 and 20): `(+ n 2000000000)` as a definition's result reads 2 blocks,
   `(* (+ n 70000) (- n 90000))` 5, `(+ x 0.5)` 3, all freed, from a driver that calls each by name and answers nil,
-  so they are the body's, not the entry's; the same ops in a loop read none at every trip count. So the `"raw"` rows
+  so they are the body's, not the entry's; the same ops in a loop read none at every trip count. (Read against row 22
+  since the 2026-12-12 ruling: a definition's result is consumed in the CIR, and its box is the call shape's, which the
+  certificate and the pin account for there; that reading of probes 17 and 20 is NOT re-measured.) So the `"raw"` rows
   of §2.5 hold where the rung consumes the op, and an op in value position takes `"box"`, for which the table has no
   arithmetic or comparison row: the certificate is `cost none :no-axiom` and no claim is proved. Step 5's `cir-of`
   must write the reps by this rule; a CIR that writes `"raw"` for a sink is unsound, and the pin catches it.
