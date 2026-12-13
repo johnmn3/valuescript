@@ -9661,7 +9661,7 @@
 ;; ── the summary as data (§2.1, §2.2): what the test surface and the other units read ──
 (defn eo-labels-set [bits]
   (loop [i 0 s (hash-set)]
-    (if (< i 7) (recur (+ i 1) (if (eo-has? bits (eo-label-bit i)) (conj s (keyword (eo-label-name i))) s)) s)))
+    (if (< i 7) (recur (+ i 1) (if (eo-has? bits (eo-label-bit i)) (vs.core/rt-set-assoc s (keyword (eo-label-name i))) s)) s)))
 (defn eo-target-data [t]   ;; "p0.code" → [:p 0 :code] · "g:ns/x" → [:g "ns/x"] · "f:a" → [:free "a"]
   (cond
     (string-starts-with? t "g:") (vector :g (substring-from t 2))
@@ -9673,10 +9673,10 @@
   (loop [i 0 s (hash-set)]
     (if (< i (count cells))
       (let [c (nth cells i)]
-        (recur (+ i 1) (conj s (vector (if (string-starts-with? c "r:") :r :w) (eo-target-data (substring-from c 2))))))
+        (recur (+ i 1) (vs.core/rt-set-assoc s (vector (if (string-starts-with? c "r:") :r :w) (eo-target-data (substring-from c 2))))))
       s)))
 (defn eo-latent-set [bits]
-  (loop [i 0 s (hash-set)] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (conj s i) s)) s)))
+  (loop [i 0 s (hash-set)] (if (< i 30) (recur (+ i 1) (if (eo-lat? bits i) (vs.core/rt-set-assoc s i) s)) s)))
 (defn eo-result-data [r]
   (cond
     (= r "fresh") :fresh
@@ -9692,14 +9692,14 @@
     :else :shared))
 (defn eo-ent-summary [e]
   (let [ms (nth e 6)]
-    (hash-map :arity (nth e 1)
+    {:arity (nth e 1)
               :rest (nth e 2)
-              :effect (hash-map :labels (eo-labels-set (nth e 3)) :cells (eo-cells-set (nth e 4)) :latent (eo-latent-set (nth e 5)))
-              :own (hash-map :params (loop [i 0 v []]
+              :effect {:labels (eo-labels-set (nth e 3)) :cells (eo-cells-set (nth e 4)) :latent (eo-latent-set (nth e 5))}
+              :own {:params (loop [i 0 v []]
                                        (if (< i (count ms))
                                          (recur (+ i 1) (conj v (let [m (nth ms i)] (cond (= m 0) :borrowed (= m 1) :consumed :else :shared))))
                                          v))
-                             :result (eo-result-data (nth e 7))))))
+                             :result (eo-result-data (nth e 7))}}))
 (defn eo-target-text [t]   ;; [:p 0 :code] → "p0.code"
   (let [k (name (nth t 0))]
     (cond (= k "g") (str "g:" (nth t 1))
@@ -9712,13 +9712,18 @@
         (str "reuse:" (nth r 1))
         (let [p (nth r 2)]
           (loop [i 0 s (str "alias:" (nth r 1))]
-            (if (< i (count p)) (recur (+ i 1) (str s "." (let [x (nth p i)] (if (string? x) x (name x))))) s)))))
+            (if (< i (count p)) (recur (+ i 1) (str s "." (let [x (nth p i)] (name x)))) s)))))
     (name r)))
+(defn eo-set-items [st]   ;; a set's elements as a vector, by the kernel's item rows (a member cannot seq or vec a set)
+  (let [it (vs.core/rt-items st)
+        k (vs.core/rt-seqkind it)
+        n (vs.core/rt-seqn it k)]
+    (loop [i 0 v []] (if (< i n) (recur (+ i 1) (conj v (vs.core/rt-seqat it k i))) v))))
 (defn eo-summary-entry [s]   ;; the summary as data → its entry (no name)
   (let [eff (get s :effect)
         own (get s :own)
         ls (get eff :labels)
-        cv (vec (get eff :cells))
+        cv (eo-set-items (get eff :cells))
         lv (get eff :latent)
         ps (get own :params)]
     [nil
@@ -9738,7 +9743,7 @@
 (defn eo-lines [summary]   ;; one arity's summary → its two record lines
   (let [e (eo-summary-entry summary)] (vector (eo-effect-line e) (eo-own-line e))))
 (defn eo-parse-lines [lines]   ;; and back: {:effect … :own …}
-  (let [s (eo-ent-summary (eo-parse-entry lines))] (hash-map :effect (get s :effect) :own (get s :own))))
+  (let [s (eo-ent-summary (eo-parse-entry lines))] {:effect (get s :effect) :own (get s :own)}))
 ;; the purity projection (§2.1): what F1's gate asks of a row
 (defn eo-purity [effect]
   (let [ls (if (nil? effect) nil (get effect :labels))
