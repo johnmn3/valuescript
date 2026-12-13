@@ -177,3 +177,17 @@ Branch release/g4-caps = origin/main 3298335813a + 4 commits (9f6f72ac10 tool, d
 - **Lint:** `bb lint` output on the branch is identical to main's (kondo stops with errors 20, warnings 37, pre-existing).
 - **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13. Fresh result: the fixtures drive the release tool to the verdicts above, as the red proof shows.
 - **Blocker:** none.
+
+## 1:00 PM ET · ts-effects · G9 unverified items on ts/release-g9 @ 01b79199a1, pushed
+
+- **Real load (vs-embed built from the branch, `src/term/hosts/c/build <scratch c-api>`):** manifest boot of one record module that imports `l.System/getenv` (records/vs.macros/f6-on%3f/fn.wasm), over a dev image byform.wasm (read-only, from /workspace/eve-ds-1211). Script: /workspace/ts-effects-scratch/g9-work/real/load.sh.
+  - `VS_GRANT=wasi:cli/stdout`: `X 0 0 1000000 0 0 0 load CAP REFUSED: l.System/getenv reaches wasi:cli/environment, which the grant does not hold (VS_GRANT)`
+  - `VS_GRANT=wasi:cli/environment`: `L 0 0 1000000 1822 299 5 0:held` (loaded)
+  - VS_GRANT unset: loaded (baseline holds environment).
+  - Before: the same stdout-only grant on main's vs-embed (3298335813) **loads** it (`L … 0:held`).
+- **vs-load-node:** its `load()` is reachable only through session-emitted modules, and a session `defn` with System/getenv does not emit an l-import, so I did not drive it that way. Instead, the module's real imports run through vs-caps.mjs capRefusal: refused under VS_GRANT=wasi:cli/stdout, not under wasi:cli/environment or unset. The node test also checks that load() calls it before binding.
+- **vs-boot** is untouched at runtime: it uses rec_bind (loader-caps.c 10/10, `-fsyntax-only` clean).
+- **host_check_world_test:** the seven deftests run in 19 ms in-process. The cost is the build: 104 s cold under `vs run`, 4.7 s warm. On the pinned native engine, `vs test` passes it at the default bound with a cold AOT cache (66 s wall). The two `FAIL(timeout 60s)` runs this morning were on a box with no engine pack (fetch 404 without a token). Fix: a per-file `;; vs-test-timeout: 300` with the reason in the file; the global stays 60 s and no assertion changed.
+- **Engine pack:** with `GH_TOKEN=$(gh auth token)` (never printed), bin/vs on this branch runs `-e (+ 1 2)` → 3 and passes the test above. It uses the pinned prebuilt (engine.sources dated Dec 10), which does NOT contain the loader change; the engine with vs-caps.h needs the next pack.
+- **Blocker:** none.
+
