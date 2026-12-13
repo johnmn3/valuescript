@@ -112,3 +112,14 @@ Plan: (1) re-run the records census at this tree and review each namespace's rea
 - **Next:** read those results, then the final report.
 - **Blocker:** none.
 
+
+## 12:35 PM ET · ts-effects · G9 on ts/release-g9, merged with ts/release-g1g3
+
+- **Integration:** ts/release-g9 was already pushed, so I **merged** origin/ts/release-g1g3 (c299276780) into it. No force-push, and no conflicts. g1g3's release.vs change (the `leaf-modules` bypass removed, every import through classify-import) and my cap-table aliasing both stay. build_proof link-modules has "l".
+- **Fixes since 11:40:**
+  - require-family! refuses not-served first, and the world check applies only to a Roots *record*. vs.cap/*roots* holds its docstring (a String) until bound, which made host_bridge_test fail 5 on my first push (16/5). The test is back to 21/0 and has a new case for the unbound default.
+  - System/in, out and err are mapped to stdin/stdout/stderr caps in the table, so they are never refused as unknown.
+- **Tests on the merged tree** (VS_ENGINE=wasmtime, VS_TEST_TIMEOUT=900, no lock): host_check_world 33/0, loader_caps_table 29/0, release_test 56/0, build_drift 107/0, host_bridge 21/0. loader-caps.c 10/10 (main: 5 fail). `node --test src/term/hosts/node/vs-caps.test.mjs` 9/9.
+- **Side items:** 69560fabf is the tip of origin/ts/unit-6, pushed. 3c353acde is NOT pushed; it's the only commit on local ts/unit-3 beyond origin/ts/unit-3 (cc27e92d91).
+- **Blocker:** none.
+
