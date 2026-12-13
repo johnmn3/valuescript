@@ -58,6 +58,19 @@
         m (if (and i (version? (subs n (inc i)))) (subs n 0 i) n)]
     (boolean (some (fn [b] (or (= m b) (str/ends-with? m (str "-" b)))) cc-bases))))
 
+(def step-ids-order ["1" "2" "3" "4" "5a" "5b"])
+(def step-ids (set step-ids-order))
+
+(defn plan
+  "The steps to run, in order: all of them, or the --steps chosen (5b brings 5a: it needs an installer, built or given).
+   Without \"1\" in the plan there is no hydrate."
+  [o]
+  (let [want (:steps o)]
+    (if (nil? want)
+      step-ids-order
+      (let [want (if (contains? want "5b") (conj want "5a") want)]
+        (vec (filter want step-ids-order))))))
+
 (def default-lib-url "https://github.com/johnmn3/vs-lib-demo.git")
 (def default-lib-sha "03f646b77a256f8a4259f891eee92835f0e33968")
 
@@ -65,11 +78,16 @@
   "[tree & opts] -> {:root :keep :installer :lib-url :lib-sha :cap} or {:error text}."
   [args]
   (loop [as (seq args)
-         o {:root nil :keep false :installer nil :lib-url default-lib-url :lib-sha default-lib-sha :cap 180 :warmup-cap 900}]
+         o {:root nil :keep false :installer nil :lib-url default-lib-url :lib-sha default-lib-sha :cap 180 :warmup-cap 900 :steps nil}]
     (cond
-      (nil? as) (if (:root o) o {:error "usage: release-accept <tree> [--keep] [--installer UNPACKED-INSTALLER-DIR] [--cap SECONDS] [--warmup-cap SECONDS]"})
+      (nil? as) (if (:root o) o {:error "usage: release-accept <tree> [--keep] [--installer UNPACKED-INSTALLER-DIR] [--cap SECONDS] [--warmup-cap SECONDS] [--steps 2,5b]"})
       (= "--keep" (first as)) (recur (next as) (assoc o :keep true))
       (and (= "--installer" (first as)) (next as)) (recur (nnext as) (assoc o :installer (second as)))
+      (and (= "--steps" (first as)) (next as))
+      (let [ids (str/split (second as) #",")]
+        (if (and (seq ids) (every? (fn [i] (contains? step-ids i)) ids))
+          (recur (nnext as) (assoc o :steps (set ids)))
+          {:error (str "unknown step in --steps " (second as) " (steps: " (str/join " " step-ids-order) ")")}))
       (and (= "--cap" (first as)) (next as)) (recur (nnext as) (assoc o :cap (parse-long (second as))))
       (and (= "--warmup-cap" (first as)) (next as)) (recur (nnext as) (assoc o :warmup-cap (parse-long (second as))))
       (str/starts-with? (first as) "--") {:error (str "unknown option " (first as))}

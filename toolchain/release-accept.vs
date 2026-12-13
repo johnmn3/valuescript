@@ -10,7 +10,7 @@
 
    and prints ONE table: step, time, target, verdict (vs.toolchain.release-accept). Exit 0 only when every row PASSes.
 
-       vs-aot --host --inherit-env --dir /::/ release-accept.wasm <tree> [--keep] [--installer DIR] [--cap SECONDS] [--warmup-cap SECONDS]
+       vs-aot --host --inherit-env --dir /::/ release-accept.wasm <tree> [--keep] [--installer DIR] [--cap SECONDS] [--warmup-cap SECONDS] [--steps 2,5b]
 
    Its own XDG_CACHE_HOME, VS_RELEASE_STORE, TMPDIR and GITLIBS live in a temp dir it creates (mktemp -d; removed at the
    end unless --keep), so no cache of the host counts. Every command runs under `timeout <cap>` (default 180 s): a step
@@ -136,34 +136,47 @@
     (note (str "5b run $I/bin/greet-app, PATH without cc/gcc/clang (" (count (str/split p #":")) " dirs)") r cap)
     {:ok (and (= 0 (:exit r)) (= "Hello, VS!" (str/trim (:out r)))) :ms (:ms r)}))
 
+(def prepare-argv
+  "the untimed call that fetches the pinned engine and runs the install's prepare step when step 1 (hydrate) is not run"
+  ["--version"])
+
 (defn- run-all [tree tmp o]
   (let [env {"XDG_CACHE_HOME" (str tmp "/cache") "VS_RELEASE_STORE" (str tmp "/store") "TMPDIR" (str tmp "/tmp")
              "GITLIBS" (str tmp "/gitlibs") "VS_AOT_JOBS" "1"}
         vs (str tree "/bin/vs")
         opts {:cwd tree :env env}
+        pl (set (ra/plan o))
         nonce (+ 100000000 (rem (now-ms) 900000000))
         n (ra/nonce-expr nonce)
-        cap1 (ra/cap-for o :hydrate)
-        r1 (run [vs "hydrate"] cap1 opts)
-        _ (note "1 bin/vs hydrate" r1 cap1)
-        cap2 (ra/cap-for o :first-e)
-        r2 (run [vs "-e" "(+ 1 2)"] cap2 opts)
-        _ (note "2 vs -e '(+ 1 2)'" r2 cap2)
-        cap3 (ra/cap-for o :never-seen-e)
-        r3 (run [vs "-e" (:form n)] cap3 opts)
-        _ (note (str "3 vs -e '" (:form n) "'") r3 cap3)
-        cap4 (ra/cap-for o :release-check)
-        r4 (run [vs "release" "check"] cap4 opts)
-        _ (note "4 bin/vs release check" r4 cap4)
-        a (if (:installer o) (step5a-prebuilt tmp env (:installer o) o) (step5a tree tmp env o))
-        b (if (:ok a) (step5b tmp env o) {:ok false :ms 0})]
-    [{:step "1 bin/vs hydrate" :ok (= 0 (:exit r1)) :ms (:ms r1) :target-ms nil}
-     {:step "2 first vs -e '(+ 1 2)' after hydrate" :ok (and (= 0 (:exit r2)) (= "3" (str/trim (:out r2)))) :ms (:ms r2) :target-ms 50}
-     {:step (str "3 never-seen vs -e (nonce " nonce ")") :ok (and (= 0 (:exit r3)) (= (:expect n) (str/trim (:out r3)))) :ms (:ms r3) :target-ms nil}
-     {:step "4 bin/vs release check" :ok (= 0 (:exit r4)) :ms (:ms r4) :target-ms nil}
-     {:step (if (:installer o) "5a vs-install greet-app (PREBUILT installer, not built here)" "5a vs-install greet-app + acme.greet.jar")
-      :ok (:ok a) :ms (:ms a) :target-ms nil}
-     {:step "5b run greet-app, PATH without cc/gcc/clang" :ok (:ok b) :ms (:ms b) :target-ms nil}]))
+        row (fn [step ok ms target] {:step step :ok ok :ms ms :target-ms target})
+        s1 (when (pl "1")
+             (let [cap (ra/cap-for o :hydrate) r (run [vs "hydrate"] cap opts)]
+               (note "1 bin/vs hydrate" r cap)
+               (row "1 bin/vs hydrate" (= 0 (:exit r)) (:ms r) nil)))
+        _ (when (and (pl "2") (not (pl "1")))
+            (let [cap (ra/cap-for o :prepare) r (run (into [vs] prepare-argv) cap opts)]
+              (note (str "0 untimed: bin/vs " (str/join " " prepare-argv) " (the engine fetch and the install's prepare step; no hydrate)") r cap)))
+        s2 (when (pl "2")
+             (let [cap (ra/cap-for o :first-e) r (run [vs "-e" "(+ 1 2)"] cap opts)]
+               (note "2 vs -e '(+ 1 2)'" r cap)
+               (row (str "2 first vs -e '(+ 1 2)' after " (if (pl "1") "hydrate" "prepare, no hydrate"))
+                    (and (= 0 (:exit r)) (= "3" (str/trim (:out r)))) (:ms r) 50)))
+        s3 (when (pl "3")
+             (let [cap (ra/cap-for o :never-seen-e) r (run [vs "-e" (:form n)] cap opts)]
+               (note (str "3 vs -e '" (:form n) "'") r cap)
+               (row (str "3 never-seen vs -e (nonce " nonce ")")
+                    (and (= 0 (:exit r)) (= (:expect n) (str/trim (:out r)))) (:ms r) nil)))
+        s4 (when (pl "4")
+             (let [cap (ra/cap-for o :release-check) r (run [vs "release" "check"] cap opts)]
+               (note "4 bin/vs release check" r cap)
+               (row "4 bin/vs release check" (= 0 (:exit r)) (:ms r) nil)))
+        a (when (pl "5a") (if (:installer o) (step5a-prebuilt tmp env (:installer o) o) (step5a tree tmp env o)))
+        s5a (when a
+              (row (if (:installer o) "5a vs-install greet-app (PREBUILT installer, not built here)" "5a vs-install greet-app + acme.greet.jar")
+                   (:ok a) (:ms a) nil))
+        b (when (pl "5b") (if (:ok a) (step5b tmp env o) {:ok false :ms 0}))
+        s5b (when b (row "5b run greet-app, PATH without cc/gcc/clang" (:ok b) (:ms b) nil))]
+    (vec (remove nil? [s1 s2 s3 s4 s5a s5b]))))
 
 (defn main [args]
   (let [o (ra/parse-args args)]

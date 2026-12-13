@@ -85,7 +85,7 @@
 
 (deftest arguments
   (is (= {:root "/t" :keep false :installer nil :lib-url "https://github.com/johnmn3/vs-lib-demo.git"
-          :lib-sha "03f646b77a256f8a4259f891eee92835f0e33968" :cap 180 :warmup-cap 900}
+          :lib-sha "03f646b77a256f8a4259f891eee92835f0e33968" :cap 180 :warmup-cap 900 :steps nil}
          (ra/parse-args ["/t"])))
   (is (= "/i" (:installer (ra/parse-args ["/t" "--installer" "/i"]))))
   (is (true? (:keep (ra/parse-args ["/t" "--keep"]))))
@@ -108,3 +108,18 @@
       (let [o2 (ra/parse-args ["/t" "--cap" "30" "--warmup-cap" "50"])]
         (is (= 50 (ra/cap-for o2 :hydrate)))
         (is (= 30 (ra/cap-for o2 :first-e)))))))
+
+(deftest step-plan
+  (testing "the default plan is every step, in order"
+    (is (= ["1" "2" "3" "4" "5a" "5b"] (ra/plan (ra/parse-args ["/t"])))))
+  (testing "--steps picks steps, in the canonical order, and 5b brings 5a (it needs an installer, built or given)"
+    (is (= ["2" "5a" "5b"] (ra/plan (ra/parse-args ["/t" "--steps" "5b,2"]))))
+    (is (= ["2" "5a" "5b"] (ra/plan (ra/parse-args ["/t" "--steps" "2,5b" "--installer" "/i"]))))
+    (is (= ["2"] (ra/plan (ra/parse-args ["/t" "--steps" "2"]))))
+    (is (= ["1" "4"] (ra/plan (ra/parse-args ["/t" "--steps" "4,1"])))))
+  (testing "without step 1 there is NO hydrate"
+    (is (not (some #{"1"} (ra/plan (ra/parse-args ["/t" "--steps" "2,5b"]))))))
+  (testing "a step that does not exist is an error"
+    (is (some? (:error (ra/parse-args ["/t" "--steps" "7"]))))
+    (is (some? (:error (ra/parse-args ["/t" "--steps" "2,x"]))))
+    (is (some? (:error (ra/parse-args ["/t" "--steps"]))))))
