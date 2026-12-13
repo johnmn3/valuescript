@@ -123,3 +123,15 @@ Plan: (1) re-run the records census at this tree and review each namespace's rea
 - **Side items:** 69560fabf is the tip of origin/ts/unit-6, pushed. 3c353acde is NOT pushed; it's the only commit on local ts/unit-3 beyond origin/ts/unit-3 (cc27e92d91).
 - **Blocker:** none.
 
+
+## ds-lanes — 12:44 ET
+
+- **G7 — READY.** johnmn3/valuescript branch  @  (off origin/main 3298335813, pushed, ls-remote verified).
+- **Fix taken: (a), plus a proof of (b).** The spike no longer claims an empty verdict.  gains : a caps.edn with , no  and no per-namespace , which  refuses (, "carries no per-sister :caps map"). All five sites in  (63, 254, 292, 336, 397) now use it. (a) could not honestly write a *proven* verdict there, because the spike runs no build proof. So the jars now say "unproven" instead of claiming .
+- **(b) shown too:** no shipped path reaches the spike. Nothing under bin, scripts, src, toolchain, release, bazel, build, .github or the root config files names  or runs . The only mentions are two docstrings, in build_jar.vs:306 and release.vs:6, which say where their code was promoted from. The shipped release tool writes its delta and refreeze jars with the proven reach and a  (release.vs:501, :530).
+- **Test:** new . Red before the spike fix: **14 passed, 3 failed**. After: **17 passed, 0 failed** (via , and via compile plus wasmtime).
+- **Existing tests** (VS_AOT_JOBS=1, VS_TEST_TIMEOUT=180): build_jar_test 90/0, jar_consumer_caps_test 22/0, build_model_test 51/0, release_test 44/0, builder_first_push_release_test 30/0, pmap_release_test 28/0. The last two hit  at the default 60 s bound during a loaded run, and pass at 180 s both on main and on the branch.
+- **Fresh repro of the fix:** the spike's  verb wrote .
+- **Lint:**  stops at lint-kondo on main with errors 20, warnings 37 (pre-existing, test/perf/levers ns names and similar). On the branch it gives the same output, identical apart from timing.
+- **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003.  hit lines 63, 254, 292, 336 and 397. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13. dprint is not on PATH; bb lint fails earlier, at kondo.
+- **Blocker:** none.
