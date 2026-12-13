@@ -990,28 +990,14 @@
     (when quiet (b/err! ctx (:out r)))
     (:exit r)))
 
-(defn heavy-locked
-  "argv run under the heavy-job lock: `flock <lock> argv…` (flock(1) takes the lock, runs argv, and the lock goes when
-   argv exits), or argv as it is when lock is nil or empty (no lock)"
-  [argv lock]
-  (if (and (string? lock) (seq lock)) (into ["flock" lock] argv) argv))
-
-(defn- heavy-lock
-  "VS_HEAVY_LOCK: the lock file a long release verb takes around each of its heavy processes, so it interleaves with
-   other heavy jobs on a shared machine instead of holding them off for hours (2026-12-13: a cut of 156 deltas). Unset
-   or empty: no lock (the default; no machine's path is built in). A box sets it, e.g. VS_HEAVY_LOCK=/workspace/bigjob.lock."
-  [ctx]
-  (let [l (env ctx "VS_HEAVY_LOCK")] (when (seq l) l)))
-
 (defn- release-tool
   "The PINNED, precompiled toolchain/release.vs (toolchain/release.pin), run with `words`: never compiled here (John's
    M5 receipt docs/release/receipts/mac-20261206-1702.txt: compiling it on first use AOT-built the front, 1216 C files).
    Its module is a blob of the release store, fetched with the release and sha256-verified, run on the engine's vs-aot
    when that answers from a prebuilt object (VS_AOT_NO_COMPILE=1: 69 otherwise), else on wasmtime, else refused; `/`
    preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through. With `lock`,
-   each process runs under it (heavy-locked)."
-  ([ctx words capture] (release-tool ctx words capture nil))
-  ([ctx words capture lock]
+   each process runs under it (c/heavy-locked)."
+  [ctx words capture lock]
   (let [r (:vsroot ctx)
         st (release-store ctx)
         pinf (str r "/toolchain/release.pin")
@@ -1036,23 +1022,23 @@
             (when (not= k (release-pin-field pin "direct"))
               (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)"))
             (let [n (when (fs/file? a)
-                      (h/proc-run (heavy-locked (into [a "--host" "--dir" "/::/" t] words) lock)
+                      (h/proc-run (c/heavy-locked (into [a "--host" "--dir" "/::/" t] words) lock)
                                   {:in :inherit :out outm :err :capture
                                    :env {"VS_AOT_NO_COMPILE" "1" "VS_AOT_PROGRESS" "0"}}))]
               (if (and n (not= 69 (:exit n)))
                 (do (b/err! ctx (:err n)) {:exit (:exit n) :out (:out n)})
-                (let [w (try (h/proc-run (heavy-locked (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
+                (let [w (try (h/proc-run (c/heavy-locked (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
                                                               "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words) lock)
                                          {:in :inherit :out outm :err :inherit})
                              (catch :default _ nil))]
                   (if (and w (not= 127 (:exit w)))
                     {:exit (:exit w) :out (:out w)}
-                    (fail "vs: REFUSED: no way to run the release tool without compiling — install wasmtime 45.0.1 (docs/build.md), or use an engine pack that carries its object"))))))))))))
+                    (fail "vs: REFUSED: no way to run the release tool without compiling — install wasmtime 45.0.1 (docs/build.md), or use an engine pack that carries its object")))))))))))
 
 (defn- release-run!
   "the tool run with `words`, its exit code (stdout passed through)"
   [ctx words]
-  (:exit (release-tool ctx words false)))
+  (:exit (release-tool ctx words false nil)))
 
 (defn- aot-law
   "vs-aot --law: [toolchain-id host] — the host is the host-recipe directory's name before its first `.`"
@@ -1080,7 +1066,7 @@
         stage (str w "/" host)
         _ (fs/rm-rf w)
         _ (fs/mkdirs stage)
-        p (release-tool ctx ["delta-modules" r st d mods] true)
+        p (release-tool ctx ["delta-modules" r st d mods] true nil)
         paths (when (= 0 (:exit p)) (remove (fn [l] (= "" (str/trim l))) (str/split-lines (or (:out p) ""))))]
     (cond
       (not= 0 (:exit p)) 1
@@ -1130,7 +1116,7 @@
    VS_HEAVY_LOCK (heavy-lock): each process takes the lock and drops it when it exits — the cut never holds it between
    groups, so other heavy jobs run in its gaps (flock is not FIFO: a waiting job may go first)."
   [ctx r st]
-  (let [lock (heavy-lock ctx)
+  (let [lock (c/heavy-lock ctx)
         p1 (if (and lock (not= 0 (:exit (try (h/proc-run ["flock" "--version"] {:in :inherit :out :capture :err :capture})
                                               (catch :default _ {:exit 127})))))
              (do (b/errln! ctx (str "vs: REFUSED: VS_HEAVY_LOCK is " lock " and there is no flock(1) on PATH")) {:exit 1})
@@ -1165,7 +1151,7 @@
       "delta" (release-run! ctx (into ["delta" r st] more))
       ;; three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the 2 GiB
       ;; slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
-      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true)
+      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true nil)
                        o (or (:out p1) "")]
                    (b/out! ctx o)
                    (if (not= 0 (:exit p1))
