@@ -392,3 +392,34 @@ Not run red before the fix: the new test calls the new helper. The no-prebuilt c
 - `cljfmt check test/vs/release_test.vs`: "All source files formatted correctly", exit 0.
 - Test re-run (VS_ENGINE=wasmtime compile, then wasmtime run): 48 passed, 0 failed.
 - `bb lint`: "linting took 1017ms, errors: 20, warnings: 37" (kondo, same as main), then it stops at lint-kondo because main's kondo findings fail it, so bb lint itself never reaches fmt-check; the cljfmt result above is from running cljfmt check directly.
+
+## ds-lanes — 17:02 ET
+
+**Release acceptance run staged, not run** (no hydrate, no install). Runbook: `/workspace/rc/RUNBOOK.md`. Worktree path for the RC: `/workspace/rc/vs` (not created: the RC does not exist). Scratch, XDG_CACHE_HOME (`/workspace/rc/cache`) and TMPDIR (`/workspace/rc/tmp`, where the tool's own `mktemp -d` lands) are under `/workspace/rc`. Disk 13 GB free, half is 6.5 GB; `/workspace/rc` holds 1.5 GB.
+
+```sh
+# 1. fetch the RC and add its worktree (outside the lock: no hydrate, no install)
+cd /workspace/accept/vs && git fetch origin <RC_REF> && git worktree add --detach /workspace/rc/vs FETCH_HEAD
+git -C /workspace/rc/vs log -1 --format='%H %s'
+
+# 2. (only if the compiled tool is missing or release/accept moved) compile the tool from release/accept @ e74e23396b
+cd /workspace/rc/toolsrc && XDG_CACHE_HOME=/workspace/rc/cache TMPDIR=/workspace/rc/tmp VS_AOT_JOBS=1 nice -n 10 timeout 900 bin/vs compile toolchain/release-accept.vs -o /workspace/rc/tool/release-accept.wasm
+
+# 3. the acceptance run: hydrate + install, so under the lock. The lock waits its turn.
+cd /workspace/rc && XDG_CACHE_HOME=/workspace/rc/cache TMPDIR=/workspace/rc/tmp flock /workspace/bigjob.lock nice -n 10 env VS_AOT_JOBS=1 /workspace/rc/vs/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ /workspace/rc/tool/release-accept.wasm /workspace/rc/vs --cap 180 --warmup-cap 900 --keep > /workspace/rc/accept.out 2> /workspace/rc/accept.err; echo "exit=$?"
+
+# 3b. only if step 3's 5a cannot finish inside the 180 s cap and an installer built from the RC exists: run 5b on it
+cd /workspace/rc && XDG_CACHE_HOME=/workspace/rc/cache TMPDIR=/workspace/rc/tmp flock /workspace/bigjob.lock nice -n 10 env VS_AOT_JOBS=1 /workspace/rc/vs/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ /workspace/rc/tool/release-accept.wasm /workspace/rc/vs --steps 5b --installer <UNPACKED_INSTALLER_DIR_BUILT_FROM_THE_RC> --cap 180 > /workspace/rc/accept-5b.out 2>&1; echo "exit=$?"
+```
+
+**Packs:** `release-accept.vs` has no pack or engine flag (only --keep, --installer, --cap, --warmup-cap, --steps). The packs come from the tree it is given: `bin/vs` fetches the engine pack named in the tree's `toolchain/engine-prebuilt/pin.h`, and hydrate pulls the records release pinned in the tree. Running against the RC worktree is running against the packs the RC names. `fetch.sh` also reads `VS_ENGINE_PREBUILT_DIR=<dir>` for a local pack (not tested).
+
+**Dry-check (16:5x–17:0x ET):**
+- Tool compiles: first try killed at the 175 s cap (exit 124, cold); the one 900 s warm-up compiled it in 158 s, rc 0, 5,314,679 B.
+- Tool starts: first start AOT-compiled it (750 C files, 315.6 s, VS_AOT_JOBS=1); later starts 0.1–1.3 s.
+- Arg parsing: `--help` → "unknown option --help", exit 2 (no --help flag; no args prints usage); `--steps 7` → "unknown step in --steps 7 (steps: 1 2 3 4 5a 5b)", exit 2; `--bogus` exit 2; `--cap` with no value exit 2. No scratch dir created.
+- `/workspace/bigjob.lock` exists (held by another job at the time).
+- johnmn3/vs-lib-demo: `git ls-remote` shows HEAD, main and v0.1.0 at 03f646b77a256f8a4259f891eee92835f0e33968; checkout OK; `jar/acme.greet.jar` 1,844,544 B. clojure, git, tar, ln, timeout, nice, flock, gh, curl on PATH.
+- Known: cold hydrate 628 s to over 900 s on this box; step 5a can hit the 180 s cap.
+
+Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or is stale for its sources, `bin/vs` exits 69 (seen on merged tree 3812f11bb0).
