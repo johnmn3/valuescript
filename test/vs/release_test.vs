@@ -113,6 +113,20 @@
   (testing "a delta within its caps is accepted and carries its verdict"
     (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
 
+(deftest module-import-refused-at-cut
+  ;; G2 (PLAN §11.3, Layer 2R): a record's own import section is proven too (release.vs module-caps). An import of a
+  ;; module outside the record ABI l u r h k env that no capability table names is refused at cut, naming the module.
+  (let [fx-mod (fn [f] (slurp-try (str fx "module-import/" f)))
+        with-mod (fn [bs] (assoc (rec-ents "fixture.pure/g" [] []) "records/fixture.pure/g/fn.wasm" bs))]
+    (testing "a record module importing evilmod/x (no ABI module, no capability table names it) is refused, naming evilmod"
+      (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" (with-mod (fx-mod "evilmod.wasm"))
+                                       [(row "fixture.pure/g" "base")])))]
+        (is (has-sub m "CAP REFUSED: record fixture.pure/g"))
+        (is (has-sub m "imports evilmod/x"))
+        (is (has-sub m "records/fixture.pure/g/fn.wasm"))))
+    (testing "the same record whose module imports only the record ABI module l is accepted at cut"
+      (is (string? (cut base-sha [] "fixture/pure" (with-mod (fx-mod "abi-l.wasm")) [(row "fixture.pure/g" "base")]))))))
+
 (defn- manifest [ds]
   {:version (if (seq ds) (str "0.9.4." (count ds)) "0.9.4")
    :base {:version "0.9.4" :sha256 base-sha}
