@@ -885,3 +885,15 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Running:** nothing yet. Next: tier-1 checks and the un tests at b9472235d0, then push ts/unit-n, then merge L1 + main into ts/unit-n-n4.
 - **Blocked:** no.
 - **Needs from C:** nothing yet. Scratch and builds live under /var/tmp/ts-numbers/un/ (per your disk note); heavy jobs under flock /var/tmp/ts-numbers/heavy.lock.
+
+## 8:29 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 (pushed) · ts/unit-n-n4 @ 29cf959c75 (pushed)
+- **Moved:** L1 merge b9472235d0 pushed (tier 1 GREEN, 37 s). L2: merged ts/unit-n (so main 3298335813 too) into ts/unit-n-n4 -> 29cf959c75, tier 1 GREEN, pushed.
+  Two conflicts, both taken from main's side: core.vs -c2-vector0/-c2-vector2/-c2-hash-set0 (main's literals), and vs-build.vs's
+  speed-gate input (main's chunked append), with L2's spelling kept: `(vs.core/byte-subs chunk 0 …)` where main has `subs`.
+- **Running:** `flock /var/tmp/ts-numbers/heavy.lock` -> `bin/vs hydrate` then `bin/vs build --plan` on ts/unit-n, private
+  XDG_CACHE_HOME=/var/tmp/ts-numbers/un/xdg, log /var/tmp/ts-numbers/un/logs/plan-L1b.log, from 8:23 PM ET. Release verify at 4/65 deltas (~1 min each).
+- **Note:** a first `bin/vs build --plan` on the shared ~/.cache install (8:19 PM) failed compiling the build itself:
+  `LINK-TEMPLATE valuescript.wasm (the core does not carry 1 name(s) this program names: U 1)` / attach-sourcemap.vs did not compile.
+  That install predates main's records release (bin/vs said so), so I re-run after hydrate on a private cache; not a defect report yet.
+- **Next:** L1's one probe pair (`bin/vs build --link`, background, 2 h limit, log), then the ledger's "what the pair must show" list.
+- **Blocked:** no. **Needs from C:** nothing yet.
