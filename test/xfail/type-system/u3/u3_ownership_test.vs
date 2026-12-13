@@ -115,3 +115,23 @@
   (let [m0 {:z 0}]
     (is (= {:z 0 :a 1 :b 1} (put-all m0 [:a :b])))
     (is (= {:z 0} m0) "a consumed argument the caller still names is not updated in place")))
+
+;; ── step 6: L21 as a client. An argument at a :borrowed position of a callee's summary is a READ (lu-use-call reads
+;; eo-borrowed-at? beside lu-noret?), and a callee whose every arity answers :fresh is fresh (lu-fresh-callee?)
+(deftest l21-reads-the-summaries
+  (let [saved @an/eo-table]
+    (reset! an/eo-table nil)
+    (an/eo-source-run! src)
+    (is (an/eo-borrowed-at? "u3.own/size2" 1 0) "count only reads v")
+    (is (an/eo-borrowed-at? "u3.own/head" 1 0) "an element escapes, v's own block does not")
+    (is (an/eo-fresh-result? "u3.own/wrap") "a map the callee builds and returns")
+    ;; NEGATIVE
+    (is (not (an/eo-borrowed-at? "u3.own/add" 2 0)) "v is updated into the result")
+    (is (not (an/eo-borrowed-at? "u3.own/stash" 1 0)) "stored in an atom")
+    (is (not (an/eo-borrowed-at? "u3.own/ident" 1 0)) "returned")
+    (is (not (an/eo-borrowed-at? "u3.own/size2" 2 0)) "no arity of two")
+    (is (not (an/eo-borrowed-at? "u3.own/no-such" 1 0)) "no summary")
+    (is (not (an/eo-fresh-result? "u3.own/ident")) "an alias of its parameter")
+    (is (not (an/eo-fresh-result? "u3.own/add")) "[:reuse 0] is not fresh")
+    (is (not (an/eo-fresh-result? "u3.own/reg")) "a cell, not a fn")
+    (reset! an/eo-table saved)))

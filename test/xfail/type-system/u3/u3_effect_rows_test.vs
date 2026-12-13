@@ -486,3 +486,28 @@
     (is (= ["effect 3 -" "own 3 b,b,c -> shared"] (an/eo-lines door)))
     ;; NEGATIVE
     (is (contains? (:labels (:effect other)) :any) "no row for u3.elsewhere/rt-passoc")))
+
+;; ── step 4: F1 reads the projection. f1-qverdict answers eo-qverdict for a name F1 never noted (a corpus namespace's
+;; def, where auto-walk-eligible? does not run): the summary this compile noted, projected; a ^:pure / ^:impure mark is
+;; trusted (§7 Q4); a var a binding may rebind, a cell, a value or a name with no summary is "unknown"
+(deftest f1-reads-the-projection
+  (let [saved @an/eo-table]
+    (reset! an/eo-table nil)
+    (an/eo-source-run! (str src
+                            "(defn ^:pure mp [x] (println x))\n"
+                            "(defn ^:impure mi [x] x)\n"
+                            "(defn mf {:pure true} [x] (println x))\n"))
+    (is (= "pure" (an/eo-qverdict "u3.eff/inc1")))
+    (is (= "pure" (an/eo-qverdict "u3.eff/twice")) "a pure user callee keeps its caller pure")
+    (is (= "impure" (an/eo-qverdict "u3.eff/printer")))
+    (is (= "impure" (an/eo-qverdict "u3.eff/ma")) "one impure arity makes the name impure")
+    (is (= "pure" (an/eo-qverdict "u3.eff/mp")) "a ^:pure mark is trusted over the row")
+    (is (= "pure" (an/eo-qverdict "u3.eff/mf")) "and in the attr map")
+    (is (= "impure" (an/eo-qverdict "u3.eff/mi")) "a ^:impure mark wins")
+    ;; NEGATIVE
+    (is (= "unknown" (an/eo-qverdict "u3.eff/hof")) "it calls its parameter")
+    (is (= "unknown" (an/eo-qverdict "u3.eff/rd")) "a cell it does not own")
+    (is (= "unknown" (an/eo-qverdict "u3.eff/soft")) "a ^:redef var")
+    (is (= "unknown" (an/eo-qverdict "u3.eff/log")) "a cell, not a fn")
+    (is (= "unknown" (an/eo-qverdict "u3.eff/no-such")) "no summary")
+    (reset! an/eo-table saved)))

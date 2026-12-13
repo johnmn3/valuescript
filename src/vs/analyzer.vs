@@ -41,6 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
+(declare eo-on? eo-note-def! eo-qverdict)   ;; unit 3's section (step 4): vs-def-core notes every def, F1 reads the projection
 (declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
@@ -1920,6 +1921,16 @@
             ;; offset on the wasm stack so fromAnode reads its `finalized`
             ;; flag from the real block.
             _lu (if (> len init-idx) (lu-note-def! qualified (form-nth form init-idx) ns scope) nil)   ;; L21 A3: the fresh bit
+            ;; U3 step 4: the def's effect row and ownership summary, noted beside L21's bit (every def reaches here,
+            ;; corpus namespaces too). A walk's rewrite of the def being walked is not noted over its source's summary
+            ;; (f1-walk-q, F1's rule): its new body calls the generated helper
+            _eo (if (> len init-idx)
+                  (if (eo-on?)
+                    (if (if (deref auto-walk-busy) (= (deref f1-walk-q) qualified) false)
+                      nil
+                      (eo-note-def! qualified name-sym dmeta (form-nth form init-idx) ns))
+                    nil)
+                  nil)
             _di (reset! def-init-fn (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; a (fn …) init keeps its name
             init (if (> len init-idx)
                    (vs-analyze (form-nth form init-idx) scope ns
@@ -7143,7 +7154,9 @@
     (= q "vs.core/rt-struct-get") "pure"
     (string-starts-with? q "clojure.core/") (f1-core-verdict (substring-from q 13))
     (string-starts-with? q "clojure.string/") (if (f1-string-pure? (substring-from q 15)) "pure" "unknown")
-    :else (f1-verdict-of q)))
+    ;; F1's own note decides; a name it never noted (a corpus namespace's def, where auto-walk-eligible? does not run)
+    ;; reads unit 3's projection of the summary this compile noted (U3 §2.4, step 4)
+    :else (let [v (f1-verdict-find q)] (if (nil? v) (eo-qverdict q) v))))
 ;; the heads read structurally (their meaning is their children's), each spelled as clojure.core's
 (defn f1-struct-name? [nm]
   (or (= nm "quote") (= nm "comment") (= nm "if") (= nm "do") (= nm "when") (= nm "when-not") (= nm "if-not")
@@ -7679,7 +7692,8 @@
 
 ;; ── this compile's table ──
 ;; 64 buckets by the qualified name's length, each a vector of entries, newest last (f1-verdicts' rule: the newest note
-;; decides). A definition's note is: a boundary [q -1], then either a kind [q -2 "dyn"|"cell"|"val"] or one entry an
+;; decides). A definition's note is: a boundary [q -1], a mark [q -2 "pure"|"impure"] when it has one, then either a
+;; kind [q -2 "dyn"|"cell"|"val"] or one entry an
 ;; arity [q n rest? labels cells latent modes result] — labels the bits, cells the sorted §2.5 strings, latent a bit a
 ;; parameter index, modes a vector of 0 borrowed / 1 consumed / 2 shared, result §2.5's text. A lookup walks back from
 ;; the newest and stops at q's boundary, so a redefinition never answers an older definition's arity.
@@ -7718,7 +7732,22 @@
             (let [e (nth b i)]
               (if (= (nth e 0) q)
                 (cond (= (nth e 1) -1) nil
-                      (= (nth e 1) -2) (nth e 2)
+                      (= (nth e 1) -2) (let [k (nth e 2)] (if (or (= k "pure") (= k "impure")) (recur (- i 1)) k))
+                      :else (recur (- i 1)))
+                (recur (- i 1))))))))))
+;; the ^:pure / ^:impure mark of q's newest definition (eo-note-flags!), nil when it has none
+(defn eo-mark-find [q]
+  (let [t (deref eo-table)]
+    (if (nil? t)
+      nil
+      (let [b (nth t (eo-bucket q))]
+        (loop [i (- (count b) 1)]
+          (if (< i 0)
+            nil
+            (let [e (nth b i)]
+              (if (= (nth e 0) q)
+                (cond (= (nth e 1) -1) nil
+                      (if (= (nth e 1) -2) (or (= (nth e 2) "pure") (= (nth e 2) "impure")) false) (nth e 2)
                       :else (recur (- i 1)))
                 (recur (- i 1))))))))))
 (defn eo-entries-of [q]   ;; the arity entries of q's newest definition, oldest first
@@ -9739,8 +9768,33 @@
           (if (eo-trace?) (eo-trace! (str q " | " (eo-effect-line e2) " | " (eo-own-line e2))) nil)
           (recur (+ i 1)))
         nil))))
-(defn eo-note-flags! [q name-sym dmeta]   ;; the boundary of q's note, and whether a binding may rebind it
+;; a ^:pure / ^:impure mark in the metadata FORM mf (a map form, or a (merge …) of them, as f1-meta-rebind? reads):
+;; "pure" | "impure", nil for none. Trusted, as today (§7 Q4); an explicit :impure wins
+(defn eo-meta-mark [mf]
+  (cond
+    (nil? mf) nil
+    (form-map? mf)
+      (loop [i 0 out nil]
+        (if (< (+ i 1) (form-count mf))
+          (let [k (form-nth mf i)
+                v (form-nth mf (+ i 1))
+                on (if (nil? v) false (not (= v false)))
+                kn (if (reader-keyword? k) (.-name k) "")]
+            (recur (+ i 2) (cond (if on (= kn "impure") false) "impure"
+                                 (if on (if (= kn "pure") (nil? out) false) false) "pure"
+                                 :else out)))
+          out))
+    (form-list? mf)
+      (loop [i 0 out nil]
+        (if (< i (form-count mf))
+          (let [m (eo-meta-mark (form-nth mf i))] (recur (+ i 1) (if (= out "impure") out (if (nil? m) out m))))
+          out))
+    :else nil))
+(defn eo-note-flags! [q name-sym dmeta]   ;; the boundary of q's note, its ^:pure / ^:impure mark, and whether a binding may rebind it
   (eo-table-push! [q -1])
+  (let [mk (eo-meta-mark (reader-symbol-meta-form name-sym))
+        mk (if (nil? mk) (eo-meta-mark dmeta) mk)]
+    (if (nil? mk) nil (eo-table-push! [q -2 mk])))
   (if (or (f1-meta-rebind? (reader-symbol-meta-form name-sym)) (f1-meta-rebind? dmeta)) (eo-table-push! [q -2 "dyn"]) nil))
 ;; (def name init), as vs-def-core reaches it: a fn's arities are inferred; any other init names a cell or a value
 (defn eo-note-def! [qualified name-sym dmeta init ns]
@@ -9753,6 +9807,51 @@
   nil)
 (defn eo-summary-of [qname argc]   ;; this compile's table (unit 1's record reader and corpus table join here)
   (let [e (eo-sum-find qname argc)] (if (nil? e) nil (eo-ent-summary e))))
+;; F1's verdict for calling q from the summary this compile noted (§2.4, step 4): a mark decides; "dyn", "cell" or
+;; "val", or no summary, is "unknown"; else the arities' projections joined (one impure arity: "impure"; all pure:
+;; "pure"; else "unknown"). VS_OWN=0: "unknown", F1's answer before this unit
+;; L21 as a client (step 6). Does q's summary for argc arguments borrow parameter i (neither kept nor answered): an
+;; argument there is a READ (lu-use-call). A rest arity's pack is never read here
+(defn eo-borrowed-at? [q argc i]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [e (eo-sum-find q argc)]
+        (if (nil? e)
+          false
+          (let [ms (nth e 6)]
+            (if (< i (if (nth e 2) (nth e 1) (count ms))) (if (< i (count ms)) (= (nth ms i) 0) false) false))))
+      false)
+    false))
+;; does every arity of q's newest definition answer a fresh value (lu-fresh-callee?)
+(defn eo-fresh-result? [q]
+  (if (eo-on?)
+    (if (nil? (eo-kind-find q))
+      (let [es (eo-entries-of q)]
+        (if (= (count es) 0)
+          false
+          (loop [i 0] (if (< i (count es)) (if (= (nth (nth es i) 7) "fresh") (recur (+ i 1)) false) true))))
+      false)
+    false))
+(defn eo-qverdict [q]
+  (if (eo-on?)
+    (let [k (eo-kind-find q)
+          mk (eo-mark-find q)]
+      (cond
+        (not (nil? k)) "unknown"
+        (not (nil? mk)) mk
+        :else
+          (let [es (eo-entries-of q)]
+            (if (= (count es) 0)
+              "unknown"
+              (loop [i 0 v nil]
+                (if (< i (count es))
+                  (let [p (eo-purity (get (eo-ent-summary (nth es i)) :effect))]
+                    (recur (+ i 1) (cond (nil? v) p
+                                         (= v p) v
+                                         (or (= v "impure") (= p "impure")) "impure"
+                                         :else "unknown")))
+                  v))))))
+    "unknown"))
 
 ;; ── the test surface ──
 ;; the top-level form `form`, already analyzed in ns: a (defn name …) / (defn- name …) / (def name init) is noted from
@@ -25629,6 +25728,9 @@
                 (= e q) true
                 (= e nq) false
                 :else (recur (- i 1))))))))))
+;; a callee whose call answers a fresh value: L21's own bit (lu-fresh-name?), or unit 3's summary result :fresh (U3
+;; step 6). lu-note-def! reads the bit alone
+(defn lu-fresh-callee? [q] (or (lu-fresh-name? q) (eo-fresh-result? q)))
 (defn lu-add-fresh! [s]
   (if (nil? @lu-fresh) (reset! lu-fresh (reader-accum-new)) nil)
   (reader-accum-push @lu-fresh s)
@@ -25702,7 +25804,7 @@
   (cond
     (lu-coll? f) (lu-live-lit? f)
     (and (form-list? f) (> (form-count f) 0) (reader-symbol? (form-nth f 0)))
-      (let [q (lu-qname (form-nth f 0) ns scope)] (if (nil? q) false (lu-fresh-name? q)))
+      (let [q (lu-qname (form-nth f 0) ns scope)] (if (nil? q) false (lu-fresh-callee? q)))
     :else false))
 
 ;; ── A3: the fresh bit ──
@@ -25717,7 +25819,7 @@
     :else
     (let [hn (lu-hn t) n (form-count t)]
       (cond
-        (nil? hn) (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-name? q))))
+        (nil? hn) (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-callee? q))))
         (= hn "do") (lu-last-fresh? t 1 self ns scope)
         (or (= hn "let") (= hn "let*") (= hn "loop") (= hn "loop*") (= hn "when") (= hn "when-not") (= hn "when-let")
             (= hn "when-some")) (lu-last-fresh? t 2 self ns scope)
@@ -25736,7 +25838,7 @@
               :else (if (lu-tail-fresh? (form-nth t (+ i 1)) self ns scope) (recur (+ i 2)) false)))
         (= hn "recur") true
         (local-head? hn scope) false
-        :else (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-name? q))))))))
+        :else (let [q (lu-qname (form-nth t 0) ns scope)] (if (nil? q) false (or (= q self) (lu-fresh-callee? q))))))))
 ;; (fn name? [params] body…) or (fn name? ([params] body…) …): every arity's last body form a fresh tail
 (defn lu-fn-fresh? [f self ns scope]
   (let [n (form-count f)
@@ -25949,7 +26051,7 @@
           (let [a (form-nth f j)]
             (recur (+ j 1)
                    (lu-max u
-                           (if (and (lu-x? a x) (lu-noret? q (- n 1) (- j 1)))
+                           (if (and (lu-x? a x) (or (lu-noret? q (- n 1) (- j 1)) (eo-borrowed-at? q (- n 1) (- j 1))))
                              1
                              (lu-use a x ns scope false lp)))))
           u)))))
