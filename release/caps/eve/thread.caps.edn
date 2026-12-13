@@ -1,0 +1,16 @@
+;; release/caps/eve/thread.caps.edn — library eve/thread's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/thread"
+ :namespaces #{"eve.thread" "eve.thread.cell" "eve.thread.descriptor" "eve.thread.fold" "eve.thread.future" "eve.thread.pool" "eve.thread.task" "vaeve.thread"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.thread/=>>-step -> vs.core/prog-h-def-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"
+           "wasi:clocks/wall-clock" "eve.thread/=>>-step -> vs.core/prog-h-def-meta! -> … -> vs.core/task-loop! -> System/currentTimeMillis (12 hops)"
+           "wasi:filesystem/preopens" "eve.thread/=>>-step -> vs.core/prog-h-def-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (10 hops)"
+           "wasi:filesystem/types" "eve.thread/=>>-step -> vs.core/prog-h-def-meta! -> … -> vs.core/fr-materialise-text -> wasi/path-read (10 hops)"
+           "wasi:io/streams" "eve.thread/=>>-step -> vs.core/prog-h-def-meta! -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (26 hops)"}
+ :dynamic true
+ :dynamic-why "eve.thread/head-of and eve.thread/qualify resolve the symbols of a thread form's body ((resolve x), (resolve hd), thread.cljc): any Var the body names"
+ :dynamic-records {"eve.thread/head-of" "(resolve hd), hd a form head"
+                   "eve.thread/qualify" "(resolve x) over the body's symbols"}}

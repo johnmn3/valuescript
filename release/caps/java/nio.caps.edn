@@ -1,0 +1,13 @@
+;; release/caps/java/nio.caps.edn — library java/nio's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "java/nio"
+ :namespaces #{"java.nio.charset.Charset" "java.nio.charset.IllegalCharsetNameException" "java.nio.charset.UnsupportedCharsetException" "java.nio.charset.cjk"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"
+           "wasi:clocks/wall-clock" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/task-loop! -> System/currentTimeMillis (24 hops)"
+           "wasi:filesystem/preopens" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:filesystem/types" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/fr-materialise-text -> wasi/path-read (7 hops)"
+           "wasi:io/streams" "java.nio.charset.Charset/-by-alias -> vs.core/prog-h-lin-seal -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (20 hops)"}
+ :dynamic false}

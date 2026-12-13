@@ -1,0 +1,14 @@
+;; release/caps/vs/wasm.caps.edn — library vs/wasm's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "vs/wasm"
+ :namespaces #{"vs.wasm.backend" "vs.wasm.encode"}
+ :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/environment" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.jit.runtime-abi/uni-frame-env-mode -> System/getenv (6 hops)"
+           "wasi:cli/stdin" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (36 hops)"
+           "wasi:clocks/wall-clock" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/task-loop! -> System/currentTimeMillis (8 hops)"
+           "wasi:filesystem/preopens" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:filesystem/types" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/fr-materialise-text -> wasi/path-read (8 hops)"
+           "wasi:io/streams" "vs.wasm.backend/box-num-runtime-form -> vs.wasm.backend/call-fi -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (36 hops)"}
+ :dynamic false}

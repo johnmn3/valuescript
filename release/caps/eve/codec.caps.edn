@@ -1,0 +1,14 @@
+;; release/caps/eve/codec.caps.edn — library eve/codec's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (G4/G5, release/g4-caps, 2026-12-13): :caps is the records' proven reach at the 0.9.5.65 tree (release census),
+;; each capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime
+;; name. Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "eve/codec"
+ :namespaces #{"eve.codec"}
+ :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"}
+ :review {"wasi:cli/stdin" "eve.codec/BYTES-FALSE -> eve.codec/MAGIC-0 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"
+           "wasi:clocks/wall-clock" "eve.codec/BYTES-FALSE -> eve.codec/MAGIC-0 -> … -> vs.core/task-loop! -> System/currentTimeMillis (13 hops)"
+           "wasi:filesystem/preopens" "eve.codec/BYTES-FALSE -> eve.codec/MAGIC-0 -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
+           "wasi:filesystem/types" "eve.codec/BYTES-FALSE -> eve.codec/MAGIC-0 -> … -> vs.core/fr-materialise-text -> wasi/path-read (11 hops)"
+           "wasi:io/streams" "eve.codec/BYTES-FALSE -> eve.codec/MAGIC-0 -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (27 hops)"}
+ :dynamic false
+ :static-reach {"eve.codec/frozen-ctor" {:names #{"requiring-resolve"} :targets #{"eve.flat.freeze/frozen-value"} :why "(requiring-resolve 'eve.flat.freeze/frozen-value), a constant symbol (codec.cljc:231)"}}}
