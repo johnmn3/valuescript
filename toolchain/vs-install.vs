@@ -11,13 +11,17 @@
          module's universal C <out-dir>/cache/<key>/c (vs-aot --build: emitted once on this machine, where the JVM
          toolchain is), the launcher <out-dir>/bin/<name> (vs-aot, its INSTALLED APP mode) and bin/vs-load, the
          toolchain id's inputs <out-dir>/toolchain/ (vsmod.h, ModC.java, the Endive patch, pins.sha256),
-         app/META-INF/vs/caps.edn (build-proof/prove-module!), lib/<jar>, INSTALL.edn, then <out-dir>.tar.gz.
+         app/META-INF/vs/caps.edn (build-proof/prove-module!), lib/<jar>, INSTALL.edn, then <out-dir>.tar.gz. The
+         native object built here ships too, at <out-dir>/toolchain/aot/prebuilt/<key>/<host>/module.so (the
+         launcher's in-place prebuilt, vs.toolchain.install-objs), so the first run on this host and toolchain
+         compiles nothing and needs no cc.
          <name> is <out-dir>'s last component.
      … check <vs> <dir>
          THE SHIP GATE (after build, and on an unpacked copy): INSTALL.edn reads; the module's sha256 is recorded;
          its proven caps are caps.edn's; the toolchain inputs give INSTALL.edn's toolchain id (vs-aot --toolchain-id
          with VS_AOT_DIR=<dir>/toolchain/aot); the key recomputed here from it, the module and its names is the
-         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded and the jar
+         shipped cache/<key>/c; the shipped native object is at the lookup path for that key, with INSTALL.edn's
+         sha256 and size; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded and the jar
          re-proves (release/prove-jar) to INSTALL.edn's caps for it, within the module's proven caps.
 
    On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
@@ -29,6 +33,7 @@
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.install-objs :as objs]
             [vs.toolchain.release :as release]
             [vs.toolchain.sha256 :as sha]))
 
@@ -72,10 +77,9 @@
 (defn- edn-set [s] (str "#{" (str/join " " (map pr-str (sort s))) "}"))
 
 (defn- key-of
-  "vs-aot.c native_object's key: sha256(\"toolchain:<id>\\nmodule:<sha>\\n[names:<sha>\\n]\")"
+  "vs-aot.c native_object's key (vs.toolchain.install-objs/key-of)"
   [tid wasm-bytes names-bytes]
-  (sha/hex (str "toolchain:" tid "\nmodule:" (sha/hex wasm-bytes) "\n"
-                (when names-bytes (str "names:" (sha/hex names-bytes) "\n")))))
+  (objs/key-of tid wasm-bytes names-bytes))
 
 (defn- toolchain-id [vs aotdir]
   (str/trim (:out (run! "toolchain id" [(str (aot-dir vs) "/out/vs-aot") "--toolchain-id"]
@@ -127,6 +131,15 @@
               (run! "mkdir" ["mkdir" "-p" (parent (str out "/toolchain/" f))] {})
               (run! (str "copy " f) ["cp" (str vs "/src/engine/" f) (str out "/toolchain/" f)] {}))
           _ (when-not (= tid (toolchain-id vs (str out "/toolchain/aot"))) (fail! "the shipped toolchain inputs give another toolchain id"))
+          ;; 3b. the native object built here, shipped where the launcher looks first (its in-place official prebuilt,
+          ;; <I>/toolchain/aot/prebuilt/<key>/<HOST>/module.so: keyed by key and host, no recipe, no cc): the first run
+          ;; on this host and toolchain compiles nothing; another host or toolchain misses and compiles cache/<key>/c
+          host (or (objs/host-of-object obj) (fail! (str "vs-aot --build printed " obj ", not a <host>[.<recipe8>]/module.so")))
+          ob (or (read-bytes obj) (fail! (str "cannot read the native object " obj)))
+          prow (objs/prebuilt-row key host ob)
+          _ (run! "mkdir" ["mkdir" "-p" (parent (str out "/" (:path prow)))] {})
+          _ (write! (str out "/" (:path prow)) ob)
+          _ (run! "chmod" ["chmod" "755" (str out "/" (:path prow))] {})
           ;; 4. caps and libraries
           pr (proof/prove-module! wb)
           proven (set (:proven pr))
@@ -155,8 +168,11 @@
                    "            :loader \"bin/vs-load\" :sources \"toolchain/aot\" :cache \"cache\"}\n"
                    " :toolchain-id " (pr-str tid) "\n"
                    " :key " (pr-str key) "\n"
-                   " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run \"tier 2: the host's cc\"\n"
-                   "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"}}\n"))
+                   " :native {:shipped \"cache/<key>/c (the universal C)\" :first-run " (pr-str (objs/first-run prow)) "\n"
+                   "          :later-runs \"tier 1: cache/<key>/<host>.<recipe8>/module.so\"\n"
+                   "          :prebuilt {:host " (pr-str (:host prow)) " :path " (pr-str (:path prow))
+                   " :sha256 " (pr-str (:sha256 prow)) " :bytes " (:bytes prow) "\n"
+                   "                     :first-run " (pr-str (objs/first-run prow)) "}}}\n"))
       (run! "tar" ["tar" "-czf" (str out ".tar.gz") "-C" (parent out) name] {})
       (println (str "vs-install: BUILT " out " · app/" name ".wasm " (count wb) " B sha256 " (sha/hex wb)
                     " · key " (subs key 0 12) " · caps " (count proven) " · libs " (count lrows) " · " out ".tar.gz · " (secs t-all)))
@@ -183,7 +199,9 @@
                        (when-not (and cb (= proven (set (:caps (read-string cb))))) ["app/META-INF/vs/caps.edn is not the module's proven caps"]
                          )
                        (when-not (= k (:key m)) [(str "the key recomputed (" k ") is not INSTALL.edn's " (:key m))])
-                       (when-not (exists? (str dir "/cache/" k "/c/BUILD")) [(str "cache/" k "/c (the universal C) is absent")]))))
+                       (when-not (exists? (str dir "/cache/" k "/c/BUILD")) [(str "cache/" k "/c (the universal C) is absent")])
+                       ;; the shipped native object: at the launcher's lookup path for this key, its sha256 and size
+                       (objs/prebuilt-problems (get-in m [:native :prebuilt]) k (fn [rel] (read-bytes (str dir "/" rel)))))))
               (when-not (= tid (:toolchain-id m)) [(str "toolchain/ gives id " tid ", not INSTALL.edn's")])
               (when-not (exists? (str dir "/bin/" (:name m))) [(str "bin/" (:name m) " (the launcher) is absent")])
               (when-not (exists? (str dir "/bin/vs-load")) ["bin/vs-load is absent"])
@@ -207,7 +225,10 @@
       (do (println (str "vs-install: CHECK PASS " dir " · " (:module m) " sha256 " (:module-sha256 m) " · key "
                         (subs (:key m) 0 12) " recomputed · toolchain id " (subs tid 0 12) " · caps " (count (:caps m))
                         " · libs " (count (:libs m)) " · launcher present"))
-          (println (str "run: " dir "/bin/" (:name m) "   (the first run compiles the universal C natively, then it is cached)"))
+          (println (str "run: " dir "/bin/" (:name m)
+                        (if (get-in m [:native :prebuilt])
+                          (str "   (on " (get-in m [:native :prebuilt :host]) " with this toolchain the first run execs the shipped object; elsewhere it compiles the universal C)")
+                          "   (the first run compiles the universal C natively, then it is cached)")))
           0)
       (do (doseq [x problems] (println (str "vs-install: CHECK FAIL " x))) 1))))
 
