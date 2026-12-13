@@ -522,6 +522,11 @@
           (into {} (map (fn [[leg s]] [leg (set s)]) (or own {})))
           deps))
 
+(defn jar-leaf-labels
+  "the labels a lock carries as jar leaves (:resolved entries with :jar-sha256)"
+  [lock]
+  (set (keep (fn [[l r]] (when (and (map? r) (contains? r :jar-sha256)) l)) (:resolved lock))))
+
 (defn- leg-delta
   "{leg #{cap…}} of what b has and a lacks, legs with nothing left out"
   [a b]
@@ -588,11 +593,6 @@
                 :when (seq uncovered)]
             (str "dependency " label " widens by " (str/join ", " uncovered) " with no :cap-changes row for jar "
                  (when sha (subs sha 0 (min 16 (count sha)))) " — re-ingest with build-lock jars --why \"<reason>\""))))))
-
-(defn jar-leaf-labels
-  "the labels a lock carries as jar leaves (:resolved entries with :jar-sha256)"
-  [lock]
-  (set (keep (fn [[l r]] (when (and (map? r) (contains? r :jar-sha256)) l)) (:resolved lock))))
 
 (defn lock-manifest-problems
   "bazel.lock.edn's :caps against the packaging manifest it was written from: one row per label/leg whose

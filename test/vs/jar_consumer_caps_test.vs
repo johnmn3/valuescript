@@ -96,7 +96,7 @@
       (is (= ["wasi:random/random"] (:beyond-proof (first (:warnings p)))))
       (is (has-sub (:line (first (:warnings p))) "WARN: jar //src/mini:mini.core"))
       (is (has-sub (:line (first (:warnings p))) "beyond its proof"))
-      (is (= [(:line (first (:warnings p)))] (rel/proof-warning-lines {dep p proof-v1 proof-v1}))))))
+      (is (= [(:line (first (:warnings p)))] (rel/proof-warning-lines {dep p "//other:other" proof-v1}))))))
 
 (deftest a-caps-edn-that-disagrees-with-the-proof-is-refused
   (testing "records reaching wasi:cli/environment under a caps.edn claiming {:vs #{}}: refused naming the path"
@@ -248,7 +248,7 @@
       (is (some (fn [p] (has-sub p "REFUSED on re-proof")) (verify lock-v1-disk ps)))))
   (testing "the file absent, or no :jar recorded: not re-proven"
     (is (some (fn [p] (has-sub p "was not re-proven")) (verify lock-v1-disk (rel/lock-jar-proofs lock-v1-disk nil {}))))
-    (is (some (fn [p] (has-sub p "was not re-proven")) (verify lock-v1 (rel/lock-jar-proofs lock-v1 nil {"jars/mini.core.jar" jar-v1}))))))
+    (is (some (fn [p] (has-sub p "was not re-proven")) (verify lock-v1 (rel/lock-jar-proofs lock-v1 nil {"jars/mini.core.jar" jar-v1})))))
   (testing "the consumer's budget for the dependency label (bazel.vs.edn :targets) holds on the re-proof"
     (let [cfg {:targets [{:label dep :caps {:vs #{"wasi:cli/stdout"}}}]}
           ps (rel/lock-jar-proofs lock-v1-disk cfg {"jars/mini.core.jar" jar-v1})]
