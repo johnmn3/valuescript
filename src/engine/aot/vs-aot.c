@@ -182,6 +182,24 @@ static void rm_rf(const char *path) { /* the tmp dirs this program made: files a
   closedir(d);
   rmdir(path);
 }
+/* THE CLASSES' PUBLISH: tmp, a directory of freshly compiled classes, becomes dir unless dir already holds marker (the
+ * class file a reader checks for). The test is the marker, never the directory: an empty or partial dir (a cleaned
+ * cache, an interrupted run) left the old `if (!exists(dir)) rename` skipping the publish forever, so every build
+ * compiled the classes and dropped them (2026-12-12, emit-c-031264b9c7208870 empty from 7:23 to 11:18 PM ET: "Could
+ * not find or load main class spike.modc.ModC" on every module). rename() takes an empty dir's place at once; a dir
+ * with entries but no marker is moved aside and removed first. A publisher that won meanwhile is kept. Answers 1 when
+ * marker exists afterwards. Test: aot/test/emit-cls.c. */
+static int publish_dir(const char *tmp, const char *dir, const char *marker) {
+  char aside[4600];
+  if (exists(marker)) { rm_rf(tmp); return 1; }
+  if (rename(tmp, dir) == 0) return 1;
+  if (exists(marker)) { rm_rf(tmp); return 1; }
+  snprintf(aside, sizeof aside, "%s.stale.%ld", dir, (long) getpid());
+  if (rename(dir, aside) == 0) rm_rf(aside);
+  if (rename(tmp, dir) == 0) return 1;
+  rm_rf(tmp);
+  return exists(marker);
+}
 static int copy_file(const char *from, const char *to) {
   char buf[65536];
   size_t n;
@@ -641,11 +659,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
       if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
-      else {
-        if (!exists(cls)) rename(clstmp, cls);
-        rm_rf(clstmp);
-        logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
-      }
+      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
+      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
     }
   }
   /* emit */
@@ -847,8 +862,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
     argv[a] = 0;
     if (!run(argv, log, 1)) { rm_rf(clstmp); unlock(lock); die(72, "translator: javac (log)", log); }
     free(argv);
-    if (!exists(cls)) rename(clstmp, cls);
-    rm_rf(clstmp);
+    if (!publish_dir(clstmp, cls, clsclass)) { unlock(lock); die(72, "translator: publish the classes", cls); }
   }
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", out, (long) getpid());
   {
