@@ -35,6 +35,7 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
+(declare cost-def-cert cost-meta-with-cert)   ;; U7 §2.2: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
 (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
@@ -1941,7 +1942,9 @@
             _dj (reset! def-init-fn false)
             meta (__vs-defMeta (reader-symbol-meta name-sym) docstring)
             dnode (make-def-node qualified name-id init meta)
-            vm (if (user-def-meta? ns) (def-var-meta-form name-sym docstring ns dmeta declared?) nil)]
+            ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
+            cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
+            vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)]
         (if (not (user-def-meta? ns))
           dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
@@ -26489,3 +26492,83 @@
    ["gen-quantify" "end of an SCC" "every free variable is quantified; a predicate none of whose variables occurs in the body is dropped"]
    ["gen-ambiguous" "a predicate whose output occurs and one of whose input variables occurs nowhere else" "its output is [:any :ambiguous] (an obligation, unit 6)"]])
 (defn ty-rules [] ty-rule-table)
+
+;; ── unit 7 step 5: THE TYPED CORE for vs.cost.infer/cir-of (U7 §2.2, §2.3, §6: unit 1 records no typed core, so the
+;; analyzer renders one) — one analyzed single-arity definition with unit 1's slot facts, as plain data
+(defn cost-anode [x] (if (js-number? x) (__vs-anodeViewOf x) x))
+(defn cost-list [arr f]
+  (if (nil? arr) [] (loop [i 0 acc []] (if (< i (form-count arr)) (recur (+ i 1) (conj acc (f (cost-anode (form-nth arr i))))) acc))))
+(defn cost-ty [ts slot] (if (if (some? ts) (if (<= 0 slot) (< slot (count ts)) false) false) (nth ts slot) nil))
+(declare cost-core)
+(defn cost-binds [ts arr] (cost-list arr (fn [b] [(.-slot b) (.-name b) (cost-ty ts (.-slot b)) (cost-core ts (cost-anode (.-init b)))])))
+(defn cost-core [ts n]
+  (if (nil? n)
+    [:lit "null" nil]
+    (let [op (.-op n) c (fn [x] (cost-core ts (cost-anode x)))]
+      (cond
+        (= op "local") [:local (.-slot n) (.-name n) (cost-ty ts (.-slot n))]
+        (= op "literal") (let [k (vs.ir/__vs-litKind (.-value n))] [:lit k (if (= k "int") (.-value n) nil)])
+        (= op "let") [:let (cost-binds ts (.-bindings n)) (c (.-body n))]
+        (= op "loop") [:loop (cost-binds ts (.-bindings n)) (c (.-body n))]
+        (= op "if") [:if (c (.-test n)) (c (.-then n)) (c (.-else n))]
+        (= op "recur") [:recur (cost-list (.-args n) (fn [x] (cost-core ts x)))]
+        (= op "vector") [:vector (cost-list (.-items n) (fn [x] (cost-core ts x)))]
+        (= op "fn") [:fn []]
+        (= op "do") (let [fs (cost-list (.-forms n) (fn [x] (cost-core ts x)))] (if (= 1 (count fs)) (nth fs 0) [:other "do"]))
+        (= op "call")
+        (let [f (cost-anode (.-fn n)) as (cost-list (.-args n) (fn [x] (cost-core ts x)))]
+          (cond (= (.-op f) "var") [:call (.-name f) as]
+                (if (= (.-op f) "local") (< (.-slot f) 0) false) [:self as]
+                :else [:other "call"]))
+        :else [:other op]))))
+(defn cost-core-of [qn fnnode]   ;; nil for a multi-arity or variadic fn (one CIR an arity is a later unit)
+  (let [n (cost-anode fnnode)]
+    (if (if (= (.-op n) "fn") (if (.-multi n) false (not (.-variadic n))) false)
+      (let [ps0 (cost-list (.-params n) (fn [b] b))
+            ts (ty-slot-types qn (count ps0))]
+        [:defn qn (cost-list (.-params n) (fn [b] [(.-slot b) (.-name b) (cost-ty ts (.-slot b))])) (cost-core ts (cost-anode (.-body n)))])
+      nil)))
+
+;; ── unit 7 step 5: THE CLAIM HOOK (U7 §2.2, §2.6) — vs-def-core asks for a certificate only where a claim can be:
+;; a cost claim key on the name's metadata form, on the defn's meta form, or :vs.cost/certs / :vs.cost/claims on the
+;; ns attr map (a form walk, no evaluation). Everything else compiles exactly as before: no inference, no call out.
+(defn cost-claim-key? [k]
+  (if (reader-keyword? k)
+    (let [nm (.-name k) kn (vs.reader/keyword-ns k)]
+      (if (nil? kn)
+        (or (= nm "no-alloc") (= nm "alloc") (= nm "sink-only") (= nm "unboxed") (= nm "balanced") (= nm "sigma"))
+        (if (= kn "vs.cost") (or (= nm "certs") (= nm "claims")) false)))
+    false))
+(defn cost-form-claims? [mf]
+  (cond
+    (nil? mf) false
+    (form-map? mf) (loop [i 0] (if (< i (form-count mf)) (if (cost-claim-key? (form-nth mf i)) true (recur (+ i 2))) false))
+    (form-list? mf) (loop [i 0] (if (< i (form-count mf)) (if (cost-form-claims? (form-nth mf i)) true (recur (+ i 1))) false))
+    :else false))
+(defn cost-wants-cert? [name-sym dmeta ns]
+  (or (cost-form-claims? (reader-symbol-meta-form name-sym)) (cost-form-claims? dmeta)
+      (cost-form-claims? (vs.analyzer-scope/nsc-meta ns))))
+(defn cost-typed-core [qualified dnode init ns]
+  ;; unit 1's facts for this one definition: inferred here, read, and the session env put back as it was (the root's
+  ;; own inference after stage 2 writes the summary, once)
+  (let [env0 (deref ty-env) ord0 (deref ty-order) fr0 (deref ty-frames)
+        core (try (do (ty-infer-root-now! dnode ns) (cost-core-of qualified init)) (catch Throwable e nil))]
+    (reset! ty-env env0) (reset! ty-order ord0) (reset! ty-frames fr0)
+    core))
+(defn cost-def-cert [qualified name-sym dmeta ns dnode init]   ;; -> certificate text or nil; throws the refusal (§2.2)
+  (if (cost-wants-cert? name-sym dmeta ns)
+    (let [mf (reader-symbol-meta-form name-sym) nm (vs.analyzer-scope/nsc-meta ns)]
+      (vs.cost.infer/analyzer-certificate qualified (cost-typed-core qualified dnode init ns)
+                                          (if (nil? mf) nil (vs-form-to-string mf))
+                                          (if (nil? dmeta) nil (vs-form-to-string dmeta))
+                                          (if (nil? nm) nil (vs-form-to-string nm))))
+    nil))
+(defn cost-meta-with-cert [vm cert name-sym]   ;; the var's metadata form with :vs.cost/cert (§2.6) merged last
+  (if (nil? cert)
+    vm
+    (make-list (accumulator-3 (vs.reader-host/sym "merge" "clojure.core")
+                              (if (nil? vm)
+                                (make-list (accumulator-2 (vs.reader-host/sym "meta" "clojure.core")
+                                                          (make-list (accumulator-2 (reader-symbol "var") name-sym))))
+                                vm)
+                              (reader-map (accumulator-2 (reader-keyword "cert" "vs.cost") cert))))))
