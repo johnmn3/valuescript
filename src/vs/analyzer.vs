@@ -19389,9 +19389,37 @@
     (form-vector? x)
       (let [kb (eo-walk-kids x 0 (reader-accum-new) bound ns)] (if (nth kb 1) (make-vector (nth kb 0)) nil))
     :else nil))
+;; does x hold a let one of whose inits a step 8 rewrite could take: a map literal holding a (volatile! …), or a call
+;; (bare head, or under an assoc) of a name whose summary answers :fresh. A cheap screen: a compile frees nothing, and
+;; the walk builds vectors (docs/compiler-members.md, "Cost")
+(defn eo-cand-init? [init ns]
+  (cond
+    (form-map? init)
+      (loop [i 1] (if (< i (form-count init)) (if (eo-oc-cand? (form-nth init i) ns) true (recur (+ i 2))) false))
+    (if (form-list? init) (< 0 (form-count init)) false)
+      (let [hn (eo-bare-sym-name (form-nth init 0))]
+        (cond (nil? hn) false
+              (if (= hn "assoc") (< 1 (form-count init)) false) (eo-cand-init? (form-nth init 1) ns)
+              :else (eo-fresh-result? (str (vs.analyzer-scope/nsc-name ns) "/" hn))))
+    :else false))
+(defn eo-cand-let? [x ns]
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)]
+        (cond
+          (= hn "quote") false
+          (if (or (= hn "let") (= hn "let*")) (if (< 1 n) (form-vector? (form-nth x 1)) false) false)
+            (let [bv (form-nth x 1)]
+              (if (loop [i 1] (if (< i (form-count bv)) (if (eo-cand-init? (form-nth bv i) ns) true (recur (+ i 2))) false))
+                true
+                (loop [i 1] (if (< i n) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))))
+          :else (loop [i 0] (if (< i n) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))))
+    (form-vector? x) (loop [i 0] (if (< i (form-count x)) (if (eo-cand-let? (form-nth x i) ns) true (recur (+ i 1))) false))
+    :else false))
 ;; the root form with U3's rewrites (step 8), or the form itself
 (defn eo-walk-top [form ns]
-  (if (if (form-list? form) (< 2 (form-count form)) false)
+  (if (if (form-list? form) (if (< 2 (form-count form)) (eo-cand-let? form ns) false) false)
     (let [w (eo-walk-form form (eo-bound-names form []) ns)]
       (if (nil? w)
         form
