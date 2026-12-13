@@ -9804,6 +9804,34 @@
     (let [hn (eo-head-name init)]
       (eo-table-push! [qualified -2 (if (or (= hn "atom") (= hn "volatile!")) "cell" "val")])))
   nil)
+;; a root form a walk may rewrite, noted from its SOURCE before any walk (auto-walk-analyze): vs-def-core then sees only the
+;; rewritten def, which eo-note-def-site! skips (f1-walk-q), so a def a walk rewrites (a helper holding a loop, a one-line
+;; reader) had no summary and every caller of it read "unknown". Reads the (defn name doc? attrs? [params] body) or
+;; (defn name ([params] body) …) or (def name init) form as F1's f1-note-def! does
+(defn eo-note-source-def! [form ns]
+  (if (eo-on?)
+    (if (if (form-list? form) (> (form-count form) 2) false)
+      (let [h (form-nth form 0)
+            nmf (form-nth form 1)]
+        (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (reader-symbol? nmf) false) false)
+          (let [hn (reader-symbol-name h)
+                q (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf))
+                n (form-count form)
+                a2 (form-nth form 2)
+                i1 (if (if (js-string? a2) (not (reader-symbol? a2)) false) 3 2)
+                attr (if (< i1 n) (if (form-map? (form-nth form i1)) (form-nth form i1) nil) nil)
+                i (if (nil? attr) i1 (+ i1 1))]
+            (cond
+              (or (= hn "defn") (= hn "defn-"))
+                (do (reset! eo-ns ns)
+                    (eo-note-flags! q nmf attr)
+                    (eo-note-arities! q (eo-arities-at form i))
+                    nil)
+              (= hn "def") (eo-note-def! q nmf nil (form-nth form (- n 1)) ns)
+              :else nil))
+          nil))
+      nil)
+    nil))
 ;; vs-def-core's call (step 4): every def with an init is noted, unless VS_OWN=0, or it is a walk's rewrite of the def
 ;; being walked (F1's f1-walk-q rule: its new body calls the generated helper)
 (defn eo-note-def-site! [qualified name-sym dmeta init ns]
@@ -15427,23 +15455,38 @@
     :else (zh-exit x a)))
 ;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
 (declare zh-loop-site-at)
+(defn zh-seed-pos [bv locals ns]   ;; the index of the first binding whose init is a fresh call hoistable in front of the loop, else -1
+  (let [nv (form-count bv)]
+    (loop [p 0]
+      (if (< (+ p 1) nv)
+        (let [b (form-nth bv p)
+              init (form-nth bv (+ p 1))]
+          (cond
+            (not (reader-symbol? b)) -1
+            (zh-fresh-call? init locals ns)
+              ;; hoisted, the call no longer sees the loop's earlier names; an earlier init is an atom, so nothing it does moves
+              (if (loop [q 0] (if (< q p) (if (zh-mentions? init (reader-symbol-name (form-nth bv q))) false (recur (+ q 2))) true))
+                p
+                -1)
+            (or (form-list? init) (form-vector? init) (form-map? init) (form-set? init)) -1
+            :else (recur (+ p 2))))
+        -1))))
 (defn zh-loop-site [f locals ns]
-  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
-    ;; U3 step 7: the first binding's seed a fresh call — bound once in front of the loop (it is evaluated first either
-    ;; way), the loop read with that local as its seed; else the loop as it stands
-    (if (if (if (nil? bv) false (if (form-vector? bv) (< 1 (form-count bv)) false))
-          (if (reader-symbol? (form-nth bv 0)) (zh-fresh-call? (form-nth bv 1) locals ns) false)
-          false)
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
+        p (if (nil? bv) -1 (if (form-vector? bv) (if (= 0 (bit-and (form-count bv) 1)) (zh-seed-pos bv locals ns) -1) -1))]
+    ;; U3 step 7: a binding's seed a fresh call (any position) — bound once in front of the loop, the loop read with that
+    ;; local as its seed; else the loop as it stands
+    (if (< -1 p)
       (let [ss (zh-seed-sym)
             bv2 (make-vector (loop [q 0 acc (reader-accum-new)]
                                (if (< q (form-count bv))
-                                 (recur (+ q 1) (reader-accum-push acc (if (= q 1) ss (form-nth bv q))))
+                                 (recur (+ q 1) (reader-accum-push acc (if (= q (+ p 1)) ss (form-nth bv q))))
                                  acc)))
             f2 (zh-l (zh-onto (accumulator-2 (form-nth f 0) bv2) f 2))
             r (zh-loop-site-at f2 (vs.macros/add-binding-locals ss locals) ns)]
         (if (nil? r)
           (zh-loop-site-at f locals ns)
-          (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss (form-nth bv 1))) r))))
+          (zh-l (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (accumulator-2 ss (form-nth bv (+ p 1)))) r))))
       (zh-loop-site-at f locals ns))))
 (defn zh-loop-site-at [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
@@ -19431,7 +19474,8 @@
         (do (if (eo-trace?) (eo-trace! (str "constructor seen in " (f1-top-name form))) nil) w)))
     form))
 (defn auto-walk-analyze [form scope ns opts]
-  (let [_ (reset! auto-walk-busy true)
+  (let [_eo (eo-note-source-def! form ns)
+        _ (reset! auto-walk-busy true)
         _ (reset! rd-walk-held nil)
         k0 (if (if (ksr-on?) (ksr-has? form) false) (ksr-walk-top form ns) form)
         f5w (if (f5-on?) (agg-has? k0) false)
