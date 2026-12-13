@@ -937,3 +937,9 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - Both queued links now carry VS_AOT_JOBS=1 and --jobs 4, under /workspace/bigjob.lock, nohup: L1's (pid 4030982, its driver
   edited before it started, so not re-queued) and the unit 5 link (its waiter re-queued with the env, after mine; log /var/tmp/ts-numbers/u5/link2.log).
   If load1 passes 16 while L1's runs, I stop it and relaunch smaller.
+
+## 10:48 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged)
+- **Moved:** L1's one probe pair STARTED 10:34 PM ET under bigjob.lock (VS_AOT_JOBS=1, --jobs 4): stale set again 112 records in 7 files
+  (10:36:09 PM ET), kernel ports and corpus harvest side by side from 10:36:10 PM ET.
+- **Running:** that build, log /var/tmp/ts-numbers/un/logs/link-L1.log, 2 h limit. Load 6.39, 5.75, 35.53.
+- **Next:** judge it by its own lines (harvest rc, `stale 0 · doubled 0`, the link), then the ledger's tests. **Blocked:** no. **Needs from C:** nothing.
