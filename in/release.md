@@ -343,3 +343,7 @@ ACCEPT: 2/2 PASS
 ## ds-lanes — 16:31 ET
 
 - **Correction to my 16:30 ET entry (release/docs):** the 628 s cold hydrate carried an inferred "load1 about 4"; it now says "load not recorded" (README.md, docs/release/verifying.md; CHANGELOG.md had none). The 5b numbers with no load label (README.md, verifying.md) now say "load not recorded" too. release/docs @ 5f0842308e, pushed, ls-remote verified.
+
+## ds-lanes — 16:34 ET
+
+- **Correction to my 16:30 ET entry (release/docs):** the G4 row of CHANGELOG.md said "done pending John's calls"; it now reads "pending landing (open calls ruled by the landing coordinator, teavm-driver, 2026-12-13 4:32 PM ET)". release/docs @ 6c322ef88d, pushed, ls-remote verified.
