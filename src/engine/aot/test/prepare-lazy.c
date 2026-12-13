@@ -3,7 +3,8 @@
  * prepare (out/pin.unpacked newer than the stamp) prepares what the launched command runs on: `vs -e` the -e evaluator
  * only (out/prepared), never the REPL; the REPL's own first launch the REPL (out/prepared-repl). It FAILS if `vs -e`
  * prepares the REPL again (MEASURED 2026-12-13 on a fresh clone at 3298335813a: 31.5 s of the first -e's 70.0 s were the
- * REPL's two bake-image runs).
+ * REPL's two bake-image runs). Also the fresh-install notice: with release/RELEASE.edn and nothing installed, the hint
+ * is `vs hydrate`, not "`vs upgrade` moves up".
  *
  * A scratch tree holds a copy of every ENGINE_SOURCES file, this <aot>'s out/vs and a manifest written for the copy,
  * so the engine is current; its launcher is a stub vs-aot (/bin/true), so nothing runs or compiles.
@@ -121,6 +122,8 @@ int main(int argc, char **argv) {
   expect(said("preparing this install") && said("`vs -e` evaluator"), "first -e after an unpack: prepares the -e evaluator");
   expect(!said("REPL start") && !stamp("prepared-repl"), "first -e after an unpack: does NOT prepare the REPL");
   expect(stamp("prepared"), "first -e: out/prepared written");
+  expect(said("`vs hydrate` installs") && !said("`vs upgrade` moves up"),
+         "nothing installed: the notice says vs hydrate, not vs upgrade");
   vs("-e '(+ 1 2)'");
   expect(!said("preparing"), "second -e: prepares nothing");
   vs("");

@@ -2497,7 +2497,14 @@ static void launch_notices(const char *root, const char *outd) {
     int same = r && i && rn - (size_t) (d - r) == in && !memcmp(d, i, in);
     free(r);
     free(i);
-    if (!same)
+    /* no installed.edn: nothing was ever hydrated here (a fresh clone or a fresh cache), and `vs hydrate` is the step
+     * that installs the pinned release (fetch + verify, no compile; docs/release/RELEASE-MODEL.md). `vs upgrade` also
+     * replaces the engine pack, which a fresh clone has just fetched (MEASURED 2026-12-13, a fresh clone's first
+     * launch told the user "newer … `vs upgrade` moves up" with nothing installed). */
+    if (!same && !exists(inst))
+      fprintf(stderr, "vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + "
+                      "verify, no compile)\n");
+    else if (!same)
       fprintf(stderr, "vs: this tree pins a newer records release than the installed one; `vs upgrade` moves up (fetch + "
                       "verify, no compile)\n");
     mkdirs(vc);
