@@ -1,5 +1,6 @@
 ;; release/caps/eve.list.caps.edn — library eve.list's capability constraint (docs/release-model-PLAN.md §11).
 ;; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.
 ;; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.
-{:bootstrapped "census at base 0.9.4" :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "eve.list" :namespaces #{"eve.list"}}
-
+{:bootstrapped "census at base 0.9.4" :caps #{"wasi:cli/environment" "wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "eve.list" :namespaces #{"eve.list"}
+ :by "ts-numbers (release G1, ts/release-g1g3; land-next green)"
+ :why "land-next reaches the region path's environment read: eve.deftype-proto.alloc/ctx-alloc! -> eve.region/open-mmap-region -> vs.base.region/map-file! -> request! -> System/getenv (vs.base.region declares it). Re-derived 2026-12-13 on land-next's 22,436 records."}

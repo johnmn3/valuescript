@@ -472,3 +472,98 @@
         (is (= 50 (count recs)))
         (is (= (rel/image-records (select-keys ents ["records/fixture.pure/s7/record" "records/fixture.pure/s7/deps"])) (select-keys recs ["fixture.pure/s7"])))
         (is (= ["fixture.pure/s6"] (:deps (get recs "fixture.pure/s7"))))))))
+
+
+;; The proof's peak is the slab's HIGH-WATER (a compiled program frees only what an atom's write replaces; the slab is
+;; 2 GiB and only rises). That is pinned in test/vs/record_proof_slab_test.vs, a file of its own so its process starts
+;; with a fresh high-water (here other tests have raised it, and bytes allocated, vs.memstat laps, is the wrong proxy:
+;; MEASURED, laps ranked the groupings opposite to the slab). What is pinned here is what any regrouping must keep: the
+;; same records as the reference reduce-of-update grouping.
+
+(defn- old-image-records
+  "image-records as it was: entries grouped by a reduce of update over one growing map"
+  [ents]
+  (let [by-dir (reduce (fn [m [k v]]
+                         (let [i (str/last-index-of k "/")]
+                           (if (and i (not (str/starts-with? k "META-INF/")))
+                             (update m (subs k 0 i) (fn [x] (assoc (or x {}) (subs k (inc i)) v)))
+                             m)))
+                       {} ents)]
+    (into {} (keep (fn [[d files]]
+                     (when-let [text (get files "record")]
+                       [(or (rel/record-name text) d)
+                        {:dir d :record text :deps (vec (remove (fn [l] (= l "")) (str/split-lines (or (get files "deps") ""))))
+                         :modules (into {} (keep (fn [[f v]] (when (str/ends-with? f ".wasm") [(str d "/" f) v])) files))}]))
+                   by-dir))))
+
+(deftest record-proof-grouping-same-records
+  (let [ents (apply merge (map (fn [i] (let [nm (str "fixture.pure/g" i)]
+                                         (assoc (rec-ents nm [] [])
+                                                (str "records/" nm "/fn.wasm") (str "wasm-" i)
+                                                (str "records/" nm "/built/dep@" i) "")))
+                               (range 300)))
+        ;; a directory whose files sort in two runs (a/x, a/x/y, a/x0): the grouping must merge them, losing no file
+        ents (assoc ents "META-INF/MANIFEST" "x" "stray" "y"
+                    "records/fixture.pure/g7/a.wasm" "1" "records/fixture.pure/g7/s/z" "2" "records/fixture.pure/g7/s0.wasm" "3")
+        r-new (rel/image-records ents)]
+    (is (= 300 (count r-new)))
+    (is (= (old-image-records ents) r-new))
+    (is (= #{"records/fixture.pure/g7/a.wasm" "records/fixture.pure/g7/fn.wasm" "records/fixture.pure/g7/s0.wasm"}
+           (set (keys (:modules (get r-new "fixture.pure/g7"))))))))
+
+
+;; REACH DOES NOT FOLLOW A FUNCTION-VALUE DISPATCHER, NOR THE REALIZATION OF A LAZY VALUE (2026-12-13; dispatch-callees and
+;; dispatch-edges in vs.toolchain.release). The two paths that put 1,215 CAP REFUSED rows on land-next's 22,436 records
+;; (and the cons -> materialise-text! reach on G4): a swap! callback (swap! -> notify-w -> hof-apply -> cons -> seq ->
+;; lzitems -> materialise-text! -> wasi/path-read) and cons -> seq -> lzitems -> materialise-text!. Each is checked
+;; with the real reach still reported: through a function value the caller names, and through a creator of a deferred
+;; text that names the file.
+
+(def fs-cap
+  (first (:caps (rel/direct-caps "x" {:record "" :deps ["wasi/path-read"] :modules {}}))))
+
+(defn- r [deps] {:record "" :deps deps :modules {}})
+
+(def dispatch-image
+  {"app/swap-user"      (r ["vs.core/swap!"])
+   "app/cons-user"      (r ["vs.core/prog--cons"])
+   "app/calls-hof"      (r ["vs.core/prog-h-hof-apply" "vs.core/reader-fn"])
+   "app/calls-reader"   (r ["vs.core/materialise-text!"])
+   "app/calls-creator"  (r ["vs.core/prog--cons" "vs.core/file-range"])
+   "vs.core/swap!"                   (r ["vs.core/prog-h-state-notify-w"])
+   "vs.core/prog-h-state-notify-w"   (r ["vs.core/prog-h-hof-apply"])
+   "vs.core/prog-h-hof-apply"        (r ["vs.core/prog--cons"])
+   "vs.core/prog--cons"              (r ["vs.core/prog--seq"])
+   "vs.core/prog--seq"               (r ["vs.core/prog-h-lzitems"])
+   "vs.core/prog-h-lzitems"          (r ["vs.core/materialise-text!"])
+   "vs.core/materialise-text!"       (r ["vs.core/fr-materialise-text"])
+   "vs.core/fr-materialise-text"     (r ["wasi/path-read"])
+   "vs.core/reader-fn"               (r ["wasi/path-read"])
+   "vs.core/file-range"              (r ["vs.core/fr-materialise-text"])})
+
+(defn- caps-of [nm] (:caps (get (rel/reach dispatch-image [nm]) nm)))
+
+(deftest reach-stops-at-the-swap-callback-dispatch
+  (is (some? fs-cap))
+  (testing "a swap! caller does not reach the file read through notify-w -> hof-apply -> cons -> seq -> materialise-text!"
+    (is (not (contains? (caps-of "app/swap-user") fs-cap)))
+    (is (not (contains? (caps-of "vs.core/swap!") fs-cap)))
+    (is (not (contains? (caps-of "vs.core/prog-h-hof-apply") fs-cap))))
+  (testing "a function value the caller names still reaches its caps through hof-apply"
+    (is (contains? (caps-of "app/calls-hof") fs-cap))))
+
+(deftest reach-stops-at-cons-to-materialise-text
+  (testing "cons -> seq -> lzitems -> materialise-text! is not a file read of every cons caller"
+    (is (not (contains? (caps-of "app/cons-user") fs-cap)))
+    (is (not (contains? (caps-of "vs.core/prog--seq") fs-cap)))
+    (is (not (contains? (caps-of "vs.core/prog-h-lzitems") fs-cap))))
+  (testing "a record that names materialise-text! or the creator of the deferred text still reaches it"
+    (is (contains? (caps-of "app/calls-reader") fs-cap))
+    (is (contains? (caps-of "app/calls-creator") fs-cap))
+    (is (contains? (caps-of "vs.core/materialise-text!") fs-cap))))
+
+(deftest reach-keeps-a-dispatchers-own-direct-caps
+  (let [img (assoc dispatch-image "vs.core/prog-h-hof-apply" (r ["vs.core/prog--cons" "wasi/path-read"]))]
+    (is (contains? (:caps (get (rel/reach img ["vs.core/prog-h-hof-apply"]) "vs.core/prog-h-hof-apply")) fs-cap))
+    (testing "and a caller of the dispatcher reaches the dispatcher's direct caps only when it names them"
+      (is (not (contains? (:caps (get (rel/reach img ["app/swap-user"]) "app/swap-user")) fs-cap))))))

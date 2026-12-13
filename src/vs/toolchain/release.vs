@@ -144,21 +144,43 @@
     (when (and i (not (meta-entry? k))) [(subs k 0 i) (subs k (inc i))])))
 
 (defn- entries-by-dir
-  "{dir {file bytes}} of an entry map (image-records' grouping): the entries sorted by directory and each directory's
-   map built once. MEASURED 2026-12-13 (the record proof, release check --caps, wasmtime): the grouping as a reduce of
-   update over one growing map left the slab ~60 KB a record past what the records hold — 4,861 records 126 -> 412 MB,
-   9,721 records 186 -> 797 MB — so check --caps peaked 1.92 GB at 19,441 records and ran the 2 GiB slab out at 22,436
-   (land-next). Sorted and built once: 126 -> 164 MB and 186 -> 263 MB, the same map."
+  "{dir {file bytes}} of an entry map (image-records' grouping): the keys sorted, each run of one directory's files built
+   into its map once (a directory that sorts in two runs, as a/x, a/x/y, a/x0 puts a in two, merges them). MEASURED
+   2026-12-13 (the record proof, wasmtime, slab growth over the grouping in a fresh process, the real 9,721-record
+   subset): a reduce of update over one growing map 124 MB (and ~60 KB a record past what the records hold at the full
+   tree, so check --caps peaked 1.92 GB at 19,441 records and ran the 2 GiB slab out at 22,436, land-next); sorting
+   [dir file value] triples first 218 MB; this 105 MB (built with reduce/assoc and no [k v] pair a file: 3-way, on 4,000 synthetic records: pairs 7.9 KB a record, p2 without file maps 4.2 KB). test/vs/record_proof_slab_test.vs pins the growth a record."
   [ents]
-  (let [ts (sort-by first (keep (fn [[k v]] (when-let [[d f] (split-path k)] [d f v])) ents))]
-    (into {} (map (fn [grp] [(first (first grp)) (into {} (map (fn [[_ f v]] [f v]) grp))])
-                  (partition-by first ts)))))
+  (let [ks (sort (filter (fn [k] (and (str/index-of k "/") (not (meta-entry? k)))) (keys ents)))
+        dir-of (fn [k] (subs k 0 (str/last-index-of k "/")))
+        files-of (fn [grp] (reduce (fn [m k] (assoc m (subs k (inc (str/last-index-of k "/"))) (get ents k))) {} grp))]
+    (reduce (fn [m grp] (let [d (dir-of (first grp)) fm (files-of grp)]
+                          (assoc m d (if-let [x (get m d)] (into x fm) fm))))
+            {} (partition-by dir-of ks))))
 
 (defn image-records
   "{record-name {:dir :record :deps [callee…] :modules {entry bytes}}} of a jar-entry map (or a laid-out tree's map):
-   one pass, entries grouped by their directory"
+   one pass over the keys sorted, a record per run of one directory's files, built straight from the keys with no
+   per-directory file map (the proof's slab, 8,000 synthetic records: 5.0 KB a record against 9.0 KB through
+   entries-by-dir; test/vs/record_proof_slab_test.vs). A directory whose files sort in two runs (a/x, a/x/y, a/x0)
+   is two runs: their modules are merged."
   [ents]
-  (into {} (keep (fn [[d files]] (dir-record d files)) (entries-by-dir ents))))
+  (let [ks (sort (filter (fn [k] (and (str/index-of k "/") (not (meta-entry? k)))) (keys ents)))
+        dir-of (fn [k] (subs k 0 (str/last-index-of k "/")))
+        run-pair (fn [grp]
+                   (let [d (dir-of (first grp)) text (get ents (str d "/record"))]
+                     (when text
+                       [(or (record-name text) d)
+                        {:dir d :record text :deps (lines (get ents (str d "/deps")))
+                         :modules (reduce (fn [m k] (if (str/ends-with? k ".wasm") (assoc m k (get ents k)) m)) {} grp)}])))
+        pairs (vec (keep run-pair (partition-by dir-of ks)))
+        res (into {} pairs)]
+    (if (= (count res) (count pairs))
+      res
+      (into {} (vals (reduce (fn [m [nm r]]
+                               (let [d (:dir r) x (get m d)]
+                                 (assoc m d [nm (if x (update r :modules (fn [a] (into (:modules (second x)) a))) r)])))
+                             {} pairs))))))
 
 ;; ── the boot manifest: what a fresh boot loads from the image's records ──────────────────────────────────────────────
 ;; META-INF/vs/image.manifest is the manifest a loader walks (vs-boot --manifest, vs-embed --manifest, the Node host):
@@ -349,13 +371,40 @@
         (contains? recs (str "vs.core/" n)) (str "vs.core/" n)
         :else nil))
 
+(def dispatch-callees
+  "records an edge INTO which reach does not follow: the runtime's function-value dispatchers. prog-h-hof-apply calls the
+   function VALUE a program handed it (a watch fn, a swap! fn, a map fn); that value is named by the record that passes
+   it, so its caps are the passer's own reach (its deps name it), and the dispatcher's own closure (every fn a generic
+   apply can spread an argument through: cons, seq, the file-backed lazy text) is not a cap of every caller of swap!.
+   MEASURED 2026-12-13 on land-next's 22,436 records: swap! -> ... -> notify-w -> prog-h-hof-apply -> prog--cons ->
+   prog--seq -> materialise-text! -> wasi/path-read was on 764 of the 1,215 CAP REFUSED paths and on the cons ->
+   materialise-text! reach that cohost-release saw on G4."
+  #{"vs.core/prog-h-hof-apply"})
+
+(def dispatch-edges
+  "[caller callee] edges reach does not follow: realizing a lazy value another record made. prog-h-lzitems realizes a
+   seq's lazy items; one item may be a deferred text (materialise-text!, a file read). The deferred text was made by a
+   record that names the file (file-range, deferred-text, line-view: each keeps its own reach), so the realization is not
+   a cap of every seq caller. 792 of the 1,215 paths crossed it."
+  #{["vs.core/prog-h-lzitems" "vs.core/materialise-text!"]})
+
+(defn- followed?
+  "true when reach follows the edge caller -> callee (both resolved record names)"
+  [caller callee]
+  (not (or (contains? dispatch-callees callee) (contains? dispatch-edges [caller callee]))))
+
+(defn- callees-of
+  "the resolved callee record names of record n that reach follows"
+  [recs n]
+  (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n)))))
+
 (defn- closure-of
   "every record name reachable from `names` through deps in recs"
   [recs names]
   (loop [todo (vec names) seen (set names)]
     (if (empty? todo) seen
         (let [n (peek todo)
-              up (remove seen (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))]
+              up (remove seen (callees-of recs n))]
           (recur (into (pop todo) up) (into seen up))))))
 
 (defn reach
@@ -370,7 +419,7 @@
   ([recs names direct]
    (let [sub (closure-of recs names)
          dc (fn [n] (or (get @direct n) (let [d (direct-caps n (get recs n))] (swap! direct assoc n d) d)))
-         callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))))]) sub))
+         callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (callees-of recs n))))]) sub))
          callers (reduce (fn [m [n cs]] (reduce (fn [m c] (update m c (fnil conj []) n)) m cs)) {} callees)
          start (into {} (map (fn [n] (let [d (dc n)] [n {:caps (:caps d) :path (into {} (map (fn [[c via]] [c [n via]]) (:via d)))}])) sub))
          final (loop [st start todo (vec sub) queued (set sub)]
@@ -395,7 +444,7 @@
 (defn reverse-closure
   "every record of recs whose callee closure contains one of `touched` (the touched records included)"
   [recs touched]
-  (let [rdeps (reduce (fn [m [n r]] (reduce (fn [m c] (if-let [cn (resolve-callee recs c)] (update m cn (fnil conj #{}) n) m)) m (:deps r)))
+  (let [rdeps (reduce (fn [m [n r]] (reduce (fn [m cn] (update m cn (fnil conj #{}) n)) m (callees-of recs n)))
                       {} recs)]
     (loop [todo (vec touched) seen (set touched)]
       (if (empty? todo) seen
