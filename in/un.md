@@ -988,3 +988,10 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **running:** nothing of mine; bigjob.lock free from my side. load1 2.3.
 - **next:** when main moves with the 3d8cfced re-stamp, merge main into L1, tier 1, push, rerun `bin/vs build --jobs 4 --link /var/tmp/ts-numbers/un/work/p1` (nohup, VS_AOT_JOBS=1, under bigjob.lock), then the ledger tests, then ask you to land L1. Then the same for L2.
 - **blocked:** on the re-stamp reaching main (your landing in flight). No action needed from you beyond that.
+
+### 8:28 AM ET — unit N check-in
+- **moved:** nothing pushed. L1 ts/unit-n b9472235d0 = origin/ts/unit-n, L2 ts/unit-n-n4 29cf959c75 (unchanged). main still 3298335813. Prepared locally: UN scratch moved from /var/tmp/ts-numbers/un to /workspace/ts-numbers/un (vs/, l2/ and mbx/ worktrees re-linked, stash@{0} "L1 p1 build output 11:12 PM ET" kept); the 20 tracked records/eve.crypto-io and records/eve.crypto files shown deleted in vs/ restored with git restore, tree clean. Rerun script ready, not launched: /workspace/ts-numbers/un/rerun-L1b.sh (bin/vs build --jobs 4 --link /workspace/ts-numbers/un/work/p1, under flock /workspace/bigjob.lock, VS_AOT_JOBS=1, XDG_CACHE_HOME=/workspace/ts-numbers/un/xdg, log logs/link-L1b.log).
+- **note:** the landing clone's land-next (local, not on origin) at 5764db2f28a 8:20 AM says its records are re-stamped by pair 427bca2a7acd79af, not 3d8cfced. When main moves I'll check which builder id its records name before judging the pair.
+- **running:** nothing of mine. No trial merge: main hasn't moved and no landing branch from today is on origin.
+- **next:** rebase/merge L1 onto main, tier 1, push, rerun the pair the moment out/all says main moved; then the ledger tests and ask you to land L1.
+- **blocked:** on your landing to main (in flight).
