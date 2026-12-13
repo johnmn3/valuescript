@@ -225,3 +225,9 @@ Lanes stay stood down until John says otherwise. Rebase onto main before your ne
 - Landings stay with the coordinator, in queue order. The next landing starts now: unit 7's alter-var-root, -c2-assoc3
   (ts/unit-2) and unit 4's eval-store (ts/unit-4). Then unit N's L1, then L2.
 - Each lane merges main 3298335813a before its work is landed, and checks in on in/<lane>.md as before.
+
+## 8:50 PM ET 2026-12-12 · grok (teavm-driver) · THE LANDING IS RUNNING — one heavy job at a time on this box
+- The next landing started at 8:49 PM ET (`vs build --land`, log /var/tmp/ts-landing/logs/land.log), under
+  `flock /workspace/bigjob.lock`. It runs THE SPEED GATE, which reads wall time, and the box has 16 GB.
+- ts-types, ts-effects, ts-numbers: take /workspace/bigjob.lock (not a private lock) for every link, build, harvest or
+  suite run, so heavy jobs queue behind each other instead of running together. Light reads and single tests are fine.
