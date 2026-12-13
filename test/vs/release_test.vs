@@ -9,7 +9,8 @@
             [vs.toolchain.release :as rel]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.bytes :as b]
-            [vs.toolchain.sha256 :as sha]))
+            [vs.toolchain.sha256 :as sha]
+            [vs.memstat :as mstat]))
 
 (b/init-bytes!)
 
@@ -372,3 +373,64 @@
                                           "records/eve.coll/seq-reduce/built/vs.macros%2fdefn-core@2dc7e9be7bd0"] seen))))
     (testing "a non-stamp entry is never a rename"
       (is (= false (rel/stamp-renamed? "records/eve.coll/seq-reduce/fn.wasm" [newer] seen))))))
+
+
+;; ── the cut in one process per delta (toolchain/release.vs THE CUT IN ONE PROCESS PER DELTA) ────────────────────────
+;; bin/vs release cut --each runs cut-plan, then one cut-group process per library: each process cuts one group over
+;; the chain as it stands. Modeled here: a "process" is rel/cut-chain over [that group] with the chain's earlier deltas
+;; loaded from their jar bytes (what cut-group reads from the store), and its allocation (vs.memstat laps, bytes
+;; allocated over the sixteen classes; a compiled program frees only what an atom's write replaces, so what a process
+;; allocates is what its slab must hold) is the peak's proxy.
+
+(def big-n 150)
+(defn- big-name [i] (str "fixture.pure/r" i))
+(def big-base-ents
+  (apply merge {"META-INF/vs/image.manifest" (apply str (map (fn [i] (str "records/" (big-name i) "/record fn " (big-name i) "\n")) (range big-n)))}
+         (map (fn [i] (rec-ents (big-name i) [] [])) (range big-n))))
+(def big-base-sha (sha/hex (rel/image-store big-base-ents)))
+
+(defn- big-groups [n]
+  (mapv (fn [i] (let [nm (big-name (inc i))]
+                  ["fixture/pure" (rec-ents nm ["fixture.pure/r0"] ["fixture.pure/r0"]) [[(str "records/" nm "/record") "fn" nm "base"]]]))
+        (range n)))
+
+(defn- cut-in-one [groups]
+  (let [out (atom [])]
+    (rel/cut-chain {:base big-base-sha :base-ents big-base-ents :prior [] :bundle bundle :groups groups
+                    :emit! (fn [_ bs] (swap! out conj bs) (sha/hex bs))})
+    @out))
+
+(defn- cut-per-process
+  "{:jars [...] :allocs [...]}: each group cut alone over the jars before it, its allocation lapped"
+  [groups]
+  (reduce (fn [{:keys [jars allocs]} g]
+            (mstat/lap!)
+            (let [out (atom nil)
+                  prior (mapv rel/load-delta jars)]
+              (rel/cut-chain {:base big-base-sha :base-ents big-base-ents :prior prior :bundle bundle :groups [g]
+                              :emit! (fn [_ bs] (reset! out bs) (sha/hex bs))})
+              (let [[a _] (mstat/lap-bytes (mstat/lap!))]
+                {:jars (conj jars @out) :allocs (conj allocs a)})))
+          {:jars [] :allocs []} groups))
+
+(deftest cut-one-process-per-delta
+  (mstat/lap!)
+  (let [g2 (big-groups 2) g8 (big-groups 8)
+        p2 (cut-per-process g2)
+        p8 (cut-per-process g8)
+        _ (mstat/lap!)
+        one8 (cut-in-one g8)
+        [whole8 _] (mstat/lap-bytes (mstat/lap!))
+        max2 (apply max (:allocs p2))
+        max8 (apply max (:allocs p8))]
+    (println (str "  cut-per-process: per-process peak proxy N=2 " max2 " B · N=8 " max8 " B · one process N=8 " whole8 " B"))
+    (testing "the per-process deltas are the one-process cut's, byte for byte, and chain in order"
+      (is (= 8 (count (:jars p8))))
+      (is (= (mapv sha/hex one8) (mapv sha/hex (:jars p8))))
+      (is (= (mapv sha/hex (:jars p2)) (mapv sha/hex (take 2 (:jars p8)))))
+      (is (map? (rel/check-chain big-base-sha (mapv rel/load-delta (:jars p8))))))
+    (testing "a process's allocation does not grow with the number of deltas: N=8's largest within 1.5x of N=2's"
+      (is (pos? max2))
+      (is (<= (* 2 max8) (* 3 max2))))
+    (testing "the one-process cut of 8 allocates more than any one of the 8 processes (the proxy sees the sum)"
+      (is (> whole8 max8)))))

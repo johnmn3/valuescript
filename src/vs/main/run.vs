@@ -1107,6 +1107,29 @@
       0
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
 
+(defn- release-cut-each!
+  "`vs release cut --each`: one process per phase, as the refreeze (toolchain/release.vs THE CUT IN ONE PROCESS PER
+   DELTA: one process ran the 2 GiB slab out after one delta over main's records, 2026-12-13): cut-plan, then
+   cut-group 0…n-1, each its own process and slab. Each group appends its delta to RELEASE.edn as it is cut (as
+   cut-each did); the first refusal stops the cut there, and cut --each again re-plans over the chain as it stands."
+  [ctx r st]
+  (let [p1 (release-tool ctx ["cut-plan" r st] true)
+        o (or (:out p1) "")]
+    (b/out! ctx o)
+    (if (not= 0 (:exit p1))
+      1
+      (let [n (some (fn [line] (let [ws (str/split (str/trim line) #"\s+")]
+                                 (when (and (= (first ws) "RELEASE") (= (second ws) "cut-plan")
+                                            (re-matches #"[0-9]+" (nth ws 2 "")))
+                                   (parse-long (nth ws 2)))))
+                    (str/split-lines o))]
+        (if (nil? n)
+          (do (b/errln! ctx "vs: release cut --each: phase 1 printed no group count") 1)
+          (loop [i 0]
+            (cond (>= i n) 0
+                  (not= 0 (release-run! ctx ["cut-group" r st (str i)])) 1
+                  :else (recur (inc i)))))))))
+
 (defn release-run
   "`vs release <verb> …`, the tree and the store filled in; the exit code"
   [ctx args]
@@ -1115,7 +1138,7 @@
         [v & more] args
         a1 (first more)]
     (case v
-      "cut" (cond (= a1 "--each") (release-run! ctx ["cut-each" r st])
+      "cut" (cond (= a1 "--each") (release-cut-each! ctx r st)
                   a1 (release-run! ctx ["cut" r st a1])
                   :else (do (b/errln! ctx "vs: release cut <library>|--each") 1))
       "delta" (release-run! ctx (into ["delta" r st] more))

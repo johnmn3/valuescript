@@ -1,5 +1,5 @@
 # toolchain/release.pin — the precompiled release tool bin/vs runs (toolchain/release-pin.vs; written by its
 # `pin` verb, never by hand). The module is a blob of the release store (r8-artifacts/records-image).
-source fe216da70a0fdf5c788efd15f49e38feb80dea357ad40230fe1acbb80fa6c33f
-direct 25d43874580079e9
-wasm 383a2f7bb9fd1c70a814d487d0ae8a1e81a0ceaa135c95286e662b9bf80c892c 4549669
+source 3f4116044673834f1a6f3d541708698d16e44108b79e3febbbab38bc5d63de77
+direct 041908d8851a6e75
+wasm d7efea69b869855713700979364e984fb5e3e0da8058e8deac43de065dae37af 4577710
