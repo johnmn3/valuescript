@@ -423,3 +423,23 @@ cd /workspace/rc && XDG_CACHE_HOME=/workspace/rc/cache TMPDIR=/workspace/rc/tmp 
 - Known: cold hydrate 628 s to over 900 s on this box; step 5a can hit the 180 s cap.
 
 Risk: step 3 uses the RC tree's own `vs-aot`; if the RC engine is not fetched or is stale for its sources, `bin/vs` exits 69 (seen on merged tree 3812f11bb0).
+
+## 5:08 PM ET — ts-types: ts/release-crosspack-c 69e6dc9b43e (from main 3298335813)
+
+- Defect, re-derived at main 3298335813 on a one-module pack (add.wat): build it into an "older pack" (store), then this
+  pack's `VS_AOT_CACHE=<c> VS_AOT_STORE=<store> vs-aot --build add.wasm` answers "fetched module ... from store" and leaves
+  no <c>/<key>/c; `CC=cc-wasm-boot vs-aot-cross --cross-pack <pack> <out>` (SDKROOT ts-coord/macsdk, VS_CC_WASM
+  ts-coord/llvm, read only) prints "cross-pack: no cached C for the pack's module 4cc64e96..." and exits 73. Same for an
+  in-place prebuilt or the cache's own object: --build returns before any emit. Script/log: /var/tmp/ts-types/xpc-repro.
+- Fix (a), at the producer: `vs-aot --build` with VS_AOT_KEEP_C=1 emits the module's C (emit_c, same key, same lock,
+  nothing compiled) when its key lacks it, whatever answered the object. Key computation is now one function
+  (module_key) for native_object and keep_c. build-and-pack.sh install_obj sets it on its --build only, so runs,
+  vs-install and the gate emit nothing. Not (b): --cross-pack only sees <key>/<host>/module.so, no wasm, so it cannot
+  regenerate.
+- Test src/engine/aot/test/cross-pack-c.c (fake modc via VS_AOT_MODC, host cc): red on main 3 of 8 FAIL (the exact
+  "no cached C" line), green 8/8. Real cross repro: before RC 73, after RC 0, Mach-O arm64 module.so.
+- Also run: aot-retry 10/10, emit-heap 10/10, tier-guard 6/6, engine-stale exit 0; tier1 via the pre-commit hook GREEN
+  (21 checks). Toolchain id unchanged (cd22a40a, same for main, fixed and cross vs-aot).
+- Unverified: a full 36-module Linux pack + cross-pack with this fix (not run); `vs release native` (run.vs) does not set
+  VS_AOT_KEEP_C yet: changing run.vs would leave the committed front stale, so I left it for a front landing.
+
