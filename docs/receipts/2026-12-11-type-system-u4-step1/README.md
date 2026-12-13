@@ -152,6 +152,30 @@ from the tracked `release/caps` (96 changed, 4 new). The census ran 9m27s, its c
 So the move is two `caps-edit` runs in the landing, and the census then finds nothing over caps and no unowned
 namespace. The tracked `release/` is untouched on this branch.
 
+## The move again, over the re-stamped records (2026-12-12, 10:23–10:34 PM ET)
+
+Main moved to `3298335813a` (the re-stamp landing) and was merged into `ts/unit-4` as `0b1b3098a`. Its `release/`
+and `records/` were copied to a scratch directory on the box (379 MB), and the same commands were run from the copy's
+root, one job at a time under `flock /workspace/bigjob.lock` (VS_AOT_CACHE private to the lane):
+
+```
+release caps-edit /. /widenings.edn …
+RELEASE caps-edit 0.9.5.65: 96 libraries (new 0) · capabilities added 381 removed 0 · bundle 7e6f048234e56d36 -> 81016beb23abe14b · :cap-changes rows 96
+release caps-edit /. /new-libraries.edn …
+RELEASE caps-edit 0.9.5.65: 4 libraries (new 4) · capabilities added 27 removed 0 · bundle 81016beb23abe14b -> fbb0ec6b315dfbd2 · :cap-changes rows 100
+release check /.
+RELEASE-CHECK: OK 0.9.5.65 · base 503c5facaf94d0e8 · chain 65 · caps libraries 179
+bin/vs run docs/receipts/2026-12-11-type-system-u4-step1/caps_census.vs
+CAPS-CENSUS: 113825 files · 19441 records · 179 libraries · refused 0 · namespaces over their caps 0 · dynamic mismatches 0 · namespaces owned by no library 0 · read 41229 ms · direct 66453 ms · reach 14804 ms
+NO-LIBRARY: ()
+```
+
+Exits 0, 0, 0, 0. Both bundle shas equal the 2026-12-11 run's, so the two edit files apply to the re-stamped tree as
+written, and after them the census finds nothing over caps and no unowned namespace. NOT MEASURED: whether a row of
+either file is now wider than the re-stamped records need (the census before the edits was stopped at 8:58 PM ET
+for the coordinator's one-heavy-job order, and was not re-run). The census ran 9m46s on a box under other lanes'
+load, so it is not a price. The tracked `release/` is untouched; the move waits for John's authorization.
+
 ## The table's regeneration tool
 
 `toolchain/caps-table.vs` was committed unrun in `3a17d0cc2`. Its first run, 7:00 PM ET, failed before any work:

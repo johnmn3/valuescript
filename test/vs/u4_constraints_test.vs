@@ -152,3 +152,29 @@
         (binding [cap/*ceiling* (cap/narrow cap/*ceiling* c)]
           (is (= "/tmp/u4/a" (cap/admit-path! "/tmp/u4/a" :read)))
           (is (has-sub (refusal #(cap/admit-path! "/tmp/other" :read)) "CONSTRAINT REFUSED")))))))
+
+;; ── the startup check's pure half (step 7's roots.vs half, U4-capabilities.md §2.9) ─────────────────────────────────
+;; test/xfail/type-system/u4/u4_static_test.vs start-refuses-before-the-first-form holds the same assertions and one
+;; more, that a program's emitted prelude ran; it stays red until the compile emits the prelude (step 7's analyzer half).
+
+(deftest the-startup-check-holds-the-row-to-the-grant
+  (testing "the grant's ceiling, or the refusal in check-world!'s shape"
+    (is (= (cap/grant->ceiling {:clock :system :stdio true})
+           (roots/check-start #{"wasi:clocks/wall-clock"} {:clock :system :stdio true} #{})))
+    (let [e (thrown #(roots/check-start #{"wasi:http/outgoing-handler"} {:clock :system :stdio true} #{}))]
+      (is (has-sub (ex-message e) "program requires"))
+      (is (= "missing-grant" (:code (ex-data e))))
+      (is (= "wasi:http/outgoing-handler" (:capability (ex-data e))))))
+  (testing "a host that announced its ops must serve every family the row needs"
+    (is (= "missing-family" (:code (ex-data (thrown #(roots/check-start #{"wasi:keyvalue/store"} nil #{:timer}))))))
+    (is (= cap/top (roots/check-start #{"wasi:keyvalue/store"} nil #{:kv}))))
+  (testing "no grant and no announcement: the ceiling is the whole registry"
+    (is (= cap/top (roots/check-start #{"wasi:cli/environment"} nil #{}))))
+  (testing "start! refuses before it sets the root ceiling, and sets it when the row is within"
+    (let [before cap/*ceiling*]
+      (is (thrown #(roots/start! #{"wasi:http/outgoing-handler"} {:clock :system})))
+      (is (= before cap/*ceiling*))
+      (is (= (cap/grant->ceiling {:clock :system}) (roots/start! #{"wasi:clocks/wall-clock"} {:clock :system})))
+      (is (= (cap/grant->ceiling {:clock :system}) cap/*ceiling*))
+      (alter-var-root (var cap/*ceiling*) (fn [_] before))
+      (is (= before cap/*ceiling*)))))

@@ -639,6 +639,15 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
 7. **The startup prelude (PROBE for the emit; FRONT for `start!`).** `vs.host.roots/start!`, `caps-entry-prelude` and its
    emission, `cap->host-family` moved. Green: `u4_static_test.vs` `every-program-starts-with-the-grant-check`,
    `start-refuses-before-the-first-form`.
+   **The roots.vs half (BUILT on the branch, 2026-12-12; FRONT).** `vs.host.roots/check-start [row grant served-ops]`
+   (pure: the grant's ceiling or `top`; `missing-grant` when a grant is declared and the row is not within it;
+   `missing-family` when the host announced ops and a family the row needs is not among them) and `start! [row grant]`
+   (reads `VS_HOST_OPS` once, calls `check-start`, then sets `vs.cap/*ceiling*`'s root; a refusal leaves it unchanged).
+   No `cap->host-family` exists in `host.vs` at this tree; the family of a cap is read from `family-aliases`. Pinned by a
+   new deftest, `test/vs/u4_constraints_test.vs` `the-startup-check-holds-the-row-to-the-grant`:
+   `bin/vs test -v test/vs/u4_constraints_test.vs` 92 passed, 0 failed (11:12:56–11:21:12 PM ET, under bigjob.lock,
+   its front rebuilt). `start-refuses-before-the-first-form` stays in xfail: it also checks that the program's emitted
+   prelude ran, which is the analyzer half. `roots.vs` is a front source, so this lands with a front seed and packs.
 8. **The runtime compiler (`session.vs`).** `caps-admit-form!` in `eval1` and `eval-form`. `install!` calls `start!`.
    Constraint checks (`:vs/no-alloc`). Green: `u4_eval_test.vs` `an-eval-within-its-ceiling-runs`,
    `an-eval-over-its-ceiling-is-refused-before-it-runs`, `load-string-and-load-file-are-checked-per-form`,
