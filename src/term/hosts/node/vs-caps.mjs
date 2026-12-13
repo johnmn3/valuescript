@@ -8,10 +8,13 @@
 // BEGIN vs.toolchain.cap-table (src/vs/toolchain/cap_table.vs js-table-text; test/vs/loader_caps_table_test.vs)
 export const HOST = [
   ["System/currentTimeMillis", "wasi:clocks/wall-clock"],
+  ["System/err", "wasi:cli/stderr"],
   ["System/exit", "wasi:cli/exit"],
   ["System/getProperty", "wasi:cli/environment"],
   ["System/getenv", "wasi:cli/environment"],
+  ["System/in", "wasi:cli/stdin"],
   ["System/nanoTime", "wasi:clocks/monotonic-clock"],
+  ["System/out", "wasi:cli/stdout"],
   ["wasi/close", "wasi:filesystem/preopens"],
   ["wasi/close", "wasi:filesystem/types"],
   ["wasi/ensure-dir", "wasi:filesystem/preopens"],

@@ -21,6 +21,10 @@ test('set and empty: nothing granted', () => {
 test('an unmapped host-bound name is refused under the default grant', () => {
   assert.match(capRefusal('System/identityHashCode', unset), /unknown = refused/);
 });
+test('the standard streams System/in, out, err bind under the default grant', () => {
+  for (const n of ['System/in', 'System/out', 'System/err']) assert.equal(capRefusal(n, unset), null);
+  assert.match(capRefusal('System/out', only('')), /wasi:cli\/stdout/);
+});
 test('js/: js/fetch refused by default, a pure arm passes', () => {
   assert.match(capRefusal('js/fetch', unset), /wasi:http\/outgoing-handler/);
   assert.equal(capRefusal('js/Array.isArray', only('')), null);

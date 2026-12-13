@@ -52,6 +52,7 @@ int main(void) {
   check(cap_refused("wasi/path-read", &w), "3 VS_GRANT empty: l.wasi/path-read refused");
   unsetenv("VS_GRANT");
   check(cap_refused("System/identityHashCode", &w) && strstr(w, "unknown"), "4 default grant: l.System/identityHashCode refused as unknown");
+  check(!cap_refused("System/in", &w) && !cap_refused("System/out", &w) && !cap_refused("System/err", &w), "4b default grant: l.System/in, out, err not refused");
   check(cap_refused("js/fetch", &w), "5a default grant: l.js/fetch refused");
   check(!cap_refused("js/Array.isArray", &w), "5b default grant: l.js/Array.isArray not CAP-refused");
   setenv("VS_GRANT", "", 1);

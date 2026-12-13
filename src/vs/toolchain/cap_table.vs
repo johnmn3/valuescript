@@ -23,6 +23,9 @@
    "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
    "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
    "System/exit" #{"wasi:cli/exit"}
+   ;; the standard streams (core.vs STREAMS: fd 0, 1, 2). The analyzer spells none of them as a leaf today (java-arm? roster:
+   ;; currentTimeMillis exit getenv nanoTime); mapped so a record that did is proven, not refused as unknown
+   "System/in" #{"wasi:cli/stdin"} "System/out" #{"wasi:cli/stdout"} "System/err" #{"wasi:cli/stderr"}
    "wasi/path-read" fs "wasi/path-write" fs "wasi/path-filestat" fs "wasi/path-readdir" fs
    "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
    "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs

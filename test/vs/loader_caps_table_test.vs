@@ -53,6 +53,8 @@
     (testing "an unmapped host-bound name is refused under any grant"
       (is (= {:name "System/identityHashCode" :unknown true} (ct/leaf-refusal "System/identityHashCode" base)))
       (is (:unknown (ct/leaf-refusal "wasi/sock-open" base))))
+    (testing "System/in, out and err are the standard streams, not unknown"
+      (doseq [n ["System/in" "System/out" "System/err"]] (is (nil? (ct/leaf-refusal n base)) n)))
     (testing "js/: the first matching prefix decides; a pure arm passes"
       (is (= "wasi:http/outgoing-handler" (:capability (ct/leaf-refusal "js/fetch" base))))
       (is (nil? (ct/leaf-refusal "js/Array.isArray" #{}))))
