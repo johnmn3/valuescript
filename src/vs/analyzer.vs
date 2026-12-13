@@ -18942,6 +18942,209 @@
     (if (or (form-vector? x) (form-map? x) (form-set? x))
       (let [n (form-count x)] (loop [i 0] (if (< i n) (do (f1-premark-redefs! (form-nth x i) ns) (recur (+ i 1))) nil)))
       nil)))
+;; ── U3 step 8, THE CONSTRUCTOR SEEN (docs/type-system/U3-effects-ownership.md §3 step 8). In a let of the root form, a
+;; binding F (h a…) or F (assoc (h a…) :k e …) — h a unit defn of this namespace (agg-defs: one arity, one body form,
+;; defined once, not dynamic / macro / --vs-redef), its params plain names, its body a map literal with keyword keys,
+;; its summary result :fresh — becomes the literal: h's params bound to the arguments by fresh names in front of F in
+;; the same let, the assoc's keyword pairs merged in. Clojure's order is kept: the arguments, then the literal's
+;; values, then the assoc's (a literal of at most eight entries evaluates in its written order; a longer merge, or an
+;; assoc of a key the literal has, is refused). Refused too: a literal value that rebinds a param, or names a symbol
+;; the root form binds anywhere (it would be captured where the literal now stands), an assoc value that names a param,
+;; a map or set inside a value that names a param. The let is guarded on each h's var (zh-guard, its caps on
+;; zh-helpers): a redefined h runs the let as written. ESC, ZH and F1 then read the rewritten let as any other.
+(def eo-walk-n (atom 0))
+(defn eo-walk-sym [] (let [k (+ (deref eo-walk-n) 1)] (reset! eo-walk-n k) (vs.reader-host/sym (str "eo__p" k) nil)))
+(defn eo-bare-sym-name [x] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) nil))
+(defn eo-pattern-names [x out]   ;; the bare symbols of a binding pattern (vectors and maps, nested): a superset of its names
+  (cond
+    (reader-symbol? x) (let [nm (eo-bare-sym-name x)] (if (nil? nm) out (conj out nm)))
+    (or (form-vector? x) (form-map? x))
+      (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-pattern-names (form-nth x i) o)) o))
+    :else out))
+;; every name the form x may bind anywhere: each vector's patterns (let, loop, fn params, doseq, … and any macro's
+;; vector), a catch's name, an as->'s name, a named fn's name, letfn's fn names. A superset, by construction
+(defn eo-bound-names [x out]
+  (cond
+    (form-vector? x)
+      (loop [i 0 o (eo-pattern-names x out)]
+        (if (< i (form-count x)) (recur (+ i 1) (let [y (form-nth x i)] (if (form-list? y) (eo-bound-names y o) o))) o))
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)
+            o (cond
+                (nil? hn) out
+                (if (= hn "catch") (< 2 n) false) (eo-pattern-names (form-nth x 2) out)
+                (if (= hn "as->") (< 2 n) false) (eo-pattern-names (form-nth x 2) out)
+                (if (or (= hn "fn") (= hn "fn*")) (< 1 n) false) (eo-pattern-names (form-nth x 1) out)
+                (if (= hn "letfn") (if (< 1 n) (form-vector? (form-nth x 1)) false) false)
+                  (let [v (form-nth x 1)]
+                    (loop [i 0 o out]
+                      (if (< i (form-count v))
+                        (recur (+ i 1) (let [y (form-nth v i)] (if (if (form-list? y) (< 0 (form-count y)) false) (eo-pattern-names (form-nth y 0) o) o)))
+                        o)))
+                :else out)]
+        (if (= hn "quote")
+          o
+          (loop [i 0 o o] (if (< i n) (recur (+ i 1) (let [y (form-nth x i)] (if (or (form-list? y) (form-vector? y) (form-map? y)) (eo-bound-names y o) o))) o))))
+    (form-map? x)
+      (loop [i 0 o out]
+        (if (< i (form-count x)) (recur (+ i 1) (let [y (form-nth x i)] (if (or (form-list? y) (form-vector? y) (form-map? y)) (eo-bound-names y o) o))) o))
+    :else out))
+(defn eo-sym-names [x out]   ;; every bare symbol x names (quote's contents skipped)
+  (cond
+    (reader-symbol? x) (let [nm (eo-bare-sym-name x)] (if (nil? nm) out (conj out nm)))
+    (form-list? x)
+      (if (if (< 0 (form-count x)) (= (eo-bare-sym-name (form-nth x 0)) "quote") false)
+        out
+        (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-sym-names (form-nth x i) o)) o)))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 o out] (if (< i (form-count x)) (recur (+ i 1) (eo-sym-names (form-nth x i) o)) o))
+    :else out))
+(defn eo-any-in? [names set-v] (loop [i 0] (if (< i (count names)) (if (eo-vhas? set-v (nth names i)) true (recur (+ i 1))) false)))
+;; x with each bare param name ps[i] read as fs[i]; :refuse where a map or set names a param (not rebuilt)
+(defn eo-subst [x ps fs]
+  (cond
+    (reader-symbol? x)
+      (let [nm (eo-bare-sym-name x)
+            i (if (nil? nm) -1 (loop [k 0] (if (< k (count ps)) (if (= (nth ps k) nm) k (recur (+ k 1))) -1)))]
+        (if (< i 0) x (nth fs i)))
+    (form-list? x)
+      (if (if (< 0 (form-count x)) (= (eo-bare-sym-name (form-nth x 0)) "quote") false)
+        x
+        (loop [i 0 a (reader-accum-new)]
+          (if (< i (form-count x))
+            (let [y (eo-subst (form-nth x i) ps fs)] (if (= y :refuse) :refuse (recur (+ i 1) (reader-accum-push a y))))
+            (make-list a))))
+    (form-vector? x)
+      (loop [i 0 a (reader-accum-new)]
+        (if (< i (form-count x))
+          (let [y (eo-subst (form-nth x i) ps fs)] (if (= y :refuse) :refuse (recur (+ i 1) (reader-accum-push a y))))
+          (make-vector a)))
+    (or (form-map? x) (form-set? x)) (if (eo-any-in? (eo-sym-names x []) ps) :refuse x)
+    :else x))
+;; the constructor call c (a list): [h-symbol fresh-pairs literal], nil when it does not qualify. kvs: the assoc's
+;; keyword pairs (a vector of forms, k v …), bound: the root form's names
+(defn eo-ctor-seen [c kvs bound ns]
+  (if (if (form-list? c) (< 0 (form-count c)) false)
+    (let [g (form-nth c 0)
+          nm (eo-bare-sym-name g)
+          q (if (nil? nm) nil (str (vs.analyzer-scope/nsc-name ns) "/" nm))
+          d (deref agg-defs)
+          e (if (nil? q)
+              nil
+              (if (or (nil? d) (eo-vhas? bound nm) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)))
+                nil
+                (if (eo-fresh-result? q) (f6-direct-def-ent d q) nil)))
+          parts (if (nil? e)
+                  nil
+                  (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                          (f6-direct-flag? (form-nth e 2) :twice-defined))
+                    nil
+                    (f6-row-defn-parts (form-nth e 1))))
+          pv (if (nil? parts) nil (form-nth parts 0))
+          lit (if (nil? parts) nil (form-nth parts 1))
+          na (- (form-count c) 1)
+          ps (if (if (nil? pv) false (if (form-map? lit) (= (form-count pv) na) false))
+               (loop [i 0 out []]
+                 (if (< i na)
+                   (let [pn (eo-bare-sym-name (form-nth pv i))] (if (if (nil? pn) true (= pn "&")) nil (recur (+ i 1) (conj out pn))))
+                   out))
+               nil)
+          keys-ok (if (nil? ps)
+                    false
+                    (if (< 16 (+ (form-count lit) (count kvs)))
+                      false
+                      (loop [i 0]
+                        (if (< i (form-count lit))
+                          (if (reader-keyword? (form-nth lit i)) (recur (+ i 2)) false)
+                          (loop [j 0]
+                            (if (< j (count kvs))
+                              (let [k (nth kvs j)]
+                                (if (if (reader-keyword? k)
+                                      (not (loop [i 0] (if (< i (form-count lit)) (if (= (.-name (form-nth lit i)) (.-name k)) true (recur (+ i 2))) false)))
+                                      false)
+                                  (recur (+ j 2))
+                                  false))
+                              true))))))
+          vals (if keys-ok (loop [i 1 out []] (if (< i (form-count lit)) (recur (+ i 2) (conj out (form-nth lit i))) out)) nil)
+          safe (if (nil? vals)
+                 false
+                 (let [free (loop [i 0 out []] (if (< i (count vals)) (recur (+ i 1) (eo-sym-names (nth vals i) out)) out))
+                       free2 (loop [i 0 out []] (if (< i (count free)) (recur (+ i 1) (if (eo-vhas? ps (nth free i)) out (conj out (nth free i)))) out))
+                       rebound (loop [i 0 out []] (if (< i (count vals)) (recur (+ i 1) (eo-bound-names (nth vals i) out)) out))
+                       avals (loop [j 1 out []] (if (< j (count kvs)) (recur (+ j 2) (eo-sym-names (nth kvs j) out)) out))]
+                   (not (or (eo-any-in? free2 bound) (eo-any-in? rebound ps) (eo-any-in? avals ps)))))
+          fs (if safe (loop [i 0 out []] (if (< i na) (recur (+ i 1) (conj out (eo-walk-sym))) out)) nil)
+          lit2 (if safe
+                 (loop [i 0 a (reader-accum-new)]
+                   (if (< i (form-count lit))
+                     (let [v (eo-subst (form-nth lit (+ i 1)) ps fs)]
+                       (if (= v :refuse) nil (recur (+ i 2) (reader-accum-push (reader-accum-push a (form-nth lit i)) v))))
+                     (reader-map (loop [j 0 a a] (if (< j (count kvs)) (recur (+ j 1) (reader-accum-push a (nth kvs j))) a)))))
+                 nil)]
+      (if (nil? lit2)
+        nil
+        [g (loop [i 0 out []] (if (< i na) (recur (+ i 1) (conj (conj out (nth fs i)) (form-nth c (+ i 1)))) out)) lit2]))
+    nil))
+;; a let's init: (h a…) or (assoc (h a…) :k e …) → eo-ctor-seen's triple, else nil
+(defn eo-ctor-init [init bound ns]
+  (if (if (form-list? init) (< 1 (form-count init)) false)
+    (if (if (= (eo-bare-sym-name (form-nth init 0)) "assoc") (if (eo-vhas? bound "assoc") false (= 0 (bit-and (form-count init) 1))) false)
+      (eo-ctor-seen (form-nth init 1) (loop [i 2 out []] (if (< i (form-count init)) (recur (+ i 1) (conj out (form-nth init i))) out)) bound ns)
+      (eo-ctor-seen init [] bound ns))
+    (if (form-list? init) (eo-ctor-seen init [] bound ns) nil)))
+(declare eo-walk-form)
+(defn eo-walk-kids [x from a bound ns]   ;; x's forms [from, end) walked onto a: [accumulator changed?]
+  (loop [i from a a ch false]
+    (if (< i (form-count x))
+      (let [w (eo-walk-form (form-nth x i) bound ns)] (recur (+ i 1) (reader-accum-push a (if (nil? w) (form-nth x i) w)) (if (nil? w) ch true)))
+      [a ch])))
+(defn eo-walk-let [x bound ns]   ;; a let with its constructors seen (its inits and body walked), nil when nothing changed
+  (let [bv (form-nth x 1)
+        nb (form-count bv)
+        r (loop [i 0 a (reader-accum-new) vars [] ch false]
+            (if (< (+ i 1) nb)
+              (let [b (form-nth bv i)
+                    init (form-nth bv (+ i 1))
+                    t (if (nil? (eo-bare-sym-name b)) nil (eo-ctor-init init bound ns))
+                    w (if (nil? t) (eo-walk-form init bound ns) nil)]
+                (if (nil? t)
+                  (recur (+ i 2) (reader-accum-push (reader-accum-push a b) (if (nil? w) init w)) vars (if (nil? w) ch true))
+                  (let [pr (nth t 1)
+                        a2 (loop [k 0 a a] (if (< k (count pr)) (recur (+ k 1) (reader-accum-push a (nth pr k))) a))]
+                    (recur (+ i 2) (reader-accum-push (reader-accum-push a2 b) (nth t 2)) (conj vars (nth t 0)) true))))
+              (if (< i nb) nil [(make-vector a) vars ch])))]
+    (if (nil? r)
+      nil
+      (let [kb (eo-walk-kids x 2 (accumulator-2 (form-nth x 0) (nth r 0)) bound ns)
+            vars (nth r 1)]
+        (cond
+          (if (nth r 2) false (not (nth kb 1))) nil
+          (= (count vars) 0) (make-list (nth kb 0))
+          :else (zh-guard (make-vector (loop [k 0 a (reader-accum-new)] (if (< k (count vars)) (recur (+ k 1) (reader-accum-push a (nth vars k))) a)))
+                          (make-list (nth kb 0)) x ns))))))
+;; x walked: each let's constructors seen; nil when nothing changed
+(defn eo-walk-form [x bound ns]
+  (cond
+    (form-list? x)
+      (let [n (form-count x)
+            hn (if (< 0 n) (eo-bare-sym-name (form-nth x 0)) nil)]
+        (cond
+          (= hn "quote") nil
+          (if (or (= hn "let") (= hn "let*")) (if (< 1 n) (if (form-vector? (form-nth x 1)) (not (eo-vhas? bound hn)) false) false) false)
+            (eo-walk-let x bound ns)
+          :else (let [kb (eo-walk-kids x 0 (reader-accum-new) bound ns)] (if (nth kb 1) (make-list (nth kb 0)) nil))))
+    (form-vector? x)
+      (let [kb (eo-walk-kids x 0 (reader-accum-new) bound ns)] (if (nth kb 1) (make-vector (nth kb 0)) nil))
+    :else nil))
+;; the root form with U3's rewrites (step 8), or the form itself
+(defn eo-walk-top [form ns]
+  (if (if (form-list? form) (< 2 (form-count form)) false)
+    (let [w (eo-walk-form form (eo-bound-names form []) ns)]
+      (if (nil? w)
+        form
+        (do (if (eo-trace?) (eo-trace! (str "constructor seen in " (f1-top-name form))) nil) w)))
+    form))
 (defn auto-walk-analyze [form scope ns opts]
   (let [_ (reset! auto-walk-busy true)
         _ (reset! rd-walk-held nil)
@@ -18962,9 +19165,11 @@
         f5 (if f5w
              (agg-walk-top k0 ns)
              (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0))
+        ;; U3 step 8 (THE CONSTRUCTOR SEEN): between F5 and ZH; its guards' caps go on zh-helpers
+        ow (if (eo-on?) (eo-walk-top f5 ns) f5)
         ;; ZH (zero-heap): an owned accumulator updated in place, after F5, before F1; its NAME__zh copies and hoisted
         ;; fns go before what F1 makes of the form
-        zh (if (zh-on?) (zh-walk-top f5 ns) f5)
+        zh (if (zh-on?) (zh-walk-top ow ns) ow)
         zhh (deref zh-helpers)
         _ (reset! zh-helpers nil)
         f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
