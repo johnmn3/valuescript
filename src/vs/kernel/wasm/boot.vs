@@ -15285,6 +15285,13 @@
      ;; one reply line on stdout: `<tag> <id> <f> <a> <b> <c> <d> <text>` — the text a STRING_LEAF (control bytes dropped,
      ;; a symbol's \0 separator printed `/`; a V row's text is the def's var, `#'ns/name`, Clojure's value of a def form),
      ;; or `-`
+     ;; ses_out — the reply buffer ss+256..p written to stdout (fd 1); answers the buffer's start, where the next byte goes.
+     ;; A row longer than the buffer is written in pieces, so its text arrives whole (U1: an F row's type text has no cap)
+     (wasm/defn- ses_out [ss p]
+       (wasm/i32-store ss (wasm/+ ss 256) :offset 1280)
+       (wasm/i32-store ss (wasm/- p (wasm/+ ss 256)) :offset 1284)
+       (wasm/drop (wasi_snapshot_preview1/fd_write 1 (wasm/+ ss 1280) 1 (wasm/+ ss 1288)))
+       (wasm/+ ss 256))
      (wasm/defn- ses_row {:return :none} [ss tag id f a b c d txt]
        (wasm/let [p 0 n 0 k 0 ch 0]
          (wasm/set! p (wasm/+ ss 256))
@@ -15308,26 +15315,30 @@
              (wasm/when (wasm/= tag 86)   ;; 'V': #'
                (wasm/i32-store16 p 10019)
                (wasm/set! p (wasm/+ p 2)))
-             (wasm/set! n (kernel/string_length txt))
-             (wasm/when (wasm/> n 700) (wasm/set! n 700))   ;; the line buffer is finite
+             (wasm/set! n (kernel/string_length txt))   ;; no cap: a full buffer is written out and refilled (ses_out)
              (wasm/block done
                (wasm/loop L
                  (wasm/br-if done (wasm/>= k n))
                  (wasm/set! ch (sbyte txt k))
-                 (wasm/br-if done (wasm/< ch 0))   ;; a byte whose page is not resident (sbyte): the text ends there
+                 ;; a byte whose page is not resident (sbyte): the text ends there, marked #<cut> so no reader takes the
+                 ;; prefix for the whole (a type text with it is outside the grammar and reads nil, loudly: never a shorter type)
+                 (wasm/when (wasm/< ch 0)
+                   (wasm/i32-store8 p 35) (wasm/i32-store8 p 60 :offset 1) (wasm/i32-store8 p 99 :offset 2)
+                   (wasm/i32-store8 p 117 :offset 3) (wasm/i32-store8 p 116 :offset 4) (wasm/i32-store8 p 62 :offset 5)
+                   (wasm/set! p (wasm/+ p 6))
+                   (wasm/br done))
                  (wasm/when (wasm/zero? ch) (wasm/set! ch 47))
                  (wasm/when (wasm/>= ch 32)
                    (wasm/i32-store8 p ch)
-                   (wasm/set! p (wasm/+ p 1)))
+                   (wasm/set! p (wasm/+ p 1))
+                   (wasm/when (wasm/>=u p (wasm/+ ss 1272)) (wasm/set! p (ses_out ss p))))   ;; ss+1280 is the iovec
                  (wasm/set! k (wasm/+ k 1))
                  (wasm/br L))))
            (wasm/do
              (wasm/i32-store8 p 45)   ;; '-'
              (wasm/set! p (wasm/+ p 1))))
          (wasm/i32-store8 p 10)
-         (wasm/i32-store ss (wasm/+ ss 256) :offset 1280)
-         (wasm/i32-store ss (wasm/- (wasm/+ p 1) (wasm/+ ss 256)) :offset 1284)
-         (wasm/drop (wasi_snapshot_preview1/fd_write 1 (wasm/+ ss 1280) 1 (wasm/+ ss 1288)))))
+         (wasm/drop (ses_out ss (wasm/+ p 1)))))
      ;; the next request's header line from stdin into ss+0, NUL-terminated: its length, or -1 at the end of input
      (wasm/defn- ses_line [ss]
        (wasm/let [n 0]
