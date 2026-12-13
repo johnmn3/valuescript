@@ -33,6 +33,83 @@ each library's capabilities (`release/caps/*.caps.edn`). See [`docs/release/RELE
 
 Work lands on `main`: start from `main`, push finished work to `main` (a normal fast-forward; see [`docs/procedure.md`](./docs/procedure.md)).
 
+
+## Install
+
+A fresh clone starts with the records release installed, then a first evaluation, then (if you ship an app) its
+installer. Every command below is run from the root of a clone; each one is checked against the source it names.
+
+### 1. Hydrate the pinned release
+
+```sh
+git clone https://github.com/johnmn3/valuescript.git   # private
+cd valuescript
+bin/vs hydrate
+```
+
+`bin/vs hydrate` fetches and verifies the pinned records release (base plus its chain of deltas) into the release
+store and lays it out; it replaces no engine. The first `bin/vs` call on a clone with no engine also fetches this
+host's pinned engine pack (`toolchain/engine-prebuilt/pin.h`). `bin/vs upgrade` (the engine pack, then hydrate) is for a
+tree that already has an older release installed. On main at `3298335813` a fresh clone's first launch says "this
+tree pins a newer records release than the installed one; `vs upgrade` moves up"; 1brc's `640a0ac84d7`
+(branch `1brc-release-prep`) changes that notice to name `vs hydrate`, and `release/install-path` (docs only there)
+says the same.
+
+**Cold hydrate is slow.** Measured by ds-lanes on this 8-core Intel Xeon box, fresh worktree of main `3298335813`,
+own empty caches, under `flock /workspace/bigjob.lock`: **628.0 s** (14:05–14:20 ET, 2026-12-13, load1 about 4),
+and in another run it was still verifying delta 62 of 65 when the **900 s** warm-up cap killed it (14:29–14:53 ET,
+load1 3.5–13); a third, queued behind other jobs, finished at 15:37 ET with the release verify alone at 561.9 s
+(load1 2.6–5). So a cold hydrate takes **10–15+ minutes** on this box and depends on load. A warm repeat is not
+measured here.
+
+### 2. The first `vs -e`
+
+```sh
+bin/vs -e '(+ 1 2)'      # 3
+```
+
+The gate (`docs/release/vs-first-run-native.md:179`) is `vs -e` twice, the second ≤ 50 ms. 1brc measured, on the
+same box (`docs/release/vs-first-run-native.md:266–267`, receipt `docs/receipts/first-run-2026-12-07.txt`): the first
+`vs -e '(+ 1 2 3)'` after the prepare step **13 ms**, warm **8.7 ms** (hyperfine, 15 runs). 1brc's first-run
+profile (in/release.md, 9:33 AM ET, 2026-12-13, fresh clone of main `3298335813a`) took **70.0 s** for a first
+`vs -e` including the pack fetch (19.8 s) and unpack (13.8 s), with repeats **18.3 ± 2.5 ms** (hyperfine); its
+fix `5b458ad7781` (`1brc-release-prep`, not on main) makes a fresh install's first launch prepare only what the
+command runs on, and its unpacked-pack first `-e` fell from 26.1 s to **3.1 s** (11:26 AM ET, load1 6.7).
+
+**Measured by ds-lanes, main `3298335813`, 2026-12-13, load1 2.56–2.66:** the first `-e` after a completed
+`bin/vs hydrate` was **190 ms**, and over 20 fresh processes of that state the **median was 134 ms, p90 137 ms**
+(range 131–140): above the 50 ms bar. The cause: hydrate rewrites `<cache>/vs/release/delta.forms`, whose stat is
+part of the key of the `-e` snapshot that the install's prepare step built, so the prepared snapshot is orphaned.
+`release/install-path` @ `d9a9e4970b` makes `vs hydrate` prepare the evaluator again; after that re-prepare
+(0.66–1.0 s) the first `-e` measured **17–19 ms, median 18 ms** (8 samples, load1 3.55–3.83). That fix changes
+the front (`src/vs/main/run.vs`) and reaches users only with a re-made front seed.
+
+### 3. Install an app that runs with no C compiler
+
+An app is shipped as an installer built by `toolchain/vs-install.vs` (docs/release/INSTALLERS.md). The example is
+greet-app with `acme.greet.jar` from the private johnmn3/vs-lib-demo at `03f646b77a` (not in this repo):
+
+```sh
+VS=$PWD; A=$VS/src/engine/aot   # the pack's engine; INSTALLERS.md writes $VS/spike/chicory-selfhost/aot
+cd <the app's directory>                       # deps.edn + src/app/main.vs
+VS_ENGINE=wasmtime $VS/bin/vs compile $VS/toolchain/vs-install.vs -o build/vs-install.wasm
+$A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $VS src/app/main.vs $PWD/greet-app \
+    --lib <gitlibs>/libs/acme/greet/03f646b77a.../jar/acme.greet.jar
+$A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check $VS greet-app   # the ship gate
+mkdir -p $I && tar -xzf greet-app.tar.gz -C $I --strip-components=1
+$I/bin/greet-app
+```
+
+On main an installer's **first run needs a C compiler** on the user's machine (tier 2: the host's `cc` compiles the
+shipped C). `ts/release-install-objs` @ `d9165943c7` makes `vs-install build` ship the module's native object at
+`toolchain/aot/prebuilt/<key>/<host>/module.so`, which the launcher uses on the same host and toolchain with no
+`cc`. Measured by ds-lanes, 2026-12-13, this box: an installer built by **main's** toolchain failed at first run
+with no cc on PATH (exit 73, "compile failed (module.c)"); one built from the merged tree `8fb149e578` (main +
+install-objs + 1brc-release-prep + install-path, local) carried `:native :prebuilt` in INSTALL.edn and ran with no
+cc, gcc or clang on PATH: **exit 0, 35 ms** first run, **25 ms** second, output `Hello, VS!`; the acceptance tool's
+5b row read **27 ms**. That build took **282 s** (16:15:35–16:20:17 ET, load1 2.3–3.3, under flock), of which 160 s
+was the tool's own first-time compile in an empty cache. A run on another host or toolchain misses the shipped
+object and compiles as before; that path is **not measured**.
 ## Layout
 
 ```
