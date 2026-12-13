@@ -516,6 +516,111 @@
       :no-alloc (cond (nil? b) (lost) (not (and (lf-zero? b) (lf-zero? (:c15 c)))) [:exceeds 1])
       :alloc (cond (nil? b) (lost) (not (lf<= b x)) [:exceeds 1]))))
 
+
+;; ── cir-of: a definition's typed core -> its CIR (§2.3; step 5) ─────────────────────────────────────────────────
+;; The typed core is the analyzer's data rendering of one analyzed single-arity definition with unit 1's slot facts
+;; (vs.analyzer/cost-core-of), since unit 1 records no typed core of its own (§6). Its nodes:
+;;   [:defn q [[slot name type] …] body]      the params; type: unit 1's slot text, or nil
+;;   [:local slot name type]  [:lit kind value]  [:let [[slot name type init] …] body]  [:loop [[slot name type init] …] body]
+;;   [:if t th el]  [:call "<fn var name>" [arg …]]  [:self [arg …]]  [:recur [arg …]]  [:vector [item …]]
+;;   [:fn [captured-name …]]  [:other "<op>"]
+;; The reps follow §2.3's rule: an argument is "raw" only in a position the rung consumes (a let or loop init, a recur
+;; argument, an operand of a consumed op, an if test, an arm of a consumed if, a loop's exit); an op in value position
+;; (the result outside a loop, a call's argument, a collection item) takes "box". A receiver-dispatching op (conj, count)
+;; is written only on a receiver unit 1 types as a vector (or a node that makes one), else :any (§2.10 row 5).
+
+(def ^:private num-ops
+  {"vs.core/num-add" "+" "vs.core/num-sub" "-" "vs.core/num-mul" "*" "vs.core/num-inc" "inc" "vs.core/num-dec" "dec"
+   "vs.core/num-quot" "quot" "vs.core/num-rem" "rem" "vs.core/num-lt" "<" "vs.core/num-lte" "<=" "vs.core/num-gt" ">"
+   "vs.core/num-gte" ">=" "vs.core/num-band" "bit-and" "vs.core/num-bor" "bit-or" "vs.core/num-bxor" "bit-xor"})
+(def ^:private compare-ops #{"<" "<=" ">" ">="})
+
+(defn- vec-type? [t] (and (string? t) (or (str/starts-with? t "[:vec ") (str/starts-with? t "[:tuple"))))
+(defn- num-type? [t] (contains? #{":long" ":double"} t))
+(defn- non-num-type? [t] (and (string? t) (not (num-type? t)) (not (str/starts-with? t "t")) (not (str/starts-with? t "[:any"))))
+
+(defn- cir-walk
+  "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
+  [st env n i raw?]
+  (let [k (first n)
+        leaf (fn [x] [x (inc i)])
+        args (fn [xs j raw2?] (reduce (fn [[out j] x] (let [[c j2] (cir-walk st env x j raw2?)] [(conj out c) j2])) [[] j] xs))
+        vecish? (fn [x] (case (first x)
+                          :local (vec-type? (:type (get env (second x))))
+                          :vector (empty? (second x))
+                          :call (or (= (second x) "conj") (= (second x) "vs.core/rt-supersede"))
+                          false))
+        rep-of (fn [x] (case (first x)
+                         :local (let [e (get env (second x))]
+                                  (cond (non-num-type? (:type e)) "any" (:raw e) "raw" (num-type? (:type e)) "box" :else "any"))
+                         :lit (if (= "int" (second x)) "box" "any")
+                         :call (if (contains? num-ops (second x)) "box" "any")
+                         "any"))]
+    (case k
+      :local (let [e (get env (second n))] (leaf [i :var (:name e)]))
+      :lit (leaf [i :const (cond (= "int" (second n)) (nth n 2) (= "null" (second n)) nil :else :other)])
+      :let (let [bs (second n)]
+             (if (empty? bs)
+               (cir-walk st env (nth n 2) i raw?)
+               (let [[slot nm ty init] (first bs)
+                     [ci j] (cir-walk st env init (inc i) true)
+                     raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
+                             (and (= :var (second ci)) (:raw (some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
+                     env2 (assoc env slot {:name (get @st slot) :type ty :raw (and raw (not (non-num-type? ty)))})
+                     [cb j2] (cir-walk st env2 [:let (vec (rest bs)) (nth n 2)] j raw?)]
+                 [[i :let (get @st slot) ci cb] j2])))
+      :loop (let [[pairs env2 j] (reduce (fn [[ps e j] [slot nm ty init]]
+                                           (let [[ci j2] (cir-walk st e init j true)
+                                                 raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2))))]
+                                             [(conj ps [(get @st slot) ci]) (assoc e slot {:name (get @st slot) :type ty :raw (and raw (not (non-num-type? ty)))}) j2]))
+                                         [[] env (inc i)] (second n))
+                  [cb j2] (cir-walk st env2 (nth n 2) j true)]
+              [[i :loop pairs cb] j2])
+      :if (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
+                [c1 j2] (cir-walk st env (nth n 2) j raw?)
+                [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
+            [[i :if ct c1 c2] j3])
+      :recur (let [[cs j] (args (second n) (inc i) true)] [(into [i :recur] cs) j])
+      :self (let [[cs j] (args (second n) (inc i) false)] [(into [i :call (::q @st)] cs) j])
+      :vector (if (empty? (second n)) (leaf [i :op "vector" []]) (leaf [i :any "vector-items"]))
+      :fn (leaf [i :fn (vec (second n))])
+      :other (leaf [i :any (str "op " (second n))])
+      :call (let [f (second n) xs (nth n 2) op (get num-ops f)]
+              (cond
+                (= f "vs.core/rt-supersede") (if (= 2 (count xs)) (cir-walk st env (second xs) i raw?) (leaf [i :any "supersede"]))
+                (some? op)
+                (if (some (fn [x] (and (= :local (first x)) (non-num-type? (:type (get env (second x)))))) xs)
+                  (leaf [i :any (str "op " op " on a non-number")])
+                  (let [[cs j] (args xs (inc i) raw?)]
+                    [(into [i :op op (vec (repeat (count xs) (if raw? "raw" "box")))] cs) j]))
+                (and (= f "conj") (= 2 (count xs)))
+                (if (vecish? (first xs))
+                  (let [[cs j] (args xs (inc i) false)] [(into [i :op "conj" ["any" (rep-of (second xs))]] cs) j])
+                  (leaf [i :any "conj-receiver"]))
+                (and (= f "vs.core/char-count") (= 1 (count xs)))
+                (if (vecish? (first xs))
+                  (let [[cs j] (args xs (inc i) false)] [(into [i :op "count" ["any"]] cs) j])
+                  (leaf [i :any "count-receiver"]))
+                (and (str/includes? f "/") (not (str/starts-with? f "vs.core/")) (not (str/starts-with? f "clojure.core/")))
+                (let [[cs j] (args xs (inc i) false)] [(into [i :call f] cs) j])
+                :else (leaf [i :any (str "no-axiom " f)])))
+      (leaf [i :any (str "core " k)]))))
+
+(defn cir-of
+  "the CIR (§2.3) of a typed core (above), its binders renamed apart: a name bound twice gets a '<k> suffix"
+  [core]
+  (let [[_ q params body] core
+        binders (fn binders [n] (concat (when (contains? #{:let :loop} (first n)) (map (fn [[s nm]] [s nm]) (second n)))
+                                       (when (vector? n) (mapcat (fn [x] (when (vector? x) (if (keyword? (first x)) (binders x) (mapcat binders (filter vector? x))))) (rest n)))))
+        names (reduce (fn [[m seen] [s nm]]
+                        (if (contains? m s) [m seen]
+                            (let [k (get seen nm 0)] [(assoc m s (if (= 0 k) nm (str nm "'" k))) (assoc seen nm (inc k))])))
+                      [{} {}] (concat (map (fn [[s nm]] [s nm]) params) (binders body)))
+        st (atom (assoc (first names) ::q q))
+        env (into {} (map (fn [[s nm ty]] [s {:name (get @st s) :type ty :raw false}]) params))
+        [cb _] (cir-walk st env body 1 true)]   ;; the result position is consumed: the caller takes it raw where its rep is (§2.10 row 22)
+    [0 :defn q (mapv (fn [[s]] (get @st s)) params) cb]))
+
 (defn def-certificate!
   "the certificate of the definition `qualified` (its CIR, the claims its name declares, its callees' bounds).
    A definition with no claim is never refused: with no bound it gets a `cost none` certificate. A declared claim
