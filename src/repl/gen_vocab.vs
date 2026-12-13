@@ -205,7 +205,9 @@
     "js->clj", "clj->js",
     "available-processors", "*test-results*", "report-pass!", "report-fail!", "use-fixtures",
     "thread-dispatch", "thread-future", "thread-pmap", "thread-spawn", "thread-pmap-sync", "thread-warm-pool!",
-    "push-thread-bindings", "pop-thread-bindings", "defmethod-add", "defmulti-create",
+    "push-thread-bindings", "pop-thread-bindings",
+    ;; (defmethod-add and defmulti-create left this list 2026-12-13: macros.vs's defmethod expands to (defmethod-add n v
+    ;; (fn …)), and eve.flat.chunk's (defmethod print-method FlatList …) stopped Unable to resolve symbol: defmethod-add)
     ;; the REPL provides its own (output capture, namespaces, require — vs.repl.session)
     "println", "print", "prn", "pr", "printf", "newline", "resolve", "find-ns", "all-ns", "ns-publics", "intern",
     "read-string",
@@ -467,7 +469,14 @@
                                 ;; a row the emitter names under a condition ((sym (if declared? "rt-var-root" …) "vs.core")):
                                 ;; any string of theirs that is a program runtime vs.core export
                                 (let [lits (set (map second (re-seq #"\"([^\"\s]+)\"" src)))]
-                                  (filter lits (map second (re-seq #"\{:export \"prog:vs\.core/([^\"/]+)\"\}" prt)))))))
+                                  (filter lits (map second (re-seq #"\{:export \"prog:vs\.core/([^\"/]+)\"\}" prt))))
+                                ;; THE CORE VALUES: the vs.core fn of no args core-value-fn reads a bare name as
+                                ;; (print-method -> (vs.core/print-method-mfn)). MEASURED without (eval-any evaluator,
+                                ;; 2026-12-13): (defmethod print-method String …) stopped Unable to resolve symbol:
+                                ;; vs.core/print-method-mfn
+                                (let [i (str/index-of src "(defn core-value-fn")
+                                      e (when i (str/index-of src ":else nil" i))]
+                                  (when e (map second (re-seq #"\(= nm \"[^\"]+\"\) \"([^\"]+)\"" (subs src i e))))))))
         found (for [n rows
                     :when (and (not (contains? known n)) (not (contains? session-owned n))
                                (re-matches #"[a-z].*" n))]

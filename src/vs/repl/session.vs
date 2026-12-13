@@ -457,6 +457,27 @@
 
 (defn- r-construct [c & args] (ensure-class! c) (vs.interop/construct* c (vec args)))
 
+(defn- session-mfn
+  "the multimethod the REPL var (a mark) holds, else nil"
+  [v]
+  (let [cur (vs.core/rt-try-any (fn [] (ev/resolve-var (ev/var-mark-name v))))]
+    (if (and (not (vs.core/rt-thrown? cur)) (not (vs.core/rt-trip? cur)) (vs.core/rt-mfn? cur)) cur nil)))
+
+(defn- fresh-mfn
+  "a multimethod as core.vs prog-h-defmulti makes one: its hierarchy nil, a var or an atom (else Clojure's
+   ClassCastException), a state atom over [methods prefers default hierarchy dispatch name]"
+  [nm d dflt h]
+  (if (or (nil? h) (vs.core/rt-nil? h) (vs.core/rt-var? h) (vs.core/-atom? h) (ev/var-mark? h))
+    (vs.core/rt-mfn-new (fn [st x] (vs.core/prog-h-mm-resolve st x))
+                        (vs.core/rt-atom-new (vs.core/prog-h-mm-state0 (vs.core/rt-map0) dflt h d nm)) 2 nm)
+    (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
+                                     (str "class " (vs.core/prog-h-class-name h) " cannot be cast to class clojure.lang.IRef")))))
+
+(defn- r-defmulti [v nm d dflt h]
+  (if (ev/var-mark? v)
+    (or (session-mfn v) (fresh-mfn nm d dflt h))
+    (vs.core/prog-h-defmulti v nm d dflt h)))
+
 (defn- load-owner!
   "ev/ns-loader: the namespace of a qualified name nm, loaded from source when it is not loaded and the classpath has
    it (java.lang.Integer for java.lang.Integer/MIN_VALUE) — true when it loaded"
@@ -508,6 +529,19 @@
    ;; on the eval-any evaluator, 2026-12-12): (declare zz) trapped, out of bounds memory access
    "rt-var-root" (fn [x] (if (ev/var-mark? x) (vs.core/rt-try-any (fn [] (ev/resolve-var (ev/var-mark-name x)))) (vs.core/rt-var-root x)))
    "rt-var-get" (fn [x] (if (ev/var-mark? x) (ev/resolve-var (ev/var-mark-name x)) (vs.core/rt-var-get x)))
+   ;; (defmulti n …) is (def n (vs.core/prog-h-defmulti (var n) "n" dispatch default hierarchy)) (macros.vs): the kernel
+   ;; row's defonce test reads (var n) as a Var (prog-h-defonce-rooted? -> prog-h-has-root?: rt-var-name, rt-var-flags at
+   ;; the var's offsets), so over the REPL's var (a mark) it is the session's: a multimethod the var already holds is kept,
+   ;; else a fresh one as the row makes it. MEASURED before (eval-any evaluator, 2026-12-13): (defmulti foo (fn [x] x))
+   ;; and (vs.core/prog-h-defonce-rooted? nil) trapped, out of bounds memory access
+   "prog-h-defmulti" r-defmulti
+   "prog-h-defmulti-kwr" (fn [v nm d dflt h kr]
+                           (if (ev/var-mark? v)
+                             (or (session-mfn v)
+                                 (let [mf (fresh-mfn nm d dflt h)]
+                                   (swap! (vs.core/prog-h-mm-atom mf) (fn [st] (conj st kr)))
+                                   mf))
+                             (vs.core/prog-h-defmulti-kwr v nm d dflt h kr)))
    "var?" (fn [x] (if (ev/var-mark? x) true (var? x)))
    ;; `(set! v x)` of a var is (var-set (var v) x) (analyzer.vs, UP1 A5): a setting's set!, else the session's value
    "var-set" (fn [v x] (if (ev/var-mark? v) (ev/set-var-mark! v x) (var-set v x)))

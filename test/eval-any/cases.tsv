@@ -1,0 +1,10 @@
+# name	form	the evaluator's printed answer (a form on one line; see run)
+# MEASURED before (2026-12-13): defmulti trapped — the kernel's prog-h-defmulti read the REPL's (var n) as a Var
+defmulti-defmethod	(do (defmulti foo (fn [x] x)) (defmethod foo 1 [x] :one) (foo 1))	:one
+defmulti-keyword-default	(do (defmulti bar :k) (defmethod bar :a [m] (:v m)) (defmethod bar :default [m] :dflt) [(bar {:k :a :v 7}) (bar {:k :z})])	[7 :dflt]
+defmulti-defonce	(do (defmulti baz (fn [x] x)) (defmethod baz 1 [x] :one) (defmulti baz (fn [x] 2)) (baz 1))	:one
+print-method	(do (deftype Zq [a]) (defmethod print-method Zq [v w] (.write w "ZQ")) (pr-str (Zq. 1)))	ZQ
+# MEASURED before (2026-12-12): (declare zz) trapped — rt-var-root over a REPL var
+declare-def	(do (declare zz) (def zz 3) zz)	3
+java-static	Integer/MAX_VALUE	2147483647
+binary	(binary? (binary [1 2]))	true

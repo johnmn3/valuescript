@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# test/eval-any/run <evaluator.wasm> — the eval-any evaluator (the -e snapshot's module, eval-any.vs or a debug build of
+# it) on every case of cases.tsv: one row per case, tab-separated, name · form · the printed answer. Each case is one
+# fresh run (VS_E_FORM, as vs.c's eval_any_run hands it), capped at 60 s. One line per case that is not its answer, then
+# `EVAL-ANY: cases=<n> pass=<p> fail=<f> -> PASS|FAIL`; exit 0 only when every case answers.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; M="$(cd "$HERE/../.." && pwd)"
+W="${1:?usage: run <evaluator.wasm>}"
+n=0; p=0; f=0
+while IFS=$'\t' read -r name form want; do
+  case "$name" in ''|'#'*) continue ;; esac
+  n=$((n+1))
+  got=$(cd "$M" && env -i HOME="$HOME" PATH="$PATH" PWD="$M" TMPDIR="${TMPDIR:-/tmp}" XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}" VSROOT="$M" VS_E_FORM="$form" \
+        timeout 60 "$M/src/engine/aot/out/vs-aot" --host --inherit-env --env VSROOT="$M" --env PWD="$M" --dir /::/ "$W" 2>/dev/null \
+        | grep -v '^EVAL-ERROR' | tail -1)
+  if [ "$got" = "$want" ]; then p=$((p+1)); else f=$((f+1)); echo "FAIL $name: want $want got ${got:-<nothing>}"; fi
+done < "$HERE/cases.tsv"
+r=PASS; [ $f -eq 0 ] && [ $n -gt 0 ] || r=FAIL
+echo "EVAL-ANY: cases=$n pass=$p fail=$f -> $r"
+[ $r = PASS ]
