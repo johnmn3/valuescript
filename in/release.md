@@ -212,3 +212,33 @@ Sun Dec 13 01:06 PM ET — ts-effects: ts/release-stale-engine at 5d166136a9 (on
 - **For the pack builder:** the installed front is the committed seed (src/vs/main/front.{wasm,names,sources}); I did not re-make it, per CLAUDE.md "Main moves only with its packs and a current front seed". Until the seed is re-made, the shipped `bin/vs` still runs the old release-tool (and `bin/vs` says its front sources are newer). The branch is not for main until then.
 - **Provenance:** origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003. Tools: wasmtime 45.0.1, babashka 1.13.226, clj-kondo 2026.10.26, cljfmt 0.16.6, OpenJDK 21.0.13; dprint is not on PATH.
 - **Blocker:** none.
+
+## ds-lanes — 14:54 ET
+
+**release/accept @ 36f5284f1d** (off origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003): `toolchain/release-accept.vs` (the tool) + `src/vs/toolchain/release_accept.vs` (table, verdicts, nonce expression, cc-name PATH filter, arguments, per-step caps) + `test/vs/release_accept_test.vs`. Pushed, ls-remote verified. No Bazel, no tags, no main, bigjob.lock untouched, VS_AOT_JOBS=1 under nice.
+
+Run: `vs-aot --host --inherit-env --dir /::/ release-accept.wasm <fresh clone> [--keep] [--installer DIR] [--cap 180] [--warmup-cap 900]`. It makes its own temp dir (mktemp -d) and sets XDG_CACHE_HOME, VS_RELEASE_STORE, TMPDIR, GITLIBS inside it, so no cache of the host counts; removes it at the end. Steps, in order: 1 bin/vs hydrate · 2 first `vs -e '(+ 1 2)'` right after · 3 a never-seen `vs -e '(+ N (* N 2))'` (N a per-run nonce, answer checked) · 4 bin/vs release check · 5a vs-install greet-app with acme.greet.jar · 5b run it with a PATH of the host's directories minus every cc/gcc/clang name (symlink shadow dirs; proved with `command -v` before the run). Every step runs under `timeout 180`; only hydrate gets the 900 s warm-up cap (separate option, tested).
+
+**Dry run, light, against current main (tree 3298335813, fresh worktree, cap 180 + hydrate warm-up 900), 14:29–14:53 ET, load1 3.5–13 (other jobs on the box):**
+
+```
+| step                                        | time    | target          | verdict |
+|---------------------------------------------|---------|-----------------|---------|
+| 1 bin/vs hydrate                            | 900.1 s | no target found | FAIL    |
+| 2 first vs -e '(+ 1 2)' after hydrate       | 90 ms   | <= 50 ms        | FAIL    |
+| 3 never-seen vs -e (nonce 890325849)        | 20 ms   | no target found | PASS    |
+| 4 bin/vs release check                      | 949 ms  | no target found | PASS    |
+| 5a vs-install greet-app + acme.greet.jar    | 182.4 s | no target found | FAIL    |
+| 5b run greet-app, PATH without cc/gcc/clang | 0 ms    | no target found | FAIL    |
+ACCEPT: 2/6 PASS
+```
+
+Why the FAILs (all real, none hidden): (1) a COLD hydrate does not finish in the 900 s warm-up: it was at delta 62/65 of the release verify ("caps re-verified", 1.6 s to 20 s a delta) when timeout killed it. An earlier run of the same tool and tree (all steps capped 900, the cap bug I then fixed) hydrated in 628.0 s on the same box at load1 about 4, so a cold hydrate is 10–15+ minutes here and load-dependent; I report it, I do not fix it. (2) the first -e after a hydrate that did not finish was 90 ms (177 ms in the 900-s-cap run, 46 s in a first run where the engine pack download failed: `stream error … CANCEL` then curl 404 on engine-linux-x86_64-p3of3 through the private-repo fallback — transient, the same fetch succeeded minutes later); the 50 ms bar is 1brc's 13 ms receipt (vs-first-run-native.md:266) and is not met on this box at this load. (5a) vs compile toolchain/vs-install.vs took 180 s+ (187.2 s in the other run), then `vs-install build` 253.3 s: both over the 180 s cap, so 5a FAILs on the cap. 5b is then not run (0 ms). In the other run (cap 900 everywhere; informational, NOT the compliant table) 5a built and checked (443.2 s, ship gate PASS) and 5b FAILED at once, exit 73: `vs-aot: greet-app.wasm: 528 C files … compile failed (module.c)` — tier 2 needs the host cc on the first run, and the PATH had none. So an installer without cc fails on first run on main (INSTALLERS.md: the first run at tier 2 compiles with the host cc; there is no cc-less first run).
+
+**Targets, with their sources** — 2: ≤ 50 ms is the gate in docs/release/vs-first-run-native.md:179 ("`vs -e` twice → 6, the second ≤ 50 ms"; row at :202 "bar ≤ 50 ms"), and 1brc's measurements on release-prep (origin/1brc-release-prep, notes/release-prep/first-run/README.md; fixes 5b458ad778 and 640a0ac84d) put the first -e after hydrate at 13 ms and warm at 8.7 ms (hyperfine, 15 runs; vs-first-run-native.md:266–267); 1brc's repeats in this file (in/release.md, 9:26–9:33 AM ET, VS_E_TIER=0) read 164–224 ms before its fix and 19–24 ms after (11:28 AM entry; hyperfine 18.3 ± 2.5 ms). 3: **no target found** — 1brc's numbers are for `(+ 1 2 3)` repeated, not a never-seen text, and no source states a bar for one. 1, 4, 5a, 5b: **no target found** (no source states a time; only the 180 s cap applies; hydrate 900 s warm-up by the brief).
+
+**greet-app is not in the valuescript repo.** The app and acme.greet.jar are the walk's: deps.edn naming acme/greet at johnmn3/vs-lib-demo @ 03f646b77a256f8a4259f891eee92835f0e33968 (private) and a 3-line src/app/main.vs (docs/release/r3-runs/06-consume-resolve.txt, INSTALLERS.md). The tool writes those two files and lets `clojure -Spath` fetch the sha into its temp GITLIBS; the jar is that checkout's jar/acme.greet.jar. `--installer DIR` runs 5b on a copy of an unpacked installer instead (row says PREBUILT).
+
+**Tests (red then green)** — test/vs/release_accept_test.vs (compile + wasmtime): RED against the nil stub: 15 assertions FAIL then a NullPointerException in the table test (no summary line); after adding the warm-up-cap tests, RED again: 63 passed, 15 failed (cap-for returned nil, defaults map lacked :warmup-cap); GREEN: 78 passed, 0 failed.
+**Lint** — `bb lint` stops at lint-kondo exactly as main does: "errors: 20, warnings: 37", output identical to main's (diff clean but the timing line); lint-splint, carve-report, fmt-check, lint-docs also fail on main and their output equals main's apart from download lines and a random user-uuid line. The branch adds no .clj.
+**Provenance** — tree 3298335813ad3d8ceb6524cd839b9f01b18a0003 (origin/main, fetched 14:0x ET Dec 13; fresh `git worktree add --detach`, engine fetched by bin/vs); wasmtime 45.0.1 (83166ba31 2026-06-05); git version 2.47.3; clojure Clojure CLI version 1.12.6.1673; bb babashka v1.13.226; curl 8.14.1; the tool compiled with bin/vs compile and run on the tree's own vs-aot (--host). Not done: no census.edn row (no test requires one), no Bazel.
