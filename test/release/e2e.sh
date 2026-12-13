@@ -18,12 +18,22 @@ printf 'vs-record 1\nname fixture.pure/g\n' > "$tree/records/fixture.pure/g/reco
 mkdir -p "$tree/records/fixture.pure/f/built"; echo old > "$tree/records/fixture.pure/f/built/fixture.pure%2fg@111111111111"
 printf 'vs-record 1\nname fixture.env/h\nleaf fn 0 "System/getenv"\n' > "$tree/records/fixture.env/h/record"; echo System/getenv > "$tree/records/fixture.env/h/deps"
 for lib in pure env; do
-  case $lib in pure) c='#{}' ;; env) c='#{"wasi:cli/environment"}' ;; esac
-  printf ";; fixture library %s\n" "$lib" > "$tree/release/caps/fixture-$lib.caps.edn"; echo "{:caps $c :dynamic false :library \"fixture/$lib\" :namespaces #{\"fixture.$lib\"}}" >> "$tree/release/caps/fixture-$lib.caps.edn"
+  case $lib in pure) c='#{}' r='{}' ;; env) c='#{"wasi:cli/environment"}' r='{"wasi:cli/environment" "fixture.env/h names System/getenv"}' ;; esac
+  mkdir -p "$tree/release/caps/fixture"
+  printf ";; fixture library %s\n" "$lib" > "$tree/release/caps/fixture/$lib.caps.edn"; echo "{:caps $c :dynamic false :library \"fixture/$lib\" :namespaces #{\"fixture.$lib\"} :review $r}" >> "$tree/release/caps/fixture/$lib.caps.edn"
 done
 rel base "$tree" 0.9.4 "$store" | tee "$T/o" | grep -q 'RELEASE base 0.9.4' || { cat "$T/o"; fail base; }
 rel check "$tree" | grep -q 'RELEASE-CHECK: OK 0.9.4 ' || fail check
 rel status "$tree" "$cache" | grep -q '0.9.4 pinned · none installed' || fail status-none
+# G4 layout: a flat release/caps/<ns>.caps.edn (the census bootstrap's) is refused, not skipped; a file whose :library is not its path is refused
+cp "$tree/release/caps/fixture/pure.caps.edn" "$tree/release/caps/flat.caps.edn"
+rel check "$tree" > "$T/o"; rc=$?
+[ $rc = 1 ] && grep -q 'flat caps file' "$T/o" || { cat "$T/o"; fail flat-caps-refused; }
+rm "$tree/release/caps/flat.caps.edn"
+sed 's/fixture\/pure/fixture\/other/' "$tree/release/caps/fixture/pure.caps.edn" > "$tree/release/caps/fixture/liar.caps.edn"
+rel check "$tree" > "$T/o"; rc=$?
+[ $rc = 1 ] && grep -q 'names library "fixture/other", not fixture/liar' "$T/o" || { cat "$T/o"; fail misnamed-caps-refused; }
+rm "$tree/release/caps/fixture/liar.caps.edn"
 # delta 1: g rewritten (still pure)
 printf 'vs-record 1\nname fixture.pure/g\nleaf fn 0 "str"\n' > "$T/g1"; echo "records/fixture.pure/g/record fn fixture.pure/g base" > "$T/rows1"
 rel delta "$tree" "$store" fixture/pure "$T/rows1" records/fixture.pure/g/record "$T/g1" | grep -q 'RELEASE delta 0.9.4.1' || fail delta1
