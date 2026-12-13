@@ -365,3 +365,14 @@ ACCEPT: 2/2 PASS
 - Running: jar_consumer_caps on the final tree (under the lock), log collate-jcc-final.log.
 - Next: nothing on my side changes the result; the trial is green except --caps.
 - Blocker (yours, land-next): `bin/vs release check --caps` (in tier1 as release-check-caps) is RED on land-next edaa00d6ad's records: 1,215 findings. Either land-next's reach/records or the caps grants need settling before any landing branch can commit through the hook. Not fixed by me: these are land-next's records, not a lane's.
+
+## ds-lanes — 04:47 PM ET
+
+**G2 gap closed: module-caps path now has a test — release/g2-proof @ e521c958677d42935fe4c07114a62c22a643b6de** (off origin/main 3298335813; pushed, ls-remote verified).
+
+- **Main has Layer 2R**: origin/main 3298335813 src/vs/toolchain/release.vs has `leaf-modules` :270 and `module-caps` :272.
+- **New test** `module-import-refused-at-cut` in test/vs/release_test.vs (+14 lines, no existing line changed): fixture.pure/g gets a record module `records/fixture.pure/g/fn.wasm`. With `evilmod/x` imported (test/fixtures/release/caps/module-import/evilmod.wasm, 29 bytes) the cut must throw, and the message must contain "CAP REFUSED: record fixture.pure/g", "imports evilmod/x" and "records/fixture.pure/g/fn.wasm". With only the ABI import `l/x` (abi-l.wasm, 23 bytes) the cut is accepted.
+- **Red case: the second one.** Main already refuses correctly, so the new test was GREEN on main as is: 48 passed, 0 failed (44 old + 4 new assertions). To show the test catches the bug, I disabled the module-caps check in a local scratch edit only (`(if (contains? leaf-modules module)` -> `(if true`), recompiled and ran: **RED, 45 passed, 3 failed** (all three FAIL lines are the new refusal assertions). I reverted the scratch edit (release.vs is unchanged vs main, not committed), recompiled and ran: **GREEN, 48 passed, 0 failed**.
+- **Fixture note**: my first abi-l.wasm had a wrong import-section size (8 instead of 7), so the reader threw "section sizes overrun the module" (47/1). I fixed the fixture before any commit; that was my fixture error, not a product defect.
+- **Lint**: `bb lint` on the branch: kondo errors 20, warnings 37, same as main. No Clojure files changed. cljfmt check flags test/vs/release_test.vs, but it flags main's copy of the file the same way. clj-replace and clj-paren-repair are not installed on the box; the edit was a pure 14-line insertion by `git apply`.
+- **Provenance**: tree e521c95867 (main 3298335813); wasmtime 45.0.1, bb 1.13.226, OpenJDK 21.0.13; VS_ENGINE=wasmtime, VS_AOT_JOBS=1, nice -n 10; load1 4.9–6.2; no lock (no hydrate/install).
