@@ -328,3 +328,47 @@
     (testing "a library dropped from the bundle is refused"
       (is (has-sub (ex-message (thrown #(rel/restamp-caps m (dissoc bundle "fixture/env") "0.9.4.1")))
                    "dropped fixture/env")))))
+
+(deftest caps-change-verb
+  (let [m (manifest [])
+        lib {:library "fixture/new" :namespaces #{"fixture.new"} :caps #{"wasi:cli/environment"} :dynamic false
+             :by "a reviewer" :why "records of fixture.new landed with no caps file"}
+        b2 (assoc bundle "fixture/new" lib)]
+    (testing "a new caps file: one :cap-changes row at the manifest's own version, :caps re-stamped"
+      (let [{m2 :manifest rows :rows} (rel/caps-change m b2)]
+        (is (= 1 (count rows)))
+        (is (= {:at (:version m) :library "fixture/new" :from nil :to (get (rel/lib-shas b2) "fixture/new")
+                :by "a reviewer" :why "records of fixture.new landed with no caps file" :added #{"wasi:cli/environment"}}
+               (first rows)))
+        (is (= rows (:cap-changes m2)))
+        (is (= (rel/bundle-sha b2) (get-in m2 [:caps :bundle])))
+        (is (= [] (rel/cap-change-refusals m m2)))
+        (testing "rows append after the manifest's earlier rows; a second run with nothing moved is refused"
+          (is (has-sub (ex-message (thrown #(rel/caps-change m2 b2))) "no caps change"))
+          (let [b3 (assoc b2 "fixture/pure" (assoc (get b2 "fixture/pure") :caps #{"wasi:cli/stdout"} :by "r" :why "w"))
+                {m3 :manifest rows3 :rows} (rel/caps-change m2 b3)]
+            (is (= ["fixture/pure"] (map :library rows3)))
+            (is (= (into (:cap-changes m2) rows3) (:cap-changes m3)))))))
+    (testing "a moved caps file with no :by, or no :why, is refused and writes nothing"
+      (is (has-sub (ex-message (thrown #(rel/caps-change m (assoc bundle "fixture/new" (dissoc lib :by))))) "names no :by and :why"))
+      (is (has-sub (ex-message (thrown #(rel/caps-change m (assoc bundle "fixture/new" (dissoc lib :why))))) "names no :by and :why"))
+      (is (has-sub (ex-message (thrown #(rel/caps-change m (assoc bundle "fixture/new" (assoc lib :why ""))))) "names no :by and :why")))
+    (testing "unmoved caps: refused, nothing to record"
+      (is (has-sub (ex-message (thrown #(rel/caps-change m bundle))) "no caps change")))))
+
+(deftest built-stamp-renamed-forward
+  (let [k "records/eve.coll/seq-reduce/built/vs.macros%2fexpand-by-name@b1d3ed352921"
+        older "records/eve.coll/seq-reduce/built/vs.macros%2fexpand-by-name@0a0a0a0a0a0a"
+        newer "records/eve.coll/seq-reduce/built/vs.macros%2fexpand-by-name@71043b2e8a94"
+        seen #{k older "records/eve.coll/seq-reduce/record"}]
+    (testing "the tree re-stamped the dependency under a name base + chain never had: renamed forward"
+      (is (= true (rel/stamp-renamed? k ["records/eve.coll/seq-reduce/record" newer] seen))))
+    (testing "the tree holds the older name base + chain had: behind, not renamed"
+      (is (= false (rel/stamp-renamed? k ["records/eve.coll/seq-reduce/record" older] seen))))
+    (testing "no stamp of that dependency at all: not renamed"
+      (is (= false (rel/stamp-renamed? k ["records/eve.coll/seq-reduce/record"] seen))))
+    (testing "another definition's or dependency's new stamp does not count"
+      (is (= false (rel/stamp-renamed? k ["records/eve.coll/other/built/vs.macros%2fexpand-by-name@71043b2e8a94"
+                                          "records/eve.coll/seq-reduce/built/vs.macros%2fdefn-core@2dc7e9be7bd0"] seen))))
+    (testing "a non-stamp entry is never a rename"
+      (is (= false (rel/stamp-renamed? "records/eve.coll/seq-reduce/fn.wasm" [newer] seen))))))

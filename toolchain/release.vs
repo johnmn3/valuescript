@@ -241,9 +241,7 @@
   [tree]
   (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
         bundle (rel/check-bundle! (read-bundle tree))
-        m2 (rel/restamp-caps m bundle (:version m))
-        rows (drop (count (:cap-changes m)) (:cap-changes m2))]
-    (when (empty? rows) (throw (ex-info "REFUSED: release/caps matches RELEASE.edn :caps (no caps change)" {})))
+        {m2 :manifest rows :rows} (rel/caps-change m bundle)]
     (write-manifest! tree (rel/check-manifest m2))
     (println (str "RELEASE caps-change " (:version m2) ": " (count rows) " :cap-changes row(s) · " (str/join ", " (map :library rows))))
     0))
@@ -319,11 +317,13 @@
                 (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
                                      " — the tree is behind the release; merge and rebuild, then cut") {})))))
         ;; … and a deletion of an entry a delta wrote is refused when the tree shows none of that delta's writes (it never
-        ;; had the entry: it is behind, not deleting)
+        ;; had the entry: it is behind, not deleting) — unless the entry is a built/ stamp the tree renamed forward
+        ;; (rel/stamp-renamed?: a one-stamp delta has nothing else for a re-stamped tree to show)
         saw? (fn [d] (some (fn [[e bs]] (and (not (str/starts-with? e "META-INF/")) (= (get mine e) bs))) (:ents d)))
+        seen? (fn [e] (or (contains? base-ents e) (some (fn [d] (contains? (:ents d) e)) prior)))
         _ (doseq [k gone]
             (let [w (last (filter (fn [d] (contains? (:ents d) k)) prior))]
-              (when (and w (not (saw? w)))
+              (when (and w (not (saw? w)) (not (rel/stamp-renamed? k (keys mine) seen?)))
                 (throw (ex-info (str "REFUSED: " k " was written by delta " (rel/sha16 (:sha w)) " and this tree has none of"
                                      " that delta's records — the tree is behind the release; merge and rebuild, then cut") {})))))
         name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))

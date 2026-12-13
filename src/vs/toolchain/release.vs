@@ -501,6 +501,33 @@
             (assoc :caps {:bundle (bundle-sha bundle) :libs new})
             (update :cap-changes (fn [v] (into (or v []) rows))))))))
 
+;; release caps-change: the caps re-stamp with no records to cut
+(defn caps-change
+  "release caps-change on manifest m: m re-stamped to the bundle at its own version (restamp-caps, so a moved caps file
+   must name :by and :why), as {:manifest m2 :rows <the :cap-changes rows it added>}; refused when release/caps matches
+   m's :caps (nothing to record)"
+  [m bundle]
+  (let [m2 (restamp-caps m bundle (:version m))
+        rows (vec (drop (count (:cap-changes m)) (:cap-changes m2)))]
+    (when (empty? rows)
+      (fail :release/caps-file "REFUSED: release/caps matches RELEASE.edn :caps (no caps change)" {}))
+    {:manifest m2 :rows rows}))
+
+(defn- at? [i] (and (some? i) (>= i 0)))
+
+(defn stamp-renamed?
+  "a built/ stamp k (records/<ns>/<def>/built/<dep>@<hash>) a tree no longer has was renamed FORWARD: the tree holds a
+   stamp of the same definition and dependency under a name seen? (base + chain) never had — a build after the cut
+   re-stamped it. A tree behind the release holds the older name instead, which base + chain had. (2026-12-13: the cut
+   over main 3298335813 was refused at eve.coll/seq-reduce's expand-by-name@b1d3ed352921, written by chain delta
+   ead68c11 of 0.9.5.65, which main re-stamped @38e6ada78bc9 at 9f01ce468bb and @71043b2e8a94 at the collation — the
+   eight one-stamp deltas 10 11 16 17 25 27 32 34 had no other entry for the tree to show.)"
+  [k tree-keys seen?]
+  (let [i (str/index-of k "/built/") j (str/last-index-of k "@")]
+    (and (at? i) (at? j) (> j i)
+         (let [p (subs k 0 (inc j))]
+           (boolean (some (fn [t] (and (not= t k) (str/starts-with? t p) (not (seen? t)))) tree-keys))))))
+
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
 
 (defn delta-rows [text] (vec (map (fn [l] (str/split l #" ")) (lines text))))
