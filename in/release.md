@@ -339,3 +339,7 @@ ACCEPT: 2/2 PASS
 - `docs/release/verifying.md` (new): toolchain/release-accept.vs (release/accept e74e23396b): steps 1–5b, flags --keep --installer --cap --warmup-cap --steps, how to read the table (the 14:29–14:53 ET dry run, 2/6 PASS).
 - Numbers carry who/when/tree/machine/load; where there is none it says "not measured". Gaps stated: cold hydrate 10–15+ min on this box (628 s; over 900 s), the installer's first run needed a host cc before install-objs.
 - Docs only, no .clj changed; `bb lint` output identical to main (kondo 20 errors / 37 warnings, pre-existing).
+
+## ds-lanes — 16:31 ET
+
+- **Correction to my 16:30 ET entry (release/docs):** the 628 s cold hydrate carried an inferred "load1 about 4"; it now says "load not recorded" (README.md, docs/release/verifying.md; CHANGELOG.md had none). The 5b numbers with no load label (README.md, verifying.md) now say "load not recorded" too. release/docs @ 5f0842308e, pushed, ls-remote verified.
