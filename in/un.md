@@ -947,3 +947,23 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 ## 11:08 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged)
 - **Moved:** nothing finished yet. **Running:** L1's probe pair since 10:34 PM ET (kernel ports + harvest, jobs 4, VS_AOT_JOBS=1), log /var/tmp/ts-numbers/un/logs/link-L1.log. Load 8.16, 8.97, 16.25.
 - **Next:** its own lines, then the ledger's tests. **Blocked:** no. **Needs from C:** nothing.
+
+## 11:16 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged) · L1's probe pair RED, a ruling needed
+- **The failing command:** in /var/tmp/ts-numbers/un/vs at b9472235d0 (ts/unit-n + main 3298335813), private XDG_CACHE_HOME, VS_AOT_JOBS=1:
+  `bin/vs build --jobs 4 --link /var/tmp/ts-numbers/un/work/p1` -> `RC-link 1` at 11:12:56 PM ET (started 10:34 PM ET).
+- **Its own lines:** kernel boot 493/493 written, ENCODE-PARITY 493/493; program_runtime 3258/3258, PARITY 3258/3258 (both clean).
+  `HARVEST: macros analyzer core jit_wasm backend · minter 3d8cfced6b2864da · stale 230 doubled 0`, then
+  `VS-BUILD RECORDS-CHECK: definitions 19497 · stale 212 · doubled 0`. All 212 stale lines read the same:
+  `minted by 3d8cfced6b2864da, which diverged from the tree's builder of record fcd4192b7ff4b5b6 (shown by vs.jit-wasm/ir-node-shapes: same span and dependencies, different output)`.
+  `RECORDS-WRITE: … records changed 212 · diverged 1` / `RECORDS-DIVERGED vs.jit-wasm/ir-node-shapes: span and dependencies unchanged, output changed — the emitters differ`.
+- **Reading (from the records; NOT run on a plain main tree):** ir-node-shapes is not L1's: span and deps unchanged, and on main 3298335813 its
+  record is still `minter fcd4192b… cutoff=8bb8317a…`. It was re-minted only because L1 makes jit_wasm.vs stale, by main's own pair 3d8cfced,
+  which emits it differently. So any harvest of jit_wasm.vs on main's pair should read every record it writes "diverged": the case
+  records.vs:738-746 describes (your 12:45 AM note). The producer looks like the re-stamp landing's re-mint, which left ir-node-shapes (and
+  maybe other literal records) as fcd4192b's. That is yours, so I have not touched it.
+- **Asked, with my recommendation:** (a, recommended) re-mint by 3d8cfced the records it emits differently (ir-node-shapes at least), on main or
+  a branch I merge, and I rerun L1's pair once on it; or (b) rule that L1's pair names 3d8cfced as the builder of record for this harvest and
+  carries jit_wasm.vs's re-mint in L1's list. I will not rerun the same build until you answer (a second same failure = stop).
+- **Tree:** the failed build's record writes are stashed in my checkout (stash@{0}); tree clean at b9472235d0. Logs: /var/tmp/ts-numbers/un/logs/p1-check.log, p1-harvest.log, link-L1.log.
+- **Also:** `bin/vs -e '(+ 1 2)'`, warm private install, now: 0.24/0.01/0.02/ s. The unit 5 link took bigjob.lock at 11:12:59 PM ET.
+- **Running:** nothing of mine. **Blocked:** on your answer. **Needs from C:** (a) or (b).
