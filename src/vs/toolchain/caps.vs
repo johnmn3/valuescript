@@ -25,6 +25,7 @@
    (`caps-` functions in analyzer.vs, U1-types-as-facts.md §6) and reads these tables."
   (:require [clojure.string :as str]
             [vs.cap :as cap]
+            [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-proof :as proof]))
 
 (defn- fail [kind msg data] (throw (ex-info msg (assoc data :type kind))))
@@ -693,6 +694,37 @@
 
 (defn- set-line [s] (str "#{" (str/join " " (map pr-str (sort s))) "}"))
 
+(defn- close-paths
+  "{record {cap path}}: each record's direct {cap path} joined with its callees' (deps resolved in recs) to a fixed
+   point over the callee closure, each cap keeping the first path that reached it (release.vs reach's worklist)"
+  [recs names direct]
+  (let [callees (reduce (fn [m n] (assoc m n (vec (distinct (remove (fn [x] (= x n)) (keep (fn [x] (callee-of recs x)) (:deps (get recs n))))))))
+                        {} names)
+        callers (reduce (fn [m [n cs]] (reduce (fn [m x] (update m x (fnil conj []) n)) m cs)) {} callees)]
+    (loop [st direct todo names queued (set names)]
+      (if (empty? todo)
+        st
+        (let [n (peek todo) todo (pop todo) queued (disj queued n)
+              cur (get st n)
+              nxt (reduce (fn [a cn]
+                            (reduce (fn [a [k p]] (if (contains? a k) a (assoc a k (vec (cons n p)))))
+                                    a (get st cn)))
+                          cur (get callees n))]
+          (if (= (count nxt) (count cur))
+            (recur st todo queued)
+            (let [up (remove queued (get callers n))]
+              (recur (assoc st n nxt) (into todo up) (into queued up)))))))))
+
+(defn- claimed-rows
+  "{record row} of recs' caps lines; refuses a record with no caps line (:caps/stale), never reading it as pure"
+  [recs names]
+  (reduce (fn [m n]
+            (let [row (record-row (:record (get recs n)))]
+              (when (nil? row)
+                (fail :caps/stale (str "CAP REFUSED: record " n " has no caps line (minted before unit 4's rows: stale, re-mint it)") {:record n}))
+              (assoc m n row)))
+          {} names))
+
 (defn check-rows!
   "check a records tree's caps lines (recs: release.vs image-records' map, {name {:record text :deps [callee …]}})
    against what they recompute to, and each record's row against its library's caps in bundle. Refuses, throwing:
@@ -706,12 +738,7 @@
    Returns {:checked n}"
   [recs bundle]
   (let [names (vec (sort (keys recs)))
-        claimed (reduce (fn [m n]
-                          (let [row (record-row (:record (get recs n)))]
-                            (when (nil? row)
-                              (fail :caps/stale (str "CAP REFUSED: record " n " has no caps line (minted before unit 4's rows: stale, re-mint it)") {:record n}))
-                            (assoc m n row)))
-                        {} names)
+        claimed (claimed-rows recs names)
         direct (reduce (fn [m n]
                          (let [lv (record-leaf-names (:record (get recs n)))]
                            (assoc m n (reduce (fn [acc [c h]]
@@ -722,22 +749,7 @@
                                                 (assoc acc c [n h]))
                                               {} (:direct (get claimed n))))))
                        {} names)
-        callees (reduce (fn [m n] (assoc m n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (callee-of recs c)) (:deps (get recs n))))))))
-                        {} names)
-        callers (reduce (fn [m [n cs]] (reduce (fn [m c] (update m c (fnil conj []) n)) m cs)) {} callees)
-        final (loop [st direct todo names queued (set names)]
-                (if (empty? todo)
-                  st
-                  (let [n (peek todo) todo (pop todo) queued (disj queued n)
-                        cur (get st n)
-                        nxt (reduce (fn [a cn]
-                                      (reduce (fn [a [c p]] (if (contains? a c) a (assoc a c (vec (cons n p)))))
-                                              a (get st cn)))
-                                    cur (get callees n))]
-                    (if (= (count nxt) (count cur))
-                      (recur st todo queued)
-                      (let [up (remove queued (get callers n))]
-                        (recur (assoc st n nxt) (into todo up) (into queued up)))))))]
+        final (close-paths recs names direct)]
     (doseq [n names]
       (let [have (:caps (get claimed n)) paths (get final n) want (set (keys paths))]
         (when-not (= have want)
@@ -757,3 +769,69 @@
                                             (str/join " -> " (get paths c)))
                   {:record n :library lib :capability c :path (get paths c)})))))
     {:checked (count names)}))
+
+
+;; ── a dependency jar, untrusted (unit 4 step 10; U4-capabilities.md §2.10; release-model G8) ──────────────────────
+;; A dependency's caps are recomputed from its own records, never believed. In this mode every leaf or deps line that
+;; spells a host-bound name counts as a call: a string constant spelled like one over-approximates, nothing under-.
+
+(defn- jar-records
+  "{record-name {:record text :deps [callee …]}} of a jar's entries (every <dir>/record, with <dir>/deps)"
+  [ents]
+  (into {} (keep (fn [[k v]]
+                   (when (and (str/ends-with? k "/record") (not (str/starts-with? k "META-INF/")))
+                     (let [d (subs k 0 (- (count k) 7))
+                           nm (or (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (str/split-lines v)) d)]
+                       [nm {:record v :deps (vec (remove (fn [l] (= l "")) (str/split-lines (or (get ents (str d "/deps")) ""))))}])))
+                 ents)))
+
+(defn- untrusted-direct
+  "{cap [record name]} of every leaf and deps name of a record that reaches a registry capability (label-of)"
+  [n r]
+  (reduce (fn [acc nm]
+            (reduce (fn [a l] (if (and (string? l) (not (contains? a l))) (assoc a l [n nm]) a))
+                    acc (or (label-of nm) #{})))
+          {} (distinct (concat (sort (record-leaf-names (:record r))) (:deps r)))))
+
+(defn check-jar!
+  "recompute a dependency jar's reach from its own records and refuse it when anything understates it:
+   - a record with no caps line (:caps/stale);
+   - a record whose caps line leaves out a cap its own leaves reach, then one that leaves out a cap its callees reach
+     (:caps/row, naming the record, the cap and the path);
+   - META-INF/vs/caps.edn's :vs set leaving out a cap the records reach (:caps/jar-understates);
+   - a reach outside the consumer's budget, a set of registry names (:caps/over-budget).
+   Returns {:label :caps #{the jar's recomputed reach} :reach {record #{cap}}}"
+  [jar-bytes budget]
+  (let [ents (jar/jar-entries jar-bytes)
+        mtext (get ents "META-INF/vs/caps.edn")
+        _ (when (nil? mtext) (fail :caps/jar-understates "CAP REFUSED: the jar has no META-INF/vs/caps.edn" {}))
+        manifest (read-string mtext)
+        label (:label manifest)
+        recs (jar-records ents)
+        names (vec (sort (keys recs)))
+        claimed (claimed-rows recs names)
+        direct (reduce (fn [m n] (assoc m n (untrusted-direct n (get recs n)))) {} names)
+        under (fn [n paths]
+                (let [have (:caps (get claimed n))]
+                  (doseq [k (sort (keys paths))]
+                    (when-not (contains? have k)
+                      (fail :caps/row (str "CAP REFUSED: record " n " claims caps " (set-line have) " and reaches " k " by "
+                                           (str/join " -> " (get paths k)) " (jar " label ", untrusted: every host-name leaf counts)")
+                            {:record n :capability k :path (get paths k)})))))
+        _ (doseq [n names] (under n (get direct n)))
+        final (close-paths recs names direct)
+        _ (doseq [n names] (under n (get final n)))
+        first-path (fn [k] (some (fn [n] (get-in final [n k])) names))
+        reach (reduce (fn [a n] (into a (keys (get final n)))) #{} names)
+        stated (set (get-in manifest [:caps :vs]))]
+    (doseq [k (sort reach)]
+      (when-not (contains? stated k)
+        (fail :caps/jar-understates (str "CAP REFUSED: jar " label " META-INF/vs/caps.edn states :vs " (set-line stated)
+                                         " and its records reach " k " by " (str/join " -> " (first-path k)))
+              {:label label :capability k :path (first-path k)})))
+    (doseq [k (sort reach)]
+      (when-not (contains? (set budget) k)
+        (fail :caps/over-budget (str "CAP REFUSED: dependency " label " reaches " k ", outside the consumer's budget "
+                                     (set-line budget) "; path " (str/join " -> " (first-path k)))
+              {:label label :capability k :path (first-path k)})))
+    {:label label :caps reach :reach (into {} (map (fn [n] [n (set (keys (get final n)))]) names))}))

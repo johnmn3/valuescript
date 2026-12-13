@@ -650,6 +650,16 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    `a-delta-within-the-published-row-checks-only-itself`, `a-widening-delta-is-refused-without-a-cap-change`.
 10. **Libraries and dependencies.** `vs-lib` writes the inferred row and `vs-baseline` is deleted. `check-jar!`, and
     `jar-leaf` stops trusting. Green: `u4_static_test.vs` `a-pure-library-is-pure`; `u4_dependency_test.vs` (all).
+    **`check-jar!` (BUILT on the branch, 2026-12-12; toolchain, no compile).** `vs.toolchain.caps/check-jar! [jar budget]`
+    reads the jar's records and recomputes their reach untrusted: every leaf or deps name that `label-of` maps counts
+    as a call, so it over-approximates. It refuses a record with no `caps` line, a record whose `caps` line leaves
+    out what its own leaves reach and then what its callees reach, a `META-INF/vs/caps.edn` `:vs` set that leaves out
+    a reached cap, and a reach outside the consumer's budget. The fixed point is shared with `check-rows!`
+    (`close-paths`). `u4_dependency_test.vs` moved whole to `test/vs/`. Measured 8:44:21–9:00:17 PM ET:
+    `bin/vs test -v test/vs/u4_dependency_test.vs test/vs/u4_labels_test.vs test/vs/release_test.vs
+    test/vs/jar_consumer_caps_test.vs` printed `VS-TEST: files=4 pass=4 fail=0 walled=0` (12/0, 396/0, 107/0, 22/0).
+    Not done: `jar-leaf` still trusts caps.edn. `build_model.vs` cannot require `vs.toolchain.caps` (caps requires
+    build-jar, which requires build-model), so the call goes in jar-leaf's caller. `vs-lib`'s inferred row needs step 3.
 11. **The example.** `docs/examples/caps/src/caps/main.vs` declares its grant as `^{:vs/grant …}`, and its README
     shows `vs compile` refusing a variant that names the HTTP client. `toolchain/check-examples.vs` runs it. Green:
     `u4_static_test.vs` `the-caps-example-is-refused-at-compile-time`.

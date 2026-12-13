@@ -6,8 +6,11 @@
    own records in the untrusted mode. A leaf spelling a host name counts, so it over-approximates and never
    under-approximates. It refuses a jar whose META-INF/vs/caps.edn or caps lines understate that reach, naming the
    record and the capability, and it holds the recomputed reach to the consumer's budget.
-   Red today: build_model.vs jar-leaf (:465) and consumer-world (:483) take caps.edn as leaf facts without re-analysis
-   (test/vs/jar_consumer_caps_test.vs:3-6), so a jar claiming {:vs #{}} is believed."
+   Moved from test/xfail/type-system/u4/ in the commit that wrote check-jar! (unit 4 step 10's toolchain half). Before
+   it, build_model.vs jar-leaf and consumer-world took caps.edn as leaf facts without re-analysis
+   (test/vs/jar_consumer_caps_test.vs:3-6), so a jar claiming {:vs #{}} was believed. They still do: wiring check-jar!
+   in front of jar-leaf is the rest of step 10 (build_model.vs cannot require vs.toolchain.caps, which requires
+   build-jar and so build-model)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.caps :as caps]
