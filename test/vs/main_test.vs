@@ -58,12 +58,13 @@
   ;;   vs compile — --aot and --print-sources named (R1 G20: both parsed, neither in the help)
   ;;   vs -V — the last block carries the help's closing lines, which name the exit codes' page (R1 G15)
   ;;   vs build, vs inspect — the front's only (G20: `vs build` is the front's verb; inspect was answered, unlisted)
+  ;;   vs prove, vs recheck — the front's only (type-system unit 6: VsM's theorems and their Lean re-check)
   ;; and no mesh verb in either (operator 2026-11-27, 2026-11-30 "fix it"). Every other block is byte for byte the leg's.
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
         changed #{"vs eval" "vs -e" "vs compile" "vs -V"}
-        front-only #{"vs build" "vs inspect"}]
+        front-only #{"vs build" "vs inspect" "vs prove" "vs recheck"}]
     (is (str/starts-with? usage "usage:\n"))
     (is (not (contains? leg "vs mesh")))
     (is (not (contains? front "vs mesh")))

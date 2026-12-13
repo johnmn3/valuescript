@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-shape!
 source src/vs/core.vs
 span sha256:4173c4195a257f2aef6f97748e1491774343e78903c3433bc0d2dc7fb54ae531 501
-module fn fn.wasm sha256:25161a45d5a89a573edb415fecd5728ffe08604e34921dbfbc8e961177bebbaf 2024 kind=1
+module fn fn.wasm sha256:1ae91b31b8822f0e05da92529f0642f9eb74ae82185e71b033f5f00909759b42 2044 kind=1
 module clo-2261009129ec2c97 clo-2261009129ec2c97.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-2261009129ec2c97 capc=2 argc=1
 module clo-de977b595e01cbe7 clo-de977b595e01cbe7.wasm sha256:a460d563115345629b3c27391fd4fa1aa0a5f14c17d16606369bfcb32baa020b 422 kind=1 cid=clo-de977b595e01cbe7 capc=0 argc=1
 leaf fn 0 "vs.core/rt-count"
@@ -20,19 +20,20 @@ leaf fn 11 "vs.core/rt-shape-register"
 leaf fn 12 "identity"
 leaf fn 13 " vs-struct-types"
 leaf fn 14 "vs.core/rt-var-find"
-leaf fn 15 "vs.core/rt-nil?"
-leaf fn 16 "vs.core/rt-map0"
-leaf fn 17 "vs.core/rt-passoc"
-leaf fn 18 "vs.core/rt-atom-new"
-leaf fn 19 "vs.core/rt-var-set!"
-leaf fn 20 "clo-2261009129ec2c97"
-leaf fn 21 "vs.core/rt-known-swap-fn?"
-leaf fn 22 "vs.core/rt-nil"
-leaf fn 23 "vs.core/prog-h-state-commit-loop!"
-leaf fn 24 "vs.core/prog-h-state-swap-loop!"
-leaf fn 25 "vs.core/prog-h-struct-install!"
-leaf fn 26 " vs-rec-mat"
-leaf fn 27 "clo-de977b595e01cbe7"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-nil?"
+leaf fn 17 "vs.core/rt-map0"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "vs.core/rt-atom-new"
+leaf fn 20 "vs.core/rt-var-set!"
+leaf fn 21 "clo-2261009129ec2c97"
+leaf fn 22 "vs.core/rt-known-swap-fn?"
+leaf fn 23 "vs.core/rt-nil"
+leaf fn 24 "vs.core/prog-h-state-commit-loop!"
+leaf fn 25 "vs.core/prog-h-state-swap-loop!"
+leaf fn 26 "vs.core/prog-h-struct-install!"
+leaf fn 27 " vs-rec-mat"
+leaf fn 28 "clo-de977b595e01cbe7"
 leaf clo-2261009129ec2c97 0 "vs.core/rt-passoc"
 leaf clo-de977b595e01cbe7 0 "vs.core/prog-h-struct-entry"
 leaf clo-de977b595e01cbe7 1 "vs.core/-c2-nth2"
@@ -41,4 +42,4 @@ inline vs.core/prog--swap!--2
 inline vs.core/prog-h-rec-mat
 inline vs.core/prog-h-shape-sig
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

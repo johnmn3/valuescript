@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rv-ctor
 source src/vs/analyzer.vs
 span sha256:61bd71c9aba1371a18d5217ec0bcc51b72ab9bc8220886c1d1aad789ed2b70fa 1043
-module fn fn.wasm sha256:434f5d4d1006ae2b4e6170fd6e20c4c27aee26d4d2d3d760bb4e0acbf9d647c4 3914 kind=1
+module fn fn.wasm sha256:bcac78f19618682310c89cf772ca3b2d05951fe6fd652e1ee13f563820b5c277 3936 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -16,7 +16,8 @@ leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
 leaf fn 11 "identity"
 leaf fn 12 "vw--"
+leaf fn 13 "vs.core/rt-vec-lit"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

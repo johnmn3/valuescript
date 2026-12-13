@@ -2,30 +2,31 @@ vs-record 1
 name vs.core/prog--alter-meta!--4
 source src/vs/core.vs
 span sha256:6b4f3b4828684eba22eb977a6ccfc491ef3ad5ee012e82051989503a3f0932f2 208
-module fn fn.wasm sha256:4f3e1aef2c6dc361fd324a3c789fe89fb1497d3afb4633b839606f13bbe01a39 1596 kind=1
+module fn fn.wasm sha256:3f647a60bee4d9dcb8ad824f7da82910d2ef237428b93b40886a2ad2be0be24e 1618 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-meta-swap!"
 leaf fn 2 "vs.core/-atom?"
-leaf fn 3 "vs.core/prog-h-atom-alter-meta!"
-leaf fn 4 "vs.core/prog-h-var-meta"
-leaf fn 5 "meta"
-leaf fn 6 "vs.core/rt-atom-meta-get"
-leaf fn 7 "vs.core/rt-ns?"
-leaf fn 8 "vs.core/rt-ns-name"
-leaf fn 9 "vs.core/prog-h-ns-state"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/-c2-get3"
-leaf fn 12 "vs.core/rt-nil?"
-leaf fn 13 "java.lang.NullPointerException"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "class "
-leaf fn 18 "vs.core/prog-h-class-name"
-leaf fn 19 "vs.core/rt-scat"
-leaf fn 20 " cannot be cast to class clojure.lang.IReference"
-leaf fn 21 "vs.core/rt-call3"
-leaf fn 22 "vs.core/prog--reset-meta!--2"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/prog-h-atom-alter-meta!"
+leaf fn 5 "vs.core/prog-h-var-meta"
+leaf fn 6 "meta"
+leaf fn 7 "vs.core/rt-atom-meta-get"
+leaf fn 8 "vs.core/rt-ns?"
+leaf fn 9 "vs.core/rt-ns-name"
+leaf fn 10 "vs.core/prog-h-ns-state"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "java.lang.NullPointerException"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "class "
+leaf fn 19 "vs.core/prog-h-class-name"
+leaf fn 20 "vs.core/rt-scat"
+leaf fn 21 " cannot be cast to class clojure.lang.IReference"
+leaf fn 22 "vs.core/rt-call3"
+leaf fn 23 "vs.core/prog--reset-meta!--2"
 inline vs.core/prog-h-ref-meta
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

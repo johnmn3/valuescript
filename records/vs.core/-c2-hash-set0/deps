@@ -1,5 +1,2 @@
-nil?
-vs.core/coll-hash-set-nonstorable
-vs.core/conj-slab-arm
 vs.core/rt-setof-own
 vs.macros/defn-core
