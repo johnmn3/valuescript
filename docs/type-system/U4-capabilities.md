@@ -676,6 +676,56 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
     record, so every record gains its `caps` line. Then the tests move from `test/xfail/type-system/u4/` to
     `test/vs/`, each in the commit that turns it green.
 
+### 3.2 Step 3's analyzer half: the change list, frozen before the edit (2026-12-12, 11:45 PM ET)
+
+On `ts/unit-4` after the merge of `ts/unit-3` @ `4333e2cc0` (081969460; the coordinator's yes, `ts/mailbox`
+out/u4.md 11:20 PM ET). Read in the source first:
+- `analyzer.vs` is `(ns vs.analyzer {:vs/lang true})` with no `:require`, so it cannot call `vs.toolchain.caps`.
+  The compile needs the label table in its own dialect.
+- Unit 3's row keeps labels as bits (`eo-lab`, `eo-label-bit`): one `io` bit (16), into which `eo-labels-bits` folds any
+  name it does not know, a unit-4 capability included. An arity entry is `[q n rest? labels cells latent modes result]`
+  (`eo-table`, analyzer.vs:7690).
+- Where a host name is met today: `clojure.core/slurp` and the other impure core names go through `eo-core-call`
+  (verdict "impure" → `(eo-label! 16)`); `System/getenv`, `Thread/sleep`, `wasi/…` have no `f1-qname` and go to
+  `eo-unknown-call` (`any`); a `vs.cap/<method>` or `vs.host/op!` call is `eo-user-call` with no summary.
+
+The list:
+1. **The label block.** `analyzer.vs` gains a generated block between `;; BEGIN CAPS-LABELS` and `;; END CAPS-LABELS`:
+   `(def caps-label-rows [[name "cap,cap"] …])` for every name of `vs.toolchain.caps/host-vars` and
+   `protocol-labels` with a registry label, `(def caps-label-prefixes [[prefix "cap,…"] …])` for
+   `kernel-prefix-name-labels` and `js-effects`, and `(def caps-frame-rows [[family "cap,…"] …])` for `frame-labels`.
+   Constraint labels are written with a leading `:`. `toolchain/caps-table.vs` writes it (`write`) and checks it
+   (`check`), as it does the KERNEL-TABLE block; `u4_labels_test.vs` gains `the-compile-label-block-is-the-table`.
+   A corpus edit: it reaches the compiler only through a probe pair.
+2. **The capability set of a row.** Beside `eo-lab`, an atom `eo-capv`: a vector of `[cap path]`, a path being
+   `[qname … host-name]`, the first one found kept (§2.3). It is reset where `eo-lab` is reset for an arity, and the
+   arity entry gains a ninth field, its `eo-capv` at the end. Nothing of unit 3's eight fields changes.
+3. **The label sources** (a hook at the top of `eo-call`, before its dispatch, so unit 3's answer for the call is
+   unchanged): the call's spelling (`f1-qname` with `clojure.core/` cut, or `sn/nm` when `f1-qname` is nil) looked
+   up in `caps-label-rows`, then `caps-label-prefixes`; a `vs.host/op!` or `vs.host/value!` call reads its first
+   argument's first element: a literal keyword gives that family's row, anything else every family's (`vsx:host`
+   included); `eval`, `load-string` and `load-file` give `vsx:eval`. Each hit adds `[cap [self host-name]]`.
+4. **Callees.** `eo-apply-sum` adds the callee entry's ninth field with the caller's name in front of each path. A
+   self call reads the iterate as unit 3's fixed point does; an unknown callee adds no capability: it is `any`, which
+   step 4's check refuses under any ceiling narrower than `top`.
+5. **Comparators and `-equiv`/`-hash`** (the coordinator's 2:19 AM ET ruling): a fn value handed to
+   `sorted-map-by`, `sorted-set-by` or `rt-sorted-by` adds the fn's row there (a fn literal's body row, a var's
+   entry). A deftype key handed to `assoc`/`conj`/`hash-map`/`hash-set`: NOT in this list; it needs the key's type
+   (unit 1), and stays an open item of step 3.
+6. **The surface.** `caps-row [nsc qname]`, `caps-ns-row [nsc ns-name]`, `caps-form-row [nsc node]` and
+   `caps-compile-check [src opts]` → `{:rows {qname {:caps :direct :path :cons}}}` over `eo-infer-source`'s fresh
+   compile. `:direct` holds the caps whose path has length 2. `:cons` holds `:vs/raw-memory` (an `mmap/` name),
+   `:vs/by-name` (a by-name resolver with a non-literal name) and `:alloc` (unit 3's alloc bit).
+7. **Not in this list:** the record lines through unit 1's channel (unit 1's `type`-line placement, not on this tree),
+   `ty-summary`/`ty-close!` (unit 1's; this list reads `eo-table` instead), and the `:vs/caps`/`:vs/ceiling` Var
+   metadata at `def` (it goes with step 4's check).
+
+**The checks, one session run at a time under `flock /workspace/bigjob.lock` (VS_AOT_JOBS=1):** the xfail
+`u4_labels_test.vs` deftests `slurp-and-thread-sleep-are-reach`, `a-string-constant-is-not-a-reach` and
+`a-protocol-method-and-a-frame-op-carry-their-labels` (rows through the compile), unit 3's three test files as its
+receipt runs them (their counts must not move), and `u4_labels_test.vs` with the new block check. `rows-are-in-records`
+stays red until unit 1's record channel exists.
+
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
 The coordinator's words (`ts/mailbox` out/u4.md): "The eval-store defect is yours, as a unit: in eval, (var ns/f) of
