@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog--prn--5
 source src/vs/core.vs
 span sha256:c658a4d8e9d3284da5d1554d1ec9cd0c4d5e29de5219b541b11f12984462ee65 92
-module fn fn.wasm sha256:333aa055a1a7af4d6b4df4d4d5cd1f8c115e3441da04966e0255e7eaf9753135 451 kind=1
-leaf fn 0 "vs.core/prog-h-pr-join"
-leaf fn 1 "\x0a"
-leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "vs.core/rt-write"
+module fn fn.wasm sha256:8c2401703d72e4fde555accac09f5c8fdaa0e37ba8bafba8c553e9eddfd8b2bb 467 kind=1
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/prog-h-pr-join"
+leaf fn 2 "\x0a"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "vs.core/rt-write"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/dvw_seqp
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:ac68702731fb69e66307450554718ad1920b0d809a931ef6a02043828f895dd6 618
-module kbody k1.body sha256:bc9d18beab0fb9da4ad71276310000396959e36d20d90e8e13df9ff218f49515 115 mode=k1
+span sha256:4010cd051775c7e107d4f42c92074d00bd9f62fd0a633ae782cd7c959f19c4e3 528
+module kbody k1.body sha256:b9379085b1bb08da0618832417af22c7b71403e1813c50368789abcfc3b3785f 101 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

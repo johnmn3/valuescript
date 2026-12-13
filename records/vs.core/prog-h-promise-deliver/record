@@ -2,16 +2,17 @@ vs-record 1
 name vs.core/prog-h-promise-deliver
 source src/vs/core.vs
 span sha256:8b9424218257d1d348ad7bb0d76ec06e225a372bc06cfb0ddd72876c38837785 275
-module fn fn.wasm sha256:693431f8b78088de4c497fed067f114cfb81bff4075f17b8e28b7344dc8e065f 878 kind=1
+module fn fn.wasm sha256:19a0b974f7cabc6c71aafe92e9aed51d76b3e7b27cdda7cc363047451be95f5c 900 kind=1
 leaf fn 0 "js/kr.runtime_deref"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog--compare-and-set!--3"
-leaf fn 4 "java.lang.IllegalStateException"
-leaf fn 5 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/prog--compare-and-set!--3"
+leaf fn 5 "java.lang.IllegalStateException"
+leaf fn 6 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-nil"
 inline vs.core/prog-h-state-cap-exhausted
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
