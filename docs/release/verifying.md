@@ -68,10 +68,10 @@ it, 18 ms median after); step 5a hit the 180 s cap compiling `toolchain/vs-insta
 
 ## Known gaps
 
-- **Cold hydrate** takes 10–15+ minutes on this 8-core box under load: 628.0 s in one run (load1 about 4), over
+- **Cold hydrate** takes 10–15+ minutes on this 8-core box under load: 628.0 s in one run (load not recorded), over
   900 s in another (ds-lanes, 2026-12-13).
 - **The first run of an installer needed a host C compiler** on main (tier 2). `ts/release-install-objs` @
   `d9165943c7` ships the native object instead; 5b on an installer built from merged tree `8fb149e578`: exit 0,
-  35 ms first run, 27 ms by this tool (ds-lanes, 16:15–16:25 ET, 2026-12-13).
+  35 ms first run, 27 ms by this tool (ds-lanes, 16:15–16:25 ET, 2026-12-13; load not recorded).
 - **A tree whose engine sources are newer than its pinned engine** stops `bin/vs` with exit 69 (seen on the merged
   tree with 1brc's `vs.c` changes): such a tree needs a re-pinned engine before check 2 can run.

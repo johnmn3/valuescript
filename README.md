@@ -56,7 +56,7 @@ tree pins a newer records release than the installed one; `vs upgrade` moves up"
 says the same.
 
 **Cold hydrate is slow.** Measured by ds-lanes on this 8-core Intel Xeon box, fresh worktree of main `3298335813`,
-own empty caches, under `flock /workspace/bigjob.lock`: **628.0 s** (14:05–14:20 ET, 2026-12-13, load1 about 4),
+own empty caches, under `flock /workspace/bigjob.lock`: **628.0 s** (14:05–14:20 ET, 2026-12-13, load not recorded),
 and in another run it was still verifying delta 62 of 65 when the **900 s** warm-up cap killed it (14:29–14:53 ET,
 load1 3.5–13); a third, queued behind other jobs, finished at 15:37 ET with the release verify alone at 561.9 s
 (load1 2.6–5). So a cold hydrate takes **10–15+ minutes** on this box and depends on load. A warm repeat is not
@@ -103,7 +103,7 @@ $I/bin/greet-app
 On main an installer's **first run needs a C compiler** on the user's machine (tier 2: the host's `cc` compiles the
 shipped C). `ts/release-install-objs` @ `d9165943c7` makes `vs-install build` ship the module's native object at
 `toolchain/aot/prebuilt/<key>/<host>/module.so`, which the launcher uses on the same host and toolchain with no
-`cc`. Measured by ds-lanes, 2026-12-13, this box: an installer built by **main's** toolchain failed at first run
+`cc`. Measured by ds-lanes, 2026-12-13, this box (load not recorded): an installer built by **main's** toolchain failed at first run
 with no cc on PATH (exit 73, "compile failed (module.c)"); one built from the merged tree `8fb149e578` (main +
 install-objs + 1brc-release-prep + install-path, local) carried `:native :prebuilt` in INSTALL.edn and ran with no
 cc, gcc or clang on PATH: **exit 0, 35 ms** first run, **25 ms** second, output `Hello, VS!`; the acceptance tool's
