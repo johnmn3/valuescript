@@ -8,13 +8,14 @@
    record and the capability, and it holds the recomputed reach to the consumer's budget.
    Moved from test/xfail/type-system/u4/ in the commit that wrote check-jar! (unit 4 step 10's toolchain half). Before
    it, build_model.vs jar-leaf and consumer-world took caps.edn as leaf facts without re-analysis
-   (test/vs/jar_consumer_caps_test.vs:3-6), so a jar claiming {:vs #{}} was believed. They still do: wiring check-jar!
-   in front of jar-leaf is the rest of step 10 (build_model.vs cannot require vs.toolchain.caps, which requires
-   build-jar and so build-model)."
+   (test/vs/jar_consumer_caps_test.vs:3-6), so a jar claiming {:vs #{}} was believed. They still do: jar-leaf-checked
+   is check-jar! in front of jar-leaf (build_model.vs cannot require vs.toolchain.caps, which requires build-jar and
+   so build-model, so the check sits in caps.vs). jar-leaf has no production caller; only its tests call it."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.caps :as caps]
-            [vs.toolchain.build-jar :as jar]))
+            [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.build-model :as model]))
 
 (defn- thrown-msg [f] (try (f) nil (catch Exception e (ex-message e))))
 (defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
@@ -70,3 +71,18 @@
     (is (has-sub m "CAP REFUSED"))
     (is (has-sub m "outside the consumer's budget"))
     (is (has-sub m "wasi:cli/environment"))))
+
+(deftest a-checked-leaf-is-the-jars-leaf-and-a-lying-jar-is-never-a-leaf
+  (testing "an honest jar: the leaf is jar-leaf's, with the recomputed reach beside it"
+    (let [j (dep-jar honest-ents #{"wasi:cli/environment"})
+          leaf (caps/jar-leaf-checked j budget)
+          plain (model/jar-leaf (jar/jar-caps j) (jar/jar-digest j))]
+      (is (= (dissoc leaf :reach) plain))
+      (is (= #{"wasi:cli/environment"} (:reach leaf)))))
+  (testing "a jar whose caps.edn understates is refused before jar-leaf sees it; jar-leaf alone still believes it"
+    (let [j (dep-jar honest-ents #{"wasi:cli/stdout"})]
+      (is (some? (model/jar-leaf (jar/jar-caps j) (jar/jar-digest j))))
+      (is (has-sub (thrown-msg #(caps/jar-leaf-checked j budget)) "CAP REFUSED"))))
+  (testing "a jar over the consumer's budget is refused"
+    (is (has-sub (thrown-msg #(caps/jar-leaf-checked (dep-jar honest-ents #{"wasi:cli/environment"}) #{}))
+                 "outside the consumer's budget"))))

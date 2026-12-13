@@ -26,6 +26,7 @@
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]))
 
 (defn- fail [kind msg data] (throw (ex-info msg (assoc data :type kind))))
@@ -835,3 +836,16 @@
                                      (set-line budget) "; path " (str/join " -> " (first-path k)))
               {:label label :capability k :path (first-path k)})))
     {:label label :caps reach :reach (into {} (map (fn [n] [n (set (keys (get final n)))]) names))}))
+
+(defn jar-leaf-checked
+  "a dependency jar's leaf fact, taken only after check-jar! has recomputed its reach (unit 4 step 10): the entry the
+   consumer side uses in place of build-model/jar-leaf alone. build-model cannot require this namespace (caps requires
+   build-jar, which requires build-model), so the check sits here, in front of jar-leaf, and a jar the check refuses
+   never becomes a leaf. The leaf is jar-leaf's own result, so its :caps is the manifest's sets (each already shown to
+   cover the recomputed reach, and inside the budget); the recomputed reach comes back beside it as :reach.
+   Only the :vs leg is recomputed: another leg's set is the manifest's, as before.
+   [jar-bytes budget] -> {:label :caps {sister #{...}} :sha256 :reach #{...}}"
+  [jar-bytes budget]
+  (let [checked (check-jar! jar-bytes budget)
+        leaf (model/jar-leaf (jar/jar-caps jar-bytes) (jar/jar-digest jar-bytes))]
+    (assoc leaf :reach (:caps checked))))
