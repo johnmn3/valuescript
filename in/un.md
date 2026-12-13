@@ -943,3 +943,7 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   (10:36:09 PM ET), kernel ports and corpus harvest side by side from 10:36:10 PM ET.
 - **Running:** that build, log /var/tmp/ts-numbers/un/logs/link-L1.log, 2 h limit. Load 6.39, 5.75, 35.53.
 - **Next:** judge it by its own lines (harvest rc, `stale 0 · doubled 0`, the link), then the ledger's tests. **Blocked:** no. **Needs from C:** nothing.
+
+## 11:08 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged)
+- **Moved:** nothing finished yet. **Running:** L1's probe pair since 10:34 PM ET (kernel ports + harvest, jobs 4, VS_AOT_JOBS=1), log /var/tmp/ts-numbers/un/logs/link-L1.log. Load 8.16, 8.97, 16.25.
+- **Next:** its own lines, then the ledger's tests. **Blocked:** no. **Needs from C:** nothing.
