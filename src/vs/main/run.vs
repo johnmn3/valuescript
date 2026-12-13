@@ -976,6 +976,25 @@
 (defn- release-store [ctx] (or (env ctx "VS_RELEASE_STORE") (str (b/cache-home ctx) "/vs/release/store")))
 (defn- release-cache [ctx] (str (b/cache-home ctx) "/vs/release"))
 
+(defn release-pull-off?
+  "VS_RELEASE_PULL=0: the release store is used as it is, nothing is pulled from the network"
+  [ctx]
+  (= (env ctx "VS_RELEASE_PULL") "0"))
+
+(defn release-tool-pull?
+  "whether the pinned release tool's blob is to be pulled before it runs: it is missing from the store and pulling is
+   not off (VS_RELEASE_PULL=0: the store is used as it is; MEASURED 2026-12-13 at 3298335813a, a fresh store pulled all
+   67 blobs, 150 MB, under VS_RELEASE_PULL=0 because this pull ignored it)"
+  [ctx have-tool?]
+  (and (not have-tool?) (not (release-pull-off? ctx))))
+
+(defn release-tool-missing
+  "the refusal when the pinned release tool's blob (sha256 `want`) is not in the store `st`"
+  [ctx want st]
+  (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st
+       (when (release-pull-off? ctx)
+         " and VS_RELEASE_PULL=0 means nothing is pulled; run `vs release pull`, or unset VS_RELEASE_PULL")))
+
 (defn- release-pin-field
   "the second word of the line of toolchain/release.pin whose first word is `k`"
   [text k]
@@ -1007,9 +1026,9 @@
       (let [pin (fs/read-text pinf)
             want (release-pin-field pin "wasm")
             t (str st "/sha256/" want)]
-        (when-not (fs/file? t) (release-store-run ctx "pull" true))
+        (when (release-tool-pull? ctx (fs/file? t)) (release-store-run ctx "pull" true))
         (cond
-          (not (fs/file? t)) (fail (str "vs: the pinned release tool " (subs want 0 16) " is not in the store " st))
+          (not (fs/file? t)) (fail (release-tool-missing ctx want st))
           (not= (b/file-sha ctx t) want)
           (fail (str "vs: REFUSED: the release tool in " st " has sha256 " (subs (b/file-sha ctx t) 0 16) ", the pin "
                      (subs want 0 16)))
@@ -1099,7 +1118,7 @@
   [ctx]
   (let [r (:vsroot ctx)
         st (release-store ctx)
-        ok (and (or (= (env ctx "VS_RELEASE_PULL") "0") (= 0 (release-store-run ctx "pull" true)))
+        ok (and (or (release-pull-off? ctx) (= 0 (release-store-run ctx "pull" true)))
                 (= 0 (release-run! ctx (into ["hydrate" r st (release-cache ctx)]
                                              ;; this host's delta objects into the engine's prebuilt store (no compile)
                                              (when-let [[_ host] (aot-law ctx)] [(release-prebuilt ctx) host])))))]
