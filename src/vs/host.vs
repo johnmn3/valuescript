@@ -100,14 +100,14 @@
 
 (defn- check-world-op!
   "THE MANDATORY WORLD CHECK (release gate G9, docs/release-model-PLAN.md §11.2): check-world! no longer runs only when a
-   program calls it (startup!). Every op passes require-family!, which runs this first: with Roots bound (vs.cap/*roots*,
-   bound by the host layer at instance start) an op family that names registry capabilities (vs.host.roots/
+   program calls it (startup!). Every op passes require-family!, which runs this once the host serves the family: with Roots bound (a Roots record in vs.cap/*roots*, bound by the host layer at instance
+   start; before that the var holds its docstring, MEASURED 2026-12-13: a String, not nil, so only a record is a grant) an op family that names registry capabilities (vs.host.roots/
    family-aliases) is checked by vs.host.roots/check-world! against them — an ungranted family throws missing-grant at its
    first op even when the host announces it. With no Roots bound the announcement is the grant (launch-env derives
    VS_HOST_OPS from it) and the announcement check below decides, as before."
   [family]
   (let [r cap/*roots*]
-    (when (and (some? r) (contains? roots/family-aliases family))
+    (when (and (roots/roots-record? r) (contains? roots/family-aliases family))
       (let [seen (deref -world-checked)
             fams (if (and (some? seen) (identical? (first seen) r)) (second seen) #{})]
         (when (not (contains? fams family))
@@ -116,16 +116,17 @@
   nil)
 
 (defn require-family!
-  "throws unless the op family may run: the grant's world check first (check-world-op!: missing-grant when bound Roots
-   do not hold the family), then `no host serves op family :x` unless the host serves it"
+  "throws unless the op family may run: `no host serves op family :x` unless the host serves it (the host's own world,
+   as before), then the grant's world check (check-world-op!: missing-grant when bound Roots do not hold a family the host
+   announces)"
   [family]
-  (check-world-op! family)
   (when (not (serves? family))
     (raise (str "no host serves op family " (pr-str family))
            "vs.host"
            (name family)
            "not-served"
            {:family family :host (host-name)}))
+  (check-world-op! family)
   nil)
 
 ;; ── convergence (Bazel IMPL-PLAN §2.3; capability plan §6.2, §8.2) ────────────────────────────────────────────────

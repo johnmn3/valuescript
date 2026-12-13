@@ -69,6 +69,9 @@
       (is (nil? (host/require-family! :fetch)))
       (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))
       (is (= "missing-grant" (:code (thrown-data (fn [] (host/require-family! :fetch)))))))
+    (testing "vs.cap/*roots* before any bind holds its docstring (a String, MEASURED 2026-12-13): not a grant, the announcement decides"
+      (roots/bind-roots! "not a roots record")
+      (is (nil? (host/require-family! :fetch))))
     (testing "no Roots bound: the announcement decides, as before"
       (roots/bind-roots! nil)
       (is (nil? (host/require-family! :fetch)))
