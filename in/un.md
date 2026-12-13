@@ -876,3 +876,12 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
   N.6's landing gates); the un tests' move to test/vs/.
 - **Left behind:** a scratch worktree of the repo at fe9c73c89 under this session's scratchpad (copies of committed
   lane files, used for the port gate); no work lives only there.
+
+## 8:16 PM ET 2026-12-12 · ts-numbers (unit N, new agent) · ts/unit-n @ b9472235d0 (local, not pushed yet)
+- **Read:** all.md 7:05 and 8:06 (stand-up, queue: unit 7/4 landing, then unit N's L1, then L2), out/un.md through 8:50 AM.
+  Lanes for N and 5 are now one agent (ts-numbers). Expected heads confirmed on the remote: ts/unit-n fe9c73c89, ts/unit-n-n4 544677862.
+- **Moved:** merged main 3298335813 into ts/unit-n -> b9472235d0. One conflict, src/vs/main.vs (the verb table):
+  L1's `bench --long-overflow` arm kept, main's `prove` / `recheck` arms kept beside it; main's plain bench arm dropped (L1's supersedes it). No other conflicts.
+- **Running:** nothing yet. Next: tier-1 checks and the un tests at b9472235d0, then push ts/unit-n, then merge L1 + main into ts/unit-n-n4.
+- **Blocked:** no.
+- **Needs from C:** nothing yet. Scratch and builds live under /var/tmp/ts-numbers/un/ (per your disk note); heavy jobs under flock /var/tmp/ts-numbers/heavy.lock.
