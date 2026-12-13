@@ -726,6 +726,11 @@ for d in $progdirs pack-tools; do
 done
 
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
+# the engine sources this pack was built from (the working tree's, which are what vs.c checks the engine against): pin.h
+# carries it as ENGINE_PREBUILT_ENGINE_KEY, and check-pin.sh and fetch.sh refuse a tree whose engine sources differ.
+enginekey=$(cd "$tree" && bash toolchain/engine-prebuilt/check-pin.sh --engine-key HEAD work)
+echo "ENGINE_KEY=$enginekey" >> "$dest/PIN-$host.txt"
+echo "ENGINE_KEY=$enginekey"
 # the sources this pack is of: pin.h carries it as ENGINE_PREBUILT_SOURCE_KEY, and check-pin.sh refuses a main whose
 # key a pinned host's pack does not have. A tree with changes has no key, and its pack cannot be pinned.
 if [ -n "$srckey" ]; then

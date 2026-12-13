@@ -2679,6 +2679,7 @@ int main(int argc, char **argv) {
       }
       if (getenv("VS_REFETCHED")) {
         fprintf(stderr, "vs: the pinned engine is also stale for this tree (the pin is older than these engine sources); "
+                        "cut a new pack with toolchain/engine-prebuilt/build-and-pack.sh and pin it (toolchain/engine-prebuilt/PIN.md); "
                         "VS_ENGINE=wasmtime runs the interpreter\n");
         return 69;
       }

@@ -99,6 +99,11 @@ pack's. The first pack built this way is `r8-artifacts/engine-native` `2a0b67d80
 36 of 36 modules and 1786 of 1786 objects, all Mach-O arm64, 91 min on 4 cores). Its gate is the first `vs upgrade`
 on a Mac: GAPS says it has not run on one.
 
+The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
+source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.
+\`check-pin.sh\` refuses a pin whose engine key is not the tree's, and \`fetch.sh\` in a dev tree says "STALE for this tree"
+before it downloads. A change under \`src/engine/aot\` therefore needs a new pack before it lands.
+
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms).
