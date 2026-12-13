@@ -1032,3 +1032,10 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - Tier 1 GREEN (also in the commit hook). check --caps warm 29 s (cached).
 - Landing: release.pin moved to tool 383a2f7bb9fd1c70, which is in /workspace/ts-numbers/rel/build/release-store2 (superset of release-store). Push from release-store2, not release-store. g1g3 lands before g9; ts-effects rebases onto 5405bf4d88b.
 - Ready to land as is. The landing's own cut --each will hit the same slab limit unless cut-chain's peak comes down.
+
+### 2:05 PM ET — release G1/G3 check-in (cut split per delta)
+- Moved: ts/release-g1g3 5405bf4d88b -> 0d110bd9c3d (pushed). bin/vs release cut --each now runs as separate processes: cut-plan first (reads the tree once, writes build/release-cut-plan/), then one cut-group <i> process per library, each over the chain as RELEASE.edn stands. A group is refused if the chain moved or an entry's bytes changed since the plan. The deltas match cut-each's byte for byte. The front (run.vs) runs the loop the way it runs refreeze.
+- Tests: release_test 106/0. New test cut-one-process-per-delta: the jars from one process per delta match the one-process cut; the largest per-process allocation at N=8 is within 1.5x of N=2's (vs.memstat laps). Tier 1 GREEN (also in the hook).
+- Pin: tool d7efea69b8698557 in /workspace/ts-numbers/rel/build/release-store2. The landing must push from release-store2 (not release-store).
+- Running: the heavy cut on main's records under wasmtime, in scratch worktree /workspace/ts-numbers/rel-cut (0d110bd9c3d) with scratch store /workspace/ts-numbers/rel-store3. Queued on bigjob.lock (pid 86731): nohup flock /workspace/bigjob.lock /workspace/ts-numbers/rel-logs/heavy-cut.sh, log rel-logs/heavy-cut.log. The cut deltas won't be committed unless you say so.
+- Next: read the heavy log once the lock frees; report the cut result and anything that refuses. Blocker: none (waiting on the lock).
