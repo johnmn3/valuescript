@@ -2,24 +2,23 @@ vs-record 1
 name vs.core/prog--aset--3
 source src/vs/core.vs
 span sha256:e1b52568cd01e5990be67f0812ff6879e52b74ab55c3edccdb9701b832b6aaf0 471
-module fn fn.wasm sha256:2c4b7d7254345966983608dd1f35764fd34a71409ac2f561cb15341eda26e397 1247 kind=1
+module fn fn.wasm sha256:1b012f82190a9d23116bf01a2c1ba745e2deb894f58453730d701ee78602ab89 1142 kind=1
 leaf fn 0 "vs.core/rt-aset-door"
-leaf fn 1 "vs.core/rt-same?"
-leaf fn 2 "vs.core/rt-acc?"
-leaf fn 3 "vs.core/rt-store!"
-leaf fn 4 "vs.core/rt-idx"
-leaf fn 5 "vs.core/rt-arr-kind"
-leaf fn 6 "less-than"
-leaf fn 7 "vs.core/prog-h-arr-coerce"
-leaf fn 8 "vs.core/rt-acc-set"
-leaf fn 9 "vs.core/prog-h-ea?"
-leaf fn 10 "vs.core/prog-h-ea-aset"
-leaf fn 11 "java.lang.IllegalArgumentException"
-leaf fn 12 "aset: not an array: "
-leaf fn 13 "vs.core/rt-jstype"
-leaf fn 14 "vs.core/prog--str--2"
-leaf fn 15 "vs.core/prog-h-throwable"
-leaf fn 16 "throw-error"
+leaf fn 1 "vs.core/rt-acc?"
+leaf fn 2 "vs.core/rt-store!"
+leaf fn 3 "vs.core/rt-idx"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "less-than"
+leaf fn 6 "vs.core/prog-h-arr-coerce"
+leaf fn 7 "vs.core/rt-acc-set"
+leaf fn 8 "vs.core/prog-h-ea?"
+leaf fn 9 "vs.core/prog-h-ea-aset"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "aset: not an array: "
+leaf fn 12 "vs.core/rt-jstype"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
 inline vs.core/prog-h-aset-coerce
 layout value
-minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

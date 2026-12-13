@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-group
 source src/vs/core.vs
 span sha256:8a31faeaab16a7d3d3fba6803eecdbee91f17ff8152a2cc51814bc3f40f6e11b 2873
-module fn fn.wasm sha256:860e781293f4aae2613c587e3106c0d2def421c33c6126631338af8cd22dc182 6024 kind=1
+module fn fn.wasm sha256:21d53b6358e2f09f7fd481b1413484a7164fb158ce6b3ea49863b08747222788 6038 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-clf-params"
 leaf fn 2 "vs.core/prog-h-clf-scan"
@@ -17,20 +17,21 @@ leaf fn 10 "vs.core/rt-vcount"
 leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "greater-than"
 leaf fn 13 "vs.core/rt-truthy?"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "less-than"
-leaf fn 16 "{"
-leaf fn 17 "vs.core/prog--vec--1"
-leaf fn 18 "greater-or-equal"
-leaf fn 19 "cl-format: the directive ~"
-leaf fn 20 " is not carried"
-leaf fn 21 "vs.core/rt-map0"
-leaf fn 22 "\x02:vs-type"
-leaf fn 23 "java.lang.UnsupportedOperationException"
-leaf fn 24 "vs.core/rt-passoc"
-leaf fn 25 "\x02:message"
-leaf fn 26 "throw-error"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "less-than"
+leaf fn 17 "{"
+leaf fn 18 "vs.core/prog--vec--1"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "cl-format: the directive ~"
+leaf fn 21 " is not carried"
+leaf fn 22 "vs.core/rt-map0"
+leaf fn 23 "\x02:vs-type"
+leaf fn 24 "java.lang.UnsupportedOperationException"
+leaf fn 25 "vs.core/rt-passoc"
+leaf fn 26 "\x02:message"
+leaf fn 27 "throw-error"
 inline vs.core/prog-h-clf-p
 inline vs.core/prog-h-clf-unsupported
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

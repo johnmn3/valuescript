@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
 span sha256:8a2a5712421c60505863fc2f28fe213ac8a23e60824589a01e36db91fe2f752a 369
-module fn fn.wasm sha256:1aa490875b5992269e6c22fa3c59d8ad83d255757a8f3ad6345a102ed5acc123 1814 kind=1
+module fn fn.wasm sha256:8de41ed0861588ce0a9b612805ec18ba8094af6c495c0b38e612ccdccbebe934 1836 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -26,9 +26,10 @@ leaf fn 19 "watches"
 leaf fn 20 "vs.core/rt-map?"
 leaf fn 21 "watch-order"
 leaf fn 22 "vs.core/prog-h-state-notify-w"
-leaf fn 23 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "swap!: CAS retry cap (1000) exhausted"
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -18,6 +18,7 @@ string-length
 string-starts-with?
 substring-from
 vs.analyzer-scope/bind-slot
+vs.analyzer-scope/java-arm?
 vs.analyzer-scope/js-alias
 vs.analyzer-scope/js-arm?
 vs.analyzer-scope/nsc-add-def!

@@ -1,11 +1,8 @@
 vs-record 1
 name vs.core/-c2-hash-set0
 source src/vs/core.vs
-span sha256:a64442ea9f072fe7bbcfe55523bebd715f30966393b7837ffa5a5593dd811286 147
-module fn fn.wasm sha256:ad0254de52a6a4e1662030206350ca3c4052f921fec1bf52731d5c88a44312a9 1022 kind=1
-leaf fn 0 "Array"
-leaf fn 1 "vs.core/rt-setof-own"
-leaf fn 2 "vs.core/conj-slab-arm"
-leaf fn 3 "vs.core/coll-hash-set-nonstorable"
-layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+span sha256:d31944ca9493b1b4ef4498dc5cc7b984f1264123f0bad13b45b30e597ac20a3e 27
+module fn fn.wasm sha256:d53172d29d836c11535ba3112578982383b04ffaafa3a4c71d45a431411afc1e 367 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+layout none
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

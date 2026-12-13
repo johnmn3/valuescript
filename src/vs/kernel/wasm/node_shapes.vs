@@ -126,6 +126,15 @@
     (throw (ex-info (str "node-shapes: mklit packs 16 bytes at most: " s) {})))
   (str "(mklit " (packed s 0) " " (packed s 8) " " (count s) ")"))
 
+(defn- lit-ceq
+  "`(lit_ceq <x> <bytes 0-7> <bytes 8-15> <length>)` — `x`'s text equals the ASCII name `s`, compared against
+   the packed bytes in place: no STRING leaf is built for the compare (program_runtime.vs THE LITERAL WITHOUT A
+   LEAF; a leaf built per compare was never freed — 1,738,725 leaves, 86.5 MB, at the 1,000th request of eve g0)."
+  [x s]
+  (when (> (count s) 16)
+    (throw (ex-info (str "node-shapes: lit_ceq packs 16 bytes at most: " s) {})))
+  (str "(lit_ceq " x " " (packed s 0) " " (packed s 8) " " (count s) ")"))
+
 (defn- family-fields
   "The fields a row's hgfields / tdget arms carry: all but the LAST (the ns docstring says why)."
   [row]
@@ -176,7 +185,7 @@
     (concat
       [[2 (str "(wasm/when (wasm/= tk " (hex (nth row 1)) ")" (arm-comment row))]]
       (map-indexed (fn [k fld]
-                     [3 (str "(wasm/when (str_content_eq field " (lit (first fld)) ") "
+                     [3 (str "(wasm/when " (lit-ceq "field" (first fld)) " "
                              "(wasm/return (wasm/i32-load (wasm/+ node " (+ 24 (* 4 k)) "))))")])
                    flds)
       [[3 "(wasm/unreachable))"]])))
