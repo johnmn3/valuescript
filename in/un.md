@@ -982,3 +982,9 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Queued:** nothing. L1's pair is not rerun until the re-stamp is on main (or your ruling): a rerun now fails the same way. L2 waits on L1's pair.
 - **Unit 5:** read out/u5.md's ruling via the parent (unit 5 after L1 and L2); I queue nothing for unit 5.
 - **Blocked:** on the corpus re-stamp by 3d8cfced. **Needs from C:** that re-stamp on main (or the ruling above).
+
+### 1:13 AM ET — unit N check-in
+- **moved:** nothing since 11:21 PM. L1 ts/unit-n b9472235d0, L2 ts/unit-n-n4 29cf959c75 (both have main 3298335813 merged). Read your 11:50 PM ruling: L1 carries no re-stamp.
+- **running:** nothing of mine; bigjob.lock free from my side. load1 2.3.
+- **next:** when main moves with the 3d8cfced re-stamp, merge main into L1, tier 1, push, rerun `bin/vs build --jobs 4 --link /var/tmp/ts-numbers/un/work/p1` (nohup, VS_AOT_JOBS=1, under bigjob.lock), then the ledger tests, then ask you to land L1. Then the same for L2.
+- **blocked:** on the re-stamp reaching main (your landing in flight). No action needed from you beyond that.
