@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/eo-walk-top
+source src/vs/analyzer.vs
+span sha256:a4fc4b6dfb926667b8d8103ebc0d0349953f76418f1ce8a4d0d4967a7f5c5ce0 322
+module fn fn.wasm sha256:a9dc35a77f453f7b540f52063437b7d404d66178a712cf1361bcf700292ee8f7 1817 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/eo-cand-let?"
+leaf fn 2 "vs.analyzer/eo-bound-names"
+leaf fn 3 "vs.analyzer/eo-walk-form"
+leaf fn 4 "vs.analyzer/eo-trace-on"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "values-equal"
+leaf fn 8 "VS_OWN_TRACE"
+leaf fn 9 "System/getenv"
+leaf fn 10 "1"
+leaf fn 11 "reset!"
+leaf fn 12 "constructor seen in "
+leaf fn 13 "vs.analyzer/f1-top-name"
+leaf fn 14 "str"
+leaf fn 15 "VS_OWN_TRACE "
+leaf fn 16 "println"
+inline vs.analyzer/eo-trace!
+inline vs.analyzer/eo-trace?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

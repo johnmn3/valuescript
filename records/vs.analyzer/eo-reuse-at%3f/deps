@@ -1,0 +1,8 @@
+=
+nil?
+nth
+str
+vs.analyzer/eo-kind-find
+vs.analyzer/eo-on?
+vs.analyzer/eo-sum-find
+vs.macros/defn-core

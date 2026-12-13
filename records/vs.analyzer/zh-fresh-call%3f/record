@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/zh-fresh-call?
+source src/vs/analyzer.vs
+span sha256:997d6b6eabefd9f135f8132beb77bd41d1fd4c47e2282ae1725b88bd824d3d53 570
+module fn fn.wasm sha256:8c4cf1a5e4b75eb9f9730c1bbf840b2d95d39cb82cd401add3925216a481b81f 2314 kind=1
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_OWN"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "--vs-redef/"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 13 "vs.analyzer/f1-qname"
+leaf fn 14 "vs.analyzer/eo-fresh-result?"
+inline vs.analyzer/eo-on?
+inline vs.analyzer/f1-local?
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

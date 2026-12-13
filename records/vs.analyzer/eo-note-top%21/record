@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-note-top!
 source src/vs/analyzer.vs
 span sha256:75d9bb644460b4b9078b809692b145256b29900a6325545a22c2b152ae7f189a 958
-module fn fn.wasm sha256:c85278ddd87488c4070559459b9b628413efa7f3e90d0f9fe96516e353caf456 3403 kind=1
+module fn fn.wasm sha256:c43dbd0eb0b9f473608806edfdf32491798142950fe8c1e066bee0ef93ea236a 3754 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -18,13 +18,14 @@ leaf fn 11 "reset!"
 leaf fn 12 "vs.core/rt-vec-lit"
 leaf fn 13 "vs.analyzer/eo-table-push!"
 leaf fn 14 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 15 "vs.analyzer/f1-meta-rebind?"
-leaf fn 16 "dyn"
-leaf fn 17 "vs.analyzer/eo-arities-at"
-leaf fn 18 "vs.analyzer/eo-note-arities!"
-leaf fn 19 "vs.core/rt-drop-own"
-leaf fn 20 "def"
-leaf fn 21 "vs.analyzer/eo-note-def!"
+leaf fn 15 "vs.analyzer/eo-meta-mark"
+leaf fn 16 "vs.analyzer/f1-meta-rebind?"
+leaf fn 17 "dyn"
+leaf fn 18 "vs.analyzer/eo-arities-at"
+leaf fn 19 "vs.analyzer/eo-note-arities!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "def"
+leaf fn 22 "vs.analyzer/eo-note-def!"
 inline vs.analyzer/eo-note-flags!
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,3 +1,5 @@
+nil?
+vs.analyzer/eo-meta-mark
 vs.analyzer/eo-table-push!
 vs.analyzer/f1-meta-rebind?
 vs.analyzer/reader-symbol-meta-form

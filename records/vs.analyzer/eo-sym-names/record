@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/eo-sym-names
+source src/vs/analyzer.vs
+span sha256:8e34d1f53a4c90cd8ca46315bba649b3c3012d409f6932c1758cf7b5f5a3142e 574
+module fn fn.wasm sha256:1e59a9f8789a998691a140d4a800e2d504c943292c09cfe1524adc04ae885ab7 2699 kind=1
+leaf fn 0 "conj"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/eo-sym-names"
+leaf fn 6 "vs.analyzer/form-set?"
+inline vs.analyzer/eo-bare-sym-name
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,14 +1,16 @@
 vs-record 1
 name vs.analyzer/eo-kind-find
 source src/vs/analyzer.vs
-span sha256:a3c9423d137ea39826d43370284ac882ba5177be9d11e6811b346b2a2587d92e 522
-module fn fn.wasm sha256:3ffa69f2fd9b492a6140e52e3f37ff1e14573bfd969b9f9b88b252efeb022b01 1136 kind=1
+span sha256:79329e2bdbfb9e73d7e47c7401420688b9a69242a7889f40b8f7ad99a3270de3 588
+module fn fn.wasm sha256:eea2d6992ba0e90bf9228d729d2edbdce7efa9afbab2161d8c289a734fa2c1e6 1369 kind=1
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "nth"
 leaf fn 4 "count"
 leaf fn 5 "values-equal"
+leaf fn 6 "pure"
+leaf fn 7 "impure"
 inline vs.analyzer/eo-bucket
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/eo-pattern-names
+source src/vs/analyzer.vs
+span sha256:40aac0416d1df51c39dc52aeeac07e0ae59099a7371ef02a4619a68636c98804 382
+module fn fn.wasm sha256:c9157ae15255feeee7ecd1aa7d507faffe2a0e8716dd87ce94a4eec5789b312e 1574 kind=1
+leaf fn 0 "conj"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/eo-pattern-names"
+inline vs.analyzer/eo-bare-sym-name
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
