@@ -242,6 +242,9 @@ no `grant|caps|capabilit` hit).
 
 - **G1 — the tree gates skip records.** `check-caps-drift.vs:59` and `check-build-lock.vs:49`:
   `skip-dirs #{"records" ".git" "node_modules"}`. The 21,041 record modules (10,860 `fn.wasm`) are never proven.
+  **Closed on `ts/release-g1g3`:** both gates search `records/`; `check-caps-drift` proves it in RECORDS MODE
+  (`--records <tree>`, and tree mode when a `records/` is there) with `vs.toolchain.release/records-findings`, and
+  `scripts/check-tier1` runs `bin/vs release check --caps` (`release-check-caps`).
 - **G2 — import proof is blind on records.** A census of every record module's import section (14:15 ET, a 40-line
   reader over `records/**.wasm`): the only import modules are `l` (235,985), `u` (226,624), `r` (194,835), `h`
   (148,893), `k` (43,113), `env` (21,041). **Zero** `wasi_snapshot_preview1`, `wasi:*` or `vs.host` imports. A record
@@ -252,6 +255,9 @@ no `grant|caps|capabilit` hit).
   Layer 2 proves `{}` for every record — anything is "within budget".
 - **G3 — `l` is not in `link-modules`** (`build_proof.vs:124–129`), so `prove-module!` on a record would refuse it as
   UNKNOWN rather than say anything useful (read from code; NOT VERIFIED by running the tool on a record).
+  **Closed on `ts/release-g1g3`** (VERIFIED 2026-12-13 on a record's `fn.wasm`: 83 unknown imports, all `l/*`, before):
+  `"l"` is in `link-modules`, and `release.vs`'s `module-caps` sends every import through `classify-import` (the
+  `leaf-modules` bypass is gone).
 - **G4 — the VS leg has no per-library constraint.** Its inferred set is the runtime baseline (`vs-lib.vs:78–84`), so a
   "pure" VS library is allowed filesystem, environment and random by construction.
 - **G5 — dynamic reach.** Records name `resolve` (13), `alter-var-root` (8), `eval` / `find-var` / `intern` /

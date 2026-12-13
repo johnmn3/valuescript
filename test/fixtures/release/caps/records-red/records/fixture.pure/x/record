@@ -1,0 +1,3 @@
+vs-record 1
+name fixture.pure/x
+leaf fn 0 "System/loadLibrary"

@@ -8,7 +8,10 @@
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.release :as rel]
             [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as sha]))
+
+(b/init-bytes!)
 
 (defn- thrown [f] (try (f) nil (catch Exception e e)))
 (defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
@@ -216,3 +219,52 @@
                (get (rel/fold base [d1 d2 d3]) rel/meta-manifest)))))
     (testing "fold of no deltas is the base"
       (is (= base (rel/fold base []))))))
+
+;; ── G1 (docs/release-model-PLAN.md §11.2): the record proof the tree gates run in records mode ─────────────────────────
+
+(defn- imports-module
+  "a minimal wasm module whose import section holds one func import per [module name] (names under 100 bytes, at most
+   eight imports: the lengths are one byte)"
+  [imps]
+  (let [ent (fn [[m n]] (b/join-bytes [(b/byte-str (count m)) m (b/byte-str (count n)) n (b/byte-str 0) (b/byte-str 0)]))
+        content (b/join-bytes (vec (cons (b/byte-str (count imps)) (map ent imps))))]
+    (b/join-bytes [(b/byte-str 0) "asm" (b/byte-str 1) (b/byte-str 0) (b/byte-str 0) (b/byte-str 0)
+                   (b/byte-str 2) (b/byte-str (count content)) content])))
+
+(defn- with-module [ents nm imps] (assoc ents (str "records/" nm "/fn.wasm") (imports-module imps)))
+
+(def abi-imports [["l" "aget"] ["u" "d0"] ["h" "c0"] ["r" "bi"] ["k" "vc"] ["env" "memory"]])
+
+(deftest records-mode-green
+  (testing "the base image's records, every one within its library's caps, no finding"
+    (is (= {:checked 3 :red []} (rel/records-findings bundle (dissoc base-ents "META-INF/vs/image.manifest")))))
+  (testing "a record module importing only the record ABI's modules (l u h r k env) is classified, not refused"
+    (is (= {:checked 3 :red []} (rel/records-findings bundle (with-module (dissoc base-ents "META-INF/vs/image.manifest")
+                                                                          "fixture.pure/g" abi-imports))))))
+
+(deftest records-mode-red
+  (let [ents (-> (dissoc base-ents "META-INF/vs/image.manifest")
+                 (merge (rec-ents "fixture.pure/g" ["System/getenv"] ["System/getenv"])   ; pure -> environment, and f calls g
+                        (rec-ents "fixture.pure/x" ["System/loadLibrary"] [])             ; a host name no table maps
+                        (rec-ents "fixture.pure/y" ["resolve"] ["resolve"])               ; dynamic, in a library that is not
+                        (rec-ents "elsewhere.ns/z" [] [])                                 ; owned by no library
+                        (rec-ents "fixture.pure/m" [] []))
+                 (with-module "fixture.pure/m" [["l" "aget"] ["zz" "y"]]))              ; a module import no table names
+        f (rel/records-findings bundle ents)
+        all (str/join "\n" (:red f))]
+    (testing "every finding is listed, not the first: 6 records read, 6 findings"
+      (is (= 7 (:checked f)))
+      (is (= 6 (count (:red f)))))
+    (testing "an unknown module import is refused, naming the record and the import"
+      (is (has-sub all "CAP REFUSED: record fixture.pure/m")) (is (has-sub all "imports zz/y")))
+    (testing "an unmapped host-bound name is refused, never passed"
+      (is (has-sub all "record fixture.pure/x names host-bound System/loadLibrary")))
+    (testing "a reach outside the library's caps names the record, library, capability and path"
+      (is (has-sub all "record fixture.pure/g (library fixture/pure) reaches wasi:cli/environment outside its caps; path fixture.pure/g -> System/getenv"))
+      (is (has-sub all "record fixture.pure/f (library fixture/pure) reaches wasi:cli/environment outside its caps; path fixture.pure/f -> fixture.pure/g -> System/getenv")))
+    (testing "a dynamic Var reach in a library that is not :dynamic, and a namespace no library owns"
+      (is (has-sub all "record fixture.pure/y (library fixture/pure) names resolve, a dynamic Var reach"))
+      (is (has-sub all "record elsewhere.ns/z: its namespace elsewhere.ns is owned by no library")))
+    (testing "verdict, which refuses at the first finding, still refuses with the first of them"
+      (is (has-sub (ex-message (thrown #(rel/verdict bundle (rel/image-records ents) ["fixture.pure/f" "fixture.pure/g"])))
+                   "CAP REFUSED: record fixture.pure/f (library fixture/pure) reaches wasi:cli/environment")))))

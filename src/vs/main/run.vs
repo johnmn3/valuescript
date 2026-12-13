@@ -1135,7 +1135,7 @@
                          (not= 0 (release-run! ctx ["refreeze-again" r st h])) 1
                          :else (release-run! ctx ["refreeze-commit" r st h])))))
       "base" (if a1 (release-run! ctx ["base" r a1 st]) (do (b/errln! ctx "vs: release base <a.b.c>") 1))
-      "check" (release-run! ctx ["check" r])
+      "check" (release-run! ctx (if (= a1 "--caps") ["check" r "--caps"] ["check" r]))
       "status" (release-run! ctx ["status" r (release-cache ctx)])
       ;; the landing's mark: deltas 1…n are in this pair (default: the tree's shipped pair)
       "pair" (release-run! ctx ["pair" r (or a1 (b/file-sha ctx (b/artifact ctx)))])

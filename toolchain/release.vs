@@ -6,8 +6,10 @@
                                       -> {ns {:caps #{…} :dynamic bool :records n}} plus :refused rows; prints counts
      bootstrap-caps <tree>            the census written as <tree>/release/caps/<ns>.caps.edn, one library per namespace
                                       (refused when any record names an unknown host function); before the first base
-     check <tree>                     <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
-                                      (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK
+     check <tree> [--caps]            <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
+                                      (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK.
+                                      --caps adds the record proof over <tree>/records/** (every record's reach against
+                                      its library's caps, every finding listed; PLAN §11.3 Layer 2R) — scripts/check-tier1
      put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
      base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
                                       against the caps bundle, put, and RELEASE.edn written (refused when one exists)
@@ -188,7 +190,7 @@
                   " · read " (- t1 t0) " ms · direct " (- t2 t1) " ms · reach " (- t3 t2) " ms"))
     0))
 
-(defn- check! [tree]
+(defn- check! [tree caps?]
   (let [m (read-manifest tree) bundle (rel/check-bundle! (read-bundle tree))]
     (when (nil? m) (throw (ex-info (str "REFUSED: no " (manifest-path tree)) {})))
     (rel/check-manifest m)
@@ -196,7 +198,19 @@
       (throw (ex-info "REFUSED: release/caps/ does not match RELEASE.edn :caps (a caps change needs a cut with a :cap-changes row)" {})))
     (println (str "RELEASE-CHECK: OK " (:version m) " · base " (rel/sha16 (get-in m [:base :sha256])) " · chain "
                   (count (:chain m)) " · caps libraries " (count bundle)))
-    0))
+    (if-not caps?
+      0
+      (let [t0 (now)
+            ents (tree-entries tree "records")
+            f (when (seq ents) (rel/records-findings bundle ents))]
+        (cond
+          (nil? f) (do (println "RELEASE-CHECK-CAPS: SKIPPED no records/ in this tree (a sparse checkout proves nothing here)") 0)
+          (seq (:red f)) (do (doseq [l (:red f)] (println l))
+                             (println (str "RELEASE-CHECK-CAPS: FAILED " (count (:red f)) " finding(s) over " (:checked f) " records"))
+                             1)
+          :else (do (println (str "RELEASE-CHECK-CAPS: OK " (:checked f) " records within their libraries' caps (" (count bundle)
+                                  " libraries) · " (- (now) t0) " ms"))
+                    0))))))
 
 (defn- base! [tree version store]
   (when (read-manifest tree) (throw (ex-info "REFUSED: RELEASE.edn exists; a new base is a refreeze" {})))
@@ -602,7 +616,8 @@
     (cond
       (and (= v "census") (= 2 (count r))) (apply census! r)
       (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
-      (and (= v "check") (= 1 (count r))) (check! (r 0))
+      (and (= v "check") (= 1 (count r))) (check! (r 0) false)
+      (and (= v "check") (= 2 (count r)) (= (r 1) "--caps")) (check! (r 0) true)
       (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
@@ -617,7 +632,7 @@
       (and (= v "delta-modules") (= 4 (count r))) (apply delta-modules! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       (and (= v "pair") (= 2 (count r))) (apply pair! r)
-      :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
+      :else (do (println "usage: release census|check [--caps]|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
                   (catch Exception e (println (str "RELEASE FAIL: " (ex-message e))) 1)))
