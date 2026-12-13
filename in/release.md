@@ -257,3 +257,52 @@ Base: land-next edaa00d6ad. Each step `git merge --no-ff origin/<branch>`, in th
 10–12. ts/unit-1 88bf7ccb9f, ts/unit-7 f04372b02c, ts/unit-2 d2d74d919c — clean (virtual).
 Local state: trial/collate-1314 at 0378d0a (steps 1–5 committed); step 6 is resolved in the index but uncommitted, because the pre-commit tier1 --caps fails. Virtual chain: refs/scratch/collate-virtual 26f7379.
 Blocker: `bin/vs release check --caps` runs out of slab memory at 22,436 records (peak 2.10 GB) and passes at 19,441 (1.92 GB). Fix: ts-numbers is splitting the proof per library group in g1g3. When it lands I'll re-collate onto it and run full tier1, with --caps under bigjob.lock.
+
+## ds-lanes — 16:05 ET
+
+**1. The 90 ms first `-e` is real, not load. Producer found, fixed on release/install-path @ d9a9e4970b (pushed, ls-remote verified).**
+
+State chosen: vs-first-run-native.md:179's "first -e" is the first `vs -e` after the install is prepared and hydrated; its gate (≤ 50 ms) is stated on the SECOND (#2, :202). A fresh process each, a never-seen `(+ N (* N 2))` each, tree 3298335813 (main), the c3 cache after a full hydrate under flock (15:22–15:37 ET: verify 561.9 s, the install's prepare REPL step 234 s inside it; wall ≈ 15 min, borderline to the 900 s cap). The real first `-e` after that hydrate: **190 ms** (load1 2.64), the second **349 ms** (the replacement evaluator still building), the third on **17 ms**. 20 more samples of the same post-hydrate state (delta.forms rewritten, which is what hydrate does; load1 checked < 4 before each):
+
+| # | load1 | first -e after hydrate (ms) |
+|---|-------|-----|
+| 1 | 2.63 | 137 |
+| 2 | 2.63 | 134 |
+| 3 | 2.63 | 133 |
+| 4 | 2.66 | 134 |
+| 5 | 2.66 | 132 |
+| 6 | 2.66 | 136 |
+| 7 | 2.61 | 136 |
+| 8 | 2.61 | 136 |
+| 9 | 2.56 | 134 |
+| 10 | 2.56 | 133 |
+| 11 | 2.56 | 133 |
+| 12 | 2.56 | 134 |
+| 13 | 2.59 | 133 |
+| 14 | 2.59 | 131 |
+| 15 | 2.59 | 140 |
+| 16 | 2.59 | 134 |
+| 17 | 2.59 | 134 |
+| 18 | 2.63 | 135 |
+| 19 | 2.63 | 139 |
+| 20 | 2.63 | 136 |
+
+**median 134 ms, p90 137 ms, min 131, max 140; load1 2.56–2.66.** A spread of 9 ms at steady load, and 190–349 ms on the real first and second: the cost is a state, not the load. A first -e on a fresh cache with no prepare at all: median 196.5 ms, p90 204 (20 samples, load1 2.35–3.05).
+
+**Cause (re-derived):** the -e snapshot dir is keyed by sha256(vs-e-snap-v2, tree, env, **stat of <cache>/vs/release/delta.forms**) (vs.c snap_key_deltas, :1392–1446). The install's prepare (vs.c prepare, once per unpacked pack) publishes the snapshot at the first launch — before `vs hydrate` runs — and hydrate then writes delta.forms (15:36:37 in this run; the prepared snap dir 8793… was built 15:22:36). The prepared snapshot is orphaned; the first -e after hydrate takes the packed interpreter ("-e: building this commit's fast evaluator in the background") and a new key (3d96…, 15:38:10) is built behind it. Discriminator: `touch delta.forms` alone turned a 17 ms -e into 135 ms and a third new snap dir; preparing again made it 17 ms. `vs upgrade` is not hit: vs.c prepares after its hydrate. Only a standalone `vs hydrate` (what 640a0ac84d's notice and the quickstart tell a fresh clone to run) is.
+
+**Fix** (src/vs/main/run.vs, hydrate-run): after a laid release, run the install's prepare step 1 (`bin/vs -e '(+ 1 2)'` under VS_E_SNAP_SYNC=1 VS_E_TIER=0), skipped under `vs upgrade`'s hydrate (VS_UPGRADE_HYDRATE) and VS_E_SNAP=0; its failure is a note, never a failed hydrate. Test test/vs/hydrate_prepare_test.vs: **RED 2 passed, 3 failed** (stub plan nil), **GREEN 5 passed, 0 failed**; release_pull_test 15/0. `bb lint`: kondo errors 20 / warnings 37, output identical to main's. **Re-measured** (touch delta.forms, then exactly the fixed hydrate's re-prepare command, then the first -e; 8 samples, load1 3.55–3.83): re-prepare 0.66–1.0 s, **first -e 17–19 ms, median 18 ms**, vs 134 ms. Not done end to end: run.vs is front source, so a landing needs the front seed re-minted and a pack re-pinned by the integrator; I measured the fixed command, not a rebuilt front's hydrate.
+
+**2. Merge, local, no push** (fresh worktree off origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003, /workspace/accept/merged): ts/release-install-objs d9165943c7 → 8eb9f5e5cc; 1brc-release-prep 0abefb85db → 5c789c23ef0cdfa7a353c1efa49ad3a58b0b768f; release/install-path ac12e06949 → **3812f11bb03b51ead02b0021a687591fecc01db6**. No conflicts, no manual edits (it does not include d9a9e4970b above).
+Acceptance on it, NO hydrate (the tool's new `--steps 2,5b`, release/accept @ e74e23396b: 87 passed 0 failed, red 81/6 first):
+```
+| step                                                         | time   | target          | verdict |
+|--------------------------------------------------------------|--------|-----------------|---------|
+| 2 first vs -e '(+ 1 2)' after prepare, no hydrate            | 5.4 s  | <= 50 ms        | FAIL    |
+| 5a vs-install greet-app (PREBUILT installer, not built here) | 178 ms | no target found | PASS    |
+| 5b run greet-app, PATH without cc/gcc/clang                  | 25 ms  | no target found | PASS    |
+ACCEPT: 2/3 PASS
+```
+**Check 2 is blocked, not slow:** `bin/vs -e '(+ 1 2)'` in the merged tree exits 69 — "the native engine … is STALE: src/engine/aot/vs.c changed since the engine was built … the pinned engine is also stale for this tree (the pin is older than these engine sources)". 1brc's vs.c commits (5b458ad778, 640a0ac84d) are newer than the pinned pack; the merged tree needs a re-pinned engine pack before any native -e runs. I did not build one. **Check 5b PASS, 25 ms, no cc on PATH** (8 PATH dirs, cc/gcc/clang proven absent by `command -v` before the run; output Hello, VS!) — on a PREBUILT installer, /workspace/ts-types/objs-install/out/greet-app: bin/ files dated Dec 10 20:21, directory laid Dec 13 13:11, made from a main-state tree (ts-types/vs @ 3298335813a, which has no install_objs.vs); NOT built from the merged tree and not proven to come from d9165943c7. It ships toolchain/aot/prebuilt/d76935b9…/linux-x86_64/module.so, which is why it needs no cc. No installer was built here, so no flock for it; the hydrate was under flock.
+
+**Provenance** — trees: main 3298335813ad (fresh worktrees /workspace/accept/mainwt, /workspace/accept/merged); fix tree /workspace/inst/vs @ d9a9e4970b; wasmtime 45.0.1, clojure 1.12.6.1673, babashka v1.13.226, git 2.47.3; load1 read from /proc/loadavg before every sample; scratch under /workspace/accept; disk 12 GB free before the runs. Earlier tool run (cap 180, hydrate 900): 2/6 PASS, hydrate cap-killed at 62/65; this hydrate finished (flock waited ≈ 25 min behind the Mac pack job).
