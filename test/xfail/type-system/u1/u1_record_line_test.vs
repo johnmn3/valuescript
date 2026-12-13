@@ -31,7 +31,16 @@
   (let [plain (str base "layout 7\n" "minter abc\n")
         typed (with-type "[:fn [[] :long]]")]
     (is (nil? (:type (rec/read-record plain))))
-    (is (= (dissoc (rec/read-record typed) :type) (rec/read-record plain)))))
+    ;; :raw is the text itself and :lt a fresh atom per read (atoms compare by identity): every other key is equal
+    (is (= (dissoc (rec/read-record typed) :type :raw :lt) (dissoc (rec/read-record plain) :raw :lt)))
+    ;; and the texts differ by exactly the one type line (C's ruling, 11:20 PM ET 2026-12-12)
+    (let [rt (:raw (rec/read-record typed))
+          rp (:raw (rec/read-record plain))
+          tl (str (rec/type-line "[:fn [[] :long]]") "
+")]
+      (is (= 1 (count (re-seq #"(?m)^type " rt))))
+      (is (= rp (str/replace-first rt tl "")))
+      (is (= (+ (count rp) (count tl)) (count rt))))))
 
 (deftest an-unknown-version-reads-as-no-type
   (is (nil? (:type (rec/read-record (str base "type 2 [:fn [[] :long]]\n" "layout 7\n"))))))
