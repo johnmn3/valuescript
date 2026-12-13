@@ -68,6 +68,24 @@
     (is (contains? (:caps (get proto "u4l.proto/any-op")) "wasi:http/outgoing-handler"))
     (is (contains? (:caps (get proto "u4l.proto/any-op")) "wasi:filesystem/types"))))
 
+(def src-cmp
+  (str "(ns u4l.cmp)\n"
+       "(defn rd-cmp [a b] (slurp \"x\") 0)\n"
+       "(defn m1 [] (sorted-map-by (fn [a b] (slurp \"x\") 0) 1 2))\n"
+       "(defn m2 [] (sorted-map-by rd-cmp 1 2))\n"
+       "(defn s1 [] (sorted-set-by rd-cmp 1))\n"
+       "(defn m0 [] (sorted-map-by compare 1 2))\n"))
+
+(def cmp (:rows (an/caps-compile-check src-cmp {})))
+
+(deftest a-comparator-is-a-reach
+  (testing "a comparator handed to sorted-map-by or sorted-set-by adds its row where it is handed over (U4 §3.2 item 5)"
+    (is (contains? (:caps (get cmp "u4l.cmp/m1")) "wasi:filesystem/types"))
+    (is (contains? (:caps (get cmp "u4l.cmp/m2")) "wasi:filesystem/types"))
+    (is (contains? (:caps (get cmp "u4l.cmp/s1")) "wasi:filesystem/types")))
+  (testing "a pure comparator adds nothing"
+    (is (= #{} (:caps (get cmp "u4l.cmp/m0"))))))
+
 ;; ── TS-U4.2: rows in records (G1) ────────────────────────────────────────────────────────────────────────────────────
 
 (deftest rows-are-in-records

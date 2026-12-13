@@ -9748,7 +9748,7 @@
 
 ;; ── one arity, and a definition's fixed point ──
 (defn eo-top-entry [q nfix rest?]   ;; no summary could be read: the unknown callee's (§2.2)
-  [q nfix rest? 64 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 2)) m)) "shared"])
+  [q nfix rest? 64 [] 0 (loop [i 0 m []] (if (< i nfix) (recur (+ i 1) (conj m 2)) m)) "shared" []])
 (defn eo-classes-note! []   ;; the watched definition's let / loop bindings, classed; two classes for a name are shared
   (let [bs (deref eo-binds)]
     (loop [i 0 out (deref eo-watch-out)]
@@ -10229,7 +10229,7 @@
                       (let [c (nth cs k)]
                         (recur (+ k 1) (if (if (string-starts-with? c "r:") (eo-has? lab 128) (eo-has? lab 256)) out (conj out c))))
                       out))]
-        [nil 0 false (bit-and lab 127) cells (deref eo-lat) [] (eo-result-text res)]))))
+        [nil 0 false (bit-and lab 127) cells (deref eo-lat) [] (eo-result-text res) (deref eo-capv)]))))
 (defn eo-effect-of-form [form]   ;; the row of evaluating one form in namespace user, free symbols unknown
   (get (eo-ent-summary (eo-form-entry form nil [] true)) :effect))
 (defn eo-purity-of-form [form] (eo-purity (eo-effect-of-form form)))

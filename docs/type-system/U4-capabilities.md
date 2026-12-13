@@ -737,8 +737,8 @@ stays red until unit 1's record channel exists.
 - The compile's copy of the table is the generated CAPS-LABELS block (analyzer.vs requires nothing). `toolchain/caps-table.vs
   write` fills it, and `check` and the deftest `the-compile-label-block-is-the-table` (u4_labels 400/0, 1:33 AM ET, bin/vs test)
   hold it to `vs.toolchain.caps/compile-label-text`. The block's rows are sorted, and a constraint keyword is written as text.
-- The 9th entry field (`eo-capv`) is set where `eo-frame-run` builds an entry. Entries built by `eo-top-entry` (the fuel-out path)
-  and `eo-form-entry` carry no 9th field, so a caller reading them gets no caps from them.
+- The 9th entry field (`eo-capv`) is set where `eo-frame-run` and `eo-form-entry` build an entry. `eo-top-entry` (the fuel-out path) carries `[]`: an unread callee adds no capability, it is `any` (item 4). An entry read back from a record's lines has eight fields; both readers of the ninth treat a short entry as `[]`.
+- Comparators (item 5): no code was written. A comparator handed to `sorted-map-by` is read as unit 3's latent row of the callee instantiated at the call, if the callee's summary is read; whether that carries the comparator's caps is MEASURED by the new xfail deftest `a-comparator-is-a-reach` on the pair, and the charge is written only if it does not. The `-equiv`/`-hash` charge needs unit 1's types and is not written.
 - The section's new maps use `vs.core/rt-passoc` and a `(keyword "alloc")`, the member-code trap's cure, as U3's change did.
 - A core callee (println, slurp as a core fn) gets no caps from its summary until unit 1's corpus table exists; the direct
   host-named leaf does. The deftype `-equiv` / `-hash` charge and the comparator charge (sorted-map-by) are NOT written.
