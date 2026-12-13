@@ -995,3 +995,11 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **running:** nothing of mine. No trial merge: main hasn't moved and no landing branch from today is on origin.
 - **next:** rebase/merge L1 onto main, tier 1, push, rerun the pair the moment out/all says main moved; then the ledger tests and ask you to land L1.
 - **blocked:** on your landing to main (in flight).
+
+### 11:48 AM ET — release G1/G3 check-in
+- **moved:** nothing pushed yet. Branch ts/release-g1g3 is a local worktree at /workspace/ts-numbers/rel off origin/main 3298335813 (main has not moved). Edits made, not yet committed: G3 (`"l"` in build_proof.vs link-modules; the leaf-modules bypass in release.vs module-caps removed), G1 (check-caps-drift.vs and check-build-lock.vs records mode; `release check --caps` in toolchain/release.vs and the front's release-run; one line plus the CHECKS entry in scripts/check-tier1), and tests (release_test.vs, build_drift_test.vs, fixtures records-green and records-red).
+- **measured:** G3 defect re-derived at main: prove-module! on a real record's fn.wasm (eve.host/defcore) throws "unknown import(s): l/aget, l/aset, …" (83 unknown, all l/*). release_test.vs 56 passed 0 failed; build_drift_test.vs 107 passed 0 failed (under bin/vs run; the harness's default 60 s timeout kills its cold compile, rerunning with VS_TEST_TIMEOUT=600).
+- **running:** one bin/vs test (VS_AOT_JOBS=1, no bigjob.lock). Next: run the compiled tools over fixtures and over a real records tree, tier 1, commit through the hook, push.
+- **blocked:** nothing. Note for landing: toolchain/release.vs and src/vs/main/run.vs changed, so the release tool pin (toolchain/release.pin) and the front seed need the landing's re-pin/re-seed before `bin/vs release check --caps` runs the record proof; until then the pinned tool runs plain `check`.
+- **ready to land:** no.
+
