@@ -5,7 +5,7 @@ span sha256:fca05f3674d406325d1f8b13b1def7f63588f25be05e85123e206abc923f6a10 104
 module fn fn.wasm sha256:a9a02550ab71d15ed203093de0a2cefc04685485b0c09b4f1021b15ebba2d392 899 kind=1
 module clo-f176a425491344e1 clo-f176a425491344e1.wasm sha256:2e256ab68a87320022a3a8c42f4b0a5fd50c1c50057b8dc7524689ba15e7c8f4 577 kind=1 cid=clo-f176a425491344e1 capc=0 argc=2
 module clo-19f3219a38af21de clo-19f3219a38af21de.wasm sha256:9aa1062b76e68bb66e96383a4ab6dcfab263793438333c2469ab692733160c29 418 kind=1 cid=clo-19f3219a38af21de capc=1 argc=2
-module clo-517541c0b653aa69 clo-517541c0b653aa69.wasm sha256:f2e190eb3f84527d3b4fd31bf9ea82be7d5a2a65bc424c966e206b2bc2d33edb 958 kind=1 cid=clo-517541c0b653aa69 capc=0 argc=2
+module clo-517541c0b653aa69 clo-517541c0b653aa69.wasm sha256:efaa2a544c8fc30bc3dde74c39b0ec868dc7e6969d161b9e5e524080491cea70 982 kind=1 cid=clo-517541c0b653aa69 capc=0 argc=2
 leaf fn 0 "vs.core/rt-var-find"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 " vs-pm-cpr"
@@ -30,18 +30,19 @@ leaf clo-f176a425491344e1 5 "vs.core/prog-h-pm-call"
 leaf clo-19f3219a38af21de 0 "vs.core/rt-var-find"
 leaf clo-19f3219a38af21de 1 "vs.core/prog-h-mm-methods"
 leaf clo-19f3219a38af21de 2 "vs.core/prog-h-pm-key"
-leaf clo-517541c0b653aa69 0 "vs.core/prog-h-pr-join"
-leaf clo-517541c0b653aa69 1 "vs.core/rt-nil?"
-leaf clo-517541c0b653aa69 2 "java.lang.NullPointerException"
-leaf clo-517541c0b653aa69 3 "Cannot invoke \"java.io.Writer.write(String)\" because \"w\" is null"
-leaf clo-517541c0b653aa69 4 "vs.core/prog-h-throwable"
-leaf clo-517541c0b653aa69 5 "throw-error"
-leaf clo-517541c0b653aa69 6 " vs-pm-write"
-leaf clo-517541c0b653aa69 7 "vs.core/rt-var-find"
-leaf clo-517541c0b653aa69 8 "java.lang.IllegalArgumentException"
-leaf clo-517541c0b653aa69 9 "print-method: the writer is no java.io.Writer"
-leaf clo-517541c0b653aa69 10 "vs.core/rt-call2"
-leaf clo-517541c0b653aa69 11 "vs.core/rt-nil"
+leaf clo-517541c0b653aa69 0 "vs.core/rt-vec-lit"
+leaf clo-517541c0b653aa69 1 "vs.core/prog-h-pr-join"
+leaf clo-517541c0b653aa69 2 "vs.core/rt-nil?"
+leaf clo-517541c0b653aa69 3 "java.lang.NullPointerException"
+leaf clo-517541c0b653aa69 4 "Cannot invoke \"java.io.Writer.write(String)\" because \"w\" is null"
+leaf clo-517541c0b653aa69 5 "vs.core/prog-h-throwable"
+leaf clo-517541c0b653aa69 6 "throw-error"
+leaf clo-517541c0b653aa69 7 " vs-pm-write"
+leaf clo-517541c0b653aa69 8 "vs.core/rt-var-find"
+leaf clo-517541c0b653aa69 9 "java.lang.IllegalArgumentException"
+leaf clo-517541c0b653aa69 10 "print-method: the writer is no java.io.Writer"
+leaf clo-517541c0b653aa69 11 "vs.core/rt-call2"
+leaf clo-517541c0b653aa69 12 "vs.core/rt-nil"
 inline vs.core/prog-h-pm-write
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -2,17 +2,16 @@ vs-record 1
 name vs.core/prog--aset--&
 source src/vs/core.vs
 span sha256:ed84c90ed47b7e616d38940bf330ebec58eabb73c4c96955c3c1c28dd0cf2738 242
-module fn fn.wasm sha256:5080e1183b30796bef84da992aaf83be2dfaac45d136d0f15324a2f5659cc805 1464 kind=1
+module fn fn.wasm sha256:cd4e61aed008d8293c28f02621d521b4489c1415a6e4b88ca66bcf4cb0371af3 1359 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-aget-door"
-leaf fn 3 "vs.core/rt-same?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/rt-aget1"
-leaf fn 8 "vs.core/prog-h-aget-nil"
-leaf fn 9 "vs.core/prog--aset--3"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/rt-aget1"
+leaf fn 7 "vs.core/prog-h-aget-nil"
+leaf fn 8 "vs.core/prog--aset--3"
 inline vs.core/prog--aget--2
 layout value
-minter 220fc409133a12361552f4aa1d1f1e3e6fd8ae3810347ac4e30afde7f4a4348f cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
