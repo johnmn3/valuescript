@@ -100,13 +100,20 @@
 
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
-   file that is not .vs, a program that composes libraries in front of it, VS_RUN_SESSION=0): the caller runs it whole"
+   file that is not .vs, a program that composes libraries or a prelude in front of it, VS_RUN_SESSION=0): the caller
+   runs it whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
+   runtime (src/vs/kernel/wasm/vs1_clojure_test.vs, for a file that names clojure.test), carried data, eve's shapes.
+   THE SESSION's harvest and compile here read the file alone, so a served run of such a file lost them. MEASURED
+   before (2026-12-12 8:38-8:43 PM ET, pair 3d8cfced6b2864da): `vs run test/vs/c2_assoc3_test.vs` and a probe file
+   whose first deftest is (is (= 1 1)) each read `RUN-TRIP form 1 report-pass!` (exit 1) — report-pass! is the runtime's —
+   while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
+   2 passed."
   [ctx file workers args capture]
   (let [img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)]
     (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
                (fs/file? (b/path ctx img)) (fs/file? abs)
-               (empty? (:libs (b/compose ctx abs false))))
+               (let [cm (b/compose ctx abs false)] (and (empty? (:libs cm)) (nil? (:pre cm)))))
       (let [img (b/path ctx img)
             raw (or (fs/read-text abs) "")
             forms (ses/split-forms raw)
