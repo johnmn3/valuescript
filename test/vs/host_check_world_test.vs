@@ -1,3 +1,10 @@
+;; vs-test-timeout: 300
+;; Why (MEASURED 2026-12-13 ET, VS_AOT_JOBS=1): the seven deftests below run in 19 ms in-process. The time is the file's build (the
+;; namespaces it pulls in: vs.host, vs.host.roots, the carriers, vs.cap, the json codec): 104 s compile + native object on an
+;; empty VS_AOT_CACHE under `vs run`, 4.7 s warm. With the pinned native engine `vs test` passes it at the default bound, cold
+;; (66 s wall). On a box with no engine pack (no token: the fetch 404s and the runner falls back to the interpreter tier) it read
+;; FAIL(timeout 60s) twice (11:22, 11:25 AM ET). The marker raises this file's run bound only; the global stays 60 s and no
+;; assertion changed.
 (ns host-check-world-test
   "Phase 1 W1: vs.host/check-world! is fed by VS_HOST_OPS and takes the
    instantiation grant as an explicit argument so W4-D can call it
