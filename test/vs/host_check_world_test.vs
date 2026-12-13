@@ -50,6 +50,33 @@
           have (host/check-world! #{:timer} r #{:timer})]
       (is (contains? have "wasi:clocks/wall-clock")))))
 
+(deftest g9-the-world-check-is-not-opt-in
+  ;; release gate G9 (docs/release-model-PLAN.md §11.2): the program never calls startup! or check-world! here; its op
+  ;; families are checked against the bound Roots at the op (require-family!, the one door every op passes).
+  ;; Before (main 3298335813): require-family! read the announcement only, so :fetch passed an announced-but-ungranted run.
+  (try
+    (testing "Roots bound, no startup!: an announced family the grant does not hold is refused at its first op"
+      (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))
+      (reset! host/-served #{:fetch :timer})
+      (let [d (thrown-data (fn [] (host/require-family! :fetch)))]
+        (is (= "missing-grant" (:code d)))
+        (is (= "wasi:http/types" (:capability d))))
+      (is (re-find #"program requires :fetch \(wasi:http/types\)" (str (thrown-msg (fn [] (host/require-family! :fetch)))))))
+    (testing "a family the grant holds passes"
+      (is (nil? (host/require-family! :timer))))
+    (testing "a new grant is checked anew (the per-grant memo is keyed by the Roots bound)"
+      (roots/bind-roots! (roots/roots-from-grant {:http {:outgoing true}} :wasi))
+      (is (nil? (host/require-family! :fetch)))
+      (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))
+      (is (= "missing-grant" (:code (thrown-data (fn [] (host/require-family! :fetch)))))))
+    (testing "no Roots bound: the announcement decides, as before"
+      (roots/bind-roots! nil)
+      (is (nil? (host/require-family! :fetch)))
+      (is (= "not-served" (:code (thrown-data (fn [] (host/require-family! :kv)))))))
+    (finally
+      (roots/bind-roots! nil)
+      (reset! host/-served nil))))
+
 (deftest check-world-fails-when-the-grant-is-missing-a-capability
   (roots/bind-roots! nil)
   (let [msg (thrown-msg (fn [] (host/check-world! #{:fs} {:clock :system} #{})))
