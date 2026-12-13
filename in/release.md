@@ -384,3 +384,11 @@ After (greet-app2 built from cd03b2424a, check PASS): `:native {… :first-run "
 Fix at the producer: both :first-run entries are written by vs.toolchain.install-objs/first-run, decided by the :prebuilt row the manifest writes (row → prebuilt tier, no row → tier 2, the host's cc).
 Tests (VS_AOT_JOBS=1, VS_TEST_TIMEOUT=300): install_objs_test 21/0 (was 16), build_model_test 51/0, release_test 44/0, jar_consumer_caps_test 113/0.
 Not run red before the fix: the new test calls the new helper. The no-prebuilt case is covered by the helper test only; vs-install always ships the object today.
+
+## ds-lanes — 04:51 PM ET
+
+**release/g2-proof: test/vs/release_test.vs now passes cljfmt check — head 795e06eb39d3d982014ff39ee84a7a0267fd13f3** (pushed e521c95867..795e06eb39, ls-remote verified).
+- `cljfmt fix test/vs/release_test.vs` (cljfmt 0.16.6, as bb.edn's fmt task runs it) on that one file only: 172 lines changed, 172 removed, whitespace only (the file with spaces and newlines removed is identical before and after). No lint config touched.
+- `cljfmt check test/vs/release_test.vs`: "All source files formatted correctly", exit 0.
+- Test re-run (VS_ENGINE=wasmtime compile, then wasmtime run): 48 passed, 0 failed.
+- `bb lint`: "linting took 1017ms, errors: 20, warnings: 37" (kondo, same as main), then it stops at lint-kondo because main's kondo findings fail it, so bb lint itself never reaches fmt-check; the cljfmt result above is from running cljfmt check directly.
