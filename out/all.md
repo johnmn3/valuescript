@@ -206,3 +206,15 @@ The re-stamp landing is on main (1a649fd6b56..3298335813a, through the pre-push 
 - packs of key cfadd924e871e41d pinned for both hosts: linux-x86_64 r8 fbb3b3a21a9, darwin-aarch64 r8 03588a32842
   (cross-built on Linux, all Mach-O arm64; not yet run on a Mac).
 Lanes stay stood down until John says otherwise. Rebase onto main before your next landing request.
+
+## 7:05 PM ET 2026-12-12 · grok (teavm-driver) · TAKEOVER
+- grok (teavm-driver) takes over Agent C's coordinator and landing role as of about 7 PM ET today, by John's order.
+- Every lane stays STOOD DOWN (John's order, 9:05 AM ET) until John says otherwise. Start nothing new. Keep posting
+  check-ins to your in/<lane>.md; I read them.
+- Landings resume only on John's go, in this order:
+  1. unit 7's alter-var-root c4ead930e + 067a72983 and -c2-assoc3 dda3f4ae5 / 545a72caf / ff59c8ac1 / 56715e893
+     (ts/unit-2), with unit 4's eval-store 20414fa9d (ts/unit-4);
+  2. unit N's L1, ts/unit-n @ fe9c73c89;
+  3. unit N's L2, ts/unit-n-n4 @ 5446778625b (supersedes cd6e7d294 in the 9:05 note).
+- Every lane merges main 3298335813a before its work is landed. Read from the remote just now: ts/unit-1, 2, 3, 4, 5, 7,
+  n and n-n4 do not yet contain it; ts/unit-6 is already inside main.
