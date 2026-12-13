@@ -1112,6 +1112,27 @@
                   (do (b/errln! ctx (str "vs: release native: " cross " --cross-pack failed")) 1)
                   (release-run! ctx ["native-put" r st d xhost xs]))))))))))
 
+(defn hydrate-prepare-plan
+  "what `vs hydrate` runs after it lays a release, so the first `vs -e` is hot: the install's own prepare step 1 (vs.c
+   prepare: `-e (+ 1 2)` under VS_E_SNAP_SYNC=1 and VS_E_TIER=0) through this tree's bin/vs. The prepared -e snapshot's key
+   holds <cache>/vs/release/delta.forms (vs.c snap_key_deltas), which a hydrate rewrites, so the snapshot the first launch
+   prepared before it is orphaned and the first -e after the hydrate ran on the packed interpreter (MEASURED 2026-12-13 at
+   3298335813a: median 134 ms of 20 fresh processes, vs 18 ms with the evaluator prepared again). nil when `vs upgrade`
+   runs this hydrate (VS_UPGRADE_HYDRATE: vs.c prepares after it) or VS_E_SNAP=0 (no snapshot)."
+  [ctx]
+  (when-not (or (env ctx "VS_UPGRADE_HYDRATE") (= (env ctx "VS_E_SNAP") "0"))
+    {:argv [(str (:vsroot ctx) "/bin/vs") "-e" "(+ 1 2)"]
+     :env {"VS_E_SNAP_SYNC" "1" "VS_E_TIER" "0"}}))
+
+(defn- hydrate-prepare!
+  "runs hydrate-prepare-plan, saying so; a failure is a note, never a failed hydrate (the release is laid)"
+  [ctx]
+  (when-let [{:keys [argv env]} (hydrate-prepare-plan ctx)]
+    (b/errln! ctx "vs: preparing the -e evaluator for the release just laid ...")
+    (let [r (h/proc-run argv {:env env :in :null :out :null :err :null})]
+      (when-not (= 0 (:exit r))
+        (b/errln! ctx (str "vs: the -e evaluator was not prepared (exit " (:exit r) "); the first -e builds it"))))))
+
 (defn hydrate-run
   "`vs hydrate` (and `vs upgrade`'s second step, vs.c): the store pulled (VS_RELEASE_PULL=0 skips it), then the pinned
    release fetched, verified and laid out; a refusal moves nothing. The exit code."
@@ -1123,7 +1144,7 @@
                                              ;; this host's delta objects into the engine's prebuilt store (no compile)
                                              (when-let [[_ host] (aot-law ctx)] [(release-prebuilt ctx) host])))))]
     (if ok
-      0
+      (do (hydrate-prepare! ctx) 0)
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
 
 (defn release-run
