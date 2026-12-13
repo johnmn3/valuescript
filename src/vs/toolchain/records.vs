@@ -291,6 +291,18 @@
                 (let [[roles by] (flush roles by role run)] (recur (inc e) roles by ro [lb]))))
             (recur (inc e) roles by role run)))))))
 
+(defn type-line "TYPES AS FACTS (U1 §2.6): a definition's summary as its record line, syntax version 1" [text]
+  (cat* "type 1 " text))
+
+(defn- record-type
+  "the text of a record's `type 1` line at or after byte from, or nil: the line is written after the leaf and inline
+   lines (record-text), so the search starts past the leaves; a later syntax version (`type 2 …`) reads as no line"
+  [raw from]
+  (let [i (find-bytes raw "\ntype 1 " from)]
+    (when (>= i 0)
+      (let [s (+ i 8) e (find-bytes raw "\n" s)]
+        (subs raw s (if (< e 0) (count raw) e))))))
+
 (defn read-record
   "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw} — line by line by position:
    a leaf line (more than half of a record's lines) is only stepped over; the leaves are parsed when first asked for
@@ -300,7 +312,9 @@
   (let [n (count raw) lt (atom nil)]
     (loop [p 0 name nil source nil span nil order nil link nil layout nil mods [] l0 -1 l1 -1]
       (if (>= p n)
-        {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+        (let [r {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+              ty (record-type raw (if (< l1 0) 0 l1))]
+          (if (some? ty) (assoc r :type ty) r))
         (let [e (line-end raw p n) c (.charCodeAt raw p)]
           (cond
             (and (= c 108) (at? raw p "leaf ")) (recur (inc e) name source span order link layout mods (if (< l0 0) p l0) e)
@@ -1043,11 +1057,18 @@
         [ns _] (split-name (:name r))]
     (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0) (not= ns "_")) (cat* ns "/" h) (:name r))))
 
+(defn type-table
+  "[[name text] …]: every record of the tree at root with a type line, by name in byte order (all-defs' order)"
+  [root]
+  (into [] (keep (fn [[_ _ raw]] (let [r (read-record raw)] (when (some? (:type r)) [(:name r) (:type r)])))) (all-defs root)))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
-   drop-hc records too, and a link-flavored fn module refused -> 0"
-  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc]}]
+   drop-hc records too, and a link-flavored fn module refused -> 0; types: THE TYPE TABLE (U1 §2.6), one tag 11
+   entry per record of the tree with a type line, after the install entries — every record, not only the installed
+   ones, so a summary never depends on which records a session installed"
+  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
         [parts nrec nleaf nent ntpl lf]
@@ -1101,10 +1122,13 @@
     (when (seq lf)
       (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
                    "toolchain/eve-mint (loader flavor: invoke.d0-d3)")))
-    (let [out (b/join-bytes (conj parts (b/uleb 0)))]
+    (let [tt (if types (type-table root) [])
+          parts (reduce (fn [parts [nm t]] (into parts [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t])) parts tt)
+          out (b/join-bytes (conj parts (b/uleb 0)))]
       (write-bytes! outp out)
       (println (cat* "RECORDS-BUNDLE: " outp-label " " (str (count out)) " B · records " (str nrec) " · leaves " (str nleaf)
-                     " · entries " (str nent) (if templates (cat* " · templates " (str ntpl)) "")))
+                     " · entries " (str nent) (if templates (cat* " · templates " (str ntpl)) "")
+                     (if types (cat* " · types " (str (count tt))) "")))
       0)))
 
 ;; ── linkstream: THE BUILDER LINK's stream from the tree alone ───────────────────────────────────────────────────
@@ -1342,7 +1366,15 @@
       (let [i (if (< k n) (find-bytes s sep st) -1)]
         (if (< i 0) (conj out (subs s st len)) (recur (inc i) (inc k) (conj out (subs s st i))))))))
 
-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A"})
+(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "F"})
+
+(defn type-row-entry
+  "an F row's line (THE SESSION's `F <id> 0 0 0 0 0 <name> <text>`) -> [name text], or nil for any other line"
+  [l]
+  (let [f (split-max l 32 7)]
+    (when (and (= (count f) 8) (= (first f) "F"))
+      (let [x (nth f 7) i (index-of-byte x 32 0)]
+        (when (> i 0) [(subs x 0 i) (subs x (inc i))])))))
 
 (defn- parse-rows "records.py parse_rows: a session's rows, each split at its first seven spaces" [t]
   (into [] (keep (fn [l] (let [f (split-max l 32 7)] (when (and (>= (count f) 2) (contains? row-tags (first f))) f))))
@@ -1581,9 +1613,13 @@
                                               :ys (dissoc (:ys st) r0)))
                          (= tag "D") (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) (to-int (nth f 6))))
                          (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
+                         ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
+                         (and (= tag "F") (= (count f) 8))
+                         (let [x (nth f 7) i (index-of-byte x 32 0)]
+                           (if (> i 0) (assoc st :tys (assoc (:tys st) (subs x 0 i) (subs x (inc i)))) st))
                          :else st)))
-                   {:ys {} :js {} :kinfo (om) :req-end {} :cby {}} rows)
-        js (:js p1) cby (:cby p1)
+                   {:ys {} :js {} :kinfo (om) :req-end {} :cby {} :tys {}} rows)
+        js (:js p1) cby (:cby p1) tys (:tys p1)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -1702,7 +1738,7 @@
                                    units (get @late rid []))
                      ;; THE ORDER IN ITS FORM
                      grp (reduce (fn [o u]
-                                   (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (swap! u assoc :inline (get js (:r0 @u) []) :type (get tys (:name @u)))
                                    (let [first-i (first (idxs-of u))
                                          key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
                                      (om-add o key [first-i u])))
@@ -1892,7 +1928,7 @@
                        [(conj out role) (assoc seen role 0)])))
                  [[] {}] idxs)))
 
-(defn- record-text [name source span mods drop-hc inline seq]
+(defn- record-text [name source span mods drop-hc inline seq type]
   (let [offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
@@ -1905,6 +1941,7 @@
                         mods)
                    (mapcat (fn [m] (map-indexed (fn [k lb] (cat* "leaf " (:role m) " " (str k) " " (qbytes lb))) (:leaves m))) mods)
                    (map (fn [t] (cat* "inline " t)) (sort-strs (vec (set inline))))
+                   (when (some? type) [(type-line type)])   ;; inside record-digest: not a provenance line (U1 §2.6)
                    (when drop-hc ["link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
@@ -2009,7 +2046,7 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0))
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) (:type m0))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
@@ -2824,3 +2861,40 @@
       (println (cat* "KERNEL-RECORDS: " ns " " (str (count spans)) " defns + context · " root-label
                      (if (seq gone) (cat* " · removed " (str (count gone)) ": " (b/join-bytes (interpose " " gone))) "")))
       0)))
+
+;; ── TYPES AS FACTS: the coverage census (U1 §2.6, §5) ─────────────────────────────────────────────────────────────
+
+(defn- type-reason-head
+  "the head of an Any text's reason: [:any :eval] -> :eval, [:any [:no-summary \"x\"]] -> [:no-summary; nil for a typed text"
+  [t]
+  (when (starts? t "[:any ")
+    (let [x (subs t 6)
+          e (loop [i 0] (if (and (< i (count x)) (let [c (.charCodeAt x i)] (and (not= c 32) (not= c 93)))) (recur (inc i)) i))]
+      (subs x 0 e))))
+
+(defn types-census
+  "the records tool's `types` verb: RECORDS-TYPES: definitions <n> · typed <t> · any <a> · missing <m>, then one
+   RECORDS-TYPES-WHY <reason-head> <count> per Any reason (byte order) -> 1 when a record whose source is a corpus file
+   has no type line (closures, rest arms and kernel-port records carry none and are not counted), else 0;
+   corpus-only: count only the corpus files' records"
+  [vsdir root corpus-only]
+  (reset! vs-dir vsdir)
+  (let [corpus (set corpus-order)
+        st (reduce (fn [st [_ _ raw]]
+                     (let [r (read-record raw) nm (or (:name r) "") src (or (:source r) "")
+                           def? (and (not (contains? kernel-links (:link r))) (not (rest-arm? nm))
+                                     (< (find-bytes nm "/clo-" 0) 0) (not (starts? src "src/vs/kernel/")))
+                           in? (contains? corpus src)]
+                       (if (or (not def?) (and corpus-only (not in?)))
+                         st
+                         (let [t (:type r) h (when (some? t) (type-reason-head t))
+                               st (update st :n inc)]
+                           (cond (nil? t) (if in? (update st :missing inc) st)
+                                 (nil? h) (update st :typed inc)
+                                 :else (-> st (update :any inc) (update :why (fn [w] (assoc w h (inc (get w h 0)))))))))))
+                   {:n 0 :typed 0 :any 0 :missing 0 :why {}} (all-defs root))]
+    (println (cat* "RECORDS-TYPES: definitions " (str (:n st)) " · typed " (str (:typed st)) " · any " (str (:any st))
+                   " · missing " (str (:missing st))))
+    (doseq [h (sort-strs (vec (keys (:why st))))]
+      (println (cat* "RECORDS-TYPES-WHY " h " " (str (get (:why st) h)))))
+    (if (> (:missing st) 0) 1 0)))
