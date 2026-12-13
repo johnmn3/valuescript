@@ -60,7 +60,7 @@
 
 (defn- caps-text [nrec nmod]
   (jar/caps-bytes
-   (assoc (jar/caps-manifest "image:core" "vs.image" {:vs #{}})   ;; :caps unproven here: no build-proof run (a java -jar run is refused until it is)
+   (assoc (jar/unproven-caps-manifest "image:core")   ;; :caps :unproven (G7): no build-proof run, so no verdict is claimed, not even an empty one
           :image {:manifest "META-INF/vs/image.manifest"
                   :symtab "META-INF/vs/image.symtab"
                   :records nrec
@@ -251,7 +251,7 @@
         hits (count (filter :crc ents))
         ;; every entry hit its own line and the text is exactly those lines: crc-lines would write it again
         same (and (= hits (count ents)) (= (count ctext) (reduce (fn [a e] (+ a (count (:name e)) (count (:sha e)) 17)) 0 ents)))
-        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
+        caps (jar/caps-bytes (assoc (jar/unproven-caps-manifest "image:records")
                                     :image {:tree "records" :files (count rows)}))
         t1 (now)
         ents (if (= hits (count ents)) ents (mapv (fn [e] (if (:crc e) e (assoc e :crc (jar/entry-crc e)))) ents))
@@ -289,7 +289,7 @@
 (defn- delta! [base out args]
   (let [t0 (now)
         ents (mapv (fn [[n f]] {:name n :bytes (read-bytes f)}) (pairs args))
-        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+        caps (jar/caps-bytes (assoc (jar/unproven-caps-manifest "image:delta")
                                     :image {:delta true :base base :files (count ents)}))
         t1 (now)
         zip (jar/zip-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
@@ -333,7 +333,7 @@
                           (assoc m nm basis))
                         {} rows)
         ents (mapv (fn [[n f]] {:name n :bytes (read-bytes f)}) (pairs args))
-        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+        caps (jar/caps-bytes (assoc (jar/unproven-caps-manifest "image:delta")
                                     :image {:delta true :base base :parent parent :files (count ents) :touches touches}))
         zip (jar/zip-store (concat [{:name "META-INF/vs/caps.edn" :bytes caps} {:name "META-INF/vs/delta.manifest" :bytes mtext}] ents))]
     (write-bytes! out zip 0)
@@ -394,7 +394,7 @@
         merged (str mtext (when-not (str/ends-with? mtext "\n") "\n") (str/join "\n" (chain-manifest-lines ds)) "\n")
         paths (manifest-paths merged)
         dirs (vec (distinct (map parent paths)))
-        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:core" "vs.image" {:vs #{}})
+        caps (jar/caps-bytes (assoc (jar/unproven-caps-manifest "image:core")
                                     :image {:manifest "META-INF/vs/image.manifest" :symtab "META-INF/vs/image.symtab"
                                             :records (count dirs) :modules (count paths)
                                             :refrozen {:from base :deltas (mapv :sha ds)}}))
