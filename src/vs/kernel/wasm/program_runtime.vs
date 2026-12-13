@@ -15259,8 +15259,10 @@
      ;; $defindex — every def's name marks from the unit's READER forms, two
      ;; passes (count, then mark) so a name defined as a fn twice is counted
      ;; before any of its marks are read. Called by boot's compile arm under
-     ;; `link`, where $premark was called on the analyzed vec.
-     (wasm/defn defindex [forms]
+     ;; `link`, where $premark was called on the analyzed vec. ns0: the namespace the forms start in (a string), or 0
+     ;; for "user" -- the session's re-index of a macro's unroll passes the request's current ns (ses_unit), so the
+     ;; expansion's defs are keyed where the analyzer defines them (U2, C's ruling 2026-12-12 11:20 PM ET)
+     (wasm/defn defindex [forms ns0]
        (wasm/let [raw 0 n 0 pass 1 i 0 nsname 0]
          (wasm/set! raw (uzp forms))
          (wasm/set! n (wasm/if (acc_is raw) (acc_len raw)
@@ -15268,7 +15270,7 @@
          (wasm/block pd
            (wasm/loop pl
              (wasm/br-if pd (wasm/> pass 2))
-             (wasm/set! nsname (mklit (wasm/i64-const "0x72657375") (wasm/i64-const "0x0") 4))   ;; "user"
+             (wasm/set! nsname (wasm/if (nilp ns0) (mklit (wasm/i64-const "0x72657375") (wasm/i64-const "0x0") 4) ns0))   ;; "user"
              (wasm/set! i 0)
              (wasm/block fd
                (wasm/loop fl

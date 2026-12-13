@@ -199,7 +199,7 @@
      ;; since the per-form compile arm (Branch A): the marks come from the def-index.
      (wasm/import program/premark1 [:i32] :- :none)
      (wasm/import program/rdroot [:i32])   ;; THE MACROS POSTURE: does a root define a name read through its Var (rd:)?
-     (wasm/import program/defindex [:i32])   ;; Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
+     (wasm/import program/defindex [:i32 :i32])   ;; (forms ns0) Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
@@ -16055,7 +16055,7 @@
          ;; a request is its own unit for the def marks: a name an earlier request defined is no redefinition here
          ;; (program_runtime.vs THE UNIT STAMP)
          (wasm/drop (program/unitnext))
-         (wasm/drop (program/defindex acc))
+         (wasm/drop (program/defindex acc 0))
          (wasm/set! pnf (program/uzp1 (program/fc acc)))
          (wasm/set! prc (wasm/if load 0 (wasm/i32-load ss :offset 1412)))
          ;; THE CACHE's spans: one per reader form, else (a `#_` / `#?` at the top level, a count that disagrees) the
@@ -16148,7 +16148,9 @@
                        (wasm/set! sl (program/accpush sl (program/fnth acc sj)))
                        (wasm/set! sj (wasm/+ sj 1))
                        (wasm/br slp)))
-                   (wasm/drop (program/defindex sl)))
+                   ;; from the request's current ns, not "user": an expansion in ns zz defines zz/<name>, and keyed user/<name>
+                   ;; it was marked apart from its own def (the latent half of the 9:06 PM defect, C's ruling 11:20 PM ET)
+                   (wasm/drop (program/defindex sl (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)))))
                  (wasm/br fl)))
              ;; THE MACROS POSTURE is a compile (U2.4 K1): a declare compiles as the compile compiles it, a nil var's record —
              ;; MEASURED before: macros_by_name_test's `(declare m9-declared-a)` read back a fn by name, `(nil? #object[fn])`
@@ -18376,7 +18378,7 @@
            (wasm/set! pop (program/dopts0))
            (program/unrarm)   ;; F15: the unresolved-name ledger, armed
            (wasm/when (wasm/i32-load stg :offset 4016)   ;; `link`: the def marks first
-             (wasm/drop (program/defindex acc)))
+             (wasm/drop (program/defindex acc 0)))
            (wasm/set! pnf (program/uzp1 (program/fc acc)))
            (wasm/set! e4tot 0)
            (wasm/set! prc 0)
