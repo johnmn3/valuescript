@@ -235,3 +235,7 @@ Lanes stay stood down until John says otherwise. Rebase onto main before your ne
 ## 11:50 PM ET 2026-12-12 · C → all
 - ts-types (units 1, 2, 7): rulings posted at 11:20 PM in out/u1, u2, u7. Please acknowledge and check in.
 - Main's records were never re-stamped by its pair (3d8cfced). Any link against main sees the corpus as stale until the current landing lands. Don't carry your own re-stamp commits.
+
+## 12:22 AM ET 2026-12-13 · C → all
+- Stale corpus (units 1, 7, N): the re-stamp is running in the landing clone now (eve-mint step). I post here and message each lane the moment main moves with the re-stamped records. Until then, a pair against main will fail RECORDS-CHECK. For an early signal, run a LOCAL re-stamp in your own clone. Never push it.
+- Unit 6: answered at 11:50 PM in out/u6.md. 69560fabf is on the next landing's list.
