@@ -4,10 +4,16 @@
 
      census <tree> <out.edn>          every record under <tree>/records: its reach (PLAN §11.3), summed per namespace
                                       -> {ns {:caps #{…} :dynamic bool :records n}} plus :refused rows; prints counts
+     census-image <tree> <store> <out.edn>   the same census over the pinned release's post-chain image (base + chain
+                                      from the store): what ships, the set the caps review is held to
      bootstrap-caps <tree>            the census written as <tree>/release/caps/<ns>.caps.edn, one library per namespace
                                       (refused when any record names an unknown host function); before the first base
      check <tree>                     <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
-                                      (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK
+                                      (<tree>/release/caps/<group>/<lib>.caps.edn, each a reviewed budget: check-bundle!)
+                                      against its :caps shas; prints RELEASE-CHECK: OK
+     caps-change <tree> <store> <by> <why>   a reviewed caps edit recorded: the post-chain image re-proven whole
+                                      against release/caps/**, RELEASE.edn :caps moved and one :cap-changes row per
+                                      library added, removed or changed (no jar cut; the version does not move)
      put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
      base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
                                       against the caps bundle, put, and RELEASE.edn written (refused when one exists)
@@ -139,20 +145,40 @@
                      (rel/render m))))
 
 (defn- read-bundle
-  "{lib caps-map} from <tree>/release/caps/*.caps.edn (each file one library's map)"
+  "{lib caps-map} from <tree>/release/caps/<group>/<lib>.caps.edn (PLAN §11.3's layout, G4 2026-12-13): each file one
+   library's map, its :library exactly <group>/<lib>. A caps file anywhere else — the flat release/caps/<ns>.caps.edn
+   of the census bootstrap, or a deeper one — is refused, not skipped"
   [tree]
   (let [dir (str tree "/release/caps")]
-    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
-                              (let [m (read-string (must-read (str dir "/" nm)))] [(:library m) m])))
-                   (or (list-dir dir) [])))))
+    (into {} (mapcat (fn [g]
+                       (let [gd (str dir "/" g) t (stat-type gd)]
+                         (cond
+                           (= t 3)
+                           (keep (fn [nm]
+                                   (let [p (str gd "/" nm)]
+                                     (cond
+                                       (= 3 (stat-type p))
+                                       (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " is a directory (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                                       (str/ends-with? nm ".caps.edn")
+                                       (let [m (read-string (must-read p))
+                                             want (str g "/" (subs nm 0 (- (count nm) 9)))]
+                                         (when-not (= (:library m) want)
+                                           (throw (ex-info (str "REFUSED: release/caps/" g "/" nm " names library " (pr-str (:library m)) ", not " want) {})))
+                                         [want m])
+                                       :else nil)))
+                                 (sort (or (list-dir gd) [])))
+                           (str/ends-with? g ".caps.edn")
+                           (throw (ex-info (str "REFUSED: release/caps/" g " is a flat caps file (the layout is release/caps/<group>/<lib>.caps.edn)") {}))
+                           :else [])))
+                     (sort (or (list-dir dir) []))))))
 
 (defn- with-caps [m bundle] (assoc m :caps {:bundle (rel/bundle-sha bundle) :libs (rel/lib-shas bundle)}))
 
 ;; ── verbs ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- census! [tree out]
+(defn- census! [tree out & [ents0]]
   (let [t0 (now)
-        ents (tree-entries tree "records")
+        ents (or ents0 (tree-entries tree "records"))
         t1 (now)
         recs (rel/image-records ents)
         refused (atom [])
@@ -168,7 +194,17 @@
                                 (fn [x] (let [x (or x {:caps #{} :dynamic false :records 0})]
                                           (-> x (update :caps into (:caps r)) (update :records inc)
                                               (assoc :dynamic (or (:dynamic x) (true? (:dynamic? r)))))))))
-                      {} rs)]
+                      {} rs)
+        ;; the review evidence (G4/G5): per namespace, each cap's first path (records in name order) and every record
+        ;; that names a dynamic Var reach with the name it names
+        evidence (reduce (fn [m n]
+                           (let [r (get rs n) ns (rel/record-ns n)
+                                 m (reduce (fn [m c] (if (get-in m [ns :via c]) m (assoc-in m [ns :via c] (get-in r [:path c]))))
+                                           m (sort (:caps r)))]
+                             (if (:dynamic? r) (update-in m [ns :dynamic-via] (fnil conj []) [n (vec (sort (:dynamic-names r)))]) m)))
+                         {} (sort (keys rs)))
+        by-ns (if (= out ":bootstrap") by-ns
+                  (into {} (map (fn [[ns x]] [ns (merge x (get evidence ns))]) by-ns)))]
     (if (= out ":bootstrap")
       (let [dir (str tree "/release/caps")]
         (when (seq @refused)
@@ -597,12 +633,57 @@
     (println (str "RELEASE pair " (subs pair 0 16) " · through delta " n " (" (:version m) ")"))
     0))
 
+(defn- caps-change!
+  "the caps set moved in a tree (a reviewed edit of release/caps/**): the post-chain image (base + every delta, from
+   the store) re-proven WHOLE against the new bundle, then RELEASE.edn's :caps names the new bundle and :cap-changes
+   gains one row per library added, removed or changed — {:at <version> :library :from <old sha or nil> :to <new sha
+   or nil> :added #{cap…} :removed #{cap…} :by :why}. The base and chain are untouched (no jar is cut or put), so the
+   version does not move. Refused when the bundle does not prove the image, or nothing moved."
+  [tree store by why]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        old-libs (get-in m [:caps :libs] {})
+        new-caps (:caps (with-caps {} bundle))
+        _ (when (= (:caps m) new-caps) (throw (ex-info "REFUSED: release/caps/ already matches RELEASE.edn :caps (nothing to record)" {})))
+        base (get-in m [:base :sha256])
+        t0 (now)
+        ds (chain-of store m)
+        _ (rel/check-chain base ds)
+        ents (rel/fold (rel/entries (store-fetch store base)) ds)
+        recs (rel/image-records ents)
+        v (rel/verdict bundle recs (keys recs))
+        rows (vec (concat
+                   (for [[lib s] (sort (:libs new-caps)) :when (not= s (get old-libs lib))]
+                     {:at (:version m) :library lib :from (get old-libs lib) :to s
+                      :added (into #{} (:caps (get bundle lib))) :removed #{} :by by :why why})
+                   (for [[lib s] (sort old-libs) :when (not (contains? (:libs new-caps) lib))]
+                     {:at (:version m) :library lib :from s :to nil :added #{} :removed #{} :by by :why why})))
+        m2 (-> m (assoc :caps new-caps) (update :cap-changes (fnil into []) rows))]
+    (when (seq (rel/cap-change-refusals m m2))
+      (throw (ex-info (str "REFUSED: rows missing for " (str/join ", " (rel/cap-change-refusals m m2))) {})))
+    (write-manifest! tree (rel/check-manifest m2))
+    (println (str "RELEASE caps-change " (:version m) ": bundle " (rel/sha16 (:bundle new-caps)) " · libraries " (count bundle)
+                  " · rows " (count rows) " · image re-proven " (:checked v) " records · " (- (now) t0) " ms"))
+    0))
+
+(defn- census-image!
+  "the census of the release the tree pins — base + chain folded from the store, the image that ships — not of the
+   tree's records/ (a tree may lead or trail its release); the caps review reads this one"
+  [tree store out]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        base (get-in m [:base :sha256])
+        ds (chain-of store m)]
+    (rel/check-chain base ds)
+    (census! tree out (rel/fold (rel/entries (store-fetch store base)) ds))))
+
 (defn- run [a]
   (let [v (first a) r (vec (rest a))]
     (cond
       (and (= v "census") (= 2 (count r))) (apply census! r)
+      (and (= v "census-image") (= 3 (count r))) (apply census-image! r)
       (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
       (and (= v "check") (= 1 (count r))) (check! (r 0))
+      (and (= v "caps-change") (= 4 (count r))) (apply caps-change! r)
       (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))

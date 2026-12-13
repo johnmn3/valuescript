@@ -124,6 +124,11 @@
         i (str/index-of nm "/")]
     (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
 
+(defn record-key
+  "a record's name as a caps file spells it: an encoded symbol's leading \\x01 dropped (record-ns reads it the same way)"
+  [nm]
+  (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm))
+
 (defn record-leaves
   "the names a record's `leaf <role> <n> \"<text>\"` rows carry (the l.<text> imports of its modules)"
   [text]
@@ -288,7 +293,8 @@
             #{} (:imports m))))
 
 (defn direct-caps
-  "{:caps #{…} :via {cap name} :dynamic? bool} of one record from its leaves, deps and module imports"
+  "{:caps #{…} :via {cap name} :dynamic? bool :dynamic-name <the first> :dynamic-names #{…}} of one record from its
+   leaves, deps and module imports"
   [rec-name r]
   (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
         hit (reduce (fn [acc n]
@@ -303,9 +309,11 @@
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
                                                         ", which the host-name table does not map (unknown = refused)")
                               {:record rec-name :name n})
-                        (contains? dynamic-names n) (assoc acc :dynamic? true :dynamic-name n)
+                        (contains? dynamic-names n) (-> acc (assoc :dynamic? true)
+                                                        (update :dynamic-name (fn [d] (or d n)))
+                                                        (update :dynamic-names conj n))
                         :else acc))
-                    {:caps #{} :via {} :dynamic? false} names)
+                    {:caps #{} :via {} :dynamic? false :dynamic-names #{}} names)
         mods (reduce (fn [a [f bs]] (into a (module-caps rec-name f bs))) #{} (:modules r))]
     (-> hit
         (update :caps into mods)
@@ -325,16 +333,53 @@
 
 (defn lib-shas [bundle] (into {} (map (fn [[lib m]] [lib (sha/hex (render m))]) bundle)))
 
+(def lib-name-re #"[a-z][a-z0-9_-]*/[A-Za-z0-9_.-]+")
+
 (defn check-bundle!
-  "every library names namespaces, a set of registry capabilities and a boolean :dynamic"
+  "every library names namespaces, a set of registry capabilities and a boolean :dynamic — and carries its REVIEW
+   (G4/G5, release/g4-caps 2026-12-13): a <group>/<lib> name; :review {cap reason} naming exactly its :caps (a
+   capability with no reason is not a budget); no :bootstrapped mark (the census-grandfathered set is not a budget);
+   :dynamic true only with a :dynamic-why reason; :static-reach {record {:names #{dynamic name…} :targets #{Var…}
+   :why reason}} for a record of a non-dynamic library that names a dynamic name with a constant argument or as data
+   (verdict holds the record to it, and adds the reach of each target that is a record of the image); a :dynamic
+   library's :dynamic-records {record reason} (or :all) — the records that may name a dynamic name; and no namespace
+   owned by two libraries"
   [bundle]
   (doseq [[lib m] bundle]
+    (when-not (and (string? lib) (re-matches lib-name-re lib) (= lib (:library m)))
+      (fail :release/caps-file (str "caps " lib ": the library name is not <group>/<lib> (or not its :library)") {:library lib}))
+    (when (contains? m :bootstrapped)
+      (fail :release/caps-file (str "caps " lib ": :bootstrapped — a census-grandfathered set, not a reviewed budget") {:library lib}))
     (when-not (and (set? (:namespaces m)) (seq (:namespaces m))) (fail :release/caps-file (str "caps " lib ": :namespaces is not a non-empty set") {:library lib}))
     (when-not (set? (:caps m)) (fail :release/caps-file (str "caps " lib ": :caps is not a set") {:library lib}))
     (doseq [c (:caps m)]
       (when-not (contains? cap/capabilities c)
         (fail :release/caps-file (str "caps " lib ": " c " is not a registry capability (vs.cap/capabilities)") {:library lib :capability c})))
-    (when-not (contains? #{true false} (:dynamic m)) (fail :release/caps-file (str "caps " lib ": :dynamic is not true/false") {:library lib})))
+    (when-not (contains? #{true false} (:dynamic m)) (fail :release/caps-file (str "caps " lib ": :dynamic is not true/false") {:library lib}))
+    (let [rv (:review m)]
+      (when-not (and (map? rv) (= (set (keys rv)) (set (:caps m))) (every? (fn [x] (and (string? x) (seq x))) (vals rv)))
+        (fail :release/caps-file (str "caps " lib ": :review does not give a reason for exactly its :caps") {:library lib})))
+    (when (and (:dynamic m) (not (and (string? (:dynamic-why m)) (seq (:dynamic-why m)))))
+      (fail :release/caps-file (str "caps " lib ": :dynamic true with no :dynamic-why") {:library lib}))
+    (when (and (:dynamic m) (not (or (= :all (:dynamic-records m))
+                                     (and (map? (:dynamic-records m)) (seq (:dynamic-records m))
+                                          (every? (fn [[r w]] (and (string? r) (string? w) (seq w))) (:dynamic-records m))))))
+      (fail :release/caps-file (str "caps " lib ": :dynamic true needs :dynamic-records {record reason} (or :all)") {:library lib}))
+    (when (and (not (:dynamic m)) (contains? m :dynamic-records))
+      (fail :release/caps-file (str "caps " lib ": :dynamic-records on a library that is not :dynamic") {:library lib}))
+    (let [sr (:static-reach m)]
+      (when (some? sr)
+        (when (:dynamic m) (fail :release/caps-file (str "caps " lib ": :static-reach on a :dynamic library") {:library lib}))
+        (when-not (map? sr) (fail :release/caps-file (str "caps " lib ": :static-reach is not a map") {:library lib}))
+        (doseq [[r x] sr]
+          (when-not (and (string? r) (set? (:names x)) (seq (:names x)) (every? (fn [n] (contains? dynamic-names n)) (:names x))
+                         (set? (:targets x)) (string? (:why x)) (seq (:why x)))
+            (fail :release/caps-file (str "caps " lib ": :static-reach " r " is not {:names #{dynamic name…} :targets #{…} :why reason}")
+                  {:library lib :record r}))))))
+  (let [owners (reduce (fn [m [lib x]] (reduce (fn [m n] (update m n (fnil conj []) lib)) m (:namespaces x))) {} bundle)]
+    (doseq [[n libs] owners]
+      (when (> (count libs) 1)
+        (fail :release/caps-file (str "caps: namespace " n " is owned by " (str/join " and " (sort libs))) {:namespace n}))))
   bundle)
 
 ;; ── reach and the verdict (PLAN §11.3) ───────────────────────────────────────────────────────────────────────────────
@@ -386,7 +431,7 @@
                        (let [up (remove queued (get callers n))]
                          (recur (assoc st n nxt) (into todo up) (into queued up)))))))]
      (into {} (map (fn [n] (let [d (dc n)]
-                             [n (assoc (get final n) :dynamic? (:dynamic? d) :dynamic-name (:dynamic-name d))]))
+                             [n (assoc (get final n) :dynamic? (:dynamic? d) :dynamic-name (:dynamic-name d) :dynamic-names (:dynamic-names d))]))
                    names)))))
 
 (defn reverse-closure
@@ -412,13 +457,32 @@
         (when (nil? lib)
           (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
         (when (and (:dynamic? r) (not (:dynamic m)))
+          (let [sr (get-in m [:static-reach (record-key n)])
+                uncovered (sort (remove (fn [d] (contains? (:names sr) d)) (or (:dynamic-names r) #{(:dynamic-name r)})))]
+            (when (seq uncovered)
+              (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") names " (first uncovered)
+                                              ", a dynamic Var reach, and " lib " is not :dynamic"
+                                              (if sr " (its :static-reach does not name it)" "")) {:record n :library lib}))))
+        (when (and (:dynamic? r) (:dynamic m) (map? (:dynamic-records m)) (not (contains? (:dynamic-records m) (record-key n))))
           (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
-                                          ", a dynamic Var reach, and " lib " is not :dynamic") {:record n :library lib}))
+                                          ", a dynamic Var reach, and is not one of " lib "'s :dynamic-records") {:record n :library lib}))
         (doseq [c (sort (:caps r))]
           (when-not (contains? (:caps m) c)
             (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
                                             (str/join " -> " (get-in r [:path c])))
                   {:record n :library lib :capability c :path (get-in r [:path c])})))))
+    ;; a :static-reach record reaches its :targets too (a constant (resolve 'x/y) is a call of x/y): every target is a
+    ;; record of the image and its reach is held to the record's library
+    (doseq [n (sort names)]
+      (let [lib (library-of bundle (record-ns n)) m (get bundle lib) sr (get-in m [:static-reach (record-key n)])]
+        (when (and sr (:dynamic? (get rs n)) (seq (:targets sr)))
+          (let [ts (vec (keep (fn [t] (resolve-callee recs t)) (sort (:targets sr))))  ; absent from the image: resolves to nil
+                trs (reach recs ts direct)]
+            (doseq [t ts c (sort (:caps (get trs t)))]
+              (when-not (contains? (:caps m) c)
+                (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                                                (str/join " -> " (cons n (get-in trs [t :path c]))))
+                      {:record n :library lib :capability c})))))))
     {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
 
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
@@ -579,15 +643,21 @@
     m))
 
 (defn cap-change-refusals
-  "libraries whose caps entry sha differs between the installed manifest `old` and `new` with no :cap-changes row of
-   `new` for that library :to the new sha (PLAN §11.3: a caps.edn may not move silently)"
+  "libraries whose caps entry sha differs between the installed manifest old and new with no :cap-changes row of
+   new for that library :from the old sha :to the new sha (PLAN §11.3: a caps.edn may not move silently). A library
+   new since old needs a row :from nil and one old had that new drops a row :to nil (G4, 2026-12-13: a rename
+   was a silent move before — the new name was in neither map's intersection)"
   [old new]
   (let [o (get-in old [:caps :libs] {}) n (get-in new [:caps :libs] {})
-        rows (:cap-changes new)]
-    (vec (for [[lib s] n
-               :when (and (contains? o lib) (not= s (get o lib))
-                          (not (some (fn [r] (and (= (:library r) lib) (= (:to r) s) (= (:from r) (get o lib)))) rows)))]
-           lib))))
+        rows (:cap-changes new)
+        row? (fn [lib from to] (some (fn [r] (and (= (:library r) lib) (= (:to r) to) (= (:from r) from))) rows))]
+    (vec (concat
+          (for [[lib s] n
+                :when (if (contains? o lib)
+                        (and (not= s (get o lib)) (not (row? lib (get o lib) s)))
+                        (and (seq o) (not (row? lib nil s))))]
+            lib)
+          (for [[lib s] o :when (and (not (contains? n lib)) (not (row? lib s nil)))] lib)))))
 
 ;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
 
