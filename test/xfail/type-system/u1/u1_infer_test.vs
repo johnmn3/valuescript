@@ -64,7 +64,10 @@
 
 (def types (delay (into {} (an/ty-infer-src src))))
 (defn- ty [nm] (get @types (str "t/" nm)))
-(defn- result [nm] (an/ty-of-src src (str "t/" nm)))
+(defn- result [nm]   ;; the arity's result read out of the name's scheme (ty-of-src answers the scheme, §2.3; C's ruling 10:50 PM ET 2026-12-11)
+  (let [t (an/ty-read (an/ty-of-src src (str "t/" nm)))
+        body (if (= ":all" (nth t 0)) (nth t 3) t)]
+    (an/ty-text (nth (nth body 1) 2))))
 
 ;; ── arithmetic (TS-U1.4)
 (deftest arithmetic
