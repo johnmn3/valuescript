@@ -330,3 +330,12 @@ ACCEPT: 2/2 PASS
 (The 5a label says PREBUILT because --installer skips the tool's own build; this directory is the one built above from the merged tree.) Compare the same check on an installer built by MAIN's toolchain (run2, 14:2x ET): 5b FAIL, exit 73, "compile failed (module.c)" — no cc, no prebuilt.
 
 **Provenance / tool versions:** merged tree 8fb149e578 on origin/main 3298335813ad3d8ceb6524cd839b9f01b18a0003; openjdk 21.0.13.1; wasmtime 45.0.1 (83166ba31 2026-06-05); Clojure CLI 1.12.6.1673; git 2.47.3; cc (Debian 14.2.0-19) 14.2.0 (present on the box, removed from PATH for 5b only); acceptance tool e74e23396b; load1 2.3–3.3 during the build; scratch /workspace/accept/ib, disk 21 GB free before.
+
+## ds-lanes — 16:30 ET
+
+**release/docs @ aa736e572c** (off fresh origin/main 3298335813, pushed, ls-remote verified): public-release user docs, draft.
+- `README.md`: new "## Install" section: 1 hydrate, 2 first `vs -e`, 3 installing an app that runs with no cc. Commands checked against the source (run.vs hydrate-run, vs.c upgrade, INSTALLERS.md, release-accept usage). Features on release branches are named with the branch (1brc-release-prep 640a0ac84d7 / 5b458ad7781, release/install-path d9a9e4970b, ts/release-install-objs d9165943c7).
+- `CHANGELOG.md` (new): G1–G9 with branch and sha, state re-derived from the branches and this file. None of the gate branches is in main 3298335813. G1/G3 ts/release-g1g3 df062120a6, G4/G5 release/g4-caps b3b9cc3b17, G6 release/g6-fixtures 2ab257033a, G7 release/g7-imagejar 31a5965bbc, G8 ts/release-g8 09da044b11, G9 ts/release-g9 01b79199a1 (needs a new engine pack); G2 present on main per 1brc's 9:13 AM audit, its runtime proof not reported since.
+- `docs/release/verifying.md` (new): toolchain/release-accept.vs (release/accept e74e23396b): steps 1–5b, flags --keep --installer --cap --warmup-cap --steps, how to read the table (the 14:29–14:53 ET dry run, 2/6 PASS).
+- Numbers carry who/when/tree/machine/load; where there is none it says "not measured". Gaps stated: cold hydrate 10–15+ min on this box (628 s; over 900 s), the installer's first run needed a host cc before install-objs.
+- Docs only, no .clj changed; `bb lint` output identical to main (kondo 20 errors / 37 warnings, pre-existing).
