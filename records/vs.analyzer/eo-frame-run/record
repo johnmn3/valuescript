@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-frame-run
 source src/vs/analyzer.vs
-span sha256:813f0474ca39638e21a65f053cc7e0519c94daadca082084361ea13911dc791a 1584
-module fn fn.wasm sha256:c679f1e490e4cbc65ea84fe68a480424cb4554e1ce1d0e6118dadd1c8320c3cb 4652 kind=1
+span sha256:1f6b0921a97d6af513621b7a0e7393b433bf37447cf193f112eb52a27a6d5f7f 1600
+module fn fn.wasm sha256:331859e7e49a66e193e057ea85615d500d4308caa10dbeb5d11655c627fb7d58 4693 kind=1
 leaf fn 0 "vs.analyzer/eo-frame-reset!"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.analyzer/eo-fuel"
@@ -38,10 +38,11 @@ leaf fn 31 "r:"
 leaf fn 32 "vs.analyzer/eo-rm"
 leaf fn 33 "vs.analyzer/eo-lat"
 leaf fn 34 "vs.analyzer/eo-result-text"
+leaf fn 35 "vs.analyzer/eo-capv"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-body
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-top-entry
 layout value
-minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7 cutoff=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

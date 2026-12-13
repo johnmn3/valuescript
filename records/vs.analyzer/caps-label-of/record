@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/caps-label-of
+source src/vs/analyzer.vs
+span sha256:7b9b7ddcf840c27114d049559266d683d713b771a830c34a9540b489e9292196 501
+module fn fn.wasm sha256:8b875ee5904c343e52f93d9dd73f09d1dd8e876bd893c854c669f969a797a4b5 1037 kind=1
+leaf fn 0 "vs.analyzer/caps-label-rows"
+leaf fn 1 "lookup-value"
+leaf fn 2 "count"
+leaf fn 3 "nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/caps-label-prefixes"
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

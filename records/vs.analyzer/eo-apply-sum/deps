@@ -3,12 +3,18 @@
 <
 =
 conj
+count
+deref
 form-count
 form-nth
+nil?
 nth
+reset!
+vs.analyzer/caps-has?
 vs.analyzer/eo-all-of
 vs.analyzer/eo-apply-vals
 vs.analyzer/eo-captures!
+vs.analyzer/eo-capv
 vs.analyzer/eo-escape!
 vs.analyzer/eo-fn-lit?
 vs.analyzer/eo-fncall!
@@ -16,6 +22,7 @@ vs.analyzer/eo-inline-fn
 vs.analyzer/eo-label!
 vs.analyzer/eo-lat?
 vs.analyzer/eo-none
+vs.analyzer/eo-self
 vs.analyzer/eo-walk
 vs.core/rt-drop-own
 vs.core/rt-supersede

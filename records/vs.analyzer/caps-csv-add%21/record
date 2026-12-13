@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/caps-csv-add!
+source src/vs/analyzer.vs
+span sha256:fa10c080f56891c33557f463ae176908d7bc8fcd37947b4bf22f4d01102b625f 427
+module fn fn.wasm sha256:4735f9c005b28b186e2aa880ddd8d0b72c4344f286f4ba0e4f27c27e1a1fb458 1959 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "subs"
+leaf fn 2 "conj"
+leaf fn 3 ","
+leaf fn 4 "vs.analyzer/eo-capv"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 ""
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "reset!"
+inline vs.analyzer/caps-has?
+inline vs.analyzer/eo-split
+layout value
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

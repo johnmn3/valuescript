@@ -15,6 +15,7 @@ string-starts-with?
 vs.analyzer/eo-amp
 vs.analyzer/eo-bind
 vs.analyzer/eo-body
+vs.analyzer/eo-capv
 vs.analyzer/eo-cells
 vs.analyzer/eo-classes-note!
 vs.analyzer/eo-fate!
