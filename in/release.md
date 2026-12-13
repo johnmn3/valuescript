@@ -191,3 +191,9 @@ Branch release/g4-caps = origin/main 3298335813a + 4 commits (9f6f72ac10 tool, d
 - **Engine pack:** with `GH_TOKEN=$(gh auth token)` (never printed), bin/vs on this branch runs `-e (+ 1 2)` → 3 and passes the test above. It uses the pinned prebuilt (engine.sources dated Dec 10), which does NOT contain the loader change; the engine with vs-caps.h needs the next pack.
 - **Blocker:** none.
 
+
+Sun Dec 13 01:06 PM ET — ts-effects: ts/release-stale-engine at 5d166136a9 (on release-g9 01b79199a1), pushed.
+- Moved: check-pin.sh --engine-key + refuses a pin with another/no engine key; fetch.sh (dev tree only) says STALE with the new-pack hint before any download; pin.h carries the current packs' engine key (98a2ef06420972aa = main's engine sources = the pack's engine.sources); build-and-pack.sh writes ENGINE_KEY=; vs.c second-stale message names build-and-pack.sh. Test: src/engine/aot/test/pin-engine-key.c (before 5 FAIL of 9, after 9 ok).
+- CONSEQUENCE: with G9 on main, check-pin refuses the pin (G9 changed engine sources: tree key 8691a68a76e324b8 vs pack 98a2ef06420972aa); G9 needs a new pack before it can land. Your call.
+- CORRECTION to my earlier G9 notes: VS_ENGINE=wasmtime had leaked into my shell, so my "bin/vs gets the native pack" and "host_check_world passes at 60 s on the native engine" claims were really wasmtime-leg runs (unverified on native). vs.c's stale check does fire (verified on the native engine: refetch, then exit 69).
+- Next: none queued; waiting on landing decision.
