@@ -158,6 +158,55 @@ int main(int argc, char **argv) {
   check(has_c(kb), "the pack's --build keeps a reused module's C under its key (VS_AOT_KEEP_C)");
   unsetenv("VS_AOT_KEEP_C");
 
+  /* d, e: modules answered by an IN-PLACE PREBUILT, <aot>/prebuilt/<key>/<HOST>/module.so, which --build returns
+     before the cache is asked. A scratch aot dir: the real one's sources and pins linked in, its prebuilt our own. */
+  char kd[65], ke[65], adot[PATH_MAX * 2];
+  snprintf(p, sizeof p, "%s/d.wasm", T); put(p, "cross-pack-c module d\n"); key_of(p, kd);
+  snprintf(p, sizeof p, "%s/e.wasm", T); put(p, "cross-pack-c module e\n"); key_of(p, ke);
+  /* <T>/root/aot stands in for aot/: its parent holds the emitter's sources and pins (linked from the real ones,
+     so the toolchain id, and the keys, are the same), and its prebuilt is ours */
+  snprintf(p, sizeof p, "%s/root", T);
+  mkdirs(p);
+  snprintf(adot, sizeof adot, "%s/root/aot", T);
+  mkdirs(adot);
+  {
+    static const char *const links[][2] = {{"../emit-c", "../emit-c"}, {"../endive-patches", "../endive-patches"},
+                                           {"../pins.sha256", "../pins.sha256"}, {"vsmod.h", "vsmod.h"}};
+    for (size_t i = 0; i < sizeof links / sizeof *links; i++) {
+      char from[PATH_MAX * 2], to[PATH_MAX * 2];
+      snprintf(from, sizeof from, "%s/%s", aot, links[i][0]);
+      snprintf(to, sizeof to, "%s/%s", adot, links[i][1]);
+      if (symlink(from, to) != 0) { perror(to); return 2; }
+    }
+  }
+  snprintf(p, sizeof p, "%s/prebuilt/%s/" HOST, adot, kd); mkdirs(p);
+  snprintf(p, sizeof p, "%s/prebuilt/%s/" HOST "/module.so", adot, kd);
+  if (!copy_file(so, p)) { fprintf(stderr, "copy %s\n", p); return 2; }
+  snprintf(p, sizeof p, "%s/prebuilt/%s/" HOST, adot, ke); mkdirs(p);
+  snprintf(p, sizeof p, "%s/prebuilt/%s/" HOST "/module.so", adot, ke);
+  if (!copy_file(so, p)) { fprintf(stderr, "copy %s\n", p); return 2; }
+  setenv("VS_AOT_DIR", adot, 1);
+  unsetenv("VS_AOT_KEEP_C");
+  snprintf(p, sizeof p, "%s/d.wasm", T);
+  snprintf(q, sizeof q, "%s/d.out", T);
+  int rd = verb(q, "--build", p, 0);
+  char sod[PATH_MAX * 2], inpre[PATH_MAX * 2];
+  last_line(q, sod, sizeof sod);
+  snprintf(inpre, sizeof inpre, "%s/prebuilt/%s/" HOST "/module.so", adot, kd);
+  check(rd == 0 && !strcmp(sod, inpre), "--build answered by the in-place prebuilt, where it lies");
+  check(!has_c(kd), "without VS_AOT_KEEP_C an in-place prebuilt emits nothing");
+  setenv("VS_AOT_KEEP_C", "1", 1);
+  snprintf(p, sizeof p, "%s/e.wasm", T);
+  snprintf(q, sizeof q, "%s/e.out", T);
+  int re = verb(q, "--build", p, 0);
+  char soe[PATH_MAX * 2];
+  last_line(q, soe, sizeof soe);
+  snprintf(inpre, sizeof inpre, "%s/prebuilt/%s/" HOST "/module.so", adot, ke);
+  check(re == 0 && !strcmp(soe, inpre), "the pack's --build answered by the in-place prebuilt, where it lies");
+  check(has_c(ke), "the pack's --build keeps an in-place prebuilt module's C under its key (VS_AOT_KEEP_C)");
+  unsetenv("VS_AOT_KEEP_C");
+  setenv("VS_AOT_DIR", aot, 1);
+
   /* the cross build of the pack {a, b}: every module from its cached C */
   stage(ka, so);
   stage(kb, sob);
