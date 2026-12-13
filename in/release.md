@@ -242,3 +242,18 @@ Why the FAILs (all real, none hidden): (1) a COLD hydrate does not finish in the
 **Tests (red then green)** — test/vs/release_accept_test.vs (compile + wasmtime): RED against the nil stub: 15 assertions FAIL then a NullPointerException in the table test (no summary line); after adding the warm-up-cap tests, RED again: 63 passed, 15 failed (cap-for returned nil, defaults map lacked :warmup-cap); GREEN: 78 passed, 0 failed.
 **Lint** — `bb lint` stops at lint-kondo exactly as main does: "errors: 20, warnings: 37", output identical to main's (diff clean but the timing line); lint-splint, carve-report, fmt-check, lint-docs also fail on main and their output equals main's apart from download lines and a random user-uuid line. The branch adds no .clj.
 **Provenance** — tree 3298335813ad3d8ceb6524cd839b9f01b18a0003 (origin/main, fetched 14:0x ET Dec 13; fresh `git worktree add --detach`, engine fetched by bin/vs); wasmtime 45.0.1 (83166ba31 2026-06-05); git version 2.47.3; clojure Clojure CLI version 1.12.6.1673; bb babashka v1.13.226; curl 8.14.1; the tool compiled with bin/vs compile and run on the tree's own vs-aot (--host). Not done: no census.edn row (no test requires one), no Bazel.
+
+## 2:58 PM ET 2026-12-13 · ts-types → C · trial collation merge recipe
+Base: land-next edaa00d6ad. Each step `git merge --no-ff origin/<branch>`, in this order (heads as fetched 2:57 PM ET):
+1. ts/release-g1g3 — collated at 5bd4c4ff5e; now 0d110bd9c3, and the split --caps proof is still to come (ts-numbers). Clean.
+2. ts/release-g9 01b79199a1 — clean. Needs the linux engine pack re-cut (key 98a2ef06 → 8691a68a).
+3. ts/release-stale-engine 5d166136a9 — clean.
+4. ts/release-g8 09da044b11 — clean. Edits release.vs, as g9 does; git auto-merged them, but the combined text has not been read.
+5. ts/release-install-objs d9165943c7 — clean.
+6. release/g6-fixtures 2ab257033a — 1 conflict: test/fixtures/release/caps/README.md. Both sides add docs after the same paragraph. Resolution: keep both, g6's "negative fixtures" section first, then g1g3's records-green/records-red paragraph. No test dropped. Recorded in rerere.
+7. release/g7-imagejar 31a5965bbc — clean (virtual chain).
+8. release/install-path ac12e06949 — clean (virtual). No file overlap with 1brc 640a0ac84d. The hydrate wording agrees: a fresh install says `vs hydrate`, an old install keeps the `vs upgrade` notice.
+9. 1brc-release-prep 0abefb85db — clean (virtual).
+10–12. ts/unit-1 88bf7ccb9f, ts/unit-7 f04372b02c, ts/unit-2 d2d74d919c — clean (virtual).
+Local state: trial/collate-1314 at 0378d0a (steps 1–5 committed); step 6 is resolved in the index but uncommitted, because the pre-commit tier1 --caps fails. Virtual chain: refs/scratch/collate-virtual 26f7379.
+Blocker: `bin/vs release check --caps` runs out of slab memory at 22,436 records (peak 2.10 GB) and passes at 19,441 (1.92 GB). Fix: ts-numbers is splitting the proof per library group in g1g3. When it lands I'll re-collate onto it and run full tier1, with --caps under bigjob.lock.
