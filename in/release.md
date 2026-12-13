@@ -347,3 +347,13 @@ ACCEPT: 2/2 PASS
 ## ds-lanes — 16:34 ET
 
 - **Correction to my 16:30 ET entry (release/docs):** the G4 row of CHANGELOG.md said "done pending John's calls"; it now reads "pending landing (open calls ruled by the landing coordinator, teavm-driver, 2026-12-13 4:32 PM ET)". release/docs @ 6c322ef88d, pushed, ls-remote verified.
+
+## ds-lanes — 04:41 PM ET
+
+**G2 runtime proof — PASS, 44 passed / 0 failed** (merged tree 8fb149e578, local only).
+
+- **What G2's proof is.** G2 ("import proof blind on records", docs/release-model-PLAN.md:245) is closed by Layer 2R in src/vs/toolchain/release.vs: host-names :226, host-prefixes :242, module-caps :272 (import section through proof/classify-import; unknown = refused), direct-caps :290, reach :358, verdict :402. Its runtime proof is test/vs/release_test.vs (header :1-6, ";; vs-test-timeout: 300"): cap-refused-at-cut :88 (unauthorized System/getenv refused naming the path; redef-widened caller refused; unmapped host-bound name "does not map (unknown = refused)"; js/Date refused, pure js arm passes; delta within caps accepted and carries :cap-verdict) and hydrate-reverifies :133 (forged ok verdict refused at hydrate; wrong bundle sha refused).
+- **Command.** VS_ENGINE=wasmtime VS_AOT_JOBS=1 nice -n 10 bin/vs compile test/vs/release_test.vs -o /workspace/g2/t.wasm (ok, 4.36 MB wasm, about 2.3 min wall incl. cold toolchain), then wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir $PWD::/ t.wasm.
+- **Result.** "44 passed, 0 failed", exit 0, twice (second run 0.29 s wall). load1 4.74 on run 1, 3.98 on run 2. No lock taken (no hydrate or install; scratch /workspace/g2, df: 18 G free on /workspace, run used under 1 GB).
+- **Provenance.** tree 8fb149e5782f9b285753adfe3f084e28bbb17736 (main 3298335813 + install-objs d9165943c7 + 1brc-release-prep 0abefb85db + install-path ac12e06949 + d9a9e4970b); wasmtime 45.0.1, bb 1.13.226, OpenJDK 21.0.13.
+- **Gap, not a failure.** release_test has no case where a record's own import section names a non-ABI module (the module-caps path :272); build_proof_test covers classify-import itself, and 1brc's census found zero such imports in real records. The real-record side is the hydrate re-verify of the 65 deltas (the 628 s dry-run hydrate in the first accept run passed). Nothing changed; no release/g2-proof branch was needed.
