@@ -883,3 +883,154 @@
         (say (str "RELEASE verify: jars " (- t-chain t-sha) " ms · chain " (- t-caps t-chain) " ms · caps " (- t-image t-caps)
                   " ms · image " (if image (str (- t-end t-image) " ms") "not needed")))
         {:version (:version m) :image image :checked checked :recomputed @recomputed}))))
+
+;; ── a dependency jar on the consumer's side (G8; PLAN §11.3 "Dependent projects") ────────────────────────────────────
+;; A consumer (build-model's jar leaves, build-lock, vs-install) never takes a dependency jar's META-INF/vs/caps.edn as
+;; leaf facts: prove-jar re-proves what the jar carries — its records by the record proof above (verdict, the jar's own
+;; caps.edn as its one library's caps), its packed legs by the import proof (build-proof/prove-module!) — and refuses a
+;; caps.edn that understates the proof, a declared leg nothing in the jar proves, and any entry that is neither a record
+;; nor a declared leg. Unknown = refused, never passed (fails closed). The consumer's leaf is the PROVEN set.
+
+(defn- jar-leg-of
+  "the leg keyword of a packed leg entry <sister>/<ns>.<sister>.leg (build-jar/leg-entry-name), else nil"
+  [nm]
+  (let [i (str/index-of nm "/")]
+    (when (and i (> i 0) (nil? (str/index-of (subs nm (inc i)) "/")))
+      (let [leg (subs nm 0 i)]
+        (when (str/ends-with? nm (str "." leg ".leg")) (keyword leg))))))
+
+(defn- wasm-bytes? [bs]
+  (and (string? bs) (>= (count bs) 8) (= 0 (.charCodeAt bs 0)) (= "asm" (subs bs 1 4))))
+
+(defn- jar-namespaces
+  "the namespaces a jar's caps.edn owns: the keys of its :namespaces map (build-jar/caps-manifest) or the members of a set"
+  [m]
+  (let [n (:namespaces m)]
+    (cond (map? n) (set (map str (keys n)))
+          (coll? n) (set (map str n))
+          :else #{})))
+
+(defn- budget-of [budget leg]
+  (cond (nil? budget) nil
+        (map? budget) (set (get budget leg #{}))
+        :else (set budget)))
+
+(defn prove-jar
+  "re-prove a dependency jar (bytes) before a consumer uses its caps (G8). Its caps.edn must be {:vs/manifest 1 :label
+   <label> :caps {<leg> #{…}}}; its records (records/<ns>/<name>/…) are proven by verdict against a one-library bundle
+   {label {:namespaces <caps.edn :namespaces> :caps <its :vs set> :dynamic <its :dynamic>}} — an understating caps.edn,
+   a record of a namespace the jar does not own, a dynamic reach in a non-:dynamic jar, an unknown host name are each
+   refused naming record, capability and path; each packed leg entry must be a wasm module, proven by its imports.
+   A declared leg nothing proves, an entry that is neither a record nor a declared leg, and a proven capability the
+   caps.edn does not declare are refused. The optional budget (a set, or {leg #{…}}) is the consumer's budget for this
+   dependency: a proven capability outside it is refused. Refusals throw :release/jar-refused, message \"JAR REFUSED
+   <sha16>: …\". A caps.edn WIDER than the proof is accepted (it is a budget, not a lie; the consumer takes the
+   proven set) and reported: one :warnings row per such leg, {:leg :beyond-proof [cap…] :line \"WARN: …\"}.
+   Returns {:label :caps {leg #{proven…}} :declared {leg #{…}} :sha256 :reach {record #{…}}
+   :cap-verdict {:ok true :records n :modules n} :warnings [row…]}."
+  ([jar-bytes] (prove-jar jar-bytes nil))
+  ([jar-bytes budget]
+   (let [sha (sha/hex jar-bytes)
+         refuse (fn [msg data] (fail :release/jar-refused (str "JAR REFUSED " (sha16 sha) ": " msg) (assoc data :sha256 sha)))
+         ents (try (entries jar-bytes) (catch Exception e (refuse (str "not a STORE jar (" (ex-message e) ")") {})))
+         text (get ents meta-caps)
+         _ (when (nil? text) (refuse "it has no META-INF/vs/caps.edn" {}))
+         m (try (read-string text) (catch Exception e (refuse "its META-INF/vs/caps.edn does not read" {})))
+         _ (when-not (and (map? m) (= 1 (:vs/manifest m)) (string? (:label m)) (map? (:caps m)) (seq (:caps m))
+                          (every? (fn [[k v]] (and (keyword? k) (set? v))) (:caps m)))
+             (refuse "its caps.edn is not {:vs/manifest 1 :label <label> :caps {<leg> #{…}}}" {}))
+         label (:label m)
+         declared (into {} (map (fn [[k v]] [k (set v)]) (:caps m)))
+         recs (image-records ents)
+         rec-dirs (set (map :dir (vals recs)))
+         legs (reduce (fn [acc [nm bs]]
+                        (cond
+                          (meta-entry? nm) acc
+                          (str/starts-with? nm "records/")
+                          (if (contains? rec-dirs (first (split-path nm)))
+                            acc
+                            (refuse (str "it carries " nm ", under records/ but in no record's directory: unproven content") {:entry nm}))
+                          :else
+                          (let [leg (jar-leg-of nm)]
+                            (when-not (and leg (contains? declared leg))
+                              (refuse (str "it carries " nm ", which is neither a record nor a leg its caps.edn declares: unproven content")
+                                      {:entry nm}))
+                            (update acc leg (fnil conj []) [nm bs]))))
+                      {} (sort-by key ents))
+         v (when (seq recs)
+             (let [nss (jar-namespaces m)]
+               (when-not (contains? declared :vs) (refuse "it carries records and its caps.edn declares no :vs leg" {}))
+               (when (empty? nss) (refuse "it carries records and its caps.edn names no :namespaces to own them" {}))
+               (try (verdict {label {:library label :namespaces nss :caps (get declared :vs) :dynamic (true? (:dynamic m))}}
+                             recs (keys recs))
+                    (catch Exception e
+                      (refuse (str "the record proof against its own caps.edn: " (ex-message e)) (or (ex-data e) {}))))))
+         rec-reach (if v (reduce into #{} (vals (:reach v))) #{})
+         mod-caps (into {} (map (fn [[leg rows]]
+                                  [leg (reduce (fn [acc [nm bs]]
+                                                 (when-not (wasm-bytes? bs)
+                                                   (refuse (str "leg entry " nm " is not a wasm module: nothing proves its caps") {:entry nm}))
+                                                 (let [p (try (proof/prove-module! bs)
+                                                              (catch Exception e (refuse (str "leg entry " nm ": " (ex-message e)) {:entry nm})))]
+                                                   (into acc (:proven p))))
+                                               #{} rows)])
+                                legs))
+         proven (into {} (map (fn [leg]
+                                (when-not (or (contains? legs leg) (and (= leg :vs) v))
+                                  (refuse (str "its caps.edn declares leg " leg " and nothing in the jar proves it (no record, no module)") {:leg leg}))
+                                [leg (into (get mod-caps leg #{}) (if (= leg :vs) rec-reach #{}))])
+                              (sort (keys declared))))]
+     (doseq [[leg s] proven]
+       (let [under (sort (remove (get declared leg) s))]
+         (when (seq under)
+           (refuse (str "CAP REFUSED: its caps.edn understates leg " leg ": the proof reaches " (str/join ", " under)) {:leg leg :capability (first under)})))
+       (when-let [bud (budget-of budget leg)]
+         (let [over (sort (remove bud s))]
+           (when (seq over)
+             (refuse (str "CAP REFUSED: " label " leg " leg " reaches " (str/join ", " over) " outside the consumer's budget") {:leg leg :capability (first over)})))))
+     {:label label :caps proven :declared declared :sha256 sha :reach (if v (:reach v) {})
+      :cap-verdict {:ok true :records (count recs) :modules (reduce + 0 (map count (vals legs)))}
+      :warnings (vec (keep (fn [[leg s]]
+                             (let [beyond (vec (sort (remove s (get declared leg))))]
+                               (when (seq beyond)
+                                 {:leg leg :beyond-proof beyond
+                                  :line (str "WARN: jar " label " (" (sha16 sha) ") leg " leg " caps.edn declares "
+                                             (str/join ", " beyond) " beyond its proof; the consumer takes the proven set")})))
+                           proven))})))
+
+(defn prove-lib-jars
+  "G8, for vs-install build: re-prove every --lib jar BEFORE the build creates anything. jars is [{:path :bytes}] (bytes
+   nil: the jar is unreadable). Returns [{:caps #{every proven cap, all legs} :proof <prove-jar result> :bytes
+   :warnings [row…]}] in order; the first refusal throws :release/jar-refused with the message \"<path>: <why>\"
+   (a refused jar names itself and the capability), so a caller that proves first creates nothing when one is refused."
+  [jars]
+  (mapv (fn [{:keys [path bytes]}]
+          (when (nil? bytes) (fail :release/jar-refused (str "no library jar " path) {:path path}))
+          (let [pf (try (prove-jar bytes)
+                        (catch Exception e (fail :release/jar-refused (str path ": " (ex-message e)) (assoc (or (ex-data e) {}) :path path))))]
+            {:bytes bytes :proof pf :warnings (:warnings pf)
+             :caps (into #{} (mapcat identity (vals (:caps pf))))}))
+        jars))
+
+(defn lock-jar-proofs
+  "G8, for the tools that verify a consumer lock (build-lock verify, check-build-lock): {label proof-or-{:error
+   msg}} for every jar leaf of lock, each re-proven by prove-jar from the bytes (read-jar <its :resolved :jar
+   path>) — under the consumer's budget for its label when config (bazel.vs.edn data) has a :targets entry for it
+   with :caps. A leaf with no :jar, or whose file read-jar does not find (nil), is left out, so verify-lock reports
+   it as not re-proven. nil when the lock has no jar leaf."
+  [lock config read-jar]
+  (let [labels (model/jar-leaf-labels lock)
+        budget (fn [label] (some (fn [t] (when (= label (:label t)) (:caps t))) (:targets config)))]
+    (when (seq labels)
+      (into {} (keep (fn [label]
+                       (let [p (get-in lock [:resolved label :jar])
+                             bs (when (string? p) (read-jar p))]
+                         (when bs
+                           [label (try (prove-jar bs (budget label))
+                                       (catch Exception e {:error (ex-message e)}))])))
+                     (sort labels))))))
+
+(defn proof-warning-lines
+  "the WARN lines of every proof in a {label proof} map (lock-jar-proofs), sorted by label"
+  [proofs]
+  (vec (mapcat (fn [[_ p]] (map :line (:warnings p))) (sort-by key (or proofs {})))))

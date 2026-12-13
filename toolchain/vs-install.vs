@@ -17,17 +17,19 @@
          THE SHIP GATE (after build, and on an unpacked copy): INSTALL.edn reads; the module's sha256 is recorded;
          its proven caps are caps.edn's; the toolchain inputs give INSTALL.edn's toolchain id (vs-aot --toolchain-id
          with VS_AOT_DIR=<dir>/toolchain/aot); the key recomputed here from it, the module and its names is the
-         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded.
+         shipped cache/<key>/c; bin/<name> and bin/vs-load are present; every lib jar's sha256 is recorded and the jar
+         re-proves (release/prove-jar) to INSTALL.edn's caps for it, within the module's proven caps.
 
    On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
    (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
    Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
-   prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
+   prove-module!, release/prove-jar (a lib jar is re-proven, never taken on its caps.edn: release-model G8),
+   sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.release :as release]
             [vs.toolchain.sha256 :as sha]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
@@ -81,15 +83,27 @@
 
 ;; ── build ────────────────────────────────────────────────────────────────────────────────────────
 
+(declare build-proved!)
+
 (defn- build! [vs src out libs]
   (let [t-all (now)
         vs (abs-path vs) src (abs-path src) out (abs-path out) libs (mapv abs-path libs)
-        name (base out)
+        aot (aot-dir vs)]
+    (when (exists? (str out "/INSTALL.edn")) (fail! (str out "/INSTALL.edn already exists — build into an absent or empty directory")))
+    (when-not (exists? (str aot "/out/vs-aot")) (fail! (str "no launcher " aot "/out/vs-aot — build it: cc -o " aot "/out/build " aot "/build.c && " aot "/out/build")))
+    ;; 0. G8: every --lib jar is re-proven BEFORE anything is created or compiled, so a refused jar refuses the build
+    ;; with no output tree at all (release/prove-lib-jars names the jar and the capability)
+    (let [proved (mapv (fn [j p] (assoc p :path j)) libs
+                       (try (release/prove-lib-jars (mapv (fn [j] {:path j :bytes (read-bytes j)}) libs))
+                            (catch Exception e (fail! (ex-message e)))))]
+      (doseq [p proved, w (:warnings p)] (println (str "vs-install: " (:path p) ": " (:line w))))
+      (build-proved! vs src out proved t-all))))
+
+(defn- build-proved! [vs src out proved t-all]
+  (let [name (base out)
         aot (aot-dir vs)
         wasm (str out "/app/" name ".wasm")
         names (str out "/app/" name ".names")]
-    (when (exists? (str out "/INSTALL.edn")) (fail! (str out "/INSTALL.edn already exists — build into an absent or empty directory")))
-    (when-not (exists? (str aot "/out/vs-aot")) (fail! (str "no launcher " aot "/out/vs-aot — build it: cc -o " aot "/out/build " aot "/build.c && " aot "/out/build")))
     (run! "mkdir" ["mkdir" "-p" (str out "/app/META-INF/vs") (str out "/bin") (str out "/lib") (str out "/cache")] {})
     ;; 1. the wasm: vs compile, on the leg (VS_ENGINE=wasmtime), against the deps.edn roots when the app has one
     (let [roots (when (exists? (str pwd "/deps.edn"))
@@ -116,16 +130,13 @@
           ;; 4. caps and libraries
           pr (proof/prove-module! wb)
           proven (set (:proven pr))
-          lrows (mapv (fn [j]
-                        (let [jb (or (read-bytes j) (fail! (str "no library jar " j)))
-                              jc (:caps (jar/jar-caps jb))
-                              ;; a jar's caps.edn is {:caps {<leg> #{…}}} (build-jar/caps-manifest): the union of its legs
-                              caps (if (map? jc) (into #{} (mapcat identity (vals jc))) (set jc))
-                              over (remove proven caps)]
-                          (when (seq over) (fail! (str j " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
-                          (write! (str out "/lib/" (base j)) jb)
-                          {:jar (str "lib/" (base j)) :sha256 (sha/hex jb) :caps caps}))
-                      libs)]
+          ;; the jars were proven before anything was created (proved, above); their union must be inside the app's caps
+          lrows (mapv (fn [{:keys [path bytes caps]}]
+                        (let [over (remove proven caps)]
+                          (when (seq over) (fail! (str path " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
+                          (write! (str out "/lib/" (base path)) bytes)
+                          {:jar (str "lib/" (base path)) :sha256 (sha/hex bytes) :caps caps}))
+                      proved)]
       (write! (str out "/app/META-INF/vs/caps.edn")
               (str ";; META-INF/vs/caps.edn — the capabilities app/" name ".wasm's imports prove (vs.toolchain.build-proof)\n"
                    "{:caps " (edn-set proven) "}\n"))
@@ -179,7 +190,18 @@
               (mapcat (fn [l] (let [jb (read-bytes (str dir "/" (:jar l)))]
                                 (cond (nil? jb) [(str (:jar l) " is absent")]
                                       (not= (sha/hex jb) (:sha256 l)) [(str (:jar l) " sha256 is not INSTALL.edn's")]
-                                      :else nil)))
+                                      :else
+                                      ;; G8: re-prove the shipped jar; its proven caps must be INSTALL.edn's and
+                                      ;; within the module's proven caps
+                                      (let [r (try (let [pf (release/prove-jar jb)]
+                                                     (doseq [w (:warnings pf)] (println (str "vs-install: CHECK " (:jar l) ": " (:line w))))
+                                                     {:caps (into #{} (mapcat identity (vals (:caps pf))))})
+                                                   (catch Exception e {:error (ex-message e)}))]
+                                        (cond (:error r) [(str (:jar l) " refused on re-proof: " (:error r))]
+                                              (not= (:caps r) (set (:caps l))) [(str (:jar l) " re-proves caps other than INSTALL.edn's")]
+                                              (seq (remove (set (:caps m)) (:caps r))) [(str (:jar l) " re-proves caps beyond the module's: "
+                                                                                          (str/join ", " (sort (remove (set (:caps m)) (:caps r)))))]
+                                              :else nil)))))
                       (:libs m))))]
     (if (empty? problems)
       (do (println (str "vs-install: CHECK PASS " dir " · " (:module m) " sha256 " (:module-sha256 m) " · key "
