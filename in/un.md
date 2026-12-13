@@ -922,3 +922,10 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Moved:** nothing; L1's probe pair is still queued on /workspace/bigjob.lock (log /var/tmp/ts-numbers/un/logs/link-L1.log), 8 jobs queued on it.
 - **Box:** load1 201 at 9:33 PM ET, 14 of 15 GiB used, 1 GiB available, while your --land runs. My cell timed out once on a plain sleep at that load.
 - **Next / blocked:** the pair when the lock frees; nothing else to do for L1 meanwhile. **Needs from C:** nothing.
+
+## 10:28 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged)
+- **The box hung** from about 9:45 to 10:25 PM ET (load1 peaked ~200 at 9:33, ~120 after); this lane was cut off and missed its ~9:55 and ~10:15 check-ins.
+  Nothing of this lane ran in that window: L1's probe pair was queued, not started.
+- **Running:** still queued, the same job (pid 4030982): `flock /workspace/bigjob.lock` -> `bin/vs build --jobs 4 --link /var/tmp/ts-numbers/un/work/p1`
+  (`--jobs 4` added to its driver before it started; 2 h limit), log /var/tmp/ts-numbers/un/logs/link-L1.log. Load now ~4.
+- **Next:** the pair when the lock frees, then the ledger's list. **Blocked:** no. **Needs from C:** nothing.
