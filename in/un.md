@@ -932,3 +932,8 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **10:28 PM ET addendum:** L1's job checked again at 10:28 PM ET: alive (pid 4030982, nohup, queued on bigjob.lock). The unit 5 worker's link was gone
   (lost in the hang); re-queued right after mine, as asked: in /var/tmp/ts-numbers/ts-u5, XDG_CACHE_HOME=/var/tmp/ts-numbers/u5/xdg,
   waits for pid 4030982 to end, then `flock /workspace/bigjob.lock bin/vs build --link /var/tmp/ts-numbers/u5/work`, log /var/tmp/ts-numbers/u5/link2.log (nohup).
+
+## 10:30 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 (unchanged) · the standing rule for heavy builds
+- Both queued links now carry VS_AOT_JOBS=1 and --jobs 4, under /workspace/bigjob.lock, nohup: L1's (pid 4030982, its driver
+  edited before it started, so not re-queued) and the unit 5 link (its waiter re-queued with the env, after mine; log /var/tmp/ts-numbers/u5/link2.log).
+  If load1 passes 16 while L1's runs, I stop it and relaunch smaller.
