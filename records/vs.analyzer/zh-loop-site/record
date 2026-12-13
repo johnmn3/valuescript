@@ -1,12 +1,12 @@
 vs-record 1
 name vs.analyzer/zh-loop-site
 source src/vs/analyzer.vs
-span sha256:f71cd44b16deb879b595d0e6e28903a59a1d24fd2ef1577cd26697b144a838be 1155
-module fn fn.wasm sha256:9bcd46cf5b908dc31b50993b935fa66c2c6d034d1dcd6e372aecf421e7a7c746 2936 kind=1
+span sha256:02332f81649fae2450eb2a88455e5f3e83d6d2e6db55f080038d204f416a35a1 1081
+module fn fn.wasm sha256:32c0e9e5275bbeef750e979c0fc5c86a664a48cfe389e6cafb2ad44ec26b8ef2 2775 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "less-than"
-leaf fn 3 "vs.analyzer/zh-fresh-call?"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/zh-seed-pos"
 leaf fn 4 "vs.analyzer/zh-n"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
@@ -15,15 +15,14 @@ leaf fn 8 "zh__seed"
 leaf fn 9 "str"
 leaf fn 10 "vs.reader-host/sym"
 leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/make-list"
-leaf fn 17 "vs.macros/add-binding-locals"
-leaf fn 18 "vs.analyzer/zh-loop-site-at"
-leaf fn 19 "let"
-leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.macros/add-binding-locals"
+leaf fn 17 "vs.analyzer/zh-loop-site-at"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/accumulator-3"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-seed-sym
