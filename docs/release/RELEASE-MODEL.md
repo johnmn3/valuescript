@@ -57,6 +57,13 @@ git commit && git push origin HEAD:main              # 7. landed = on main: a no
 - **Caps.** A cut that makes any record (yours, or any record whose callee closure reaches yours) reach a
   capability its library lacks is refused with the call path. Widening a library's caps is a reviewed edit to
   `release/caps/<lib>.caps.edn` plus a `:cap-changes` row; hydrate refuses a silent caps move.
+- **Caps without records to cut.** A caps file added or edited when no records differ from the release (or before a
+  cut can run) is recorded with `bin/vs release caps-change <tree>`: RELEASE.edn `:caps` is re-stamped and each moved
+  library gets a `:cap-changes` row at the pinned version, its `:by` and `:why` read from the caps file (refused
+  without them). A cut does the same on its first delta. `bin/vs release check --caps` then proves every record of the
+  tree against the caps; a clean verdict is cached in `build/release-caps/<key>.edn`, the key sha256(the proof's
+  sources, the records' content digest, the caps bundle sha), so an unchanged tree reads and digests its records and
+  does not re-prove them.
 - **Refreeze** is coordinated, one agent at a time, on a quiet chain: `bin/vs release refreeze`, push, commit
   `RELEASE.edn`. Everyone else merges and then runs `bin/vs hydrate`.
 - **Upgrade** is always explicit. `bin/vs` prints a once-per-manifest notice when the pinned release is newer than

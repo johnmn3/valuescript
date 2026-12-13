@@ -1002,8 +1002,9 @@
    M5 receipt docs/release/receipts/mac-20261206-1702.txt: compiling it on first use AOT-built the front, 1216 C files).
    Its module is a blob of the release store, fetched with the release and sha256-verified, run on the engine's vs-aot
    when that answers from a prebuilt object (VS_AOT_NO_COMPILE=1: 69 otherwise), else on wasmtime, else refused; `/`
-   preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through."
-  [ctx words capture]
+   preopened as `/`. {:exit n :out s}: :out the tool's stdout when `capture`, else it is passed through. With `lock`,
+   each process runs under it (c/heavy-locked)."
+  [ctx words capture lock]
   (let [r (:vsroot ctx)
         st (release-store ctx)
         pinf (str r "/toolchain/release.pin")
@@ -1028,13 +1029,13 @@
             (when (not= k (release-pin-field pin "direct"))
               (b/errln! ctx "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)"))
             (let [n (when (fs/file? a)
-                      (h/proc-run (into [a "--host" "--dir" "/::/" t] words)
+                      (h/proc-run (c/heavy-locked (into [a "--host" "--dir" "/::/" t] words) lock)
                                   {:in :inherit :out outm :err :capture
                                    :env {"VS_AOT_NO_COMPILE" "1" "VS_AOT_PROGRESS" "0"}}))]
               (if (and n (not= 69 (:exit n)))
                 (do (b/err! ctx (:err n)) {:exit (:exit n) :out (:out n)})
-                (let [w (try (h/proc-run (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
-                                                "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words)
+                (let [w (try (h/proc-run (c/heavy-locked (into ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y"
+                                                              "-W" "max-wasm-stack=67108864" "--dir" "/::/" t] words) lock)
                                          {:in :inherit :out outm :err :inherit})
                              (catch :default _ nil))]
                   (if (and w (not= 127 (:exit w)))
@@ -1044,7 +1045,7 @@
 (defn- release-run!
   "the tool run with `words`, its exit code (stdout passed through)"
   [ctx words]
-  (:exit (release-tool ctx words false)))
+  (:exit (release-tool ctx words false nil)))
 
 (defn- aot-law
   "vs-aot --law: [toolchain-id host] — the host is the host-recipe directory's name before its first `.`"
@@ -1072,7 +1073,7 @@
         stage (str w "/" host)
         _ (fs/rm-rf w)
         _ (fs/mkdirs stage)
-        p (release-tool ctx ["delta-modules" r st d mods] true)
+        p (release-tool ctx ["delta-modules" r st d mods] true nil)
         paths (when (= 0 (:exit p)) (remove (fn [l] (= "" (str/trim l))) (str/split-lines (or (:out p) ""))))]
     (cond
       (not= 0 (:exit p)) 1
@@ -1114,6 +1115,35 @@
       0
       (do (b/errln! ctx "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)") 1))))
 
+(defn- release-cut-each!
+  "`vs release cut --each`: one process per phase, as the refreeze (toolchain/release.vs THE CUT IN ONE PROCESS PER
+   DELTA: one process ran the 2 GiB slab out after one delta over main's records, 2026-12-13): cut-plan, then
+   cut-group 0…n-1, each its own process and slab. Each group appends its delta to RELEASE.edn as it is cut (as
+   cut-each did); the first refusal stops the cut there, and cut --each again re-plans over the chain as it stands.
+   VS_HEAVY_LOCK (heavy-lock): each process takes the lock and drops it when it exits — the cut never holds it between
+   groups, so other heavy jobs run in its gaps (flock is not FIFO: a waiting job may go first)."
+  [ctx r st]
+  (let [lock (c/heavy-lock ctx)
+        p1 (if (and lock (not= 0 (:exit (try (h/proc-run ["flock" "--version"] {:in :inherit :out :capture :err :capture})
+                                              (catch :default _ {:exit 127})))))
+             (do (b/errln! ctx (str "vs: REFUSED: VS_HEAVY_LOCK is " lock " and there is no flock(1) on PATH")) {:exit 1})
+             (release-tool ctx ["cut-plan" r st] true lock))
+        o (or (:out p1) "")]
+    (b/out! ctx o)
+    (if (not= 0 (:exit p1))
+      1
+      (let [n (some (fn [line] (let [ws (str/split (str/trim line) #"\s+")]
+                                 (when (and (= (first ws) "RELEASE") (= (second ws) "cut-plan")
+                                            (re-matches #"[0-9]+" (nth ws 2 "")))
+                                   (parse-long (nth ws 2)))))
+                    (str/split-lines o))]
+        (if (nil? n)
+          (do (b/errln! ctx "vs: release cut --each: phase 1 printed no group count") 1)
+          (loop [i 0]
+            (cond (>= i n) 0
+                  (not= 0 (:exit (release-tool ctx ["cut-group" r st (str i)] false lock))) 1
+                  :else (recur (inc i)))))))))
+
 (defn release-run
   "`vs release <verb> …`, the tree and the store filled in; the exit code"
   [ctx args]
@@ -1122,13 +1152,13 @@
         [v & more] args
         a1 (first more)]
     (case v
-      "cut" (cond (= a1 "--each") (release-run! ctx ["cut-each" r st])
+      "cut" (cond (= a1 "--each") (release-cut-each! ctx r st)
                   a1 (release-run! ctx ["cut" r st a1])
                   :else (do (b/errln! ctx "vs: release cut <library>|--each") 1))
       "delta" (release-run! ctx (into ["delta" r st] more))
       ;; three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the 2 GiB
       ;; slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
-      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true)
+      "refreeze" (let [p1 (release-tool ctx ["refreeze-put" r st] true nil)
                        o (or (:out p1) "")]
                    (b/out! ctx o)
                    (if (not= 0 (:exit p1))
@@ -1142,7 +1172,7 @@
                          (not= 0 (release-run! ctx ["refreeze-again" r st h])) 1
                          :else (release-run! ctx ["refreeze-commit" r st h])))))
       "base" (if a1 (release-run! ctx ["base" r a1 st]) (do (b/errln! ctx "vs: release base <a.b.c>") 1))
-      "check" (release-run! ctx ["check" r])
+      "check" (release-run! ctx (if (= a1 "--caps") ["check" r "--caps"] ["check" r]))
       "status" (release-run! ctx ["status" r (release-cache ctx)])
       ;; the landing's mark: deltas 1…n are in this pair (default: the tree's shipped pair)
       "pair" (release-run! ctx ["pair" r (or a1 (b/file-sha ctx (b/artifact ctx)))])

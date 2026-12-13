@@ -144,15 +144,43 @@
     (when (and i (not (meta-entry? k))) [(subs k 0 i) (subs k (inc i))])))
 
 (defn- entries-by-dir
-  "{dir {file bytes}} of an entry map (image-records' grouping)"
+  "{dir {file bytes}} of an entry map (image-records' grouping): the keys sorted, each run of one directory's files built
+   into its map once (a directory that sorts in two runs, as a/x, a/x/y, a/x0 puts a in two, merges them). MEASURED
+   2026-12-13 (the record proof, wasmtime, slab growth over the grouping in a fresh process, the real 9,721-record
+   subset): a reduce of update over one growing map 124 MB (and ~60 KB a record past what the records hold at the full
+   tree, so check --caps peaked 1.92 GB at 19,441 records and ran the 2 GiB slab out at 22,436, land-next); sorting
+   [dir file value] triples first 218 MB; this 105 MB (built with reduce/assoc and no [k v] pair a file: 3-way, on 4,000 synthetic records: pairs 7.9 KB a record, p2 without file maps 4.2 KB). test/vs/record_proof_slab_test.vs pins the growth a record."
   [ents]
-  (reduce (fn [m [k v]] (if-let [[d f] (split-path k)] (update m d (fn [x] (assoc (or x {}) f v))) m)) {} ents))
+  (let [ks (sort (filter (fn [k] (and (str/index-of k "/") (not (meta-entry? k)))) (keys ents)))
+        dir-of (fn [k] (subs k 0 (str/last-index-of k "/")))
+        files-of (fn [grp] (reduce (fn [m k] (assoc m (subs k (inc (str/last-index-of k "/"))) (get ents k))) {} grp))]
+    (reduce (fn [m grp] (let [d (dir-of (first grp)) fm (files-of grp)]
+                          (assoc m d (if-let [x (get m d)] (into x fm) fm))))
+            {} (partition-by dir-of ks))))
 
 (defn image-records
   "{record-name {:dir :record :deps [callee…] :modules {entry bytes}}} of a jar-entry map (or a laid-out tree's map):
-   one pass, entries grouped by their directory"
+   one pass over the keys sorted, a record per run of one directory's files, built straight from the keys with no
+   per-directory file map (the proof's slab, 8,000 synthetic records: 5.0 KB a record against 9.0 KB through
+   entries-by-dir; test/vs/record_proof_slab_test.vs). A directory whose files sort in two runs (a/x, a/x/y, a/x0)
+   is two runs: their modules are merged."
   [ents]
-  (into {} (keep (fn [[d files]] (dir-record d files)) (entries-by-dir ents))))
+  (let [ks (sort (filter (fn [k] (and (str/index-of k "/") (not (meta-entry? k)))) (keys ents)))
+        dir-of (fn [k] (subs k 0 (str/last-index-of k "/")))
+        run-pair (fn [grp]
+                   (let [d (dir-of (first grp)) text (get ents (str d "/record"))]
+                     (when text
+                       [(or (record-name text) d)
+                        {:dir d :record text :deps (lines (get ents (str d "/deps")))
+                         :modules (reduce (fn [m k] (if (str/ends-with? k ".wasm") (assoc m k (get ents k)) m)) {} grp)}])))
+        pairs (vec (keep run-pair (partition-by dir-of ks)))
+        res (into {} pairs)]
+    (if (= (count res) (count pairs))
+      res
+      (into {} (vals (reduce (fn [m [nm r]]
+                               (let [d (:dir r) x (get m d)]
+                                 (assoc m d [nm (if x (update r :modules (fn [a] (into (:modules (second x)) a))) r)])))
+                             {} pairs))))))
 
 ;; ── the boot manifest: what a fresh boot loads from the image's records ──────────────────────────────────────────────
 ;; META-INF/vs/image.manifest is the manifest a loader walks (vs-boot --manifest, vs-embed --manifest, the Node host):
@@ -267,24 +295,21 @@
     "vs.core/resolve" "vs.core/ns-resolve" "vs.core/requiring-resolve" "vs.core/find-var" "vs.core/intern"
     "vs.core/eval" "vs.core/load-string" "vs.core/alter-var-root"})
 
-(def leaf-modules #{"l" "u" "r" "h" "k" "env"})
-
 (defn- module-caps
-  "caps a record module's import section proves: imports of the record ABI's own modules (l u r h k env) prove nothing;
-   any other import goes through build-proof's classify-import (a wasi or vs.host import is proven, an unknown refused)"
+  "caps a record module's import section proves, every import through build-proof's classify-import: the record ABI's
+   own modules (l u r h k env, build-proof's link-modules) prove nothing; a wasi or vs.host import is proven; an unknown
+   one is refused"
   [rec-name file bs]
   (let [m (wasm/parse-imports bs)]
     (reduce (fn [acc imp]
               (let [s (:bytes m)
                     module (subs s (first (:module imp)) (second (:module imp)))
                     name (subs s (first (:name imp)) (second (:name imp)))]
-                (if (contains? leaf-modules module)
-                  acc
-                  (let [c (proof/classify-import module name (:kind imp))]
-                    (when (= :unknown (:class c))
-                      (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name
-                                                      ", which no capability table names") {:record rec-name :import (str module "/" name)}))
-                    (into acc (:caps c))))))
+                (let [c (proof/classify-import module name (:kind imp))]
+                  (when (= :unknown (:class c))
+                    (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name
+                                                    ", which no capability table names") {:record rec-name :import (str module "/" name)}))
+                  (into acc (:caps c)))))
             #{} (:imports m))))
 
 (defn direct-caps
@@ -346,13 +371,40 @@
         (contains? recs (str "vs.core/" n)) (str "vs.core/" n)
         :else nil))
 
+(def dispatch-callees
+  "records an edge INTO which reach does not follow: the runtime's function-value dispatchers. prog-h-hof-apply calls the
+   function VALUE a program handed it (a watch fn, a swap! fn, a map fn); that value is named by the record that passes
+   it, so its caps are the passer's own reach (its deps name it), and the dispatcher's own closure (every fn a generic
+   apply can spread an argument through: cons, seq, the file-backed lazy text) is not a cap of every caller of swap!.
+   MEASURED 2026-12-13 on land-next's 22,436 records: swap! -> ... -> notify-w -> prog-h-hof-apply -> prog--cons ->
+   prog--seq -> materialise-text! -> wasi/path-read was on 764 of the 1,215 CAP REFUSED paths and on the cons ->
+   materialise-text! reach that cohost-release saw on G4."
+  #{"vs.core/prog-h-hof-apply"})
+
+(def dispatch-edges
+  "[caller callee] edges reach does not follow: realizing a lazy value another record made. prog-h-lzitems realizes a
+   seq's lazy items; one item may be a deferred text (materialise-text!, a file read). The deferred text was made by a
+   record that names the file (file-range, deferred-text, line-view: each keeps its own reach), so the realization is not
+   a cap of every seq caller. 792 of the 1,215 paths crossed it."
+  #{["vs.core/prog-h-lzitems" "vs.core/materialise-text!"]})
+
+(defn- followed?
+  "true when reach follows the edge caller -> callee (both resolved record names)"
+  [caller callee]
+  (not (or (contains? dispatch-callees callee) (contains? dispatch-edges [caller callee]))))
+
+(defn- callees-of
+  "the resolved callee record names of record n that reach follows"
+  [recs n]
+  (filter (fn [c] (followed? n c)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n)))))
+
 (defn- closure-of
   "every record name reachable from `names` through deps in recs"
   [recs names]
   (loop [todo (vec names) seen (set names)]
     (if (empty? todo) seen
         (let [n (peek todo)
-              up (remove seen (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))]
+              up (remove seen (callees-of recs n))]
           (recur (into (pop todo) up) (into seen up))))))
 
 (defn reach
@@ -367,7 +419,7 @@
   ([recs names direct]
    (let [sub (closure-of recs names)
          dc (fn [n] (or (get @direct n) (let [d (direct-caps n (get recs n))] (swap! direct assoc n d) d)))
-         callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))))]) sub))
+         callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (callees-of recs n))))]) sub))
          callers (reduce (fn [m [n cs]] (reduce (fn [m c] (update m c (fnil conj []) n)) m cs)) {} callees)
          start (into {} (map (fn [n] (let [d (dc n)] [n {:caps (:caps d) :path (into {} (map (fn [[c via]] [c [n via]]) (:via d)))}])) sub))
          final (loop [st start todo (vec sub) queued (set sub)]
@@ -392,34 +444,144 @@
 (defn reverse-closure
   "every record of recs whose callee closure contains one of `touched` (the touched records included)"
   [recs touched]
-  (let [rdeps (reduce (fn [m [n r]] (reduce (fn [m c] (if-let [cn (resolve-callee recs c)] (update m cn (fnil conj #{}) n) m)) m (:deps r)))
+  (let [rdeps (reduce (fn [m [n r]] (reduce (fn [m cn] (update m cn (fnil conj #{}) n)) m (callees-of recs n)))
                       {} recs)]
     (loop [todo (vec touched) seen (set touched)]
       (if (empty? todo) seen
           (let [n (peek todo) up (remove seen (get rdeps n))]
             (recur (into (pop todo) up) (into seen up)))))))
 
+(defn- record-findings
+  "[[message data] …] of record n judged against its library's caps in bundle, given rs (reach's answer over the image):
+   the first is what verdict refuses with. Empty when the record's reach is within its library's caps."
+  [bundle rs n]
+  (let [lib (library-of bundle (record-ns n))
+        m (get bundle lib)
+        r (get rs n)]
+    (cond
+      (nil? lib)
+      [[(str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}]]
+      :else
+      (vec (concat
+            (when (and (:dynamic? r) (not (:dynamic m)))
+              [[(str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
+                     ", a dynamic Var reach, and " lib " is not :dynamic")
+                {:record n :library lib}]])
+            (keep (fn [c]
+                    (when-not (contains? (:caps m) c)
+                      [(str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                            (str/join " -> " (get-in r [:path c])))
+                       {:record n :library lib :capability c :path (get-in r [:path c])}]))
+                  (sort (:caps r))))))))
+
 (defn verdict
   "check every record in `names` against its library's caps in bundle; returns {:ok true :checked n :reach {rec caps}}
    or throws :release/cap-refused naming the record, the library, the capability and the call path"
   ([bundle recs names] (verdict bundle recs names (atom {})))
   ([bundle recs names direct]
-  (let [rs (reach recs names direct)]
-    (doseq [n (sort names)]
-      (let [lib (library-of bundle (record-ns n))
-            m (get bundle lib)
-            r (get rs n)]
-        (when (nil? lib)
-          (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
-        (when (and (:dynamic? r) (not (:dynamic m)))
-          (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
-                                          ", a dynamic Var reach, and " lib " is not :dynamic") {:record n :library lib}))
-        (doseq [c (sort (:caps r))]
-          (when-not (contains? (:caps m) c)
-            (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
-                                            (str/join " -> " (get-in r [:path c])))
-                  {:record n :library lib :capability c :path (get-in r [:path c])})))))
-    {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
+   (let [rs (reach recs names direct)]
+     (doseq [n (sort names)]
+       (when-let [[msg data] (first (record-findings bundle rs n))]
+         (fail :release/cap-refused msg data)))
+     {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
+
+(defn records-findings
+  "THE RECORD PROOF over a tree's records (the tree gates' records mode; `release check --caps`): `ents` is the
+   {entry bytes} map of <tree>/records/** (entries named records/<ns>/<def>/<file>), `bundle` the caps set. Every
+   finding, not the first only: {:checked n :red [line …]}. A record whose own reading is refused (an import no
+   capability table names, a host-bound name the host-name table does not map) is a finding and is left out of the
+   reach; every other record is judged by `verdict`'s rules (library owns its namespace, :dynamic, reach ⊆ caps),
+   its reach taken over the records that read."
+  [bundle ents]
+  (let [recs (image-records ents)
+        direct (atom {})
+        refused (atom [])
+        ok (into {} (keep (fn [[n r]]
+                            (try (swap! direct assoc n (direct-caps n r)) [n r]
+                                 (catch Exception e (swap! refused conj (ex-message e)) nil)))
+                          recs))
+        rs (reach ok (keys ok) direct)]
+    {:checked (count recs)
+     :red (vec (concat (sort @refused)
+                       (mapcat (fn [n] (map first (record-findings bundle rs n))) (sort (keys ok)))))}))
+
+(defn records-digest
+  "the content digest of a records tree's entry map {entry bytes}: sha256 over its sorted `<entry> <sha256 of the bytes>`
+   lines (a renamed, added, removed or edited file moves it)"
+  [ents]
+  (sha/hex (str/join "\n" (map (fn [k] (str k " " (sha/hex (get ents k)))) (sort (keys ents))))))
+
+(defn caps-verdict-key
+  "the cache key of a record proof: sha256 over the proof's DEFINITION digest (its sources' content, the caller's),
+   the records' content digest and the caps bundle's sha. Keyed by definition and content, never by expression text"
+  [def-digest ents bundle]
+  (sha/hex (str "vs-caps-verdict 1\n" def-digest "\n" (records-digest ents) "\n" (bundle-sha bundle) "\n")))
+
+(defn records-findings-cached
+  "records-findings behind a cache: (cache-get key) answers the stored result or nil, (cache-put! key result) stores
+   one; only a clean result (no finding) is stored, so a red tree is re-proven every time. Returns the result with
+   :key and :hit (true when the proof was not re-run)"
+  [cache-get cache-put! def-digest bundle ents]
+  (let [k (caps-verdict-key def-digest ents bundle)
+        hit (cache-get k)]
+    (if hit
+      (assoc hit :key k :hit true)
+      (let [f (records-findings bundle ents)]
+        (when (empty? (:red f)) (cache-put! k {:checked (:checked f) :red []}))
+        (assoc f :key k :hit false)))))
+
+(defn restamp-caps
+  "the manifest m moved to the caps bundle at a cut: :caps re-stamped ({:bundle :libs}) and one :cap-changes row per
+   library whose caps entry is new or moved, :at the version `at` (PLAN §11.3: a caps.edn never moves silently). A
+   moved library's caps file must name :by and :why (a caps change is a reviewed edit); a library dropped from the
+   bundle is refused. A new library's row carries :added, its caps. Unmoved caps: m as it was."
+  [m bundle at]
+  (let [old (get-in m [:caps :libs] {})
+        new (lib-shas bundle)
+        moved (sort (filter (fn [lib] (not= (get old lib) (get new lib))) (keys new)))
+        gone (sort (remove (fn [lib] (contains? new lib)) (keys old)))]
+    (when (seq gone)
+      (fail :release/caps-file (str "REFUSED: release/caps dropped " (str/join ", " gone) " (a library's caps are narrowed, never removed)") {:libraries gone}))
+    (if (empty? moved)
+      m
+      (let [rows (mapv (fn [lib]
+                         (let [c (get bundle lib)]
+                           (when-not (and (string? (:by c)) (seq (:by c)) (string? (:why c)) (seq (:why c)))
+                             (fail :release/caps-file (str "REFUSED: release/caps " lib " moved and its caps file names no :by and :why"
+                                                           " (a caps change is a reviewed edit)") {:library lib}))
+                           (merge {:at at :library lib :from (get old lib) :to (get new lib) :by (:by c) :why (:why c)}
+                                  (if (contains? old lib) {} {:added (:caps c)}))))
+                       moved)]
+        (-> m
+            (assoc :caps {:bundle (bundle-sha bundle) :libs new})
+            (update :cap-changes (fn [v] (into (or v []) rows))))))))
+
+;; release caps-change: the caps re-stamp with no records to cut
+(defn caps-change
+  "release caps-change on manifest m: m re-stamped to the bundle at its own version (restamp-caps, so a moved caps file
+   must name :by and :why), as {:manifest m2 :rows <the :cap-changes rows it added>}; refused when release/caps matches
+   m's :caps (nothing to record)"
+  [m bundle]
+  (let [m2 (restamp-caps m bundle (:version m))
+        rows (vec (drop (count (:cap-changes m)) (:cap-changes m2)))]
+    (when (empty? rows)
+      (fail :release/caps-file "REFUSED: release/caps matches RELEASE.edn :caps (no caps change)" {}))
+    {:manifest m2 :rows rows}))
+
+(defn- at? [i] (and (some? i) (>= i 0)))
+
+(defn stamp-renamed?
+  "a built/ stamp k (records/<ns>/<def>/built/<dep>@<hash>) a tree no longer has was renamed FORWARD: the tree holds a
+   stamp of the same definition and dependency under a name seen? (base + chain) never had — a build after the cut
+   re-stamped it. A tree behind the release holds the older name instead, which base + chain had. (2026-12-13: the cut
+   over main 3298335813 was refused at eve.coll/seq-reduce's expand-by-name@b1d3ed352921, written by chain delta
+   ead68c11 of 0.9.5.65, which main re-stamped @38e6ada78bc9 at 9f01ce468bb and @71043b2e8a94 at the collation — the
+   eight one-stamp deltas 10 11 16 17 25 27 32 34 had no other entry for the tree to show.)"
+  [k tree-keys seen?]
+  (let [i (str/index-of k "/built/") j (str/last-index-of k "@")]
+    (and (at? i) (at? j) (> j i)
+         (let [p (subs k 0 (inc j))]
+           (boolean (some (fn [t] (and (not= t k) (str/starts-with? t p) (not (seen? t)))) tree-keys))))))
 
 ;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
 

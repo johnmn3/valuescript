@@ -1,5 +1,6 @@
 ;; release/caps/java.util.List.caps.edn — library java.util.List's capability constraint (docs/release-model-PLAN.md §11).
 ;; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.
 ;; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.
-{:bootstrapped "census at base 0.9.4" :caps #{} :dynamic false :library "java.util.List" :namespaces #{"java.util.List"}}
-
+{:bootstrapped "census at base 0.9.4" :caps #{"wasi:cli/stdin" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"} :dynamic false :library "java.util.List" :namespaces #{"java.util.List"}
+ :by "ts-numbers (release G1, ts/release-g1g3; land-next green)"
+ :why "land-next's records of this namespace carry deps (main's carried none, so the 0.9.4 census saw an empty reach); their static reach through vs.core's generic machinery is the closure eve.vec and java.lang.Math already declare: prog-h-type-claim! -> swap! -> notify -> hof-apply -> seq -> materialise-text! -> prog-h-read-line -> prog-h-stdin-more -> wasi/fd-read. Re-derived 2026-12-13 on land-next's 22,436 records (release check --caps)."}

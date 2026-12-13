@@ -125,8 +125,11 @@
   "THE LINK's own module universe: imports of these are satisfied by sibling modules at link time and
    prove no host capability. Enumerated from the shipped corpus (the kernel modules of
    src/vs/kernel/wasm — kernel, eve, atom, alloc, hamt — the value modules string/list/vec, the env and
-   host modules of the linktools fixtures, and the fixtures' single-letter module names)."
-  #{"kernel" "eve" "atom" "alloc" "hamt" "string" "list" "vec" "host" "env" "sha256" "xxhash" "rb" "u" "r" "h" "k" "m"})
+   host modules of the linktools fixtures, and the fixtures' single-letter module names). A record module's
+   own ABI modules are u r h k env and l (l.<name>: a Var the pair resolves at load; the capability a
+   host-bound one reaches is the record's own leaf/deps rows, vs.toolchain.release/direct-caps, never the
+   import name), so prove-module! classifies a record module instead of refusing its l imports as UNKNOWN."
+  #{"kernel" "eve" "atom" "alloc" "hamt" "string" "list" "vec" "host" "env" "sha256" "xxhash" "rb" "u" "r" "h" "k" "m" "l"})
 
 ;; ── the checker ─────────────────────────────────────────────────────────────────────────────────────
 
