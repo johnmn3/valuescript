@@ -76,7 +76,8 @@
     (is (= dep (:label proof-v1)))
     (is (= dep-caps (:caps proof-v1)))
     (is (= #{"wasi:cli/environment"} (get-in proof-v1 [:reach "mini.core/f"])))
-    (is (= {:ok true :records 3 :modules 0} (:cap-verdict proof-v1))))
+    (is (= {:ok true :records 3 :modules 0} (:cap-verdict proof-v1)))
+    (is (= [] (:warnings proof-v1))))
   (testing "a module leg is proven by its imports"
     (let [p (rel/prove-jar (leg-jar #{"wasi:cli/environment"} wasm-env))]
       (is (= {:vs #{"wasi:cli/environment"}} (:caps p)))
@@ -87,9 +88,15 @@
     (is (= (jar/jar-digest jar-v1) (:sha256 leaf-v1)))
     (is (= {:ok true :records 3 :modules 0} (:cap-verdict leaf-v1)))
     (is (not= (:sha256 leaf-v1) (:sha256 leaf-v2))))
-  (testing "a caps.edn wider than the proof is a budget, not a lie: the leaf is the proven set"
+  (testing "a caps.edn wider than the proof is a budget, not a lie: the leaf is the proven set, with a WARN row"
     (let [p (rel/prove-jar (dep-jar v1-ents (conj v1-reach "wasi:random/random")))]
-      (is (= dep-caps (:caps p))))))
+      (is (= dep-caps (:caps p)))
+      (is (= 1 (count (:warnings p))))
+      (is (= :vs (:leg (first (:warnings p)))))
+      (is (= ["wasi:random/random"] (:beyond-proof (first (:warnings p)))))
+      (is (has-sub (:line (first (:warnings p))) "WARN: jar //src/mini:mini.core"))
+      (is (has-sub (:line (first (:warnings p))) "beyond its proof"))
+      (is (= [(:line (first (:warnings p)))] (rel/proof-warning-lines {dep p proof-v1 proof-v1}))))))
 
 (deftest a-caps-edn-that-disagrees-with-the-proof-is-refused
   (testing "records reaching wasi:cli/environment under a caps.edn claiming {:vs #{}}: refused naming the path"
@@ -190,7 +197,8 @@
     (is (= [] (verify lock-v1 {dep proof-v1}))))
   (testing "a leaf ingested as caps.edn leaf facts (no verdict) fails verify, naming the jar"
     (let [ps (verify (assoc-in lock-v1 [:resolved dep] {:jar-sha256 (:sha256 leaf-v1)}))]
-      (is (some (fn [p] (has-sub p (str "jar leaf " dep " carries no ok record-proof verdict"))) ps))))
+      (is (some (fn [p] (has-sub p (str "jar leaf " dep " carries no ok record-proof verdict"))) ps))
+      (is (some (fn [p] (has-sub p "re-ingest with `build-lock jars`")) ps))))
   (testing "a jar that no longer re-proves to the lock, or is refused, or is absent, fails verify"
     (let [ps (verify lock-v1 {dep proof-v2})]
       (is (some (fn [p] (has-sub p "is not the lock's")) ps))
@@ -220,3 +228,67 @@
   (testing "a stale consumer lock (v1 world, v2 jar leaf) is a caps-mismatch, not a silent pass"
     (let [stale (assoc-in lock-v1 [:caps dep] (:caps leaf-v2))]
       (is (= [:caps-mismatch] (mapv :problem (model/lock-manifest-problems stale app-manifest)))))))
+
+;; ── re-proof from disk (build-lock verify, check-build-lock): release/lock-jar-proofs ─────────────────────────────
+
+(def lock-v1-disk (assoc-in lock-v1 [:resolved dep :jar] "jars/mini.core.jar"))
+
+(deftest jar-leaves-re-prove-from-disk
+  (testing "the jar at :resolved :jar re-proves to the lock: verify passes"
+    (let [ps (rel/lock-jar-proofs lock-v1-disk nil {"jars/mini.core.jar" jar-v1})]
+      (is (= [dep] (keys ps)))
+      (is (= (:caps proof-v1) (:caps (get ps dep))))
+      (is (= [] (verify lock-v1-disk ps)))))
+  (testing "the file replaced by a wider jar: verify fails on sha and caps"
+    (let [ps (rel/lock-jar-proofs lock-v1-disk nil {"jars/mini.core.jar" jar-v2})]
+      (is (some (fn [p] (has-sub p "is not the lock's")) (verify lock-v1-disk ps)))))
+  (testing "the file replaced by a lying jar: the refusal is the verify failure"
+    (let [ps (rel/lock-jar-proofs lock-v1-disk nil {"jars/mini.core.jar" (dep-jar v1-ents #{})})]
+      (is (has-sub (:error (get ps dep)) "JAR REFUSED"))
+      (is (some (fn [p] (has-sub p "REFUSED on re-proof")) (verify lock-v1-disk ps)))))
+  (testing "the file absent, or no :jar recorded: not re-proven"
+    (is (some (fn [p] (has-sub p "was not re-proven")) (verify lock-v1-disk (rel/lock-jar-proofs lock-v1-disk nil {}))))
+    (is (some (fn [p] (has-sub p "was not re-proven")) (verify lock-v1 (rel/lock-jar-proofs lock-v1 nil {"jars/mini.core.jar" jar-v1}))))))
+  (testing "the consumer's budget for the dependency label (bazel.vs.edn :targets) holds on the re-proof"
+    (let [cfg {:targets [{:label dep :caps {:vs #{"wasi:cli/stdout"}}}]}
+          ps (rel/lock-jar-proofs lock-v1-disk cfg {"jars/mini.core.jar" jar-v1})]
+      (is (has-sub (:error (get ps dep)) "outside the consumer's budget"))))
+  (testing "a lock with no jar leaf has no proofs to make"
+    (is (nil? (rel/lock-jar-proofs app-lock nil {})))))
+
+;; ── the consumer's :cap-changes rows (PLAN §11.3) ─────────────────────────────────────────────────────────────────
+
+(def widen-added {:vs #{"wasi:http/outgoing-handler" "wasi:http/types"}})
+(def lock-v1-v2 (model/lock-with-jar-deps lock-v1 [leaf-v2] {app [dep]} {:why "the http client" :by "john"}))
+
+(deftest a-widening-dependency-needs-a-cap-changes-row
+  (testing "re-ingesting a widened jar without a reason is refused, naming the dependency and capabilities"
+    (let [e (thrown #(model/lock-with-jar-deps lock-v1 [leaf-v2] {app [dep]}))]
+      (is (= :build-model/unrecorded-widening (:type (ex-data e))))
+      (is (has-sub (ex-message e) dep))
+      (is (has-sub (ex-message e) "wasi:http/outgoing-handler"))
+      (is (has-sub (ex-message e) "build-lock jars --why"))))
+  (testing "with a reason, the lock gains the row and the new sets"
+    (is (= [{:label dep :from-sha256 (:sha256 leaf-v1) :to-sha256 (:sha256 leaf-v2)
+             :added widen-added :removed {} :why "the http client" :by "john"}]
+           (:cap-changes lock-v1-v2)))
+    (is (= (:caps leaf-v2) (get-in lock-v1-v2 [:caps dep])))
+    (is (= (:sha256 leaf-v2) (get-in lock-v1-v2 [:resolved dep :jar-sha256]))))
+  (testing "the row round-trips through the canonical lock text, and the lock still verifies"
+    (is (= lock-v1-v2 (model/read-lock (model/lock->text lock-v1-v2))))
+    (is (= [] (verify lock-v1-v2))))
+  (testing "caps-diff's rule: the widening with its row passes; without one it fails naming the dependency"
+    (is (= [] (model/cap-change-problems lock-v1 lock-v1-v2)))
+    (let [ps (model/cap-change-problems lock-v1 lock-v2)]
+      (is (= 1 (count ps)))
+      (is (has-sub (first ps) (str "dependency " dep " widens by wasi:http/outgoing-handler, wasi:http/types")))
+      (is (has-sub (first ps) "no :cap-changes row"))))
+  (testing "rows are append-only"
+    (is (has-sub (first (model/cap-change-problems lock-v1-v2 (assoc lock-v1-v2 :cap-changes []))) "append-only")))
+  (testing "a narrowing re-ingest records a row without asking for a reason"
+    (let [l (model/lock-with-jar-deps lock-v1-v2 [leaf-v1] {app [dep]})]
+      (is (= {:label dep :added {} :removed widen-added :why "narrowed"}
+             (select-keys (last (:cap-changes l)) [:label :added :removed :why])))
+      (is (= [] (model/cap-change-problems lock-v1-v2 l)))))
+  (testing "re-ingesting the same jar adds no row"
+    (is (nil? (:cap-changes (model/lock-with-jar-deps lock-v1 [leaf-v1] {app [dep]}))))))

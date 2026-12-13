@@ -126,6 +126,7 @@
                               pf (try (release/prove-jar jb)
                                       (catch Exception e (fail! (str j ": " (ex-message e)))))
                               caps (into #{} (mapcat identity (vals (:caps pf))))
+                              _ (doseq [w (:warnings pf)] (println (str "vs-install: " j ": " (:line w))))
                               over (remove proven caps)]
                           (when (seq over) (fail! (str j " declares " (str/join ", " (sort over)) " beyond the app module's proven caps")))
                           (write! (str out "/lib/" (base j)) jb)
@@ -187,7 +188,9 @@
                                       :else
                                       ;; G8: re-prove the shipped jar; its proven caps must be INSTALL.edn's and
                                       ;; within the module's proven caps
-                                      (let [r (try {:caps (into #{} (mapcat identity (vals (:caps (release/prove-jar jb)))))}
+                                      (let [r (try (let [pf (release/prove-jar jb)]
+                                                     (doseq [w (:warnings pf)] (println (str "vs-install: CHECK " (:jar l) ": " (:line w))))
+                                                     {:caps (into #{} (mapcat identity (vals (:caps pf))))})
                                                    (catch Exception e {:error (ex-message e)}))]
                                         (cond (:error r) [(str (:jar l) " refused on re-proof: " (:error r))]
                                               (not= (:caps r) (set (:caps l))) [(str (:jar l) " re-proves caps other than INSTALL.edn's")]

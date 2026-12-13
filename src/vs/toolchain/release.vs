@@ -782,8 +782,10 @@
    A declared leg nothing proves, an entry that is neither a record nor a declared leg, and a proven capability the
    caps.edn does not declare are refused. The optional budget (a set, or {leg #{…}}) is the consumer's budget for this
    dependency: a proven capability outside it is refused. Refusals throw :release/jar-refused, message \"JAR REFUSED
-   <sha16>: …\". Returns {:label :caps {leg #{proven…}} :declared {leg #{…}} :sha256 :reach {record #{…}}
-   :cap-verdict {:ok true :records n :modules n}}."
+   <sha16>: …\". A caps.edn WIDER than the proof is accepted (it is a budget, not a lie; the consumer takes the
+   proven set) and reported: one :warnings row per such leg, {:leg :beyond-proof [cap…] :line \"WARN: …\"}.
+   Returns {:label :caps {leg #{proven…}} :declared {leg #{…}} :sha256 :reach {record #{…}}
+   :cap-verdict {:ok true :records n :modules n} :warnings [row…]}."
   ([jar-bytes] (prove-jar jar-bytes nil))
   ([jar-bytes budget]
    (let [sha (sha/hex jar-bytes)
@@ -845,4 +847,34 @@
            (when (seq over)
              (refuse (str "CAP REFUSED: " label " leg " leg " reaches " (str/join ", " over) " outside the consumer's budget") {:leg leg :capability (first over)})))))
      {:label label :caps proven :declared declared :sha256 sha :reach (if v (:reach v) {})
-      :cap-verdict {:ok true :records (count recs) :modules (reduce + 0 (map count (vals legs)))}})))
+      :cap-verdict {:ok true :records (count recs) :modules (reduce + 0 (map count (vals legs)))}
+      :warnings (vec (keep (fn [[leg s]]
+                             (let [beyond (vec (sort (remove s (get declared leg))))]
+                               (when (seq beyond)
+                                 {:leg leg :beyond-proof beyond
+                                  :line (str "WARN: jar " label " (" (sha16 sha) ") leg " leg " caps.edn declares "
+                                             (str/join ", " beyond) " beyond its proof; the consumer takes the proven set")})))
+                           proven))})))
+
+(defn lock-jar-proofs
+  "G8, for the tools that verify a consumer lock (build-lock verify, check-build-lock): {label proof-or-{:error
+   msg}} for every jar leaf of lock, each re-proven by prove-jar from the bytes (read-jar <its :resolved :jar
+   path>) — under the consumer's budget for its label when config (bazel.vs.edn data) has a :targets entry for it
+   with :caps. A leaf with no :jar, or whose file read-jar does not find (nil), is left out, so verify-lock reports
+   it as not re-proven. nil when the lock has no jar leaf."
+  [lock config read-jar]
+  (let [labels (model/jar-leaf-labels lock)
+        budget (fn [label] (some (fn [t] (when (= label (:label t)) (:caps t))) (:targets config)))]
+    (when (seq labels)
+      (into {} (keep (fn [label]
+                       (let [p (get-in lock [:resolved label :jar])
+                             bs (when (string? p) (read-jar p))]
+                         (when bs
+                           [label (try (prove-jar bs (budget label))
+                                       (catch Exception e {:error (ex-message e)}))])))
+                     (sort labels))))))
+
+(defn proof-warning-lines
+  "the WARN lines of every proof in a {label proof} map (lock-jar-proofs), sorted by label"
+  [proofs]
+  (vec (mapcat (fn [[_ p]] (map :line (:warnings p))) (sort-by key (or proofs {})))))
