@@ -241,6 +241,12 @@
      (wasm/import compiler/vs.analyzer/form-vec [:i32])
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
+     ;; TYPES AS FACTS (docs/type-system/U1-types-as-facts.md §2.5): driver -> corpus edges, as ses-load-now? is
+     (wasm/import compiler/vs.analyzer/ty-arm! [:i32])   ;; session start arms inference (VS_TYPES=0 keeps it off)
+     (wasm/import compiler/vs.analyzer/ty-infer-root! [:i32 :i32])   ;; stage 2: one analyzed root into the session's ty-env
+     (wasm/import compiler/vs.analyzer/ty-install! [:i32 :i32])   ;; the bundle's tag 11: a summary read, not re-inferred
+     (wasm/import compiler/vs.analyzer/ty-close! [])   ;; `dump`: the SCC re-solve over the final callee summaries
+     (wasm/import compiler/vs.analyzer/ty-dump-rows [])   ;; `dump`: "<name> <text>" per definition inferred, the F rows
      (wasm/import vars/vr-find-root [:i32])   ;; THE CACHE: an entry, a generation (ses_hit, ses_gen)
      ;; var-registry seeds for boot-init (moved from interpreter.vs, convergence step 2)
      (wasm/import vars/vr-set [:i32 :i32])
@@ -15365,6 +15371,10 @@
                        (wasm/i32-load ss :offset 1408)))
                    (program/unrchk) -1)))
              (wasm/when ck (wasm/set! deps (program/macedges 0)))
+             ;; TYPES AS FACTS (U1 §2.5 item 3): the root into ty-env — outside the try-table, as ty-infer-root! never
+             ;; throws and must never turn a compile into an E row; before t1, so the T row's analyze field includes it
+             (wasm/when (wasm/= why -1)
+               (wasm/drop (compiler/vs.analyzer/ty-infer-root! pnode (wasm/i32-load ss :offset 1404))))
              (wasm/when (wasm/not= why -1)
                (program/unrarm)
                (ses_row ss 69 id prc 2 (wasm/i32-load stg :offset 4000) (wasm/memory-size)
@@ -16705,6 +16715,18 @@
                (wasm/set! p (wasm/+ p nl))
                (wasm/drop (vars/vr-set (ses_key stg ss 544502560 nm 0) (runtime/runtime_box_i32 1)))   ;; " st "
                (wasm/br L))
+             ;; tag 11: THE TYPE TABLE (U1 §2.6) — 11 · namelen · name · textlen · text: a definition's summary into
+             ;; ty-env as written, not re-inferred (vs.analyzer/ty-install!)
+             (wasm/when (wasm/= t 11)
+               (wasm/set! nl (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/set! nm (kernel/string_intern p nl))
+               (wasm/set! p (wasm/+ p nl))
+               (wasm/set! ll (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/drop (compiler/vs.analyzer/ty-install! nm (kernel/string_intern p ll)))
+               (wasm/set! p (wasm/+ p ll))
+               (wasm/br L))
              (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read
              (wasm/br done)))
          (wasm/i32-store ss (wasm/+ form0 fmax) :offset 1412)
@@ -16728,6 +16750,7 @@
          (wasm/i32-store ss (compiler/vs.analyzer-scope/sc-new) :offset 1400)
          (wasm/i32-store ss (compiler/vs.analyzer-scope/nsc-new 0) :offset 1404)
          (wasm/i32-store ss (program/dopts0) :offset 1408)
+         (wasm/drop (compiler/vs.analyzer/ty-arm! (runtime/runtime_box_i32 1)))   ;; U1 §2.5: inference armed in THE SESSION only
          (wasm/i32-store ss 0 :offset 1412)
          (wasm/i32-store ss 0 :offset 1416)
          (wasm/i32-store ss 0 :offset 1420)
@@ -16988,6 +17011,17 @@
                    (wasm/when r (ses_row ss 65 id i r 0 0 0 0))
                    (wasm/set! i (wasm/+ i 1))
                    (wasm/br al)))
+               ;; TYPES AS FACTS (U1 §2.5 item 5), under the A rows' rule (it allocates, so before the arena): the SCC
+               ;; re-solve, then `F <id> 0 0 0 0 0 <name> <text>` per definition this session inferred
+               (wasm/drop (compiler/vs.analyzer/ty-close!))
+               (wasm/set! r (compiler/vs.analyzer/ty-dump-rows))
+               (wasm/set! i 0)
+               (wasm/block fd
+                 (wasm/loop fl
+                   (wasm/br-if fd (wasm/>= i (program/uzp1 (program/fc r))))
+                   (ses_row ss 70 id 0 0 0 0 0 (program/fnth r i))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br fl)))
                (ses_pub stg ss)
                (pair_dump stg (wasm/i32-load ss :offset 1424))
                ;; the transients' persistent!: no write reaches either table after the dump (tx_own refuses it)

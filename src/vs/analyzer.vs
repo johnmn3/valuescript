@@ -26382,7 +26382,7 @@
   (swap! ty-env assoc name {:text text :cs nil :src :installed})
   1)
 
-(defn ty-close! []   ;; §2.7: re-solve every session definition in SCC order with the final callee summaries
+(defn ty-close-now! []
   (let [env (deref ty-env)
         names (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (if (= (:src e) :session) (some? (:cs e)) false) false) (conj a nm) a)))
                       [] (deref ty-order))
@@ -26413,6 +26413,9 @@
         (catch Throwable e
           (doseq [nm grp] (swap! ty-env assoc nm (assoc (get (deref ty-env) nm) :text (ty-refusal e)))))))
     (count names)))
+
+(defn ty-close! []   ;; §2.7: re-solve every session definition in SCC order with the final callee summaries; never throws (dump calls it)
+  (try (ty-close-now!) (catch Throwable e 0)))
 
 (defn ty-dump-rows []   ;; after ty-close!: "<name> <text>" for every definition inferred in this session, sorted by name
   (let [env (deref ty-env)]
