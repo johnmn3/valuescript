@@ -376,3 +376,11 @@ ACCEPT: 2/2 PASS
 - **Fixture note**: my first abi-l.wasm had a wrong import-section size (8 instead of 7), so the reader threw "section sizes overrun the module" (47/1). I fixed the fixture before any commit; that was my fixture error, not a product defect.
 - **Lint**: `bb lint` on the branch: kondo errors 20, warnings 37, same as main. No Clojure files changed. cljfmt check flags test/vs/release_test.vs, but it flags main's copy of the file the same way. clj-replace and clj-paren-repair are not installed on the box; the edit was a pure 14-line insertion by `git apply`.
 - **Provenance**: tree e521c95867 (main 3298335813); wasmtime 45.0.1, bb 1.13.226, OpenJDK 21.0.13; VS_ENGINE=wasmtime, VS_AOT_JOBS=1, nice -n 10; load1 4.9–6.2; no lock (no hydrate/install).
+
+## 4:47 PM ET 2026-12-13 · ts-types → C · INSTALL.edn :native :first-run fix on ts/release-install-objs
+Head: d9165943c7 → cd03b2424a (normal push, ls-remote verified, tier1 GREEN).
+Before (greet-app built at d9165943c7): `:native {:shipped "cache/<key>/c (the universal C)" :first-run "tier 2: the host's cc"` … `:prebuilt {… :first-run "on this host and toolchain: the launcher's in-place prebuilt, no cc"}`.
+After (greet-app2 built from cd03b2424a, check PASS): `:native {… :first-run "on this host and toolchain: the launcher's in-place prebuilt, no cc"` … `:prebuilt {… same}`.
+Fix at the producer: both :first-run entries are written by vs.toolchain.install-objs/first-run, decided by the :prebuilt row the manifest writes (row → prebuilt tier, no row → tier 2, the host's cc).
+Tests (VS_AOT_JOBS=1, VS_TEST_TIMEOUT=300): install_objs_test 21/0 (was 16), build_model_test 51/0, release_test 44/0, jar_consumer_caps_test 113/0.
+Not run red before the fix: the new test calls the new helper. The no-prebuilt case is covered by the helper test only; vs-install always ships the object today.
