@@ -567,3 +567,58 @@
     (is (contains? (:caps (get (rel/reach img ["vs.core/prog-h-hof-apply"]) "vs.core/prog-h-hof-apply")) fs-cap))
     (testing "and a caller of the dispatcher reaches the dispatcher's direct caps only when it names them"
       (is (not (contains? (:caps (get (rel/reach img ["app/swap-user"]) "app/swap-user")) fs-cap))))))
+
+
+;; THE G4 PATHS (cohost-release, release/g4-caps), the same defect: eve.array/EveArray-type-id and eve.bin/->bytes reached
+;; the file read, stdin and the clock only through prog-h-def-var! -> prog-h-var-notify -> prog-h-hof-apply. Shaped as the
+;; chains the findings print; the cut at hof-apply and at lzitems -> materialise-text! stops all three caps for both,
+;; while the same chains started at a record that names the reader (or a real read through map) keep them.
+
+(def stdin-cap (first (:caps (rel/direct-caps "x" {:record "" :deps ["wasi/fd-read"] :modules {}}))))
+(def clock-cap (first (:caps (rel/direct-caps "x" {:record "" :deps ["System/currentTimeMillis"] :modules {}}))))
+
+(def g4-image
+  {"eve.array/EveArray-type-id" (r ["vs.core/prog-h-def-meta!"])
+   "eve.encoding/arraycopy"     (r ["vs.core/prog-h-def-meta!"])
+   "eve.bin/copy-run"           (r ["eve.encoding/arraycopy"])
+   "eve.bin/->bytes"            (r ["eve.bin/copy-run"])
+   "app/maps-a-reader"          (r ["vs.core/prog--map" "vs.core/reader-fn"])
+   "app/reads-a-line"           (r ["vs.core/prog-h-read-line"])
+   "vs.core/prog--map"                (r ["vs.core/prog-h-hof-apply"])
+   "vs.core/prog-h-def-meta!"         (r ["vs.core/prog-h-def-var!"])
+   "vs.core/prog-h-def-var!"          (r ["vs.core/prog-h-var-notify"])
+   "vs.core/prog-h-var-notify"        (r ["vs.core/prog-h-hof-apply"])
+   "vs.core/prog-h-hof-apply"         (r ["vs.core/prog-h-hof-apply-eager" "vs.core/prog--cons"])
+   "vs.core/prog-h-hof-apply-eager"   (r ["vs.core/prog-h-hof-applycoll"])
+   "vs.core/prog-h-hof-applycoll"     (r ["vs.core/prog-h-pcalls-of"])
+   "vs.core/prog-h-pcalls-of"         (r ["vs.core/prog-h-pool-join"])
+   "vs.core/prog-h-pool-join"         (r ["vs.core/prog-h-future-deref"])
+   "vs.core/prog-h-future-deref"      (r ["vs.core/prog-h-vfuture-force"])
+   "vs.core/prog-h-vfuture-force"     (r ["vs.core/task-loop!"])
+   "vs.core/task-loop!"               (r ["System/currentTimeMillis"])
+   "vs.core/prog--cons"               (r ["vs.core/prog--seq"])
+   "vs.core/prog--seq"                (r ["vs.core/prog-h-lzitems"])
+   "vs.core/prog-h-lzitems"           (r ["vs.core/materialise-text!"])
+   "vs.core/materialise-text!"        (r ["vs.core/fr-materialise-text" "vs.core/deferred-text-range"])
+   "vs.core/fr-materialise-text"      (r ["wasi/path-read"])
+   "vs.core/deferred-text-range"      (r ["vs.core/prog-h-read-line"])
+   "vs.core/prog-h-read-line"         (r ["wasi/fd-read"])
+   "vs.core/reader-fn"                (r ["wasi/path-read"])})
+
+(defn- g4-caps [nm] (:caps (get (rel/reach g4-image [nm]) nm)))
+
+(deftest reach-g4-eve-records-reach-no-file-stdin-or-clock
+  (doseq [nm ["eve.array/EveArray-type-id" "eve.bin/->bytes"]]
+    (testing nm
+      (is (not (contains? (g4-caps nm) fs-cap)))
+      (is (not (contains? (g4-caps nm) stdin-cap)))
+      (is (not (contains? (g4-caps nm) clock-cap))))))
+
+(deftest reach-g4-real-reads-are-still-reported
+  (testing "a real file read through a higher-order function (map over a reader the caller names)"
+    (is (contains? (g4-caps "app/maps-a-reader") fs-cap)))
+  (testing "a record that names the stdin read"
+    (is (contains? (g4-caps "app/reads-a-line") stdin-cap)))
+  (testing "the readers themselves"
+    (is (contains? (g4-caps "vs.core/prog-h-read-line") stdin-cap))
+    (is (contains? (g4-caps "vs.core/task-loop!") clock-cap))))
