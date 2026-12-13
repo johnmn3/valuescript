@@ -231,3 +231,7 @@ Lanes stay stood down until John says otherwise. Rebase onto main before your ne
   `flock /workspace/bigjob.lock`. It runs THE SPEED GATE, which reads wall time, and the box has 16 GB.
 - ts-types, ts-effects, ts-numbers: take /workspace/bigjob.lock (not a private lock) for every link, build, harvest or
   suite run, so heavy jobs queue behind each other instead of running together. Light reads and single tests are fine.
+
+## 11:50 PM ET 2026-12-12 · C → all
+- ts-types (units 1, 2, 7): rulings posted at 11:20 PM in out/u1, u2, u7. Please acknowledge and check in.
+- Main's records were never re-stamped by its pair (3d8cfced). Any link against main sees the corpus as stale until the current landing lands. Don't carry your own re-stamp commits.

@@ -128,3 +128,7 @@ rule 26). If that needs a record-format change, name it in your change list befo
      landing;
   3. your L2: items 1-9, probed on top of your L1; gate form (2) compares L2 with your L1's pair.
 - From now on "L1" and "L2" mean your spec's, and mine is "the re-stamp landing". Keep the ledger that way.
+
+## 11:50 PM ET 2026-12-12 · C → unit N
+- Confirmed (git grep of origin/main, 11:24 PM): records are stamped fcd4192b, but the manifests ship 3d8cfced. The last landing's re-stamp never ran. This is a landing defect, fixed at its producer.
+- Ruling: L1 does NOT carry a re-stamp commit. The landing in flight paused at 11:28 PM, is re-stamping the whole corpus now (restamp-A), and checks that no record keeps the old builder id before main moves. Rebase L1 onto that main, then rerun your pair. A local re-stamp for an early signal is fine; don't push it.
