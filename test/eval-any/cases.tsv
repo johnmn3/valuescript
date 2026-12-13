@@ -12,3 +12,6 @@ binary	(binary? (binary [1 2]))	true
 # sq-core? must count the core values). FAILS until a core carries that fix: MEASURED 2026-12-13, eve.dataset's
 # (edt/deftype Dataset …) stopped Unable to resolve symbol: eve.deftype-proto.sio/print-method
 sq-print-method	(do (ns sqpm.a) (defn pm-form [t] `(defmethod print-method ~t [v# w#] (.write w# "PM"))) (ns sqpm.b) (deftype Zr [a]) (eval (sqpm.a/pm-form (quote Zr))) (pr-str (Zr. 1)))	PM
+# a protocol method of 2 and 3 params: the call rows rt-ptc-call2 / -call3 the expander names by a computed suffix
+# ((str "rt-ptc-call" ar)). MEASURED 2026-12-13 before gen_vocab read them: Unable to resolve symbol: vs.core/rt-ptc-call2
+protocol-call-arities	(do (defprotocol PQ (-p1 [o]) (-p2 [o x]) (-p3 [o x y])) (defrecord RQ [a] PQ (-p1 [o] a) (-p2 [o x] [a x]) (-p3 [o x y] [a x y])) [(-p1 (->RQ 1)) (-p2 (->RQ 1) 2) (-p3 (->RQ 1) 2 3)])	[1 [1 2] [1 2 3]]

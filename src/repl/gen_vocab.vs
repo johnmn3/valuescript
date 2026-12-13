@@ -470,6 +470,13 @@
                                 ;; any string of theirs that is a program runtime vs.core export
                                 (let [lits (set (map second (re-seq #"\"([^\"\s]+)\"" src)))]
                                   (filter lits (map second (re-seq #"\{:export \"prog:vs\.core/([^\"/]+)\"\}" prt))))
+                                ;; a row the emitter names by a computed suffix ((sym (str "rt-ptc-call" ar) "vs.core")): every
+                                ;; program runtime vs.core export that starts with the literal prefix. MEASURED without (eval-any
+                                ;; evaluator, 2026-12-13): (-q0 (->R0 1 2) 3), a protocol method of 2 params, stopped Unable to
+                                ;; resolve symbol: vs.core/rt-ptc-call2
+                                (let [pfx (map second (re-seq #"\(vs\.reader-host/sym \(str \"([^\"]+)\"" src))
+                                      exs (map second (re-seq #"\{:export \"prog:vs\.core/([^\"/]+)\"\}" prt))]
+                                  (filter (fn [e] (some (fn [x] (str/starts-with? e x)) pfx)) exs))
                                 ;; THE CORE VALUES: the vs.core fn of no args core-value-fn reads a bare name as
                                 ;; (print-method -> (vs.core/print-method-mfn)). MEASURED without (eval-any evaluator,
                                 ;; 2026-12-13): (defmethod print-method String …) stopped Unable to resolve symbol:

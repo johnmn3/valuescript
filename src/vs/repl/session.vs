@@ -473,6 +473,11 @@
     (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
                                      (str "class " (vs.core/prog-h-class-name h) " cannot be cast to class clojure.lang.IRef")))))
 
+;; the fn a protocol method applies to x: the program's table read by name (vs.core/rt-ptc-fn), else the session's
+;; var of that name (a protocol the REPL defined), its table through vs.core/rt-ptab-fn
+(defn- session-ptc-fn [nm x]
+  (or (vs.core/rt-ptc-fn nm x)
+      (vs.core/rt-ptab-fn (ev/resolve-var nm) x)))
 (defn- r-defmulti [v nm d dflt h]
   (if (ev/var-mark? v)
     (or (session-mfn v) (fresh-mfn nm d dflt h))
@@ -534,6 +539,14 @@
    ;; the var's offsets), so over the REPL's var (a mark) it is the session's: a multimethod the var already holds is kept,
    ;; else a fresh one as the row makes it. MEASURED before (eval-any evaluator, 2026-12-13): (defmulti foo (fn [x] x))
    ;; and (vs.core/prog-h-defonce-rooted? nil) trapped, out of bounds memory access
+   ;; a protocol method's call, (vs.core/rt-ptc-call<k> "<ns>/P--vs-t-m" this …) (macros.vs expand-defprotocol-leg): the
+   ;; kernel row reads the method's table by NAME from the program's table, so a protocol the session defined is the
+   ;; session's table var (session-ptc-fn). MEASURED before (eval-any evaluator, 2026-12-13): (defprotocol PQ (-p1 [o]))
+   ;; (defrecord RQ [a] PQ (-p1 [o] a)) (-p1 (->RQ 1)) threw java.lang.NullPointerException
+   "rt-ptc-fn" session-ptc-fn
+   "rt-ptc-call1" (fn [nm x] (ev/invoke (session-ptc-fn nm x) [x]))
+   "rt-ptc-call2" (fn [nm x a] (ev/invoke (session-ptc-fn nm x) [x a]))
+   "rt-ptc-call3" (fn [nm x a b] (ev/invoke (session-ptc-fn nm x) [x a b]))
    "prog-h-defmulti" r-defmulti
    "prog-h-defmulti-kwr" (fn [v nm d dflt h kr]
                            (if (ev/var-mark? v)
