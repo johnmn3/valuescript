@@ -2,16 +2,17 @@ vs-record 1
 name vs.core/prog--transduce--4
 source src/vs/core.vs
 span sha256:fe96315bd44b4596febb10f7d5e41132b2a79e0f3650a8c33ef3c7c934fd752c 546
-module fn fn.wasm sha256:186672f28c5d8bfe4571bb80e4f8651fb78837577e5ecf404f484d6dbc9ac063 536 kind=1
+module fn fn.wasm sha256:bc2cab2be62ca0eca23690a088f63e3a66953a131a9f7e9a1320dc187d7e8a2c 558 kind=1
 module clo-eb5744fcffca27e5 clo-eb5744fcffca27e5.wasm sha256:02064d0d6424994d95e39e36057b0284c27e4b68a813f71220723d16d9eafba4 407 kind=1 cid=clo-eb5744fcffca27e5 capc=3 argc=0
 module clo-748f3e95335c1527 clo-748f3e95335c1527.wasm sha256:ee0c7b2480baefdfd595f01fe0375199f265654473aa803bd1db3c5f6eb31cf4 354 kind=1 cid=clo-748f3e95335c1527 capc=1 argc=0
 leaf fn 0 "vs.core/set-defer-seal!"
 leaf fn 1 "identity"
-leaf fn 2 "clo-eb5744fcffca27e5"
-leaf fn 3 "clo-748f3e95335c1527"
-leaf fn 4 "try-runtime"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "clo-eb5744fcffca27e5"
+leaf fn 4 "clo-748f3e95335c1527"
+leaf fn 5 "try-runtime"
 leaf clo-eb5744fcffca27e5 0 "vs.core/rt-seqat"
 leaf clo-eb5744fcffca27e5 1 "vs.core/prog-h-transduce"
 leaf clo-748f3e95335c1527 0 "vs.core/set-defer-seal!"
 layout none
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

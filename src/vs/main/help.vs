@@ -56,6 +56,18 @@
                                         THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
                                         stale set re-minted (kernel ports, the corpus harvest), the check, the
                                         link and the land; `vs build mint|eve-mint …` its other verbs
+  vs prove [--diff <rows.edn> | --census [<ns> …]]
+                                        VsM's theorems (docs/type-system/U6-vsm-model.md), checked by the .vs
+                                        kernel vs.vsm.kernel: a line a theorem, then `VSM-PROVE: …`; exit 0 iff
+                                        every theorem group is stated, accepted and rests on no axiom. --diff: the
+                                        rows' fns compiled and run beside VsM's answers, `VSM-DIFF: …`, exit 0 iff
+                                        the check passes; --census: what VsM's translator does with the recorded
+                                        definitions, `VSM-CENSUS: …`
+  vs recheck [--ansatz] [--keep <dir>] | fetch | pin <ansatz commit> [--hosts h1,h2,…]
+                                        the one foreign step: the same terms exported (lean4export NDJSON) and
+                                        replayed by Lean 4's own kernel, fetched by toolchain/recheck.pin into
+                                        the cache home, and with --ansatz by ansatz's Java kernel too (a JDK and
+                                        the Clojure CLI); `VSM-RECHECK: …`; exit 0 iff each accepted every one
   vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
                                         edit <file> in Veil, the code editor: on this terminal, or in a browser
                                         (xterm.js); every edit is saved as it is made · C-q quit · C-z undo;

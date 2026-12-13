@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-coll
 source src/vs/core.vs
 span sha256:77bcacbc7d225bd3062fcc426e4ad6fc0ade2586b95072c78a410a6a22abb222 849
-module fn fn.wasm sha256:e532c3418ec80b5d078176ae1ba1bbb64a9167f7c5fe4d6d890ee809054ae4c3 5431 kind=1
+module fn fn.wasm sha256:073c2e925e98f0702158be9b10b812354dddd34c07ff80669f34574a6304e9bd 5415 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-int"
@@ -18,33 +18,34 @@ leaf fn 11 "vs.core/rt-str?"
 leaf fn 12 " "
 leaf fn 13 "vs.core/rt-scat"
 leaf fn 14 "}"
-leaf fn 15 "vs.core/rt-sorted?"
-leaf fn 16 "vs.core/rt-nil"
-leaf fn 17 "\x02:vs-type"
-leaf fn 18 "vs.core/-c2-get3"
-leaf fn 19 "vs.core/rt-raw?"
-leaf fn 20 "vs.core/rt-sym?"
-leaf fn 21 "vs.core/rt-kw?"
-leaf fn 22 " vs-record "
-leaf fn 23 "vs.core/rt-var-find"
-leaf fn 24 "vs.core/prog-h-lift-ns"
-leaf fn 25 "vs.core/prog-h-pp-map-entries"
-leaf fn 26 "{"
-leaf fn 27 ", "
-leaf fn 28 "#:"
-leaf fn 29 "vs.core/line-view?"
-leaf fn 30 "vs.core/prog-h-tuple?"
-leaf fn 31 "vs.core/rt-kvec?"
-leaf fn 32 "vs.core/rt-vecform?"
-leaf fn 33 "vs.core/rt-acc?"
-leaf fn 34 "vs.core/rt-seqview?"
-leaf fn 35 "["
-leaf fn 36 "]"
-leaf fn 37 "("
-leaf fn 38 ")"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-sorted?"
+leaf fn 17 "vs.core/rt-nil"
+leaf fn 18 "\x02:vs-type"
+leaf fn 19 "vs.core/-c2-get3"
+leaf fn 20 "vs.core/rt-raw?"
+leaf fn 21 "vs.core/rt-sym?"
+leaf fn 22 "vs.core/rt-kw?"
+leaf fn 23 " vs-record "
+leaf fn 24 "vs.core/rt-var-find"
+leaf fn 25 "vs.core/prog-h-lift-ns"
+leaf fn 26 "vs.core/prog-h-pp-map-entries"
+leaf fn 27 "{"
+leaf fn 28 ", "
+leaf fn 29 "#:"
+leaf fn 30 "vs.core/line-view?"
+leaf fn 31 "vs.core/prog-h-tuple?"
+leaf fn 32 "vs.core/rt-kvec?"
+leaf fn 33 "vs.core/rt-vecform?"
+leaf fn 34 "vs.core/rt-acc?"
+leaf fn 35 "vs.core/rt-seqview?"
+leaf fn 36 "["
+leaf fn 37 "]"
+leaf fn 38 "("
+leaf fn 39 ")"
 inline vs.core/prog-h-pp-block
 inline vs.core/prog-h-pp-deep?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-rec-fields
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

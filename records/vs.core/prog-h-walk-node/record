@@ -2,22 +2,22 @@ vs-record 1
 name vs.core/prog-h-walk-node
 source src/vs/core.vs
 span sha256:2d9015afdd5e8864ffa7f700ce247ecdc47e08d633046f49ec85d85f2a1cbb95 995
-module fn fn.wasm sha256:5b3788a8b2f2789766030cfec4299cccf93a905db49ad9a0331ad5d18934a500 4457 kind=1
+module fn fn.wasm sha256:1f50895b323403c38c617a58d246a7a5643b4074d5e12f49e23791c90a9e96ed 4376 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-call1"
 leaf fn 2 "vs.core/prog--contains?--2"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/rt-same?"
-leaf fn 6 "vs.core/rt-text?"
-leaf fn 7 "vs.core/rt-str-char-at"
-leaf fn 8 "clojure.lang.ILookup"
-leaf fn 9 "valAt"
-leaf fn 10 "vs.core/prog-h-iface-method"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/-c2-get3"
-leaf fn 13 "vs.core/rt-call3"
-leaf fn 14 "Walked: "
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-str-char-at"
+leaf fn 7 "clojure.lang.ILookup"
+leaf fn 8 "valAt"
+leaf fn 9 "vs.core/prog-h-iface-method"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.core/rt-call3"
+leaf fn 13 "Walked: "
+leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "vs.core/prog-h-pr-join"
 leaf fn 16 "vs.core/rt-write"
 leaf fn 17 "\x0a"
@@ -53,4 +53,4 @@ inline vs.core/prog--string?--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

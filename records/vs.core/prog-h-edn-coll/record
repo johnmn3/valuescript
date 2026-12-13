@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-coll
 source src/vs/core.vs
 span sha256:0d492a85eaf0edc09dfc7c014f26d8f695dfd248a211f7d33c79e3f62cef3832 888
-module fn fn.wasm sha256:76365c5427cea8164e080c3916a013237e82970e495504792da949d45595b50c 2074 kind=1
+module fn fn.wasm sha256:4e5be05370a55181a2c143106a7072c879ed560f170fd509cfa4022a38950f5c 2098 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-edn-read"
@@ -20,20 +20,21 @@ leaf fn 13 "vs.core/rt-setof"
 leaf fn 14 "vs.core/rt-seqat"
 leaf fn 15 "vs.core/prog--contains?--2"
 leaf fn 16 "Duplicate key: "
-leaf fn 17 "vs.core/prog-h-pr-join"
-leaf fn 18 "vs.core/rt-scat"
-leaf fn 19 "vs.core/rt-map0"
-leaf fn 20 "\x02:vs-type"
-leaf fn 21 "java.lang.IllegalArgumentException"
-leaf fn 22 "vs.core/rt-passoc"
-leaf fn 23 "\x02:message"
-leaf fn 24 "throw-error"
-leaf fn 25 "vs.core/prog--conj"
-leaf fn 26 "identity"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.core/prog-h-pr-join"
+leaf fn 19 "vs.core/rt-scat"
+leaf fn 20 "vs.core/rt-map0"
+leaf fn 21 "\x02:vs-type"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "vs.core/rt-passoc"
+leaf fn 24 "\x02:message"
+leaf fn 25 "throw-error"
+leaf fn 26 "vs.core/prog--conj"
+leaf fn 27 "identity"
 inline vs.core/prog--hash-set--0
 inline vs.core/prog--pr-str--1
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-edn-delimited
 inline vs.core/prog-h-throwable
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-sub-let
 source src/vs/analyzer.vs
 span sha256:966edfb6549dbf1d4441f73db9b84db916bd8c1a6d2f72becf52c74138870c5d 1036
-module fn fn.wasm sha256:d7db610156d6b0b9edfe4f693c9903834514714724736afdb695c2cdf3c68cb4 2620 kind=1
+module fn fn.wasm sha256:aca70611098160d7380ed0395d429c05495e1bf1b3460ea60997e282648da605 2642 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "nth"
@@ -14,8 +14,9 @@ leaf fn 7 "get"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/cvw-sub"
-leaf fn 11 "vs.analyzer/make-vector"
-leaf fn 12 "vs.analyzer/make-list"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/make-list"
 inline vs.analyzer/cvw-reader-name?
 layout value
-minter fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584 cutoff=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c
+minter 95a011effe3a3f6be1d7ed2904a380924bf1549ad6e8368aa9cda3ca4d49e3c7
