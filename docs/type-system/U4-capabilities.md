@@ -580,6 +580,25 @@ PROBE step's edit is written and unit-tested on the fast path first, and one pro
    Step 3's row inference adds these call sites to its label sources. The test that pins it is written with the
    step.
 
+   **The record lines and the records check (BUILT on the branch, 2026-12-12; toolchain, no compile).** This half of
+   steps 3 and 9 reads records, never the compiler, so it waits on neither unit 3 nor unit 1. In `vs.toolchain.caps`:
+   - `record-lines [row]` writes §2.3's lines from a row `{:caps :direct {cap host-name} :path :cons :ceiling}`
+     (`:direct` is the row's own-code reach, which `caps-direct` writes); `record-row [text]` reads them back, nil
+     for a record with no `caps` line.
+   - `check-rows! [recs bundle]` refuses a record with no `caps` line (stale), a `caps-direct` whose host name is no
+     leaf of the record or does not reach that cap, a `caps` line that is not its own `caps-direct` caps joined with
+     its callees' over the deps closure (naming the first path to each cap it leaves out), and a cap outside its
+     library's caps. `caps-path` lines are not compared: a path is the first one found.
+   - `record-ns` and `library-of` moved here from `release.vs`, whose names now call these, so the cut and the
+     records check share one rule.
+   Green, moved from `test/xfail/type-system/u4/u4_labels_test.vs` to `test/vs/u4_labels_test.vs`:
+   `an-honest-records-tree-checks`, `a-record-whose-caps-line-lies-is-refused`, `a-record-without-a-caps-line-is-stale`,
+   and a new pin `a-row-is-written-as-its-lines`. `rows-are-in-records` stays red: its rows come from
+   `caps-compile-check`. Measured 8:24:44–8:39:37 PM ET on the box (`bin/vs test -v test/vs/u4_labels_test.vs
+   test/vs/release_test.vs`, a fresh worktree, so its wall includes a one-time 507 s install step):
+   `VS-TEST: files=2 pass=2 fail=0 walled=0`, u4_labels 396/0, release 107/0. What step 9 still owes: the records
+   check and `release.vs` `verdict` calling `check-rows!`, which waits for records that carry the lines (step 12).
+
    **The ceiling algebra as linked code.** From step 3 the analyzer's `caps-…` functions call step 2's algebra in
    `vs.cap`, so it runs as member code of the linked compiler for the first time. Until now, only tests and the
    session have run it, compiled from source: nothing outside `cap.vs` calls it (grep over `src/` and `toolchain/` at

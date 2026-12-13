@@ -20,7 +20,8 @@
             [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
             [vs.toolchain.caps :as caps]
-            [vs.toolchain.records :as records]))
+            [vs.toolchain.records :as records]
+            [vs.toolchain.release :as rel]))
 
 (defn- thrown-msg [f] (try (f) nil (catch Exception e (ex-message e))))
 (defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
@@ -161,3 +162,76 @@
           (cond (contains? callbacks f) (is (= (get callbacks f) back) "its program/ imports are the callbacks kernel-modules declares")
                 (contains? caps/ports-above f) nil
                 :else (is (empty? back) "a port below program_runtime.vs imports nothing of it")))))))
+
+;; ── TS-U4.2: the records check (G1), on fixture records ─────────────────────────────────────────────────────────────
+;; Moved from test/xfail/type-system/u4/u4_labels_test.vs in the commit that wrote vs.toolchain.caps/check-rows! and
+;; record-lines: these deftests read fixture records, not the compile, so they need nothing of unit 3 or unit 1.
+;; rows-are-in-records stays red there: its rows come from vs.analyzer/caps-compile-check (step 3).
+
+(deftest a-row-is-written-as-its-lines
+  (let [row {:caps #{"wasi:filesystem/types" "wasi:cli/environment"}
+             :direct {"wasi:cli/environment" "System/getenv"}
+             :path {"wasi:cli/environment" ["fixture.env/f" "System/getenv"]
+                    "wasi:filesystem/types" ["fixture.env/f" "fixture.env/rd" "slurp"]}
+             :cons #{:alloc}}
+        ls (caps/record-lines row)]
+    (is (= (str "caps wasi:cli/environment wasi:filesystem/types\n"
+                "caps-direct wasi:cli/environment System/getenv\n"
+                "caps-path wasi:cli/environment fixture.env/f System/getenv\n"
+                "caps-path wasi:filesystem/types fixture.env/f fixture.env/rd slurp\n"
+                "cons alloc\n")
+           ls))
+    (testing "the lines read back as the row"
+      (is (= row (caps/record-row (str "vs-record 1\nname fixture.env/f\n" ls)))))
+    (testing "an empty row is still written, and a record without it reads as no row"
+      (is (= "caps\n" (caps/record-lines {:caps #{}})))
+      (is (= #{} (:caps (caps/record-row "vs-record 1\ncaps\n"))))
+      (is (nil? (caps/record-row "vs-record 1\nname x/y\n"))))
+    (testing "a declared ceiling is written and read back"
+      (is (= {"wasi:cli/environment" true} (:ceiling (caps/record-row (caps/record-lines {:caps #{} :ceiling {"wasi:cli/environment" true}}))))))
+    (testing "the lines are inside record-digest (records.vs leaves out only layout, minter and order lines)"
+      (let [base "vs-record 1\nname fixture.env/f\n"]
+        (is (not= (records/record-digest (str base ls)) (records/record-digest (str base "caps\n"))))))))
+
+(def bundle (read-string (slurp-try "test/fixtures/release/caps/bundle.edn")))
+
+(defn- rec-text [nm leaves extra]
+  (str "vs-record 1\nname " nm "\n"
+       (str/join (map-indexed (fn [i l] (str "leaf fn " i " \"" l "\"\n")) leaves))
+       extra))
+
+(defn- rec-ents [nm leaves deps extra]
+  (let [d (str "records/" nm)]
+    {(str d "/record") (rec-text nm leaves extra)
+     (str d "/deps") (str (str/join "\n" deps) (if (seq deps) "\n" ""))}))
+
+(def honest
+  (merge (rec-ents "fixture.env/h" ["System/getenv"] ["System/getenv"]
+                   "caps wasi:cli/environment\ncaps-direct wasi:cli/environment System/getenv\ncaps-path wasi:cli/environment fixture.env/h System/getenv\n")
+         (rec-ents "fixture.env/k" ["fixture.env/h"] ["fixture.env/h"]
+                   "caps wasi:cli/environment\ncaps-path wasi:cli/environment fixture.env/k fixture.env/h System/getenv\n")
+         (rec-ents "fixture.pure/g" [] [] "caps\n")))
+
+(deftest an-honest-records-tree-checks
+  (is (= 3 (:checked (caps/check-rows! (rel/image-records honest) bundle)))))
+
+(deftest a-record-whose-caps-line-lies-is-refused
+  (testing "a caller that claims less than its callee reaches"
+    (let [lie (merge honest (rec-ents "fixture.env/k" ["fixture.env/h"] ["fixture.env/h"] "caps\n"))
+          m (thrown-msg #(caps/check-rows! (rel/image-records lie) bundle))]
+      (is (has-sub m "CAP REFUSED: record fixture.env/k claims caps #{}"))
+      (is (has-sub m "wasi:cli/environment"))
+      (is (has-sub m "fixture.env/k -> fixture.env/h -> System/getenv"))))
+  (testing "a caps-direct line naming a host Var the record does not import"
+    (let [lie (merge honest (rec-ents "fixture.pure/g" [] []
+                                      "caps wasi:cli/environment\ncaps-direct wasi:cli/environment System/getenv\n"))]
+      (is (has-sub (thrown-msg #(caps/check-rows! (rel/image-records lie) bundle)) "fixture.pure/g"))))
+  (testing "an honest row outside its library's caps file is refused (fixture/pure holds #{})"
+    (let [wide (merge honest (rec-ents "fixture.pure/g" ["System/getenv"] ["System/getenv"]
+                                       "caps wasi:cli/environment\ncaps-direct wasi:cli/environment System/getenv\n"))
+          m (thrown-msg #(caps/check-rows! (rel/image-records wide) bundle))]
+      (is (has-sub m "CAP REFUSED: record fixture.pure/g (library fixture/pure) reaches wasi:cli/environment")))))
+
+(deftest a-record-without-a-caps-line-is-stale
+  (let [old (merge honest (rec-ents "fixture.pure/g" [] [] ""))]
+    (is (has-sub (thrown-msg #(caps/check-rows! (rel/image-records old) bundle)) "fixture.pure/g has no caps line"))))

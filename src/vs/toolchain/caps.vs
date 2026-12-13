@@ -618,3 +618,142 @@
                     (str nm " carries " (pr-str l) ", which is no registry name and no constraint label"))
                   (for [[p ls] (:prefixes d) :when (and (str/starts-with? p "js/") (not= ls (js-caps p)))]
                     (str "js-effects disagrees with the kernel's by-name arm " p)))))))
+
+
+;; ── rows as record lines, and the records check (unit 4 steps 3 and 9; U4-capabilities.md §2.3) ─────────────────────
+;; The compiler writes a definition's row into its record after unit 1's `type` line; these are the lines, their
+;; reading, and the check that a records tree's lines recompute. Toolchain code: it reads records, never the compiler.
+;; The lines are not provenance lines (records.vs `provenance` leaves out only layout, minter and order), so they are
+;; inside `record-digest`: a changed row moves every dependent's stamp even when no code byte changed.
+
+(defn record-ns
+  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
+   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  [nm]
+  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
+        i (str/index-of nm "/")]
+    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+
+(defn library-of
+  "the library owning namespace ns in bundle (the longest :namespaces entry that equals ns or is a dotted prefix of it)"
+  [bundle ns]
+  (let [hits (for [[lib m] bundle n (:namespaces m)
+                   :when (or (= n ns) (str/starts-with? ns (str n ".")))]
+               [(count n) lib])]
+    (when (seq hits) (second (last (sort hits))))))
+
+(defn- cons-text [l] (if (keyword? l) (subs (str l) 1) (str l)))
+
+(defn record-lines
+  "the record text of a row {:caps #{cap} :direct {cap host-name} :path {cap [qname … host-name]} :cons #{label}
+   :ceiling c}: `caps` always (bare when the row is empty), then one `caps-direct <cap> <host-name>` for each cap the
+   definition's own code reaches by a call (not through a callee), one `caps-path <cap> <qname> … <host-name>` for
+   each cap with a path, `cons` when the row holds a constraint label, and `ceiling` only for a declared ceiling.
+   Caps sort by their text, so the same row is the same bytes"
+  [row]
+  (let [cs (sort (:caps row))]
+    (str (str/join " " (cons "caps" cs)) "\n"
+         (str/join (keep (fn [c] (when-let [h (get (:direct row) c)] (str "caps-direct " c " " h "\n"))) cs))
+         (str/join (keep (fn [c] (let [p (get (:path row) c)] (when (seq p) (str "caps-path " c " " (str/join " " p) "\n")))) cs))
+         (if (seq (:cons row)) (str "cons " (str/join " " (sort (map cons-text (:cons row)))) "\n") "")
+         (if (some? (:ceiling row)) (str "ceiling " (pr-str (:ceiling row)) "\n") ""))))
+
+(defn- words [l] (vec (remove (fn [t] (= t "")) (str/split l #" "))))
+
+(defn record-row
+  "the row a record's caps lines state (record-lines read back), or nil when the record has no `caps` line: one
+   minted before unit 4's rows, stale"
+  [text]
+  (let [ls (if (nil? text) [] (str/split-lines text))]
+    (when (some (fn [l] (or (= l "caps") (str/starts-with? l "caps "))) ls)
+      (reduce (fn [row l]
+                (let [ws (words l) k (first ws) r (vec (rest ws))]
+                  (cond (= k "caps") (update row :caps into r)
+                        (= k "caps-direct") (assoc-in row [:direct (first r)] (second r))
+                        (= k "caps-path") (assoc-in row [:path (first r)] (vec (rest r)))
+                        (= k "cons") (update row :cons into (map keyword r))
+                        (= k "ceiling") (assoc row :ceiling (read-string (subs l 8)))
+                        :else row)))
+              {:caps #{} :direct {} :path {} :cons #{}} ls))))
+
+(defn- record-leaf-names
+  "the names a record's `leaf <role> <n> \"<text>\"` rows carry (release.vs record-leaves' reading)"
+  [text]
+  (set (keep (fn [l] (when (str/starts-with? l "leaf ")
+                       (let [i (str/index-of l "\"") j (str/last-index-of l "\"")]
+                         (when (and i j (< i j)) (subs l (inc i) j)))))
+             (if (nil? text) [] (str/split-lines text)))))
+
+(defn- callee-of
+  "the record name a deps line names in recs: as written, else under vs.core/ (release.vs resolve-callee's rule)"
+  [recs n]
+  (cond (contains? recs n) n
+        (contains? recs (str "vs.core/" n)) (str "vs.core/" n)
+        :else nil))
+
+(defn- set-line [s] (str "#{" (str/join " " (map pr-str (sort s))) "}"))
+
+(defn check-rows!
+  "check a records tree's caps lines (recs: release.vs image-records' map, {name {:record text :deps [callee …]}})
+   against what they recompute to, and each record's row against its library's caps in bundle. Refuses, throwing:
+   - a record with no `caps` line (:caps/stale);
+   - a `caps-direct <cap> <host-name>` whose host name is no leaf of the record, or does not reach that cap
+     (`label-of`; an unknown strict host name is refused there);
+   - a `caps` line that is not the record's own caps-direct caps joined with its callees' (deps), over the callee
+     closure to a fixed point, naming the first path that reaches each cap it leaves out (:caps/row);
+   - a cap outside the library's caps, or a record whose namespace no library owns (:release/cap-refused).
+   The `caps-path` lines are not compared: a path is the first one found, so two honest compiles can write two.
+   Returns {:checked n}"
+  [recs bundle]
+  (let [names (vec (sort (keys recs)))
+        claimed (reduce (fn [m n]
+                          (let [row (record-row (:record (get recs n)))]
+                            (when (nil? row)
+                              (fail :caps/stale (str "CAP REFUSED: record " n " has no caps line (minted before unit 4's rows: stale, re-mint it)") {:record n}))
+                            (assoc m n row)))
+                        {} names)
+        direct (reduce (fn [m n]
+                         (let [lv (record-leaf-names (:record (get recs n)))]
+                           (assoc m n (reduce (fn [acc [c h]]
+                                                (when-not (contains? lv h)
+                                                  (fail :caps/row (str "CAP REFUSED: record " n " has caps-direct " c " " h ", a name the record does not import") {:record n :name h}))
+                                                (when-not (contains? (or (label-of h) #{}) c)
+                                                  (fail :caps/row (str "CAP REFUSED: record " n " has caps-direct " c " " h ", and " h " does not reach " c) {:record n :name h}))
+                                                (assoc acc c [n h]))
+                                              {} (:direct (get claimed n))))))
+                       {} names)
+        callees (reduce (fn [m n] (assoc m n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (callee-of recs c)) (:deps (get recs n))))))))
+                        {} names)
+        callers (reduce (fn [m [n cs]] (reduce (fn [m c] (update m c (fnil conj []) n)) m cs)) {} callees)
+        final (loop [st direct todo names queued (set names)]
+                (if (empty? todo)
+                  st
+                  (let [n (peek todo) todo (pop todo) queued (disj queued n)
+                        cur (get st n)
+                        nxt (reduce (fn [a cn]
+                                      (reduce (fn [a [c p]] (if (contains? a c) a (assoc a c (vec (cons n p)))))
+                                              a (get st cn)))
+                                    cur (get callees n))]
+                    (if (= (count nxt) (count cur))
+                      (recur st todo queued)
+                      (let [up (remove queued (get callers n))]
+                        (recur (assoc st n nxt) (into todo up) (into queued up)))))))]
+    (doseq [n names]
+      (let [have (:caps (get claimed n)) paths (get final n) want (set (keys paths))]
+        (when-not (= have want)
+          (let [under (sort (remove (fn [c] (contains? have c)) want))
+                over (sort (remove (fn [c] (contains? want c)) have))]
+            (fail :caps/row (str "CAP REFUSED: record " n " claims caps " (set-line have) " and recomputes " (set-line want)
+                                 (str/join (map (fn [c] (str "; it reaches " c " by " (str/join " -> " (get paths c)))) under))
+                                 (if (seq over) (str "; it reaches none of " (set-line over)) ""))
+                  {:record n :claimed have :recomputed want})))))
+    (doseq [n names]
+      (let [lib (library-of bundle (record-ns n)) m (get bundle lib) paths (get final n)]
+        (when (nil? lib)
+          (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
+        (doseq [c (sort (:caps (get claimed n)))]
+          (when-not (contains? (:caps m) c)
+            (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                                            (str/join " -> " (get paths c)))
+                  {:record n :library lib :capability c :path (get paths c)})))))
+    {:checked (count names)}))

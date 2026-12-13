@@ -118,12 +118,9 @@
   (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (lines text)))
 
 (defn record-ns
-  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
-   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  "the namespace a record name's caps are judged under: vs.toolchain.caps/record-ns, the one rule the records check shares"
   [nm]
-  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
-        i (str/index-of nm "/")]
-    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+  (caps/record-ns nm))
 
 (defn record-leaves
   "the names a record's `leaf <role> <n> \"<text>\"` rows carry (the l.<text> imports of its modules)"
@@ -280,12 +277,9 @@
 ;; ── libraries ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn library-of
-  "the library owning namespace ns in bundle (the longest :namespaces entry that equals ns or is a dotted prefix of it)"
+  "the library owning namespace ns in bundle: vs.toolchain.caps/library-of, the one rule the records check shares"
   [bundle ns]
-  (let [hits (for [[lib m] bundle n (:namespaces m)
-                   :when (or (= n ns) (str/starts-with? ns (str n ".")))]
-               [(count n) lib])]
-    (when (seq hits) (second (last (sort hits))))))
+  (caps/library-of bundle ns))
 
 (defn bundle-sha [bundle] (sha/hex (render bundle)))
 
