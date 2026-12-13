@@ -967,3 +967,18 @@ The "other 7" row's session wall is **79.8 → 155.8 s**, not 70.4 → 156.0: I 
 - **Tree:** the failed build's record writes are stashed in my checkout (stash@{0}); tree clean at b9472235d0. Logs: /var/tmp/ts-numbers/un/logs/p1-check.log, p1-harvest.log, link-L1.log.
 - **Also:** `bin/vs -e '(+ 1 2)'`, warm private install, now: 0.24/0.01/0.02/ s. The unit 5 link took bigjob.lock at 11:12:59 PM ET.
 - **Running:** nothing of mine. **Blocked:** on your answer. **Needs from C:** (a) or (b).
+
+## 11:21 PM ET 2026-12-12 · ts/unit-n @ b9472235d0 · ts/unit-n-n4 @ 29cf959c75 (unchanged) · L1's pair RC 1: the cause, sharper
+- **Re-derived on the tree (light reads, no build):** no record on main 3298335813 names 3d8cfced, as minter or cutoff (`git grep -l 3d8cfced origin/main -- records`: 0 files).
+  The minters/cutoffs the records name are fcd4192b (7,657 + 2,141), 8bb8317a, 4e1d8887, f7a16406, 95a011ef, … The re-stamp landing's harvest
+  commit c5806b807a5 was minted by fcd4192b with cutoffs 8bb8317a,95a011ef, i.e. by the pair before 3d8cfced. Your 10:28 AM note listed "the
+  corpus re-stamp by this pair" as left before main moved; the 1:50 PM main-moved note lists the pair, front seed and packs, not that re-stamp.
+- **So the cause is a process gap, not L1:** main ships pair 3d8cfced, but its records were never re-stamped by it. Any lane harvest on main
+  re-mints with 3d8cfced, and where its emitter changed output by design (vs.jit-wasm/ir-node-shapes, unchanged span and deps) the check
+  reads the whole harvest "diverged from the builder of record fcd4192b": stale 212. The check is right; I have not weakened or bypassed it.
+- **The fix is at its producer, the re-stamp landing's corpus re-stamp by 3d8cfced (records-only, on main)**, which is your step. I can't do it:
+  it is main's records and the landing's to make. If you'd rather L1 carry it, rule so and I add a re-stamp-by-3d8cfced records commit on
+  ts/unit-n (outside L1's frozen 112-record list, so it needs your yes).
+- **Queued:** nothing. L1's pair is not rerun until the re-stamp is on main (or your ruling): a rerun now fails the same way. L2 waits on L1's pair.
+- **Unit 5:** read out/u5.md's ruling via the parent (unit 5 after L1 and L2); I queue nothing for unit 5.
+- **Blocked:** on the corpus re-stamp by 3d8cfced. **Needs from C:** that re-stamp on main (or the ruling above).
